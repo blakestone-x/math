@@ -1,0 +1,115 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The optimal quadratic exponent for reversible critical sets}
+\author{Blake Stone\\AI-assisted research candidate}
+\date{December 24, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Marcilon and da Costa Silva (Discrete Applied Mathematics 388, 2026) give a parameterized algorithm for the reversible $f$-Critical Set problem, with running time $k^{O(k^3)}$ times polynomial input size, and identify the large gap to the known exponential lower bound. We close this gap at the exponent-order level: there is a deterministic $2^{O(k^2)}|I|^{O(1)}$ algorithm and, under ETH, no $2^{o(k^2)}|I|^{O(1)}$ algorithm. The upper bound combines their forced seed partition with random separation and capped residual-demand dynamic programming. The lower bound groups variables of sparse bounded-occurrence SAT into square-root-size groups, creates a Set Cover instance whose sets have size $O(\sqrt N)$, and uses a max-set-size refinement of the support gadget of Zixuan He (WRS-P005017-v1, December 10, 2026). The latter already establishes the separate kernel lower bound; we make no new kernel claim. The ETH lower bound holds even for connected bipartite graphs of diameter at most four with $1\le f(v)\le d(v)$.
+\end{abstract}
+
+\section{Problem, source and scope}
+Let $G=(V,E)$ be a finite simple undirected graph. Each vertex has a nonnegative integer threshold $f(v)$. Under synchronous reversible threshold dynamics, the state of every vertex flips if at least $f(v)$ neighbors have the opposite state. A seed set $S$ starts in state one, all other vertices in zero. With all thresholds positive, $S$ is a critical set if and only if 
+\begin{equation}\label{critical}
+ |N(v)\cap S|\ge f(v)\quad(v\notin S),\qquad
+ |N(v)\setminus S|< f(v)\quad(v\in S).
+\end{equation}
+Indeed these conditions give the all-one state in one synchronous update; it remains fixed because thresholds are positive. A zero threshold makes that fixed point impossible. The decision problem asks if some such $S$ satisfies $|S|\le k$.
+
+T. Marcilon and M. I. da Costa Silva, \emph{Parameterized complexity of the $f$-Critical Set problem}, Discrete Applied Mathematics 388 (2026), 222--236, DOI \href{https://doi.org/10.1016/j.dam.2026.03.040}{10.1016/j.dam.2026.03.040}, arXiv:\href{https://arxiv.org/abs/2511.11546}{2511.11546v4}, Theorem 18 provides a $k^{O(k^3)}$-time parameter factor. Their Section 5 explicitly notes potential improvements and the then-known $2^{\Omega(k)}$ ETH lower bound. Their Definition 8 and Definition 9 already identify forced-in, forced-out and residual sets used below; we credit these reductions.
+
+The separate kernel question of source Section 5 has already been answered by Zixuan He, \emph{No polynomial kernel for reversible critical sets parameterized by seed budget}, \href{https://worldresearchstate.com/research/papers/WRS-P005017/v/1/}{WRS-P005017-v1}, December 10, 2026, historical DOI 10.5281/zenodo.25029198. His result rules out polynomial kernels unless NP$\subseteq$coNP/poly, even on connected bipartite graphs of diameter four with positive thresholds at most the degree and vertex cover at most twice the budget. His support-seeding Set Cover gadget is the basis for our lower bound. We refine its size parameter from universe size to maximum set size, which need not be comparable, and couple it to an ETH reduction with groups of variables. His paper explicitly distinguishes the kernel obstruction from running-time lower bounds. No novelty is claimed for that kernel theorem or the gadget itself.
+
+\section{Deterministic upper bound}
+\begin{theorem}\label{upper}
+Reversible $f$-Critical Set is solvable deterministically in $2^{O(k^2)}|I|^{O(1)}$ time, where $|I|$ is the ordinary explicit input encoding length.
+\end{theorem}
+\begin{proof}
+Reject if any threshold is zero. Thresholds greater than $d(v)+1$ can be truncated to that value (the vertex never flips). We may assume $1\le k\le |V|$, since zero budget is immediately impossible for a nonempty graph with positive thresholds, and $k\ge|V|$ permits the all-one starting state. Empty graph is vacuously yes.
+
+As in the source, let $A=\{v:f(v)>k\}$, forced into every feasible seed set of budget $k$, and $C=\{v:d(v)-f(v)\ge k\}$, forced outside. For the latter, if it were seeded then at most $k$ neighbors could be seeded, leaving at least $f(v)$ inactive neighbors, contrary to \eqref{critical}. If $A\cap C\ne\varnothing$ or $|A|>k$, reject. Put $B=V\setminus(A\cup C)$, and write a possible solution as $A\cup T$ with $T\subseteq B$, $|T|\le k-|A|$. Every vertex of $B$ has $f(v)\le k$ and $d(v)-f(v)\le k-1$, hence $d(v)\le 2k-1$.
+
+For each $v\in V$ define a residual demand $r_v$ by
+\[
+ r_v=\begin{cases}
+ \max(0,d(v)-f(v)+1-|N(v)\cap A|),&v\in A,\\
+ \max(0,f(v)-|N(v)\cap A|),&v\notin A .
+ \end{cases}
+\]
+Let $R=\{v:r_v>0\}$. In any valid solution $A\cup T$, vertices in $A$ require at least $r_v$ neighbors in $T$ for stability, and vertices outside $A\cup T$ require at least $r_v$ neighbors in $T$ to activate. Vertices of $T$ need not satisfy their activation demand but instead must satisfy the seed stability condition of \eqref{critical}. For them $r_v\le f(v)\le k$. Counting incidences with chosen vertices in $T$, we obtain the necessary inequality
+\[
+ \sum_{v\in R}r_v
+ \le \sum_{v\notin T}|N(v)\cap T|+\sum_{v\in T} k
+ \le (2k-1)|T|+k|T|\le 3k^2.
+ \tag{2}
+\]
+Thus reject if (2) fails; otherwise there are at most $3k^2$ positive-demand coordinates, and
+\[
+ \prod_{v\in R}(r_v+1)\le 2^{\sum_{v\in R}r_v}\le 2^{3k^2}.
+ \tag{3}
+\]
+The inequality $r+1\le 2^r$ holds for each nonnegative integer $r$. This bound, rather than separately bounding each coordinate by $k$, is crucial to the running time.
+
+We use the standard \emph{random separation} framework of Cai, Chan and Chan (2006), derandomized with universal sets of Naor, Schulman and Srinivasan (1995). For $n_B=|B|$ and $p=\min(n_B,2k^2)$ there is an explicit deterministic family of red/blue colorings of $B$ of size $2^{O(p)}\operatorname{poly}(n_B)$ such that every prescribed coloring of any $p$ or fewer vertices is extended by a family member. More specifically, the usual universal set size is $2^p p^{O(\log p)}\log n_B$ with construction time linear up to parameter factors in the output size. For $n_B\le1$ use all colorings. The property for fewer than $p$ vertices follows by extending the prescription to any $p$ vertices. If $T$ is a solution, $T\cup(N(T)\cap(B\setminus T))$ has size at most $(1+2k-1)|T|\le 2k^2$. Thus some enumerated coloring makes every vertex of $T$ red and every neighbor of $T$ in $B\setminus T$ blue. Then $T$ is exactly a union of connected components of the red-induced subgraph of $G[B]$.
+
+Fix any such coloring (including ones not separating a solution) and let $\mathcal Q$ be all connected components of the red-induced graph. Different components are disjoint and have no edges between them in $G[B]$. A component $Q$ is eligible for selection if $|Q|\le k-|A|$ and
+\[
+ |N(v)\cap (A\cup Q)|\ge d(v)-f(v)+1 \qquad (v\in Q).
+ \tag{4}
+\]
+If selected, no other red component can affect its seed stability, so (4) is necessary and sufficient for all chosen vertices of $Q$ to remain active regardless of other selected components.
+
+For each eligible component define its cost $|Q|$ and a nonnegative contribution vector indexed by $R$:
+\[
+ w_v(Q)=\begin{cases}
+ r_v,&v\in Q,\\
+ |N(v)\cap Q|,&v\notin Q .
+ \end{cases}
+\]
+The first line signifies that choosing $v$ itself makes its activation demand redundant; its stability has already been checked by (4). For $v\in A$ the second line always applies, as it does for an unchosen vertex of $B\cup C$ outside all chosen components.
+
+Use a 0/1 knapsack DP over the eligible components; a state consists of the used budget $0\le b\le k-|A|$ and a vector $x_v\in\{0,\ldots,r_v\}$ for $v\in R$. Start at all zero. For each eligible component either skip it or, if budget permits, add $|Q|$ and update each coordinate by $x_v\mapsto\min(r_v,x_v+w_v(Q))$. Use previous-stage states for both transitions so each component is used at most once. Accept if some state reaches $x_v=r_v$ for all $v\in R$.
+
+For soundness, let $T$ be the union of the components selected in an accepting state. The total budget is correct and (4) ensures every selected $B$ vertex is stable. In each positive coordinate for an unselected vertex, the capped sum is actual neighbor count in $T$ capped at its demand, because selected components are disjoint. This ensures stability for $A$ and activation for all unseeded vertices. Zero-demand coordinates already satisfied the relevant condition from $A$; adding $T$ cannot hurt these inequalities. Thus \eqref{critical} holds. For completeness, choose a coloring separating an actual solution $T$; its connected red components are eligible by their stability and absence of other selected neighbors, so selecting them gives an accepting DP state. No need to guess the set of selected residual vertices separately, or to color vertices of $A$ or $C$.
+
+By (3), each DP has at most $(k+1)2^{3k^2}$ states, at most $n_B$ component stages, and polynomial per-transition work. Building components and their vectors takes polynomial time per coloring. There are $2^{O(k^2)}\operatorname{poly}(|I|)$ colorings, constructible within that bound. Multiplication gives $2^{O(k^2)}|I|^{O(1)}$; all arithmetic uses bounded integers and explicit graph counts. Witnesses can be obtained by storing predecessor choices. This completes the proof.
+\end{proof}
+
+\section{Matching ETH lower bound}
+\begin{theorem}\label{lower}
+Unless ETH fails, Reversible $f$-Critical Set has no algorithm of time $2^{o(k^2)}|I|^{O(1)}$. This holds on connected bipartite graphs of diameter at most four with $1\le f(v)\le d(v)$.
+\end{theorem}
+\begin{proof}
+We use the standard consequence of the Impagliazzo--Paturi--Zane Sparsification Lemma that satisfiability of CNF formulas with clauses of length at most three, with each variable occurring at most three times, cannot be solved in time $2^{o(N)}\operatorname{poly}(|\varphi|)$ under ETH, where $N$ is the variable count. To see the bounded-occurrence step, sparsify to formulas with $O(n)$ clauses, and replace each variable of occurrence count $d\ge2$ by $d$ separate occurrence copies $x_1,\ldots,x_d$, linking them by the cycle of implications $x_i\to x_{i+1}$ (indices cyclic). This is a cycle of two-literal clauses, and jointly they force all copies equal. Each copy occurs once in an original clause and once positively and once negatively in the implications, so at most three times. Variables with a single occurrence need no cycle, and unused variables can be deleted. The new variable and clause counts are linear in the sparse instance size; thus a subexponential solver contradicts ETH by the usual sparsification argument. Empty clauses and trivial cases are decided separately. We now take such a nontrivial bounded-occurrence input with $N\ge1$ variables, nonempty clauses and $O(N)$ clauses.
+
+Set $h=\lceil\sqrt N\rceil$, partition the variables into exactly $h$ nonempty groups of size at most $h$, and form a Set Cover instance. Its universe contains one marker per group, and one element per clause. For every group $i$ and every truth assignment $\alpha$ to that group's variables, create a set $F_{i,\alpha}$ containing marker $i$ and all clause elements having at least one literal on a variable of group $i$ that is satisfied by $\alpha$. These sets have size at most
+\[
+ D=3h+1,
+\]
+because each group has at most $3h$ variable occurrences. Every clause element and marker lies in at least one available set. The number of sets is at most $h2^h$; the construction can be explicitly generated in time $2^{O(h)}\operatorname{poly}(N)$. A global satisfying assignment gives a cover by one set from each group. Conversely a cover using at most $h$ sets has exactly one assignment from each group because markers are private to groups. Combining these disjoint group assignments satisfies every clause. Thus satisfiability is equivalent to a cover of budget $h$.
+
+Now apply the support gadget of He, but choose the support count by a bound on the maximum set size, \emph{not} by the universe size. This is the parameter saving relevant to the running-time lower bound. For clarity we give the full reduction with his strict threshold convention.
+
+Let $Z$ consist of $D+1$ support vertices, one candidate vertex per available set, and one vertex per universe element. The graph is bipartite with the candidate vertices on one side and the supports and elements on the other. Every candidate is adjacent to all support vertices and to precisely the elements in its set. Set target budget
+\[
+ K=D+1+h=4h+2.
+\]
+If there are at most $K$ candidate vertices, pad with empty-set candidates until their number $L$ equals $K+1$; otherwise let $L$ be their original number. Give each support threshold $L$, each candidate threshold $D+1$, and each element threshold one. The graph is simple and connected because every element has an incident candidate and all candidates meet all supports. Any two elements have distance at most four through their respective candidates and a shared support, and any other two vertices have distance at most three. The thresholds satisfy $1\le f(v)\le d(v)$: the support degree is $L$, every candidate has degree at least $D+1$, and every element has degree at least one.
+
+A cover of size $h$ gives seed set $Z$ together with its candidate vertices. Each unseeded candidate activates from all $D+1$ supports. Each seeded candidate stays active because it has at most $D$ unseeded neighbors (elements). Each element activates because it is covered. Every support remains active because the cover is nonempty (as the universe contains markers), so at least one adjacent candidate is active and the number of inactive neighbors is strictly less than $L$. Thus this seed set meets budget $K$ and satisfies \eqref{critical}.
+
+Conversely every critical set $S$ of size at most $K$ contains every support, since an unseeded support could not turn on with threshold $L>K$. At most $h$ other vertices are seeded. If an element is unseeded it requires a seeded incident candidate. If an element is seeded, threshold one means that all its neighbors must also be seeded to avoid deactivation, and its neighborhood is nonempty. Thus every element is covered by some seeded candidate; the padded empty sets can be discarded. At most $h$ original sets therefore cover the universe, yielding a satisfying assignment.
+
+The construction uses at most $2^{O(h)}\operatorname{poly}(N)$ written vertices, edges, threshold bits and time. Its vertex-cover number is at most $|Z|+|U|=O(N)=O(K^2)$; we do not claim the sharper linear vertex-cover bound of He's separate kernel reduction for this variant. Since $h=\lceil\sqrt N\rceil$, $K^2=\Theta(N)$. A target algorithm of time $2^{o(K^2)}|I|^{O(1)}$ would solve bounded-occurrence SAT in time $2^{o(N)}2^{O(\sqrt N)}\operatorname{poly}(N)=2^{o(N)}$, contrary to ETH. This is an exponential-time reduction in $\sqrt N$, not an assertion that the direct SAT reduction is polynomial in $N$; the subexponential reduction is exactly what is needed for the claimed ETH exponent.
+\end{proof}
+
+\section{Prior, checks and limitations}
+Theorems \ref{upper} and \ref{lower} establish the optimal order of the exponent in the seed budget for general reversible critical sets, conditional on ETH for the lower bound. They do not give a sharp numerical constant in that exponent, a new kernel lower bound, an approximation theorem, or a lower bound on planar graphs. In the strict subclass of Theorem \ref{lower}, the upper bound applies unchanged, so its exponent order is also matched.
+
+Prior credits: (i) the forced-seed and forced-out partition and original $k^{O(k^3)}$ algorithm belong to Marcilon--da Costa Silva; (ii) random separation is due to L. Cai, S. M. Chan and S. O. Chan, \emph{Random Separation: A New Method for Solving Fixed-Cardinality Optimization Problems}, IWPEC 2006, pp. 239--250, \url{https://www.cse.cuhk.edu.hk/~lcai/papers/rndspr.pdf}; (iii) near-optimal universal sets are due to M. Naor, L. J. Schulman and A. Srinivasan, \emph{Splitters and near-optimal derandomization}, FOCS 1995, \url{https://users.cms.caltech.edu/~schulman/Papers/splitters.pdf}; (iv) the sparsification lemma is due to R. Impagliazzo, R. Paturi and F. Zane, \emph{Which problems have strongly exponential complexity?}, JCSS 63 (2001), 512--530; (v) He WRS-P005017-v1 is explicitly credited for the underlying support gadget and separate kernel result. The proposed new parts are the capped residual product state bound with separated-component selection and the square-root grouping with bounded set size, giving matching quadratic exponents.
+
+Priority screen of December 24, 2026: direct source arXiv:2511.11546v4 verifies Thm18 and §5 runtime frontier. The direct WRS library (12,195 works) exact ID and Marcilon searches found only WRS-P005017-v1, whose paper was read through p.4 and explicitly states a kernel rather than running-time obstruction. Reversible critical set search had eight matches, the seven other unrelated to this problem. Direct AI Proof Watch (6,106 entries) exact ID, Marcilon and reversible critical set searches found no matches. Conventional searches for this problem, random separation and improved exponent retrieved original source and general techniques, not a competing exact runtime result. No claim of exhaustive priority or external validation.
+
+An author-side exact brute-force checker compared the residual DP over all red colorings with direct subset enumeration on all labelled undirected graphs through four vertices, all positive thresholds up to degree plus one, and budgets zero through the order, plus 1,200 random small graph/threshold/budget cases including zero thresholds. All 17,081 comparisons passed. This is a finite sanity check and not the general proof. Independent mathematical audit and any formal verification remain pending.
+\end{document}

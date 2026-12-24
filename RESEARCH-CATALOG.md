@@ -18,6 +18,26 @@ In the stated bounded-offspring positive-generator model, exact critical sqrt(n)
 
 Preserves feasibility, unit-job capacity, signed temporal differences and overlap/thickness with integer polynomial-size times; all exact, minimum, maximum and mixed common-window chains have XP algorithms. No arbitrary graph XP or new W-class claim. Internally audited; priority provisional.
 
+## [Reversible f-Critical Set: optimal quadratic runtime exponent](Graph-Theory/Marcilon-daCostaSilva-Critical-Set-Optimal-Quadratic-Exponent-20261224/README.md)
+
+Deterministic 2^{O(k²)}poly and matching ETH no 2^{o(k²)}poly, strict threshold connected bipartite diam4 lower. He prior kernel/support gadget credited, no kernel novelty. Exact one-step-critical scope. Internally independently audited; priority provisional.
+
+## [Probabilistic frame duals: complete convex-order characterization and exact W2 projection](Analysis/Chen-King-Shonkwiler-Probabilistic-Frame-Dual-Classification-Projection-20261224/README.md)
+
+All duals are convex-order spreads of deterministic duals; W2 support test and exact nearest law projection, all minimizers, ac uniqueness and nonunique discrete example. Prior pushforward and gluing credited; no extreme-point/infinite-dimensional/weak-closure claim. Internally independently audited; priority provisional.
+
+## [Discrete imitation dynamics: period two at arbitrarily small learning rates](Game-Theory/Griffin-Rajtmajer-Imitation-Convergence-Period-Two-20261224/README.md)
+
+Fixed 3×3 negative-semidefinite integer matrix and P3, strictly interior period-two orbit for each α∈(0,1); fully refutes 2019 Conj2, refutes uniform-threshold reading of Conj1 only. No fixed-init or unbiased RPS claim. Internally independently audited; priority provisional.
+
+## [Fault-Tolerant Path: sharp depth-two/depth-three threshold](Optimization/Bentert-Fomin-Golovach-Morelle-Fault-Tolerant-Path-Depth-Three-20261224/README.md)
+
+Poly length≤2 weighted, W[1]-complete length≤3 unit, first internal outdegree2 unique incidence pairs and deterministic ETH sqrt k. Generic depth3 hardness direct prior Biclique-core corollary, separately stronger general DAG result credited. Internally independently audited; priority provisional.
+
+## [Fixed abelian group-sum colouring: exact palette criterion and Problem3.5](Graph-Theory/Anholcer-Cichacz-Fixed-Abelian-Group-Sum-Colouring-Problem35-20261224/README.md)
+
+Answers 2016 Problem3.5 and parity-colouring criterion for arbitrary finite abelian fixed group; non-elementary groups precisely allow stated exceptional power-of-two χ. Source group-sum theorem, zero-sum lemma and separate infinite-palette prior credited. Internally independently audited; priority provisional.
+
 ## [Critical ideals: bounded twin diversity and five conjecture answers](Graph-Theory/Alfaro-Corrales-Valencia-Critical-Ideals-Twin-Diversity-Conjectures-20261224/README.md)
 
 Residue-field rank forces ≤2^k+k twin classes; C2.12 and C2.21 false all PID, C2.13 connected interpretation and C2.14 positive, finite obstructions older C5.5; log sharp order and tensor witnesses. Not C2.18 or all signed graphs. Internally independently audited; priority provisional.

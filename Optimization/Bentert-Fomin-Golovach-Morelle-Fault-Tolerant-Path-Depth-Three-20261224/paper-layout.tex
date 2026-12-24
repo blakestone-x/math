@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{4em}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A sharp path-length boundary for Fault-Tolerant Path on unit-cost acyclic digraphs}
+\author{Blake Stone\\AI-assisted research candidate}
+\date{December 24, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Fault-Tolerant Path asks for a minimum-cost subgraph retaining an $s$--$t$ path after arbitrary deletion of at most $k$ vulnerable arcs, with other arcs safe. We prove W[1]-completeness in the redundancy $k$ on simple unit-cost directed acyclic graphs whose $s$--$t$ paths have length at most three. Hardness already holds for four layers in which only middle arcs are vulnerable and each first internal vertex has exactly two outgoing arcs. The reduction from Clique has $k=d(d-1)-1$ for clique size $d$, excluding $f(k)|I|^{o(\sqrt{k})}$ time under ETH. Conversely, when all $s$--$t$ paths have length at most two, the problem is polynomial-time solvable even with arbitrary positive arc weights. General acyclic hardness and its stronger linear-in-$k$ exponent are treated in a separate companion. Generic depth-three hardness is also a direct corollary of the original authors' Biclique core. Here the distinct proposed contributions are the incidence outdegree-two/unique-pair restriction, deterministic ETH square-root exponent, W[1]-membership and polynomial algorithm at length two.
+\end{abstract}
+
+\section{Context and exact model}
+Bentert, Fomin, Golovach and Morelle, \emph{When does FTP become FPT?}, arXiv:2506.17008v1 \cite{bfgm}, Section 5, ask whether the known XP algorithm for Fault-Tolerant Path (FTP) on directed acyclic graphs can be improved to FPT in the redundancy $k$, or whether this parameterization is W[1]-hard. Their paper gives a Biclique-based W[1]-hardness construction on general graphs, Theorem 4. Its core directly gives generic depth-three hardness: orient the bipartite graph from its left part to its right part, make these middle arcs vulnerable, add safe arcs from $s$ to the left part and the right part to $t$, all costs one, set $k=d^2-1$ and $\ell=d^2+2d$. There must be at least $d^2$ active middle arcs and at most $2d$ selected outer arcs, forcing a balanced $K_{d,d}$ by the product bound on the two chosen vertex counts. This is a direct corollary of the original authors' method, not an independent generic depth-three hardness novelty. The companion manuscript \cite{companion} answers the unrestricted acyclic question with W[1]-hardness and an ETH lower bound excluding $f(k)|I|^{o(k)}$ even for unit-cost acyclic graphs; its construction has unbounded path length. We do not claim first hardness for general DAGs. We use a direct Clique incidence construction to establish the additional outdegree-two/unique-pair restriction and a deterministic ETH square-root exponent, and prove the membership and length-two tractability results.
+
+Formally an instance is a directed graph $D=(V,S\dot\cup U)$, where $S$ and $U$ are safe and vulnerable arcs respectively, distinct terminals $s,t$, a positive integer weight on each arc (unit costs when specified), and integers $k,\ell\ge0$. A feasible solution is a set of arcs $K$ with total weight at most $\ell$ such that for every $F\subseteq K\cap U$ with $|F|\le k$, the graph on arc set $K\setminus F$ contains a directed $s$--$t$ path. The cost is paid once for each selected arc. All hardness instances below are simple (no parallel arcs or loops). This is exactly the at-most-$k$ failure model on p.1 of \cite{bfgm}, not a model of exactly $k$ failures or uniform faults. Classical flow equivalence and XP for DAGs are due to Adjiashvili et al.\ \cite{ahms}. The length of a path means the number of arcs, not its cost.
+
+\section{Sharp complexity threshold}
+\begin{theorem}\label{main}
+On simple directed acyclic graphs each of whose $s$--$t$ paths has length at most three, unit-cost FTP is W[1]-complete parameterized by $k$. W[1]-hardness holds already for graphs with four layers $\{s\},A,B,\{t\}$, arcs only between consecutive layers, safe outer arcs, vulnerable middle arcs, and every vertex of $A$ having exactly two outgoing arcs. It holds even when the latter two arcs have distinct endpoints and no two vertices of $A$ have the same pair of outgoing neighbors. Under ETH these restricted instances have no $f(k)|I|^{o(\sqrt{k})}$ algorithm for any computable $f$.
+
+By contrast, on simple directed acyclic graphs in which every $s$--$t$ path has length at most two, FTP is polynomial-time solvable for arbitrary positive integer costs and arbitrary $k$.
+\end{theorem}
+
+\subsection*{Hardness}
+Use the standard W[1]-complete Clique problem on a simple undirected graph $G=(W,E)$ with target clique size $d$. Under ETH it has no $f(d)|W|^{o(d)}$ time algorithm \cite{chkx}; polynomial factors do not change this exponent statement. It suffices to treat $4\le d\le |W|$, as all excluded cases can be decided in polynomial time and mapped to fixed yes or no instances of the restricted FTP problem (for example the construction below from $K_4$ or from the edgeless graph on four vertices, both with target $d=4$). Let $m=\binom d2$. The layers are
+\[
+ A=\{a_e:e\in E\},\qquad B=\{b_v:v\in W\}.
+\]
+Add safe arcs $s\to a_e$ for all $e\in E$ and $b_v\to t$ for all $v\in W$. For each undirected edge $e=uv$, add the two vulnerable arcs $a_e\to b_u$ and $a_e\to b_v$. All arc costs are one. Set
+\[
+ k=2m-1=d(d-1)-1,\qquad \ell=3m+d.
+\]
+The construction is polynomial, has $|W|+|E|+2$ vertices and $3|E|+|W|$ arcs, and meets every restriction in the theorem. In particular the middle layer is the edge--vertex incidence graph of the original simple graph. No different edge nodes share the same pair of outneighbors.
+
+For a solution $K$, let
+\[
+ X=\{e:s\to a_e\in K\},\quad Y=\{v:b_v\to t\in K\},\quad x=|X|,\quad y=|Y|.
+\]
+Let $c$ be the number of selected middle arcs $a_e\to b_v$ with both $e\in X$ and $v\in Y$. Call these the active middle arcs. Each forms an $s$--$t$ path with the two selected safe outer arcs. Every $s$--$t$ path of $K$ is of this form. Thus $K$ withstands all at-most-$k$ vulnerable arc deletions exactly when $c\ge k+1=2m$: deleting all $c$ active middle arcs disconnects if $c\le k$, and otherwise at least one active middle arc survives. Chosen but inactive middle arcs cannot help, and need not be deleted from $K$ for the lower bounds below.
+
+If $G$ has a $d$-clique, choose its $m$ edge nodes, its $d$ vertex nodes, and all $2m$ incidences between these. Then $c=2m$ and the cost is $m+d+2m=\ell$, proving feasibility.
+
+Conversely a feasible $K$ has $c\ge2m$. Each chosen edge node supports at most two active incidences, so $2m\le c\le2x$ implies $x\ge m$. The unit-cost budget gives
+\[
+ x+y+c\le3m+d,\qquad x+y\le m+d,\qquad y\le d.
+\]
+A chosen edge node contributes at most one active incidence unless both of its original endpoints belong to $Y$, in which case at most two. Simplicity of $G$ bounds the number of edge nodes with both endpoints in $Y$ by $\binom y2$. It follows that
+\[
+ 2m\le c\le x+\binom y2\le m+d-y+\binom y2 .
+\]
+If $y<d$, then
+\[
+ m-\big(d-y+\tbinom y2\big)
+ =\frac{(d-y)(d+y-3)}2>0
+\]
+because $d\ge4$ and $y\ge0$. This contradicts the previous inequality. Thus $y=d$ and $x=m$. All $m$ selected edge nodes must contribute exactly two active incidences because $c\ge2m$ and $c\le2x=2m$. Hence they correspond to $m$ distinct edges within the $d$ vertices of $Y$, which is possible in a simple graph only when $Y$ is a clique. This proves both directions and W[1]-hardness.
+
+If a hypothetical algorithm ran in $f(k)|I|^{o(\sqrt k)}$, the polynomial-size reduction with $\sqrt{k}=\Theta(d)$ would solve Clique in $f'(d)|W|^{o(d)}$ time, contradicting the classical ETH lower bound. This is the ordinary deterministic ETH implication from Clique, not a randomized-ETH biclique lower bound. The exponent is weaker than the unrestricted-depth companion's $o(k)$ exclusion, but holds under the additional severe structural restrictions stated.
+
+\subsection*{Membership at length three}
+Recall the known flow equivalence: give vulnerable arcs capacity one and safe arcs capacity $k+1$. A set $K$ is feasible with respect to failures if and only if it supports an $s$--$t$ flow of value at least $k+1$. Indeed, a cut containing a safe arc has capacity at least $k+1$; a cut made entirely of vulnerable arcs has capacity at most $k$ precisely if removing that cut is a permitted disconnection. Conversely if a permitted failure disconnects $s$ from $t$, the set reachable from $s$ in the surviving subgraph has an outgoing cut of original arcs entirely contained in the failure set. By max-flow min-cut and integer capacities, a feasible set contains $k+1$ paths sharing no vulnerable arc, and their union remains feasible. No new claim is made for this equivalence. Since the digraph is acyclic, flow decomposition gives directed paths without cycles.
+
+When each $s$--$t$ path has at most three arcs, such a union contains at most $3(k+1)$ arcs. For clarity, construct a parameterized reduction to existential first-order model checking on a structure with universe $V$, binary predicates $S(u,v),U(u,v)$, and named terminals $s,t$. Write $r=k+1$. Existentially choose up to $2r$ internal positions for $r$ paths; use two dummy positions per path if fewer are needed. Enumerate the $3^r$ options of one-, two-, or three-arc lengths. For each option list the formal arc occurrences, directed from $s$ through the specified internal variables to $t$. Enumerate all partitions of these at most $3r$ arc occurrences into classes of identical ordered endpoint pairs. For each partition of at most $\ell$ classes, impose endpoint equality within each class and ordered-pair inequality between every two classes; ordered-pair inequality is a disjunction of endpoint inequalities. For a singleton class require its arc to satisfy $S\lor U$; for a class of size greater than one require $S$. Use the disjunction over all length choices and allowed partitions. Because each selected directed walk is in a DAG, it is a path (repeated vertices would give a directed closed walk, impossible). Every satisfying assignment therefore gives $r$ paths with no shared vulnerable arc and at most $\ell$ distinct arcs. Conversely any such union supplies a satisfying assignment by choosing the lengths and the actual equality partition. Unused dummy positions can be arbitrary, since $s,t$ exist. The formula length and construction time are bounded by a computable function of $k$ times a polynomial in the input size; comparing the number of classes to binary $\ell$ needs no dependence of formula length on $\ell$. Existential first-order model checking parameterized by formula length is W[1]-complete \cite{fg}. This establishes membership and hence W[1]-completeness. This does not claim membership for unbounded path length.
+
+\subsection*{Polynomial algorithm at length two}
+Enumerate the possible direct $s\to t$ arc and all directed paths $s\to v\to t$. In a simple digraph with distinct terminals, different such paths have disjoint arc sets. Every feasible subgraph may discard unused arcs, so it suffices to choose among complete paths. A path with no vulnerable arc survives every permitted failure; if at least one exists, the cheapest such path is an optimal candidate. A set of complete paths each containing at least one vulnerable arc is feasible exactly when it contains at least $k+1$ paths: otherwise fail one vulnerable arc per path, whereas $k$ failures cannot hit $k+1$ arc-disjoint paths. Choose the $k+1$ cheapest such paths when there are enough. Positive weights and disjoint arc sets imply this is optimal among solutions not containing a safe path, while no solution containing a safe path is cheaper than the cheapest safe path. Take the cheaper candidate if any, and compare to $\ell$. This is polynomial in the input size even for binary weights and $k$, since there are at most $|V|-1$ paths and insufficient candidate count can be detected without iterating up to $k$. This completes Theorem \ref{main}.
+
+\section{Prior-art scope and limitations}
+We credit the original FTP model, max-flow interpretation, general-graph Biclique hardness and directed-acyclic open question as above. The separate companion resolves the unrestricted acyclic question with a stronger exponent; generic depth-three hardness also follows directly from the original authors' Biclique method as explained in Section 1. This note concerns the additional first-internal-outdegree-two/unique-pair restriction, direct Clique ETH bound, W[1]-membership and tractable length-two boundary. The December 24, 2026 conventional search used the exact source identifier, author/title, DAG W[1]-hardness, layered depth-three FTP and incidence Clique reductions. It returned the original source and classical fault-tolerant path work, not this restricted characterization. Direct WRS public metadata screen of 12,195 records for the exact source identifier, title and authors found no match; direct AI Proof Watch exact-source scan also yielded none. The 2026 TCS journal landing-page and DOI were checked, but its full PDF was not accessible; Section 5's explicit question was directly verified in the arXiv version. No claim of external priority, peer review, or Lean verification. Fixed-$k$ arbitrary cyclic digraph complexity remains out of scope.
+
+\begin{thebibliography}{9}
+\bibitem{bfgm} M. Bentert, F. V. Fomin, P. A. Golovach, L. Morelle, \emph{When does FTP become FPT?}, Theoret. Comput. Sci. 1076 (2026), 115970, DOI 10.1016/j.tcs.2026.115970, \url{https://arxiv.org/abs/2506.17008v1}.
+\bibitem{ahms} D. Adjiashvili, F. Hommelsheim, M. M\"uhlenthaler, O. Schaudt, \emph{Fault-tolerant edge-disjoint $s$--$t$ paths -- beyond uniform faults}, SWAT 2022, LIPIcs 227, Article 5, \url{https://arxiv.org/abs/2009.05382}.
+\bibitem{companion} B. Stone, \emph{Fault-Tolerant Path is W[1]-hard on directed acyclic graphs}, companion AI-assisted research manuscript, December 24, 2026.
+\bibitem{chkx} J. Chen, X. Huang, I. A. Kanj, G. Xia, \emph{Strong computational lower bounds via parameterized complexity}, J. Comput. System Sci. 72 (2006), 1346--1367, DOI 10.1016/j.jcss.2006.04.007.
+\bibitem{fg} J. Flum, M. Grohe, \emph{Model-checking problems as a basis for parameterized intractability}, Logical Methods in Computer Science 1(1:2) (2005), DOI 10.2168/LMCS-1(1:2)2005, \url{https://arxiv.org/abs/cs/0502005}.
+\end{thebibliography}
+\end{document}

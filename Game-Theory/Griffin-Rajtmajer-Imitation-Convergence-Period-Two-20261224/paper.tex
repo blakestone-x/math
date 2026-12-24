@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Arbitrarily slow imitation can oscillate on a three-vertex path}
+\author{Blake Stone\\AI-assisted research candidate}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Griffin, Rajtmajer, Squicciarini and Belmonte (SIADS, 2019) conjecture that for each game matrix sufficiently slow proportional-success imitation always converges on a static network. They also conjecture convergence at sufficiently slow learning when the maximal set is eventually constant. We exhibit a single symmetric three-strategy game on a fixed undirected three-vertex path, for which every learning rate in $(0,1)$ admits a nonconstant orbit of exact period two with the same maximal set and imitation graph at every time. All mixed strategies stay a fixed positive distance from the simplex boundary, independently of the learning rate. Thus no positive learning-rate threshold uniform over initial configurations exists even for this fixed game and graph. The construction does not concern the separate unbiased cyclic-game almost-everywhere consensus question.
+\end{abstract}
+
+\section{Source model}
+Let $G$ be a finite simple undirected graph, with mixed strategy $x_i\in\Delta_d=\{x\in{\mathbb R}_{\ge0}^d:\sum_a x_a=1\}$ at each vertex $i$. For a fixed game matrix $A$, the additive payoff and excess payoff from a neighboring vertex are
+\[
+ P_i(x)=\sum_{j\sim i}x_i^{\mathsf T}Ax_j,\qquad
+ e_{ij}(x)=(P_j(x)-P_i(x))_+.
+\]
+When $s_i=\sum_{j\sim i}e_{ij}>0$, the update is
+\[
+ x_i'=(1-\alpha)x_i+
+ \alpha\frac{\sum_{j\sim i}e_{ij}x_j}{s_i},
+ \qquad 0<\alpha<1,
+\]
+and when $s_i=0$, $x_i'=x_i$. The directed imitation graph has arc $i\to j$ precisely when $e_{ij}>0$, and its maximal vertices (sinks) have no such arcs. This is the unweighted static-network case of equations (2)--(7) in Griffin et al. \cite{grsb}.
+
+Section 3.4 of the source preprint, p.~10, explicitly poses Conjecture 1 (weak convergence), asserting convergence toward a fixed point in the convex hull of the maximal strategies when the maximal set is eventually constant and the learning rate is sufficiently small. Conjecture 2 (strong convergence) asserts a positive threshold for each game matrix under which every trajectory converges. Its final discussion specifically asks for oscillating trajectories. The model is discrete-time; our counterexample is not a statement about the associated differential equation.
+
+\section{The counterexample}
+\begin{theorem}
+There exist a single symmetric negative-semidefinite integer game matrix $A\in\mathbb R^{3\times3}$ and a single connected undirected graph $G=P_3$ such that for each $\alpha\in(0,1)$ the update above has a nonstationary trajectory of exact period two. Every time step has the same two maximal vertices and identical imitation graph. All mixed-strategy coordinates on the trajectory are at least $1/16$.
+\end{theorem}
+\begin{proof}
+Use a three-vertex path with leaves denoted $-$ and $+$ and middle vertex $c$. Put
+\[
+ v=(1,-1,0)^{\mathsf T},\quad w=(-1,-1,1)^{\mathsf T},
+ \qquad A=-vv^{\mathsf T}-ww^{\mathsf T}
+ =\begin{pmatrix}-2&0&1\\0&-2&1\\1&1&-1\end{pmatrix}.
+\]
+In particular, $x^{\mathsf T}Ay=-(v^{\mathsf T}x)(v^{\mathsf T}y)-
+(w^{\mathsf T}x)(w^{\mathsf T}y)$.
+
+Let $b=1/4$ and, for the given $\alpha$, set
+\[
+ \eta=\sqrt{\frac{\alpha}{2-\alpha}}\in(0,1),\qquad
+ r=\frac{1+b\eta}{2},\qquad
+ \varepsilon=b^2\eta^2>0.
+\]
+For $t\in[-1,1]$ write
+\[
+ x(t)=\left(\frac{1-r+bt}{2},\
+                \frac{1-r-bt}{2},\ r\right)^{\mathsf T}.
+\]
+Thus $v^{\mathsf T}x(t)=bt$ and $w^{\mathsf T}x(t)=2r-1=b\eta$. Because $r\in(1/2,5/8)$, the first two coordinates are $(1-r\pm bt)/2\ge(3/8-1/4)/2=1/16$ and the third is at least $1/2$. These strategies are all strictly interior.
+
+Fix the leaves at $x_-=x(-1)$ and $x_+=x(1)$ and let the middle strategy be $x(t)$. The additive payoffs on the path are
+\[
+ P_-=-\varepsilon+b^2t,\quad
+ P_+=-\varepsilon-b^2t,\quad
+ P_c=-2\varepsilon.
+\]
+Consequently,
+\[
+ P_--P_c=\varepsilon+b^2t,\qquad
+ P_+-P_c=\varepsilon-b^2t.
+\]
+Throughout the open interval $|t|<\eta^2=\varepsilon/b^2$, both differences are strictly positive. Neither leaf imitates its only neighbor, while the center imitates both leaves. The imitation graph is exactly the two arcs $c\to-$ and $c\to+$, with fixed maximal set $\{-,+\}$.
+
+Using the affine dependence of $x(t)$ on $t$, the center's next scalar parameter is
+\begin{align*}
+ t'&=(1-\alpha)t+
+ \alpha\frac{(\varepsilon-b^2t)-(\varepsilon+b^2t)}{2\varepsilon}\\
+ &=\left(1-\alpha-\frac{\alpha b^2}{\varepsilon}\right)t
+ =\left(1-\alpha-\frac{\alpha}{\eta^2}\right)t=-t.
+\end{align*}
+The last equality follows from $\alpha/\eta^2=2-\alpha$. Thus the open scalar interval is forward invariant, and every $0<|t_0|<\eta^2$ gives the exact alternating sequence $t_n=(-1)^nt_0$. The center alternates between distinct interior mixed strategies and the leaves remain fixed. This proves the result.
+\end{proof}
+
+\section{Consequences, scope, and exact examples}
+The same matrix and network provide periodic orbits for every constant learning rate, however small. Thus the universal positive threshold claimed in Conjecture~2 does not exist. Conjecture~1 also fails with a threshold uniform over configurations for a fixed game and graph, even if the entire imitation graph, rather than merely its maximal set, is required to remain constant. Its wording does not specify whether the tentative threshold may depend on the initial maximal strategies; an initialization-dependent small-step assertion is not refuted by this argument. In particular the choices of leaves depend on $\alpha$; no single fixed initial configuration is claimed to oscillate for all $\alpha$.
+
+The mechanism is an unbounded effective gain: inside the invariant line the moving update targets a weighted average with effective slope $-b^2/\varepsilon$. Although each individual update is a convex combination, the proportions are state dependent and the slope diverges as the payoff gap $\varepsilon$ becomes small. A uniform learning rate alone does not control this gain. For fixed $\varepsilon$, the scalar map is a strict contraction for $0<\alpha<2/(1+b^2/\varepsilon)$ while in the interval, and the period-two case lies exactly on the boundary. This neither asserts global convergence at an initialization-dependent rate nor excludes other oscillation mechanisms.
+
+For completely rational witnesses with arbitrarily small rates, let $M\ge2$ be an integer and choose
+\[
+ \alpha=\frac{2}{M^2+1},\quad \eta=\frac1M,\quad
+ r=\frac{1+1/(4M)}2,\quad t_0=\frac1{2M^2}.
+\]
+All entries and payoff comparisons are rational and the preceding algebra is exact. For example, $M=2$ has $\alpha=2/5$, $r=9/16$, and center parameters $\pm1/8$, giving leaf strategies $(3/32,11/32,9/16)$ and $(11/32,3/32,9/16)$ and center strategies alternating between $(15/64,13/64,9/16)$ and $(13/64,15/64,9/16)$.
+
+No claim is made about robustness of this exact cycle to arbitrary perturbations, about almost-everywhere behavior, about the dynamic-topology model, or about the separate unbiased cyclic-game conjecture in Section 3.6.2. Here the game is symmetric, not zero-sum.
+
+\section{Literature and verification}
+The source equations, conjectures and scope were checked in arXiv:1903.11429v1 (March 2019), pp.~3--4 and 10, and the journal bibliographic record DOI:10.1137/16M109675X. The literature search on December 24, 2026 using the exact source title, arXiv ID, author names, imitation dynamics, convergence and oscillating counterexamples located the original paper and related imitation models, but no exact prior counterexample to these two conjectures. The directly searched WRS catalogue (12,195 papers) and AI Proof Watch catalogue (6,106 contributions) each returned zero on the specific terms imitation dynamics and Rajtmajer. This is a provisional priority search, not proof of novelty. A rational arithmetic check of the actual update is supplementary to the analytic proof. Independent cold audit and formal verification remain pending; no external acceptance is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{grsb}
+C. Griffin, S. Rajtmajer, A. Squicciarini and A. Belmonte.
+Consensus and Information Cascades in Game-Theoretic Imitation Dynamics with Static and Dynamic Network Topologies.
+\emph{SIAM Journal on Applied Dynamical Systems}, 18(2), 2019.
+\href{https://doi.org/10.1137/16M109675X}{doi:10.1137/16M109675X};
+\href{https://arxiv.org/abs/1903.11429}{arXiv:1903.11429}.
+\end{thebibliography}
+\end{document}
