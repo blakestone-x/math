@@ -1,0 +1,135 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Thick patterns characterize bounded mixed page number without a degree restriction}
+\author{Research review candidate}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Haun, Merker and Pupyrev (STACS 2025; arXiv:2412.12786v2, October 2026) prove that excluding two prescribed thick patterns bounds mixed page number for ordered graphs of bounded degree, and leave the unrestricted-degree case open. We give a degree-free proof. For a separated ordered bipartite graph, consider all axis-parallel rectangles containing both a strict increasing and a strict decreasing edge sequence of size $k$. If many such rectangles have pairwise disjoint projections on both axes, the Erd\H{o}s--Szekeres theorem exhibits a forbidden thick pattern. Applying Tardos's transversal theorem for separated 2-intervals gives a bounded grid excluding one of the two strict patterns in each cell, yielding $O(k^5)$ mixed pages. We give a complete transfer through stack-only interval quotients and the original authors' greedy interval hierarchy. This proves an $O(k^8\log k)$ degree-free bound for general ordered graphs excluding both $k$-thick patterns. In particular it resolves the outstanding qualitative characterization in the affirmative. The order is prescribed; no claim is made about an exact finite obstruction set for a fixed number of pages.
+\end{abstract}
+
+\section{Definitions, scope and earlier results}
+All graphs are finite and simple, endowed with a total vertex order. Edges $uv$ with $u<v$ and $xy$ with $x<y$ cross if $u<x<v<y$ or $x<u<y<v$; they nest if $u<x<y<v$ or $x<u<v<y$. These are strict relations on four distinct vertices. Shared endpoints do not form either conflict. A stack forbids crossings, a queue forbids nestings; the mixed page number $\operatorname{mn}(G)$ is the fewest total pages of the two kinds partitioning the edge set in the given order. The stack number $\operatorname{sn}(G)$ uses only stacks. A $k$-twist is a set of $k$ pairwise crossing edges, and a $k$-rainbow a set of $k$ pairwise nesting edges. A $k$-thick twist is a set of $k$ vertex-disjoint $k$-rainbows whose edges cross pairwise between distinct rainbows. A $k$-thick rainbow consists of $k$ vertex-disjoint $k$-twists whose edges nest pairwise between distinct twists. Having either forces at least $k$ mixed pages: each page covers at most $k$ of its $k^2$ edges, because within the groups one page type covers at most one edge and the other may cover a whole group but cannot cover two groups.
+
+An ordered bipartite graph is separated if its two parts occur in two successive blocks in the order. As in Haun--Merker--Pupyrev \cite{HMP}, all patterns refer to the prescribed ordering and are subgraphs, not induced subgraphs. Their qualitative Open Problem 3 asks for a characterization of bounded mixed page number by bounded forbidden patterns. Their Theorems 7--9 in the expanded arXiv:2412.12786v2 prove the thick-pattern characterization for separated matchings, general matchings, and bounded-degree ordered graphs. The text before Lemma 20, Lemma 21 and the concluding discussion explicitly identify the missing arbitrary-degree case, particularly the separated case. We fill that case and give a complete lift through their credited interval-quotient framework. We do not claim an exact finite obstruction set for each number of pages (the source proves such a characterization fails in general), or an algorithm for optimizing over all vertex orders.
+
+\begin{theorem}\label{main}
+Fix an integer $k\ge2$. If an arbitrary ordered simple graph contains neither $k$-thick pattern, then
+\[
+\operatorname{mn}(G)\le D_k\bigl(1+8(k-1)(2k-1)F_k\bigr),
+\tag{1}
+\]
+where
+\[
+b_k=2(k-1)^2,\quad
+F_k=b_k+(k-1)(b_k+1)^2,\quad
+D_k=\left\lceil14(k+1)\log_2(k+1)\right\rceil .
+\]
+In particular the bound is $O(k^8\log k)$, independent of degree and order length. In the separated case one has the sharper bound $\operatorname{mn}(G)\le F_k=O(k^5)$.
+\end{theorem}
+For $k=1$ both prohibited patterns are single edges, so the graph has no edges and mixed page number zero. The theorem and the direct lower bound on thick patterns establish the desired characterization in both directions for every family of ordered graphs: bounded mixed page number if and only if bounded maximum thickness of these patterns.
+
+\section{Separated graphs: a rectangle stabbing proof}
+Represent a separated bipartite graph with parts $A$ then $B$ as points $(x,y)$ for its edges, with $x$ the rank of the endpoint in $A$ and $y$ the rank of the endpoint in $B$. These ranks are integer and may occur repeatedly among different points, but each pair represents at most one edge. Strict increases in both coordinates correspond exactly to crossings, and strict increase in $x$ and strict decrease in $y$ correspond exactly to nestings. In particular a strict monotone sequence of length $k$ on the grid is a genuine $k$-twist or $k$-rainbow with all endpoints distinct.
+
+Call a closed axis-parallel rectangle bad if it contains both an increasing sequence of length $k$ and a decreasing sequence of length $k$, with both kinds strict in each coordinate. Consider the finite family of such rectangles whose defining coordinates are ranks of vertices of the corresponding parts. This is sufficient since any bad rectangle contains the closed bounding rectangle of a union of witnessing edge sequences, which has such integer coordinates and is itself bad.
+
+For a bad rectangle $R=I_x\times I_y$, associate one separated 2-interval $I_x\cup I_y$ on two disjoint parallel lines, with $I_x$ on the first line and $I_y$ on the second. These are ordinary nonempty closed intervals on their respective lines. A collection of pairwise disjoint separated 2-intervals corresponds to rectangles whose $x$-projections are pairwise disjoint and whose $y$-projections are pairwise disjoint. Disjointness includes endpoints: the closed intervals cannot even touch. The packing number $\nu$ of these 2-intervals is at most $(k-1)^2$.
+
+To prove this bound, suppose instead that there are $(k-1)^2+1$ disjoint projection pairs. Order their rectangles by increasing $x$-projection. Their $y$-projections are all disjoint and so totally ordered. Erd\H{o}s--Szekeres gives $k$ rectangles in increasing or decreasing $y$ order. In the increasing case, choose an internal decreasing $k$-sequence in each rectangle. Between different rectangles both coordinate orders agree strictly, so all edges of different chosen rainbows cross. Within one rectangle the chosen edges nest. All selected endpoints across rectangles are distinct due to disjoint projections, hence the result is a $k$-thick twist. In the decreasing case choose an internal increasing $k$-sequence from each rectangle. Between rectangles all edges nest, and within rectangles all edges cross; this is a $k$-thick rainbow. Both contradict the hypothesis. This proves the claimed bound on $\nu$.
+
+Tardos's classical exact separated 2-interval transversal theorem \cite[Theorem 1.2]{Tar} states that the number of points sufficient to meet every member of a finite family of separated 2-intervals is at most twice its packing number. Apply it to the above family. There are at most $2(k-1)^2=b_k$ piercing points in total on the two lines. Use the points on the first line as vertical grid cuts at their $x$ coordinates, and points on the second line as horizontal grid cuts at their $y$ coordinates. Every bad rectangle meets at least one of these cuts, including possible contact with its boundary. Multiple repeated piercing coordinates are redundant and may be omitted. If there are $a$ vertical and $c$ horizontal cuts, then $a+c\le b_k$.
+
+An edge-point lying exactly on a vertical cut shares its left endpoint with all other edge-points on that cut. It can therefore be put into one stack, or one queue, with all those edge-points; a cut through a noninteger rank has no such edges. The same holds for horizontal cuts via their common right endpoint. Assign all boundary points to at most $a+c$ pages, processing cuts in some order and assigning any edge on multiple cuts to the first that covers it. These pages contain stars and hence no crossing or nesting conflicts.
+
+It remains to cover the edges in the open cells between cuts. There are at most $(a+1)(c+1)\le(b_k+1)^2$ cells, including unbounded outer cells if needed. No such cell can contain both a strict increasing $k$-sequence and a strict decreasing $k$-sequence: their closed integer bounding rectangle would still lie within that open cell, disjoint from every cut, contradicting the piercing property. Thus each cell either lacks a $k$-twist or lacks a $k$-rainbow.
+
+For a cell with no $k$-twist, define the strict partial order $p<q$ when both coordinates increase strictly; its chains are exactly the crossing sets in the separated order. Assign a point the maximum length of a chain ending at it. Equal-rank points are incomparable, so the rank classes are stacks; there are at most $k-1$ classes. For a cell with no $k$-rainbow use the strict order increasing in $x$ and decreasing in $y$, obtaining at most $k-1$ queues by the same rank argument. These constructions are valid with arbitrary coordinate ties: any actual conflict is strict and therefore goes between different ranks. Use disjoint page labels for all cells, allowing either type independently. The total number of pages is at most
+\[
+a+c+(k-1)(a+1)(c+1)\le b_k+(k-1)(b_k+1)^2=F_k .
+\tag{2}
+\]
+If the bad family is empty, no cuts are needed and the whole grid admits the same single-cell argument. This proves the separated assertion without imposing any degree bound.
+
+\section{A stack-only quotient transfer}
+We now adapt the interval-quotient framework of Haun--Merker--Pupyrev \cite[Lemma 20]{HMP}. Their complete framework also handles queue pages of the quotient. Only pure stack quotients are needed in the final hierarchy, so we give the following independent explicit stack-only argument, taking care with shared endpoints.
+
+For a partition $\mathcal I$ of the ordered vertices into consecutive intervals, let $H=G/\mathcal I$ be the simple quotient with one vertex per interval in their induced order, adjacency whenever at least one original edge joins distinct intervals, and with loops removed and parallel adjacencies coalesced. Let $G_{\rm int}$ be the subgraph of $G$ consisting of all original edges whose endpoints belong to one interval.
+
+\begin{lemma}\label{transfer}
+If $G$ has neither $k$-thick pattern and $H$ has a pure stack layout on $\ell$ pages in its inherited order, then
+\[
+\operatorname{mn}(G)\le
+\operatorname{mn}(G_{\rm int})+8\ell F_k(2k-1).
+\tag{3}
+\]
+\end{lemma}
+\begin{proof}
+Fix a page of the quotient. Its graph is outerplanar, as placing the vertices on a convex polygon and drawing the noncrossing chords gives an outerplanar embedding. Every finite simple outerplanar graph is 2-degenerate (for example, augment to a maximal outerplanar graph and use an ear of its triangulation, and apply the same property to subgraphs). The degeneracy order orients its edges acyclically with outdegree at most two. Distinguish each vertex's at most two outgoing edges by labels 1 and 2. Each label class is an undirected forest: if it contained an undirected cycle, acyclicity of the orientation gives a source in the induced orientation of that cycle, requiring two outgoing edges of the same label, impossible. Root each tree of these two forests and divide its edges by the parity of the depth of their parent endpoint. Each parity class is a star forest whose stars are vertex-disjoint within the class (a center is a parent at one parity and its leaves are at the opposite parity). Split these star forests by whether the leaf is to the left or to the right of the center in the given order. Each class is a disjoint union of one-sided stars. We have used at most $2\cdot2\cdot2=8$ classes of quotient edges, every class still on the same noncrossing page.
+
+Fix one such class and lift its quotient edges, taking all original edges between the corresponding pairs of intervals. The case where centers are to the left follows by reversing the entire order, which preserves both conflict relations and all thick patterns. Assume each center is to the right of its leaves. Within a star, all lifted edges join the single center interval to a union of intervals lying strictly to its left. Consequently they form a separated ordered bipartite subgraph, and by (2) admit a mixed layout with at most $F_k$ pages. Add empty pages if needed to use at most $F_k$ indexed stack and $F_k$ indexed queue slots, keeping the total bound immaterial for this step.
+
+Two lifted edges belonging to distinct quotient stars use four distinct original intervals because the quotient stars are vertex-disjoint. A crossing of the original edges would then imply a crossing of their corresponding four distinct quotient endpoints, which is forbidden on the chosen stack page. Thus no such pair crosses. In particular stack slot $j$ may be reused across every star, for all $j$, costing at most $F_k$ total stacks.
+
+For the queue slots of the separated layouts, fix one index and collect the edges $Q$ assigned to it in all stars. Within a star the edges in $Q$ are nonnesting, but may share endpoints. On that star's separated grid define $r(e)$ to be the maximum length of a strict increasing sequence ending at $e$ (both endpoints increase strictly). Let $Q_{\rm small}$ comprise all edges with $r(e)\le k-1$ in their own stars. By rank coloring within each star and noncrossing between different stars, this whole set admits $k-1$ stacks using the rank as color.
+
+We claim the remaining edges $Q_{\rm big}$ admit $k-1$ queues. Suppose instead there is a $k$-rainbow of them, with edges $e_1,\dots,e_k$ ordered from outermost to innermost. They must belong to distinct stars because within each star $Q$ is nonnesting. Each $e_i$ has $r(e_i)\ge k$ and therefore is the last edge of a genuine $k$-twist $T_i$ in its own star, with every edge of $T_i$ having left endpoint at most the left endpoint of $e_i$. All right endpoints of $T_i$ lie in that star's single center interval. We show that each $T_i$ nests strictly over all edges of $T_j$ for $i<j$.
+
+Write $e_i=(x_i,y_i)$ and $e_j=(x_j,y_j)$ in vertex positions. Since they nest, $x_i<x_j<y_j<y_i$. Their right endpoints are in distinct center intervals, so every right endpoint of $T_j$ is strictly before every right endpoint of $T_i$. Moreover, every right endpoint of $T_j$ is after $x_j$ (its left endpoint lies in a leaf interval strictly before its center interval). Let $f\in T_j$ have left endpoint $u$. It cannot lie in the same interval as $x_i$ because the stars are vertex-disjoint in the quotient. If $u<x_i$, then
+\[
+u<x_i<x_j<\text{right}(f)<y_i,
+\]
+giving a crossing of $f$ and $e_i$, which cannot occur between distinct quotient stars. Thus $u>x_i$. For every $g\in T_i$ its left endpoint is at most $x_i$, by the increasing-chain construction. We have shown for each pair of such $g,f$ that
+\[
+\text{left}(g)<\text{left}(f)<\text{right}(f)<\text{right}(g).
+\]
+This is strict nesting. Within each $T_i$ the chosen edges strictly cross and have distinct endpoints; across stars the disjoint original intervals prevent any shared endpoint. The union of the $k$ twists is therefore a forbidden $k$-thick rainbow. This proves that $Q_{\rm big}$ has no $k$-rainbow.
+
+For arbitrary ordered graphs the strict nesting relation, oriented from containing interval to contained interval, is a transitive irreflexive relation. Its chains are strictly nested edge sets. As earlier, coloring by longest chain rank gives at most $k-1$ queues when there is no chain of length $k$. Thus $Q_{\rm big}$ has the asserted layout even with shared endpoints. This is the needed correction to any argument that simply takes the first $k-1$ edges of an arbitrary separated queue, which need not themselves form a twist.
+
+For this queue index we use $(k-1)$ stacks and $(k-1)$ queues. There are at most $F_k$ queue indices across the stars. Including the pure stack slots, this class of one-sided stars costs at most $F_k+2(k-1)F_k=(2k-1)F_k$ pages. Repeating for the at most eight classes and the $\ell$ quotient pages, always using disjoint page labels, covers every edge joining distinct intervals. Add $\operatorname{mn}(G_{\rm int})$ pages for the internal edges. This gives (3).
+\end{proof}
+
+\section{The original greedy hierarchy, with unrestricted degrees}
+We apply the greedy interval hierarchy from Haun--Merker--Pupyrev \cite[Lemma 21]{HMP}; all steps below use only stack layouts of the appropriate quotients. First recall a known bound on the stack number in a fixed vertex order. The crossing graph whose vertices are the edges and whose adjacencies are crossings is a circle graph. If edges share endpoints, split each original vertex into consecutive chord endpoints, first the left-going endpoints and then the right-going endpoints, ordering each set by decreasing opposite endpoint. Edges which originally shared an endpoint now either nest (when their opposite endpoints are to the same side) or are disjoint (opposite sides), so do not cross. Edges on four distinct original vertices retain their crossing relation. Placing the resulting ordered endpoints on a circle realizes the crossing graph by chords with distinct endpoints. Its clique number equals the largest twist. Davies \cite{Dav} proves that a circle graph of clique number $\omega\ge2$ has chromatic number at most
+\[
+2\omega\log_2\omega+2\omega\log_2(\log_2\omega)+10\omega
+\le14\omega\log_2\omega .
+\]
+If the clique number is at most one, a single color suffices (zero for an empty graph). Hence every ordered graph with no $(k+2)$-twist has stack number at most $D_k$ as defined in Theorem \ref{main}.
+
+Start with $H_1=G$ and the trivial ordered singleton partition $\mathcal I_0$ of original vertices. At stage $i$, if $H_i$ has no $(k+1)$-twist, use its whole vertex set as one final interval and stop. Otherwise partition its ordered vertex sequence greedily into consecutive intervals: start at the earliest unused vertex and terminate the interval at the first point when the induced interval contains a $(k+1)$-twist, or at the end of the vertex order if no such extension exists. Every interval except possibly the last contains a $(k+1)$-twist. No interval contains a $(k+2)$-twist: before its last vertex was included it had no $(k+1)$-twist, whereas deleting the at most one edge using that last vertex from a hypothetical $(k+2)$-twist would give a $(k+1)$-twist before inclusion. The last interval when unfinished has no $(k+1)$-twist by construction. The final single interval at a stopping stage also has no $(k+1)$-twist. Denote the partition at stage $i$ by $\mathcal J_i$ on $H_i$ and the corresponding merged original intervals by $\mathcal I_i$ on $V(G)$. Set $H_{i+1}=H_i/\mathcal J_i=G/\mathcal I_i$; quotient loops are discarded and parallel adjacencies coalesced, so composition of consecutive contractions gives this equality.
+
+The process stops by stage $k$. Suppose to the contrary that $H_1,\dots,H_k$ all contain a $(k+1)$-twist. At stage $k$, choose such a twist, writing the endpoints in the order
+\[
+u_1<\cdots<u_{k+1}<v_1<\cdots<v_{k+1}
+\]
+with edges $u_jv_j$. The first $k$ edges form a $k$-twist, all spanning strictly over the vertex $u_{k+1}$. Since this vertex is not last, it corresponds to a completed interval of $\mathcal J_{k-1}$ containing a $(k+1)$-twist of $H_{k-1}$. Repeat inside that interval: take the first $k$ edges of this twist and use its $(k+1)$st left endpoint to select an interval in $H_{k-2}$, again completed because this endpoint has vertices after it in $H_{k-1}$. Continue through $H_1$. Every selected quotient twist can be lifted to original edges by taking arbitrary representatives of its quotient adjacencies. Within a chosen twist the intervals for its $2k$ distinct endpoints are disjoint and ordered, so its lifted edges give a true original $k$-twist. At each higher level all selected edges have their endpoint intervals strictly on either side of the selected interior interval; consequently every edge chosen at a lower level nests strictly inside each selected higher-level edge, with no shared endpoint. There are $k$ selected $k$-twists at these levels, yielding a forbidden $k$-thick rainbow in $G$. This contradiction proves the bound on the number of stages, and does not require $G$ to be a matching.
+
+Let $G_i$ be the subgraph of $G$ consisting of exactly those edges with both endpoints in one interval of $\mathcal I_i$. At stage 1, every such interval has no $(k+2)$-twist and edges from distinct intervals cannot cross, so the same $D_k$ stack labels cover all of $G_1$. Thus $\operatorname{mn}(G_1)\le D_k$.
+
+For every later stage $i$, the quotient $G_i/\mathcal I_{i-1}$ consists of subgraphs of $H_i$ induced by the disjoint consecutive intervals $\mathcal J_i$ (indeed these are exactly their internal quotient adjacencies). None has a $(k+2)$-twist, and no crossing spans different intervals, so this quotient also admits a pure stack layout on at most $D_k$ pages. The edges of $G_i$ contained in one interval of $\mathcal I_{i-1}$ are precisely the edges of $G_{i-1}$; this uses that $\mathcal I_{i-1}$ refines $\mathcal I_i$. Since the forbidden pattern property is hereditary under edge deletion, apply Lemma \ref{transfer} to $G_i$ and $\mathcal I_{i-1}$:
+\[
+\operatorname{mn}(G_i)\le
+\operatorname{mn}(G_{i-1})+8D_k F_k(2k-1).
+\]
+This is the promised stack-only invocation of the quotient transfer. At the final stage $t\le k$ all original vertices lie in the single final interval and $G_t=G$. Iterating the inequality gives
+\[
+\operatorname{mn}(G)\le D_k+8(t-1)D_kF_k(2k-1)
+\le D_k\bigl(1+8(k-1)(2k-1)F_k\bigr).
+\]
+Since $D_k=O(k\log k)$ and $F_k=O(k^5)$, this is $O(k^8\log k)$. The empty graph and graphs with fewer than $2k$ vertices are included (empty edge sets trivially use zero pages). This completes the proof of Theorem \ref{main}.
+
+\section{Attribution and remaining uncertainty}
+The rectangle-stabbing argument is the new central contribution candidate. The 2-interval transversal theorem, Erd\H{o}s--Szekeres theorem, outerplanarity and simple chain-rank colorings are classical. Davies's circle coloring bound is credited. The greedy quotient hierarchy is expressly the construction of \cite{HMP}, as is the general one-sided-star quotient strategy; our stack-only transfer uses strict-chain ranks to verify the case with shared endpoints. Conventional primary literature searches and the direct December 24, 2026 WRS catalog search found no exact earlier unrestricted-degree resolution. The October 2026 expanded source itself identifies this question as open. Absolute priority remains provisional. The present manuscript is a candidate complete proof for independent audit; no Lean verification or external mathematical acceptance is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{HMP} D. Haun, L. Merker, S. Pupyrev, Forbidden Patterns in Mixed Linear Layouts, STACS 2025, DOI \href{https://doi.org/10.4230/LIPIcs.STACS.2025.45}{10.4230/LIPIcs.STACS.2025.45}; expanded \href{https://arxiv.org/abs/2412.12786}{arXiv:2412.12786v2}, 26 October 2026, particularly Theorems 7--9 and Lemmas 20--21.
+\bibitem{Tar} G. Tardos, Transversals of 2-Intervals, a Topological Approach, Combinatorica 15 (1995), 123--134, Theorem 1.2; \href{https://www.renyi.hu/~tardos/2int.pdf}{author PDF}.
+\bibitem{Dav} J. Davies, Improved bounds for colouring circle graphs, \href{https://arxiv.org/abs/2107.03585}{arXiv:2107.03585}.
+\end{thebibliography}
+\end{document}

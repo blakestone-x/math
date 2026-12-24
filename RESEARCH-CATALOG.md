@@ -18,6 +18,10 @@ In the stated bounded-offspring positive-generator model, exact critical sqrt(n)
 
 Preserves feasibility, unit-job capacity, signed temporal differences and overlap/thickness with integer polynomial-size times; all exact, minimum, maximum and mixed common-window chains have XP algorithms. No arbitrary graph XP or new W-class claim. Internally audited; priority provisional.
 
+## [Degree-free thick-pattern characterization of bounded mixed page number](Graph-Theory/Haun-Merker-Pupyrev-Thick-Patterns-Degree-Free-20261224/README.md)
+
+Answers Haun–Merker–Pupyrev Open Problem 3: arbitrary ordered graphs excluding the two k-thick patterns have O(k^8 log k) mixed page number, independent of maximum degree. Tardos separated 2-interval theorem and source hierarchy credited; no exact fixed-page obstruction or free-order claim. Internally independently audited; priority provisional.
+
 ## [Singleton temporal min-max reachability ordering: FPT by treewidth and threshold](Optimization/Enright-Meeks-Skerman-Temporal-Ordering-Conjecture1-20261224/README.md)
 
 Answers Enright–Meeks–Skerman Conjecture 1 via a bounded-treewidth local-comparison MSO structure and constructive ordering; directed extension without indegree bound, stated singleton/simple cases. Unrestricted tree complexity remains open. Internally independently audited; priority provisional.
