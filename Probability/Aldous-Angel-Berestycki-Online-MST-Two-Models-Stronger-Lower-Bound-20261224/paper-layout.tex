@@ -1,0 +1,135 @@
+\documentclass[11pt]{article}
+\setlength{\emergencystretch}{4em}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\title{A stronger asymptotic lower bound for both online spanning-tree models}
+\author{Research candidate for independent audit}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We strengthen the asymptotic lower bound for the optimal online minimum spanning-tree problem of Aldous, Angel and Berestycki to $1+\sqrt3/2=1.866025\ldots$ in both their Poisson model and their original one-offer random-order model. The argument uses a two-variable potential depending on the reciprocal-size sum and component count, with an approximate subsolution inequality uniform over all partitions. Combined with the independently proved upper bound $4(\log2)^2=1.921812\ldots$, this confines the conjectured limit to a short interval. No limit existence or exact value is claimed.
+\end{abstract}
+\section{The bound}
+The models are exactly those in \cite{AAB,OP}. For each unordered vertex pair, either offers occur as a unit-intensity Poisson point process on $[0,1]\times[0,\infty)$, or the edge is offered once in random order with independent uniform weight. In either case an admissible online strategy constructs a spanning tree almost surely with irrevocable accept/reject choices. Let $c_n^{\rm Pois},c_n^{\rm ord}$ be the optimal expected costs.
+
+\begin{theorem}
+Both models satisfy
+\[
+\liminf_{n\to\infty} c_n\geq1+\frac{\sqrt3}{2}.
+\]
+\end{theorem}
+
+\section{An approximate subsolution}
+For a forest partition $\Pi$ with $m$ components of positive integer sizes $x_1,\ldots,x_m$, let
+\[
+S=\sum_i\frac1{x_i},\quad u=S/n,\quad v=m/n,\quad
+\gamma=1-\frac{\sqrt3}{2}.
+\]
+Cauchy--Schwarz gives $m^2\leq nS$, hence $u\geq v^2$; also $0<u,v\leq1$. Define
+\[
+G(\Pi)=2u-\gamma v^2-\frac{2-\gamma}{n^2}.
+\tag{1}
+\]
+In particular $G\geq(2-\gamma)(v^2-n^{-2})\geq0$, with equality at the connected partition. At the singleton partition $G=(2-\gamma)(1-n^{-2})$. For a merge of components of sizes $x,y$, set
+\[
+d(x,y)=\frac1x+\frac1y-\frac1{x+y},\qquad
+\Delta_{ij}=G(\Pi)-G(\Pi^{ij})=
+\frac{2d(x_i,x_j)-2\gamma v}{n}+\frac{\gamma}{n^2}.
+\tag{2}
+\]
+We do not require this decrement to be nonnegative.
+
+Put $A=\sum_{i<j}x_ix_jd(x_i,x_j)^2$,
+$B=\sum_{i<j}x_ix_jd(x_i,x_j)$, and
+$C=\sum_{i<j}x_ix_j$. By expanding the reciprocal expressions,
+\begin{align*}
+A&=nS-m+\sum_{i<j}\frac{x_ix_j}{(x_i+x_j)^2}
+\leq n^2(u+v^2/8),\\
+B&=\sum_{i<j}\left(x_i+x_j-\frac{x_ix_j}{x_i+x_j}\right)
+\geq\tfrac34n(m-1)=\tfrac34n^2v-\tfrac34n,\\
+C&\leq n^2/2 .
+\end{align*}
+The first uses the bound $1/4$ on each last term, the second the inequality $xy/(x+y)\leq(x+y)/4$.
+
+Since $d$ and $v$ are uniformly bounded, the squared contribution of the last term of (2) and its cross term with the leading term contribute at most $O(1/n)$ to $\frac12\sum_{i<j}x_ix_j\Delta_{ij}^2$, uniformly over all partitions: individual cross terms are $O(n^{-3})$, summed with total weight $C=O(n^2)$. Thus
+\begin{align*}
+\frac12\sum_{i<j}x_ix_j(\Delta_{ij})_+^2
+&\leq\frac12\sum_{i<j}x_ix_j\Delta_{ij}^2\\
+&= \frac{2A-4\gamma v B+2\gamma^2v^2 C}{n^2}+O(1/n)\\
+&\leq 2u+(1/4-3\gamma+\gamma^2)v^2+O(1/n)\\
+&=2u-\gamma v^2+O(1/n)\\
+&\leq G(\Pi)+C_0/n.
+\tag{3}
+\end{align*}
+Here $(a)_+=\max(a,0)$ and the penultimate equality follows from $\gamma^2-2\gamma+1/4=0$. The constant $C_0$ is absolute, independent of state and algorithm. The approximate inequality, rather than an exact finite-state subsolution, suffices for a limiting lower bound.
+
+\section{Poisson model}
+Let $s$ denote time elapsed, $t=1-s$ time remaining, fix $\varepsilon>0$, and let $W_s$ be the accumulated cost of an arbitrary valid online algorithm. For the process
+\[
+M_s=W_s+\frac{G(\Pi_s)}{t+\varepsilon},
+\]
+accepting a crossing offer at weight $w$ changes $M_s$ by $w-\Delta_{ij}/(t+\varepsilon)$. Rejecting changes nothing and accepting within a component can only increase $M_s$. Whatever nonanticipating acceptance decision the algorithm makes, the conditional expected jump drift is bounded below by accepting every negative-increment offer and no positive-increment offer. Since offers for the pair of components have intensity $x_ix_j$ per unit time per unit weight, the lower bound on that merged pair's drift contribution is
+\[
+x_ix_j\int_0^{(\Delta_{ij})_+/(t+\varepsilon)}
+(w-\Delta_{ij}/(t+\varepsilon))\,dw
+=-\frac{x_ix_j(\Delta_{ij})_+^2}{2(t+\varepsilon)^2}.
+\]
+The deterministic derivative of the potential term is $G/(t+\varepsilon)^2$. Apply (3) and integrate to get
+\[
+E M_s\geq \frac{G(\Pi_0)}{1+\varepsilon}-\frac{C_0}{n\varepsilon^2},\quad s<1.
+\]
+For any strategy of finite expected cost, the accumulated nonnegative weight converges in expectation by monotone convergence. The bounded potential term converges in expectation to zero at time one because the accepted tree is connected almost surely; the potential is bounded uniformly for fixed $\varepsilon$ and each $n$. Thus
+\[
+E W_1\geq \frac{(2-\gamma)(1-n^{-2})}{1+\varepsilon}
+-\frac{C_0}{n\varepsilon^2}.
+\]
+Strategies of infinite expected cost already satisfy the lower bound. Let $n\to\infty$ and then $\varepsilon\downarrow0$.
+
+\section{Original random-order model}
+Use independent uniform arrival times $T_e\in[0,1]$ to realize the uniform edge order, independently of weights. This is an exact embedding for any original algorithm, which may ignore the arrival times. In the full label filtration every unseen edge has conditional intensity $1/t$, and its weight remains independent uniform on $[0,1]$. At a fixed time $s<1$, let $R_t$ be the unseen-edge adjacency matrix (marginally independent Bernoulli($t$) entries above its diagonal), $E_t=R_t-t(J-I)$, and
+\[
+Z_t=\max_w|\deg_{R_t}(w)-t(n-1)|+\|E_t\|_{\rm op}.
+\]
+Scalar and self-adjoint matrix Bernstein inequalities give $E Z_t=O(\sqrt{n\log(n+1)})$ uniformly in $t$, as detailed in the companion original-model bound. We recall the deterministic estimates needed here so that the adaptive dependence is explicit.
+
+For vertex $w$ of component size $x_w$ let $a_w=1/x_w$. Then $\sum_w a_w=m,\sum_w a_w^2=S$. For a symmetric function $h(x,y)$ of two sizes, write $\mathcal D(h)=\sum_{w<z,\ {\rm crossing}}(E_t)_{wz}h(x_w,x_z)$. The following bounds hold simultaneously for every partition:
+\[
+|\mathcal D(1)|\leq nZ_t,\quad
+|\mathcal D(d)|\leq3mZ_t,\quad
+|\mathcal D(d^2)|\leq3SZ_t.
+\tag{4}
+\]
+For the constant kernel, subtract from the all-vertex quadratic form on $\mathbf1$ the within-component quadratic forms; each family is bounded by $n\|E_t\|_{\rm op}/2$. For $1/x+1/y$, the degree-sum discrepancy over all edges is bounded by $m\max|\deg_{R_t}-t(n-1)|$, and subtracting the internal sums adds at most $m\|E_t\|_{\rm op}$ (on each component the coefficient is $2/x$). The squared reciprocal sum $1/x^2+1/y^2$ is analogous with $S$. Finally the matrices $(x_w+x_z)^{-j}$ for $j=1,2$ are positive semidefinite, by the Laplace integral representation of the reciprocal powers. Their traces are $m/2$ and $S/4$ respectively, and every block-diagonal restriction has the same trace and is positive semidefinite. The discrepancy of either such crossing kernel is bounded by the respective trace times $\|E_t\|_{\rm op}$, using half the trace pairing for unordered edges and subtracting all internal edges. Combine these with $d=1/x+1/y-1/(x+y)$ and $d^2=1/x^2+1/y^2+1/(x+y)^2$ to get (4).
+
+Expanding (2) and applying (4) with $u,v\leq1$ gives
+\[
+\left|\sum_{\rm unseen,crossing}\Delta_e^2
+-t\sum_{i<j}x_ix_j\Delta_{ij}^2\right|
+\leq C_1 Z_t/n.
+\tag{5}
+\]
+This is a deterministic bound valid for the actual adaptive partition.
+
+Use the same process $M_s=W_s+G(\Pi_s)/(t+\varepsilon)$ as above; an offer's weight is uniform on $[0,1]$, so extending the lower drift integral over all nonnegative weights only decreases it. Replacing $(\Delta_e)_+^2$ by $\Delta_e^2$ decreases the lower bound further. The derivation of (3) gives also the same upper bound on the sum of $\Delta_{ij}^2$, not just their positive parts. Thus (3), (5) and the conditional intensity $1/t$ give for $t\geq\delta>0$ an integrated negative error bounded by
+\[
+C_2/(n\varepsilon^2)
++C_3\sqrt{\log(n+1)/n}/(\delta\varepsilon^2).
+\]
+For $t<\delta$ use positivity of $G$, the uniform bound $|\Delta_e|\leq C/n$, and the expected unseen edge count $Mt$ with $M=\binom n2$. The expected negative drift contribution over this interval is at most $C_4\delta/\varepsilon^2$. These estimates are independent of the strategy. At time one the partition is connected almost surely and the potential vanishes; dominated convergence (cost at most $M$, and positive potential bounded for fixed $\varepsilon$) gives the total lower bound
+\[
+E W_1\geq \frac{(2-\gamma)(1-n^{-2})}{1+\varepsilon}
+-\frac{C_2}{n\varepsilon^2}
+-\frac{C_3}{\delta\varepsilon^2}\sqrt{\frac{\log(n+1)}n}
+-\frac{C_4\delta}{\varepsilon^2}.
+\]
+Take $n\to\infty$, $\delta\downarrow0$, then $\varepsilon\downarrow0$ to obtain $2-\gamma=1+\sqrt3/2$ for the original model as well.
+
+\section{Scope}
+The proof strengthens the reciprocal-only lower bound $16/9$ by introducing the negative component-count-square term in (1). It requires neither a monotonicity claim for the optimal costs nor the unproved equivalence of the two models. The 2008 draft's bound $1.368\ldots$ for both models is credited; targeted literature searches as of December 24, 2026 did not identify this stronger constant, with priority provisional. This paper should be consolidated with the companion upper bound after independent audit, not presented as multiple solutions of the same open problem.
+
+\begin{thebibliography}{9}
+\bibitem{OP} D. Aldous, The online MST of the randomly-weighted complete graph, \url{https://www.stat.berkeley.edu/~aldous/Research/OP/online_zeta3.html}.
+\bibitem{AAB} D. Aldous, O. Angel and N. Berestycki, Online random weight minimal spanning trees and a stochastic coalescent, draft June 16, 2008, \url{https://www.stat.berkeley.edu/~aldous/Research/OP/Beres2008.pdf}.
+\end{thebibliography}
+\end{document}

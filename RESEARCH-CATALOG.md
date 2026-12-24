@@ -334,6 +334,18 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** Transfers the sharp improved interval 16/9≤liminf≤limsup≤4(log 2)² to the original uniform random-edge-order online complete-graph model, not merely repeated Poisson offers. Adaptive discrepancy, concealed-label backup, and full-history safety ensure valid completion. Does not establish exact limit value or existence in this packet. No external review or definitive priority claim.
 
+## [Existence and effective variational characterization of the Poisson online MST limit](Probability/Aldous-Angel-Berestycki-Online-MST-Poisson-Limit-Existence-Variational-20261224/README.md)
+
+**Internally audited:** Proves the limiting optimal expected cost exists in the Poisson repeated-offer model and gives a finite-dimensional bounded-control variational approximation with explicit error bounds and computable discretization. Two independent derivations; one program. Does not give the exact numerical value or classical PDE uniqueness. No external review or definitive priority claim.
+
+## [Online MST: existence and equality of both limiting optimal costs](Probability/Aldous-Angel-Berestycki-Online-MST-Two-Model-Full-Limit-Equivalence-20261224/README.md)
+
+**Internally audited:** Candidate resolves the longstanding existence and equality questions for optimal expected online spanning-tree cost in the original one-offer random-order model and the Poisson repeated-offer model. Common finite-dimensional deterministic bounded-control approximation, independent cap and truncation routes, and rigorous safeguarded repair. Exact numerical constant and classical infinite PDE uniqueness still open. No external review or definitive priority claim.
+
+## [Stronger online MST lower bound in both random models](Probability/Aldous-Angel-Berestycki-Online-MST-Two-Models-Stronger-Lower-Bound-20261224/README.md)
+
+**Internally audited:** Improves the audited lower endpoint to 1+√3/2≈1.866025 in BOTH models, using a two-variable component-count and reciprocal-size approximate subsolution. Together with earlier upper 4(log 2)²≈1.921812 and common-limit theorem, confines the common constant to this interval. Exact value not identified. No external review or definitive priority claim.
+
 ## [Two-player compulsory round-ko Hanoi: complete outcome classification](Game-Theory/Chappelon-Larsson-Matsuura-Hanoi-Compulsory-Round-Ko-20261224/README.md)
 
 **Internally audited computer-assisted answer:** Bao wins for 2–4 disks; every initial board with ≥5 disks is drawn. Source 2015 establishes 2,3; exact five-disk certificate and all-size symbolic lifting resolve the stated §7.2 question. No external review or definitive priority claim.

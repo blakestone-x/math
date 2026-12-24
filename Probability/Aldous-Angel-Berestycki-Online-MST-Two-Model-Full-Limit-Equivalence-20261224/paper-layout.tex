@@ -1,0 +1,253 @@
+\documentclass[11pt]{article}
+\setlength{\emergencystretch}{4em}
+\usepackage{amsmath,amsthm,amssymb,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Existence and equality of the two online random spanning-tree limits}
+\author{Blake Stone\\AI-assisted research candidate}
+\date{December 24, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We prove that the optimal expected online spanning-tree costs in the original one-offer, uniformly random order model and in the Poisson model of Aldous, Angel and Berestycki both converge, and their limits are equal. A soft terminal penalty, uniform weight truncation and free virtual merging of large components reduce both models to the same bounded finite-dimensional deterministic control problem. A concealed-label backup, with an almost-sure safety wrapper, transfers deterministic threshold policies back to valid original-model spanning-tree policies. Thus existence and equivalence of the two asymptotic costs are established; the exact numerical value and classical infinite-simplex PDE characterization remain open.
+\end{abstract}
+
+\section{Model and theorem}
+In the original model, every unordered pair of $n$ labelled vertices is offered once in uniformly random order, with independent uniform weight on $[0,1]$. Equivalently give the edges independent uniform clocks on $[0,1]$, independent of all weights, and present in clock order. The ordered clock values are independent of the label permutation and ordered weights. A policy can simulate these order statistics independently, revealing them as time advances, so clock-dependent policies are implementable in the original experiment. In the Poisson model, independent Poisson point processes of intensity $ds\,dw$ on $[0,1]\times[0,\infty)$ offer each unordered pair possibly many times. All decisions are nonanticipating and irrevocable. Let $c_n^{O},c_n^{P}$ denote the infima of expected cost among algorithms producing a spanning tree almost surely, for the original and Poisson models respectively. We may restrict to accepting edges joining distinct current components, since accepting a cycle is incompatible with the irrevocable spanning-tree requirement.
+
+The two models, conjectured similar asymptotic behavior, and the Poisson infinite-simplex limit equation are in \cite{AAB}, especially Sections 1, 2.3 and 4. Aldous's open-problem page \cite{OP} explicitly records the absence of a rigorous proof of limit existence.
+\begin{theorem}
+There is a finite constant $c_\infty$ such that
+\[
+\lim_{n\to\infty}c_n^P=\lim_{n\to\infty}c_n^O=c_\infty.
+\]
+The common constant admits a finite-dimensional deterministic optimal-control approximation. We do not assert an exact numerical value or that the source's proposed infinite-dimensional PDE has a unique classical solution.
+\end{theorem}
+The independent two-sided-bounds candidates from this research program give $16/9\le c_\infty\le4(\log2)^2$; the existence and equality proof here does not require those improved bounds.
+
+We use the source's Poisson partition upper bound: for a forest with $m$ components on $n$ vertices and time horizon $t>0$, expected additional cost to complete is at most $4(m-1)/(nt)$, by its Theorem 3(c) and proof of Corollary 4 with time scaling. This bound follows from the potential $4(m-1)/n$ and the number of crossing pairs being at least $n(m-1)/2$. In particular $c_n^P\le4$.
+
+\section{Soft terminal problem and two uniform truncations}
+For either model $X=P,O$, horizon $T\in(0,1]$, penalty $a>0$, define
+\[
+J_n^X(T,a)=\inf E\left[C_T+\frac an(m_T-1)\right].
+\tag{1}
+\]
+There is no requirement to finish at time $T$; policies accept only crossing edges, $C_T$ is paid cost, $m_T$ current component count. The idle policy gives $J_n^X\le a$. For the original model horizon $T$ means the physical clock horizon in the random-clock representation.
+
+Fix a weight cap $B/n$, with $B>0$; superscript/subscript $B$ on the value restricts accepted weights to at most this cap. Above-cap offers may still be observed. For either model,
+\[
+0\le J_n^{X,B}(T,a)-J_n^X(T,a)\le a^2/B.
+\tag{2}
+\]
+Indeed simulate an arbitrary near-optimal original policy virtually, but physically omit every virtually accepted edge of weight $>B/n$. The physical forest is a subforest of the virtual forest, so all its remaining acceptances are legal; each omitted edge increases the physical terminal component count by exactly one. If $D$ edges were omitted, $DB/n\le C_T^{\rm virtual}$. Thus the objective increases by at most $a C_T^{\rm virtual}/B$. Take the infimum and use $J_n^X\le a$.
+
+Fix an integer $K\ge1$ and $n>K$. Introduce a reduced model: every component exceeding $K$ vertices is freely identified with one virtual giant containing all vertices in such large components. The giant may be absent. Components of size at most $K$ are termed small. Acceptances join distinct virtual components, and the terminal penalty counts the virtual giant as one when nonempty. Let $J_{n,K}^{X,B}(T,a)$ be its value with the weight cap. Then
+\[
+0\le J_n^{X,B}(T,a)-J_{n,K}^{X,B}(T,a)\le a/(K+1).
+\tag{3}
+\]
+For the first inequality, simulate a full-model policy on the same labelled offers, accept its edges only when crossing the virtual partition, and perform the prescribed free identifications. The virtual partition coarsens the full one and cost cannot increase. For the second inequality, simulate a reduced policy in the full model, accepting all its accepted edges physically, without free identifications. Each accepted edge is physical crossing because the physical partition refines the virtual partition. Each virtual small component coincides with a physical component, by induction. Every physical component inside the giant has size at least $K+1$, since it either arose by a small-small merge exceeding size $K$ or by subsequent attachments to it. Thus the number of extra physical components is at most $n/(K+1)$, with identical accepted costs. Both comparisons are pathwise, with virtual online simulations on the same offers; no conditional label symmetry or Markov assumption is required.
+
+\section{A common finite-dimensional fluid limit for $T<1$}
+Fix $K,B,T<1,a$ and define $Y_i=N_i/n$, $1\le i\le K$, where $N_i$ counts small components of size $i$. The giant mass fraction is $g(y)=1-\sum_i i y_i$. The state set lies in the compact simplex $D_K=\{y_i\ge0,\ \sum_i i y_i\le1\}$, initially $y^0=(1,0,\ldots,0)$. Let $\mathcal R$ be the finite list of possible types $r$: small sizes $i\le j$, and giant-small $(g,i)$. Write $\ell_{ij}=-e_i-e_j+\mathbf1_{\{i+j\le K\}}e_{i+j}$ (the last summand is absent when $i+j>K$), and $\ell_{gi}=-e_i$. A merge changes $Y$ by $\ell_r/n$.
+
+The full list of eligible distinct-component vertex pairs of type $r$ has size $n^2\lambda_r^{(n)}(y)$ at a feasible state, with
+\[
+\lambda_{ij}^{(n)}(y)=
+\begin{cases}
+ijy_i y_j,&i<j,\\
+(i^2/2)(y_i^2-y_i/n),&i=j,
+\end{cases}
+\qquad
+\lambda_{gi}^{(n)}(y)=i g(y)y_i.
+\tag{4}
+\]
+Let $\lambda_r$ be the limiting polynomials (omit the diagonal $y_i/n$ correction). On $D_K$ they are bounded, nonnegative and Lipschitz; the finite-state correction is $O_K(1/n)$.
+
+\paragraph{Unseen-edge discrepancy in the original model.}
+At time $s\le T$, put $t=1-s$. In the filtration revealing actual labels and weights of all past offers, each unseen edge has conditional clock intensity $1/t$ and independent uniform weight. At each fixed $s$, its unseen-edge adjacency matrix $R_t$ is marginally Bernoulli($t$) on the unordered pairs. Put $E_t=R_t-t(J-I)$. Matrix Bernstein \cite{Tropp} applied to independent centered symmetric pair matrices with norm at most one and variance sum $t(1-t)(n-1)I$ yields
+\[
+E\|E_t\|_{\rm op}\le C\sqrt{n\log(n+1)}
+\tag{5}
+\]
+uniformly in $t$. The tail bound follows, for example, by applying the self-adjoint matrix inequality to both signs, obtaining $2n\exp[-z^2/(2(n+z/3))]$, and integrating. Only the expected bound at each time and deterministic inequalities for all partitions will be used.
+
+Let $M^{O}_r(s)$ be the number of eligible type-$r$ pairs still unseen, using the current virtual partition. Uniformly for all such partitions and label sets,
+\[
+\left| M^O_r(s)-t n^2\lambda_r^{(n)}(Y(s-))\right|
+\le n\|E_t\|_{\rm op}.
+\tag{6}
+\]
+For distinct small sizes, or giant and small size, the discrepancy is a bilinear form of $E_t$ between disjoint vertex-set indicators, bounded by $\|E_t\|_{\rm op}$ times the product of their Euclidean norms, at most $n\|E_t\|_{\rm op}$. For identical small sizes, subtract the sum of internal-component quadratic forms from the quadratic form on the whole size-class vertex set, each with factor $1/2$; each absolute sum is at most $n\|E_t\|_{\rm op}/2$. This proves (6) deterministically, even for adaptive partitions.
+
+Define the effective rate coefficients in the original model by $\widehat\lambda_r(s)=M^O_r(s)/(t n^2)$, and in the Poisson model by $\widehat\lambda_r(s)=\lambda_r^{(n)}(Y(s-))$ (all pairs continue to offer at unit intensity). For either model,
+\[
+0\le\widehat\lambda_r(s)\le C_T,\qquad
+E\int_0^T|\widehat\lambda_r(s)-\lambda_r(Y(s-))|\,ds=o(1),
+\tag{7}
+\]
+uniformly over adaptive policies, by (4)--(6), since $t\ge1-T>0$. In the original model the integrated expected error is $O_{K,T}(\sqrt{\log(n+1)/n})$. The full-label filtration is used here even if a policy chooses to ignore some labels, because its decisions are also adapted to the larger filtration.
+
+\paragraph{Effective bounded controls and cost comparison.}
+For $n$ large enough that $B/n\le1$, both models have uniform weight intensity density on the allowable marks $[0,B/n]$ per eligible edge, with per-edge time multiplier $\kappa=1/t$ in the original model and $\kappa=1$ in the Poisson model. For each type let $M_r$ be its eligible-pair count (unseen only in the original model). Given the past, an arbitrary adapted randomized policy has predictable acceptance probabilities $p_e(s,w)\in[0,1]$ on these marks; unaccepted offers may be observed. This is the usual marked-offer conditional compensator description, with policy randomness included in or conditionally averaged over the filtration. Define
+\[
+u_r(s)=\frac n{M_r}\sum_{e\ {\rm eligible\ type}\ r}\int_0^{B/n}p_e(s,w)\,dw
+\]
+if $M_r>0$, and zero otherwise. Then $0\le u_r\le B$, accepted jump intensity is $n\widehat\lambda_r(s)u_r(s)$, and expected cost intensity of that type is at least
+\[
+\frac12\widehat\lambda_r(s)u_r(s)^2.
+\tag{8}
+\]
+The latter follows by averaging the probabilities across the eligible edges: among functions $p:[0,B/n]\to[0,1]$ of integral $u_r/n$, the weight integral $\int w p(w)dw$ is minimized by the indicator of $[0,u_r/n]$. Subtract this indicator and integrate $(w-u_r/n)(p-\mathbf1)$ to verify the inequality. Multiplying by $\kappa M_r$ gives (8). A type-specific deterministic threshold $u_r(s)/n$ attains equality.
+
+For every policy the state has the martingale decomposition
+\[
+Y(s)=y^0+\int_0^s\sum_r \ell_r\widehat\lambda_r(v)u_r(v)\,dv+\mathcal M_n(s).
+\tag{9}
+\]
+Its bounded jumps are $O_K(1/n)$, total accepted intensity $O_{K,B,T}(n)$ by (7); therefore Doob's $L^2$ inequality applied to the compensated counting-process martingale gives $E\sup_{s\le T}\|\mathcal M_n(s)\|=O_{K,B,T}(n^{-1/2})$, uniformly over policies. This calculation holds for the original clock experiment on $[0,T]$ where the intensities are uniformly bounded, as well as Poisson.
+
+For any measurable deterministic control $u:[0,T]\to[0,B]^{\mathcal R}$, let $z$ solve
+\[
+\dot z=\sum_r\ell_r\lambda_r(z)u_r,\qquad z(0)=y^0.
+\tag{10}
+\]
+The bounded Lipschitz vector field on $D_K$ has a unique absolutely continuous solution for every measurable control. For a direct invariance check, extend the rates using positive parts of the coordinates and of $g$ on a bounded neighborhood. When a coordinate is negative its consumption rates vanish and its derivative is nonnegative, so it cannot become negative from a nonnegative initial value, by the absolutely continuous chain rule for the negative part. With nonnegative coordinates, the total small-vertex mass never increases, since every merge either preserves or decreases it. Thus the extended solution remains in $D_K$ and agrees with (10). Existence, uniqueness and uniform Lipschitz bounds now follow from the standard Picard--Gronwall theory for measurable-in-time Lipschitz ODEs.
+
+For an arbitrary stochastic policy solve (10) pathwise using its realized bounded predictable control $u(\cdot)$; this gives a random deterministic-control trajectory $z$. Subtract (9) and (10), apply uniform Lipschitzness and Gronwall, then use (7) and the martingale bound. We obtain
+\[
+E\sup_{s\le T}\|Y(s)-z(s)\|=o(1)
+\tag{11}
+\]
+uniformly over policies. This uses only the integrated expected discrepancy in (7), not any conditional independent-partition assertion or uniform-in-time event.
+
+Let
+\[
+j_{K,B}(T,a)=\inf_u\left[
+\int_0^T\frac12\sum_r\lambda_r(z(s))u_r(s)^2ds+a\sum_i z_i(T)
+\right]
+\tag{12}
+\]
+over deterministic measurable bounded controls with (10). The exact finite-model penalty differs from $a\sum_iY_i(T)$ by at most $a/n$, since it counts the giant as one or zero and subtracts one. Equations (7)--(11) imply that the expected objective of every stochastic policy is at least the expectation of the deterministic functional evaluated at its realized control and trajectory, minus a uniform $o(1)$. Each realized control is one allowed in (12), so this expectation is at least the infimum. Conversely, for any deterministic control use the online thresholds $u_r(s)/n$. Equality in (8) and (7)--(11) give convergence to its deterministic objective. Choose a control arbitrarily close to (12). These two comparisons prove, for both models,
+\[
+\lim_{n\to\infty}J_{n,K}^{X,B}(T,a)=j_{K,B}(T,a),\qquad T<1.
+\tag{13}
+\]
+The deterministic control formula is the same in both models. In particular the upper comparison is constructive using policies which need not inspect any label with weight above $B/n$.
+
+Combining (2), (3), and (13), for fixed $T<1,a>0$ both models have a common limiting penalized value $j(T,a)$: each sequence is approximated uniformly in $n$ by its truncated values, with absolute error at most $a^2/B+a/(K+1)$, and the truncated sequences have identical limits. Thus
+\[
+|j(T,a)-j_{K,B}(T,a)|\le a^2/B+a/(K+1).
+\tag{14}
+\]
+
+\section{Horizon one for fixed penalty}
+In both models a policy may idle after time $T<1$, so $J_n^X(1,a)\le J_n^X(T,a)$. To compare the other direction, apply weight truncation (2) at horizon one and stop the truncated policy at time $T$. Each acceptance after $T$ would reduce the component count by one; none of those costs is now paid. The expected number of all offered marks with weight at most $B/n$ after $T$ is at most $(1-T)MB/n$, where $M=\binom n2$, in the original model by independent uniform clocks and weights and in the Poisson model by the intensity formula. In the original model this inequality remains true if $B/n>1$. Therefore the expected increase in the terminal penalty due to stopping is at most $aB(1-T)M/n^2\le aB(1-T)/2$. Taking infima,
+\[
+0\le J_n^X(T,a)-J_n^X(1,a)
+\le a^2/B+aB(1-T)/2.
+\tag{15}
+\]
+For fixed $a$, choose $B$ large, then $T$ near one, and use the common limiting value at horizon $T<1$. This proves that both $J_n^P(1,a)$ and $J_n^O(1,a)$ converge to the same $j(1,a)$, with the same approximation error in (15) between their limiting values at $T$ and one. In particular no control estimate at vanishing physical remaining time is needed.
+
+\section{Poisson limit and original lower comparison}
+Take $\delta\in(0,1)$, $T=1-\delta$, and $a=4/\delta$. Every Poisson penalized policy on $[0,T]$ can be completed during the last $\delta$ at conditional expected cost at most its terminal penalty, by the introductory partition bound (Aldous–Angel–Berestycki Corollary 4). Conversely any complete Poisson policy rescaled to horizon $T$ has zero penalty and expected cost scaled by $1/T$. Hence
+\[
+T J_n^P(T,a)\le c_n^P\le J_n^P(T,a)\le4/T.
+\tag{16}
+\]
+Taking liminf/limsup, then $\delta\downarrow0$, shows that $c_n^P$ converges: its gap is at most $4\delta/(1-\delta)$. Write the limit $c_\infty$.
+
+For any $T>0$ the Poisson scaling gives exactly
+\[
+J_n^P(T,a)=\frac1T J_n^P(1,aT),
+\tag{17}
+\]
+as both accepted costs and penalty scale in this formula. By (16)--(17) and the horizon-one convergence, $j(1,4T/\delta)\ge T c_\infty$. For every $a$ the function $j(1,a)$ is nondecreasing in $a$ and at most $c_\infty$, since a completed-tree policy has zero penalty. As $\delta\downarrow0$, (17) therefore proves $\sup_{a>0}j(1,a)=c_\infty$. For the original model every complete policy likewise has zero penalty, so $c_n^O\ge J_n^O(1,a)$ for any fixed $a$. Horizon-one equality of the penalized limits yields
+\[
+\liminf_n c_n^O\ge \sup_{a>0}j(1,a)=c_\infty.
+\tag{18}
+\]
+
+\section{Original-model completion at negligible cost relative to its penalty}
+For the opposite direction we give the precise backup needed after a capped deterministic threshold policy. This is the concealed-label and safety mechanism of the separate original-model bounds argument, inspired by \cite[Section 4, Lemmas 16--18]{AAB}; we give the quantitative details here to avoid assuming that sketch. It works after any prefix up to a fixed clock time $T=1-\delta$ which accepts only crossing edges and inspects labels only for weights at most a fixed $B/n$. (It can use arbitrary reduced history in its decisions.) Let $m_0$ be its physical component count and $R_0$ the number of remaining offers. Put $M=\binom n2$. The following backup can be wrapped into a valid complete policy, whose expected cost over the whole experiment is bounded above by
+\[
+E C_T + \frac{C}{\delta n}E(m_0-1)+o(1),
+\tag{19}
+\]
+where $C$ is an absolute constant and $o(1)$ is for fixed $\delta,B$.
+
+\paragraph{Concealed labels.}
+Ignore all labels of marks above the inspection cap. Conditional on the reduced history of clocks, weights, independent randomness and inspected labels, the label at the next position of the permutation is uniform among all uninspected labels (this includes labels of ignored earlier positions). Indeed the rule decides whether to inspect before seeing the label at that position. Inductively, conditional on the exposed labels, the remaining bijection of labels to uninspected positions is uniform; the time order, weight sequence, and independent randomness are independent of that permutation. Future weight at the next position remains independently uniform before it is seen. One may also reveal $R_0$ at the start of the backup: it is determined by clocks and independent of labels and weights. The virtual procedure analyzed below never uses the full ignored history.
+
+\paragraph{Virtual backup.}
+If $R_0<\delta M/2$ abort the virtual procedure; this event has probability exponentially small in $n^2$ by the binomial Chernoff bound, since $R_0\sim\operatorname{Bin}(M,\delta)$. Choose an absolute $K_0>30$, put $c=K_0/5>6$, and $R_*=\lceil M n^{-1/3}\rceil$. When $R>R_*$ offers remain including the next one, inspect its label only if the weight is at most
+\[
+\theta_R=\frac{K_0 M}{n R}.
+\]
+Accept exactly when inspected and crossing. Stop successfully if connected; abort if $R=R_*$ and still disconnected. Also abort if the maximum degree of the graph of inspected labels exceeds $n/10$ (check at start and after each inspection). For all sufficiently large $n$, $\theta_R\le K_0 n^{-2/3}<1$. Since the prefix inspected only at weights $B/n$, every label ever inspected by the virtual procedure is an edge of weight at most $p_n=\max(B/n,K_0 n^{-2/3})=O(n^{-2/3})$. The maximum degree of this low-weight graph exceeds $n/10$ with probability at most
+\[
+n\,P(\operatorname{Bin}(n-1,p_n)>n/10)=o(n^{-A})
+\]
+for every fixed $A>0$, by the binomial Chernoff bound. This dominates the inspection abort event, irrespective of adaptive decisions.
+
+At a nonaborted state with $b=m-1>0$ merges remaining, there are at least $nb/5$ uninspected crossing labels. If some component has size $q\ge n/2$, each of its $n-q$ outside vertices has at least $q-n/10$ uninspected edges into it, and $n-q\ge b$, so there are at least $(2/5)nb$. If no such component exists, the total crossing pairs are at least $n^2/4$ by $\sum_i x_i^2\le n^2/2$, and at most $n^2/20$ edges in the graph have been inspected; hence at least $n^2/5\ge nb/5$ crossing labels are uninspected. The concealed-label conditional law gives crossing probability at least $nb/(5M)$ (denominator at most $M$). Multiplying by the independent probability $\theta_R$ of a small mark gives merge probability at least $cb/R$.
+
+Condition on a backup-start reduced history with $R_0=r_0\ge\delta M/2$. Let $\widetilde b_R=b_R$ while active, and zero following an inspection abort or success. Count the final $R_*$ state before the final cutoff abort. Inspection aborts only decrease this accounting variable. With $\mathcal H_R$ the reduced history immediately before the offer,
+\[
+E[\widetilde b_{R-1}\mid\mathcal H_R]\le(1-c/R)\widetilde b_R
+\quad(R_*<R\le r_0).
+\]
+All these factors are nonnegative for large $n$. Iteration and the harmonic sum lower bound yield
+\[
+E[\widetilde b_R\mid\mathcal H_{r_0}]
+\le2^c b_{r_0}(R/r_0)^c.
+\tag{20}
+\]
+The probability of cutoff failure without earlier abort is at most $O_\delta(n^{1-c/3})=o(1/n)$ by $b_{r_0}\le n$, $R_*/M=O(n^{-1/3})$. Adding the inspection and insufficient-slot abort probabilities shows virtual failure probability $o(1/n)$.
+
+Every backup payment is bounded by $\theta_R$ times the drop of $\widetilde b$ at that step (an abort can only increase the drop). Conditional summation by parts and (20), dropping the nonpositive final term, bound expected backup cost by
+\[
+\begin{aligned}
+\frac{K_0 M}n\left[\frac{b_{r_0}}{r_0}
++\sum_{R=R_*+1}^{r_0-1}2^c b_{r_0}(R/r_0)^c
+ (1/R-1/(R+1))\right]
+&\le C_{K_0}\frac{M}{nr_0}b_{r_0}\\
+&\le\frac{2C_{K_0}}{\delta n}b_{r_0}.
+\end{aligned}
+\]
+The sum estimate uses $c>1$ and $\sum_{R\le r_0}R^{c-2}=O_c(r_0^{c-1})$. The constant is absolute since $K_0$ is fixed. Averaging over the backup-start history proves the desired penalty-form expected cost bound for the virtual procedure.
+
+\paragraph{Safety wrapper.}
+The actual policy keeps full past-label history separately, but internally simulates the virtual reduced-information algorithm, including the prefix. When a virtual rejection of a crossing offer would disconnect the graph of already accepted edges plus all unoffered edges, accept it and switch permanently to greedy acceptance of all subsequent crossing edges. If the virtual procedure aborts without completing, treat its remaining decisions as rejections and perform the same safety check. By induction the graph of accepted plus unoffered edges remains connected, and accepted edges form a forest. Thus actual completion is certain. On a realization where the unwrapped virtual procedure would complete, no first safety trigger can occur, because destroying connectivity of the accepted plus all future offers would make that eventual completion impossible. Thus the trigger probability is bounded by virtual failure probability $o(1/n)$. This reasoning does not condition the virtual procedure on any safety event, so the concealed-label law is intact. All weights are at most one and there are at most $n-1$ actual acceptances. The excess expected cost from the safety wrapper is at most $n\,o(1/n)=o(1)$. This proves (19).
+
+\section{Original upper comparison and conclusion}
+Fix $\delta\in(0,1)$ and put $T=1-\delta$, $a=C/\delta$ with $C$ at least the absolute constant of (19). Fix $K,B$ and choose a deterministic bounded control from (12) with objective arbitrarily close to $j_{K,B}(T,a)$. Run its reduced-model threshold policy in the original clock experiment up to $T$, simulating the virtual giant but physically accepting its accepted edges without free identifications. This prefix inspects labels only if their weight is at most $B/n$, which is enough for all its decisions. As in (3), its physical terminal penalty differs from the reduced penalty by at most $a/(K+1)$. The deterministic upper fluid comparison (13), with the control chosen arbitrarily near the infimum, proves that its expected prefix cost plus physical penalty is at most $j_{K,B}(T,a)+a/(K+1)+o(1)$, up to an arbitrarily small choice error.
+
+Apply the backup and safety wrapper (19). Since its expected additional cost is bounded by this physical penalty plus $o(1)$, it follows that
+\[
+\limsup_n c_n^O\le j_{K,B}(T,a)+a/(K+1).
+\]
+Here $K$ and $B$ are held fixed during the limit in $n$, and the backup permits any such fixed prefix cap $B/n$. Let $K,B\to\infty$ using (14), to obtain
+\[
+\limsup_n c_n^O\le j(T,a)\le c_\infty/T.
+\tag{21}
+\]
+The last inequality holds for every $a$ because a complete Poisson policy compressed to $T$ has zero penalty and cost arbitrarily close to $c_n^P/T$; take the limit. Finally $T\uparrow1$. Together with (18), this proves the equality and existence asserted in the theorem.
+
+For any $\delta\in(0,1)$ set $T=1-\delta,a=4/\delta$ in (14),(16); the common constant obeys the explicit approximation
+\[
+|c_\infty-j_{K,B}(1-\delta,4/\delta)|
+\le \frac{4\delta}{1-\delta}+\frac{16}{\delta^2B}+\frac{4}{\delta(K+1)}.
+\]
+Thus one may approximate it by deterministic control infima with finitely many state and control coordinates. This is an analytic limit characterization, not a certified numerical computation of the constant.
+
+\section{Credit and scope}
+Aldous, Angel and Berestycki's original Section 4 sketches a one-sided comparison of model costs and explicitly identifies a conditional-unavailable-edge issue; we do not assume that transfer. The source also motivates the safety and concealed-label backup, credited here. The new arguments consist of the penalized bounded-control fluid comparison (including uniform adaptive unseen-edge discrepancy in the original model), pathwise uniform weight and giant truncations, horizon-one penalty transfer, and a quantitative safe completion of original-model threshold prefixes. Independent Poisson-limit arguments and direct original-model upper/lower-bound arguments arose in this research program; this proof synthesizes the common ideas rather than claiming separate discoveries of the same conclusion. Searches on December 24 for the exact source, open-problem page, Poisson and original limit equivalence, and WRS found the 2008 draft, the open-problem listing and a public Shoal project describing the question, but no indexed full solution. Comprehensive priority, independent review and formal verification remain pending.
+
+\begin{thebibliography}{9}
+\bibitem{AAB} D. Aldous, O. Angel and N. Berestycki, \emph{Online random weight minimal spanning trees and a stochastic coalescent}, draft June 16, 2008, especially Sections 2.1--2.3 and 4, \url{https://www.stat.berkeley.edu/~aldous/Research/OP/Beres2008.pdf}.
+\bibitem{OP} D. Aldous, \emph{The online MST of the randomly-weighted complete graph}, open research problem, \url{https://www.stat.berkeley.edu/~aldous/Research/OP/online_zeta3.html}.
+\bibitem{Tropp} J. A. Tropp, User-friendly tail bounds for sums of random matrices, Found. Comput. Math. 12 (2012), 389--434, \url{https://arxiv.org/abs/1004.4389}.
+\end{thebibliography}
+\end{document}

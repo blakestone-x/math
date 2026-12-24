@@ -1,0 +1,171 @@
+\documentclass[11pt]{article}
+\setlength{\emergencystretch}{4em}
+\usepackage{amsmath,amsthm,amssymb,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Existence and a finite-dimensional variational characterization of the Poisson online spanning-tree limit}
+\author{Blake Stone\\AI-assisted research candidate}
+\date{December 24, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We prove convergence of the optimal expected cost in the Poisson online spanning-tree problem of Aldous, Angel and Berestycki (2008 draft). The limit is the supremum of finite-dimensional deterministic control values, with explicit uniform approximation error. The exact closed-form value, the specific infinite-simplex PDE uniqueness conjecture and equivalence with the one-offer model remain open.
+\end{abstract}
+
+\section{Model and result}
+Each unordered pair of $n$ vertices has independent rate-one Poisson offers on $[0,1]\times[0,\infty)$. Offers carry weights and acceptance is irrevocable. Let $c_n$ be the infimum expected cost of valid online policies producing a spanning tree almost surely. This is the Poisson model of Aldous--Angel--Berestycki \cite{AAB}, distinct from their one-offer model. Theorem 3(c) and the proof of Corollary 4 in the draft give the additional-cost bound from any initial partition $\Pi$ with $m$ components:
+\[
+ F_n(\Pi)\le4(m-1)/n\le4.
+ \tag{1}
+\]
+Over time length $T>0$ this scales by $1/T$, by the Poisson time-weight scaling. The draft conjectures existence of the limiting optimum in Section 2.3, and numerically suggests a value near $1.9$.
+\begin{theorem}
+The finite limit $C=\lim_n c_n$ exists. For each integer $K\ge1$ and $\lambda>0$, let $D_{K,\lambda}$ be the finite-dimensional control infimum defined in Section 4. It is nondecreasing in both parameters, and
+\[
+ C=\sup_{K,\lambda}D_{K,\lambda}.
+\]
+For every $\delta\in(0,1)$,
+\[
+ 0\le C-D_{K,\lambda}\le
+ \frac{4\delta}{1-\delta}+\frac{16}{\lambda\delta}
+   +\frac4{\delta(K+1)}.
+ \tag{2}
+\]
+Each deterministic value can be approximated to arbitrary precision by time-discretized bounded-control optimization. Thus this characterizes the constant constructively, not in closed form.
+\end{theorem}
+The separate two-sided bound candidate gives improved asymptotic bounds $16/9$ and $4(\log2)^2$; neither those nor the separate partition-continuity theorem is needed below.
+
+\section{Canonical coarsening and soft cost}
+Fix $K$ and take $n>K$. Call a component small when its size is at most $K$. Canonicalize a partition by joining all components larger than $K$ into one distinguished block (the giant) at zero cost; it may be absent. A relaxed acceptance merges two distinct canonical blocks and canonicalizes again. Thus paid cost is still the offered weight. Introduce terminal loss $\lambda m/n$ where $m$ is the number of small components at time one, without requiring hard terminal completion. Let $V_{n,K,\lambda}$ be the infimum expected paid cost plus this loss from singletons. Write $V(t,\Pi)$ for the same value from canonical partition $\Pi$ with time remaining $t$.
+
+All values belong to $[0,\lambda]$ by rejecting every offer. We have $V_{n,K,\lambda}\le c_n$: simulate the physical spanning-tree algorithm virtually and accept in the relaxed process only its selected offers joining distinct canonical components. The relaxed partition coarsens the virtual one, hence is connected at terminal time and has penalty zero. To see that the coarsening invariant survives canonicalization, every block containing a virtual large block is itself larger than $K$, so all such blocks are already in the physical giant. This also shows monotonicity in initial canonical partition: a coarser physical state can simulate the finer virtual policy in this way, with no larger paid cost or number of small blocks, because every physical small block contains a virtual small block. Similarly for caps $K_1<K_2$, simulate the larger-cap virtual policy in the smaller-cap physical process; a block containing a virtual giant is physical-large, and coarsening persists. Thus the soft value is nondecreasing in $K$ (for $n$ larger than both fixed caps), and clearly in $\lambda$.
+
+\section{Marginal soft values and optimal bounded thresholds}
+Let $\Pi^*$ be obtained from $\Pi$ by one permitted merge, followed by canonicalization.
+
+\begin{lemma}
+For all $t\in[0,1]$,
+\[
+ 0\le V(t,\Pi)-V(t,\Pi^*)\le 2\lambda/n.
+ \tag{3}
+\]
+\end{lemma}
+\begin{proof}
+The first inequality is coarsening monotonicity. For the other, starting physically in $\Pi$ simulate the virtual policy from $\Pi^*$, accepting exactly the virtual connecting offers, with physical canonicalization. We verify the refinement and discrepancy invariants that make all these acceptances legal. In type I precisely one virtual small block is a union of two physical small blocks; all other blocks agree, including the giant (or its absence). In type II all virtual small blocks are actual physical small blocks, and the virtual giant is a union of the physical giant (possibly absent) and at most two exceptional physical small blocks. Equal states are also allowed. Initially, merging two smalls with sum at most $K$ gives type I; merging two smalls with sum greater than $K$ gives type II with two exceptional smalls; merging a small with the giant gives type II with one exceptional small.
+
+In type I a merge unrelated to the split block acts identically, including canonicalization. If the split block merges with another small and the total remains at most $K$, the selected physical piece joins that small and the other piece remains, preserving type I. If the total exceeds $K$, the virtual union enters the virtual giant, while the selected merged physical piece either joins the physical giant or remains small, depending on its size; the other piece remains small. Thus type II holds with at most two exceptions. If the split virtual block merges with the virtual giant (which equals the physical giant in type I), its selected piece joins the physical giant and type II holds with one exception.
+
+In type II a merge of two virtual smalls acts identically, including any canonicalization. A merge between a virtual small and the virtual giant either attaches to the actual giant, in which case both absorb that small, or hits an exceptional small piece, which merges with the matched small and remains a single exception if its new size is at most $K$, otherwise disappearing into the actual giant. Thus the number of exceptions cannot increase. These cases include an absent physical giant. The invariant implies every accepted virtual edge joins distinct physical blocks, and the terminal physical small count exceeds the virtual small count by at most two. Paid costs are equal, so the physical soft objective is at most $2\lambda/n$ larger. Take the infimum over virtual policies.
+\end{proof}
+
+Offers above raw weight $\lambda$ can be ignored without worsening the soft optimum: at the first such offer that a policy would accept, replace acceptance and all subsequent behavior by rejecting every offer. The remaining penalty is at most $\lambda$ and no further payment is then made, whereas accepting the offer alone costs more than $\lambda$. Thus only finite-intensity offers in $[0,\lambda]$ are needed.
+
+For fixed $n,K,\lambda$ the soft value solves the finite system of ODEs
+\[
+ \frac{d}{dt}V(t,\Pi)=
+ -\sum_a b_a(\Pi)\int_0^\lambda
+       (V(t,\Pi)-V(t,\Pi^*_a)-w)_+\,dw,
+ \qquad V(0,\Pi)=\lambda m(\Pi)/n,
+ \tag{4}
+\]
+where $b_a(\Pi)$ counts unordered vertex pairs realizing a possible merge type $a$. To justify this without presupposing smoothness, the finite ODE system has a unique continuously differentiable solution since its right side is globally Lipschitz (positive part is Lipschitz, integration bounded). For a fixed initial horizon $t_0$, verify it using accumulated paid cost plus the solution evaluated at remaining time $t_0-s$ and state $\Pi_s$. Its continuous drift is minus the right side of (4); a paid jump at raw weight $w$ is $w+V(t_0-s,\Pi_a^*)-V(t_0-s,\Pi)$. The minimum integrated jump drift is exactly the negative of the continuous drift, attained by accepting all strictly negative jumps and rejecting the others. Hence total drift is nonnegative for arbitrary policies and zero for the threshold policy. On the finite horizon and truncated weights, intensities and solution coordinates are bounded; the compensated Poisson expectation identity applies. At terminal time the process equals actual cost plus soft penalty. This proves (4) and the optimal threshold of the nonnegative marginal value difference. By (3), optimal raw thresholds lie in $[0,2\lambda/n]$ (also in the truncation interval as $n\ge2$). In terms of rescaled weights $z=nw$, optimal thresholds thus lie uniformly in $[0,2\lambda]$.
+
+\section{Fluid control problem for fixed cap and penalty}
+Let $x_i=N_i/n$, where $N_i$ counts components of size $i$ for $1\le i\le K$, and let $g=1-\sum_i i x_i$ be the normalized giant mass. The state belongs to the compact simplex
+\[
+ {\cal D}_K=\{x\ge0:\sum_i i x_i\le1\},\quad x^0=(1,0,\ldots,0).
+\]
+There are finitely many types $a$: $ij$ with $1\le i\le j\le K$ for merging small components, or $i*$ for a small component merged into the giant. Let $\nu_{ij}=-e_i-e_j+\mathbf1_{i+j\le K}e_{i+j}$ where the last term is omitted when outside the coordinate range, and $\nu_{i*}=-e_i$. State jumps are $\nu_a/n$. The offer intensity per unit time and rescaled weight for each type is $n a^n_a(x)$ with
+\[
+ a^n_{ij}=ij x_i x_j\ (i<j),\quad
+ a^n_{ii}=i^2(x_i^2-x_i/n)/2,\quad
+ a^n_{i*}=i x_i g.
+\]
+These are exact pair counts divided by $n^2$; same-size pairs are between distinct components. They are nonnegative on discrete states. The limiting polynomials $a_a$ omit only the $-i^2x_i/(2n)$ correction. They are uniformly bounded and Lipschitz on the simplex, and $a_a^n-a_a=O_K(1/n)$ uniformly on actual states.
+
+For any measurable controls $u_a:[0,1]\to[0,2\lambda]$, let
+\[
+ \dot x_u(s)=\sum_a\nu_a a_a(x_u(s))u_a(s),\quad x_u(0)=x^0,
+ \tag{5}
+\]
+and define
+\[
+ J_{K,\lambda}(u)=\int_0^1 \frac12\sum_a a_a(x_u(s))u_a(s)^2\,ds
+                    +\lambda\sum_i x_{u,i}(1),\qquad
+ D_{K,\lambda}=\inf_u J_{K,\lambda}(u).
+ \tag{6}
+\]
+Equation (5) has a unique absolutely continuous solution staying in the simplex. Indeed each coordinate loss rate is at most a fixed constant times that coordinate (each loss term includes it), births are nonnegative, and weighted small mass can only decrease or stay unchanged. Euler steps sufficiently small with average controls on each step preserve this simplex; total error from freezing coefficients in each step is $O(h)$ by bounded speed, and Gronwall's inequality with the uniformly Lipschitz vector field gives convergence to the integral equation and uniqueness. This also justifies arbitrary bounded measurable controls.
+
+\begin{lemma}
+For fixed $K,\lambda$, $V_{n,K,\lambda}\to D_{K,\lambda}$.
+\end{lemma}
+\begin{proof}
+A bounded rescaled threshold policy (possibly predictable and random) has accepted type intensity $n a^n_a(X_n)u_a$ and expected cost rate $\frac12\sum_a a^n_a(X_n)u_a^2$ by integrating $z/n$ against $n a^n_a\,dz$ below $u_a$. Its jump representation is
+\[
+ X_n(s)=x^0+\int_0^s\sum_a\nu_a a^n_a(X_n(r))u_a(r)\,dr+{\cal M}_n(s).
+\]
+Each coordinate jump is at most $2/n$ in magnitude, total accepted intensity is $O_{K,\lambda}(n)$, and hence expected quadratic variation is $O_{K,\lambda}(1/n)$. The compensated martingale satisfies $E\sup_{s\le1}|{\cal M}_n(s)|=O_{K,\lambda}(n^{-1/2})$ by the coordinatewise $L^2$ maximal inequality, uniformly over policies. For each realization of the control path use the deterministic solution $x_u$ of (5) as a comparison (an open-loop control after the path is fixed; this is not an anticipatory stochastic policy). Uniform Lipschitz dependence on the state and coefficient error give by Gronwall
+\[
+ \sup_{s\le1}|X_n(s)-x_u(s)|
+ \le C_{K,\lambda}(n^{-1}+\sup_{s\le1}|{\cal M}_n(s)|).
+\]
+The running and terminal costs in (6) are uniformly Lipschitz in the state for bounded controls, so the expected stochastic objective differs from $E J_{K,\lambda}(u)$ by $O_{K,\lambda}(n^{-1/2})$ uniformly. For an optimal threshold policy, every realized control is admissible in the deterministic infimum, giving the lower bound $V_{n,K,\lambda}\ge D_{K,\lambda}-O(n^{-1/2})$. Conversely, implement any fixed deterministic control as a time-dependent rescaled threshold policy and apply the same estimate; infimizing proves the upper bound and convergence.
+\end{proof}
+
+\section{Uniform conversion back to the original process}
+Run an optimal soft virtual policy in physical time interval $[0,1-\delta]$, using Poisson scaling of its unit-horizon algorithm. In the actual original (unrelaxed) forest accept precisely its paid edges but do not perform the virtual free mergers. These are legal: the actual partition always refines the virtual one. In fact every virtual small component is an exact actual component, and every actual component inside the virtual giant has size greater than $K$. Initially trivial, this invariant persists because a new virtual-large merge of two smalls produces a real large component, and a virtual small merged into the giant attaches to one of the actual large components within it. Free mergers only change the virtual labels.
+
+Writing $C_{\rm soft}$ and $m_{\rm soft}$ for unit-horizon soft cost paid and terminal small count, $E C_{\rm soft}+\lambda E m_{\rm soft}/n=V_{n,K,\lambda}$. The rescaled initial paid expectation is $E C_{\rm soft}/(1-\delta)$. Actual component count after this interval is at most $m_{\rm soft}+n/(K+1)$ since every other actual component exceeds $K$. With independent future offers apply original partition bound (1) over last time length $\delta$, completing almost surely at conditional additional expected cost at most $4(m_{\rm actual}-1)/(n\delta)$. Therefore
+\[
+ c_n\le \frac{V_{n,K,\lambda}}{1-\delta}+
+ \frac{4V_{n,K,\lambda}}{\lambda\delta}+\frac4{\delta(K+1)}.
+\]
+Since $V_{n,K,\lambda}\le c_n\le4$, this yields
+\[
+ 0\le c_n-V_{n,K,\lambda}\le
+ \frac{4\delta}{1-\delta}+\frac{16}{\lambda\delta}+\frac4{\delta(K+1)}.
+ \tag{7}
+\]
+Choose $\delta$ small and then fixed $K,\lambda$ large to make this error arbitrarily small, independently of $n$. The soft sequence converges for each fixed pair. Thus $\limsup c_n-\liminf c_n=0$. Passing (7) to the limit gives (2) of the theorem, and its supremum characterization. Monotonicity of deterministic values follows from the soft monotonicity in Section 2.
+
+\section{Finite approximation of the variational constant}
+Bounded measurable controls can be replaced by averages on time steps of mesh $h$. Freezing coefficients at each step's starting deterministic state, the integral of the drift coincides for original and averaged controls, since (5) is linear in controls. Freezing errors summed over steps are $O_{K,\lambda}(h)$ by bounded speed and state Lipschitz continuity (a partial step also contributes $O(h)$); Gronwall controls the trajectory difference by $O(h)$. The frozen running-cost integral under averaging cannot increase by Jensen's inequality for squares with nonnegative fixed coefficients, and unfreezing and trajectory differences incur only $O(h)$ cost; terminal penalty similarly changes by $O(h)$. Thus the infimum over piecewise-constant controls lies between $D_{K,\lambda}$ and $D_{K,\lambda}+O_{K,\lambda}(h)$.
+
+For fixed mesh discretize the finitely many control values in $[0,2\lambda]$; uniform Lipschitz estimates approximate trajectories and objectives as the control mesh tends to zero. For rational penalty and meshes, Euler state and Riemann-sum cost evaluation provide finite rational computations with uniform error bounds from explicit polynomial coefficient bounds and Gronwall. Enumerating the finite grid approximates the deterministic infimum to arbitrary precision (not necessarily efficiently). Combined with (7) this specifies the limit constructively; we do not compute further digits here.
+
+
+\section{Independent truncation-based existence proof}
+An independently developed approach avoids the adjacent-merge estimate and finite DPP entirely. We record it both as a second route and as an alternate approximation with simple uniform errors. Use a horizon $T\in(0,1)$ and let $J_n(T,a)$ minimize paid cost plus terminal loss $a(m_T-1)/n$ in the original forest process, for fixed $a>0$. The idle policy gives $J_n\le a$. Set $T=1-\delta$ and $a=4/\delta$. Completing the forest over the last $\delta$ using (1), or conversely fitting a hard-completion policy into time $T$, gives
+\[
+ TJ_n(T,a)\le c_n\le J_n(T,a),\quad J_n(T,a)\le4/T.
+\]
+Let $J_n^B$ impose an additional paid-weight cap $B/n$. Simulate an arbitrary finite-objective original policy on the same offers, omitting all of its accepted edges above $B/n$ only in the physical forest. The physical forest remains a subforest of the virtual forest, so every copied acceptance is legal. Each omitted edge increases the physical component count relative to the virtual one by exactly one. If $D$ is their number and $C_{\rm virt}$ the virtual paid cost, $DB/n\le C_{\rm virt}$, so the increase in expected terminal loss is at most $a E C_{\rm virt}/B$. Taking infima gives
+\[
+ 0\le J_n^B-J_n\le a^2/B.
+\]
+Now allow the canonical giant relaxation at cap $K$, retaining terminal loss $a(m^{\rm virt}_T-1)/n$ where the giant counts as one component if present. Denote the resulting value $J_{n,K}^B$. The canonical forest coarsens any original forest when copying its accepted edges (skip already internal edges). Conversely, copying all accepted relaxed edges into an original forest, without free mergers, always preserves exact small components and ensures every actual component inside the virtual giant has size $>K$, by the same invariants as Section 5. Hence the actual terminal count exceeds the virtual one by at most $n/(K+1)$ and
+\[
+ 0\le J_n^B-J_{n,K}^B\le a/(K+1).
+\]
+These comparisons need no Markov-policy assumption.
+
+For arbitrary adapted policies in the capped canonical model let $p_e(s,w)\in[0,1]$ be the predictable conditional acceptance probability of a currently eligible edge $e$ at weight $w$. Define $u_r(s)$ as $n$ times the average of $\int_0^{B/n}p_e(s,w)\,dw$ over currently eligible edges of merge type $r$, or zero if none. The accepted transition intensity is exactly $n a_r^n(X_n)u_r$, and the running cost intensity is at least $\frac12\sum_r a_r^n(X_n)u_r^2$: among functions $p:[0,B/n]\to[0,1]$ with fixed integral $u_r/n$, the integral $\int wp(w)\,dw$ is minimized by the lowest-weight interval. Indeed, subtract its indicator, multiply the difference by $w-u_r/n$, and integrate. The resulting lower bound holds even for label-dependent policies. The compensated martingale state estimate and pathwise Gronwall comparison from Section 4 apply unchanged with controls $[0,B]$ and time horizon $T$. The terminal loss differs from $a\sum_i X_{n,i}(T)$ by at most $a/n$. Consequently $J_{n,K}^B$ tends to the deterministic control infimum $j_{K,B}(T,a)$ given by (5)--(6) with time horizon $T$, bound $B$ and penalty $a$. The lower comparison uses the realized effective control for every policy; the upper follows by implementing deterministic time-dependent lowest-weight thresholds, which attain equality in the running-cost lower bound.
+
+Uniformly in $n>K$,
+\[
+ |J_n(T,a)-J_{n,K}^B(T,a)|\le a^2/B+a/(K+1).
+\]
+Thus fixed-truncation convergence, followed by arbitrarily large $K,B$, proves existence of $J(T,a)=\lim_n J_n(T,a)$. By the hard-completion sandwich above, the oscillation of $c_n$ is at most $4\delta/(1-\delta)$. Letting $\delta\downarrow0$ proves existence again, with the explicit alternative error bound
+\[
+ |C-j_{K,B}(1-\delta,4/\delta)|\le
+ \frac{4\delta}{1-\delta}+\frac{16}{\delta^2 B}+\frac{4}{\delta(K+1)}.
+\]
+This alternate proof trades the exact marginal bound and monotone variational characterization for two straightforward pathwise uniform truncation inequalities; both proofs use the unrestricted adapted-policy fluid comparison. The two routes were developed independently and are recorded together as one theorem, rather than counted as distinct existence results.
+
+\section{Scope and prior art}
+The source \cite[Section 2.3]{AAB} conjectures existence of the limiting optimal Poisson cost and its identification through a particular infinite-simplex PDE. We prove existence, a different finite-dimensional variational characterization and explicit approximation error, but do not prove their exact PDE uniqueness conjecture or evaluate the constant in closed form. The one-offer model equivalence remains separate. The partition-state reduction, Poisson scaling, threshold principle and original constant upper bound are classical tools of \cite{AAB}; we credit them. The new ingredients are canonical large-component relaxation, marginal soft-value bound or independent pathwise accepted-weight truncation, bounded controls and uniform fluid comparison. Indexed exact-title, author, limit-existence, IsItSolved, WRS and Shoal searches on December 24, 2026 found no matching existence proof; a recent Shoal listing retains the existence question, but direct registry coverage is incomplete and priority remains provisional. This is an analytic candidate awaiting independent review, not an externally refereed or formally verified result.
+\begin{thebibliography}{9}
+\bibitem{AAB} D. Aldous, O. Angel, N. Berestycki, Online random weight minimal spanning trees and a stochastic coalescent, draft June 16, 2008, Theorem 3(c), Corollary 4, Section 2.3, \url{https://www.stat.berkeley.edu/~aldous/Research/OP/Beres2008.pdf}.
+\bibitem{OP} D. Aldous, The online MST of the randomly-weighted complete graph, open research problem, \url{https://www.stat.berkeley.edu/~aldous/Research/OP/online_zeta3.html}.
+\end{thebibliography}
+\end{document}
