@@ -222,6 +222,34 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** Proves the Hoang–Raschel conjectured coefficient in every dimension d≥2 for common fixed finite support with strictly positive probabilities and the stated smooth perturbation, plus the full finite t⁻² crossover law. No varying-support or unbounded-jump conjecture claim. No external review or definitive priority claim.
 
+## [Universal graphon activity under eventual kernel smoothing](Graph-Theory/Kiss-Levine-Tothmeresz-Graphon-Eventual-Kernel-Smoothing-20261224/README.md)
+
+**Internally audited:** An arbitrary connected graphon whose normalized Markov kernel has a bounded m-step density admits activity for every nonnegative integrable configuration, with weighted L1 rate O(1/n). Example unbounded at step one, bounded at step two, min degree zero; strictly beyond finite diameter. Partial classification only. No external review or definitive priority claim.
+
+## [Finite-variable absolute trace identities: the first obstruction](Algebra/Berele-Catoiu-Finite-Variable-Trace-Radical-Threshold-20261224/README.md)
+
+**Internally audited:** Radical equality for all lengths when at most three variables; for length 14 the first obstruction occurs at six variables. Existence of a separating identity using trace-argument monomials of degree at most seven, not a total-degree bound or expanded polynomial. Higher-rank four/five-variable thresholds and unlocalized ideal generation remain open. No external review or definitive priority claim.
+
+## [Determinantal trace identities: exact Hilbert-scheme chart](Algebra/Berele-Catoiu-Trace-Determinantal-Hilbert-Scheme-Chart-20261224/README.md)
+
+**Internally audited:** Functorial identification on invertible rank-k Gram chart over arbitrary base rings and localized ideal equality in at most three variables. Saturation identity is conditional on localized equality and nonvanishing of the minor. No global unlocalized ideal-generation theorem. No external review or definitive priority claim.
+
+## [Exact local multiset dimension of theta graphs and attached trees](Graph-Theory/Farhan-Local-Multiset-Theta-Tree-Classification-20261224/README.md)
+
+**Internally audited:** Complete theta/figure-eight core classification with arbitrary attached trees; prior a=1 chord and figure-eight work credited. The original 2023 paper's cycle-rank-two abstract vs literal two-cycle definition is ambiguous; no overclaim of first answer to literal Problem 17. No external review or definitive priority claim.
+
+## [Corrected local multiset dimension of dumbbells and all bicyclic graphs](Graph-Theory/Alfarisi-Farhan-Dumbbell-Local-Multiset-Correction-20261224/README.md)
+
+**Internally audited:** Corrects WSEAS 2023 Theorem 2.2 and 2026 survey Theorem 5.6 via six-vertex example; the same survey's Theorem 5.21 already entails exceptional block-graph lower obstruction and is credited. Exact all dumbbells and trees; together with theta/figure-eight companion, all connected simple cycle-rank-two graphs. No external review or definitive priority claim.
+
+## [Exact two-landmark criterion for every cactus graph](Graph-Theory/Farhan-Cactus-Local-Multiset-Midpoint-Criterion-20261224/README.md)
+
+**Internally audited:** Complete characterization of whether a pair locally multiset-resolves a cactus through odd-cycle projections, even distance and the midpoint constraint. Extends the known block-graph triangle criterion (survey Theorem 5.21) to arbitrary even and odd cycles. Resolves the cactus subclass of Problem 16, not all graphs. No external review or definitive priority claim.
+
+## [Unique metric reconstruction of convex polytopes from a ridge reference](Geometry/Winter-Ridge-Origin-Unique-Polytope-Reconstruction-20261224/README.md)
+
+**Internally audited:** Full affirmative candidate answer to Winter Question 5.13 for equal metric data: a reference point in the relative interior of a face of codimension at most two in either realization suffices for labeled congruence, including arbitrary origin in the other. Codimension three is sharp by source Example 4.12; no unequal-data monotonicity or graph-only claim. No external review or definitive priority claim.
+
 ## [Two-player compulsory round-ko Hanoi: complete outcome classification](Game-Theory/Chappelon-Larsson-Matsuura-Hanoi-Compulsory-Round-Ko-20261224/README.md)
 
 **Internally audited computer-assisted answer:** Bao wins for 2–4 disks; every initial board with ≥5 disks is drawn. Source 2015 establishes 2,3; exact five-disk certificate and all-size symbolic lifting resolve the stated §7.2 question. No external review or definitive priority claim.
