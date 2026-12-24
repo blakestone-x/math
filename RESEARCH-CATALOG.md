@@ -126,6 +126,26 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** For finite-dimensional Dirichlet-polynomial tilts nonzero at all simplex vertices, splitting one coordinate predictor is equivalent to splitting all predictors/all pairwise odds; positive tilts affine, signed exceptional bipartition cubics. Distinct multivariate companion, no single pair-odds or boundary-vanishing claim; priority provisional. No external review or definitive priority claim.
 
+## [Hypergraph crossings: nonneighborly configurations with every crossing preserved](Geometry/Gangopadhyay-Ayan-All-Dimension-Crossing-Preserving-Nonneighborly-Mutation-20261224/README.md)
+
+**Internally audited:** Disproves literal GA v6 §8 iff conjecture in all d≥4: explicit unique determinant mutation changes neighborliness while preserving each labelled crossing. In d4 and d5 known maximum prior credited; d≥6 logical dichotomy refutes iff without claiming full maximum. Independent d4–7 exact checker replays. No external review or definitive priority claim.
+
+## [Closed extreme set does not ensure uniform double-sphere property](Analysis/Peralta-Saavedra-Closed-Extreme-Set-DSP-Not-UDSP-20261224/README.md)
+
+**Internally audited:** Real three-dimensional DSP example with closed extreme set but no UDSP; maximal exposed face classification, limiting antipodes exact. Strengthens source Proposition9.19 and informs Problem10.9, not complete classification. No exposure-alone argument. No external review or definitive priority claim.
+
+## [Continuous and Bochner DSP inheritance fails over both scalar fields](Analysis/Peralta-Saavedra-Continuous-Bochner-DSP-Transfer-Real-Complex-20261224/README.md)
+
+**Internally audited:** Extends published real counterexamples to complex Banach spaces using compact scalar-phase orbit fibers, sharp known scalar modulus, and realified Hahn–Banach support. Both 10.4 and 10.7 negative in real and complex, all 1<p≤∞; no p=1, converse, or new scalar-modulus claim. No external review or definitive priority claim.
+
+## [Planar DSP implies UDSP: exact dimension threshold](Analysis/Peralta-Saavedra-Planar-DSP-Uniform-Classification-20261224/README.md)
+
+**Internally audited:** All real two-dimensional DSP spaces have UDSP, with real one-dimensional scalar case trivial; combined with three-dimensional counterexamples threshold sharp. Source Proposition2.25 already gives DSP↔maximal edge condition; new compactness uniformity argument only, no common universal planar modulus claimed. No external review or definitive priority claim.
+
+## [Polyhedral Banach spaces need not have uniform double-sphere property](Analysis/Peralta-Saavedra-Polyhedral-Finite-Top-Sum-UDSP-Counterexample-20261224/README.md)
+
+**Internally audited:** Full negative answer to PS Problem10.10 via real c0-sum of polygonal blocks with top-two norm; exact antipodal distance transfer and finite-dimensional polyhedrality. Source Prop2.20/9.7 and Example9.18 credited. No full real classification or universal modulus claim. No external review or definitive priority claim.
+
 ## [Two-player compulsory round-ko Hanoi: complete outcome classification](Game-Theory/Chappelon-Larsson-Matsuura-Hanoi-Compulsory-Round-Ko-20261224/README.md)
 
 **Internally audited computer-assisted answer:** Bao wins for 2–4 disks; every initial board with ≥5 disks is drawn. Source 2015 establishes 2,3; exact five-disk certificate and all-size symbolic lifting resolve the stated §7.2 question. No external review or definitive priority claim.
