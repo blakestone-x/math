@@ -286,6 +286,18 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** Full 3D affirmative Minkowski decomposition classification for affinely flexible polytopes, including rank-two indefinite quadratic forms via rectangular facet partitions. Combined with the audited 4D indecomposable witness, proves minimum dimension four for HSW Question 4.1 in their d≥3 scope. Prior zonotope characterization credited; not a general non-affine flex theorem. No external review or definitive priority claim.
 
+## [Leader and anti-leader probabilities: five named questions](Probability/Raducan-Radulescu-Zbaganu-Extremes-Leader-Properties-20261224/README.md)
+
+**Internally audited:** 2022 conjectures: full product endpoint-atom classification; disproves literal unrestricted infinite-support statement and proves intended unbounded-support version. Arbitrary-law coexistence lower bound extends prior regular graph-law result. 2025 two open convergence/product questions answered negatively by explicit measurable-law examples. No indicator-graph-only claim. No external review or definitive priority claim.
+
+## [Every differential-poset parameter admits negative higher differences infinitely often](Combinatorics/Stanley-Zanello-Q15ii-All-r-Negative-Higher-Rank-Differences-20261224/README.md)
+
+**Internally audited:** Extends the negative Stanley–Zanello Q15(ii) answer to every fixed r≥2 with an explicit sufficiently high difference order t(r), using periodic disjoint crown trades. Prior classical trade and recent positive differences through order r credited. Does not characterize smallest negative order. No external review or definitive priority claim.
+
+## [Sharp feasible region of joint extreme-probability limits](Probability/Raducan-Zbaganu-Sharp-Feasible-Joint-Extreme-Limit-Region-20261224/README.md)
+
+**Internally audited:** For convergent marginal leader and anti-leader probabilities a,b in (0,1), the sharp liminf/limsup range for joint extremes is [ab, ab(2−a−b)/(1−ab)], and every value is attainable by an explicit 2D law. Handles ties and boundary cases. Prior continuous one-sided Kendall-tail and regular graph-law lower bound credited. No external review or definitive priority claim.
+
 ## [Two-player compulsory round-ko Hanoi: complete outcome classification](Game-Theory/Chappelon-Larsson-Matsuura-Hanoi-Compulsory-Round-Ko-20261224/README.md)
 
 **Internally audited computer-assisted answer:** Bao wins for 2–4 disks; every initial board with ≥5 disks is drawn. Source 2015 establishes 2,3; exact five-disk certificate and all-size symbolic lifting resolve the stated §7.2 question. No external review or definitive priority claim.

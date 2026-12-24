@@ -1,0 +1,164 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref,booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The sharp feasible region of joint limiting probabilities for componentwise sample extremes}
+\author{Blake Stone, independent research with AI assistance}
+\date{December 24, 2026. Internal review candidate}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $a_n,b_n$ be the probabilities that an iid sample has a componentwise greatest or least point, and $c_n$ the probability it has both. If $a_n\to a$ and $b_n\to b$, we prove the sharp interval
+\[
+ ab\le \liminf c_n\le\limsup c_n\le
+ \frac{ab(2-a-b)}{1-ab}
+\]
+for $0<a,b<1$. Every probability inside this interval occurs as an actual joint limit for a bounded planar law. The boundary values of $a,b$ force $c_n\to\min(a,b)$ if either is one and $c_n\to0$ if either is zero, and are also attainable. This completely characterizes all achievable convergent triples and gives an optimal replacement for the product-limit equality asked in a 2025 paper.
+\end{abstract}
+\section{Source and scope}
+For iid $Z_1,\dots,Z_n$ in $\mathbb R^d$, the componentwise order is $x\le y$ if $x_j\le y_j$ for each $j$. A leader is a sample point above every sample point; an anti-leader is a sample point below every sample point. Repeated equal values do not affect existence. The corresponding probabilities $a_n,b_n,c_n$ (both) are those of \cite{R2022}. The 2022 follow-up \cite[Theorem 1(iii)]{RZ2022} proves the lower bound $c\ge ab$ under particular endpoint differentiability/increasing-coordinate assumptions and reports no example where the product equality fails. The 2025 follow-up \cite[Section 6, questions 1 and 2]{ZR2025} explicitly asks if individual convergence implies joint convergence and whether the joint limit is the product. Separate companion constructions give negative answers to both; here we obtain an optimal quantitative permitted interval, even without joint convergence.
+ 
+The one-sided upper-tail convergence criterion used below is the classical Kendall-tail/complete-record result under continuous margins (Dombry and Zott \cite[Section 2.1]{DZ2018}). We provide a proof sufficient for arbitrary mixed laws after tie breaking. In particular no max-domain-of-attraction assumption is required. We do not claim novelty for the prior one-sided criterion.
+\begin{theorem}\label{main}
+Let $\mu$ be a Borel probability on $\mathbb R^d$, $d\ge1$, and suppose $a_n\to a$, $b_n\to b$.
+If $0<a,b<1$, then
+\[
+ ab\le \liminf_{n\to\infty}c_n\le\limsup_{n\to\infty}c_n
+ \le \frac{ab(2-a-b)}{1-ab}.
+\]
+If $a=0$ or $b=0$, $c_n\to0$; if $a=1$ or $b=1$, $c_n\to\min(a,b)$.
+For each $a,b\in[0,1]$, every permissible $c$ is realized by a bounded Borel probability law on $\mathbb R^2$ with $a_n\to a,b_n\to b,c_n\to c$. Consequently for $d\ge2$ the stated region is the exact set of convergent triples.
+\end{theorem}
+\section{Tie breaking and one-sided tails}
+Attach an iid uniform mark $u\in(0,1)$ independently to each sample point. Define a Borel partial order on marked points $(z,u)$ by
+\[
+ (z,u)\preceq(w,v)\quad\Longleftrightarrow\quad
+ (z\le w,\ z\ne w)\ \text{or}\ (z=w,\ u\le v).
+\]
+This relation is reflexive, antisymmetric and transitive: strict coordinatewise comparability between distinct original points composes under the original partial order, and ties compose by the scalar mark order. The marked law, denoted $\nu$, has no atoms. For finite samples almost surely the marks on repeated original values are distinct; existence of greatest and least marked points is exactly equivalent to existence of the corresponding original values, since only the order within copies of the same value is refined. This equivalence preserves their joint event as well, so we may work throughout with the marked law.
+ 
+For a marked point $y$ define $r(y)=\nu\{z:z\not\preceq y\}$, and for a marked point $x$ define $s(x)=\nu\{z:x\not\preceq z\}$. Define tails $H_+(t)=\nu\{r\le t\}$ and $H_-(t)=\nu\{s\le t\}$. Since an atomless sample can have at most one leader index or anti-leader index, conditioning on that index gives
+\begin{equation}\label{onesided}
+ a_n=n\int (1-r(y))^{n-1}\nu(dy),\qquad
+ b_n=n\int (1-s(x))^{n-1}\nu(dx).
+\end{equation}
+Likewise there is a unique ordered pair of distinct least/greatest indices if both exist ($n\ge2$). For comparable $x\preceq y$ define interval deficit
+\[
+ D(x,y)=1-\nu\{z:x\preceq z\preceq y\}.
+\]
+Then
+\begin{equation}\label{joint}
+ c_n=n(n-1)\iint_{\{x\preceq y\}}(1-D(x,y))^{n-2}\nu(dx)\nu(dy).
+\end{equation}
+Identical marked points are a null pair set.
+\begin{lemma}
+Under convergence in \eqref{onesided},
+\[
+ H_+(t)/t\longrightarrow a,\qquad H_-(t)/t\longrightarrow b
+ \quad(t\downarrow0).
+\]
+The same limits hold with strict rather than weak inequalities in the definitions of $H_\pm$.
+\end{lemma}
+\begin{proof}
+For one tail map the random variable $r$ to $v=-\log(1-r)\in[0,\infty]$, dropping any mass at infinity, which contributes zero for all positive sample moment exponents. Let $\sigma$ be its law on finite values. From \eqref{onesided} one obtains $m\int e^{-mv}\sigma(dv)\to a$ over integer $m$. Monotonicity of the Laplace transform extends this to real $m\to\infty$. For $t>0$ define $\sigma_t(B)=t^{-1}\sigma(tB)$ on $[0,\infty)$. Push $e^{-v}\sigma_t(dv)$ to $[0,1]$ by $z=e^{-v}$. Its $k$th moment tends to $a/(k+1)$ for every nonnegative integer $k$, by the Laplace limit with exponent $(k+1)/t$. Those are the moments of $a$ times Lebesgue measure on $[0,1]$. Bounded total masses and polynomial approximation therefore yield weak convergence to that limit measure. Integrating the bounded function $1_{\{z\ge e^{-1}\}}/z$ (zero below the cutoff, a single discontinuity of limit measure zero) shows $\sigma_t([0,1])\to a$. Since $-\log(1-t)\sim t$, this is precisely $H_+(t)/t\to a$. The argument with $s$ gives the second statement. For strict inequalities, use $H_\pm((1-\epsilon)t)\le \nu\{r\text{ or }s<t\}\le H_\pm(t)$ for any fixed $\epsilon\in(0,1)$ and then let $\epsilon\downarrow0$.
+\end{proof}
+This argument is the $\rho=1$ Laplace--Stieltjes Tauberian theorem, stated here as an elementary moment proof with zero limits allowed.
+\section{Separated extreme regions and shared blockers}
+Delete original coordinates that are constant almost surely. Their deletion changes none of the probabilities; if all are constant the law is trivial. For each nonconstant coordinate select $l_j<u_j$ so $\mu\{z_j<l_j\}>0$ and $\mu\{z_j>u_j\}>0$. Let $L$ be the marked points whose original vector is strictly below every $l_j$, and $U$ those strictly above every $u_j$. Then every $x\in L$ satisfies $x\preceq y$ for every $y\in U$, and $L,U$ are disjoint. Set
+\[
+ \delta=\min_j\{\mu(z_j<l_j),\mu(z_j>u_j)\}>0.
+\]
+If $r(y)<\delta$, then $y\in U$: otherwise some coordinate is at most $u_j$ and all points with that coordinate exceeding $u_j$ are not below $y$, giving deficit at least $\delta$. Similarly $s(x)<\delta$ implies $x\in L$.
+ 
+Fix a pair $x,y$ with $s=s(x)<\delta$, $r=r(y)<\delta$, so that $x\preceq y$. Write the two blocker sets $A=\{z:z\not\preceq y\}$, $B=\{z:x\not\preceq z\}$ of masses $r,s$. The interval deficit is
+\begin{equation}\label{decomp}
+ D=r+s-\nu(A\cap B)\le r+s.
+\end{equation}
+For any point $z$ with $r(z)<r(y)$, transitivity implies that $z$ cannot be below $y$ (if $z\preceq y$, its down-set is contained in that of $y$, implying $r(z)\ge r(y)$). Thus $z\in A$. Moreover $z\in U$ since $r(z)<\delta$, so $x\preceq z$ and $z\notin B$. Therefore
+\[
+ \nu(A\cap B)\le r-\nu\{z:r(z)<r\}.
+\]
+Reversing roles and order gives the second bound $s-\nu\{z:s(z)<s\}$. Using the strict-tail form of the lemma, for every $\epsilon\in(0,\min(a,b))$, after decreasing $\delta$ if necessary these bounds imply
+\begin{equation}\label{Dlow}
+ D\ge \Phi_\epsilon(r,s):=
+ r+s-\min((1-a+\epsilon)r,(1-b+\epsilon)s).
+\end{equation}
+At $r=0$ or $s=0$ the corresponding bound is exact (both sides of the overlap upper bound vanish in that coordinate). This handles all ties through the marked law.
+\section{Scaling and the sharp bound}
+Let
+\[
+ J(t)=\Pr(X\preceq Y,\ D(X,Y)\le t)
+\]
+for iid marked $X,Y$. From \eqref{decomp}, whenever $r(Y)+s(X)\le t<\delta$, the comparable pair lies in the interval-tail event. Conversely $D(X,Y)\le t$ forces $r(Y),s(X)\le t$ since the down-set of $Y$ and up-set of $X$ each contain the interval. For $t<\delta$, \eqref{Dlow} then applies. Thus
+\begin{equation}\label{squeeze}
+ \Pr(r(Y)+s(X)\le t)
+ \le J(t)\le
+ \Pr(r(Y),s(X)\le t,\ \Phi_\epsilon(r(Y),s(X))\le t).
+\end{equation}
+As $t\downarrow0$, the scaled tail submeasures on $[0,1]$
+\[
+ \eta^+_t(C)=t^{-1}\Pr(r(Y)/t\in C),\qquad
+ \eta^-_t(C)=t^{-1}\Pr(s(X)/t\in C)
+\]
+converge weakly to $a\,dx$ and $b\,dy$ on $[0,1]$. Indeed their distribution functions at positive $w\le1$ tend to $aw,bw$ by the lemma, and at zero the masses vanish: \eqref{onesided} bounds $n\Pr(r=0)$ and $n\Pr(s=0)$ by one for all $n$. Their independent product submeasures therefore converge to $ab\,dx\,dy$ (for example, first verify products of continuous one-variable functions, then use polynomial approximation on the square).
+ 
+The two scaled regions in \eqref{squeeze} have piecewise linear boundaries of planar measure zero. Since the functions $\Phi_\epsilon$ are homogeneous of degree one and at least $\max(r,s)$ for the chosen $\epsilon$, the limiting area bounds are
+\[
+ \liminf_{t\downarrow0}J(t)/t^2\ge ab/2,\qquad
+ \limsup_{t\downarrow0}J(t)/t^2\le ab\, \left|\{\Phi_0(r,s)\le1,\ r,s\ge0\}\right|,
+\]
+where the second follows by letting $\epsilon\downarrow0$ (the regions converge monotonically to the closed limiting region). Here the bottom area is the unit right triangle. For the top area, let $A=1-a$, $B=1-b$ and $\Phi_0(r,s)=r+s-\min(Ar,Bs)$. Positive homogeneity in dimension two yields
+\[
+ 2|\{\Phi_0\le1\}|=\iint_{[0,\infty)^2}e^{-\Phi_0(r,s)}dr\,ds.
+\]
+For completeness, integrate the distribution of $\Phi_0$: the sublevel area at $v$ is $v^2|\{\Phi_0\le1\}|$ and the integral is $\int_0^\infty e^{-v}v^2|\{\Phi_0\le1\}|dv$. On the region $Ar\le Bs$ ($s\ge A r/B$), the integrand is $e^{-ar-s}$, whose integral is $1/(a+A/B)=B/(1-ab)$. On the complementary region it integrates to $A/(1-ab)$. Hence
+\[
+ |\{\Phi_0\le1\}|=\frac{2-a-b}{2(1-ab)}.
+\]
+Finally use \eqref{joint}. For $n>2$ put $m=n-2$ and let the subprobability law of $R=1-D(X,Y)$ on the comparable event be denoted $\tau$. Tonelli gives
+\[
+ \int R^m\,d\tau=m\int_0^1 v^{m-1}\tau\{R\ge v\}\,dv
+ =m\int_0^1 v^{m-1}J(1-v)\,dv.
+\]
+The values at any atoms do not affect the integration. The elementary beta integral
+\[
+ n(n-1)m\int_0^1 v^{m-1}(1-v)^2\,dv=2
+\]
+shows that lower and upper bounds on $\liminf J(t)/t^2,\limsup J(t)/t^2$ transfer with factor two to $\liminf c_n,\limsup c_n$: on $v$ bounded away from one the integrals vanish exponentially even after multiplication by $n(n-1)m$, and near one use the defining tail inequalities with arbitrary small additive error. This gives the claimed sharp interval. The boundary cases follow directly from $a_n+b_n-1\le c_n\le\min(a_n,b_n)$ and nonnegativity.
+\section{Attaining every value}
+Fix $0<a,b<1$. Let positive constants $P=1/(1-a)$ and $Q=1/(1-b)$, and choose a parameter $m\in[0,1]$. Draw $T$ uniformly on $(0,1)$ and independently choose a label from the following table with probabilities proportional to the displayed rates:
+\[
+\begin{array}{c|c|c}
+\text{label}&\text{point}&\text{rate}\\\hline
+U&(1-T/4,1-T/4)&u=aP\\
+L&(T/4,T/4)&\ell=bQ\\
+A&(1-T/4,1/2)&\alpha=1-m\\
+B&(1/2,T/4)&\beta=1-m\\
+M&(1-T/4,T/4)&m
+\end{array}
+\]
+Zero-rate labels are omitted. The law is bounded on the plane. With probability tending to one both $U,L$ appear. Sorting the sample by increasing $T$ gives an iid sequence of labels, as the order is independent of labels and ties have probability zero. A leader exists precisely when the first occurrence among $U,A,M$ is $U$: the highest second coordinate is the earliest $U$, and the highest first coordinate is the earliest of those three. The anti-leader criterion similarly is that the earliest among $L,B,M$ is $L$. Thus $a_n\to u/(u+\alpha+m)=a$ and $b_n\to\ell/(\ell+\beta+m)=b$.
+ 
+The limiting first-occurrence ordering of positive-rate labels agrees with that of independent exponential clocks with the displayed rates. Indeed the ordering in an infinite iid label sequence chooses the next unseen label with probability proportional to its rate among unseen labels, exactly as independent exponential clocks by their minimum rule and memorylessness. Finite samples exhaust all positive-rate labels with probability tending to one. If a rate is zero its clock can be set equal to infinity. Conditioning on clock times $t,s$ for $U,L$, the two requirements have joint limiting probability
+\[
+ c=u\ell\int_0^\infty\int_0^\infty
+ e^{-P t-Q s + m\min(t,s)}\,dt\,ds
+ =ab\,\frac{P+Q}{P+Q-m}.
+\]
+In the integral, the shared $M$ clock must exceed $\max(t,s)$; independent $A,B$ clocks must exceed $t,s$ respectively. The last equality follows by splitting at $t=s$, yielding contributions $1/[Q(P+Q-m)]$ and $1/[P(P+Q-m)]$. As $m$ varies continuously from zero to one, $c$ ranges over
+\[
+ \left[ab,\ ab\,\frac{P+Q}{P+Q-1}\right]
+ =\left[ab,\frac{ab(2-a-b)}{1-ab}\right].
+\]
+ 
+For endpoints $a,b\in[0,1]$ use instead labels $U,A,L,B$ with rates $a,1-a,b,1-b$ and points as above (no $M$), and include an additional label $H=(1/2,1-T/4)$ of rate one if $a=0$, and an additional label $J=(T/4,1/2)$ of rate one if $b=0$. Normalize the rates and omit zero-rate labels. If $a>0$, $U$ appears with probability tending to one and the upper race between $U,A$ gives limit $a$; if $a=0$, the two high coordinates are attained by distinct labels $A,H$ with probability tending to one, so the leader limit is zero. Analogously if $b>0$ the lower race between $L,B$ gives limit $b$, and if $b=0$, distinct labels $J,B$ achieve the two low coordinates. The forced boundary value of $c$ then follows from the elementary probability inequality already proved. Appending constant coordinates realizes every triple in any dimension $d\ge2$.
+\section{Prior art and limitations}
+We inspected the original and follow-up source papers, with the regular-case lower bound in 2022 credited. Classical complete-record and concurrence literature includes \cite{DZ2018,DRS2018}, whose one-sided generalized tail criterion and max-domain-of-attraction results are distinct from the sharp two-sided feasible region above. Searches on December 24, 2026 for leader and anti-leader joint probability bound, concurrence maxima and minima, upper feasible limits and the source authors did not locate this sharp bound or its attainment family. WRS/Omega and unpublished-work coverage is incomplete; priority is provisional. The theorem concerns convergence of both individual extreme probabilities, not arbitrary nonconvergent marginal sequences. It is an analytic candidate pending independent audit, not a peer-reviewed publication.
+\begin{thebibliography}{9}
+\bibitem{R2022} A. M. R\u aducan, C. Z. R\u adulescu, M. R\u adulescu and G. Zb\u aganu, On the Probability of Finding Extremes in a Random Set, \emph{Mathematics} 10 (2022), 1623. \url{https://doi.org/10.3390/math10101623}.
+\bibitem{RZ2022} A. M. R\u aducan and G. Zb\u aganu, The Leader Property in Quasi Unidimensional Cases, \emph{Mathematics} 10 (2022), 4199. \url{https://doi.org/10.3390/math10224199}.
+\bibitem{ZR2025} G. Zb\u aganu, A. M. R\u aducan and M. R\u adulescu, Computing Probabilities of Finding Extremes in a Random Set, \emph{Mathematics} 13 (2025), 3074. \url{https://doi.org/10.3390/math13193074}.
+\bibitem{DZ2018} C. Dombry and M. Zott, Multivariate records and hitting scenarios, \emph{Extremes} 21 (2018), 343--361. \url{https://doi.org/10.1007/s10687-018-0310-3}.
+\bibitem{DRS2018} C. Dombry, M. Ribatet and S. Stoev, Probabilities of concurrent extremes, \emph{Journal of the American Statistical Association} 113 (2018), 1565--1582. \url{https://doi.org/10.1080/01621459.2017.1356318}.
+\end{thebibliography}
+\end{document}
