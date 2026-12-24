@@ -1,0 +1,153 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Optimal outer-approximation convergence under arbitrary adaptive norms and batch cuts}
+\author{Blake Stone\\AI-assisted research candidate}
+\date{December 24, 2026}
+\setlength{\emergencystretch}{4em}
+\begin{document}\maketitle
+\begin{abstract}
+We answer the arbitrary-norm and endpoint questions (i), (ii) and the convergence aspect of adaptive-norm question (iv) in Alshahrani, Convergence Rates for $\ell_p$ Norm Minimization in Convex Vector Optimization (arXiv:2605.14324v2, Section 7). The Hausdorff error of norm-minimizing outer approximation is $O(k^{-2/(q-1)})$ in dimension $q\ge2$ for every norm, including $\ell_1,\ell_\infty$ with supporting subgradient cuts, and for arbitrary iteration-dependent norms with uniformly bounded Euclidean equivalence ratios. Approximate farthest-vertex selection and extra batch cuts preserve the order. The proof packs Euclidean offset support points on the boundary of a fixed parallel body; close normals force a quadratic separation without requiring a common scalarization norm or smoothness. The fixed Euclidean, fixed $\ell_p$ for $1<p<\infty$, and adaptive inner-product single-cut rate are prior and credited. We do not claim optimal dependence of constants on the conditioning.
+\end{abstract}
+
+\section{Statement}
+Let $A$ be a nonempty compact convex subset of $\mathbb R^q$, $q\ge2$, and $P_0$ a compact polytope containing $A$. The Euclidean Hausdorff error of any nested approximation $P_k\supseteq A$ is
+\[
+ E_k=d_H(P_k,A)=\max_{v\in P_k}d_2(v,A)
+ =\max_{v\in\operatorname{ext}(P_k)}d_2(v,A).
+\]
+The last equality follows by convexity of distance to a convex set.
+
+For each iteration $k$ let $N_k$ be an arbitrary norm on $\mathbb R^q$ such that for some $b_k,B_k>0$
+\begin{equation}
+ b_k|z|\le N_k(z)\le B_k|z|,\qquad B_k/b_k\le L
+ \quad(z\in\mathbb R^q),
+ \tag{1}
+\end{equation}
+where $|\cdot|$ denotes Euclidean norm and $1\le L<\infty$. The absolute scale of the norms need not be bounded, only the ratios. Let $d_{N_k}(v,A)=\min_{y\in A}N_k(v-y)$. Choose a vertex $v_k$ with
+\begin{equation}
+ d_{N_k}(v_k,A)\ge\gamma \max_{v\in\operatorname{ext}(P_k)}d_{N_k}(v,A),
+ \qquad 0<\gamma\le1.
+ \tag{2}
+\end{equation}
+For $E_k>0$ choose any $N_k$-nearest point $y_k\in A$ to $v_k$, and a supporting subgradient $g_k\in\partial N_k(v_k-y_k)$ satisfying
+\begin{equation}
+ g_k\cdot(a-y_k)\le0\quad(a\in A).
+ \tag{3}
+\end{equation}
+The existence of such a subgradient is shown below. Use the cut $H_k=\{x:g_k\cdot(x-y_k)\le0\}$ and any additional valid supporting cuts of $A$, defining a nested polytope $A\subseteq P_{k+1}\subseteq P_k\cap H_k$. If $E_k=0$ stop and keep $P_j=A$ thereafter. No finite tolerance is necessary for the theoretical sequence; it can of course be stopped earlier.
+
+\begin{theorem}
+For the above algorithm one has
+\[
+ E_k=O_{q,L,\gamma,P_0}(k^{-2/(q-1)}).
+\]
+More precisely, with $\eta=\operatorname{diam}P_0>0$, there are dimension-only constants $C_q,c_q>0$ such that
+\begin{equation}
+ E_k\le C_q (L/\gamma)\eta\, k^{-2/(q-1)}
+ \qquad(k\ge c_q L^{q-1}),
+ \tag{4}
+\end{equation}
+and the bound $E_k\le C'_q(L^2/\gamma)\eta\,k^{-2/(q-1)}$ holds for all $k\ge1$. If $\eta=0$ all errors vanish. The same asymptotic order holds in any fixed equivalent norm, and relative to the current norm after rescaling it to make $b_k=1$.
+\end{theorem}
+
+In particular, the standard exact farthest-vertex method is covered with $\gamma=1$, as are batches containing at least one such far-enough vertex. For a convex vector optimization problem as in \cite{AUU,Lp,Batch}, apply the theorem to the compact convex slice $A$ of the upper image and its compact initial outer polytope. For smooth norms the gradient of $N_k(v_k-y_k)$ automatically supplies (3); for nonsmooth norms use a compatible supporting subgradient, not an arbitrary element of the subdifferential. The theorem includes both endpoint norms $\ell_1$ and $\ell_\infty$ and adaptive choices among all $\ell_p$, $1\le p\le\infty$, since these satisfy (1) with $L\le\sqrt q$ after a suitable choice of $b_k,B_k$. The adaptive inner-product specialization was established in the published November 2026 paper \cite{Adaptive}, so no priority is claimed on that single-cut case.
+
+\section{Supporting cuts and the quantitative margin}
+For a chosen $v=v_k$ let $z=v-y_k\ne0$. An exact minimiser $y_k$ exists by compactness. Convex Fermat optimality for $y\mapsto N_k(v-y)$ on $A$ gives
+\[
+ 0\in-\partial N_k(z)+\mathcal N_A(y_k),
+\]
+where $\mathcal N_A(y)=\{g:g\cdot(a-y)\le0,\ a\in A\}$. This follows from the standard subdifferential sum rule since the norm objective is finite continuous everywhere. Thus (3) is attainable at every exact minimiser. For any $g\in\partial N_k(z)$, one has
+\begin{equation}
+ g\cdot z=N_k(z),\quad g\cdot u\le N_k(u)\ \ (u\in\mathbb R^q),\quad
+ |g|\le B_k.
+ \tag{5}
+\end{equation}
+Indeed the first two follow from the subgradient inequality with $0,2z,u$, using homogeneity; the Euclidean bound follows by taking $u=g/|g|$. Thus $g_k$ is nonzero. Write $n_k=g_k/|g_k|$ for the unit outward Euclidean supporting normal and $z_k=v_k-y_k$. Equations (1),(2),(5) yield
+\begin{equation}
+ n_k\cdot z_k\ge \frac1L|z_k|,\qquad
+ n_k\cdot z_k=\frac{N_k(z_k)}{|g_k|}
+ \ge\frac{\gamma}{L}E_k.
+ \tag{6}
+\end{equation}
+For the second inequality, a vertex maximizing Euclidean distance gives $d_{N_k}\ge b_k E_k$, so (2) applies. In particular the cut strictly removes $v_k$ and the signed Euclidean distance of that point to the separating hyperplane is at least $\gamma E_k/L$. These inequalities depend on only the ratio (1), not on any differentiability or uniqueness.
+
+As an additional interpretation in the classical $H(r,A)$ terminology, for a single cut the Euclidean Hausdorff distance from $P_k$ to $P_{k+1}=P_k\cap H_k$ is at least $\gamma E_k/L$, since the chosen vertex is that far from the halfspace. Thus the process satisfies the Euclidean $H(\gamma/L,A)$ progress inequality. If the initial polytope is itself an intersection of supporting halfspaces of $A$, as required in the formal definition in \cite[Definition 5]{Lp}, the single-cut process is literally such an $H(\gamma/L,A)$ sequence. For an arbitrary containing initial polytope we assert the progress inequality, and for batches it likewise holds although the one-halfspace definition need not apply. The stronger rate below uses more than just this progress inequality: it uses the support angle in (6).
+
+\section{Pair separation across different norms}
+Assume $\eta>0$. Fix an iteration horizon $k\ge1$ at which $E_k>0$. Then every earlier iteration $0\le i<k$ generated its cut. Define the Euclidean offset support points
+\[
+ p_i=y_i+\eta n_i.
+\]
+They lie on the boundary of the fixed compact convex parallel body $K=A+\eta B_2^q$: support of $A$ in direction $n_i$ is attained by $y_i$, and support of $\eta B_2^q$ by $\eta n_i$.
+
+For any two indices $i<j<k$, Euclidean support monotonicity gives
+\begin{equation}
+ (y_i-y_j)\cdot(n_i-n_j)\ge0.
+ \tag{7}
+\end{equation}
+Hence
+\begin{equation}
+ |p_i-p_j|^2
+ =|y_i-y_j|^2+\eta^2|n_i-n_j|^2
+   +2\eta(y_i-y_j)\cdot(n_i-n_j).
+ \tag{8}
+\end{equation}
+All three terms are nonnegative. If $|n_i-n_j|>1/(2L)$, this immediately gives $|p_i-p_j|>\eta/(2L)$.
+
+Otherwise $(n_i-n_j)\cdot z_j\ge-|n_i-n_j||z_j|$, and (6) gives
+\[
+ n_i\cdot z_j\ge n_j\cdot z_j-|z_j|/(2L)
+ \ge\tfrac12 n_j\cdot z_j
+ \ge \frac{\gamma}{2L}E_j.
+\]
+The later selected vertex $v_j$ belongs to the earlier halfspace $H_i$ because $P_j\subseteq P_{i+1}\subseteq H_i$. Therefore
+\[
+ n_i\cdot(y_i-y_j)\ge n_i\cdot(v_j-y_j)=n_i\cdot z_j.
+\]
+The other supporting inequality gives $n_j\cdot(y_i-y_j)\le0$. Consequently
+\[
+ (y_i-y_j)\cdot(n_i-n_j)\ge\frac{\gamma}{2L} E_j
+ \ge\frac{\gamma}{2L}E_k
+\]
+by nestedness. Substitution into (8) proves the uniform estimate
+\begin{equation}
+ |p_i-p_j|\ge\min\left\{\frac{\eta}{2L},
+                         \sqrt{\frac{\eta\gamma}{L}E_k}\right\}.
+ \tag{9}
+\end{equation}
+This is the quadratic separation mechanism. It relies on the Euclidean geometry of fixed offset supports, not on equality of the scalarization norms at different iterations. The source's idea of Euclidean intermediary deviation vectors is credited \cite{Lp}; our use of normalized outward normals and the close-normal/large-normal dichotomy removes the need for common smooth norms and distinct support points. The offset points themselves are separated by (9) even if support points are not unique.
+
+\section{Boundary packing and convergence}
+For completeness a boundary packing bound follows directly from the radial gauge. Translate the center to some $a_0\in A$. Then the translated body $K$ satisfies $\eta B_2^q\subseteq K\subseteq2\eta B_2^q$, since $A\subseteq P_0$. Its gauge $p_K$ is subadditive and positively homogeneous and satisfies
+\[
+ |p_K(x)-p_K(y)|\le |x-y|/\eta,\qquad
+ p_K(u)\ge1/(2\eta)\quad(|u|=1).
+\]
+The first inequality follows from subadditivity in both directions and $\eta B_2^q\subseteq K$, without assuming symmetry of $K$. The radial function $\rho(u)=1/p_K(u)$ on the unit sphere is thus $4\eta$-Lipschitz and takes values in $[\eta,2\eta]$. The radial map $u\mapsto\rho(u)u$ onto $\partial K$ is $6\eta$-Lipschitz. Consequently any collection of points on $\partial K$ at mutual distances $\ge r$ gives sphere points at distances $\ge r/(6\eta)$, so its cardinality is at most $C_q(\eta/r)^{q-1}$ for $0<r\le\eta$. The sphere packing estimate follows from disjoint spherical caps of half the separation, whose areas are bounded below by a dimension-only multiple of the radius to the $(q-1)$-st power. 
+
+There are $k$ offset points in (9). Its right side is at most $\eta$, so applying this packing bound yields
+\[
+ k\le C_q\max\left\{(2L)^{q-1},
+             \left(\frac{\eta L}{\gamma E_k}\right)^{(q-1)/2}\right\}.
+\]
+For $k> C_q(2L)^{q-1}$ the second term must apply, proving (4) after enlarging constants for endpoint inequalities. Before that threshold $E_k\le\eta$ since both sets lie in $P_0$, yielding the stated all-$k$ constant. If the process terminates then subsequent errors are zero and no bound is needed there. Otherwise this estimate also proves convergence to zero, without a separate qualitative convergence assumption. This completes the theorem.
+
+The exponent is worst-case optimal for each fixed norm and for the single-cut algorithm class: the Euclidean ball is an admissible convex target in the abstract theorem, and an outer polytope with $O(k)$ facets containing a Euclidean unit ball requires Hausdorff error $\Omega_q(k^{-2/(q-1)})$. Indeed, for every direction $u$ some facet must intercept the ray by radius $1+E$, and if $n$ is its unit outward normal its support height is at least one, giving $n\cdot u\ge1/(1+E)$. These spherical caps have angular radius $O(\sqrt E)$ for small $E$; covering the sphere requires $\Omega_q(E^{-(q-1)/2})$ facets. The same conclusion holds for batches with a fixed bounded number of additional cuts per iteration. No lower bound is claimed when arbitrarily many cuts are allowed.
+
+\section{Answers to the published questions}
+Theorem applies to the exact algorithm for each smooth strictly convex norm (indeed every norm when using a valid supporting subgradient), answering \cite[Section 7(i)]{Lp}. For the nonsmooth endpoint $\ell_1$ and $\ell_\infty$ norms, (3) gives the needed cut-selection modification; the same optimal order answers Section 7(ii), rather than merely algebraic convergence. For adaptive norms the quantitative convergence and $H$-progress statements (with the initial-polytope qualification above) answer the convergence aspect of Section 7(iv), with uniform equivalence condition (1). The question of selecting optimal adaptive norms to minimise constants is not resolved. In particular, the sharp-constant dependence question Section 7(iii) remains open; (4) is an upper bound and not an assertion of sharpness. 
+
+The earlier adaptive inner-product single-cut question was also stated in \cite[Remark 8]{Batch}; however the November 4, 2026 published version of \cite{Adaptive}, DOI 10.1007/s10957-026-03147-3, already explicitly establishes the exponent for adaptive inner-product metrics without smoothness or dispersion hypotheses on the target. We credit that result as prior; the contribution here is the extension to arbitrary norm families, including nonsmooth endpoint norms and the more general batch/inexact-selection setting. The fixed Euclidean result of Ararat, Ulus and Umer \cite{AUU} and fixed $\ell_p$ result of Alshahrani \cite{Lp} are also prior. The batch fixed-$\ell_p$ convergence is prior \cite{Batch}. Our proof uses the classical Euclidean packing paradigm with a norm-agnostic supporting-angle argument that applies across iterations.
+
+The scalarization and cuts assume exact distances and exact compatible support subgradients, while only the selection of which vertex to cut allows a fixed multiplicative approximation. No claim is made about numerical solver errors, wall-clock speedups, or arbitrary non-supporting choices. Source-title and WRS-indexed searches for arbitrary/adaptive norm convergence on December 24, 2026 located the above overlapping results but no exact general arbitrary-norm theorem. Priority remains provisional pending broader search and external verification.
+
+\begin{thebibliography}{9}
+\bibitem{AUU} C. Ararat, F. Ulus and M. Umer, Convergence Analysis of a Norm Minimization-Based Convex Vector Optimization Algorithm, SIAM J. Optim. 34 (2024), 2700--2728, \url{https://doi.org/10.1137/23M1574580}.
+\bibitem{Lp} M. Alshahrani, Convergence Rates for $\ell_p$ Norm Minimization in Convex Vector Optimization, arXiv:2605.14324v2, \url{https://arxiv.org/html/2605.14324v2}.
+\bibitem{Adaptive} M. Alshahrani, Adaptive Metrics for Norm-Minimization-Based Outer Approximation in Convex Vector Optimization, J. Optim. Theory Appl. 211 (2026), article 43, \url{https://doi.org/10.1007/s10957-026-03147-3}.
+\bibitem{Batch} M. Alshahrani, On Parallel and Batch-Cutting Strategies for Norm-Minimization-Based Convex Vector Optimization, arXiv:2606.05617v1, \url{https://arxiv.org/html/2606.05617v1}, J. Comput. Appl. Math. 491 (2027), 118013, \url{https://doi.org/10.1016/j.cam.2026.118013}.
+\end{thebibliography}
+\end{document}

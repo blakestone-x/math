@@ -390,6 +390,54 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** Under the integral compactness condition, h_n→∞ and h_n=o(n), compact GHP convergence requires h_n/log n→∞. If scale only O(log n), saturated recursive tail creates pairwise separation among arbitrarily many samples, violating compact GH tightness. Combined with audited sufficiency, gives exact scale threshold. No external review or definitive priority claim.
 
+## [Linear sparse fixed-accuracy oracle algorithm for all-dimensional partial planted matching](Probability/Fan-Wee-Yang-All-Dimensional-Partial-Matching-Linear-Sparse-Algorithm-20261224/README.md)
+
+**Status:** Candidate theorem, two internal audits passed; external review and research priority unconfirmed.
+
+All-d extension of source d=1 capped local linear-time algorithm (Theorem 2.4 footnote 2, explicitly credited). Deterministic per-input sparse arithmetic work for fixed accuracy and bounded windows, limiting posterior weights; not exact all-root output, bit complexity or perfect matching.
+
+[Manuscript PDF](Probability/Fan-Wee-Yang-All-Dimensional-Partial-Matching-Linear-Sparse-Algorithm-20261224/paper.pdf) · [Audit 1](Probability/Fan-Wee-Yang-All-Dimensional-Partial-Matching-Linear-Sparse-Algorithm-20261224/AUDIT-1.md) · [Audit 2](Probability/Fan-Wee-Yang-All-Dimensional-Partial-Matching-Linear-Sparse-Algorithm-20261224/AUDIT-2.md)
+
+## [Optimal exponent for convex outer approximation with arbitrary adaptive norms](Optimization/Alshahrani-Arbitrary-Adaptive-Norms-Optimal-Outer-Approximation-20261224/README.md)
+
+**Status:** Candidate theorem, two internal audits passed; external review and research priority unconfirmed.
+
+Candidate answers arXiv2605.14324v2 §7(i),(ii) and convergence aspect of (iv): arbitrary uniformly equivalent adapted norms, nonsmooth endpoints, γ-far selection and batch cuts, Euclidean error O(k^{-2/(q−1)}). SPD single-cut prior credited, no sharp norm-dependence or optimal adaptive strategy claim. Literal H-sequence requires source supporting-halfspace initialization.
+
+[Manuscript PDF](Optimization/Alshahrani-Arbitrary-Adaptive-Norms-Optimal-Outer-Approximation-20261224/paper.pdf) · [Audit 1](Optimization/Alshahrani-Arbitrary-Adaptive-Norms-Optimal-Outer-Approximation-20261224/AUDIT-1.md) · [Audit 2](Optimization/Alshahrani-Arbitrary-Adaptive-Norms-Optimal-Outer-Approximation-20261224/AUDIT-2.md)
+
+## [Smooth-norm spanner transfer and sharp worst-case graph weight](Geometry/Toth-Smooth-Norm-Spanner-Transfer-Worst-Graph-Optimal-Order-20261224/README.md)
+
+**Status:** Candidate theorem, two internal audits passed; external review and research priority unconfirmed.
+
+Any norm C² off origin transfers Euclidean stretch 1+δ to norm stretch1+Cδ; sharp worst graph unit-cube order in fixed d, graph square-lattice p≥2 orders. Tóth Euclidean optimal prior credited. Does not cover all nonsmooth norms or 1<p<2 graph worst.
+
+[Manuscript PDF](Geometry/Toth-Smooth-Norm-Spanner-Transfer-Worst-Graph-Optimal-Order-20261224/paper.pdf) · [Audit 1](Geometry/Toth-Smooth-Norm-Spanner-Transfer-Worst-Graph-Optimal-Order-20261224/AUDIT-1.md) · [Audit 2](Geometry/Toth-Smooth-Norm-Spanner-Transfer-Worst-Graph-Optimal-Order-20261224/AUDIT-2.md)
+
+## [Worst-case graph and Steiner thermodynamic limits and periodic approximation](Geometry/Aldous-Lando-All-Dimensional-Worst-Spanner-Thermodynamic-Periodic-Limit-20261224/README.md)
+
+**Status:** Candidate theorem, two internal audits passed; external review and research priority unconfirmed.
+
+Candidate existence in every fixed dimension for each graph/Steiner worst-case limit, exact-stretch guard tiling, arbitrary counts without insertion monotonicity, one-sided convergence rate and approximate extremality of periodic finite-window motifs. Planar Steiner prior stronger rate credited. No ordinary lattice extremal or infinite minimizer claim.
+
+[Manuscript PDF](Geometry/Aldous-Lando-All-Dimensional-Worst-Spanner-Thermodynamic-Periodic-Limit-20261224/paper.pdf) · [Audit 1](Geometry/Aldous-Lando-All-Dimensional-Worst-Spanner-Thermodynamic-Periodic-Limit-20261224/AUDIT-1.md) · [Audit 2](Geometry/Aldous-Lando-All-Dimensional-Worst-Spanner-Thermodynamic-Periodic-Limit-20261224/AUDIT-2.md)
+
+## [Sharp Steiner-spanner weights for all centrally symmetric polyhedral norms](Geometry/Toth-Polyhedral-Norm-Steiner-Sharp-Endpoint-Weights-20261224/README.md)
+
+**Status:** Candidate theorem, two internal audits passed; external review and research priority unconfirmed.
+
+Candidate sharp finite-size cube weight order Θ(min(n, ε^{-(d−1)/d}n^{(d−1)/d})), exact stretch-one Θ(n), worst and random average, all fixed d. Includes ℓ1 and ℓ∞. Prior planar B-Manhattan exact networks Catusse et al credited; arbitrary segment directions, no graph-worst claim.
+
+[Manuscript PDF](Geometry/Toth-Polyhedral-Norm-Steiner-Sharp-Endpoint-Weights-20261224/paper.pdf) · [Audit 1](Geometry/Toth-Polyhedral-Norm-Steiner-Sharp-Endpoint-Weights-20261224/AUDIT-1.md) · [Audit 2](Geometry/Toth-Polyhedral-Norm-Steiner-Sharp-Endpoint-Weights-20261224/AUDIT-2.md)
+
+## [Sharp logarithmic finite-size crossover for polyhedral graph spanners](Geometry/Toth-Polyhedral-Norm-Graph-Average-Sharp-Logarithmic-Crossover-20261224/README.md)
+
+**Status:** Candidate theorem, two internal audits passed; external review and research priority unconfirmed.
+
+Candidate sharp expected graph weight in density-one cubes for all centrally symmetric polyhedral norms, incl ℓ1/ℓ∞; r=ε^{-(d−1)/d}, L=n^{1/d}: normalized E W/n ≍r for r≤L, otherwise L(1+min(log L,log(r/L)))^{d−2}; ε=0 exact limit. Devroye direct-dominance graph count prior credited. No worst-case graph claim.
+
+[Manuscript PDF](Geometry/Toth-Polyhedral-Norm-Graph-Average-Sharp-Logarithmic-Crossover-20261224/paper.pdf) · [Audit 1](Geometry/Toth-Polyhedral-Norm-Graph-Average-Sharp-Logarithmic-Crossover-20261224/AUDIT-1.md) · [Audit 2](Geometry/Toth-Polyhedral-Norm-Graph-Average-Sharp-Logarithmic-Crossover-20261224/AUDIT-2.md)
+
 ## [Sharp spanner exponents in all strictly convex ℓp norms, 1<p<∞](Geometry/Toth-Lp-Norm-Density-and-Steiner-Lattice-Sharp-Spanner-Orders-20261224/README.md)
 
 **Status:** Candidate theorem, two internal audits passed; external review and research priority unconfirmed.

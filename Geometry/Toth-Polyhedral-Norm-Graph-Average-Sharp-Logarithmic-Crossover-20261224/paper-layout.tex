@@ -1,0 +1,213 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\title{Sharp average graph spanner weight in all polyhedral norms, including the exact-stretch crossover}
+\author{Blake Stone (AI-assisted research; candidate for independent review)}
+\date{December 24, 2026}
+\setlength{\emergencystretch}{4em}
+\begin{document}\maketitle
+\begin{abstract}
+We determine the all-dimensional average minimum weight of graph-only $(1+\varepsilon)$-spanners in every fixed centrally symmetric polyhedral norm, uniformly in sample size and stretch including the endpoint $\varepsilon=0$. At fixed positive stretch the density-normalised weight has sharp order $\varepsilon^{-(d-1)/d}$ as $\varepsilon$ decreases, unlike the strictly convex $\ell_p$ results. The finite-size transition includes a logarithmic factor for dimensions greater than two. The upper bound uses a scale-dependent convex stretch budget and elementary rectangular relay regions; the lower uses compulsory empty metric lenses.
+\end{abstract}
+\section{Setting and main result}
+Let $d\ge2$ be fixed. In a graph spanner on a finite point set, vertices are exactly the prescribed points, edges are weighted by their $\ell_1$ distances, and intersections of geometric edges are not extra graph vertices. Let $n\ge2$, $L=n^{1/d}$, and sample $n$ independent uniform points in $[0,L]^d$. Denote the minimum weight of a graph spanner of stretch $1+\varepsilon$ by $W(n,\varepsilon)$, for $0\le\varepsilon\le1$. Set
+\[
+ r=\varepsilon^{-(d-1)/d}\quad(\varepsilon>0),\qquad r=\infty\quad(\varepsilon=0).
+\]
+All implied constants below can depend on $d$ but not on $n,\varepsilon$.
+\begin{theorem}
+The exact orders in the density-one cube are
+\[
+ \frac{E W(n,\varepsilon)}n\asymp_d
+ \begin{cases}
+ r,&r\le L,\\
+ L\bigl(1+\min\{\log L,\log(r/L)\}\bigr)^{d-2},&r>L.
+ \end{cases}
+\tag{1}
+\]
+The convention at $r=\infty$ gives $L(1+\log L)^{d-2}$. In the unit cube the expected weight is the right-hand side of (1) multiplied by $n/L$. In particular, for $d=2$ it is of order $\min(n,\sqrt n\,\varepsilon^{-1/2})$, including $\varepsilon=0$. At exact stretch, in every $d$, it is of order $n(1+\log n)^{d-2}$ in the unit cube.
+\end{theorem}
+T\'oth \cite[Section 7]{Toth} raises extensions of Euclidean spanner weight analysis to $L_p$ and Minkowski norms. The present result first addresses the graph-only average model in the endpoint $p=1$ and then extends exactly the same orders to every centrally symmetric polyhedral norm in Section 6; Steiner and worst-case results are separate questions. The exact-stretch graph is the closed rectangle-of-influence (or direct dominance) graph, a classical geometric proximity graph; see Devroye \cite{Devroye} and the references there on edge counts. The main new candidate here is the uniform approximate-stretch finite-size weight order, not that graph definition.
+
+\section{A convex stretch budget}
+For a scale $R>0$, define
+\[
+ f_R(t)=\begin{cases}t^2/(2R),&0\le t\le R,\\ t-R/2,&t\ge R,\end{cases}
+ \qquad F_R(t)=t+\varepsilon f_R(t).
+\]
+Then $f_R$ is convex, nonnegative, 1-Lipschitz, and no greater than $t$, while $F_R$ is 2-Lipschitz and no greater than $(1+\varepsilon)t$. If $u+v=D$ and $u,v\ge D/3$, then
+\[
+ f_R(D)-f_R(u)-f_R(v)
+ =\int_0^u\int_0^v f_R''(s+t)\,dt\,ds
+ \ge c\min(D^2/R,R).
+\tag{2}
+\]
+Indeed $f_R''=1/R$ on $(0,R)$ and zero above $R$ almost everywhere; restrict both integration variables to $[0,\min(D/3,R/2)]$.
+
+Consider terminals $a,b$, differences $d_i=|a_i-b_i|$ and $D=\sum_i d_i>0$. By reflecting coordinates write $a_i\le b_i$ without changing the cube or its measure. Let $j$ be a dominant coordinate, $x=d_j\ge D/d$. The central rectangle is the product of intervals $[a_i+d_i/3,a_i+2d_i/3]$. Enlarge every non-dominant coordinate interval by $h=h(D)=c_0\varepsilon\min(D^2/R,R)$ on each side, clip to $[0,L]$, and retain the dominant coordinate interval unchanged. Call the resulting relay box $B(a,b)$. Its dominant interval excludes both endpoints. Choose $c_0>0$ small depending only on $d$; since $h\le c_0 D\le c_0dL$, it is at most $L/4$. Each central interval has length at most $L/3$ and at least one side has margin at least $h$ within the cube, so the clipped enlarged interval has width at least $d_i/3+h$. Thus
+\[
+ |B(a,b)|\ge c_d x\prod_{i\ne j}(d_i+h).
+\tag{3}
+\]
+
+Include an edge precisely when no other terminal lies in its relay box. For an omitted edge, take a relay $z$ there and project it coordinatewise to the central rectangle to obtain $z_0$. Then $u_0=\|a-z_0\|_1$, $v_0=\|b-z_0\|_1$ lie in $[D/3,2D/3]$ with sum $D$. Actual distances $u=\|a-z\|_1$, $v=\|b-z\|_1$ differ from the respective $u_0,v_0$ by at most $dh$. In particular both are strictly smaller than $D$ (choose $dc_0<1/6$). By the Lipschitz bound and (2),
+\[
+ F_R(u)+F_R(v)\le F_R(u_0)+F_R(v_0)+4dh\le F_R(D)
+\]
+if $c_0$ is sufficiently small. A finite induction on pairwise distances now yields a spanner path of length at most $F_R(D)$ for every pair: included edges themselves have length $D\le F_R(D)$, and omitted pairs use two already handled child pairs. This is a deterministic construction on any distinct terminal set. It also works at $\varepsilon=0$, but an even simpler exact graph will be used for that case.
+
+\section{Two product integrals}
+Put $k=d-1\ge1$. For $a>0$ let
+\[
+ I_k(a)=\int_{[0,\infty)^k}e^{-a\prod_i(1+w_i)}\,dw.
+\]
+Under $s_i=\log(1+w_i)$, integrate over $s_i\ge0$ with sum $s$. The standard simplex slice formula (or iteration of the one-dimensional integral) gives
+\[
+ I_k(a)=\frac1{(k-1)!}\int_0^\infty e^{-ae^s}e^s s^{k-1}\,ds
+ =\frac1{a(k-1)!}\int_a^\infty e^{-t}(\log(t/a))^{k-1}\,dt.
+\]
+Consequently
+\[
+ I_k(a)\le C_k a^{-1}(1+\log_+(1/a))^{k-1}\quad(0<a\le1),
+ \qquad I_k(a)\le C_k a^{-1}e^{-a/2}\quad(a\ge1).
+\tag{4}
+\]
+For the first bound, split $t$ below/above one and use $\log(t/a)\le\log(1/a)+\log_+t$; for the second, use $\log(t/a)\le t$ and absorb $t^{k-1}$ into $e^{t/2}$. Also the bounded-box product integral
+\[
+ J_k(a)=\int_{[0,1]^k}e^{-a\prod_i y_i}\,dy
+ \le C_k\min\{1,a^{-1}(1+\log_+a)^{k-1}\}
+\tag{5}
+\]
+follows for $a\ge1$ by $s_i=-\log y_i$, $t=ae^{-s}$:
+\[
+ J_k(a)=\frac1{a(k-1)!}\int_0^a e^{-t}(\log(a/t))^{k-1}\,dt.
+\]
+Use the integrability of $|\log t|^{k-1}$ near zero and the exponential upper tail. For $a<1$ the bound one is enough.
+
+\section{Upper bounds}
+Assume first $n\ge4$ and $\varepsilon>0$. Conditioned on an endpoint pair, probability its relay box is empty is $(1-|B|/n)^{n-2}\le e^{-|B|/2}$. Bounding $D\le d x$, integrating over the first endpoint and using coordinate differences for the second, we obtain from (3)
+\[
+ \frac{EW(n,\varepsilon)}n
+ \le C_d\int_0^L x\int_{[0,L]^k}
+ \exp[-c_d x\prod_{i=1}^k(y_i+\varepsilon\min(x^2/R,R))]\,dy\,dx .
+\tag{6}
+\]
+Here we sum over the finitely many dominant choices and signs, extend the other difference coordinates to the whole length interval for an upper bound, and use that $D\ge x$ and $\min(D^2/R,R)$ is nondecreasing. The factor $n(n-1)/2$ and the volume $n$ of the first endpoint leave a bounded constant after dividing by $n$. A fixed change of multiplicative constants in (6) is harmless.
+
+If $r\le L$, choose $R=r$ and write $h_0=\varepsilon r$, so $r h_0^k=1$. Use $x=rt$, $y_i=h_0 z_i$, and extend integrations to $t,z_i\ge0$. For $t\le1$, the inner integral becomes after $z_i=t^2 w_i$ equal to $t^{2k} I_k(c_d t^{2k+1})$. For $t\ge1$ it equals $I_k(c_dt)$. The prefactor on scaling (6) is $r^2h_0^k=r$. Hence the integral divided by $r$ is bounded by
+\[
+ C_d\left[\int_0^1 t^{2k+1}I_k(c_d t^{2k+1})\,dt
+       +\int_1^\infty t I_k(c_dt)\,dt\right]<\infty
+\]
+using (4), in particular integrability of all fixed powers of $\log(1/t)$ at zero. This proves the first upper bound.
+
+If $r>L$, choose $R=L$, set $h_0=\varepsilon L$, and $A=Lh_0^k=(L/r)^d<1$. Now $t=x/L\le1$. Scale likewise, extending the $z$ coordinates to infinity. The prefactor is $L^2 h_0^k=LA$ and the integral is
+\[
+ LA\int_0^1 t^{2k+1}I_k(c_d A t^{2k+1})\,dt
+ \le C_d L(1+\log(1/A))^{k-1}.
+\tag{7}
+\]
+The inequality follows from (4), choosing $c_d\le1$, cancelling $A t^{2k+1}$, and integrating the logarithmic power bound. This is the $\log(r/L)$ part of the bound.
+
+For the other part, include precisely those pairs whose full closed axis-aligned endpoint box contains no other point. The graph is an exact Manhattan spanner, because a third point in the box splits the distance exactly into two strictly shorter distances, and induction applies. Conversely an exact path with another terminal can only have its intermediate vertices in that box, by equality in the coordinatewise triangle inequalities. Thus these edges are individually mandatory for exact graph stretch and form the unique inclusion-minimal exact graph for distinct terminals. This is the classical rectangle-of-influence graph. Expected weight per point, with dominance and signs handled as in (6), is at most
+\[
+ C_d\int_0^L x L^k J_k(c_d xL^k)\,dx
+ \le C'_d L(1+\log L)^{k-1}.
+\tag{8}
+\]
+Indeed the integrand is bounded by $C(1+\log_+(xL^k))^{k-1}$ using (5). For $r>L$ take the better of (7),(8), which gives the min of logarithms; at exact stretch (8) alone suffices. For $n=2,3$, the complete graph has weight at most a constant depending on $d$; the right-hand sides of (1) are bounded above and below by positive constants, so these cases are included.
+
+\section{Mandatory-edge lower bounds}
+For two endpoints with differences $d_i$ and $D=\sum_i d_i$, their $(1+\varepsilon)$ metric lens comprises points $z$ with $\|a-z\|_1+\|z-b\|_1\le(1+\varepsilon)D$. The scalar identity for distance outside an interval shows
+\[
+ \|a-z\|_1+\|z-b\|_1-D
+ =2\sum_i\operatorname{dist}(z_i,[\min(a_i,b_i),\max(a_i,b_i)]) .
+\]
+It is therefore contained in the enlarged endpoint box of widths $d_i+\varepsilon D$. If there is no other terminal in the lens, the direct graph edge is compulsory, because every intermediate terminal on an admissible path belongs to the lens. In the following restricted difference ranges the enlarged box has volume bounded above by a dimension-dependent constant $C$, independent of $n,\varepsilon$. For $n\ge2C+4$, the probability it contains no other terminal is at least $(1-C/n)^{n-2}\ge e^{-2C}$, uniformly also after clipping the box to the cube. Then expected weight per point is bounded below by a constant times the integral of $D$ over those difference vectors, provided the first endpoint has an admissible region of volume comparable to $n$. We take the first endpoint in $[0,L/2]^d$ and all positive differences no greater than $L/2$.
+
+For $r\le L$, choose a fixed small $c>0$, choose first coordinate $x\in[cr,2cr]$, and other coordinates $0\le y_i\le c\varepsilon r$. Then $D\asymp_d r$, and the enlarged volume is at most $C_d r(\varepsilon r)^k=C_d$ since $r(\varepsilon r)^k=1$. These differences are all at most $L/2$ with appropriate $c$; their weighted integral is at least $c_d r^2(\varepsilon r)^k=c_d r$. This is the first lower bound.
+
+For $r>L$, including $r=\infty$, choose $x\in[cL,2cL]$ and $y_i=cL u_i$, $0\le u_i\le1$. Thus $D\asymp_d L$, and enlarged volume is at most $C_d L^d\prod_i(u_i+\varepsilon)$, absorbing all constants from the widths. Since $L^d=n$, it suffices to find a set of $u$ of volume at least
+\[
+ \frac{c_d}{n}\bigl(1+\min\{\log n,\log(1/(n\varepsilon^k))\}\bigr)^{k-1}
+\tag{9}
+\]
+on which $\prod_i(u_i+\varepsilon)\le C_d/n$. Interpret the second logarithm as infinity at $\varepsilon=0$. Put $N=\log n$, $B=\log(1/\varepsilon)$, with $B=\infty$ at zero. Here $kB\ge N$ because $r\ge L$.
+
+For any such parameters, the cube $0\le u_i\le n^{-1/k}$ has volume $1/n$ and satisfies the product condition since $\varepsilon\le n^{-1/k}$. This already proves (9) if $k=1$ or $\min(N,kB-N)$ is bounded. In the remaining case, choose a sufficiently small constant $\theta_k>0$ and set $a=\theta_k\min(N,kB-N)$ with $a\ge1$ (the bounded complementary case was just handled). In logarithmic coordinates $s_i=-\log u_i$, select $s_1,\ldots,s_{k-1}$ independently in $[N/k-a,N/k+a]$ and then $s_k$ so the sum lies in $[N,N+1]$. By taking $\theta_k$ small and, if necessary, treating a larger fixed bounded regime separately, all coordinates lie in $[0,B]$: the largest possible deviation of $s_k$ from $N/k$ is $(k-1)a+1$, less than both $N/k$ and $B-N/k$ in the unbounded regime. The selected $s$-volume is $(2a)^{k-1}$ and the Jacobian for $u$ is $e^{-\sum_i s_i}\ge e^{-1}/n$. Since $s_i\le B$, $\varepsilon\le u_i$ (automatically at zero) and $\prod_i(u_i+\varepsilon)\le2^k\prod_i u_i\le2^k/n$. This proves (9) in all cases.
+
+The weighted integral over the above difference vectors is at least $c_d L^{k+2}$ times the volume (9), and $L^{k+2}/n=L$. Since $\log(1/(n\varepsilon^k))=d\log(r/L)$ and $N=d\log L$, this yields the second lower bound in (1). Finally for the finitely many $n<2C+4$, every spanner contains a path joining the first two terminals and has weight at least their distance, whose expectation is $dL/3$; after dividing by $n$ this is uniformly comparable from below to the right-hand side of (1), with constants depending only on $d$ and the fixed finite range. This takes care of all boundary cases, and scaling proves the unit-cube formulation.
+
+
+\section{Extension to every fixed centrally symmetric polyhedral norm}
+The same order (1), with constants allowed to depend on the norm and dimension, holds for \emph{every} norm whose unit ball $P$ is a full-dimensional centrally symmetric polytope. In particular it holds for $\ell_\infty$ in every fixed dimension. We prove this now; the Manhattan argument above is a special case with especially transparent coordinates.
+
+Write the norm as $N(z)=\max_\ell f_\ell(z)$, with each $f_\ell$ a linear functional defining one facet of $P$ by $f_\ell=1$. Use the finite family of polyhedral cones where a fixed $f_\ell$ attains this maximum, intersected with the usual physical coordinate orthants. Triangulate each full-dimensional such cone into finitely many simplicial cones (triangulate a compact cross-section $f_\ell=1$); their closures cover space, including all lower-dimensional boundaries. Every cone has linearly independent norm-unit rays $w_1,\dots,w_d$ with $f_\ell(w_i)=1$, each lying in a common physical coordinate orthant. Thus for $v=\sum_{i=1}^d a_i w_i$ in this cone with $a_i\ge0$ we have
+\[
+ N(v)=\sum_i a_i=:D.
+\tag{10}
+\]
+There are only finitely many cones, so the linear coordinate maps and their inverses have uniform norm bounds depending on $P$.
+
+\subsection{Upper bound}
+Given endpoints $A,B$ in the physical cube with difference $v=B-A$, use a cone representation (10). The central parallelepiped is
+\[
+ C(A,B)=\{A+\sum_i b_iw_i:\ a_i/3\le b_i\le2a_i/3\}.
+\]
+Because the rays have a common physical coordinate sign pattern, each point of this parallelepiped lies coordinatewise between $A,B$, hence in the physical cube. For its points $z_0$, both norm child distances are between $D/3$ and $2D/3$, and their sum is $D$ by linearity of $N$ on the cone.
+
+Take $R>0$ as in the preceding construction and $h=c_P\varepsilon\min(D^2/R,R)$ with a sufficiently small constant $c_P>0$. The relay region is
+\[
+ B_P(A,B)=\big(C(A,B)+[-h,h]^d\big)\cap[0,L]^d.
+\]
+Every point there is within physical sup-norm distance $h$ of one such $z_0$. Norm equivalence gives child distance changes at most $C_P h$. By (2) and the 2-Lipschitz property of $F_R$, choosing $c_P$ small gives $F_R(u)+F_R(v)\le F_R(D)$ for the actual two child distances $u,v$, both strictly less than $D$. In particular the relay region never contains either original endpoint. The same pair-distance induction, including edges precisely when the region is empty of other terminals, proves stretch $1+\varepsilon$.
+
+We establish a uniform volume lower bound including boundary-adjacent endpoints. We can choose $h\le L/4$ since $D\le C_P L$. For any $z$ in the thickened parallelepiped, each physical coordinate is in $[-h,L+h]$. Reflect those outside $[0,L]$ across the corresponding face to produce $\rho(z)\in[0,L]^d$. For every witness $z_0\in C(A,B)$ with coordinatewise distance at most $h$ from $z$, reflection can only reduce coordinate distances to $z_0$, since each coordinate of $z_0$ is in $[0,L]$. Thus $\rho(z)\in B_P(A,B)$. This piecewise-isometric map has multiplicity at most $3^d$, by splitting the original extended cube into its $3^d$ inside/below/above coordinate boxes. It follows that the clipped thickened volume is at least $3^{-d}$ of the original thickened volume. The coordinate basis $(w_i)$ is fixed on this cone; its linear image of the coefficient cube $[-c'_P h,c'_P h]^d$ lies inside the physical cube $[-h,h]^d$ for a fixed $c'_P>0$. Consequently
+\[
+ |B_P(A,B)|\ge c_P'\prod_i(a_i+h),
+\tag{11}
+\]
+where the determinant of the independent ray matrix and central interval widths are absorbed into the constant. This remains true if some $a_i$ vanish (at $h=0$ the resulting lower bound may simply be zero).
+
+The coefficient vector of any endpoint difference has $a_i\le C_P L$ and largest coefficient $x\ge D/d$, with $D\le dx$. Lebesgue integration of the difference in this chart contributes a fixed determinant factor. Thus, summing finitely many cones and dominant choices and bounding $a_{\mathrm{max}}+h\ge x$, the conditional empty-region argument yields exactly the right-hand side of (6) with ranges $[0,C_P L]$ in place of $[0,L]$ and norm-dependent constants. All the integral calculations remain valid: if $r\le L$ extend to infinity as before; if $r>L$ take $R=L$ and $x/L=t\le C_P$, split at 1, and on the additional bounded interval $1\le t\le C_P$ the scaled integrand is $LA t I_k(c A t)$. By (4), its integral is at most $C_P L(1+\log(1/A))^{k-1}$ (large arguments contribute at most a constant). At $\varepsilon=0$, use the same central parallelepiped with $h=0$ and include edges when empty. Exact stretch holds by the same distance induction, and (11) with $h=0$ gives the bound (8) directly, with upper limits $C_P L$ and constants adjusted. There is no need to identify the exact graph to obtain its weight bound. Thus both upper estimates in (1) are proved for polyhedral norms.
+
+\subsection{Lower bound}
+Fix any facet $H$ of $P$, with supporting functional $f_0$, and choose a complete flag
+\[
+ F_0\subset F_1\subset\cdots\subset F_{d-1}=H,\qquad \dim F_i=i,
+\]
+of faces of the polytope. Choose $w_i$ in the relative interior of $F_{i-1}$ for $1\le i\le d$. These are norm-unit vectors with $f_0(w_i)=1$. For each $2\le i\le d$ there exists a facet with defining functional $f_{\ell_i}$ containing $F_{i-2}$ but not $F_{i-1}$, since every face is the intersection of the facets containing it. Set $g_i=f_0-f_{\ell_i}$. Then
+\[
+ g_i(w_j)=0\ (j<i),\qquad g_i(w_i)>0,\qquad g_i(w_j)\ge0\ (j>i).
+\]
+The middle strict inequality uses $w_i$ in the relative interior of $F_{i-1}$; the final one uses all $w_j\in P$. The matrix of the linear map $(f_0,g_2,\dots,g_d)$ evaluated at $(w_1,\dots,w_d)$ is upper triangular with diagonal entries $1,g_2(w_2),\dots,g_d(w_d)>0$. Thus both this linear map and the ray matrix are invertible.
+
+Consider differences
+\[
+ V=xw_1+\sum_{i=2}^d y_iw_i,\qquad x>0,\quad y_2\ge y_3\ge\cdots\ge y_d\ge0 .
+\]
+All these lie in the cone of $H$; $D=N(V)=f_0(V)=x+\sum_i y_i$. By triangularity and ordering, $0\le g_i(V)\le C_P y_i$. A point $z$ in the approximate metric lens relative to the initial endpoint satisfies
+\[
+ N(z)+N(V-z)\le(1+\varepsilon)D.
+\]
+Each defect $N(z)-f_0(z)$ and $N(V-z)-f_0(V-z)$ is nonnegative and their sum is at most $\varepsilon D$. Since $f_{\ell_i}(\xi)\le N(\xi)$ for every $\xi$, we have
+\[
+ -\varepsilon D\le g_i(z)\le g_i(V)+\varepsilon D .
+\]
+Moreover $|f_0(z)|\le N(z)\le(1+\varepsilon)D$, using central symmetry for the absolute bound. In the invertible $(f_0,g_2,\dots,g_d)$ coordinates this confines the lens to a box of volume, in physical Lebesgue measure,
+\[
+ O_P\big(D\prod_{i=2}^d(y_i+\varepsilon D)\big).
+\tag{12}
+\]
+This argument does not require the original polytope to have simple vertices. The flag and the ordered coefficients replace that assumption.
+
+Now execute the mandatory-lens lower bound of the Manhattan case in these coordinates: if $r\le L$, take $x\in[c_P r,2c_P r]$ and $y_i\in[0,c_P\varepsilon r]$; if $r>L$, take $x\in[c_P L,2c_P L]$ and $y_i=c_P L u_i$ for the product-restricted set established in (9). In each case additionally sort the $y_i$ nonincreasingly. The respective unrestricted $y$-sets are invariant under permutation, so sorting retains exactly a $1/k!$ fraction in Lebesgue measure (boundaries have measure zero). In (9) we may use the whole symmetric set of admissible $u$, rather than just the particular selected log-region used to lower bound its measure. Choose the constant $c_P>0$ sufficiently small so $V$ has physical sup-norm at most $L/4$; initial endpoints in $[L/4,3L/4]^d$ then ensure both endpoints in the physical cube, with first-endpoint volume comparable to $n$. The invertible coordinate change contributes a fixed positive determinant factor. By (12), lens volume is bounded by a constant and the compulsory-edge argument applies exactly as before. The resulting weighted difference integrals and the treatment of bounded $n$ are identical up to norm-dependent factors; for bounded $n$, expected distance of two uniform points is bounded below by a positive norm-dependent multiple of $L$ by equivalence of norms. This proves the lower in (1), completing the polyhedral generalization.
+
+\section{Prior and scope}
+T\'oth's explicit general norm question is in \cite[Section 7]{Toth}; the Euclidean and finite strictly convex $\ell_p$ density bounds are distinct from this endpoint, whose polyhedral geometry produces a different exponent. Devroye \cite{Devroye} analyses edge counts of empty-rectangle/direct-dominance graphs, not the approximate-stretch weight crossover above. We credit the classical exact graph and make no priority assertion for its definition or its elementary exact-stretch path characterization; the weight proof is included for completeness and for the finite-size cap. Indexed searches on December 24, 2026 for Manhattan graph spanner minimum expected weight, rectangle of influence weight, and approximate stretch found the classical proximity-graph and Steiner Manhattan-network literature, but no exact uniform crossover (1). Comprehensive priority remains provisional. The result includes $\ell_\infty$ in every dimension but does not assert an extension to nonpolyhedral norms beyond the separate finite strictly convex $\ell_p$ results, a worst-case graph-only bound, or any Steiner optimum. The proof is a mathematical candidate pending independent review, not an externally reviewed theorem.
+
+\begin{thebibliography}{9}
+\bibitem{Toth} C. D. T\'oth, Minimum Weight Euclidean $(1+\varepsilon)$-Spanners, European J. Combinatorics 118 (2024), 103927; \url{https://arxiv.org/html/2206.14911v3}.
+\bibitem{Devroye} L. Devroye, The expected size of some graphs in computational geometry, Computers and Mathematics with Applications 15 (1988), 53--64; DOI 10.1016/0898-1221(88)90071-5.
+\end{thebibliography}
+\end{document}

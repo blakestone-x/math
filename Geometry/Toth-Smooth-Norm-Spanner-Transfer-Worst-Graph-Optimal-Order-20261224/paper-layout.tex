@@ -1,0 +1,109 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Smooth-norm transfer of Euclidean spanners and sharp worst graph weights in fixed dimension}
+\author{Blake Stone\\AI-assisted research candidate}
+\date{December 24, 2026}
+\setlength{\emergencystretch}{4em}
+\begin{document}\maketitle
+\begin{abstract}
+Every Euclidean $(1+\delta)$-spanner is, on reweighting its edges, a $(1+C\delta)$-spanner for any fixed norm which is $C^2$ away from the origin. This transfers T\'oth's optimal Euclidean worst-case graph weight theorem to such norms, including every $\ell_p$ norm with $2\le p<\infty$. A matching lower bound uses two parallel terminal grids in the kernel of a local supporting functional. The resulting optimal worst weight in the unit cube is $\Theta(\min(n^2,\varepsilon^{-(d^2-1)/d}n^{(d-1)/d}))$. We also obtain the optimal non-Steiner square-lattice order in $\ell_p$ for $p\ge2$ by transferring the companion sparse-Farey Euclidean spanner and applying its norm-specific Steiner lower bound.
+\end{abstract}
+\section{Main transfer theorem}
+Let $N$ be a norm on $\mathbb R^d$ that is twice continuously differentiable on $\mathbb R^d\setminus\{0\}$. Write $|\cdot|$ for Euclidean norm and choose constants $0<c\le C<\infty$ with $c|x|\le N(x)\le C|x|$. An edge-weighted straight-segment network is measured in either norm by assigning that norm's length to each edge; graph vertices and routes are unchanged.
+
+\begin{theorem}
+There is a constant $K$ depending only on $N,d$ such that any Euclidean $(1+\delta)$-spanner, after reweighting its edges by $N$, is an $N$-norm $(1+K\delta)$-spanner. Its weight increases by at most the factor $C$.
+\end{theorem}
+\begin{proof}
+For Euclidean unit vectors $e,t$, write $\ell_e=DN(e)$ for the supporting linear functional. Convexity and homogeneity give $N(e)=\ell_e(e)$, $N(t)\ge\ell_e(t)$. We have a uniform quadratic error
+\[
+ 0\le N(t)-\ell_e(t)\le B|t-e|^2
+ =2B(1-e\cdot t).
+\tag{1}
+\]
+If $|t-e|\le1/2$, apply Taylor's theorem along the segment from $e$ to $t$; it stays in a compact annulus away from zero, so the norm Hessian is uniformly bounded. If $|t-e|>1/2$, the numerator is uniformly bounded by continuity on the compact unit spheres (the gradients are continuous there), and the denominator bounded below. This proves (1).
+
+For a chosen Euclidean $(1+\delta)$-path from vertex $a$ to distinct vertex $b$, let $D=|b-a|$, $e=(b-a)/D$ and Euclidean path length $L\le(1+\delta)D$. Parameterise by Euclidean arclength with unit tangent $\tau$. Then
+\[
+ \int(1-e\cdot\tau)\,d\ell=L-D\le\delta D.
+\]
+Assuming the path is polygonal, which is the spanner setting, the norm-weighted path length is
+\[
+ \int N(\tau)\,d\ell
+ \le\int \ell_e(\tau)\,d\ell+2B\delta D
+ =\ell_e(b-a)+2B\delta D
+ =N(b-a)+2B\delta D.
+\]
+Since $N(b-a)\ge cD$, the ratio is at most $1+(2B/c)\delta$. The same argument works for Steiner routes without changing which junctions are admissible. Edge-by-edge norm equivalence gives the weight comparison.
+\end{proof}
+In particular every fixed $\ell_p$ norm with $2\le p<\infty$ is $C^2$ away from zero and satisfies the theorem, including at coordinate hyperplanes when $p>2$.
+
+\section{Exact worst graph weight in the unit cube}
+For $n\ge2$ points in $[0,1]^d$, $d\ge2$, let $W_G^N(z,\varepsilon)$ be the minimum weight in the $N$ norm of a graph on exactly these vertices with stretch at most $1+\varepsilon$. Graph intersections without a common terminal are not transfer junctions.
+
+\begin{theorem}
+For any $C^2$ norm as above, for $n\ge2$ and $0<\varepsilon\le1$,
+\[
+ \sup_{|z|=n,\ z\subset[0,1]^d} W_G^N(z,\varepsilon)
+ \asymp_{N,d}\min\{n^2,\varepsilon^{-(d^2-1)/d}n^{(d-1)/d}\}.
+\tag{2}
+\]
+\end{theorem}
+\begin{proof}
+T\'oth \cite[Theorem 1]{Toth} already proved the matching worst-case Euclidean graph theorem. Apply its upper bound at $\delta=\varepsilon/\max(1,K)$, then use the transfer theorem and weight comparison. The complete graph also gives $O_{N,d}(n^2)$, proving the better of these upper bounds. This is a norm transfer of T\'oth's theorem, not a new Euclidean asymptotic.
+
+For the lower bound fix a norm-unit vector $e$. Its supporting functional is $\ell_e$. Let $H=\ker\ell_e$ (dimension $d-1$). By continuity of the gradient of $N$ at $e$, for some $\eta>0$ depending on the norm,
+\[
+ |DN(e+h)(z)|\le \tfrac12 N(z)\quad
+ \text{whenever }h,z\in H,\quad N(h)\le\eta.
+\tag{3}
+\]
+Indeed the operator norm of $DN(e+h)-DN(e)$ can be made $\le1/2$ in the $N$ dual norm, while $DN(e)(z)=0$ on $H$. By positive homogeneity the gradient is invariant under positive scaling. Hence on a small transverse region $N(h)\le\eta D$ the function $h\mapsto N(De+h)$ is $1/2$-Lipschitz for increments in the $N$ norm, by integrating (3) along each segment within that convex region.
+
+Choose fixed linearly independent vectors $h_1,\ldots,h_{d-1}$ spanning $H$. There are constants $\alpha,\beta>0$ with
+\[
+ \alpha\|t\|_\infty\le N\left(\sum_{i=1}^{d-1}t_i h_i\right)
+ \le\beta\|t\|_\infty.
+\]
+In each of two parallel affine planes $H$ and $De+H$, place a translated copy of an $M^{d-1}$-point grid of the form
+\[
+ \left\{\frac{\eta' D}{M}\sum_{i=1}^{d-1}k_i h_i:
+ k_i=0,\ldots,M-1\right\},
+\]
+centered symmetrically about its plane center, where $\eta'>0$ is small enough that all cross-pair transverse differences have norm at most $\eta D/2$. Constants are fixed. Every within-plane minimum separation is at least $\alpha\eta'D/M$ for $M\ge2$. Every cross-plane norm distance is between $D$ and $(1+\eta/2)D$ (lower bound by $\ell_e$). Suppose $u,w$ lie in opposite planes and $v$ is a different grid vertex from the same plane as $u$. By (3),
+\[
+ N(u-v)+N(v-w)-N(u-w)\ge \tfrac12 N(u-v)
+ \ge\frac{\alpha\eta'D}{2M}.
+\]
+The same argument holds if $v$ is in the plane of $w$, interchanging endpoints. Choose a constant $\kappa>0$ with $\kappa<\alpha\eta'/(4(1+\eta/2))$, and take $M\le\kappa/\varepsilon$ (or $M=1$, when there are no other within-block vertices). For $M\ge2$ the displayed deficit strictly exceeds $\varepsilon N(u-w)$. Thus all cross-plane edges are mandatory in any graph consisting only of this block's points, since any path with another vertex has length at least the corresponding two-hop sum.
+
+Embed the construction in a cube of side $L$ around its center, setting $D=c_1 L$ with sufficiently small fixed $c_1>0$. Norm equivalence and bounded shape of the chosen grids imply every vertex lies in a central original-coordinate subbox of side at most $L/10$ if $c_1$ is sufficiently small. At the same time every cross-pair distance is at most $(1+\eta/2)c_1 L$. In a tiling by these cubes every norm distance between terminals in different blocks is at least $c(9L/10)$, which we arrange to exceed $2(1+\eta/2)c_1 L$ by shrinking $c_1$. Consequently no external vertex from another block can supply an admissible cross-block substitution for a within-block mandatory edge.
+
+Now take
+\[
+ M=\max\left(1,\left\lfloor\min\{(n/2)^{1/(d-1)},\kappa/\varepsilon\}\right\rfloor\right),
+ \quad m_0=2M^{d-1},\quad
+ k=\left\lfloor(n/m_0)^{1/d}\right\rfloor\ge1.
+\]
+For sufficiently small $\varepsilon$, or $M=1$, the spacing condition above holds. Put $k^d$ blocks in the lower coordinate corner of the unit cube with side $L=1/(2k)$, filling $[0,1/2]^d$; place all $n-k^d m_0$ remaining terminals, if any, near the far corner in a fixed open subcube at norm distance bounded below from this region. Shrink $c_1$ once more so these vertices cannot help the within-block cross-plane pairs for any $k\ge1$. There are $n$ distinct terminals, and every block forces $M^{2d-2}$ cross edges of weight at least $D=c_1/(2k)$. The resulting lower bound is
+\[
+ c_2 k^{d-1}M^{2d-2}
+ \asymp n^{(d-1)/d} M^{(d-1)(d+1)/d}
+ \asymp\min\{n^2,\varepsilon^{-(d^2-1)/d}n^{(d-1)/d}\}.
+\]
+Here $k\asymp(n/m_0)^{1/d}$ since its argument is at least one. The floor and max in $M$ alter only constants as $n\ge2$. For $\varepsilon$ bounded away from zero the asserted order is $n^{(d-1)/d}$; a well-separated unit-cube terminal grid and connectivity give this lower bound (each terminal has a disjoint radius-$c n^{-1/d}$ ball whose exiting path has norm length at least the corresponding constant). This proves (2).
+\end{proof}
+
+\section{Square-lattice consequence in smooth norms}
+For the two-dimensional $m\times m$ integer lattice, our companion Euclidean sparse-Farey theorem provides an ordinary Euclidean graph spanner of stretch $1+\delta$ and weight $O(m^2\min(m^3,\delta^{-3/4}))$. By the transfer theorem, for every $C^2$ norm its reweighting with $\delta=\varepsilon/\max(1,K)$ has norm stretch at most $1+\varepsilon$ and weight $O_N(m^2\min(m^3,\varepsilon^{-3/4}))$. For $\ell_p$ with $2\le p<\infty$, the companion norm-specific Steiner lattice theorem gives the matching lower bound $ \Omega_p(m^2\min(m^3,\varepsilon^{-3/4}))$ even with extra junctions. Hence the exact ordinary graph square-lattice order holds for these norms. This last matching lower is stated only for those norms (or others separately proved to have the requisite curved-direction lower bound). The transfer itself requires no curvature lower bound, only global $C^2$ smoothness off zero.
+
+\section{Prior work and scope}
+T\'oth \cite[Section 7]{Toth} explicitly asks about extending Euclidean spanner weight machinery to other norms, including $L_p$ and general Minkowski norms. His exact Euclidean worst-case graph theorem is the main imported upper bound. The two-layer lower is an adaptation of the classic mandatory-edge construction of Le--Solomon and T\'oth, credited here; the norm-specific supporting-functional estimate justifies it without Euclidean trigonometry. Indexed searches on December 24, 2026 for norm stretch transfer, Minkowski geometric spanners and the source did not locate this precise linear-excess transfer statement and resulting exact norm-weight asymptotic. Priority remains provisional. Norms $\ell_p$ with $1<p<2$ are not globally $C^2$ away from the origin, so this argument does not claim the matching worst graph upper for them. The separate companion norm density theorem covers their Steiner and average graph models by an anisotropic method. Polyhedral norms are also outside the transfer hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{Toth} C. D. T\'oth, Minimum Weight Euclidean $(1+\varepsilon)$-Spanners, European J. Combinatorics 118 (2024), 103927, \url{https://doi.org/10.1016/j.ejc.2024.103927}, arXiv:2206.14911v3, \url{https://arxiv.org/html/2206.14911v3}.
+\bibitem{LS} H. Le and S. Solomon, Truly Optimal Euclidean Spanners, arXiv:1904.12042, \url{https://arxiv.org/abs/1904.12042}.
+\end{thebibliography}
+\end{document}

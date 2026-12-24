@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\title{A linear-work sparse fixed-accuracy algorithm for all-dimensional partial planted matching}
+\author{Blake Stone (AI-assisted research; candidate for independent checking)}
+\date{24 December 2026}
+\setlength{\emergencystretch}{4em}
+\begin{document}\maketitle
+\begin{abstract}
+As a computational companion to our all-dimensional partial posterior locality theorem, we give an explicit capped-window algorithm attaining arbitrary fixed averaged total-variation accuracy with linear arithmetic work and sparse output in the critically scaled Fan--Wee--Yang model. It does not evaluate the finite marginal-density normalizing integral: away from a negligible boundary strip it uses the asymptotic monomer weights. The statement is in an oracle arithmetic model for the specified potential and base density, not a bit-complexity assertion for arbitrary measurable functions.
+\end{abstract}
+\section{The algorithm and theorem}
+Use the precise partial model, notation and assumptions of the companion \cite{Comp}, which extends \cite{FWY} to every fixed dimension. In particular $N_X,N_Y=O(n)$ almost surely eventually, $\lambda_{xy}=q(n^{1/d}(y-x))e^{-U_n(x)-U_n(y)}$, and $P_i$ is the exact posterior match probability vector. Let $\widehat P_i^R$ be the exact radius-$R$ rescaled local posterior as in that companion.
+
+\begin{theorem}
+For every desired fixed error $\varepsilon>0$ there exist finite parameters $R,D$ depending on model parameters, dimension and $\varepsilon$, and an explicit algorithm, giving zero-padded sparse probability vectors $\widetilde P_i$ such that almost surely
+\[
+ \limsup_{n\to\infty}\frac1{N_X}\sum_{i=1}^{N_X}
+ \operatorname{TV}(P_i,\widetilde P_i)\le\varepsilon.
+\]
+Its arithmetic operation count, with unit-cost evaluations of $q,\Lambda$ and standard real arithmetic and coordinate addressing, is $O_{R,D,d}(n+N_X+N_Y)$ on every input. Its sparse output size is at most $(D+1)N_X$ and workspace is linear in $n+N_X+N_Y$. In particular the work is $O(n)$ almost surely eventually in the specified asymptotic model. This is not a guarantee of writing a dense $N_X$ by $N_Y$ output in linear time.
+\end{theorem}
+
+Rescale coordinates by $n^{1/d}$. Store observed points in buckets corresponding to integer unit cubes, with counts. The observation cube has $O_d(n)$ such cells, so building the array costs $O_d(n+N_X+N_Y)$ work and space. For root $X_i$, use the fixed set of $O_d((R+2)^d)$ cells whose closure meets its radius-$R$ neighborhood (or the enclosing coordinate box enlarged by one unit on all sides). Sum their combined $X,Y$ counts by reading only cell counts; if the sum exceeds $D$, output the unmatched point mass and do not scan their contents. Also output this point mass if the root is within unscaled distance $(R+b_n)n^{-1/d}$ of the boundary of the unit cube, where $b_n=\log(n+2)$. Otherwise enumerate points from these cells and filter to the radius-$R$ window. There are at most $D$ vertices in this window. Compute the finite matching law with approximate activities
+\[
+ \widetilde\lambda_{xy}=
+ \frac{q(n^{1/d}(y-x))}{\sqrt{\Lambda(x)\Lambda(y)}}.
+ \tag{1}
+\]
+Return its root marginal, with omitted coordinates zero. Enumerating all partial matchings of at most $D$ vertices, multiplying their weights and summing over root outcomes takes a finite number of arithmetic operations depending only on $D$, for instance a brute force bound $O(D^2(D+1)^D)$ suffices. All stored approximate marginals have at most $D$ target point probabilities plus unmatched. This verifies the work and space bound without requiring a worst-case bound on the actual number of observations near each root. The constant is not claimed to have an optimal dependence on $\varepsilon$.
+
+\section{Error bound}
+First choose an integer $R$ so that the almost sure iterated-limit averaged TV error between $P_i$ and $\widehat P_i^R$ is below $\varepsilon/3$, using (3) of \cite{Comp}. For this fixed $R$, under the observed-root Palm law the expected total number of vertices in the selected neighborhood cells is bounded by a model-dependent constant $C_R$ uniformly over the root's location and large $n$: each of the two observed projections has uniformly bounded spatial intensity in scaled coordinates, and the root pair adds at most two observed vertices. Therefore the Palm probability of the cap being exceeded is at most $C_R/D$. The cap-exceeded indicator is a bounded local rooted score at a fixed radius depending only on $R,d$, so the almost sure local-score concentration argument of \cite[Section 5]{Comp} (latent-pair displacement truncation at $\log^2n$, unit-cell coloring, capped sums) applies directly. The expected fraction of root counts, normalized by $EN_X$, is at most $C_R/D$ by Campbell--Palm; since $N_X/EN_X\to1$ a.s., almost surely the upper limit of the actual skipped-root fraction for this cap is at most $C_R/D$. Choose $D$ large enough to make that less than $\varepsilon/3$.
+
+The boundary strip has volume tending to zero because $(R+b_n)n^{-1/d}\to0$. The mean count of observed $X$ roots in it is $o(n)$ by bounded marginal intensity, and that count is Poisson. For fixed $t>0$, its probability of exceeding $tn$ is summable in $n$ by the Poisson exponential-moment bound (its mean is at most a sufficiently small constant times $n$ for all large $n$); Borel--Cantelli over rational $t$ shows its count divided by $n$ tends to zero almost surely. Equation (14) of \cite{Comp} then shows that the additional boundary-skipped fraction vanishes.
+
+For retained roots all vertices of their window have distance at least $b_n n^{-1/d}$ from the original boundary. The finite formula
+\[
+ p_n(t)=\frac{\sqrt{\Lambda(t)}}{n\mathcal Z_n}
+ \int_{\{z:t+n^{-1/d}z\in[0,1]^d\}}
+       \sqrt{\Lambda(t+n^{-1/d}z)}q(z)\,dz
+\]
+and uniform continuity of $\Lambda$ show
+\[
+ \Delta_n:=\sup_{\operatorname{dist}(t,\partial Q)\ge b_n n^{-1/d}}
+ |U_n(t)-\tfrac12\log\Lambda(t)|\longrightarrow0.
+\]
+Indeed the integration domain contains every fixed-radius ball for $n$ large since $b_n\to\infty$, the integrand base-density factor converges uniformly on such bounded offsets, the omitted $q$-tail is uniformly small by integrability, $n\mathcal Z_n\to1$, and positive lower bounds allow taking logarithms. Thus for every retained-window edge, the log activity ratio of (1) to the exact finite activity has absolute value at most $2\Delta_n$. Every matching uses at most $D$ edges, so the ratio of its unnormalized weights is within $[e^{-2D\Delta_n},e^{2D\Delta_n}]$. The same is true of the ratio of the partition functions, hence any matching probability density ratio lies within $[e^{-4D\Delta_n},e^{4D\Delta_n}]$. Marginalizing cannot increase TV, so the uniform retained-window marginal TV error is at most $e^{4D\Delta_n}-1=o(1)$. This argument needs no continuity of $q$ in the geometric displacement.
+
+Skipped roots contribute at most one each to TV; retained roots contribute the exact local truncation error plus $o(1)$. Combining the preceding three bounds and using $\varepsilon/3$ slack proves the theorem. The algorithm does not need access to the latent true matching, which was used only in the probabilistic generative model and audit of its accuracy.
+
+\section{Scope}
+The source \cite[Theorem 2.4 and footnote 2]{FWY} asks for local uncertainty quantification and gives a one-dimensional partial-match algorithm. Its footnote 2 explicitly proposes bypassing windows with more than a fixed number of observations and obtains linear-time fixed-accuracy approximation in dimension one; this capping idea and that dimension-one conclusion are established prior work, not claimed as new. The present companion extends the result to every fixed dimension using our all-dimensional locality theorem, gives a deterministic per-input sparse arithmetic complexity bound, and avoids evaluation of the finite $p_n$ integral by using the limiting monomer weights away from a negligible boundary strip. Exact enumeration is sufficient at fixed accuracy because the cap is a constant. Arbitrary measurable $q$ need not be computationally representable in a standard bit model, so the arithmetic oracle assumption is essential. No claim about all-root accuracy, exact matching, or optimal dependence of runtime on prescribed accuracy is made. This is a consequence of \cite{Comp}, not a separate solution of the same open question; novelty and correctness require the companion theorem and independent review.
+
+\begin{thebibliography}{9}
+\bibitem{FWY} Z. Fan, T. L. H. Wee and K. Y. Yang, Bayesian inference of planted matchings: local posterior approximation and infinite-volume limit, arXiv:2603.08542v1 (2026), \url{https://arxiv.org/html/2603.08542v1}.
+\bibitem{Comp} B. Stone (AI-assisted research), Spatial decay of partial planted-matching posteriors and their empirical marginal limit in every dimension, companion research manuscript, v2, December 24, 2026.
+\end{thebibliography}
+\end{document}

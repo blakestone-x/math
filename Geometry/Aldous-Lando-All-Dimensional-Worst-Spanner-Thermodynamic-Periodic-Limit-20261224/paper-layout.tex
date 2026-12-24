@@ -1,0 +1,155 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Worst-case thermodynamic limits for Euclidean spanners without monotonicity, and approximation by periodic terminal patterns}
+\author{Blake Stone (AI-assisted research candidate)}
+\date{24 December 2026}
+\setlength{\emergencystretch}{4em}
+\begin{document}\maketitle
+\begin{abstract}
+For every fixed Euclidean dimension $d\ge2$ and stretch $s>1$, we prove existence and finiteness of the worst-case minimum graph-only spanner length per unit volume on $n$ distinct points in a cube of volume $n$. The same proof applies to Steiner spanners. The planar Steiner limit was established by Aldous--Lando (2015); our guard-corridor and hub-repair argument extends the result without requiring boundary paths or monotonicity under terminal insertion. In both models the worst-case limiting constant can be approximated arbitrarily closely by finite-window costs of deterministic periodic terminal patterns of intensity one. A one-sided finite-size bound is also obtained. Combined with known worst-case Euclidean spanner bounds and companion Steiner estimates, this makes their near-unit-stretch orders actual limiting-function orders.
+\end{abstract}
+
+\section{Setting}
+Fix $d\ge2$ and $\epsilon>0$, with target stretch $s=1+\epsilon$. For a finite terminal set $P$ in a cube $Q$ let $C_\epsilon^G(P;Q)$ be the infimum of total Euclidean edge length over graphs on precisely the terminals $P$, with shortest path length at most $(1+\epsilon)|p-q|$ for each pair of terminals. Crossing edges are not junctions in this graph-only model. Write $C_\epsilon^S(P;Q)$ for the analogous Steiner model, where finitely many additional segment junctions are permitted. Steiner networks can be restricted to $Q$ by nonexpansive coordinate projection (with geometric intersections subdivided if necessary), preserving the stretch inequalities and not increasing length. We may use arbitrarily close optimizers; no minimum attainment of any worst-case configuration is required. Both models are homogeneous of degree one under similarity. Define
+\[
+ W_n^{\mathsf M}(\epsilon)
+ =\frac1n\sup_{\substack{P\subset[0,n^{1/d}]^d\\|P|=n}} C_\epsilon^{\mathsf M}(P;[0,n^{1/d}]^d),
+ \qquad \mathsf M\in\{G,S\}.
+\]
+All points are distinct. For conciseness, suppress $\epsilon$ and the common cube argument where appropriate.
+
+We use the prior theorem of T\'oth \cite[Theorem 1]{Toth}: for every fixed stretch $1+\rho>1$ and fixed $d$, any $m$ terminals in a cube of side $L$ admit a graph spanner at that stretch of weight at most $C_{d,\rho}L m^{(d-1)/d}$. In particular $0\le W_n^S\le W_n^G\le C_{d,\epsilon}$ uniformly. For fewer than two terminals a zero-cost graph suffices.
+
+\begin{theorem}\label{main}
+For each $\mathsf M\in\{G,S\}$ and fixed $d\ge2$, $\epsilon>0$, the finite limit
+\[
+ W_\infty^{\mathsf M}(\epsilon)=\lim_{n\to\infty}W_n^{\mathsf M}(\epsilon)
+\]
+exists. Moreover, for a constant $C_{d,\epsilon}$ and every $m\ge2$,
+\[
+ W_m^{\mathsf M}\le W_\infty^{\mathsf M}
+       +C_{d,\epsilon}m^{-(d-1)/d^2}.
+\tag{1}
+\]
+For every $\eta>0$ there is a deterministic periodic point configuration $\mathcal P\subset\mathbb R^d$ of intensity one, invariant under translations by $L\mathbb Z^d$ for some $L>0$ with $L^d$ a positive integer, meeting no cell boundary, such that
+\[
+ \liminf_{k\to\infty}\frac{C_\epsilon^{\mathsf M}(\mathcal P\cap [0,kL]^d;[0,kL]^d)}{(kL)^d}
+ \ge W_\infty^{\mathsf M}-\eta.
+\tag{2}
+\]
+In particular the supremum of these periodic finite-window lower limits equals the worst-case limiting constant.
+\end{theorem}
+
+Aldous--Lando \cite[Section 2]{AL} proved existence of the planar Steiner worst-case limit, with an especially useful shorter argument using boundary paths. They explicitly note in the reasoning after their (5) that Steiner weight is monotone under terminal insertion, whereas graph networks are technically more delicate. A direct analog of their boundary repair does not preserve graph-only terminal restrictions or Euclidean stretch for arbitrary higher-dimensional boundaries. Our proof retains their use of replicated extremal configurations, but makes it work in the graph-only model and in every dimension.
+
+\section{Local long-pair repair}
+Put
+\[
+ D_0=C_\epsilon\sqrt d\,H,\qquad
+ C_\epsilon=\max\{2,4(2+3\epsilon/2)/\epsilon\}.
+\]
+Let $P$ be any terminals in a cube of side $L\ge H>0$, and let $\mathcal N$ be a graph or Steiner network that already gives stretch at most $1+\epsilon$ for all terminal pairs of Euclidean distance at most $D_0$. No condition is imposed on longer pairs.
+
+Partition the cube into subcells of side at most $H$, at most $(1+L/H)^d$ in number, choosing one terminal hub in each nonempty subcell. For each $p\in P$ its hub $h_p$ satisfies $|p-h_p|\le\sqrt d H\le D_0$, hence its required local path is already present. Add a graph spanner on the hubs at stretch $1+\epsilon/2$. Its weight, by T\'oth, is at most
+\[
+ C_{d,\epsilon}L(1+L/H)^{d-1}
+ \le C'_{d,\epsilon}L^dH^{1-d}.
+\tag{3}
+\]
+If hubs coincide the relevant route is trivial. Every longer pair $p,q$ now has path length bounded by
+\[
+ \begin{aligned}
+ &(1+\epsilon)(|p-h_p|+|q-h_q|)
+       +(1+\epsilon/2)|h_p-h_q|\\
+ &\le (1+\epsilon/2)|p-q|
+        +(2+3\epsilon/2)2\sqrt d H\\
+ &\le (1+\epsilon)|p-q|,
+ \end{aligned}
+\]
+using the definition of $D_0$. Short pairs retain their existing valid paths. Thus the added cost (3) gives a full spanner at the exactly prescribed target stretch, without inserting any nonterminal in the graph-only model. In the Steiner model geometric union length is at most the sum of added edge lengths.
+
+\section{Guarded repeated configurations}
+Fix $m\ge2$, $L=m^{1/d}$, and $1\le H\le L$ for now. Write $w=2(1+\epsilon)D_0+1$ and $B_0=L+2w$. Choose any $m$ distinct terminals $P$ in $[0,L]^d$. In lattice cells $B_0 j+[0,B_0]^d$, $j\in\{0,\ldots,k-1\}^d$, put a translated copy $P_j$ of $P$ in the inset cube
+\[
+ Q_j=B_0 j+[w,w+L]^d .
+\]
+Write $B=kB_0$. Every pair of inset cubes is separated by at least $2w$ in some coordinate, and each inset cube is a distance at least $w$ from the exterior of its own tile.
+
+Consider any spanner on the union of these $k^d$ terminal sets, possibly also on additional terminals outside the tiled cube $[0,B]^d$. Fix one copy $P_j$. For each $p,q\in P_j$ with $|p-q|\le D_0$, a global route at stretch $1+\epsilon$ has total length at most $(1+\epsilon)D_0<w/2$. Every point of that route, including the interior of each edge along it, is within distance $(1+\epsilon)D_0$ of $p$. Hence the route lies strictly inside the enlarged cube
+\[
+ Q_j^+=B_0 j+[w/2,L+3w/2]^d,
+\]
+and it cannot hit a terminal from another tile or outside the tiled cube.
+
+In the graph-only model, retain only edges with both endpoints in $P_j$. All vertices of any such short route must belong to $P_j$, as just shown, so the retained graph has every short-pair stretch inequality. These retained edge sets for distinct copies are disjoint. In the Steiner model, intersect the original finite segment network with the closed cube $Q_j^+$, subdividing along the finitely many entry and exit points. Short routes are unchanged since they were in its interior. Project this restricted network coordinatewise onto $Q_j$; this fixes $P_j$ and is nonexpansive. Each projected segment is a finite piecewise-linear path because coordinate clamping has finitely many change points along a segment. Subdivide as needed. The projection preserves the upper bounds on short-route lengths and does not increase total length. The enlarged cubes $Q_j^+$ are disjoint and separated by positive gaps, so the sum of all restricted network lengths is at most the global network length. This remains true if portions of edges coincide, using geometric union length and subdivision.
+
+Now apply local long-pair repair to each extracted network. For each copy, its extracted cost must be at least
+\[
+ C_\epsilon^{\mathsf M}(P)-C_{d,\epsilon}L^dH^{1-d}.
+\]
+Sum this over all copies to obtain, for any global spanner on the whole configuration (including any exterior extra terminals),
+\[
+ \operatorname{len}(\mathcal N)\ge
+ k^d\bigl(C_\epsilon^{\mathsf M}(P)-C_{d,\epsilon}m H^{1-d}\bigr).
+\tag{4}
+\]
+We used only short routes of the global network; the argument does not assume long routes remain within their tile or that an optimal graph cost is monotone under terminal insertion.
+
+\section{All integer terminal counts}
+Let $a=\liminf_n W_n^{\mathsf M}$ and $b=\limsup_n W_n^{\mathsf M}$, both finite by T\'oth. Fix $m$ and $H$ as above. Given any $n\ge m$, use
+\[
+ k=\lfloor(n/m)^{1/d}\rfloor,\quad r=n-k^dm\ge0.
+\]
+The copies just constructed fit in $[0,B]^d$ with $B=kB_0$. Place the remaining $r$ distinct terminals outside that cube, for example in $\{B+1\}\times(0,1)^{d-1}$ inside $[0,B+2]^d$ (there are finitely many, and $d\ge2$). If $r=0$ use no extra points. This choice never requires density control or spacing among the extras. No extra point lies in any enlarged copy cube. Rescale this whole $n$-point configuration by
+\[
+ \lambda_n=\frac{n^{1/d}}{B+2}
+\]
+to fit the required cube of volume $n$. By scale homogeneity, pull back any spanner on the rescaled terminals to the original configuration and use (4). Taking the infimum over global spanners and then the supremum defining $W_n^{\mathsf M}$ yields
+\[
+ W_n^{\mathsf M}\ge
+ \lambda_n\,\frac{k^dm}{n}
+ \left(\frac{C_\epsilon^{\mathsf M}(P)}{m}-C_{d,\epsilon}H^{1-d}\right).
+\tag{5}
+\]
+For fixed $m,H$, as $n\to\infty$ through all integers, $k^dm/n\to1$ (since $k^d m\le n<(k+1)^d m$), and
+\[
+ \lambda_n\longrightarrow \frac{L}{L+2w}.
+\]
+No monotonicity is used for missing or additional terminal counts. Since $P$ was arbitrary, take a sequence of near-maximizing $P$ in (5) to obtain
+\[
+ a\ge \frac{L}{L+2w}\left(W_m^{\mathsf M}-C_{d,\epsilon}H^{1-d}\right)
+\tag{6}
+\]
+for every $m$ and $1\le H\le L$.
+
+Fix $H\ge1$, then let $m\to\infty$ along a subsequence attaining $b$. For fixed $H$, $w$ is fixed and $L/(L+2w)\to1$, so (6) yields $a\ge b-C_{d,\epsilon}H^{1-d}$. Finally $H\to\infty$ and $d\ge2$ imply $a\ge b$. This is the desired limit.
+
+Rearrange (6) using $a=W_\infty^{\mathsf M}$:
+\[
+ W_m^{\mathsf M}\le W_\infty^{\mathsf M}
+     +\frac{2w}{L}W_\infty^{\mathsf M}+C_{d,\epsilon}H^{1-d}.
+\]
+Use $w=O_{d,\epsilon}(H)$ for $H\ge1$, and the uniform T\'oth bound on $W_\infty$. Choose $H=L^{1/d}$, valid for $L\ge1$. Then $H/L=H^{1-d}=L^{-(d-1)/d}=m^{-(d-1)/d^2}$, proving (1). This is a one-sided bound on finite-size overshoot, not a two-sided convergence rate.
+
+\section{Periodic approximation}
+Choose a fixed $H$ so large that $C_{d,\epsilon}H^{1-d}$ is arbitrarily small; then choose $m$ large, with $L=m^{1/d}$ and $W_m^{\mathsf M}$ close to $W_\infty^{\mathsf M}$ and $L/(L+2w)$ close to one. Take $P$ within an arbitrarily small error of the worst-case normalized cost at size $m$. Let $\lambda=L/(L+2w)$ and define
+\[
+ \mathcal P=\bigcup_{j\in\mathbb Z^d}
+       \lambda\bigl(B_0 j+w(1,\ldots,1)+P\bigr).
+\]
+The period vector lattice is $L\mathbb Z^d$, with $m$ points strictly inside each cell of volume $L^d=m$. Thus intensity one and no cell boundary points. For every positive integer $k$, exactly $mk^d$ points lie in $[0,kL]^d$, corresponding precisely to $k^d$ guarded copies with no extra terminals. By (4) and similarity,
+\[
+ \frac{C_\epsilon^{\mathsf M}(\mathcal P\cap[0,kL]^d;[0,kL]^d)}{(kL)^d}
+ \ge \lambda\bigl(C_\epsilon^{\mathsf M}(P)/m-C_{d,\epsilon}H^{1-d}\bigr).
+\]
+The right side can be made at least $W_\infty^{\mathsf M}-\eta$ as above. Conversely any intensity-one periodic terminal pattern of this stated form is a valid configuration of $mk^d$ distinct terminals in a volume-$mk^d$ cube at these scales, so its normalized costs have limsup at most $W_\infty^{\mathsf M}$. This proves (2) and the supremum statement. We do not assert that a single simple lattice (one vertex orbit), or a single finite period, is exactly extremal, nor define an infinite-network minimizer here.
+
+\section{Prior and consequences}
+The planar Steiner worst-case limit already appears in Aldous--Lando \cite{AL}, Section 2 equations (4)--(5), and their replicated-configuration method is explicitly credited. The present result concerns graph-only costs even in the plane, and graph/Steiner finite-window costs in every fixed dimension, with one exact-stretch guard/hub proof that does not rely on inserting vertices or repairing paths along planar boundaries. Periodic approximation is a consequence of the same construction; original AL Section 8 discusses regular configurations as heuristically good worst-case candidates, and the present result only permits arbitrary finite motifs. The optimal worst-case graph exponent $\epsilon^{-(d^2-1)/d}$ is due to T\'oth \cite{Toth}, not new here; his lower and upper statements together with existence now give a true graph worst-case limit of that order as $\epsilon\downarrow0$. Companion work gives the analogous Steiner power order. No new near-unit-stretch exponent is proved by this paper. Searches on December 24, 2026 for thermodynamic Euclidean spanner worst-case limits, periodic worst case, and source-title/WRS-indexed combinations found original planar Steiner work and worst-case weight bounds, but no matching all-d graph-only existence proof. Priority remains provisional.
+\begin{thebibliography}{9}
+\bibitem{AL} D. Aldous and T. Lando, The stretch-length tradeoff in geometric networks: average case and worst case study, Math. Proc. Cambridge Philos. Soc. 159 (2015), 125--151, \url{https://arxiv.org/abs/1404.2653}.
+\bibitem{Toth} C. D. T\'oth, Minimum Weight Euclidean $(1+\epsilon)$-Spanners, European J. Combin. 118 (2024), 103927, \url{https://arxiv.org/html/2206.14911v3}.
+\end{thebibliography}
+\end{document}
