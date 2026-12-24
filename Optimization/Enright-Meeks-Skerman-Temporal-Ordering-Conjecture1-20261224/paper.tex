@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{A local-order solution to Enright--Meeks--Skerman Conjecture 1}
+\author{Research review candidate}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We resolve the fixed-parameter tractability conjecture for Singleton Min-Max Reachability Temporal Ordering posed by Enright, Meeks and Skerman (JCSS 2021), including directed graphs with no indegree bound. Temporal reachability depends only on an acyclic orientation of pairs of events that can occur consecutively. We encode these comparisons as a monadic set in a structure whose Gaifman treewidth is bounded by the original treewidth and the reachability threshold. A long-path witness reduction permits a formula of bounded size, so the classical Courcelle theorem applies. This also yields a constructive ordering. No unrestricted-tree complexity claim or general non-singleton claim is made.
+\end{abstract}
+
+\section{Problem}
+Let $G=(V,E)$ be a finite simple undirected graph, a loopless directed graph with no parallel arcs (opposite arcs permitted), or a simple mixed graph with at most one directed or undirected event per unordered vertex pair. Each undirected edge may be traversed either way and each directed arc only in its own direction. Each event receives one distinct integer time in $\{1,\dots,|E|\}$. A strict temporal walk uses permitted successive traversals with strictly increasing times; a temporal path is such a walk with distinct vertices. Walks and paths give identical reachability: on repeating a vertex, erase the subwalk between its two occurrences, preserving incidence, orientation, and the increasing subsequence of times, then iterate. A vertex reaches itself by the empty path.
+
+Given positive integer $k$, can the event times be chosen so that the temporal reachability set of each vertex has size at most $k$? This is Singleton Min-Max Reachability Temporal Ordering, due to Enright--Meeks--Skerman \cite{EMS}. Their Theorem 4 gives an FPT algorithm on trees parameterized by $k$; their Conjecture 1 in Section 2.3.2 asks if it is FPT by treewidth and $k$. Their separate Open Problem 2 asks about NP-completeness on trees without restricting $k$; we do not address it. Let $w$ be the treewidth after forgetting orientations and coalescing opposite arcs.
+
+\begin{theorem}\label{main}
+Singleton Min-Max Reachability Temporal Ordering on the stated simple undirected, directed and mixed graphs is deterministic FPT parameterized by $w+k$. No maximum indegree bound is required. An acceptable ordering, if one exists, is constructible in the same FPT sense.
+\end{theorem}
+
+\section{Local comparisons}
+Denote by $\operatorname{Out}(v)$ the events traversable from $v$ and by $\operatorname{In}(v)$ those traversable towards $v$. Undirected events appear in both sets at both endpoints. Any YES instance has
+\[
+|\operatorname{Out}(v)|\le k-1\quad(v\in V).
+\tag{1}
+\]
+Indeed, the starting vertex and every distinct out-neighbor are always reachable, and in the stated models all outgoing events at $v$ give distinct out-neighbors. Reject if this test fails. This is the source's degree observation for undirected graphs, but only bounds outdegree for digraphs.
+
+Let $P$ consist of every unordered pair of distinct events $e,f$ which can be traversed consecutively in at least one of the two orders: for some $v$, $e\in\operatorname{In}(v)$ and $f\in\operatorname{Out}(v)$, or the reverse. Multiple witnesses give only one pair. Comparisons $e\prec f$ and $f\prec e$ describe relative time, not traversal direction.
+
+\begin{lemma}\label{local}
+The local comparison choices realizable by total orders are exactly the choices of one comparison per pair in $P$ whose directed comparison graph on $E$ is acyclic. Any two total orders inducing the same choices have the same reachability relation.
+\end{lemma}
+\begin{proof}
+An order induces one comparison per pair and no directed comparison cycle. Conversely, a topological sort of the comparison digraph, including isolated event vertices, realizes every chosen comparison simultaneously. Along every traversable walk the consecutive pairs are in $P$. The walk is strict precisely when each comparison between consecutive events points forward in the total order. This also proves invariance of the reachability relation.
+\end{proof}
+
+\begin{lemma}\label{bounded}
+For any total order, there is a vertex reaching more than $k$ vertices if and only if some vertex has $k+1$ distinct reachable endpoints witnessed by simple strict temporal paths each of length at most $k$.
+\end{lemma}
+\begin{proof}
+The reverse implication is trivial. Suppose $x$ has more than $k$ reachable vertices. If all its reachable vertices admit paths of length at most $k$, select $k+1$ of them. Otherwise choose a simple temporal path to an endpoint with no such short path. Its first $k$ edges visit $k+1$ distinct vertices including $x$, each reachable via the corresponding prefix. This proves the bounded witness property without assuming a priori that all paths are short.
+\end{proof}
+
+\section{The relational structure and its width}
+Construct a finite relational structure $\mathcal A(G)$ with distinct elements for the vertices, events, and two comparison elements $c_{ef},c_{fe}$ for each $\{e,f\}\in P$. Unary predicates $V(x),E(x),C(x)$ distinguish the sorts. Binary relations $\operatorname{Tail}(v,e)$ and $\operatorname{Head}(v,e)$ indicate allowed departure and arrival endpoints (an undirected event has both relations at both ends). Comparison elements have binary relations
+\[
+\operatorname{From}(c_{ef},e),\quad
+\operatorname{To}(c_{ef},f),\quad
+\operatorname{Opp}(c_{ef},c_{fe}),
+\]
+and the analogous reversed ones. The vocabulary is fixed and there are no other tuples.
+
+Start from a tree decomposition with bags $B_t$ of the original underlying graph, each of size at most $w+1$. Enlarge bags to
+\[
+B'_t=B_t\cup\bigcup_{v\in B_t}\operatorname{Out}(v).
+\tag{2}
+\]
+By (1) the size is at most $k(w+1)$. The bags containing a directed event are exactly those containing its tail, hence connected. Those containing an undirected event are the union of the connected subtrees for its endpoints, and these subtrees intersect in a bag containing the underlying edge. Departure and arrival tuples are covered by any original bag containing both endpoints of the corresponding event after enlargement.
+
+For each transition pair, choose some witness $v$ and name the events so that $e$ can arrive at $v$ and $f$ can depart from $v$. Let $u$ be the other endpoint of $e$, so $e\in\operatorname{Out}(u)$. An original bag containing $u,v$ exists; its enlargement contains $e,f$. Attach there a new leaf bag
+\[
+\{e,f,c_{ef},c_{fe}\}.
+\tag{3}
+\]
+This covers all binary tuples involving those comparison elements. Their occurrences are unique; every new occurrence of an event attaches to a bag already containing it. Thus every element's occurrences remain connected, and every relation tuple is covered. The Gaifman graph (elements adjacent if they coexist in a relation tuple) has a tree decomposition of width at most
+\[
+\max\{k(w+1),4\}-1.
+\tag{4}
+\]
+This uses only outgoing incidences in (2), not all incidences at a high-indegree vertex. Also
+\[
+|P|\le\sum_v|\operatorname{In}(v)|\,|\operatorname{Out}(v)|
+\le2(k-1)|E|
+\]
+because each event contributes at most two to the sum of incoming degrees. The structure has size $O(|V|+k|E|)$ and can be built in polynomial input time by listing and deduplicating the pairs. Our width bound does not assume an original decomposition is supplied to the decision algorithm.
+
+\section{The MSO sentence}
+Use a monadic variable $X$ to select precisely the comparison elements pointing forward. Define
+\[
+\operatorname{Choice}(X)=
+\left(\forall c\,[X(c)\Rightarrow C(c)]\right)\land
+\left(\forall c,d\,[\operatorname{Opp}(c,d)\Rightarrow(X(c)\leftrightarrow\neg X(d))]\right).
+\]
+The formula
+\[
+L_X(e,f):=\exists c\,[X(c)\land\operatorname{From}(c,e)\land\operatorname{To}(c,f)]
+\]
+is a derived binary predicate, not a quantified binary relation. Define
+\[
+\begin{split}
+\operatorname{Acyclic}(X):=\forall Y\bigg[
+ &\left((\exists e\,Y(e))\land(\forall e\,[Y(e)\Rightarrow E(e)])\right)\\
+ &\Rightarrow \exists e\,[Y(e)\land\forall f\,(Y(f)\Rightarrow\neg L_X(f,e))]
+\bigg].
+\end{split}
+\]
+Here $Y$ is a monadic variable. This means every nonempty induced subgraph of the comparison digraph contains a source. It is equivalent to acyclicity in a finite digraph: a directed cycle provides a nonempty subset with no source; if a finite induced subgraph has no source, following predecessors forever repeats a vertex and produces a cycle.
+
+For $\ell=0$ set $\operatorname{R}_{0,X}(u,v):=V(u)\land u=v$. For $1\le\ell\le k$, let $\operatorname{R}_{\ell,X}(u,v)$ assert existence of vertex elements $v_0,\dots,v_\ell$ and event elements $e_1,\dots,e_\ell$ with $v_0=u,v_\ell=v$, all vertex elements pairwise distinct, and
+\[
+\bigwedge_{i=1}^{\ell}\left[
+\operatorname{Tail}(v_{i-1},e_i)\land\operatorname{Head}(v_i,e_i)\right]
+\quad\land\quad
+\bigwedge_{i=1}^{\ell-1} L_X(e_i,e_{i+1}).
+\]
+All variables are explicitly constrained to their sorts. For undirected events, the distinctness requirement prevents the false zero-movement step in which the same endpoint is both head and tail. For directed arcs the head and tail are already distinct and prescribed. Consecutive events are necessarily distinct in any topologically ordered witness, and the comparison conjunction enforces strict event-time increases by transitivity of that total order. It follows that under the choice and acyclicity clauses this describes exactly the simple strict temporal paths of $\ell$ edges under any topological order realizing $X$.
+
+Put $\operatorname{R}_{\le k,X}(u,v):=\bigvee_{\ell=0}^{k}\operatorname{R}_{\ell,X}(u,v)$ and
+\[
+\begin{split}
+\operatorname{Safe}_k(X):=\neg\exists u,z_0,\ldots,z_k\;\big[
+ &V(u)\land\bigwedge_{i=0}^k V(z_i)\land
+ \bigwedge_{0\le i<j\le k} z_i\ne z_j\\
+ &\land\bigwedge_{i=0}^k \operatorname{R}_{\le k,X}(u,z_i)\big].
+\end{split}
+\]
+The entire sentence is
+\[
+\Phi_k:=\exists X[\operatorname{Choice}(X)\land
+\operatorname{Acyclic}(X)\land\operatorname{Safe}_k(X)].
+\]
+Its length is a function of $k$ alone. This is monadic second-order logic on the explicitly expanded finite relational structure; no arbitrary total order on unrelated events is quantified as a binary relation. Universal monadic quantification in the acyclicity test is permitted by MSO.
+
+\section{Correctness and FPT complexity}
+If a valid event order exists, take its induced transition comparisons for $X$. By Lemma \ref{local} they satisfy the choice and acyclicity conditions. They do not permit $k+1$ reachable endpoints, so the safety clause holds. Conversely, from a witness satisfying $\Phi_k$, topologically sort the comparison digraph and label each event by its position. Lemma \ref{local} shows that the formulas describe exactly the short temporal paths for this order. By Lemma \ref{bounded}, safety rules out every reachability violation, including those that could otherwise involve long paths. Thus the order is acceptable.
+
+Courcelle's classical bounded-treewidth MSO model checking theorem on finite relational structures with fixed signature \cite{Cour,KLR} gives a deterministic algorithm whose running time is a computable function of the structure's Gaifman treewidth and sentence length times a polynomial in the structure size. Bounds (1)--(4) and the formula length establish FPT by $w+k$. This proves the decision claim of Theorem \ref{main}. No practical or singly-exponential dependence on the parameters is asserted.
+
+For witness extraction, one need not assume an MSO implementation that outputs $X$. Introduce two fresh unary predicates $I,O$ for comparison elements forced in or out and add the constant-size clauses $\forall c(I(c)\Rightarrow X(c))$ and $\forall c(O(c)\Rightarrow\neg X(c))$. After obtaining YES, iterate through comparison elements, tentatively force each undecided element into $I$, and keep that decision if the modified sentence remains true. Otherwise force it into $O$, which must preserve existence of a witness. After all decisions a valid $X$ is extracted. Unary predicates add no Gaifman edges; these polynomially many FPT calls remain FPT. A topological sort returns the event labels. This proves the constructive claim.
+
+If $V$ is empty, reachability is vacuous. If $k=1$ and $V$ nonempty, (1) rejects every nonempty event set and otherwise the empty ordering works. If a zero threshold were allowed, only an empty vertex set would qualify. No special degree regularity is assumed.
+
+\begin{corollary}
+For undirected simple graphs, the optimization version of the problem (minimizing maximum temporal reachability) is FPT by treewidth plus maximum degree $\Delta$.
+\end{corollary}
+\begin{proof}
+The source \cite{EMS} already proves that ordering the matchings of a proper edge coloring in consecutive blocks gives maximum reachability at most $2^{\chi'(G)}$. Within one matching block, every reached vertex can add at most its paired neighbor; that new vertex cannot relay to a third vertex over a different edge in the same matching. Hence each block at most doubles the set. A greedy edge coloring uses at most $2\Delta-1$ colors for $\Delta\ge1$, since each edge meets at most $2\Delta-2$ other edges. Thus the optimum is at most $2^{2\Delta-1}$. Binary search from one to the smaller of this bound and $|V|$ with Theorem \ref{main} yields the optimum and witness. If $\Delta=0$, a nonempty graph has optimum one. The edge coloring bound is prior work; the consequence is its combination with the present theorem.
+\end{proof}
+
+\section{Scope}
+This solves Conjecture 1 of \cite{EMS} in the stated singleton model. We do not claim the general non-singleton temporal-ordering problem (events sharing a time class, or an edge repeated in several classes), where shared-time constraints can introduce nonlocal relations. Parallel arcs with identical endpoints can break (1), so the simplicity restriction is essential to this formulation. We do not claim FPT only in treewidth or solve Open Problem 2 on unrestricted trees. The new contribution candidate is this local comparative-time representation with the outgoing-incidence width bound and finite-witness MSO encoding, not a new model-checking theorem or the source's known degree and coloring observations. Conventional primary literature and direct WRS searches on December 24, 2026 found no matching earlier resolution; priority remains provisional. This manuscript is pending independent audit, not a claim of formal verification or external acceptance.
+
+\begin{thebibliography}{9}
+\bibitem{EMS} J. Enright, K. Meeks, F. Skerman, Assigning times to minimise reachability in temporal graphs, J. Comput. System Sci. 115 (2021), 169--186. DOI \href{https://doi.org/10.1016/j.jcss.2020.08.001}{10.1016/j.jcss.2020.08.001}; \href{https://arxiv.org/abs/1802.05905}{arXiv:1802.05905}, Section 2.3.2, Conjecture 1.
+\bibitem{Cour} B. Courcelle, The monadic second-order logic of graphs. I. Recognizable sets of finite graphs, Information and Computation 85 (1990), 12--75.
+\bibitem{KLR} J. Kneis, A. Langer, P. Rossmanith, Courcelle's Theorem -- A Game-Theoretic Approach, \href{https://arxiv.org/abs/1104.3905}{arXiv:1104.3905}, finite relational structures and Gaifman graph formulation.
+\end{thebibliography}
+\end{document}

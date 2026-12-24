@@ -18,6 +18,18 @@ In the stated bounded-offspring positive-generator model, exact critical sqrt(n)
 
 Preserves feasibility, unit-job capacity, signed temporal differences and overlap/thickness with integer polynomial-size times; all exact, minimum, maximum and mixed common-window chains have XP algorithms. No arbitrary graph XP or new W-class claim. Internally audited; priority provisional.
 
+## [Singleton temporal min-max reachability ordering: FPT by treewidth and threshold](Optimization/Enright-Meeks-Skerman-Temporal-Ordering-Conjecture1-20261224/README.md)
+
+Answers Enright–Meeks–Skerman Conjecture 1 via a bounded-treewidth local-comparison MSO structure and constructive ordering; directed extension without indegree bound, stated singleton/simple cases. Unrestricted tree complexity remains open. Internally independently audited; priority provisional.
+
+## [Graphon global edge-root inverse: bipartite dichotomy and quantitative modulus](Graph-Theory/Graphon-Bipartite-Global-Root-Inverse-Dichotomy-20261224/README.md)
+
+Full classification for arbitrary graphon pairs and separately positive H-density; uniform inverse for bipartite H including zeros, sharp Sidorenko power up to logarithm. Li–Liu constant-root prior and paired recovery companion credited. Internally independently audited; priority provisional.
+
+## [Pisot trace difference growth: exact logarithmic counting law](Number-Theory/Hooshmand-Pisot-Trace-Difference-Growth-20261224/README.md)
+
+Fixed-sign r-term minus s-term distinct value count log_theta(X)^{r+s}/(r!s!)+O(log^{r+s−1}), with repetitions and finite edits; quantitative iterated Fibonacci/power consequences. Older qualitative bounded-weight numeration credited. Internally independently audited; priority provisional.
+
 ## [Single-peaked preference recognition on bounded-feedback-edge graphs is in XP](Optimization/Escoffier-Spanjaard-Tydrichova-Feedback-Edge-XP-20261224/README.md)
 
 Answers the 2024 XP question with constructive m^{O(k+1)} poly(r) algorithm via guarded leaf suppression, 2k marks and monotone skeleton DP. FPT and general hypergraph recognition remain open. Internally independently audited; priority provisional.
