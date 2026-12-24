@@ -1,0 +1,238 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\title{The one-dimensional online nearest-neighbor tree: exact leaf density and maximum-degree constant}
+\author{Blake Stone (AI-assisted research candidate)}
+\date{December 24, 2026}
+\setlength{\textwidth}{6.8in}\setlength{\oddsidemargin}{-0.15in}\setlength{\evensidemargin}{-0.15in}\setlength{\emergencystretch}{2em}
+\begin{document}\sloppy\maketitle
+\begin{abstract}
+For the Lichev--Mitsche online nearest-neighbor tree with iid continuum locations on the circle in dimension one, we determine the limiting leaf density by an exact power-series recurrence and certify it between $0.4728019219$ and $0.4728019521$. This differs from the empirical average $0.45517$ reported in their Section 7.2. Independent finite simulations using the stated model agree with the certified limit. We also prove the exact maximum-degree constant $1/\log(1+\sqrt2)$, and a geometric point-probability asymptotic for the infinite Palm degree. The common mechanism is a one-sided shrinking-interval Poisson process and a delay differential equation for its conditional generating function. We do not claim an explanation for the reported simulation discrepancy or author confirmation.
+\end{abstract}
+
+\section{Statement and model conventions}
+Lichev--Mitsche \cite[Definitions 1.1--1.3]{LM} consider $n$ iid uniform points on a torus of volume $n$, with independent iid uniform arrival times, each vertex other than the earliest attaching to its closest earlier vertex. Equivalently the points are embedded sequentially iid. In dimension one the torus is a circle with shortest circular-arc distance. Scaling the circumference to one does not change the graph. Leaves are degree exactly one, as defined in their Section 1.1. Let $L_n$ be their number and $\Delta_n$ the maximum degree.
+\begin{theorem}
+Under the common coupling of sequential iid points on the unit circle,
+\[
+ \frac{L_n}{n}\to \ell,\qquad
+ \frac{\Delta_n}{\log n}\to\frac1{\log(1+\sqrt2)}
+ \quad\text{almost surely}.
+\]
+In addition the infinite one-dimensional Palm root's degree $D$ satisfies for $z_*=1+\sqrt2$,
+\[
+ P(D=1+m)=B z_*^{-m}+O(r^{-m})
+\]
+with $B>0$ and $r>z_*$. The constant $\ell=P(D=1)$ satisfies the certified rational-decimal enclosure
+\[
+ 0.4728019219\ \le\ \ell\ \le\ 0.4728019521.
+\tag{1}
+\]
+An exact series representation and a reproducible integer calculation are given below.
+\end{theorem}
+This refines the logarithmic-order maximum in \cite[Theorem 1.6]{LM}; its one-dimensional leaf calculation in Section 7.2 explicitly stops at a multiple-integral sum and reports the numerical average. Our model is distinct from the fixed integer-position nearest-predecessor tree in Huang \cite{Huang}; its degree-tail proof companion \cite{HuangTail} supplies the analogous analytic delay method, not the continuum Poisson transition.
+
+\section{Exact one-sided shrinking interval}
+The infinite Palm model of \cite{LM} inserts vertex zero with independent uniform arrival time $t$ into a unit-intensity marked PPP on $\mathbb R\times(0,1)$. In particular the nearest earlier vertex to its right is at distance $R$ exponentially distributed with rate $t$, and similarly independently on its left. For a later point at distance $j>0$ on the right, the root is its nearest predecessor exactly when there is no earlier point in $(0,2j)$ other than the new point, since every point on the negative half-line is farther than zero. Equivalently, before its insertion the nearest right predecessor distance satisfies $R>2j$; ties have probability zero. Only later arrivals inside $(0,R)$ can change the nearest distance; the earliest such point is uniform in this interval and its waiting time is exponential of rate $R$, independently, up to the finite time horizon. Such an arrival at $j=Ru$ replaces the current nearest distance by $Ru$ and earns a child if $u<1/2$. The left side is identical. Thinning and independent increments of the PPP justify repeating this process even after each random stopping time; alternatively reveal the next event in a nested spatial interval, whose independent future remains PPP.
+
+Let $F(s,z)$ denote the generating function of the number of qualifying arrivals in this shrinking process started at radius one and run for duration $s$. Spatial/time scaling shows that radius $R$ and duration $b$ give $F(bR,z)$. With $w(u,z)=z$ for $u<1/2$ and one otherwise, condition on the first arrival:
+\[
+ F(s,z)=e^{-s}+\int_0^s e^{-a}\int_0^1 w(u,z)F(u(s-a),z)\,du\,da,
+\quad F(0,z)=1.
+\]
+Differentiating this convolution gives
+\[
+ F'(s,z)=-F(s,z)+\int_0^1 w(u,z)F(us,z)\,du .
+\tag{2}
+\]
+These manipulations are justified by continuity and the usual Poisson horizon construction; for example the count can be built from a rate-one time-space PPP restricted to the initial radius-one strip and changes on adding future points only at their arrival times, so the finite-horizon expectations are locally uniformly continuous and holomorphic in $z$. For fixed real $v\ge1$ we also have
+\[
+ |F(s,z)|\le F(s,v)\le C_v(1+s)^{v-1}\quad (|z|\le v).
+\tag{3}
+\]
+Indeed condition on the total number $N\sim{\rm Pois}(s)$ of points in that original strip. Their relative spatial positions in arrival order are iid uniform, and the number of radius-shrinking events is exactly their lower-record count. Successes are a subset. Independent relative ranks imply the record PGF $\prod_{j=1}^N(1+(v-1)/j)\le C_v(N+1)^{v-1}$. The Poisson moments of every fixed positive order are bounded by the appropriate power of $1+s$ (by integer moments and Holder), proving (3).
+
+Define $G(p,z)=\int_0^\infty e^{-ps}F(s,z)ds$, $p>0$. Equation (2) yields
+\[
+ (1+p)G(p,z)=1+\int_p^\infty G(q,z)\,\frac{dq}{q}
+ +(z-1)\int_{2p}^\infty G(q,z)\,\frac{dq}{q}.
+\]
+Use Fubini justified by (3), then the substitution $q=p/u$. All integrals are finite, as (3) implies $G(q,z)=O(1/q)$ for $q$ large. Differentiating the endpoints, put $H(p,z)=pG(p,z)$ to get
+\[
+ H_p'(p,z)=-\frac{z-1}{2p(1+p)}H(2p,z).
+\tag{4}
+\]
+This is exactly the conditional right-side PGF given root time $t=p/(1+p)$, since averaging $F((1-t)R,z)$ over $R\sim{\rm Exp}(t)$ gives $pG(p,z)$. Thus with $x=1-t$ define $g(x,z)=H((1-x)/x,z)$, and the Palm excess-degree PGF is
+\[
+ P(z)=\int_0^1g(x,z)^2 dx
+\tag{5}
+\]
+by conditional side independence. The Palm root has exactly one outgoing edge almost surely.
+
+
+\paragraph{An independent second-moment consistency check and attribution.}
+Casse \cite[Theorem 1, equations (2)--(3),(12)]{Casse} already proved the limiting mean sibling count $1+\log2$ in dimension one. His circle uses Euclidean chord distance, strictly increasing in the shortest arc distance, so the predecessor order is identical to the present model. Our equation (6) independently reproduces this known value. Indeed let $a(x)=\partial_z g(x,1)$, $b(x)=\partial_z^2g(x,1)$. Then
+\[
+ a(x)=-\tfrac12\log(1-x),\qquad
+ b'(x)=a(x/(2-x))/(1-x),\qquad b(0)=0.
+\]
+Differentiation of (5) is justified by the PGF analyticity near one proved below (or (3) choosing $v<3/2$ gives domination of the squared radius-mixed bound and hence of derivatives on a smaller disk). Consequently $P'(1)=2\int_0^1a=1$ and
+\[
+ P''(1)=2\int_0^1(a(x)^2+b(x))\,dx
+ =1+2\int_0^1 a(x/(2-x))\,dx=1+\log2.
+\]
+The last equality uses $\log(1-x/(2-x))=\log2+\log(1-x)-\log(2-x)$. Thus $E D^2=5+\log2$, in agreement with Casse's already established degree-square statistic. In any finite rooted tree the number of unordered length-two paths with common parent equals the sum over vertices of ordered sibling counts divided by two, and the remaining length-two paths are ancestor chains, of count $n-1-\deg(\mathrm{root})$. Casse's theorem therefore implies the total number of length-two paths per vertex tends to $(3+\log2)/2$ for this model (using the known logarithmic root-degree upper bound); this differs from the formula in \cite[Corollary 1.9]{LM} if its cherries are understood as all length-two paths rooted at their center, as its statement indicates. We explicitly attribute that moment and its consequence to Casse, not a new result of this manuscript. This consistency check is separate from our leaf estimate and does not explain either previously reported discrepancy.
+\section{Exact leaf constant and rational certificate}
+Equation (4) gives
+\[
+ g_x'(x,z)=\frac{z-1}{2(1-x)}g\!\left(\frac{x}{2-x},z\right),\qquad g(0,z)=1.
+\tag{6}
+\]
+For $z=0$, a useful nonnegative-coefficient structure follows directly from the initial exponential radius. Conditional on it, the count of later points in the original radius interval is Poisson with mean $(1-t)R$; after averaging the exponential $R$ it has geometric law $P(N=n)=t(1-t)^n$, $n\ge0$. Given $N=n$, spatial proportions in $(0,1)$ in arrival order are iid uniform, independently of the number, the times and radius after scaling. Let $b_n$ be the probability of no qualifying shrinking update in such a sequence of $n$ points with the initial radius-one predecessor. Adding a further point cannot undo previous qualifying updates, so $b_0=1$, $1\ge b_n\ge b_{n+1}\ge0$. Hence
+\[
+ g(x,0)=(1-x)\sum_{n\ge0} b_nx^n=1-\sum_{n\ge1}c_nx^n,\qquad
+ c_n=b_{n-1}-b_n\ge0,\quad \sum_{n\ge1}c_n\le1.
+\tag{7}
+\]
+The recurrence from (6) is rational:
+\[
+ c_{n+1}=\frac{1}{2(n+1)}
+ \left(1-\sum_{k=1}^n 2^{-k}\sum_{j=1}^k {k-1\choose j-1}c_j\right),
+\qquad n\ge0.
+\tag{8}
+\]
+Indeed the coefficient of $x^k$ in $(x/(2-x))^j$ is $2^{-k}{k-1\choose j-1}$ for $1\le j\le k$; multiply by $1/(1-x)$ and compare coefficients in (6). In particular $c_1=1/2$, $c_2=3/16$, consistent with the direct no-child probabilities after one and two points.
+
+The exact leaf limit is $\ell=\int_0^1g(x,0)^2dx$. For any integer $N$ put $g_N(x)=1-\sum_{n=1}^N c_n x^n$ and $b_N=1-\sum_{n=1}^N c_n$. By (7), for $x\in[0,1]$,
+\[
+ 0\le g_N(x)-b_Nx^{N+1}\le g(x,0)\le g_N(x)\le1 .
+\]
+The first nonnegativity follows $g_N(x)\ge b_N$. Thus the exact rational interval
+\[
+ \int_0^1(g_N(x)-b_N x^{N+1})^2dx
+ \ \le\ell\le\int_0^1g_N(x)^2dx
+\tag{9}
+\]
+shrinks to the limit (dominated convergence), with a simple error upper bound $2b_N/(N+2)$. We evaluate both integrals with integer arithmetic at $N=200$. Here is an explicit certificate algorithm, requiring no floating point operations:
+\begin{enumerate}
+\item Initially common denominator $D=2$, numerator $C_1=1$. At stage $k$ all $c_j=C_j/D$, $1\le j\le k$. Compute
+\[
+ P_k=2^k(2k C_k)-\sum_{j=1}^k {k-1\choose j-1}C_j,\quad
+ d_k=2^{k+1}(k+1).
+\]
+Then replace each old $C_j$ by $d_k C_j$, replace $D$ by $d_k D$, and set new $C_{k+1}=P_k$. This follows (8) because the preceding partial bracket equals $2kc_k$. Repeat $k=1,\dots,199$.
+\item Set $A=(D,-C_1,\dots,-C_{200})$, $B=D-\sum C_j$, $A'=(A,-B)$. Put $M_0={\rm lcm}(1,\dots,403)$. For either vector define integer $I(A)=\sum_{i,j}A_iA_j M_0/(i+j+1)$. Both integration bounds in (9) have common denominator $D^2 M_0$, with numerators $I(A')$, $I(A)$.
+\item Exact integer comparison gives
+\[
+ 10^{10}I(A')\ge 4728019219 D^2 M_0,\qquad
+ 10^{10}I(A)\le 4728019521 D^2 M_0.
+\]
+The common denominator has 43274 binary digits. The accompanying short BigInt checker implements these integer comparisons directly, including the positive-numerator and nonnegative-tail checks.
+\end{enumerate}
+This proves (1), not just a numerical quadrature. 
+
+To transfer the Palm leaf probability to finite $G_n$, use \cite[Theorem 1.8(i)]{LM}, the local limit for the exact same graph model. Degree one is the radius-one rooted-ball event of a single edge, so $E L_n/n\to P(D=1)=\ell$. For completeness this also proves in every fixed dimension existence of a deterministic limiting leaf proportion characterized by the Palm leaf probability, even when its numerical evaluation is unavailable. The leaf count is 2-Lipschitz in the symmetric-edge-difference metric from \cite[Section 1.3]{LM}, since each differing edge changes degrees at no more than its endpoints. Therefore their Theorem 1.4 with $\phi=C_0\log n$, deviation $\epsilon n$ gives a summable tail, and Borel--Cantelli yields $L_n/n\to\ell$ almost surely under any coupling. The finite root has degree-one leaf status rather than zero-child status if it has exactly one child, but the local limit concerns a uniform vertex, and the root's maximum one-vertex difference is negligible. Our simulations below count exact degree one, not just zero children.
+
+
+\paragraph{A finite-size expectation bound.}
+In the Poisson tree on the circle of circumference $n$, couple the Palm root at time $t$ to the extended infinite line exactly as in the subsequent maximum-degree section. If each half-circle already contains an earlier point at time $t$, every future incoming selection on both sides agrees with the infinite line: the initial nearest earlier distance on each side is at most $n/2$, and selection requires a nearer-site distance $j$ with $2j<R$ entirely within that same half-circle. Also both roots have one outgoing edge. Their leaf indicators then agree. The conditional probability that either half-circle lacks such a predecessor is at most $2e^{-nt/2}$, by Poisson thinning. Mecke and averaging $t$ uniform give
+\[
+ |E L_{n,{\rm Po}}-n\ell|\le n\int_0^1 2e^{-nt/2}dt\le4.
+\]
+To compare with exactly $n$ uniform positions, construct a common iid sequential-location sequence on the unit circle, with $N\sim{\rm Pois}(n)$ independent. Its first $N$ vertices have precisely the Poisson-tree law (after scaling to circumference $n$). Adding a vertex after the tree already has at least two vertices creates exactly one new leaf and destroys at most one former leaf, without changing earlier edges; the transition from one to two vertices adds two leaves, and from empty to one adds none. Therefore $|L_N-L_n|\le|N-n|+1$ for all $N,n\ge0$, defining the empty-tree count zero. Jensen gives $E|N-n|\le\sqrt n$. Consequently
+\[
+ \left|E L_n/n-\ell\right|\le(\sqrt n+5)/n.
+\tag{1a}
+\]
+For example at $n=10000$ the exact lower enclosure (1) and this bound yield $E L_n/n\ge0.4623019219$ (or expected count at least $4623.019219$). This is a rigorous bound on the expectation, not a claim that a finite simulation average outside the bound is impossible.
+\section{Exact Palm degree-tail exponent and point coefficients}
+We adapt the analytic argument of \cite{HuangTail} to the continuum equation (4), supplying the transformed coefficients. Put $p=e^{-s}$, $\mathcal H(s,z)=H(e^{-s},z)$, $h=\log2$. Then
+\[
+ \mathcal H'(s,z)=\frac{z-1}{2(1+e^{-s})}\mathcal H(s-h,z).
+\tag{10}
+\]
+The bound (3) and exponential-radius averaging imply $|\mathcal H(s,z)|\le C_v e^{(v-1)s}$ on $s\ge0$ for $|z|\le v$, $v>z_*$. It and (10) bound the derivative by the same exponent; the functions are locally holomorphic in $z$. The coefficient $1/[2(1+e^{-s})]$ tends to $1/2$ with derivative and error $O(e^{-s})$. Choose $z_*<v<5/2$.
+The constant-delay characteristic denominator is $D(w,z)=w-(z-1)e^{-hw}/2$. For $|z|\le z_*$ its only root with $\Re w\ge1/2$ is $w=1/2,z=z_*$: the root equation yields 
+\[
+ 1=\left|\int_0^1 u^w z^{\mathbf1_{u\le1/2}}du\right|
+ \le\frac{1+(|z|-1)2^{-\Re w-1}}{1+\Re w}\le1,
+\]
+with equality forcing $\Re w=1/2$, and constant phase on $(1/2,1)$ forcing $\Im w=0$, then positive $z$. The implicit root $\lambda(z)$ near $z_*$ is analytic, with $\lambda(z_*)=1/2$ and $\lambda'(z_*)=2^{-3/2}/(1+h/2)>0$. Compactness of roots in right half-planes (use $|w|=|z-1|e^{-h\Re w}/2$) yields lines $c<1/2$ above the nonleading roots near $z_*$ and above all roots away from a small disk there (possibly different $c$); both can be chosen $>v-2$ after shrinking $v$.
+
+To justify the growth asymptotic, write (10) as $\mathcal H'=(z-1)\mathcal H(s-h)/2+E(s,z)$ with $E=O(e^{(v-2)s})$ uniformly. Use the constant-delay resolvent with Laplace transform $1/D(w,z)$, zero on negative times, value one at zero. On any fixed vertical strip subtract $1/(w+1)$, making the transform $O(|w|^{-2})$. Laplace inversion and rectangular contour shift thus give its expansion $e^{\lambda s}/(1+h\lambda)+O(e^{cs})$ on the near disk, $O(e^{cs})$ on the far region, uniformly on compact subsets separated from root crossings. Variation of constants with history on $[-h,0]$ and convolution against $E$ now gives
+\[
+ \mathcal H(s,z)=C(z)e^{\lambda(z)s}+O(e^{c s})
+\tag{11}
+\]
+near $z_*$ and $O(e^{cs})$ far, since $c>v-2$. To see explicitly the coefficient is analytic, it is $(1+h\lambda)^{-1}$ times 
+\[
+ \mathcal H(0,z)+\frac{z-1}{2}\int_{-h}^{0}e^{-\lambda(h+u)}\mathcal H(u,z)\,du
+ +\int_0^\infty e^{-\lambda u}E(u,z)\,du.
+\]
+Uniform convergence of the last integral follows from $\Re\lambda>c>v-2$; extending the leading convolution to infinity gives $O(e^{(v-2)s})$ error. These are the same verified resolvent steps as in \cite{HuangTail} and the slow coefficient perturbation is explicit in (10). At $z_*$ its leading coefficient is positive: put $\lambda=1/2$, and compare from a sufficiently late history interval with a small positive multiple of $e^{\lambda s}(1+D_0e^{-s})$. This is a subsolution when $D_0$ is large, since the coefficient in (10) is at least $(z_*-1)(1-Ce^{-s})/2$ and its derivative is $e^{\lambda s}[\lambda-D_0(1-\lambda)e^{-s}]$. Choose $D_0(1-\lambda)\ge C\lambda$. Positivity of delay coefficient preserves the lower comparison by successive intervals, and (11) gives $C(z_*)>0$.
+
+In (5) the change $p=e^{-s}$ gives
+\[
+ P(z)=\int_{-\infty}^\infty \mathcal H(s,z)^2
+                  \frac{e^{-s}}{(1+e^{-s})^2}\,ds .
+\]
+The far estimate gives holomorphy on the enlarged disk away from $z_*$. Near $z_*$ subtract $C(z)^2e^{2\lambda s}$ for $s\ge0$; the product remainder is integrable after multiplication by $e^{-s}$ because $\Re\lambda+c<1$ in a small neighborhood. The difference of the density factor from $e^{-s}$ is $O(e^{-2s})$, also integrable there. Thus
+\[
+ P(z)=\frac{C(z)^2}{1-2\lambda(z)}+\text{holomorphic near }z_*.
+\]
+The original PGF integral converges for $\lvert z\rvert<z_*$ by the same characteristic exclusion with real $|z|$ and contour bounds, so these are genuine continuations agreeing on overlaps. There is only the simple positive pole on a disk slightly larger than $z_*$, with coefficient $B=C(z_*)^2/(2z_*\lambda'(z_*))>0$ in $(1-z/z_*)^{-1}$. Cauchy extraction after subtraction proves the point-coefficient assertion and finiteness of the PGF below $z_*$. 
+For every fixed real $z$ in a neighborhood of $z_*$, (11) also implies $H(p,z)\sim C(z)p^{-\lambda(z)}$ as $p\downarrow0$. Since $H=pG$, $G(p,z)\sim C(z)p^{-1-\lambda(z)}$. For real $z>1$ the horizon count is nondecreasing in time, hence $F(s,z)$ is nonnegative and nondecreasing in $s$. The Laplace Karamata and monotone density theorems \cite{BGT} give
+\[
+ F(s,z)\sim C(z)s^{\lambda(z)}/\Gamma(1+\lambda(z)).
+\tag{12}
+\]
+Continuity and positivity of $C$ at $z_*$ allow restricting to a real neighborhood where all constants are positive.
+
+\section{Poisson circle maximum and de-Poissonization}
+First take a PPP of intensity one on the circle of circumference $L$ with iid uniform time marks, and denote its online nearest-neighbor maximum by $\Delta^{\rm P}_L$. Condition by Palm on a vertex $v$ and its time $t$. Divide the circle into the clockwise and counterclockwise half-circles of length $L/2$ from $v$. Identify these two intervals with finite half-intervals of the real line and independently extend them by marked PPPs beyond their endpoints in both directions; conditional on $t$ the extended configuration is the exact infinite Palm environment.
+
+For any candidate clockwise child at distance $j<L/2$, competitors closer to it than $v$ lie in the clockwise open arc $(0,2j)$ measured from $v$; this arc can enter the opposite half-circle. If there is already an earlier point on the child's own half-circle, let $R\le L/2$ be its nearest distance from $v$. Then $j<R/2$ is the exact selection criterion: when $2j>R$, the earlier point at $R$ blocks; when $2j<R$, the entire competing arc is within the child's half-circle, with no earlier point. This criterion matches the line extension whenever such an earlier point exists. Otherwise at most one subsequent arrival on that half-circle precedes the appearance of its first earlier point, since that arrival itself becomes one for all following arrivals. Thus on each side at most one extra finite incoming edge can occur relative to the extended line. The same argument applies counterclockwise. The finite outgoing count is at most one. Consequently the Palm finite degree is at most the coupled infinite degree plus two, even if one half-circle is empty. For fixed $1<z<z_*$, averaging over uniform $t$ gives a uniform bound $E_{\rm Palm} z^{\deg(v)}\le z^3 P(z)$. By Mecke and exponential Markov,
+\[
+ P(\Delta^{\rm P}_L\ge a\log L)
+ \le C_z L^{1-a\log z}\to0
+\tag{13}
+\]
+for any $a>1/\log z_*$ on choosing $z<z_*$ close enough. This polynomial bound is summable at dyadic $L$.
+
+For the lower bound put
+\[
+ \nu_*=2 z_*\lambda'(z_*)=\frac{1+\sqrt2}{\sqrt2(1+h/2)}.
+\]
+We have $\nu_*\log z_*>1$: use $1+1/\sqrt2>17/10$, $\log2<7/10$ and $\log(1+\sqrt2)=\int_0^1(1+x^2)^{-1/2}dx>5/6$ by the tangent bound. Given $0<a<1/\log z_*$ choose $a<\beta<\beta'<1/\log z_*$, $\delta=\beta/\nu_*\in(0,1)$. Partition the circle into disjoint complete intervals of length $b=L^\delta$ (discard a remainder). Each interval has its earliest point by time $1/2$ with probability $1-e^{-b/2}$, and its position is independently uniform in the interval; with probability bounded below by a constant it lies in the middle third. Conditional on this point and its arrival time $\tau\le1/2$, the remaining process after $\tau$ in the block is independent PPP; this is the first-event independent-increments property and the independent uniform location. Introduce two hypothetical predecessors earlier than it at distances $R=b/4$ on either side. In each of the two disjoint radius-$R$ intervals around it, use only later arrivals during $(\tau,\tau+1/2]$ and simulate the radius-shrinking process with hypothetical predecessor. Every simulated child is a true child of the earliest point in the full PPP circle: its entire competing open arc is of length $2j<R_{\rm current}\le R$, inside the simulated interval and hence inside this block, and the actual predecessors within that competing arc are a subset of the simulated ones. The hypothetical earlier endpoint can only suppress candidate successes. There were no earlier block points. Thus arbitrary outside points or later arrivals beyond the simulated horizon cannot destroy these children. For large $L$ the relevant arcs are much shorter than half the circumference, so no wrap issue arises.
+
+Conditional on the earliest central position and $\tau$, the simulated incoming count $J_b$ has PGF $F(b/8,z)^2$, independent of the position and time by translation and Poisson scaling. By (12), its log generating function divided by $\log b$ tends to $2\lambda(z)$ for $z$ in the fixed real neighborhood of $z_*$. Tilt by $z_*^{J_b}/E z_*^{J_b}$. Under the tilted law, $J_b/\log b\to\nu_*$ in probability: fixed positive and negative small exponential tilts and differentiability of $2\lambda(z_*e^u)$ at $u=0$ give the two Chernoff bounds, as for the fixed-site graph in \cite{HuangMax}. Since $\log b=\delta\log L$, the tilted probability of $a\log L\le J_b\le\beta'\log L$ tends to one. Also $E z_*^{J_b}\asymp b$ as $\lambda(z_*)=1/2$. Undoing the tilt yields
+\[
+ P(J_b\ge a\log L)\ge c L^{\delta-\beta'\log z_*}.
+\]
+Each block test, including the earliest central condition, uses only the block PPP, hence tests are independent. With order $L^{1-\delta}$ complete blocks and the central condition's constant positive probability, the probability of no success is bounded by $\exp(-c'L^{1-\beta'\log z_*})$. It tends to zero exponentially in a positive power of $L$.
+
+De-Poissonize by using iid positions on the unit circle arriving sequentially, and independent Poisson counts of means $(1-\epsilon)n$ and $(1+\epsilon)n$ for fixed $0<\epsilon<1$ coupled in increasing order (e.g.\ a single rate-one Poisson process of arrival epochs). Given the count, the PPP time-marked online tree of the corresponding circumference has exactly the law of the tree of that many sequential iid positions on the unit circle, since the independent uniform ordered marks specify a uniformly random insertion order. Rescaling does not change nearest-neighbor relations. With probability $1-e^{-c_\epsilon n}$ up to a constant factor the two counts bound $n$. Appending later vertices never alters earlier edges, so the maximum degree is nondecreasing with the number of sequential arrivals. Squeeze the deterministic-$n$ maximum using the two Poisson versions and (13) and the independent-block lower bound; logarithms of the two lengths are asymptotic to $\log n$. This proves convergence in probability. More strongly for every fixed target upper coefficient strictly above $1/\log z_*$ the finite-$n$ failure probability is summable at dyadic $n$ by (13) and the Poisson count concentration. For a fixed lower coefficient strictly below it, the failure probability is summable even along all integers by the block bound. Borel--Cantelli and monotonicity of the maximum between dyadic sizes give the claimed almost sure full-sequence result under the common sequential-location coupling.
+
+\section{Comparison to reported numerical value}
+The integer enclosure (1) pertains exactly to the limiting leaf density in the stated circle model, established by Theorem 1.8 and concentration of \cite{LM}, not a finite-$n$ expectation. Section 7.2 of that source reports empirical average 4551.7 leaves, standard deviation 34.32, over 100 trials with 10000 vertices. We independently simulated the explicit Definitions 1.1--1.2 convention on a unit circle, with shortest circular arc and independent arrival times, using two algorithms. A preliminary reverse-time deletion algorithm on spatially sorted vertices (which counted zero children, differing by at most one from degree-one count) gave mean fraction $0.47262$ in 30 trials of size 10000. A separate forward algorithm inserted points in arrival order and used a Fenwick rank-selection tree to find the nearest earlier circular predecessor and successor; it counted actual degree exactly one including the original root. Its seeded simulation results were:
+\[
+\begin{array}{c|r|c|c}
+ n &\text{trials}&\text{mean leaf fraction}&\text{sample SD}\\ \hline
+ 2000 &100&0.473375&0.005984\\
+ 10000&100&0.472680&0.002663\\
+ 50000&20&0.472851&0.001142
+\end{array}
+\]
+The latter algorithm identifies the minimum of clockwise and counterclockwise distances to the nearest earlier points, which is exactly the shortest-arc nearest predecessor. Time marks are independently uniform, continuous approximated with 53-bit draws; ties have negligible probability and were not used as a mechanism. The finite simulations support the rigorous limiting result, not constitute its proof. We do not know the published simulation's implementation or what caused the numerical discrepancy and do not assert author confirmation or an exact finite-$n$ expectation.
+
+\section{Attribution and limitations}
+The continuum tree, Palm limit, local convergence and concentration are due to Lichev--Mitsche \cite{LM}; their Section 7.2 leaves the one-dimensional leaf sum unevaluated. Our shrinking-interval equation is derived directly from their exact continuum Poisson model. Their maximum theorem gives only logarithmic order; here we give the leading constant for dimension one. The analytic simple-pole technique, tilt and block lower method are adapted from the fixed integer-site companions \cite{HuangTail,HuangMax}, with Huang's two-sided max theorem and block argument prior there \cite{Huang}. The continuum Poisson horizon generator, conditional exponential mixing, rational leaf recurrence and certified enclosure, Palm comparison and online de-Poissonization steps are new candidates here. Indexed searches December 24, 2026 for Lichev--Mitsche one-dimensional leaf fraction, exact maximum-degree constant, and related nearest-neighbor results located the source but no matching result; complete priority remains provisional. No monotonicity in dimension, higher-dimensional tail or maximum theorem, or external verification claim is made.
+\begin{thebibliography}{9}
+\bibitem{LM} L. Lichev and D. Mitsche, New results for the random nearest neighbor tree, arXiv:2108.13014v3 (2023), \url{https://arxiv.org/abs/2108.13014}.
+\bibitem{Casse} J. Casse, Siblings in $d$-dimensional nearest neighbour trees, arXiv:2302.10795v1 (2023), \url{https://arxiv.org/abs/2302.10795}.
+\bibitem{Huang} X. Huang, Local limits and structures of nearest-predecessor random graphs, arXiv:2611.29929v1 (2026).
+\bibitem{HuangTail} B. Stone (AI-assisted research), Exact geometric degree tails for the nearest-predecessor tree, companion candidate, December 24, 2026.
+\bibitem{HuangMax} B. Stone (AI-assisted research), Maximum degree of the finite nearest-predecessor tree, companion candidate, December 24, 2026.
+\bibitem{BGT} N. H. Bingham, C. M. Goldie and J. L. Teugels, Regular Variation, Cambridge University Press, 1987, Section 1.7.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\textwidth}{6.8in}\setlength{\oddsidemargin}{-0.15in}\setlength{\evensidemargin}{-0.15in}\setlength{\emergencystretch}{2em}
+\begin{document}\sloppy
+\title{Exact independent spanning trees in dense random regular graphs}
+\author{Blake Stone \\ AI-assisted candidate research note}
+\date{24 December 2026}
+\maketitle
+\begin{abstract}
+For every fixed $\varepsilon>0$, a uniform simple labelled $d$-regular graph, with $\varepsilon n\leq d\leq(1-\varepsilon)n$, has with high probability $d$ independent spanning trees rooted at each vertex. The trees have depth at most three. This proves the fixed-density regime of Conjecture 5.2 of Hollom et al. The proof combines the dense sandwich theorem of Gao, Isaev and McKay with the relay-matching method of Dragani\'c et al. and controls all mixed adjacency triples by the degree deficit in the lower sandwich.
+\end{abstract}
+\paragraph{Scope and attribution.}
+The source is Conjecture 5.2 in Hollom et al., DOI \href{https://onlinelibrary.wiley.com/doi/full/10.1002/rsa.70095}{10.1002/rsa.70095}, Section 5, which asks for $d$ independent spanning trees in a random $d$-regular graph with high probability, except for the $d=n-3$ exception where $d-1$ are requested. We address only the fixed-density regime, and consequently not the exceptional case. Two rooted spanning trees are independent when their root-to-vertex paths for each fixed target have no common internal vertices. Our conclusion is simultaneous for all roots. The relay-matching construction is not new; it is the method in Dragani\'c, Frankston, Krivelevich, Pokrovskiy and Yepremyan, arXiv:2509.26401, Section 3, Definition 3.1, Lemma 3.2 and Claim 3.1. The new application here uses dense random regularity and the lower sandwich alone to meet its matching condition exactly. A separate companion manuscript establishes the remaining dense and moderately sparse regimes; we make no claims for fixed or slowly growing small degrees in this note.
+
+\begin{theorem}
+Fix $0<\varepsilon<1/2$. Let $d=d(n)$ be integral, with $nd$ even and $\varepsilon n\le d\le(1-\varepsilon)n$. Let $G$ be uniform on the simple labelled $d$-regular graphs on $[n]$. With probability tending to one as $n\to\infty$, simultaneously every vertex $r$ admits $d$ rooted independent spanning trees in $G$, each of depth at most three.
+\end{theorem}
+
+\begin{lemma}[Deterministic relay criterion]
+Let $G$ be a simple $d$-regular graph and $r$ a vertex. Write $R=N_G(r)$ and $U=V(G)\setminus(R\cup\{r\})$. For every $v\ne r$ define
+\[
+ S_v=R\setminus(N_G(v)\cup\{v\}),\qquad A_v=U\cap N_G(v).
+\]
+If the bipartite graph of edges between $S_v$ and $A_v$ has a perfect matching for every $v\ne r$, then there are $d$ independent spanning trees rooted at $r$, each of depth at most three.
+\end{lemma}
+\begin{proof}
+By regularity $|S_v|=|A_v|=d-|N_G(v)\cap R|-{\bf1}_{v\in R}$. Fix a bijective matching $u\mapsto w(v,u)$ from $S_v$ onto $A_v$, with $uw(v,u)\in E(G)$, for each $v\ne r$. Empty matchings are allowed. For each $u\in R$ define the parent map on $V(G)\setminus\{r\}$ by setting $u$'s parent to $r$; every $v\ne r,u$ adjacent to $u$ has parent $u$; and every other $v$ has parent $w(v,u)$. In the third case $u\in S_v$, so the matched relay exists and belongs to $A_v$. In particular it is distinct from $r,v,u$, it is adjacent to both $v$ and $u$, and its own parent is $u$. Hence all parent edges belong to $G$, each parent chain reaches $r$ in at most three steps, and the parent edges form a spanning tree. For any fixed target $v\ne r$, each tree's path is either $r,u=v$ (if $v\in R$ and this is tree $u=v$), $r,u,v$, or $r,u,w(v,u),v$. Its internal vertices are the first steps $u\in R$ and, if needed, one relay in $U$. Different trees have distinct first steps, and for a fixed target the distinctness of the matching ensures their relays are distinct. Relays and first steps cannot collide because $R\cap U=\varnothing$. Thus these $d$ trees are independent.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+By Gao, Isaev and McKay's dense sandwich theorem (published Theorem 5, see the reference below), there is a coupling of $G$ with a binomial graph $G^-\sim G(n,p_-)$ such that 
+\[
+ p_-=(1-o(1))d/n,\qquad \mathbb P(G^-\subseteq G)=1-o(1).
+\]
+The quoted theorem allows dense near-regular degree sequences; its regular specialization suffices here. For all sufficiently large $n$, $\varepsilon/2\le p_-\le 1-\varepsilon/2$. By the binomial degree Chernoff bound and a union bound over $n$ vertices, with high probability every degree of $G^-$ differs from $(n-1)p_-$ by $O(\sqrt{n\log n})$. Together with the coupling inclusion, this yields
+\[
+ \max_x|N_G(x)\setminus N_{G^-}(x)|=\max_x(d-\deg_{G^-}(x))=o(n).
+\]
+The error is deterministic in order, because the chosen sequence of sandwich probabilities satisfies $(n-1)p_-=d-o(n)$.
+
+For each ordered triple $a,b,c$ of distinct vertices the number of vertices $x\notin\{a,b,c\}$ adjacent in $G^-$ to $a,b$ but not to $c$ has distribution
+\[
+ {\rm Bin}(n-3,p_-^2(1-p_-)).
+\]
+The indicators for different $x$ involve disjoint edge sets, hence are independent. Its mean is at least $\varepsilon^3(n-3)/8$. Chernoff and a union bound over fewer than $n^3$ triples imply that, with high probability, each such count is at least $\varepsilon^3 n/32$. On the coupling event, all these $a,b$ adjacencies persist in $G$. At most $o(n)$ candidates cease to be nonneighbors of $c$, uniformly in $c$. Thus, putting $\eta=\varepsilon^3/64$, with high probability the actual regular graph has the following property for every distinct triple:
+\[
+ |(N_G(a)\cap N_G(b))\setminus(N_G(c)\cup\{a,b,c\})|
+ \geq \eta n. \tag{1}
+\]
+In addition, with high probability every two disjoint vertex subsets of sizes at least $\eta n$ have an edge in $G^-$. Indeed there are at most $3^n$ ordered disjoint pairs and the failure probability for each is at most $(1-p_-)^{\eta^2n^2}\le e^{-\varepsilon\eta^2n^2/2}$. The same no-large-hole property then holds for $G$.
+
+Work on the intersection of these high-probability events. For any root $r$ and target $v\ne r$, the sets $S_v,A_v$ in the lemma have the same size $m$. If $m=0$, Hall is immediate. Otherwise every $u\in S_v$ is distinct from $v,r$ and, by (1) for $(u,v,r)$, has at least $\eta n$ neighbors in $A_v$: these neighbors are adjacent to $u,v$ but not to $r$ and are distinct from $r$. Every $w\in A_v$ is distinct from $r,v$ and, by (1) for $(w,r,v)$, has at least $\eta n$ neighbors in $S_v$. Hence the bipartite relay graph has minimum degree at least $\eta n$ on both sides.
+
+Suppose Hall fails. There is a nonempty set $T\subseteq S_v$ with $|N_{A_v}(T)|<|T|$. Consequently there is a subset $W\subseteq A_v\setminus N_{A_v}(T)$ of size $m+1-|T|$; in particular $W\ne\varnothing$, and $T,W$ are anticomplete. The lower bound on the degree of any vertex of $T$ implies $m-|W|=|T|-1\geq\eta n$, and the degree of any vertex of $W$ implies $m-|T|=|W|-1\geq\eta n$. The sets $T,W$ are disjoint and both exceed the large-hole threshold, a contradiction. Therefore every relay graph admits a perfect matching. The deterministic lemma now applies to every root simultaneously.
+\end{proof}
+
+\paragraph{Combined scope.}
+The separate companion two-regime theorem gives the same exact independent-tree count when $20\sqrt{n\log n}\le d\le n/100$ and when $d\ge3n/4-1$, with the stated $d=n-3$ exception in the latter range. The present fixed-density result with $\varepsilon=1/100$ covers the intermediate range (in particular $n/100<d<3n/4-1$). Once both theorems are independently audited, their union covers $d\ge20\sqrt{n\log n}$, not the entire conjecture. This paragraph is a conditional combination of manuscript results, not an independent proof of the companion's conclusions.
+
+\paragraph{Prior-work screen, 24 December 2026.}
+The source conjecture was checked directly on the publisher's page. The relay criterion is explicitly credited to the related binomial-graph construction in arXiv:2509.26401, where a binomial minimum-degree theorem and an approximate random-regular extension are proved. The exact fixed-density regular argument above relies on the mixed-triple property established from the published lower sandwich. Exact-title and author/problem searches, including indexed World Research State and Left to Solve results, did not locate an identical fixed-density resolution; this is not an exhaustive priority determination, and it does not supersede unpublished work. This is a candidate proof pending fresh independent audits, not peer-reviewed or Lean-verified.
+
+\begin{thebibliography}{9}
+\bibitem{GIM} P. Gao, M. Isaev and B. D. McKay, Sandwiching dense random regular graphs between binomial random graphs, \emph{Probability Theory and Related Fields} \textbf{184} (2022), 115--158, Theorem 5. \href{https://doi.org/10.1007/s00440-022-01157-6}{doi:10.1007/s00440-022-01157-6}.
+\bibitem{DFKPY} N. Dragani\'c, K. Frankston, M. Krivelevich, A. Pokrovskiy and L. Yepremyan, arXiv:2509.26401, Section 3, \url{https://arxiv.org/abs/2509.26401}.
+\bibitem{Hollom} Hollom et al., Conjecture 5.2, \emph{Random Structures \& Algorithms}, DOI \href{https://doi.org/10.1002/rsa.70095}{10.1002/rsa.70095}.
+\end{thebibliography}
+\end{document}

@@ -390,6 +390,54 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** Under the integral compactness condition, h_n→∞ and h_n=o(n), compact GHP convergence requires h_n/log n→∞. If scale only O(log n), saturated recursive tail creates pairwise separation among arbitrarily many samples, violating compact GH tightness. Combined with audited sufficiency, gives exact scale threshold. No external review or definitive priority claim.
 
+## [Sharp half-symmetric Viterbo covers for regular odd polygons](Geometry/Balitskiy-Mitrofanov-Polyanskii-Regular-Odd-Half-Symmetric-Viterbo-Sharp-Covers-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Regular odd Q, s≥5: unique minimal origin-symmetric convex cover, regular 2s-gon, sharp area/capacity squared constant (s²/4)cos(π/s)tan²(π/(2s))>1/2. Answers the corresponding half-symmetric regular odd class; not arbitrary Q4.4 or nonsymmetric pentagon optimizer. Prior Cinna truncated square distinct.
+
+[Manuscript PDF](Geometry/Balitskiy-Mitrofanov-Polyanskii-Regular-Odd-Half-Symmetric-Viterbo-Sharp-Covers-20261224/paper.pdf) · [Audit 1](Geometry/Balitskiy-Mitrofanov-Polyanskii-Regular-Odd-Half-Symmetric-Viterbo-Sharp-Covers-20261224/AUDIT-1.md) · [Audit 2](Geometry/Balitskiy-Mitrofanov-Polyanskii-Regular-Odd-Half-Symmetric-Viterbo-Sharp-Covers-20261224/AUDIT-2.md)
+
+## [Sharp exact-origin recurrence phase for finite-covariance simultaneous random-walk hulls](Probability/Karai-Finite-Covariance-Simultaneous-Hull-Exact-Origin-Recurrence-Arithmetic-Phase-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Rank r, m walks: exact-origin containment infinitely often iff r≤2 or m>r. When r≥3 and m≤r all position matrices eventually have full column rank, via classical Katznelson matrix count, LLT and LIL. Distinct arithmetic phase from small-ball recurrence at m=r−1,r. Original author's m>d observation and Correia unrestricted negative small-ball result credited.
+
+[Manuscript PDF](Probability/Karai-Finite-Covariance-Simultaneous-Hull-Exact-Origin-Recurrence-Arithmetic-Phase-20261224/paper.pdf) · [Audit 1](Probability/Karai-Finite-Covariance-Simultaneous-Hull-Exact-Origin-Recurrence-Arithmetic-Phase-20261224/AUDIT-1.md) · [Audit 2](Probability/Karai-Finite-Covariance-Simultaneous-Hull-Exact-Origin-Recurrence-Arithmetic-Phase-20261224/AUDIT-2.md)
+
+## [Exact independent spanning trees in fixed-density random regular graphs](Graph-Theory/Hollom-et-al-Conjecture52-Fixed-Density-Sandwich-Exact-IST-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+For every fixed ε>0, εn≤d≤(1−ε)n, uniform simple d-regular graph whp has d independent spanning trees of depth ≤3 simultaneously every root. Prior Draganić et al relay matching and GIM dense sandwich explicitly credited. Combined with audited two-degree-regime companion covers all d≥20√(n log n) except d=n−3 gets d−1; remaining small degrees open.
+
+[Manuscript PDF](Graph-Theory/Hollom-et-al-Conjecture52-Fixed-Density-Sandwich-Exact-IST-20261224/paper.pdf) · [Audit 1](Graph-Theory/Hollom-et-al-Conjecture52-Fixed-Density-Sandwich-Exact-IST-20261224/AUDIT-1.md) · [Audit 2](Graph-Theory/Hollom-et-al-Conjecture52-Fixed-Density-Sandwich-Exact-IST-20261224/AUDIT-2.md)
+
+## [Sharp Cheeger and Dirichlet spectral asymptotics for Cartesian powers](Geometry/Cheeger-Cartesian-Powers-Sharp-Dirichlet-Spectral-Asymptotics-All-p-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+For every bounded Lipschitz Ω and p>1, product block-ℓ_p-gradient anisotropic Cheeger h_p(Ω^N)~p(Nλ_pΩ)^{1/p}, all fixed r>1 spectral pair same asymptotic; ordinary Euclidean p=2 h~2√(Nλ₂), unit cube 2π√N with relative O(N^-1/3). Heterogeneous interval boxes saturation iff no coordinate dominates inverse p-powers; quantitative relative lower. Prior asymptotic sharpness for balls and product variational results credited. Finite-dimension cube remains open.
+
+[Manuscript PDF](Geometry/Cheeger-Cartesian-Powers-Sharp-Dirichlet-Spectral-Asymptotics-All-p-20261224/paper.pdf) · [Audit 1](Geometry/Cheeger-Cartesian-Powers-Sharp-Dirichlet-Spectral-Asymptotics-All-p-20261224/AUDIT-1.md) · [Audit 2](Geometry/Cheeger-Cartesian-Powers-Sharp-Dirichlet-Spectral-Asymptotics-All-p-20261224/AUDIT-2.md)
+
+## [Continuum one-dimensional online nearest-neighbor tree: exact leaf density and maximum degree](Probability/Lichev-Mitsche-Continuum-1D-Exact-Leaf-Density-Palm-Degree-Tail-Maximum-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate exact Palm law with geometric point-tail base 1+√2, almost-sure max log constant reciprocal log, and certified rational limiting leaf fraction 0.4728019219–0.4728019521. Source reported finite sample ~0.45517; discrepancy not author-confirmed, cause unknown. Finite-n mean bound distinguishes sample versus expected count. Casse sibling moment and known consequence credited, not new. Independent simulations non-proof.
+
+[Manuscript PDF](Probability/Lichev-Mitsche-Continuum-1D-Exact-Leaf-Density-Palm-Degree-Tail-Maximum-20261224/paper.pdf) · [Audit 1](Probability/Lichev-Mitsche-Continuum-1D-Exact-Leaf-Density-Palm-Degree-Tail-Maximum-20261224/AUDIT-1.md) · [Audit 2](Probability/Lichev-Mitsche-Continuum-1D-Exact-Leaf-Density-Palm-Degree-Tail-Maximum-20261224/AUDIT-2.md)
+
+## [Exact independent spanning trees in two broad random-regular degree regimes](Graph-Theory/Hollom-et-al-Conjecture52-Two-Degree-Regimes-Exact-Independent-Spanning-Trees-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Exact every-root depth≤3 ISTs for d≥3n/4−1 or 20√(n log n)≤d≤n/100, with deterministic d=n−3 exception d−1. Combining distinct audited fixed-density companion covers all d≥20√(n log n), not full conjecture. Prior Draganić per-target Hall relay argument credited; regular switching estimates are the distinct contribution.
+
+[Manuscript PDF](Graph-Theory/Hollom-et-al-Conjecture52-Two-Degree-Regimes-Exact-Independent-Spanning-Trees-20261224/paper.pdf) · [Audit 1](Graph-Theory/Hollom-et-al-Conjecture52-Two-Degree-Regimes-Exact-Independent-Spanning-Trees-20261224/AUDIT-1.md) · [Audit 2](Graph-Theory/Hollom-et-al-Conjecture52-Two-Degree-Regimes-Exact-Independent-Spanning-Trees-20261224/AUDIT-2.md)
+
 ## [Daley's 2003 lilypond question: high-dimensional standardized grain law](Probability/Daley-2003-Poisson-Lilypond-High-Dimension-Exact-Standardized-Grain-Limit-20261224/README.md)
 
 **Status:** Candidate theorem. Independent internal mathematical reviews passed; external review and research priority unconfirmed.
