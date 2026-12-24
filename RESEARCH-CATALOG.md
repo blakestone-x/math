@@ -18,6 +18,10 @@ In the stated bounded-offspring positive-generator model, exact critical sqrt(n)
 
 Preserves feasibility, unit-job capacity, signed temporal differences and overlap/thickness with integer polynomial-size times; all exact, minimum, maximum and mixed common-window chains have XP algorithms. No arbitrary graph XP or new W-class claim. Internally audited; priority provisional.
 
+## [Sachs–Stiebitz spectral extremum: optimal square-root threshold order](Graph-Theory/Sachs-Stiebitz-Optimal-Order-Threshold-20261224/README.md)
+
+Matching-order upper and lower bounds M_e=Θ(2^(e/2)) via triangular Boolean permutations and Walsh variance. Minimum simple graph order Θ(2^(3e/2)). He’s earlier two disproofs, max-six seed, linear amplification and parity lift explicitly credited; distinct asymptotic claim only. Leading constants open. Internally independently audited; priority provisional.
+
 ## [Mixed layout extension with independent spine and page prescriptions: constructive FPT](Optimization/Generalized-Mixed-Layout-Independent-Spine-Page-FPT-20261224/README.md)
 
 Answers generalized independently specified stack/queue page and spine order models with arbitrary assigned incident edges, in the combined count of unplaced vertices, unassigned edges and pages. Ordinary queue extension prior credited. Internally independently audited; priority provisional.

@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\F}{\mathbb F_2}
+\title{The optimal order of growth of the Sachs--Stiebitz edge-multiplicity threshold}
+\author{Blake Stone (AI-assisted research candidate)}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Sachs and Stiebitz conjectured in 1982 that a vertex-transitive multigraph on \(2^e\) vertices with all adjacency eigenvalues simple must have an edge of multiplicity at least \(2^{e-1}\). We show that the optimal multiplicity threshold has instead order \(2^{e/2}\). A triangular Boolean permutation with quadratic coordinates produces an injective integer Walsh spectrum whose inverse coefficients have size \(O(2^{e/2})\); a constant off-diagonal shift makes the coefficients nonnegative. A matching order lower bound follows from the variance of distinct same-parity eigenvalues and Parseval. Together with the parity-controlled lifting theorem in the companion manuscript, this also determines the order of growth of the smallest odd factor in a simple connected vertex-transitive graph of order \(2^e m\) having exactly \(2^e\) simple adjacency eigenvalues. The leading constants remain open.
+\end{abstract}
+\section{Statement and scope}
+Write \(V=\F^e\), \(n=2^e\), \(e\ge1\). For an integer vector \(c:V\to\mathbb Z_{\ge0}\) with \(c(0)=0\), put
+\[
+ W_c(x)=\sum_{a\in V}c(a)(-1)^{a\cdot x}.
+\]
+Let \(M_e\) be the smallest \(\max_a c(a)\) for which \(W_c\) is injective. Such vectors define exactly the loopless undirected weighted Cayley graphs on \(V\) with all adjacency eigenvalues simple. They exist, for example by assigning binary weights to the standard basis. In the companion paper \cite{comp}, the original Sachs--Stiebitz conjectures \cite{ss} are addressed by a concrete order-16 weighted counterexample and a simple Cayley parity lift. Here we establish the order of growth of the optimal threshold.
+
+\begin{theorem}\label{main}
+For every \(e\ge1\),
+\[
+ \frac{2}{\sqrt3}\sqrt{2^e-2}\ \le M_e
+ \ \le 2^{1+\lceil(e-1)/2\rceil}.
+\]
+In particular \(M_e=\Theta(2^{e/2})\) as \(e\to\infty\).
+\end{theorem}
+
+\section{Integer inverse Walsh coefficients from a triangular permutation}
+Index the coordinates of \(x\in\F^e\) by \(0,\ldots,e-1\). For each \(j\) let
+\[
+ q_j(x_0,\ldots,x_{j-1})=
+ \sum_{i=0}^{\lfloor j/2\rfloor-1}x_{2i}x_{2i+1}\quad\text{in }\F,
+ \qquad f_j(x)=x_j+q_j(x_0,\ldots,x_{j-1}).
+\]
+An empty sum is zero. The map \(x\mapsto(f_0(x),\ldots,f_{e-1}(x))\) is bijective: recover \(x_j\) successively from its image coordinate and earlier recovered coordinates. Consequently
+\[
+ T(x)=\sum_{j=0}^{e-1}2^j(-1)^{f_j(x)}
+\]
+takes exactly the \(n\) distinct values \( -(n-1),-(n-3),\ldots,n-1\). Also \(T(0)=n-1\), since all \(q_j(0)=0\).
+
+Define signed inverse Walsh coefficients
+\[
+ d(a)=\frac1n\sum_{x\in V}T(x)(-1)^{a\cdot x}.
+\]
+For \(a=0\), each summand indexed by \(j\) in \(T\) has mean zero, since \(f_j\) depends linearly on \(x_j\), giving \(d(0)=0\). For \(a\ne0\), let \(k\) be the largest index where \(a_k=1\). A contribution from term \(j<k\) vanishes by summing over \(x_k\), since \(f_j\) does not depend on that bit; a contribution from \(j>k\) vanishes by summing over \(x_j\), since \(a_j=0\) and \(f_j\) depends linearly on \(x_j\). The sole remaining term has \(j=k\), and summing over \(x_k,\ldots,x_{e-1}\) cancels its denominator exactly:
+\[
+ d(a)=\sum_{y\in\F^k}(-1)^{q_k(y)+\sum_{i<k}a_i y_i}.
+ \tag{1}
+\]
+Thus it is an integer. Each paired factor in this sum has the form
+\[
+ \sum_{u,v\in\F}(-1)^{uv+\alpha u+\beta v}
+ =2(-1)^{\alpha\beta}.
+\]
+If \(k\) is odd the unused last bit contributes either zero or two. Hence \(|d(a)|\le2^{\lceil k/2\rceil}\). This argument includes \(k=0\), for which (1) is one, the sum over the singleton zero-dimensional space.
+
+Let \(D=2^{\lceil(e-1)/2\rceil}\). Set \(c(0)=0\) and \(c(a)=d(a)+D\) for \(a\ne0\). Then all \(c(a)\) are integers in \([0,2D]\). By Walsh orthogonality and inversion,
+\[
+ W_c(x)=
+ \begin{cases}
+ T(0)+(n-1)D,& x=0,\\
+ T(x)-D,& x\ne0.
+ \end{cases}
+\]
+The Walsh values for nonzero \(x\) are still distinct, and \(x=0\) is their strict maximum because \(T(0)\) was already largest and \(D>0\). Thus \(W_c\) is injective and \(\max c(a)\le2D\), proving the upper bound in Theorem \ref{main}.
+
+\section{Variance lower bound}
+Suppose \(c\) is feasible and \(M=\max_a c(a)\). Let \(s=\sum_a c(a)=W_c(0)\). Orthogonality, together with \(c(0)=0\), gives
+\[
+ \sum_{x\in V}W_c(x)=0,\qquad
+ \sum_{x\in V}W_c(x)^2=n\sum_{a\in V}c(a)^2.
+\]
+The mean of the \(n-1\) values with \(x\ne0\) is \(-s/(n-1)\). Their centered sum of squares is therefore exactly
+\[
+ \sum_{x\ne0}\left(W_c(x)+\frac{s}{n-1}\right)^2
+ = n\left(\sum_{a\ne0}c(a)^2-\frac{s^2}{n-1}\right).
+ \tag{2}
+\]
+For any \(r\) distinct integers of the same parity, listed in increasing order \(z_1,\ldots,z_r\), one has \(z_j-z_i\ge2(j-i)\) for \(j>i\). The centered-square identity yields
+\[
+ \sum_{i=1}^{r}(z_i-\bar z)^2
+ =\frac1r\sum_{1\le i<j\le r}(z_j-z_i)^2
+ \ge \frac{4}{r}\sum_{1\le i<j\le r}(j-i)^2
+ =\frac{r(r^2-1)}3.
+\]
+Apply this with \(r=n-1\) to the nontrivial Walsh values, all having parity \(s\bmod2\). The left side of (2) is at least \((n-1)n(n-2)/3\). On the coefficient side, writing \(\mu=s/(n-1)\) and using \(c(a)^2\le M c(a)\), we obtain
+\[
+ \sum_{a\ne0}c(a)^2-\frac{s^2}{n-1}
+ \le (n-1)(M\mu-\mu^2)\le\frac{(n-1)M^2}{4}.
+\]
+Combining with (2) gives \(M^2\ge4(n-2)/3\), as asserted. The inequality is trivial but valid at \(n=2\). No assumption on the sign or spacing of the smallest and largest eigenvalues beyond parity is used.
+
+\section{Consequences for the original graph problems}
+For completeness, the equivalence with the multigraph extremal problem uses the classical sign-character argument. If an undirected vertex-transitive multigraph on \(n=2^e\) vertices has all eigenvalues simple, its real orthogonal eigenspaces are one-dimensional and each carries a sign character of its automorphism group. The normalized vectors have all coordinates in \(\{1,-1\}\) by transitivity. Distinct eigenlines carry distinct characters, as the character and fixed coordinate determine the vector. The group action on the eigenbasis is faithful (a permutation fixing every basis vector is the identity), so the automorphism group is elementary abelian. A faithful abelian transitive action is regular: an element fixing one vertex fixes all vertices by commutativity, hence is identity. Therefore the underlying vertex set is an elementary abelian regular orbit of size \(n\); its adjacency is a Walsh-weighted Cayley matrix. Constant loop weights, if allowed, shift every eigenvalue by the same diagonal scalar and can be removed without increasing maximum edge multiplicity. Conversely each feasible Walsh vector defines such a connected loopless graph: failure of its support to span would give a nonzero annihilating character and thus a repeated Walsh value. Thus \(M_e\) is the exact least edge multiplicity in the source's class \(\mathcal S(e)\). The original conjectured exponential bound \(2^{e-1}\) is of a strictly larger asymptotic order.
+
+For simple connected vertex-transitive graphs of order \(2^e m\), \(m\) odd, with \(2^e\) simple eigenvalues, the original quotient theorem of Sachs--Stiebitz \cite[Theorem 20]{ss} implies a feasible weight vector bounded by \(m\) (equivalently use the sign-character orbit quotient in \cite{comp}). The companion parity-controlled lifting theorem gives the converse whenever \(m\ge3\) is odd: choose inverse-closed cyclic fibers of the given sizes; add an even vertical-only fiber so that the total occurrence parity of opposite pairs is odd precisely for \(\{1,-1\}\); mod-two reduction in \(\mathbb Z[\zeta]\) excludes collisions between the real-character Walsh eigenvalues and nontrivial odd-order cyclic characters, whose eigenvalues come in equal conjugate pairs. This theorem has the precise hypotheses \(0\le c(a)\le m\), \(c(0)=0\), injective Walsh spectrum, and supplies a connected simple graph.
+
+Let \(m_e\) be the smallest allowable positive odd \(m\) for such a graph. For \(e\ge2\), the quotient and the lower bound imply \(m\ne1\) and
+\[
+ \frac{2}{\sqrt3}\sqrt{2^e-2}\le m_e
+ \le 2^{1+\lceil(e-1)/2\rceil}+1,
+\]
+since the upper bound plus one is odd and at least three. Therefore \(m_e=\Theta(2^{e/2})\). In terms of the smallest total graph order at exponent \(e\), this is \(\Theta(2^{3e/2})\), compared to the conjectured order \(\Theta(2^{2e})\). For \(e=1\), \(K_2\) gives \(m_1=1\). No exact optimum leading constant is claimed.
+
+\section{Attribution and verification limits}
+The Walsh eigenvalue formula, sign-character representation, and quotient direction are classical and explicitly credited. The finite paired quadratic Walsh calculation is elementary and does not claim novelty for bent or semi-bent Boolean functions. The contribution candidate is the triangular Boolean permutation, whose coordinate spectra have disjoint highest-index supports and whose binary weights cancel the inverse-transform denominators, combined with a uniform off-diagonal shift. This yields matching asymptotic upper and lower orders for the source's multiplicity problem. A provisional conventional search of the source authors and bounded distinct Walsh spectra did not find this exact asymptotic theorem; the direct current research archive gate and independent mathematical verification are pending. No Lean formalization or external peer review is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{ss} H. Sachs and M. Stiebitz, Simple eigenvalues of transitive graphs, Studia Scientiarum Mathematicarum Hungarica 17 (1982),77--90. Conjectures 1 and 2 and Theorem 20. \url{https://real-j.mtak.hu/5483/1/StudScientMath_17.pdf}.
+\bibitem{comp} B. Stone, Counterexamples to both Sachs--Stiebitz conjectures on simple eigenvalues, and an exact Walsh-spectrum lifting theorem, companion review manuscript, December 24, 2026.
+\end{thebibliography}
+\end{document}
