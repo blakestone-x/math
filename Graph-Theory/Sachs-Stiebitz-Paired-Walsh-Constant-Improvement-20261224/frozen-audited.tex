@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\F}{\mathbb F_2}
+\title{Two-bit quadratic lifting and improved constants in the Sachs--Stiebitz threshold}
+\author{Blake Stone (AI-assisted research candidate)}
+\date{December 24, 2026}
+\begin{document}
+\maketitle
+
+\section{A signed seed and a multiplicative construction}
+For \(d:\F^e\to\mathbb Z\), define \(T_d(x)=\sum_a d(a)(-1)^{a\cdot x}\). We call \(d\) a signed seed if \(d(0)=0\), its Walsh transform is injective, and \(T_d(0)=\max_x|T_d(x)|\). The last requirement can always be arranged for an injective transform by multiplying \(d\) by a character and if needed negating all coefficients. Let \(D=\max_a|d(a)|\ge1\). We use the following construction to improve the even-exponent constant of the companion asymptotic theorem.
+
+\begin{theorem}
+For every signed seed in exponent \(e\), there is a signed seed in exponent \(e+2\) with coefficient absolute bound \(2D\). Consequently in every larger exponent \(e+2r\) there is a nonnegative loopless coefficient vector with injective Walsh transform and maximum coefficient at most \(2^{r+1}D\).
+\end{theorem}
+\begin{proof}
+Write \(x\in\F^e\), \(y=(u,v)\in\F^2\) and set
+\[
+ T'(x,u,v)=4(-1)^{uv}T_d(x)+(-1)^u+2(-1)^v.
+ \tag{1}
+\]
+Every value of \(T_d\) has the same integer parity \(q\) because signs disappear modulo two. The first term of (1) is therefore congruent to \(4q\) modulo eight, regardless of \(x,u,v\). The last two terms take the four different residues \(3,1,-1,-3\) modulo eight, one for each \((u,v)\). Hence equality of two values of \(T'\) forces the same \(u,v\), and then the injectivity of \(T_d\) forces the same \(x\). The coefficient of the zero character of the inverse transform of (1) is zero: the first term has zero \(x\)-mean and the last terms each have zero mean on \(\F^2\).
+
+The inverse Walsh coefficients of the first term of (1), at frequency \((a,b,c)\), are
+\[
+ d(a)\sum_{u,v\in\F}(-1)^{uv+bu+cv}
+ = 2(-1)^{bc}d(a).
+\]
+In particular all of these coefficients vanish on \(a=0\). The inverse coefficients of the last two terms are zero except at \((a,b,c)=(0,1,0)\) and \((0,0,1)\), where they are respectively one and two. Thus the supports of these two contributions are disjoint and all inverse coefficients are integers bounded in absolute value by \(2D\). The zero coefficient is zero. Finally,
+\[
+ T'(0,0,0)=4T_d(0)+3=\max_{x,u,v}|T'(x,u,v)|,
+\]
+as \(|T_d(x)|\le T_d(0)\) and the low-digit sum has absolute value at most three. Thus it is a signed seed of the asserted size.
+
+Iterate \(r\) times and write the resulting coefficients as \(d_r\) with bound \(D_r=2^rD\). Add \(D_r\) to every nonzero coefficient, leaving the zero coefficient unchanged. The resulting nonnegative vector has maximum at most \(2D_r\). Its Walsh transform at every nonzero \(x\) is \(T_{d_r}(x)-D_r\) and at zero is \(T_{d_r}(0)+(2^{e+2r}-1)D_r\). Distinctness is preserved among nonzero frequencies; the zero frequency is strictly larger than all others by the signed seed condition. This proves the consequence.
+\end{proof}
+
+\section{Explicit improvement for even exponents}
+Use the following signed vector on \(\F^4\), indexed by four-bit integers:
+\[
+ (0,2,0,-3,3,3,3,-2,-1,2,-3,3,3,3,2,-2).
+\]
+Its Walsh values in the same order are
+\[
+ (13,1,17,-11,-13,-17,-5,7,-1,11,3,-9,-3,9,5,-7).
+\]
+They are sixteen distinct integers; the computation uses the ordinary sixteen signed sums or the four-stage Walsh--Hadamard butterfly algorithm. The largest absolute value is 17 and occurs positively at frequency 2. Multiply each coefficient at index \(a\) by \((-1)^{2\cdot a}\), where the dot product is the four-bit binary dot product. This translates the transform by 2, producing a signed seed with \(D=3\). No numerical approximation is used.
+
+Let \(M_e\) denote the least possible maximum nonnegative coefficient for an injective Walsh spectrum with zero constant coefficient. The preceding theorem gives
+\[
+ M_e\le 6\cdot2^{(e-4)/2}=\frac32\,2^{e/2},
+ \qquad e\ge4\text{ even}.
+\]
+For odd \(e\), the triangular construction in the companion asymptotic manuscript gives \(M_e\le\sqrt 2\,2^{e/2}\). Combining these and its centered-variance lower bound yields
+\[
+ \frac2{\sqrt3}\sqrt{2^e-2}\le M_e
+ \le\frac32\,2^{e/2}\quad(e\ge4).
+\]
+The same asymptotic constants hold for the minimal odd factor of a simple graph with \(2^e\) simple eigenvalues, up to adding at most one to the integer upper bound to make it odd, by the earlier parity-controlled simple Cayley lifting theorem. This is a constant improvement, not a claim of an optimal constant.
+
+\section{A highest-frequency block shift}
+The basic triangular construction can also use smaller shifts on lower frequency blocks without losing injectivity. This does not improve its maximum coefficient constant, but reduces its weighted degree. For completeness let
+\[
+ T(x)=\sum_{j=0}^{e-1}2^j(-1)^{x_j+q_j(x_0,\ldots,x_{j-1})},
+ \qquad q_j=\sum_{i<\lfloor j/2\rfloor}x_{2i}x_{2i+1}.
+\]
+Its inverse integer coefficients \(d(a)\) were computed in the companion manuscript. For every \(a\ne0\) having largest nonzero index \(j\), add the same nonnegative integer \(B_j\) to \(d(a)\). Choose \(B_0=B_1=0\) when these blocks exist (their coefficients are nonnegative), and \(B_j=2^{\lceil j/2\rceil}\) for \(j\ge2\), so every \(B_j\) is even and all resulting coefficients nonnegative.
+
+For \(x\ne0\) of least nonzero index \(t\), the Walsh transform of the added coefficients is
+\[
+ C_t=\sum_{j<t}2^j B_j-2^tB_t.
+\]
+Indeed summing the characters over the block with highest bit \(j\) gives \(2^j(-1)^{x_j}\) if all lower bits of \(x\) vanish, and zero otherwise. At \(x=0\), it instead gives \(C_*=\sum_j2^j B_j\). If \(t<u\), then
+\[
+ C_u-C_t=\sum_{j=t}^{u-1}2^{j+1}(B_j-B_{j+1})
+ \equiv0\pmod{2^{t+2}},
+\]
+because all \(B_j\) are even. In the original triangular spectrum, \(T(x)+1\) has valuation \(t+1\) for \(t<e-1\), and equals zero for \(t=e-1\): the signed lower-bit sum through \(t\) is \(-1\), and the next signed digit fixes the valuation. Therefore if \(x,y\) have least nonzero indices \(t<u\), \(T(x)-T(y)\) is congruent to \(2^{t+1}\) modulo \(2^{t+2}\), which cannot be canceled by the block shifts. Inside a fixed least-index class the shift is constant, so injectivity is preserved there too. The zero value remains distinct and largest because \(T(0)\) was largest and \(C_*\ge C_t\) for every \(t\). Thus the modified nonnegative integer vector is feasible. Its maximum remains bounded by the original \(2D\), but its weighted degree is \(T(0)+\sum_j2^jB_j\), smaller than the uniform shift.
+
+\section{Scope}
+The two-bit paired quadratic identity is elementary and the use of the Walsh transform for Cayley graph spectra is classical. This is a companion improvement of the earlier matching-order theorem, not a replacement of it. Prior checks and independently audited statements of that theorem remain separate. The signed seed and constant extension need fresh independent review; no Lean compilation or external novelty claim is made. The exact leading constant of \(M_e/2^{e/2}\) remains unknown.
+\end{document}

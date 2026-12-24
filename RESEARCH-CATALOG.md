@@ -18,6 +18,18 @@ In the stated bounded-offspring positive-generator model, exact critical sqrt(n)
 
 Preserves feasibility, unit-job capacity, signed temporal differences and overlap/thickness with integer polynomial-size times; all exact, minimum, maximum and mixed common-window chains have XP algorithms. No arbitrary graph XP or new W-class claim. Internally audited; priority provisional.
 
+## [Frozen-boundary heat diffusion: both 2015 conjectures and hydrodynamic limit](Probability/Florescu-Ganguly-Peres-Spencer-Frozen-Diffusion-Hydrodynamic-Limit-20261224/README.md)
+
+Unconditional Gaussian-plus-two-atoms profile and moving cutoff for original deterministic model; simultaneous empirical particle/time limit, without rate relation. Original conditional profile credited; only stated one-dimensional discrete model. Internally independently audited; priority provisional.
+
+## [Small secluded distance domination: boundary-parameter W[1]-hardness and XP](Optimization/Van-Bevern-Small-Secluded-Distance-Domination-Boundary-Parameter-20261224/README.md)
+
+Answers remaining ℓ-only FPT question in 0<p<q<2p by W[1]-hardness, even connected bipartite C4-free 2-degenerate bounded-diameter graphs; XP all fixed p<q. Prior W[2] regime credited. Internally independently audited; priority provisional.
+
+## [Sachs–Stiebitz square-root threshold: improved even-exponent upper constant](Graph-Theory/Sachs-Stiebitz-Paired-Walsh-Constant-Improvement-20261224/README.md)
+
+Signed paired Walsh lift improves even-e upper coefficient to 3/2√N (odd remains √2√N), with unchanged matching lower order. He’s prior seed, disproofs and parity lift explicitly credited; no optimal constant claim. Internally independently audited; priority provisional.
+
 ## [Sachs–Stiebitz spectral extremum: optimal square-root threshold order](Graph-Theory/Sachs-Stiebitz-Optimal-Order-Threshold-20261224/README.md)
 
 Matching-order upper and lower bounds M_e=Θ(2^(e/2)) via triangular Boolean permutations and Walsh variance. Minimum simple graph order Θ(2^(3e/2)). He’s earlier two disproofs, max-six seed, linear amplification and parity lift explicitly credited; distinct asymptotic claim only. Leading constants open. Internally independently audited; priority provisional.

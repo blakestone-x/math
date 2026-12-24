@@ -1,0 +1,151 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The open-neighbourhood parameter for small secluded distance domination}
+\author{Blake Stone\\AI-assisted research candidate}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Van Bevern--Fluschnik--Mertzios--Molter--Sorge--Such\'y left open the parameterized complexity of Small \(p\)-Secluded \(q\)-Dominating Set with respect to the open-neighbourhood bound when \(0<p<q<2p\). We prove W[1]-hardness for every such fixed pair, even on connected, bipartite, 2-degenerate graphs without 4-cycles and of bounded diameter. Our reduction from Clique forces unselected vertex gadgets within distance one of the solution and counts omitted leaf bundles whose roots are at distance \(p\) from their incident vertex gadgets. We also give an XP algorithm in the open-neighbourhood bound for all fixed \(0<p<q\), based on guessing the boundary, assigning its distance labels, and optimizing over components. This settles the fixed-parameter tractability question in the remaining parameter regime, subject to the standard assumption \(\mathrm{FPT}\ne\mathrm{W[1]}\).
+\end{abstract}
+
+\section{Problem and scope}
+All graphs are finite, simple and undirected. For a vertex set \(S\), let \(d_G(v,S)=\min_{x\in S}d_G(v,x)\), with infinite distance if there is no such path (including \(S=\varnothing\)). The \(p\)-neighbourhood is
+\[
+ N_G^p(S)=\{v\notin S:d_G(v,S)\le p\},\qquad
+ N_G^p[S]=S\cup N_G^p(S).
+\]
+For fixed integers \(0<p<q\), Small \(p\)-Secluded \(q\)-Dominating Set has input \(G,K,\ell\) and asks for \(S\subseteq V(G)\) such that \(N_G^q[S]=V(G)\), \(|S|\le K\), and \(|N_G^p(S)|\le \ell\). The parameter considered here is \(\ell\) alone; \(K\) is unrestricted input.
+
+This problem and its parameterized landscape were studied by van Bevern et al.~\cite{B}. They show W[2]-hardness with parameter \(K\) for all \(0<p<q\), W[2]-hardness with \(K+\ell\) when \(2p\le q\), and FPT with \(K+\ell\) when \(2p>q\) \cite[Observation 4.1, Corollary 4.7, Theorem 4.8]{B}. The last setting is particularly interesting because the only unresolved single-parameter case in their table is \(\ell\) for \(2p>q\). Their Section 8 explicitly leaves this as an open question.
+\begin{theorem}\label{th:hard}
+For every fixed pair of integers \(p,q\) with \(2\le p<q\), Small \(p\)-Secluded \(q\)-Dominating Set is W[1]-hard parameterized by \(\ell\), even on connected 2-degenerate bipartite graphs without 4-cycles and of diameter bounded by a constant depending only on \(p,q\).
+\end{theorem}
+In particular every pair \(0<p<q<2p\) meets \(p\ge2\), and the open case is covered. For \(2p\le q\) the prior unrestricted W[2]-hardness already follows with \(\ell\) alone from hardness of the combined parameter, since any fixed-parameter reduction bounding \(K+\ell\) bounds \(\ell\). We do not claim priority for unrestricted hardness in that range. Theorem \ref{th:hard} adds restricted-class hardness there for \(p\ge2\).
+
+\begin{theorem}\label{th:xp}
+For every fixed pair \(0<p<q\), Small \(p\)-Secluded \(q\)-Dominating Set is in XP parameterized by \(\ell\), with a constructive algorithm in time \(n^{O(\ell+1)}\) where \(n=|V(G)|\).
+\end{theorem}
+Theorems \ref{th:hard} and \ref{th:xp} distinguish XP tractability from fixed-parameter intractability (assuming \(\mathrm{FPT}\ne\mathrm{W[1]}\)) throughout the previously open range. We do not claim W[1]-membership or an optimal XP exponent.
+
+\section{A local forcing gadget}
+We first prove a distance restriction used in the hardness reduction.
+\begin{lemma}\label{lem:tail}
+Suppose \(G\) contains \(\ell+1\) pendant paths of length \(q-1\) at a vertex \(x\), internally vertex-disjoint and with all non-\(x\) vertices having no edges outside their own path. Here \(q\ge2\). Every \(q\)-dominating set \(S\) with \(|N_G^p(S)|\le\ell\), \(p\ge1\), satisfies \(d_G(x,S)\le1\).
+\end{lemma}
+\begin{proof}
+Suppose instead that \(d_G(x,S)>1\), including infinite distance. If one of the pendant paths contains no vertex of \(S\), its leaf has distance greater than \(q\) from \(S\), since every path from that leaf to an outside vertex must pass through \(x\) at distance \(q-1\). This contradicts \(q\)-domination. Consequently each pendant path contains a vertex of \(S\). The first such vertex when traversing away from \(x\) is at distance at least two from \(x\) along the path, since \(d_G(x,S)>1\). Its predecessor is outside \(S\), is not \(x\), and is adjacent to a vertex of \(S\). These predecessors are distinct on the \(\ell+1\) paths, so belong to \(N_G^p(S)\) because \(p\ge1\), a contradiction. Hence \(d_G(x,S)\le1\).
+\end{proof}
+
+\section{Hardness proof}
+We reduce from the parameterized Clique problem, which is W[1]-complete \cite{DF}. We may require that the input graph \(H=(V_H,E_H)\) be connected, of diameter at most two, with target clique order \(k\ge2\). To obtain this restriction from any nonempty input graph \(H_0\) and nontrivial target \(k_0\ge2\), add a universal vertex and set \(k=k_0+1\). A clique of size \(k_0\) in \(H_0\) extends to one of size \(k\) in \(H\); conversely any \(k\)-clique in \(H\) contains a \(k_0\)-clique in \(H_0\), whether or not the universal vertex is used. This is a polynomial-time parameter transformation. Trivial empty, undersized or \(k_0\le1\) source instances can be decided and mapped to fixed yes/no target instances.
+
+Write \(m=|E_H|\), \(c=\binom{k}{2}\), and \(a=2p-3\ge1\). Set
+\[
+ \ell=k+a c .
+\]
+If \(m<c\), the clique instance is necessarily negative; return a fixed no-instance of the target problem on a one-vertex graph, with \(K=0,\ell=0\). It is connected, bipartite, 2-degenerate, acyclic and has diameter zero. If the convention requires positive \(K\), instead take a path of length \(2q+1\), \(K=1,\ell=0\): no single vertex \(q\)-dominates it, and it is within a constant diameter depending only on \(q\). Hence below \(m\ge c\).
+
+\subsection{Construction}
+For every vertex \(v\in V_H\), create a selector vertex \(x_v\). At each selector attach the \(\ell+1\) pendant paths of length \(q-1\) of Lemma \ref{lem:tail}. All their new vertices are private to that selector and path.
+
+For each edge \(e=uv\) of \(H\), replace it by an edge-gadget path of length \(2(p-1)\) from \(x_u\) to \(x_v\). These paths are internally disjoint, with all their internal vertices new. Let \(z_e\) be its middle vertex, at distance \(p-1\) from each of its endpoints along the path. There are \(a=2p-3\) internal vertices on each edge-gadget path. Attach \(M\) new leaves adjacent only to \(z_e\); denote their set by \(T_e\). The integer \(M\) will be fixed below. No original edge \(uv\) is kept as a direct edge between selectors.
+
+Let
+\[
+ R=|V_H|\big(1+(\ell+1)(q-1)\big)+a m
+\]
+be the total number of vertices other than the leaf bundles \(T_e\), and set
+\[
+ M=R+m\ell+1.
+\]
+The output graph \(G\) has \(N=R+mM\) vertices. Set the solution size bound
+\[
+ K=N-cM.
+\]
+Since \(m\ge c\), this is nonnegative. The output parameter \(\ell=k+(2p-3)\binom{k}{2}\) depends only on the clique parameter and fixed \(p\). All construction sizes and computation time are polynomial in the input size after preprocessing \(k\le |V_H|\).
+
+\subsection{Completeness}
+Suppose \(H\) has a clique \(C\) of order \(k\). Define the complement of \(S\) to consist of:
+\begin{itemize}
+\item the \(k\) selectors corresponding to \(C\);
+\item all \(a\) internal path vertices for every one of the \(c\) clique edges;
+\item all \(M\) leaves in each of those \(c\) edge gadgets.
+\end{itemize}
+Every other vertex, including every vertex of each selector's private pendant paths, is in \(S\). The complement has \(k+ac+cM\) vertices, so \(|S|\le N-cM=K\).
+
+A selected clique selector is at distance one from \(S\) through its private pendant paths. Each internal path vertex outside \(S\) is at distance at most \(p-1\) along its edge-gadget path from one of the two selectors, and thus at distance at most \(p\) from \(S\). A leaf of a selected clique edge has distance exactly \(p+1\) from \(S\): inside that gadget, all internal vertices and all its leaves are outside \(S\); the gadget can be exited only through either of its two selectors, both outside \(S\). The distance along the gadget from the leaf to either selector is \(p\), and there is an edge from that selector into its pendant path in \(S\). Thus its minimum distance to \(S\) is \(p+1\), even if other selected gadgets share selectors. Since \(q\ge p+1\), every omitted leaf is \(q\)-dominated but does not belong to the \(p\)-neighbourhood. All other omitted vertices are the \(k+ac\) selectors and internal vertices counted above, and none others exist. Hence \(N_G^q[S]=V(G)\) and \(|N_G^p(S)|=k+ac=\ell\), proving feasibility.
+
+\subsection{Soundness}
+Suppose \(S\) is feasible in \(G\), with \(q\)-domination, \(|S|\le K\), and \(|N_G^p(S)|\le\ell\). Put \(B=N_G^p(S)\). By Lemma \ref{lem:tail}, every selector is at distance at most one from \(S\); hence every selector outside \(S\) is in \(B\).
+
+Call an original edge \(e\in E_H\) \emph{heavy} if more than \(\ell\) of its leaves \(T_e\) are outside \(S\). For a heavy edge, every vertex of its subdivided path---both selectors and all internal vertices---must be outside \(S\). Indeed, every such vertex has a path within the gadget to each leaf of length at most \(p\), since the internal path vertex is at most \(p-1\) from the central vertex and the leaf is one edge farther. If even one of those path vertices were in \(S\), every omitted leaf of the heavy edge would belong to \(B\), contradicting \(|B|\le\ell\). Thus both its endpoint selectors belong to \(B\). Every internal vertex of the heavy edge also belongs to \(B\): it is outside \(S\) and at distance at most \(p-1\) along the subdivided path from either the nearer endpoint selector, which is at distance one from \(S\), or, indeed, from at least one endpoint with that length bound. So its distance from \(S\) is at most \(p\). The \(a\) internal vertices are private to that edge gadget and distinct from selectors. Consequently, if there are \(b\) heavy edges and they have \(u\) distinct original endpoints, then
+\[
+ |B|\ge u+a b. \tag{1}
+\]
+
+The size bound gives \(|V(G)\setminus S|\ge cM\). If there were at most \(c-1\) heavy edges, the total number of omitted vertices would be at most
+\[
+ (c-1)M+m\ell+R < cM,
+\]
+since heavy bundles contain at most \(M\) omitted leaves each, every nonheavy bundle contributes at most \(\ell\), other vertices contribute at most \(R\), and \(M=R+m\ell+1\). This contradiction proves \(b\ge c\).
+
+Apply (1) and the parameter bound:
+\[
+ u+ab\le\ell=k+ac .
+\]
+Thus \(u\le k\), since \(a\ge1\) and \(b\ge c\). The source graph \(H\) is simple, so the \(b\) heavy edges on \(u\) endpoints satisfy
+\[
+ c\le b\le\binom{u}{2}\le\binom{k}{2}=c .
+\]
+All inequalities are tight; \(k\ge2\) ensures \(u=k\), and \(b=\binom{k}{2}\) distinct edges among those endpoints means they form a clique. The source instance is therefore positive.
+
+\subsection{Restricted graph classes}
+If \(H\) is connected, the graph formed by subdividing all its edges remains connected; pendant paths and pendant leaves preserve connectivity. All selectors can be given the same bipartition color because each original edge has been replaced by an even-length path. Extend alternately along every edge-gadget path, and to the private tails and leaves. This gives a bipartition of \(G\). Delete all private pendant leaves and pendant paths, working from their free ends, leaving the pure subdivision of \(H\). Every internal subdivision vertex has degree two there, and deleting all of them leaves isolated selectors. This gives an elimination order with residual degree at most two at each step, proving 2-degeneracy. All cycles occur in the subdivision of \(H\): none can use a pendant edge. Every original simple cycle has length at least three, and all subdivided edge paths have length \(2(p-1)\ge2\); hence any cycle of \(G\) has length at least \(6(p-1)\ge6\). In particular there are no 4-cycles. Acyclic source graphs also give acyclic subdivisions, which trivially meet the conclusion.
+
+Finally, when \(H\) has diameter at most two, any two selectors in \(G\) are at distance at most \(4(p-1)\). Every vertex of \(G\) is within distance \(\max\{p,q-1\}\) of a selector: this follows from the private-tail lengths, the internal subdivision lengths and the leaf's distance \(p\) to an endpoint selector. Thus the diameter is at most
+\[
+ 4(p-1)+2\max\{p,q-1\}.
+\]
+The fixed no-instance convention above can be included by increasing this constant to at least \(2q+1\). All restrictions and the reduction proof establish Theorem~\ref{th:hard}.
+
+\section{An XP algorithm for the boundary parameter}
+We prove Theorem~\ref{th:xp}. Take any input \(G,K,\ell\), with \(n\) vertices, and fixed \(0<p<q\). If the graph is empty, the empty set is a solution exactly when the bounds allow it. Assume nonempty and \(K,\ell\ge0\).
+
+Enumerate all subsets \(B\subseteq V(G)\) of size at most \(\ell\), intending to be \(N_G^p(S)\), and all label functions \(d:B\to\{1,\dots,p\}\), intending \(d_b=d_G(b,S)\). There are at most \((n+1)^{\ell+1}p^\ell\) choices. One may cap \(\ell\) at \(n\). For one guess, we give a polynomial-time algorithm up to a factor \(2^\ell\).
+
+\subsection{Necessary conditions}
+Let \(C_1,\dots,C_t\) be the connected components of \(G-B\). Every component must lie entirely in \(S\) or entirely in the far set \(F=V(G)\setminus(S\cup B)\). In fact no edge joins \(S\) to \(F\), because any outside neighbour of \(S\) lies in \(B\) as \(p\ge1\). Denote the attachment \(A_C=N_G(C)\cap B\).
+
+If \(C\subseteq S\), then every \(b\in A_C\) has distance one from \(S\), so \(d_b=1\). If \(C\subseteq F\), every \(b\in A_C\) must have \(d_b=p\): otherwise an adjacent far vertex would be at distance at most \(d_b+1\le p\). Also every \(v\in C\) must have a path of length at most \(q-p\) from \(v\) to \(A_C\), with all its other vertices in \(C\). Indeed any shortest path to \(S\) first leaves \(C\) through some \(b\in A_C\) and has remaining length \(d_b=p\). In particular \(A_C\ne\varnothing\) for a far component.
+
+Therefore define \(C\) to be S-allowed if every \(b\in A_C\) has label one (vacuously if \(A_C=\varnothing\)). Define \(C\) to be F-allowed if \(A_C\) is nonempty, every attachment label equals \(p\), and all vertices of \(C\) have distance at most \(q-p\) to \(A_C\) in the graph induced by \(C\cup A_C\). This distance criterion is equivalent to a path staying within \(C\) until first reaching \(A_C\). Both flags are computable by graph traversal.
+
+For two adjacent vertices \(b,b'\in B\), their actual distances to \(S\) differ by at most one. Reject a guess violating \(|d_b-d_{b'}|\le1\) on a \(B\)-edge. Every vertex \(b\in B\) with \(d_b>1\) has a neighbour with label \(d_b-1\) in \(B\), by taking the first edge of a shortest path to \(S\). Reject if this fails. Finally every label-one vertex in \(B\) must be adjacent to at least one component selected for \(S\).
+
+\subsection{Optimizing component assignments}
+Let \(B_1=\{b\in B:d_b=1\}\). For each component \(C\) choose one of the allowed flags. Choosing S costs \(|C|\) and covers \(A_C\subseteq B_1\); choosing F costs zero and covers nothing. If neither flag is allowed, reject. Dynamic programming over masks of covered vertices of \(B_1\) finds the minimum total S cost, processing components one at a time: initialize only the empty mask with cost zero; from each existing mask, for every allowed choice update the resulting union mask with the smaller previous cost plus the choice cost. After the last component require the full mask \(B_1\), and accept if the minimum cost is at most \(K\). With \(B_1\) empty this is a one-state dynamic program. Predecessor data reconstructs all selected components. The running time is \(O(t\,2^{|B_1|}\operatorname{poly}(\ell+1))\) after computing the flags.
+
+\subsection{Sufficiency and distance verification}
+Suppose a branch passes all label checks and the dynamic program selects components with cost at most \(K\). Let \(S\) be the union of those components, and let \(F\) be the union of the other components. Every label-one boundary vertex has a neighbour in \(S\), and every higher-labeled boundary vertex has a descending neighbor in \(B\). Following descent gives a path from each \(b\) to \(S\) of length \(d_b\), so \(d_G(b,S)\le d_b\).
+
+To prove lower bounds simultaneously, assign auxiliary numerical labels
+\[
+ f(v)=0 \quad(v\in S),\qquad f(b)=d_b \quad(b\in B),\qquad
+ f(v)=p+1\quad(v\in F).
+\]
+This function changes by at most one across every edge. Within \(B\) this was checked explicitly; edges between \(B\) and selected components have label one on \(B\); edges between \(B\) and far components have label \(p\) on \(B\); there is no edge between distinct components of \(G-B\); and all vertices within either \(S\) or \(F\) have constant label. Consequently any path from \(v\) to a vertex in \(S\) has length at least \(f(v)\). For \(b\in B\), this proves exact distance \(d_G(b,S)=d_b\) together with the descent path. For \(v\in F\), it proves distance at least \(p+1\). The F-allowed condition furthermore gives a path of length at most \(q-p\) from \(v\) to some boundary attachment \(b\) with \(d_b=p\), and hence \(d_G(v,S)\le q\). Thus the actual open \(p\)-neighbourhood is precisely \(B\), every vertex is \(q\)-dominated, and the size bound holds. If \(B=\varnothing\), only selected components are allowed, so any accepted branch simply takes \(S=V(G)\), also consistent.
+
+Conversely, any feasible \(S\) yields one of the enumerated guesses with actual distances, passes the necessary local conditions, and determines valid component choices of cost \(|S|\), so the mask optimization accepts. The enumeration and graph checks are polynomial in \(n\) times \(n^{O(\ell)}p^\ell 2^\ell\), giving the asserted XP running time for fixed \(p,q\).
+
+\section{Relation to prior work}
+The original problem, existing parameterized results in other parameter regimes and the open case addressed are from \cite{B}. In particular our reduction does not contradict fixed-parameter tractability in \(K+\ell\) for \(2p>q\): the leaf multiplicity and hence the size bound \(K\) depend polynomially on the whole source graph and are not parameter-bounded. The unrestricted lower bound for \(2p\le q\) was already known, whereas our proof for \(p\ge2\) uses sparse bipartite C4-free connected instances with bounded diameter. This paper does not decide W[1]-membership, W[2]-hardness in the remaining regime, kernelization in \(\ell\) beyond implications of intractability, or the other open questions in \cite[Section 8]{B}. A separate research-priority check is necessary before any claim of first resolution.
+
+\begin{thebibliography}{9}
+\bibitem{B} R. van Bevern, T. Fluschnik, G. B. Mertzios, H. Molter, M. Sorge, O. Such\'y, The parameterized complexity of finding secluded solutions to some classical optimization problems on graphs, Discrete Optimization, \url{https://arxiv.org/abs/1606.09000}, particularly Section 4, Table 1 and Section 8. Conference version: Finding Secluded Places of Special Interest in Graphs, IPEC 2016, DOI \url{https://doi.org/10.4230/LIPIcs.IPEC.2016.5}.
+\bibitem{DF} R. G. Downey and M. R. Fellows, Fundamentals of Parameterized Complexity, Springer, 2013 (standard W[1]-completeness of parameterized Clique).
+\end{thebibliography}
+\end{document}
