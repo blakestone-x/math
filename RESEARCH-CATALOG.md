@@ -382,6 +382,14 @@ Preserves feasibility, unit-job capacity, signed temporal differences and overla
 
 **Internally audited:** For i~θ√n, 0<θ<2, Var S_n(i)≥c_θ√n via exact four-card endpoint-preserving switches and conditional fair bits. Thus the separate o(√n) variance assertion in Aldous–Diaconis Conjecture 11 is false, while the separately audited mean assertion is true. Together decide both original assertions. No exact variance constant or CLT claim. No external review or definitive priority claim.
 
+## [General discrete-to-continuum Poisson aggregation GHP limit](Probability/Donderwinkel-Van-Haastert-General-Monotone-Intensity-Discrete-GHP-20261224/README.md)
+
+**Internally audited:** Extends source discrete scaling convergence to all monotone intensities satisfying exact ∫dt/(tf)<∞ compactness criterion, h_n≫log n, h_n=o(n), capped probabilities. Uniform Hausdorff control and projected attachment-mass martingale. Earlier polynomial/log special families and 2025 Haastert thesis credited. No external review or definitive priority claim.
+
+## [Sharp metric scaling obstruction for discrete aggregation](Probability/Donderwinkel-Van-Haastert-Discrete-GHP-Sharp-Metric-Scale-Obstruction-20261224/README.md)
+
+**Internally audited:** Under the integral compactness condition, h_n→∞ and h_n=o(n), compact GHP convergence requires h_n/log n→∞. If scale only O(log n), saturated recursive tail creates pairwise separation among arbitrarily many samples, violating compact GH tightness. Combined with audited sufficiency, gives exact scale threshold. No external review or definitive priority claim.
+
 ## [Two-player compulsory round-ko Hanoi: complete outcome classification](Game-Theory/Chappelon-Larsson-Matsuura-Hanoi-Compulsory-Round-Ko-20261224/README.md)
 
 **Internally audited computer-assisted answer:** Bao wins for 2–4 disks; every initial board with ≥5 disks is drawn. Source 2015 establishes 2,3; exact five-disk certificate and all-size symbolic lifting resolve the stated §7.2 question. No external review or definitive priority claim.
