@@ -150,6 +150,14 @@ All four have separate mathematical audits; no claim of external peer review or 
 
 Separate internal mathematical audits passed; novelty provisional, no external peer review.
 
+### Three audited substantial results: higher-degree digit mixing, frog transience and Fourier torsion (December 25)
+
+- [Manai Conjecture 1.5 — disproof in every degree ≥3](Number-Theory/Manai-Digit-Mixing-Conjecture15-Weighted-Carrier-Summability-Disproof-20261225/README.md): one Bernoulli digit distribution satisfies the conjectured weighted distinct-tuple summability condition for all such degrees yet almost surely defeats base-2 normality for every nonconstant rational polynomial. Quadratic and pointwise/disjoint versions unaffected. [PDF](Number-Theory/Manai-Digit-Mixing-Conjecture15-Weighted-Carrier-Summability-Disproof-20261225/paper.pdf).
+- [Johnson–Rolla frog model — infinite-mean transience down to d≥6](Probability/Johnson-Rolla-Frog-Positive-Infinite-Mean-Transience-D6-20261225/README.md): positive sleeping-frog populations with infinite mean can be transient for every d-ary tree with d≥6, improving the source's d≥14 sufficient dimension via the exact degree-six radial potential. 81 integer inequalities and independent checks; no d≤5 claim. [PDF](Probability/Johnson-Rolla-Frog-Positive-Infinite-Mean-Transience-D6-20261225/paper.pdf).
+- [Gupta–Iosevich Q1.13 — all finite abelian groups](Graph-Theory/Gupta-Iosevich-Q113-All-Abelian-Exact-Torsion-Concentration-20261225/README.md): sharp if-and-only-if torsion criterion for universal deterministic concentration, explicit one-edge obstruction, and conditional random phase law for remaining sequences. No optimized-labeling claim. [PDF](Graph-Theory/Gupta-Iosevich-Q113-All-Abelian-Exact-Torsion-Concentration-20261225/paper.pdf).
+
+Each has two cold mathematical audits, no external peer review; novelty remains provisional.
+
 ## Priority reading list: strongest recent candidates
 
 **Major formal milestone:** [Kalai Open Problem 9.27, actual numeric negative answer in Lean](Probability/Aldous-Fill-Kalai-Open-Problem927-Constant-Cut-Absorption-Counterexample-20261225/formal/counterexample/README.md). Author and independent source replay; no public clean-build claim.
