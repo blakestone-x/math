@@ -1,5 +1,12 @@
 # Start here: selected mathematical results
 
+## December 25 — sharp symmetric lattice-covering threshold and entropy moduli (09:09 UTC)
+
+- [Eight short directions force a common Kuhn basis](Geometry/Lian-Xue-Symmetric-Coverings-Eight-Short-Directions-20261225/README.md) and [nine-direction counterexample](Geometry/Lian-Xue-Symmetric-Minimal-Covering-Nine-Direction-Counterexample-20261225/README.md): sharp 17 versus 19 lattice points in K−K, including symmetric ordinary-minimal bodies. The original Lian–Xue v1 Conjectures 1.4, 6.1 and 6.3 are refuted; revised v3 Problem 1.4 is not fully classified. Both exact arithmetic checkers independently replayed; Xue's general covering-chain theorem is prior.
+- [Sharp all-Rényi / Schatten trace-distance modulus](Quantum-Information/Coles-Cerezo-Cincio-All-Renyi-Schatten-Sharp-Trace-Modulus-20261225/README.md): dimension-free entropy-cap stability and sharp obstructions at and above Rényi order one, with He’s earlier linear-entropy result credited.
+
+Independently internally audited mathematical proofs; not externally refereed or Lean-certified, and historical priority provisional. The sharp geometry pair is linked together for review.
+
 A compact reading guide to strong results and proof packages, ranked provisionally by mathematical scope, source significance, and reproducibility, not by established publication priority. The detailed historical ledger remains in [README.md](README.md), [RELEASE-INDEX.md](RELEASE-INDEX.md), and [RESEARCH-CATALOG.md](RESEARCH-CATALOG.md).
 
 **Verification terminology.** Formal source compilation means Lean checked the stated proposition in the specified pinned toolchain. Independent internal mathematical audit means a separate proof review; it is not human referee acceptance. A candidate source question can be answered mathematically yet still require external scrutiny and priority review.
