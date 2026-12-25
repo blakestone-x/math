@@ -1,0 +1,169 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\title{Quickest online coordinatewise increasing selection in every dimension: exact policy, mean expansion, variance and all-moment central limit theorem}
+\author{Blake Stone\\AI-assisted mathematical candidate}
+\date{December 25, 2026}
+\setlength{\textwidth}{6.8in}\setlength{\oddsidemargin}{-0.15in}\setlength{\evensidemargin}{-0.15in}\setlength{\emergencystretch}{2em}
+\begin{document}\sloppy
+\maketitle
+\begin{abstract}
+We analyze the multidimensional time-focused online increasing-selection problem proposed by Arlotto, Mossel and Steele (2016, Section 7). For iid uniform vectors in $[0,1]^d$ and prescribed selection count $n$, the unique mean-optimal rule is an explicit threshold on the product of relative remaining coordinate budgets. We derive a scalar recurrence, two-term mean expansion, exact leading variance and a Gaussian limit with convergence of all positive integer moments. The argument includes the one-dimensional completion-time limit as a special case.
+\end{abstract}
+\section{Statement and context}
+Let $X_i$ be iid uniform vectors in $[0,1]^d$, $d\ge1$ fixed. At time $i$ the vector is observed, then irrevocably accepted or rejected. The selected vectors must increase strictly in every coordinate, and the objective is to complete $n$ selections with minimum expected time. Write $\beta_d(n)$ for that minimum and $T_{d,n}$ for the completion time under its unique mean-optimal policy, defined up to null events. Put
+\[
+C_d=\frac{d!}{(d+1)^d},\qquad
+\sigma_d^2=\frac{2(d+1)}{d+2}C_d^2.
+\]
+\begin{theorem}
+The optimal values obey $\beta_d(1)=1$ and, for $k\ge2$,
+\[
+\beta_d(k)=\beta_d(k-1)e^{z_k},\quad
+\frac1{\beta_d(k-1)}=H_d(z_k):=e^{z_k}F_d(z_k)-\frac{z_k^d}{d!},
+\]
+where $F_d$ is the distribution function of a Gamma$(d,1)$ variable and $z_k$ is the unique positive solution. With $k$ selections remaining, last coordinates $x_r$, accept the first feasible vector $y$ for which
+\[
+-\sum_{r=1}^d\log\left(\frac{1-y_r}{1-x_r}\right)\le z_k .
+\]
+For $k=1$ accept the first feasible vector. Moreover
+\[
+\beta_d(n)=C_d n^{d+1}
++C_d\frac{d(d+1)}{2(d+2)}n^d\log n+O_d(n^d),
+\qquad \Var(T_{d,n})\sim \sigma_d^2 n^{2d+1},
+\]
+and
+\[
+\frac{T_{d,n}-\beta_d(n)}{\sigma_d n^{d+1/2}}
+\Longrightarrow N(0,1)
+\]
+with convergence of every positive integer moment. The same limit and moment convergence hold with center $C_d n^{d+1}$.
+\end{theorem}
+
+The source is Arlotto, Mossel and Steele, \emph{Quickest online selection of an increasing subsequence of specified size}, Random Structures and Algorithms 49 (2016), 235--252, DOI \href{https://doi.org/10.1002/rsa.20634}{10.1002/rsa.20634}, \href{https://arxiv.org/abs/1412.7985}{arXiv:1412.7985}. Section 7 page 251 explicitly proposes the uniform multidimensional coordinatewise time-focused variant. Their one-dimensional threshold, mean and variance results are prior, and their one-dimensional asymptotic distribution question is addressed by the separate exact selection-epoch martingale companion.
+
+Important precursors: Chen, Nair, Odlyzko, Shepp and Vardi (1984), \emph{Optimal sequential selection of n random variables under a constraint}, Journal of Applied Probability 21, 537--547, and Mallows, Nair, Shepp and Vardi (1985), \emph{Optimal sequential selection of secretaries}, Mathematics of Operations Research 10, 709--715, DOI \href{https://doi.org/10.1287/moor.10.4.709}{10.1287/moor.10.4.709}, study time-focused additive resource constraints, including several currencies and asymptotically optimal simplicial selection regions. For independent uniform coordinate demands with fixed coordinate budgets, the remaining rectangle model below is equivalent: accepting a feasible vector consumes increments uniformly distributed in the remaining rectangle in either representation. We therefore credit this broader fixed-budget framework and do not assert first priority for principal mean asymptotics; the full 1985 article was not accessible in our indexed source inspection, although its publisher abstract was. Baryshnikov and Gnedin (2000), \emph{Sequential selection of an increasing sequence from a multidimensional random sample}, Annals of Applied Probability 10, 258--267, study the distinct size-focused version. Seksenbayev (2021), \emph{Asymptotic expansions and strategies in the online increasing subsequence problem}, Acta Applicandae Mathematicae 174, article 6, DOI \href{https://doi.org/10.1007/s10440-021-00424-3}{10.1007/s10440-021-00424-3}, gives the one-dimensional second mean coefficient $1/6$. We focus on the exact policy/recurrence and full multidimensional asymptotic fluctuation law.
+
+\section{Exact dynamic optimization}
+Let $r_r=1-x_r>0$ be the coordinate residuals and $R=\prod_r r_r$ the feasible rectangle volume. Each raw offer is feasible with probability $R$, and conditional on feasibility the coordinates normalized within the rectangle are iid uniform on $[0,1]$. The feasible observations form an iid uniform stream, independent of the geometric gaps between them. Passing from normalized feasible observations to raw time multiplies any expected waiting count by $1/R$ by Wald's identity, or directly by conditional summation of geometric means. For optimality against arbitrary history-dependent policies, the stronger one-step stopping argument below treats infeasible raw offers directly.
+
+Induct on $k$. For $k=1$ the optimal time is $1/R$. Suppose the optimal value at $k-1$ is $\beta/R$ in every rectangle, where $\beta=\beta_d(k-1)>0$. For a feasible offer let $U_r=(y_r-x_r)/r_r$ and $S=-\sum_r\log(1-U_r)$. Its continuation cost is $\beta e^S/R$. The conditional feasible law of $S$ is Gamma$(d,1)$. For an infeasible offer declare the continuation cost infinite. Let $b>\beta$ solve
+\[
+\E[(b-\beta e^{S})_+]=1
+\tag{1}
+\]
+with expectation over the normalized feasible law. The left-hand side is continuous strictly increasing for $b>\beta$, starts at zero and tends to infinity. Thus a unique solution exists. For raw offers the gain $(b/R-\text{continuation cost})_+$ is bounded nonnegative with mean exactly one. For any integrable stopping time $\tau$ that accepts a feasible next vector, Wald's identity for this bounded gain gives
+\[
+\E\tau=\E\sum_{i=1}^{\tau}(b/R-c_i)_+
+\ge \E[(b/R-c_\tau)_+]\ge b/R-\E c_\tau.
+\]
+If the expected continuation cost is infinite the desired lower bound is trivial. Otherwise every strategy therefore has total expected time at least $b/R$ by the inductive optimal value. Equality is attained by stopping at the first feasible offer with $c_i\le b/R$, and then continuing optimally; the waiting mean and accepted cost are finite. Since the feasible cost law is continuous, equality forces stopping on the first strictly positive gain almost surely: skipping any such gain contributes strictly positive excess in the first inequality, while choosing a strictly higher cost contributes excess in the second. This proves the claimed unique policy and exact value in every residual rectangle, without restriction to threshold policies.
+
+Writing $b=\beta e^z$ in (1), the integral of $e^S$ over the Gamma density truncated at $z$ is $z^d/d!$. Thus (1) is exactly $\beta H_d(z)=1$ and the policy has the stated product threshold.
+
+\section{Two-term mean}
+Put $m=d+1$, $a=(m!)^{1/m}$ and $c=a/m$. Differentiating the exact expression for $H_d$ gives $H_d'(z)=e^zF_d(z)$. Expanding the Gamma-density integral at zero yields
+\[
+F_d(z)=\frac{z^d}{d!}\left[1-\frac{d}{d+1}z+O_d(z^2)\right],
+\quad
+H_d(z)=\frac{z^m}{m!}\left[1+\frac{z}{m+1}+O_d(z^2)\right].
+\tag{2}
+\]
+Since a completion of $n$ selections requires at least $n$ observations, $\beta_d(n)\ge n$, so $z_k\to0$. Let $b_k=\beta_d(k)^{1/m}$. Inverting (2) at $z=z_{k+1}$ gives
+\[
+z_{k+1}=\frac{a}{b_k}-\frac{a^2}{m(m+1)b_k^2}+O_d(b_k^{-3}).
+\]
+Indeed taking the $m$th root in (2) first gives $z[1+z/(m(m+1))+O(z^2)]=a/b_k$; substitution of its first-order value gives the second-order formula. Using $b_{k+1}=b_k e^{z_{k+1}/m}$,
+\[
+b_{k+1}-b_k=c+\frac{c^2(m-1)}{2(m+1)b_k}+O_d(b_k^{-2}).
+\tag{3}
+\]
+The increment tends to $c>0$, hence $b_k\sim ck$ by averaging. The error bound in (3) then first gives $b_k=ck+O_d(\log k)$ by summation. Inserting $b_k^{-1}=(ck)^{-1}+O_d(\log k/k^2)$ back into (3) and summing the now summable remainders yields
+\[
+b_k=ck+\frac{c(m-1)}{2(m+1)}\log k+O_d(1).
+\]
+Raising to power $m$ and using $c^m=m!/m^m=C_d$ proves the two-term mean. In particular,
+\[
+z_k=\frac{d+1}{k}+O_d(\log k/k^2).
+\tag{4}
+\]
+
+\section{Exact stage martingale}
+When $k$ selections remain, the past residual volume $R_{n,k}$ starts at $R_{n,n}=1$. Let $A_k$ be the accepted log-volume loss $S$ at that stage. For $k\ge2$, independently of the past it has Gamma$(d,1)$ law conditional on $S\le z_k$, and the waiting time $W_{n,k}$ conditional on the past is geometric on $\{1,2,\ldots\}$ with parameter $q_k R_{n,k}$, where $q_k=F_d(z_k)$. The waiting time and accepted loss are conditionally independent, by the elementary iid first-hit factorization. The accepted losses across stages are independent. At $k=1$ take $q_1=1$, $A_1$ unrestricted Gamma, and define all subsequent continuation terms to be zero. Thus
+\[
+R_{n,k}=\exp\left(-\sum_{j=k+1}^n A_j\right),\qquad
+T_{d,n}=\sum_{k=1}^nW_{n,k}.
+\]
+The stage martingale increments (in decreasing order of $k$) are
+\[
+D_{n,k}=W_{n,k}+
+\frac{\beta_d(k-1)}{R_{n,k-1}}-\frac{\beta_d(k)}{R_{n,k}}.
+\]
+Their conditional means vanish by exact optimality, equivalently by the identity $\beta_d(k)=q_k^{-1}+\beta_d(k-1)\E e^{A_k}$ for $k\ge2$, directly obtained from (1); the last stage has zero continuation. Summing gives $T_{d,n}-\beta_d(n)=\sum_kD_{n,k}$. Their exact conditional variances are
+\[
+V_{n,k}=R_{n,k}^{-2}\left[\frac{1-q_kR_{n,k}}{q_k^2}
++\beta_d(k-1)^2\Var(e^{A_k})\right]
+\tag{5}
+\]
+for $k\ge2$, with only the first term at $k=1$.
+
+\section{Residual asymptotics and concentration}
+Under the truncated Gamma law with small threshold $z$, the normalized loss $A/z$ has density on $[0,1]$ equal to $d x^{d-1}(1+O_d(z))$ uniformly in $x$ after factoring $x^{d-1}$, by Taylor expansion of $e^{-zx}$. Consequently
+\[
+\E A=\frac{d}{d+1}z+O_d(z^2),\qquad
+\Var(e^A)=\frac{d}{(d+1)^2(d+2)}z^2+O_d(z^3).
+\]
+For the second identity, $e^A=1+A+O(z^2)$ uniformly, so its variance differs from $\Var A$ by $O(z^3)$. By (2) and (4) this gives
+\[
+\begin{gathered}\E A_k=d/k+O_d(\log k/k^2),\quad
+\Var A_k=O_d(k^{-2}),\\
+\Var(e^{A_k})=\frac{d}{d+2}k^{-2}(1+o(1)),\quad
+q_k=(C_d k^d)^{-1}(1+o(1)).\end{gathered}
+\tag{6}
+\]
+For any fixed positive integer $p$,
+\[
+\E R_{n,k}^{-p}\le C_{d,p}(n/k)^{dp},\qquad 1\le k\le n.
+\tag{7}
+\]
+Indeed $\log \E e^{p A_j}=p\E A_j+O_{d,p}(z_j^2)=pd/j+O_{d,p}(\log j/j^2)$ for large $j$; finitely many $j\ge2$ have bounded losses and can be absorbed in the constant. Sum these logs; the product for $k\ge1$ never uses the unrestricted last-stage loss $A_1$.
+
+For fixed $0<\epsilon<1$,
+\[
+\sup_{\epsilon n\le k\le n}\left|\frac{R_{n,k}}{(k/n)^d}-1\right|
+\to0
+\tag{8}
+\]
+in probability. The reverse centered suffix sums of the independent $A_j$ are a martingale with maximal second moment at most four times $\sum_{j>\epsilon n}\Var A_j=O_d(1/(\epsilon n))$. Their expected sums are $d\log(n/k)+o(1)$ uniformly on this interval, by harmonic integral comparison and the summable error tail. Exponentiation proves (8).
+
+\section{Variance, CLT and moments}
+On the range $k\ge\epsilon n$, (5)--(8) and the mean asymptotic give uniformly in probability
+\[
+\frac{V_{n,k}}{n^{2d}}\to C_d^2\left(1+\frac{d}{d+2}\right)=\sigma_d^2.
+\]
+In detail the geometric term uses $q_kR_{n,k}\sim(C_d n^d)^{-1}$ uniformly there, and the accepted-loss term uses $\beta_d(k-1)^2\Var(e^{A_k})/R_{n,k}^2\sim C_d^2 d\,n^{2d}/(d+2)$. The unscaled bracket in (5) is bounded by $C k^{2d}$ for all $k\ge2$, since $q_k^{-1}=O(k^d)$ and $\beta_d(k-1)=O(k^{d+1})$, with a constant for the last-stage bracket. Equation (7) gives $\E V_{n,k}\le C n^{2d}$. The final $\epsilon n$ stages therefore contribute at most $C\epsilon n^{2d+1}$ in expected variance, so Markov's inequality and $\epsilon\downarrow0$ show
+\[
+\frac{\sum_k V_{n,k}}{n^{2d+1}}\to\sigma_d^2\quad\text{in probability}.
+\]
+
+For every fixed integer $p\ge2$,
+\[
+\E |D_{n,k}|^p\le C_{d,p} n^{dp}.
+\tag{9}
+\]
+To prove it, the centered geometric term conditional on the past has absolute $p$th moment at most $C_p(q_kR_{n,k})^{-p}\le C(k^d/R_{n,k})^p$ from its exponential tail. The other centered term is $\beta_d(k-1)(e^{A_k}-\E e^{A_k})/R_{n,k}$; since $A_k\in[0,z_k]$, its absolute value is at most $C k^d/R_{n,k}$ by (4). Both bounds cover all finite small $k$ with enlarged constants, and only the waiting term exists at $k=1$. Equation (7) proves (9).
+
+The sum of fourth moments divided by $n^{4d+2}$ is $O(1/n)$, ensuring conditional Lindeberg in expectation. The martingale-array central limit theorem gives the asserted Gaussian limit. For any even integer $p\ge2$, the classical martingale square-function inequality and convexity give
+\[
+\E\left|\sum_kD_{n,k}\right|^p
+\le C_p\E\left(\sum_kD_{n,k}^2\right)^{p/2}
+\le C_p n^{p/2-1}\sum_k\E |D_{n,k}|^p
+\le C_{d,p} n^{(d+1/2)p}.
+\]
+Choosing a larger even exponent proves uniform integrability of every fixed positive integer power at the displayed normalizing scale. Thus the normal limit entails all integer moment convergence and in particular the leading variance. The mean correction to $C_dn^{d+1}$ is $O(n^d\log n)=o(n^{d+1/2})$, so both centerings are valid.
+
+\section{Scope}
+For $d=1$, the threshold reduces to the source's interval rule, $C_1=1/2$, the mean log coefficient is $1/6$ (Seksenbayev prior) and $\sigma_1^2=1/3$ (source prior). The normal and moment convergence agree with our separate one-dimensional companion; count that result only once. The multidimensional theorem is for fixed finite $d$, uniform independent coordinates, not arbitrary dependent multivariate distributions or dimension growing with $n$. The older resource-constraint framework is credited above; indexed literature checks on December 25, 2026 for the multidimensional time-focused problem, author names, quickest coordinatewise selection, variance/CLT and WRS/LeftToSolve found no exact fluctuation law. We make no first-priority claim for potential overlap with older mean asymptotics. The manuscript awaits independent cold audits; no external peer review or Lean formal verification claimed.
+\end{document}

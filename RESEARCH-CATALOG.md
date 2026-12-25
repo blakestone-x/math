@@ -10,6 +10,46 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: ranked selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
+## [Sonnleitner: all-dimensional polytope Hausdorff vertex-factor limit law](Geometry/Sonnleitner-All-Dimensional-Polytope-Hausdorff-Vertex-Factor-Limit-Law-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate answer to explicit higher-dimensional vertex-factor question for interior and boundary samples, extended to all q-skeletons with absolutely continuous facewise densities and no lower-face mass. Independent tangent-cone Poisson hull apex distance laws, joint positive mixed moments, finite-window exponentially accurate formula. No smooth-body Gumbel claim.
+
+[Manuscript PDF](Geometry/Sonnleitner-All-Dimensional-Polytope-Hausdorff-Vertex-Factor-Limit-Law-20261225/paper.pdf) · [Audit 1](Geometry/Sonnleitner-All-Dimensional-Polytope-Hausdorff-Vertex-Factor-Limit-Law-20261225/AUDIT-1.md) · [Audit 2](Geometry/Sonnleitner-All-Dimensional-Polytope-Hausdorff-Vertex-Factor-Limit-Law-20261225/AUDIT-2.md)
+
+## [Sharp Hausdorff constant for Poisson–Voronoi approximation](Probability/Heveling-Reitzner-Calka-Chenavier-Lachieze-Rey-Vega-Poisson-Voronoi-Hausdorff-Exact-Sharp-Constant-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate exact smooth-boundary leading constant [(d−1)/(d κ_d)]^(1/d) under homogeneous intensity, for sets and boundaries, a.s. marked PPP and binomial versions with stated assumptions, inhomogeneous min-boundary density extension, all positive moment convergence in homogeneous setting and d1 interval law. Prior Calka–Chenavier and Lachièze-Rey–Vega nonsharp bounds credited; exact constant factor2^(-1/d) smaller than sample-only. No second-order Gumbel claim.
+
+[Manuscript PDF](Probability/Heveling-Reitzner-Calka-Chenavier-Lachieze-Rey-Vega-Poisson-Voronoi-Hausdorff-Exact-Sharp-Constant-20261225/paper.pdf) · [Audit 1](Probability/Heveling-Reitzner-Calka-Chenavier-Lachieze-Rey-Vega-Poisson-Voronoi-Hausdorff-Exact-Sharp-Constant-20261225/AUDIT-1.md) · [Audit 2](Probability/Heveling-Reitzner-Calka-Chenavier-Lachieze-Rey-Vega-Poisson-Voronoi-Hausdorff-Exact-Sharp-Constant-20261225/AUDIT-2.md)
+
+## [Arlotto–Mossel–Steele: multidimensional quickest online selection policy and all-moment CLT](Probability/Arlotto-Mossel-Steele-2016-Multidimensional-Quickest-Online-Coordinatewise-Selection-Exact-Policy-Mean-Variance-CLT-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate answer to explicit multidimensional extension including 1D CLT: exact optimal finite-state policy, two-term mean, sharp variance and all positive integer moment Gaussian convergence. Prior 1D mean refinement and Chen/Mallows additive-budget frameworks credited, no first-priority claim on leading mean; source 1985 full text unavailable, exact fluctuation priority provisional.
+
+[Manuscript PDF](Probability/Arlotto-Mossel-Steele-2016-Multidimensional-Quickest-Online-Coordinatewise-Selection-Exact-Policy-Mean-Variance-CLT-20261225/paper.pdf) · [Audit 1](Probability/Arlotto-Mossel-Steele-2016-Multidimensional-Quickest-Online-Coordinatewise-Selection-Exact-Policy-Mean-Variance-CLT-20261225/AUDIT-1.md) · [Audit 2](Probability/Arlotto-Mossel-Steele-2016-Multidimensional-Quickest-Online-Coordinatewise-Selection-Exact-Policy-Mean-Variance-CLT-20261225/AUDIT-2.md)
+
+## [Shepp-type random covering with varying convex shapes in the plane and low-entropy families](Geometry/Ernst-Wang-Zhou-Varying-Convex-Shepp-Planar-and-Low-Entropy-Families-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate exact volume criterion for varying uniformly fat planar convex bodies and, in higher dimensions, low-entropy families including bounded-eccentricity rotations/affine images, ellipsoids/boxes. Not unrestricted varying shapes in every dimension. Exact earlier fixed shape Ernst–Wang SSRN7419638 abstract and Zhou scalar theorem credited; full SSRN unavailable, priority provisional. Direct WRS titles/terms no match.
+
+[Manuscript PDF](Geometry/Ernst-Wang-Zhou-Varying-Convex-Shepp-Planar-and-Low-Entropy-Families-20261225/paper.pdf) · [Audit 1](Geometry/Ernst-Wang-Zhou-Varying-Convex-Shepp-Planar-and-Low-Entropy-Families-20261225/AUDIT-1.md) · [Audit 2](Geometry/Ernst-Wang-Zhou-Varying-Convex-Shepp-Planar-and-Low-Entropy-Families-20261225/AUDIT-2.md)
+
+## [Removing the enclosing-radius moment from fractional stochastic obstacle homogenization for p>1](Geometry/DFZ-Capacity-Moment-Only-All-p-Above-One-Gamma-Limit-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate companion to previously published p=1 capacity-only theorem: original DFZ p>1 theorem under sp<d plus capacity perturbation stability extends to finite capacity moment without H4 enclosing-radius moment; infinite capacity moment degeneracy. Source theorem black-box and prior capacity tools explicitly credited. Not a new p>1 Γ-limit framework, but weaker integrability condition.
+
+[Manuscript PDF](Geometry/DFZ-Capacity-Moment-Only-All-p-Above-One-Gamma-Limit-20261225/paper.pdf) · [Audit 1](Geometry/DFZ-Capacity-Moment-Only-All-p-Above-One-Gamma-Limit-20261225/AUDIT-1.md) · [Audit 2](Geometry/DFZ-Capacity-Moment-Only-All-p-Above-One-Gamma-Limit-20261225/AUDIT-2.md)
+
 ## [Joint fixed-density pattern-count limits in a uniform permutation](Discrete-Mathematics/BBGV-Joint-Fixed-Density-Random-Permutation-Pattern-Law-20261225/README.md)
 
 **Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
