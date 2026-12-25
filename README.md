@@ -1,5 +1,9 @@
 # Math research — Blake Stone
 
+## Attribution correction — random-hull mean monotonicity and intrinsic volumes (December 25)
+
+Zixuan He, [WRS-P004124-v1, December 7, 2026](https://worldresearchstate.com/research/papers/WRS-P004124/v/1/), already establishes the core Rademacher eventual mean-volume theorem and individual proper-intrinsic-volume counterexamples. Our audited versions are independent rediscoveries on those overlapping conclusions. The all-linear-combination valuation and smoothness extensions remain distinct scope, provisional priority; no improved constants claimed. [Detailed source comparison](Geometry/Rademacher-Question1-Uniform-Eventual-Inclusion-Monotonicity-Random-Hull-Volume-20261225/PRIOR-ART.md).
+
 ## December 25 — Finite-perimeter covariance, robust PSD gap, joint hull laws and coverage phases (15:11 UTC)
 
 - [Finite-perimeter covariance extension and anisotropic common BV jumps](Probability/Krishnapur-Yogeshwaran-Finite-Perimeter-Covariance-BV-Jump-20261225/README.md): Resolves the stated finite-perimeter extension in the covariance-measure framework; anisotropic direction-dependent jump Gram formula, no CLT claim.
