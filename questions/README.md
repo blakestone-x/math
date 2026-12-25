@@ -4,8 +4,15 @@
 
 108 open questions outside mathematics, each written so that a claimed answer can be
 checked: a precise question, what counts as an answer on both sides, and a named checker
-with the cost of running it. **52 of them can be attacked today** with public data and a
-program, by anyone, without a laboratory and without permission.
+with the cost of running it.
+
+On 25 December the list was attacked: every entry called ready for computation was handed
+to someone who tried to obtain the artifacts its checker names and run it. **38 of the
+108 are decided by a program** — not the 52 first claimed, because on 11 a person decides
+and on 3 a scoring service does. **Nineteen checkers ran.** Two cannot be run by anyone.
+One question turned out to have been answered already, sixteen times over, in the
+repository the entry cites as its own source. See
+[CHECKERS.md](CHECKERS.md) and the second checkpoint.
 
 | | |
 |---|---|
@@ -16,7 +23,9 @@ program, by anyone, without a laboratory and without permission.
 | [OBJECTIONS.md](OBJECTIONS.md) | where the readers found the wording still underdetermined |
 | [ANSWERED.md](ANSWERED.md) | questions the audit found already answered |
 | [PRIOR.md](PRIOR.md) | the lists and checkers that already existed |
+| [CHECKERS.md](CHECKERS.md) | can each checker actually be run? all 52, tried |
 | [CHECKPOINT-2026-12-17.md](CHECKPOINT-2026-12-17.md) | what was done, verified, and not verified |
+| [CHECKPOINT-2026-12-25.md](CHECKPOINT-2026-12-25.md) | attacking the list: what broke, and the sixth condition |
 
 ## The idea
 

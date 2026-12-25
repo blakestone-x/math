@@ -45,10 +45,22 @@ tests the wording of every entry with readers who have not seen its author's not
 | `L` | A laboratory measurement by a standard protocol, repeatable by another laboratory |
 | `O` | An observation, field campaign, clinical trial or court that few can repeat; also a contest that scores forecasts against data that do not exist yet |
 
-A question with reach `compute` and checker `P`, `T` or `S` can be attacked today by
-anyone with computers. A question with reach `compute` and checker `L` is "proposed by
-computation, checked at the bench". Reach is `compute` only if the data needed are
-public today.
+A question with reach `compute` and checker `L` is "proposed by computation, checked at
+the bench". Reach is `compute` only if the data needed are public today.
+
+**Decides: who returns the verdict.** Added 25 December 2026. The checker label says what
+kind of check it is; it does not say who decides, and the first batch was summarised as
+though `P`, `T` and `S` all meant "a computer can settle it", which is false.
+
+| Label | Meaning |
+|---|---|
+| `program` | A program that a claimant and a checker both run, on artifacts both can hold |
+| `service` | A named custodian holds the answer key and scores submissions; it must be open to one |
+| `person` | A committee, a curator, a court, a panel or a trained reader decides |
+
+**Only `reach: compute` with `decides: program` may be called ready for computation
+today.** An entry whose verdict rests on a committee's approval, on a papyrologist's
+reading or on a lawyer opening a statute is a fine entry; it is not a computation.
 
 ## Kinds of question
 
@@ -65,7 +77,8 @@ public today.
 
 ## Admission
 
-An entry enters the list when all five hold.
+An entry enters the list when all six hold. The sixth was added on 25 December 2026,
+after the first batch was attacked; see Changes.
 
 1. **Form.** `tools/lint.py` passes.
 2. **Open.** Three looks, by three hands. The writer searched before writing. A
@@ -88,6 +101,16 @@ An entry enters the list when all five hold.
    field's own literature poses are preferred, with the source cited and a statement
    of what was sharpened here. A question nobody has posed is allowed if marked
    "New here" with a reason.
+6. **Run.** Someone other than the writer obtains every artifact the Checker names, at
+   the version it names, and runs the first step of the check that produces a number or
+   a verdict. The vetting line records what was run and what came out. Where an artifact
+   cannot be obtained, the record names what stopped it — a host, a credential, a
+   licence, a closed service, a machine too small — and the entry's own text must
+   already say so. Three things refuse an entry here: a pinned artifact nobody can
+   obtain; a scoring service that has closed; and a choice the pipeline forces that the
+   entry does not make and that changes the verdict. Where the check names a public
+   artifact, running it against that artifact is also the last test of **Open**: the
+   three searches do not cover what is sitting in the repository the entry cites.
 
 **Verdicts used in the precision test.**
 
@@ -106,6 +129,13 @@ none — and a reader who says `NO` where the key says `NOTHING` is counted as a
 The strict figures, which do tell them apart, are published beside the scored ones, and
 a disagreement of that kind is named on the entry's own page. `UNCLEAR` never agrees
 with anything.
+
+## Citing code and data
+
+A source on a code host is cited at a commit, not a branch. The first batch cited 79
+files by branch; within eight days one entry's two citations had both moved, in a
+reorganisation dated the day after they were read. The `(seen: page)` tag was honest and
+the citation was dead all the same. A commit identifier would have survived it.
 
 ## Refused
 
@@ -264,3 +294,25 @@ an answered question moves to the answered list with the reference that answers 
   landing place. The strict count is published beside the scored one for every entry, so
   a reader can apply the older rule and get the older answer. The affected entries were
   also repaired, and the repairs were read again by a third reader.
+- **v1.3 (25 December 2026, after the first batch was attacked).** Added a sixth
+  admission condition, **Run**, and a third label, `decides`. Both came out of attacking
+  the list the five conditions had admitted. All 52 entries called ready for computation
+  were taken in hand by parties other than their writers, who tried to obtain every
+  artifact each Checker names and run its first real step. Nineteen ran. Twenty-eight
+  were stopped by a refused host, a licence or a machine too small, which is a fact about
+  the runner and not a defect in the entry. Two could not be run by anyone: one pins a
+  package version that exists in its project's changelog but was never published to the
+  index its checker names, and one depends on a competition whose submissions had closed
+  six weeks before the list was published. Three could not be settled.
+
+  Reading all 52 Checker paragraphs for the deciding step then showed that the summary
+  built on the old labels was wrong: on 11 of them a person decides and on 3 a service
+  holds the key, so 38, not 52, are decided by a program. The phrase "ready for
+  computation today" now means `reach: compute` with `decides: program`.
+
+  The sharpest case was an entry whose checker is excellent — it decides in a second,
+  with no judgement call, and it rejects a circuit with one gate altered. Running it
+  showed that the repository the entry cites as its own source already contained sixteen
+  results clearing the entry's partial bar, the best of them ten gates past the record
+  the entry calls the smallest known. Three searches had not found what was sitting in
+  the cited source. That is why Run is also the last test of Open.
