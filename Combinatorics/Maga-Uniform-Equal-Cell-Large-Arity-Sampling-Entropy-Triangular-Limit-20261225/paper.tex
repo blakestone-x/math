@@ -1,0 +1,264 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+\title{A triangular log-periodic entropy profile for uniform random equal-cell permutation trees of large arity}
+\author{Blake Stone\\AI-assisted mathematical candidate}
+\date{December 25, 2026}
+\maketitle
+\begin{abstract}
+For the equal-cell random permutons introduced by Maga, take the independent permutation at each node to be uniform in $S_d$. We prove that the almost-sure log-periodic limit of the per-sample entropy, normalized by $\ln d$, converges uniformly as $d\to\infty$ to the nonconstant triangular function $\min(t,1-t)$ on one logarithmic period. Consequently the linear-normalized sampling entropy fails to converge almost surely for every sufficiently large integer $d$ in this uniform-node family. The key estimate is a sharp entropy-scale transition for uniform subsets of a random permutation: at subset size $d^\alpha$, entropy has leading order $d^\alpha\ln d\min(\alpha,1-\alpha)$. An overlap-conditioned collision argument proves this estimate, and Poissonization periodizes the entropy toll with uniformly negligible adjacent scales. We credit the previous deterministic-node counterexample and do not assert the full nondegenerate oscillation conjecture.
+\end{abstract}
+
+\section{Statement, source and scope}
+All entropies here use natural logarithms (the choice of entropy units only scales the results). Fix an integer $d\ge2$. At every node of a rooted $d$-ary tree choose an independent uniform permutation of $\{1,\ldots,d\}$. Begin with the unit square and at each refinement replace each occupied square by its $d$ equal subcells whose vertical order relative to their horizontal order is prescribed by that node's permutation. Each retained subcell receives equal mass, $1/d$ times that of its parent. The weak limit is the random permuton $\mu_d$; its marginals are uniform because the refinement at every node is a permutation. This is exactly Maga's equal-cell family $\mu_F$ when $F$ is uniform on $S_d$.
+
+For a fixed realization $\mu_d$, let $H_n(\mu_d)$ be the Shannon entropy of the permutation formed from $n$ iid samples with that law, ordered by their first coordinates and ranked by their second; set $H_0=H_1=0$. Maga \cite[Theorem 1.5]{Maga} proves that $H_n(\mu_F)/n$ has an almost-sure deterministic asymptotic log-periodic limit, and asks in Question 1.7, second part, whether it is actually convergent. The paper suggests nonconstancy of the periodic profile in nondegenerate cases but does not settle it. He \cite{He} subsequently constructs an equal-cell nonconvergent example with a single deterministic node permutation (a half-rotation at arity $2^{48}$), and treats deterministic nonarithmetic-weight fibres. That earlier negative example is explicitly credited. Our result concerns a different, natural family, all sufficiently large arities under uniformly random node permutations, and identifies its entire asymptotic periodic profile in the large-arity limit.
+
+\begin{theorem}
+Let $A_d(t)$ denote the deterministic log-periodic limit in base $d$ of $H_n(\mu_d)/n$, with period one and normalization in nats. Then
+\[
+ \lim_{d\to\infty}\sup_{0\le t\le1}
+     \left|\frac{A_d(t)}{\ln d}-\min(t,1-t)\right|=0.
+ \tag{1}
+\]
+In particular for every sufficiently large integer $d$ the function $A_d$ is nonconstant, and $H_n(\mu_d)/n$ fails to converge almost surely. More precisely
+\[
+ \max_t A_d(t)-\min_t A_d(t)\sim\tfrac12\ln d,
+ \qquad
+ \int_0^1A_d(t)\,dt\sim\tfrac14\ln d.
+\]
+For every fixed nonzero integer $r$, its Fourier coefficient divided by $\ln d$ tends to $-1/(\pi^2r^2)$ if $r$ is odd and zero if $r$ is even.
+\end{theorem}
+
+We will derive the needed periodic representation directly, for clarity and to obtain uniform control as $d$ changes. Throughout, assertions involving convergence of the sample-size parameter for fixed $d$ are distinguished from the subsequent limit as the arity $d$ tends to infinity.
+
+\section{Entropy of uniform subsets of a random permutation}
+For integers $1\le k\le d$, let $\Pi$ be uniform in $S_d$. Conditional on $\Pi$, choose a uniform $k$-subset of positions, and form its induced pattern. Write $E_{d,k}$ for the expected conditional Shannon entropy of this pattern, expectation over $\Pi$. Then
+\[
+ E_{d,k}\le\min\{\ln(k!),\,\ln\binom dk\}
+          \le k\min\{\ln k,\,\ln(d/k)+1\}. \tag{2}
+\]
+The next lower bound has an absolute error term linear in $k$.
+
+\begin{lemma}
+For all $1\le k\le d$ there is an absolute constant $C$ such that
+\[
+ E_{d,k}\ge k\min\{\ln k,\ln(d/k)\}-Ck.
+ \tag{3}
+\]
+Consequently, uniformly when $\ln k/\ln d$ belongs to a fixed compact subinterval of $(0,1)$,
+\[
+ \frac{E_{d,k}}{k\ln d}
+ =\min\!\left(\frac{\ln k}{\ln d},
+                   1-\frac{\ln k}{\ln d}\right)+o(1).
+ \tag{4}
+\]
+\end{lemma}
+\begin{proof}
+Given $\Pi$, let $A,B$ be independent uniform $k$-subsets of positions. The probability that their induced patterns agree, conditional on $\Pi$, is the collision probability of the pattern law. Its Shannon entropy is at least minus the logarithm of this probability, by Jensen's inequality applied to the realized pattern probability. Taking expectation and using Jensen again yields
+\[
+ E_{d,k}\ge-\ln\Pr(\operatorname{pat}_{\Pi}(A)
+                       =\operatorname{pat}_{\Pi}(B)).
+ \tag{5}
+\]
+Generate the uniform permutation by independent continuous uniform marks on the $d$ positions, ranking their values. Conditional on $A,B$ of intersection size $r$, reveal the marks at all positions in $A$. The required pattern is now fixed. If the two patterns are to agree, in particular the relative order of the $k-r$ marks in $B\setminus A$ must equal one prescribed order obtained by restricting the required pattern to their positions in $B$. These marks remain independent and continuous with uniform relative order. The conditional collision probability is therefore at most $1/(k-r)!$, uniformly in the revealed marks.
+
+For the overlap distribution itself,
+\[
+ \Pr(|A\cap B|=r)\le\binom kr(k/d)^r.
+\]
+Indeed for each prescribed $r$-subset of $A$ the chance it belongs to $B$ is $(k)_r/(d)_r\le(k/d)^r$, and the union bound even controls overlap at least $r$. Thus
+\[
+ \Pr(\operatorname{pat}_{\Pi}(A)=\operatorname{pat}_{\Pi}(B))
+ \le\sum_{r=0}^k \binom kr(k/d)^r/(k-r)!.
+ \tag{6}
+\]
+For $0\le m\le k$, the elementary factorial bound gives
+$\ln(m!)\ge m\ln k-C_0k$: for $m>0$ use
+$\ln(m!)\ge m\ln m-m$ and
+$(m/k)\ln(m/k)\ge-1/e$; the case $m=0$ is immediate. Also $\binom kr\le2^k$. Each summand in (6) is consequently at most
+\[
+ \exp(C_1k)
+ \exp[-r\ln(d/k)-(k-r)\ln k]
+ \le\exp[C_1 k-k\min(\ln k,\ln(d/k))].
+\]
+Absorbing the factor $k+1$ from the sum into the absolute linear error and applying (5) proves (3). The uniform statement (4) follows by sandwiching (2)--(3), with error $O(1/\ln d)$.
+\end{proof}
+
+\section{The mean entropy toll at the first level}
+Let $y_{d,n}=\mathbb E H_n(\mu_d)$, where the expectation is over the environment of independent node permutations. At the first level let $C=(C_1,\ldots,C_d)$ be the occupancy counts of the $d$ cells in an iid sample of size $n$. Conditional on the environment, the vector $C$ is multinomial with equal probabilities $1/d$. Given this vector, the global sampled permutation is in bijection with its tuple of internal sampled patterns, because the coordinate order of the occupied cells is fixed by the root permutation, and their counts identify the separate consecutive position and value blocks. These internal samples are conditionally independent. Let $z_{d,n}$ be the expectation over the environment of the mutual information between the global sampled pattern and $C$ (the mutual information is taken conditionally on the fixed environment). Then, with $K\sim\operatorname{Bin}(n,1/d)$,
+\[
+ y_{d,n}=z_{d,n}+d\,\mathbb E y_{d,K},
+ \qquad z_{d,0}=z_{d,1}=0. \tag{7}
+\]
+This is the source's first-level entropy identity, before rearranging the self-term; its $\rho_n$ in equal-cell notation is $z_{d,n}/(1-d^{1-n})$ for $n\ge2$. The upper bounds
+\[
+ 0\le z_{d,n}\le
+     \min\!\left\{\ln(n!),\,\ln\binom{n+d-1}{d-1}\right\}
+ \tag{8}
+\]
+follow because mutual information is bounded by the entropy of either variable, and the possible occupancy vectors are the weak compositions of $n$ into $d$ parts.
+
+For every $n\ge1$,
+\[
+ d\,\mathbb E y_{d,K}
+ \le d\,\mathbb E[K(K-1)]
+ = n(n-1)/d,
+ \tag{9}
+\]
+using $y_{d,k}\le\ln(k!)\le k(k-1)$ for all $k$. In the regime $n/d\to0$ this is negligible relative to $n\ln d$.
+
+We lower-bound $y_{d,n}$ by discarding repeated cell occupancies. Let $J$ be the number of occupied first-level cells in the sample. Choose one sampled point per occupied cell, for instance the one earliest in first-coordinate ordering, and form their subpattern $D$. Conditional on the environment, this subpattern has a law depending only on the root permutation and the set of occupied cells; it does not depend on the internal positions of the chosen points. Conditional on $J=k$, the occupied cells form a uniform $k$-subset of the $d$ cells by exchangeability of the uniform cell labels.
+
+The random subpattern $D$ can be recovered from the full sampled permutation and the subset of retained positions (in first-coordinate order). The latter has at most $2^n$ possibilities, including all possible cardinalities. Therefore conditional on the environment,
+\[
+ H(D)\le H_n(\mu_d)+n\ln2.
+\]
+On the other hand conditioning on $J$ only decreases entropy, and the conditional law is exactly the uniform-subset pattern distribution of the root permutation at that size. Average over the environment, whose root permutation is uniform in $S_d$ independently of $J$, to deduce
+\[
+ y_{d,n}\ge\mathbb E E_{d,J}-n\ln2. \tag{10}
+\]
+The number of repeated cell labels is bounded above by the number of equal-label pairs. Hence $\mathbb E(n-J)\le n(n-1)/(2d)$. Combining this with (4), (8)--(10) gives the following.
+
+\begin{lemma}
+Write $\alpha_{d,n}=\ln n/\ln d$. Uniformly for $\alpha_{d,n}$ in any fixed compact subinterval of $(0,1)$,
+\[
+ \frac{z_{d,n}}{n\ln d}
+  \longrightarrow \min(\alpha_{d,n},1-\alpha_{d,n})
+ \quad\text{in the sense that their difference tends to zero}.
+ \tag{11}
+\]
+\end{lemma}
+\begin{proof}
+For the lower bound fix $\delta>0$ and assume $\delta\le\alpha_{d,n}\le1-\delta$. By Markov's inequality, with probability at least $1-\tfrac12d^{-\delta/2}$ one has $J\ge(1-d^{-\delta/2})n$. On that event $J/n\to1$ uniformly and $\ln J/\ln d-\alpha_{d,n}\to0$ uniformly. Equation (4) therefore gives $\mathbb E E_{d,J}/(n\ln d)\ge\min(\alpha_{d,n},1-\alpha_{d,n})-o(1)$, using nonnegativity off the event. Subtract (10)'s $n\ln2$ cost and (9)'s intra-cell term, both $o(n\ln d)$, then apply (7). For the upper bound, the first term in (8) is at most $n\ln n$ and the second is at most $n[1+\ln(1+d/n)]$. Dividing by $n\ln d$ gives the upper expression plus $o(1)$ uniformly on the compact subinterval.
+\end{proof}
+
+\section{Log-periodic representation}
+For fixed $d$, introduce
+\[
+ Y_d(x)=\mathbb E y_{d,N},\quad Z_d(x)=\mathbb E z_{d,N},
+ \quad N\sim\operatorname{Pois}(x),\qquad
+ g_d(x)=Z_d(x)/x\quad(x>0).
+\]
+Poisson thinning in (7) gives the exact identity
+\[
+ Y_d(x)=Z_d(x)+d\,Y_d(x/d).
+\]
+Put $f_d(x)=Y_d(x)/x$. Since $0\le y_{d,n}\le n(n-1)$, $f_d(x)\le x$ and in particular $f_d(x)\to0$ as $x\downarrow0$. Iterating the identity therefore gives
+\[
+ f_d(x)=\sum_{j=0}^\infty g_d(xd^{-j}). \tag{12}
+\]
+At small $x$, (8) also gives $Z_d(x)\le x^2$, and $g_d(x)\le x$. At large $x$ we have
+\[
+ Z_d(x)\le (d-1)\left[1+
+      \ln\!\left(1+\frac{x}{d-1}\right)\right]
+ \tag{13}
+\]
+by (8), the standard binomial estimate $\ln\binom{n+d-1}{d-1}\le(d-1)[1+\ln(1+n/(d-1))]$, and concavity of the logarithm. Thus for fixed $d$ the bilateral series
+\[
+ A_d(t)=\sum_{j\in\mathbb Z} g_d(d^{t+j})
+ \tag{14}
+\]
+converges uniformly for $t\in[0,1]$, and yields a continuous periodic function. By (12), taking $x=d^{k+t}$ and $k\to\infty$ gives $f_d(x)\to A_d(t)$ uniformly on that interval.
+
+For clarity, this Poissonized deterministic limit is the same as the mean-sample limit without Poissonization. For every fixed permuton with nonatomic marginals the adjacent-size entropy difference is bounded by $\ln(n+1)$ in absolute value. To prove this, use an iid $(n+1)$-sample and distinguish the last sampled label. Its position rank $I$ is conditionally uniform on $\{1,\ldots,n+1\}$ given the full unlabeled pattern, by exchangeability, so adjoining $I$ increases its entropy by $\ln(n+1)$. Deleting the marked point gives the $n$-sample pattern, whereas conversely the old pattern together with the insertion position rank and insertion value rank specifies the full pattern and the mark. Thus
+\[
+ H_n\le H_{n+1}+\ln(n+1),
+ \qquad
+ H_{n+1}+\ln(n+1)\le H_n+2\ln(n+1).
+\]
+Averaging over the environment shows that $|y_{d,n+1}-y_{d,n}|\le\ln(n+1)$. For $n=\lfloor x\rfloor$ and $N\sim\operatorname{Pois}(x)$,
+\[
+ |Y_d(x)-y_{d,n}|
+ \le\mathbb E[|N-n|\ln(1+\max(N,n))]
+ =O(\sqrt x\ln(x+2)).
+\]
+Here Cauchy--Schwarz, $\mathbb E(N-n)^2=O(x+1)$ and the bound
+$\ln(1+x+N)\le\ln(1+x)+N/(1+x)$ justify the final estimate. Dividing by $x$ makes the difference $o(1)$. The replacement of the denominator $x$ by $\lfloor x\rfloor$ also makes an $o(1)$ difference, for example by $y_{d,n}\le n\ln n$. Hence $y_{d,\lfloor d^{k+t}\rfloor}/\lfloor d^{k+t}\rfloor\to A_d(t)$ uniformly on $[0,1]$. Formula (14) agrees with the periodic representation implicit in Maga's Fourier theorem; if desired its Fourier coefficients follow directly by the Mellin substitution $x=d^{t+j}$, giving
+$(\ln d)^{-1}\sum_{n\ge2}z_{d,n}\Gamma(n-1-2\pi i r/\ln d)/n!$.
+
+\section{Almost-sure replacement of the mean for fixed arity}
+We include the concentration argument to ensure that the deterministic periodic profile just obtained corresponds to the same quenched entropy as in the source. For each fixed $d$, there exists $K_d<\infty$ such that
+\[
+ H_n(\mu_d)\le K_dn
+ \tag{15}
+\]
+for every realization and all $n$. To see this, encode each sampled point by its successive $d$-adic first-coordinate cell indices. The points have distinct first coordinates almost surely, so their finite branching trie up to separation is well-defined. Suppress unary paths; in the resulting plane rooted tree with $n$ leaves there are at most $n-1$ internal nodes, each of arity between two and $d$. At each internal node record the permutation of its occupied children induced by that node's labeling, at most $d!$ choices. These data determine the sampled permutation recursively by concatenation of the children ordered in each coordinate. The number of ordered rooted tree shapes on at most $2n-1$ vertices is at most exponentially many in $n$ (the Catalan enumeration, bounded by a geometric sum of $4^m$), and so is the number of possible labelings. This yields an exponential support bound and proves (15).
+
+Now choose a depth $l_n$ with $m=d^{l_n}$ between $\sqrt n/d$ and $\sqrt n$. Conditioning on the occupancy counts across these $m$ disjoint depth cells, exactly the same entropy identity used in (7) holds for each fixed realization. Its count mutual information is bounded by
+$\ln\binom{n+m-1}{m-1}=O(m\ln(n+1))=o(n)$.
+The remaining term is a sum of $m$ independent random functions of the independent descendant environments,
+\[
+ \sum_{j=1}^m V_j,\qquad
+ V_j=\mathbb E_{\operatorname{Bin}(n,1/m)}
+                    H_K(\mu_d^{(j)}),
+\]
+with $0\le V_j\le K_d n/m$ by (15). The permuton of each rooted descendant is distributed exactly as $\mu_d$ and is independent of the others. The word of cell positions at depth $l_n$, determined by ancestors, does not enter these individual entropy terms, since the given counts and the local patterns determine the full pattern for that fixed ancestor configuration. Hoeffding's inequality yields, for each $\epsilon>0$ and all sufficiently large $n$,
+\[
+ \Pr(|H_n(\mu_d)-y_{d,n}|>\epsilon n)
+       \le2\exp(-c_{d,\epsilon}m).
+\]
+The bounded count-information terms have been absorbed using their $o(n)$ uniform bound, and the probability here is over the random environment. Since $m$ is a positive fixed-$d$ multiple of $\sqrt n$ up to constants, the bound is summable in $n$. Borel--Cantelli gives $[H_n(\mu_d)-y_{d,n}]/n\to0$ almost surely. This reproduces the source's fixed-arity mean-to-quenched step, and, combined with the deterministic limit just derived, identifies (14) as the almost-sure log-periodic profile in the statement.
+
+\section{Large arity: a triangular limit on the entire period}
+It remains to prove (1), which is the new nonconstancy result. We begin by showing that all terms in (14) except $j=0$ have sum $O(1)$ uniformly in $d\ge2$ and $t\in[0,1]$.
+
+For $j\le-1$, $g_d(d^{t+j})\le d^{t+j}$ from the small-$x$ quadratic bound, and
+$\sum_{j\le-1}d^{t+j}\le2$ uniformly. For $j\ge1$, we have $x=d^{t+j}\ge d$. Equation (13) gives
+\[
+ g_d(x)\le C\frac d x(1+\ln(x/d)).
+\]
+The sum over $j\ge1$ is bounded by a fixed constant: its first term is at most
+$C d^{-t}(1+t\ln d)\le C$, and the remaining terms are bounded by the summable geometric series of $d^{1-j-t}[1+(j+t-1)\ln d]$. More explicitly for $j\ge2$ their sum is at most
+$C\sum_{k\ge1}d^{-k}(1+(k+1)\ln d)=O(1)$ uniformly in $d\ge2$.
+Hence
+\[
+ \sup_{0\le t\le1}|A_d(t)-g_d(d^t)|\le C. \tag{16}
+\]
+
+For the middle term, useful upper bounds, valid for all $x>0$, are
+\[
+ g_d(x)\le\min\{\ln(1+x),\,1+\ln(1+d/x)\}. \tag{17}
+\]
+For the first use (8) and $\ln(n!)\le n\ln n$, then the Poisson size-bias identity gives
+$\mathbb E[N\ln N]/x=\mathbb E\ln(1+\operatorname{Pois}(x))\le\ln(1+x)$.
+For the second use $\ln\binom{n+d-1}{n}\le n[1+\ln(1+d/n)]$, valid for $n\ge1$ and extended by zero at $n=0$. The function $n\mapsto n\ln(1+d/n)$ is concave on the positive reals with continuous value zero at zero (its second derivative is negative), so Jensen's inequality yields the second asserted bound. In particular, at $x=d^t$,
+\[
+ 0\le\frac{g_d(d^t)}{\ln d}
+ \le \min(t,1-t)+O(1/\ln d)
+ \quad(0\le t\le1)
+ \tag{18}
+\]
+with uniform constants, using $\ln(1+d^s)\le s\ln d+\ln2$ for $s\ge0$.
+
+For any fixed $\delta>0$ and $\delta\le t\le1-\delta$, we claim that
+\[
+ \frac{g_d(d^t)}{\ln d}
+ =\min(t,1-t)+o(1)
+ \quad\text{uniformly on this compact subinterval}. \tag{19}
+\]
+Indeed Poisson size bias gives the exact identity
+\[
+ \frac{g_d(x)}{\ln d}
+ =\mathbb E\left[
+       \frac{z_{d,N'+1}}{(N'+1)\ln d}\right],
+ \qquad N'\sim\operatorname{Pois}(x).
+\]
+For $x=d^t\ge d^\delta$, with uniformly tending-to-one probability $N'+1$ is within relative $o(1)$ of $x$, e.g. by Chebyshev with relative tolerance $d^{-\delta/4}$. On that event
+$\alpha_{d,N'+1}-t\to0$ uniformly, and the compact interval asymptotic in (11), applied on the slightly enlarged interval $[\delta/2,1-\delta/2]$, gives the required integrand approximation. Off the event, (8) and the binomial-count bound give
+$0\le z_{d,n}/(n\ln d)\le [1+\ln(1+d)]/\ln d=O(1)$ for every $n\ge1$. Thus its contribution vanishes uniformly. This proves (19).
+
+To extend uniform convergence to the endpoints, on $t\in[0,\delta]\cup[1-\delta,1]$ the triangular function is at most $\delta$ and (18) bounds the normalized middle term between zero and that triangular value plus $O(1/\ln d)$. Their difference is therefore at most $\delta+O(1/\ln d)$ in absolute value. First fix $\delta$ to apply (19), and then let $\delta\downarrow0$. This proves uniform convergence of the normalized middle term to the triangular function. Equation (16) transfers it to $A_d$ itself, proving (1).
+
+The amplitude and mean assertions follow from uniform convergence on a period and the maximum $1/2$, minimum zero and mean $1/4$ of the triangular function. The nonzero fixed Fourier coefficients of this function are elementary: symmetry about $1/2$ makes them real, and twice the integral of $t\cos(2\pi r t)$ from zero to $1/2$ is $[(-1)^r-1]/(2\pi^2r^2)$, which is $-1/(\pi^2r^2)$ for odd $r$ and zero for even $r$. The uniform convergence proves the stated coefficient limits. In particular the amplitude is positive for all sufficiently large integer $d$. Almost surely the sample entropy follows that deterministic periodic profile for each fixed $d$, by the preceding sections, so the nonconstant profiles imply nonconvergence.
+
+\section{Priority and limitations}
+Maga's original equal-cell family, deterministic asymptotic log-periodicity and first-level entropy decomposition are all prior and have been used or reproved for clarity, not claimed as new. He \cite{He} already supplies a deterministic-node equal-cell counterexample to convergence and distinguishes that example from classification of all node laws. Our uniform node-permutation family in every sufficiently large arity is distinct, and (1) identifies its entire large-arity oscillation profile, rather than just demonstrating that it oscillates. Direct comparison on December 25, 2026 of He WRS-P005428-v1 (Section 4, equal-cell half-rotation at arity $2^{48}$) found no such uniform-label asymptotic. Indexed searches for equal-cell sampling entropy, uniform node permutations and the periodic limit identify the cited works; priority beyond those comparisons remains provisional. We do not prove oscillation for every nondegenerate $F$, for binary uniform node permutations, or give a numerical minimum arity.
+
+\begin{thebibliography}{9}
+\bibitem{Maga} B. Maga, On the Sampling Entropy of Permutons, Random Structures Algorithms 68 (2026), e70086, DOI 10.1002/rsa.70086; arXiv:2503.18518, Theorems 1.5--1.6, Question 1.7.
+\bibitem{He} Z. He, Permuton sampling entropy: explicit deterministic fibres with a linear limit and an equal-cell counterexample, World Research State WRS-P005428-v1, December 10, 2026, DOI 10.5281/zenodo.25031941. \url{https://worldresearchstate.com/research/papers/WRS-P005428/v/1/}.
+\end{thebibliography}
+\end{document}

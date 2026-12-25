@@ -10,6 +10,36 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: ranked selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
+## [Makowsky–Ravve–Blanchard real-root normalization: negative answer and ratio-field characterization](Graph-Theory/Makowsky-Ravve-Blanchard-Prefactor-Equivalence-Real-Zeros-Ratio-Fields-20261225/README.md)
+
+**Status:** Candidate theorem; independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate negative answer to the 2014 prefactor-equivalence real-root normalization question, even allowing local analytic substitutions, using ordinary independence polynomials of three five-vertex trees. Exact Lüroth ratio-field criterion for local analytic finite similarity classes and real rational criterion via gcd, no global analytic or integer-coefficient equivalence claim.
+
+[Manuscript PDF](Graph-Theory/Makowsky-Ravve-Blanchard-Prefactor-Equivalence-Real-Zeros-Ratio-Fields-20261225/paper.pdf) · [Audit 1](Graph-Theory/Makowsky-Ravve-Blanchard-Prefactor-Equivalence-Real-Zeros-Ratio-Fields-20261225/AUDIT-1.md) · [Audit 2](Graph-Theory/Makowsky-Ravve-Blanchard-Prefactor-Equivalence-Real-Zeros-Ratio-Fields-20261225/AUDIT-2.md)
+
+## [Maga random hierarchical permutons: exact large-arity triangular entropy profile](Combinatorics/Maga-Uniform-Equal-Cell-Large-Arity-Sampling-Entropy-Triangular-Limit-20261225/README.md)
+
+**Status:** Candidate theorem; independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate stronger uniform random node result: for equal-cell arity d tending large, log-periodic rate profile divided by log d converges uniformly to the tent min(t,1−t), with nonzero amplitude and Fourier coefficients, proving nonconvergence for all sufficiently large d in this family. He already gave deterministic half-rotation counterexample; no first-disproof or arbitrary nondegenerate F claim.
+
+[Manuscript PDF](Combinatorics/Maga-Uniform-Equal-Cell-Large-Arity-Sampling-Entropy-Triangular-Limit-20261225/paper.pdf) · [Audit 1](Combinatorics/Maga-Uniform-Equal-Cell-Large-Arity-Sampling-Entropy-Triangular-Limit-20261225/AUDIT-1.md) · [Audit 2](Combinatorics/Maga-Uniform-Equal-Cell-Large-Arity-Sampling-Entropy-Triangular-Limit-20261225/AUDIT-2.md)
+
+## [Akbari–Oboudi distinct-root conjecture: sharp general hitting-set polynomial theorem](Graph-Theory/Akbari-Oboudi-Alikhani-Hitting-Set-Distinct-Root-Conjecture-20261225/README.md)
+
+**Status:** Candidate theorem; independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate complete affirmative answer to Alikhani survey Conjecture 5 attributed to Akbari–Oboudi, strengthened by a sharp general hitting-set theorem: min constraint size r gives ≥r distinct roots excluding −1 and ≥2max(0,ceil((r−2)/2)) distinct nonreal roots. Edge cover, domination and total domination simultaneous, earlier multiplicity-counted bounds credited. No claim on separate radius/real-root cycles conjectures.
+
+[Manuscript PDF](Graph-Theory/Akbari-Oboudi-Alikhani-Hitting-Set-Distinct-Root-Conjecture-20261225/paper.pdf) · [Audit 1](Graph-Theory/Akbari-Oboudi-Alikhani-Hitting-Set-Distinct-Root-Conjecture-20261225/AUDIT-1.md) · [Audit 2](Graph-Theory/Akbari-Oboudi-Alikhani-Hitting-Set-Distinct-Root-Conjecture-20261225/AUDIT-2.md)
+
+## [KP split-game criterion and sign-cube embedding — actual Lean component](Geometry/Kaibel-Pokutta-Extremal-Simplicial-Cube-Polytopes-Growth-Game-Defects-20261225/formal/README.md)
+
+Actual finite exposed-maximizer count iff one-sided game criterion, exact vertical normalization, cube free-sum linear inverse and sign/antipodal mapping. Geometric simplex affine realization, facets/polarity, defect enumeration remain mathematical.
+
+[Lean source](Geometry/Kaibel-Pokutta-Extremal-Simplicial-Cube-Polytopes-Growth-Game-Defects-20261225/formal/KPGame.lean) · [Receipt](Geometry/Kaibel-Pokutta-Extremal-Simplicial-Cube-Polytopes-Growth-Game-Defects-20261225/formal/LEAN-RECEIPT.md)
+
 ## [Conditioned Galton–Watson trees: all-degree depth and weighted pair-distance joint law](Probability/Conditioned-Galton-Watson-All-Degree-Depth-and-Weighted-Pair-Contrasts-20261225/README.md)
 
 **Status:** Candidate theorem; independent internal mathematical reviews passed; external review and research priority unconfirmed.
