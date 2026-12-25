@@ -1,0 +1,5 @@
+# Kaul–Mudrock: minimum DP color function need not be eventually polynomial
+
+**Two independent internal cold audits passed; candidate full negative answer; priority and external peer review provisional.** A connected 13-vertex graph with triangle complex the real projective plane has distinct eventual even and odd polynomial DP color functions. The proof exploits permutation holonomy, a quantitative finite-presentation repair lemma forcing sufficiently large optimal covers to be flat, and an exact inclusion–exclusion degree comparison. The minimum (not the already known dual maximum) is eventually parity dependent. It answers [2019 Question 7](https://arxiv.org/abs/1904.07697) and the fundamental unrestricted question reiterated in [2026 Question 2](https://arxiv.org/abs/2608.02335); the bipartite affirmative result is not contradicted. The exact minimum order of a counterexample is not claimed.
+
+[PDF](paper.pdf) · [LaTeX](paper.tex) · [audited source](audited.tex) · [audit 1](audit1.md) · [audit 2](audit2.md).

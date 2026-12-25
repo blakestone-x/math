@@ -1,0 +1,210 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\begin{document}
+\title{The DP color function need not be eventually polynomial: a thirteen-vertex projective-plane counterexample}
+\author{Blake Stone (AI-assisted mathematical candidate)}
+\date{December 25, 2026}
+\maketitle
+\begin{abstract}
+Kaul and Mudrock asked whether the minimum number of correspondence colorings of every finite graph is eventually a polynomial in the number of colors. We give a negative answer using the thirteen-vertex graph obtained from the antipodal quotient of the barycentric subdivision of the octahedron. Its triangle-filled complex is the real projective plane, and its shortest homotopically nontrivial cycles have length four. A quantitative repair argument forces every sufficiently large optimal full cover to have trivial triangle holonomy. Such covers are governed by permutation involutions, whose minimum possible number of fixed points is zero for even numbers of colors and one for odd numbers. After a finite inclusion--exclusion comparison, the minimum DP color function is exactly one polynomial on sufficiently large even integers and a different polynomial on sufficiently large odd integers. This is a topological mechanism for eventual quasipolynomiality, and a candidate full negative answer to the original unrestricted question, including Question 2 in the 2026 bipartite DP color function paper.
+\end{abstract}
+
+\section{Source and statement}
+For a finite simple graph $G$ and a positive integer $q$, a full $q$-fold correspondence cover can be described by assigning the local color set $[q]$ at each vertex and a permutation $\alpha_{uv}:[q]\to[q]$ to each oriented edge, with $\alpha_{vu}=\alpha_{uv}^{-1}$. A choice of one color $x_v$ at each vertex is a correspondence coloring if
+\[
+ x_v\ne \alpha_{uv}(x_u)\quad\text{for every edge }uv.
+\]
+The minimum number of such colorings over all covers is the DP color function $P_{\rm DP}(G,q)$. In the usual definition a cover permits partial matchings between adjacent color lists. For the minimum count it suffices to use full matchings, because every partial matching between two equal finite sets extends to a bijection, and adding forbidden pairs cannot increase the number of valid choices. Thus our definition gives the same minimum.
+
+The question of eventual polynomiality was posed by Kaul and Mudrock in \cite[Question 7, Section 1.4, PDF p.5 of arXiv v3]{KM}, introduced in 2019 and published in 2021. The 2024 article \cite{HK} proves it for graphs with a feedback vertex set of size one. It is stated explicitly as Question 2 in Kaul--Mudrock--Sharma--Ullyot \cite[Section 1.2, Question 2]{KMSU}, August 2026: is there for every graph a polynomial that agrees with $P_{\rm DP}(G,q)$ for all sufficiently large positive integers $q$? Their Theorem 3 proves this for all bipartite graphs. We construct a nonbipartite counterexample.
+
+Let $K(G)$ denote the two-dimensional simplicial complex formed by the vertices, edges and all triangles of $G$; thus every graph 3-cycle is filled by a triangular face. Homotopy classes of edge loops are taken in this complex.
+
+\begin{theorem}\label{general}
+Suppose $G$ is finite, connected and simple, $\pi_1(K(G))\cong\mathbb Z/2\mathbb Z$, and there exists a simple 4-cycle representing the nonidentity element of the fundamental group. Then there are two distinct polynomials $p_{\rm even},p_{\rm odd}\in\mathbb Z[q]$ and an integer $q_0$ depending only on $G$ such that for every integer $q\ge q_0$,
+\[
+ P_{\rm DP}(G,q)=
+ \begin{cases}p_{\rm even}(q),&q\text{ even},\\
+ p_{\rm odd}(q),&q\text{ odd}.
+ \end{cases}
+\]
+If $n=|V(G)|$ and $a$ is the number of non-nullhomotopic (nonidentity homotopy class) unordered 4-cycles in $G$, counted as edge sets, then
+\[
+ p_{\rm odd}(q)-p_{\rm even}(q)=a q^{n-4}+O(q^{n-5}),
+ \qquad a>0.
+\]
+The remainder is a polynomial of degree at most $n-5$, with the convention that a negative degree bound means the zero polynomial.
+\end{theorem}
+
+\begin{corollary}\label{explicit}
+There is a connected simple graph on thirteen vertices satisfying the hypotheses of Theorem~\ref{general}. In particular Question 2 of \cite{KMSU}, and the original eventual polynomiality question of \cite{KM}, have a negative answer. The DP color function of this graph is eventually quasipolynomial of period two, but not eventually a polynomial.
+\end{corollary}
+
+\section{Covers and triangle defect}
+Fix a graph $G$ as in Theorem~\ref{general}, and a rooted spanning tree $T$. Relabeling colors by an arbitrary permutation independently at each vertex does not change the count of correspondence colorings. Following $T$ from the root defines a relabeling for which every tree-edge permutation is the identity. We henceforth work in such a gauge.
+
+When forming products along walks, use the group multiplication convention for permutations that applies the first permutation in the word first; equivalently this is the usual opposite-composition convention. The group is isomorphic to the usual symmetric group. Thus the holonomy of a walk is the ordered product of its edge permutations. Reversing a walk inverts holonomy. Identity tree edges allow each non-tree edge, oriented arbitrarily, to be treated as a generator of the free group of edge loops in the graph. For each triangle $C$ choose either orientation and one starting vertex and let $r_C$ be its word in these generators, with tree edges omitted. Call a cover \emph{flat} if the holonomy of every triangle is the identity.
+
+Write $d(\sigma,\tau)$ for the unnormalized Hamming distance on permutations of $[q]$. It is invariant under left and right multiplication, inversion is an isometry, and consequently
+\[
+ d(\sigma_1\cdots \sigma_\ell,\tau_1\cdots\tau_\ell)
+ \le\sum_{j=1}^{\ell}d(\sigma_j,\tau_j).
+ \tag{1}
+\]
+For a cover $\alpha$ in the tree gauge let its total triangle defect be
+\[
+ D(\alpha)=\sum_{C\ {\rm triangle}}d(\alpha(r_C),1).
+ \tag{2}
+\]
+Because changing the starting vertex conjugates holonomy and changing orientation inverts it, the summands are independent of those choices. The cover is flat exactly when $D(\alpha)=0$.
+
+\begin{lemma}\label{repair}
+There is a finite constant $L$ depending only on $G$ and $T$, not on the number of colors $q$, such that every full cover $\alpha$ in the tree gauge can be replaced by a flat cover $\beta$ in that gauge satisfying
+\[
+ \sum_{e\in E(G)}d(\alpha_e,\beta_e)\le L D(\alpha),
+ \tag{3}
+\]
+where one orientation is used for each edge.
+\end{lemma}
+\begin{proof}
+Collapsing the spanning tree gives the standard edge-loop presentation of $\pi_1(K(G))$: one generator for each chord and one relator $r_C$ for each filled triangle. In more detail the graph has free fundamental group after the tree collapse, and attaching each triangular disk kills precisely the normal closure of its boundary word, by the van Kampen theorem. By hypothesis this presentation gives the cyclic group of order two. Let $w$ be any fixed word representing its nonidentity element, and for each chord generator $e$ let $\chi_e\in\{0,1\}$ record the class of $e$ in that quotient.
+
+The finitely many words $w^2$ and $e w^{-\chi_e}$ all lie in the normal closure of the $r_C$. Fix for each of them, once and for all, an expression as a finite product of conjugates of $r_C$ or $r_C^{-1}$. These expressions exist by the definition of a normal closure: the subgroup generated by all such conjugates consists of finite products and is already normal. All word lengths and numbers of factors in these expressions therefore depend only on the fixed presentation, not on a permutation assignment or $q$.
+
+Set $P=\alpha(w)$. Since inversion and conjugation preserve Hamming distance from the identity, (1)--(2) imply
+\[
+ d(P^2,1)\le L_0 D(\alpha),\qquad
+ d(\alpha_e,P^{\chi_e})\le L_eD(\alpha)
+ \tag{4}
+\]
+for fixed finite constants $L_0,L_e$ equal, for example, to the respective total numbers of conjugated relator factors. The second inequality uses invariance under right multiplication by $P^{\chi_e}$.
+
+A permutation $P$ is an involution exactly when all its cycles have length at most two. The points where $P^2$ differs from the identity are precisely those in cycles of $P$ of length at least three. Replace $P$ by the permutation $Q$ that agrees with $P$ on its cycles of length one or two, and fixes every point in each longer cycle. This is an involution, allowing the identity as a special case, and
+\[
+ d(P,Q)=d(P^2,1)\le L_0D(\alpha).
+\]
+Define $\beta_e=Q^{\chi_e}$ on each chord and the identity on each tree edge, and inverses in the opposite orientations. This assignment factors through $\mathbb Z/2\mathbb Z$, so every triangle word evaluates to identity. It is a flat cover. The bound (3) follows from (4) and the triangle inequality with
+$L=\sum_{e\notin T}(L_e+L_0)$.
+\end{proof}
+
+\section{Why a minimum cover is flat at large $q$}
+For an edge subset $S\subseteq E(G)$ let $c(S)$ be the number of components of the spanning subgraph $(V(G),S)$ counting isolated vertices. Let $N_\alpha(S)$ be the number of assignments satisfying all the forbidden equalities on $S$, i.e.,
+\[
+ x_v=\alpha_{uv}(x_u)\quad(uv\in S).
+\]
+Inclusion--exclusion gives the number of valid colorings as
+\[
+ P_\alpha(q)=\sum_{S\subseteq E(G)}(-1)^{|S|}N_\alpha(S).
+ \tag{5}
+\]
+If $S$ is a forest, then $N_\alpha(S)=q^{c(S)}$ independently of the cover, since a color at one vertex of each component determines all its colors by the tree's unique paths. For a general $S$ this argument along a spanning forest shows $N_\alpha(S)\le q^{c(S)}$.
+
+\begin{lemma}\label{perturb}
+If $\alpha,\beta$ are two full covers and $D'=\sum_{e\in E(G)}d(\alpha_e,\beta_e)$, then for every nonempty $S\subseteq E(G)$,
+\[
+ |N_\alpha(S)-N_\beta(S)|\le 2D'q^{c(S)-1}.
+ \tag{6}
+\]
+\end{lemma}
+\begin{proof}
+Consider assignments satisfying all equalities for $\alpha$ on $S$ but not for $\beta$ there. Some oriented edge $uv\in S$ has $x_u$ in the set of points where $\alpha_{uv}$ and $\beta_{uv}$ differ, of cardinality $d(\alpha_{uv},\beta_{uv})$. For each such fixed value at $u$, along a spanning tree of its component all other colors are uniquely determined by the $\alpha$ equalities. Remaining components each have at most $q$ possible root colors. A union bound over the changed edges of $S$ bounds the number of these assignments by $D' q^{c(S)-1}$. The reverse difference of assignment sets is bounded in exactly the same way using the $\beta$ equalities and the same disagreement sets. Adding the bounds proves (6).
+\end{proof}
+
+Now fix a nonflat cover $\alpha$ and choose $\beta$ from Lemma~\ref{repair}. Write $D=D(\alpha)>0$. The terms for forests in (5) cancel between the two covers. For $S$ consisting of the three edges of one triangle $C$ and no other edge, the root color in its nontrivial component must be fixed by the holonomy:
+\[
+ N_\alpha(S)=(q-d(\alpha(r_C),1))q^{n-3},\qquad
+ N_\beta(S)=q^{n-2}.
+\]
+The sign of a triangle term is negative, so the sum of these differences in $P_\alpha-P_\beta$ is exactly $Dq^{n-3}$. Any other cyclic edge subset has rank $n-c(S)\ge3$. To see this, a cyclic simple graph component has at least three vertices; if rank is only two it must consist of exactly a triangle on three vertices and isolated vertices elsewhere. Thus all remaining terms have $c(S)\le n-3$. Equation (6) and (3) imply
+\[
+ P_\alpha(q)-P_\beta(q)
+ \ge D q^{n-3}-2^{|E(G)|}\,2 L D q^{n-4}.
+ \tag{7}
+\]
+For any $q>2^{|E(G)|+1}L$ this is strictly positive. Therefore no nonflat full cover can minimize the number of correspondence colorings for such $q$. The constant, though potentially very large, is independent of $q$ and of the cover.
+
+\section{Flat covers and parity}
+For a flat cover the edge assignment induces a homomorphism from $\pi_1(K(G))$ to the permutation group, by the presentation already used in Lemma~\ref{repair}. In the tree gauge it therefore has the form $Q^{\chi_e}$ on chords and identity on tree edges, for some involution $Q$. All involutions on $q$ letters are allowed. Write $h$ for the number of fixed points of $Q$, so
+\[
+ 0\le h\le q,\quad h\equiv q\pmod2 .
+ \tag{8}
+\]
+Conversely every integer in this range is achieved by an involution: choose $h$ fixed points and $(q-h)/2$ disjoint transpositions.
+
+For each $S\subseteq E(G)$, let $b(S)$ be the number of components of $(V(G),S)$ containing a closed edge walk representing the nonidentity class of the ambient fundamental group $\pi_1(K(G))$. An isolated vertex is not counted. This is well defined regardless of the basepoint, since the quotient is abelian. In a component without such a walk every cycle holonomy is trivial, so all $q$ root colors satisfy the equalities. In a component with such a walk, consistency of all equalities is exactly the condition that its root color be fixed by $Q$. Indeed choose a spanning tree of the component; every chord imposes the fixed-point condition of the holonomy of its fundamental loop based at the root of that component. All loop holonomies are either identity or $Q$, and a nontrivial class in the component implies that at least one fundamental loop is nontrivial. A change of basepoint by a path, if needed, conjugates by its permutation; this preserves fixed counts. Consequently
+\[
+ N_\alpha(S)=q^{c(S)-b(S)}h^{b(S)},
+ \quad
+ F_G(q,h)=\sum_{S\subseteq E(G)}(-1)^{|S|}
+           q^{c(S)-b(S)}h^{b(S)} .
+ \tag{9}
+\]
+Here $0^0=1$ for the polynomial evaluation. Equation (9) is a polynomial in two variables with integer coefficients, and $F_G(q,h)$ is precisely the flat-cover coloring count.
+
+There are no nontrivial closed walks in a spanning graph forest. Every nontrivial closed walk contains a nontrivial simple cycle: ordinary backtracks cancel, and a repeated vertex splits a closed walk into two shorter closed walks, which cannot both be nullhomotopic if the original class is nontrivial. Every triangle is nullhomotopic in $K(G)$, by definition, so every nontrivial simple cycle has length at least four. In particular any $S$ with $b(S)>0$ has rank at least three.
+
+Suppose such an $S$ has rank exactly three. Its component containing a nontrivial simple cycle must have exactly four vertices and contain a nontrivial 4-cycle. That cycle has no chord in $G$: a chord would express it as two triangle boundaries, making it nullhomotopic. Therefore the component has exactly the four edges of the cycle, and all other vertices are isolated. Thus $c(S)=n-3$, $b(S)=1$, $|S|=4$, and the contribution in (9) is $q^{n-4}h$ with positive sign. There are $a>0$ such subsets, where $a$ is as in Theorem~\ref{general}.
+
+For any $0\le h_1\le h_2\le q$ and every other $S$ with $b(S)>0$, its rank is at least four, so $c(S)\le n-4$. A finite difference estimate gives
+\[
+ \left|q^{c(S)-b(S)}(h_2^{b(S)}-h_1^{b(S)})\right|
+ \le b(S)q^{c(S)-1}(h_2-h_1)
+ \le n q^{n-5}(h_2-h_1).
+\]
+All terms with $b(S)=0$ cancel. This proves
+\[
+ F_G(q,h_2)-F_G(q,h_1)
+ \ge (h_2-h_1)\left[a q^{n-4}-n2^{|E(G)|}q^{n-5}\right] .
+ \tag{10}
+\]
+It is strictly positive for $h_2>h_1$ at all sufficiently large $q$, uniformly for $0\le h_i\le q$. Therefore the minimizing flat cover achieves the smallest fixed point count in (8), i.e.\ $h=0$ when $q$ is even and $h=1$ when $q$ is odd. Combining (7), (9) and (10), we conclude that
+\[
+ p_{\rm even}(q)=F_G(q,0),\qquad p_{\rm odd}(q)=F_G(q,1)
+\]
+are the exact eventual polynomials on the two parity classes. The leading difference comes from the $a$ nontrivial 4-cycles:
+\[
+ F_G(q,1)-F_G(q,0)=a q^{n-4}+O(q^{n-5})
+\]
+because all other terms with $b(S)>0$ and rank at least four have exponent $c(S)-b(S)\le n-5$. They are distinct polynomials. An eventual polynomial valid on all integers would coincide with $p_{\rm even}$ on infinitely many integers and hence as a polynomial, and likewise with $p_{\rm odd}$, a contradiction. This proves Theorem~\ref{general}.
+
+\section{The explicit thirteen-vertex graph}
+Let $\mathcal F$ be the family of nonempty subsets of $\{+1,-1,+2,-2,+3,-3\}$ containing at most one of each opposite pair. The members of $\mathcal F$ are exactly the nonempty faces of a three-dimensional octahedron's boundary complex: six vertices, twelve edges and eight triangular facets. Its barycentric subdivision has vertex set $\mathcal F$, edges between distinct nested members, and 2-simplices the strictly nested chains of three faces. Denote this subdivision by $\widetilde K$. It is a triangulation of the sphere $S^2$ on twenty-six vertices. The involution $A\mapsto -A=\{-a:a\in A\}$ is induced by the antipodal map of the octahedron, and is free on the underlying space of the triangulation. Radial projection of the octahedral boundary to the round sphere is antipodal-equivariant, so the topological quotient $\widetilde K/(\pm1)$ is the real projective plane.
+
+Define $G$ to have vertex set
+\[
+ \{[A]=\{A,-A\}:A\in\mathcal F\}
+\]
+of cardinality thirteen. Distinct classes $[A],[B]$ are adjacent if some representatives are strictly nested. This is a finite simple graph by definition. We verify that its edge graph lifts to that of $\widetilde K$ with no identifications that create additional triangles.
+
+First there is no edge path of length at most three between $A$ and $-A$ in the subdivision graph. Indeed every nonempty face is disjoint from its opposite and no face can contain both a member of a face and that member's negative. The endpoints $A,-A$ are never comparable. A path of length two would be $A,B,-A$ with $B$ comparable to both: if contained in both it would be empty; if containing both it would contain an opposite pair; if one relation points each way then the endpoints themselves would be comparable. For a path of length three write $A,B,C,-A$. Each of $B,C$ is comparable to its adjacent endpoint. If $A\subset B$ and $-A\subset C$, comparability of $B,C$ would make the larger contain both $A,-A$, impossible. If $B\subset A$ and $C\subset -A$, then the two nonempty middle faces are disjoint and not comparable. If $A\subset B$ and $C\subset -A$, the inclusion $C\subset B$ would introduce an opposite element of $A$ into $B$, while $B\subset C$ would make $A\subset -A$. The last case $B\subset A$ and $-A\subset C$ is the same contradiction with roles reversed. This proves the distance bound, with all path edges strict.
+
+It follows that for each lifted vertex $A$ and each neighbor class $[B]$ of $[A]$, exactly one of $B,-B$ is adjacent to $A$: at least one exists by the orbit definition and antipodal symmetry, and if both were adjacent there would be a length-two path between $B$ and $-B$. Thus every edge path in $G$ lifts uniquely after choosing its initial representative. In particular every graph triangle lifts to a closed triangle, not a path to the antipodal point, by the distance bound. Its three pairwise comparable faces form a chain and hence a triangular face of $\widetilde K$. Conversely every triangular face of $\widetilde K$ projects to a graph triangle since nested faces are not opposite and the three ranks are distinct. Any triangle has just two lifts, related by antipodal symmetry, because its edges lift uniquely. The same reasoning gives exactly one edge orbit per graph edge and exactly one vertex orbit per graph vertex. Thus the simplicial complex $K(G)$, formed by filling all graph triangles, is exactly this antipodal quotient of the barycentric triangulation and has underlying topological space $\mathbb{RP}^2$. It is connected, and
+\[
+ \pi_1(K(G))\cong\mathbb Z/2\mathbb Z
+\]
+by the standard double universal covering of the real projective plane by the simply connected sphere.
+
+There is an explicit length-four path in the subdivision graph:
+\[
+ \{+1\}\ \longrightarrow\ \{+1,+2\}\ \longrightarrow\
+ \{+2\}\ \longrightarrow\ \{-1,+2\}\ \longrightarrow\ \{-1\}.
+\]
+Its projected path in $G$ is a simple cycle: the first and last vertices have the same class, while the three intermediate classes and initial class are all distinct (the two size-two sets are not opposites). Its lift joins antipodal vertices, so it represents the nonidentity class of $\pi_1(\mathbb{RP}^2)$. In particular the hypotheses of Theorem~\ref{general} hold and Corollary~\ref{explicit} follows. No numeric search is needed to establish the counterexample.
+
+\section{Prior and limits}
+The inclusion--exclusion identity for full correspondence covers is classical in this field; see \cite[Section 2]{KMSU}, which uses analogous counts of assignments meeting edge conflicts to derive the bipartite eventual formula. The use of permutations and tree-gauge labels is standard; \cite{KM,KMSU} describe canonical labels and full covers. Our new step is to use the triangle-filled complex's fundamental group, bound changes in cover permutations through the finite relator system, and combine that repair with the exact order in $q$ of each inclusion--exclusion term. The underlying group presentation and Hamming metric facts are classical.
+
+A parity-dependent formula was previously known for the \emph{dual} DP color function (maximum over covers), notably the $K_4$ result of Mudrock and Sharbel \cite[Theorem 3]{MS}; this does not resolve the minimum-over-covers question addressed here. The graph of Corollary~\ref{explicit} has triangles and is not bipartite, so the result does not contradict the bipartite theorem of \cite{KMSU}. The result also is not a counterexample to an eventual quasipolynomial conjecture: it exhibits period exactly two. We make no claim on all graphs with other fundamental groups, exact least order of a counterexample, or the smallest $q_0$ for the constructed graph. 
+
+Indexed searches on December 25, 2026 for eventual polynomiality counterexamples, DP color function parity, projective-plane covers and involutions found the original question, the known partial classes, the August 2026 bipartite proof, and the distinct dual maximum parity example. Direct World Research State searches for exact arXiv:2608.02335, title/abstract DP color function eventually polynomial, DP color function projective plane, and full text DP color function parity yielded zero matches among the then-indexed works. This is provisional priority evidence, not external peer review or proof-assistant certification.
+
+\begin{thebibliography}{9}
+\bibitem{KM} H. Kaul and J. A. Mudrock, On the chromatic polynomial and counting DP-colorings of graphs, Advances in Applied Mathematics 123 (2021), 103121; arXiv:1904.07697. \url{https://arxiv.org/abs/1904.07697}.
+\bibitem{HK} C. Halberg, H. Kaul, A. Liu, J. A. Mudrock, P. Shin and S. Thomason, On polynomial representations of the DP color function: theta graphs and their generalizations, Journal of Combinatorics 15 (2024), 451--468; arXiv:2012.12897. \url{https://arxiv.org/abs/2012.12897}.
+\bibitem{KMSU} H. Kaul, J. A. Mudrock, G. Sharma and A. Ullyot, The DP Color Function of Bipartite Graphs, arXiv:2608.02335v1, August 3, 2026. \url{https://arxiv.org/abs/2608.02335}.
+\bibitem{MS} J. A. Mudrock and G. Sharbel, On polynomial representations of dual DP color functions, Discussiones Mathematicae Graph Theory; arXiv:2407.04807. \url{https://arxiv.org/abs/2407.04807}.
+\end{thebibliography}
+\end{document}

@@ -1,5 +1,11 @@
 # Full research catalog — Blake Stone
 
+### Named-question results (December 25)
+
+- [Kaul–Mudrock fundamental DP color function question: full negative answer](Graph-Theory/Kaul-Mudrock-DP-Color-Function-Eventual-Polynomiality-Projective-Plane-Counterexample-20261225/README.md) — 13-vertex graph with distinct eventual parity polynomials, two independent internal math audits; not yet Lean.
+- [Lángi–Wang Q5.6 and convex Steinhaus](Geometry/Langi-Wang-Q56-Fat-Convex-Tiling-Lower-Six-Upper-Infinite-Steinhaus-20261225/README.md) — Both disk-average clauses answered; lower at most six, upper infinite, sharp convex maximum ratio.
+
+
 ### Three additional audited research packets (December 25)
 
 - [Bezdek–Lángi universal soft packing: upper density in every dimension](Geometry/Bezdek-Langi-Universal-Soft-Packing-Upper-Density-20261225/README.md) — Full literal limsup-question answer; not true-limit optimality.
