@@ -1,5 +1,17 @@
 # Chronological release index
 
+## December 25 — classical and quantum matrix root complexity, probabilistic limits and public Lean replay (10:54 UTC)
+
+- [Bausch–Cubitt classical and quantum root complexity](Computer-Science/Bausch-Cubitt-Classical-Quantum-Roots-Existential-Reals-Completeness-20261225/README.md): exact unrestricted nonnegative, stochastic and CPTP divisibility are existential-real complete at every fixed root order, including absorbing resets; original NP-hardness credited; NP membership iff NP=∃R, no unconditional separation. Arbitrary coherent quantum roots allowed.
+- [Stochastic knapsack under arbitrary regular variation](Probability/Arlotto-Kuo-Xie-Regular-Variation-Stochastic-Knapsack-CLT-20261225/README.md): explicit one-update policy mean-square equivalent to offline fractional dual, and universal near-optimal CLT, including atomic distributions. Smooth prior credited; no optimal variance claim.
+- [Complete-graph Eulerian excursions](Probability/Ferudun-Aldous-Yu-Eulerian-Excursion-Joint-Local-Extreme-Laws-20261225/README.md): Ferudun Problem8.2 fixed-q joint local laws, Poisson counts and Gumbel longest excursion; previous stronger marginal result credited.
+- [Finite-memory factorial speed](Probability/Comets-Menshikov-Wade-Minimal-Memory-Factorial-Speed-20261225/README.md): sharp leading logarithmic speed at minimal memory in growing dimension, log v=−d log d+O(d), not full memory monotonicity.
+- [Forcing matching on P4 components](Combinatorics/Kumar-Majumdar-Sharma-MMFG-P4-Perfect-Forcing-Matching-20261225/README.md): sharp NP/APX hardness even perfect matching forcing graph, earlier broader hardness credited.
+- [Graph-join spectral order](Combinatorics/Ai-Lei-Ning-Shi-Liu-Ning-Coronal-Order-Exact-Intervals-20261225/README.md): exact all-integer intervals, finite all-partner criterion, unbounded reversals for connected graphs and exact separation example.
+- [WWY critical algebra independent public Lean replay PASS](Combinatorics/Wang-Wang-Yue-Crossing-Triangle-Same-Density-Forcing-20261225/formal/public-source-replay.md): both exact modules and standalone importer independently rebuilt from immutable public commit, unchanged wrapper, 19 standard-only axiom reports. **Formal component only**, not entire graphon proof.
+
+Seven new theorem manuscripts passed separate internal mathematical audits. Priority provisional; no external peer review.
+
 ## December 25 — Hall global compactness, permutation fluctuations, sharp complexity and circle thresholds (10:44 UTC)
 
 - [Hall global extremizer existence and noncollapse](Geometry/Hall-Khan-Acute-Triangle-Global-Extremizer-Compactness-20261225/README.md): all dimensions attain their global maxima; normalized near-maximizers have positive inradius and optimal values increase strictly in d. This does **not** settle the global Hall shape conjecture.
