@@ -10,6 +10,46 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: ranked selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
+## [Brasco Remark 4.2: exact sharp generalized Cheeger comparison constant](Geometry/Brasco-Beyond-Cheeger-Remark42-Exact-Sharp-Generalized-Comparison-Constant-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate full answer: C=κ_d^α/[α^α(1−α)^(1−α)], α=d(1−1/q), all open sets and optimal even among bounded sets. Ball localization and critically perforated domains; prior critical-perforation homogenization credited, no specific attained bounded domain claimed.
+
+[Manuscript PDF](Geometry/Brasco-Beyond-Cheeger-Remark42-Exact-Sharp-Generalized-Comparison-Constant-20261225/paper.pdf) · [Audit 1](Geometry/Brasco-Beyond-Cheeger-Remark42-Exact-Sharp-Generalized-Comparison-Constant-20261225/AUDIT-1.md) · [Audit 2](Geometry/Brasco-Beyond-Cheeger-Remark42-Exact-Sharp-Generalized-Comparison-Constant-20261225/AUDIT-2.md)
+
+## [Regan–Slivken 2019: exact second-moment threshold and all-integer hierarchy](Probability/Regan-Slivken-Fixed-Point-Forest-Exact-Second-Moment-Threshold-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate complete answer to Section 6: E D² finite iff α≤1−log(3)/2, including critical boundary, plus all-integer moment hierarchy companion t_p=p∫_1∞dx/[x((1+x)^p−1)] with every p≥2 critical endpoint finite. Prior first moment known; not fractional moments or exact size tail.
+
+[Manuscript PDF](Probability/Regan-Slivken-Fixed-Point-Forest-Exact-Second-Moment-Threshold-20261225/paper.pdf) · [Audit 1](Probability/Regan-Slivken-Fixed-Point-Forest-Exact-Second-Moment-Threshold-20261225/AUDIT-1.md) · [Audit 2](Probability/Regan-Slivken-Fixed-Point-Forest-Exact-Second-Moment-Threshold-20261225/AUDIT-2.md)
+
+## [Chi–Pozdnyakov word games: finite support-graph characterization](Probability/Chi-Pozdnyakov-Word-Game-Finite-Support-Graph-Characterization-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate complete finite four-obstruction characterization of universal termination for full-support initial law (including stationarity), equivalently universal over initial laws. Polynomial graph checks, witnesses length ≤n+1. Restricted eligible words for a fixed non-full-support start remain separately open. Finite checker corroborates small support witness cases, not a general proof. The core one-step cut-descent lemma is [Lean 4.19.0 kernel-checked](Probability/Chi-Pozdnyakov-Word-Game-Finite-Support-Graph-Characterization-20261225/LineGraphCut.lean); not the full classification.
+
+[Manuscript PDF](Probability/Chi-Pozdnyakov-Word-Game-Finite-Support-Graph-Characterization-20261225/paper.pdf) · [Audit 1](Probability/Chi-Pozdnyakov-Word-Game-Finite-Support-Graph-Characterization-20261225/AUDIT-1.md) · [Audit 2](Probability/Chi-Pozdnyakov-Word-Game-Finite-Support-Graph-Characterization-20261225/AUDIT-2.md)
+
+## [Moving Voronoi all-stable mobility phase transition](Probability/Xia-Shi-Wen-Dynamic-Voronoi-All-Stable-Mobilities-All-Ranks-Functional-Phase-Transition-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate full all-fixed-rank functional phase diagram under independent stable nuclei and arbitrary tag speed, common covariance coefficient and recurrent/critical rank-one limits incl Cauchy critical, transient vector KV CLT. Classical fixed-observer linear occupation limits credited; nonlinear moving cell and conditional Gaussian mixture are distinct.
+
+[Manuscript PDF](Probability/Xia-Shi-Wen-Dynamic-Voronoi-All-Stable-Mobilities-All-Ranks-Functional-Phase-Transition-20261225/paper.pdf) · [Audit 1](Probability/Xia-Shi-Wen-Dynamic-Voronoi-All-Stable-Mobilities-All-Ranks-Functional-Phase-Transition-20261225/AUDIT-1.md) · [Audit 2](Probability/Xia-Shi-Wen-Dynamic-Voronoi-All-Stable-Mobilities-All-Ranks-Functional-Phase-Transition-20261225/AUDIT-2.md)
+
+## [Ftouhi parallel-body conjectures 1 and 2: product counterexamples](Geometry/Ftouhi-Parallel-Bodies-Both-Monotonicity-Conjectures-Product-Counterexamples-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate negative answers to both normalized monotonicity conjectures and their consequence inequalities: explicit 3D spectral counterexample and Cheeger counterexamples in all sufficiently large dimensions divisible by 3 via Cartesian-power limit. No claim for every dimension or the distinct planar cases.
+
+[Manuscript PDF](Geometry/Ftouhi-Parallel-Bodies-Both-Monotonicity-Conjectures-Product-Counterexamples-20261225/paper.pdf) · [Audit 1](Geometry/Ftouhi-Parallel-Bodies-Both-Monotonicity-Conjectures-Product-Counterexamples-20261225/AUDIT-1.md) · [Audit 2](Geometry/Ftouhi-Parallel-Bodies-Both-Monotonicity-Conjectures-Product-Counterexamples-20261225/AUDIT-2.md)
+
 ## [Bonnet–Calka–Reitzner compound Poisson facet-count conjecture: all-dimensional counterexamples](Probability/Bonnet-Calka-Reitzner-Compound-Poisson-Facet-Count-All-Dimensional-Disproof-20261225/README.md)
 
 **Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.

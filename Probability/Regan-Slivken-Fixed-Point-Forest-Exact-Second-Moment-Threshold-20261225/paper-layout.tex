@@ -1,0 +1,191 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\title{The exact second-moment threshold in the generalized fixed-point forest}
+\author{Research manuscript for internal independent review}
+\date{December 25, 2026}
+\setlength{\textwidth}{6.8in}\setlength{\oddsidemargin}{-0.15in}\setlength{\evensidemargin}{-0.15in}\setlength{\emergencystretch}{2em}
+\begin{document}\sloppy
+\maketitle
+\begin{abstract}
+For the Poisson bump tree of Regan and Slivken (2019), the second moment of its total size is finite exactly when the common point-process intensity does not exceed $1-\frac12\log 3=0.4506938556\ldots$. In particular the second moment is finite at the transition itself. This resolves the question in Section 6 of their paper, previously bounded between $(3-\sqrt5)/2$ and $(\sqrt5-1)/2$. The proof enumerates pairs of complete bump sets by an exact positive recursion. A balanced majorant has an autonomous differential equation with explicit blowup time; a reverse comparison determines the radius, and a stretched-exponential imbalance penalty settles the critical endpoint. We also note a separate direct consequence of the original local limit theorem: the full uniform-root limit tree is one-ended, recurrent, and has branching number one, answering Johnson--Schilling--Slivken Question 6.4. Priority and review status remain provisional.
+\end{abstract}
+
+\section{Problem and model}
+Regan and Slivken, \emph{Expected size of a tree in the fixed point forest}, DMTCS 21:2 (2019), no.\ 1, DOI \href{https://doi.org/10.23638/DMTCS-21-2-1}{10.23638/DMTCS-21-2-1}, \href{https://arxiv.org/abs/1812.05997}{arXiv:1812.05997}, define a random bump tree $D_\alpha$ from independent homogeneous Poisson point processes of intensity $\alpha\in(0,1]$ on $[0,1]$, with nonnegative integer row indices $j=0,1,\ldots$. At a vertex, a point of row zero may be bumped: it is deleted, and all labels of points strictly to its left decrease by one (negative labels are not bumpable). Each distinct possible bump produces one child. The vertices of the tree are paths of successive bumps from the initial configuration; write $D$ for the total number of vertices, including the empty path.
+
+Their Theorem 1 gives $\E_\alpha D=(1-\alpha)^{-1}$ for $\alpha<1$ and divergence at one. Their Theorem 3 gives $\E_\alpha D^2<\infty$ for $\alpha<(3-\sqrt5)/2$ and $\E_\alpha D^2=\infty$ for $\alpha\ge(\sqrt5-1)/2$. The last paragraph of Section 6 explicitly requests the exact location of this transition. We use exactly their common intensity parameter and their total size, not height or number of leaves.
+
+\begin{theorem}\label{main}
+Let $\alpha_* =1-\frac12\log 3$. For $0<\alpha\le1$,
+\[
+ \E_\alpha[D^2]<\infty\quad\Longleftrightarrow\quad \alpha\le\alpha_*.
+\]
+Writing the nonnegative expansion $\E_\alpha[D^2]=\sum_{n\ge0} a_n\alpha^n$ below, its radius of convergence is $\alpha_*$, and for some $C,c>0$,
+\[
+ a_n\alpha_*^n\le C(n+1)e^{-c n^{1/3}}
+\]
+for every $n\ge1$.
+\end{theorem}
+
+\section{Exact pair enumeration}
+We first recall and justify the complete-set description (Regan--Slivken Lemma 6). With probability one the countably many Poisson row points all have distinct locations. Suppose a finite set $A$ of points is sorted left to right as $x_1<\cdots<x_j$, and their original nonnegative row labels are $h_i$. Bumping exactly these points in some order is possible iff each $h_i\le j-i$. In that case the bump order is unique. Indeed, the label of $x_i$ decreases by one each time a larger point in $A$ is previously bumped, so its original label must equal the number of larger points preceding it in the bump order. The admissible vectors $0\le h_i\le j-i$ are precisely the inversion tables of permutations of the $j$ points, and each uniquely determines the order. Conversely with the corresponding order, at its selected step every chosen point has label zero. Other points do not affect the label decreases. There is a bijection between vertices of the tree and such complete finite sets, including the empty set; the uniqueness shows there is no multiplicity of paths for a given set. Thus $D^2$ counts ordered pairs $(A,B)$ of complete sets.
+
+Consider the distinct points of $A\cup B$ in decreasing spatial order. Encode each by $A$-only, $B$-only, or common. After $r$ points of $A$ and $s$ points of $B$ have already been processed, the next point's allowed original row labels number $r+1$ if $A$-only, $s+1$ if $B$-only, and $\min(r+1,s+1)$ if common. This follows from the complete-set criterion, because the previous processed points are exactly those to its right. Accordingly define weighted paths on nonnegative integer states $(r,s)$, starting at $(0,0)$:
+\[
+ \begin{array}{c|c}
+ \text{increment}&\text{weight}\\\hline
+ (1,0)&r+1\\
+ (0,1)&s+1\\
+ (1,1)&\min(r+1,s+1).
+ \end{array}
+\]
+Let $W_n$ be the sum of products of step weights of all paths of length $n$, with $W_0=1$. By the factorial moment formula for the Poisson process on $[0,1]\times\mathbb Z_{\ge0}$ with intensity $\alpha\,dx$ per row,
+\begin{equation}\label{a}
+ \E_\alpha[D^2]=\sum_{n\ge0}\frac{\alpha^n}{n!}W_n .
+\end{equation}
+In fact, for any type word, the row label choices multiply as the weights just computed, and the spatial integral over the $n$ decreasing distinct coordinates in $[0,1]$ is $1/n!$. For fixed $n$ only rows from zero to $n-1$ can appear in these sets. Hence the finite-layer Poisson factorial formula suffices at each $n$, and Tonelli over all pairs gives the possibly infinite total without any integrability assumption. This independently implements the pair-count approach in the source Section 6 and avoids replacing the relative-order dependence by its worst-case bound.
+
+\section{Symmetric comparison: an explicit radius}
+Replace the common weight $\min(r+1,s+1)$ by $(r+s+2)/2$, keeping exclusive weights unchanged. Denote the resulting total weight for length $n$ by $\overline W_n$. Put
+\[
+ u=r+s+2,\qquad d=r-s.
+\]
+Summing exclusive directions at a given state, there are two possible step types:
+\[
+ E:\ u\mapsto u+1,\quad\text{total weight }u;
+ \qquad
+ C:\ u\mapsto u+2,\quad\text{weight }u/2.
+\]
+The aggregated weights depend on $u$ alone. For each positive integer starting state $u$, let $\overline W_n(u)$ be the total length-$n$ type weight in this process. The formal exponential generating functions $F_u(t)=\sum_{n\ge0}\overline W_n(u)t^n/n!$ obey
+\[
+ F_u'=u F_{u+1}+\frac u2F_{u+2},\qquad F_u(0)=1.
+\]
+The unique formal solution is $F_u=f^u$, where
+\[
+ f'=f^2+\tfrac12 f^3,\qquad f(0)=1.
+\]
+To justify both uniqueness and convergence, the recursion determines the coefficients from the previous degree simultaneously for all $u$. The scalar ODE has a unique formal solution with nonnegative coefficients; monotone Picard iterations of its integral equation stabilize these coefficients order by order and are bounded by the real solution at each $t$ on its positive existence interval. Thus the formal series converges there and equals the ODE solution by the integral equation and uniqueness. Its real blowup occurs at
+\[
+ t_*=\int_1^\infty \frac{dy}{y^2+y^3/2}=1-\frac12\log 3,
+\]
+by the partial fraction identity $1/(y^2+y^3/2)=1/y^2-1/(2y)+1/(2(y+2))$. This is the exact power-series radius for every $F_u$: convergence on every smaller nonnegative real argument has just been shown and divergence as $t\uparrow t_*$ precludes a larger radius. For our initial state $u=2$, $\overline W_n=\overline W_n(2)$.
+
+Since $W_n\le\overline W_n$, \eqref{a} is finite for $\alpha<t_*$. For later use, the ODE gives $t_*-t=\int_{f(t)}^\infty (y^2+y^3/2)^{-1}dy\le f(t)^{-2}$. Therefore $F_2(t)\le(t_*-t)^{-1}$. Positivity of the coefficients, evaluated at $t=t_*(1-1/n)$ for $n\ge2$, implies
+\begin{equation}\label{coeff}
+ \frac{\overline W_n}{n!}t_*^n\le Cn,
+\end{equation}
+since $(1-1/n)^{-n}$ is bounded. Adjust $C$ for $n=1$.
+
+\section{Reverse comparison above the radius}
+Fix any $\varepsilon\in(0,1)$. Start the original path with $m$ common steps, with $m$ fixed sufficiently large that $u_0=2+2m$ obeys $1/(u_0-1)<\varepsilon^2/2$. The prefix has positive weight $m!$ and reaches the balanced state $d=0$.
+
+For the symmetric process continued from this state, condition on any fixed subsequent type word. Orient each exclusive step randomly with probabilities $(r+1)/u$ and $(s+1)/u$. This exactly samples the two exclusive possibilities in proportion to their weights, since the aggregated type weight does not depend on the direction. A common step leaves $d$ unchanged and increases $u$ by two. On an exclusive step, $d$ changes by $+1$ or $-1$ with probabilities $(1+d/u)/2$ and $(1-d/u)/2$. Thus $M=d/u$ has conditional expectation unchanged on an exclusive step and is contracted towards zero on a common step. On an exclusive step its conditional variance after the update is at most $1/(u+1)^2$, since the next value is $(d\pm1)/(u+1)$. Consequently in either type
+\[
+ \E[M_{i+1}^2\mid\mathcal F_i]\le M_i^2+(u_0+i)^{-2}.
+\]
+Stop at the first index with $|M_i|>\varepsilon$. Telescoping this inequality for the stopped process gives for every finite horizon
+\[
+ \PP(\max_i|M_i|>\varepsilon)\le
+ \varepsilon^{-2}\sum_{i\ge0}(u_0+i)^{-2}\le
+ \frac{1}{\varepsilon^2(u_0-1)}<\frac12.
+\]
+This bound is uniform in the fixed type word and in its length.
+
+At a common step the actual/symmetric weight ratio is exactly $1-|d|/u=1-|M|$. It is one for exclusive steps. On the event just constructed, a continuation of length $n$ has ratio at least $(1-\varepsilon)^n$. Averaging over its exclusive directions, then summing over type words, gives
+\[
+ W_{n+m}\ge \frac{m!}{2}(1-\varepsilon)^n\overline W_n(u_0).
+\]
+By Cauchy--Hadamard and the radius $t_*$ for $F_{u_0}$, the factor $n!/(n+m)!$ in passing to exponential generating coefficients has no effect on the $n$th-root asymptotics. The series \eqref{a} has radius at most $t_* /(1-\varepsilon)$ for every $\varepsilon>0$, hence exactly $t_*$. In particular it diverges for $\alpha>t_*$. No inference about convergence at the boundary has been made yet.
+
+\section{Critical endpoint: a stretched-exponential penalty}
+We strengthen the comparison for a fixed path length $n$ from $(0,0)$. Give each type word $w\in\{E,C\}^n$ probability proportional to its aggregated symmetric weight
+\[
+ q(w)=2^{-\#C(w)}\prod_{i=0}^{n-1}u_i,\qquad
+ u_i=2+i+\#\{j<i:w_j=C\}.
+\]
+Then choose exclusive orientations conditionally in proportion to the weights as above. Under this full auxiliary probability law, denoted $\overline{\PP}_n$,
+\begin{equation}\label{ratio}
+ \frac{W_n}{\overline W_n}
+ =\overline{\E}_n\left[\prod_{i:w_i=C}\left(1-\frac{|d_i|}{u_i}\right)\right].
+\end{equation}
+This is an exact change of weight, not a limiting approximation.
+
+\subsection{Type words contain many useful blocks}
+For any individual type index $i$, hold all other types fixed. The conditional odds of $C$ versus $E$ are
+\[
+ \frac12\prod_{j=i+1}^{n-1}\left(1+\frac1{\widetilde u_j}\right),
+\]
+where $\widetilde u_j$ are the state sizes if index $i$ is $E$. Since $\widetilde u_j\ge2+j$, the odds lie between $1/2$ and $(n+2)/(2(i+3))$ by telescoping. For $i\ge\lfloor n/2\rfloor$ both conditional probabilities of the two types are therefore at least $p=1/4$ (a deliberately conservative constant). The same bound holds conditioning on any subset of the other types, by conditional averaging.
+
+Partition the last half of the indices into consecutive disjoint blocks of length $L=\lfloor n^{2/3}\rfloor$, dropping an incomplete final block. For all sufficiently large $n$ their number is at least $c_1 n^{1/3}$. Split each block into its two halves. Call it good if its first half has at least $pL/8$ exclusive steps and its second half at least $pL/8$ common steps. Exposing the types in each half sequentially, the corresponding success indicators have conditional probability at least $p$ at each step, regardless of the exposed past. They stochastically dominate independent Bernoulli($p$) variables under the usual uniform-quantile coupling; alternatively the exponential-moment Chernoff inequality follows by iterated conditioning. Thus for a constant $c_2>0$ the probability a specified block is not good is at most $2e^{-c_2 L}$ for large $L$. The union bound gives
+\begin{equation}\label{good}
+ \overline{\PP}_n(\text{some block not good})\le 2n e^{-c_2 L}.
+\end{equation}
+Independence between blocks is neither asserted nor needed.
+
+\subsection{A uniform penalty in each good block}
+Condition on the entire type word. On exclusive steps the process $|d|$ is a reflected nearest-neighbor walk whose probability to move away from zero is at least $1/2$, and at zero it must move to one. Common steps do not change $d$. Consider a good block and condition also on the entire orientation history preceding it, leaving the starting $d$ arbitrary. We show that the conditional expected product of common-step ratios inside the block is at most $1-\delta$ for an absolute $\delta>0$, independent of $n$, the word and the starting state.
+
+At the midpoint, at least $pL/8$ exclusive steps and at most $L$ exclusive steps have occurred within the block. The value $|d|$ stochastically dominates at that point the absolute value of a simple symmetric random walk started at zero or one, according to the parity of its starting value. One precise coupling compares two reflected walks of the same parity. If their values coincide, use the same uniform random variable to move the walk with larger outward probability at least as far; if they differ, they differ by at least two and nearest-neighbor steps cannot reverse their order. This proves the domination by induction, with the deterministic common steps ignored. The elementary central limit theorem for the simple symmetric walk now gives a fixed $q_1>0$ such that
+\[
+ \overline{\PP}_n(|d|\ge4\sqrt L\text{ at the midpoint}\mid\text{past},w)\ge q_1
+\]
+for all sufficiently large $L$. Indeed the number $k$ of exclusive steps here satisfies $pL/8\le k\le L$, and the normal-tail probability at the constant threshold $4/\sqrt{p/8}$ is strictly positive. Convergence of the standardized walk distribution is uniform over all integer $k$ above a growing lower bound because it is convergence of a single sequence; the possible initial shift by one only changes the threshold by at most $1/\sqrt k$.
+
+Conditional on attaining this midpoint event, with probability at least $3/4$ the value $|d|$ remains at least $2\sqrt L$ throughout the second half. To see this, stop if it first drops below $2\sqrt L$. Until then its exclusive increments can be coupled to dominate the signed increments of a simple symmetric walk, since the outward probability is at least $1/2$; there are at most $L$ of these steps. Kolmogorov's maximal inequality for the latter walk gives probability at most $L/(2\sqrt L)^2=1/4$ that its absolute partial sum ever exceeds $2\sqrt L$ (a drop strictly below the threshold is what failure requires). Common steps leave $|d|$ unchanged. Constants can also be weakened without changing the proof.
+
+On this event, every common step in the second half has ratio $1-|d|/u_i\le\exp(-2\sqrt L/(2+2n))$, since $u_i\le2+2n$. There are at least $pL/8$ such steps, so their product is at most
+\[
+ \exp\left(-\frac{pL^{3/2}}{8(n+1)}\right)\le e^{-c_3}
+\]
+for a fixed $c_3>0$ and all sufficiently large $n$, using $L=\lfloor n^{2/3}\rfloor$. All other ratios are in $[0,1]$. The event has conditional probability at least $3q_1/4$, and hence the expected block product is at most
+\[
+ 1-\delta,\qquad \delta=(3q_1/4)(1-e^{-c_3})>0.
+\]
+This bound is uniform in the conditioning and requires no independence between successive blocks.
+
+\subsection{Summability}
+For a type word with all blocks good, successive conditional expectations over their orientations bound the expected product over the blocks by $(1-\delta)^{c_1n^{1/3}}$. One may integrate the blocks in reverse order using the bound conditional on their entire past; earlier products are nonnegative measurable at their ending times. Ratios outside the blocks are at most one. Words where some block is bad contribute at most their probability. Equations \eqref{ratio} and \eqref{good} therefore give
+\[
+ \frac{W_n}{\overline W_n}\le
+ (1-\delta)^{c_1n^{1/3}}+2n e^{-c_2\lfloor n^{2/3}\rfloor}
+ \le C'e^{-c'n^{1/3}}.
+\]
+Combining with \eqref{coeff} proves the coefficient estimate in Theorem~\ref{main}. Its summability at $t_*$ proves $\E_{\alpha_*}D^2<\infty$ and completes the exact threshold including its endpoint.
+
+\section{Independent small numerical check (not part of proof)}
+The positive recursions can be evaluated with arrays indexed by $(r,s)$ and step count. For a useful diagnostic normalize the coefficient weights at each transition of step number $n+1$ by $t_* /(n+1)$. Then the sum of the array is precisely $W_n t_*^n/n!$ or its symmetric counterpart. For example floating-point recurrence evaluation gives:
+\[
+\begin{array}{r|r|r}
+n & W_n t_*^n/n! & \overline W_n t_*^n/n!\\\hline
+25 &0.68975430&1.99685761\\
+50 &0.43425773&2.06109721\\
+100&0.23414481&2.10701760\\
+200&0.10398700&2.13966291\\
+300&0.05800141&2.15415911
+\end{array}
+\]
+These are consistency checks, not numerical evidence used in the rigorous radius or endpoint proof.
+
+\section{Separate consequence: the original full limit tree is recurrent}
+Johnson, Schilling and Slivken, \emph{Local limit of the fixed point forest}, Electron. J. Probab. 22 (2017), no.\ 18, \href{https://arxiv.org/abs/1605.09777}{arXiv:1605.09777v3}, Question 6.4 asks whether its limit tree is recurrent or transient and for its branching number.
+\begin{corollary}
+The full uniform-root local limit tree in Johnson--Schilling--Slivken is almost surely one-ended, has recurrent simple random walk and branching number one.
+\end{corollary}
+\begin{proof}
+Their construction in Definition 2.3 gives an infinite chain of ancestors of the distinguished root. Their Theorem 5.1 proves the height of the root's descendant tree is almost surely finite; local finiteness then implies that descendant tree is finite. Hence removal of the root leaves exactly one infinite connected component, the upward component. Their Theorem 3.6 gives a local weak limit of finite uniformly rooted graphs, which is unimodular. In a unimodular connected locally finite graph, if the root almost surely lacks a vertex property defined intrinsically in the graph, then almost surely every vertex lacks it: for each integer radius $r$, send one unit of mass to every vertex within distance $r$ with the property. The received mass at the root is zero almost surely, so by the mass-transport principle the sent mass is zero almost surely; take the countable intersection over radii. Apply this to the property that deleting a vertex leaves two or more infinite components. This property is intrinsic without needing any extra orientation of the tree. We conclude that no vertex separates two infinite components. An infinite locally finite tree with this property has one end, since any two distinct infinite rays representing distinct ends separate at some vertex.
+
+Along the unique infinite ray from the root, each successive ray edge individually disconnects the root from infinity; these are disjoint cutsets of size one. The Nash--Williams resistance criterion gives infinite effective resistance and thus recurrence. The same singleton cutsets at arbitrarily large depth give branching number at most one by the usual cutset definition, while every infinite tree has branching number at least one. Hence it is exactly one.
+\end{proof}
+This short corollary uses only the original height/local-limit theorems and standard unimodularity and network facts; it is not the main new combinatorial estimate of the present paper.
+
+\section{Prior art and limitations}
+The pair-set/inversion-table enumeration is already identified by Regan--Slivken, Lemma 6 and Section 6; their threshold bounds are explicitly credited. The contribution is the exact three-step weight recursion, the ODE symmetric comparison, the uniform balanced reverse comparison, and the imbalance-penalty argument controlling the critical endpoint. The second-moment result does not resolve the size distribution, higher-moment thresholds or all other fixed-point-forest questions. The separate recurrence result is an application of standard mass transport and electrical-network criteria to Johnson--Schilling--Slivken's original local limit, not a general new recurrence criterion.
+
+Direct source checks were performed December 25, 2026, including the 2019 paper's exact final Section 6 question and 2017 Question 6.4. Indexed searches for the exact paper title and second-moment threshold, the expression $1-\frac12\log3$ in this model, recurrence of the fixed-point forest, and site-restricted World Research State and Left to Solve searches returned the original papers and adjacent literature but no matching exact resolution. This is only a provisional prior screen. Independent review and machine formalization are still needed; no claim of external acceptance or publication priority is made.
+\end{document}

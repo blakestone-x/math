@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\title{An exact hierarchy of all integer-moment thresholds for the generalized fixed-point forest}
+\author{Research manuscript for internal independent review}
+\date{December 25, 2026}
+\setlength{\textwidth}{6.8in}\setlength{\oddsidemargin}{-0.15in}\setlength{\evensidemargin}{-0.15in}\setlength{\emergencystretch}{2em}
+\begin{document}\sloppy
+\maketitle
+\begin{abstract}
+We extend the second-moment problem of Regan and Slivken (2019) to every integer moment of the total size of their generalized Poisson bump tree. For each integer $p\ge2$, the exact finiteness interval is $0<\alpha\le t_p$, where
+\[
+ t_p=p\int_1^\infty \frac{dx}{x((1+x)^p-1)}.
+\]
+Every one of these critical endpoints has a finite moment. The first moment is finite for $\alpha<1$ and infinite at one, as previously known. The hierarchy is strictly decreasing with $t_p\sim2^{1-p}$ as $p\to\infty$. The proof generalizes complete-pair enumeration to $p$ tuples, symmetrizes the subset weights, identifies an autonomous scalar ODE, and establishes a sharp lower-radius comparison and critical imbalance attrition. This is a candidate for independent review; priority is provisional.
+\end{abstract}
+
+\section{Model and statement}
+Regan and Slivken, \emph{Expected size of a tree in the fixed point forest}, DMTCS 21:2 (2019), no.\ 1, DOI \href{https://doi.org/10.23638/DMTCS-21-2-1}{10.23638/DMTCS-21-2-1}, \href{https://arxiv.org/abs/1812.05997}{arXiv:1812.05997}, define independent Poisson point processes of common intensity $\alpha\in(0,1]$ on $[0,1]$, with row labels $0,1,\ldots$. From any configuration, bumping one zero-label point deletes it and decreases all row labels strictly to its left by one. Every possible bump gives a child, yielding the bump tree. Let $D$ be its total number of vertices including the initial empty path. Their Theorem 1 gives $\E_\alpha D=(1-\alpha)^{-1}$ when $\alpha<1$, infinite at one. Their Theorem 3 bounds the second-moment threshold between $(3-\sqrt5)/2$ and $(\sqrt5-1)/2$, and the last paragraph of Section 6 asks for its exact value. Our separate companion supplies a direct second-moment proof including the critical endpoint; the present paper proves the full integer hierarchy.
+
+\begin{theorem}\label{main}
+For every integer $p\ge2$ define
+\[
+ t_p=p\int_1^\infty\frac{dx}{x((1+x)^p-1)}.
+\]
+Then for $0<\alpha\le1$,
+\[
+ \E_\alpha D^p<\infty\quad\Longleftrightarrow\quad \alpha\le t_p .
+\]
+Writing $\E_\alpha D^p=\sum_{n=0}^\infty A_{p,n}\alpha^n$ for the nonnegative coefficient expansion below, its exact radius is $t_p$ and
+\[
+ A_{p,n}t_p^n\le C_p(n+1)e^{-c_p n^{1/3}}\quad(n\ge1)
+\]
+for positive constants depending only on $p$. The hierarchy has $t_2=1-\frac12\log3$, is strictly decreasing in $p$, and satisfies $t_p\sim2^{1-p}$. The first-moment radius is $t_1=1$, but its endpoint diverges.
+\end{theorem}
+
+\section{Exact tuple enumeration}
+With probability one all countably many row points have distinct locations. Regan--Slivken Lemma 6 identifies complete bump sets: a sorted finite set $x_1<\dots<x_j$ with original labels $h_1,\dots,h_j$ is bumpable in some order iff $0\le h_i\le j-i$ for every $i$, in which case the order is unique. Indeed a point's label is decreased once for every larger point previously bumped, so the original labels form exactly the inversion table of the bump order. This criterion is independent of all points outside the set. The vertices of the bump tree correspond bijectively to complete finite sets, including the empty set.
+
+Consequently $D^p$ counts ordered $p$-tuples of complete sets. Process their union points in decreasing spatial order. At each point, let $\varnothing\ne S\subseteq[p]$ be the indices of the sets containing it, and let $r_i$ count previously processed points of set $i$. There are exactly $\min_{i\in S}(r_i+1)$ allowed labels at that point; all tuple requirements are accounted for by the complete-set criterion. Adding it changes $r$ to $r+{\bf1}_S$. Thus on states $r\in\mathbb Z_{\ge0}^p$ starting at zero, assign each such step weight
+\[
+ w(r,S)=\min_{i\in S}(r_i+1).
+\]
+Let $W_{p,n}$ be the total weight of all length-$n$ paths, and $W_{p,0}=1$. By the factorial moment formula for the Poisson union of row processes,
+\begin{equation}\label{series}
+ \E_\alpha D^p=\sum_{n\ge0}\frac{\alpha^n}{n!}W_{p,n},\qquad A_{p,n}=W_{p,n}/n!.
+\end{equation}
+For a fixed subset word the integer row label choices multiply exactly as these weights, and the decreasing $n$ distinct coordinate integration has volume $1/n!$. Only rows below $n$ are relevant, so the finite Poisson factorial formula suffices, and Tonelli justifies the possibly infinite sum. This direct derivation extends the original complete-pair counting; no independence of the bump subtrees is assumed.
+
+\section{Symmetric majorant}
+Replace the subset weight by its arithmetic mean
+\[
+ \overline w(r,S)=\frac{1}{|S|}\sum_{i\in S}(r_i+1)\ge w(r,S).
+\]
+Write $u=\sum_{i=1}^p(r_i+1)$ and $x_i=(r_i+1)/u$. For steps of fixed size $j=|S|$, the sum of symmetric weights is
+\[
+ \sum_{|S|=j}\overline w(r,S)
+ =\frac{\binom{p-1}{j-1}}{j}u
+ =c_j u,\qquad c_j=\frac1p\binom pj.
+\]
+The aggregate step changes $u$ to $u+j$. For the aggregate symmetric process started from integer $u>0$, let $\overline W_n(u)$ be its total length-$n$ weight. The formal exponential generating functions $F_u(t)=\sum_n\overline W_n(u)t^n/n!$ obey
+\[
+ F_u' =u\sum_{j=1}^p c_j F_{u+j},\qquad F_u(0)=1.
+\]
+They have the unique formal solution $F_u=f^u$, where
+\[
+ f'=f\sum_{j=1}^p c_j f^j=\frac{f((1+f)^p-1)}{p},\qquad f(0)=1.
+\]
+Uniqueness follows coefficient by coefficient. The scalar positive ODE has the real blowup time $t_p$ of the statement by separation of variables. Its power series converges for $0\le t<t_p$: monotone Picard iteration with nonnegative coefficients stabilizes each coefficient after finitely many steps and is bounded by the finite ODE solution on each such interval; the resulting series solves the integral equation there by Tonelli and equals the solution by uniqueness. The divergence as $t\uparrow t_p$ implies exact power-series radius $t_p$ for each positive integer $u$. Starting from the original zero state gives $u=p$ and the aggregated total symmetric weight $\overline W_n=\overline W_n(p)$.
+
+For $f(t)\ge1$, its remaining blowup time satisfies
+\[
+ t_p-t=\int_{f(t)}^\infty
+ \frac{p\,dy}{y((1+y)^p-1)}\le f(t)^{-p}.
+\]
+Thus $F_p(t)=f(t)^p\le (t_p-t)^{-1}$. Since the coefficients are nonnegative, evaluating at $t=t_p(1-1/n)$ proves, for $n\ge2$,
+\begin{equation}\label{upper}
+ \frac{\overline W_n}{n!}t_p^n\le C_p n
+\end{equation}
+(and extend to $n=1$ by adjustment). The exact original coefficients are no larger, so \eqref{series} converges for $\alpha<t_p$.
+
+For $p=1$ there is no distinction between original and symmetric weights, and the ODE is $f'=f^2$, giving $\E_\alpha D=(1-\alpha)^{-1}$ and divergence at one, recovering the known theorem. From now on $p\ge2$.
+
+\section{Conditional subset law and balanced reverse comparison}
+For each fixed sequence of step sizes, the symmetric path law is generated by choosing a subset of the specified size in proportion to its symmetric weight. Given current fractions $(x_i)$ and size $j$, the law is
+\begin{equation}\label{sub}
+ \PP(S\mid r,j)=\frac{\sum_{i\in S}x_i}{\binom{p-1}{j-1}},\qquad |S|=j .
+\end{equation}
+Summing those containing index $i$, and using the binomial counts for one or two specified indices, yields
+\begin{equation}\label{inc}
+ \PP(i\in S\mid r,j)=\frac{j-1}{p-1}+\frac{p-j}{p-1}x_i.
+\end{equation}
+This includes $j=1$ and $j=p$. It implies
+\[
+ \E[x_i'-x_i\mid r,j]
+ =\frac{j-1}{(p-1)(u+j)}(1-px_i),
+ \qquad x_i'=\frac{ux_i+{\bf1}_{i\in S}}{u+j}.
+\]
+The conditional expectation of $x_i'-1/p$ is a nonnegative contraction factor times $x_i-1/p$ (the factor is between zero and one since $u\ge p$), and its conditional variance is at most $(u+j)^{-2}$. Therefore, putting $Z=\sum_i(x_i-1/p)^2$,
+\[
+ \E[Z'\mid r,j]\le Z+\frac{p}{(u+j)^2}.
+\]
+
+Fix $\varepsilon\in(0,1)$ and choose a small $\delta\le\varepsilon/(2p)$. Force a prefix of $m$ steps of size $p$ from the original zero state, whose weight is $m!>0$ and which leaves $u_0=p(m+1)$ and all fractions equal to $1/p$. Choose $m$ so large that $p/(u_0-1)<\delta^2/2$. For every fixed continuation size word, the preceding conditional inequality, stopped upon first $Z>\delta^2$, gives
+\[
+ \PP(\sup Z>\delta^2)\le\delta^{-2}\sum_{i\ge0}\frac{p}{(u_0+i)^2}
+ \le\frac{p}{\delta^2(u_0-1)}<\frac12 .
+\]
+This bound is uniform in the continuation length and size word. On its complement every coordinate lies between $1/p-\delta$ and $1/p+\delta$. The original/symmetric step weight ratio is
+\[
+ \frac{\min_{i\in S}x_i}{|S|^{-1}\sum_{i\in S}x_i}
+ \ge\frac{1/p-\delta}{1/p+\delta}\ge1-\varepsilon .
+\]
+Hence averaging over the continuation subset choices and then summing size words gives
+\[
+ W_{p,n+m}\ge\frac{m!}{2}(1-\varepsilon)^n\overline W_n(u_0).
+\]
+The series for $F_{u_0}$ has radius $t_p$, and the factor $n!/(n+m)!$ does not change $n$th-root asymptotics. Thus the original radius is at most $t_p/(1-\varepsilon)$ for each $\varepsilon>0$ and is exactly $t_p$. This proves divergence above $t_p$; the boundary remains to be addressed separately.
+
+\section{Critical convergence}
+For each total length $n$, put the probability measure on size words $(j_i)_{i=0}^{n-1}\in[p]^n$ proportional to their symmetric aggregate weights
+\[
+ q(j)=\prod_{i=0}^{n-1}c_{j_i}u_i,\qquad u_i=p+\sum_{a<i}j_a.
+\]
+Then sample the actual subsets conditionally via \eqref{sub}. The resulting path law $\overline{\PP}_n$ satisfies
+\begin{equation}\label{ratio}
+ \frac{W_{p,n}}{\overline W_n}
+ =\overline{\E}_n\prod_{i=0}^{n-1}
+ \frac{\min_{a\in S_i}(r_a+1)}{|S_i|^{-1}\sum_{a\in S_i}(r_a+1)}.
+\end{equation}
+All ratios are in $(0,1]$. We show that the expectation on the right is at most $C e^{-c n^{1/3}}$.
+
+\subsection{Finite energy of late sizes}
+For any $i\ge\lfloor n/2\rfloor$, hold all other sizes fixed and compare two values $j_i=k,\ell$. The ratio of their symmetric type-word weights is $c_k/c_\ell$ times $\prod_{h>i}u_h(k)/u_h(\ell)$. These state sizes differ by $k-\ell$, whose absolute value is at most $p-1$. Each $u_h\ge p+h$. For all sufficiently large $n$, using $|\log(1+y)|\le2|y|$ when $|y|\le1/2$, the absolute logarithm of the product is bounded by
+\[
+ 2(p-1)\sum_{h>i}\frac{1}{p+h}\le C_p .
+\]
+The finitely many constants $c_j$ are strictly positive. Consequently the conditional probability of every size $1,\ldots,p$ is at least a fixed $\gamma_p>0$, uniformly in all other sizes and in $n$ large. Averaging preserves this lower bound when conditioning on any subset of the other sizes.
+
+Partition the last half of the steps into consecutive blocks of length $L=\lfloor n^{2/3}\rfloor$, dropping a final incomplete block. For large $n$ there are at least $c n^{1/3}$ blocks. Call a block good if its first half contains at least $\gamma_p L/8$ size-one steps and its second half at least $\gamma_p L/8$ size-$p$ steps. Sequential exposure within a half preserves the conditional success lower bound; the Bernoulli domination or iterated Chernoff bound gives bad-block probability at most $2e^{-c_p L}$. Union bound yields
+\begin{equation}\label{good}
+ \overline{\PP}_n(\text{some block not good})\le 2n e^{-c_p L}.
+\end{equation}
+
+\subsection{Imbalance created inside every good block}
+Fix a good size word and any good block. Condition on the subset/orientation history preceding the block. At its start select a coordinate $a$ with largest current fraction $x_a\ge1/p$ and any distinct coordinate $b$. Keep this pair fixed throughout the block. Let $D=r_a-r_b$ denote their imbalance. We use $D_0$ for its starting value in the block, not the bump tree size in this subsection.
+
+For every state in the block, its size $u$ is at least $\lfloor n/2\rfloor+p$ and increases by at most $pL$ over the block. Since each $r_i+1$ is nondecreasing and the selected coordinate started with fraction at least $1/p$, its current fraction is at least $1/(2p)$ throughout the block, for large $n$. For a step of specified size $j$, the change $\Delta D={\bf1}_{a\in S}-{\bf1}_{b\in S}$ lies in $\{-1,0,1\}$; subtracting \eqref{inc} for $a,b$ gives
+\begin{equation}\label{drift}
+ \E[\Delta D\mid r,j]=\frac{p-j}{p-1}\frac{D}{u}.
+\end{equation}
+In particular the drift is outward. At a size-one step $\E[(\Delta D)^2\mid r,j=1]=x_a+x_b\ge1/(2p)$. On all steps the squared change is at most one.
+
+Over the first half of the block (at most $L$ steps), let $D_{\rm mid}$ be the midpoint value. The exact square expansion together with \eqref{drift} yields
+\[
+ \E[D_{\rm mid}^2\mid\text{past},j]\ge D_0^2+\frac{\gamma_p L}{16p}
+\]
+from the guaranteed size-one steps. It also gives the one-step upper bound $\E[D'^2\mid r,j]\le (1+C/n)D^2+1$. Iteration gives $\E D_i^2\le C(D_0^2+L)$ throughout the half-block, since $L\le n$. All conditional expectations here and below refer to the fixed history and size word.
+
+For the fourth moment, expand:
+\[
+ \E[D'^4\mid r,j]
+ =D^4+4D^3\E\Delta D+6D^2\E(\Delta D)^2
+   +4D\E(\Delta D)^3+\E(\Delta D)^4 .
+\]
+Since $(\Delta D)^3=\Delta D$, $(\Delta D)^4\le1$, and \eqref{drift} holds with $u\ge n/2$, the right side is bounded by $(1+C/n)D^4+C D^2+C$. Iterating and inserting the second-moment bound gives
+\[
+ \E D_{\rm mid}^4\le C(D_0^2+L)^2 .
+\]
+All constants can depend on $p$, but not on the starting state, the block or the fixed size word. Paley--Zygmund applied to the nonnegative variable $D_{\rm mid}^2$ therefore gives constants $h_p,q_p>0$ such that
+\begin{equation}\label{mid}
+ \overline{\PP}_n(|D_{\rm mid}|\ge h_p\sqrt L\mid\text{past},j)\ge q_p.
+\end{equation}
+Indeed its mean is at least a constant times $D_0^2+L$, and its second moment is at most a constant times that square.
+
+\subsection{Persistence and the full-subset penalty}
+Conditional on a midpoint state with $|D|\ge h_p\sqrt L$, the probability to stay above $h_p\sqrt L/2$ in absolute value for the rest of the block is bounded below by a constant $q'_p>0$ for all sufficiently large $L$. Here are the precise comparison details, because the imbalance walk can have holding steps. At any state with $D\ne0$, equation \eqref{drift} implies the conditional probability of an outward sign given a nonzero change is at least $1/2$ (if there is no possible change, that step simply holds). Sample each step by first deciding whether a nonzero change occurs, then, if it does, its sign; conditional on this sign and change, the rest of the subset can be sampled according to its finite conditional law. Use a fresh uniform random variable for the sign at each nonzero change, independent of the past and of the random variable used to decide whether that change occurs. The successive sign uniforms can be taken as an independent sequence indexed by the nonzero changes; the next unused one is always independent of all previously revealed choices, by construction. Couple the outward/inward signed change to dominate a fresh symmetric $\pm1$ increment given by the same uniform. Stop when $|D|<h_p\sqrt L/2$. Until that stop the sign of $D$ cannot change for large $L$, and the absolute process dominates the symmetric walk started at $|D_{\rm mid}|$ at its successive nonzero changes. There are at most $L$ such changes; if fewer occur, use an unused independent continuation of the sign uniforms. The event that a standard simple symmetric walk has minimum at least $-h_p\sqrt L/2$ over its first $L$ steps has probability bounded below by a positive constant for large $L$, by the elementary reflection principle and the normal limit theorem (or the invariance principle and the Brownian minimum). On this event the comparison prevents the stopping event. This supplies the uniform $q'_p$ bound even with holding steps and with the rest of the subset process adapted to its full state.
+
+At a step of size $p$ the ratio in \eqref{ratio} is $p\min_i(r_i+1)/u$. It is at most $1-|D|/u$: the deficit $u-p\min_i(r_i+1)$ is the sum of all coordinate differences from the minimum, which is at least the difference between any two coordinates. On the event from \eqref{mid} and its subsequent persistence, at least $\gamma_p L/8$ such steps lie in the second half, each with $|D|\ge h_p\sqrt L/2$. Also $u\le p(n+1)$ globally. Consequently their product is at most
+\[
+ \exp\left(-\frac{\gamma_p h_p L^{3/2}}{16p(n+1)}\right)\le e^{-c'_p}
+\]
+for a positive constant and all sufficiently large $n$. Every other ratio is at most one. The event has conditional probability at least $q_pq'_p>0$. The expected product over the good block, conditional on any preceding history and its fixed size word, is therefore at most $1-\eta_p$ for some $\eta_p>0$ depending only on $p$.
+
+\subsection{Boundary coefficient bound}
+On any size word with all its blocks good, integrating their subset choices successively in reverse order using the conditional block bound gives expected block-product at most $(1-\eta_p)^{c n^{1/3}}$. No independence of blocks is required. Ratios outside the blocks are at most one. Words with a bad block contribute at most their probability. Thus \eqref{ratio}--\eqref{good} imply
+\[
+ \frac{W_{p,n}}{\overline W_n}
+ \le (1-\eta_p)^{c n^{1/3}}+2n e^{-c_p\lfloor n^{2/3}\rfloor}
+ \le C_p e^{-c''_p n^{1/3}}.
+\]
+Multiplying by the majorant coefficient bound \eqref{upper} proves the coefficient estimate in Theorem~\ref{main}. The critical series at $\alpha=t_p$ is summable, proving the exact endpoint for every integer $p\ge2$.
+
+\section{Hierarchy and asymptotic location}
+For $p=2$ direct integration gives $t_2=1-\frac12\log3$, recovering the independent companion proof. For each $x\ge1$, the function $p/((1+x)^p-1)$ is strictly decreasing for positive real $p$: with $y=p\log(1+x)>0$, the derivative has sign of $e^y-1-ye^y<0$. Thus the radii are strictly decreasing and below one. To obtain their asymptotic, change variables $x=1+y/p$:
+\[
+ 2^p t_p
+ =\int_0^\infty\frac{1}{(1+y/p)((1+y/(2p))^p-2^{-p})}\,dy.
+\]
+The integrand converges pointwise to $e^{-y/2}$. For integer $p\ge2$ the binomial expansion gives $(1+y/(2p))^p\ge1+y/2+y^2/16$, since $(p-1)/(8p)\ge1/16$. Hence the integrand is bounded above by a constant multiple of $(1+y^2)^{-1}$ uniformly for $p\ge2$. Dominated convergence shows $2^p t_p\to2$.
+
+For any positive $\alpha$ only finitely many integer moments are finite, while the first moment may remain finite: the hierarchy decreases exponentially in the order. This differs sharply from the subcritical Poisson Galton--Watson total progeny, whose moments of all orders are finite. The theorem does not identify thresholds for noninteger moments, the exact size-tail law, or other original fixed-point-forest questions.
+
+\section{Prior art}
+The complete-set criterion and second-moment pair enumeration are due to Regan and Slivken and explicitly credited. Their 2019 Section 6 question concerns $p=2$; the all-integer hierarchy, ODE symmetrization, balanced lower-radius comparison and block critical-attrition estimate are the precise claimed extensions. The first-moment result is their prior theorem, not a new claim. Indexed searches on December 25, 2026 for fixed-point-forest total size moments, the Regan--Slivken exact second-moment threshold, higher integer moments, the proposed constant, and companion site-specific searches for World Research State and Left to Solve returned the source and adjacent fixed-point-forest papers but no matching all-integer hierarchy. This search is provisional. No external expert acceptance, peer review, or formal verification is claimed.
+\end{document}
