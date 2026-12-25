@@ -10,6 +10,28 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: ranked selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
+## [Cai–Devroye embedded complete subtrees: bounded-width height localization and tail-sensitive threshold](Probability/Cai-Devroye-Literal-Embedded-Complete-Subtree-Height-Threshold-20261225/README.md)
+
+**Status:** Candidate theorem; independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate answer to original literal-pruning complete r-ary subtree question: exact deterministic four-integer window [h_n−2,h_n+1] with high probability for every critical finite-variance offspring law with positive r-child probability; stable-domain bounded window and heavy-tail logarithmic leading coefficient. No contracted-embedding result or exact individual window probabilities. Existing Horton–Strahler and exact-degree non-fringe work credited as distinct.
+
+[Manuscript PDF](Probability/Cai-Devroye-Literal-Embedded-Complete-Subtree-Height-Threshold-20261225/paper.pdf) · [Audit 1](Probability/Cai-Devroye-Literal-Embedded-Complete-Subtree-Height-Threshold-20261225/AUDIT-1.md) · [Audit 2](Probability/Cai-Devroye-Literal-Embedded-Complete-Subtree-Height-Threshold-20261225/AUDIT-2.md)
+
+## [Random-phase continuum Burgers first-shock time: exact Gumbel law and leading moments](Probability/Gallone-Grande-Ponno-Ruffo-Druais-Continuum-Burgers-First-Shock-Gumbel-20261225/README.md)
+
+**Status:** Candidate theorem; independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate explicit Gumbel limit (correct smooth Gaussian intensity and two-field factor, no loglog correction) for first shock in the source's continuum Burgers approximation, with leading all positive and inverse moments. Fourier-mode Lindeberg and smooth stationary Gaussian comparison. No microscopic FPUT lattice, physical finite-energy or hardware validation claim.
+
+[Manuscript PDF](Probability/Gallone-Grande-Ponno-Ruffo-Druais-Continuum-Burgers-First-Shock-Gumbel-20261225/paper.pdf) · [Audit 1](Probability/Gallone-Grande-Ponno-Ruffo-Druais-Continuum-Burgers-First-Shock-Gumbel-20261225/AUDIT-1.md) · [Audit 2](Probability/Gallone-Grande-Ponno-Ruffo-Druais-Continuum-Burgers-First-Shock-Gumbel-20261225/AUDIT-2.md)
+
+## [ACM high-exponent valuation-monoid exact catenary degree three — fully Lean-checked vector theorem](Algebra/Chapman-Liu-Ma-Zhang-Conjecture59-Catenary-Degree-Disproof-High-Exponent-20261225/formal/README.md)
+
+Actual Lean verifies exact c=3 for arbitrary finite-coordinate high-exponent residue-vector monoids, exact pure two-prime instance and ζ=6 arithmetic; original integer prime-residue lift and general algorithm remain mathematical and not fully formalized.
+
+[Lean source](Algebra/Chapman-Liu-Ma-Zhang-Conjecture59-Catenary-Degree-Disproof-High-Exponent-20261225/formal/ACMValuationCatenary.lean) · [Receipt](Algebra/Chapman-Liu-Ma-Zhang-Conjecture59-Catenary-Degree-Disproof-High-Exponent-20261225/formal/LEAN-RECEIPT.md)
+
 ## [Kaibel–Pokutta antipodal defects: exact dimension-nine defect-three example and eventual fixed-defect classification](Geometry/Kaibel-Pokutta-Dimension9-Defect3-Fixed-Defect-Classification-20261225/README.md)
 
 **Status:** Candidate theorem; independent internal mathematical reviews passed; external review and research priority unconfirmed.
