@@ -20,6 +20,15 @@ All are internally audited candidate research with provisional priority; no exte
 
 All internally audited; novelty provisional and no external peer review or Lean verification claimed.
 
+### Exact critical spanning-tree law and two structural generalizations (December 25)
+
+- [Kúsz critical model agreement: exact Poisson product law](Probability/Kusz-Problem2-Exact-Critical-Tree-Agreement-Poisson-Product-Law-20261225/README.md): conditional MST Gibbs mass has random product limit and annealed agreement 2^{-1/(2b)} for β/n²→b>0. Two mathematical audits (one overlapping independent reconstruction disclosed); not algorithm critical function.
+- [Full critical Gibbs probability spectrum, quantile ranks and energy](Probability/Makowiec-Kusz-Critical-Gibbs-Probability-Spectrum-Quantiles-Mean-Typical-20261225/README.md): Poisson subset weights in ranked l¹, critical mass quantile law, joint defect/energy and conditional mean. For above-critical ratios, exact annealed excess π²m/(12β²) coexists with exponentially smaller typical quenched value, disproving literal typical-scale heuristic in thesis Q4.1.5 there. Exact dependency on previous critical theorem; two mathematical reviews, no all-temperature or diameter claim.
+- [Jacob–Thiéry mixed rectangular-domain factory characterization](Probability/Jacob-Thiery-Mixed-Rectangular-Domains-Exact-Factory-Characterization-20261225/README.md): finite products of compact intervals and half-lines/full lines, ignored full-line coordinates and exact support/face lower conditions. This generalizes the already published 2015 conjecture resolution; prior bounded multiparameter face/residual theorem explicitly credited. Two reviews including one overlapping baseline author.
+- [Saturated strict sphere packings with identical local and pore laws](Geometry/Klatt-Torquato-Saturated-Strictly-Separated-Hard-Sphere-Nonidentifiability-20261225/README.md): d=1–3, strict separation and covering radius below diameter, opposite HU variance orders. Two mathematical reviews including one overlapping baseline author; no jamming, experimental, isotropy, or full source-question claim.
+
+Proofs internally audited; priority remains provisional; no external peer review or Lean verification claimed.
+
 ## Priority reading list: strongest recent candidates
 
 **Major formal milestone:** [Kalai Open Problem 9.27, actual numeric negative answer in Lean](Probability/Aldous-Fill-Kalai-Open-Problem927-Constant-Cut-Absorption-Counterexample-20261225/formal/counterexample/README.md). Author and independent source replay; no public clean-build claim.
