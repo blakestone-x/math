@@ -1,0 +1,5 @@
+# Grundy domination product ratios have optimal logarithmic exponent one
+
+**Two independent mathematical audits passed, with earlier constructions credited.** Among connected simple graphs of equal order n, the worst ordinary strong-product multiplicativity failure is at least n exp(−C√(log n log log n)) and at most n. The same near-linear lower bound and upper bound hold for total Grundy domination under direct products, even connected bipartite factors. The general graph construction is due to Alon (1998, variable-prime Shannon-capacity graph); Bhattacharjee (2026) already disproved the strong multiplicativity conjecture and the original source already gives equivalence to the total version. The proposed contribution is the quantitative near-linear Grundy ratio bound for every sufficiently large exact order, not the original disproof or graph family.
+
+[PDF](paper.pdf) · [LaTeX](paper.tex) · [attribution-corrected exact source](audited.tex) · [audit 1](audit1.md) · [audit 2](audit2.md) · [attribution delta](delta-audit.md). Priority provisional.

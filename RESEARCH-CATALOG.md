@@ -1,5 +1,13 @@
 # Full research catalog — Blake Stone
 
+### Product domination and random polytope critical windows (December 25)
+
+- [Grundy product ratios: optimal logarithmic exponent one](Graph-Theory/Bresar-Grundy-Product-Ratios-Near-Linear-Optimal-Log-Exponent-20261225/README.md) — Near-linear quantitative bound for exact graph order; Alon construction and original disproof credited.
+- [Random binary polytope graphs: exact Gaussian density window](Geometry/Kaibel-Remshagen-BEF-Random-Binary-Polytope-Gaussian-Density-Graphon-Critical-Window-20261225/README.md) — Lattice correction and constant-graphon limit, fixed-size and Bernoulli.
+- [Random binary polytopes: every fixed face-density Gaussian window](Geometry/Kaibel-Gillmann-Random-Binary-Polytopes-All-Fixed-Face-Gaussian-Window-20261225/README.md) — Quantitative critical transition for all fixed face dimensions; source exponential threshold credited.
+- Existing [binary-polytope clique paper](Geometry/Babecki-Elling-Ferber-Random-Binary-Polytope-Clique-Polynomial-Threshold-Poisson-Window-20261225/README.md) now has a faithful Unicode PDF rendition; mathematical source unchanged.
+
+
 ### Forest-record peak location (December 25)
 
 - [Lillo–Rosas–Trandafir §5.3 forest-record peak](Combinatorics/Lillo-Rosas-Trandafir-Forest-Record-Peak-Uniform-Rayleigh-Local-Limit-20261225/README.md) — uniform local limit; every mode asymptotic to √n, explicit peak height. Prior marginal Rayleigh and exact counting credited.
