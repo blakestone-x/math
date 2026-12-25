@@ -1,5 +1,10 @@
 # Chronological release index
 
+### Permutation probability and matching spectra (December 25)
+
+- [All bounded-mean permutation-board limits and sharp Poisson defect](Probability/Chatterjee-Diaconis-Meckes-Arbitrary-Permutation-Boards-Full-Limit-Classification-Sharp-Defect-20261225/README.md): exact Poisson–Bernoulli limit classification and realizability, uniform finite approximation, relative error through near-matching cancellation. Earlier BHJ/Roos convergence criterion and signed correction credited; internally audited, not Lean.
+- [Mira–Albanés Remark 6.7: matching-supported determinant](Graph-Theory/Mira-Albanes-Remark67-Matching-Supported-Determinant-Exact-Rank-20261225/README.md): exact rank and determinant representation conditional on the companion C6.6 result; strict automorphism equivariance impossible. Full edge support remains open; two cold mathematical audits, not Lean.
+
 ### Priority corrections (December 25)
 
 - [Polygon Ehrhart positivity and fixed-index asymptotics](Discrete-Geometry/Polygon-Order-Polytope-Ehrhart-Positivity-Classification-0313/README.md): identical 13-gon witness, minimality through 13, trace/determinant method already public in [Omega Dec 1](https://github.com/the-omega-institute/trureturing/issues/37408#issuecomment-7307293075). Those portions are independent rediscovery. [All-coefficient sign law](Discrete-Geometry/Polygon-Ehrhart-Full-Coefficient-Signs-0401/README.md) and fixed-index asymptotics remain distinct provisional extensions; proof validity unchanged.

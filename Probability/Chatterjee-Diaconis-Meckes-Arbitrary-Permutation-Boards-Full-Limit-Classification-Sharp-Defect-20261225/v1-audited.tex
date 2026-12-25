@@ -1,0 +1,228 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\Poi}{\operatorname{Po}}
+\title{All bounded-mean limiting laws of arbitrary permutation boards and the sharp Poisson variance-defect error}
+\author{Blake Stone\\Independent research with substantial AI assistance}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $W$ count the cells of an arbitrary deterministic binary square board hit by a uniform permutation. In the entire bounded-mean regime, we characterize all possible limiting laws, including non-Poisson laws: the normalized macroscopic row and column degrees give independent Bernoulli components, and the remaining mass is independent Poisson. We obtain a uniform finite-dimensional approximation at rate $O(n^{-1/3})$ by separating heavy row and column stars. We also prove the exact leading Poisson total variation error on every nondegenerate sparse board, in particular when its variance defect is as small as order $n^{-2}$. The underlying Poisson convergence criterion asked about by Chatterjee--Diaconis--Meckes (2005) already follows from Barbour--Holst--Janson (1992) and Roos (2024), and Roos already gives the same signed second-order correction. Our distinct refinement is an error little-$o$ of the actual variance defect uniformly through the cancellation boundary, and the full non-Poisson classification and approximation.
+\end{abstract}
+
+\section{Definitions and statements}
+For each $n$, let $B_n\subseteq[n]\times[n]$ be any deterministic set of cells. For a uniform random permutation $\pi$ of $[n]$ put
+\[
+ W_n=\#\{i:(i,\pi(i))\in B_n\},\quad m_n=|B_n|,\quad \lambda_n=m_n/n.
+\]
+View the board as a simple bipartite graph between row and column vertices. Let $d_{n,1}\ge d_{n,2}\ge\cdots\ge d_{n,2n}$ be their combined degrees sorted decreasingly (ties arbitrary; pad by zero for larger indices). Throughout assume $\lambda_n\le L$ for a fixed $L<\infty$.
+
+Given an integer $0\le h\le2n$, mark the top $h$ degree vertices. Remove cells whose two endpoints are marked, and let $d'_{n,i}$ be the number of remaining incident cells of the $i$th marked vertex. These $h$ incident star sets are pairwise disjoint as sets of cells; let $m_{n,0}$ be the number of cells with neither endpoint marked.
+
+\begin{theorem}[Uniform approximation and all limiting laws]
+There exists $C_L<\infty$ such that for every $n\ge2$ and every $h\in[0,2n]\cap\mathbb Z$,
+\[
+ \TV\left(\mathcal L(W_n),
+  \mathcal L\left(P_n+\sum_{i=1}^{h}X_{n,i}\right)\right)
+ \le C_L\left(\frac{1+h^2}{n}+\frac{d_{n,h+1}}n\right), \tag{1}
+\]
+where $P_n\sim\Poi(m_{n,0}/n)$ and the $X_{n,i}\sim\mathrm{Bernoulli}(d'_{n,i}/n)$ are mutually independent. In particular $h=\lfloor n^{1/3}\rfloor$ gives a uniform $O_L(n^{-1/3})$ approximation for all bounded-mean boards.
+
+On any subsequence with
+\[
+ \lambda_n\longrightarrow\lambda,\qquad d_{n,i}/n\longrightarrow\alpha_i
+ \quad\text{for each fixed }i\ge1,
+\]
+we have $\alpha_1\ge\alpha_2\ge\cdots\ge0$, $\alpha_i\le1$,
+$\sum_i\alpha_i\le\lambda$, and convergence in total variation
+\[
+ \mathcal L(W_n)\longrightarrow
+ \mathcal L\left(P+\sum_{i\ge1}X_i\right),\qquad
+ P\sim\Poi\left(\lambda-\sum_i\alpha_i\right),\quad X_i\sim\mathrm{Bernoulli}(\alpha_i),
+ \tag{2}
+\]
+all independent. The infinite sum is finite almost surely. Every law of this form with $\lambda<\infty$ is attainable by a sequence of deterministic binary boards. These laws are exactly the possible subsequential probability limits in the bounded-mean regime.
+\end{theorem}
+
+Let $\Delta_n=\lambda_n-\Var(W_n)$ and let $\pi_j(\lambda)=e^{-\lambda}\lambda^j/j!$ for $j\ge0$ (zero for negative indices, and $\pi_0(0)=1$). Define
+\[
+ C(\lambda)=\tfrac14\sum_{j\ge0}
+ |\pi_j(\lambda)-2\pi_{j-1}(\lambda)+\pi_{j-2}(\lambda)|.
+\]
+
+\begin{theorem}[Sharp defect expansion]
+The variance defect $\Delta_n$ is nonnegative. For $n>1$ it is zero precisely for the empty board and for a board consisting of a perfect matching. Uniformly as $n\to\infty$ over other boards with $\lambda_n\le L$ and $\Delta_n\to0$,
+\[
+ \sum_{j\ge0}\left|
+ \PP(W_n=j)-\pi_j(\lambda_n)
+ +\frac{\Delta_n}{2}
+   [\pi_j(\lambda_n)-2\pi_{j-1}(\lambda_n)+\pi_{j-2}(\lambda_n)]
+ \right|=o(\Delta_n). \tag{3}
+\]
+Here and below $\PP$ denotes probability. Consequently
+\[
+ \TV(\mathcal L(W_n),\Poi(\lambda_n))
+       =\Delta_n C(\lambda_n)(1+o(1)). \tag{4}
+\]
+The function $C$ is continuous and bounded away from zero on $[0,L]$, with $C(0)=1$. In the entire bounded-mean regime,
+\[
+ \TV(\mathcal L(W_n),\Poi(\lambda_n))\to0
+ \quad\Longleftrightarrow\quad \Delta_n\to0
+ \quad\Longleftrightarrow\quad d_{n,1}/n\to0. \tag{5}
+\]
+The criterion (5) is included for context; it also follows from existing results of Barbour--Holst--Janson and Roos, and the signed correction itself is prior to (3).
+\end{theorem}
+
+\section{Classical rook generating function and uniform multiplier}
+Write $r_j(B)$ for the number of $j$-element nonattacking rook sets in the board $B$, which is the number of $j$-edge matchings in the corresponding bipartite graph. Any such set is in the random permutation with probability $1/(n)_j$, where $(n)_j=n(n-1)\cdots(n-j+1)$, and incompatible sets have probability zero. Thus
+\[
+ R_B(t)=\sum_{j=0}^n r_j(B)t^j,\quad
+ P_B(z)=R_B(z/n),\quad
+ G_B(z)=\E(1+z)^{W_n}=\sum_{j=0}^n\frac{r_j(B)z^j}{(n)_j}.
+\]
+This is the classical rook counting identity. Define the coefficient multiplier
+\[
+ T_n\left(\sum_{j\ge0}a_jz^j\right)=\sum_{j=0}^n a_j\frac{n^j}{(n)_j}z^j,
+\]
+so $G_B=T_nP_B$. Since $r_j(B)\le m_n^j/j!$, the coefficients of $P_B$ are bounded by $L^j/j!$. We use two multiplier estimates. First,
+\[
+ 0\le\log\frac{n^j}{(n)_j}
+ \le\int_0^j-\log(1-x/n)\,dx
+ =j+(n-j)\log(1-j/n)\le j,\quad j\le n.
+ \tag{6}
+\]
+When $j=n$ take the continuous limit of the last product. This gives the multiplier bound $e^j$. Second, when $j\le n/2$, $-\log(1-x/n)\le2x/n$ for $0\le x\le n/2$, so $\log[n^j/(n)_j]\le j^2/n$. Using $e^a-1\le ae^a$ for $a\ge0$ and (6) gives
+\[
+ 0\le n^j/(n)_j-1\le (j^2/n)e^j\qquad(j\le n/2).
+\]
+Therefore for each fixed complex radius $R$,
+\[
+ \sup_{|z|\le R}|G_B(z)-P_B(z)|=O_{L,R}(1/n). \tag{7}
+\]
+Indeed, for $j\le n/2$ use the summable bound $n^{-1}j^2(eLR)^j/j!$, and for $j>n/2$ the superexponentially small tail with bound $(eLR)^j/j!$. The bound is uniform over all boards.
+
+We use the following elementary analytic conversion repeatedly: if two factorial generating functions differ by at most $\eta$ on $|z|\le R$ for fixed $R>2$, then after substituting $z=w-1$, their ordinary generating functions differ by at most $\eta$ on $|w|\le\rho$ for any $1<\rho<R-1$. Cauchy bounds the sum of absolute coefficients of the difference by $\eta\sum_{j\ge0}\rho^{-j}$. This proves total variation bounds (for probability laws, half the sum of absolute masses) also for signed differences.
+
+\section{Heavy-degree stars and complete limit classification}
+Fix a set of $h$ marked row/column vertices as in Theorem 1. There are at most $h^2$ board cells whose two endpoints are marked. Removing these cells changes $P_B(z)$ on $|z|\le R$ by at most
+\[
+ h^2(R/n)(1+R/n)^{m_n}\le C_{L,R}h^2/n. \tag{8}
+\]
+Indeed each removed cell has weight $R/n$, and including any other cells without constraints gives the product bound. This is merely a union bound over offending subsets in the sum of absolute coefficients, so holds for complex $z$.
+
+The remaining cells partition into $h$ disjoint stars centered at marked vertices, with sizes $d'_i$, and a residual board $B_0$ containing $m_0$ cells. The residual has maximum row or column degree at most $D=d_{n,h+1}$. Consider
+\[
+ Q(z)=\prod_{i=1}^h(1+d'_i z/n)R_{B_0}(z/n).
+\]
+Its monomials count all subsets of remaining cells with at most one cell from each marked star and with a matching in the residual. Some of those subsets may fail to be matchings overall, exactly because cells in distinct allowed groups conflict at a common endpoint. Since no remaining cell joins two marked vertices, two marked stars can meet only at a nonmarked vertex, and a pair of stars has at most $n$ conflicting unordered cell pairs (at most one pair per common vertex; the centers are on the same side if their other endpoints are on the same side). There are at most $h^2 n$ such conflicting pairs. Each residual cell can conflict with at most $2h$ star cells: at either of its endpoints there is at most one edge toward each marked vertex. There are at most $2h m_n$ such pairs. For any offending pair, the sum of weights of all cell subsets containing it is at most $(R/n)^2(1+R/n)^{m_n}$. The union bound shows
+\[
+ \sup_{|z|\le R}|P_{B\setminus \{\text{marked--marked}\}}(z)-Q(z)|
+ \le C_{L,R}(h^2/n+h/n). \tag{9}
+\]
+For $h=0$ both errors vanish; in our bound $h/n\le h^2/n$ for positive integer $h$.
+
+The residual matching polynomial differs from unrestricted cell selection $(1+z/n)^{m_0}$ only by subsets containing at least one pair sharing a row or column. There are at most $m_0 D$ such unordered distinct pairs, by summing $\binom{\deg v}{2}\le(D-1)\deg v/2$ over both sides (empty residual is trivial). The same nonnegative coefficient bound gives
+\[
+ \sup_{|z|\le R}|R_{B_0}(z/n)-(1+z/n)^{m_0}|
+ \le C_{L,R}D/n. \tag{10}
+\]
+Also $(1+z/n)^{m_0}-e^{m_0z/n}=O_{L,R}(1/n)$ uniformly, by the logarithmic expansion for all sufficiently large $n$; finitely many small $n$ can enlarge the constant. The other product factors have absolute value at most $\exp(R\sum_i d'_i/n)\le e^{RL}$. Combining (7)--(10) shows that $G_B$ differs on every fixed disk by
+\[
+ O_{L,R}\left((1+h^2)/n+D/n\right)
+\]
+from
+\[
+ e^{m_0z/n}\prod_{i=1}^h (1+d'_i z/n).
+\]
+This is exactly the factorial generating function of the independent Poisson--Bernoulli sum in (1), since $0\le d'_i\le n$. The Cauchy conversion proves (1). The bound $d_{n,h+1}\le 2m_n/(h+1)$ follows from the combined degree sum. With $h=\lfloor n^{1/3}\rfloor$ it yields the claimed uniform rate (which we do not claim optimal).
+
+Now assume coordinatewise degree convergence and $\lambda_n\to\lambda$. Each $\alpha_i\le1$. For any fixed $h$, the total incidences of marked vertices are at most $m_n+h^2$, because only cells joining two marked vertices are counted twice. Thus $\sum_{i\le h}\alpha_i\le\lambda$, and monotone convergence proves $\sum_i\alpha_i\le\lambda$, implying $\alpha_i\to0$. Also $|d'_i-d_{n,i}|\le h$, and
+\[
+ m_0=m_n-\sum_{i\le h}d_{n,i}
+       +\#\{\text{cells joining two marked vertices}\}.
+\]
+For fixed $h$, the independent approximating law in (1) therefore converges in TV to the convolution of independent $\mathrm{Bernoulli}(\alpha_i)$, $i\le h$, with $\Poi(\lambda-\sum_{i\le h}\alpha_i)$; this follows by elementary couplings of finitely many Bernoulli variables and continuous Poisson parameters. The $\limsup$ distance from the true law to that fixed-$h$ law is at most $C_L\alpha_{h+1}$. As $h\to\infty$, these fixed-$h$ limiting laws converge in TV to (2): couple the tail omitted Bernoulli variables and extra Poisson mass, each nonzero with probability at most the common tail sum $\sum_{i>h}\alpha_i$ by Markov's inequality. The infinite independent Bernoulli sum is finite almost surely as its expectation is finite. Triangle inequality and $\alpha_{h+1}\to0$ prove (2).
+
+For any sequence of bounded-mean boards, diagonal subsequence extraction permits $\lambda_n$ and all $d_{n,i}/n$ to converge. This can be applied inside every subsequence already converging in distribution; its weak limit must then be (2) by uniqueness. Conversely, fix any nonnegative summable decreasing $\alpha_i\le1$ and any Poisson parameter $\beta\ge0$. Let $h_n=\lfloor n^{1/3}\rfloor$, and create heavy rows $i\le h_n$ with $\lfloor n\alpha_i\rfloor$ cells (choose the first that many columns). For the remaining $n-h_n$ rows, put $\lfloor\beta n\rfloor$ cells into a bounded-degree board, for example take the first $\lfloor\beta n\rfloor$ cells of the union of $\lceil2\beta\rceil+1$ explicitly cyclic matching shifts from these distinct rows into the $n$ columns. For large $n$ there are enough cells, because this many disjoint shifts have at least $(\lceil2\beta\rceil+1)(n-h_n)\ge\lfloor\beta n\rfloor$ cells; each row and column is used at most $\lceil2\beta\rceil+1$ times in this part. The row sets of the two parts are disjoint. Total normalized cell count tends to $\lambda=\sum_i\alpha_i+\beta$ by summability and $h_n/n\to0$. Column degrees are at most $h_n+\lceil2\beta\rceil+1=o(n)$, and unmarked row degrees are bounded. The descending list of normalized degrees tends coordinatewise to the prescribed $\alpha_i$, since the heavy-row degrees are already sorted and all other normalized degrees vanish uniformly. This proves realizability and completes the classification.
+
+\section{Exact defect and its sharp sparse-board expansion}
+Write $m=m_n$, $\lambda=m/n$, and let $d_i$ and $e_i$ respectively denote row and column degrees in their original orders. The number of ordered pairs of nonattacking distinct cells is $m^2-\sum_i d_i^2-\sum_i e_i^2+m$. Hence $\E W=\lambda$ and
+\[
+ \Delta=\frac{\sum_i d_i^2+\sum_i e_i^2-m-m^2/n}{n(n-1)}. \tag{11}
+\]
+This exact variance formula is equivalent to the classical result of Barbour--Holst--Janson quoted as Proposition 4.1.1 by Roos (2024), Eq. (10).
+
+The Heilmann--Lieb matching polynomial theorem says that for every finite graph the polynomial $\sum_j(-1)^j r_j x^{v-2j}$ is real-rooted, where $v$ is the vertex count. For the bipartite board with $v=2n$ this polynomial is $x^{2n}R_B(-1/x^2)$. Its nonzero real roots therefore give all negative real zeros of $R_B$ (any other root of $R_B$ would give a nonreal root of this polynomial). Thus, padding with zero factors if its degree is below $n$,
+\[
+ R_B(t)=\prod_{\ell=1}^n(1+\xi_\ell t),\qquad \xi_\ell\ge0.
+\]
+The first two coefficients give
+\[
+ \sum_\ell\xi_\ell=m=n\lambda,\quad
+ \sum_\ell\xi_\ell^2=\sum_i d_i^2+\sum_i e_i^2-m,\quad
+ V:=\sum_\ell(\xi_\ell-\lambda)^2=n(n-1)\Delta. \tag{12}
+\]
+Hence $\Delta\ge0$. If $0<m<n$, then $\sum_i d_i^2+\sum_i e_i^2-m\ge m>m^2/n$ by integer degrees. If $m>n$, Cauchy's inequality on each side gives at least $2m^2/n-m>m^2/n$. If $m=n$, equality holds in the degree sum inequality exactly when all degrees on both sides equal one, which is a perfect matching. If $m=0$, all counts vanish. These exhaust zero defect. On all other boards the numerator in (11) is a positive integer divided by $n$, so
+\[
+ \Delta\ge1/[n^2(n-1)]. \tag{13}
+\]
+We only need this weak polynomial lower bound.
+
+In the sparse regime $\Delta\to0$, put $M=\max(\lambda,\max_\ell\xi_\ell)$. By (12),
+\[
+ M/n\le \lambda/n+\sqrt V/n\le L/n+\sqrt\Delta\to0.
+\]
+On every fixed disk the logarithms with branches at zero of $P_B(z)=R_B(z/n)$ and $P_0(z)=(1+\lambda z/n)^n$ are therefore defined for large $n$. Their linear terms agree exactly. For $j\ge2$, Taylor's theorem on $[0,M]$ and cancellation of $\sum_\ell(\xi_\ell-\lambda)$ show
+\[
+ \left|\sum_\ell\xi_\ell^j-n\lambda^j\right|
+ \le \tfrac12j(j-1)M^{j-2}V,
+\]
+with equality $V$ at $j=2$. In the logarithm expansions the sum of terms of order at least three on a fixed disk $|z|\le R_*$ is bounded by
+\[
+ \tfrac{V}{2n^2}R_*^2\sum_{j\ge3}(j-1)(MR_*/n)^{j-2}
+ =O_{R_*}(\Delta M/n)=o(\Delta).
+\]
+The exact quadratic contribution is $-Vz^2/(2n^2)=-\Delta z^2/2+O_{R_*}(\Delta/n)$. Exponentiating and using $|P_0(z)|\le e^{LR_*}$, we obtain
+\[
+ P_B(z)=P_0(z)-\tfrac12\Delta z^2P_0(z)+E_n(z),\qquad
+ \sup_{|z|\le R_*}|E_n(z)|=o(\Delta). \tag{14}
+\]
+The constants depend only on fixed $L,R_*$; all remainder scales are controlled by $\Delta(M/n+1/n+\Delta)$. This is why the argument works even near perfect matchings, unlike a direct separate $O(1/n)$ expansion.
+
+For any target disk radius $R$, use (14) on a larger $R_*>eR$. Cauchy's estimate and multiplier bound (6) give
+\[
+ \sup_{|z|\le R}|T_n E_n(z)|
+ \le \sup_{|\zeta|\le R_*}|E_n(\zeta)|\sum_{j\ge0}(eR/R_*)^j=o(\Delta).
+\]
+The uniform-root baseline obeys the exact cancellation
+\[
+ T_nP_0(z)=\sum_{j=0}^n(\lambda z)^j/j!.
+\]
+The omitted exponential tail is $o(\Delta)$ uniformly on fixed disks by (13). Also $T_n(z^2P_0(z))\to z^2e^{\lambda z}$ uniformly on fixed disks and $\lambda\in[0,L]$: fixed coefficients converge uniformly, and from (6) all degree-$j$ terms are bounded by $e^jR^jL^{j-2}/(j-2)!$ for $j\ge2$ (with $0^0=1$). Thus summable domination proves the assertion. Applying $T_n$ to (14) yields
+\[
+ G_B(z)=e^{\lambda z}\big(1-\tfrac12\Delta z^2\big)+o(\Delta)
+ \quad\text{uniformly on every fixed disk}.
+\]
+The Cauchy conversion after shifting $z=w-1$ gives (3) and then (4) by the reverse triangle inequality. The coefficient at $j=0$ in the second difference is $\pi_0(\lambda)\ge e^{-L}$, proving uniform positivity of $C$; uniform summable Poisson coefficient domination proves continuity. At $\lambda=0$ the second difference vector is $(1,-2,1,0,\ldots)$, giving $C(0)=1$. In zero-defect cases the empty board gives exact $\Poi(0)$ while a perfect matching gives ordinary fixed points (classical superexponentially small TV from $\Poi(1)$); (3)--(4) exclude the latter zero denominator.
+
+For the criterion (5), $d_{n,1}=D$ satisfies
+\[
+ D^2\le V+m+m^2/n,\qquad
+ V\le2mD,
+\]
+using (11)--(12) and combined degree sum $2m$. With $\lambda\le L$ this proves $\Delta\to0$ if and only if $D/n\to0$. Formula (4), along with the empty and perfect matching boundary cases, gives sufficiency for TV convergence. For necessity, for each fixed integer $k$ the factorial moments satisfy
+$\E(W)_k=k!r_k/(n)_k\le m^k/(n)_k=O_{L,k}(1)$ as $n\to\infty$; in particular fourth moments are uniformly bounded, implying uniform integrability of second powers. Poisson laws with means at most $L$ also have bounded fourth moments. TV convergence then forces convergence of second moment differences via truncation and uniform integrability. The two laws have exactly the same mean, so this difference is $-\Delta$. This proves (5) independently, but does not claim novelty for that criterion.
+
+\section{Exact prior scope}
+Chatterjee--Diaconis--Meckes (2005), \emph{Exchangeable pairs and Poisson approximation}, Probability Surveys 2, 64--106, arXiv:math/0411525, Section 11.1 item 1 (PDF p.38, printed pp.101--102), explicitly asks for conditions on arbitrary binary restrictions guaranteeing a Poisson limit. Section 4 Remark 5 already discusses the generalized board statistic. Counting allowed hits rather than violations just replaces the binary board by its complement if necessary. The finite-mean regime here is the natural one for a finite Poisson limit. However, we emphasize that the underlying criterion is not first established here: Barbour--Holst--Janson, \emph{Poisson Approximation} (1992), Proposition 4.1.1 and Corollary 4.A.1, already give the variance formula and Poisson-TV criterion under sparse mean and mean bounded away from zero. Roos, \emph{On the Poisson approximation of random diagonal sums of Bernoulli matrices}, arXiv:2409.01845 (2024), Probability and Mathematical Statistics 44(2), 237--265, DOI 10.37190/0208-4147.00208, Remark 2.5 and Eq. (10), directly credits BHJ, removes the lower bound on the mean and extends the equivalence to its general Bernoulli diagonal model. In particular, by its exact variance identity, criterion (5) already follows from these works for arbitrary bounded-mean binary boards. We do not claim a new resolution of the 2005 question.
+
+Roos Eq. (21) and Theorem 2.2 already give the exact same second signed Poisson difference and an explicit bound on its remainder. His Remark 2.7, together with Lemma 2.1, gives error of order at most $O_L((\Delta+\lambda^2/n)(D/n+\Delta+\lambda^2/n))$ on bounded means (up to immaterial equivalent parameterizations of its marginal and $\varepsilon$ terms). This can yield the same relative leading correction when the variance defect dominates the smaller additive scales. It does not guarantee little-$o(\Delta)$ at all near-matching arrays, for example when $\lambda$ tends to one, $D$ is bounded, and $\Delta$ has order $n^{-2}$. Our proof of (3) directly controls the error by $O_L(\Delta(\sqrt\Delta+1/n))$ on fixed disks before the multiplier and the exponentially small ordinary baseline, then little-$o(\Delta)$ after transfer. It does not extend to arbitrary probabilistic Bernoulli matrices with fractional entries, unlike Roos.
+
+The negative-zero property is the classical Heilmann--Lieb theorem, \emph{Theory of monomer-dimer systems}, Commun. Math. Phys. 25(3), 190--232 (1972), DOI 10.1007/BF01877590. The rook identity and matching counts are classical. Charlier difference norms and signed correction methods are prior (Roos's discussion and references). The separate Stark multiset companion treats block-diagonal boards and is subsumed by the exact-defect theorem here; it is not a second independent solve. Our principal new candidate contributions are the complete bounded-mean limit-law classification by normalized row and column degrees, its uniform finite-board approximation (1), realization of every allowed law, and the relative-defect estimate through cancellation. Direct indexed searches as of December 25, 2026 for random diagonal sums, rook boards, Gaussian/Poisson--Bernoulli convolutions and exact total-variation corrections located BHJ/Roos and adjacent matching statistics literature; no exact matching heavy-degree theorem found. A separate direct WRS search for permutation rook board Poisson approximation, permutation board Bernoulli Poisson heavy rows and related full-text terms found no matching work, provisionally. No claim to external peer review or Lean verification.
+\end{document}
