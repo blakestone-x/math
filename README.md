@@ -137,6 +137,19 @@ Internally audited mathematical proofs, novelty provisional, not Lean or externa
 
 All four have separate mathematical audits; no claim of external peer review or established novelty priority.
 
+### Original uniform-simplex sharp upper threshold — complete independent local Lean replay (December 25)
+
+- [Full actual uniform-chart expected missing-volume theorem](Geometry/Frieze-Pegden-Tkocz-Simplex-Random-Hull-Sharp-Gaussian-Threshold-20261225/formal/uniform-simplex-upper/README.md). For any δ>0 and eventually N(d)≥exp((γ+δ)d), the expected relative volume missed by the convex hull of iid uniform d-simplex samples tends to zero. The three new exact modules independently compiled; 27-module chain independently replayed in stages, final theorem uses standard axioms only. The normalized affine coordinate measure is constructed and its normalized-exponential law proved. [Exact theorem](Geometry/Frieze-Pegden-Tkocz-Simplex-Random-Hull-Sharp-Gaussian-Threshold-20261225/formal/uniform-simplex-upper/FPTUniformHullTransfer.lean) · [independent replay](Geometry/Frieze-Pegden-Tkocz-Simplex-Random-Hull-Sharp-Gaussian-Threshold-20261225/formal/uniform-simplex-upper/independent-replay.md). Clean public-checkout build still pending; prior lower threshold credited, Gaussian window remains prose-only.
+
+### Four audited research papers: positive entropy, Fourier phases, directed stability and sequential testing (December 25)
+
+- [Marzen–Crutchfield stationary renewal processes](Probability/Marzen-Crutchfield-Stationary-Renewal-Positive-Scale-Entropy-Crypticity-20261225/README.md): universal positive scale entropy/relative entropy criterion, including singular continuous gap laws, finite-window estimates and discrete age crypticity. [PDF](Probability/Marzen-Crutchfield-Stationary-Renewal-Positive-Scale-Entropy-Crypticity-20261225/paper.pdf).
+- [Gupta–Iosevich Q1.13 — localized cyclic kernels](Graph-Theory/Gupta-Iosevich-Q113-Localized-Cyclic-Haar-Fourier-Law-20261225/README.md): exact deterministic empirical Haar-phase comparator for arbitrary cyclic weighted kernels without low-row-influence conditions; one edge disproves unrestricted Gaussian replacement. [PDF](Graph-Theory/Gupta-Iosevich-Q113-Localized-Cyclic-Haar-Fourier-Law-20261225/paper.pdf).
+- [Belabbas directed step-graphon boundary](Graph-Theory/Belabbas-Directed-Step-Graphon-Exact-Boundary-Critical-Window-Stability-20261225/README.md): exact tangent Gaussian law, quantitative critical windows for all-sizes and nested cycle covers; structural stability under the source cycle-order condition, prior symmetric results credited. [PDF](Graph-Theory/Belabbas-Directed-Step-Graphon-Exact-Boundary-Critical-Window-Stability-20261225/paper.pdf).
+- [Naghshvar–Javidi and Nguyen–Wainwright–Jordan — open-loop sequential testing](Probability/Naghshvar-Javidi-NWJ-Exact-Open-Loop-Sequential-Testing-Phase-LP-20261225/README.md): exact optimal arbitrary time-dependent deterministic nonadaptive first-order risk via finite phase LP. Strict bounded-likelihood counterexample to extending fixed mixtures to the literal unrestricted preprint class. [PDF](Probability/Naghshvar-Javidi-NWJ-Exact-Open-Loop-Sequential-Testing-Phase-LP-20261225/paper.pdf).
+
+Separate internal mathematical audits passed; novelty provisional, no external peer review.
+
 ## Priority reading list: strongest recent candidates
 
 **Major formal milestone:** [Kalai Open Problem 9.27, actual numeric negative answer in Lean](Probability/Aldous-Fill-Kalai-Open-Problem927-Constant-Cut-Absorption-Counterexample-20261225/formal/counterexample/README.md). Author and independent source replay; no public clean-build claim.
