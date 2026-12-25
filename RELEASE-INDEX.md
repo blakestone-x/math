@@ -1,5 +1,14 @@
 # Chronological release index
 
+## December 25 — four audited research packages (08:06 UTC)
+
+- [Sharp planar grid hierarchy rank](Optimization/Rowland-Pacchiano-Weller-Sharp-Planar-Grid-Hierarchy-Rank-20261225/README.md): explicit bounded-coefficient planar integer model, square-grid rank Θ(k), worst planar rank Θ(√N). Classical treewidth upper and XOR gadgets credited.
+- [Nonmonotone planar walk exit counterexample](Probability/Chan-Pak-Panova-Nonmonotone-Planar-Exit-Logconcavity-Counterexample-20261225/README.md): exact rational answer to Chan–Pak–Panova §4.5; 64-state certificate.
+- [Finite-orbit Coulomb–Sobolev obstruction](Analysis/Bellazzini-Ghimenti-Mercuri-Moroz-VanSchaftingen-Axisymmetric-Finite-Orbit-Obstruction-20261225/README.md): concise source-based correction to the axisymmetric illustration; not a new general technique.
+- [Directed DCM and network portrait recognition](Graph-Theory/Boldi-Prezioso-Furia-Stewart-Directed-Distance-Count-Network-Portrait-Recognition-20261225/README.md): strong NP-completeness for directed matrices and directed/undirected shell histograms; not connected undirected or sampling.
+
+All have two internal mathematical audits; priority provisional.
+
 ## December 25 — two substantive open-problem proof packages (08:00 UTC)
 
 - [Logarithmic radial Coulomb–Sobolev endpoint](Analysis/Bellazzini-Ghimenti-Mercuri-Moroz-VanSchaftingen-Radial-Coulomb-Sobolev-Compactness-20261225/README.md): complete α=1 compactness classification, including graphene example, exact dilation obstruction and quantified approximation.
