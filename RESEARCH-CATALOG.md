@@ -1,5 +1,12 @@
 # Full research catalog — Blake Stone
 
+### Random-tree hub mass, weak causal cardinality and parking spatial gaps (December 25)
+
+- [Random Friend Trees Open Question 4: no hub mass lost](Probability/Random-Friend-Trees-Open4-No-Hub-Mass-Dust-Quenched-Distances-20261225/README.md) — Exact total limiting hub mass one, conditional attachment law and quantitative quenched distance consequences.
+- [Ortega–Rossmannek Conjecture 3.1: remaining weak-topology case](Dynamical-Systems/Ortega-Rossmannek-Ordinary-Weak-Causal-Cardinality-Conjecture31-20261225/README.md) — Generic cardinality theorem for all admitted ordinary weak law spaces; prior refined counterexample credited.
+- [Pinsky conditional parking gap process](Probability/Pinsky-Parking-Suffix-Conditional-Gap-PPP-Moment-Threshold-20261225/README.md) — Tempered Poisson spatial law and exact 3/2 moment threshold, companion refinement.
+
+
 ### Joint parking laws and Feigenbaum spectral refinement (December 25)
 
 - [Pinsky parking permutations: record-count Rayleigh and suffix Weibull independence](Probability/Pinsky-Parking-Permutations-Record-Count-Joint-Rayleigh-Weibull-20261225/README.md) — Exact record generating function, both limit laws jointly independent and all mixed moments.

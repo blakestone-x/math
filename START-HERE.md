@@ -12,11 +12,20 @@ Independent AI-assisted mathematical research, with public proof manuscripts, ex
 6. [Sharp random sphere-coverage variance in every simultaneous regime](Probability/Hoehner-Kur-All-Simultaneous-Dimension-Sample-Variance-Crossover-20261225/README.md) — two independent mathematical audits; variance, not CLT or deterministic optimum.
 7. [Polyhedral difference-of-convex decomposition: counterexample and corrected criterion](Optimization/Lohne-Wagner-Polyhedral-DC-Converse-Disproof-Characterization-20261225/README.md) — actual Lean counterexample; full criterion mathematically audited.
 8. [Nill Conjecture 1.8, middle Ehrhart coefficients](Geometry/Nill-Conjecture18-All-Positive-Middle-Ehrhart-Coefficients-Nonpyramid-Disproof-20261225/README.md) — full disproof for every positive middle fixed coefficient, all dimensions; two internal math audits.
-9. [Powered permutation conjugacy: sharp probability and fixed-subset positivity](Probability/Bouthat-Tripathi-Powered-Conjugacy-Collision-Fixed-Subset-Positivity-20261225/README.md) — exact asymptotic constants; already-known finite joint law credited.
+9. [Random Friend Trees Open 4](Probability/Random-Friend-Trees-Open4-No-Hub-Mass-Dust-Quenched-Distances-20261225/README.md) — all limiting hub mass survives; candidate full resolution.
+10. [Ortega–Rossmannek weak causal cardinality](Dynamical-Systems/Ortega-Rossmannek-Ordinary-Weak-Causal-Cardinality-Conjecture31-20261225/README.md) — affirmative remaining ordinary weak case, prior refined-topology disproof credited.
+11. [Powered permutation conjugacy: sharp probability and fixed-subset positivity](Probability/Bouthat-Tripathi-Powered-Conjugacy-Collision-Fixed-Subset-Positivity-20261225/README.md) — exact asymptotic constants; already-known finite joint law credited.
 
 Other notable earlier candidates and the full catalog are retained below. The order is a provisional prioritization of significance, scope and evidence, not a claim of external acceptance.
 
 ## Latest audited releases
+
+### Random-tree hub mass, weak causal cardinality and parking spatial gaps (December 25)
+
+- [Random Friend Trees Open Question 4: no hub mass lost](Probability/Random-Friend-Trees-Open4-No-Hub-Mass-Dust-Quenched-Distances-20261225/README.md) — Exact total limiting hub mass one, conditional attachment law and quantitative quenched distance consequences.
+- [Ortega–Rossmannek Conjecture 3.1: remaining weak-topology case](Dynamical-Systems/Ortega-Rossmannek-Ordinary-Weak-Causal-Cardinality-Conjecture31-20261225/README.md) — Generic cardinality theorem for all admitted ordinary weak law spaces; prior refined counterexample credited.
+- [Pinsky conditional parking gap process](Probability/Pinsky-Parking-Suffix-Conditional-Gap-PPP-Moment-Threshold-20261225/README.md) — Tempered Poisson spatial law and exact 3/2 moment threshold, companion refinement.
+
 
 ### Joint parking laws and Feigenbaum spectral refinement (December 25)
 
