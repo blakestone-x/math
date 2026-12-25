@@ -1,5 +1,14 @@
 # Full research catalog — Blake Stone
 
+## December 25 — crossing-triangle forcing, full finite-memory walk second order and two probabilistic structural theorems (10:27 UTC)
+
+- [Wang–Wang–Yue strengthened quasirandomness question](Combinatorics/Wang-Wang-Yue-Crossing-Triangle-Same-Density-Forcing-20261225/README.md): prescribing the same edge density makes the complementary crossing-triangle test forcing, via complete at-most-four-type classification. Bare negative result credited. Independent exact sign-checkers reproduced.
+- [Comets–Menshikov–Wade finite-memory sphere/ball walk](Probability/Comets-Menshikov-Wade-Finite-Memory-Walk-Ballisticity-Second-Order-20261225/README.md): sphere ballisticity in all admissible dimensions and memories, exact radial CLT, non-Gaussian current-direction vector, and conditionally Gaussian limiting-direction vector. Prior ball-speed theorem credited.
+- [Arlotto–Wei–Xie online increasing subsequences](Probability/Arlotto-Wei-Xie-Online-Increasing-Subsequence-Constant-Gap-20261225/README.md): exact higher-dimensional fixed-horizon logarithmic correction and explicit uniformly constant-gap policy. One-dimensional prior and multidimensional leading term credited.
+- [Hu–Mallein–Pain direct probabilistic proof and arbitrary mixture invariance](Probability/Hu-Mallein-Pain-Yule-Exponential-Mixture-Invariance-20261225/README.md): same-Yule-tree quantitative coupling answers proof-method question and preserves exponential-rate mixture classes. Prior one-rate PDE and geometric-mixture results credited.
+
+Five theorem manuscripts, separately internally audited; historical priority provisional, no external peer review or full Lean certification.
+
 ## December 25 — all-law exponential coherence and exact neutral urn boundary laws (10:22 UTC)
 
 - [Shao–Zhou full finite-variance exponential coherence](Probability/Shao-Zhou-All-Finite-Variance-Exponential-Coherence-20261225/README.md): exact almost-sure distribution-dependent first-order limit, arbitrary finite-variance iid laws including irregular heavy tails and atomic inputs, all-subset entropy feasibility and explicit quadratic-tail escaped covariance. Gaussian and methodological predecessors credited. No second-order claim.
