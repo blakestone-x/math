@@ -20,6 +20,11 @@ Other notable earlier candidates and the full catalog are retained below. The or
 
 ## Latest audited releases
 
+### Forest-record peak location (December 25)
+
+- [Lillo–Rosas–Trandafir §5.3 forest-record peak](Combinatorics/Lillo-Rosas-Trandafir-Forest-Record-Peak-Uniform-Rayleigh-Local-Limit-20261225/README.md) — uniform local limit; every mode asymptotic to √n, explicit peak height. Prior marginal Rayleigh and exact counting credited.
+
+
 ### Broader curvature, Ehrhart and joint parking theorems (December 25)
 
 - [Maximum resistance variance on smooth Riemannian manifolds](Graph-Theory/Devriendt-Martin-Gutierrez-Lambiotte-RGG-Manifold-Curvature-Extension-20261225/README.md) — Signed boundary mean curvature and closed-manifold scalar curvature exact support.
