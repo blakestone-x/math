@@ -1,5 +1,14 @@
 # Full research catalog — Blake Stone
 
+## December 25 — All fixed Hadamard ranks, certified queue growth and exact matching (13:26 UTC)
+
+- [Hadamard decomposition: complete fixed-first-rank complexity boundary](Computer-Science/Ciaperoni-Gionis-Mannila-Hadamard-All-Fixed-First-Ranks-Buffer-Clique-20261225/README.md): For every fixed first rank K≥2 and variable second rank, strong NP-hardness, including CP correlation inputs. Rank-one tractability and all-fixed-tuple polynomial algorithms delimit the boundary.
+- [ORdős 124: certified saturation growth and critical-load classification](Probability/BOAM-ORDOS124-Certified-Saturation-Critical-Load-Classification-20261225/README.md): Exact rational finite-state growth and critical load cycle classification, iid marks/gaps and explicit concentration. Does not claim strong polynomial complexity or TV uniqueness.
+- [Symmetric nonnegative trifactorization rank: exact term-rank matching formula](Linear-Algebra/Kokol-Bukovsek-Oblak-Smigoc-Four-Walk-Free-SNT-Rank-Matching-20261225/README.md): Exact weighted four-walk-free SNT-rank formula and polynomial matching computation.
+- [Exact finite reflecting-triangle q-height transform](Probability/Tikhonov-Q-Demazure-Reflecting-Finite-Height-Transform-20261225/README.md): Binomial series transform for reflecting triangle and alternate finite-critical permuton proof; established Borodin–Gorin local quadrant relation credited.
+
+Four internally independently audited proof packets; novelty screening remains provisional, no external peer review.
+
 ## December 25 — Rademacher's 2012 uniform monotonicity question and a complete valuation classification (13:18 UTC)
 
 - [Rademacher Discussion Question 1: affirmative dimension-only eventual monotonicity](Geometry/Rademacher-Question1-Uniform-Eventual-Inclusion-Monotonicity-Random-Hull-Volume-20261225/README.md): for every d, all N≥N_d and nested convex bodies, expected hull volume grows by at least c_d times the container volume difference. Known small-sample counterexamples untouched.
