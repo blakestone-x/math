@@ -203,6 +203,15 @@ Separate internal mathematical audits passed; novelty provisional, no external p
 
 Separate internal mathematical audits passed; priority provisional, no external peer review.
 
+### Four audited papers: uniform coverage, arithmetic Shub, mapping local limits, and compositions (December 25)
+
+- [Aldous uniform nearest-neighbor coverage conjecture](Probability/Chatterjee-Diaconis-Holmes-Aldous-Uniform-Nearest-Coverage-20261225/README.md): universal expected squared supremum error O(1/n) for all radii, metric probability spaces and sampling laws (atoms/ties allowed), by a balanced-color maximal lemma. [PDF](Probability/Chatterjee-Diaconis-Holmes-Aldous-Uniform-Nearest-Coverage-20261225/paper.pdf).
+- [Paik arithmetic Shub conjecture — dimension two](Probability/Paik-Shub-Arithmetic-Disproof-Dimension2-Convex-Order-20261225/README.md): strict reverse convex-order inequality for all positive-det nonconformal 2×2 matrices, distinct negative-det stochastic ordering and exact Haar O(2) law. The historic logarithmic conjecture is not contradicted. [PDF](Probability/Paik-Shub-Arithmetic-Disproof-Dimension2-Convex-Order-20261225/paper.pdf).
+- [Timashev local normality hypothesis](Probability/Timashev-Random-Mappings-Periodic-Residue-Local-Limit-20261225/README.md): odd component sizes plus two give a persistent residue modulation; exact corrected local law for every eventually periodic allowed set, ordinary CLT and known saddle/counting work not contradicted. [PDF](Probability/Timashev-Random-Mappings-Periodic-Residue-Local-Limit-20261225/paper.pdf).
+- [Hwang–Yeh general allowed-size composition occupancy](Combinatorics/Hwang-Yeh-All-Allowed-Part-Compositions-Occupancy-TV-20261225/README.md): quantitative full-profile approximation and complete sparse-support subsequential laws for every fixed allowed set (no nondegenerate affine Gaussian limit); classical/smooth supercritical Poisson results credited. [PDF](Combinatorics/Hwang-Yeh-All-Allowed-Part-Compositions-Occupancy-TV-20261225/paper.pdf).
+
+Separate internal mathematical audits passed; novelty remains provisional and no external peer review.
+
 ## Priority reading list: strongest recent candidates
 
 **Major formal milestone:** [Kalai Open Problem 9.27, actual numeric negative answer in Lean](Probability/Aldous-Fill-Kalai-Open-Problem927-Constant-Cut-Absorption-Counterexample-20261225/formal/counterexample/README.md). Author and independent source replay; no public clean-build claim.

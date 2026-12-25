@@ -1,5 +1,14 @@
 # Full research catalog — Blake Stone
 
+### Four audited papers: uniform coverage, arithmetic Shub, mapping local limits, and compositions (December 25)
+
+- [Aldous uniform nearest-neighbor coverage conjecture](Probability/Chatterjee-Diaconis-Holmes-Aldous-Uniform-Nearest-Coverage-20261225/README.md): universal expected squared supremum error O(1/n) for all radii, metric probability spaces and sampling laws (atoms/ties allowed), by a balanced-color maximal lemma. [PDF](Probability/Chatterjee-Diaconis-Holmes-Aldous-Uniform-Nearest-Coverage-20261225/paper.pdf).
+- [Paik arithmetic Shub conjecture — dimension two](Probability/Paik-Shub-Arithmetic-Disproof-Dimension2-Convex-Order-20261225/README.md): strict reverse convex-order inequality for all positive-det nonconformal 2×2 matrices, distinct negative-det stochastic ordering and exact Haar O(2) law. The historic logarithmic conjecture is not contradicted. [PDF](Probability/Paik-Shub-Arithmetic-Disproof-Dimension2-Convex-Order-20261225/paper.pdf).
+- [Timashev local normality hypothesis](Probability/Timashev-Random-Mappings-Periodic-Residue-Local-Limit-20261225/README.md): odd component sizes plus two give a persistent residue modulation; exact corrected local law for every eventually periodic allowed set, ordinary CLT and known saddle/counting work not contradicted. [PDF](Probability/Timashev-Random-Mappings-Periodic-Residue-Local-Limit-20261225/paper.pdf).
+- [Hwang–Yeh general allowed-size composition occupancy](Combinatorics/Hwang-Yeh-All-Allowed-Part-Compositions-Occupancy-TV-20261225/README.md): quantitative full-profile approximation and complete sparse-support subsequential laws for every fixed allowed set (no nondegenerate affine Gaussian limit); classical/smooth supercritical Poisson results credited. [PDF](Combinatorics/Hwang-Yeh-All-Allowed-Part-Compositions-Occupancy-TV-20261225/paper.pdf).
+
+Separate internal mathematical audits passed; novelty remains provisional and no external peer review.
+
 ### Full uniform-simplex upper threshold: fresh public-source Lean proof rebuild PASS (December 25)
 
 - [End-to-end public-source replay receipt](Geometry/Frieze-Pegden-Tkocz-Simplex-Random-Hull-Sharp-Gaussian-Threshold-20261225/formal/uniform-simplex-upper/public-clean-replay.md). All 27 modules compiled from zero proof objects in a sparse checkout of immutable commit 5553732063305186ed233cdd2eec0f6d77375168, against pinned installed Mathlib dependencies; final imported actual upper theorem uses only standard axioms. Exact dependency manifest now included. No fresh dependency download claimed. Gaussian critical window remains outside the formal theorem.
