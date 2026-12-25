@@ -1,5 +1,12 @@
 # Full research catalog — Blake Stone
 
+### Two broad mathematical programs: sharp thermal isolation and exact multidisperse RSA (December 25)
+
+- [Universal thermal isolation for arbitrary finite optimization families](Probability/Universal-Gibbs-Thermal-Isolation-Sharp-Constants-Arbitrary-Binary-Optimization-20261225/README.md): sharp Gibbs ground-state disagreement, entropy and relative partition constants under bounded conditional field densities, arbitrary deterministic interactions; independent of feasible family size. Representation-free matroid exchange refinement and bounded-size nonrepresentable critical examples, plus the finite real alphabet threshold derivative extension. Classical hard isolation/gap prior explicitly credited, three mathematical reviews on parent and separate appendix review; no algorithmic sampling guarantee or universal critical law for all matroids.
+- [Fan–Mani power-law multidisperse RSA exact saturation deficit and terminal gap law](Probability/Fan-Mani-Power-Law-Multidisperse-RSA-Exact-Deficit-Terminal-Gap-Cascade-20261225/README.md): exact positive leading mean at existing θ, random cascade Lp limit, all bounded Borel terminal-gap observables and particle counts with shared cascade factor, deterministic Lebesgue-equivalent gap measure and weak empirical law. Base and companion dual cold audits. Current arXiv Theorem6.2 and correct Lemma6.3.1 credited; not a new exponent or current erratum claim, no physical deposition claim.
+
+Internal mathematical audit only; novelty provisional. No external peer review or formal verification stated.
+
 ### Exact factory generality and moment frontier, power-law Gibbs universality, and Lean advances (December 25)
 
 - [All closed polyhedra: nonnegative unbiased mean-factory characterization](Probability/Jacob-Thiery-All-Closed-Polyhedra-Exact-Factory-Characterization-20261225/README.md): exact closed-polyhedral support classification by recession-cone order, lsc and minimal active facet slacks, including coupled unbounded domains and lineality. Uniform finite expected input count in measurable existence model; bounded continuous PLS prior explicit. Two proof audits, original 2015 conjecture not counted again.
