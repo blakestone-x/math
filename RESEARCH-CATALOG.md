@@ -1,5 +1,13 @@
 # Full research catalog — Blake Stone
 
+### Full pointwise Lean depth barrier, exact heavy-tail variance and graph metric dimension (December 25)
+
+- [Full pointwise normalized-exponential simplex Tukey depth theorem in Lean](Geometry/Frieze-Pegden-Tkocz-Simplex-Random-Hull-Sharp-Gaussian-Threshold-20261225/formal/pointwise-depth/README.md). All 15 exact source modules independently rebuilt; 57 standard axiom reports, 18 newly checked. Actual finite iid exponential coordinate measure, normalized affine halfspaces, centered tilted density and exact two-sided barrier for every positive barycentric vector; no assumed analytical lower bound. Intrinsic uniform simplex measure reconciliation, actual random hull sampling and Gaussian/full asymptotic theorem remain separate. No clean public checkout build claim.
+- [AKMV exact regularly varying full perimeter variance](Probability/AKMV-Degenerate-Random-Walk-Perimeter-Exact-RV-Variance-20261225/README.md): Var P_n∼Cα n³P(|ξ|>n) for 2<α<3, arbitrary centered signed absolute regularly varying tail, with explicit positive finite integral. He P003073 prior symmetric Pareto order/logarithmic conjecture disproof credited. Two mathematical reviews, no original blanket disproof or joint CLT claim.
+- [Foster–Greenwood–Uhl upper cone: exact direct-product metric dimension](Graph-Theory/FGU-Direct-Triple-Complete-Product-Upper-Cone-Exact-Metric-Dimension-20261225/README.md): exact 3c−floor(ab/2) for a,b≥4 and c≥floor(ab/2), full upper-cone exclusion of 2c/2c−1 for these factors, plus stated factor-three ranges. Prior TruReturing K3×K3×K8 cross-center case credited; residual smaller-factor-three strip open. Two audits and exact footprint checker, source arithmetic-only v2 correction.
+
+Mathematical results internally audited and novelty provisional. Lean labels limited to actual checked proposition, no external human peer review.
+
 ### Five independently audited results in random walks, probability, statistical mechanics and combinatorics (December 25)
 
 - [Auffinger–Cable 2017 d-ary min-plus question: two exact transitions](Probability/Auffinger-Cable-Pemantle-Dary-Min-Plus-Tree-Full-Phase-Diagram-Critical-Tail-20261225/README.md): full finite/infinite phase classification, d≥3 critical survival tail k^-1/2 and linear finite-depth mean, offcritical finite law exact exponential-power tail. Two independent math audits. Binary critical prior credited; no exact scaling of diverging regimes.

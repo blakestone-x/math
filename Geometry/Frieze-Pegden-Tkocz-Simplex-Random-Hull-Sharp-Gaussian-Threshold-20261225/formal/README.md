@@ -42,3 +42,6 @@ Expected Mathlib pin: `c44e0c8ee63ca166450922a373c7409c5d26b00b`. The existing r
 
 
 [Seven-module independent analytic source replay](analytic-v2/README.md): five additional actual exponential moment, independence and convolution modules (18 additional printed declarations) and two earlier dependencies all compile, 39 standard axiom reports. Pinned cache rebuild, not full theorem or fresh public checkout.
+
+
+[Full pointwise normalized-exponential simplex depth theorem](pointwise-depth/README.md): 15 source modules independently replayed, 57 standard axiom reports. Actual pointwise barrier complete in the normalized exponential probability model, not the full random hull theorem or intrinsic uniform volume identity. The previous analytic package is a dependency precursor.
