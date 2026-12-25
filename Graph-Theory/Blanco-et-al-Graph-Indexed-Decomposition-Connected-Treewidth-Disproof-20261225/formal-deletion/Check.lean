@@ -1,0 +1,11 @@
+module
+public import BlancoDeletion
+
+#check BlancoDeletion.graph_indexed_decomposition_deletion_transfer
+#check BlancoDeletion.bagDecomposition_iff_connected_occurrences
+#check BlancoDeletion.bounded_index_decomposition_delete
+#check BlancoDeletion.obstruction_transfer
+#print axioms BlancoDeletion.graph_indexed_decomposition_deletion_transfer
+#print axioms BlancoDeletion.bagDecomposition_iff_connected_occurrences
+#print axioms BlancoDeletion.bounded_index_decomposition_delete
+#print axioms BlancoDeletion.obstruction_transfer

@@ -1,5 +1,19 @@
 # Full research catalog — Blake Stone
 
+## December 25 — full fixed-k inversion cutoff, exact unrestricted-state exclusion, and projection disproof (12:16 UTC)
+
+- [Exact Gaussian cutoff in every fixed-cardinality tournament inversion walk](Probability/Ai-Fixed-K-Tournament-Inversion-Gaussian-Cutoff-20261225/README.md): Sharp all-k≥2 window, parity-adjusted Gaussian profile and genuine periodic uniform obstruction. Classical hypercube and state-space classification credited.
+- [Pure-state equal antidistinguishability for all unrestricted GPTs and exact PSD rank](Computer-Science/Lee-Wei-de-Wolf-Manna-Bhowmik-Pure-Antidistinguishability-Exact-PSD-Rank-20261225/README.md): Maximal-volume simplex yields all n≤affdim+1 pure states, resolves even-dimensional complex PSD-rank perfect-square gap without SIC hypothesis. Explicit tensor alternative and prior geometric criterion credited.
+- [Disproof of unconditional projection Conjecture 3 in the smallest possible dimensions](Geometry/Fradelizi-et-al-Unconditional-Projection-Conj3-Disproof-20261225/README.md): Exact rational ratio 56/13>4 in (m,n)=(4,2); product extends to every previously unresolved dimension pair and exponential normalized violations. Separate projection conjectures untouched.
+- [Graph-indexed tree decompositions: simultaneous negative connected-treewidth and fixed-connectivity answers](Graph-Theory/Blanco-et-al-Graph-Indexed-Decomposition-Connected-Treewidth-Disproof-20261225/README.md): General deletion-transfer bound plus known treewidth-two obstruction, even radius-one and arbitrary fixed connectivity. Distinct solved pathwidth question credited.
+- [Arbitrary rectangular subproportional Ginibre products](Probability/Akemann-Byun-Subproportional-Arbitrary-Rectangular-Ginibre-20261225/README.md): Sharp joint mean, variance, CLT and local polylog count generating function when effective reciprocal width tends to zero, completes expected square m≪N limits; fixed-m prior credited.
+- [Universal Ginibre dimension profiles](Probability/All-Rectangular-Ginibre-Arrays-Dimension-Profile-Gaussian-Criterion-20261225/README.md): arbitrary arrays, complete normalized bulk statistics and Gaussian iff criterion; separately audited boundary results credited, no all-tilt arbitrary-array endpoint.
+- [Weighted Euclidean-ball random exclusion codes](Computer-Science/Bae-REC-Weighted-Euclidean-Ball-Sharp-Asymptotics-20261225/README.md): sharp finite equality/orthogonal axes, weighted diffuse CLT optimum and near-binary rigidity; prior length-two and binary cases credited.
+- [Actual Lean graph-indexed deletion transfer](Graph-Theory/Blanco-et-al-Graph-Indexed-Decomposition-Connected-Treewidth-Disproof-20261225/formal-deletion/README.md): source lemma formalized, author fresh wrapper and standalone importer passed, 12 standard axiom reports. Public replay pending, apex corollary prose.
+- [Independent public CIRFE A5 finite criterion replay](Probability/Sahu-Jakovetic-Kar-CIRFE-Component-Observability-CLT-20261225/formal-component-rank/independent-public-replay.md): fresh exact proof source independently rebuilt, 20 standard reports and identical author objects; no CLT formal claim.
+
+Seven internally audited manuscripts and an actual formal component. Priority provisional; no external referee acceptance.
+
 ## December 25 — exact tournament inversion cutoff and proportional Ginibre full counting law (12:05 UTC)
 
 - [Exact Poisson central cutoff profile of the tournament inversion walk](Probability/Ai-Tournament-Inversion-Walk-Poisson-Central-Cutoff-Profile-20261225/README.md): Answers the source central window for bounded triangular offset by exact diagonal-completion Poisson law and TV formula. Two independent deep cold mathematical checks; finite checker only assists identities.
