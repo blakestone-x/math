@@ -48,3 +48,6 @@ Expected Mathlib pin: `c44e0c8ee63ca166450922a373c7409c5d26b00b`. The existing r
 
 
 [Actual four-module normalized-exponential simplex hull-capture Lean theorem](hull-capture/README.md): independently replayed finite iid sample miss bound using actual convexHull and measures; no abstract sampling premise. Intrinsic uniform-volume equivalence and asymptotic threshold/Gaussian remain separate.
+
+
+[Full actual normalized-exponential upper threshold limit in Lean](sharp-upper-limit/README.md): five exact new modules independently replayed and import-only proposition/axioms checked. Finite normalized target/sample law and full first-order limit, intrinsic uniform volume and Gaussian profile separate.

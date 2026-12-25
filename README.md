@@ -124,6 +124,10 @@ Internally audited mathematics, priority provisional, not outside peer review or
 
 Internally audited mathematical proofs, novelty provisional, not Lean or external peer review.
 
+### Sharp exponential upper threshold for actual normalized-exponential simplex random hulls — independently checked Lean (December 25)
+
+- [Five new Lean modules prove the full normalized-law first-order upper limit](Geometry/Frieze-Pegden-Tkocz-Simplex-Random-Hull-Sharp-Gaussian-Threshold-20261225/formal/sharp-upper-limit/README.md). Exact proposition: for ε>0 and eventually N(m)≥exp(m(γ+2ε)), the joint independent normalized-exponential target/sample probability that the target lies outside the actual convex hull tends to zero. Actual Euler–Mascheroni mean, log-cost concentration, finite-sample Fubini/capture, and limit all checked with standard axioms only; 19 earlier independent prerequisite modules preserved, no HLO/VC premise. The intrinsic uniform affine-volume transport and Gaussian critical profile remain separate (not formally claimed). Pinned local dependency replay, not independently clean public checkout.
+
 ## Priority reading list: strongest recent candidates
 
 **Major formal milestone:** [Kalai Open Problem 9.27, actual numeric negative answer in Lean](Probability/Aldous-Fill-Kalai-Open-Problem927-Constant-Cut-Absorption-Counterexample-20261225/formal/counterexample/README.md). Author and independent source replay; no public clean-build claim.

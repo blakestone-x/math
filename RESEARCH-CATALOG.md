@@ -1,5 +1,9 @@
 # Full research catalog — Blake Stone
 
+### Sharp exponential upper threshold for actual normalized-exponential simplex random hulls — independently checked Lean (December 25)
+
+- [Five new Lean modules prove the full normalized-law first-order upper limit](Geometry/Frieze-Pegden-Tkocz-Simplex-Random-Hull-Sharp-Gaussian-Threshold-20261225/formal/sharp-upper-limit/README.md). Exact proposition: for ε>0 and eventually N(m)≥exp(m(γ+2ε)), the joint independent normalized-exponential target/sample probability that the target lies outside the actual convex hull tends to zero. Actual Euler–Mascheroni mean, log-cost concentration, finite-sample Fubini/capture, and limit all checked with standard axioms only; 19 earlier independent prerequisite modules preserved, no HLO/VC premise. The intrinsic uniform affine-volume transport and Gaussian critical profile remain separate (not formally claimed). Pinned local dependency replay, not independently clean public checkout.
+
 ### Four named-question refinements: exact Fourier limits, special-linear algorithms, and favorite sites (December 25)
 
 - [Bläser–Dutta–Okyay restricted ETIM/ETSLM: deterministic P](Optimization/Blaser-Dutta-Okyay-Restricted-ETIM-ETSLM-Deterministic-P-20261225/README.md): determinant image of rational endomorphism algebra decides all prescribed nonzero rational determinant targets over reals. Ordinary ETIM prior CIK conjugacy corollary, generalized affine hardness unaffected. Two audits and v2 guards.
