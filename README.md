@@ -29,6 +29,15 @@ All internally audited; novelty provisional and no external peer review or Lean 
 
 Proofs internally audited; priority remains provisional; no external peer review or Lean verification claimed.
 
+### Exact factory generality and moment frontier, power-law Gibbs universality, and Lean advances (December 25)
+
+- [All closed polyhedra: nonnegative unbiased mean-factory characterization](Probability/Jacob-Thiery-All-Closed-Polyhedra-Exact-Factory-Characterization-20261225/README.md): exact closed-polyhedral support classification by recession-cone order, lsc and minimal active facet slacks, including coupled unbounded domains and lineality. Uniform finite expected input count in measurable existence model; bounded continuous PLS prior explicit. Two proof audits, original 2015 conjecture not counted again.
+- [Universal output moments: exact half-line frontier](Probability/Jacob-Thiery-Universal-Output-Moment-Frontier-Left-Plateau-20261225/README.md): every smooth nonconstant admissible target has an integrable law causing infinite higher moments for every universal nonnegative factory; left-local plateaus precisely permit all positive exponential moments pointwise. A.s.-finite count but no expected sample-cost claim. Two independent mathematical audits.
+- [All local power-law disorder critical Gibbs/MST universality](Probability/Makowiec-Kusz-All-Local-Power-Law-Disorder-Critical-Gibbs-Universality-20261225/README.md): all γ>0, exact local CDF power assumption, arbitrary upper tails including atoms; sharp critical agreement, spectrum/quantile and mean-excess law. Two audits, one prior-uniform theorem author overlap disclosed. No merely RV or diameter claim.
+- [FPT actual exponential probability and convolution modules](Geometry/Frieze-Pegden-Tkocz-Simplex-Random-Hull-Sharp-Gaussian-Threshold-20261225/formal/analytic-v2/README.md): five new exact source modules plus two earlier dependencies independently recompiled (39 standard Lean axiom reports, 18 new). No clean public checkout or full sharp simplex theorem claim. Signed density and width-matching bridge remain separate at this release.
+
+All mathematical proofs internally audited, priority provisional, no external peer review.
+
 ## Priority reading list: strongest recent candidates
 
 **Major formal milestone:** [Kalai Open Problem 9.27, actual numeric negative answer in Lean](Probability/Aldous-Fill-Kalai-Open-Problem927-Constant-Cut-Absorption-Counterexample-20261225/formal/counterexample/README.md). Author and independent source replay; no public clean-build claim.

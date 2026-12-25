@@ -1,5 +1,14 @@
 # Full research catalog — Blake Stone
 
+### Exact factory generality and moment frontier, power-law Gibbs universality, and Lean advances (December 25)
+
+- [All closed polyhedra: nonnegative unbiased mean-factory characterization](Probability/Jacob-Thiery-All-Closed-Polyhedra-Exact-Factory-Characterization-20261225/README.md): exact closed-polyhedral support classification by recession-cone order, lsc and minimal active facet slacks, including coupled unbounded domains and lineality. Uniform finite expected input count in measurable existence model; bounded continuous PLS prior explicit. Two proof audits, original 2015 conjecture not counted again.
+- [Universal output moments: exact half-line frontier](Probability/Jacob-Thiery-Universal-Output-Moment-Frontier-Left-Plateau-20261225/README.md): every smooth nonconstant admissible target has an integrable law causing infinite higher moments for every universal nonnegative factory; left-local plateaus precisely permit all positive exponential moments pointwise. A.s.-finite count but no expected sample-cost claim. Two independent mathematical audits.
+- [All local power-law disorder critical Gibbs/MST universality](Probability/Makowiec-Kusz-All-Local-Power-Law-Disorder-Critical-Gibbs-Universality-20261225/README.md): all γ>0, exact local CDF power assumption, arbitrary upper tails including atoms; sharp critical agreement, spectrum/quantile and mean-excess law. Two audits, one prior-uniform theorem author overlap disclosed. No merely RV or diameter claim.
+- [FPT actual exponential probability and convolution modules](Geometry/Frieze-Pegden-Tkocz-Simplex-Random-Hull-Sharp-Gaussian-Threshold-20261225/formal/analytic-v2/README.md): five new exact source modules plus two earlier dependencies independently recompiled (39 standard Lean axiom reports, 18 new). No clean public checkout or full sharp simplex theorem claim. Signed density and width-matching bridge remain separate at this release.
+
+All mathematical proofs internally audited, priority provisional, no external peer review.
+
 ### Exact critical spanning-tree law and two structural generalizations (December 25)
 
 - [Kúsz critical model agreement: exact Poisson product law](Probability/Kusz-Problem2-Exact-Critical-Tree-Agreement-Poisson-Product-Law-20261225/README.md): conditional MST Gibbs mass has random product limit and annealed agreement 2^{-1/(2b)} for β/n²→b>0. Two mathematical audits (one overlapping independent reconstruction disclosed); not algorithm critical function.

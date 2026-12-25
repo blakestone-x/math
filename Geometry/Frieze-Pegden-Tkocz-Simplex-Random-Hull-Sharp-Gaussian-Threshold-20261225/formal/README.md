@@ -39,3 +39,6 @@ Expected Mathlib pin: `c44e0c8ee63ca166450922a373c7409c5d26b00b`. The existing r
 
 
 [Additional generic quantitative anti-concentration lemma](analytic/README.md): actual Lean source replay by author and independent verifier; tilted-exponential instantiation and full threshold remain open in Lean.
+
+
+[Seven-module independent analytic source replay](analytic-v2/README.md): five additional actual exponential moment, independence and convolution modules (18 additional printed declarations) and two earlier dependencies all compile, 39 standard axiom reports. Pinned cache rebuild, not full theorem or fresh public checkout.
