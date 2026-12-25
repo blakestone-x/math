@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\title{Constant cut parameter and polynomially long absorption in downward Markov chains: a negative answer to Aldous--Fill Open Problem 9.27}
+\author{Blake Stone\\Independent research with substantial AI assistance}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Aldous and Fill record Gil Kalai's question whether the mean absorption time of a finite strictly downward Markov chain admits a polynomial upper bound in the product of a particular cut parameter $\kappa$ and the logarithm of the state count. We give a negative answer even when $\kappa$ is bounded by an absolute constant. An explicit binary branching lift of the classical winning-streak chain has $\kappa\le4$ and maximum mean absorption time of order at least the square root of its state count. More generally, for any fixed $K>1$ there are such chains with $\kappa<K$ and mean absorption time at least a positive power of the state count. For any fixed exponent less than one, a choice of fixed parameters yields that exponent with bounded $\kappa$. The construction uses only a bounded number of transitions per state and rational probabilities.
+\end{abstract}
+
+\section{The question and result}
+Aldous and Fill's Chapter 9, dated April 21, 1995, Section 9.6.3 (Open Problem 9.27 in the compiled monograph) concerns a discrete-time Markov chain $P=(p(i,j))$ on $\{1,\ldots,n\}$ with $p(1,1)=1$ and $p(i,j)=0$ whenever $i\ge2$ and $j\ge i$. If $T_1$ is the first hitting time of 1, the question is whether $\max_i\E_i T_1$ has a universal polynomial upper bound in $\kappa\log n$, where
+\[
+  \kappa=\max_{\varnothing\ne D\subseteq\{2,\ldots,n\}}
+  \frac{|D|(n-|D|)}{n\sum_{i\in D}\sum_{j\notin D}p(i,j)}. \tag{1}
+\]
+The empty set, for which the ratio is undefined, is omitted. We use exactly this unweighted counting-measure cut parameter; in particular the absorbing state is excluded from every candidate $D$. The transition entries themselves are probabilities and not merely adjacency indicators.
+
+\begin{theorem}
+For every integer $b\ge2$ and rational $0<p<1$ there exists an explicit sequence of strictly downward Markov chains with increasing state count $n$ and
+\[
+  \kappa\le \frac1{p(1-1/b)},\qquad
+  \max_i\E_i T_1=\Omega_{p,b}\bigl(n^{\delta}\bigr),
+  \quad
+  \delta=\frac{\log(1/p)}{\log(b/p)}\in(0,1). \tag{2}
+\]
+Each row has at most $b+1$ nonzero transition probabilities. In particular:
+\begin{enumerate}
+\item With $b=2$ and $p=1/2$, one has $\kappa\le4$ and mean absorption time at least a constant multiple of $\sqrt n$.
+\item For every fixed $K>1$, choices of $b,p$ give $\kappa<K$ and a positive exponent $\delta$. Consequently no polynomial upper bound in $\kappa\log n$ holds, even for any prescribed fixed upper bound $K>1$ on $\kappa$.
+\item For each fixed $0<\eta<1$, one can arrange $\max_i\E_i T_1=\Omega(n^\eta)$ while $\kappa$ remains bounded independently of $n$.
+\end{enumerate}
+The constants in the lower bounds may depend on the fixed parameters, but not on the chain size.
+\end{theorem}
+
+\section{Construction and cut estimate}
+Let $L\ge2$ be an integer and $M=\lceil p^{-L}\rceil$. Introduce a designated absorbing state $\partial$ and transient states
+\[
+ (t,j,k),\qquad 1\le t\le M,\quad 0\le j<L,\quad 0\le k<b^j .
+\]
+The state count is exactly
+\[
+ n=1+M\frac{b^L-1}{b-1}. \tag{3}
+\]
+The integer $t$ is a time-to-deadline label, $j$ a current streak length, and $k$ a branching label. At all states with $t=1$ the next state is $\partial$ with probability one. If $t>1$, the next transition is:
+\begin{itemize}
+\item with probability $1-p$, to $(t-1,0,0)$;
+\item with probability $p$, to $\partial$ if $j=L-1$;
+\item in the remaining case, with probability $p/b$ each, to one of the $b$ distinct states
+\[
+        (t-1,j+1,bk+r),\qquad r=0,\ldots,b-1 .
+\]
+\end{itemize}
+All unstated probabilities vanish. The absorbing row is $p(\partial,\partial)=1$. Each child label is in $[0,b^{j+1})$, so every transition is well defined.
+
+To use the precise labeling in the question, put $B=(b^L-1)/(b-1)$ and label $\partial$ by 1 and $(t,j,k)$ by
+\[
+    2+(t-1)B+\sum_{r=0}^{j-1}b^r+k .
+\]
+The empty sum for $j=0$ is zero. These labels biject onto $\{1,\dots,n\}$. Every transition from a nonabsorbing state is either to label 1 or to a strictly smaller $t$ block, and therefore to a smaller label. In particular there are no nonabsorbing self-loops or additional absorbing states.
+
+Divide the row at each transient state into a success subkernel $S$ of total mass $p$ and a failure subkernel of total mass $1-p$. At $t=1$, both subkernels point to $\partial$, which means their sum still gives absorption with probability one. At $t>1$, the success component gives precisely the second or third transition rule above, and the failure component the first. We define $S(\partial,y)=0$ because only transient rows will be used.
+
+Observe that every transient column has incoming success mass at most $p/b$. Indeed states with $j=0$ never have an incoming success transition. If $j>0$, an incoming success transition to $(t,j,k)$ must come from the single possible state $(t+1,j-1,\lfloor k/b\rfloor)$, which lies in the state space exactly when $t<M$, and has mass $p/b$ when present. No success transition from the absorbing row or from the $t=1$ boundary enters a transient state. This proves the column estimate, including every boundary case.
+
+For every nonempty subset $D$ of the transient states, the original chain has cut mass
+\[
+\begin{aligned}
+ \sum_{x\in D,\, y\notin D}P(x,y)
+ &\ge \sum_{x\in D,\, y\notin D}S(x,y)\\
+ &=p|D|-\sum_{y\in D}\sum_{x\in D}S(x,y)\\
+ &\ge p(1-1/b)|D|.
+\end{aligned} \tag{4}
+\]
+Thus (1) gives
+\[
+ \kappa\le\frac{1}{p(1-1/b)}.
+\]
+This argument covers arbitrary subsets, not just unions of layers. It crucially uses the branching labels to dilute the incoming success mass over distinct states; resetting all failures to one state does not undermine the estimate.
+
+\section{Absorption time}
+Start the chain at $(M,0,0)$. Independently toss a Bernoulli-$p$ coin each step and, on a success where branching occurs, independently choose the child label uniformly. Before the deadline the variable $j$ counts consecutive successes since the most recent failure. Hence, writing $W_L$ for the first occurrence time (counted at the terminal toss) of a run of $L$ successes in the infinite coin sequence, one has the exact identity in law
+\[
+            T_1 = \min\{M,W_L\}. \tag{5}
+\]
+The equality follows inductively until either absorption by obtaining the run or absorption at the deadline. The branching label does not affect either event.
+
+For $u=\lfloor p^{-L}/2\rfloor$, a union bound over possible run terminal times gives
+\[
+     \PP(W_L\le u)\le u p^L\le\tfrac12.
+\]
+Since $u<M$, (5) implies $\E T_1\ge u\PP(T_1>u)\ge u/2$. For all sufficiently large $L$, this is at least $p^{-L}/8$. Equation (3) and $M\le2p^{-L}$ give
+\[
+       n\le 1+\frac{2}{b-1}(b/p)^L
+           \le C_b(b/p)^L .
+\]
+Raising this to $\delta=\log(1/p)/\log(b/p)$ yields $n^\delta\le C_b^\delta p^{-L}$. This proves the lower bound in (2). The deadline also supplies the upper bound $T_1\le M=O_p(p^{-L})$ from every state; since $n\ge p^{-L}b^{L-1}$, the order in (2) is in fact $\Theta_{p,b}(n^\delta)$ for this family.
+
+To obtain the first conclusion, take $b=2,p=1/2$. For the second, choose an integer $b$ large enough that $1-1/b>1/K$, then a rational $p<1$ sufficiently close to one that $p(1-1/b)>1/K$. The resulting $\delta>0$ is fixed. For the third, take $b=2$ and choose a rational $p>0$ sufficiently small that $\log(1/p)/\log(2/p)>\eta$. This completes the theorem.
+
+If a polynomial upper bound in $\kappa\log n$ existed, then on the fair binary family it would be $O((1+\log n)^d)$ for some fixed $d$, contradicting the $\Omega(\sqrt n)$ lower bound. In fact the same contradiction holds at each prescribed $K>1$. Singleton transient sets have ratio $(n-1)/n$, so the range $K>1$ can approach the universal singleton lower limit. The result does not claim that $\kappa\le1$ suffices for polynomially long absorption.
+
+\section{A smaller unbranched variant}
+For comparison, replacing the branching labels by one state per $(t,j)$ gives a simpler counterexample with a growing rather than bounded cut parameter. Use $p=1/2$ and $M=2^L$; a success increments the streak (or absorbs at streak $L$), and failure resets to 0. The success arcs on transient states form disjoint directed paths, each with at most $L$ vertices, since both $t$ decreases and $j$ increases. For any nonempty transient $D$, each path intersecting $D$ has a last vertex in $D$ whose outgoing success arc leaves $D$ (toward the next path vertex or the absorbing state). There are at least $|D|/L$ such distinct paths, and each exiting success arc carries mass $1/2$. Hence the cut mass is at least $|D|/(2L)$, and $\kappa\le2L$. There are now exactly $1+L2^L$ states, with $\E T_1=\Omega(2^L)=\Omega(n/\log n)$ by the same run argument. The original question is already contradicted because $\kappa\log n=O(L^2)$ whereas $\E T_1$ grows exponentially in $L$. The branched theorem above is stronger for the fixed-parameter question.
+
+\section{Relation to the literature and scope}
+The winning-streak chain is classical and is already explicitly described in Example 9.8 of the very same Aldous--Fill chapter, including its run-based hitting means. The new ingredient here is not that streaks can take exponentially long to appear: it is the absorbing time-to-deadline unrolling together with the branching labels, which transform the incoming success column sums into the uniform estimate (4) while preserving the waiting-time law. Example 9.8 itself is irreducible and has upward transitions, so it does not meet the hypothesis of Open Problem 9.27. We do not claim any contradiction to reversible-chain Cheeger inequalities, whose stationary-measure cut parameters and reversibility assumptions are different.
+
+The original Chapter 9 separate PDF (\url{https://www.stat.berkeley.edu/users/aldous/RWG/Chap9.pdf}, p.24, Problem 27) and the compiled PDF (p.332 in printed pagination; HTML Section 9.6.3) give the same downward-chain problem and exact ratio. The author's book site notes that its content is unchanged from the historical chapters; the author's current home page also cautions that untracked solutions may exist. We make no claim of accepted external review.
+
+December 25, 2026 priority screening: direct World Research State paper index (12,447 papers, 12,637 versions at retrieval) has zero matches for \texttt{Kalai}, \texttt{absorption time}, \texttt{absorbing Markov} and \texttt{downward.*chain}; 24 hits for \texttt{Aldous} have unrelated titles, and two Cheeger hits concern unrelated geometric inequalities. Direct WRS full-text inverted index (12,635 indexed versions, 94,357 pages at nearby retrieval) has zero pages for the token conjunctions \texttt{kalai absorption}, \texttt{aldous fill absorption}, \texttt{absorption cheeger}, \texttt{kalai conductance}, and \texttt{aldous fill 27}. Five pages matching \texttt{downward markov absorption} concern reset optimization, birth--death or branching chains, and neither of two \texttt{consecutive heads absorption} hits concerns the problem. Independent indexed searches for the exact problem number, author, absorption time, downward Markov chains and Cheeger parameter found the original source but no matching resolution. These searches do not prove absence of prior work; priority remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{AF} D. Aldous and J. A. Fill, \emph{Reversible Markov Chains and Random Walks on Graphs}, unfinished monograph (2002; recompiled 2014), Chapter 9 dated April 21, 1995. Open Problem 9.27, Section 9.6.3, printed p.332; \url{https://www.stat.berkeley.edu/~aldous/RWG/Book_Ralph/Ch9.S6.html}. Example 9.8, \url{https://www.stat.berkeley.edu/~aldous/RWG/Book_Ralph/Ch9.S1.html}.
+\end{thebibliography}
+\end{document}

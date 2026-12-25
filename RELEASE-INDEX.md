@@ -1,5 +1,13 @@
 # Chronological release index
 
+### Five audited probability, geometry and complexity advances (December 25)
+
+- [Alm–Janson–Linusson full logarithmic covariance clause](Probability/Alm-Janson-Linusson-Full-Logarithmic-Negative-Directed-Path-Covariance-20261225/README.md): negative asymptotic for all fixed positive logarithmic sparsity constants; v1 above-connectivity crossover preserved, second critical root open.
+- [Heterogeneous Dirichlet random hulls](Geometry/Heterogeneous-Dirichlet-Random-Hull-KL-Depth-Gaussian-Profile-20261225/README.md): KL depth, explicit Gaussian critical profile, optimal sampling-center shape, arbitrary compact positive shape arrays incl <1.
+- [Aldous–Fill/Kalai Open Problem 9.27](Probability/Aldous-Fill-Kalai-Open-Problem927-Constant-Cut-Absorption-Counterexample-20261225/README.md): negative answer, constant cut parameter κ≤4 and Θ(√n) mean absorption; arbitrary fixed K>1 permits polynomial time. Audited endpoint addendum κ≤1 implies uniform bounded absorption. Two cold audits and exhaustive small tests.
+- [Jacobovic both Student maxima](Probability/Jacobovic-Student-T-Triangular-Maxima-Gumbel-Efficiency-20261225/README.md): Gumbel law for sums across every increasing-degree sequence and source critical-value/efficiency calculation; the single-variable exact-quantile Gumbel law was already in [merged Dec 9 proof](https://github.com/lefttosolve2/open-math-agents/pull/232036), independently rediscovered. Exact quantile centers and explicit scales, not a closed-form sum second-order center.
+- [Jaffke et al. DualMinHLT Conjecture 2](Graph-Theory/Jaffke-de-Lima-Nadara-Sam-DualMinHLT-Conjecture2-W1-Hardness-20261225/README.md): full W[1]-hardness via exact balanced-biclique identity, W[1]-completeness on co-bipartite+2-universal class, exact checker. Fixed k=2 and unrestricted membership open. All packets two fresh cold audits, none external peer reviewed or Lean verified.
+
 ### Five audited graph, probability and complexity advances (December 25)
 
 - [Si equal-order cover-time nonlocality on trees](Graph-Theory/Si-Cover-Time-Edge-Insertion-Equal-Order-Degree-Sequence-Tree-Nonlocality-20261225/README.md): full named equal-order answer, plus equal degree multiset and order/size, opposite signs. V1 and tree v2 audits preserved.

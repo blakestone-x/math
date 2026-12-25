@@ -1,0 +1,231 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\title{Gaussian critical windows for heterogeneous Dirichlet random convex hulls}
+\author{Blake Stone\\Independent research with substantial AI assistance}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the high-dimensional transition for convex hulls of independent Dirichlet samples measured under a possibly different Dirichlet law, including arbitrary heterogeneous positive shape arrays in a fixed compact subset of $(0,\infty)$. The governing depth cost is the total sampling concentration times a Kullback--Leibler divergence. A pointwise polynomial-factor estimate holds even for shapes below one, where log-concavity fails. Exponential tilting of independent gamma variables and a uniform local lower bound for signed gamma sums give this depth estimate. The target cost then obeys a quantitative Gaussian limit with explicit center and variance, yielding a deterministic Gaussian profile for the actual random hull mass, both in expected absolute error and almost surely. For symmetric sample shape $\alpha$ and target shape $\beta$, the logarithmic threshold center is $\alpha m(\log\beta-\psi(\beta))$ and the width is $\alpha\sqrt{m(\psi_1(\beta)-1/\beta)}$. We also identify the unique sampling shape vector minimizing the center at fixed total concentration. This extends the separate uniform-simplex proof of the Frieze--Pegden--Tkocz conjecture to heterogeneous, potentially non-log-concave sampling and target distributions.
+\end{abstract}
+
+\section{Model and theorem}
+Fix $0<a\le b<\infty$. For each $m\ge2$ let shape vectors $\boldsymbol{\alpha}=(\alpha_i)_{i=1}^m$ and $\boldsymbol{\beta}=(\beta_i)_{i=1}^m$ have all entries in $[a,b]$. They may otherwise vary arbitrarily with $m$. Write $\Delta_m=\{x\in[0,\infty)^m:\sum_i x_i=1\}$, of intrinsic dimension $m-1$. Let $\nu_{\boldsymbol{\alpha}}$ and $\nu_{\boldsymbol{\beta}}$ be their Dirichlet probability measures on $\Delta_m$ (densities proportional to $\prod_i x_i^{\alpha_i-1}$ or $\prod_i x_i^{\beta_i-1}$ in the first $m-1$ coordinates). For $N\ge1$ independent samples from $\nu_{\boldsymbol{\alpha}}$, write $Q_{m,N}$ for their convex hull. We measure $\nu_{\boldsymbol{\beta}}(Q_{m,N})$, not necessarily ordinary volume or sampling measure.
+
+Set
+\[
+ A=\sum_i\alpha_i,\quad B=\sum_i\beta_i,\quad r=A/B,\qquad
+ J_m(x)=\sum_i\alpha_i\log\frac{\alpha_i}{A x_i}\quad(x_i>0).
+\]
+On the boundary set $J_m=+\infty$. This is $A$ times relative entropy of $(\alpha_i/A)_i$ with respect to $x$, so $J_m\ge0$. Write $\psi=(\log\Gamma)'$ and $\psi_1=\psi'$. Define
+\[
+ M_m=\sum_i\alpha_i\left(\log\frac{\alpha_i B}{A}-\psi(\beta_i)\right),
+ \qquad V_m=\sum_i\left(r^2\beta_i+\alpha_i^2\psi_1(\beta_i)-2r\alpha_i\right)
+      =\sum_i\alpha_i^2\psi_1(\beta_i)-\frac{A^2}{B}. \tag{1}
+\]
+Both $M_m$ and $V_m$ are bounded above and below by positive constants times $m$ depending only on $a,b$, as proved below. Let $\Phi$ be the standard normal cumulative distribution function.
+
+\begin{theorem}
+There is $C_{a,b}<\infty$, uniform over all allowed $m,N$ and arrays, such that
+\[
+ \E\left|\nu_{\boldsymbol{\beta}}(Q_{m,N})
+      -\Phi\left(\frac{\log N-M_m}{\sqrt{V_m}}\right)\right|
+ \le C_{a,b}\frac{\log(2m)}{\sqrt m}. \tag{2}
+\]
+Moreover with $D_{m,N}=\{x:J_m(x)\le\log N\}$,
+\[
+ \E\nu_{\boldsymbol{\beta}}(Q_{m,N}\triangle D_{m,N})
+ \le C_{a,b}\frac{\log(2m)}{\sqrt m}. \tag{3}
+\]
+For every deterministic sequence of permitted arrays and sample sizes $N_m$, under arbitrary joint coupling across dimensions retaining independent samples within each dimension, both absolute errors inside the expectations in (2)--(3) obey the displayed rate eventually almost surely. Thus if $(\log N_m-M_m)/\sqrt{V_m}\to s\in[-\infty,\infty]$, the observed target mass tends almost surely and in every finite positive $L^p$ to $\Phi(s)$. In particular, for all fixed symmetric positive shapes $\alpha_i=\alpha$ and $\beta_i=\beta$,
+\[
+ M_m=\alpha m(\log\beta-\psi(\beta)),\qquad
+ V_m=\alpha^2m(\psi_1(\beta)-1/\beta). \tag{4}
+\]
+The shape-one uniform case reduces to the Euler--Mascheroni threshold $M_m=\gamma m$ and $V_m=m(\pi^2/6-1)$.
+\end{theorem}
+
+Here $\triangle$ is symmetric difference. All arrays and sample sizes are deterministic. Our compactness assumption excludes sequences with shapes tending to zero or infinity; the bounds are uniform even when some entries are below one and when sampling and target vectors differ arbitrarily within that range.
+
+\section{Uniform local mass for signed gamma sums}
+The gamma law $\Gamma(\theta,\lambda)$ has density $\lambda^\theta u^{\theta-1}e^{-\lambda u}/\Gamma(\theta)$ for $u>0$ (shape and rate respectively). For independent $\Gamma(\theta_i,1)$ variables $G_i$, the normalized vector $(G_i/\sum_jG_j)_i$ is Dirichlet of shape $(\theta_i)_i$: changing variables $G_i=s x_i$ gives Jacobian $s^{m-1}$ and separates the gamma-sum factor from the simplex density.
+
+\begin{lemma}\label{lem:gamma}
+Fix $a>0$. For independent $G_i\sim\Gamma(\theta_i,1)$ with $\theta_i\ge a$ and real coefficients $c_i$ not all zero, put $Z=\sum_i c_i(G_i-\theta_i)$ and $s^2=\sum_i\theta_i c_i^2$. There is $k_a>0$ depending only on $a$ such that
+\[
+ \PP(Z\ge0)\ge k_a,\qquad
+ \E[e^{-Z}\mathbf1_{\{Z\ge0\}}]\ge\frac{k_a}{1+s}. \tag{5}
+\]
+More precisely $Z/s$ has density bounded below almost everywhere on a fixed interval around zero by a positive constant depending only on $a$.
+\end{lemma}
+\begin{proof}
+Use the classical unimodality theorem of Yamazato \cite{Yamazato}: every self-decomposable law on the real line (class $L$) is unimodal. A characteristic function $\phi$ is self-decomposable when for every $0<q<1$ the quotient $\phi(t)/\phi(qt)$ is a characteristic function. The gamma law is self-decomposable for all positive shapes: its log characteristic function has the integral formula
+\[
+ \log(1-it)^{-\theta}
+ =\theta\int_0^\infty(e^{itu}-1)e^{-u}\frac{du}{u},
+\]
+verified by differentiation in $t$ and normalization at zero. Subtracting the same identity with $qt$ and changing the integration variable gives the exponent with density $\theta(e^{-u}-e^{-u/q})/u\ge0$, integrable at zero and infinity. This is a compound Poisson characteristic exponent, hence the required quotient is a characteristic function. Scaling, reflection, translation and independent sums preserve self-decomposability directly by the quotient definition. Therefore $X=Z/s$ is unimodal by Yamazato. It is absolutely continuous because at least one nonzero multiple of a gamma variable has a density, and convolution with the others preserves absolute continuity. Its density has a version nondecreasing before a mode and nonincreasing after the mode.
+
+By elementary gamma cumulants, $\E X=0$, $\E X^2=1$ and
+\[
+ \E X^4=3+\frac{6\sum_i\theta_i c_i^4}{(\sum_i\theta_i c_i^2)^2}\le K_a:=3+6/a,
+\]
+since $\sum_i\theta_i c_i^4=\sum_i(\theta_i c_i^2)^2/\theta_i\le a^{-1}(\sum_i\theta_i c_i^2)^2$. Hölder interpolation gives $1=\E X^2\le(\E|X|)^{2/3}(\E X^4)^{1/3}$, so $\E|X|\ge K_a^{-1/2}$ and $\E X^+=\E X^-\ge c_0:=1/(2\sqrt{K_a})$.
+
+Choose constants $0<\delta<R$ with $\delta\le c_0/4$ and $1/R\le c_0/4$. The contribution to $\E X^+$ from $X<\delta$ is at most $\delta$, and from $X>R$ at most $\E X^2/R=1/R$. Thus $\E[X\mathbf1_{\{\delta\le X\le R\}}]\ge c_0/2$, yielding $\PP(\delta\le X\le R)\ge c_0/(2R)$. Likewise $\PP(-R\le X\le-\delta)\ge c_0/(2R)$. Each interval consequently contains a point where the unimodal density version exceeds $c_0/(4R^2)$, by the integral bound. Unimodality implies a density lower bound by the smaller of those two values between the points, hence almost everywhere on $[-\delta,\delta]$. It follows that $\PP(Z\ge0)\ge c\delta$ and
+\[
+ \E[e^{-Z}\mathbf1_{\{Z\ge0\}}]
+ \ge\frac c s\int_0^{s\delta}e^{-u}\,du
+ =\frac c s(1-e^{-s\delta})\ge \frac{k_a}{1+s}.
+\]
+This argument using unimodality was independently obtained within the research team and replaces the log-concavity hypothesis that would exclude gamma shapes below one.
+\end{proof}
+
+Within the compact shape setting there is also a direct elementary route to the same local-mass conclusion, without the self-decomposability theorem. Normalize coefficients to $\sum c_i^2=1$, so variance is in $[a,b]$. If $\max_i|c_i|\ge\eta>0$, choose such an index $j$. The independent residual $R_j=\sum_{i\ne j}c_i(G_i-\theta_i)$ has zero mean and variance at most $b$. If $c_j>0$, Cantelli gives uniform positive probability that $R_j\le c_j\theta_j/2$, and Chebyshev shows a fixed large $L$ can be chosen so the portion with $R_j\ge-L$ retains positive probability. Conditional on those residuals, the density of the sum at each $z\in[-h,h]$, with $h\le\eta a/4$, is bounded below by a fixed positive constant: the gamma argument $\theta_j+(z-R_j)/c_j$ lies in $[a/4,b+(L+h)/\eta]$, where the gamma density is uniformly positive for $\theta_j\in[a,b]$, and the scale factor $1/|c_j|\ge1$. If $c_j<0$, instead use $R_j\ge-|c_j|\theta_j/2$ and $R_j\le L$ with the same reasoning. This yields a uniform density lower bound near zero.
+
+For small maximum coefficient the centered sum has characteristic function $\phi(t)=\prod_i e^{-it\theta_i c_i}(1-itc_i)^{-\theta_i}$. If $\max_i|c_i|\to0$, its logarithm equals $-\tfrac12 vt^2+O_b(|t|^3\max_i|c_i|)$ uniformly on compact $t$-intervals, where $v=\sum_i\theta_i c_i^2\in[a,b]$. If $\max_i|c_i|\le\eta_0$, then
+\[
+ |\phi(t)|\le
+ \exp\left(-\frac a2\sum_i\log(1+t^2c_i^2)\right)
+ \le (1+\eta_0^2t^2)^{-a/(2\eta_0^2)}.
+\]
+The last inequality uses concavity of $\log(1+t^2u)$ on $0\le u\le\eta_0^2$ and $\sum c_i^2=1$. Choose $\eta_0^2<a$ for an integrable envelope. Uniform compact convergence and dominated tail bounds give $\|\phi-e^{-vt^2/2}\|_{L^1(\mathbb R)}\to0$ uniformly as the maximum coefficient tends to zero, even with varying $v\in[a,b]$. Fourier inversion gives uniform convergence of densities to the matching variance-$v$ Gaussian densities, uniformly positive on $[-1,1]$ for $v\in[a,b]$. Therefore some fixed $\eta>0$ handles all arrays with maximum coefficient at most $\eta$, and the dominant-coefficient argument handles the others. Scaling to variance one proves the claim used in (5), with constants depending on $a,b$. This independent alternative suffices for the main compact-array theorem.
+
+\section{Uniform logarithmic depth of every composition}
+Let $q_{\boldsymbol{\alpha}}(x)$ be the halfspace depth under the sampling law: the infimum of its measure over closed halfspaces in the intrinsic affine space containing $x$. We prove uniformly for every interior composition
+\[
+ \boxed{\frac{c_{a,b}}m e^{-J_m(x)}\le q_{\boldsymbol{\alpha}}(x)
+                    \le e^{-J_m(x)}.} \tag{6}
+\]
+For the upper bound take $b_i=1-\alpha_i/(Ax_i)$, so $\sum_i b_i x_i=0$. If $x=(\alpha_i/A)_i$, the bound is trivial since $J_m=0$. Otherwise these nonconstant coefficients define a proper halfspace through $x$. With the gamma representation of a sample $Y$, the event $\sum_i b_iY_i\ge0$ is exactly $\sum_i b_iG_i\ge0$ for independent $G_i\sim\Gamma(\alpha_i,1)$. The exponential Markov bound gives
+\[
+ \PP\left(\sum_i b_iG_i\ge0\right)
+ \le\E e^{\sum_i b_iG_i}
+ =\prod_i(1-b_i)^{-\alpha_i}
+ =\prod_i(Ax_i/\alpha_i)^{\alpha_i}=e^{-J_m(x)}.
+\]
+All $b_i<1$, so the moments exist.
+
+For the lower bound take any proper halfspace through $x$, represented as $\sum_i b_i y_i\ge0$ with $\sum_i b_i x_i=0$ (subtract the value of its linear functional at $x$ from all coefficients). If all $b_i=0$ the event is certain; otherwise there are both positive and negative coefficients. Let $T=\sum_i b_iG_i$ with the same independent rate-one gamma laws. If $\sum_i\alpha_i b_i\ge0$, the mean of $T$ is nonnegative, and Lemma \ref{lem:gamma} applied to $T-\E T$ gives $\PP(T\ge0)\ge k_a$, sufficient since $J_m\ge0$.
+
+Otherwise choose the unique $t\in(0,1/\max_i b_i)$ satisfying
+\[
+ \sum_i\frac{\alpha_i b_i}{1-tb_i}=0.
+\]
+Existence and uniqueness follow by strict increase and continuity, starting negative and diverging to $+\infty$ at the right endpoint. Put $\lambda_i=1-tb_i>0$ and tilt to independent gamma laws of the same shapes and rates $\lambda_i$. Then $Z=tT$ is centered, and multiplying the zero equation by $t$ gives $\sum_i\alpha_i/\lambda_i=A$. Its new variance is
+\[
+ s^2=\sum_i\alpha_i(1/\lambda_i-1)^2
+     =\sum_i\alpha_i/\lambda_i^2-A
+ \le A^2/a\le(b^2/a)m^2,
+\]
+using $\sum_i(\alpha_i/\lambda_i)^2\le A^2$ and $\alpha_i\ge a$. It is positive, and under the new law $Z$ is a signed sum of independent centered unit-rate gamma variables with coefficients $tb_i/\lambda_i$, by scaling and its zero mean. Lemma \ref{lem:gamma} yields
+\[
+ \E_\lambda[e^{-Z}\mathbf1_{\{Z\ge0\}}]\ge k_a/(1+s)\ge c_{a,b}/m.
+\]
+The likelihood ratio of original rate-one laws to the tilted laws is exactly $\exp(-\sum_i\alpha_i\log\lambda_i-Z)$. Also $\sum_i\lambda_i x_i=1$ by $\sum_i b_i x_i=0$. Weighted AM--GM with weights $\alpha_i/A$ gives
+\[
+ \prod_i\left(\frac{\lambda_i A x_i}{\alpha_i}\right)^{\alpha_i/A}
+ \le \sum_i\frac{\alpha_i}{A}\frac{\lambda_i A x_i}{\alpha_i}=1,
+\]
+hence $\sum_i\alpha_i\log\lambda_i\le J_m(x)$. The original halfspace probability satisfies
+\[
+ \PP(T\ge0)=e^{-\sum_i\alpha_i\log\lambda_i}
+           \E_\lambda[e^{-Z}\mathbf1_{\{Z\ge0\}}]
+ \ge c_{a,b}m^{-1}e^{-J_m(x)}.
+\]
+Every halfspace containing $x$ contains a parallel halfspace with boundary through $x$, so the infimum proves (6). This is a uniform additive logarithmic characterization of negative log depth even arbitrarily close to the simplex boundary.
+
+\section{Capture and the target cost CLT}
+Write $p_N(x)=\PP(x\in Q_{m,N})$. Every closed halfspace containing $x$ must contain a sample if the hull captures $x$. A union bound and (6) give $p_N(x)\le N e^{-J_m(x)}$. The general theorem of Hayakawa--Lyons--Oberhauser \cite{HLO} asserts that the least sample size $N_x$ for capture probability at least $1/2$ satisfies $q_{\boldsymbol{\alpha}}(x)N_x\le3(m-1)+1$. This requires no log-concavity and applies to the affine simplex space. Thus $N_x\le C_{a,b}m^2 e^{J_m(x)}$. Partitioning the $N$ independent samples into $\lfloor N/N_x\rfloor$ complete independent groups yields
+\[
+ p_N(x)\le N e^{-J_m(x)},\qquad
+ 1-p_N(x)\le2^{-\lfloor N/N_x\rfloor},\qquad
+ N_x\le C_{a,b}m^2e^{J_m(x)}. \tag{7}
+\]
+
+For the target law take $H_i\sim\Gamma(\beta_i,1)$ independent, $S=\sum_i H_i$ and $X_i=H_i/S$. Then
+\[
+ J_m(X)=\sum_i\alpha_i\log\frac{\alpha_i B}{A}
+        -\sum_i\alpha_i\log H_i+A\log(S/B). \tag{8}
+\]
+The sum $S$ is gamma of shape $B\in[am,bm]$ and rate one. Its Chernoff bound gives probability at least $1-m^{-2}$ that $|S/B-1|\le C_a\sqrt{\log m/m}$ for sufficiently large $m$, uniformly. Indeed $\E e^{tS}=(1-t)^{-B}$, and the upper and lower relative deviation rate functions are at least a constant times the squared deviation when the deviation size is below $1/2$. Taylor's formula on this event yields
+\[
+ |A\log(S/B)-r(S-B)|\le C_{a,b}\log m \tag{9}
+\]
+using $A\le bm$.
+
+The independent terms of the resulting approximation to (8) are
+\[
+ U_i=\alpha_i\log\frac{\alpha_i B}{A}
+           -\alpha_i\log H_i+r(H_i-\beta_i).
+\]
+Differentiating the gamma integral gives $\E\log H_i=\psi(\beta_i)$, $\operatorname{Var}(\log H_i)=\psi_1(\beta_i)$, $\operatorname{Var}H_i=\beta_i$, and $\operatorname{Cov}(H_i,\log H_i)=1$ (the latter follows from $\psi(\beta_i+1)=\psi(\beta_i)+1/\beta_i$). Thus the sum of means is $M_m$ and the sum of variances $V_m$ in (1). Each summand of the variance can be written
+\[
+ r^2\beta_i+\alpha_i^2\psi_1(\beta_i)-2r\alpha_i
+ =\beta_i(r-\alpha_i/\beta_i)^2+
+       \alpha_i^2(\psi_1(\beta_i)-1/\beta_i)>0.
+\]
+The second factor is strictly positive since a nondegenerate gamma variable cannot have its logarithm equal an affine function of itself almost surely (its residual variance here is $\psi_1(\beta_i)-1/\beta_i$). Continuity on $[a,b]$ gives a uniform positive lower bound. Boundedness of shapes and $r$ gives an upper bound, hence $c_{a,b}m\le V_m\le C_{a,b}m$. For the mean, writing $w_i=\alpha_i/A$, $v_i=\beta_i/B$ gives
+\[
+ M_m=A\sum_i w_i\log(w_i/v_i)
+       +\sum_i\alpha_i(\log\beta_i-\psi(\beta_i)).
+\]
+Relative entropy is nonnegative and $\log u-\psi(u)>0$ by strict Jensen for the logarithm of a gamma variable of mean $u$. Compactness and boundedness similarly give $c_{a,b}m\le M_m\le C_{a,b}m$.
+
+The centered third absolute moments of $U_i$ are uniformly bounded: gamma shapes stay in $[a,b]$, gamma moments through order three are uniformly bounded, and absolute log moments through order three are uniformly finite by direct integration (near zero dominate by a constant times $u^{a-1}|\log u|^3$, and at infinity by a decaying exponential times powers). The coefficients $\alpha_i,r$ are uniformly bounded. Berry--Esseen for independent nonidentically distributed terms therefore gives
+\[
+ \sup_v\left|\PP(\sum_i U_i\le v)-
+             \Phi\left(\frac{v-M_m}{\sqrt{V_m}}\right)\right|
+ \le C_{a,b}/\sqrt m.
+\]
+Combining (9), its exceptional probability and the bounded standard normal density yields
+\[
+ \sup_v\left|\nu_{\boldsymbol{\beta}}(J_m\le v)-
+          \Phi\left(\frac{v-M_m}{\sqrt{V_m}}\right)\right|
+ \le C_{a,b}\frac{\log(2m)}{\sqrt m}. \tag{10}
+\]
+Every interval in the $J_m$ variable of length $12\log m$ consequently has mass at most $C_{a,b}\log(2m)/\sqrt m$, taking endpoint differences and left limits if needed.
+
+\section{Actual random target mass}
+Fix $N$, put $v=\log N$, $D=\{x:J_m(x)\le v\}$ and $I=\{x:|J_m(x)-v|\le6\log m\}$. For $x$ on the high-cost side outside $I$, false-positive capture probability is at most $m^{-6}$ by (7). For $x$ on the low-cost side outside $I$, $N/N_x\ge m^4/C_{a,b}$, so false-negative failure probability is at most $2^{-\lfloor m^4/C_{a,b}\rfloor}$. Tonelli gives
+\[
+ \E U_{m,N}\le m^{-6}+2^{-\lfloor m^4/C_{a,b}\rfloor},\qquad
+ U_{m,N}:=\nu_{\boldsymbol{\beta}}((Q_{m,N}\triangle D)\setminus I).
+\]
+No independence of membership indicators for different query points is assumed. Inside $I$ discrepancy is deterministically at most its target mass, bounded by (10) as $C_{a,b}\log(2m)/\sqrt m$. This proves (3), and (10) at $v$ together with $|\nu_{\boldsymbol{\beta}}(Q_{m,N})-\nu_{\boldsymbol{\beta}}(D)|\le\nu_{\boldsymbol{\beta}}(Q_{m,N}\triangle D)$ proves (2).
+
+For arbitrary deterministic sequences of shape arrays and $N_m$, Markov gives $\PP(U_{m,N_m}>m^{-2})\le m^{-4}+m^2 2^{-\lfloor m^4/C_{a,b}\rfloor}$, a summable series. Borel--Cantelli hence gives the stated eventual almost-sure rates, irrespective of dependence across dimensions. Normalized masses and CDF values are bounded in $[0,1]$, so all positive finite $L^p$ errors converge by bounded convergence in the asserted limiting regimes. For symmetric shapes (4) follows by substitution. No convergence of the arrays is assumed; (2) tracks their possibly varying center and scale.
+
+\section{Optimal sampling shape at fixed concentration}
+Fix a target shape vector $\boldsymbol{\beta}$ and positive total sampling concentration $A$. Consider arbitrary positive $\alpha_i$ summing to $A$. Put
+\[
+ H_\beta=\sum_i e^{\psi(\beta_i)},\qquad
+ w_i^*=e^{\psi(\beta_i)}/H_\beta,\qquad w_i=\alpha_i/A.
+\]
+The center functional satisfies the exact identity
+\[
+ M_m=A\log(B/H_\beta)+A\sum_i w_i\log(w_i/w_i^*).
+\]
+Relative entropy is nonnegative and vanishes only when $w=w^*$, so the unique minimizer is
+\[
+ \alpha_i^*=\frac{A e^{\psi(\beta_i)}}{\sum_j e^{\psi(\beta_j)}},
+ \qquad M_m^{\min}=A\log\frac{B}{\sum_j e^{\psi(\beta_j)}}.
+\]
+If target shapes belong to a compact positive interval and $A/m$ is bounded above and below by positive constants, these optimal shapes also belong to a compact positive interval by continuity of $\psi$, so the theorem applies to them (with possibly larger permitted compact bounds). Uniform target shapes favor uniform sampling shapes at fixed total concentration. This exactly minimizes the logarithmic transition center, not finite-dimensional capture probability or Gaussian width. No comparison with sampling distributions outside the Dirichlet family is asserted.
+
+\section{Attribution and limitations}
+Frieze--Pegden--Tkocz \cite[Theorem 1.7 and following conjecture]{FPT} propose the base $e^\gamma$ for the uniform-simplex threshold. The separate companion uniform simplex proof gives the complete Gaussian profile for $\alpha_i=\beta_i=1$, via exponential tilting and classical log-concave density lower bounds. We do not claim the uniform case as a second discovery; here the mechanism extends to heterogeneous, potentially non-log-concave measures, including distinct sampling and target laws. The signed-gamma local-mass proof using unimodality, the heterogeneous tilt and profile were developed by collaborating research workers. The Fourier/conditioning alternative independently checks the local estimate in the compact-array scope. Both Yamazato's unimodality theorem and the Hayakawa--Lyons--Oberhauser median sampling bound are credited classical inputs. Pafis's recent general depth comparison for uniform convex bodies (arXiv:2608.29972) and earlier product-measure thresholds (arXiv:2303.02465) are relevant precedents, not proofs for this generally non-log-concave model; neither is invoked here.
+
+Direct December 25, 2026 World Research State title/abstract searches for Dirichlet random convex hull threshold and Gamma Dirichlet simplex halfspace depth critical window returned no matching result (one unrelated limited-independence item in the first query), and full-text Dirichlet simplex halfspace depth Gaussian critical returned no pages in the indexed PDF corpus. Indexed searches likewise identified general random-polytope thresholds and Dirichlet distribution work, but no matching heterogeneous profile. Priority remains provisional. We do not claim all shape arrays escaping the compact positive range, arbitrary convex-body measures, finite-dimensional hull-mass distributions or central limit fluctuations about the deterministic Gaussian transition. No external peer review or formal proof verification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{FPT} A. Frieze, W. Pegden, T. Tkocz, Random Volumes in $d$-dimensional Polytopes, Discrete Analysis 2020:15, DOI 10.19086/da.17109, arXiv:2002.11693v2.
+\bibitem{HLO} S. Hayakawa, T. Lyons, H. Oberhauser, Estimating the probability that a given vector is in the convex hull of a random sample, Probability Theory and Related Fields 185 (2023), 705--746, DOI 10.1007/s00440-022-01186-1.
+\bibitem{Yamazato} M. Yamazato, Unimodality of infinitely divisible distribution functions of class $L$, Annals of Probability 6 (1978), 523--531, \url{https://www.jstor.org/stable/2243119}.
+\end{thebibliography}
+\end{document}
