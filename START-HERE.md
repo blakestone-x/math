@@ -22,6 +22,11 @@ Other notable earlier candidates and the full catalog are retained below. The or
 
 ## Latest audited releases
 
+### Weighted permutation diagonals (December 25)
+
+- [Roos weighted exact ultrasmall-defect crossover](Probability/Roos-Weighted-Bernoulli-Permutation-Diagonals-Ultrasmall-Defect-Crossover-20261225/README.md): full weighted limit-law classification and exact additive baseline/variance-defect Poisson TV asymptotic without a defect lower bound. Earlier signed correction and criterion credited; two cold audits.
+- [Sharp weighted Poisson-binomial approximation](Probability/Roos-Weighted-Permutation-Diagonals-Sharp-Poisson-Binomial-Approximation-20261225/README.md): same-mean O(1/n) approximation using n+O(1) Bernoulli variables and class-sharp degree assignment O(n^-1/2); two cold audits, earlier extremal tail proof credited. Neither release is Lean-verified or externally peer-reviewed.
+
 ### Counting complexity (December 25)
 
 - [Ohsaka–Matsuoka Q1: all integer exponents on symmetric positive definite DPP kernels](Computer-Science/Ohsaka-Matsuoka-Q1-All-Integer-Determinant-Power-Normalizer-SPD-Counting-Hardness-20261225/README.md): exact #P-completeness for all fixed integers p≥2; odd p≥3 and strengthening of higher even p, p=2 Gurvits prior; rational close-to-identity/domain restrictions. Two cold mathematical audits with exact modular tests; fractional exponents and approximation remain open.

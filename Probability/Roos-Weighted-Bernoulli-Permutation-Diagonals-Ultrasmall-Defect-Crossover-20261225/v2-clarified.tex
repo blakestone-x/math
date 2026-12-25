@@ -1,0 +1,212 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\Poi}{\operatorname{Po}}
+\title{The full weighted Bernoulli diagonal limit law and the exact crossover at ultrasmall variance defects}
+\author{Blake Stone\\Independent research with substantial AI assistance}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We consider the independent Bernoulli matrix model of Roos (2024): a uniform permutation selects one entry in each row and column, and the selected Bernoulli entries are summed. In the bounded-mean regime, we extend the arbitrary binary-board limit classification to all real success probabilities and prove the exact Poisson total variation asymptotic even when the mean-minus-variance defect is smaller than any inverse polynomial. The error has two asymptotically additive terms: the usual second Poisson difference weighted by the variance defect, and the ordinary truncated-exponential tail at scale $2^n\lambda^{n+1}/(n+1)!$. This resolves the crossover at nearly zero defect, including defect zero, not merely an additional upper bound. Roos already proved the signed second Poisson correction and convergence criterion. Our novelty claim is confined to the complete limit law and the uniform relative-remainder/crossover formula. An independent convergent derivation by the separate research worker Taran2 is acknowledged.
+\end{abstract}
+
+\section{Statement}
+Let $n\ge2$ and let $p_{ij}\in[0,1]$, $1\le i,j\le n$, be arbitrary deterministic probabilities. Let the $X_{ij}$ be mutually independent $\mathrm{Bernoulli}(p_{ij})$ and let $\pi$ be an independent uniform permutation of $[n]$. Put
+\[
+ W=\sum_{i=1}^n X_{i,\pi(i)},\quad
+ m=\sum_{i,j}p_{ij},\quad\lambda=m/n,\quad
+ d_i=\sum_jp_{ij},\ e_j=\sum_i p_{ij}.
+\]
+Assume throughout $0\le\lambda\le L$ for a fixed finite $L$. Let $D_{n,1}\ge D_{n,2}\ge\cdots$ be the combined weighted row/column degree list, padded by zeros past $2n$. Mark the top $h$ entries of this list, regarded as the chosen row/column vertices. Set $D'_{n,i}$ equal to the total incident weight of the $i$th marked vertex after discarding all cells whose two vertices are marked; let $m_0$ be the total weight on cells with neither vertex marked.
+
+\begin{theorem}[Complete laws for the general Bernoulli matrix model]
+For a constant $C_L<\infty$ independent of $n,h$ and the probabilities, the TV error in approximating $W$ by the independent sum
+\[
+ Y_{n,h}\sim \Poi(m_0/n)*\mathop{*}_{i=1}^h\mathrm{Bernoulli}(D'_{n,i}/n)
+\]
+is at most
+\[
+ C_L\left(\frac{1+h^2}{n}+\frac{D_{n,h+1}}{n}\right)
+ \qquad(0\le h\le2n).
+ \tag{1}
+\]
+In particular $h=\lfloor n^{1/3}\rfloor$ gives uniformly $O_L(n^{-1/3})$ error for all probability matrices. Along any subsequence with $\lambda\to\lambda_\infty$ and $D_{n,i}/n\to\alpha_i$ for every fixed $i$, we have $\alpha_i\in[0,1]$, $\sum_i\alpha_i\le\lambda_\infty$ and TV convergence
+\[
+ \mathcal L(W)\longrightarrow
+ \Poi\left(\lambda_\infty-\sum_i\alpha_i\right)
+ *\mathop{*}_{i\ge1}\mathrm{Bernoulli}(\alpha_i).
+ \tag{2}
+\]
+The independent Bernoulli sum is finite almost surely, and all these laws are realizable, even by binary matrices. These are all weak subsequential limits with bounded means.
+\end{theorem}
+
+Put $\Delta=\lambda-\Var W$ (nonnegative as shown below), let $\pi_j(\lambda)=e^{-\lambda}\lambda^j/j!$ with negative indices zero and the usual $\lambda=0$ convention, and set
+\[
+ C(\lambda)=\tfrac14\sum_{j\ge0}
+ |\pi_j(\lambda)-2\pi_{j-1}(\lambda)+\pi_{j-2}(\lambda)|,\qquad
+ b_n(\lambda)=\frac{2^n\lambda^{n+1}}{(n+1)!}.
+\]
+Here $C$ is continuous and bounded below by $e^{-L}/4$ on $[0,L]$, and $C(0)=1$. In particular neither $\lambda$ nor $\Delta$ is required to have any positive lower bound.
+
+\begin{theorem}[Exact defect plus baseline crossover]
+Uniformly along all matrices with $\lambda\le L$ and $\Delta\to0$ as $n\to\infty$,
+\[
+ \TV(\mathcal L(W),\Poi(\lambda))
+ =\Delta C(\lambda)+b_n(\lambda)+o\big(\Delta+b_n(\lambda)\big).
+ \tag{3}
+\]
+If both terms vanish, the law is exactly $\Poi(0)$ and the identity is interpreted exactly. More precisely let
+\[
+ Q_{n,\lambda}(w)=\sum_{k=0}^n\frac{\lambda^k(w-1)^k}{k!}.
+\]
+Then the $\ell^1$ norm of the coefficients of
+\[
+ \E w^W-Q_{n,\lambda}(w)
+       +\tfrac12\Delta (w-1)^2 e^{\lambda(w-1)}
+ \tag{4}
+\]
+is $o(\Delta)$ when $\Delta>0$ tends to zero, and the expression is identically zero when $\Delta=0$. The defect is zero exactly for the all-zero matrix or for a constant positive weight on a perfect matching and zero elsewhere. The known Poisson approximation convergence criterion remains
+$\TV(\mathcal L(W),\Poi(\lambda))\to0$ if and only if $\Delta\to0$, equivalently $D_{n,1}/n\to0$.
+\end{theorem}
+
+In particular, for an almost perfect matching with ultrasmall unequal or fractional weights the error may be dominated by the baseline term, the defect term, or their sum. The result is valid in all three cases, including exactly zero defect (where the usual relative-to-defect statement cannot hold).
+
+\section{Weighted rook identities and the full limiting law}
+For a set $F$ of nonattacking cells define its weight $\prod_{(i,j)\in F}p_{ij}$. Let $r_k$ be the sum of these weights over all $k$-element nonattacking sets. Such a set appears in the permutation with probability $1/(n)_k$, and the corresponding Bernoulli variables all equal one independently with probability given by its weight. Consequently
+\[
+ R(t)=\sum_{k=0}^n r_k t^k,\quad
+ P(z)=R(z/n),\quad
+ G(z)=\E(1+z)^W=\sum_{k=0}^n\frac{r_k z^k}{(n)_k}.
+ \tag{5}
+\]
+The normalized rook coefficients satisfy $r_k/n^k\le L^k/k!$ by elementary symmetric comparison of all cell weights. Define $T_n(\sum a_kz^k)=\sum_{k=0}^n a_kn^kz^k/(n)_k$, so $G=T_nP$; by definition this operator discards every coefficient of degree above $n$, even on inputs of higher degree (as in the later shifted polynomial $z^2P_0$) or analytic series. The elementary bounds
+\[
+ \log(n^k/(n)_k)\le \int_0^k-\log(1-x/n)\,dx\le k
+\]
+and, for $k\le n/2$, $\log(n^k/(n)_k)\le k^2/n$ give
+\[
+ \sup_{|z|\le R_*}|G(z)-P(z)|=O_{L,R_*}(1/n)
+ \tag{6}
+\]
+on each fixed disk: for $k\le n/2$ the difference multiplier is bounded by $e^k k^2/n$, and the remaining coefficient sum is superexponentially small. This is the same multiplier estimate as the binary-board companion, now with weights rather than cell counts.
+
+We give the details of its heavy-star approximation in the weighted setting. Removing marked--marked cells costs at most $h^2$ in total weight. In each rook monomial containing a discarded cell with weight $p$, the sum of absolute contributions on $|z|\le R_*$ is bounded by
+\[
+ (pR_*/n)\prod_{(i,j)}(1+p_{ij}R_*/n)
+ \le (pR_*/n)e^{LR_*}.
+\]
+Summing over these cells gives $O_{L,R_*}(h^2/n)$. The remaining cells partition into $h$ star groups and residual cells. In
+$\prod_{i\le h}(1+D'_{n,i}z/n)R_0(z/n)$,
+where $R_0$ is the weighted matching polynomial of the residual board, the only excess terms are sets containing a pair of cells in distinct groups sharing an endpoint. For two distinct stars, the sum of products of weights of such conflicting pairs is at most $n$ (each of the at most $n$ possible shared endpoints gives a product at most one). For a residual cell of weight $q$, the sum of products of its weight with conflicting star weights is at most $2hq$. Thus all cross-group conflict weights sum to at most $h^2 n+2hm$. The unconstrained remaining weight bound $e^{LR_*}$ and the two selected cell factors $R_*^2/n^2$ imply error $O_{L,R_*}(h^2/n)$ (zero if $h=0$).
+
+For the residual board itself replace the weighted nonattacking polynomial by the unrestricted product $\prod_{(i,j)\ {\rm residual}}(1+p_{ij}z/n)$. The total products of weights of distinct conflicting pairs are at most $m_0D_{n,h+1}$, by summing half of squared incident weight sums over row and column vertices and using their maximum. Thus the difference is at most $O_{L,R_*}(D_{n,h+1}/n)$. This unrestricted product differs from $e^{m_0z/n}$ by $O_{L,R_*}(1/n)$, using $\sum p_{ij}^2\le m\le Ln$ in the logarithmic expansion. Multiplication by the other star factors, whose modulus is at most $e^{LR_*}$, preserves the order. Combining this with (6) gives
+\[
+ \sup_{|z|\le R_*}
+ \left|G(z)-e^{m_0z/n}\prod_{i\le h}(1+D'_{n,i}z/n)\right|
+ \le C_{L,R_*}\left((1+h^2)/n+D_{n,h+1}/n\right).
+\]
+Shift $w=1+z$ and choose fixed $R_*>2$; Cauchy's bound on a circle $|w|=\rho$ with $1<\rho<R_*-1$ converts the error to the same bound for the sum of absolute ordinary generating-function coefficients. This is twice TV for probability measures. Since $0\le D'_{n,i}\le n$, the product is precisely the independent sum in (1). Finally $D_{n,h+1}\le2m/(h+1)$ by the combined degree sum, giving the stated uniform rate.
+
+For each fixed $h$, the sum of marked degrees is at most $m+h^2$, since only the total weight of marked--marked cells is double-counted. Therefore $\sum_{i\le h}\alpha_i\le\lambda_\infty$, hence $\sum_i\alpha_i\le\lambda_\infty$. Also $|D'_{n,i}-D_{n,i}|\le h$ and
+\[
+ m_0=m-\sum_{i\le h} D_{n,i}
+          +\sum_{\substack{i,j\ {\rm both}\\{\rm marked}}}p_{ij}.
+\]
+For fixed $h$, the independent approximating law tends in TV to $\Poi(\lambda_\infty-\sum_{i\le h}\alpha_i)*\prod_{i\le h}^{*}\mathrm{Bernoulli}(\alpha_i)$; the upper bound on the limsup error in (1) is $C_L\alpha_{h+1}$. Let $h\to\infty$, noting both $\alpha_{h+1}\to0$ and the total probability that any omitted Bernoulli or omitted extra Poisson variable is nonzero is at most twice the remaining tail sum. This proves (2). Conversely any bounded-mean sequence has a further subsequence with the degree ratios and mean converging by diagonal compactness, so every weak subsequential limit has the displayed form.
+
+For realization of a law with given decreasing $\alpha_i\in[0,1]$, $\sum_i\alpha_i<\infty$, and Poisson parameter $\beta\ge0$, it suffices to use binary matrices. Set $h_n=\lfloor n^{1/3}\rfloor$ and give row $i\le h_n$ exactly $\lfloor n\alpha_i\rfloor$ ones, for instance in its first that many columns. On other rows take $\lfloor\beta n\rfloor$ further ones from the union of $\lceil2\beta\rceil+1$ cyclic matchings to the columns, truncated to that many cells. For large $n$ this union has enough cells and has degrees at most $\lceil2\beta\rceil+1$. Column degrees are $o(n)$ even with the first part, remaining row degrees bounded, and marked row ratios have coordinatewise limit $\alpha_i$. The normalized cell count tends to $\beta+\sum_i\alpha_i$ because the rounding error is at most $h_n/n$ and the series is summable. Applying (2) proves attainment.
+
+\section{Defect and exact uniform cancellation relative to the finite baseline}
+The exact second factorial moment from (5), by excluding same row and same column ordered pairs and adding back twice-counted identical cells, is
+\[
+ \E W(W-1)=\frac{m^2-\sum_i d_i^2-\sum_j e_j^2+\sum_{ij}p_{ij}^2}{n(n-1)}.
+\]
+With $\E W=\lambda$ this yields
+\[
+ \Delta
+ =\frac{\sum_i d_i^2+\sum_j e_j^2-\sum_{ij}p_{ij}^2-m^2/n}{n(n-1)}.
+ \tag{7}
+\]
+This is exactly the general Bernoulli variance identity of Roos, journal Eq. (1.10). Nonnegativity also follows directly by writing its numerator as
+$\sum_i(d_i-m/n)^2+\sum_j(e_j^2-\sum_i p_{ij}^2)$, a sum of nonnegative terms. Equality requires all weighted row sums equal and at most one positive entry in each column. If $m>0$, all rows have positive weight; thus at least $n$ positive entries and at most $n$ by columns, so there is exactly one in each row and column and its common weight is $\lambda$. Conversely such a matrix, or the all-zero matrix, gives zero. This proves the asserted zero-defect classification including all fractional weights.
+
+Heilmann--Lieb's real-root theorem for matching polynomials with nonnegative edge activities applies to $p_{ij}$. Equivalently, the alternating matching polynomial $\sum_k(-1)^kr_k x^{2n-2k}$ is real-rooted (it is the weighted matching polynomial with nonnegative activities). Under the substitution $t=-1/x^2$ this implies all roots of $R(t)$ are negative real numbers, padding its factorization with zero parameters:
+\[
+ R(t)=\prod_{\ell=1}^n(1+\xi_\ell t),\quad \xi_\ell\ge0,\quad
+ \sum_\ell\xi_\ell=m,\quad
+ \sum_\ell\xi_\ell^2=\sum_i d_i^2+\sum_j e_j^2-\sum_{ij}p_{ij}^2.
+\]
+The first two coefficient identities follow from (5) and the two-rook count. In particular
+\[
+ V:=\sum_\ell(\xi_\ell-\lambda)^2=n(n-1)\Delta.
+ \tag{8}
+\]
+If $\Delta=0$, exactly $P(z)=P_0(z):=(1+\lambda z/n)^n$ and $G=T_nP_0=\sum_{k=0}^n(\lambda z)^k/k!$. This also proves (4) when $\Delta=0$.
+
+For $\Delta>0$ tending to zero, set $M=\max(\lambda,\max_\ell\xi_\ell)$, so $M/n\le L/n+\sqrt\Delta$. On each fixed disk the logarithms of $P$ and $P_0$ with branches at zero exist for all large $n$. For each $k\ge2$,
+\[
+ \left|\sum_\ell \xi_\ell^k-n\lambda^k\right|
+ \le\tfrac12 k(k-1)M^{k-2}V
+\]
+by applying Taylor's theorem on $[0,M]$ to $x^k$ about $\lambda$ and summing the canceled linear deviations. At $k=2$ the difference is exactly $V$. Hence
+\[
+ \log P(z)-\log P_0(z)=-\Delta z^2/2+O_{R_*}(\Delta(M/n+1/n))
+\]
+by summing the convergent higher-degree logarithm series; explicitly it is bounded by $(V/n^2)R_*^2\sum_{k\ge3}(k-1)(MR_*/n)^{k-2}/2$ for the higher-degree part. Exponentiating, using $|P_0|\le e^{LR_*}$, gives
+\[
+ P(z)=P_0(z)-\tfrac12\Delta z^2P_0(z)+E(z),\qquad
+ \sup_{|z|\le R_*}|E(z)|=o(\Delta),
+ \tag{9}
+\]
+with uniform relative error $O_{L,R_*}(\sqrt\Delta+\Delta+1/n)$. In particular there is no division by a lower bound on $\Delta$ or $\lambda$. No such lower bound could be valid for real probabilities.
+
+For a fixed target disk $R$, apply (9) on a larger disk $R_*>eR$. By the multiplier bound $n^k/(n)_k\le e^k$ and Cauchy,
+$\sup_{|z|\le R}|T_nE(z)|\le \sup_{|\zeta|\le R_*}|E(\zeta)| \sum_{k\ge0}(eR/R_*)^k=o(\Delta)$.
+The exact baseline is
+$T_nP_0(z)=\sum_{k=0}^n(\lambda z)^k/k!$.
+Also $T_n[z^2P_0(z)]$ tends uniformly for $\lambda\in[0,L]$ to $z^2e^{\lambda z}$ on every fixed disk: fixed coefficients converge uniformly and all are dominated there by the summable $e^kR^kL^{k-2}/(k-2)!$ for $k\ge2$. Combining these estimates gives the uniformly valid relative expansion
+\[
+ G(z)=\sum_{k=0}^n(\lambda z)^k/k!-\tfrac12\Delta z^2e^{\lambda z}+o(\Delta)
+\]
+on fixed disks, with equality of zero remainder if $\Delta=0$. Shifting $z=w-1$ and applying Cauchy's absolute-coefficient estimate proves (4). Unlike the binary-board companion, we retain the truncated baseline, because continuously tiny $\Delta$ can be much smaller than its difference from the entire exponential.
+
+\section{Two-scale absolute-coefficient norm and the exact crossover}
+For clarity write $\|f\|_1=\sum_{j\ge0}|[w^j]f(w)|$ for a power series with absolutely summable coefficients. This equals twice TV for differences of probability generating functions. Define
+\[
+ A_n(w)=-\frac{\lambda^{n+1}}{(n+1)!}(w-1)^{n+1},\qquad
+ B_n(w)=-\tfrac12\Delta(w-1)^2e^{\lambda(w-1)}.
+\]
+The truncated-exponential difference $Q_{n,\lambda}(w)-e^{\lambda(w-1)}$ equals $A_n(w)$ plus its omitted terms of degrees $k\ge n+2$ in $w-1$. Their coefficient $\ell^1$ norm is at most
+\[
+ \sum_{k\ge n+2}\frac{(2\lambda)^k}{k!}
+ \le O_L(1/n)\frac{(2\lambda)^{n+1}}{(n+1)!}
+ =o(b_n(\lambda)),
+\]
+uniformly for $0<\lambda\le L$, by comparison to a geometric tail with ratio $\le2L/(n+2)$ for large $n$; at $\lambda=0$ everything is zero. The exact leading norm is
+$\|A_n\|_1=2^{n+1}\lambda^{n+1}/(n+1)!=2b_n(\lambda)$ by the binomial theorem. After dividing its absolute coefficient masses by this norm, their distribution on $j=0,\ldots,n+1$ is exactly $\mathrm{Bin}(n+1,1/2)$, independent of $\lambda$.
+
+In contrast $\|B_n\|_1=2\Delta C(\lambda)$ and its absolute coefficients, after normalization when $\Delta>0$, have a uniformly tight mass distribution on $j\ge0$. Indeed each absolute coefficient divided by $\Delta$ is bounded by $\tfrac12(\pi_j+2\pi_{j-1}+\pi_{j-2})$; these tails go to zero uniformly over $0\le\lambda\le L$ by factorial bounds, while $C(\lambda)\ge e^{-L}/4$. The asserted positivity and continuity of $C$ follow from the first coefficient and the same uniform summable domination. At $\lambda=0$ its value is one.
+
+Use the threshold $j_0=\lfloor n/4\rfloor$. The binomial absolute-coefficient law of $A_n$ below $j_0$ has exponentially small probability, and the absolute-coefficient law of $B_n$ above $j_0$ has probability tending uniformly to zero. For any complex numbers $a,b$,
+$0\le |a|+|b|-|a+b|\le2\min(|a|,|b|)$.
+Consequently
+\[
+ 0\le\|A_n\|_1+\|B_n\|_1-\|A_n+B_n\|_1
+ \le2\sum_{j\le j_0}|[w^j]A_n|+2\sum_{j>j_0}|[w^j]B_n|
+ =o(b_n(\lambda)+\Delta).
+\]
+This uses no relation between the sizes of the two norms. The absolute coefficients of the two leading errors are on asymptotically disjoint scales, so their signs cannot cause a leading cancellation even at exact crossover. Adding the $o(\Delta)$ remainder from (4) and the $o(b_n(\lambda))$ tail above proves (3), dividing norms by two. If the defect is exactly zero, (4) is exact and the proof gives the usual finite truncated-exponential baseline error, generalized to a matching of constant weight $\lambda$. If $\lambda=0$ the distribution is point mass zero.
+
+For completeness the convergence criterion follows directly from the weighted degree identity:
+$D_{n,1}^2\le V+\sum p_{ij}^2+m^2/n\le V+m+m^2/n$ and $V\le2mD_{n,1}$, so with $\lambda\le L$, $\Delta\to0$ iff $D_{n,1}/n\to0$. Sufficiency for Poisson-TV follows from (3) since $\sup_{\lambda\le L}b_n(\lambda)\to0$. Necessity follows by bounded fourth moments of $W$ (weighted factorial moments $k!r_k/(n)_k\le m^k/(n)_k$ for fixed $k$) and of the comparison Poisson laws, permitting truncation to transfer second moments through TV convergence. This criterion is explicitly prior to our work.
+
+\section{Prior and scope}
+Roos's general independent Bernoulli diagonal model and exact variance identity (journal Eq. (1.10)), convergence criterion (Remark 2.5), signed second-order correction $Q_2$ (journal Eq. (2.10)) and approximation error (Theorem 2.2, Eq. (2.11), and Remark 2.7) are all prior: B. Roos, \emph{On the Poisson approximation of random diagonal sums of Bernoulli matrices}, Probability and Mathematical Statistics 44(2), 237--265 (2024), DOI 10.37190/0208-4147.00208, online February 2025, arXiv:2409.01845. Primary journal PDF \url{https://www.math.uni.wroc.pl/~pms/files_doi/g00208/g00208.pdf}. In particular the underlying convergence criterion asked about in Chatterjee--Diaconis--Meckes, Section 11.1 item 1 (2005), was already derivable from Barbour--Holst--Janson, \emph{Poisson Approximation} (1992), Proposition 4.1.1 and Corollary 4.A.1, and Roos's extensions; we do not claim its novelty. Roos also explicitly notes the ordinary identity-matrix example with zero variance defect but nonzero finite Poisson distance. The signed approximation already uses the exact second Poisson difference, rather than merely a comparable correction. His general absolute error bound, however, has additive scales including $\lambda^2/n$, and does not establish the relative-to-defect remainder at arbitrarily small fractional perturbations near a constant-weight matching. Our result gives the exact signed expansion relative to its finite baseline, and the exact sum of the two leading absolute masses with no defect lower bound. For example one may perturb a single weight in a constant-weight matching by an amount that is itself superexponentially small, obtaining a positive defect smaller than the baseline; the relative-to-defect expansion without subtracting that baseline cannot apply.
+
+The weighted matching-real-root input is Heilmann--Lieb, \emph{Theory of monomer-dimer systems}, Commun. Math. Phys. 25(3), 190--232 (1972), DOI 10.1007/BF01877590. The classical ordinary Poisson approximation and Charlier correction theory are credited; no claim is made to discovering their baseline or second difference. The companion binary-board work derived the same full law and relative cancellation under a polynomial lower bound on positive defects. This paper extends that law to the full probabilistic model and removes the lower-bound obstacle completely. Indexed and direct registry searches December 25, 2026 for the earlier binary-board formulation, Roos's model, generalized rook counting, heavy-row Bernoulli--Poisson limits and Poisson variance-defect corrections found the prior works cited above, not the present full classification or two-scale ultra-small-defect norm formula. Novelty remains provisional. No external referee or Lean verification claim.
+\end{document}

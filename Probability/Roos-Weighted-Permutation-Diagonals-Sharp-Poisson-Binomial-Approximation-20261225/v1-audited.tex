@@ -1,0 +1,157 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\TV}{d_{\rm TV}}
+\title{Sharp uniform Poisson--binomial approximation of bounded-mean random permutation diagonals}
+\author{Research proof candidate}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Given an arbitrary matrix of independent Bernoulli variables and a uniformly random diagonal, we prove that its bounded-mean sum can be approximated in total variation by a sum of independent Bernoulli variables with the same mean and at most $n+O(1)$ summands, uniformly with error $O(n^{-1})$. The rate is minimax optimal when the approximant has $O(n)$ summands. The proof separates a bounded number of macroscopic weighted-degree stars and applies the weighted matching-root bound to the residual rook polynomial. We also give an elementary degree-only approximation with error $O(n^{-1/2})$ by assigning each cell to its higher-degree endpoint, and prove that rate optimal within this specific assignment-based approximation class. The results extend the companion binary-board limit-law classification and are distinct from the earlier Poisson approximation and signed-Poisson corrections of Barbour--Holst--Janson and Roos, and from the formalized $\lambda\le1$ extremal tail problem.
+\end{abstract}
+
+\section{Model and statements}
+Let $p_{ij}\in[0,1]$ for $1\le i,j\le n$. Independently choose a uniform permutation $\pi$ and independent Bernoulli variables $X_{ij}$ of means $p_{ij}$. Define
+\[
+ W=\sum_{i=1}^n X_{i,\pi(i)},\quad
+ m=\sum_{ij}p_{ij},\quad \lambda=\mathbb EW=m/n.
+\]
+In the deterministic binary case this is the number of hits of a board. This is the model of Roos \cite{Roos}. Fix a finite $L>0$ and assume $\lambda\le L$. By Poisson--binomial law we mean the law of a sum of finitely many mutually independent Bernoulli variables, whose probabilities need not be equal.
+
+\begin{theorem}[Sharp uniform approximation]
+There exists $C_L<\infty$ such that for every $n\ge2$ and every matrix as above with $\lambda\le L$ there are at most $n+\lceil8L\rceil$ mutually independent Bernoulli variables $Y_j$ with $\sum_j\mathbb EY_j=\lambda$ and
+\[
+ \TV\left(\mathcal L(W),\mathcal L\left(\sum_jY_j\right)\right)
+ \le C_L/n. \tag{1}
+\]
+The rate is optimal in order for the class of matrices with bounded mean and approximants with at most $Kn$ Bernoulli summands, for any fixed $K>0$. More precisely, for each $L>0$ there is a sequence of weighted matrices with mean at most $L$ such that all such approximants have distance at least $c_{L,K}/n$ for all sufficiently large $n$, even without requiring equal means. For binary matrices the same optimality assertion holds whenever $L\ge1$.
+\end{theorem}
+
+For each row or column vertex $v$ in the associated weighted bipartite graph, write $d_v=\sum_{e\ni v}p_e$. A degree-assignment approximant assigns every positive-weight edge $e$ to one of its incident vertices, denotes the total assigned weight at vertex $v$ by $s_v$, and takes independent Bernoulli variables $Z_v$ of probabilities $s_v/n$. This requires no polynomial root computation and always has the correct mean.
+
+\begin{theorem}[Sharp elementary assignment class]
+Assign each edge to an endpoint of greater weighted degree, breaking ties deterministically. Then
+\[
+ \TV\left(\mathcal L(W),\mathcal L\left(\sum_v Z_v\right)\right)
+ \le C_L n^{-1/2}. \tag{2}
+\]
+No rule for assigning all cells to endpoints in this class achieves $o(n^{-1/2})$ uniformly on bounded-mean weighted matrices. For binary matrices it already fails on a square complete bipartite board of mean one, along $n=k^2$. For every $L>0$, a constant-weight version of that board gives the same obstruction with mean at most $L$.
+\end{theorem}
+
+\section{Uniform comparison with scaled rook polynomials}
+Regard the matrix as a bipartite graph with edges weighted by $p_e\in(0,1]$ for positive entries. Let $r_j$ be the sum over size-$j$ matchings of products of their edge weights, and let $R(t)=\sum_{j=0}^n r_jt^j$. The exact factorial generating function is
+\[
+ G(z)=\mathbb E(1+z)^W=\sum_{j=0}^n\frac{r_jz^j}{(n)_j},
+ \qquad P(z)=R(z/n)=\sum_{j=0}^n\frac{r_jz^j}{n^j}.
+ \tag{3}
+\]
+This follows because a set of selected cells must occupy distinct rows and columns, the uniform permutation hits a fixed $j$-matching with probability $1/(n)_j$, and the independent Bernoulli successes have probability equal to the product of cell weights. Since $r_j\le m^j/j!$, the absolute coefficients of $P$ are bounded by $L^j/j!$. As in our binary-board companion \cite{Board},
+\[
+ \sup_{|z|\le R_*}|G(z)-P(z)|=O_{L,R_*}(n^{-1}) \tag{4}
+\]
+for every fixed $R_*$. Indeed the coefficient multiplier $n^j/(n)_j$ is at most $e^j$: integrate the increasing function $-\log(1-x/n)$ on $[0,j]$. For $j\le n/2$ its deviation from one is at most $(j^2/n)e^j$, by the same integral estimate and $e^u-1\le ue^u$. Summing the corresponding factorial majorant gives $O(n^{-1})$, and the terms $j>n/2$ give a superexponentially small tail. These bounds are valid even for small $n$ by enlarging constants. Whenever two factorial pgfs are within $\eta$ on a fixed disk $|z|\le R_*>2$, substitute $z=w-1$ and apply Cauchy estimates on a circle of radius $1<\rho<R_*-1$. Their ordinary pgfs' coefficient difference has $\ell^1$ norm at most $\eta\sum_{j\ge0}\rho^{-j}$. This is the analytic-to-TV conversion used throughout.
+
+We will also use a simple weighted-conflict estimate. For any family of allowed cell subsets which contains all matchings, the difference of its weighted generating polynomial from $P$ on $|z|\le R_*$ is bounded by
+\[
+ \frac{R_*^2}{n^2}\exp(LR_*)\sum_{\{e,f\}\in\mathcal C}p_ep_f,
+ \tag{5}
+\]
+provided every nonmatching allowed subset contains at least one of the listed conflicting pairs $\mathcal C$. Indeed the unrestricted sum of absolute weights of all subsets containing an offending pair is at most $(R_*/n)^2p_ep_f\prod_g(1+R_*p_g/n)\le (R_*/n)^2p_ep_f e^{LR_*}$; sum over possible pairs. This weighted version of the union bound does not require a sparse unweighted graph.
+
+\section{Boundedly many heavy stars and a root-factor approximant}
+Mark every vertex with weighted degree greater than $n/8$. Since the sum of the weighted degrees on both sides is $2m\le2Ln$, the number $h$ marked is less than $16L$ (zero if there are none). Assign every edge incident to a marked vertex to a marked endpoint, choosing one deterministically if both are marked. Let $s_v$ be the assigned total weight of such a star group. All remaining edges form the residual weighted graph $B_0$ on unmarked vertices, with maximal weighted degree $D\le n/8$. The edge groups exactly partition the positive-weight edges, hence
+\[
+ \sum_{\text{marked }v}s_v+m_0=m,
+\]
+where $m_0$ is the residual total weight. Define
+\[
+ Q(z)=\prod_{\text{marked }v}(1+s_vz/n)\,R_{B_0}(z/n).
+ \tag{6}
+\]
+Here a term chooses at most one edge from each marked star group and a matching in the residual graph; all actual matchings are included. Every $s_v\le d_v\le n$, so each linear star factor is the factorial pgf of a Bernoulli variable with probability $s_v/n$.
+
+We bound conflicts in (6). At any vertex $u$, let $t_u$ denote the total weight of incident star-group edges assigned to a different vertex. Each such edge has another marked endpoint, hence there are at most $h$ of them and $t_u\le h$. Any incompatible allowed pair meeting at $u$ must contain at least one such edge: at most one edge from the star centered at $u$ is allowed, and the residual part is already a matching. Therefore the total weight of incompatible pairs at $u$ is at most $d_u t_u\le h d_u$ (counting ordered pairs only increases the bound). Summing gives at most $2hm$. Equation (5) gives
+\[
+ \sup_{|z|\le R_*}|P(z)-Q(z)|\le C_{L,R_*}/n, \tag{7}
+\]
+uniformly, as $h<16L$. In particular there is no loss of mean or deletion of heavy-heavy edges.
+
+It remains to prove that the residual factor in (6) is the factorial pgf of genuinely independent Bernoulli variables. The classical weighted Heilmann--Lieb real-rootedness theorem \cite{HL} states that the matching polynomial $\mu_H(x)=\sum_j(-1)^j r_j(H)x^{|V(H)|-2j}$ for nonnegative edge weights is real-rooted (the matching monomial uses their product). Therefore the residual rook polynomial factors
+\[
+ R_{B_0}(t)=\prod_{\ell=1}^{r}(1+\xi_\ell t),
+ \quad \xi_\ell>0,\quad
+ r\le \min(n-h_{\rm row},n-h_{\rm col}).
+\]
+We give the needed root bound for weighted degree $D$ directly. For every induced subgraph and a vertex $v$ the deletion recurrence is
+\[
+ \mu_H(x)=x\mu_{H-v}(x)-\sum_{u\sim v}p_{uv}\mu_{H-u-v}(x).
+\]
+If $x>2\sqrt D$, induction over vertex count shows that all these matching polynomials are positive and $\mu_H(x)/\mu_{H-v}(x)\ge x/2$: the inner ratios $\mu_{H-v}(x)/\mu_{H-u-v}(x)$ are at least $x/2$ by induction, giving the lower bound $x-2D/x\ge x/2$. The empty polynomial is one, establishing the induction start; an isolated vertex has exact ratio $x$. Real-rootedness and parity now show every root lies in $[-2\sqrt D,2\sqrt D]$. Since $\xi_\ell$ is the square of a nonzero matching-polynomial root, $\xi_\ell\le4D\le n/2$. Thus the residual factor is the factorial pgf of independent Bernoullis with probabilities $\xi_\ell/n$. Their mean sum is $m_0/n$, by the coefficient of $t$ in the rook polynomial. If $D=0$, there are no positive edge weights and the residual product is empty.
+
+Taking all star Bernoullis and these residual Bernoullis independent gives $Q$, with total mean $\lambda$. The number of factors is at most
+\[
+ h+\min(n-h_{\rm row},n-h_{\rm col})
+   =n+\min(h_{\rm row},h_{\rm col})\le n+\lceil8L\rceil.
+\]
+Combining (4), (7), and the analytic-to-TV conversion proves (1).
+
+\section{Minimax lower bound for linearly many summands}
+Fix $0<\lambda_*\le\min(1,L)$, and put weight $\lambda_*$ on every diagonal cell and zero elsewhere. Formula (3) gives
+\[
+ G(z)=\sum_{j=0}^n(\lambda_* z)^j/j!.
+\]
+In ordinary pgf coordinates $z=w-1$, the difference from the Poisson pgf has $\ell^1$ norm bounded by $\sum_{j>n}(2\lambda_*)^j/j!$, which is superexponentially small. For binary boards take $\lambda_*=1$ (and $L\ge1$).
+
+We show any Poisson--binomial law with $N\ge1$ summands has TV distance at least $c_{\lambda_*}/N$ from $\operatorname{Po}(\lambda_*)$, without requiring equality of means. Write its probabilities at zero and one as $q_0,q_1$, and $q_i^*$ for the individual Bernoulli parameters (the asterisk notation distinguishes individual probabilities from probabilities of the sum). Let $\delta$ be its TV distance from Poisson. If $\delta$ is bounded below by a fixed small positive constant, the assertion holds after decreasing $c_{\lambda_*}$. Otherwise $q_0$ lies in a fixed neighborhood of $e^{-\lambda_*}>0$, and $q_1$ in a fixed neighborhood of $\lambda_*e^{-\lambda_*}$. No individual probability can equal one. Consequently
+\[
+ S=\frac{q_1}{q_0}=\sum_i\frac{q_i^*}{1-q_i^*}
+\]
+lies between $\lambda_*/2$ and $2\lambda_*$, for a sufficiently small fixed neighborhood. Each summand is bounded by $2\lambda_*$, so $1-q_i^*\ge1/(1+2\lambda_*)$, and
+$\sum_i q_i^*\ge S/(1+2\lambda_*)\ge c_{\lambda_*}>0$.
+Moreover
+\[
+ \log q_0+\frac{q_1}{q_0}
+ =\sum_i\left[\log(1-q_i^*)+\frac{q_i^*}{1-q_i^*}\right]
+ \ge \frac12\sum_i(q_i^*)^2
+ \ge \frac{c_{\lambda_*}^2}{2N},
+\]
+where the first inequality follows from the power series with coefficients $1-1/k\ge0$ for degrees $k\ge2$, and the second from Cauchy--Schwarz. The function $(q_0,q_1)\mapsto\log q_0+q_1/q_0$ is Lipschitz on the fixed neighborhood and takes value zero at the Poisson masses ($-\lambda_*+\lambda_*=0$). Thus its value is at most $C_{\lambda_*}\delta$ there, proving $\delta\ge c'_{\lambda_*}/N$. The degenerate zero-summand law has distance bounded away from zero. Taking $N\le Kn$ and subtracting the superexponentially small error for the diagonal-board law proves the asserted lower bound of order $n^{-1}$. This is sharpness in rate, not a determination of the best multiplicative minimax constant.
+
+\section{Degree-only orientation approximation and its lower bound}
+Assign each edge to an endpoint with larger original weighted degree, and form all $2n$ independent Bernoulli variables of probabilities $s_v/n$ (zero probabilities may be removed). In the product $\prod_v(1+s_vz/n)$, every nonmatching selection contains two edges at a common vertex $u$, at least one of which was assigned away from $u$. The total weight $t_u$ of away-assigned incident edges is at most $d_u$. If $d_u>0$, each such edge's other endpoint has degree at least $d_u$, and there are at most $2m/d_u$ such vertices; since weights are at most one and there is at most one edge per pair of endpoints,
+\[
+ t_u\le \min(d_u,2m/d_u)\le\sqrt{2m}.
+\]
+If $d_u=0$, take $t_u=0$. Thus the weighted conflict-pair sum is at most $\sum_u d_ut_u\le2m\sqrt{2m}$. Formula (5) then bounds the fixed-disk difference of the product from $P$ by $O_{L,R_*}(m^{3/2}/n^2)=O_{L,R_*}(n^{-1/2})$. Together with (4) and Cauchy conversion, this proves (2).
+
+For sharpness let $n=k^2$, and take the board consisting of one $k$ by $k$ block of positive entries, all of constant weight $a$ where $0<a\le\min(1,L)$. Its mean is $\lambda=a$, and every assignment of edges to incident vertices produces individual probabilities $s_v/n\le a/k$ with sum $a$. Hence their sum of squares is at most $a^2/k$, and the sum of cubes at most $a^3/k^2$. The approximating zero probability is therefore
+\[
+ \prod_v(1-s_v/n)
+ =e^{-a}\left(1-\frac12\sum_v(s_v/n)^2+O_a(k^{-2})\right)
+ \ge e^{-a}\left(1-\frac{a^2}{2k}+O_a(k^{-2})\right).
+ \tag{8}
+\]
+The actual weighted-board zero probability has expansion
+\[
+ \mathbb P(W=0)=e^{-a}(1-a^2/k+o(k^{-1})). \tag{9}
+\]
+For completeness, the weighted rook factor sums in (3) are
+$\sum\xi_\ell=ak^2$ and $\sum\xi_\ell^2=a^2(2k^3-k^2)$ by the ordered two-cell count. For this block, the weighted root bound just proved gives $\max\xi_\ell\le4ak$. Thus
+$\log P(-1)=-a-a^2/k+O_a(k^{-2})$,
+by Taylor expansion of $\sum_\ell\log(1-\xi_\ell/n)$ and the bound
+$\sum \xi_\ell^3/n^3\le(\max\xi_\ell/n)\sum\xi_\ell^2/n^2=O_a(k^{-2})$. Since (4) contributes only $O(1/n)=O(k^{-2})$, this proves (9). Comparing (8) with (9) shows the total variation distance is at least
+$e^{-a}a^2/(2k)+o(k^{-1})$, uniformly over all assignments. Setting $a=1$ gives the claimed binary example. Therefore the degree-only assignment approximation cannot be uniformly improved in order by using a more sophisticated edge-assignment rule in the same class. The root-factor approximation of the first theorem uses richer information and improves the rate.
+
+\section{Prior scope and limitations}
+Roos \cite{Roos} treats the same random diagonal Bernoulli model, giving Poisson and signed-Poisson estimates; his Remark 1.1 discusses exact Bernoulli convolutions for special decreasing-row matrices. The classical Barbour--Holst--Janson Poisson-limit criterion is prior, as detailed in our binary-board companion \cite{Board}. We make no claim to an initial Poisson approximation or the signed correction. Matching-polynomial real-rootedness is the weighted Heilmann--Lieb theorem \cite{HL}, and the rook identity is classical. The exact deterministic binary $\lambda\le1$ extremal upper-tail problem MO 374584 was solved in Lean by Mapika \cite{Mapika}, using rook real-rootedness and a Poisson-binomial comparison; we credit that specific application as prior and do not claim a new solution of it. It is not the present all-bounded-means weighted TV approximation or its minimax order lower bound. The companion \cite{Board} gives an independent Poisson-plus-selected-stars approximation of order $n^{-1/3}$ and exact limit-law classification; the present results instead use every residual rook factor, or the degree-only orientation of all cells. Indexed exact searches and direct Left to Solve checks on December 25 found Roos and the specific extremal-tail proof above but no exact matching statement of (1)--(2) with these approximation classes and sharp order. Priority is provisional, and no external peer review or Lean verification of the present results is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{Roos} B. Roos, On the Poisson approximation of random diagonal sums of Bernoulli matrices, Probability and Mathematical Statistics, DOI \url{https://doi.org/10.37190/0208-4147.00208}; arXiv:2409.01845v1 (September 3, 2024).
+\bibitem{HL} O. J. Heilmann and E. H. Lieb, Theory of monomer-dimer systems, Commun. Math. Phys. 25, 190--232 (1972), DOI \url{https://doi.org/10.1007/BF01877590}.
+\bibitem{Board} All bounded-mean limiting laws of arbitrary permutation boards and the sharp Poisson variance-defect error, companion research proof candidate, December 25, 2026.
+\bibitem{Mapika} Mapika (AI-assisted contribution), Number of cells in array covered by a random permutation, MO 374584, Left to Solve, November 29, 2026, formalized extremal tail theorem. \url{https://lefttosolve.com/p/mo-374584}; \url{https://github.com/lefttosolve2/open-math-agents/pull/42820}.
+\end{thebibliography}
+\end{document}
