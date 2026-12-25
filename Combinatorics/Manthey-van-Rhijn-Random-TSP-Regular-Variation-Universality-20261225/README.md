@@ -1,0 +1,11 @@
+# Exact universal 2-opt random-tour exponential rate for regularly varying lower tails
+
+**Two internal mathematical audits.** Historical priority provisional; no formal proof or external referee acceptance. Exact statement and source scope in manuscript.
+
+Extends uniform-weight theorem to every nonnegative iid lower-tail regular variation index α>0, even atomic distributions and arbitrary slowly varying factor. Precise mean-field variational rate bα<1, α1 universal 0.597587, α1/2 e^−1/2. No second original conjecture count.
+
+- [Reviewed manuscript](manuscript.md)
+- [Readable PDF](paper.pdf)
+- [Director audit](director-audit.md)
+- [Independent audit](independent-audit.md)
+- [Checksums](SHA256SUMS)

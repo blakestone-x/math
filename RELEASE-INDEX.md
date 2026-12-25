@@ -1,5 +1,18 @@
 # Chronological release index
 
+## December 25 — Xiao–Wu spectral conjecture correction and eight further audited results (09:44 UTC)
+
+- [Xiao–Wu 2012 spectral conjecture correction](Probability/Xiao-Wu-Gaussian-Sample-Autocovariance-Exact-Spectral-Constant-20261225/README.md): exact leading almost-sure coefficient C(1)<1 rather than 1, even iid Gaussian; all aspect ratios, real stationary Gaussian continuous spectra and all finite moments. Related Toeplitz priors credited; Gumbel not settled.
+- [TSP regular-variation universality](Combinatorics/Manthey-van-Rhijn-Random-TSP-Regular-Variation-Universality-20261225/README.md): exact mean-field exponential rate bα<1 for arbitrary nonnegative iid regularly varying lower-tail laws, even atoms, not a second original conjecture count.
+- [Full-support competing types: robust nonconvergence and exact phase](Probability/Antunovic-Mossel-Racz-Competing-Types-Positive-Five-Neighbor-Phase-20261225/README.md): explicit positive five-neighbor rule, deterministic log frequency and a.s. residual phase, prior RPS and log-scale credit.
+- [Countable IID Markov finitary factors](Probability/Angel-Spinka-Countable-IID-Markov-Half-Moment-Obstruction-20261225/README.md): half-moment obstruction for countable finite-entropy sources, finite-state variance prior Harvey–Peres.
+- [Sparse random embedding Gaussian face fluctuations](Graph-Theory/Campion-Loth-Sparse-Random-Embedding-Face-CLT-20261225/README.md): four divergent annealed regimes, no moment convergence claim.
+- [First-observation tandem queue monotonicity](Queueing/DAuria-Conditioned-Tandem-First-Queue-Monotonicity-20261225/README.md) and [sharp equilibrium cost ratio/social optimum](Queueing/DAuria-Conditioned-Tandem-Sharp-Cost-Ratio-Social-Optimum-20261225/README.md): stable controlled model, precise offered-overload caveat.
+- [Subcritical graph order pressure and critical cavity law](Probability/Cantwell-Moore-Random-Graph-Orders-Subcritical-Fractional-Pressure-20261225/README.md): exact admissible tilt prefactor, Gaussian moments and critical mean, not supercritical.
+- [Sharp rare-corner support probability](Probability/Grimmett-Holmes-Rare-Corner-Minimum-Positive-Support-Mass-20261225/README.md): exact asymptotic minimum positive mass and simultaneous omissions, original GH answer prior to He.
+
+Each manuscript has two independently conducted internal mathematical checks. Historical priority provisional, no external acceptance or formal proof asserted.
+
 ## December 25 — all three original symmetric lattice-covering conjecture counterexamples formalized (09:36 UTC)
 
 - [Full ordinary-minimal symmetric covering counterexample](Geometry/Lian-Xue-Symmetric-Minimal-Covering-Nine-Direction-Counterexample-20261225/formal/README.md): theorem LX9.symmetric_minimal_no_Kuhn_counterexample now includes compactness, full interior, genuine lattice covering, symmetry, ordinary inclusion-minimality against all closed convex covering subsets, and no common family for any unimodular basis. This completes the Lean scope of original v1 Conj1.4 in addition to 6.1/6.3; revised v3 classification remains open. Four additional modules and actual final importer independently replayed on the 13 independently rebuilt public predecessor objects, with standard axioms only. Full 17-module public immutable rebuild pending.
