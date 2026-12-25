@@ -1,0 +1,188 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Pl}{P_{\ell}}
+\title{Every graph becomes enumeratively chromatic-choosable after adjoining a sufficiently large clique}
+\author{Blake Stone\\Independent research with substantial AI assistance}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Allred and Mudrock conjectured in 2025 that for every finite simple graph $G$ there exists a positive integer $p$ for which the join $K_p\vee G$ is enumeratively chromatic-choosable. We prove the stronger eventual statement: every sufficiently large $p$ works. The argument fixes the color slack relative to the added clique and normalizes the list-color count by its ordinary counterpart. For a minimum assignment with unequal clique lists, the normalized ratio improves multiplicatively by a harmonic-size factor when the clique grows. If the clique lists are all identical, we prove directly that every assignment has at least the ordinary number of colorings once the clique is large enough. Positivity, the divergent harmonic product, and the classical eventual list-color threshold of the original graph complete the proof. The proof uses the known elementary deletion/averaging list-size inequality of Allred--Mudrock and the known chromatic-choosability result for joins with large cliques.
+\end{abstract}
+
+\section{Statement}
+For a finite simple graph $G$, let $P(G,k)$ count proper vertex colorings with colors in $[k]$. A list assignment $L$ gives each vertex a finite set $L(v)$ of allowed colors, and a proper $L$-coloring chooses a color in each list and is proper on every edge. Write $P(G,L)$ for their number and
+\[
+ \Pl(G,k)=\min\{P(G,L): |L(v)|=k\text{ for every }v\in V(G)\}.
+\]
+An assignment with all lists equal to $[k]$ realizes $P(G,k)$, so $\Pl(G,k)\le P(G,k)$. The minimum is attained: after relabelling the palette there are only finitely many patterns of coincidences among the $k|V(G)|$ list positions. The join $K_p\vee G$ consists of the disjoint clique of order $p$ and a copy of $G$, with every pair between the two parts joined by an edge. Call a graph enumeratively chromatic-choosable when its chromatic and list-color functions agree at every positive integer.
+
+Allred and Mudrock's \emph{Enumerative chromatic choosability}, arXiv:2505.05662, Conjecture 6 (paper p.4), asks whether for any graph $G$, some positive integer $p$ makes $G\vee K_p$ enumeratively chromatic-choosable. The November 2026 preprint \emph{Enumerative Chromatic Choosability of Complete Multipartite Graphs with Small Partite Sets}, arXiv:2611.28340, Conjecture 2, restates the same problem, studying only weak enumerative choosability in particular classes. Our theorem gives the unrestricted all-graph result.
+
+\begin{theorem}
+For every finite simple graph $G$ there exists an integer $p_0(G)$ such that
+\[
+ \Pl(K_p\vee G,k)=P(K_p\vee G,k)
+\]
+for every integer $p\ge p_0(G)$ and every positive integer $k$.
+\end{theorem}
+
+We prove this by considering one fixed color slack $r=k-p$. Let $g=|V(G)|$ and $c=\chi(G)$. The graph with no vertices is trivial (its join is a clique), so assume $g\ge1$ and hence $c\ge1$. For each integer $r\ge c$ define the positive ordinary count
+\[
+ B_p(r)=P(K_p\vee G,p+r)
+       =\frac{(p+r)!}{r!}P(G,r)
+\]
+by first choosing a proper coloring of the clique with distinct colors and then coloring $G$ from the remaining $r$ colors. Put
+\[
+ A_p(r)=\Pl(K_p\vee G,p+r),\qquad
+ a_p(r)=A_p(r)/B_p(r)\in[0,1].
+\]
+The core argument is a strict growth mechanism for these ratios.
+
+\section{Two elementary counting bounds}
+We first record a useful inequality, already proved as Allred--Mudrock Lemma 25. If $H$ is a graph and $L$ gives every vertex a list of size $k+q_v$ with $q_v\ge0$ integer and $k\ge1$, then
+\[
+ P(H,L)\ \ge\ \Pl(H,k)\prod_{v\in V(H)}(1+q_v/k).
+ \tag{1}
+\]
+Indeed trim every list independently to a uniformly chosen $k$-subset. Each original coloring survives with probability $\prod_v k/(k+q_v)$; every trimmed assignment has at least $\Pl(H,k)$ colorings, so taking the expected number proves (1). An empty product is one. This proof also shows that any lists of size at least $k$ have at least $\Pl(H,k)$ proper colorings.
+
+Color one clique vertex $u$ of $K_{p+1}\vee G$ first. For each of its $p+r+1$ possible colors $x$, remove $u$ and remove $x$ from every other list. This leaves $K_p\vee G$ with lists of sizes at least $p+r$. For each fixed $x$ it has at least $A_p(r)$ proper list colorings. These colorings are disjoint outcomes of the original assignment when the chosen color of $u$ differs. Therefore
+\[
+ A_{p+1}(r)\ge(p+r+1)A_p(r),\qquad
+ a_{p+1}(r)\ge a_p(r). \tag{2}
+\]
+The monotonic implication from equality is already present in Allred--Mudrock Theorem 5 (credited there to earlier work). We need the quantitative improvement when the clique lists are not all the same.
+
+\begin{lemma}[Unequal clique lists force multiplicative gain]
+Fix $r\ge c$, $p\ge1$, and a $(p+r+1)$-assignment $L$ on $K_{p+1}\vee G$. If not all of its clique lists are equal, then
+\[
+ \frac{P(K_{p+1}\vee G,L)}{B_{p+1}(r)}
+ \ \ge\ a_p(r)\left(1+\frac{p+1}
+ {2(p+r)(p+r+1)}\right). \tag{3}
+\]
+\end{lemma}
+\begin{proof}
+The function $\delta(u,v)=|L(u)\setminus L(v)|$ on clique vertices is symmetric since all lists have equal size. It is half the symmetric-difference size, hence satisfies the triangle inequality. Pick clique vertices $u_1,u_2$ whose lists differ, so $\delta(u_1,u_2)\ge1$. Summing the triangle inequality over all $p+1$ clique vertices $v$, including $u_1,u_2$, gives
+\[
+ \sum_v\delta(u_1,v)+\sum_v\delta(u_2,v)
+ \ge(p+1)\delta(u_1,u_2)\ge p+1.
+\]
+Choose $u$ to be whichever of $u_1,u_2$ has the larger sum. Set $k_0=p+r$. For each color $x\in L(u)$, color $u$ with $x$ and remove $u$ and $x$ from all other lists. If
+\[
+ q(x)=\#\{v\in V(K_{p+1})\setminus\{u\}:x\notin L(v)\},
+\]
+then exactly these $q(x)$ remaining clique lists have length $k_0+1$ rather than $k_0$. Other remaining lists have length at least $k_0$. Applying (1) to all remaining vertices, and discarding any additional factors from vertices of $G$, the number of extensions of $x$ is at least
+\[
+ A_p(r)(1+1/k_0)^{q(x)}
+ \ \ge\ A_p(r)\big(1+q(x)/k_0\big)
+\]
+by the elementary Bernoulli inequality for integer $q(x)\ge0$. Summing over all $x$ is exact counting by the unique color at $u$; further,
+\[
+ \sum_{x\in L(u)}q(x)=\sum_v |L(u)\setminus L(v)|\ge(p+1)/2.
+\]
+It follows that $P(K_{p+1}\vee G,L)$ is at least
+\[
+ (p+r+1)A_p(r)+\frac{p+1}{2(p+r)}A_p(r).
+\]
+Divide by $B_{p+1}=(p+r+1)B_p$ to obtain (3).
+\end{proof}
+
+For completeness there is an alternative direct lower bound on the extra-list contribution that does not use averaging. After fixing $x$ at $u$, trim the $q(x)$ longer clique lists one by one down to $k_0$, discarding just one allowed color from each. The colorings removed at distinct trimming steps are disjoint, since each later step is performed after all earlier removals. At a given step, fixing that discarded color at its clique vertex and deleting that universal vertex leaves $K_{p-1}\vee G$ with all residual lists of length at least $k_0-1$, so at least $A_{p-1}(r)$ extensions have been removed. The fully trimmed assignment still has at least $A_p(r)$ colorings. This proves the slightly weaker but also sufficient additive gain
+\[
+ P(K_{p+1}\vee G,L)\ge
+ (p+r+1)A_p(r)+\tfrac12(p+1)A_{p-1}(r).
+\]
+The stronger multiplicative form (3) follows directly from the already known inequality (1), as above.
+
+\section{The identical-clique-list case}
+The preceding strict-improvement lemma tells us that minimizers with different clique lists cannot persist at all large sizes. It remains to treat a genuinely different issue: assignments in which the clique lists are the same but the lists on $G$ may be arbitrary, including vastly different colors unavailable on the clique. We prove a uniform bound in this case.
+
+\begin{lemma}
+Fix $G$ and $r\ge c$. For every sufficiently large $q$ (depending only on $g=|V(G)|$ and $r$), if $L$ is any $(q+r)$-assignment on $K_q\vee G$ whose $q$ clique lists are all equal, then
+\[
+ P(K_q\vee G,L)\ge B_q(r).
+ \tag{4}
+\]
+For instance $q+r\ge (r+1)r g(2r+g)$ suffices when $q\ge1$.
+\end{lemma}
+\begin{proof}
+Let $S$ be the common clique list, so $|S|=q+r$. A clique coloring uses exactly $q$ distinct elements of $S$. Its unused set $T$ is an $r$-element subset of $S$. Each such $T$ arises from exactly $q!$ proper clique colorings, by assigning the $q$ colors in $S\setminus T$ bijectively to the clique. Thus when counting extensions we may average over a uniformly chosen $T\in\binom{S}{r}$.
+
+For every $v\in V(G)$ put
+\[
+ M_v=S\setminus L(v),\qquad E_v=L(v)\setminus S,\qquad
+ d_v=|M_v|=|E_v|.
+\]
+Equality of the two cardinalities follows from $|L(v)|=|S|=q+r$. The residual list on $v$ after coloring the clique is exactly
+\[
+ L_T(v)=(T\setminus M_v)\cup E_v.
+\]
+Call a vertex high if $d_v\ge 2r+g$ and low otherwise, and let $H$ be the set of high vertices with size $h$. Let the event $\mathcal G$ consist of those $T$ which do not meet any $M_v$ of a low vertex. The union of these missing sets has size at most $g(2r+g)$, and each element of $S$ is in a uniform $T$ with probability $r/(q+r)$. The union bound gives
+\[
+ \PP(\mathcal G)\ge 1-\frac{r g(2r+g)}{q+r}. \tag{5}
+\]
+This is uniform over \emph{all} assignments, regardless of the large missing sets on high vertices or the sizes of their outside palettes. On $\mathcal G$ every low vertex has all colors of $T$ available.
+
+Suppose first that $h\ge1$. Restrict each of the $P(G,r)$ ordinary proper $T$-colorings of $G$ to its low vertices. An identical restriction can arise from at most $r^h$ original colorings since there are only $r^h$ maps from the high vertices into $T$. Thus there are at least $P(G,r)/r^h$ distinct proper restrictions on low vertices; the assertion remains true when there are no low vertices, in which case there is one empty restriction. Each restriction remains a valid partial residual-list coloring, since all low lists contain $T$ on $\mathcal G$. For any such restriction, color the high vertices successively in a fixed order using only their outside sets $E_v$, none of whose colors appears anywhere on the low vertices (which use only $T\subseteq S$). Each high vertex has at least $2r+g$ available outside colors before excluding colors already used by its high neighbors. There are at most $g-1$ already colored such neighbors; hence at least $2r$ choices remain. No edges between high vertices are assumed absent; they are handled by excluding these previous neighbor colors. Every greedy sequence is a distinct valid residual coloring of the whole graph. The number of extensions of the low restriction is at least $(2r)^h$. Therefore for every good $T$ the number of residual colorings is at least
+\[
+ (P(G,r)/r^h)(2r)^h=2^h P(G,r)\ge2P(G,r). \tag{6}
+\]
+
+Suppose next that $h=0$ and at least one $E_v$ is nonempty. Fix such a vertex $v$ and a color $y\in E_v$. On $\mathcal G$ every vertex of $G$ has all $T$ colors, so there are at least $P(G,r)$ residual colorings using only $T$. In each ordinary proper $T$-coloring, replace only the color at $v$ by $y$. This is again proper since every other vertex still has a color in $T\subseteq S$ whereas $y\notin S$. It respects the residual lists. The new colorings are disjoint from those using only $T$. Each resulting coloring has at most $r$ original preimages, obtained by replacing $y$ at $v$ with one of at most $r$ colors of $T$. Thus there are at least $P(G,r)/r$ additional colorings. For each good $T$ the total residual count is at least
+\[
+ (1+1/r)P(G,r). \tag{7}
+\]
+Finally, if $h=0$ and all $E_v$ are empty, then every $L(v)=S$; the assignment is in fact constant on all vertices and the color count equals $B_q(r)$ exactly for all sizes.
+
+In either nonconstant case, (6) or (7) provides at least $(1+1/r)P(G,r)$ residual colorings on $\mathcal G$ (recall $r\ge1$). On the complementary event use the trivial lower bound zero. If the size inequality in the lemma holds, (5) shows $\PP(\mathcal G)\ge1-1/(r+1)=r/(r+1)$. Hence the average residual color count is at least $P(G,r)$. Multiplying by $(q+r)!/r!$ clique colorings proves (4).
+\end{proof}
+
+The cutoff in this lemma is only a sufficient bound; no optimality is claimed. Its role is to avoid any possible persistent minimizer with identical clique lists. Such assignments require separate treatment because unequal lists among the vertices of $G$ do not force a harmonic-size improvement via the clique-pair inequality.
+
+\section{The harmonic contradiction and all color counts}
+Fix $r\ge c$. By Ohba's established chromatic-choosability theorem for graphs of order at most $2\chi+1$ (proved by Noel--Reed--Wu), for all sufficiently large $p$ the join $K_p\vee G$ is $(p+c)$-choosable, since
+\[
+ |V(K_p\vee G)|=p+g,\qquad \chi(K_p\vee G)=p+c
+\]
+and $p+g\le2(p+c)+1$ when $p\ge g$. It is therefore also $(p+r)$-choosable for $r\ge c$ (trim lists to $p+c$). In particular $A_p(r)\ge1$ at such sizes. Equivalently, one may use Ohba's earlier 2002 theorem for large clique joins, as cited in the source of Conjecture 6. We use only this strictly positive starting value, not a count asymptotic from Ohba's theorem.
+
+Choose an integer $N_r\ge1$ so large that $N_r\ge g$, $N_r\ge r+1$, and $N_r\ge (r+1)r g(2r+g)$. Thus $a_{N_r}(r)>0$, and all subsequent clique sizes satisfy the identical-list lemma's size inequality. If $a_p(r)=1$ at any size, then (2) and the upper bound $a_q(r)\le1$ imply $a_q(r)=1$ for every larger $q$. We prove that such a size must exist.
+
+Suppose to the contrary that $a_p(r)<1$ for every $p\ge N_r$. For each $p\ge N_r$ choose a minimum $(p+r+1)$-assignment on $K_{p+1}\vee G$. Its clique lists cannot be identical by (4), since its total is $A_{p+1}(r)<B_{p+1}(r)$. By (3),
+\[
+ a_{p+1}(r)\ge a_p(r)
+ \left(1+\frac{p+1}{2(p+r)(p+r+1)}\right)
+ \qquad(p\ge N_r).
+\]
+The initial ratio is positive, so iteration gives for every $s>N_r$
+\[
+ a_s(r)\ge a_{N_r}(r)
+  \prod_{p=N_r}^{s-1}\left(1+\frac{p+1}{2(p+r)(p+r+1)}\right).
+ \tag{8}
+\]
+The factors on the right have logarithms asymptotic to $1/(2p)$ as $p\to\infty$ with fixed $r$, so their logarithmic sum diverges. The product tends to infinity, contradicting $a_s(r)\le1$. Thus there is a size $p_r$ beyond which $A_p(r)=B_p(r)$ for all $p$.
+
+The argument even gives an explicit, though very coarse, threshold. For $p\ge r+1$, the increment in the factor of (8) is at least $1/(12p)$ and at most one, since $p+r\le2p$, $p+r+1\le3p$. Its logarithm is consequently at least $1/(24p)$. Also $a_{N_r}\ge1/B_{N_r}$. Thus if equality had not occurred up to an integer $s>N_r B_{N_r}(r)^{24}$, (8) would force $a_s>1$ by comparing the harmonic sum with $\log(s/N_r)$. This provides an effective finite bound without requiring a numerical estimate of any list-color function at large size.
+
+Finally, for every finite simple graph $G$ it is classical that there exists a finite integer $\tau(G)$ such that
+$\Pl(G,r)=P(G,r)$ for all integers $r\ge\tau(G)$ (the eventual list-color-function equality theorem, e.g. Donner 1992; much sharper bounds now known). We may take $\tau(G)\ge c$. For such $r$ we already have $a_0(r)=1$, so (2) yields $a_p(r)=1$ for every $p\ge0$. Only the finitely many integers $c\le r<\tau(G)$ remain. Choose $p_0(G)$ to be at least one and the maximum of their individual stabilization sizes $p_r$ (no maximum needed if the set is empty). For any $p\ge p_0(G)$ and positive integer $k$, if $k<p+c$ then $P(K_p\vee G,k)=0$ and the list-color function is also zero, by the ordinary equal-list assignment. If $k\ge p+c$, set $r=k-p\ge c$. The equality follows from the proved stabilization for the finite range or the known eventual threshold for $r\ge\tau(G)$. This proves the theorem in its exact all-color form.
+
+\section{Prior scope and bibliography}
+The literal conjecture and all-graph quantifiers were verified directly in Allred--Mudrock, arXiv:2505.05662 PDF p.4, Conjecture 6. Their Lemma 25 (PDF pp.13--14) is precisely inequality (1), and their Theorem 5 credits the monotonic propagation from an equality. The present proof uses these prior tools, and its distinct mechanism is the harmonic-size gain via differing clique lists, the identical-clique-list case with fixed core and random unused palette, and their combination to force eventual exact equality. We also credit the known chromatic-choosability theorem for cliques joined to fixed graphs (Ohba 2002 and the full Noel--Reed--Wu theorem) and classical eventual equality of the list-color and ordinary chromatic counts.
+
+The November 2026 preprint arXiv:2611.28340, Theorem 3, gives a different restricted lower-bound recurrence under hypotheses of unique colorability and enumerative choosability of subgraphs, and Corollary 8 and Section 4 derive weak enumerative choosability for special multipartite joins. We do not use that restricted argument or claim its examples as new. The cone results for theta graphs also precede this proof. The full general statement is stronger than those partial results, and does not rely on persistence in the color variable for a fixed graph (which has recent counterexamples). Here persistence is only in the size of the appended clique while holding the color slack fixed; it follows from (2).
+
+Primary source and indexed searches on December 25, 2026 checked arXiv:2505.05662, the subsequent theta/cone and multipartite results, including arXiv:2610.15132 and arXiv:2611.28340, and the separate fixed-graph list-threshold papers. A direct independent WRS registry search for arXiv:2505.05662, title/summary enumerative chromatic choosability complete graph join, and full text Allred Mudrock enumerative choosability join returned no matching work. Priority remains provisional, and this is a research proof candidate, not externally peer-reviewed or formally verified.
+
+\begin{thebibliography}{9}
+\bibitem{AM} S. Allred and J. A. Mudrock, Enumerative Chromatic Choosability, arXiv:2505.05662 (2025), Electronic Journal of Combinatorics 33(4) (2026), P4.6. \url{https://arxiv.org/pdf/2505.05662}.
+\bibitem{multipartite} Enumerative Chromatic Choosability of Complete Multipartite Graphs with Small Partite Sets, arXiv:2611.28340 (2026), Conjecture 2 and Theorem 3. \url{https://arxiv.org/pdf/2611.28340}.
+\bibitem{cones} Cones of Theta Graphs are Enumeratively Chromatic-Choosable, arXiv:2610.15132 (2026). \url{https://arxiv.org/abs/2610.15132}.
+\bibitem{NRW} J. A. Noel, B. A. Reed, and H. Wu, A proof of a conjecture of Ohba, Journal of Graph Theory 79 (2015), 86--102. \url{https://arxiv.org/abs/1211.1999}.
+\bibitem{Donner} Q. Donner, On the number of list-colorings, Journal of Graph Theory 16 (1992), 239--245.
+\end{thebibliography}
+\end{document}

@@ -1,5 +1,10 @@
 # Chronological release index
 
+### Full graph-coloring conjecture and random covering threshold (December 25)
+
+- [Allred–Mudrock Conjecture 6, all graphs and all colors](Graph-Theory/Allred-Mudrock-Conjecture6-All-Graphs-Clique-Join-Enumerative-Chromatic-Choosability-20261225/README.md): complete candidate solution of the original enumerative chromatic choosability conjecture for sufficiently large clique joins; explicit coarse threshold, two cold audits.
+- [Bukh–Gao–Liu–Pikhurko–Sun: universal affine-invariant random covering threshold](Geometry/Bukh-Gao-Liu-Pikhurko-Sun-Universal-Projection-Body-Random-Covering-Threshold-20261225/README.md): polar projection body entropy, exact min/max multiplicity and improved e/2 unit-ball multiplicity constant at existing leading density; two cold audits. Packing-torus scope, not unrestricted deterministic optimality. Neither release is Lean-verified or externally peer-reviewed.
+
 ### Weighted permutation diagonals (December 25)
 
 - [Roos weighted exact ultrasmall-defect crossover](Probability/Roos-Weighted-Bernoulli-Permutation-Diagonals-Ultrasmall-Defect-Crossover-20261225/README.md): full weighted limit-law classification and exact additive baseline/variance-defect Poisson TV asymptotic without a defect lower bound. Earlier signed correction and criterion credited; two cold audits.
