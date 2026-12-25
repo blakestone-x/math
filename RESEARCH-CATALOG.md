@@ -1,5 +1,9 @@
 # Full research catalog — Blake Stone
 
+### Rational exponent counting complexity (December 25)
+
+- [Ohsaka–Matsuoka Q1: all positive rational exponents except one](Computer-Science/Ohsaka-Matsuoka-Q1-All-Positive-Rational-Exponents-SPD-Precision-Hardness-20261225/README.md) — including p=11/10: high-precision and even unit-absolute-error #P-hardness on strictly positive integer SPD matrices, precision hardness near I. Three cold audits and exact modular/precision tests. Integer-valued exact membership only for the separate integer theorem; relative approximation and irrational p outside this manuscript. Prior directed fermionant and p=2 hardness credited.
+
 ### Full graph-coloring conjecture and random covering threshold (December 25)
 
 - [Allred–Mudrock Conjecture 6, all graphs and all colors](Graph-Theory/Allred-Mudrock-Conjecture6-All-Graphs-Clique-Join-Enumerative-Chromatic-Choosability-20261225/README.md): complete candidate solution of the original enumerative chromatic choosability conjecture for sufficiently large clique joins; explicit coarse threshold, two cold audits.

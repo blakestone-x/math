@@ -4,9 +4,9 @@ Independent AI-assisted mathematical research, with public proof manuscripts, ex
 
 ## Priority reading list: strongest recent candidates
 
-1. [Every graph becomes enumeratively chromatic-choosable after adding a large clique (Allred–Mudrock Conj. 6)](Graph-Theory/Allred-Mudrock-Conjecture6-All-Graphs-Clique-Join-Enumerative-Chromatic-Choosability-20261225/README.md) — full all-graph/all-color candidate, two cold mathematical audits.
-2. [Universal convex-body random covering threshold and exact extremal multiplicities](Geometry/Bukh-Gao-Liu-Pikhurko-Sun-Universal-Projection-Body-Random-Covering-Threshold-20261225/README.md) — affine-invariant threshold, improved ball multiplicity e/2 at prior leading density, two cold mathematical audits.
-3. [Exponentiated DPP normalization: all integer exponents](https://github.com/blakestone-x/math/tree/main/Computer-Science/Ohsaka-Matsuoka-Q1-All-Integer-Determinant-Power-Normalizer-SPD-Counting-Hardness-20261225) — #P-complete exact evaluation on strictly positive diagonally dominant symmetric positive definite integer matrices for fixed p≥2; p=2 prior, p≥3 candidate new; two cold audits and exact checks. Fractional p remains open.
+1. [Exponentiated DPP normalization: all positive rational exponents except one](Computer-Science/Ohsaka-Matsuoka-Q1-All-Positive-Rational-Exponents-SPD-Precision-Hardness-20261225/README.md) — high-precision and unit-absolute-error #P-hardness on positive definite integer kernels, including p=11/10; three cold audits, exact integer p≥2 [companion](Computer-Science/Ohsaka-Matsuoka-Q1-All-Integer-Determinant-Power-Normalizer-SPD-Counting-Hardness-20261225/README.md), p=2 prior. No relative approximation or external peer-review claim.
+2. [Every graph becomes enumeratively chromatic-choosable after adding a large clique (Allred–Mudrock Conj. 6)](Graph-Theory/Allred-Mudrock-Conjecture6-All-Graphs-Clique-Join-Enumerative-Chromatic-Choosability-20261225/README.md) — full all-graph/all-color candidate, two cold mathematical audits.
+3. [Universal convex-body random covering threshold and exact extremal multiplicities](Geometry/Bukh-Gao-Liu-Pikhurko-Sun-Universal-Projection-Body-Random-Covering-Threshold-20261225/README.md) — affine-invariant threshold, improved ball multiplicity e/2 at prior leading density, two cold mathematical audits.
 4. [Lattice orbit core points: two conjectures (2014, 2017)](Geometry/Ladisch-Schurmann-Herr-Rehn-Schurmann-Core-Point-Conjectures-Full-Affine-Classification-20261225/README.md) — full candidate resolutions plus affine-lattice classification; four mathematical audits, not Lean.
 5. [Minimum correspondence coloring: eventual polynomiality disproved](Graph-Theory/Kaul-Mudrock-DP-Color-Function-Eventual-Polynomiality-Projective-Plane-Counterexample-20261225/README.md) — 13-vertex witness; [every integer period](Graph-Theory/Kaul-Mudrock-DP-Color-Function-All-Integer-Eventual-Quasipolynomial-Periods-20261225/README.md), [finite-group framework](Graph-Theory/Kaul-Mudrock-DP-Finite-Holonomy-Groups-Period-Criteria-20261225/README.md), [explicit distinct constituents](Graph-Theory/Kaul-Mudrock-DP-Finite-Group-Join-All-Constituent-Polynomials-20261225/README.md). Internally mathematically audited.
 6. [Oriented chromatic roots: complex and real density](Graph-Theory/Cox-Duffy-Oriented-Chromatic-Polynomial-Real-Complex-Root-Density-20261225/formal-density/README.md) — full density and explicit decomposition certificates checked in Lean; actual coloring counts.
@@ -23,6 +23,10 @@ Independent AI-assisted mathematical research, with public proof manuscripts, ex
 Other notable earlier candidates and the full catalog are retained below. The order is a provisional prioritization of significance, scope and evidence, not a claim of external acceptance.
 
 ## Latest audited releases
+
+### Rational exponent counting complexity (December 25)
+
+- [Ohsaka–Matsuoka Q1: all positive rational exponents except one](Computer-Science/Ohsaka-Matsuoka-Q1-All-Positive-Rational-Exponents-SPD-Precision-Hardness-20261225/README.md) — including p=11/10: high-precision and even unit-absolute-error #P-hardness on strictly positive integer SPD matrices, precision hardness near I. Three cold audits and exact modular/precision tests. Integer-valued exact membership only for the separate integer theorem; relative approximation and irrational p outside this manuscript. Prior directed fermionant and p=2 hardness credited.
 
 ### Full graph-coloring conjecture and random covering threshold (December 25)
 
