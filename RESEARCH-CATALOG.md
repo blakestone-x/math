@@ -1,5 +1,14 @@
 # Full research catalog — Blake Stone
 
+## December 25 — unique Luce LIS variational optimizer and three audited structural probability/geometry theorems (10:10 UTC)
+
+- [Borga–Dubach unique smooth variational optimizer](Combinatorics/Borga-Dubach-Luce-LIS-Unique-Smooth-Variational-Maximizer-20261225/README.md): explicit source question answered for finite-action weights, concave transform and unique shooting, exact finiteness criterion; conditional localization antecedent credited.
+- [Nearest-neighbor Lévy–Lorentz exact passage tails](Probability/Bianchi-Cristadoro-Pozzoli-Nearest-Neighbor-Levy-Lorentz-Exact-Passage-Tail-20261225/README.md): explicit constants in finite-mean, heavy and logarithmic regimes; finite-mean β=2 exponent/equivalent with unspecified constant already BCP v1; no original β<2 gap claim.
+- [Canonical convex-star equality for lattice difference hull](Geometry/Codenotti-Freyer-Krivokuca-Difference-Hull-Equality-Canonical-Triangulation-20261225/README.md): exact tent partition, face-to-face periodic triangulation and compact symmetric realization from norm Voronoi regions.
+- [Non-Poisson strict FCFS dominance](Queueing/Nudge-NonPoisson-Bounded-Intensity-Strict-Dominance-20261225/README.md): fixed pair policy, stationary bounded conditional arrival intensity, finite-mean arbitrary service, Palm compensator proof.
+
+Two internal mathematical checks per manuscript; historical priority provisional, no formal or external peer review claim.
+
 ## December 25 — full Lo–Wade conjecture, complete Gaussian spectral dichotomy and two phase diagrams (10:04 UTC)
 
 - [Full Lo–Wade Conjecture 1.9](Probability/Lo-Wade-Full-Conjecture19-All-Increment-Laws-20261225/README.md): almost-sure diffusive lower escape exponent for centre of mass for **every** increment law under the original support condition; no moments. Earlier lattice/stable-restricted theorems credited.
