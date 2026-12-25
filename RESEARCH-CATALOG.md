@@ -1,5 +1,13 @@
 # Full research catalog — Blake Stone
 
+### Five audited combinatorics, complexity and stochastic-process results (December 25)
+
+- [Martinez mirror-step gambler's ruin](Probability/Martinez-Mirror-Step-General-Duration-Joint-PGF-Diffusion-20261225/README.md): full remaining general duration question, joint PGF and diffusion; prior TrureTuring probability theorem credited.
+- [Enright–Meeks–Skerman list-constrained DAG question](Graph-Theory/Enright-Meeks-Skerman-List-Temporal-Ordering-DAG-Hardness-Sharp-Dichotomy-20261225/README.md): NP-complete already at k=2, paths≤6 arcs and list size/time frequency≤3; two-list 2SAT dichotomy, exact tests.
+- [Kirsch–Nir Conj24 and Kirsch–Radcliffe Problem2](Combinatorics/Kirsch-Nir-Conjecture24-Kirsch-Radcliffe-Problem2-Localized-Hypergraph-Equality-20261225/README.md): localized hypergraph clique/resource bound and complete nontrivial t>q equality classification, trivial t=q qualification preserved.
+- [Gravier–Petiteau–Sivignon arbitrary parity orientation](Graph-Theory/Gravier-Petiteau-Sivignon-Arbitrary-Parity-Subcubic-Deterministic-Orientation-20261225/README.md): deterministic polynomial-time arbitrary targets for subcubic graphs, rank-two matroid parity, restricted quartic extension, 29,316 exact regression instances; recent dissertation priority unconfirmed.
+- [Kaser–Lemire cube similarity and orbit cardinality](Computer-Science/Kaser-Lemire-Cube-Similarity-GI-Orbit-Cardinality-Correction-20261225/README.md): prior-based GI corollary (folklore), distinct source orbit formula correction and counting equivalence, no first GI breakthrough. Every packet has two fresh cold audits, no external peer review or Lean verification.
+
 ### Sharp sparse covariance constant, temporal ordering and predictive marginal extension (December 25)
 
 - [Alm–Janson–Linusson fixed-supercritical covariance](Probability/Alm-Janson-Linusson-Supercritical-Sparse-Covariance-Sharp-Critical-Constant-20261225/README.md): exact leading coefficient for every fixed d>1 and unique limiting coefficient zero d*=3.7561189506..., giving a sign-changing p_n~7.5122379012/n. Exact rational interval checker and two fresh cold audits. All-diverging sparse mean companion separately audited in the same packet. No ordered-second or total-zero claim; d→1 unresolved.

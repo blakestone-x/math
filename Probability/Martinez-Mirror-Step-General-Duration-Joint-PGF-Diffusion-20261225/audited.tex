@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\title{Exact duration and joint absorption transforms for the asymmetric mirror-step ruin walk}
+\author{Blake Stone\\Independent research with substantial AI assistance}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Lucy Martinez asks for closed formulas for the asymmetric mirror-step gambler's ruin model. General winning probabilities and her limit conjecture are already given by a separate formalized result; we address the remaining expected-duration question. A quadratic and linear particular solution combined with the winning-probability harmonic function gives an explicit formula for all step probabilities, including zero left or right weight. We further obtain the joint probability generating functions of duration and absorption endpoint by a two-root formula. At fixed positive probabilities and a starting point in the interior macroscopic interval, absorption duration on the squared-length scale has a Brownian interval-exit limit with explicit effective diffusivity, independent in the limit of the physical absorption endpoint.
+\end{abstract}
+
+\section{Model and exact duration}
+On $\{0,1,\ldots,N\}$, with $N$ a positive integer, make 0 and $N$ absorbing. At an interior state $x$, step left to $x-1$ with probability $a$, right to $x+1$ with probability $c$, and reflect to $N-x$ with probability $b$, where $a,c\ge0$, $0<b<1$, and $a+b+c=1$. Coincident destinations contribute their summed weights, including a possible reflection self-loop. Let $T$ be time to either endpoint and $f_N(x)=\PP_x(X_T=N)$. Put $s=a+c=1-b>0$, $d=c-a$, and $D=s+d^2/b>0$.
+
+Martinez's arXiv:2412.07667v1 Section 5 poses the closed-form question for all three step weights, continuing a symmetric calculation in Theorem 4.5. Here the notation $b$ is the reflection weight (called $p$ in her general question; note that the $p$ in her Conjecture 5.1 is instead the right-step weight). We do not claim to be first to solve her winning-probability question: the separate trureturing formalized result gives the general finite probability and conjectured limit \cite{TT}. Its published scope explicitly leaves general duration open.
+
+\begin{theorem}
+For every allowed $a,b,c,N$, and $x\in\{0,\ldots,N\}$,
+\[
+ \boxed{\displaystyle \E_x T={x(N-x)-(d/b)\bigl(x-N f_N(x)\bigr)\over D}.} \tag{1}
+\]
+For $a,c>0$ the winning probability is explicitly
+\[
+ y={s\over ac}-2,\qquad r={2\over y+\sqrt{y^2-4}},\qquad
+ k={a/r+c r-1\over b}>0,
+\]
+\[
+ f_N(x)={(1-r^x)(1+k r^{N-x})\over(1+k)(1-r^N)}. \tag{2}
+\]
+If $a=0$ then $f_N(x)=1$ for interior starts, whereas if $c=0$ then $f_N(x)=0$ for interior starts. Both retain the prescribed endpoint values. Thus (1) is closed form throughout $0<b<1$ and $a,c\ge0$.
+\end{theorem}
+
+Proof. From any interior start there is at least a fixed positive probability of absorption within $N$ steps, by following the direction of a positive nearest-neighbor weight for at most $N$ consecutive moves. The Markov property gives a geometric tail at block times, so all moments are finite. This also proves uniqueness of both homogeneous boundary-value and expected-duration equations: a zero-boundary harmonic difference can be iterated to time $t$ before absorption and then bounded by its supremum times $\PP(T>t)$, which tends to zero.
+
+Define $\mathcal L$ on functions by
+\[
+ \mathcal L h(x)=a h(x-1)+c h(x+1)+b h(N-x)-h(x)
+\]
+for interior $x$. For the coordinate function and the reflection-invariant quadratic $q(x)=x(N-x)$,
+\[
+ \mathcal L x=d+b(N-2x),\qquad
+ \mathcal L q=d(N-2x)-s.
+\]
+Therefore $\mathcal L(q-(d/b)x)=-s-d^2/b=-D$. Adding $(d/b)N f_N(x)$ does not change this operator value because $f_N$ is harmonic in the interior. After dividing by $D$, the boundary values at 0 and $N$ are both zero. This is exactly the expected-duration equation $\mathcal L \E_x T=-1$, and uniqueness proves (1).
+
+For completeness, here is an elementary reconstruction of the known probability formula. Since $s<1$ and $4ac\le s^2$, $y=s/(ac)-2>2$, hence $0<r<1$ and $r+r^{-1}=y$. The two exponential modes $r^x,r^{N-x}$ are exchanged by reflection. The determinant of their coefficient equations for harmonicity is
+\[
+ (1-a/r-c r)(1-a r-c/r)-b^2
+ =(r+r^{-1}-2)\bigl(ac(r+r^{-1})+2ac-s\bigr)=0.
+\]
+Also $(a/r+c r)+(a r+c/r)=s y\ge4-2s>2$. As the two differences from 1 have product $b^2>0$, both sums $a/r+c r$ and $a r+c/r$ are strictly larger than 1. Thus $k>0$ and $r^x-k r^{N-x}$ is harmonic, by either coefficient equation and the determinant. Subtract its value from that at 0 and divide by its difference between 0 and $N$, which is $(1+k)(1-r^N)>0$, to obtain (2). If $a=0$ an interior trajectory cannot hit 0 (no interior reflection goes to an endpoint), hence by almost sure absorption it hits $N$; similarly for $c=0$. At $a=c$ one has $d=0$ and (1) reduces to Martinez's symmetric duration $x(N-x)/(1-b)$, including every parity and central self-loop case. If desired, $b=0$ is the classical nearest-neighbor walk: for $d\ne0$, $\E T=(N f_N(x)-x)/d$ and for $d=0$, $\E T=x(N-x)$. The excluded $b=1$ has no absorption from interior states.
+
+\section{Exact endpoint-resolved probability generating functions}
+For positive $a,b,c$ and a real transform parameter $z\in(0,1)$, set $w=1/z>1$. Let $h_0,h_N$ be prescribed payoff values at the two endpoints, and consider
+\[
+        F(x)=\E_x[z^T h_{X_T}].
+\]
+Taking $(h_0,h_N)=(1,1)$ gives the duration probability generating function, and $(0,1)$ or $(1,0)$ gives its joint transform with endpoint. Define
+\[
+ \begin{split}
+ \Delta&=d^2(w^2-4ac)+4ac b^2>0,\\
+ y_\pm&={s w\pm\sqrt\Delta\over2ac},\qquad
+ r_\pm={2\over y_\pm+\sqrt{y_\pm^2-4}},\\
+ B_\pm&={w-a/r_\pm-c r_\pm\over b},\qquad
+ g_\pm(x)=r_\pm^x+B_\pm r_\pm^{N-x}.
+ \end{split} \tag{3}
+\]
+\begin{theorem}
+For $N\ge3$ the exact transform is
+\[
+ F(x)=\alpha_-g_-(x)+\alpha_+g_+(x),\qquad
+ \begin{pmatrix}\alpha_-\\\alpha_+\end{pmatrix}=
+ \begin{pmatrix}g_-(0)&g_+(0)\\g_-(N)&g_+(N)\end{pmatrix}^{-1}
+ \begin{pmatrix}h_0\\h_N\end{pmatrix}. \tag{4}
+\]
+The displayed $2\times2$ matrix is nonsingular. At $N=2$, $F(1)=z(a h_0+c h_N)/(1-zb)$; $N=1$ has no interior states. Endpoint values are always the prescribed payoffs. All finite duration moments and endpoint-resolved moments can thus be obtained by left differentiation at $z=1$; finiteness and analyticity near 1 follow from the geometric block tail. Formula (4) applies to strictly positive weights, with valid continuous limits at $a=0$ or $c=0$ (the duration mean already has direct closed formulas at these boundaries).
+\end{theorem}
+
+Proof. First-step analysis gives $w F(x)=aF(x-1)+cF(x+1)+bF(N-x)$. The determinant for the coefficient pair $(r^x,r^{N-x})$ is
+\[
+ (w-a/r-c r)(w-a r-c/r)-b^2
+       =ac\,y^2-s w y+d^2+w^2-b^2,\qquad y=r+r^{-1}.
+\]
+Its discriminant is exactly $\Delta$. Both roots $y_\pm$ exceed 2: the value of the quadratic at 2 is $(w-s)^2-b^2>0$, the vertex $s w/(2ac)>2$, and it has two distinct real roots by $\Delta>0$. To exclude the possibility that 2 lies to the right of both roots, use that the vertex exceeds 2. Therefore $0<r_+<r_-<1$ and they are distinct. Each $g_\pm$ satisfies the transform equation by these coefficient identities. The zero-boundary equation has only the zero solution by contraction by $z<1$ in the supremum norm. If the two boundary columns in (4) were dependent, a nonzero linear combination of $g_-,g_+$ would vanish at both endpoints and hence throughout the state space. Evaluating at $x=0,1,2,3$ gives a Vandermonde system on the four distinct bases $r_-,r_-^{-1},r_+,r_+^{-1}$, so all its coefficients vanish, including the coefficients of $r_-^x,r_+^x$, contradiction. This proves nonsingularity for $N\ge3$, and uniqueness identifies (4) with the claimed transform. The $N=2$ identity follows directly from the reflection self-loop at its sole interior state. Continuity at a zero nearest-neighbor weight follows by a common positive lower bound on absorption probability within $N$ steps near that boundary, or by contraction of the fixed $z<1$ finite system. No singular limiting expression is required for the means in (1).
+
+\section{Diffusive limit and endpoint independence}
+Assume fixed positive $a,b,c$ and a sequence $x_N/N\to u$ with $0<u<1$. For $q>0$ let $z=e^{-q/N^2}$ in (3) and put $t=\sqrt{2q/D}$. The small root branch obeys
+\[
+        y_-(w)=2+{2\over D}(w-1)+O((w-1)^2),\qquad
+        r_-(w)^N\longrightarrow e^{-t}.
+\]
+Indeed at $w=1$ the determinant polynomial has roots $2$ and $s/(ac)-2$; its derivative with respect to $w$ at the root 2 is $2b$ and the derivative with respect to $y$ is $4ac-s=-bD<0$. Implicit differentiation proves the expansion, and $r+r^{-1}=2+v$ gives $-\log r\sim\sqrt v$ as $v\downarrow0$. Also $B_-\to1$, while $r_+\to r\in(0,1)$ and $B_+\to-k$ from (2). Thus
+\[
+ \begin{array}{c|ccc}
+     &0&x_N&N\\ \hline
+  g_-&1+e^{-t}&e^{-tu}+e^{-t(1-u)}&1+e^{-t}\\
+  g_+&1&0&-k
+ \end{array}
+\]
+lists the entrywise limits of the indicated functions. The limiting boundary matrix has determinant $-(1+k)(1+e^{-t})\ne0$. Consequently (4) gives
+\[
+ \lim_N \E_{x_N}e^{-qT/N^2}
+    ={e^{-tu}+e^{-t(1-u)}\over1+e^{-t}}
+    ={\cosh(t(u-\tfrac12))\over\cosh(t/2)}, \tag{5}
+\]
+\[
+ \lim_N \E_{x_N}[e^{-qT/N^2}\mathbf1_{\{X_T=N\}}]
+    ={1\over1+k}\,
+      {\cosh(t(u-\tfrac12))\over\cosh(t/2)}. \tag{6}
+\]
+The same formula with factor $k/(1+k)$ holds for the other endpoint by subtraction. At $q=0$, (2) gives $\PP(X_T=N)\to1/(1+k)$. For Brownian motion on $[0,1]$ with variance $D$ per unit time and initial value $u$, its exit-time Laplace transform solves $(D/2)F''=qF$ with endpoint values 1, hence equals (5). This can be proved by applying It\^o's formula to the bounded ODE solution stopped at exit. Uniqueness and continuity of Laplace transforms imply convergence in law of $T/N^2$ to that Brownian exit time, jointly with a Bernoulli endpoint mark independent of the limiting time, as in (6). Directly from (1), $\E T/N^2\to u(1-u)/D$, matching the Brownian mean. The physical endpoint mark need not be the Brownian exit endpoint; the fast reflection mechanism accounts for the limiting independence. We do not assert simultaneous limits when the probabilities vary with $N$, or joint endpoint independence for use of fixed-size boundary-layer starts.
+
+\section{Priority and scope}
+The original author-hosted PDF \url{https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimPDF/grLM.pdf}, Section 5, and arXiv:2412.07667v1 Section 5 both explicitly leave general-probability formulas open. The trureturing release \cite{TT} records a Lean-checked general finite win formula algebraically identical to (2), proves Conjecture 5.1, and explicitly lists expected duration as still open in that release. Our work reconstructs the probability formula only for self-contained exposition; its priority is credited to that prior result, not claimed independently. The new candidate answer is (1) for general duration and the endpoint-resolved transform (4) and diffusion consequence.
+
+December 25, 2026 direct WRS index (12,447 papers, 12,637 versions at retrieval) matched no exact source identifier \texttt{2412.07667}, no \texttt{mirror.step}, one Martinez result unrelated to ruin (Baxter bijection), and one gambler result (two-word waiting times) unrelated to the model. Nine \texttt{ruin} hits were unrelated. Independent indexed searches for mirror-step asymmetric expected duration and duration generating function found the symmetric source theorem and the separate probability formalization, but no exact general duration or transform. Priority provisional. No external review or formal verification of the present duration theorem is claimed.
+
+As an independent numerical transcription check, 100 random positive triples at $N=3,4,5,10,31$ were tested against the full finite interior transition matrix. Both (1) and (2) matched the direct linear solves throughout. Formula (4) was tested for $z=.15,.5,.9,.999$ and payoff pairs $(1,1),(0,1)$ against the direct transform solve, 800 comparisons. Maximum absolute transform difference was $1.87\cdot10^{-13}$. The proof does not rely on these numerical checks.
+
+\begin{thebibliography}{9}
+\bibitem{Martinez} L. Martinez, A symbolic computational approach to the generalized gambler's ruin problem in one and two dimensions, arXiv:2412.07667v1 (2024), Sections 4--5, \url{https://arxiv.org/abs/2412.07667}.
+\bibitem{TT} trureturing, Martinez's mirror-step gambler's ruin limit, proof dossier and released Lean formalization, release 3be96a32575d, \url{https://www.trureturing.org/research/martinez-mirror-gamblers-ruin/}, and \url{https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Combinatorics/Probability/MartinezMirrorGamblersRuin.html}.
+\end{thebibliography}
+\end{document}

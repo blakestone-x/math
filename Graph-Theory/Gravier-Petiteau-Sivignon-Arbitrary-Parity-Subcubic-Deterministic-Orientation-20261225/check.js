@@ -1,0 +1,12 @@
+function permutations(a){let r=[];if(!a.length)return [[]];for(let i=0;i<a.length;i++)for(let x of permutations(a.filter((_,j)=>j!==i)))r.push([a[i],...x]);return r}
+function rank(a){let b=[];for(let x of a){while(x){let k=31-Math.clz32(x);if(b[k])x^=b[k];else {b[k]=x;break}}}return b.filter(Boolean).length}
+function decision(n,edges,T){let E=edges.slice();for(let i=0;i<n;i++)if(!(T>>i&1))E.push([i,n]);let root=Array.from({length:n+1},(_,i)=>i);function rt(v){while(v!==root[v])v=root[v];return v}
+let tree=Array.from({length:n+1},()=>[]),ch=[];for(let i=0;i<E.length;i++){let [a,b]=E[i];if(rt(a)!==rt(b)){root[rt(a)]=rt(b);tree[a].push([b,i]);tree[b].push([a,i])}else ch.push(i)}
+if(new Set(root.map((_,i)=>rt(i))).size>1)return false;
+let L=ch.length;if(L%2)return false;if(!L)return true;let cols=Array(E.length).fill(0);
+for(let i=0;i<L;i++){let e=ch[i],[a,b]=E[e];cols[e]|=1<<i;function dfs(v,p){if(v===b)return true;for(let [w,j] of tree[v])if(w!==p&&dfs(w,v)){cols[j]|=1<<i;return true}return false}if(!dfs(a,-1))throw Error('tree')}
+let pairs=[];for(let v=0;v<n;v++){let A=Array(L).fill(0);E.forEach(([a,b],i)=>{if(v!==a&&v!==b)return;for(let k=0;k<L;k++)if(cols[i]>>k&1)A[k]^=cols[i]});if(A.some((x,i)=>x>>i&1))throw Error('nonalternating');let r=rank(A);if(r!==0&&r!==2)throw Error('rank');if(r===2){let i=A.findIndex(Boolean),j=31-Math.clz32(A[i]),u=A[i],w=A[j];for(let k=0;k<L;k++)if(A[k]!==((u>>k&1?w:0)^(w>>k&1?u:0)))throw Error('decompose');pairs.push([u,w])}}
+for(let mask=0;mask<1<<pairs.length;mask++){let arr=[];pairs.forEach((p,i)=>{if(mask>>i&1)arr.push(...p)});if(arr.length===L&&rank(arr)===L)return true}return false}
+let tested=0,yes=0,sub=0,quartic=0;
+for(let n=0;n<=5;n++){let pot=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)pot.push([i,j]);let perms=permutations(Array.from({length:n},(_,i)=>i));for(let mask=0;mask<1<<pot.length;mask++){let E=pot.filter((_,i)=>mask>>i&1),d=Array(n).fill(0);E.forEach(([a,b])=>{d[a]++;d[b]++});let targets=new Set();for(let p of perms){let v=0;for(let [a,b] of E)v^=1<<(p.indexOf(a)<p.indexOf(b)?b:a);targets.add(v)}for(let T=0;T<1<<n;T++){if(d.some((x,i)=>x+(!(T>>i&1)?1:0)>4))continue;tested++;if(d.every(x=>x<=3))sub++;else quartic++;let z=decision(n,E,T);if(z!==targets.has(T))throw Error(JSON.stringify({n,E,T,z}));if(z)yes++}}}
+console.log(JSON.stringify({tested,yes,sub,quartic}));
