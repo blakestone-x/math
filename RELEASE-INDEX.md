@@ -1,5 +1,14 @@
 # Chronological release index
 
+### Full named-question answers in Multipacking and critical-window probability; actual Lean sampling bound (December 25)
+
+- [Multipacking: exact monotone graph-class tractability frontier](Graph-Theory/Das-Islam-Lokshtanov-Multipacking-Monotone-Class-Dichotomy-W2-20261225/README.md): W[2]-complete in general and on every somewhere-dense monotone class, FPT on every effectively nowhere-dense class, incl. open planar and effective directed FPT clauses, plus ETH lower and exact subdivision reduction. Two mathematical audits; established FO and general Hitting Set machinery credited. No unparameterized planar result.
+- [Janson–Warnke 2018 Appendix A: full positive-parameter derivative asymptotics](Probability/Janson-Warnke-Critical-Window-Susceptibility-Positive-Derivative-Asymptotics-20261225/README.md): all fixed derivatives, complete inverse-cube series, explicit correction f₂=4λ²−λ⁻¹+O(λ⁻⁴), including derivative remainders. Two mathematical audits; prior density expansion credited, no global unimodality claim.
+- [Actual finite normalized-exponential simplex hull capture in Lean](Geometry/Frieze-Pegden-Tkocz-Simplex-Random-Hull-Sharp-Gaussian-Threshold-20261225/formal/hull-capture/README.md): four new independently compiled source modules, exact finite iid sample miss bound exp(m log(131m/q²)−Nq/2), standard axioms only, all previous pointwise depth prerequisites preserved. Intrinsic uniform volume and full asymptotic/Gaussian theorem not yet formalized.
+- [Tepeh: fixed-capacity Hamming gap and stability](Graph-Theory/Tepeh-Hamming-Limited-Domination-Uniform-Gap-Stability-20261225/README.md): dimension-independent near-saturation stability and strict gap away from admissible fixed capacities. Finite equality criterion, threshold and junta are prior, explicitly credited. Two mathematical audits.
+
+Novelty remains provisional; internal verification is not external expert peer review.
+
 ### Exact information-theory classification, population diversity and random matrix comparison (December 25)
 
 - [GAIT: all-power concavity classification and exact Gaussian cube threshold](Information-Theory/GAIT-Tensor-Stability-Exact-Partition-Classification-Gaussian-Cube-Threshold-20261225/README.md): only partition similarity kernels preserve concavity under every tensor power; scalar binary criterion, first failing dimension 8 at similarity 1/2, rational interior Hessian witness. Two independent mathematical audits and exact checker. The main GAIT conjecture, general vertex classifier, SDDM condition and five-point counterexample are established prior (Miller and Evidence Press); this is a distinct tensor result, priority provisional.

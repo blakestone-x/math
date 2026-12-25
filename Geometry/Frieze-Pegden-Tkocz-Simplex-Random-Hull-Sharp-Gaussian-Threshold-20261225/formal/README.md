@@ -45,3 +45,6 @@ Expected Mathlib pin: `c44e0c8ee63ca166450922a373c7409c5d26b00b`. The existing r
 
 
 [Full pointwise normalized-exponential simplex depth theorem](pointwise-depth/README.md): 15 source modules independently replayed, 57 standard axiom reports. Actual pointwise barrier complete in the normalized exponential probability model, not the full random hull theorem or intrinsic uniform volume identity. The previous analytic package is a dependency precursor.
+
+
+[Actual four-module normalized-exponential simplex hull-capture Lean theorem](hull-capture/README.md): independently replayed finite iid sample miss bound using actual convexHull and measures; no abstract sampling premise. Intrinsic uniform-volume equivalence and asymptotic threshold/Gaussian remain separate.
