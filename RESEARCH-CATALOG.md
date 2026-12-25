@@ -1,5 +1,14 @@
 # Full research catalog — Blake Stone
 
+### Three audited research papers: Wigner functional tightness, all-rank optimal stopping and uniformisation (December 25)
+
+- [Erdős–Schröder fixed-entry Wigner spectral indicator processes](Probability/Erdos-Schroder-Wigner-Fixed-Entry-Indicator-Functional-Tightness-20261225/README.md): full functional tightness under the source's general all-moment Wigner assumptions, giving a functional CLT using the source's finite-dimensional results. Sodin's earlier GUE functional result explicitly credited, no first GUE claim. [PDF](Probability/Erdos-Schroder-Wigner-Fixed-Entry-Indicator-Functional-Tightness-20261225/paper.pdf).
+- [Kurushima–Ano all retained ranks shelf-life](Probability/Kurushima-Ano-All-Rank-Full-Information-Shelf-Life-20261225/README.md): exact globally optimal record-only full-information threshold for every fixed horizon and retained rank, strict threshold nesting, fixed-r Poisson limit and large-r threshold gap sqrt(r log r). 2013 rank-two result prior; general retained rank new scope. [PDF](Probability/Kurushima-Ano-All-Rank-Full-Information-Shelf-Life-20261225/paper.pdf).
+- [Fairfax–Ball exponential greedy uniformisation](Graph-Theory/Fairfax-Ball-All-Paths-Even-Cycles-Pendant-Greedy-Uniformisation-20261225/README.md): complete exact/approx classification of bipartite maximum-degree-two graphs, uniform TV separation for long paths/even cycles, and broader pendant-chain obstruction. Prior finite cases and classical bipartite correlation theorem credited. [PDF](Graph-Theory/Fairfax-Ball-All-Paths-Even-Cycles-Pendant-Greedy-Uniformisation-20261225/paper.pdf).
+- [Cospectral Haar-ratio addendum](Graph-Theory/Gupta-Iosevich-Q113-Localized-Cyclic-Haar-Fourier-Law-20261225/cospectral-addendum/README.md): strict different mean Fourier-ratio coefficients for cospectral finite bipartite graphs padded with isolates. Additive corollary of existing cyclic theorem, not a new named problem. [PDF](Graph-Theory/Gupta-Iosevich-Q113-Localized-Cyclic-Haar-Fourier-Law-20261225/cospectral-addendum/paper.pdf).
+
+Separate internal mathematical audits passed; novelty provisional, no external peer review.
+
 ### Joint marked boundary-local-time excursion law, prior-credited extension (December 25)
 
 - [Benkhadaj–Grebenkov marked excursions](Probability/Benkhadaj-Grebenkov-Poisson-Marked-Excursion-Joint-Depletion-Law-20261225/README.md): exact joint depletion-time/total original local-time/failed excursion/reset-count transform, controlled interval sampler and common exponential high-reset limit with all mixed moments. He WRS-P000157-v2 already obtained the original scalar and general resetting laws, mean and boundary reduction; explicitly credited. Only joint marks, sampler and high-rate result proposed as new. [PDF](Probability/Benkhadaj-Grebenkov-Poisson-Marked-Excursion-Joint-Depletion-Law-20261225/paper.pdf); two internal mathematical audits, provisional novelty.
