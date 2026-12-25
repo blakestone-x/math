@@ -158,6 +158,10 @@ Separate internal mathematical audits passed; novelty provisional, no external p
 
 Each has two cold mathematical audits, no external peer review; novelty remains provisional.
 
+### Joint marked boundary-local-time excursion law, prior-credited extension (December 25)
+
+- [Benkhadaj–Grebenkov marked excursions](Probability/Benkhadaj-Grebenkov-Poisson-Marked-Excursion-Joint-Depletion-Law-20261225/README.md): exact joint depletion-time/total original local-time/failed excursion/reset-count transform, controlled interval sampler and common exponential high-reset limit with all mixed moments. He WRS-P000157-v2 already obtained the original scalar and general resetting laws, mean and boundary reduction; explicitly credited. Only joint marks, sampler and high-rate result proposed as new. [PDF](Probability/Benkhadaj-Grebenkov-Poisson-Marked-Excursion-Joint-Depletion-Law-20261225/paper.pdf); two internal mathematical audits, provisional novelty.
+
 ## Priority reading list: strongest recent candidates
 
 **Major formal milestone:** [Kalai Open Problem 9.27, actual numeric negative answer in Lean](Probability/Aldous-Fill-Kalai-Open-Problem927-Constant-Cut-Absorption-Counterexample-20261225/formal/counterexample/README.md). Author and independent source replay; no public clean-build claim.

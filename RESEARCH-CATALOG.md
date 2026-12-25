@@ -1,5 +1,9 @@
 # Full research catalog — Blake Stone
 
+### Joint marked boundary-local-time excursion law, prior-credited extension (December 25)
+
+- [Benkhadaj–Grebenkov marked excursions](Probability/Benkhadaj-Grebenkov-Poisson-Marked-Excursion-Joint-Depletion-Law-20261225/README.md): exact joint depletion-time/total original local-time/failed excursion/reset-count transform, controlled interval sampler and common exponential high-reset limit with all mixed moments. He WRS-P000157-v2 already obtained the original scalar and general resetting laws, mean and boundary reduction; explicitly credited. Only joint marks, sampler and high-rate result proposed as new. [PDF](Probability/Benkhadaj-Grebenkov-Poisson-Marked-Excursion-Joint-Depletion-Law-20261225/paper.pdf); two internal mathematical audits, provisional novelty.
+
 ### Three audited substantial results: higher-degree digit mixing, frog transience and Fourier torsion (December 25)
 
 - [Manai Conjecture 1.5 — disproof in every degree ≥3](Number-Theory/Manai-Digit-Mixing-Conjecture15-Weighted-Carrier-Summability-Disproof-20261225/README.md): one Bernoulli digit distribution satisfies the conjectured weighted distinct-tuple summability condition for all such degrees yet almost surely defeats base-2 normality for every nonconstant rational polynomial. Quadratic and pointwise/disjoint versions unaffected. [PDF](Number-Theory/Manai-Digit-Mixing-Conjecture15-Weighted-Carrier-Summability-Disproof-20261225/paper.pdf).
