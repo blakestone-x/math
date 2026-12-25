@@ -1,5 +1,9 @@
 # Math research — Blake Stone
 
+## December 25 — complete Lian–Xue counterexample independently Lean-checked (08:49 UTC)
+
+- [Full exact formal counterexample](Geometry/Lian-Xue-Conjecture34-Minimal-Lattice-Covering-Interior-Tetrahedron-20261225/formal/README.md): all three source modules independently compiled, modern standalone import EXIT0, 18 source and one import standard axiom reports. Actual discrete full-rank lattice, all-real covering, inclusion-minimal compact convex body and full-dimensional translated tetrahedron wholly interior. No external submission or public-source build yet; novelty provisional.
+
 ## December 25 — fresh public Lean source rebuild and standalone theorem import pass (08:41 UTC)
 
 - [Actual full Gaussian simplex hull window: public source and import replay](Geometry/Frieze-Pegden-Tkocz-Simplex-Random-Hull-Sharp-Gaussian-Threshold-20261225/formal/gaussian-hull-window-modern/public-source-replay.md). All 31 proof modules independently rebuilt from immutable public 7768f3e... with all 9 pinned dependency checkouts; 85 standard source axiom reports. Original legacy import-only command interrupted without output; corrected modern module/public-import header gave actual EXIT 0 and three standard imported axiom reports. Only the importer and checksum are patched; no proof module changes. No fresh dependency download or GitHub CI claim.
