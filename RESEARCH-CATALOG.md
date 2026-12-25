@@ -1,5 +1,14 @@
 # Full research catalog — Blake Stone
 
+## December 25 — four substantial audited paper packages (08:53 UTC)
+
+- [SSEP continuum macroscopic fluctuation theory optimal domain](Mathematical-Physics/Agranov-Meerson-Vilenkin-SSEP-Continuum-MFT-Optimal-Domain-20261225/README.md): exact deterministic long-time variational rate, optimal ball shape for all admissible densities, finite-cost transient and turnpike. No microscopic survival theorem.
+- [Fractional entrywise rank-one sign rounding and hardness](Optimization/Gillis-Vavasis-Fractional-Rank-One-Approximation-Exact-Sign-Rounding-20261225/README.md): exact unweighted/weighted sign optimum for concave losses and p<1 rank-one NP-hardness. Prior p=1 and other regimes credited.
+- [Sparse random-embedding face logarithmic crossover](Graph-Theory/Campion-Loth-Sparse-Critical-Supercritical-Face-Crossover-20261225/README.md): exact critical coefficient 1/6, barely-supercritical log(nε^{5/2}), fixed c>1 coefficient1, L1; prior subcritical disproof, min3 and 2-core results credited.
+- [Biased riffle oracle-value and near-tie asymptotics](Probability/Riffle-Guessing-Biased-Packet-Oracle-Near-Tie-Asymptotics-20261225/README.md): bounded initial-information gap, arbitrary positive fixed weights, √n near-critical ties and total recurrence complexity; He's earlier exact policy and PGF fully credited.
+
+Two internal mathematical audits per proof; no external referee or settled priority. Also see the [full independently compiled Lean Lian–Xue counterexample](Geometry/Lian-Xue-Conjecture34-Minimal-Lattice-Covering-Interior-Tetrahedron-20261225/formal/README.md) on main; public-source replay pending.
+
 ## December 25 — fresh public Lean source rebuild and standalone theorem import pass (08:41 UTC)
 
 - [Actual full Gaussian simplex hull window: public source and import replay](Geometry/Frieze-Pegden-Tkocz-Simplex-Random-Hull-Sharp-Gaussian-Threshold-20261225/formal/gaussian-hull-window-modern/public-source-replay.md). All 31 proof modules independently rebuilt from immutable public 7768f3e... with all 9 pinned dependency checkouts; 85 standard source axiom reports. Original legacy import-only command interrupted without output; corrected modern module/public-import header gave actual EXIT 0 and three standard imported axiom reports. Only the importer and checksum are patched; no proof module changes. No fresh dependency download or GitHub CI claim.

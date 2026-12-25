@@ -1,0 +1,3 @@
+# Supplemental direct priority screening
+
+Direct World Research State catalog: biased packet oracle zero; riffle score asymptotic returned only an unrelated no-feedback paper (WRS-P006014-v1); riffle generating function complexity zero. Zixuan He's exact policy and PGF (WRS-P006013-v1) are fully credited. The inspected six-page paper gives no oracle cutoff, near-tie asymptotic or global state-count theorem. Direct Left to Solve searches for the distinct riffle oracle phrase returned unrelated fuzzy results. These are provisional screens, not proof of novelty or an amendment to the mathematics.

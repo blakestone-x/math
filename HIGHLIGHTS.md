@@ -10,6 +10,8 @@ A compact reading guide to strong results and proof packages, ranked provisional
 
 ## Selected complete or clearly scoped internally audited research
 
+**New continuum variational theorem:** [SSEP optimal domain and dynamic MFT rate](Mathematical-Physics/Agranov-Meerson-Vilenkin-SSEP-Continuum-MFT-Optimal-Domain-20261225/README.md), all-density continuum shape, O(1) finite excess and time turnpike. Not a microscopic survival or physical experiment claim.
+
 **New mathematical-physics classification:** [Ivanov–Keus–Vdovin Conjecture 6](Mathematical-Physics/Ivanov-Keus-Vdovin-Conjecture6-Six-Higgs-Toral-Abelian-Symmetry-Classification-20261225/README.md), all finite toral Abelian exact groups for N=6 with three proved exceptions. Exact rank certificate, no phenomenological claim.
 
 **New geometry counterexample:** [Lian–Xue Conjecture 3.4](Geometry/Lian-Xue-Conjecture34-Minimal-Lattice-Covering-Interior-Tetrahedron-20261225/README.md), exact minimal lattice covering with translated tetrahedron wholly in its interior. Two internal mathematical audits and exact integer certificate; [full Lean 4.30 counterexample](Geometry/Lian-Xue-Conjecture34-Minimal-Lattice-Covering-Interior-Tetrahedron-20261225/formal/README.md) independently compiled and imported, standard axioms only. Public-source rebuild pending.
