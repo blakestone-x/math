@@ -1,5 +1,15 @@
 # Chronological release index
 
+## December 25 — five audited results, including a complete toral symmetry classification (08:34 UTC)
+
+- [Six-Higgs-doublet finite toral Abelian symmetry](Mathematical-Physics/Ivanov-Keus-Vdovin-Conjecture6-Six-Higgs-Toral-Abelian-Symmetry-Classification-20261225/README.md): exact classification and disproof of Ivanov–Keus–Vdovin Conjecture 6; three exceptions, 14,265 normalized tuples. Pure mathematical group classification, not phenomenology.
+- [Joint network portraits: sharp exponential fibers and cut separation](Graph-Theory/Bagrow-Bollt-Joint-Network-Portraits-Exponential-Fibers-20261225/README.md): explicit conjecture counterexample, typical maximal leading entropy loss and structural separation.
+- [Normal-scale Poisson-union fluctuation Gaussian floor](Probability/Forsstrom-Gantert-Steif-Poisson-Union-Normal-Scale-Gaussian-Floor-20261225/README.md): exactly SPID limits with Gaussian component variance≥(1−u)/u; prior occupancy CLT and infinite-law construction credited.
+- [Labeled probability-graphon topology](Graph-Theory/Abraham-Delmas-Weibel-Q712-Labeled-Probability-Graphon-Topology-20261225/README.md): affirmative exact Question 7.12 via tightness of positive averages, classical measure compactness credited.
+- [Bounded blocks versus single-cycle interval regularity](Optimization/Hartman-Hladik-Colbrook-Bounded-Blocks-Single-Cycle-Complexity-20261225/README.md): parameterized positive algorithm and coNP-completeness on one even cycle, with strict center/radius promises. Prior determinant hardness and general interval hardness credited.
+
+Each has two internal mathematical audits. Priority provisional; no external referee or Lean-verification claim for these prose packets.
+
 ## December 25 — major lattice counterexample and four additional audited papers (08:27 UTC)
 
 - [Lian–Xue Conjecture 3.4, exact index-104 lattice covering counterexample](Geometry/Lian-Xue-Conjecture34-Minimal-Lattice-Covering-Interior-Tetrahedron-20261225/README.md): full-dimensional translated lattice tetrahedron entirely within an inclusion-minimal covering body, exact finite certificate and two audits. Open Formal Conjectures statement addressed; no external PR.
