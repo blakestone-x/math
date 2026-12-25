@@ -1,0 +1,256 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\setlength{\textwidth}{6.8in}\setlength{\oddsidemargin}{-.15in}\emergencystretch2em\sloppy
+\begin{document}
+\title{Every integer occurs as the exact eventual quasipolynomial period of a DP color function}
+\author{Blake Stone (AI-assisted mathematical candidate)}
+\date{December 25, 2026}
+\maketitle
+\begin{abstract}
+We extend the projective-plane counterexample to eventual polynomiality of the minimum DP color function to arbitrary integer periods. For every integer $m\ge2$ we construct a connected graph on $m^2+3m+3$ vertices whose DP color function is eventually quasipolynomial with least period exactly $m$. The triangle-filled complex is the quotient of the barycentric subdivision of a threefold join of $m$-point sets by a free cyclic action. Every nonidentity element of its cyclic fundamental group has a representative of length four. A quantitative triangle-holonomy repair followed by a uniform inclusion--exclusion comparison shows that only finitely many proper permutation cycle profiles can be extremal for each residue class. The zero-residue polynomial is strictly separated from every other constituent polynomial. For prime $m$, the exact eventual formula comes from the minimum fixed point count $q\bmod m$. The case $m=2$ is the explicit thirteen-vertex graph previously constructed as a candidate answer to Kaul--Mudrock's 2019 Question 7.
+\end{abstract}
+
+\section{Statements and prior question}
+For a finite simple graph $G$, $P_{\rm DP}(G,q)$ is the minimum over all $q$-fold correspondence covers of the number of choices of one local color at each vertex that avoid the cover's forbidden pairs across each edge. The local color sets can all be identified with $[q]=\{1,\dots,q\}$. As every partial matching between two local color sets extends to a full matching, it suffices to minimize over assignments of edge permutations $\alpha_{uv}$, with $\alpha_{vu}=\alpha_{uv}^{-1}$, and count choices with $x_v\ne\alpha_{uv}(x_u)$ on each edge.
+
+Kaul and Mudrock posed eventual polynomiality of $P_{\rm DP}(G,q)$ as Question 7 of \cite[Section 1.4, PDF p.5]{KM} (2019 preprint, 2021 journal). Question 2 of the August 2026 paper \cite{KMSU} reiterates it and proves the bipartite case. Our companion \cite{parity} gives a candidate negative answer using a thirteen-vertex graph whose triangle-filled complex is $\mathbb{RP}^2$. We generalize that proof, preserving its exact parity example as the case $m=2$. This resolves a more general period-realization problem: the least period of an eventual quasipolynomial representation need not be bounded at all.
+
+For a graph $G$, let $K(G)$ be the two-dimensional simplicial complex consisting of its vertices, edges, and all filled graph triangles. A function on positive integers has eventual quasipolynomial period $m$ if for all sufficiently large integers $q$ it equals a polynomial $P_r(q)$ for each residue $q\equiv r\pmod m$. Its \emph{least} period is the smallest positive integer with this property.
+
+\begin{theorem}\label{main}
+Fix an integer $m\ge2$. Suppose $G$ is finite, connected and simple, $\pi_1(K(G))\cong\mathbb Z/m\mathbb Z$, and each of its nonidentity fundamental-group elements is represented, up to change of basepoint, by an oriented simple 4-cycle. Then $P_{\rm DP}(G,q)$ is eventually quasipolynomial with least period exactly $m$. Every eventual quasipolynomial period is a multiple of $m$.
+\end{theorem}
+
+\begin{theorem}\label{construct}
+For every integer $m\ge2$, there is an explicit connected simple graph $G_m$ on $m^2+3m+3$ vertices satisfying Theorem~\ref{main}. In particular every integer $m\ge2$ occurs as the exact least eventual quasipolynomial period of a DP color function. Nonexistence of an eventual polynomial follows already for $m=2$.
+\end{theorem}
+
+The proof gives the residue polynomials by a finite minimization over bounded integer cycle counts of the proper divisors of $m$, not by an enumeration of all covers at unbounded $q$. In the prime case this finite minimization is particularly simple, as detailed in Corollary~\ref{prime}. We do not assert that every finite graph has an eventually quasipolynomial DP color function.
+
+\section{Uniform quantitative repair of triangle holonomies}
+Fix $G$ as in Theorem~\ref{main}, write $n=|V(G)|$, and choose a rooted spanning tree $T$. Independent relabeling at each vertex preserves the number of correspondence colorings; we may use the tree labels so that every permutation on $T$ is the identity. Give every chord of $T$ an orientation and regard it as a generator of the free fundamental group of $G$ after the tree is collapsed. Use the group multiplication convention on permutations that applies the first permutation in a word first. For each triangle $C$, choose an oriented traversal and form its word $r_C$ in the chord generators, ignoring tree edges. Then the standard fundamental-group presentation for $K(G)$ consists of these generators and triangle relators: attaching each triangular disk quotients the graph's free fundamental group by the normal closure of its boundary word. This follows from the van Kampen theorem.
+
+Let $d(\sigma,\tau)$ be the number of letters where two permutations of $[q]$ differ. This metric is invariant under multiplication on either side and under inversion, so for products of the same length,
+\[
+ d(\sigma_1\cdots\sigma_\ell,\tau_1\cdots\tau_\ell)
+ \le \sum_{j=1}^{\ell}d(\sigma_j,\tau_j).
+ \tag{1}
+\]
+The triangle defect is
+\[
+ D(\alpha)=\sum_{C}d(\alpha(r_C),1).
+\]
+Here and below all triangle sums are over unordered graph triangles, once each. Conjugation and inversion preserve each defect if the traversal is changed. Call a cover flat if its triangle defect is zero.
+
+\begin{lemma}\label{repair}
+There exists a constant $L$ depending only on the fixed graph and tree such that for every $q$ and every cover $\alpha$ in the tree gauge there is a flat cover $\beta$ satisfying
+\[
+ \sum_{e\in E(G)}d(\alpha_e,\beta_e)\le L D(\alpha).
+ \tag{2}
+\]
+\end{lemma}
+\begin{proof}
+Choose a fixed word $w$ representing a generator of $\mathbb Z/m\mathbb Z$, and for each chord $e$ choose its class $\chi_e\in\{0,1,\dots,m-1\}$. The words $w^m$ and $e w^{-\chi_e}$ are in the normal closure of the triangle relators, and each therefore has an expression as a finite product of conjugates of relators or their inverses. Fix one such expression for each of these finitely many words. Evaluating at the cover and using (1) gives, for $P=\alpha(w)$,
+\[
+ d(P^m,1)\le L_0D(\alpha),\qquad
+ d(\alpha_e,P^{\chi_e})\le L_e D(\alpha)
+ \tag{3}
+\]
+with constants independent of $q$. This follows because the distance of each conjugated relator to the identity equals its original defect.
+
+A permutation has $P^m=1$ precisely when all its cycle lengths divide $m$. On each cycle with length not dividing $m$, its $m$th power moves every letter, whereas it fixes every letter in every cycle of length dividing $m$. Let $Q$ agree with $P$ on the latter cycles, and fix all letters in the former cycles. Then $Q^m=1$ and
+\[
+ d(P,Q)=d(P^m,1)\le L_0D(\alpha).
+\]
+Define $\beta_e=Q^{\chi_e}$ on every chord, and use identity on tree edges. This assignment factors through the cyclic quotient, hence is flat. By (1),
+$d(P^{\chi_e},Q^{\chi_e})\le\chi_e d(P,Q)$, so (3) gives (2) with $L=\sum_{e\notin T}(L_e+\chi_e L_0)$.
+\end{proof}
+
+\section{Eventual optimality forces flatness}
+For $S\subseteq E(G)$ let $c(S)$ denote the number of components of $(V(G),S)$ including isolated vertices. Write $N_\alpha(S)$ for assignments satisfying the forbidden equalities on every edge of $S$, and write $P_\alpha(q)$ for the number avoiding all forbidden equalities. Inclusion--exclusion gives
+\[
+ P_\alpha(q)=\sum_{S\subseteq E(G)}(-1)^{|S|}N_\alpha(S).
+ \tag{4}
+\]
+For any $S$, a spanning tree in each component shows that a fixed root color determines at most one assignment in that component; consequently $N_\alpha(S)\le q^{c(S)}$, with equality for forests.
+
+For two full covers $\alpha,\beta$ put $\Delta=\sum_{e\in E(G)}d(\alpha_e,\beta_e)$. The following uniform bound holds:
+\[
+ |N_\alpha(S)-N_\beta(S)|\le 2\Delta q^{c(S)-1}
+ \quad(S\ne\emptyset).
+ \tag{5}
+\]
+Indeed, an assignment satisfying the equalities for $\alpha$ on $S$ but violating at least one equality for $\beta$ must have at the tail of some oriented edge $uv\in S$ one of the $d(\alpha_{uv},\beta_{uv})$ colors where the permutations differ. Each such tail color determines at most one assignment in its component along the $\alpha$ spanning tree, and the remaining components each have at most $q$ choices. Sum these bounds over the edges. Reverse the roles for the other set difference, giving (5).
+
+Given a nonflat cover $\alpha$, take $\beta$ from Lemma~\ref{repair} and set $D=D(\alpha)>0$. Forest contributions cancel in (4). If $S$ consists of only the three edges of a triangle $C$, its assignment count for $\alpha$ is $(q-d(\alpha(r_C),1))q^{n-3}$, while for $\beta$ it is $q^{n-2}$. The sign of this term is negative, so the sum of all these triangle differences in $P_\alpha-P_\beta$ is exactly $Dq^{n-3}$. Every other cyclic $S$ has rank $n-c(S)\ge3$: in a simple graph the only cyclic spanning edge subset of rank two is an isolated triangle together with isolated vertices. By (2) and (5), the remaining differences in (4) have total absolute value at most $2^{|E(G)|+1}LDq^{n-4}$. Hence
+\[
+ P_\alpha(q)-P_\beta(q)
+ \ge Dq^{n-3}-2^{|E(G)|+1}LDq^{n-4}>0
+ \tag{6}
+\]
+for every sufficiently large $q$, uniformly over covers. Thus every minimizing full cover is flat for all sufficiently large $q$.
+
+\section{Flat counts and dominance of fixed-point profiles}
+Every flat cover in the tree gauge factors through $\mathbb Z/m\mathbb Z$, hence is described by any permutation $Q$ with $Q^m=1$, with chord $e$ assigned $Q^{\chi_e}$. The cycles of $Q$ have lengths dividing $m$. Let $t_d$ be the number of its cycles of length $d$ for each $d\mid m$, so
+\[
+ t_d\in\mathbb Z_{\ge0},\qquad \sum_{d\mid m}d\,t_d=q .
+ \tag{7}
+\]
+For each proper positive divisor $g$ of $m$, define
+\[
+ f_g=\#\{i:Q^g(i)=i\}=\sum_{d\mid g}d\,t_d .
+ \tag{8}
+\]
+The same number counts fixed colors of every power $Q^a$ with $\gcd(a,m)=g$. In particular these proper-divisor fixed-point counts, not the cycle-count $t_m$ itself, determine all nontrivial-holonomy constraints.
+
+For a connected component $W$ of $(V(G),S)$, let its loop image be the subgroup of $\pi_1(K(G))=\mathbb Z/m\mathbb Z$ generated by its closed walks. Basepoint choices do not affect this subgroup because the ambient group is abelian. If it is nontrivial, it is generated by a unique proper positive divisor $g(W)$ of $m$: the gcd of $m$ and representatives of all its loop classes. Choose a spanning tree of $W$. A root-color choice determines all colors along the tree. The remaining edge constraints impose precisely that this root color be fixed by every power of $Q$ in the loop image. Since that image is generated by $g(W)$, the number of choices is $f_{g(W)}$. Equivalently, a color on a cycle of $Q$ of length $d\mid m$ survives all cycle constraints exactly when $d$ divides the gcd $g(W)$. For a trivial loop image, the number of choices is $q$.
+
+Thus, writing $b(S)$ for the number of components with nontrivial loop image, the flat count is exactly
+\[
+ F_G(q,\mathbf f)=
+ \sum_{S\subseteq E(G)}(-1)^{|S|}
+ q^{c(S)-b(S)}\prod_{W:\ {\rm nontrivial\ loop\ image}} f_{g(W)} .
+ \tag{9}
+\]
+This is a polynomial with integer coefficients in $q$ and the finitely many coordinates $f_g$. It is evaluated only at the realizable profiles (8) in the covering problem.
+
+We next show that for all sufficiently large $q$, a componentwise increase of a profile strictly increases this polynomial whenever at least one coordinate increases. This conclusion does not require that the two profiles be realizable, only that they lie in $[0,q]$.
+
+First, if a closed walk has nontrivial class, it contains a nontrivial simple cycle: remove adjacent inverse edges, and if a vertex repeats, split into two shorter closed walks based at that vertex and use that their two classes cannot both be trivial. Triviality is invariant under conjugation/change of starting vertex. Every triangle is nullhomotopic, so a nontrivial cycle has length at least four. A cyclic component containing a nontrivial loop has rank at least three. In rank exactly three, it has exactly four vertices containing a nontrivial 4-cycle. That cycle is chordless in $G$, since a chord would split it into two filled triangles making its class trivial. Therefore every $S$ with $b(S)>0$ and rank exactly three consists of the four edges of one nontrivial 4-cycle and isolated vertices. It contributes $q^{n-4}f_g$ with positive sign, where $g$ is the gcd of its class (using either orientation) and $m$.
+
+For each proper divisor $g$ of $m$, let $a_g$ be the number of such 4-cycles whose homotopy class generates the subgroup $\langle g\rangle$. These are counted by their edge sets without orientation. The assumption that every nonidentity group element is represented by a 4-cycle ensures $a_g\ge1$ by taking the class of $g$ itself. This is all the proof uses from that assumption.
+
+\begin{lemma}\label{dom}
+For all sufficiently large $q$ depending only on $G,m$, and for all real profiles $0\le f_g\le f'_g\le q$, if $\mathbf f\ne\mathbf f'$ then
+\[
+ F_G(q,\mathbf f)<F_G(q,\mathbf f').
+\]
+More precisely, with $\delta=\max_{g\mid m,\ g<m}(f'_g-f_g)>0$,
+\[
+ F_G(q,\mathbf f')-F_G(q,\mathbf f)
+ \ge \delta q^{n-4}-n2^{|E(G)|}\delta q^{n-5}.
+ \tag{10}
+\]
+\end{lemma}
+\begin{proof}
+The terms in (9) with $b(S)=0$ cancel identically. The rank-three terms described above give precisely
+$q^{n-4}\sum_g a_g(f'_g-f_g)\ge\delta q^{n-4}$ by $a_g\ge1$ for every proper divisor. Every other term with a nontrivial loop has rank at least four, i.e., $c(S)\le n-4$. The product finite-difference bound, obtained by replacing one factor at a time, gives
+\[
+ \left|\prod_{j=1}^{b(S)} f'_{g_j}-\prod_{j=1}^{b(S)} f_{g_j}\right|
+ \le b(S)\delta q^{b(S)-1}.
+\]
+Multiplying by $q^{c(S)-b(S)}$ gives at most $n\delta q^{c(S)-1}\le n\delta q^{n-5}$. Summing this bound over at most $2^{|E(G)|}$ terms proves (10).
+\end{proof}
+
+\section{Bounded proper cycles, residue polynomials, and exact period}
+Consider any minimizing flat cover for a sufficiently large $q$. If $t_d\ge m/d$ for some proper divisor $d$ of $m$, choose $m/d$ of its $d$-cycles and replace them, on their same $m$ letters, by a single cycle of length $m$. Leave all other cycles unchanged. The resulting permutation still satisfies $Q^m=1$. For each proper divisor $g$, this operation decreases $f_g$ by $m$ if $d\mid g$ and leaves it unchanged otherwise, by (8). It strictly decreases $f_d$. Lemma~\ref{dom} shows that this replacement strictly decreases the corresponding coloring count, contradicting minimality. Therefore every minimizing flat cover satisfies the uniform finite bounds
+\[
+ 0\le t_d<m/d \qquad(d\mid m,\ d<m).
+ \tag{11}
+\]
+In particular its residual number of letters outside $m$-cycles is
+\[
+ s(\mathbf t)=\sum_{d\mid m,\ d<m}d\,t_d
+ \le \sum_{d\mid m,\ d<m}(m-d)=:B_m<\infty.
+\]
+For each residue $r\in\{0,\dots,m-1\}$ define the finite set
+\[
+ \mathcal T_r=\left\{
+ (t_d)_{d\mid m,\ d<m}:\ 0\le t_d<m/d,\ 
+ t_d\in\mathbb Z,\ s(\mathbf t)\equiv r\pmod m
+ \right\}.
+ \tag{12}
+\]
+It is nonempty: take $t_1=r$ with all other proper-divisor counts zero. For every $q\ge B_m$ with this residue, every vector in $\mathcal T_r$ is realized by a full cyclic permutation assignment: add $(q-s(\mathbf t))/m$ cycles of length $m$, a nonnegative integer. Its proper-divisor fixed counts are independent of $q$. Combining (6), (9), and (11)--(12), for all sufficiently large such $q$ we obtain the exact formula
+\[
+ P_{\rm DP}(G,q)
+ =\min_{\mathbf t\in\mathcal T_r}
+       F_G\big(q,\,( \sum_{d\mid g}d t_d )_{g\mid m,\ g<m}\big).
+ \tag{13}
+\]
+Every entry of the minimum is an integer-coefficient polynomial in $q$. A finite nonempty collection of real polynomials has an eventual pointwise minimum equal to one member of the collection: for each pair of different polynomials their difference has a fixed nonzero sign at all sufficiently large real arguments, by its leading term; identical polynomials require no distinction. A common threshold exists for all pairs, and then choose a smallest member. Thus there is a polynomial $p_r$ on each residue class in (13). There are finitely many residues, so one common eventual threshold suffices. This proves eventual quasipolynomiality of period $m$.
+
+It remains to certify that this period is least, rather than merely an upper bound. For residue zero, the all-$m$-cycle permutation is allowed and has profile $\mathbf f=\mathbf0$. Every nonzero proper-cycle profile has some $t_d>0$ and hence $f_d>0$. Lemma~\ref{dom} implies that the zero profile strictly wins over every other such profile for all sufficiently large $q$. In particular
+\[
+ p_0(q)=F_G(q,\mathbf0).
+\]
+For every nonzero residue $r$, all vectors in $\mathcal T_r$ have at least one proper cycle, since $s(\mathbf t)\equiv r\ne0$. Each of their polynomials therefore differs from $p_0$: by (10) its difference is strictly positive for all sufficiently large $q$, or directly its leading difference is
+$q^{n-4}\sum_g a_g f_g$ with a strictly positive coefficient. Thus
+\[
+ p_r\not\equiv p_0\qquad(1\le r<m).
+ \tag{14}
+\]
+No assertion that all nonzero-residue polynomials are mutually distinct is necessary.
+
+Suppose that this function had some other eventual quasipolynomial period $d\ge1$. If $m\nmid d$, put $r=d\bmod m$, so $1\le r<m$. Let $u_0(q)$ be the polynomial of that alternative representation on the residue $0\bmod d$. There are infinitely many positive integers satisfying $q\equiv0\pmod d$ and $q\equiv0\pmod m$, namely multiples of $\operatorname{lcm}(d,m)$; thus $u_0=p_0$ as polynomials. There are also infinitely many satisfying $q\equiv0\pmod d$ and $q\equiv r\pmod m$, namely $d+k\operatorname{lcm}(d,m)$, $k\ge0$. Consequently $u_0=p_r$, contradicting (14). Hence $m\mid d$. This proves Theorem~\ref{main}.
+
+\begin{corollary}\label{prime}
+Under the hypotheses of Theorem~\ref{main}, if $m=p$ is prime, then for all sufficiently large $q$ the exact formula is
+\[
+ P_{\rm DP}(G,q)=F_G(q,(h)),\qquad h=q\bmod p,
+\]
+because $g=1$ is the only proper positive divisor and $t_1=h$ is the only possible bounded vector in (12). If $a$ is the number of nontrivial 4-cycles, the constituent polynomials differ for every pair of distinct residues:
+\[
+ p_{r'}(q)-p_r(q)=a(r'-r)q^{n-4}+O(q^{n-5})\quad(0\le r<r'<p).
+\]
+\end{corollary}
+This includes the previous period-two formula with $h=0$ or $1$.
+
+\section{Explicit graphs with cyclic fundamental groups and essential 4-cycles}
+For each $m\ge2$ let $X_m$ be the simplicial join of three disjoint discrete sets each of size $m$. Its vertices are pairs $(i,a)$ with $i\in\{1,2,3\}$ and $a\in\mathbb Z/m\mathbb Z$; a nonempty face contains at most one vertex for each $i$. It is a pure two-dimensional complex. The barycentric subdivision $\widetilde K_m$ has the nonempty faces of $X_m$ as vertices; an edge joins two distinct faces exactly when they are strictly nested, and a triangle is a strictly nested chain of three faces.
+
+We record the relevant topological properties explicitly. The join of the first two discrete sets is the complete bipartite graph $K_{m,m}$ and is connected. Joining with the third discrete set gives the union of $m$ cones on the same connected graph. Each cone is contractible; by the van Kampen theorem, the union of any two of these cones is simply connected, and repeatedly adjoining another contractible cone with connected intersection (the base graph) preserves simple connectivity. The theorem applies to these finite simplicial subcomplexes, for example by passing to their open neighborhoods after subdivision; equivalently the same fact follows from the usual van Kampen theorem for CW complexes. This proves simple connectivity of $|X_m|$, and subdivision preserves its underlying space.
+
+The cyclic group acts by simultaneously adding $t\in\mathbb Z/m\mathbb Z$ to every occupied second coordinate, preserving the first coordinate. Denote the image of a face $A$ by $A+t$. For $t\ne0$, $A$ and $A+t$ are disjoint, and every vertex $(i,a)$ in $A$ is incompatible with the corresponding translated vertex $(i,a+t)$: they have the same first coordinate and cannot belong to one face. A nonempty face cannot be stabilized by a nonzero translation, as each occupied part has exactly one vertex. Nor can a point of the geometric realization be fixed: its barycentric support is a nonempty face, and stabilizing the point would stabilize that face. Hence this group action on the finite complex is free on its underlying space.
+
+A finite group acting freely by homeomorphisms on this compact metrizable space yields a covering projection onto the quotient. For completeness, at any point $x$ choose pairwise disjoint neighborhoods of its finitely many distinct orbit points; intersect the inverse translates of these neighborhoods to obtain an open neighborhood $U$ of $x$ whose translates are pairwise disjoint. The inverse image of its projected neighborhood is the disjoint union of those translates, each mapped homeomorphically onto the same open image. This verifies the covering condition. The source space is connected and simply connected, locally path connected as a finite simplicial complex, so the fundamental group of the quotient is the deck group $\mathbb Z/m\mathbb Z$. One can also see this directly: a loop lifts from a chosen basepoint to exactly one point of its orbit, and its endpoint translation is its group class. Every orbit point is reachable by a path upstairs, and two loops with the same endpoint translation differ by a loop upstairs, nullhomotopic by simple connectivity. The action commutes with the subdivision construction, so the same statements apply to $\widetilde K_m$.
+
+Define $G_m$ to be the graph whose vertices are the translation orbits $[A]$ of nonempty faces of $X_m$, where distinct orbits are adjacent if some representatives are strictly nested. There are $3m$ faces with one vertex, $3m^2$ with two, and $m^3$ with three. Every orbit has size $m$, so
+\[
+ |V(G_m)|=(3m+3m^2+m^3)/m=m^2+3m+3 .
+\]
+The graph is simple by definition and connected because the subdivision graph is connected.
+
+We verify carefully that filling every graph triangle introduces no triangle beyond the simplicial quotient. For every nonempty face $A$ and every nonzero $t$, there is no edge path of length at most three in the subdivision graph from $A$ to $A+t$. The endpoints are incompatible as above, hence not comparable. If a face $B$ is comparable to both, it would be either a nonempty common subset of disjoint faces, a common superset containing conflicting vertices of one part, or force comparability of the endpoints. All are impossible. If there were a length-three path $A,B,C,A+t$, the faces $B,C$ would be comparable and each would be comparable to its adjacent endpoint. There are four cases:
+\begin{itemize}
+\item $A\subset B$, $A+t\subset C$: their larger middle face would contain the two endpoints, including conflicting vertices in a part.
+\item $B\subset A$, $C\subset A+t$: the disjoint nonempty middle faces are not comparable.
+\item $A\subset B$, $C\subset A+t$: if $C\subset B$, any vertex of $C$ conflicts with its untranslated counterpart in $A$, contrary to $B$ being a face. If $B\subset C$, the endpoint faces would have a nonempty intersection, impossible.
+\item $B\subset A$, $A+t\subset C$: the same contradiction with the two endpoints reversed.
+\end{itemize}
+Thus no such path exists.
+
+For any lifted vertex $A$ and any neighbor orbit $[B]$ of $[A]$, there is exactly one representative of $[B]$ adjacent to $A$. At least one exists by definition and equivariance. If two existed they would be distinct translates of the same face and connected by a length-two path through $A$, contradicting the preceding bound. Therefore every graph edge path lifts uniquely once an initial representative is selected. A graph triangle cannot lift to a path of length three ending at a nonidentity translate of its initial point, so it lifts to a closed triangle. Its three distinct pairwise comparable faces form a strictly nested chain, i.e., a triangular face of $\widetilde K_m$. Conversely each triangular face projects to a graph triangle because nested faces have different sizes and are in different orbits. Lifting uniqueness implies that every graph triangle has exactly one orbit of lifted triangles, and every graph edge has exactly one orbit of lifted edges. More explicitly, two different putative simplex orbits with the same projected vertices can be translated so as to share a representative of one vertex; adjacency to that representative determines the other vertices uniquely. Therefore the entire two-dimensional simplicial quotient is precisely the complex $K(G_m)$ formed by filling every graph triangle. Its realization is homeomorphic to the topological quotient: each simplex projects injectively (its vertices have distinct sizes), simplex-orbit uniqueness identifies exactly the same simplices, and the induced bijection of compact Hausdorff realizations is a homeomorphism. We conclude that
+\[
+ \pi_1(K(G_m))\cong\mathbb Z/m\mathbb Z .
+\]
+
+Finally fix any nonzero $t\in\mathbb Z/m\mathbb Z$. Consider the following four-edge path upstairs:
+\[
+ \{(1,0)\}\ \longrightarrow\
+ \{(1,0),(2,0)\}\ \longrightarrow\
+ \{(2,0)\}\ \longrightarrow\
+ \{(1,t),(2,0)\}\ \longrightarrow\
+ \{(1,t)\}.
+\]
+The first and last singleton have the same orbit; the middle singleton is in a different part; and the two two-vertex faces have different orbits because a simultaneous translation taking one to the other would have to fix the second coordinate of $(2,0)$, forcing zero translation. The four projected vertices are distinct, hence form a simple cycle. Its lift starting at $\{(1,0)\}$ ends at the translate by $t$, so its fundamental-group class is $t$, with the consistent covering convention. This provides a length-four representative of every nonidentity element. Theorem~\ref{main} applies and proves Theorem~\ref{construct}.
+
+For $m=2$ the join is the boundary of the octahedron, the simultaneous shift is antipodal, and the quotient is the projective-plane complex of \cite{parity}. The graph has thirteen vertices and exactly the parity behavior described there. Larger $m$ yield nonmanifold complexes, which is harmless: the proof only uses the covering and triangle holonomy properties.
+
+\section{Attribution and scope}
+The original eventual polynomiality question is \cite[Question 7]{KM}, reiterated as Question 2 of \cite{KMSU}. Known partial positive results for graphs with a feedback vertex set of size one and for bipartite graphs appear in \cite{HK,KMSU}. In particular this construction is never bipartite: the quotient retains triangles. The dual DP color function, which maximizes rather than minimizes over covers, was previously shown by Mudrock and Sharbel to have parity behavior on $K_4$ \cite{MS}; that different extremum does not settle minimum eventual polynomiality. We use the field's standard inclusion--exclusion formula for a fixed full cover, the classical group presentation from triangular relators and ordinary covering-space topology. The quantitative repair and the domination comparison for proper cycle profiles are the candidate contributions; the special parity construction and its proof were given in our companion \cite{parity}.
+
+Indexed searches performed December 25, 2026 for DP color function quasipolynomial periods, parity, fundamental groups, and correspondence coloring cyclic group constructions returned the original question/partial solutions and the distinct dual parity result, not a matching minimum-cover period-realization theorem. Direct World Research State searches for title/abstract DP color function quasipolynomial period, correspondence coloring finite cyclic group, and full text DP color function fundamental group returned zero matches among the indexed works; the original source/counterexample term searches also returned zero matching works, as reported in the companion. Priority remains provisional; this is not external peer review or Lean certification.
+
+The residue minimization in (13) is finite and explicit in terms of a fixed graph. It does not require evaluating exponentially many permutation assignments for growing $q$, but still uses inclusion--exclusion over all edge subsets of the fixed graph. No claim of efficient algorithm in the graph order or smallest graph for a given period is made. Nor is the question whether $P_{\rm DP}(G,q)$ is eventually quasipolynomial for every graph answered here. The theorem shows that if such a general assertion holds, its periods must be unrestricted.
+\begin{thebibliography}{9}
+\bibitem{KM} H. Kaul and J. A. Mudrock, On the chromatic polynomial and counting DP-colorings of graphs, Advances in Applied Mathematics 123 (2021), 103121; arXiv:1904.07697v3. \url{https://arxiv.org/abs/1904.07697}.
+\bibitem{HK} C. Halberg, H. Kaul, A. Liu, J. A. Mudrock, P. Shin and S. Thomason, On polynomial representations of the DP color function: theta graphs and their generalizations, Journal of Combinatorics 15 (2024), 451--468; arXiv:2012.12897. \url{https://arxiv.org/abs/2012.12897}.
+\bibitem{KMSU} H. Kaul, J. A. Mudrock, G. Sharma and A. Ullyot, The DP Color Function of Bipartite Graphs, arXiv:2608.02335v1, August 3, 2026. \url{https://arxiv.org/abs/2608.02335}.
+\bibitem{MS} J. A. Mudrock and G. Sharbel, On polynomial representations of dual DP color functions, Discussiones Mathematicae Graph Theory; arXiv:2407.04807. \url{https://arxiv.org/abs/2407.04807}.
+\bibitem{parity} B. Stone, The DP color function need not be eventually polynomial: a thirteen-vertex projective-plane counterexample, AI-assisted companion manuscript, December 25, 2026.
+\end{thebibliography}
+\end{document}

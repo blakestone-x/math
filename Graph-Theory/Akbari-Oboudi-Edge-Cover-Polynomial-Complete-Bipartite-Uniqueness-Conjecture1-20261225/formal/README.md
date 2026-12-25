@@ -1,0 +1,3 @@
+# Akbari–Oboudi edge-cover uniqueness: actual Lean core
+
+The exact subset-polynomial theorem `EdgeCoverUnique.bipartite_edge_cover_unique` proves the complete bipartite finishing step for a finite labeled bipartite graph model with injective row-neighbor maps. Additional exact theorems verify the p=2 critical six/eight-edge subset bounds, all large central-binomial deficit bounds, global product-loss arithmetic and the three-missing-tuple contradiction. Lean 4.19.0, pinned Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b; only standard axioms. The full arbitrary-graph reduction, Tutte–Berge separator and graph-local configurations are not formalized. The full manuscript is internally mathematically audited, not a complete Lean theorem. See [receipt](RECEIPT.md).

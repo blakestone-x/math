@@ -1,5 +1,12 @@
 # Full research catalog — Blake Stone
 
+### Two broad structural extensions and checked edge-cover core (December 25)
+
+- [Kaul–Mudrock DP color function: exact least eventual period every integer](Graph-Theory/Kaul-Mudrock-DP-Color-Function-All-Integer-Eventual-Quasipolynomial-Periods-20261225/README.md) — For all m≥2, explicit graph on m²+3m+3 vertices and least period exactly m.
+- [Complex Vandermonde sharp second-order law for all positive powers](Analysis/Chen-Djokovic-Complex-Vandermonde-All-Positive-Powers-20261225/README.md) — Universal fixed-p n log n coefficient and exact equilibrium/Hessian.
+- [Akbari–Oboudi actual Lean finishing lemma and counting core](Graph-Theory/Akbari-Oboudi-Edge-Cover-Polynomial-Complete-Bipartite-Uniqueness-Conjecture1-20261225/formal/README.md) — full arbitrary-graph reduction remains mathematical.
+
+
 ### Three more audited results (December 25)
 
 - [Akbari–Oboudi 2013 Conjecture 1: all complete bipartite edge-cover uniqueness](Graph-Theory/Akbari-Oboudi-Edge-Cover-Polynomial-Complete-Bipartite-Uniqueness-Conjecture1-20261225/README.md) — All p,q≥2 under original no-isolated-vertex scope; two independent audits.
