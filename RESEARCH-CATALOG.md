@@ -1,5 +1,14 @@
 # Full research catalog — Blake Stone
 
+### Four independently audited results: random spanning trees, Ising reconstruction, and graph complexity (December 25)
+
+- [Kúsz Problem 2: both logarithmic threshold gaps](Probability/Kusz-Problem2-Random-Spanning-Tree-Agreement-Sharp-Temperature-Orders-20261225/README.md): Gibbs spanning tree agreement at β≫n² and stepwise Prim agreement β≫n³, matching prior lower regimes. Two claim-first cold audits and independent exact electrical checks. Critical scaling laws remain open.
+- [Galicza–Pete Question 8.9(a): exact Ising covariance criterion](Probability/Galicza-Pete-General-Ising-Covariance-Operator-Sharp-Tree-RSR-20261225/README.md): sharp general zero-field ferromagnetic revealment bound and full Boolean reconstruction iff the covariance norm diverges, plus sharp regular-tree phase diagram including the endpoint. Two cold audits; DSS and Lebowitz prior credited. Part (b) not resolved.
+- [CFMT §6: locating-dominating set by distance to cluster](Graph-Theory/CFMT-LDS-Distance-to-Cluster-Exact-Double-Exponential-ETH-20261225/README.md): 2^{2^{O(k)}} algorithm and matching ETH-conditional double-exponential lower bound. Two cold audits; prior double-exponential size kernel credited.
+- [Constructive linear feedback-edge kernels for Test Cover and covered Test Cover](Graph-Theory/CFMT-Test-Cover-Covered-Constructive-Linear-Feedback-Edge-Kernel-20261225/README.md): exact finite catalogue, zero-boundary global empty-row treatment, computable size constants; prior generic framework credited. Not an explicit named Test Cover conjecture.
+
+All are internally audited candidate research with provisional priority; no external peer review or Lean formalization claimed.
+
 ### Actual Lean counterexample to Kalai's 1994 absorption question; audited structural research (December 25)
 
 - [Kalai Open Problem 9.27: numeric negative answer checked in Lean](Probability/Aldous-Fill-Kalai-Open-Problem927-Constant-Cut-Absorption-Counterexample-20261225/formal/counterexample/README.md): actual finite stochastic kernel, cut bound at most 4, and failure of every fixed polylogarithmic absorption bound. Author and independent source replays; not clean public checkout or external review. Arbitrary K>1 and measure-space realization remain prose.
