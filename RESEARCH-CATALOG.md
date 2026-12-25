@@ -1,5 +1,16 @@
 # Full research catalog — Blake Stone
 
+## December 25 — arbitrary-graph inversion cutoff, exact communication rate, circular-beta fluctuations, and convex variational factor (12:28 UTC)
+
+- [Exact fixed-cardinality inversion cutoff on every simple graph](Probability/Ai-Fixed-K-All-Simple-Graph-Inversion-Gaussian-Cutoff-20261225/README.md): Gaussian TV profile for any diverging edge count, exact parity and bounded-edge profile, no degree assumptions. Complete-graph companion credited; uniform-subset and repeated-arc extensions separate.
+- [Marginal-uniform random exclusion: exact dimensions and sharp common rate](Computer-Science/Bae-Marginal-Uniform-REC-Exact-Dimension-Sharp-Rate-20261225/README.md): two equal alphabets classical dimension 2m; two trits quantum dimension 3. Exact uniform marginal vs joint tensor-product table distinguished, optimal asymptotic rate m/(m−1) both models.
+- [Pinned circular-beta Kolmogorov–Smirnov two-scale law](Probability/Fyodorov-LeDoussal-Circular-Beta-Pinned-KS-Two-Scale-20261225/README.md): stable Gaussian anchor and conditional sign-mixture residual, with prior extreme-value results credited.
+- [Unconditional projection sharp-factor variational reduction](Geometry/Fradelizi-et-al-Unconditional-Projection-Conj3-Disproof-20261225/restricted-difference-variational/README.md): exact restricted difference body maximum, explicit lower bound and strict Rogers–Shephard bound. Not a new original disproof claim or numerical optimum.
+- [Actual Lean restricted simplex component](Geometry/Fradelizi-et-al-Unconditional-Projection-Conj3-Disproof-20261225/restricted-difference-variational/formal-simplex/README.md): three actual finite barycentric/triangle theorems, six standard reports, author fresh wrapper and importer; independent public replay pending. Not the entire volume theorem.
+- [Independent public Blanco deletion transfer replay](Graph-Theory/Blanco-et-al-Graph-Indexed-Decomposition-Connected-Treewidth-Disproof-20261225/formal-deletion/independent-public-replay.md): exact public source, fresh proof and importer, 12 standard reports, author proof object hashes reproduced. Only actual deletion transfer and immediate obstruction formalized.
+
+Four independently internally audited manuscripts, one actual formal component, and one independent public verification receipt. Priority provisional; external peer review not claimed.
+
 ## December 25 — full fixed-k inversion cutoff, exact unrestricted-state exclusion, and projection disproof (12:16 UTC)
 
 - [Exact Gaussian cutoff in every fixed-cardinality tournament inversion walk](Probability/Ai-Fixed-K-Tournament-Inversion-Gaussian-Cutoff-20261225/README.md): Sharp all-k≥2 window, parity-adjusted Gaussian profile and genuine periodic uniform obstruction. Classical hypercube and state-space classification credited.

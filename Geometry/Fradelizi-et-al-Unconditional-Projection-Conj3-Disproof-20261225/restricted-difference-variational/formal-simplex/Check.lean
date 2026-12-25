@@ -1,0 +1,9 @@
+module
+public import FMMRestricted
+@[expose] public section
+#check FMMRestricted.simplex_restricted_iff
+#check FMMRestricted.centered_triangle_sector
+#check FMMRestricted.simplex_vertex_difference_missing
+#print axioms FMMRestricted.simplex_restricted_iff
+#print axioms FMMRestricted.centered_triangle_sector
+#print axioms FMMRestricted.simplex_vertex_difference_missing
