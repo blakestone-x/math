@@ -1,5 +1,9 @@
 # Full research catalog — Blake Stone
 
+### Counting complexity (December 25)
+
+- [Ohsaka–Matsuoka Q1: all integer exponents on symmetric positive definite DPP kernels](Computer-Science/Ohsaka-Matsuoka-Q1-All-Integer-Determinant-Power-Normalizer-SPD-Counting-Hardness-20261225/README.md): exact #P-completeness for all fixed integers p≥2; odd p≥3 and strengthening of higher even p, p=2 Gurvits prior; rational close-to-identity/domain restrictions. Two cold mathematical audits with exact modular tests; fractional exponents and approximation remain open.
+
 ### Permutation probability and matching spectra (December 25)
 
 - [All bounded-mean permutation-board limits and sharp Poisson defect](Probability/Chatterjee-Diaconis-Meckes-Arbitrary-Permutation-Boards-Full-Limit-Classification-Sharp-Defect-20261225/README.md): exact Poisson–Bernoulli limit classification and realizability, uniform finite approximation, relative error through near-matching cancellation. Earlier BHJ/Roos convergence criterion and signed correction credited; internally audited, not Lean.
