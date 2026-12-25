@@ -1,5 +1,14 @@
 # Selected recent research highlights
 
+## December 25 — full Lo–Wade conjecture, complete Gaussian spectral dichotomy and two phase diagrams (10:04 UTC)
+
+- [Full Lo–Wade Conjecture 1.9](Probability/Lo-Wade-Full-Conjecture19-All-Increment-Laws-20261225/README.md): almost-sure diffusive lower escape exponent for centre of mass for **every** increment law under the original support condition; no moments. Earlier lattice/stable-restricted theorems credited.
+- [Full Gaussian spectral-measure dichotomy](Probability/Xiao-Wu-Gaussian-Complete-Spectral-Measure-Dichotomy-20261225/README.md): sharp finite autocovariance norm coefficient for every bounded absolutely continuous spectrum, a.s. divergence for singular/unbounded spectrum; centering removes the zero-frequency atom, no Gumbel claim.
+- [Complete full-support competing-types phase diagram](Probability/Antunovic-Mossel-Racz-All-Type-Full-Support-Phase-Diagram-20261225/README.md): all type counts/neighbor counts, robust positive examples for k≥4,m≥2, sharp three-type predecessor and prior AMR/HJ credited.
+- [Random diameter asymmetric boundary-density phase law](Probability/Henze-Jammalamadaka-Asymmetric-Diameter-Rare-Endpoint-Phase-20261225/README.md): pair-driven Weibull, rare-endpoint Weibull and exact critical non-Weibull crossover. He/Lao–Mayer original subclasses credited.
+
+Two independent internal mathematical checks per paper. No formal or external peer-review claim for these packages; historical priority provisional.
+
 ## December 25 — non-Gaussian covariance universality and three further audited sharp theorems (09:56 UTC)
 
 - [Finite-moment Xiao–Wu universality](Probability/Xiao-Wu-NonGaussian-Finite-Moment-Spectral-Universality-20261225/README.md): extends exact leading spectral constant to all iid innovations with finite p>2, all absolutely summable two-sided filters and positive aspect ratios, a.s. and moments q≤p/2.
