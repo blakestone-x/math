@@ -10,6 +10,46 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: ranked selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
+## [Heilman Question 8.2: concentration of every independence-polynomial mode](Graph-Theory/Heilman-Q82-Cayley-Tree-Independence-Polynomial-Mode-Concentration-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate answer to exact mode-location question for uniform labelled trees, normalized deterministic mode for every fixed positive activity, pressure and conditional variance bounds. Unit-activity log-partition CLT/additive toll and general forest unimodality already known; no novelty on them.
+
+[Manuscript PDF](Graph-Theory/Heilman-Q82-Cayley-Tree-Independence-Polynomial-Mode-Concentration-20261225/paper.pdf) · [Audit 1](Graph-Theory/Heilman-Q82-Cayley-Tree-Independence-Polynomial-Mode-Concentration-20261225/AUDIT-1.md) · [Audit 2](Graph-Theory/Heilman-Q82-Cayley-Tree-Independence-Polynomial-Mode-Concentration-20261225/AUDIT-2.md)
+
+## [Heilman Question 8.3: quenched coefficient entropy and exponential path improvement](Graph-Theory/Heilman-Q83-Cayley-Tree-Quenched-Coefficient-Entropy-Exponential-Path-Improvement-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate full fixed positive proportional density result up to independence ratio Ω, strict positive exponential gain over path counts for compact densities through 1/2. For literally fixed integer k the exponential claim is impossible; not asserted. Prior forest unimodality and binomial fibers credited.
+
+[Manuscript PDF](Graph-Theory/Heilman-Q83-Cayley-Tree-Quenched-Coefficient-Entropy-Exponential-Path-Improvement-20261225/paper.pdf) · [Audit 1](Graph-Theory/Heilman-Q83-Cayley-Tree-Quenched-Coefficient-Entropy-Exponential-Path-Improvement-20261225/AUDIT-1.md) · [Audit 2](Graph-Theory/Heilman-Q83-Cayley-Tree-Quenched-Coefficient-Entropy-Exponential-Path-Improvement-20261225/AUDIT-2.md)
+
+## [Exact adjacent coefficient ratio profile of a uniform labelled tree](Graph-Theory/Heilman-Cayley-Tree-Exact-Adjacent-Coefficient-Ratios-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate exact limiting adjacent ratio at every fixed compact interior density, monotonic signs outside an arbitrarily small proportional window, not a new unimodality result. Zhang–Li, Li–Vallier–Zhang, Fang et al and Levit prior credited.
+
+[Manuscript PDF](Graph-Theory/Heilman-Cayley-Tree-Exact-Adjacent-Coefficient-Ratios-20261225/paper.pdf) · [Audit 1](Graph-Theory/Heilman-Cayley-Tree-Exact-Adjacent-Coefficient-Ratios-20261225/AUDIT-1.md) · [Audit 2](Graph-Theory/Heilman-Cayley-Tree-Exact-Adjacent-Coefficient-Ratios-20261225/AUDIT-2.md)
+
+## [Random-tree independence coefficients: full interior strict log-concavity and deterministic curvature](Graph-Theory/Basit-Galvin-Heilman-Random-Labelled-Tree-Strict-Bulk-Logconcavity-Deterministic-Curvature-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate extension to all compact interior densities, including activity >12 and beyond 17α/25 prefix. Exact local log curvature and deterministic F″ profile with saddlepoint prefactor. Fang et al identical centered Fourier method in bounded activity, Levit prefix, Zhang–Li/LVZ all-forest unimodality credited; no novelty on their results. Endpoint regimes remain open.
+
+[Manuscript PDF](Graph-Theory/Basit-Galvin-Heilman-Random-Labelled-Tree-Strict-Bulk-Logconcavity-Deterministic-Curvature-20261225/paper.pdf) · [Audit 1](Graph-Theory/Basit-Galvin-Heilman-Random-Labelled-Tree-Strict-Bulk-Logconcavity-Deterministic-Curvature-20261225/AUDIT-1.md) · [Audit 2](Graph-Theory/Basit-Galvin-Heilman-Random-Labelled-Tree-Strict-Bulk-Logconcavity-Deterministic-Curvature-20261225/AUDIT-2.md)
+
+## [Brasco Remark 1.2: exact subunit-exponent Cheeger equality characterization](Geometry/Brasco-Beyond-Cheeger-Remark12-Subunit-Exponent-Equality-Full-Characterization-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate answers convex-domain question and characterizes bounded Lipschitz domains: equality iff ordinary self-Cheeger. Cubes in d≥2 and suitable smooth ellipsoids are strict counterexamples; unique normalized relaxed optimizer, unbounded convex both vanish under prior tube mechanism.
+
+[Manuscript PDF](Geometry/Brasco-Beyond-Cheeger-Remark12-Subunit-Exponent-Equality-Full-Characterization-20261225/paper.pdf) · [Audit 1](Geometry/Brasco-Beyond-Cheeger-Remark12-Subunit-Exponent-Equality-Full-Characterization-20261225/AUDIT-1.md) · [Audit 2](Geometry/Brasco-Beyond-Cheeger-Remark12-Subunit-Exponent-Equality-Full-Characterization-20261225/AUDIT-2.md)
+
 ## [Exact dynamic Poisson–Voronoi temporal covariance and memory transition](Probability/Xia-Shi-Wen-Dynamic-Poisson-Voronoi-Exact-Temporal-Covariance-and-Memory-20261224/README.md)
 
 **Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.

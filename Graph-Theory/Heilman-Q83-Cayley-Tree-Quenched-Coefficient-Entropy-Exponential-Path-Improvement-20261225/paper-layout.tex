@@ -1,0 +1,195 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Quenched coefficient entropy of uniform labeled trees and exponential improvement of the path bound}
+\author{Blake Stone, AI-assisted research draft}
+\date{24 December 2026}
+\setlength{\textwidth}{6.8in}\setlength{\oddsidemargin}{-0.15in}\setlength{\evensidemargin}{-0.15in}\setlength{\emergencystretch}{2em}
+\begin{document}\sloppy
+\maketitle
+\begin{abstract}
+We answer Heilman's Question 8.3 in its fixed-positive-density regime. The number of independent sets of size $\lfloor\alpha n\rfloor$ in a uniformly random labeled tree exceeds the path lower bound by an exponential factor with probability tending to one, for every fixed $0<\alpha\le1/2$. More generally we identify the exact exponential rate of the coefficient for every fixed density below the classical independence ratio. The proof uses a quenched pressure from the critical Poisson Galton--Watson fringe law, a leaf-based conditional binomial smoothing argument, and a strictly positive pressure gap from a positive density of disjoint pendant cherry modifications. The conclusion is about the typical random tree, not the deterministic worst case.
+\end{abstract}
+
+\section{Statement and exact source question}
+Let $T_n$ be uniform on the $n^{n-2}$ labeled trees on $[n]$. Let $x_k(T)$ count independent sets of cardinality $k$ and $Z_T(\lambda)=\sum_k x_k(T)\lambda^k$. Steven Heilman's \emph{Independent Sets of Random Trees and Sparse Random Graphs}, Journal of Graph Theory (2025), DOI \href{https://doi.org/10.1002/jgt.23225}{10.1002/jgt.23225}, Lemma 7.3 gives a deterministic lower bound based on Wingard's path minimum
+\[
+ c_{k,n}=\binom{n-k+1}{k},\qquad 0\le k\le(n+1)/2.
+\]
+Question 8.3 asks whether an exponential improvement holds with high probability. The corresponding preprint \href{https://arxiv.org/abs/2006.04756}{arXiv:2006.04756v1} states Question 1.23, referring to Lemma 8.3. Its surrounding derivation sets $\alpha=k/n$ and takes Stirling asymptotics, so the natural regime is a fixed positive density $\alpha$ as $n\to\infty$. For a fixed integer $k$, a positive exponential factor in $n$ is impossible, since $x_k(T_n)\le\binom nk$ is polynomial. The theorem below is explicitly for fixed proportional density. The more general (and logically different) unimodality question has meanwhile been solved for every finite forest by Zhang--Li (Zenodo DOI:10.5281/zenodo.22999166, 27 September 2026) and Li--Vallier--Zhang, arXiv:2610.07943 (6 October 2026), Theorem 1.1, the latter accompanied by a Lean development. Fang--Lu--Nevo--Yao--Zheng, arXiv:2609.20961, Theorem 1.2 and Section 9, had previously proved eventual forest unimodality and strict log-concavity for fixed positive density through $17\beta(F)/25$; Levit, arXiv:2610.22098, Theorem 1.3, completes the strict prefix from rank one through that fraction. Li--Vallier--Zhang, Section 2.2, Lemma 2.2, also uses a general conditional binomial mixture. These global unimodality, prefix log-concavity, and binomial-fiber results precede the present work. They do not identify the normalized limiting mode of the random labeled tree, its individual-coefficient entropy, or its strict exponential improvement over path counts.
+
+Define the positive constant $\Omega$ by $\Omega=e^{-\Omega}$, the classical limiting independence ratio of uniform labeled trees. For a finite rooted tree $H$, let
+\[
+ U_H(t)=\log\left(1+\exp\Big[t-\sum_{C}U_C(t)\Big]\right),
+ \qquad F(t)=\mathbb E U_{\mathcal T}(t),
+\]
+where $C$ ranges over the root's child subtrees, and $\mathcal T$ is the almost surely finite critical Poisson$(1)$ Galton--Watson tree.
+\begin{theorem}
+The function $F$ is differentiable with continuous strictly increasing derivative, mapping $\mathbb R$ onto $(0,\Omega)$. For every fixed $0<\alpha<\Omega$, let $t_\alpha$ be the unique solution $F'(t_\alpha)=\alpha$. Then
+\[
+ \frac1n\log x_{\lfloor\alpha n\rfloor}(T_n)
+ \xrightarrow{\mathbb P} s(\alpha):=F(t_\alpha)-\alpha t_\alpha
+ =\inf_{t\in\mathbb R}[F(t)-\alpha t].
+\]
+Here $\log0=-\infty$, and in particular the coefficient is positive with high probability.
+
+For every fixed $0<\alpha\le1/2$ there exists $b_\alpha>0$ such that, writing $k_n=\lfloor\alpha n\rfloor$,
+\[
+ \mathbb P\left(x_{k_n}(T_n)\ge e^{b_\alpha n}\binom{n-k_n+1}{k_n}\right)\longrightarrow1.
+\]
+This is an exponential improvement of the exact path coefficient, hence also of the exponential-order lower bound in Heilman's Lemma 7.3. The same conclusion holds uniformly over any fixed compact density interval contained in $(0,1/2]$ if the positive improvement constant is reduced appropriately.
+\end{theorem}
+We prove the pointwise claim first and give the uniform statement at the end. The entropy formula for the whole open interval $(0,\Omega)$ is stronger than the requested path improvement.
+
+\section{Pressure and variance tools}
+We include the properties needed from the companion mode-location proof so the argument does not depend on any unproved conditional statement. Root $T_n$ at label 1. For each finite unordered rooted shape $H$ of size $h$ and rooted automorphism order $a(H)$, the exact probability that the fringe at a fixed $v\ne1$ is $H$ equals
+\[
+ \binom{n-2}{h-1}\frac{(h-1)!}{a(H)}
+ \frac{(n-h)^{n-h-1}}{n^{n-2}}\to e^{-h}/a(H).
+\]
+Indeed choose the fringe labels, label $H$ with root $v$, and choose the outside tree and parent of $v$. The value $e^{-h}/a(H)$ is the Poisson$(1)$ Galton--Watson shape probability by the child multiplicity recursion. For two distinct fixed fringe roots and fixed shapes of sizes $h,j$, intersecting fringes must be nested; the probability of nesting with these sizes is at most $(h+j-2)/(n-2)$ by label symmetry. The disjoint probability is exactly
+\[
+ \frac{(n-3)!}{(n-h-j-1)!a(H)a(J)}
+ \frac{(n-h-j)^{n-h-j}}{n^{n-2}}
+ \to\frac{e^{-(h+j)}}{a(H)a(J)}.
+\]
+Thus empirical frequencies converge in probability to the corresponding Galton--Watson probabilities, and the limiting probabilities sum to one by critical extinction. In particular empirical averages of every bounded function of the fringe converge in probability to its expectation on $\mathcal T$. The global root contributes at most $1/n$.
+
+The hard-core root included-to-excluded ratio satisfies $R_H=\lambda\prod_C(1+R_C)^{-1}$, hence $\log Z_T(e^t)=\sum_v U_{T_v}(t)$. Since $0<U_H(t)\le\log(1+e^t)$, the empirical law shows $f_n(t):=n^{-1}\log Z_{T_n}(e^t)\to F(t)$ in probability. Differentiating the recursion gives $U'_H=p_H(1-\sum_C U'_C)$ with $p_H=R_H/(1+R_H)\le a=e^t/(1+e^t)$. On every compact $t$ interval with right endpoint $t_+$, $|U'_H|\le\sum_{w\in H}a(t_+)^{1+\operatorname{dist}(w,\mathrm{root})}$, which has expectation $a(t_+)/(1-a(t_+))$ on $\mathcal T$, since each generation has mean size one. Thus $F$ is continuously differentiable by dominated convergence, and convexity of the finite pressures shows that their derivatives converge in probability to $F'(t)$ by the two secants at $t\pm h$ followed by $h\downarrow0$. This is the convergence of the normalized conditional hard-core mean.
+
+For any fixed tree, occupation indicators $X_u$ satisfy
+\begin{equation}
+ |\operatorname{Cov}(X_u,X_v)|\le\tfrac14 a^{\operatorname{dist}(u,v)},\qquad
+ a=\lambda/(1+\lambda). \label{cov}
+\end{equation}
+Indeed along the path from $u$ to $v$ the rooted hard-core law is Markov after summing side subtrees. A parent state 1 forces next state 0, and parent state 0 gives next state 1 with probability at most $a$ (the free-root occupation of its forward subtree). Composing the affine conditional expectations multiplies their slopes, giving absolute difference at most $a^{\operatorname{dist}}$. Multiply by the initial Bernoulli variance, at most $1/4$. For $u=v$ the bound is immediate.
+
+For each $u$ the expected number of $v$ at distance $r$ in $T_n$ is $(n-1)\cdots(n-r)(r+1)n^{-r}\le r+1$ ($r=0$ gives one). This follows by enumerating ordered distinct paths and using the labeled-forest extension count: a prescribed path of $r$ edges occurs with probability $(r+1)n^{-r}$. The forest count $n^{c-2}\prod_i s_i$ for component sizes $s_i$ follows by contracting the components and summing the endpoint choices via the Prufer sequence. Therefore
+\begin{equation}
+ \mathbb E_{T_n}\sum_{u,v}a^{\operatorname{dist}(u,v)}\le n(1-a)^{-2}.
+ \label{pair}
+\end{equation}
+If $K=\sum_v X_v$ is the conditional independent set size, (\ref{cov})--(\ref{pair}) imply $\mathbb E_{T_n}\operatorname{Var}(K\mid T_n)\le n/[4(1-a)^2]$. In particular $\operatorname{Var}(K\mid T_n)=o_{\mathbb P}(n^2)$, with the sharper $O(n)$ bound in expectation.
+
+\section{Range and strict increase of the derivative}
+Let $L_n$ be the number of leaves of the unrooted $T_n$. The singleton fringe frequency above implies $L_n/n\to e^{-1}$ in probability, since the global root contributes at most one mismatch. For $n\ge3$, leaves form an independent set and every leaf has a non-leaf parent in the unrooted tree. Condition on the hard-core states of all non-leaves. Let $A$ be the number of leaves whose neighbors are unoccupied, and let $K_0$ count occupied non-leaves. Given these states, precisely those $A$ leaves are freely available, with independent Bernoulli$(a)$ occupancy, so
+\begin{equation}
+ K\mid(\text{non-leaf states})\ \stackrel{d}{=}\ K_0+\operatorname{Bin}(A,a). \label{bin}
+\end{equation}
+For any vertex the chance it is unoccupied is at least $1-a=1/(1+\lambda)$, since conditioning on all other states gives occupation either zero or $a$. Thus $\mathbb E[A\mid T_n]\ge(1-a)L_n$. By the law of total variance,
+\[
+ f_n''(t)=n^{-1}\operatorname{Var}(K\mid T_n)
+ \ge n^{-1}a(1-a)\mathbb E[A\mid T_n]
+ \ge (L_n/n)\,a(1-a)^2.
+\]
+Integrate between two fixed arguments $s<t$ and use convergence in probability of derivatives at these two points along with $L_n/n\to e^{-1}$. This yields
+\[
+ F'(t)-F'(s)\ge e^{-1}\int_s^t a(r)(1-a(r))^2\,dr>0,
+ \qquad a(r)=e^r/(1+e^r).
+\]
+Thus $F'$ is strictly increasing. Its lower endpoint is zero since $0\le f_n'(t)\le a(t)$.
+
+For the upper endpoint, let $\beta(T)$ be the independence number. For each fringe $H$ write $\beta_0(H)$ for its maximum independent set size when its root is forbidden, and $I_H=\beta(H)-\beta_0(H)$. The recurrence
+\[
+ I_H=\max\{0,1-\sum_C I_C\}\in\{0,1\},\qquad
+ \beta(H)=\sum_C\beta(C)+I_H
+\]
+follows by deciding whether to use the root. Thus $\beta(T_n)=\sum_v I_{T_{n,v}}$. The empirical fringe law gives $\beta(T_n)/n\to\mathbb E I_{\mathcal T}=\Omega$, because with Poisson$(1)$ independent child states the probability all children have $I=0$ is $e^{-\mathbb E I}$. This recovers the classical uniform-tree independence ratio (e.g. Meir--Moon, 1988, and earlier work on random-tree independence numbers), included here for self-containedness. In particular $\Omega>1/2$ since $e^{-1/2}>1/2$. For $t\ge0$,
+\[
+ e^{t\beta(T_n)}\le Z_{T_n}(e^t)\le 2^n e^{t\beta(T_n)}.
+\]
+Pass to the deterministic limits to obtain $\Omega t\le F(t)\le\Omega t+\log2$. The derivative of a differentiable convex function is nondecreasing, and these bounds force its limit at $+\infty$ to be $\Omega$ (e.g. squeeze slopes by secants, or take averages of the derivative). This proves the derivative range and existence and uniqueness of $t_\alpha$.
+
+\section{Exact coefficient entropy by conditional binomial smoothing}
+Fix $0<\alpha<\Omega$, put $\lambda=e^{t_\alpha}$, $a=\lambda/(1+\lambda)$, and $k_n=\lfloor\alpha n\rfloor$. Let $\mu(T_n)=\mathbb E[K\mid T_n]$. We already have $\mu(T_n)/n\to\alpha$ in probability and conditional variance $o_{\mathbb P}(n^2)$. To turn canonical concentration into a lower bound on the mass of the \emph{specified integer} $k_n$, not merely an interval, use (\ref{bin}).
+
+For distinct leaves $u,v$ with neighbors $p(u),p(v)$, the triangle inequality gives
+$\operatorname{dist}(p(u),p(v))\ge\operatorname{dist}(u,v)-2$; this also holds for identical leaves. Since $A=\sum_{u\text{ leaf}}(1-X_{p(u)})$, repetitions of a common neighbor included,
+\[
+ \operatorname{Var}(A\mid T_n)
+ \le \frac1{4a^2}\sum_{u,v\in T_n}a^{\operatorname{dist}(u,v)}.
+\]
+Hence by (\ref{pair}) its expectation over $T_n$ is $O_\lambda(n)$. Together with $\mathbb E[A\mid T_n]\ge(1-a)L_n$, $L_n/n\to e^{-1}$, this gives, with probability tending to one over $T_n$, that the conditional hard-core probability of $A\ge cn$ tends to one, where $c=e^{-1}(1-a)/4>0$. More explicitly one may restrict to tree events $L_n/n\ge e^{-1}/2$ and $\operatorname{Var}(A\mid T_n)\le n^{3/2}$, whose probabilities tend to one. Then Chebyshev bounds the conditional exceptional probability by $O_\lambda(n^{-1/2})$.
+
+Let $M=K_0+aA$ denote the conditional mean given all non-leaf states. By total variance, $\operatorname{Var}(M\mid T_n)\le\operatorname{Var}(K\mid T_n)$. For each fixed small $\delta>0$, with high probability over $T_n$ the conditional probability (over non-leaf states) of
+\[
+ A\ge cn,\qquad |M-k_n|\le\delta n
+ \label{good}
+\]
+is at least $1/2$ for all sufficiently large $n$. Indeed restrict additionally to $|\mu(T_n)-k_n|\le\delta n/2$ and $\operatorname{Var}(K\mid T_n)\le n^{3/2}$, then apply Chebyshev and the previous bound. On these states the target residual $j=k_n-K_0$ is an integer with $|j-aA|\le\delta n$, so if $\delta<c\min(a,1-a)/2$ it lies in $[0,A]$. Its fraction $b=j/A$ satisfies $|b-a|\le\delta/c$. The standard elementary binomial type bound
+\[
+ \mathbb P(\operatorname{Bin}(A,a)=j)\ge (A+1)^{-1}
+ \exp[-A D(b\|a)],
+\quad
+ D(b\|a)=b\log(b/a)+(1-b)\log((1-b)/(1-a))
+\]
+follows by observing that $j$ is a mode of $\operatorname{Bin}(A,b)$, hence its mass there is at least $1/(A+1)$, and multiplying by the exact likelihood ratio. The divergence tends uniformly to zero as $\delta\downarrow0$ in this interval. Since $A\le n$, if $\zeta>0$ is arbitrary we can choose $\delta$ sufficiently small that the conditional mass of $K=k_n$, averaging over the good non-leaf states, is at least $e^{-\zeta n}/[2(n+1)]$ with probability tending to one over $T_n$. Its logarithm divided by $n$ is always at most zero. Thus
+\[
+ n^{-1}\log\mathbb P_\lambda(K=k_n\mid T_n)\xrightarrow{\mathbb P}0.
+\]
+Using the exact identity $\mathbb P_\lambda(K=k_n\mid T_n)=x_{k_n}(T_n)\lambda^{k_n}/Z_{T_n}(\lambda)$, the pressure convergence gives the desired entropy formula. Since $F'(t_\alpha)=\alpha$ and $F$ is convex, this is the minimum of $F(t)-\alpha t$.
+
+\section{Strict pressure advantage over a path}
+Consider the rooted fringe shape of four vertices consisting of a root $w$ with only one child $v$, and $v$ with two leaf children $a,b$. Its automorphism order is two, so it occurs at $(e^{-4}/2+o_{\mathbb P}(1))n$ fringe roots by the exact empirical law. Any two distinct occurrences are disjoint: equal-size overlapping fringes must be nested, hence equal. Discard an occurrence at the global root if necessary. Each $w$ then has degree two in the full tree.
+
+Modify each occurrence by removing edge $vb$ and adding edge $ab$, obtaining the pendant path $w-v-a-b$. This retains a tree of the same order. The operations are on disjoint fringe sets, and the degree of each $w$ remains two throughout. Compare the old partition function $Z_{\rm old}$ to the new $Z_{\rm new}$ for one operation, conditioning on the occupation of $w$ and the rest of the outside tree. If $w$ is unoccupied, the three-vertex star and the three-vertex path have the same factor $1+3\lambda+\lambda^2$. If $w$ is occupied, $v$ is forbidden, and the old factor is $(1+\lambda)^2$ while the new factor is $1+2\lambda$. Hence
+\[
+ \frac{Z_{\rm old}}{Z_{\rm new}}
+ =1+\frac{\lambda^2}{1+2\lambda}\mathbb P_{\rm new,\lambda}(w\text{ occupied}).
+\]
+For every vertex of degree two in any tree, its occupation probability under the free hard-core law is at least
+\[
+ r_\lambda=\frac{\lambda(1+\lambda)^{-2}}{1+\lambda(1+\lambda)^{-2}}>0,
+\]
+because the included-to-excluded root ratio at that vertex is $\lambda\prod_{i=1}^2(1+R_i)^{-1}$ with $R_i\le\lambda$. Thus, putting $g_\lambda=\log(1+\lambda^2 r_\lambda/(1+2\lambda))>0$, each operation loses at least $g_\lambda$ in log partition function.
+
+Wingard's deterministic coefficientwise path-minimum bound is also seen directly by induction: deleting a leaf $\ell$ of a tree, with neighbor $v$, gives the polynomial recurrence $Z_T=Z_{T-\ell}+\lambda Z_{T-\{\ell,v\}}$. The first remaining graph is a tree on one fewer vertex and the second a forest on two fewer. Connecting the components of that forest to a tree can only remove independent sets, so the induction bound by the corresponding path polynomials applies to both. The path itself satisfies the same recurrence, with the singleton and empty graph initial cases. Therefore every resulting tree's partition function is at least that of the path on $n$ vertices, simultaneously coefficientwise.
+
+With high probability there are at least $c_* n$ disjoint modifications available, where $c_*=e^{-4}/4$. It follows for every fixed $\lambda>0$ that
+\[
+ f_n(\log\lambda)\ge n^{-1}\log Z_{P_n}(\lambda)+c_* g_\lambda
+\]
+with probability tending to one. The path pressure converges by the elementary second-order recurrence to
+\[
+ f_{\rm path}(t)=\log\left(\frac{1+\sqrt{1+4e^t}}2\right).
+\]
+Passing to the known deterministic limits yields the pointwise strict gap
+\begin{equation}
+ F(t)\ge f_{\rm path}(t)+c_* g_{e^t}\quad\text{for all real }t. \label{gap}
+\end{equation}
+The quantifier means that each fixed $t$ gives the deterministic inequality; no simultaneous random convergence is required.
+
+For $0<\alpha\le1/2$, the path coefficient has limit
+\[
+ s_{\rm path}(\alpha)
+ =\lim_{n\to\infty}n^{-1}\log\binom{n-\lfloor\alpha n\rfloor+1}{\lfloor\alpha n\rfloor}
+ =(1-\alpha)\log(1-\alpha)-\alpha\log\alpha-(1-2\alpha)\log(1-2\alpha)
+\]
+with $0\log0=0$. For every fixed $t$ the coefficient is a term of the path partition sum, so
+$s_{\rm path}(\alpha)\le f_{\rm path}(t)-\alpha t$. At $t=t_\alpha$ we conclude from (\ref{gap}) that
+\[
+ s(\alpha)\ge s_{\rm path}(\alpha)+c_*g_{e^{t_\alpha}}.
+\]
+Both sides are finite. The entropy convergence therefore proves the exponential improvement with, for example, $b_\alpha=c_*g_{e^{t_\alpha}}/2$.
+
+\section{Uniform compact density ranges}
+Let $[\alpha_-,\alpha_+]\subset(0,1/2]$ be fixed. The continuous strictly monotone $F'$ has a continuous inverse on this compact interval, so the corresponding $t_\alpha$ form a compact interval $[t_-,t_+]$. Uniform convergence in probability of $f_n$ and $f_n'$ there follows from monotonicity of the derivative and continuity of $F'$: apply the pointwise convergence at a finite grid and sandwich all intermediate derivatives between endpoint values, and use the fact $0\le f_n'\le1$ for the pressures themselves.
+
+The empirical leaf count and pair sum bound (\ref{pair}) for $a_+=e^{t_+}/(1+e^{t_+})$ give a common high-probability event on which the variance of $K$ and of $A$ is at most $C n^{3/2}$ for every $t$ in the interval (for $A$ use the uniform positive lower bound $a_-=e^{t_-}/(1+e^{t_-})$ in the factor $a^{-2}$). The mean error bound is uniform by the derivative convergence. In the conditional binomial argument we can therefore choose $c=e^{-1}(1-a_+)/4$ and choose the small $\delta$ uniformly in $a\in[a_-,a_+]$, since the relative entropy is continuous on the relevant compact set. All the conditional lower bounds follow for every density $\alpha$ in the interval on the same tree event, without any union bound over coefficient indices. The path Stirling estimate is uniform on the compact interval including $\alpha=1/2$, by elementary factorial estimates with error $O(\log n)/n$. Finally $c_*g_{e^{t_\alpha}}$ has a positive minimum on the interval. Reducing the improvement exponent to half this minimum proves the uniform claim.
+
+\section{Prior work and limitations}
+This resolves the fixed-positive-density exponential path improvement asked in Heilman's published Question 8.3 and preprint Question 1.23, including the edge density $1/2$. At $\alpha=0$ no positive exponential gain is claimed, and beyond the path domain the comparison is vacuous; the entropy formula remains valid for all fixed $0<\alpha<\Omega$. The classical empirical fringe law is due to Aldous and is stated for conditioned Galton--Watson trees in Janson, arXiv:1312.1211, Theorem 1.2. In particular, Ralaivaosaona--Sileikis--Wagner, arXiv:1810.00467, Section 6.1 equations (34)--(38), use exactly the toll $U_H(0)$ and prove a stronger central limit theorem for the unweighted logarithmic total number of independent sets (Theorem 10), including uniform labeled trees through Poisson conditioning. We do not claim novelty for this pressure at unit activity, or for the underlying additive recursion. Their disjoint fringe substitution mechanism in Section 6.1 also precedes our use of local substitutions; our specific weighted comparison proves a strict path-pressure gap and its transfer to individual coefficients. The classical limit $\Omega$ and path minimum are credited, not claimed as new. Basit--Galvin's partial monotonicity results do not give a coefficientwise quenched entropy formula. This theorem does not settle unimodality or log-concavity of the exact coefficient sequence or the critical endpoint $\alpha=\Omega$. An earlier companion draft answers Heilman's mode question (published Q8.2/preprint Q1.22); the present argument includes all requisite probability estimates and is logically self-contained. Searches of source titles and question terminology on 24 December 2026 found no direct equivalent coefficient entropy and exponential improvement result; priority remains provisional. No formal verification or external peer review is asserted.
+\begin{thebibliography}{9}
+\bibitem{Heilman} S. Heilman, \emph{Independent Sets of Random Trees and Sparse Random Graphs}, Journal of Graph Theory (2025), DOI:10.1002/jgt.23225, Lemma 7.3, Question 8.3; arXiv:2006.04756v1, Lemma 8.3 and Question 1.23.
+\bibitem{Wingard} G. C. Wingard, \emph{Properties and Applications of the Fibonacci Polynomial of a Graph}, Ph.D. thesis, University of Mississippi, 1995, Theorem 5.1.
+\bibitem{MeirMoon} A. Meir, J. W. Moon, \emph{On maximal independent sets of nodes in trees}, Journal of Graph Theory 12 (1988), no. 2, 265--283.
+\bibitem{BG} A. Basit, D. Galvin, \emph{On the independent set sequence of a tree}, Electronic Journal of Combinatorics 28(3), 2021; arXiv:2006.12562.
+\bibitem{RSW} D. Ralaivaosaona, M. \v{S}ileikis, S. Wagner, \emph{A central limit theorem for almost local additive tree functionals}, arXiv:1810.00467, Section 6.1 and Theorem 10, DOI:10.1007/s00453-019-00622-4.
+\bibitem{Janson} S. Janson, \emph{Asymptotic normality of fringe subtrees and additive functionals in conditioned Galton--Watson trees}, arXiv:1312.1211, Theorem 1.2, DOI:10.1002/rsa.20568.
+\bibitem{FLNYZ} Fang, Lu, Nevo, Yao, Zheng, \emph{Unimodality of Independence Polynomials for Sufficiently Large Forests}, arXiv:2609.20961.
+\bibitem{Levit} Levit, \emph{Barrier Log-Concavity of Large Forests}, arXiv:2610.22098.
+\bibitem{ZL} T. Zhang, W. Li, \emph{Unimodality of Forest Independence Polynomials}, Zenodo DOI:10.5281/zenodo.22999166, 27 September 2026.
+\bibitem{LVZ} W. Li, K. Vallier, T. Zhang, \emph{Unimodality of Forest Independence Polynomials}, arXiv:2610.07943, 6 October 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,149 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+\title{Strict bulk log-concavity and local coefficient curvature in uniform labelled trees}
+\author{Blake Stone (AI-assisted candidate)}
+\date{December 24, 2026}
+\maketitle
+\begin{abstract}
+Unimodality for every finite forest was already proved by Zhang--Li, with a second Lean-formalized proof by Li--Vallier--Zhang in October 2026. Here we prove a stronger, distinct typical-tree statement: for every compact density interval inside the limiting independent-set range, the sequence is strictly log-concave simultaneously at all indices in that interval, with an asymptotic local curvature formula. We combine bounds for every fixed derivative of the tree hard-core pressure with exponentially damped characteristic functions supplied by pendant cherry leaves. A centered saddle-point Fourier second difference makes a central limit theorem, rather than a high-order Edgeworth expansion, sufficient for strict coefficient log-concavity. We also give a short asymptotic alternate proof of the already-known unimodality consequence, without claiming novelty for it. This does not prove log-concavity for every deterministic tree (which is false).
+\end{abstract}
+
+\section{Statement and source}
+Let $T_n$ be uniform over the $n^{n-2}$ trees on $[n]$. Write $x_k(T)$ for the number of independent subsets of size $k$, $Z_T(t)=\sum_k x_k(T)e^{tk}$, and $\beta(T)$ for the maximum independent-set size. Let $\Omega$ be the solution of $\Omega=e^{-\Omega}$, the classical limit of $\beta(T_n)/n$ due to Meir--Moon \cite{MM}.
+Basit--Galvin \cite[Introduction, p.3]{BG} explicitly ask whether the entire independent-set sequence of the uniform labelled tree is asymptotically almost surely unimodal; Heilman \cite[preprint p.3]{H} credits Galvin for the question and proves an increasing initial range. The general deterministic unimodality question dates to Alavi--Malde--Schwenk--Erdos 1987 and was already resolved in the affirmative for every forest by Zhang--Li; Li--Vallier--Zhang \cite{LVZ} give a second proof with formal verification. Their result does not establish the compact-bulk strict log-concavity or asymptotic local curvature claimed here; deterministic log-concavity admits counterexamples, as discussed in their introduction.
+
+For finite real $t$, use the hard-core probability assigning weight proportional to $e^{t|I|}$ to each independent set $I$, and let $K=|I|$. Its mean and variance are denoted by $\mu_T(t)$ and $\sigma_T(t)^2$.
+\begin{theorem}
+For every compact interval $[u,v]\subset(0,\Omega)$, with probability tending to one,
+\[
+ x_k(T_n)^2>x_{k-1}(T_n)x_{k+1}(T_n)
+ \qquad(un\le k\le vn, k\in\mathbb Z).
+\]
+Furthermore at each such integer $k$ let $t_{n,k}$ solve $\mu_{T_n}(t_{n,k})=k$. It exists uniquely with high probability. Uniformly over these indices, in probability,
+\[
+ \sigma_{T_n}(t_{n,k})^2
+ \log\frac{x_k(T_n)^2}{x_{k-1}(T_n)x_{k+1}(T_n)}\longrightarrow1.
+\]
+The entire sequence $(x_0(T_n),\ldots,x_n(T_n))$ is unimodal with probability tending to one by a separate asymptotic proof below; this is an already-known consequence of the stronger deterministic theorem.
+\end{theorem}
+
+\section{Pressure preliminaries}
+Root the tree at vertex 1 and let $T_w$ be its fringe subtree at $w$. For a finite rooted tree $H$, recursively define
+\[
+ U_H(t)=g(t-\sum_C U_C(t)),\qquad g(s)=\log(1+e^s),
+\]
+where $C$ ranges over root branches. The usual included/excluded root decomposition gives $\log Z_T(t)=\sum_w U_{T_w}(t)$. The root occupation probability $g'(t-\sum U_C)$ is at most $a(t)=e^t/(1+e^t)$.
+The classical conditioned Galton--Watson fringe law \cite{J}, or the direct Cayley counts below, implies for every bounded rooted-shape function $B$ that
+\[
+ n^{-1}\sum_w B(T_{n,w})\to E B(\mathcal T)
+ \quad\hbox{in probability},
+\]
+where $\mathcal T$ is critical Poisson(1) Galton--Watson. In fact the probability of a fixed shape $H$ of size $h$ at a specified nonroot label equals
+$\binom{n-2}{h-1}(h-1)!a_H^{-1}(n-h)^{n-h-1}/n^{n-2}\to e^{-h}/a_H$,
+with $a_H$ its rooted automorphism order. For two specified distinct nonroot labels, overlap entails nesting and has probability $O((h+j)/n)$ for fixed sizes; disjoint counts choose two disjoint sets from the $n-3$ other nonroot labels and attach both roots to the outside tree, giving
+$ (n-3)![(n-h-j-1)!a_Ha_J]^{-1}(n-h-j)^{n-h-j}/n^{n-2} \to e^{-h-j}/(a_Ha_J) $.
+The shape frequencies therefore converge by second moments, and their limiting probabilities sum to one by critical extinction.
+
+Since $0<U_H(t)\le g(t)$, the normalized log pressure converges to $F(t)=E U_{\mathcal T}(t)$. The first derivative satisfies
+$|U_H'(t)|\le\sum_{w\in H}a(t_+)^{1+\operatorname{depth}(w)}$ uniformly on any compact activity interval with upper endpoint $t_+$. This bound is integrable on $\mathcal T$ because each generation has expected size one. Thus $F$ is continuously differentiable and the normalized conditional means $\mu_{T_n}(t)/n$ converge at each $t$ to $F'(t)$ by convex secants, uniformly on compact intervals by monotonicity and continuity.
+
+For clarity the range of $F'$ is $(0,\Omega)$. The lower endpoint is zero because each vertex occupation probability is at most $a(t)$. For the upper endpoint, the maximum independent-set recursion has binary increment $I_H=1$ if and only if all child increments are zero. Thus $\beta(T)=\sum_w I_{T_w}$ and the fringe law gives $\beta(T_n)/n\to \Omega$ with $\Omega=P(I_{\mathcal T}=1)=e^{-\Omega}$. The inequality $t\beta(T)\le\log Z_T(t)\le t\beta(T)+n\log2$ for $t\ge0$ forces the limiting derivative at infinity to be $\Omega$. Finally condition on all non-leaves of $T$ ($n\ge3$). There are $A$ leaves with vacant parents and their occupancies are conditionally iid Bernoulli($a$); hence $K=K_0+\operatorname{Bin}(A,a)$ conditionally. Each parent vacancy has probability at least $1-a$ since any single vertex conditioned on all other vertices is either forced vacant or Bernoulli($a$). Thus
+\[
+ \sigma_T(t)^2\ge a(1-a)E[A]\ge a(1-a)^2 L(T),
+\]
+where $L(T)$ is the number of leaves. The leaf fraction tends in probability to $e^{-1}$ by the singleton fringe law. Integrating the variance inequality and taking limits of the normalized means gives
+$F'(t)-F'(s)\ge e^{-1}\int_s^t a(r)(1-a(r))^2dr>0$ for $t>s$. This proves the strict range statement. Consequently for compact densities $[u,v]$ there is a fixed compact activity interval $J=[t_-,t_+]$ with $F'(t_-)<u<v<F'(t_+)$, and simultaneously all $t_{n,k}$ lie in $J$ with high probability. Existence and uniqueness at finite $n$ follow also directly since the conditional variance is strictly positive.
+
+\section{Uniform cumulant bounds}
+\begin{lemma}
+For every fixed integer $j\ge1$ and compact real activity interval $J$,
+\[
+ \sup_{t\in J}|\partial_t^j\log Z_{T_n}(t)|=O_{\mathbb P}(n).
+\]
+\end{lemma}
+\begin{proof}
+Put $a_+=a(t_+)<1$ and choose $b<1$ with $b^j>a_+$. For a rooted finite tree set $W(H)=\sum_{w\in H}b^{\operatorname{depth}(w)}=1+b\sum_C W(C)$. We prove for $1\le r\le j$ the deterministic uniform bound
+$|U_H^{(r)}(t)|\le C_r W(H)^r$ for all finite $H$ and $t\in J$.
+Write $p_H=g'(t-\sum_C U_C)\le a_+$. The first derivative is $-p_H\sum_C U_C'+p_H$. For $r\ge2$, the ordinary derivative formula for $g$ composed with $t-\sum_C U_C$ yields
+\[
+ U_H^{(r)}=-p_H\sum_C U_C^{(r)}+B_{H,r}.
+\]
+All derivatives of $g$ of positive fixed order are bounded on the real line (they are polynomials in the logistic function). The remainder is a finite sum of products of derivatives of the inner argument of orders strictly less than $r$, with total derivative order $r$; the first derivative includes the constant 1. By induction in $r$ and $\sum_C W(C)^s\le(\sum_C W(C))^s$ for $s\ge1$, the remainder is bounded by $C W(H)^r$, also for the first-order remainder. Iterate the linear inequality over descendants. At every depth $h$,
+\[
+ b^{rh}\sum_{w:\operatorname{depth}(w)=h}W(H_w)^r
+ \le\left(\sum_{w:\operatorname{depth}(w)=h}b^hW(H_w)\right)^r
+ \le W(H)^r.
+\]
+The second inequality holds because these fringe subtrees are disjoint and contain only vertices at depth at least $h$. Hence the iterated bound is at most $C W(H)^r\sum_{h\ge0}(a_+/b^r)^h<\infty$, proving the deterministic induction.
+
+Now at a fixed vertex $o$ of the uniform Cayley tree define $W^*(o)=\sum_x b^{d(o,x)}$. We claim $E[W^*(o)^j]\le C_{b,j}$, uniformly in $n$. Expand the power as a sum over ordered marked $j$-tuples, with repetitions allowed. Their paths from $o$ form a rooted tree on $L$ edges whose leaves are marked, with at most $j-1$ branch vertices besides possible marked vertices and root. Suppressing the degree-two unmarked nonroot vertices leaves at most $2j+1$ vertices; the finite list of its abstract rooted shapes and assignments of the $j$ marks depends only on $j$. Each skeleton edge is replaced by a positive integer length, so the number of possible abstract path unions with $L$ edges is bounded by $C_j(L+1)^{2j+1}$. The degenerate $L=0$ case has one term. Each pattern has at most $n^L$ embeddings of its nonroot vertices. A prescribed tree of $L$ edges occurs with probability $(L+1)n^{-L}$ by the labeled forest extension identity (contract the tree and use the weighted Prufer enumeration). The distance-sum of its marks is at least $L$, giving weight at most $b^L$. Consequently the expected contribution at size $L$ is bounded by $C_j(L+1)^{2j+2}b^L$, summable. This proves the claim. Since $W(T_w)\le W^*(w)$, the pressure derivative is bounded by $C_j\sum_w W^*(w)^j$ with expectation $O(n)$, uniformly in $t$. Markov proves the lemma.
+\end{proof}
+
+\section{Uniform Fourier damping and centered curvature}
+For compact $J$ write $a_-\le a(t)\le a_+<1$. With high probability there are at least $c_0 n$ disjoint fringe cherries (a root with exactly two leaf children), by their positive PGW probability $e^{-3}/2$ and equal-size fringe disjointness. Exclude the global root if necessary, leaving distinct non-leaf parents each of which has a leaf. Label these parents $w_1,\ldots,w_M$, $M\ge c_0n$. Under the hard-core law their vacancy indicators $B_i$ satisfy
+$P(B_i=1\mid B_1,\ldots,B_{i-1})\ge1-a_+$, by conditioning first on all vertices except $w_i$. As above, given non-leaf states the independent leaf occupancies yield
+\[
+ |E_t e^{i\theta K}|\le E_t \eta^{A}\le E_t \eta^{\sum_i B_i},
+ \qquad \eta=|1-a+ae^{i\theta}|\in[0,1].
+\]
+Repeated conditional expectation bounds the last term by
+$[1-(1-a_+)(1-\eta)]^M$. Since
+$1-\eta=1-\sqrt{1-4a(1-a)\sin^2(\theta/2)}
+\ge2a(1-a)\sin^2(\theta/2)$,
+there is a deterministic $c>0$ depending only on $J,c_0$ such that simultaneously for all $t\in J$ and $|\theta|\le\pi$,
+\[
+ |E_t e^{i\theta(K-\mu_T(t))}|\le e^{-cn\theta^2}.
+\]
+This is an exponential bound even on rare non-leaf states; no unproved independence of distinct parents is needed.
+
+On the same high-probability tree events $L(T_n)\ge e^{-1}n/2$, so $\sigma^2\ge c_1 n$ uniformly on $J$. The cumulant lemma with $j=2$ bounds $\sup_J\sigma^2/n$ in probability, and for every fixed $j\ge3$ the standardized cumulant is bounded by $O_{\mathbb P}(n^{1-j/2})$ uniformly. By the moment-cumulant formula the centered standardized variable has moments tending to those of a standard normal simultaneously over $J$ in probability, at each fixed order. Normal moment determinacy gives its characteristic functions converging uniformly on compact arguments and uniformly in $t\in J$ in probability. To justify this last uniform assertion without a rate, if it failed select a subsequence of tree realizations on which the alleged bad event holds, while the first successively increasing number of standardized moments converge uniformly to their Gaussian values (diagonal selection from convergence in probability). Choose bad activities on these trees. Their standardized laws converge by the method of moments to the normal, and characteristic functions converge uniformly on compact arguments by tightness, a contradiction.
+
+For each integer mean $k=\mu_T(t)$, let $p_j=P_t(K=k+j)$ and $\psi_t(y)=E_t e^{iy(K-k)}$. Lattice inversion gives
+\[
+ p_0=\frac1{2\pi}\int_{-\pi}^{\pi}\psi_t(y)dy,
+ \quad p_{\pm1}-p_0=\frac1{2\pi}\int_{-\pi}^{\pi}
+ \psi_t(y)(e^{\mp iy}-1)dy,
+\]
+and
+\[
+ p_{-1}+p_1-2p_0=\frac1{2\pi}\int_{-\pi}^{\pi}
+ \psi_t(y)2(\cos y-1)dy.
+\]
+Set $z=\sigma y$. On tree sequences with $c_1 n\le\sigma^2\le Bn$, the exponential damping bounds $|\psi_t(z/\sigma)|\le e^{-c z^2/B}$. The scaled first difference factor obeys $\sigma|e^{\mp iz/\sigma}-1|\le|z|$; the second difference factor obeys $\sigma^2|2(\cos(z/\sigma)-1)|\le z^2$. Dominated convergence, using the normal characteristic limit, therefore gives uniformly over integer-mean activities in $J$, in probability,
+\[
+ \sigma p_0\to (2\pi)^{-1/2},\qquad
+ \sigma^2(p_{\pm1}-p_0)\to0,\qquad
+ \sigma^3(p_{-1}+p_1-2p_0)\to-(2\pi)^{-1/2}.
+\]
+For the first difference the limiting odd Fourier integrand integrates to zero. The compact activity uniformity follows either by the same subsequence argument or compact-argument characteristic convergence and the deterministic tail bound, first restricting to fixed $B$ and then taking $B$ arbitrarily large by the variance bound in probability. There is no need for a local limit rate or an analytic complex-activity expansion.
+
+Let $\delta_\pm=p_{\pm1}-p_0$. Now
+$p_0^2-p_{-1}p_1=-p_0(\delta_-+\delta_+)-\delta_-\delta_+$.
+The limits above prove
+\[
+ \sigma^4(p_0^2-p_{-1}p_1)\to(2\pi)^{-1},
+ \qquad \sigma^2\log\frac{p_0^2}{p_{-1}p_1}\to1
+\]
+uniformly in probability. The logarithm is legitimate on high-probability events because $p_{\pm1}/p_0\to1$ and $p_0>0$. Exponential tilting cancels from this ratio, since $p_j=x_{k+j}(T)e^{t(k+j)}/Z_T(t)$. This proves the compact bulk assertions.
+
+\section{Alternative proof of the prior unimodality consequence}
+Heilman \cite[preprint Theorem 1.17]{H} proves that with probability tending to one the coefficients increase strictly through $\lfloor0.26543n\rfloor$. The classical deterministic Levit--Mandrescu theorem stated in \cite[Theorem 2]{BG} proves weak decrease from index $\lceil(2\beta(T)-1)/3\rceil$ to $\beta(T)$. As $\beta(T_n)/n\to\Omega<0.6$ (since $e^{-0.6}<0.6$), the latter index is below $2n/5$ with high probability. Apply our bulk theorem on $[1/4,2/5]\subset(0,\Omega)$ (indeed $\Omega>1/2$). All interior ratios $x_{k+1}/x_k$ in the covered block are strictly decreasing, all terms positive there, and the block overlaps both the increasing initial interval and decreasing terminal interval in a linear number of indices. Consequently there can be at most one change from increasing to decreasing through the middle and no later increase. The trailing zero terms beyond $\beta(T)$ remain weakly decreasing. This gives unimodality of the entire sequence.
+
+\section{Attribution and limitations}
+The additive hard-core recursion and critical fringe law are prior \cite{J,RSW}. Ralaivaosaona--Sileikis--Wagner treat unit-activity log partition fluctuations over the random tree itself; our cumulants concern the conditional hard-core occupancy distribution on a given tree, uniformly on bounded activity. The conditional binomial decomposition over an independent set and mean-matching activity are also explicit prior Zhang--Li techniques, reproduced in Li--Vallier--Zhang \cite[Lemma 2.2, Proposition 3.2]{LVZ}; our use of the same mixture with distinct pendant-leaf parents gives uniform Fourier damping. The earlier exact coefficient entropy companion uses leaf-binomial smoothing only for exponential atom size. The new conclusion requires conditional cumulants of every fixed order, uniform characteristic damping by a positive density of distinct pendant-leaf parents, and a Fourier curvature argument. Fang--Lu--Nevo--Yao--Zheng \cite[Section 6, Proposition 6.2, Eq. 6.4, Lemma 6.1 and Section 9]{FLNYZ} already prove the same centered Fourier second-difference limit and exponential damping for all forests at activities in $[1/4,12]$, with arbitrary fixed positive lower endpoint discussed in Section 9. Levit \cite[Theorems 1.3 and 3.1]{L} proves strict log-concavity through $\lfloor17\beta/25\rfloor$ for sufficiently large forests and explicit low-activity curvature bounds. Neither the Fourier method nor its overlapping range is claimed new. Our distinct extension is the entire interior density range, in particular activities greater than 12 and densities beyond $17\Omega/25$, with quenched local curvature. Basit--Galvin's stronger partial increasing and decreasing ranges are credited; our final patch uses the simpler explicit Heilman and Levit--Mandrescu bounds.
+
+A fresh prior check on December 24, 2026 located the exact stronger universal forest unimodality result \cite{LVZ}; we make no new-resolution or priority claim for unimodality, including the random-tree question. The distinct candidate contribution is strict bulk log-concavity and its local curvature asymptotic under uniform labelled-tree randomness. No corresponding theorem was located in the searched literature; priority remains provisional. Full log-concavity at vanishing density or independence-number endpoint is not settled. This is a candidate pending fresh independent audit; no formal verification or external review is claimed.
+\begin{thebibliography}{9}
+\bibitem{FLNYZ} Fang, Lu, Nevo, Yao and Zheng, arXiv:2609.20961, Section 6 and Section 9, \url{https://arxiv.org/abs/2609.20961}.
+\bibitem{L} V. E. Levit, Barrier Log-Concavity of Large Forests, arXiv:2610.22098v1, \url{https://arxiv.org/abs/2610.22098}, Theorems 1.3 and 3.1.
+\bibitem{LVZ} W. Li, K. Vallier and T. Zhang, Unimodality of Forest Independence Polynomials, arXiv:2610.07943v1, 6 October 2026, \url{https://arxiv.org/abs/2610.07943}. Abstract, introduction, Lemma 2.2 and Proposition 3.2; credits earlier Zhang--Li proof and establishes every forest unimodal with accompanying Lean formalization.
+\bibitem{BG} A. Basit and D. Galvin, On the independent set sequence of a tree, \emph{Electronic Journal of Combinatorics} 28(3) (2021), P3.23, DOI 10.37236/9896, \url{https://academicweb.nd.edu/~dgalvin1/pdf/journal/random_trees_J.pdf}. Explicit question p.3, Levit--Mandrescu theorem stated as Theorem 2.
+\bibitem{H} S. Heilman, Independent sets of random trees and sparse random graphs, \emph{Journal of Graph Theory} (2025), DOI 10.1002/jgt.23225; arXiv:2006.04756v1, \url{https://arxiv.org/abs/2006.04756v1}, p.3 and Theorem 1.17.
+\bibitem{MM} A. Meir and J. W. Moon, The expected node-independence number of random trees, \emph{Proc. Koninkl. Nederl. Akad. Wetensch.} 76 (1973), 335--341.
+\bibitem{J} S. Janson, Asymptotic normality of fringe subtrees and additive functionals in conditioned Galton--Watson trees, arXiv:1312.1211, Theorem 1.2.
+\bibitem{RSW} D. Ralaivaosaona, M. \v{S}ileikis and S. Wagner, A central limit theorem for almost local additive tree functionals, arXiv:1810.00467, Section 6.1.
+\end{thebibliography}
+\end{document}

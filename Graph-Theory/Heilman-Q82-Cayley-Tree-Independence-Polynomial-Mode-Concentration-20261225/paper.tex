@@ -1,0 +1,144 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Concentration of every mode of the independence polynomial of a uniform labeled tree}
+\author{Blake Stone, AI-assisted research draft}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Heilman's Question 8.2 (Question 1.22 in the preprint) affirmatively. The mode of the independence sequence of a uniform Cayley tree, divided by its size, converges in probability to a deterministic constant; in fact every mode does so. We characterize the constant by a differentiable expectation over a finite critical Poisson Galton--Watson tree, and extend the result to every fixed positive activity. The key ingredients are an exact fringe-subtree counting law, a differentiable recursive pressure, and conditional variance of order $n$ in expectation from the elementary hard-core Markov property on trees. No log-concavity, unimodality or second moment of the number of independent sets is assumed.
+\end{abstract}
+\section{Question and result}
+For a finite graph $G$, let $x_k(G)$ count all independent sets of size $k$, with $x_0(G)=1$. Let $T_n$ be chosen uniformly from the $n^{n-2}$ labeled trees on $[n]$. Steven Heilman's \emph{Independent Sets of Random Trees and Sparse Random Graphs}, Journal of Graph Theory (2025), DOI \href{https://doi.org/10.1002/jgt.23225}{10.1002/jgt.23225}, Question 8.2 asks whether the largest index maximizing $x_k(T_n)$ concentrates as $n$ grows. The identical question appears as Question 1.22 in \href{https://arxiv.org/abs/2006.04756}{arXiv:2006.04756v1}, 2020.
+
+For $\lambda>0$ write
+\[
+ Z_T(\lambda)=\sum_{k=0}^{|T|}x_k(T)\lambda^k,
+ \qquad {\cal M}_\lambda(T)=\arg\max_{0\le k\le|T|}x_k(T)\lambda^k.
+\]
+Let $\mathcal T$ be a critical Poisson$(1)$ Galton--Watson tree, which is finite almost surely. For any finite rooted tree $H$ define recursively
+\begin{equation}
+ U_H(t)=\log\left(1+\exp\Big[t-\sum_{C}U_C(t)\Big]\right),\quad t\in\mathbb R, \label{U}
+\end{equation}
+where $C$ ranges over the rooted child subtrees of its root. An empty sum is zero. Define $F(t)=\mathbb E U_{\mathcal T}(t)$.
+
+\begin{theorem}
+The function $F$ is continuously differentiable. For every fixed $\lambda>0$, putting $q(\lambda)=F'(\log\lambda)$, we have
+\[
+ \max_{m\in{\cal M}_\lambda(T_n)}
+ \left|\frac mn-q(\lambda)\right|\xrightarrow{\mathbb P}0.
+\]
+In particular every unweighted mode of $x_k(T_n)$, including the largest, satisfies $m/n\to q(1)$ in probability. The law defining $\mathcal T$ and recursion (\ref{U}) identify the constant without any implicit dependence on $n$.
+
+Moreover, if $K$ denotes the size of an independent set drawn with probability proportional to $\lambda^{|I|}$ conditional on $T_n$, then
+\[
+ \frac1n \mathbb E[K\mid T_n]\xrightarrow{\mathbb P}q(\lambda),
+ \qquad
+ \mathbb E_{T_n}\operatorname{Var}(K\mid T_n)\le \frac{n}{4}(1+\lambda)^2.
+\]
+\end{theorem}
+This is a mode-location theorem, not a new proof of the already-established unimodality of forests. Including $k=0$ in the maximum makes no difference for $\lambda=1$ and $n\ge2$, since $x_1=n>x_0$.
+
+\section{Empirical fringe law, by exact Cayley counting}
+Root $T_n$ at vertex 1 for convenience. The fringe subtree $T_{n,v}$ consists of $v$ and all its descendants, with root $v$. Let $H$ be a fixed finite unordered rooted tree shape, $h=|H|$ and $a(H)$ the order of its rooted automorphism group. For $v\ne1$ and $n>h+1$, count the event $T_{n,v}\cong H$: choose $h-1$ other fringe labels from $[n]\setminus\{1,v\}$; there are $(h-1)!/a(H)$ rooted bijective labelings of $H$ on these labels with root $v$; choose an arbitrary tree on the remaining $n-h$ labels, and choose one of its $n-h$ vertices as the parent of $v$. This constructs each qualifying tree exactly once. Hence
+\begin{equation}
+ \mathbb P(T_{n,v}\cong H)=
+ \binom{n-2}{h-1}\frac{(h-1)!}{a(H)}
+ \frac{(n-h)^{n-h-1}}{n^{n-2}}
+ \longrightarrow\frac{e^{-h}}{a(H)}. \label{fringe1}
+\end{equation}
+The limiting probability is exactly $\mathbb P(\mathcal T\cong H)$. Indeed for each root with child-shape multiplicities $m_1,m_2,\ldots$, its automorphism order is the product of the child automorphism orders and $\prod_i m_i!$. In the independent Poisson$(1)$ offspring construction the corresponding unordered multiset probability is $e^{-1}\prod_i\mathbb P(\text{child shape }i)^{m_i}/m_i!$. Induction yields $e^{-h}/a(H)$. Critical Poisson extinction is almost sure, so these probabilities sum to one over all finite shapes.
+
+For distinct $v,w\ne1$, and fixed shapes $H,J$ of sizes $h,j$, the chance that both shapes occur and their fringes overlap tends to zero: any two intersecting fringes in a rooted tree are nested, and conditional on a specified fringe size $h$ the other $h-1$ labels are uniform among the $n-2$ labels other than the global root and fringe root. Thus the probability of nesting with the stated sizes is at most $(h+j-2)/(n-2)$. For disjoint fringes, choose the two disjoint sets of $h-1$ and $j-1$ other labels excluding $1,v,w$, label both shapes, and attach their roots to vertices in the common outside tree. Both parents must be outside, since attachment inside the other fringe would make them nested. Consequently the exact disjoint probability, for $n>h+j+1$, is
+\[
+ \frac{(n-3)!}{(n-h-j-1)!\,a(H)a(J)}
+ \frac{(n-h-j)^{n-h-j}}{n^{n-2}}
+ \longrightarrow\frac{e^{-(h+j)}}{a(H)a(J)}.
+\]
+Here the first factorial quotient counts the choices of both fringe sets and the labelings; expanding the two binomial coefficients verifies the displayed denominator, since the remaining number of available labels after choosing both sets is $n-3-(h-1)-(j-1)=n-h-j-1$. The outside tree and two parent choices give the second factor. Thus the fixed-shape empirical frequencies converge in probability by the elementary second moment method. The global root contributes at most $1/n$. Since the limiting probabilities sum to one, for every bounded function $b$ of a finite unordered rooted shape,
+\begin{equation}
+ \frac1n\sum_{v=1}^n b(T_{n,v})
+ \xrightarrow{\mathbb P}\mathbb E b(\mathcal T). \label{fringeLLN}
+\end{equation}
+To justify this last assertion, choose a finite set of shapes having limiting probability at least $1-\delta$, use finite frequency convergence, and bound both tails by the uniform bound on $|b|$. This self-contained counting proves the necessary classical empirical fringe law.
+
+\section{Pressure and its derivative}
+For a rooted tree $H$, partition its independent sets into those that omit the root and those that include it. With $Z_0$ and $Z_1$ the respective partition sums, their ratio is
+\[
+ R_H(\lambda)=\frac{Z_1(H,\lambda)}{Z_0(H,\lambda)}
+ =\lambda\prod_C\frac{1}{1+R_C(\lambda)}.
+\]
+Thus $U_H(t)=\log(1+R_H(e^t))$ satisfies (\ref{U}), and the elementary identity $Z_H=\left(\prod_C Z_C\right)(1+R_H)$ telescopes to
+\begin{equation}
+ f_n(t):=\frac1n\log Z_{T_n}(e^t)
+ =\frac1n\sum_{v=1}^n U_{T_{n,v}}(t)
+ \xrightarrow{\mathbb P} F(t) \quad\text{for each fixed }t, \label{pressure}
+\end{equation}
+by (\ref{fringeLLN}), because $0<U_H(t)\le\log(1+e^t)$ uniformly over $H$.
+
+Write $p_H(t)=R_H(e^t)/(1+R_H(e^t))$ and $a(t)=e^t/(1+e^t)$. Always $0<p_H(t)\le a(t)<1$. Differentiating the finite-tree recursion gives
+\[
+ U'_H(t)=p_H(t)\left(1-\sum_C U'_C(t)\right).
+\]
+For any upper bound $t\le t_+$, induction yields
+\begin{equation}
+ |U'_H(t)|\le\sum_{w\in H}a(t_+)^{1+\operatorname{dist}_H(w,\mathrm{root})}. \label{derivdom}
+\end{equation}
+The expected number of vertices in generation $\ell$ of the critical Poisson tree is exactly one for every $\ell\ge0$. Thus the random right side of (\ref{derivdom}) for $H=\mathcal T$ has finite expectation $\sum_{\ell\ge0}a(t_+)^{1+\ell}=a(t_+)/(1-a(t_+))$. It bounds derivatives uniformly on any compact interval with upper endpoint $t_+$. The mean value theorem and dominated convergence show that $F$ is differentiable with $F'(t)=\mathbb E U'_{\mathcal T}(t)$ and that this derivative is continuous. This proves the explicit characterization of the constant.
+
+Each $f_n$ is convex and differentiable, with derivative exactly $n^{-1}\mathbb E[K\mid T_n]$ under the hard-core law with activity $e^t$. For any $h>0$,
+\[
+ \frac{f_n(t)-f_n(t-h)}h\le f_n'(t)
+ \le\frac{f_n(t+h)-f_n(t)}h.
+\]
+For fixed $h$ the two sides converge in probability by (\ref{pressure}) to the corresponding secants of $F$. Then take $h$ small enough that both deterministic secants approximate $F'(t)$. This establishes the claimed convergence of the conditional mean. In particular no interchange of a random derivative and an unproved limit is needed.
+
+\section{A uniform path covariance bound}
+Fix any finite tree $T$ and $\lambda>0$, and let $X_v$ indicate occupancy in the hard-core law. Fix the unique path $v_0,\ldots,v_\ell$ between two vertices. After summing over all side subtrees, the law on the path is a binary Markov chain in its natural order, with forbidden consecutive ones. One way to see this directly is to root $T$ at $v_0$ and factor the independent sets into child subtrees once the current vertex state is fixed. When the current vertex $v_i$ is occupied, $X_{v_{i+1}}=0$. When it is not occupied, the entire forward subtree at $v_{i+1}$ has the free hard-core law, and $X_{v_{i+1}}=1$ with probability $b_i=R_{\rm forward}(\lambda)/(1+R_{\rm forward}(\lambda))\le a=\lambda/(1+\lambda)$. This conditional law is independent of states earlier than $v_i$ on the path. The corresponding affine conditional expectation has slope $-b_i$, whence
+\[
+ \mathbb E[X_{v_\ell}\mid X_{v_0}=1]-\mathbb E[X_{v_\ell}\mid X_{v_0}=0]
+ =\prod_{i=0}^{\ell-1}(-b_i).
+\]
+For a binary variable $X$ and integrable $Y$, their covariance is
+$\operatorname{Var}(X)(\mathbb E[Y\mid X=1]-\mathbb E[Y\mid X=0])$. All states here have positive probability. Therefore
+\begin{equation}
+ |\operatorname{Cov}(X_u,X_v)|\le\tfrac14 a^{\operatorname{dist}_T(u,v)}. \label{cov}
+\end{equation}
+For $u=v$ this is the elementary Bernoulli variance bound. It follows that
+\[
+ \operatorname{Var}(K\mid T)\le\tfrac14\sum_{u,v\in T}a^{\operatorname{dist}_T(u,v)}.
+\]
+
+We compute the expected size of a sphere in the uniform Cayley tree without invoking any asymptotic distance law. For a fixed ordered sequence of $r+1$ distinct labels beginning at $u$, the probability that the $r$ prescribed path edges occur in $T_n$ is $(r+1)n^{-r}$, for $1\le r\le n-1$. This follows from the elementary labeled-forest extension count: if a forest has component sizes $s_1,\ldots,s_c$ totaling $n$, its number of spanning tree extensions is $n^{c-2}\prod_i s_i$. To verify the count for $c\ge2$, contract all forest components; a tree with component degrees $d_i$ admits $\prod_i s_i^{d_i}$ endpoint choices. The Prufer sequence of length $c-2$ enumerates the weighted sum as $\prod_i s_i(\sum_i s_i)^{c-2}$. For $c=1$ the formula also equals one. Apply this to one component of size $r+1$ and all other vertices isolated. The path of length $r$ from $u$ to each endpoint in a tree is unique. Hence its expected sphere size is
+\[
+ \mathbb E_{T_n}|\{v:\operatorname{dist}(u,v)=r\}|
+ =(n-1)(n-2)\cdots(n-r)(r+1)n^{-r}\le r+1.
+\]
+The bound also holds for $r=0$ with sphere size one. Summing the variance bound gives
+\[
+ \mathbb E_{T_n}\operatorname{Var}(K\mid T_n)
+ \le \frac n4\sum_{r\ge0}(r+1)a^r
+ =\frac{n}{4(1-a)^2}
+ =\frac n4(1+\lambda)^2.
+\]
+
+\section{From conditional variance to every mode}
+Set $\mu_n=\mathbb E[K\mid T_n]$ and $\sigma_n^2=\operatorname{Var}(K\mid T_n)$. For example choose $\delta=1/4$. By the preceding estimate and Markov's inequality, with probability tending to one over $T_n$ we have $\sigma_n^2\le n^{1+\delta}$. On that event Chebyshev's inequality shows that at least $3/4$ of the conditional mass of $K$ lies within distance $2n^{(1+\delta)/2}$ of $\mu_n$. That interval contains at most $4n^{(1+\delta)/2}+2$ integers, so a modal atom has probability at least $c n^{-(1+\delta)/2}$ for an absolute $c>0$.
+
+Fix $\eta>0$. Every individual atom with $|k-\mu_n|\ge\eta n$ has mass at most the whole Chebyshev tail $\eta^{-2}n^{-1+\delta}$. Since $\delta<1/3$, we have $-1+\delta<-(1+\delta)/2$. For all sufficiently large $n$, this upper bound is strictly less than the lower bound on a modal atom. Thus no mode can lie at distance at least $\eta n$ from $\mu_n$ on the high-probability variance event. Combining this with $\mu_n/n\to q(\lambda)$ in probability proves the theorem, simultaneously for all modes at the specified $\lambda$.
+
+\section{Scope and prior art}
+The theorem answers the exact 2020/2025 mode concentration question and provides a deterministic expression for its normalized location. The more general (and logically different) unimodality question has meanwhile been solved for every finite forest by Zhang--Li (Zenodo DOI:10.5281/zenodo.22999166, 27 September 2026) and Li--Vallier--Zhang, arXiv:2610.07943 (6 October 2026), Theorem 1.1, the latter accompanied by a Lean development. Fang--Lu--Nevo--Yao--Zheng, arXiv:2609.20961, Theorem 1.2 and Section 9, had previously proved eventual forest unimodality and strict log-concavity for fixed positive density through $17\beta(F)/25$; Levit, arXiv:2610.22098, Theorem 1.3, completes the strict prefix from rank one through that fraction. Li--Vallier--Zhang, Section 2.2, Lemma 2.2, also uses a general conditional binomial mixture. These global unimodality, prefix log-concavity, and binomial-fiber results precede the present work. They do not identify the normalized limiting mode of the random labeled tree, its individual-coefficient entropy, or its strict exponential improvement over path counts. It applies to every positive fixed activity, not just the uniform independent-set law. It does not assert an exact finite-$n$ mode, Gaussian fluctuations of modes, log-concavity of coefficients, or unimodality. The classical empirical fringe law is due to Aldous and is stated for conditioned Galton--Watson trees in Janson, arXiv:1312.1211, Theorem 1.2. In particular, Ralaivaosaona--Sileikis--Wagner, arXiv:1810.00467, Section 6.1 equations (34)--(38), use exactly the toll $U_H(0)$ and prove a stronger central limit theorem for the unweighted logarithmic total number of independent sets (Theorem 10), including uniform labeled trees through Poisson conditioning. We do not claim novelty for this pressure at unit activity, or for the underlying additive recursion. The weighted forest count and the other classical ingredients are rederived for self-containedness. A citation/title search on 24 December 2026 found Heilman's question and the progress of Basit--Galvin (arXiv:2006.12562, \emph{On the independent set sequence of a tree}) on ranges of monotonic coefficients, but no direct prior mode concentration theorem. Priority is provisional pending direct problem repositories and more recent literature. No formal verification or independent peer review is asserted in this draft.
+\begin{thebibliography}{9}
+\bibitem{Heilman} S. Heilman, \emph{Independent Sets of Random Trees and Sparse Random Graphs}, Journal of Graph Theory (2025), DOI:10.1002/jgt.23225, Question 8.2; arXiv:2006.04756v1, Question 1.22.
+\bibitem{BasitGalvin} A. Basit, D. Galvin, \emph{On the independent set sequence of a tree}, arXiv:2006.12562.
+\bibitem{RSW} D. Ralaivaosaona, M. \v{S}ileikis, S. Wagner, \emph{A central limit theorem for almost local additive tree functionals}, arXiv:1810.00467, Section 6.1 and Theorem 10, DOI:10.1007/s00453-019-00622-4.
+\bibitem{Janson} S. Janson, \emph{Asymptotic normality of fringe subtrees and additive functionals in conditioned Galton--Watson trees}, arXiv:1312.1211, Theorem 1.2, DOI:10.1002/rsa.20568.
+\bibitem{FLNYZ} Fang, Lu, Nevo, Yao, Zheng, \emph{Unimodality of Independence Polynomials for Sufficiently Large Forests}, arXiv:2609.20961.
+\bibitem{Levit} Levit, \emph{Barrier Log-Concavity of Large Forests}, arXiv:2610.22098.
+\bibitem{ZL} T. Zhang, W. Li, \emph{Unimodality of Forest Independence Polynomials}, Zenodo DOI:10.5281/zenodo.22999166, 27 September 2026.
+\bibitem{LVZ} W. Li, K. Vallier, T. Zhang, \emph{Unimodality of Forest Independence Polynomials}, arXiv:2610.07943, 6 October 2026.
+\end{thebibliography}
+\end{document}

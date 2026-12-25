@@ -1,0 +1,190 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Strict bulk log-concavity of the independence sequence of a uniform random labeled tree}
+\author{Blake Stone, AI-assisted research draft}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the independent-set coefficients of the uniform Cayley tree are strictly log-concave uniformly on every compact interval of positive densities below the limiting independence ratio, with probability tending to one. This is stronger in the bulk than the recently proved unimodality of every finite forest. The proof uses a uniform complex analytic saddlepoint estimate; weighted graph-ball moments ensure a sufficiently large zero-free neighborhood of positive activity, while a linear number of independent pendant stars provides global characteristic-function decay. The established monotone initial and terminal ranges then join the central log-concave region. The independent analytic proof also recovers the already-known random-tree unimodality and shows at most two consecutive equal maximal coefficients. No first unimodality resolution is claimed.
+\end{abstract}
+
+\section{Statement and prior question}
+Let $T_n$ be uniform on the $n^{n-2}$ labeled trees on $[n]$, and write $x_k(T_n)$ for the number of its independent sets of cardinality $k$, and $\beta(T_n)$ for its independence number. A nonnegative sequence is unimodal if it is nondecreasing up to some index and nonincreasing thereafter. The Alavi--Malde--Schwenk--Erdos conjecture (Erdos Problems 993) asks this for \emph{all} trees or forests. Galvin asked the weaker random-tree problem; it is stated explicitly in Heilman, \emph{Independent Sets of Random Trees and Sparse Random Graphs}, Journal of Graph Theory (2025), DOI \href{https://doi.org/10.1002/jgt.23225}{10.1002/jgt.23225}, just after Theorem 1.9, and studied in Basit--Galvin, \emph{On the independent set sequence of a tree}, arXiv:2006.12562. Those historical results cover large initial and terminal fractions. The global forest unimodality problem was subsequently solved in September--October 2026; our main theorem is instead strict bulk log-concavity, a distinct question. A crucial later result supersedes the original unimodality question: Zhang--Li (27 September 2026, Zenodo DOI:10.5281/zenodo.22999166), and Li--Vallier--Zhang, \href{https://arxiv.org/abs/2610.07943}{arXiv:2610.07943v1}, Theorem 1.1 (6 October 2026), prove unimodality for every finite forest, with computer-assisted and Lean components. The latter source also credits Fang--Lu--Nevo--Yao--Zheng's earlier sufficiently-large-forest result and uses a general conditional binomial decomposition in Section 2.2, Lemma 2.2. Thus random-tree unimodality itself is already known, and the binomial-fiber principle is not new. Their introduction notes deterministic counterexamples to forest log-concavity. More specifically, Fang--Lu--Nevo--Yao--Zheng, arXiv:2609.20961v1, Theorem 1.2 and Section 9, already prove strict log-concavity throughout $[\varepsilon n,17\beta(F)/25]$ for every sufficiently large forest and every fixed $\varepsilon>0$ by a hard-core CLT and central-to-local Fourier argument. Levit, arXiv:2610.22098, Theorem 1.3, completes the entire prefix from rank one to $\lfloor17\beta(F)/25\rfloor$ for all sufficiently large forests. Levit's Theorem 3.1 and displayed equations (12)--(13) use the same integer-centered Fourier second-difference and arithmetic--geometric mean principle. Neither that principle nor strict log-concavity up to $17\beta/25$ is claimed new here. Our analytically different weighted-ball complex-disk argument extends the strict log-concavity range in the \emph{random labeled tree model} beyond this existing $17/25$ fraction to every fixed fraction strictly below one of the positive support. It addresses the random-tree analogue of the remaining upper-log-concavity-range question of Fang et al., Section 9, without proving the corresponding deterministic statement for all sufficiently large forests. In the following, let $\Omega$ be the root of $\Omega=e^{-\Omega}$, the classical Cayley-tree independence ratio.
+
+\begin{theorem}
+For every fixed compact interval $[a,b]\subset(0,\Omega)$, with probability tending to one the coefficients satisfy
+\[
+ x_k(T_n)^2>x_{k-1}(T_n)x_{k+1}(T_n)
+ \quad\text{for every integer }k\text{ with }a\le k/n\le b .
+\]
+This assertion does not imply strict log-concavity all the way to the support endpoints. As a corollary and independent alternate proof of known random-tree unimodality, with probability tending to one the sequence is strictly increasing until its maximum and strictly decreasing afterwards, except that a pair of consecutive equal maximal coefficients is possible.
+\end{theorem}
+
+\section{Real pressure facts and macroscopic variance}
+We recall the elementary real-activity facts proved in the companion Cayley-tree mode and coefficient entropy manuscripts; their derivations below make the analytic argument independent of any assumption of unimodality or local limit law.
+
+Root the tree at label 1 and write $T_{n,v}$ for the fringe at $v$. The classical empirical fringe law is that each fixed finite unordered rooted shape $H$ of order $h$ and automorphism order $A_H$ occurs with frequency converging in probability to $e^{-h}/A_H$, its probability in the almost surely finite critical Poisson$(1)$ Galton--Watson tree $\mathcal T$. A direct Cayley enumeration yields probability
+\[
+ \binom{n-2}{h-1}(h-1)!A_H^{-1}(n-h)^{n-h-1}/n^{n-2}
+ \longrightarrow e^{-h}/A_H
+\]
+for a fixed nonglobal root. For two nonglobal roots and fixed disjoint shapes of orders $h,j$, the probability is
+\[
+ (n-3)![(n-h-j-1)!A_H A_J]^{-1}
+ (n-h-j)^{n-h-j}/n^{n-2}
+ \longrightarrow e^{-(h+j)}/(A_H A_J).
+\]
+Nested prescribed-size fringes have probability $O((h+j)/n)$ by label symmetry. The second moment method proves the empirical claim; extinction gives total limiting mass one, so every bounded fringe functional converges in empirical average. This is the Poisson special case of the Aldous/Janson fringe law.
+
+For a finite rooted tree $H$ and real $t$, define
+\[
+ U_H(t)=g(t-\sum_C U_C(t)),\qquad g(s)=\log(1+e^s),
+\]
+where $C$ ranges over the child fringes. The hard-core partition sum satisfies
+\[
+ f_n(t)=n^{-1}\log Z_{T_n}(e^t)=n^{-1}\sum_v U_{T_{n,v}}(t)
+ \xrightarrow{\mathbb P} F(t)=\mathbb E U_\mathcal T(t),
+\]
+since $U_H(t)$ is bounded by $\log(1+e^t)$. The identity follows by splitting independent sets according to whether they contain the root, as in the usual included/excluded root recursion. The unit-activity toll and a stronger log-total CLT are prior work Ralaivaosaona--Sileikis--Wagner, arXiv:1810.00467, Section 6.1, Theorem 10.
+If $a(t)=e^t/(1+e^t)$, derivative recursion implies on each compact interval with right endpoint $t_+$ that
+\[
+ |U'_H(t)|\le\sum_{u\in H} a(t_+)^{1+\operatorname{depth}(u)}.
+\]
+The right side has finite expectation on $\mathcal T$ because every generation has expected size one. Dominated differentiation and convex secants give $F$ continuously differentiable and $f_n'(t)\to F'(t)$ in probability. Since each $f_n$ is convex, this derivative convergence is uniform over compact intervals by a finite grid and continuity of $F'$.
+
+Let $K$ be the hard-core independent-set size with activity $e^t$, conditional on the tree. Then $nf_n'(t)=\mathbb E_t K$ and $nf_n''(t)=\operatorname{Var}_t K$. For $n\ge3$ condition on all non-leaf states. The $A$ leaves whose neighbors are unoccupied are then independent Bernoulli$(a(t))$ variables, and other leaves are forced zero. Every vertex has unoccupied probability at least $1-a(t)$, as is seen by conditioning on all other states. Thus
+\begin{equation}
+ \operatorname{Var}_t K\ge L_n\, a(t)(1-a(t))^2, \label{lower}
+\end{equation}
+where $L_n$ is the number of leaves. Single-vertex fringe frequency gives $L_n/n\to e^{-1}$. Integrating the lower bound for $f_n''$ and passing to derivative limits proves $F'$ strictly increasing. Its lower endpoint is zero because occupation probabilities are at most $a(t)$. The maximum independent set recursion on fringes has the integer toll $I_H=\max(0,1-\sum_C I_C)\in\{0,1\}$ and $\beta(T_n)=\sum_v I_{T_{n,v}}$. The fringe law gives $\beta(T_n)/n\to\Omega$ since $\mathbb P(I_\mathcal T=1)=e^{-\mathbb P(I_\mathcal T=1)}$. This is the classical independence ratio. The inequality $e^{t\beta}\le Z(e^t)\le2^n e^{t\beta}$ for $t\ge0$ implies $F'(+\infty)=\Omega$. Hence $F'$ is continuous strictly increasing from $0$ to $\Omega$.
+
+Given fixed $[a,b]\subset(0,\Omega)$, choose real numbers $t_-<t_+$ such that $F'(t_-)<a$ and $F'(t_+)>b$. On an event of probability tending to one, every integer $k$ with $k/n\in[a,b]$ has a unique real saddlepoint $t=t_{n,k}\in(t_-,t_+)$ satisfying $\mathbb E_t K=k$. Indeed $f_n'$ is continuous strictly increasing (its variance is positive), with the stated endpoint inequalities by convergence. These saddlepoints exist simultaneously on this event, and all the estimates below are uniform for $t\in[t_-,t_+]$.
+
+\section{Uniform weighted-ball moment estimate}
+For $0<\rho<1$ and a vertex $u$, put
+\[
+ W_u(\rho)=\sum_{v\in T_n}\rho^{\operatorname{dist}(u,v)}.
+\]
+\begin{lemma}
+For each fixed $\rho\in(0,1)$ and positive integer $p$,
+$\sup_n\mathbb E W_u(\rho)^p<\infty$ for any fixed labeled $u$. In particular, for each fixed $\epsilon>0$, with probability tending to one,
+\begin{equation}
+ \max_u W_u(\rho)\le n^\epsilon. \label{weighted}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Expand the $p$th power as a sum over ordered $p$-tuples of endpoints, allowing coincidences and the root itself. In a tree all paths from $u$ to these endpoints are unique; their union is a rooted tree with $m$ edges, and $\sum_i\operatorname{dist}(u,v_i)\ge m$. First describe this union as an abstract rooted tree with the root and at most $p$ marked endpoint positions; coinciding marks are recorded by a partition of their indices. The union has no unmarked leaves other than possibly the root, so it has at most $p$ nonroot leaves and at most $p-1$ unmarked vertices of degree at least three. Suppress all unmarked degree-two vertices, retaining the root and all marked vertices. The resulting skeleton has at most $2p+1$ vertices and at most $2p$ edges. There are finitely many such rooted skeletons with ordered endpoint marks, depending only on $p$. Each skeleton edge expands to a positive-length unbranched path. For fixed total length $m$, the number of assignments of these lengths is at most $(m+1)^{2p}$, including the all-root degenerate union. Thus the number of abstract union trees with marked endpoints, for fixed $m$, is at most $C_p(m+1)^{2p}$.
+
+For any such abstract rooted tree union with $m$ edges and root mapped to a fixed label $u$, there are at most $n^m$ injective labelings of the remaining vertices. The probability its prescribed forest edges occur in the uniform labeled tree is $(m+1)n^{-m}$: the labeled-forest extension formula $n^{c-2}\prod_i s_i$ for component sizes $s_i$ follows by contracting components and counting weighted Prufer sequences. Here one component has size $m+1$ and the others are singletons. The zero-edge case is also correct. Every ordered endpoint tuple in a realization is accounted for by its unique path union and some such labeling; allowing extra representation only overcounts. Its weight is at most $\rho^m$. Therefore
+\[
+ \mathbb E W_u(\rho)^p
+ \le C_p\sum_{m\ge0}(m+1)^{2p+1}\rho^m<\infty.
+\]
+Apply Markov and a union bound over the $n$ choices of $u$, choosing the fixed integer $p$ with $\epsilon p>2$, to obtain (\ref{weighted}).
+\end{proof}
+
+The path-covariance bound for hard-core indicators is
+\[
+ |\operatorname{Cov}_t(X_u,X_v)|\le\tfrac14 a(t)^{\operatorname{dist}(u,v)}.
+\]
+Indeed, after rooting at $u$, along the path to $v$ the conditioned-forward-subtree occupancy is Markov: an occupied parent forces zero, an unoccupied parent gives occupancy probability at most $a(t)$; composing affine conditional means multiplies their slopes, and initial Bernoulli variance is at most $1/4$. Fix $\rho$ strictly between $a(t_+)$ and one. On (\ref{weighted}), using (\ref{lower}) and $L_n\ge e^{-1}n/2$ on a high-probability event, there are constants $c,C>0$ independent of $t,n$ such that
+\begin{equation}
+ c n\le \sigma^2=\operatorname{Var}_t K\le \tfrac14 n^{1+\epsilon}
+ \quad(t_-\le t\le t_+). \label{varboth}
+\end{equation}
+
+\section{A complex analytic disk and uniform cumulant remainder}
+We show directly that the logarithm of the partition function is analytic near every real $t$ in the compact interval, in a disk of radius a constant times $n^{-\epsilon}$. The function $g(s)=\log(1+e^s)$ extends holomorphically to the strip $|\operatorname{Im}s|<\pi$ by taking the branch agreeing with real values (the strip is simply connected and contains no zero of $1+e^s$). Its derivative is $g'(s)=e^s/(1+e^s)$. Because $\rho>a(t_+)$, there is a fixed $\delta>0$ such that
+\begin{equation}
+ |g'(s+w)|\le \rho
+ \quad\text{whenever }s\in\mathbb R,\ s\le t_+,\ |w|\le\delta. \label{derivative}
+\end{equation}
+To justify uniformity on the unbounded negative real ray, for sufficiently negative $s$ the numerator tends uniformly to zero and denominator to one for bounded $w$, and on the remaining compact real interval continuity gives the stated bound; take $\delta<\pi/2$.
+
+For a vertex $v$ in the arbitrarily rooted tree, define its forward weighted sum $V_v=\sum_{w\in T_{n,v}}\rho^{\operatorname{dist}(v,w)}$, so $V_v=1+\rho\sum_C V_C$ and $V_v\le W_v(\rho)$. On (\ref{weighted}), put $r_n=\delta n^{-\epsilon}/2$. For every real $t\in[t_-,t_+]$, induct upward over the finite rooted tree, defining $U_{T_{n,v}}(t+z)$ by the same $g$ recursion for $|z|<r_n$. The real input $s=t-\sum_C U_C(t)$ is at most $t_+$ since the real messages are nonnegative. Inductively,
+\[
+ |U_C(t+z)-U_C(t)|\le \rho |z| V_C.
+\]
+Hence the complex input differs from $s$ by at most $|z|V_v\le\delta/2$. This ensures analyticity of the composed $g$ in the disk and, by integration along the straight input segment using (\ref{derivative}),
+\[
+ |U_{T_{n,v}}(t+z)-U_{T_{n,v}}(t)|\le\rho |z| V_v.
+\]
+It includes leaves as the empty-sum base case. Thus
+\[
+ G_t(z)=\sum_v U_{T_{n,v}}(t+z)
+\]
+is holomorphic on $|z|<r_n$, with $G_t(0)=\log Z_{T_n}(e^t)$. The exact identity $\exp G_t(z)=Z_{T_n}(e^{t+z})$ holds in the disk by elementary analytic continuation from a real interval, or directly by the partition recurrence. In particular $G_t$ is a holomorphic logarithm and there are no zeros there. For $|z|<r_n$ we have
+\[
+ |G_t(z)-G_t(0)|\le\rho|z|\sum_v V_v \le C n.
+\]
+By Cauchy's estimate on the circle of radius $r_n/2$, the $j$th Taylor coefficient of this difference is at most $C n(2/r_n)^j$. It follows by summing the geometric remainder that for $|z|\le r_n/4$,
+\begin{equation}
+ G_t(z)-G_t(0)=\mu z+\tfrac12\sigma^2z^2+\mathcal R_t(z),
+ \qquad |\mathcal R_t(z)|\le C' n^{1+3\epsilon}|z|^3, \label{analytic}
+\end{equation}
+where $\mu=\mathbb E_t K$ and $\sigma^2=\operatorname{Var}_tK$ follow by differentiating the moment-generating polynomial at zero. All constants are uniform in $t$ on the compact interval.
+
+\section{Global characteristic-function decay}
+The four-vertex fringe with root $w$, sole child $v$, and two leaf children of $v$ has Galton--Watson probability $e^{-4}/2$. With high probability $T_n$ has at least $c_* n$ such occurrences for a fixed $c_*>0$, and they are disjoint since two distinct equal-order fringes cannot overlap. Select their three-vertex pendant stars $\{v,a,b\}$ and condition on the states of every other vertex. These stars are then conditionally independent, since the only external edge of each is $vw$. If $w$ is occupied its star's size law is $\operatorname{Bin}(2,a(t))$; if $w$ is unoccupied its size probabilities are proportional to $(1,3e^t,e^{2t})$ at sizes $0,1,2$. In each case its probabilities of both sizes zero and one are bounded below by a fixed $b_*>0$ uniformly for $t\in[t_-,t_+]$.
+
+For an integer-valued random variable $Y$ with both probabilities at least $b_*$, the exact squared characteristic-function modulus
+\[
+ |\mathbb E e^{i\theta Y}|^2
+ =1-2\sum_{i<j}\mathbb P(Y=i)\mathbb P(Y=j)(1-\cos((i-j)\theta))
+ \le1-2b_*^2(1-\cos\theta)
+\]
+implies $|\mathbb E e^{i\theta Y}|\le e^{-b_*^2(1-\cos\theta)}$. Multiplying over the conditionally independent stars and averaging over outside states yields
+\begin{equation}
+ |\mathbb E_t e^{i\theta K}|\le e^{-c n\theta^2},
+ \qquad -\pi\le\theta\le\pi,\quad t_-\le t\le t_+,
+ \label{decay}
+\end{equation}
+using $1-\cos\theta\ge 2\theta^2/\pi^2$ on that interval. This bound requires only the stated number of disjoint stars, not independence of outside states or any local limit assumption.
+
+\section{Strict log-concavity at the exact saddle}
+Choose once and for all $\epsilon=1/100$ in (\ref{weighted}). Intersect the high-probability tree events: the weighted maximum, the leaf and star counts, and existence of compact-real saddlepoints for all requested density indices. For any such tree and any integer $k/n\in[a,b]$, tilt by $t=t_{n,k}$ so $\mu=k$. Write $\phi(\theta)=\mathbb E_t e^{i\theta(K-k)}$ and $p_j=\mathbb P_t(K=j)$, where the activity depends on $k$. Set $\theta_0=n^{-1/2+1/20}$. For all sufficiently large $n$, $\theta_0\le r_n/4$. Formula (\ref{analytic}) with $z=i\theta$ gives
+\[
+ \phi(\theta)=e^{-\sigma^2\theta^2/2} (1+\eta_n(\theta)),\qquad
+ \sup_{|\theta|\le\theta_0}|\eta_n(\theta)|=o(1),
+\]
+uniformly in $k$, since $n^{1+3\epsilon}\theta_0^3=n^{-0.32}\to0$. This is a complex-valued error relative to the real Gaussian, not just an absolute characteristic-function approximation. By (\ref{decay}), $|\phi(\theta)|\le e^{-cn\theta^2}$ for the whole Fourier interval.
+
+Exact lattice Fourier inversion and the fact that the mean tilt is the integer $k$ give
+\begin{equation}
+ p_k-\tfrac12(p_{k-1}+p_{k+1})
+ =\frac1{2\pi}\int_{-\pi}^{\pi}(1-\cos\theta)\phi(\theta)\,d\theta. \label{diff}
+\end{equation}
+The integral is real by conjugate symmetry. On $|\theta|\le\theta_0$ it differs from the nonnegative Gaussian integral
+\[
+ I=\int_{-\theta_0}^{\theta_0}(1-\cos\theta)e^{-\sigma^2\theta^2/2}\,d\theta
+\]
+in absolute value by $o(1)I$, uniformly. The integral $I$ is bounded below by $c'\sigma^{-3}$: integrate over $[1/(2\sigma),1/\sigma]$, contained in $[0,\theta_0]$ for all sufficiently large $n$ by (\ref{varboth}), and use $1-\cos\theta\ge c''\theta^2$ there. By the upper bound in (\ref{varboth}), this lower bound is at least a positive constant times $n^{-3(1+\epsilon)/2}$. The contribution to (\ref{diff}) from $|\theta|>\theta_0$ is at most $4\pi e^{-cn\theta_0^2}$ in absolute value, which is smaller than any inverse power of $n$. Thus the right side of (\ref{diff}) is strictly positive for all sufficiently large $n$, uniformly over $k$ in the compact density range.
+
+By the arithmetic-geometric mean inequality, $p_k^2>p_{k-1}p_{k+1}$. Positivity of the central probability also follows directly from (\ref{diff}). The exact tilt identity $p_j=x_j(T_n)e^{tj}/Z(e^t)$ cancels the powers and denominator from this log-concavity inequality, giving $x_k^2>x_{k-1}x_{k+1}$. Since all uniform event bounds are simultaneous, the strict central log-concavity assertion holds with probability tending to one, without a union bound over the $O(n)$ choices of the saddlepoint.
+
+\section{Joining the tails: independent recovery of known unimodality}
+We supply explicit endpoint monotonicity arguments. For any independent set $S$ of size $k$, the number of possible additional vertices is at least $n-k-\sum_{v\in S}\deg v$. On a high-probability tree event, for some fixed integer $D$ the total degree mass of vertices with degree $>D$ is at most $n/4$: the empirical bounded fringe distribution gives convergence of the truncated degree mass to $\mathbb E[(1+\xi)\mathbf1_{\{1+\xi\le D\}}]$, $\xi\sim\operatorname{Poisson}(1)$, up to a negligible global-root term, and the total degree mass is exactly $2(n-1)$. Choose $D$ large enough that the limiting omitted mass is below $1/4$. Then whenever $k\le n/[4(D+1)]$, the possible additions of every independent $S$ number at least $3n/4-(D+1)k\ge n/2>k+1$ for large $n$. Counting extension pairs proves strict $x_{k+1}>x_k$ throughout this initial range. Stronger prior initial fractions are due to Heilman and Basit--Galvin.
+
+At the other endpoint, for any independent set $S$ in a bipartite graph of independence number $\beta$, the graph induced by available additions is bipartite with independence number at most $\beta-k$. Its larger bipartition has at least half its vertices. Hence at most $2(\beta-k)$ additions are possible, and double-counting gives $(k+1)x_{k+1}\le 2(\beta-k)x_k$. This implies strict decrease whenever $3k+1>2\beta$ and $k<\beta$. This mechanism is the established terminal monotonicity result of Levit--Mandrescu. Since $\beta(T_n)/n\to\Omega$, this high-end strict decrease holds uniformly for $k/n\ge b_1$ for any fixed $b_1>2\Omega/3$.
+
+Now take any fixed $0<a<1/[4(D+1)]$ and any fixed $2\Omega/3<b<\Omega$. On the simultaneous high-probability events established above, all ratios $x_{k+1}/x_k$ of positive-support coefficients with $k/n\le a$ start above $1$; all with $k/n\ge b$ lie below $1$; and for all $k/n\in[a,b]$ strict log-concavity gives $x_k/x_{k-1}>x_{k+1}/x_k$. The central ratios decrease strictly and have an overlap with both tail ranges (if integer rounding makes an endpoint adjacent rather than equal, the strict log-concavity inequality at the first or last central index bridges the adjacent ratios). Therefore they cross $1$ at most once. There is at most one ratio equal to $1$, corresponding to two consecutive maximal coefficients. This proves full unimodality of the positive independent-set sequence with probability tending to one.
+
+\section{Scope and prior art}
+The result is strict random-tree bulk log-concavity, not a new resolution of the already-solved forest unimodality problem. It does not claim log-concavity of every deterministic tree, every random forest, or all coefficients of every sampled tree; the event has probability tending to one. The central strict log-concavity result is uniform over any fixed compact density interval in $(0,\Omega)$; no log-concavity claim at the two endpoints is needed to settle the random-tree unimodality question.
+
+The unweighted pressure toll and its log-total CLT are due to Ralaivaosaona--Sileikis--Wagner; the empirical fringe law and the independence ratio are classical. The new arguments proposed here are the weighted-ball moment control, uniform complex saddlepoint analysis, and strictly positive central second difference of the tilted coefficient probabilities. The partial unimodality ranges of Heilman, Basit--Galvin and Levit--Mandrescu are credited. The September and October 2026 all-forest unimodality and strict lower-prefix log-concavity proofs are expressly credited. The distinct claim is the random-tree extension above $17/25$ of its independence number through every fixed fraction below one. Priority for that additional range remains provisional. No external peer review or formal verification is asserted.
+\begin{thebibliography}{9}
+\bibitem{H} S. Heilman, \emph{Independent Sets of Random Trees and Sparse Random Graphs}, Journal of Graph Theory (2025), DOI:10.1002/jgt.23225. arXiv:2006.04756v1.
+\bibitem{BG} A. Basit, D. Galvin, \emph{On the independent set sequence of a tree}, Electronic Journal of Combinatorics 28(3), 2021, arXiv:2006.12562.
+\bibitem{RSW} D. Ralaivaosaona, M. \v{S}ileikis, S. Wagner, \emph{A central limit theorem for almost local additive tree functionals}, arXiv:1810.00467, Section 6.1, Theorem 10.
+\bibitem{J} S. Janson, \emph{Asymptotic normality of fringe subtrees and additive functionals in conditioned Galton--Watson trees}, arXiv:1312.1211, Theorem 1.2.
+\bibitem{LM} V. E. Levit, E. Mandrescu, terminal independent-set sequence monotonicity, as cited in Heilman Theorem 1.8.
+\bibitem{LVZ} W. Li, K. Vallier, T. Zhang, \emph{Unimodality of Forest Independence Polynomials}, arXiv:2610.07943v1, 6 October 2026, Theorem 1.1 and Lemma 2.2.
+\bibitem{ZL} T. Zhang, W. Li, \emph{Unimodality of Forest Independence Polynomials}, Zenodo, DOI:10.5281/zenodo.22999166, 27 September 2026.
+\bibitem{FLNYZ} Fang, Lu, Nevo, Yao, Zheng, \emph{Unimodality of Independence Polynomials for Sufficiently Large Forests}, arXiv:2609.20961v1, Theorem 1.2 and Section 9.
+\bibitem{Levit} Levit, \emph{Barrier Log-Concavity of Large Forests}, arXiv:2610.22098, Theorems 1.3 and 3.1, equations (12)--(13).
+\end{thebibliography}
+\end{document}
