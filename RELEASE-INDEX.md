@@ -1,5 +1,15 @@
 # Chronological release index
 
+## December 25 — exact quantum-code complexity, sharp subcubic homomorphism hardness, and functional probability (11:05 UTC)
+
+- [Exact one-shot quantum anticlique and logical transmission](Computer-Science/Delsol-Fawzi-Ramachandran-Exact-Quantum-Anticlique-Existential-Reals-Completeness-20261225/README.md): existential-real completeness for every fixed k≥2, rational flagged Kraus realization. Prior promise-gap NP-completeness credited; exact unpromised classification distinct.
+- [Sharp subcubic locally surjective homomorphisms](Computer-Science/Chaplick-Bulteau-LSHom-Sharp-Subcubic-Odd-Cycle-Hardness-20261225/README.md): XNLP/XALP-complete at degree three, degree two polynomial, large-girth odd-cycle hardness; answers LSHom half of old FPT question, not LBHom. Ordinary-Hom starting theorem credited.
+- [Sparse random geometric graph critical likelihood](Probability/Hunter-Milojevic-Sudakov-Sparse-RGG-Critical-Likelihood-20261225/README.md): exact nontrivial TV and signed-triangle optimality within stated sparse window, no all-sparsity claim, dense prior credited.
+- [Functional extreme-value equivalence and fixed-iid non-tightness](Probability/Falk-Hofmann-Functional-Extremes-Uniform-Tail-and-IID-NonTightness-20261225/README.md): two exact source questions; pointwise versus uniform expansions, and a fixed stationary copula with arbitrarily fast uniform tail expansion whose same-law normalized iid maxima are not tight.
+- [Invariant prescribed-neighbor tree colorings](Combinatorics/Gross-Grupel-Regular-Tree-Invariant-Perfect-Colorings-Entropy-Repair-20261225/README.md): detailed-balance law classification, exact entropy inequality correction and arbitrary-matrix defect bound. Established covering and spectral obstruction prior credited.
+
+Seven audited manuscripts across five coherent packages; no external referee or Lean claim, research priority provisional.
+
 ## December 25 — classical and quantum matrix root complexity, probabilistic limits and public Lean replay (10:54 UTC)
 
 - [Bausch–Cubitt classical and quantum root complexity](Computer-Science/Bausch-Cubitt-Classical-Quantum-Roots-Existential-Reals-Completeness-20261225/README.md): exact unrestricted nonnegative, stochastic and CPTP divisibility are existential-real complete at every fixed root order, including absorbing resets; original NP-hardness credited; NP membership iff NP=∃R, no unconditional separation. Arbitrary coherent quantum roots allowed.

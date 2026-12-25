@@ -1,0 +1,27 @@
+# Independent cold audit: fixed stationary copula with arbitrarily fast functional tail expansion and nontight iid maxima
+
+Geometry lane, 25 December 2026. I independently audited the previous pointwise/uniform equivalence, but had no derivation or authorship of this distinct fixed-law construction. Exact prior-updated v2 source 9,996 UTF-8 bytes, SHA256 c0b17c9a4b2a4f50c694a78b94ab4d0b8c3c6330d7ef10f9d31975a79c694881, independently recomputed.
+
+Verdict: mathematical PASS. The construction supplies an actual single fixed-law stationary continuous uniform-marginal process, prescribed arbitrary positive monotone error modulus, uniform lower-rectangle probabilities for its iid maxima, and uniform non-tightness in circle and interval function spaces. This addresses the later author's strict-inclusion question, not a first claim of the older variable-sequence dip example or qualitative distinction. No novelty certainty or external review.
+
+## Construction and marginal
+
+For independent uniform Y in (0,1), uniform rotating center C, w(y)=min(1/8,epsilon(y/2)/8) is positive monotone Borel and tends to zero. Fixed realization D(t)=Y(1+(1-dist(t,C)/w(Y))_+) continuous in t despite arbitrary jumps of w in Y. For each fixed center and site, Y multiplying bracket at least 1 and nondecreasing in Y implies strictly increasing. Thus any specified marginal atom corresponds to at most one Y and has probability zero. H CDF continuous; H(D(t)) uniform by standard PIT even if H has flat intervals. Consequently U=1-H(D) continuous and uniform marginals. Rotation law invariant through C, C-valued measurability via countable dense evaluation coordinates. For any deterministic threshold g, its arbitrary graph is a separable subspace of second countable compact product, so the event of exceedance is determined by supremum at a countable dense subset of the graph using sample continuity; no g measurability required.
+
+For z in [0,1], D(t)>=Y gives H(z)<=z. Conditional on Y<=z, violating D<=z requires t within width w(Y) of center, probability 2w(Y)<=2w(z); hence H(z)>=z(1-2w(z)). Bound valid also z=0 and z=1 with definition w(0)=0. In particular H(z)/z→1.
+
+## Uniform rate
+
+For b=sup g, single-coordinate uniform marginal gives lower bound ab by approximating supremum if not attained. Upper bound P(sup U>1-ab)=P(H(Y)<ab): outside bump D=Y exists since width <=1/8, H monotone, sup U exactly 1-H(Y). If x=ab∈(0,1/2], H(Y)<x forces Y<2x via H(Y)>=3Y/4. Then H(Y)>=Y(1-2w(2x)), so probability <=x/(1-2w(2x)). For 0<=w<=1/8, reciprocal <=1+4w, as (1+4w)(1-2w)=1+2w-8w²>=1. Thus excess <=4x w(2x)<=x epsilon(x)/2<=a epsilon(a)/2. b=0 trivial. This is uniform in all deterministic thresholds including discontinuous and arbitrary g. One fixed law depends only on the prescribed epsilon, not n.
+
+For f any bounded nonpositive threshold with norm at most B, put g=-f/B, a=B/n. The single draw exceedance probability is ||f||/n plus error in [0,B epsilon(B/n)/n]. Independence means complement raised to power n; elementary uniform expansion yields exp(-||f||) limit. This is exactly bounded-set uniform lower-rectangle convergence and finite-dimensional convergence (finite specified sites, zero elsewhere); for positive thresholds W<=0 automatically. Limiting law constant negative Exp, a standard comonotonic max-stable process.
+
+## Non-tightness
+
+For n>4 define event exactly one Y_i in [1/n,2/n], all others >=4/n; probability n*(1/n)*(1-4/n)^(n-1)->e^-4. On it, selected i minimizes D across all t at least at required two sites, because D_i(t)<=2Y_i<=4/n and all D_j>=Y_j>=4/n. Monotonicity of H suffices to select maximal U even if H flat, tie irrelevant. At center D_i=2Y_i, and at either boundary of bump at distance w(Y_i) D_i=Y_i. Difference in maxima n(H(2Y_i)-H(Y_i))>=nY_i(1-4w(2Y_i))>=1-4w(4/n), eventually >=1/2, while separation <=w(2/n)->0. At least one boundary point avoids the wrap in [0,1], since width <=1/8. Thus for every fixed δ>0 liminf P(modulus≥1/2)>=e^-4, in circle and ordinary interval norm. Any candidate compact set of C is uniformly equicontinuous and excludes all these modulus events for some δ; tightness impossible. Input law absolutely fixed; iid independence only over the underlying pairs, not across t.
+
+## Primary attribution and exact scope
+
+Direct AFH arXiv1107.5136v3 Example3.3 pp13–15 explicitly constructs eta_n=eta-Delta_n^U with a changing triangular dip and proves functional distribution convergence without weak convergence. The manuscript gives exact appropriate credit. Their subsequent sentence claiming functional domain weaker is only justified for variable sequence in that example, not necessarily fixed-input iid maxima. Later AFHZ arXiv1303.2452v4 p3 §2 lines124–127 directly asks whether strict containment holds, with Theorem2.1 p4 Eq(5) prescribed iid canonical copula maxima, and recalls ordinary weak convergence characterization. Current example exactly meets functional criterion and violates canonical weak convergence, so resolves the later strict-inclusion question under its literal assumptions. Falk–Hofmann arXiv1107.5696v2 qualitative earlier statement acknowledged. No novelty assigned to dip idea, standard PIT, or distinction between functional probabilities and topology. Author direct WRS prior gates noted provisional.
+
+No mathematical change required. Retain that this is not a claim of first general qualitative separation or accepted correction; the fixed-law and arbitrary uniform rate are the distinct construction.
