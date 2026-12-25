@@ -1,0 +1,9 @@
+module
+public import DSEvenSign
+
+#check DSEven.even_sign_rigidity_from_spectators
+#check DSEven.actual_even_sign_flag_rigidity
+#check DSEven.square_equal_of_signed_basis
+#print axioms DSEven.even_sign_rigidity_from_spectators
+#print axioms DSEven.actual_even_sign_flag_rigidity
+#print axioms DSEven.square_equal_of_signed_basis

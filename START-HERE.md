@@ -1,5 +1,16 @@
 # Selected recent research highlights
 
+## December 25 — sharp hidden-variable obstruction, Yule law, arbitrary-level stability and explicit universality (11:29 UTC)
+
+- [Classically correlated mixed states: exact order-dependence](Computer-Science/Aaronson-Separable-Mixed-States-Sharp-Distributional-Order-Gap-20261225/README.md): sharp TV gap in every dimension tends to one; genuinely mixed separable states with positive initial probabilities and fixed bipartition, full-rank robustness. Prior global literal matrix no-go credited.
+- [Yule's nonsense correlation](Probability/Ernst-Huang-Viens-Yule-Sharp-Second-Order-Law-20261225/README.md): exact n²-scaled positive finite TV/W1 limits and signed-density expansion; improves the source distributional bound, not a natural coupling claim.
+- [Pinsky monotone-avoidance correction](Combinatorics/Pinsky-Monotone-Pattern-Avoidance-Corollary1-Correction-20261225/README.md): all mixed words yield rational slopes; two printed Corollary 1 constants corrected to 3/5 and 16/25. Not an author-confirmed erratum.
+- [Banach–Mazur stability at every fixed Euclidean level](Geometry/Grundbacher-Kobos-Ader-All-Level-Holder-Stability-20261225/README.md): Hölder correction to exact level in all dimensions, preserves compact symmetry, prior stronger 3D maximum credited.
+- [Explicit universal arrays Q10](Combinatorics/Pavez-Signe-Quiroz-Sanhueza-Explicit-Universal-Arrays-Q10-20261225/README.md): ordered close-to-optimal construction in all dimensions, binary asymptotic factor ≤2/log 2 and rectangular quota theorem; prior Hall labeling credited.
+- [Lean even-sign rigidity component](Computer-Science/Bausch-Cubitt-All-Order-Doubly-Stochastic-Unital-Quantum-Divisibility-20261225/formal-even-sign/README.md): actual spectator lemma for all-order doubly stochastic divisibility, author fresh wrapper and standalone importer passed with standard axioms; independent public replay pending, not full reduction.
+
+Five independently internally audited manuscripts and one author-compiled actual formal component. Priority remains provisional; no external peer review.
+
 ## December 25 — all-order stochastic and unital quantum divisibility, stationary phase transition, and precise asymptotics (11:18 UTC)
 
 - [All-order doubly stochastic and unital quantum roots](Computer-Science/Bausch-Cubitt-All-Order-Doubly-Stochastic-Unital-Quantum-Divisibility-20261225/README.md): ∃R-complete including even orders/square roots, strictly positive rational doubly stochastic input; corresponding unital CPTP inputs have positive definite separable Choi matrices, arbitrary CPTP root automatically unital. Original NP-hardness and flag/diagonal embeddings credited; NP iff NP=∃R conditional.
