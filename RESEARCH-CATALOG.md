@@ -1,5 +1,13 @@
 # Full research catalog — Blake Stone
 
+### Three independently audited analytical results (December 25)
+
+- [Casse: exact nearest-neighbor spanning-tree intersection correction](Probability/Casse-Nearest-Neighbor-Tree-Intersection-Correction-Exact-Asymptotic-20261225/README.md): exact asymptotic coefficient, distinguishing the prior He WRS-P009137 lower-order result; two mathematical audits, novelty of the coefficient provisional.
+- [Matkowski–Kiss–Zakaria: smooth-origin associative mean rigidity](Analysis/Matkowski-Kiss-Zakaria-Smooth-Origin-Weak-Associative-Mean-Rigidity-20261225/README.md): nonsymmetric global exponential rigidity under the stated smooth-origin hypotheses, with separate strict symmetric results. Two mathematical audits; full Zakaria 2026 text unavailable, priority unconfirmed.
+- [Auffinger–Cable–Dary: min-plus recursion with arbitrary leaf law](Probability/Auffinger-Cable-Dary-Min-Plus-Arbitrary-Leaf-Law-Extended-Phase-20261225/README.md): extended nonnegative leaf laws and higher-arity phase coexistence, with exact binary prior results credited. Two mathematical audits.
+
+These are internally audited proofs, not external peer review or first-priority claims.
+
 ### Full pointwise Lean depth barrier, exact heavy-tail variance and graph metric dimension (December 25)
 
 - [Full pointwise normalized-exponential simplex Tukey depth theorem in Lean](Geometry/Frieze-Pegden-Tkocz-Simplex-Random-Hull-Sharp-Gaussian-Threshold-20261225/formal/pointwise-depth/README.md). All 15 exact source modules independently rebuilt; 57 standard axiom reports, 18 newly checked. Actual finite iid exponential coordinate measure, normalized affine halfspaces, centered tilted density and exact two-sided barrier for every positive barycentric vector; no assumed analytical lower bound. Intrinsic uniform simplex measure reconciliation, actual random hull sampling and Gaussian/full asymptotic theorem remain separate. No clean public checkout build claim.
