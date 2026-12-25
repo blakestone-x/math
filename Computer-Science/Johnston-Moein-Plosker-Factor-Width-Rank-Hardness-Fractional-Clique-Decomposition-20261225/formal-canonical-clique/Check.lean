@@ -1,0 +1,19 @@
+module
+public import FactorWidth
+@[expose] public section
+#check FactorWidth.canonical_factor_iff_fractional
+#check FactorWidth.gram_to_distinct
+#check FactorWidth.distinct_to_gram
+#check FactorWidth.canonical_complex_iff_real
+#check FactorWidth.canonical_rank_lower
+#check FactorWidth.total_degree_eq_twice_edges
+#check FactorWidth.canonical_saturation_iff_edge_partition
+#check FactorWidth.canonical_no_smaller_width
+#print axioms FactorWidth.canonical_factor_iff_fractional
+#print axioms FactorWidth.gram_to_distinct
+#print axioms FactorWidth.distinct_to_gram
+#print axioms FactorWidth.canonical_complex_iff_real
+#print axioms FactorWidth.canonical_rank_lower
+#print axioms FactorWidth.total_degree_eq_twice_edges
+#print axioms FactorWidth.canonical_saturation_iff_edge_partition
+#print axioms FactorWidth.canonical_no_smaller_width

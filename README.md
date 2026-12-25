@@ -1,5 +1,17 @@
 # Math research — Blake Stone
 
+## December 25 — exact tree-growth transition, two-sided cone projection envelope, sharp queueing threshold and canonical sparse Gram Lean theorem (13:08 UTC)
+
+- [Dean–Majumdar/Aldous–Shields full tree-growth limit laws](Probability/Dean-Majumdar-Aldous-Shields-All-Parameter-Distribution-20261225/README.md): explicit non-Gaussian exponential series below threshold, critical Gaussian and exact phase-dependent variance above, every branching factor m and c>1. Earlier phase exponents, special cases and binary Gaussian profile credited.
+- [Cone exact minimum convex-order projection transforms](Geometry/Kabluchko-Cone-Minimum-Convex-Order-Projection-Transforms-20261225/README.md): shifted wedges/subspaces minimize all continuous strictly increasing transformed squared projections at fixed mean; exact equality and intrinsic variance/stability.
+- [Circular cones maximize every general increasing Gaussian projection transform](Geometry/Kabluchko-Circular-Cone-Upper-General-Gaussian-Transforms-20261225/README.md): radial kernel transfers single crossing before matching nonhomogeneous mean. Positive powers and spherical extension credited to source.
+- [Sharp single-server load-one threshold for multiserver TV convergence](Probability/Foss-Exact-Load-One-TV-Threshold-All-Servers-20261225/README.md): finite empty-start coalescence at ρ≤1, every higher stable load and m≥2 bounded positive exponentially strongly mixing counterexamples with TV1 at all finite times. Original negative answer and earlier specific mixing construction credited.
+- [Explicit PSD-to-CPSD transfer on positive definite CP-certified matrices](Computer-Science/Shitov-Linear-PSD-CPSD-Transfer-PD-CP-Certified-20261225/README.md): exact linear rank transfer for real/complex factors, supplied rational nonnegative ordinary witness. Independently derived and dual mathematically audited; priority unconfirmed because earlier Shitov full paper unavailable. No first general or stronger-class hardness claim.
+- [Actual Lean canonical real/complex factor-width rank theorem](Computer-Science/Johnston-Moein-Plosker-Factor-Width-Rank-Hardness-Fractional-Clique-Decomposition-20261225/formal-canonical-clique/README.md): exact sparse trace equality, fractional clique representation/support equivalence, edge counting and saturation, author fresh proof and standalone import 24 standard reports. Complexity prose, public replay pending.
+- [Independent public full finite strong P₂ MaxCut reduction replay](Graph-Theory/Diester-et-al-Planar-Base-Strong-P2-MaxCut-NP-Complete-20261225/formal-exact-cut/independent-public-replay.md): exact source and fresh proof/import, eighteen standard reports, identical author proof object. Planarity/NP-completeness remain prose.
+
+Five independently internally audited manuscripts (one explicit construction with unconfirmed priority), one actual formal theorem and one independent public-source replay. No external peer review claimed.
+
 ## December 25 — both Marckert–Morin hull conjectures, exact shape saturation, near-one pipe dreams and sparse rank complexity (12:57 UTC)
 
 - [Marckert–Morin Conjectures 1.20 and 1.21: full planar conditioned hull asymptotics](Geometry/Marckert-Morin-Conj120-121-Conditioned-Planar-Hull-Weighted-Affine-Perimeter-LDP-20261225/README.md): sharp logarithmic probability, universal affine-perimeter/area variational objective, whole-hull conditional LDP and unconditional uniqueness of limit shape. Prior unweighted Bárány and bi-pointed source cases credited.
