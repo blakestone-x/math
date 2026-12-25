@@ -1,5 +1,12 @@
 # Selected recent research highlights
 
+## December 25 — exact autocovariance spectral counts and sharp simplicial crossing saturation (10:19 UTC)
+
+- [Autocovariance polynomial spectral counts and limiting empirical tail](Probability/Xiao-Wu-Autocovariance-Polynomial-Spectral-Counts-LSD-Tail-20261225/README.md): the whole polynomial-rank scale below the logarithmic spectral edge, and sharp large-value decay of the square limiting empirical distribution; no Gumbel claim.
+- [Simplicial crossing saturation](Geometry/Hubard-Ndiaye-SolePi-Simplicial-Crossing-Sharp-Saturation-20261225/README.md): sharp necessity of pn^d→∞ in affine and spherical models, explicit finite-density deficit and critical/subcritical vanishing. HNS sufficiency and Spencer–Tóth graph predecessor credited.
+
+Both packets passed separate internal mathematical audits; research priority provisional; no external peer review or Lean certification.
+
 ## December 25 — unique Luce LIS variational optimizer and three audited structural probability/geometry theorems (10:10 UTC)
 
 - [Borga–Dubach unique smooth variational optimizer](Combinatorics/Borga-Dubach-Luce-LIS-Unique-Smooth-Variational-Maximizer-20261225/README.md): explicit source question answered for finite-action weights, concave transform and unique shooting, exact finiteness criterion; conditional localization antecedent credited.
