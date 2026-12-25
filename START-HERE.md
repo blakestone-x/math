@@ -21,12 +21,18 @@ Other notable earlier candidates and the full catalog are retained below. The or
 
 ## Latest audited releases
 
+### Priority corrections (December 25)
+
+- [Polygon Ehrhart positivity and fixed-index asymptotics](Discrete-Geometry/Polygon-Order-Polytope-Ehrhart-Positivity-Classification-0313/README.md): identical 13-gon witness, minimality through 13, trace/determinant method already public in [Omega Dec 1](https://github.com/the-omega-institute/trureturing/issues/37408#issuecomment-7307293075). Those portions are independent rediscovery. [All-coefficient sign law](Discrete-Geometry/Polygon-Ehrhart-Full-Coefficient-Signs-0401/README.md) and fixed-index asymptotics remain distinct provisional extensions; proof validity unchanged.
+- [Stark near-ordinary multiset permutation error](Probability/Stark-Multiset-Permutation-Fixed-Points-Sharp-Poisson-TV-Bounded-Mean-20261225/README.md): [Roos 2024](https://arxiv.org/abs/2409.01845v1) already provides signed second-order and generic/heavy leading cases. Candidate distinct scope is the sharper relative cancellation λ→1, not a new broad approximation result.
+
+
 ### Full extreme-value and sharp local probability laws (December 25)
 
 - [Cai–Devroye largest literally pruned complete r-ary subtree](Probability/Cai-Devroye-Literal-Pruned-Complete-R-Ary-Embedded-Subtree-Full-Finite-Variance-Extreme-Law-20261225/README.md) — Full finite-variance implicit Poisson extreme law, extra moment only explicit constant; known exact-degree overlap credited.
 - [Random binary polytopes: full correlated higher-face critical complex](Geometry/Kaibel-Random-Binary-Polytopes-Correlated-Gaussian-Critical-Face-Complex-20261225/README.md) — Gaussian subset latent variables and joint simplex-face patterns.
 - [Equal parking displacements: uniform all-tilt local limit and sharp LD](Combinatorics/Clifton-Harris-Khaqan-All-Tilt-Local-Limit-Sharp-Large-Deviations-20261225/README.md) — Exact interior probabilities, strict variance, full rate function; prior finite recurrence credited.
-- [Multiset permutation fixed points: exact bounded-mean Poisson error](Probability/Stark-Multiset-Permutation-Fixed-Points-Sharp-Poisson-TV-Bounded-Mean-20261225/README.md) — Uniform signed approximation incl λ→1, sharp total variation constant.
+- [Multiset permutation fixed points: exact near-ordinary Poisson error](Probability/Stark-Multiset-Permutation-Fixed-Points-Sharp-Poisson-TV-Bounded-Mean-20261225/README.md) — PRIOR CORRECTION: Roos 2024 already supplies generic c>1/heavy leading cases; candidate scope near-cancellation λ→1 only.
 
 
 ### Ewens matrices, parking displacement and flat graph classification (December 25)

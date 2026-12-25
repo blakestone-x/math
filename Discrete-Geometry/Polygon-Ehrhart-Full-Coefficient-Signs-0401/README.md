@@ -1,5 +1,7 @@
 # Polygon face-lattice order polytopes: full coefficient sign classification
 
+> **Priority correction (December 25, 2026):** the [Omega Institute December 1 public result](https://github.com/the-omega-institute/trureturing/issues/37408#issuecomment-7307293075) already contains the same 13-gon witness −298495711/35302608, minimum-size verification over 3–13 and transfer trace / determinant–Newton computation. Those parts are independent rediscoveries. The distinct candidate extensions are the all-sizes coefficient sign law and fixed-index asymptotics; their priority remains provisional. The mathematical arguments are unchanged. [Earlier public proof](https://the-omega-institute.github.io/trureturing-mdbook/Library/Combinatorics/lundstrom2025crown.html).
+
 For every polygon with \(n\ge3\) sides, its full face-lattice order-polytope Ehrhart polynomial has degree \(2n+2\). No coefficient in that degree range vanishes. A coefficient of positive index \(i\) is negative exactly when \(i\le2n-25\) and:
 
 - \(n\) even: \(i\equiv2,3\pmod4\);

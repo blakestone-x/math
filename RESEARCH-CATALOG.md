@@ -1,11 +1,17 @@
 # Full research catalog — Blake Stone
 
+### Priority corrections (December 25)
+
+- [Polygon Ehrhart positivity and fixed-index asymptotics](Discrete-Geometry/Polygon-Order-Polytope-Ehrhart-Positivity-Classification-0313/README.md): identical 13-gon witness, minimality through 13, trace/determinant method already public in [Omega Dec 1](https://github.com/the-omega-institute/trureturing/issues/37408#issuecomment-7307293075). Those portions are independent rediscovery. [All-coefficient sign law](Discrete-Geometry/Polygon-Ehrhart-Full-Coefficient-Signs-0401/README.md) and fixed-index asymptotics remain distinct provisional extensions; proof validity unchanged.
+- [Stark near-ordinary multiset permutation error](Probability/Stark-Multiset-Permutation-Fixed-Points-Sharp-Poisson-TV-Bounded-Mean-20261225/README.md): [Roos 2024](https://arxiv.org/abs/2409.01845v1) already provides signed second-order and generic/heavy leading cases. Candidate distinct scope is the sharper relative cancellation λ→1, not a new broad approximation result.
+
+
 ### Full extreme-value and sharp local probability laws (December 25)
 
 - [Cai–Devroye largest literally pruned complete r-ary subtree](Probability/Cai-Devroye-Literal-Pruned-Complete-R-Ary-Embedded-Subtree-Full-Finite-Variance-Extreme-Law-20261225/README.md) — Full finite-variance implicit Poisson extreme law, extra moment only explicit constant; known exact-degree overlap credited.
 - [Random binary polytopes: full correlated higher-face critical complex](Geometry/Kaibel-Random-Binary-Polytopes-Correlated-Gaussian-Critical-Face-Complex-20261225/README.md) — Gaussian subset latent variables and joint simplex-face patterns.
 - [Equal parking displacements: uniform all-tilt local limit and sharp LD](Combinatorics/Clifton-Harris-Khaqan-All-Tilt-Local-Limit-Sharp-Large-Deviations-20261225/README.md) — Exact interior probabilities, strict variance, full rate function; prior finite recurrence credited.
-- [Multiset permutation fixed points: exact bounded-mean Poisson error](Probability/Stark-Multiset-Permutation-Fixed-Points-Sharp-Poisson-TV-Bounded-Mean-20261225/README.md) — Uniform signed approximation incl λ→1, sharp total variation constant.
+- [Multiset permutation fixed points: exact near-ordinary Poisson error](Probability/Stark-Multiset-Permutation-Fixed-Points-Sharp-Poisson-TV-Bounded-Mean-20261225/README.md) — PRIOR CORRECTION: Roos 2024 already supplies generic c>1/heavy leading cases; candidate scope near-cancellation λ→1 only.
 
 
 ### Ewens matrices, parking displacement and flat graph classification (December 25)
@@ -2892,7 +2898,7 @@ Original conjectures, exact scope, all proof PDFs, independent internal audits, 
 - [Boppana–Lewis fixed-target tree-search fairness](Combinatorial-Games/Boppana-Lewis-Fixed-Target-Fairness-Path-Upper-0315/README.md): full fixed-target conjecture and universal sharp path upper; even-order star lower, odd-order lower unresolved.
 - [Minimal and infinite-family subgroup-count coefficient nonunimodality](Algebra/Butler-Kumar-Subgroup-Coefficient-Nonunimodality-0316/README.md): exact minimum eight, two types and every order exponent≥8 has counterexample; prior Aug17 ProbXiv original refutation credited.
 
-- **[Complete coefficient sign classification of polygon face-lattice order polytopes](Discrete-Geometry/Polygon-Ehrhart-Full-Coefficient-Signs-0401/README.md)**: for every n≥3, all coefficients are nonzero, and exactly max(0,n−12) are negative, with complete congruence and cutoff rule. [Original Lundström–Saud Maia Leite Question 6.5 answer and asymptotics](Discrete-Geometry/Polygon-Order-Polytope-Ehrhart-Positivity-Classification-0313/README.md). Independent internal analytical and exact integer audits.
+- **[Complete coefficient sign classification of polygon face-lattice order polytopes](Discrete-Geometry/Polygon-Ehrhart-Full-Coefficient-Signs-0401/README.md)**: for every n≥3, all coefficients are nonzero, and exactly max(0,n−12) are negative, with complete congruence and cutoff rule. [Original Lundström–Saud Maia Leite Question 6.5 answer and asymptotics](Discrete-Geometry/Polygon-Order-Polytope-Ehrhart-Positivity-Classification-0313/README.md). Independent internal analytical and exact integer audits. Prior correction: the original 13-gon witness, minimality and min-matrix method were already public on December 1, 2026; full sign law and fixed-index asymptotics remain distinct provisional extensions.
 - [Mertens Conjecture 3 on finite-range grids](Probability/Mertens-Conjecture3-Grid-Entropy-All-Radii-0314/README.md): full one-dimensional constant-factor theorem at every radius, prior r=2 Lean result credited, higher-dimensional computable rate and surface-error bound only.
 - [Min-plus tree rare-positive Bernoulli crossover](Probability/Mendonca-Min-Plus-Rare-Positive-Crossover-0315/README.md): simultaneous triangular effective-depth limits and moments beyond the fixed-q theorem of Morfe.
 
