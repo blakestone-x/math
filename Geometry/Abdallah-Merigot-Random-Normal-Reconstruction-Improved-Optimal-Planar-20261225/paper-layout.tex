@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\setlength{\textwidth}{6.8in}
+\setlength{\oddsidemargin}{-.15in}
+\setlength{\evensidemargin}{-.15in}
+\setlength{\emergencystretch}{2em}
+\sloppy
+\begin{document}
+\title{Random-normal reconstruction of convex bodies: optimal planar sample complexity and improved bounds in every dimension}
+\author{Blake Stone (AI-assisted mathematical candidate)}
+\date{December 25, 2026}
+\maketitle
+\begin{abstract}
+Abdallah and M\'erigot (2015, Section 6) ask for improved sample complexity in convex-body reconstruction from independent random outer normals. We prove a uniform sharp planar minimax bound, reducing their general-body exponent from five to two, and a Gaussian support-function limit for a centered estimator. In arbitrary dimension we improve their exponent using multiscale support-function entropy and prove matching empirical convex-dual distance rates for uniform spherical input away from critical dimension five. We establish higher-dimensional information-theoretic lower bounds from truncated cubes. The planar proof is explicit inversion of the distributional support-function equation, valid for nonsmooth and polygonal bodies.
+\end{abstract}
+\section{Problem and results}
+For a compact convex body $K\subset\mathbb R^d$ with nonempty interior, normalize its surface area to one. Write $\mu_K$ for its surface area measure on the unit sphere, the law of the normal at a surface-uniform point. We observe $N$ iid normals from $\mu_K$, without observing locations. Define the loss modulo translations $D(K,L)=\inf_x d_H(K,L+x)$ and convex-dual distance
+\[
+ d_C(\mu,\nu)=\sup_{C\subset B(0,1)}|\int h_C\,d(\mu-\nu)|,
+ \qquad R_d(N)=
+ \begin{cases}
+ N^{-1/2},&d=2,3,4,\\
+ N^{-1/2}\log(2N),&d=5,\\
+ N^{-2/(d-1)},&d\ge6.
+ \end{cases}
+\]
+Here the supremum is over nonempty compact convex sets (equivalently bodies, by approximation), and $h_C(u)=\sup_{x\in C}\langle x,u\rangle$.
+\begin{theorem}
+For every spherical probability $\mu$ and its empirical law $\mu_N$,
+\[
+ \EE d_C(\mu_N,\mu)\le C_d R_d(N),\quad
+ \PP(d_C(\mu_N,\mu)>C_dR_d(N)+t/\sqrt N)\le e^{-t^2/2}.
+\]
+For uniform spherical input, $\EE d_C(\mu_N,\mu)\ge c_dR_d(N)$ when $d\ne5$, for all sufficiently large $N$. For $d=5$ we prove only a lower bound $c_5/\sqrt N$. There is a single reconstruction estimator $K_N$ with, for each fixed $K$,
+\[
+ \PP(D(K,K_N)>C_K[R_d(N)+t/\sqrt N]^{1/d})\le e^{-t^2/2}
+\]
+whenever $R_d(N)+t/\sqrt N\le\epsilon_K$, with constants depending on $K$. To achieve error $\eta$ and confidence $1-p$, it suffices for small $\eta$ to use
+\[
+ N\ge C_K\begin{cases}
+ \eta^{-2d}(1+\log(1/p)),& d\le4,\\
+ \eta^{-10}[\log^2(2/\eta)+\log(1/p)],&d=5,\\
+ \eta^{-d(d-1)/2}+\eta^{-2d}\log(1/p),&d\ge6.
+ \end{cases}
+\]
+\end{theorem}
+\begin{theorem}[Optimal planar reconstruction]
+For the same estimator, uniformly over every perimeter-one planar body,
+\[
+ \PP(D(K,K_N)>C(1+t)/\sqrt N)\le 2 e^{-2t^2}\quad(t>0).
+\]
+In particular the uniform mean loss is $O(N^{-1/2})$, and $C\eta^{-2}(1+\log(1/p))$ samples suffice. Conversely, for sufficiently small $\eta>0$, $0<p<1/4$, any estimator uniformly attaining that accuracy must use at least $c\eta^{-2}\log(1/(4p))$ samples, even for smooth uniformly strictly convex bodies. Thus the planar minimax sample exponent is two.
+\end{theorem}
+\begin{theorem}
+For each fixed planar $K$, another perimeter-one estimator $\widetilde K_N$ satisfies
+\[
+ \sqrt N(h_{\widetilde K_N}-h_K)\Longrightarrow Z_K\quad\text{in }C(\mathbb S^1),
+\]
+where supports are translated to zero first Fourier modes and $Z_K$ is an explicitly specified centered Gaussian process. Hence $\sqrt N D(K,\widetilde K_N)$ converges to the distance of $Z_K$ from the first Fourier modes in uniform norm.
+\end{theorem}
+\begin{theorem}
+For every $d\ge3$, on a uniformly nondegenerate class of unit-surface-area bodies, the sample complexity at accuracy $\eta$ and confidence $1-p$, $0<p<1/4$, is at least $c_d\eta^{-(d-1)}\log(1/(4p))$ for small $\eta$.
+\end{theorem}
+
+The exact source is Abdallah--M\'erigot \cite{AM}, arXiv:1402.5010, Theorem 4.1 and Section 6, where improvement of the sample exponent $d(d+3)/2$ is explicitly requested. Their Definition 2.4 specifies $d_C$, Proposition 4.4 uses one Bronshtein entropy net, and Theorem 3.1 gives the inverse modulus $d_C^{1/d}$. We retain the latter established theorem. Their Proposition 4.2 and Lemma 4.3 already give a zero-mean correction with $d_C(\nu^\circ,\nu)\le2|\int u\,d\nu|$ and $d_C(\nu^\circ,\mu_K)\le3d_C(\nu,\mu_K)$, using a different construction; we do not claim these inequalities as new. Our opposing-atom correction and subsequent uniform mixture are convenient explicit choices. Their Proposition 5.1 also achieves the better exponent $2(d-1)$ for a fixed $k$-facet polyhedron with exact noiseless normals, with constants depending on $k$ and its nondegeneracy. In particular the planar exponent two is already attained in that restricted setting; our sharp result is uniform over all planar convex bodies, with no facet-count or dispersion bound, and includes a minimax lower bound and a support-function fluctuation theorem. The multidimensional improvements compare with their general-body Theorem 4.1, not the finite-facet result. A recent preprint of B\"or\"oczky--Machado--Ramos \cite{BMR} states a stronger inverse modulus under dispersion; we neither claim this deterministic improvement nor rely on it. The planar bound here is independent of either stability theorem and uniform without a nondegeneracy constant. Classical Minkowski reconstruction, the planar support-function equation, Bronshtein entropy, DKW inequality and standard testing methodology are credited ingredients. Indexed literature searched December 25, 2026 and direct WRS title/abstract searches for Abdallah Merigot and outer normals reconstruction, and full-text author search Abdallah Merigot normal, found no matching rate theorem. Priority remains provisional.
+\section{Multiscale convex-dual empirical bound}
+Put $m=d-1$, $\mathcal H=\{h_C:C\subset B(0,1)\}$ and $X_f=(\mu_N-\mu)f$. This class includes zero, is compact in sup norm, and by Bronshtein (quoted in \cite[Proposition 4.4]{AM}) obeys $\log N(\mathcal H,\|\cdot\|_\infty,\epsilon)\le A_d\epsilon^{-m/2}$ for $0<\epsilon\le1$ with adjusted constant. By Hoeffding, the centered increments $X_f-X_g$ have moment generating functions bounded by $\exp(c\lambda^2\|f-g\|_\infty^2/N)$ for real $\lambda$. It follows by the exponential moment maximum bound that the expected maximum of the absolute increments of $M$ pairs at sup norm distance at most $r$ is at most $Cr\sqrt{\log(2M)/N}$.
+Take successive finite $2^{-j}$ nets and choose a nearest element $f_j$ for each $f$, $1\le j\le J$, with $f_0=0$. Consecutive increments have norm at most $3\cdot 2^{-(j-1)}$, and at most $\exp(C_d2^{jm/2})$ different pairs. The final remainder is deterministically bounded by $2^{1-J}$, as both measures are probabilities. Hence
+\[
+ \EE\sup_{f\in\mathcal H}|X_f|
+ \le C_dN^{-1/2}\sum_{j=1}^J2^{j(m/4-1)}+2^{1-J}.
+\]
+For $m<4$ let $J\to\infty$; for $m=4$ choose $J=\lceil(\log_2N)/2\rceil$; for $m>4$ choose $J=\lceil(2/m)\log_2N\rceil$. The rates follow (absorb $N=1$ in constants). Changing one sample changes the supremum by at most $2/N$ since $|f|\le1$. Bounded differences yields the claimed tail. The supremum is measurable by separability.
+
+For uniform spherical input, a single linear support function $f(u)=\langle e,u\rangle$, $|e|=1$, gives lower bound $c/\sqrt N$ via the ordinary CLT and uniform integrability of the absolute normalized sums (bounded second moments). For $m>4$, choose $\epsilon=cN^{-1/m}$ with fixed small $c>0$. A maximal $4\epsilon$-separated set $\{v_i\}_{i=1}^M$ has $M\asymp_d\epsilon^{-m}$ by surface packing and covering. Its geodesic balls of radius $\epsilon$ are disjoint. Take smooth nonnegative bumps $\phi_i$ supported there, height at most $\epsilon^2$, integral at least $c_d\epsilon^{m+2}$, spherical Hessian uniformly bounded. For example take a fixed smooth cutoff of squared geodesic distance divided by $\epsilon^2$, equal to one within radius $\epsilon/2$, times $\epsilon^2$; bounds are uniform in rotated fixed-radius normal charts. For small fixed $\gamma_d>0$, every subset $I$ gives a support function
+$h_I=1/2+\gamma_d\sum_{i\in I}\phi_i$ of a body contained in the unit ball: the spherical Hessian plus $h_I$ times the identity is positive definite because at most one bump contributes and the base term is $1/2$, and $h_I\le1$. The spherical Hessian condition is the standard support-function criterion (equivalently convexity of the one-homogeneous extension).
+Choose $I$ the sample-empty balls. Then $d_C(\mu_N,\mu)\ge\gamma_d\sum_{i\in I}\mu\phi_i$. Each ball has mass $O_d(\epsilon^m)$ and chance $(1-\mu(B_i))^N\ge c_d>0$ of being empty. Taking expectations gives the lower bound $c_dM\epsilon^{m+2}\ge c'_dN^{-2/m}$, without independent empty-ball assumptions.
+
+\section{Correction and reconstruction}
+For an empirical law $\nu$, let $b=\nu u$ be its vector mean. Define
+$\nu^\circ=(\nu+|b|\delta_{-b/|b|})/(1+|b|)$ if $b\ne0$, else $\nu^\circ=\nu$. It is centered and $d_C(\nu^\circ,\nu)\le2|b|$. Since the true $\mu_K$ is centered, singleton support functions show $|b|\le d_C(\nu,\mu_K)$. Mix with uniform spherical law $\sigma$: $\bar\nu=(1-N^{-1})\nu^\circ+N^{-1}\sigma$. This has zero mean and nondegenerate support. By Minkowski existence and uniqueness, $\bar\nu$ is the surface area measure of a unique body up to translation, and choose its Steiner-centered representative $K_N$. This rule is measurable by continuity of Minkowski reconstruction at centered nondegenerate laws, which also follows locally from Theorem 3.1 of \cite{AM}. 
+Thus $d_C(\mu_{K_N},\mu_K)\le3d_C(\nu,\mu_K)+2/N$. The original AM Theorem 3.1 applies when this is sufficiently small, giving $D(K,K_N)\le C_Kd_C(\mu_{K_N},\mu_K)^{1/d}$. Since $1/N\le R_d(N)$, the probability bound follows. Solving $R_d(N)+\sqrt{2\log(1/p)/N}\le c_K\eta^d$ gives the stated sample sizes: in $d=5$, the function $\log(2N)/\sqrt N$ is eventually decreasing, and $N_0=C_K\eta^{-10}\log^2(2/\eta)$ suffices for its part by choosing $C_K$ large. No optimal rate in dimensions above two is claimed for the body loss.
+
+\section{Planar sharp rate}
+Use angle $\theta$ modulo $2\pi$, $u(\theta)=(\cos\theta,\sin\theta)$. The classical distributional support-function equation $h''+h=\mu_K$ on the circle holds for every planar convex body, including polygons, by the area-measure formula \cite{Schneider}. Translation adds the first Fourier modes. Define
+\[
+ G(\theta)=\frac1{2\pi}\sum_{k\in\mathbb Z,\ k\ne\pm1}
+                \frac{e^{ik\theta}}{1-k^2}.
+\]
+This converges absolutely uniformly, has zero first Fourier modes, and $(d^2/d\theta^2+1)G=\delta_0-\pi^{-1}\cos\theta$ distributionally. On $(0,2\pi)$ it is $C^2$ by this equation with bounded second derivative. Its derivative has finite endpoint limits by that bound, and $G$ is continuous periodic; hence $G$ is Lipschitz. For centered $\nu$ admitting a body, $G*\nu$ solves the support equation uniquely with zero first modes. In particular $D(K,L)\le\|G*(\mu_K-\mu_L)\|_\infty$ without any dispersion constant.
+
+Let $D_N=\sup_x|F_N(x)-F(x)|$ be the empirical angular CDF discrepancy on $[0,2\pi)$, with left endpoint cumulative value zero for integration by parts. DKW gives $\PP(D_N>x)\le2e^{-2Nx^2}$ for arbitrary law, including atoms. For a periodic Lipschitz function $f$,
+$|(\mu_N-\mu_K)f|\le {\rm Var}(f)D_N$ by integration by parts against the signed cumulative function; total signed mass zero cancels boundary terms, including when the cut is an atom. Translates $G(\theta-\cdot)$ have uniform bounded variation, as do both components of $u$. Thus $\|G*(\mu_N-\mu_K)\|_\infty+|b|\le C D_N$.
+The opposing atom correction changes this convolution by at most $2\|G\|_\infty|b|$, and mixing uniform changes it by at most $2\|G\|_\infty/N$. Consequently
+$D(K,K_N)\le C(D_N+1/N)$, proving uniform tail and mean bounds.
+
+For the matching lower bound take $\mu_\pm=(1\pm a\cos(2\theta))d\theta/(2\pi)$, $0<a<1/2$. They have zero means and positive smooth densities. The corresponding centered supports are $h_\pm=1/(2\pi)\mp a\cos(2\theta)/(6\pi)$; their curvature radii lie between $1/(4\pi)$ and $3/(4\pi)$. The normalized second complex Fourier coefficient of their difference is unchanged by translations and has magnitude $a/(6\pi)$, so $D(K_+,K_-)\ge a/(6\pi)$. Furthermore $\mathrm{KL}(\mu_+,\mu_-)\le\int (f_+-f_-)^2/f_-\le Ca^2$ by $\log x\le x-1$. 
+For any laws $P\ll Q$ their Hellinger affinity $\rho=\int\sqrt{dP\,dQ}$ satisfies $\rho\ge e^{-\mathrm{KL}(P,Q)/2}$ by Jensen and $\mathrm{TV}\le\sqrt{1-\rho^2}$ by Cauchy--Schwarz. Thus the sum of errors of any possibly randomized test is at least $1-\mathrm{TV}\ge\frac12e^{-\mathrm{KL}(P,Q)}$. Choose $a=18\pi\eta$ for small $\eta$ so the two Hausdorff balls are disjoint modulo translation. A successful estimator on both gives a test with both errors at most $p$ (choose nearer model); the product KL is $N$ times the one-observation KL. Hence $2p\ge\frac12e^{-CNa^2}$, as required. Taking $\eta=c/\sqrt N$ sufficiently small gives also the matching minimax expected-loss lower bound.
+
+\section{Gaussian support fluctuations}
+Fix planar $K$, $\mu=\mu_K$ and let $A=\mu(uu^\top)$ positive definite by nondegenerate support, $A_N=\mu_N(uu^\top)$ and $b_N=\mu_Nu$. When $A_N$ invertible and all the weights $1-b_N^\top A_N^{-1}U_i$ are positive, define
+\[
+ d\nu_N^{\mathrm{lin}}(u)=
+ \frac{1-b_N^\top A_N^{-1}u}{1-b_N^\top A_N^{-1}b_N}\,d\mu_N(u).
+\]
+The denominator is the positive total unnormalized mass; the mean is zero since $\mu_N(uu^\top)=A_N$. Else use $\mu_N^\circ$ above. Mix with $N^{-1}\sigma$ as before and choose support of $\widetilde K_N$ with zero first Fourier modes. The linear reweighting branch occurs eventually almost surely since $b_N\to0$, $A_N\to A>0$ by the law of large numbers.
+Set $G_\theta(u(\varphi))=G(\theta-\varphi)$, $c_\theta=\mu(G_\theta u)$. DKW and uniform variation bounds imply $b_N=O_{\PP}(N^{-1/2})$, $A_N-A=O_{\PP}(N^{-1/2})$ and $\sup_\theta\|(\mu_N-\mu)(G_\theta u)\|=O_{\PP}(N^{-1/2})$. Expanding the normalized weights and replacing $A_N^{-1},\mu_N(G_\theta u)$ by their limits yields uniformly
+\[
+ h_{\widetilde K_N}(\theta)-h_K(\theta)
+ =(\mu_N-\mu)[G_\theta-c_\theta^\top A^{-1}u]+o_{\PP}(N^{-1/2}).
+\]
+Indeed the unnormalized correction is $-b_N^\top A_N^{-1}\mu_N(G_\theta u)$; replacement errors and normalization correction are $O_{\PP}(N^{-1})$, and the uniform mixture is also $O(N^{-1})$. The fallback branch has probability tending to zero.
+The centered functions $\psi_\theta=G_\theta-\mu G_\theta-c_\theta^\top A^{-1}u$ are bounded and uniformly Lipschitz in $\theta$. Their normalized empirical sums converge in continuous-function norm to a centered Gaussian process of covariance $\mu(\psi_\theta\psi_\phi)$. Indeed finite-dimensional convergence is the iid multivariate CLT. The fourth moment of any increment of the normalized sum is at most $C_K|\theta-\phi|^4$ by expanding independent centered summands, each bounded by $C_K|\theta-\phi|$. This gives tightness by the usual continuous-process moment criterion on $[0,2\pi]$, together with tightness at a single angle; periodicity is preserved. The uniform expansion proves the asserted limit. The distance in uniform norm to the subspace of first Fourier modes is a Lipschitz function with constant one, so the continuous mapping theorem gives the claimed loss law. No general nondegeneracy or efficiency claim is made.
+
+\section{Higher-dimensional lower sample bound}
+Take $Q=[-1,1]^d$ and $Q_\tau=Q\cap\{\sum_j x_j\le d-\tau\}$ for $0<\tau<1$, the familiar truncation example used in deterministic stability (cf.\ \cite[Example 3.4]{BMR}). The new facet has area $O_d(\tau^{d-1})$; each old facet loses at most $O_d(\tau^{d-1})$ (scaling the removed simplex face pieces by $\tau^{-1}$ makes them fixed). No other old facet orientations change. Total areas differ by $O_d(\tau^{d-1})$. Normalize each area to one, obtaining $K_0,K_\tau$; scale factors differ by $O_d(\tau^{d-1})$ and have positive dimensional limits. In direction $(1,\ldots,1)/\sqrt d$ the unscaled width decreases by exactly $\tau/\sqrt d$ (opposite support unchanged). Scaling perturbs the width difference by $O_d(\tau^{d-1})=o(\tau)$ since $d\ge3$. As widths are translation invariant and their difference at most twice Hausdorff loss, $D(K_0,K_\tau)\ge c_d\tau$. Both bodies have uniformly positive inradii and bounded circumradii.
+The normalized normal law of $K_0$ has equal positive weights on the $2d$ old facet orientations; those for $K_\tau$ differ by $O_d(\tau^{d-1})$, remain positive, and the new orientation has mass $O_d(\tau^{d-1})$. Thus $\mu_{K_0}\ll\mu_{K_\tau}$ and $\mathrm{KL}(\mu_{K_0},\mu_{K_\tau})\le C_d\tau^{d-1}$ by bounding log ratios at each old atom (weights bounded below). Choosing $\tau$ a fixed dimensional multiple of $\eta$ separates the two loss balls, so the preceding testing argument proves the necessary sample bound. This is not a matching higher-dimensional upper rate.
+
+\begin{thebibliography}{9}
+\bibitem{AM} H. Abdallah and Q. M\'erigot, On the reconstruction of convex sets from random normal measurements, Discrete Comput. Geom. 53 (2015), 569--586. \url{https://arxiv.org/abs/1402.5010}.
+\bibitem{BMR} K. B\"or\"oczky, J.M. Machado and J.P.G. Ramos, Quantitative Stability for Minkowski's problem, arXiv:2603.17726v3, May 13, 2026. \url{https://arxiv.org/abs/2603.17726v3}.
+\bibitem{Schneider} R. Schneider, Convex Bodies: The Brunn--Minkowski Theory, 2nd expanded edition, Cambridge University Press, 2014.
+\bibitem{Bronshtein} E.M. Bronshtein, $\epsilon$-entropy of convex sets and functions, Siberian Mathematical Journal 17 (1976), 393--398.
+\bibitem{DKW} A. Dvoretzky, J. Kiefer and J. Wolfowitz, Ann. Math. Statist. 27 (1956), 642--669; P. Massart, The tight constant in the Dvoretzky--Kiefer--Wolfowitz inequality, Ann. Probab. 18 (1990), 1269--1283.
+\bibitem{McD} C. McDiarmid, On the method of bounded differences, Surveys in Combinatorics, Cambridge University Press, 1989.
+\end{thebibliography}
+\end{document}

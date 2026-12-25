@@ -10,6 +10,44 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: ranked selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
+## [Janson–Łuczak Conjecture 5.11: susceptibility covariance polynomial identity](Probability/Janson-Luczak-Subcritical-Susceptibility-Conjecture511-Covariance-All-Moments-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate affirmative answer to 2008 Conjecture 5.11 by establishing the source’s missing uniform fourth moment via an elementary Bernoulli-edge Doob martingale; extends to all fixed even centered moments and mixed Gaussian moment convergence at fixed subcritical density. Source published normalization corrects arXiv typos; no near-critical all-moment claim.
+
+[Manuscript PDF](Probability/Janson-Luczak-Subcritical-Susceptibility-Conjecture511-Covariance-All-Moments-20261225/paper.pdf) · [Audit 1](Probability/Janson-Luczak-Subcritical-Susceptibility-Conjecture511-Covariance-All-Moments-20261225/AUDIT-1.md) · [Audit 2](Probability/Janson-Luczak-Subcritical-Susceptibility-Conjecture511-Covariance-All-Moments-20261225/AUDIT-2.md)
+
+## [Abdallah–Mérigot random outer-normal reconstruction: improved dimensions and optimal planar rate](Geometry/Abdallah-Merigot-Random-Normal-Reconstruction-Improved-Optimal-Planar-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate answer to the 2015 explicit exponent improvement question, with sharp uniform planar minimax sample complexity η^−2 instead of η^−5 (and confidence dependence), Gaussian support-process limit, all-dimensional empirical chaining improvements and lower bounds. Deterministic inverse from original AM credited, newer BMR deterministic preprint not relied on; higher-dimensional exact Hausdorff minimax open.
+
+[Manuscript PDF](Geometry/Abdallah-Merigot-Random-Normal-Reconstruction-Improved-Optimal-Planar-20261225/paper.pdf) · [Audit 1](Geometry/Abdallah-Merigot-Random-Normal-Reconstruction-Improved-Optimal-Planar-20261225/AUDIT-1.md) · [Audit 2](Geometry/Abdallah-Merigot-Random-Normal-Reconstruction-Improved-Optimal-Planar-20261225/AUDIT-2.md)
+
+## [Le–Romer–Vien all single-orbit Hilbert series: complete rationality classification and D-finiteness](Algebra/Le-Romer-Vien-All-Single-Orbit-Hilbert-Series-Rationality-D-Finiteness-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate full classification for every fixed finite nonnegative single-orbit generator: rational iff all positive weights equal; all are D-finite, with arbitrary support, weight values and multiplicities. Residue-type finite compression plus transportation and Presburger/Hadamard argument, and entropy tilt proof of nonrationality. Earlier He (1,2) case credited; general multi-orbit chains and algebraicity remain unresolved. Supersedes two-weight scope but preserves exact earlier asymptotic results.
+
+[Manuscript PDF](Algebra/Le-Romer-Vien-All-Single-Orbit-Hilbert-Series-Rationality-D-Finiteness-20261225/paper.pdf) · [Audit 1](Algebra/Le-Romer-Vien-All-Single-Orbit-Hilbert-Series-Rationality-D-Finiteness-20261225/AUDIT-1.md) · [Audit 2](Algebra/Le-Romer-Vien-All-Single-Orbit-Hilbert-Series-Rationality-D-Finiteness-20261225/AUDIT-2.md)
+
+## [Positive three-state QSO: a continuum of observable singular path-law classes](Probability/Mukhamedov-Embong-Positive-Three-State-QSO-Observable-Phase-Continuum-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate stronger companion to Conjecture 6.7: all heredity probabilities positive, common interior global attractor, yet continuum of mutually singular path laws. The full phase is almost surely recoverable from one path, and equal phases yield equivalence. Explicit cyclic normal form and prior Jamilov, Avraham-Re’em, Mamurov and related cyclic dynamics credited; not all three-state QSO classification.
+
+[Manuscript PDF](Probability/Mukhamedov-Embong-Positive-Three-State-QSO-Observable-Phase-Continuum-20261225/paper.pdf) · [Audit 1](Probability/Mukhamedov-Embong-Positive-Three-State-QSO-Observable-Phase-Continuum-20261225/AUDIT-1.md) · [Audit 2](Probability/Mukhamedov-Embong-Positive-Three-State-QSO-Observable-Phase-Continuum-20261225/AUDIT-2.md)
+
+## [Maillard–Paquette threshold potential — actual Lean component](Probability/Maillard-Paquette-Interval-Fragmentation-Sharp-Extreme-Gaps-20261225/formal/README.md)
+
+Actual official Lean 4.19.0 pinned Mathlib finite threshold potential, Lebesgue uniform split drift, exact rank event and finite coupon/dyadic calculus; local independent replay, not complete stochastic asymptotics.
+
+[Source](Probability/Maillard-Paquette-Interval-Fragmentation-Sharp-Extreme-Gaps-20261225/formal/MPPotential.lean) · [Receipt](Probability/Maillard-Paquette-Interval-Fragmentation-Sharp-Extreme-Gaps-20261225/formal/LEAN-RECEIPT.md)
+
 ## [Squishy Grid Q3: uniform distortion gap for monotone stochastic embeddings](Discrete-Mathematics/Squishy-Grid-Q3-Negative-Monotone-Shape-Uniform-Gap-20261225/README.md)
 
 **Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed. Actual local Lean component replay passed; entire theorem not formalized.
