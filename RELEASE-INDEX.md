@@ -1,5 +1,10 @@
 # Chronological release index
 
+### Flagship: two lattice core-point conjectures (December 25)
+
+- [Ladisch–Schürmann Conjecture 5.12 and Herr–Rehn–Schürmann Conjecture 21](Geometry/Ladisch-Schurmann-Herr-Rehn-Schurmann-Core-Point-Conjectures-Full-Affine-Classification-20261225/README.md) — candidate full proofs plus arbitrary affine lattice equivalence classification. Two independent main-proof and two delta audits; direct source and priority gate clear provisionally. No external peer review or Lean certificate.
+
+
 ### Broad finite-group and probability structural extensions (December 25)
 
 - [Minimum DP color function: arbitrary finite holonomy groups](Graph-Theory/Kaul-Mudrock-DP-Finite-Holonomy-Groups-Period-Criteria-20261225/README.md) — Exact eventual flat-action reduction and even/odd essential-cycle criteria; finite-group structural theorem.
