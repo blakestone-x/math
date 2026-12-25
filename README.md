@@ -4,7 +4,7 @@ Independent AI-assisted mathematical research, with public proof manuscripts, ex
 
 ## Priority reading list: strongest recent candidates
 
-1. [Exponentiated DPP normalization: all positive rational exponents except one](Computer-Science/Ohsaka-Matsuoka-Q1-All-Positive-Rational-Exponents-SPD-Precision-Hardness-20261225/README.md) — high-precision and unit-absolute-error #P-hardness on positive definite integer kernels, including p=11/10; three cold audits, exact integer p≥2 [companion](Computer-Science/Ohsaka-Matsuoka-Q1-All-Integer-Determinant-Power-Normalizer-SPD-Counting-Hardness-20261225/README.md), p=2 prior. No relative approximation or external peer-review claim.
+1. [Ohsaka–Matsuoka Q1: all positive real exponents except one](Computer-Science/Ohsaka-Matsuoka-Q1-All-Positive-Real-Exponents-SPD-Numerical-Hardness-20261225/README.md) — complete positive-real numerical hardness classification, #P-hard precision and unit absolute error on positive definite integer kernels; two fresh cold audits and one additional review. [Rational companion](Computer-Science/Ohsaka-Matsuoka-Q1-All-Positive-Rational-Exponents-SPD-Precision-Hardness-20261225/README.md), [integer exact companion](Computer-Science/Ohsaka-Matsuoka-Q1-All-Integer-Determinant-Power-Normalizer-SPD-Counting-Hardness-20261225/README.md). p=2 prior; no relative approximation or external review claim.
 2. [Every graph becomes enumeratively chromatic-choosable after adding a large clique (Allred–Mudrock Conj. 6)](Graph-Theory/Allred-Mudrock-Conjecture6-All-Graphs-Clique-Join-Enumerative-Chromatic-Choosability-20261225/README.md) — full all-graph/all-color candidate, two cold mathematical audits.
 3. [Universal convex-body random covering threshold and exact extremal multiplicities](Geometry/Bukh-Gao-Liu-Pikhurko-Sun-Universal-Projection-Body-Random-Covering-Threshold-20261225/README.md) — affine-invariant threshold, improved ball multiplicity e/2 at prior leading density, two cold mathematical audits.
 4. [Lattice orbit core points: two conjectures (2014, 2017)](Geometry/Ladisch-Schurmann-Herr-Rehn-Schurmann-Core-Point-Conjectures-Full-Affine-Classification-20261225/README.md) — full candidate resolutions plus affine-lattice classification; four mathematical audits, not Lean.
@@ -23,6 +23,10 @@ Independent AI-assisted mathematical research, with public proof manuscripts, ex
 Other notable earlier candidates and the full catalog are retained below. The order is a provisional prioritization of significance, scope and evidence, not a claim of external acceptance.
 
 ## Latest audited releases
+
+### Full positive-real exponent DPP numerical hardness (December 25)
+
+- [Ohsaka–Matsuoka Q1: every fixed positive real exponent except one](Computer-Science/Ohsaka-Matsuoka-Q1-All-Positive-Real-Exponents-SPD-Numerical-Hardness-20261225/README.md) — high-precision and unit-absolute-error #P-hardness on strictly positive diagonal-dominant symmetric positive definite integer matrices, with oracle-assisted exponent calibration and robust interpolation. Precision also near I and 0<A<I. Two fresh cold audits and one disclosed-contributor review, 24 inner and 9 outer irrational tests. Exact p=2 prior, integer and rational companions retained. Complete positive-exponent classification in the specified numerical oracle model; no fixed-factor relative or symbolic exact-real hardness claim.
 
 ### Rational exponent counting complexity (December 25)
 

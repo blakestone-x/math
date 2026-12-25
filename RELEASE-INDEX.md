@@ -1,5 +1,9 @@
 # Chronological release index
 
+### Full positive-real exponent DPP numerical hardness (December 25)
+
+- [Ohsaka–Matsuoka Q1: every fixed positive real exponent except one](Computer-Science/Ohsaka-Matsuoka-Q1-All-Positive-Real-Exponents-SPD-Numerical-Hardness-20261225/README.md) — high-precision and unit-absolute-error #P-hardness on strictly positive diagonal-dominant symmetric positive definite integer matrices, with oracle-assisted exponent calibration and robust interpolation. Precision also near I and 0<A<I. Two fresh cold audits and one disclosed-contributor review, 24 inner and 9 outer irrational tests. Exact p=2 prior, integer and rational companions retained. Complete positive-exponent classification in the specified numerical oracle model; no fixed-factor relative or symbolic exact-real hardness claim.
+
 ### Rational exponent counting complexity (December 25)
 
 - [Ohsaka–Matsuoka Q1: all positive rational exponents except one](Computer-Science/Ohsaka-Matsuoka-Q1-All-Positive-Rational-Exponents-SPD-Precision-Hardness-20261225/README.md) — including p=11/10: high-precision and even unit-absolute-error #P-hardness on strictly positive integer SPD matrices, precision hardness near I. Three cold audits and exact modular/precision tests. Integer-valued exact membership only for the separate integer theorem; relative approximation and irrational p outside this manuscript. Prior directed fermionant and p=2 hardness credited.
