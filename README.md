@@ -1,5 +1,9 @@
 # Math research — Blake Stone
 
+## December 25 — Lean 4.30 theorem: explicit symmetric lattice covering with no Kuhn basis (09:22 UTC)
+
+- [Exact formal counterexample](Geometry/Lian-Xue-Symmetric-Minimal-Covering-Nine-Direction-Counterexample-20261225/formal/README.md), including real all-point integer covering, compactness, convexity, symmetry, nonempty interior and no common Kuhn family for every determinant±1 lattice basis. All 13 modules and independent modern importer passed from fresh proof objects; nine exact dependency pins and 97 standard axiom reports. No extra axioms. Formalizes original v1 Conjectures 6.1/6.3 disproof; ordinary minimality and v1 Conj1.4 are still prose, and revised v3 classification remains open. Full public immutable-source replay pending.
+
 ## December 25 — rank-one complexity dichotomy, class degree and three structural results (09:17 UTC)
 
 - [Subquadratic rank-one fitting hardness](Optimization/Gillis-Vavasis-Ban-Subquadratic-Rank-One-Hardness-20261225/README.md): closes 1<p<2 for the stated unweighted rank-one rational precision setting, via deterministic Hadamard discrepancy and coarse stability; together with credited p=1 and companion regimes, only p=2 is tractable. No SPD input or fixed-relative approximation hardness claim.
