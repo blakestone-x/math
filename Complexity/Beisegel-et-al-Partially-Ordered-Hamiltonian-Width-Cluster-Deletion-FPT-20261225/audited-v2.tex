@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\title{Partially ordered Hamiltonian paths and cycles are fixed-parameter tractable for poset width plus distance to a cluster graph}
+\author{Blake Stone (AI-assisted candidate research)}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Beisegel, Klost, Knorr, Ratajczak and Scheffler ask whether the partially ordered Hamiltonian path and cycle problems become fixed-parameter tractable when combining a precedence-order width parameter with a graph width parameter such as treewidth or distance to clique. We give a positive answer for distance to clique and, more generally, distance to a cluster graph, without assuming its components are modules in the original graph. The algorithm uses a chain partition of the precedence poset, guesses only the combinatorial pattern of visits to the modulator and first/last vertices of clique runs, and encodes every remaining choice by monotone constraints on chain-prefix counts. A least-fixed-point procedure solves these constraints in polynomial time. This bypasses the individually W[1]-hard parameterizations by poset width and distance to clique.
+\end{abstract}
+
+\section{Source and theorem}
+For a finite simple undirected graph $G=(V,E)$ and a partial order $\preceq$ on $V$, an ordered Hamiltonian path is valid if its vertex sequence extends $\preceq$. The decision problem whether such a path exists is POHPP. POHCP additionally requires its last vertex adjacent to its first vertex, taking the ordered-path convention of Beisegel et al. Let $w$ be the width of $\preceq$ (largest antichain), and let $k$ be the minimum size of a vertex set $W$ such that $G-W$ is a cluster graph, i.e., a disjoint union of cliques. The distance-to-clique parameter is at least this distance.
+
+The original manuscript of Beisegel, Klost, Knorr, Ratajczak and Scheffler \cite{orig}, Section 6, explicitly raises the problem of complexity of POHPP under the combined parameter of poset width and graph width, naming treewidth and distance to clique. Its sequel \cite{part2}, Section 5 (arXiv version page 23), restates the question for both paths and cycles. The sequel establishes individual W[1]-hardness for distance to clique and distance to cluster modules (\emph{twin-cover number}), as well as other structural results. Here we settle the distance-to-clique branch and extend it to distance to a cluster graph. The treewidth branch is not claimed solved.
+
+\begin{theorem}
+Both POHPP and POHCP are fixed-parameter tractable parameterized jointly by $w+k$. In fact, with a cluster deletion set of size $k$ provided, POHPP can be solved constructively in time
+\[
+ k!\,3^{k+1}(k+1)^{k+1}\max(1,w)^{2(k+1)} n^{O(1)},
+\]
+where $n=|V|$. For distance to clique the factor $(k+1)^{k+1}$ is unnecessary. The algorithms remain fixed-parameter tractable without a provided deletion set. No restriction is imposed on the edges between the modulator and the clique components, nor on the partial order beyond its width.
+\end{theorem}
+
+\section{Ideals as chain-prefix vectors}
+By Dilworth's theorem, the poset can be partitioned into $w$ chains
+$C_i=(v_{i,1}\prec\cdots\prec v_{i,m_i})$, using polynomial-time bipartite matching. Write $x=(x_i)_{i=1}^w$ with $0\le x_i\le m_i$ for the set of the first $x_i$ vertices in each chain. This set is an ideal precisely when
+\[
+ x_j\ge f_{ji}(x_i)\qquad(1\le i,j\le w),
+ \tag{1}
+\]
+where $f_{ji}(s)$ is the largest rank on chain $C_j$ of any predecessor (allowing equality) of a vertex among the first $s$ of $C_i$, or zero if there is none. Each $f_{ji}$ is a nondecreasing integer-valued function, computable in polynomial time from the order relation. Necessity follows from downward closure; sufficiency follows because every predecessor has some chain and rank no larger than the corresponding $f_{ji}$. Reflexivity causes no difficulty, and only the strict predecessor relations matter for linear extensions.
+
+Every prefix of a linear extension is an ideal. Conversely, if $I\subseteq J$ are ideals, any linear extension of the induced order on $J\setminus I$ appended after an extension of $I$ respects the partial order on $J$: no predecessor of an element in $I$ lies outside $I$, and all other required predecessors inside $J$ are ordered by the chosen extension. Applying this repeatedly shows that any sequence of nested ideals, starting empty and ending full, permits a compatible extension. If two consecutive ideals differ by one vertex, this vertex is uniquely prescribed at that step.
+
+\section{Monotone constraints}
+We use the following elementary algorithm, a special case of the tractable min-/max-closed constraint framework of Jeavons and Cooper \cite{jc}. We include a direct proof for the precise constraints used here; no novelty is claimed for generic monotone constraint propagation. There are finitely many integer variables $z_a$ with prescribed nonempty finite domains $D_a\subseteq\{0,\ldots,n\}$. Constraints have the form
+\[
+ z_a\ge g(z_b),
+ \tag{2}
+\]
+with $g$ nondecreasing and integer-valued on $D_b$ (values may lie outside $D_a$). Unary restrictions are absorbed into domains. Initialize each variable to the minimum of its domain. Whenever a constraint fails, increase $z_a$ to the smallest domain element at least $g(z_b)$, rejecting if none exists. For every feasible assignment $y$ the current vector always lies coordinatewise below $y$: this holds at initialization, and if the invariant holds before an update, monotonicity gives $g(z_b)\le g(y_b)\le y_a$. Thus rejection proves infeasibility. In the absence of rejection every update strictly increases an integer variable bounded by $n$, so after at most $n$ times the number of variables updates the procedure reaches a vector satisfying all constraints. A straightforward implementation scans constraints repeatedly and is polynomial in the number of variables, domain sizes, and constraint table sizes. This is a direct proof; no optimization oracle is needed.
+
+Equality $z_a=z_b+c$ is encoded by two nondecreasing inequalities $z_a\ge z_b+c$, $z_b\ge z_a-c$. In particular, coordinates of an ideal cut at two successive steps may be forced equal or forced to increase by exactly one.
+
+\section{Guessing the path pattern}
+Fix a deletion set $W$ of size $k$. In a Hamiltonian path, its $W$ vertices occur in some order $u_1,\ldots,u_k$. The gaps before $u_1$, between consecutive $u_i$, and after $u_k$ consist of runs of vertices of $G-W$. For $k=0$ there is just one gap and no modulator vertex. Every nonempty gap lies in a single component of the cluster graph, because there are no edges between distinct components there. In particular if $G-W$ has more than $k+1$ nonempty components, no Hamiltonian path exists. This rejection requires no analysis of the partial order.
+
+Guess:
+\begin{enumerate}
+\item the ordering of $W$ ($k!$ possibilities);
+\item for each gap, whether its length is zero, one, or at least two;
+\item for every nonempty gap, its clique component (at most $k+1$ possibilities per gap);
+\item for a gap of length one, the chain containing its one vertex; for each longer gap, the chains containing its first and last vertices (at most $w^2$ possibilities per gap).
+\end{enumerate}
+For empty internal gaps, reject the guess if the two consecutive modulator vertices are nonadjacent. For singleton gaps, the single vertex must be adjacent to each neighboring modulator vertex where one exists. For longer gaps, only the first must neighbor the preceding modulator vertex if present, and only the last must neighbor the following modulator vertex if present; all other edges internal to the gap are automatic. A gap at either endpoint has no constraint from the nonexistent outside neighbor. The number of guesses is bounded by the factor in the theorem; in the clique case component choice is unique when nonempty.
+
+For a fixed guess, construct a serial list of steps. Every $u_i$ is a singleton step with a fixed vertex. Each singleton gap is also one step, but its vertex is variable subject to the chosen chain, clique and adjacency restrictions. A gap of length at least two is represented by one singleton step for its first vertex, a variable-length interval step for its interior (possibly empty), and one singleton step for its last vertex. The first and last are distinct because they occur in disjoint singleton steps, even if their chosen chains agree. A zero-length gap contributes no steps. In total there are at most $k+3(k+1)$ steps and one more ideal cut than steps. The first cut is forced empty and the last forced full.
+
+For every ideal cut $t$, introduce the chain-prefix variables $x_{t,i}$ and enforce (1). At each pair of consecutive cuts require coordinatewise nesting. We then impose the following more precise restrictions for the step separating those cuts.
+
+\paragraph{Singleton step.} Suppose its prescribed chain is $i$; if its vertex is fixed, this chain is determined. Write $x$ and $y$ for the before and after vectors. Require $y_i=x_i+1$ and $y_j=x_j$ for $j\ne i$. Restrict the domain of $y_i$ to the set of ranks of allowable vertices on $C_i$. For a modulator singleton the rank is fixed to that of the designated $u_j$. For other singleton steps the allowable set consists of the vertices of the guessed component adjacent to all required neighboring modulator vertices. A step with no allowable rank makes the guess infeasible. Thus precisely the intended vertex type is added, and no other vertex. This encodes arbitrary adjacency lists by unary domains without requiring a module property.
+
+\paragraph{Variable-length interval step.} Write $x,y$ for the two cuts and let $Q$ be its guessed clique component. In addition to nesting, require that every newly added vertex lie in $Q$. For chain $C_i$ put
+\[
+ h_i(s)=\max(\{0\}\cup\{j\le s:v_{i,j}\notin Q\}).
+\]
+This is nondecreasing. The condition is exactly $x_i\ge h_i(y_i)$ for every chain: if a forbidden vertex of rank at most $y_i$ has not yet been visited, the interval would include it, and conversely these inequalities exclude every forbidden rank. They allow an empty interval. No constraints on the internal ordering of the permitted vertices are needed because $Q$ is a clique.
+
+All restrictions are unary domains or constraints of form (2). Intersections of unary domains are permitted. Constructing them, applying the monotone least-fixed-point algorithm, and reading off the ideal sequence take polynomial time. For instance the cuts contribute $O((k+1)w)$ variables and $O((k+1)w^2)$ ideal restrictions, all functions tabulatable on $[0,n]$.
+
+\section{Correctness}
+Suppose a valid path exists. Its actual ordering of the modulator vertices and actual gap types, components and endpoint chains appear among the guesses. Every step's boundary prefix is an ideal. Their chain-count vectors satisfy all imposed equations, nesting, adjacency domains and interval restrictions, so the monotone algorithm cannot reject that guess.
+
+Conversely, suppose a guess is feasible. Decode the cuts as ideals. List its singleton vertices in their prescribed positions, and in each interval list any linear extension of the partial order induced on the difference of its two consecutive ideals. By the nested-ideal argument this concatenation is a linear extension of the whole poset. Every vertex occurs exactly once because the cuts start empty, end full, and are nested. Modulator singleton steps ensure all $W$ vertices occur exactly in the guessed order, and all other steps contain only vertices of their guessed component (interval/endpoint restrictions already exclude $W$). In each longer gap, its first and last fixed-type singleton vertices exist and the optional interval between them lies in the same clique, so every consecutive pair there is adjacent, even when the interior is empty. Singleton gap edges to existing neighboring modulator vertices hold by the intersected admissibility domains. Empty internal gaps were explicitly checked, and no edges are required beyond path endpoints. Thus the concatenation is a valid ordered Hamiltonian path.
+
+For $n=0$ use whichever empty-path convention is adopted; it is a constant-size case. For $n>0$, $w\ge1$, and if $W$ is empty then any valid path must lie in the unique clique component (unless there are none). If all vertices are in $W$ the only feasible guesses have all gaps empty. These cases need no separate assumptions.
+
+\section{Cycle and parameter extraction}
+For the cycle problem, guess an ordered adjacent pair $(s,t)$ to serve as first and last vertices, and augment the poset by making $s$ precede every other vertex and $t$ succeed every other vertex. If this creates a directed cycle in the strict order, discard the guess. Otherwise take transitive closure. This cannot increase poset width, since only comparabilities were added. POHPP on the augmented instance is exactly the existence of a valid ordered path with those endpoints. The added edge $ts$ closes it, proving correctness for source POHCP convention. For a convention requiring at least three vertices in a simple cycle, reject $n<3$ directly. The $O(n^2)$ guesses add only a polynomial factor.
+
+A distance-to-cluster deletion set of size at most $k$ can be found by branching on an induced three-vertex path: a graph is a disjoint union of cliques iff it has no induced $P_3$; each deletion set intersects every such obstruction. Branch on deleting one of its three vertices, with recursion depth $k$, searching in $3^k n^{O(1)}$ time. Increasing the budget from zero to the minimum successful budget retains an FPT bound. Alternatively for distance to clique one branches on a missing edge, yielding $2^k n^{O(1)}$. The chain partition can be computed by standard Dilworth matching on the transitive order. Hence neither decomposition need be supplied. The explicit constructive runtime follows from the guess count and polynomial processing.
+
+\section{Scope and attribution}
+The source's POHPP/POHCP problems and graph-only complexity results are credited. In particular the individually W[1]-hard parameterization by poset width was established by Beisegel, Ratajczak and Scheffler \cite{basic}; the sequel \cite{part2} proves W[1]-hardness by distance to clique and twin-cover separately, and FPT by distance to a clique \emph{module} even without bounded poset width. Our result concerns the combined parameter and permits arbitrary adjacency from the modulator to the clique components. It also includes twin-cover plus width as a special case. It does not address arbitrary treewidth plus width, weighted optimization MinPOHPP, or graph-only FPT. The original extended abstract's question about edge clique cover was separately answered by \cite{part2}; we do not claim that result.
+
+Internal exact-source-ID repository searches for 2503.03553 and 2510.08378 returned no matching files. Indexed searches by both titles, author names, combined poset width and distance-to-clique terms, and AI-proof/Hexagon terms found the primary publications and open-question listings, without an exact joint-parameter algorithm. Direct Hexagon catalog searches for the exact two source IDs, POHPP, partially ordered Hamiltonian, and Hamiltonian precedence returned zero results. Direct WRS title/summary searches for partially ordered Hamiltonian and the source IDs 2503.03553, 2510.08378, 2506.23790 returned zero, and full-text search for partially ordered Hamiltonian path returned zero across 94,357 indexed pages. A separate exact finite regression checker implemented the full pattern enumeration and monotone-cut feasibility algorithm with a supplied valid chain partition, compared against exhaustive valid linear extensions: 1,000 seeded random path cases (450 feasible, 550 infeasible), and 77 additional cycle cases by endpoint augmentation, all agreed, with one through eight vertices, deletion-set size at most two and at most three chains. This supplements but does not replace the proof. Priority remains provisional. This is a candidate mathematical proof, not a formal or externally reviewed result.
+
+\begin{thebibliography}{9}
+\bibitem{orig} J. Beisegel, K. Klost, K. Knorr, F. Ratajczak, R. Scheffler, A graph width perspective on partially ordered Hamiltonian paths, arXiv:2503.03553, Section 6. \url{https://arxiv.org/abs/2503.03553}.
+\bibitem{part2} J. Beisegel, K. Klost, K. Knorr, F. Ratajczak, R. Scheffler, A graph width perspective on partially ordered Hamiltonian paths and cycles II: Vertex and edge deletion numbers, IPEC 2025, LIPIcs 358, 30:1--30:19, DOI 10.4230/LIPIcs.IPEC.2025.30, arXiv:2510.08378, Section 5. \url{https://arxiv.org/abs/2510.08378}.
+\bibitem{basic} J. Beisegel, F. Ratajczak, R. Scheffler, Computing Hamiltonian paths with partial order restrictions, ACM Transactions on Computation Theory 17(1), 2025, DOI 10.1145/3711844.
+\bibitem{jc} P. G. Jeavons and M. C. Cooper, Tractable constraints on ordered domains, Artificial Intelligence 79 (1995), 327--339, DOI 10.1016/0004-3702(95)00107-7.
+\end{thebibliography}
+\end{document}
