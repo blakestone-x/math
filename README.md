@@ -14,11 +14,20 @@ Independent AI-assisted mathematical research, with public proof manuscripts, ex
 8. [Nill Conjecture 1.8, middle Ehrhart coefficients](Geometry/Nill-Conjecture18-All-Positive-Middle-Ehrhart-Coefficients-Nonpyramid-Disproof-20261225/README.md) — full disproof for every positive middle fixed coefficient, all dimensions; two internal math audits.
 9. [Random Friend Trees Open 4](Probability/Random-Friend-Trees-Open4-No-Hub-Mass-Dust-Quenched-Distances-20261225/README.md) — all limiting hub mass survives; candidate full resolution.
 10. [Ortega–Rossmannek weak causal cardinality](Dynamical-Systems/Ortega-Rossmannek-Ordinary-Weak-Causal-Cardinality-Conjecture31-20261225/README.md) — affirmative remaining ordinary weak case, prior refined-topology disproof credited.
-11. [Powered permutation conjugacy: sharp probability and fixed-subset positivity](Probability/Bouthat-Tripathi-Powered-Conjugacy-Collision-Fixed-Subset-Positivity-20261225/README.md) — exact asymptotic constants; already-known finite joint law credited.
+11. [Cai–Devroye literal-pruned complete r-ary subtree](Probability/Cai-Devroye-Literal-Pruned-Complete-R-Ary-Embedded-Subtree-Full-Finite-Variance-Extreme-Law-20261225/README.md) — full finite-variance extreme law under source interpretation, exact-degree prior credited.
+12. [Powered permutation conjugacy: sharp probability and fixed-subset positivity](Probability/Bouthat-Tripathi-Powered-Conjugacy-Collision-Fixed-Subset-Positivity-20261225/README.md) — exact asymptotic constants; already-known finite joint law credited.
 
 Other notable earlier candidates and the full catalog are retained below. The order is a provisional prioritization of significance, scope and evidence, not a claim of external acceptance.
 
 ## Latest audited releases
+
+### Full extreme-value and sharp local probability laws (December 25)
+
+- [Cai–Devroye largest literally pruned complete r-ary subtree](Probability/Cai-Devroye-Literal-Pruned-Complete-R-Ary-Embedded-Subtree-Full-Finite-Variance-Extreme-Law-20261225/README.md) — Full finite-variance implicit Poisson extreme law, extra moment only explicit constant; known exact-degree overlap credited.
+- [Random binary polytopes: full correlated higher-face critical complex](Geometry/Kaibel-Random-Binary-Polytopes-Correlated-Gaussian-Critical-Face-Complex-20261225/README.md) — Gaussian subset latent variables and joint simplex-face patterns.
+- [Equal parking displacements: uniform all-tilt local limit and sharp LD](Combinatorics/Clifton-Harris-Khaqan-All-Tilt-Local-Limit-Sharp-Large-Deviations-20261225/README.md) — Exact interior probabilities, strict variance, full rate function; prior finite recurrence credited.
+- [Multiset permutation fixed points: exact bounded-mean Poisson error](Probability/Stark-Multiset-Permutation-Fixed-Points-Sharp-Poisson-TV-Bounded-Mean-20261225/README.md) — Uniform signed approximation incl λ→1, sharp total variation constant.
+
 
 ### Ewens matrices, parking displacement and flat graph classification (December 25)
 

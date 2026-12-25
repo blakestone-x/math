@@ -1,0 +1,5 @@
+# Random binary polytope higher-face complexes: correlated Gaussian critical law
+
+**Two independent mathematical audits passed.** Gives the limiting joint simplex-face pattern on every fixed sampled vertex set in the r-face critical window. Independent Gaussian latent variables indexed by even subsets induce the exact higher-face dependence: graph edges are independent at their window, whereas critical r-sets sharing at least two vertices are positively correlated for r≥3. Induced complex pattern densities converge in probability and all positive moments. This generalizes the earlier [marginal Gaussian fixed-face window](../Kaibel-Gillmann-Random-Binary-Polytopes-All-Fixed-Face-Gaussian-Window-20261225/README.md) and credits Kaibel/Gillmann prior. The result concerns sampled finite simplex-face patterns, not global simultaneous behavior of all faces or nonsimplicial configurations.
+
+[PDF](paper.pdf) · [LaTeX](paper.tex) · [audited source](audited.tex) · [audit 1](audit1.md) · [audit 2](audit2.md). Priority provisional.

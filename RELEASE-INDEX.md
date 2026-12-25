@@ -1,5 +1,13 @@
 # Chronological release index
 
+### Full extreme-value and sharp local probability laws (December 25)
+
+- [Cai–Devroye largest literally pruned complete r-ary subtree](Probability/Cai-Devroye-Literal-Pruned-Complete-R-Ary-Embedded-Subtree-Full-Finite-Variance-Extreme-Law-20261225/README.md) — Full finite-variance implicit Poisson extreme law, extra moment only explicit constant; known exact-degree overlap credited.
+- [Random binary polytopes: full correlated higher-face critical complex](Geometry/Kaibel-Random-Binary-Polytopes-Correlated-Gaussian-Critical-Face-Complex-20261225/README.md) — Gaussian subset latent variables and joint simplex-face patterns.
+- [Equal parking displacements: uniform all-tilt local limit and sharp LD](Combinatorics/Clifton-Harris-Khaqan-All-Tilt-Local-Limit-Sharp-Large-Deviations-20261225/README.md) — Exact interior probabilities, strict variance, full rate function; prior finite recurrence credited.
+- [Multiset permutation fixed points: exact bounded-mean Poisson error](Probability/Stark-Multiset-Permutation-Fixed-Points-Sharp-Poisson-TV-Bounded-Mean-20261225/README.md) — Uniform signed approximation incl λ→1, sharp total variation constant.
+
+
 ### Ewens matrices, parking displacement and flat graph classification (December 25)
 
 - [Dang–Zeindler and Bahier: same-matrix rational resonance and moving arcs](Probability/Dang-Zeindler-Bahier-Same-Modified-Ewens-Matrix-Gaussian-Resonance-Mesoscopic-Arcs-20261225/README.md) — Exact joint Gaussian covariance and modified several-arc criterion; prior multivariate machinery credited.
