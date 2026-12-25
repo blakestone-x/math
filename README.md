@@ -81,6 +81,14 @@ Mathematical results internally audited and novelty provisional. Lean labels lim
 
 These are internally audited proofs, not external peer review or first-priority claims.
 
+### Exact information-theory classification, population diversity and random matrix comparison (December 25)
+
+- [GAIT: all-power concavity classification and exact Gaussian cube threshold](Information-Theory/GAIT-Tensor-Stability-Exact-Partition-Classification-Gaussian-Cube-Threshold-20261225/README.md): only partition similarity kernels preserve concavity under every tensor power; scalar binary criterion, first failing dimension 8 at similarity 1/2, rational interior Hessian witness. Two independent mathematical audits and exact checker. The main GAIT conjecture, general vertex classifier, SDDM condition and five-point counterexample are established prior (Miller and Evidence Press); this is a distinct tensor result, priority provisional.
+- [Brewster et al.: exact star diversity conjecture and sharp weighted BD time](Probability/Brewster-Diversity-Star-Exact-Conjecture-Sharp-Weighted-BD-Quartic-20261225/README.md): explicit Eq. (9), all threshold hitting-time generating functions and means, sharp worst-case O(N⁴) BD update bound. The DB bound is a direct known Oliveira voter-model consequence. Two mathematical audits and independent 30-system exact forward checker.
+- [Plan–Vershynin Conjecture 6.1: arbitrary unequal deterministic column norms](Probability/Plan-Vershynin-Conjecture61-Unequal-Deterministic-Radii-Self-Normalized-Chaining-20261225/README.md): dimension-free Gaussian complexity norm comparison with linear sub-Gaussian parameter, and stated random-radius subclasses. Two mathematical audits; unrestricted random-radius conjecture remains open.
+
+These are internally audited mathematics, not outside peer review or full Lean formalization.
+
 ## Priority reading list: strongest recent candidates
 
 **Major formal milestone:** [Kalai Open Problem 9.27, actual numeric negative answer in Lean](Probability/Aldous-Fill-Kalai-Open-Problem927-Constant-Cut-Absorption-Counterexample-20261225/formal/counterexample/README.md). Author and independent source replay; no public clean-build claim.
