@@ -212,6 +212,11 @@ Separate internal mathematical audits passed; priority provisional, no external 
 
 Separate internal mathematical audits passed; novelty remains provisional and no external peer review.
 
+### Modern Lean barrier Gaussian limit and all-colour crossing density (December 25)
+
+- [Normalized-exponential simplex barrier CLT and CDF](Geometry/Frieze-Pegden-Tkocz-Simplex-Random-Hull-Sharp-Gaussian-Threshold-20261225/formal/gaussian-barrier-modern/README.md): four exact Lean 4.30.0-rc1 modules independently compiled in a fresh object directory with pinned installed dependencies. Exact Euler–Mascheroni centering, actual normalized-exponential probability law and strictly positive canonical variance. [Final CDF theorem](Geometry/Frieze-Pegden-Tkocz-Simplex-Random-Hull-Sharp-Gaussian-Threshold-20261225/formal/gaussian-barrier-modern/FPTGaussianNormalized430V3.lean) · [independent replay](Geometry/Frieze-Pegden-Tkocz-Simplex-Random-Hull-Sharp-Gaussian-Threshold-20261225/formal/gaussian-barrier-modern/independent-replay.md). Not yet full geometric hull Gaussian window, closed variance π²/6−1 or fresh public wrapper build.
+- [Biswas et al. chromatic Delaunay all-colour crossing densities](Geometry/Biswas-et-al-Chromatic-Delaunay-All-Colors-Crossing-Densities-20261225/README.md): exact mixed Hausdorff intensity for arbitrary independent coloured Poisson–Voronoi tessellations in every dimension, full first crossing question, balanced colours unique maximizer. Classical single-colour and translative formulas credited. [PDF](Geometry/Biswas-et-al-Chromatic-Delaunay-All-Colors-Crossing-Densities-20261225/paper.pdf). Separate internal mathematical audits passed, novelty provisional.
+
 ## Priority reading list: strongest recent candidates
 
 **Major formal milestone:** [Kalai Open Problem 9.27, actual numeric negative answer in Lean](Probability/Aldous-Fill-Kalai-Open-Problem927-Constant-Cut-Absorption-Counterexample-20261225/formal/counterexample/README.md). Author and independent source replay; no public clean-build claim.

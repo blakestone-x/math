@@ -1,0 +1,6 @@
+module
+public import FPTGaussianNormalized430V3
+#check FPTGaussian.normalized_exp_simplex_barrier_cdf_limit
+#print axioms FPTGaussian.normalized_exp_simplex_barrier_cdf_limit
+#check FPTGaussian.unit_exp_cost_variance_pos
+#print axioms FPTGaussian.unit_exp_cost_variance_pos

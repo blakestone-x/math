@@ -1,5 +1,10 @@
 # Full research catalog — Blake Stone
 
+### Modern Lean barrier Gaussian limit and all-colour crossing density (December 25)
+
+- [Normalized-exponential simplex barrier CLT and CDF](Geometry/Frieze-Pegden-Tkocz-Simplex-Random-Hull-Sharp-Gaussian-Threshold-20261225/formal/gaussian-barrier-modern/README.md): four exact Lean 4.30.0-rc1 modules independently compiled in a fresh object directory with pinned installed dependencies. Exact Euler–Mascheroni centering, actual normalized-exponential probability law and strictly positive canonical variance. [Final CDF theorem](Geometry/Frieze-Pegden-Tkocz-Simplex-Random-Hull-Sharp-Gaussian-Threshold-20261225/formal/gaussian-barrier-modern/FPTGaussianNormalized430V3.lean) · [independent replay](Geometry/Frieze-Pegden-Tkocz-Simplex-Random-Hull-Sharp-Gaussian-Threshold-20261225/formal/gaussian-barrier-modern/independent-replay.md). Not yet full geometric hull Gaussian window, closed variance π²/6−1 or fresh public wrapper build.
+- [Biswas et al. chromatic Delaunay all-colour crossing densities](Geometry/Biswas-et-al-Chromatic-Delaunay-All-Colors-Crossing-Densities-20261225/README.md): exact mixed Hausdorff intensity for arbitrary independent coloured Poisson–Voronoi tessellations in every dimension, full first crossing question, balanced colours unique maximizer. Classical single-colour and translative formulas credited. [PDF](Geometry/Biswas-et-al-Chromatic-Delaunay-All-Colors-Crossing-Densities-20261225/paper.pdf). Separate internal mathematical audits passed, novelty provisional.
+
 ### Four audited papers: uniform coverage, arithmetic Shub, mapping local limits, and compositions (December 25)
 
 - [Aldous uniform nearest-neighbor coverage conjecture](Probability/Chatterjee-Diaconis-Holmes-Aldous-Uniform-Nearest-Coverage-20261225/README.md): universal expected squared supremum error O(1/n) for all radii, metric probability spaces and sampling laws (atoms/ties allowed), by a balanced-color maximal lemma. [PDF](Probability/Chatterjee-Diaconis-Holmes-Aldous-Uniform-Nearest-Coverage-20261225/paper.pdf).
