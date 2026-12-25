@@ -1,5 +1,14 @@
 # Full research catalog — Blake Stone
 
+### Four named-question refinements: exact Fourier limits, special-linear algorithms, and favorite sites (December 25)
+
+- [Bläser–Dutta–Okyay restricted ETIM/ETSLM: deterministic P](Optimization/Blaser-Dutta-Okyay-Restricted-ETIM-ETSLM-Deterministic-P-20261225/README.md): determinant image of rational endomorphism algebra decides all prescribed nonzero rational determinant targets over reals. Ordinary ETIM prior CIK conjugacy corollary, generalized affine hardness unaffected. Two audits and v2 guards.
+- [Gupta–Iosevich: exact random-graph Fourier law over all abelian coordinate groups](Graph-Theory/Gupta-Iosevich-Random-Graph-Fourier-All-Abelian-Groups-Regular-Exact-Law-20261225/README.md): almost-sure uniform law and leading ratio for all labelings, bounded weighted/fixed-edge/growing-degree regular ensembles; real/complex mixture by two-torsion. Two full audits plus exact cyclotomic and balancing checks; prior order/concentration credited, not sparse fixed-degree claim.
+- [Gupta–Iosevich Q11.9: all-dimensional free-boundary lattice box formula](Graph-Theory/Gupta-Iosevich-Q119-Lattice-Free-Boundary-Fourier-Ratio-Exact-20261225/README.md): exact boundary-stratified normalized Fourier ratio, weighted log-moment extension, paths twice cycles; natural coordinates only, no optimized labeling claim. Two audits and exact checker; prior periodic diagonalization credited.
+- [Zhou–Hu: outward-biased regular-tree favorite site multiplicity](Probability/Zhou-Hu-Outward-Biased-Regular-Tree-Exact-Loglog-Favorite-Multiplicity-20261225/README.md): exact almost-sure limsup #favorites/loglog time =1/|log γ| for all branching b≥2 and outward bias. Two mathematical audits; source unbounded binary result and prior lattice constants credited. No recurrent regime claim.
+
+Internally audited mathematical proofs, novelty provisional, not Lean or external peer review.
+
 ### Constrained matrix invertibility, restored outdegree FPT and a DAG hardness question (December 25)
 
 - [SCM A-Open7: real constrained matrix invertibility](Optimization/SCM-Constrained-Matrix-Invertibility-Real-Completeness-Partial-Identity-Rank3-20261225/README.md): ∃R-complete, even from asymmetric rank-three partial-identity completion, and real staircase persistence interleaving gap 1 versus 3 via credited BBK construction. Two cold audits; prior general completion, Gram and fitting-matrix hardness explicitly credited.
