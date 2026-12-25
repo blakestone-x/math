@@ -1,0 +1,17 @@
+# Genuine Lean analytic anti-concentration alternative
+
+Exact standalone source /agent_notes/Frieze-Pegden-Tkocz-Uniform-Unimodal-Moment-Anticoncentration-Partial-Lean-20261225.lean, 10781 UTF8 bytes SHA256 6e185573e7aa121a91c1948a2f2ca67de4e5c8573b2a2b73d2283dbbcf2a4aa4. Prior v3 immutable. Actual replay Lean4.19.0 commit6caaee842e94 Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b, from existing cache /tmp/fathom-lean-check/project:
+`PATH=/tmp/fathom-lean-check/lean-4.19.0-linux/bin:$PATH lake env lean /workspace/scratch/01fd41cb57a8/FPTMomentBall.lean`
+Exit0; no warnings/errors, all five #print axioms [propext, Classical.choice, Quot.sound] exactly: moment_abs_lower, centered_right_mass, centered_left_mass, density_point_of_interval_mass, centered_unimodal_density_lower. Grep no sorry/admit/axiom.
+
+The generic analytic theorem: for any centered probability law on real line, variance one, fourth moment≤K≥1, with integrable density f whose exact interval masses equal the Lebesgue integrals and satisfying interval quasiconcavity (min(f(a),f(b))≤f(z) for a≤z≤b), we prove f(z)≥1/(32768 K³) for |z|≤1/(32K). This is NOT assuming the desired local density lower bound: derived by moment estimates and quasiconcavity. Applies to any such unimodal density, classical logconcavity implies the quasiconcavity condition. Gives own elementary anti-concentration argument alternative to Lovász–Vempala local density theorem in original FPT paper. Inspired by Taran2's side-mass/unimodality approach for heterogeneous Dirichlet; this version uses simple elementary truncation instead of Hölder interpolation.
+
+1. moment_abs_lower: E|Z|≥1/(4K) from pointwise z²≤2K|z| + z⁴/(2K)² and variance/fourth moments, actual Bochner integral monotonicity.
+2. centered_right_mass: with δ=1/(32K), R=32K, positive-part P(z)=(|z|+z)/2, pointwise P≤δ+R 1_{δ≤z≤R}+z²/R. Mean0 implies EP=E|Z|/2, hence right interval mass≥1/(512K²). Actual indicator integral equality and probability space.
+3. centered_left_mass by exact reflection.
+4. density_point_of_interval_mass: interval length≤R, integral mass≥q>0, implies existence of density value≥q/(2R), proved by contradiction, exact Lebesgue interval measure and set-integral monotonicity.
+5. centered_unimodal_density_lower: combine two side density points and quasiconcavity, giving stated uniform local density lower.
+
+Still need formal proof instantiated for actual tilted sum of independent signed scaled exponentials (mean/variance/fourth moment, unimodality via log-concavity convolution, normalized probability density transport). These standard analytic facts are NOT machine checked here; no full lower depth or Gaussian threshold formalization claimed. The theorem genuinely derives required type of local density anti-concentration from separate moment and shape conditions, not a wrapper around the output assertion. The constant/radius differs from paper's classical c/s on [0,s/9], harmless after rescaling and adjusting explicit constants. Separate v3 source already proves Laplace transfer for [0,s/9]; a shorter interval of fixed fraction yields same order c/(1+s), can generalize fraction separately if needed.
+
+Clean replay: same Lean toolchain and Mathlib pins/project instructions as v3 receipt, exact standalone file FPTMomentBall.lean, lake env lean FPTMomentBall.lean. This proof is independent of both v3 and Pegden external source. Independent audit/replay required before public label.

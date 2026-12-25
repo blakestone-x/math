@@ -19,3 +19,8 @@ lake exe cache get
 git -C .lake/packages/mathlib rev-parse HEAD
 lake env lean KalaiBoundary.lean
 ```
+
+
+## Actual counterexample
+
+The [numeric finite-kernel negative answer](counterexample/README.md) also now passes author and independent Lean source replay; this endpoint page alone does not constitute that proof.

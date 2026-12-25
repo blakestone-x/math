@@ -4,6 +4,8 @@ Independent AI-assisted mathematical research, with public proof manuscripts, ex
 
 ## Priority reading list: strongest recent candidates
 
+**Major formal milestone:** [Kalai Open Problem 9.27, actual numeric negative answer in Lean](Probability/Aldous-Fill-Kalai-Open-Problem927-Constant-Cut-Absorption-Counterexample-20261225/formal/counterexample/README.md). Author and independent source replay; no public clean-build claim.
+
 1. [Enright–Meeks–Skerman tree singleton ordering Open Problem 2](Graph-Theory/Enright-Meeks-Skerman-Open-Problem2-Sharp-Tree-Diameter-Dichotomy-20261225/README.md) — exact diameter5/6 complexity dichotomy, two independent cold plus delta audits.
 2. [Sharp random tournament acyclic dicolouring threshold](Probability/Liu-Yang-Zhang-Random-Tournament-Acyclic-Dichromatic-Sharp-Poisson-Threshold-20261225/README.md) — exact typical two-point/Poisson transition; worst-case original question open.
 3. [Kirsch–Nir cycle-localized clique Conjectures 22–23](Graph-Theory/Kirsch-Nir-Conjectures22-23-Cycle-Localized-Turan-Fractional-Domination-20261225/README.md) — exact bounds and block equality in nontrivial regime; two cold audits.
@@ -15,7 +17,7 @@ Independent AI-assisted mathematical research, with public proof manuscripts, ex
 9. [Pratelli–Rigo's 2026 predictive-CLT questions](Probability/Pratelli-Rigo-Both-Predictive-CLT-Questions-Fixed-Order-Independence-Counterexample-20261225/README.md) — complete negative candidate for both, arbitrary fixed-order independence, sharp predictive scale; prior Raič credited.
 10. [All-dimensional Gaussian sphere covering and exact high-d variance](Probability/Hoehner-Thale-Sphere-Covering-All-Dimensions-Gaussian-Exact-Variance-20261225/README.md) — missing higher-dimensional regimes, audited exact saddlepoint variance.
 11. [Non-Gumbel extremes through first-order Student-sum symmetry breaking](Probability/Student-T-Fixed-M-Maxima-First-Order-Non-Gumbel-Critical-Window-20261225/README.md) — exact two-saddle critical law, sharp constants, distinct from prior m=1 and m=2.
-12. [Aldous–Fill / Kalai downward absorption conjecture (Open 9.27)](Probability/Aldous-Fill-Kalai-Open-Problem927-Constant-Cut-Absorption-Counterexample-20261225/README.md) — full negative candidate with κ≤4 and polynomial absorption, two cold audits.
+12. [Aldous–Fill / Kalai downward absorption conjecture (Open 9.27)](Probability/Aldous-Fill-Kalai-Open-Problem927-Constant-Cut-Absorption-Counterexample-20261225/README.md) — full negative numeric answer with κ≤4, polynomial absorption and actual Lean source replay; arbitrary K>1 prose only.
 13. [DualMinHLT W[1]-hardness (Jaffke et al. Conj. 2)](Graph-Theory/Jaffke-de-Lima-Nadara-Sam-DualMinHLT-Conjecture2-W1-Hardness-20261225/README.md) — full hardness, exact biclique equivalence, restricted completeness and exact checker.
 14. [Frieze–Pegden–Tkocz sharp simplex random-hull threshold](Geometry/Frieze-Pegden-Tkocz-Simplex-Random-Hull-Sharp-Gaussian-Threshold-20261225/README.md) — complete e^γ conjecture candidate and Gaussian profile, two cold audits.
 15. [Aldous–Fill 1994 antivoter extremal variance](Probability/Aldous-Fill-Antivoter-Full-Extremal-Variance-Reversible-Directed-Stability-20261225/README.md) — named classical open problem, sharp complete-graph extremum, reversible and directed extensions, two cold audits and 180 exact tests.
@@ -40,6 +42,14 @@ Independent AI-assisted mathematical research, with public proof manuscripts, ex
 Other notable earlier candidates and the full catalog are retained below. The order is a provisional prioritization of significance, scope and evidence, not a claim of external acceptance.
 
 ## Latest audited releases
+
+### Actual Lean counterexample to Kalai's 1994 absorption question; audited structural research (December 25)
+
+- [Kalai Open Problem 9.27: numeric negative answer checked in Lean](Probability/Aldous-Fill-Kalai-Open-Problem927-Constant-Cut-Absorption-Counterexample-20261225/formal/counterexample/README.md): actual finite stochastic kernel, cut bound at most 4, and failure of every fixed polylogarithmic absorption bound. Author and independent source replays; not clean public checkout or external review. Arbitrary K>1 and measure-space realization remain prose.
+- [Bendikov–Cygan renewal obstruction](Probability/Bendikov-Cygan-NonSpecial-Bernstein-Renewal-Obstructions-Universal-Green-20261225/README.md): Bernstein-realizable counterexamples for gamma at most 1/2, precise scope and SRT/Mimica prior credited; two cold audits.
+- [Constructive linear feedback-edge kernels](Graph-Theory/Cappelle-Gomes-Santos-LDS-Constructive-Feedback-Edge-Linear-Kernel-20261225/README.md): explicit finite catalogue saturation and computable constant for LDS; [four-variant extension](Graph-Theory/Cappelle-Gomes-Santos-LDS-Constructive-Feedback-Edge-Linear-Kernel-20261225/four-variants/README.md) including exterior encoders. Earlier existential kernels and generic frameworks credited; two mathematical audits each, independently replayed checkers.
+- [Simplex random hull: quantitative anti-concentration lemma](Geometry/Frieze-Pegden-Tkocz-Simplex-Random-Hull-Sharp-Gaussian-Threshold-20261225/formal/analytic/README.md) and [EMS local scheduling and star optimization](Graph-Theory/Enright-Meeks-Skerman-Open-Problem2-Sharp-Tree-Diameter-Dichotomy-20261225/formal/README.md): independently replayed Lean components only, not whole original theorems.
+
 
 ### Five audited mathematical packets, plus two independently replayed partial Lean updates (December 25)
 

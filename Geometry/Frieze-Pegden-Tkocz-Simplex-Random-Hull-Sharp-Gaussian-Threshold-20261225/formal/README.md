@@ -36,3 +36,6 @@ Expected Mathlib pin: `c44e0c8ee63ca166450922a373c7409c5d26b00b`. The existing r
 
 ### Newer independently replayed v3
 [16 partial Lean theorems](v3/README.md), adding the conditional tilted Laplace lower bound and normalized barrier identity/upper inequality. Actual source replay passed; full threshold and Gaussian law not formalized.
+
+
+[Additional generic quantitative anti-concentration lemma](analytic/README.md): actual Lean source replay by author and independent verifier; tilted-exponential instantiation and full threshold remain open in Lean.

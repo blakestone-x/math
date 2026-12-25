@@ -1,5 +1,12 @@
 # Chronological release index
 
+### Actual Lean counterexample to Kalai's 1994 absorption question; audited structural research (December 25)
+
+- [Kalai Open Problem 9.27: numeric negative answer checked in Lean](Probability/Aldous-Fill-Kalai-Open-Problem927-Constant-Cut-Absorption-Counterexample-20261225/formal/counterexample/README.md): actual finite stochastic kernel, cut bound at most 4, and failure of every fixed polylogarithmic absorption bound. Author and independent source replays; not clean public checkout or external review. Arbitrary K>1 and measure-space realization remain prose.
+- [Bendikov–Cygan renewal obstruction](Probability/Bendikov-Cygan-NonSpecial-Bernstein-Renewal-Obstructions-Universal-Green-20261225/README.md): Bernstein-realizable counterexamples for gamma at most 1/2, precise scope and SRT/Mimica prior credited; two cold audits.
+- [Constructive linear feedback-edge kernels](Graph-Theory/Cappelle-Gomes-Santos-LDS-Constructive-Feedback-Edge-Linear-Kernel-20261225/README.md): explicit finite catalogue saturation and computable constant for LDS; [four-variant extension](Graph-Theory/Cappelle-Gomes-Santos-LDS-Constructive-Feedback-Edge-Linear-Kernel-20261225/four-variants/README.md) including exterior encoders. Earlier existential kernels and generic frameworks credited; two mathematical audits each, independently replayed checkers.
+- [Simplex random hull: quantitative anti-concentration lemma](Geometry/Frieze-Pegden-Tkocz-Simplex-Random-Hull-Sharp-Gaussian-Threshold-20261225/formal/analytic/README.md) and [EMS local scheduling and star optimization](Graph-Theory/Enright-Meeks-Skerman-Open-Problem2-Sharp-Tree-Diameter-Dichotomy-20261225/formal/README.md): independently replayed Lean components only, not whole original theorems.
+
 ### Five audited mathematical packets, plus two independently replayed partial Lean updates (December 25)
 
 - [Random tournament acyclic dicolouring](Probability/Liu-Yang-Zhang-Random-Tournament-Acyclic-Dichromatic-Sharp-Poisson-Threshold-20261225/README.md): sharp typical log/log-log coefficients, two-point concentration and exact Poisson threshold. Earlier one-sided theorem credited; worst-case Problem25 open.

@@ -10,3 +10,6 @@ Singleton Min-Max Reachability Temporal Ordering is NP-complete on unweighted tr
 - [Original source Open Problem 2](https://arxiv.org/abs/1802.05905v4)
 
 Proof credits the source Lemma 1 leaf-edge timing normalization, prior exchange model and strong 3-PARTITION hardness. The new contribution is the exact scheduling/deadline reduction and the polynomial central-edge optimum. No unrestricted directed-tree complexity result claimed here.
+
+
+[Partial formal verification: exact finite scheduling and local star load optimization](formal/README.md). 17 specific declarations checked by author and independent replay; graph semantics and entire NP-hardness proof are not formalized.
