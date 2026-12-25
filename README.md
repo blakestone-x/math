@@ -107,6 +107,14 @@ Novelty remains provisional; internal verification is not external expert peer r
 
 Research priority provisional; all are mathematical internal audits, not external human peer review or Lean.
 
+### Constrained matrix invertibility, restored outdegree FPT and a DAG hardness question (December 25)
+
+- [SCM A-Open7: real constrained matrix invertibility](Optimization/SCM-Constrained-Matrix-Invertibility-Real-Completeness-Partial-Identity-Rank3-20261225/README.md): ∃R-complete, even from asymmetric rank-three partial-identity completion, and real staircase persistence interleaving gap 1 versus 3 via credited BBK construction. Two cold audits; prior general completion, Gram and fitting-matrix hardness explicitly credited.
+- [Foucaud et al.: withdrawn max-outdegree FPT theorem restored](Graph-Theory/Foucaud-Directed-Multipacking-Restored-Maximum-Outdegree-FPT-20261225/README.md): deterministic polynomial construction of size-k multipacking if n≥36max(2,d)^k, giving explicit graph-order kernel by solution size and max outdegree without indegree bound. Two audits; known 2021 correction and maximum-degree theorem credited.
+- [Bentert et al.: redundancy-hard Fault-Tolerant Path on four-layer DAGs](Graph-Theory/Bentert-Fomin-Golovach-Morelle-FTP-Four-Layer-DAG-Redundancy-Hardness-20261225/README.md): W[1]-hard by variable redundancy k even unit weights, only middle arcs vulnerable, all s–t paths length3; ETH bound. Two audits; direct specialization of prior general Biclique method, exact open question attributed to arXiv v1, no unchanged journal claim.
+
+Internally audited mathematics, priority provisional, not outside peer review or Lean.
+
 ## Priority reading list: strongest recent candidates
 
 **Major formal milestone:** [Kalai Open Problem 9.27, actual numeric negative answer in Lean](Probability/Aldous-Fill-Kalai-Open-Problem927-Constant-Cut-Absorption-Counterexample-20261225/formal/counterexample/README.md). Author and independent source replay; no public clean-build claim.

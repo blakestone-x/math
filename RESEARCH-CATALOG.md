@@ -1,5 +1,13 @@
 # Full research catalog — Blake Stone
 
+### Constrained matrix invertibility, restored outdegree FPT and a DAG hardness question (December 25)
+
+- [SCM A-Open7: real constrained matrix invertibility](Optimization/SCM-Constrained-Matrix-Invertibility-Real-Completeness-Partial-Identity-Rank3-20261225/README.md): ∃R-complete, even from asymmetric rank-three partial-identity completion, and real staircase persistence interleaving gap 1 versus 3 via credited BBK construction. Two cold audits; prior general completion, Gram and fitting-matrix hardness explicitly credited.
+- [Foucaud et al.: withdrawn max-outdegree FPT theorem restored](Graph-Theory/Foucaud-Directed-Multipacking-Restored-Maximum-Outdegree-FPT-20261225/README.md): deterministic polynomial construction of size-k multipacking if n≥36max(2,d)^k, giving explicit graph-order kernel by solution size and max outdegree without indegree bound. Two audits; known 2021 correction and maximum-degree theorem credited.
+- [Bentert et al.: redundancy-hard Fault-Tolerant Path on four-layer DAGs](Graph-Theory/Bentert-Fomin-Golovach-Morelle-FTP-Four-Layer-DAG-Redundancy-Hardness-20261225/README.md): W[1]-hard by variable redundancy k even unit weights, only middle arcs vulnerable, all s–t paths length3; ETH bound. Two audits; direct specialization of prior general Biclique method, exact open question attributed to arXiv v1, no unchanged journal claim.
+
+Internally audited mathematics, priority provisional, not outside peer review or Lean.
+
 ### Four structural classification theorems, including sharp hyperuniform pore tails (December 25)
 
 - [Hyperuniformity: exact dyadic void-tail envelopes and universal class-I endpoint](Probability/Hyperuniform-Exact-Void-Tail-Envelopes-Class-I-Moment-Threshold-20261225/README.md): sharp tail constraints and hard-core stationary ergodic realizability up to fixed radius dilations, all power variance classes, universal finite (d+1)st class-I moment via spectral covariance. Three mathematical audits; earlier unbounded holes, mass-balanced tilings and arbitrarily slow variance credited. Broad hard-particle pore comparison counterexample, not a jammed/MRJ claim.
