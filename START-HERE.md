@@ -1,5 +1,18 @@
 # Selected recent research highlights
 
+## December 25 — Rademacher's 2012 uniform monotonicity question and a complete valuation classification (13:18 UTC)
+
+- [Rademacher Discussion Question 1: affirmative dimension-only eventual monotonicity](Geometry/Rademacher-Question1-Uniform-Eventual-Inclusion-Monotonicity-Random-Hull-Volume-20261225/README.md): for every d, all N≥N_d and nested convex bodies, expected hull volume grows by at least c_d times the container volume difference. Known small-sample counterexamples untouched.
+- [All proper intrinsic volumes fail; complete Hadwiger valuation dichotomy](Geometry/Rademacher-Reichenwallner-Hadwiger-Random-Hull-Valuation-Dichotomy-20261225/README.md): every admissible fixed sample size admits smooth positively curved symmetric strict-containment reverse examples for j<d. Exactly affine nonnegative multiples of volume satisfy uniform eventual inclusion, among continuous rigid-motion invariant valuations.
+- [Hadamard decomposition fixed-rank exact polynomial algorithms](Computer-Science/Ciaperoni-Gionis-Mannila-Hadamard-Fixed-Rank-Exact-Polynomial-Decision-20261225/README.md): every fixed tuple and mixed additive/multiplicative model, exact/at-most rank; no variable-rank complexity or approximation claim.
+- [Hadamard decomposition rank-two strong NP-hardness](Computer-Science/Ciaperoni-Gionis-Mannila-Hadamard-Rank-Two-Matching-Cut-NP-Hardness-20261225/README.md): matching-cut reduction, binary rank-saturated and symmetric CP-certified cases, sharp rank-one tractable boundary. No unrestricted ∃R-completeness claim.
+- [Exact joint finite-critical q-Demazure kinetic permuton](Probability/MPPY-Tikhonov-Joint-Critical-Q-Demazure-Kinetic-Permuton-20261225/README.md): simultaneous rare elbow/reduction scaling, explicit reflecting triangular integral solution and a.s. tracking. Fixed-weight Tikhonov and Borodin–Gorin telegraph mechanism credited; earlier q1 baseline separately credited.
+- [Restricted heavy-radius coverage for all k and compact metrics](Probability/Penrose-Higgs-All-K-Heavy-Radius-Compact-Metric-Exact-Tails-20261225/README.md): exact rare giant-ball coefficient, exponential failure exponent and Pareto rates when α<upper-ball exponent. Earlier one-fold Euclidean limit He credited.
+- [ORdős 65 exact rank-one finite-ground-set OCRS](Probability/Livanos-Ma-ORDOS65-Rank-One-OCRS-Exact-Finite-N-20261225/README.md): exact worst-case c_N=(1−1/N)^(N−1), both seed conventions for activation-visible adversary, visible arbitrary-law greedy domination; prior 1/e greedy/active-prefix mechanism credited.
+- [Independent public canonical factor-width Lean replay](Computer-Science/Johnston-Moein-Plosker-Factor-Width-Rank-Hardness-Fractional-Clique-Decomposition-20261225/formal-canonical-clique/independent-public-replay.md): 24 standard reports, exact canonical real/complex finite theorem and identical proof object; computational hardness remains prose.
+
+Seven independently internally audited manuscripts and one independent public-source replay. Priority provisional; no external peer review.
+
 ## December 25 — exact tree-growth transition, two-sided cone projection envelope, sharp queueing threshold and canonical sparse Gram Lean theorem (13:08 UTC)
 
 - [Dean–Majumdar/Aldous–Shields full tree-growth limit laws](Probability/Dean-Majumdar-Aldous-Shields-All-Parameter-Distribution-20261225/README.md): explicit non-Gaussian exponential series below threshold, critical Gaussian and exact phase-dependent variance above, every branching factor m and c>1. Earlier phase exponents, special cases and binary Gaussian profile credited.
