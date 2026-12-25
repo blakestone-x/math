@@ -1,5 +1,11 @@
 # Chronological release index
 
+### Reliability compression and priority correction (December 25)
+
+- [Wu–Li–Luo–Lai overlap-sensitive matroid reliability](Graph-Theory/Wu-Li-Luo-Lai-Overlap-Matroid-Reliability-Weighted-Compression-20261225/README.md) — stronger compressed transversal and weighted-profile bounds; original Colbourn and Omega prior credited, not new first resolution.
+- [Pinsky record-statistics priority correction](Probability/Pinsky-Parking-Permutations-Record-Count-Joint-Rayleigh-Weibull-20261225/README.md) — exact EGF, counts and marginal Rayleigh moments are prior results or direct consequences; corrected manuscript retains distinct joint-independence candidate only.
+
+
 ### Random-tree hub mass, weak causal cardinality and parking spatial gaps (December 25)
 
 - [Random Friend Trees Open Question 4: no hub mass lost](Probability/Random-Friend-Trees-Open4-No-Hub-Mass-Dust-Quenched-Distances-20261225/README.md) — Exact total limiting hub mass one, conditional attachment law and quantitative quenched distance consequences.
@@ -9,7 +15,7 @@
 
 ### Joint parking laws and Feigenbaum spectral refinement (December 25)
 
-- [Pinsky parking permutations: record-count Rayleigh and suffix Weibull independence](Probability/Pinsky-Parking-Permutations-Record-Count-Joint-Rayleigh-Weibull-20261225/README.md) — Exact record generating function, both limit laws jointly independent and all mixed moments.
+- [Pinsky parking permutations: joint record-count/suffix independence](Probability/Pinsky-Parking-Permutations-Record-Count-Joint-Rayleigh-Weibull-20261225/README.md) — PRIOR CORRECTION: exact EGF and marginal Rayleigh moments are existing Lillo–Rosas–Trandafir/Janson results. Distinct candidate is joint independence with suffix Weibull.
 - [Feigenbaum graphs: signed uniform extremes and sharp spectral tails](Graph-Theory/Feigenbaum-Graphs-Two-Sided-Uniform-Extreme-Eigenvalues-Spectral-Tails-20261225/README.md) — Known single motif/spectral CDF/tree results credited; distinct all-k signed extrema and exact tails.
 
 

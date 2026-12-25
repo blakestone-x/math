@@ -1,0 +1,5 @@
+# Wu–Li–Luo–Lai: stronger overlap-sensitive reliability bounds
+
+**Two independent cold mathematical audits passed, including 772 connected simple graphs and 500 multigraphs.** The original 2026 paper already solved Colbourn's inequality, and Omega/trureTuring Dec 1 already proved pair-overlap, two-edge-cut and unequal-probability refinements. Those are explicitly credited and not claimed as first results. The distinct proposed contribution is a stronger hierarchy via generic transversal matroids and globally compressed binary incidence profiles, at least as strong as the prior coefficient bounds and weighted local-block refinements, with strict examples. It also gives arbitrary representable matroid extension, equality criterion for fundamental cycles and an exact fixed-parameter formula with standard series compression. The degree-zero complexity convention was clarified in the publication TeX.
+
+[PDF](paper.pdf) · [LaTeX](paper.tex) · [audited corrected source](audited.tex) · [audit 1](audit1.md) · [audit 2](audit2.md). Priority provisional; no external peer review or formal theorem claim.

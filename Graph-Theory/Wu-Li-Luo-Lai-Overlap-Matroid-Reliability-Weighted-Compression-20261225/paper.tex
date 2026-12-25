@@ -1,0 +1,184 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Overlap-sensitive reliability bounds from cycle-basis profiles and a representable-matroid coefficient theorem}
+\author{Blake Stone (AI-assisted mathematical candidate)}
+\date{December 25, 2026}
+\setlength{\textwidth}{6.8in}\setlength{\oddsidemargin}{-.15in}\emergencystretch2em\sloppy
+\begin{document}
+\maketitle
+\begin{abstract}
+Wu--Li--Luo--Lai (November 2026) solved Colbourn's length-only coefficient inequality for graph reliability and asked how shared cycle edges, cut structures and unequal failure probabilities could sharpen it. The Omega Institute's trureTuring project subsequently supplied a formal pair-overlap coefficient bound and compatible two-edge-cut and unequal-failure refinements on December 1, 2026. We give a further coefficientwise chain of upper bounds via generic transversal matroids, prove it is at least as strong as every prior pair-overlap coefficient product, and derive an unequal-failure relaxation that counts distinct failed sets once and excludes repeated binary profiles globally, with explicit comparison to their prior corrected-profile bounds. We also give a cycle-rank-parameterized exact reliability formula using binary incidence profiles. The length-only theorem also extends to every representable matroid with an arbitrary full-row-rank matrix, with its equality characterization. For fundamental cycle bases, we characterize when the uncompressed transversal bound is exact. The resulting overlap bounds can be exact even for non-cactus graphs, including all theta graphs with their usual cycle basis.
+\end{abstract}
+
+\section{Scope and notation}
+Let \(G\) be a finite connected multigraph, with \(n\) vertices, \(m\) edges and cycle rank \(d=m-n+1\). Loops and bridges are allowed. Fix a binary cycle basis \(C_1,\ldots,C_d\), consisting of simple cycles (a loop and a pair of parallel edges count as cycles). Put \(c_j=|C_j|\), and let \(A\) be the \(d\times m\) binary matrix whose rows are their characteristic vectors. For an edge \(e\), write \(J_e=\{j:e\in C_j\}\) for its incidence profile, so that \(A_e=\mathbf1_{J_e}\) is its column over \(\mathbb F_2\).
+
+The original paper \cite{WLLL}, arXiv:2611.12302v1 (November 9, 2026), Theorem 1.2, proves
+\[
+ H_i\le [z^i]\prod_{j=1}^d(1+(c_j-1)z)
+\]
+for the reliability expansion \(R_G(q)=(1-q)^{n-1}\sum_iH_iq^i\), resolving Colbourn's Problem 1.1 already. Its concluding Section 4 asks how the number and distribution of shared edges can sharpen \(H_i\), how cut information can improve deletable-set and spanning-tree estimates, and how nonuniform edge failure probabilities can be handled. All three directions already received concrete formal results on December 1, 2026 from the Omega Institute's trureTuring project \cite{OmegaPair,OmegaCut,OmegaWeighted}. The present scope is further improvements and comparisons with those results, not the first answers to these questions or a new claim of solving Colbourn's problem. We include an independent derivation of their pair factor to facilitate the comparison. No claim is made that the open-ended search for strongest possible efficient bounds is exhausted.
+
+For any rank-\(d\) matroid \(M\), let \(f_i(M)\) count its size-\(i\) independent sets, and define \(h_i(M)\) by
+\[
+ h_M(z)=\sum_{i=0}^dh_i(M)z^i
+       =\sum_{i=0}^df_i(M)z^i(1-z)^{d-i}.
+ \tag{1}
+\]
+All finite matroids here are permitted to have loops and parallel elements. The cographic matroid \(M_G\) is represented by the columns of \(A\): a set of failed edges \(S\) is independent iff \(G-S\) is connected. Indeed if connected, extend \(S\) to the complement \(B\) of a spanning tree. Coordinates on \(B\) identify the binary cycle space bijectively with \(\mathbb F_2^B\), using the standard fundamental cycle basis. Therefore the given cycle-basis matrix restricted to \(B\) is invertible, so \(A_S\) is independent. Conversely, if \(G-S\) is disconnected, take a nontrivial component cut contained in \(S\); its nonzero incidence vector has zero binary dot product with every cycle and hence gives a column dependence. A bridge has zero profile, and every other edge belongs to at least one cycle and hence to some basis cycle. Thus \(f_i(M_G)=F_i\) in the source notation, and (1) gives \(h_i(M_G)=H_i\).
+
+\section{Universal representable-matroid bound and monotonicity}
+\begin{theorem}\label{rep}
+Let \(B\) be any full-row-rank \(d\times m\) matrix over a field \(K\), representing the rank-\(d\) column matroid \(M\). Write \(R_j=\supp B_{j,\cdot}\) and \(c_j=|R_j|\). Then, coefficientwise,
+\[
+ 0\le h_M(z)\le \prod_{j=1}^d(1+(c_j-1)z).
+ \tag{2}
+\]
+Equality simultaneously in all coefficients holds if and only if the row supports are pairwise disjoint.
+\end{theorem}
+\begin{proof}
+The case \(d=0\) is immediate. We use standard elementary properties of the Stanley--Reisner ring of a matroid independence complex: it is Cohen--Macaulay over every field (matroid complexes are shellable), and a system of \(d\) linear parameters is characterized by the invertibility of its coefficient matrix on each size-\(d\) basis. Its quotient by such a system has degree-\(i\) dimension \(h_i(M)\), by the Hilbert-series identity \(h_M(z)/(1-z)^d\) and regularity of the linear system. For completeness, the parameter criterion follows by restricting to each maximal coordinate subspace (facet) of the complex: the common zero locus of the forms is the origin if and only if the restrictions to every facet have full rank (over an algebraic closure if necessary). The shellability fact and Hilbert-series description are standard matroid-complex results, used also by the source \cite[Lemmas 2.4--2.8]{WLLL}.
+
+Take the quotient algebra
+\[
+ {\cal A}=K[x_e:e\in[m]]/
+ \bigl(I_M+\langle\theta_1,\ldots,\theta_d\rangle\bigr),
+ \qquad \theta_j=\sum_e B_{je}x_e,
+\]
+where \(I_M\) is generated by squarefree monomials of dependent sets. The columns on every basis are invertible, so the \(\theta_j\) are a linear parameter system. Nonnegativity and the dimension formula follow.
+
+We give the squarefree spanning argument over any coefficient field, avoiding any special graph assumption. Consider a degree-\(i\) monomial with support \(S\). If \(S\) is dependent it is zero. Otherwise if some exponent is at least two, say that on \(e\), independence of \(B_S\) gives a linear combination of the rows with coefficient \(1\) at \(e\) and coefficient \(0\) at every other element of \(S\). In the quotient, \(x_e\) is therefore a linear combination of variables outside \(S\). Replace one of its at least two occurrences using this relation. Every surviving term has support of size one greater, or is zero by dependence. Induction on \(i-|S|\) expresses the monomial as a sum of squarefree independent-support monomials. This includes the unit for \(i=0\) and establishes the needed spanning property.
+
+If \(S\) is independent of size \(i\), a nonsingular \(i\times i\) minor of \(B_S\) has a nonzero determinant term. It matches each element of \(S\) to a distinct row \(j\) whose support contains it. Write
+\(V_j=\operatorname{span}_K\{\bar x_e:e\in R_j\}\subset{\cal A}_1\).
+The row relation \(\theta_j=0\) has all coefficients nonzero on \(R_j\), so \(\dim V_j\le c_j-1\). Every squarefree independent degree-\(i\) monomial thus lies in some product space \(\prod_{j\in I}V_j\) for \(|I|=i\). These spaces span \({\cal A}_i\). Dimensions of a product space are at most the product of the factor dimensions (a spanning product of bases), and dimension of a sum is at most the sum of dimensions. This proves (2), extending the graded-algebra strategy in \cite{WLLL}.
+
+By (1), \(h_1(M)=f_1(M)-d\), the number of nonzero columns minus \(d\). Equality at degree one is equivalent to the sum of the row-support sizes equaling their union size, i.e. the supports are disjoint. If disjoint, every nonzero column has exactly one nonzero entry and \(M\) is a direct sum of rank-one uniform matroids on the row supports, plus loops. Its independence polynomial is \(\prod_j(1+c_jt)\), so (1) gives exactly the right side of (2). This also proves the zero-rank convention.
+\end{proof}
+
+\begin{lemma}\label{mono}
+If two rank-\(d\) matroids \(M,N\) on the same ground set satisfy \(\mathcal I(M)\subseteq\mathcal I(N)\), then \(h_i(M)\le h_i(N)\) for every \(i\). Simultaneous equality holds iff their independence complexes are equal.
+\end{lemma}
+\begin{proof}
+Their Stanley--Reisner rings satisfy \(K[N]\twoheadrightarrow K[M]\). Over an infinite field choose a common generic \(d\)-tuple of linear parameters (the finitely many basis-minor nonvanishing conditions are all satisfied generically). Quotienting still gives a surjection. The rings are Cohen--Macaulay, so the respective quotient dimensions are their \(h\)-coefficients. Equality of all \(h_i\) gives equality of all \(f_i\) by the invertible transformation (1); inclusion then gives equality of independent sets. Conversely equality of independent sets gives equality of coefficients.
+\end{proof}
+
+\section{Overlap-sensitive transversal bounds}
+Let \(T\) be the transversal matroid with row supports \(R_j=C_j\) on edges: a failure set is independent if it can be injected into the \(d\) cycle indices, assigning each edge to a cycle that contains it. This is a rank-\(d\) representable matroid: put mutually algebraically independent indeterminates at the nonzero positions of the support matrix over a rational function field. A square minor is nonzero exactly when it admits a nonzero determinant term; distinct permutations use distinct indeterminates and cannot cancel. This proves the characterization of column independence by matchability, without relying on a separately assumed transversal-matroid theorem. The rank is \(d\), since the original matrix has a size-\(d\) independent set with nonzero determinant term.
+
+For a stronger construction, group edges by their common nonempty incidence profile \(J\subseteq[d]\), and form the transversal matroid on the set of distinct such profiles, with each profile adjacent to the rows in \(J\). Replace every profile by as many parallel copies as there are edges of that type and add the zero-profile edges as loops. Call the resulting matroid \(T_*\). It too is represented over a rational function field, by using mutually independent indeterminates in each distinct nonempty profile column and duplicating columns of the same profile. In particular its independent sets consist of distinct nonempty profiles that are matchable to rows, with one edge chosen from each. Independence in \(A\) implies those conditions; every such choice for \(T_*\) is independent in \(T\).
+
+\begin{theorem}\label{trans}
+For every graph and cycle basis as above, coefficientwise,
+\[
+ h_{M_G}(z)\le h_{T_*}(z)\le h_T(z)
+ \le \prod_{j=1}^d(1+(c_j-1)z). \tag{3}
+\]
+The same order holds for independent-set coefficients \(f_i\), with terminal comparison \([t^i]\prod_j(1+c_jt)\). In particular the cardinalities of bases bound spanning-tree counts. Both intermediate bounds are determined by incidence profiles, not just cycle lengths. The transversal bound \(T\) is the greatest possible independence complex among representations over arbitrary fields with the specified support pattern; \(T_*\) is greatest when same-profile columns are further required to be parallel.
+\end{theorem}
+\begin{proof}
+The independent-set inclusions \(M_G\subseteq T_*\subseteq T\) and common rank give the first two inequalities by Lemma \ref{mono}; the generic matrix and Theorem \ref{rep} give the last. Transforming (1), namely \(\sum_i f_i(M)t^i=\sum_i h_i(M)t^i(1+t)^{d-i}\), preserves coefficientwise inequalities and transforms the last product as stated. The generic realization and determinant support argument prove maximality among the specified representations. These are maximality statements about matrix support information, not assertions of optimality restricted to cographic graphs.
+\end{proof}
+
+As an example where the strengthened bound is exact but the length-only one is strict, let \(G\) be a theta graph, namely three edge-disjoint internally vertex-disjoint paths of lengths \(a,b,c\ge1\) between two vertices. Use cycle basis consisting of the first path together with the second, and the first together with the third. The three distinct nonempty profiles are \(\{1,2\},\{1\},\{2\}\), with multiplicities \(a,b,c\). Over \(\mathbb F_2^2\) every two distinct nonzero columns are independent, and every two distinct profiles are matchable. Thus \(T_*=M_G\). Its independent-set counts are
+\(F_1=a+b+c\), \(F_2=ab+ac+bc\), giving \(H_1=F_1-2\) and \(H_2=F_2-F_1+1\). The length-only bound at degree one has excess \(a>0\). More generally, \(T_*=M_G\) for every cycle-rank-at-most-two graph because distinct nonzero binary columns in dimension two have precisely the matchability independence rule.
+
+For a fundamental cycle basis, the uncompressed relaxation has an exact structural criterion.
+\begin{theorem}\label{forest}
+Fix a spanning tree and its fundamental cycle basis. Form the bipartite incidence graph with one vertex for each row and one for each edge column, joining a row to a column precisely at nonzero entries. Then \(T=M_G\) if and only if this bipartite graph is a forest.
+\end{theorem}
+\begin{proof}
+If the incidence graph is a forest, any square submatrix having a perfect matching has only one: two distinct perfect matchings would produce an alternating cycle in their symmetric difference. Hence any matchable column set gives an invertible minor over \(\mathbb F_2\), proving equality. Conversely, a shortest cycle in the bipartite incidence graph is chordless. Its row set \(I\) and column set \(S\) have the same size; in the submatrix \(A_{I,S}\) each row has exactly two ones, and there is a perfect matching along the cycle. This submatrix is singular in characteristic two by multiplication by the all-ones vector. A fundamental cycle matrix has a unit column for each non-tree edge, one at every row (including loop columns). Such degree-one columns cannot belong to the cycle. Adjoin to \(S\) the unit columns for all rows outside \(I\). This yields a size-\(d\) matchable column set, but its matrix, after row and column ordering, has block form \(\begin{pmatrix}A_{I,S}&0\\ *&I\end{pmatrix}\), which is singular. Thus \(T\ne M_G\). The empty forest and rank zero are covered.
+\end{proof}
+
+\section{Explicit correction from shared edges in disjoint pairs}
+The transversal bound may require computing a matroid polynomial. The pair-overlap factor below was already proved and machine-checked on December 1, 2026 by trureTuring \cite{OmegaPair}. We independently obtained the same factor and give its graded tensor-space proof, then strengthen the comparison to cover the transversal relaxation itself.
+
+\begin{theorem}\label{pair}
+Partition some cycle indices into disjoint pairs, leaving all others singletons. For a pair \((j,k)\), let \(a=c_j-1\), \(b=c_k-1\), \(s=|C_j\cap C_k|\). Then \(h_T(z)\), and hence \(h_{T_*}(z)\) and \(h_{M_G}(z)\), is bounded coefficientwise by the product of the singleton factors \(1+(c_j-1)z\) and the pair factors
+\[
+ 1+(a+b-s)z+\left(ab-\binom{s}{2}\right)z^2. \tag{4}
+\]
+All coefficients in these factors are nonnegative, and the product is coefficientwise at most the length-only bound. If any chosen pair shares an edge, the improvement at degree one is strict.
+\end{theorem}
+\begin{proof}
+Use the quotient \({\cal A}\) and spaces \(V_j\) from Theorem \ref{rep} for the generic supported matrix representing \(T\). The degree-one nonface ideal contributes precisely the zero-profile (bridge) variables. The common edge set \(S\) of two distinct simple cycles is a proper subset of either and hence a forest (a loop is a singleton cycle and is not shared). No nonzero binary cycle-space vector is supported on a forest, by deleting leaves of an even-degree subgraph. Consequently the original binary matrix restricted to columns outside \(S\) has full row rank: otherwise some nonzero linear combination of its independent rows would be supported on \(S\). Removing zero bridge columns makes no difference. A nonsingular minor outside \(S\) in the binary matrix gives a nonzero determinant polynomial in the generic supported matrix, because substituting ones in that minor has determinant odd as an integer (or equivalently gives nonzero over the binary field). Thus the generic supported matrix outside \(S\), and outside the zero columns, also has full row rank. In the degree-one quotient no nonzero linear combination of its row relations can be supported on \(S\), even after adding bridge variables. Therefore the images of its \(s\) shared edge variables are independent, giving \(\dim(V_j\cap V_k)\ge s\). Row support relations give \(\dim V_j\le a\) and \(\dim V_k\le b\). Consequently \(\dim(V_j+V_k)\le a+b-s\). The same proof specializes directly to the original binary matrix, but proving it for the generic transversal matroid gives the stronger hierarchy using Theorem \ref{trans}.
+
+The product space \(V_jV_k\) is the image of the multiplication map \(V_j\otimes V_k\to{\cal A}_2\). If \(u_1,\ldots,u_s\) are independent vectors in their intersection, the \(\binom{s}{2}\) tensors \(u_r\otimes u_t-u_t\otimes u_r\) for \(r<t\) are independent in the tensor product (extend this common list to respective bases), and lie in its kernel by commutativity. This applies in characteristic two as well: the two distinct tensor coordinates of each vector are disjoint from those of any other. Hence \(\dim(V_jV_k)\le ab-\binom{s}{2}\).
+
+The spanning of \({\cal A}_i\) by products using distinct cycle indices was proved in Theorem \ref{rep}. Group these products by the number \(0,1,2\) of used indices in each selected pair, and \(0,1\) in each singleton. For a pair the corresponding spaces are the constants, \(V_j+V_k\), and \(V_jV_k\), with the three dimensions bounded by (4). The degree-\(i\) homogeneous space is spanned by products over these choices with total selected count \(i\). Product- and sum-dimension estimates yield the asserted coefficient inequality. Since \(s\le\min(a,b)\), all displayed bounds nonnegative and no bigger coefficientwise than \((1+az)(1+bz)\). The degree-one strictness is immediate.
+\end{proof}
+
+As (1) is a positive coefficient transformation in the direction \(h\mapsto f\), the correction also improves all \(f_i\) with \(1\le i\le d\) when \(s>0\): the degree-one improvement contributes \(s\binom{d-1}{i-1}>0\). Pairings can be chosen or optimized for the desired coefficient. This is a concrete bound with only pairwise overlap inputs, distinct from the full transversal method.
+
+\section{Unequal independent failures and cut information}
+Let edges fail independently with probabilities \(q_e\in[0,1]\), with no equality assumption on these probabilities. For each profile \(J\subseteq[d]\), let
+\[
+ a_J=\prod_{e:J_e=J}(1-q_e),\qquad
+ b_J=\sum_{e:J_e=J}q_e\prod_{\substack{f:J_f=J\\ f\ne e}}(1-q_f).
+\]
+These are respectively the probabilities of zero and exactly one failure in the profile class. Empty groups have \(a_J=1,b_J=0\). Let \({\cal J}\) be the set of distinct nonempty profiles that actually occur. For a family \({\cal S}\subseteq{\cal J}\), let \(I_2({\cal S})\) mean that the indicator vectors \(\mathbf1_J\), \(J\in{\cal S}\), are linearly independent over \(\mathbb F_2\); let \(I_{\rm Hall}({\cal S})\) mean they can be matched injectively to distinct indices in their respective subsets.
+
+\begin{theorem}\label{weighted}
+The exact multivariate reliability is
+\[
+ R_G(\{q_e\})=
+ a_{\varnothing}\sum_{{\cal S}\subseteq{\cal J}:\ I_2({\cal S})}
+ \prod_{J\in{\cal S}} b_J\prod_{J\in{\cal J}\setminus{\cal S}}a_J. \tag{5}
+\]
+Replacing \(I_2\) by \(I_{\rm Hall}\) gives a nonnegative explicit overlap-sensitive upper bound. It is sharper than the uncompressed upper bound that requires only a matching from the actual failed edges to cycles. Both hold for zero and unit probabilities. If every \(q_e\in(0,1)\), equality in either relaxation holds precisely when the corresponding matroid relaxation equals \(M_G\).
+
+Formula (5) can be computed exactly with \(O(m(d+1)+\operatorname{poly}(d)2^{3d})\) arithmetic/bit-vector field operations given the cycle incidence matrix. Thus it is fixed-parameter tractable in cycle rank, with arbitrary independent edge probabilities.
+\end{theorem}
+\begin{proof}
+All failures are column-independent if and only if no zero column fails, at most one edge fails in each nonzero profile, and the failed profiles themselves have binary independent vectors. Profile classes are disjoint independent groups of edges. Summing these disjoint probabilities yields (5). Replacing independence by matchability enlarges the summation, giving the \(T_*\) bound; allowing multiple failures of a single profile whenever they can match further enlarges the event to \(T\). If any extra independent set of a relaxation exists, that exact failed set has positive probability when all probabilities are interior, giving strictness; conversely if the complexes coincide the events coincide.
+
+For exact computation, each \(a_J,b_J\) can be accumulated without divisions with recurrence \((a,b)\mapsto((1-q)a,(1-q)b+qa)\), starting from \((1,0)\). Thus endpoints and arbitrary exact numeric fields cause no division problem. Process nonzero profiles successively; use as state the subspace \(W\le\mathbb F_2^d\) spanned by previously failed profile columns, with probability weight initialized at \(W=0\). For new profile \(J\), send weight \(a_J\) to \(W\) unchanged, and if \(\mathbf1_J\notin W\), send weight \(b_J\) to \(W+\langle\mathbf1_J\rangle\). Other events are dependent and discarded. Sum all final state weights and multiply by \(a_\varnothing\). A subspace has a canonical row-reduced echelon basis; at most \(\sum_{k=0}^d 2^{dk}\le(d+1)2^{d^2}\) possible basis lists, and at most \(2^d-1\) distinct profiles. Gaussian elimination gives a polynomial-in-\(d\) cost per state transition. This gives a generic rank-state algorithm over binary profiles; we can do still better for cographic matrices using ordinary series compression. Delete all bridges; every edge of each nontrivial remaining component lies on a cycle, so its minimum degree is at least two, loops counted twice. If its cycle rank is one, it is a cycle and has just one nonempty incidence profile. Otherwise suppress its degree-two chains between vertices of degree at least three, allowing a chain with the same high-degree endpoints (a loop after suppression). Every simple cycle containing one edge of such a chain contains all its edges, so all edges on the chain have one profile. The resulting multigraph has the same component cycle rank \(d'\) and minimum degree at least three, hence its edge count \(m'\) satisfies \(2m'\ge3n'\) and \(d'=m'-n'+1\), so \(m'\le3(d'-1)\). A vertex of degree two with a loop would belong to a pure one-loop component already covered. Summing over bridge-deleted components gives at most \(3d\) distinct nonempty profiles. Enumerating all their subsets and binary rank-testing proves the stated arithmetic-operation bound for (5), including scanning the matrix. The same enumeration computes the compressed Hall relaxation, using matching tests. No bit complexity independent of input rational denominators is claimed.
+\end{proof}
+
+The class compression and resulting single-exponential parameter bound are familiar series-reduction ideas of reliability expressed directly by cycle profiles; the generic subspace DP is also related to the established subspace-state Tutte algorithms \cite{Hlineny}. We do not claim the first cycle-rank FPT algorithm. For instance, a nonempty-profile class can fail at most once, yielding exactly the series-class rule. The independent-set and rank-state formulation also treats arbitrary arrangements of these classes and makes the dependence on cycle rank explicit. It does not imply polynomial time in unrestricted \(d\).
+
+The compressed Hall bound is computable by enumerating at most \(d\) distinct profiles, testing Hall's condition (or maximum bipartite matching) and applying the same products in (5), with the same graph-specific profile count bound. For uncompressed matching one can group exact failure counts per profile and test the Hall condition
+\[
+ \sum_{J\subseteq U}k_J\le |U|\quad(U\subseteq[d]).
+\]
+This follows from the ordinary Hall criterion applied to copies: if a failed-edge subfamily has neighbor union \(U\), it has at most the left side, and conversely all failed edges whose profiles lie in \(U\) must be matched inside \(U\). It is unnecessary to multiply independent probabilities of shared edges in separate cycles, which would double count their randomness.
+
+To include additional available cut information without exact rank tests, start with either matching relaxation and forbid all selected known nonempty cutsets \(K\) from being entirely failed. These upper events remain supersets of the actual connected event, and give weakly decreasing bounds as cutsets are added, for both weighted reliability and the counts \(F_i\). The complement of a spanning tree is a size-\(d\) independent set, so this includes spanning-tree estimates. If every cut of size at most \(d\) is forbidden, the relaxation is exact, since every matchable failure set has size at most \(d\), and a disconnected graph has some nonempty cut entirely failed. If a newly forbidden cut lies in a previously allowed failure set, bounds are strictly improved for that size and, for interior probabilities, for weighted reliability. For the compressed version, a forbidden cut may distinguish individual edges of a profile; in that case apply the cut test before profile compression or retain the affected edge identities. We make no coefficientwise \(h\)-vector claim for arbitrary cut-filtered independence systems, since such systems need not be matroids.
+
+
+\section{Comparison with the earlier compatible-cut profile bound}
+For a fixed partition of the cycle indices into singletons and distinct pairs, the prior trureTuring result \cite{OmegaCut,OmegaWeighted} counts block choices: a singleton block may choose empty or one incident edge; a pair block may choose empty, one incident edge, or two distinct edges matchable to the two rows, provided their actual joint deletion keeps the graph connected. The block choices must have disjoint edge labels in their weighted theorem, and each possible choice tuple is counted with the Bernoulli mass of its union, with multiplicity when multiple tuples have the same union. For their independent-size bounds, even the polynomial product that counts tuples without enforcing cross-block disjointness is a valid upper bound.
+
+\begin{theorem}\label{priorcompare}
+For every fixed singleton-and-pair partition and every set of independent failure probabilities in \([0,1]\), the compressed transversal upper bound \(R_{T_*}\) of Theorem \ref{weighted} is at most the prior corrected (disjoint-edge-label) weighted block-profile bound. The same comparison holds for the counts of each size of failed set, and therefore for spanning-tree estimates. For a graph comprising four internally disjoint paths with the same two endpoints, use as cycle basis the first path together with each of the other three, and suppose the first path has at least two edges. Then for \emph{every} singleton-and-pair partition of its three basis cycles and all interior failure probabilities, the weighted comparison is strict.
+\end{theorem}
+\begin{proof}
+Each set independent in \(T_*\) has all distinct nonzero binary profiles and a matching to cycle indices. The matching assigns its edge labels to the prior blocks. Every one-element block choice has nonzero profile, so is deletable. Every two-element choice contains distinct nonzero binary columns, hence is linearly independent (over \(\mathbb F_2\) the only nonzero scalar is one), so is deletable. Thus each \(T_*\)-independent set occurs as the union of some admissible corrected disjoint block-profile choice. The union map is a function; choosing one such tuple per set is an injection into prior tuples, with the same size and exactly the same nonnegative Bernoulli mass. Summing yields the asserted comparisons. In particular this global compression excludes repeated profiles across different blocks and removes excess multiplicity from alternate matchings.
+
+In the example, the graph's rank is three and all first-path edges have profile \(\{1,2,3\}\). Any singleton-and-pair partition of three indices has at least two blocks. Choose two distinct first-path edges and assign one each to a row in distinct blocks. Each local block deletion is a single nonbridge edge, so the corrected block-profile tuple is admissible and the labels disjoint. But its union is not independent in \(T_*\), since the two edges share the same nonzero profile. This tuple has strictly positive mass for all \(q_e\in(0,1)\), proving strictness for every partition, as well as at size two in the unweighted disjoint-tuple count.
+\end{proof}
+
+Theorem \ref{pair} compares \(h_T\) (and therefore \(h_{T_*}\)) directly to every prior pair factor of \cite{OmegaPair}; Theorem \ref{priorcompare} makes the further valid comparison to their cut-corrected and unequal-probability results, which use different polynomials and profile multiplicities. These comparisons are not predicated on one fixed pairing and do not claim optimality within all possible graph upper bounds.
+
+\section{Prior work and scope of novelty}
+The source already establishes the length-only graph bound and its cactus equality case, and its Lemma 2.2 supplies the cycle matching underlying \(M_G\subseteq T\). The Omega Institute's trureTuring project publicly recorded on December 1, 2026 three machine-checked results: an exact pair-overlap factor (4) \cite{OmegaPair}, deletion and spanning-tree bounds using compatible two-edge cuts \cite{OmegaCut}, and weighted disjoint block-profile bounds \cite{OmegaWeighted}. Their pair factor was independently rediscovered here and is fully credited; the independent derivation is not a novelty claim. Their prior weighted bounds count distinct profiles with the same union with full multiplicity and enforce cut tests within pairs. Our Theorem \ref{priorcompare} compares and strengthens those bounds via the compressed global transversal relaxation. Our Theorem \ref{pair} strengthens the earlier coefficient comparison by applying the pair factor to the generic transversal matroid \(T\) itself, thereby making the new overlap-profile hierarchy comparable to every preexisting cycle pairing. Standard matroid representability, shellability, series reductions, rank-state algorithms and Hall matching are existing methods. The candidate contributions beyond these sources are the arbitrary-field matrix row-support theorem, the coefficientwise generic and compressed overlap hierarchy with its comparisons to all prior pair blocks, the fundamental-basis exactness criterion, and the nonuniform global profile bound whose strict improvement is exhibited. Exact reliability compression is included as a standard-method consequence, not a claim of a first FPT algorithm.
+
+Direct indexed searches on December 25, 2026 identified the Omega Institute prior results and the relevant general literature, now credited. Targeted searches for generic/transversal matroid overlap bounds and cycle-rank profile methods did not identify an exact earlier statement of the new hierarchy or forest criterion. Direct Left to Solve source-ID detail returned 404 and fuzzy exact-ID searches contained no matching source result. Broad registry searches cannot establish absence; priority is provisional pending further literature and repository comparisons. This is a mathematical candidate requiring independent review, not Lean certification or external expert acceptance.
+
+\begin{thebibliography}{9}
+\bibitem{WLLL} T. Wu, X. Li, J. Luo, H.-J. Lai, Upper bounds on all-terminal reliability polynomials in terms of cycle basis lengths, arXiv:2611.12302v1 (2026), Theorem 1.2, Lemmas 2.2, 2.4--2.9 and Section 4. \url{https://arxiv.org/abs/2611.12302}.
+\bibitem{Colbourn} C. J. Colbourn, Some open problems on reliability polynomials, Congr. Numer. 93 (1993), 187--202.
+\bibitem{BCW} J. I. Brown, C. J. Colbourn, D. G. Wagner, Cohen--Macaulay rings in network reliability, SIAM J. Discrete Math. 9 (1996), 377--392.
+\bibitem{Oxley} J. Oxley, Matroid Theory, second ed., Oxford University Press, 2011.
+\bibitem{Stanley} R. P. Stanley, Combinatorics and Commutative Algebra, second ed., Birkh\"auser, 1996.
+\bibitem{OmegaPair} Omega Institute / trureTuring, Cycle overlap improves all-terminal reliability coefficient bounds, December 1, 2026, snapshot 2390a7c, merge 51b3225. \url{https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Combinatorics/Graph/Reliability/CycleOverlap.html}.
+\bibitem{OmegaCut} Omega Institute / trureTuring, Compatible two-edge cuts sharpen deletion and spanning-tree bounds, December 1, 2026, snapshot 2390a7c, merge 9a06b0e. \url{https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Combinatorics/Graph/Reliability/TwoEdgeCuts.html}.
+\bibitem{OmegaWeighted} Omega Institute / trureTuring, Unequal-probability reliability with compatible cut correction, December 1, 2026, snapshot 2390a7c, merge 8504400. \url{https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Combinatorics/Graph/Reliability/UnequalProbabilities.html}.
+\bibitem{Hlineny} P. Hlin\v en\'y, The Tutte polynomial for matroids of bounded branch-width, Combinatorics, Probability and Computing 15 (2006), 397--409. \url{https://www.fi.muni.cz/~hlineny/plain/papers/bwtutte-cpc.pdf}.
+\end{thebibliography}
+\end{document}
