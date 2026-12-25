@@ -1,5 +1,14 @@
 # Chronological release index
 
+## December 25 — non-Gaussian covariance universality and three further audited sharp theorems (09:56 UTC)
+
+- [Finite-moment Xiao–Wu universality](Probability/Xiao-Wu-NonGaussian-Finite-Moment-Spectral-Universality-20261225/README.md): extends exact leading spectral constant to all iid innovations with finite p>2, all absolutely summable two-sided filters and positive aspect ratios, a.s. and moments q≤p/2.
+- [Universal Nudge improvement for M/G/1](Queueing/Grosof-Yang-Scully-Harchol-Balter-Universal-Nudge-Stochastic-Dominance-20261225/README.md): strict aggregate stochastic dominance above the service support infimum for every nondegenerate finite-mean service law; deterministic converse, no multiserver or conditional-size claim.
+- [Sharp three-neighbor threshold](Probability/Antunovic-Mossel-Racz-Sharp-Three-Neighbor-Threshold-20261225/README.md): full-support convergence for m≤2 and robust nonconvergence for m≥3 in three competing types; prior HJ boundary model credited.
+- [Resetting stochastic-order and log-concave optimizer](Probability/Evans-Majumdar-Stochastic-Resetting-Logconcave-Optimal-Location-20261225/README.md): distinct optimal hitting-law and generalized asymmetric target phase, earlier He mean and Gaussian results credited.
+
+Two independent internal mathematical reviews per packet. Priority provisional; no formal or external referee claims for these papers.
+
 ## December 25 — Xiao–Wu spectral conjecture correction and eight further audited results (09:44 UTC)
 
 - [Xiao–Wu 2012 spectral conjecture correction](Probability/Xiao-Wu-Gaussian-Sample-Autocovariance-Exact-Spectral-Constant-20261225/README.md): exact leading almost-sure coefficient C(1)<1 rather than 1, even iid Gaussian; all aspect ratios, real stationary Gaussian continuous spectra and all finite moments. Related Toeplitz priors credited; Gumbel not settled.
