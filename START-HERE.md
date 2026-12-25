@@ -1,5 +1,19 @@
 # Selected recent research highlights
 
+## December 25 — positive-definite CP rank complexity, exact pure-state theorem, cubic void geometry and inversion hierarchy (12:37 UTC)
+
+- [Linear-order reduction to positive-definite CP rank excess](Computer-Science/Shitov-Linear-Positive-Definite-CP-Rank-Excess-Field-Transfer-20261225/README.md): exact preservation of nonnegative rank as CP-rank excess, explicit rational Gram witness, common real/rational rank transfer and conditional rational decision equivalence. Shitov's original generic CP hardness and C4 gadget credited; no unconditional H10 claim.
+- [Actual Lean exact unrestricted GPT pure-state theorem](Computer-Science/Lee-Wei-de-Wolf-Manna-Bhowmik-Pure-Antidistinguishability-Exact-PSD-Rank-20261225/formal-pure-dimension/README.md): full operational equal-exclusion iff n≤affine dimension+1, pure attainment, author fresh proof and standalone import, 15 standard axiom reports. Independent public replay pending; quantum PSD-rank conversion not formalized.
+- [Strictly convex centrally symmetric fixed body with cubic voids](Geometry/Edelsbrunner-et-al-Strictly-Convex-Symmetric-Cubic-Voids-20261225/README.md): robust Θ(N³) holes of translates, strict convexity beyond prior nonsmooth symmetric construction, no smooth-boundary claim.
+- [Unrestricted sparse graph inversion exact cutoff](Probability/Ai-Unrestricted-Sparse-Graph-Inversion-Biclique-Gaussian-Cutoff-20261225/README.md): W counts complete bipartite edge motifs, Δ²=o(log g), Gaussian TV lattice profile. Prior quadratic Fourier and rank-two classification credited.
+- [Complete bipartite unrestricted inversion: sharp mixing hierarchy](Probability/Ai-Complete-Bipartite-Rank-One-Walk-Four-Metric-Hierarchy-20261225/README.md): exact rank mixture, TV/separation at small side, entropy intermediate logarithmic delay, chi-square and maximum relative density later. Exact finite-field extension.
+- [Poisson diameter three-phase right-tail correction](Probability/Henze-Lao-JJ-Poisson-Diameter-Second-Order-Three-Phase-20261225/README.md): α<1, α=1 logarithmic, α>1 gap regime, arbitrary norms/angular laws; prior spherical CDF and leading/left tails credited.
+- [All-angular sharp maximum and Wasserstein stability](Probability/Henze-Lao-JJ-Poisson-Diameter-All-Angular-Optimum-Stability-20261225/README.md): unique balanced antipodal maximum of second-order coefficient with sharp dimension-free square-root W1 deficit. No all-threshold stochastic claim.
+- [Symmetric Firey equality and quantitative deficit bridge](Geometry/Fradelizi-et-al-Symmetric-Firey-All-Dimensional-Equality-Deficit-20261225/README.md): all dimensions, integrated axial volume equality criterion and finite-p deficit vs classical endpoint; original inequality and planar equality prior.
+- [Independent public restricted-simplex Lean replay](Geometry/Fradelizi-et-al-Unconditional-Projection-Conj3-Disproof-20261225/restricted-difference-variational/formal-simplex/independent-public-replay.md): six standard reports, exact source and matching proof object; finite simplex/triangle component only.
+
+Seven independently internally audited manuscripts, one actual formal theorem and an independent public source verification. Priority provisional; not external peer review.
+
 ## December 25 — arbitrary-graph inversion cutoff, exact communication rate, circular-beta fluctuations, and convex variational factor (12:28 UTC)
 
 - [Exact fixed-cardinality inversion cutoff on every simple graph](Probability/Ai-Fixed-K-All-Simple-Graph-Inversion-Gaussian-Cutoff-20261225/README.md): Gaussian TV profile for any diverging edge count, exact parity and bounded-edge profile, no degree assumptions. Complete-graph companion credited; uniform-subset and repeated-arc extensions separate.
