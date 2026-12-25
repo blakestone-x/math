@@ -1,5 +1,17 @@
 # Full research catalog — Blake Stone
 
+## December 25 — Ginibre critical random-matrix law and exact ranking-law dimensions (11:48 UTC)
+
+- [Real Ginibre products: sharp logarithmic all-real threshold and Poisson window](Probability/Forrester-Ipsen-Real-Ginibre-Products-Poisson-Critical-Window-20261225/README.md): Exact critical nonreal conjugate-pair law, all moments and tails, both parities; sequential-limit and finite determinant prior credited.
+- [Exact bounded-support dimension of ranking laws in every dimension](Probability/Turvey-Cyclic-Ranking-Laws-Exact-Bounded-Support-Dimension-20261225/README.md): One cyclic family realizes sharp min(n(k−1),d_n) for all n,k, including exact full-dimensional cap; prior rank algorithm and ranges credited, not universal individual support.
+- [Exact classical alphabet finiteness for qubit channels](Computer-Science/Heinosaari-et-al-Qubit-Channel-Classical-Alphabet-Finiteness-20261225/README.md): Rank≥2 affine Bloch image finite iff strictly inside the ball; pure-output tangency obstruction. Rank zero/one exceptions, interior log bound. Single-shot no shared randomness, not channel capacity.
+- [Terminal orthogonal-line multiplicity fluctuations of the planar Kaczmarz Kac walk](Probability/Steinerberger-Planar-Kaczmarz-Kac-Terminal-Line-CLT-20261225/README.md): Exact Gaussian imbalance and half-normal condition number, conditional winning label. Prior clustering/voter/kinetic results credited, no four-oriented cluster claim.
+- [Classical ultraweak order is not a lattice](Computer-Science/Heinosaari-Kerppo-Ultraweak-No-Lattice-Binary-20261225/README.md): rational counterexample to both join and meet even for two classical levels, exact two-candidate criterion; fixed-label Blackwell lattice prior credited.
+
+- [Independent public Lean replay for both Aaronson finite-law components](Computer-Science/Aaronson-Separable-Mixed-States-Sharp-Distributional-Order-Gap-20261225/formal-joint-tv/independent-public-replay.md): both pinned wrappers and importers EXIT0, 27 and 34 standard axiom reports, all author proof object hashes reproduced. Quantum-to-Born calculations remain prose.
+
+Five internally audited manuscripts. Research priority provisional; no external referee acceptance.
+
 ## December 25 — sharp Metropolis envelope, quantum communication, fluctuation laws, and formal verification (11:39 UTC)
 
 - [Exact optimal relaxation-time envelope for geometric-resolvent Metropolis chains](Probability/Aldous-Cayley-Metropolis-Exact-Relaxation-Envelope-20261225/README.md): Sharp supremum all d-regular finite graphs, already sharp among finite Cayley graphs. Universal cover and exact tree spectral gap. Ferudun and He original clause results credited; no individual monotonicity.
