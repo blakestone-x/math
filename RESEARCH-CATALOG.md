@@ -10,6 +10,36 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: ranked selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
+## [Chapman–Liu–Ma–Zhang: effective delta sets and length density for all congruence monoids](Algebra/Chapman-Liu-Ma-Zhang-All-Congruence-Monoids-Delta-Sets-Length-Density-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate general terminating algorithm for exact delta set of every regular/local/global arithmetic congruence monoid, addressing the explicit global singular determination question. Semilinear length relation for multiplicatively closed residue subsets, exact rational length density and attainment, per-instance decision of Conj4.7 equality. No universal Conj4.7 or catenary claim.
+
+[Manuscript PDF](Algebra/Chapman-Liu-Ma-Zhang-All-Congruence-Monoids-Delta-Sets-Length-Density-20261225/paper.pdf) · [Audit 1](Algebra/Chapman-Liu-Ma-Zhang-All-Congruence-Monoids-Delta-Sets-Length-Density-20261225/AUDIT-1.md) · [Audit 2](Algebra/Chapman-Liu-Ma-Zhang-All-Congruence-Monoids-Delta-Sets-Length-Density-20261225/AUDIT-2.md)
+
+## [Adams et al. Conjecture 6.1: Čech persistence lifetime distribution can fail to converge](Topology/Adams-et-al-Cech-Lifetime-Nonconvergence-Conjecture61-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate negative answer to unrestricted absolute-continuity conjecture in ambient R⁴, degree-one Čech. Single compact stochastic density bounded below, unbounded above, alternating sample scales with superlinear short bars and ordinary linear long bars; fails convergence even in probability. Prior orthogonal-circle extremal construction and Gabriel-edge count credited; uniform-support Conj6.2 and Rips remain distinct.
+
+[Manuscript PDF](Topology/Adams-et-al-Cech-Lifetime-Nonconvergence-Conjecture61-20261225/paper.pdf) · [Audit 1](Topology/Adams-et-al-Cech-Lifetime-Nonconvergence-Conjecture61-20261225/AUDIT-1.md) · [Audit 2](Topology/Adams-et-al-Cech-Lifetime-Nonconvergence-Conjecture61-20261225/AUDIT-2.md)
+
+## [Le–Romer–Vien finite-orbit normalizations: rational width–degree Hilbert series](Algebra/Le-Romer-Vien-Finite-Orbit-Normalizations-Rational-Hilbert-Series-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate full rationality for normalizations of arbitrary finitely many nonnegative symmetric generator orbits; eventual-normal stabilizing affine-chain corollary. Bounded residual peeling of mixture majorization plus finite inclusion-exclusion and rational Presburger sum. General signed or nonnormal multi-orbit chains are not classified; prior He cap families and single-orbit special examples credited.
+
+[Manuscript PDF](Algebra/Le-Romer-Vien-Finite-Orbit-Normalizations-Rational-Hilbert-Series-20261225/paper.pdf) · [Audit 1](Algebra/Le-Romer-Vien-Finite-Orbit-Normalizations-Rational-Hilbert-Series-20261225/AUDIT-1.md) · [Audit 2](Algebra/Le-Romer-Vien-Finite-Orbit-Normalizations-Rational-Hilbert-Series-20261225/AUDIT-2.md)
+
+## [Janson–Łuczak finite Bernoulli influence moment theorem — actual Lean component](Probability/Janson-Luczak-Subcritical-Susceptibility-Conjecture511-Covariance-All-Moments-20261225/formal/README.md)
+
+Actual Lean 4.19.0 pinned Mathlib finite Bernoulli influence-to-all-even-centered-moments, actual product law, conditional Jensen, martingale recurrence and optimization. Graph-specific component domination and covariance-polynomial CLT identification remain mathematical, not formally verified.
+
+[Source](Probability/Janson-Luczak-Subcritical-Susceptibility-Conjecture511-Covariance-All-Moments-20261225/formal/JLInfluence.lean) · [Receipt](Probability/Janson-Luczak-Subcritical-Susceptibility-Conjecture511-Covariance-All-Moments-20261225/formal/LEAN-RECEIPT.md)
+
 ## [Janson–Łuczak Conjecture 5.11: susceptibility covariance polynomial identity](Probability/Janson-Luczak-Subcritical-Susceptibility-Conjecture511-Covariance-All-Moments-20261225/README.md)
 
 **Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.

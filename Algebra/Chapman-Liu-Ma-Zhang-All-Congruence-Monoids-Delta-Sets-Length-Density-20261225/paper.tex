@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Effective exact delta sets and rational length densities for all arithmetical congruence monoids}
+\author{Blake Stone (AI-assisted mathematical candidate)}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The determination of delta sets of global singular arithmetical congruence monoids is a longstanding open computational problem. We give a uniform terminating exact algorithm for every such monoid, including regular and local singular cases, by transferring all factorization-length sets to a finite-dimensional additive model and proving that the entire length relation is Presburger definable. We also prove that length density is always rational and exactly computable, with a decision procedure for its attainment and for the density--maximum-delta equality conjectured by Chapman--Liu--Ma--Zhang (2022), for each given monoid. The construction applies to arbitrary multiplicatively closed residue subsets, not only a single congruence class.
+\end{abstract}
+\section{Statements and historical scope}
+Write $\mathbb N_0=\{0,1,\ldots\}$. Fix $b\ge1$ and a multiplicatively closed subset $R$ of the finite multiplicative monoid $\mathbb Z/b\mathbb Z$. Define
+\[
+ M=\{1\}\cup\{n\ge1:n\bmod b\in R\}.
+\]
+This is a reduced multiplicative monoid of positive integers. The arithmetical congruence monoid (ACM) $M_{a,b}$ has $R=\{\bar a\}$ with $a^2\equiv a\pmod b$. Let $\mathsf L(x)$ be the set of numbers of irreducible factors in factorizations of $x$, with $\mathsf L(1)=\{0\}$. For $L=\{\ell_1<\cdots<\ell_k\}$ let $\Delta(L)=\{\ell_{i+1}-\ell_i:1\le i<k\}$. The monoid delta set is $\Delta(M)=\bigcup_{x\in M}\Delta(\mathsf L(x))$. If $|\mathsf L(x)|\ge2$, define
+\[
+ \operatorname{LD}(x)=
+ \frac{|\mathsf L(x)|-1}{\max \mathsf L(x)-\min\mathsf L(x)},\qquad
+ \operatorname{LD}(M)=\inf_{|\mathsf L(x)|\ge2}\operatorname{LD}(x).
+\]
+We use the density invariant only when some element has at least two distinct lengths; the half-factorial case is separately decidable.
+\begin{theorem}
+For every fixed $b,R$ there is an effective finite-dimensional Presburger description of the entire factorization-length system of $M$. Consequently there is a uniform terminating algorithm which, given an ACM $M_{a,b}$, computes its exact finite set $\Delta(M_{a,b})$, detects half-factoriality, and for every attained gap returns an integer witness and the full finite set of its factorization lengths.
+\end{theorem}
+\begin{theorem}
+For each fixed multiplicative congruence monoid $M$ as above which is not half-factorial, the length density $\operatorname{LD}(M)$ is rational and exactly computable. There is also a terminating decision procedure for whether this infimum is attained, with an actual integer witness in the affirmative case. In particular, for every specified global singular ACM the equality
+\[
+ \operatorname{LD}(M)=\frac1{\max\Delta(M)}
+\]
+is decidable exactly.
+\end{theorem}
+Baginski--Chapman--Schaeffer \cite{BCS}, Sections 3--4, completely determine the local singular ACM delta sets but give bounds in the global case. Their p.46 notes finiteness of the delta set for ACMs by their known C-monoid property. Chapman--Liu--Ma--Zhang \cite{CLMZ}, immediately after Conjecture 4.7 (p.10 of the arXiv version), explicitly identify the global singular delta-set determination as remaining open and a likely prerequisite for their length-density conjecture. They also establish several explicit local formulas. The present theorem gives a uniform effective exact characterization for the whole class via finite-dimensional arithmetic, not a simple closed formula for every global monoid. It decides Conjecture 4.7 for each specified monoid but does not assert its universal truth or falsity. We make no claim about their distinct catenary-degree Conjecture 5.9.
+\section{A finite-dimensional length-preserving transfer}
+Let $p_1,\ldots,p_e$ be the distinct prime divisors of $b$. Let $U=(\mathbb Z/b\mathbb Z)^\times$ be the finite group of units, with one coordinate for every element of $U$, including its identity. For $b=1$ take $e=0$ and $U$ the trivial group. Let
+\[
+ \mathcal A=\{p_1,\ldots,p_e\}\sqcup U,\qquad D=|\mathcal A|.
+\]
+The symbols in the two pieces are distinct. Given a positive integer $x$, encode it by $v(x)\in\mathbb N_0^D$: the $p_i$ coordinate is its usual $p_i$-adic exponent, and for each $g\in U$ the $g$ coordinate counts, with multiplicity, its prime factors not dividing $b$ whose residue is $g$. Unique factorization in the integers gives
+\[
+ v(xy)=v(x)+v(y),\qquad v(x)=0\iff x=1.
+\]
+Every nonnegative integer vector is realizable. Indeed each unit residue has a prime representative by Dirichlet's theorem on primes in arithmetic progressions (for $b=1$ choose $2$); choose one such representative for each class by terminating prime search. The primes dividing $b$ are already explicit. Thus the map is surjective onto the nonnegative orthant. It also has a stronger splitting property: if $v(x)=w_1+\cdots+w_k$ with all $w_j$ nonnegative integer vectors, distribute the multiset of actual prime factors of $x$ among $k$ groups according to these counts, separately for every symbol. This realizes $x=x_1\cdots x_k$ with $v(x_j)=w_j$. The factors need not use the representative primes.
+
+Residue modulo $b$ depends only on this vector: define the finite-monoid-valued function
+\[
+ r(v)=\prod_{i=1}^e \bar p_i^{v_{p_i}}\prod_{g\in U}g^{v_g}.
+\]
+Put $S=\{0\}\cup\{v\in\mathbb N_0^D:r(v)\in R\}$. Then
+\[
+ x\in M\iff v(x)\in S.
+\]
+Every nonzero $v\in S$ is realized by a nonunit of $M$. Since $R$ is multiplicatively closed, $S$ is an additive submonoid. Its atoms $B$ are precisely the nonzero vectors in $S$ not writable as a sum of two nonzero vectors of $S$. The splitting property proves
+\[
+ x\ \text{is an atom of }M\iff v(x)\in B.
+\]
+Necessity follows by lifting any vector decomposition; sufficiency follows by applying $v$ to any integer decomposition. Likewise any factorization in $M$ maps to an atom decomposition in $S$, and every atom decomposition of $v(x)$ lifts to a factorization of this same $x$. In particular the attainable length sets agree exactly, not merely in one inclusion, for each given integer $x$. Distinct actual prime factors in the same residue class can be interchangeable in this calculation; this makes no assertion about distances between particular factorizations.
+\section{Semilinear atoms and all lengths at once}
+Recall the classical effective characterization of Presburger subsets of $\mathbb N_0^D$ as semilinear sets \cite{GS,Woods}: a finite union of linear sets of the form $a+\sum_j\mathbb N_0 b_j$, with nonnegative integer vectors. Both quantifier elimination and conversion to a finite semilinear representation are effective. The needed arithmetic consists only of addition, order, Boolean operations, quantification and congruences modulo fixed integers.
+
+Each power sequence of an element in $\mathbb Z/b\mathbb Z$ is eventually periodic, with its finite initial segment and period computed by multiplying until a repeated value occurs. Thus for every symbol of $\mathcal A$ and every residue $c$, the subset of exponents giving that residue is a finite union of singletons and arithmetic progressions, hence Presburger. Enumerate finitely many products of residues whose result belongs to $R$; this expresses $S$ by a finite Boolean formula. This also works for $R=\varnothing$ and for modulus one. The atom set is given explicitly by
+\[
+ B(v):\quad S(v),\quad v\ne0,\quad
+ \neg\exists u,w\;(S(u)\land S(w)\land u\ne0\land w\ne0\land v=u+w).
+ \tag{1}
+\]
+The relation $v=u+w$ is coordinatewise. Hence $B$ is Presburger, although generally infinite and not finitely generated; its finite semilinear representation is effective.
+
+We spell out the closure under *arbitrary finite sums*, since this is the important distinction between finitely many and infinitely many atoms.
+\begin{lemma}
+The additive monoid generated by a semilinear set $C\subseteq\mathbb N_0^k$ is effectively semilinear.
+\end{lemma}
+\begin{proof}
+Write $C=\bigcup_{i=1}^h(a_i+\sum_{j=1}^{d_i}\mathbb N_0 b_{ij})$. The sums of exactly $q_i\ge1$ terms from linear piece $i$ are exactly $q_i a_i+\sum_j\mathbb N_0 b_{ij}$: a total period coefficient can all be assigned to the first summand. For $q_i=0$ the total is zero. Accordingly the monoid consists of the union, over all subsets $I\subseteq[h]$, of
+\[
+ \sum_{i\in I}a_i+
+ \sum_{i\in I}\mathbb N_0 a_i+
+ \sum_{i\in I}\sum_j\mathbb N_0 b_{ij}.
+\]
+The empty subset yields zero. This finite semilinear expression is exact even if original pieces overlap.
+\end{proof}
+Apply the lemma to $C=\{(v,1):v\in B\}\subseteq\mathbb N_0^{D+1}$. Its generated monoid $T$ is the exact length relation:
+\[
+ T(v,\ell)\iff v \text{ is a sum of }\ell\text{ atoms of }S.
+ \tag{2}
+\]
+The identity gives $(0,0)$; no positive length at zero. Every nonzero element of $S$ factors into atoms by induction on $\|v\|_1$ (a nontrivial decomposition strictly reduces each part's norm). Every length satisfies $0\le\ell\le\|v\|_1$ since every atom has norm at least one. Therefore the finite fiber $T(v,\cdot)$ is exactly the nonempty length set of each $x$ encoding $v\in S$. The two-dimensional grading $(v,\ell)$ is a single uniform semilinear relation; it is not necessary to solve an unbounded family of separate factorization enumeration problems.
+\section{Exact delta-set calculation}
+Define a Presburger subset of the positive integers by
+\[
+ J(d):\quad d\ge1,\quad\exists v,\ell\;
+ \left[T(v,\ell)\land T(v,\ell+d)\land
+ \neg\exists k\,(\ell<k<\ell+d\land T(v,k))\right].
+ \tag{3}
+\]
+By the exact transfer and (2), $J=\Delta(M)$. This proves a uniform finite arithmetic expression for the delta set of every congruence monoid, with no assumption of finite generation of $M$ or of $B$. Quantifier elimination, or projection in semilinear arithmetic, gives $J$ as a finite union of one-dimensional linear sets. In particular its finiteness is decidable; if infinite, a finite arithmetic-progression description is still obtained.
+
+For ACMs, finiteness is already known (\cite[p.46]{BCS}, via standard C-monoid theory). Thus every nonempty one-dimensional linear piece output in this case has only zero periods, or equivalently any positive-period piece would contradict the known finiteness. Reading off their distinct bases computes the exact finite delta set. Emptiness decides half-factoriality. For each gap in the output one can find a witness $(v,\ell)$ satisfying (3) by Presburger model construction, or simply enumerate $v,\ell$ in increasing combined sum and use the decidable predicate until the first witness is found; termination follows from (3). For this $v$ choose the actual integer by multiplying the representative primes to these powers. Compute its complete length set by checking (2) for the finitely many integers $\ell\le\|v\|_1$. This supplies independently checkable finite witnesses for every included gap, while exclusion of every other gap is guaranteed by the effective semilinear elimination, not by a finite experimental cutoff.
+\section{Counting the distinct lengths}
+We use an elementary consequence of Presburger quantifier elimination.
+\begin{lemma}
+If $P(v,\ell)$ is Presburger with $v\in\mathbb N_0^D$, and each fiber in $\ell\in\mathbb N_0$ is contained in $[0,\sum_i v_i]$, then the graph of the function
+\[
+ m(v)=|\{\ell\ge0:P(v,\ell)\}|
+\]
+is effectively Presburger.
+\end{lemma}
+\begin{proof}
+Eliminate quantifiers into a Boolean combination of integer linear inequalities and congruences modulo fixed integers, conjoin $0\le\ell\le\sum_i v_i$, and expand into disjoint truth assignments to the finitely many atomic statements. Negated inequalities become opposite integer inequalities; congruences and their negations are dealt with by residue splitting. Let $Q$ be a common multiple of all moduli in the formula (take $1$ if none). For each of the finitely many disjoint conjunctions and each $\ell\bmod Q$, split the parameter vector into its finitely many residue classes modulo $Q$. The congruence tests then have fixed truth values, including those with arbitrary fixed integer coefficients of $\ell$.
+
+In each remaining case, inequalities with zero coefficient of $\ell$ are conditions only on $v$; each other inequality gives an upper or lower bound on $\ell$ equal to the floor or ceiling of a rational affine linear expression in $v$, with fixed positive denominator. The interval from $0$ to $\sum v_i$ guarantees bounded finite endpoints even if one sign of inequality is absent. Take the maximum lower and minimum upper bound to obtain $A(v),B(v)$. Floors and ceilings with constant denominators are Presburger functions because their graph is defined by two linear inequalities; finite min and max are also Presburger. The number of integers congruent to $r\bmod Q$ in that interval is
+\[
+ \max\left(0,\left\lfloor\frac{B(v)-r}{Q}\right\rfloor-
+             \left\lceil\frac{A(v)-r}{Q}\right\rceil+1\right).
+\]
+If the parameter conditions fail the contribution is zero. The disjoint truth assignments and residue cases guarantee no double count. All these casewise graphs and their finite sum are effectively Presburger. This proves the lemma.
+\end{proof}
+Use $P=T$ from (2). The functions $\min T(v,\cdot)$ and $\max T(v,\cdot)$ on nonempty fibers are Presburger, by asserting membership and absence of smaller or larger members. Thus so is the set
+\[
+ E=\{(A,B)\in\mathbb N_0^2:\exists v\in S,\quad m(v)\ge2,\quad
+ A=m(v)-1,\quad B=\max T(v,\cdot)-\min T(v,\cdot)\}.
+ \tag{4}
+\]
+Every pair satisfies $1\le A\le B$, and all attainable lengths densities are exactly $A/B$ for these pairs.
+\section{Rational minimization over a semilinear set}
+Compute a finite semilinear representation of $E$. For each nonempty linear piece
+\[
+ (A,B)=(a_0,b_0)+\sum_{j=1}^h n_j(a_j,b_j),\quad n_j\in\mathbb N_0,
+\]
+its base satisfies $1\le a_0\le b_0$. Since the piece lies wholly in $1\le A\le B$, each period satisfies $0\le a_j\le b_j$ (take $n_j\to\infty$ with others zero), hence periods with $b_j=0$ have $a_j=0$ and can be discarded. For positive denominators,
+\[
+ \frac{A}{B}=
+ \frac{b_0(a_0/b_0)+\sum_jn_j b_j(a_j/b_j)}
+      {b_0+\sum_jn_jb_j}.
+\]
+This is a convex combination of the finitely many rational base and period ratios. Its infimum is exactly their minimum: base ratio is attained at all coefficients zero, and each period ratio is approached by sending that coefficient alone to infinity. Taking the minimum over finitely many pieces gives the exact rational density of $M$. If this density is $u/v$ with $u,v$ nonnegative integers and $v>0$, attainment is decided by the Presburger equation $vA=uB$ in (4), and an affirmative witness is recovered exactly as in the previous section. In particular the historical equality conjecture is decidable for each global singular ACM by comparing two exact rationals.
+\section{Simple explicit family and scope}
+For orientation, consider a singular ACM where $d=\gcd(a,b)>1$ has at least two distinct prime divisors and the membership condition is just divisibility by $d$ (for example $M_{b,b}$ with such $b$). Write $d=\prod_{i=1}^e p_i^{\alpha_i}$, $e\ge2$. Here a nonunit is an atom iff at least one distinguished exponent is $<2\alpha_i$, since otherwise $d$ and $x/d$ are both nonunits. For $x\in M$ set $q=\min_i\lfloor v_{p_i}(x)/\alpha_i\rfloor$. If $q=1$ then $\mathsf L(x)=\{1\}$. If $q\ge2$, every factorization length is at most $q$. For each $2\le k\le q$ first remove $k-2$ copies of the atom $d$. The remaining integer has every distinguished exponent at least $2\alpha_i$. Split its prime valuations between two groups each satisfying the lower bounds: for one index give the first group exactly $\alpha_1$, for a different index give the second group exactly $\alpha_2$, distribute all other distinguished exponents arbitrarily with both lower bounds, and put nondistinguished factors in either group. Both groups are atoms by their respective minimal exponents. This realizes every length $2,\ldots,q$, and the original element is not itself an atom. Thus $\Delta(M)=\{1\}$ and $\operatorname{LD}(M)=1$ in this family; this elementary example illustrates the algorithm and is not claimed new.
+
+The complexity of the uniform exact algorithm can be high: the dimension includes the unit group modulo $b$ and semilinear conversion/quantifier elimination can be large. We do not assert polynomial time in $b$. We provide a complete mathematical characterization and termination argument, not software benchmark results; no experimental computations are necessary to conclude decidability. Even when the source's local explicit formulas are simpler, the method covers global cases with infinitely many atoms. In broader residue-set monoids it gives the exact semilinear delta set without assuming finiteness. It computes rational length density whenever (4) is nonempty. It does not prove universal Conjecture 4.7 across all $a,b$, or classify catenary degrees or presentations.
+
+\section{Prior gate}
+Targeted indexed literature searches December 25, 2026 for global singular ACM length density, delta sets, transfer, semilinear and Presburger algorithms returned the source papers, known finite delta-set bounds, class-semigroup transfer literature, and related extremal $p$-length work, but no matching algorithm for global exact delta sets or rational length-density computation. The direct WRS title/abstract queries \texttt{2210.01224} and \texttt{arithmetical congruence monoids delta set}, and full-text query \texttt{arithmetical congruence monoids}, all returned zero matches across 12,428 works and 12,615 indexed PDF versions. Priority remains provisional; classical Dirichlet, Presburger arithmetic, semilinear normal forms and C-monoid delta finiteness are explicitly credited.
+\begin{thebibliography}{9}
+\bibitem{BCS} P. Baginski, S. T. Chapman, G. J. Schaeffer, On the delta set of a singular arithmetical congruence monoid, Journal de Th\'eorie des Nombres de Bordeaux 20 (2008), 45--59. \url{https://doi.org/10.5802/jtnb.615}.
+\bibitem{CLMZ} S. T. Chapman, C. Liu, A. Ma, A. Zhang, On the factorization invariants of arithmetical congruence monoids, arXiv:2210.01224 (2022). \url{https://arxiv.org/abs/2210.01224}.
+\bibitem{GS} S. Ginsburg, E. H. Spanier, Semigroups, Presburger formulas, and languages, Pacific Journal of Mathematics 16 (1966), 285--296.
+\bibitem{Woods} K. Woods, Presburger arithmetic, rational generating functions, and quasi-polynomials, Journal of Symbolic Logic 80 (2015), 433--449. \url{https://arxiv.org/abs/1211.0020}.
+\end{thebibliography}
+\end{document}
