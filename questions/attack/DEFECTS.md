@@ -73,6 +73,17 @@ passed all five admission conditions and the blind reading.
   experiment and averaging over the 17 gives 0.5176 here; the entry's audit cites 0.39
   and 0.32 elsewhere. A reviewer must be told which subset and aggregation gives 0.43.
 
+## C2. The data contains the answers, and the checker cannot tell
+
+- **PAST-09** — the task's test files emit one row per cognate set per language, masking a
+  different language each time and printing all the others, so the row that withholds a
+  form sits beside a row that prints it. All 92 cognate sets of the dataset checked appear
+  in all eight rows; a system reading sibling rows scores a perfect zero. The entry's rule
+  against using the withheld forms therefore carries the whole question, and the pinned
+  scoring package cannot check it: it consumes a finished predictions file and has no
+  notion of what produced it. A checker must read the claimant's code. An entry whose score
+  a program computes can still need a person to return the verdict.
+
 ## D. The deciding party is a person, in an entry labelled for a program
 
 Eleven of the 52 compute-ready checkers name a human party. In these the human decides:

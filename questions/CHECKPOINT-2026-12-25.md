@@ -178,8 +178,45 @@ in [attack/DEFECTS.md](attack/DEFECTS.md); the shape of it:
 - The `decides` label was assigned by reading each Checker paragraph once, by one party.
   It has had none of the blind-reader treatment the entries themselves got.
 - The entries found defective have not been repaired. They are recorded, not fixed.
-- Two live attacks on specific questions were still running when this was written and are
-  not in it.
+- The `decides: program` count of 38 is an upper bound. PAST-09 is counted in it because a
+  program computes its score, but its verdict needs a person: see below.
+
+## Two questions attacked, and both bars cleared
+
+Beyond starting the checkers, two entries were attacked for real.
+
+**LAW-01 — a fall of $74,138.10.** A married couple, both aged 64, with three children
+aged 17, in Wyoming: the head earns 149,601 dollars, and a 1,000-dollar rise takes
+`household_net_income` from 199,245.91 to 125,107.80. The cause is exact in the engine's own
+variables: the ACA premium tax credit under §36B ends at 400 per cent of the federal poverty
+guideline, and 150,601 crosses the 150,600 threshold, so a credit of 74,841.60 goes to zero.
+The entry's record started empty, so its partial rung is cleared. The search covered all 51
+jurisdictions, both household shapes and all five child counts, at 1,000-dollar spacing with
+one-dollar refinement of the leading cells, and carries a bound showing only one cell could
+hold the global maximum. The age dimension is not enumerated, so the end of the record is
+not claimed. Verified four times over, the last independently of the other three.
+**Under the entry as published it earns nothing**, because the version its checker names
+cannot be installed. Record: [attack/law01/](attack/law01/).
+
+**PAST-09 — 0.2369 against a 0.2431 bar.** A per-column logistic regression over aligned
+cognate sets, differing from the task's own baseline chiefly in seeing the neighbouring
+alignment columns, scored 0.2369 in the pinned scorer's ED (NORM) column for the surprise
+partition at 10 per cent, and also beat the 2022 winner on edit distance, B-Cubed F-score
+and BLEU. The published table was reproduced to all four decimals for all ten systems
+first. Record: [attack/past09/](attack/past09/).
+
+**And the second attack found a fifth defect class.** The task's own test files contain
+every answer: the splitter emits one row per cognate set per language, masking a different
+language each time and printing all the others, so the row that withholds a form sits
+beside a row that prints it. All 92 cognate sets of the dataset checked appear in all eight
+rows. A system that reads sibling rows scores a perfect zero. The entry's clause "without
+use of the withheld forms" therefore carries the whole question — and the scoring package
+cannot check it, because it consumes a finished predictions file and has no notion of what
+produced it. **A checker must read the claimant's code.** So an entry labelled `checker: P`,
+whose score a program computes, nevertheless needs a person to return the verdict. Two
+empirical audits were run against the trap — predictions byte-identical with the solutions
+files physically absent, and identical again when each test row was scored alone — which is
+the only reason the score above can be offered at all.
 
 ## Dead ends
 

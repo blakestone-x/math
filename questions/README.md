@@ -11,8 +11,12 @@ to someone who tried to obtain the artifacts its checker names and run it. **38 
 108 are decided by a program** — not the 52 first claimed, because on 11 a person decides
 and on 3 a scoring service does. **Nineteen checkers ran.** Two cannot be run by anyone.
 One question turned out to have been answered already, sixteen times over, in the
-repository the entry cites as its own source. See
-[CHECKERS.md](CHECKERS.md) and the second checkpoint.
+repository the entry cites as its own source.
+
+Two questions were then attacked for real, and **both bars were cleared**: a fall of
+**$74,138.10** in household net income from a $1,000 pay rise, and **0.2369** against a
+0.2431 record in cognate-reflex prediction. See [CHECKERS.md](CHECKERS.md), the second
+checkpoint, and [attack/](attack/).
 
 | | |
 |---|---|
@@ -24,6 +28,8 @@ repository the entry cites as its own source. See
 | [ANSWERED.md](ANSWERED.md) | questions the audit found already answered |
 | [PRIOR.md](PRIOR.md) | the lists and checkers that already existed |
 | [CHECKERS.md](CHECKERS.md) | can each checker actually be run? all 52, tried |
+| [attack/law01/](attack/law01/) | a record: $74,138.10 lost from a $1,000 pay rise |
+| [attack/past09/](attack/past09/) | a record: 0.2369, and a benchmark that leaks its answers |
 | [CHECKPOINT-2026-12-17.md](CHECKPOINT-2026-12-17.md) | what was done, verified, and not verified |
 | [CHECKPOINT-2026-12-25.md](CHECKPOINT-2026-12-25.md) | attacking the list: what broke, and the sixth condition |
 
