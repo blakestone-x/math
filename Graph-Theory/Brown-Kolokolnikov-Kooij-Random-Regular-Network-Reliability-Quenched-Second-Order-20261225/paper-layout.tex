@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A quenched second-order reliability law for random regular networks}
+\author{Blake Stone\\Independent research, with AI assistance}
+\date{December 25, 2026}
+\setlength{\textwidth}{6.8in}\setlength{\oddsidemargin}{-0.15in}\setlength{\evensidemargin}{-0.15in}\setlength{\emergencystretch}{2em}
+\begin{document}\sloppy
+\maketitle
+\begin{abstract}
+Brown, Kolokolnikov and Kooij (Networks 84, 2024) predict a two-term asymptotic for the average number of random edge removals needed to disconnect a regular network. We rigorously justify their predicted coefficients for uniformly random simple regular graphs of every fixed degree at least three, with a vanishing relative error at the scale of the second term. The proof gives a uniform absolute reliability approximation across the entire failure-probability interval and a deterministic sufficient criterion in terms of expansion, edge connectivity and the number of short cycles. Isolated singleton and pair components are the only contributors at this precision.
+\end{abstract}
+
+\section{Statement and relationship to the source}
+Fix an integer $d\ge3$ and let $n\to\infty$ with $dn$ even. Let $G_n$ be a uniformly random labelled simple $d$-regular graph, $m=dn/2$. For a fixed $G$ let $R_G(q)$ be the probability that the graph left after independently deleting each edge with probability $q$ is connected. Let $D_G$ be the number of edges removed, uniformly in random order without replacement, until the first disconnection; take $D_G=0$ when $G$ is disconnected initially. Put $\psi(G)=\mathbb E[D_G\mid G]$. Thus the graph randomness is distinguished from the deletion randomness.
+
+Brown--Kolokolnikov--Kooij \cite{bkk}, Theorem 2.1, give the identity
+\begin{equation}
+ \psi(G)=(m+1)\int_0^1R_G(q)\,dq. \label{identity}
+\end{equation}
+Their Section 3.1 explicitly identifies the rigorous justification of an isolated-component heuristic as open. In Section 3.2, equations (3.17)--(3.18), they introduce
+\[
+ R_1(q)=(1-q^d)^n,\qquad
+ R_2(q)=(1-q^d)^n(1-(1-q)q^{2d-2})^{nd/2},
+\]
+and their equation (3.22) predicts
+\[
+ \psi_2=\tfrac12\Gamma(1/d)n^{1-1/d}
+ -\tfrac d4\Gamma(2-1/d)n^{1/d}.
+\]
+Section 4.2 checks these formulas numerically for random regular graphs. The present result turns that particular heuristic into a rigorous quenched asymptotic, with the actual little-oh error at its second-order scale. The displayed coefficients and the isolated-pair heuristic originate in \cite{bkk}, not in this paper.
+
+\begin{theorem}\label{main}
+For $a_n=n^{-1+2/d}$, uniform fixed-degree random simple regular graphs satisfy
+\begin{align}
+\sup_{0\le q\le1}|R_{G_n}(q)-R_2(q)|&=o_{\mathbb P}(a_n),\label{sup}\\
+\psi(G_n)&=\tfrac12\Gamma(1/d)n^{1-1/d}
+ -\tfrac d4\Gamma(2-1/d)n^{1/d}
+ +o_{\mathbb P}(n^{1/d}).\label{psi}
+\end{align}
+In addition, uniformly for $x$ in any fixed compact subset of $[0,\infty)$,
+\begin{equation}
+R_{G_n}(xn^{-1/d})=
+ e^{-x^d}\left(1-\tfrac d2x^{2d-2}a_n\right)
+ +o_{\mathbb P}(a_n).\label{local}
+\end{equation}
+The probability in the remainder notation is over the graph only. These conclusions hold deterministically along any graph sequence satisfying the sufficient properties stated below.
+\end{theorem}
+
+In particular, for every fixed $\rho\in(0,1)$, the unique solution $q_\rho$ of $R_{G_n}(q_\rho)=\rho$ on the event $G_n$ is connected, with $z=(-\log\rho)^{1/d}$, satisfies
+\begin{equation}
+ n^{1/d} q_\rho=z-\tfrac12 z^{d-1}a_n+o_{\mathbb P}(a_n).
+ \label{quant}
+\end{equation}
+Strict monotonicity on $(0,1)$ follows, for a connected graph on at least two vertices, by a pivotal configuration on a spanning tree; each such configuration has positive probability for interior parameters. The quantile is irrelevant on the vanishing probability event of initial disconnection.
+
+\section{Deterministic graph criteria}
+Choose a positive $h$ and an integer $K\ge3$ such that $h(K+1)>2d-2$. Say that a graph is good if its edge connectivity is at least $d$, it satisfies
+\begin{equation}
+ |\partial S|\ge h|S|\quad (1\le |S|\le n/2),
+ \label{exp}
+\end{equation}
+and it has at most $\log n$ cycles of lengths between $3$ and $K$. Here $\partial S$ is the set of edges with exactly one endpoint in $S$, and a cycle is counted without orientations or starting points. For fixed $d$, a suitable fixed $h>0$ exists so that $G_n$ is good with probability tending to one. Indeed Wormald's connectivity theorem \cite{wconn} implies $d$-vertex-connectivity and hence $d$-edge-connectivity. Friedman's second-eigenvalue theorem \cite{friedman}, in the uniform simple model, gives
+\[
+ \lambda_2\le2\sqrt{d-1}+\epsilon<d
+\]
+with probability tending to one. Testing the centered indicator of $S$ in the graph Laplacian yields
+$|\partial S|\ge(d-\lambda_2)|S|(1-|S|/n)$, so one may choose $h=(d-2\sqrt{d-1}-\epsilon)/2$. Finally, the number of cycles of every fixed length is tight by Wormald's short-cycle theorem \cite{wcycle}; Markov's inequality on the total or tightness gives the stated logarithmic bound.
+
+Fix a sufficiently large constant $A$, to be chosen below, and set
+\[
+ b_n=(A\log n/n)^{1/d},\qquad L_n=(A\log n)^{1/d}.
+\]
+All subsequent estimates are deterministic on good graphs, with constants depending only on fixed $d,h,K,A$. In particular the uniform error estimates obtained below have power slack, not merely an unspecified pointwise little-oh.
+
+\section{Larger disconnected components}
+The number of vertex subsets $S$ of cardinality $s$ connected in the induced original graph is at most $nd^{2(s-1)}$: each has a spanning tree, whose traversal from a root is a walk of $2(s-1)$ steps visiting exactly $S$. Select one such walk per set; its visited set determines $S$.
+
+Suppose the independently thinned graph is disconnected but has no component of size one or two. It has a component set $S$ with $3\le |S|\le n/2$. The original induced graph on $S$ is connected and every edge of $\partial S$ is deleted. For $s\le K$ and original induced graph a tree, $|\partial S|=(d-2)s+2$, so a union bound over these sets contributes at most $C n q^{3d-4}$. The remaining connected induced graphs of size at most $K$ contain a cycle of length at most $K$. Every such set is contained in the original graph's radius-$K$ neighborhood of one vertex of that cycle. With bounded degree and fixed $K$, each cycle allows only a bounded number of such sets. There are thus at most $C\log n$ cyclic sets, and edge connectivity gives a total probability bound $C(\log n)q^d$.
+
+For $s>K$, expansion and the traversal bound give
+\[
+ \sum_{s=K+1}^{\lfloor n/2\rfloor} nd^{2(s-1)} q^{hs}
+ \le C n q^{h(K+1)}
+\]
+uniformly for $q\le b_n$ and all sufficiently large $n$ because $d^2 b_n^h\to0$. Consequently
+\begin{equation}
+0\le\Pr(\text{no component of size one or two})-R_G(q)
+ \le C\{nq^{3d-4}+(\log n)q^d+nq^{h(K+1)}\}.
+\label{large}
+\end{equation}
+Here $n>2$ ensures a connected graph has no such small components, and the above proof is applied only for sufficiently large $n$.
+
+\section{Poisson approximation with the required precision}
+For every vertex $v$ define $I_v$ to indicate that all its incident edges are deleted. For each original edge $e=\{u,v\}$ define $J_e$ as the indicator that precisely $\{u,v\}$ forms a connected component; equivalently the edge $e$ survives and the $2d-2$ boundary edges of the pair are deleted. Their probabilities are $q^d$ and $(1-q)q^{2d-2}$, respectively. The variable
+$Z=\sum_v I_v+\sum_e J_e$ has mean
+\[
+ \mu=nq^d+\tfrac{nd}{2}(1-q)q^{2d-2}.
+\]
+Use dependency neighborhoods of events with intersecting edge sets, including the event itself. These neighborhoods have uniformly bounded size since each event uses edges incident to one or two vertices in a fixed-degree graph. Events are independent of the collection outside their neighborhoods. The Chen--Stein inequality of Arratia--Goldstein--Gordon \cite{agg} for the probability of zero gives
+\[
+ |\Pr(Z=0)-e^{-\mu}|\le b_1+b_2,
+\]
+where $b_1$ sums products of means over these neighborhoods and $b_2$ sums joint probabilities over distinct neighboring events. The case $\mu=0$ is immediate. Since $2d-2\ge d$, $b_1\le Cnq^{2d}$. To bound $b_2$, inspect every type:
+\begin{itemize}
+ \item Two distinct singleton events with overlapping edge sets share exactly the connecting edge; their joint probability is $q^{2d-1}$.
+ \item A singleton and pair sharing a vertex are incompatible. If vertex-disjoint, their boundaries share at most two edges; their joint probability is at most $q^{3d-4}\le q^{2d-1}$.
+ \item Two distinct pair events sharing a vertex are incompatible: the surviving internal edge of one is required deleted by the other. If disjoint, their boundary sets share at most four cross edges, so the joint probability is at most $q^{4d-8}$, which is at most $q^{2d-1}$ whenever $d\ge4$. For $d=3$, four cross edges would induce a $K_4$ with all four vertices saturated, contradicting original connectivity for $n>4$. Hence in the cubic case at most three edges are shared, and the joint probability is at most $q^{5}=q^{2d-1}$ too.
+\end{itemize}
+It follows that $b_2\le Cnq^{2d-1}$, and therefore
+\begin{equation}
+|\Pr(Z=0)-e^{-\mu}|\le Cnq^{2d-1}.\label{pois}
+\end{equation}
+Combining \eqref{large} and \eqref{pois}, there exists $\delta>0$ depending on the fixed parameters such that, uniformly for good graphs and $q\le b_n$,
+\begin{equation}
+|R_G(q)-e^{-\mu}|\le C n^{-1+2/d-\delta}.
+\label{power}
+\end{equation}
+Indeed the four bounds at $q=b_n$ have respective polynomial exponents $-2+4/d$, $-1$, $1-h(K+1)/d$, and $-1+1/d$. Each is strictly less than $-1+2/d$. Absorb the fixed powers of $\log n$ by shrinking $\delta$. Likewise
+$\log R_2(q)=-\mu+O(nq^{2d})$ uniformly on this interval, using $|\log(1-u)+u|\le Cu^2$ for $u\le1/2$. The exponential function has derivative at most one on $(-\infty,0]$, so \eqref{power} holds also with $R_2$ in place of $e^{-\mu}$, possibly decreasing $\delta$.
+
+\section{Uniform tail and integration}
+An independent set of at least $n/(d+1)$ vertices exists by greedy deletion of a chosen vertex and its neighbors. Their incident edge sets are disjoint. Thus for every graph here and $q\in[0,1]$, connectivity necessitates no isolated vertex in that independent set:
+\begin{equation}
+R_G(q)\le (1-q^d)^{n/(d+1)}
+ \le e^{-nq^d/(d+1)}.\label{tail}
+\end{equation}
+Both $R_2$ and $e^{-\mu}$ are bounded by $e^{-nq^d}$ as well. Taking $A$ sufficiently large, for example $A=10(d+1)$, the suprema on $q>b_n$ are $o(a_n)$, proving \eqref{sup}; their integrals on that interval are $o(n^{-1/d}a_n)$, either from the crude bound by length one times $n^{-10}$, or by change of variables. The integral error on $q\le b_n$ in \eqref{power} is at most $b_n Cn^{-1+2/d-\delta}=o(n^{-1/d}a_n)$.
+
+After substitution $q=xn^{-1/d}$, the integral is thus
+\[
+ n^{-1/d}\int_0^{L_n}e^{-x^d}
+ e^{-(d/2)x^{2d-2}a_n(1-xn^{-1/d})}\,dx
+ +o(n^{-1/d}a_n).
+\]
+Uniformly on this range, the nonnegative exponent after $e^{-x^d}$ tends uniformly to zero. Using $|e^{-u}-1+u|\le u^2/2$ for $u\ge0$, the integral correction after replacing this secondary exponential by $1-(d/2)x^{2d-2}a_n$ is bounded in absolute value by
+\[
+ Cn^{-1/d}
+ \int_0^\infty e^{-x^d}
+ [a_n^2 x^{4d-4}+a_n n^{-1/d} x^{2d-1}]\,dx
+ =o(n^{-1/d}a_n).
+\]
+The primary integral tails above $L_n$ are exponentially small in $L_n^d=A\log n$, also with the polynomial factor. Therefore
+\[
+ \int_0^1R_G(q)\,dq=
+ \tfrac1d n^{-1/d}
+ \left(\Gamma(1/d)-\tfrac d2a_n\Gamma(2-1/d)\right)
+ +o(n^{-1/d}a_n).
+\]
+The gamma integral substitution is $t=x^d$. Multiplying by $m+1=nd/2+1$ proves \eqref{psi}; the extra $1$ contributes only $O(n^{-1/d})$. Identity \eqref{identity} itself follows by conditioning on the number $k$ of removed edges: the probability that the graph remains connected equals $\Pr(D_G>k)$ for a uniformly chosen $k$-subset, and each binomial weight integrates to $1/(m+1)$. Summing gives the integer tail formula for the expectation.
+
+Expansion of the secondary exponential in \eqref{power} uniformly on any compact $x$-range gives \eqref{local}. To prove \eqref{quant}, first the strict monotonicity of the limiting survival function $e^{-x^d}$ puts $n^{1/d}q_\rho$ in any fixed neighborhood of $z$. On such a compact neighborhood the leading derivative stays bounded away from zero, so \eqref{local} and inversion give $n^{1/d}q_\rho=z+O_{\mathbb P}(a_n)$. Taylor expansion at $z$ now yields \eqref{quant}, with the sign and coefficient as claimed. All the estimates used were uniform on good graphs and goodness has probability tending to one.
+
+\section{Scope and priority}
+This is a quenched result for fixed $d\ge3$ and also applies to deterministic regular expanding sequences with the stated connectivity and short-cycle bounds. It does not assert the same coefficients for arbitrary regular graphs, an increasing-degree regime, mixed-degree networks, or a graph-averaged second-order mean without further control of exceptional graphs. Neither is it a proof of the full general dense-network question. The fixed-degree result rigorously confirms the source's predicted coefficient, not a discovery of a different coefficient. All computations in this paper are exact estimates, with no numerical certificates needed.
+
+A literature search on December 25, 2026 through indexed sources used the original title, fixed-degree random regular reliability, bond deletion connectivity threshold, isolated vertices and pair components, and second-order average reliability. In addition, a direct World Research State title/full-text search found two nearby papers of Zixuan He: WRS-P004119-v1 (December 7, DOI 10.5281/zenodo.24913655) treats Section 6 mixed degree-two/three sparse kernels and a conditioned Erd\H{o}s--R\'enyi ensemble; WRS-P004163-v1 (December 7, DOI 10.5281/zenodo.24914188) treats the deterministic dense minimum-degree regime of Section 3.1 and sharp uniform first-order error. The latter explicitly does not give the optimal second-order correction. Neither supplies this fixed-degree sparse Section 3.2 quenched second-order estimate. Credit these prior results and the original source's formulas; novelty remains provisional pending wider review.
+
+\begin{thebibliography}{9}
+\bibitem{bkk} J. I. Brown, T. Kolokolnikov, R. E. Kooij, New approximations for network reliability, \emph{Networks} 84 (2024), 51--63. \href{https://doi.org/10.1002/net.22215}{doi:10.1002/net.22215}.
+\bibitem{wconn} N. C. Wormald, The asymptotic connectivity of labelled regular graphs, \emph{J. Combin. Theory Ser. B} 31 (1981), 156--167. \href{https://doi.org/10.1016/S0095-8956(81)80021-4}{doi:10.1016/S0095-8956(81)80021-4}.
+\bibitem{wcycle} N. C. Wormald, The asymptotic distribution of short cycles in random regular graphs, \emph{J. Combin. Theory Ser. B} 31 (1981), 168--182.
+\bibitem{friedman} J. Friedman, A proof of Alon's second eigenvalue conjecture and related problems, \emph{Mem. Amer. Math. Soc.} 195 (2008), no. 910; \href{https://arxiv.org/abs/cs/0405020}{arXiv:cs/0405020}.
+\bibitem{agg} R. Arratia, L. Goldstein, L. Gordon, Two moments suffice for Poisson approximations: the Chen--Stein method, \emph{Ann. Probab.} 17 (1989), 9--25.
+\end{thebibliography}
+\end{document}

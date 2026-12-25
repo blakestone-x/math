@@ -10,6 +10,30 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: ranked selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
+## [Brown–Kolokolnikov–Kooij random regular network reliability: quenched second-order asymptotics](Graph-Theory/Brown-Kolokolnikov-Kooij-Random-Regular-Network-Reliability-Quenched-Second-Order-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate rigorous source Eq3.22 two-term reliability statistic, uniform full-q error and fixed reliability quantile correction for fixed degree d≥3. Quenched random regular graphs and deterministic expansion conditions, not annealed. Original heuristic coefficients and earlier He mixed-degree/sparse ER and dense half-degree first-order regimes credited as distinct.
+
+[Manuscript PDF](Graph-Theory/Brown-Kolokolnikov-Kooij-Random-Regular-Network-Reliability-Quenched-Second-Order-20261225/paper.pdf) · [Audit 1](Graph-Theory/Brown-Kolokolnikov-Kooij-Random-Regular-Network-Reliability-Quenched-Second-Order-20261225/AUDIT-1.md) · [Audit 2](Graph-Theory/Brown-Kolokolnikov-Kooij-Random-Regular-Network-Reliability-Quenched-Second-Order-20261225/AUDIT-2.md)
+
+## [Sonnleitner smooth-body random Hausdorff Gumbel law for all positive Hölder densities](Geometry/Sonnleitner-Smooth-Hausdorff-Gumbel-All-Positive-Holder-Densities-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate answer to broader density question for C³_+ bodies, exact implicit centering via weighted covering hazard and affine Gumbel, arbitrary minimum sets and explicit Morse–Bott correction when applicable. Prior Janson covering theorem, local homogeneous estimates and source volume conversion credited. Not polytope or unrelated Voronoi reconstruction Gumbel.
+
+[Manuscript PDF](Geometry/Sonnleitner-Smooth-Hausdorff-Gumbel-All-Positive-Holder-Densities-20261225/paper.pdf) · [Audit 1](Geometry/Sonnleitner-Smooth-Hausdorff-Gumbel-All-Positive-Holder-Densities-20261225/AUDIT-1.md) · [Audit 2](Geometry/Sonnleitner-Smooth-Hausdorff-Gumbel-All-Positive-Holder-Densities-20261225/AUDIT-2.md)
+
+## [Exact second-order loglog centering for Poisson–Voronoi Hausdorff error](Probability/Chenavier-Poisson-Voronoi-Hausdorff-Exact-Second-Order-Loglog-Centering-Tightness-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate sharp second-order tightness for homogeneous smooth K, λκH^d−((d−1)/d)logλ−((d−1)(d−2)/(2d))loglogλ, set/boundary/outward errors and bracketed binomial setting. Fixed-t exponential tails of limsup bounds; no Gumbel distribution or a.s. second-order limit. Prior sharp first-order companion credited.
+
+[Manuscript PDF](Probability/Chenavier-Poisson-Voronoi-Hausdorff-Exact-Second-Order-Loglog-Centering-Tightness-20261225/paper.pdf) · [Audit 1](Probability/Chenavier-Poisson-Voronoi-Hausdorff-Exact-Second-Order-Loglog-Centering-Tightness-20261225/AUDIT-1.md) · [Audit 2](Probability/Chenavier-Poisson-Voronoi-Hausdorff-Exact-Second-Order-Loglog-Centering-Tightness-20261225/AUDIT-2.md)
+
 ## [Sonnleitner: all-dimensional polytope Hausdorff vertex-factor limit law](Geometry/Sonnleitner-All-Dimensional-Polytope-Hausdorff-Vertex-Factor-Limit-Law-20261225/README.md)
 
 **Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
