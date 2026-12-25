@@ -1,5 +1,17 @@
 # Chronological release index
 
+## December 25 — all-order stochastic and unital quantum divisibility, stationary phase transition, and precise asymptotics (11:18 UTC)
+
+- [All-order doubly stochastic and unital quantum roots](Computer-Science/Bausch-Cubitt-All-Order-Doubly-Stochastic-Unital-Quantum-Divisibility-20261225/README.md): ∃R-complete including even orders/square roots, strictly positive rational doubly stochastic input; corresponding unital CPTP inputs have positive definite separable Choi matrices, arbitrary CPTP root automatically unital. Original NP-hardness and flag/diagonal embeddings credited; NP iff NP=∃R conditional.
+- [Hard-killing Fleming–Viot weak-rate sharpness](Probability/Cardaliaguet-et-al-Hard-Killing-Fleming-Viot-Exact-Linear-Bias-20261225/README.md): exact fixed-time first-order linear bias and nonzero interval example for CCJS Remark1.3. Prior CLT credited, no uniform exact coefficient.
+- [Projective universality under compact symmetry](Geometry/Aubrun-Lassak-Szarek-Projective-Orbit-Finite-Infinite-Symmetry-Dichotomy-20261225/README.md): exact finite/infinite symmetry dichotomy, relative genericity for finite groups, symmetric-class triangle failure and cube/ball Θ(√n). Prior Aubrun and Talia/Diderot exact polytope/P43–44/unrestricted triangle results credited, no full P45.
+- [Localized consensus sampling stationary phase](Probability/Bouillon-et-al-Localized-CBS-Stationary-Uniqueness-Gaussian-Rigidity-20261225/README.md): universal uniqueness for γ≤β, reflection-symmetric counterexamples for γ>β, exact Gaussian target rigidity under Gaussian envelope alone. Fixed K; no nonlinear time-dynamics claim.
+- [Leskelä nonmonotone temporal ordering](Probability/Leskela-Nonmonotone-Supermodular-Speed-Ordering-20261225/README.md): full finite-dimensional supermodular speed/gap ordering for explicit nonmonotone four-state chain and common-refresh class, continuous and discrete. Prior Ross workload disproof credited.
+- [Powered Catalan logarithmic asymptotics](Combinatorics/Elizalde-Powered-Catalan-Logarithmic-Bell-Asymptotics-20261225/README.md): effective Bell parameter e at error o(n/log n), Lambert-W optimization and maximum-history-label law. Earlier same-sequence counting credited; no multiplicative equivalent.
+- [Mixed periodic subsequences in nonmonotone avoidance](Combinatorics/Pinsky-All-Mixed-UpDown-Nonmonotone-Avoidance-Finite-State-20261225/README.md): exact finite-state algebraic distributions and positive L² LLN for every mixed word in four nonmonotone length-three avoidance classes, prior special constants credited.
+
+Eight audited manuscripts in coherent packages; research priority provisional, no external peer review or Lean certification.
+
 ## December 25 — exact quantum-code complexity, sharp subcubic homomorphism hardness, and functional probability (11:05 UTC)
 
 - [Exact one-shot quantum anticlique and logical transmission](Computer-Science/Delsol-Fawzi-Ramachandran-Exact-Quantum-Anticlique-Existential-Reals-Completeness-20261225/README.md): existential-real completeness for every fixed k≥2, rational flagged Kraus realization. Prior promise-gap NP-completeness credited; exact unpromised classification distinct.
