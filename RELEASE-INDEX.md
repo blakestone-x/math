@@ -1,5 +1,15 @@
 # Chronological release index
 
+### Five independently audited results in random walks, probability, statistical mechanics and combinatorics (December 25)
+
+- [Auffinger–Cable 2017 d-ary min-plus question: two exact transitions](Probability/Auffinger-Cable-Pemantle-Dary-Min-Plus-Tree-Full-Phase-Diagram-Critical-Tail-20261225/README.md): full finite/infinite phase classification, d≥3 critical survival tail k^-1/2 and linear finite-depth mean, offcritical finite law exact exponential-power tail. Two independent math audits. Binary critical prior credited; no exact scaling of diverging regimes.
+- [Angel–Balka–Peres Question 5.2: sharp reciprocal-dimension order](Probability/Angel-Balka-Peres-High-Dimensional-LIS-Brownian-Reciprocal-Dimension-Order-20261225/README.md): matching high-d almost-sure exponent bounds Θ(1/d) for centered finite diagonal covariance walks and Brownian monotone restrictions. Two independent math audits. Completes high-d vanishing-exponent clause, not exact fixed-d exponent.
+- [Allez–Bouchaud–Guionnet attractive Gaussian static log gas](Probability/Allez-Bouchaud-Guionnet-Attractive-Gaussian-LogGas-Static-AWK-Polynomial-CLT-20261225/README.md): exact normalizability threshold c>−1, AWK all-moment law a.s., joint polynomial CLT in negative c, collapsed limit as c→−1. Two math audits. Static density only, no actual SDE dynamics answer.
+- [Elizalde ordered two-block vincular patterns: universal transform and growth](Combinatorics/Elizalde-Ordered-Two-Block-Vincular-Universal-EGF-Growth-Injectivity-20261225/README.md): exact EGF, converse Wilf equivalence, all single terminal block growth variational formula and full stretched-exponential asymptotic for monotone length≥3. Prior Elizalde forward/high-low decomposition and He P001868 exact m2 base credited. No first A113226 claim. Two cold audits.
+- [Sperner coefficient-one regular bound and arbitrary polytope extension](Combinatorics/Mirzakhani-Vondrak-Coefficient-One-Alcoved-Polytope-Quantitative-Extension-20261225/README.md): only quantitative strengthening beyond He P008431, who already proved all-j order with same degree mechanism, first-choice tube and finite obstruction. Prior-corrected v2, exact alcoved q^{k−j} via TU plus general face-admissible polytope bound. Three reviews incl corrected scope; no first named conjecture resolution.
+
+All internally audited; provisional priority, no external peer review or Lean proof.
+
 ### Five audited probability/graph-theory results (December 25)
 
 - [Tulasi Ram Reddy Conjecture 1: arbitrary iid real-entry products have eventually all-real spectra](Probability/Reddy-Conjecture1-IID-Real-Matrix-Products-Moment-Free-Peneau-Corollary-20261225/README.md): explicit moment-free corollary of Péneau's recent deep Theorem1.6 via elementary exterior irreducibility and proximal support. Exponentially small failure; source atom case credited. Not a new proof of the hard random-matrix theorem. Two independent reviews.
