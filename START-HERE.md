@@ -1,5 +1,12 @@
 # Selected recent research highlights
 
+## December 25 — all-law exponential coherence and exact neutral urn boundary laws (10:22 UTC)
+
+- [Shao–Zhou full finite-variance exponential coherence](Probability/Shao-Zhou-All-Finite-Variance-Exponential-Coherence-20261225/README.md): exact almost-sure distribution-dependent first-order limit, arbitrary finite-variance iid laws including irregular heavy tails and atomic inputs, all-subset entropy feasibility and explicit quadratic-tail escaped covariance. Gaussian and methodological predecessors credited. No second-order claim.
+- [AMR weighted urn limiting law and joint boundary faces](Probability/Antunovic-Mossel-Racz-Weighted-Multidraw-Urn-Joint-Boundary-Law-20261225/README.md): certified convergent moment formula, exact common boundary-face constants and conditional Dirichlet/Beta law for deterministic weighted batches. The source linear-adoption model follows. No elementary interior-density or unimodality claim.
+
+Both passed two separate internal mathematical reconstructions. Priority provisional; no external peer review or Lean certification.
+
 ## December 25 — exact autocovariance spectral counts and sharp simplicial crossing saturation (10:19 UTC)
 
 - [Autocovariance polynomial spectral counts and limiting empirical tail](Probability/Xiao-Wu-Autocovariance-Polynomial-Spectral-Counts-LSD-Tail-20261225/README.md): the whole polynomial-rank scale below the logarithmic spectral edge, and sharp large-value decay of the square limiting empirical distribution; no Gumbel claim.
