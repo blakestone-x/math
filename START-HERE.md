@@ -1,5 +1,28 @@
 # Selected recent research highlights
 
+Independent AI-assisted mathematical research, with public proof manuscripts, exact computational certificates and verification records. **Priority remains provisional. Internal audits are not independent human peer review; Lean labels apply only to the stated checked propositions.**
+
+## Priority reading list: strongest recent candidates
+
+1. [Lattice orbit core points: two conjectures (2014, 2017)](Geometry/Ladisch-Schurmann-Herr-Rehn-Schurmann-Core-Point-Conjectures-Full-Affine-Classification-20261225/README.md) — full candidate resolutions plus affine-lattice classification; four mathematical audits, not Lean.
+2. [Minimum correspondence coloring: eventual polynomiality disproved](Graph-Theory/Kaul-Mudrock-DP-Color-Function-Eventual-Polynomiality-Projective-Plane-Counterexample-20261225/README.md) — 13-vertex witness; [every integer period](Graph-Theory/Kaul-Mudrock-DP-Color-Function-All-Integer-Eventual-Quasipolynomial-Periods-20261225/README.md), [finite-group framework](Graph-Theory/Kaul-Mudrock-DP-Finite-Holonomy-Groups-Period-Criteria-20261225/README.md), [explicit distinct constituents](Graph-Theory/Kaul-Mudrock-DP-Finite-Group-Join-All-Constituent-Polynomials-20261225/README.md). Internally mathematically audited.
+3. [Oriented chromatic roots: complex and real density](Graph-Theory/Cox-Duffy-Oriented-Chromatic-Polynomial-Real-Complex-Root-Density-20261225/formal-density/README.md) — full density and explicit decomposition certificates checked in Lean; actual coloring counts.
+4. [Complete bipartite edge-cover polynomial uniqueness (2013 Conjecture 1)](Graph-Theory/Akbari-Oboudi-Edge-Cover-Polynomial-Complete-Bipartite-Uniqueness-Conjecture1-20261225/README.md) — full mathematical candidate; [key exact Lean theorem](Graph-Theory/Akbari-Oboudi-Edge-Cover-Polynomial-Complete-Bipartite-Uniqueness-Conjecture1-20261225/formal/README.md), not full arbitrary-graph formalization.
+5. [Convex tiling averages and Steinhaus bound](Geometry/Langi-Wang-Q56-Fat-Convex-Tiling-Lower-Six-Upper-Infinite-Steinhaus-20261225/README.md) — both named disk-average questions and all convex lower-diameter tilings; nonconvex case open.
+6. [Sharp random sphere-coverage variance in every simultaneous regime](Probability/Hoehner-Kur-All-Simultaneous-Dimension-Sample-Variance-Crossover-20261225/README.md) — two independent mathematical audits; variance, not CLT or deterministic optimum.
+7. [Polyhedral difference-of-convex decomposition: counterexample and corrected criterion](Optimization/Lohne-Wagner-Polyhedral-DC-Converse-Disproof-Characterization-20261225/README.md) — actual Lean counterexample; full criterion mathematically audited.
+8. [Powered permutation conjugacy: sharp probability and fixed-subset positivity](Probability/Bouthat-Tripathi-Powered-Conjugacy-Collision-Fixed-Subset-Positivity-20261225/README.md) — exact asymptotic constants; already-known finite joint law credited.
+
+Other notable earlier candidates and the full catalog are retained below. The order is a provisional prioritization of significance, scope and evidence, not a claim of external acceptance.
+
+## Latest audited releases
+
+### New finite-group and permutation probability extensions (December 25)
+
+- [All finite-group join DP constituent polynomials pairwise distinct](Graph-Theory/Kaul-Mudrock-DP-Finite-Group-Join-All-Constituent-Polynomials-20261225/README.md) — Exact Burnside leading coefficients, stronger than least period; companion, not new named solution.
+- [Bouthat–Tripathi sharp powered-conjugacy collision and fixed-subset positivity](Probability/Bouthat-Tripathi-Powered-Conjugacy-Collision-Fixed-Subset-Positivity-20261225/README.md) — All fixed exponents and subset sizes; exact residual giant-cycle law; earlier finite law and P3–5 credited.
+
+
 ### Audited optimization and graph algorithm questions (December 25)
 
 - [Löhne–Wagner polyhedral DC converse: false, corrected criterion](Optimization/Lohne-Wagner-Polyhedral-DC-Converse-Disproof-Characterization-20261225/README.md) — Dual math audit and actual Lean checks for explicit quadratic obstruction; full face-sensitive criterion.

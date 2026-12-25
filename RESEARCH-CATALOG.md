@@ -1,5 +1,11 @@
 # Full research catalog — Blake Stone
 
+### New finite-group and permutation probability extensions (December 25)
+
+- [All finite-group join DP constituent polynomials pairwise distinct](Graph-Theory/Kaul-Mudrock-DP-Finite-Group-Join-All-Constituent-Polynomials-20261225/README.md) — Exact Burnside leading coefficients, stronger than least period; companion, not new named solution.
+- [Bouthat–Tripathi sharp powered-conjugacy collision and fixed-subset positivity](Probability/Bouthat-Tripathi-Powered-Conjugacy-Collision-Fixed-Subset-Positivity-20261225/README.md) — All fixed exponents and subset sizes; exact residual giant-cycle law; earlier finite law and P3–5 credited.
+
+
 ### Audited optimization and graph algorithm questions (December 25)
 
 - [Löhne–Wagner polyhedral DC converse: false, corrected criterion](Optimization/Lohne-Wagner-Polyhedral-DC-Converse-Disproof-Characterization-20261225/README.md) — Dual math audit and actual Lean checks for explicit quadratic obstruction; full face-sensitive criterion.
