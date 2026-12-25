@@ -1,5 +1,14 @@
 # Chronological release index
 
+## December 25 — four reviewed mathematical research packets (07:55 UTC)
+
+- [Offline LIS concavity](Combinatorics/Arlotto-Nguyen-Steele-Offline-LIS-Concavity-20261225/README.md) — Exact discrete curvature, order-invariant poset growth and exchangeable Greene invariants; online and fixed-size prior results distinguished.
+- [Generalized birthday stopping times](Probability/Generalized-Birthday-Fixed-Power-Sum-20261225/README.md) — All multiplicities: simultaneous fixed-power-sum stochastic extrema. The r=2 case is prior Tichy–Bouvrie–Mølmer; r≥3 scope assessed provisionally.
+- [All-rank conditional nearest-neighbour coverage](Probability/Chatterjee-Diaconis-Holmes-All-Rank-Coverage-20261225/README.md) — Uniform expected squared error O(k/n) per rank, O(K(1+log H)/n) simultaneously over prescribed rank sets; a substantial extension of the Aldous companion.
+- [Symmetric quantum witness spectrum](Mathematical-Physics/Champagne-Johnston-MacDonald-Pipes-Symmetric-Witness-Spectrum-20261225/README.md) — Sharp rank-one compressed partial-transpose negative inertia floor(d²/3); affirmative answer to the symmetric-supported witness question §6(f) by explicit PSD construction.
+
+All four have separate internal mathematical audits; no settled novelty or external referee acceptance is claimed.
+
 ### Modern Lean barrier Gaussian limit and all-colour crossing density (December 25)
 
 - [Normalized-exponential simplex barrier CLT and CDF](Geometry/Frieze-Pegden-Tkocz-Simplex-Random-Hull-Sharp-Gaussian-Threshold-20261225/formal/gaussian-barrier-modern/README.md): four exact Lean 4.30.0-rc1 modules independently compiled in a fresh object directory with pinned installed dependencies. Exact Euler–Mascheroni centering, actual normalized-exponential probability law and strictly positive canonical variance. [Final CDF theorem](Geometry/Frieze-Pegden-Tkocz-Simplex-Random-Hull-Sharp-Gaussian-Threshold-20261225/formal/gaussian-barrier-modern/FPTGaussianNormalized430V3.lean) · [independent replay](Geometry/Frieze-Pegden-Tkocz-Simplex-Random-Hull-Sharp-Gaussian-Threshold-20261225/formal/gaussian-barrier-modern/independent-replay.md). Not yet full geometric hull Gaussian window, closed variance π²/6−1 or fresh public wrapper build.
