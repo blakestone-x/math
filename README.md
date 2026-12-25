@@ -45,6 +45,16 @@ All mathematical proofs internally audited, priority provisional, no external pe
 
 Internal mathematical audit only; novelty provisional. No external peer review or formal verification stated.
 
+### Five audited probability/graph-theory results (December 25)
+
+- [Tulasi Ram Reddy Conjecture 1: arbitrary iid real-entry products have eventually all-real spectra](Probability/Reddy-Conjecture1-IID-Real-Matrix-Products-Moment-Free-Peneau-Corollary-20261225/README.md): explicit moment-free corollary of Péneau's recent deep Theorem1.6 via elementary exterior irreducibility and proximal support. Exponentially small failure; source atom case credited. Not a new proof of the hard random-matrix theorem. Two independent reviews.
+- [EGN uniform diffusivity and finite bridge conjecture](Probability/EGN-Constrained-Walker-Uniform-Diffusivity-Moving-Endpoint-Bridge-20261225/README.md): all moving endpoint distances, exact strictly larger variance than unconstrained for every even bridge, uniform asymptotic incl singular high slope. Known coefficient identity and Lammers fixed-deficit limit credited; two audits.
+- [Graph coupon collector uniform twin-profile and sharp quantitative stability](Graph-Theory/Deng-Wang-Coupon-Twin-Profile-Centering-Sharp-Stability-20261225/README.md): fixed d and arbitrary component sizes, loglog center, sharp sparse-defect gap and fraction limit. Prior He P004482 exact extremizer and P005026 growing-d order credited; no first extremizer claim. Two audits.
+- [Compact-polytope output moment characterization](Probability/Jacob-Thiery-Bounded-Polytope-Closed-Piece-Continuity-Output-Moment-Frontier-20261225/README.md): countable closed continuity witnesses plus mean criterion iff universal higher moments, all pointwise exponential moments; otherwise single vertex-supported law defeats all powers higher than one. Three mathematical reviews (one baseline overlap). No expected observation count claim.
+- [Uniform matroid balanced two-sided Poisson critical spectrum](Probability/Uniform-Matroid-Balanced-Two-Sided-Poisson-Critical-Gibbs-Spectrum-20261225/README.md): every nontrivial rank regime, fixed-cardinality canonical exchange spectrum not the collision-free product; conditional moments, quantiles, high/low threshold, limiting cold coefficients. Two audits; standard canonical partition and exponential spacing prior.
+
+All internally mathematically audited, provisional priority, no external peer review or Lean verification.
+
 ## Priority reading list: strongest recent candidates
 
 **Major formal milestone:** [Kalai Open Problem 9.27, actual numeric negative answer in Lean](Probability/Aldous-Fill-Kalai-Open-Problem927-Constant-Cut-Absorption-Counterexample-20261225/formal/counterexample/README.md). Author and independent source replay; no public clean-build claim.
