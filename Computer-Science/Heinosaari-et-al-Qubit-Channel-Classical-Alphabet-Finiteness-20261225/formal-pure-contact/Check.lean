@@ -1,0 +1,13 @@
+module
+public import QubitTangent
+
+#check QubitTangent.affine_ball_rank_two_pure_contact
+#check QubitTangent.affine_ball_nonlinear_contact_obstruction
+#check QubitTangent.affine_ball_tangent_contact_obstruction
+#check QubitTangent.contact_preimage_on_sphere
+#check QubitTangent.no_finite_tangent_hull
+#print axioms QubitTangent.affine_ball_rank_two_pure_contact
+#print axioms QubitTangent.affine_ball_nonlinear_contact_obstruction
+#print axioms QubitTangent.affine_ball_tangent_contact_obstruction
+#print axioms QubitTangent.contact_preimage_on_sphere
+#print axioms QubitTangent.no_finite_tangent_hull

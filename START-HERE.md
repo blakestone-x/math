@@ -1,5 +1,16 @@
 # Selected recent research highlights
 
+## December 25 — sharp rectangular random-matrix crossover, universal subsingular constant and chromatic root obstruction (11:57 UTC)
+
+- [Rectangular Ginibre products: arbitrary-array threshold and aspect-ratio crossover](Probability/Forrester-Ipsen-Rectangular-Ginibre-Products-Arbitrary-Array-Threshold-20261225/README.md): Explicit threshold functional valid for arbitrary nonnegative excess dimensions, Poisson and rare-defect Gaussian phase, logarithmic center interpolates −3/2 versus −1/2 log log N. Finite determinant prior credited, apparent source typography caveats.
+- [Sharp universal Gaussian subsingular-value constant and root-N upper rate](Linear-Algebra/Steinerberger-Quantile-Kaczmarz-Exact-Gaussian-Subsingular-Constant-20261225/README.md): Deterministic universal upper and matching random lower across all large aspect ratios; solves the three geometric questions in source §2.3. Existing sufficient corruption guarantee under corrected projection, no optimal threshold.
+- [Chromatic root matching Problem 4.2 fails under adding a matching](Graph-Theory/CFHH-Chromatic-Root-Matching-Negative-Charlier-Sharp-Edge-20261225/README.md): Explicit complete-graph-minus-matching family, sharp 2√n imaginary edge and general mesoscopic negative Charlier theorem. No dense weak convergence claim.
+- [Ordinary-rank sparse support and parameterized complexity of spectral-radius maxima](Optimization/Kjellson-Tegling-Abstract-Matrix-Spectral-Radius-Rank-Complexity-20261225/README.md): Abstract nonnegative matrix theorem, sharp support rank, XP exact and W[1]-hardness under rank, conditional complexity barrier, no system-specific analysis.
+- [Exact component observability and corrected covariance for abstract CIRFE recursion](Probability/Sahu-Jakovetic-Kar-CIRFE-Component-Observability-CLT-20261225/README.md): A5 necessary/sufficient rank and minimal row repair, exact projection limit and component CLT, counterexample to accessible arXiv/thesis consensus-residual assertion. No publisher-confirmed erratum or physical performance.
+- [Actual Lean affine-ball pure-contact obstruction](Computer-Science/Heinosaari-et-al-Qubit-Channel-Classical-Alphabet-Finiteness-20261225/formal-pure-contact/README.md): rank ≥2 geometric theorem with derived tangent and contact preimage, author fresh wrapper and importer passed 15 standard axiom reports. Independent public replay pending; not full quantum channel theorem.
+
+Five internally audited manuscripts and an actual author-compiled formal component. Priority provisional, no external reviewer acceptance.
+
 ## December 25 — Ginibre critical random-matrix law and exact ranking-law dimensions (11:48 UTC)
 
 - [Real Ginibre products: sharp logarithmic all-real threshold and Poisson window](Probability/Forrester-Ipsen-Real-Ginibre-Products-Poisson-Critical-Window-20261225/README.md): Exact critical nonreal conjugate-pair law, all moments and tails, both parities; sequential-limit and finite determinant prior credited.
