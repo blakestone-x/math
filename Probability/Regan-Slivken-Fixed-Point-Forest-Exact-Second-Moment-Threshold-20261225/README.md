@@ -1,6 +1,6 @@
 # Regan–Slivken 2019: exact second-moment threshold and all-integer hierarchy
 
-**Status:** Candidate theorem; two independent internal mathematical reviews passed. External review and research priority remain unconfirmed. Not Lean-verified.
+**Status:** Candidate theorem; two independent internal mathematical reviews passed. External review and research priority remain unconfirmed. Finite structural majorant and subset symmetrization Lean-checked in official 4.19.0; not the full moment threshold theorem. [Exact formalization scope](LEAN-SCOPE.md).
 
 Candidate complete answer to Section 6: E D² finite iff α≤1−log(3)/2, including critical boundary, plus all-integer moment hierarchy companion t_p=p∫_1∞dx/[x((1+x)^p−1)] with every p≥2 critical endpoint finite. Prior first moment known; not fractional moments or exact size tail.
 

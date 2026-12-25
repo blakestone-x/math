@@ -10,6 +10,54 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: ranked selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
+## [Distinct patterns in random permutations: exact mean, variance and joint Poisson-product limit](Discrete-Mathematics/Borras-Serrano-Distinct-Random-Permutation-Patterns-Exact-Poisson-Product-Limit-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate full solution of historical v1 Section 4 expectation and distribution questions: E X_n∼e^-2 2^n; nondegenerate multiplicative Poisson limit with variance e^-4(e^(2/9)−1), joint for proportional pattern lengths. Authors already withdrew the false lower-bound paper Mar27 2026; no novelty on disproof. Announced corrected work not located; priority provisional. Prior deletion bonds and close-pair Poisson theorem credited.
+
+[Manuscript PDF](Discrete-Mathematics/Borras-Serrano-Distinct-Random-Permutation-Patterns-Exact-Poisson-Product-Limit-20261225/paper.pdf) · [Audit 1](Discrete-Mathematics/Borras-Serrano-Distinct-Random-Permutation-Patterns-Exact-Poisson-Product-Limit-20261225/AUDIT-1.md) · [Audit 2](Discrete-Mathematics/Borras-Serrano-Distinct-Random-Permutation-Patterns-Exact-Poisson-Product-Limit-20261225/AUDIT-2.md)
+
+## [Sharp anisotropic generalized Cheeger comparison, including asymmetric energies and attainment](Geometry/Brasco-Anisotropic-Asymmetric-Generalized-Cheeger-Exact-Sharp-Constant-Attainment-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate full convex positive homogeneous anisotropic perimeter analogue of sharp Brasco comparison, reflected Wulff holes for non-even norms, general crystalline by approximation, finite-volume strictness and unbounded separated-union attainment. Prior Focardi–Gelli bounded-domain anisotropic norm capacity Γ-penalty credited; global sharp ratio distinct.
+
+[Manuscript PDF](Geometry/Brasco-Anisotropic-Asymmetric-Generalized-Cheeger-Exact-Sharp-Constant-Attainment-20261225/paper.pdf) · [Audit 1](Geometry/Brasco-Anisotropic-Asymmetric-Generalized-Cheeger-Exact-Sharp-Constant-Attainment-20261225/AUDIT-1.md) · [Audit 2](Geometry/Brasco-Anisotropic-Asymmetric-Generalized-Cheeger-Exact-Sharp-Constant-Attainment-20261225/AUDIT-2.md)
+
+## [Braunfeld–Kukla Q5.1: labeled compositions admit a first-order limit law](Discrete-Mathematics/Braunfeld-Kukla-Q51-Labeled-Compositions-Finite-Mean-Ordered-Renewal-Logical-Limit-Law-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate affirmative full labeled-composition question via exact ordered renewal conditioning and finite logical type monoid. Broader finite-mean Boltzmann sum/sequence classes sufficient, not full Q5.2 or Q5.3. Exact factorial weights and μ=2ln2.
+
+[Manuscript PDF](Discrete-Mathematics/Braunfeld-Kukla-Q51-Labeled-Compositions-Finite-Mean-Ordered-Renewal-Logical-Limit-Law-20261225/paper.pdf) · [Audit 1](Discrete-Mathematics/Braunfeld-Kukla-Q51-Labeled-Compositions-Finite-Mean-Ordered-Renewal-Logical-Limit-Law-20261225/AUDIT-1.md) · [Audit 2](Discrete-Mathematics/Braunfeld-Kukla-Q51-Labeled-Compositions-Finite-Mean-Ordered-Renewal-Logical-Limit-Law-20261225/AUDIT-2.md)
+
+## [Johnson–Schilling–Slivken Q6.3: exact uniform-child path length law](Probability/Johnson-Schilling-Slivken-Q63-Uniform-Child-Path-Exact-Length-Distribution-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate exact finite-dimensional integral PMF for uniform-child descent until leaf, every α, first coefficients and geometric tail. Independent alternate clock recursion and Mecke intensity mixture checks. No elementary named distribution or uniform-leaf claim.
+
+[Manuscript PDF](Probability/Johnson-Schilling-Slivken-Q63-Uniform-Child-Path-Exact-Length-Distribution-20261225/paper.pdf) · [Audit 1](Probability/Johnson-Schilling-Slivken-Q63-Uniform-Child-Path-Exact-Length-Distribution-20261225/AUDIT-1.md) · [Audit 2](Probability/Johnson-Schilling-Slivken-Q63-Uniform-Child-Path-Exact-Length-Distribution-20261225/AUDIT-2.md)
+
+## [Critical finite-variance Galton–Watson independence-polynomial entropy and curvature](Graph-Theory/Heilman-Critical-Finite-Variance-Galton-Watson-Quenched-Entropy-Strict-Bulk-Curvature-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate generalization of Cayley profile, all critical nondegenerate finite offspring variance with no higher moments, full compact interior strict log-concavity and exact curvature/saddlepoint entropy, exponential path gain through density1/2. Fixed k exponential impossible; proportional regime interpretation. Fang/Levit forest prefix and identical shared Fourier method prior credited; novelty beyond activity12 and deterministic profile.
+
+[Manuscript PDF](Graph-Theory/Heilman-Critical-Finite-Variance-Galton-Watson-Quenched-Entropy-Strict-Bulk-Curvature-20261225/paper.pdf) · [Audit 1](Graph-Theory/Heilman-Critical-Finite-Variance-Galton-Watson-Quenched-Entropy-Strict-Bulk-Curvature-20261225/AUDIT-1.md) · [Audit 2](Graph-Theory/Heilman-Critical-Finite-Variance-Galton-Watson-Quenched-Entropy-Strict-Bulk-Curvature-20261225/AUDIT-2.md)
+
+## [Johnson–Schilling–Slivken Q6.5: Ewens and Mallows nonuniform-root local limits](Probability/Johnson-Schilling-Slivken-Q65-Ewens-Mallows-Nonuniform-Root-Local-Limits-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate local limit for every fixed positive Ewens parameter and diffuse near-uniform Mallows scaling, plus fixed q<1 divergence and q>1 parity obstruction to a full limit, drawing on credited HMV/MSV prior. No parity-subsequence characterization, no all scaling claim. Exact deterministic comparator interval endpoint annotated.
+
+[Manuscript PDF](Probability/Johnson-Schilling-Slivken-Q65-Ewens-Mallows-Nonuniform-Root-Local-Limits-20261225/paper.pdf) · [Audit 1](Probability/Johnson-Schilling-Slivken-Q65-Ewens-Mallows-Nonuniform-Root-Local-Limits-20261225/AUDIT-1.md) · [Audit 2](Probability/Johnson-Schilling-Slivken-Q65-Ewens-Mallows-Nonuniform-Root-Local-Limits-20261225/AUDIT-2.md)
+
 ## [Brasco Remark 4.2: exact sharp generalized Cheeger comparison constant](Geometry/Brasco-Beyond-Cheeger-Remark42-Exact-Sharp-Generalized-Comparison-Constant-20261225/README.md)
 
 **Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.

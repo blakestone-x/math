@@ -10,3 +10,7 @@ Candidate negative answer in every d≥2, also under shifted interpretation; spa
 - [SHA-256 manifest](SHA256SUMS)
 
 The PDF is a typography-only build from paper-layout.tex.
+
+## Classical planar check
+
+For the isotropic planar *typical cell* (not the area-biased Crofton cell), Miles's classical result gives P(F=3)=2−π²/6≈0.355066 and E F=4; see [Hilhorst–Calka (2008), §1.2](https://arxiv.org/pdf/0802.1869#page=3). A positive-jump compound Poisson law shifted by 3 would have rate at most E(F−3)=1, hence P(F=3)≥e⁻¹≈0.367879, contradicting those classical data. This immediate isotropic planar implication is not claimed as a new result. The paper's dimension-uniform directional perturbation counterexamples and even-dimensional tail argument are separate.

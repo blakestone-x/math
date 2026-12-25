@@ -1,0 +1,17 @@
+# Independent audit — PASS, with alternative independent derivation
+
+Exact source Johnson-Schilling-Slivken-Q63-Uniform-Child-Path-Exact-Length-Distribution-Review-20261225.tex, 12,848 bytes, SHA256 fa74373133c995a51508976e5191c3d1a57af58afd77fa901abbb65ac59b1b17. I independently derived a different exact recursion before seeing this manuscript; disclose overlap but independently checked every step of the cube approach.
+
+Direct arXiv:1605.09777 p.24 Q6.3 asks uniform random downward child walk until leaf, and Section5 p.18 explicitly asks corresponding finite-permutation limiting law. Proposition5.11 and Theorem5.1(ii) give uniform higher moments of longest downward path. The source Theorem3.6 proof via finite configuration map indeed identifies oriented descendants, so finite-m path probabilities depend on finite radius and converge; moment bounds dominate all finite-walk moments.
+
+The adaptive Poisson exploration is correct: spatial row index increases monotonically at every fixed coordinate, so only never-revealed restrictions above active rows are exposed during replacement left of chosen bump; induction over the random finite partition with conditional independent Poisson remaining restrictions makes the prefix fresh even given entire prior active configurations and choice RNG. Original Poisson locations distinct almost surely, so boundaries harmless. Current configuration is Markov under annealed law, exactly discard ≤x and refresh strictly-left α PPP.
+
+The cube transfer is rigorous. Mecke on sum of uniform child weights replaces denominator by 1+N and deletes distinguished Palm bump; 1/(1+N)=∫_0^1 y^N dy. Tilt Poisson profile by y and factor exp(−(1−y)Λ), with independent replacement left of selected point; then updated profile T_{x,y}f is α left and yf right. Total transition mass integrates to 1−e^-Λ, including Λ=0. Iterate nonnegative kernel, multiply e^-Λ_m for terminal absorption. This gives exact all-m finite integral, first coefficients p0=e^-α, p1=e^-α∫_0^1(1−e^-αx)/x dx. All profiles 0≤f≤α justify geometric tail uniformly without relying on separate longest-path theorem. No gap in deterministic quadrature description or moment/TV transfer. Full distribution determined, not an elementary named law claim.
+
+Alternative exact recursion independently derived before reading source (do not duplicate paper): embed the Markov configuration in continuous time with independent Exp(1) clocks on active points; choose earliest clock, so jump chain is uniform child. For initial homogeneous PPP on [0,x], define f_n(x,t)=P(number of jumps by time t=n) and g_n(x)=P(total jumps=n). Conditional on rightmost initial point y, density α exp(−α(x−y)), its clock remains independent Exp(1) while left subsystem evolves; at its firing left is refreshed to independent PPP. Thus f_0=e^(−αx(1−e^-t)) and for n≥1
+f_n(x,t)=α∫_0^x e^(−α(x−y)(1−e^-t)) ∫_0^t e^-u Σ_{j=0}^{n−1} f_j(y,u) f_{n−1−j}(y,t−u) du dy.
+This follows from differentiating in x the rightmost decomposition of the probability generating function and solving its linear first-order equation coefficientwise. Dominated convergence as t→∞ gives
+g_n(x)=α∫_0^x e^(−α(x−y))∫_0^∞ e^-u Σ_{j=0}^{n−1} f_j(y,u)g_{n−1−j}(y)du dy,
+g_0=e^-αx. It yields g_1=e^-αx∫_0^{αx}(1−e^-v)/v dv, independently confirming the manuscript coefficient. Cube method is especially convenient because no infinite-time integral remains; alternate recurrence is useful for numerical dynamic programming.
+
+Math PASS. Priority provisional; no external or Lean review claimed.
