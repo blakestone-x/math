@@ -1,5 +1,14 @@
 # Chronological release index
 
+### Statistical factory characterization, hyperuniformity identifiability and spanning tree laws (December 25)
+
+- [Jacob–Thiéry 2015 f-factory conjecture: explicit disproof and exact characterization](Probability/Jacob-Thiery-Nonnegative-Unbiased-Factories-Exact-Characterization-20261225/README.md). Estimate 1−exp(−E X) for arbitrary nonnegative finite-mean iid inputs with expected two samples. Bounded nonconstant target contradicts the proposed positive-coefficient power-series classification; the broader proof characterizes half-lines, orthants and compact boxes. Source countable-sum closure and Paes Leme–Schneider bounded multiparameter face/residual construction explicitly credited. Unbounded-output measurable stopping model, no estimator variance or computational efficiency promise. Independent reviewer and director proof checks.
+- [Klatt–Torquato complete pore-size and local-law nonidentifiability](Geometry/Klatt-Torquato-Hyperuniformity-Exact-Finite-Window-Pore-Law-Nonidentifiability-20261225/README.md): stationary ergodic point processes with equal restrictions to every prescribed bounded-window observation, equal complete pore-size law and different long-range hyperuniformity. Two cold audits. Negative universal-identification result, not physical jamming/empirical claim.
+- [Makowiec–Salvi–Sun Question 6 low-disorder Gibbs tree energies and rank](Probability/Makowiec-Salvi-Sun-Q6-Quenched-Energy-Low-Disorder-Gibbs-Median-Rank-20261225/README.md): quenched free energy/cumulants/CLT, median Gibbs rank exponent, empirical Cramér LDP and joint Gaussian partition fluctuations. Partial Question 6 only, not diameter or all temperatures; two cold audits.
+- [Kúsz algorithm critical-order agreement](Probability/Kusz-Prim-Aldous-Broder-Critical-Order-Agreement-Adjacent-Rank-Pair-20261225/README.md): bounded-away-one upper on compact β/n³ and exact iff scale classification when combined with prior companion lower; self-contained small-ratio converse, source prior credited. Two cold audits, no critical function.
+
+All internally audited; novelty provisional and no external peer review or Lean verification claimed.
+
 ### Four independently audited results: random spanning trees, Ising reconstruction, and graph complexity (December 25)
 
 - [Kúsz Problem 2: both logarithmic threshold gaps](Probability/Kusz-Problem2-Random-Spanning-Tree-Agreement-Sharp-Temperature-Orders-20261225/README.md): Gibbs spanning tree agreement at β≫n² and stepwise Prim agreement β≫n³, matching prior lower regimes. Two claim-first cold audits and independent exact electrical checks. Critical scaling laws remain open.
