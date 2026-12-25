@@ -1,0 +1,242 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\KL}{D}
+\title{Randomized quantization in sequential decentralized detection:
+deterministic optimality in every finite alphabet, but failure of global quasiconcavity from three outputs}
+\author{Blake Stone (AI-assisted research; candidate manuscript)}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Nguyen, Wainwright and Jordan (2006/2008) asked whether randomized quantizers can improve the asymptotic sequential cost coefficient for more than two output letters. They also asked whether the global quasiconcavity used for binary alphabets extends to larger alphabets. We give affirmative deterministic optimality and a negative answer to global quasiconcavity even for three positive-probability output letters, equivalent finite-support hypotheses and equal priors. Their binary quasiconcavity lemma with nonnegative offsets yields a pairwise rounding principle without any higher-dimensional quasiconcavity assumption. The result extends to fixed-period blockwise stationary designs and arbitrary equivalent observation laws. We also answer their remaining Section 6 question by explicit infinite-class examples: all stationary binary quantizers are strictly suboptimal at small sample cost even for smooth positive densities on a connected circle. A uniform optimized-risk theorem removes the need for quantizer-uniform likelihood-ratio bounds.
+\end{abstract}
+
+\section{Source and distinctions}
+The source is X. Nguyen, M. J. Wainwright and M. I. Jordan, \emph{On optimal quantization rules for some problems in sequential decentralized detection}, arXiv:math/0608556 (2006), later published in IEEE Transactions on Information Theory (2008).
+The arXiv version, p.~6 Remark~3 following Lemma~1, explicitly conjectures that randomized quantizers cannot lower the asymptotic coefficient beyond binary outputs. Section~6 p.~14 separately asks whether the coefficient is quasiconcave for nonbinary quantizers, which would imply the desired extension of its Theorem~9. Theorem~9 concerns deterministic likelihood-ratio threshold rules; Corollary~8 concerns randomized binary rules. We distinguish these questions: the operational extension holds, whereas global quasiconcavity fails for every finite output alphabet of cardinality at least three. We credit the source Lemma~7, Eq.~(27), throughout.
+
+\section{Setting and binary lemma}
+Let $(\Omega,\mathcal F)$ carry mutually absolutely continuous probability measures $P,Q$. A randomized $K$-output quantizer is a tuple of measurable functions $k_j:\Omega\to[0,1]$, $\sum_{j=1}^K k_j=1$. Put
+\[
+p_j=\int k_j\,dP,\qquad q_j=\int k_j\,dQ,\quad
+D_0=\KL(p\|q),\quad D_1=\KL(q\|p).
+\]
+Finite output vectors have identical support, and these relative entropies are finite, with convention $0\log(0/0)=0$. Fix $c_0,c_1>0$ and $s_0,s_1\geq0$. The objective is
+\[
+G(k)=\frac{c_0}{s_0+D_0}+\frac{c_1}{s_1+D_1},
+\tag{1}
+\]
+with division by zero interpreted as $+\infty$. The source stationary coefficient has $s_0=s_1=0$ and $c_i=\pi_i$ (positive prior probabilities). In the periodic coefficient (source Eq.~(24)), the other time steps give exactly nonnegative offsets $s_i$, with $c_i=T\pi_i$ for period $T$.
+
+We invoke the source Lemma~7 (Eq.~(27)): for nonnegative constants $a_0,a_1,b_0,b_1$,
+\[
+H(u,v)=
+ \frac{a_0}{b_0+\KL(\mathrm{Ber}(u)\|\mathrm{Ber}(v))}
+ +\frac{a_1}{b_1+\KL(\mathrm{Ber}(v)\|\mathrm{Ber}(u))}
+\tag{2}
+\]
+is quasiconcave on the binary probability square. We only use its line-segment consequence: the value is at least the smaller endpoint value. When a denominator vanishes, add a positive regularization to both offsets and let it decrease to zero. All binary pairs below have identical support, so infinite relative entropy at a mismatched boundary does not arise.
+
+\section{Pairwise rounding and equality of infima}
+\begin{theorem}
+For every finite $K$, equivalent hypotheses $P,Q$ and coefficients in (1), the infimum over all randomized quantizers equals its infimum over deterministic measurable quantizers. The same conclusion holds for every fixed finite-period blockwise stationary coefficient. For finite observation space the infimum is attained.
+\end{theorem}
+\begin{proof}
+First consider kernels constant on the atoms of a finite measurable partition of the observation space. Discard atoms of zero $P$-measure (also of zero $Q$-measure). Fix an atom $E$ and two labels $i,j$ having positive conditional probabilities there. Hold all other entries fixed, but redistribute the fixed amount $k_i|_E+k_j|_E$ between $i$ and $j$. This traces a line segment. All output totals other than these two remain fixed, as do
+\[
+P_{ij}=p_i+p_j>0,\qquad Q_{ij}=q_i+q_j>0.
+\]
+Write $u=p_i/P_{ij}$ and $v=q_i/Q_{ij}$. These conditional pair probabilities trace a line segment of the binary probability square because the denominators are fixed. By the relative-entropy chain rule after merging labels $i,j$,
+\[
+D_0=L_0+P_{ij}\KL(\mathrm{Ber}(u)\|\mathrm{Ber}(v)),
+\quad
+D_1=L_1+Q_{ij}\KL(\mathrm{Ber}(v)\|\mathrm{Ber}(u)),
+\tag{3}
+\]
+where $L_0,L_1$ are fixed nonnegative relative entropies of the merged distributions. Thus (1) restricted to the redistribution is exactly (2) with
+\[
+a_0=c_0/P_{ij},\ a_1=c_1/Q_{ij},\quad
+b_0=(s_0+L_0)/P_{ij},\ b_1=(s_1+L_1)/Q_{ij}.
+\]
+One endpoint has cost no higher than the original by the credited source lemma. At either endpoint one of the two positive entries of row $E$ is zero; all other rows are unchanged. Iterate until each row has exactly one positive entry. This produces a deterministic quantizer of no greater cost.
+
+For a general measurable kernel with $G(k)<\infty$, retain only its occupied output labels, whose probabilities are strictly positive under both hypotheses. Approximate uniformly by simple kernels taking finitely many values in this same simplex. For example round the first $K-1$ coordinates down to integer multiples of $1/m$ and give the residue to the last coordinate. The integrated probabilities converge under both $P,Q$. Relative entropies and the finite cost converge by ordinary finite-dimensional continuity at the occupied probabilities. Apply the finite-partition rounding to these approximants and pass to the infimum. If all costs are infinite, equality is automatic. On finite observation spaces there are only finitely many deterministic kernels, proving attainment.
+
+For period $T$ the coefficient is
+\[
+\frac{T\pi_0}{\sum_{\ell=1}^TD_{0,\ell}}+
+\frac{T\pi_1}{\sum_{\ell=1}^TD_{1,\ell}}.
+\]
+Approximate every time kernel by a simple one as above; the coefficient converges at any finite starting value. Holding all other times fixed gives nonnegative offsets. Apply the same rounding one row of one time kernel at a time. After a finite sweep all kernels are deterministic without increasing the approximating objective. The source identifies this coefficient with leading $c\log(c^{-1})$ asymptotic risk under its stated hypotheses; we make no claim of equality for exact finite-sample risk or unrestricted adaptive designs.
+\end{proof}
+
+\section{Attainment and canonical thresholds}
+\begin{theorem}
+Assume additionally both $\KL(P\|Q)$ and $\KL(Q\|P)$ finite. Then a deterministic minimizer of (1) exists. It can be chosen as a function of likelihood ratio, assigning intervals and their boundary levels to individual labels. In the source's hypotheses, its canonical deterministic likelihood-ratio threshold conclusion (Theorem~9) thus extends to randomized quantizers. The same holds for a finite list of periodic time quantizers.
+\end{theorem}
+\begin{proof}
+Write $R=dQ/dP$, positive finite $P$-almost surely. The space of kernels is weak-star compact in $(L^\infty(P))^K$: the unit ball is compact, and each positivity and sum constraint is weak-star closed. Both $p_j=\int k_j\,dP$ and $q_j=\int Rk_j\,dP$ are continuous because $1,R\in L^1(P)$. Thus attainable output pairs form a compact finite-dimensional set.
+
+At a vanished column, relative entropies remain continuous on this set. Indeed suppose attainable $(p_j^{(n)},q_j^{(n)})\to(0,0)$, with kernels $k_j^{(n)}$. The log-sum inequality gives
+\[
+p_j^{(n)}\log(p_j^{(n)}/q_j^{(n)})
+ \leq\int k_j^{(n)}\log(1/R)\,dP.
+\]
+The positive part of $\log(1/R)$ is integrable from $\KL(P\|Q)<\infty$ and the negative part is integrable since $\log^+R\leq R$. The right side is at most
+$M p_j^{(n)}+\int_{\{\log(1/R)>M\}}\log(1/R)\,dP$.
+Let $n\to\infty$ then $M\to\infty$ to obtain upper limit zero; the lower bound $p\log(p/q)\geq-q/e$ gives lower limit zero. Reverse the roles for the other relative entropy. At nonvanishing columns use ordinary continuity. By equivalence and compactness no attainable limiting column can have only one of its two probabilities vanish. Therefore (1) is extended lower semicontinuous and has a minimum. The same holds for a finite product of time-kernel spaces.
+
+If no objective is finite, any constant deterministic rule realizes the infimum. Otherwise choose a finite minimizer. Merge labels of equal output likelihood ratios $r_j=q_j/p_j$, preserving both relative entropies; drop empty labels. The remaining ratios are positive, finite and distinct. If one label remains the rule is already deterministic. Otherwise, denote
+\[
+A=\frac{c_0}{(s_0+D_0)^2}>0,\quad
+B=\frac{c_1}{(s_1+D_1)^2}>0.
+\]
+The differential of (1), with respect to probability mass $dP(x)$ at an observation having likelihood ratio $R(x)$ and assigned to label $j$, is the affine function
+\[
+\ell_j(R(x))=(A\log r_j-A+B r_j)
++R(x)(A/r_j-B\log r_j-B).
+\tag{4}
+\]
+This follows from the partial derivatives of the two divergences. Moving a fraction $t$ of label-$j$ kernel mass to label $i$ on a measurable $E$, $0\leq t\leq1$, has derivative at zero
+\[
+\int_E k_j(x)[\ell_i(R(x))-\ell_j(R(x))]\,dP(x).
+\]
+If positive $P$-mass has $k_j>0$ and $\ell_i(R)<\ell_j(R)$, this derivative on that set is negative, contradicting minimality. The integral is finite since $R\in L^1(P)$. Thus every positive assignment is supported on minimizers of the affine functions.
+
+The intercept in (4) increases strictly and the slope decreases strictly as $r_j$ increases. Distinct ratios give distinct lines, any pair tying only at a single level. The lower envelope therefore assigns each label an interval (possibly a singleton or empty) of likelihood-ratio values, and the labels occur in increasing order of $r_j$. Randomization is confined to finitely many exact likelihood-ratio levels. On each such positive-measure level $E=\{R=t\}$ replace the conditional label probabilities by their $P$-averages; since $dQ=t\,dP$ there, this preserves both output laws. Apply the pairwise rounding argument (3) to this row until one label remains. Its assignment was already among the minimizing lines because rounding introduces no new nonzero entries in a row. Repeating on the finitely many tie levels gives a deterministic minimizer depending only on $R$, ordered in intervals and with one label on any exact boundary level.
+
+For the strict canonical threshold formulation of the source Definition~4, one may apply the original Theorem~9 to this deterministic optimizer in the source's domain, including its canonical boundary-tie convention. An alternative immediate reduction within that domain is to realize a randomized kernel as a deterministic rule on $\Omega\times[0,1]$ using an auxiliary uniform variable independent under both hypotheses. The extended likelihood ratio is still $R(x)$; a canonical deterministic threshold optimizer given by Theorem~9 for the extended experiment hence descends to $\Omega$. This alternative also makes transparent why the desired conclusion does not need the proposed higher-dimensional quasiconcavity. Unused labels are permitted (at most $K$ labels). For periodic optimization use the preceding argument at each time of a joint minimizer with the other times fixed; offsets are nonnegative and the value cannot increase.
+\end{proof}
+
+\section{Global quasiconcavity fails from three outputs}
+\begin{theorem}
+Global quasiconcavity of the stationary coefficient fails for every $K\geq3$, even with equal priors, positive output probabilities and a single finite equivalent-hypothesis experiment. Thus the binary source lemma's conclusion on this coefficient does not extend to even three outputs, despite the deterministic optimum theorem above.
+\end{theorem}
+\begin{proof}
+Take $K=3$ and small $\varepsilon>0$. Write
+\[
+p=(4\varepsilon,\varepsilon/10,1-41\varepsilon/10),\quad
+q=(\varepsilon,2\varepsilon/5,1-7\varepsilon/5),\quad
+(\tilde p,\tilde q)=(Sq,Sp),
+\]
+where $S$ swaps the first two coordinates. All entries are positive for $0<\varepsilon<10/41$. With equal priors and zero offsets the two endpoint coefficients agree, since interchanging hypotheses exchanges divergences and the coordinate swap leaves them unchanged. Let $L=\log4$. Expanding $\log(1-u\varepsilon)=-u\varepsilon+O(\varepsilon^2)$,
+\[
+\frac{\KL(p\|q)}{\varepsilon}\to a=\frac{39}{10}L-\frac{27}{10},\quad
+\frac{\KL(q\|p)}{\varepsilon}\to b=-\frac35L+\frac{27}{10}.
+\]
+Both are positive, since $4/3<L<2$. Also $a-b=(9/2)L-27/5>0$. The midpoint pair has
+\[
+\bar p=(11\varepsilon/5,11\varepsilon/20,1-11\varepsilon/4),\quad
+\bar q=S\bar p,
+\]
+and exactly
+\[
+\KL(\bar p\|\bar q)=\KL(\bar q\|\bar p)
+=\frac{33}{20}\varepsilon L=\frac{a+b}{2}\varepsilon.
+\]
+Writing $G$ for equal-prior coefficient with zero offsets,
+\[
+\varepsilon G(p,q)\to \tfrac12(a^{-1}+b^{-1})>
+\frac{2}{a+b}=\varepsilon G(\bar p,\bar q).
+\]
+Strict arithmetic-harmonic mean inequality applies since $a\ne b$. For all sufficiently small positive $\varepsilon$ the midpoint violates quasiconcavity.
+
+One explicit rational choice is $\varepsilon=1/1000$. Let $P_3=1-41\varepsilon/10$, $d=27\varepsilon/10$, $x=d/P_3$; then $q_3=P_3+d$. Using $x-x^2/2\leq\log(1+x)\leq x$,
+\[
+\KL(p\|q)/\varepsilon\leq a+\frac{729\varepsilon}{200P_3}<a+0.004,\quad
+\KL(q\|p)/\varepsilon\leq b+\frac{729\varepsilon}{100P_3}<b+0.008.
+\]
+The series $\log2=2\sum_{m\geq0}(1/3)^{2m+1}/(2m+1)$ gives $1.38<L<1.39$.
+Hence $a<2.721$, $b<1.872$, and
+\[
+\varepsilon G(p,q)>
+\frac12(1/2.725+1/1.880)>0.449
+>0.440>\frac{2}{3.3L}=\varepsilon G(\bar p,\bar q).
+\]
+The terminating-decimal comparisons reduce to rational arithmetic, with the final strict comparison using $L>1.38$.
+
+To realize these pairs in one actual experiment, let the observation space be $\{1,2,3\}^2$ with laws $P=p\otimes\tilde p$, $Q=q\otimes\tilde q$. Coordinate projections are deterministic quantizers attaining the endpoint pairs. Their equal randomized mixture produces the midpoint pair. All underlying atoms have positive probabilities under both hypotheses. Thus this is failure on the convex feasible domain of actual quantizers of one experiment, not just a product of abstract simplices. For $K>3$ split the third output coordinate in all four endpoint vectors into $K-2$ portions in the same fixed positive proportions. Relative entropies remain unchanged, and the same product-experiment construction applies.
+\end{proof}
+
+\section{Infinite continuous observation classes: strict suboptimality of every stationary rule}
+The first question in the source Section~6 (arXiv version p.~14) asks for an example with infinitely many deterministic stationary quantizer designs, none optimal. The following resolves that question even when the whole class of measurable binary quantizers is allowed, and even for positive smooth densities on a connected observation space. First we give a uniform asymptotic statement for the optimized stationary value.
+
+\begin{theorem}
+Fix equivalent observation laws $P,Q$, a finite output alphabet, positive prior probabilities $\pi_0,\pi_1$, and any nonempty class $\mathcal K$ of fixed stationary quantizers. For a stationary quantizer $k$ let $J_k^*(c)$ be the infimum of Bayesian loss $c\mathbb E N+\mathbb P(\text{wrong decision})$ over finite-expected-length sequential tests using its i.i.d.\ quantized observations. A randomized kernel uses fresh independent randomization at each observation, with only its prescribed output observed by the fusion center. Then
+\[
+\lim_{c\downarrow0}\frac{\inf_{k\in\mathcal K}J_k^*(c)}{c\log(1/c)}
+=\inf_{k\in\mathcal K}\left(\frac{\pi_0}{D_0(k)}+\frac{\pi_1}{D_1(k)}\right).
+\tag{5}
+\]
+The extended value $+\infty$ is allowed. No uniform lower bound on informative divergences or upper bound on the quantized log likelihood ratios over the entire class is needed. Consequently, for the whole finite-output class, deterministic and randomized optimized stationary risks have the same leading coefficient.
+\end{theorem}
+\begin{proof}
+For each fixed informative finite-output kernel, the log likelihood ratios of occupied outputs are bounded (possibly by a bound depending on that kernel), with nonzero drifts $D_0,D_1$ under the corresponding hypotheses. A sequential likelihood ratio test with log-likelihood boundaries $\pm L$, $L=\log(1/c)$, has type-I and type-II errors at most $e^{-L}=c$ by the likelihood ratio identity at stopping. Its expected sample sizes under the two hypotheses are at most $(L+M)/D_0$ and $(L+M)/D_1$, where $M$ is the maximal absolute log-likelihood increment of that kernel: stop first at either boundary, use the bounded overshoot and Wald's identity. Finite expectation follows, for example, by applying the positive-drift expected-sum bound to the minimum of the exit time and deterministic $n$; before exit the signed log odds is smaller than $L$ and at exit its overshoot is bounded by $M$, and then monotone convergence gives the expectation bound. This proves the upper limit in (5) by choosing any one fixed kernel with coefficient arbitrarily close to the infimum.
+
+For the lower limit, put $\alpha=P(\text{decide }1)$, $\beta=Q(\text{decide }0)$ for any test with finite expected sample size. By the stopped likelihood-ratio identity and Wald's identity, the divergence of the stopped data under hypothesis 0 relative to hypothesis 1 is $D_0\mathbb E_P N$ (decision randomization independent of the hypotheses can be included). It dominates the divergence of the final decision by data processing. Thus
+\[
+D_0\mathbb E_P N\geq
+ (1-\alpha)\log(1/\beta)-\log2,\qquad
+D_1\mathbb E_Q N\geq
+ (1-\beta)\log(1/\alpha)-\log2.
+\tag{6}
+\]
+If one divergence is zero, both are zero and no test can have error probability less than $\min(\pi_0,\pi_1)$. For an informative fixed kernel the identities apply because its occupied log likelihood ratios are bounded, even if this bound is not uniform over kernels. If a test's risk is at most $C c L$ with a fixed constant $C$, then $\alpha,\beta\leq CcL/\min(\pi_0,\pi_1)$, so both right sides of (6) are at least $(1-o(1))L$, uniformly over these tests and their quantizers. Hence the loss is at least
+\[
+(1-o(1))cL\left(\frac{\pi_0}{D_0}+\frac{\pi_1}{D_1}\right).
+\]
+If the right side infimum in (5) is finite and positive, choose $C$ larger than it and use the upper limit already obtained; arbitrary tests with higher risk cannot improve the bound, so the displayed lower estimate proves the lower limit. If that infimum is zero the lower limit is immediate. If it is infinite, no informative kernel can belong to the class: every informative equivalent finite-output pair has finite positive divergences and finite coefficient. In that case the minimum possible error is at least $\min(\pi_0,\pi_1)$, and the normalized infimum tends to infinity. This proves (5), including its extended cases.
+\end{proof}
+
+This statement concerns the optimized stationary risk. It does not assert a uniform relative expansion for every individually chosen quantizer; in particular classes allowing divergences tending to zero may contain individual rules not in the low-risk regime. It is a different useful uniform consequence for arbitrary equivalent observation laws, even those with unbounded support.
+
+\begin{theorem}
+There exist equivalent nonatomic observation laws for which, with equal priors and every sufficiently small sample cost $c>0$, a fixed deterministic period-two design has strictly smaller Bayesian loss than the infimum attainable by any stationary binary quantizer. This includes the whole infinite class of deterministic measurable quantizers as well as randomized kernels. The laws can be chosen to have strictly positive smooth densities on a circle.
+\end{theorem}
+\begin{proof}
+Start with three discrete categories, with
+\[
+P=(1/2,1/3,1/6),\qquad Q=(1/6,1/3,1/2).
+\]
+Let $\phi_A$ be the binary quantizer isolating the first category and $\phi_B$ isolate the third. Their pairs of divergences are $(a,b)$ and $(b,a)$ respectively, where
+\[
+a=\tfrac12\log(9/5),\qquad
+b=\tfrac16\log(5^5/3^6),\qquad
+a-b=\tfrac23\log(27/25)>0.
+\]
+Both are positive because the binary laws differ. The only remaining nonconstant deterministic binary partition, up to relabeling, isolates the second category and gives equal output laws (zero information). Constant quantizers are also uninformative. By the pairwise purification theorem, the best stationary coefficient over all randomized binary quantizers is therefore
+\[
+S=\tfrac12(a^{-1}+b^{-1}).
+\]
+On the nonatomic observation space $\{1,2,3\}\times[0,1]$ take the two laws above times the same independent uniform law. Every deterministic binary quantizer integrates over the uniform coordinate to a randomized kernel of the three-category experiment; the same is true for every randomized quantizer. Conversely every randomized three-category kernel can be realized there by a deterministic rule using the uniform coordinate. The attainable stationary output-law pairs are unchanged, so the best stationary coefficient is still $S$. In particular this observation space has an infinite (indeed uncountable) class of deterministic stationary binary rules, including rules with genuinely different integrated output laws.
+
+Use $\phi_A$ on odd samples and $\phi_B$ on even samples. Group samples into independent two-sample blocks, each block under hypothesis 0 having divergence $a+b$ relative to hypothesis 1 and vice versa, since emissions in a block are independent. Treat the block as one finite-valued observation costing $2c$; a sequential likelihood-ratio test on these blocks has risk at most
+\[
+\left(\frac{2}{a+b}+o(1)\right)c\log(1/c).
+\]
+This follows from the same fixed-test bounded-overshoot upper bound as above, now with sample cost $2c$, and $\log(1/(2c))/\log(1/c)\to1$. By strict arithmetic-harmonic mean inequality,
+\[
+T=\frac{2}{a+b}< S.
+\]
+Equation (5) gives a lower bound $(S-o(1))c\log(1/c)$ uniformly over all stationary binary rules. Thus for every sufficiently small $c$ the deterministic alternating design strictly improves on every stationary one.
+
+For a smooth example on a connected circle of circumference 3, identify the three categories with three adjacent unit intervals and use constant densities of the respective masses on their intervals. The within-interval observation is just the common uniform coordinate, so the same attainable output set and strict gap hold. Periodically convolve both densities with the same smooth nonnegative approximate identity; their probability densities converge in $L^1$ to the original ones. The smoothed densities remain bounded between $1/6$ and $1/2$, hence strictly positive and smooth and with likelihood ratio between $1/3$ and 3. For any binary kernel its output laws under each smoothed hypothesis differ from the original integrated outputs by at most the corresponding total variation distances, uniformly over kernels.
+
+Relative entropy is uniformly continuous on the compact set of binary probability-pairs with coordinate likelihood ratios in $[1/3,3]$ (zero columns allowed): at a vanishing column the term $p_j\log(p_j/q_j)$ tends to zero by $|\log(p_j/q_j)|\leq\log3$, and away from zero standard continuity applies. Thus the output divergences change by $o(1)$ uniformly over stationary kernels. The best stationary coefficient has lower limit at least $S$ as smoothing tends to zero: any sequence of quantizers whose coefficients stay bounded has both divergences bounded away from zero, so its coefficients differ from those of its original-experiment output pair by $o(1)$; sequences with unbounded coefficient cannot lower the infimum. On the other hand the fixed interval quantizers $\phi_A,\phi_B$ have divergences converging to their original ones, and their period-two coefficient tends to $T<S$. Choose once and for all a sufficiently small positive smoothing scale. The strict coefficient gap therefore persists for that fixed pair of smooth laws, and the preceding optimized-risk lower bound and two-sample block upper bound yield strict suboptimality of every stationary binary rule for all sufficiently small $c$. No adaptation beyond a deterministic time period is used.
+\end{proof}
+
+The credited source already gives finite-class examples and the general finite-class alternating mechanism (Lemma~2 and Theorem~3). The new statements here handle the full infinite measurable stationary class, uniform optimized-risk asymptotics without a quantizer-uniform bound, and smooth positive observation laws. The additional indexed search for the source's infinite-design question returned the original paper and adjacent literature, not an identified resolution; the original direct source-level WRS gate also returned zero. No priority guarantee is claimed.
+
+\section{Conclusion and priority}
+The desired extension holds for the asymptotic coefficient by binary pairwise rounding with merged-label offsets. The proposed proof via global quasiconcavity is false beyond binary alphabets. The algorithm is constructive on finite observation alphabets. No assertion is made about arbitrary adaptive strategies or exact finite-sample optimality.
+The first internal repository search for the exact source ID returned no match. A direct WRS search by a separate worker found no matching entry for exact 0608556, title/summary randomized quantizer sequential detection, or fulltext Nguyen Wainwright Jordan randomized quantization and randomized quantizer purification decentralized detection. Indexed searches for the exact conjecture and related phrases returned the original paper, versions, thesis and derivative summaries but no identified subsequent resolution. This is provisional and not a guarantee of priority or expert acceptance.
+\begin{thebibliography}{9}
+\bibitem{NWJ} X. Nguyen, M. J. Wainwright, and M. I. Jordan,
+\emph{On optimal quantization rules for some problems in sequential decentralized detection},
+arXiv:math/0608556 (2006); IEEE Transactions on Information Theory (2008).
+Source pp.~6, 12--14; Eq.~(27), Lemma~7, Corollary~8 and Theorem~9.
+\url{https://arxiv.org/abs/math/0608556}.
+\end{thebibliography}
+\end{document}
