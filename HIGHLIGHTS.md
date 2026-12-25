@@ -10,7 +10,9 @@ A compact reading guide to strong results and proof packages, ranked provisional
 
 ## Selected complete or clearly scoped internally audited research
 
-2. [Broadcasting DAG problems 4 and 5](Information-Theory/Makur-Mossel-Polyanskiy-Deterministic-Broadcasting-Open4-5-20261225/README.md). Deterministic constructions; the separately investigated random-network converses are not included in this release.
+**New geometry counterexample:** [Lian–Xue Conjecture 3.4](Geometry/Lian-Xue-Conjecture34-Minimal-Lattice-Covering-Interior-Tetrahedron-20261225/README.md), exact minimal lattice covering with translated tetrahedron wholly in its interior. Two internal mathematical audits and exact integer certificate; no formal claim yet.
+
+2. [Broadcasting DAG problems 4 and 5](Information-Theory/Makur-Mossel-Polyanskiy-Deterministic-Broadcasting-Open4-5-20261225/README.md). Deterministic constructions and [odd-d multiple-vertex / exact binary converse](Information-Theory/Makur-Mossel-Polyanskiy-Problems2-3-Multiple-Vertex-Reconstruction-20261225/README.md); the full-layer and sharp general even-degree questions remain separate.
 3. [Radial Coulomb–Sobolev endpoint compactness](Analysis/Bellazzini-Ghimenti-Mercuri-Moroz-VanSchaftingen-Radial-Coulomb-Sobolev-Compactness-20261225/README.md). Complete α=1 classification including exact exceptional scaling line.
 4. [Planar-grid hierarchy rank](Optimization/Rowland-Pacchiano-Weller-Sharp-Planar-Grid-Hierarchy-Rank-20261225/README.md) and [weighted planar stable-set rank](Optimization/Laurent-Sun-Weighted-Planar-Subcubic-High-Girth-Rank-20261225/README.md). Sharp unconditional asymptotic rank obstructions with bounded coefficients, including arbitrary fixed girth for the weighted result.
 5. [Curie–Weiss critical-window nonrepresentability](Probability/Forsstrom-Gantert-Steif-Critical-Curie-Weiss-Poisson-Union-Fluctuations-20261225/README.md). Exact finite-array intermediate-scale fluctuation obstruction; fixed subcritical and supercritical prior explicitly credited.

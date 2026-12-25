@@ -1,5 +1,15 @@
 # Chronological release index
 
+## December 25 — major lattice counterexample and four additional audited papers (08:27 UTC)
+
+- [Lian–Xue Conjecture 3.4, exact index-104 lattice covering counterexample](Geometry/Lian-Xue-Conjecture34-Minimal-Lattice-Covering-Interior-Tetrahedron-20261225/README.md): full-dimensional translated lattice tetrahedron entirely within an inclusion-minimal covering body, exact finite certificate and two audits. Open Formal Conjectures statement addressed; no external PR.
+- [Exact regularity radius on forest interval matrices](Optimization/Hartman-Hladik-Exact-Forest-Interval-Regularity-Radius-20261225/README.md): strongly polynomial arithmetic threshold and exact algebraic radius; source path test and Thom tools credited.
+- [Rare-repeat random walk trace and forest laws](Probability/Krivelevich-Michaeli-Rare-Repeat-Forest-Critical-Window-20261225/README.md): complete first-repeat-window forest classification and failure of source threshold invariance, with prior first-hit formula explicitly credited.
+- [Fixed-multiple-vertex reconstruction impossibility](Information-Theory/Makur-Mossel-Polyanskiy-Problems2-3-Multiple-Vertex-Reconstruction-20261225/README.md): odd-d Problem 2 and d=2 portion of Problem 3, exact source scope, now audited release version with verified provenance.
+- [Simple graph deterministic broadcasting](Information-Theory/Makur-Mossel-Polyanskiy-Simple-Graph-Deterministic-Broadcasting-20261225/README.md): distinct removal of parallel edges preserving all stated subcritical regimes, polynomial depth, bounded degree and logarithmic width; not duplicate named solution.
+
+Each paper has two separate internal mathematical audits; priority provisional, no external referee or formal claim.
+
 **New: [Selected high-value research highlights](HIGHLIGHTS.md)** (ranked, concise, linked to proof and verification records).
 
 ## December 25 — integrated Lean Gaussian-window proof and two audited packets (08:14 UTC)
