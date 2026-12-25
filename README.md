@@ -1,5 +1,7 @@
 # Math research — Blake Stone
 
+**Formal update (Cox–Duffy):** [Full oriented chromatic complex-root density, Lean 4 proof](Graph-Theory/Cox-Duffy-Oriented-Chromatic-Polynomial-Real-Complex-Root-Density-20261225/formal-density/README.md). Actual coloring-count semantics and the dense complex root set are kernel checked. Separate real-density/treewidth assertions remain mathematical at this release; priority provisional.
+
 Independent AI-assisted mathematical research, with public proof manuscripts, exact computational certificates and verification records. **Priority remains provisional. Internal audits are not independent human peer review, and Lean labels apply only to the stated checked propositions.**
 
 ## Start with these five results

@@ -1,5 +1,7 @@
 # Chronological release index
 
+**Formal update (Cox–Duffy):** [Full oriented chromatic complex-root density, Lean 4 proof](Graph-Theory/Cox-Duffy-Oriented-Chromatic-Polynomial-Real-Complex-Root-Density-20261225/formal-density/README.md). Actual coloring-count semantics and the dense complex root set are kernel checked. Separate real-density/treewidth assertions remain mathematical at this release; priority provisional.
+
 The ranked short reading guide is [START-HERE.md](START-HERE.md). The release table below grows with new audited packets; order is chronological, not a priority score. Older rows are preserved.
 
 **Blake Stone research repository — 24 December 2026.** Selected entry points for mathematicians, not a comprehensive result count or a submission. The ordering considers mathematical reach, precision of the theorem and the strength of the available verification. The repository is AI-assisted. All mathematical priority claims remain provisional; internally independent derivations and audits are not external peer review. “Lean-checked” refers only to the particular machine-checked proposition. A matching earlier theorem is credited, not counted as our original discovery; see the individual packet corrections and the [full research catalog](RESEARCH-CATALOG.md).
