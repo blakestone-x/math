@@ -1,5 +1,13 @@
 # Full research catalog — Blake Stone
 
+### Three audited packets: full Josephus midpoint conjecture, temporal closure and TASEP negative association (December 25)
+
+- [Adiceam et al. random Josephus R1, every fixed bias](Probability/Adiceam-Robertson-Shirandami-Tsokanos-Josephus-R1-All-Bias-CLT-20261225/README.md): proves c(p)=1 for all 0<p<1, and a single-population CLT with variance 9p/[4(1−p)] and convergence of all moments. R2/R3 not addressed. [PDF](Probability/Adiceam-Robertson-Shirandami-Tsokanos-Josephus-R1-All-Bias-CLT-20261225/paper.pdf).
+- [Baste et al. full-snapshot closure companion](Graph-Theory/Baste-Temporal-Zero-Forcing-Treewidth-Lifespan-FPT-20261225/full-closure-companion/README.md): explicit ordered-event DP in 2^{O(M log(M+1))} poly(input), M=(w+1)(T+1), plus separate ETH axes for the one-round model; static prior credited. [PDF](Graph-Theory/Baste-Temporal-Zero-Forcing-Treewidth-Lifespan-FPT-20261225/full-closure-companion/paper.pdf).
+- [Brändén–Leander–Visontai Q1 unit-boundary TASEP q=0](Probability/Branden-Leander-Visontai-Unit-Boundary-TASEP-CNA-20261225/README.md): conditional NA under positive external fields and arbitrary occupancy conditioning via an exact Catalan matroid projection, classical matroid results credited. No real-stability or all-q claim. [PDF](Probability/Branden-Leander-Visontai-Unit-Boundary-TASEP-CNA-20261225/paper.pdf).
+
+Separate internal mathematical audits passed; novelty provisional, no external peer review.
+
 ### Five audited papers: complexity, temporal graphs, stochastic processes and information theory (December 25)
 
 - [Baste et al. Conjecture 7.1 — temporal zero forcing](Graph-Theory/Baste-Temporal-Zero-Forcing-Treewidth-Lifespan-FPT-20261225/README.md): explicit single-exponential treewidth/lifespan optimization algorithm for the exact synchronous source model, plus full-closure variant via MSO. [PDF](Graph-Theory/Baste-Temporal-Zero-Forcing-Treewidth-Lifespan-FPT-20261225/paper.pdf).
