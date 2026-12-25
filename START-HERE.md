@@ -1,5 +1,18 @@
 # Selected recent research highlights
 
+## December 25 — Finite-perimeter covariance, robust PSD gap, joint hull laws and coverage phases (15:11 UTC)
+
+- [Finite-perimeter covariance extension and anisotropic common BV jumps](Probability/Krishnapur-Yogeshwaran-Finite-Perimeter-Covariance-BV-Jump-20261225/README.md): Resolves the stated finite-perimeter extension in the covariance-measure framework; anisotropic direction-dependent jump Gram formula, no CLT claim.
+- [Hadamard decomposition: inverse-polynomial gap hardness for every fixed PSD rank K≥2](Computer-Science/Ciaperoni-Gionis-Mannila-Hadamard-Robust-PSD-Fixed-First-Rank-Gap-20261225/README.md): Explicit inverse-polynomial max/Frobenius error separation for real or complex Hermitian PSD factors, including arbitrary positive diagonals. Earlier Reduction Research exact candidates credited; no signed-factor approximation claim.
+- [Finite critical q-Demazure joint Gaussian heights](Probability/Tikhonov-Q-Demazure-Finite-Critical-Multithreshold-Gaussian-CLT-20261225/README.md): Exact reflected multithreshold covariance and convergence of all mixed integer moments. Borodin–Gorin prior quadrant framework credited.
+- [q-Demazure finite critical anti-diagonal singular density and identifiability](Probability/Tikhonov-Q-Demazure-Critical-Antidiagonal-Identifiability-20261225/README.md): Explicit singular density and exact parameter identifiability except the reversal axis; bounded-sequence convergence criterion. Companion, not independent solve.
+- [Conditioned planar hull: joint large deviations of shape, boundary and interior](Geometry/Marckert-Morin-Joint-Empirical-Hull-Boundary-Interior-LDP-20261225/README.md): Full joint LDP and exact KL rates at all positive finite ratios, divergent ratio speed-m joint interior law. Builds on previously internally audited original named conjecture result.
+- [Arbitrary continuous positive density: weighted affine joint LDP](Geometry/Marckert-Morin-Positive-Density-Weighted-Affine-Joint-LDP-20261225/README.md): Exact exponential tilt at finite ratios and at zero/divergent ratio; no uniqueness or vanishing-density claim. Credit Ludovic Morin and Bates–Sen's anchored full-chain shape and likelihood theorems.
+- [ORdős 95: exact one-dimensional growing-ball cover-time phases](Probability/Aldous-ORDOS95-One-Dimensional-Growing-Coverage-Gumbel-Bottleneck-20261225/README.md): Gumbel for strictly positive Lipschitz density; polynomial-scale bottleneck limit for finitely many power zeros, circle and interval, deterministic/Poisson births and regularly varying radius. Restricted families, not general compact metric resolution. Hall, Hüsler and Chiu–Yin prior credited.
+- [Actual Lean finite rank-two Hadamard Matching Cut reduction](Computer-Science/Ciaperoni-Gionis-Mannila-Hadamard-Rank-Two-Matching-Cut-NP-Hardness-20261225/formal-finite-reduction/README.md): Author fresh wrapper and independent local elaboration PASS; clean public replay pending. Exact finite equivalences, not classical NP-completeness theorem itself.
+
+Seven independently internally audited papers/components plus the formal source packet, with provisional priority and no external peer review. See prior-art notes and original source distinctions.
+
 ## December 25 — All fixed Hadamard ranks, certified queue growth and exact matching (13:26 UTC)
 
 - [Hadamard decomposition: complete fixed-first-rank complexity boundary](Computer-Science/Ciaperoni-Gionis-Mannila-Hadamard-All-Fixed-First-Ranks-Buffer-Clique-20261225/README.md): For every fixed first rank K≥2 and variable second rank, strong NP-hardness, including CP correlation inputs. Rank-one tractability and all-fixed-tuple polynomial algorithms delimit the boundary.
