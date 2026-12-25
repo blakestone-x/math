@@ -1,5 +1,14 @@
 # Start here: selected mathematical results
 
+## December 25 — all-dimensional Hall local theorem, policy-independent fluctuations and two exact named problem answers (10:34 UTC)
+
+- [Hall–Khan quantitative strong local maximum](Geometry/Hall-Khan-Acute-Triangle-All-Dimensions-Strong-Local-Maximum-20261225/README.md): all-dimensional Hausdorff local optimality of the ball for acute-triangle probability, with quadratic deficit for normalized measurable shell perturbations. Khan's previously established cases credited. Global Hall remains open.
+- [All-dimensional online subsequence fluctuation law](Probability/Arlotto-Wei-Xie-All-Dimensions-Near-Optimal-CLT-20261225/README.md): CLT for every sufficiently mean-near-optimal nonanticipating fixed-horizon policy, exact variance for the optimal and explicit volume policies. Rare-abort counterexample to unconditional variance universality; one-dimensional/Poisson prior credited.
+- [Induced-path games at diameter two](Combinatorics/Costa-Almeida-Sampaio-Even-Universal-Clique-Game-Nimbers-20261225/README.md): even universal clique exact nimber invariance answers Costa–Almeida–Sampaio's fourth current concluding question on hardness; no general interval-hardness assertion. Exact checker 13,188 comparisons.
+- [Multimodal stochastic logistic operator equation](Analysis/Guo-Sowa-RandLOE-Finite-Dimensional-Interior-Ito-20261225/README.md): full finite-dimensional strict-interior analytic convergence and local Itô representation, fixed-time obstruction and almost-sure eventual exponential damping. No global continuation/physical validation.
+
+Each manuscript has two separate internal mathematical audits. Research priority provisional; no external peer review or Lean certification.
+
 ## December 25 — crossing-triangle forcing, full finite-memory walk second order and two probabilistic structural theorems (10:27 UTC)
 
 - [Wang–Wang–Yue strengthened quasirandomness question](Combinatorics/Wang-Wang-Yue-Crossing-Triangle-Same-Density-Forcing-20261225/README.md): prescribing the same edge density makes the complementary crossing-triangle test forcing, via complete at-most-four-type classification. Bare negative result credited. Independent exact sign-checkers reproduced.
