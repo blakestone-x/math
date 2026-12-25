@@ -1,0 +1,141 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The longest-increasing-subsequence cutoff for top-to-random shuffles}
+\author{Blake Stone\\Independent research, with AI assistance}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish the exact transition in the length of the longest increasing subsequence under repeated top-to-random card shuffles, answering a question of Fulman (2002). Uniform-permutation Tracy--Widom asymptotics hold exactly when the number of shuffles exceeds $\tfrac12n\log n$ by a quantity growing faster than $n^{5/6}$. In the $n^{5/6}$ window the law is the one-source Baik--Rains transition, with squared GOE distribution at its center; on the early side of a fixed order-$n$ window there is a Gaussian outlier. The main proof identifies the exact conditional shuffle statistic with a last-passage problem with a single boundary source, then de-Poissonizes both the coupon-collector time and the two point counts. Monotonicity of the statistic in the sorted suffix length gives the exact necessary-and-sufficient criterion over arbitrary deterministic shuffle schedules.
+\end{abstract}
+
+\section{Result and source}
+Start from the identity order of $n$ cards. At each top-to-random shuffle move the top card to a uniformly chosen position among all $n$ positions, independently over time. Write $L_{n,k}$ for the length of its longest strictly increasing subsequence after $k$ shuffles. Write $U_n$ for the corresponding statistic of an independent uniformly random permutation. All logarithms here are natural.
+
+Fulman \cite{fulman}, Section 7, immediately after Theorem 17 on p.192, gives an exact mixture on RSK shapes and asks how many top-to-random shuffles are needed for the longest increasing subsequence length to be close to that of a uniform permutation. His comparison with riffle shuffles in Corollary 9 is in terms of the actual limiting Tracy--Widom distribution. We answer the question in that distributional sense, and equivalently in Kolmogorov distance, not total variation of the discrete statistic or mixing of the entire permutation.
+
+We use $F_2$ and $F_1$ for the GUE and GOE Tracy--Widom distribution functions in the normalization of Baik--Rains \cite{br}. We write $G(x;w)$ for their one-source transition function, equation (3.23) of that paper. This is a continuous distribution function in $x$, analytic in $w$, satisfying
+\begin{equation}
+ G(x;0)=F_1(x)^2,\quad
+ \lim_{w\to+\infty}G(x;w)=F_2(x),\quad
+ \lim_{w\to-\infty}G(x;w)=0
+ \label{brinterp}
+\end{equation}
+for fixed $x$, by their Proposition 3.2. Furthermore $G(\cdot;w)\ne F_2$ for every finite $w$: indeed $G(x;w)=a(x,w)F_2(x)$, with $a(x,w)\to0$ as $x\to-\infty$ for fixed $w$ (their Lemma 3.1(ii), equation (3.9)), and $F_2(x)>0$ for every finite $x$. No new expression for these classical functions is claimed.
+
+\begin{theorem}\label{main}
+Let
+\[
+ W_n=\frac{k_n-\tfrac12n\log n}{2n^{5/6}}
+\]
+for a deterministic sequence of nonnegative integer shuffle counts.
+\begin{enumerate}
+\item If $W_n\to w\in\mathbb R$, then
+\[
+ \mathbb P\left(\frac{L_{n,k_n}-2\sqrt n}{n^{1/6}}\le x\right)
+ \longrightarrow G(x;w)\qquad(x\in\mathbb R).
+\]
+\item The normalized statistic converges in distribution to $F_2$ if and only if $W_n\to+\infty$. Equivalently,
+\[
+ \sup_{j\in\mathbb Z}|\mathbb P(L_{n,k_n}\le j)-\mathbb P(U_n\le j)|
+ \longrightarrow0
+ \quad\Longleftrightarrow\quad W_n\longrightarrow+\infty.
+\]
+If $W_n\to-\infty$, the normalized statistic tends to $+\infty$ in probability.
+\item For each fixed $c<0$ and $k_n=\lfloor\tfrac12n\log n+cn\rfloor$, set $a=e^{-c}>1$. Then the sharper early-window fluctuation is
+\[
+ \frac{L_{n,k_n}-(a+a^{-1})\sqrt n}
+ {\sqrt{a-a^{-1}}\ n^{1/4}}\Longrightarrow \mathcal N(0,1).
+\]
+For fixed $c>0$ the Tracy--Widom limit in part 2 holds, while for $c=0$ the limit in part 1 is $F_1^2$.
+\end{enumerate}
+\end{theorem}
+The order of $n^{5/6}$ is thus the critical window for this statistic; the number of shuffles needed for the full deck to approach stationarity is not addressed by this theorem.
+
+\section{Exact reduction to a geometric point statistic}
+Random-to-top is the inverse of top-to-random on permutation space. A sequence of independent uniform moves reversed in order has the same distribution, so the two $k$-step permutation distributions are related by inversion. The longest increasing subsequence length is unchanged by inversion: transpose the permutation graph. We may work with random-to-top.
+
+At every random-to-top move, choose a uniformly random card label from $[n]$ independently and move that card to the top. This is equivalent to choosing a uniformly random position, because given the current deck the labels form a bijection with positions. After $k$ moves, all distinct selected labels occur first in decreasing order of their most recent selection times, followed by the never-selected cards, which retain their original increasing relative order. Let $M_k$ be the number of never-selected labels in $k$ iid uniform coupon draws. Conditional on $M_k=m$, the selected labels and their ordering are uniformly distributed over all ordered lists of $n-m$ distinct labels: the coupon sequence law is invariant under every relabeling and these lists form a transitive orbit. The remaining suffix is increasing. This is also the conditional shuffle description of Diaconis--Fill--Pitman \cite{dfp} and Fulman's mixture \cite{fulman}; the argument here verifies the precise order convention needed.
+
+Take an infinite independent sequence of iid points in the open unit square and another infinite independent sequence of iid points on its open right edge $\{1\}\times(0,1)$, uniformly in the respective areas or lengths. For integers $N,M\ge0$, define $\mathcal L(N,M)$ as the maximum number of distinct points forming a coordinatewise weakly increasing sequence among the first $N$ interior points and first $M$ edge points. Almost surely all second coordinates are different and all interior first coordinates different. Sort the first coordinates of the interior points to obtain the prefix order, followed by the edge points in their increasing second-coordinate order; the labels are ranks of second coordinates among all points. The resulting permutation is uniform conditional on having its last $M$ entries increasing. Indeed the second coordinates are iid, so the set and order of prefix ranks are uniform, and suffix ranks are sorted; independence of interior first coordinates ensures the prefix arrangement is uniform. Any increasing subsequence corresponds to exactly one weakly increasing point sequence and conversely. Therefore
+\begin{equation}
+ L_{n,k}\ \stackrel d=\ \mathcal L(n-M_k,M_k),
+ \label{identity}
+\end{equation}
+where the coupon process is independent of both point arrays. Rotating the square by $180$ degrees reverses the order of any increasing sequence, preserves its length, and maps the right edge to the left edge. Thus independent Poisson counts of means $t^2$ and $a t$ in this representation give exactly the one-source Baik--Rains process (the source $\alpha_-=a$, other source zero). The quantities $\mathcal L(N,M)$ are nondecreasing in each count, and adding or deleting one point changes the maximum by at most one.
+
+A separate monotonicity at fixed total number of cards is useful. For a single uniform permutation $\pi$ on $[n]$, let $T_m\pi$ sort its last $m$ entries increasingly. Given $M_k=m$, $T_m\pi$ has precisely the conditional distribution above. Moreover, passing from $T_m\pi$ to $T_{m+1}\pi$ consists of swapping the newly adjoined entry rightwards past smaller entries of the sorted suffix, i.e. adjacent swaps that remove inversions. Such a swap cannot reduce longest increasing subsequence length: any increasing subsequence in the pre-swap permutation uses at most one of the inverted pair, and its relative order with all other entries in the subsequence is unchanged after moving that one entry past the other, unchosen entry. Hence $L(T_m\pi)$ is nondecreasing in $m$. Couple all $M_k$ by one coupon sequence independently of $\pi$, so $M_k$ is nonincreasing in $k$. It follows that for every $n$ the statistic distributions $L_{n,k}$ are stochastically nonincreasing in $k$, and each stochastically dominates $U_n$.
+
+\section{De-Poissonization of the coupon collector}
+We will work first in the regimes
+\begin{equation}
+ k=\tfrac12 n\log n+O(n),\qquad
+ \mu_n=n e^{-k/n}\asymp\sqrt n.
+ \label{regime}
+\end{equation}
+Let $T$ be an independent Poisson count with mean $k$ and run the same iid coupon sequence up to time $T$. The number of occurrences of each of the $n$ labels is then an independent Poisson variable with mean $k/n$; this follows directly by the generating function of the multinomial conditional on $T$. Thus $M_T$ has binomial law with parameters $(n,p_n)$, $p_n=e^{-k/n}$.
+
+Fix $\epsilon\in(0,1/6)$, for example $\epsilon=1/24$, and let $h_n=\lceil n^{1/2+\epsilon}\rceil$. Because $\operatorname{Var}(T)=k=O(n\log n)$, Chebyshev gives $\mathbb P(|T-k|>h_n)\to0$. For large $n$ both $k\pm h_n$ are nonnegative. Since missing counts decrease in time, on this event's complement
+\[
+ |M_k-M_T|\le M_{k-h_n}-M_{k+h_n}.
+\]
+The expectation of this upper bound (without conditioning) is
+\[
+ n(1-1/n)^{k-h_n}[1-(1-1/n)^{2h_n}]
+ \le C\sqrt n\,(h_n/n)=O(n^\epsilon).
+\]
+The initial factor bound follows from \eqref{regime} and $(1-1/n)^j\le e^{-j/n}$. Markov's inequality yields $M_k-M_T=o_{\mathbb P}(n^{1/6})$.
+
+The binomial variable $M_T$ can be coupled to a Poisson variable $B$ of mean $\mu_n$ with $\mathbb E|M_T-B|\le np_n^2=O(1)$. For completeness, in each of $n$ independent coordinates, start with $Z\sim{\rm Poisson}(p_n)$ and indicator $I=\mathbf 1_{\{Z\ge1\}}$, then augment this indicator on a zero with independent probability $(p_n-1+e^{-p_n})/e^{-p_n}$ to obtain a Bernoulli variable $J$ of mean $p_n$. This probability belongs to $[0,1]$ since $p_n\le1$ and $e^{-p_n}\ge1-p_n$. Then $\mathbb E|Z-J|\le \mathbb E(Z-I)+\mathbb E(J-I)=2(p_n-1+e^{-p_n})\le p_n^2$ by the elementary exponential Taylor bound. Sum over the coordinates. This joint construction can be glued to the original $(M_k,M_T)$ law by sampling $B$ according to the conditional coupling distribution given $M_T$. Take independent point arrays external to all these counts. We have proved
+\begin{equation}
+ |M_k-B|=o_{\mathbb P}(n^{1/6}),\qquad B\sim{\rm Poisson}(\mu_n).
+ \label{couponcoupling}
+\end{equation}
+In particular the error is also negligible at the larger scale $n^{1/4}$. This step is important on the Gaussian side, where the count fluctuation itself is not negligible and must not be replaced by a deterministic mean.
+
+\section{Independent interior count sandwich}
+By \eqref{identity} and the one-point Lipschitz estimate, replacing the boundary count $M_k$ by $B$ while keeping the interior count $n-M_k$ changes the statistic by $o_{\mathbb P}(n^{1/6})$. Let $N_\pm$ be Poisson variables of means $n\pm2 h_n$, independent of all the coupon and boundary counts and of the point arrays. Their variances are $O(n)$, so Chebyshev gives with probability tending to one $N_-\le n-h_n$ and $N_+\ge n+h_n$. Also $\mathbb E M_k=n(1-1/n)^k=O(\sqrt n)$, so $M_k\le h_n$ with probability tending to one. We obtain
+\begin{equation}
+ \mathcal L(N_-,B)\le \mathcal L(n-M_k,B)\le\mathcal L(N_+,B)
+ \label{sand}
+\end{equation}
+with probability tending to one. Here the two outside pairs consist of independent Poisson counts. Put $t_\pm=(n\pm2h_n)^{1/2}=\sqrt n+O(n^\epsilon)$.
+
+Suppose first $k=\lfloor\tfrac12 n\log n+cn\rfloor$ with a fixed real $c$. Write $a=e^{-c}$. Then $\mu_n=a\sqrt n+O(n^{-1/2})$. For each sign we can replace the outside boundary count $B$ by a Poisson variable of mean $a t_\pm$ coupled to it with mean absolute count difference $|\mu_n-a t_\pm|=O(n^\epsilon)$. Such a coupling is the usual addition of an independent Poisson variable to the one of smaller mean (or its conditional thinning version when starting with the larger one), independently of the interior count and point arrays. Thus the change in either outside statistic is $o_{\mathbb P}(n^{1/6})$. The resulting pairs are precisely the Baik--Rains one-source model with fixed source $a$, at parameter $t_\pm$.
+
+For $a<1$ and $a=1$, their Theorem 1.1(i) gives respectively $F_2$ and $F_1^2$ under center $2t_\pm$ and scale $t_\pm^{1/3}$. Since $2t_\pm-2\sqrt n=O(n^\epsilon)=o(n^{1/6})$ and $t_\pm^{1/3}/n^{1/6}\to1$, these give the same limits after the claimed normalization. For $a>1$, their Theorem 1.1(ii) gives its one-source Gaussian limit under center $(a+a^{-1})t_\pm$ and scale $\sqrt{a-a^{-1}}\,t_\pm^{1/2}$ (their normal cdf in (1.4), with the Poisson-variance normalization explained immediately after that equation). The center change $O(n^\epsilon)$ is $o(n^{1/4})$, and $t_\pm^{1/2}/n^{1/4}\to1$. Sandwich \eqref{sand}, \eqref{couponcoupling} and continuity of the limiting cdfs therefore prove the fixed-$c$ assertions.
+
+For the critical window, first take the convenient integer time
+\[
+ k=\left\lfloor \tfrac12n\log n-n\log(1-2w n^{-1/6})\right\rfloor
+\]
+for fixed $w\in\mathbb R$; the log argument is positive for large $n$. Its mean boundary count satisfies
+\[
+ \mu_n=\sqrt n-2w n^{1/3}+O(n^{-1/2}).
+\]
+For the model at $t_\pm$ use the exact critical source $a_\pm=1-2w/t_\pm^{1/3}$ from Baik--Rains Theorem 3.3(i), other source zero. Its mean boundary count is $a_\pm t_\pm=t_\pm-2w t_\pm^{2/3}$. The difference from $\mu_n$ is $O(n^\epsilon)=o(n^{1/6})$, since $t_\pm=\sqrt n+O(n^\epsilon)$ and the power $2/3$ has bounded derivative at these arguments. Couple the Poisson boundary counts by addition/thinning once again and use the Lipschitz bound. Now Theorem 3.3(i) gives the cdf $G(x;w)$ at both Poisson outside limits with normalization $2t_\pm,t_\pm^{1/3}$, yielding exactly the same limit at center $2\sqrt n$, scale $n^{1/6}$. Thus the convenient times have the asserted transition law.
+
+These times equal $\tfrac12n\log n+2w n^{5/6}+O(n^{2/3})$ by expanding the logarithm. In particular, if an arbitrary deterministic sequence has $W_n\to w$ finite, it is eventually bracketed by the two convenient times constructed with $w-\delta$ and $w+\delta$ for each fixed $\delta>0$. The stochastic monotonicity established above then bounds its limit cdf between $G(x;w-\delta)$ and $G(x;w+\delta)$. Let $\delta\downarrow0$, using continuity in $w$ (Baik--Rains equations (3.5)--(3.6) and immediately following analyticity assertion), to prove part 1 for arbitrary sequences. This avoids treating an order-$n^{1/6}$ difference in the mean boundary count by a non-negligible crude Lipschitz estimate at the critical scaling.
+
+\section{Sharpness for every shuffle schedule}
+If $W_n\to+\infty$, then for every fixed $w$ the shuffle times eventually exceed the convenient time with parameter $w$. Their normalized cdf is bounded below by that time's cdf and above by the uniform-permutation cdf, using the fixed-$n$ monotonicity coupling. Baik--Deift--Johansson \cite{bdj} gives the normalized uniform limit $F_2$, and \eqref{brinterp} gives $G(x;w)\to F_2(x)$ as $w\to+\infty$. The squeeze proves the desired limit even for arbitrarily large $k_n$.
+
+Conversely, if $W_n$ does not tend to $+\infty$ there is a subsequence with $W_n$ bounded above by a finite $w_0$. For any $w>w_0$, its normalized cdf is eventually bounded above by the cdf at the convenient time with parameter $w$. This latter limit is $G(x;w)\le F_2(x)$, the inequality also following from stochastic dominance of the uniform permutation. Since the two functions are not identical for finite $w$, strict inequality holds at some finite $x$. This excludes convergence to $F_2$ along that subsequence and establishes necessity. If $W_n\to-\infty$, apply the same comparison with every finite negative $w$ and then let $w\to-\infty$ in \eqref{brinterp}; every finite $x$ has cdf tending to zero, just the asserted divergence in probability.
+
+Finally the Kolmogorov-distance equivalence follows because weak convergence of distribution functions to the same continuous cdf is uniform over the real line, and the supremum over real $x$ for the two normalized lattice variables equals their supremum over the original integer thresholds. The converse follows by the triangle inequality and the uniform convergence of the uniform-permutation cdf. This resolves the required closeness criterion in the sense indicated by Fulman's accompanying Tracy--Widom comparison.
+
+\section{Scope and priority}
+The shuffle mixture is classical \cite{dfp,fulman}, and the limits and special functions of the boundary-source point model are entirely due to \cite{br} (with the zero-source GUE limit from \cite{bdj}). Our contribution is the explicit identification of the top-to-random shuffle statistic with the boundary model, the simultaneous count and time de-Poissonization, and the sharp necessary-and-sufficient schedule criterion including its critical window. We do not claim a new random-matrix fluctuation law; we identify which established law governs the originally asked shuffle problem. We make no assertion of total variation of the integer statistic, higher RSK rows, full-deck mixing, or other shuffling models.
+
+Indexed searches on December 25, 2026 for the original article and question, top-to-random or random-to-top longest increasing subsequence cutoff, and the Baik--Rains correspondence returned the cited primary question and earlier independent point-model results but no direct solution of this shuffle cutoff. The recent Clay et al. arXiv:2603.09008 studies fixed points, descents and inversions rather than this LIS transition. A separate direct World Research State search of title/abstract and full text on the Fulman source/title and top-to-random LIS found no matching work; this is a provisional priority assessment, not a guarantee of originality. No human peer review or Lean verification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{fulman} J. Fulman, Applications of symmetric functions to cycle and increasing subsequence structure after shuffles, \emph{J. Algebraic Combin.} 16 (2002), 165--194. \href{https://doi.org/10.1023/A:1021177012548}{doi:10.1023/A:1021177012548}; \href{https://arxiv.org/abs/math/0102176}{arXiv:math/0102176}.
+\bibitem{dfp} P. Diaconis, J. A. Fill, J. Pitman, Analysis of top to random shuffles, \emph{Combin. Probab. Comput.} 1 (1992), 135--155. \href{https://doi.org/10.1017/S0963548300000158}{doi:10.1017/S0963548300000158}.
+\bibitem{br} J. Baik, E. M. Rains, Limiting distributions for a polynuclear growth model with external sources, \emph{J. Stat. Phys.} 100 (2000), 523--541. \href{https://doi.org/10.1023/A:1018615306992}{doi:10.1023/A:1018615306992}; \href{https://arxiv.org/abs/math/0003130}{arXiv:math/0003130}.
+\bibitem{bdj} J. Baik, P. Deift, K. Johansson, On the distribution of the length of the longest increasing subsequence of random permutations, \emph{J. Amer. Math. Soc.} 12 (1999), 1119--1178. \href{https://doi.org/10.1090/S0894-0347-99-00307-0}{doi:10.1090/S0894-0347-99-00307-0}.
+\end{thebibliography}
+\end{document}

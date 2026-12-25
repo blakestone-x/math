@@ -1,0 +1,142 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Monotone random grid distances are never asymptotically Euclidean}
+\author{Blake Stone\\Independent research, with AI assistance}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Question 3 of Cai, Chen, Du, Filtser, Pettie and Skora (SoCG 2026) negatively. No independent identically distributed nonnegative edge weights can make the expected minimum over monotone grid paths asymptotically Euclidean in every direction. For any nonconstant integrable law of mean $\mu$, a family of directions approaching the horizontal axis has asymptotic cost per horizontal unit at most $\mu-c\sqrt{\alpha}$, where $\alpha$ is its slope. Moreover, there is a distribution-independent positive gap from Euclidean directional expectation, even after arbitrary rescaling. This square-root saving also proves nonconvexity of the symmetrized monotone limit set, confirming the source's numerical observation under the much more general hypothesis of finite mean. The unrestricted first-passage-percolation question is not addressed.
+\end{abstract}
+
+\section{The question}
+The source \cite{squishy}, Section 4, Question 3, asks whether there is a distribution $\mathscr D$ on nonnegative reals such that, with independent weights of law $\mathscr D$ on the undirected nearest-neighbor edges of $\mathbb Z^2$, one has
+\[
+ \mathbb E[\operatorname{monodist}_w(u,v)]
+ = (1+o(1))\|u-v\|_2
+ \qquad (\|u-v\|_2\longrightarrow\infty)
+\]
+for all pairs of vertices. Here $\operatorname{monodist}_w(u,v)$ is the minimum weighted length among all paths from $u$ to $v$ of exactly $\|u-v\|_1$ edges. In the first quadrant these paths have only east or north steps. The question is present in the 2026 conference article as well as arXiv:2507.23105v2, and the authors present numerical evidence against it. Their Lemma 12 shows that a distribution can still match the Euclidean time constant in the eight cardinal and intercardinal directions. We show that no distribution can match in all directions.
+
+\begin{theorem}\label{main}
+Let $W$ denote a nonnegative random edge weight with finite mean $\mu$ and not almost surely constant. For some $c>0$ and all sufficiently large integers $L$,
+\begin{equation}
+ \frac{\mathbb E[\operatorname{monodist}_w(0,(kL,k))]}{kL}
+ \le\mu-\frac{c}{\sqrt L}\qquad(k\ge1).
+ \label{saving}
+\end{equation}
+In contrast, the expected cost per unit along the horizontal axis equals $\mu$ exactly. Consequently Question 3 has a negative answer. The same impossibility holds in every integer dimension at least two.
+\end{theorem}
+
+\begin{proof}
+We first establish a moment bound for sums of independent weights, without assuming a second moment of $W$. Let $S_N=\sum_{i=1}^N W_i$ and $S'_N=\sum_{i=1}^N W'_i$, where the two sequences are independent copies. Since $W$ is not constant, there is a real $t$ so that $p=\Pr(W\le t)\in(0,1)$. Conditional means $u=\mathbb E[W\mid W\le t]$ and $v=\mathbb E[W\mid W>t]$ satisfy $u\le t<v$ (and are finite). Condition on all the indicators of which side of $t$ each of the $2N$ variables lies. Jensen's inequality yields
+\[
+ \mathbb E|S_N-S'_N|
+ \ge (v-u)\,\mathbb E|B_N-B'_N|,
+\]
+where $B_N,B'_N$ are independent binomial variables with parameters $(N,p)$. The normalized difference $(B_N-B'_N)/\sqrt N$ converges in law to a centered normal of variance $2p(1-p)$ by the ordinary central limit theorem. Its second moments are constant, so its absolute values are uniformly integrable. It follows that
+\[
+ \liminf_{N\to\infty}\frac{\mathbb E|S_N-S'_N|}{\sqrt N}
+ \ge 2(v-u)\sqrt{p(1-p)/\pi}>0.
+\]
+In particular there are $b>0,N_0$ such that the expectation on the left before normalization is at least $b\sqrt N$ for $N\ge N_0$. Alternatively the same order bound follows from the second and fourth moments of a sum of bounded centered Bernoulli differences and Paley--Zygmund.
+
+For a block from $(0,0)$ to $(L,1)$, consider just two paths: first take $L$ east steps and then one north step, or first take one north step and then $L$ east steps. Their edge sets are disjoint, although their start and end vertices coincide. Thus their costs are independent, distributed as $S_{L+1}$ and $S'_{L+1}$. Since $\min(x,y)=(x+y-|x-y|)/2$, their minimum has expected cost at most
+\[
+ (L+1)\mu-\tfrac b2\sqrt{L+1}
+ \le L\mu-c\sqrt L
+\]
+for all sufficiently large $L$, for example $c=b/4$. Concatenate a minimizing one of these two paths on each translated block from $(jL,j)$ to $((j+1)L,j+1)$ for $j=0,\ldots,k-1$. The concatenation is monotone and has exactly the prescribed Manhattan number of edges. All block costs have the same distribution by translation invariance (independence between blocks is not needed to bound the expectation). Hence the desired inequality \eqref{saving} follows.
+
+If any law answered Question 3 affirmatively, the unique monotone path from $(0,0)$ to $(n,0)$ would force $\mathbb E W=1$: otherwise the expected distance divided by $n$ is identically a different number, or infinite. If this law is not constant, fix a sufficiently large $L$ in \eqref{saving}, then let $k\to\infty$. The proposed Euclidean asymptotic would require that ratio to tend to $\sqrt{1+L^{-2}}>1$, but the displayed bound is strictly less than one. If the law is constant, the axis normalization forces $W=1$ and the monotone path cost from $(0,0)$ to $(n,n)$ is $2n$, not asymptotic to $\sqrt2 n$. The two alternatives exhaust all laws on nonnegative reals. In dimension $d\ge2$, a minimum-edge-count path between endpoints whose last $d-2$ coordinates are zero cannot leave that coordinate plane, so the same proof applies.
+\end{proof}
+
+\section{Shape and stronger obstruction}
+For an integer direction $z\ne0$ define the directional mean time constant
+\[
+ g(z)=\lim_{k\to\infty}\frac1k\mathbb E[\operatorname{monodist}_w(0,kz)].
+\]
+The limit exists by subadditivity along the ray (concatenation stays monotone), the translation invariance of the environment, and Fekete's lemma; it is finite for finite mean. Integer homogeneity follows directly from the definition and passing to a subsequence; it defines $g$ consistently on rational directions by $g(z/m)=g(z)/m$ for positive integral $m$. Reflection symmetry implies $g(x,y)=g(x,-y)$.
+The theorem therefore implies
+\[
+ g(1,\pm L^{-1})\le\mu-cL^{-1/2}<\mu=g(1,0).
+\]
+Since $\mu>0$ for the nonconstant nonnegative law, choose a positive rational number $r$ strictly greater than $1/\mu$ but small enough that $r(\mu-cL^{-1/2})<1$. For large enough $L$ the latter upper bound is positive. Both rational points $(r,\pm r/L)$ lie in the interior inequality $g<1$, whereas their midpoint $(r,0)$ has $g>1$. Thus the rational-direction unit set fails even rational midpoint convexity, and no convex homogeneous limiting set with these time constants can exist. This makes the nonconvexity observation of the source rigorous for every nonconstant law of finite mean. No assertion of nonconvexity is made for the constant law; that law instead has a diamond rather than a Euclidean disk.
+
+One can extend the square-root upper saving to every positive rational slope $\alpha$ sufficiently small, not just the reciprocal integers. Let $L=\lfloor1/\alpha\rfloor$ and $L+1=\lceil1/\alpha\rceil$ when the reciprocal is nonintegral. Express the rational average $1/\alpha$ as a convex combination of these two integers. In a rational-direction path using a suitably divisible number of vertical steps, concatenate the corresponding numbers of blocks with horizontal lengths $L$ and $L+1$. The expected gain totals at least $c\sqrt L$ per vertical step. Division by the total horizontal length makes the saving at least $c\alpha\sqrt L\ge(c/\sqrt2)\sqrt\alpha$ when $\alpha\le1/2$. Take the directional limit. This is a one-sided bound and not a sharp boundary expansion.
+
+\section{A distribution-independent distortion gap}
+The preceding impossibility result could in principle be compatible with arbitrarily accurate approximations by a sequence of distinct weight laws. In fact there is even a positive absolute gap. Here we give an explicit bound and an elementary proof; the numerical constant is not claimed optimal. The independent quantitative argument by a separate internal researcher, based on entropy of the set of diagonal paths and a binomial lower estimate, suggested this further question. We use a different stationary geometric comparison to strengthen that bound. The stationary geometric last-passage construction and its local product-form identity are classical; see Sepp\"al\"ainen's exposition \cite{sepp}, Section 2.2, Lemma 2.3 and Theorem 2.4 (with his parameters $q=s^2$ and $1-r=s$). We reproduce the elementary symmetric-parameter argument for completeness rather than claim the stationary machinery as new.
+
+\begin{theorem}
+For every common nonnegative iid edge-weight law, there is a direction along which the expected monotone distance divided by Euclidean distance differs asymptotically from one by at least $1/38400$. More precisely, if the common mean is positive and finite, let $g$ be the directional mean constant defined above. Then
+\[
+ \sup_{z\in\mathbb Z^2\setminus\{0\}}
+ \left|\frac{g(z)}{\|z\|_2}-1\right|
+ \ge\frac1{38400}.
+\]
+The assertion holds after any positive deterministic rescaling of the weights as well. If the mean is zero or infinite, the axis alone rules out approximation.
+\end{theorem}
+\begin{proof}
+First normalize the weights to have $\mathbb E W=1$ and put $\eta=\mathbb E(1-W)_+\in[0,1]$. We split into two regimes.
+
+If $\eta\le1/40$, for a path from $(0,0)$ to $(n,n)$ of $2n$ steps its weight is at least $2n$ minus the sum of its edge deficits $Z_e=(1-W_e)_+\in[0,1]$. Let $D_n$ be the maximum such deficit sum over the monotone paths. The function defining $D_n$ is a maximum of finitely many linear functions of the variables $Z_e$, hence it is convex separately in each of them. For a convex function on $[0,1]$, its value at $z$ is bounded above by the linear interpolation between its endpoint values. Independence and repeated conditional expectation therefore show that replacing every $Z_e$ by an independent Bernoulli variable of mean $\eta$ can only increase $\mathbb E D_n$.
+
+Orient the edges east and north and group Bernoulli variables by their destination vertex. The maximum of the two incoming Bernoulli variables at each vertex has Bernoulli law with parameter $p=2\eta-\eta^2$ and these vertex maxima are independent, since their edge sets are disjoint. One may add independent dummy edge variables when a boundary vertex has only one incoming edge within the square; this can only increase the maximum. The edge-deficit sum along any path is at most the sum of the destination-vertex maxima. Finally a Bernoulli-$p$ variable is stochastically bounded above by a geometric variable of parameter $p$, on $\{0,1,\ldots\}$ with $\Pr(G\ge k)=p^k$. Thus $\mathbb E D_n$ is no greater than the expected directed last-passage value on the square with iid geometric vertex weights of parameter $p$, excluding the origin. The case $p=0$ is immediate.
+
+For clarity, an elementary stationary comparison bounds the latter expectation without any distributional limit theorem. Write $s=\sqrt p\in(0,1)$. Increase the geometric weights on the positive coordinate axes to independent geometric variables of parameter $s$, preserving independence and retaining interior weights of parameter $s^2$. Write $F(0,0)=0$, define $F$ on the axes by summing the new axis weights, and use the maximum of the two incoming $F$ values plus the interior weight at each interior vertex. These values dominate the preceding last-passage values by pointwise monotonicity of the recurrence. Every horizontal and vertical increment of this stationary recursion has geometric parameter $s$. Here is the direct local proof. At an interior cell let $I,J$ be the increments along its bottom and left edges, with common origin the lower left vertex, and let $U$ be its independent interior weight. The increments along the top and right edges are
+\[
+ I'=U+(I-J)_+,\qquad J'=U+(J-I)_+.
+\]
+For independent geometric-$s$ variables $I,J$, their minimum has geometric parameter $s^2$ and is independent of their signed difference: for any $a,b\ge0$ with $\min(a,b)=0$, the probability of $(I,J)=(t+a,t+b)$ equals $(1-s)^2 s^{2t+a+b}$, a product of a function of $t$ and a function of $(a,b)$. Consequently replacing the minimum by a fresh independent geometric-$s^2$ variable leaves the joint law of $(I',J')$ equal to that of $(I,J)$. Initially the increments along the down-right frontier consisting of the left and bottom boundaries are independent geometric-$s$ variables. Sweep the cells one at a time, replacing a down-right corner of the frontier by the corresponding right-down corner; the new pair is independent of the other frontier increments by the local calculation and independence of the fresh interior weight. Induction over such sweeps proves the same marginal law for all increments. Therefore summing expectations along any up-right path in this stationary recurrence gives $\mathbb E F(n,n)=2n s/(1-s)$. In particular
+\[
+ \mathbb E D_n\le \frac{2ns}{1-s}.
+\]
+Since $\eta\le 1/40$, we have $p\le79/1600<4/81$ (the last strict inequality follows from $79\cdot81=6399<6400$), so $s<2/9$ and $\mathbb E D_n<4n/7$. Thus for every $n$
+\[
+ \frac{\mathbb E[\operatorname{monodist}_w(0,(n,n))]}{\sqrt2 n}
+ \ge \frac{10}{7\sqrt2}>1+\frac1{9600}.
+\tag{2}
+\]
+The last inequality also follows directly by squaring.
+
+In the other regime $\eta>1/40$, a stronger uniform form of the two-path estimate is available. For the independent symmetrized differences $W_i-W'_i$, their joint law can be represented by independent fair signs times their independent nonnegative magnitudes $Y_i=|W_i-W'_i|$, with any sign at zero. Conditional on the magnitudes, a signed sum $V=\sum_i \varepsilon_iY_i$ has $\mathbb E_\varepsilon V^2=\sum_i Y_i^2$ and $\mathbb E_\varepsilon V^4\le3(\sum_iY_i^2)^2$. H\"older interpolation implies
+\[
+ \mathbb E_\varepsilon|V|\ge
+ \frac{(\mathbb E_\varepsilon V^2)^{3/2}}{(\mathbb E_\varepsilon V^4)^{1/2}}
+ \ge\frac{1}{\sqrt3}\big(\textstyle\sum_iY_i^2\big)^{1/2}
+ \ge\frac{\sum_iY_i}{\sqrt{3N}},
+\]
+with the zero-denominator case trivial. No moment assumption on the unconditioned $Y_i$ other than finite first moment is used. Taking expectations and using Jensen conditional on $W_i$,
+\[
+ \mathbb E|S_N-S_N'|
+ \ge\sqrt{N/3}\,\mathbb E|W-W'|
+ \ge\sqrt{N/3}\,\mathbb E|W-1|
+ =2\eta\sqrt{N/3}.
+\]
+In the rectangular two-path construction of Theorem \ref{main} choose $L=19200$ and $N=L+1$. Its expected cost is at most $L+1-\eta\sqrt{(L+1)/3}<L-1$, since $(1/40)\sqrt{19200/3}=2$. Concatenation thus gives
+\[
+ \frac{g(L,1)}{\sqrt{L^2+1}}\le1-\frac1{19200}.
+\tag{3}
+\]
+Equations (2) and (3) give a uniform angular distortion gap after normalization to unit mean.
+
+For an original law of positive finite mean $\mu$, multiply all normalized directional ratios by $\mu$. Put $\delta=1/19200$. If $|\mu-1|\ge\delta/2$, the horizontal direction proves the theorem. Otherwise $1-\delta/2<\mu<1+\delta/2$. In the first case (2), the original diagonal ratio exceeds $(1-\delta/2)(1+2\delta)>1+\delta/2$. In the second case (3), the original near-axis ratio is at most $(1+\delta/2)(1-\delta)<1-\delta/2$. This proves the claimed absolute bound, including its invariance under choice of rescaling.
+\end{proof}
+
+\section{Scope and prior work}
+The source studies both unrestricted and monotone grid paths. The argument relies essentially on the fact that along the axis there is only one admissible path for the monotone problem. That fact fails for unrestricted first-passage percolation: it is not known from our argument whether an iid distribution can make the unrestricted limit shape Euclidean, nor whether the source's experimental 1 percent bound is rigorous. We make no claim concerning Question 2 or the deterministic additive-error conjectures.
+
+Martin \cite{martin} established precise square-root boundary asymptotics for directed first- and last-passage models with independent \emph{vertex} weights and suitable moment hypotheses in 2004. This important related prior gives the conceptual precedent for the boundary behavior. Here we use independent \emph{edge} weights, solve the particular expectation question with only the integrability forced by the axis, and need only two independent candidate paths in each block rather than a full boundary-limit theorem. The paper's Question 3 and Lemma 12 are distinct: the impossibility for all directions does not contradict matching exactly the eight specified directions.
+
+Indexed searches on December 25, 2026 for the original title, arXiv identifier, monotone Euclidean expected grid distances and directed edge-weight shapes yielded no exact prior answer to Question 3. A direct World Research State search by title, arXiv identifier and full text found Zixuan He's WRS-P008727-v1 (December 13, DOI 10.5281/zenodo.25145375), which treats the deterministic weak and strong additive-error conjectures of the source, not the iid monotone Question 3. Its deterministic solution is distinct. The corresponding LeftToSolve landing page was not accessible in the indexed connector, and an indexed GitHub registry search found no exact match. Research priority remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{squishy} Z. Cai, K. Chen, S. Du, A. Filtser, S. Pettie, D. Skora, The Squishy Grid Problem, \emph{42nd International Symposium on Computational Geometry (SoCG 2026)}, LIPIcs 367, Article 27. \href{https://doi.org/10.4230/LIPIcs.SoCG.2026.27}{doi:10.4230/LIPIcs.SoCG.2026.27}; \href{https://arxiv.org/abs/2507.23105v2}{arXiv:2507.23105v2}.
+\bibitem{martin} J. B. Martin, Limiting shape for directed percolation models, \emph{Ann. Probab.} 32 (2004), 2908--2937. \href{https://doi.org/10.1214/009117904000000838}{doi:10.1214/009117904000000838}.
+\bibitem{sepp} T. Sepp\"al\"ainen, \emph{Lecture Notes on the Corner Growth Model}, Section 2.2, Lemma 2.3 and Theorem 2.4. Author's notes, \href{https://people.math.wisc.edu/~tseppalainen/cornergrowth-book/ajo.pdf}{PDF}.
+\end{thebibliography}
+\end{document}

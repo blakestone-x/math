@@ -10,6 +10,46 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: ranked selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
+## [Squishy Grid Q3: uniform distortion gap for monotone stochastic embeddings](Discrete-Mathematics/Squishy-Grid-Q3-Negative-Monotone-Shape-Uniform-Gap-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed. Actual local Lean component replay passed; entire theorem not formalized.
+
+Candidate negative answer to the explicit SoCG 2026 monotone Q3, with distribution-independent positive distortion gap at least 1/38400. Restricted to iid monotone paths, not unrestricted FPP or Q2. Actual Lean checks finite disjoint paths, Bernoulli differences, moments and finite expected saving, not all asymptotic shape theory. Seppäläinen stationary LPP and earlier deterministic results credited.
+
+[Manuscript PDF](Discrete-Mathematics/Squishy-Grid-Q3-Negative-Monotone-Shape-Uniform-Gap-20261225/paper.pdf) · [Audit 1](Discrete-Mathematics/Squishy-Grid-Q3-Negative-Monotone-Shape-Uniform-Gap-20261225/AUDIT-1.md) · [Audit 2](Discrete-Mathematics/Squishy-Grid-Q3-Negative-Monotone-Shape-Uniform-Gap-20261225/AUDIT-2.md) · [Lean source](Discrete-Mathematics/Squishy-Grid-Q3-Negative-Monotone-Shape-Uniform-Gap-20261225/SquishyGridFinite.lean) · [Receipt](Discrete-Mathematics/Squishy-Grid-Q3-Negative-Monotone-Shape-Uniform-Gap-20261225/LEAN-RECEIPT.md)
+
+## [Le–Romer–Vien orbit Hilbert series: rationality and D-finiteness for at most two positive weights](Algebra/Le-Romer-Vien-Arbitrary-Multiplicities-Two-Weight-Hilbert-Rationality-D-Finiteness-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate partial answer to source Problem 6.1: all arbitrary support multiplicities with at most two distinct positive weights are D-finite; rational iff there is one positive weight type; exact n^−1/2 unequal-family asymptotic and primitive residue factor. He earlier (1,2) special case credited. General chain and algebraicity not resolved.
+
+[Manuscript PDF](Algebra/Le-Romer-Vien-Arbitrary-Multiplicities-Two-Weight-Hilbert-Rationality-D-Finiteness-20261225/paper.pdf) · [Audit 1](Algebra/Le-Romer-Vien-Arbitrary-Multiplicities-Two-Weight-Hilbert-Rationality-D-Finiteness-20261225/AUDIT-1.md) · [Audit 2](Algebra/Le-Romer-Vien-Arbitrary-Multiplicities-Two-Weight-Hilbert-Rationality-D-Finiteness-20261225/AUDIT-2.md)
+
+## [Fulman’s 2002 shuffle question: exact longest-increasing-subsequence cutoff](Probability/Fulman-Top-To-Random-LIS-Sharp-Cutoff-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate full distributional answer to Fulman’s explicit question on top-to-random shuffle LIS: necessary and sufficient schedule criterion (k−(n/2)log n)/n^(5/6)→+∞ for uniform LIS Kolmogorov convergence. Critical Baik–Rains profile (GOE² at center), Gaussian early regime, exact stochastic coupling; classical limit distributions credited. Not a full-deck or total variation cutoff.
+
+[Manuscript PDF](Probability/Fulman-Top-To-Random-LIS-Sharp-Cutoff-20261225/paper.pdf) · [Audit 1](Probability/Fulman-Top-To-Random-LIS-Sharp-Cutoff-20261225/AUDIT-1.md) · [Audit 2](Probability/Fulman-Top-To-Random-LIS-Sharp-Cutoff-20261225/AUDIT-2.md)
+
+## [Mukhamedov–Embong Conjecture 6.7: regular quadratic stochastic operators can have singular path laws](Probability/Mukhamedov-Embong-Regular-QSO-Conjecture67-Path-Law-Singularity-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed. Actual local Lean component replay passed; entire theorem not formalized.
+
+Candidate counterexamples to the stated conjecture, including strictly positive two-state regular example with common interior attractor, complete positive two-state classification, and b-bistochastic counterexample family. Deterministic regularity, phase asymptotics and rare-coordinate dynamics have actual Lean formal components; stochastic KL martingale and infinite path-law arguments are not formalized.
+
+[Manuscript PDF](Probability/Mukhamedov-Embong-Regular-QSO-Conjecture67-Path-Law-Singularity-20261225/paper.pdf) · [Audit 1](Probability/Mukhamedov-Embong-Regular-QSO-Conjecture67-Path-Law-Singularity-20261225/AUDIT-1.md) · [Audit 2](Probability/Mukhamedov-Embong-Regular-QSO-Conjecture67-Path-Law-Singularity-20261225/AUDIT-2.md) · [Lean source](Probability/Mukhamedov-Embong-Regular-QSO-Conjecture67-Path-Law-Singularity-20261225/QSOPhase.lean) · [Receipt](Probability/Mukhamedov-Embong-Regular-QSO-Conjecture67-Path-Law-Singularity-20261225/LEAN-RECEIPT.md)
+
+## [Maillard–Paquette interval fragmentation: derivative-free sharp extreme-gap scales](Probability/Maillard-Paquette-Interval-Fragmentation-Sharp-Extreme-Gaps-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate answer to explicit missing generality before source Lemma 5.2: tail assumption alone gives sharp upper scale and exponential restart tails, κ=1 logarithmic regime, comparable power-tail law gives min-choice moment orders, and exact max-k almost-sure and Lp limit nM_n/log n→1/k for fixed integer k. Prior equidistribution and source lower bounds credited; no full limiting distribution claim.
+
+[Manuscript PDF](Probability/Maillard-Paquette-Interval-Fragmentation-Sharp-Extreme-Gaps-20261225/paper.pdf) · [Audit 1](Probability/Maillard-Paquette-Interval-Fragmentation-Sharp-Extreme-Gaps-20261225/AUDIT-1.md) · [Audit 2](Probability/Maillard-Paquette-Interval-Fragmentation-Sharp-Extreme-Gaps-20261225/AUDIT-2.md)
+
 ## [Brown–Kolokolnikov–Kooij random regular network reliability: quenched second-order asymptotics](Graph-Theory/Brown-Kolokolnikov-Kooij-Random-Regular-Network-Reliability-Quenched-Second-Order-20261225/README.md)
 
 **Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
