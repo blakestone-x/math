@@ -1,5 +1,12 @@
 # Full research catalog — Blake Stone
 
+### Ewens matrices, parking displacement and flat graph classification (December 25)
+
+- [Dang–Zeindler and Bahier: same-matrix rational resonance and moving arcs](Probability/Dang-Zeindler-Bahier-Same-Modified-Ewens-Matrix-Gaussian-Resonance-Mesoscopic-Arcs-20261225/README.md) — Exact joint Gaussian covariance and modified several-arc criterion; prior multivariate machinery credited.
+- [Equal Monopoly/backgammon parking: sharp asymptotic count and conditioned CLT](Combinatorics/Clifton-Harris-Khaqan-Equal-Parking-Displacement-Sharp-Asymptotic-Conditional-CLT-20261225/README.md) — Sharp exponential probability and CLT; prior finite criterion/recurrence explicitly credited.
+- [Teimoori Faal: exact real-rooted subclass and sharp flat graph imbalance](Graph-Theory/Teimoori-Faal-Flat-Graph-Clique-Polynomial-Real-Rooted-Class-Parity-Extrema-20261225/README.md) — Complete no-isolated-triangle classification and parity equality cases, earlier counterexamples credited.
+
+
 ### Product domination and random polytope critical windows (December 25)
 
 - [Grundy product ratios: optimal logarithmic exponent one](Graph-Theory/Bresar-Grundy-Product-Ratios-Near-Linear-Optimal-Log-Exponent-20261225/README.md) — Near-linear quantitative bound for exact graph order; Alon construction and original disproof credited.

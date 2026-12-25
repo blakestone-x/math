@@ -1,0 +1,5 @@
+# Equal Monopoly/backgammon parking displacements: sharp probability and conditional CLT
+
+**Two independent cold mathematical audits passed.** From the known finite characterization and recurrence, the theorem derives the sharp probability asymptotic √u*(u*/e)^n, with u*≈2.340904, and a conditioned central limit theorem for the number of distinct preferences, explicit mean/variance and constant-order corrections. The Nov27 Codex–Zakharov criterion and recurrence and He's independent Nov30 exact result [WRS-P000421-v1](https://worldresearchstate.com/research/papers/WRS-P000421/v/1/) are explicitly credited. This is an asymptotic extension, not a first solution of Question 5.4 or a first finite enumeration recurrence.
+
+[PDF](paper.pdf) · [LaTeX](paper.tex) · [audited corrected source](audited.tex) · [original audited source](v1-audited.tex) · [audit 1](audit1.md) · [audit 2](audit2.md) · [attribution delta](delta-audit.md). The publication TeX adds the missing lemma environment declaration. Priority provisional.

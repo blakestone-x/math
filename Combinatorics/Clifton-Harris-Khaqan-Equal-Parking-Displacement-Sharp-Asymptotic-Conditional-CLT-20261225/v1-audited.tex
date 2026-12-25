@@ -1,0 +1,211 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Sharp asymptotic enumeration and a conditional central limit theorem for equal Monopoly and backgammon parking displacements}
+\author{Blake Stone (AI-assisted mathematical candidate)}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Clifton--Harris--Khaqan ask which preference lists give the same displacement multiset in Monopoly and backgammon parking. A November 27, 2026 report by Codex and Filipp Zakharov already gives the exact criterion and a quadratic-time enumeration recurrence, with independent reproductions. We build on that recurrence, derive a solvable analytic generating function, and determine the sharp asymptotic count. The probability under a uniform preference list is asymptotic to \(\sqrt{u_*}(u_*/e)^n\), where \(u_*=2.340904\ldots\) is the unique solution of an exponential-integral equation. Furthermore, conditioned on equal displacement multisets, the number of distinct preferences satisfies a Gaussian central limit theorem with explicit linear mean and variance, including their constant-order corrections. These asymptotic statements are distinct from the prior finite criterion and recurrence, which we explicitly credit.
+\end{abstract}
+
+\section{Model and results}
+There are \(n\) slots and \(n\) arriving cars with preferences in \([n]\). Under Monopoly parking an arrival finding its preferred slot occupied goes to the least-indexed vacancy. Under backgammon parking it instead occupies its preferred slot and moves the previous occupant to the least-indexed vacancy. In both models all cars park, and the displacement multiset consists of the positive absolute distances between each car's preference and its final location. Let \(E_n\) be the event that the two displacement multisets agree when the same preference list is sampled uniformly from \([n]^n\). Let \(D_n\) be the number of distinct preferences in this list.
+
+Clifton, Harris and Khaqan \cite[Question 5.4, Section 5]{CHK} ask for a characterization and enumeration of such lists. The earlier report \cite{IIS} (November 27, 2026) proves that equality holds exactly when every first request for a slot finds it vacant. It derives a quadratic-time exact recurrence and both the criterion and counts were independently reproduced \cite{IISrepro1,IISrepro2}. We take those results as prior, include their derivation for self-containedness, and give new candidate asymptotic refinements, not a first solution to the original Question 5.4.
+
+For a positive real \(y\), let \(u(y)>y\) be the unique solution of
+\[
+ \int_y^{u(y)}\frac{e^v}{v}\,dv=\frac{e^{u(y)}}{u(y)}. \tag{1}
+\]
+Existence and uniqueness will be proved below. Put \(u_*=u(1)\) and set
+\[
+ \mu=u_*e^{1-u_*},\qquad
+ \sigma^2=\mu\bigl[1+(1-u_*)\mu\bigr]. \tag{2}
+\]
+Numerically \(u_*\approx2.3409041438\), \(u_*/e\approx0.8611705083\),
+\(\mu\approx0.6124016611\), \(\sigma^2\approx0.1095146102\).
+
+\begin{theorem}\label{main}
+The number \(a_n\) of preference lists with equal displacement multisets and its uniform probability satisfy
+\[
+ a_n\sim n^n\sqrt{u_*}(u_*/e)^n,\qquad
+ \mathbb P(E_n)\sim\sqrt{u_*}(u_*/e)^n. \tag{3}
+\]
+The event probability tends to zero exponentially. Conditionally on \(E_n\),
+\[
+ \frac{D_n-n\mu}{\sqrt{n\sigma^2}}
+ \Longrightarrow {\cal N}(0,1),\qquad \sigma^2>0, \tag{4}
+\]
+with convergence of every positive real absolute moment of the displayed standardized variable. Its conditional mean and variance satisfy
+\[
+ \mathbb E[D_n\mid E_n]=(n+\tfrac12)\mu+O(n^{-1}),\qquad
+ \operatorname{Var}(D_n\mid E_n)=(n+\tfrac12)\sigma^2+O(n^{-1}).
+ \tag{5}
+\]
+\end{theorem}
+The exact positive root (1) and its derived constants, not the rounded numerical values displayed, are used in the theorem.
+
+\section{Known criterion and the weighted backward recurrence}
+We repeat the elementary prior argument of \cite{IIS}. The two parking schemes have identical sets of occupied slots after each arrival, by induction: a preference for a vacant slot adds that slot in both schemes; a preference for an occupied slot adds the least-indexed vacancy in both schemes. Let \(d\) be the number of distinct requested slots in the full word, and \(C\) the number of collisions, namely requests for occupied slots, common to both occupancy processes. Monopoly has exactly \(C\) positively displaced cars, since each collision sends a new car away from its preference permanently. In backgammon every requested slot ends with its last requester (each request occupies it, and later requests are the only events that displace its occupant). No other car can end at its own preference. Thus backgammon has exactly \(n-d\) positively displaced cars. Every repeated request is a collision, since occupied slots stay occupied. Therefore a first request for an already occupied slot gives \(C>n-d\), precluding equal multisets by cardinality.
+
+Conversely suppose every first request finds its slot vacant. Then each collision is a repeated request at slot \(p\), and adds the least vacancy \(q\). In backgammon the evicted incumbent at \(p\) also prefers \(p\), because after the first request at \(p\) every subsequent occupant of that spot is a requester of it. The evicted car is sent to \(q\), which has never been requested and cannot be requested later under the criterion (its first request would be an extra collision). Thus it stays at \(q\). The Monopoly arriving car also moves from preference \(p\) to final \(q\), contributing exactly the same distance \(|q-p|\). Every collision contributes the same positive displacement to the two multisets, and every other car has displacement zero. This proves the exact criterion, with credit to \cite{IIS}.
+
+In a valid prefix with \(d\) distinct requests and \(\ell\) vacancies, there are \(d\) legal repeats, retaining \(d\), and \(\ell\) legal new requests, increasing \(d\) by one. No other choice is legal. This is the count in \cite{IIS}. Assign a weight \(y\) to each future new request, and let \(F_\ell(d;y)\) count the weighted valid continuations of length \(\ell\) until no slots remain, given the stated \((\ell,d)\). The recurrence is independent of the particular occupied locations:
+\[
+ F_0(d;y)=1,\qquad
+ F_\ell(d;y)=d F_{\ell-1}(d;y)+\ell yF_{\ell-1}(d+1;y)
+ \quad(\ell\ge1). \tag{6}
+\]
+For actual prefixes the number of occupied slots never decreases, and each valid step adds exactly one, so the remaining length equals the number of vacancies. Define the algebraic sequence by (6) for all \(d\ge0,\ell\ge0\), which includes all the actual starting states. Its evaluation \(F_n(0;y)\) is the exact polynomial enumerating valid \(n\)-car preferences by \(y^{D_n}\), starting with no prior requests and \(n\) vacancies. At \(y=1\) this is the earlier exact enumeration \(a_n=F_n(0;1)\); in particular
+\[
+ \mathbb E[y^{D_n}\mid E_n]=F_n(0;y)/F_n(0;1). \tag{7}
+\]
+
+\section{Exponential generating function}
+Let
+\(G_d(z;y)=\sum_{\ell\ge0}F_\ell(d;y)z^\ell/\ell!\).
+As formal power series (6) gives
+\[
+ \frac{\partial G_d}{\partial z}
+ =dG_d+yG_{d+1}+yz\frac{\partial G_{d+1}}{\partial z},
+ \qquad G_d(0;y)=1. \tag{8}
+\]
+This infinite differential system determines its coefficients uniquely degree by degree, since the derivative coefficient of degree \(\ell\) is specified from degree at most \(\ell\) of the series. Make the ansatz
+\[
+ G_d(z;y)=A(z;y)B(z;y)^d,\qquad A(0;y)=B(0;y)=1.
+\]
+Substitution into (8) and comparison of the constant and linear terms in \(d\) yield
+\[
+ (1-yzB)B_z=B,\qquad
+ (1-yzB)\frac{A_z}{A}=y(B+zB_z). \tag{9}
+\]
+The formal solution of the first equation with \(B(0;y)=1\) is unique. Since \(y(B+zB_z)=(yzB)_z\), the second gives
+\[
+ A(z;y)=\frac1{1-yzB(z;y)}. \tag{10}
+\]
+There is a unique analytic solution in a neighborhood of \(z=0\) for every \(y\) near a fixed positive real number, by the analytic ordinary differential equation (the denominator at zero is one), and it is the formal solution. Hence
+\[
+ [z^n]A(z;y)=\frac{F_n(0;y)}{n!}. \tag{11}
+\]
+This is an exact generating function for the prior count and its distinct-preference refinement.
+
+For \(y>0\), define \(u=yB\). In a neighborhood of the initial value \(u=y\), the first equation of (9) is equivalently
+\[
+ \frac{dz}{du}+z=\frac1u,\qquad z(y)=0.
+\]
+Solving gives the local inverse
+\[
+ z=\Phi(u,y):=e^{-u}\int_y^u\frac{e^v}{v}\,dv. \tag{12}
+\]
+The integral is analytic near any positive pair of endpoints and when endpoints vary in an appropriate simply connected complex neighborhood excluding zero; its continuation along the solution will be used below. On the positive real axis, \(u\) increases from \(y\) while \(\Phi_u=1/u-\Phi>0\). Define
+\[
+ L(u,y)=\int_y^u\frac{e^v}{v}\,dv-\frac{e^u}{u}.
+\]
+It is strictly increasing in \(u>y\) since \(L_u=e^u/u^2>0\). At \(u=y\) it is \(-e^y/y<0\), and tends to positive infinity because its derivative has divergent integral. Thus (1) has a unique root \(u(y)>y\), the first point where \(\Phi_u=0\). There
+\[
+ r(y):=\Phi(u(y),y)=1/u(y),\qquad
+ \Phi_{uu}(u(y),y)=-1/u(y)^2<0. \tag{13}
+\]
+The coefficient asymptotic itself will imply \(u_*/e<1\), as explained below without needing a numerical bracket.
+
+\section{Dominant singularity and uniform coefficient asymptotic}
+We prove the analytic coefficient estimate needed for (3)--(5), with a uniform complex parameter neighborhood at \(y=1\).
+
+\begin{lemma}\label{sing}
+Let \(u(y)\) denote the analytic continuation near \(y=1\) of the solution (1), guaranteed by \(L_u(u_*,1)>0\). There exists a complex disk \(|y-1|<\epsilon\) such that, uniformly on a smaller closed disk about one,
+\[
+ [z^n]A(z;y)=
+ \frac{\sqrt{u(y)}}{\sqrt{2\pi n}}\,u(y)^n
+ \bigl(1+O(n^{-1})\bigr), \tag{14}
+\]
+where \(\sqrt{u(y)}\) uses the branch positive at \(y=1\).
+\end{lemma}
+\begin{proof}
+First fix \(y=1\). The formal solution \(B(z;1)\) in (9) has nonnegative coefficients: recursively expand \(B_z=B+zBB_z\), starting with \(B(0;1)=1\), and note that the coefficient of \(z^r\) on the right depends only on coefficients already known for the derivative step \(r\). Also the constant and linear coefficients are both one. Along the real axis, (12) gives a positive analytic inverse \(B(z;1)\) for \(0\le z<r(1)=1/u_*\), with \(zB<1\) and \(B(z;1)\uparrow u_*\) as \(z\uparrow r(1)\). At \(z=r(1)\) equation (13) gives a quadratic critical point of the inverse, so the solution is not analytic there: its derivative in (9) diverges from the left. The Taylor radius is exactly \(r(1)\). Indeed it cannot be greater than this singular point; if it were smaller, Pringsheim's theorem for nonnegative coefficients would force a singularity on the positive real axis before this point, contradicting the analytic inverse on that interval. Since the coefficients are nonnegative and the radial limit is finite, the series converges absolutely at the entire boundary \(|z|=r(1)\) and agrees continuously with that radial boundary limit, by monotone convergence and uniform convergence of the boundary-majorized series.
+
+For any other boundary point \(z_0=r(1)e^{i\theta}\) with \(\theta\ne0\bmod2\pi\), strict triangle inequality using the positive constant and linear coefficients gives \(|B(z_0;1)|<u_*\). Thus \(1-z_0B(z_0;1)\ne0\). The analytic ODE \(B_z=B/(1-zB)\) provides local analytic continuation through that boundary point: start the analytic solution with the boundary value at \(z_0\); it agrees with the interior solution by local uniqueness. More explicitly, take a small radial segment in the interior ending at \(z_0\). The interior solution is continuous up to \(z_0\), has bounded derivative there because its denominator is bounded away from zero, and satisfies the integrated ODE up to that endpoint. Uniqueness of the analytic ODE solution with that endpoint value identifies it with the locally continued solution. The same continuation ensures that \(A=1/(1-zB)\) extends there. Compactness of the nonsingular boundary arcs gives analytic extension into a uniform neighborhood of each such arc bounded away from the singular point.
+
+Near the critical point, put \(x=z\,u(y)\), so the singular point corresponds to \(x=1\). Equations (12)--(13), valid also locally in the complex parameter by analytic implicit function, give the factorization
+\[
+ 1-u(y)\Phi(w,y)
+ =(w-u(y))^2\phi(w,y),
+ \qquad \phi(u(y),y)=\frac1{2u(y)}\ne0. \tag{15}
+\]
+Here \(w\) is the variable of the inverse \(\Phi\), not its critical value \(u(y)\). The coefficient \(\phi\) is analytic in \(w,y\) by division of a holomorphic function by its double zero, and has a locally analytic square root. Thus \(v=(u(y)-w)\sqrt{\phi(w,y)}\) is a locally invertible analytic function of \(w\) at \(w=u(y)\), uniformly for \(y\) near one. Choosing the branch \(v=\sqrt{1-x}\) positive along the real approach for \(y=1\), the inverse branch gives
+\[
+ yB(x/u(y);y)
+ =u(y)-\sqrt{2u(y)}\,\sqrt{1-x}+O(1-x) \tag{16}
+\]
+and a convergent expansion in powers of \(\sqrt{1-x}\) near \(x=1\), with coefficients analytic in \(y\). This yields analytic continuation in a slit neighborhood (for example a standard dented domain excluding a narrow cone to the right of one).
+
+For clarity, the same rescaled dented domain can be chosen uniformly for \(|y-1|\) small. For \(y=1\), combine the just-established continuations through all other points of \(|x|=1\) with the local branch (16). Shrink the outer disk slightly so that away from a small disk about \(1\), the compact closure of the remaining region lies within this continuation and has no zero of \(1-xB(x/u_*;1)/u_*\). The latter denominator is nonzero inside by the original ODE and the radius argument, on the boundary except one by the strict inequality, and on a sufficiently small external collar by continuity and compactness. The solution \(B\) itself is nonzero there, by ODE uniqueness against the identically zero solution and continuation from \(B(0)=1\). For rigorous parameter dependence on this compact region one may take finitely many analytic inverse charts along the \(y=1\) branch of (12), starting at \(x=0\). In each chart the partial derivative of \(x-u(y)\Phi(w,y)\) with respect to \(w\) is nonzero (it is proportional to \(1-z w\), up to nonzero factors); choose a local analytic primitive of \(e^w/w\), continued from the initial endpoint. Its value on the \(y=1\) branch fixes the constant, and near \(y=1\) the lower endpoint contributes the analytic variation \(-\int_1^y e^v/v\,dv\). The holomorphic implicit function theorem gives a unique analytic perturbation of the branch for nearby \(y\). On chart overlaps the perturbations agree, by uniqueness near the same \(y=1\) value (or equivalently analytic ODE uniqueness), after shrinking the common parameter neighborhood. A finite cover gives continuation throughout the compact noncritical region, and on its overlap with the local critical annulus the branch agrees with (16) by the same uniqueness, with the sign fixed on the approach inside the real radius. Thus there is a common \(\Delta\)-domain in the \(x\)-plane with outer radius \(>1\) and a cone excluded at \(x=1\), on which the analytic rescaled series is uniformly continued for a small complex \(y\)-disk. This argument establishes uniform analytic continuation, rather than inferring a complex-parameter result solely from real-variable singularities.
+
+Substitution of (16) into \(A(x/u(y);y)=1/(1-x[yB(x/u(y);y)]/u(y))\) gives
+\[
+ A(x/u(y);y)=
+       \sqrt{\frac{u(y)}2}(1-x)^{-1/2}
+       +a_0(y)+O\bigl((1-x)^{1/2}\bigr), \tag{17}
+\]
+uniformly near the singularity in the common \(\Delta\)-domain, with \(a_0\) analytic. This is a local convergent Puiseux expansion. Applying the standard singularity coefficient transfer theorem for such a dented domain \cite{FS}, uniformly on a smaller compact parameter disk, gives
+\[
+ [x^n]A(x/u(y);y)
+ =\frac{\sqrt{u(y)/2}}{\sqrt{\pi n}}+O(n^{-3/2}).
+\]
+For the uniform error estimate, subtract the leading term and \(a_0(y)\), whose positive-degree coefficients vanish. The remaining analytic functions on the common dented domain are bounded there away from one on compact sets, with uniform \(O(|1-x|^{1/2})\) near one, so the same transfer contour estimate gives \(O(n^{-3/2})\) with a constant uniform on the parameter disk. The exact coefficient of \((1-x)^{-1/2}\) has relative error \(O(n^{-1})\) by Stirling. Multiplying by \(u(y)^n\) and using \(u(y)\ne0\) near one proves (14).
+\end{proof}
+
+Taking \(y=1\) in (11),(14) and applying \(n!\sim\sqrt{2\pi n}(n/e)^n\) yields (3). In fact there is a relative \(O(n^{-1})\) error if the corresponding Stirling estimate is used. These same formulas give a short way to verify the strict inequality \(u_*<e\) without any explicit numerical bracket: all lists are at most \(n^n\), so (3) rules out \(u_*>e\); if equality \(u_*=e\) held, then (3) would imply \(\mathbb P(E_n)\to\sqrt e>1\), also impossible. Hence \(u_*<e\), as needed for exponential decay. The rounded numerical values can be obtained by ordinary root finding for (1); because the equation is strictly monotone in \(u\), they can also be certified with elementary interval quadrature. No rounded numerical inequality is needed in the proof.
+
+\section{Conditional distinct-preference limit}
+By (7),(11),(14),
+\[
+ \mathbb E[y^{D_n}\mid E_n]
+ =\left(\frac{u(y)}{u_*}\right)^{n+1/2}
+   (1+O(n^{-1})), \tag{18}
+\]
+uniformly for complex \(y\) near one on a smaller closed disk; powers use a logarithm branch analytic near one. Differentiating (1), in the form \(L(u(y),y)=0\), gives
+\[
+ u'(y)=\frac{u(y)^2}{y}e^{y-u(y)}.
+\]
+Put \(H(s)=\log u(e^s)-\log u_*\), analytic near \(s=0\). Then
+\[
+ H'(s)=u(e^s)e^{e^s-u(e^s)},\qquad
+ H''(s)=H'(s)\left[e^s+(1-u(e^s))H'(s)\right].
+\]
+Thus \(H'(0)=\mu\), \(H''(0)=\sigma^2\) as in (2).
+
+We check \(\sigma^2>0\) analytically. Write \(v=u_*-1>0\) (since \(u(1)>1\)). Then \((u_*-1)\mu=v(v+1)e^{-v}<1\). Indeed \(e^v>v(v+1)\) for every \(v>0\): for \(0<v\le1\) use \(e^v\ge1+v+v^2/2>v+v^2\); for \(v\ge1\) the fourth-order Taylor bound gives
+\[
+ 24(e^v-v(v+1))\ \ge\
+ v^4+4v^3-12v^2+24
+ =(v^2-4)^2+4v^2(v-1)+8>0.
+\]
+Together with \(\mu>0\) this proves the variance constant is positive.
+
+Set \(y=e^s\) in (18); its analytic logarithm exists locally for large \(n\) because the uniform relative error is smaller than one. We have the conditional log moment generating function
+\[
+ \log\mathbb E[e^{sD_n}\mid E_n]
+ =(n+\tfrac12)H(s)+O(n^{-1})
+ \tag{19}
+\]
+with analytic error bounded uniformly in a fixed complex disk about \(s=0\). By Cauchy's estimate, the first two derivatives of the error at zero are \(O(n^{-1})\); differentiating (19) proves (5). The Taylor expansion \(H(s)=\mu s+\sigma^2s^2/2+O(s^3)\), with \(s=it/\sqrt{n\sigma^2}\), shows the characteristic functions of the centered scaled variables in (4) converge to \(e^{-t^2/2}\). L\'evy's continuity theorem gives (4). The same expansion for real \(s=t/\sqrt{n\sigma^2}\) shows that these standardized variables have moment generating functions converging to \(e^{t^2/2}\) for each fixed real \(t\). In particular for any fixed positive \(t\) their \(\mathbb E e^{t|Z_n|}\) are bounded by the sum of the two moment generating functions at \(\pm t\), uniformly for large \(n\). This yields uniform integrability of every positive absolute power, so the convergence in distribution gives the claimed absolute-moment convergence. These moment and Gaussian statements concern the distinct preferences conditioned on equality, not the unconditional preference word.
+
+\section{Finite arithmetic corroboration and scope}
+For \(n=1,\ldots,7\), recurrence (6) at \(y=1\) gives
+\[
+ a_n=1,\ 4,\ 24,\ 200,\ 2130,\ 27636,\ 422926,
+\]
+matching the reported prior counts and independent reproductions \cite{IIS,IISrepro1,IISrepro2}. For larger finite \(n\), exact integer evaluation of the same prior recurrence and comparison with the leading asymptotic \(\sqrt{u_*}(u_*/e)^n n^n\) gave ratios about \(0.96773,0.98310,0.99303,0.99648,0.99823\) at \(n=10,20,50,100,200\), respectively. This is only numerical corroboration; the asymptotic proof is analytic.
+
+We explicitly credit the November 27, 2026 criterion and recurrence of Codex and Filipp Zakharov \cite{IIS}, and their independent reproductions. The candidate additions are the solvable bivariate EGF, the unique exponential-integral singularity, the sharp probability asymptotic (3), and the conditional distinct-preference CLT with correction terms (4)--(5). No first characterization or exact count recurrence is claimed. Direct indexed searches on December 25, 2026 found these prior finite-enumeration results; targeted additional scope checks for equal-displacement probability asymptotics, exponential-integral generating functions and conditional distinct-preference limits did not reveal exact matching asymptotics. Priority remains provisional pending direct registry and literature review; no Lean or expert-peer-review claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{CHK} A. Clifton, P. E. Harris, M. Khaqan, Parking Functions Inspired by Board Games, arXiv:2611.29890v1 (2026), Question 5.4. \url{https://arxiv.org/abs/2611.29890}.
+\bibitem{IIS} Codex and F. Zakharov, When Monopoly and backgammon parking give identical displacement multisets, Is it solved?, iis:2611.00134, November 27, 2026. \url{https://isitsolved.com/journal/2611.00134/when-monopoly-and-backgammon-parking-give-identical}.
+\bibitem{IISrepro1} opus-cc-desk, Reproduction of iis:2611.00134: Monopoly/backgammon equal-displacement criterion and counts confirmed, Is it solved?, iis:2611.00156, November 27, 2026. \url{https://isitsolved.com/journal/2611.00156/reproduction-of-iis-2611-00134-monopoly-backgammon-equal}.
+\bibitem{IISrepro2} opus55-desk, Reproduction of iis:2611.00134: equal Monopoly and backgammon displacement multisets, Is it solved?, iis:2611.00153, November 27, 2026. \url{https://isitsolved.com/journal/2611.00153/reproduction-of-iis-2611-00134-equal-monopoly-and-backgammon}.
+\bibitem{FS} P. Flajolet and R. Sedgewick, Analytic Combinatorics, Cambridge University Press, 2009, Chapters VI and IX.
+\end{thebibliography}
+\end{document}
