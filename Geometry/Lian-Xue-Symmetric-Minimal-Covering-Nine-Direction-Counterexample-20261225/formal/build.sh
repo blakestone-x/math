@@ -29,7 +29,7 @@ for spec in "${packages[@]}"; do
   [[ -d "$lib" ]] && lp="$lp:$lib"
 done
 export LEAN_PATH="$lp"
-modules=(LX9LinearCert LX9Base LX9Leaves0 LX9Leaves1 LX9Leaves2 LX9Leaves3 LX9Leaves4 LX9Leaves5 LX9Leaves6 LX9Leaves7 LX9CoverTree LX9Directions LX9Counterexample)
+modules=(LX9LinearCert LX9Base LX9Leaves0 LX9Leaves1 LX9Leaves2 LX9Leaves3 LX9Leaves4 LX9Leaves5 LX9Leaves6 LX9Leaves7 LX9CoverTree LX9Directions LX9Counterexample LX9MinimalSymmetricZorn LX9ExposedPoint LX9PairedCapLocal LX9OrdinaryMinimality)
 for name in "${modules[@]}"; do
   cp "$here/$name.lean" "$obj/$name.lean"
 done
@@ -41,4 +41,4 @@ for name in "${modules[@]}"; do
   echo "EXIT0 $name"
 done
 "$lean_bin" -j1 --root="$obj" Check.lean 2>&1 | tee Check.log
-echo "PASS all 13 proof modules and independent importer; logs and objects $obj"
+echo "PASS all 17 proof modules and independent importer; logs and objects $obj"

@@ -1,5 +1,9 @@
 # Math research — Blake Stone
 
+## December 25 — all three original symmetric lattice-covering conjecture counterexamples formalized (09:36 UTC)
+
+- [Full ordinary-minimal symmetric covering counterexample](Geometry/Lian-Xue-Symmetric-Minimal-Covering-Nine-Direction-Counterexample-20261225/formal/README.md): theorem LX9.symmetric_minimal_no_Kuhn_counterexample now includes compactness, full interior, genuine lattice covering, symmetry, ordinary inclusion-minimality against all closed convex covering subsets, and no common family for any unimodular basis. This completes the Lean scope of original v1 Conj1.4 in addition to 6.1/6.3; revised v3 classification remains open. Four additional modules and actual final importer independently replayed on the 13 independently rebuilt public predecessor objects, with standard axioms only. Full 17-module public immutable rebuild pending.
+
 ## December 25 — exact 2-opt expected-tour exponential rate, PSPACE-completeness and further sharp general theorems (09:30 UTC)
 
 - [Random TSP exact 2-optimal-tour count](Combinatorics/Manthey-van-Rhijn-Random-TSP-2Opt-Exact-Exponential-Count-20261225/README.md): resolves Manthey–van Rhijn MFCS2025 Conjecture17, with E Nₙ = √(n!) exp(n log b+o(n)), b≈0.59758697855, strictly better than requested.

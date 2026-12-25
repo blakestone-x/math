@@ -1,19 +1,24 @@
-# Lean 4.30: a concrete symmetric covering with no Kuhn basis
+# Lean 4.30: full ordinary-minimal symmetric covering counterexample
 
-**Machine-checked theorem; independent fresh public immutable-source replay PASS.** The actual source and standalone public importer are checked with the pinned Lean/Mathlib versions and exact nine Git dependency pins. The exact public commit 64eff7f09a4f4bef5d237d33f9b751fe60d27c35 was independently fetched and rebuilt with fresh proof objects and the pinned existing compiled dependency cache; no CI or fresh Mathlib install claim.
+**Machine-checked theorem: the complete ordinary-minimality counterexample, with independently replayed exact new modules.** The original 13 modules and standalone import independently rebuilt from immutable GitHub commit 64eff7f09a4f4bef5d237d33f9b751fe60d27c35. The four additional exact modules and final importer independently compiled using those independently rebuilt predecessor proof objects. Full fresh public rebuild of all 17 modules is pending.
 
-The theorem `LX9.symmetric_no_Kuhn_counterexample` states that the explicitly defined real intersection of 44 integer halfspaces is compact, convex, origin-symmetric, has nonempty interior, covers all of ℝ³ by integer translates, and fails simultaneous containment of all six translated Kuhn simplices for every integer basis of determinant ±1. This establishes the original v1 Conjectures 6.1/6.3 counterexample formally. The ordinary-minimal symmetric subbody lemma used for Conjecture 1.4 is separately proved in the manuscript and not formalized here. The formal halfspace body need not rely on an unformalized equality to the alternative convex-hull body.
+The theorem `LX9.symmetric_minimal_no_Kuhn_counterexample` states that there exists a compact convex origin-symmetric set P of real triples, with nonempty interior, which covers all of ℝ³ by integer translates, is inclusion-minimal among **all closed convex covering subsets** (not just symmetric ones), and fails simultaneous containment of all six translated Kuhn simplices for every integer determinant ±1 basis.
 
-The real covering is proved by an exact closed-unit-cube certificate (79 leaves, 78 splits, 3,476 kernel-checked Farkas implications) and integer floor translation, and the no-Kuhn conclusion uses exact finite candidate rejection and real Farkas contradiction. No topological covering-chain theorem is assumed.
+This establishes the geometric counterexamples for Lian–Xue original v1 Conjectures 1.4, 6.1 and 6.3. Their revised v3 Problem 1.4 remains a broader classification problem. Exact short-direction count for the extracted P and equality of halfspace body with the original convex hull are not asserted formally.
 
-- [Final formal theorem](LX9Counterexample.lean)
-- [Author manifest and pin report](author-manifest.md)
-- [Independent public immutable-source rebuild](public-source-replay.md)
-- [Earlier independent exact source and importer replay](independent-replay.md)
-- [Build script](build.sh), [standalone importer](Check.lean), [checksums](SHA256SUMS)
+The real covering is proved for the explicit predecessor K by a closed-unit-cube Farkas certificate (79 leaves, 78 splits, 3,476 exact implications); Zorn, exposed point and paired-cap trimming prove existence of the ordinary-minimal symmetric P within K, inheriting the no-Kuhn property.
 
-With exact dependency revisions and compiled Mathlib cache as documented in the manifest, run:
+- [Full minimality theorem](LX9OrdinaryMinimality.lean)
+- [Original explicit K theorem](LX9Counterexample.lean)
+- [Four-module author manifest](minimality-author-manifest.md)
+- [Independent four-module exact replay](minimality-independent-replay.md)
+- [Earlier 13-module public source replay](public-source-replay.md)
+- [Original author manifest](author-manifest.md)
+- [Full 17-module build script](build.sh) and [standalone importer](Check.lean)
+- [Exact source checksums](SHA256SUMS)
+
+With exact dependency revisions and compiled Mathlib cache, run:
 
     LX9_DEPS=/path/to/pinned/.lake/packages LEAN_BIN=/path/to/lean bash build.sh
 
-All 13 source modules and 97 independent axiom reports passed (including final importer); standard `propext`, `Classical.choice`, `Quot.sound` only. No sorry, admit, native_decide, or additional axioms. No external peer review or settled historical priority claimed.
+All predecessor and new source checks passed with standard `propext`, `Classical.choice`, `Quot.sound` only; no sorry, admit, native_decide or extra axioms. No external peer review or settled historical priority claimed.
