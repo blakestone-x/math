@@ -1,5 +1,9 @@
 # Full research catalog — Blake Stone
 
+### Lean verification progress (December 25)
+
+- [Simplex random hull: 13 compiled partial Lean theorems](Geometry/Frieze-Pegden-Tkocz-Simplex-Random-Hull-Sharp-Gaussian-Threshold-20261225/formal/README.md). Author, two independent workers and director ran pinned official Lean 4.19 source; independent import passed, standard axioms only. Actual centered-tilt IVT, density/integral transfer and finite convex-hull block amplification. Full sharp threshold, anti-concentration and Gaussian profile still not formalized. Local pinned-cache replays, not yet verified clean public checkout.
+
 ### Five audited combinatorics, complexity and stochastic-process results (December 25)
 
 - [Martinez mirror-step gambler's ruin](Probability/Martinez-Mirror-Step-General-Duration-Joint-PGF-Diffusion-20261225/README.md): full remaining general duration question, joint PGF and diffusion; prior TrureTuring probability theorem credited.
