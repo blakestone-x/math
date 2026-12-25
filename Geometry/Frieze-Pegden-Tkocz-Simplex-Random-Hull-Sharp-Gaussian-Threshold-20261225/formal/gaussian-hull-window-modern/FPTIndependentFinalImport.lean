@@ -1,0 +1,6 @@
+import FPTGaussianHullWindow
+#check FPT.normalized_exp_hull_gaussian_window
+#check FPT.uniform_chart_expected_missing_gaussian_window
+#print axioms FPT.normalized_exp_hull_gaussian_window
+#print axioms FPT.uniform_chart_expected_missing_gaussian_window
+#print axioms FPTGaussian.unitExpCostVariance_exact

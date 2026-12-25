@@ -1,5 +1,15 @@
 # Full research catalog — Blake Stone
 
+**New: [Selected high-value research highlights](HIGHLIGHTS.md)** (ranked, concise, linked to proof and verification records).
+
+## December 25 — integrated Lean Gaussian-window proof and two audited packets (08:14 UTC)
+
+- [Full actual uniform simplex hull Gaussian window](Geometry/Frieze-Pegden-Tkocz-Simplex-Random-Hull-Sharp-Gaussian-Threshold-20261225/formal/gaussian-hull-window-modern/README.md): exact variance π²/6−1 and actual expected missed volume, 27 independently rebuilt new Lean modules plus 4 exact previous CLT dependencies. Final source compile and standard axiom checks PASS; separate import-only interrupted; fresh public-checkout build pending.
+- [Sharp weighted planar subcubic high-girth hierarchy rank](Optimization/Laurent-Sun-Weighted-Planar-Subcubic-High-Girth-Rank-20261225/README.md): bounded positive integer weighted stable-set Handelman and SA Θ_g(√N), no unweighted claim.
+- [Critical Curie–Weiss nonrepresentability and finite Poisson-union fluctuation law](Probability/Forsstrom-Gantert-Steif-Critical-Curie-Weiss-Poisson-Union-Fluctuations-20261225/README.md): full bounded two-parameter critical window, exact intermediate-scale classification, earlier fixed-temperature prior and infinite-law attainability credited.
+
+Prose results have two internal audits; formal claims precisely scoped. Priority provisional, no external referee acceptance.
+
 ## December 25 — four audited research packages (08:06 UTC)
 
 - [Sharp planar grid hierarchy rank](Optimization/Rowland-Pacchiano-Weller-Sharp-Planar-Grid-Hierarchy-Rank-20261225/README.md): explicit bounded-coefficient planar integer model, square-grid rank Θ(k), worst planar rank Θ(√N). Classical treewidth upper and XOR gadgets credited.
