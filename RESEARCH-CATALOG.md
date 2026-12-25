@@ -10,6 +10,22 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: ranked selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
+## [Chapman–Liu–Ma–Zhang Conjecture 5.9: unbounded-gap counterexample family and exact catenary degree algorithms](Algebra/Chapman-Liu-Ma-Zhang-Conjecture59-Catenary-Degree-Disproof-High-Exponent-20261225/README.md)
+
+**Status:** Candidate theorem; independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate full disproof of global singular ACM catenary conjecture: explicit arithmetic congruence monoid with c=3 while conjectured expression ≥7; infinite family gives unbounded discrepancy. General exact finite-grid algorithm for all global singular cases and high-exponent theorem c=3 for required α_i≥2(L_*−1), q≥2. Prior local and arithmetic results credited; no claim all global cases have c=3.
+
+[Manuscript PDF](Algebra/Chapman-Liu-Ma-Zhang-Conjecture59-Catenary-Degree-Disproof-High-Exponent-20261225/paper.pdf) · [Audit 1](Algebra/Chapman-Liu-Ma-Zhang-Conjecture59-Catenary-Degree-Disproof-High-Exponent-20261225/AUDIT-1.md) · [Audit 2](Algebra/Chapman-Liu-Ma-Zhang-Conjecture59-Catenary-Degree-Disproof-High-Exponent-20261225/AUDIT-2.md) · [Independent counterexample reconstruction](Algebra/Chapman-Liu-Ma-Zhang-Conjecture59-Catenary-Degree-Disproof-High-Exponent-20261225/INDEPENDENT-COUNTEREXAMPLE.md) · [High-exponent delta audit](Algebra/Chapman-Liu-Ma-Zhang-Conjecture59-Catenary-Degree-Disproof-High-Exponent-20261225/AUDIT-DELTA-2.md)
+
+## [Bordenave–Lacoin Question (A): anisotropic Ramanujan properties genuinely differ](Graph-Theory/Bordenave-Lacoin-Anisotropic-Ramanujan-Separation-Question-A-20261225/README.md)
+
+**Status:** Candidate theorem; independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate full affirmative answer to Question (A) for every d≥3 and every involution type via finite-base old eigenvalues and random-lift new spectra. Explicit d3 and d4 biased tree bounds. Known lift theorem credited; Question (B) for every prescribed weight pair and cutoff claims not addressed.
+
+[Manuscript PDF](Graph-Theory/Bordenave-Lacoin-Anisotropic-Ramanujan-Separation-Question-A-20261225/paper.pdf) · [Audit 1](Graph-Theory/Bordenave-Lacoin-Anisotropic-Ramanujan-Separation-Question-A-20261225/AUDIT-1.md) · [Audit 2](Graph-Theory/Bordenave-Lacoin-Anisotropic-Ramanujan-Separation-Question-A-20261225/AUDIT-2.md)
+
 ## [Makowsky–Ravve–Blanchard real-root normalization: negative answer and ratio-field characterization](Graph-Theory/Makowsky-Ravve-Blanchard-Prefactor-Equivalence-Real-Zeros-Ratio-Fields-20261225/README.md)
 
 **Status:** Candidate theorem; independent internal mathematical reviews passed; external review and research priority unconfirmed.
