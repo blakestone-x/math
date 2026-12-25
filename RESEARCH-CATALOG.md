@@ -1,5 +1,10 @@
 # Full research catalog — Blake Stone
 
+### Second-order covering and exact FPT algorithms (December 25)
+
+- [Universal second-order random covering threshold](Geometry/Bukh-Gao-Liu-Pikhurko-Sun-Universal-Projection-Body-Second-Order-Random-Covering-Threshold-20261225/README.md): A+n log(A/n)+O(n) uniformly in shape and packing torus, explicit lower/upper order-n bounds; symmetric/cube improvements, Poisson and fixed-size. Classical fixed-dimensional Janson/contact methods credited. Two cold audits.
+- [Ohsaka–Matsuoka Q2: rank and treewidth singly exponential algorithms](Computer-Science/Ohsaka-Matsuoka-Q2-Singly-Exponential-Rank-Treewidth-Exact-Normalizer-Algorithms-20261225/README.md): exact rational product normalizers, 4^total rank and 9^{m(w+1)} parameter dependence, fixed-cardinality and weighted sampling variants; prior replicated Grassmann identity credited. Two cold audits and exact regressions; no literal base-two or fractional claim. Neither release is Lean-verified or externally peer-reviewed.
+
 ### Full positive-real exponent DPP numerical hardness (December 25)
 
 - [Ohsaka–Matsuoka Q1: every fixed positive real exponent except one](Computer-Science/Ohsaka-Matsuoka-Q1-All-Positive-Real-Exponents-SPD-Numerical-Hardness-20261225/README.md) — high-precision and unit-absolute-error #P-hardness on strictly positive diagonal-dominant symmetric positive definite integer matrices, with oracle-assisted exponent calibration and robust interpolation. Precision also near I and 0<A<I. Two fresh cold audits and one disclosed-contributor review, 24 inner and 9 outer irrational tests. Exact p=2 prior, integer and rational companions retained. Complete positive-exponent classification in the specified numerical oracle model; no fixed-factor relative or symbolic exact-real hardness claim.
