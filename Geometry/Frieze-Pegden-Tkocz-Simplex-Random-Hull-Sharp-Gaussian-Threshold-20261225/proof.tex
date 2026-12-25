@@ -1,0 +1,259 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Vol}{\operatorname{Vol}}
+\title{The sharp Gaussian volume threshold for random simplex polytopes}
+\author{Blake Stone\\Independent research with substantial AI assistance}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Frieze, Pegden and Tkocz (2020) proved the necessity of $\exp((\gamma-o(1))m)$ uniform samples for a random convex hull to occupy a nonvanishing fraction of a simplex with $m$ vertices, and conjectured that the Euler--Mascheroni exponent $\gamma$ is sharp. We establish the matching upper bound and a uniform Gaussian transition: with $N$ samples the normalized random hull volume is within $O(\log m/\sqrt m)$ in expected absolute difference of $\Phi((\log N-\gamma m)/\sqrt{m(\pi^2/6-1)})$, with the same eventual almost-sure error for every deterministic sample-size sequence. The argument gives a uniform pointwise formula for the simplex Cramér transform with additive logarithmic error, by the density at the mean of a sum of independent exponentials, and establishes matching logarithmic depth bounds by direct exponential tilting, with a second route suggested by Pafis's recent sharp general depth estimate. The Hayakawa--Lyons--Oberhauser sampling theorem transfers these to random hulls. The threshold thus has exact base $e^\gamma$ and an explicit critical window. As a consequence, $\exp((\gamma+\varepsilon)d)$ times the facet count suffices for any $d$-dimensional simplicial polytope, with exponentially small expected missing fraction.
+\end{abstract}
+
+\section{Statement and prior scope}
+Write $\Delta_m=\{x\in[0,\infty)^m:\sum_i x_i=1\}$, with intrinsic dimension $m-1$, and $\mu_m$ for its normalized $(m-1)$-dimensional volume. Let $Q_{m,N}$ be the convex hull of $N\ge1$ independent uniform points in $\Delta_m$. By affine invariance the normalized volume of this hull is the same model for every simplex with $m$ vertices. Let $\gamma=0.57721\ldots$ be the Euler--Mascheroni constant, $\Phi$ the standard normal distribution function, and put $\sigma^2=\pi^2/6-1>0$. On the relative interior of $\Delta_m$ define
+\[
+ B_m(x)=-\sum_{i=1}^m\log(mx_i).
+\]
+Set $B_m=+\infty$ on the boundary, a $\mu_m$-null set. By AM--GM, $B_m\ge0$. All logarithms are natural.
+
+Frieze--Pegden--Tkocz \cite[Theorem 1.4, Remark 1.6, Theorem 1.7 and subsequent conjecture]{FPT} prove near-full expected volume for $N>C_0^m$ with an absolute $C_0$ (their explicit value is $300$), and prove near-zero expected volume when $N<e^{(\gamma-\varepsilon)m}$. They explicitly conjecture sharpness of the base $e^\gamma$. Their symbol $d$ for the number of simplex coordinates is our $m$, so their standard embedded simplex has dimension $d-1$. We give an answer with the exact Gaussian transition and actual random-volume control, not only a limiting expectation.
+
+\begin{theorem}
+There exists an absolute constant $C$ such that, for every $m\ge2$ and integer $N\ge1$,
+\[
+ \E \left|\mu_m(Q_{m,N})-
+      \Phi\left(\frac{\log N-\gamma m}{\sigma\sqrt m}\right)\right|
+ \le C\frac{\log(2m)}{\sqrt m}. \tag{1}
+\]
+In fact, with $D_{m,N}=\{x:B_m(x)\le\log N\}$,
+\[
+ \E\mu_m(Q_{m,N}\mathbin{\triangle}D_{m,N})
+ \le C\frac{\log(2m)}{\sqrt m}. \tag{2}
+\]
+For any deterministic integer sequence $N_m\ge1$, under any joint coupling across the dimensions that retains the stipulated independent uniform samples within each dimension, the difference in (1) without expectation is at most $C\log(2m)/\sqrt m$ eventually almost surely. The same is true of (2) without expectation.
+
+In particular if $(\log N_m-\gamma m)/\sqrt m\to s$ for $s\in[-\infty,\infty]$, then
+\[
+ \mu_m(Q_{m,N_m})\longrightarrow \Phi(s/\sigma) \tag{3}
+\]
+almost surely and in every finite positive $L^p$ moment of the absolute error. This includes the sharp threshold conjecture: for each fixed $\varepsilon>0$, $N_m\ge e^{(\gamma+\varepsilon)m}$ gives near-full volume and $N_m\le e^{(\gamma-\varepsilon)m}$ gives near-zero volume.
+\end{theorem}
+
+\begin{theorem}
+For every $\varepsilon>0$ there are positive constants $c_\varepsilon,C_\varepsilon$ such that if $N\ge e^{(\gamma+\varepsilon)m}$,
+\[
+ \E[1-\mu_m(Q_{m,N})]\le C_\varepsilon e^{-c_\varepsilon m}. \tag{4}
+\]
+Moreover, let $P\subset\mathbb R^d$ be any full-dimensional simplicial polytope with $M$ facets. Let $Q$ be the convex hull of $N$ independent uniform samples in $P$. If $N\ge M e^{(\gamma+\varepsilon)(d+1)}$, then
+\[
+ \E\left[1-\frac{\Vol(Q)}{\Vol(P)}\right]
+ \le C_\varepsilon e^{-c_\varepsilon d}. \tag{5}
+\]
+This holds uniformly over the shapes and numbers $M$ of facets; in particular normalized volume tends to one almost surely along any such growing-dimensional sequence. The assertion is an upper bound for general simplicial polytopes, not a claim that every such polytope has the same sharp threshold as a simplex after accounting for its facet count.
+\end{theorem}
+
+\section{Uniform pointwise Cramér transform via exponential sums}
+The cumulant generating function of $\mu_m$ in its ambient affine coordinates is
+\[
+ \Lambda_m(t)=\log\E_{\mu_m}e^{\langle t,Y\rangle},
+ \qquad \Lambda_m^*(x)=\sup_{t\in\mathbb R^m}
+       \{\langle t,x\rangle-\Lambda_m(t)\}.
+\]
+Adding any constant times the all-ones vector to $t$ leaves the objective unchanged. Thus the displayed supremum is exactly the Cramér transform intrinsic to the affine hyperplane after identifying it affinely with $\mathbb R^{m-1}$. The notation is consistent with Pafis's theorem, used below.
+
+\begin{lemma}
+For every $x$ in the relative interior of $\Delta_m$,
+\[
+ |\Lambda_m^*(x)-B_m(x)|\le \tfrac12\log m+C_0 \tag{6}
+\]
+for an absolute constant $C_0$.
+\end{lemma}
+\begin{proof}
+Choose positive rates $\lambda_1,\ldots,\lambda_m$ satisfying
+\[
+ \sum_i\lambda_i^{-1}=1,
+\]
+and let $f_{\lambda}$ be the density of the sum $S_\lambda$ of independent exponential random variables of rates $\lambda_i$. Its mean is one. In coordinates $(y_1,\ldots,y_{m-1})$ on the simplex, with $y_m=1-\sum_{i<m}y_i$, the uniform probability density is the constant $(m-1)!$ with respect to $dy_1\cdots dy_{m-1}$ (the constant factor for affine Hausdorff measure cancels in normalization). The scalar convolution formula therefore gives exactly
+\[
+ f_\lambda(1)=\left(\prod_i\lambda_i\right)
+ \int_{\substack{y_1,\ldots,y_{m-1}\ge0\\\sum_{i<m}y_i\le1}}
+      \exp\left(-\sum_i\lambda_i y_i\right)dy_1\cdots dy_{m-1}.
+\]
+Equivalently,
+\[
+ \E_{\mu_m}\exp\left(-\sum_i\lambda_iY_i\right)
+ = (m-1)!\, f_\lambda(1)\prod_i\lambda_i^{-1}. \tag{7}
+\]
+There are uniform elementary density bounds
+\[
+ e^{-1}\le f_\lambda(1)\le m. \tag{8}
+\]
+For the upper bound, convolution with any probability law cannot increase the supremum norm of a bounded density. Each summand has density norm $\lambda_i$, hence $\|f_\lambda\|_\infty\le\min_i\lambda_i\le m$ by the reciprocal-sum constraint. For the lower bound, convolution preserves log-concavity (Prékopa--Leindler), so $\log f_\lambda$ is concave on $(0,\infty)$, where its density is positive. The relative entropy inequality against the rate-one exponential density gives
+\[
+ \int_0^\infty f_\lambda(s)\log f_\lambda(s)\,ds
+ \ge-\int_0^\infty s f_\lambda(s)\,ds=-1.
+\]
+Here the positive part of $f_\lambda\log f_\lambda$ is integrable by the density bound, and the entropy inequality (equivalently Jensen for the likelihood ratio) ensures the negative integral is finite as well. Jensen applied to $\log f_\lambda$ at the mean of $S_\lambda$ gives $\log f_\lambda(1)\ge \E\log f_\lambda(S_\lambda)\ge-1$. This proves (8).
+
+Every objective in the definition of $\Lambda_m^*$ has a representative $t=-\lambda$ with positive rates satisfying the reciprocal-sum condition: choose the unique $c>\max_i t_i$ for which $\sum_i(c-t_i)^{-1}=1$, possible by strict decreasing continuity from infinity to zero. The shift from $t$ to $t-c\mathbf1=-\lambda$ does not change the objective, as noted above. By (7),
+\[
+ \Lambda_m^*(x)=\sup_{\lambda_i>0:\,\sum\lambda_i^{-1}=1}
+ \left[\sum_i(\log\lambda_i-\lambda_i x_i)
+       -\log((m-1)!)-\log f_\lambda(1)\right]. \tag{9}
+\]
+For every $\lambda_i>0$, $\log\lambda_i-\lambda_i x_i\le -1-\log x_i$, with equality at $\lambda_i=1/x_i$. These maximizing rates simultaneously satisfy the reciprocal-sum condition since $\sum_i x_i=1$. The upper bound in (9) uses $f_\lambda(1)\ge e^{-1}$ uniformly, while evaluation at these particular rates and $f_\lambda(1)\le m$ gives the lower bound. Thus
+\[
+ -m-\sum_i\log x_i-\log((m-1)!)-\log m
+ \le\Lambda_m^*(x)
+ \le -m-\sum_i\log x_i-\log((m-1)!)+1.
+\]
+Stirling's formula $\log((m-1)!)=(m-\tfrac12)\log m-m+O(1)$ converts this into (6), uniformly even for points arbitrarily near the simplex boundary.
+\end{proof}
+
+\section{From Cramér cost to depth and capture}
+Let $q_m(x)$ be the Tukey depth, the infimum of $\mu_m(H)$ over closed affine halfspaces in the affine span containing $x$. Theorem 1.1 of Pafis \cite{Pafis} asserts for any uniform measure on a convex body of intrinsic dimension $d$, and every interior point,
+\[
+ \frac{c}{\sqrt d}e^{-\Lambda^*(x)}
+ \le q(x)\le e^{-\Lambda^*(x)}. \tag{10}
+\]
+We credit this sharp general estimate, which would immediately give $q_m(x)\ge c_1 m^{-1}e^{-B_m(x)}$ by (6) in dimension $m-1$. To make our main theorem independent of the recent general preprint, we give a direct simplex-specific proof of that lower bound below using only classical one-dimensional log-concavity. There is also a particularly simple sharper upper bound:
+\[
+ \frac{c_1}{m}e^{-B_m(x)}\le q_m(x)\le e^{-B_m(x)}. \tag{11}
+\]
+To prove the upper bound directly, use the standard representation $Y=(E_i/\sum_jE_j)_i$ for independent rate-one exponentials $E_i$. For clarity, changing variables $E_i=s y_i$ where $s=\sum E_i$ gives Jacobian $s^{m-1}$ and joint density proportional to $s^{m-1}e^{-s}$ times uniform Lebesgue measure in the simplex coordinates, proving the representation. If $x$ is not the centroid, take $b_i=1-1/(mx_i)$, so $\sum_i b_i x_i=0$ and the vector $b$ is not constant. The halfspace $\{y:\sum_i b_i y_i\ge0\}$ thus has boundary through $x$. The exponential representation and Markov's inequality give
+\[
+ \PP\left(\sum_i b_iY_i\ge0\right)
+ =\PP\left(\sum_i b_i E_i\ge0\right)
+ \le\E e^{\sum_i b_iE_i}
+ =\prod_i(1-b_i)^{-1}
+ =\prod_i mx_i=e^{-B_m(x)},
+\]
+since every $b_i<1$. At the centroid $B_m=0$ the upper bound is simply $q_m\le1$.
+
+For the lower bound of (11), consider any halfspace through an interior point $x$. In the exponential representation it can be written as $\{\sum_i b_i E_i\ge0\}$ for real coefficients $b_i$ satisfying $\sum_i b_i x_i=0$. Indeed subtract the common scalar $\langle a,x\rangle$ from the coefficient vector $a$ of the halfspace. If all $b_i=0$ the event is certain; otherwise there are both strictly positive and strictly negative $b_i$, since every $x_i>0$. Put $T=\sum_i b_i E_i$. If $\sum_i b_i\ge0$, $T$ has nonnegative mean and is log-concave (convolution of scaled exponential densities, omitting zero coefficients); its probability of being at least the mean is at least $1/e$ by the one-dimensional Grünbaum inequality for log-concave densities, as in Lovász--Vempala \cite[Lemma 5.4]{LV}. This gives the required lower bound because $B_m\ge0$.
+
+If $\sum_i b_i<0$, put $b_{\max}=\max_i b_i>0$. The strictly increasing continuous function
+\[
+ \sum_i\frac{b_i}{1-tb_i},\qquad 0\le t<1/b_{\max},
+\]
+starts negative and tends to $+\infty$ at the right endpoint. Choose its unique zero $t>0$, and define $\lambda_i=1-tb_i>0$. Under the new independent exponential laws of rates $\lambda_i$, the variable $Z=t\sum_i b_i E_i$ is centered, and
+\[
+ \sum_i\lambda_i^{-1}=m,\qquad
+ \operatorname{Var}_{\lambda} Z=\sum_i(1/\lambda_i-1)^2\le m^2 .
+\]
+The first equality follows by multiplying the defining zero equation by $t$ and using $tb_i=1-\lambda_i$; the second follows by independence and the exponential variances, since the sum of the positive reciprocals is $m$. The nonzero $b_i$ ensure positive variance, and $Z$ has a one-dimensional log-concave density. For any centered log-concave density of variance $s^2>0$, Lovász--Vempala \cite[Theorem 5.14(a),(d) in dimension one]{LV} gives an absolute lower bound $c/s$ on the interval $[0,s/9]$ by standardization. Therefore
+\[
+ \E_\lambda[e^{-Z}\mathbf1_{\{Z\ge0\}}]
+ \ge \frac{c}{s}(1-e^{-s/9})
+ \ge \frac{c'}{1+s}\ge \frac{c''}{m}.
+\]
+The likelihood ratio of the original independent rate-one exponentials to the tilted independent rate-$\lambda_i$ exponentials equals $\exp(-\sum_i\log\lambda_i-Z)$. Moreover, $\sum_i\lambda_i mx_i=m$ by $\sum_i b_ix_i=0$; AM--GM gives $\prod_i(\lambda_i mx_i)\le1$, that is $\sum_i\log\lambda_i\le B_m(x)$. The original halfspace probability consequently satisfies
+\[
+ \PP(T\ge0)=e^{-\sum_i\log\lambda_i}
+             \E_\lambda[e^{-Z}\mathbf1_{\{Z\ge0\}}]
+ \ge c''m^{-1}e^{-B_m(x)}.
+\]
+Every halfspace containing $x$ contains a parallel halfspace with boundary through $x$, so the infimum proves the lower bound in (11). This direct proof establishes the estimate independently of (10); the Cramér-transform result (6) is also of interest in its own right.
+
+
+If $x\in Q_{m,N}$, every closed halfspace containing $x$ contains at least one sample: otherwise all samples lie in its strictly complementary open halfspace and so does their hull. Therefore the union bound and infimum over halfspaces yield
+\[
+ p_{m,N}(x):=\PP(x\in Q_{m,N})\le N q_m(x)\le N e^{-B_m(x)}. \tag{12}
+\]
+For the converse, the general theorem of Hayakawa--Lyons--Oberhauser \cite{HLO} defines $N_x$ to be the least sample size for capture probability at least $1/2$ and proves $q_m(x)N_x\le3(m-1)+1$; see also Pafis \cite[Theorem 1.2]{Pafis}, which applies this inequality to (10). Thus by (11),
+\[
+ N_x\le C_1 m^2e^{B_m(x)}. \tag{13}
+\]
+Partition the $N$ independent samples into $\lfloor N/N_x\rfloor$ disjoint complete groups of $N_x$ samples, ignoring a final remainder. If any group hull captures $x$, the full hull captures $x$. Independence and definition of $N_x$ imply
+\[
+ 1-p_{m,N}(x)\le 2^{-\lfloor N/N_x\rfloor}. \tag{14}
+\]
+Equations (12)--(14) are uniform in $N$ and interior $x$; there is no requirement that membership events for different $x$ be independent.
+
+\section{The Gaussian law of the simplex cost}
+For $X$ uniform in the simplex, with the exponential representation above,
+\[
+ B_m(X)=m\log\left(\frac{\sum_i E_i}{m}\right)-\sum_i\log E_i. \tag{15}
+\]
+Let $W_i=E_i-1-\log E_i$. The $W_i$ are independent, identically distributed, with all finite moments; the gamma-integral identities give
+\[
+ \E W_i=\gamma,\qquad \operatorname{Var}W_i=1+\pi^2/6-2=\sigma^2.
+\]
+Indeed $\E\log E=-\gamma$, $\operatorname{Var}(\log E)=\pi^2/6$, $\operatorname{Var}E=1$, and $\E[E\log E]=1-\gamma$ (differentiate $\Gamma$ at 1 and 2), so $\operatorname{Cov}(E,\log E)=1$. Thus the third absolute centered moment is finite, and the classical Berry--Esseen theorem applies to the sum of the $W_i$:
+\[
+ \sup_{u\in\mathbb R}\left|
+ \PP\left(\frac{\sum_iW_i-\gamma m}{\sigma\sqrt m}\le u\right)
+ -\Phi(u)\right|\le C_2/\sqrt m. \tag{16}
+\]
+By the elementary Chernoff bound for a sum of rate-one exponentials, for a sufficiently large absolute $C_3$ and all sufficiently large $m$, the event
+\[
+ \left|\frac1m\sum_i E_i-1\right|\le C_3\sqrt{\frac{\log m}{m}}
+\]
+has probability at least $1-m^{-2}$. For example the exponential moment $\E e^{tE}=(1-t)^{-1}$ gives an exponent at least $m a^2/4$ in each tail for deviations $a\in(0,1/2)$; choose $C_3$ large enough. On this event the Taylor remainder of $\log(1+u)$ at zero is bounded in modulus by $2u^2$, so (15) implies
+\[
+ |B_m(X)-\sum_i W_i|\le C_4\log m. \tag{17}
+\]
+Consequently (16), shifting its threshold by the deterministic error in (17) and bounding the exceptional probability by $m^{-2}$, gives the uniform Kolmogorov estimate
+\[
+ \sup_{v\in\mathbb R}\left|\mu_m(B_m\le v)-
+       \Phi\left(\frac{v-\gamma m}{\sigma\sqrt m}\right)\right|
+ \le C_5\frac{\log(2m)}{\sqrt m}. \tag{18}
+\]
+In particular every interval of length $12\log m$ in the $B_m$ variable has measure at most $C_6\log(2m)/\sqrt m$. The normal distribution has bounded density; the uniform error in (18) controls the difference of interval endpoints. Taking left limits works even without first claiming the absence of atoms.
+
+\section{Random volume, not just its expectation}
+Fix $m,N$ and set $v=\log N$. Let the deterministic band be
+\[
+ I_{m,N}=\{x:|B_m(x)-v|\le6\log m\}.
+\]
+On $\{B_m>v+6\log m\}$, the probability of capture is at most $m^{-6}$ by (12). On $\{B_m<v-6\log m\}$, equations (13)--(14) give failure probability at most $2^{-\lfloor m^4/C_1\rfloor}$, since $N/N_x\ge m^4/C_1$. Thus by Tonelli, the expected discrepancy outside the band, namely
+\[
+ U_{m,N}=\mu_m\left((Q_{m,N}\triangle D_{m,N})\setminus I_{m,N}\right),
+\]
+is at most $m^{-6}+2^{-\lfloor m^4/C_1\rfloor}$, uniformly in $N$. No dependence assumption among the point membership events enters this integration. Inside the band the discrepancy is at most its deterministic measure, bounded via (18) by $C_6\log(2m)/\sqrt m$. This proves (2), and since
+\[
+ |\mu_m(Q_{m,N})-\mu_m(D_{m,N})|
+ \le \mu_m(Q_{m,N}\triangle D_{m,N}),
+\]
+equation (18) at $v$ proves (1).
+
+More strongly, for any prescribed deterministic $N_m$, Markov gives
+\[
+ \PP(U_{m,N_m}>m^{-2})\le m^{-4}+m^2 2^{-\lfloor m^4/C_1\rfloor}.
+\]
+The right side is summable over $m$, so by the first Borel--Cantelli lemma the outside-band discrepancy is at most $m^{-2}$ eventually almost surely, under any joint coupling across dimensions. The inside-band deterministic bound then proves the claimed eventual almost-sure rates. The result does not assert simultaneous convergence for every possibly sample-dependent sequence $N_m$. All normalized volumes and the limiting CDF values lie in $[0,1]$; almost-sure convergence therefore implies convergence of all finite positive powers of the absolute error by bounded convergence. This establishes (3) and both sides of the conjectured threshold.
+
+\section{Exponential upper error and simplicial-polytope consequence}
+The stronger upper-side estimate (4) follows from the same capture argument. Since $\log u\le u-1$ for $u>0$, (15) gives $B_m(X)\le\sum_iW_i$ deterministically in the exponential representation. For $t\in(0,1)$ the moment-generating function of $W$ is finite, indeed
+\[
+ \E e^{tW}=e^{-t}\int_0^\infty u^{-t}e^{-(1-t)u}\,du,
+\]
+and its derivative at zero is $\E W=\gamma$. The ordinary Chernoff bound hence gives, for each $\varepsilon>0$,
+\[
+ \mu_m(B_m>(\gamma+\varepsilon/2)m)
+ \le \PP\left(\sum_iW_i>(\gamma+\varepsilon/2)m\right)
+ \le e^{-c_\varepsilon m}.
+\]
+If $N\ge e^{(\gamma+\varepsilon)m}$, then all points outside that exceptional set satisfy $N/N_x\ge e^{\varepsilon m/2}/(C_1m^2)$ by (13). Their failure probabilities are bounded by (14), which are smaller than $e^{-c_\varepsilon m}$ for large $m$. Integration gives (4), enlarging constants for small dimensions.
+
+For (5), take an interior point of $P$ and cone each of its $M$ simplex facets to it. These are full-dimensional simplices, their interiors pairwise disjoint and covering $P$ except partition boundaries of zero volume. This is the same classical partition used by Frieze--Pegden--Tkocz for their Theorem 1.3. Put $m=d+1$ and write $p_i>0$ for each simplex fraction of total volume, with $\sum_{i=1}^M p_i=1$. The combined weight of cells with $p_i<e^{-\varepsilon m/4}/M$ is at most $e^{-\varepsilon m/4}$. In any other cell the number $L_i$ of independent uniform samples falling there is marginally binomial $(N,p_i)$ with mean at least $e^{(\gamma+3\varepsilon/4)m}$. The probability it is below $e^{(\gamma+\varepsilon/2)m}$ is at most $\exp(-c e^{(\gamma+3\varepsilon/4)m})$ by the binomial lower-tail Chernoff bound for all large $m$. Conditional on $L_i$, the points in that cell are independent uniform points there. Its local hull is contained in the global hull. Therefore conditional on sufficiently many samples, (4) with $\varepsilon/2$ and affine invariance bounds its expected missing local fraction by $C_{\varepsilon/2}e^{-c_{\varepsilon/2}m}$. The conditional bound is uniform over the size and shape of the cell. Summing the local missing fractions weighted by $p_i$ and adding the negligible total weight of the small cells gives (5). There is no union bound over $M$, which need not be restricted. Markov and Borel--Cantelli give almost-sure near-full volume along every such sequence. In particular the sharp simplex exponential base serves as a valid upper factor for the old simplicial-polytope theorem.
+
+\section{Attribution and limitations}
+The source conjecture is the sentence immediately following Theorem 1.7 on p.\ 3 of \cite{FPT}. The earlier source's lower-side exponent, normalized-exponential representation and partition into simplices are prior. The uniform logarithmic simplex cost estimate (6), its Gaussian profile and the two-sided quantitative actual-volume control are the present candidate contributions. The sharp pointwise general depth inequality is Pafis (August 2026), not ours; the general median sampling bound is Hayakawa--Lyons--Oberhauser (2023), not ours. The direct exponential-tilt argument above avoids reliance on the recent general comparison theorem. The established Hayakawa--Lyons--Oberhauser sampling theorem and the classical Lovász--Vempala density estimates are explicit dependencies. A related December 20, 2026 preprint of Zixuan He, \emph{Random hull deficits and exponential moments of the Cramér transform}, WRS-P010745-v1, concerns worst-case log-concave missing-mass criteria and Cramér exponential moments; the direct screening reported no simplex-specific claim or Gaussian critical profile therein. It is not invoked for the proof here.
+
+Direct targeted December 25, 2026 WRS title/abstract and full-text searches for FPT's source title, arXiv:2002.11693, simplex Euler--Mascheroni random-polytope threshold, and related Pafis arXiv:2608.29972 found no matching simplex threshold proof in the returned records (the adjacent He preprint above was identified and distinguished). Indexed recent searches likewise found the prior nonsharp simplex threshold, Pafis's general comparison and product-measure threshold work, not the Gaussian simplex profile. Priority is provisional, not an external peer-review claim. We do not claim a general sharp threshold for arbitrary convex bodies, the finite-dimensional exact distribution of random hull volume, a central limit theorem for random fluctuations about the deterministic profile, or simultaneous validity for arbitrary sample-dependent stopping times. No formal-verification claim.
+
+\begin{thebibliography}{9}
+\bibitem{FPT} A. Frieze, W. Pegden, T. Tkocz, Random Volumes in $d$-dimensional Polytopes, Discrete Analysis 2020:15, 17 pp., DOI 10.19086/da.17109, arXiv:2002.11693v2. \url{https://arxiv.org/pdf/2002.11693}.
+\bibitem{Pafis} M. Pafis, Cramér transform, half-space depth and threshold phenomena for convex bodies, arXiv:2608.29972 (2026), Theorems 1.1--1.2. \url{https://arxiv.org/pdf/2608.29972}.
+\bibitem{HLO} S. Hayakawa, T. Lyons, H. Oberhauser, Estimating the probability that a given vector is in the convex hull of a random sample, Probability Theory and Related Fields 185 (2023), 705--746, DOI 10.1007/s00440-022-01186-1, arXiv:2101.04250.
+\bibitem{LV} L. Lovász, S. Vempala, The geometry of logconcave functions and sampling algorithms, Random Structures \& Algorithms 30 (2007), 307--358, DOI 10.1002/rsa.20135. Lemma 5.4 and Theorem 5.14. \url{https://faculty.cc.gatech.edu/~vempala/papers/logcon.pdf}.
+\bibitem{He} Z. He, Random hull deficits and exponential moments of the Cramér transform, WRS-P010745-v1, December 20, 2026. Related, not used. \url{https://worldresearchstate.com/research/papers/WRS-P010745/v/1/}.
+\end{thebibliography}
+\end{document}

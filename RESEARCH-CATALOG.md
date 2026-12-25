@@ -1,5 +1,11 @@
 # Full research catalog — Blake Stone
 
+### Three substantial probability and geometry questions (December 25)
+
+- [Frieze–Pegden–Tkocz sharp simplex threshold](Geometry/Frieze-Pegden-Tkocz-Simplex-Random-Hull-Sharp-Gaussian-Threshold-20261225/README.md): full e^γ conjecture candidate, Gaussian transition, quantitative almost-sure volume and simplicial-polytope upper factor. Two cold audits.
+- [Aldous–Fill 1994 antivoter sharp extremal variance](Probability/Aldous-Fill-Antivoter-Full-Extremal-Variance-Reversible-Directed-Stability-20261225/README.md): complete-graph maximum, equality and stability, weighted reversible and directed doubly stochastic extensions. Two cold audits and 180 independent exact tests.
+- [Yoshino et al. weak-decoherence quantum walk crossover](Probability/Yoshino-et-al-Weak-Decoherence-Intermediate-Quantum-Walk-Telegraph-Limit-20261225/README.md): all intermediate power-law scales, normal–arcsine mixture/all positive moments, critical telegraph interpretation and proposed correction to Eq. 25. Two cold audits and independent numerical recurrences; not a journal-accepted erratum. All internal, no Lean or external peer review.
+
 ### Second-order covering and exact FPT algorithms (December 25)
 
 - [Universal second-order random covering threshold](Geometry/Bukh-Gao-Liu-Pikhurko-Sun-Universal-Projection-Body-Second-Order-Random-Covering-Threshold-20261225/README.md): A+n log(A/n)+O(n) uniformly in shape and packing torus, explicit lower/upper order-n bounds; symmetric/cube improvements, Poisson and fixed-size. Classical fixed-dimensional Janson/contact methods credited. Two cold audits.
