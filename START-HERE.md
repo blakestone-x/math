@@ -1,5 +1,11 @@
 # Selected recent research highlights
 
+### Broad finite-group and probability structural extensions (December 25)
+
+- [Minimum DP color function: arbitrary finite holonomy groups](Graph-Theory/Kaul-Mudrock-DP-Finite-Holonomy-Groups-Period-Criteria-20261225/README.md) — Exact eventual flat-action reduction and even/odd essential-cycle criteria; finite-group structural theorem.
+- [Hoehner–Kur universal simultaneous variance crossover](Probability/Hoehner-Kur-All-Simultaneous-Dimension-Sample-Variance-Crossover-20261225/README.md) — Sharp multiplicative law for every diverging dimension/sample sequence, including vanished pair-correlation scale.
+
+
 ### Two broad structural extensions and checked edge-cover core (December 25)
 
 - [Kaul–Mudrock DP color function: exact least eventual period every integer](Graph-Theory/Kaul-Mudrock-DP-Color-Function-All-Integer-Eventual-Quasipolynomial-Periods-20261225/README.md) — For all m≥2, explicit graph on m²+3m+3 vertices and least period exactly m.
