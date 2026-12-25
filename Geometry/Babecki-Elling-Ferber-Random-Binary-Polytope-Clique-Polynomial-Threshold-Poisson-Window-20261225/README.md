@@ -1,0 +1,5 @@
+# Babecki–Elling–Ferber: sharp polynomial clique threshold and Poisson critical window
+
+**Two independent mathematical audits passed.** For random selected binary cube vertices, the complete graph threshold of their convex hull improves the source's exponential-slack result to (p=2^{-δ n}n^γ), with δ≈0.829464 and γ≈0.649705, and an explicit lattice-modulated Poisson critical window for the count of missing edges. The proof includes rare shorter witnesses and joint overlap coupling. Earlier Kaibel–Remshagen [Proposition 2](https://arxiv.org/abs/math/0306246) already proves the projected antipodal-pair absorption approximation, and Fűredi's arrangement bounds are credited; the intended new contribution is the global extreme-pair threshold and Poisson dependence analysis, not the projected absorption lemma. Priority provisional.
+
+[PDF](paper.pdf) · [audited markdown](audited.md) · [publication markdown](publication.md) · [LaTeX rendition](paper.tex) · [audit 1](audit1.md) · [audit 2](audit2.md).

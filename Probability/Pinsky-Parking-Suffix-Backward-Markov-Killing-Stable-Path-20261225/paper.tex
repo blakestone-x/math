@@ -1,0 +1,225 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Exact backward Markov killing of the increasing parking suffix and its joint stable-subordinator limit}
+\author{Blake Stone (AI-assisted mathematical candidate)}
+\date{December 25, 2026}
+\setlength{\textwidth}{6.8in}\setlength{\oddsidemargin}{-.15in}\emergencystretch2em\sloppy
+\begin{document}
+\maketitle
+\begin{abstract}
+For a uniform parking function, the longest increasing suffix of the final car positions has a cubic threshold. We identify a stronger exact finite-\(n\) backward Markov description: the spatial gaps of the increasing suffix extend by a size-biased Borel split of the remaining distance, with explicit failure hazard \((s-j)/(N-j-1)\) at suffix length \(j\) and total gap \(s\), where \(N=n+1\). On the cubic time scale, the latent cumulative gap process converges to a \(1/2\)-stable subordinator. Its lifetime is determined by the first passage of its integrated area across an independent exponential threshold. This gives joint convergence of the maximal suffix length and its entire stopped spatial path, unifying the companion Weibull and conditional Poisson results through one killing mechanism.
+\end{abstract}
+
+\section{Statement}
+In the ordinary one-way parking model, \(n\) labeled cars arrive in label order and park at their preferred site or the first available site further right. Choose a parking function uniformly, so every car parks. Write \(Y_i\) for its final position and \(L_n\) for the longest increasing suffix of \(Y_1,\ldots,Y_n\). Write \(N=n+1\). Read backwards along the maximal increasing suffix, defining
+\[
+ G_1=N-Y_n,\qquad
+ G_\ell=Y_{n-\ell+2}-Y_{n-\ell+1}\quad
+ (2\le\ell\le L_n),\qquad
+ S_j=\sum_{\ell=1}^jG_\ell\quad(0\le j\le L_n),
+\]
+with \(S_0=0\). These gaps are positive integers and \(S_j=N-Y_{n-j+1}\) for \(1\le j\le L_n\). The process is stopped (kept constant) once the suffix cannot be extended backwards.
+
+Let \(p_g=e^{-g}g^{g-1}/g!\), \(g\ge1\), be the critical Borel law. For any integer \(M\ge2\) define a probability mass on \(1\le g<M\) by
+\[
+ q_M(g)=\frac{p_g(M-g)p_{M-g}}{(M-1)p_M}. \tag{1}
+\]
+\begin{theorem}\label{exact}
+The sequence of successful backwards gap extensions is exactly a killed Markov chain. At a live state \((j,s)\), \(0\le j<n\), \(s=S_j\), the conditional probability of failure on attempting extension \(j+1\) is
+\[
+ h_{N,j}(s)=\frac{s-j}{N-j-1}. \tag{2}
+\]
+Conditional on successful extension, the new gap has law \(q_{N-s}\) from (1), and the new state is \((j+1,s+g)\). If \(s=N-1\) the chain necessarily fails on the next attempted extension (and no conditional gap law is required). At \(j=n=N-1\) it stops by definition. The initial state is \((0,0)\), giving success of the first extension with probability one.
+\end{theorem}
+
+Put \(a=N^{1/3}\), \(b=N^{2/3}\), and \(X_n(t)=b^{-1}S_{\min(L_n,\lfloor at\rfloor)}\), \(t\ge0\) (with the stopped convention above). Let \(S(t)\) be the \(1/2\)-stable subordinator with Laplace exponent \(\sqrt{2\lambda}\), i.e.
+\[
+ \mathbb E[e^{-\lambda S(t)}]=e^{-t\sqrt{2\lambda}},
+ \quad \lambda\ge0,
+\]
+which can be realized from the Poisson random measure of intensity
+\(dt\,dy/(\sqrt{2\pi}\,y^{3/2})\) on positive times and jumps. Let \(E\) be an independent standard exponential variable and
+\[
+ A(t)=\int_0^t S(u)\,du,\qquad
+ \tau=\inf\{t\ge0:A(t)\ge E\}. \tag{3}
+\]
+\begin{theorem}\label{limit}
+As \(n\to\infty\),
+\[
+ \left(\frac{L_n}{a},\, X_n(\cdot)\right)
+ \ \Longrightarrow\
+ \bigl(\tau,\, S(\,\cdot\wedge\tau)\bigr)
+ \tag{4}
+\]
+jointly with the Skorokhod \(J_1\) topology on every compact time interval (equivalently the standard local Skorokhod topology on paths on \([0,\infty)\)). In particular the random stopping position \(S_{L_n}/b\) converges in distribution to \(S(\tau)\). The lifetime law is
+\[
+ \mathbb P(\tau>c)=\exp(-2\sqrt2\,c^{3/2}/3),\qquad c\ge0. \tag{5}
+\]
+Conditionally on \(\tau>c\), the jumps of \(S\) up to time \(c\) are a Poisson random measure with tilted intensity
+\[
+ \frac{e^{-(c-t)y}}{\sqrt{2\pi}\,y^{3/2}}\,dt\,dy,\qquad
+ 0<t<c,\ y>0. \tag{6}
+\]
+This is the same conditional point-process law as the companion result \cite{conditional}, after reversing its time coordinate from the first suffix car to the last.
+\end{theorem}
+
+These results build on the exact success-weighted gap formula in \cite{conditional}. We rederive the formula's required finite-state version below, so the exact dynamics and joint limit are not logically dependent on acceptance of any earlier asymptotic argument. Pinsky's original final journal source \cite[Theorem 14]{Pinsky} proves increasing order of the final \(j=o(n^{1/6})\) cars with high probability; his Corollary 13 gives fixed-\(j\) independent Borel gaps and Theorem 7 gives exact positional probabilities. Our direct derivation concerns the backward Markov killing mechanism and the whole stopped process at the sharp scale. The companion scalar result \cite{scalar} and conditional result \cite{conditional} already give (5) and the reversed version of (6) by separate proofs, including associated moment convergence; we do not claim them as new independent contributions here.
+
+\section{Exact finite backward dynamics}
+We first prove a probability formula for successful gap vectors. Let \(j\) be between 1 and \(n\), and fix positive integers \(g_1,\ldots,g_j\) with cumulative \(s_\ell=\sum_{i=1}^\ell g_i\) and \(s_j<N\). Put \(k=j+1\), \(\rho_{N,k}=\prod_{r=0}^{k-1}(1-r/N)\). Then
+\[
+ \mathbb P(L_n\ge j,\ G_1=g_1,\ldots,G_j=g_j)
+ =\frac{p_{N-s_j}}{p_N\rho_{N,j+1}}
+      \prod_{\ell=1}^j p_{g_\ell}
+      \prod_{\ell=1}^j\left(1-\frac{s_\ell}{N}\right).
+ \tag{7}
+\]
+Here is a short derivation, repeating the finite circular argument underlying \cite{scalar,conditional}. Run the \(N-1\) cars on \(N\) circular sites with independent uniform preferences. Rotating the unique final empty site to site \(N\) gives exactly the uniform line parking function: that site has never been chosen or crossed by any car, and every line parking function has exactly \(N\) such circular rotations. Before the last \(j\) cars arrive, the \(k\) remaining empty sites terminate \(k\) occupied stretches. As in classical parking block counting, the rooted ordered positive block lengths \(b_0,\ldots,b_j\) of total \(N\) have the independent Borel law conditioned on total \(N\): for specified root site and lengths, distributing the first \(N-k\) labeled cars into stretches and parking each sublist gives \((N-k)!\prod b_i^{b_i-2}/(b_i-1)!=(N-k)!e^N\prod p_{b_i}\); the root-location and uniform-root-choice factors are constant across compositions.
+
+A final increasing suffix occurs precisely when the last \(j\) cars fill the initial remaining empty sites successively in consecutive clockwise order, leaving the unchosen terminal site as the final cut. Conditional on the blocks, selecting the first terminal of length \(b_0\) occurs with probability \(b_0/N\), and each later selection merges into the next block, giving product of successive prefix sums divided by \(N\). The chronological clockwise gaps after the first terminal are \(b_1,\ldots,b_j\); their reverse list is \(g_1=b_j,\ldots,g_j=b_1\). Thus the successive prefix probabilities are \(1-s_j/N,\ldots,1-s_1/N\). By rooted cyclic exchangeability there are \(k\) disjoint equivalent first-terminal choices. The remaining first-block length is \(N-s_j\). Finally, Lagrange inversion of the Borel generating function \(F(z)=ze^{F(z)-1}\) gives
+\[
+ \mathbb P(B_0+\cdots+B_j=N)=k p_N\rho_{N,k}
+\]
+for independent Borel variables. These facts give (7). The formula also holds for \(j=0\) with empty products and \(s_0=0\).
+
+Now compare (7) for a state \(j<n\), \(s=s_j\), and a successful extension by a positive \(g\) with \(s+g<N\). The ratio, which is the conditional probability of this exact next gap and successful extension, is
+\[
+ \begin{aligned}
+ K_{N,j}(s,g)
+ &=p_g\left(1-\frac{s+g}{N}\right)
+        \frac{p_{N-s-g}}{p_{N-s}}
+        \frac{\rho_{N,j+1}}{\rho_{N,j+2}}\\
+ &=\frac{p_g(N-s-g)p_{N-s-g}}{(N-j-1)p_{N-s}},
+ \qquad 1\le g<N-s.
+ \end{aligned} \tag{8}
+\]
+The ratio depends only on \((j,s)\), not earlier gaps. The Borel--Tanner identity for two variables gives, for \(M\ge2\),
+\[
+ \sum_{g=1}^{M-1}p_gp_{M-g}
+ =2p_M(1-1/M).
+\]
+By symmetry,
+\[
+ \sum_{g=1}^{M-1}p_g(M-g)p_{M-g}
+ =\frac M2\sum_{g=1}^{M-1}p_gp_{M-g}
+ =(M-1)p_M. \tag{9}
+\]
+Hence (1) is a probability law. Summing (8) gives continuation probability
+\((N-s-1)/(N-j-1)\), including the value zero if \(s=N-1\), with an empty sum in that case. The complement is exactly (2); always \(j\le s\le N-1\). This proves Theorem \ref{exact}, including the boundary cases.
+
+\section{Latent gap process and uniform approximation}
+For a convenient construction, produce a latent positive-gap chain without killing, using \(q_{N-s}\) at cumulative gap \(s\), while \(s<N-1\). If \(s=N-1\), stop generating marks and hold the latent cumulative gap constant. Its values are denoted \(\widetilde S_j\). Let \(E\) be independent exponential of mean one. At each attempted extension \(j+1<n+1\), if the latent path is not yet exhausted, write
+\[
+ r_{N,j}(\widetilde S_j)
+ =\frac{N-\widetilde S_j-1}{N-j-1}.
+\]
+For the purpose of cumulative hazards, use this formula until the first time its numerator is zero, and declare the hazard infinite at that time and thereafter. We only need \(0\le j<n\), and before exhaustion \(\widetilde S_j\ge j\) ensures \(0<r_{N,j}\le1\). Define
+\[
+ A_{N,m}=\sum_{j=0}^{m-1}-\log r_{N,j}(\widetilde S_j)
+ \quad(0\le m\le n), \tag{10}
+\]
+with \(-\log0=+\infty\). Take the largest \(m\le n\) such that \(A_{N,m}<E\) (the set is nonempty since \(A_{N,0}=0<E\)). The stopped latent chain and this lifetime have the same law as the parking gaps and \(L_n\). Indeed given the past latent chain up to a successful state and survival so far, the residual exponential variable above the accumulated hazard is independent exponential by the memoryless property. Its chance of exceeding the next hazard is exactly \(r_{N,j}\), and the next latent gap is independently generated with law \(q_{N-s}\), depending on the current state. Thus the killed chain has transition (8) and the correct failure mass; the equality event with a finite hazard has probability zero conditional on the latent chain. At \(m=n\) there is no further attempted extension.
+
+We will compare latent gaps with independent Borel variables. The key estimate is
+\[
+ \|q_M-p\|_{\rm TV}\le C M^{-1/2}\qquad(M\ge2). \tag{11}
+\]
+To prove it, first restrict to \(1\le g\le M/2\). Stirling with uniform relative error \(p_\ell=(2\pi)^{-1/2}\ell^{-3/2}(1+O(1/\ell))\) gives
+\[
+ \frac{(M-g)p_{M-g}}{(M-1)p_M}
+ =\frac{M}{M-1}(1-g/M)^{-1/2}(1+O(M^{-1})).
+\]
+On this range the difference of the ratio from one is bounded by \(C(g+1)/M\). Hence the sum of absolute differences between \(q_M(g)\) and \(p_g\) there is \(O(M^{-1/2})\), using \(\mathbb E(B\wedge M)=O(\sqrt M)\). The complementary \(p\)-probability is \(O(M^{-1/2})\). Because both distributions sum to one, the complementary \(q_M\)-probability is at most the complementary \(p\)-probability plus the preceding difference bound. This proves (11) for large \(M\), with finitely many small cases absorbed by the constant.
+
+Fix any finite \(C>0\). Couple the latent gaps up to \(\lfloor Ca\rfloor\) with iid Borel variables \(B_1,B_2,\ldots\) by maximal coupling at each step while the prior latent cumulative sum is at most \(N/2\) and previous gaps have matched. For \(j\le Ca\), such a step has \(M=N-\widetilde S_j\ge N/2\), hence conditional mismatch probability at most \(C_1/\sqrt N\). The iid sum \(\sum_{\ell\le Ca}B_\ell=O_{\mathbb P}(a^2)\), by the tail and truncated-mean bounds for Borel variables and a union bound followed by Markov as in \cite{scalar}. As \(a^2=o(N)\), the iid path stays below \(N/2\) throughout with probability tending to one. Thus the coupling disagrees anywhere before the finite horizon with probability at most
+\[
+ O(a/\sqrt N)+
+ \mathbb P\left(\sum_{\ell\le Ca} B_\ell>N/2\right)=o(1).
+ \tag{12}
+\]
+This also handles early exhaustion of the latent chain, which cannot occur on the coupled good event. The coupling is constructed independently of the exponential threshold \(E\).
+
+\section{Stable path and convergence of integrated hazard}
+The iid Borel cumulative process satisfies the functional convergence
+\[
+ \left(\frac1b\sum_{\ell\le at}B_\ell\right)_{t\ge0}
+ \Longrightarrow (S(t))_{t\ge0}
+ \tag{13}
+\]
+on each finite time interval in \(J_1\). One elementary proof is the Poisson limit of the independent marked array \(\sum_\ell\delta_{(\ell/a,B_\ell/b)}\). For any nonnegative continuous test function supported in \([0,C]\times[\delta,K]\), its Laplace product has individual logarithmic terms of order \(a^{-1}\), evaluated using the uniform Stirling asymptotic of \(p_g\) on \([\delta b,Kb]\). The vertical Riemann sums converge to the jump density \((2\pi)^{-1/2}y^{-3/2}\,dy\) and the time Riemann sum to Lebesgue measure; summing squares of the individual terms gives \(O(a^{-1})\). Thus this array converges vaguely to a Poisson random measure of intensity \(dt\,dy/(\sqrt{2\pi}\,y^{3/2})\). The expected total mark mass of jumps at most \(\delta\), on this scaled horizon, is bounded by \(C_2\sqrt\delta\), and the probability of any mark larger than \(K\) by \(C_2/\sqrt K\), using the same truncated-mean and tail estimates. These estimates also hold for the limit by integration. The finite-jump cumulative processes with marks restricted to \([\delta,K]\) converge in \(J_1\) by matching jump times and sizes (the limit has distinct times and no cutoff-boundary or fixed-endpoint marks almost surely). Omitting small marks then has vanishing uniform-norm effect in probability, and omitting large marks has vanishing probability of any effect. This proves (13) by convergence together. Its limit Laplace exponent is
+\[
+ \int_0^\infty\frac{1-e^{-\lambda y}}{\sqrt{2\pi}\,y^{3/2}}\,dy
+ =\sqrt{2\lambda},
+\]
+by Tonelli after writing \(1-e^{-\lambda y}=\int_0^\lambda y e^{-uy}\,du\) and using \(\Gamma(1/2)=\sqrt\pi\). This identifies the stated stable subordinator. The classical \(1/2\)-stable subordinator is also familiar in other parking-block contexts, such as \cite[Theorem 1.8]{CL}; here it arises for the backward gap process instead.
+
+Define the scaled latent process \(\widetilde X_N(t)=\widetilde S_{\lfloor at\rfloor}/b\) on a fixed interval \([0,C]\) for all large \(N\), so \(\lfloor Ca\rfloor<n\). By (12)--(13), \(\widetilde X_N\Rightarrow S\). In particular \(\max_{j\le Ca}\widetilde S_j/b\) is tight. On the event that this maximum is at most a fixed \(K\), all latent states are unexhausted for large \(N\), and
+\[
+ h_j:=1-r_{N,j}(\widetilde S_j)
+ =\frac{\widetilde S_j-j}{N-j-1}
+ \le2Kb/N=2K/a.
+\]
+There, uniformly over \(m\le Ca\),
+\[
+ \sum_{j<m}|-\log(1-h_j)-h_j|
+ \le 2(Ca)\max_j h_j^2=O_{C,K}(a^{-1}).
+\]
+Moreover
+\[
+ \left|h_j-\frac{\widetilde S_j}{N}\right|
+ \le\frac{\widetilde S_j(j+1)}{N(N-j-1)}
+          +\frac{j}{N-j-1},
+\]
+so the sum of these errors for \(j\le Ca\) is
+\(O_{C,K}(a^2b/N^2+a^2/N)=o(1)\).
+Since the maximum bound holds with probability arbitrarily close to one as \(K\) grows, these estimates prove
+\[
+ \sup_{t\le C}\left|
+ A_{N,\lfloor at\rfloor}
+      -\int_0^t\widetilde X_N(u)\,du
+ \right|\longrightarrow0
+ \quad\text{in probability}. \tag{14}
+\]
+Indeed \(\sum_{j<m}\widetilde S_j/N
+=a^{-1}\sum_{j<m}\widetilde S_j/b
+=\int_0^{m/a}\widetilde X_N(u)\,du\), and the interval from \(m/a\) to \(t\) has length at most \(1/a\) and tight height. If an infinite hazard occurs on the exceptional event, the assertion in probability is interpreted with infinite error there, whose probability tends to zero by (12).
+
+Integration of paths is continuous from \(J_1\) on bounded time intervals into the uniform topology for the indefinite integral: \(J_1\) convergence gives uniformly bounded paths and pointwise convergence at every continuity point of the limit, which has Lebesgue-a.e. continuity, so dominated convergence gives convergence of the \(L^1\) differences, hence uniform convergence of their integrals. Equations (13)--(14) therefore yield joint convergence of the latent process and its cumulative hazard to \((S,A)\), with the hazard coordinate converging uniformly in distribution. The exponential threshold remains independent of each latent path and hence of the limit: the joint laws are products of the respective latent process-hazard law and the fixed exponential law. This completes the convergence of all ingredients.
+
+\section{Stopping-time and stopped-path convergence}
+Almost surely \(S\) is nondecreasing and \(S(t)>0\) for every \(t>0\), because for each fixed positive \(t\), \(\mathbb P(S(t)=0)=\lim_{\lambda\to\infty}e^{-t\sqrt{2\lambda}}=0\), and the all-time statement follows by rational times and monotonicity. Thus \(A(t)=\int_0^tS(u)\,du\) is continuous, strictly increasing on positive times, starts at zero and tends to infinity (since \(S(1)>0\)). The variable \(\tau\) in (3) is finite and positive almost surely. Conditional on the path \(S\), the set of its discontinuity times is countable; independence and continuity of \(E\) imply \(E\ne A(t)\) at all such times almost surely. Hence \(S\) is continuous at \(\tau\). Also \(\mathbb P(\tau=C)=0\) for every deterministic \(C>0\), by conditioning on \(S\) and the atomlessness of \(E\).
+
+On a fixed interval \([0,C]\), uniform approximation of the increasing cumulative hazard and convergence of its threshold imply convergence of the crossing time clipped at \(C\). For a limiting crossing in \((0,C)\), for each small \(\epsilon>0\) one has strict inequalities \(A(\tau-\epsilon)<E<A(\tau+\epsilon)\), which force the discrete crossing into that interval eventually. If \(\tau>C\), there is no limiting crossing on the interval and uniform approximation ensures there is no prelimit crossing there. The actual prelimit lifetime is one unit less than the first failed attempt, so the scaled difference between the crossing and \(L_n/a\) is at most \(1/a\), which tends to zero. If a prelimit crossing does not occur by \(n\) attempts, that horizon is \(n/a\to\infty\), and is irrelevant on every fixed interval. These continuity arguments can be applied by the continuous-mapping theorem or a Skorokhod representation of the preceding joint convergence; the exceptional infinite-hazard event has probability \(o(1)\) on each fixed interval.
+
+Stopping a \(J_1\)-convergent sequence of paths at times converging to a continuity time of the limiting path preserves \(J_1\) convergence. Explicitly, if \(\lambda_N\) are increasing continuous time changes with \(\|\lambda_N-\mathrm{id}\|_\infty\to0\), \(\|x_N\circ\lambda_N-x\|_\infty\to0\), and \(t_N\to t_0\), put \(u_N=\lambda_N^{-1}(t_N)\to t_0\). Then the stopped path evaluated at \(\lambda_N(t)\) equals \(x_N(\lambda_N(t\wedge u_N))\), which differs uniformly by \(o(1)\) from \(x(t\wedge u_N)\). The latter differs uniformly from \(x(t\wedge t_0)\) by \(o(1)\) because \(x\) is continuous at \(t_0\); differences only involve endpoints in a shrinking neighborhood of \(t_0\). If the crossing lies beyond the chosen interval, the paths remain unstopped there. Apply this at \(t_0=\tau\) almost surely. Together with the crossing argument this yields joint convergence of the stopped paths and clipped lifetime on every fixed horizon \(C\). Since \(\tau<\infty\) almost surely and \(\mathbb P(L_n/a>C)\to\mathbb P(\tau>C)\) for each such \(C\) by the same crossing criterion, choosing \(C\) large removes lifetime clipping in the joint convergence. Consistency on finite intervals (each deterministic endpoint is a limiting path continuity point almost surely, as the subordinator has no fixed-time jump and the stopped path introduces none at \(\tau\)) gives the local Skorokhod statement. Evaluating the full stopped process at a large deterministic horizon and then sending that horizon to infinity likewise gives convergence of its terminal value \(S_{L_n}/b\) to \(S(\tau)\). This proves (4).
+
+\section{Weibull lifetime and conditional Doob tilt}
+Given the subordinator path, the probability of surviving to \(c\) is \(e^{-A(c)}\). If its jumps are the points \((t_i,y_i)\) of the underlying Poisson random measure, Tonelli yields \(A(c)=\sum_{t_i\le c}(c-t_i)y_i\). The Poisson Laplace functional then gives
+\[
+ \begin{aligned}
+ \mathbb P(\tau>c)
+ &=\exp\left[-\int_0^c\int_0^\infty
+       (1-e^{-(c-t)y})\frac{dt\,dy}{\sqrt{2\pi}\,y^{3/2}}\right]\\
+ &=\exp\left[-\int_0^c\sqrt{2(c-t)}\,dt\right]
+ =\exp[-2\sqrt2\,c^{3/2}/3].
+ \end{aligned}
+\]
+The same identity proves the conditional jump law: for a nonnegative compactly supported test function \(g\), multiply the Poisson Laplace weight \(e^{-\sum g(t_i,y_i)}\) by the survival weight \(e^{-\sum(c-t_i)y_i}\) and divide by the survival probability. The resulting exponent is
+\[
+ -\int_0^c\int_0^\infty(1-e^{-g(t,y)})
+       e^{-(c-t)y}\frac{dt\,dy}{\sqrt{2\pi}\,y^{3/2}} .
+\]
+Thus (6) holds exactly for the limit. Reversing time \(t\mapsto c-t\) matches the earlier conditional companion construction \cite{conditional}. This clarifies why the ordinary \(1/2\)-stable jump distribution acquires time-dependent exponential damping upon successful continuation. At the actual random terminal time the stopping is instead governed by the increasing area and does not impose a fixed deterministic suffix length. The joint theorem identifies both of these descriptions within one limit process.
+
+\section{Prior work and limitations}
+We credit Pinsky's final journal Theorem 7 positional formula, Corollary 13 fixed-length Borel distribution, and Theorem 14 \(o(n^{1/6})\) final-car increasing order. Pollak's circular method and Borel--Tanner identity are classical. Chassaing--Louchard \cite{CL}, in particular their Theorem 1.8, describe a \(1/2\)-stable subordinator in the growth of a distinguished parking block at a different scale; it is not the increasing final-car suffix or the exponential accumulated-gap killing mechanism treated here. Our companion candidates already establish the scalar threshold and conditional law with their moments; this paper's new candidate claims are the precise finite-state transition and failure hazard, and the joint stopped process and lifetime limit derived from them. We make no claim of moment convergence for the unconditioned random terminal distance \(S_{L_n}/b\) beyond distributional convergence here. The direct indexed prior searches on December 25, 2026 for Pinsky, increasing suffix, Borel backward gap Markov law, stable subordinator and area killing found the original paper and parking-block stable processes but no exact statement of this backward killing mechanism. Registry and literature priority remain provisional and independent mathematical auditing is required; no Lean or human-peer-review claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{Pinsky} R. G. Pinsky, The distribution on permutations induced by a random parking function, Electronic Journal of Combinatorics 33(1) (2026), P1.50, DOI10.37236/13842. \url{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v33i1p50}.
+\bibitem{CL} P. Chassaing and G. Louchard, Phase transition for parking blocks, Brownian excursion and coalescence, Random Structures \& Algorithms 21 (2002), 76--119, arXiv:math/0501060.
+\bibitem{scalar} B. Stone, The sharp increasing-suffix scale and Weibull law for permutations from uniform parking functions, AI-assisted companion mathematical candidate, December 25, 2026.
+\bibitem{conditional} B. Stone, The conditional spatial gap process of the final increasing cars in a uniform parking function, AI-assisted companion mathematical candidate, December 25, 2026.
+\end{thebibliography}
+\end{document}

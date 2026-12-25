@@ -1,0 +1,5 @@
+# Maximum resistance variance in random geometric graphs: boundary, corner and curvature localization
+
+**Two independent cold mathematical audits passed.** Answers the boundary-concentration question posed in [Devriendt–Martin-Gutiérrez–Lambiotte, §5.1](https://arxiv.org/abs/2008.09155) for every fixed-dimensional compact convex body with interior, in the stated dense regime. Every active support node lies o(ε) from the boundary; for polytopes the support localizes near vertices of minimal solid angle. For C² convex bodies under the stronger sample-density hypothesis, boundary depth is o(ε²), the projected support approaches maximal mean curvature (without a claimed distance rate to that set), and the sharp variance correction is established. The publication abstract clarifies this distinction. Standard resistance approximations credited, no sparse/nonconvex theorem claimed here.
+
+[PDF](paper.pdf) · [LaTeX](paper.tex) · [audited source](audited.tex) · [audit 1](audit1.md) · [audit 2](audit2.md). Priority provisional.

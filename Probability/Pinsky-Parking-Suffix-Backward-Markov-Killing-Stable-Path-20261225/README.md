@@ -1,0 +1,5 @@
+# Pinsky parking permutations: exact backward Markov killing and stable stopped-path limit
+
+**Two independent cold mathematical audits passed.** Establishes an exact finite backward Markov kernel for the increasing suffix gaps and explicit failure hazard, then couples it to a half-stable subordinator killed when its integrated area crosses an independent exponential threshold. This yields a joint convergence of suffix lifetime and stopped spatial path. Exact tests of transition probabilities and failure hazards were run independently through small circular parking functions. It unifies the existing [scalar Weibull](../Pinsky-Parking-Permutations-Sharp-Increasing-Suffix-Weibull-20261225/README.md) and [conditional marked PPP](../Pinsky-Parking-Suffix-Conditional-Gap-PPP-Moment-Threshold-20261225/README.md) packets, not an additional named conjecture solution. Classical parking block stable-process prior credited.
+
+[PDF](paper.pdf) · [LaTeX](paper.tex) · [audited source](audited.tex) · [audit 1](audit1.md) · [audit 2](audit2.md). Priority provisional.

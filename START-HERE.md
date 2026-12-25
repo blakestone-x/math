@@ -20,6 +20,13 @@ Other notable earlier candidates and the full catalog are retained below. The or
 
 ## Latest audited releases
 
+### Geometric support, parking path and random-polytope threshold (December 25)
+
+- [Maximum resistance variance: convex-domain boundary and curvature localization](Graph-Theory/Devriendt-Martin-Gutierrez-Lambiotte-RGG-Maximum-Variance-Convex-Boundary-Curvature-20261225/README.md) — Actual support in dense geometric graphs: corner and smooth curvature refinements.
+- [Parking suffix: exact backward Markov killing and stable-path limit](Probability/Pinsky-Parking-Suffix-Backward-Markov-Killing-Stable-Path-20261225/README.md) — Exact finite transition and joint lifetime/spatial path mechanism.
+- [Random binary polytopes: polynomial clique threshold and Poisson critical window](Geometry/Babecki-Elling-Ferber-Random-Binary-Polytope-Clique-Polynomial-Threshold-Poisson-Window-20261225/README.md) — Explicit lattice-modulated global threshold, earlier projected absorption credited.
+
+
 ### Reliability compression and priority correction (December 25)
 
 - [Wu–Li–Luo–Lai overlap-sensitive matroid reliability](Graph-Theory/Wu-Li-Luo-Lai-Overlap-Matroid-Reliability-Weighted-Compression-20261225/README.md) — stronger compressed transversal and weighted-profile bounds; original Colbourn and Omega prior credited, not new first resolution.
