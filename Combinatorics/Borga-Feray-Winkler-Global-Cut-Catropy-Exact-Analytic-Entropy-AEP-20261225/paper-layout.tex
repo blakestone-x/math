@@ -1,0 +1,216 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\setlength{\textwidth}{6.8in}
+\setlength{\oddsidemargin}{-.15in}
+\setlength{\evensidemargin}{-.15in}
+\setlength{\emergencystretch}{2em}
+\sloppy
+\newcommand{\E}{\mathbb E}
+\begin{document}
+\title{A global-cut formula for trace entropy: exponentially convergent catropy and an almost-sure equipartition theorem for geometric grid permutons}
+\author{Blake Stone\\AI-assisted mathematical candidate}
+\date{December 25, 2026}
+\maketitle
+\begin{abstract}
+We derive an exact regenerative formula for the entropy per random letter of an arbitrary connected finite dependence graph's trace monoid. A fixed letter can create a global cut in a two-sided independent word: its occurrence is comparable with every other occurrence in the heap order. Global cuts have exponentially bounded gaps. The probability of each consecutive-cut word factors into a finite-state rational term and its independent letter weight, while trace linearization counts multiply across cuts. This yields an explicitly exponentially convergent entropy series, real analyticity in positive letter probabilities, and a bounded error in finite-length trace entropy. A local-cut approximation also gives arbitrarily high polynomial concentration of information density. Applied to every geometric grid permuton, this strengthens the earlier finite trace entropy approximation and saturation classification, and proves an almost-sure asymptotic equipartition property in the natural nested sample.
+\end{abstract}
+
+\section{Prior and setting}
+For a finite alphabet $\Sigma$ and a symmetric reflexive relation $\mathcal D\subseteq\Sigma^2$ (dependence), form the trace monoid by permitting adjacent interchanges of distinct letters not in $\mathcal D$. Its dependence graph has vertices $\Sigma$ and edges between distinct dependent letters. For finite word $w$, let $[w]$ be its trace and $\ell(w)$ the number of distinct words equivalent to $w$. All logarithms below are to base two except where indicated. Let $W_1,W_2,\ldots$ be iid letters with probabilities $p_a>0$, $\sum p_a=1$. Write $T_n=[W_1\cdots W_n]$, $P_n$ for its discrete law, and $H(p)=-\sum_a p_a\log p_a$.
+
+Borga--F\'eray--Winkler \cite[Section 8.3, Open Problem 8]{BFW} ask for the catropy (limiting per-sample Shannon entropy) of geometric grid permutons, and its optimization and relation to exponential enumeration. He \cite[Theorem 3.1]{He} already determines catropy by finite trace entropy approximations, establishes its saturation and strict-gap classification, and handles dependence components. These are prior results and are not claimed here. We give a different exact entropy formula with exponentially convergent truncation, interior real analyticity, a bounded finite-length error for connected components, and an information-density equipartition result. Maga \cite{Maga} establishes complementary sampling-entropy theorems for absolutely continuous and graph-supported permutons. The trace encoding and doubled-grid refinement themselves are classical Albert--Atkinson--Bouvel--Ru\v{s}kuc--Vatter \cite{AABRV}.
+
+In particular He \cite[Section 6, pp.\ 10--11]{He} already uses a letter occurrence comparable to every other occurrence as a cut, and factors representative-word counts across successive such cuts to establish a strict entropy deficit by a local substitution. Thus the global-cut concept and that factorization are also prior. The new use of the cuts here is the two-sided iid consecutive-cut probability formula, its finite-state rational term, exponential truncation, finite entropy remainder, analyticity, and quantitative information-density theorem.
+
+There is a substantial earlier literature on probabilistic trace monoids. Abbes--Mairesse \cite{AM} construct uniform and Bernoulli laws on infinite traces, and Abbes \cite{Abbes} establishes cut-invariant ergodic laws for Bernoulli random heaps. Those laws are defined through multiplicative trace-cylinder probabilities, rather than the projection of independent linear words considered here. Mairesse \cite{Mairesse} derives entropy formulas for random walks on $0$-automatic groups and monoids; the natural letter presentation of a trace monoid with commuting distinct letters does not in general have the required unique normal words with only a last-letter update. These are important related antecedents, not the present iid-word entropy series.
+
+\section{Trace linearizations and global cuts}
+For the trace of a word, put a partial order on its indexed occurrences by taking the transitive closure of the relations $i<j$ and $(w_i,w_j)\in\mathcal D$. The indexed occurrences of each single letter are already totally ordered. The distinct linear extensions therefore correspond bijectively to the distinct equivalent words: moving between linear extensions by swaps of adjacent incomparable elements gives the trace equivalence, and equal letters cannot be reordered in these linear extensions. This is the standard heap description of a trace.
+
+Assume for now that the dependence graph is connected (including the singleton alphabet). Fix an arbitrary distinguished letter $b\in\Sigma$. Consider a two-sided stationary iid word $(W_i)_{i\in\mathbb Z}$ and the same directed dependence relations on all indexed occurrences. Comparability means existence of a finite chain of these relations. Call $i$ a global cut if $W_i=b$ and every position less than $i$ precedes it in the partial order, while it precedes every position greater than $i$. In every finite interval containing such a cut, the cut occurrence has the same property relative to the interval. Indeed a directed path between two positions can use only intervening positions, so restricting to an interval preserves reachability between its members. Thus in every linear extension all elements before a cut appear before the cut, and all elements after appear after it. If several global cuts lie in an interval, the number of linear extensions factors into the product of the numbers for the separate intercut words, including the two boundary words. Conversely all choices of extensions of the separate words concatenate to an extension, since all relations crossing any cut point in the required direction. This factorization holds even though the chosen cuts depend on the realized infinite word.
+
+\begin{lemma}
+Global cuts exist in both directions almost surely, and the distances from any fixed integer to the nearest cuts on either side have exponentially decaying tails.
+\end{lemma}
+\begin{proof}
+Choose a finite walk in the connected dependence graph visiting every vertex and ending at $b$. Let $u$ be its word, omitting the final $b$. Its consecutive letters are dependent, and hence every occurrence in $u$ precedes the central $b$ in the word $u b$. Every other letter occurring before this word has an occurrence of the same letter in $u b$ (possibly the central $b$), so precedes the center by a dependence edge followed by that chain. Similarly the reverse word $b u^{\rm rev}$ connects the center to every later occurrence. Thus every occurrence of the finite word $u b u^{\rm rev}$ in the two-sided word forces its designated center to be a global cut, independently of all letters outside that word. For the singleton alphabet simply use $b$. The word has a positive occurrence probability, and occurrences on disjoint intervals of its fixed length are independent. Failure to contain a forced center in a window of length $L$ consequently has probability at most $C e^{-cL}$ for constants $C,c>0$. This proves the claims and also gives explicit constants using the chosen word and its occurrence probability.
+\end{proof}
+
+\section{The exact formula}
+Let $A_b(p)$ be the probability that every position strictly to the left of a prescribed central occurrence of $b$ precedes it, when the left word consists of iid letters. The probability of the analogous right event is identical by reversing the iid order and the symmetric dependence relation. Define $A(S)$ for each subset $S\subseteq\Sigma$ containing $b$ by the following finite recursion:
+\[
+ A(\Sigma)=1,\qquad
+ A(S)=
+ \frac{\displaystyle\sum_{\substack{a\notin S\\
+       \exists s\in S:(a,s)\in\mathcal D}}p_a A(S\cup\{a\})}
+ {1-\sum_{s\in S}p_s}
+ \quad(S\ne\Sigma).
+ \tag{1}
+\]
+Then $A_b(p)=A(\{b\})$. To see this, scan leftward backwards from the prescribed central $b$, maintaining the set $S$ of letters already seen whose occurrences reach it. Assuming no failure yet, every closer occurrence reaches it. The next letter must be dependent on some letter in $S$ in order to reach it; if not, no earlier unseen occurrence can help, since directed paths proceed forward. If it is already in $S$ the state stays unchanged, and if it is an adjacent new letter the state grows. Once all letters have been seen, every earlier letter reaches the center via its already connected occurrence. With full-support iid letters all letters are eventually seen almost surely if the scan has not failed. This proves (1) by first-step conditioning, eliminating the self-loop term. Every denominator is positive and the numerator recursion is finite, so $A_b$ is rational and analytic on the positive simplex. It is strictly positive because the finite synchronizing word in Lemma 1 gives a strictly positive sufficient event on the left.
+
+Let $\mathcal W_b$ be the following explicitly decidable set of finite words $w$ (possibly empty). In the finite heap of $bwb$:
+\begin{enumerate}
+\item every occurrence inside $w$ is after the first $b$ and before the last $b$ in the partial order;
+\item no interior occurrence of $b$ is comparable to every occurrence of $bwb$.
+\end{enumerate}
+These conditions are computed by finite reachability tests on the directed dependence graph of the indexed word.
+
+\begin{theorem}
+For every connected dependence graph and positive probability vector $p$, the entropy rate satisfies
+\[
+ h(p):=\lim_{n\to\infty}\frac{H(T_n)}n
+ =H(p)-p_b^2 A_b(p)^2
+        \sum_{w\in\mathcal W_b} p(w)\log\ell(w),
+ \qquad p(w)=\prod_{i=1}^{|w|}p_{w_i}.
+ \tag{2}
+\]
+The series is absolutely and exponentially convergent in the cutoff $|w|$, uniformly on every compact subset of the positive simplex. The function $h$ is real analytic there (and independent of the choice of $b$). Moreover,
+\[
+ H(T_n)=n h(p)+O(1).
+ \tag{3}
+\]
+\end{theorem}
+\begin{proof}
+Specify positions $0$ and $m+1$ to both contain $b$, with intermediate word $w$ of length $m$. They are consecutive global cuts exactly when:
+(i) all positions before $0$ precede $0$;
+(ii) all positions after $m+1$ follow $m+1$; and
+(iii) $w\in\mathcal W_b$.
+Necessity follows from the definition and preservation of reachability on intervening intervals. For sufficiency the first condition on the finite heap ensures all interior occurrences are between the endpoints. Conditions (i) and (ii) then ensure both endpoints are global, using the dependence edge between the two occurrences of $b$. An interior $b$ is automatically comparable to both bounding occurrences, and if it compares to all interior occurrences then it compares to every exterior occurrence as well, through the bounding global cuts. Therefore the second finite condition is exactly the absence of any intervening global cut. This shows that the event is determined by the independent left word, specified finite segment, and independent right word, with probability
+\[
+  p_b^2 A_b(p)^2 p(w)
+       \mathbf 1_{\{w\in\mathcal W_b\}}. \tag{4}
+\]
+In particular there is no division by the number of linearizations here: $w$ ranges over actual iid words, and each distinct indexed word event is disjoint from the others.
+
+Let $Y_i$ be zero when $i$ is not a global cut, and otherwise let it be $\log\ell(w)$ for the open word between $i$ and the next global cut. This is a stationary process determined by the two-sided iid sequence. By Lemma 1 the gap to the next cut has exponentially bounded tail even unconditionally (if there is no cut, no forced center), while $0\le\log\ell(w)\le |w|\log|\Sigma|$. Hence $Y_i$ is integrable with moments of all orders, and by (4)
+\[
+ \E Y_i=p_b^2 A_b(p)^2
+             \sum_{w\in\mathcal W_b}p(w)\log\ell(w).
+ \tag{5}
+\]
+Stationarity and the factorization of linearizations at cuts imply
+\[
+ \E\log\ell(W_1\cdots W_n)=n\,\E Y_0+O(1).
+ \tag{6}
+\]
+Indeed sums of $Y_i$ over global cuts inside $[1,n]$ account exactly for the full intercut factors, except for the segment starting at the final cut if it continues past $n$. The initial and final partial factors have logarithms bounded by their lengths times $\log|\Sigma|$, and the amount of extra reward from a final overhanging segment is bounded similarly. These lengths are bounded by the sum of distances from the two endpoints of the interval to their nearest preceding and following global cuts, plus an absolute constant. If there is no cut inside the interval the whole length $n$ is bounded by this same sum. Lemma 1 gives bounded expectations uniformly in $n$ for this sum, proving (6).
+
+All equivalent words have the same multiplicity of each letter, hence each has independent word probability $p(w)$. Thus $P_n([w])=\ell(w)p(w)$ exactly, and
+\[
+ H(T_n)=\E[-\log P_n(T_n)]
+       =n H(p)-\E\log\ell(W_1\cdots W_n).
+\]
+This proves (2)--(3).
+
+For exponential convergence of the series in (2), use (4) and Lemma 1: the sum of probabilities of consecutive global cuts enclosing words of length at least $L$ is at most the probability of absence of any global cut in an appropriate forward window of length $L$, which is $\le Ce^{-cL}$. A factor $|w|\log|\Sigma|$ changes only the constants and exponent. On compact positive probability sets the forced-marker probability and $p_bA_b(p)$ have uniform strictly positive lower bounds. Therefore the stated uniform conclusion holds. To see analyticity, fix any positive $p^0$. The above tail bound gives constants $C,c>0$ at $p^0$ and for each length $m$,
+\[
+ \sum_{w\in\mathcal W_b: |w|=m}p^0(w)\log\ell(w)\le Ce^{-cm}.
+\]
+Choose a complex neighborhood of $p^0$ in which every coordinate absolute value is at most $(1+\eta)p^0_a$, where $\log_{\rm e}(1+\eta)<c/2$. Each summand's absolute value increases by at most $(1+\eta)^m$, so the power series of homogeneous polynomials in the probabilities converges locally uniformly and absolutely there. It is holomorphic in this neighborhood. The rational prefactor (1) has nonzero denominators near $p^0$, and $H(p)$ has a holomorphic branch near each positive coordinate. Restriction to the real simplex proves real analyticity. Since the formula is already the entropy rate for every choice of $b$, its independence of that choice follows.
+\end{proof}
+
+The formula is effective: enumerate words of length at most $L$, compute equivalence class size by counting finite heap linear extensions (identical letters are already ordered), test the two reachability conditions, and use (1). The tail can be bounded quantitatively with the explicit fixed synchronizing word from Lemma 1 and a lower bound for $A_b(p)$. The resulting dependence on cutoff is exponential in accuracy; enumeration itself may be expensive, and no polynomial computational complexity in alphabet size or input precision is claimed. As consistency checks, (4) and existence of a next cut imply
+\[
+ \sum_{w\in\mathcal W_b}p(w)=1/p_b.
+\]
+Also the intervals between consecutive cuts partition the integer line, counting each starting cut once and excluding the next one. Stationarity, or an elementary expected mass transport assigning each integer to its immediately preceding cut, gives
+$p_b^2 A_b(p)^2\sum_w (|w|+1)p(w)=1$.
+If $b$ is dependent with every letter then $A_b=1$ and $\mathcal W_b$ consists simply of the words without $b$, recovering the elementary separator-run formula without an infinite-state condition.
+
+\section{Information-density equipartition}
+\begin{theorem}
+Under the assumptions of Theorem 1, for every $\epsilon>0$ and every $K>0$ there is $C_{\epsilon,K,p}$ such that
+\[
+ \mathbb P\left(\left|-\frac1n\log P_n(T_n)-h(p)\right|>\epsilon\right)
+ \le C_{\epsilon,K,p} n^{-K}.
+ \tag{7}
+\]
+In particular information density converges almost surely to $h(p)$ in any joint construction of random traces having these marginals.
+\end{theorem}
+\begin{proof}
+We supply the concentration argument instead of relying only on the ergodic theorem. It is enough to bound deviations of $\log\ell(W_1\cdots W_n)$ from $n\E Y_0$, since the independent log-letter probabilities concentrate exponentially by the ordinary bounded-variable Hoeffding inequality.
+
+For integer $L$, define a truncated reward $Y_i^{(L)}$ as follows. Inspect the finite word on $[i-L,i+L]$. If it contains complete copies of the fixed synchronizing word of Lemma 1 whose designated centers lie strictly to the left and right of $i$, choose the closest such center on each side (ties irrelevant). Both centers are global cuts, independently of the exterior. Within the finite interval between them, test whether $i$ is a $b$ occurrence comparable to all interval positions. If not, assign reward zero. Otherwise find the next $b$ occurrence comparable to all interval positions (at latest the right bounding center), and use the logarithm of the number of linearizations of the open word between it and $i$. If either bounding marker is missing, assign zero.
+
+When both markers exist, every internal $b$ is comparable to the bounding cuts since it is the same letter. By transitivity its comparability to all positions of the finite interval is equivalent to global comparability in the whole word; the next global $b$ is consequently determined by this same local test. Thus $Y_i^{(L)}=Y_i$ on the good event, and otherwise $Y_i^{(L)}=0$. The probability of failure is at most $Ce^{-cL}$ by the independent-block argument (using each half-window). Also $0\le Y_i^{(L)}\le2L\log|\Sigma|$, and Cauchy--Schwarz with the finite second moment of $Y_i$ gives
+\[
+ |\E Y_i^{(L)}-\E Y_i|\le C'e^{-c'L}.
+\]
+A union bound shows that with probability at least $1-Cne^{-cL}$, every $Y_i^{(L)}$ for $1\le i\le n$ equals $Y_i$. On this same event the distances from the interval endpoints to the nearest global cuts on either side are at most $L$, so the deterministic factorization error between $\log\ell(W_1\cdots W_n)$ and $\sum_{i=1}^nY_i$ is $O(L)$ as in (6).
+
+For the sum of truncated rewards, partition indices by their residue modulo $2L+1$. In each residue class the windows are pairwise disjoint, so the variables are independent. Each lies in an interval of length $O(L)$. If a sum of their centered variables over all residues deviates by more than $\epsilon n$, at least one residue sum deviates in absolute value by more than $\epsilon n/(2L+1)$. Each residue has at most $\lceil n/(2L+1)\rceil$ indices. Hoeffding's inequality and the union bound give, for $L=o(n)$,
+\[
+ \mathbb P\!\left(\left|\sum_{i=1}^n
+      (Y_i^{(L)}-\E Y_i^{(L)})\right|>\epsilon n\right)
+ \le C L\exp[-c_\epsilon n/L^3].
+\]
+Take $L=\lceil A\log_{\rm e}n\rceil$ with fixed $A$ large enough in terms of $K$, so the marker-failure probability is $O(n^{-K})$. The mean correction $nO(e^{-c'L})$ and boundary error $O(L)$ are $o(n)$. This proves (7), including the singleton trivial case. No independence between different $n$ is used by the Borel--Cantelli conclusion.
+\end{proof}
+
+\section{Disconnected alphabets}
+For a general dependence graph, let $\Sigma_j$ denote its connected components and $q_j=\sum_{a\in\Sigma_j}p_a$, $p^{(j)}_a=p_a/q_j$ for $a\in\Sigma_j$. Components commute with one another, so the trace is identified with its tuple of component traces. Conditional on the component counts $(N_j)$, which have the multinomial distribution, the component words are independent iid words of the specified lengths with the within-component probabilities. Consequently
+\[
+ H(T_n)=H((N_j))+\sum_j \E H(T^{(j)}_{N_j}),
+ \qquad h(p)=\sum_j q_j h_j(p^{(j)}).
+ \tag{8}
+\]
+The finite count vector has entropy at most $s\log(n+1)$ for $s$ components, so (3) implies $H(T_n)=n h(p)+O(\log(n+1))$ in general. The component formula also proves analyticity throughout the positive simplex of the full alphabet. If some probabilities vanish, restrict to the induced dependence graph on the positive support before applying the theorem.
+
+The equipartition bound (7) continues to hold. The count vector contributes information $-\log\mathbb P((N_j))$; its chance of exceeding $\epsilon n$ is at most $(n+1)^s2^{-\epsilon n}$ since there are at most that many outcomes, each with probability less than $2^{-\epsilon n}$ on the event. With exponentially high probability all positive-probability component counts differ from $nq_j$ by at most a prescribed small multiple of $n$, in particular are bounded below by a positive multiple of $n$. Conditional on those counts, apply (7) to the component information densities, using the arbitrary specified polynomial power (with constants depending only on the fixed within-component probabilities), and use a finite union bound. Combining this with the count information bound proves the claim.
+
+\section{Geometric grid permutons}
+Let a finite $0,\pm1$ matrix prescribe a grid of axis-aligned rectangular cells, with one straight diagonal segment of the indicated sign in each nonzero cell. Give each prescribed segment positive probability mass, distributed uniformly in its affine parameter, and suppose the resulting measure is a permuton (uniform marginals). Arbitrary positive grid widths and heights are allowed. Indeed the marginal condition fixes each nonempty row height to the total mass of that row, and each nonempty column width to the total mass of that column. Empty rows and columns may be omitted. Within each segment the normalized affine coordinate from either endpoint is uniform on $[0,1]$.
+
+First suppose the defining matrix is a partial multiplication matrix: its nonzero entries factor as products of column and row signs. Choose the base point of each segment consistently with these signs. For every iid sampled point, its cell label and its normalized affine parameter from that base point are independent; the latter is uniform. Sort the sample by these parameters. The resulting word consists of iid cell labels with probabilities exactly the segment masses. The standard encoding \cite[Section 5]{AABRV} maps it to the gridded sampled permutation, and identifies precisely the words differing by commutations of letters sharing neither row nor column. For clarity, the parameter order fixes the local horizontal order within a column or vertical order within a row, in the chosen orientation; changes in order of only two cells sharing neither row nor column have no effect. Conversely equal gridded permutations fix the orders of all dependent pairs of occurrences, and hence define the same trace. Therefore the gridded sample law is exactly the trace law with the described dependence relation.
+
+For an arbitrary sign matrix subdivide each row and column into two equal halves, and each segment into its two half-segments. As in the standard doubled refinement \cite[Section 4]{AABRV}, assigning alternating signs to the two subcolumns and two subrows gives a partial multiplication matrix: a positive original diagonal meets the two equal-sign subcells, a negative diagonal the two opposite-sign subcells. This subdivision does not change the original sample measure; each subsegment has half the segment mass, uniform in its own affine parameter. Thus the trace encoding applies to every original matrix after this refinement, if needed.
+
+For a grid with $r$ rows and $c$ columns (after such refinement), forgetting the gridding has fibers of size at most $(n+1)^{r+c}$, since griddings of a permutation are specified by the positions of the horizontal and vertical cuts between consecutive ranks, including empty intervals. Consequently if $\pi_n$ is the ungridded sample and $T_n$ the gridded trace,
+\[
+ 0\le H(T_n)-H(\pi_n)\le(r+c)\log(n+1).
+\]
+By (2), (3), (8) this proves the following.
+\begin{corollary}
+For every geometric grid permuton of the indicated type the catropy exists and is given exactly by (2) and (8), with probabilities of refined cells if necessary. It is real analytic in the positive segment masses; the entropy of an ungridded permutation sample is
+\[
+ H(\pi_n)=n C(\mu)+O(\log(n+1)).
+\]
+Furthermore, let $\pi_n$ be formed by the first $n$ points of one infinite iid sample with law $\mu$, and let $Q_n$ denote its sampling distribution. Then
+\[
+ -n^{-1}\log Q_n(\pi_n)\longrightarrow C(\mu)
+ \quad\text{almost surely}.
+ \tag{9}
+\]
+The information-density probability deviations have arbitrarily high polynomial decay.
+\end{corollary}
+Analyticity follows from the component formulas and the linear mass substitution of the refinement, and does not assert analytic continuation to faces where support changes. The entropy estimate is as above. To check (9) carefully, for each fixed $n$ the trace label word sorted by independent affine parameters is iid, even though those words at different sizes need not be nested in that order. The probability bound (7) depends only on these marginal laws and is therefore summable in the natural nested sample as well. For forgetting the gridding, conditional on any particular ungridded permutation $\pi$, the gridded trace has at most $(n+1)^{r+c}$ possibilities. The information difference is
+\[
+ -\log P_n(T_n)+\log Q_n(\pi_n)
+  =-\log\mathbb P(T_n\mid\pi_n)\ge0.
+\]
+Conditionally given $\pi_n$, its probability of exceeding $\epsilon n$ is at most $(n+1)^{r+c}2^{-\epsilon n}$ by summing over the possibilities whose conditional mass is less than $2^{-\epsilon n}$. The same bound holds unconditionally. Combining it with (7) proves the deviation bound and then (9) by Borel--Cantelli. Thus the equipartition property does not assume a nested sequence of sorted trace words.
+
+\section{Example and scope}
+In the three-cell L-grid dependence graph $a-b-c$ with $a,c$ independent, choose $b$ as separator. Write $q=p_b$, $p_a+p_c=1-q$. In this example $\ell(w)=\binom{i+j}{i}$ for any word without $b$ containing $i$ letters $a$ and $j$ letters $c$. Formula (2) becomes
+\[
+ h(p)=H(p)-q^2\sum_{i,j\ge0}
+    \binom{i+j}{i}p_a^i p_c^j\log\binom{i+j}{i}.
+\]
+This explicit exponentially convergent special case illustrates the general formula; the strict-growth-gap classification of the L-grid, and the saturation classification more generally, remain credited to He. Our general result concerns exact entropy evaluation and information-density behavior, and supports numerical optimization via the analytic formula on the positive simplex. It does not claim a closed-form optimizer for every matrix, or a new solution of He's saturation question, and the equipartition statement alone is not a large-deviation principle.
+
+Indexed searches on December 25, 2026 for geometric-grid catropy, trace-monoid entropy rate, and regenerative heap linearization entropy identify the preceding survey, trace coding, sampling entropy and related random-walk on monoid literature. Direct World Research State comparison identifies He WRS-P002338-v1 and distinguishes its finite trace approximation and saturation classification from the exact global-cut formula, exponential truncation and analyticity. Priority for the latter remains provisional. 
+
+\begin{thebibliography}{9}
+\bibitem{BFW} J. Borga, V. F\'eray, P. Winkler, Permutons, arXiv:2611.12104v1 (November 2026), Open Problem 8.
+\bibitem{He} Z. He, Catropy and saturation in geometric-grid permutons, World Research State WRS-P002338-v1 (December 3, 2026), DOI 10.5281/zenodo.24798649, Theorem 3.1. \url{https://worldresearchstate.com/research/papers/WRS-P002338/v/1/}.
+\bibitem{Maga} B. Maga, On the Sampling Entropy of Permutons, Random Structures Algorithms 68 (2026), e70086, DOI 10.1002/rsa.70086, arXiv:2503.18518.
+\bibitem{AABRV} M. H. Albert, M. D. Atkinson, M. Bouvel, N. Ru\v{s}kuc, V. Vatter, Geometric grid classes of permutations, Trans. Amer. Math. Soc. 365 (2013), 5859--5881, arXiv:1108.6319, DOI 10.1090/S0002-9947-2013-05804-7.
+\bibitem{AM} S. Abbes, J. Mairesse, Uniform and Bernoulli measures on the boundary of trace monoids, J. Combin. Theory Ser. A 135 (2015), 201--236, DOI 10.1016/j.jcta.2015.05.003, arXiv:1407.5879.
+\bibitem{Abbes} S. Abbes, A cut-invariant law of large numbers for random heaps, J. Theoret. Probab. 30 (2017), 1692--1725, DOI 10.1007/s10959-016-0692-6, arXiv:1502.06277.
+\bibitem{Mairesse} J. Mairesse, Random walks on groups and monoids with a Markovian harmonic measure, Electron. J. Probab. 10 (2005), 1417--1441.
+\end{thebibliography}
+\end{document}

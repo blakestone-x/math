@@ -1,0 +1,233 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+\title{Exact delta sets, catenary degrees and omega-primality of all Leamer monoids}
+\author{Blake Stone (AI-assisted mathematical candidate)}
+\date{December 25, 2026}
+\maketitle
+\begin{abstract}
+Haarmann--Kalauli--Moran--O'Neill--Pelayo (2014) ask in Problems~5.1 and~5.3 to compute the delta set and catenary degree of every Leamer monoid, and in Problem~5.4 to study its omega-primality function. Chapman--Tripp (2019) subsequently computed omega explicitly for an arithmetic subclass. We give uniform terminating exact algorithms for all three on the full Leamer class, together with a uniform additive-error formula for omega. The delta algorithm via Presburger arithmetic gives the entire attainable-length relation, rational length densities and an attainment test, more generally for atomic Presburger-definable lattice monoids. The catenary algorithm reduces all infinite ray families and the full two-dimensional monoid to a finite test, by common-atom induction and finite profiles on bounded-coordinate strips. We decide the interval question per input monoid, without proving its universal version.
+\end{abstract}
+\section{Statements and exact source}
+Let $\mathbb N_0=\{0,1,\ldots\}$. A numerical monoid $\Gamma$ is a cofinite additive submonoid of $\mathbb N_0$, supplied by positive generators of greatest common divisor one. For a positive gap $s\notin\Gamma$, define the Leamer monoid
+\[
+ S^s_\Gamma=\{(0,0)\}\cup\{(x,h)\in\mathbb N_{>0}^2:
+ x+js\in\Gamma\text{ for every integer }0\le j\le h\}.
+\]
+The arithmetic sequences have at least two terms and the identity is adjoined separately. This is the intended convention of \cite[Definition~2.1, Lemma~2.8(a), Definition~2.9]{HKMOP}; in particular height-one elements are atoms. If a convention instead admits singleton sequences, the general theorem below still gives the algorithm for that convention, though its numerical output can differ.
+An atom is a nonzero element not expressible as a sum of two nonzero monoid elements. The set of lengths $\mathsf L_M(v)$ consists of the numbers of atoms in finite factorizations of $v$; the identity has only length zero. For a finite nonempty set $L=\{\ell_1<\cdots<\ell_r\}$ write
+\[
+ \Delta(L)=\{\ell_{i+1}-\ell_i:1\le i<r\},\qquad
+ \Delta(M)=\bigcup_{v\in M}\Delta(\mathsf L_M(v)).
+\]
+When $\#L\ge2$, define its length density by
+$\operatorname{LD}(L)=(\#L-1)/(\max L-\min L)$ and the global density as the infimum over elements with at least two lengths. If none exist we report that the density is undefined; we do not assign a numerical value.
+\begin{theorem}
+For every input numerical monoid $\Gamma$ and gap $s$, one uniform algorithm produces the finite set $\Delta(S^s_\Gamma)$ exactly, and an effective semilinear description of
+\[
+ \{(x,h,\ell):(x,h)\in S^s_\Gamma,\;\ell\in\mathsf L_{S^s_\Gamma}(x,h)\}.
+\]
+It computes witnesses for each delta, decides whether the global delta set is a nonempty initial interval of the positive integers, and computes the global length density exactly as a rational number, together with the decision whether it is attained by an element, and a witness if so. A further finite algorithm computes the full global catenary degree $\mathsf c(S^s_\Gamma)$ and exact omega-primality $\omega(a)$ for every specified element $a$. The latter has the uniform asymptotic $\omega((x,h))=\max(x/x_0,h)+O_\Gamma(1)$, where $x_0$ is the least nonzero width defined below.
+\end{theorem}
+Problem~5.1 of the original paper \cite[arXiv:1309.7477v2, \S5, p.11]{HKMOP} explicitly requests the first algorithm. Theorem~3.6 and Lemma~2.8 there give a finite bound and strong atom constraints but not the general set. Their arithmetic-subfamily Theorem~4.5 and Corollary~4.6 are prior explicit calculations. Their Question~5.2 asks if every Leamer monoid has delta set $\{1,2,\ldots,m\}$; our per-input decision does not prove the universal statement. Their Problem~5.3 asks for the catenary degree of every Leamer monoid; Section~\ref{sec:cat} gives an exact finite algorithm. Their Problem~5.4 asks to study the $\omega$-function. Chapman--Tripp subsequently established explicit arithmetic-case formulas in \cite[Theorems~2.1 and~2.6]{CT} and the general lower bound $\omega((x,h))\ge h+1$ in their Proposition~1.7. Section~\ref{sec:omega} gives exact per-element computability and a uniform additive-error estimate over the full Leamer class, not a first arithmetic-case computation. Direct WRS title/abstract queries arXiv identifier 1309.7477 and Leamer monoid, and full-text query Leamer monoid, each returned zero matching works or pages on December 25, 2026 (about 12,428 papers and 94,112 indexed PDF pages). Indexed targeted search located the source and older slides on the open questions, as well as the 2019 Chapman--Tripp arithmetic omega result. No exact all-Leamer algorithm for either delta sets or catenary degrees or the general exact omega computation was found. Priority is provisional.
+\section{General semilinear mechanism}
+A set of nonnegative integral vectors is linear if it has the form
+\[
+ L(a;b_1,\ldots,b_t)=\left\{a+\sum_{j=1}^t n_j b_j:n_j\in\mathbb N_0\right\}
+\]
+and semilinear if a finite union of such sets. We use the effective equivalence between semilinear sets and Presburger-definable sets, with effective Boolean operations, projections, quantifier elimination and extraction of a finite linear-union representation \cite{GS}. Constants multiplying variables are permitted, arbitrary products of variables are not. All constructions below use fixed input generators and fixed step $s$ as constants; there is no multiplication of two quantified variables.
+\begin{lemma}
+The additive monoid generated by an effectively semilinear subset $A\subseteq\mathbb N_0^r$ is effectively semilinear.
+\end{lemma}
+\begin{proof}
+Write $A=\bigcup_{i=1}^m L(a_i;b_{i1},\ldots,b_{it_i})$. A finite sum chooses a set $I$ of active pieces, each appearing at least once. Choose one piece for each summand if several contain it. If piece $i\in I$ contributes $q_i\ge1$ summands, their aggregate is
+\[
+ q_i a_i+\sum_j n_{ij}b_{ij},\qquad n_{ij}\in\mathbb N_0.
+\]
+Conversely any such aggregate can be realized with $q_i$ summands by putting all period contributions in the first and leaving $q_i-1$ copies of $a_i$. Thus all sums using exactly these assigned active pieces form the linear set with base $\sum_{i\in I}a_i$ and periods all the $a_i$ and $b_{ij}$ for $i\in I$. The empty active set yields $\{0\}$. The finite union over $I\subseteq\{1,\ldots,m\}$ gives the result. No uniqueness of piece membership is needed.
+\end{proof}
+
+\begin{theorem}
+Let $M\subseteq\mathbb N_0^r$ be an additive submonoid given by a Presburger formula. Then the attainable-length relation, individual and global delta relations, and the graph of the count of distinct attainable lengths are effectively Presburger-definable. If $\Delta(M)$ is finite, the algorithm outputs it as a finite list; otherwise it outputs an ultimately periodic exact description. When elements with multiple lengths exist, the global length density is rational and computable, and accepted density is decidable.
+\end{theorem}
+\begin{proof}
+Every nonzero nonatom decomposes into two nonzero elements with strictly smaller coordinate sum, so induction on that sum proves atomicity. Every factorization has length at most the coordinate sum of its element. The atom set is defined by
+\[
+ A(v)\iff M(v)\wedge v\ne0\wedge
+ \neg\exists u,w\ [M(u)\wedge M(w)\wedge
+ u\ne0\wedge w\ne0\wedge u+w=v].
+\]
+It is effectively semilinear by Presburger elimination. Adjoin length coordinate one to each atom, giving the effectively semilinear set
+$\widetilde A=\{(a,1):a\in A\}$. By the lemma its generated additive monoid $T$ is effectively semilinear. The definition of a generated monoid gives exactly
+\[
+ T(v,\ell)\iff v\in M,\quad \ell\in\mathsf L_M(v).
+\]
+In particular $\ell=0$ is supported only at $v=0$. Nonuniqueness of atom order and representation does not matter because we seek distinct lengths.
+
+The consecutive-gap relation is the following Presburger formula:
+\[
+ D(v,d)\iff d>0\ \wedge\ \exists \ell\
+ \big[T(v,\ell)\land T(v,\ell+d)\land
+ \neg\exists q\,[\ell<q<\ell+d\land T(v,q)]\big].
+\]
+Thus $\Delta(M)=\{d:\exists v\,D(v,d)\}$ is an effectively semilinear unary set. Every unary linear set has either a positive period (and hence is infinite) or is a point. Testing the finite-union representation for a positive period decides finiteness; a finite set is listed directly, and an infinite unary semilinear set is effectively ultimately periodic by elementary numerical-semigroup arithmetic on the finitely many periods. For each $d$ in a finite output, quantifier elimination or witness search in $v$ and $\ell$ produces an element and adjacent lengths exhibiting the gap. The same relations compute all individual length and gap sets.
+
+For density we first establish that
+\[
+ N(v,c)\iff c=\#\{\ell:T(v,\ell)\}
+\]
+is effectively Presburger-definable. This only counts a single coordinate, not arbitrary higher-dimensional Presburger fibers (which need not have Presburger cardinality). Start with quantifier-free Boolean combination of linear inequalities and congruences in $(v,\ell)$. Disjointify by all Boolean truth assignments to finitely many atoms, converting negated inequalities to inequalities and negated congruences into disjoint remaining residue classes. Let $Q$ be the least common multiple of the fixed congruence moduli (or 1 if none). Within each conjunction split $\ell$ and every coordinate of $v$ into residues modulo $Q$. Then all congruences are decided, and $\ell=r+Qj$, $j\in\mathbb N_0$. Every remaining inequality either restricts $v$ alone or gives one upper or lower bound for $j$ by a floor or ceiling of a fixed-denominator affine expression in $v$. Add the valid bound $0\le\ell\le\sum_i v_i$ so both interval endpoints are finite. The maximum of the lower bounds and minimum of the upper bounds have Presburger graphs by linear inequalities; floors and ceilings have Presburger graphs by their defining fixed-coefficient inequalities. The number of integers $j$ in the resulting interval is zero if infeasible or the lower endpoint exceeds the upper, and otherwise upper minus lower plus one. All these graphs are Presburger. The branches were disjoint, so summing their integer counts is exact and has Presburger graph. This proves the claim.
+
+The minimum and maximum length relations are likewise Presburger by negating existence of a smaller or larger length, respectively. Hence the set
+\[
+ R=\{(a,b):\exists v\in M,\ a=\#\mathsf L_M(v)-1\ge1,\
+ b=\max\mathsf L_M(v)-\min\mathsf L_M(v)\}
+\]
+is effectively semilinear. If empty there are no multi-length elements. Otherwise $1\le a\le b$ at every point. In a linear-union representation, each base $(a_0,b_0)$ lies in $R$, and every period $(u,w)$ satisfies $0\le u\le w$, since repeated addition of a period never leaves $R$; in particular $w=0$ forces $u=0$. Each point ratio is the weighted average
+\[
+ \frac{a_0+\sum n_j u_j}{b_0+\sum n_j w_j}
+ =
+ \frac{b_0(a_0/b_0)+\sum_{w_j>0}n_jw_j(u_j/w_j)}
+ {b_0+\sum n_jw_j}.
+\]
+Its infimum over this linear set is precisely the least of the base ratio and positive-denominator period ratios: each period ratio is approached by using only that period arbitrarily often. A finite minimum over the finitely many pieces therefore gives the global length density as a computable rational $p/q$, $q>0$. Attainment is decided by intersecting $R$ with the linear equation $qa=pb$. If nonempty a witness $(a,b)$ and a corresponding monoid element follow by effective Presburger witness extraction or exhaustive enumeration once existence is known. This finishes the proof.
+\end{proof}
+
+\section{Leamer input and explicit termination}
+For the input $\Gamma=\langle m_1,\ldots,m_t\rangle$ the formula
+\[
+ G(z)\iff \exists c_1,\ldots,c_t\in\mathbb N_0
+ \quad z=\sum_{i=1}^t m_i c_i
+\]
+is Presburger. The Leamer membership formula is
+\[
+ ((x,h)=(0,0))\quad\lor\quad
+ (x,h>0\land\forall j\,[0\le j\le h\Rightarrow G(x+sj)]).
+\]
+All products involve fixed $s$ or $m_i$. Closure under addition follows directly: if $0\le j\le h_1+h_2$, choose $j_1=\min(j,h_1)$, $j_2=j-j_1$, so $0\le j_i\le h_i$ and the two terms belong to $\Gamma$; their sum does too. The general theorem therefore applies. The original Theorem~3.6 proves finiteness of the global delta set, so the output is a finite list. No bound on coordinates of all atom vectors is assumed: indeed height-one atoms in sufficiently large columns and vertical rays in certain finite-width columns are infinite families. The semilinear computation handles both. All individual factorizations have finite lengths bounded by height, and each adjacent gap has a witness by construction. Compare the finite nonempty returned set with $\{1,\ldots,\max\Delta\}$, treating an empty set separately. This decides Question~5.2 per input but does not establish it uniformly.
+
+To implement the algorithm, use any terminating Presburger decision/quantifier-elimination method and an effective semilinear conversion. The lemma explicitly constructs the length relation from the finite linear-union atom representation. If a direct quantifier elimination routine returns formulas rather than a linear union, enumerate finite unions of linear sets and test equality by Presburger decision; the effective equivalence ensures this enumeration eventually finds a representation. Thus no hidden black box for conversion is needed beyond standard Presburger decidability and the semilinear equivalence. For $\Delta$, one may similarly enumerate finite lists testing equality because finiteness is already known, or use the unary linear-union method above. This is an exact mathematical algorithm; no polynomial-time or practical-memory claim is made.
+
+The method is shared with the general semilinear factorization approach independently developed for congruence monoids (same research program), but here no prime-residue compression is necessary, as the Leamer monoid itself has a direct Presburger formula. No general statement on noncommutative monoids, arbitrary infinite-dimensional lattice embeddings, universal interval property, accepted density for all inputs, or the Huneke--Wiegand conjecture is asserted. The catenary and omega arguments that follow are specific to Leamer monoids with strictly positive widths and heights.
+
+
+\section{Finite reduction for catenary degrees}\label{sec:cat}
+For two factorizations $z,z'$ (finite multisets of atoms) of the same element, let $z\wedge z'$ be their coordinatewise minimum multiplicity multiset. Their distance is
+\[
+ \mathsf d(z,z')=\max(|z|-|z\wedge z'|,\ |z'|-|z\wedge z'|).
+\]
+An $N$-chain between them is a finite sequence of factorizations of that element with consecutive distances at most $N$. The catenary degree $\mathsf c(v)$ is the least $N$ for which all factorizations of $v$ are connected by such chains; unique factorization gives degree zero. The global degree is the supremum over $v$.
+
+Compute the conductor $C=F(\Gamma)+1$: for example test successive blocks of length $\min_i m_i$ for membership until one all-member block occurs, since adding the least generator then proves membership at every larger integer. Cofiniteness guarantees termination; exact conductor is found from earlier gaps. Every $(x,h)$ with $x\ge C,h\ge1$ belongs to $S^s_\Gamma$, so every $(x,1)$ with $x\ge C$ is an atom. Define $x_0$ as the least positive $x$ with $(x,1)$ in the monoid, and $x_f$ as the least positive $x$ such that $(x,h)$ belongs for all $h\ge1$. Both exist and are at most $C$; both can be found by finite tests because for fixed $x$ the entire arithmetic column can be checked until $x+js\ge C$. Write $a_0=(x_0,1)$.
+
+Each width-$x$ column of the monoid is either empty, an initial interval of heights $1,\ldots,H_x$, or all positive heights ($H_x=\infty$). If two nonempty columns have widths $u,v$, all sums of their heights attain precisely $[2,H_u+H_v]$ in the integers, with the usual infinite-endpoint convention. Therefore for any fixed width $x$ the reducible heights are exactly the union of such intervals over $u+v=x$. A nonzero element is reducible iff it is a sum of two nonzero elements; no atom hypothesis on the summands is needed. The union is either empty, one initial interval starting at 2, or all heights at least 2. Consequently the atom column at width $x$ is the singleton height 1 when present, together with a possibly empty final interval starting at a height at least 2, up to $H_x$. The finite endpoints are computable from the finitely many smaller-width columns. In particular at $x_f$ every proper smaller width has finite or empty column, so there is a computable integer $h_f\ge2$ for which
+\[
+ (x_f,h)\text{ is an atom for all }h\ge h_f.
+\]
+This reproves the relevant part of Lemma~2.8(b)--(g) of \cite{HKMOP} with explicit finite operations. Also if $x\ge C+x_0$ and $h\ge2$, then $(x,h)=a_0+(x-x_0,h-1)$ is reducible.
+
+Set
+\[
+ X=\max\{2(C+x_0),x_f+2C\},\qquad H=h_f+1.
+\]
+We prove the exact finite-strip principle
+\[
+ \boxed{\mathsf c(S^s_\Gamma)=
+ \max\left(3,\sup\{\mathsf c(x,h):(x,h)\in S^s_\Gamma,\ x\le X\text{ or }h\le H\}\right).}\tag{C1}
+\]
+The identity contributes zero.
+
+First, every interior element $x>X,h>H$ has an explicit length-three factorization
+\[
+ (x,h)=(x_f,h-2)+(C,1)+(x-x_f-C,1)
+\]
+(all three are atoms). It also has a length-two factorization $(x_f,h-1)+(x-x_f,1)$ with both summands atoms. No 2-chain can connect a length-two factorization to one of length at least three. Indeed a step of distance at most 2 between such factorizations has at least one common atom, since the larger length is at least 3. Canceling that common atom would express the remaining single atom of the length-two factorization as a sum of at least two atoms, impossible. The same argument applies irrespective of which length-two factorization occurs just before the first crossing in a chain. Length-one factorizations do not coexist with a length-two factorization. Thus the global degree is at least 3.
+
+For the upper bound, fix any integer $N\ge3$ for which the entire boundary of (C1) has degree at most $N$, and induct on $x+h$ that every element has degree at most $N$. Boundary elements and the identity are given. Take an interior element and any factorization $z$ of length at least three. There is an atom $a=(u,v)$ in $z$ with
+\[
+ x-u\ge C+x_0,\qquad h-v\ge 2 .
+\]
+The height inequality holds for every atom, since at least two other atoms each have height at least 1. If the width inequality failed for all atoms, each width would exceed $x-(C+x_0)>x/2$ by our choice of $X$, contradicting their sum $x$. Now $(x,h)-a-a_0$ has width at least $C$ and height at least 1, hence belongs to the monoid. Factorize it into atoms (atomicity was proved above). Adding $a$ and $a_0$ yields a factorization $z_a$ sharing $a$ with $z$ and containing $a_0$. By cancellation of $a$, the two are linked by an $N$-chain obtained from the strictly smaller element $(x,h)-a$ by induction and restoring $a$ at every step. Any two factorizations containing $a_0$ are likewise linked via canceling $a_0$ and restoring it after an inductive chain. Thus all length-at-least-three factorizations lie in one $N$-chain component. Any length-one or length-two factorization is at distance at most 3 from the displayed length-three factorization (whether or not they share atoms), so all factorizations are connected. This completes the induction.
+
+Every boundary element in (C1) has length bounded by $\max(X,H)$ since all atoms have both coordinates positive. Consequently its catenary degree is bounded by this number (a direct step between any two factorizations never has distance exceeding their maximum length). This proves finiteness and the identity (C1). The next argument makes its still-infinite boundary exactly finite.
+
+\subsection{Bounded-coordinate profiles}
+Fix a positive width $b\le X$ and allow the height $t$ to vary. The relevant atoms have width at most $b$. The column characterization above expresses them as finitely many disjoint types, each either a singleton $(d_i,e_i)$ or a vertical ray
+\[
+ (d_i,e_i+q),\quad q=0,1,2,\ldots .
+\]
+Here $1\le d_i\le b$, $e_i\ge1$; a finite column's atom heights are simply listed individually. For fixed height $b\le H$ and varying width $t$, the analogous type description in coordinates $(\text{height},\text{width})$ holds: height-one atoms at all widths $\ge C$ form a horizontal ray and the finitely many smaller height-one atoms are listed as singletons; for heights between 2 and $b$, widths $\ge C+x_0$ cannot be atomic by the splitting identity above, hence list singleton atoms of smaller widths. The finite list and ray bases are computed either by direct membership/split tests or by the preceding column criterion. These two strip descriptions are distinct coordinate arrangements of the same general procedure below.
+
+For a fixed strip coordinate $b$ and its types $(d_i,e_i)$ with ray flag, the finite set of count profiles is
+\[
+ \mathcal K_b=\{k\in\mathbb N_0^r:\sum_i d_i k_i=b\}.
+\]
+Every atom has exactly one type by disjoint construction. For any subprofile $c\in\mathbb N_0^r$ (not necessarily of width/height $b$), put $E(c)=\sum_i e_i c_i$ and let $\mathcal I(c)$ be the entire feasible set of the other coordinate for factorizations of profile $c$:
+\[
+ \mathcal I(c)=
+ \begin{cases}
+ \{E(c)\},&\text{if no ray has positive count in }c,\\
+ [E(c),\infty)\cap\mathbb Z,&\text{otherwise}.
+ \end{cases}\tag{C2}
+\]
+This includes $c=0$ with $\mathcal I(0)=\{0\}$. Equality (C2) is exact since excess can be assigned arbitrarily to one occurrence of any used ray; there is no hidden congruence because the rays have unit step.
+
+For a fixed target $(b,t)$ (in strip coordinates), every two actual factorizations with the same count profile are connected by 2-chains. Designate one occurrence of a ray if there is any excess, using a fixed occupied ray type as the designation. Repeatedly transfer all excess from any other ray occurrence to the designated one. Each step replaces at most two atoms by two atoms of the same types, preserving total sums and count profile. If the two types coincide, the multiset can still be represented with occurrence labels temporarily for this argument; coalescence causes no problem because each step changes at most two multiplicities in the multiset-distance sense. The resulting multiset is canonical, with all excess on one occurrence of the fixed ray type and all other atoms at bases. If there is no occupied ray every factorization of that profile is a unique multiset. This proves the assertion.
+
+For $N\ge2$, form the finite graph at value $t$ whose vertices are $k\in\mathcal K_b$ with $t\in\mathcal I(k)$. Join two distinct vertices $k,l$ precisely if there is a profile $c$ with $0\le c_i\le\min(k_i,l_i)$ for every $i$ such that
+\[
+ |k-c|_1\le N,\quad |l-c|_1\le N,\qquad
+ t\in\mathcal I(c)+\big(\mathcal I(k-c)\cap\mathcal I(l-c)\big). \tag{C3}
+\]
+Here the sum is Minkowski sum of subsets of the integers. If two actual factorizations are at distance $\le N$, take their multiset gcd and its profile $c$; the common sum has other coordinate in $\mathcal I(c)$, and both residual sums have the same other coordinate in the intersection, so (C3) follows. Conversely (C3) selects an admissible value for the common sum and one for the residual sums. Realize the common subprofile by a single multiset, choose a factorization of each residual profile at its selected value by (C2), and add the same common multiset to both. Their distance is at most $N$ (their actual gcd may be larger than the chosen common submultiset, only reducing distance). Thus the graph has an edge iff some representatives of those profiles have distance at most $N$.
+
+An actual $N$-chain projects to a graph walk (discard repeated profiles). Conversely lift each graph edge to its witnessing pair of representative factorizations, and use the within-profile 2-chains to connect successive representatives and initial/final factorizations. Since $N\ge2$, all these are $N$-chains. Hence $\mathsf c(b,t)\le N$ exactly when this graph is connected, provided the element has at least one profile. For a target with no feasible profiles we ignore it, since it is not in the monoid by atomicity. This criterion does not identify individual degree-one or degree-zero cases; the global computation tests only $N\ge3$, for which it is exact.
+
+It remains to check finitely many $t$. Each vertex condition is a singleton or ray starting at $E(k)$. For a given common profile $c$, the intersection on the right of (C3) is empty, a singleton, or a ray, beginning when nonempty at $\max(E(k-c),E(l-c))$. Adding $\mathcal I(c)$ retains the singleton/ray form and the beginning becomes
+\[
+ E(c)+\max(E(k-c),E(l-c))=\max(E(k),E(l)).
+\]
+Thus every individual edge condition is a finite union (over finitely many $c$) of singletons or rays, all starting at a value bounded by
+\[
+ B_b=\max_{k\in\mathcal K_b}E(k).
+\]
+If $\mathcal K_b$ is empty no element occurs in this strip and it is skipped. At every integer $t>B_b$ exactly the same profile vertices and edges are present: all singleton conditions have expired and all rays have begun. Testing connectivity for $t=0,1,\ldots,B_b+1$ is therefore sufficient to certify the entire strip. There are only the finitely many $b$ from $1$ to $X$ and $1$ to $H$. This is an explicit finite-box reduction, no transitive-closure theorem on infinite graphs is being assumed.
+
+Combining the finite tests for both sets of strips with (C1), try integers $N=3,\ldots,\max(X,H,3)$ in order and output the first for which every finite-profile graph with nonempty vertex set is connected. The upper bound in (C1) ensures some $N$ passes; equivalence proves that the first passing integer is exactly the global catenary degree. When $N>3$, failure at $N-1$ supplies a concrete boundary $(b,t)$ and disconnected profiles certifying the lower bound; when $N=3$, the explicit interior length-two/three witness certifies the lower bound. All tests use finite lists and exact integer arithmetic. This completely computes the source's Problem~5.3. It is not a simple closed-form expression for arbitrary generators, and we do not claim polynomial complexity.
+
+\section{Omega-primality: exact computation and additive-error law}\label{sec:omega}
+For nonzero $a\in S^s_\Gamma$, let $\omega(a)$ be the smallest $N$ such that every finite sequence of atoms whose sum is divisible by $a$ has a subsequence of length at most $N$ whose sum is divisible by $a$. Divisibility in additive notation means $a\mid z$ iff $z-a\in S^s_\Gamma$. The atom-sequence characterization is equivalent to the usual definition using arbitrary nonzero elements by atomicity, also recorded as Proposition~1.4 of \cite{CT}. A sequence minimal for this property has its total divisible by $a$, but after deleting any one atom its remaining total is not divisible by $a$. This one-deletion test is equivalent to minimality under all proper subsequences: if a shorter subsequence is divisible then adding back atoms preserves divisibility, including in some one-deletion subsequence. Every divisible sequence has a minimal divisible subsequence by finite deletion. Thus $\omega(a)$ is the supremum of lengths of these minimal sequences. The identity has $\omega(0)=0$ (empty subsequence always divides).
+
+Let $a=(x,h)$ be nonzero. Since every atom has width at least $x_0$ and height at least 1, put
+\[
+ U(x,h)=\max\left(\left\lceil\frac{x+C}{x_0}\right\rceil,h+1\right).
+\]
+If a sequence contains $L>U(x,h)$ atoms, after deleting any atom its remaining sum has width at least $(L-1)x_0\ge x+C$ and height at least $L-1\ge h+1$. Subtracting $a$ leaves an element of the full quadrant, hence that shorter sequence is divisible. No minimal divisible sequence can be so long. Therefore $\omega(a)\le U(x,h)$.
+
+For the lower bound use copies of $a_0=(x_0,1)$. By the full-quadrant criterion, $U(x,h)$ copies already have sum divisible by $a$. Let $L_a$ be the least positive integer with $L_a a_0-a\in S^s_\Gamma$. The sequence of $L_a$ copies is minimal by definition. Divisibility implies both coordinates of the difference are nonnegative, so
+\[
+ \boxed{\max(\lceil x/x_0\rceil,h)
+ \le \omega((x,h))\le
+ \max(\lceil(x+C)/x_0\rceil,h+1).}\tag{O1}
+\]
+Chapman--Tripp's general Proposition~1.7 \cite{CT} also gives the slightly stronger historical height lower bound $h+1$, which can be combined with our width term without changing the algorithm or uniform estimate. In particular $\omega((x,h))=\max(x/x_0,h)+O_\Gamma(1)$ uniformly over all nonzero elements. The dependence of the additive constant on $s$ through $x_0$ is harmless, and one may use $C+2$ as a constant independent even of the gap $s$ for fixed $\Gamma$. Thus global omega is infinite (e.g.\ let $x$ grow through height-one atoms), but every fixed element has finite omega.
+
+For exact computation, use the atom-membership and monoid-membership Presburger formulas from Section 2. For each integer $1\le k\le U(x,h)$, decide the sentence
+\[
+ \exists a_1,\ldots,a_k\in A(S^s_\Gamma):
+ \quad \sum_{i=1}^k a_i-a\in S^s_\Gamma,\qquad
+ \sum_{i\ne j}a_i-a\notin S^s_\Gamma\quad (1\le j\le k).
+\]
+Negative coordinate expressions mean nonmembership in the nonnegative monoid; this is Presburger using linear inequalities or equivalent auxiliary sum variables. The number $k$ is fixed within each finite sentence. The greatest $k$ yielding true is exactly $\omega(a)$ by the minimal-sequence equivalence (and at least one witness exists by the lower-bound construction). The algorithm terminates by (O1), and witness sequences can be recovered by Presburger witness extraction or enumeration. There is no need to assume only finitely many atoms or a bounded search on their individual coordinates. This provides an exact per-element computation and uniform asymptotic answer over all Leamer monoids to the broad study request in Problem~5.4, extending beyond the arithmetic subclass previously treated by Chapman--Tripp. We do not establish that the graph of the whole omega function is Presburger-definable, nor accepted tameness properties beyond the stated finite omega.
+
+\section{Summary of scope}
+The source's Problems~5.1 and~5.3 receive uniform exact terminating algorithms, and Problem~5.4 receives an all-Leamer exact omega algorithm with a uniform additive-error formula; the arithmetic-class explicit formulas and general height lower bound of Chapman--Tripp are credited. Question~5.2 is decided for each individual input but not settled universally. The generalized-arithmetic and interval-generator families in Problems~5.5--5.6 are covered computationally for the three invariants above, but their broader intended structural studies are not claimed complete. The proofs do not settle the Huneke--Wiegand conjecture for all numerical monoid algebras. No implementation benchmark or formal Lean verification is claimed. The prior semilinear theorem extends beyond Leamer monoids, while the finite catenary strip reduction and omega law use their specific full-quadrant and atom-ray structure.
+
+\begin{thebibliography}{9}
+\bibitem{HKMOP} J. Haarmann, A. Kalauli, A. Moran, C. O'Neill and R. Pelayo, Factorization properties of Leamer monoids, Semigroup Forum 89 (2014), 409--421. arXiv:1309.7477v2. \url{https://arxiv.org/abs/1309.7477}.
+\bibitem{CT} S. T. Chapman and Z. Tripp, Omega-primality in arithmetic Leamer monoids, Semigroup Forum 99 (2019), 47--55, DOI:10.1007/s00233-019-10036-x. Author PDF: \url{https://profiles.shsu.edu/stc008/omega.pdf}.
+\bibitem{GS} S. Ginsburg and E. H. Spanier, Semigroups, Presburger formulas, and languages, Pacific J. Math. 16 (1966), 285--296.
+\end{thebibliography}
+\end{document}
