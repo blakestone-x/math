@@ -1,0 +1,175 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+\title{Joint fixed-density laws of distinct subsequence patterns in a uniform permutation}
+\author{Blake Stone (AI-assisted candidate)}
+\date{December 25, 2026}
+\maketitle
+\begin{abstract}
+We determine the joint limiting law of the fraction of distinct subsequence patterns in a uniform permutation at any fixed finite list of proportional lengths. The joint law consists of explicit positively dependent products of a single array of independent Poisson variables and gives every mixed moment. Zixuan He (WRS-P008977-v1, December 13, 2026) already proved the all-length product and variance, the fixed-density mean, and the local swap structure, and explicitly left the individual-length joint law outside that result. Our present contribution is the joint fixed-density law, including joint convergence with the prior all-length variable. The proof is self-contained, independently reconstructing the common local swap mechanism and extending the conditional marking argument to fixed-size sampling. We give all overlap attribution below.
+\end{abstract}
+
+\section{Definitions and main result}
+A permutation pattern is the relative order of a subsequence of distinct entries. For a uniformly random permutation $\pi_n$ of $[n]$, write $X_{n,k}$ for its number of distinct length $k$ patterns, and $X_n=\sum_{k=0}^n X_{n,k}$, including the empty pattern. Omitting the empty pattern has no asymptotic effect. These are exactly the variables in \cite[Sections 1,4]{BBGV}. He \cite{He} proves the all-length limit and the fixed-density mean; the discussion following his main theorems explicitly distinguishes the unresolved joint individual-length distribution. Our theorem supplies this joint law. The all-length statement and mean are repeated for completeness and are not claimed to be original. The authors withdrew v1 on March 27, 2026 and acknowledged the false main result, announcing forthcoming corrected work; all references to formulas or open questions are to that historical v1.
+
+\begin{theorem}
+Let $(Z_{ab})_{a,b\ge1}$ be independent Poisson variables of mean $2$. For $0<p<1$, define
+\[
+ W(p)=\prod_{a,b\ge1}\bigl(1-p(1-p)^{a+b-1}\bigr)^{Z_{ab}}.
+\]
+If $k_n/n\to p$, then
+\[
+ \frac{X_{n,k_n}}{\binom n{k_n}}\ \Rightarrow\ W(p).
+\]
+For any fixed finite collection of such sequences, the convergence is joint using the same array $Z_{ab}$. Moreover jointly with any such collection,
+\[
+ \frac{X_n}{2^n}\ \Rightarrow\ 
+ W(1/2)=\prod_{a,b\ge1}(1-2^{-a-b})^{Z_{ab}}.
+\]
+All nonnegative integer mixed moments converge. For instance, the means agree with He \cite{He}, and
+\[
+ E[W(p)]=\exp[-2(1-p)/p],\quad
+ E[W(1/2)^r]=\exp\!\left(2\sum_{a,b\ge1}[(1-2^{-a-b})^r-1]\right).
+\]
+Consequently $E X_n\sim e^{-2}2^n$ and
+\[
+ \operatorname{Var}(X_n)\sim 4^n e^{-4}(e^{2/9}-1).
+\]
+The prior all-length law is nonconstant, so the normalized count does not concentrate at a deterministic constant. The fixed-density joint distribution and its mixed moments are the new claims.
+\end{theorem}
+For any finite list $p_i\in(0,1)$, integer powers $r_i\ge0$, the new joint law gives explicitly
+\[
+ E\prod_i W(p_i)^{r_i}
+ =\exp\left(2\sum_{a,b\ge1}
+ \left[\prod_i(1-p_i(1-p_i)^{a+b-1})^{r_i}-1\right]\right).
+\]
+In particular, its pairwise covariance is strictly positive: the logarithm of $E[W(p)W(q)]/(E W(p)E W(q))$ equals
+\[
+ \frac{2pq(1-p)(1-q)}{[1-(1-p)(1-q)]^2}>0.
+\]
+The product defining $W(p)$ converges to a positive random variable: the expected sum of the absolute logarithms of factors is finite since $p(1-p)^{a+b-1}$ is summable in $a,b$ and bounded strictly below one.
+
+\section{Order-preserving partial bijections}
+Use a labeled set of $n$ points, and two independent uniform linear orders, called $x$ and $y$. Relabeling by $x$ makes the $y$ ranks a uniform permutation. For subsets $S,T$ of equal size $k$, their patterns agree exactly when there is a bijection $f:S\to T$ preserving both orders (necessarily unique once either order is specified). In analyzing a uniform $k$-subset $S$ independent of the orders, we may fix its labels in advance.
+
+For such a map let $L=\#\{s\in S:f(s)\ne s\}$ and $m=|S\setminus T|=|T\setminus S|$. There are $A=k-L$ fixed points. If $f$ preserves any linear order, no directed cycle of length greater than one can occur: the first strict comparison in the orbit is preserved until the cycle closes. Thus its nonfixed components are $m$ directed paths, from distinct labels in $S\setminus T$ to distinct labels outside $S$. They have $L$ edges altogether. In particular a nonidentity map has $1\le m\le L\le k$. There are $L+m$ moved vertices, including both domain and image labels.
+
+\begin{lemma}
+For a fixed map $f$ with these parameters, the probability that it preserves a uniform linear order is at most
+\[
+ B_{k,L,m}=3^{L+m}\frac{(k-L+m)!}{(k+m)!}.
+\tag{1}
+\]
+\end{lemma}
+\begin{proof}
+Every nonfixed path must lie in a single gap between consecutive fixed points (including the two exterior gaps), for comparing each edge's endpoints with any fixed point gives matching comparisons. Write the order of the moved vertices in one gap as a word recording whether a vertex is a start, an internal path vertex, or an end. If the gap has $j$ paths and $d$ vertices, there are at most $3^d j!$ orders: choose the type word and the order of its $j$ start labels. Given the type word, the matching of domain rank to image rank determines the directed path graph on the positions uniquely. If it has cycles or an inconsistent path length, the word and labels cannot represent our map. Otherwise, propagating labels from the assigned starts by $f$ labels every position uniquely. Hence there is at most one order for each of the listed choices. This applies even when path vertices are interleaved.
+
+Equivalently, specify the ordered list of starts in each of the $A+1$ gaps, in at most $m!\binom{A+m}{m}$ ways, and the type word in at most $3^{L+m}$ ways (its length in each gap is determined by the chosen paths). There are $A!$ orders of fixed points. The order on these $A+L+m=k+m$ labels is uniform; other labels do not matter. Dividing the count by $(k+m)!$ proves (1).
+\end{proof}
+
+There are exactly
+\[
+ \binom{k}{L}\binom{n-k}{m} L!\binom{L-1}{m-1}
+\tag{2}
+\]
+possible maps with acyclic nonfixed components and these parameters. Indeed choose the nonfixed domain labels and the $m$ outside labels; choose $m$ starts among $L$, assign them bijectively to the outside terminal labels, order the $L-m$ remaining domain labels, and cut this ordering into $m$ possibly empty ordered lists inserted along the paths, one list for each start in a fixed label order. The product is (2).
+
+Fix $0<c<1/2$ and suppose $cn\le k\le(1-c)n$. The product of the $L$ largest factors of $k!$ has geometric mean at least that of all $k$ factors, at least $k/e$ by the integral lower bound on $\log(k!)$. Thus $B_{k,L,m}\le 3^{2L}(e/k)^L$. The independence of the two orders and (2) bound the expected number of simultaneous order-preserving maps of each type by
+\[
+ \frac{C^L}{m!}\binom{L-1}{m-1} n^{m-L}
+\tag{3}
+\]
+for a fixed $C=C(c)$. This estimate is deliberately coarse but uniform all $L,m$, including $L$ close to $k$. Write $L=m+s$. Summing (3) for $s\ge1$ is bounded, for $n>C$, by
+\[
+ \sum_{m\ge1}\frac{C^m}{m!}
+ \left[(1-C/n)^{-m}-1\right]=O_c(n^{-1}).
+\]
+Here the binomial-series identity uses $\binom{m+s-1}{m-1}$. Therefore with probability $1-O_c(n^{-1})$ every nonidentity simultaneous map from $S$ consists only of single-edge paths ($L=m$).
+
+We further exclude maps with two of these paths sharing a fixed-anchor gap in either order. In the proof of (1), for $L=m$ there are $m!\binom{k}{m}$ ordered path lists across $A+1=k-m+1$ gaps, of which $m!\binom{k-m+1}{m}$ put at most one path in each gap (zero if too few gaps). The bad fraction is at most $2m^2/k$ for all $m\le k$: for $m\le k/2$, the difference from one of the ratio of binomial coefficients is bounded by the sum of the $m$ relative factor losses, at most $2m(m-1)/k$; for $m>k/2$ the stated bound is at least one. We may multiply the one-order bound (1) by this fraction for the gap-sharing event, since the word upper bound applies to every allocation. Multiply by the unrestricted other-order bound, and apply a union bound for either axis. For $L=m$, the sum of (3) times $4m^2/k$ is $O_c(n^{-1})$.
+
+We have thus proved, uniformly for proportional $k$, that outside an event of probability $O_c(n^{-1})$, every pattern-equivalent subset $T$ is obtained by replacing some distinct $s\in S$ by distinct $u\notin S$, such that no other member of $S$ lies strictly between $s$ and $u$ in either rank order. Indeed each nonfixed edge is in its own gap of the fixed anchors in each order, so between the endpoints there is neither a fixed selected point nor a selected start of any other path. Call such a pair a local eligible pair. This conclusion is about all alternative subsets for a random $S$, not about all subsets of the random permutation simultaneously.
+
+\section{Local rank pairs and their Poisson counts}
+For an unordered pair of labels, let $a,b$ be its positive absolute differences in the full $x$ and $y$ ranks, respectively. Let $Z^{(n)}_{ab}$ count all unordered pairs of that type. For each fixed positive integer $M$, the array with $1\le a,b\le M$ converges jointly to independent Poisson(2) counts. Here is a factorial-moment proof.
+
+Fix any finite mixed factorial moment of total degree $r$. Relabel by $x$. For terms with $r$ disjoint pairs, the $x$ positions of each pair have prescribed difference $a$, with smaller rank as its canonical first endpoint. The number of ordered such choices is $n^r(1+O_{M,r}(1/n))$: exclusion of boundary and endpoint collisions costs $O_{M,r}(n^{r-1})$. For their $2r$ distinct labels, the $y$ ranks are a uniform injection. The number of assignments of the prescribed absolute differences is $2^r n^r(1+O_{M,r}(1/n))$, divided by $(n)_{2r}$. The contribution tends to $2^r$.
+
+For terms with shared endpoints, form the undirected graph of distinct specified pairs. Terms duplicating one pair with different prescribed types cannot occur, and same-type duplication is excluded by factorial moments. Write $v$ for the vertex count, $h$ for the number of connected components. A connected component of bounded size can be placed in the $x$ order in only $O_{M,r}(n)$ ways, since all edge differences are bounded; the same holds in $y$. Thus the contribution is $O_{M,r}(n^{2h-v})$. All components have size at least two, and at least one has size at least three, making this $O_{M,r}(n^{-1})$. The limiting factorial moments are exactly those of independent Poisson(2) variables, which determine their law; moment convergence follows by the usual factorial moment criterion (tightness from first moments, uniform integrability of each fixed moment from a higher moment, uniqueness of Poisson moments).
+
+For fixed $M$, with probability tending to one, all pairs in this finite rank-difference box have pairwise disjoint neighborhoods in the following stronger sense. A pair's neighborhood consists of both endpoints and every label whose $x$ rank is strictly between the endpoints or whose $y$ rank is strictly between the endpoints. The two interior collections for a single pair are disjoint, the neighborhoods of distinct pairs are disjoint, and the closed rank intervals of distinct pairs are disjoint on both axes. To verify this, expectation bounds suffice:
+\begin{itemize}
+\item Shared endpoints were bounded by the preceding connected-graph argument.
+\item Two disjoint pairs with overlapping closed $x$ intervals each of length at most $M$ have $O_M(n)$ choices of all four $x$ ranks. Their $y$ constraints have probability $O_M(n^{-2})$. The same holds with axes reversed.
+\item An interior label common to the two opposite-axis strips of a single pair has $O_M(n)$ choices of its rank and the pair's ranks on the first axis and probability $O_M(n^{-2})$ for their joint proximity on the second.
+\item For two disjoint pairs, one additional label strictly inside the first pair's $x$ strip and the second pair's $y$ strip gives $O_M(n^2)$ choices of the five $x$ ranks and probability $O_M(n^{-3})$ for all second-axis constraints. If that label is a pair endpoint, the same-axis overlap case already applies. Reverse the axes for the other cross-strip case.
+\end{itemize}
+All expectations are $O_M(n^{-1})$. These conditions explicitly prevent dependence among local pair eligibility tests on a random subset.
+
+\section{Recovering the fraction of distinct patterns}
+For any fixed permutation, let $D(S)$ be the number of subsets whose pattern equals that of $S$ (necessarily of size $|S|$). Counting one unit per equivalence class gives the exact identity
+\[
+ \frac{X_{n,k}}{\binom nk}=E_S[D(S)^{-1}\mid \pi_n]
+\tag{4}
+\]
+for uniform $S$ of size $k$, and $X_n/2^n=E_S[D(S)^{-1}\mid\pi_n]$ for independent fair selection of labels. The latter distribution is a mixture over $k$ and yields the same uniform order-preserving-map estimates on the overwhelmingly likely proportional range.
+
+Let $J_M(S)$ denote the number of local eligible pairs with both rank differences at most $M$. For an arbitrary pair of rank differences $a,b$, eligibility requires exactly one endpoint selected and no selected label in the union of the strict interior strips. The size of this union is at least $\max(a-1,b-1)$, even when the two strips overlap. For fixed-size selection with $k/n\in[c,1-c]$, the conditional probability, given one endpoint selected and the other absent, that $u$ prescribed remaining labels are absent is
+\[
+ \frac{(n-k-1)_{\underline u}}{(n-2)_{\underline u}}
+ \le (1-c/2)^u
+\]
+for all large $n$ (zero if infeasible). For fair selection the corresponding probability is exactly $2^{-u}$. Since
+\[
+ E Z^{(n)}_{ab}=(n-a)\frac{2(n-b)}{n(n-1)}\le 2,
+\]
+the expected number of local eligible pairs outside the cutoff box is bounded by
+\[
+ C_c\sum_{\max(a,b)>M}(1-c/2)^{\max(a,b)-1}\longrightarrow0,
+\tag{5}
+\]
+uniformly as $n\to\infty$. Markov's inequality gives the same bound for the probability of any such pair.
+
+On the event of the preceding disjoint-neighborhood result, all cutoff eligible pairs can be switched independently, because they have disjoint closed intervals on both axes, and each original pair has no other selected label between its endpoints in either order. Simultaneously switching any subset of the pairs therefore preserves both rank orders relative to all retained or switched labels. These give $2^{J_M(S)}$ distinct subsets. On the further event that there is no eligible pair outside the box and the order-preserving-map exceptional event does not occur, every pattern-equivalent subset arises by such switches, by Section 2. Hence $D(S)=2^{J_M(S)}$. In particular by (4), boundedness of both reciprocals, conditional Jensen, and (5), the fraction differs in $L^1$ from $E_S[2^{-J_M(S)}\mid\pi_n]$ by a quantity whose limsup tends to zero as $M\to\infty$. This argument applies to both sampling rules.
+
+For fair selection, on the disjoint-neighborhood event the eligibility of each pair is independent across all cutoff pairs. A type $(a,b)$ neighborhood has exactly $a+b$ distinct labels, including the two endpoints, and eligibility has probability $2^{1-a-b}$. Thus
+\[
+ E_S[2^{-J_M(S)}\mid\pi_n]
+ =\prod_{1\le a,b\le M}(1-2^{-a-b})^{Z^{(n)}_{ab}}.
+\tag{6}
+\]
+For uniform selection of size $k_n$ with $k_n/n\to p$, the selection indicators on any fixed number $q$ of labels tend in total variation to independent Bernoulli($p$) indicators: each prescribed pattern of $j$ selected labels has probability $(k_n)_{\underline j}(n-k_n)_{\underline{q-j}}/(n)_{\underline q}$. For bounded cutoff $M$, the total number of labels in all tested neighborhoods is tight, since its expectation is bounded by $2M\sum_{a,b\le M} E Z^{(n)}_{ab}$. Restrict to at most any fixed $q$ labels, apply the finite dimensional total variation convergence uniformly over all neighborhood choices, and then let $q\to\infty$. On the disjoint event each eligible pair has asymptotic probability $2p(1-p)^{a+b-1}$, independently across pairs. Therefore the conditional expectation differs in $L^1$ by $o(1)$ from the product
+\[
+ \prod_{1\le a,b\le M}[1-p(1-p)^{a+b-1}]^{Z^{(n)}_{ab}}.
+\tag{7}
+\]
+This approximation is valid jointly for any fixed finite list of $p$'s and the fair-selection rule, with a common cutoff array.
+
+By the joint Poisson limit, (6) and (7) converge in law to the corresponding finite products in the common independent array. Their infinite products converge almost surely by summability of logarithms. The uniform $L^1$ tail approximation implies the theorem (e.g. test against bounded Lipschitz functions and let $M\to\infty$). All fractions and limits lie in $[0,1]$, hence all stated mixed moment convergence follows. The Poisson generating function yields
+\[
+ E W(p) = \exp[-2\sum_{a,b\ge1}p(1-p)^{a+b-1}]
+ =\exp[-2(1-p)/p].
+\]
+At $p=1/2$, the sums of $2^{-a-b}$ and $2^{-2a-2b}$ are respectively 1 and $1/9$, giving $E W(1/2)^2=e^{-4+2/9}$. Subtract the squared mean to obtain the strictly positive variance claimed.
+
+\section{Comparison with the source and a concrete overlap error}
+The withdrawn first version of the preprint \cite[Theorem 3.1 and Section 4]{BBGV} asserted the lower bound $E X_n\ge2^{n-1}(1-o(1))$, quotes upper bounds .708 and .608 times $2^n$ attributed to Féray and Godbole, and asks for the limiting expectation fraction and distribution/variance. Its variable is the same (up to the empty pattern). The current arXiv v2 had already acknowledged that the main result was false; we claim no priority for that observation. Our theorem gives the exact fraction $e^{-2}$. He \cite{He} already identifies the same flaw. For clarity about the historical argument, we respectfully flag the following specific defect in its argument, independent of our new proof.
+
+In \cite[Section 2.3, equation (16)]{BBGV}, the averaged probability that the two overlap subpatterns of a uniformly chosen length-$k$ pattern $l$ are isomorphic is asserted to be $1/r!$, where $r$ is overlap size. This is not true even for two fixed subsets differing by a single adjacent-rank substitution. For instance take position sets $I=\{1,3,4,\ldots,k+1\}$ and $J=\{2,3,4,\ldots,k+1\}$, so $r=k-1$. The overlap occupies exactly the same rank positions $2,\ldots,k$ in both sets. When the two copies are prescribed the same pattern $l$, their induced overlap patterns are identically the restriction of $l$ to positions $2,\ldots,k$, for every $l$. The average in (16) is therefore one, not $1/(k-1)!$ when $k\ge3$. Even if that average is instead interpreted as random $I,J$ conditional on overlap, the shared index ranks are correlated and cannot be replaced by independent uniformly positioned subpatterns as in (16). In particular the step (16) for fixed sets, used in (17), is false. Equation (19) then rests on an unjustified estimate. Section 3 of the source itself notes contradictions produced by applying its (19) to other ranges of $k$, but selecting $k\ge n/2$ does not repair the overlap averaging error.
+
+For a second elementary sanity check, fix $k+1$ positions and replace one by its neighbor in the index rank, so the two $k$-sets have identical common index ranks. The two induced patterns agree precisely when the two exchanged entries are adjacent in value rank among these $k+1$ entries (probability $2/(k+1)$). Such collisions are polynomial rather than factorially rare. This is the mechanism captured by our local-pair argument.
+
+\section{Reproducibility and novelty}
+A separate exact rank-string enumeration script accompanies this work. It computes a restricted subsequence rank by bit-popcount and stores the full rank string, so the reported counts have no hash-collision approximation. Eight seeded permutations at each of $n=16,18,20$ had mean fractions respectively $0.1961612701$, $0.2128939629$ and $0.1523653269$; finite samples are a sanity check only, not a proof of the limit.
+
+Primary source arXiv:2601.13194v1 was read directly on December 25, 2026; Sections 1--4 establish the exact scope and original assertion. The current abstract page \url{https://arxiv.org/abs/2601.13194v2} explicitly records withdrawal on March 27, 2026 owing to a false main result, with a corrected fifth-author paper forthcoming. Searches combining title, authors, Féray, corrected result, random permutation distinct-pattern asymptotics, and WRS-indexed results found no matching limit law or corrected fifth-author version. Priority remains provisional, especially regarding that forthcoming work. The local swap mechanism is related to Homberger's classical deletion bonds \cite{H}, and Blackburn--Homberger--Winkler's close-pair Poisson theorem \cite[Theorem 5]{BHW} already gives the unmarked sum over bounded Manhattan-distance pairs. Our finite joint rank-distance Poisson calculation is a direct refinement of that prior argument, not itself the main novelty. A further direct primary WRS title/abstract search found He, WRS-P008977-v1 (Dec. 13, 2026, historical DOI10.5281/zenodo.25147476), \cite{He}. It proves the same all-length product law, mean, variance, fixed-density mean, local collision classification and reciprocal-class mechanism, and identifies the same v1 overlap error. None of these are claimed original here. Our self-contained order-counting argument gives an independent reconstruction. He explicitly says the individual-length joint vector was not answered by his paper; our claimed extension is the joint law for arbitrary finitely many proportional lengths, jointly with the all-length variable, and its mixed-moment/covariance formulas. We do not assert priority over unpublished work. No external review or formal verification is claimed. It gives a nondegenerate joint law for fixed proportional lengths and all lengths, not a claim about every possible sublinear length regime or the unrelated consecutive-pattern problem.
+
+\begin{thebibliography}{9}
+\bibitem{BBGV} V. Borrás--Serrano, I. Byrne, A. Godbole, and N. Veimau, A Lower Bound on the Expected Number of Distinct Patterns in a Random Permutation, arXiv:2601.13194v1 (2026), \url{https://arxiv.org/abs/2601.13194}. Theorem 3.1, equation (16), Section 4; withdrawn v2 March 27, 2026, \url{https://arxiv.org/abs/2601.13194v2}.
+\bibitem{He} Z. He, The fraction and limiting law of distinct patterns in a random permutation, WRS-P008977-v1, December 13, 2026, historical DOI10.5281/zenodo.25147476, \url{https://worldresearchstate.com/research/papers/WRS-P008977/v/1/}. Prior all-length limit and fixed-density mean.
+\bibitem{H} C. Homberger, Counting Fixed-Length Permutation Patterns, Online Journal of Analytic Combinatorics 7 (2012), \url{https://arxiv.org/abs/1211.7117}.
+\bibitem{BHW} S. R. Blackburn, C. Homberger, P. Winkler, The minimum Manhattan distance and minimum jump of permutations, arXiv:1706.01557v5 (2018), Theorem 5, \url{https://arxiv.org/abs/1706.01557}.
+\end{thebibliography}
+\end{document}

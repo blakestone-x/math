@@ -10,6 +10,46 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: ranked selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
+## [Joint fixed-density pattern-count limits in a uniform permutation](Discrete-Mathematics/BBGV-Joint-Fixed-Density-Random-Permutation-Pattern-Law-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate distinct extension only: joint Poisson-product law across arbitrary finitely many proportional lengths, jointly with prior total, explicit mixed moments/cross covariance. He WRS-P008977 Dec13 already exact all-length mean, variance, product distribution, fixed-density mean, same local mechanism and withdrawn argument error. No first claim on these.
+
+[Manuscript PDF](Discrete-Mathematics/BBGV-Joint-Fixed-Density-Random-Permutation-Pattern-Law-20261225/paper.pdf) · [Audit 1](Discrete-Mathematics/BBGV-Joint-Fixed-Density-Random-Permutation-Pattern-Law-20261225/AUDIT-1.md) · [Audit 2](Discrete-Mathematics/BBGV-Joint-Fixed-Density-Random-Permutation-Pattern-Law-20261225/AUDIT-2.md)
+
+## [Multidimensional random-pattern packing: exact rare deficit moments](Discrete-Mathematics/Multidimensional-Random-Permutation-Pattern-Packing-Exact-Rare-Deficit-Moments-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate all d≥3 and positive integer r exact scaled moments n^(d−2)EΔ^r→2^(d−1)p^r(1−p)^r/[1−(1−p)^r]^d, scaled deficit tends to zero in probability; rare events carry mean. Credited He prior two-order result, distinct higher-dimensional model. Direct WRS search four unrelated works, no exact match, priority provisional.
+
+[Manuscript PDF](Discrete-Mathematics/Multidimensional-Random-Permutation-Pattern-Packing-Exact-Rare-Deficit-Moments-20261225/paper.pdf) · [Audit 1](Discrete-Mathematics/Multidimensional-Random-Permutation-Pattern-Packing-Exact-Rare-Deficit-Moments-20261225/AUDIT-1.md) · [Audit 2](Discrete-Mathematics/Multidimensional-Random-Permutation-Pattern-Packing-Exact-Rare-Deficit-Moments-20261225/AUDIT-2.md)
+
+## [Fractional generalized Cheeger exact sharp comparison and critical-hole endpoint Γ-limit](Geometry/Brasco-Fractional-Generalized-Cheeger-Sharp-Comparison-Critical-Hole-Endpoint-Gamma-Limit-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate nonlocal extension: exact sharp constant κ_s^α/[α^α(1−α)^(1−α)], α=d(1−1/q)/s and sharp global fractional-perimeter comparison; full critical spherical-hole strong-L1 Γ-limit on all real functions and indicators. Original Brasco comparison was local; earlier Focardi/DFZ p>1 and Ponce–Spector capacity results credited as distinct. Direct WRS fractional queries no exact.
+
+[Manuscript PDF](Geometry/Brasco-Fractional-Generalized-Cheeger-Sharp-Comparison-Critical-Hole-Endpoint-Gamma-Limit-20261225/paper.pdf) · [Audit 1](Geometry/Brasco-Fractional-Generalized-Cheeger-Sharp-Comparison-Critical-Hole-Endpoint-Gamma-Limit-20261225/AUDIT-1.md) · [Audit 2](Geometry/Brasco-Fractional-Generalized-Cheeger-Sharp-Comparison-Critical-Hole-Endpoint-Gamma-Limit-20261225/AUDIT-2.md)
+
+## [Peng–Steele 2016: exact concavity of optimal online selection mean](Probability/Peng-Steele-2016-Random-Permutation-Optimal-Online-Mean-Concavity-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate all-n discrete concavity resolution by a direct invariant for Bellman increments, including threshold ties; independent exact-value martingale route to the same permutation CLT already published (not a second CLT claim). Source last paragraph §6 open, WRS author/term queries no direct match. [Exact Bellman-recurrence concavity Lean proof](Probability/Peng-Steele-2016-Random-Permutation-Optimal-Online-Mean-Concavity-20261225/BellmanConcavity.lean).
+
+[Manuscript PDF](Probability/Peng-Steele-2016-Random-Permutation-Optimal-Online-Mean-Concavity-20261225/paper.pdf) · [Audit 1](Probability/Peng-Steele-2016-Random-Permutation-Optimal-Online-Mean-Concavity-20261225/AUDIT-1.md) · [Audit 2](Probability/Peng-Steele-2016-Random-Permutation-Optimal-Online-Mean-Concavity-20261225/AUDIT-2.md)
+
+## [DFZ stochastic fractional obstacle homogenization: full p=1 endpoint with sharp capacity moment](Geometry/Deangelis-Focardi-Zeppieri-Full-Random-Shapes-Anisotropic-Kernels-Endpoint-p1-Capacity-Moment-Gamma-Limit-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate endpoint extension of DFZ Theorem3.6 to p=1 for arbitrary shapes and comparable homogeneous anisotropic kernels, zero q.e., finite mean capacity density without enclosing-radius moment, infinite capacity moment degeneracy. Separate stationary mark processes, overlap-safe recovery. Earlier p>1 theorem and Ponce–Spector capacity/absolute-Lebesgue-point tools credited. Direct WRS source/term query zero, priority provisional.
+
+[Manuscript PDF](Geometry/Deangelis-Focardi-Zeppieri-Full-Random-Shapes-Anisotropic-Kernels-Endpoint-p1-Capacity-Moment-Gamma-Limit-20261225/paper.pdf) · [Audit 1](Geometry/Deangelis-Focardi-Zeppieri-Full-Random-Shapes-Anisotropic-Kernels-Endpoint-p1-Capacity-Moment-Gamma-Limit-20261225/AUDIT-1.md) · [Audit 2](Geometry/Deangelis-Focardi-Zeppieri-Full-Random-Shapes-Anisotropic-Kernels-Endpoint-p1-Capacity-Moment-Gamma-Limit-20261225/AUDIT-2.md)
+
 ## [Arlotto–Steele 2014: exact asymptotic variance for optimal online alternating subsequences](Probability/Arlotto-Steele-2014-Online-Alternating-Subsequence-Exact-CLT-Variance-20261225/README.md)
 
 **Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.

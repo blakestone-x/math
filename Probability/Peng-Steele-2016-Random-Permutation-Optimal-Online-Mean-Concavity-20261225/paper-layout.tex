@@ -1,0 +1,110 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\title{Discrete concavity of the optimal online increasing-subsequence mean for uniform permutations}
+\author{Blake Stone\\AI-assisted mathematical candidate}
+\date{December 25, 2026}
+\setlength{\textwidth}{6.8in}\setlength{\oddsidemargin}{-0.15in}\setlength{\evensidemargin}{-0.15in}\setlength{\emergencystretch}{2em}
+\begin{document}\sloppy
+\maketitle
+\begin{abstract}
+Peng and Steele (2016) explicitly note that concavity of the optimal mean for online increasing-subsequence selection from a uniform random permutation was unknown. We prove it for every finite size using a closed invariant relating the increment of the Bellman value, the number of positive-gain ranks, and the last positive gain. This also gives a direct proof of the optimal threshold asymptotic and, together with the known mean asymptotic, a second argument for the random-permutation online central limit theorem.
+\end{abstract}
+
+\begin{theorem}
+If $v(n)$ is the maximum expected count for online increasing-subsequence selection from a uniform permutation of $[n]$ with known $n$, with $v(0)=0$, then $v(n+1)-v(n)\le v(n)-v(n-1)$ for every $n\ge1$.
+\end{theorem}
+
+\section{Source and recursion}
+Peichao Peng and J. Michael Steele, \emph{Sequential selection of a monotone subsequence from a random permutation}, Proceedings of the American Mathematical Society 144 (2016), 4973--4982, DOI \href{https://doi.org/10.1090/proc/13104}{10.1090/proc/13104}, last paragraph of Section 6, page 4981, explicitly distinguish the proved iid online concavity from the then-open permutation and offline cases; see the \href{https://faculty.wharton.upenn.edu/wp-content/uploads/2016/10/Peng-Steele-Sequential-Selection-1.pdf}{author PDF}. Our theorem addresses the permutation online case only.
+
+The classical recurrence (their Eq. (7)) is
+\[
+v(n)=\frac1n\sum_{j=1}^n\max\{v(n-1),\,1+v(n-j)\},\qquad n\ge1.
+\]
+To recall its justification, the state $n$ is the number of unseen values above the last acceptance. The next admissible offer has uniform rank $j$ among these. Acceptance leaves $n-j$ admissible values, rejection leaves $n-1$; remaining relative order is uniform. Inadmissible intervening offers reveal no relative-order information about those remaining admissible values and can be ignored. Thus the full-history optimal value coincides with the displayed recursion.
+
+Define
+\[
+d_n=v(n)-v(n-1),\qquad g_n(j)=1+v(n-j)-v(n-1) \quad(1\le j\le n).
+\]
+The recursion says
+\[
+nd_n=\sum_{j=1}^n(g_n(j))_+.
+\]
+In particular $d_n\ge1/n>0$ since $g_n(1)=1$. Thus $g_n(j)$ is strictly decreasing in $j$. Let $t_n$ be its positive-gain rank count, and $x_n=g_n(t_n)>0$ be the last positive gain. It is harmless that a gain exactly zero is not counted. We will prove simultaneously that $(d_n)$ decreases and that
+\[
+t_nd_n+\min(x_n,d_n)\ge1.
+\tag{I}
+\]
+
+\section{The induction}
+For $n=1$, $d_n=t_n=x_n=1$, and (I) holds. Supposing decreasing increments through $d_n$ and (I) at $n$, abbreviate $d=d_n$, $t=t_n$, $x=x_n$, and denote the next corresponding quantities by primes.
+
+The gain sequence obeys the exact shift identities
+\[
+g_{n+1}(1)=1,\qquad
+g_{n+1}(j+1)=g_n(j)-d,\quad 1\le j\le n.
+\]
+All consecutive old gain gaps equal $d_{n-j}$ for $1\le j<n$, and hence are at least $d$ by the inductive concavity. Consequently the first $t-1$ old positive gains are strictly greater than $d$, and all nonpositive old gains stay nonpositive after the shift. Therefore
+\[
+(n+1)d'=nd+1-\{(t-1)d+\min(x,d)\}.
+\]
+Equivalently,
+\[
+d'=d-\frac{td+\min(x,d)-1}{n+1}\le d.
+\]
+It remains to preserve (I).
+
+If $x>d$, the shifted last old positive gain remains positive, so $t'=t+1$. The previous inequality in this case is $(t+1)d\ge1$, and
+\[
+(t+1)d'-1
+=\left(1-\frac{t+1}{n+1}\right)((t+1)d-1)\ge0.
+\]
+Here $t\le n$. This already proves (I) at $n+1$.
+
+If $x\le d$, the last old positive gain ceases to be positive and the new first gain is one, so $t'=t$. If $t=1$, then $x'=1\ge x$; otherwise $x'=g_n(t-1)-d\ge g_n(t)=x$ by the consecutive gap bound. In this case $td+x-1\ge0$ and
+\[
+td'+x'-1\ge \left(1-\frac{t}{n+1}\right)(td+x-1)\ge0.
+\]
+Moreover $td+x-1\le(t+1)d-1$ since $x\le d$, so
+\[
+(t+1)d'-1\ge
+\left(1-\frac{t+1}{n+1}\right)((t+1)d-1)\ge0.
+\]
+Together these inequalities give $t'd'+\min(x',d')\ge1$, as desired. In both cases $d'\le d$ and (I) persists. This finishes the induction, including ties and all small cases.
+
+\section{Corollaries and an independent route to the Gaussian limit}
+The preceding theorem establishes the structural property without invoking any asymptotic estimates. The classical first-order mean theorem $v(n)\sim\sqrt{2n}$ (Samuels--Steele, 1981; Gnedin, 2000; Peng--Steele, 2016) now implies
+\[
+d_n\sim\frac{1}{\sqrt{2n}}.
+\tag{1}
+\]
+For a direct justification, monotonicity between $n$ and $\lfloor(1+\eta)n\rfloor$ bounds $d_n$ below by the forward average difference; monotonicity between $\lfloor(1-\eta)n\rfloor$ and $n$ bounds it above by the backward average difference. Multiply by $\sqrt n$, use the known first-order asymptotic, then let $\eta\downarrow0$. The two bounds both tend to $1/\sqrt2$.
+
+It follows that the number of accepted ranks under an optimal policy is $\sqrt{2n}(1+o(1))$. Indeed acceptance requires $g_n(j)\ge0$, i.e., the sum of the $j-1$ increments from $v(n-j)$ to $v(n-1)$ is at most one. Every such increment is at least $d_{n-1}$, giving $j=O(\sqrt n)$. In that range (1) holds uniformly across the involved indices, so
+\[
+g_n(j)=1-\frac{j-1}{\sqrt{2n}}+o(1)
+\quad (j=O(\sqrt n)),
+\]
+and consecutive gains decrease strictly. An exactly-zero gain allows at most one additionally accepted rank.
+
+Here is a direct second proof of the random-permutation Gaussian limit stated in our separate companion (it is not needed for the concavity theorem). Take any mean-optimal policy, compress to admissible offers as above, and pad with zeros after absorption to $n$ steps. At pre-state $k$, let $J$ be the uniform offer rank, $R$ its chosen reward, and $k'$ the next state. The Bellman equation gives the centered martingale increment
+\[
+M=R+v(k')-v(k)=-d_k+R g_k(J).
+\]
+An optimal action has $R g_k(J)=(g_k(J))_+$ except that at a tie both sides are zero regardless of the action, so $\E[M\mid\mathcal F_{\rm past}]=0$. The increments are bounded by an absolute constant because $0<d_k\le1$, and $0\le Rg_k(J)\le1$. Set $q(k)=t_k/k$, zero for $k=0$. Conditional variance is
+\[
+\frac1k\sum_{j=1}^{t_k} g_k(j)^2-d_k^2
+=\frac{q(k)}3(1+o(1)) \quad (k\to\infty)
+\]
+by the uniform gain expansion, the threshold asymptotic $t_k\sim\sqrt{2k}$, integer-square sums, and $d_k^2=O(k^{-1})$. In particular it is bounded by $Ck^{-1/2}$ for all $k\ge1$. Along the decreasing state trajectory every positive state is visited at most once, so the predictable quadratic variation $Q_n$ is deterministically $O(\sqrt n)$. Telescoping gives $L_n-v(n)=\sum M_i$, whence $\operatorname{Var}L_n=O(\sqrt n)$ and $L_n/\sqrt{2n}\to1$ in $L^2$. If $p_i$ is the actual conditional acceptance probability, then $|p_i-q(k)|\le1/k$ at positive state $k$; the sum of such errors is $O(\log(n+1))$. Also $L_n-\sum_i p_i$ is a martingale of variance at most $\E L_n=O(\sqrt n)$, so the sum of $q(k)$ along the trajectory divided by $\sqrt{2n}$ tends to one in $L^1$. The conditional variance approximation now gives $Q_n/(\sqrt{2n}/3)\to1$ in $L^1$: for each fixed $\epsilon>0$, the error at sufficiently large states is at most $\epsilon$ times the summed $q(k)$, and at finitely many small states the error is bounded. Hence $\operatorname{Var}L_n\sim\sqrt{2n}/3$. The bounded-increment martingale central limit theorem with the predictable quadratic variation converging in probability after normalization gives
+\[
+\frac{\sqrt3(L_n-v(n))}{(2n)^{1/4}}\Longrightarrow N(0,1).
+\]
+By the Peng--Steele second-order expansion, $v(n)-\sqrt{2n}=O(\log n)$; thus the same limit holds with center $\sqrt{2n}$. This proof uses the exact value martingale and the new concavity, rather than the approximate potential and regret mechanism of the separate companion.
+
+\section{Priority and scope}
+The exact Bellman recursion and first-order mean theorem are classical. The proof of concavity here uses only the recursion and a new elementary invariant. The classical continuous-iid online concavity is due to Arlotto--Nguyen--Steele (2015), Corollary 9, not a new result here. Offline longest increasing subsequence concavity is not addressed. The CLT section is an independent mathematical derivation by the same research author, not external validation of the companion; only one permutation CLT should be counted. Indexed literature searches on December 25, 2026 on the source title, authors, concavity of the permutation online mean and targeted WRS/LeftToSolve searches returned the prior open statement and no identical proof. This is provisional. Independent cold audits and formal verification are pending.
+\end{document}
