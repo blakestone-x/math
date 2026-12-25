@@ -1,5 +1,11 @@
 # Math research — Blake Stone
 
+### Audited optimization and graph algorithm questions (December 25)
+
+- [Löhne–Wagner polyhedral DC converse: false, corrected criterion](Optimization/Lohne-Wagner-Polyhedral-DC-Converse-Disproof-Characterization-20261225/README.md) — Dual math audit and actual Lean checks for explicit quadratic obstruction; full face-sensitive criterion.
+- [Chiarelli–Milanič Problem 3: hereditary total domishold domination](Graph-Theory/Chiarelli-Milanic-Hereditary-Total-Domishold-Dominating-Set-Problem3-20261225/README.md) — Polynomial algorithm for HTD, unrestricted literal TD NP-hard via isolates; isolate-free not resolved.
+
+
 ### Flagship: two lattice core-point conjectures (December 25)
 
 - [Ladisch–Schürmann Conjecture 5.12 and Herr–Rehn–Schürmann Conjecture 21](Geometry/Ladisch-Schurmann-Herr-Rehn-Schurmann-Core-Point-Conjectures-Full-Affine-Classification-20261225/README.md) — candidate full proofs plus arbitrary affine lattice equivalence classification. Two independent main-proof and two delta audits; direct source and priority gate clear provisionally. No external peer review or Lean certificate.

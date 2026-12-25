@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\textwidth}{6.8in}\setlength{\oddsidemargin}{-.15in}\emergencystretch2em\sloppy
+\begin{document}
+\title{Dominating Set on hereditary total domishold graphs: a polynomial algorithm and the unrestricted-class distinction}
+\author{Blake Stone (AI-assisted mathematical candidate)}
+\date{December 25, 2026}
+\maketitle
+\begin{abstract}
+Chiarelli and Milani\v c (2014) ask for the complexity of Dominating Set on total domishold and hereditary total domishold graphs. We give a combinatorial polynomial algorithm for hereditary total domishold graphs, using their structural characterization as chordal $(1,2)$-polar graphs excluding an additional six-vertex subgraph. The reduction converts domination to a minimum transversal of a dually Sperner family of clique neighborhoods, with an explicit formula obtained by selecting mandatory singleton vertices and at most two further vertices. For their unrestricted definition of total domishold graphs, the complexity is NP-complete because an isolated vertex makes any graph total domishold. This also identifies the scope issue in their stated approximation proposition, which is valid in the absence of isolated vertices or when the isolate-free remainder is total domishold. We do not settle exact complexity on isolate-free nonhereditary total domishold graphs.
+\end{abstract}
+
+\section{Source and statements}
+Let $G$ be a finite simple graph. An ordinary dominating set is a vertex set $D$ such that every vertex outside $D$ has a neighbor in $D$. Its minimum cardinality is $\gamma(G)$. A total dominating set instead requires every vertex, including each member of $D$, to have a neighbor in $D$. In Chiarelli--Milani\v c \cite{CM}, a graph is total domishold (TD) if there are nonnegative vertex weights $w$ and a threshold $t\ge0$ such that a vertex set is total dominating if and only if its weight sum is at least $t$. They explicitly allow isolated vertices in the definition and state that every graph with an isolated vertex is TD. A hereditary total domishold (HTD) graph has the TD property in every induced subgraph. The source's Problem 3 in Section 7 (arXiv:1303.0944v2, PDF p.16) asks for the complexity of ordinary Dominating Set on total domishold and hereditary total domishold graphs. Their Proposition 6.4 proposes a two-approximation algorithm for TD graphs, motivating the question. Their Corollary 5.3 proves that HTD graphs are chordal and $(1,2)$-polar, and Theorem 5.2 explicitly excludes the graph $F_{13}$ of Figure 1 (PDF p.12).
+
+We prove a structural result for a slightly larger class. Let $F$ be the six-vertex graph with four vertices forming a clique, and two independent vertices whose neighbors in that clique are two disjoint pairs covering the four clique vertices. This is exactly $F_{13}$ in \cite[Figure 1]{CM}. A $(1,2)$-polar graph is one admitting a partition $V=K\sqcup L$ into a clique $K$ and a set $L$ inducing maximum degree at most one; each part may be empty.
+
+\begin{theorem}\label{algorithm}
+Dominating Set is solvable in polynomial time on the class of chordal $(1,2)$-polar graphs with no induced subgraph isomorphic to $F$. Consequently it is solvable in polynomial time on all hereditary total domishold graphs, giving an affirmative algorithmic answer to the HTD part of Problem 3 of \cite{CM}.
+\end{theorem}
+
+The algorithm returns a minimum dominating set and does not require a supplied total-domishold weight representation or a linear-programming solver.
+
+\begin{theorem}\label{hard}
+Under the unrestricted TD definition of \cite{CM}, which permits isolated vertices, the decision version of ordinary Dominating Set is NP-complete, even with a valid TD weight structure supplied as part of the input. Moreover a polynomial-time constant-factor approximation on that unrestricted class would yield a polynomial-time constant-factor approximation on arbitrary graphs.
+\end{theorem}
+
+The nonhereditary isolate-free TD case is explicitly outside Theorem~\ref{hard}; the approximation proposition in the source remains valid for that restricted class. These distinctions separate the literal complexity question from a potentially intended additional promise.
+
+\section{The structure of the polar partition}
+We first construct the partition $K,L$ without assuming it given. For chordal graphs the classical perfect elimination ordering and maximal-clique enumeration algorithms are polynomial time (indeed maximal cliques can be enumerated with a perfect elimination ordering in polynomial time). Specifically a perfect elimination ordering has the property that the later neighbors of any vertex form a clique. Each maximal clique is the earliest vertex of that clique together with all its later neighbors, by maximality. Thus at most $n$ such vertex-neighbor cliques suffice to enumerate every maximal clique, and maximality and degrees of the remaining induced subgraph can be checked explicitly. These are standard chordal graph algorithm facts.
+
+The clique part of any $(1,2)$-polar partition can be extended to a maximal clique, and removing more vertices from $L$ cannot increase its induced maximum degree. Consequently at least one maximal clique $K$ has remainder inducing maximum degree at most one. Enumerate the cliques above and take any one that passes the remainder degree test. If the graph is nonempty, its maximal cliques are themselves nonempty, so we may presume $K\ne\emptyset$ in the algorithm below (the empty graph has domination number zero). All subsequent arguments hold for any such partition. Standard chordal recognition and perfect elimination algorithms work for disconnected graphs as well.
+
+For every $u\in L$, write $A_u=N_G(u)\cap K$. Every component of $G[L]$ is a singleton or an edge. If $uv$ is an edge component, the sets $A_u,A_v$ are nested: otherwise take $a\in A_u\setminus A_v$ and $b\in A_v\setminus A_u$. The clique edge $ab$ and the edges $au,uv,vb$ form a chordless 4-cycle $a,u,v,b,a$, since the two possible chords $av$ and $ub$ are precisely the absent edges. This contradicts chordality.
+
+For each component $C$ of $G[L]$, define its minimum clique neighborhood
+\[
+ A_C=
+ \begin{cases}
+ A_u,&C=\{u\},\\
+ \min_{\subseteq}(A_u,A_v),&C=\{u,v\}\text{ an edge}.
+ \end{cases}
+\]
+The second case is unambiguous as a set by nesting, including equality. In an edge component the maximum clique neighborhood is likewise a single one of $A_u,A_v$. Call a component $C$ forced if $A_C=\emptyset$, and let $b$ be the number of forced components. Let $\mathcal H$ be the family of all nonempty $A_C$, taken as subsets of the ground set $K$; duplicates do not matter.
+
+\begin{lemma}\label{dually}
+The family $\mathcal H$ is dually Sperner: for any two of its members $A,B$,
+\[
+ \min(|A\setminus B|,\ |B\setminus A|)\le1.
+\]
+\end{lemma}
+\begin{proof}
+If distinct sets $A_C,A_{C'}$ have at least two private elements each, their components are different. Choose a vertex $u\in C$ and a vertex $v\in C'$ attaining the minimum neighborhoods, so $A_u=A_C$, $A_v=A_{C'}$. These vertices are nonadjacent because they lie in different components of $G[L]$. Choose distinct $a,b\in A_C\setminus A_{C'}$ and $c,d\in A_{C'}\setminus A_C$. The four clique vertices induce $K_4$, $u$ is adjacent to $a,b$ and not to $c,d$, and $v$ is adjacent to $c,d$ and not to $a,b$. There are no other edges among the six selected vertices except those described. This is precisely forbidden induced $F$, a contradiction.
+\end{proof}
+
+\section{Dominating sets that meet the clique}
+Assume a dominating set $D$ meets $K$, and write $S=D\cap K$, which is nonempty. Every vertex of $K$ is dominated by $S$ (members of $S$ themselves need no neighbor). For a singleton component $C=\{u\}$ of $L$, it is entirely dominated from $K$ precisely when $S\cap A_C\ne\emptyset$. For an edge component $C=\{u,v\}$, both vertices are dominated from $K$ precisely when $S$ intersects both $A_u,A_v$, equivalently their smaller set $A_C$ by nesting. If an $L$-component is not entirely dominated from $K$, it requires at least one selected vertex of its own, because there are no edges between different $L$-components. Conversely selecting any one vertex of such a component dominates the entire component (including that vertex itself), so exactly one suffices. This last fact uses ordinary rather than total domination.
+
+In particular every forced component contributes at least one selected $L$ vertex. For a nonforced component $C$ not hit by $S$, take any $x_C\in A_C$ and replace one selected vertex from $C$ by $x_C$ in the clique. This replacement does not increase the number of selected vertices; its new clique vertex dominates all of $C$, and all of $K$ remains dominated by the already nonempty clique selection. There are no adjacency constraints between components of $L$, so no other component loses domination. Repeating for all nonforced components yields a dominating set no larger than the original, with its clique part a transversal of $\mathcal H$ and with one selected vertex from each forced component sufficient for the entire remaining $L$ part.
+
+More formally the minimum size of a dominating set meeting $K$ is exactly
+\begin{equation}\label{meeting}
+ b+\tau_+(\mathcal H;K),\qquad
+ \tau_+(\mathcal H;K)
+   :=\min\{|S|: \emptyset\ne S\subseteq K,\ S\cap A\ne\emptyset
+                 \text{ for all }A\in\mathcal H\}.
+\end{equation}
+For the lower bound apply the replacements above and then count distinct selected clique vertices and necessarily selected forced-component vertices. For the upper bound take any minimum nonempty transversal and one arbitrary vertex of each forced component. These dominate every clique vertex and every nonforced component via the transversal, and each forced component via its selected member. When $\mathcal H$ is empty and $K$ nonempty, $\tau_+=1$.
+
+\begin{lemma}\label{transversal}
+For any finite dually Sperner family of nonempty subsets of a finite ground set $K$, its minimum transversal (and a minimum nonempty transversal if $K\ne\emptyset$) can be computed in polynomial time by mandatory singleton choices followed by at most two further choices.
+\end{lemma}
+\begin{proof}
+While the family contains a singleton $\{x\}$, put $x$ into a set $T$ of selected vertices and delete all members of the family containing $x$. This is mandatory for every transversal of the current family, and the remaining family is disjoint from $T$ and dually Sperner because it is a subfamily. It is also permissible to select all original singleton elements at once; no shrinking of other sets occurs, so new singleton sets cannot arise. Each deletion preserves an exact reduction of the optimum by the number of vertices forced so far.
+
+If the remaining family is empty, $T$ is a minimum transversal. If we require it nonempty and $T$ is empty, choose any one vertex of nonempty $K$. Otherwise suppose the remaining family is nonempty. It contains no singleton. If the intersection of all remaining sets is nonempty, choose one vertex from that intersection, which is clearly optimal. If the intersection is empty, at least two additional vertices are necessary. Choose a smallest-size member $E$ of the family; $|E|\ge2$. For every remaining $F'$ we have $|F'|\ge|E|$, so $|E\setminus F'|\le|F'\setminus E|$. Dually Sperner then implies $|E\setminus F'|\le1$. In particular any two distinct elements of $E$ meet every remaining set. They are available outside $T$, and they provide an optimal two additional choices. All steps use only explicit list operations on the sets.
+\end{proof}
+
+Lemma~\ref{dually} and Lemma~\ref{transversal} compute $\tau_+$ in \eqref{meeting}. Note the argument needs only the dually Sperner property of this specific family of neighborhoods, not a threshold weight representation of the graph.
+
+\section{Dominating sets that avoid the clique}
+If no clique vertex is selected, each component of $G[L]$ must contribute at least one selected vertex to dominate itself. Selecting just one from each is always enough to dominate $L$. The only remaining question is whether the selected $L$ vertices dominate every clique vertex. For a singleton component its sole vertex is mandatory. For an edge component the two $K$-neighborhoods are nested, so the endpoint with the larger neighborhood dominates every clique vertex that either endpoint could dominate. Thus there is a dominating set avoiding $K$ if and only if the union of the maximum clique neighborhoods of all components equals $K$. If this holds, choosing that endpoint for every edge and the mandatory singleton vertices gives a minimum set avoiding $K$, of size precisely the number $\ell$ of components of $G[L]$.
+
+For clarity, if the union condition fails, then at least one clique vertex has no neighbor in $L$ at all and cannot be dominated by any set avoiding $K$; even selecting both endpoints of every edge component cannot help. If $L$ is empty and $K$ nonempty, $\ell=0$ but the union is empty and the condition fails, as required.
+
+\section{Complete algorithm and complexity}
+For a nonempty input in the class of Theorem~\ref{algorithm}, compute the clique/degree-one partition as in Section 2. Determine the minimum clique neighborhoods $A_C$ and maximum ones. Compute the nonempty transversal and its size by Lemma~\ref{transversal}. Then output a dominating set of size given by the smaller of:
+\[
+ b+\tau_+(\mathcal H;K)\quad\text{and}\quad
+ \begin{cases}\ell,&\text{the maximum-neighborhood union is }K,\\
+ +\infty,&\text{otherwise}.
+ \end{cases}
+ \tag{1}
+\]
+The associated construction is explicit in both cases. Every dominating set either meets or avoids the clique, and we proved optimality under both alternatives, so (1) is exactly $\gamma(G)$.
+
+Using an adjacency matrix and list operations, this is a deterministic polynomial-time algorithm (for example a straightforward implementation with maximal clique enumeration and explicit remainder degree tests takes $O(n^3)$ time). Even without invoking a linear-time chordal recognition implementation, one can compute a perfect elimination ordering by repeatedly finding a vertex whose remaining neighbors form a clique, testing every pair in its neighborhood; this gives an elementary polynomial-time implementation, albeit potentially slower. With a given $(1,2)$-polar partition the domination formula is directly computable by set-union/intersection, singleton choices, and cardinalities; the partition is the only graph-structural preprocessing needed. Recognition of HTD itself is also polynomial by \cite[Theorem 5.2]{CM}, which gives a finite forbidden induced subgraph characterization. This proves Theorem~\ref{algorithm}.
+
+\section{The unrestricted total domishold class}
+\begin{proof}[Proof of Theorem~\ref{hard}]
+For every finite graph $G$, let $G'$ be the disjoint union of $G$ and one isolated vertex $x$. No total dominating set exists in $G'$, because no vertex is adjacent to $x$. Thus setting every vertex weight $0$ and threshold $1$ constitutes a valid total-domishold structure: no vertex set has total weight at least $1$, and none is total dominating. This is also the explicit isolated-vertex convention in \cite{CM}.
+
+Every ordinary dominating set of $G'$ must include $x$, and its restriction to $G$ dominates $G$. Conversely any dominating set of $G$ together with $x$ dominates $G'$. Consequently
+\[
+ \gamma(G')=\gamma(G)+1.
+\]
+This is a polynomial reduction from ordinary Dominating Set on general graphs, a classical NP-complete problem, and its output always belongs to the TD class even if weights are requested as additional input. The decision problem is in NP on TD instances because the candidate dominating set is easily checked. If formal recognition of the promise class is part of the input language, \cite[Theorem 6.1]{CM} proves polynomial recognition of TD graphs. If a structure is promised as additional input, checking the ordinary dominating set remains sufficient on promised instances. Thus NP-completeness holds.
+
+For approximation, given a nonempty arbitrary graph $G$, an algorithm returning a dominating set on $G'$ of size at most $c\gamma(G')$, for a fixed $c\ge1$, would after deletion of $x$ return one of size at most $c(\gamma(G)+1)-1\le 2c\gamma(G)$. Thus any polynomial constant-factor approximation on the unrestricted TD class implies one on general graphs. Known logarithmic-factor inapproximability of Dominating Set therefore rules this out under the usual complexity assumption stated in \cite{CM}.
+\end{proof}
+
+This also clarifies a logical issue with Proposition 6.4 of \cite{CM} as written in the inspected arXiv text. Its proof starts with a TD graph $G$, removes its isolated vertices to form $G_0$, then applies the polynomial minimum-total-domination algorithm for TD graphs to $G_0$. But $G_0$ need not be TD: the graph $C_4$ with one isolated vertex added is TD by definition, while deleting that isolate gives $C_4$, explicitly non-TD in the source's Example 1. The polynomial-time step is not justified without the additional promise that $G_0$ is TD. In particular the proposition is valid for isolate-free TD graphs, and for HTD graphs (all induced subgraphs are TD), by the standard inequality $\gamma(G_0)\le\gamma_t(G_0)\le2\gamma(G_0)$ and the source's greedy total-domination algorithm. The present exact HTD algorithm gives more than that approximation. No claim is made that the general exact isolate-free TD problem is NP-hard or polynomial.
+
+\section{Literature and limits}
+The structural reduction relies explicitly on \cite[Theorem 5.2 and Corollary 5.3]{CM}, including the six-vertex forbidden graph depicted as $F_{13}$. Dually Sperner hypergraphs and their threshold structure were developed in that paper; the elementary minimum-transversal procedure of Lemma~\ref{transversal} is included directly, not asserted as a general new hypergraph theorem. Chordal elimination orderings and maximal clique enumeration are classical. The intended new algorithmic observation is the reduction of ordinary domination to these minimum clique neighborhoods in the larger $(1,2)$-polar, chordal, $F$-free class. The isolate-based hardness argument is a direct consequence of the published definition rather than a difficult new reduction, included to distinguish the literal open question from the nontrivial isolate-free variant.
+
+Indexed searches on December 25, 2026 for Chiarelli--Milani\v c Problem 3, dominating set complexity on hereditary total domishold graphs, and related algorithmic work retrieved the original arXiv paper and adjacent domination literature, but no matching exact answer to the HTD algorithm question. Priority remains provisional. The paper is an AI-assisted mathematical candidate pending independent review, not an externally peer-reviewed or formally verified result.
+\begin{thebibliography}{9}
+\bibitem{CM} N. Chiarelli and M. Milani\v c, Total domishold graphs: A generalization of threshold graphs, with connections to threshold hypergraphs, Discrete Applied Mathematics 179 (2014), 1--12. DOI 10.1016/j.dam.2014.09.001; arXiv:1303.0944v2. \url{https://arxiv.org/abs/1303.0944}.
+\end{thebibliography}
+\paragraph{Additional prior attribution.} Boros--Gurvich--Milani\v c, \emph{Characterizing and decomposing classes of threshold, split, and bipartite graphs via 1-Sperner hypergraphs}, J. Graph Theory 94 (2020), 364--397, DOI \href{https://doi.org/10.1002/jgt.22529}{10.1002/jgt.22529}, \href{https://arxiv.org/abs/1805.03405v3}{arXiv:1805.03405v3}, establish the split-graph case by Lemma 7.2 and Corollary 7.4 (complement of the double star), using Theorem 7.3 for connected domination. Their Theorem 7.5 concerns the adjacent $H$-free split class. In contrast the present algorithm works for the non-split chordal $(1,2)$-polar $F_{13}$-free class as well.
+\end{document}
