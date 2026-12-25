@@ -1,0 +1,184 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Ee}{\mathbb E}
+\title{An exact recurrence criterion for slowly changing integer Rademacher step sizes}
+\author{Blake Stone}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish an exact recurrence--transience criterion for a class of monotone integer Rademacher random walks, resolving a regime of Problem 1 of Bhattacharya--Crane--Johnston. In particular, the walk with step sizes eventually equal to $\lfloor\log n(\log\log n)^\beta\rfloor$, $\beta\ge0$, visits every integer infinitely often almost surely if and only if $\beta\le2$; for $\beta>2$ it is transient. At the critical exponent $\beta=2$, multiplying the step size additionally by $(\log\log\log n)^\gamma$ gives recurrence if and only if $\gamma\le2$. More generally, for step sizes $\lfloor g^{-1}(\log n)\rfloor$ with suitably regular positive bounded derivative $g'$, the criterion is divergence of $\sum_m\sqrt{g'(m)}/m$. The proof uses uniform parity-lattice local limit estimates on blocks of constant step size, a block hitting-probability calculation, and a second-moment argument robust to conditioning on any fixed finite past.
+\end{abstract}
+
+\section{Source question and statements}
+Let $\epsilon_i$ be independent symmetric signs, and let $X_n=\sum_{i=1}^n a_i\epsilon_i$ for deterministic positive integer $a_i$. Call the walk transient if $|X_n|\to\infty$ almost surely, and recurrent to every integer if every $x\in\mathbb Z$ occurs infinitely often almost surely. These statements imply respectively transience and weak recurrence in the conventions of \cite{BCJ}, arXiv:2510.24568v2, Problem~1, lines 47--50 in the HTML edition.
+Their introduction explicitly asks for growth criteria, especially monotone integer steps (lines 89--90), and Theorem~5 gives a sufficient transience condition using cumulative second moments and a $\log^{3+\varepsilon}$ factor. Corollary~6 gives transience for $\lfloor(\log n)^\alpha\rfloor$, $\alpha>1$. Earlier Bhattacharya--Volkov \cite{BV} showed recurrence for $\lfloor(\log_\gamma n)^\beta\rfloor$ with $0<\beta\le1$. We give a sharper integral classification in a regular monotone integer regime, not a universal criterion for all integer sequences. The power-step case $a_n=n^\alpha$ in \cite{BCJ} is distinct and is not asserted here; the publicly indexed DannyExperiments/Resolved-Open-Problems repository already reports a phase classification for those real-valued powers.
+
+\begin{theorem}\label{thm:main}
+Suppose $g$ is differentiable and strictly increasing on $[m_0,\infty)$, with continuous derivative $r(s)=g'(s)$ satisfying the following conditions. There exist constants $C\ge1$, $c>0$ and $0\le\rho<1$ such that for all sufficiently large $m$:
+\[
+ c m^{-\rho}\le r(m)\le C,\qquad
+ C^{-1}r(m)\le r(s)\le Cr(m)\quad(m/2\le s\le2m).
+\tag{1}
+\]
+Let $a_n=\lfloor g^{-1}(\log n)\rfloor$ eventually, with arbitrary fixed positive integer initial steps. Then:
+\[
+ \begin{cases}
+ \sum_m\frac{\sqrt{r(m)}}m<\infty
+ &\Longrightarrow |X_n|\longrightarrow\infty\quad\text{a.s.},\\
+ \sum_m\frac{\sqrt{r(m)}}m=\infty
+ &\Longrightarrow \Pp(X_n=x\ \text{i.o. for every }x\in\mathbb Z)=1.
+ \end{cases}
+\]
+\end{theorem}
+The lower derivative bound implies $g(m)\ge c' m^{1-\rho}$ eventually (up to a fixed additive constant), so $g^{-1}$ is defined for all sufficiently large $\log n$.
+
+\begin{theorem}\label{thm:log}
+For $\beta\ge0$, steps $a_n=\lfloor (\log n)(\log\log n)^\beta\rfloor$ eventually give recurrence to every integer exactly when $\beta\le2$, and transience otherwise. For any fixed real $\gamma$, the steps
+\[
+ a_n=\left\lfloor(\log n)(\log\log n)^2
+                 (\log\log\log n)^\gamma\right\rfloor
+\]
+give recurrence to every integer exactly when $\gamma\le2$, and transience otherwise. Finite initial choices do not affect these conclusions.
+\end{theorem}
+
+\section{Constant-step block estimates}
+Write $N_m=\lceil e^{g(m)}\rceil$ and $L_m=N_{m+1}-N_m$ for large integer $m$. Step size $m$ occurs at indices $N_m,\dots,N_{m+1}-1$. Let $S_m=X_{N_m-1}$ be the position at the beginning of block $m$ and $V_m=\operatorname{Var}S_m$. The same notation is used after conditioning on any fixed finite prefix: then $V_m$ is the variance of the remaining centered sum and $S_m$ includes a fixed integer shift. Constants throughout may depend on the fixed law of $g$, not on the conditioning (asymptotic starting indices may depend on the specified prefix).
+
+Set $D_m=\max(2,\lceil1/r(m)\rceil)$; by (1), $D_m\asymp1/r(m)$ and $D_m=O(m^\rho)=o(m)$. The mean value formula and positive bounded derivative imply
+\[
+ L_m\asymp e^{g(m)}r(m),\qquad
+ L_j\asymp L_m \quad(m-D_m-3\le j\le m+1).
+\tag{2}
+\]
+Indeed on that interval derivatives are comparable to $r(m)$ and $|g(j)-g(m)|\le C(D_m+3)r(m)=O(1)$. The ceiling errors are negligible uniformly here, because $e^{g(m)}r(m)$ grows faster than any power of $m$. The upper variance bound comes by counting all terms through index $N_m-1$, each at most $m$ except finitely many initial ones; the lower bound uses the $D_m$ previous whole blocks:
+\[
+ V_m\asymp m^2 e^{g(m)}\asymp m^2D_m L_m.
+\tag{3}
+\]
+Any fixed prefix omission is negligible in these equations.
+
+For integers $l\ge m+3$ consider the independent centered sum $Z_{m,l}$ of the increments in full blocks $m+1,\dots,l-1$, and put $V_{m,l}=\operatorname{Var}Z_{m,l}$. These contain the final two blocks $l-2,l-1$. At least $\min(l-m-1,D_l)$ of the full blocks immediately preceding $l$ are available. By (2),
+\[
+ V_{m,l}\ge c_1 l^2L_l\min(l-m-1,D_l).
+\tag{4}
+\]
+
+\section{Parity-lattice concentration estimates}
+\begin{lemma}\label{lem:ll}
+Uniformly over $l\ge m+3$ with $l$ large and over all integers $x$,
+\[
+ \Pp(Z_{m,l}=x)\le C_1/\sqrt{V_{m,l}}.
+\tag{5}
+\]
+For each fixed finite prefix (including the unconditioned case), let $Y_m$ be the centered sum of all remaining increments up to $N_m-1$. If $p_m^*$ denotes its deterministic parity, then uniformly in integers $x\equiv p_m^*\pmod2$,
+\[
+ \Pp(Y_m=x)
+ =\frac{2}{\sqrt{2\pi V_m}}\exp(-x^2/(2V_m))
+   +o(V_m^{-1/2}).
+\tag{6}
+\]
+All other integer values have probability zero. In particular its maximal atom is $O(V_m^{-1/2})$.
+\end{lemma}
+\begin{proof}
+We first treat a sum of full blocks ending at $l-1$, possibly with some earlier increments. Both blocks $l-2,l-1$ are present. All its step sizes are at most $l$ for sufficiently large $l$, even if there are arbitrary finitely many initial steps. Its deterministic parity is $p$. Fourier inversion for $x\equiv p\pmod2$ gives, with $\phi(t)$ the product of all cosine factors,
+\[
+ \Pp(Y=x)=\frac1\pi\int_{-\pi/2}^{\pi/2} e^{-itx}\phi(t)\,dt.
+\]
+This follows from the ordinary inversion on $[-\pi,\pi]$ and periodicity of the integrand with period $\pi$ when parities match. On $|t|\le\pi/(2l)$, all step-size arguments are in $[-\pi/2,\pi/2]$, and $|\cos u|\le e^{-u^2/2}$ gives $|\phi(t)|\le e^{-Vt^2/2}$, $V$ the corresponding variance.
+
+On the complementary portion of $[-\pi/2,\pi/2]$, let $\delta_j=\operatorname{dist}(jt,\pi\mathbb Z)$. By the distance triangle inequality modulo $\pi$,
+\[
+ \delta_{l-1}+\delta_{l-2}\ge\operatorname{dist}(t,\pi\mathbb Z)=|t|\ge\pi/(2l).
+\]
+At least one of these two blocks therefore supplies a factor bounded by $\exp[-c_2 L_{l-2}/l^2]$, after using (2) for comparability of their lengths. This bound is smaller than $o(V^{-1/2})$ uniformly for all such sums: $V\le C l^2e^{g(l)}$, while $L_{l-2}\asymp e^{g(l)}r(l)$ grows faster than any power of $l$. Thus Fourier integration of the central Gaussian and this exponentially small remainder proves (5), and the corresponding upper bound for $Y_l$.
+
+For (6), set $u=t\sqrt{V_m}$ on the central portion. For fixed $u$, the maximum absolute cosine argument is at most $m|u|/\sqrt{V_m}\to0$. Expansion $\log\cos v=-v^2/2+O(v^4)$ gives
+\[
+ \log\phi(u/\sqrt{V_m})=-u^2/2+O(u^4m^2/V_m).
+\]
+The central integration range expands to the real line by (3). Gaussian domination and the preceding complementary estimate give an $L^1$ convergence of the scaled Fourier integrands to $e^{-u^2/2}$, extending the central integrand by zero. This implies the uniform absolute local limit (6) after multiplication by $e^{-iux/\sqrt{V_m}}$ of modulus one and Gaussian Fourier inversion. The constants in the comparability bounds did not depend on an omitted fixed prefix; convergence begins sufficiently late to contain the last two whole blocks. 
+\end{proof}
+
+\section{Hitting during one block}
+Let $E_m(x)$ denote that $X$ visits fixed integer $x$ among the starting point of block $m$ and its $L_m$ steps. Conditional on $S_m=y$, the increments during block $m$ are $m$ times a simple symmetric walk of length $L_m$ independent of $S_m$. Write $H_L(j)=\Pp(j\text{ is visited by simple symmetric walk through time }L)$, where the initial point zero counts. We use two elementary estimates:
+\[
+ \sum_{j\in\mathbb Z}H_L(j)\le C_2\sqrt{L+1},\qquad
+ H_L(j)\ge c_2\quad(|j|\le\tfrac12\sqrt L,\ L\text{ large}).
+\tag{7}
+\]
+The first follows because the sum is the expected number of visited sites, bounded by $1+2\Ee\max_{t\le L}|W_t|\le1+4\sqrt L$ via the $L^2$ maximal inequality. For the second, if $0\le j\le\sqrt L/2$, the event $W_L\ge\sqrt L/2$ implies visiting $j$ by unit jumps and has probability bounded below by the central limit theorem; symmetry handles negative $j$.
+
+Thus
+\[
+ \Pp(E_m(x))=\sum_{j\in\mathbb Z}\Pp(S_m=x-jm)H_{L_m}(j).
+\tag{8}
+\]
+By Lemma~\ref{lem:ll} and (7), this is at most $C_3\sqrt{L_m/V_m}\asymp\sqrt{r(m)}/m$, also for any fixed finite past. For odd $m$, at least a fixed fraction of the integers $|j|\le\sqrt{L_m}/2$ have $x-jm$ matching the deterministic parity of $S_m$. On these sites $|x-jm-\text{fixed prefix shift}|\le O(\sqrt{V_m})$ by (3), uniformly for large enough $m$ for any specified prefix and target. The uniform lower local limit in (6), together with (7), gives
+\[
+ c_3\frac{\sqrt{r(m)}}{m}\le\Pp(E_m(x))
+ \le C_3\frac{\sqrt{r(m)}}m\qquad(m\text{ odd and sufficiently large}).
+\tag{9}
+\]
+The lower constant is independent of the fixed prefix and target; only the first admissible index changes.
+
+For transience when the series converges, apply the upper bound to every fixed integer $x$ and use Borel--Cantelli. A finite interval contains finitely many integers, and hence is visited finitely often almost surely. Countable exhaustion implies $|X_n|\to\infty$.
+
+\section{Joint estimates and recurrence at divergence}
+Let $\mathcal F_m$ denote the sigma field through the end of block $m$. When $l\ge m+3$, conditional on $\mathcal F_m$, the starting point of block $l$ is a known integer shift plus $Z_{m,l}$. Equations (4), (5), (7), (8) therefore give
+\[
+ \Pp(E_l(x)\mid\mathcal F_m)
+ \le \frac{C_4}{l\sqrt{\min(l-m-1,D_l)}}.
+\tag{10}
+\]
+For $l=m+1,m+2$ use the bound one. This conditional estimate is uniform in the revealed positions; in particular it holds under any preliminary conditioning on a fixed finite past.
+
+Put $b_m=\sqrt{r(m)}/m\asymp1/(m\sqrt{D_m})$. If $l-m-1\ge D_l$, (10) is at most $C_5b_l$. Otherwise $l-m-1<D_l=o(l)$, so $m\ge l/2$ eventually and (1) implies $D_l\asymp D_m$, $l\asymp m$. Summing (10) over the latter near indices $l\ge m+3$ yields
+\[
+ \sum_{\substack{l\ge m+3\\l-m-1<D_l}}
+ \Pp(E_l(x)\mid\mathcal F_m)
+ \le \frac{C_6}{m}\sum_{j=2}^{C_7D_m+2}j^{-1/2}
+ \le C_8\sqrt{D_m}/m=O(1).
+\tag{11}
+\]
+The exceptional first two indices contribute at most two. The conditional bounds transfer to joint probabilities with the factor $\Pp(E_m(x))$ since $E_m(x)\in\mathcal F_m$.
+
+Fix any target $x$ and any finite prefix. Let $T_{M,N}=\sum_{M\le m\le N,\ m\text{ odd}}1_{E_m(x)}$. The odd subseries of $\sum b_m$ diverges if the full series does, by consecutive comparability in (1). For sufficiently large $M$ (depending on the specified prefix and target), (9) yields
+\[
+ \Ee T_{M,N}\asymp\sum_{\substack{M\le m\le N\\m\text{ odd}}}b_m.
+\]
+The diagonal, near and far estimates above give
+\[
+ \Ee T_{M,N}^2\le C_9\left(\Ee T_{M,N}+(\Ee T_{M,N})^2\right).
+\]
+Indeed the near pairs, including exceptions, have total at most $C\sum_m\Pp(E_m(x))$ by (11); the far pairs have total at most $C\sum_{m<l}\Pp(E_m(x))b_l\le C'(\Ee T_{M,N})^2$ by (9) on odd $l$. The constants in this inequality are uniform in the prefix and $x$; a sufficiently late $M$ can always be used.
+
+Cauchy--Schwarz yields $\Pp(T_{M,N}>0)\ge (\Ee T_{M,N})^2/\Ee T_{M,N}^2$. Letting $N\to\infty$, then $M\to\infty$, proves for some fixed $c_4>0$ that
+\[
+ \Pp(E_m(x)\text{ i.o.}\mid\text{any fixed finite prefix})\ge c_4.
+\]
+Each block is finite and the starting points only create at most one repeated count at a shared boundary, so the event here is $X_n=x$ infinitely often. Its conditional probabilities given successive finite increments converge almost surely to its indicator by the bounded martingale convergence theorem. Since all are at least $c_4$, the indicator equals one almost surely. Countably intersecting over $x\in\mathbb Z$ proves the recurrence part of Theorem~\ref{thm:main}; notably no tail-event assertion for a prescribed site is required.
+
+\section{Logarithmic examples and extensions}
+Write $h$ for the function of $t=\log n$ inverse to $g$. For $h(t)=t(\log t)^\beta$, $\beta\ge0$, direct differentiation gives $h'(t)\sim(\log t)^\beta$. Since $\log h(t)\sim\log t$, the inverse derivative satisfies
+\[
+ r(m)=1/h'(g(m))\sim(\log m)^{-\beta}.
+\]
+Thus (1) holds, and the series in Theorem~\ref{thm:main} has the same convergence criterion as $\sum 1/(m(\log m)^{\beta/2})$, namely convergence exactly when $\beta>2$.
+
+For $h(t)=t(\log t)^2(\log\log t)^\gamma$, any fixed real $\gamma$, the derivative is eventually positive and asymptotic to $(\log t)^2(\log\log t)^\gamma$. The inverse derivative is similarly
+\[
+ r(m)\sim(\log m)^{-2}(\log\log m)^{-\gamma}.
+\]
+It is bounded and satisfies (1), and the criterion becomes convergence of $\sum 1/(m\log m(\log\log m)^{\gamma/2})$, exactly when $\gamma>2$. This proves Theorem~\ref{thm:log}. The general criterion also gives the analogous iterated-log tests wherever (1) holds. It recovers transience for $\lfloor(\log n)^\alpha\rfloor$ with $\alpha>1$ (take $g(m)=m^{1/\alpha}$), but that consequence was already Corollary~6 in \cite{BCJ}.
+
+\section{Scope and prior gate}
+Primary source: \cite{BCJ}, latest inspected v2 December 19, 2025, Problem 1 and monotone integer discussion before Theorem 5 and Corollary 6. On December 25, 2026, targeted searches for that source ID and combinations of Rademacher random walk, logarithmic/loglog threshold, recurrence, and the authors' names returned the original article and seminar announcements but no matching criterion. An independent direct World Research State registry search returned no title/abstract matches for the source ID or Rademacher random walk recurrence and no matching full-text pages for the combined author names and Rademacher terms; this is provisional coverage, not proof of priority. The earlier \cite{BV} logarithmic results and \cite{BCJ} pure log-power transience are credited. The publicly indexed DannyExperiments repository's distinct power-sequence classification is not a claim here. All conclusions require a monotone block scheme with consecutive integer levels and the explicit derivative regularity in (1). We do not assert necessity for arbitrary deterministic step sequences, or a resolution of every case within the broad source Problem 1. No external expert acceptance or Lean formalization claimed.
+\begin{thebibliography}{9}
+\bibitem{BCJ} S. Bhattacharya, E. Crane and T. Johnston, Recurrence, transience and anti-concentration of Rademacher random walks, arXiv:2510.24568v2, 2025, \url{https://arxiv.org/html/2510.24568v2}.
+\bibitem{BV} S. Bhattacharya and S. Volkov, Recurrence and transience of Rademacher series, ALEA Latin American Journal of Probability and Mathematical Statistics 20 (2023), 33--51.
+\end{thebibliography}
+\end{document}

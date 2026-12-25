@@ -10,6 +10,44 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: ranked selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
+## [Cox–Duffy oriented chromatic roots: dense in the complex plane and real line](Graph-Theory/Cox-Duffy-Oriented-Chromatic-Polynomial-Real-Complex-Root-Density-20261225/README.md)
+
+**Status:** Candidate theorem; independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate complete resolution of both published §4 (preprint §3) questions: complex oriented chromatic roots dense in C already for acyclic oriented graphs of treewidth ≤3; actual real roots dense in R; explicit 16-vertex root in (1,1.1)⊂(1,32/27). Prior D_n family and mixed-context universal vertex ideas credited; new two-parameter pure oriented gadget and analytic density argument.
+
+[Manuscript PDF](Graph-Theory/Cox-Duffy-Oriented-Chromatic-Polynomial-Real-Complex-Root-Density-20261225/paper.pdf) · [Audit 1](Graph-Theory/Cox-Duffy-Oriented-Chromatic-Polynomial-Real-Complex-Root-Density-20261225/AUDIT-1.md) · [Audit 2](Graph-Theory/Cox-Duffy-Oriented-Chromatic-Polynomial-Real-Complex-Root-Density-20261225/AUDIT-2.md)
+
+## [Bhattacharya–Crane–Johnston monotone integer Rademacher walks: sharp block recurrence criterion](Probability/Bhattacharya-Crane-Johnston-Monotone-Rademacher-Exact-Block-Recurrence-20261225/README.md)
+
+**Status:** Candidate theorem; independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate exact recurrence/transience criterion for inverse-logarithmic monotone integer block walks under differentiability and comparability assumptions: recurrent to every integer iff derivative series diverges. In particular log n (log log n)^β critical β=2, and third-log critical exponent 2 in boundary family. Earlier BV constant-block/hitting mechanism credited; not full arbitrary monotone walk classification.
+
+[Manuscript PDF](Probability/Bhattacharya-Crane-Johnston-Monotone-Rademacher-Exact-Block-Recurrence-20261225/paper.pdf) · [Audit 1](Probability/Bhattacharya-Crane-Johnston-Monotone-Rademacher-Exact-Block-Recurrence-20261225/AUDIT-1.md) · [Audit 2](Probability/Bhattacharya-Crane-Johnston-Monotone-Rademacher-Exact-Block-Recurrence-20261225/AUDIT-2.md)
+
+## [Gaubert–MacCaig Questions 10.1–10.2: exact tropical lattice counting and volume complexity](Optimization/Gaubert-MacCaig-Tropical-Polytrope-Exact-Counting-Volume-Complexity-20261225/README.md)
+
+**Status:** Candidate theorem; independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate complete classification by classical synthesis: ordinary lattice-point counting and factorial-normalized Euclidean volume #P-complete even for full-dimensional polytropes represented by square binary genuine tropical vertex lists. Existing order polytopes as polytropes and counting reductions explicitly credited. No new hardness mechanism, approximate-volume or integer-feasibility claim.
+
+[Manuscript PDF](Optimization/Gaubert-MacCaig-Tropical-Polytrope-Exact-Counting-Volume-Complexity-20261225/paper.pdf) · [Audit 1](Optimization/Gaubert-MacCaig-Tropical-Polytrope-Exact-Counting-Volume-Complexity-20261225/AUDIT-1.md) · [Audit 2](Optimization/Gaubert-MacCaig-Tropical-Polytrope-Exact-Counting-Volume-Complexity-20261225/AUDIT-2.md)
+
+## [Mira–Albanés Conjecture 6.6: real-rooted averaged rank-orientation polynomials for all graphs](Graph-Theory/Mira-Albanes-Expected-Rank-Orientation-Multivariate-Real-Stability-20261225/README.md)
+
+**Status:** Candidate theorem; independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate full affirmative answer for all graphs, strengthened to multivariate real stability for arbitrary fixed Hermitian edge weights and bounded iid Hermitian vertex-mark kernels. Cycle-trace identification connects to classical Borcea–Brändén mixed determinant stability (explicitly prior); no canonical single oriented determinant or reconstruction claim.
+
+[Manuscript PDF](Graph-Theory/Mira-Albanes-Expected-Rank-Orientation-Multivariate-Real-Stability-20261225/paper.pdf) · [Audit 1](Graph-Theory/Mira-Albanes-Expected-Rank-Orientation-Multivariate-Real-Stability-20261225/AUDIT-1.md) · [Audit 2](Graph-Theory/Mira-Albanes-Expected-Rank-Orientation-Multivariate-Real-Stability-20261225/AUDIT-2.md)
+
+## [Cox–Duffy explicit oriented graph root in (1,32/27) — actual Lean verified](Graph-Theory/Cox-Duffy-Oriented-Chromatic-Polynomial-Real-Complex-Root-Density-20261225/formal/README.md)
+
+Actual finite oriented coloring bijections, 16-vertex acyclic graph, real polynomial root in (1,11/10) and log-modulus derivative algebra. Full density in real/complex plane and treewidth remain mathematical, not yet fully Lean.
+
+[Lean source](Graph-Theory/Cox-Duffy-Oriented-Chromatic-Polynomial-Real-Complex-Root-Density-20261225/formal/CoxDuffyOrientedColoring.lean) · [Receipt](Graph-Theory/Cox-Duffy-Oriented-Chromatic-Polynomial-Real-Complex-Root-Density-20261225/formal/LEAN-RECEIPT.md)
+
 ## [Cai–Devroye embedded complete subtrees: bounded-width height localization and tail-sensitive threshold](Probability/Cai-Devroye-Literal-Embedded-Complete-Subtree-Height-Threshold-20261225/README.md)
 
 **Status:** Candidate theorem; independent internal mathematical reviews passed; external review and research priority unconfirmed.
@@ -634,7 +672,7 @@ Priority correction 25 December: [He WRS-P003768-v3](https://worldresearchstate.
 
 **Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
 
-Candidate resolves both historical assertions, minimum rescaled volume Weibull and simplex minimizer, generalized all fixed dimensions and marked Poisson limit. Exact planar J2=8π²/45, I3=16π²/15. Prior Chenavier planar triangular small-cell asymptotic credited; dependency on dual-audited Shi–Xia typical cell theorem. Separate stronger thesis Questions1/2 not claimed.
+Candidate resolves both historical assertions, minimum rescaled volume Weibull and simplex minimizer, generalized all fixed dimensions and marked Poisson limit. Exact planar J2=8π²/45, I3=16π²/15. Prior Chenavier planar triangular small-cell asymptotic credited; dependency on prior He WRS-P003768-v3 typical-cell asymptotics, independently rederived in our Shi–Xia companion. Separate stronger thesis Questions1/2 not claimed.
 
 [Manuscript PDF](Probability/Chenavier-2013-Minimum-Voronoi-Volume-Exact-Weibull-Marked-Simplex-Poisson-Process-20261224/paper.pdf) · [Audit 1](Probability/Chenavier-2013-Minimum-Voronoi-Volume-Exact-Weibull-Marked-Simplex-Poisson-Process-20261224/AUDIT-1.md) · [Audit 2](Probability/Chenavier-2013-Minimum-Voronoi-Volume-Exact-Weibull-Marked-Simplex-Poisson-Process-20261224/AUDIT-2.md)
 
