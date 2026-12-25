@@ -10,6 +10,22 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: ranked selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
+## [Bonnet–Calka–Reitzner compound Poisson facet-count conjecture: all-dimensional counterexamples](Probability/Bonnet-Calka-Reitzner-Compound-Poisson-Facet-Count-All-Dimensional-Disproof-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate negative answer in every d≥2, also under shifted interpretation; sparse isotropic perturbations of axis grids refute lower minimal atom. Every well-spread even-dimensional law ruled out by known n log n tail exponent; no universal odd-dimensional exclusion. Exact earlier tail theorem credited.
+
+[Manuscript PDF](Probability/Bonnet-Calka-Reitzner-Compound-Poisson-Facet-Count-All-Dimensional-Disproof-20261225/paper.pdf) · [Audit 1](Probability/Bonnet-Calka-Reitzner-Compound-Poisson-Facet-Count-All-Dimensional-Disproof-20261225/AUDIT-1.md) · [Audit 2](Probability/Bonnet-Calka-Reitzner-Compound-Poisson-Facet-Count-All-Dimensional-Disproof-20261225/AUDIT-2.md)
+
+## [A proper permutation class without a first-order logical limit law](Discrete-Mathematics/Braunfeld-Kukla-Albert-Bouvel-Feray-Noy-Proper-Permutation-Class-No-Logical-Limit-Law-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate full negative answer to general proper-class logical convergence; fixed existential pattern sentence has probabilities liminf 0 and limsup 1. Uses recent Pantone–Vatter nonconvergent growth theorem as explicit prior input plus elementary block encoding, independent refinement credited. No claim for sum-closed or finitely based classes. The finite marker-avoidance bound is Lean 4.19.0 kernel-checked ([exact source](Discrete-Mathematics/Braunfeld-Kukla-Albert-Bouvel-Feray-Noy-Proper-Permutation-Class-No-Logical-Limit-Law-20261225/MarkerAvoidance.lean)); the full logical limit theorem is not formally verified.
+
+[Manuscript PDF](Discrete-Mathematics/Braunfeld-Kukla-Albert-Bouvel-Feray-Noy-Proper-Permutation-Class-No-Logical-Limit-Law-20261225/paper.pdf) · [Audit 1](Discrete-Mathematics/Braunfeld-Kukla-Albert-Bouvel-Feray-Noy-Proper-Permutation-Class-No-Logical-Limit-Law-20261225/AUDIT-1.md) · [Audit 2](Discrete-Mathematics/Braunfeld-Kukla-Albert-Bouvel-Feray-Noy-Proper-Permutation-Class-No-Logical-Limit-Law-20261225/AUDIT-2.md)
+
 ## [Heilman Question 8.2: concentration of every independence-polynomial mode](Graph-Theory/Heilman-Q82-Cayley-Tree-Independence-Polynomial-Mode-Concentration-20261225/README.md)
 
 **Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
