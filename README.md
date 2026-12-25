@@ -171,6 +171,16 @@ Each has two cold mathematical audits, no external peer review; novelty remains 
 
 Separate internal mathematical audits passed; novelty provisional, no external peer review.
 
+### Five audited papers: complexity, temporal graphs, stochastic processes and information theory (December 25)
+
+- [Baste et al. Conjecture 7.1 — temporal zero forcing](Graph-Theory/Baste-Temporal-Zero-Forcing-Treewidth-Lifespan-FPT-20261225/README.md): explicit single-exponential treewidth/lifespan optimization algorithm for the exact synchronous source model, plus full-closure variant via MSO. [PDF](Graph-Theory/Baste-Temporal-Zero-Forcing-Treewidth-Lifespan-FPT-20261225/paper.pdf).
+- [Dębowski — both unconditional Rényi substitutions](Information-Theory/Debowski-Maximal-Repetition-Unconditional-Renyi-Counterexamples-20261225/README.md): two stationary absolutely regular counterexamples to the proposed repetition bounds, with explicit 2025 source-definition correction and prior entropy-separation credit. [PDF](Information-Theory/Debowski-Maximal-Repetition-Unconditional-Renyi-Counterexamples-20261225/paper.pdf).
+- [Schaefer–Cardinal–Miltzow A-Open5 — mixed VC complexity](Complexity/Schaefer-Cardinal-Miltzow-AOpen5-Mixed-Boolean-Real-VC-Completeness-20261225/README.md): exact existential-real, universal-Boolean, existential-real completeness, even for finite algebraic fibers. No claim for full-real universal quantifier; original hybrid formulation and gate lemma credited. [PDF](Complexity/Schaefer-Cardinal-Miltzow-AOpen5-Mixed-Boolean-Real-VC-Completeness-20261225/paper.pdf).
+- [Estrada et al. random multi-hopper](Probability/Estrada-Random-Multi-Hopper-Extremal-Hitting-Time-Phase-Diagram-20261225/README.md): sharp extremal mean hitting-time growth orders for every fixed Mellin parameter and Laplace transform, including critical logarithmic regimes. No finite maximizer or leading constant claim. [PDF](Probability/Estrada-Random-Multi-Hopper-Extremal-Hitting-Time-Phase-Diagram-20261225/paper.pdf).
+- [Brémont matrix-exponential Markov-renewal shot noise](Probability/Bremont-Matrix-Exponential-Markov-Renewal-Shot-Noise-Joint-Law-20261225/README.md): exact joint first-passage time, arrival count and overshoot transform with finite-matrix Taylor series and certified truncation; scalar/exponential and Erlang2 mean cases credited. [PDF](Probability/Bremont-Matrix-Exponential-Markov-Renewal-Shot-Noise-Joint-Law-20261225/paper.pdf).
+
+Separate internal mathematical audits passed; novelty remains provisional; no external peer review.
+
 ## Priority reading list: strongest recent candidates
 
 **Major formal milestone:** [Kalai Open Problem 9.27, actual numeric negative answer in Lean](Probability/Aldous-Fill-Kalai-Open-Problem927-Constant-Cut-Absorption-Counterexample-20261225/formal/counterexample/README.md). Author and independent source replay; no public clean-build claim.
