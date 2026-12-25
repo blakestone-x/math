@@ -98,6 +98,15 @@ These are internally audited mathematics, not outside peer review or full Lean f
 
 Novelty remains provisional; internal verification is not external expert peer review.
 
+### Four structural classification theorems, including sharp hyperuniform pore tails (December 25)
+
+- [Hyperuniformity: exact dyadic void-tail envelopes and universal class-I endpoint](Probability/Hyperuniform-Exact-Void-Tail-Envelopes-Class-I-Moment-Threshold-20261225/README.md): sharp tail constraints and hard-core stationary ergodic realizability up to fixed radius dilations, all power variance classes, universal finite (d+1)st class-I moment via spectral covariance. Three mathematical audits; earlier unbounded holes, mass-balanced tilings and arbitrarily slow variance credited. Broad hard-particle pore comparison counterexample, not a jammed/MRJ claim.
+- [Fairfax–Ball: exact tree and corona, approximate corona classification](Graph-Theory/Fairfax-Ball-Exact-Tree-Corona-Chordal-Approximate-Uniformity-20261225/README.md): exact weighted greedy uniformity for trees iff diameter ≤3; pendant coronas exact iff cluster core, approximate iff chordal core, explicit nonchordal TV gap. Two mathematical audits and exact rational checks; prior small-order, star/clique-corona cases credited.
+- [Foucaud et al.: strong oriented Multipacking W[2]-completeness](Graph-Theory/Foucaud-Strongly-Connected-Oriented-Multipacking-W2-Exact-Subdivision-20261225/README.md): simultaneously resolves no-2-cycle and strongly connected hardness questions, even exact fixed directed subdivisions and bipartite underlying graphs for even lengths. Two fresh audits and exact BFS checker. No DAG or Broadcast Domination claim.
+- [Schaefer–Cardinal–Miltzow: symmetric cubic tensor spectral equality and eigenvector proximity](Optimization/SCM-Symmetric-Cubic-Tensor-Exact-Spectral-Equality-Eigenvector-Proximity-20261225/README.md): exact norm equality D_R complete, symmetric zero eigenvalue and fixed specified-center proximity ∃R-complete even promised existence. Basic inequalities and promised normalized positive values are previous results or prior implications explicitly credited. Two mathematical audits and independent prior review; no first inequality claim.
+
+Research priority provisional; all are mathematical internal audits, not external human peer review or Lean.
+
 ## Priority reading list: strongest recent candidates
 
 **Major formal milestone:** [Kalai Open Problem 9.27, actual numeric negative answer in Lean](Probability/Aldous-Fill-Kalai-Open-Problem927-Constant-Cut-Absorption-Counterexample-20261225/formal/counterexample/README.md). Author and independent source replay; no public clean-build claim.
