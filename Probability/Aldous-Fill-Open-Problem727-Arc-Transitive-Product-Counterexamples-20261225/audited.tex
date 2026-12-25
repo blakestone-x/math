@@ -1,0 +1,139 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\title{All three clauses of Aldous--Fill Open Problem 7.27 fail, even for twin-free 4-regular arc-transitive graphs}
+\author{Research proof candidate}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Aldous and Fill ask whether, for arc-transitive graphs other than cycles, the maximal commute time $\tau^*$ is $O(n\log n)$, the relaxation time $\tau_2$ is $O(n)$, and $\tau^*/(2\tau_0)$ tends to one, where $\tau_0$ is the stationary average hitting time. We give simultaneous counterexamples to all three clauses. A cycle with each vertex replaced by an independent fiber has exact hitting-time and spectral formulas. More importantly, the direct graph product of an odd cycle of length $m$ with the complete graph $K_q$ ($q\ge3$) is a twin-free, nonbipartite, triangle-free, arc-transitive graph of degree $2(q-1)$, with $\tau_2\sim m^2/(2\pi^2)$, $\tau^*\sim m^2/2$, $\tau_0\sim m^2/6$ for fixed $q$, and hence $\tau^*/(2\tau_0)\to3/2$. In particular degree four already suffices. The construction and the spectral tools are elementary; the contribution is the simultaneous negative answer to the exact source question, not a new graph product or a universal sharp constant over arc-transitive graphs.
+\end{abstract}
+
+\section{Exact source and main statement}
+Aldous and Fill \cite[Chapter 7, \S7.2.3, Open Problem 7.27]{AF} ask whether, over arc-transitive graphs excluding the $n$-cycles, one always has
+\[
+ \tau^*=O(n\log n),\qquad \tau_2=O(n),\qquad
+ \frac{\tau^*}{2\tau_0}=1+o(1).
+ \tag{1}
+\]
+They explicitly contrast arc-transitive with vertex-transitive graphs resembling cycles. The stated exclusion is cycles, not all graphs of bounded width, nor all graphs admitting a cycle quotient. We use the definitions in their Chapter 4, equations (4.1), (4.6)--(4.9), and Section 4.4: if $T_y$ is the first hitting time of $y$, and $P$ is the simple random walk transition matrix of a finite connected regular graph on $n$ vertices, then
+\[
+ \tau^*=\max_{x,y}(\mathbb E_xT_y+\mathbb E_yT_x),\quad
+ \tau_0=\frac1{n^2}\sum_{x,y}\mathbb E_xT_y,\quad
+ \tau_2=(1-\lambda_2(P))^{-1}.
+ \tag{2}
+\]
+Eigenvalues of $P$ are ordered decreasingly, not by absolute value. All hitting-time expressions refer to discrete steps or equivalently the unit-rate continuous-time walk: the expected duration of each step is one, and $T_y$ is zero when started at $y$. These are exactly the normalizations used below.
+
+\begin{theorem}\label{thm}
+Fix $q\ge3$ and let $m\to\infty$ through odd integers at least seven. Define the direct (categorical) graph product
+\[
+ G_{m,q}=C_m\times K_q.
+\]
+This graph is connected, simple, arc-transitive, triangle-free and nonbipartite; its order is $n=mq$ and its degree is $2(q-1)$. It has no distinct vertices with the same open neighborhood and no distinct vertices with the same closed neighborhood. Its parameters satisfy
+\[
+ \tau_2(G_{m,q})=(1-\cos(2\pi/m))^{-1}\sim\frac{m^2}{2\pi^2},
+ \tag{3}
+\]
+\[
+ \tau_0(G_{m,q})=\frac{m^2-1}{6}+O_q(m),\qquad
+ \tau^*(G_{m,q})=2\lfloor m^2/4\rfloor+O_q(m).
+ \tag{4}
+\]
+In particular $\tau^*=\Theta_q(n^2)$, $\tau_2=\Theta_q(n^2)$, and $\tau^*/(2\tau_0)\to3/2$. Thus each clause of (1) is false even within connected triangle-free nonbipartite twin-free 4-regular arc-transitive graphs.
+\end{theorem}
+
+\section{An exact cycle blowup calculation}
+We first record a family with particularly simple exact formulas. For integers $m\ge5$, $k\ge2$, let $B_{m,k}=C_m[\overline K_k]$, the graph in which fiber $i\in\mathbb Z_m$ consists of $k$ independent vertices, with all possible edges between fibers of consecutive indices and no other edges. It has degree $2k$, order $mk$, and is connected and arc-transitive: dihedral symmetries map any ordered adjacent fiber pair to any other, and independent permutations within each fiber map the chosen endpoints accordingly. It is not a cycle.
+
+The walk projects to the simple random walk on $C_m$; on each step its new fiber label is independently uniform on $[k]$. For the cycle the mean time from $i$ to $j$ is $d(m-d)$, where $d\in\{0,\ldots,m-1\}$ is cyclic displacement. Indeed the function $h(d)=d(m-d)$ solves the first-step difference equation $h(d)=1+\tfrac12(h(d-1)+h(d+1))$ for $1\le d<m$, with $h(0)=h(m)=0$.
+
+Starting at any other fiber, the expected time to the target fiber is this cycle hitting time. Each entrance chooses the target label with probability $1/k$ independently of the quotient path. If the label is not the target, the expected time to the next entrance is $m$: it consists of one step out, followed by the expected $m-1$ steps back from a neighboring fiber. The expected number of failed entrances before a success is $k-1$. Thus for distinct fibers
+\[
+ \mathbb E_{(i,a)}T_{(j,b)}
+ =d(m-d)+(k-1)m.
+ \tag{5}
+\]
+For a wrong label in the correct fiber, the first attempted return must also be awaited, so the hitting time is $km$; for the identical vertex it is zero. The strong Markov property at entrances and uniform independent label choices justify the retry calculation even though durations need not be deterministic.
+
+These formulas are symmetric in the starting and ending vertices. For $m\ge5$, the maximum in (5) exceeds $km$, because $\lfloor m^2/4\rfloor>m$. Averaging (5) together with the within-fiber cases and using $\sum_{d=1}^{m-1}d(m-d)=m(m^2-1)/6$ gives
+\[
+ \tau^*(B_{m,k})=2\bigl(\lfloor m^2/4\rfloor+(k-1)m\bigr),
+ \qquad
+ \tau_0(B_{m,k})=\frac{m^2-1}{6}+m(k-1).
+ \tag{6}
+\]
+The transition matrix acts as $P_{C_m}$ on functions constant within each fiber and annihilates functions with zero sum in every fiber. Its eigenvalues are therefore $\cos(2\pi j/m)$ ($0\le j<m$) and zero with multiplicity $m(k-1)$. Hence
+\[
+ \tau_2(B_{m,k})=(1-\cos(2\pi/m))^{-1}.
+ \tag{7}
+\]
+For each fixed $k$, equations (6)--(7) alone refute (1). We next remove the artificial twin vertices in this construction.
+
+\section{Twin-free tensor products}
+In $G_{m,q}$ the vertices are $(i,a)\in\mathbb Z_m\times[q]$, with $(i,a)$ adjacent to $(j,b)$ exactly when $j=i\pm1$ and $a\ne b$. This is the direct graph product (not the Cartesian or lexicographic product). Its open neighborhood is
+\[
+ N(i,a)=\{i-1,i+1\}\times([q]\setminus\{a\}).
+\]
+For $m\ge5$, equality of two first-coordinate sets forces equality of their centers: a distinct center would require $m\mid4$. Equality of second-coordinate sets forces $a=b$. Thus open twins do not occur. A pair of distinct closed twins would have to be adjacent, since each closed neighborhood includes its center, but in a triangle-free graph such adjacent vertices can share no other neighbor, whereas the degree here is at least four. Triangle-freeness follows by projection of any triangle to a triangle in $C_m$ (adjacent projected vertices are distinct).
+
+The dihedral group of $C_m$ and symmetric group on $[q]$ preserve adjacency and jointly act transitively on ordered adjacent vertex pairs, proving arc-transitivity. Connectivity follows from the spectrum computed below; alternatively, between any two vertices choose a sufficiently long walk in each factor of the same length. In the complete graph $K_q$ with $q\ge3$, walks of every sufficiently large length exist between any two labels, by inserting closed walks of lengths two and three, and the cycle has arbitrarily long walks between any pair by inserting immediate backtracks. Because $m$ is odd, an odd closed walk in the product is obtained by taking a length-$m$ circuit in $C_m$ and a closed length-$m$ walk in $K_q$ (one triangle plus $(m-3)/2$ backtracks). This proves nonbipartiteness.
+
+The transition matrix is $P_{C_m}\otimes P_{K_q}$. The latter factor has eigenvalues $1$ and $-1/(q-1)$ of multiplicity $q-1$. Thus the full spectrum is
+\[
+ \lambda_j=\cos(2\pi j/m)\quad(0\le j<m),\qquad
+ -\frac{\cos(2\pi j/m)}{q-1}\quad(0\le j<m,\ \text{each $q-1$ times}).
+ \tag{8}
+\]
+The eigenvalue one has multiplicity one, verifying connectivity. For $m\ge7$, $\cos(2\pi/m)>1/2$ and every eigenvalue in the second family has absolute value at most $1/(q-1)\le1/2$. Thus the second largest eigenvalue is $\cos(2\pi/m)$, and (3) follows.
+
+By the eigentime identity in \cite[Chapter 4, (4.8)]{AF}, (8) gives
+\[
+ \begin{split}
+ \tau_0(G_{m,q})
+ &=\sum_{j=1}^{m-1}\frac1{1-\cos(2\pi j/m)}
+ +(q-1)\sum_{j=0}^{m-1}
+ \frac1{1+\cos(2\pi j/m)/(q-1)}\\
+ &=\frac{m^2-1}{6}+O(mq).
+ \end{split}
+ \tag{9}
+\]
+For the first sum, one can use the same eigentime identity on $C_m$ and the cycle hitting formula of Section 2. The last sum is bounded above by $m(q-1)/(q-2)$, so its displayed contribution is at most $m(q-1)^2/(q-2)\le2m(q-1)$ for $q\ge3$. This proves the $\tau_0$ part of (4), with a bound uniform also in $q$.
+
+For completeness, we verify the maximal commute calculation without making a speculative claim that the walk rapidly mixes in each fiber. On a finite connected regular graph, let $\Pi$ be orthogonal projection onto constants in the counting inner product, and let $Z$ be the symmetric operator that is zero on constants and equals $(I-P)^{-1}$ on the orthogonal complement. The expected hitting-time formula is
+\[
+ H(x,y)=n(Z_{yy}-Z_{xy}).
+ \tag{10}
+\]
+Indeed the right side is zero at $y$, and applying $I-P$ to its first argument gives $1-n{\bf1}_{x=y}$ because $(I-P)Z=I-\Pi$. This is the first-step equation for the mean hitting time away from $y$. Uniqueness follows from finiteness and irreducibility, or the maximum principle for the killed chain. This also proves the eigentime identity by averaging, since the rows of $Z$ sum to zero.
+
+In the present product, split the counting space into vectors constant on each fiber and vectors with zero sum on each fiber. On the constant sector, $Z$ is the cycle Green operator transported by the isometry $f(i)\mapsto q^{-1/2}f(i)$ at each fiber vertex; its matrix entries are $Z^{C_m}_{ij}/q$. Accordingly its contribution in (10) is exactly $m(Z^{C_m}_{jj}-Z^{C_m}_{ij})=d(m-d)$, the cycle hitting time. On the complementary sector, by (8), the operator norm of $Z$ is at most $(1-1/(q-1))^{-1}\le2$. Every matrix entry of this complementary operator therefore has absolute value at most two. In (10) its contribution is at most $4n=4mq$ in absolute value, uniformly in $x,y$ and $q\ge3$. We have proved
+\[
+ H((i,a),(j,b))=d(m-d)+O(mq)
+ \tag{11}
+\]
+uniformly. For any pair of vertices the commute time is the sum of the two hitting times; the leading term in (11) is symmetric, regardless of the error term. Taking a pair with displacement $\lfloor m/2\rfloor$ for the lower bound and using $d(m-d)\le\lfloor m^2/4\rfloor$ for the upper bound yields
+\[
+ \tau^*(G_{m,q})=2\lfloor m^2/4\rfloor+O(mq).
+ \tag{12}
+\]
+This proves (4) and the ratio limit for fixed $q$. Since $n=mq$ and $q=3$ gives degree four, the stated counterexample properties follow.
+
+\section{Growing degree and scope}
+The error bounds in (9) and (12) are uniform for $q\ge3$. Consequently the same simultaneous failure holds even if $q=q_m\to\infty$ with $q_m=o(m/\log m)$. Indeed $n=mq_m$ and the parameters remain $\tau_2\sim m^2/(2\pi^2)$, $\tau_0\sim m^2/6$, $\tau^*\sim m^2/2$. Thus $\tau_2/n\to\infty$ and $\tau^*/(n\log n)\to\infty$ under the given growth condition, while the ratio tends to $3/2$ as before. In particular increasing degree or removing all twins does not repair the original statement. We make no claim about primitive automorphism groups or a restricted problem excluding every graph with a cycle quotient.
+
+The primary source is \cite[Section 7.2.3]{AF}; the online HTML and the recompiled PDF (p.\ 259) agree. The original problem excludes only cycles. The official author's monograph page states the recompilation did not alter content. Later literature on hitting times for edge-transitive graphs \cite{PR} gives exact expected hitting times between neighbors and cover-time bounds, while Aldous's earlier work \cite{Aldous89} treats general vertex-transitive hitting time laws. We credit these general methods and the standard product graph construction; neither this calculation nor the definitions of the products requires a new graph-theoretic construction. The separate Aldous--Fill conjecture on the maximum relaxation time over all regular graphs is not the target here.
+
+Indexed searches on December 25, 2026 for the exact problem number, arc-transitive cycle-like graphs and relaxation/commute times, later edge-transitive hitting-time literature, and the author's online errata returned the original question and related general literature but no matching statement of this simultaneous all-three-clause counterexample. Searches including aiXiv, Is It Solved?, and Luminary Oddities did not return a matching result. Direct World Research State title/summary searches for ``arc transitive graphs hitting time Aldous Fill'' and ``arc transitive cycle blowup'' returned no matching works, and full-text search for ``Aldous Fill arc transitive 7.27'' returned no matching pages among 12,635 indexed PDF versions. Given the elementary examples and the age of the problem, we emphasize that an earlier unpublished or unindexed observation is entirely possible; novelty is not established by these searches. The mathematical answer is independent of priority. This is a candidate proof and not formal verification or external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{AF}
+D. Aldous and J. Fill, \emph{Reversible Markov Chains and Random Walks on Graphs}, unfinished monograph, Chapter 7 (January 31, 1994), Section 7.2.3, Open Problem 7.27; recompiled 2014, p.\ 259. \url{https://www.stat.berkeley.edu/~aldous/RWG/Book_Ralph/Ch7.S2.html}.
+\bibitem{PR}
+J. L. Palacios and J. M. Renom, Random walks on edge transitive graphs, \emph{Statistics and Probability Letters} 37 (1998), 29--34. doi:10.1016/S0167-7152(97)00095-3.
+\bibitem{Aldous89}
+D. Aldous, Hitting times for random walks on vertex-transitive graphs, \emph{Mathematical Proceedings of the Cambridge Philosophical Society} 106 (1989), 179--191.
+\end{thebibliography}
+\end{document}

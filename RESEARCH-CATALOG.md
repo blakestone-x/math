@@ -1,5 +1,13 @@
 # Full research catalog — Blake Stone
 
+### Five audited graph, probability and complexity advances (December 25)
+
+- [Si equal-order cover-time nonlocality on trees](Graph-Theory/Si-Cover-Time-Edge-Insertion-Equal-Order-Degree-Sequence-Tree-Nonlocality-20261225/README.md): full named equal-order answer, plus equal degree multiset and order/size, opposite signs. V1 and tree v2 audits preserved.
+- [Erickson nearly-increasing permutation fixed-point distribution](Combinatorics/Erickson-Nearly-Increasing-Permutations-Beta-Square-Rayleigh-Law-20261225/README.md): square-Beta law and growing-defect Rayleigh all moments; prior IIS mean and rank lemma credited, not first mean resolution.
+- [Ohsaka–Matsuoka Q4 exact-output obstruction at treewidth one](Computer-Science/Ohsaka-Matsuoka-Q4-Treewidth-One-Fractional-Normalizer-Exact-Output-Obstruction-20261225/README.md): doubly exponential algebraic degree, specified output formats only; not numerical hardness. [Q3 ordinary support clique-width corollary](Computer-Science/Ohsaka-Matsuoka-Q2-Singly-Exponential-Rank-Treewidth-Exact-Normalizer-Algorithms-20261225/support-cliquewidth-corollary.md) follows from prior PSD hardness, not separate original theorem.
+- [Allred–Mudrock Question 9](Graph-Theory/Allred-Mudrock-Question9-Connected-Severe-Enumerative-Deficit-20261225/README.md): severe connected enumerative deficits for every k≥3, optimal treewidth, earlier low-k examples credited.
+- [Aldous–Fill Open Problem 7.27](Probability/Aldous-Fill-Open-Problem727-Arc-Transitive-Product-Counterexamples-20261225/README.md): all three literal clauses disproved by arc-transitive noncycles including twin-free 4-regular product graphs; novelty particularly provisional. Two cold audits for every packet; no external peer review or Lean label.
+
 ### Three substantial probability and geometry questions (December 25)
 
 - [Frieze–Pegden–Tkocz sharp simplex threshold](Geometry/Frieze-Pegden-Tkocz-Simplex-Random-Hull-Sharp-Gaussian-Threshold-20261225/README.md): full e^γ conjecture candidate, Gaussian transition, quantitative almost-sure volume and simplicial-polytope upper factor. Two cold audits.

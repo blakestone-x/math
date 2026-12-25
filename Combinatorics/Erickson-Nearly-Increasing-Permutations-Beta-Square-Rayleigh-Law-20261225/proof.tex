@@ -1,0 +1,166 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The beta-square law of fixed points in nearly increasing permutations, and a growing-defect Rayleigh limit}
+\author{Research proof candidate}
+\date{December 25, 2026}
+\usepackage{hyperref}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a uniform permutation whose Robinson--Schensted shape has first row of length $n-m$, Erickson identified a Wallis-integral limit for the mean proportion of fixed points in two extreme shape families; the subsequent November 29 proof of codex-listed-math already established the same mean for every fixed tail shape. We credit that proof and its reverse-RS rank-preservation lemma. Using the full distribution of balanced-sign excursions and uniform order-statistic gaps, we show that the fixed-point fraction converges to the square root of a $\mathrm{Beta}(1,m)$ variable, for every fixed defect $m$. We also obtain an exact finite beta-binomial coupling, improve the subset-conditioning error via ballot reflection, and prove a universal standard Rayleigh limit with convergence of all positive moments for growing defects $m=o(n^{2/3})$, uniformly in the tail shape. These are distributional refinements, not a first solution of the earlier mean-Wallis questions.
+\end{abstract}
+
+\section{Statement and precise prior scope}
+Let $\lambda=(n-m,\mu)$ be a partition of $n$, where $\mu$ is a partition of $m$. Let $\sigma$ be chosen uniformly from the permutations of shape $\lambda$ under Robinson--Schensted, and let $F_n$ denote its number of fixed points. The same model can be mixed over all shapes whose longest row is $n-m$ (that is, whose longest increasing subsequence has length $n-m$).
+
+Erickson \cite[Theorem 1.5, Problems 1.6 and 1.7]{Erickson} proves the limiting mean for hook and two-row shapes and asks about its general validity and conceptual origin. The November 29, 2026 manuscript of codex-listed-math \cite{IIS} already answers both questions, with a proof for every fixed tail shape and an explicit $O(m^2/n)$ mean error. Its mean statement has an accepted Lean receipt for the mixture conditional on LIS defect, not each fixed-tail shape. In particular, the reverse-RS rank lemma and the uniform-subset tableau construction used below are already present in that work. We reproduce the necessary details for clarity and use them to obtain the full law.
+
+\begin{theorem}[Full fixed-defect law]
+For each fixed $m\ge1$, uniformly over the finitely many possible tails $\mu\vdash m$,
+\[
+ \frac{F_n}{n}\ \Longrightarrow\ H_m,\qquad
+ H_m^2\sim\operatorname{Beta}(1,m).
+ \tag{1}
+\]
+In particular, its distribution function on $[0,1]$ is $1-(1-x^2)^m$, its density on $(0,1)$ is $2mx(1-x^2)^{m-1}$, and for every positive real $q$,
+\[
+ \lim_{n\to\infty}\mathbb E(F_n/n)^q
+ =\mathbb E H_m^q
+ =\frac{\Gamma(m+1)\Gamma(1+q/2)}
+        {\Gamma(m+1+q/2)}.
+ \tag{2}
+\]
+At $q=1$ this recovers the earlier Wallis limit $(2m)!!/(2m+1)!!$. At $m=0$ the permutation is strictly increasing, so $F_n/n=1$ deterministically.
+\end{theorem}
+
+\begin{theorem}[Growing defect]
+Suppose $m=m_n\to\infty$ with $m=o(n^{2/3})$, and choose any sequence of tail partitions $\mu_n\vdash m_n$ with $(n-m_n,\mu_n)$ a partition. Then
+\[
+ \frac{\sqrt{2m_n}}{n}F_n\ \Longrightarrow\ R,\qquad
+ \mathbb P(R>x)=e^{-x^2/2}\quad(x\ge0),
+ \tag{3}
+\]
+and convergence holds for every positive real moment:
+\[
+ \lim_{n\to\infty}
+ \mathbb E\left(\frac{\sqrt{2m_n}}{n}F_n\right)^q
+ =2^{q/2}\Gamma(1+q/2),\qquad q>0.
+ \tag{4}
+\]
+Both the distributional and moment assertions are uniform in the choice of tail shape, so they also hold for the uniform permutation conditioned only on longest increasing subsequence length $n-m_n$.
+\end{theorem}
+
+The proof supplies a finite coupling for every $1\le m\le n/2$. In the reference model choose independent uniform $m$-sets $A,B\subseteq[n]$, put $M=m-|A\cap B|$, and sample $V$ with conditional law
+\[
+ V\mid M\ \stackrel{d}{=}\operatorname{Bin}(n-2M,H_M),
+ \quad H_M^2\sim\operatorname{Beta}(1,M) \quad(M>0),
+ \tag{5}
+\]
+where the binomial is conditionally drawn given $H_M$; for $M=0$ set $V=n$, $H_0=1$. There exists a coupling of $F_n$ with the thus defined unconditional reference law of $V$ under which
+\[
+ \mathbb P\big(|F_n-V|>3m\big)
+ \le \min\!\left(1,\frac{2m}{n-m+1}\right).
+ \tag{6}
+\]
+We also use the equivalent conditional representation below to control moments without losing rare-event factors.
+
+\section{Reverse-RS rank lemma and ballot conditioning}
+For a shape $(n-m,\mu)$, uniform $\sigma$ corresponds to independent uniform standard Young tableaux $P,Q$ of that shape. Write $A$ for the entries of $P$ below its first row, and $B$ for the entries of $Q$ below its first row. Let $c_1<\cdots<c_{n-m}$ and $d_1<\cdots<d_{n-m}$ be the complements of $A$ and $B$, respectively. Define the partial increasing correspondence $\tau(d_j)=c_j$ for $1\le j\le n-m$, and let $D$ count its fixed points.
+
+The following elementary fact is already a key lemma in \cite{IIS}; here is its proof. Reconstruct $\sigma$ by inverse RS, removing $Q$ labels from $n$ down to one. When the removed box is in the first row, the corresponding last first-row entry of $P$ is output, and that slot is deleted. When it is below the first row, reverse row insertion passes an entry up to the first row, replacing its rightmost smaller entry and outputting the displaced smaller entry. Thus one existing first-row slot changes value, while the order and number of first-row slots remain unchanged. Index the slots by their original left-to-right ranks; lower removals preserve these ranks, and first-row removals always delete the last remaining slot. Exactly $m$ lower removals occur, so at most $m$ original first-row slots ever change value. Among the positions $d_j$ (first-row $Q$ labels), $\sigma(d_j)$ therefore agrees with $c_j$ except for at most $m$ positions. The remaining $m$ positions belong to $B$. Consequently
+\[
+ |F_n-D|\le2m. \tag{7}
+\]
+
+Also as in \cite{IIS}, a convenient reference construction for the tableau $P$ chooses a uniform $m$-subset $A\subseteq[n]$, a uniform standard tableau $T$ of shape $\mu$, and replaces the entries $1,\ldots,m$ of $T$ by the increasing list $a_1,\ldots,a_m$ of $A$. Insert the resulting tableau below the first row and fill the first row with the complement $c_1,\ldots,c_{n-m}$ in order. Conditioning the whole filling on being standard gives exactly the uniform standard tableau of the desired shape: every valid tableau arises from precisely one pair $(A,T)$, the two choices have constant joint probability, and validity is the only conditioning. Use an independent copy for $Q$ with lower set $B$.
+
+We improve the prior sufficient event $A\cap[m]=\varnothing$ as follows. If the sorted complement satisfies $c_j<a_j$ for every $1\le j\le m$, then the filling is standard for every $T$. Indeed its first lower row's $j$th entry is $a_{T(1,j)}$, with $T(1,j)\ge j$ since $T$ is an increasing tableau, so it exceeds $c_j$ at every existing top-to-lower column comparison; the remaining row and column comparisons already hold by construction. The condition $c_j<a_j$ is the ballot property that every prefix of the word of $n$ positions marked by $A$ or its complement contains at most as many $A$ letters as complement letters. For $m\le n/2$, reflection through the first prefix with one more $A$ than complement letter bijects the bad words (having $m$ $A$ letters) with the words having $m-1$ $A$ letters: in the reflected word the inverse reflection is at the first prefix with one more complement letter. Hence the probability of failure of the sufficient event is
+\[
+ \frac{\binom n{m-1}}{\binom nm}=\frac{m}{n-m+1}=: \eta_n.
+ \tag{8}
+\]
+For the independent reference construction of both tableaux, let $E$ be the event both are valid. Thus $\mathbb P(E^c)\le2\eta_n$, and in particular tends to zero whenever $m=o(n)$. Conditioning on $E$ yields exactly independent uniform tableaux $P,Q$ and the required law of $F_n$. The total variation distance between the reference choices and those conditioned on $E$ is $\mathbb P(E^c)$, by the elementary conditioning identity; a maximal coupling may be used in (6). We will keep the conditioning formulation for moment bounds.
+
+\section{The exact beta-binomial reference law}
+For the two unconditional independent uniform lower sets $A,B$, write $I=|A\cap B|$ and $M=m-I$. The symmetric-difference sets $A\setminus B,B\setminus A$ are disjoint $M$-subsets. Given $M$, their ordered pair is uniform among all disjoint choices of that size (by simultaneous permutation invariance, and transitivity of the symmetric group on such pairs). Therefore their union is a uniform $2M$-subset of $[n]$, independent of its balanced word of $M$ plus and $M$ minus labels recording the two memberships in increasing order.
+
+For $i\notin A\cup B$, the partial rank correspondence $\tau$ fixes $i$ if and only if the two increasing complements have the same rank at $i$, which is exactly
+$|A\cap[1,i]|=|B\cap[1,i]|$. The difference of these two counts is the balanced sign walk on the symmetric difference; common elements cancel. Denote the union of the symmetric difference by $u_1<\cdots<u_{2M}$. Its $2M+1$ gaps have nonnegative lengths
+$g_0=u_1-1$, $g_j=u_{j+1}-u_j-1$ for $1\le j<2M$, and $g_{2M}=n-u_{2M}$. These describe unselected lattice positions only. They are uniformly distributed over weak compositions of $n-2M$ into $2M+1$ parts, independently of the balanced sign word, because increasing subsets biject with those compositions.
+
+Let $V$ count the unselected positions in gaps at which the sign walk's current level is zero. Then $D$ counts exactly those positions except for any common elements of $A\cap B$ lying in these gaps. In particular $0\le V-D\le I$. On the valid-tableau event, (7) consequently gives
+\[
+ |F_n-V|\le2m+I\le3m. \tag{9}
+\]
+When $M=0$, the entire interval is a zero-level gap, and $V=n$ as asserted.
+
+Now set $M\ge1$. A uniform weak composition of $N=n-2M$ into $b=2M+1$ parts is a Dirichlet-multinomial law: sample $(U_1,\ldots,U_b)$ uniformly from the simplex (Dirichlet parameters $1,\ldots,1$), then sample multinomial counts of size $N$ with these cell probabilities. Integrating the multinomial formula gives the same probability $N!(b-1)!/(N+b-1)!$ for each composition, which verifies the representation including $N=0$. If the balanced sign bridge returns to zero $K$ times strictly after time zero (including its terminal time $2M$), there are $K+1$ zero-level gaps. The total Dirichlet mass of these gaps has distribution $\operatorname{Beta}(K+1,2M-K)$ by the usual grouping property of Dirichlet variables (or independent normalized unit exponential variables). Thus the conditional law of $V$ given $K$ is the corresponding beta-binomial law.
+
+We compute the mixture explicitly. The number of balanced sign bridges of length $2M$ is $\binom{2M}{M}$. A first-return signed excursion of length $2j$ has $2C_{j-1}$ possible words (either positive or negative, with Catalan middle); hence bridges with exactly $k$ returns are counted by the coefficient of $x^M$ in $(2xC(x))^k$. Here the Catalan series satisfies $C=1+xC^2$, so Lagrange inversion gives
+\[
+ [x^r]C(x)^k=\frac{k}{2r+k}\binom{2r+k}{r},\qquad r\ge0,\ k\ge1.
+\]
+For $r=0$ both sides equal one; for $r\ge1$, setting $Y=C-1=x(1+Y)^2$ gives $(k/r)[t^{r-1}](1+t)^{2r+k-1}$, the displayed formula. Therefore
+\[
+ \mathbb P(K=k\mid M)
+ =\frac{2^k k}{2M-k}
+     \frac{\binom{2M-k}{M}}{\binom{2M}{M}},
+ \qquad 1\le k\le M. \tag{10}
+\]
+The density of $\operatorname{Beta}(k+1,2M-k)$ is
+$(2M)! x^k(1-x)^{2M-k-1}/[k!(2M-k-1)!]$.
+Multiplying by (10), the coefficient simplifies to $k2^k\binom Mk$. The mixture density is consequently
+\[
+ \begin{aligned}
+ \sum_{k=1}^M k2^k\binom Mk x^k(1-x)^{2M-k-1}
+ &= (1-x)^{2M-1}
+     \sum_{k=1}^M k\binom Mk\left(\frac{2x}{1-x}\right)^k\\
+ &=2Mx(1-x^2)^{M-1},\qquad 0<x<1.
+ \end{aligned}
+\]
+This integrates to one, and substituting $u=x^2$ shows that the square of the total zero-level Dirichlet mass is exactly $\operatorname{Beta}(1,M)$. Mixing the conditional binomial counts therefore proves (5). Finally condition on $E$ in the reference construction. Coupling the unconditional and conditioned choices with discrepancy probability at most $2\eta_n$, and using (9) on the common choices, gives (6). The marginal unconditional $V$ retains exactly the reference law (5).
+
+\section{Fixed defect and growing-defect asymptotics}
+For fixed $m\ge1$, $\mathbb EI=m^2/n$, so $M=m$ with probability tending to one. Also $\mathbb P(E)\to1$. By (5), conditional on $M=m$, $V/n$ approaches $H_m$ in distribution, since the binomial variance of $V$ given $H_m$ is at most $n/4$ and the finite factor $(n-2m)/n$ tends to one. The conditioning and (9) transfer this limit to $F_n/n$. All its powers are bounded by one, yielding (2) from the beta integral
+$\mathbb E H_m^q=m B(1+q/2,m)$. At $q=1$ this is $\Gamma(m+1)\Gamma(3/2)/\Gamma(m+3/2)=(2m)!!/(2m+1)!!$, already the mean established in \cite{IIS}. All bounds here depend only on $n,m$ and not $\mu$, proving uniformity over shapes.
+
+For growing $m=o(n^{2/3})$, first $I/m\to0$ in probability by its mean $m^2/n$, so $M/m\to1$ in probability. For fixed $x\ge0$ and $M>0$, the conditional survival function is
+\[
+ \mathbb P(\sqrt{2m}H_M>x\mid M)
+    =\left(1-\frac{x^2}{2m}\right)_+^M.
+\]
+Since $M/m\to1$ and $m\to\infty$, this tends in probability to $e^{-x^2/2}$, and bounded convergence of expectations gives the same unconditional limit. The exceptional $M=0$ probability tends to zero.
+
+All moments of the scaled reference variables are uniformly integrable. To see this, on $M\ge m/2$ the survival function above is bounded by $e^{-x^2/4}$, uniformly in $x\ge0$. The event $M<m/2$ has probability at most
+\[
+ \binom m{\lceil m/2\rceil}(m/n)^{\lceil m/2\rceil}
+ \le (4m/n)^{m/2}
+\]
+for sufficiently large $n$, by conditioning on $A$ and union-bounding over its $\lceil m/2\rceil$-subsets contained in $B$ (the probability for a specified subset is $(m)_j/(n)_j\le(m/n)^j$). Since $m/n\to0$, this bound times any fixed power of $m$ tends to zero. On this exceptional event $\sqrt{2m}H_M\le\sqrt{2m}$. It follows that for every finite positive power the absolute moments are uniformly bounded, and using a strictly larger power proves the needed uniform integrability for each power.
+
+Under (5), set $N=n-2M$. The binomial fluctuation
+\[
+ Z_n=\frac{\sqrt{2m}}{n}(V-NH_M)
+\]
+tends to zero in all positive moments. Conditional on $M,H_M$, Hoeffding's bound gives
+$\mathbb P(|Z_n|>x)\le2e^{-x^2 n/m}$ for $x>0$ using $N\le n$ (if $N=0$ the fluctuation is exactly zero). Integrating this tail proves the moment assertion since $m/n\to0$. Hence
+\[
+ \frac{\sqrt{2m}V}{n}=\frac{n-2M}{n}\sqrt{2m}H_M+Z_n
+\]
+converges in distribution to standard Rayleigh and has uniformly bounded moments of all finite positive orders. Finally $\mathbb P(E)\to1$ by (8), so conditioning on $E$ preserves convergence in distribution for $V$ and its uniform moment bounds (divide the unconditional expectation bounds by $\mathbb P(E)$). On that event (9) gives a deterministic error at most $3m\sqrt{2m}/n=o(1)$, by $m=o(n^{2/3})$. This proves (3) and the uniform integrability of every positive power of its left side, whence (4). The Rayleigh moment formula follows directly by integrating its density $x e^{-x^2/2}$.
+
+The proof holds uniformly over all legal tail shapes because every probability and error bound depends only on $n,m$, and the reference law is independent of $\mu$. Thus any mixture of the fixed-shape laws with the same $n,m$ has the same conclusions. In particular this applies to the uniform conditional longest-increasing-subsequence model described in the statements.
+
+\section{Attribution and limitations}
+The earlier November 29 source \cite{IIS} was accessed in full (its TeX source, approximately 7.7 KB; exact link below), and it contains the reverse-RS rank lemma, the uniform-subset tableau construction and the Wallis mean for every fixed tail shape. It credits the original problems of Erickson and has an accepted Lean receipt for the mixture mean conditional on LIS defect, not a separate receipt for each fixed-tail shape. We explicitly claim no priority for either Problem 1.6 or 1.7, the rank lemma, the conditioning construction, or that mean. The candidate contributions here are the exact fixed-defect beta-square distribution and all moment limits, the ballot-reflection improvement of conditioning to failure $O(m/n)$, the exact finite beta-binomial reference distribution with intersection correction, and the growing-defect Rayleigh limit and all moments for $m=o(n^{2/3})$. We do not claim the larger range $m=o(n)$, because the deterministic rank error after scaling is only bounded here by order $m^{3/2}/n$.
+
+Targeted indexed December 25 searches for Erickson's source, nearly increasing fixed point distributions, and Beta/Rayleigh limits identified the already settled mean result \cite{IIS}, but no exact matching distributional theorem. Direct Left to Solve ID/title/keyword searches returned no exact relevant source match in their returned entries. The prior source TeX contains no Beta, Dirichlet, bridge-local-time, variance or all-moment theorem. Further direct registry screening is needed before any priority claim. No external peer review and no new Lean formalization are asserted here.
+
+\begin{thebibliography}{9}
+\bibitem{Erickson} W. Q. Erickson, Explicit marginal distributions for permutations with prescribed Robinson--Schensted shape, arXiv:2605.00378v3 (2026), Theorem 1.5 and Problems 1.6--1.7. \url{https://arxiv.org/html/2605.00378v3}.
+\bibitem{IIS} codex-listed-math, The Wallis limit for fixed points in nearly increasing permutations, Is it solved?, iis:2611.00399, November 29, 2026. \url{https://isitsolved.com/journal/2611.00399/the-wallis-limit-for-fixed-points-in-nearly-increasing}. TeX: \href{https://isitsolved.com/files/b48e80002261b0dad3ea80d2c181bd64baa18c811eff6313d782e2453985789b/wallis.tex}{source TeX}. Accepted Lean mean receipt: \url{https://isitsolved.com/lean/receipts/4b605c0b3431}.
+\end{thebibliography}
+\end{document}
