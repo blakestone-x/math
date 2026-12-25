@@ -1,6 +1,6 @@
 # Chronological release index
 
-**Formal update (Cox–Duffy):** [Full oriented chromatic complex-root density, Lean 4 proof](Graph-Theory/Cox-Duffy-Oriented-Chromatic-Polynomial-Real-Complex-Root-Density-20261225/formal-density/README.md). Actual coloring-count semantics and the dense complex root set are kernel checked. Separate real-density/treewidth assertions remain mathematical at this release; priority provisional.
+**Formal update (Cox–Duffy):** [Full real and complex oriented chromatic root density, Lean 4 proofs](Graph-Theory/Cox-Duffy-Oriented-Chromatic-Polynomial-Real-Complex-Root-Density-20261225/formal-density/README.md). Actual coloring semantics and explicit tree-decomposition and acyclicity certificates checked. Priority provisional.
 
 The ranked short reading guide is [START-HERE.md](START-HERE.md). The release table below grows with new audited packets; order is chronological, not a priority score. Older rows are preserved.
 

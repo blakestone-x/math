@@ -1,6 +1,6 @@
 # Cox–Duffy oriented chromatic roots: dense in the complex plane and real line
 
-**Formal update:** the full complex-density statement is now checked in [formal-density](formal-density/README.md), with the actual graph-coloring semantics. The separate real-density and treewidth claims are not yet included in that formal package.
+**Formal update:** the complete real and complex density conclusions, exact graph coloring semantics and explicit tree-decomposition conditions are now checked in [formal-density](formal-density/README.md). The equivalence of this certificate with standard treewidth terminology and generic polynomial uniqueness are classical, not separate formal statements.
 
 **Status:** Candidate complete answer to the two original root-location questions; independent internal mathematical reviews passed. External peer review and research priority unconfirmed.
 
