@@ -1,5 +1,7 @@
 # VC dimension of semialgebraic families: exact mixed Boolean–real quantifier complexity, even for finite algebraic fibers
 
+**Priority correction (25 December 2026):** David Ganz, [*Closed cubes in the real hierarchy and the complexity of geometric matching*, Hexagon 2612.02200v1, 15 December 2026](https://hexagonmath.org/pdf/2612.02200v1), Theorem 14.1 (pp. 35–36), already establishes this same mixed real–Boolean VC completeness, including a single nonnegative quartic, finite members of at most k+1 points, and the same anchor-mask strategy. Ganz additionally puts the points on a fixed sphere and extends the classification to subspaces and great spheres in §19. The present work is an independently reconstructed proof, **not an original solution or improvement claim**. The original source and mathematical audit records are retained unchanged; the fully real universal-block case remains unresolved by this result.
+
 Blake Stone, December 25, 2026. Candidate manuscript for independent mathematics and priority review.
 
 ## 1. Question, encoding, and main result

@@ -1,8 +1,9 @@
-# VC dimension of semialgebraic families: mixed real/Boolean quantified completeness
+# VC dimension of semialgebraic families — independent rediscovery (priority corrected)
 
-This classifies the VC-dimension decision problem for semialgebraic families as complete for the explicitly defined mixed existential-real, universal-Boolean, existential-real class. Hardness holds for finite compact algebraic members given by conjunctions of quadratic equations or a single nonnegative quartic equation. The full-real universal quantifier version of A-Open5 is not settled.
+**Priority correction (25 December 2026):** David Ganz, [*Closed cubes in the real hierarchy and the complexity of geometric matching*, Hexagon 2612.02200v1, 15 December 2026](https://hexagonmath.org/pdf/2612.02200v1), Theorem 14.1 (pp. 35–36), already establishes this same mixed real–Boolean VC completeness, including a single nonnegative quartic, finite members of at most k+1 points, and the same anchor-mask strategy. Ganz additionally puts the points on a fixed sphere and extends the classification to subspaces and great spheres in §19. The present work is an independently reconstructed proof, **not an original solution or improvement claim**. The original source and mathematical audit records are retained unchanged; the fully real universal-block case remains unresolved by this result.
 
-- [Manuscript](manuscript.md), [PDF](paper.pdf), [exact originally audited text](audited.md)
-- [Independent audit one](audit-one.md) and [two](audit-two.md)
+- [Corrected manuscript](manuscript.md) and [PDF](paper.pdf)
+- [Version before priority correction](prior-corrected-v2.md), [original exact audited version](audited.md)
+- [Independent mathematical audit one](audit-one.md) and [two](audit-two.md); [prior-art correction](prior-correction.md)
 
-Schaefer–Štefankovič 2023/v6 original mixed formulation and exact predicate algebraization Lemma 1.8 explicitly credited. Goldberg–Jerrum VC dimension bound credited. Novelty is the fiber-anchor mixed completeness proof, not the class framework or gate gadget. Two separate mathematical audits passed; priority provisional, no Lean/external acceptance. v2 attribution-only SHA256 15e1ab70fe319e81721a9cd7f922503d16136733275a155cb4812cbb8fe8d936, original SHA256 51f26313f5b3129321bc808659c091585c7d1aaaa260617d914ec485af67c218.
+The mathematical result passed internal audits; those audits did not establish originality. No external review or new resolution claim.
