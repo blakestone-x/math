@@ -1,5 +1,12 @@
 # Full research catalog — Blake Stone
 
+### Four major limit-law and concentration advances (December 25)
+
+- [Hoehner–Thäle partial sphere covering](Probability/Hoehner-Thale-Sphere-Covering-All-Dimensions-Gaussian-Exact-Variance-20261225/README.md): all-dimensional Gaussian limit and exact high-dimensional saddlepoint variance, logarithmic-square crossover and extreme high-d pair linearization. Earlier low-dimensional result credited.
+- [Pratelli–Rigo both predictive CLT questions](Probability/Pratelli-Rigo-Both-Predictive-CLT-Questions-Fixed-Order-Independence-Counterexample-20261225/README.md): bounded fair signs with arbitrary fixed-order independence, uniformly O(n^-1/2) predictive bias and deterministic conditional-law convergence but non-Gaussian subsequential sums. Earlier Raič non-CLT constructions credited; predictive rate is distinct.
+- [Student sums, fixed m≥3](Probability/Student-T-Fixed-M-Maxima-First-Order-Non-Gumbel-Critical-Window-20261225/README.md): first-order symmetry breaking, exact two-saddle prefactors and genuine non-Gumbel critical law. Prior fixed-degree work and earlier m=1 prior credited.
+- [Antivoter signless gap quantitative CLT and local limit](Probability/Aldous-Fill-Antivoter-Signless-Gap-Quadratic-Variance-CLT-Local-20261225/README.md): general quadratic-variance estimate, directed doubly stochastic Gaussian and translated-Poisson bounds. Earlier RR/Röllin methods credited; not the first general CLT. Two internal mathematical audits each (Student reviewer disclosed related companion authorship), no external acceptance or Lean label.
+
 ### Five audited probability, geometry and complexity advances (December 25)
 
 - [Alm–Janson–Linusson full logarithmic covariance clause](Probability/Alm-Janson-Linusson-Full-Logarithmic-Negative-Directed-Path-Covariance-20261225/README.md): negative asymptotic for all fixed positive logarithmic sparsity constants; v1 above-connectivity crossover preserved, second critical root open.

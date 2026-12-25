@@ -1,0 +1,207 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\op}{\operatorname{off}}
+\title{A signless spectral gap gives Gaussian and local limits for stationary antivoter models}
+\author{Blake Stone\\Independent research with substantial AI assistance}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a quantitative sufficient condition for the stationary antivoter central limit problem of Aldous--Fill, already studied by Rinott--Rotar and R\"ollin. A positive signless spectral gap bounds the variance of every stationary quadratic spin statistic by its coefficient Frobenius norm. The proof uses a Lyapunov equation for the stationary spin covariance and a coercive finite-dimensional semigroup on off-diagonal quadratic coefficients; it applies to nonreversible directed update kernels. Inserting the resulting variance bound into the existing translated-Poisson exchangeable-pair estimate gives Gaussian and local limits for every fixed-gap sequence of doubly stochastic kernels, including sparse regular graphs and graphs with no positive ordinary expansion gap. No distance regularity, increasing degree, or uniqueness of the stationary law is needed.
+\end{abstract}
+
+\section{Statements}
+Let $P$ be an $n\times n$ nonnegative row-stochastic matrix with zero diagonal. At rate one independently for each site $i$, choose $j$ according to row $i$ of $P$ and set spin $X_i$ to $-X_j$, leaving other spins unchanged. We write $X$ for a random vector with any stationary law on $\{-1,1\}^n$. Such laws exist by finiteness. The same stationary laws are obtained by choosing one uniformly random site per discrete step, since the continuous-time generator is $n$ times the discrete transition operator minus $nI$.
+
+Set
+\[
+ H=I+P,\qquad H_s=(H+H^\top)/2,\qquad
+ \epsilon=\lambda_{\min}(H_s).
+\]
+We assume $\epsilon>0$. No normality of $P$ is assumed.
+
+\begin{theorem}[Quadratic stationary variance bound]\label{thm:q}
+For every real symmetric matrix $A$ with zero diagonal,
+\[
+       \Var(X^\top A X)\le {8\over\epsilon^2}\|A\|_F^2, \tag{1}
+\]
+where $\|\cdot\|_F$ is the Frobenius norm. Also the stationary spin mean is zero and the second-moment matrix $C=\E[XX^\top]$ satisfies
+\[
+       0\preceq C\preceq {2\over\epsilon}I. \tag{2}
+\]
+These conclusions hold for row-stochastic $P$ whether or not it is column-stochastic.
+\end{theorem}
+
+For the sum of spins, assume now that $P$ is doubly stochastic. Write
+\[
+ S=\sum_i X_i,\quad \sigma^2=\Var S,\quad
+ P_s=(P+P^\top)/2,\quad F=X^\top P_s X,\quad U=(n+S)/2.
+\]
+Thus $U$ is the number of positive spins. For real $\mu$ and $v>0$, let $\mathrm{TP}(\mu,v)$ denote the translated-Poisson law of 
+\[
+     \lfloor\mu-v\rfloor+\mathrm{Poisson}\bigl(v+\{\mu-v\}\bigr).
+\]
+It has mean $\mu$ and variance between $v$ and $v+1$. Let $d_{\mathrm{TV}}$ denote total variation distance and $d_{\mathrm{loc}}$ the supremum of point-probability differences.
+
+\begin{theorem}[Quantitative Gaussian and lattice limits]\label{thm:clt}
+The variance satisfies $\epsilon n/2\le \sigma^2\le n$. For some absolute constant $C_0$,
+\[
+ \begin{split}
+ d_{\mathrm{TV}}\bigl(\mathcal L(U),\mathrm{TP}(n/2,\sigma^2/4)\bigr)
+ &\le {1\over\sigma}+{\sqrt{2}\,\|P_s\|_F\over\epsilon\sigma^2}+{8\over\sigma^2}\\
+ &\le C_0\left({1\over\sqrt{\epsilon n}}+
+              {\|P_s\|_F\over\epsilon^2 n}+{1\over\epsilon n}\right).
+ \end{split} \tag{3}
+\]
+In particular, for a sequence with $\epsilon n\to\infty$ and $\|P_s\|_F/(\epsilon^2 n)\to0$, one has $S/\sigma\Rightarrow N(0,1)$. If $\epsilon$ is bounded away from zero and $n\to\infty$, the approximation in (3) is $O_\epsilon(n^{-1/2})$ and
+\[
+ d_{\mathrm{loc}}\bigl(\mathcal L(U),\mathrm{TP}(n/2,\sigma^2/4)\bigr)
+          =O_\epsilon(n^{-3/4}). \tag{4}
+\]
+Consequently the uniform Gaussian lattice approximation
+\[
+ \sup_{k\in\mathbb Z}
+ \left|{\sigma\over2}\PP(U=k)-
+   {1\over\sqrt{2\pi}}\exp\left(-{(2k-n)^2\over2\sigma^2}\right)\right|\longrightarrow0 \tag{5}
+\]
+holds under a fixed positive gap.
+\end{theorem}
+
+For a simple $r$-regular graph, $P=P_s$ is its normalized adjacency matrix, $\|P\|_F=\sqrt{n/r}$, and $\epsilon=1+\lambda_{\min}(P)$. Thus (3) gives a sufficient condition $\epsilon^2\sqrt{nr}\to\infty$ and $\epsilon n\to\infty$, with no growing-degree requirement in the fixed-gap case. For arbitrary doubly stochastic kernels, $\|P_s\|_F\le\sqrt n$ by the row sum bound and the triangle inequality, so $\epsilon n^{1/4}\to\infty$ suffices. In contrast to an ordinary spectral gap assumption, only the bottom of the symmetrized spectrum matters.
+
+\section{A Lyapunov estimate for the spin covariance}
+Write $L$ for the continuous-time generator. For coordinate functions,
+\[
+       Lx_i=-(Hx)_i.
+\]
+Stationarity gives $H\E X=0$, and coercivity of $H_s$ implies $H$ is invertible: if $Hv=0$, then $0=v^\top Hv\ge\epsilon\|v\|^2$. Hence $\E X=0$. For distinct $i,k$, simultaneous changes have probability zero in continuous time and the generator on $x_i x_k$ acts by changing each factor separately. Stationarity yields
+\[
+       (HC+CH^\top)_{ik}=0 \qquad(i\ne k).
+\]
+Since $C_{ii}=1$ and $|C_{ij}|\le1$, the diagonal entries satisfy
+\[
+       (HC+CH^\top)_{ii}
+       =2+2\sum_j P_{ij}C_{ij}\in[0,4].
+\]
+Thus $HC+CH^\top=D$ for a diagonal matrix $0\preceq D\preceq4I$.
+
+For a real vector $v$, $y(t)=e^{-tH}v$ satisfies
+\[
+ {d\over dt}\|y(t)\|^2=-2 y(t)^\top H_s y(t)
+                    \le-2\epsilon\|y(t)\|^2,
+\]
+so $\|e^{-tH}\|_{\mathrm{op}}\le e^{-t\epsilon}$, with the same bound for the transpose. This proof uses only the symmetric part of $H$, not its eigenvector condition number or normality. Differentiation of $e^{-tH}Ce^{-tH^\top}$ and integration give
+\[
+      C=\int_0^\infty e^{-tH}D e^{-tH^\top}\,dt
+        \preceq 4\int_0^\infty e^{-2\epsilon t}\,dt\,I
+        ={2\over\epsilon}I.
+\]
+As a second-moment matrix $C$ is positive semidefinite. This proves (2).
+
+\section{A coercive quadratic semigroup}
+Consider the real vector space $\mathcal A$ of symmetric zero-diagonal matrices with Frobenius inner product. For $A\in\mathcal A$ set
+\[
+       f_A(x)=x^\top A x-\E[X^\top A X],\qquad 
+       K A=\op(H^\top A+AH),
+\]
+where $\op$ removes the diagonal. When updating site $i$, the change in the quadratic function before centering is exactly
+\[
+       2(-x_j-x_i)(Ax)_i
+\]
+because $A_{ii}=0$. Summing over update rates gives $L(x^\top A x)=-x^\top (H^\top A+AH)x$. The removed diagonal contributes a constant on the spin cube. By stationarity, this constant is precisely what is needed to center the remaining quadratic, giving
+\[
+                  L f_A=-f_{K A}. \tag{6}
+\]
+
+For real symmetric $A$ with zero diagonal,
+\[
+ \langle A,KA\rangle_F
+ =\operatorname{tr}\bigl(AH^\top A+A^2 H\bigr)
+ =2\operatorname{tr}(H_s A^2)\ge2\epsilon\|A\|_F^2. \tag{7}
+\]
+The inequality uses $A^2\succeq0$. Therefore for $A_t=e^{-tK}A$ one has
+\[
+        \|A_t\|_F^2\le e^{-4\epsilon t}\|A\|_F^2
+\]
+by differentiating the squared norm. This is valid even when $K$ is not self-adjoint. By (6), $g_t=f_{A_t}$ solves $\dot g_t=L g_t$, with $g_0=f_A$; uniqueness of this finite-dimensional linear system identifies it with the Markov semigroup applied to $f_A$. It tends pointwise to zero as $t\to\infty$.
+
+The square-increment form for a function $g$ is
+\[
+ \Gamma(g)(x)=\sum_{i,j}P_{ij}\bigl[g(x^{i\leftarrow -x_j})-g(x)\bigr]^2
+             =L(g^2)(x)-2g(x)Lg(x).
+\]
+Stationarity implies
+\[
+      -{d\over dt}\E[g_t(X)^2]=\E[\Gamma(g_t)(X)].
+\]
+Indeed $g_t$ differentiable, and $\E L(g_t^2)=0$. For $g_t=f_{A_t}$ the update formula above and $|x_i+x_j|\le2$ imply $\Gamma(g_t)(x)\le16\|A_t x\|^2$, using the row sums of $P$. Thus (2) gives
+\[
+      \E[\Gamma(g_t)(X)]\le16\operatorname{tr}(A_t^2 C)
+                  \le {32\over\epsilon}\|A_t\|_F^2 .
+\]
+Integrating the stationary variance identity from zero to infinity, using the exponential Frobenius bound and $g_t\to0$, gives
+\[
+      \Var(X^\top A X)\le {32\over\epsilon}
+             \int_0^\infty e^{-4\epsilon t}\|A\|_F^2\,dt
+             ={8\over\epsilon^2}\|A\|_F^2 .
+\]
+This proves Theorem \ref{thm:q}. No reversibility or irreducibility of the spin dynamics was used.
+
+\section{Approximation of the spin count}
+Now suppose $P$ is also column-stochastic. The generator gives $LS=-2S$. The squared increment rate of $S$ is
+\[
+        \Gamma(S)(x)=\sum_{ij}P_{ij}(x_i+x_j)^2=2(n+F(x)).
+\]
+Applying stationarity to $S^2$ and using $\E S=0$ gives $\sigma^2=(n+\E F)/2$. Because $I+P_s\succeq\epsilon I$, $\epsilon n/2\le\sigma^2$; also $F\le n$ by the squared increment expression or $|x_i x_j|\le1$, giving $\sigma^2\le n$. By Theorem \ref{thm:q}, $P_s$ has zero diagonal and
+\[
+        \sqrt{\Var F}\le {2\sqrt2\over\epsilon}\|P_s\|_F. \tag{8}
+\]
+
+Let $(U,U')$ be the spin counts before and after a single uniformly selected site update in stationarity. They have equal marginal laws and $|U'-U|\le1$. In fact this scalar pair is exchangeable even if the full spin chain is nonreversible. To see this, for each integer $k$ the equality of the marginal probabilities of the event $U\le k$ implies equality of the crossing probabilities from $k$ to $k+1$ and from $k+1$ to $k$, because no jump can skip across the boundary. Diagonal pair probabilities automatically agree and all others vanish. The conditional drift, obtained by dividing $LS$ by $n$ and then by two, is
+\[
+         \E[U'-U\mid U]=-{2\over n}(U-n/2).
+\]
+The probability of an upward step conditional on the entire spin configuration is
+\[
+ B(X)=\PP(U'=U+1\mid X)
+     ={1\over4n}\sum_{ij}P_{ij}(1-X_i)(1-X_j)
+     ={n-2S+F\over4n}. \tag{9}
+\]
+The last equality uses both row and column sums. If $B_0(U)=\E[B(X)\mid U]$, the conditional variance inequality and triangle inequality in centered $L^2$ give
+\[
+         \sqrt{\Var B_0}\le{2\sigma+\sqrt{\Var F}\over4n}.
+\]
+
+We apply the classical translated-Poisson result of R\"ollin \cite[Theorem 3.1, equations (3.1)--(3.2)]{Rollin}. Its hypotheses are an integer-valued exchangeable pair with increments in $\{-1,0,1\}$, mean $\mu$, variance $v>0$, and conditional drift $-\lambda(U-\mu)+R$ with $0<\lambda<1$. Here $R=0,\lambda=2/n,\mu=n/2,v=\sigma^2/4$. The condition $n\ge3$ is automatic because the only loopless stochastic two-state kernel has $\epsilon=0$, and no one-state loopless stochastic kernel exists. R\"ollin gives
+\[
+ \begin{split}
+ d_{\mathrm{TV}}&\le{\sqrt{\Var B_0}\over\lambda v}+{2\over v},\\
+ d_{\mathrm{loc}}&\le{2\sqrt{q_{\max}}\sqrt{\Var B_0}\over\lambda v}
+                         +{2\over v},
+ \qquad q_{\max}=\sup_k\PP(U=k).
+ \end{split} \tag{10}
+\]
+Substituting (8)--(9) and $\lambda v=\sigma^2/(2n)$ gives the first inequality of (3); the second uses the lower variance bound. A translated Poisson variable with mean $\mu$ and variance differing from $v$ by less than one converges, standardized by $\sqrt v$, to a standard normal whenever $v\to\infty$, by the Poisson characteristic function. The total variation bound then implies the asserted central limit theorem.
+
+For fixed gap, $v\asymp_\epsilon n$ and $\|P_s\|_F\le\sqrt n$. Thus the total variation error is $O_\epsilon(n^{-1/2})$. The maximal point probability of a translated Poisson law with parameter $v+\{\mu-v\}$ is $O(v^{-1/2})$ by the location of its mode and Stirling's formula. Total variation controls all singleton discrepancies, so $q_{\max}=O_\epsilon(n^{-1/2})$. The second part of (10) yields (4). Finally the usual Poisson local limit theorem (uniform over integer locations) follows from Stirling's formula and unimodality, or the local central limit theorem for independent Poisson increments. Changing its scale by the factor $\sqrt{(v+\{\mu-v\})/v}\to1$ changes the uniform limiting Gaussian density by $o(1)$. The error (4) times $\sqrt v$ tends to zero, proving (5). This completes Theorem \ref{thm:clt}.
+
+\section{Examples and scope}
+For every sequence of finite regular graphs with fixed gap from the eigenvalue $-1$ of their normalized adjacency matrices, Theorem \ref{thm:clt} supplies a CLT and LLT irrespective of degree and irrespective of how close the second largest eigenvalue is to $1$. Thus the ordinary spectral gap is not required. For a concrete bounded-degree family lacking an ordinary uniform gap, consider the Cartesian product $C_m\square K_3$ for $m\ge3$. It is four-regular with adjacency eigenvalues $2\cos(2\pi k/m)+2$ or $2\cos(2\pi k/m)-1$; the least normalized eigenvalue is at least $-3/4$, so $\epsilon\ge1/4$, but its ordinary gap goes to zero. The theorem also applies to disconnected unions of regular components sharing a positive signless gap, and to positive-gap doubly stochastic directed kernels. No assumption on mixing of the full spin chain is imposed.
+
+This result is a broad new sufficient-condition candidate for Open Problem 14.25 in Aldous--Fill \cite[Section 14.4.2]{AF}, not the first response to that open-ended question. Rinott and Rotar \cite{RR}, Theorem 1.3 and Sections 2.2--2.3, already established a normal-approximation framework based on the variance of the edge-product statistic and obtained CLTs for classes of distance-regular graphs and other graphs under explicit structural conditions. R\"ollin \cite[Theorems 3.1 and 4.5]{Rollin} already upgraded that framework to translated Poisson and local metrics. Our contribution is the uniform coefficient-Frobenius bound (1) via the stationary covariance Lyapunov equation and the off-diagonal quadratic semigroup, and its consequences for an entire signless-gap class (including nonnormal directed kernels and bounded-degree graphs). We credit those earlier approximation theorems; there is no claim that their general Stein framework is new. Neither of their papers supplies the general spectral variance estimate used here. In particular, Rinott--Rotar's Lemma 2.4 uses the eigenvalues of a distance-class tridiagonal matrix under a specific hypothesis, rather than the bottom spectrum of an arbitrary graph's symmetrized update kernel.
+
+A separate companion result on extremal antivoter variance bounds the variance of the sum across kernels and characterizes sharp cases. The present argument concerns variance of arbitrary quadratic statistics and distributional approximation, not that extremal question. We do not claim a necessary condition for Gaussianity, a universal local rate $O(n^{-1})$, or a resolution for graphs whose signless gaps decrease too rapidly. The new spectral estimate requires $\epsilon>0$; this excludes genuinely bipartite undirected update kernels, which can support non-Gaussian stationary behavior.
+
+December 25, 2026 priority audit: direct WRS title/metadata index (12,447 papers, 12,637 versions at retrieval) has zero matches for \texttt{antivoter}, \texttt{anti-voter}, \texttt{anti voter}, or \texttt{Rinott}; 27 \texttt{signless} hits concern other spectral graph questions. Direct WRS full-text indexed retrieval (12,635 versions at nearby retrieval) gives zero pages for the intersections \texttt{antivoter spectral}, \texttt{antivoter normal}, \texttt{anti voter signless}, \texttt{antivoter covariance semigroup}. Indexed searches for graph spectral-gap CLTs in the antivoter model pointed to the above classical approximation work and unrelated graph spectral results, but no matching quadratic semigroup bound. The scope of the classical work was checked directly in its primary PDFs. Priority remains provisional; no external review is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{AF} D. Aldous and J. A. Fill, \emph{Reversible Markov Chains and Random Walks on Graphs}, unfinished monograph (2002; recompiled 2014), Chapter 14 dated March 10, 1994, Open Problem 14.25, \url{https://www.stat.berkeley.edu/~aldous/RWG/Book_Ralph/Ch14.S4.html}.
+\bibitem{RR} Y. Rinott and V. Rotar, On coupling constructions and rates in the CLT for dependent summands with applications to the antivoter model and weighted $U$-statistics, Annals of Applied Probability \textbf{7} (1997), 1080--1105. \url{https://dornsife.usc.edu/larry-goldstein/wp-content/uploads/sites/221/2023/06/antivoter.pdf}.
+\bibitem{Rollin} A. R\"ollin, Translated Poisson approximation using exchangeable pair couplings, Annals of Applied Probability \textbf{17} (2007), 1596--1614, DOI 10.1214/105051607000000258, arXiv:math/0607781v5.
+\end{thebibliography}
+\end{document}
