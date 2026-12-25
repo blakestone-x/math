@@ -1,5 +1,17 @@
 # Start here: selected mathematical results
 
+## December 25 — both Marckert–Morin hull conjectures, exact shape saturation, near-one pipe dreams and sparse rank complexity (12:57 UTC)
+
+- [Marckert–Morin Conjectures 1.20 and 1.21: full planar conditioned hull asymptotics](Geometry/Marckert-Morin-Conj120-121-Conditioned-Planar-Hull-Weighted-Affine-Perimeter-LDP-20261225/README.md): sharp logarithmic probability, universal affine-perimeter/area variational objective, whole-hull conditional LDP and unconditional uniqueness of limit shape. Prior unweighted Bárány and bi-pointed source cases credited.
+- [Exact whole-container saturation threshold and curvature criterion](Geometry/Marckert-Morin-Whole-Container-Saturation-Exact-Threshold-20261225/README.md): all-body variational threshold, continuous positive-curvature distribution criterion, infinite thresholds and unbounded smooth C²-near-disk thresholds. Prior unweighted elliptic type and monotone saturation credited.
+- [Near-one non-reduced pipe dreams: exact Bessel permuton crossover](Probability/Morales-Panova-Petrov-Yeliussizov-Near-One-Pipe-Dream-Permuton-20261225/README.md): every p_n→1, explicit continuous density and anti-diagonal atom, almost sure tracking under arbitrary coupling. Prior kernel and fixed-p results credited; q=1 only.
+- [Canonical factor-width rank and fixed-width complexity dichotomy](Computer-Science/Johnston-Moein-Plosker-Factor-Width-Rank-Hardness-Fractional-Clique-Decomposition-20261225/README.md): fractional clique support exact real/complex formula, NP-hard fixed k≥3 even PD integer inputs supplied rational certificates, width2 prior credited. Canonical subclass NP-complete, no general NP membership claim.
+- [ORdős 63: exact labelled minimax and sharp anonymous two-item loss](Probability/Ma-ORDOS63-Prophet-Minimax-Identity-Anonymous-Optimal-Loss-20261225/README.md): affirmative known-identity worst known-order comparison for any nonanticipating adversary, anonymous sharp7/8. Source ambiguity stated, adjacent Q62 prior credited.
+- [Actual Lean strong P₂ cut reduction](Graph-Theory/Diester-et-al-Planar-Base-Strong-P2-MaxCut-NP-Complete-20261225/formal-exact-cut/README.md): full finite cut optima MC(G)=3m and product MC=12m+n−τ with actual cut witnesses, author fresh proof/import 18 standard reports. Planarity/complexity prose, public replay pending.
+- [Independent public CP marker source replay](Computer-Science/Shitov-Linear-Positive-Definite-CP-Rank-Excess-Field-Transfer-20261225/formal-marker-extraction/independent-public-replay.md): exact source target assembly/extraction and supplied witness, fresh proof/import, 18 standard reports plus identical author object. Full complexity theorem not formalized.
+
+Five independently internally audited manuscripts, one genuine formal theorem and one independent public-source replay. Priority provisional, no external peer review.
+
 ## December 25 — fixed-zero CP complexity, planar-product Max Cut, regular cubic voids and critical Ewens mappings (12:47 UTC)
 
 - [CP rank equals ordinary rank: exact square-factor recognition](Computer-Science/So-Xu-CP-Rank-Equals-Rank-Square-Factor-ETR-H10-20261225/README.md): ∃R-complete even positive definite rational CP inputs with supplied rational witness; rational decision equivalence to H10(Q), common real/rational field transfer and orthogonal rotation. Generic hardness prior credited, no unconditional undecidability.
