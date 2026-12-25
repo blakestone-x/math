@@ -1,5 +1,17 @@
 # Chronological release index
 
+## December 25 — rank-one complexity dichotomy, class degree and three structural results (09:17 UTC)
+
+- [Subquadratic rank-one fitting hardness](Optimization/Gillis-Vavasis-Ban-Subquadratic-Rank-One-Hardness-20261225/README.md): closes 1<p<2 for the stated unweighted rank-one rational precision setting, via deterministic Hadamard discrepancy and coarse stability; together with credited p=1 and companion regimes, only p=2 is tractable. No SPD input or fixed-relative approximation hardness claim.
+- [All-input exact low-rank matrix signing FPT](Optimization/Gillis-Saha-Sicilia-Vandaele-All-Matrices-Low-Rank-Signing-FPT-20261225/README.md): removes genericity restriction, 2^{O(r⁴)}mn arithmetic and bounded forbidden submatrices.
+- [Symbolic-dynamical class degree PSPACE-completeness](Dynamical-Systems/Allahbakhshi-Class-Degree-PSPACE-Completeness-20261225/README.md): promise value 1 or 2, mixing one-step source, ternary output, superpolynomial witness length.
+- [All-server heterogeneous queue majorization](Queueing/Kim-Ahn-Righter-All-Server-Speed-Majorization-20261225/README.md): strictness and plateau in the always-busy exponential model; He’s two-server theorem is prior.
+- [Franklin marked-set density threshold](Combinatorics/McCrea-Franklin-Fixed-Perimeter-Marked-Set-Density-Threshold-20261225/README.md): McCrea’s related periodic question for k≥3 plus exact prefactors and nonperiodic critical oscillation; no original Conj9.2 claim.
+
+- [Uniform boundary-local-time start and moderate-budget crossover](Probability/Grebenkov-Uniform-Initial-Point-Moderate-Budget-Crossover-20261225/README.md): smooth multicomponent domains, all initial points, min(tℓ)→∞ and maxℓ=o(t^(1/3)), sharp survival/conditional laws; earlier interval theorem credited.
+
+All six have two internal mathematical reviews; exact checkers where supplied. Priority provisional, no external referee or Lean claim for these packages.
+
 ## December 25 — sharp symmetric lattice-covering threshold and entropy moduli (09:09 UTC)
 
 - [Eight short directions force a common Kuhn basis](Geometry/Lian-Xue-Symmetric-Coverings-Eight-Short-Directions-20261225/README.md) and [nine-direction counterexample](Geometry/Lian-Xue-Symmetric-Minimal-Covering-Nine-Direction-Counterexample-20261225/README.md): sharp 17 versus 19 lattice points in K−K, including symmetric ordinary-minimal bodies. The original Lian–Xue v1 Conjectures 1.4, 6.1 and 6.3 are refuted; revised v3 Problem 1.4 is not fully classified. Both exact arithmetic checkers independently replayed; Xue's general covering-chain theorem is prior.
