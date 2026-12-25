@@ -1,5 +1,14 @@
 # Selected recent research highlights
 
+## December 25 — four audited structural and asymptotic results (09:03 UTC)
+
+- [Priority-queue layouts: linear density and exact grounded-L conflict geometry](Graph-Theory/Di-Giacomo-Priority-Queue-Layouts-Linear-Density-Grounded-L-20261225/README.md): (5k−1)-degeneracy for universal priority-queue number k; precise class equivalence and polynomial clique with supplied representation. Prior geometric coloring/clique and variable-page hardness credited.
+- [Soft-coloring cutoff and clique level obstruction](Probability/Moka-Vahedi-Soft-Coloring-Sharp-Cutoff-Clique-Levels-20261225/README.md): target law exp(−Θ(m₁γ+m₂γ²)) and logarithmically many actual fixed-schedule levels even on clique unions. Original general sampler proof already withdrawn; no first gap or general runtime claim.
+- [Smooth-domain sharp boundary-local-time survival](Probability/Grebenkov-Smooth-Domain-Boundary-Local-Time-Sharp-Survival-20261225/README.md): exact multi-component prefactors and conditional residual/endpoint laws, with He’s interval prior fully credited and general priority screen limitations explicit.
+- [Superquadratic rank-one approximation hardness](Optimization/Gillis-Vavasis-ABH-Superquadratic-Rank-One-Approximation-Hardness-20261225/README.md): fixed p>2 positive definite integer matrices, PSD fit variant and exact precision complexity, prior high-rank and approximation bounds credited. Corroborating proof overlap disclosed.
+
+Two internal mathematical checks per manuscript, no external referee or formal or settled priority claim. Separate [public Lian–Xue formal wrapper replay](Geometry/Lian-Xue-Conjecture34-Minimal-Lattice-Covering-Interior-Tetrahedron-20261225/formal/public-source-replay.md) has already passed all three sources and standalone import.
+
 ## December 25 — four substantial audited paper packages (08:53 UTC)
 
 - [SSEP continuum macroscopic fluctuation theory optimal domain](Mathematical-Physics/Agranov-Meerson-Vilenkin-SSEP-Continuum-MFT-Optimal-Domain-20261225/README.md): exact deterministic long-time variational rate, optimal ball shape for all admissible densities, finite-cost transient and turnpike. No microscopic survival theorem.
