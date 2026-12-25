@@ -1,5 +1,12 @@
 # Chronological release index
 
+### Three more audited results (December 25)
+
+- [Akbari–Oboudi 2013 Conjecture 1: all complete bipartite edge-cover uniqueness](Graph-Theory/Akbari-Oboudi-Edge-Cover-Polynomial-Complete-Bipartite-Uniqueness-Conjecture1-20261225/README.md) — All p,q≥2 under original no-isolated-vertex scope; two independent audits.
+- [Hoehner–Kur geometric balls-and-bins: sharp variance](Probability/Hoehner-Kur-Geometric-Balls-Bins-Sharp-Variance-20261225/README.md) — Explicit sharp variance constants in fixed and exponentially growing dimension/sample regimes.
+- [Pinsky extended adsorption-gap crossover](Probability/Pinsky-RSA-Extended-Gap-Crossover-20261225/README.md) — Exact threshold and asymptotic first correction; He physical-range solution credited.
+
+
 ### Named-question results (December 25)
 
 - [Kaul–Mudrock fundamental DP color function question: full negative answer](Graph-Theory/Kaul-Mudrock-DP-Color-Function-Eventual-Polynomiality-Projective-Plane-Counterexample-20261225/README.md) — 13-vertex graph with distinct eventual parity polynomials, two independent internal math audits; not yet Lean.
