@@ -1,5 +1,16 @@
 # Chronological release index
 
+## December 25 — Hall global compactness, permutation fluctuations, sharp complexity and circle thresholds (10:44 UTC)
+
+- [Hall global extremizer existence and noncollapse](Geometry/Hall-Khan-Acute-Triangle-Global-Extremizer-Compactness-20261225/README.md): all dimensions attain their global maxima; normalized near-maximizers have positive inradius and optimal values increase strictly in d. This does **not** settle the global Hall shape conjecture.
+- [Uniform permutation near-optimal CLT](Probability/Arlotto-Nguyen-Steele-Peng-Permutation-Near-Optimal-CLT-20261225/README.md): complete 2015 fluctuation question, exact optimal variance and any o(n^1/4)-gap policy CLT; Peng–Steele mean and residual prior credited.
+- [Ternary adjacency-kernel basis recognition](Combinatorics/Akbari-Cameron-Khosrovshahi-Ternary-Adjacency-Kernel-Basis-Complexity-20261225/README.md): sharp complexity threshold Δ≤2 easy vs connected bipartite Δ≤3 NP-complete, preserving arbitrary fixed girth and codimension at most one.
+- [Circle random Borsuk graphs](Geometry/Kahle-Martinez-Figueroa-Circle-Borsuk-Exact-Gumbel-Threshold-20261225/README.md): exact sharp constant π²/4 and Gumbel critical window in d=1, 10,000 regression and independent 114,380 exhaustive cases. Higher dimensions not claimed.
+- [Singh–Singh modular stability and structural corrections](Algebra/Singh-Singh-ROABP-Modular-Stability-Structural-Corrections-20261225/README.md): precise literal counterexamples plus valid local algebraic repairs. No general PIT impossibility assertion.
+- [Wang–Wang–Yue critical algebra formal component](Combinatorics/Wang-Wang-Yue-Crossing-Triangle-Same-Density-Forcing-20261225/formal/README.md): two exact modern Lean modules and standalone importer author-side EXIT0, exact pins, 16+3 standard-only reports; independent public replay pending. Full graphon theorem not formally certified.
+
+The new mathematical manuscripts passed separately conducted internal mathematical audits. Historical priority provisional; no external peer review.
+
 ## December 25 — all-dimensional Hall local theorem, policy-independent fluctuations and two exact named problem answers (10:34 UTC)
 
 - [Hall–Khan quantitative strong local maximum](Geometry/Hall-Khan-Acute-Triangle-All-Dimensions-Strong-Local-Maximum-20261225/README.md): all-dimensional Hausdorff local optimality of the ball for acute-triangle probability, with quadratic deficit for normalized measurable shell perturbations. Khan's previously established cases credited. Global Hall remains open.
