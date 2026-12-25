@@ -1,5 +1,12 @@
 # Chronological release index
 
+## December 25 — two substantive open-problem proof packages (08:00 UTC)
+
+- [Logarithmic radial Coulomb–Sobolev endpoint](Analysis/Bellazzini-Ghimenti-Mercuri-Moroz-VanSchaftingen-Radial-Coulomb-Sobolev-Compactness-20261225/README.md): complete α=1 compactness classification, including graphene example, exact dilation obstruction and quantified approximation.
+- [Deterministic bounded-degree broadcasting DAGs](Information-Theory/Makur-Mossel-Polyanskiy-Deterministic-Broadcasting-Open4-5-20261225/README.md): complete internally audited polynomial-depth construction for original Open Problems 4–5, in known subcritical regimes; multiedges permitted.
+
+Two separate mathematical audits per package; priority provisional, no external referee acceptance.
+
 ## December 25 — four reviewed mathematical research packets (07:55 UTC)
 
 - [Offline LIS concavity](Combinatorics/Arlotto-Nguyen-Steele-Offline-LIS-Concavity-20261225/README.md) — Exact discrete curvature, order-invariant poset growth and exchangeable Greene invariants; online and fixed-size prior results distinguished.
