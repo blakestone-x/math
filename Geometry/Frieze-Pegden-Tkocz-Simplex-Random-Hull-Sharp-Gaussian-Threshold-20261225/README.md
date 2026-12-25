@@ -11,3 +11,5 @@ For a simplex with m vertices and N independent uniform samples, the normalized 
 The direct exponential-tilting estimate and Gaussian depth-cost expansion combine with the known Hayakawa–Lyons–Oberhauser capture result; Lovász–Vempala log-concavity bounds and Pafis's related depth results are credited. Typesetting changes only margins and line wrap settings where applicable.
 
 - [Partial Lean verification: tilt, integral comparison, and block capture](formal/README.md), with pinned dependency and actual axiom reports. The full sharp threshold/Gaussian profile is still prose-verified.
+
+- [Updated partial Lean v3](formal/v3/README.md): 16 independently replayed statements, standard axioms only. Full threshold remains prose-verified.

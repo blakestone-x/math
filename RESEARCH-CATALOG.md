@@ -1,5 +1,14 @@
 # Full research catalog — Blake Stone
 
+### Five audited mathematical packets, plus two independently replayed partial Lean updates (December 25)
+
+- [Random tournament acyclic dicolouring](Probability/Liu-Yang-Zhang-Random-Tournament-Acyclic-Dichromatic-Sharp-Poisson-Threshold-20261225/README.md): sharp typical log/log-log coefficients, two-point concentration and exact Poisson threshold. Earlier one-sided theorem credited; worst-case Problem25 open.
+- [Kirsch–Nir Question25 dominating-core hypergraph extrema](Combinatorics/Kirsch-Nir-Question25-Dominating-Core-Hypergraph-Turan-Extrema-20261225/README.md): localized vertex/edge resources for all dominant core sizes and sharp packing bounds; not all patterns.
+- [Grünbaum–Hinman Problem5.2](Geometry/Grunbaum-Hinman-Problem52-All-Dimensional-Facet-Reconstruction-20261225/README.md): given isomorphism extends in all dimensions. Abstract extension is classical Whitney/Balinski consequence, explicit criterion and alternative proof presented honestly; no first-mechanism claim.
+- [Kirsch–Nir Conjectures22–23](Graph-Theory/Kirsch-Nir-Conjectures22-23-Cycle-Localized-Turan-Fractional-Domination-20261225/README.md): exact cycle-localized edge and vertex clique bounds, complete-block equality, trivial t=2 qualification; classical edge-local prior credited.
+- [Enright–Meeks–Skerman Open Problem2](Graph-Theory/Enright-Meeks-Skerman-Open-Problem2-Sharp-Tree-Diameter-Dichotomy-20261225/README.md): singleton tree NP-completeness with sharp diameter≤5 polynomial vs ≤6 NP-complete, source leaf normalization credited; two cold audits and two delta audits.
+- [FPT partial Lean v3](Geometry/Frieze-Pegden-Tkocz-Simplex-Random-Hull-Sharp-Gaussian-Threshold-20261225/formal/v3/README.md): 16 theorem checks, conditional tilted Laplace lower and normalized barrier bounds; full theorem still not formalized. [Kalai finite-kernel endpoint Lean](Probability/Aldous-Fill-Kalai-Open-Problem927-Constant-Cut-Absorption-Counterexample-20261225/formal/README.md): eight audited declarations for κ≤1+a/n mean bound, not K>1 counterexample. Actual pinned-cache independent and director replays, standard axioms, no clean public checkout claim. All mathematical packets internally audited, no external peer review.
+
 ### Lean verification progress (December 25)
 
 - [Simplex random hull: 13 compiled partial Lean theorems](Geometry/Frieze-Pegden-Tkocz-Simplex-Random-Hull-Sharp-Gaussian-Threshold-20261225/formal/README.md). Author, two independent workers and director ran pinned official Lean 4.19 source; independent import passed, standard axioms only. Actual centered-tilt IVT, density/integral transfer and finite convex-hull block amplification. Full sharp threshold, anti-concentration and Gaussian profile still not formalized. Local pinned-cache replays, not yet verified clean public checkout.

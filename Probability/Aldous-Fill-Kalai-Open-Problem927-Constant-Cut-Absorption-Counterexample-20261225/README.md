@@ -10,3 +10,5 @@ An explicit family of finite strictly downward Markov chains has cut parameter �
 - [Original Aldous–Fill §9.6.3](https://www.stat.berkeley.edu/~aldous/RWG/Book_Ralph/Ch9.S6.html)
 
 The book's classical winning-streak chain (Example 9.8) is credited; the new counterexample mechanism is the branching and time-unrolling with bounded incoming success mass. [Audited endpoint addendum](boundary-addendum.md): if κ≤1+a/n for a≥0, the maximum mean absorption time is at most e^(2a+4). In particular κ≤1 forces a universal bound. The bound e^4 is not claimed sharp.
+
+- [Lean-verified finite-kernel endpoint theorem](formal/README.md): eight compiled declarations incl. tail-sum mean recurrence and κ≤1+a/n bound. This does not formalize the K>1 counterexample or full probability realization.
