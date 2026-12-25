@@ -1,6 +1,6 @@
 # Full Gaussian critical window for uniform random simplex hulls — Lean 4.30
 
-**Actual author and independent Lean source compilation passed.** 31 proof modules in the integrated dependency chain: 27 new modules independently rebuilt from exact source in a fresh proof-object directory; four earlier independent CLT modules reused only after exact source and object hash verification. The independent final source itself compiled and printed standard axioms only. The separate import-only process was interrupted after more than 2.5 minutes without output (exit 130, no Lean diagnostic); no import-only PASS is claimed; no fresh public-checkout build or GitHub CI success is claimed. Pinned installed Mathlib dependencies were reused.
+**Independent public-source rebuild and standalone theorem import passed.** All 31 proof modules were rebuilt independently from the immutable public commit 7768f3e110866d77dab9b1baab6874b4510363b5 with fresh proof objects and all nine locked dependency checkout revisions verified. Original legacy import-only command was interrupted after 2m42s without output; changing only its header to modern module syntax (module and public import) gave a separate import-only EXIT 0 against those freshly built objects. The checker header and checksum are now updated to that exact successful variant. All 85 source and 3 final imported axiom reports are standard only. No theorem source changed; no fresh dependency download or GitHub CI run is claimed.
 
 For N(m) with log N(m) = γm + t√m + o(√m), the expected relative volume missed by the convex hull of N(d+1) independent uniform points in a d-dimensional simplex converges to
 
@@ -11,6 +11,7 @@ This is the actual uniform affine-chart probability measure, actual iid sampling
 - [Final two propositions and proof](FPTGaussianHullWindow.lean)
 - [Exact variance proof](FPTGaussianVariance430V4.lean)
 - [Independent source replay receipt](independent-replay.md)
+- [Fresh public source and modern standalone import replay](public-source-replay.md)
 - [Author source replay receipt](author-replay.md)
 - [Source hashes](SOURCE-SHA256SUMS)
 - [Dependency lock](lake-manifest.json), [toolchain](lean-toolchain)
@@ -19,4 +20,4 @@ This is the actual uniform affine-chart probability measure, actual iid sampling
 
 The final two theorems are FPT.normalized_exp_hull_gaussian_window and FPT.uniform_chart_expected_missing_gaussian_window. Their sole reported axioms are propext, Classical.choice and Quot.sound. The exact variance theorem is FPTGaussian.unitExpCostVariance_exact.
 
-For a reproduction, obtain a built Mathlib checkout at a090f46da78e9af11fee348cd7ee47bf8dd219d2 and exact Lean 4.30.0-rc1 (commit 714601baf118066cbf3f282361339c6d06665b2a). The dependency lock records the package revisions. Set MATHLIB_ROOT to that checkout and LEAN_BIN to the pinned lean executable, then run bash build.sh. The wrapper follows tested compilation order, creates fresh proof objects, and performs the separate import check; this packaged wrapper itself has not yet been executed end-to-end from the public checkout. Dependencies can also be supplied through correctly pinned cache directories. No author proof object is needed.
+For a reproduction, obtain a built Mathlib checkout at a090f46da78e9af11fee348cd7ee47bf8dd219d2 and exact Lean 4.30.0-rc1 (commit 714601baf118066cbf3f282361339c6d06665b2a). The dependency lock records the package revisions. Set MATHLIB_ROOT to that checkout and LEAN_BIN to the pinned lean executable, then run bash build.sh. The wrapper follows tested compilation order, creates fresh proof objects, and performs the separate import check; The underlying public wrapper rebuilt all 31 modules; the corrected modern header separately passed the standalone import check. The corrected wrapper as a single uninterrupted process has not been rerun. Dependencies can also be supplied through correctly pinned cache directories. No author proof object is needed.

@@ -1,5 +1,13 @@
 # Math research — Blake Stone
 
+## December 25 — fresh public Lean source rebuild and standalone theorem import pass (08:41 UTC)
+
+- [Actual full Gaussian simplex hull window: public source and import replay](Geometry/Frieze-Pegden-Tkocz-Simplex-Random-Hull-Sharp-Gaussian-Threshold-20261225/formal/gaussian-hull-window-modern/public-source-replay.md). All 31 proof modules independently rebuilt from immutable public 7768f3e... with all 9 pinned dependency checkouts; 85 standard source axiom reports. Original legacy import-only command interrupted without output; corrected modern module/public-import header gave actual EXIT 0 and three standard imported axiom reports. Only the importer and checksum are patched; no proof module changes. No fresh dependency download or GitHub CI claim.
+- [MMPP exact strict speed monotonicity and minimal residual SCV counterexample](Probability/He-MMPP-Speed-Monotonicity-Three-Phase-SCV-Counterexample-20261225/README.md): complete remaining monotonicity clause, exact 3-state counterexample, sharp universal residual SCV infimum 1/3. Prior negative clauses and classical identities credited.
+- [Exact subcritical random-embedding face law](Graph-Theory/Campion-Loth-Subcritical-Random-Embedding-Face-Law-20261225/README.md): uniform finite-n mean into barely subcritical and fixed-c Poisson law, both random graph models, prior Patel first disproof credited.
+
+Formal source and corrected imported theorem declarations actually checked; two separate mathematical audits for the prose manuscripts. No established external priority or human referee acceptance.
+
 ## December 25 — five audited results, including a complete toral symmetry classification (08:34 UTC)
 
 - [Six-Higgs-doublet finite toral Abelian symmetry](Mathematical-Physics/Ivanov-Keus-Vdovin-Conjecture6-Six-Higgs-Toral-Abelian-Symmetry-Classification-20261225/README.md): exact classification and disproof of Ivanov–Keus–Vdovin Conjecture 6; three exceptions, 14,265 normalized tuples. Pure mathematical group classification, not phenomenology.
