@@ -1,5 +1,12 @@
 # Full research catalog — Blake Stone
 
+### Three additional audited research packets (December 25)
+
+- [Bezdek–Lángi universal soft packing: upper density in every dimension](Geometry/Bezdek-Langi-Universal-Soft-Packing-Upper-Density-20261225/README.md) — Full literal limsup-question answer; not true-limit optimality.
+- [Zbăganu–Răducan–Rădulescu exact extreme-event criteria](Probability/Zbaganu-Raducan-Radulescu-All-Laws-Extreme-Probability-Tauberian-Criteria-20261225/README.md) — Full arbitrary-law convergence-characterization and positivity criteria; adjacent continuous priors credited.
+- [Chen–Djoković complex Vandermonde: sharp second-order asymptotics](Analysis/Chen-Djokovic-Complex-Vandermonde-Second-Order-Asymptotics-20261225/README.md) — Sharp n log n correction, unique equilibrium, radial instability; finite optimizer remains open.
+
+
 **Formal update (Cox–Duffy):** [Full real and complex oriented chromatic root density, Lean 4 proofs](Graph-Theory/Cox-Duffy-Oriented-Chromatic-Polynomial-Real-Complex-Root-Density-20261225/formal-density/README.md). Actual coloring semantics and explicit tree-decomposition and acyclicity certificates checked. Priority provisional.
 
 Independent, AI-assisted mathematical research, with public proof manuscripts, exact computational certificates, source citations and verification records. This page is a curated reading guide, **not a claim that every problem in the repository is settled or every proof is formally verified**.

@@ -1,0 +1,5 @@
+# Bezdek–Lángi universal soft packings under literal upper density
+
+**Internally cold-audited theorem; independent publication priority remains provisional.** Under the centered-ball limsup density used by Definition 3 of [arXiv:1409.4508v2](https://arxiv.org/pdf/1409.4508v2), one saturated hard-core packing maximizes upper coverage density for every bounded Borel soft shape simultaneously. This answers the all-dimension question affirmatively and corrects the literal dimension-three nonexistence claim. Different observation subsequences may witness different soft radii: ordinary density limits, stationarity, uniform recurrence, and packing-covering constants are not settled.
+
+The same definition and question were independently checked in the [author-final manuscript](https://real.mtak.hu/26374/1/unit%20sphere%20packings%20and%20op-domains%20by%20Bezdek%20and%20Langi%20-%20final%20version.pdf). No matching result found in the recorded prior gate; credit the classical notions of upper density and recurrence. [Paper PDF](paper.pdf) · [LaTeX](paper.tex) · [exact audited source](audited.tex) · [audit 1](audit1.md) · [audit 2](audit2.md).

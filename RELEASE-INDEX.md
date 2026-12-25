@@ -1,5 +1,12 @@
 # Chronological release index
 
+### Three additional audited research packets (December 25)
+
+- [Bezdek–Lángi universal soft packing: upper density in every dimension](Geometry/Bezdek-Langi-Universal-Soft-Packing-Upper-Density-20261225/README.md) — Full literal limsup-question answer; not true-limit optimality.
+- [Zbăganu–Răducan–Rădulescu exact extreme-event criteria](Probability/Zbaganu-Raducan-Radulescu-All-Laws-Extreme-Probability-Tauberian-Criteria-20261225/README.md) — Full arbitrary-law convergence-characterization and positivity criteria; adjacent continuous priors credited.
+- [Chen–Djoković complex Vandermonde: sharp second-order asymptotics](Analysis/Chen-Djokovic-Complex-Vandermonde-Second-Order-Asymptotics-20261225/README.md) — Sharp n log n correction, unique equilibrium, radial instability; finite optimizer remains open.
+
+
 **Formal update (Cox–Duffy):** [Full real and complex oriented chromatic root density, Lean 4 proofs](Graph-Theory/Cox-Duffy-Oriented-Chromatic-Polynomial-Real-Complex-Root-Density-20261225/formal-density/README.md). Actual coloring semantics and explicit tree-decomposition and acyclicity certificates checked. Priority provisional.
 
 The ranked short reading guide is [START-HERE.md](START-HERE.md). The release table below grows with new audited packets; order is chronological, not a priority score. Older rows are preserved.

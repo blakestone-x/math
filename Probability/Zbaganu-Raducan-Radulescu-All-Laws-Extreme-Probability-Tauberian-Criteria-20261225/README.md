@@ -1,0 +1,7 @@
+# Exact all-law extreme probability criteria with arbitrary ties
+
+**Two independent internal cold audits, not external review.** Gives necessary and sufficient analytic criteria for the 2022 leader/anti-leader property and 2025 Section 6 Question 3 convergence of greatest, least, and both, for arbitrary Borel probability distributions, including atoms and mixtures. Exact tie resolution leads to one- and two-sample orthant/interval masses and a monotone Tauberian theorem. The indicator-graph case reduces to two endpoint densities; the first log-periodic example is nonconvergent throughout its admissible range. No general finite decision algorithm for arbitrary laws is claimed.
+
+Adjacent prior: Hashorva–Hüsler, *Multiple maxima in multivariate samples* (2005), [DOI](https://doi.org/10.1016/j.spl.2005.05.014), treats continuous single-sided conditions; the full paper was not retrieved, so that subset is not claimed new. Dombry–Ribatet–Stoev, *Probabilities of concurrent extremes* (JASA 2018), studies asymptotic concurrence in maximum-domain settings. The proposed contribution is arbitrary ties, two-sided joint extreme events and exact positivity/convergence without domain assumptions. Priority provisional.
+
+[Paper PDF](paper.pdf) · [LaTeX](paper.tex) · [audited proof source](audited.tex) · [audit 1](audit1.md) · [audit 2](audit2.md). The publication manuscript includes additional adjacent-prior attribution after audit; the mathematical text is unchanged.

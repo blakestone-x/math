@@ -1,5 +1,12 @@
 # Selected recent research highlights
 
+### Three additional audited research packets (December 25)
+
+- [Bezdek–Lángi universal soft packing: upper density in every dimension](Geometry/Bezdek-Langi-Universal-Soft-Packing-Upper-Density-20261225/README.md) — Full literal limsup-question answer; not true-limit optimality.
+- [Zbăganu–Răducan–Rădulescu exact extreme-event criteria](Probability/Zbaganu-Raducan-Radulescu-All-Laws-Extreme-Probability-Tauberian-Criteria-20261225/README.md) — Full arbitrary-law convergence-characterization and positivity criteria; adjacent continuous priors credited.
+- [Chen–Djoković complex Vandermonde: sharp second-order asymptotics](Analysis/Chen-Djokovic-Complex-Vandermonde-Second-Order-Asymptotics-20261225/README.md) — Sharp n log n correction, unique equilibrium, radial instability; finite optimizer remains open.
+
+
 **Formal update (Cox–Duffy):** [Full real and complex oriented chromatic root density, Lean 4 proofs](Graph-Theory/Cox-Duffy-Oriented-Chromatic-Polynomial-Real-Complex-Root-Density-20261225/formal-density/README.md). Actual coloring semantics and explicit tree-decomposition and acyclicity certificates checked. Priority provisional.
 
 A short, ranked reading guide for outside readers (snapshot 24 December 2026). The selection favors complete named questions, breadth and auditable proof evidence; it is not a count of solved or novel conjectures. Proof manuscripts and independent internal AI reviews are linked at immutable commits. **Priority is provisional. Internal audits are not human peer review. Lean verification is limited to the exact stated propositions; no general formal-verification label is implied.** [Full research catalog](RESEARCH-CATALOG.md) · [Chronological release index](RELEASE-INDEX.md) · [Historical ledger](https://github.com/blakestone-x/math/blob/06fdeb5429ef00f8a96e927dc14f52c9a7a71c45/RESEARCH_LEDGER.md) · [Reproducibility](https://github.com/blakestone-x/math/blob/06fdeb5429ef00f8a96e927dc14f52c9a7a71c45/REPRODUCIBILITY.md).
