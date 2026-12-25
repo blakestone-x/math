@@ -1,5 +1,11 @@
 # Full research catalog — Blake Stone
 
+### Sharp sparse covariance constant, temporal ordering and predictive marginal extension (December 25)
+
+- [Alm–Janson–Linusson fixed-supercritical covariance](Probability/Alm-Janson-Linusson-Supercritical-Sparse-Covariance-Sharp-Critical-Constant-20261225/README.md): exact leading coefficient for every fixed d>1 and unique limiting coefficient zero d*=3.7561189506..., giving a sign-changing p_n~7.5122379012/n. Exact rational interval checker and two fresh cold audits. All-diverging sparse mean companion separately audited in the same packet. No ordered-second or total-zero claim; d→1 unresolved.
+- [Enright–Meeks–Skerman Conjecture 1](Graph-Theory/Enright-Meeks-Skerman-Conjecture1-Temporal-Ordering-FPT-20261225/README.md): full FPT by treewidth+maximum temporal reachability, directed and stated connected overlapping class extensions, exact checker and two fresh audits.
+- [Pratelli–Rigo arbitrary vector predictive density-ratio counterexamples](Probability/Pratelli-Rigo-Arbitrary-Vector-Predictive-Density-Ratio-CLT-Counterexamples-20261225/README.md): uniform predictive ratio and k-wise independence for every finite-variance non-point-mass marginal, non-Gaussian subsequence. Prior Raič marginal channel/convolution credited; not a separate first resolution of the same two questions. Two fresh audits. All candidate mathematics, no Lean or external peer review.
+
 ### Four major limit-law and concentration advances (December 25)
 
 - [Hoehner–Thäle partial sphere covering](Probability/Hoehner-Thale-Sphere-Covering-All-Dimensions-Gaussian-Exact-Variance-20261225/README.md): all-dimensional Gaussian limit and exact high-dimensional saddlepoint variance, logarithmic-square crossover and extreme high-d pair linearization. Earlier low-dimensional result credited.
