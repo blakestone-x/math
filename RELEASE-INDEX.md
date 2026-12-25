@@ -1,5 +1,11 @@
 # Chronological release index
 
+### Ehrhart conjecture and parking-permutation threshold (December 25)
+
+- [Nill Conjecture 1.8: all positive middle Ehrhart coefficient variants false](Geometry/Nill-Conjecture18-All-Positive-Middle-Ehrhart-Coefficients-Nonpyramid-Disproof-20261225/README.md) — Every fixed degree/index/positive coefficient has unbounded nonpyramid dimension; endpoints known.
+- [Pinsky parking permutations: sharp increasing-suffix Weibull law](Probability/Pinsky-Parking-Permutations-Sharp-Increasing-Suffix-Weibull-20261225/README.md) — Exact n^(1/3) threshold, all positive moments, two independent audits.
+
+
 ### New finite-group and permutation probability extensions (December 25)
 
 - [All finite-group join DP constituent polynomials pairwise distinct](Graph-Theory/Kaul-Mudrock-DP-Finite-Group-Join-All-Constituent-Polynomials-20261225/README.md) — Exact Burnside leading coefficients, stronger than least period; companion, not new named solution.

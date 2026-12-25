@@ -11,11 +11,18 @@ Independent AI-assisted mathematical research, with public proof manuscripts, ex
 5. [Convex tiling averages and Steinhaus bound](Geometry/Langi-Wang-Q56-Fat-Convex-Tiling-Lower-Six-Upper-Infinite-Steinhaus-20261225/README.md) — both named disk-average questions and all convex lower-diameter tilings; nonconvex case open.
 6. [Sharp random sphere-coverage variance in every simultaneous regime](Probability/Hoehner-Kur-All-Simultaneous-Dimension-Sample-Variance-Crossover-20261225/README.md) — two independent mathematical audits; variance, not CLT or deterministic optimum.
 7. [Polyhedral difference-of-convex decomposition: counterexample and corrected criterion](Optimization/Lohne-Wagner-Polyhedral-DC-Converse-Disproof-Characterization-20261225/README.md) — actual Lean counterexample; full criterion mathematically audited.
-8. [Powered permutation conjugacy: sharp probability and fixed-subset positivity](Probability/Bouthat-Tripathi-Powered-Conjugacy-Collision-Fixed-Subset-Positivity-20261225/README.md) — exact asymptotic constants; already-known finite joint law credited.
+8. [Nill Conjecture 1.8, middle Ehrhart coefficients](Geometry/Nill-Conjecture18-All-Positive-Middle-Ehrhart-Coefficients-Nonpyramid-Disproof-20261225/README.md) — full disproof for every positive middle fixed coefficient, all dimensions; two internal math audits.
+9. [Powered permutation conjugacy: sharp probability and fixed-subset positivity](Probability/Bouthat-Tripathi-Powered-Conjugacy-Collision-Fixed-Subset-Positivity-20261225/README.md) — exact asymptotic constants; already-known finite joint law credited.
 
 Other notable earlier candidates and the full catalog are retained below. The order is a provisional prioritization of significance, scope and evidence, not a claim of external acceptance.
 
 ## Latest audited releases
+
+### Ehrhart conjecture and parking-permutation threshold (December 25)
+
+- [Nill Conjecture 1.8: all positive middle Ehrhart coefficient variants false](Geometry/Nill-Conjecture18-All-Positive-Middle-Ehrhart-Coefficients-Nonpyramid-Disproof-20261225/README.md) — Every fixed degree/index/positive coefficient has unbounded nonpyramid dimension; endpoints known.
+- [Pinsky parking permutations: sharp increasing-suffix Weibull law](Probability/Pinsky-Parking-Permutations-Sharp-Increasing-Suffix-Weibull-20261225/README.md) — Exact n^(1/3) threshold, all positive moments, two independent audits.
+
 
 ### New finite-group and permutation probability extensions (December 25)
 
