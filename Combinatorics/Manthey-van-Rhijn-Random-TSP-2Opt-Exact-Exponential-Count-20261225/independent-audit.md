@@ -1,0 +1,37 @@
+# Manthey–van Rhijn Conjecture 17: independent cold mathematical audit
+
+25 December 2026. Reviewed exact frozen 15788 UTF-8 bytes, SHA256 2f4533757d40caea722a819ce007c909ccc4957cb458f9d52d6fd3076903efd8, titled “Exact exponential asymptotics for the expected number of 2-optimal random tours”. I did not author or contribute to its derivation. Mathematical disposition: PASS. Priority remains conditional on separate direct searches; this report does not assert publication authorization or first resolution.
+
+## Literal problem and exact model
+
+The MFCS 2025 primary publication, DOI 10.4230/LIPIcs.MFCS.2025.73, Section 5 Conjecture 17, directly accessible at https://drops.dagstuhl.de/storage/00lipics/lipics-vol345-mfcs2025/html/LIPIcs.MFCS.2025.73/LIPIcs.MFCS.2025.73.html, lines 386–393, indeed specifies complete graphs with independent U[0,1] weights and upper bound O(sqrt(n!)) in expectation. The following paragraph suggests a further factor c^n, c<1. The arXiv 2410.18650 version has different numbering (Lemma 4.13, Theorem 1.3 and Section 4.4), so the manuscript correctly attributes Conjecture 17 to the proceedings edition. The prior's bound base <1.2098 and restricted n=2^k+1 are directly verified. The tour count is (n−1)!/2 in the source as in the candidate. This audit confirms the actual iid random-link model, not Euclidean distances or local-search runtime.
+
+## Conditional event geometry
+
+I independently reconstructed all legal disjoint removed-edge choices. Removing tour edges (i,i+1),(j,j+1) with i,j nonadjacent leaves two path components; the only new reconnection joining them into one cycle adds (i,j),(i+1,j+1). Both are chords. The third pairing closes each component separately. Hence index e={i,j} is precisely an unordered chord, and every bad move uses the pair of chord variables e and T(e) where T adds one modulo n to both endpoints. Translation is a permutation. Fixing an unordered pair under fewer than n translations requires swapping its endpoints, so can occur only for diametric even-n chords, with period n/2. For n≥5 the cycle lengths are ≥3; no duplicate test edges from a length-two orbit. The number of chords and moves is n(n−3)/2. Chord variables are independent from tour weights.
+
+The identity 2P=(n−2)Σ x_i²+(Σx_i)²−Σ_adj(x_i+x_j)² follows by summing all pair squares then deleting the n adjacent pairs; the adjacent correction lies between 0 and 4Σx_i². Both requested P bounds have the correct signs.
+
+## Upper bound, dependence control and tail
+
+Truncating X_i to min(X_i,ε) weakens every good-event constraint, so gives a conditional upper bound. For x_i+x_j≤2ε<1, each failure probability equals (x_i+x_j)²/2 by exact triangular area. The block partition on a chord orbit removes ceil(m/L) tests: there are that many blocks and each has one outgoing omitted cyclic edge. Rotating the partition distributes omissions equally, so a rotation with at least average retained p-weight exists, separately for each orbit, conditional on X. It is a deterministic finite choice and the conditional probability argument remains legitimate.
+
+Within any linear block, nonoverlapping pairs have product intersection probability ≤ε²(p_e+p_f). Overlap of one chord variable gives intersection ≤2ε min(p_e,p_f) by conditioning on the shared variable and the event with smaller threshold; consequently ≤ε(p_e+p_f). Each test has at most two overlapping partners, so the incidence sum gives ≤(2ε+Lε²)Σp over all unordered within-block pairs. Bonferroni yields at least the claimed union probability, and taking products over independent blocks gives exp(−κ_n P). Crucially no claim of independence of original tests is used. The choice L fixed large then ε fixed small makes κ as close to 1 as desired *after* the n→∞ limit. This correctly avoids an unjustified exchange of limits.
+
+With y=√n min(X,ε), the P lower estimate supplies coefficient κ on both Σy² and (Σy)²/n, choosing κ strictly less than the block limiting coefficient. Completing the square with any a≥0 gives an upper bound by a product of independent one-dimensional integrals. The original Uniform law truncated at ε has a mass 1−ε at ε, and the proposed expectation includes exactly that mass, exponentially negligible after √n scaling. Therefore the entire integral, including rare large tour weights, is controlled. Dominated convergence in κ→1 is justified by κ≥1/2 and nonnegative a. The resulting limsup ≤a²/2+log Z(a) for all fixed a≥0 is sound.
+
+## Lower bound and saddle
+
+Restrict X_i≤B/√n with B fixed. The complementary good constraints are increasing in independent chord variables, so Harris/FKG gives joint probability at least Π(1−p_e), independent of overlap. For n sufficiently large p_e≤2B²/n≤1/2; Σp_e²≤2B⁴ and log(1−p)≥−p−2p². Thus a factor exp(−4B⁴), uniform on this box, suffices. The upper bound on P has the correct direction for a probability lower bound and scaling gives exactly the proposed integral J_n(B).
+
+For a tilted density on [0,B], m_B'(a)=−Var<0. The function m_B(a)−a changes sign between a=0 and a=B, so there is a unique fixed point λ_B. Writing the mean-square exponent in terms of sample mean using this tilt gives exactly Z_B(λ_B)^n exp(n λ_B²/2) times E exp(−n(samplemean−λ_B)²/2). The expectation has rate zero by the weak law, first at fixed δ and then δ↓0. The infinite density has analogous uniqueness: m(0)=sqrt(2/π), m decreasing and m(a)≤m(0). Since m_B(λ_B)≤m_B(0)≤m(0), all λ_B live in a common compact interval and converge to λ by uniform convergence of truncated integrals and uniqueness. This supplies the matching lower limit. The proof never needs a CLT or uniform saddle prefactor across B.
+
+Converting p_n to E N_n using the factorial count and Stirling yields the exponent log Z(λ)+λ²/2−1/2. Integration by parts gives 2λ Z(λ)=1. The b<1 argument from the a=0 upper bound is rigorous and does not rely on numerics: b≤sqrt(π/(2e))<1. The claimed exponential limit implies the O(c^n sqrt(n!)) bound for each fixed c>b, and not necessarily the b^n bound itself, as clearly stated.
+
+## Independent finite reconstruction and numeric check
+
+I independently enumerated all unordered nonadjacent edge-index pairs for each n=5,…,40, formed the two replacement edges, and verified the resulting graph has exactly n edges, is connected and degree two at every vertex. Independently enumerated T orbits, all size n or n/2 as stipulated. All 36 instances passed; for n=5 the chord orbit is one cycle of length 5; n=6 one of length 6 and one of length 3; n=40 gives 740 chords, 18 cycles of length 40 and one length 20. Simpson quadrature on [0,12] with 24000 subintervals and independent bisection of 2λ Z(λ)=1 yielded λ=0.6120031809625051, Z=0.8169892176273393, b=0.5975869785513303. This is numerical corroboration, not a formal certificate or proof ingredient.
+
+## Prior and disposition
+
+Primary source directly checked and credited. This exact manuscript yields an all-n asymptotic rate stronger than the named upper conjecture, conditional on no exact earlier priority. The paper's orthant/independent-test approach and original fixed-tour reduction are already credited; classical association and Bonferroni are standard ingredients. Under that distinction, mathematical PASS. No external human review or Lean claim, and no exact multiplicative prefactor claim. The direct specialist prior screen must be completed independently before calling this novel.

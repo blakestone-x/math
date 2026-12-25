@@ -1,0 +1,8 @@
+let seed=93852,rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/2**32};let tested=0,states=0,validcycles=0;
+for(let m=1;m<=3;m++)for(let t=0;t<=6;t++)for(let j=0;j<4;j++){
+let M=2**m,F=Array.from({length:M},(_,i)=>i);for(let i=M-1;i>0;i--){let k=Math.floor(rnd()*(i+1));[F[i],F[k]]=[F[k],F[i]]}let G=Array(M);for(let i=0;i<M;i++)G[F[i]]=i;let x=Math.floor(rnd()*M),h=Array.from({length:M},()=>Math.floor(rnd()*2)),p=4*t+4,L=[2,3,5,7,11,13].slice(0,p.toString(2).length).reduce((a,b)=>a*b,1),C=2**Math.ceil(Math.log2(L)),D=4*M,N=C*D;let S=new Uint32Array(N),ind=new Uint8Array(N);
+function g(v,c){let z=v>>2,a=(v>>1)&1,b=v&1;if(c===0||c===2*t+2)a^=+(z===x);else if(c===t+1||c===3*t+3)b^=a&h[z];else if((c>=1&&c<=t)||(c>=2*t+3&&c<=3*t+2))z=F[z];else if((c>=t+2&&c<=2*t+1)||(c>=3*t+4&&c<=4*t+3))z=G[z];return (z<<2)|(a<<1)|b}
+for(let c=0;c<C;c++)for(let v=0;v<D;v++){let i=c*D+v;S[i]=(c<L?((c+1)%L)*D+g(v,c):i);if(ind[S[i]]++)throw Error("not bijective")}
+let seen=new Uint8Array(N),P=new Uint32Array(N);for(let i=0;i<N;i++)if(!seen[i]){let arr=[],k=i;do{arr.push(k);seen[k]=1;k=S[k]}while(k!==i);if(Math.floor(i/D)<L)validcycles++;for(let j=0;j<arr.length;j++)P[arr[j]]=arr[(j+L)%arr.length]}
+let q=x;for(let j=0;j<t;j++)q=F[q];let expected=h[q],moved=0;for(let i=0;i<N;i++){if(P[P[i]]!==i||Math.floor(P[i]/D)!==Math.floor(i/D))throw Error("clock/involution");if(P[i]!==i)moved++;if(i<D&&P[i]!==((i>>2)===x&&expected?i^1:i))throw Error("phase0")}if(moved!==4*L*expected)throw Error("moved");tested++;states+=N}
+console.log({tested,states,validcycles});

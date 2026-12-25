@@ -1,8 +1,20 @@
 # Chronological release index
 
+## December 25 — exact 2-opt expected-tour exponential rate, PSPACE-completeness and further sharp general theorems (09:30 UTC)
+
+- [Random TSP exact 2-optimal-tour count](Combinatorics/Manthey-van-Rhijn-Random-TSP-2Opt-Exact-Exponential-Count-20261225/README.md): resolves Manthey–van Rhijn MFCS2025 Conjecture17, with E Nₙ = √(n!) exp(n log b+o(n)), b≈0.59758697855, strictly better than requested.
+- [Block-parallel identity PSPACE-completeness](Theoretical-Computer-Science/Perrot-Sene-Tapin-BP-Identity-PSPACE-Completeness-20261225/README.md): resolves Open Problem8, reversible substeps and promise identity versus involution, no clean ancilla reliance.
+- [SPD integer input rank-one exponent dichotomy](Optimization/Gillis-Vavasis-Universal-SPD-Rank-One-Complexity-Dichotomy-20261225/README.md): p=2 tractable; every other positive fixed rational exponent NP-hard under precise numerical accuracy, even on SPD input and PSD-fit restriction.
+- [Compact lattice difference hull sharp (d+1)-fold covering](Geometry/Codenotti-Freyer-Krivokuca-Compact-Difference-Hull-Sharp-Multifold-Covering-20261225/README.md): arbitrary compact covering sets, sharp minimum for convex tiles, literal maximal volume 2^d, Xue’s prior weight map credited.
+
+- [Binary alphabet class degree PSPACE-completeness](Dynamical-Systems/Allahbakhshi-Class-Degree-PSPACE-Binary-Output-20261225/README.md): fixed binary output, promise 1/2, exact synchronization and no short depth-one blocks.
+- [Random numerical semigroups catenary and tame degrees](Number-Theory/Kravitz-Morales-Schildkraut-Random-Semigroup-Catenary-Tame-Delta-20261225/README.md): typical log² and expectation log³, sharp reciprocal tail window, maximum Delta value (not cardinality |Δ|).
+
+Two independent internal mathematical checks on each; exact checkers where available. Priority provisional and not external peer review.
+
 ## December 25 — Lean 4.30 theorem: explicit symmetric lattice covering with no Kuhn basis (09:22 UTC)
 
-- [Exact formal counterexample](Geometry/Lian-Xue-Symmetric-Minimal-Covering-Nine-Direction-Counterexample-20261225/formal/README.md), including real all-point integer covering, compactness, convexity, symmetry, nonempty interior and no common Kuhn family for every determinant±1 lattice basis. All 13 modules and independent modern importer passed from fresh proof objects; nine exact dependency pins and 97 standard axiom reports. No extra axioms. Formalizes original v1 Conjectures 6.1/6.3 disproof; ordinary minimality and v1 Conj1.4 are still prose, and revised v3 classification remains open. Full public immutable-source replay pending.
+- [Exact formal counterexample](Geometry/Lian-Xue-Symmetric-Minimal-Covering-Nine-Direction-Counterexample-20261225/formal/README.md), including real all-point integer covering, compactness, convexity, symmetry, nonempty interior and no common Kuhn family for every determinant±1 lattice basis. All 13 modules and independent modern importer passed from fresh proof objects; nine exact dependency pins and 97 standard axiom reports. No extra axioms. Formalizes original v1 Conjectures 6.1/6.3 disproof; ordinary minimality and v1 Conj1.4 are still prose, and revised v3 classification remains open. [Independent immutable public-source replay PASS](Geometry/Lian-Xue-Symmetric-Minimal-Covering-Nine-Direction-Counterexample-20261225/formal/public-source-replay.md), all 13 modules and standalone importer rebuilt from commit 64eff7f with exact pinned compiled dependencies.
 
 ## December 25 — rank-one complexity dichotomy, class degree and three structural results (09:17 UTC)
 
