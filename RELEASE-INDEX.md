@@ -1,5 +1,16 @@
 # Chronological release index
 
+## December 25 — exact tournament inversion cutoff and proportional Ginibre full counting law (12:05 UTC)
+
+- [Exact Poisson central cutoff profile of the tournament inversion walk](Probability/Ai-Tournament-Inversion-Walk-Poisson-Central-Cutoff-Profile-20261225/README.md): Answers the source central window for bounded triangular offset by exact diagonal-completion Poisson law and TV formula. Two independent deep cold mathematical checks; finite checker only assists identities.
+- [Proportional real Ginibre products: full count statistics and large deviations](Probability/Akemann-Byun-Proportional-Ginibre-Full-Counting-LDP-20261225/README.md): All real tilts, exact all-real exponent, full speed-K LDP, CLT and cumulants for both parities. Prior proportional mean/variance and finite determinants credited.
+- [Complete complex and real qutrit partial-ignorance tables and minimal-dimension boundary](Computer-Science/Heinosaari-Kerppo-Partial-Ignorance-Qutrit-Exact-Table-20261225/README.md): Exact minimal d=t+1 equal-minor rigidity and higher-exclusion impossibility; earlier low-exclusion and known examples credited. No all-d table or physical claim.
+- [Lilypond: sharp uniform stretched-exponential tail and quantitative rate](Probability/Daley-Lilypond-Uniform-Sharp-Stretched-Tail-Quantitative-Rate-20261225/README.md): Prior sphere/cube limiting laws and moments credited; new norm-/dimension-uniform sharp tail exponent and spherical convergence rate O(log⁶d/d), no duplicate original law.
+- [Actual CIRFE finite component-rank Lean theorem](Probability/Sahu-Jakovetic-Kar-CIRFE-Component-Observability-CLT-20261225/formal-component-rank/README.md): author's pinned wrapper and standalone import EXIT0 with 20 standard axiom reports; no stochastic CLT formal proof. Public replay pending.
+- [Independent qubit affine-ball contact Lean replay](Computer-Science/Heinosaari-et-al-Qubit-Channel-Classical-Alphabet-Finiteness-20261225/formal-pure-contact/independent-public-replay.md): exact public source, fresh objects, 15 standard axiom reports, author object hashes reproduced. Geometric theorem only.
+
+Four internally audited manuscripts and actual formal component. Research priority provisional, no human peer review.
+
 ## December 25 — sharp rectangular random-matrix crossover, universal subsingular constant and chromatic root obstruction (11:57 UTC)
 
 - [Rectangular Ginibre products: arbitrary-array threshold and aspect-ratio crossover](Probability/Forrester-Ipsen-Rectangular-Ginibre-Products-Arbitrary-Array-Threshold-20261225/README.md): Explicit threshold functional valid for arbitrary nonnegative excess dimensions, Poisson and rare-defect Gaussian phase, logarithmic center interpolates −3/2 versus −1/2 log log N. Finite determinant prior credited, apparent source typography caveats.
