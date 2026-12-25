@@ -602,9 +602,9 @@ Candidate affirmative answer to BMMS §6 and LM §8 graph-only root-finding ques
 
 ## [Unconditional lower-tail density and small-simplex law for Poisson–Voronoi cells](Probability/Shi-Xia-Poisson-Voronoi-Unconditional-Lower-Tail-Density-Simplex-Law-20261224/README.md)
 
-**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+**Status:** Earlier main asymptotics credited to He; independent rediscovery with a potentially distinct conditional shape-law statement. Internal audits passed, external peer review unconfirmed.
 
-All fixed d: exact lower CDF J_d y^(d+1), density (d+1)J_d y^d, rescaled simplex shape law in TV, explicit cofactor angular integral and critical negative moment. Removes dependence on stronger Shi–Xia Remark3.17/Prop3.15 assumptions via John-axis domination and weighted higher-facet estimate. Chenavier planar three-facet probability prior credited. Does not prove their separate stronger condition (39).
+Priority correction 25 December: [He WRS-P003768-v3](https://worldresearchstate.com/research/papers/WRS-P003768/v/3/) earlier proves all-dimensional CDF/density, angular integral, critical moment, and collective higher-facet negligibility. These are independent rediscoveries. The explicit rescaled conditional simplex geometry law in TV may be distinct, priority unconfirmed. See the packet correction. No claim of stronger condition (39).
 
 [Manuscript PDF](Probability/Shi-Xia-Poisson-Voronoi-Unconditional-Lower-Tail-Density-Simplex-Law-20261224/paper.pdf) · [Audit 1](Probability/Shi-Xia-Poisson-Voronoi-Unconditional-Lower-Tail-Density-Simplex-Law-20261224/AUDIT-1.md) · [Audit 2](Probability/Shi-Xia-Poisson-Voronoi-Unconditional-Lower-Tail-Density-Simplex-Law-20261224/AUDIT-2.md)
 
