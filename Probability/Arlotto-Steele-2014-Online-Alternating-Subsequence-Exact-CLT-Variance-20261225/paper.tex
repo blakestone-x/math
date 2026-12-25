@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{An explicit asymptotic variance for online alternating subsequence selection}
+\author{Blake Stone\\AI-assisted research candidate}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Arlotto and Steele proved a central limit theorem for the length of a mean-optimal online alternating subsequence of independent continuous observations, leaving its asymptotic variance in series form. We evaluate that series by solving a one-dimensional Poisson equation for their limiting stationary policy. The resulting constant is
+\[
+11-8\sqrt2+\frac{\log(1+\sqrt2)}{\sqrt2}=0.30951674115547\ldots .
+\]
+The calculation extends to every constant-threshold policy. The original transfer theorem supplies the comparison with the finite-horizon optimal policy.
+\end{abstract}
+\section{Source and results}
+Alessandro Arlotto and J. Michael Steele, \emph{Optimal on-line selection of an alternating subsequence: a central limit theorem}, Advances in Applied Probability 46 (2014), 536--559, DOI \href{https://doi.org/10.1017/S0001867800007205}{10.1017/S0001867800007205}, arXiv:\href{https://arxiv.org/abs/1212.1379v3}{1212.1379v3}, Theorem 1, identify limiting mean coefficient $2-\sqrt2$ and prove a Gaussian limit for the online mean-optimal policy. Page 537 explicitly identifies the unknown exact variance constant; their simulation estimate is approximately $0.3096$. Equations (34)--(38) give the limiting policy and its variance series; Proposition 3, Lemma 8 and Section 8 transfer that constant to the finite-horizon mean-optimal policy. These source results are used as published. The publicly accessible author copy is \url{https://people.duke.edu/~aa249/Arlotto-Steele-AlternatingCLT-AAP-2014.pdf}.
+\begin{theorem}
+In the model of Arlotto--Steele Theorem 1, let $A_n^o(\pi_n^*)$ denote the number of selections made by the mean-optimal policy for horizon $n$. Then
+\[
+n^{-1}\operatorname{Var} A_n^o(\pi_n^*)
+\longrightarrow 11-8\sqrt2+\frac{\log(1+\sqrt2)}{\sqrt2}.
+\]
+The Gaussian variance in their Theorem 1 equals the same constant.
+\end{theorem}
+We prove a general constant-threshold statement first. Work with iid uniform variables, permitted by the continuous probability integral transform and almost-sure preservation of comparisons. Given $0<a<1$, put $b=1-a$. In the reflected state description, accept the current $X_i$ iff $X_i\ge\max(a,Y_{i-1})$, and then set $Y_i=1-X_i$; otherwise set $Y_i=Y_{i-1}$. Start at $Y_0=0$, and denote the acceptance indicator by $R_i$ and count by $S_n=\sum_{i=1}^nR_i$. For $0<a\le1/2$, define
+\[
+l=b-a,\qquad q(y)=\min(b,1-y),\qquad \mu=a+\frac{l}{2b}.
+\]
+Here $q$ is the conditional mean acceptance probability at state $y$.
+\begin{theorem}
+For $0<a\le1/2$, the limit of $n^{-1}\operatorname{Var}S_n$ is
+\[
+V(a)=\mu(1-\mu)+\frac{1}{b}
+\left\{\frac12\log\frac ba+
+\left(\frac12-\mu\right)l\left(-2+\frac1b\right)-l\right\}.
+\]
+For $1/2\le a<1$, the indicators are iid Bernoulli$(b)$ and $V(a)=b(1-b)$. The two formulas agree at $a=1/2$.
+\end{theorem}
+\section{A reversible one-dimensional description}
+Fix $0<a\le1/2$. The reachable state space is $[0,b]$, and the transition operator on bounded Borel functions is
+\[
+Ph(y)=(1-q(y))h(y)+\int_0^{q(y)}h(z)\,dz.
+\]
+The accepted-jump density is symmetric under exchanging $y$ and $z$:
+\[
+\mathbf1\{0\le y,z\le b,\ y+z\le1\}.
+\]
+Consequently the uniform probability law $\nu(dy)=dy/b$ is reversible for $P$. It is invariant and direct integration gives
+\[
+\nu(q)=\frac{ab+(b^2-a^2)/2}{b}=a+\frac{l}{2b}=\mu.
+\]
+Each new uniform offer above $b$ is accepted by every possible state and maps all states to a common new value. Thus synchronous coupling from any two states coalesces by a geometric time of parameter $a>0$. For stationary versus deterministic initial conditions the count discrepancy up to any $n$ is bounded by this geometric time, whose second moment is finite. This also shows uniqueness of the stationary law. If $a\ge1/2$, then $b\le a$ and every state is at most $b$, so acceptance is simply $X_i\ge a$, independently each time.
+\section{Exact Poisson equation}
+Define the continuous bounded function
+\[
+h(y)=
+\begin{cases}
+0,&0\le y\le a,\\
+\displaystyle\frac12\log\frac{y(1-y)}{ab}
+-\frac{1}{2(1-y)}+\frac1{2b},&a<y\le b.
+\end{cases}
+\]
+We claim that $(I-P)h=q-\mu$. For $y\le a$, $q(y)=b$, so $(I-P)h-(q-\mu)$ is a constant independent of $y$. For $a<y<b$, differentiation of
+\[
+(I-P)h(y)=(1-y)h(y)-\int_0^{1-y}h(z)\,dz
+\]
+gives
+\[
+\frac{d}{dy}(I-P)h(y)=(1-y)h'(y)-h(y)+h(1-y).
+\]
+The explicit function satisfies
+\[
+h(y)-h(1-y)=\frac{1/2-y}{y(1-y)},\qquad
+h'(y)=\frac1{2y}-\frac1{2(1-y)}-\frac1{2(1-y)^2}.
+\]
+Substitution gives the derivative $-1$, equal to $q'(y)$ in this interval. The residual $(I-P)h-(q-\mu)$ is continuous, hence constant on the whole state space. Its integral against $\nu$ vanishes by invariance of $\nu$ and the definition of $\mu$. The constant is zero. This proves the equation, including endpoints by continuity; when $a=b=1/2$, $h=0$ and the equation is immediate.
+For completeness, reflection is also a systematic way of finding this solution. On $(a,b)$ a differentiable solution must satisfy
+\[
+(1-y)h'(y)=h(y)-h(1-y)-1.
+\]
+Writing $D(y)=h(y)-h(1-y)$ and reflecting the differential equation gives
+\[
+\frac{d}{dy}\{y(1-y)D(y)\}=-1,\qquad D(1/2)=0.
+\]
+Solving yields the displayed expression for $D$ and integration determines $h$ up to an additive constant.
+\section{Martingale and the variance identity}
+Let the state begin with law $\nu$, independent of all offers, and put
+\[
+M_i=R_i-\mu+h(Y_i)-h(Y_{i-1}).
+\]
+Conditional on the past and pre-offer state, the Poisson equation makes this a bounded martingale difference. Summing gives
+\[
+S_n-n\mu=\sum_{i=1}^nM_i+h(Y_0)-h(Y_n).
+\]
+Orthogonality of martingale increments shows that the variance of their sum is $n\,\mathbb E M_1^2$. The remaining term is uniformly bounded; Cauchy--Schwarz bounds its covariance with the sum by $O(\sqrt n)$. Thus the variance per step tends to $\mathbb E M_1^2$.
+The cross term $\mathbb E[(R_1-\mu)(h(Y_1)-h(Y_0))]$ vanishes: the difference is zero at rejection; on acceptance the symmetric density of $(Y_0,Y_1)$ exchanges its sign. Also, using stationarity and the Poisson equation,
+\[
+\mathbb E(h(Y_1)-h(Y_0))^2
+=2\langle h,(I-P)h\rangle_\nu=2\langle h,q-\mu\rangle_\nu.
+\]
+Therefore
+\[
+\mathbb E M_1^2=\mu(1-\mu)+2\langle h,q-\mu\rangle_\nu.
+\]
+It is strictly positive since $0<\mu<1$ and the added term is a squared increment expectation. The initial-state coupling transfers the variance limit to $Y_0=0$: the $L^2$ count discrepancy is bounded, so the difference of the two centered $L^2$ norms is also bounded. The stationary centered norm is $O(\sqrt n)$; the difference of variances is therefore $O(\sqrt n)$.
+\section{Elementary integration}
+Only $(a,b)$ contributes since $h=0$ below $a$; use $x=1-y$. Then
+\[
+2\langle h,q-\mu\rangle_\nu
+=\frac1b\int_a^b(x-\mu)
+\left\{\log\frac{x(1-x)}{ab}-\frac1x+\frac1b\right\}\,dx.
+\]
+The logarithm is symmetric under $x\mapsto1-x$, so its integral with the factor $x-\mu$ equals its integral without that factor multiplied by $1/2-\mu$. An elementary antiderivative gives
+\[
+\int_a^b\log\frac{x(1-x)}{ab}\,dx
+=2[b\log b-a\log a-l]-l\log(ab)
+=\log(b/a)-2l.
+\]
+The rational and constant terms contribute $-l+\mu\log(b/a)$ and $l(1/2-\mu)/b$, respectively. Combining proves the general formula.
+For the mean-optimal limiting threshold, Arlotto--Steele use $a=1-1/\sqrt2$, $b=1/\sqrt2$, $\mu=2-\sqrt2$, and $l=\sqrt2-1$. Here $b/a=1+\sqrt2$. Substitution yields
+\[
+\mu(1-\mu)+\frac{(1/2-\mu)l(-2+1/b)-l}{b}
+=11-8\sqrt2,
+\]
+and the logarithm term is $\log(1+\sqrt2)/\sqrt2$. This proves the closed form for the horizon-independent policy. The original paper's centered comparison in Section 8 says that the $L^2$ distance between the centered finite-horizon optimal count and the centered limiting-policy count is $o(\sqrt n)$. The centered $L^2$ norm of the latter divided by $\sqrt n$ tends to $\sqrt{V(a)}$; the difference of norms divided by $\sqrt n$ tends to zero, and squaring gives the finite-horizon variance limit. Their Proposition 3 and Theorem 1 use precisely this limiting-policy variance in the central limit theorem. Thus both conclusions follow.
+\section{Attribution and verification status}
+The optimal threshold, stationary uniform law, coalescent coupling, and transfer to the mean-optimal finite-horizon policy are due to Arlotto--Steele. The earlier related paper by Arlotto, Chen, Shepp and Steele, \emph{On-line selection of alternating subsequences from a random sample}, Journal of Applied Probability 48 (2011), 1114--1132, arXiv:\href{https://arxiv.org/abs/1105.1558}{1105.1558}, uses reflected differential equations for discounted value functions (equations (14)--(18)); this is an important precursor to the Poisson equation here. The contribution claimed provisionally is evaluation of the explicit variance and the general constant-threshold variance formula. Arlotto--Steele's later 2016 paper, \emph{A central limit theorem for temporally nonhomogeneous Markov chains with applications to dynamic programming}, Mathematics of Operations Research 41(4), 1448--1468, Theorem 4, proves the finite-horizon normal approximation with its own variance normalization, but does not supply this exact constant in the directly inspected theorem and application.
+Indexed literature queries on December 25, 2026 using author names, title, closed form, asymptotic variance, numerical value $0.309516$, and targeted LeftToSolve, GitHub and WorldResearchState domains yielded no exact evaluation. The direct predicted LeftToSolve page for arXiv 1212.1379 could not be retrieved through the search interface. This is not proof of priority; direct repository checks remain desirable. This document is an AI-assisted mathematical candidate pending independent cold audits, not an externally reviewed or Lean-verified proof.
+\end{document}

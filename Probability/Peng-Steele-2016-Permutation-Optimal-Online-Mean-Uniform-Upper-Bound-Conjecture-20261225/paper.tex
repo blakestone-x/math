@@ -1,0 +1,119 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The uniform upper-bound conjecture of Peng and Steele on optimal online selections from permutations}
+\author{Blake Stone\\AI-assisted mathematical candidate}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Peng and Steele (2016) showed that the optimal mean for online increasing selection from a uniform random permutation of length $n$ is $\sqrt{2n}+\frac16\log n+O(1)$, and explicitly conjectured that the residual is always negative. We prove the strict upper bound for every positive integer $n$ by showing the asymptotic potential is a strict Bellman supersolution beyond a small exact base range.
+\end{abstract}
+
+\begin{theorem}
+Let $s(n)$ be the maximum expected number of online selections into an increasing subsequence of a uniform random permutation of $[n]$, with known $n$. Then for every positive integer $n$,
+\[
+s(n)<\sqrt{2n}+\frac16\log n .
+\]
+\end{theorem}
+
+\section{Source}
+Peichao Peng and J. Michael Steele, \emph{Sequential selection of a monotone subsequence from a random permutation}, Proceedings of the American Mathematical Society 144 (2016), 4973--4982, Theorem 1, establish the two-term asymptotic expansion. The conjecture appears directly after equation (23), Section 6, page 4981 of the \href{https://faculty.wharton.upenn.edu/wp-content/uploads/2016/10/Peng-Steele-Sequential-Selection-1.pdf}{author PDF}. It predicts that the bounded residual in their asymptotic formula is negative for every positive integer. Their Proposition 5 bounds the Bellman defect of the corresponding approximation in absolute value by $O(n^{-3/2})$, without determining its sign. We prove negativity by explicit inequalities, extending their comparison method. The classical recurrence, the approximation, and the comparison framework are due to the prior literature.
+
+\section{Bellman recursion and exact base range}
+Conditional on $k$ unseen admissible elements, strictly above the last selected value, the next admissible element has uniform rank $j\in[k]$. Ignoring inadmissible offers, rejection leaves $k-1$ admissible elements and acceptance leaves $k-j$ while earning one reward. The remaining relative order stays uniform. Consequently
+\[
+s(0)=0,\qquad s(k)=\frac1k\sum_{j=1}^k\max\{s(k-1),1+s(k-j)\}.
+\]
+This is the known recursion in the source (equations (7)--(8)). Define $f(0)=0$ and $f(n)=\sqrt{2n}+\frac16\log n$ for $n\ge1$. The first eight values of $s$ computed by this exact rational recursion are
+\[
+\begin{array}{c|rrrrrrrr}
+n&1&2&3&4&5&6&7&8\\\hline
+s(n)&1&3/2&2&19/8&109/40&731/240&5599/1680&605/168 .
+\end{array}
+\]
+Each satisfies $s(n)^2<2n$ by integer multiplication, so $s(n)<f(n)$ throughout the base range.
+
+\section{A strict supersolution}
+For an integer $n\ge8$, put $A=\sqrt{2n}\ge4$ and define the gain
+\[
+H_n=\sum_{j=0}^{n}\big(1-f(n)+f(n-j)\big)_+.
+\]
+We will prove $H_n<(n+1)(f(n+1)-f(n))$.
+
+Since $f$ increases, positive gains form an initial segment $j=0,\ldots,t-1$. The term at $j=n$ is negative. We may include a zero gain at the endpoint without changing $H_n$. To locate $t$, consider the continuous extension of $f$ on positive arguments and its gain function on $x\in[0,n)$:
+\[
+D(x)=1-\left[A-\sqrt{A^2-2x}\right]-\frac16\log\frac{n}{n-x}.
+\]
+This function decreases strictly from one to minus infinity. Its unique zero $x_*$ obeys $x_*\le A$ because $A-\sqrt{A^2-2x}\ge x/A$, and the log contribution is nonnegative. Also $x_*\ge A-2$: at $x=A-2$,
+\[
+\sqrt{A^2-2A+4}\ge A-1+1/A
+\]
+by squaring (the right side is positive and its square is at most the radicand for $A\ge4$). Hence the square-root drop is at most $1-1/A$. The logarithmic drop is at most
+\[
+\frac16\cdot\frac{2(A-2)}{A^2-2A+4}\le1/A
+\]
+using $-\log(1-u)\le u/(1-u)$ for $0\le u<1$, and direct multiplication. So $D(A-2)\ge0$. Counting integer ranks in the positive interval, including a possible endpoint tie, gives
+\[
+A-2\le t\le A+1 .
+\]
+
+For $0\le j<t$ we have $j<n$ and the elementary inequalities
+\[
+1-\sqrt{1-u}\ge u/2+u^2/8,\qquad -\log(1-u)\ge u
+\quad(0\le u<1)
+\]
+give
+\[
+f(n)-f(n-j)\ge\frac{j}{A}+\frac{j^2}{2A^3}+\frac{j}{3A^2}.
+\]
+By summation and the exact power-sum identities,
+\[
+H_n\le
+t-\frac{t(t-1)}{2A}-\frac{t(t-1)}{6A^2}
+-\frac{t(t-1)(2t-1)}{12A^3}.
+\]
+Set $r=t-A\in[-2,1]$. Expanding the polynomial upper bound yields exactly
+\[
+\frac A2+\frac16+
+\frac{-r^2/2-r/3+5/12}{A}
+-\frac{r^2-r}{6A^2}
+-\frac{6r^2-6r+1}{12A^2}
+-\frac{r(r-1)(2r-1)}{12A^3}.
+\]
+Completing squares gives $-r^2/2-r/3+5/12\le17/36$, $r^2-r\ge-1/4$ and $6r^2-6r+1\ge-1/2$. Moreover $r(r-1)(2r-1)\ge-30$ on $[-2,1]$: for $r\le0$ the absolute value of this negative product is at most $2\cdot3\cdot5=30$, and for $r\in[0,1]$ its absolute value is at most one. Therefore
+\[
+H_n\le\frac A2+\frac16+\frac{17}{36A}
++\frac1{12A^2}+\frac{5}{2A^3}.
+\]
+
+On the other hand, for $u\ge0$ we have $\sqrt{1+u}\ge1+u/2-u^2/8$ and $\log(1+u)\ge u-u^2/2$ (e.g., successive integrations of derivative bounds, or differentiation of the differences). Thus
+\[
+f(n+1)-f(n)\ge\frac1A-\frac1{2A^3}
++\frac1{3A^2}-\frac1{3A^4}.
+\]
+Multiplying by $n+1=A^2/2+1$ gives
+\[
+(n+1)(f(n+1)-f(n))\ge
+\frac A2+\frac16+\frac{3}{4A}
++\frac1{6A^2}-\frac1{2A^3}-\frac1{3A^4}.
+\]
+The difference of the latter lower bound and the former upper bound is
+\[
+\frac{5}{18A}+\frac1{12A^2}-\frac3{A^3}-\frac1{3A^4}>0
+\quad (A\ge4).
+\]
+Indeed multiplying by $A$ and dropping its positive second term leaves at least $5/18-3/16-1/192>0$. This proves the strict supersolution inequality.
+
+\section{Induction}
+If $s(k)\le f(k)$ for every $k\le n$, then monotonicity of the Bellman maximum in each argument implies
+\[
+s(n+1)\le\frac1{n+1}\sum_{j=0}^n
+\max\{f(n),1+f(n-j)\}
+=f(n)+\frac{H_n}{n+1}<f(n+1).
+\]
+The exact base range and the strict supersolution complete the induction. All bounds hold for every $n\ge8$ without numerical approximation.
+
+\section{Prior and status}
+Peng--Steele's original mean expansion and stability argument are essential prior art; we claim only the strict all-$n$ bound conjectured in their Section 6. Indexed literature searches on December 25, 2026 for the source title, author names, negative residual, uniform upper bound, and WorldResearchState/LeftToSolve matches returned the open conjecture in the source and no exact resolution. Priority is provisional, and the manuscript awaits independent cold mathematical audits. This is not a Lean-verified or externally peer-reviewed result.
+\end{document}

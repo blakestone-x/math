@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\title{A central limit theorem for optimal online increasing subsequence selection from a random permutation}
+\author{Blake Stone\\AI-assisted mathematical candidate}
+\date{December 25, 2026}
+\setlength{\textwidth}{6.8in}\setlength{\oddsidemargin}{-0.15in}\setlength{\evensidemargin}{-0.15in}\setlength{\emergencystretch}{2em}
+\begin{document}\sloppy
+\maketitle
+\begin{abstract}
+Arlotto, Nguyen and Steele (2015, Section 11) ask how much of their central limit theorem for optimal online increasing selections of iid continuous observations extends to uniform random permutations. Peng and Steele (2016) subsequently obtain the sharper permutation mean expansion $\sqrt{2n}+\frac16\log n+O(1)$. We establish the corresponding leading variance $\sqrt{2n}/3$ and Gaussian limit, with the same first-order fluctuation normalization as the iid model. Our proof uses the known summably accurate approximate Bellman solution as a potential for martingale fluctuations and controls the cumulative loss relative to its greedy policy.
+\end{abstract}
+\section{Statement and source}
+Let $\pi$ be a uniform permutation of $[n]=\{1,\ldots,n\}$, shown in its random order one value at a time. The observer knows $n$ and all values previously shown. The decision to select each new value for an increasing subsequence is irrevocable. Let $L_n$ be the count under any mean-optimal policy, and $v(n)=\E L_n$. We allow arbitrary tie breaking.
+
+\begin{theorem}
+For every sequence of mean-optimal policies for uniform random permutations,
+\[
+\operatorname{Var}L_n\sim\frac{\sqrt{2n}}3,\qquad
+\frac{\sqrt3(L_n-\sqrt{2n})}{(2n)^{1/4}}
+\ \Longrightarrow\ N(0,1).
+\]
+The same central limit theorem holds centered by $v(n)$.
+\end{theorem}
+
+This answers the principal Gaussian-limit and first-order variance questions in Section 11, page 3621, of Arlotto, Nguyen and Steele, \emph{Optimal online selection of a monotone subsequence: a central limit theorem}, Stochastic Processes and their Applications 125 (2015), 3596--3622, DOI \href{https://doi.org/10.1016/j.spa.2015.03.009}{10.1016/j.spa.2015.03.009}, arXiv:\href{https://arxiv.org/abs/1408.6750}{1408.6750}. Their Theorem 1 concerns the iid continuous model; the concluding section explicitly raises the permutation analog and explains the lack of sufficient variance bounds. See the \href{https://people.duke.edu/~aa249/ArlottoNguyenSteele-MonotoneCLT-SPA-2015.pdf}{author PDF}, page 26. We do not claim their exact finite-$n$ upper/lower error bounds on variance extend verbatim.
+
+We use as published the 2016 mean theorem and summable Bellman approximation of Peichao Peng and J. Michael Steele, \emph{Sequential selection of a monotone subsequence from a random permutation}, Proceedings of the American Mathematical Society 144 (2016), 4973--4982, \href{https://faculty.wharton.upenn.edu/wp-content/uploads/2016/10/Peng-Steele-Sequential-Selection-1.pdf}{author PDF}. Their Theorem 1 and Proposition 5 respectively give the mean expansion and the uniform defect estimate needed below. No novelty is claimed for the mean.
+
+\section{One-dimensional decision process}
+When $k$ unseen values are admissible (strictly above the last accepted value), ignore all other values until the next admissible offer. Conditional on the full pre-offer history, the rank $J$ of that offer within the $k$ unseen admissible values is uniform on $\{1,\ldots,k\}$. Rejection replaces $k$ by $k-1$, while acceptance earns one selection and replaces $k$ by $k-J$: all unseen values at most the accepted one become inadmissible. The remaining unseen admissible relative order stays uniform. The number of skipped inadmissible values may be revealed before the decision; conditioning on that number and those identities leaves the first admissible rank uniform by the exchange symmetry of the remaining admissible identities. At any actual decision, information about discarded values cannot alter the future optimal value for the remaining admissible set. Hence this compression gives the Bellman recursion
+\[
+v(0)=0,\qquad v(k)=\frac1k\sum_{j=1}^k
+\max\{v(k-1),1+v(k-j)\}.
+\]
+A mean-optimal policy must choose a maximizing action almost surely at every reached admissible decision, conditional on its full history. Otherwise a strictly improving continuation at a positive-probability suboptimal decision would increase its mean. The same statement holds with history-dependent random tie breaking; randomization is assumed independent of the unseen permutation conditional on revealed information. The state strictly decreases at every admissible decision; therefore each positive integer state is visited at most once. Pad the resulting compressed sequence by zero states and zero rewards to deterministic length $n$. Use the filtration before and after each compressed decision, including any skipped inadmissible observations and known randomizations as appropriate. Conditional on the past the next admissible rank is uniform, even if further skipped information is observed before acting; this suffices for all conditional averages below.
+
+\section{Summably accurate potential and regret}
+Define $f(0)=0$, $f(k)=\sqrt{2k}+\frac16\log k$ for $k\ge1$, and put
+\[
+d_k=f(k)-f(k-1),\qquad z_{k,j}=1+f(k-j)-f(k-1).
+\]
+The Peng--Steele estimates give constants $C_0,C_1$ with
+\[
+\sup_{k\ge0}|v(k)-f(k)|\le C_0,\qquad
+|\delta(k)|\le C_1 k^{-3/2}\quad(k\ge1),
+\qquad
+\delta(k)=-d_k+\frac1k\sum_{j=1}^k(z_{k,j})_+.
+\]
+Indeed their Proposition 5 is precisely the defect of this Bellman maximum for $k\ge2$, with their index $n=k-1$. For sufficiently large $k$, the omitted maximal rank $j=k$ has negative gain, so the maximum over their threshold range and the unrestricted maximum agree; any finitely many small $k$, including $1$, are absorbed by enlarging $C_1$. Their mean theorem gives the first bound, with the finite small-$k$ cases included. Set $\delta(0)=0$.
+
+Write $K_i$ for the state after decision $i$, $R_i$ for its reward, and
+\[
+B_i=R_i+f(K_i)-f(K_{i-1}).
+\]
+At pre-state $k=K_{i-1}>0$, this equals $-d_k+R_i z_{k,J_i}$. Let $r_i$ be the conditional expected loss relative to the $f$-greedy action:
+\[
+r_i=\E[(z_{k,J_i})_+-R_i z_{k,J_i}\mid\mathcal F_{i-1}]\ge0.
+\]
+Both quantities are zero after absorption. The conditional mean of $B_i$ is $\delta(k)-r_i$. This formula remains true for history-dependent optimal decisions with tie breaking, since the conditional current rank is uniform.
+Define $A=\sum_{i=1}^n r_i$ and $D=\sum_i\delta(K_{i-1})$. The strict decrease of the state gives $|D|\le C_1\sum_{k\ge1}k^{-3/2}=:C_2$ pathwise. Telescoping $B_i$, taking expectations, and using optimal continuation yields
+\[
+\E[A\mid\mathcal F_i]\ \text{for the remaining sum after time }i
+=f(K_i)-v(K_i)+\E\Big[\sum_{j>i}\delta(K_{j-1})\mid\mathcal F_i\Big]\le C_0+C_2.
+\]
+More explicitly the left side in this identity is $\E[\sum_{j>i}r_j\mid\mathcal F_i]$; in particular $\E A\le C_0+C_2$. This identity does not impose a deterministic tie-breaking policy.
+
+Whenever an optimal action accepts rank $j$, $v(k-1)-v(k-j)\le1$, hence $f(k-1)-f(k-j)\le1+2C_0$. As $f(k-1)-f(k-j)\ge\sqrt{2(k-1)}-\sqrt{2(k-j)}$ for $j<k$, and the same lower bound holds for $j=k$ since $f(0)=0$, we have $j\le C_3\sqrt k$ for an absolute constant enlarged to cover small $k$. Thus on actual accepted ranks, $z_{k,j}$ is uniformly bounded; elsewhere its positive part is at most one. Consequently $r_i$ is bounded above by a fixed constant. Since $r_i$ is previsible,
+\[
+\E A^2=\E\sum_i r_i^2+2\E\sum_i r_i\sum_{j>i}r_j
+\le(C_4+2(C_0+C_2))\E A=O(1).
+\]
+This uses the conditional future bound at time $i$. The cumulative predictable defect $D-A$ is therefore bounded in $L^2$, uniformly in $n$ and all mean-optimal policies.
+
+\section{Conditional quadratic variation}
+Let $t(k)=|\{j:z_{k,j}>0\}|$ and $q_g(k)=t(k)/k$ for $k\ge1$, zero for $k=0$. The threshold is consecutive because $f$ is increasing. A Taylor estimate uniform over $j\le C\sqrt k$ gives
+\[
+d_k=O(k^{-1/2}),\quad
+z_{k,j}=1-\frac{j-1}{\sqrt{2k}}+O(k^{-1/2}),
+\quad t(k)=\sqrt{2k}+O(1).
+\]
+The last assertion follows since $z_{k,j}$ decreases, the expansion locates its zero within a constant number of ranks, and the elementary square-root lower bound already gives $t(k)=O(\sqrt k)$. The expansion is valid for all sufficiently large $k$ since $k-j\ge k/2$ for $j=O(\sqrt k)$; small $k$ only modify constants.
+
+For the hypothetical greedy $f$-action the conditional uncentered second moment of $B_i$ equals
+\[
+d_k^2+\frac1k\sum_{j\le t(k)}(z_{k,j}^2-2d_k z_{k,j})
+=\frac{q_g(k)}3+O(k^{-1}).
+\]
+Indeed the squared term after summation has leading value $\frac{1}{k}\sum_{j=1}^{t(k)}(1-(j-1)/\sqrt{2k})^2=t(k)/(3k)+O(k^{-1})$ by the identities for sums of integers and their squares. The uniform approximation of the summand contributes $O(t(k)k^{-3/2})=O(k^{-1})$, and the remaining terms are also $O(k^{-1})$.
+
+For the actual decision its second moment differs from the greedy moment by at most $C r_i$, since a mismatch on rank $j$ changes $B_i^2$ by $|z_{k,j}^2-2d_k z_{k,j}|\le C |z_{k,j}|$ on the union of either policy's acceptance set, where both $d_k,z_{k,j}$ are uniformly bounded. The expected mismatch weighted by $|z_{k,j}|$ is exactly $r_i$ (ties at zero contribute nothing). All possible accepted ranks of either policy lie within $C\sqrt k$, so $\E[B_i\mid\mathcal F_{i-1}]=O(k^{-1/2})$. Put
+\[
+X_i=B_i-\E[B_i\mid\mathcal F_{i-1}],\qquad
+Q_n=\sum_i\E[X_i^2\mid\mathcal F_{i-1}],\qquad
+G_n=\sum_i q_g(K_{i-1}).
+\]
+We obtain the pathwise estimate
+\[
+|Q_n-G_n/3|\le C(1+\log(n+1)+A).
+\]
+In particular $G_n\le C\sum_{k=1}^n k^{-1/2}=O(\sqrt n)$ and $\E Q_n=O(\sqrt n)$. All $X_i$ are uniformly bounded.
+
+\section{Occupation estimate and limit theorem}
+Write $p_i=\E[R_i\mid\mathcal F_{i-1}]$. At state $k>0$, every two consecutive gains $z_{k,j}$ are separated by at least $1/\sqrt{2k}$: this follows from the square-root difference, with the increasing logarithm term only increasing the separation, and $f(1)-f(0)=\sqrt2$. Hence for any $\epsilon>0$ at most $1+2\epsilon\sqrt{2k}$ ranks have $|z_{k,j}|\le\epsilon$. In mismatches outside this band the expected mismatch probability is at most $r_i/\epsilon$. Summing and using strict state decrease,
+\[
+\left|\sum_i p_i-G_n\right|
+\le A/\epsilon+C\epsilon\sqrt n+C(1+\log(n+1)).
+\]
+Choosing $\epsilon=n^{-1/4}$ gives an $L^1$ error $O(n^{1/4}+\log(n+1))$. This argument includes arbitrary tie breaking.
+
+The exact telescoping identity is
+\[
+L_n=f(n)+\sum_i X_i+D-A.
+\]
+Orthogonal martingale increments give $\E(\sum_i X_i)^2=\E Q_n=O(\sqrt n)$, and the drift has bounded $L^2$ norm. Consequently $L_n/\sqrt{2n}\to1$ in $L^2$. Separately, $\sum_i(R_i-p_i)$ is a bounded martingale with variance at most $\E\sum_i p_i=\E L_n=O(\sqrt n)$, so $\sum_i p_i/\sqrt{2n}\to1$ in $L^2$. The mismatch estimate proves $G_n/\sqrt{2n}\to1$ in $L^1$. The bound for $Q_n-G_n/3$ then gives
+\[
+Q_n/(\sqrt{2n}/3)\to1\quad\text{in }L^1.
+\]
+Apply the scalar martingale-array central limit theorem (conditional Lindeberg and convergence in probability of the predictable quadratic variation suffice), to $X_i/\sqrt{\sqrt{2n}/3}$. Conditional Lindeberg holds trivially because all increments are bounded before normalization, which tends to infinity. Thus the normalized sum converges in law to $N(0,1)$. The bounded $L^2$ drift and $f(n)-\sqrt{2n}=O(\log n)$ are negligible at scale $n^{1/4}$, proving the asserted CLT. The centered-by-mean version follows from the same mean expansion.
+For the variance, $\operatorname{Var}(\sum_i X_i)=\E Q_n\sim\sqrt{2n}/3$ by $L^1$ convergence. The centered $L^2$ norm of $D-A$ is $O(1)$; its effect on the variance is at most $O(n^{1/4})+O(1)$ by Cauchy--Schwarz. This establishes the claimed leading variance independently of convergence in distribution.
+
+\section{Prior and limitations}
+The underlying exact Bellman recursion is classical (Baer--Brock, 1968; Peng--Steele, 2016). The mean expansion, explicit approximate potential and summable one-step defect are precisely Peng--Steele's results. The 2015 question is resolved here in its leading variance and Gaussian-limit aspects. The new argument is the use of that approximate potential for the martingale, the bounded accumulated predictable regret under mean-optimal decisions, and occupation control by counting near-neutral ranks. No new optimal mean estimate, second-order variance expansion, or exact finite-$n$ variance-error bound is claimed. The PDE or continuous-iid methods are not used; the proof is for sampling without replacement from a known permutation.
+
+Indexed searches on December 25, 2026 using the two papers' author names, random permutation, online increasing/monotone subsequence, variance, central limit theorem, and targeted WorldResearchState and LeftToSolve domains returned the 2015 iid CLT and 2016 permutation mean paper but no identical without-replacement CLT. This is provisional rather than an exhaustive priority certification. No external peer review or Lean formalization is claimed. This manuscript is an AI-assisted candidate pending independent cold mathematical audits.
+\end{document}

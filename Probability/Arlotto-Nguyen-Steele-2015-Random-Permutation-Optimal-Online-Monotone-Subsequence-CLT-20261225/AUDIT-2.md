@@ -1,0 +1,15 @@
+# Independent deep cold mathematical audit — PASS
+
+Exact file Arlotto-Nguyen-Steele-2015-Random-Permutation-Optimal-Online-Monotone-Subsequence-CLT-Review-20261225.tex, 13,115 UTF-8 bytes, SHA256 c6b14e9189ed7ae50801dea50a58c6d7ea0306e3275ed3854d522ce400b15852.
+
+Direct 2015 author PDF p.3621 §11 lines2758–2777 explicitly asks permutation analog of Theorem1, notes leading mean known but variance bounds CLT remote. The 2016 Peng–Steele source Proposition5 and Theorem1 give exactly the summable absolute Bellman defect and bounded mean approximation; theorem conditions aligned.
+
+Compressed admissible-value chain is valid: conditioned on full past, order of unseen remaining admissible ranks uniform, including when conditioning on skipped inadmissibles before next rank (exchangeability of their order relative to eligible values); rejection k−1, acceptance k−J. Optimal action must maximize continuation locally, even with random tie breaking, and conditional future optimum v(k) at reached states. Strict state decrease visits each positive integer at most once; pad with zeros. No consumption/time-state issue because observer eventually sees all n cards, skipped values unavailable but irrelevant.
+
+Potential increment B=R+f(K')−f(K)=−d_k+Rz_{k,J}, E B=δ(k)−r_i with nonnegative f-greedy regret weighted by |z|. Pathwise δ sum bounded from summability. Conditional remaining regret expectation equals f(K_i)−v(K_i)+E future δ, bounded uniformly by C0+C2; manuscript disambiguates remaining sum notation. At accepted ranks v-drop≤1, f-drop≤1+2C0 implies j≤C√k and bounded z; greedy z positive bounded, d_k bounded, so r_i bounded. Then E A²≤C E A via conditional future regret and previsibility, uniform O(1). This is decisive and valid (no unproved pathwise regret bound).
+
+Greedy gain Taylor uniform j≤C√k including threshold t(k)=√(2k)+O(1) and squared sum via elementary power sums gives E B_g²=q_g/3+O(1/k). Mismatch effect exactly weighted |z²−2dz|≤C|z| on union acceptances; its conditional expectation ≤Cr. The actual mean O(k^-1/2) follows from accepted-rank support and bounded gain, hence squared mean O(k^-1). Summing over strictly decreasing k gives |Q−G/3|≤C(1+log n+A). Mart increments uniformly bounded.
+
+Near-zero gain band at most 1+2ε√(2k) by global spacing≥1/√(2k), including f(1)−f(0); outside band mismatch probability≤r/ε. Summed difference of actual acceptance propensities and G bounded A/ε+Cε√n+C log n, choosing n^-1/4 yields o(√n) in L¹. Telescoping with bounded L² predictable drift and E Q=O(√n) gives L_n/√(2n)→1 L². Counting martingale variance≤E L_n=O(√n) transfers to acceptance propensity sum; G/√(2n)→1 L¹ and Q/(√(2n)/3)→1 L¹. Bounded increments yield conditional Lindeberg, scalar martingale-array CLT applies. Drift and mean log correction negligible at n^1/4, and variance separately from E Q plus centered drift cross term O(n^1/4), not inferred from distributional convergence. Valid for arbitrary optimal tie breaking. 
+
+No mathematical gap located. Scope accurate: leading variance and Gaussian limit, not the exact finite-n iid error estimates. Priority provisional, external and Lean review unclaimed.

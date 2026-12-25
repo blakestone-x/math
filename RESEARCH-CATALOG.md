@@ -10,9 +10,49 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: ranked selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
-## [Distinct patterns in random permutations: exact mean, variance and joint Poisson-product limit](Discrete-Mathematics/Borras-Serrano-Distinct-Random-Permutation-Patterns-Exact-Poisson-Product-Limit-20261225/README.md)
+## [Arlotto–Steele 2014: exact asymptotic variance for optimal online alternating subsequences](Probability/Arlotto-Steele-2014-Online-Alternating-Subsequence-Exact-CLT-Variance-20261225/README.md)
 
 **Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate full answer to original closed-form variance question: 11−8√2+log(1+√2)/√2≈0.30951674115547. Reflected Poisson-equation method and centered finite-horizon L² transfer from prior source. All constant thresholds formula also given; no new claim on prior CLT itself.
+
+[Manuscript PDF](Probability/Arlotto-Steele-2014-Online-Alternating-Subsequence-Exact-CLT-Variance-20261225/paper.pdf) · [Audit 1](Probability/Arlotto-Steele-2014-Online-Alternating-Subsequence-Exact-CLT-Variance-20261225/AUDIT-1.md) · [Audit 2](Probability/Arlotto-Steele-2014-Online-Alternating-Subsequence-Exact-CLT-Variance-20261225/AUDIT-2.md)
+
+## [Exact diffusive rank-contrast subspace for moving Voronoi cells](Probability/Xia-Shi-Wen-Dynamic-Voronoi-Full-Diffusive-Rank-Contrast-Subspace-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate multiscale extension: every zero-sum fixed rank contrast diffusive even d1 Brownian, integrable covariance via first/second projection cancellation, SPD diffusion matrix; transient full vector SPD. Cross normalized covariance vanishes but independence not asserted. Depends on previously audited stable mobility theorem.
+
+[Manuscript PDF](Probability/Xia-Shi-Wen-Dynamic-Voronoi-Full-Diffusive-Rank-Contrast-Subspace-20261225/paper.pdf) · [Audit 1](Probability/Xia-Shi-Wen-Dynamic-Voronoi-Full-Diffusive-Rank-Contrast-Subspace-20261225/AUDIT-1.md) · [Audit 2](Probability/Xia-Shi-Wen-Dynamic-Voronoi-Full-Diffusive-Rank-Contrast-Subspace-20261225/AUDIT-2.md)
+
+## [Peng–Steele 2016: strict uniform upper bound conjecture](Probability/Peng-Steele-2016-Permutation-Optimal-Online-Mean-Uniform-Upper-Bound-Conjecture-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate complete all-n negative residual result s(n)<√(2n)+(log n)/6, exact rational base and strict Bellman supersolution. Original two-term expansion, comparison method, and cutoff Remark7 prior credited.
+
+[Manuscript PDF](Probability/Peng-Steele-2016-Permutation-Optimal-Online-Mean-Uniform-Upper-Bound-Conjecture-20261225/paper.pdf) · [Audit 1](Probability/Peng-Steele-2016-Permutation-Optimal-Online-Mean-Uniform-Upper-Bound-Conjecture-20261225/AUDIT-1.md) · [Audit 2](Probability/Peng-Steele-2016-Permutation-Optimal-Online-Mean-Uniform-Upper-Bound-Conjecture-20261225/AUDIT-2.md)
+
+## [Arlotto–Nguyen–Steele 2015: optimal online increasing subsequence CLT for random permutations](Probability/Arlotto-Nguyen-Steele-2015-Random-Permutation-Optimal-Online-Monotone-Subsequence-CLT-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate answer to permutation analogue open question: variance∼√(2n)/3 and Gaussian fluctuations for mean-optimal policies, via exact admissible-rank recursion, summable approximate potential defect, bounded cumulative predictable regret and martingale variance. Prior iid CLT and Peng–Steele mean expansion credited.
+
+[Manuscript PDF](Probability/Arlotto-Nguyen-Steele-2015-Random-Permutation-Optimal-Online-Monotone-Subsequence-CLT-20261225/paper.pdf) · [Audit 1](Probability/Arlotto-Nguyen-Steele-2015-Random-Permutation-Optimal-Online-Monotone-Subsequence-CLT-20261225/AUDIT-1.md) · [Audit 2](Probability/Arlotto-Nguyen-Steele-2015-Random-Permutation-Optimal-Online-Monotone-Subsequence-CLT-20261225/AUDIT-2.md)
+
+## [Mallows and Ewens descendant moments and heights: corollaries of prior local limits](Probability/Johnson-Schilling-Slivken-Mallows-Ewens-Limit-Descendant-Moment-and-Height-Corollaries-20261225/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate distinct corollary from He WRS-P003274 dated Dec4, credited as prior theorem (our local-limit paper rediscovery), plus Regan–Slivken thresholds: explicit finite-bias Mallows intensity, limiting finite mean iff β<0 but infinite second moment for all finite β, Ewens generation/height laws. No prelimit moments, priority provisional.
+
+[Manuscript PDF](Probability/Johnson-Schilling-Slivken-Mallows-Ewens-Limit-Descendant-Moment-and-Height-Corollaries-20261225/paper.pdf) · [Audit 1](Probability/Johnson-Schilling-Slivken-Mallows-Ewens-Limit-Descendant-Moment-and-Height-Corollaries-20261225/AUDIT-1.md) · [Audit 2](Probability/Johnson-Schilling-Slivken-Mallows-Ewens-Limit-Descendant-Moment-and-Height-Corollaries-20261225/AUDIT-2.md)
+
+## [Distinct patterns in random permutations: exact mean, variance and joint Poisson-product limit](Discrete-Mathematics/Borras-Serrano-Distinct-Random-Permutation-Patterns-Exact-Poisson-Product-Limit-20261225/README.md)
+
+**Status:** Earlier main results independently rediscovered: [He WRS-P008977-v1, Dec13](https://doi.org/10.5281/zenodo.25147476) proves exact mean, variance, all-length product and fixed-density means. Prospective distinct extension is only joint fixed-proportional-length law and mixed moments; priority provisional.
 
 Candidate full solution of historical v1 Section 4 expectation and distribution questions: E X_n∼e^-2 2^n; nondegenerate multiplicative Poisson limit with variance e^-4(e^(2/9)−1), joint for proportional pattern lengths. Authors already withdrew the false lower-bound paper Mar27 2026; no novelty on disproof. Announced corrected work not located; priority provisional. Prior deletion bonds and close-pair Poisson theorem credited.
 
@@ -36,7 +76,7 @@ Candidate affirmative full labeled-composition question via exact ordered renewa
 
 ## [Johnson–Schilling–Slivken Q6.3: exact uniform-child path length law](Probability/Johnson-Schilling-Slivken-Q63-Uniform-Child-Path-Exact-Length-Distribution-20261225/README.md)
 
-**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+**Status:** Independent rediscovery of original Q6.3; [Zixuan He, Dec3 WRS-P001693](https://doi.org/10.5281/zenodo.24766870) earlier full depth law; alternate/all-intensity formulation not claimed novel pending comparison.
 
 Candidate exact finite-dimensional integral PMF for uniform-child descent until leaf, every α, first coefficients and geometric tail. Independent alternate clock recursion and Mecke intensity mixture checks. No elementary named distribution or uniform-leaf claim.
 
@@ -52,7 +92,7 @@ Candidate generalization of Cayley profile, all critical nondegenerate finite of
 
 ## [Johnson–Schilling–Slivken Q6.5: Ewens and Mallows nonuniform-root local limits](Probability/Johnson-Schilling-Slivken-Q65-Ewens-Mallows-Nonuniform-Root-Local-Limits-20261225/README.md)
 
-**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+**Status:** Independent rediscovery; [Zixuan He, Dec4 WRS-P003274](https://doi.org/10.5281/zenodo.24807428) earlier exact and broader nonuniform limits. No new Q6.5 resolution claimed.
 
 Candidate local limit for every fixed positive Ewens parameter and diffuse near-uniform Mallows scaling, plus fixed q<1 divergence and q>1 parity obstruction to a full limit, drawing on credited HMV/MSV prior. No parity-subsequence characterization, no all scaling claim. Exact deterministic comparator interval endpoint annotated.
 
@@ -76,7 +116,7 @@ Candidate complete answer to Section 6: E D² finite iff α≤1−log(3)/2, incl
 
 ## [Chi–Pozdnyakov word games: finite support-graph characterization](Probability/Chi-Pozdnyakov-Word-Game-Finite-Support-Graph-Characterization-20261225/README.md)
 
-**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+**Status:** Independent rediscovery — [He WRS-P007278-v1 Dec10](https://doi.org/10.5281/zenodo.25068478) exact earlier full and stronger restricted-initial characterization. Prior result credited; no new full solve claimed. Core Lean lemma still mathematically checked.
 
 Candidate complete finite four-obstruction characterization of universal termination for full-support initial law (including stationarity), equivalently universal over initial laws. Polynomial graph checks, witnesses length ≤n+1. Restricted eligible words for a fixed non-full-support start remain separately open. Finite checker corroborates small support witness cases, not a general proof. The core one-step cut-descent lemma is [Lean 4.19.0 kernel-checked](Probability/Chi-Pozdnyakov-Word-Game-Finite-Support-Graph-Characterization-20261225/LineGraphCut.lean); not the full classification.
 

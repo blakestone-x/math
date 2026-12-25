@@ -1,0 +1,9 @@
+# Independent cold mathematical audit — PASS
+
+Exact Peng-Steele-2016-Permutation-Optimal-Online-Mean-Uniform-Upper-Bound-Conjecture-Review-20261225.tex, 6,532 UTF-8 bytes, SHA256 4144172765afd537c1d9aa507fcd372c00f8412cbcf1ac115812cec99f137d0f.
+
+Direct author PDF p.4981 Section6 after (23) explicitly conjectures negative bounded residual s(n)−√(2n)−(log n)/6 for all n and says their tools cannot confirm. Proposition5 gives a signed-unknown O(n^-3/2) Bellman defect. Source Remark7 already states the localization √(2n)−2≤x_n≤√(2n) with omitted details; current explicit proof of that cutoff is useful, but credit this stated prior bound if revising. Novelty is global strict Bellman-defect sign, not cutoff location alone.
+
+I recomputed exact base s(1..8) by integer factorial-denominator recursion: 1,3/2,2,19/8,109/40,731/240,5599/1680,605/168; each squared is <2n by exact integer comparison. Bellman monotonicity applies with f(0)=s(0)=0. For n≥8 A=√(2n)≥4, continuous gain D(x) strictly decreasing to −∞, upper x_*≤A, lower ≥A−2 by direct squared root and log inequality; integer gain count t∈[A−2,A+1] including optional endpoint tie (discrete terminal f(0) negative gain). Thus j<t<n and the one-sided sqrt/Taylor-log bounds apply.
+
+Expanded gain sum polynomial independently: constant A/2+1/6, 1/A coefficient −r²/2−r/3+5/12, A^-2 terms −(r²−r)/6−(6r²−6r+1)/12, A^-3 term −r(r−1)(2r−1)/12. Each completed-square and product bound as written valid on [−2,1]. Forward increment lower bound from √(1+u) and log(1+u) second-order inequalities multiplied by A²/2+1 gives exactly displayed coefficients. Subtraction leaves 5/(18A)+1/(12A²)−3/A³−1/(3A⁴)>0 since A≥4; lower bound after multiplication by A and discarding positive term is 5/18−3/16−1/192>0. Strict Bellman supersolution and induction therefore establish every n, no numerical uncertainty. No remaining math issue. Priority provisional and no formal/external review asserted.
