@@ -20,6 +20,13 @@ Other notable earlier candidates and the full catalog are retained below. The or
 
 ## Latest audited releases
 
+### Broader curvature, Ehrhart and joint parking theorems (December 25)
+
+- [Maximum resistance variance on smooth Riemannian manifolds](Graph-Theory/Devriendt-Martin-Gutierrez-Lambiotte-RGG-Manifold-Curvature-Extension-20261225/README.md) — Signed boundary mean curvature and closed-manifold scalar curvature exact support.
+- [All zero middle Ehrhart coefficients in unbounded nonpyramid dimension](Geometry/Nill-All-Zero-Middle-Ehrhart-Sharp-Top-Nonpyramid-Overlattice-20261225/README.md) — New overlattice family h*=1+(n−1)t+(k−1)n t^D and sharp top.
+- [Parking record count and stopped suffix path cross-scale independence](Probability/Pinsky-Parking-Record-Count-Stopped-Stable-Path-Joint-Independence-20261225/README.md) — Whole exact Markov path and killed stable process, LRT/Janson marginal priority credited.
+
+
 ### Geometric support, parking path and random-polytope threshold (December 25)
 
 - [Maximum resistance variance: convex-domain boundary and curvature localization](Graph-Theory/Devriendt-Martin-Gutierrez-Lambiotte-RGG-Maximum-Variance-Convex-Boundary-Curvature-20261225/README.md) — Actual support in dense geometric graphs: corner and smooth curvature refinements.
