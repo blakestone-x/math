@@ -1,5 +1,16 @@
 # Selected recent research highlights
 
+## December 25 — fixed-zero CP complexity, planar-product Max Cut, regular cubic voids and critical Ewens mappings (12:47 UTC)
+
+- [CP rank equals ordinary rank: exact square-factor recognition](Computer-Science/So-Xu-CP-Rank-Equals-Rank-Square-Factor-ETR-H10-20261225/README.md): ∃R-complete even positive definite rational CP inputs with supplied rational witness; rational decision equivalence to H10(Q), common real/rational field transfer and orthogonal rotation. Generic hardness prior credited, no unconditional undecidability.
+- [Planar base full strong P₂ Max Cut NP-completeness](Graph-Theory/Diester-et-al-Planar-Base-Strong-P2-MaxCut-NP-Complete-20261225/README.md): exact 12m+n−τ(H) formula with planar cubic core, planar base max degree6 and trivial ordinary MaxCut. Earlier unrestricted hardness credited; cactus and all path lengths not claimed.
+- [A fixed C¹ strictly convex symmetric norm ball with cubic holes](Geometry/Edelsbrunner-Pach-C1-Strictly-Convex-Norm-Cubic-Voids-20261225/README.md): regular-curvature-free norm construction preserves robust cubic voids in every large finite arrangement; earlier nonsmooth symmetric construction and strict companion credited. No C∞ claim.
+- [Ewens random mapping all root regimes and critical stable bridge](Probability/Hansen-Jaworski-Ewens-Random-Mappings-Critical-Stable-Bridge-PD-20261225/README.md): exact conditional joint law, no intermediate one-parameter Poisson–Dirichlet under arbitrary root mixtures, explicit Beta(1,θ/2) law with root count O_P(√n), not a fixed high-probability deterministic cap. Previous uniform/supercritical cases credited.
+- [Actual Lean CP weighted marker target assembly and extraction](Computer-Science/Shitov-Linear-Positive-Definite-CP-Rank-Excess-Field-Transfer-20261225/formal-marker-extraction/README.md): explicit source block Gram assembly and unconditional subtraction of 6s marker columns, supplied factor, author fresh wrapper and importer 18 standard reports. Full complexity reasoning remains prose.
+- [Independent public exact GPT exclusion theorem replay](Computer-Science/Lee-Wei-de-Wolf-Manna-Bhowmik-Pure-Antidistinguishability-Exact-PSD-Rank-20261225/formal-pure-dimension/independent-public-replay.md): full operational iff affine dimension+1, pure extreme attainment, 15 standard reports and identical author proof object reproduced from exact public source. Quantum PSD rank conversion separate.
+
+Four internally audited manuscripts, one genuine formal component, one independent public replay. Priority provisional; no external peer-review claim.
+
 ## December 25 — positive-definite CP rank complexity, exact pure-state theorem, cubic void geometry and inversion hierarchy (12:37 UTC)
 
 - [Linear-order reduction to positive-definite CP rank excess](Computer-Science/Shitov-Linear-Positive-Definite-CP-Rank-Excess-Field-Transfer-20261225/README.md): exact preservation of nonnegative rank as CP-rank excess, explicit rational Gram witness, common real/rational rank transfer and conditional rational decision equivalence. Shitov's original generic CP hardness and C4 gadget credited; no unconditional H10 claim.
