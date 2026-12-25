@@ -10,6 +10,20 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: ranked selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
+## [Kaibel–Pokutta antipodal defects: exact dimension-nine defect-three example and eventual fixed-defect classification](Geometry/Kaibel-Pokutta-Dimension9-Defect3-Fixed-Defect-Classification-20261225/README.md)
+
+**Status:** Candidate theorem; independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate exact missing defect-three construction in dimension 9 (606 simplex facets, six antipodal pairs), rigorous planar Gale-slack criterion and integer certificate. Combined with existing free-sum theorem, every fixed defect 0 or ≥2 occurs in all sufficiently high dimensions, while defect1 impossible. Does not classify all dimension-defect pairs or prove antipode-free existence.
+
+[Manuscript PDF](Geometry/Kaibel-Pokutta-Dimension9-Defect3-Fixed-Defect-Classification-20261225/paper.pdf) · [Audit 1](Geometry/Kaibel-Pokutta-Dimension9-Defect3-Fixed-Defect-Classification-20261225/AUDIT-1.md) · [Audit 2](Geometry/Kaibel-Pokutta-Dimension9-Defect3-Fixed-Defect-Classification-20261225/AUDIT-2.md) · [Exact integer checker](Geometry/Kaibel-Pokutta-Dimension9-Defect3-Fixed-Defect-Classification-20261225/checker.py)
+
+## [Akbari–Oboudi distinct-root conjecture and general hitting-set lower bounds — fully Lean-checked statements](Graph-Theory/Akbari-Oboudi-Alikhani-Hitting-Set-Distinct-Root-Conjecture-20261225/formal/README.md)
+
+Actual Lean/Mathlib verifies both stated general distinct-root lower bounds, actual complex polynomial roots with deduplication, edge-cover polynomial (named conjecture), ordinary domination and total domination lower-bound consequences. Sharpness examples not separately formalized; external novelty and peer review remain distinct.
+
+[General theorem Lean](Graph-Theory/Akbari-Oboudi-Alikhani-Hitting-Set-Distinct-Root-Conjecture-20261225/formal/HittingSetDistinctRoots.lean) · [Graph consequences Lean](Graph-Theory/Akbari-Oboudi-Alikhani-Hitting-Set-Distinct-Root-Conjecture-20261225/formal/HittingSetGraphConsequences.lean) · [Receipt](Graph-Theory/Akbari-Oboudi-Alikhani-Hitting-Set-Distinct-Root-Conjecture-20261225/formal/LEAN-RECEIPT.md)
+
 ## [Chapman–Liu–Ma–Zhang Conjecture 5.9: unbounded-gap counterexample family and exact catenary degree algorithms](Algebra/Chapman-Liu-Ma-Zhang-Conjecture59-Catenary-Degree-Disproof-High-Exponent-20261225/README.md)
 
 **Status:** Candidate theorem; independent internal mathematical reviews passed; external review and research priority unconfirmed.
