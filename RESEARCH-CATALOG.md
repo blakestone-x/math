@@ -10,6 +10,22 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: ranked selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
+## [Exact dynamic Poisson–Voronoi temporal covariance and memory transition](Probability/Xia-Shi-Wen-Dynamic-Poisson-Voronoi-Exact-Temporal-Covariance-and-Memory-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate answer to Xia–Shi–Wen §VI-E/Remark 3(4) for tagged independent Brownian nuclei: all fixed ranks share the exact leading covariance λ^-3(4πt)^(-d/2), with quantitative error and exact finite-time formulas; complete monotonicity, time-average variance, reversible FCLT d≥3. Symmetric stable correlation extension. Not all mobility models or all source questions.
+
+[Manuscript PDF](Probability/Xia-Shi-Wen-Dynamic-Poisson-Voronoi-Exact-Temporal-Covariance-and-Memory-20261224/paper.pdf) · [Audit 1](Probability/Xia-Shi-Wen-Dynamic-Poisson-Voronoi-Exact-Temporal-Covariance-and-Memory-20261224/AUDIT-1.md) · [Audit 2](Probability/Xia-Shi-Wen-Dynamic-Poisson-Voronoi-Exact-Temporal-Covariance-and-Memory-20261224/AUDIT-2.md)
+
+## [Mobile Voronoi fluctuations: non-Gaussian mixture in d=1 and critical Gaussian FCLT in d=2](Probability/Xia-Shi-Wen-Dynamic-Poisson-Voronoi-Low-Dimension-NonGaussian-Mixture-and-Critical-FCLT-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate full annealed joint functional limit for one-dimensional time-integrated tagged-cell volume, nonconstant conditional Gaussian covariance with Brownian tag, and d=2 critical Brownian FCLT at √(TlogT), variance λ^-3/(2π). Fixed-observer classical occupation limits credited; no fixed-tag quenched claim.
+
+[Manuscript PDF](Probability/Xia-Shi-Wen-Dynamic-Poisson-Voronoi-Low-Dimension-NonGaussian-Mixture-and-Critical-FCLT-20261224/paper.pdf) · [Audit 1](Probability/Xia-Shi-Wen-Dynamic-Poisson-Voronoi-Low-Dimension-NonGaussian-Mixture-and-Critical-FCLT-20261224/AUDIT-1.md) · [Audit 2](Probability/Xia-Shi-Wen-Dynamic-Poisson-Voronoi-Low-Dimension-NonGaussian-Mixture-and-Critical-FCLT-20261224/AUDIT-2.md)
+
 ## [Empirical variational limit and Cheeger groundstate shape law](Geometry/Cheeger-Cartesian-Powers-Empirical-Variational-Limit-Groundstate-Shape-Entropy-20261224/README.md)
 
 **Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
