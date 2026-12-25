@@ -1,5 +1,11 @@
 # Full research catalog — Blake Stone
 
+### Joint parking laws and Feigenbaum spectral refinement (December 25)
+
+- [Pinsky parking permutations: record-count Rayleigh and suffix Weibull independence](Probability/Pinsky-Parking-Permutations-Record-Count-Joint-Rayleigh-Weibull-20261225/README.md) — Exact record generating function, both limit laws jointly independent and all mixed moments.
+- [Feigenbaum graphs: signed uniform extremes and sharp spectral tails](Graph-Theory/Feigenbaum-Graphs-Two-Sided-Uniform-Extreme-Eigenvalues-Spectral-Tails-20261225/README.md) — Known single motif/spectral CDF/tree results credited; distinct all-k signed extrema and exact tails.
+
+
 ### Ehrhart conjecture and parking-permutation threshold (December 25)
 
 - [Nill Conjecture 1.8: all positive middle Ehrhart coefficient variants false](Geometry/Nill-Conjecture18-All-Positive-Middle-Ehrhart-Coefficients-Nonpyramid-Disproof-20261225/README.md) — Every fixed degree/index/positive coefficient has unbounded nonpyramid dimension; endpoints known.
