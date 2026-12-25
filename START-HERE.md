@@ -1,5 +1,20 @@
 # Selected recent research highlights
 
+## December 25 — sharp Metropolis envelope, quantum communication, fluctuation laws, and formal verification (11:39 UTC)
+
+- [Exact optimal relaxation-time envelope for geometric-resolvent Metropolis chains](Probability/Aldous-Cayley-Metropolis-Exact-Relaxation-Envelope-20261225/README.md): Sharp supremum all d-regular finite graphs, already sharp among finite Cayley graphs. Universal cover and exact tree spectral gap. Ferudun and He original clause results credited; no individual monotonicity.
+- [Smoothness classifies identity maximality in generalized probabilistic theories](Computer-Science/Heinosaari-Kerppo-GPT-Smoothness-Maximality-20261225/README.md): Negative answer to 2024 question: smooth state spaces have unique I₂ maximal, nonsmooth strictly convex spaces have none; no tensor-composition claim.
+- [Classical communication dimension and nested extension complexity](Computer-Science/Heinosaari-Kerppo-Leppajarvi-Nested-Communication-Dimension-20261225/README.md): Exact restricted-preparation operational identity, noisy-qubit logarithmic bound, rank Θ(log n) for 2024 circle family. The 2020 conjecture and witness were already resolved; nested geometry and polygon lift priors credited.
+- [Optimal linear perturbation exponent for capped Schrödinger theory](Computer-Science/Malavolta-et-al-Capped-Schrodinger-Optimal-Linear-Robustness-20261225/README.md): Strengthens prior δ^(1/8) robustness to linear dependence, optimal exponent; general geometric-capacity transport divergence stability. No polylog dimension or hardware claim.
+- [Gaussian fluctuations for every mixed periodic monotone-avoidance subsequence](Combinatorics/Pinsky-Monotone-All-Mixed-Word-Gaussian-Fluctuations-20261225/README.md): Exact rational positive variance, CLT and linear variance, conditioned Dyck martingale and strong coupling. Strengthens mean theorem; alternating prior credited.
+- [Illumination distance with sharp leading ball coefficient](Geometry/Fukshansky-Discrete-Illumination-Covering-Radius-Sharp-Leading-20261225/README.md): Fixed location O(√(n log n)ρ) error, free translation O(√nρ), +9ρ at large radius. Any discrete bounded-cover set; no nonsmooth general conjecture.
+- [Max-stable stationary self-similar random sup-measure extensions](Probability/Lacaux-Samorodnitsky-Max-Stable-Sup-Measure-Extension-20261225/README.md): Preserves all prefix joint laws and spatial symmetries while enforcing max stability by radial intensity averaging. He ordinary extension is exact prior.
+- [Optimal bounded-width permutation scenarios](Combinatorics/Bouvel-Rossin-Bounded-Width-Optimal-Scenarios-20261225/README.md): exact leading constant in missing intermediate width regime; uniform optimal order, prior block strategy credited.
+- [Actual Aaronson joint-law Lean optimization and perturbation](Computer-Science/Aaronson-Separable-Mixed-States-Sharp-Distributional-Order-Gap-20261225/formal-joint-tv/README.md): author fresh builds both passed, strongest loss 2d−d² gives positive gap for every fixed e<1 as q grows; independent public replay pending, quantum derivation not formalized.
+- [Independent public-source even-sign rigidity Lean replay](Computer-Science/Bausch-Cubitt-All-Order-Doubly-Stochastic-Unital-Quantum-Divisibility-20261225/formal-even-sign/independent-public-replay.md): both source module and standalone importer EXIT0, 20 standard axiom reports, identical author/reviewer proof objects under pinned dependencies. Exact lemma only, not full hardness formalization.
+
+Eight internally audited manuscripts and actual formal components; external priority and peer review remain provisional.
+
 ## December 25 — sharp hidden-variable obstruction, Yule law, arbitrary-level stability and explicit universality (11:29 UTC)
 
 - [Classically correlated mixed states: exact order-dependence](Computer-Science/Aaronson-Separable-Mixed-States-Sharp-Distributional-Order-Gap-20261225/README.md): sharp TV gap in every dimension tends to one; genuinely mixed separable states with positive initial probabilities and fixed bipartition, full-rank robustness. Prior global literal matrix no-go credited.

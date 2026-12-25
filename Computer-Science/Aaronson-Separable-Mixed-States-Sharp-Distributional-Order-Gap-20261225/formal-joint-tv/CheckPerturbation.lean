@@ -1,0 +1,9 @@
+module
+public import AaronsonPerturbation
+
+#check AaronsonCap.perturbed_order_gap
+#check AaronsonCap.perturbedAB_distance_bound
+#check AaronsonCap.dominant_probability_cap
+#print axioms AaronsonCap.perturbed_order_gap
+#print axioms AaronsonCap.perturbedAB_distance_bound
+#print axioms AaronsonCap.dominant_probability_cap
