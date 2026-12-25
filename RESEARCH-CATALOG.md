@@ -10,6 +10,48 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: ranked selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
+## [Borga–Féray–Winkler: no linear-speed permuton LDP even with proper exponential growth](Combinatorics/Borga-Feray-Winkler-Proper-Growth-Permuton-LDP-Counterexample-20261225/README.md)
+
+**Status:** Candidate theorem or structural representation; independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate strengthened obstruction to linear-speed LDP with a permutation class having a genuine exponential growth rate 41616. He already disproved literal universal Open6 and gave a log-speed positive example; earlier negative example retained oscillating growth. The strengthened distinction, not first solution or all nonlinear speeds, is the contribution.
+
+[Manuscript PDF](Combinatorics/Borga-Feray-Winkler-Proper-Growth-Permuton-LDP-Counterexample-20261225/paper.pdf) · [Audit 1](Combinatorics/Borga-Feray-Winkler-Proper-Growth-Permuton-LDP-Counterexample-20261225/AUDIT-1.md) · [Audit 2](Combinatorics/Borga-Feray-Winkler-Proper-Growth-Permuton-LDP-Counterexample-20261225/AUDIT-2.md)
+
+## [Lundblad–Wagner tree-depth and terminal Wiener biases: explicit joint excursion Gaussian-mixture representation](Probability/Lundblad-Wagner-Explicit-Joint-Excursion-Mixture-Depth-Terminal-Wiener-20261225/README.md)
+
+**Status:** Candidate theorem or structural representation; independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate structural representation of the joint limiting law as an excursion-conditioned Gaussian mixture, with probabilistic coupling and full finite-variance proofs. He P012006-v1 already proves both conditioned-GW joint all-moment convergence and moment-determinate laws; those are independent rederivation, not new priority. No claim to first solve Remark 2.2, no preferential attachment claim.
+
+[Manuscript PDF](Probability/Lundblad-Wagner-Explicit-Joint-Excursion-Mixture-Depth-Terminal-Wiener-20261225/paper.pdf) · [Audit 1](Probability/Lundblad-Wagner-Explicit-Joint-Excursion-Mixture-Depth-Terminal-Wiener-20261225/AUDIT-1.md) · [Audit 2](Probability/Lundblad-Wagner-Explicit-Joint-Excursion-Mixture-Depth-Terminal-Wiener-20261225/AUDIT-2.md)
+
+## [Ejsmont 2016 Conjecture 5: full negative answer and non-singleton block classification](Probability/Ejsmont-Conjecture5-Centered-Quadratic-Invariance-Classification-20261225/README.md)
+
+**Status:** Candidate theorem or structural representation; independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate disproof in every allowed block-size regime, with exact Gaussian covariance classification when both blocks non-singleton and singleton nonnormal counterexamples. Independent blocks do not force coordinate independence; additional equal coordinate variances would restore it in the non-singleton regime. Prior Kagan–Letac iid and uncentered normal-characterization results credited. No full singleton classification.
+
+[Manuscript PDF](Probability/Ejsmont-Conjecture5-Centered-Quadratic-Invariance-Classification-20261225/paper.pdf) · [Audit 1](Probability/Ejsmont-Conjecture5-Centered-Quadratic-Invariance-Classification-20261225/AUDIT-1.md) · [Audit 2](Probability/Ejsmont-Conjecture5-Centered-Quadratic-Invariance-Classification-20261225/AUDIT-2.md)
+
+## [Random-walk convex hulls: all intrinsic-volume second-order and smooth third-order expansions](Geometry/Grebenkov-Lanoiselee-Majumdar-Random-Walk-Hull-All-Intrinsic-Volumes-Asymptotics-20261225/README.md)
+
+**Status:** Candidate theorem or structural representation; independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate two-term expansion of every intrinsic volume for arbitrary centered nonsingular absolutely continuous finite-fourth-moment increments, and explicit third term under Schwartz density. Original planar isotropic Gaussian coefficients recovered; Vysotsky–Zaporozhets exact formula credited. Nonsmooth radial densities not covered by third term, no joint max-position law.
+
+[Manuscript PDF](Geometry/Grebenkov-Lanoiselee-Majumdar-Random-Walk-Hull-All-Intrinsic-Volumes-Asymptotics-20261225/paper.pdf) · [Audit 1](Geometry/Grebenkov-Lanoiselee-Majumdar-Random-Walk-Hull-All-Intrinsic-Volumes-Asymptotics-20261225/AUDIT-1.md) · [Audit 2](Geometry/Grebenkov-Lanoiselee-Majumdar-Random-Walk-Hull-All-Intrinsic-Volumes-Asymptotics-20261225/AUDIT-2.md)
+
+## [Positive three-state QSO global regularity — actual Lean component](Probability/Mukhamedov-Embong-Positive-Three-State-QSO-Observable-Phase-Continuum-20261225/formal/README.md)
+
+Actual Lean 4.19.0 pinned Mathlib checks the genuine positive symmetric hereditary tensor, full deterministic global regularity, cubic Lyapunov decrease, noncentral preservation and exact normal form coefficient/remainder. Phase asymptotics and infinite path law remain mathematical.
+
+[Source](Probability/Mukhamedov-Embong-Positive-Three-State-QSO-Observable-Phase-Continuum-20261225/formal/QSO3Regularity.lean) · [Receipt](Probability/Mukhamedov-Embong-Positive-Three-State-QSO-Observable-Phase-Continuum-20261225/formal/LEAN-RECEIPT.md)
+
+## [Planar outer-normal reconstruction reader demonstration](Geometry/Abdallah-Merigot-Random-Normal-Reconstruction-Improved-Optimal-Planar-20261225/demo/README.md)
+
+A standard-library synthetic example of the previously published estimator; not a new theorem or hardware validation. [Runnable source](Geometry/Abdallah-Merigot-Random-Normal-Reconstruction-Improved-Optimal-Planar-20261225/demo/demo.py) · [Root test output](Geometry/Abdallah-Merigot-Random-Normal-Reconstruction-Improved-Optimal-Planar-20261225/demo/test-output.txt).
+
 ## [Chapman–Liu–Ma–Zhang: effective delta sets and length density for all congruence monoids](Algebra/Chapman-Liu-Ma-Zhang-All-Congruence-Monoids-Delta-Sets-Length-Density-20261225/README.md)
 
 **Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
