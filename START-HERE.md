@@ -13,6 +13,8 @@ A short, ranked reading guide for outside readers (snapshot 24 December 2026). T
 
 Further companions: [Torri critical exponential-tilt stable bridge phase](Probability/Torri-Critical-Exponential-Tilt-Poisson-Pinned-Stable-Regenerative-Bridges-20261224/README.md), [sharp critical index-one gap asymptotic, completing all polynomial-prefactor exponents](Probability/Torri-Critical-Index-One-Uniform-Reward-Sharp-Macroscopic-Gap-20261224/README.md), [critical random-copy root tree joint-degree fluctuations](Probability/Bjornberg-Mailler-Random-Copy-Critical-Joint-Degree-Half-Normal-Fluctuations-20261224/README.md).
 
+**Cheeger cube volume breakthrough candidate:** beyond the leading constant $2\pi\sqrt{N}$, the actual Euclidean unit-cube Cheeger optimizer has $|C_N|^{1/N}\to 2/e$. [Exact actual volume theorem](Geometry/Cheeger-Cartesian-Powers-Entropy-Continuity-Exact-Actual-Volume-Exponent-20261224/README.md) and [empirical variational limit and groundstate shape](Geometry/Cheeger-Cartesian-Powers-Empirical-Variational-Limit-Groundstate-Shape-Entropy-20261224/README.md), two independent internal audits each; finite-dimensional exact shape remains open.
+
 **Further stochastic-geometry flagship candidates (internal audits passed):**
 
 - [Graph-only root finding in all fixed dimensions](Probability/Brandenberger-Marcussen-Mossel-Sudan-Graph-Only-Root-Finding-All-Dimensions-20261224/README.md): graph adjacency suffices for fixed confidence sets, with polynomial confidence-size bounds in the stated asymptotic regime.

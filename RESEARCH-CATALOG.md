@@ -10,6 +10,22 @@ Independent, AI-assisted mathematical research, with public proof manuscripts, e
 
 **[Start here: ranked selected research results](START-HERE.md)** — an outside-reader shortlist with exact scope, verification levels, prior work, and immutable proof links.
 
+## [Empirical variational limit and Cheeger groundstate shape law](Geometry/Cheeger-Cartesian-Powers-Empirical-Variational-Limit-Groundstate-Shape-Entropy-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate full empirical-law variational limit for ambient block total variation, with exact lower/recovery costs, groundstate concentration and entropy envelope. All fixed p>1 and bounded Lipschitz domains; no finite-dimensional cube solution.
+
+[Manuscript PDF](Geometry/Cheeger-Cartesian-Powers-Empirical-Variational-Limit-Groundstate-Shape-Entropy-20261224/paper.pdf) · [Audit 1](Geometry/Cheeger-Cartesian-Powers-Empirical-Variational-Limit-Groundstate-Shape-Entropy-20261224/AUDIT-1.md) · [Audit 2](Geometry/Cheeger-Cartesian-Powers-Empirical-Variational-Limit-Groundstate-Shape-Entropy-20261224/AUDIT-2.md)
+
+## [Exact volume exponent of high-dimensional Cheeger sets](Geometry/Cheeger-Cartesian-Powers-Entropy-Continuity-Exact-Actual-Volume-Exponent-20261224/README.md)
+
+**Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
+
+Candidate entropy continuity theorem at product total-variation scale, and exact actual optimizer volume exponent: for Euclidean unit cubes |C_N|^(1/N)→2/e. All-p entropy continuity for exchangeable densities; no exact finite-dimensional cube shape.
+
+[Manuscript PDF](Geometry/Cheeger-Cartesian-Powers-Entropy-Continuity-Exact-Actual-Volume-Exponent-20261224/paper.pdf) · [Audit 1](Geometry/Cheeger-Cartesian-Powers-Entropy-Continuity-Exact-Actual-Volume-Exponent-20261224/AUDIT-1.md) · [Audit 2](Geometry/Cheeger-Cartesian-Powers-Entropy-Continuity-Exact-Actual-Volume-Exponent-20261224/AUDIT-2.md)
+
 ## [Graph-only root finding for online nearest-neighbor trees in every fixed dimension](Probability/Brandenberger-Marcussen-Mossel-Sudan-Graph-Only-Root-Finding-All-Dimensions-20261224/README.md)
 
 **Status:** Candidate theorem, independent internal mathematical reviews passed; external review and research priority unconfirmed.
