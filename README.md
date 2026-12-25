@@ -4,6 +4,36 @@
 
 Zixuan He, [WRS-P004124-v1, December 7, 2026](https://worldresearchstate.com/research/papers/WRS-P004124/v/1/), already establishes the core Rademacher eventual mean-volume theorem and individual proper-intrinsic-volume counterexamples. Our audited versions are independent rediscoveries on those overlapping conclusions. The all-linear-combination valuation and smoothness extensions remain distinct scope, provisional priority; no improved constants claimed. [Detailed source comparison](Geometry/Rademacher-Question1-Uniform-Eventual-Inclusion-Monotonicity-Random-Hull-Volume-20261225/PRIOR-ART.md).
 
+## December 25 — the list of open questions was attacked, and it did not hold (20:55 UTC)
+
+The [108 open questions outside mathematics](questions/) published on 17 December were
+tested against their own claim. All 52 entries called ready for computation were handed to
+parties other than their writers, who tried to obtain every artifact each checker names and
+run its first real step. Nineteen ran; 28 were stopped by the running machine's network,
+licence walls or memory; **two cannot be run by anyone** — one pins a package version its
+project never published, one depends on a competition that closed six weeks before the list
+appeared. Reading all 52 checkers for who returns the verdict showed the headline was
+wrong: on 11 a person decides and on 3 a scoring service holds the key, so **38, not 52**,
+are decided by a program. [STANDARD.md](questions/STANDARD.md) is now v1.3, with a sixth
+admission condition — **Run** — and a `decides` label.
+
+One question was already answered, in the repository it cites as its own source:
+[BUILT-01](questions/ANSWERED.md)'s partial bar was cleared sixteen times over by circuits
+NIST publishes, the best ten gates past the record the entry calls smallest known —
+verified here from the FIPS 197 definition on all 256 inputs, with a one-gate mutation
+rejected as a control.
+
+Two questions were then attacked for real and both bars fell: a verified
+**[$74,138.10](questions/attack/law01/README.md)** fall in household net income from a
+$1,000 pay rise, caused by the ACA premium tax credit ending at 400 per cent of the poverty
+guideline; and **[0.2369](questions/attack/past09/README.md)** against a 0.2431 record in
+cognate-reflex prediction — whose attack also found that the benchmark's test files contain
+every answer, and that its scoring package cannot detect a system that reads them.
+
+Full record: [CHECKPOINT-2026-12-25.md](questions/CHECKPOINT-2026-12-25.md),
+[CHECKERS.md](questions/CHECKERS.md), [attack/](questions/attack/). An AI-assisted research
+draft; the audit ran inside one session on one machine, so it is not replication.
+
 ## December 25 — Finite-perimeter covariance, robust PSD gap, joint hull laws and coverage phases (15:11 UTC)
 
 - [Finite-perimeter covariance extension and anisotropic common BV jumps](Probability/Krishnapur-Yogeshwaran-Finite-Perimeter-Covariance-BV-Jump-20261225/README.md): Resolves the stated finite-perimeter extension in the covariance-measure framework; anisotropic direction-dependent jump Gram formula, no CLT claim.
