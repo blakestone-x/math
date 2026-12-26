@@ -1,5 +1,13 @@
 # Recent highlights
 
+## December 26 — Longstanding bidisk conjecture, fixed-point forest exact laws and geometric energy control
+
+- [Fixed-point forests: exact random-leaf law, recurrence and local limits](Probability/Johnson-Schilling-Slivken-Fixed-Point-Forest-Q6-3-6-5-Exact-Leaf-Law-Recurrence-and-Local-Limits-20261226/README.md): Questions6.3/6.4: exact finite-dimensional integral law and scalar convolution hierarchy, one-ended recurrence and branching number1. Q6.5: all fixed Ewens θ and regular permuton weak-bias Mallows, fixed q<1 no locally finite limit, q>1 two exact shifted parity local-limit trees. Corrected deterministic shift map; source literal Claim3.7 radius-five counterexample, diffuse probabilistic limit remains valid.
+- [Hardy bidisk numerical invariants: monotonicity counterexample and polynomiality](Analysis/Yang-Bidisk-Higher-Numerical-Invariants-Monotonicity-Counterexample-Polynomiality-Classification-20261226/README.md): Yang 2001 monotonicity conjecture false via elementary finitely generated monomial module with 3+2t+t^m for m≥3. Exact homogeneous polynomiality iff gcd monomial; all finite-codimension submodules admit rational generating function and finite compressed-shift criterion. Arbitrary nonhomogeneous infinite codimension remains open.
+- [Restricted energy control: geometric permutahedron and vanishing entropy production](Mathematical-Physics/Kolchinsky-Wolpert-Symmetric-Bounded-Energy-Control-Geometric-Permutahedron-Exact-Reachability-20261226/README.md): Exact ordinary reachability and arbitrarily small entropy production from uniform initial distribution for common symmetric all-pair gap bound and independently switchable activities, iff target is strictly inside geometric permutahedron. Boundary not finite-time reachable. Exact amplitude infimum; no arbitrary starting state/asymmetric controls or hardware claim.
+
+Three scoped new research programs; independently internally audited mathematics, priority and external expert review provisional.
+
 ## December 26 — Actual random-tree survival exponent, nilpotent heat diffusion, prisoner optimum and low-rank quantum metric continuity
 
 - [Nilpotent Cayley graphs: every-prime nonmonotone normalized heat diffusion](Discrete-Mathematics/Kubo-Namba-Nilpotent-Cayley-MNHD-All-Primes-Class-Two-Minimal-Exponent-20261226/README.md): The binary negative answer is prior-derived from Regev–Shinkar. Distinct every-prime lift and sharp class-two minimal-exponent compressed lamplighter family. Exact origin-bridge occupancy integral and error transfer formalized conditionally in Lean; stochastic identification, group and unweighting remain prose.
