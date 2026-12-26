@@ -9,3 +9,5 @@ All fixed stable single-mode Gaussian collisions and physical Gaussian ancillas 
 ## Independent internal receipts
 - [formal-audit.md](formal-audit.md)
 - [geometry-audit.md](geometry-audit.md)
+
+[Actual finite physical covariance margin and Gaussian SLD formula in Lean](../../Verification/Alves-Santos-Landi-Actual-OneMode-Physical-Margin-Diagonal-SLD-QFI-Lean-20261226/README.md); full Toeplitz rate remains prose.

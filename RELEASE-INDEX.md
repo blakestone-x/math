@@ -1,5 +1,12 @@
 # Chronological release index
 
+## December 26 — Exact priority queue waiting laws, random path nonconcentration, and binomial-gated policy distinction
+
+- [Barabási priority queues: exact all-list waiting law and ordered large-list limit](Probability/Vazquez-Anteneodo-Barabasi-Priority-Queue-All-L-Exact-Waiting-Tails-Crossover-20261226/README.md): Exact fixed-list killed rank kernel, late waiting exponent, near-greedy crossover and rigorous ordered large-list three-halves tail constant/macroscopic mixture. Earlier L2/mean and observed exponent credited; no arbitrary joint scaling claim.
+- [Aldous random weighted paths: exact weak nonconcentration](Probability/Aldous-Nearest-Unvisited-Vertex-Random-Weighted-Path-Exact-Nonconcentration-20261226/README.md): All iid positive continuous edge laws with finite mean, uniform-start annealed and conditional empirical limit, interior fixed-start two-point mixture, negligible maximum aggregate edge contribution. Distinct from deterministic NUV result.
+- [Binomial-gated renewal polling: policy distinction and source reconciliation](Probability/Boon-Boxma-Winands-Large-Switchover-Renewal-Polling-Gated-Exhaustive-Exact-Waiting-Laws-20261226/README.md): Fresh independent per-customer selection gives exact unbounded geometric mixture. Globally FIFO oldest-binomial-count policy gives the exact published bounded uniform; counts can be coupled yet tagged waiting differs. No blanket source correction.
+- [Actual one-mode physical covariance margin and Gaussian SLD Lean](Verification/Alves-Santos-Landi-Actual-OneMode-Physical-Margin-Diagonal-SLD-QFI-Lean-20261226/README.md): 30 standard-only clean replay reports, full Toeplitz QFI rate remains prose.
+
 ## December 26 — Renewal polling fluid laws, Gaussian thermometry, visibility graph counterexamples and ring exclusion
 
 - [General renewal polling: exact large-switch-over fluid and waiting laws](Probability/Boon-Boxma-Winands-Large-Switchover-Renewal-Polling-Gated-Exhaustive-Exact-Waiting-Laws-20261226/README.md): Arbitrary cyclic mixtures of classical gated and exhaustive FCFS stations under stable finite-mean renewal input and assumed stationarity. Stationary deterministic fluid limit and uniform tagged waiting laws. Broader abstract branching-type problem not claimed.

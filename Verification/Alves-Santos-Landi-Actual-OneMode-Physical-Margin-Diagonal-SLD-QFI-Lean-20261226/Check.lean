@@ -1,0 +1,31 @@
+import GaussianQFI
+#check GaussianQFI.physicalForm_completed_square
+#print axioms GaussianQFI.physicalForm_completed_square
+#check GaussianQFI.physicalForm_nonneg
+#print axioms GaussianQFI.physicalForm_nonneg
+#check GaussianQFI.physicalForm_strict
+#print axioms GaussianQFI.physicalForm_strict
+#check GaussianQFI.physicalForm_cross_zero_positive
+#print axioms GaussianQFI.physicalForm_cross_zero_positive
+#check GaussianQFI.realCombo_cross
+#print axioms GaussianQFI.realCombo_cross
+#check GaussianQFI.one_real_relation_cross_zero
+#print axioms GaussianQFI.one_real_relation_cross_zero
+#check GaussianQFI.transfer_physical_strict
+#print axioms GaussianQFI.transfer_physical_strict
+#check GaussianQFI.diagonalSLD_exact
+#print axioms GaussianQFI.diagonalSLD_exact
+#check GaussianQFI.diagonalSLD_unique
+#print axioms GaussianQFI.diagonalSLD_unique
+#check GaussianQFI.diagonalQFI_formula
+#print axioms GaussianQFI.diagonalQFI_formula
+#check GaussianQFI.thermalQFI_formula
+#print axioms GaussianQFI.thermalQFI_formula
+#check GaussianQFI.source_vacuum_QFI
+#print axioms GaussianQFI.source_vacuum_QFI
+#check GaussianQFI.physicalForm_hermitian
+#print axioms GaussianQFI.physicalForm_hermitian
+#check GaussianQFI.symmetricSLD_exists_unique
+#print axioms GaussianQFI.symmetricSLD_exists_unique
+#check GaussianQFI.literal_printed_thermal_witness
+#print axioms GaussianQFI.literal_printed_thermal_witness
