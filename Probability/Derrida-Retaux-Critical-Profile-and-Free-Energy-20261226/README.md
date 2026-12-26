@@ -25,6 +25,34 @@ $$Z(w)=\frac{r+2}{8}\, E\big[((W/w)^{1/r}-1)_+\big],\qquad w>0.$$
 
 In particular $z Z(z^r)$ is strictly decreasing and strictly convex. The proof also identifies the sign and monotonicity of the remainder in the two-term heat trace expansion for every positive time.
 
+## Complete classification proposed for critical lattice survival
+
+For any nonconstant critical integer law of finite first tilted moment, write $q_n=P(X_n>0)$ and $B_0(x)=\sum_{k>x}k f_0(k)$. The [product converse](converse.tex), [zero index](slow.tex) and [zero-index lattice correction](zerolocal.tex) give a test for the existence and value of $\lim a^2n^2q_n$.
+
+| Candidate limit | Necessary and sufficient conditions |
+| --- | --- |
+| $0<c\le4$ | For $r=\sqrt{1+2c}-1$, $Q$ varies regularly with index $2-r$. If $Q$ diverges, the small-range test above must also hold. |
+| $0$ | $B_0$ is positive and slowly varying, and $J(K)\to0$ with $J$ defined in the [endpoint theorem](zerolocal.tex). This uses finite initial data through each $K$. |
+| $c>4$ or $+\infty$ | Impossible. |
+
+Whenever the limit exists, the corresponding uniform absolute local limit follows. The [window converse](windownecessity.tex) treats necessity in the perturbed systems.
+
+For $f_0(k)\sim c k^{-2}(\log k)^{-\beta}$ with $\beta>1$, the [relative theorem](slowmarks.tex) gives $q_n\sim(\beta-1)/(a^2n^2\log n)$. This differs from the heuristic after (73) in [Chen et al.](https://arxiv.org/abs/2001.00853) if the expression there denotes survival. A single line remains on the ordinary height scale. The [normalized open count](slowcount.tex) has an exponential limit. Giving each edge length proportional to the increment of the critical product reveals a [Yule tree](slowtree.tex) with independent marks at each split.
+
+## The marginal free energy
+
+For the positive input $X_0^*$ let $f^*(k)=m^k P(X_0^*=k)$ and $H(y)=\sum_{1\le k\le y}(ak-1+m^{-k})f^*(k)$. If $\sum_{y<k\le ty} k f^*(k)\sim\ell(y)\log t$ for every $t>1$ with $\ell$ positive slowly varying, set $N=\min\{n:pH(n)\ge1\}$. The [marginal theorem](lograte.tex) gives
+
+$$-\log F_\infty(p)\sim 2 \exp(\gamma-1+\Lambda_{\log}) N \log m,\qquad p\downarrow p_c.$$
+
+Here $\gamma$ is Euler's constant and $\Lambda_{\log}$ is the least Rayleigh value of the multiplier $\log|\xi|$ on odd functions supported in $[-1,1]$. This covers both zero and positive critical probabilities. For an eventually exact inverse-square tilt the result determines the factor in front of the exponential in $-\log F_\infty$. [Chen et al., Theorem 1.3](https://arxiv.org/abs/1907.01601) give the leading scale in $\log\log(1/F_\infty)$. The coefficient here agrees with [limits from both sides](logcompat.tex) after matching the normalization.
+
+The [uniform escape bound](defescape.tex) gives [weaker location estimates](slowrate.tex) for general slowly varying tails. A [separate theorem](zero.tex) gives a sharp rate at zero critical probability for real inputs and random arity when the truncated first tilted moment has positive index. The [random arity comparison](randomdef.tex) characterizes whether the critical probability is positive under the stated exponential moment assumption on the arity.
+
+[Converse review](converse-review.md) · [Zero-index lattice review and second proof](zero-review.md) · [Count and logarithmic-rate audit](slow-review.md) · [Independent reconstruction and audit](log-independent.md) · [Zero critical probability and escape audit](zero-window-review.md)
+
+The estimate flagged in the count audit is corrected in the manuscript by taking the expectation of the sibling sum. The reviews cover specified snapshots. The analytic classification and rates have no complete Lean certification.
+
 ### Checks for the heavy-tail results
 
 [Stable profile audit](stable-review.md) · [Lattice correction audit](irregular-review.md) · [Window and tree audit](stable-window-review.md) · [Wave and spectral audit](spectral-review.md) · [Independent derivation and trace audit](law-independent.md)

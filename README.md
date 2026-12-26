@@ -49,7 +49,7 @@ From a completed continuum parking layout, picking the car with the least total 
 
 ## [Derrida–Retaux scaling and the fractional Laplacian · 26 December 2026](Probability/Derrida-Retaux-Critical-Profile-and-Free-Energy-20261226/README.md)
 
-Proposed heavy-tail lattice criterion and correction, exact logarithmic free-energy rate from the first odd fractional eigenvalue, and a path-count law from the full odd heat trace. The finite-third-moment conclusions overlap earlier December work, and a concurrent project covers the critical power-law case. Includes corrected attribution, internal audits, finite Lean checks and a rational spectral enclosure.
+Proposed classification of critical lattice survival, including the zero limit, and exact logarithmic free-energy rates from fractional and logarithmic Laplacians. The odd heat trace gives a path-count law. Includes a Yule tree at the marginal tail, corrected attribution, internal audits, finite Lean checks and a rational spectral enclosure.
 
 ## December 26 — Optical stability, complete ideal law and heterogeneous queue exceedance tails
 
