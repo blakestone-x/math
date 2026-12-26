@@ -1,5 +1,17 @@
 # Start here: selected mathematical results
 
+## December 26 — Layers percolation complete phase diagram, finite-p covering variational law, sharp quadratic sumsets and local aggregation Lean
+
+- [Optimal quadratic coordinate order for ordinary and restricted double-sumsets](Number-Theory/Nathanson-Double-Sumsets-Optimal-Quadratic-Coordinate-Order-20261226/README.md): Every attainable ordinary/restricted sumset size of k-element sets is realized in [0,19k²], sharp exponent 2. Prior TrueTuring quartic existence/core already solves original existence; quadratic padding improvement only.
+- [Rigorous alternate proof of sharp cross-polytope covering entropy, with a prior shell-inclusion correction](Geometry/Chen-He-Wu-Crosspolytope-Exact-Covering-Entropy-Laplacian-Type-Covering-Repair-20261226/README.md): Exact log covering entropy log(1/r), hence Γ2^n→1/2. Zhong–Alajaji–Campbell 2006 Lemma3 already states a shell-covering result implying this; their printed two inclusions fail. New independent proof repairs the displayed gap without claiming first statement or accepted erratum. Simplex limit prior.
+- [Exact all finite-p homothetic covering variational law and non-Gaussian strict gaps](Geometry/Finite-p-Balls-Exact-Scalar-Rate-Distortion-Covering-Variational-Theorem-20261226/README.md): For all finite p≥1 fixed r, the deterministic worst-case covering exponent is sup_{E|X|^p≤1} R_X(r^p); elementary volume exponent at every r iff p=1,2. At p>1≠2 strict gap at all sufficiently low exponential rates. Scalar generalized-Gaussian obstruction and classical type covering prior; geometric formula distinct priority provisional.
+- [Sharp giant-component threshold for all fixed layers in Erdős–Rényi graphs](Probability/Hermon-Layers-Percolation-All-k-Sharp-Giant-Threshold-ODE-20261226/README.md): Exact answer to 2018 Question5.4, including critical absence and all fixed k≥3, via continuum type ODE and rigorous finite matching drift. c3 certified 1.528<c3<1.532, c_k strictly decreases to1, k≤2 no giant. No uniqueness, fraction or window claim.
+- [Actual bounded-density local two-atom attainability in Lean](Verification/Mao-Wang-Wang-Actual-Bounded-Density-Two-Atom-Attainability-Conditional-CM-Lean-20261226/README.md): Actual quantile/density/mixture, n*m≥6M, under explicit credited complete-mixability proposition. 116 root and 58 independent standard-only; full arbitrary-target closure and CM proof remain prose.
+- [Exact giant fraction and asymptotic uniqueness in all-layer ER percolation](Probability/Hermon-Layers-ER-Exact-Giant-Fraction-Uniqueness-All-k-20261226/README.md): All fixed k,c: largest component fraction converges to greatest nonlinear age-survival fixed point, second largest o_P(n). O(log n) other components only fixed conservative-bin model. Exact threshold companion supplies c_k. Not critical-window claim.
+
+Three scoped mathematical research programs (Hermon threshold/fraction, geometric variational law and prior-proof repair grouped, Nathanson quantitative improvement) plus one actual Lean conditional local theorem. Prior claims and proof repair distinguished. Internal audits only; external priority and review unresolved.
+
+
 [Ranked reader guide: 19 research programs](TOP-RESULTS.md)
 
 ## December 26 — AG tree unification, polynomial FARIMA and complete fixed smooth-density counterexample in Lean

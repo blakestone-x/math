@@ -1,0 +1,7 @@
+# Actual bounded-density local two-atom attainability in Lean
+
+**Status:** Two-module fresh Lean 4.30.0-rc1 pinned build and standalone checker passed 116 standard-only axiom reports. Independent exact source and integrated fresh-object import passed all 58 statements (37 selector and 21 physical-law statements), standard axioms only.
+
+The actual quantile selector for all probabilities has support/ratio and exact mass/mean integrals. The second module transfers to physical normalized densities via a strict continuous quantile pushforward, proves the actual AE m/(2ML) lower bound, and forms literal measure mixtures with each coordinate marginal and exact two-point average law. The final `bounded_density_two_atom_attainability` assumes the explicit mathematical proposition `DensityCM n` (credited prior complete-mixability theorem of Puccetti–Wang–Wang 2013 Thm3.4, whose proof is NOT formalized here), together with the stated quantile/density and mean/put-test hypotheses and n*m≥6M. This is not a claim of full machine verification of the arbitrary-target extreme-point/weak-closure proof or existence of the quantile representation for every arbitrary density, nor of complete-mixability theorem itself.
+
+[Selector](MWWSelector.lean) · [Physical density and mixture](MWWSelectorLaw.lean) · [Build](build.sh) · [Independent integrated audit](independent-integrated-audit.md) · [Positive prose theorem](../../Probability/Mao-Wang-Wang-Exact-Local-Two-Atom-Aggregation-Criterion-Bounded-Density-20261226/README.md)

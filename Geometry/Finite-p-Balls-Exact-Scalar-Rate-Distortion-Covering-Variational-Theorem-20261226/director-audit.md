@@ -1,0 +1,4 @@
+# Director review
+
+Reviewed exact proof and both main/addendum cold audits. Checked source lower bound by scaled iid LLN, information tensorization, finite-type integer channel rounding and uniformly controlled mutual information, random codebook all-word union, deterministic sparse-tail bound, continuity and inversion. Checked generalized Gaussian KL identity with arbitrary output law and weak additive-factor recovery, classical ID obstruction and multiplicative closed factor semigroup implies all near-one factors fail. Prior scalar Dytso compression result, classical type covering, Donoho p=2 and proposed finite-ball ingredient, Polyanskiy–Wu comparison explicitly credited. Prior p1 statement and correction and p2 classical equality not new. No external priority or full infinite-dimensional entropy claim.
+
