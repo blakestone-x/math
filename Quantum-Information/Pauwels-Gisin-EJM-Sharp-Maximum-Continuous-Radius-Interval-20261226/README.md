@@ -9,3 +9,7 @@ Sharp R_n=√3 binom(2⌊n/2⌋,⌊n/2⌋)/2^(2⌊n/2⌋) for every n≥4 (and n
 ## Subsequent formal verification
 
 [Actual CNOT/H physical circuit, cosine-family tetrahedral orbit, sharp odd local Pauli-component optimum and even upper bound](../../Verification/Pauwels-Gisin-EJM-Actual-Physical-Tetrahedra-Sharp-Odd-Optimum-Lean-20261226/README.md). Five exact Lean modules compiled from fresh pinned local objects; even attainment and complete interval still prose in that packet.
+
+## Complete sharp optimum formalization
+
+[Integrated actual all-n≥4 theorem](../../Verification/Pauwels-Gisin-EJM-All-n-Sharp-Global-Radius-Integrated-Lean-20261226/README.md) now proves sharp upper AND attainment for the even and odd cases in the source circuit ansatz, not just the odd case. Whole continuous interval remains separate.

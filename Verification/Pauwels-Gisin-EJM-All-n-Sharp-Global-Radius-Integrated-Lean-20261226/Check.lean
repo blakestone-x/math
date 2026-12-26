@@ -1,0 +1,5 @@
+import EJMCompleteRadius
+#check EJMCompleteRadius.even_sharp_optimum
+#check EJMCompleteRadius.all_n_sharp_optimum
+#print axioms EJMCompleteRadius.even_sharp_optimum
+#print axioms EJMCompleteRadius.all_n_sharp_optimum

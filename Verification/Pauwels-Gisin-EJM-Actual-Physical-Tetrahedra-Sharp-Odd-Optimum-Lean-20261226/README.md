@@ -12,3 +12,7 @@ The odd optimum theorem proves the local component criterion, so the radius is �
 [Source](https://arxiv.org/abs/2607.16020v2) · [Combined build](build.sh) · [Importer](Check.lean) · [Fresh receipt](build-receipt.txt) · [Scope audit](scope-audit.md)
 
 Run with a pinned Lean executable via LEAN_BIN and the directory of exact dependency checkouts and prebuilt Lean package libraries via EJM_POLYGON_DEPS. The build validates every git dependency pin and recompiles all local proof sources into a fresh directory. It does not download dependencies.
+
+## Complete sharp optimum formalization
+
+[Integrated actual all-n≥4 theorem](../Pauwels-Gisin-EJM-All-n-Sharp-Global-Radius-Integrated-Lean-20261226/README.md) now proves sharp upper AND attainment for the even and odd cases in the source circuit ansatz, not just the odd case. Whole continuous interval remains separate.
