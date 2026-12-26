@@ -81,3 +81,34 @@ for mode in (False, True):
           sum(stop(mode, k) for k in range(1, 17)))
 print("unchanged readings checked", records())
 print("bracketed vectors", brackets())
+
+
+def multiple():
+    # Check the gain construction exactly in dimensions d=m^2.
+    total = 0
+    for m in (1, 2, 4, 8):
+        c = 4*m
+        lam0 = F(1, 4*m)
+        delta = F(1, 32*m*m)
+        beta = delta*lam0/4
+        assert beta**2 <= delta/(4*c)
+        for a in (F(0), F(1, 512), F(1, 2), F(1)):
+            for coordinate in (F(i, 32) for i in range(-32, 33)):
+                xi = a*coordinate
+                lim = max(-a, min(a, 2*m*xi))
+                for eps in (F(1), F(1, 3), F(1, 17)):
+                    for b in (F(1, 2**k) for k in range(12)):
+                        threshold = min(lam0, b/(2*c*a)) if a else lam0
+                        sigma = lam0
+                        while sigma > threshold:
+                            sigma /= 2
+                        lam = sigma*eps
+                        assert threshold/2 < sigma <= threshold
+                        assert abs(lim-c*lam**2*xi) <= (1-lam**2)*a
+                        gain = a+delta*(sigma*b-c*sigma**2*a)
+                        assert gain**2 >= a**2+(beta*b)**2
+                        total += 1
+    return total
+
+
+print("Hilbert multiplicity tests", multiple())

@@ -2,7 +2,7 @@
 
 **26 December 2026 · proposed solution and representation theorem for evaluation**
 
-[One quotient and one subspace for each Szlenk class](Universal/README.md) · [15-page paper](Universal/paper.pdf) · [Sharp compact-operator threshold and next questions](Universal/HANDOFF.md)
+[One quotient and one subspace for each Szlenk class](Universal/README.md) · [18-page paper](Universal/paper.pdf) · [Sharp compact-operator threshold and next questions](Universal/HANDOFF.md)
 
 [12-page manuscript](paper.pdf) · [Editable source](paper.tex) · [Direct proof for sequence spaces](direct.tex) · [Formal scope and replay](formal/README.md) · [Historical comparisons](prior.tex) · [Research handoff](HANDOFF.md)
 

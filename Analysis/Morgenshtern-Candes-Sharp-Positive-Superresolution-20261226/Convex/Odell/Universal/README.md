@@ -2,7 +2,7 @@
 
 **26 December 2026 · research draft for independent evaluation**
 
-[15-page paper](paper.pdf) · [Editable source](paper.tex) · [Further work and proof checks](HANDOFF.md) · [Earlier individual theorem](../README.md) · [Lean counterexample to Odell](../formal/README.md)
+[18-page paper](paper.pdf) · [Editable source](paper.tex) · [Further work and proof checks](HANDOFF.md) · [Earlier individual theorem](../README.md) · [Lean counterexample to Odell](../formal/README.md)
 
 ## The results
 
@@ -15,6 +15,10 @@ Fix a nonzero countable ordinal ξ, put λ = ω^ξ and take K = [0,ω^λ]. Work 
 The two fixed spaces need not coincide. A quotient of C(K) cannot map onto Hilbert space in infinite dimension, since its dual embeds in ℓ₁. Likewise the fixed subspace could not contain Hilbert space. The paper does not assert complemented universality.
 
 **At the compact-operator endpoint the least ordinal for a single quotient with the first factorization property is ω².** An entropy obstruction rules out every smaller interval, even just for positive compact diagonal operators on ℓ₂. For compact contractions with an added finite-dimensional identity head, Theorem 5 characterizes exactly which families work through one quotient of c₀. It covers all finite ranks at once. Allow any positive excess in the norm bound and even c₀ itself suffices for all compact operators. For the reverse order of operations we prove the upper bound ω² and leave optimality open.
+
+**How many limit points matter?** For a family of norm-one compact maps between real Hilbert spaces, let \(m(A)\) be the multiplicity of the largest singular value. When K is infinite countable compact metric with \(d\) nonisolated points, one quotient of C(K) works precisely when the subfamily \(m(A)>d\) has countably many covering bounds for its adjoint images. This means its profiles of minimum net sizes are eventually bounded by one sequence, with precision \(2^{-n}\) at position \(n\). The other maps need no entropy restriction. Every extra limit point increases the admitted families. See [Theorem 9](multiple.tex).
+
+**Which arbitrary compact spaces work?** For infinite compact Hausdorff K, one quotient of C(K) serves every compact operator precisely when the set of nonisolated points is infinite or \(|K|\ge\mathfrak d\), the dominating number. The least infinite \(\kappa\) for one quotient of \(c_0(\kappa)\) is \(\mathfrak d\). Already for countable K with finitely many nonisolated points, the least size of a family defeating every single quotient is the bounding number \(\mathfrak b\). The [cardinal proof](cardinals.tex) uses the definitions of these numbers. We make no assertion that either equals the continuum.
 
 ## In plain language
 
