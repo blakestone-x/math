@@ -34,3 +34,7 @@ The [companion algorithm](Algorithms/HANDOFF.md) addresses the computational que
 ## Subsequent prediction and selection checkpoint · 26 December 2026
 
 [Prediction](Prediction/HANDOFF.md) gives a proposed polynomial-time method for arbitrary real sites and every identifiable cutoff, returning a sequence of moments. [Selection](Selection/README.md) explains the positive-minimizer distinction at the smallest cutoff and a general moment-cone result. The larger-power lower bound for every tie rule in the first paper used a larger cutoff.
+
+## Fixed dimension and selection constants · 26 December 2026
+
+The [fixed-dimensional construction](SeveralDimensions/README.md) proposes a polynomial bit algorithm with sharp powers for complex data and arbitrary local populations on a grid, with a large dimension-dependent count radius. The [leading-constant study](Selection/Leading/README.md) optimizes over positive moment selections on both the full cone and the probability slice. The latter addresses the asymptotic selection question left in the original selection note. The finite-degree minimax problem remains.

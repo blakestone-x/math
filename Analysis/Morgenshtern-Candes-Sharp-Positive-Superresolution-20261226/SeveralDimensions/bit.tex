@@ -1,0 +1,171 @@
+\section{Polynomial bit cost and zero noise}\label{bit}
+
+For real and positive versions project the observation
+to its real part first. This does not increase any
+noise norm.
+
+\subsection{Rank and a uniform floor}
+
+For any two admissible truths the bounds of the theorem
+hold for their difference with noise equal to their
+measurement difference. Indeed use the same approximate
+answer at common data equal to the first measurement.
+Take the triangle inequality in \eqref{approx} with
+rounding zero and let $t$ tend to infinity in the
+\emph{bounds}. No convergence of iterates is needed.
+For small cutoffs use the exact LP. In particular a
+representation in the class is unique, and on every
+admissible support $L$ has full column rank, using
+the complex assertion.
+
+Put $M=N^k$, let $B$ be the total bit length after
+any preliminary data conversions, and set
+$U=100+k+M+B$. Ordinary power-basis arithmetic and
+conjugation in the cyclotomic field are polynomial
+cost. The defining polynomial has degree at most $4N$
+and its coefficients have polynomial bit length by
+the unit moduli of its roots. Put
+$\sigma=2^{-100U^5}$. We use two facts.
+\begin{enumerate}
+\item If $y$ is exactly representable, every nonzero
+coordinate of its exact representation has modulus at
+least $\sigma$.
+\item Otherwise for every admissible truth,
+$\|y-L\mu\|_\infty\ge\sigma$.
+\end{enumerate}
+
+Clear $[L\ y]$ by $M(f+1)^k$ times the product of
+the data denominators. Entries become algebraic integers
+with conjugates bounded by $2^{10U^2}$ by the finite
+Fourier sums. All minors of the cleared matrix have
+conjugates bounded by $2^{12U^3}$ by expansion.
+The integer field norm and degree bound give modulus
+at least $2^{-48U^4}$ for nonzero cleared minors.
+Thus before clearing denominators nonzero minors lie
+between $2^{-60U^4}$ and $2^{12U^3}$ in modulus.
+Cramer's rule gives the first fact.
+
+For the second, on any admissible support in the
+complex version the data column must enlarge the rank,
+since subsets are admissible. Expand a nonzero enlarged
+minor after replacing $y$ by the residual. The cofactor
+bounds give the asserted floor. The same argument
+works over the reals. For the nonnegative case take
+a least-squares fit on the support, attained by full
+column rank. Its nonzero residual is orthogonal to
+the positive active columns by two-sided variation.
+These columns with $y$ have enlarged rank. Apply the
+minor argument on that subset to bound the Euclidean
+residual below, and lose at most $\sqrt M$ to bound
+the maximum residual for an arbitrary nonnegative
+fit. This is within the slack in $\sigma$.
+
+\subsection{Computing the approximation}
+
+Use $t=P$ and $\eta=2^{-P}$ in the chart algorithm,
+where $P=C(k)U^7$ with a sufficiently large effective
+constant. This makes the full contribution of both
+additive errors to the direct bound less than
+$\sigma/8$ even in $\ell^1$, by
+$\|y\|_1\le2^{11U^2}$ and $r\le f<N$. The same
+choice works uniformly for \eqref{approx}. All masks
+and monomials have polynomial bit length from the
+displayed formulas. Convolution matrices do also,
+since the gains of $\Phi$ are rational Fourier
+coefficients of a normalized product and $S$ uses
+powers through $r$. After rounding, every local input
+has polynomial length by the zero-truth comparison
+following \eqref{moment}. Thus each step is a fresh
+collection of rational linear programs with polynomial
+bit bounds independent of the previous denominators.
+Polynomial-precision evaluation at roots of unity uses
+ordinary sine and cosine series, with guard bits based
+on the absolute coefficient sums. No exact rounding
+decision at a tie is required.
+
+For Section~\ref{small} the LP has polynomial dimensions
+but some coefficients are irrational. In addition
+to the true witness one has the zero witness with
+$\tau=2\max|m_\alpha|$. Take the cheaper comparator
+in terms of the two displayed cost bounds. The matrices
+are bounded by the budgets. For the grid vector, use
+the lift with multiplier one, $H=N$, and Laurent
+monomials. This bounds every DFT coefficient of
+$\omega w$ by $C_k^r(N/r)^{r-1}(1+\max|m_\alpha|)$.
+Hence Fourier inversion and tight absolute-value
+auxiliaries put the comparator in a box of radius
+$2^{C(k)U^4}$. These bounds also show attainment for
+the exact problem.
+
+Impose this box, keeping the rational budgets and
+sign constraints exact. Use the four signed inequalities
+for each square-norm fit constraint. Approximate the assembled
+coefficients and constants of the fit and lift rows
+to accuracy $\xi^2$ and relax each real scalar row
+by $\xi$, where $\xi=2^{-C'(k)U^{10}}$. The error
+of each row on the box is at most $\xi$. Thus the
+comparator remains feasible and an optimal rational
+solution satisfies the original rows within $2\xi$
+per real coordinate. In the proof of \eqref{smallpred}
+the additional lift errors for a path cost at most
+$4\xi(2D+1)^k|P_l|_c\|h_l\|_\infty$ since each
+Laurent coefficient is at most the supremum. The fit
+errors cost at most $4\xi |B_h|_c$. Consequently all
+additional contributions are below $\sigma/8$ in
+each asserted norm by increasing $C'(k)$. The
+approximations act only on bounded variables.
+
+\subsection{The final check}
+
+Take the sites of the approximate answer above
+$\sigma/2$ in modulus. If an exact representation
+exists, the direct bound identifies its support
+correctly. Verify the count, solve on that support,
+and check all the original equations and any reality
+or sign constraints exactly. Count verification can
+scan cube corners with each coordinate drawn from
+occupied grid coordinates. Indeed a violating cube
+can be translated in each lifted axis to start at
+the minimum coordinate of its contained sites.
+This is polynomial for fixed $k$. Signs of nonzero
+real field elements can be tested using the same
+integer norm bound with their computed bit lengths.
+
+Return a verified exact answer if found. This is safe
+by the two-truth estimate. Otherwise the residual
+floor absorbs the additive errors for every admissible
+truth. All loops, dimensions and bit lengths are
+polynomial in the specified parameters at fixed $k$.
+The constants here are large. This argument concerns
+polynomial computability and makes no practical
+running-time claim.
+
+\subsection{Arbitrary data in exact real arithmetic}
+
+For completeness, the chart iteration also has a
+finite stopping rule outside the specified field,
+with no uniform bit claim there. Use $\eta=0$,
+return zero for $y=0$ by the two-truth bound, and
+otherwise take $K\ge1$ dominating the factor in the
+direct maximum norm estimate. At time $t$ set
+\[
+     a_t=2^{-t}\|y\|_\infty,\qquad
+     S_t=\{x:|\nu_x^t|>2Ka_t\}.
+\]
+If some admissible truth has $\|z\|_\infty\le a_t$,
+then $S_t$ is a subset of its support and
+$\|y-L\nu^t\|_\infty\le(1+2KM)a_t$ by \eqref{approx}.
+If the count or the residual test fails, continue
+$\lceil\log_2 M\rceil$ further iterations and return
+that answer. Then the decaying term in every norm
+is at most $a_t<\|z\|_\infty$.
+
+Otherwise solve and verify the exact problem on
+$S_t$, returning a verified solution if possible.
+If no test ever terminates the procedure, truncation
+to $S_t$ gives admissible signals with residual at
+most $(1+4KM)a_t$. The possible measurements form
+a closed set, a finite union of subspaces or finitely
+generated cones. Thus there is an exact representation,
+whose support must eventually equal $S_t$ by the
+direct estimate. This contradicts nontermination.

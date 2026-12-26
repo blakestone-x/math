@@ -2,6 +2,8 @@
 
 **26 December 2026 · proposed proof and research record**
 
+[Subsequent paper on optimal leading constants](Leading/README.md) · [14-page manuscript](Leading/paper.pdf)
+
 [Manuscript, 7 pages](paper.pdf) | [Source](paper.tex) | [Sharp positive stability](../README.md) | [Related prediction theorem](../Prediction/README.md)
 
 A blurred nonnegative image may have many exact representatives. Among those with given low frequencies take the one from which the largest constant background can be subtracted while keeping the residual nonnegative. On a grid this means maximizing the smallest coordinate. The classical continuous decomposition is related to Pisarenko harmonic retrieval. The stability and tie-breaking questions here concern the entire cone of feasible data, including the different boundary behavior of a sampled grid.
@@ -12,7 +14,7 @@ A blurred nonnegative image may have many exact representatives. Among those wit
 * At the smallest cutoff \(f=r\) with at most \(r\) true sites, first minimize the low-pass absolute residual among positive measures and then maximize the removable uniform component. The sharp spatial noise power improves from \(2r\) for a guarantee uniform over all minimizers to \(2r-1\) for this selection. At \(f>r\) there are unique fits forcing the larger power. The [all-cutoff argument](upper.tex) extends the companion positive estimate to every \(f\ge r\).
 * The [general theorem](systems.tex) treats compact spaces with a finite-dimensional Chebyshev space of tests. For ordinary polynomial moments of degree \(n\) on \([-1,1]\), with the arcsine law as reference, the sharp power in \(H/n\) is \(2n-2\).
 
-These are proposed estimates. Neither construction of the classical continuous representative nor the theory of Chebyshev systems is claimed as new. Priority for the quantitative bounds is open. The review of the cutoff proof and the [Fourier selection](tie.tex) is [here](sr-review-tie.md). See also [the original cutoff analysis](sr-lower-cutoff.md). No full formal verification or external peer review has occurred.
+These are proposed estimates. Neither construction of the classical continuous representative nor the theory of Chebyshev systems is claimed as new. Priority for the quantitative bounds is open. The review of the cutoff proof and the [Fourier selection](tie.tex) is [here](sr-review-tie.md). The [Chebyshev-space review](sr-review-systems.md) led to clarifications about seminorms and weak compactness. See also [the original cutoff analysis](sr-lower-cutoff.md). No full formal verification or external peer review has occurred.
 
 ## Proof map and continuation
 

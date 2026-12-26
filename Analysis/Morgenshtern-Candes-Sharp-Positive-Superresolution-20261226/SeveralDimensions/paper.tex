@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{135580}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cA}{\mathcal A}
+\allowdisplaybreaks[2]
+\newcommand{\GG}{G_N}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\babs}[1]{|#1|_{\square}}
+\newcommand{\al}{\alpha}
+\newcommand{\be}{\beta}
+\newcommand{\loc}[1]{\|#1\|_{s,r}}
+\title{Polynomial-time super-resolution in fixed dimension\\
+under a local count bound}
+\author{Research draft for independent evaluation}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We propose a deterministic algorithm for complex point
+sources on an arbitrarily fine grid in fixed dimension.
+At cutoff $f$ assume at most $r$ sites in each cube of
+side $\min(1,B_k r/f)$, with $B_k$ depending only on dimension
+$k$. For spatial absolute error and normalized Fourier
+root-mean-square error the amplification power in the
+resolution ratio is $2r-1$, uniformly over the total
+number of sources. No gap within a cluster, lower bound
+on amplitudes, noise bound or cluster labels are needed.
+We first solve a local problem of recovering a signed
+measure from inaccurate moments of total degree at most
+$2r-1$. A linear program searches for an interpolation
+operator. Its error is analyzed by factoring a Kergin
+remainder. A correction iteration then recovers the
+local moments from the actual measurements. In fixed
+dimension the bit cost is polynomial with degree
+independent of $r$.
+\end{abstract}
+
+\section{Statement}
+
+Fix $k\ge1$. Use the grid $G=G_N^k$ on $\T^k$ with
+$G_N=\{i/N:0\le i<N\}$ and $\T=\R/\mathbb Z$.
+Use maximum distance on this torus.
+Let $e(t)=\exp(2\pi i t)$,
+$D_f(t)=\sum_{|j|\le f}e(jt)$ and
+$K_H(t)=|\sum_{j=0}^H e(jt)|^2/(H+1)$.
+The matrices $Q_f,A_H$ are the $k$-fold tensor
+powers of the matrices with entries $D_f(x-t)/N$,
+$K_H(x-t)/N$ respectively. Vectors hold masses,
+their $\ell^p$ norms use counting measure, and the
+Fourier transform is the unnormalized sum with negative
+frequency sign.
+
+\begin{theorem}\label{main}
+There are constants $B_k,C_k$ depending only on dimension.
+Let $r,f,H,N$ be positive integers with
+$f\ge r$, $N>2f$, $f\le H\le N$. Suppose the
+complex vector $\mu$ has at most $r$ occupied sites
+in every closed axis-parallel cube of side $\min(1,B_k r/f)$.
+Given $y=L\mu+z$ where $L=Q_f$ or $A_f$, one can
+compute a single vector $\nu$ satisfying simultaneously
+for all $1\le p\le\infty$ and all indicated $H$,
+\begin{align}
+ \|A_H(\nu-\mu)\|_p
+     &\le C_k^r (H/f)^{s+k/p'}\|z\|_p, \label{high}\\
+ \|\nu-\mu\|_p
+     &\le C_k^r (N/f)^{s+k/p'}\|z\|_p,
+ \qquad s=2r-1,\quad 1/p'=1-1/p .\label{direct}
+\end{align}
+The powers are sharp even for nonnegative truths.
+For a real or nonnegative truth one may require the
+same property of the output.
+For data over $\mathbb Q(e(1/(4N)))$ in a rational
+power basis, the bit cost is polynomial in $N,r$
+and the total input length at fixed $k$. This includes
+rational real and imaginary coordinates. The algorithm
+does not take $p,H$ or the noise norm as input.
+\end{theorem}
+
+The output may be dense. For errors $u_j$ in the
+observed Fourier coefficients through the box
+$[-f,f]^k$ after any specified triangular weighting,
+invert with zero padding. Then
+$\|z\|_2=N^{-k/2}\|u\|_2$. Hence the same output
+satisfies
+\[
+       \|\nu-\mu\|_2
+         \le C_k^r(N/f)^s
+          \left(\frac{\sum_j|u_j|^2}{(2f+1)^k}\right)^{1/2}.
+\]
+The same estimate with $H/f$ holds for normalized
+RMS prediction through $H\le N/2$, by applying
+\eqref{high} at $2H$ and using gains at least $2^{-k}$
+through the smaller box. Endpoint aliases add
+nonnegative gains to each grid coefficient.
+The parameter $B_k$ is large and unoptimized.
+We do not prove a sharp density threshold in higher
+dimensions.
+
+\input{prior}
+\input{local}
+\input{extension}
+\input{global}
+\input{frequency}
+\input{small}
+\input{bit}
+\input{lower}
+\input{references}
+\end{document}

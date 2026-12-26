@@ -2,6 +2,10 @@
 
 **26 December 2026 · proposed proofs for evaluation**
 
+[Fixed-dimensional grid algorithm](SeveralDimensions/README.md) · [12-page manuscript](SeveralDimensions/paper.pdf)
+
+[Optimal leading constants for positive moment selection](Selection/Leading/README.md) · [14-page manuscript](Selection/Leading/paper.pdf)
+
 [Off-grid moment prediction, all cutoffs](Prediction/README.md) · [12-page manuscript](Prediction/paper.pdf)
 
 [Positive selection and ordinary polynomial moments](Selection/README.md) · [7-page manuscript](Selection/paper.pdf)

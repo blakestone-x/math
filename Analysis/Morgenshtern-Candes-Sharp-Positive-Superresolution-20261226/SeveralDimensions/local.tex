@@ -1,0 +1,152 @@
+\section{A polynomial-size local moment solver}\label{local}
+
+Let $X=[-1,1]^k\cap(a+d\mathbb Z^k)$ be nonempty
+with mesh $d>0$. Let $v$ be a real signed vector on
+$X$ with at most $r$ occupied sites. Suppose we
+are given real numbers $m_\alpha$ for all nonnegative
+multi-indices with $|\alpha|=\sum_j\alpha_j\le s=2r-1$.
+Write
+\[
+  \epsilon=\max_{|\alpha|\le s}
+       \left|m_\alpha-\sum_{x\in X} x^\alpha v_x\right|,
+  \qquad
+  \loc g=\max_{|\alpha|\le s}r^{-|\alpha|}
+          \|\partial^\alpha g\|_{\infty,[-1,1]^k}.
+\]
+For $p$ a polynomial let $|p|_c$ be its absolute
+coefficient sum, and let $m(p)$ denote the corresponding
+linear combination of the supplied moments.
+
+\begin{proposition}\label{solver}
+A linear program returns a real vector $w$ on $X$,
+independent of $g,\epsilon$, such that simultaneously
+for every $C^s$ function $g$ on the cube,
+\begin{equation}\label{smooth}
+          |\langle g,w-v\rangle|\le C_k^r\epsilon\loc g .
+\end{equation}
+One may require $w\ge0$ for $v\ge0$. The dimensions
+are polynomial in $r,|X|$ for fixed $k$. For rational
+coordinates and moments of polynomial encoding length
+the solver uses polynomial bit complexity.
+\end{proposition}
+
+It suffices to treat real tests. For complex data run
+the solver on real and imaginary parts and combine.
+Complex tests and signals incur only absolute factors.
+For zero input always select zero output.
+
+Let $D$ be the matrix of all scaled mixed grid differences
+\[
+   (Dh)_{\beta,t}=(rd)^{-|\beta|}\Delta^\beta h(t),
+   \qquad |\beta|<r,\qquad
+   \Delta_j h(t)=h(t+d e_j)-h(t),
+\]
+where $e_j$ here is the coordinate vector and the entire
+stencil must lie in $X$. Order zero gives all values.
+By repeated integration along grid steps, for a $C^{r-1}$
+function $h$, $\|Dh\|_\infty\le\|h\|_{r-1,r}$ with the
+analogous definition at order $r-1$.
+
+\begin{lemma}\label{interp}
+For a fixed list of $r$ sites of $X$ (repetitions
+allowed), there exists a real matrix $U$ with every
+row of absolute sum at most $2^{20kr}$ such that
+\[
+           I(h)(x)=\sum_{|\beta|<r}x^\beta(UDh)_\beta
+\]
+equals $h$ on the list for every grid function $h$.
+\end{lemma}
+We prove the lemma in the next section. It concerns
+the existence of a witness. Computing a list is not
+part of the method.
+
+The linear program uses $w,U$, a matrix $W$ with rows
+indexed by $|\alpha|\le r$ and the same columns as $U$,
+and a scalar $\tau\ge0$. Bound the absolute sum of each
+row of $U$ by $A=2^{20kr}$ and that of each row of $W$
+by $A\binom{r-1+k}{k}\tau$. Minimize $\tau$ subject to
+\begin{align}
+    |\langle x^\beta,w\rangle-m_\beta|&\le\tau
+                                      &&(|\beta|<r),\label{fit}\\
+   \langle x^\alpha h,w\rangle
+              &=m(x^\alpha I(h))+(WDh)_\alpha
+                           &&(|\alpha|\le r,\ h\in\R^X).
+                                                        \label{lp}
+\end{align}
+Use coordinate vectors for $h$. All products inside
+$m$ have total degree at most $s$. The numbers of
+monomials and rows of $D$ are polynomial in $r,|X|$
+at fixed $k$. The coefficients are rational in the
+rational case, with polynomial bit length by the
+binomial formula, so standard rational LP applies
+\cite{lp}.
+
+To prove feasibility at $\tau=\epsilon$, take $w=v$
+and a list containing its support, padded to length
+$r$. With $U$ as in Lemma~\ref{interp}, take
+\[
+ W_{\alpha,\cdot}
+   =\sum_{|\beta|<r}\big(\langle x^{\alpha+\beta},v\rangle
+                          -m_{\alpha+\beta}\big)U_{\beta,\cdot}.
+\]
+The row bound and \eqref{lp} hold by interpolation.
+For an optimum, \eqref{fit} gives
+\begin{equation}\label{fit2}
+       |\langle B,w-v\rangle|\le2\epsilon |B|_c
+                     \qquad(\deg B<r).
+\end{equation}
+For any $P$ with $\deg P\le r$ vanishing on the true
+support,
+\begin{equation}\label{prod}
+        |\langle P h,w-v\rangle|
+              \le C_k^r\epsilon |P|_c\|Dh\|_\infty .
+\end{equation}
+Indeed the true pairing of $P I(h)$ is zero for
+\emph{every} fitted map. The observed moment functional
+on it is bounded by $\epsilon |P|_c |I(h)|_c$, and
+the row bounds control both this and the $W$ term.
+The monomial count is absorbed in $C_k^r$.
+
+\subsection{Splitting the Kergin remainder}
+
+For $a_0,\ldots,a_j$ in the cube write
+$[a_0,\ldots,a_j]g$ for the integral of
+$g(\sum_{l=0}^j t_l a_l)$ on the standard simplex
+in $dt_1\cdots dt_j$, $t_0=1-\sum_{l=1}^j t_l$.
+Its volume is $1/j!$. The one-site expression means
+evaluation. With a possibly empty preceding list $F$,
+\[
+       [F,x]g-[F,a]g=[F,a,x]\partial_{x-a}g ,
+\]
+by splitting the last barycentric weight between the
+two arguments and integrating one directional derivative.
+Therefore with $a_0,\ldots,a_{r-1}$ the padded list,
+$g_j=\partial_{x-a_0}\cdots\partial_{x-a_{j-1}}g$,
+$g_0=g$, one has the Kergin formula \cite{ker}
+\begin{align*}
+   g(x)&=B(x)+[a_0,\ldots,a_{r-1},x]g_r,\\
+   B(x)&=\sum_{j<r}[a_0,\ldots,a_j]g_j .
+\end{align*}
+The directions are fixed during differentiation. The
+identity follows by telescoping and allows repeated
+sites. The polynomial $B$ has degree less than $r$
+and agrees with $g$ at the sites. For $\loc g\le1$
+its coefficient sum is at most
+$\sum_{j<r}(2kr)^j/j!\le e^{2kr}$.
+
+For each sequence $l=(l_0,\ldots,l_{r-1})\in
+\{1,\ldots,k\}^r$ define
+\[
+ P_l(x)=\prod_{i=0}^{r-1}(x-a_i)_{l_i},
+ \qquad
+ h_l(x)=[a_0,\ldots,a_{r-1},x]\partial_{l_0}\cdots
+                                      \partial_{l_{r-1}}g .
+\]
+Then $g=B+\sum_l P_l h_l$. Each $P_l$ vanishes on
+every true site and $|P_l|_c\le2^r$. Differentiating
+$h_l$ to any order $|\beta|<r$ costs at most
+$r^{r+|\beta|}/r!$ since the new barycentric factors
+are at most one. Thus $\|Dh_l\|_\infty\le e^r$.
+Apply \eqref{fit2} and \eqref{prod} and sum the $k^r$
+bounds. This proves Proposition~\ref{solver}. The sum
+over directions occurs only in the proof.

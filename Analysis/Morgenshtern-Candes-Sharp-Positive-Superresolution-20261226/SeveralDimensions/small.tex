@@ -1,0 +1,99 @@
+\section{Small cutoffs and a global population bound}\label{small}
+
+Suppose $r\le f<B_k r$, so the entire truth has at most
+$r$ sites. For $x\in\T^k$ write $z_j=e(-x_j)$, using
+$z$ locally for the Laurent variables and $z_{\rm err}$
+for the observation noise. Use $\omega(z)=\prod_j z_j^{-r}$.
+We know the moments of $\omega\mu$ in $z$ of total
+degree at most $s$ with maximum error
+$\delta\le(f+1)^k\|z_{\rm err}\|_1$, by taking the DFT
+and dividing by the gains. Indeed all shifted indices
+belong to $[-r,r]^k$. Write $m$ for this moment input.
+
+Fix $H$ in the theorem, put $D=H+r$ and $T=H/r$.
+Let $h$ vary over Laurent polynomials in the box
+$[-D,D]^k$, and $Jh$ denote their samples on an
+auxiliary torus grid of side length $128kN$ in points.
+Then $\|h\|_\infty\le2\|Jh\|_\infty$ on the unit torus
+by Bernstein's trigonometric inequality along each
+axis and approximation by a nearest sample.
+
+\subsection{Successive divisions}
+
+Take any unit-torus list $a_0,\ldots,a_{r-1}$. At each
+$a$ use the identity
+\[
+          h(z)=h(a)+\sum_{j=1}^k(z_j-a_j)D_j^a h(z)
+\]
+by replacing coordinates in order by $a_j$ and
+taking difference quotients. Each $D_j^a h$ stays
+in the original Laurent box by monomial division.
+On $\mathcal A=\{e^{-1/T}\le|z_j|\le e^{1/T}\}$
+we have
+\[
+ \sup_{\mathcal A}|h|\le e^{kD/T}\|h\|_\infty,\qquad
+ \sup_{\mathcal A}|D_j^a h|\le4T\sup_{\mathcal A}|h| .
+\]
+For the first bound apply the disk and exterior maximum
+principles with monomial factors in each variable. For
+the second, take each variable on a boundary circle
+by the annular maximum principle. The varying coordinate
+has $|z_j-a_j|\ge 1-e^{-1/T}\ge1/(2T)$ there, and both
+values in the numerator are bounded on $\mathcal A$.
+
+Iterate in list order on each residual, obtaining
+\[
+ h=B_h+\sum_l P_l h_l,\qquad
+ P_l(z)=\prod_{i<r}(z-a_i)_{l_i},\quad l\in\{1,\ldots,k\}^r .
+\]
+The polynomial $B_h$ has degree less than $r$ and
+interpolates on the list. At depth $j<r$ each term
+uses $j$ linear factors and a value of a $j$-fold
+quotient. Since $D/T\le2r$,
+\[
+ |B_h|_c\le e^{2kr}\sum_{j<r}(8kT)^j\|h\|_\infty,\qquad
+ \|h_l\|_\infty\le e^{2kr}(4T)^r\|h\|_\infty .
+\]
+In particular $B_h$ can be written with coefficients
+$U Jh$, by extending each row from the sampled range
+by complex Hahn--Banach. Its row sums, measuring
+entries by $\babs c=|\Re c|+|\Im c|$, are at most
+$A_H^*=2^{20kr}T^{r-1}$.
+
+\subsection{The common output}
+
+Use one grid vector $w$ and one objective $\tau\ge0$,
+with separate matrices $U,W$ for each $H=f,\ldots,N$.
+Keep the fit constraints \eqref{fit} with $w$ replaced
+by $\omega w$, variables $z$ in place of $x$, and
+$\babs{\cdot}$ in place of absolute value. In
+\eqref{lp} use the same replacements, with $Jh$ in
+place of $Dh$, row bounds $A_H^*$ and
+$A_H^*\binom{r-1+k}{k}\tau$ in the square norm, and
+test the equations on Laurent monomials in the box.
+Use real and imaginary parts as real LP variables.
+Minimize $\tau$. Reality or positivity, when desired,
+is imposed directly on $w$.
+
+The preceding interpolators at the true sites give
+feasibility at $\tau=2\delta$ as in Section~\ref{local},
+using $\babs{ab}\le\babs a\babs b$. For any target
+test $g$ of box radius $H$, expand $h=g/\omega$
+by the list identity. The fit bound controls the
+$B_h$ error. The analogue of \eqref{prod} bounds
+each $P_l h_l$ error by
+$C_k^r\delta T^{r-1}|P_l|_c\|Jh_l\|_\infty$.
+Thus
+\begin{equation}\label{smallpred}
+       |\langle g,w-\mu\rangle|
+                \le C_k^r T^{2r-1}\delta\|g\|_\infty.
+\end{equation}
+For a full $\ell^1$ dual test of $A_H$, the continuous
+supremum of $g$ is at most $3^k$ by positivity and
+the translated discrete means of the kernels, whose
+only surviving frequencies are multiples of $N$.
+For a single output it is at most $((H+1)/N)^k$.
+Interpolating gives $(H/N)^{k/p'}$. Using
+$\|z_{\rm err}\|_1\le N^{k/p'}\|z_{\rm err}\|_p$,
+$f\le B_k r$ and $(f+1)^{2k}\le C_k^r$ proves
+\eqref{high} and \eqref{direct} in exact arithmetic.
