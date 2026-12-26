@@ -12,7 +12,7 @@ git rev-parse HEAD
 lake env lean --version
 
 work="$(mktemp -d)"
-names=(Odell Greedy Model Representation Counterexample)
+names=(Odell Greedy Model Representation Counterexample Blocks Registers OrdinalQuotient)
 remove_test_artifacts() {
     local name file
     for name in "${names[@]}"; do
@@ -36,9 +36,9 @@ for name in "${names[@]}"; do
         grep -Fxq "'$decl' depends on axioms: [propext, Classical.choice, Quot.sound]" "$work/$name.log"
     done < <(awk '/^#print axioms / {print $3}' "$work/$name.lean")
 done
-test "$(grep -h '^#print axioms ' "$work"/*.lean | sort -u | wc -l)" -eq 61
-grep -Fxq "'Predictor.odell' depends on axioms: [propext, Classical.choice, Quot.sound]" \
-    "$work/Counterexample.log"
+test "$(grep -h '^#print axioms ' "$work"/*.lean | sort -u | wc -l)" -eq 83
+grep -Fxq "'Predictor.odellOrdinal' depends on axioms: [propext, Classical.choice, Quot.sound]" \
+    "$work/OrdinalQuotient.log"
 if grep -En 'sorry|admit|^axiom |^opaque |^unsafe |native_decide' "$work"/*.lean "$work"/*.log; then
     exit 1
 fi

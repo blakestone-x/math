@@ -1,18 +1,19 @@
-# A countable compact counterexample to Odell's Problem 4
+# A counterexample on \([0,\omega^\omega]\) to Odell's Problem 4
 
-**Predictor.odell** in [Counterexample.lean](Counterexample.lean) gives an unconditional negative answer to the countable compact metric version of E. Odell's [Problem 4, §3, preprint p. 11](https://arxiv.org/abs/math/9201219), *Illinois Journal of Mathematics* 36 (1992), 681–695.
+**Predictor.odellOrdinal** in [OrdinalQuotient.lean](OrdinalQuotient.lean) gives an unconditional negative answer on the specified ordinal interval in E. Odell's [Problem 4, §3, preprint p. 11](https://arxiv.org/abs/math/9201219), *Illinois Journal of Mathematics* 36 (1992), 681–695.
 
-It proves the existence of a countable compact metrizable Hausdorff space \(K\) and a closed real linear subspace \(N\subset C(K,\mathbb R)\) such that the quotient \(C(K,\mathbb R)/N\) contains a linear isometric copy of real \(\ell_2\) and is not \(c_0\)-saturated. The map is into the quotient of the entire function space. No assumption on existence of an auxiliary embedding, compact family of approximants or scalar pairing remains in the theorem.
+For the specific ordinal interval \(K=[0,\omega^\omega]\) with its order topology, the theorem proves there is a closed real linear subspace \(N\subset C(K,\mathbb R)\) such that \(C(K,\mathbb R)/N\) contains a linear isometric copy of real \(\ell_2\) and fails \(c_0\)-saturation. The map is into the quotient of the entire function space. No assumption on existence of an auxiliary embedding, compact family of approximants or scalar pairing remains in the theorem.
 
-This proof constructs \(K\) as a compact subset of \(\mathbb R^{\mathbb N}\) with its product topology. It asserts metrizability through Mathlib's MetrizableSpace. The identification with any specific ordinal interval, the general Szlenk theorem, complex scalars, operator factorizations and convex approximation are outside these five files.
+The formal argument supplies its own direct ordinal construction. In particular, there is no appeal to the classification of countable compact metric spaces. The first five files also prove a separate version with an existentially specified countable compact metrizable space in place of this ordinal interval. The general Szlenk theorem, complex scalars, operator factorizations and convex approximation are outside the scope of this verification.
 
 ## Reading the statement
 
+* Predictor.Stage is the subtype of Mathlib ordinals in universe 0 bounded above by \(\omega^\omega\). The initial segment starts at ordinal zero, includes its upper endpoint and inherits order topology. Predictor.compactStage and Predictor.stageCountable verify compactness and countability.
 * Predictor.Square is Mathlib's real space of square-summable scalar sequences, expressed as lp with exponent 2.
 * Predictor.NullSeq is ZeroAtInftyContinuousMap on discrete \(\mathbb N\) with values in \(\mathbb R\). This is \(c_0\) with the supremum norm, since the compact subsets of a discrete space are exactly the finite subsets.
 * Predictor.Saturated states that each closed infinite-dimensional real subspace contains a closed linear subspace continuously linearly equivalent to NullSeq, with continuous inverse.
 * Nonempty (Square →ₗᵢ[ℝ] (C(K,ℝ) ⧸ N)) asserts existence of a real linear norm-preserving map into the quotient by \(N\). Its closedness is proved.
-* Predictor.hilbert supplies the representation of every separable real Hilbert space. Predictor.squareSeparable and Predictor.squareInfinite verify the properties of the concrete target.
+* Predictor.ordinalHilbert supplies the representation of every separable real Hilbert space. Predictor.squareSeparable and Predictor.squareInfinite verify the properties of the concrete target.
 
 ## Construction
 
@@ -38,11 +39,27 @@ For fixed \(k\), set \(r_i=2^i b(y_k)-s_i(k)\). Then
 \]
 The initial bound \(|r_0|\le R=\|y_k\|<1\) gives \(h_i(k)\to0\) uniformly over all such choices for fixed \(k\). The estimate is \(|r_i|\le\max\{3/4,\ 1-(i+1)(1-R)\}\). Once \(|r_i|\le3/4\), the next two bounds are \(17/32\) and \(3/32\), after which the error controls the residual. Telescoping gives \(\sum_{i=0}^\infty 2^{-i-1}h_i(k)=b(y_k)\). [Odell.lean](Odell.lean) proves these estimates and summation of the corresponding operator series.
 
-**3. Compactness and countability.** [Model.lean](Model.lean) defines \(K\) as the pointwise closure of all rows \(h_i\) chosen consistently with one functional at all levels. The rows take values in \([-1,1]\), so \(K\) is compact. For each fixed \(i\), even unrestricted rows from arbitrary choices of predictors through level \(i\) lie in a countable compact set \(L_i\), by finite products and continuity.
+**3. Constructing the ordinal parameterization.** [Model.lean](Model.lean) defines a row as coherent at level \(i\) if it is an output \(h_i\) from one functional and a sequence of predictors tracking it through all levels. More general choices of predictor rows need not have the uniform decay used above.
 
-For \(0\ne z\in K\), choose \(k\) with \(z(k)\ne0\). All sufficiently late coherent rows have absolute value at coordinate \(k\) below \(|z(k)|/2\). The union of the finitely many earlier \(L_i\)'s with the closed slab \(\{|w(k)|\le |z(k)|/2\}\) is closed and contains every coherent row. It contains \(z\), which must therefore belong to an earlier \(L_i\). Consequently \(K\subset\{0\}\cup\bigcup_i L_i\), proving countability.
+[Registers.lean](Registers.lean) codes the general outputs at level \(i\) by a reader \(G\) of finite sets \(S\subset\mathbb N\). Each such output is \(G(S)\) for some \(|S|\le m_i<\infty\). For each fixed \(k\), \(G(S)(k)\) depends only on membership bits below some finite threshold. Indeed a single update is read from a singleton with cutoff at \(k\). Combining two records by tagging their elements with even and odd parity keeps their labels separate even in case of repeated predictor updates. This gives the visibility property for every pointwise binary operation, including the clipped recursion.
 
-**4. An actual quotient.** Let \(e_k\in C(K,\mathbb R)\) be the coordinate function \(z\mapsto z(k)\), of norm at most one. For each norm-one \(b\), the weighted sum of evaluations at the corresponding rows \(h_i\) with coefficients \(2^{-i-1}\) has norm at most one and takes every \(e_k\) to \(b(y_k)\).
+[OrdinalQuotient.lean](OrdinalQuotient.lean) replaces \(G(S)(k)\) by zero if its value is not attained at \(k\) by *any* coherent output at level \(i\). This operation depends solely on the one scalar and its coordinate. It preserves visibility and every coherent output. The modified reader takes only values of absolute value at most one, with uniform decay in \(i\) for each \(k\), even on codes that fail to represent coherent choices. There is no requirement that a modified row be coherent.
+
+For any visible reader, readOrdinal in [Registers.lean](Registers.lean) constructs a continuous map on the ordinals whose values on \([0,\omega^m]\) include all readings of size at most \(m\). Other values are readings of arbitrary finite sets. At \(m=0\) take the constant empty reading. In the induction step split nonempty sets by their least element \(i\). The child reader takes \(T\) to the reading of
+\[
+ \{i\}\cup\{j\in T:j>i\}.
+\]
+The child readers are visible and their outputs eventually agree with the empty reading for each fixed coordinate, uniformly over \(T\).
+
+[Blocks.lean](Blocks.lean) combines these child maps on the clopen intervals
+\[
+ (a_i,a_i+1+\omega^m],\qquad a_i=\omega^m(2i),
+\]
+below \(\omega^{m+1}\). At the outermost step the levels of varying depths \(m_i\) fit on disjoint blocks \((a_i,a_i+1+\omega^{m_i}]\) with \(a_i=\omega^{r_i}\), where \(r_i\) is strictly increasing and \(r_i\ge m_i\). Each such block lies below \(\omega^\omega\). In either step the child parameter on a block is the ordinal difference \(t-(a_i+1)\). Off the blocks use the limiting row, respectively the empty reading or zero. Continuity at a point outside every block follows by excluding finitely many early closed blocks and using uniform coordinatewise convergence on the rest.
+
+The resulting continuous row map \(F:K\to\mathbb R^{\mathbb N}\) is bounded in absolute value by one in every coordinate and covers every coherent output at every scale.
+
+**4. An actual quotient.** Let \(e_k\in C(K,\mathbb R)\) be the coordinate function \(t\mapsto F(t)(k)\), of norm at most one. For each norm-one \(b\), the weighted sum of evaluations at preimages of the corresponding rows \(h_i\) with coefficients \(2^{-i-1}\) has norm at most one and takes every \(e_k\) to \(b(y_k)\).
 
 Pairing.subquotient in [Odell.lean](Odell.lean) takes the closed linear span of the pairs \((e_k,y_k)\) in the product with maximum norm. The scalar identities and Hahn–Banach give \(\|x\|\le\|e\|\) for every pair \((e,x)\) in this span. First projection is an isometry onto a closed subspace \(M\subset C(K,\mathbb R)\). Second projection induces a contraction \(Q:M\to H\). Approximating a direction to arbitrary accuracy and correcting the residual by a convergent series yields, for every \(x\) and \(\epsilon>0\), an exact lift of norm \(<\|x\|+\epsilon\). Hence \(M/\ker Q\) is linearly isometric to \(H\). Existence of norm-minimizing lifts is unnecessary.
 
@@ -52,10 +69,10 @@ Pairing.subquotient in [Odell.lean](Odell.lean) takes the closed linear span of 
 
 ## Replay
 
-Use Lean 4.37.1 and Mathlib revision 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf. All five source files are included here. From that Mathlib checkout obtain the compiled imports if needed.
+Use Lean 4.37.1 and Mathlib revision 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf. All eight source files are included here. From that Mathlib checkout obtain the compiled imports if needed.
 
 ~~~sh
-lake exe cache get Mathlib.Analysis.Normed.Module.HahnBanach Mathlib.Analysis.Normed.Group.Quotient Mathlib.Analysis.Normed.Operator.Banach Mathlib.Analysis.Normed.Operator.Prod Mathlib.Tactic.Linarith Mathlib.Tactic.Abel Mathlib.Analysis.InnerProductSpace.Dual Mathlib.Analysis.InnerProductSpace.l2Space Mathlib.Tactic.Positivity Mathlib.Tactic.Ring Mathlib.Topology.ContinuousMap.Compact Mathlib.Topology.Metrizable.Basic Mathlib.Topology.ContinuousMap.ZeroAtInfty
+lake exe cache get Mathlib.Analysis.Normed.Module.HahnBanach Mathlib.Analysis.Normed.Group.Quotient Mathlib.Analysis.Normed.Operator.Banach Mathlib.Analysis.Normed.Operator.Prod Mathlib.Tactic.Linarith Mathlib.Tactic.Abel Mathlib.Analysis.InnerProductSpace.Dual Mathlib.Analysis.InnerProductSpace.l2Space Mathlib.Tactic.Positivity Mathlib.Tactic.Ring Mathlib.Topology.ContinuousMap.Compact Mathlib.Topology.Metrizable.Basic Mathlib.Topology.ContinuousMap.ZeroAtInfty Mathlib.SetTheory.Ordinal.Topology Mathlib.SetTheory.Ordinal.Exponential
 ~~~
 
 Then, in this folder, run
@@ -65,4 +82,4 @@ set -o pipefail
 bash check.sh /path/to/mathlib4 | diff -u receipt.txt -
 ~~~
 
-[check.sh](check.sh) compiles the sources into a fresh directory with warnings treated as errors. It records toolchain and source hashes and checks all 61 theorem declarations against the [axiom audit](receipt.txt), including the unconditional final theorem. Both clean runs reproduced the same receipt. Every audited result depends only on propositional extensionality, classical choice and quotient soundness.
+[check.sh](check.sh) compiles the sources into a fresh directory with warnings treated as errors. It records toolchain and source hashes and checks all 83 theorem declarations against the [axiom audit](receipt.txt), including the unconditional final theorem. Both clean runs reproduced the same receipt. Every audited result depends only on propositional extensionality, classical choice and quotient soundness.
