@@ -1,5 +1,12 @@
 # Recent highlights
 
+## December 26 — Full Banach entropy formula and fourth-model sandpile contrast
+
+- [Exact metric entropy across all real Banach exponent pairs in the strict compact regime](Analysis/Allard-Bolcskei-Mixed-Infinite-Exponent-Exact-Entropy-All-Banach-Pairs-Volume-Rigidity-20261226/README.md): Both p=∞ finite q and finite p q=∞ exact leading constants; q∞ scalar shifted lattice formula and explicit p=1 zeta constant (p=m=1 K=π/√2). Together with finite-p,q and prior pure box exact, all real strict compact pairs covered; optimized volume equality only Laplace and Gaussian diagonal. Prior order/rectangle/intervall packing credited.
+- [Fourth-model exact integer abelian sandpile nonuniversality](Probability/Chen-Kudler-Flam-Integer-Abelian-Sandpile-Fourth-Model-Exact-Shape-Density-20261226/README.md): Same measured GH line, distinct shape even homogeneous diamond/triangle chains; exact mass densities 4 and 9/2, signed flux residue pattern, O(1) endpoint errors and mixed asymmetry. Completes unconditional Q5 counterexample for four models. Prior Ali–Dhar burning breakpoint and Rossin lower bound credited. Not arbitrary energy-convergent or stationary model.
+
+Two scoped mathematical extensions of existing research programs, not separate original named solves. Independent internal audits; no external review or settled priority.
+
 ## December 26 — Critical entropy exact constant, Slater subspace classification, formal Euler error
 
 - [Exact critical slow-tail entropy constant one, including complex coordinates](Analysis/Allard-Bolcskei-Kuhn-Critical-Slowly-Varying-Tails-Exact-Entropy-Constant-One-20261226/README.md): All 1≤q<p≤∞, summable slowly varying tail S_n for monotone diagonal. Exact dyadic entropy e_n∼S_n^(1/r), including critical RV axes and complex scalars. Exact matching Allard 2026 ψ-normalized ratio, no relative inverse rate claim. Kühn 2008 comparability credited via Fischer 2020; original full text inaccessible, priority unresolved.
