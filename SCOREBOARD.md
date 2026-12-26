@@ -1,5 +1,9 @@
 # Proof fleet scoreboard
 
+## [Sharp Rényi concavity under Gaussian smoothing · 26 December 2026](Analysis/Renyi-Heat-Concavity-and-Fourier-Variance-20261226/README.md)
+
+Proposed sharp dimension-uniform orders and powers, finite-dimensional transition rates and a Fourier variance inequality. Includes internal reviews, exact checks and partial Lean verification.
+
 ## [Which car parked last? · 26 December 2026](Probability/Renyi-Parking-Last-Car-Inference-and-Sharp-Time-Transition-20261226/README.md)
 
 **Candidate proofs with internal review.** Optimal last-car probability 0.555228458706… and a sharp conditional transition for late arrivals. The maximum-gap argument supplies a dependence step left conditional by Kumar. Exact enumeration, interval bounds and 128,000 simulated streets. [Lean](Probability/Renyi-Parking-Last-Car-Inference-and-Sharp-Time-Transition-20261226/formal/README.md) covers deterministic lattice lemmas only. Priority remains provisional.

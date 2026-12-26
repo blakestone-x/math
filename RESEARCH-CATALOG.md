@@ -1,5 +1,9 @@
 # Research catalog — Blake Stone
 
+## [Sharp Rényi concavity under Gaussian smoothing · 26 December 2026](Analysis/Renyi-Heat-Concavity-and-Fourier-Variance-20261226/README.md)
+
+Proposed sharp dimension-uniform orders and powers, finite-dimensional transition rates and a Fourier variance inequality. Includes internal reviews, exact checks and partial Lean verification.
+
 ## [Which car parked last? · 26 December 2026](Probability/Renyi-Parking-Last-Car-Inference-and-Sharp-Time-Transition-20261226/README.md)
 
 Proposed probability theorems on optimal last-car inference, the conditional time law at scale √L log L, a Poisson limit across all grid resolutions, and simultaneous largest and smallest gap extremes. [Manuscript](Probability/Renyi-Parking-Last-Car-Inference-and-Sharp-Time-Transition-20261226/paper.pdf) · [Grid supplement](Probability/Renyi-Parking-Last-Car-Inference-and-Sharp-Time-Transition-20261226/lattice-supplement.md) · [Reproduction](Probability/Renyi-Parking-Last-Car-Inference-and-Sharp-Time-Transition-20261226/checks/README.md).
