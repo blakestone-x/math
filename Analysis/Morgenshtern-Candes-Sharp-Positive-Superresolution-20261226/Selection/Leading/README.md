@@ -22,7 +22,7 @@ The comparison is with all selections on the specified domain, with no regularit
 
 [Hermite interpolation](interpolation.tex) expresses the norm exactly for full-support references. For any selection the boundary forces a quotient norm lower bound from moving the support and masses. The leading term comes from total coalescence on the [circle](circle.tex) and coalescence at either [interval endpoint](interval.tex). For [probability measures](probabilities.tex) quotient further by constants. The optimal interval reference now lies on the boundary, where the dual normalization can be singular. Interpolate using one extra endpoint at a time and combine the two interpolants with nonnegative weights. This controls the singular limit.
 
-The [earlier review](REVIEW.md) and [follow-up](FOLLOWUP.md) concern the full cone. The follow-up includes literature limitations. The finite-face geometry and classical representing measures are prior mathematics. Priority for the quantitative minimax formulas remains open. There is no outside peer review or formal verification here.
+The [earlier review](REVIEW.md) and [follow-up](FOLLOWUP.md) concern the full cone. The [fixed-mass review](sr-review-probability-slice.md) gives an independent argument and identifies the classical upper principal representation at odd input degree. The follow-up includes literature limitations. The finite-face geometry and classical representing measures are prior mathematics. Priority for the quantitative minimax formulas remains open. There is no outside peer review or formal verification here.
 
 Run in this folder with TeX Live and standard Python 3.
 

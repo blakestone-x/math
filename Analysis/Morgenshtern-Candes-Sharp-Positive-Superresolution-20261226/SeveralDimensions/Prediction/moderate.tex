@@ -1,0 +1,152 @@
+\section{Prediction with a prescribed additive tolerance}
+\label{moderate}
+
+Suppose $f\ge B_k r$, take $F=f$, and let $H_0=4H$.
+For any integer $q\ge1$ we construct rational moments
+$v^L$ through $H_0$, with
+\begin{equation}\label{moderatebound}
+   \|\im h(v^L-x)\|_p\le C_k^r(h/f)^{s+k/p'}
+                   (\|z\|_p+2^{-q}\|Y\|_p),
+          \qquad f\le h\le H_0 .
+\end{equation}
+The bit cost is polynomial also in $q$.
+
+\subsection{Effective approximation}
+
+Choose a sufficiently large fixed integer $C_0=C_0(k)$
+and put
+$\xi=2^{-q}(1+H_0)^{-4k}C_0^{-r}$.
+We can take $J=O_k(q+r+\log(2+H_0))$ in the masks,
+and $M=O_k(J+H_0/n)$, $M\ge s$, to compute rational
+complex polynomials of degree at most $M$ on each
+chart $l$ satisfying
+\begin{equation}\label{poly}
+ \loc{P_{i,\alpha,l}-G_{i,\alpha}|_{C_l}}\le\xi,\qquad
+ \loc{P_{\gamma,l}-X^\gamma|_{C_l}}\le\xi
+                                      \quad(\gamma\in\bx{H_0}).
+\end{equation}
+Here different subscripts distinguish the two families.
+
+To prove this, integrate $J$ times by parts in a
+coordinate of maximum frequency. By \eqref{hider}
+and the support volume,
+\[
+ |\widehat g_{i,\alpha}(\gamma)|\le C_k^r n^{-k}
+           (C_k nJ/|\gamma|_\infty)^J
+                                   \qquad (\gamma\ne0).
+\]
+Outside the box of radius $P_0=\lceil A nJ\rceil\ge f$
+for a sufficiently large fixed $A=A(k,b)$, the Fourier
+coefficients of $G$ equal those of $g$. Summing over
+maximum-norm shells of size $O_k(t^{k-1})$ at radius
+$t$ gives tail in the chart norm at most
+\[
+ C_k^r(P_0/n)^k(C_k P_0/(nr))^s(C_k nJ/P_0)^J.
+\]
+This decays exponentially in $J$ by increasing $A$,
+since $s+k\le J/4$, $(J/r)^{2r}\le e^{2J/e}$ and
+$J^k\le e^{kJ/e}$. Choose the proportionality constant
+in $J$ to bound this by $\xi/4$.
+
+Substitute $t=(l+u)/n$ and truncate each exponential
+by its scalar Taylor polynomial in $2\pi i\gamma\cdot u/n$.
+Set $V=2\pi k\max(P_0,H_0)/n$.
+The derivative of order $a\le s$ leaves a Taylor
+tail beginning at degree $M-a+1$, with factor after
+normalization bounded by $(1+V/r)^s\le e^{2V}$.
+The factorial estimate gives exponential decay in $M$
+for $M$ a sufficiently large multiple of $V+J$.
+This absorbs the absolute sum of retained coefficients,
+at most $2^r(2P_0+1)^k(2/n)^k$ by the mask support
+and the multiplier bound. The same reasoning works
+for the output exponentials directly.
+
+Mask coefficients have polynomial bit length by
+the beta and binomial formulas. Integrals against
+retained frequencies are products of univariate
+integrals of rational polynomials against exponentials
+over rational intervals. Integrate by parts finitely
+many times, using ordinary polynomial integration at
+zero frequency. Nonzero rescaled angular frequencies
+have modulus at least $2\pi/n$. The factorials, powers
+and sums of absolute coefficients in these computations
+are bounded by $2^{\mathrm{poly}_k(f,H,J)}$.
+The multipliers of $R,S$ on this finite box are
+rational by convolution of the original kernel
+coefficients. Standard series for $\pi$ and the phases
+with polynomial guard precision thus suffice. For
+the final rounding, absolute coefficient errors summing
+to $\xi/(4(1+M)^s)$ cost at most $\xi/4$ in chart
+norm. This proves \eqref{poly} with polynomial bit cost.
+
+\subsection{Updating the moments}
+
+Start with $m_i^0=0$, $w_i^0=0$ on each chart.
+Let $Y_*$ be the maximum absolute real or imaginary
+part of an observed coefficient, so $Y_*\le\|Y\|_p$.
+For $t=0,\ldots,q-1$ compute
+\[
+ m_{i,\alpha}^{t+1}=\int_{\T^k}g_{i,\alpha} RY
+              +\sum_l w_l^t(P_{i,\alpha,l})+\rho^t_{i,\alpha},
+       \qquad |\rho^t_{i,\alpha}|\le\xi Y_* .
+\]
+The last term includes evaluation error of the known
+integral and fresh dyadic rounding. Obtain $w_i^{t+1}$
+by Proposition~\ref{solver} with data $m_i^{t+1}$.
+For $Y=0$ use all zero arrays.
+
+Put $\mu_i=\chi_i\mu$ in local coordinates,
+$E_i^t=\max_\alpha|m_{i,\alpha}^t-\mu_i(u^\alpha)|$.
+By the absolute moment estimate in the proof of
+Lemma~\ref{stability} applied to $\mu$,
+\[
+   \|E^0\|_{\ell^p}\le C_k^r n^{-k/p'}(\|Y\|_p+\|z\|_p).
+\]
+
+To estimate the update error write, for the indicated
+test restricted to chart $l$,
+\begin{equation}\label{split}
+       w_l^t(P)-\mu_l(G)=(w_l^t-\mu_l)(P)+\mu_l(P-G).
+\end{equation}
+The first term uses the polynomial solver and
+$\loc P\le(C_k/b)^r D_{il}+\xi$. Apply \eqref{jet}
+to the second using the true local moments bounded
+by $E_l^0$. This is essential because $\|\mu_l\|_{\TV}$
+can be arbitrarily large compared with the low moments.
+Using $RL=S$, symmetry and the partition of unity,
+\begin{equation}\label{update}
+ E_i^{t+1}\le\int_{C_i}|Rz|+(C_k/b)^r\sum_l D_{il}E_l^t
+        +C_k^r\xi\sum_l(E_l^t+E_l^0)+\xi Y_* .
+\end{equation}
+The matrix of ones has norm $n^k$ on every $\ell^p$.
+Thus with $C_0$ large the sum of the two matrix
+coefficients multiplying $E^t$ has norm at most $1/2$.
+The integrated noise term costs $C_k^r n^{-k/p'}\|z\|_p$.
+Since $\xi n^k\le2^{-q}C_0^{-r}$, iteration gives
+\begin{equation}\label{after}
+ \|E^q\|_{\ell^p}\le C_k^r n^{-k/p'}
+                        (\|z\|_p+2^{-q}\|Y\|_p).
+\end{equation}
+Comparison with the truth zero and noise $Y$ bounds
+all rounded inputs by $C_k^r\|Y\|_1$. If nonzero,
+$Y_*$ has a reciprocal of polynomial bit length.
+Thus the integral precision, rational LP input and
+solution sizes are polynomial at every iteration.
+Fresh rounding prevents denominators from accumulating.
+
+Finally set $v^L_\gamma=\sum_l w_l^q(P_{\gamma,l})$.
+Tests in \eqref{out} have absolute Fourier coefficient
+sum at most $(2H_0+1)^k$. Their polynomial approximants
+by linearity therefore cost at most $(2H_0+1)^k\xi$
+in chart error. By \eqref{split} the extra error in
+either cell bound in Lemma~\ref{stability} is at most
+$C_k^r(2H_0+1)^k\xi\sum_l(E_l^q+E_l^0)$. Its $\ell^p$
+norm over cells costs at most
+\[
+ C_k^r(2H_0+1)^k\xi n^k
+               (\|E^q\|_{\ell^p}+\|E^0\|_{\ell^p}),
+\]
+within the bound \eqref{after}. The remaining terms
+use \eqref{out} as before with $E^q$ in place of the
+local moment vector. Interpolating within cells and
+using \eqref{after} proves \eqref{moderatebound}.

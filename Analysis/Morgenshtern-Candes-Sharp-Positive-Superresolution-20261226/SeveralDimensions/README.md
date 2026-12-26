@@ -2,6 +2,8 @@
 
 **26 December 2026 · research checkpoint and handoff**
 
+[Follow-up on arbitrary off-grid locations](Prediction/README.md)
+
 [12-page paper](paper.pdf) · [TeX](paper.tex) · [Internal audit](sr-review-grid.md) · [One-dimensional result](../Algorithms/README.md) · [Project index](../README.md)
 
 A blurred two-dimensional image can contain many sources, grouped in many small regions. The question is whether a computer can recover a sharper image stably when we know how many sources can crowd into a region, without being told where the regions are or how small the gaps inside them may be.

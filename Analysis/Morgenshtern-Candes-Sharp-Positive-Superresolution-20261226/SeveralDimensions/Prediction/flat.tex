@@ -1,0 +1,134 @@
+\section{A rational extension near exact data}\label{flat}
+
+Return to $f\ge B_k r$. Put $\delta=\max|u_\gamma|$,
+and let $B$ be the total bit length of the input.
+For loose polynomial bounds set
+\[
+  A=C(k)+B+4kH+(f+1)^k,\qquad J_0=A^{24},\qquad
+  \rho=2^{-J_0^2},\qquad P=J_0^5,
+\]
+where $C(k)$ is a sufficiently large effective integer.
+All claims in this section concerning the true support
+$\mathcal S$ assume $\delta\le2^{-P}$. Only $y$ and
+the problem parameters are used in the computation.
+
+\subsection{A bounded interpolation property}
+
+Write $D=\{0,\ldots,f-1\}^k$ and $F=\{0,\ldots,f\}^k$.
+For every integer vector $\gamma$, there is a
+polynomial $F_\gamma$ with exponents in $D$ agreeing
+with $X^\gamma$ on $\mathcal S$. For
+$|\gamma|_\infty\le A$ we may take
+\begin{equation}\label{boundinterp}
+                         |F_\gamma|_c\le2^{A^4}.
+\end{equation}
+Indeed take $f_1=\lfloor(f-1)/2\rfloor\ge f/4$.
+The charts for cutoff $f_1$ have sides at most
+$16br/f$, so Lemma~\ref{stability} applies at this
+cutoff to $X^{f_1\one}\lambda$ with arbitrary complex
+masses $\lambda$ on $\mathcal S$ and flat gains.
+Take $p=1$, $h=\max(f_1,2|\gamma-f_1\one|_\infty)$.
+A Fourier coefficient of the high image then gives
+\[
+ |\lambda(X^\gamma)|\le
+   2^k C_k^r(h/f_1)^s(2f_1+1)^k
+                       \max_{a\in D}|\lambda(X^a)|.
+\]
+Finite-dimensional duality gives the interpolant and
+\eqref{boundinterp}. Since polynomials separate
+finite sets by products of linear factors,
+$\#\mathcal S\le f^k$. No interpolant is needed by
+the algorithm.
+
+\subsection{A rank test}
+
+For $0\le\gamma_j\le2f$ define a linear functional on
+monomials by
+\[
+       Y'(X^\gamma)=y_{\gamma-f\one}/\ell_{\gamma-f\one},
+      \qquad Y^0(p)=\mu(X^{-f\one}p).
+\]
+Here $Y'$ is defined on the indicated box,
+and $Y^0$ on all polynomials. On that box their monomial error is at most $(f+1)^k\delta$.
+Write $H_E=(Y'(X^{a+c}))_{a,c\in E}$ for $E\subset F$.
+All matrices are complex symmetric, using the bilinear
+pairing. Test exactly whether
+\begin{equation}\label{rank}
+    \operatorname{rank} H_F=\operatorname{rank} H_D
+                  =\operatorname{rank}H_{D+e_j}=R_0
+                              \qquad(1\le j\le k),
+\end{equation}
+where $e_j$ here is the unit coordinate vector.
+On failure skip this branch. At rank zero return the
+zero candidate, since then $Y'$ vanishes on its
+entire box and Lemma~\ref{stability} applies to
+$-\mu$ with low observation $z$.
+
+To see that \eqref{rank} necessarily passes at the
+stated precision, use \eqref{boundinterp} to express
+the monomials indexed by $F$ on $\mathcal S$ as
+linear combinations with exponents in $E$, for
+$E=D$ or any $D+e_j$. For the shifted boxes
+interpolate after division by $X_j$. With $V_E$
+the matrix of coefficients, the noiseless Hankel
+matrices satisfy $H_F^0=V_E H_E^0 V_E^{\mathsf T}$,
+and hence in Euclidean operator norm
+\begin{equation}\label{rankerr}
+             \|H_F-V_E H_E V_E^{\mathsf T}\|
+                          \le 2^{A^5}\delta.
+\end{equation}
+Clear the entries of $H_F$ by the product of the input
+denominators times $((f+1)!)^k$. This takes at most
+$A^3$ bits and gives Gaussian integers of modulus
+at most $2^{A^4}$. All matrices have size at most $A$.
+Every nonsingular square submatrix has inverse norm
+at most $2^{A^6}$ by cofactors and the determinant
+lower bound one after clearing. Restricting
+\eqref{rankerr} to a nonsingular rank-size minor of
+$H_F$ shows its rank cannot exceed that of $H_E$,
+since a singular matrix differs from an invertible
+one in norm by at least the reciprocal inverse norm.
+This proves \eqref{rank}.
+
+\subsection{Constructing the commuting shifts}
+
+For $R_0>0$ choose $R_0$ independent columns of $H_D$
+indexed by $I\subset D$. By symmetry the corresponding
+rows span the row space. Thus $G=H_I$ is nonsingular,
+since a relation among the selected columns on these
+rows would hold everywhere on $D$. For $c\in F$ set
+\[
+       v_c=G^{-1}(Y'(X^{i+c}))_{i\in I}.
+\]
+The $v_i$, $i\in I$, are the standard basis. Since
+the selected minor is a full-rank minor in $H_F$,
+\[
+         v_a^{\mathsf T}Gv_c=Y'(X^{a+c})\qquad(a,c\in F)
+\]
+by factoring through these columns. Define $T_j$
+by $T_jv_i=v_{i+e_j}$ on the basis. The Hankel
+identity gives $T_j^{\mathsf T}G=GT_j$, so
+$T_j v_c=v_{c+e_j}$ whenever $c,c+e_j\in F$, by
+pairing with each basis vector. For distinct $j,l$,
+$i+e_j+e_l\in F$ on the basis, proving commutation.
+Each $T_j$ is invertible since the $v_c$ for
+$c\in D+e_j$ span by \eqref{rank}. Also
+$v_c=T^c v_0$ throughout $F$, with
+$T^\gamma=\prod_j T_j^{\gamma_j}$.
+
+Define the rational prediction, using a superscript
+to distinguish it from the column vectors,
+\begin{equation}\label{predict}
+        v^R_\gamma=v_0^{\mathsf T}G T^{\gamma+f\one}v_0
+                        \qquad(\gamma\in\bx{4H}).
+\end{equation}
+It equals $y_\gamma/\ell_\gamma$ in $\bx f$, by
+splitting $\gamma+f\one$ in $F+F$ and moving powers
+through the bilinear pairing. This completes the
+algorithm for this branch. All steps use polynomial
+bit time, including negative powers. Indeed the common
+denominators for the shifts and their inverses need
+only be raised to the polynomial number of factors,
+and the numerator bit lengths increase at most linearly
+in this number times polynomial entry and dimension
+bounds.

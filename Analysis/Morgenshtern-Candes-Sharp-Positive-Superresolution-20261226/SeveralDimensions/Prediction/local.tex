@@ -1,0 +1,140 @@
+\section{Polynomial prediction on a cube}\label{local}
+
+Let $Q=[-1,1]^k$. Let $\PP_m$ denote polynomials of
+total degree at most $m$, and $|P|_c$ the absolute
+sum of their coefficients. For functions on $Q$ use
+\[
+         \|g\|_{d,r}=\max_{|\alpha|\le d}
+                  r^{-|\alpha|}\|\partial^\alpha g\|_\infty .
+\]
+Here $|\alpha|=\sum_i\alpha_i$ for nonnegative
+multi-indices. Pairings are bilinear.
+By a jet of multiplicity $m$ at $a$ we mean a linear
+combination of evaluations $\partial^\alpha g(a)$
+with $|\alpha|<m$. We charge $m$ units of the site
+count for this entire jet.
+
+\subsection{A local estimate including jets}
+
+For a list of $d\le2r$ sites $a_0,\ldots,a_{d-1}$
+with repetitions let $[a_0,\ldots,a_j]g$ denote the
+integral of $g$ at the barycentric combination over
+the standard $j$-simplex of volume $1/j!$, with evaluation
+for $j=0$. Kergin interpolation \cite{ker} gives
+\[
+   g(u)=\sum_{j<d}[a_0,\ldots,a_j]g_j
+             + [a_0,\ldots,a_{d-1},u]g_d,
+   \qquad g_j=\partial_{u-a_0}\cdots\partial_{u-a_{j-1}}g .
+\]
+Directions are fixed during differentiation. The formula
+follows by telescoping
+$[F,u]h-[F,a]h=[F,a,u]\partial_{u-a}h$
+for a preceding list $F$, by splitting the last
+barycentric weight and integrating the derivative.
+The polynomial part has coefficient sum at most
+$\sum_{j<d}(2kr)^j\|g\|_{d-1,r}/j!$.
+For $C^d$ tests the remainder is bounded by a
+constant depending on $g$ times $\prod_i|u-a_i|$,
+so all derivatives below each listed multiplicity
+vanish there by Taylor's formula. Thus a sum $\sigma$
+of jets with this list satisfies
+\begin{equation}\label{jet}
+    |\sigma(g)|\le e^{2kr}\|g\|_{d-1,r}
+                     \max_{|\alpha|<d}|\sigma(u^\alpha)|.
+\end{equation}
+Empty lists correspond to zero. The estimate avoids
+all dependence on individual amplitudes.
+
+\subsection{An LP returning a functional}
+
+\begin{proposition}\label{solver}
+Suppose $\sigma$ consists of at most $r$ arbitrary
+point masses in $Q$, and $m$ is given on $\PP_s$
+with maximum monomial error $\epsilon$ from $\sigma$.
+For any $M\ge s$ one can return a functional $w$
+on $\PP_M$ with
+\[
+          |(w-\sigma)(g)|\le C_k^r\epsilon\loc g
+                    \qquad(g\in\PP_M).
+\]
+The algorithm takes no sites or error level. For
+rational data the bit cost is polynomial in $M$ and
+the input size at fixed $k$.
+\end{proposition}
+
+\begin{proof}
+Work with real data and tests first. For
+$h\in\PP_{M-r}$ let $Dh$ list all
+$r^{-|\beta|}\partial^\beta h(t)$ for $|\beta|<r$
+at points of a uniform tensor mesh including the
+endpoints with $4k M^2$ intervals per axis. Then
+\[
+           \|Dh\|_\infty\le\|h\|_{r-1,r}
+                          \le2\|Dh\|_\infty .
+\]
+Indeed apply the classical Markov inequality in each
+variable to each derivative polynomial, moving from
+a maximizing point to a nearest sample one coordinate
+at a time. The loss is at most $k M^2/(4k M^2)$ of
+that polynomial's supremum.
+
+The variables are monomial coordinates of $w$,
+two matrices $U,W$ acting on the rows of $D$, and
+$\tau\ge0$. Put
+\[
+ I(h)=\sum_{|\beta|<r}u^\beta(UDh)_\beta,\quad
+ A=2^{20kr},\qquad d_r=\binom{r-1+k}{k}.
+\]
+Require absolute row sums of $U,W$ at most $A$ and
+$A d_r\tau$ respectively. Minimize $\tau$ subject to
+\begin{align*}
+      |w(u^\beta)-m(u^\beta)|&\le\tau &&(|\beta|<r),\\
+      w(u^\alpha h)&=m(u^\alpha I(h))+(WDh)_\alpha
+                          &&(|\alpha|\le r,\ h\in\PP_{M-r}).
+\end{align*}
+Use the monomial basis for $h$. Products on the two
+sides have degree at most $M$ and $s$ respectively.
+The dimensions are polynomial at fixed $k$, and
+rational coefficients have polynomial bit lengths.
+Standard rational LP applies \cite{lp}.
+
+Pad the true sites to a list of length $r$.
+The Kergin polynomial of $h$ on this list has
+coefficient sum at most $2e^{2kr}\|Dh\|_\infty$.
+Extend its coefficient functionals on the sampled
+range by Hahn--Banach to get admissible rows of $U$.
+With $w=\sigma|_{\PP_M}$, $\tau=\epsilon$ and
+\[
+ W_{\alpha,\cdot}=\sum_{|\beta|<r}
+   (\sigma-m)(u^{\alpha+\beta})U_{\beta,\cdot}
+\]
+all equations hold by interpolation. At an optimum,
+therefore,
+\begin{align*}
+ |(w-\sigma)(B)|&\le 2\epsilon|B|_c
+                                       &&(\deg B<r),\\
+ |(w-\sigma)(Ph)|&\le C_k^r\epsilon|P|_c\|Dh\|_\infty
+                           &&(h\in\PP_{M-r})
+\end{align*}
+for every $P$ of degree at most $r$ vanishing on
+the true sites. Indeed $\sigma(PI(h))=0$ for
+\emph{any} fitted map, so the second bound follows
+by the row budgets and the monomial errors.
+
+Apply the Kergin formula to $g$ with $\loc g\le1$.
+The polynomial part costs $C_k^r\epsilon$. The
+remainder is a sum over $l\in\{1,\ldots,k\}^r$ of
+products
+\[
+ P_l(u)=\prod_{i<r}(u-a_i)_{l_i},\qquad
+ h_l(u)=[a_0,\ldots,a_{r-1},u]
+                   \partial_{l_0}\cdots\partial_{l_{r-1}}g .
+\]
+Here $|P_l|_c\le2^r$ and $h_l\in\PP_{M-r}$ because
+the barycentric argument is affine in $u$.
+Also $\|Dh_l\|_\infty\le r^r/r!\le e^r$ by
+differentiating under the integral. Summing proves
+the result. Run the LP on real and imaginary data
+separately and split tests for the complex version.
+At zero input select zero output.
+\end{proof}

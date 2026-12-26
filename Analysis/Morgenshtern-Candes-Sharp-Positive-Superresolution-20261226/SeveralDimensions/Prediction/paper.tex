@@ -1,0 +1,123 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{135580}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cA}{\mathcal A}
+\allowdisplaybreaks[2]
+\newcommand{\GG}{G_N}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\babs}[1]{|#1|_{\square}}
+\newcommand{\al}{\alpha}
+\newcommand{\be}{\beta}
+\newcommand{\loc}[1]{\|#1\|_{s,r}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\bx}[1]{\Lambda_{#1}}
+\newcommand{\im}[1]{\mathcal A_{#1}}
+\title{Predicting Fourier moments in fixed dimension\\
+from noisy data at arbitrary source locations}
+\author{Research draft for independent evaluation}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We propose an algorithm for predicting higher Fourier
+moments of complex point sources on a torus from the
+low moments, without discretizing the positions.
+For at most $r$ sources in every cube of a prescribed
+size proportional to $r$ diffraction lengths, its
+normalized RMS noise amplification has the optimal
+power $2r-1$ of the resolution ratio. The estimate is
+uniform in the total population, relative positions
+and amplitudes. For rational observations and fixed
+dimension the bit cost is polynomial in the target
+cutoff and input size. A local linear program acts
+on polynomial tests, followed by a correction iteration.
+To remove an additive error even for arbitrarily small
+noise, we prove a rigidity property of the rational
+Hankel extension. On each joint spectral block all
+products of centered shifts of length equal to the
+number of nearby true sites vanish identically.
+This gives a local bound on derivative orders without
+requiring the true nodes to be algebraic.
+\end{abstract}
+
+\section{Statements}
+
+Let $\T=\R/\mathbb Z$, $e(t)=\exp(2\pi i t)$,
+$X_j(t)=e(-t_j)$ on $\T^k$, $X^\gamma=\prod_j
+X_j^{\gamma_j}$ and $\bx h=[-h,h]^k\cap\mathbb Z^k$.
+The moment sequence of a finite complex atomic measure
+$\mu$ is $x_\gamma=\mu(X^\gamma)$. For a sequence $c$,
+write
+\[
+ \lambda_{h,\gamma}=\prod_j(1-|\gamma_j|/(h+1))_+,
+ \quad \im h c(t)=\sum_{\gamma\in\bx h}
+      \lambda_{h,\gamma}c_\gamma e(\gamma\cdot t),
+ \quad |c|_h^2=(2h+1)^{-k}\sum_{\gamma\in\bx h}|c_\gamma|^2 .
+\]
+Observe $y_\gamma=\ell_\gamma x_\gamma+u_\gamma$
+in $\bx f$ with either flat gains $\ell_\gamma=1$
+or triangular gains $\ell_\gamma=\lambda_{f,\gamma}$.
+Write $L\mu$ for the trigonometric polynomial with
+coefficients $\ell_\gamma x_\gamma$, $z$ for the one
+with coefficients $u_\gamma$, and $Y=L\mu+z$.
+Use normalized Lebesgue measure.
+
+\begin{theorem}\label{main}
+Fix $k\ge1$. There are effective constants $B_k,C_k$
+depending only on $k$. Let $H\ge f\ge r\ge1$ be
+integers. Assume at most $r$ sites in every closed
+axis-parallel cube of side $\min(1,B_k r/f)$.
+From the observed $y_\gamma\in\mathbb Q(i)$ and
+the parameters, a deterministic algorithm returns
+$v_\gamma\in\mathbb Q(i)$ on $\bx{2H}$ satisfying
+simultaneously for $f\le h\le H$, $1\le p\le\infty$,
+\begin{align}
+    \|\im h(v-x)\|_p
+       &\le C_k^r(h/f)^{s+k/p'}\|z\|_p,\label{spatial}\\
+    |v-x|_h&\le C_k^r(h/f)^s|u|_f,
+                \qquad s=2r-1,\quad 1/p'=1-1/p .\label{rms}
+\end{align}
+The bit cost is polynomial in $H$ and total input bit
+length, with degree independent of $r$. No noise level
+is supplied. Both powers are sharp, even on nonnegative
+truths.
+\end{theorem}
+
+Source positions and amplitudes are arbitrary real
+positions and complex numbers, respectively. There
+is no sparsity or positivity constraint on the predicted
+array. We do not recover a labeled list of sites.
+The estimates hold for every interpretation of the
+same rational observations, including zero noise.
+The polynomial degrees and constants are large.
+
+\input{prior}
+\input{local}
+\input{charts}
+\input{moderate}
+\input{small}
+\input{flat}
+\input{spectrum}
+\input{finish}
+\input{references}
+\end{document}

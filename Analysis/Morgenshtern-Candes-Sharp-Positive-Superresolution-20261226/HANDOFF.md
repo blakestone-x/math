@@ -38,3 +38,7 @@ The [companion algorithm](Algorithms/HANDOFF.md) addresses the computational que
 ## Fixed dimension and selection constants · 26 December 2026
 
 The [fixed-dimensional construction](SeveralDimensions/README.md) proposes a polynomial bit algorithm with sharp powers for complex data and arbitrary local populations on a grid, with a large dimension-dependent count radius. The [leading-constant study](Selection/Leading/README.md) optimizes over positive moment selections on both the full cone and the probability slice. The latter addresses the asymptotic selection question left in the original selection note. The finite-degree minimax problem remains.
+
+## Arbitrary locations in fixed dimension · 26 December 2026
+
+[Prediction in several dimensions](SeveralDimensions/Prediction/README.md) now treats the off-grid problem left in the previous entry. The new ingredient at extremely small error is an upper bound on each joint spectral block dimension by the number of nearby true atoms. Nine conditional finite-dimensional statements are checked in Lean. A [further review](Selection/Leading/sr-review-probability-slice.md) of the probability slice also identifies the classical upper principal representation in odd degree. The asymptotic minimization claim concerns all selections, including those depending on the target degree.
