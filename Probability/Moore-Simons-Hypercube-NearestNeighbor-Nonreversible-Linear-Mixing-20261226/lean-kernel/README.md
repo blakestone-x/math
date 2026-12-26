@@ -1,0 +1,7 @@
+# Actual physical hypercube finite transition kernel in Lean
+
+This standalone two-module companion includes both the exact Gray-clock finite core and the actual active kernel. The 17 additional Lean declarations verify the four phase-dependent deterministic permutations, nonnegative weighted kernel, row/column sums, exact physical-state bijection, true single-bit edge locality of every nonzero transition, positive directed edge with zero reverse, and physical state count. The stochastic mixing-time theorem and spectral bound remain prose mathematical results, not formalized here.
+
+The author and an independent fresh object replay compiled both modules and all 35 statements in the standalone importer. Lean 4.30.0-rc1 commit 714601baf118066cbf3f282361339c6d06665b2a and actual built Mathlib pins are specified in build.sh. Every axiom report is a subset of propext, Classical.choice and Quot.sound. Exact MooreKernel source SHA256: 8c217a9d51dd1633bd8b1d7b3a251734d6abbcf4ac334887d5d5cfc6dfbb88c6. Exact MooreGrayClock source SHA256: 6a9946cf96365d5036d5c9ef802c6f65e3c2be41d665edabf4e12f9a29ba235f.
+
+Run bash build.sh with LEAN_BIN and MOORE_KERNEL_DEPS pointing to the pinned compiler and built dependency checkout. This checks Git dependency revisions, compiles into a fresh object directory and independently imports the results. The included independent-check.log contains the exact root replay signatures and axiom receipts. This is verified local replay, not an independent clean GitHub Actions run.
