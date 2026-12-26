@@ -1,11 +1,19 @@
 # Full research catalog — Blake Stone
 
+## December 26 — Weak small-mark large-deviation theorem (01:38 UTC)
+
+- [Continuous greedy path/animal large deviations: weaker small-mark hypothesis](Probability/Verges-Continuous-Greedy-Weak-Small-Mark-Full-LDP-20261226/README.md): Answers Verges §1.5 Eq1.34 optimality question negatively: full upper rate and LDP under standard Greedy near zero, retaining large-mark exp moment. Applies all q and β<1, explicit infinite total small-mark mass example. No claim Greedy necessary or dependent/β=1 models; priority provisional.
+- [Independent immutable public Lean replay: actual finite rooted-tree parking](Verification/TreeParking-Public-Lean-Replay-20261226/README.md): Two independent lanes, all11 Git blobs,10 manifests, nine pins, 26+26 standard/axiom-free reports. Finite actual mechanics only; labelled EGF and analytic laws prose; pinned cache not fresh bootstrap.
+
+One substantive complete source-specific mathematical extension with three independent internal audits, plus immutable finite Lean replay. Priority remains provisional; no external peer review.
+
+
 ## December 26 — Closing the bounded rare-arrival parking window, multitype SCCs and covering stability (01:29 UTC)
 
 - [Recursive-tree parking: exact rare window for dominant-singleton and full bounded source families](Combinatorics/Bruner-Panholzer-Recursive-Increasing-Tree-Parking-Bessel-Enumeration-Sharp-Asymptotics-20261226/rare-arrival-dominant-singleton-full-bounded/README.md): Escaping Borel zero and vanishing slope uniformly controlled; exact Lambert-W law and sharp α log n/log log n cutoff in singleton-dominant Contat–Laulin case. Together with prior compact-zero proof covers all bounded Theorem 3 hypotheses. Prior Lambert jump distribution credited; no unbounded arbitrary law or priority claim.
 - [Inhomogeneous finite-type Poisson hypergraph viable core and giant AND-SCC](Probability/Ha-Neri-Annibale-Finite-Type-Poisson-Stable-Core-Irreducible-AND-SCC-20261226/README.md): Exact stable positive greatest-core fixed-point law, type-specific giant SCC fractions and unique sink under irreducible limiting means. Classical branching and homogeneous Penrose credited. No arbitrary correlated/reducible/critical ensemble claim.
 - [Hyperbolic balancing and quantitative spherical covering stability](Geometry/Boroczky-Wintsche-Cross-Polytope-Chamber-Hyperbolic-Balancing-Quantitative-Stability-20261226/README.md): Combinatorial cross-polytope chamber bound and equality are direct prior Borodachov consequences, explicitly credited. Alternative proof gives global midpoint-defect gap and quantitative rotation-aligned local bound; novelty of quantitative mechanism unresolved, not arbitrary-code conjecture.
-- [Lean finite rooted-tree parking process and exact overflow recursion](Combinatorics/Bruner-Panholzer-Recursive-Increasing-Tree-Parking-Bessel-Enumeration-Sharp-Asymptotics-20261226/formal-root-deletion-overflow/README.md): Actual car insertion, permutations/order independence, child-deletion and overflow arithmetic; 26+26 standard/axiom-free checks independently locally replayed. Labelled EGF factorial weights and analytic laws remain prose.
+- [Lean finite rooted-tree parking process and exact overflow recursion](Combinatorics/Bruner-Panholzer-Recursive-Increasing-Tree-Parking-Bessel-Enumeration-Sharp-Asymptotics-20261226/formal-root-deletion-overflow/README.md): Actual car insertion, permutations/order independence, child-deletion and overflow arithmetic; 26+26 standard/axiom-free checks independently replayed from immutable public source. Labelled EGF factorial weights and analytic laws remain prose.
 
 Three substantial independently audited research contributions, including extensions and a quantitative strengthening of a credited qualitative prior; one exact finite Lean certificate. Priority provisional, no external peer review.
 

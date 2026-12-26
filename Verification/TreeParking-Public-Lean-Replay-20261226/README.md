@@ -1,0 +1,3 @@
+# Independent public Lean replay of actual finite rooted-tree parking
+Immutable commit 1830ae7911eb9f2029898c03c3f0d9d94f23ba3a. Two independent lanes verified all 11 Git blobs and 10 manifest items, nine pinned dependencies, fresh proof module and standalone importer EXIT0. 26+26 standard/axiom-free reports and bit-identical object. Actual finite car insertion, root overflow and child-deletion mechanics only. Labelled EGF recurrence/analytic results remain prose. Pinned preexisting dependency cache, not clean network bootstrap or external review.
+[Director replay](director-public-replay.md) · [Independent replay](independent-public-replay.md) · [Checksums](SHA256SUMS)
