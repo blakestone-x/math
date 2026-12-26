@@ -1,5 +1,17 @@
 # Chronological release index
 
+## December 26 — Algebra classification, Euclidean grasshopper attainment, biased sampling and sharp inequalities (03:04 UTC)
+
+- [Perfect evolution algebra PORC, Conjecture 8](Algebra/KMV-Conj8-Perfect-Evolution-Algebra-PORC-Explicit-Modulus-20261226/README.md): Bounded eigenvalue torsion forces explicit modulus H_n, all prime powers, degree n²−n and leading 1/n!; classical Wei–Zou Burnside and centralizer formula credited. Exact 40-case checker and two cold proof audits. Liu prior full report inaccessible, priority provisional.
+- [Idempotent monodromy and corrected field laws, Conjecture 2](Algebra/KMV-Conj2-All-Characteristic-Idempotent-Monodromy-20261226/README.md): Direct all-odd-characteristic symmetric group, uniform odd-q law; char2 GL_n(F2) exact fixed-vector law. Esterov 2019 implies characteristic-zero statement and earlier all-q disproof credited. Not an original full conjecture claim; classical Lang mechanism credited.
+- [The Euclidean grasshopper attainment question](Geometry/Goulko-Kent-Grasshopper-Compact-Binary-Attainment-20261226/README.md): For all dimensions ≥2, radius and mass, bounded binary optimum exists; strict superadditivity, compactness and fractional rounding. No exact optimal shape/value or exclusion of all fractional optimizers. Related L¹-kernel perimeter theory credited.
+- [Unknown biased-generator simulation](Probability/Duvignau-Biased-Generator-Uniformization-Dichotomy-20261226/README.md): Exact uniformization with known bounded relative bias and sharp Θ_R(n) draw cost; source simulation criterion preserved. Unrestricted bias scalar impossibility and exact minimax TV radius. Prior Bernoulli factory credited; fixed iid opaque model.
+- [Sharp balanced Cochran–Lee inequalities](Analysis/Yimer-Persson-Ayele-Cochran-Lee-Sharp-Balanced-Powers-20261226/README.md): Exact gamma-product p<q constants every dimension and rectangle, explicit extremizers; corrected boundedness condition, unbalanced finite sharp values remain open.
+- [Weighted Hardy-to-adjoint comparison](Analysis/Strzelecki-Boza-Soria-Hardy-Adjoint-Sharp-Low-Weights-20261226/README.md): Two complete low-weight parameter regions, exact step-extremal constants, prior unweighted and high-weight branches credited; intermediate region open.
+- [Actual IID stopping sampling gate in Lean](Verification/BIST-IID-Stopping-Sampling-Lean-20261226/README.md): Exact true StopConditions failure fraction ≤2^-n for n≥36,m≥10n, k=ceil(n/10), uniform ordered pair samples with replacement. Four pinned fresh proof modules and separate checker; uniform-hit event remains unformalized.
+
+Six audited scoped mathematical packets and one checked formalization component. No assertion of external peer review or settled priority; not seven independent new conjecture resolutions.
+
 ## December 26 — Infinite dislocation classification, all-budget power domination and exact matrix VC encoding (02:58 UTC)
 
 - [Haas–Pitman–Winkel fixed-factor sigma-finite classification](Probability/Haas-Pitman-Winkel-Fixed-Factor-Sigma-Finite-Classification-20261226/README.md): Exhaustive infinite nonbinary conservative dislocations are scaled PD*(α,θ), 0<α<1, −2α<θ≤−α. Extends Gnedin–Haulk–Pitman's probability theorem via finite multiblock rates, weighted beta moment recovery and finite-tilt uniqueness. HPW construction and earlier probability classification credited. Separate dissipative algebraic extension only, no tree or erosion claim outside source. Two independent exact audits, priority provisional.
