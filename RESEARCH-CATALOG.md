@@ -1,5 +1,9 @@
 # Research catalog — Blake Stone
 
+## [Sharp nonbacktracking Kemeny times and spectral relaxation · 26 December 2026](Graph-Theory/Nonbacktracking-Kemeny-Sharp-Extrema-and-Trace-Gap-20261226/README.md)
+
+Graph theory and probability · A sharp resistance bound of 2/11 per vertex, quantitative four-clique rigidity, a spanning-tree variance inequality and two transitions under partial backtracking. Includes the distinction between probability and resistance budgets for memory. [Paper](Graph-Theory/Nonbacktracking-Kemeny-Sharp-Extrema-and-Trace-Gap-20261226/paper.pdf) · [Prior work](Graph-Theory/Nonbacktracking-Kemeny-Sharp-Extrema-and-Trace-Gap-20261226/PRIOR.md) · [Verification](Graph-Theory/Nonbacktracking-Kemeny-Sharp-Extrema-and-Trace-Gap-20261226/VERIFY.md)
+
 ## December 26 — Robust Boolean minimum, gossip homogenization, quantum entropy and optical demonstrator
 
 - [Accelerated gossip: exact EPD local limit, instability, homogenization](Applied-Mathematics/Berthier-Li-Accelerated-Gossip-EPD-Exact-Local-Limit-Resonance-Homogenization-20261226/README.md): Unsmoothing, counterexample to general coefficient scaling, universal low-frequency law, strong heat-to-Jacobi transfer in specified periodic/quenched settings.

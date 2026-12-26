@@ -1,0 +1,189 @@
+\section{How large can the projection error be?}\label{sec:gap}
+Here we use a different feature of the same network. An edge can carry
+current toward either endpoint as the target changes, but the sum of the
+two inward currents is exactly its spanning-tree inclusion probability.
+Let $q_e=1-p_e$. Put
+\[
+ S_*=\sum_{e\in G}p_e q_e-\sum_{i\in G} w_i-\tfrac13,\qquad
+ X=2\sum_{e=ij\in G}a_{i,e}a_{j,e}.
+\]
+Equations \eqref{eq:star} and \eqref{eq:p} imply
+\begin{align}
+ \gap &\le\sum_e p_e^2-X-\sum_i\frac{(1-\pi_i)^2}{d_i}
+ =\frac n2-\frac43+\frac{2n-1}{N}-S_*-X . \label{eq:slack}
+\end{align}
+Here $\sum p_e=n-1$ by counting tree edges, including all shorts.
+We will show that $S_*$ is nonnegative, and that reducing it forces $X$
+to grow. The two quantities account for the square-root correction.
+
+\subsection{A spanning-tree variance inequality}
+Suppress every maximal path with degree-two interior and endpoints of higher
+degree. The resulting connected multigraph $H$ has $h$ vertices, all with
+their original degrees at least three. It may have loops and parallel links.
+Call a link subdivided if its original path had at least one internal vertex,
+and let $k$ count such links. A loop counts twice toward degree.
+Give link $ij$ resistance $w_i+w_j$, its series sum. Write $p$ for its
+tree probability in $H$, $q=1-p$. A loop has $p=0$.
+
+\begin{lemma}\label{lem:tree}
+For every graph under consideration,
+\[
+ \sum_{e\in G}p_e(1-p_e)\ge\sum_i\left(\tfrac12-\frac1{d_i}\right)+\tfrac13 .
+\]
+Moreover $h+k=O(1+S_*)$ with an absolute constant.
+\end{lemma}
+\begin{proof}
+A direct link contributes $pq$ to the left side. For a subdivided link the
+two positive end segments have missing probabilities $qw_i/(w_i+w_j)$
+and $qw_j/(w_i+w_j)$. To see this, if the alternative resistance after
+deleting the link is $A$, then $q=(w_i+w_j)/(A+w_i+w_j)$, and removing
+one segment leaves the other in series with the alternative route. Use
+$A=0$ for a loop and $A=\infty$ for a bridge. The contribution is therefore
+\[
+ q-q^2\frac{w_i^2+w_j^2}{(w_i+w_j)^2}\ge q(p+3q/8)
+\]
+since $1/6\le w_i,w_j\le1/2$. For loops it is exactly $1/2$.
+If $h=1$, all $k\ge2$ links are loops and $S_*=k/2-w_i-1/3$,
+which proves both claims. Assume henceforth $h\ge2$.
+
+Put
+\[
+ b_i=\frac{4d_i-6}{3d_i(d_i-1)},\qquad B_{ij}=(b_i+b_j)/2 .
+\]
+We claim that each bundle of $l$ links between given endpoints contributes
+at least $lq B_{ij}$. All have the same $p$ by symmetry. Loops satisfy the
+claim since $b_i\le1/3$.
+
+\paragraph{Single links.}
+For distinct endpoints and $l=1$, deleting the link leaves disjoint sets
+of nonloop edges incident to the endpoints. By Cauchy--Schwarz on the unit
+current at each end,
+\[
+ A\ge\frac{w_i+1/6}{d_i-1}+\frac{w_j+1/6}{d_j-1}=B_{ij}.
+\]
+Thus $p=A/(A+w_i+w_j)\ge B_{ij}/(B_{ij}+w_i+w_j)\ge B_{ij}$
+since $b_i/2\le1/d_i$. A bridge satisfies this directly.
+
+\paragraph{A bound that survives parallel edges.}
+For every nonloop link we have
+\begin{equation}\label{eq:localp}
+ p\ge \max(1/d_i,1/d_j).
+\end{equation}
+For a nonbridge orient the minimizing alternative unit flow downhill
+after deleting the link, keeping the original resistances. Let $U,V$ be
+the sums of squared currents leaving $i$ and entering $j$. They are at least
+$1/(d_i-1)$ and $1/(d_j-1)$. At a through-vertex $v$ the incoming and
+outgoing square sums $I,O$ lie between $f^2/(d_v-1)$ and $f^2$, where
+$f$ is the through-flux. Hence
+$w_v(I+O)\ge|I-O|/2$. By cancellation of internal edges the sum of the
+signed differences is $U-V$, even with a direct parallel edge. Consequently
+\[
+ A\ge w_i U+w_j V+\tfrac12|U-V|\ge(w_i+w_j)\max(U,V).
+\]
+The parallel law proves \eqref{eq:localp}.
+
+When $l\ge2$ and $i\ne j$, at least $l-1$ links are subdivided by simplicity
+of $G$. Their average contribution over the whole bundle is at least
+$q(p+3q/16)$. For either endpoint,
+\[
+ p+3q/16\ge 3/16+13/(16d_i)\ge b_i+1/16,
+\]
+since $6d_i^2-31d_i+57>0$. This proves the bundle claim with room to spare.
+
+\paragraph{Summing the estimates.}
+For a conductance-weighted spanning tree $T$ of $H$ let
+$\tau_i=\tfrac12\sum_{e\ni i}q_e^H=(d_i-\E\deg_T(i))/2$,
+using core missing probabilities and counting loops twice. We have
+$\sum\tau_i=|E(H)|-h+1=\sum d_i w_i+1$ on $H$.
+The bundle lower bounds sum to $\sum b_i\tau_i$, and
+\begin{equation}\label{eq:vertexslack}
+ b_i\tau_i=w_i+\frac{\tau_i-d_i w_i}{3}
+ +\frac{(1/3-b_i)(\E\deg_T(i)-1)}{2}.
+\end{equation}
+The last term is nonnegative. Suppressed vertices have $w_i=0$, giving
+$S_*\ge0$.
+
+\paragraph{Retaining the surplus.}
+Let $U_3$ be the cubic vertices of $H$, $W_4$ all others. Set
+$E_*=\sum_{v\in W_4}(\E\deg_T(v)-1)$, let $L$ count loops on $W_4$,
+and let $Q_*$ sum missing probabilities of links touching $U_3$ once per
+link. Separately, the nonnegative remainders give
+\[
+ E_*\le36 S_*,\quad L\le6 S_*,\quad Q_*\le30 S_*,\qquad
+ \sum_{\text{subdivided links}}q^2\le16 S_* .
+\]
+Indeed $b_i\le5/18$ on $W_4$ in \eqref{eq:vertexslack}, and loops have
+surplus at least $1/6$. For a single link at a cubic endpoint,
+$B_{ij}+w_i+w_j\le5/6$ and $B_{ij}\ge1/6$, giving $p-B_{ij}\ge1/30$.
+Single subdivided nonloops have surplus at least $3q^2/8$ and the parallel
+estimate gives at least $q/16$ on average.
+
+If $x$ counts links between $U_3$ and $W_4$, the tree restricted to $U_3$
+is a forest. Thus there are at most $|U_3|+Q_*$ links internal to $U_3$.
+Cubic incidence counting gives $x\ge |U_3|-2Q_*$. On the other hand
+\[
+ E_*=\sum_{v\in W_4}\sum_{e\ni v}(p_e^H-1/d_v)\ge x/12-L/2
+\]
+by \eqref{eq:localp}, since a cross link gives at least $1/3-1/4$.
+It follows that $|U_3|\le12 E_*+6L+2Q_*\le528 S_*$.
+The tree degree sum gives $h-2\le E_*+2|U_3|$, so $h\le1092 S_*+2$.
+Finally $1\le 2p+q^2$ on each link and $\sum p=h-1$ imply
+$k\le 2(h-1)+16S_*$.
+\end{proof}
+
+\subsection{The current along a run of shorts}
+\begin{proof}[Proof of Theorem~\ref{th:gap}]
+The finite bound follows from \eqref{eq:slack} and Lemma~\ref{lem:tree}.
+Write $D_*=n/2-\gap\ge S_*+X+1/3$. The $z=n-h-k$ short edges occur
+in $k$ runs, allowing empty runs. In order along a run let $a_j$ denote
+the current into the right endpoint of short $j$ when that endpoint is
+the sink. When its left endpoint is the sink the corresponding current is
+$1-a_j$. At the common vertex of consecutive shorts, \eqref{eq:p} gives
+$a_j+1-a_{j+1}=1-2/N$. Thus $a_{j+1}=a_j+2/N$.
+In a run of $s$ shorts,
+\[
+ 2\sum_{j=1}^s a_j(1-a_j)\ge\sum_j\min(a_j,1-a_j)
+ \ge\frac2N\sum_{j=1}^s\min(j-1,s-j)\ge\frac{s^2-2s}{2N}.
+\]
+For $k\ge1$ this implies $X\ge(z^2/k-2z)/(2N)$.
+
+On any sequence with $D_*=O(\sqrt n)$ the lemma forces $h+k=O(\sqrt n)$,
+hence $z\sim n$. The direct links form a simple graph and the other paths
+use $n-h+k$ edges, so $N\le h(h-1)+2(n-h+k)=O(n)$.
+The run estimate now forces $k=\Omega(\sqrt n)$ and hence $D_*=\Omega(\sqrt n)$.
+In particular no subsequence can have $D_*=o(\sqrt n)$.
+
+For the matching order take a hub with $t=\lfloor\sqrt{6n/5}\rfloor$ arms
+ending in separate triangles. Divide the $n-1-3t$ internal path vertices
+as evenly as possible. Here $N=2(n+t-1)$. At an internal vertex both
+incident edges are bridges. Its two inflows are fixed by divergence for
+both minimizers, so the contribution to $\gap$ equals half the square
+of their difference by \eqref{eq:star}. On an arm with $\ell$ internal
+vertices number them $j=0,\ldots,\ell-1$ from the triangle end.
+The triangle side has mass $(7+2j)/N$, giving contribution
+$\tfrac12(1-(16+4j)/N)^2$. At the triangle attachment itself the two
+minimizers both give inflows $(1-7/N,2/N,2/N)$ by symmetry and the bridge
+cut. This contributes $\tfrac23(1-9/N)^2$. Dropping the other nonnegative
+contributions and using $\sum\ell^2=(n-1-3t)^2/t+O(t)$ yields
+\[
+ D_*\le \tfrac56t+n/t+O(1)=\sqrt{10n/3}+O(1).
+\]
+To improve the coefficient, use a rooted full binary tree with
+$t=\lfloor\sqrt{3n/2}\rfloor$ leaves and height $O(\log t)$, splitting
+the leaf counts as evenly as possible. Replace each leaf by a triangle,
+attaching at a single vertex. Distribute $M=n-4t+1$ internal path vertices
+evenly on the $t$ former leaf edges. The total degree remains $2(n+t-1)$.
+The same path calculation contributes at least $M/2-n/t-O(1)$, and the
+triangle attachments contribute $2t/3-O(1)$.
+
+At each of the $t-2$ nonroot branch vertices $v$, all three incident edges
+are bridges. The parent side supplies current $1-m_v$ with $m_v$ the
+stationary mass of the whole subtree including $v$. The two minimizers have
+the same star, so the contribution is at least
+$(1-m_v)^2-(1-\pi_v)^2/3\ge 2/3-2m_v$. Each vertex has $O(\log t)$
+ancestors, giving $\sum m_v=O(\log t)$. Summing yields
+\[
+ D_*\le 2t/3+n/t+O(\log n)=\sqrt{8n/3}+O(\log n).
+\]
+Together the two orders of bound prove the theorem.
+\end{proof}

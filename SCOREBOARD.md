@@ -1,5 +1,9 @@
 # Proof fleet scoreboard
 
+## [Sharp nonbacktracking Kemeny times and spectral relaxation · 26 December 2026](Graph-Theory/Nonbacktracking-Kemeny-Sharp-Extrema-and-Trace-Gap-20261226/README.md)
+
+**Candidate proofs with partial Lean verification.** Proposed resolution of the unrestricted leading-asymptotics question of Li, Sun and Yang §6, and a sharp bound for Breen et al. §5 Question 3. Earlier resistance and linear-gap announcements credited to Zixuan He. Three internal AI reviewers, exact graph checks through order eight, 558 spectral tests and 17 Lean component results. External review, full formalization and priority remain open. [Paper](Graph-Theory/Nonbacktracking-Kemeny-Sharp-Extrema-and-Trace-Gap-20261226/paper.pdf) · [Prior work](Graph-Theory/Nonbacktracking-Kemeny-Sharp-Extrema-and-Trace-Gap-20261226/PRIOR.md) · [Verification](Graph-Theory/Nonbacktracking-Kemeny-Sharp-Extrema-and-Trace-Gap-20261226/VERIFY.md)
+
 ## [Heavy-tailed critical survival in the Derrida–Retaux model · 26 December 2026](Breakthrough-Mission/2026-12-26-stable-DR/README.md)
 
 Proposed proof of the stable survival prediction for every integer arity and power exponent 2 < α ≤ 4, including the logarithmic endpoint. Includes an exact product constant, a uniform local limit and sparse counterexamples for weaker assumptions. [Manuscript](Breakthrough-Mission/2026-12-26-stable-DR/paper.pdf) · [Review pending](Breakthrough-Mission/2026-12-26-stable-DR/review.md) · [Current research handoff](Breakthrough-Mission/CURRENT.md)

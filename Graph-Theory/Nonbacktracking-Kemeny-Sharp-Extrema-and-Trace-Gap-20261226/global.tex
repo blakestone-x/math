@@ -1,0 +1,163 @@
+\section{From resistance to the maximum and its stability}
+A bound on resistance alone does not account for the vertices used to create
+large stationary masses. We reserve vertices for those masses and estimate
+the remaining resistance. Two features matter for a quadratic error.
+We use a fixed degree threshold and keep a cost for each cluster center.
+We also have to handle the change in edge resistances when simplifying the graph.
+
+\begin{theorem}[Quantitative structure]\label{th:stable}
+Take $K$ equal to any of $\KH,\KT,\KE,\KR$ and put
+\[
+ \eta=1+\frac{(n^3/297-K)_+}{n^2}.
+\]
+Along any sequence with $\eta=o(n)$ there are disjoint connected induced
+subgraphs $C_1,C_2$ of order $n/3+O(\sqrt{n\eta})$ each, induced diameter
+$O(\eta)$ and $O(n\eta)$ missing internal edges each.
+All but $O(\eta)$ vertices outside them lie in disjoint four-cliques on the
+block path between them. Each of these cliques has precisely two external
+edges, both bridges separating $C_1$ and $C_2$, with distinct attachment
+vertices. Conversely this description with $o(n)$ size errors and exceptional
+vertices and $o(n^2)$ missing edges suffices for $K/n^3\to1/297$.
+In particular a deficit of order at most $n^2$ permits only boundedly
+many exceptional connector vertices.
+\end{theorem}
+
+\subsection{Keeping track of the dense regions}
+Take a maximal set of $k$ centers of degree at least $1000$ at mutual
+graph distance at least five. Let $C_i$, $1\le i\le t$, be the connected
+components induced by the union of their closed radius-five balls.
+Write $k_i$ for their center counts, $a_i$ for their orders and $L_i$ for
+their induced diameters. The closed unit balls about centers are disjoint.
+Consecutive radius-five balls that touch or are joined by an edge have
+their centers at distance at most eleven inside their union. Thus
+\[
+ a_i\ge1001k_i,\qquad L_i\le11k_i,\qquad
+ A_*=\sum a_i,\qquad B_*=\sum b_i=A_*-500k,\quad b_i=a_i-500k_i .
+\]
+All high-degree vertices are within distance four of a center and hence
+all their neighbors lie inside their cluster. The degree mass lost by
+counting only internal edges, twice each, is at most $2000n$.
+
+Choose 500 vertices in each center's closed unit ball. No vertex has
+neighbors in two distinct chosen sets, since that would put two centers
+at distance at most four. Hence at most $500a_i$ edges of $C_i$ touch
+these sets. With $w_i^*=2|E(C_i)|$ put
+\[
+ w_i'=\min(w_i^*,b_i^2),\quad
+ W=\sum_i w_i',\qquad 0\le N-W\le3000n .
+\]
+Indeed $w_i^*\le b_i^2+1000a_i$. We can realize $w_i'$ by reducing the
+internal degree weights of the cluster proportionally. Pairs involving
+discarded weight cost at most $n(N-W)$ in $\KR$ since $R\le n$.
+If $W=0$ this is already $O(n^2)$. Otherwise decreasing the denominator
+from $N$ to $W$ only increases retained contributions.
+
+\subsection{Compressing the voltage range}
+Form a graph $H$ by replacing each $C_i$ by a triangle. For each outside
+vertex adjacent to $C_i$ keep one edge to the triangle if there was one,
+and two edges to distinct triangle vertices if there were two or more.
+Retain all outside-outside edges. This is a connected simple graph of
+minimum degree at least two and order $n-A_*+3t$. Recompute resistances
+from its degrees. Choose representatives $v_i$ on each triangle.
+
+\begin{lemma}\label{lem:clip}
+For $s\in C_i,t'\in C_j$, including $i=j$,
+\[
+ R_G(s,t')\le R_H(v_i,v_j)+15k .
+\]
+\end{lemma}
+\begin{proof}
+For $i=j$ use $L_i$. Otherwise take unit-current potentials $\phi$ from
+$s$ to $t'$ in $G$. An edge drop is at most one. For every cluster delete
+from the real line the interval between the minimum and maximum potentials
+on its closed two-neighborhood. The union $U$ has length at most
+$\sum_i(L_i+4)\le15k$. Set $g(x)=\int_0^x\mathbf1_{\R\setminus U}(u)\,\dd u$.
+Then $\psi=g\circ\phi$ is constant on each of those neighborhoods. It
+descends to $H$, and has zero drop on each new edge and each edge where a
+degree changed. On each remaining edge
+$(\Delta\psi)^2\le\Delta\phi\,\Delta\psi$ by monotonicity and the
+Lipschitz bound. The energy on $H$ is therefore at most
+\[
+ \sum_{e\in E(G):r_e>0}\frac{\Delta_e\phi\,\Delta_e\psi}{r_e}
+ =\psi(s)-\psi(t')=:\delta .
+\]
+The equality is summation by parts against the unit current, since shorts
+have zero drop. By the voltage variational principle on $H$,
+$\delta^2\le R_H(v_i,v_j)\delta$. Finally
+$\delta\ge R_G(s,t')-15k$, proving the claim even when $\delta=0$.
+\end{proof}
+
+\subsection{Optimizing the mass}
+Define
+\[
+ S=\frac1W\sum_{i<j}w_i'w_j',\qquad z_i=\sqrt{w_i'/W},\quad
+ Z_*=\sum z_i,\quad q=Z_*^{-2},\quad Q=\sum z_i^4 .
+\]
+Since $\sum z_i^2=1$, expansion gives
+\begin{equation}\label{eq:moment}
+ Q-q=\sum_i z_i(z_i+2/Z_*)(z_i-1/Z_*)^2\ge0.
+\end{equation}
+Now $W\le qB_*^2$ and $S=W(1-Q)/2\le B_*^2q(1-q)/2\le B_*^2/8$.
+Together with Theorem~\ref{th:res} and Lemma~\ref{lem:clip} this yields
+\begin{align}
+ \KR&\le \sum_{i<j}\frac{w_i'w_j'}W R_H(v_i,v_j)+15kW/2+O(n^2)\nonumber\\
+ &\le c(n-A_*+3t)S+15kW/2+O(n^2)\nonumber\\
+ &\le \frac c8(n-B_*)B_*^2-
+       \left(\frac{497c}8-\frac{15}2\right) k B_*^2+O(n^2).\label{eq:max}
+\end{align}
+We used $t\le k$ and $W\le B_*^2$. The coefficient in parentheses is
+positive. The cubic has maximum $cn^3/54=n^3/297$ at $B_*=2n/3$.
+
+For a matching example take $\lfloor n/12\rfloor$ four-cliques between
+two cliques splitting the remaining vertices as evenly as possible, as in
+the figure. Each large clique contributes degree mass $n^2/9+O(n)$,
+and $N=2n^2/9+O(n)$. Each cross pair incurs at least
+$8\lfloor n/12\rfloor/11$ resistance from the four-cliques and their
+bridge ends. The cross pairs alone give $n^3/297-O(n^2)$. The bounds of
+Section~\ref{sec:electric} complete Theorem~\ref{th:max}.
+
+\subsection{The inverse conclusion}
+\begin{proof}[Proof of Theorem~\ref{th:stable}]
+All four quantities differ by $O(n^2)$, so every nonnegative loss in
+\eqref{eq:max} is $O(n^2\eta)$. The identity
+\[
+ \frac{4n^3}{27}-(n-B_*)B_*^2=(B_*-2n/3)^2(B_*+n/3)
+\]
+gives $B_*=2n/3+O(\sqrt{n\eta})$, then $k=O(\eta)$ and
+$n-A_*+3t\sim n/3$. Thus $B_*^2/8-S=O(n\eta)$.
+The successive gaps in the mass bound are
+\[
+ \frac{B_*^2}2(q-1/2)^2,\quad
+ (qB_*^2-W)\frac{1-q}2,\quad \frac W2(Q-q).
+\]
+Consequently $q=1/2+O(\sqrt{\eta/n})$, $W=\Theta(n^2)$,
+$Q-q=O(\eta/n)$ and $\sum_i(b_i-\sqrt{w_i'})=B_*-Z_*\sqrt W=O(\eta)$.
+
+Sort the $z_i$ decreasingly. For $i\ge3$, $z_i\le1/\sqrt3$ is separated
+from $1/Z_*\to1/\sqrt2$. Equation \eqref{eq:moment} gives
+$\sum_{i\ge3}z_i=O(\eta/n)$. Both remaining $z_i$ are bounded below
+since $\sum z_i=Z_*\to\sqrt2$ and each is at most one. The same identity
+gives $z_i=1/\sqrt2+O(\sqrt{\eta/n})$ for these two.
+It follows that $a_1,a_2=n/3+O(\sqrt{n\eta})$, $\sum_{i\ge3}a_i=O(\eta)$,
+and $a_i^2-w_i^*=O(n\eta)$ for the first two clusters. Their diameters
+are at most $11k$.
+
+Since $w_1'w_2'/W=\Theta(n^2)$, retaining the loss for that pair in
+\eqref{eq:max} gives $c|V(H)|-R_H(v_1,v_2)=O(\eta)$. Apply
+Theorem~\ref{th:res}. At most $3t$ disjoint good cliques contain triangle
+vertices. Every remaining good clique has just two external bridges on
+the ordered path. A fixed triangle can touch at most two such bridges,
+since a connected triangle lies entirely on one side of each bridge and
+the path visits its block at most once. Discard affected cliques.
+All retained edges and degrees are unchanged on undoing the replacements.
+An outside bridge separating the two triangles still separates the two
+clusters, since contracting the triangles or the original clusters and
+merging parallel edges gives the same graph, and that outside edge has a
+unique preimage. The discarded cliques and secondary clusters cost $O(\eta)$
+vertices. This proves the stated structure.
+
+Conversely, the two dense clusters have internal degree mass $n^2/9+o(n^2)$
+each. The good blocks contribute only $O(n)$ incidences and the $o(n)$
+exceptional vertices contribute $o(n^2)$. There are $n/12+o(n)$ good blocks.
+Their forced crossings give the lower bound just as in the example.
+\end{proof}
