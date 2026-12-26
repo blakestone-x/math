@@ -1,0 +1,1 @@
+December 26, 2026. Direct public Left to Solve GitHub exact issue and PR searches separately for arXiv1804.06371, 2106.03385, 2306.08187, 1005.3914, 1106.2907, and 2602.05394 all returned zero. Primary source wording, related prior and independent audits checked; full specialist archive coverage incomplete, priority provisional.
