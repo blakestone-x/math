@@ -1,5 +1,13 @@
 # Start here: selected mathematical results
 
+## December 26 — Uniform additive MST-cost conjecture and exact high-dimensional norm monotonicity
+
+- [Janson–Sorkin Conjecture 11.1 uniform additive upper bound](Probability/Janson-Sorkin-Conjecture11-1-Uniform-Additive-MST-Cost-and-Comparison-Wave-20261226/README.md): comparison cost is at most k²+C uniformly, using the balanced-two-choice exponential moment potential; separate comparison ODE traveling wave and limiting excess. Not a traveling wave for the actual MST process or sharp C≤1.
+- [Gouéré–Labéy Section 2.6 asymptotic norm-sum monotonicity](Geometry/Gouere-Labey-High-Dimensional-Lp-Norm-Sum-Exact-Asymptotic-Monotonicity-20261226/README.md): N(p) strictly decreases on [1,2] and increases on [2,∞]; N(1)=3/2, N(2)=√2, N(∞)=2. Finite-dimensional Conjecture 2.4 remains open.
+- [Standalone ten-page exact near-critical INAR limit classification](Papers/Gyorfi-Ispany-Pap-Varga-INAR-Exact-DSD-and-Moment-Classification-20261226/README.md): consolidated audited proof and TeX/PDF, not an additional discovery.
+
+Two new mathematical research groupings and one standalone consolidation. Independent internal audits; no external peer review or settled priority.
+
 ## December 26 — Exact INAR limit classification, actual stationary density log-tail and finite algebraic support in Lean
 
 - [Complete 2007 INAR limit characterization and compound-Poisson conjecture counterexample](Probability/Gyorfi-Ispany-Pap-Varga-Nearly-Critical-INAR-Exact-DSD-Limits-Theorem5-Classification-20261226/README.md): All proper marginal limits in near-critical diverging deficit exactly DSD, every schedule attainability, precise source Thm5(ii) exponential moment subclass, even-Poisson obstruction even summable strict deficits. Prior DSD Steutel–van Harn and Kevei–Kubatovics restricted functional theorem credited.

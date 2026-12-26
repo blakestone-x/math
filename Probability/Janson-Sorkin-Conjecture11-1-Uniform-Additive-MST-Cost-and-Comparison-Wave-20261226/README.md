@@ -1,0 +1,3 @@
+# Successive MST costs: uniform additive bound and comparison-wave limit
+
+Janson–Sorkin arXiv1906.01533 Conjecture11.1: Γ_k≤Γbar_k≤k²+C for a universal finite C, using the comparison ODE as two-choice allocation fluid limit and Talwar–Wieder/PTW prior uniform exponential centered-load potential. Exact hitting-time mean and bounded variance establish finite excess. Separate strong comparison ODE traveling-wave and limiting excess via strict equal-mean L1 contraction and compactness; not a true-tree ρ/γ traveling wave result or sharp C≤1. Dual independent math/source audits; priority provisional. [Proof](manuscript.md) · [PDF](paper.pdf) · [Comparison wave](wave.md) · [PDF](wave.pdf) · [Audit 1](independent-audit.md) · [Audit 2](second-independent-audit.md).
