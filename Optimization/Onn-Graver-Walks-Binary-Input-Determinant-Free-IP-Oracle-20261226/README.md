@@ -9,3 +9,7 @@ Full source §4 Open Question2: one auxiliary bounded IP per maximal Graver step
 ## Companion
 
 - [Same-matrix oracle](same-matrix/README.md)
+
+## Actual finite walk in Lean
+
+[Complete finite walk and real multiplier maximality](../../Verification/Onn-Graver-Actual-Real-Maximal-Complete-Finite-Walk-Lean-20261226/README.md) now checks the exact density oracle formulation, bound on steps and maximality even among real multipliers with integer endpoints. Oracle execution complexity remains in the prose.
