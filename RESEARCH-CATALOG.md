@@ -1,5 +1,15 @@
 # Full research catalog — Blake Stone
 
+## December 26 — Closing the bounded rare-arrival parking window, multitype SCCs and covering stability (01:29 UTC)
+
+- [Recursive-tree parking: exact rare window for dominant-singleton and full bounded source families](Combinatorics/Bruner-Panholzer-Recursive-Increasing-Tree-Parking-Bessel-Enumeration-Sharp-Asymptotics-20261226/rare-arrival-dominant-singleton-full-bounded/README.md): Escaping Borel zero and vanishing slope uniformly controlled; exact Lambert-W law and sharp α log n/log log n cutoff in singleton-dominant Contat–Laulin case. Together with prior compact-zero proof covers all bounded Theorem 3 hypotheses. Prior Lambert jump distribution credited; no unbounded arbitrary law or priority claim.
+- [Inhomogeneous finite-type Poisson hypergraph viable core and giant AND-SCC](Probability/Ha-Neri-Annibale-Finite-Type-Poisson-Stable-Core-Irreducible-AND-SCC-20261226/README.md): Exact stable positive greatest-core fixed-point law, type-specific giant SCC fractions and unique sink under irreducible limiting means. Classical branching and homogeneous Penrose credited. No arbitrary correlated/reducible/critical ensemble claim.
+- [Hyperbolic balancing and quantitative spherical covering stability](Geometry/Boroczky-Wintsche-Cross-Polytope-Chamber-Hyperbolic-Balancing-Quantitative-Stability-20261226/README.md): Combinatorial cross-polytope chamber bound and equality are direct prior Borodachov consequences, explicitly credited. Alternative proof gives global midpoint-defect gap and quantitative rotation-aligned local bound; novelty of quantitative mechanism unresolved, not arbitrary-code conjecture.
+- [Lean finite rooted-tree parking process and exact overflow recursion](Combinatorics/Bruner-Panholzer-Recursive-Increasing-Tree-Parking-Bessel-Enumeration-Sharp-Asymptotics-20261226/formal-root-deletion-overflow/README.md): Actual car insertion, permutations/order independence, child-deletion and overflow arithmetic; 26+26 standard/axiom-free checks independently locally replayed. Labelled EGF factorial weights and analytic laws remain prose.
+
+Three substantial independently audited research contributions, including extensions and a quantitative strengthening of a credited qualitative prior; one exact finite Lean certificate. Priority provisional, no external peer review.
+
+
 ## December 26 — Independent immutable public ParkingBessel verification (01:12 UTC)
 
 - [ParkingBessel public-source replay](Verification/ParkingBessel-Public-Lean-Replay-20261226/README.md): Both independent lanes verified all 11 immutable public Git blobs, 10 manifest entries, nine dependency pins, fresh proof module and standalone importer EXIT0; 31+31 standard-only axiom reports. Actual transformed formal power-series PDE only, original combinatorial enumeration and analytic theorems remain prose. Pinned dependency cache, no fresh network bootstrap. No new theorem count.
