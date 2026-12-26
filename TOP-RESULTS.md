@@ -1,4 +1,4 @@
-# One hundred and fifty-nine research programs worth reading first
+# One hundred and sixty-one research programs worth reading first
 
 **Priority correction, December 26:** The fixed-radius labelled Euclidean RGG theorem and cube refutation are independently rediscovered, not first solutions; see [earlier Evidence Press candidate (October 27, 2026)](https://doi.org/10.5281/zenodo.23686157) with stronger linear remainder, and [revised proof packet](Probability/Vippathalla-Coon-Badiu-Random-Geometric-Graph-Entropy-All-Fixed-Radii-Exact-Universal-Region-20261226/README.md). The structural/unlabelled coefficient remains a distinct candidate; their stated limitations leave this open.
 
@@ -337,3 +337,8 @@
 **158. Heterogeneous join-shortest-queue geometric prefactors.** Exact absolute normalization of known tilt profile, periodic conditional shape and exponential error; all fixed k and heterogeneous service rates. [Proof and audits](Probability/Kobayashi-Sakuma-Miyazawa-Heterogeneous-JSQ-Exact-Geometric-Prefactors-Periodic-Shape-20261226/README.md).
 
 **159. Unknown-speckle imaging: full covariance identifies the intermediate annulus.** Exact ideal nested-support identifiability and singular cross-block recovery, prior square-root compression credited. No experimental or noisy-device validation. [Proof and audits](Applied-Mathematics/Idier-Nested-Speckle-Full-Covariance-Intermediate-Annulus-Exact-Identification-20261226/README.md).
+
+
+**160. Nonquasitransitive infinite cover with growing injectivity radius.** Explicit finite-compatible cover sequence; negative source implication, no percolation claim. [Proof and audits](Graph-Theory/Woolls-Pryadko-NonQuasitransitive-Common-Infinite-Cover-Sharp-Injectivity-Radius-20261226/README.md).
+
+**161. Two-temperature Glauber–Ising heat cumulants.** Exact constructive all-order geometric recursion and analytic infinite-chain SCGF near zero at positive temperatures; mean prior credited. [Proof and audits](Mathematical-Physics/Bauer-Cornu-Joined-TwoTemperature-Glauber-Ising-All-Heat-Cumulants-20261226/README.md).

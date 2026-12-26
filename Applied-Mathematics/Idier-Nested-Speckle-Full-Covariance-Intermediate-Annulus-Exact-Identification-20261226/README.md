@@ -5,3 +5,19 @@ Full ideal continuous deconvolved covariance identifies the whole difference-fre
 ## Exact nested-support full covariance theorem
 
 [Proof](main.md) · [PDF](main.pdf) · [formal-audit](formal-audit.md) · [geometry-audit](geometry-audit.md). Independent internal mathematical audits passed; external priority provisional.
+
+## Sharp quarter-Hölder stability for general positive cross-Gram completion
+
+[Proof](quarter.md) · [PDF](quarter.pdf) · [quarter-formal-audit](quarter-formal-audit.md) · [quarter-energy-audit](quarter-energy-audit.md). Independent internal mathematical audits passed; external priority provisional.
+
+## Full-law dichotomy for known homogeneous Lévy white illumination
+
+[Proof](white-law.md) · [PDF](white-law.pdf) · [white-law-energy-audit](white-law-energy-audit.md) · [white-law-geometry-audit](white-law-geometry-audit.md). Independent internal mathematical audits passed; external priority provisional.
+
+## Sharp half-Hölder for fixed finite diagonal object geometry
+
+[Proof](half.md) · [PDF](half.pdf) · [half-energy-audit](half-energy-audit.md) · [half-formal-audit](half-formal-audit.md). Independent internal mathematical audits passed; external priority provisional.
+
+[Actual finite complex matrix cross-block identifiability formally checked in Lean](../../Verification/Idier-Actual-Finite-Complex-PSD-Nested-Optical-Covariance-CrossBlock-Lean-20261226/README.md). Infinite-dimensional and modulus variants remain prose.
+
+[Actual quarter-Hölder sharp finite witness formally checked in Lean](../../Verification/Idier-Actual-Finite-Positive-Matrix-Quarter-Holder-Sharp-Witness-Lean-20261226/README.md).

@@ -5,3 +5,7 @@ All fixed k≥2 heterogeneous exponential servers, exact geometric prefactor and
 ## Absolute geometric prefactors and exponential total variation
 
 [Proof](main.md) · [PDF](main.pdf) · [hypercube-audit](hypercube-audit.md) · [formal-audit](formal-audit.md). Independent internal mathematical audits passed; external priority provisional.
+
+## Maximum, every individual tail, joint exceedance and positive moment domain
+
+[Proof](max.md) · [PDF](max.pdf) · [max-hypercube-audit](max-hypercube-audit.md) · [max-geometry-audit](max-geometry-audit.md). Independent internal mathematical audits passed; external priority provisional.
