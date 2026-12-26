@@ -1,5 +1,15 @@
 # Start here: selected mathematical results
 
+## December 26 — Sharp heavy-point coverage, Hardy–Morrey and abelianization reconstruction (03:32 UTC)
+
+- [Csáki–Földes–Révész heavy-point covered-radius conjecture](Probability/Csaki-Foldes-Revesz-Heavy-Point-Covered-Radius-Phase-Diagram-20261226/README.md): Exact threshold-dependent exponent max(1/2,1−a)/(d−2) for δ=(log n)^−a, 0<a<1. Literal permitted source thresholds a<1/2 disprove universal upper, intended near-max a≥1/2 affirmative. All-point uniform deficit bound, prior profile and unrestricted coverage credited. Three independent mathematical audits.
+- [Hardy–Morrey Open Problem 3](Analysis/Hynd-Larson-Lindgren-Hardy-Morrey-Open3-Connected-Boundary-20261226/README.md): Sharp ray-slit inequality for bounded connected-boundary domains, also connected unbounded complement, sphere-boundary class infimum exact. Compact polarization moves radial zeros to ray; prior star-shaped comparison credited. Two mathematical audits, no other OP solution.
+- [Katona–Szabó hypertree counterexample maximal order](Combinatorics/Katona-Szabo-Hypertree-Counterexample-Sharp-Leading-Constant-20261226/README.md): Published leading constant between 1/2 and 1 is exactly 1, construction for every sufficiently large k via projective plane, duplicate sparse parabolas and padding. Earlier upper and lower credited; exact finite-k unresolved.
+- [Finite-dimensional spectral dissipation repair](Probability/Shiraishi-OBS-Fixed-Dimension-Spectral-Dissipation-Repair-20261226/README.md): Explicit positive dimension-dependent bound for maximal-real-part complex mode, no minimal stationary mass or rate cap. Prior Shiraishi disproof dimension-free and Gu localization inequality credited; not sharp or physical measurement.
+- [Actual cyclic hybrid and abelianization theorem in Lean](Verification/BIST-Cyclic-Hybrid-Abelianization-Full-Probability-Lean-20261226/README.md): Eleven fresh pinned modules, all finite groups n≥36, 20480n iid product pairs recover Abelianization failure≤2^(1−n), abelianity by output order. Hybrid quotient R_T∩[G,G], actual upper statistical theorem only, no runtime/lower bound or sharp local-ring claim.
+
+Four audited math packets and one checked consolidated formal theorem; source priority provisional and no external peer review.
+
 ## December 26 — Full triangle-free extremal conjectures and canonical named-group Lean theorem (03:25 UTC)
 
 - [Ahanjideh–Ekim–Yıldız Conjectures 6.1 and 6.4](Graph-Theory/Ahanjideh-Ekim-Yildiz-Triangle-Free-Full-Degree-Matching-Conjectures-20261226/README.md): Exact triangle-free edge maximum fΔ(d,m) for every d,m; degree-deficiency implies D4 and credited strong Brandt–Thomassé classification, with exact C5 and Andrásfai endpoint cases. Prior constructions and conditional knapsack, known Z(d) results including TruReTuring range credited. Three exact independent internal audits; priority provisional.
