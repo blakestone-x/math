@@ -1,0 +1,12 @@
+import EJMFullInterval
+#check EJMFullInterval.all_n_continuous_measurement_interval
+#check EJMFullInterval.all_n_exact_attainable_interval
+#print axioms EJMFullInterval.coeff_pos
+#print axioms EJMFullInterval.linear_radius_mem
+#print axioms EJMFullInterval.linear_radius_surjective
+#print axioms EJMFullInterval.fullPath_linear
+#print axioms EJMFullInterval.fullPath_four
+#print axioms EJMFullInterval.fullPath_odd
+#print axioms EJMFullInterval.fullPath_even
+#print axioms EJMFullInterval.all_n_continuous_measurement_interval
+#print axioms EJMFullInterval.all_n_exact_attainable_interval

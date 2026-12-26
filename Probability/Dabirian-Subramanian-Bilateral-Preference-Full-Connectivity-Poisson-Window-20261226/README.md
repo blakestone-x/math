@@ -10,3 +10,5 @@ Joint isolation probability e^-rk through relative rare-event overlap control; P
 
 - [Diameter and exact hitting time](diameter-hitting/README.md)
 - [Degree law and concentration](../Dabirian-Subramanian-Bilateral-Preference-Degree-All-Regimes-20261226/README.md)
+
+- [All fixed higher vertex and edge connectivity thresholds](../Dabirian-Subramanian-Bilateral-Preference-All-Fixed-Higher-Connectivity-20261226/README.md)

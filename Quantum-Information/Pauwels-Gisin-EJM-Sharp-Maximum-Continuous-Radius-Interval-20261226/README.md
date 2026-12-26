@@ -13,3 +13,7 @@ Sharp R_n=√3 binom(2⌊n/2⌋,⌊n/2⌋)/2^(2⌊n/2⌋) for every n≥4 (and n
 ## Complete sharp optimum formalization
 
 [Integrated actual all-n≥4 theorem](../../Verification/Pauwels-Gisin-EJM-All-n-Sharp-Global-Radius-Integrated-Lean-20261226/README.md) now proves sharp upper AND attainment for the even and odd cases in the source circuit ansatz, not just the odd case. Whole continuous interval remains separate.
+
+## Complete continuous interval machine-checked
+
+[Actual full continuous orthonormal measurement interval](../../Verification/Pauwels-Gisin-EJM-All-n-Actual-Continuous-Measurement-Exact-Radius-Interval-Lean-20261226/README.md) now formalizes the complete interval and orthonormal measurement family for every n≥4 in the source ansatz.

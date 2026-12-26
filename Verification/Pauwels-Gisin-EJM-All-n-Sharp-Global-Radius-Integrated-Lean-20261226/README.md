@@ -7,3 +7,7 @@ For every n≥4 the maximum common absolute local Pauli expectation of any flat 
 [Source](https://arxiv.org/abs/2607.16020v2) · [Integrated theorem](EJMCompleteRadius.lean) · [Build](build.sh) · [Importer](Check.lean) · [Fresh receipt](build-receipt.txt) · [Independent importer](independent-importer.md) · [Scope audit](scope-audit.md)
 
 Run using LEAN_BIN and EJM_COMPLETE_RADIUS_DEPS pointing to the exact git-pinned dependency checkouts with their prebuilt Lean libraries. The script validates every git pin and compiles all seven proof sources into a fresh directory. Does not download dependencies.
+
+## Complete interval follow-on
+
+[Actual full continuous orthonormal measurement interval](../Pauwels-Gisin-EJM-All-n-Actual-Continuous-Measurement-Exact-Radius-Interval-Lean-20261226/README.md) extends the earlier sharp optimum to every intermediate radius and proves actual orbit orthonormality.
