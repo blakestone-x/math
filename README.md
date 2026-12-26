@@ -1,5 +1,18 @@
 # Mathematical research — Blake Stone
 
+## December 26 — Exact spin-chain spectral asymptotics, volume-product chambers, and absolute-record law
+
+- [Gaussian spin-chain DOS: exact quenched Edgeworth law](Mathematical-Physics/Keating-Linden-Wells-Gaussian-JordanWigner-Exact-Quenched-Edgeworth-DOS-20261226/README.md): Uniform almost-sure n(F_n−Φ)→(11/60)(x³−3x)φ(x); sample-specific remainder O(n^(-5/4)). Exact original Gaussian ensemble, no deterministic generic claim.
+- [Volume product of combinatorial simplex free sums](Geometry/Alexander-Fradelizi-Zvavitch-Volume-Product-Combinatorial-FreeSum-Simplex-Chambers-20261226/README.md): All arbitrary realizations of each chamber, exact maximum/equality and strict local improving motion. Not the global conjecture across arbitrary combinatorial types; prior k=2 credited.
+- [Absolute-record statistics of symmetric walks](Probability/Majumdar-Krug-Absolute-Records-Finite-Variance-Functional-Count-Ranked-Ages-20261226/README.md): Full finite-variance functional count and age-partition law, exact mean, variance and individual record-rate constant; infinite-variance regime remains open.
+- [Run-and-tumble calendar-time extremum gap](Probability/Mori-LeDoussal-Majumdar-Schehr-RunTumble-Exact-Calendar-Extremum-Gap-20261226/README.md): Exact all-dimensional law, speed dependence, atom and Poisson series; separate follow-on to concurrent signed-deletion mechanism.
+- [Brownian motion with constant drift: exact extrema-time gap](Probability/Mori-Majumdar-Schehr-ConstantDrift-Brownian-Exact-Extremum-Gap-20261226/README.md): Signed density, Laplace transform, strong-drift joint endpoint limits; historical drift-zero and RSRG/heat-kernel methods credited.
+- [Isotropic random-walk hull area: full finite fourth moment](Geometry/Grebenkov-Lanoiselee-Majumdar-Isotropic-Random-Walk-Hull-Finite-Fourth-Moment-Constant-20261226/README.md): Exact constant-order correction in the non-Schwartz dependent-coordinate isotropic setting, as requested following Eq. (24).
+- [Actual rational Lotka–Volterra Jacobian in Lean](Verification/Chen-Shi-Shuai-Wu-Actual-Rational-LotkaVolterra-Jacobian-Determinant-Lean-20261226/README.md): Exact equilibrium, admissibility, irreducibility, Jacobian and determinant sign, 14 standard-only axiom reports from root replay; not full ODE theorem.
+- [Actual tropical partition strong-error theorem in Lean](Verification/Lin-Yoshida-Actual-Finite-Partition-Tropical-Strong-Error-Lean-20261226/README.md): Exact arbitrary finite partition strong inequality, uniqueness, essentiality, separation and perturbation stability; 12 standard-only reports from root replay. Not the full matroid inverse theorem.
+
+Six scoped research groupings, two exact finite Lean components, internally audited; priority provisional and no external peer review.
+
 ## [History from a blurred street · 26 December 2026](Probability/Renyi-Parking-Imperfect-Observation-Bayes-Recovery-and-Pixel-Alignment-20261226/README.md)
 
 After continuous Rényi parking, the best forecast of the entire arrival-time law changes when the position error reaches order 1/L. With finite error support a second time cutoff appears. **Four possible errors can give 16 distinct jumps** in optimal recovery as one reliability parameter varies. Slightly larger pixels can also make the last car much easier to identify. [Paper and proof](Probability/Renyi-Parking-Imperfect-Observation-Bayes-Recovery-and-Pixel-Alignment-20261226/paper.pdf) · [Predictions and tests](Probability/Renyi-Parking-Imperfect-Observation-Bayes-Recovery-and-Pixel-Alignment-20261226/checkpoint.md) · [Scope of the Lean proofs](Probability/Renyi-Parking-Imperfect-Observation-Bayes-Recovery-and-Pixel-Alignment-20261226/formal/README.md)

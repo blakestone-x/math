@@ -1,0 +1,13 @@
+import TropicalMedianPartition
+#check TropicalMedianPartition.partition_strong_bound
+#print axioms TropicalMedianPartition.partition_strong_bound
+#check TropicalMedianPartition.objective_at_target
+#print axioms TropicalMedianPartition.objective_at_target
+#check TropicalMedianPartition.unique_mod_constants
+#print axioms TropicalMedianPartition.unique_mod_constants
+#check TropicalMedianPartition.datum_separated
+#print axioms TropicalMedianPartition.datum_separated
+#check TropicalMedianPartition.essential_deleted
+#print axioms TropicalMedianPartition.essential_deleted
+#check TropicalMedianPartition.perturbation_stability
+#print axioms TropicalMedianPartition.perturbation_stability
