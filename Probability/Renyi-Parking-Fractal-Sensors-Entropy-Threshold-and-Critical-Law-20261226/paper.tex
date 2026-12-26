@@ -1,0 +1,2079 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,tikz,fancyhdr,enumitem}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{183350}
+\definecolor{sea}{HTML}{006E68}
+\definecolor{rust}{HTML}{A3421B}
+\hypersetup{colorlinks,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Fractal errors and parking history},pdfauthor={Blake Stone research repository}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}Fractal errors and parking history}\rhead{\small\color{ink}An entropy threshold}\cfoot{\thepage}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=*}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}
+\newcommand{\TV}{\mathrm{TV}}\newcommand{\Law}{\mathcal L}
+\newcommand{\Exp}{\operatorname{Exp}}\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\ind}{\mathbf 1}\newcommand{\dd}{\,d}\newcommand{\ph}{\Phi}
+\newcommand{\R}{\mathbb R}\newcommand{\eps}{\varepsilon}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\allowdisplaybreaks[2]\raggedbottom
+
+\newcommand{\Aff}{\operatorname{Aff}}
+\newcommand{\ddim}{\operatorname{dim}}
+\newcommand{\Sc}{\mathcal S}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\bk}{\mathcal B}
+\newcommand{\Normal}{\mathcal N}
+\newcommand{\G}{\mathcal G}
+\newcommand{\smax}{M}
+\newcommand{\pr}{\mathsf P}
+\newcommand{\bcrit}{B_*}
+\input{curves.tex}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\sffamily\bfseries\color{sea} PROBABILITY \quad / \quad RESEARCH MANUSCRIPT \hfill 26 DECEMBER 2026}
+\par\bigskip
+\noindent{\Huge\bfseries\color{ink}Fractal errors and parking history\par}
+\medskip
+\noindent{\Large\color{ink}An entropy threshold and two critical recovery laws\par}
+\bigskip
+
+\noindent
+A street fills with cars at random. Each car stays if it fits. You see the
+positions when parking is over, with an error whose digits are independent
+zeros and ones in base $B>3$. You know the true spatial order and
+receive the noisy values without rounding. Which car arrived last?
+
+\medskip
+\noindent
+Even an error much larger than the last available opening can leave
+useful information. With fair digits, at base six the best probability
+of identifying the last car goes to zero. At base seven it stays bounded
+away from zero. The dividing base is irrational,
+\[
+ \boxed{\quad B_*=2^{11/4}=6.727171322\ldots\quad}.
+\]
+It is the exponential of the entropy of a \emph{pair of consecutive
+error differences}. The two differences share the middle car.
+At fixed base six one can cross the transition by changing the digit
+probabilities alone, keeping exactly the same error support.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+\foreach \a/\v in {0/{(1,0)},60/{(0,1)},120/{(-1,1)},180/{(-1,0)},240/{(0,-1)},300/{(1,-1)}}
+ {\draw[ink!23] (0,0) -- (\a:1.08);
+  \fill[sea] (\a:1.08) circle (3.6pt);
+  \node[sea,fill=white,inner sep=1pt] at (\a:1.57) {$\v$};}
+\fill[rust] (0,0) circle (4.8pt);
+\node[anchor=west,ink,align=left,text width=7.8cm] at (2.8,0)
+ {\textbf{Three bits give seven difference pairs.}\\[4pt]
+  \textcolor{rust}{The center has probability $1/4$.}
+  Both $000$ and $111$ give $(0,0)$.\\[4pt]
+  \textcolor{sea}{Each outer pair has probability $1/8$.}
+  Each comes from one bit pattern.};
+\end{tikzpicture}
+\end{center}
+
+
+\noindent
+Let $n$ be the number of error digits above the scale of the last
+openings. At the threshold the optimal single guess succeeds with
+probability
+\[
+ \Sc_1\sim\frac{\log n}{\sigma\sqrt{2\pi n}},\qquad
+ \sigma=\frac{\sqrt3}{4}\log 2 .
+\]
+A list of $n$ names improves this by a factor tending to three. For a
+fixed positive success probability one needs exponentially many names
+in $\sqrt n$. The gain in log Hellinger affinity when
+predicting the joint law of the remaining arrivals has order $1/\sqrt n$.
+Both calculations use the same random walk. Selecting the most promising
+car contributes the extra logarithm.
+
+\medskip\noindent
+We give the optimal list profile, the critical window, the onset from
+the informative side, and persistent oscillation for sufficiently large
+bases. The results are exact asymptotics in the Poisson experiment and
+include sharp critical laws on streets even at arbitrarily large
+noise amplitudes, after removal of readable digits.
+
+\medskip\noindent{\small\color{sea}Status.\enspace Research proofs for review. The earlier parking reduction,
+the new probability arguments, computational checks and Lean lemmas
+are distinguished below.}
+\newpage
+
+\section{Experiment and recovery problems}\label{sec:setup}
+
+On a street $[0,L]$, unit cars attempt to park at space-time Poisson
+points of intensity $dx\,dt$ on $[0,L-1]\times\R_+$. An interval
+$[x,x+1]$ is accepted if its interior is disjoint from all previous
+accepted intervals. After saturation, a camera returns the number of
+cars and the list of starts $X_i+dE_i$ in the original spatial order.
+Errors are independent of parking and of each other, with common law
+\begin{equation}\label{eq:bits}
+ E=\sum_{j=1}^\infty B^{-j}\xi_j,\quad
+ \PP(\xi_j=1)=p,\quad \PP(\xi_j=0)=1-p,\qquad 0<p<1 ,
+\end{equation}
+for independent digits. The base and probabilities are known. All
+logarithms are natural. Write $A=e^{-2\gamma}L$ and $\lambda=Ad$
+with Euler's constant $\gamma$. Spatial measurements occur after
+parking. For a car between two neighbors, the sum of the two free gaps
+is its slack. Multiply this slack by $A$ to obtain its rate $r$.
+The late times are measured in units of $A$.
+
+\paragraph{The limiting experiment.}
+We use the local experiment in \cite{Blur}, with the transfer back to
+the whole street given in Section~\ref{sec:street}. Let the true rates
+be Poisson on $(0,\infty)$ with intensity $dr$. Each point has a
+clock $T\sim\Exp(r)$ of rate $r$, a uniform $V\in(0,1)$ and a mark
+\begin{equation}\label{eq:mark}
+ Y=x+\lambda D,\qquad x=(rV,r(1-V)),\qquad
+ D=(E_0-E_-, E_+-E_0).
+\end{equation}
+Here $E_-,E_0,E_+$ are fresh independent copies of \eqref{eq:bits}.
+All draws are independent across points and the clock is independent
+of the mark given the rate. A point corresponds to a car, and the mark
+to its two observed gaps in scaled units. The two components of $D$
+are dependent. The observed process consists of \emph{all} marks with
+distinguishable labels. Independent continuous tags can be used as
+labels. The true rates and times are hidden.
+
+Let $\nu$ be the law of $D$. Write $|x|_+=x_1+x_2$ and define
+\[
+ k(x)=\frac{\ind_{\{x_1,x_2>0\}}}{|x|_+}
+\]
+with zero convention off the open positive quadrant. The coordinate
+change $dr\,dV=k(x)\,dx$ gives the observed intensity $m(y)dy$
+and the posterior $\pi_y$ of the rate by
+\begin{equation}\label{eq:post}
+ m(y)\pi_y(f)=\int k(y-\lambda z)
+                f(|y-\lambda z|_+)\,\nu(dz),\qquad \pi_y(1)=1 .
+\end{equation}
+These quantities are defined almost everywhere for this locally finite
+intensity. The posterior rates and their clocks are conditionally
+independent across points by Poisson marking.
+
+
+\paragraph{Two targets.}
+Let $\Sc_K(\lambda)$ denote the maximum probability of including
+the last clock's label in a list of at most $K$ labels. Write
+$F_i(t)=1-\pi_{Y_i}(e^{-rt})$. Given the observations, take the $K$
+largest probabilities
+\[
+ \int_0^\infty\prod_{j\ne i}F_j(t)\,dF_i(t).
+\]
+The maximum time has CDF $e^{-1/t}$ for $t>0$ and a unique index.
+These conditional probabilities sum to one, so the rule exists even
+for the infinite process. By Poisson insertion the winning rate and
+time have density
+\begin{equation}\label{eq:win}
+ r e^{-rt-1/t}\,dr\,dt .
+\end{equation}
+Thus $rt$ and $1/t$ are independent gammas of shapes two and one,
+both of unit rate. The winning mark given $r$ retains its original
+law. With exact rates the unique optimal single choice is the
+minimum rate, by exchanging two clock times. As in \cite{Exact,Blur}
+its success is
+\[
+ S_{\rm ex}=\int_0^\infty\frac{z e^{-z}}{z+e^{-z}}\,dz=0.55522846\ldots .
+\]
+
+For $\tau>0$, a censored clock is empty if $T\le\tau$ and reports
+its value otherwise. Let $\Ac(\lambda,\tau)$ be the largest expected
+affinity $\int\sqrt{dP\,dQ}$ where $P$ is the joint law of these clocks
+given the true rates and $Q$ is any law reported from the observed
+marks. On a street the reference law is conditional on the exact
+layout, with censoring at $b=A\tau$ in physical time. We measure the
+information available about that distribution, not the chance of
+guessing a real number exactly. The score of the action reporting
+an empty history in the Poisson problem is
+\begin{equation}\label{eq:blank}
+ \Ac_{\rm emp}(\tau)=e^{-(2-2\log 2)/\tau},
+\end{equation}
+by integrating $1-\sqrt{1-e^{-\tau r}}$ against $dr$. We study
+\[
+ \G(\lambda,\tau)=\log\Ac(\lambda,\tau)-\log\Ac_{\rm emp}(\tau).
+\]
+
+\paragraph{The deterministic parameter.}
+The consecutive differences have the expansion
+$D=\sum_{j\ge1}B^{-j}Z_j$. The digit probabilities $p_v$ are
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Vector $v$ & $p_v$\\\midrule
+$(0,0)$ & $p^3+(1-p)^3$\\
+$(0,1),(1,-1),(-1,0)$ & $p(1-p)^2$ each\\
+$(1,0),(-1,1),(0,-1)$ & $p^2(1-p)$ each\\\bottomrule
+\end{tabular}
+\end{center}
+Set
+\begin{equation}\label{eq:entropy}
+ H=-\sum_v p_v\log p_v,\qquad
+ \sigma^2=\sum_v p_v(-\log p_v-H)^2,\qquad
+ B_*=e^H,\qquad\delta=\log B-H .
+\end{equation}
+The variance is positive. Two different codes first differing at digit
+$j$ have sup distance at least $(1-2/(B-1))B^{-j}$. Cylinders are
+therefore separated. The strong law for the negative log prefix mass
+gives almost sure local dimension $H/\log B$, by bounding balls above
+and below by cylinders with depths differing by a fixed constant.
+The threshold below is at dimension one for this planar distribution.
+
+\section{Results}\label{sec:results}
+Unless stated otherwise, write $\lambda=aB^n$, $1\le a\le B$,
+$n\to\infty$, with fixed $p$ and $\tau>0$. The redundant endpoint
+identifies the two ends of a phase cycle. Subscripts $B,p$ on the
+scores are suppressed. For a standard normal density $\phi$ and CDF
+$\Phi$, put
+\[
+ g(\kappa)=2[\phi(\kappa)+\kappa\Phi(\kappa)],\qquad
+ F_\kappa(x)=\Phi(x+\kappa)-e^{-2\kappa x}\Phi(\kappa-x)\quad(x\ge0).
+\]
+
+\begin{thm}[Entropy threshold]\label{th:phase}
+For fixed $B>3$ the scores decrease along each geometric sequence to
+continuous functions of phase, uniformly on $[1,B]$.
+\begin{enumerate}
+\item If $\delta>0$, the limit of $\Sc_1$ is in $(0,S_{\rm ex})$ and the
+limit of $\Ac$ is in $(\Ac_{\rm emp},1)$. For every fixed $p,\tau$,
+both functions are nonconstant for all sufficiently large $B$.
+\item If $\delta\le0$, then $\Sc_K\to0$ for each fixed $K$, and
+$\Ac\to\Ac_{\rm emp}$. If $\delta<0$, the full list transition is
+\[
+ \frac{\log K+n\delta}{\sigma\sqrt n}\longrightarrow x
+ \quad\Longrightarrow\quad \Sc_K\longrightarrow\Phi(x)
+\]
+including the two infinite endpoints.
+\end{enumerate}
+\end{thm}
+
+With fair digits the support has dimension $\log 7/\log B$. The measure itself has dimension $(11/4)\log 2/\log B$, strictly below one even at $B=7$. At $B=6$, taking $p=1/4$ gives
+$e^H<6$, while the fair choice gives $e^H>6$.
+
+\begin{thm}[Critical window]\label{th:critical}
+Suppose $B_*>3$ and the base may vary with $n$, with
+$\delta\sqrt n/\sigma\to\kappa\in\R$.
+\begin{enumerate}
+\item If $\log K/(\sigma\sqrt n)\to x\in[0,\infty]$, then
+$\Sc_K\to F_\kappa(x)$, with $F_\kappa(\infty)=1$.
+\item In the smaller list range $\log K=o(\sqrt n)$ the sharp law is
+\begin{equation}\label{eq:main}
+ \boxed{\displaystyle
+ \Sc_K\sim \frac{g(\kappa)}{\sigma\sqrt n}
+                  \left(\log K+\tfrac12\log n\right).}
+\end{equation}
+In particular at criticality the single-choice coefficient is
+$1/(\sigma\sqrt{2\pi})$.
+\item Let $a\to a_0$. There is a strictly positive finite number
+$C_p(a_0,\tau)$, specified by a conditioned walk in
+Section~\ref{sec:gain}, such that
+\begin{equation}\label{eq:gain}
+ \G(\lambda,\tau)\sim \frac{g(\kappa)}{\sigma\sqrt n} C_p(a_0,\tau).
+\end{equation}
+\end{enumerate}
+The list statements hold for arbitrary phases.
+\end{thm}
+
+\begin{thm}[Onset from the informative side]\label{th:onset}
+Suppose $B_*>3$, $\delta\downarrow0$ and
+$\delta\sqrt n\to+\infty$. For $\log K=o(1/\delta)$,
+\begin{equation}\label{eq:onset}
+ \Sc_K\sim\frac{2\delta}{\sigma^2}
+              \big(\log K+\log(1/\delta)\big),\qquad
+ \G(\lambda,\tau)\sim\frac{2\delta}{\sigma^2} C_p(a_0,\tau)
+\end{equation}
+where the second statement assumes $a\to a_0$. If
+$2\delta\log K/\sigma^2\to x\in[0,\infty]$, then
+$\Sc_K\to1-e^{-x}$. The same laws hold for the phase limits obtained
+by sending $n\to\infty$ first.
+\end{thm}
+
+The two critical laws use different statistics of the same posterior.
+An index can be chosen from a large collection of marks by selecting
+one with sufficiently favorable posterior odds. The history loss
+instead accumulates an average over the whole collection. We give a
+proof of the distinction and the logarithm in \eqref{eq:main}.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=3.3cm,y=4.9cm, every node/.style={font=\small}]
+\foreach \y/\labeltext in {0/0,.25/25,.5/50,.75/75,1/100}{
+ \draw[ink!14] (0,\y)--(3.5,\y);
+ \node[left,ink] at (0,\y) {\labeltext\%};}
+\foreach \x in {0,.5,1,1.5,2,2.5,3,3.5}
+ \node[below,ink] at (\x,0) {\x};
+\draw[ink!60] (0,1)--(0,0)--(3.5,0);
+\draw[ink!55,densely dashed] (.67449,0)--(.67449,.5)--(0,.5);
+\draw[rust,line width=1.3pt] plot coordinates {\ProfileDown};
+\draw[sea,line width=1.6pt] plot coordinates {\ProfileCenter};
+\draw[ink,line width=1.3pt] plot coordinates {\ProfileUp};
+\fill[sea] (.67449,.5) circle (2.5pt);
+\node[above,ink] at (.6,.865) {$\kappa=+1$};
+\node[below right,sea] at (1.16,.76) {$\kappa=0$};
+\node[below right,rust] at (1.98,.735) {$\kappa=-1$};
+\node[ink] at (1.75,-.19) {List budget $x=\log K/(\sigma\sqrt n)$};
+\end{tikzpicture}
+\caption{Limiting probability of naming the winner. Exactly at the
+boundary, half the winners are captured at $x=0.67448975\ldots$.
+A change of order $1/\sqrt n$ in $\log B$ moves the entire curve.
+These are analytic predictions from Theorem~\ref{th:critical}.}
+\label{fig:profile}
+\end{figure}
+
+\section{What determines the posterior odds?}\label{sec:posterior}
+
+Throughout, estimates for the base are uniform on any fixed compact
+subinterval of $(3,\infty)$, and the phase is bounded above and away
+from zero. Unless otherwise specified $C,c$ denote positive constants
+that may change from line to line.
+
+\subsection{Reading error digits in reverse order}
+
+At a single true signal $x$ start with $Y_0=x+aD^0$, with an independent
+$D^0\sim\nu$. Add iid digits from the \emph{fine} end,
+\[
+ Y_j=Y_{j-1}+a B^{j-1}Z_j,\qquad
+ P_j=\prod_{i=1}^j p_{Z_i},\qquad
+ S_j=-\log P_j-j\log B,\qquad M_j=\max_{0\le i\le j}S_i .
+\]
+Set $P_0=1$, $S_0=0$. The mark $Y_j$ has the law
+\eqref{eq:mark} at amplitude $aB^j$. The increments of the walk have
+mean $-\delta$ and variance $\sigma^2$. Evaluate the unnormalized
+posterior in \eqref{eq:post} at $Y_j$ and divide by $P_j$ to obtain
+a positive measure $\Lambda_j$ on rates. Write $L_j=\Lambda_j(1)$
+and $\pi_j=\Lambda_j/L_j$. Conditioning the integration variable on
+its coarsest digit yields the exact relation
+\begin{equation}\label{eq:decomp}
+ \Lambda_j=\Lambda_{j-1}+Q_j .
+\end{equation}
+Here $Q_j$ is the contribution from all coarsest digits different
+from $Z_j$. Indeed the matching digit contributes exactly the preceding
+measure after canceling its probability. This division is an analytical
+device. The decoder uses \eqref{eq:post} without knowing the true digits.
+
+Call a digit favorable for an alternative if it is $(0,1)$ or $(1,0)$.
+If the true rate $r\le R$, $R\ge1$, choose the least
+nonnegative integer $m_R=O(1+\log R)$ such that $(1-2/(B-1))aB^{m_R}>3R$.
+For $j>m_R$,
+\begin{equation}\label{eq:shell}
+ \operatorname{supp}Q_j\subset[cB^j,CB^j]\cap(R,\infty),
+ \qquad
+ c e^{S_j}\ind_{\{Z_j\ {\rm favorable}\}}\le Q_j(1)\le C e^{S_j}.
+\end{equation}
+Two different leading digits force separation in some coordinate by
+at least $(1-2/(B-1))aB^{j-1}$. If compatible, the alternative gaps
+are positive, and their sum satisfies the displayed bounds. A favorable
+digit admits a strictly lower digit in both coordinates, respectively
+$(-1,0)$ or $(0,-1)$. All continuations of that alternative are then
+compatible. Integrating $k$ and dividing by $P_j$ proves
+\eqref{eq:shell}.
+
+\paragraph{Local integrability.}
+Conditional on any finite word $Z_1,\ldots,Z_n$, the signal is still
+drawn from $dr\,dV=k(x)dx$ with an independent $D^0$. For $r\le R$
+one has
+\begin{equation}\label{eq:local}
+ \int_0^R \E[L_{m_R}^{1/2}\mid r,Z_1,\ldots,Z_n]\,dr
+ \le C(1+R)^C,\qquad n\ge m_R .
+\end{equation}
+Indeed on this set the raw intensity at level $m_R$ needs only rates
+up to $R+C B^{m_R}$, polynomial in $R$ for the stated choice of
+$m_R$. Its integral over the translated signal domain is bounded by
+this same number by Tonelli, conditional also on $D^0$. Divide by
+$P_{m_R}\ge c^{m_R}$. To integrate its square root against $k(x)dx$,
+use H\"older with, for example, $k\in L^{3/2}$ locally and the raw
+density in $L^{3/2}$ as well. More explicitly, the $3/2$-power
+integral of the signal truncated to rate $U$ is $2\sqrt U$, and
+convolution by a probability measure does not increase this norm.
+The estimates remain uniform over translations. Empty distant
+contributions cause no difficulty.
+
+On the compact signal set
+\[
+ \mathcal K_{\eta,R}=\{x_1,x_2\ge\eta,\ x_1+x_2\le R-\eta\},
+ \qquad \eta>0,
+\]
+$\Lambda_0((0,R])$ is bounded below by a positive constant. Just match
+a fixed number of digits of $D^0$ so the remaining perturbation is
+smaller than $\eta/3$ in each coordinate. For $r\le R$ this lower
+bound need not hold pointwise without the margins.
+
+\subsection{From favorable digits to a walk maximum}
+
+The zero digit has largest weight (strictly so) since
+$p^3+(1-p)^3\ge1/4$ and $p(1-p)^2,p^2(1-p)\le4/27$.
+In a neighborhood of $B_*$ an upward step must be a nonzero digit,
+since the largest probability exceeds $e^{-H}$. For other $B$ below
+$B_*$ a zero digit may itself give an upward step. We handle that
+case separately below.
+
+In the critical and onset regimes condition on which of the three rows
+in the digit table occurs at each step. The entire walk is now fixed.
+At every upward step the probability of a favorable digit is $1/3$,
+independently. Set
+\[
+ U_{n,m}=\max\big(\{0\}\cup\{S_j:j>m,\ j\le n,\ Z_j\ {\rm favorable}\}\big).
+\]
+If increments have magnitude at most $D_0$, for $w\ge0$,
+\begin{equation}\label{eq:good}
+ \PP(M_n-U_{n,m}>D_0m+w\mid\text{rows})\le C e^{-cw}.
+\end{equation}
+When the level on the left can be reached, attaining $M_n$ requires
+at least $\lfloor w/D_0\rfloor$ distinct upward steps after $m$
+ending in the indicated top band. They must all fail to be favorable.
+
+For fixed $\delta<0$, even if the zero step is positive, the last
+favorable digit before $n$ is within a geometrically tight number of
+steps of $n$. Also $M_n-S_n$ is tight since it has the law of the
+maximum of a negative-drift walk up to $n$. Therefore
+$M_n-U_{n,m}=O_{\PP}(1)$ for fixed $m$ in this regime. Here and in
+\eqref{eq:good}, $U_{n,m}$ is used for upper bounds on posterior
+probabilities, since a favorable alternative increases the denominator.
+
+\paragraph{What the geometry excludes.}
+Counting the seven possible difference symbols equally would use a
+dimension $\log 7/\log B$. Multiplying two independent one-gap
+likelihoods would remove their shared error. Instead, the exact
+competition at level $j$ is between the mass $P_j$ of a particular
+word and a layer of corrections with intensity of order $B^{-j}$.
+The maximum of their log ratios is what the data must overcome.
+
+
+\section{Uniform first-passage estimates}\label{sec:walk}
+
+The following details keep track of both the growing ceiling used by
+a list decoder and the fixed ceilings needed for the Hellinger coefficient.
+All increments have finite support. The estimates here apply in the
+critical window and the onset regime. In the first set
+$N=\sqrt n$, $d_*=g(\kappa)/\sigma$, and in the second set
+$N=1/\delta$, $d_*=2/\sigma^2$. In both cases $N\to\infty$.
+
+Let $S^0_j=\sum_{i=1}^j(-\log p_{Z_i}-H)$ be the centered walk.
+For a fixed $u\ge0$ let $T_u$ be its first strict crossing above $u$ and
+\[
+ h(u)=\E S^0_{T_u},\qquad u<h(u)\le u+D_0.
+\]
+The centered nonconstant walk oscillates almost surely, for example by
+the law of the iterated logarithm. Take $h=0$ at negative arguments.
+A fixed ceiling will be called regular if it is not a possible height
+of the centered walk. Only countably many heights are excluded.
+
+\begin{lem}\label{lem:pass}
+The following estimates hold in both regimes.
+\begin{align}
+ \PP(M_j\le u)&\le C(u+1)\big((j+1)^{-1/2}+N^{-1}\big)
+            \quad(0\le j\le n,\ u\ge0),\label{eq:surv}\\
+ \PP(M_n\le u)&\sim d_* u/N
+             \quad(u\to\infty,\ u=o(N)),\label{eq:grow}\\
+ N\PP(M_n\le u)&\longrightarrow d_* h(u)
+             \quad(u>0\text{ fixed regular}).\label{eq:fix}
+\end{align}
+For $u\ge0$ with $u=o(N)$,
+\begin{equation}\label{eq:sum}
+ \E\left[\ind_{\{M_n\le u\}}\sum_{j=0}^n e^{S_j-u}\right]
+ \le C(u+1)/N .
+\end{equation}
+For fixed $u$, multiplying the left side by $N$ and summing only over
+$j>m$ gives a limsup tending to zero as $m\to\infty$.
+\end{lem}
+
+\begin{proof}
+\emph{Bounded standardized drift.}
+For the horizon $n$, stop at the first exit $\rho$ from
+$(-l,u]$, where $l=\epsilon\sigma\sqrt n$ with small fixed
+$\epsilon>0$ and $u\le l$. The mean increment is $\mu=-\delta$ with
+$|\mu|\le C/\sqrt n$. Put $v=u+D_0$ and apply the stopped drift
+identity to the nonnegative function $(v-s)(s+l+D_0)$ between the
+overshoot bounds. Before stopping its mean change is
+$\mu(v-l-D_0-2s)-\E(S_1^2)\le-\sigma^2/2$ for small enough
+$\epsilon$ and large $n$. Thus
+$\E\rho\le C(u+1)(l+1)$. Bounded overshoot and optional stopping give
+\[
+ l\,\PP(\text{lower exit})=
+ \E[S_\rho\ind_{\{\rm upper\}}]-\mu\E\rho
+       +O(\PP(\text{lower exit})).
+\]
+Bounding survival by a lower exit or $\rho>n$ proves \eqref{eq:surv}
+at $n$. Larger $u$ are trivial. Use the same proof at each smaller
+horizon, since its standardized drift is still bounded. The argument
+also works for the reflected walk.
+
+For $u=o(\sqrt n)$ growing, the first term on the right is
+$u(1+o(1))$. For a fixed regular $u$ it tends to $h(u)$ by coupling
+to the same centered path and using bounded overshoot. Indeed any
+fixed path reaching the strict upper boundary does so before the
+receding lower boundary, with the same crossing index eventually.
+The drift term is bounded by $C\epsilon(u+1)$. To recover survival
+after a lower exit, discard exits taking more than $\eta n$ steps
+at cost $C\epsilon(u+1)/(\eta\sqrt n)$. For an earlier lower exit
+the survival probabilities for the remaining duration are bracketed
+by the durations $n$ and $\lfloor(1-\eta)n\rfloor$. By the invariance
+principle and the strong Markov property their limits are the
+probabilities that $W_t-\kappa t$ stays below $\epsilon$ through
+times $1$ and $1-\eta$, respectively, for standard Brownian motion $W$.
+Bounded overshoots disappear in this scaling. By reflection with drift,
+the probability at time $T$ is
+\[
+ \Phi((\epsilon+\kappa T)/\sqrt T)
+ -e^{-2\kappa\epsilon}\Phi((\kappa T-\epsilon)/\sqrt T).
+\]
+Its derivative in $\epsilon$ at zero and $T=1$ equals $g(\kappa)$.
+Take $n\to\infty$ for fixed $\epsilon,\eta$, then $\eta=\sqrt\epsilon$
+and $\epsilon\downarrow0$. The two bounds prove
+\eqref{eq:grow} and \eqref{eq:fix} including their constants.
+
+\emph{Negative drift beyond the window.}
+Let $\theta>0$ solve $\E e^{\theta S_1}=1$. Strict convexity and
+Taylor expansion give $\theta\sim2\delta/\sigma^2$ for small positive
+$\delta$. With $T$ the first strict crossing of $u$ by $S$, the
+bounded stopped exponential martingale gives
+\[
+ \E[e^{\theta S_T}\ind_{\{T<\infty\}}]=1,\qquad
+ \PP(T=\infty)=\E[(e^{\theta S_T}-1)\ind_{\{T<\infty\}}].
+\]
+Use negative drift on paths without a crossing. This proves the
+infinite-horizon versions of the estimates by bounded overshoot
+and the same coupling for regular fixed ceilings. At horizon $j$
+the extra survival is at most
+\[
+ \E[\ind_{\{M_j\le u\}} e^{\theta(S_j-u)}]
+ =e^{-\theta u}\PP_\theta(M_j\le u)
+ \le C(u+1)/\sqrt{j+1}.
+\]
+Here exponential tilting by $\theta$ gives positive drift. Subtract
+that drift to upper bound survival and apply the centered estimate
+already proved, with uniformly bounded steps and variance bounded
+away from zero. This proves \eqref{eq:surv}--\eqref{eq:fix}.
+
+\emph{Time spent near the ceiling.}
+We give the local bound underlying \eqref{eq:sum}. For integer $k\ge0$,
+\begin{equation}\label{eq:ballot}
+ \PP(M_j\le u,\ S_j\in[u-k-1,u-k])
+ \le C\frac{(u+1)(k+2)}{(j+1)^{3/2}}e^{k/2}.
+\end{equation}
+For bounded standardized drift split the $j$ steps into three blocks
+of nearly equal size. The first must stay below $u$ and the reversed,
+sign-changed last block must stay below $k+1$. Apply the survival bound
+at their respective horizons. Independently, the middle block sum
+must land in an interval of length one, at cost $O(1/\sqrt{j+1})$
+by Berry--Esseen. The finitely many short lengths are covered by
+a larger constant. For the onset regime first tilt to mean zero by a
+parameter $\beta=O(\delta)>0$. The untilting factor on this interval
+is bounded by $e^{\beta(k+1)}$ since $\E e^{\beta S_1}\le1$.
+This proves the bound in both regimes.
+
+Given the endpoint in \eqref{eq:ballot}, the remaining survival costs
+at most $C(k+2)((n-j+1)^{-1/2}+N^{-1})$. Multiply by $e^{-k}$ and
+sum in $k$. Summing the resulting bound in $j$ proves \eqref{eq:sum}.
+More precisely, for $j>m$, the part up to $n/2$ is
+$O((u+1)/(N\sqrt{m+1}))$ and the remaining part is
+$O((u+1)(1/n+1/(N\sqrt n)))$. This proves the tail assertion.
+\end{proof}
+
+\paragraph{A conditioned law.}
+For any regular fixed $u>0$ and a word of length $m$, the conditional
+prefix probabilities given $M_n\le u$ tend to the original probabilities
+multiplied by
+\begin{equation}\label{eq:doob}
+ \ind_{\{\max_{j\le m}S_j^0\le u\}}\,
+                 \frac{h(u-S^0_m)}{h(u)} .
+\end{equation}
+This follows from \eqref{eq:fix} at $n-m$ since a positive remaining
+ceiling is regular and the perturbation of that ceiling tends to zero.
+One may squeeze between nearby regular ceilings, using continuity
+of $h$ at regular levels by bounded overshoot and almost sure finite
+crossing. Equivalently $h$ is harmonic for the killed walk by first-step
+conditioning. Denote the law \eqref{eq:doob} by $\PP^u$.
+Equations \eqref{eq:fix} and \eqref{eq:sum} imply
+$\sum_{j\ge0} e^{S^0_j}<\infty$ under $\PP^u$, by passing through finite
+partial sums. All constants here come from bounded steps. No
+nonlattice condition is required.
+
+
+\section{Optimal lists and the logarithm}\label{sec:list}
+
+\subsection{How much can a decision extract from one mark?}
+
+Put $p_R(y)=\pi_y((0,R])$. For a threshold $v>0$ write
+$G=\{y:p_R(y)\ge v\}$ and let $\mu(G)=\int_G m(y)dy$.
+Use $\PP_w$ for the law of the winning point and $\pr_R$ for an
+insertion with $r$ uniform on $(0,R)$, retaining its fresh split
+and errors. The mark $Y$ is evaluated at $\lambda=aB^n$.
+Then
+\begin{align}
+ \Sc_K&\ge\PP_w(Y\in G)\big(1-\mu(G)/K\big)_+,
+ &\mu(G)&\le (R/v)\,\pr_R(Y\in G),\label{eq:lower}\\
+ \Sc_K&\le \PP_w(r\le R,\ Y\in G)
+       +\PP_w(r>R)+ K v .\label{eq:upper}
+\end{align}
+Indeed name all points of $G$ when at most $K$ appear. Conditional
+on inserting the winner at time $t$, the others are Poisson with
+intensity
+\[
+ v_t(y)=m(y)\pi_y(1-e^{-rt})\le m(y),
+ \qquad \int(m-v_t)\,dy=1/t .
+\]
+Markov's inequality proves the first bound and disintegration gives
+the second. For the upper bound condition on the whole observed pattern.
+The chance that any selected label outside $G$ has true rate at most
+$R$ is at most the sum of its posterior probabilities over the list,
+hence at most $Kv$. This bound covers arbitrary randomized decisions
+using the entire pattern.
+
+\subsection{A posterior tail equivalent}
+
+For the two regimes of Lemma~\ref{lem:pass}, let
+$u\ge c_0\log N$, $u=o(N)$ for fixed $c_0>0$.
+With $R_N=(1+\log N)^4$ we claim
+\begin{align}
+ \PP_w(r\le R_N,\ p_{R_N}(Y)\ge e^{-u})
+      &\le (d_*+o(1))u/N,\label{eq:ptup}\\
+ \pr_R(p_R(Y)\ge e^{-u})&=O_R(u/N)
+         \qquad\text{for fixed }R\ge1,\label{eq:ptsize}\\
+ \liminf \frac{N}{u}\PP_w(p_R(Y)\ge e^{-u})
+      &\ge d_*\PP_w(x\in\mathcal K_{\eta,R})
+         \qquad\text{for fixed }\eta,R .\label{eq:ptlo}
+\end{align}
+
+To prove the upper bounds note that the winning rate density is at most
+one by \eqref{eq:win} after dropping $e^{-1/t}$. For $r\le R$,
+the numerator of $p_R$ equals $\Lambda_{m_R}((0,R])\le L_{m_R}$.
+On a given row sequence with $M_n>u+D_0m_R+w$ the event
+$p_R\ge e^{-u}$ therefore costs at most
+$C(1+R)^C e^{-cw}$ under either insertion, for $w$ sufficiently
+large. Indeed outside the exceptional event of \eqref{eq:good} with
+threshold $w/2$, the denominator is at least $c e^{u+w/2}$ by
+\eqref{eq:shell}. Use \eqref{eq:local} and Markov for the numerator.
+Choose $w_0=(\log N)^{1/2}$. For ceilings up to $u+D_0m_R+w_0$
+use \eqref{eq:grow}, since $m_R=O(1+\log\log N)$ for the choices here.
+For each successive unit band at height $u+D_0m_R+w$ use the cost
+bound just proved times $C(1+u+m_R+w)/N$ by \eqref{eq:surv}.
+Their sum for $w\ge w_0$ is $o(u/N)$ even with the polynomial in
+$R_N$. This proves \eqref{eq:ptup} and \eqref{eq:ptsize}.
+
+
+For the lower bound, on $x\in\mathcal K_{\eta,R}$ the numerator has
+a positive lower bound. The denominator satisfies
+\[
+ L_n\le L_{m_R}+C\sum_{j>m_R} e^{S_j}.
+\]
+Condition on $M_n\le u-w_0$. By \eqref{eq:local} the first term
+divided by $e^u$ tends to zero in probability on this signal set.
+By \eqref{eq:grow} and \eqref{eq:sum} the conditional expectation
+of the second term divided by $e^u$ is $O(e^{-w_0})$. The signal is
+independent of the walk. This proves \eqref{eq:ptlo}.
+
+\paragraph{Optimal small lists.}
+Let $U=\log K+\log N=o(N)$. In \eqref{eq:upper} take
+$R=R_N$, $v=\exp(-(1+\epsilon)U)$ for fixed
+$0<\epsilon<1$. The tails and last term are $o(U/N)$ by the
+gamma product in \eqref{eq:win}. Equation~\eqref{eq:ptup}
+gives the upper bound $d_*(1+\epsilon)U/N$ to leading order.
+For \eqref{eq:lower} take $R$ fixed and $v=\exp(-(1-\epsilon)U)$.
+By \eqref{eq:ptsize},
+\[
+ \mu(G)/K\le C_R U e^{-\epsilon U}\to0 .
+\]
+Use \eqref{eq:ptlo}, let $R\to\infty$, $\eta\to0$, then
+$\epsilon\to0$. This proves $\Sc_K\sim d_* U/N$.
+In particular, a fixed finite number of additional names has no effect
+on the leading critical success.
+
+\subsection{Larger lists}
+
+In the critical window $M_n/(\sigma\sqrt n)$ converges to the maximum
+of $W_t-\kappa t$ on $[0,1]$ by the invariance principle, with CDF
+$F_\kappa$. In the onset regime $2\delta M_n/\sigma^2$ tends to
+a unit exponential. Indeed for $u\asymp1/\delta$ the crossing
+probability is between $e^{-\theta(u+D_0)}$ and $e^{-\theta u}$ at
+infinite horizon by the martingale proof above. The horizon discrepancy
+is $O((u+1)/\sqrt n)=o(1)$. For fixed $\delta<0$,
+$(M_n+n\delta)/(\sigma\sqrt n)$ tends to a standard normal by the
+central limit theorem and tightness of $M_n-S_n$.
+
+On $x\in\mathcal K_{\eta,R}$ for fixed $\eta,R$, one may replace $M_n$
+by $-\log p_R(Y)$ on these scales, with an error tending to zero
+in probability after scaling. The lower bound on this logarithm follows
+from \eqref{eq:shell}, \eqref{eq:local} and \eqref{eq:good}, or from
+the last favorable digit for fixed positive drift. If $U_{n,m_R}=0$,
+use $-\log p_R\ge0$. For the opposite bound use the positive numerator
+and $L_n\le L_{m_R}+Cn e^{M_n}$. In the onset regime $\log n$ need
+not be $o(N)$. Instead use the following bound. For
+$j_0=\lceil \delta^{-2}(1+|\log\delta|)^2\rceil$, the probability
+of some $j\ge j_0$ with $S_j>-\delta j/2$ is at most
+$\sum_{j\ge j_0} e^{-c\delta^2 j}=o(1)$ by Hoeffding's inequality.
+Thereafter the exponential sum is $O(1/\delta)$, and
+$\log(j_0+1/\delta)=o(N)$.
+
+For an interior limiting CDF value apply \eqref{eq:lower} and
+\eqref{eq:upper} with $-\log v=\log K\mp\epsilon N$ respectively,
+using $N=\sqrt n$ also for fixed $\delta<0$. Then
+$\mu(G)/K\le R e^{-\epsilon N}$ in the lower estimate and $Kv=e^{-\epsilon N}$ in the upper. Restrict to $\mathcal K_{\eta,R}$,
+paying its complement under the winner law. Let the compact signal
+sets exhaust the quadrant and $\epsilon$ decrease to zero. Continuity
+of the limiting CDFs proves all claimed list profiles. Endpoints follow
+by monotonicity. The law for fixed $K$ and $\delta<0$ follows as well.
+
+
+\section{The gain for a whole history}\label{sec:gain}
+
+We compute the gain in \eqref{eq:gain}. For a probability $\pi$
+on positive rates, put
+\begin{align*}
+ f_\tau(r)&=e^{-\tau r/2},\qquad
+ c_\pi=\pi(\sqrt{1-e^{-\tau r}}),\qquad
+ z_\pi(t)=\pi(\sqrt r e^{-rt/2})\quad (t>\tau),\\
+ H_\pi&=(c_\pi^2+\|z_\pi\|_{L^2(\tau,\infty)}^2)^{1/2},
+ & D_\tau(\pi)&=\frac{H_\pi-c_\pi}{\pi(f_\tau)}.
+\end{align*}
+For one mark the best conditional affinity is the norm
+of the mean of the square root density, by Cauchy--Schwarz. Normalize
+the square of this mean for the optimal action. This gives $H_\pi$,
+and $c_\pi$ is the score of always reporting empty.
+For finitely many marks the scores factor by conditional independence
+even allowing joint actions. Integrating by the Poisson product formula,
+then increasing the window, yields
+\begin{equation}\label{eq:integral}
+ \G(\lambda,\tau)
+ =\int (H_{\pi_y}-c_{\pi_y})m(y)dy
+ =\int_0^\infty f_\tau(r)\E[D_\tau(\pi_n)\mid r]\,dr.
+\end{equation}
+Indeed $\int(1-c_{\pi_y})m(y)dy=(2-2\log2)/\tau$ is finite,
+so the missing coordinates can be given the empty action at vanishing
+cost. Projection gives the opposite bound. Equivalently the conditional
+product optimizer exists by taking the single-coordinate optima and
+using convergence of affinities on increasing coordinate sets.
+The last equality follows by disintegration and the coupling in
+Section~\ref{sec:posterior}.
+
+By the triangle inequality $\|z_\pi\|_2\le\pi(f_\tau)$. Also
+$c_\pi\ge1-\pi(f_\tau)$. Thus
+\begin{equation}\label{eq:D}
+ 0<D_\tau(\pi)\le \min(1,2\pi(f_\tau)),
+\end{equation}
+by rationalizing the difference if $\pi(f_\tau)\le1/2$. All these
+functionals are continuous under weak convergence to a probability on
+$(0,\infty)$, since one can write
+\[
+ \|z_\pi\|_2^2=\iint\frac{2\sqrt{rs}}{r+s}
+        e^{-\tau(r+s)/2}\,\pi(dr)\pi(ds).
+\]
+
+\subsection{A coefficient defined by a conditioned path}
+
+Use a regular fixed $u>0$, the law $\PP^u$ of \eqref{eq:doob},
+and the limiting parameters $B_*,a_0$. Draw $V$ and $D^0$ in the
+ordinary way, independently of this conditioned digit sequence.
+For the insertion of rate $r$, form
+\[
+ \Lambda^u_\infty=\Lambda_0+\sum_{j\ge1}Q_j,\qquad
+ \pi_\infty^u=\Lambda_\infty^u/\Lambda_\infty^u(1).
+\]
+By \eqref{eq:shell} and summability under $\PP^u$ this is finite and
+nonzero for almost every inserted point. The coefficient is
+\begin{equation}\label{eq:C}
+ C_p(a_0,\tau)=
+ \lim_{\substack{u\to\infty\\u\ {\rm regular}}}
+ h(u)\int_0^\infty f_\tau(r)\E^u[D_\tau(\pi_\infty^u)\mid r]\,dr .
+\end{equation}
+We prove existence and the same coefficient in both scaling regimes.
+
+
+First restrict $r\le R$ and $M_n\le u$. For each fixed $m$, condition
+on the first $m$ reversed digits. Their conditional law converges by
+\eqref{eq:doob}. For these fixed prefixes the integrals defining
+$\Lambda_m$ converge in probability under the signal average as
+$B\to B_*$ and $a\to a_0$. To see this even for singular $\nu$,
+couple the true and alternative tails by keeping their respective
+digit streams fixed at the varying bases. For bounded continuous
+rate tests, translation continuity in $L^1$ on bounded signal sets
+applies to the shifted kernel $k$ times the test, after truncation
+to a larger compact set. Translations converge uniformly over digit
+streams, so the $L^1$ assertion persists after integrating over
+the alternative stream. Convergence in Lebesgue measure implies
+convergence in measure against the finite signal density $k(x)$ on the
+triangle by absolute continuity. No integral of the product of two
+singular densities is required. For fixed $m$ the rates are bounded
+above. A countable determining family on the resulting compact interval
+including zero and the constant test one gives weak convergence in
+probability after normalization. The limiting total mass is positive
+almost surely by the gap-margin argument and the limit puts no mass
+at zero.
+
+For $m\ge m_R$, the conditional expected mass of the remaining terms
+in \eqref{eq:decomp} tends uniformly to zero in the iterated limit
+$n\to\infty$, $m\to\infty$, by \eqref{eq:shell}, \eqref{eq:fix} and
+the tail assertion of Lemma~\ref{lem:pass}. The same holds for the
+limiting conditioned walk. On compact subsets of the open signal
+quadrant the normalization has a uniform positive lower bound.
+Exhaust the triangle by such subsets. Thus $\pi_n$ under the
+conditioning converges in distribution to $\pi_\infty^u$ under
+$\PP^u$, jointly with the bounded signal. By continuity and
+\eqref{eq:D}, integrating $D_\tau$ against the signal is legitimate.
+Remove the bounded-rate restriction using $f_\tau(r)$ and
+\eqref{eq:surv}. Consequently the limit of $N\G$ with the inserted
+point restricted to $M_n\le u$ in \eqref{eq:integral} is $d_*$ times
+the expression at height $u$ in \eqref{eq:C}.
+
+\subsection{Removing the ceiling}
+
+We give a tail estimate to justify passage from fixed ceilings to all
+paths. On $r\le R$,
+\[
+ \Lambda_n(f_\tau)\le
+ L_{m_R}+C\sum_{j>m_R} e^{D_0j}e^{-c\tau B^j}
+ \le L_{m_R}+C_\tau
+\]
+by \eqref{eq:shell}; if $n<m_R$ use $L_n$ in place of $L_{m_R}$
+with the same polynomial bound \eqref{eq:local}. Given the rows
+of the digits, if $M_n>2D_0m_R+2$, then except with probability
+$Ce^{-c M_n}$ the denominator $L_n$ is at least $c e^{M_n/4}$
+by \eqref{eq:good} and \eqref{eq:shell} (use $w=M_n/4$).
+Using \eqref{eq:local} and $\min(1,t)\le\sqrt t$ gives
+\begin{equation}\label{eq:averaged}
+ \int_0^R \E[D_\tau(\pi_n)\mid r,\text{rows}]\,dr
+     \le C_\tau (1+R)^C e^{-c M_n}.
+\end{equation}
+For smaller maxima absorb $e^{c(2D_0 m_R+2)}$ into the polynomial.
+Sum over unit intervals of $r$ with the exponential weight $f_\tau$.
+Sum also over unit bands of $M_n$ above $u$, using
+\eqref{eq:surv}. The discarded contribution to $N\G$ is bounded by
+$C_\tau\sum_{k\ge\lfloor u\rfloor}(1+k)e^{-ck}$, tending to zero.
+This proves \eqref{eq:C}, \eqref{eq:gain} and the second assertion
+of \eqref{eq:onset}. Positivity follows already at any positive
+regular ceiling from \eqref{eq:D}.
+
+This argument is locally uniform in positive phases and positive
+$\tau$ by the same estimates. At fixed regular $u$ the truncated
+expression in \eqref{eq:C} is continuous in these parameters by
+the finite-prefix argument. Thus $C_p$ is continuous. The phase
+endpoints agree by shifting $n$ by one.
+
+
+\section{Two rate changes below the entropy threshold}\label{sec:rates}
+
+There is more structure where both scores have already lost their
+informative limits. Fix $3<B<B_*$ and define
+\begin{align}
+ q&=p(1-p),\qquad C_0=-\log q,\qquad m_0=H-\log B>0,\nonumber\\
+ \chi(t)&=-\log\sum_v p_v(Bp_v)^t
+        =t[H_{1+t}((p_v)_v)-\log B],\quad t\ge0 ,\label{eq:chi}\\
+ I(x)&=\sup_{t\ge0}\{\min(\chi(t),C_0)-t x\},\qquad x>0.\nonumber
+\end{align}
+Here $H_\alpha$ is R\'enyi entropy and $\chi(0)=0$. In particular
+$\chi$ is strictly concave, with $\chi'(0)=m_0$.
+The constant $C_0$ comes from an order constraint on errors.
+
+\begin{thm}[Exponential rates]\label{th:exponents}
+For fixed $R>0$ and $x>0$ the inserted-point posterior satisfies
+\begin{equation}\label{eq:ldp}
+ \lim -\tfrac1n\log\pr_R\{p_R(Y)\ge e^{-nx}\}= I(x).
+\end{equation}
+For $\log K/n\to\ell\ge0$ the list and history exponents are
+\begin{align}
+ \lim -\tfrac1n\log \Sc_K
+  &=\beta_\ell(B)=\max_{t\ge0}
+           \frac{\min(\chi(t),C_0)-t\ell}{1+t},\label{eq:beta}\\
+ \lim -\tfrac1n\log\G(\lambda,\tau)
+  &=\gamma(B)=\max_{0\le t\le1}\chi(t).\label{eq:gamma}
+\end{align}
+The first is positive precisely when $\ell<m_0$. All statements
+hold along arbitrary phases in the fundamental interval.
+\end{thm}
+
+\subsection{Which words prevent an alternative?}
+
+Use the usual most-significant-first order temporarily. Call an
+alternative block a witness if its first coordinate word and its second
+coordinate word are both strictly smaller in lexicographic order than
+the corresponding actual words. The first different digit in the two
+comparisons may be at different positions. Separation ensures strict
+coordinatewise domination after any continuation.
+
+\begin{lem}\label{lem:words}
+The probability of a length-$l$ block with no witness is exactly
+\[
+ (l+1)q^l+p_{(0,0)}q^{l-1},\qquad l\ge1.
+\]
+\end{lem}
+\begin{proof}
+Write $A=(-1,0)$, $A'=(0,-1)$, $C=(-1,1)$, $C'=(1,-1)$.
+Leading $A$ or $A'$ digits must be matched in both coordinates, since
+they are minimal in the coordinatewise order. Strip them until the
+first other digit. If none occurs the probability is $q^l$.
+Either favorable digit gives an immediate witness. A zero gives one
+unless it is final. Choose $A$ or $A'$ so that the tied coordinate
+of the next actual digit is greater than $-1$, then reduce that
+coordinate. A terminal zero after only minimal digits has probability
+$p_{(0,0)}q^{l-1}$.
+
+If the first other digit is $C$, the first coordinate must initially
+tie. A witness exists exactly when some later first coordinate exceeds
+$-1$, since we may use $A$ at $C$ and repeat $A$ subsequently.
+Thus all later digits must be in $\{A,C\}$ to avoid a witness.
+Reflect for $C'$. The total probability of $\{C,C'\}$ is $q$, and
+each allowed suffix alphabet has mass $q$. Each first position
+for $C$ or $C'$ therefore contributes $q^l$. Sum the disjoint cases.
+\end{proof}
+
+\subsection{A bound for all useful posterior moments}
+
+Here $R=R_n$ may grow polynomially in $n$, with $R\ge1$.
+For $t>0$ with $\chi(t)>0$ we prove
+\begin{equation}\label{eq:moment}
+ \limsup \frac1n\log
+   \int_0^R \E[p_R(Y)^t\mid r]\,dr
+        \le -\min(\chi(t),C_0).
+\end{equation}
+First, conditional on the entire error digit stream,
+\begin{equation}\label{eq:potential}
+ \int_0^R \E[\Lambda_n((0,R])^t\mid r,\text{digits}]\,dr
+ \le n^{O(1)} .
+\end{equation}
+The conditioning here includes the true tail, leaving only the split
+random. The constrained numerator uses only candidates matching the
+first $n-m_R$ coarse digits by \eqref{eq:shell}. After recentering
+at the true error in measurement units, and dividing masses by $P_n$,
+the candidate errors in that cylinder give a measure $\eta$ of total
+mass at most $n^{O(1)}$. Its support lies in a polynomial ball.
+By separation and the largest digit mass $P=\max_v p_v$ it satisfies
+\[
+ \sup_z\eta(B(z,s))\le n^{O(1)}s^\alpha,\quad 0<s\le1 ,
+ \qquad 0<\alpha<\min(1,-\log P/\log B) .
+\]
+Indeed the measure is a translated dilation of the original law by
+$aB^{m_R}$, times its total mass. A ball can intersect only boundedly
+many comparable cylinders, each of mass at most $P$ to the corresponding
+power. Crucially one can choose $\alpha$ with
+$t(1-\alpha)<1$. If $P>1/B$ this follows from
+$B^t P^{1+t}<1$ by $\chi(t)>0$, and otherwise it is immediate.
+
+
+For $0<s\le1$,
+\[
+ \int_{|x|_+\le R} k(x)\eta(B(x,s))\,dx
+ \le C s^2\int\frac{\eta(dz)}{s+\|z\|_1}
+ \le n^{O(1)}s^{1+\alpha}.
+\]
+The first inequality integrates $1/\|x\|_1$ over a ball, distinguishing
+centers within twice its radius of the origin. The second uses dyadic
+annuli. The numerator in \eqref{eq:potential} is bounded by a
+polynomial plus a sum of $C\eta(B(x,s))/s$ over dyadic $s\le1$.
+For $t\ge1$ the integral of a summand to power $t$ is bounded by
+$n^{O(1)}s^{1-t(1-\alpha)}$ by combining the last two estimates.
+Use Minkowski and sum. For $0<t<1$ use the first moment and Jensen.
+This proves \eqref{eq:potential}.
+
+Now inspect disjoint blocks of length $l$ from the coarse end, stopping
+before the last $m_R$ digits. If the first block with a witness ends at
+$j l$, an entire competing cylinder is compatible. Its mass is at least
+a fixed multiple (depending on $l$) of the prefix probability, and
+all its compatible rates are at most $C_l B^{n-jl}$. Therefore
+$L_n\ge c_l e^{S_{n-jl}}$, with the reversed walk on the untouched
+suffix. Write $q_l$ for the probability in Lemma~\ref{lem:words} and
+$J=\lfloor(n-m_R)/l\rfloor$. By \eqref{eq:potential} and independence
+of the suffix the integral in \eqref{eq:moment} is bounded by
+\[
+ R q_l^J+C_l n^{O(1)}
+     \sum_{j=1}^J q_l^{j-1} \exp(-(n-jl)\chi(t)).
+\]
+First take exponential rates at fixed $l$, then let $l\to\infty$.
+This proves \eqref{eq:moment}. The cap $C_0$ records the cost
+of indefinitely delaying the first useful witness.
+
+\subsection{Sharpness by two kinds of atypical words}
+
+By Markov's inequality \eqref{eq:moment} gives the upper probability
+bound in \eqref{eq:ldp}, also for polynomial cutoffs under the measure
+$dr$ on the signal interval. We give a lower bound which continues
+to hold if true signals are restricted to a fixed positive-area compact
+rectangle strictly inside the triangle, and if the rate interval in
+the numerator is any fixed interval containing those sums in its interior.
+
+Take $0<x<m_0$ and choose a maximizing $t$. Since $\chi$ is strictly
+concave with derivative $m_0$ at zero, $t$ is the first contact with
+$C_0$ if it occurs before the maximizer of $\chi(t)-tx$, and that
+maximizer otherwise. Indeed on the decreasing side the objective is
+already decreasing, and if the derivative of $\chi$ stays above $x$
+the cap is necessarily reached. Thus
+\[
+ c=\chi'(t)\ge x,\qquad \chi(t)\le C_0,\qquad
+ c=x\quad\text{unless }\chi(t)=C_0.
+\]
+Force a most-significant prefix of length
+$j=\lfloor n(1-x/c)\rfloor$ to consist entirely of $A,A'$.
+This costs $q^j$. No correction differing there can contribute on
+the compact signal rectangle for large $n$. Its first differing digit
+makes at least one coordinate larger by a quantity diverging like
+$B^{n-j}$ or faster, by separation.
+
+On the remaining $n-j$ digits use the tilted probabilities
+\[
+ p_v^{(t)}=p_v(Bp_v)^t e^{\chi(t)} .
+\]
+The reversed walk on this suffix has mean increment $c$. With tilted
+probability tending to one,
+$S_{n-j}=nx+o(n)$ and $M_{n-j}\le nx+o(n)$,
+for example by the maximal variance inequality with tolerance $n^{2/3}$.
+The denominator is at most $\exp(nx+o(n))$ with probability bounded
+below over the independent signal. This follows by \eqref{eq:shell}
+and \eqref{eq:local} on a fixed compact rectangle, uniformly over
+the chosen digits. The numerator is bounded below by matching the
+fine tail to a fixed extra depth. Undoing the tilt gives the cost per
+digit
+\[
+ (1-x/c)C_0+(x/c)(\chi(t)-tc)=\chi(t)-tx=I(x).
+\]
+Thus the desired probability at threshold $e^{-n(x+\epsilon)}$ has
+exponent at most $I(x)$. Continuity in $x>0$ proves the lower bound
+by approaching from smaller $x$, and covers $x\ge m_0$ by monotonicity.
+This proves \eqref{eq:ldp}.
+
+
+\subsection{Consequences for the two targets}
+
+When $\ell<m_0$ the unique positive solution of
+$I(\ell+\beta)=\beta$ is \eqref{eq:beta}, by moving $\beta$ across
+the supremum. Apply \eqref{eq:upper} at $R=n^4$ and
+$v=e^{-n(\ell+\beta)}$. The rate tail is superexponentially small,
+and the winner density is bounded by one. This gives the stated
+upper bound on success.
+
+For the lower bound, take fixed $R$, $G=\{p_R\ge v\}$, and let
+$P_R=\int_G p_R(y)m(y)\,dy=R\pr_R(Y\in G)$.
+Thin $G$ with probability $\min(1,K/(2\mu(G)))$ independently,
+taking the retained list if it fits. Condition on a retained insertion
+with $r\le R$ and time above one. No other point exceeds one with
+probability $e^{-1}$ and independently the number of other retained
+points below time one has mean at most $K/2$. By insertion and Markov
+the success is at least
+\[
+ \frac{e^{-1-R}}4\min\{P_R,Kv\},
+\]
+since $P_R\ge v\mu(G)$. Use \eqref{eq:ldp} at the same $v$.
+Monotonicity and continuity cover $\ell\ge m_0$.
+
+For the log-affinity gain, \eqref{eq:D} gives for $R=n^2$
+\[
+ \G\le C_\tau e^{-\tau R/2}
+       +2\int_0^R \E[p_R(Y)\mid r]\,dr .
+\]
+Use $p_R\le p_R^t$ for $0<t\le1$ and \eqref{eq:moment}.
+The cap is irrelevant since
+$\chi(t)\le t\log(7/B)<\log4\le C_0$ on $[0,1]$.
+Conversely for a fixed interval $J$ bounded away from zero and
+infinity,
+\[
+ \G\ge c_{J,\tau}\int\pi_y(J)^2m(y)\,dy
+     =c_{J,\tau}\int_J\E[\pi_n(J)\mid r]\,dr .
+\]
+This follows by rationalizing $H_\pi-c_\pi$ and bounding the
+two-rate kernel below on $J^2$.
+Choose the maximizer $t$ of $\chi$ on $[0,1]$ and use its tilted law
+on the \emph{entire} word. Then $c=\chi'(t)\ge0$.
+The same compact-rectangle proof gives posterior at least
+$e^{-n(c+o(1))}$ at probability cost exponent $\chi(t)-tc$.
+It applies also at $c=0$ since the maximum then has size $o(n)$
+under the tilt. Adding exponents gives $\chi(t)$ because $c=0$
+or $t=1$. This proves Theorem~\ref{th:exponents}.
+
+\subsection{Distinct transition points for the same sensor}
+
+For fair bits,
+\[
+ \chi(t)=t\log(8/B)+\log4-\log(3+2^t).
+\]
+The history exponent is $\chi(1)=\log(6.4/B)$ up to
+$B_{\rm hist}=2^{13/5}=6.062866\ldots$, where $\chi'(1)=0$.
+Between $B_{\rm hist}$ and $B_*$ the maximum moves to the unique
+interior zero of $\chi'$. The second derivative with respect to
+$\log B$ changes from zero to $-1/\chi''(1)>0$ there.
+
+For one name the uncapped maximizer solves
+$(1+t)\chi'(t)=\chi(t)$. It reaches the cap at
+\begin{align}
+ \log(3+2^{t_c})-\frac{t_c2^{t_c}\log2}{3+2^{t_c}}
+ &=\frac{t_c\log4}{1+t_c},\label{eq:cap}\\
+ B_{\rm list}&=8(3+2^{t_c})^{-1/t_c}
+              =3.423468294\ldots .\nonumber
+\end{align}
+The left side decreases strictly from $\log4$ to zero, while the right
+side increases from zero to $\log4$. In the variable $z=\log(8/B)$,
+the stationary maximizer increases strictly with finite positive
+derivative. The first cap contact moves with derivative
+$-t/\chi'(t)<0$ at the crossing. Thus the prefix restriction is active
+for $3<B<B_{\rm list}$. Values and first derivatives match at the
+switch because the uncapped objective is stationary. Its second
+derivative in $t$ is strictly negative at stationarity, so the two
+maximizer curves differing to first order create a nonzero quadratic
+difference. Both rate changes are genuine changes of curvature.
+
+
+\input{confidence.tex}
+
+\section{The informative phase and log-periodic limits}\label{sec:phaseproof}
+
+\paragraph{Monotonicity on geometric sequences.}
+Starting from data at amplitude $\lambda$, add an independent
+$\lambda Z$ to each mark. The resulting experiment has amplitude
+$B\lambda$ by self-similarity. The true rates and targets are unchanged,
+so both optimal scores are nonincreasing along this sequence. They
+have limits for each $a$.
+
+For completeness these limits are continuous, with uniform convergence
+on compact phase intervals. If $0<\lambda'\le\lambda$, use sensor
+units $s=r/\lambda$, $Y/\lambda$, time $\lambda T$. Then only
+the intensity $\lambda\,ds$ changes for the list problem. Thin at ratio
+$\lambda'/\lambda$ or independently add the complementary process
+to pass between the two intensities. Ignoring the added points in
+one direction and simulating them in the other costs at most the
+probability that the winner is from the added process. Hence
+\[
+ |\Sc_K(\lambda)-\Sc_K(\lambda')|\le 1-\lambda'/\lambda .
+\]
+For history, in the same units write $-\log\Ac=\lambda J(\lambda\tau)$,
+where $J(q)$ integrates $1-H_\pi$ for unit-intensity marks with cutoff
+$q$ and with rates in sensor units. By the empty action
+$J(q)\le(2-2\log2)/q$. For $b\ge1$, comparing square root densities
+in the common clock space, the norm difference for a rate-$s$ clock
+is bounded by $\sqrt{2(e^{-qs}-e^{-bqs})}$. Integrating gives
+\[
+ |J(bq)-J(q)|\le C\sqrt{b-1}/q .
+\]
+These moduli prove the assertion by a finite net. The phase endpoints
+agree by the index shift.
+
+\paragraph{Strict information bounds.}
+When $\delta>0$, $S_j/j\to-\delta$ almost surely. For a fixed
+insertion of bounded rate, \eqref{eq:shell} yields
+$0<L_\infty<\infty$ almost surely under the insertion law, and
+$\pi_n$ converges in TV to
+\[
+ \pi_\infty=
+ \frac{\Lambda_0+\sum_{j\ge1}Q_j}{L_\infty}.
+\]
+Consequently \eqref{eq:integral} gives a strictly positive limiting
+gain by dominated convergence. For the single guess use a compact
+signal rectangle as in Section~\ref{sec:posterior}.
+The limiting posterior assigns positive mass to $(0,R]$ there.
+For some $v>0$ the winning mark therefore has $p_R\ge v$ with
+probability bounded below. The expected number of such marks is
+at most $R/v$. Name the unique such mark when it is alone.
+By insertion its probability of having no competitors of that kind
+is at least $e^{-R/v}$. This proves positivity.
+
+Conversely, grant all error digits except the one at unit place,
+whose displacement is $aZ_1$. This leaves the finite nonconstant
+sensor at positive amplitude. Its optimal single guess is strictly
+below $S_{\rm ex}$, and its history affinity is strictly below one.
+Indeed on a bounded open rectangle sufficiently far into the positive
+quadrant all corrections are possible and distinct rates have positive
+posterior probability. This gives strict loss of affinity by the
+strict square-root norm inequality. For the last index have exactly two
+marks in a smaller such rectangle, using two possible shifts of
+different coordinate sums. Each of the two rates can be smaller with
+positive probability. Require no other true rate below an upper bound
+for these two, a positive probability event on the remaining process.
+The unique optimal exact choice is then uncertain. This proves strict
+loss even with the grant.
+
+When $\delta<0$, the rates outside any fixed interval acquire all
+posterior mass under bounded insertions by \eqref{eq:shell}, the
+positive drift and infinitely many favorable steps. Then
+$\pi_n(f_\tau)\to0$ and \eqref{eq:D} gives zero gain in the limit.
+The critical case follows from \eqref{eq:gain}. Together with the
+list results this proves the dichotomy.
+
+\paragraph{A computable interpretation of the limit.}
+In the informative phase, couple all inserted sites using independent
+copies of \eqref{eq:decomp} on the same Poisson process of true rates.
+Apply the optimal clock rule to the entire collection of limiting
+posteriors. This gives the limiting list score. Here is a justification
+of the infinite collection. Keep only the target clocks with true rate
+at most $R$, treating the others as absent. Changing the winner this
+way costs at most $\PP_w(r>R)$. On sites of true rate at most $U$
+the sum of posterior TV differences from the limit tends to zero in
+mean for fixed $U$. Sites outside this set contribute via
+\[
+ \E\sum_{i:r_i>U}\pi_{n,i}((0,R])
+ =\E\sum_{i:r_i\le R}\pi_{n,i}((U,\infty)).
+\]
+This is posterior resampling symmetry by disintegration. Take $n$
+to infinity and then $U$ to infinity. The result vanishes by properness
+of $\pi_\infty$, and Fatou bounds the limiting left side as well.
+Thus the restricted product competitions converge in expected TV.
+This analytical truncation by $U$ does not supply true labels to the
+rule. Let $R\to\infty$ for the assertion. Finally the onset claims
+for iterated phase limits follow by a diagonal choice of $n$ sufficiently
+large at each $\delta$, since all the simultaneous statements are
+sequential and allow arbitrary phases.
+
+
+\paragraph{Persistent phase differences.}
+At $a=1$ the grant above bounds both scores strictly below their
+perfect values by amounts independent of $B$. At $a=\sqrt B$ the
+remaining fine tail in observation units has norm $O(B^{-1/2})$.
+Try all possible heads $a\sum_{j=1}^n B^{j-1}v_j$ and keep corrected
+points within the sup-norm $2a/(B-1)$ neighborhood of the triangle
+of true rates at most a fixed $R$. For errors differing first at the
+scale $aB^{j-1}$ from the coarse end, there are at most $7^j$
+alternative heads once the true head is fixed. For a false hit, a true
+signal must lie in a translate of this bounded triangle at distance
+at least $ca B^{j-1}$ from zero for large $B$. The integral of $k$
+there is bounded by $C_R/(a B^{j-1})$.
+The expected total number of false hits is therefore at most
+\[
+ \frac{C_R}{\sqrt B}\sum_{j=1}^n 7^j B^{1-j}=O_R(B^{-1/2}).
+\]
+On correct hits the rates are known up to $O(B^{-1/2})$, uniformly
+in $n$. For fixed $R$, the chance of any point within this error
+of zero or the cutoff tends to zero. The finite true-rate ordering
+and the censored laws are stable under these perturbations. In detail
+first stay away from zero and bound the count, then use continuity
+of the finite exponential distributions in TV and almost sure absence
+of ties. Unretained rates above $R$ cost at most $\PP_w(r>R)$ for
+the list and have expected nonempty count $e^{-\tau R}/\tau$ for
+the history. Send $B$ to infinity and then $R$ to infinity.
+The phase limits at $\sqrt B$ approach $S_{\rm ex}$ and one,
+respectively. This proves the nonconstancy assertion of
+Theorem~\ref{th:phase}. No claim is made that every base on the
+informative side has a nonconstant profile.
+
+\section{What transfers to actual streets?}\label{sec:street}
+
+Let $S_{L,K}$ and $A_L(b)$ denote the two actual street optima, with
+the history target the true conditional time law given all positions.
+For bounded position errors and fixed $\tau>0$, the estimates of
+\cite[Lemma 3 and Sections 4--6]{Blur} give
+\begin{align}
+ |S_{L,K}-\Sc_K(\lambda)|&=O(\Delta_L),&
+ |A_L(A\tau)-\Ac(\lambda,\tau)|&=O_\tau(\sqrt{\Delta_L}),\label{eq:transfer}\\
+ \Delta_L&=\frac{(1+\lambda)^2(1+\log L)^{10}}{L}.\nonumber
+\end{align}
+The constants are uniform over the laws here with $B$ bounded away
+from three. We spell out the adaptation to lists and the second error
+bound. The probabilistic inputs from the earlier manuscript are research
+proofs, not machine-certified results.
+
+Take the measured scaled slack window
+$W=C((1+\log L)^2+\lambda)$ among interior cars. In the nontrivial
+range of \eqref{eq:transfer}, this fits the earlier lemma's
+$\sqrt L/(1+\log L)^3$ bound, up to increasing the constant for the
+trivial range. Select by the measured sum at most $W$. The quantitative
+posterior lemma there gives two bounds of order $\Delta_L$.
+The mark multiset is close in TV to the corresponding Poisson restriction.
+Conditional on the \emph{entire photograph}, the selected true rates
+and clocks are close in expected TV to the independent posteriors
+\eqref{eq:post} and their independent clocks. The argument averages the
+errors against translated position densities and is uniform over
+bounded noise, including singular distributions. It excludes adjacent
+exceptional centers and controls the additional clues from oriented
+gaps outside the selected triples. Mere convergence of the observed
+point process would not prove the decision upper bounds.
+
+The winner is missed at probability $O(\Delta_L)$ by the same truncation
+estimate as in \cite{Blur}. A list reward is still bounded by one for
+every $K$, giving the first bound without a factor $K$. For history
+one needs one more part of that proof. With the true positions fixed,
+the selected time law can be replaced at mean TV cost $O(\Delta_L)$
+by independent exponentials of the actual rates. In the path density
+of \cite[Eq.~(10)]{Blur} replace each minimum incident to a selected
+car by its neighbor time. This produces a subdensity identical on the
+event that all selected centers are time peaks. Its lost mass is
+bounded by the same nonpeak estimate as in the lemma. Outside the
+window the expected number of nonempty times is
+$O_\tau((1+W)e^{-\tau W/2}+W/L)$ by conditional exponential domination,
+the linear bound on small-rate counts, and the end-car estimate.
+Make these coordinates empty. The analogous Poisson tail is exponentially
+small in $W$. An expected TV change $v$ in a target costs at most
+$\sqrt{2v}$ in mean affinity by Cauchy--Schwarz, uniformly over actions.
+The posterior and multiset comparisons for the remaining bounded scores
+cost $O(\Delta_L)$. This proves \eqref{eq:transfer}.
+
+For example all limit statements, including the sharp critical and onset
+equivalents, transfer whenever $\lambda\to\infty$ and
+$\lambda=L^{o(1)}$. Indeed $n=o(\log L)$ and $\Delta_L=L^{-1+o(1)}$.
+For more explicit sufficient conditions, absolute limits need only
+$\Delta_L=o(1)$, and both sharp critical equivalents follow if
+$\Delta_L=o(1/n)$. In the onset regime use $\Delta_L=o(\delta^2)$.
+For the exponential rates compare the errors in \eqref{eq:transfer}
+to the respective exponentially small quantities. In particular a
+strictly greater decay exponent in the variable $n$ suffices.
+
+
+\subsection{Absolute limits without a restriction on error growth}
+
+The large-window condition is unnecessary for the fixed-list and
+fixed-cutoff limits. This requires both self-similarity and a way to
+exclude spurious hits without comparing the entire range of noisy
+positions to a Poisson process.
+
+\begin{thm}\label{th:unrestricted}
+Fix $B>3$, $p\in(0,1)$, a finite $K$ and $\tau>0$. Along \emph{every}
+sequence $L,\lambda\to\infty$ the actual street and Poisson optima
+satisfy
+\[
+ S_{L,K}-\Sc_K(\lambda)\to0,\qquad
+ A_L(A\tau)-\Ac(\lambda,\tau)\to0 .
+\]
+In particular no bound on $d$ is needed, provided the original spatial
+labels and exact real-valued noisy data remain available. For this
+family, for every sequence $\lambda\to\infty$, the best affinity tends
+to zero if $b/A\to0$, and to one if $b/A\to\infty$.
+\end{thm}
+
+\begin{proof}
+Take a subsequence with $a\to a_0$. For the upper bound, fix an
+integer $m$, and grant the observer the first $n-m$ bits of each
+position error. Subtracting those digits leaves amplitude $aB^m$
+in the scaled gaps. All disclosed bits are independent of the
+remaining problem. Equation~\eqref{eq:transfer} applies at this fixed
+scale. Let $L$ and then $m$ tend to infinity and use phase continuity.
+For $\delta\le0$ the lower bounds now follow from nonnegativity
+and the empty action. The latter has the limit \eqref{eq:blank} on a
+street by the exact small-rate approximation \cite[Section 5.3]{Blur}.
+
+Suppose $\delta>0$. The following two estimates concern the \emph{Poisson}
+posterior used as a function of a mark. For fixed $R\ge1$,
+\begin{align}
+ \sup_n\int_0^R \E[\pi_n((U,\infty))\mid r]\,dr
+       &\le C_R U^{-\eta}\quad\text{for some }\eta>0,\label{eq:poly}\\
+ \lim_{\epsilon\downarrow0}\sup_n
+ \int_0^R\PP(p_R(Y)<\epsilon\mid r)\,dr&=0.\label{eq:retain}
+\end{align}
+They hold uniformly in phase. For the first, rates above large $U$
+can only come from layers $j\ge\log_B U-C_R$, by the upper support
+bound in \eqref{eq:shell} and bounded initial supports.
+For some $0<\theta<1$ one has $\E e^{\theta S_1}<1$. Therefore
+the $\theta$th moment of the unnormalized mass of these layers is
+$O_R(U^{-\alpha})$, $\alpha>0$, by subadditivity and summing the
+geometric series. On signals with both coordinates at least $\rho$,
+$0<\rho<1$, matching $O(1+\log(1/\rho))$ extra digits gives
+$L_n\ge c_R\rho^C$. The exceptional signal mass is at most
+$C_R\rho(1+|\log\rho|)$ by integrating in $r,V$. Take
+$\rho=U^{-\alpha'}$ with sufficiently small positive $\alpha'$ and
+use $\min(1,t)\le t^\theta$. This proves \eqref{eq:poly}.
+For \eqref{eq:retain} exhaust the signal triangle by rectangles with
+positive margins. On each such compact set the numerator has a positive
+lower bound, whereas $L_n$ is tight uniformly by \eqref{eq:local}
+and the fractional moment sum. This proves both statements.
+
+Screen interior labels by the observable test $p_R(Y)\ge\epsilon$,
+with $Y$ the scaled measured pair at the actual amplitude.
+In the Poisson problem the expected number of retained points of
+true rate above $U$ is at most $C_R U^{-\eta}/\epsilon$, by
+posterior resampling and \eqref{eq:poly}. More explicitly, for
+$t\ge U$,
+\begin{equation}\label{eq:false}
+ \int_{r>t}\PP(p_R(Y)\ge\epsilon\mid r)\,dr
+ \le\epsilon^{-1}\int_{r\le R}
+             \E[\pi_n((t,\infty))\mid r]\,dr .
+\end{equation}
+We show the same exclusion in the iterated limit on the street.
+
+
+In the scaled positive gap variables $x=(x_1,x_2)$ the summed
+one-center intensity for interior labels on a street is bounded by
+\begin{equation}\label{eq:twogap}
+ C k(x)+\frac C L
+       (1+|\log(x_1/A)|)(1+|\log(x_2/A)|),
+       \qquad 0<x_i<A .
+\end{equation}
+This is the three-car intensity bound of \cite[Section 3.1]{Blur}
+integrated over the location of the run, including the two boundary
+strips, followed by scaling. The first term is handled by
+\eqref{eq:false}. In the second discard gaps $x_i/A<L^{-4}$ at
+integrated cost $O(L^{-3}(1+\log L))$. Else the second term divided
+by $k(x)$ is at most $Cr(1+\log L)^2/L$.
+For $r\le\sqrt L$ this is $o(1)$ and we again have \eqref{eq:false}.
+For larger rates it is at most $C(1+\log L)^2$ since $r\le2A$,
+absorbed by \eqref{eq:false} applied at $\sqrt L$. This argument
+uses only one center's marginal measurement law. Neighboring errors
+need not be independent across triples.
+
+Finally, for fixed $U$ the true rates at most $U$, with their splits,
+converge in TV to the Poisson restriction when viewed as an unordered
+list. This follows by retaining the true width and uniform split in
+the active-opening proof of \cite[Lemma 3]{Blur}. The small centers
+have disjoint triples except on an event of vanishing probability,
+so imposing the sensor with \emph{any} current amplitude is a kernel
+contraction. Wall labels of small rate have vanishing probability.
+Given true positions, the restricted times are approximated in mean
+TV by the independent clocks as in the peak argument. The observation
+procedure is independent of these times given the positions.
+
+To make the order of approximations explicit, first replace rates above
+$R$ by absent clocks in the target. For the list this costs at most
+the probability of an excluded winner. For affinity the cost tends to
+zero as $R$ grows, by domination of the expected nonempty tail and
+the square-root TV bound. These estimates hold on streets in the
+iterated limit by the exact-picture estimates. Next make absent also
+the clocks failing the screen. The expected number of lost rates up to
+$R$ is small as $\epsilon$ decreases by \eqref{eq:retain} and the
+true-window comparison. In the Poisson model the restricted target
+now needs only the retained marks by independent marking. Use its
+optimal rule on the street with empty output on all other labels.
+For the comparison only, drop the retained points above $U$. Their
+presence has vanishing probability as $U$ grows for fixed $R,\epsilon$
+by the preceding estimates. On the remaining fixed window the joint
+comparison of true rates and marks transfers any such rule, including
+its expected affinity with the conditional product law. Spatial labels
+are restored by carrying each retained mark's own index. The rule
+itself never sees the true-window cut. This proves the lower bound
+by choosing $R$ large, $\epsilon$ small, $U$ large, and finally $L$
+large.
+
+For the last assertions use monotonicity in the time cutoff.
+In the Poisson problem $-\log\Ac(\lambda,\tau)=\lambda J(\lambda\tau)$.
+At $\tau=1$ this is bounded away from zero as $\lambda\to\infty$ by the
+finite-digit grant, strict loss and compactness of the phase interval.
+Consequently for each fixed $\tau>0$ the limiting supremum of the
+street affinity is at most $e^{-c/\tau}$ for a common $c>0$.
+Send $\tau$ to zero. At the other end the empty action gives the
+result directly by \eqref{eq:blank}.
+\end{proof}
+
+For these regular self-similar errors the transition in the cutoff
+time is therefore on the scale $A$. The smaller scale $A/\sqrt\lambda$
+of a fixed finite alphabet does not survive. The new transition is in
+how much can be recovered \emph{on} the time scale $A$.
+
+
+\section{How many digits an actual street can hide}\label{sec:effective}
+
+There is an exact finite-size effect. If
+\begin{equation}\label{eq:peel}
+ \frac dB\left(1-\frac{2}{B-1}\right)\ge1 ,
+\end{equation}
+the observer knows the first bit of every position error. The leftmost
+start belongs to $[0,1)$ almost surely, so the two possible leading bits give disjoint
+ranges. Each reported free length is a true length in $[0,1)$ almost surely plus
+a difference of errors. The three leading differences $-1,0,1$ give
+disjoint ranges as well. Read them and propagate the leftmost bit along
+the street. Subtract this row of bits and repeat with $d/B$. The remaining
+experiment and the independent bits together are exactly equivalent to
+the original photograph, in both directions. In particular the scores
+are \emph{exactly periodic} under $d\mapsto Bd$ once \eqref{eq:peel}
+holds for the larger amplitude. This identity alone does not imply
+nonconstant scores.
+
+Let $\lambda_{\rm eff}=a B^n$ denote the remaining scaled amplitude
+after this procedure stops, with $1\le a<B$. Only in this section
+$n$ denotes the \emph{remaining} count. For $B$ in a compact subinterval
+of $(3,\infty)$,
+\[
+ \lambda_{\rm eff}\le C L,\qquad
+ n=\min\{\lfloor\log_B\lambda\rfloor,\lfloor\log_B L\rfloor\}+O(1).
+\]
+Indeed after at least one removal, the remaining $d$ is bounded
+above and below by positive constants. The phase $a$ is unchanged.
+
+\begin{thm}[Sharp laws on a finite street]\label{th:sharpstreet}
+Keep $p$ fixed, $B$ in such a compact subinterval and
+$L,\lambda\to\infty$, at \emph{any} relative speed.
+With this remaining count $n$, all simultaneous critical and onset
+laws of Theorems~\ref{th:critical} and~\ref{th:onset} hold for the
+actual street, replacing the two quantities by
+\[
+ S_{L,K},\qquad
+ G_L=\log A_L(A\tau)+(2-2\log2)/\tau .
+\]
+The normal list profile in Theorem~\ref{th:phase} also holds with
+this count for fixed $\delta<0$.
+\end{thm}
+
+Thus one cannot simply insert the original count in a sharp equivalent
+at arbitrarily large amplitudes. For example, at criticality, if
+$\lambda=B^L$ the street's single-choice optimum has order
+$\log\log L/\sqrt{\log L}$, while the unbounded Poisson experiment
+at that amplitude gives order $\log L/\sqrt L$.
+
+\input{rows.tex}
+
+\subsection{A comparison weighted by the probability of a small rate}
+
+Write $l=1+\log L$, $T=C_1 l^2$ for a sufficiently large fixed
+constant, and suppress the first two and last two indices. A rate
+above $T$ or at a suppressed index becomes the symbol $\partial$.
+Call the other rates active. The empty action is exact for
+$\partial$, which can never win. We score a list zero on an entirely
+absent system. The true rates so clipped are denoted by $W_i$.
+
+We use two facts from the exact-window proof behind
+\eqref{eq:transfer}. First, the multiset of active rates and splits
+is within $O(l^{10}/L)$ in TV of its Poisson counterpart.
+The marked version, with any independent errors or rows of those
+errors retained at active triples, has the same bound. Indeed the
+triples are disjoint except at this cost and one can keep the width
+and uniform split in the active-opening construction before attaching
+the errors. The two extra suppressed indices lie in bounded end strips.
+Second, the conditional clocks on this true window can be made
+independent given the layout at mean TV cost $O(l^{10}/L)$.
+The probability of missing the true winner is of this order, using
+time $1/(10\log L)$ in scaled units as in \cite{Blur}.
+The omitted history has nonempty probability of at most this order
+at fixed $\tau$. These bounds concern a \emph{true} window and are
+uniform in the displacement. In particular they also compare the
+winning signal and its mark, even when the window is hidden from a
+decision.
+
+Grant whole rows of coarse bits until the remaining scaled amplitude
+$\lambda_f=aB^m$ satisfies
+\[
+ m=\max\{j\le n:aB^j\le L/l^{30}\}.
+\]
+Here $m\to\infty$. If the grant removes any bits, $n\asymp l$ and
+$n-m=O(\log l)$. Denote the more informative photograph, including
+the granted bits, by $F^+$. Those bits are ancillary for the finer
+problem. For each nonsuppressed index let $q_i$ be the one-point
+posterior \eqref{eq:post} at its finer mark, clipped at $T$. At
+suppressed sites set $q_i=\delta_\partial$. For $R\le T$ write
+$q_{i,R}=q_i((0,R])$.
+
+\begin{lem}\label{lem:weighted}
+Put $\epsilon=C_2(T+\lambda_f)/L$ for a sufficiently large constant
+$C_2$. Then
+\[
+ \E\,d_{\TV}\left(\Law((W_i)_i\mid F^+),\ \bigotimes_i q_i\right)
+     \le C(T\epsilon l^2+L^{-3}l)=O(l^{-12}) .
+\]
+The same upper bound holds for
+\[
+ \E\sum_i d_{\TV}\big(\Law(W_i\mid F^+,(W_j)_{j\ne i}),q_i\big),
+\]
+where the label count is known from the photograph.
+This estimate uses only the bound on the independent additive errors
+and holds for any such error law supported in $[-1,1]$ before scaling.
+\end{lem}
+
+\begin{proof}
+Use the chain rule bound for product comparison by summing the
+one-coordinate conditional TV errors, conditioning additionally on
+all the other $W_j$ by convexity. We may further reveal the positions
+and times outside the triple at this single index. The enlargement
+can differ from one index to another.
+
+Write $a_i=\ind_{\{r_i\le T\}}$ and $b_i=q_{i,T}$ off the suppressed
+sites. If the measured scaled sum is above $T+C'\lambda_f$, both
+are zero. Else every compatible completion has physical internal gaps
+$x,y$ satisfying $x+y\le\epsilon$. Write $p',z'$ for the two
+exterior gaps, between the neighbors of $i$ and the next cars
+outside the triple. Require their measured values in
+$[3\epsilon,1-3\epsilon]$. On these margins their actual values are
+in $[\epsilon,1-\epsilon]$ for every compatible completion. Therefore
+the four potentially affected other labels $i\pm1,i\pm2$ are all
+absent. Each nonsuppressed one has rate at least $A\epsilon>T$.
+All remaining clipped labels are exterior-measurable. Conditioning
+on the other $W_j$ thus puts no extra constraints on the triple.
+
+Decrease the joint density by the two minimum replacements at this
+center alone. This changes it only on nonpeaks. On the good margins
+the modified position density after integrating the triple's times
+has, apart from factors fixed by the exterior, the form
+\[
+ \frac{1}{x+y}\, e^{-p't_- - z't_+} I(p',t_-) I(z',t_+),
+ \qquad
+ I(b,t)=\int_0^\infty e^{-(1+b)v-(1-b)\min(v,t)}\,dv ,
+\]
+where $t_-,t_+$ are the exterior times at indices $i-2,i+2$ in
+physical units, as in \cite[Section 3.3]{Blur}. Here $1/2\le I\le1$
+and $|\partial_b I|\le1$. The log oscillation of the factors other than
+$1/(x+y)$ is at most $D=C\epsilon(1+t_-+t_+)$. The only internal
+constraints are positivity since $x+y\le\epsilon$. Translate the three
+starts by their errors before conditioning, using Lebesgue measure
+in the starts and the actual error law. With the nearly constant
+factors dropped this gives exactly $q_i$ after clipping.
+
+For clarity, the full conditional law on the margins is a mixture
+$s\rho+(1-s)\eta$, with first part from the decreased density.
+The second part costs at most
+$(1-s)(\eta(\R_+)+b_i)$ in TV against $q_i$, by their common absent
+symbol. After integration this costs at most
+$\E[(a_i+b_i)\ind_{\{\text{nonpeak}\}}]$. For the first part,
+\[
+ d_{\TV}(\rho,q_i)\le C\min(1,D)(\rho(\R_+)+b_i).
+\]
+For $D\le1$ use the relative density bounds before clipping on any
+subset of finite rates, and for $D>1$ use the absent symbol.
+After weighting by $s$ and integrating, the cost on good margins is
+at most $C\E[(a_i+b_i)\min(1,D)]$ there. Failed margins cost the
+expectation of $a_i+b_i$ on that event. All these comparisons hold
+without any lower bound on the compatible volume.
+
+Average the time factor conditional on layout and errors before
+splitting peaks and nonpeaks. By time domination, on the margins
+it is bounded in mean by $C\epsilon(1+1/p'+1/z')$, which is bounded
+there. To sum these costs recall that both $a_i$ and $b_i$, as
+functions of a signal and its sensor draws, integrate to $T$ against
+$k$ with independent errors by disintegration.
+For nonpeaks use the second term of \eqref{eq:twogap} with the same
+tiny-gap removal as before. The remaining density is at most
+$C\epsilon l^2 k$ on this window. This costs
+$O(T\epsilon l^2+L^{-3}l)$.
+For peaks the five-car bound of \cite[Section 3.1]{Blur} is a constant
+times $(1+|\log p'|)(1+|\log z'|)/(x+y)$ per unit location, with
+the wall strips integrated as in that proof. On failed margins an
+exterior gap lies within $4\epsilon$ of an endpoint. Integrating
+in the exterior gaps thus costs $O(T\epsilon l)$ there, and
+$O(T\epsilon l^2)$ on good margins by integrating
+$(1+|\log p'|)/p'$ above $\epsilon$, and likewise for $z'$.
+These estimates prove the lemma. The same calculation gives
+$\E\sum_i q_{i,R}=O(R)$ for $1\le R\le T$.
+\end{proof}
+
+\subsection{What the grant buys}
+
+The grant changes the effective count by $O(\log n)$ at most.
+In particular $m/n\to1$, the critical and onset conditions are
+unaffected, and the centering in the normal profile changes by
+$o(\sqrt n)$. Throughout we allow errors $O(l^{-12})$ and
+$O_\tau(l^5/\sqrt L)$ in bounded scores. Both are negligible even
+on the $1/N$ scale, where $N$ is as in Lemma~\ref{lem:pass}.
+
+For lists the upper bound \eqref{eq:upper} applies to the finer
+experiment with these errors. To see this use Lemma~\ref{lem:weighted}
+for the probability of selecting \emph{some} label of rate at most $R$
+outside the threshold set. The comparison is of a single event,
+uniform in $K$. For the winning mark use the true-window comparison.
+All cutoffs needed in Section~\ref{sec:list} are below $T$. Thus we
+have the desired street upper bounds.
+
+For history the optimum given the grant is within the indicated
+errors of the expectation of $\prod_i H_{q_i}$, where $\partial$
+always outputs an empty clock. Indeed the time comparison is in mean
+conditional TV and costs its square root in affinity, then the
+comparison of rate posteriors costs its TV for \emph{bounded scores}.
+To evaluate this product, independently retain each active true
+point with probability $(1-H_{q_i})/q_{i,T}$, zero if the denominator
+is zero. This belongs to $[0,1]$ since $H_{q_i}\ge c_{q_i}\ge1-q_{i,T}$.
+Under the product posterior the probability of no retained point
+is exactly the displayed product. Apply Lemma~\ref{lem:weighted}
+backwards to use the true active process instead. Its marked
+comparison gives the identical thinning calculation on Poisson
+points. There the product posterior is exact. Removing the cutoff
+$T$ in the Poisson affinity costs $O_\tau(e^{-\tau T/2})$ by the
+nonempty tail. This proves the sharp affinity formula with the
+grant, since the scores are bounded below away from zero for fixed
+$\tau$. The argument needs no Poisson approximation of a large
+collection of uninformative marks. In fact, with no grant and
+\emph{any} independent additive errors supported on $[-1,1]$ before
+scaling, the same proof gives
+\[
+ |A_L(A\tau)-\Ac(\lambda,\tau)|
+ \le C_\tau\left(\frac{(l^2+\lambda)l^4}{L}
+                  +\frac{l^5}{\sqrt L}\right).
+\]
+Here one uses the explicit first bound of Lemma~\ref{lem:weighted}
+with $\lambda_f=\lambda$ whenever $\epsilon$ is sufficiently small.
+Outside this range the last display is trivial. This statement uses
+the one-point posterior for the actual error law.
+
+\subsection{Recovering the relevant part of the grant}
+
+If $m=n$ the following comparison is exact with no errors. Otherwise
+$n\asymp l$. Let $Y$ be one observed pair at effective count $n$,
+and $Y_f$ the finer pair. For $r\le T$, the $n-m$ leading difference
+digits are uniquely determined by $Y$ by separation, since
+$B^m\gg T$. Whenever a small rate is possible, subtract this unique
+coarse prefix, obtaining a candidate finer mark $Y^\dagger$. Denote
+its clipped one-point posterior by $q^\dagger$. Let $\theta$ be the
+full one-point posterior probability of this prefix. All three
+quantities are functions of $Y$. Ignore null sets of zero or infinite
+intensity density. When no such prefix contributes, take the candidate
+absent. For $R\le T$ we have
+\[
+ p_R(Y)=\theta q^\dagger_R .
+\]
+If the prefix is true, $q^\dagger=q_i$ at the actual finer observation.
+If it is false, $q_{i,T}=0$. No signal of rate at most $T$ can have
+a false prefix in this test.
+
+Set $\zeta=l^{-8}$. Call the candidate reliable if
+$\theta\ge1-\zeta$. The following summed bound controls false reliable
+candidates on the actual street:
+\begin{equation}\label{eq:wrong}
+ \E\sum_{\text{false, reliable}}q^\dagger_R
+       \le C l^2\zeta R+O(L^{-3}l),\qquad 1\le R\le T .
+\end{equation}
+Indeed after the tiny-gap omission in \eqref{eq:twogap}, the full
+signal intensity is bounded by $Cl^2 k$. Under $k$ with its sensor
+the false-prefix probability given $Y$ is $1-\theta$. On the test
+$q^\dagger_R\le p_R/(1-\zeta)$ and $\int p_R m(y)dy=R$.
+This argument compares one-site intensities only.
+
+In the critical and onset regimes a true small-rate insertion with
+a useful fine mark usually passes the test. We detail the estimates.
+Under the insertion coupling, the prefix is true and
+$\theta=L_m/L_n$. For $1\le R\le C_\tau\log l$, except for an
+integrated signal mass $O(l^{-6})$ we have both coordinates at
+least $l^{-9}$, by integration against $k$. On this set $L_m\ge l^{-C}$
+by matching a logarithmic number of fine digits.
+By \eqref{eq:shell}, since $n-m=O(\log l)$, failure of reliability
+there implies
+\begin{equation}\label{eq:late}
+ S_m\ge-C_3\log l .
+\end{equation}
+For any fixed compact signal set with positive margins there is
+no exceptional mass. The constants may depend on the compact set.
+
+For $0\le u=o(N)$, the three-block proof of \eqref{eq:ballot} gives
+\begin{equation}\label{eq:lastband}
+ \PP(M_m\le u,\ S_m\ge-C_3\log l)
+ \le C (1+u)(1+u+\log l)^2 m^{-3/2}.
+\end{equation}
+In the bounded-drift case the exponential factor in
+\eqref{eq:ballot} is unnecessary. In the onset case before summing
+the bands keep the full factor for undoing the centered tilt,
+bounded here by $\exp(-c m\delta^2+C\delta\log l)=O(1)$.
+This follows from the Taylor expansion of the log moment generating
+function at its minimum and $m\asymp l$.
+The same bound holds for $u=O(\log l)$, even if $N$ is smaller.
+
+\subsection{Matching the history upper bound}
+
+Take $J=C_\tau'\log l$ large enough that deleting all rates above
+$J$ costs $O_\tau(l^{-4})$ in mean affinity. Indeed the expected
+nonempty tail is bounded by $C_\tau(1+J)e^{-\tau J}$ using the
+linear count bound, and one uses the square-root TV inequality.
+We may thus work with the finer product problem further clipped at
+$J$. Report the coordinate optimum for $q^\dagger$ clipped at $J$
+when reliable and $q^\dagger_J\ge l^{-3}$. Else report empty.
+Conditional on $F^+$, the product comparison applies also to this
+coarser action. The product-score loss is bounded by the sum of
+the individual losses since every factor lies in $[0,1]$.
+
+A false reliable candidate costs at most $Cq^\dagger_J$ against the
+absent law since the empty-coordinate amplitude of its optimum is
+$c/H\ge c\ge1-q^\dagger_J$. Use \eqref{eq:wrong}. On true prefixes,
+choosing empty when $q_{i,J}<l^{-3}$ costs at most $2q_{i,J}^2$
+by \eqref{eq:D}, with total mean $O(J l^{-3})$. For the remaining
+misses it suffices to bound
+\[
+ \E\sum_i q_{i,J}\ind_{\{q_{i,J}\ge l^{-3},\
+                \text{true prefix, unreliable}\}} .
+\]
+The test is $F^+$-measurable. By the summed marginal error in the
+proof of Lemma~\ref{lem:weighted}, replace the weight by
+$\ind_{\{r_i\le J\}}$ at total cost $O(l^{-12})$. On this signal
+triangle the street intensity is at most $C k$ after the tiny-gap
+omission, by \eqref{eq:twogap}. Under this measure,
+$q_{i,J}\ge l^{-3}$ implies $M_m\le C_4\log l$ except at integrated
+cost $O(l^{-5})$, taking $C_4$ sufficiently large. Indeed apply
+\eqref{eq:good}, \eqref{eq:shell} and \eqref{eq:local} as in the
+proof of \eqref{eq:ptup}, with $w$ a large multiple of $\log l$.
+Thus \eqref{eq:late} and \eqref{eq:lastband} bound the remaining
+loss by $O_\tau((1+\log l)^4/l^{3/2})=o(1/N)$. If there was no grant
+there is no such loss. This proves both sharp street history laws.
+
+\subsection{Matching the list upper bounds}
+
+For small lists fix $R$, a compact signal set $\mathcal K_{\eta,R}$
+and $0<\epsilon'<1$. Put $U=\log K+\log N=o(N)$,
+$u=(1-\epsilon')U$ and $v=e^{-u}$. Take all reliable candidates
+with $q_R^\dagger\ge v$ when they fit. The winner passes with
+probability at least
+\[
+ (d_*+o(1))\frac uN\ \PP_w(x\in\mathcal K_{\eta,R})
+\]
+in the liminf sense. Indeed the proof of \eqref{eq:ptlo} for the
+finer mark works on $M_m\le u-\sqrt{\log N}$. The additional loss
+by \eqref{eq:late} and \eqref{eq:lastband} is $o(u/N)$ since
+$N=O(\sqrt m)$ and $u=o(N)$ when the grant is nonempty. Use the
+true winning signal comparison for this single label.
+
+It remains to bound overflow \emph{relative} to the small success
+probability. If there is a grant, the probability of more than
+$K/2$ false candidates is $O_R((l^2\zeta+L^{-3}l)/(Kv))=o(U/N)$
+by \eqref{eq:wrong} and $Kv=e^{\epsilon' U}/N$. For the true
+candidates use the larger set $D=\{i:q_{i,R}\ge v\}$, measurable
+with the grant. Write $Z$ for the number of its true rates at most
+$R$. If the winner passes on the compact set, $Z\ge1$.
+On $\#D>K/2$, when $K\ge2$ the number of other indices per index
+is at least $K/3$. For $K=1$ charge \emph{any} false candidate by
+the preceding bound and use $\#D\ge2$ for overflow. Under the finer
+product posterior, on these count events,
+\[
+ \PP(Z\ge2\mid F^+)\ge c\min(1,Kv)\PP(Z\ge1\mid F^+).
+\]
+For example, partition $D$ into two nearly equal groups. Each has
+an active rate at most $R$ with probability at least
+$1-(1-v)^{K/6}$, and the two events are independent.
+Their product is at least half the smaller probability times the
+union probability. Here we use only the $F^+$-measurable count event, which together
+with $Z\ge1$ contains the relevant overflow event after charging
+false candidates. By Lemma~\ref{lem:weighted}, the joint probability
+of overflow of this type and $Z\ge1$ is bounded by
+\[
+ C\frac{\PP(Z\ge2)+O(l^{-12})}{\min(1,Kv)}+O(l^{-12}).
+\]
+On the actual true window, marking and \eqref{eq:ptsize} give
+$\PP(Z\ge2)=O_R((U/N)^2+l^{10}/L)$ by comparison with a Poisson
+variable of mean $O_R(U/N)$. The displayed cost is $o(U/N)$,
+since $U e^{-\epsilon' U}\to0$. This completes the sharp lower
+bound by compact exhaustion and $\epsilon'\downarrow0$.
+
+For the order-one list profiles use the original effective observation
+and threshold $p_R\ge v$ with $-\log v=\log K-\epsilon' N$ as in
+Section~\ref{sec:list}, taking $N=\sqrt n$ also at fixed $\delta<0$.
+To cover even very slowly growing $N$, add the test
+$m(Y)\ge c_J/\lambda_{\rm eff}$ for a fixed integer $J$. With
+a true rate in the compact set this test holds if some one of the
+$J$ coarsest digits is favorable. Match its predecessors and use
+a strictly smaller digit in both coordinates. Every continuation
+is compatible for large $n$, with rate at most $C_R\lambda_{\rm eff}$.
+This gives a suitable $c_J>0$, so the extra test costs at most
+$(1-\PP(Z_1\text{ favorable}))^J$ in the limiting winner law.
+
+On this set the actual street mark intensity is at most $C_J m(y)$.
+For the first term of \eqref{eq:twogap} this follows immediately.
+For the second, each coordinate marginal of $D$ has three separated
+digits of maximum mass strictly below one, so
+$\sup_b\PP(|D_i-b|\le t)\le C t^\alpha$ for some $\alpha>0$.
+Consequently $\log^+(1/|D_i-b|)$ has bounded second moment uniformly
+in $b$. By Cauchy--Schwarz, after convolution the second term is at
+most
+\[
+ \frac C L (1+\log^+(A/\lambda_{\rm eff}))^2
+      \le C'/\lambda_{\rm eff}
+\]
+since $\lambda_{\rm eff}\le CL$. Here $\log^+ t=\max(0,\log t)$.
+The expected count divided by $K$ is therefore at most
+$C_J R/(Kv)\to0$. The original Poisson proof of the winning mark
+limit now applies, sending $J$ to infinity as well.
+Endpoints follow by monotonicity. This completes the proof of
+Theorem~\ref{th:sharpstreet}.
+
+The sharper absolute error in the informative regime derived in
+the supplementary note \texttt{unrestricted.md} is uniform over
+all $K$. We leave open how far the exponential street rates in
+Theorem~\ref{th:exponents} extend beyond \eqref{eq:transfer}.
+The proof just given uses the small-window and one-triple estimates
+of \cite{Blur}, without any uniform approximation to the full set of
+measured candidates at amplitude proportional to $L$.
+
+\section{Predictions, checks and scope}
+
+\paragraph{Numerical checks.}
+The dated checkpoint records the prediction sequence. We give several
+different tests since none of them by itself evaluates the infinite
+Bayes optimization.
+
+\begin{enumerate}
+\item With fair bits, $4S_j/\log 2$ at the critical base is an
+integer walk with steps $+1,-3$ of probabilities $3/4,1/4$.
+Propagating the surviving masses at $n=262144$ under the ceiling
+$(\log n)/2$ in original walk units gave $0.033281$, against
+$0.032390$ from \eqref{eq:grow}. Tripling the ceiling multiplied
+survival by $2.93949$. On the larger list scale, at $x=0.7$
+the walk probability was $0.516353$ against $F_0(0.7)=0.516073$.
+The programs test the passage calculation separately from the
+decision argument. At $\delta=10^{-8}$ and ceiling $\log(1/\delta)$
+the infinite-horizon overshoot bounds divided by the leading onset
+prediction were approximately $0.999998$ and $1.009405$.
+
+\item Direct integration over alternative digit cylinders estimates
+$\E_{\pr_2}p_2(Y)$. With $3000$ inserted points per setting,
+$n=4096$ and $a=1$, the two tail approximations gave the following
+pairs of sample averages:
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+Base & $p$ & Low & High & Monte Carlo s.e.\ of high\\\midrule
+$6$ & $1/2$ & $<10^{-7}$ & $<10^{-7}$ & $<10^{-7}$\\
+$2^{11/4}$ & $1/2$ & .004705 & .005083 & .000420\\
+$7$ & $1/2$ & .082465 & .087911 & .001867\\
+$8$ & $1/2$ & .281991 & .291925 & .002200\\
+$6$ & $1/4$ & .263026 & .275628 & .004881\\\bottomrule
+\end{tabular}
+\end{center}
+The low and high columns concern subdivision of the alternative
+tails. Both use a sampled true tail truncated after 22 fine digits
+and floating-point arithmetic. They are not confidence bounds.
+Very rare signals can be absent from a sample. At $B=4096$ the
+two phase choices $1$ and $64$ gave high averages $.83426$ and
+$.97448$ for fair digits. These diagnostics concern one inserted
+point, distinct from last-car success.
+
+\item We simulated $10000$ jammed streets by sampling the first
+successful placement, then recursing independently on the two
+remaining intervals using their exponential waiting times. For
+integer bases the decoder rounds each measured gap divided by $a$
+in scaled units to an integer. It tests the resulting pair for a
+valid 30-digit signed word. Each residual and their sum must be at
+least $-1/(B-1)$ up to numerical tolerance. Among surviving interior
+indices it chooses the smallest residual sum. This heuristic can miss
+a feasible correction. It uses separately stored integer heads to
+avoid loss of the fractional measurement in a large floating-point
+sum.
+\begin{center}\small
+\begin{tabular}{rrrrrrrr}
+\toprule
+$L$ & Trials & $6$ & $7$ & $8$ & $64$ & $4096$ & Exact layout\\\midrule
+$2048$ &6000& .1072 & .1625 & .2052 & .4723 & .5288 & .5415\\
+$16384$ &3000& .0650 & .1350 & .1863 & .4880 & .5373 & .5457\\
+$131072$ &1000& .0460 & .1310 & .1740 & .4920 & .5490 & .5530\\\bottomrule
+\end{tabular}
+\end{center}
+Entries are fractions correctly naming the last car, with the
+same streets and bits per row. The phase is $\max(4,\sqrt B)$,
+with 16 further digits. The exact-layout column uses the narrowest
+interior opening. The end bases gave identical hit counts with
+eight further digits. The largest individual standard error in
+the last row is about $.016$. The comparisons are paired.
+These are finite tests, not a measurement of the asymptotic
+exponents. Ordinary fixed-precision storage of the raw positions
+would change this experiment.
+
+\item Direct dominance enumeration checks Lemma~\ref{lem:words}
+through length seven for fair digits and through six at three
+biases. Rational bounds from power series enclose the three fair
+transitions in
+\begin{align*}
+ 3.423468294045 &< B_{\rm list}< 3.423468294046,\\
+ 6.06286626604159 &< B_{\rm hist}< 6.06286626604160,\\
+ 6.72717132202971 &< B_*< 6.72717132202972 .
+\end{align*}
+Separate rational tests recover $62900$ bits by \eqref{eq:peel}
+and an independent big-integer test checks the fast carry rule on
+$10000$ pairs. A rational construction produces identical reports from
+21 pairs of different jammed layouts below the row threshold.
+Grid checks cover biased exponents and the optimizer
+of \eqref{eq:mix}.
+\end{enumerate}
+
+\paragraph{Verification status.}
+The directory \texttt{formal/} contains 12 Lean 4.19 modules and
+an axiom audit of 131 public statements. These include the digit
+fibers and masses, integer entropy comparisons, walk centering and
+variance, finite separation for rational bases, the exact
+witness-free recursion and its closed form, a fair first-passage
+identity, an occupation bound, favorable-digit counts and unique reading of integer-scaled rows above the separation threshold.
+The analytic probability arguments, the passage to infinite words,
+the parking approximations and the recovery laws are proposed
+mathematical proofs. They are outside that formalization.
+The supplementary notes give independent derivations, including
+a different proof of the sharp street list laws by spatial
+localization. None of these checks constitutes external peer review.
+
+\section{Relation to earlier work and open problems}
+
+The local dimension formula is classical for separated similarities
+\cite{Feng}. The scale-by-scale description has a parallel in scenery
+flows \cite{Py}. Wu and Verd\'u \cite{WV,CS} already exhibit periodic
+behavior under logarithmic rescaling of a Cantor signal in Gaussian
+noise. In fact, for $Y=\lambda X+Z$, conditional mean square errors
+for $Z$ and $X$ differ by the factor $\lambda^2$, so the same example
+can be viewed as recovery with growing Cantor noise. Periodicity in
+this general sense has clear precedent.
+
+The survival factor $g(\kappa)/g(0)$ for adverse drift appears in
+Wachtel's ladder epoch results \cite{Wachtel}. The exponential
+maximum law has the classical heavy-traffic interpretation
+\cite{Heavy}, and exponential functionals with persistence-order
+expectations are well established \cite{Xu}. For lists, Bayesian
+hypothesis testing and guesswork give important benchmarks
+\cite{SV,Li}. In particular, the uncapped \eqref{eq:beta} equals
+the iid word success exponent at list rate $\ell+\log B$, by
+substitution of the negative moment parameter $-t/(1+t)$ in the
+guesswork formula. This comparison is one reason the cap matters.
+
+The criterion for reading a whole row is related to confusability
+in zero-error information theory \cite{Shannon}. We ask for all
+the independently drawn bits at once. There is no codebook choice.
+The new step in the converse is to realize a chain of possible
+differences as two local jammed layouts giving a common observation
+density. The proof then creates linearly many independent ambiguities.
+
+The claims proposed here concern the directional posterior and
+the competing labels in this experiment. These include the distinct
+critical laws, the sharp list budget, the prefix restriction in the
+exponent, the confidence discontinuity and the effective street
+count. The search detailed in \texttt{literature.md} did not
+locate these conclusions for parking or an equivalent experiment.
+No priority claim follows from a negative search.
+
+The leading critical list constant forgets the phase and depends
+on the digit probabilities only through the variance after centering.
+It is open here whether the history coefficient $C_p(a,\tau)$ must
+vary with $a$ and whether the informative limits are nonconstant
+for \emph{every} admissible informative base. More broadly, what
+replaces the walk when base separation fails, or when the symbolic
+noise has long memory? A particularly concrete experiment is to
+round the noisy real positions to a mesh of width comparable to
+$1/A$. Determining when that rounding destroys the recoverable
+information, and what changes if the spatial labels are lost, would
+test which aspects of this transition survive a different camera.
+
+\clearpage
+\begin{thebibliography}{99}\small
+\bibitem{Exact}
+Blake Stone research repository.
+\emph{Which car parked last? Inference from a jammed street and a
+sharp transition in the accuracy of independent clocks}.
+Research manuscript, 26 December 2026.
+\href{https://github.com/blakestone-x/math/commit/073312ec98e312a0a45f0a1b61e31ae1477ff1c9}{Commit 073312ec}.
+
+\bibitem{Blur}
+Blake Stone research repository.
+\emph{History from a blurred street. Optimal recovery after continuum
+R\'enyi parking}. Research manuscript, 26 December 2026.
+\href{https://github.com/blakestone-x/math/commit/b0df64b421829161879e8d9994a7be0192216381}{Commit b0df64b4}.
+
+\bibitem{Feng}
+D.-J. Feng and H. Hu. Dimension theory of iterated function systems.
+\arxiv{1002.2036}.
+
+\bibitem{Py}
+A. Py\"or\"al\"a. The scenery flow of self-similar measures with weak
+separation condition. \arxiv{2103.14018}.
+
+\bibitem{WV}
+Y. Wu and S. Verd\'u. MMSE dimension.
+\doi{10.1109/TIT.2011.2158905}.
+
+\bibitem{CS}
+Y. Wu and S. Verd\'u. Optimal phase transitions in compressed sensing.
+\arxiv{1111.6822}, especially Section 2.2 and Remark 21.
+
+\bibitem{Wachtel}
+V. Wachtel. Transition phenomena for ladder epochs of random walks
+with small negative drift. \arxiv{0905.1186}.
+
+\bibitem{Heavy}
+S. Shneer and V. Wachtel. Heavy-traffic analysis of the maximum
+of an asymptotically stable random walk. \arxiv{0902.2185}.
+
+\bibitem{Xu}
+W. Xu. Asymptotics for exponential functionals of random walks.
+\arxiv{2201.02975}.
+
+\bibitem{SV}
+I. Sason and S. Verd\'u. Arimoto--R\'enyi conditional entropy
+and Bayesian $M$-ary hypothesis testing. \arxiv{1701.01974}.
+
+\bibitem{Li}
+J. Li. Large deviations for conditional guesswork. \arxiv{1809.10921}.
+\bibitem{Shannon}
+C. E. Shannon. The zero error capacity of a noisy channel.
+\doi{10.1109/TIT.1956.1056798}.
+\end{thebibliography}
+\medskip
+\noindent{\large\bfseries\color{ink}Guide to the accompanying files}
+\begin{itemize}
+\item \texttt{checkpoint.md} records predictions, corrections and limitations.
+\item \texttt{literature.md} expands the source comparison and search scope.
+\item \texttt{fair-audit.md}, \texttt{critical.md} and \texttt{subcritical.md}
+give alternative derivations for the fair case.
+\item \texttt{confidence.md} includes the dependence of the rate switches
+on bias and the derivation of the confidence window.
+\item \texttt{street-lists.md} treats overflow by spatial localization.
+\texttt{unrestricted.md} gives a quantitative comparison for informative sensors.
+\item \texttt{checks/README.md} and \texttt{formal/README.md} explain
+the numerical experiments and the finite Lean verification.
+\end{itemize}
+\end{document}

@@ -1,5 +1,9 @@
 # Research catalog — Blake Stone
 
+## [Fractal errors and parking history · 26 December 2026](Probability/Renyi-Parking-Fractal-Sensors-Entropy-Threshold-and-Critical-Law-20261226/README.md)
+
+Probability. Proposed entropy threshold for history inference after continuum Rényi parking with independent Bernoulli digits in separated bases. Sharp list and log-affinity laws with a finite-street digit count, two changes of decay rate, a posterior-confidence jump and a sharp condition for exact recovery of a row of errors. [Manuscript](Probability/Renyi-Parking-Fractal-Sensors-Entropy-Threshold-and-Critical-Law-20261226/paper.pdf) · [Biased sensors](Probability/Renyi-Parking-Fractal-Sensors-Entropy-Threshold-and-Critical-Law-20261226/confidence.md) · [Independent street argument](Probability/Renyi-Parking-Fractal-Sensors-Entropy-Threshold-and-Critical-Law-20261226/street-lists.md) · [Prior work](Probability/Renyi-Parking-Fractal-Sensors-Entropy-Threshold-and-Critical-Law-20261226/literature.md)
+
 ## [How accurate must local measurements be? · 26 December 2026](Linear-Algebra/Rooted-Response-Accuracy-20261226/README.md)
 
 Proposed inverse-problem results for positive definite systems. Sharp first transition curves, a finite two-setting cube-root obstruction, optimal adaptive profiles and a connected determinant comparison giving stability through moment $r-1$ from $r+1$ fixed loads. [Manuscript](Linear-Algebra/Rooted-Response-Accuracy-20261226/paper.pdf) · [Supplement](Linear-Algebra/Rooted-Response-Accuracy-20261226/third-order.md) · [Prior art](Linear-Algebra/Rooted-Response-Accuracy-20261226/prior-art.md)

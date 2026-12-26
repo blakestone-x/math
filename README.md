@@ -1,5 +1,9 @@
 # Mathematical research — Blake Stone
 
+## [Fractal errors and parking history · 26 December 2026](Probability/Renyi-Parking-Fractal-Sensors-Entropy-Threshold-and-Critical-Law-20261226/README.md)
+
+Can a noisy photograph identify the last car on a jammed street? For fair binary errors in base six the optimal chance tends to zero. In base seven it stays positive. The proposed threshold is **2^(11/4)**. At the boundary a list as long as the number of unresolved digits only triples the leading success probability. Exact noisy values and the original spatial order are retained. [Paper](Probability/Renyi-Parking-Fractal-Sensors-Entropy-Threshold-and-Critical-Law-20261226/paper.pdf) · [Predictions and limitations](Probability/Renyi-Parking-Fractal-Sensors-Entropy-Threshold-and-Critical-Law-20261226/checkpoint.md) · [Literature](Probability/Renyi-Parking-Fractal-Sensors-Entropy-Threshold-and-Critical-Law-20261226/literature.md)
+
 ## [How accurate must local measurements be? · 26 December 2026](Linear-Algebra/Rooted-Response-Accuracy-20261226/README.md)
 
 When tests can use only 1% of the sensors, every local gain can agree within 0.75% while the full gains differ fourfold. Proposed sharp accuracy laws and an adaptive two-round rule explain which settings recover the lost information. [Paper](Linear-Algebra/Rooted-Response-Accuracy-20261226/paper.pdf) · [Calculator](Linear-Algebra/Rooted-Response-Accuracy-20261226/accuracy.py) · [Checks](Linear-Algebra/Rooted-Response-Accuracy-20261226/verification.md)

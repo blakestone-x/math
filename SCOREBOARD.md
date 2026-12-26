@@ -1,5 +1,9 @@
 # Proof fleet scoreboard
 
+## [Fractal errors and parking history · 26 December 2026](Probability/Renyi-Parking-Fractal-Sensors-Entropy-Threshold-and-Critical-Law-20261226/README.md)
+
+[Proposed recovery laws](Probability/Renyi-Parking-Fractal-Sensors-Entropy-Threshold-and-Critical-Law-20261226/paper.pdf) for a singular measurement model, including the critical window and the sharp limit on readable digits. [131 finite Lean statements](Probability/Renyi-Parking-Fractal-Sensors-Entropy-Threshold-and-Critical-Law-20261226/formal/README.md) cover word geometry, exact masses, walk estimates and row uniqueness. [Reproducible checks](Probability/Renyi-Parking-Fractal-Sensors-Entropy-Threshold-and-Critical-Law-20261226/checks/README.md) include rational enclosures, 10,000 simulated streets and 21 pairs of indistinguishable layouts. The stochastic limits remain outside Lean. [Review, corrections and restrictions](Probability/Renyi-Parking-Fractal-Sensors-Entropy-Threshold-and-Critical-Law-20261226/checkpoint.md).
+
 ## [How accurate must local measurements be? · 26 December 2026](Linear-Algebra/Rooted-Response-Accuracy-20261226/README.md)
 
 **Proposed proofs, partial Lean verification.** Sharp two-setting rates for bounded panels, optimal two-round relative accuracy and a fixed-load theorem at every order. [Ten Lean theorems](Linear-Algebra/Rooted-Response-Accuracy-20261226/formal/README.md), [648 determinant kernels](Linear-Algebra/Rooted-Response-Accuracy-20261226/determinant.txt) and [independent internal review](Linear-Algebra/Rooted-Response-Accuracy-20261226/verification.md). Full proofs and priority await external review. Two fixed settings at arbitrary order without a row condition remain open.
