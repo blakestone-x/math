@@ -1,5 +1,11 @@
 # Start here: selected mathematical results
 
+## December 26 — Exact geometric lateration hitting times, quantum entropy continuity, corrected projected heat-current large deviations
+
+- [Random geometric graphs: exact lateration and rigidity hitting times, including adversarial faults](Geometry/Javanmard-Montanari-Random-Geometric-Graph-Exact-Minimum-Degree-Lateration-Hitting-Time-and-Fault-Resilience-20261226/README.md): For every fixed k in d≥2, the first minimum-degree-k radius is exactly the first k-laterating radius with high probability. The fixed vertex and local-edge fault extension is sharp. Original leading-radius phase is already implied by Penrose and Villányi; the exact process-level refinement is the contribution.
+- [Shirokov entropy continuity conjectures: universal Gibbs energy bound](Mathematical-Physics/Shirokov-Closed-Convex-Entropy-Continuous-Quantum-Sets-Conjectures1-2-Gibbs-Energy-20261226/README.md): Closed convex entropy-continuous quantum-state sets admit a universal Gibbs Hamiltonian with continuous bounded expectation, and a faithful reference state with continuous bounded relative entropy. Exact source Conjectures 1 and 2.
+- [Harmonic networks: corrected projected-current large deviations](Mathematical-Physics/Damak-Hammami-Pillet-Projected-Heat-Current-LDP-Correction-Two-Three-Reservoirs-20261226/README.md): Exact physical two-reservoir counterexample to the literal projected-rate conjecture; corrected global LDP with Kalman controllability for projected dimensions at most two. Full arbitrary-reservoir statement remains open; no accepted erratum or hardware claim.
+
 ## December 26 — Exact inclusion-process first-empty law, reversible binding first-crossing, run-and-tumble condensation counterexample
 
 - [Nonreversible inclusion process: constant nucleation scale and improved condensation condition](Probability/Kim-Seo-Nonreversible-Inclusion-Uniform-Constant-First-Empty-and-Stationary-Improved-Condition-20261226/README.md): Exact source unscaled complete positive-rate model, uniform order-one first-empty expected time and exponential tail, class-wide sharp constant-order lower example. Stronger stationary sufficient condition d_N N bounded small implies μ(nonpure)≤C d_N log N; full d_N logN conjecture remains open.

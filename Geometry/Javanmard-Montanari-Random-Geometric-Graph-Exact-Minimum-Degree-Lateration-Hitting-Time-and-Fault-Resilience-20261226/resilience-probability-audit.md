@@ -1,0 +1,9 @@
+# Cold review: fixed adversarial faults in RGG lateration
+
+Exact 7808B SHA256 1c0506688783a42ca03168abc05f6f2d89c70e3c3bfc1bfab78e0d8c1122fb5b; mathematical PASS. Parent source previously cold-audited PASS; companion uses parent event at K=k+b+s, not k.
+
+For any fixed fault sets, dense cell survivors eventually exceed the stated bound. Complement degree ≤b, greedy clique seed excludes ≤(b+1)j after j choices, so k-clique exists; at most kb nonseed vertices fail some seed adjacency, hence seeds plus appended common neighbors number ≥M−kb≥k+b by stated bound. Remaining vertices each lose at most b edges, so append. Predecessor good cell has ≥k+b survivors, which yields every vertex in adjacent good/bad cell ≥k earlier neighbors after edge faults.
+
+Residual ugly component J_C contains all its surviving unappended neighbors (other components separated >r_+). Outside J_C, original degree at most k−1 existing earlier surviving neighbors + at most s deleted vertices + at most b incident removed edges =K−1. Minimum K forces an original neighbor inside J_C, thus |J_C|≥2. Diameter pair inside δr_- and ball encloses J_C; both original outside-ball counts at r_-≤K−1 contradict parent event. All quantification deterministic on a single raw-sample event, regardless adaptive faults.
+
+Necessity: degree q<K at some x, remove up to s neighbors, then up to b surviving incident star edges (leaf degree1≤b when b>0; no edges if b=0), leaves ≤k−1. Graph remains >k vertices. k=1,K=1 separate prior. Monotone robust property by restricting larger edge deletions to smaller graph; deleted vertex budget unchanged, preserve any extra edges. Generic rigidity after faults inherits affine independence, necessity reflection/orthogonal velocity holding all others fixed remains valid for large n. Exact hitting times for fixed d,k,b,s. No proportional/growing budgets, noisy/physical claims, or extra named conjecture count. No objection or external edit.

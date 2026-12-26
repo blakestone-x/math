@@ -1,0 +1,7 @@
+# Independent cold audit: Shirokov entropy compactness
+
+26 December 2026. Extract from a combined independent mathematical and scope review; not human peer review.
+
+**Shirokov PASS.** Exact source Shirokov-Closed-Convex-Entropy-Continuous-Quantum-State-Sets-Conjectures1-2-Universal-Gibbs-Energy-Weighted-Block-Compression-Review-20261226.md. Concavity + closed convex finite entropy forces boundedness (if unbounded use 2^-j convex weights); compactness from credited Cor5. Uniform compression eigenvalues dominated on i>=3 by min-max and eta increasing on [0,1/i]; Dini gives uniform entropy tails and uniform convergence compressed prefix entropy. Binary pinching entropy increase at most h2(t) through qubit Stinespring and Araki-Lieb, yields vanishing distant block trace and entropy uniformly, no commutativity hypothesis. Choose n_j to achieve tiny tails, weighted j/2 block state trace<=1; eta(cx)<=c eta(x) for c>=1 at spectrum x small, finite first block. Prior Lemma2 positive trace-class T bounded cross log for bounded homogeneous entropy and symmetric under fixing block flips. Kernel terms annihilated, faithful extension dividing positive eigenvalues by 2 introduces only log2 trace. K=-logT' and G=sqrt(j)K_j, all Gibbs via finite prefix and c sqrt(j)>=1 in tail; uniform expectation tail <=2C/sqrt(J), hence continuous. sigma=e^-G/Z faithful, relative entropy identity with both terms finite. Both source conjectures precisely scoped. Prior priority provisional.
+
+No external validation or settled priority.
