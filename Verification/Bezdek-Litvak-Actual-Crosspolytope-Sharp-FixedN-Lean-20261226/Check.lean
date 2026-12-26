@@ -1,0 +1,12 @@
+import BezdekLitvakCore
+#print axioms BezdekLitvak.coordinate_bound
+#print axioms BezdekLitvak.coordinate_attained
+#print axioms BezdekLitvak.crosspolytope_actual_r_cover
+#print axioms BezdekLitvak.crosspolytope_total_relative_width
+#print axioms BezdekLitvak.crosspolytope_cost_strict
+#print axioms BezdekLitvak.octahedral_double_cover
+#print axioms BezdekLitvak.fixed_subset_average
+#print axioms BezdekLitvak.subfamily_is_cover
+#print axioms BezdekLitvak.fixed_N_lower_from_Ball
+#check BezdekLitvak.octahedral_double_cover
+#check BezdekLitvak.fixed_N_lower_from_Ball
