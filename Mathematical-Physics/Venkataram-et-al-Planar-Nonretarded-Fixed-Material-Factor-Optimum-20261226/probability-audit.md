@@ -1,0 +1,13 @@
+# Cold independent audit: fixed material factors and exact planar radiative optimum
+
+Exact source frozen manuscript Venkataram-Molesky-Jin-Rodriguez-Nonretarded-Planar-Radiative-Heat-Transfer-Fixed-Material-Factor-Exact-Global-Unique-Polariton-Optimum-Review-20261226.md, 8327 UTF-8 bytes SHA256 6227a33197b3e417f197c07964a4874e4214cddcca436ad4bd040748ded1cd33 replayed. Mathematical/source PASS, priority provisional. No edits.
+
+1. Standard local homogeneous nonretarded half-space model. Passive Im χ>0 maps to Im r>0, χ=2r/(1−r), ζ=2|r|²/Im r, so r=(ζ/2)sin θ exp(iθ) for θ∈(0,π) exactly (no missing phase or degenerate allowed r). Source spectral factor normalization verified: Φ/A=(4π²)^−1∫k T(k)dk, substitute u=2kd, factor 4 in transmission cancels Jacobian's 1/4. Thus I=4π²Φd²/A=P p²∫u exp(−u)/(1−2Pp cosφ exp(−u)+(Pp)²exp(−2u))du, P=ζ_Aζ_B/4. v=Pp exp(−u) gives exactly Eq(1), no lost factor.
+
+2. For fixed φ=θ_A+θ_B∈(0,2π), denominator in v-integral is independent of p and strictly positive; p prefactor, upper endpoint and logarithm grow strictly with p. The phase-sum constraint p≤sin²(φ/2) is saturated only at θ_A=θ_B, even unequal ζ. Reflection symmetry θ↦π−θ justified. Thus reduced p∈(0,1], φ=2θ, and v=pw gives K_p(w)=p²/[1−2pw+(4w+w²)p²]. Reciprocal difference from K_1 exactly (p^−1−1)(p^−1+1−2w); strict one-crossing at (1+p^−1)/2.
+
+3. Completed square integration: ∫_0∞ dv/[1−2v cos2θ+v²]=(π−2θ)/sin2θ for 0<θ<π/2, multiplied by p gives (π/2−θ)tanθ<1. K_1 mass1. Signed cumulative H_p(s)<0 strictly for every s>0 by the sign-crossing and strictly negative total. Fubini with log(Q/w)=∫_w^Q ds/s gives objective difference ∫_0^Q H_p(s)/s ds<0; near origin finite by H=O(s). K_1 primitive s/(1+s) leads exact log(1+Q). Equality only θ_A=θ_B=π/2, r_i=iζ_i/2; rational χ formula correct, equivalent Re(1/χ)=−1/2. Both budget factors saturated if only upper bounds specified because log strict in each.
+
+4. Direct primary arXiv1903.07968v3 PDF p3 Eq5 gives same scalar value (1/(4π²))log(1+ζ_Aζ_B/4), and general shape bound agrees for ζ_Aζ_B≤4 while high product formula grows log². Source p4 recognizes resonance attainment and limited practical room for structuring, not global strict fixed-factor material-phase proof. Novelty candidate strictly unique *homogeneous local isotropic planar* phase optimum at one frequency, with unequal factors allowed. Known value and attaining pair explicitly credited; no arbitrary geometry bound, no retarded/nonlocal/broadband/device extrapolation. Prior search provisional.
+
+Path redaction only; original audit SHA-256 45593edd6a0a41a615b83e8cd03794c84bc9e8d19b8aa24ec67bc3bbfcffaf3d.
