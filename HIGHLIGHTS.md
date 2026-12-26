@@ -1,5 +1,12 @@
 # Recent highlights
 
+## December 26 — Fixed-shape normalization hardness, and Robin concavity counterexamples
+
+- [Kaser–Lemire optimal HOLAP normalization](Computer-Science/Kaser-Lemire-HOLAP-Fixed-Multidimensional-Block-NP-Completeness-20261226/README.md): NP-complete every fixed genuinely multidimensional shape of volume>2 at an allowed fixed cost parameter, including coupled 2×2; existing GI result not claimed.
+- [Laugesen positive Robin second-eigenvalue Conjecture C](Analysis/Laugesen-Robin-Conjecture-C-Second-Eigenvalue-Concavity-Convex-Counterexample-20261226/README.md): false for convex domains in every d≥2 by strict weighted second-mode curvature under thin trapezoid scaling, transferred at three positive coupling values.
+
+Two scoped internally audited research groups; no external peer review, confirmed priority, or hardware result.
+
 ## December 26 — Complete Pitman 1996 Brownian local-time conjecture, exact IDLA constants, and frame/binder classifications
 
 - [Pitman Conjecture 27, Question 26 and auxiliary identity](Probability/Pitman-Brownian-Cover-Return-Conjecture27-Floquet-Identity-20261226/README.md): first cover-return Brownian circle occupation field cyclically stationary; all finite positive measures. Exact Floquet evaluation of Eqs 84, 87–88. Three separate cold audits, prior source credited.

@@ -1,4 +1,4 @@
-# Forty-six research programs worth reading first
+# Forty-eight research programs worth reading first
 
 **December 26, 2026 — updated selection; older source links pinned to immutable snapshots, newest AG links to this release.** Ranked by breadth, established source importance, exactness and verification, not by commit date. A program can contain multiple papers or companion results; this is not a count of 29 novel conjecture resolutions. All entries have repository-documented internal audits. Human peer review and priority remain provisional. Lean scope is stated separately.
 
@@ -100,3 +100,8 @@
 **45. Frame scalability and factor posets (2016/2017).** Exact criterion and counterexamples, literal and claimed equivalent 2017 statements distinguished. [Proof and audits](Analysis/Chan-Frame-Scalability-Poset-Conj3-and-Conj4-14-Exact-Criterion-Counterexample-20261226/README.md).
 
 **46. Odd abelian Gabor–Steiner binders (2018).** General classification and BIBD characterization, prior field and cyclic cases credited. [Proof and audits](Combinatorics/Bodmann-King-Gabor-Steiner-Arbitrary-Odd-Abelian-Binder-Exact-Classification-20261226/README.md).
+
+
+**47. Fixed block multidimensional normalization (2006).** Full fixed-shape NP-completeness including 2×2. [Proof](Computer-Science/Kaser-Lemire-HOLAP-Fixed-Multidimensional-Block-NP-Completeness-20261226/README.md).
+
+**48. Positive Robin second eigenvalue concavity (2019).** Laugesen Conj C false in every d≥2. [Proof](Analysis/Laugesen-Robin-Conjecture-C-Second-Eigenvalue-Concavity-Convex-Counterexample-20261226/README.md).
