@@ -1,0 +1,1823 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,tikz,fancyhdr,enumitem}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{183350}
+\definecolor{sea}{HTML}{006E68}
+\definecolor{rust}{HTML}{A3421B}
+\hypersetup{colorlinks,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={History from a blurred street},pdfauthor={Blake Stone research repository}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}History from a blurred street}\rhead{\small\color{ink}Optimal recovery}\cfoot{\thepage}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=*}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}
+\newcommand{\TV}{\mathrm{TV}}\newcommand{\Law}{\mathcal L}
+\newcommand{\Exp}{\operatorname{Exp}}\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\ind}{\mathbf 1}\newcommand{\dd}{\,d}\newcommand{\ph}{\Phi}
+\newcommand{\R}{\mathbb R}\newcommand{\eps}{\varepsilon}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\allowdisplaybreaks[2]\raggedbottom
+
+\newcommand{\Aff}{\operatorname{Aff}}
+\newcommand{\ach}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\win}{\mathcal S}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\sffamily\bfseries\color{sea} PROBABILITY \quad / \quad RESEARCH MANUSCRIPT \hfill 26 DECEMBER 2026}
+\par\bigskip
+\noindent{\Huge\bfseries\color{ink}History from a blurred street\par}
+\medskip
+\noindent{\Large\color{ink}Optimal recovery after continuum R\'enyi parking\par}
+\bigskip
+
+\noindent
+You photograph a street when the very last car has parked. Can you tell which
+car it was? What if you want the probability law of the \emph{entire history}
+that a perfect photograph would have given you?
+
+\medskip
+\noindent
+Let $L$ be street length in car lengths, $d$ the pixel width or position
+error scale, $\lambda=e^{-2\gamma}Ld$. We give proofs of a common transition
+at $\lambda$ of order one. At this scale a Poisson experiment specifies the
+best possible decisions using the whole street. For the joint time law the
+best mean Hellinger affinity has the simple form $\exp(-\lambda J)$.
+We compute $J$ from one triple of cars. This remains true even if every
+early arrival time is included in the target.
+
+\begin{center}
+\begin{tikzpicture}[x=.84cm,y=.85cm]
+\foreach \i in {0,...,15}
+ \draw[ink!25] (\i,-.18)--(\i,1.05);
+\foreach \i in {0,5,10,15}
+ \draw[ink!55] (\i,-.18)--(\i,1.05);
+\foreach \a/\b/\fillcol in {.28/4.91/ink,5.09/9.72/sea,9.96/14.59/ink}
+ {\fill[\fillcol!12,rounded corners=2pt] (\a,.1) rectangle (\b,.88);
+  \draw[\fillcol,thick,rounded corners=2pt] (\a,.1) rectangle (\b,.88);
+  \fill[\fillcol] (\a,.5) circle(2.5pt);}
+\draw[<->,rust,thick] (.28,-.36)--(9.96,-.36)
+node[midway,below,font=\small] {two car lengths plus both gaps};
+\node[sea,font=\bfseries] at (7.4,.49) {last?};
+\node[ink,font=\small] at (12.35,.5) {anchor};
+\node[ink,font=\small] at (2.6,.5) {anchor};
+\end{tikzpicture}
+\end{center}
+\noindent
+The last identity behaves differently across sensors on the coarse side.
+Here are sharp equivalents for the optimal success in the limiting experiment
+as $\lambda\to\infty$. They also hold on a range of simultaneous street limits.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Position sensor & Chance of naming the last car\\\midrule
+Integer number of pixels per car & $2/\lambda$\\
+Best fractional adjustment & $0.90251246\ldots/\sqrt{\lambda}$\\
+Independent uniform errors on $[0,d]$ & $6^{2/3}\Gamma(2/3)/(3\lambda^{2/3})$\\
+Independent normal errors of standard deviation $d$ & $\sqrt{\log\lambda}/\lambda$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+The adjustment can make a slightly \emph{coarser} grid arbitrarily better.
+Randomizing the common origin leaves this effect intact. Another exception
+marks the limit of universality. With two possible errors, the last identity
+can become as recoverable as under perfect vision while information about
+the joint history is still being lost. We find a second time cutoff for
+finite error alphabets. Four possible errors already allow \textbf{sixteen
+distinct jumps} in optimal recovery as a single reliability parameter varies.
+
+\medskip\noindent{\small\color{sea}Status.\enspace Research proofs for review. The numerical experiments, rational
+certificate and Lean lemmas have separate scopes described in Section~\ref{sec:checks}.}
+\newpage
+
+\section{What is observed, and what is recovered?}
+
+Unit intervals arrive by a Poisson process on $[0,L-1]\times\R_+$ of
+intensity $dx\dd t$. A proposal at $x$ stays forever if $[x,x+1]$ has
+disjoint interior from all accepted intervals. Take the jammed configuration
+of $N$ cars, with starts $X_1<\cdots<X_N$ and respective times $T_i$.
+Write $g_0=X_1$, $g_i=X_{i+1}-X_i-1$ for $i<N$ and $g_N=L-X_N-1$.
+Almost surely $0<g_i<1$. Define
+\[
+ c=e^{-2\gamma},\qquad A=cL,\qquad w_i=g_{i-1}+g_i,\qquad
+ r_i=A w_i,\qquad \lambda=Ad ,
+\]
+where $\gamma$ is Euler's constant. The index of the maximum $T_i$ is $I$.
+We assume $L$ large throughout.
+
+The observer gets $N$ and the list $Y$ in the original spatial order.
+The sensor is known and acts \emph{after} parking. We use either
+\begin{align*}
+ Y_i&=\lfloor (X_i-o)/d\rfloor,\qquad 1/d=k+\theta,\quad
+ k\in\mathbb Z,\quad 0\le\theta<1,\\
+ \text{or}\qquad Y_i&=X_i+d E_i,\qquad (E_i)\ \text{iid, independent of parking}.
+\end{align*}
+The origin $o$ is arbitrary and known, possibly drawn independently. Large
+additive displacements do not erase the index labels. For the critical results
+assume $\E |E|^p<\infty$ for some $p>2$. A constant error can be undone.
+Write $S_L=\sup_{\widehat I}\PP(\widehat I(Y)=I)$.
+
+For the second decision let $P_X^b$ denote the law, conditional on $X$, of
+all times with $T_i\le b$ replaced by a cemetery symbol. Thus $b=0$ retains
+the full time vector. A decoder $Q_Y$ reports a probability law on this
+same space. We optimize
+\[
+ \ach_L(b)=\sup_Q\E\Aff(P_X^b,Q_Y),\qquad
+ \D_L(b)=\inf_Q\E\|P_X^b-Q_Y\|_{\TV},
+ \qquad \Aff(P,Q)=\int\sqrt{dP\,dQ}.
+\]
+TV is the supremum over events. The best expected squared Hellinger loss
+in our convention is $1-\ach_L$. The target is the information in the
+perfect picture. Guessing every continuous time exactly would have probability
+zero even from that picture. Reporting the usual conditional distribution
+given $Y$ would solve a different prediction problem.
+
+\paragraph{The scale.}
+A tiny target of width $w$ is hit after a mean wait $1/w$. In the late
+street the density of such targets per unit length and unit width near
+zero approaches $c$. Only order one targets have width comparable to
+$1/A$. Their clock rates have errors of order one in scaled units when
+$d\asymp1/A$. To deduce optimality one must also exclude extra clues
+in all other positions, and control the cumulative error on all the other
+clocks. Sections~\ref{sec:photo} and~\ref{sec:gibbs} address these issues.
+
+
+\begin{figure}[ht]
+\centering\input{steps.tex}
+\caption{Sixteen jumps from four error sizes $0,d,3d,9d$, with
+probabilities proportional to $1,\lambda^{-a},\lambda^{-3a},\lambda^{-9a}$.
+Take $\lambda\to\infty$ as in Theorem~\ref{thm:many}, retaining times
+above $A/\sqrt\lambda$. Smaller ordinates mean better recovery. As $a$
+increases, each possible misleading triple of errors becomes too rare
+to matter. All four-error and larger examples are asymptotic statements.
+Finite streets can smooth several steps together.}
+\label{fig:steps}
+\end{figure}
+
+\section{The experiment and the recovery laws}\label{sec:laws}
+
+For $\lambda>0$ use $s=r/\lambda=w/d$. Independently for each point of
+a Poisson process of intensity $\lambda\dd s$ on $(0,\infty)$, draw
+$V,U$ uniform on $(0,1)$ and three independent errors $E_-,E_0,E_+$,
+all independent.
+The mark $y$ has law $K_s$ given as follows.
+\begin{align}
+ m&=\lfloor U+\theta+sV\rfloor,\quad
+ m+n=\lfloor U+2\theta+s\rfloor,\qquad y=(m,n),
+       \label{eq:grid}\\
+ y&=(sV+E_0-E_-,\ s(1-V)+E_+-E_0).
+       \label{eq:add}
+\end{align}
+Use \eqref{eq:grid} for bins and \eqref{eq:add} for additive errors.
+These are consecutive observed differences after subtracting $k$ for
+bins or subtracting one and dividing by $d$ for additive data. Write
+$a(y)=m+n-2\theta$ or the sum of the two additive coordinates.
+Thus $\widehat r=\lambda a(y)$ is the estimated scaled slack. A clock
+given $s$ is independently exponential of rate $s$ in units $dT$, or
+rate $r$ in units $T/A$.
+
+Disintegrate the one-point measure
+\begin{equation}\label{eq:pi}
+ ds\,K_s(dy)=\mu(dy)\pi_y(ds),\qquad
+ F_y(t)=1-\int e^{-st}\pi_y(ds).
+\end{equation}
+The mass of $a(y)\le B$ is finite for each finite $B$, by the first
+moment of the difference error. The observer sees a Poisson process
+$\mathcal Y$ of intensity $\lambda\mu$ and has independent posteriors
+$\pi_y$. For a grid, normalize the likelihood in \eqref{eq:grid} over $s$.
+For additive marks $y=(a_1,a_2)$ draw noise differences $D_1,D_2$
+as in \eqref{eq:add} and reweight their law by
+\[
+ \frac{\ind_{\{a_1>D_1,\ a_2>D_2\}}}{a_1+a_2-D_1-D_2}.
+\]
+The normalized image under $s=a_1+a_2-D_1-D_2$ gives $\pi_y$.
+This follows from $ds\dd V=dx\dd z/(x+z)$ for $x=sV,z=s(1-V)$.
+
+\begin{thm}[Last identity]\label{thm:last}
+For bounded $\lambda>0$, with the current sensor parameters,
+\begin{equation}\label{eq:bayes}
+ S_L=\win(\lambda)+o(1),\qquad
+ \win(\lambda)=\E\max_{i\in\mathcal Y}
+ \int_0^\infty\prod_{j\ne i} F_{y_j}(t)\dd F_{y_i}(t).
+\end{equation}
+We also write $\win(\lambda,\theta)$ for bins. Maximizing the displayed
+score among observed candidates on growing windows as specified below
+attains the limit. At $\lambda\to0$ the limit is
+\[
+ S_0=\int_0^\infty\frac{z e^{-z}}{z+e^{-z}}\dd z
+      =0.5552284587\ldots
+\]
+For fixed positive $\lambda$ the value lies strictly between zero and
+$S_0$ for bins and for nonconstant errors. It is continuous in $\lambda$
+and in the bin phase, with the endpoints identified.
+
+For bins, bounded errors or standard normal errors, there is also the
+absolute estimate
+\begin{equation}\label{eq:transfer}
+ |S_L-\win(\lambda)|\le C(1+\lambda)^2(1+\log L)^{10}/L
+\end{equation}
+for $L$ large, uniform in bin phase and origin. For bounded errors the
+constant may depend on the bound. If $\lambda\to\infty$, then $S_L\to0$
+for bins and for any additive error with a density.
+\end{thm}
+
+The dependence on $\theta$ has a singular consequence in Section~\ref{sec:phase}.
+In contrast, the next formula separates a factor of $\lambda$ in the exponent.
+For $q\ge0$ write
+\begin{align}
+ B_q(s,s')&=\sqrt{(1-e^{-qs})(1-e^{-qs'})}
+  +\frac{2\sqrt{ss'}}{s+s'}e^{-q(s+s')/2},\label{eq:censor}\\
+ h_q(y)&=\left(\iint B_q(s,s')\,\pi_y(ds)\pi_y(ds')\right)^{1/2},
+ \qquad J(q)=\int(1-h_q(y))\,\mu(dy).\label{eq:J}
+\end{align}
+Here $B_q$ is the affinity of two exponential clocks censored below $q$.
+For bins $J$ depends on $\theta$.
+
+\begin{thm}[All arrival times, with optional censoring]\label{thm:all}
+For bounded $\lambda>0$, uniformly in deterministic $b\ge0$,
+\begin{equation}\label{eq:history}
+ \ach_L(b)=\exp\{-\lambda J(db)\}+o(1).
+\end{equation}
+The coefficient is finite and continuous for finite $q$, also in the phase,
+and strictly positive unless the errors are constant. For $b=o(A)$ one can
+replace $J(db)$ by $J(0)$. The optimal TV error has the Poisson variational
+formula in Section~\ref{sec:gibbs} and satisfies
+\[
+ 1-\ach_L(b)\le\D_L(b)\le\sqrt{1-\ach_L(b)^2}.
+\]
+If $S_L\to0$ for \emph{any} sensor retaining $N$ and obtained from $X$ independently of the
+times given $X$, and $b/A\to\tau\in[0,\infty]$, then
+\begin{equation}\label{eq:blank}
+ \ach_L(b)\longrightarrow e^{-(2-2\log 2)/\tau},\qquad
+ \D_L(b)\longrightarrow 1-e^{-1/\tau}
+\end{equation}
+with the continuous endpoint conventions. Reporting that every time is
+censored is asymptotically optimal. For $b=0$ and $\lambda\to\infty$
+the affinity also vanishes for \emph{every} nonconstant iid additive law
+if $d\to0$, even when $S_L$ returns to $S_0$.
+\end{thm}
+
+In particular the full-history loss vanishes precisely for $\lambda\to0$
+and becomes maximal precisely for $\lambda\to\infty$ for these nontrivial
+sensors with $d\to0$. The statement follows also for arbitrary bin widths.
+At the critical scale both losses stay strictly inside their ranges,
+uniformly for $\lambda$ in compact subintervals of $(0,\infty)$.
+The earlier time cutoff of order $\sqrt L\log L$ in \cite{First} concerns
+approximating dependent times by independent ones. The present target
+keeps those dependencies.
+
+
+\section{From a whole photograph to local posteriors}\label{sec:photo}
+
+Here and below $C$ may change from line to line. We give the estimates
+to make explicit the distinction between exploiting an entire image and
+merely having a good local estimator. We use the Poisson insertion and
+marking formulas as in \cite{LP}. The geometric inputs below are continuum
+versions of arguments in \cite{First}.
+
+\subsection{A path density and two local bounds}
+
+The joint density with spatially ordered positions, on jammed layouts,
+with respect to ordinary position and time differentials is
+\begin{equation}\label{eq:path}
+ \exp\left\{-\sum_i w_i t_i-\sum_{i<N}(1-g_i)\min(t_i,t_{i+1})\right\}.
+\end{equation}
+To see this, insert these attempted cars. Every other proposal must come
+after its earliest blocker, and this condition suffices by time induction.
+The region of starts privately blocked by $i$ has length $w_i$ and the
+part shared with $i+1$ has length $1-g_i$. The Poisson void probability
+gives \eqref{eq:path}. Each time given the layout is stochastically bounded
+by $\Exp(w_i)$ because all other factors are decreasing in it.
+
+For the intensity of a consecutive run of at least two successes, retain
+only internal edges and give each endpoint just its internal gap as private
+rate. Multiply by $\Psi(D_-,t_-)\Psi(D_+,t_+)$, where $D_\pm$ are lengths
+of the remaining proposal domains beyond the run and $t_\pm$ its endpoint
+times. Here $\Psi(D,t)$ is the probability of no success in the first unit
+of an isolated domain of length $D$ before $t$, truncating that unit at $D$.
+Indeed the exterior on each side has only to avoid blocking the endpoint
+until it arrives. The internal void condition is unchanged. Chronological
+induction shows that these three independent conditions suffice. For $D<1$
+this factor is $e^{-Dt}$, and otherwise
+\[
+ \Psi(D,t)\le e^{-t}+\int_0^t e^{-u}\int_0^1 e^{-v(t-u)}\dd v\dd u
+ \le C/(1+t).
+\]
+If the first attempt in the first unit is rejected, insert its earlier
+successful blocker at $1+v$ at time $u$. No attempt in the unit precedes
+$u$, and none in its first $v$ can occur through $t$ on this event.
+A closer exterior blocker could not coexist with the inserted one.
+
+Write $B(x)=1+|\log x|$ for $0<x<1$. For a triple with internal gaps
+$x,y$ the time-integrated intensity per unit position and $dx\dd y$
+in the bulk is bounded by
+\begin{equation}\label{eq:run}
+ C\big((x+y)^{-1}+ B(x)B(y)\big).
+\end{equation}
+If the center is a local time maximum (a peak), the neighbors each
+have rate at least one after including the incident minimum. Integrate the
+center at cost $1/(x+y)$, or at cost $R$ if it arrived by $R$. For a
+nonpeak, one of its edges gives it rate at least one and either endpoint
+costs at most $CB(x)$ or $CB(y)$ by the exterior bound. Near a wall,
+integration over the position coordinate for $D<1$ gives the same
+logarithm by integrating $1/(D+x)$. The two walls cannot both be this
+close. For a five-car run with gaps $p,x,y,z$ and a central peak,
+the same argument gives the bound
+\begin{equation}\label{eq:five}
+ C B(p) B(z)/(x+y).
+\end{equation}
+Wall cars themselves are covered by the two-car intensity with a wall gap
+$u<1$ and internal gap $x$. Its bound is $C((u+x)^{-1}+B(x))$
+by splitting on which car is earlier.
+
+Consequently, for $0<\delta<1/4$, centers with $w_i\le\delta$ have
+expected count $\le C(1+D)\delta$ in a position interval of length $D$.
+Their nonpeaks and their peaks by time $R\ge1$ together cost at most
+$CL\delta^2(R+B(\delta)^2)$ on the whole street, excluding wall cars.
+In particular, increasing $C$ for large widths,
+\begin{equation}\label{eq:count}
+ \E\#\{i:r_i\le u\}\le Cu\quad(u>0),\qquad
+ \E\sum_{r_i>u}r_i^{-2}\le C/u .
+\end{equation}
+The second estimate follows by a dyadic sum.
+
+\subsection{Poisson approximation with the sensor attached}
+
+Choose a window $1\le H\le\sqrt L/(1+\log L)^3$. For now assume absolute
+position errors at most $H/(100A)$, using bin left endpoints for positions
+and requiring $d\le H/(100A)$ for bins. This condition applies to the
+support of the sensor. We use interior labels with $\widehat r_i\le H$,
+called selected centers. Write
+\[
+ \Delta=C H^2(1+\log L)^6/L.
+\]
+Error estimates using $\Delta$ allow an absolute change of $C$.
+
+\begin{lem}\label{lem:local}
+The multiset of selected marks is within $\Delta$ in TV of the Poisson
+process of intensity $\lambda\mu$ restricted to $\lambda a(y)\le H$.
+Conditional on \emph{all} of $Y$, the labeled selected pairs $(s_i,T_i/A)$
+have law within $\Delta$ in expected TV of the product of $\pi_{y_i}(ds)$
+followed by independent clocks of rate $\lambda s$.
+\end{lem}
+
+\begin{proof}[Proof of the multiset assertion]
+Put $\delta=2H/A$ and $R=60\log L$. An available interval of starts
+of length at least one at time $R$ contains a half-unit grid interval
+without proposals through $R$. A union bound gives probability $O(L^{-28})$.
+Otherwise every active interval can receive just one car. Its width $w$
+is the slack of this fill. Given the process at $R$, fills have independent
+uniform splits of their widths. The run estimates exclude selected early
+cars, and also centers in end strips of length $C_0\log L$, at cost
+$O(\Delta)$. We can therefore work with active intervals of width at most
+$\delta$, bounded by two accepted anchors at distance $2+w$.
+
+Here is the stationary first moment. In a four-unit tile the first
+proposal lands in its second unit with probability $1/4$. This car is
+accepted regardless of inputs elsewhere and isolates the two sides.
+Two such tiles suffice to localize the process between them for all time.
+This constructs the infinite and half-line versions and gives exponentially
+small disagreement under padding. In the half-line let $\Phi(t)$ be the
+void probability for successes in the first unit by $t$. Extending that
+unit by $v$ multiplies the probability by $e^{-tv}$, since the first $v$
+can have had no proposals. Thus the hazard of the first success in the
+unit is $\int_0^1 e^{-tv}dv$ and
+\[
+ \Phi(t)=\exp\left[-\int_0^t(1-e^{-v})\,dv/v\right].
+\]
+A given interval of starts of length $u$ is all available with probability
+$e^{-Ru}\Phi(R)^2$, by absence of proposals and two independent exterior
+conditions. This probability is the integral of $(w-u)_+$ against the
+stationary intensity of active widths per unit length. Differentiating
+twice gives
+\[
+ R^2\Phi(R)^2 e^{-Rw}\dd w,\qquad R^2\Phi(R)^2=c+O(e^{-R}),
+\]
+where the last estimate follows from the exponential integral identity
+$\int_0^t(1-e^{-v})\,dv/v=\gamma+\log t+\int_t^\infty e^{-v}dv/v$.
+
+Locate an interval at its left anchor. Assign one independent error to
+each rod, shared wherever the rod occurs. In the stationary first moment
+the common grid samples the anchor phase uniformly up to the two partial
+end bins, whose total contribution is $O(d\delta)$. Inserting the uniform
+split and replacing the width intensity by $c\dd w$ therefore gives
+$\lambda\,ds\,K_s(dy)$ up to total mass error
+$O(HR\delta+H(1+\log L)/L)$. The measured cutoff removes all $w>\delta$.
+This calculation averages the phase only in the intensity.
+
+
+For the distribution, localize each unit cell of left anchors using
+padding $C_0\log L$ on each side, with failure probability at most
+$L^{-25}$ per cell. Use the same local proposal marks and future inputs
+to generate splits and errors. There is at most one left anchor per
+cell. Two distinct qualifying anchor pairs in an interval of length $D$
+require either three proposals before $R$ with two prescribed separations
+in $[2,2+\delta]$, or four such proposals with two separate constraints.
+The expected pair count is bounded by
+$C(1+D)^2(1+R)^4\delta^2$ by factorial integration, including the
+shared-anchor case. The same bound with an added $O(L^{-20})$ applies
+to local copies in a neighborhood $D=O(\log L)$ by coupling.
+
+Apply the local dependence Poisson process bound of \cite[Theorem 2]{AGG}
+to indicators of cell and mark category in any finite partition. Take as
+neighbors all categories in cells with intersecting padded domains. The
+independence remainder vanishes. The sum of products of probabilities
+is $O(L(1+\log L)\delta^2)$ since the cell mean is $O(\delta)$.
+The sum of joint probabilities over distinct neighbors is at most
+$CL(1+\log L)^6\delta^2+O(L^{-18})$ by the preceding estimate.
+Categories in the same cell are exclusive. Refining a generating sequence
+of partitions gives the same TV bound on the marked process, by convergence
+of conditional expectations under the sum of the two laws. Forget cell
+labels and use the intensity comparison. This proves the first assertion.
+It also excludes pairs of selected centers within a fixed number of car
+indices, at the same cost.
+\end{proof}
+
+\subsection{Why the rest of the photograph cannot help}
+
+\begin{proof}[Proof of the conditional assertion in Lemma~\ref{lem:local}]
+Discard at cost $O(\Delta)$ observable failures of separation (require
+selected indices at distance at least seven), proximity to the two ends,
+or poor margins. For the latter require the two measured exterior gaps
+$p,z$ in each five-car run to lie in $[3\delta,1-3\delta]$. Indeed
+\eqref{eq:five} integrated over the missing margins costs at most
+$CL\delta^2 B(\delta)$ for peaks. Nonpeaks are already covered.
+For every possible completion of a remaining photograph the exterior
+gaps are now in $[2\delta,1-2\delta]$. The internal gaps $x,y$, when
+positive, sum to at most $\delta$. All compatibility constraints on
+the three unknown starts of each triple are local to that triple.
+
+Modify the unnormalized density \eqref{eq:path} on good photographs by
+replacing both minima incident on each selected center by the corresponding
+neighbor time. This only decreases the density and leaves it unchanged when
+all selected centers are peaks. Thus the mass removed is $O(\Delta)$ by
+\eqref{eq:run}. The same bound, up to a factor two, applies in expected
+conditional TV after normalization, also if more variables are revealed.
+Indeed a submeasure of relative mass $1-u$ differs after normalization
+in TV by at most $u$, with the trivial convention at zero mass.
+This replacement gives independent $\Exp(w_i)$ times at the centers,
+and changes their neighbors' private rates to $1+p$ and $1+z$.
+
+Give the decoder all positions and times outside the selected triples.
+Integrate out the two neighbors and write the center time as a normalized
+clock. In the remaining position density the triple contributes
+\begin{equation}\label{eq:tilt}
+ \frac{1}{x+y}
+ e^{-p t_--z t_+} I(p,t_-)I(z,t_+),\qquad
+ I(p,t)=\int_0^\infty e^{-(1+p)v-(1-p)\min(v,t)}\dd v ,
+\end{equation}
+where $t_\pm$ are the two revealed outer times. In particular the two
+exterior private-width terms must be retained. Since $1/2\le I\le1$
+and $|\partial_p I|\le1$, the log oscillation of all factors other
+than $1/(x+y)$ is at most $C\delta(1+t_-+t_+)$ per triple.
+
+The cost in TV of dropping those factors is bounded by a constant times
+the sum of these oscillations, capped at one. To average the bound one
+may use the original joint law, paying the mass deficit just once.
+Conditional on the layout each exterior time has mean at most $1/p$
+or $1/z$. Use this on good measured layouts. To bound the resulting
+sum split the layout integral into peaks and nonpeaks, using
+$1/p,1/z\le1/\delta$ on the latter. On peaks use
+\eqref{eq:five} with $\int_\delta^1 B(p)dp/p=O(B(\delta)^2)$.
+The total cost is $O(L\delta^2 B(\delta)^2)$. This works even for bins
+whose compatible volume is arbitrarily small.
+
+The remaining positions have the product reference measure of the sensor
+weighted by $1/(x+y)$ per triple. For bins change variables from the
+three starts to the left phase $U$, $s=(x+y)/d$, $V=x/(x+y)$.
+The weighted volume is a constant times $dU\dd s\dd V$ subject to
+\eqref{eq:grid}. For additive data translate the starts by their errors
+before conditioning. Lebesgue measure is invariant under these translations
+even for atomic error laws. The reference is the product error law weighted
+exactly as after \eqref{eq:pi}. Both give $\pi_y$ and the asserted clocks.
+The answer no longer depends on the extra revealed data. Convexity of TV
+permits forgetting them.
+\end{proof}
+
+The multiset proof also gives TV convergence to unit intensity $dr$ for
+the \emph{true} rates on bounded windows, by retaining $w$ without any
+measurement. On any such window the conditional law of the times given
+$X$ can be replaced by independent clocks with $o(1)$ mean TV error by
+the same peak replacement. These two observations will also be used for
+sensors outside the hypotheses of the lemma.
+
+
+\section{Deciding who finished last}\label{sec:decide}
+
+In the Poisson experiment use time $t=T/A$ and true rate $r$.
+By direct integration the maximum time has distribution $e^{-1/t}$,
+$t>0$, and the unique winning point has joint density
+\begin{equation}\label{eq:winner}
+ r e^{-rt-1/t}\dd r\dd t.
+\end{equation}
+In particular $1/t$ is unit exponential and $rt$ is independently
+$\mathrm{Gamma}(2,1)$ (shape and rate). Conditional probabilities of
+winning are exactly the scores in \eqref{eq:bayes}, by independent
+marking and a common rescaling of time. They sum to one almost surely,
+so the maximum exists and is positive.
+
+\paragraph{Transfer with a growing window.}
+Take $H=C_1(1+\log L)^2+C_2\lambda$ for bins or bounded noise,
+increasing constants to meet the support hypothesis. If the window
+exceeds the lemma's range the claimed bound \eqref{eq:transfer} is
+trivial after enlarging $C$. Take $t=1/(5\log L)$. All interior
+$r\le H/2$ qualify. In the Poisson experiment the probability of no
+time above $t$ among these rates is $\exp(-(1-e^{-Ht/2})/t)$.
+The analogous selected-set failure on the street is bounded by this
+plus $O(\Delta)$ by Lemma~\ref{lem:local}. A wall with small rate
+costs $O(H/L)$. Above $H/2$, the expected number exceeding $t$ is
+bounded by $C(H+1/t)e^{-Ht/2}$ by domination and \eqref{eq:count},
+also in the Poisson model. These errors are $O(\Delta)$.
+
+Changing the target to the last selected car thus costs $O(\Delta)$
+in either experiment, scoring zero on the empty set. Conditional TV
+controls the optimum over \emph{all} rules, and also the risk of the
+product rule. In the product problem labels other than the marks cannot
+improve the optimal score. The multiset bound now gives \eqref{eq:transfer}
+and the asserted achievability.
+
+For standard normal errors first condition every draw to be in
+$[-\log L,\log L]$, replacing $C_2\lambda$ above by $C_2\lambda\log L$.
+For general finite $p$th moment and bounded $\lambda$, use $H=L^\alpha$
+with $1/p<\alpha<1/2$ and condition at $M=H/(200\lambda)$.
+The finite-street coupling costs at most $L\PP(|E|>M)$ with the appropriate
+$M$ in either case. In the Poisson window couple old and new error triples
+identically unless some draw exceeds $M$ in absolute value. For
+$Z=\max(|E_-|,|E_0|,|E_+|)$ the expected number of changed points
+appearing in either window is bounded by
+\[
+ C H\PP(Z>M)+C\lambda\E[Z\ind_{\{Z>M\}}],
+\]
+by integrating in $r$ first. This compares joint observations and hidden
+variables, so also their optimal scores. The chance of losing the overall
+winner is controlled by the same coupling and the truncated estimate.
+These costs are negligible at the rates claimed. The product rule can
+use the truncated error law.
+
+\paragraph{Exact limit, continuity and strictness.}
+With rates visible the smallest one is uniquely best, by exchanging the
+times of two points in the region where one wins. The smaller rate has
+larger likelihood for the larger time, strictly. The remaining clocks have
+positive conditional probability of all falling below each fixed positive
+time by summability of their tails. Inserting the smallest rate as winner
+yields $\int r\exp(-rt-r-e^{-rt}/t)\,dr\,dt=S_0$ on the positive quadrant
+by setting $z=rt$. Equivalently this is extremal concurrence for the
+spectral pair $(1,E)$ with $E$ unit exponential, hence Kendall's tau by
+\cite{Dombry}. The perfect street gives the same limit by the true-window
+version of Lemma~\ref{lem:local} and the preceding tail argument, first
+for fixed windows and then increasing them.
+
+As $\lambda\downarrow0$, the smallest $\widehat r$ agrees with the smallest
+$r$ with probability tending to one in the experiment. The errors vanish
+on every bounded true window and the first two rates are distinct. The
+mean number crossing from $r>2B$ to $\widehat r\le B$ is bounded by
+$\E(\lambda Z'-B)_+$ where $Z'=1$ for bins or $|E_+-E_-|$ otherwise.
+This proves the endpoint by data processing. For positive $\lambda$,
+in the $s$ units of \eqref{eq:pi} intensity changes continuously on any
+bounded measured window in TV, carrying along the latent $s$ and clock.
+For phase changes use dominated convergence over the uniform phase with
+the cutoff off the atoms. Relabel both increments at $\theta=1$.
+The winner outside a growing window costs vanishing probability locally
+uniformly, by \eqref{eq:winner} and tightness of its error. Extra observed
+marks are independent of the retained race. These facts give continuity.
+
+To see strict loss, take a positive finite measure set of marks whose
+posteriors charge two separated bounded rate intervals. For bins use any
+one nondegenerate class. For additive noise choose two bounded triple
+events with separated endpoint differences, then a small rectangle of
+measured gaps large enough to admit both events. The density after
+\eqref{eq:pi} gives the assertion almost everywhere on the rectangle.
+Have exactly two such points, and require every other true rate above
+both intervals. This has positive probability by Poisson splitting.
+Conditional on the observed marks and this last restriction on the
+others, either of the two can be the strict minimum with positive
+probability. Hence no rule can achieve the exact-information optimum.
+
+\paragraph{Coarse observations with a density.}
+For any fixed $B>0$ reveal the indices of the true $r_i\le B$ and
+score the race restricted to them. Keep their actual rates hidden.
+The error in changing the target vanishes in the iterated limit
+$L\to\infty$, $B\to\infty$. Also grant all exterior positions and times
+outside the corresponding triples, and the left anchor of each triple.
+Before using noisy data the calculation \eqref{eq:tilt} gives, in expected
+TV up to $o(1)$, independent densities proportional to
+\[
+ \frac{dx\,dz}{x+z},\qquad x,z>0,\quad x+z\le B
+\]
+for the two internal gaps in $A$ units, and clocks of rate $x+z$.
+Indeed the same separation and margin estimates apply with fixed $B$.
+Varying the other two starts over this triangle changes them by at most
+$B/A$. With exterior gaps larger than $4B/A$ and below $1-4B/A$
+at a reference completion, all adjacent and next exterior widths stay
+above the cutoff. Such margins can be checked using the anchor and
+exterior with a fixed additional buffer, losing $o(1)$.
+Thus the revealed list imposes no further constraints.
+
+Replace the two unknown starts in the sensor by the anchor plus one
+and two. The conditional TV cost for each error density is at most
+its $L^1$ translation modulus at $B/\lambda$, tending to zero. The
+number of triples is tight. The retained clocks are now exchangeable
+even given all the data. Thus the limiting upper bound for this race
+is $\E[\ind_{\{N_B>0\}}/N_B]$, interpreted as zero when $N_B=0$,
+where $N_B\sim\Pois(B)$. Sending $B$ to infinity proves the claim.
+The bin case follows in Section~\ref{sec:phase}.
+
+
+\section{The entire conditional history}\label{sec:gibbs}
+
+\subsection{The dependent early part is stable}
+
+Take bounded $\lambda$ and $H=L^\alpha$ as in Section~\ref{sec:decide},
+using truncated errors if needed. For given $X,Y$, the peak replacement
+in Lemma~\ref{lem:local} proves in mean TV that
+\begin{equation}\label{eq:replace}
+ P_X^0\ \simeq\ \bigotimes_{i\ {\rm selected}}\Exp(w_i)\ \otimes G_X .
+\end{equation}
+Here and below $\simeq$ denotes an $o(1)$ error. The dependence of $G_X$
+on the selected list is implicit. It is the Gibbs law \eqref{eq:path} on
+the remaining paths, with rates $1+p$ and $1+z$ for the neighbors of
+removed centers. We claim there exists a law $G_Y$ computable from the
+photo with $\E\|G_X-G_Y\|_{\TV}=o(1)$.
+
+Use the measured gaps clipped to $[0,1]$, including walls. Form the
+remaining private rates and interaction coefficients as above, bounding
+private rates below by $H/(2A)$. On observable failures use any decoder.
+With probability $1-o(1)$ no wall rate is below $H/A$. All other
+retained private rates before and after perturbation are at least
+$H/(2A)$ and comparable to each other. This uses the measured cutoff for
+retained ordinary rates and the rate correction for neighbors. Clip and
+interpolate the coefficients linearly between the two laws.
+
+We give details of the uniform variance estimate needed here. With
+probability $1-o(1)$ every run of $C\log L$ consecutive cars contains
+a pair with gap in $[.4,.6]$. Indeed in independent length-seven tiles
+of the start domain require the first two attempts in small intervals
+about offsets $2$ and $3.5$ respectively. They are accepted regardless
+of the exterior and no car can fit between them. A union bound on runs
+of failed tiles proves the assertion, since starts are at least one apart.
+Neither member of such a pair is selected for large $L$. Along every
+remaining path, each sufficiently long block of $C\log L$ sites therefore
+contains a private rate at least $.3$, throughout interpolation.
+
+Write the changing energy (negative log unnormalized density) as $D_u$,
+$0\le u\le1$, with coefficients $a_j$ on $t_j$ and $b_j\in[0,1]$ on
+$\min(t_j,t_{j+1})$ at retained edges. The law along a path is Markov.
+Given the preceding time $l$, its next time $v$ has density proportional
+to $e^{-b\min(l,v)}$ against a probability $\rho$ proportional to
+$e^{-a v}$ times a decreasing right message. The message is decreasing
+by direct integration of the next edge. The kernel dominates the common
+measure $e^{-v}\rho(dv)$ of mass at least $a/(1+a)$ since $\rho$ is
+stochastically bounded by $\Exp(a)$. Coupling from left to right therefore
+gives probability at most $C\exp(-c_1 n/\log L)$ of still differing
+after $n$ steps, uniformly in the initial states and in $u$.
+
+Assign each term of $\dot D_u$ to its left site, or its own site for a
+private term, calling the local function $Z_j$. If $a_j^0$ is the original
+retained private rate and $e_j$ is the sum of absolute position errors
+within two indices of $j$, then $|Z_j|\le C e_j t_j$. The fourth moment
+norm under the interpolating law is bounded by $C e_j/a_j^0$ by exponential
+domination. For sites $i<j$ start an independent marginal state at $i+1$
+and couple its future with the original chain. The copied $Z_j$ is
+independent of the past through $i+1$, and differs only on coupling
+failure up to $j$. H\"older with exponents $4,4,2$ bounds the covariance
+by $C(e_i/a_i^0)(e_j/a_j^0)\exp(-c_2(j-i)/\log L)$, with the adjacent
+case covered by Cauchy--Schwarz. Different paths are independent. Hence
+\[
+ \operatorname{Var}_u(\dot D_u)
+ \le C(1+\log L)\sum_j e_j^2/(a_j^0)^2.
+\]
+On the good event the sum is at most
+$C\sum_{w_j\ge H/(2A)} e_j^2/w_j^2+C\sum_j e_j^2$.
+The expectation is $O(d^2 A^2/H+Ld^2)$ by \eqref{eq:count},
+the uniform bin error bound or independence and finite second moment.
+Differentiation of the normalized density subtracts the mean score, so
+the TV distance is at most $\tfrac12\int_0^1
+\sqrt{\operatorname{Var}_u(\dot D_u)}\,du$. Differentiation is justified
+on each finite path by the positive rate lower bound. This proves the
+claim, with bad events charged at most their probability.
+
+\subsection{Optimal decoders}
+
+A common known probability factor can be dropped for either loss by
+projection and restored by taking its product with the proposed action.
+Thus \eqref{eq:replace}, the stability claim and censoring leave only
+the selected clocks to be inferred. Indeed censoring contracts TV,
+and changing the target by TV error $v$ changes affinity against any
+action by at most $\sqrt{2v}$ by Cauchy--Schwarz. Now use both parts of
+Lemma~\ref{lem:local} on the remaining bounded decision problem. The
+action depends only on the marks in the Poisson window, up to relabeling.
+The truncation coupling of Section~\ref{sec:decide} applies to the joint
+law of rates and marks.
+
+For a random target density $p$ with known conditional distribution, the
+largest mean affinity with a chosen density is $\|\E\sqrt p\|_2$, attained
+by normalizing $(\E\sqrt p)^2$. This is Cauchy--Schwarz, also the
+$\alpha=0$ predictive rule of \cite{CG,MO}. A singular part of the action
+cannot help. Use Lebesgue measure plus the unit cemetery atom per clock.
+Independence gives a product of the norms $h_q(y)$ in \eqref{eq:J},
+with $q=db$. The Poisson product formula now gives \eqref{eq:history}
+on the observed window.
+
+For completeness, for $M>2$ the omitted integral over $a(y)>M$ is $o(1)$
+uniformly in $q$ and, for bins, uniformly in phase. Use the feasible
+clock rate $\max(1,a(y))$ in place of the optimal action. Censoring
+increases affinity. For $s>M/2$ the loss is bounded by
+\[
+ 1-\frac{2\sqrt{s a(y)}}{s+a(y)}
+ =\frac{(\sqrt s-\sqrt{a(y)})^2}{s+a(y)}
+ \le (a(y)-s)^2/s^2 .
+\]
+The integrated cost is $O(1/M)$ by the second moment. For $s\le M/2$
+the crossing cost is at most $(M/2)\PP(Z'>M/2)$ with $Z'$ as above.
+On the remaining finite measured window use dominated convergence for
+$q$ and the phase, choosing endpoints off bin atoms. For a vanishing
+mark mass the contribution is bounded by the mass itself. These arguments
+give finiteness and continuity of $J$, including phase relabeling.
+Strict positivity follows from the two-interval ambiguity in
+Section~\ref{sec:decide}, since distinct rates have affinity below one at
+any finite cutoff. Taking $M=H/\lambda$ finishes the proof for affinity.
+
+Here is also an exact variational prescription for the limiting TV risk.
+On the Poisson window $a(y)\le M$, let $p_{\mathbf s}$ be the product
+density of clocks of rates $s_i$ censored at $q$, and $\nu$ the product
+reference measure just used. Set
+\begin{equation}\label{eq:TV}
+ D(\lambda,q)=\lim_{M\to\infty}\E_{\mathcal Y}
+ \inf_{\substack{f\ge0\\\int f\,d\nu=1}}
+ \frac12\int \E_{\mathbf s\mid\mathcal Y}
+             |p_{\mathbf s}(v)-f(v)|\,\nu(dv).
+\end{equation}
+Use zero loss for no marks. A countable dense family in each $L^1$
+suffices, giving measurable near-minimizers. The values increase by
+projection and independence. Extending a finite action by the optimal
+affinity action on the additional marks costs at most the square root of
+twice $\lambda$ times the preceding tail bound. This follows from the
+triangle inequality and $\|P-Q\|_{\TV}\le\sqrt{1-\Aff(P,Q)^2}$.
+Consequently $\D_L(b)=D(\lambda,db)+o(1)$ for bounded $\lambda$,
+uniformly in $b$. The other inequality in Theorem~\ref{thm:all} follows
+from $1-\Aff\le\mathrm{TV}$, and the upper bound uses Jensen.
+
+
+\subsection{When the best action reports an empty history}
+
+We prove \eqref{eq:blank} without specifying the channel. Suppose
+$S_L\to0$. For any fixed $B$, even a randomized $Y$-based choice $J_0$
+has
+\begin{equation}\label{eq:diffuse}
+ \sup_{J_0}\PP(r_{J_0}\le B)\ \longrightarrow\ 0 .
+\end{equation}
+In fact choose $u>0$ fixed. Except on a layout event of probability
+$O(1/u)$, $\sum_j e^{-u r_j}\le 1/2$ by \eqref{eq:count}.
+Modify the exact density at all centers with $r_i\le B$ by peak
+replacement, on the high probability event of their separation.
+The mean TV error is $o(1)$. The remaining rates have only increased.
+In this law any such $i$ has chance at least $e^{-uB}/2$ to be last,
+by requiring $T_i>Au$ and all other times below $Au$, using independence
+from the remaining vector and a union bound. Thus the limsup in
+\eqref{eq:diffuse} is $O(1/u)$ for every fixed $u$.
+
+Use the partition of histories into empty and nonempty, and split the
+latter by the last index. The true probability of a last index with
+$r_i>B$ has expectation tending to zero as $B\to\infty$ after $L\to\infty$,
+by the winner tail argument. For any proposed law $Q_Y$, its expected
+mass on nonempty histories with last index of rate $\le B$ tends to zero
+by \eqref{eq:diffuse}, sampling its index as a randomized decision.
+Resolve any ties deterministically. By Cauchy--Schwarz, the expected
+affinity on nonempty histories vanishes uniformly over actions, and so
+does their expected common mass there. The point mass at empty maximizes
+both remaining terms.
+
+For $0<\tau<\infty$ the conditional probability of empty history given $X$
+converges in law to
+$\prod_{r\in\mathcal R}(1-e^{-\tau r})$ for $\mathcal R$ Poisson of
+intensity $dr$, by the true-window result and the exponential tail bound.
+The mean and mean square root converge by boundedness. Their two exponents
+are $-1/\tau$ and
+\[
+ -\frac1\tau\int_0^\infty(1-\sqrt{1-e^{-v}})\dd v
+ =-\frac{2-2\log 2}{\tau}.
+\]
+Monotonicity in the cutoff covers the two endpoints. This proves
+\eqref{eq:blank}. The assertion concerns a best approximation to the
+conditional law. It does not assert that the street usually finished early.
+
+\subsection{Coarse additive errors, including atoms}
+
+Suppose $d\to0$, $Ld\to\infty$ and the error law is nonconstant.
+We show $\ach_L(0)\to0$ without a moment assumption. Grant the decoder
+the flags $\ind_{\{|E_i|\le M\}}$ for every car, where the bounded
+conditional law still has two separated positive-mass ranges. Fix a
+large $K>100(1+M)$. Select the first $m$ well-separated centers whose
+five flags are all one, whose two measured internal gaps are in
+$[Kd,2Kd]$ and whose exterior gaps are in $[.2,.7]$. Use index separation
+at least seven by greedy scanning. Throughout this argument $m$ is fixed.
+
+There are enough centers with probability tending to one. In disjoint
+length-twenty tiles force the first four proposals to be four anchors
+with successive distances near $1.45$, in
+$[2+2.9Kd,2+3.1Kd]$, and near $1.45$, respectively. For example take
+the first position in $[5,5.1]$ and both outer distances in
+$[1.44,1.46]$. This event has probability at least $c_K d$.
+All four are accepted, the exterior gaps are final and the central
+opening receives one uniform fill. With probability bounded below its
+two gaps are in $[1.2Kd,1.8Kd]$, and all five errors are bounded by $M$.
+These are independent local successes, assigning errors to proposals
+in advance. Their number tends to infinity in probability. Greedy
+separation can remove at most a fixed number per chosen center.
+
+At each selected center the true width is $O_K(d)$ and exterior gaps
+are bounded away from zero and one at every compatible completion.
+Conditional on the layout and all outside times, the probability that
+the center is a nonpeak is $O_K(d)$ uniformly. Indeed the integral on
+the nonpeak region is bounded, since the center then has rate at least
+one and both neighbors have private rates bounded below. For a lower
+bound take both neighbors in $[0,1]$ and the center above one, giving
+mass at least a constant times $1/w_i$ after removing common exterior
+terms. Peak replacement and \eqref{eq:tilt} thus apply at mean cost
+$O_K(md)$ since the exterior times have bounded conditional means.
+After granting the exact exterior, each triple has in the approximation
+the bounded independent error law tilted by $1/s$, with
+$s=w_i/d$ in $[K,5K]$. The flags and observed margins allow every
+bounded error triple, and selection depends only on the reports and flags.
+Two separated ranges of the endpoint difference therefore retain
+probability bounded below, uniformly. The affinity factor $h_0$ for
+each of the $m$ clocks is at most $1-\eps$ for a common $\eps>0$ by
+\eqref{eq:censor} and compactness.
+
+Project the target onto these $m$ labeled times. Projection can only
+increase affinity, and granting the extra data can only increase the
+optimum. The peak approximation for the target and the posterior bound
+give $\limsup\ach_L(0)\le(1-\eps)^m$. Let $m$ tend to infinity.
+This completes the full-history argument for arbitrary additive errors.
+
+
+\section{A second time transition for a finite error alphabet}\label{sec:atomic}
+
+Here is a distinction between recovery of one extreme and of a history.
+Let the common error law have finite support of size at least two. Write
+$\mathcal V$ for the support of the difference pair
+$(E_0-E_-,E_+-E_0)$ and $p_v$ for its masses. Use $w\prec v$ for
+coordinatewise weak inequality with at least one strict. Set
+\begin{align}
+ C_*&=\sum_{v\in\mathcal V}\ \sum_{w\prec v}
+      \frac{p_w}{\|v-w\|_1},\qquad
+ I_*=\int_0^\infty u(1-\sqrt{1-e^{-u}})\dd u
+     =\frac{(2-2\log 2)^2+4-\pi^2/3}{2}.
+ \label{eq:constants}
+\end{align}
+The integral follows by differentiating
+$1/a-\mathrm B(a,3/2)$ at zero and changing sign, using the gamma
+recursion and duplication identities. The coefficient $C_*$ is positive
+since $(0,0)$ and $(0,h)$ occur for some $h>0$. For fair errors in
+$\{0,1\}$ it equals $3/2$.
+
+\begin{thm}[Discrete errors]\label{thm:atomic}
+Let $d\to0$ and $\lambda\to\infty$. Then $S_L\to S_0$, despite strict
+loss at fixed positive $\lambda$. Suppose in addition that
+\begin{equation}\label{eq:slow}
+ (1+\lambda)^2(1+\log L)^{10}=o(L).
+\end{equation}
+If $b/(A/\sqrt\lambda)\to z\in[0,\infty]$, then
+\begin{equation}\label{eq:atomic}
+ \ach_L(b)\ \longrightarrow\ \exp(-C_* I_*/z^2),\qquad
+ \D_L(b)\ \longrightarrow\ 1-\exp(-C_*/z^2).
+\end{equation}
+The same crossover holds in the Poisson problem as $\lambda\to\infty$
+with $q/\sqrt\lambda\to z$.
+\end{thm}
+
+Thus a coarse sensor with discrete errors can recover even a growing
+late history. At the new threshold the expected count in the Poisson
+target is $\lambda/q\sim\sqrt\lambda/z$ when $0<z<\infty$. The coefficient counts \emph{ordered}
+possibilities for a false correction. It can change discontinuously when a vertex disappears.
+
+\begin{proof}
+First, at every interior triple subtract every possible difference vector
+from the observed pair in sensor units. Retain corrections lying in
+$[0,B]^2$ in $A$ units. The true pair is present if $r\le B$. For a
+wrong correction with true error $v$ and proposed error $w$, the true
+scaled gaps must lie in a translated square of side $B$. In the positive
+quadrant their sum is then at least $\lambda\|v-w\|_\infty-B$.
+By \eqref{eq:run} the expected number of such false positives away from
+the ends is at most
+\[
+ C_B\left(\frac{1}{1+\lambda\|v-w\|_\infty}
+                  +\frac{(1+\log L)^2}{L}\right).
+\]
+For the logarithmic factors the largest integrals are next to zero.
+Ignore a fixed end strip using measured positions, losing any true small
+rate there with probability $o(1)$. Summing over the finite list, the
+smallest corrected sum agrees with the exact minimum with high probability
+as $L$ and then $B$ increase. Data processing gives the upper bound.
+The argument also works for bounded countable atomic laws by using a
+finite list covering arbitrarily high probability, dominated convergence
+for each proposed correction and fresh errors at the exact minimum.
+
+For the rest take $0<z<\infty$. Use the growing window
+$H=C(1+\lambda)(1+\log L)^2$. By \eqref{eq:slow},
+Lemma~\ref{lem:local} applies with vanishing error. Outside the selected
+set the probability of any time above $b$ is $o(1)$ by \eqref{eq:count},
+since $bH/A$ is at least a constant times $\sqrt\lambda(1+\log L)^2$.
+Wall cars with small rates cost $O(H/L)$. The same tail estimate
+applies to the Poisson problem. Thus the peak replacement for selected
+clocks alone, followed by the conditional and multiset assertions,
+transfers either optimal value to the Poisson experiment.
+
+In observed coordinates the intensity contributed by vertex $v$ is
+\[
+ \lambda p_v\,\frac{\ind_{\{y_1>v_1,\ y_2>v_2\}}}{\|y-v\|_1}\dd y.
+\]
+Choose $\eta>0$ smaller than a quarter of the smallest positive coordinate
+difference in the finite list. Retain disjoint triangles $y=v+(x_1,x_2)$,
+$x_i>0$, $s=x_1+x_2<\eta$. Rates from outside these triangles, or from a
+vertex other than the triangle's own vertex, have sensor width at least
+$\eta$. Replace all their clocks by the cemetery atom at mean TV cost
+at most $\lambda e^{-q\eta}/q=o(1)$, by integration in the true width.
+Inside the triangle the other admissible vertices are exactly $w\prec v$.
+Their density relative to $\lambda\dd y$ is
+\[
+ R_v(s)=\sum_{w\prec v}\frac{p_w}{s+\|v-w\|_1}.
+\]
+After integrating the split, the observed intensity and the posterior
+probability of a competing vertex are
+\[
+ \lambda(p_v+s R_v(s))\dd s,\qquad
+ e_v(s)=\frac{s R_v(s)}{p_v+s R_v(s)}=O(s).
+\]
+Given the observed points these alternatives are independent. A target
+coordinate is the censored clock of rate $s$ with probability $1-e_v(s)$,
+and the empty atom with probability $e_v(s)$.
+
+The one-point optimal affinity is therefore
+\[
+ \left[1-2e_v(s)(1-e_v(s))(1-\sqrt{1-e^{-qs}})\right]^{1/2}.
+\]
+Multiply using the Poisson formula. The negative log of the optimal mean
+affinity is
+\[
+ \lambda\sum_v\int_0^\eta
+       (sR_v(0)+O(s^2))(1-\sqrt{1-e^{-qs}})\dd s
+   \ \longrightarrow\ C_* I_*/z^2 .
+\]
+The error is $O(\lambda/q^3)$ plus an exponentially small tail.
+
+
+For TV, use as reference action $P$ the product keeping every triangle's
+own clock. For each realized set of alternative vertices the target is
+$P$ conditioned on all those coordinates being empty. Its common mass
+with $P$ is the probability under $P$ of that conditioning event.
+Averaging over the alternatives and the Poisson points gives
+\[
+ \exp\left[-\lambda\sum_v\int_0^\eta
+                sR_v(s)e^{-qs}\dd s\right]\longrightarrow
+                  \rho:=\exp(-C_*/z^2).
+\]
+For an arbitrary history $h$ define
+\[
+ W(h)=\prod_{i:\,h_i\ {\rm nonempty}}(1-e_i),\qquad e_i=e_{v_i}(s_i).
+\]
+This is the conditional probability that none of
+these positions is forced empty by an alternative. For any proposed $Q$
+the expected common mass restricted to $W\le\rho+\eps$ is at most
+$\int_{\{W\le\rho+\eps\}} W\,dQ\le\rho+\eps$, by support alone,
+conditional on the marks. On the complement bound by the expected target
+mass. Under the target averaged over all randomness, nonempty sites have
+Poisson intensity $\lambda p_v e^{-qs}ds$ in each triangle. Thus
+$\log W$ has mean $-\lambda C_*/q^2+o(1)$ and variance
+$O(\lambda/q^3)$ by $\log(1-e_v(s))=-sR_v(0)/p_v+O(s^2)$.
+The complement contributes $o(1)$. Letting $\eps\downarrow0$ proves
+optimality. Censoring more times can only improve either optimal value
+in its favorable direction, giving the endpoint claims by squeezing.
+\end{proof}
+
+\paragraph{A random limit behind the two losses.}
+In the reduced experiment the reference action achieves both optima
+asymptotically. Its common mass with the target is
+$\prod_i(1-e^{-q s_i})$ over the actual alternative sites, and its
+affinity is the square root of that product. The rescaled alternative
+sites $u=qs$ are Poisson with intensity
+$(\lambda/q^2)u\sum_v R_v(u/q)\dd u$ on $(0,q\eta)$. Hence the
+random common mass converges in law to
+\[
+ \prod_{u\in\Pi}(1-e^{-u}),\qquad
+ \Pi\ \text{Poisson with intensity}\ (C_*/z^2)u\dd u .
+\]
+Indeed the intensity converges on compact intervals and the log tail is
+controlled by the integrability of $u|\log(1-e^{-u})|$. The mean and
+the mean square root give both constants. The reductions in mean TV
+transfer these conclusions about the action to the street by choosing
+the corresponding product on the observed triangles, with empty
+coordinates elsewhere.
+
+\begin{cor}[Two thresholds as a sensor becomes reliable]\label{cor:levels}
+For Bernoulli$(p)$ errors with fixed $0<p<1$,
+$C_*=2(p^2-p+1)$, whereas $C_*=0$ at both deterministic endpoints.
+Let $p\to0$ in the regime of Theorem~\ref{thm:atomic} with $0<z<\infty$.
+Define for $\beta>0$
+\[
+ F(\beta)=\int_0^\infty(\beta+u)
+ \left[1-\sqrt{1-\frac{2\beta u}{(\beta+u)^2}
+                       (1-\sqrt{1-e^{-u}})}\right]\dd u ,
+ \qquad F(0)=0,\quad F(\infty)=I_* .
+\]
+If $qp\to\beta_1$ and $qp^2\to\beta_2$ in $[0,\infty]$, then
+\begin{equation}\label{eq:levels}
+ -\log\ach_L(b)\longrightarrow
+    [F(\beta_1)+F(\beta_2)]/z^2,\qquad q=db .
+\end{equation}
+In particular, for $p=\lambda^{-a}$ with $a>0$ the limiting exponent
+in units $I_*/z^2$ is zero for $a>1/2$, one for $1/4<a<1/2$, and two
+for $0<a<1/4$. The boundaries have the intermediate values in
+\eqref{eq:levels}.
+\end{cor}
+
+\begin{proof}
+The difference pairs are $(0,0)$ and the six nonzero integer pairs with
+both coordinates and their sum in $[-1,1]$. Sum \eqref{eq:constants}
+with the eight triple probabilities to get the polynomial.
+The triangle reduction is uniform in the masses since the support is fixed.
+Use the exact one-point affinity before its expansion. After $u=qs$,
+the contribution of $v$ to the negative log, apart from the factor
+$\lambda/q^2$, has the integrand in $F$ with $\beta=q p_v$ and
+each occurrence of $u$ outside $e^{-u}$ replaced by $uR_v(u/q)$.
+By rationalizing it is bounded by $C u e^{-u}$, uniformly in $\beta$,
+including by continuity at zero. Only $(0,1)$ and $(1,0)$ have
+$R_v(0)$ tending to a positive number, in both cases one, due to the
+origin vertex. Their own masses are $p(1-p)^2$ and $p^2(1-p)$.
+Dominated convergence proves the assertion. For finite positive $\beta$
+the value is strictly between zero and $I_*$, since for
+$t=\beta/(\beta+u)$ and $f=1-\sqrt{1-e^{-u}}$ one has
+$1-\sqrt{1-2t(1-t)f}<(1-t)f$ for $u>0$ by squaring.
+\end{proof}
+
+Thus two small probabilities with different powers of the same physical
+error frequency become visible at different resolutions. Recovering the
+last identity alone would miss both transitions.
+
+\begin{thm}[Arbitrarily many transitions with one control parameter]\label{thm:many}
+Fix a finite alphabet $\mathcal H$ of nonnegative error sizes containing
+zero and at least one positive value. Use the one-parameter law
+\[
+ \PP(E=h)=\frac{\lambda^{-a h}}{\sum_{k\in\mathcal H}\lambda^{-a k}},
+ \qquad a>0 .
+\]
+At $b\sim zA/\sqrt\lambda$, $0<z<\infty$, under \eqref{eq:slow}
+with $\lambda\to\infty$, the limiting negative log optimal mean affinity
+is a step function of $a$, with specified values at its jumps.
+For each nonzero consecutive difference pair $v\ge0$ in the alphabet
+let $D_v$ be the minimum sum of a realizing triple, and $l_v=v_1+v_2$.
+The limit is
+\begin{equation}\label{eq:steps}
+ \frac1{z^2}\sum_{v\ge0,\,v\ne0}\frac1{l_v}
+ \begin{cases}
+ I_* & aD_v<1/2,\\
+ F(z l_v)& aD_v=1/2,\\
+ 0 & aD_v>1/2 .
+ \end{cases}
+\end{equation}
+There is exactly one jump for each distinct $D_v$.
+Among all such alphabets of size $n\ge2$, the sharp maximum number
+of jumps is
+\[
+ \boxed{\binom{n+2}{3}-n}.
+\]
+It is attained by $\{0,1,3,9,\ldots,3^{n-2}\}$. The results hold also
+in the Poisson experiment without the growth condition.
+\end{thm}
+
+\begin{proof}
+Keep the finite-alphabet reduction. The only nonvanishing difference
+mass in the limit is at the origin. Thus $R_v(u/q)$ tends to $1/l_v$
+for $v\ge0$, $v\ne0$, and to zero otherwise. The minimum-sum triple
+is unique for a fixed pair, since all realizations differ by a common
+translation. In particular $p_v\sim\lambda^{-aD_v}$.
+Use the rationalized integrand from Corollary~\ref{cor:levels}, bounded
+uniformly by $Cu e^{-u}$. When the competing density tends to $1/l_v$,
+factor it out by homogeneity. The effective argument of $F$ is then
+the limit of $l_v q p_v$. This gives \eqref{eq:steps}. All jumps are
+in the same direction and have positive size. The same proof gives
+the profile $F(zl_v e^{-xD_v})$ at a boundary approached by
+$a=1/(2D_v)+x/\log\lambda$.
+
+There are only $\binom{n+2}3-n$ nonconstant nondecreasing triples,
+by choosing a multiset of size three and removing the constants.
+For the displayed alphabet every positive distance is unique.
+Indeed a difference between two powers has form $3^i(3^k-1)$ with
+$k>0$, and the factor in parentheses is greater than one and not divisible
+by three. This identifies both powers and distinguishes distances from
+zero. Hence a nonzero consecutive difference determines the corresponding
+two entries, and the other difference then determines the whole triple.
+Also each ternary digit in the triple sum is a multiplicity of at most
+two. The sum recovers all positive entries and the number of zeros.
+Every eligible triple therefore yields a different pair and a different
+cost. This proves sharpness.
+\end{proof}
+
+In this example the error frequency tends to zero for every $a>0$.
+At the same time the best possible fidelity can cross any prescribed
+\emph{number} of distinct thresholds by increasing $a$. With just
+four possible errors, the 16 jumps are caused by the different
+ways that a rare triple of errors can imitate a tiny opening.
+
+\begin{cor}[TV away from the boundaries]
+Under the assumptions of Theorem~\ref{thm:many}, if $aD_v\ne1/2$
+for all eligible pairs, then
+\[
+ 1-\D_L(b)\ \longrightarrow\
+ \exp\left[-\frac1{z^2}\sum_{v\ge0,\,v\ne0:\ aD_v<1/2}\frac1{l_v}\right].
+\]
+\end{cor}
+
+\begin{proof}
+For $qp_v\to0$ use the empty action in that triangle. The omitted
+nonempty probability is at most $\lambda p_v/q=o(1)$.
+When $R_v(0)\to0$, using the triangle's own clock costs at most
+$\lambda R_v(0)/q^2=o(1)$ in mean TV. For the rest use the reference
+action and proof of \eqref{eq:atomic}. In the variable $u=qs$ the
+nonempty-site intensity is $(\lambda/q^2)q p_v e^{-u}du$ and
+$-\log(1-e_v)=\log(1+uR_v(u/q)/(q p_v))$.
+Since $q p_v\to\infty$, dominated convergence gives the asserted mean
+of $\log W$ and the variance is $O(1/(q p_v))$ per triangle. Projection
+gives the upper bound on common mass even if the other marks are used,
+by independence. Taking products restores the remaining coordinates.
+\end{proof}
+
+\begin{thm}[Finite support is characterized by recovery]\label{thm:infinite}
+For a \emph{fixed bounded} additive error law, $q/\sqrt\lambda\to z$
+with $0<z<\infty$, $\lambda\to\infty$ and \eqref{eq:slow}, the limiting
+optimal affinity is positive if and only if the support is finite.
+Otherwise the TV error tends to one. This equivalence also holds in
+the Poisson experiment without \eqref{eq:slow}.
+\end{thm}
+
+\begin{proof}
+The finite direction includes constant errors. For the converse,
+transfer first to the Poisson experiment, valid as in the proof of
+Theorem~\ref{thm:atomic} before any use of finiteness. Let $D$ bound
+the diameter of the support. Choose an accumulation point and a
+different support point. In one of $E_+$ and $-E_-$ there is then a
+fixed interval of positive mass $a_0$ with infinitely many support
+points strictly above it at positive distance. Use that signed error.
+For any fixed $m$ take another $m-1$ disjoint intervals of positive mass
+above the first, all separated. Write $\rho$ for the total mass and
+$p_i$ for the normalized masses.
+
+Reveal the other two errors, membership in the union, and the full error
+outside it. Inside the union generate the signed error by an interval
+index with probabilities $p_i$ and an independent uniform $U$, using
+the corresponding conditional quantile $f_i(U)$. Reveal $U$, hiding
+the index. This is legitimate extra information for every law, including
+atoms. After subtracting known shifts the remaining possibilities are
+ordered shifts on a single coordinate. Conditional on $U$ their minimum
+separation is uniformly positive. The triangle calculation applies to
+these shifts directly. Thinning and integrating over the revealed uniform
+variable gives negative log optimal affinity in this easier experiment
+tending to
+\[
+ \frac{\rho I_*}{z^2}\int_0^1\sum_{i<j}
+          \frac{p_i}{f_j(u)-f_i(u)}\dd u
+ \ \ge\ \frac{a_0 I_*(m-1)}{Dz^2}.
+\]
+Take $m$ arbitrarily large after the limit. This proves the assertion.
+\end{proof}
+
+For example a bounded countably infinite atomic law restores $S_0$
+for the last identity but loses the history completely at this same
+cutoff. The supplementary note on infinite support further shows that
+for \emph{any} prescribed intermediate schedule
+$\sqrt\lambda\ll q\ll\lambda$ (both ratios strict in order), one bounded
+singular continuous law can have both zero and one as subsequential
+optimal affinities. It also derives the family of optimal power
+affinities of orders strictly between zero and one for finite alphabets.
+
+The distinction between density and atoms is essential. The accompanying
+independent audit also constructs a bounded atomless singular distribution
+with two distinct subsequential last-identity limits. No classification
+of all singular laws is assumed here.
+
+
+\section{The alignment effect}\label{sec:phase}
+
+Write
+\[
+ j=\lfloor2\theta\rfloor,\qquad \ell=1-\{2\theta\},\qquad
+ G(v)=(1-e^{-v})/v,\quad G(0)=1 .
+\]
+Here braces denote the fractional part. As a function of $\theta$ the
+quantity $\ell$ jumps back to one when $2\theta$ is integral.
+
+\begin{thm}[A sharp grid law]\label{thm:grid}
+Uniformly over phase, as $\lambda\to\infty$,
+\begin{equation}\label{eq:envelope}
+ \win(\lambda,\theta)=\ell G(\lambda\ell^2/2)+O(\lambda^{-1}).
+\end{equation}
+For each fixed phase, $\win(\lambda,\theta)\sim 2/(\lambda\ell)$.
+For a uniform phase, averaging the optimal values gives
+$\int_0^1\win(\lambda,\theta)d\theta\sim(\log\lambda)/\lambda$.
+In contrast the optimal tuning gives
+\[
+ \sup_\theta\win(\lambda,\theta)=
+ \frac{2(1-e^{-x_*^2/2})}{x_*\sqrt\lambda}+O(1/\lambda),
+ \qquad e^{x_*^2/2}=1+x_*^2,\quad x_*>0 .
+\]
+The leading optimum is attained along a phase sequence precisely when
+$\sqrt\lambda\ell\to x_*=1.585201065\ldots$. The coefficient is
+$0.902512468\ldots$.
+\end{thm}
+
+\begin{proof}
+The smallest possible sum $m+n$ is $j$. Conditional on $r$ its probability
+is $p(r)=(\ell-r/\lambda)_+$ by \eqref{eq:grid}. For $j=0$ this is
+a single mark. For $j=1$ the two marks are equiprobable by reflection of
+the three positions, so their clock posteriors agree. The class count is
+Poisson with mean $D=\lambda\ell^2/2$. Choose uniformly from this class
+if present, scoring zero otherwise. Given the true winning point $(r,t)$
+the other points are Poisson with clocks below $t$. The mean remaining
+class size is $D-\int_0^\infty p(v)e^{-vt}dv$. Averaging the reciprocal
+of one plus a Poisson count gives success
+\begin{equation}\label{eq:low}
+ \E_{r,t}\left[p(r)\,G\left(D-\int_0^\infty p(v)e^{-vt}dv\right)\right]
+\end{equation}
+under \eqref{eq:winner}. Replacing the outer $p$ by $\ell$ costs at most
+$2/\lambda$. The correction to $D$ is at most $\ell/t$.
+For $D\le1$ use $|G'|\le1/2$ and $\E(1/t)=1$ to pay at most
+$\ell^2/2$. For $D>1$ and $\ell/t\le D/2$ pay at most
+$4\ell^2/D^2$ in expectation by the derivative bound on $[D/2,D]$.
+The complementary cost is at most $\ell e^{-D/(2\ell)}$.
+All are $O(1/\lambda)$.
+
+For the upper bound the optimal score is at most the best score in
+this class (zero when empty) plus the best outside it. The probability
+of a winner with either increment at least two is at most
+$\E r/\lambda=2/\lambda$ by a union bound on the two uniform starting
+phases given the split. The remaining outside marks have Poisson counts
+of means uniformly at least $c_0\lambda$ for some $c_0>0$.
+For $(1,1)$ choose phases of the three positions in small intervals
+around $.1,.5,.9$ respectively. The two true gaps in sensor units,
+$1-\theta$ plus successive phase differences, are positive and their
+sum bounded above. The density in these phase coordinates is $\lambda/s$.
+For $(0,1)$ outside the minimum class one has $\theta<1/2$ and can
+use $.05,.75,.9$, with reflection for $(1,0)$. Each member of a
+class of size $n>0$ scores at most $1/n$, whose expectation with
+zero at absence is $O(1/\lambda)$ here. This proves \eqref{eq:envelope}.
+
+
+The uniform additive error does not by itself give the fixed-phase
+constant. Fix $\theta$. Only finitely many marks have support reaching
+$s=0$, and the other marks have a common positive lower bound on $s$
+by the floor inequalities. A winner from the latter costs $o(1/\lambda)$
+by the tail of $r$ in \eqref{eq:winner}, a product of gamma variables.
+For each of the finitely many marks $i$ put $p_i(s)=K_s(\{i\})$,
+$\mu_i=\int p_i(s)ds>0$. Conditional on the count $N_i$ its maximum
+in $T/A$ units has distribution at $t>0$
+\[
+ \left(1-\frac{1}{\mu_i}\int_0^\infty p_i(s)e^{-\lambda st}\dd s\right)^{N_i}
+ \ \longrightarrow\ e^{-p_i(0+)/t}
+\]
+in probability since $N_i/\lambda\to\mu_i$. The right limits follow
+by dominated convergence over the phase and split. The maxima are
+conditionally independent. A zero coefficient gives a point mass at zero,
+and the positive coefficients sum to one. Thus each class wins the
+restricted race with conditional probability tending to $p_i(0+)$,
+by exponential competition in reciprocal times. The per-member score
+multiplied by $\lambda$ tends to $p_i(0+)/\mu_i$, also in mean by
+exponential concentration of the counts. Changing back to the full
+race costs at most the excluded winning probability before multiplication.
+
+For the lowest class the ratio is $2/\ell$. All remaining positive
+coefficients are in the next sum. For $0<s<\ell/2$ no increment exceeds
+one, and the total probability of the next sum is $1-\ell+s$.
+It is shared equally by reflection when $j=0$ and goes entirely to
+$(1,1)$ when $j=1$. Hence any next mark of positive coefficient has
+$\mu_i>(\ell/2)p_i(0+)$. This proves the fixed-phase equivalent.
+
+Finally $\ell$ is uniform on $(0,1)$ under a uniform phase. Integrating
+\eqref{eq:envelope} gives the stated logarithm by $v=\lambda\ell^2/2$.
+Maximization reduces to the function
+$2(1-e^{-x^2/2})/x$ of $x=\sqrt\lambda\ell$. It vanishes at both ends
+and has the unique positive maximizer stated, by differentiation and
+strict convexity of $e^{u/2}-1-u$. This proves necessity as well as
+sufficiency of the tuning.
+\end{proof}
+
+\paragraph{From the experiment to a coarser camera.}
+Equation~\eqref{eq:transfer} transfers these equivalents along
+$(1+\lambda)^3(1+\log L)^{10}=o(L)$. For instance let
+$k_L=\lfloor L^{4/5}\rfloor$, $d_1=1/k_L$, $\lambda_1=A d_1$,
+$\theta_L=(1-x_*/\sqrt{\lambda_1})/2$ and
+$d_2=1/(k_L-1+\theta_L)$. Then $d_2>d_1$, $d_2/d_1\to1$ and the
+ratio of optimal successes grows like $0.451256\ldots\sqrt{\lambda_1}$.
+This is a nonnested comparison. A finer grid whose bins partition the
+coarser ones can always emulate the latter. Indeed if $\lambda\to\infty$
+at \emph{any} speed, subdivide every bin into $n\sim\lambda/B$ equal
+bins for fixed $B>0$. The original success is at most the finer success.
+Its limsup is bounded by $\sup_\theta\win(B,\theta)$, which tends to
+zero as $B\to\infty$. This finishes Theorem~\ref{thm:last} for bins.
+
+
+\paragraph{The split changes whole-history recovery.}
+The phases $0$ and $1/2$ have identical conditional laws of the corrected
+sum $m+n-2\theta$ for every $s$, by \eqref{eq:grid}.
+Nevertheless, a second rational certificate gives the following
+enclosures for the uncensored coefficient of \eqref{eq:history}.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Phase & Lower bound for $J(0)$ & Upper bound for $J(0)$\\\midrule
+$0$ & .08685056 & .08811873\\
+$1/2$ & .08456436 & .08584909\\
+$3/4$ & .08400511 & .08533006\\\bottomrule
+\end{tabular}
+\end{center}
+The exponent at $0$ exceeds the one at $1/2$ by at least $.00100147$.
+In particular the optimal affinity is strictly larger at the half phase
+for every fixed $\lambda>0$. The common outer-span likelihood alone
+cannot explain it.
+
+Here are the error bounds for \texttt{checks/affinity\_bound.py}.
+For a mark $(i,j)$ let $p(s)$ be its probability at $s$,
+$P(x)=(x_+^2-(x-1)_+^2)/2$, $f=i+j-2\theta-s$,
+$l=\max(0,f)$, $r=\min(1,1+f)$. Integrating the allowed first gap
+over the phase gives zero for $r\le l$, and otherwise
+\[
+ sp(s)=[P(v+\theta-i+s)-P(v+\theta-i)]_{v=l}^{r}.
+\]
+Thus $sp(s)$ is quadratic or lower on every quarter interval for
+the three phases, since every nonconstant argument has slope $\pm1$
+and quarter-integral intercept. Its coefficients are recovered by
+interpolation. The mark's contribution is
+\[
+ \int p(s)ds-
+ \left(\iint\frac{2\sqrt{st}}{s+t}p(s)p(t)\dd s\dd t\right)^{1/2}.
+\]
+Integrate the first term by polynomials and logarithms, bounding
+$\log(y/x)$ by 25 terms of $2\operatorname{atanh}((y-x)/(y+x))$
+and the geometric remainder. On a rectangle with $0<a\le s+t\le b$,
+bound $1/(s+t)$ below by its midpoint tangent and above by its secant,
+respectively
+\[
+ \frac{4(a+b-s-t)}{(a+b)^2},\qquad \frac{a+b-s-t}{ab}.
+\]
+Only integrals of $s^{1/2}p(s)$ and $s^{3/2}p(s)$ are then needed.
+Their primitives are square roots times polynomials. Use integer square
+roots and outward rounding, with moment units $2^{-64}$.
+Cells have width $1/64$, refined dyadically at zero. The origin
+square of side $2^{-24}$ contributes between zero and its area.
+Reflections have the same likelihood, and all pairs with both increments
+at least two and a fixed sum have the same likelihood.
+
+For sums above 48, $s\ge48-2\theta$. The proxy rate $a(y)$ has
+mean square error at most $1/4$ at each $s$ since the rounding of the
+span is unbiased and supported on two consecutive integers. The
+denominator in the uncensored affinity loss bound in
+Section~\ref{sec:gibbs} is at least $8(s-1)^2$. This caps the entire
+missing contribution at $1/[32(47-2\theta)]$. The displayed enclosures
+include this tail.
+
+\paragraph{A fixed priority rule can fail.}
+At $\theta=.961$ take $A_1=(1,1)$ and $B_1=(0,2)$.
+When these are the only two candidates, the second wins with probability
+in $[.5019312,.5019313]$. With two copies of $A_1$ and one of $B_1$,
+the latter wins with probability in $[.3313553,.3313584]$, below $1/3$.
+These certified inequalities also rule out a fixed order on marks
+in the infinite experiment. Require the stated counts and no other
+marks up to a large finite sum cutoff. This has positive probability.
+The remaining independent tail has probability tending to zero of
+beating the finite group as the cutoff increases, by first bounding
+the group maximum away from zero. Thus there are positive-probability
+configurations with arbitrarily small conditional tail influence.
+The strict preferences persist. In particular a rule retaining only the
+sum cannot always be optimal.
+
+Here are details of the enclosure in \texttt{checks/reversal.py}.
+Write $e=.039$, $R=1+2e$. For the three bin phases, fix the first
+at $l$ and the last at $l+s-2e$. Then
+$l\in[0,1]\cap[2e-s,1+2e-s]$. For $B_1$ the middle phase has available
+length $(e-l)_+$ on this interval. Call its integral $W(s)$.
+The unnormalized rate densities for $B_1,A_1$ are $W(s)/s$ and
+$(1-|s-2e|)_+-2W(s)/s$ for $s>0$ respectively, by reflection and the
+sum probability. For independent draws $b$ from the former and $a_i$
+from the latter after normalization, set $U_j=\E[b/(b+\sum_{i=1}^j a_i)]$.
+The probabilities in question are $1-U_1$ and $1-2U_1+U_2$.
+Expand the reciprocal geometrically about $(j+1)R$. Since $b\ge e$,
+the remainder in $U_j$ after 1050 terms is bounded by
+$(1-e/((j+1)R))^{1050}$. Piecewise polynomial moments, interval bounds
+on logarithms by the inverse hyperbolic tangent series and outward
+rounding of rational convolutions give the displayed brackets. The
+independent observation audit provides a second, asymptotic reversal
+and a positive ordering result at $\theta=0$.
+
+
+\section{Smooth and bounded measurement errors}\label{sec:sensors}
+
+\begin{thm}\label{thm:sensors}
+In the limiting experiment, as $\lambda\to\infty$,
+\[
+ \win_{\rm normal}(\lambda)\sim\frac{\sqrt{\log\lambda}}{\lambda},
+ \qquad
+ \win_{\rm uniform}(\lambda)\sim
+ \frac{6^{2/3}\Gamma(2/3)}{3\lambda^{2/3}}
+\]
+for standard normal errors and errors uniform on any interval of length
+one respectively. The smallest observed sum attains both equivalents.
+They hold also on streets under $(1+\lambda)^3(1+\log L)^{10}=o(L)$.
+\end{thm}
+
+\begin{proof}
+Write $K_s(y)$ for the mark density, $k_0=K_0$. Insert the winning
+point of \eqref{eq:winner} at time $t$. The other marks form a Poisson
+process $\mathcal N_t$ of intensity density
+\[
+ v_t(y)=\lambda\int_0^\infty (1-e^{-\lambda st})K_s(y)\dd s .
+\]
+For any rule let $f_t(y)$ be its probability of selecting a point
+inserted at $y$ into this process. For any nonnegative $h$ and region
+$D$ the insertion formula gives
+\begin{equation}\label{eq:insert}
+ \int_D f_t(y) v_t(y) h(y)\dd y
+ \le \E\sup_{y\in\mathcal N_t\cap D} h(y),
+\end{equation}
+taking empty supremum zero. Indeed the left side counts the rule's chosen
+point on the competing process alone, weighted by $h$. We can restrict to
+$t\ge1/(3\log\lambda)$ at cost $\lambda^{-3}$. The inserted mark density
+can be replaced by $k_0$ at cost $O(1/\lambda)$ after averaging, because
+$\|K_s-k_0\|_1\le Cs$. This follows by translating the two exterior
+densities conditional on the middle error and split, using bounded
+variation. In \eqref{eq:insert} we will take $h=k_0/v_t$.
+
+Let $H_0$ and $h_0$ be the CDF and density of $E_+-E_-$ and
+$G_0(b)=\int_{-\infty}^b H_0(x)dx$. Ignoring the time restriction on
+competitors can only hurt the smallest-sum rule. Its success is at least
+\begin{equation}\label{eq:lower}
+ \int h_0(b)e^{-\lambda G_0(b)}db-O(1/\lambda).
+\end{equation}
+
+\paragraph{Gaussian case.}
+In sum and difference coordinates $B,J$ the noise is independent
+normal of variances two and six. The signal shifts $B$ by $s$ and
+$J$ by a uniform displacement in $[-s,s]$. Hence
+\[
+ K_s/k_0=e^{Bs/2-s^2/4}
+       \frac1{2s}\int_{-s}^s e^{Ju/6-u^2/12}\dd u
+ \ge e^{Bs/2-s^2/3}.
+\]
+For fixed $\eps>0$ set $a=(1+\eps)\sqrt{\log\lambda}$.
+The inserted mass on $B<-2a$ is $o(1/\lambda)$. Elsewhere
+$v_t/k_0\ge\lambda((1+o(1))/a-1/(\lambda t))$ by integration.
+Use \eqref{eq:insert} and let $\eps\downarrow0$.
+For the lower bound, as $x\to\infty$,
+$H_0(-x)\sim 2h_0(-x)/x$ and $G_0(-x)\sim 4h_0(-x)/x^2$
+by integrating the normal density. For fixed $u>0$,
+$b=G_0^{-1}(u/\lambda)\sim-2\sqrt{\log\lambda}$ and
+$h_0(b)/H_0(b)\sim\sqrt{\log\lambda}$.
+Substituting $u=\lambda G_0(b)$ in \eqref{eq:lower} and using
+Fatou's lemma proves the matching constant.
+
+
+\paragraph{Uniform case.}
+Now $k_0(a,b)=[1-\max(|a|,|b|,|a+b|)]_+$, the length of the
+admissible middle-error interval. On $a,b\le0$ write $U=1+a+b$.
+For $0<U<1$ the inserted density is $U$ and
+\[
+ v_t(U)=\lambda\int_0^U(U-s)(1-e^{-\lambda st})\dd s .
+\]
+Thus $k_0/v_t$ is decreasing in $U$. Put $\delta=\lambda^{-1/3}$
+and fix $M>1$. In the negative quadrant with $0<U<M\delta$ the
+supremum in \eqref{eq:insert} is attained by the smallest $U$ if
+present. Its expectation is
+\[
+ \int_0^{M\delta} U(1-U)
+  \exp\left[-\int_0^U(1-w)v_t(w)\dd w\right]\dd U
+ \sim\delta^2\int_0^M u e^{-u^3/6}\dd u.
+\]
+Indeed $v_t(U)=\lambda U^2/2+O(U/t)$ uniformly on the time range.
+For the lower bound $h_0(-1+U)=U$ and $G_0(-1+U)=U^3/6$
+for $0<U<1$. Hence \eqref{eq:lower} gives the full integral as
+$M\to\infty$.
+
+We check that another part of the support cannot improve the leading
+score. Put $V=1+a$, $W=1+b$, $Q=\min(U,V,W)$ where $k_0>0$.
+For $0\le s\le Q/2$, subtracting a nonnegative split of $s$ reduces
+the three lower margins by at most $Q/2$ and increases the upper
+margins, so $K_s\ge k_0/2$. For $Q\ge M\delta$ this gives
+$v_t/k_0\ge c_1\lambda Q$ by integration over $[Q/4,Q/2]$.
+Its contribution is at most $C\delta^2/M$.
+The only remaining regions are mixed signs. Take $a<0\le b$ so
+$Q=V<M\delta$. For $V<\eps\delta$ or $b<\eps$ the inserted mass is
+at most $C(\eps^2+\eps M^2)\delta^2$ since $k_0\le V$.
+Else use $V\le s\le\eps/2$ and splits with first component at most
+$V/2$. Their probability is $V/(2s)$ and the shifted density is
+at least $V/2$ for $\lambda$ large, since $b\ge\eps$ and $b\le1$.
+Thus $v_t\ge c_2\lambda V^2\log(\eps/(2V))$, giving $o(\delta^2)$
+by \eqref{eq:insert}. The reflected region has the same bound.
+Let $\eps\downarrow0$ and then $M\to\infty$. Evaluation of the
+integral proves the formula.
+
+The transfer follows from \eqref{eq:transfer} and its proof applied
+to the smallest-sum rule too. An interior minimum belongs to the window
+whenever it is nonempty. Wall labels can simply be ignored.
+\end{proof}
+
+The separate sensor audit extends the argument to densities on $[0,1]$
+of the form $x^p(1-x)^q g(x)$ with $p,q\ge0$ and positive $C^1$ factor
+$g$. Its exponent is $(p+q+2)/(p+q+3)$. It also gives the leading
+constant for densities proportional to $\exp(-|x|^p/p)$, $p\ge1$.
+Those extensions concern the Poisson experiment.
+
+
+\section{Optimal TV recovery at a jump}\label{sec:jumpTV}
+
+We complete the TV calculation for changing masses. Even at the boundary
+one may use the ordinary reference action on every vertex that was already
+active. What happens at the new vertex depends on the \emph{distribution}
+of the previous common mass. Replacing that random weight by its mean
+inside the overlap integral can change the value.
+
+Keep a fixed difference alphabet, allow the masses to vary, and suppose
+$q/\sqrt\lambda\to z\in(0,\infty)$ with $\lambda\to\infty$.
+Assume for each $v$ that $r_v=\lim R_v(0)$ exists and
+$\beta_v=\lim q p_v$ exists in $[0,\infty]$. As before the conclusions
+transfer to streets under \eqref{eq:slow} for a fixed bounded alphabet.
+Omit $r_v=0$ and $\beta_v=0$ as in the plateau proof. Call vertices with
+$\beta_v=\infty$ active, and those with $0<\beta_v<\infty$ critical.
+Let $V$ be the random product
+\[
+ V=\prod_{u\in\Pi}(1-e^{-u}),\qquad
+ \Pi\ \text{Poisson of intensity}\ z^{-2}
+              \left(\sum_{v\ {\rm active}} r_v\right)u\dd u .
+\]
+Independently for each critical vertex observe a Poisson process on
+$0<u\le M$ of intensity $z^{-2}(\beta_v+u r_v)\dd u$. Write
+$\mathcal C_M$ for these observations. At a point $(v,u)$ the target
+coordinate is the all-empty distribution with probability
+$u r_v/(\beta_v+u r_v)$, and otherwise an exponential clock of rate $u$
+censored below one. The choices are independent. Write $p$ for this
+random product density against the usual reference $\nu$, including
+the cemetery atoms. Take $V$ independent of the critical experiment.
+
+\begin{thm}[A weighted common mass]\label{thm:jumpTV}
+In this regime the limiting optimal expected common mass, equivalently
+the limit of $1-\D_L(b)$ for streets, is
+\begin{equation}\label{eq:jumpTV}
+ \lim_{M\to\infty}\E_{\mathcal C_M}
+ \sup_{\substack{g\ge0\\\int g\,d\nu=1}}
+ \E_{p,V\mid\mathcal C_M}
+      \int \min\{p(y),Vg(y)\}\,\nu(dy).
+\end{equation}
+The inner problem is concave in the density $g$. With no critical
+points its value is $\E V$. A product of the active reference and a
+near-optimal critical action achieves the limit. Arbitrary dependence
+between the two parts cannot improve it.
+\end{thm}
+
+\begin{proof}
+After the triangle reduction, critical coordinates beyond $M$ can be
+made empty at expected TV cost at most
+$\sum_{\rm critical}(\lambda/q^2)q p_v e^{-M}$.
+On each bounded window the critical experiment, including the alternative
+flags, converges in TV by convergence of its two intensity densities
+$(\lambda/q^2)q p_v$ and $(\lambda/q^2)uR_v(u/q)$. Rescale times to
+$T/b$ so the clock kernel is fixed. Thus it suffices to work at fixed
+$M$. Increasing $M$ changes the limiting value by at most the corresponding
+exponentially small tail bound, by projection and adjoining empty sites.
+
+Given the finite-system active marks, write $P$ for their reference
+product, $U$ for the random set of alternative sites, $E_U$ for the event
+that all are empty, and $a_U=P(E_U)$. The active target is
+$P$ conditioned on $E_U$. For a history $x$ sampled from $P$ define
+a random finite measure on $[0,1]$ by
+\[
+ \sigma_x=\E_{U\mid{\rm marks}}
+       \left[\frac{\ind_{E_U}(x)}{a_U}\,\delta_{a_U}\right] .
+\]
+We claim that, averaging over active marks and $x$,
+\begin{equation}\label{eq:sigma}
+ \E\sup_{c\ge0}\left|\int \min(1,ct)\,\sigma_x(dt)
+                         -\E_V\min(1,cV)\right|\ \longrightarrow\ 0.
+\end{equation}
+
+For integer $j\ge1$ the $j$th moment of $\sigma_x$ has expectation
+$\E a_U^j\to\E V^j$ by Poisson thinning. Indeed the intensity of $U$
+in $u$ coordinates is $(\lambda/q^2)uR_v(u/q)$ per active vertex,
+and $1-(1-e^{-u})^j\le j e^{-u}$. Its second moment uses two conditionally
+independent sets $U,U'$ and the expectation of
+$(a_Ua_{U'})^{j-1}a_{U\cup U'}$. At a point with $h=1-e^{-u}$ and
+alternative probability $e$, the Poisson product factor is
+\[
+ 1-2e(1-h^j)+e^2(1-2h^j+h^{2j-1}).
+\]
+The last term contributes $o(1)$ in the exponent since its bracket is
+$O_j(e^{-u})$ and the observed intensity times $e^2$ is bounded by
+$C u^2/(q p_v)$ per unit $u$. The second moment therefore tends to
+$(\E V^j)^2$. This proves concentration of all positive moments.
+The total mass has expectation one. Approximate one from below by
+$1-(1-t)^k$, a polynomial without constant term. The expected missing
+mass tends to $\E(1-V)^k$, vanishing as $k\to\infty$ since $V>0$
+almost surely. Hence the total mass converges in $L^1$ to one.
+Polynomial approximation now gives convergence in $L^1$ against each
+continuous test. For the uniform assertion, bracket the increasing family
+$\min(1,ct)$ by finitely many members and the constant one, with successive
+limit expectations arbitrarily close, using continuity and $V>0$.
+This proves \eqref{eq:sigma}.
+
+Any action can be taken to have density $g_x(y)$ against $P(dx)\nu(dy)$
+since a singular component cannot increase common mass. It may depend on
+all observed marks. Integrating the minimum of action and target densities
+over the alternative flags replaces their overlap integrand by
+\[
+ p(y)\int\min\left(1,\frac{t g_x(y)}{p(y)}\right)\sigma_x(dt)
+\]
+with zero convention at $p(y)=0$. Use \eqref{eq:sigma} to replace
+$\sigma_x$ by the law of $V$ uniformly over actions at cost $o(1)$
+after integration, since $p$ has mass one. Jensen's inequality in $x$
+then improves the resulting value by using the density
+$g(y)=\int g_x(y)P(dx)$, of total mass one. The remaining active data
+are independent of the critical experiment and cannot help. Conversely
+each such density can be used with $P$. Countable dense families of
+densities give measurable near-maximizers as in \eqref{eq:TV}.
+This proves \eqref{eq:jumpTV}.
+\end{proof}
+
+The problem for fixed critical marks is finite dimensional. Take as
+reference the product of the critical clocks without alternative flags.
+Relative to it every possible target density is constant on each pattern
+of nonempty indices. Jensen within each pattern thus reduces the choice
+to a probability vector of length at most $2^{|\mathcal C_M|}$.
+For example, with one critical point whose alternative probability
+$e>1/2$, all mass on empty is optimal. Moving an amount $d$ from empty
+loses $e d\E V$ in the forced-empty case and gains at most
+$(1-e)d\E V$ elsewhere. With $h=1-e^{-u}$ its optimal common mass
+is $e\E V+(1-e)\E\min(h,V)$. When the active intensity is positive,
+$V$ has positive probability on either side of $h$, by the presence
+of a very small point or absence of points up to a large cutoff with
+a small log tail. Thus replacing $V$ by its mean inside the minimum
+would strictly overestimate the result.
+
+\section{Checks, background and limitations}\label{sec:checks}
+
+\paragraph{From predictions to tests.}
+The research log records the grid prediction before simulating streets
+and a fresh directional test with slightly \emph{fewer} pixels.
+For each accepted position in a fresh interval of length $D>1$ we drew
+a uniform start over the available length $D-1$, advanced the local time
+by an independent $\Exp(D-1)$ wait and continued independently in the
+two remaining intervals. This recursion has the exact process law in real
+arithmetic. The implementation uses floating point. Each simulated street
+was read through several grids with a common random fractional offset.
+For the nested comparison the offset was scaled to keep the same
+physical origin. The rule below picks uniformly among interior cars
+having smallest observed outer span. We average tie breaking analytically.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Pixels per car & Success & Standard error\\\midrule
+207 & .019164 & .000052\\
+206.420740 & .084677 & .003182\\
+103.5 (grouped pairs) & .009247 & .000018\\
+Exact positions & .566800 & .007008\\\bottomrule
+\end{tabular}
+\end{center}
+These are 5,000 paired streets of length 65,536 after an initial study of
+21,000 streets at three lengths. The paired gain is $.065513$ with
+standard error $.003182$. The asymptotic comparison of the two optima
+uses the proof, since empirical success of a rule gives no upper bound.
+
+A second program integrates the posterior score for Poisson mark counts,
+using 12,000 trials per setting. With $\lambda=100$ the estimated optimal
+success is $.02001$ at $\theta=0$ and $.08787$ at $\theta=.4207399$,
+with sampling standard errors $.000026$ and $.000433$ respectively.
+At $\lambda=1,\theta=1/2$ it gives $.50519$ against $.50042$ for
+the minimum-span rule. Truncated values of $J(0)$ through sum 512 are
+$.08774$ and $.08494$ for phases $0$ and $.75$ respectively. These
+are numerical indications only. Within each sum, interior increments
+both at least two have identical likelihoods, since every triple of
+phases then gives positive gaps almost everywhere.
+
+
+\paragraph{Tests of the additional cutoff.}
+For fair bits and $z=1$ the limiting optimal affinity and TV error are
+$.442606\ldots$ and $.776870\ldots$. At $\lambda=10^{10}$, integrating
+the reduced triangle formulas gives $.442632$ for the optimal affinity
+and $.776864$ for the reference TV error. We separately tested the
+random product in Section~\ref{sec:atomic} on 8,800 simulated layouts,
+retaining apparent widths below $.9$ in sensor units.
+This statistic uses the true errors to identify the spurious corrections
+in a simulation. It does not estimate a finite-street Bayes risk.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$L$ & $\lambda$ & Streets & Mean product at $z=1$ & Standard error\\\midrule
+16,384 &100&5,000&.16182&.00183\\
+131,072&100&2,500&.24295&.00325\\
+1,048,576&100&650&.26576&.00682\\
+1,048,576&400&650&.22881&.00604\\\bottomrule
+\end{tabular}
+\end{center}
+The finite-$\lambda$ Poisson predictions are $.27755$ at 100 and
+$.25181$ at 400. Finite-size discrepancies are substantial, especially
+on the shortest street. The two limits must be distinguished. At
+$\lambda=400$ even the longest-street estimate is about four standard
+errors low. Our error bound has no evaluated small constant at these
+sizes.
+
+For Figure~\ref{fig:steps} we compared the predictions on all 16 jump
+locations and one point in each of 17 open intervals with integration
+over all 64 ordered error triples in the Poisson model. Computation in
+logarithms is essential. At $\log q=30$ the values still smooth over
+several jumps. By $\log q=2400$ the largest absolute difference from
+the predicted normalized exponent was below $10^{-6}$ in this check.
+Such scales probe limiting formulas only. The power of $\lambda$ in
+the reliability model is part of the hypothesis.
+
+\paragraph{Scope of verification.}
+The probability theorems here are proposed mathematical proofs. Internal
+audits give alternate transfer, sensor and TV arguments. Two rational
+programs certify the reversal and the affinity enclosures. The other numbers
+are floating-point estimates without interval certification. Lean 4
+checks deterministic rounding, finite Bayes decisions, compression
+and discrete counting statements, including sharpness of the minimum
+cost count and the complete four-error table. It does not certify these
+stochastic limits or the quadrature.
+
+\paragraph{Prior work.}
+The noisy point-process setting has a substantial literature.
+Kuronen et al.~\cite{Kuronen} already use Gaussian displacement of a
+saturated sequential inhibition model. Latent birth-time inference is
+developed in \cite{Rao}. The neighboring-gap singularity has precedents
+in \cite{SL}, and history traces in \cite{Ziff}. See \cite{First} for
+the preceding exact-image analysis and detailed parking references.
+We use the classical Hellinger prediction rule. With $X,Y$ as above
+and $Z$ the censored vector, $-2\log\ach_L$ is the infimum of order-half
+R\'enyi divergence from $P_{XYZ}$ to $P_{XY}Q_{Z\mid Y}$, a conditional
+Sibson information convention \cite{TH}. Poisson affinities and products
+of rare errors are classical tools \cite{Leskela,Cai}. The scalar
+estimation problem of Wu and Verd\'u \cite{Wu} has a discrete versus
+continuous distinction and singular oscillations. The optimizer $x_*$
+also occurs in a Gaussian telescope aperture problem \cite{Klepser}.
+Unique multiset sums are central to the Bose--Chowla construction
+\cite{Nathanson}. In fact equality in Theorem~\ref{thm:many} requires
+and suffices that nonconstant triple multisets have different sums,
+as shown in the supplementary note. The statistical origin of these
+sums is the question here.
+
+Our principal candidates for new results are the whole-image transfer
+and optimal laws, the dependence on alignment, the second time threshold
+and the classification of jumps by the costs of competing triples.
+The two literature notes report searches, overlaps and access limits.
+No priority claim follows from these searches.
+
+\paragraph{Open directions.}
+Do the second cutoff and sharp coarse equivalents hold all the way to
+$d=o(1)$? Can one simplify \eqref{eq:jumpTV} to a closed expression at a jump? For a regular fractal distribution of errors, is there
+a history cutoff expressed in terms of local dimensions? How much of
+the phenomenon remains if the camera misses cars or one seeks only
+the law of the arrival permutation? These changes remove information
+or change the target and are outside the theorems above.
+
+\clearpage\small
+\begin{thebibliography}{99}
+\bibitem{First} Blake Stone research repository.
+\emph{Which car parked last?} 26 December 2026.
+\href{https://github.com/blakestone-x/math/commit/073312ec98e312a0a45f0a1b61e31ae1477ff1c9}{Exact-photograph checkpoint}.
+\bibitem{AGG} R. Arratia, L. Goldstein and L. Gordon.
+Two moments suffice for Poisson approximations. Ann. Probab. 17
+(1989), 9--25. \doi{10.1214/aop/1176991491}.
+\bibitem{Cai} T. Cai and Y. Wu. Optimal detection for sparse mixtures. \arxiv{1211.2265}.
+\bibitem{CG} J. M. Corcuera and F. Giummol\`e.
+A generalized Bayes rule for prediction. \doi{10.1111/1467-9469.00149}.
+\bibitem{Dombry} C. Dombry, M. Ribatet and S. Stoev.
+Probabilities of concurrent extremes. \arxiv{1503.05748}.
+\bibitem{Klepser} S. Klepser. The optimal on-source region size for
+detections with counting-type telescopes. \arxiv{1701.04731}.
+\bibitem{Kuronen} M. Kuronen, M. Myllym\"aki, A. Loavenbruck and A. S\"arkk\"a.
+Point process models for sweat gland activation observed with noise.
+\arxiv{2005.01517}.
+\bibitem{Leskela} L. Leskel\"a. Information divergences and likelihood
+ratios of Poisson processes and point patterns. \arxiv{2404.00294}.
+\bibitem{LP} G. Last and M. Penrose. Lectures on the Poisson Process.
+Cambridge University Press, 2017, Chs.~4--5.
+\bibitem{MO} Y. Maruyama and T. Ohnishi. Harmonic Bayesian prediction under
+alpha-divergence, Eq.~(1.9). \arxiv{1605.05899}.
+\bibitem{Nathanson} M. B. Nathanson. The Bose--Chowla argument for
+Sidon sets. \arxiv{2104.12711}.
+\bibitem{Rao} V. Rao, R. P. Adams and D. Dunson. Bayesian inference
+for Mat\'ern repulsive processes. \arxiv{1308.1136}.
+\bibitem{SL} A. V. Subashiev and S. Luryi. Correlation effects in
+sequential energy branching. \arxiv{0911.1532}.
+\bibitem{TH} M. Tomamichel and M. Hayashi. Operational interpretation
+of R\'enyi information measures via composite hypothesis testing against
+product and Markov distributions. \arxiv{1511.04874}.
+\bibitem{Wu} Y. Wu and S. Verd\'u. MMSE dimension.
+\doi{10.1109/TIT.2011.2158905}.
+\bibitem{Ziff} R. M. Ziff. Traces of the arrival history in the jammed
+state of random sequential adsorption. \doi{10.1088/0305-4470/27/18/003}.
+\end{thebibliography}
+\end{document}

@@ -1,5 +1,9 @@
 # Research catalog — Blake Stone
 
+## [History from a blurred street · 26 December 2026](Probability/Renyi-Parking-Imperfect-Observation-Bayes-Recovery-and-Pixel-Alignment-20261226/README.md)
+
+Probability. Proposed optimal laws for the last identity and the joint time distribution under rounding or independent measurement errors. Includes a finite-support criterion at a second cutoff, the sharp maximum n(n+1)(n+2)/6 − n on reliability jumps, a nonnested grid reversal and sharp Gaussian and uniform asymptotics. [Manuscript](Probability/Renyi-Parking-Imperfect-Observation-Bayes-Recovery-and-Pixel-Alignment-20261226/paper.pdf) · [Infinite support and unique sums](Probability/Renyi-Parking-Imperfect-Observation-Bayes-Recovery-and-Pixel-Alignment-20261226/atomic-extensions.md) · [Measurement literature](Probability/Renyi-Parking-Imperfect-Observation-Bayes-Recovery-and-Pixel-Alignment-20261226/literature.md) · [Information theory](Probability/Renyi-Parking-Imperfect-Observation-Bayes-Recovery-and-Pixel-Alignment-20261226/atomic-literature.md)
+
 ## [Sharp projection deficit for nonbacktracking walks · 26 December 2026](Graph-Theory/Nonbacktracking-Kemeny-Sharp-Extrema-and-Trace-Gap-20261226/Sharp-Projection-Deficit-20261226/README.md)
 
 Graph theory, probability and metric graphs · Proposed sharp deficit $\sqrt{8n/3}+\log_2 n+O(1)$, rigidity up to boundedly many exceptional vertices, an exact weighted Wiener reduction for trees with pendant triangles and a generalized Huffman construction at fixed degrees. [Paper](Graph-Theory/Nonbacktracking-Kemeny-Sharp-Extrema-and-Trace-Gap-20261226/Sharp-Projection-Deficit-20261226/paper.pdf) · [Verification](Graph-Theory/Nonbacktracking-Kemeny-Sharp-Extrema-and-Trace-Gap-20261226/Sharp-Projection-Deficit-20261226/VERIFY.md)

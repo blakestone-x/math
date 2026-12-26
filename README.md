@@ -1,5 +1,9 @@
 # Mathematical research — Blake Stone
 
+## [History from a blurred street · 26 December 2026](Probability/Renyi-Parking-Imperfect-Observation-Bayes-Recovery-and-Pixel-Alignment-20261226/README.md)
+
+After continuous Rényi parking, the best forecast of the entire arrival-time law changes when the position error reaches order 1/L. With finite error support a second time cutoff appears. **Four possible errors can give 16 distinct jumps** in optimal recovery as one reliability parameter varies. Slightly larger pixels can also make the last car much easier to identify. [Paper and proof](Probability/Renyi-Parking-Imperfect-Observation-Bayes-Recovery-and-Pixel-Alignment-20261226/paper.pdf) · [Predictions and tests](Probability/Renyi-Parking-Imperfect-Observation-Bayes-Recovery-and-Pixel-Alignment-20261226/checkpoint.md) · [Scope of the Lean proofs](Probability/Renyi-Parking-Imperfect-Observation-Bayes-Recovery-and-Pixel-Alignment-20261226/formal/README.md)
+
 ## [Sharp projection deficit for nonbacktracking walks · 26 December 2026](Graph-Theory/Nonbacktracking-Kemeny-Sharp-Extrema-and-Trace-Gap-20261226/Sharp-Projection-Deficit-20261226/README.md)
 
 The proposed maximum gap between stationary vertex hitting and the projected trace is $n/2-\sqrt{8n/3}-\log_2 n+O(1)$. The proof uses a metric graph identity to control disagreements between rooted spanning trees. A new grouping of 32 subtrees improves the binary construction by $20143/8448+o(1)$. [Paper](Graph-Theory/Nonbacktracking-Kemeny-Sharp-Extrema-and-Trace-Gap-20261226/Sharp-Projection-Deficit-20261226/paper.pdf) · [Verification](Graph-Theory/Nonbacktracking-Kemeny-Sharp-Extrema-and-Trace-Gap-20261226/Sharp-Projection-Deficit-20261226/VERIFY.md)

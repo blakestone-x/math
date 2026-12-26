@@ -1,5 +1,9 @@
 # Proof fleet scoreboard
 
+## [History from a blurred street · 26 December 2026](Probability/Renyi-Parking-Imperfect-Observation-Bayes-Recovery-and-Pixel-Alignment-20261226/README.md)
+
+[Proposed probability proofs](Probability/Renyi-Parking-Imperfect-Observation-Bayes-Recovery-and-Pixel-Alignment-20261226/paper.pdf) include optimal whole-history recovery and a sharp multiple-transition law. [107 Lean statements](Probability/Renyi-Parking-Imperfect-Observation-Bayes-Recovery-and-Pixel-Alignment-20261226/formal/README.md) cover deterministic geometry, finite decisions and the sharp minimum-cost count. [Two arithmetic certificates and 34,800 simulated layouts](Probability/Renyi-Parking-Imperfect-Observation-Bayes-Recovery-and-Pixel-Alignment-20261226/checks/README.md) give separate checks. The stochastic limits remain outside Lean. [Finite-size discrepancies, assumptions and open questions](Probability/Renyi-Parking-Imperfect-Observation-Bayes-Recovery-and-Pixel-Alignment-20261226/checkpoint.md) are recorded.
+
 ## [Sharp projection deficit for nonbacktracking walks · 26 December 2026](Graph-Theory/Nonbacktracking-Kemeny-Sharp-Extrema-and-Trace-Gap-20261226/Sharp-Projection-Deficit-20261226/README.md)
 
 **Proposed proof with partial Lean verification.** Sharp square-root coefficient $\sqrt{8/3}$ and base-two logarithmic coefficient one in the minimum deficit for the projection gap of Breen et al. §5 Question 3. Two exact enumerations agree on 3,771,684 labeled rooted cases. Four internal AI reviewers and 17 Lean component results. The global bounded remainder remains open. [Paper](Graph-Theory/Nonbacktracking-Kemeny-Sharp-Extrema-and-Trace-Gap-20261226/Sharp-Projection-Deficit-20261226/paper.pdf) · [Verification](Graph-Theory/Nonbacktracking-Kemeny-Sharp-Extrema-and-Trace-Gap-20261226/Sharp-Projection-Deficit-20261226/VERIFY.md)
