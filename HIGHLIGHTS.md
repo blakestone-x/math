@@ -1,5 +1,15 @@
 # Start here: selected mathematical results
 
+## December 26 — Constrained isoperimetric nonexistence, strict sumfree density gaps, aggregation laws and simplex-shadow Lean
+
+- [Exact threshold-law classification for Choquet and Sugeno roll-call importance](Game-Theory/Kurz-Choquet-Sugeno-Threshold-Exchangeability-Exact-Classification-20261226/README.md): All joint input laws: Choquet equality for every capacity iff averaged threshold coalition law exchangeable; Sugeno iff exchangeable a.e. threshold. Strict two-player counterexample. Original weighted-median identity follows from prior roll-call and 2019 linear embedding results.
+- [Attained inradius does not ensure constrained isoperimetric existence in d≥3](Geometry/Bildhauer-Fuchs-Muller-Great-Circle-Attained-Inradius-Nonexistence-20261226/README.md): Negative answer to 2018 Remark2.4 in every d≥3 for sufficiently large prescribed volume or perimeter, full ambient Euclidean perimeter; convex widening tube with attained inball. Explicit thresholds, all measurable finite-perimeter competitors.
+- [Strict density gap for every greedy t-sumfree sequence with t≥3](Number-Theory/Van-Berkel-Bosma-Strict-Greedy-Sumfree-All-t-Density-Gap-20261226/README.md): Disproves historical v1 maximal density 1/t even as supremum of upper Banach densities: ≤3/10 for t=3 and ≤2/(2t+1) for t≥4. Revised v2 removed the conjecture; periodicity and optimal constants remain open.
+- [Actual simplex shadow feasibility, budget and polynomial optimizer in Lean](Verification/Chen-Khovanova-Klain-Actual-Projection-Budget-and-Optimizer-Lean-20261226/README.md): Two actual coordinate modules: explicit all-direction feasibility, exact budget criterion, strict hidden interpolation enlargement, unique scalar optimizer and rational witness. Volume integration, affine bridge and BM equality remain prose.
+
+Three scoped mathematical groupings and one actual formalized component package. No additional original source-conjecture claim for the prior-derived weighted-median identity; no periodicity claim or settled priority. Internal mathematical reviews only.
+
+
 ## December 26 — Exact simplex shadow optimum, Aldous polymer relaxation, sharp invariant-degree gaps and full Lean classification
 
 - [Exact all-dimensional simplex shadow-covering optimum](Geometry/Chen-Khovanova-Klain-All-Dimensional-Simplex-Shadow-Optimum-20261226/README.md): All-dimensional fixed-simplex sharp volume ratio and unique maximizer up to translation. The tetrahedral optimum exceeds the conjectured numerical value; general arbitrary-container optimum remains open.

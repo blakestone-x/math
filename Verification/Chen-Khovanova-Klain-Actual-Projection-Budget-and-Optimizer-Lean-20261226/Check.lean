@@ -1,0 +1,37 @@
+import ChenShadowGeometry
+#check ChenShadow.tetrahedron_rational_witness
+#print axioms ChenShadow.tetrahedron_rational_witness
+#check ChenShadow.positive_direction
+#print axioms ChenShadow.positive_direction
+#check ChenShadow.finite_interval
+#print axioms ChenShadow.finite_interval
+#check ChenShadow.actual_polytope_hidden
+#print axioms ChenShadow.actual_polytope_hidden
+#check ChenShadow.exact_root_properties
+#print axioms ChenShadow.exact_root_properties
+#check ChenShadow.exact_all_dimensions_polynomial_optimum
+#print axioms ChenShadow.exact_all_dimensions_polynomial_optimum
+#check ChenShadow.objective_deriv
+#print axioms ChenShadow.objective_deriv
+#check ChenShadow.exact_polynomial_unique_maximizer
+#print axioms ChenShadow.exact_polynomial_unique_maximizer
+#check ChenShadow.exact_polynomial_max_value
+#print axioms ChenShadow.exact_polynomial_max_value
+#check ChenShadow.rational_witness_objective
+#print axioms ChenShadow.rational_witness_objective
+#check ChenShadow.simplex_upper_pair
+#print axioms ChenShadow.simplex_upper_pair
+#check ChenShadow.interpolation_subset_polytope
+#print axioms ChenShadow.interpolation_subset_polytope
+#check ChenShadow.actual_strict_hidden_interpolation_enlargement
+#print axioms ChenShadow.actual_strict_hidden_interpolation_enlargement
+#check ChenShadow.simplex_upper_coordinate
+#print axioms ChenShadow.simplex_upper_coordinate
+#check ChenShadow.strict_interpolation_witness
+#print axioms ChenShadow.strict_interpolation_witness
+#check ChenShadow.hidden_support_budget
+#print axioms ChenShadow.hidden_support_budget
+#check ChenShadow.polytope_support_attainment
+#print axioms ChenShadow.polytope_support_attainment
+#check ChenShadow.actual_polytope_hidden_iff_budget
+#print axioms ChenShadow.actual_polytope_hidden_iff_budget
