@@ -1,0 +1,1211 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,tikz,fancyhdr,enumitem}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{183350}
+\definecolor{sea}{HTML}{006E68}
+\definecolor{rust}{HTML}{A3421B}
+\hypersetup{colorlinks,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Which car parked last?},pdfauthor={Blake Stone research repository}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}Which car parked last?}\rhead{\small\color{ink}Random sequential adsorption}\cfoot{\thepage}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=*}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}
+\newcommand{\TV}{\mathrm{TV}}\newcommand{\Law}{\mathcal L}
+\newcommand{\Exp}{\operatorname{Exp}}\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\ind}{\mathbf 1}\newcommand{\dd}{\,d}\newcommand{\ph}{\Phi}
+\newcommand{\R}{\mathbb R}\newcommand{\eps}{\varepsilon}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\allowdisplaybreaks[2]\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\sffamily\bfseries\color{sea} PROBABILITY \quad / \quad RESEARCH MANUSCRIPT \hfill 26 DECEMBER 2026}
+\par\bigskip
+\noindent{\Huge\bfseries\color{ink}Which car parked last?\par}
+\smallskip
+\noindent{\Large Inference from a jammed street and a sharp transition\\[3pt] in the accuracy of independent clocks\par}
+\medskip
+\noindent{\small Blake Stone research repository \enspace$\cdot$\enspace AI-assisted candidate proofs \enspace$\cdot$\enspace Internal review only}
+\par\bigskip
+\noindent
+Imagine a photograph of identical parked cars. The street is so full that no more cars fit.
+Each driver tried a uniformly random place and parked if there was room.
+You know the exact positions. How well can you identify the last arrival?
+\begin{center}
+\begin{tikzpicture}[x=1.67cm,y=1cm]
+\draw[ink,line width=.6pt] (0,0)--(6.92,0);
+\foreach \x/\i/\shade in {0.38/1/ink,1.93/2/ink,3.04/3/sea,4.18/4/ink,5.79/5/ink}{
+\draw[fill=\shade!9,draw=\shade,rounded corners=2pt,thick] (\x,0.04) rectangle ++(1,0.59);
+\node[text=\shade] at (\x+.5,.33){\sffamily\bfseries \i};}
+\draw[ink,thick] (0,0)--(0,.72) (6.92,0)--(6.92,.72);
+\draw[<- ,rust,thick] (2.985,.26)--(2.8,1.03) node[above]{$x$};
+\draw[<- ,rust,thick] (4.11,.26)--(4.3,1.03) node[above]{$y$};
+\node[below,text=sea] at (3.54,-.1){\small Car 3 has total slack $x+y$.};
+\end{tikzpicture}
+\end{center}
+\noindent
+\textbf{Answer in the long-street limit.}
+Pick the car with the least total free length on its two sides.
+Its success probability tends to
+\[
+ \boxed{\displaystyle \int_0^\infty\frac{z e^{-z}}{z+e^{-z}}\,dz
+      =0.555228458706\ldots}
+\]
+No rule using the whole photograph can beat this limit. The best local guess can be
+strictly suboptimal on a finite street. A small total slack can also arise when both neighbors
+parked later.
+
+\medskip
+\noindent\textbf{How much history is recoverable?}
+Assign each car an independent exponential time with rate equal to its total slack.
+Censor every time at or below $t$, keeping the exact times and identities above it.
+In a street of length $L$, the expected total variation distance to the true law
+conditional on the photograph tends, at $t=A\sqrt L\log L$, to
+\[
+ 1-\exp\{-e^{-2\gamma}/(16A^2)\},\qquad 0<A<\infty .
+\]
+It vanishes above this scale and tends to one below it. A five-car calculation
+explains why only half of the apparent first-order error is statistically visible.
+
+\medskip
+\noindent\textbf{Further results.}
+We give a common spatial Poisson law for late parking on the line and on every
+sequence of meshes $1/k$. We join the finishing time to the largest and smallest
+empty spaces, prove the largest-gap limit proposed conditionally in \cite{Kumar},
+and give a correction for two small spaces created by the same car.
+The continuum constants and the discrete mean kinetics used in the proofs are classical.
+\newpage
+
+\section{The street, the clocks and the results}
+Take car length one. A proposal is a left endpoint $x\in[0,L-1]$ and time $s$.
+Proposals form a Poisson process with intensity $\mu_h(dx)\,ds$.
+For $h=0$ take Lebesgue measure. For $h=1/k$, $k$ a positive integer,
+take $h$ times counting measure on $h\mathbb Z$ and require $L/h$ integral.
+Cars may touch. Process in increasing time, rejecting overlap with any accepted car.
+Saturation means that no proposal of positive available measure remains.
+Exact fits are null in the continuum for $L>1$. There are at most $\lfloor L\rfloor$
+successes. Successive waits while parking remains possible are almost surely finite.
+All limits have $L\to\infty$. Logarithms are natural.
+
+Write $X=(X_1,\ldots,X_n)$ for the final ordered left endpoints,
+$T_i$ for their arrival times, $M=\max_i T_i$, and $g_0,\ldots,g_n$ for
+the free lengths, including both walls. Put
+\[
+ w_i=h+g_{i-1}+g_i,\qquad
+ c=e^{-2\gamma},\quad c_0=c,\quad
+ c_h=h^{-2}\exp(-2H_{k-1})\ (h>0),\quad b_L=Lc_hh.
+\]
+Here $\gamma$ is Euler's constant and $H_0=0$. Thus $c_h\to c$ as $h\downarrow0$.
+The width $w_i$ is the proposal measure available to move just car $i$ between
+its final neighbors. A physical gap of length $G\ge1$ has available width
+$u=G-1+h$. If $G<2$ one more placement exhausts it, and that placement has
+$w_i=u$.
+
+\begin{thm}[Conditional clock transition]\label{th:tv}
+Let $h=0$. Given $X$, compare the law of the vector of true times to that of
+independent exponentials of rates $w_i$. In both vectors replace entries
+$\le t$ by the same cemetery symbol. Let $D_L(t)$ denote the total variation
+distance, with maximum one. If $t\to\infty$ and $L(\log t)^2/t^2\to\rho\in(0,\infty)$,
+then
+\begin{equation}\label{eq:tv}
+ D_L(t)\ \Rightarrow\ 1-\prod_{z\in\Pi}(1-e^{-z}),\qquad
+ \E D_L(t)\ \longrightarrow\ 1-e^{-c\rho/4},
+\end{equation}
+where $\Pi$ is Poisson on $(0,\infty)$ with intensity $(c\rho/4)z\,dz$.
+For arbitrary nonnegative cutoffs the distance tends to zero in probability
+iff $t/(\sqrt L\log L)\to\infty$, and to one iff this ratio tends to zero.
+\end{thm}
+
+\begin{thm}[One time coordinate for all meshes]\label{th:time}
+Define
+\[
+ Z_L(s)=
+ \begin{cases} Lc/s,&h=0,\\
+ b_L/(e^{hs}-1),&h>0 .
+ \end{cases}
+\]
+For arbitrary sequences of the allowed meshes, the points
+$(X_i/L,Z_L(T_i))$ converge on $[0,1]\times[0,\infty)$ to a Poisson process
+with intensity $d\xi\,dz$. In particular $Z_L(M)\Rightarrow\Exp(1)$.
+\end{thm}
+This includes joint counts in disjoint rectangles, including those touching $z=0$.
+For $b_L\to b<\infty$ we have
+\begin{equation}\label{eq:crossover}
+ \PP(M\le Lc_h m)\to\exp[-f_b(m)],\qquad
+ f_0(m)=1/m,\quad f_b(m)=b/(e^{bm}-1)\quad (b>0).
+\end{equation}
+For $b_L\to\infty$, $hM-\log b_L$ tends to standard Gumbel.
+For example, a fixed grid gives a logarithmic time scale, while the continuum
+median is asymptotic to $cL/\log 2$. The unit of time here is attempts per
+unit length of possible starts. The integrated proposal rate is $L-1+h$.
+
+\begin{thm}[Optimal inference]\label{th:bayes}
+Let $S_L$ be the supremum over measurable rules using $X$ of the probability
+of correctly naming the last car. Choosing the smallest $w_i$, breaking ties
+to the left, attains $S_L-o(1)$. When $b_L\to b\in[0,\infty]$,
+$S_L\to S(b)$, where
+\begin{align}
+ S(0)&=\int_0^\infty\frac{z e^{-z}}{z+e^{-z}}\,dz,\qquad S(\infty)=0,\label{eq:s0}\\
+ S(b)&=\sum_{j\ge1}e^{-(j-1)b}\int_0^1
+ \frac{e^{-bq}-e^{-b}}{1-q}
+ \exp\left[-\frac{bq^{1+1/j}}{1-q^{1/j}}\right]dq
+ \qquad(0<b<\infty).\label{eq:sb}
+\end{align}
+At $b=0$ the limiting rank of the winner in increasing order of width is
+a mixture of geometric laws on $1,2,\ldots$ with success parameter
+$1/(z+e^{-z})$ and mixing density $z e^{-z}$. The limiting law has mean $9/4$.
+\end{thm}
+
+\begin{thm}[Both ends of the gap distribution]\label{th:ends}
+In the continuum, write $G_{\max},G_{\min}$ for the largest and smallest final gaps.
+Let $V$ be the time of creation of $G_{\min}$. Then
+\[
+ \left(\frac{cL}{M},\ cL(1-G_{\max}),\ 2cL\log L\,G_{\min},\
+        \frac{\log V}{\log L}\right)
+ \Rightarrow (E_1,E_2,E_3,U)
+\]
+with independent unit exponentials and an independent uniform variable on $(0,1)$.
+More precisely, for $0<y\le C/(L\log L)$,
+\begin{equation}\label{eq:tiny}
+ \PP(G_{\min}>y)=e^{-L\Lambda(y)}+
+ O_C\left(\frac{(1+\log L)^8}{L}\right),\quad
+ \Lambda(y)=\int_0^\infty\ph(s)^2(1-e^{-2ys})\,ds,
+\end{equation}
+where $\ph(s)=\exp[-\int_0^s(1-e^{-r})\,dr/r]$.
+\end{thm}
+The power of the logarithm in the error is deliberately loose.
+The three exponential limits come from different physical events. Section~\ref{sec:gaps}
+gives the point processes and a moving-time version.
+
+\section{Prior results and scope}
+R\'enyi's problem has exact solutions for several one-point observables.
+For the continuum kinetic formulas see \cite[eqs.~(16)--(20)]{SL}.
+The logarithmic contact singularity and even the leading singular term for
+\emph{two} tiny neighboring gaps are known \cite[eq.~(29)]{SL}, following
+\cite{RTT}. Lattice kinetics and their crossover to continuum behavior
+have a substantial literature \cite{PWN,Bartelt,Pinsky}. Our use of
+the same constant on the two sides of gap length one follows from those formulas.
+
+Cie\'sla \cite[Sec.~3]{Ciesla} simulated saturation times, proposed the
+power-law tail and median scaling and argued heuristically that the last target
+should be the smallest. Our theorem quantifies the competition among targets.
+De Smedt, Godr\`eche and Luck \cite{DGL} gave a Gumbel argument including
+a dimer example. Sudbury \cite[Thm.~1, Lemma~8]{Sudbury} studied mean duration
+and ranks of the last success for fixed lattice shapes.
+The uniformity in the mesh and the conditional questions are essential here.
+A time measured by the number of accepted cars differs from the physical time $M$.
+
+Dong and Mani \cite[Question~1.2, Thm.~1.3]{DM} locate the order of the extreme
+upper gap for rods of length two, up to an exponent window.
+Kumar \cite[Sec.~7.5, Thm.~7.7]{Kumar} gives the proposed exponential
+limit, explicitly leaving a close-pair estimate as a hypothesis in the proof.
+We prove the conclusion using spatial blocks and proposal witnesses.
+The minimum gap itself has been studied at least since Itoh and Morrison
+\cite{Itoh,Morrison}. We make no claim of priority for its scale or marginal law.
+Our focus there is the joint time mark and the error-controlled correction.
+
+The density for accepted locations and times below is an instance of the
+Mat\'ern type-III likelihood \cite[Thm.~2]{Rao}, where the authors credit
+Huber and Wolpert for the hard-core case. Work on the imprint of adsorption
+times on final neighboring gaps includes Ziff \cite{Ziff}. The new candidates
+here are the sharp conditional approximation, the resulting inference laws and
+the joint extremes. Priority is provisional. The supplementary audit and lattice
+extension are parts of the same research project.
+
+\section{Exact inputs and localization}\label{sec:inputs}
+\paragraph{Isolation by accepted cars.}
+Tile the domain of proposed starts into half-open intervals of length four, aligned
+to the mesh. In each tile the first proposal lands in $[1,2)$ relative to its left
+edge with probability $1/4$. It is accepted independently of the exterior inputs,
+since the exterior is too far away. Before it arrives there is no proposal in
+its tile. Afterwards the two sides cannot interact across it. Two such tiles
+therefore isolate the intervening process for all time. This constructs the
+whole-line and half-line processes and couples restrictions to them with failure
+probability at most $C e^{-\kappa B}$ for padding of length $B$ on each required
+side, with constants uniform in $h$. We freely enlarge a padding by a fixed length
+when an observable needs a bounded number of neighbors.
+
+\paragraph{Empty intervals.}
+In a half-line of starts let $\ph_h(s)$ be the probability of no success up to
+$s$ among the first $k-1$ sites, or the first unit of length for $h=0$.
+For an additional $j$ sites the probability is $e^{-jhs}\ph_h(s)$.
+Indeed the first $j$ sites can have had no attempts, since on the event of
+emptiness nothing could have rejected them. Removing them leaves the same
+half-line. The continuum extension of length $x$ gives $e^{-xs}\ph(s)$.
+Summing the hazards for the first success in the specified initial region
+(at site $j$ from the edge, counted from one, the requisite empty length is
+$k-1+j$) gives
+\[
+ \ph_h(s)=\exp\left[-\sum_{j=1}^{k-1}\frac{1-e^{-jhs}}j\right],\qquad
+ \ph_0(s)=\ph(s).
+\]
+The continuum hazard is $\int_0^1e^{-xs}dx$. In the whole line, the probability
+that a prescribed interval of starts of measure $u$ is all available at $s$ is
+\[
+ A_h(u,s)=e^{-su}\ph_h(s)^2.
+\]
+For the lattice $u=jh$, $j\ge1$. No proposals can have occurred in the interval,
+and the two exteriors must each have no blocking success. The closest possible
+interactions between the exteriors would require a blocking success, proving
+the factorization by chronological induction. In the continuum $u=0$ denotes
+availability at one point.
+
+Let $\nu_{h,s}$ denote the stationary mean number per unit length of active
+gaps of each width $u$. Writing $d_hu$ for Lebesgue measure or mass $h$
+at each positive mesh multiple, we obtain
+\begin{align}
+ \nu_{h,s}(du)&=B_h(s)e^{-su}\,d_hu,\label{eq:density}\\
+ B_h(s)&=\begin{cases}s^2\ph(s)^2,& h=0,\\
+ h^{-2}(1-e^{-hs})^2\ph_h(s)^2,&h>0.
+ \end{cases}\nonumber
+\end{align}
+Indeed in the continuum $A_0(u,s)$ is the integral of $(v-u)_+$ against this
+gap intensity in $v$. Differentiate twice. On the lattice use the second forward
+difference divided by $h$ to get the intensity at $u$, by inclusion-exclusion
+of extensions at the two ends. We will use
+\begin{equation}\label{eq:uniform}
+ B_h(s)=c_h(1+O(e^{-s})),\qquad s\ge1,
+\end{equation}
+uniformly, because the logarithm of the ratio is
+$-2\sum_{j\ge k}e^{-jhs}/j$ or $-2\int_s^\infty e^{-v}dv/v$ in the continuum.
+The latter uses the classical exponential integral identity
+$\int_0^s(1-e^{-r})dr/r=\log s+\gamma+\int_s^\infty e^{-r}dr/r$.
+
+\paragraph{The conditional law.}
+For fixed $X$ the density in the $n$ times is proportional to
+\begin{equation}\label{eq:posterior}
+ \exp\left[-\sum_i w_i s_i-
+ \sum_{i=1}^{n-1}(1-h-g_i)\min(s_i,s_{i+1})\right].
+\end{equation}
+Indeed every proposal conflicts with one or two consecutive final cars.
+The measure of starts conflicting solely with $i$ is $w_i$. The measure shared
+by $i$ and $i+1$ is $1-h-g_i$. For a proposed jammed layout with specified
+times, insert its points by the Poisson factorial moment formula. At every other
+proposal site the time before the first conflicting prescribed arrival must
+be empty of proposals. This condition also suffices, by induction through the
+proposals up to the last prescribed arrival. Its void probability gives
+\eqref{eq:posterior}. The lattice argument includes earlier proposals at the
+prescribed sites themselves. In particular, given the other times, the density
+of $T_i$ relative to an exponential of rate $w_i$ is decreasing, so
+\begin{equation}\label{eq:dom}
+ \PP(T_i>t\mid X,(T_j)_{j\ne i})\le e^{-tw_i}.
+\end{equation}
+
+\paragraph{Poisson approximation used below.}
+For independent spatial blocks, if the largest expected count and the sum of
+second factorial moments both vanish, convergence of the total intensity
+measures to a locally finite limit on bounded mark windows gives a Poisson
+limit there. In fact, in each Laplace functional replace a block's factor by
+one minus its expected sum of $1-e^{-f}$. The error is bounded by its second
+factorial moment, and the sum of squared means tends to zero. We use blocks
+of length $\lfloor\sqrt L\rfloor$, trimming $C_0\log L$ on each side and
+dropping the last short block. Couple interiors to independent whole-line
+copies with fresh exteriors by the isolation argument. One can take
+$C_0$ large enough for any fixed inverse polynomial error. The expected loss
+in stationary strips vanishes for intensity $O(1/L)$. Physical walls are
+handled separately. We also use the standard Poisson insertion formula
+\cite{LP} to bound expected counts of specified distinct attempts by integrating
+over their positions and times, even when several events share an attempt.
+
+\section{The last arrivals on every mesh}\label{sec:late}
+Fix $z_*>0$, and let $t_*$ solve $Z_L(t_*)=z_*$. Expose the history up to
+\[
+ R=\frac{3\log L}{2(1+h)}.
+\]
+Uniformly $t_*>R$ for large $L$. Indeed $c_h$ is bounded above and away from
+zero, and $\log(1+aLh)/h$ decreases in $h$ for fixed $a>0$.
+For $h\le1/2$ compare to $2\log(1+aL/2)$, and for $h=1$ compare to $\log(1+aL)$.
+
+With probability tending to one every gap at $R$ has physical length below two.
+For the finite street insert the two bounding proposals up to $R$ or use the
+walls as fixed virtual cars at $-1,L$. A gap of length $\ge2$ requires an interval
+of possible starts of measure $u\ge1+h$ with no proposal up to $R$.
+Its expected contribution, even weighted by capacity, is at most
+\[
+ C(L+1)(1+R)^2\int_{u\ge1+h}(2+u)e^{-Ru}\,d_hu
+ +L e^{-(L-1+h)R}=o(1).
+\]
+This bound follows by integrating the first position and the relative distance
+$2+u-h$ of the two starts. The last term is for two walls. The integral is
+$O(e^{-(1+h)R})$ for $R\ge1$. On the whole line the same local estimate
+holds by \eqref{eq:density}.
+
+Given this history each active one-car gap fills independently at time
+$R+\Exp(u)$, uniformly over its eligible starts, independently of its waiting
+time. For $s\ge t_*$ its mean contribution per unit length to the count after
+$s$ on the stationary line is
+\[
+ B_h(R)\int_{0<u\le1} e^{-su}\,d_hu
+   =\frac{Z_L(s)}L(1+o(1)).
+\]
+For the equality use the full integral $h/(e^{hs}-1)$ or $1/s$.
+The omitted fraction is $e^{-s}$. The same location intensity holds if we
+locate the point at the successful start instead of the left boundary by
+translation invariance.
+
+Here and below a one-car gap with a late arrival in the finite street requires
+the absence of proposals in its feasible interval through $t_*$. With a
+single wall, or a first anchor in a boundary strip of length $B$, insertion
+of the bounding proposals gives a bound
+$C(1+B)(1+R)^2 \int e^{-t_*u}d_hu=O((1+B)\log^2 L/L)$.
+For two distinct interior gaps in a block of length $d\ge1$,
+insert four anchors, or three if the middle one is shared. Their feasible
+intervals are disjoint. The two relative distances are independent integration
+coordinates with unit Jacobian, also a bijection in lattice units.
+After dropping the acceptance constraints, the expected ordered pair count
+is bounded by
+\begin{equation}\label{eq:pairs}
+ C(1+d)^2(1+R)^4\left(\int_{u>0}e^{-t_*u}\,d_hu\right)^2
+ =O((1+d)^2\log^4 L/L^2).
+\end{equation}
+For a shared anchor only one origin is free. The sum over the blocks tends
+to zero. These estimates give Theorem~\ref{th:time} by the Laplace argument.
+In particular they rule out clustering, which cannot be read off from the
+mean kinetics.
+
+\paragraph{The width mark.}
+Put $A_L=Lc_h$. If $b_L\to b<\infty$, attach $r=A_L u$ to each active
+gap at $R$ and rescale its eventual time by $A_L$. The same proof, using
+$\int_{u\le K/A_L}d_hu=O_K(1/L)$ in \eqref{eq:pairs}, gives on bounded $r$
+windows a Poisson process in normalized space and width of intensity
+\begin{equation}\label{eq:width}
+ d\xi\,\mu_b^*(dr),\qquad
+ \mu_0^*(dr)=dr\quad(r>0),\qquad
+ \mu_b^*=b\sum_{j\ge1}\delta_{jb}\quad(b>0).
+\end{equation}
+Each point independently carries time $E/r$ with $E\sim\Exp(1)$, since
+$R/A_L\to0$. Use windows with null limiting boundary. The expected number
+missed after time $m A_L$ from $r>K$ is bounded in the limit by
+$\int_{(K,\infty)} e^{-mr}\mu_b^*(dr)$ by \eqref{eq:density} and geometric
+or ordinary integration, with wall errors as above. This tends to zero.
+At $r\downarrow0$ the corresponding unmarked intensity tends to zero.
+
+\section{Reading the last car from the layout}\label{sec:read}
+\begin{lem}\label{lem:early}
+If $b_L$ is bounded, for each fixed $K$ the probability tends to one that
+the final cars with $w_i\le K/A_L$ are precisely the fills of the gaps at $R$
+with $0<u\le K/A_L$.
+\end{lem}
+\begin{proof}
+All gaps hold at most one more car with high probability, and the width identity
+then holds for every new car. The issue is whether an old car can look equally
+narrow. Set $\delta=K/A_L$, and assume $h\le\delta$, as otherwise there are no
+candidates. Consider an old car at distance at least four from the walls.
+For the immediate neighbor on one side to leave slack $\le\delta$, either
+an old proposal occurred at distance $1+[0,\delta]$, or the next old car
+was at distance $2+u-h$, $0<u\le1$, with a subsequent uniform fill within
+$\delta$ of the inner edge. Integrating over that side gives at most
+\[
+ R(\delta+h)+R\int_{0<u\le1}\min(1,(\delta+h)/u)\,d_hu
+ \le C R\delta(1+|\log\delta|).
+\]
+To multiply the costs, first condition on the old history so that the uniform
+fills of distinct gaps are independent. Then drop all constraints on the
+distinct old proposals except their relative positions and apply insertion.
+The expected number of such old centers is at most
+$CL R^3\delta^2(1+|\log\delta|)^2=o(1)$. Near either wall ignore the wall
+side and pay only $O(R^2\delta(1+|\log\delta|))$. This proves the claim.
+\end{proof}
+
+\paragraph{A conditional statement.}
+On the high-probability event of the lemma, condition on the old history and
+the entire final layout. This event is measurable with that information.
+The remaining clocks of the candidates are independent of their split
+positions and have laws $\Exp(w_i)$ added to $R$. Forgetting the history
+therefore costs at most the conditional probability of the bad event in
+total variation relative to the kernel specified by $X$. Its expectation
+vanishes. Removing the common shift on these candidates also costs $o(1)$
+in expected TV, by tightness of their count and
+$1-e^{-Rw_i}\le RK/A_L$. In particular \eqref{eq:width} describes a
+point process observable from the final photograph. It also gives, for fixed
+$m>0$ and bounded limiting $b$,
+\begin{equation}\label{eq:conditional}
+ \PP(M\le A_Lm\mid X)\ \Rightarrow\
+ \prod_{r\in\mathcal P_b}(1-e^{-mr}),\qquad \mathcal P_b\sim\text{Poisson}(\mu_b^*).
+\end{equation}
+Indeed truncate at $K$ and then remove the cut using the late-tail bound
+in Section~\ref{sec:late}. The second moment of the limit is
+$\exp[-2f_b(m)+f_b(2m)]$. At $m=1,b=0$ this is $e^{-3/2}$, strictly larger
+than the square $e^{-2}$ of its mean. The layout retains information about
+the finishing time even in the limit.
+
+\begin{proof}[Proof of Theorem~\ref{th:bayes}]
+For independent exponential clocks the smallest rate has the largest probability
+of attaining the maximum. For rates $r_i\le r_j$ the joint density at times
+$s_i>s_j$ is at least that at the transposed times, and the other clocks are
+unaffected by this exchange.
+Apply this comparison to the candidates in Lemma~\ref{lem:early}.
+The possible gain from naming a noncandidate is at most the chance that
+the winner is outside the candidates. This goes to zero in the successive
+limits by first requiring $M>mA_L$, then sending $K$ to infinity and $m$
+to zero, using \eqref{eq:crossover}. Expected conditional TV bounds the gain
+of \emph{any} layout-dependent rule in transferring the comparison. When
+$b_L\to\infty$, even a rule selecting an arbitrary car $I=I(X)$ satisfies
+\[
+ \PP(I\text{ wins})\le\PP(M\le t_*)+e^{-ht_*}\longrightarrow e^{-z_*}
+ \quad\text{as an upper bound},
+\]
+by \eqref{eq:dom}. Let $z_*\to\infty$. Compactness of the extended range of
+$b_L$ gives the asserted asymptotic optimality on arbitrary sequences.
+
+It remains to compute the success probability. In the continuous width process
+the winning point has joint density in rate $r$ and scaled time $m$ equal to
+$r e^{-rm}e^{-1/m}$. This is Poisson insertion with no point above time $m$.
+With $z=rm$ and $y=1/m$ the density becomes $z e^{-z}e^{-y}$.
+Conditioned on this winner the count of smaller rates is Poisson of mean
+\[
+ \int_0^r(1-e^{-m v})\,dv=y(z-1+e^{-z}).
+\]
+Mix over the independent exponential $y$ to get the stated geometric law
+for one plus this count. Its mean after mixing over $z$ is $2+1/4$.
+These rank calculations pass to finite streets by the width truncation,
+since only smaller rates are counted. For $b_L\to0$ discrete ties disappear
+on bounded windows.
+
+At $0<b<\infty$, the first occupied rate class $jb$ requires all previous
+classes empty, a factor $e^{-(j-1)b}$. For a proposed leftmost winner there,
+write $q=e^{-jbm}$, uniform on $(0,1)$ under that point's own clock law.
+At position $\xi$, prohibit all points of the class to its left and later
+times of the class to its right. Integrating over $\xi$ gives
+$\int_0^1 b e^{-b\xi-b(1-\xi)q}d\xi=(e^{-bq}-e^{-b})/(1-q)$.
+The expected number of later points at larger rates is
+$b\sum_{\ell>j}q^{\ell/j}$. Taking the void probability proves \eqref{eq:sb}.
+Class labels can be retained in \eqref{eq:width} when $b>0$, so ties there
+correspond to exact ties before passage to the limit.
+\end{proof}
+
+\paragraph{Why this is only asymptotic.}
+On a continuum street of length $3.63$ let the four free spacings be
+$(0.50,0.04,0.04,0.05)$. The widths are $(0.54,0.08,0.09)$.
+The conditional probabilities of being last, in order, are
+\[
+ (99892,\ 460971,\ 667392)/1228255.
+\]
+In each of the six time orders, integrate \eqref{eq:posterior} by successive
+time increments. Each increment gives the reciprocal of the sum of the widths
+of the still pending cars plus the shared lengths with both cars still pending.
+Normalize the six weights. The right car beats the strictly narrowest middle car.
+Continuity gives a relatively open set of positive probability at this fixed
+length. The exact checker also gives the analogous example on mesh $1/100$.
+
+\subsection{A general selection principle on a fixed street}\label{sec:path}
+The finite counterexample can become arbitrarily severe. There is a useful
+way to distinguish a car made tight by its own late arrival from one
+squeezed by its two neighbors. A peak is a car arriving later than both neighbors, with wall times zero. In this subsection the number of cars stays
+fixed. We vary a photograph, conditioning via the continuous density
+\eqref{eq:posterior}.
+
+\begin{thm}[Weighted independent sets of peaks]\label{th:path}
+Let $h=0$. In a family of jammed layouts indexed by $r\to\infty$ let each
+gap converge and suppose the widths satisfy
+$w_i\sim d_i r^{-a_i}$, $d_i>0$, $a_i\ge0$. Let $I=\{i:a_i>0\}$
+be nonempty. Form the induced subgraph on $I$ of the path of cars, joining
+consecutive cars in the original layout. Given the layout, the set of peaks
+in $I$ concentrates on the independent sets $S$ maximizing $\sum_{i\in S}a_i$.
+Every maximizer has positive limiting probability. The probabilities are
+proportional to
+\[
+ C(S)=\left(\prod_{i\in S} d_i^{-1}\right)
+       \int_{\R_+^{S^c}}\exp[-H_S(s)]\prod_{j\notin S}ds_j .
+\]
+Here $H_S$ is the limiting positive energy (negative log of the unnormalized
+density) in \eqref{eq:posterior} after deleting the private terms for $S$
+and replacing every incident edge minimum by the time at its endpoint outside
+$S$. Given such an $S$, the times $T_i/r^{a_i}$ for $i\in S$ converge jointly
+to independent exponentials of rates $d_i$. All other times remain tight.
+\end{thm}
+
+\begin{proof}
+Orient every edge towards the later car. Peak positions cannot touch.
+In any fixed orientation a vertex with a later neighbor has rate at least
+one in the linearized energy. A peak has rate $w_i$. Dropping all ordering
+constraints thus bounds the unnormalized mass by a constant times
+$r^{\sum_{i\in S}a_i}$, where $S$ is the peak set restricted to $I$.
+For a maximizer, each $j\in I\setminus S$ has a neighbor in $S$ by
+positivity of the weights. Hence imposing peaks at $S$ suffices to make it
+the exact restricted peak set.
+
+Integrate each peak in $S$ above the maximum $m_i$ of its adjacent times.
+This gives the product of $e^{-w_i m_i}/w_i$ and leaves the energy specified
+in the theorem with current coefficients. Each $j\notin I$ has a private
+rate bounded away from zero. Each $j\in I\setminus S$ has an incident
+penalty tending to one from a selected peak, since the intervening gap tends
+to zero. The integrand after extracting the reciprocal rates is dominated
+by a fixed integrable product of exponentials. Dominated convergence gives
+the coefficient $C(S)$ and tightness of the other times. There are finitely
+many orientations, so lower exponents have vanishing probability. Conditional
+on the other times the selected peaks are independent shifted exponentials.
+The tight shifts disappear under the indicated scaling.
+\end{proof}
+
+For example, take five cars on a street of length six with successive gaps
+\[
+ (d,\ u-x,\ x,\ x,\ v-x,\ d),\qquad
+ x=\frac1{2r},\quad u=r^{-a},\quad v=r^{-b},\quad
+ d=\frac{1-u-v}{2},\qquad 0<a,b<1 .
+\]
+For large $r$ the middle car is uniquely tightest. The two competing sets are
+the center alone of weight one, and its two neighbors of weight $a+b$.
+The limiting conditional probability that the center was last is
+\[
+ \begin{cases}
+ 1,&a+b<1,\\
+ 162/187,&a+b=1,\\
+ 0,&a+b>1 .
+ \end{cases}
+\]
+Indeed the center coefficient is the square of
+$\int_0^\infty\int_0^\infty e^{-l/2-s-\min(l,s)}\,dl\,ds=6/5$.
+The two-neighbor coefficient is $(2/3)^2/2=2/9$. On either selected set
+the winner is among its members with probability tending to one.
+The same diagonal will reappear when $L$ grows. A fixed-layout argument
+alone gives no uniform control over that limit.
+
+\section{Two opposing gap extremes}\label{sec:gaps}
+\subsection{A signed process at the parking threshold}
+Here $h=0$. At the cutoff $R$ in Section~\ref{sec:late}, mark every free gap of
+length $G$ by $v=cL(G-1)$ and its normalized position. On bounded windows of
+the entire real $v$ axis this converges to a Poisson process of intensity
+$d\xi\,dv$. The positive half is \eqref{eq:width}. For the negative half, a
+gap $0<G<1$ is created by a split and then frozen. At time $s$ each parent of
+length $1+u$ splits at rate $u$, giving two uniform child lengths on $[0,u]$
+in the first-moment calculation. By \eqref{eq:density} the density at $R$ is
+\[
+ 2\int_0^R s\ph(s)^2 e^{-sG}\,ds.
+\]
+This tends uniformly to $c$ at $G=1+O(1/L)$ from below, by domination and
+$(s^2\ph(s)^2)'=2s\ph(s)^2e^{-s}$. For the joint pair estimate, both signs
+require proposals by $R$ at relative distance $2+O(1/L)$, so the proof of
+\eqref{eq:pairs} goes through with $O(1/L)$ from each distance restriction.
+Wall costs are $O((1+R)^2/L)$. This proves the signed assertion.
+
+Negative points persist. No new negative point in a fixed window can appear
+after $R$ unless some gap at $R$ has length at least $2-O(1/L)$, negligible
+by the large-gap bound with this shifted threshold. Positive points disappear
+at scaled times $E/v$ as above. Thus, if $G_*(s)$ is the largest free length
+at time $s$, for $m>0$
+\[
+ \lim\PP(cL(G_*(cLm)-1)\le x)=
+ \begin{cases}
+ \exp(x-1/m),&x<0,\\
+ \exp(-e^{-mx}/m),&x\ge0.
+ \end{cases}
+\]
+This follows by deleting positives with clocks already rung and taking the
+void probability, using the large-width tail estimate. At saturation we
+obtain the exponential deficit independent of the late times. In car-count
+units, $n(1-G_{\max})\Rightarrow\Exp(c/\theta)$, with
+$\theta=\int_0^\infty\ph(s)^2 ds$ the R\'enyi density.
+Indeed stationarity gives this mean density by insertion, and separation
+by tiles gives summable covariances of bounded unit-cell counts and hence
+$n/L\to\theta$ in probability. This proves the limit in \cite{Kumar}
+without a fixed-index gap decorrelation assumption. Removing wall gaps has
+no effect by the preceding bounds.
+
+\subsection{Small-gap creators}
+At a successful proposal at time $s$ let $Y$ be the shorter of the two
+immediate free lengths created there. In the whole-line process the rate per
+unit length of successes with $Y>y$ is
+$A_0(2y,s)=e^{-2ys}\ph(s)^2$. Indeed this is precisely availability of the
+interval of starts of length $2y$ centered at the proposal.
+Consequently $\Lambda(y)$ in \eqref{eq:tiny} counts successes with $Y\le y$.
+For $y<1$ those small gaps persist, and the event of no such creator is
+exactly $G_{\min}>y$. Counting gaps individually would give $2\Lambda(y/2)$.
+A single proposal can create two. This distinction affects the first
+logarithmic correction.
+
+Here are details giving a uniform error bound. In this subsection take
+$R'=60\log L$. Use a truncated description in any spatial cell of length
+one. Count creators by $R'$, and then only creators in one-car gaps present
+at $R'$. A gap holding two or more has negligible probability even when
+summed over cells. More explicitly, any eligible interval of length at least one
+contains a fixed half-unit grid cell with no proposal by $R'$. For any
+specified location in such an interval there is one such cell within distance
+two. This bounds the expected local error by $O(L^{-20})$ using capacity,
+also on the infinite line.
+
+A creator before $R'$ requires a pair of proposals with distance in
+$[1,1+y]$, using a wall if needed. A later creator requires an old pair
+at distance $2+u$ with $0<u\le1$ and a uniform split with probability at
+most $\min(1,2y/u)$. Thus the integrated cost of either distance restriction,
+including the split for the second type, is bounded by
+\[
+ D(y)=y+\int_0^1\min(1,2y/u)\,du=O(y(1+|\log y|)).
+\]
+The expected count per cell is $O((1+R')^2 D(y))$, including near a wall.
+In an interior interval of length $d\ge1$ the expected ordered count of
+distinct pairs of truncated creators is at most
+\begin{equation}\label{eq:tiny-pair}
+ C(1+d)^2(1+R')^4 D(y)^2 .
+\end{equation}
+To see this, two early creations cannot use the identical pair since the
+later of its two proposals is the unique creator. An early and a later
+witness have disjoint distance ranges. Two later creations use distinct
+old gaps, with independent uniform splits conditional on the old history.
+Thus two witness edges are either disjoint or share one vertex. Integrate
+their lengths, retaining independent split probabilities where needed,
+and then sum over three or four proposals by insertion. One can always
+restrict origins to the enlarged interval of length $d+8$.
+
+Discard $B=C_0\log L$ cells near each wall, at cost $O(B(1+R')^2D(y))$.
+For the remaining cells couple to the stationary line and then localize
+each cell to inputs within distance $B$ by the separating tiles, with
+error $O(L^{-15})$ per cell. This applies also to the old gap and its future
+fill. Let each localized indicator record at least one creator. The resulting
+dependency neighborhoods have radius $2B+O(1)$. The sum of their means is
+$L\Lambda(y)$ up to the boundary, coupling, truncation and same-cell pair
+errors just bounded. The local-dependence Poisson bound \cite[Thm.~1]{AGG}
+bounds the absolute void probability error by a constant times the sum
+of products of means over neighboring cells plus the sum of joint
+probabilities over distinct neighboring cells. Each mean is $O((1+R')^2D(y)+L^{-15})$.
+For the latter sum use \eqref{eq:tiny-pair} with $d=O(B)$ for each central
+cell, allowing the localization failure probabilities. Since $D(y)=O_C(1/L)$
+on our range, the total error is $O_C((1+\log L)^8/L)$.
+This proves \eqref{eq:tiny}.
+
+\paragraph{Expansion and mark.}
+Set
+\[
+ B_0=\int_0^1s\ph(s)^2ds+\int_1^\infty(s\ph(s)^2-c/s)\,ds .
+\]
+Subtract $c/s^2$ above one, use \eqref{eq:uniform} and integrate the subtracted
+part by parts. Taylor expansion of the integrable remainder gives
+\begin{equation}\label{eq:expansion}
+ \Lambda(y)=2cy\left[\log(1/(2y))+1-\gamma+B_0/c\right]+O(y^2).
+\end{equation}
+In particular the difference between the two mean counts per length is
+$2cy\log 2+O(y^2)$. At $y=z/(2cL\log L)$ the bracket contains both $\log L$
+and $\log\log L$. Convergence on the leading scale is slow.
+
+More generally creators marked by $(2cL\log L\,Y,\log s/\log L)$ converge
+on bounded positive first-coordinate windows to unit Poisson intensity
+$dz\,da$ for $0<a<1$. For $0<a_1<a_2<1$ integrate
+$\ph(s)^2(1-e^{-2ys})$ over $[L^{a_1},L^{a_2}]$ and multiply by $L$.
+The limit is $z(a_2-a_1)$ by \eqref{eq:uniform}. Subtract such windows from
+the total given by \eqref{eq:expansion} to control the tails.
+For joint convergence with the signed process use the same later cutoff $R'$
+for both. In the continuum all its previous estimates still apply.
+The pair argument \eqref{eq:tiny-pair} works across types with $D(y)+O(1/L)$
+in place of $D(y)$, except when a positive signed gap is the very parent
+of a small-gap creator. The expected overlap is at most
+\[
+ CL\int_0^{K/(cL)} \min(1,2y/u)\,du=o(1).
+\]
+Use square-root blocks as before. The limit has independent components,
+also with the clock marks on the positive side. Taking the first creator
+in the scaled size order gives the last two coordinates of
+Theorem~\ref{th:ends}. The creator of the global smallest final gap is the
+later of its two adjacent cars, with the wall treated as time zero.
+
+\section{How far back do independent clocks work?}\label{sec:tv}
+We prove Theorem~\ref{th:tv}. Throughout this section $h=0$ and first
+$L\log^2(t)/t^2\to\rho\in(0,\infty)$. The true and independent censored laws
+given the layout are $P,Q$. Write $q_i=e^{-tw_i}$, and call a time a
+\emph{peak} if later than its two neighbors (wall times zero). A peak
+is easy to model. Its conditional law given the other times and the peak
+event is an exponential of rate $w_i$ shifted by the greater neighboring time.
+The important exceptions to the independent model will be cars whose
+\emph{neighbors} are both peaks.
+
+\subsection{A local bound and the five-car density}
+For any set $B$ selected from the layout, replacing its entries in $P$ by
+independent entries from $Q$ while keeping the true marginal on the complement
+costs in expected TV at most
+\begin{equation}\label{eq:bound}
+ \E\sum_{i\in B}q_i\ind_{\{i\text{ is not a peak}\}}
+       +2\E\#\{\text{adjacent pairs with both times above }t\}.
+\end{equation}
+Replace one coordinate at a time. By convexity we can bound its cost by
+conditioning on all other true times. If the neighbors are early, the two
+tail densities are proportional, with actual tail mass at most $q_i$ by
+\eqref{eq:dom} and at least $q_i$ times the conditional peak probability
+by the shift. If a neighbor is late, the distance is at most $q_i$ by the
+common mass at the cemetery symbol. The extra peak term now requires an
+adjacent late pair. Such a pair implies that all starts between their positions
+were feasible at $t$ and hence attempt-free through $t$. Indeed no intervening
+car is present even at saturation. A half-unit grid cell is empty, so the
+second term is $O(L^2e^{-t/2})=o(1)$.
+
+We need an intensity for a consecutive run of prescribed successes with all
+internal gaps below one. Keep just the internal edges of \eqref{eq:posterior}
+and give each endpoint only its gap on the inside as width. Multiply by
+\[
+ \Psi(d_-,s_-)\Psi(d_+,s_+),
+\]
+where $s_-,s_+$ are their times and $\Psi(d,s)$ is the probability of no
+accepted blocker in the first unit of an exterior start interval of length $d$
+by $s$ (truncated to that interval). The two $d$'s are the available domain
+lengths beyond the run endpoints. This is an \emph{intensity}, with no
+missing normalizer. To verify it, insert the prescribed points. Before each
+endpoint arrives its exterior must have no success blocking it, and exterior
+cars satisfying this requirement cannot block any interior location.
+All interior competitors conflict with the run and must be absent until
+their first blocker, as in the full density. Conversely these conditions suffice
+by induction. The two exterior events are independent. On the line
+$\Psi(\infty,s)=\ph(s)$.
+
+For later use, $\Psi(d,s)=e^{-ds}$ when $d<1$, while for $d\ge1$,
+\[
+ \Psi(d,s)\le e^{-s}+\int_0^s e^{-r}\int_0^1 e^{-b(s-r)}\,db\,dr
+ \le C/(1+s).
+\]
+If the first attempt in the first unit was blocked, some successful proposal
+at $1+b$ preceded it at $r$. There was no attempt in the first unit before $r$
+and none in the first $b$ through $s$, since no exterior success closer than
+$1+b$ could coexist with that blocker while leaving the first unit empty.
+Insert that point, then split the time integral at $s/2$.
+
+Centers in strips of length $D=C_0\log L$ at the two ends contribute
+$o(1)$ even to $\E\sum q_i$ restricted to those strips. Near the left wall
+use the run consisting of the center and its right neighbor with gap $g$.
+The earlier time has rate one. Integrating the later time with its exterior
+factor costs at most $C(1+|\log g|)$, except for a later left car at distance
+$x<1$ from the wall, where the bound is $1/(x+g)$. Integration in $x$ there
+again gives $O(1+|\log g|)$. Weight by $e^{-tg}$ to get
+$O((1+D)\log(t)/t)$. Reflect at the other wall.
+
+For any other center label five consecutive cars $-2,-1,0,1,2$ and put
+\[
+ \underbrace{-2}_{\text{car}}\ \xleftrightarrow{\ p\ }\ {-1}\
+ \xleftrightarrow{\ x\ }\ 0\ \xleftrightarrow{\ y\ }\ 1\
+ \xleftrightarrow{\ q\ }\ 2,
+ \qquad u=p+x,\quad w=x+y,\quad v=q+y .
+\]
+Split the time integral into the orientations of the four adjacent comparisons.
+An earlier-than-some-neighbor vertex gains at least one edge penalty and
+has total rate at least one. A peak in an interior position contributes at
+most its reciprocal width. An endpoint later than its neighbor contributes
+at most $C(1+|\log p|)$ or $C(1+|\log q|)$ and precludes a peak at the
+adjoining position. Thus, with respect to center position and four free gaps,
+the intensity when the center is a nonpeak is bounded by
+\begin{equation}\label{eq:nonpeak}
+ C(1/u+1+|\log p|)(1/v+1+|\log q|).
+\end{equation}
+These bounds follow by dropping ordering restrictions after fixing the rates.
+
+\subsection{The two triangles}
+Use the four coordinates
+\[
+ \alpha=tx,\quad \beta=ty,\qquad
+ a=-\frac{\log u}{\log t},\quad b=-\frac{\log v}{\log t}.
+\]
+For fixed $0<\eps<K$ and $0<\eta<1/4$ restrict to
+$\eps\le\alpha+\beta\le K$ and $\eta\le a,b\le1-\eta$ in the bulk.
+Let $H$ consist of these centers with $a+b>1+\eta$, $J$ those with
+$a+b<1-\eta$. Put all others, including the walls' strips, into $B$.
+\begin{center}
+\begin{tikzpicture}[scale=3.2]
+\fill[sea!13] (0,0)--(1,0)--(0,1)--cycle;
+\fill[rust!16] (0,1)--(1,0)--(1,1)--cycle;
+\draw[ink] (0,0) rectangle (1,1);
+\draw[ink,dashed] (0,1)--(1,0);
+\node[below] at (.5,0){$a$}; \node[left] at (0,.5){$b$};
+\node[below] at (0,0){$0$}; \node[below] at (1,0){$1$}; \node[left] at (0,1){$1$};
+\node[text=sea] at (.27,.27){$J$};\node[text=rust] at (.73,.73){$H$};
+\node[anchor=west,text width=8.4cm,align=left] at (1.18,.5){\small
+\textcolor{rust}{\textbf{Above the diagonal.}} Two very narrow neighbors make
+a late center implausible. The independent model assigns it a visible chance.\\[6pt]
+\textcolor{sea}{\textbf{Below the diagonal.}} After averaging out the two
+unobserved times, many small probability changes have vanishing joint cost.};
+\end{tikzpicture}
+\end{center}
+
+Multiplying \eqref{eq:nonpeak} by $e^{-tw}$ and integrating shows that the
+full weighted nonpeak expectation is bounded. Terms with at least one endpoint
+logarithm or constant replacing a reciprocal cost $O(L\log t/t^2)=o(1)$.
+For the double reciprocal, $dp/u$ gives $\log t\,da$ in reverse order and
+likewise on the other side. For fixed $\alpha,\beta>0$ the two intervals
+of integration approach $(0,1)$. Their lengths are bounded by
+$C(1+|\log\alpha|)$ and $C(1+|\log\beta|)$, since the first integral in $p$
+is $\log(1+t/\alpha)$. These bounds are integrable with weight
+$e^{-\alpha-\beta}$. Thus by dominated convergence the cost
+\eqref{eq:bound} on $B$ has limsup tending to zero as $\eps,\eta\downarrow0$
+and $K\uparrow\infty$. The same argument alone would charge both triangles.
+
+\paragraph{The entropy estimate on $J$.}
+Apply the relative entropy chain rule to the true marginal $P_J$ against
+the independent product $Q_J$. Each term is at most the expected relative
+entropy of one coordinate given the censored values of its neighbors and
+the actual times outside the triple. Indeed this information contains all
+preceding censored coordinates of the chain, so convexity applies.
+A neighbor is late with conditional probability given $X$ at most
+$e^{-t^\eta}$ by \eqref{eq:dom}. Even with all other times known, the
+single-coordinate density ratio relative to its exponential is at most
+$2/w$, since the two edge penalties plus $w$ equal two and the unnormalized
+density is at least $e^{-2s}$. This bound persists under mixing and censoring.
+The total entropy cost on late-neighbor events is at most
+$2Le^{-t^\eta}\log(2t/\eps)=o(1)$.
+
+With both neighbors censored, integrate out their times. The center has
+density proportional to $e^{-ws}A_-(s)A_+(s)$ with
+\[
+ A_-(s)=\int_0^t
+ \exp[-ur-(1-x)\min(r,s)-(1-p)\min(r,T_{-2})]\,dr
+\]
+and the reflected formula on the right. The factors are constant for $s\ge t$.
+The terminal value on the left is at least $\int_0^1e^{-2r}dr$.
+In the difference from that value only $r>s$ contributes. Hence
+\[
+ 1\le A_-(s)/A_-(\infty)\le1+C e^{-s/2}/u
+\]
+and similarly with $v$. Average the product of ratios against a rate-$w$
+exponential. The result is $1+E$ with $0\le E\le Cw/(uv)$, using $u,v\le1$.
+The actual late mass is therefore $q_i(1-\theta)$ with
+$\theta=E/(1+E)\le CKt^{-\eta}$ on $J$.
+Conditional on lateness the two laws agree. The entropy is bounded by the
+Bernoulli chi-square divergence $q_i\theta^2/(1-q_i)$.
+Since $q_i\le e^{-\eps}$, this is at most $C_{\eps,K}t^{-\eta}$ times the
+deficit $q_i\theta$. On averaging over the no-late-neighbor event, the deficit
+is bounded by the corresponding weighted nonpeak probability by the proof of
+\eqref{eq:bound}. Their total is bounded. Thus the expected entropy tends
+to zero. Pinsker's inequality gives $\E\|P_J-Q_J\|_{\TV}\to0$.
+
+\subsection{Counting the misleading layouts in \texorpdfstring{$H$}{H}}
+By the isolating tiles we may compute in the stationary line in the bulk,
+at expected count error $o(1)$, choosing $C_0$ sufficiently large.
+In the orientation with peaks at both $-1,1$, the exterior rates are one and
+the center rate two. Integrate the peak times from the maximum of their
+neighbors to infinity. The resulting spatial density is
+\begin{equation}\label{eq:five}
+ \frac{1}{uv}\int_{\R_+^3}
+ \ph(r)\ph(l)e^{-r-l-2s-u\max(r,s)-v\max(l,s)}\,dr\,dl\,ds
+ =\frac{c/2+o(1)}{uv}
+\end{equation}
+uniformly on $H$. Indeed $(s\ph(s))'=e^{-s}\ph(s)$ and
+$s\ph(s)\to e^{-\gamma}$. All other orientations together contribute at most
+\[
+ C\big[(1/u+1/v)\log t+(1+1/w)\log^2t\big]=o(1/(uv)).
+\]
+This follows from the same orientation bounds, now allowing a peak at zero
+which excludes both neighboring peaks. Use $p\ge u/2,q\ge v/2$ eventually,
+$uv<t^{-1-\eta}$ and $w\ge\eps/t$. The Jacobian for the four gaps is
+$t^{-2}uv\log^2t$. Thus the expected number of other orientations vanishes.
+The leading case with $s>t$ has vanishing mass by the factor $e^{-2s}$.
+With high probability no center in $H$ is actually late.
+
+For the Poisson limit, first keep only the leading case with $r,l,s\le R_0$
+and both peaks above fixed $R_0>1$. The lower limits for both peak integrals
+become $R_0$. The limiting numerator is now
+\[
+ c_{R_0}=\left(\int_0^{R_0} e^{-r}\ph(r)dr\right)^2
+                \int_0^{R_0}e^{-2s}ds\ \uparrow\ c/2.
+\]
+The expected loss is arbitrarily small on taking $R_0$ large after the limit.
+At $R_0$ the three earlier cars have distances $2+u,2+v$ between starts.
+Each intervening gap will take exactly one car, uniformly and independently.
+Two distinct retained centers cannot have index difference one or three
+because an early car would be late, or two because $p,q\gg K/t$.
+At distance four only an exterior old car is shared. Thus four distinct
+gaps have to be filled for a pair. In a spatial block of length $d$, insert
+the required five or six old proposals. Each relative distance contributes at most
+\[
+ (K/t)\int_{t^{-1+\eta}}^{t^{-\eta}}du/u .
+\]
+This integrates the chance of a uniform fill sufficiently close to the center.
+There are at most two free origin coordinates. The resulting ordered pair
+bound is $C_{K,R_0}(1+d)^2(\log t/t)^4$. Its sum over square-root blocks
+tends to zero. The block argument and then removal of $R_0$ give a Poisson
+limit with intensity
+\[
+ (c\rho/2)\,d\xi\,d\alpha\,d\beta\,da\,db
+\]
+on the trimmed upper triangle and central marks, with normalized position $\xi$.
+
+\paragraph{Finishing the proof.}
+Replace $B$ by its independent clocks, set every entry of $H$ to the cemetery
+symbol, then replace the marginal on $J$ by its independent clocks.
+The three expected costs vanish in the stated successive limits.
+The resulting law differs from $Q$ in TV by exactly
+$1-\prod_{i\in H}(1-e^{-tw_i})$. The triangle inequality now reduces the
+distance itself to this random product. Pass to the Poisson limit and remove
+the cuts. The pushforward of $d\alpha\,d\beta$ under $z=\alpha+\beta$ is
+$z\,dz$. The area of $a+b>1$ in the unit square is $1/2$. The discarded
+limiting weight is controlled by $\int_0^\infty ze^{-z}dz=1$.
+This proves the distributional assertion in \eqref{eq:tv} and, by the
+Poisson product formula, its expectation. At $t=A\sqrt L\log L$ one has
+$\rho=1/(4A^2)$. Further censoring contracts TV for each layout.
+Comparison to fixed $A$ followed by $A\to0$ or $A\to\infty$, and subsequences
+for necessity, proves all of Theorem~\ref{th:tv}. \hfill$\square$
+
+\section{What changes on a grid?}\label{sec:grid}
+The accompanying \texttt{lattice-supplement.md} gives a proof for meshes
+$h\downarrow0$. For $ht\to\lambda<\infty$ at the scale of
+Theorem~\ref{th:tv} the limiting random product is unchanged at $\lambda=0$.
+For $\lambda>0$ its intensity becomes
+\[
+ (c\rho/4)\lambda^2\sum_{j\ge1}j\delta_{j\lambda}.
+\]
+The multiplicity $j$ counts the decompositions of $w=jh$ into $h$ plus two
+nonnegative lattice gaps. For $ht\to\infty$ and
+$L h^2\log^2(1/h)e^{-ht}\to\sigma\in(0,\infty)$,
+the distance converges in probability to $1-e^{-c\sigma/4}$.
+Thus the random transition itself can become deterministic.
+
+\begin{cor}[A single criterion for all vanishing meshes]
+Let $h\to0$, allowing continuum terms, and $t\to\infty$. Put
+$N=\min(t,1/h)$, with $1/0=\infty$, and
+\[
+ \Xi_L(t)=L\log^2(N)\begin{cases}
+ 1/t^2,&h=0,\\
+ h^2 e^{-ht}/(1-e^{-ht})^2,&h>0.
+ \end{cases}
+\]
+Then $\E D_L(t)=1-\exp(-c\Xi_L(t)/4)+o(1)$. In particular, the
+conditional independent approximation is valid in TV in probability
+exactly when $\Xi_L(t)\to0$.
+\end{cor}
+\begin{proof}
+On a subsequence with $\Xi_L(t)$ tending to a finite positive value,
+pass further to $ht\to\lambda\in[0,\infty]$. For finite $\lambda$,
+$\log N\sim\log t$. Integrating $e^{-z}$ against the displayed intensity
+uses $\sum_{j\ge1}j e^{-j\lambda}=e^{-\lambda}/(1-e^{-\lambda})^2$
+for $\lambda>0$, with continuous limiting factor at zero. The case
+$\lambda=\infty$ gives the second regime directly. For sufficiently small
+$h$, $\Xi_L$ is continuous and strictly decreasing on $[e^2,\infty)$,
+since $x/(2\sinh(x/2))$ decreases for $x>0$ and $\log(t)/t$ decreases there.
+The cutoffs giving any fixed positive value of $\Xi_L$ tend to infinity.
+Squeeze by those cutoffs and use monotonicity of TV to treat limits zero
+and infinity. This proves the formula by subsequences. Use boundedness
+of TV for the equivalence.
+\end{proof}
+At a fixed last-arrival coordinate $Z_L(t)=z>0$ the factor in $\Xi_L$
+before $\log^2 N$ equals $z^2/(Lc_h^2)+zh/c_h$. Thus it costs $o(1)$ in
+expected TV to use the independent model for the entire late history on
+every vanishing mesh. Here $N\le O_z(L)$ and $N\le1/h$.
+
+Fixed meshes admit a different analysis. It explains why substituting the
+continuum proxy on a coarse grid can fail even at the last-arrival scale.
+The following argument is independent of the refining-mesh supplement.
+
+\begin{thm}[Fixed grid and a local correction]\label{th:grid}
+Fix $h=1/k$ with $k\ge2$. Use the same censored laws with rates $w_i$ as
+above. There is a finite measure $\nu_h$ on $(0,1)$, specified below in terms
+of finite strings of cars, such that
+$\int a\,\nu_h(da)=c_hh$. Write $m_h=\int\nu_h(da)>c_hh$.
+If $Le^{-ht}\to v\in(0,\infty)$, then
+\[
+ D_L(t)\ \xrightarrow{\PP}\
+ \E\left[\left(1-e^{v(m_h-c_hh)}\prod_{a\in\mathcal N_v}a\right)_+\right],
+ \qquad \mathcal N_v\sim\text{Poisson}(v\nu_h).
+\]
+This limit is strictly between zero and one. An independent model with a
+layout-dependent thinning specified below has vanishing conditional TV error
+on this scale. The uncorrected error tends to zero for $Le^{-ht}\to0$ and
+to one for $Le^{-ht}\to\infty$. For $k=1$ the true and independent laws
+agree identically.
+\end{thm}
+
+\begin{proof}
+Cut the string at every gap $1-h$. The shared coefficient vanishes there, so
+\eqref{eq:posterior} makes the components independent given $X$. A separating
+edge is forced with fixed positive probability in a bounded tile. Prescribe
+two starts exactly $2-h$ apart, at least one unit inside the tile, with
+the first two proposals there, one at each site. Both are accepted,
+and no car ever fits between them. Thus component sizes have geometric upper
+tails in spatial distance by independent tiles. This also holds around a
+deterministic cell on the whole line.
+
+For each $w_i=h$ set
+\[
+ a_i=\lim_{s\to\infty}e^{hs}\PP(T_i>s\mid X).
+\]
+It depends only on its finite component with widths and edge coefficients.
+For clarity, integrate \eqref{eq:posterior} over the other times in that
+component, obtaining density $h e^{-hs}F_i(s)$, where $F_i$ is decreasing.
+Replacing both incident minima by the corresponding neighbor times gives
+$F_i(\infty)>0$ by dominated convergence. Its mean under $\Exp(h)$ is one,
+and at least one incident edge has positive weight for a nontrivial street
+and $w_i=h$. Thus $0<a_i=F_i(\infty)<1$. On the whole line use these same
+finite integrals for the components cut at both ends. Let $\nu_h$ be the mean
+count per unit length of such marks. It is finite, supported on a countable
+set, and has positive mass since three touching cars can likewise be forced.
+
+The empirical measure $L^{-1}\sum_{w_i=h}\delta_{a_i}$ converges to $\nu_h$
+in total variation in probability. Indeed truncate components at a fixed
+length, giving only finitely many types away from the walls. Counts per
+unit cell are bounded and determined in a fixed region of the jammed layout,
+so the tile argument gives summable covariances and a law of large numbers.
+Boundary cells contribute negligibly. The expected discarded mass is exponentially
+small in the truncation length by the preceding forcing argument.
+
+Set $q=e^{-ht}$. Retain only minimal-width cars and independently flag each
+with probability $qa_i$, assigning flagged cars time $t+\Exp(h)$, the rest
+the cemetery symbol. We show this corrects the conditional law. Wider cars
+cost at most $Lq^2$ by \eqref{eq:dom}. Two minimal cars are jointly late
+with probability at most $q^2$ by conditioning on the other times. In any
+fixed component the marginal tail measure of car $i$ differs from the
+proposed one by $o(q)$ in total variation, by convergence of $F_i$.
+For components of bounded size this is uniform over finitely many types.
+Their joint error is bounded by the sum of marginal tail errors up to a
+constant factor, plus $O(q^2)$ per bounded component, by separating no flags,
+one flag and two or more. Sum using conditional component independence.
+The discarded long components cost at most $2q$ times the number of cars
+there. Taking the truncation length to infinity proves the claim in expected TV.
+
+The corrected void probability therefore tends to
+$\exp(-v\int a\,d\nu_h)$. Comparing with Theorem~\ref{th:time} gives
+$\int a\,d\nu_h=c_hh$. For the uncorrected law also discard wider cars at
+cost at most $Lq^2$. The corrected-to-uncorrected likelihood ratio under
+the latter product law is
+\[
+ \prod_{\text{flagged }i}a_i
+ \prod_{\text{unflagged }i:\,w_i=h}\frac{1-qa_i}{1-q}.
+\]
+The second product tends to $e^{v(m_h-c_hh)}$, since the number of flags
+is tight. The conditional law of the flagged marks converges in probability
+to the indicated Poisson measure, by the empirical convergence and independent
+Bernoulli thinning with total squared probabilities $O(Lq^2)$.
+Equivalently one may check along almost surely convergent subsequences of
+empirical measures. Taking the bounded continuous positive part of one
+minus the ratio gives the result. The two limiting Poisson laws have different
+finite masses and share the empty outcome. As $v\to\infty$ their total counts
+separate by the law of large numbers, and as $v\downarrow0$ both empty out.
+Monotonicity in the censoring time finishes the proof. With $k=1$ all proposals
+at distinct sites are compatible, giving exact independence.
+\end{proof}
+
+\subsection{An explicit dimer calculation}
+For $h=1/2$ the components are strings of touching dimers. Define, on $L^2[0,1]$,
+\[
+ f(x)=x,\qquad Kg(x)=\int_0^1\max(x,y)g(y)\,dy,\qquad
+ Z_m=\langle f,K^{m-1}f\rangle.
+\]
+The mean number per unit length of maximal strings of size $m$ is
+$2e^{-2} Z_m$. To see this, prescribe the string and its two immediate exterior
+cars, each at a free spacing $1/2$ from the string. Apply the run density
+argument, now with endpoint width $h+g$ and shared length $1-h-g$.
+The two exterior time integrals each give
+$\int_0^\infty e^{-s}\ph_{1/2}(s)ds=2/e$.
+Within the string put $x_i=e^{-s_i/2}$. The private factors and time
+differentials give $2^m x_1 x_m\prod_i dx_i$ (two endpoint factors even
+for $m=1$), and each shared edge gives $\max(x_i,x_{i+1})$.
+The position weight per unit length is $h^{m+1}$, giving the formula.
+
+For $2\le i\le m-1$ the tail coefficient is obtained by evaluating the
+marginal density at $x_i=0$, so it equals $Z_{i-1}Z_{m-i}/Z_m$.
+This gives all atoms of $\nu_h$, one per internal site with the string's
+intensity as weight. The Hilbert--Schmidt norm of $K$ is $1/\sqrt2$ and
+$(I-K)^{-1}f=e^x$ by substitution. Hence
+\begin{align*}
+ \frac{m_h}{2e^{-2}}&=\sum_{m\ge3}(m-2)Z_m
+  =\left\|\sum_{j\ge1}K^j f\right\|_2^2
+  =\int_0^1(e^x-x)^2dx=\frac{3e^2-13}{6},\\
+ \frac{\int a\,d\nu_h}{2e^{-2}}&=\left(\sum_{m\ge1}Z_m\right)^2
+     =\left(\int_0^1 xe^x dx\right)^2=1 .
+\end{align*}
+At $Z_L(t)=1$ the uncorrected conditional probability of completion
+converges to $\exp[-(3e^2-13)/6]\simeq0.2170$.
+The true conditional probability converges to $e^{-1}\simeq0.3679$.
+The difference survives arbitrarily long streets.
+
+\section{Checks, qualifications and further questions}
+A rational arithmetic enclosure gives
+\[
+ 0.55522845870614352\ \le S(0)\le\ 0.55522845870614363 .
+\]
+For $f(z)=ze^{-z}/(z+e^{-z})$, differentiate $(z+e^{-z})f=ze^{-z}$.
+The multiplier is at least one, with positive-order derivatives bounded
+in absolute value by one. Derivatives of the right side of order $j$ are
+bounded by $j+1$. Leibniz's rule gives successive bounds $1,3,10,44,254$
+through order four for $f$. The code uses composite Simpson quadrature on
+$[0,40]$ with step $2^{-15}$, its error at most $40\cdot254\cdot2^{-60}/180$,
+and tail at most $e^{-40}$. The alternating Taylor bounds on the one-step
+exponential are propagated with outward integer rounding.
+
+The accompanying programs use two representations. The simulations split
+an interval at the first accepted car, with independent future subintervals.
+The finite exact calculation instead integrates chronological order cones of
+\eqref{eq:posterior} and compares to enumerating currently legal placements.
+These are checks on the proposed proofs. The stochastic theorems have not
+been formalized.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Observable & Streets & Observed & Prediction\\
+\midrule
+Continuum, $L=8192$, minimum width wins & 12000 & .5490 & .5552\\
+Second width wins, same streets & 12000 & .1912 & .1933\\
+$Z_L(M)\ge1$, same streets & 12000 & .3703 & .3679\\
+Also $cL(1-G_{\max})\le1$ & 12000 & .2339 & .2325\\
+$2cL\log L\,G_{\min}\le1$ & 12000 & .7066 & .6321\\
+Corrected threshold, fresh $L=4096$ & 30000 & .6317 & .6321\\
+Dimer $L=4096$, $Z_L(M)\ge1$ & 12000 & .3697 & .3679\\
+Dimer squared proxy completion probability & 12000 & .04717 & .04709\\
+\bottomrule
+\end{tabular}
+\end{center}
+Predictions are limits, with one important finite-size adjustment. The discrepancy
+in the fifth row prompted \eqref{eq:tiny}. At $8192$ the corrected prediction for
+that same event is $0.7003$. In the fresh run we chose
+$y=0.00003760269133755$ by solving $4096\Lambda(y)=1$ before sampling,
+and tested $G_{\min}\le y$. The uncorrected leading threshold in those fresh
+streets gave $0.7026$. Typical Monte Carlo standard errors for event frequencies
+are at most $1/(2\sqrt{\text{streets}})$. The finite-size bias can exceed them.
+No sample of the last time alone verifies the conditional TV theorem.
+
+The five-car test sums all 120 order weights exactly on both sides of the diagonal and at equality. The exact comparison also covers 104 small lattice models with 3051 layouts in total.
+The dimer check integrates polynomial transfer iterates through length 100 with
+rational coefficients. Lean 4 verifies deterministic statements for arbitrary
+integer layouts, including the greedy rank criterion, private and shared counts,
+unique single fills, and the shared-anchor versus disjoint-anchor alternatives.
+See the separate formal scope and replay transcript.
+
+\paragraph{Open questions.}
+How much precision must a photograph retain for a nonzero limiting chance of
+identification? A reliability limit for rounding an already parked continuous
+street would differ in setup from restricting the proposal grid.
+Can one build an equally local correction to remove the five-car error in
+the continuum and find its next breakdown time? Finally, the clock law uses
+one-dimensional separation and one-car terminal gaps. It gives no general
+dimension-dependent exponent. In a planar process even the geometry of the
+small regions competing for the last arrival needs a separate analysis.
+
+\begin{thebibliography}{99}\fontsize{9.5}{11.4}\selectfont\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\bibitem{AGG} R. Arratia, L. Goldstein and L. Gordon.
+Two moments suffice for Poisson approximations. Ann. Probab. 17 (1989), 9--25.
+\doi{10.1214/aop/1176991491}.
+\bibitem{Bartelt} M. C. Bartelt, J. W. Evans and M. L. Glasser.
+The car-parking limit of random sequential adsorption. J. Chem. Phys. (1993),
+1438--1439. \doi{10.1063/1.465338}.
+\bibitem{Ciesla} M. Cie\'sla. Scaling properties of the number of random sequential
+adsorption iterations needed to generate saturated random packing.
+J. Stat. Phys. 166 (2017), 39--44. \arxiv{1607.06668}.
+\bibitem{DGL} G. De Smedt, C. Godr\`eche and J. M. Luck.
+Jamming, freezing and metastability in one-dimensional spin systems.
+Eur. Phys. J. B (2002), 363--380. \arxiv{cond-mat/0202465}.
+\bibitem{DM} D. Dong and N. Mani. Maximum gaps in one-dimensional hard-core models.
+Electron. Commun. Probab. (2023). \arxiv{2210.10088}.
+\bibitem{Itoh} Y. Itoh. On the minimum of gaps generated by one-dimensional random packing.
+J. Appl. Probab. 17 (1980), 134--144. \doi{10.1017/S0021900200046878}.
+\bibitem{Kumar} G. P. Kumar. Exact finite-length theory of uniform car parking.
+Preprint (2026), \arxiv{2608.22671}, Secs.~7.5 and 9.6.4.
+\bibitem{LP} G. Last and M. Penrose. Lectures on the Poisson Process.
+Cambridge University Press, 2017, Chs.~4--5.
+\bibitem{Morrison} J. A. Morrison. The minimum of gaps generated by random packing
+of unit intervals into a large interval. SIAM J. Appl. Math. 47 (1987), 398--410.
+\doi{10.1137/0147025}.
+\bibitem{Pinsky} R. G. Pinsky. A new look at some aspects of one-dimensional
+random sequential adsorption and its continuum limit. Preprint (2026).
+\arxiv{2608.04730}.
+\bibitem{PWN} V. Privman, J.-S. Wang and P. Nielaba. Continuum limit in random
+sequential adsorption. Phys. Rev. B 43 (1991), 3366--3372.
+\doi{10.1103/PhysRevB.43.3366}.
+\bibitem{Rao} V. Rao, R. P. Adams and D. Dunson. Bayesian inference for
+Mat\'ern repulsive processes. \arxiv{1308.1136}.
+\bibitem{RTT} M. D. Rintoul, S. Torquato and G. Tarjus. Nearest-neighbor statistics
+in a one-dimensional random sequential adsorption process.
+Phys. Rev. E 53 (1996), 450--457. \doi{10.1103/PhysRevE.53.450}.
+\bibitem{SL} A. V. Subashiev and S. Luryi. Correlation effects in sequential
+energy branching. Phys. Rev. E 81 (2010), 021123. \arxiv{0911.1532}.
+\bibitem{Sudbury} A. Sudbury. The expected duration of random sequential adsorption.
+Ann. Appl. Probab. 18 (2008), 100--108. \arxiv{0801.3184}.
+\bibitem{Ziff} R. M. Ziff. Traces of the arrival history in the jammed state of random
+sequential adsorption. J. Phys. A 27 (1994), L657--L662.
+\doi{10.1088/0305-4470/27/18/003}.
+\end{thebibliography}
+\end{document}

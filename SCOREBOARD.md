@@ -1,5 +1,9 @@
 # Proof fleet scoreboard
 
+## [Which car parked last? · 26 December 2026](Probability/Renyi-Parking-Last-Car-Inference-and-Sharp-Time-Transition-20261226/README.md)
+
+**Candidate proofs with internal review.** Optimal last-car probability 0.555228458706… and a sharp conditional transition for late arrivals. The maximum-gap argument supplies a dependence step left conditional by Kumar. Exact enumeration, interval bounds and 128,000 simulated streets. [Lean](Probability/Renyi-Parking-Last-Car-Inference-and-Sharp-Time-Transition-20261226/formal/README.md) covers deterministic lattice lemmas only. Priority remains provisional.
+
 ## [Derrida–Retaux critical survival and uniform lattice law · 26 December 2026](Probability/Derrida-Retaux-Critical-Profile-and-Free-Energy-20261226/README.md)
 
 Proposed proof of the exact equivalent 4/((m−1)²n²) and the tilted local profile under the conjectured third moment condition. Internal review and exact recurrence checks included. External verification and priority assessment remain open.
