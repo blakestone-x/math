@@ -13,6 +13,13 @@ Interchanging the factors can reverse the comparison. The
 [five-spin example](blocks/asymmetry.md) is smallest in a uniform field.
 The arbitrary-cover questions remain open in this work.
 
+**Sharp delay bound.** The [quantitative follow-up](blocks/delay/README.md)
+gives a proposed sharp supremum of $\sqrt{1+hc}$ for the ratio of the
+new to the old first zero after adding one bond to a positive
+spin-symmetric Lee–Yang weight. Here $h=\tanh J$ and $c$ is the old
+pair expectation. The universal supremum is $\sqrt2$. Allowing the
+number of bonds to grow removes every fixed bound.
+
 **A precise prediction.** Cut one vertex of a triangle into two
 ends, join copies in a ring and keep the bond strengths unchanged.
 Two copies make a hexagon, three make a nine-cycle. What can a spin

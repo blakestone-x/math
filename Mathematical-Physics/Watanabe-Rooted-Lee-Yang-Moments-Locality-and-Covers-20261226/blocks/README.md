@@ -42,6 +42,14 @@ The example refutes an extension we tested. We know of no published
 conjecture asserting it. Ordinary pair ferromagnets obey the classical
 comparison. Watanabe's conjectures on covers are unaffected.
 
+**How much later?** The [follow-up manuscript](delay/README.md)
+gives the sharp supremum $\sqrt{1+hc}$ at fixed bond parameter
+$h=\tanh J$ and pair expectation $c$ in $(0,1)$. One bond permits
+a factor approaching $\sqrt2$. Arbitrarily many bonds of a single
+fixed positive strength permit unbounded delay. The same paper
+compares ordered zeros after general even insertions and shows
+how a delay can stop growing at a finite coupling.
+
 ## A comparison that survives
 
 Start with a finite connected Ising pair ferromagnet with positive

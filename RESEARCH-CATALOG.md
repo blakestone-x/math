@@ -5,6 +5,7 @@
 - [The critical pebbling test fails at every even subdivision count](Graph-Theory/Csernak-Soukup-Almost-Stacked-Exact-Tree-Classification-20261226/critical/README.md) · Correction to the earlier status, replication of Fairfax-Ball's example and proposed family proof.
 - [Perfect pebblability of rectangular rook boards](Graph-Theory/Csernak-Soukup-Almost-Stacked-Exact-Tree-Classification-20261226/rook/README.md) · Proposed classification with a unique nonbipartite exception and unconditional proof of the cyclic block result.
 - [A five-spin reversal and the first-zero comparison](Mathematical-Physics/Watanabe-Rooted-Lee-Yang-Moments-Locality-and-Covers-20261226/blocks/README.md) · Sharp examples, a proposed multiplier theorem and new cases of Watanabe's questions on graph covers.
+- [How far can one bond delay the first Lee–Yang zero?](Mathematical-Physics/Watanabe-Rooted-Lee-Yang-Moments-Locality-and-Covers-20261226/blocks/delay/README.md) · Proposed sharp ratio bound, equality in the tangent bound and unbounded delay for growing stars.
 
 ## [Fractal errors and parking history · 26 December 2026](Probability/Renyi-Parking-Fractal-Sensors-Entropy-Threshold-and-Critical-Law-20261226/README.md)
 
