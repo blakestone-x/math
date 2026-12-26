@@ -1,0 +1,44 @@
+import AffineCircleDistance
+
+#check AffineCircleDistance.sign_reduce
+#print axioms AffineCircleDistance.sign_reduce
+#check AffineCircleDistance.crossing_iff
+#print axioms AffineCircleDistance.crossing_iff
+#check AffineCircleDistance.crossOrbits_exact
+#print axioms AffineCircleDistance.crossOrbits_exact
+#check AffineCircleDistance.winding_shift
+#print axioms AffineCircleDistance.winding_shift
+#check AffineCircleDistance.winding_at_most_one
+#print axioms AffineCircleDistance.winding_at_most_one
+#check AffineCircleDistance.reverse_winding
+#print axioms AffineCircleDistance.reverse_winding
+#check AffineCircleDistance.positive_gap
+#print axioms AffineCircleDistance.positive_gap
+#check AffineCircleDistance.negative_gap
+#print axioms AffineCircleDistance.negative_gap
+#check AffineCircleDistance.sum_index_real
+#print axioms AffineCircleDistance.sum_index_real
+#check AffineCircleDistance.interval_gap_weights
+#print axioms AffineCircleDistance.interval_gap_weights
+#check AffineCircleDistance.weightedGap_exact
+#print axioms AffineCircleDistance.weightedGap_exact
+#check AffineCircleDistance.weightedGap_zero
+#print axioms AffineCircleDistance.weightedGap_zero
+#check AffineCircleDistance.normalized_weightedGap
+#print axioms AffineCircleDistance.normalized_weightedGap
+#check AffineCircleDistance.winding_shift_bound
+#print axioms AffineCircleDistance.winding_shift_bound
+#check AffineCircleDistance.pair_weight_sum
+#print axioms AffineCircleDistance.pair_weight_sum
+#check AffineCircleDistance.affineLength_shift_one_sided
+#print axioms AffineCircleDistance.affineLength_shift_one_sided
+#check AffineCircleDistance.affineLength_shift_bound
+#print axioms AffineCircleDistance.affineLength_shift_bound
+#check AffineCircleDistance.orderedKernel_sym
+#print axioms AffineCircleDistance.orderedKernel_sym
+#check AffineCircleDistance.orderedKernel_sym_bound
+#print axioms AffineCircleDistance.orderedKernel_sym_bound
+#check AffineCircleDistance.finiteDistanceLaw_sym
+#print axioms AffineCircleDistance.finiteDistanceLaw_sym
+#check AffineCircleDistance.finiteDistanceLaw_error
+#print axioms AffineCircleDistance.finiteDistanceLaw_error
