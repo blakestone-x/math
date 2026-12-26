@@ -1,0 +1,5 @@
+# Lean-verified finite birth–death core
+
+For arbitrary positive finite nonuniform rates the formal development proves the finite access harmonic solution and its boundary uniqueness, reflected Poisson mean-hit gradient equation and unique weighted double sum, a deterministic drawdown bound in literal exp/log-potential coordinates, access bounds, and deep-site left exit bound exp(−a). Identification as actual CTMC probabilities and expectations uses the classical finite harmonic/Poisson theory in the paper; the stochastic time-sampling limits, KMT coupling and full temporal asymptotic theorem remain audited prose, not Lean.
+
+Independent fresh object replay compiled the exact source and standalone importer, all 22 theorem axiom reports using standard axioms only. Exact source SHA256 dd18e1f7faa047fb350a1786f6b7a96790e3d88f71a590aa7301787d17842a9a. Run bash build.sh with LEAN_BIN and SINAI_FINITE_DEPS pointing to the pinned Lean 4.30.0-rc1 and exact built dependency checkout. This is local independently replayed verification; not an external clean public CI run.
