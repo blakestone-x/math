@@ -1,4 +1,4 @@
-# One hundred and fifteen research programs worth reading first
+# One hundred and eighteen research programs worth reading first
 
 **December 26, 2026 — updated selection; older source links pinned to immutable snapshots, newest AG links to this release.** Ranked by breadth, established source importance, exactness and verification, not by commit date. A program can contain multiple papers or companion results; this is not a count of novel conjecture resolutions. All entries have repository-documented internal audits. Human peer review and priority remain provisional. Lean scope is stated separately.
 
@@ -241,3 +241,9 @@
 **114. Regular Ising graphs: averaged quenched CLT and variance.** Equal averaged and graph-conditioned variances under uniqueness regimes with the stated zero-field exclusions. All field derivatives have graph fluctuation o(sqrt N) at nonzero field; no ordered/critical zero-field CLT or irregular-degree claim. [Proofs and audit receipts](Probability/Giardina-Giberti-VanDerHofstad-Prioriello-Regular-Ising-Averaged-Quenched-CLT-20261226/README.md).
 
 **115. Explicit fractional isoperimetric stability bounds.** Elementary explicit fixed-exponent constant for all 0<s<1, sharp small-s order with known priority on the order. No explicit uniform near-one bound or stronger shrinking-radius conjecture. [Proofs and audit receipts](Analysis/Figalli-Fusco-Maggi-Millot-Morini-Fractional-Isoperimetry-Explicit-Constants-20261226/README.md).
+
+**116. Perturbed random walks: quenched Bessel laws, exact speeds and critical extremes.** All stated weak perturbation speed regimes and α=1 classification, plus exact logarithmic height and Fréchet excursion maxima at the positive-recurrence boundary. No Sinai-background claim. [Proofs and audit receipts](Probability/Menshikov-Wade-Perturbed-RWRE-Polynomial-Speeds-Critical-Bessel-and-LogHeight-Maximum-20261226/README.md).
+
+**117. Lévy intermittency: exact power-order moments across every skew.** Sharp power-order stationary subcritical moments for all stable-noise skew parameters, including positive-skew endpoint via companion, arbitrary positive-power nonlinear damping, and moving logarithmic bin asymptotics. Earlier heuristic predictions credited; no normalized moment limit or pointwise density claim. [Proofs and audit receipts](Mathematical-Physics/VanKan-Alexakis-Brachet-Petrelis-Levy-Intermittency-Moment-Exponents-All-Skews-20261226/README.md).
+
+**118. Generic edge-length and coplanarity rigidity of every simple convex polytope.** All simple types in dimensions d≥3, generic edge-length-map rank and independent edge perturbations iff simplex for d≥4. Exact source sense, not full arbitrary-polytope conjecture. [Proofs and audit receipts](Geometry/Himmelmann-Schulze-Winter-Generic-First-Order-Rigidity-All-Simple-Polytopes-All-Dimensions-20261226/README.md). [Lean incidence component](Verification/Himmelmann-Schulze-Winter-Actual-Simple-Incidence-Tangent-Dimension-Facet-Gauge-Lean-20261226/README.md).

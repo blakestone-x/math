@@ -1,5 +1,12 @@
 # Mathematical research — Blake Stone
 
+## December 26 — Critical random environments, exact Lévy intermittency moments and all-simple-polytope rigidity
+
+- [Perturbed random walks: quenched Bessel laws, exact speeds and critical extremes](Probability/Menshikov-Wade-Perturbed-RWRE-Polynomial-Speeds-Critical-Bessel-and-LogHeight-Maximum-20261226/README.md): All stated weak perturbation speed regimes and α=1 classification, plus exact logarithmic height and Fréchet excursion maxima at the positive-recurrence boundary. No Sinai-background claim.
+- [Lévy intermittency: exact power-order moments across every skew](Mathematical-Physics/VanKan-Alexakis-Brachet-Petrelis-Levy-Intermittency-Moment-Exponents-All-Skews-20261226/README.md): Sharp power-order stationary subcritical moments for all stable-noise skew parameters, including positive-skew endpoint via companion, arbitrary positive-power nonlinear damping, and moving logarithmic bin asymptotics. Earlier heuristic predictions credited; no normalized moment limit or pointwise density claim.
+- [Generic edge-length and coplanarity rigidity of every simple convex polytope](Geometry/Himmelmann-Schulze-Winter-Generic-First-Order-Rigidity-All-Simple-Polytopes-All-Dimensions-20261226/README.md): All simple types in dimensions d≥3, generic edge-length-map rank and independent edge perturbations iff simplex for d≥4. Exact source sense, not full arbitrary-polytope conjecture.
+- [Actual HSW simple incidence tangent dimension and stationary-facet gauge Lean](Verification/Himmelmann-Schulze-Winter-Actual-Simple-Incidence-Tangent-Dimension-Facet-Gauge-Lean-20261226/README.md): 16 independent standard-only reports; geometric generic rigidity remains prose.
+
 ## December 26 — Planar voter functional limits, tensor PFE, regular Ising CLT and explicit fractional stability
 
 - [Planar voter model: functional limit law and Gaussian noise conjectures](Probability/Xue-Planar-Voter-Occupation-Time-Functional-CLT-Conjectures2-2-7-2-Inhomogeneous-20261226/README.md): Conjectures 2.2 and 7.2 in the 2026 source, plus nonconstant uniformly continuous product initialization and finitely many target sites. Single-time CLT and original predicted covariance credited.
