@@ -1,0 +1,15 @@
+# Independent cold audit: finite diagonal-object half-Hölder covariance stability
+
+Exact 9760 B SHA256 db994cd628106937812d93052805edbdd66a166fe0d4660f74d8c3375006f595. Mathematical PASS. This is fixed finite observation geometry (or finite positive dictionary), covariance-only deterministic estimate, not continuum-grid-uniform or optical noise claim.
+
+1. Under ker H⊆ker Q, P=H^+H gives PQ=QP=Q. For A=PRQ, B=QRQ, C=AA*, exact identities F=QCQ=B² and G=QC=BA* hold, including nonprojector Q. With R diag nonnegative and q_i=Qe_i, B=Σr_i q_i q_i*, A*y=Σr_i q_i (Py)_i. Minimum-norm solution of Bz=A*y equals weighted LS on active span S. Active zero q_i rows harmless. Write X rows q_i* in orthonormal S basis. X full column rank, W strictly positive on active indices; Cauchy–Binet det(X*WX)=Σ product weights·|det X_I|². Cramer's rule for column replacement X^(k) gives numerator Σ product weights conjugate det X_I·det X_I^(k), singular rows contribute zero. Thus convex combination of basis subsystem solutions valid also complex. Inverse norm of each subsystem is a fixed finite quantity determined by independent list q_i and its span, unchanged by basis selection. Max over all finite independent subsets K_Q bounds solution norm by K_Q||b||; here b=(Py)_active, norm≤||y||. Gives uniform A*=BT, ||T||≤K_Q with T=B^+A*, even when weights zero/unbounded and global B singular.
+
+2. For any uniform factorization A_j*=B_jT_j, G_j=F_j T_j. With ε=max data errors, F1(T1−T2)=(G1−G2)−(F1−F2)T2 has norm≤(1+K)ε. For unit y and u=(T1−T2)y, ||u||≤2K, and ||B1u||²=<u,F1u>≤2K(1+K)ε. The square-root monotonicity estimate ||B1−B2||≤sqrt ε gives ||A1*−A2*||≤[sqrt(2K(1+K))+K]sqrt ε. Exact for all ε, no small-error restriction. F/G compression norms ≤max(||Q||²,||Q||)||Cdiff||. Raw covariance conversion via H^+ left/right gives the stated ||H^+|| factor after square root; fixed geometry only.
+
+3. Sharpness fixed Q≠0: R1=sI, R2=0 gives A1=sQ, C1=s²Q², ratio diverges for every exponent>1/2. For raw Y, HQ≠0 since range Q lies in range H* (and nonzero), so same power. If Q=0 target identically zero. This is covariance-only; mean measurements may break scaling lower bound. No conflict with broader PSD quarter-Hölder witness, since that class lacks a fixed finite generator list.
+
+4. Fixed finitely generated PSD cone: decompose every fixed generator into finitely many rank-one u_lu_l*, duplicate its nonnegative coefficient. Then q_l=Qu_l and b_l(y)=u_l*Py, finite fixed analysis matrix uniformly bounded. Same weighted LS and factorization proof applies without generator commutativity. Sharp iff target not identically zero by scaling any admissible nonzero A0. Earlier quarter witness cannot lie in such a fixed cone by this argument (otherwise would contradict half modulus). No uniform dictionary growth claim.
+
+Primary Idier arXiv:1512.06260 §V finite acquisition and source's identifiability/precision distinction verified during prior optics audit. Classical Ben-Tal–Teboulle weighted LS convex-combination identity explicitly credited; our independent Cauchy–Binet reconstruction matches. Priority remains provisional.
+
+Conclusion PASS.

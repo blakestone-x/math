@@ -1,0 +1,21 @@
+import SpeckleCovariance
+#check SpeckleCovariance.observation_factorization_iff
+#print axioms SpeckleCovariance.observation_factorization_iff
+#check SpeckleCovariance.innerBlock_psd
+#print axioms SpeckleCovariance.innerBlock_psd
+#check SpeckleCovariance.covBlock_factorization
+#print axioms SpeckleCovariance.covBlock_factorization
+#check SpeckleCovariance.inner_square
+#print axioms SpeckleCovariance.inner_square
+#check SpeckleCovariance.cross_block
+#print axioms SpeckleCovariance.cross_block
+#check SpeckleCovariance.psd_square_injective
+#print axioms SpeckleCovariance.psd_square_injective
+#check SpeckleCovariance.psd_sandwich_null
+#print axioms SpeckleCovariance.psd_sandwich_null
+#check SpeckleCovariance.covariance_cross_unique
+#print axioms SpeckleCovariance.covariance_cross_unique
+#check SpeckleCovariance.deconvolved_covariance
+#print axioms SpeckleCovariance.deconvolved_covariance
+#check SpeckleCovariance.nested_observation_unique
+#print axioms SpeckleCovariance.nested_observation_unique

@@ -1,5 +1,14 @@
 # Mathematical research — Blake Stone
 
+## December 26 — Optical stability, complete ideal law and heterogeneous queue exceedance tails
+
+- [Nonquasitransitive infinite cover with growing injectivity radius](Graph-Theory/Woolls-Pryadko-NonQuasitransitive-Common-Infinite-Cover-Sharp-Injectivity-Radius-20261226/README.md): Explicit finite-compatible cover sequence; negative source implication, no percolation claim.
+- [Two-temperature Glauber–Ising heat cumulants](Mathematical-Physics/Bauer-Cornu-Joined-TwoTemperature-Glauber-Ising-All-Heat-Cumulants-20261226/README.md): Exact constructive all-order geometric recursion and analytic infinite-chain SCGF near zero at positive temperatures; mean prior credited.
+- [Large-N resetting gas dynamic limit](Probability/Biroli-Majumdar-Schehr-First-Passage-Resetting-Gas-Critical-Aging-Stationary-HeavyTails-20261226/dynamic.md): Exact tagged path limits, Gumbel jitter and rotating phase diffusion; single-cycle Gumbel prior.
+- [JSQ maximum and every queue tail](Probability/Kobayashi-Sakuma-Miyazawa-Heterogeneous-JSQ-Exact-Geometric-Prefactors-Periodic-Shape-20261226/max.md): Exact geometric prefactors, joint exceedance law and nonnegative original-coordinate moment domain.
+- [Optical covariance stability and ideal full-law identification](Applied-Mathematics/Idier-Nested-Speckle-Full-Covariance-Intermediate-Annulus-Exact-Identification-20261226/README.md): Sharp 1/4 general positive operators, full-law Gaussian vs finite-variance jumps dichotomy, no raw finite-image performance claim.
+- [Actual finite complex matrix optical covariance Lean](Verification/Idier-Actual-Finite-Complex-PSD-Nested-Optical-Covariance-CrossBlock-Lean-20261226/README.md): Exact cross-block identifiability, 20 standard-only root replay reports.
+
 ## December 26 — Dense clique tails and microscopic record-ordering phase transition
 
 - [Doldo–Pender second critical update period](Applied-Mathematics/Doldo-Pender-Three-Queue-Second-Critical-Exact-Floquet-Symmetry-Breaking-20261226/README.md): Exact unique swapped branch, certified source numerical threshold, supercritical local symmetry breaking activating third queue. No global basin claim.
