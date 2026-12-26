@@ -1,5 +1,15 @@
 # Chronological release index
 
+## December 26 — Two major complete research problems, certified entropy and consolidated manuscripts
+
+- [Complete Aldous–Krikun Open Problem 5, sharp logarithmic sparse-tour scale](Probability/Aldous-Krikun-OpenProblem5-Sharp-Logarithmic-Sparse-Euclidean-Tours-20261226/README.md): 2005/06 exact OP5 answer, stronger a.s. in Poisson/binomial any common coupling: m/log n→∞ and m/n→0 cost→c*, m=o(log n) cost→0; longest subcritical cheap cycles Θ(log n) a.s., rooted exponential deviations. Prior fixed-density/rooted theorem and BLM concentration credited. No critical-window or OP4 variance.
+- [Complete generalized Gaussian additive Conjecture 2: all exceptional scales excluded](Probability/Dytso-Bustin-Poor-Shamai-Generalized-Gaussian-Conjecture2-Full-Additive-Indecomposability-20261226/README.md): 2017 workshop/2018 journal Conj2 all 2<q≤p<∞, α>1, impossible independent additive decomposition. Exact strong offdiagonal α>0 and diagonal α≠1. Prior even-zero Senouf/Pólya and known parity case credited; separate multiplicative question Salazar 2026 prior STOP. No operational capacity or first priority claim.
+- [Certified scalar kernel games and hard-lattice shift phases](Analysis/Allard-Bolcskei-Certified-Scalar-Kernel-LP-and-Hard-Lattice-Phase-20261226/README.md): Explicit all-space attained scalar dual, compact exhaustion, rational finite-LP grid certificates and branch-free tail integrals for computable parameters; separate exact p≤2 classical center, non-even p>2 small-s sign phase and all p>2 large-s interior displacement/gain. No polynomial runtime, intermediate-transition or priority claim.
+- [Standalone four-model CKF manuscript](Papers/Chen-Kudler-Flam-Four-Laplacian-Growth-Models-Exact-Shape-Laws-Measured-GH-Counterexamples-20261226/README.md): 16-page self-contained actual LaTeX/PDF consolidated from three audited packets, two fidelity reviews. Prior credited. No separate theorem grouping.
+- [Standalone eight-page sparse Euclidean tours proof](Papers/Aldous-Krikun-OpenProblem5-Sharp-Logarithmic-Sparse-Euclidean-Tours-20261226/README.md): Two independently audited complete TeX/PDF, exact original and matching stronger regimes; no new grouping.
+
+Three scoped mathematical groupings and two consolidations. Proof audits are internal, no external peer review or settled priority. Classical concentration and Fourier/asymptotic machinery credited.
+
 ## December 26 — Full Banach entropy formula and fourth-model sandpile contrast
 
 - [Exact metric entropy across all real Banach exponent pairs in the strict compact regime](Analysis/Allard-Bolcskei-Mixed-Infinite-Exponent-Exact-Entropy-All-Banach-Pairs-Volume-Rigidity-20261226/README.md): Both p=∞ finite q and finite p q=∞ exact leading constants; q∞ scalar shifted lattice formula and explicit p=1 zeta constant (p=m=1 K=π/√2). Together with finite-p,q and prior pure box exact, all real strict compact pairs covered; optimized volume equality only Laplace and Gaussian diagonal. Prior order/rectangle/intervall packing credited.

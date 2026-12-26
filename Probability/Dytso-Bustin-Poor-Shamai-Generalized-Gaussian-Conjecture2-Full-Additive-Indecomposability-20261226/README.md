@@ -1,0 +1,7 @@
+# Dytso–Bustin–Poor–Shamai Conjecture 2: exact all-scale additive indecomposability
+
+Full internally audited answer to 2018 Conjecture 2: for every 2<q≤p<∞, independent αX_q=X_p+Y is impossible at every α>1. Strong off-diagonal α>0 and diagonal α≠1; all exceptional scales excluded by classical Senouf/Pólya zero asymptotics plus integer index rigidity and non-even Fourier/complex-zero argument. Source's even-denominator/non-even numerator subcase, almost-everywhere exclusion and classical Fourier zero results credited, no first-priority claim. Exact periodicity consequence distinct from classical location asymptotics, not a new named count. Do not infer operational capacity gaps or physical claims. Separate multiplicative Eq62/63 already solved by Salazar arXiv:2606.18458 (June 2026), not claimed here. Two independent cold mathematical audits and primary source checks. [Manuscript](manuscript.md) · [PDF](paper.pdf) · [Audit 1](independent-audit.md) · [Audit 2](second-independent-audit.md).
+
+## Broader shape-range companion
+
+For arbitrary finite positive p,q with max(p,q)>2, α>0, only trivial p=q>2, α=1, Y=0 is possible. Direct tail obstruction for q>p and real-zero contrast for p>2≥q, plus main theorem. Prior 2017 workshop exact provenance and Salazar multiplicative STOP. Dual audits, no new named count. [Proof](full-shape-companion.md) · [Audit 1](full-shape-audit-1.md) · [Audit 2](full-shape-audit-2.md).

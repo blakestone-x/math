@@ -1,0 +1,5 @@
+# The metric-measure limit does not determine Laplacian growth
+
+16-page standalone audited LaTeX/PDF consolidating the unconditional Chen–Kudler-Flam 2020 Open Question 5 negative answer for all four models. Exact three-model homogeneous/mixed-resistance interval shape, general variable-family cell-chain moving profile and exact continuum of subsequential shapes; integer abelian model on homogeneous/mixed D/T half-lines with exact bulk densities 4 and 9/2, bounded defects, O(1) endpoint errors. No arbitrary variable integer shape or strengthened energy-form theorem. Prior Ali–Dhar stationary breakpoint and Rossin edge-count credited. Two independent fidelity audits; no external validation or settled priority. [PDF](manuscript.pdf) · [LaTeX](manuscript.tex) · [Exact audited source](exact-editorial.tex) · [Audit 1](fidelity-audit-1.md) · [Audit 2](fidelity-audit-2.md) · [Build log](latex-build.txt).
+
+The compiled source differs only in local-font compatibility and bullet glyph. Build `pdflatex manuscript.tex` twice. No separate theorem count or external submission.
