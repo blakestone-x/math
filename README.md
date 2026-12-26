@@ -1,5 +1,16 @@
 # Mathematical research — Blake Stone
 
+## December 26 — Universal lilypond high-dimensional law, sharp quadrature separation, and exact entire-potential heat reachability
+
+- [Daley's 2003 large-dimensional lilypond question](Probability/Daley-Poisson-Lilypond-Universal-High-Dimensional-Norm-Body-Law-and-Rate-20261226/README.md): universal law for arbitrary changing centrally symmetric convex grains, ODE, moment convergence, covered fraction asymptotic ≈1.98091·2^-d, and uniform near-inverse-dimension moment/Wasserstein convergence rates. Euclidean and fixed-p alternate proofs, all cold audits. Not fixed-d cube formulas.
+- [Standalone eight-page all-body lilypond paper](Papers/Daley-Poisson-Lilypond-Universal-High-Dimensional-Convex-Grain-Law-20261226/README.md): actual LaTeX and two fidelity audits, exact primary source and classical prior.
+- [Dai–Prymak–Temlyakov–Tikhonov Open Problem 3](Analysis/Dai-Prymak-Temlyakov-Tikhonov-Exact-L2-Quadrature-Signed-Positive-Sharp-Separation-20261226/README.md): node-minimal signed exact L² quadrature need not be positive; sharp separation N+1 vs N(N+1)/2 for every N≥3, exact finite witness and smooth interval.
+- [Hartmann–Orsoni exact Bergman reachable space](Analysis/Hartmann-Orsoni-Entire-Potential-Heat-Exact-Bergman-Reachable-Space-20261226/README.md): full exact equality for finite-interval heat with any stationary entire potential, actual two-boundary L² controls. No half-line or experimentally validated control claim.
+- [Pouchol–Trélat–Zuazua equal-control exact obstruction](Analysis/Pouchol-Trelat-Zuazua-Equal-Boundary-Control-Exact-Reflection-Obstruction-20261226/README.md): any nonsymmetric initial state cannot reach a symmetric target in finite time under identical boundary controls; source example bound, prior symmetric case credited.
+- [Nemoto et al. endpoint-cloning explicit fixed-interval bias](Probability/Nemoto-GuevaraHidalgo-Lecomte-Fixed-Interval-Cloning-Exact-Bias-Coefficient-20261226/README.md): exact local positive quadratic coefficient and fixed-N convergence, CFKK 1982 global strictness/subdivision prior explicitly credited. No general random- or state-dependent-clock result here.
+
+Five scoped mathematical research groups and one standalone consolidation, internally audited. Prior-derived source applications explicitly distinguished; no external acceptance or comprehensive priority claim.
+
 ## December 26 — Full original INAR moment classification Lean, exact hybrid-PDE norm, and four further mathematical programs
 
 - [Full 13-module INAR A/B/C classification in Lean](Verification/Gyorfi-Ispany-Pap-Varga-Actual-Full-ABC-Near-Critical-INAR-Exact-Classification-Lean-20261226/README.md): actual compound-Poisson normalized moment necessity and sufficiency, eventual finite-prefix handling, exact rare-product TV, inverted-rate/normalized moments, full A and B main classification, plus C adjacent-positive-mass theorem for every strict near-critical schedule, including finite deficits. Independent 224 cumulative standard-only reports; root exact incremental and integrated replay verified. Path-space and full summable-deficit limit characterization not claimed.

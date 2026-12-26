@@ -1,4 +1,4 @@
-# Fifty-seven research programs worth reading first
+# Sixty-two research programs worth reading first
 
 **December 26, 2026 — updated selection; older source links pinned to immutable snapshots, newest AG links to this release.** Ranked by breadth, established source importance, exactness and verification, not by commit date. A program can contain multiple papers or companion results; this is not a count of 29 novel conjecture resolutions. All entries have repository-documented internal audits. Human peer review and priority remain provisional. Lean scope is stated separately.
 
@@ -123,3 +123,13 @@
 **56. Thermal rectifier matched-interface optimum (2024/2025).** Exact counterexample and sharp fallback, prior single crossing credited, no experiment. [Proof](Analysis/Huang-Liao-Thermal-Rectifier-Equal-Interface-Counterexample-Sharp-Fallback-20261226/README.md).
 
 **57. Complete-mix center-set geometry (2017).** Exact countable-product Cantor center and smooth two-center law, prior inclusion theorem credited. [Proof](Probability/Puccetti-Rigo-Wang-Complete-Mix-Center-Sets-Cantor-Smooth-Encoding-20261226/README.md).
+
+**58. Lilypond high-dimensional volume (2003).** Universal all centrally symmetric grain-body law, explicit ODE and near-inverse-dimension rates. [Proofs](Probability/Daley-Poisson-Lilypond-Universal-High-Dimensional-Norm-Body-Law-and-Rate-20261226/README.md) · [Standalone](Papers/Daley-Poisson-Lilypond-Universal-High-Dimensional-Convex-Grain-Law-20261226/README.md).
+
+**59. Exact L² quadrature signed vs positive nodes (2018).** Sharp all-dimensional separation and smooth interval embedding. [Proof](Analysis/Dai-Prymak-Temlyakov-Tikhonov-Exact-L2-Quadrature-Signed-Positive-Sharp-Separation-20261226/README.md).
+
+**60. Entire-potential heat reachable spaces (2022).** Exact finite-interval two-control Bergman equality. [Proof](Analysis/Hartmann-Orsoni-Entire-Potential-Heat-Exact-Bergman-Reachable-Space-20261226/README.md).
+
+**61. Symmetric boundary heat control (2019).** Exact obstruction for nonsymmetric starting state. [Proof](Analysis/Pouchol-Trelat-Zuazua-Equal-Boundary-Control-Exact-Reflection-Obstruction-20261226/README.md).
+
+**62. Endpoint cloning time-step bias (2017).** Explicit coefficient and finite-N result; global sign/refinement prior. [Proof](Probability/Nemoto-GuevaraHidalgo-Lecomte-Fixed-Interval-Cloning-Exact-Bias-Coefficient-20261226/README.md).
