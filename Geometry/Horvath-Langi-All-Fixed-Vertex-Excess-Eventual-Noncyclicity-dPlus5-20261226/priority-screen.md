@@ -1,0 +1,3 @@
+December 26, 2026. Horváth–Lángi source and earlier Pfaffian cyclic comparison credited. The parity product and Stirling ratios are independently checked in the attached audits. Medgyes arXiv2611.10078 establishes prior d4,n9 sphere extremum (square and pentagon orthogonal free sum), related 2610.26886; no d4 novelty claim. The new scope is fixed k≥3 eventual even-d comparison, uniform k5 even d≥6, and strict spectral-bound nonattainment. No general exact cyclic volume optimizer claim. Priority provisional.
+
+Additional direct public Left to Solve searches separately for issues and PRs for arXiv2512.21755, 2508.11308 and 1402.6496 all returned zero. Full specialist archive not exhaustively searchable; novelty remains provisional.

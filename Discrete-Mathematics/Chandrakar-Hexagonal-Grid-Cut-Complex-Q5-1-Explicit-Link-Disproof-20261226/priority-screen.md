@@ -1,0 +1,3 @@
+December 26, 2026. Primary arXiv2512.21755v3 Definition2.1,2.5 and Question5.1 directly verified. Prior TruReTuring positive k4 (release d802f70b4957) and k5 (release 7b215ce36891, https://www.trureturing.org/research/chandrakar-2025-question-5-1-k5/) explicitly credited. Neither settles or contradicts this k27 counterexample. Induced-link argument is known source machinery. Conventional and indexed specialist searches no exact negative result; absolute priority unverified.
+
+Additional direct public Left to Solve searches separately for issues and PRs for arXiv2512.21755, 2508.11308 and 1402.6496 all returned zero. Full specialist archive not exhaustively searchable; novelty remains provisional.
