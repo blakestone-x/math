@@ -1,0 +1,25 @@
+# Review of the d,4d change of nearest singularity
+
+Checked scratch/prob/lattice-switch.tex at SHA-256 prefix 6ed87119ccc7 against the nearest, next-hit, alternating and alternating Fourier arguments. I found no substantive gap. The equality case belongs to the alternating regime. This version is ready to integrate after the Fourier result.
+
+## Algebra and selection of targets
+
+The generating roots solve v³=−p/(1−p), and the Möbius change gives the upper conjugate root, the lower root and the real target between −d and zero as stated. The upper root wins the first selection by its smaller absolute angle. The derivative is −3p(1−v)²/d, so A′(ξ)ξ²=−3pd h²χ² and the inverse direction is χ. The limiting next inverse factor is in the direction of the reciprocal of A′ of the lower root times the lower-minus-upper difference, giving the second displayed direction.
+
+The projected differences are as stated. The intermediate real root is a strict convex combination of −d and zero. For h<1 the first projection has a strict minimum at the pole. Its generating term has degree four and the corresponding preimage in the first correction is simple. Thus the next-hit result gives a pole of order four and a degree-three residue polynomial. For h>1 each alternating selection is strict. For h=1 only the odd selection ties, with no extra minimizer from the intermediate real root.
+
+## Equality case
+
+The power approximation of the incoming coordinate is essential here. A relative o(1) direction error would be insufficient. The limiting penultimate abscissa has the strict power bound in the location result, and the comparison of the actual pair there preserves it after an arbitrarily small reduction of the exponent. Thus the predecessor h₀ and its derivatives on a smaller disk are bounded by a negative power of m. The inverse in the initial disk has error bounded by a negative power of m divided by M, since the inverse derivative of G has size 1/M there. The logarithm is taken on the upper branch at ξ and the β shift is negligible at this precision. Differentiation is justified on a smaller fixed disk.
+
+The first branch evaluates this initial derivative at a point only O(1/m) from ξ. The first branch derivative has the stated relative error since the forward derivative has leading term m A′(ξ) ξ. All subsequent derivative errors enter via the summable graph and orbit discrepancies in the alternating proof. Their relative sum is O(1/m), independent of depth. The exact conjugacy of successive limiting derivatives makes each pair product r² real positive. There is consequently no accumulating rotation error over odd levels.
+
+The phase correction to the odd reference direction is arg V′(L+log ξ). Taylor expansion with V′ of order 1/M, negative V″ of order 1/M² and third derivative O(1/M³) gives the displayed negative correction with remainder O(1/M²). The real part of log ξ contributes no first-order change of argument. At h=1, ξ/d=exp(2πi/3) and χ times the difference between −d and the lower root equals −d. A negative correction rotates this vector into the upper half-plane. The normalized gap is therefore positive of order 1/M. Direct substitution gives the derivative product 3√3/2 for the cycle contraction.
+
+## Uniform depth and Fourier continuation
+
+In any chart of index at least one, a point outside the stated shrinking target neighborhoods has multiplier at least a fixed positive constant times m to the power 2/3 in modulus. Its distance from its predecessor is at least half of m to the power −1/3. Thus the next coordinate grows at least at order m to the power 1/3, while its predecessor stays bounded. A prior zero would already have made this coordinate equal a zero. The chart and target errors and the location error for the limit of the nested images are consequently all o(1/M) after division by the reference derivative modulus. They cannot erase the positive margin.
+
+Odd-index scales are complex, but taking their positive moduli preserves the exact ratio r². The chart derivative has a common unit reference direction, which suffices for univalence and a common inverse disk. Rotation of the inverse linear term preserves the positive distance of the image of the chosen small test disk from all targets and the predecessor, since its center lies a fixed positive distance from the limiting zero in any orientation and its radius can be chosen strictly smaller. The wedge can be chosen after m is fixed. Its half-angle still exceeds π/2 in the rotated Fourier coordinate, as needed for the tilted Hankel contour. No uniform lower bound on that excess as m grows is needed.
+
+I repeated the projection and contraction calculations symbolically, including the intermediate real root, and checked the revision at SHA-256 prefix a6b9c2b0cc6e. Two pdfLaTeX runs with this version inserted after alternating-fourier succeeded without unresolved references or overfull boxes. The only optional clarification is to say that the sector opening may depend on m, while A and ξ are fixed by the chosen law.
