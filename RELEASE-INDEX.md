@@ -1,5 +1,14 @@
 # Chronological release index
 
+## December 26 — Universal quotient recovery, deterministic abelianization and labelled-tree Lean bridge (01:57 UTC)
+
+- [Bounded-target residual quotient reconstruction](Algebra/Balister-Illingworth-Scott-Tamitegama-Bounded-Target-Residual-Quotient-20261226/README.md): Extends linear passive reconstruction to exact canonical nonabelian residual quotient, Hom/Epi counts, and full abstract group for subgroups of products of bounded targets. O(n log M + log L) for known L targets of maximum size M; universal family O(n log M), sharp linear for fixed M, no growing-log lower. Hybrid arbitrary abelian factor, general unrestricted isomorphism remains open.
+- [Deterministic polynomial-time abelianization](Algebra/Balister-Illingworth-Scott-Tamitegama-Problem25-Linear-Passive-Queries-Abelianization-20261226/deterministic-polynomial-postprocessing/README.md): Same O(n) passive queries and exponentially small input failure; robust evaluation-subgroup shift test and modular span rather than exponential enumeration. Two independent internal algorithm audits, no extra randomness.
+- [Lean labelled-tree decomposition and car multiplicities](Combinatorics/Bruner-Panholzer-Recursive-Increasing-Tree-Parking-Bessel-Enumeration-Sharp-Asymptotics-20261226/formal-labelled-tree-deletion-multinomial/README.md): Actual increasing parent-tree decomposition and factorial block weights, labelled car multinomial; author and two independent fresh-object replays, 36+36 standard-axiom checks, pinned dependencies. Not the combined parking EGF, path integration or asymptotic formal proof.
+
+One substantial structural follow-on, deterministic algorithm appendix and finite formal bridge. Priority remains provisional; no external peer review.
+
+
 ## December 26 — Linear passive group reconstruction and fractional-transform classification (01:51 UTC)
 
 - [Linear passive queries recover the full abelianization of an unknown finite group](Algebra/Balister-Illingworth-Scott-Tamitegama-Problem25-Linear-Passive-Queries-Abelianization-20261226/README.md): Answers the abelianness part of Problem 25 in its statistical high-probability model, stronger exact abelianization type and abelian-promised abstract isomorphism at Θ(n) worst-case query order. Uniform upper and genuine indistinguishability lower on order subsequences; not arbitrary nonabelian isomorphism, symmetric completion uniqueness, or computational complexity.

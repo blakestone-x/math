@@ -1,0 +1,75 @@
+import LabelledTreeDeletion
+
+#check LabelledTreeDeletion.branch_zero
+#check LabelledTreeDeletion.branch_nonzero
+#check LabelledTreeDeletion.branch_le
+#check LabelledTreeDeletion.branch_parent_root
+#check LabelledTreeDeletion.branch_fixed
+#check LabelledTreeDeletion.branch_idem
+#check LabelledTreeDeletion.branch_valid
+#check LabelledTreeDeletion.branch_eq_iff_parent_root
+#check LabelledTreeDeletion.branch_along_parent
+#check LabelledTreeDeletion.attach_split
+#check LabelledTreeDeletion.attach_branch
+#check LabelledTreeDeletion.split_attach
+#check LabelledTreeDeletion.rep_blocks_partition
+#check LabelledTreeDeletion.rep_block_minimum
+#check LabelledTreeDeletion.inner_parent_in_block
+#check LabelledTreeDeletion.labelled_root_deletion_count
+#check LabelledTreeDeletion.recursive_tree_card
+#check LabelledTreeDeletion.labelled_root_deletion_factorial
+#check LabelledTreeDeletion.blockOrder_zero
+#check LabelledTreeDeletion.blockOrder_root_iff
+#check LabelledTreeDeletion.chosen_member
+#check LabelledTreeDeletion.labelled_block_count
+#check LabelledTreeDeletion.block_empty_of_not_fixed
+#check LabelledTreeDeletion.block_zero_singleton
+#check LabelledTreeDeletion.block_factorial_product
+#check LabelledTreeDeletion.partition_factorial_weights
+#check LabelledTreeDeletion.labelled_root_deletion_partition_count
+#check LabelledTreeDeletion.labelled_root_deletion_partition_factorial
+#check LabelledTreeDeletion.weighted_labelled_root_deletion
+#check LabelledTreeDeletion.product_variable_powers
+#check LabelledTreeDeletion.carMultiplicity_count
+#check LabelledTreeDeletion.countVector_apply
+#check LabelledTreeDeletion.countVector_as_sum
+#check LabelledTreeDeletion.preference_multinomial
+#check LabelledTreeDeletion.preference_countVector_iff
+#check LabelledTreeDeletion.labelled_car_count_factorial
+
+#print axioms LabelledTreeDeletion.branch_zero
+#print axioms LabelledTreeDeletion.branch_nonzero
+#print axioms LabelledTreeDeletion.branch_le
+#print axioms LabelledTreeDeletion.branch_parent_root
+#print axioms LabelledTreeDeletion.branch_fixed
+#print axioms LabelledTreeDeletion.branch_idem
+#print axioms LabelledTreeDeletion.branch_valid
+#print axioms LabelledTreeDeletion.branch_eq_iff_parent_root
+#print axioms LabelledTreeDeletion.branch_along_parent
+#print axioms LabelledTreeDeletion.attach_split
+#print axioms LabelledTreeDeletion.attach_branch
+#print axioms LabelledTreeDeletion.split_attach
+#print axioms LabelledTreeDeletion.rep_blocks_partition
+#print axioms LabelledTreeDeletion.rep_block_minimum
+#print axioms LabelledTreeDeletion.inner_parent_in_block
+#print axioms LabelledTreeDeletion.labelled_root_deletion_count
+#print axioms LabelledTreeDeletion.recursive_tree_card
+#print axioms LabelledTreeDeletion.labelled_root_deletion_factorial
+#print axioms LabelledTreeDeletion.blockOrder_zero
+#print axioms LabelledTreeDeletion.blockOrder_root_iff
+#print axioms LabelledTreeDeletion.chosen_member
+#print axioms LabelledTreeDeletion.labelled_block_count
+#print axioms LabelledTreeDeletion.block_empty_of_not_fixed
+#print axioms LabelledTreeDeletion.block_zero_singleton
+#print axioms LabelledTreeDeletion.block_factorial_product
+#print axioms LabelledTreeDeletion.partition_factorial_weights
+#print axioms LabelledTreeDeletion.labelled_root_deletion_partition_count
+#print axioms LabelledTreeDeletion.labelled_root_deletion_partition_factorial
+#print axioms LabelledTreeDeletion.weighted_labelled_root_deletion
+#print axioms LabelledTreeDeletion.product_variable_powers
+#print axioms LabelledTreeDeletion.carMultiplicity_count
+#print axioms LabelledTreeDeletion.countVector_apply
+#print axioms LabelledTreeDeletion.countVector_as_sum
+#print axioms LabelledTreeDeletion.preference_multinomial
+#print axioms LabelledTreeDeletion.preference_countVector_iff
+#print axioms LabelledTreeDeletion.labelled_car_count_factorial
