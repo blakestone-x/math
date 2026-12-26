@@ -1,5 +1,17 @@
 # Start here: selected mathematical results
 
+## December 26 — Exact simplex shadow optimum, Aldous polymer relaxation, sharp invariant-degree gaps and full Lean classification
+
+- [Exact all-dimensional simplex shadow-covering optimum](Geometry/Chen-Khovanova-Klain-All-Dimensional-Simplex-Shadow-Optimum-20261226/README.md): All-dimensional fixed-simplex sharp volume ratio and unique maximizer up to translation. The tetrahedral optimum exceeds the conjectured numerical value; general arbitrary-container optimum remains open.
+- [Sharp relaxation order for linear-polymer coagulation–fragmentation](Probability/Aldous-Linear-Polymer-All-Parameter-Sharp-Relaxation-Order-20261226/README.md): Uniform all n≥2 and β>0 relaxation Θ(1/(β+√β+1/n)); answers Aldous's √n regime up to universal constants. Exact coefficient and projected-path cutoff not claimed.
+- [Sharp universal separating Noether gaps](Algebra/Kohls-Kraft-Sharp-Separating-Noether-Gap-20261226/README.md): Outside the maximal class, β_sep≤(2/3)|G| in characteristic 2 and ≤(3/4)|G| in odd characteristic. Both bounds sharp; exact factorization companion gives modular examples.
+- [Exact normal-p-subgroup factorization and sharp zero-separating gap](Algebra/Elmer-Kohls-Kraft-Exact-Normal-p-Factorization-and-Sharp-Sigma-Gap-20261226/README.md): Both β_sep and σ multiply exactly by |N| over every normal p-subgroup N. Sharp σ≤|G|/2 outside maximal class, infinitely many modular equality examples; no invariant-generator-degree formula.
+- [Actual global zero-separating extremality iff in Lean](Verification/Elmer-Kohls-Actual-Global-Sigma-Full-Classification-Lean-20261226/README.md): All 74 declaration reports standard-only, with independent importer/direct elaboration. Actual global σ and cyclic quotient equivalence, no β_sep or gap formalization.
+- [Consolidated manuscript: finite-group separating extremality and prime-local subquotients](Papers/Finite-Group-Separating-Extremality-and-Prime-Local-Subquotients-20261226/README.md): Self-contained 8-page LaTeX/PDF manuscript with three named classical source questions, two independent internal cold checks; not a separate new theorem or arXiv submission.
+
+Four scoped mathematical research groupings, one actual Lean package and one consolidated paper (not an additional discovery). Internal audits passed; external priority and human review remain provisional.
+
+
 ## December 26 — Separating invariant degree classifications, exact parallel-system disproof, relative 3D inflection criterion, and actual global invariant Lean necessity
 
 - [Maximal separating Noether number: full finite-group classification](Algebra/Kohls-Kraft-Separating-Noether-Question1-Full-Finite-Group-Classification-20261226/README.md): 2010 Question1: β_sep(G)=|G| in characteristic p iff normal Sylow p subgroup with cyclic quotient. Distinct from the zero-separating result; new strict degree estimate pq−p+1 on odd prime-by-prime semidirect products and minimal counterexample reduction. Prior sufficiency, nonmodular and dihedral cases credited.
