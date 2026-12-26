@@ -1,0 +1,7 @@
+# Priority correction — 26 December 2026
+
+The universal monotonicity conjecture was already disproved by Yufeng Lu and Chao Zu, *Verblunsky coefficients, CMV matrices, and numerical invariants of homogeneous principal bidisc submodules*, arXiv:2608.18456v1, submitted 19 August 2026, Theorem 8.3, p. 21, https://arxiv.org/pdf/2608.18456v1#page=21. Their principal homogeneous quadratic example has generator z²−√3 zw+w² and a strictly positive difference Σ₄−Σ₃. We missed this earlier result in the initial prior search.
+
+The present finite-codimension monomial family gives a different elementary proof, generating polynomial 3+2t+t^m, m≥3, and permits the increase at any prescribed index m≥3. It is not the first disproof of the universal conjecture. The homogeneous and finite-codimension polynomiality results address separate questions; novelty remains provisional. The mathematical proofs have not been changed in this editorial correction. Internal audits do not constitute external peer review.
+
+The same Lu–Zu paper establishes the principal homogeneous OPUC higher-invariant representation (Theorem 1.1 and §7). The homogeneous polynomiality statement here extends from such principal models to arbitrary homogeneous ideals via their gcd and finite-codimension residual; no new principal OPUC machinery or priority is claimed. The later Liu–Lu–Yang arXiv:2609.36516 also explicitly credits Lu–Zu’s monotonicity disproof.
