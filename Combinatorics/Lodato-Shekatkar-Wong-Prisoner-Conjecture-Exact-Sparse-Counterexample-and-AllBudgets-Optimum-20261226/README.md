@@ -19,3 +19,7 @@ The normalized dense conjecture is automatic; explicit adaptive two-prisoner pro
 - [All-budget independent geometry audit](all-budget-audit.md)
 
 - [Second all-budget independent audit](all-budget-audit2.md) · [root exhaustive replay](replay.txt)
+
+## Actual source limit formalized in Lean
+
+[Three-module exact strategy, marginals and Tendsto normalized discrepancy 1/9](../../Verification/Lodato-Shekatkar-Wong-Actual-Opposite-Order-Strategy-Source-Limit-One-Ninth-Lean-20261226/README.md). Fresh root pinned source and standalone importer exit0; universal adaptive upper bound remains prose.

@@ -10,3 +10,7 @@ For every fixed finite commutative nonzero ring and nonzero leading coefficient,
 ## Independent internal audit receipts
 - [formal-audit.md](formal-audit.md)
 - [geometry-audit.md](geometry-audit.md)
+
+## Actual finite-ring reversal and uniform candidate fiber Lean
+
+[Fresh root verified actual algebraic core](../../Verification/Alon-Behajaina-Paran-Actual-Finite-Ring-Reversal-and-Uniform-Residue-Fiber-Lean-20261226/README.md); exact arbitrary commutative rings including zero divisors, probability concentration remains prose.

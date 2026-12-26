@@ -1,5 +1,14 @@
 # Recent highlights
 
+## December 26 — Brownian hull fluctuations, sharp fractional Li–Yau correction and actual Lean laws
+
+- [Many Brownian paths: exact fluctuation transfer across dimensions](Probability/Majumdar-Comtet-Randon-Furling-Brownian-Hulls-All-Fixed-Dimensions-Intrinsic-Volumes-Variance-CLT-20261226/README.md): Open and closed Brownian paths, planar strong Gaussian-hull coupling and all fixed d centered localized coupling for every intrinsic volume. Exact variance equivalents and individual CLTs transferred from prior Gaussian-polytope theorems; no exact finite-N law, joint covariance or higher-d mean-shift precision claim.
+- [Fractional Li–Yau: exact log-log and linear correction](Analysis/Li-Weber-Zacher-Fractional-Li-Yau-Sharp-LogLog-Euler-Correction-20261226/README.md): Original classical-limit problem and maximizing origin already solved by Huaiqian Li September 2026. Distinct sharper expansion d/2+(d/4)δ[log log(1/δ)+γ_E+1]+o(δ), δ=2−β, fixed dimension. Prior origin formula and uniform tail estimates credited, no first resolution.
+- [Actual prisoner source normalized discrepancy 1/9 in Lean](Verification/Lodato-Shekatkar-Wong-Actual-Opposite-Order-Strategy-Source-Limit-One-Ninth-Lean-20261226/README.md): 3 modules and 21 final importer checks, actual adaptive strategy, universal adaptive optimum upper remains prose.
+- [Actual polynomial Collatz reversal and uniform candidate fiber Lean](Verification/Alon-Behajaina-Paran-Actual-Finite-Ring-Reversal-and-Uniform-Residue-Fiber-Lean-20261226/README.md): 12 final importer checks; all commutative rings incl zero divisors, probabilistic concentration remains prose.
+
+Two scoped research programs and two actual Lean companions; external review and comprehensive priority provisional.
+
 ## December 26 — Exact entropy condition, impulse-control error, Robin curvature phases, polymer phase diagram and smooth mean-curvature shells
 
 - [Thermal relaxation: universal divergence bound iff detailed balance](Mathematical-Physics/Gu-Thermal-Relaxation-Eq11-Entropy-Divergence-Exact-Detailed-Balance-Classification-20261226/README.md): Gu Eq11 holds universally over positive distributions and all times exactly for finite irreducible detailed-balance Markov chains. Explicit positive-rate directed three-cycle counterexample and arbitrarily late violations for every nonreversible generator. Reverse half-time Jensen argument credited; unrelated Eq13 prior false.
