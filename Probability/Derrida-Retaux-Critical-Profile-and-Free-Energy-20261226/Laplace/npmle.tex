@@ -1,0 +1,162 @@
+\section{The unconstrained Poisson mixture likelihood}
+\label{sec:npmle}
+
+For a probability law $\eta$ on $[0,\infty)$ write
+\[
+ k_j(\lambda)=e^{-\lambda}\lambda^j/j!,\qquad
+ P_\eta(j)=\int k_j(\lambda)\,d\eta(\lambda),\qquad
+ Q_\eta(r)=\int e^{-r\lambda}\,d\eta(\lambda),
+\]
+where $j=0,1,\ldots$, $0^0=1$ and $\Re r\ge0$. Let $X_1,\ldots,X_n$
+be independent with law $P_\mu$, $n\ge1$, and let $\widehat p$
+be their empirical law. We maximize
+\[
+       \ell(\eta)=\sum_{j:\widehat p_j>0}\widehat p_j\log P_\eta(j)
+\]
+over \emph{all} probability laws on $[0,\infty)$, with
+$\log 0=-\infty$. Denote a maximizer by $\nu$. The following
+bounds use no tail parameter in the estimator.
+
+\begin{proposition}\label{prop:npmle}
+A maximizer exists for every sample and is measurable as
+a function of the sample. For $q>0$ and $M<\infty$, suppose
+$\mu([x,\infty))\le Mx^{-q}$ for $x\ge1$. Then
+\begin{equation}\label{eq:npmletail}
+            \mathbb E_\mu \nu([x,\infty))\le C x^{-q}
+                               \qquad(x\ge1),
+\end{equation}
+and
+\begin{equation}\label{eq:npmletrans}
+ \mathbb E_\mu \sup_{|1-r|\le1}|Q_\nu(r)-Q_\mu(r)|^2
+ \ \le\ \mathbb E_\mu\|P_\nu-P_\mu\|_1^2
+ \ \le\ C n^{-q/(1+q)} .
+\end{equation}
+Here $C$ depends only on $M,q$. In particular the expected
+uniform error of the Laplace transform on $[0,1]$ is at most
+$C n^{-q/(2+2q)}$.
+\end{proposition}
+
+\begin{proof}
+\emph{Likelihood and a coupling.}
+Let $I=\{j:\widehat p_j>0\}$. Moving any mixing mass outside
+$[\min I,\max I]$ to the nearer endpoint improves every observed
+probability, by monotonicity of each Poisson kernel on those
+two outer intervals. On this compact interval the vectors
+$(P_\eta(j))_{j\in I}$ form the compact convex hull of the
+kernel curve. The log likelihood is upper semicontinuous and
+finite at the point mass at $\max I$, also when $\max I=0$.
+Thus a maximizer exists, and every maximizer gives the same
+strictly positive probabilities on $I$ by strict concavity.
+The sample space is countable, so a measurable choice exists
+even without using uniqueness.
+
+Differentiating the likelihood towards a point mass gives
+\begin{equation}\label{eq:npmlescore}
+     G(\lambda)=\sum_{j\in I}\widehat p_j
+                    \frac{k_j(\lambda)}{P_\nu(j)}
+          \le1 \quad(\lambda\ge0),\qquad
+               G=1\quad\nu\text{-almost everywhere}.
+\end{equation}
+Indeed the right derivative is $G(\lambda)-1$, and $G$ integrates
+to one against $\nu$. Consequently
+\[
+      \pi(d\lambda,\{j\})
+           =\nu(d\lambda)\widehat p_j\frac{k_j(\lambda)}{P_\nu(j)}
+                     \qquad(j\in I)
+\]
+couples $\nu$ and $\widehat p$. Write $Y$ for its count coordinate.
+At every contact $G(\lambda)=1$, the conditional probabilities
+in this formula satisfy
+\begin{equation}\label{eq:npmlepgf}
+    \mathbb E_\pi[z^Y\mid\lambda]
+                  =e^{\lambda(z-1)}G(\lambda z)
+                  \le e^{\lambda(z-1)}\qquad(z\ge0).
+\end{equation}
+The two sides agree at $z=1$. In particular the conditional
+mean is $\lambda$ by differentiation there.
+
+For completeness, the mixing maximizer itself is unique.
+A nonzero polynomial with at most $k$ monomials has at most
+$k-1$ distinct positive roots, by induction using division by
+the lowest power and Rolle's theorem. The polynomial
+$e^\lambda G'(\lambda)$ is nonzero and has at most $2|I|$
+monomials, at most $2|I|-1$ if zero is observed.
+Each positive contact is a root of $G'$, and there is an
+additional root strictly between any two consecutive contacts.
+A contact at zero requires zero to be observed. Thus there
+are at most $|I|$ contacts in total. The kernel matrix on
+$I$ and these contacts has full column rank. For positive
+contacts use as many distinct rows as there are columns
+and the same monomial root bound after removing the positive
+row and column factors. If zero is a contact, expand first
+along that column using the row at zero. Since the observed
+probabilities fix $G$, they determine the masses on this
+common contact set.
+
+\emph{Tail control even without a first moment.}
+Taking $z=1/2$ in \eqref{eq:npmlepgf} gives
+\[
+   \Pr_\pi(Y<\lambda/2\mid\lambda)
+       \le e^{-a\lambda},\qquad a=(1-\log 2)/2>0 .
+\]
+In particular for every sample and every $x>0$,
+\begin{equation}\label{eq:npmleemp}
+       (1-e^{-a x})\,\nu([x,\infty))
+               \le\widehat p([x/2,\infty)).
+\end{equation}
+For $V$ Poisson of mean $\lambda\le u/2$, we have
+$\Pr(V\ge u)\le 2^{-u}\mathbb E 2^V\le\exp(-(\log 2-1/2)u)$. Thus
+\[
+         P_\mu([u,\infty))\le C(1+u)^{-q}\qquad(u\ge0)
+\]
+by splitting the mixture at $u/2$. Taking expectations in
+\eqref{eq:npmleemp} proves \eqref{eq:npmletail}.
+
+\emph{A prediction estimate.}
+Write $p=P_\mu$ and use the relative entropy
+$D(b\|p)=\sum_j b_j\log(b_j/p_j)$ with the usual conventions.
+The likelihood comparison with $\mu$ gives
+\[
+           D(\widehat p\|P_\nu)\le D(\widehat p\|p)
+                                         \quad\text{almost surely}.
+\]
+For $p_j>0$ the binomial identity for size bias and Jensen's
+inequality give, with $B_j$ binomial of parameters $n-1,p_j$,
+\[
+  \mathbb E_\mu\!\left[\widehat p_j\log\frac{\widehat p_j}{p_j}\right]
+    =p_j\,\mathbb E\log\frac{1+B_j}{n p_j}
+    \le p_j\log\left(1+\frac{1}{n p_j}\right).
+\]
+This identity follows by singling out one observation at $j$.
+Terms with $p_j=0$ vanish almost surely. To sum expectations
+one can add $p_j-\widehat p_j$ to each entropy term, making
+it nonnegative without changing its expectation or the total.
+
+Put $J=\lceil n^{1/(1+q)}\rceil$. The sum of the upper bounds
+for $0\le j<J$ is at most $J/n$. For $R=2^l J$, $l\ge0$,
+the block $R\le j<2R$ has mass $b\le C_0 R^{-q}$ with
+$C_0\ge1$. The function $x\log(1+1/(nx))$, extended by
+zero at zero, is increasing and concave by differentiation.
+Hence the block contributes at most
+\[
+      b\log(1+R/(nb))
+        \le C_0 R^{-q}\log\big(1+R^{1+q}/(n C_0)\big)
+        \le C J^{-q}2^{-ql}(1+l).
+\]
+Use zero when $b=0$. Summation yields
+$\mathbb E_\mu D(\widehat p\|p)\le C n^{-q/(1+q)}$.
+
+Pinsker's inequality $\|b-p\|_1^2\le2D(b\|p)$ follows by
+grouping the indices with $b_j\ge p_j$ and their complement
+using the log-sum inequality. The binary entropy divergence
+as a function of its first probability has minimum zero at
+the second probability and second derivative at least four,
+with boundary cases by limits. Thus
+\[
+ \|P_\nu-p\|_1^2\le
+  2\|P_\nu-\widehat p\|_1^2+2\|\widehat p-p\|_1^2
+                  \le 8D(\widehat p\|p).
+\]
+Finally $Q_\eta(r)=\sum_{j\ge0}(1-r)^j P_\eta(j)$ by absolute
+convergence for $|1-r|\le1$, giving \eqref{eq:npmletrans}.
+\end{proof}

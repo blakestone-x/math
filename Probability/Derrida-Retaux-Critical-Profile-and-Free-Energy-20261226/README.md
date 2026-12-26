@@ -4,6 +4,8 @@
 
 [Manuscript](paper.pdf) · [Editable master](paper.tex) · [Sources](references.tex) · [Research landscape](LANDSCAPE.md) · [Handoff](HANDOFF.md)
 
+**Sharp rates for Laplace inversion and Poisson mixing laws.** [Separate paper, sources and reviews](Laplace/README.md). The inverse question also leads to a statistical estimation problem with unbounded latent rates. The proposed bounds cover every positive power in any fixed dimension. [Application to continuous cost recovery](Laplace/critical-costs.md).
+
 **Identical moments and different amplitudes.** [Paper](Control/paper.pdf) · [Proof guide and verification](Control/README.md). At a selected transition, two laws can agree in all nonnegative integer moments, the threshold, the leading rate and the average amplitude. For one the amplitude is constant. For the other the positive frequencies that vanish can be any prescribed finite set. Conversely, knowing the upper endpoint and rates on a sequence of active means tending to it determines the entire cost law. Sharp logarithmic stability estimates now cover interval and sampled data. The matching-moment examples use the extension of the constant-amplitude construction to a single law with all moments finite.
 
 **Can the oscillation vanish?** [A short independent paper](Constant/paper.pdf) constructs strictly positive costs with a constant leading amplitude at every interior transition for any prescribed geometric offspring mean and power-law tail exponent. [Construction, certificates and reviews](Constant/README.md).

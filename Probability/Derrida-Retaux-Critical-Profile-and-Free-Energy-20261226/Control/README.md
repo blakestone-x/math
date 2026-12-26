@@ -61,3 +61,5 @@ The upper estimates hold on a common complex strip and in each fixed derivative 
 * [Discrete observations](grid-upper.tex), [derivative estimates](grid-nodes.tex) and [sampled lower bound](grid-template.tex). On an interval of width of order $1/L$ the measurements allow interpolation using order $L$ nearby points. Propagating the resulting transform bound from this short interval costs a factor of order $\log L$ in the exponent. For sharpness one can force transform zeros at the first $N$ critical arguments and a high-order zero at the limit. The data differences then fall below $\exp(-cN\log N)$.
 
 Internal reviews of these extensions cover the [analytic estimates](stability-analysis.md), [upper and lower estimates](stability-comb.md), [probability arguments](stability-prob.md), [independent sampled construction](grid-blind.md) and [interpolation and sampled perturbations](grid-review.md). The last review identifies the part that is a self-check. No Lean statement addresses the stability estimates.
+
+[Continuous cost law recovery](../Laplace/critical-costs.md) combines the critical-end proofs here with the companion estimates for Laplace inversion.

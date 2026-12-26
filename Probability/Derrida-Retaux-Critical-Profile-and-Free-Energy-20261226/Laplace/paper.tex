@@ -1,0 +1,158 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{135580}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks[2]
+\title{Sharp transport bounds for Laplace inversion\\
+and estimation of Poisson mixing laws}
+\author{Research draft for independent evaluation}
+\date{26 December 2026}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\TV}{\operatorname{TV}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How well does a Laplace transform on an interval away from
+zero determine a probability distribution on the half-line?
+For laws with a weak power tail bound we determine the
+optimal uniform error in transportation cost for every
+positive power, both with and without truncation of the
+distance. We give the sharp transition as the observation
+interval reaches zero and determine the loss from sampling
+on a sequence approaching a positive argument at reciprocal
+speed. In the statistical problem of recovering a Poisson
+mixing law, unrestricted maximum likelihood attains the
+minimax rates without knowing the tail exponent. For
+example, the minimax expected squared Wasserstein-two
+distance has order $1/\log n$ for tail exponents greater
+than two. For bounded Lipschitz loss the rate at tail
+exponent one half contains a further factor of $\log\log n$.
+The proof uses positive polynomial approximation at a
+spatially varying scale and a common frequency filter
+applied to disjoint oscillations.
+\end{abstract}
+
+\section{The problem and the sharp rates}
+
+Let $Q_\mu(r)=\int_0^\infty e^{-r x}\,d\mu(x)$ for a
+probability law on $[0,\infty)$. Fix $q,M>0$ and assume
+\begin{equation}\label{eq:tail}
+              \mu([x,\infty))\le M x^{-q}\qquad(x\ge1).
+\end{equation}
+Compare any two such laws $\mu,\nu$ with data error
+\begin{equation}\label{eq:data}
+             \sup_{r\in E}|Q_\mu(r)-Q_\nu(r)|\le\delta .
+\end{equation}
+We consider either a fixed nondegenerate compact interval
+$E\subset(0,\infty)$ or a fixed sequence $E=\{r_j:j\ge1\}$
+decreasing to $r_*>0$ with
+\begin{equation}\label{eq:grid}
+   r_j-r_*\le C_0/j,\qquad r_j-r_{j+1}\ge c_0/j^2
+           \qquad (j\ge1)
+\end{equation}
+for positive constants. Write $L=\log(1/\delta)$ and set
+\[
+ T=\begin{cases}
+       L &\text{for interval data},\\
+       L/\log L &\text{for sequence data}.
+    \end{cases}
+\]
+
+For $\beta>0$ write
+\[
+ d_\beta=\inf\mathbb E\min(1,|X-Y|^\beta),\qquad
+ W_\beta=\inf\mathbb E |X-Y|^\beta
+\]
+over couplings of $\mu,\nu$. We use $W_\beta$ only for
+$q>\beta$. These are costs with \emph{no root taken}.
+For $\beta\ge1$ the usual Wasserstein distance of order
+$\beta$ is $W_\beta^{1/\beta}$ in this notation. Both costs
+raised to $1/\max(1,\beta)$ are metrics. For $\beta=1$,
+$d_1$ is equivalent up to a factor two to bounded Lipschitz
+distance by Kantorovich duality. Write $\TV$ for the total
+variation norm, using all bounded measurable tests of
+sup norm at most one.
+\begin{theorem}\label{thm:lap}
+As $\delta\downarrow0$, the suprema over the above pairs
+have the following two-sided bounds
+\begin{align}
+ \sup d_\beta&\asymp
+ \begin{cases}
+ T^{-q}&q<\beta/2,\\
+ T^{-\beta/2}\log T&q=\beta/2,\\
+ T^{-\beta/2}&q>\beta/2,
+ \end{cases}\label{eq:boundeddist}\\
+ \sup W_\beta&\asymp T^{-\beta/2}+T^{\beta-q}
+                        \quad(q>\beta),\label{eq:unboundeddist}\\
+ \sup \TV&\asymp1 .\label{eq:variation}
+\end{align}
+Constants may depend on the fixed parameters and observation
+set. The lower bounds already hold with one fixed reference
+law having a strictly positive smooth density and with
+perturbed densities within any fixed positive relative
+tolerance. The pairs can agree in all their finite
+nonnegative integer moments. They may in addition satisfy
+\eqref{eq:data} for each derivative through any fixed order
+and agree exactly through any fixed order at any prescribed
+finite list of positive arguments. These extra requirements
+may change the constants.
+\end{theorem}
+
+There is a different answer in transportation cost when the
+observations reach zero. It leads to a statistical result.
+Let $P_\mu$ be the mixed Poisson law on the nonnegative integers,
+\[
+           P_\mu(j)=\int e^{-x}\frac{x^j}{j!}\,d\mu(x).
+\]
+Observe $n$ independent samples from $P_\mu$. A nonparametric
+maximum likelihood estimator (NPMLE) maximizes the likelihood
+over \emph{all} mixing laws on $[0,\infty)$. No tail bound
+is supplied to the estimator. Write $B_{q,\beta}(T)$ for
+the expression on the right in \eqref{eq:boundeddist}.
+
+\begin{theorem}\label{thm:zero}
+Allow $E=[a,1]$ with $0\le a\le1/2$, possibly depending
+on $\delta$. Uniformly in $a$, for $q>\beta$,
+\[
+           \sup W_\beta\asymp L^{-\beta/2}+(a/L)^{q-\beta}.
+\]
+For $d_\beta$ and $\TV$ the estimates in
+Theorem~\ref{thm:lap} hold with $T=L$.
+\end{theorem}
+
+\begin{theorem}\label{thm:stats}
+Under \eqref{eq:tail}, the minimax expected risks in the
+mixed Poisson experiment have the following orders
+\[
+ \begin{array}{c|c}
+ \text{loss}&\text{order}\\ \hline
+ d_\beta & B_{q,\beta}(\log n)\\
+ W_\beta\quad(q>\beta) &(\log n)^{-\beta/2}\\
+ \TV &1
+ \end{array}
+\]
+Any measurable NPMLE attains the indicated upper bounds
+simultaneously. In particular for all $q>1$ the sharp
+Wasserstein-one rate is $(\log n)^{-1/2}$. For bounded
+Lipschitz loss the sharp rate at $q=1/2$ is
+$(\log\log n)/\sqrt{\log n}$.
+\end{theorem}
+
+\input{prior}
+\input{upper}
+\input{packets}
+\input{negative}
+\input{npmle}
+\input{statistical}
+\input{multivariate}
+\input{references}
+\end{document}
