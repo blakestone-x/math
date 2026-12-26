@@ -1,5 +1,14 @@
 # Recent highlights
 
+## December 26 — Cyclic polytope geometry, Brownian hull multiscale law and convex eigenvalue counterexample
+
+- [Horváth–Lángi cyclic volume, local Property Z and symmetry](Geometry/Horvath-Langi-Cyclic-Polytope-Exact-Even-Dimension-Maximum-PropertyZ-Dihedral-Class-20261226/README.md): Exact cyclic optimum and all d+3 comparison in even d≥4; local classification and dihedral amplitude family with corrected rigidity. Prior global d4 credited.
+- [Pinsky mixed D–N principal eigenvalue: convex enlargement counterexamples](Analysis/Pinsky-Mixed-Dirichlet-Neumann-Convex-Domain-Expansion-Counterexample-20261226/README.md): Every dimension d≥2 with strictly convex smooth obstacle and outer domain; arbitrary small positive outward bump increases eigenvalue.
+- [Three-patch Lotka–Volterra cycle balance conjecture counterexample](Applied-Mathematics/Chen-Shi-Shuai-Wu-Lotka-Volterra-CycleBalance-Removal-Counterexamples-20261226/README.md): Positive coexistence equilibrium with positive real linearized eigenvalue under strict weak competition.
+- [Brownian hull three-scale limit and free-center inradius](Probability/Panzo-Socher-HighDimensional-Brownian-Hull-Exact-Diameter-Circumradius-Laws-20261226/README.md): exact logarithmic circumradius excess and centered CLT, full three-scale independence, sharp inradius orders.
+- [Dynamic regular expanders: same degree, linear start](Graph-Theory/Dinitz-Schapira-Valadarsky-Dynamic-Simple-Regular-Expanding-Expanders-20261226/same-degree.md): exact degree d preserved, n≥48d+97, ≤4.5d+6 updates.
+- [Simarova all-d d+3 and actual finite Lean kernel](Geometry/Simarova-Extremal-Random-Beta-Simplices-Weibull-Constant-and-Range-Counterexample-20261226/README.md): earlier conditional transfer now applies to even d≥4 by cyclic comparison; no general polytope classification.
+
 ## December 26 — Sharp entropy-ring optimization, Cayley gaps, wired resistance and adaptive raking
 
 - [Markov-ring entropy-passage sharp upper envelopes](Probability/Wampler-Barato-Markov-Ring-Entropy-Passage-Sharp-Upper-Envelopes-OneGap-20261226/README.md): Finite algebraic characterization for all periods; exact period-two maximal skew/kurtosis and kinks; lower-envelope prior credited.

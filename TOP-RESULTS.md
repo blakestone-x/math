@@ -1,4 +1,4 @@
-# One hundred and seventy-three research programs worth reading first
+# One hundred and seventy-six research programs worth reading first
 
 **Priority correction, December 26:** The fixed-radius labelled Euclidean RGG theorem and cube refutation are independently rediscovered, not first solutions; see [earlier Evidence Press candidate (October 27, 2026)](https://doi.org/10.5281/zenodo.23686157) with stronger linear remainder, and [revised proof packet](Probability/Vippathalla-Coon-Badiu-Random-Geometric-Graph-Entropy-All-Fixed-Radii-Exact-Universal-Region-20261226/README.md). The structural/unlabelled coefficient remains a distinct candidate; their stated limitations leave this open.
 
@@ -368,3 +368,10 @@
 **172. Explicit simple regular dynamic expanders.** Consecutive sizes, O(D) edge updates, expansion Θ(D); no near-Ramanujan claim. [Proof and audits](Graph-Theory/Dinitz-Schapira-Valadarsky-Dynamic-Simple-Regular-Expanding-Expanders-20261226/README.md).
 
 **173. Additive q-Wiener nonlinear Fokker–Planck no-go.** Exact linear-filter covariance contradiction for finite variance nonlinear parameters, including anisotropic exceptional case; no density-dependent SDE claim. [Proof and audits](Mathematical-Physics/Santos-Additive-q-Wiener-Nonlinear-FokkerPlanck-Universal-NoGo-20261226/README.md).
+
+
+**174. Horváth–Lángi cyclic volume, local Property Z and symmetry.** Exact cyclic optimum and all d+3 comparison in even d≥4; local classification and dihedral amplitude family with corrected rigidity. Prior global d4 credited. [Proof and audits](Geometry/Horvath-Langi-Cyclic-Polytope-Exact-Even-Dimension-Maximum-PropertyZ-Dihedral-Class-20261226/README.md).
+
+**175. Pinsky mixed D–N principal eigenvalue: convex enlargement counterexamples.** Every dimension d≥2 with strictly convex smooth obstacle and outer domain; arbitrary small positive outward bump increases eigenvalue. [Proof and audits](Analysis/Pinsky-Mixed-Dirichlet-Neumann-Convex-Domain-Expansion-Counterexample-20261226/README.md).
+
+**176. Three-patch Lotka–Volterra cycle balance conjecture counterexample.** Positive coexistence equilibrium with positive real linearized eigenvalue under strict weak competition. [Proof and audits](Applied-Mathematics/Chen-Shi-Shuai-Wu-Lotka-Volterra-CycleBalance-Removal-Counterexamples-20261226/README.md).
