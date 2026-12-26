@@ -61,9 +61,9 @@ Proposed probability theorems on optimal last-car inference, the conditional tim
 
 Proposed exact signed time-gap identity, uniform local limit and spectral formula addressing Mori, Majumdar and Schehr. Cutting a range-biased stable bridge at both extrema gives two independent rescaled paths. Includes internal audits, signed permutation checks and a Lean proof of the rotation lemma.
 
-## [Derrida–Retaux scaling and the fractional Laplacian · 26 December 2026](Probability/Derrida-Retaux-Critical-Profile-and-Free-Energy-20261226/README.md)
+## [Derrida–Retaux transitions, real inputs and fractional Laplacians · 26 December 2026](Probability/Derrida-Retaux-Critical-Profile-and-Free-Energy-20261226/README.md)
 
-Proposed classification of critical lattice survival, including the zero limit, and exact logarithmic free-energy rates from fractional and logarithmic Laplacians. The odd heat trace gives a path-count law. Includes a Yule tree at the marginal tail, corrected attribution, internal audits, finite Lean checks and a rational spectral enclosure.
+Proposed sharp third-moment criterion for the inverse square root law at an interior binary transition with arbitrary real inputs. Includes a random-arity version with a radius condition, spectral rates, a local survival classification, and exact bounds for the marginal constant. Earlier fixed-arity integer results overlap prior work as detailed in the project.
 
 ## December 26 — Optical stability, complete ideal law and heterogeneous queue exceedance tails
 

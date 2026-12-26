@@ -1,0 +1,15 @@
+# Independent check of the fractional-part certificate
+
+26 December 2026. I checked the deterministic-arity certificate and its precision in pc-periodic.tex under the hypotheses displayed there. The certificate uses finite tilted first moment and interior criticality. The asymptotic precision also uses finite tilted third moment, through the phase theorem and the derivative of the real-valued window. No gap found. This is an analytic review.
+
+The chord deficit $f$ vanishes at both ends and concavity on $[0,1]$ gives subadditivity both before and after a wrap. With no clipping the first statistic is multiplied by $g^{m-1}$. On a clipped sum $S$ the correction is exactly $m^{S-1} f(\{S\})$, and above the clipping threshold the second statistic supplies this same term. This proves the recursion and inequalities. A strictly negative upper statistic persists at every larger depth, so positive covariance keeps the mean bounded. At a fixed finite depth the strict inequality extends to a neighborhood of the starting parameter. Both displayed integrands are continuous and increasing. For the lower statistic its derivative is at least $m^x(m-1-\log m)>0$. For the upper statistic each interinteger piece increases, and the left and right endpoint values agree since $m-1=a$.
+
+Summing the phase limit over $O(n)$ integer intervals gives $nJ_n\to2\bar f/a$. Beyond $Cn$ the scaled error is bounded by a constant times $M_{1,n}/C$. The contribution of exactly one positive child to the clipping correction has no extra multiplier since the $m$ choices cancel the tilted decrement. The remaining contribution is $O(q_j^2)$, since on a clipped sum the integrand is bounded. Thus $R_j\sim4\bar f/(a j^2)$ when $\bar f>0$ and vanishes for integer inputs. The product-normalized tail sum contributes the factor $1/3$ in the first-statistic limit.
+
+Using the window bootstrap at $N=\lfloor n^{3/2}\rfloor$ gives $P_n^*/P_n^c\to1$, $U_n\to U_\infty$ and $D_n=O(1/n)$. For fixed $s$ the perturbations of $g_n$ and $J_n$ at $p_c+s/n^3$ are $O(n^{-2})$, while $n$ times the change in $aM_{1,n}$ tends to $\kappa Ls$. The two offsets are consequently $-2\bar f/(3a\kappa L)$ and $4\bar f/(3a\kappa L)$ in the scaled parameter. This also verifies the cancellation in the weighted average.
+
+An exact check in `check-periodic.py` takes four children and an active leaf of value $1/2$. This example has interior critical probability since the first tilted moment is finite and the fully active mean exceeds $1/3$. All variables lie on the half-integer grid. The weight of the $k$th grid point is multiplied by $2^k$ under tilting. Evaluating the two statistics by integer arithmetic at dyadic parameters confirms the clipping identity and the upper-statistic inequality at every step tested. The strict sign tests at depth five give
+$$
+            31585/65536 < p_c < 31619/65536 .
+$$
+Run `python3 check-periodic.py` to reproduce `periodic-checks.txt`. This calculation concerns the finite-depth identities and does not verify the asymptotic precision.
