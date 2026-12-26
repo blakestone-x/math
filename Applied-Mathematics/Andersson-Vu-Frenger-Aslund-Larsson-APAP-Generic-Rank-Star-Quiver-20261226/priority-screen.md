@@ -1,0 +1,3 @@
+December 26, 2026. Primary source arXiv2609.11669v1, DOI10.1109/TSP.2026.3733596 §IV.A Conj1 and Eqs14,17,19, source Theorem2 half-load case verified. Schofield 1992 Theorem 5.4 and modern generic-Hom computation credited. Direct Left to Solve issues/PRs source ID zero, conventional and indexed specialty searches no exact source resolution identified; archive not exhaustive, priority provisional. Finite-field direct row-tensor replay by two auditors matched small parameter cases, not the sole proof.
+
+The root independently queried public Left to Solve GitHub issue and PR indexes separately for 2408.07646, 1202.3505, 2609.11669, 1209.3619, and 1106.4388. All ten queries returned zero. This does not constitute complete specialist archive screening; priority provisional.

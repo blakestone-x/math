@@ -1,0 +1,3 @@
+December 26, 2026. Primary arXiv1202.3505v2 Algorithm1 uses A,b,r, source §6 printed p17 conjecture and unconstrained example. Ordinary weak coreset setting can depend on D; theorem explicitly distinguishes universal constraint-independent guarantees and known-optimizer dependent support. BSS and Kacham–Woodruff (2020), and conic Carathéodory mechanisms are prior. Conventional and indexed archive checks no exact same universal constraint phase found; priority provisional.
+
+The root independently queried public Left to Solve GitHub issue and PR indexes separately for 2408.07646, 1202.3505, 2609.11669, 1209.3619, and 1106.4388. All ten queries returned zero. This does not constitute complete specialist archive screening; priority provisional.
