@@ -1,0 +1,40 @@
+# Sharp stability in positive super-resolution
+
+**26 December 2026 · proposed proofs for evaluation**
+
+[Manuscript, 17 pages](paper.pdf) | [Editable source](paper.tex) | [Research record and next steps](HANDOFF.md) | [Prior work](superresolution-prior.md) | [Partial Lean check](formal/README.md)
+
+A camera may retain only the low frequencies of a row of lights. How much noise is amplified if we try to reconstruct a sharper image? Even with a bound on local crowding, two lights can be almost at the same location. The first question is whether stability really requires an extra minimum distance tied to the sharpness we want. The proposed answer is **no**. The second is whether using the crowding bound in reconstruction can improve performance. It saves exactly one power of the ratio of the two resolutions in the worst case.
+
+## Precise claims
+
+Write \(f\) for the observed cutoff and \(H\ge f\) for the target cutoff. On the circle suppose the true positive support splits into \(r\) sets each with gaps at least \(\kappa r/f\), for fixed \(\kappa>1\) and \(f/r\ge 16\kappa/(\kappa-1)\). There is **no further gap**. The following orders apply to spatial absolute error with Fejér smoothing at \(H\) and absolute error in the low-pass observation. They hold on the circle and on every grid \(N>2f\), \(H\le N\), with flat or triangular observation. For direct grid error set \(H=N\).
+
+| Reconstruction | Sharp worst-case noise amplification |
+|---|---|
+| Minimize the residual over all positive signals | \((H/f)^{2r}\) |
+| Minimax over this class of truths | \((H/f)^{2r-1}\) |
+
+The constants in the upper bounds can be taken exponential in \(r\) at fixed \(\kappa\). The two-support upper bound also works with signed or complex coefficients. The proof gives the following further conclusions.
+
+* At \(\kappa=1\), even with strict gaps greater than \(r/f\) and \(H=16f\), the two-support amplification can grow at least as \(f/\log f\) along a sequence. For triangular observations it can grow at least linearly.
+* The same upper powers apply under an arc count bound alone when \(\kappa r/f<1\). In dimension \(k\), a bound of \(r\) sites per cube of side \(B_k r/f\) suffices with a larger constant depending only on dimension.
+* For probabilities the cost of moving mass with cost per unit \(\min(1,f\,d)^\beta\) has sharp exponent \(\min(1,\beta/s)\) in low-pass error, where \(s\) is the applicable power in the table.
+
+The proof controls a smooth residual **between** the sites throughout successive interpolation. A vector of trigonometric polynomials has exactly the needed common zeros. Dividing by the vector costs one derivative at each step. Positivity instead allows the squared norm as a nonnegative remainder. Matching the lower powers for a flat passband uses cancellation at both band edges.
+
+## Questions and limits
+
+See [Morgenshtern §2.2.4](https://arxiv.org/abs/2005.06756v1) on removing the target separation and [Morgenshtern and Candès §2.3.2 following (20)](https://arxiv.org/abs/1504.00717v1) on the exponent of the modulus. The draft addresses their indicated one-dimensional losses, and gives results on density and higher dimensions. Prior work already contains both powers in related problems. **Priority is open**. In particular the precise scope of [Qiao and Pal, ICASSP 2018](https://doi.org/10.1109/ICASSP.2018.8461936) could not be verified. The statements concern the specified smoothing kernels. Merely assuming two derivative bounds on an arbitrary output kernel can be insufficient.
+
+The manuscript and internal adversarial reports are provisional. No external review or submission has taken place. Lean checks a finite implication under explicit certificate hypotheses. The analytic construction is a paper proof.
+
+## Reproduction
+
+Run the following in this folder with TeX Live and Python 3.
+```sh
+latexmk -pdf -halt-on-error -outdir=build paper.tex
+python3 verify.py | diff -u checks.txt -
+```
+
+[Checks](checks.txt) include exact moment cancellations, grid and frequency checks and a floating-point test of the symmetric gap products. See the [proof and audit map](HANDOFF.md) for independent arguments, historical drafts and limitations.

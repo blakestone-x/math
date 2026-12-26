@@ -1,5 +1,9 @@
 # Research catalog — Blake Stone
 
+## [Sharp stability in positive super-resolution · 26 December 2026](Analysis/Morgenshtern-Candes-Sharp-Positive-Superresolution-20261226/README.md)
+
+[Proposed proofs](Analysis/Morgenshtern-Candes-Sharp-Positive-Superresolution-20261226/paper.pdf) remove target separation in the one-dimensional Fejér estimate of Morgenshtern and give sharp spatial noise exponents 2r for positive residual minimization and 2r−1 for the full class modulus of Morgenshtern and Candès. Includes failure at limiting density, higher-dimensional and transport bounds, [internal audits and reproduction](Analysis/Morgenshtern-Candes-Sharp-Positive-Superresolution-20261226/HANDOFF.md). Priority remains open, especially the comparison with Qiao and Pal. The Lean check is partial.
+
 ## [Optimal oscillations of the nonbacktracking projection deficit · 26 December 2026](Graph-Theory/Nonbacktracking-Kemeny-Sharp-Extrema-and-Trace-Gap-20261226/Sharp-Projection-Deficit-20261226/Optimal-Oscillations-20261226/README.md)
 
 Graph theory, probability and analysis · Proposed classification of all sufficiently large maximizers of the vertex projection gap. A free-degree terminal Wiener problem has 25 profiles and 29 quadratic irrational switches. The walk has an extra profile. A general junction-price theorem identifies the threshold between a star and a binary tree with a bounded number of final merges. [Paper](Graph-Theory/Nonbacktracking-Kemeny-Sharp-Extrema-and-Trace-Gap-20261226/Sharp-Projection-Deficit-20261226/Optimal-Oscillations-20261226/paper.pdf) · [Verification](Graph-Theory/Nonbacktracking-Kemeny-Sharp-Extrema-and-Trace-Gap-20261226/Sharp-Projection-Deficit-20261226/Optimal-Oscillations-20261226/VERIFY.md)

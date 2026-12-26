@@ -1,5 +1,9 @@
 # Proof fleet scoreboard
 
+## [Sharp stability in positive super-resolution · 26 December 2026](Analysis/Morgenshtern-Candes-Sharp-Positive-Superresolution-20261226/README.md)
+
+[Proposed proofs](Analysis/Morgenshtern-Candes-Sharp-Positive-Superresolution-20261226/paper.pdf) remove target separation in the one-dimensional Fejér estimate of Morgenshtern and give sharp spatial noise exponents 2r for positive residual minimization and 2r−1 for the full class modulus of Morgenshtern and Candès. Includes failure at limiting density, higher-dimensional and transport bounds, [internal audits and reproduction](Analysis/Morgenshtern-Candes-Sharp-Positive-Superresolution-20261226/HANDOFF.md). Priority remains open, especially the comparison with Qiao and Pal. The Lean check is partial.
+
 ## [Optimal oscillations of the nonbacktracking projection deficit · 26 December 2026](Graph-Theory/Nonbacktracking-Kemeny-Sharp-Extrema-and-Trace-Gap-20261226/Sharp-Projection-Deficit-20261226/Optimal-Oscillations-20261226/README.md)
 
 **Proposed proof with partial Lean verification.** The projection deficit has a nonconstant periodic residual with error $O(n^{-1/2})$. The classification uses two independent enumerations of 63,261 plans, 912 limiting score comparisons and the preceding stability proof. Direct checks cover 205,003 unlabelled trees and 45 arc solves. Eighteen Lean component results. No effective order threshold. [Paper](Graph-Theory/Nonbacktracking-Kemeny-Sharp-Extrema-and-Trace-Gap-20261226/Sharp-Projection-Deficit-20261226/Optimal-Oscillations-20261226/paper.pdf) · [Verification](Graph-Theory/Nonbacktracking-Kemeny-Sharp-Extrema-and-Trace-Gap-20261226/Sharp-Projection-Deficit-20261226/Optimal-Oscillations-20261226/VERIFY.md)
