@@ -1,5 +1,11 @@
 # Mathematical research — Blake Stone
 
+## December 26 — Stronger kinetic compactness and spectral gap, D14 all-odd tensor classification, and exact asymptotic equivalence
+
+- [Kinetic transport compactness, regular mixed spectral gap and bare-assumption counterexample](Analysis/Lods-Mokhtar-Kharroubi-C1-Diffuse-Kinetic-Eventual-Compactness-OpenProblem2-20261226/README.md): Stronger time-resolved proof for C¹ regular kernels without radial differentiability, Lipschitz pure diffuse theorem at t>4D/r₀, and explicit bare A.6 counterexample with distance 2 at all finite times. The regular-kernel version holds under its stated accommodation assumptions.
+- [All odd Fourier multipliers of the exact dimension-14 witness](Mathematical-Physics/Carmeli-Cassinelli-Toigo-Even-Dimension-Extremal-MUB-Exact-D14-Tensor-Witnesses-20261226/README.md): The particular L14A × Fourier(m) construction works iff m is odd, every dimension 14 modulo 28. Independent exact modular determinant interpolation and all 127 candidate cyclotomic orders; not a Lean extension or exclusion of other constructions.
+- [Touchette asymptotic equivalence: exact typical sets and entropy correction](Probability/Touchette-Asymptotic-Equivalence-Extended-Action-Typical-Sets-Entropy-Correction-20261226/README.md): Complete extended-action characterization for multiple zeros and unequal supports, event-rate equivalence and explicit counterexample to the original entropy implication under its stated assumptions; corrected uniform-integrability and clipped-divergence results. No accepted erratum.
+
 ## December 26 — Full bounded-degree Ising CLT, C¹ kinetic compactness, Gibbs attraction no-go and critical random environment diffusion
 
 - [Kinetic semigroups: eventual compactness on C¹ boundaries](Analysis/Lods-Mokhtar-Kharroubi-C1-Diffuse-Kinetic-Eventual-Compactness-OpenProblem2-20261226/README.md): An affirmative answer to the exact pure diffuse C¹ boundary question under the original radial and moment hypotheses, with exponential convergence. No claim about irregular or partly diffuse models here.

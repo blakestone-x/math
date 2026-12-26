@@ -1,0 +1,35 @@
+# Exact Fourier multiplier classification for the existing L14A witness
+
+**Review status:** Independent mathematical and exact-arithmetic audits passed, and the root replay matched all 127 orders, zero nonconstant gcds, fingerprints 1008,625,284. Original frozen source SHA256 `44a28fb22d8a06011c54cac374b385349878ba413da723b4a2756be09de2bca7`. Extension not Lean-formalized; external priority remains provisional.
+
+Same CCT dimension-14 program, no separate solved-problem count. The base witness is pinned at [3a0837e55e737a4af5354a42027f4c96e96f0f12](https://github.com/blakestone-x/math/tree/3a0837e55e737a4af5354a42027f4c96e96f0f12/Mathematical-Physics/Carmeli-Cassinelli-Toigo-Even-Dimension-Extremal-MUB-Exact-D14-Tensor-Witnesses-20261226). Its exact Hadamard and original Haagerup determinant claim already has a Lean package; the extension here is a separately reproducible finite arithmetic certificate, not a Lean theorem. Known L14A quaternary matrix credited Lampio–Szöllősi–Östergård, arXiv1204.5164 §7; source CCT arXiv1904.09451 Eq13, Thm1, §5.2 and concluding p13 explicit even-dimensional existence problem; Props 3 and 5.1 Fourier odd/even property credited. Ordinary exact source title/author/Haagerup L14A and current preprint searches returned no independent instance of this precise tensor-factor classification, priority provisional; no claim of dimension14 minimal, maximum number of MUB, or experiment.
+
+**Theorem.** Let H be the exact pinned 14×14 unit-modulus L14A Hadamard and F_m the unnormalized cyclic Fourier matrix of every integer m≥1. The CCT Haagerup criterion for the pair of standard and Hadamard-column bases associated to H⊗F_m holds if and only if m is odd. Thus the exact construction works in every dimension 14 modulo 28 and fails in every dimension divisible by 28 *for this construction only*.
+
+## Proof
+
+With indices (x,y),(z,t) define complex cross matrix
+\[
+ U_H[(x,y),(z,t)]=d^{-1}H_{zy}\overline{H_{zt}}H_{xt}\overline{H_{xy}}.
+\]
+For the base witness d=14. It is symmetric, and row inner products split into independent column and row orthogonality sums, so unitary. Consequently Λ=Re U=(U+U*)/2 and spectral theorem implies −1∈spec Λ iff −1∈spec U. For any two Hadamards, index regrouping makes U of tensor product permutation-similar to tensor of the respective U's (entry phases and inverse dimensions simply multiply).
+
+For F_m, H_{xy}=exp(2πixy/m), giving U[(x,y),(z,t)]=m^-1 exp(2πi(z−x)(y−t)/m). Fourier characters indexed by (r,s) on the displacement group diagonalize this convolution. Summing over t displacement first forces z−x equal to either s or −s depending on Fourier character sign; the eigenvalues are exp(±2πirs/m). All are m-th roots and r=1 obtains every such root (m=1 trivial). Thus tensor obstruction is exactly an eigenvalue u of U_H such that −u is an m-th root.
+
+For every unit-modulus Hadamard, row sum of U is 1: sum over t first, \(\sum_t\overline H_{zt}H_{xt}=d\,1_{x=z}\), then the remaining prefactor is H_{xy}\overline H_{xy}=1. Hence the constant vector has eigenvalue 1. Even m admits Fourier eigenvalue −1, giving product −1 and proving failure.
+
+Odd m: define \(F(X)=\det(XI+U_H)\in\mathbb Z[i,1/14][X]\), monic degree196. Any obstruction would give F(ζ)=0 for some primitive odd-order root ζ of order ℓ|m. The field Q(i,ζ) equals Q(ζ_{4ℓ}) since gcd(ℓ,4)=1; thus degree over Q(i) is φ(ℓ), because φ(4ℓ)=2φ(ℓ), including ℓ=1. Minimal polynomial over Q(i) is exactly the ordinary cyclotomic Φ_ℓ. It divides F, so φ(ℓ)≤196. For odd prime powers p^e, φ(p^e)=p^{e−1}(p−1)≥p^{e/2} since p≥3; multiplication shows φ(ℓ)≥√ℓ. Therefore ℓ≤196²=38416.
+
+Reduce \(\mathbb Z[i,1/14]\to\mathbb F_{1009}\), i↦469 (469²≡−1 mod1009, and 14 invertible). Prime verified by trial division. Any hypothetical Φ_ℓ division over Q(i) descends into coefficient ring by ordinary monic division, hence mod1009 its nonconstant monic reduction divides both \(\bar F\) and X^ℓ−1, irrespective of separability. The attached exact checker enumerates every odd ℓ≤38416 with φ(ℓ)≤196, 127 in all, max357. It verifies gcd(\bar F,X^ℓ−1)=1 for all 127. This excludes every odd-order root and proves sufficiency.
+
+## Independent exact reproducibility
+
+Calculator rebuilt matrix from pinned certificate.py GitHub blob bf57f6e9485306a439f288280592b23ba4f92641, checking all 91 row pairs. All exponent products taken modulo4. All modular arithmetic uses exact integer values < 2^53. No eigenvalue approximations. Initial discovery calculation used Hessenberg similarity; the independent checker instead uses 197 separate row-elimination determinants at x=0,…,196 over F_1009, then Newton forward-difference interpolation \(\sum_k \Delta^k F(0)(X)_k/k!\) (factorials invertible), with three additional determinant evaluation checks at x=257,333,658. Characteristic polynomial monic degree196; fingerprints F(0),F(1),F(2)=1008,625,284, matching initial discovery. Euclidean polynomial remainder checks all 127 gcds. Any one prime suffices.
+
+Checker frozen separately, 3293B SHA285935402c5efe771d8cfb5c086d9b1e4c8637764fda8f1748690df346ebef09. Full independently computed residue coefficients in increasing degree order:
+[1008,995,635,98,853,962,605,701,916,32,265,718,205,112,893,847,10,831,293,990,729,946,166,42,675,954,520,269,321,490,867,383,873,237,643,504,694,670,445,126,913,752,651,162,67,416,834,57,35,361,781,686,498,849,75,562,618,674,998,831,135,150,205,649,136,516,402,554,863,950,916,171,27,61,241,611,833,866,610,147,427,106,749,228,26,237,15,815,888,902,613,258,161,683,265,175,428,136,122,229,905,538,141,305,509,170,65,540,976,740,474,462,862,977,332,957,325,217,128,390,577,431,813,970,763,500,263,870,698,626,278,686,997,153,414,928,945,6,82,518,570,942,150,917,197,738,844,592,275,37,568,208,784,178,670,745,231,353,972,950,400,593,604,25,498,919,596,401,619,20,484,662,499,958,759,564,440,908,90,593,886,307,555,644,9,98,821,905,755,217,574,1008,338,77,374,14,1]
+Candidate orders:
+[1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57,59,61,63,65,67,69,71,73,75,77,79,81,83,85,87,89,91,93,95,97,99,101,103,105,107,109,111,113,115,117,119,121,123,125,127,129,131,133,135,137,139,141,143,145,147,149,151,153,155,157,159,161,163,165,167,169,171,173,175,177,179,181,183,185,187,189,191,193,195,197,201,203,205,207,209,213,215,217,219,221,225,231,235,237,243,245,249,255,261,267,273,279,285,291,297,315,345,357]
+Exact result: zero nonconstant gcds.
+
+On the source compatibility boundary ellipse with nonzero noise coordinates, CCT Theorem1 turns absence of −1 into extremal compatible noisy pairs. This statement does not concern compatibility of sharp MUB, nor any particular apparatus. A Fourier factor of even size cannot work with this (or any) base tensor, due to constant eigenvalue. Other dimensions may admit entirely different Hadamards. No novelty claim beyond the exact multiplier sharpening for this witness; source original even-d existence already addressed by the base proof.
