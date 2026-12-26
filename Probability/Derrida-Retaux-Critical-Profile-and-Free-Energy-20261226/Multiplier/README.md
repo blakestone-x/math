@@ -40,7 +40,7 @@ $$
  \max_{1/(Jk^2)\le p-p_c\le J/k^2}|F^{(k)}(p)|\ge a^k(k!)^4.
 $$
 
-The upper bound holds under the logarithmic moment alone. It comes from a disk of analyticity whose radius is comparable to the length of one oscillation. Under the extension condition the proof gives the asymptotic Taylor radius itself. It equals $2C^2 B^{-3}(R_g(B)+o(1))$, where $R_g$ is the positive periodic distance to the closure of certain complex times when the outgoing recursion first reaches a singularity or its ordinary mean vanishes. No assertion of nonconstancy of $R_g$ is needed.
+The upper bound holds under the logarithmic moment alone. It comes from a disk of analyticity whose radius is comparable to the length of one oscillation. Under the extension condition the proof gives the asymptotic Taylor radius itself. It equals $2C^2 B^{-3}(R_g(B)+o(1))$, where $R_g$ is the positive periodic distance to the closure of certain complex times when the outgoing recursion first reaches a singularity or its ordinary mean vanishes. For all finitely supported costs $R_g$ varies in **every open interval**. The physical Taylor radius has intervals of increase and decrease within every sufficiently late period of $B$.
 
 The generic result allows arbitrary logarithmically integrable deductions. Fix $d$ and use weak convergence with convergence of the log moment. For a dense countable intersection of open sets of laws, **every** Fourier coefficient is nonzero and the sharp derivative bounds hold for **all** offspring and input means with interior transitions. This is Baire genericity. It gives no probability under any chosen distribution on laws.
 
@@ -111,3 +111,9 @@ Several audits identify the exact source snapshot by checksum. The published ver
 ~~~sh
 (cat interpolation.tex; printf '\n') | sha256sum
 ~~~
+
+### Location of complex singularities
+
+* The [variation theorem](variation.tex) applies to rational growth factors and to exponential inputs with an atom in the deduction law and all positive exponential moments. It excludes any flat interval in the radius by using the growth of the outgoing orbit across a putative horizontal boundary. See the [review of the argument](variation-enhanced.md), [alternative finite-frequency proof](radius-variation-analysis.md) and [averaging proof and harmonic comparison](line-hits.md).
+* The [extension to continuous deductions](line-general.tex) only requires, for the exponential input, all positive exponential moments and $\liminf_{y\to\infty}yQ(y)=0$. This includes laws with finite inverse first moment. See the [second derivation and review](line-general-review.md). The [earlier narrower proof](line-continuous.tex) is preserved separately, outside the master TeX file. A [research note on accumulation of poles](alternate-poles.md) proposes further extensions. The note has not received the same independent review and the paper does not rely on it.
+* The [contact theorem](contacts.tex) identifies nearest complex singularities to accuracy $o(n^{-3})$ for centers $p_c+C^2 n^{-2}(1-2\theta/n)$ at all but countably many real phases, including every phase minimizing the radius. See the [separate review](contacts-review.md). It leaves their analytic type open.
