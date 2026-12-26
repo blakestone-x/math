@@ -1,4 +1,4 @@
-# One hundred and forty-three research programs worth reading first
+# One hundred and forty-seven research programs worth reading first
 
 **Priority correction, December 26:** The fixed-radius labelled Euclidean RGG theorem and cube refutation are independently rediscovered, not first solutions; see [earlier Evidence Press candidate (October 27, 2026)](https://doi.org/10.5281/zenodo.23686157) with stronger linear remainder, and [revised proof packet](Probability/Vippathalla-Coon-Badiu-Random-Geometric-Graph-Entropy-All-Fixed-Radii-Exact-Universal-Region-20261226/README.md). The structural/unlabelled coefficient remains a distinct candidate; their stated limitations leave this open.
 
@@ -300,3 +300,12 @@
 **142. Barabási priority queues: exact all-list waiting law and ordered large-list limit.** Exact fixed-list killed rank kernel, late waiting exponent, near-greedy crossover and rigorous ordered large-list three-halves tail constant/macroscopic mixture. Earlier L2/mean and observed exponent credited; no arbitrary joint scaling claim. [Proofs and audit receipts](Probability/Vazquez-Anteneodo-Barabasi-Priority-Queue-All-L-Exact-Waiting-Tails-Crossover-20261226/README.md).
 
 **143. Aldous random weighted paths: exact weak nonconcentration.** All iid positive continuous edge laws with finite mean, uniform-start annealed and conditional empirical limit, interior fixed-start two-point mixture, negligible maximum aggregate edge contribution. Distinct from deterministic NUV result. [Proofs and audit receipts](Probability/Aldous-Nearest-Unvisited-Vertex-Random-Weighted-Path-Exact-Nonconcentration-20261226/README.md).
+
+
+**144. Voronoi resample smoothing: exact Poisson variance and finite-window counterexamples.** All dimensions, exact shared Poisson chaos variance and strict increase with retention for multiple resamples; literal 2019 conjecture and universal variance comparisons contradicted under printed definitions. No accepted erratum. [Proof and audits](Probability/Moradi-Cronie-Rubak-LachiezeRey-Voronoi-Resample-Smoothing-Exact-Poisson-Variance-Counterexamples-20261226/README.md).
+
+**145. Attractive Gaussian log gas: stationary ordered diffusion and dynamic polynomial fluctuations.** Natural reversible ordered diffusion for −1<c<0, graded generator spectrum and Poincaré, stationary empirical convergence and polynomial OU limits. Prior algebraic negative-multiplicity Dunkl Hermite results credited; no arbitrary collision convention. [Proof and audits](Probability/Allez-Bouchaud-Guionnet-Attractive-Gaussian-LogGas-Ordered-Stationary-Diffusion-Dynamic-CLT-20261226/README.md).
+
+**146. Hexagonal Bloch Green regular part: Conjecture 6.1 via Gaussian polarization.** Prior-derived application of Bétermin–Faulhuber–Steinerberger’s major shifted theta theorem: exact area-fixed least regular part maximized by hexagonal lattice, including positive mass. No first theta inequality or finite-size PDE claim. [Proof and audits](Geometry/Iron-Rumsey-Ward-Wei-Conjecture6-1-Hexagonal-Bloch-Green-Gaussian-Polarization-20261226/README.md).
+
+**147. Monotone-bath Markovian Mpemba exclusion: all-time thermomajorization.** Positive proof for precise monotone spectral subclass and all ordered temperatures, with total variation consequence. Prior broad triplet counterexamples and prefix cone credited; no arbitrary spectral bath or device claim. [Proof and audits](Mathematical-Physics/Avitan-Factor-Gelbwaser-Klimovsky-Monotone-Bath-Thermomajorization-NoMpemba-20261226/README.md).
