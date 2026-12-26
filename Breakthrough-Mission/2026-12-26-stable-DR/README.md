@@ -6,6 +6,8 @@
 
 Imagine pooling resources from two groups and charging one unit, then repeating with independent groups at every level. What is the chance that anything is left after $n$ levels? At the critical balance, changing only the frequency of exceptionally large starting amounts can change the leading survival constant. For a particular exponent of three, the proposed probability is asymptotic to $1.5/n^2$.
 
+**Correction and follow-up.** The binary power-law result was already proposed in public drafts by Zhang and Cui and Bo Chen on 17 December. See the [renewed comparison and errata](../2026-12-26-survival-limits/README.md#correction-and-literature-comparison). The [subsequent classification](../2026-12-26-survival-limits/README.md) addresses arbitrary subsequences, survival windows and the exact range of singular components.
+
 ## Claim under review
 
 Let $X_{n+1}=(X_n^{(1)}+\cdots+X_n^{(m)}-1)^+$ in distribution, with independent copies, integer $m\ge2$, nonnegative integer initial law, and $(m-1)\mathbb E[X_0m^{X_0}]=\mathbb E[m^{X_0}]<\infty$. For $c>0$ and the **entire** range $2<\alpha\le4$ the proposed conclusion is
@@ -27,6 +29,6 @@ For $m=2$ the target is [Chen, Dagard, Derrida and Shi, equation (50)](https://a
 
 ## What has been checked
 
-Separate internal mathematical reviews examined the three main steps and the tail extension. Exact checks on 12 laws cover 504 positive-site recursions. A second program checks algebra and the singular boundary constants. These are diagnostics. The infinite-time theorem still needs an independent end-to-end review of the assembled manuscript and a renewed priority search. There is no claim of external review, Lean certification or worldwide priority.
+Separate internal mathematical reviews examined the three main steps and the tail extension. Exact checks on 12 laws cover 504 positive-site recursions. A second program checks algebra and the singular boundary constants. These are diagnostics. The [fresh end-to-end review and renewed search](../2026-12-26-survival-limits/README.md) led to corrections in the manuscript and the priority discussion. There is no claim of external review, Lean certification or worldwide priority.
 
 [Exact lattice checks](check_lattice.py) · [Transform checks](check_scaling.py) · [Finite-scale experiment](experiment.py) · [Run transcript](checks.txt)

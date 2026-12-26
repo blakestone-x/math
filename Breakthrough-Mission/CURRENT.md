@@ -1,30 +1,25 @@
 # Mathematical Breakthrough Mission
 
-**26 December 2026 · Session 5 · Active · Candidate proof awaiting fresh review**
+**Session 5 · 26 December 2026 · Complete at the internal research standard**
 
-[First dated checkpoint](2026-12-26-stable-DR/README.md) · [Manuscript](2026-12-26-stable-DR/paper.pdf) · [Review and reproducibility](2026-12-26-stable-DR/review.md)
+[Classification and accessible explanation](2026-12-26-survival-limits/README.md) · [Full paper](2026-12-26-survival-limits/classification.pdf) · [Proof](2026-12-26-survival-limits/classification.md) · [Verification](2026-12-26-survival-limits/README.md#verification-and-limits-of-evidence) · [Earlier power-law paper](2026-12-26-stable-DR/README.md)
 
-## Target and current claim
+## Result and scope
 
-Resolve the stable survival prediction for the discrete critical Derrida–Retaux recursion. For $m\ge2$ independent inputs, $a=m-1$, $aE[X_0m^{X_0}]=E[m^{X_0}]<\infty$ and $\Pr(X_0=k)\sim c m^{-k}k^{-\alpha}$ with $c>0$ and $2<\alpha\le4$, the proposed theorem gives
-
+The research target was critical survival in the fixed-arity discrete Derrida–Retaux model. The proposed classification goes beyond a single exponent. For every nonconstant critical integer input with finite tilted first moment, the possible subsequential limits of the survival measures
 $$
- \lim_{n\to\infty} n^2\Pr(X_n>0)=\frac{\alpha(\alpha-2)}{2a^2}.
+ (m-1)^2 N\sum_{j\ge1}\Pr(X_j>0)\delta_{j/N}
 $$
+correspond homeomorphically to compactified weighted initial-size distributions. One law attains every admissible limit along different subsequences. The possible singular parts are precisely the positive singular measures $\omega$ on positive times with $\int x\,\omega(dx)\le1$. This gives a sharp bound on any number of simultaneous bursts. Even the absolutely continuous limits include the full binary shift under scale changes by four.
 
-For $m=2$ this is [Chen, Dagard, Derrida and Shi (50)](https://arxiv.org/pdf/2001.00853#page=12), restated in [Chen, Hu and Shi (1.5)](https://arxiv.org/pdf/2108.05610#page=4). The proposed argument gives a uniform local law and an exact product constant. It also separates weak and local convergence for more general regularly varying truncated moments. [Earlier work and scope](2026-12-26-stable-DR/context.md).
+The classification and singular realization are the basis for completion. The [first checkpoint](2026-12-26-stable-DR/README.md) resolved the power-tail prediction at the level of a proof proposal. Its initial literature assessment missed earlier binary proposals by Zhang and Cui and Bo Chen. [Corrections, primary sources and related results](2026-12-26-survival-limits/README.md#correction-and-literature-comparison) include the separate [concurrent probability project](../Probability/Derrida-Retaux-Critical-Profile-and-Free-Energy-20261226/HANDOFF.md). No exclusive priority is claimed for overlapping results.
 
-## Next operation
+## What survived review
 
-Start with a fresh end-to-end attempt to disprove the claim. Give a reviewer just the hypotheses and conclusion first. Then reconstruct the proof from the assembled files. Record the first unsupported implication, or a precise account of the checks if it survives.
+Regular variation alone cannot control individual lattice probabilities for spiky tails. A self-similar ansatz also loses the irregular limits. Instead use the two-sided defect comparison to extract the canonical response, recover the trajectory by inverse spectral theory, then separate singular losses by the translated measure identity (7). The bounded-product case requires exponential damping at the far boundary. The initial measure may lose first moment to infinity, which the compactification explicitly retains.
 
-1. Independently recover the limit of the two centered responses in [equations (5) and (8)](2026-12-26-stable-DR/scaling.md). Try to defeat uniformity using a very slowly divergent $T$ at index zero and clustered mass at index one. Check all powers of $N$ in the nonlinear bound.
-2. Test the passage from negative real boundary data to a unique [canonical system](2026-12-26-stable-DR/canonical.md) using an independent derivation or a fixed negative spectral shift. Audit the different normalization at $\alpha=3$ and the logarithmic endpoint $\alpha=4$.
-3. Reconstruct the [lattice estimate](2026-12-26-stable-DR/lattice.md) at fixed output $k=1$, then the uniform statement and the [sparse-law boundary](2026-12-26-stable-DR/tails.md). Independently check the decisive algebra. Run the three programs in the dated directory using [these commands](2026-12-26-stable-DR/review.md#replay-from-this-directory).
-4. Renew the priority search for the exact heavy-tail result, especially preprints and code updates. The [finite-third-moment preprint](https://hexagonmath.org/2612.02330v2) is important prior work with different hypotheses. Do not claim originality for the predicted formula. Assess the significance of proving it for the discrete system.
+The fresh adversarial reviews, reproduction runs and renewed comparison found no remaining gap in the stated classification and no matching theorem for this observable. This is an analytical proof proposal with internal AI review. External specialist review, worldwide priority and Lean certification are unestablished. The result concerns windows of generations. It does not assert pointwise convergence for arbitrary inputs.
 
-Repair any failure and retain the original version as history. If the proof survives but questions of scope remain, a substantive follow-up is to characterize which individual spiky laws at $0<\beta\le1$ admit the local limit. Compare the earliest shifted contribution on $K=n+1$ up to time $\epsilon n$ with the late merger sum, then let $\epsilon\downarrow0$. Do not infer a local limit from weak convergence alone.
+To reproduce, run `python3 check_limits.py | diff -u checks.txt -` in the [new dated directory](2026-12-26-survival-limits/). The linked verification section has the full build and earlier replay commands.
 
-## Status
-
-Component reviews, finite exact checks and numerical diagnostics are complete for the first draft. Independent end-to-end verification of the assembled manuscript and a fresh novelty assessment remain pending. No Lean verification or external peer review is claimed. Keep the mission active during that review. Preserve concurrent work, follow the repository's publication instructions and record substantive changes with dated links.
+The scheduled mission should remain paused. If a concrete mathematical challenge later reopens the work, isolate the disputed implication first, especially the canonical boundary identity (6) or the removal of the initial cutoff in (7), and preserve this record. Quantitative reconstruction from noisy observations is a separate open question.

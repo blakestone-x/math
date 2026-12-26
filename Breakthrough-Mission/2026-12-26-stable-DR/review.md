@@ -2,6 +2,8 @@
 
 26 December 2026. This is a proposed proof. The reviews below are independent passes by AI agents within the same research session. No external referee or formal proof assistant has certified the limiting argument.
 
+**Correction of the initial search below.** The [second review](../2026-12-26-survival-limits/README.md#correction-and-literature-comparison) records earlier binary proofs proposed by Zhang and Cui and Bo Chen, which this historical report missed. It also records the subsequent end-to-end checks and manuscript corrections.
+
 ## Why this target
 
 The [preceding probability handoff](https://github.com/blakestone-x/math/blob/c11d98f5c6b60487b26b17c7f371c291cedf7a48/Probability/Derrida-Retaux-Critical-Profile-and-Free-Energy-20261226/HANDOFF.md) identified heavy tails as a separate unresolved direction. The finite-third-moment question required a literature correction. [Kortchemski, Hexagon 2612.02330v2](https://hexagonmath.org/2612.02330v2) already reports a critical-window result in that class. The initial laws considered here have infinite tilted third moment.

@@ -87,7 +87,7 @@ $$
 
 ## Identification of the local limit
 
-By (2), $q_n=O(n^{-2})$ after summing against $m^{-k}$. Thus $\nu$ has mass $\beta$ since $\nu_n$ has mass $a n(h_n+q_n)$. Bound (3) implies $\nu$ has a density $r(x)\le C(1+x)^{-2-\gamma}$ by comparison of integrals of nonnegative continuous test functions with Riemann sums. For $t>0$ set $V_t(u)=t^{-2} r(u/t-1)$ for $u>t$, zero elsewhere. If $l=\lfloor nt\rfloor$, then
+By (3), $q_n=O(n^{-2})$ after summing against $m^{-k}$. Thus $\nu$ has mass $\beta$ since $\nu_n$ has mass $a n(h_n+q_n)$. Bound (3) implies $\nu$ has a density $r(x)\le C(1+x)^{-2-\gamma}$ by comparison of integrals of nonnegative continuous test functions with Riemann sums. For $t>0$ set $V_t(u)=t^{-2} r(u/t-1)$ for $u>t$, zero elsewhere. If $l=\lfloor nt\rfloor$, then
 
 $$
 n\sum_{b>l}H_l(b)\delta_{b/n}\ \Longrightarrow\ V_t(u)\,du.

@@ -40,9 +40,9 @@ Proposed sharp maximum n³/297 + O(n²) for three Kemeny quantities and two rela
 - [ADS 1990 comparison update](Probability/Avis-Davis-Steele-OneDimensional-Greedy-Matching-Exact-AlmostSure-Logarithmic-Constant-20261226/README.md): author-hosted partial scan adds prior spacing-bag recurrence, full priority comparison still open.
 
 
-## [Heavy-tailed critical survival in the Derrida–Retaux model · 26 December 2026](Breakthrough-Mission/2026-12-26-stable-DR/README.md)
+## [All scaling limits of critical Derrida–Retaux survival · 26 December 2026](Breakthrough-Mission/2026-12-26-survival-limits/README.md)
 
-Proposed proof of the stable survival prediction for every integer arity and power exponent 2 < α ≤ 4, including the logarithmic endpoint. Includes an exact product constant, a uniform local limit and sparse counterexamples for weaker assumptions. [Manuscript](Breakthrough-Mission/2026-12-26-stable-DR/paper.pdf) · [Review pending](Breakthrough-Mission/2026-12-26-stable-DR/review.md) · [Current research handoff](Breakthrough-Mission/CURRENT.md)
+Proposed classification for arbitrary critical integer inputs of fixed arity. Survival over time windows recovers a weighted distribution of starting sizes. One law realizes every admissible limit along subsequences. Bursts of masses uᵢ at distinct positive times rᵢ can form the entire singular part exactly when ∑ rᵢuᵢ ≤ 1. [Paper](Breakthrough-Mission/2026-12-26-survival-limits/classification.pdf) · [Proof and sharpness](Breakthrough-Mission/2026-12-26-survival-limits/classification.md) · [Earlier power-law result and priority correction](Breakthrough-Mission/2026-12-26-stable-DR/README.md) · [Research record](Breakthrough-Mission/CURRENT.md)
 
 ## [What small response tests determine · 26 December 2026](Linear-Algebra/Rooted-Response-Recovery-20261226/README.md)
 

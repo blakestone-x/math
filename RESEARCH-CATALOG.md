@@ -1,5 +1,9 @@
 # Research catalog — Blake Stone
 
+## [All scaling limits of critical Derrida–Retaux survival · 26 December 2026](Breakthrough-Mission/2026-12-26-survival-limits/README.md)
+
+Proposed classification for arbitrary critical integer inputs of fixed arity. Survival over time windows recovers a weighted distribution of starting sizes. One law realizes every admissible limit along subsequences. Bursts of masses uᵢ at distinct positive times rᵢ can form the entire singular part exactly when ∑ rᵢuᵢ ≤ 1. [Paper](Breakthrough-Mission/2026-12-26-survival-limits/classification.pdf) · [Proof and sharpness](Breakthrough-Mission/2026-12-26-survival-limits/classification.md) · [Earlier power-law result and priority correction](Breakthrough-Mission/2026-12-26-stable-DR/README.md) · [Research record](Breakthrough-Mission/CURRENT.md)
+
 ## December 26 — Cyclic polytope geometry, Brownian hull multiscale law and convex eigenvalue counterexample
 
 - [Horváth–Lángi cyclic volume, local Property Z and symmetry](Geometry/Horvath-Langi-Cyclic-Polytope-Exact-Even-Dimension-Maximum-PropertyZ-Dihedral-Class-20261226/README.md): Exact cyclic optimum and all d+3 comparison in even d≥4; local classification and dihedral amplitude family with corrected rigidity. Prior global d4 credited.
