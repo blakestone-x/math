@@ -10,3 +10,7 @@ Explicit binary parity-code support for odd n≥7 and finite nonlinear n5 suppor
 
 - [Sharp global radius and continuous full attainable interval](../Pauwels-Gisin-EJM-Sharp-Maximum-Continuous-Radius-Interval-20261226/README.md)
 - [All-n actual finite cosine and orbit algebra in Lean](../../Verification/Pauwels-Gisin-EJM-All-n-Actual-Finite-Signed-Cosine-Parity-Code-Orbit-Lean-20261226/README.md)
+
+## Subsequent formal verification
+
+[Actual CNOT/H physical circuit, cosine-family tetrahedral orbit, sharp odd local Pauli-component optimum and even upper bound](../../Verification/Pauwels-Gisin-EJM-Actual-Physical-Tetrahedra-Sharp-Odd-Optimum-Lean-20261226/README.md). Five exact Lean modules compiled from fresh pinned local objects; even attainment and complete interval still prose in that packet.
