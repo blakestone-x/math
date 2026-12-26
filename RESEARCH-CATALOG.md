@@ -115,7 +115,7 @@ Proposed exact signed time-gap identity, uniform local limit and spectral formul
 
 ## [Oscillatory free energy and sharp Gevrey regularity at a Derrida–Retaux transition · 26 December 2026](Probability/Derrida-Retaux-Critical-Profile-and-Free-Energy-20261226/README.md)
 
-The [focused paper](Probability/Derrida-Retaux-Critical-Profile-and-Free-Energy-20261226/Multiplier/README.md) proposes an exponentially accurate periodic expansion on geometric trees with random deductions. For every finitely supported deduction law and all offspring means giving an interior transition, it derives infinitely many harmonics and the exact Gevrey order-four growth constant from the Taylor radius of the leading multiplier. Includes a simultaneous generic theorem, quantitative checks, internal audits and partial Lean proofs. The broader study covers the interior transition criterion, Gaussian fluctuations, critical survival and prior overlap.
+The [focused paper](Probability/Derrida-Retaux-Critical-Profile-and-Free-Energy-20261226/Multiplier/README.md) proposes an exponentially accurate periodic expansion on geometric trees. For every finite deduction law at every interior transition it derives infinitely many harmonics and the exact Gevrey order-four growth constant. At large means it finds a second oscillation in the lattice case and classifies all Gaussian-scale limits for exponential inputs. Includes generic results, exact checks, internal audits and partial Lean proofs. The broader study covers the interior transition criterion, Gaussian fluctuations, critical survival and prior overlap.
 
 ## December 26 — Optical stability, complete ideal law and heterogeneous queue exceedance tails
 
