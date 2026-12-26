@@ -1,5 +1,13 @@
 # Selected recent research highlights
 
+## December 26 — Linear passive group reconstruction and fractional-transform classification (01:51 UTC)
+
+- [Linear passive queries recover the full abelianization of an unknown finite group](Algebra/Balister-Illingworth-Scott-Tamitegama-Problem25-Linear-Passive-Queries-Abelianization-20261226/README.md): Answers the abelianness part of Problem 25 in its statistical high-probability model, stronger exact abelianization type and abelian-promised abstract isomorphism at Θ(n) worst-case query order. Uniform upper and genuine indistinguishability lower on order subsequences; not arbitrary nonabelian isomorphism, symmetric completion uniqueness, or computational complexity.
+- [Fractional first-passage transform: exact complete-monotonicity classification](Analysis/Rangarajan-Ding-Fractional-First-Passage-Complete-Monotonicity-All-Drift-20261226/README.md): Rigorous answer to the 2000 Eq. (3.50)–(3.51) positivity question with Brownian endpoint normalization corrected, smooth density and full subdiffusive nonzero-drift impossibility. Classical Bernstein theory explicitly credited; source-specific application, no physical FPT equivalence.
+
+Two independently internally audited source-specific packets. Priority remains provisional; no external peer review.
+
+
 ## December 26 — Weak small-mark large-deviation theorem (01:38 UTC)
 
 - [Continuous greedy path/animal large deviations: weaker small-mark hypothesis](Probability/Verges-Continuous-Greedy-Weak-Small-Mark-Full-LDP-20261226/README.md): Answers Verges §1.5 Eq1.34 optimality question negatively: full upper rate and LDP under standard Greedy near zero, retaining large-mark exp moment. Applies all q and β<1, explicit infinite total small-mark mass example. No claim Greedy necessary or dependent/β=1 models; priority provisional.
