@@ -1,0 +1,41 @@
+import CappedEntropy
+#check CappedEntropy.positive_sqrt_increment
+#print axioms CappedEntropy.positive_sqrt_increment
+#check CappedEntropy.cap_le_kernel
+#print axioms CappedEntropy.cap_le_kernel
+#check CappedEntropy.cap_blocked_difference
+#print axioms CappedEntropy.cap_blocked_difference
+#check CappedEntropy.favorable_edge
+#print axioms CappedEntropy.favorable_edge
+#check CappedEntropy.oriented_favorable_edge
+#print axioms CappedEntropy.oriented_favorable_edge
+#check CappedEntropy.favorable_cycle_exists_edge
+#print axioms CappedEntropy.favorable_cycle_exists_edge
+#check CappedEntropy.zero_kernel_cheap
+#print axioms CappedEntropy.zero_kernel_cheap
+#check CappedEntropy.blocked_cheap
+#print axioms CappedEntropy.blocked_cheap
+#check CappedEntropy.capped_cycle_has_cheap_edge
+#print axioms CappedEntropy.capped_cycle_has_cheap_edge
+#check CappedEntropy.entropy_derivative
+#print axioms CappedEntropy.entropy_derivative
+#check CappedEntropy.entropy_linear_derivative
+#print axioms CappedEntropy.entropy_linear_derivative
+#check CappedEntropy.derivative_nonneg_right
+#print axioms CappedEntropy.derivative_nonneg_right
+#check CappedEntropy.entropy_cycle_directional_nonnegative
+#print axioms CappedEntropy.entropy_cycle_directional_nonnegative
+#check CappedEntropy.entropySlope_tendsto
+#print axioms CappedEntropy.entropySlope_tendsto
+#check CappedEntropy.zero_entropySlope_atBot
+#print axioms CappedEntropy.zero_entropySlope_atBot
+#check CappedEntropy.entropySlope_eventual_upper
+#print axioms CappedEntropy.entropySlope_eventual_upper
+#check CappedEntropy.entropy_right_min_positive
+#print axioms CappedEntropy.entropy_right_min_positive
+#check CappedEntropy.unblocked_eventually_feasible
+#print axioms CappedEntropy.unblocked_eventually_feasible
+#check CappedEntropy.conserved_direction
+#print axioms CappedEntropy.conserved_direction
+#check CappedEntropy.capped_optimizer_cycle_has_cheap_edge
+#print axioms CappedEntropy.capped_optimizer_cycle_has_cheap_edge

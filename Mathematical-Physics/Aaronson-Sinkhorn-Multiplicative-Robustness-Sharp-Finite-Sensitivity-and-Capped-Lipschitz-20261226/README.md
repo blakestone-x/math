@@ -9,3 +9,5 @@ The original uncapped additive robustness conjecture is false (Malavolta et al.,
 ## Capped additive Lipschitz robustness
 
 [Proof](capped.md) · [PDF](capped.pdf) · [capped-formal-audit](capped-formal-audit.md) · [capped-geometry-audit](capped-geometry-audit.md). Internal audits passed; external review and priority provisional.
+
+[Actual finite capped entropy local-optimizer cheap-cycle theorem in Lean](../../Verification/Malavolta-Actual-Finite-Capped-Entropy-Optimizer-Cheap-Sign-Cycle-Edge-Lean-20261226/README.md). Global charge and final dimension bound remain prose.

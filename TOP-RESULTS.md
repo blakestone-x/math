@@ -1,4 +1,4 @@
-# One hundred and fifty-two research programs worth reading first
+# One hundred and fifty-five research programs worth reading first
 
 **Priority correction, December 26:** The fixed-radius labelled Euclidean RGG theorem and cube refutation are independently rediscovered, not first solutions; see [earlier Evidence Press candidate (October 27, 2026)](https://doi.org/10.5281/zenodo.23686157) with stronger linear remainder, and [revised proof packet](Probability/Vippathalla-Coon-Badiu-Random-Geometric-Graph-Entropy-All-Fixed-Radii-Exact-Universal-Region-20261226/README.md). The structural/unlabelled coefficient remains a distinct candidate; their stated limitations leave this open.
 
@@ -321,3 +321,10 @@
 **151. Aaronson multiplicative robustness and capped Schrödinger Lipschitz theory.** Sharp varying-marginal and relative output bounds, exact original joint-law multiplicative robustness, capped additive exponent 1 versus known 1/8. Prior fixed-positive-kernel log-L1 bound credited. [Proof and audits](Mathematical-Physics/Aaronson-Sinkhorn-Multiplicative-Robustness-Sharp-Finite-Sensitivity-and-Capped-Lipschitz-20261226/README.md).
 
 **152. Rank-two Schur channels and perturbed dephasing.** Sharp rank-two serial decomposition threshold and dimension-dependent CP/P divisibility; Lovitz tensor geometry prior explicitly credited. [Proof and audits](Mathematical-Physics/Wudarski-Petruccione-Perturbed-Dephasing-RankTwo-Schur-Indivisibility-20261226/README.md).
+
+
+**153. Fixed-fraction network controllability obstruction.** Actual weighted symmetric and asymmetric lazy ER, uniform over all actuator sets and horizons. Negative fixed-percentage result and sharp deterministic spectral exponent; no random rate lower. [Proof and audits](Applied-Mathematics/Bof-Baggio-Zampieri-Fixed-Fraction-Network-Controllability-Negative-Sharp-Spectral-Exponent-20261226/README.md).
+
+**154. Linear-drift ordering probability: exact pole law.** Every atomless distribution, exact fixed-drift exponential rate and polynomial multiplicity, sharp small-drift density bound, universal joint large-drift law. Not all single-record rates. [Proof and audits](Probability/Franke-Wergen-Krug-Linear-Drift-Ordering-Exact-Pole-Law-Small-Large-Drift-20261226/README.md).
+
+**155. Dense copying graph: exact heavier edge-count tail.** Exact upper and lower double-log survival exponents, upper half heuristic, no density claim. Dey fluctuation theorem credited. [Proof and audits](Probability/Bhat-Krapivsky-Lambiotte-Redner-Dense-Copying-Graph-Exact-Edge-Tail-Exponents-20261226/README.md).

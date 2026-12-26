@@ -1,5 +1,14 @@
 # Research catalog — Blake Stone
 
+## December 26 — Network controllability obstruction, linear-trend ordering laws and copying-graph tail correction
+
+- [Fixed-fraction network controllability obstruction](Applied-Mathematics/Bof-Baggio-Zampieri-Fixed-Fraction-Network-Controllability-Negative-Sharp-Spectral-Exponent-20261226/README.md): Actual weighted symmetric and asymmetric lazy ER, uniform over all actuator sets and horizons. Negative fixed-percentage result and sharp deterministic spectral exponent; no random rate lower.
+- [Linear-drift ordering probability: exact pole law](Probability/Franke-Wergen-Krug-Linear-Drift-Ordering-Exact-Pole-Law-Small-Large-Drift-20261226/README.md): Every atomless distribution, exact fixed-drift exponential rate and polynomial multiplicity, sharp small-drift density bound, universal joint large-drift law. Not all single-record rates.
+- [Dense copying graph: exact heavier edge-count tail](Probability/Bhat-Krapivsky-Lambiotte-Redner-Dense-Copying-Graph-Exact-Edge-Tail-Exponents-20261226/README.md): Exact upper and lower double-log survival exponents, upper half heuristic, no density claim. Dey fluctuation theorem credited.
+- [Grebenkov bounded separated stock late survival](Probability/Grebenkov-Stock-Depletion-Cooperative-ShortTime-ActiveSubset-Phase-Diagram-20261226/late.md): Sharp square-root logarithmic correction, conditional allocation, fixed crossing interval. Not pointwise density.
+- [Actual finite capped entropy optimization Lean](Verification/Malavolta-Actual-Finite-Capped-Entropy-Optimizer-Cheap-Sign-Cycle-Edge-Lean-20261226/README.md): Clean source/import replay, 40 standard-only reports, global path charge remains prose.
+- [ADS general finite-mean renewal matching](Probability/Avis-Davis-Steele-OneDimensional-Greedy-Matching-Exact-AlmostSure-Logarithmic-Constant-20261226/general.md): Universal exact intensity asymptotic and probability/L1 cost law. No arbitrary renewal a.s. claim.
+
 ## December 26 — Sharp entropy-transport robustness, Schur channel classification and further stochastic laws
 
 - [One-dimensional greedy Euclidean matching: 1988 exact logarithmic constant candidate](Probability/Avis-Davis-Steele-OneDimensional-Greedy-Matching-Exact-AlmostSure-Logarithmic-Constant-20261226/README.md): Almost sure and all finite Lp limit exp(−Euler gamma)/4, and exact Poisson stable partner tail. 1990 full text unavailable, novelty unresolved; triple-coalescence prior credited.

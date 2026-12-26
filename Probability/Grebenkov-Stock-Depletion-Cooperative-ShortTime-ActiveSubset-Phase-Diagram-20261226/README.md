@@ -20,3 +20,7 @@ The joint energy receipt above also audits the nonconvex companion. No curved-do
 ## All bounded one-dimensional drifts and exterior spheres: sharp CDF and density
 
 [Proof](drift.md) · [PDF](drift.pdf) · [drift-geometry-audit](drift-geometry-audit.md) · [drift-energy-audit](drift-energy-audit.md). Internal audits passed; external review and priority provisional.
+
+## Sharp late survival and fixed-duration crossing intervals
+
+[Proof](late.md) · [PDF](late.pdf) · [late-hypercube-audit](late-hypercube-audit.md) · [late-prior-audit](late-prior-audit.md). Independent internal mathematical audits passed; external priority provisional.
