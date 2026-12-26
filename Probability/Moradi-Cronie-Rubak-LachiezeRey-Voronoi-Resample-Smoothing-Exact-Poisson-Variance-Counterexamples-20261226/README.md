@@ -9,3 +9,7 @@ All dimensions, exact shared Poisson chaos variance and strict increase with ret
 ## Mathematical audit receipts
 - [energy-audit](energy-audit.md)
 - [probability-audit](probability-audit.md)
+
+## Sharp two-scale Gaussian fluctuation law
+
+[Proof](fluctuation.md) · [PDF](fluctuation.pdf) · [fluctuation-prior-audit](fluctuation-prior-audit.md) · [fluctuation-energy-audit](fluctuation-energy-audit.md). Independent internal audits passed; external priority provisional.

@@ -1,5 +1,13 @@
 # Start here: selected mathematical results
 
+## December 26 — Mallows cycle phase laws, cooperative depletion, and sharp statistical/dynamical companions
+
+- [Near-uniform Mallows cycles: joint odd Poisson law and normalized even/all counts](Probability/He-Muller-Verstraeten-Mallows-Mesoscopic-Cycle-Laws-and-Monotonicity-20261226/README.md): All mesoscopic scales n|log q|→∞, and four strict monotonicity questions plus parity inequality; no centered fluctuation claim; finite-window prior credited.
+- [Cooperative stock depletion: exact short-time phase diagram](Probability/Grebenkov-Stock-Depletion-Cooperative-ShortTime-ActiveSubset-Phase-Diagram-20261226/README.md): Sharp heterogeneous half-space CDF/density and bounded smooth whole-boundary log law; no accepted erratum.
+- [Moradi two-scale Gaussian fluctuations](Probability/Moradi-Cronie-Rubak-LachiezeRey-Voronoi-Resample-Smoothing-Exact-Poisson-Variance-Counterexamples-20261226/fluctuation.md): Exact nonzero first chaos and independent Gaussian sampling error for all joint p→0,m→∞ regimes.
+- [Critical attractive log-gas signed PD equilibrium and angular dynamics](Probability/Allez-Bouchaud-Guionnet-Attractive-Gaussian-LogGas-Ordered-Stationary-Diffusion-Dynamic-CLT-20261226/README.md): Exact signed condensation, gamma radius and signed lift, prior marked diffusion credited.
+- [Barabási joint intermediate-time crossover](Probability/Vazquez-Anteneodo-Barabasi-Priority-Queue-All-L-Exact-Waiting-Tails-Crossover-20261226/joint.md): Exact finite power/random floor and L^(2/3) transition, t=o(L).
+
 ## December 26 — Voronoi variance, attractive log-gas dynamics, hexagonal Bloch Green optimization, and spectral bath exclusion
 
 - [Voronoi resample smoothing: exact Poisson variance and finite-window counterexamples](Probability/Moradi-Cronie-Rubak-LachiezeRey-Voronoi-Resample-Smoothing-Exact-Poisson-Variance-Counterexamples-20261226/README.md): All dimensions, exact shared Poisson chaos variance and strict increase with retention for multiple resamples; literal 2019 conjecture and universal variance comparisons contradicted under printed definitions. No accepted erratum.

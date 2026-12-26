@@ -21,3 +21,5 @@ Constructs a locally finite infinite simple Cayley graph not quasi-isometric to 
 ## Absolute simple-cover obstruction
 
 [Stronger theorem and proof](absolute.md) · [PDF](absolute.pdf) · [geometry audit](absolute-geometry-audit.md) · [formal-lane mathematical audit](absolute-formal-audit.md). Uses a special Ivanov–Olshanskii monster with exactly p conjugacy classes, not an arbitrary monster. Every connected simple covering target is isomorphic; no multigraph extension.
+
+[Actual Lean component, exact scope and clean root receipt](../../Verification/Leemann-DeLaSalle-Actual-Subgroup-Stabilizer-Freeness-Canonical-Clique-Block-Action-Lean-20261226/README.md).

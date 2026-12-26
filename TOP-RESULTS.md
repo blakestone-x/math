@@ -1,4 +1,4 @@
-# One hundred and forty-seven research programs worth reading first
+# One hundred and forty-nine research programs worth reading first
 
 **Priority correction, December 26:** The fixed-radius labelled Euclidean RGG theorem and cube refutation are independently rediscovered, not first solutions; see [earlier Evidence Press candidate (October 27, 2026)](https://doi.org/10.5281/zenodo.23686157) with stronger linear remainder, and [revised proof packet](Probability/Vippathalla-Coon-Badiu-Random-Geometric-Graph-Entropy-All-Fixed-Radii-Exact-Universal-Region-20261226/README.md). The structural/unlabelled coefficient remains a distinct candidate; their stated limitations leave this open.
 
@@ -309,3 +309,8 @@
 **146. Hexagonal Bloch Green regular part: Conjecture 6.1 via Gaussian polarization.** Prior-derived application of Bétermin–Faulhuber–Steinerberger’s major shifted theta theorem: exact area-fixed least regular part maximized by hexagonal lattice, including positive mass. No first theta inequality or finite-size PDE claim. [Proof and audits](Geometry/Iron-Rumsey-Ward-Wei-Conjecture6-1-Hexagonal-Bloch-Green-Gaussian-Polarization-20261226/README.md).
 
 **147. Monotone-bath Markovian Mpemba exclusion: all-time thermomajorization.** Positive proof for precise monotone spectral subclass and all ordered temperatures, with total variation consequence. Prior broad triplet counterexamples and prefix cone credited; no arbitrary spectral bath or device claim. [Proof and audits](Mathematical-Physics/Avitan-Factor-Gelbwaser-Klimovsky-Monotone-Bath-Thermomajorization-NoMpemba-20261226/README.md).
+
+
+**148. Near-uniform Mallows cycles: mesoscopic phase laws.** Full fixed-size joint Poisson law above one for odd cycles, exact normalized even/all fixed-size counts, arbitrarily slow n|log q|→∞. All four strict monotonicity questions and parity inequality also exact. Finite-window prior credited; centered diverging-count fluctuations remain open. [Proof and audits](Probability/He-Muller-Verstraeten-Mallows-Mesoscopic-Cycle-Laws-and-Monotonicity-20261226/README.md).
+
+**149. Cooperative stock depletion: exact short-time active-subset phase diagram.** Sharp heterogeneous half-space density and CDF, bounded smooth whole-boundary logarithmic law, explicit failure of single-particle approximation for sufficiently large thresholds. [Proof and audits](Probability/Grebenkov-Stock-Depletion-Cooperative-ShortTime-ActiveSubset-Phase-Diagram-20261226/README.md). No accepted erratum.
