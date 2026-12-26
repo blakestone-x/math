@@ -8,7 +8,7 @@ Consider a tree on which each group pools resources, pays a cost and passes on t
 
 Our proposed answer is yes. In one system the ratio tends to a positive number. In the other it keeps oscillating, with the same average over a period. Even an arbitrarily small relative change of the cost probabilities can produce this difference. The cost laws here have all moments finite and no positive exponential moment.
 
-There is also a way to recover the cost law. Vary the mean resource of an active leaf. Given the upper endpoint of input means allowing an interior transition, the leading exponential rates on any sequence of means approaching that endpoint from below determine the entire law. This is exact identifiability with unlimited precision. We provide no stability bound for noisy data.
+There is also a way to recover the cost law. Vary the mean resource of an active leaf. Given the upper endpoint of input means allowing an interior transition, the leading exponential rates on any sequence of means approaching that endpoint from below determine the entire law. The stability estimates below quantify the effect of measurement error for two specific sampling schemes.
 
 ## Precise scope
 
@@ -42,3 +42,22 @@ Build with `latexmk -pdf -halt-on-error paper.tex`. Theorem 1 uses the separatel
 * [Alsmeyer, Hu and Mallein](https://arxiv.org/abs/2502.02991v2) obtain leading logarithms in geometric models. [Hu, Mallein and Pain](https://arxiv.org/abs/1811.08749v2) obtain a constant equivalent in continuous time. The [constant-amplitude study](../Constant/README.md) gives additional references for embedding and oscillations in branching processes.
 * Moment-preserving changes are classical. See [Stoyanov](https://doi.org/10.1239/jap/1082552205) and [Ostrovska and Turan](https://arxiv.org/abs/1808.03086v2), in particular Theorem 2.1 for support on a geometric progression. In this argument the count is on all positive integers. The proposed contribution is simultaneous control of the critical data and Fourier spectrum under exact moment constraints and recovery of the law from a sequence of rates.
 * [Earlier draft in this project](../Multiplier/README.md) gives the periodic asymptotic and generic nonvanishing without these constraints. The analytic trial orbit and parts of the real passage proof are reused here. The longer study contains the results on Gevrey order and complex domains. The pairs above carry no assertion of differing Gevrey orders.
+
+## How much precision does recovery require?
+
+The expanded manuscript gives matching stability estimates. Put $L=\log(1/\delta)$, with $\delta$ the uniform error in the measured curve. Fix a weakly compact family, a common endpoint $\sigma$ and a bound $\Pr(Z\ge x)\le M x^{-q}$ for $x\ge1$. Recover the multiplier at a fixed input mean giving an interior transition. The upper estimates apply to each such family. The lower results construct families attaining the orders.
+
+| Observed input means | Data sufficient for upper bound | Worst ambiguity in the multiplier |
+| --- | --- | --- |
+| An interval ending at $\sigma$ | Either $p_c(s)$ or $C(s)$ | $L^{-q}$ |
+| The successive conditional means of one critical trajectory, measured at those same inputs for both laws | Either curve | $(\log L/L)^q$ |
+
+The upper estimates hold on a common complex strip and in each fixed derivative norm. They also hold in total variation for the lattice law. The matching lower examples can prescribe any fixed finite set of Fourier changes inside a ball of the indicated radius, even with both curves measured through any fixed finite derivative order. The count probabilities can be left unchanged outside a finite block. The sampled result uses a sequence with quadratic spacing in the remaining distance to the endpoint. Exact uniqueness in Theorem 6 holds under the more general assumption of an arbitrary sequence tending up to the known endpoint.
+
+* [Rate comparison](onlyrate.tex) uses preservation of the time integral over an incoming step. Convexity of the incoming clock near its endpoint bounds differences of critical graphs from differences of rates. This gives small Laplace transform differences on compact subsets of the open right half-plane.
+* [Upper bound](rate-stability.tex) uses a Gaussian cutoff to separate costs below and above a multiple of $L$. The zero total mass of the signed difference prevents a further logarithm when summing the remaining errors on a geometric scale.
+* [Response](remote.tex) and [power-law lower bound](power-lower.tex) perturb probabilities at indices of order $N$. The critical data change exponentially little in $N$. On the outgoing trajectory the first change in the multiplier can be of size $N^{-q}$. Its limiting shape is a periodic sum whose Fourier transform is a Mellin integral.
+* [One moment class](flat-lower.tex). If the whole finite moment sequence is common, every fixed power of $1/L$ is an upper bound with its own constant. There need be no positive Hölder exponent in $\delta$, even locally at a fixed law. For any proposed bound smaller than every power of $1/L$, a single moment class can be chosen on which it fails. The choice of class can depend on the proposed bound.
+* [Discrete observations](grid-upper.tex), [derivative estimates](grid-nodes.tex) and [sampled lower bound](grid-template.tex). On an interval of width of order $1/L$ the measurements allow interpolation using order $L$ nearby points. Propagating the resulting transform bound from this short interval costs a factor of order $\log L$ in the exponent. For sharpness one can force transform zeros at the first $N$ critical arguments and a high-order zero at the limit. The data differences then fall below $\exp(-cN\log N)$.
+
+Internal reviews of these extensions cover the [analytic estimates](stability-analysis.md), [upper and lower estimates](stability-comb.md), [probability arguments](stability-prob.md), [independent sampled construction](grid-blind.md) and [interpolation and sampled perturbations](grid-review.md). The last review identifies the part that is a self-check. No Lean statement addresses the stability estimates.
