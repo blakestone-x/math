@@ -1,6 +1,8 @@
-# Random geometric entropy: exact fixed-radius coefficient and structural entropy
+# Random geometric entropy: fixed-radius structural coefficient and independently rediscovered labelled law
 
-Complete fixed-radius leading entropy law on Euclidean cube and torus, with cube universal region given by intersection of corner balls and resulting correction to the proposed large-radius coefficient. Exact label and structural leading terms. No varying-radius claim here.
+**Priority correction (26 December 2026):** Anonymous, *Universal vertices and effective dimension in geometric-graph entropy*, Evidence Press, 27 October 2026, v1.1.0-candidate, [DOI 10.5281/zenodo.23686157](https://doi.org/10.5281/zenodo.23686157) ([author release](https://evidencepress.org/releases/geometric-graph-entropy/)), already states the exact fixed-radius labelled Euclidean coefficient (Theorem 3.1), strict cube correction (Proposition 4.1), and full-range torus coefficient (Corollary 5.6), with a stronger O(n) remainder. The labelled coefficient proof below is an independent rediscovery, not a novel solution; the separate structural/unlabelled entropy coefficient is not covered by their stated results and remains a candidate distinct contribution, with comprehensive priority provisional. This earlier candidate is unrefereed, not a peer-reviewed verdict.
+
+The labelled Euclidean cube and torus law is an independent rediscovery of the earlier candidate above. The exact structural/unlabelled coefficient is the remaining distinct candidate; no varying-radius claim in this paper.
 
 **Status:** Independent internal audits passed; external review and comprehensive priority provisional.
 
@@ -9,3 +11,9 @@ Complete fixed-radius leading entropy law on Euclidean cube and torus, with cube
 ## Independent internal receipts
 - [formal-audit.md](formal-audit.md)
 - [probability-audit.md](probability-audit.md)
+
+## Shrinking-radius classification across all fixed norms
+
+The exact dense, thermodynamic and ultrasparse leading entropy regimes hold for all fixed norm balls in cube and torus under the stated shrinking-radius hypotheses. Yuan’s recent ℓ∞ torus three-regime theorem is prior and explicitly credited. The contribution is the norm-universal/cube extension, not the first regime laws.
+
+[Proof](shrinking.md) · [PDF](shrinking.pdf) · [prior audit](shrinking-prior-audit.md) · [independent hypercube audit](shrinking-hypercube-audit.md).

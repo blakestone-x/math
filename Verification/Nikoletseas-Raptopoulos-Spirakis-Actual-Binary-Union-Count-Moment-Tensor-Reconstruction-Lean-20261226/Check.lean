@@ -1,0 +1,37 @@
+import RIGMoments
+#check RIGMoments.gramSlice_eq
+#print axioms RIGMoments.gramSlice_eq
+#check RIGMoments.tripleSlice_eq
+#print axioms RIGMoments.tripleSlice_eq
+#check RIGMoments.decoder_conjugation
+#print axioms RIGMoments.decoder_conjugation
+#check RIGMoments.decoder_mul_selected
+#print axioms RIGMoments.decoder_mul_selected
+#check RIGMoments.decoder_for_column
+#print axioms RIGMoments.decoder_for_column
+#check RIGMoments.selected_column_nonzero
+#print axioms RIGMoments.selected_column_nonzero
+#check RIGMoments.columns_distinct
+#print axioms RIGMoments.columns_distinct
+#check RIGMoments.joint_eigenvalue_iff_column
+#print axioms RIGMoments.joint_eigenvalue_iff_column
+#check RIGMoments.selected_second_invertible
+#print axioms RIGMoments.selected_second_invertible
+#check RIGMoments.same_moments_imply_column_permutation
+#print axioms RIGMoments.same_moments_imply_column_permutation
+#check RIGMoments.pair_inclusion_exclusion
+#print axioms RIGMoments.pair_inclusion_exclusion
+#check RIGMoments.triple_inclusion_exclusion
+#print axioms RIGMoments.triple_inclusion_exclusion
+#check RIGMoments.actual_binary_union_reconstruction
+#print axioms RIGMoments.actual_binary_union_reconstruction
+#check RIGMoments.unionMass_actual_card
+#print axioms RIGMoments.unionMass_actual_card
+#check RIGMoments.decoder_idempotent
+#print axioms RIGMoments.decoder_idempotent
+#check RIGMoments.decoder_commute
+#print axioms RIGMoments.decoder_commute
+#check RIGMoments.joint_eigenspace_exact_line
+#print axioms RIGMoments.joint_eigenspace_exact_line
+#check RIGMoments.actual_card_union_reconstruction
+#print axioms RIGMoments.actual_card_union_reconstruction
