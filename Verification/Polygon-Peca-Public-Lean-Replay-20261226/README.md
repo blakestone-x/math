@@ -1,0 +1,3 @@
+# Independent immutable public finite Lean replay: PolygonRotations and PecaComb
+Polygon exact f78bdc8 and Peca exact 56442ea, 22 immutable public Git blobs and 20 manifest entries independently verified across two lanes. Both fresh source proof modules and standalone Check importers EXIT0, 25+25 standard/propext-only reports. Pinned dependency cache, not a fresh network bootstrap. Exact arithmetic/capacity results only; geometry and complexity conclusions remain prose.
+[Polygon director](polygon-director-public.md) · [Comb director](comb-director-public.md) · [Independent public replay](independent-public-replay.md) · [Checksums](SHA256SUMS)
