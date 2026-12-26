@@ -31,9 +31,9 @@ Proposed sharp dimension-uniform orders and powers, finite-dimensional transitio
 
 From a completed continuum parking layout, picking the car with the least total space on its two sides is asymptotically optimal. Its limiting success probability is 55.5228%. The proposed proofs also give a sharp transition for reconstructing the late history and a joint law for extreme gaps. [Paper](Probability/Renyi-Parking-Last-Car-Inference-and-Sharp-Time-Transition-20261226/paper.pdf) · [Prior work](Probability/Renyi-Parking-Last-Car-Inference-and-Sharp-Time-Transition-20261226/literature.md).
 
-## [Derrida–Retaux critical scaling, free energy and open trees · 26 December 2026](Probability/Derrida-Retaux-Critical-Profile-and-Free-Energy-20261226/README.md)
+## [Derrida–Retaux scaling and the fractional Laplacian · 26 December 2026](Probability/Derrida-Retaux-Critical-Profile-and-Free-Energy-20261226/README.md)
 
-Proposed exact survival and free energy equivalents, a dual rate formula, and a scaling limit for the measured open tree. Includes a normalization discrepancy, independent internal reviews and three finite Lean proofs. External verification and priority assessment remain open.
+Proposed heavy-tail lattice criterion and correction, exact logarithmic free-energy rate from the first odd fractional eigenvalue, and a path-count law from the full odd heat trace. The finite-third-moment conclusions overlap earlier December work, and a concurrent project covers the critical power-law case. Includes corrected attribution, internal audits, finite Lean checks and a rational spectral enclosure.
 
 ## December 26 — Optical stability, complete ideal law and heterogeneous queue exceedance tails
 

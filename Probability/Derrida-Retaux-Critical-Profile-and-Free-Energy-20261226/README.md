@@ -1,16 +1,48 @@
-# Critical scaling, free energy and open trees in the Derrida–Retaux model
+# Critical scaling and the fractional Laplacian in the discrete Derrida–Retaux model
 
-**Research manuscript for specialist evaluation, 26 December 2026.** These are proposed proofs. Internal reviews and limited formal verification are reported below. External validation and priority assessment remain open.
+**Proposed proofs for specialist evaluation, 26 December 2026.** Internal audits and finite formal checks are available. External validation and the search for overlapping results remain open.
 
 [Manuscript](paper.pdf) · [Editable master](paper.tex) · [Sources](references.tex) · [Research landscape](LANDSCAPE.md) · [Handoff](HANDOFF.md)
 
-## What changes at the transition?
+**Correction to the early checkpoints.** The finite-third-moment results below substantially overlap [Hexagon 2612.02330v2](https://hexagonmath.org/2612.02330v2) and [the earlier working paper and notes H10–H71](https://github.com/jackelinemontalvo221-cyber/derrida-retaux-criticality/tree/78276a4f774d9b5bccebddac46a4ede821e31cb3). These cover even the two transition constants, open counts, limiting measures and the factor of two in (34). A [concurrent project](../../Breakthrough-Mission/2026-12-26-stable-DR) also gives the power-law critical asymptotic, broader weak convergence and examples of irregular survival. This supersedes preliminary search assessments in earlier reviews. We retain these derivations with credit and make no priority claim for the overlapping results. See [scope and comparison](priority.tex).
 
-Each group of $m$ sites pools its resources, pays one unit if possible and advances to the next round. At the critical balance, the chance that anything remains after $n$ rounds decays like $4/n^2$ for two sites per group. Increasing the initial chance of having resources by a small amount leaves a positive limiting amount per original site. That amount is exceptionally small. Its logarithm is of order minus the reciprocal square root of the change. Decreasing the initial chance instead leads to a decay rate on the reciprocal time scale for light tails.
+## Why rare initial values matter
+
+Each generation pools resources in groups of $m$ and deducts one unit, stopping at zero. At the transition a single exceptionally well supplied site can keep its line of descent alive for a long time. A few widely separated possible resource levels can change survival at particular times even when their effect on the averaged distribution vanishes. We give a test on the initial probabilities that detects precisely this effect. The long-run yield just above the transition is much less sensitive. Its leading logarithmic rate comes from a linear eigenvalue problem. The same operator describes the statistics of the whole population of paths reaching the root.
+
+## Main results under review
+
+Write $a=m-1$, $f_n(k)=m^k P(X_n=k)$ and $g_n=E[m^{X_n}]$. Assume criticality $a E[X_0m^{X_0}]=g_0<\infty$. Let $Q(x)=1+\sum_{k\le x} k^3 f_0(k)$ tend to infinity with $Q(tx)/Q(x)\to t^{2-r}$ for every $t>0$ and some $0<r\le2$. Set $b(x)=x^2/Q(x)$. This includes tilted power laws of index $-2-r$ and logarithmic corrections.
+
+* The [weak profile](stable.tex) $V_r$ has $V_r(0)=r(r+2)/2$. The [exact lattice correction](irregular.tex) gives $a n^2 f_n(K-n)=V_r(K/n-1)+a(n/K)^2 C(K)+o(1)$ uniformly for $K>n$, even when $C(K)$ is unbounded. The full local prediction, its survival consequence $a^2 n^2 P(X_n>0)\to V_r(0)$ and the following initial-data test are equivalent.
+
+$$\lim_{\epsilon\downarrow0}\limsup_{K\to\infty}K^2\sum_{0\le h\le\epsilon K}\frac{b(h+1)}{h+1}f_0(K-h)=0.$$
+
+* The test is automatic for $r>1$. For all $r$ in the stated range the [transition profiles](stablewindow.tex) and [free energy with irregular inputs](irregularwindow.tex) give $-\log F_\infty\sim C_r L_r^{-1/r}N_\Delta\log m$ where $b(N_\Delta)\Delta\to1$ as the relative excess $\Delta=p/p_c-1$ decreases to zero. Here $\prod_{i<n}g_i^a\sim L_r b(n)$ at criticality. The [spectral formula](spectral.tex) gives $C_r=(d_r\Lambda_r)^{1/r}$ for $d_r=\pi 2^{-r}/\Gamma((1+r)/2)^2$ and the first odd eigenvalue $\Lambda_r$ of the multiplier $|\xi|^r$ on $[-1,1]$ with zero exterior values. See also the [profile of the singularity](blowup.tex).
+* For laws passing the test the [open count](stablemarks.tex) divided by $b(n)L_r m g_0$, conditioned on a positive root, has a limit $W$. See also the [measured tree](stableghp.tex). If $Z(w)$ is the heat trace for the same odd operator scaled by $d_r$, then the [full spectral law](heattrace.tex) gives
+
+$$Z(w)=\frac{r+2}{8}\, E\big[((W/w)^{1/r}-1)_+\big],\qquad w>0.$$
+
+In particular $z Z(z^r)$ is strictly decreasing and strictly convex. The proof also identifies the sign and monotonicity of the remainder in the two-term heat trace expansion for every positive time.
+
+### Checks for the heavy-tail results
+
+[Stable profile audit](stable-review.md) · [Lattice correction audit](irregular-review.md) · [Window and tree audit](stable-window-review.md) · [Wave and spectral audit](spectral-review.md) · [Independent derivation and trace audit](law-independent.md)
+
+The [exact sibling checks](stable-checks.txt) enumerate 99,684 finite arrays. The [spectral computation](spectral-check.md) uses rational arithmetic and an infinite tail bound to give $4.32715863029193\le C_1\le4.32715863029249$. Run the following commands in this directory with Python 3.10+.
+
+~~~sh
+python3 check-stable.py | diff -u stable-checks.txt -
+python3 spectral-check.py | diff -u spectral-check.txt -
+~~~
+
+## Finite third moment and prior predictions
+
+At the critical balance with a finite third tilted moment, the chance that anything remains after $n$ rounds decays like $4/n^2$ for two sites per group. Increasing the initial chance of having resources by a small amount leaves a positive limiting amount per original site. That amount is exceptionally small. Its logarithm is of order minus the reciprocal square root of the change. Decreasing the initial chance instead leads to a decay rate on the reciprocal time scale for light tails.
 
 The manuscript gives the leading constants and a single profile for the transition between the two regimes. It also identifies the random tree of paths that stay open and the limiting distribution of their count. The main ideas are to recover the unknown profile from a family of boundary slopes, as in an inverse problem for a vibrating string, and to sum over the different times at which two resources could have met. The time sum can detect oscillations between adjacent lattice positions that averaging over positions alone would miss.
 
-## Critical law
+### Critical law
 Let $X_{n+1}$ have the distribution of the sum of $m\ge2$ independent copies of $X_n$, minus one, with any negative result replaced by zero. Write $a=m-1$. For nonconstant nonnegative integer initial data satisfying $aE[X_0m^{X_0}]=E[m^{X_0}]$ and $E[X_0^3m^{X_0}]<\infty$, the proposed theorem gives
 
 $$\sup_{k\ge1}\left|n^2m^k P(X_n=k)-\frac4a e^{-2k/n}\right|\longrightarrow0.$$
@@ -19,7 +51,7 @@ In particular $P(X_n>0)\sim 4/(a^2n^2)$. The conditional law given positivity te
 
 The prediction for binary survival goes back to 1984. [Aïdékon, Chen, Hu and Shi](https://arxiv.org/abs/2612.25036v1) obtain bounds up to constants under stronger tail assumptions and pose the precise equivalent as Conjecture 1.2. The proof here addresses that conjecture, the binary scaling prediction in [Derrida and Shi](https://arxiv.org/abs/2005.10208), and the formulas of [Chen et al.](https://arxiv.org/abs/1705.04787v2), Conjectures 1–4, with the stated third moment restriction. The predictions and the continuum exponential profile have substantial prior history.
 
-## Both sides of criticality
+### Both sides of criticality
 
 Take an initial value equal to a positive integer random variable $X_0^*$ with probability $p$ and zero otherwise. Assume $P(X_0^*\ge2)>0$ and a finite third tilted moment. Write $p_c$ for the critical choice above, $\Delta=p/p_c-1$, $g=E_{p_c}m^{X_0}$, $M_j=E_{p_c}X_0^jm^{X_0}$ and
 
@@ -31,13 +63,13 @@ The [scaling limit](window.tex) for $N^2\Delta\to\sigma\ne0$ controls $a N^2 m^k
 * The [dual theorem](dual.tex) addresses [Chen, Hu and Shi](https://arxiv.org/abs/2306.12717), including Problems 4.1 and 4.2. For $0<p<p_c$ the rate $\gamma=\lim -n^{-1}\log E_p X_n$ exists even with only a first tilted moment. It is positive exactly when an exponential moment exists beyond $m$. Under this last hypothesis $\gamma/\sqrt{-\Delta}\to2\sqrt L$ from below.
 * Evaluating $-\log F_\infty$ and $\gamma$ at equal distances on opposite sides and multiplying gives the universal limit $2\pi\log m$ when the latter hypothesis holds.
 
-## Open paths and a correction to a printed prediction
+### Open paths and a correction to a printed prediction
 
 A path is open if the sum of child values is positive at every step. Conditionally on root value $k_n\ge1$ with $k_n/n\to x\ge0$, the [tree](tree.tex) converges after division of lengths by $n$ to the growth and splitting process of [Derrida and Shi](https://arxiv.org/abs/2005.10208v1), §7.1. At criticality [leaf counts and marks](marks.tex) and a [boundary measure](ghp.tex) give convergence with mass $1/n^2$ per open leaf. At height $s$ a mass $y$ grows at speed one and splits uniformly at rate $2y/(1-s)^2$. The count transform agrees after scaling with the continuum law in [Duquesne and Shi](https://arxiv.org/abs/2609.11435).
 
 **The proposed second moment differs by a factor of two from (34) as printed in that arXiv version of Derrida and Shi.** With $m=2$ and $A=\lim E N_n$, we obtain $E[N_n^2]/n^2\to3A^2/20$. The printed transform gives $3A^2/10$ by expansion. Paths can end at a zero root. The full probability of at least one open path is asymptotic to $8/n^2$. The [comparison](tree-review.md) records the convention and both formulas. We make no claim about intended wording or any subsequent revision.
 
-## Verification
+### Verification
 
 [Critical transform](transform.tex) · [Lattice argument](local.tex) · [Critical review](critical-review.md) · [Transition review](window-review.md) · [Tree review](tree-review.md) · [Second independent audit](independent-dr.md) · [Lean scope and axiom audit](formal/README.md)
 

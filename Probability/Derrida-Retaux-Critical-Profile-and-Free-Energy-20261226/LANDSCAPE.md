@@ -1,5 +1,7 @@
 # Choice of problem on 26 December 2026
 
+**Correction to the early checkpoints.** The finite-third-moment results below substantially overlap [Hexagon 2612.02330v2](https://hexagonmath.org/2612.02330v2) and [the earlier working paper and notes H10–H71](https://github.com/jackelinemontalvo221-cyber/derrida-retaux-criticality/tree/78276a4f774d9b5bccebddac46a4ede821e31cb3). These cover even the two transition constants, open counts, limiting measures and the factor of two in (34). A [concurrent project](../../Breakthrough-Mission/2026-12-26-stable-DR) also gives the power-law critical asymptotic, broader weak convergence and examples of irregular survival. This supersedes preliminary search assessments in earlier reviews. We retain these derivations with credit and make no priority claim for the overlapping results. See [scope and comparison](priority.tex).
+
 We looked for a substantial gap between an existing estimate and a structural prediction, where a different representation could supply the missing information. Recent preprints can change. No search can exclude concurrent or differently indexed work.
 
 ## Fixed-arity recursive depinning

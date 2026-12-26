@@ -1,0 +1,79 @@
+# An exact interval for a stable free-energy constant
+
+The variational quantity $\Lambda_r$ in the spectral theorem is also the lowest eigenvalue of the exterior Dirichlet fractional Laplacian of order $r$ on the three-dimensional unit ball. Indeed, the map $f(x)\mapsto x f(x)$ takes the radial sector in dimension three unitarily, up to a constant, to the sine transform formulation. The ground state is radial. Equivalently this is Proposition 1 of [Dyda, Kuznetsov and Kwaśnicki](https://arxiv.org/abs/1509.08533), taking $d=1,\ell=1$. Their Theorem 2 also makes it the second eigenvalue on the interval with no parity restriction. Their paper reports a numerical estimate $2.754754742\pm10^{-9}$ at $r=1$ below Theorem 2. The spectral quantities and basis are established mathematics. The application here is their role in the free-energy constant.
+
+At $r=1$ the following enclosure uses rational arithmetic throughout. Run the command below with Python 3 from the directory containing these files.
+
+    python3 spectral-check.py
+
+The program prints the intervals in [spectral-check.txt](spectral-check.txt). In the last row they imply
+
+$$
+ 2.75475474221486 \le \Lambda_1 \le 2.75475474221522,\qquad
+ 4.32715863029193 \le C_1 \le 4.32715863029249 .
+$$
+
+These numerical intervals are optional. No spectral or probabilistic proof depends on them.
+
+## Formulation in Chebyshev polynomials
+
+On the real line use the self-adjoint Fourier multiplier $|D|$ with symbol $|k|$. Take its quadratic form $q$ on odd functions supported on $[-1,1]$. Under odd extension the Rayleigh quotient is exactly that of the spectral theorem. Use the convention that the Hilbert transform $\mathcal H$ is convolution with the principal value $1/(\pi x)$, so $|D|=\partial_x\mathcal H$.
+
+Write $w(x)=\sqrt{(1-x^2)_+}$. For Chebyshev polynomials $U_j,T_j$ of second and first kind respectively,
+
+$$
+ |D|(wU_j)=(j+1)U_j\quad\text{inside }(-1,1).
+$$
+
+One proof uses $\mathcal H(wU_j)=T_{j+1}$ there. For $j=0$ the substitution $y=\cos\theta$ gives
+
+$$
+ \frac1\pi\operatorname{pv}\int_0^\pi\frac{\sin^2\theta}{x-\cos\theta}\,d\theta=x
+$$
+
+by polynomial division and $\operatorname{pv}\int_0^\pi(x-\cos\theta)^{-1}d\theta=0$ for $|x|<1$, the latter by $z=\tan(\theta/2)$. The identity for $j=1$ follows from $U_1(x)=2x$ and $\int w=\pi/2$. Then the Chebyshev recurrence and $\int wU_j=0$ for $j>0$ give the formula for all $j$. This is also the odd-sector specialization of the weighted Jacobi formula of [Dyda, Kuznetsov and Kwaśnicki, Theorem 3](https://arxiv.org/abs/1509.08529).
+
+The functions $wU_j$ belong to the form domain. For example the squared half-order difference quotient near an endpoint reduces up to bounded factors and regular terms to $(\sqrt u+\sqrt v)^{-2}\le (u+v)^{-1}$ for distances $u,v$ to the endpoint inside the interval. The integral across the endpoint is bounded by a constant times $\int_0^1 u/u\,du$. This difference quotient criterion follows from Plancherel applied to translates and $\int_{\mathbb R}|e^{ikh}-1|^2h^{-2}\,dh=\mathrm{const}\cdot|k|$. The interior formula thus pairs against every vector of the supported form domain by density. In fact, contraction toward zero followed by convolution with a sufficiently narrow smooth even approximate identity gives smooth interior approximation in $H^{1/2}$. The form norm controls the $L^2$ norm by the positivity estimate in the spectral theorem.
+
+Set $d_n=2n+2$ and $e_n=\sqrt{2/(\pi d_n)}\,wU_{2n+1}$ for $n\ge0$. The $e_n$ are an orthonormal basis for $q$. Orthogonality follows from the displayed interior formula and Chebyshev orthogonality. A vector orthogonal in $q$ to every $e_n$ pairs to zero in $L^2$ with every odd polynomial and hence vanishes. Their ordinary Gram matrix has entries
+
+$$
+ \langle e_n,e_m\rangle_{L^2}=\frac2\pi B_{nm},\qquad
+ B_{nm}=\frac{G_{nm}}{\sqrt{d_nd_m}},\qquad
+ G_{nm}=\frac{1}{1-4(n-m)^2}-\frac{1}{1-4(n+m+2)^2}.
+$$
+
+This follows by integrating $\sin(d_n\theta)\sin(d_m\theta)\sin\theta$ from zero to $\pi$. Consequently the largest eigenvalue of $B$ is $\nu=\pi/(2\Lambda_1)$. Compactness follows as in the tightness argument of the spectral theorem. More directly, $w^2\le w$ gives the operator bound $B\le (\pi/2)\operatorname{diag}(1/d_n)$ in quadratic form, which also proves that its second eigenvalue is at most $\pi/8$.
+
+## A rational residual bound
+
+For rational trial coefficients $a_0,\ldots,a_{N-1}$ extended by zero set $x_n=\sqrt{d_n}a_n$, $b_n=\sum_mG_{nm}a_m$ and
+
+$$
+ Q=\sum d_na_n^2,\quad
+ \rho=\frac{\sum a_n b_n}{Q},\qquad
+ R^2=\frac1Q\sum_{n\ge0}\frac{(b_n-\rho d_na_n)^2}{d_n}.
+$$
+
+These are the squared norm, Rayleigh quotient and normalized squared residual. If $\rho>\pi/8$, then
+
+$$
+ \rho\le\nu\le\rho+\frac{R^2}{\rho-\pi/8}.
+$$
+
+Indeed $(\nu I-B)(B-\pi I/8)$ is negative semidefinite by the spectral bound on the remaining eigenvalues. Test against $x$ and rearrange. The trial vector can be generated by any means. The program uses integer rounding in power iteration and subsequently recomputes all certified quantities from scratch using exact fractions.
+
+For $n\ge M\ge2N$ the absolute value of $G_{nm}$ for $m<N$ is
+
+$$
+ \frac{16(n+1)(m+1)}{(4(n-m)^2-1)(4(n+m+2)^2-1)}
+ \le \frac{15(m+1)}{n^3},
+$$
+
+since each factor of the denominator is at least three times the corresponding squared argument and $n-m\ge n/2$. Thus the omitted tail in $Q R^2$ is at most
+
+$$
+ \frac{225}{12(M-1)^6}\left(\sum_{m<N}(m+1)|a_m|\right)^2
+$$
+
+by integration of $n^{-7}$. Machin's identity $\pi=16\arctan(1/5)-4\arctan(1/239)$ and alternating series enclose $\pi$. Finally $\Lambda_1=\pi/(2\nu)$ and $C_1=\pi^2/(4\nu)$. All decimal endpoints are rounded outward by integer division.
