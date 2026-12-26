@@ -1,5 +1,14 @@
 # Mathematical research — Blake Stone
 
+## December 26 — Critical entropy exact constant, Slater subspace classification, formal Euler error
+
+- [Exact critical slow-tail entropy constant one, including complex coordinates](Analysis/Allard-Bolcskei-Kuhn-Critical-Slowly-Varying-Tails-Exact-Entropy-Constant-One-20261226/README.md): All 1≤q<p≤∞, summable slowly varying tail S_n for monotone diagonal. Exact dyadic entropy e_n∼S_n^(1/r), including critical RV axes and complex scalars. Exact matching Allard 2026 ψ-normalized ratio, no relative inverse rate claim. Kühn 2008 comparability credited via Fischer 2020; original full text inaccessible, priority unresolved.
+- [Orthogonal Slater bases: exact all-dimension subspace classification in Λ²C⁴](Quantum-Information/Chen-Chen-Zeng-Fermionic-UPB-All-Dimension-Slater-Orthobases-Exact-Hyperplane-Classification-20261226/README.md): Every five-dimensional hyperplane has a Slater orthobasis, unextendible iff normal nondecomposable, exact span LU invariant, real trace criterion. The 2013 literal conjecture needs this qualification. Prior Thompson 1979/Luan–Tam/Wootters explicitly credited, prior-derived source-specific application.
+- [Actual analytic Euler error and conditional k=3 first-zero bracket Lean](Verification/Hermon-Actual-k3-Euler-Error-Conditional-First-Zero-Bracket-Lean-20261226/README.md): Fresh integrated 144 root and 72 independent standard-only axiom reports. Exact transformed coefficient/derivative bounds, local/global Euler error, h=10^-5 error<0.000474, conditional 1.528<r<1.532 on actual real Euler endpoint inequalities and global ODE/first-zero assumptions. Numerical endpoints remain external exact checker.
+- [Standalone exact diagonal ellipsoid entropy and volume rigidity](Papers/Allard-Bolcskei-Regularly-Varying-Diagonal-Ellipsoids-Exact-Entropy-Volume-Rigidity-20261226/README.md): 15-page mathematically audited LaTeX/PDF, exact editorial source and formatting-only diff, detailed prior, strict finite-p,q scope. No extra discovery grouping or new claim.
+
+Two scoped mathematical research groupings, one deterministic Lean component and one standalone consolidation. No external peer review or settled priority.
+
 Independent AI-assisted mathematical research, with openly available proof manuscripts, exact computation and verification records. The aim is significant, reproducible mathematical results; claims remain limited to their stated scope.
 
 ## Latest research — December 26

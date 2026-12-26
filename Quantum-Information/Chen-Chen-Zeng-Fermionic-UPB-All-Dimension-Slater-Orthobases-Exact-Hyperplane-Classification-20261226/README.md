@@ -1,0 +1,3 @@
+# Orthogonal Slater bases and five-dimensional fermionic UPB hyperplanes
+
+Exact all-subspace classification in Λ² C⁴. Every five-dimensional hyperplane admits an orthonormal Slater basis; it is unextendible iff the normal is nondecomposable, and hyperplane-span local-unitary classification is explicit. All dimensions and real trace condition. Prior Thompson 1979 (Luan–Tam 2026 proof) and Wootters credited, prior-derived source-specific correction/application, not a broad arbitrary-dimension conjecture solve or priority claim. [Manuscript](manuscript.md) · [PDF](paper.pdf) · [Audit 1](independent-audit.md) · [Audit 2](second-independent-audit.md).

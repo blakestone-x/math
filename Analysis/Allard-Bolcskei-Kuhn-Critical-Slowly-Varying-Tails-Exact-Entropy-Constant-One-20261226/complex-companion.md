@@ -1,0 +1,21 @@
+# Complex scalar extension of the critical slow-tail entropy asymptotic
+
+26 December 2026. Short mathematical companion to the real theorem "Exact entropy numbers in the critical and slowly varying tail regimes for diagonal operators", exact15456B SHA256 f619f3c8334392f565387487ccc2a954ab2e39e05e976c1c8d295dcb1bb525b6. No separate named-solve count, no settled priority or external review.
+
+**Theorem.** Let 1≤q<p≤∞, 1/r=1/q−1/p, and positive nonincreasing diagonal μ_j with Σ μ_j^r<∞. Suppose S_n=Σ_{j>n} μ_j^r is slowly varying; set T_n=S_n^{1/r}. For the complex diagonal operator D_μ:ℓ^p(C)→ℓ^q(C), using arbitrary complex ambient centers and exactly the real theorem's dyadic covering-index convention, its entropy numbers satisfy
+\[
+e_n^{\mathbb C}(D_\mu)/T_n\longrightarrow1.
+\]
+In particular for H_2^C(ε)=log₂ N(ε; D_μ B_{ℓ^p(C)},||·||_{ℓ^q(C)}), ε/T_{\lfloor H_2^C(ε)\rfloor}→1. This includes p=∞ and every compact critical regularly varying axis sequence in the real theorem.
+
+**Proof.** The norm of the diagonal restricted to a finite or infinite index set is unchanged: apply the same Hölder inequality to coordinate moduli, taking the nonnegative real extremizer for equality, or all coordinate magnitudes one if p=∞. In particular compactness and the tail norm T_n carry over with no changes. Coordinatewise real-part map is a contraction from complex ℓ^q to real ℓ^q and fixes every real vector. The real ellipsoid embeds as the real subset of the complex ellipsoid. If a cover of the latter has N complex centers and radius ε, taking the real part of each center produces a real cover of the real ellipsoid with the same N and radius no bigger than ε. Consequently e_n^C≥e_n^R and the audited real lower bound immediately gives liminf e_n^C/T_n≥1. No assumption of optimal center lying in the ellipsoid.
+
+For the upper bound repeat the real proof with fixed τ∈(0,1) and d0>0 to be chosen sufficiently small, K the largest power of two ≤d0 n, and keep head j≤K. Slow variation gives T_K/T_n→1 since d0 fixed and d0n/2<K≤d0n. Drop the tail to zero. The first coordinate lies in a complex disk radius μ_1, a norm ball of real dimension two, so a radius (τ/2)^{1/q}T_n cover has at most (1+2μ_1/((τ/2)^{1/q}T_n))² centers by a volume net, log O(log n) as T_n≥cα n^{-α}. For the remaining dyadic head blocks I_l=(K2^{-l−1},K2^{-l}]∩N of size d_l=K2^{-l−1}, the ellipsoid projection lies in a complex ℓ^q ball of radius R_l=T_{d_l}. Give block radius u_l=T_n(τ2^{-l−2})^{1/q}. The complex block is a real normed space of dimension 2d_l; a maximal u_l-separated set gives volume cover count at most (1+2R_l/u_l)^{2d_l}, by comparison of disjoint u_l/2 interiors within radius R_l+u_l/2. The determinant volume scaling is in real dimension 2d_l; this applies to the usual norm (\sum |z_j|^q)^{1/q}, not a different real-coordinate ℓ^q norm. No Euclidean identification loss.
+
+Using the real proof's elementary slow-tail Potter bound T_d/T_n≤Cα(n/d)^α (all 1≤d≤n), log block count ≤2d_l[C+α log(1/d0)+(1/q)log(1/τ)+(α+1/q)(l+2)log 2]. Summing d_l and (l+2)d_l as before, normalized natural log of total head code count is bounded by
+\[
+2d_0[C'+\alpha\log(1/d_0)+(1/q)\log(1/\tau)]+o(1).
+\]
+For fixed τ choose d0 sufficiently small to make this less than ln2/2 for all sufficiently large n. Thus head can be covered with at most 2^{n−1} centers; pad zeros on tail. Sum of q-th power block errors is ≤τT_n^q including singleton, unchanged by complex coordinates. Total radius ≤(T_K^q+τT_n^q)^{1/q}. Taking n→∞ then τ↓0 gives limsup≤1. The same integer-index sandwich e_{floorH+2}≤ε≤e_{floorH} applies (no attainment assumption), and adjacent slow-variation ratios tend one, giving normalized metric entropy. This proves the theorem.
+
+Scope: the real proof's monotone slow-tail hypothesis and 1≤q<p≤∞ unchanged. No claim for q<1, strictly positive regular variation exponent regime's different complex constant, or arbitrarily re-ordered axes outside a valid rearrangement. All prior order/critical upper results in the real paper remain essential context; Kühn 2008 full text priority still unresolved.
