@@ -2,6 +2,8 @@
 
 **26 December 2026 · proposed proofs for evaluation**
 
+[Companion algorithm for complex sources at the sharp exponent](Algorithms/README.md) · [15-page manuscript](Algorithms/paper.pdf)
+
 [Manuscript, 17 pages](paper.pdf) | [Editable source](paper.tex) | [Research record and next steps](HANDOFF.md) | [Prior work](superresolution-prior.md) | [Partial Lean check](formal/README.md)
 
 A camera may retain only the low frequencies of a row of lights. How much noise is amplified if we try to reconstruct a sharper image? Even with a bound on local crowding, two lights can be almost at the same location. The first question is whether stability really requires an extra minimum distance tied to the sharpness we want. The proposed answer is **no**. The second is whether using the crowding bound in reconstruction can improve performance. It saves exactly one power of the ratio of the two resolutions in the worst case.

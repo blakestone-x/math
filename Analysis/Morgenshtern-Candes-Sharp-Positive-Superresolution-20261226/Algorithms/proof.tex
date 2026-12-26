@@ -1,0 +1,142 @@
+\section{Why the program works}
+
+Write $\sigma=\nu^{(a)}-\mu$ in a single feasible block. Given $g$
+as in Lemma~\ref{op}, take $B,P,h$ from that lemma for
+the \emph{true} support. First,
+$\langle B,\sigma\rangle=\langle B,Z+v\rangle$ by
+\eqref{fit}. Second, by \eqref{lift} and \eqref{range},
+\begin{equation}\label{identity}
+         \langle Ph,\sigma\rangle
+            =\langle P I(h),Z\rangle+\langle P,R(h)\rangle .
+\end{equation}
+Indeed $P I(h)$ is measured and vanishes on $S$,
+regardless of what $I$ does on $S$. This is the
+reason for introducing the map $I$ as a variable.
+By $w_a(x)\le w_x(t)w_a(t)$, the row bounds give
+\[
+    w_a(x)|I(h)(x)|\le C_\kappa^r u^s,\qquad
+    w_a(x)|R(h)(x)|\le C_\kappa^r u^s\tau_x .
+\]
+Consequently
+\begin{equation}\label{point}
+ |\langle g,\sigma\rangle|\le C_\kappa^r u^s E(a),\qquad
+        E(a)=\sum_x\frac{|Z_x|+\tau_x}{w_a(x)} .
+\end{equation}
+
+Let $a_i$ be the centers of $\lfloor T\rfloor$ equal
+cells. For the \emph{merged} error on one such cell,
+test $A_H(\nu-\mu)$ against arbitrary entries of modulus
+at most one. The resulting input test before merging is
+\[
+       g(t)=N^{-1}\sum_{x\text{ in cell}} c_x K_H(x-t),
+                \qquad |c_x|\le1 .
+\]
+It satisfies $\sup_t w_{a_i}(t)|g(t)|\le C$. Within
+$3/T$ of the center use positivity and the translated
+grid average of $K_H$, bounded by $1+2/(N+1)$ by
+orthogonality. Farther away use
+$K_H(x-t)\le C/(H\dd(t,a_i)^2)$ and the cell size
+$O(N/T)$. For a single summand the weighted norm is
+bounded by $CH/N$, using also $K_H\le H+1$.
+
+In block $a$ test with $\theta_a g$, of degree at
+most $H+2n\le2H$. Its norm with weight $w_a$ is
+at most $C(T/N)/w_{a_i}(a)$, by the decay of $\theta_a$
+and $w_{a_i}(a)\le w_{a_i}(t) w_a(t)$. For a single
+summand gain the additional factor $H/N$. Applying
+\eqref{point} and summing over $a$ proves
+\begin{align*}
+ \|A_H(\nu-\mu)\|_{1,\text{cell }i}
+       &\le C_\kappa^r u^s E_i^*,\\
+ \|A_H(\nu-\mu)\|_{\infty,\text{cell }i}
+       &\le C_\kappa^r (H/N)u^s E_i^*,\qquad
+ E_i^*=\frac{T}{N}\sum_a\frac{E(a)}{w_{a_i}(a)} .
+\end{align*}
+Here $E(a)$ uses the variables of its own block.
+By \eqref{cost}, $E(a)\le C_\kappa^r F_a(|Z|)$.
+For any $x$,
+\[
+ \frac TN\sum_{a\in G_N}
+      \frac{1}{w_{a_i}(a)w_a(x)}\le \frac C{w_{a_i}(x)} .
+\]
+Indeed one of the distances is at least half the total
+distance. The other reciprocal weight sums to $O(N/T)$.
+Thus $E_i^*\le C_\kappa^r F_{a_i}(|Z|)$.
+By H\"older within input cells and convolution in cell
+indices with $C/(1+|j|)^2$ using shortest cyclic distances,
+\[
+        \|(E_i^*)_i\|_p\le
+                    C_\kappa^r (N/T)^{1/p'}\|Z\|_p .
+\]
+Interpolating the two output norms on each cell and
+summing in $\ell^p$ proves \eqref{high}, with $r^{1/p'}$
+absorbed into the base. Use $K_{N-1}$ to get
+\eqref{direct}, since this kernel is $N$ at zero and
+vanishes on all other grid points.
+
+For spatial $\ell^1$ alone use just one block minimizing
+$\sum_x\tau_x$. Lemma~\ref{op} holds for the constant
+weight one by the very same proof, or by dropping weights
+throughout its construction. Test the entire output at
+once with entries of modulus at most one. The resulting
+test has supremum at most three. Use \eqref{identity}
+and \eqref{rows} without localization to get the claimed
+power, with only $O(rN^2)$ real variables and constraints
+including absolute-value auxiliaries for a partitioned
+support.
+
+
+\subsection{Removing the partition assumption}
+
+When $\kappa/T\ge1$, use singleton colors. Otherwise
+replace a vector by its lift to $G_{rN}$, giving each
+site $t$ equal shares at $(t+j)/r$, $0\le j<r$. Use
+cutoff $rf$ and the original multiplicity $r$. The
+lifted support can be colored cyclically in $r$ colors,
+since its size is divisible by $r$ and the gap across
+$r$ steps is at least $\kappa/(rT)$ by the arc condition.
+Apply the program on this grid using the lift of the
+preprocessed $Y$. Fourier coefficients of a lift vanish
+except at multiples of $r$, where they equal the old
+coefficients with index divided by $r$. Since the cutoff
+is flat after preprocessing through $(1-\rho)f$,
+\eqref{band} holds for the new degrees, with the
+$\ell^p$ norm of the lifted $Z$ multiplied by $r^{-1/p'}$.
+
+Push the estimated vector down under $t\mapsto rt$.
+This costs at most $r^{1/p'}$ in norm. For $H<N$, the
+pushforward of $A_{r(H+1)-1}$ applied before the push
+is $A_H$ applied afterwards. Indeed exactly the multiples
+$rj$ survive the sum over fibers, with weights
+$1-|j|/(H+1)$, also when there are aliases.
+The new resolution ratio is at most $2H/f$. For $H=N$
+use \eqref{direct} and the bounded grid norm of $A_N$.
+This proves the stated estimates without ever computing
+a coloring of the unknown signal.
+
+\subsection{A noise-budget variant for implementation}
+
+If only the spatial $\ell^1$ estimate is desired and a
+budget $\delta>0$ bounds $\|Z\|_1$, there is a convenient
+way to avoid the large prescribed row bound. In the
+single-block version use unweighted absolute row sums
+$[U]^0_x,[W]^0_x$ and set $\gamma=1$ in the implemented
+matrix $D$. Retain \eqref{range}--\eqref{lift}, and in
+place of the row caps and original objective minimize
+\[
+        \delta\max_x [U]^0_x+
+                   \sum_x\left([W]^0_x+\babs{v_x}\right).
+\]
+The old interpolation witness still works, multiplying
+each column of order $l$ in $U,W$ by the old $\gamma^l$.
+This does not increase any row sum. The new objective
+is therefore at most $C_\kappa^r\delta$. Conversely
+the bound on $Dh$ for a high test loses at most
+$\gamma^{1-r}$ using the old $\gamma$, absorbed in the
+base. In \eqref{identity} use the first objective term
+for the data noise and the second for the remainder.
+This gives \eqref{high} and \eqref{direct} at $p=1$ with
+$\delta$ in place of $\|z\|_1$, by the same global tests.
+For a real input and real recovery the matrix variables
+may also be real by averaging with their conjugates,
+as the polynomial spaces are closed under conjugation.

@@ -26,3 +26,7 @@ The internal research agents investigated the claims before receiving the comple
 ## Repository continuity
 
 Publish substantive mathematical checkpoints directly to the shared main under the standing repository instructions. Refresh and preserve concurrent work, update the project and root indices, verify the remote tree and never force push. External submission or correspondence requires separate authorization.
+
+## Subsequent algorithm checkpoint · 26 December 2026
+
+The [companion algorithm](Algorithms/HANDOFF.md) addresses the computational question above by linear constraints on a map on tests. It also permits positive output at the two-support exponent.

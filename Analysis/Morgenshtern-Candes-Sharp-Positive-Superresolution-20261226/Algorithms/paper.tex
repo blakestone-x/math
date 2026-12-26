@@ -1,0 +1,154 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{135580}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cA}{\mathcal A}
+\allowdisplaybreaks[2]
+\newcommand{\GG}{G_N}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\babs}[1]{|#1|_{\square}}
+\title{A polynomial-time method for complex super-resolution\\
+at the sharp noise exponent}
+\author{Research draft for independent evaluation}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Given noisy low frequencies of an arbitrary complex vector
+on a fine grid, suppose at most $r$ sources occur in each
+arc of length $\kappa r/f$ at cutoff $f$, with any fixed
+$\kappa>1$. We propose a polynomial-size linear program
+achieving the minimax exponent $2r-1$ in the resolution
+ratio for spatial absolute error. The bound is independent
+of the total count, minimum gap, amplitude range and noise
+level. The program can require positive output for
+positive signals. Localized estimates also give the sharp
+exponent for normalized Fourier root-mean-square noise.
+We give polynomial bit complexity, including noiseless
+inputs, with degree independent of $r$. The main device
+is to search for a linear map on test functions in place
+of finding the source locations. The map that proves
+feasibility interpolates on the unknown support. The map
+returned by the program need not do so. Multiplying it
+by an annihilating polynomial certifies the error.
+\end{abstract}
+
+\section{The question and the result}
+
+Section 9 of Morgenshtern \cite{m} asks for an efficient
+method of near-optimal worst-case performance for
+complex-valued signals. The difficulty is to retain local
+density as the only sparsity parameter. The total number
+of sources can grow proportionally to the measurement
+bandwidth. Locations in different separated subsets may
+differ by just one step of an arbitrarily fine grid.
+Even an arbitrarily large source can be almost canceled
+by neighboring sources.
+
+We use the grid $G_N=\{j/N:0\le j<N\}$ on the circle
+$\T=\R/\mathbb Z$ with wrap-around distance $\dd$.
+Here $f,H,N$ are positive integers. A vector holds masses. Write $e(t)=\exp(2\pi i t)$,
+$\widehat\mu(j)=\sum_x e(-jx)\mu_x$, and
+\[
+ D_f(t)=\sum_{|j|\le f}e(jt),\qquad
+ K_H(t)=\frac1{H+1}\left|\sum_{j=0}^H e(jt)\right|^2.
+\]
+Let $Q_f$ and $A_H$ have entries $D_f(x-t)/N$ and
+$K_H(x-t)/N$ respectively. We allow either flat or
+triangular data
+\[
+        y=L\mu+z,\qquad L=Q_f\ \text{or}\ A_f .
+\]
+All vector $\ell^p$ norms use counting measure. The
+operator $A_H$ evaluates reconstruction at resolution
+$1/H$, including the two possible endpoint aliases at
+$H=N$.
+
+\begin{theorem}\label{thm}
+Fix $\kappa>1$, $r\ge1$ an integer, $N>2f$ and
+\[
+   T=f/r\ge 16\kappa/(\kappa-1),\qquad
+   \rho=(1-\kappa^{-1})/8 .
+\]
+Suppose every half-open arc of length $\kappa/T$ contains at
+most $r$ sites of $\operatorname{supp}\mu$. When this length
+is at least one require simply at most $r$ sites in all.
+A partition into $r$ sets of within-set spacing at
+least $\kappa/T$ suffices for this count condition.
+The converse can fail on a circle.
+For $1\le p\le\infty$ put $s=2r-1$ and $1/p'=1-1/p$ (so $1/p'=0$ at $p=1$).
+One linear program returns a single $\nu$ with
+\begin{align}
+ \|A_H(\nu-\mu)\|_p&\le C_\kappa^r
+       (H/f)^{s+1/p'}\|z\|_p\qquad(f\le H\le N),\label{high}\\
+ \|\nu-\mu\|_p&\le C_\kappa^r
+       (N/f)^{s+1/p'}\|z\|_p .\label{direct}
+\end{align}
+The same output works for all $p,H$. No noise budget or
+support information beyond the parameters is used. One may impose real or nonnegative output for
+real or nonnegative truths respectively. The output need
+not satisfy a sparsity condition. The exponents are sharp
+even for positive truths.
+
+For fixed rational $\kappa>1$ and observations
+given in $\mathbb Q(e(1/(4N)))$, the guarantees hold in
+polynomial bit complexity in $N,r$ and the input length.
+This includes rational real and imaginary components.
+The polynomial degree is independent of $r$. In
+particular zero noise gives exact recovery.
+\end{theorem}
+
+The constants in this paper are theoretical. The result
+is a complexity bound and does not assert that the
+implementation is competitive in running time or numerical
+constants with existing spectral methods.
+
+\begin{corollary}\label{rms}
+For observations of the $2f+1$ Fourier coefficients with
+additive errors $u_j$, the estimate satisfies
+\[
+ \|\nu-\mu\|_2\le C_\kappa^r(N/f)^{2r-1}
+       \left(\frac1{2f+1}\sum_{|j|\le f}|u_j|^2\right)^{1/2}.
+\]
+The same order holds for triangularly weighted coefficients
+with errors added after weighting. For the RMS error in
+predicting frequencies through $H$, $f\le H\le N/2$,
+replace $N/f$ by $H/f$. These powers are sharp.
+\end{corollary}
+
+Indeed invert the padded noisy measurements with the
+$1/N$ convention. Parseval gives $\|z\|_2=N^{-1/2}\|u\|_2$.
+Use \eqref{direct}, or \eqref{high} at $2H$ and the
+multiplier lower bound $1/2$ through $H$. Aliases add
+nonnegative gains multiplying each grid coefficient.
+An endpoint frequency repeated at $2H=N$ in the RMS
+sum costs at most a factor $\sqrt2$.
+
+\input{background}
+\input{program}
+\input{proof}
+\input{operators}
+\input{precision}
+\input{consequences}
+\input{references}
+\end{document}
