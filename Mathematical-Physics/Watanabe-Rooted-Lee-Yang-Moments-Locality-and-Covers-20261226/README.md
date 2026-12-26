@@ -4,6 +4,15 @@ Research checkpoint · 26 December 2026
 
 [Paper](paper.pdf) · [Editable LaTeX](paper.tex) · [Definitions and main proofs](manuscript.md) · [All orders and ranks on rings](rings.md) · [Exact checks](checks.txt) · [Research notes](../../Graph-Theory/Csernak-Soukup-Almost-Stacked-Exact-Tree-Classification-20261226/research.md)
 
+**Continuation, 26 December.** The [new papers and checks](blocks/README.md)
+compare individual lifts on cacti and more general graphs, with all
+moment and cumulant orders for the indicated covers. They also propose
+a first-zero comparison with a sharp equality criterion under a
+general Lee–Yang multiplier, including any even spin product.
+Interchanging the factors can reverse the comparison. The
+[five-spin example](blocks/asymmetry.md) is smallest in a uniform field.
+The arbitrary-cover questions remain open in this work.
+
 **A precise prediction.** Cut one vertex of a triangle into two
 ends, join copies in a ring and keep the bond strengths unchanged.
 Two copies make a hexagon, three make a nine-cycle. What can a spin

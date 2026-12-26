@@ -5,8 +5,46 @@
 This is a joint research note for the two projects. The work was
 AI-assisted. Three independent internal reviewers participated in
 derivation, reconstruction, literature searches and adversarial checks.
-There has been no external review. The two manuscripts provide the
+There has been no external review. The linked manuscripts provide the
 mathematical arguments and identify which inputs were already known.
+
+## Correction after a second priority search
+
+Our first search missed [John Fairfax-Ball's October work](https://github.com/jfairfaxball-348/Almost-Stacked-Proof/blob/fb60fa6632ae22e167e5606b20c41f33b1e005bd/README.md).
+Its S003 precedes the November sources cited below and includes the
+two predicted exceptional path levels. S015 and S016 already disprove
+the critical comparison for both goals. The original search record
+below describes the order in which we learned of the evidence.
+The [new checkpoint](critical/README.md) credits the construction and
+provides a separate calculation and a proposed unbounded proof.
+See also the [unconditional grid results](rook/README.md).
+
+## Further adversarial checks on 26 December
+
+The [two-diamond notes](critical/README.md) give two different ways to
+exclude the last restricted configuration. An integer enumeration and
+an SMT encoding first located the obstruction. Inspecting which cuts
+exclude the candidates led to a smaller balance equation and a
+two-case hand proof. Internal reviewers reconstructed the unrestricted
+loss, checked the clearing schedules and reproduced the short-bridge
+tests. The graph family, finite counterexamples and prediction are
+Fairfax-Ball's.
+
+The [rook proof](rook/README.md) was checked against an independent
+case analysis, a separate collection of path certificates for odd
+sets and direct move searches. Searches of arXiv, OpenAlex, DataCite,
+Crossref and GitHub used the terminology of perfect pebblability,
+stacking and clearing, the named authors and the grid and rook
+families. Some queries were rate limited. The two sparse graph
+theorems in the October paper have different priority records.
+We found an earlier unconditional proof of the second in Wang.
+
+The [cover and first-zero continuation](../../Mathematical-Physics/Watanabe-Rooted-Lee-Yang-Moments-Locality-and-Covers-20261226/blocks/README.md)
+uses an independent check of the five-spin example by absolute
+total spin, as well as a proof audit through four spins. Exact
+transfer calculations tested the range of the short-orbit identity
+on both sides of the cutoff. The [priority note](../../Mathematical-Physics/Watanabe-Rooted-Lee-Yang-Moments-Locality-and-Covers-20261226/blocks/prior.md)
+records an important unresolved overlap with older work.
 
 ## Why these questions
 

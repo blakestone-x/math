@@ -4,6 +4,18 @@ Research checkpoint · 26 December 2026
 
 [Paper](paper.pdf) · [Editable LaTeX](paper.tex) · [Editable main proof](manuscript.md) · [Diamond construction](diamond.md) · [Verification](#verification) · [Problem selection and failed approaches](research.md)
 
+**Correction and continuation, 26 December.** John Fairfax-Ball
+already gave the path and bull counterexamples in October and reported
+a nine-vertex failure of $B=T$ for both goals. Our earlier open-status
+statement was wrong. We reproduced his computation and now propose a
+proof that **every graph in his even-subdivision family** fails the
+critical test, with $A=B=16\cdot2^j-2<T$ for both goals at subdivision
+count $2j$. The [bridge paper](critical/README.md) gives the evidence,
+attribution and proof. The [rook paper](rook/README.md) proves an
+unconditional version of Csernák and Soukup's Theorem 6.11 and gives
+the exact thresholds on all nonbipartite rectangular rook graphs.
+Only the triangular prism requires two pebbles beyond its order.
+
 **A five-vertex example.** Line up five vertices in a path. Each move
 spends two pebbles to place one on a neighboring vertex. You win if you
 can gather the surviving pebbles at one vertex of your choice.
@@ -62,7 +74,12 @@ pebbling. The [implementation cited by the authors](https://github.com/lajossouk
 checked for a restricted failure at $T-1$. This tests $B=T$. It can
 miss an earlier pass followed by another failure.
 
-**Both printed equalities were already refuted.** See Salem
+**Both versions were already refuted.** See John Fairfax-Ball's
+[October S003](https://github.com/jfairfaxball-348/Almost-Stacked-Proof/blob/fb60fa6632ae22e167e5606b20c41f33b1e005bd/research/S003_AS_GAP_AND_ATTACKS.md) for $P_4$,
+the bull, $T=B$ on trees and the path prediction CLM-0024.
+[S015](https://github.com/jfairfaxball-348/Almost-Stacked-Proof/blob/fb60fa6632ae22e167e5606b20c41f33b1e005bd/research/S015_G9_COUNTEREXAMPLE.md) and
+[S016](https://github.com/jfairfaxball-348/Almost-Stacked-Proof/blob/fb60fa6632ae22e167e5606b20c41f33b1e005bd/research/S016_CLEAR.md) give the critical failures.
+For the printed hypotheses see also Salem
 Levinstein's [25 November report](https://doi.org/10.5281/zenodo.24519728)
 and [source](https://github.com/s66lem/conjectures/tree/43c9941b7c035462c70621511691bae594f87596/results/csernak-soukup-tree-stacking)
 for the four-vertex path, the triangle with a two-edge tail and the
@@ -148,10 +165,8 @@ For the bull both goals give $(12,15,15)$ by computation.
 
 ## What remains
 
-**Does $B=T$ on every graph for each applicable goal?** Equivalently,
-do two successive restricted passes above the order imply unrestricted
-success at the earlier size? One pass is insufficient even on paths.
-A second question is whether the exceptional position $B-2$ ever occurs.
+Can $T-B$ be arbitrarily large? A different question is whether
+the exceptional position $B-2$ ever passes the restricted test.
 The proof forces every maximal restricted obstruction in such an
 example to have its large pile at a nonleaf with every neighbor occupied.
 

@@ -1,5 +1,11 @@
 # Research catalog — Blake Stone
 
+## Two diamonds, rook boards and a five-spin reversal · 26 December 2026
+
+- [The critical pebbling test fails at every even subdivision count](Graph-Theory/Csernak-Soukup-Almost-Stacked-Exact-Tree-Classification-20261226/critical/README.md) · Correction to the earlier status, replication of Fairfax-Ball's example and proposed family proof.
+- [Perfect pebblability of rectangular rook boards](Graph-Theory/Csernak-Soukup-Almost-Stacked-Exact-Tree-Classification-20261226/rook/README.md) · Proposed classification with a unique nonbipartite exception and unconditional proof of the cyclic block result.
+- [A five-spin reversal and the first-zero comparison](Mathematical-Physics/Watanabe-Rooted-Lee-Yang-Moments-Locality-and-Covers-20261226/blocks/README.md) · Sharp examples, a proposed multiplier theorem and new cases of Watanabe's questions on graph covers.
+
 ## [Fractal errors and parking history · 26 December 2026](Probability/Renyi-Parking-Fractal-Sensors-Entropy-Threshold-and-Critical-Law-20261226/README.md)
 
 Probability. Proposed entropy threshold for history inference after continuum Rényi parking with independent Bernoulli digits in separated bases. Sharp list and log-affinity laws with a finite-street digit count, two changes of decay rate, a posterior-confidence jump and a sharp condition for exact recovery of a row of errors. [Manuscript](Probability/Renyi-Parking-Fractal-Sensors-Entropy-Threshold-and-Critical-Law-20261226/paper.pdf) · [Biased sensors](Probability/Renyi-Parking-Fractal-Sensors-Entropy-Threshold-and-Critical-Law-20261226/confidence.md) · [Independent street argument](Probability/Renyi-Parking-Fractal-Sensors-Entropy-Threshold-and-Critical-Law-20261226/street-lists.md) · [Prior work](Probability/Renyi-Parking-Fractal-Sensors-Entropy-Threshold-and-Critical-Law-20261226/literature.md)

@@ -1,5 +1,11 @@
 # Start here: selected mathematical results
 
+## Two diamonds, rook boards and a five-spin reversal · 26 December 2026
+
+- [The critical pebbling test fails at every even subdivision count](Graph-Theory/Csernak-Soukup-Almost-Stacked-Exact-Tree-Classification-20261226/critical/README.md) · Correction to the earlier status, replication of Fairfax-Ball's example and proposed family proof.
+- [Perfect pebblability of rectangular rook boards](Graph-Theory/Csernak-Soukup-Almost-Stacked-Exact-Tree-Classification-20261226/rook/README.md) · Proposed classification with a unique nonbipartite exception and unconditional proof of the cyclic block result.
+- [A five-spin reversal and the first-zero comparison](Mathematical-Physics/Watanabe-Rooted-Lee-Yang-Moments-Locality-and-Covers-20261226/blocks/README.md) · Sharp examples, a proposed multiplier theorem and new cases of Watanabe's questions on graph covers.
+
 ## December 26 — Recurrence classification, all-dimensional record clocks and fixation crossovers
 
 - [Self-convolutive recurrence: exact trace and modular classifications](Discrete-Mathematics/Martin-Kearney-SelfConvolutive-Recurrence-Exact-Trace-Moments-Modular-Automata-20261226/README.md): All real parameter finite trace/moment conditions, necessary and sufficient periodicity modulo any modulus, effective prime-power automaticity. Prior classical fraction mechanism credited; wider physical iterated-operator question distinct.

@@ -34,7 +34,9 @@ $8L-2-k$, namely $(8L-3-2k)e_{a_m}+k e_{a_{m-1}}+e_c$.
 The last size with an almost stacked failure therefore agrees with the
 last size with *any* failure. Testing at a single size loses information.
 
-The literal hypothesis already has counterexamples. See Levinstein
+For the earlier counterexamples see
+[Fairfax-Ball, S003](https://github.com/jfairfaxball-348/Almost-Stacked-Proof/blob/fb60fa6632ae22e167e5606b20c41f33b1e005bd/research/S003_AS_GAP_AND_ATTACKS.md).
+See also Levinstein
 ([Zenodo](https://doi.org/10.5281/zenodo.24519728)) on $P_4$ and the triangle
 with a two-edge tail, and Eriksson
 ([Zenodo](https://doi.org/10.5281/zenodo.24731571)) on paths.

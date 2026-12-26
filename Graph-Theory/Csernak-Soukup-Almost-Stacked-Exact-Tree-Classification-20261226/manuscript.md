@@ -30,9 +30,13 @@ nonbipartite graph. Their analogy was Sjöstrand's cover pebbling theorem
 [S]. A second pile gives extra moves, while isolated pebbles can be
 expensive to remove. Their cited computations [D] looked for a bad
 almost stacked configuration at $T-1$, testing $T=B$.
-Levinstein [L] already identified the difference and refuted the printed
-form of both statements. Eriksson [E] proved a whole level of failures
-on paths. We make no claim to these disproofs.
+**Correction.** John Fairfax-Ball [F2] had already made this
+distinction, refuted the printed hypotheses on the four-vertex
+path and bull, and reported finite counterexamples to $T=B$ for
+both goals. S003 gives $T=B$ for trees in Theorem 8 and records
+the two exceptional path levels in CLM-0024. See also Levinstein
+[L] for the printed failures and Eriksson [E] for the $T-3$
+path level. We make no claim to these earlier results.
 
 We determine the entire set of passing sizes on each tree. We also
 bound the difference between the two restricted tests on **every**
@@ -97,11 +101,10 @@ for stacking, the only applicable goal. Since size $M-d$ equals
 $B-(d+1)$, the claim follows. Sharpness follows from Theorem 2 and
 the diamond construction. $\square$
 
-This gives an equivalent formulation of the surviving question
-$B=T$. Do successes of the restricted tests at $t$ and $t+1$ imply
-success of the unrestricted test at $t$? Our general result stops
-at the restricted conclusion. In particular, it does not bound
-$T-A$ without information on $T-B$.
+Two restricted passes need not imply an unrestricted pass.
+Fairfax-Ball's nine-vertex graph has $(A,B,T)=(14,14,15)$ for
+both goals. See our [replication and infinite family](critical/bridge.md).
+The theorem above gives no universal bound on $T-B$.
 
 ## 3. Exact classification on trees
 
@@ -305,6 +308,10 @@ This proves both directions of Theorem 2. $\square$
 - [F] John Fairfax-Ball,
   [The stacking number of a tree](https://arxiv.org/abs/2609.31811v2),
   revision of 9 October 2026.
+- [F2] John Fairfax-Ball, [Almost Stacked Proof](https://github.com/jfairfaxball-348/Almost-Stacked-Proof/blob/fb60fa6632ae22e167e5606b20c41f33b1e005bd/README.md),
+  October 2026, [S003](https://github.com/jfairfaxball-348/Almost-Stacked-Proof/blob/fb60fa6632ae22e167e5606b20c41f33b1e005bd/research/S003_AS_GAP_AND_ATTACKS.md),
+  [S015](https://github.com/jfairfaxball-348/Almost-Stacked-Proof/blob/fb60fa6632ae22e167e5606b20c41f33b1e005bd/research/S015_G9_COUNTEREXAMPLE.md)
+  and [S016](https://github.com/jfairfaxball-348/Almost-Stacked-Proof/blob/fb60fa6632ae22e167e5606b20c41f33b1e005bd/research/S016_CLEAR.md).
 - [L] Salem Levinstein, [Unconditional Resolution of the Tree Stacking
   Conjecture and Counterexamples to the Literal Almost Stacked Hypothesis](https://doi.org/10.5281/zenodo.24519728),
   25 November 2026, [source, Proposition 2](https://github.com/s66lem/conjectures/blob/43c9941b7c035462c70621511691bae594f87596/results/csernak-soukup-tree-stacking/paper.tex#L48-L56).
