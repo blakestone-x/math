@@ -1,0 +1,3 @@
+December 26, 2026: literature screen within each manuscript and independent audit records. Direct public Left to Solve GitHub issue and PR queries separately for arXiv:1707.00165, 1103.4936, 1403.1121, 1403.1114, 1807.04705 and 1812.05652 all returned zero. Exact source wording and relevant prior are credited. Direct full WRS archive not available in this pass; no absolute priority or external acceptance claim.
+
+The original Mehrabian thesis Lemma 3.3 (printed pp.34–35, PDF45–46), with uniform marginal parents/bounded batches, credits Frieze–Tsourakakis for increasing-path counting. The extension here uses the entropy-constrained adaptive atom envelope; no new priority claim for path counting itself.

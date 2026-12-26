@@ -1,5 +1,15 @@
 # Mathematical research — Blake Stone
 
+## December 26 — Recurrence classification, all-dimensional record clocks and fixation crossovers
+
+- [Self-convolutive recurrence: exact trace and modular classifications](Discrete-Mathematics/Martin-Kearney-SelfConvolutive-Recurrence-Exact-Trace-Moments-Modular-Automata-20261226/README.md): All real parameter finite trace/moment conditions, necessary and sufficient periodicity modulo any modulus, effective prime-power automaticity. Prior classical fraction mechanism credited; wider physical iterated-operator question distinct.
+- [Radial records in all dimensions](Probability/Edery-Kostinski-Berkowitz-Multidimensional-Radial-Record-Exact-Clock-Ages-Margins-20261226/README.md): Exact directional ladder-height clock, lattice ties, anisotropic norms, joint ranked ages and positive measurement margins under the stated hypotheses. Prior numerical scaling credited.
+- [Growing-tree entropy: universal logarithmic-diameter threshold](Probability/Mehrabian-Growing-Random-Trees-OP8-2-Adaptive-Entropy-Envelope-20261226/README.md): Exact adaptive atom envelope, and vanishing bidirectional KL and TV counterexample with depth order n/log² n. State-independent models distinct.
+- [Actual star fixation: entire vanishing-selection crossover](Probability/Hathcock-Strogatz-Moran-Actual-Star-Neutral-Weak-Intermediate-Selection-20261226/README.md): Neutral and finite weak windows at N³ scale and diverging near-neutral regimes with exact Gumbel normalization and all centered moments.
+- [Non-Gaussian Jordan–Wigner uniform quenched Edgeworth expansion](Mathematical-Physics/Keating-Linden-Wells-Open-JW-NonGaussian-ScaleScore-Uniform-Edgeworth-20261226/README.md): Smooth positive symmetric densities with finite score and 24th moment, coefficient μ₄/(60μ₂²)+2/15.
+
+Five scoped research groupings, independently internally audited; not five claimed original conjecture resolutions. Priority provisional, no external peer review.
+
 ## December 26 — Moran fixation laws, assisted-coherence gap, and complete record-statistics extensions
 
 - [Actual Moran fixation time: dense and star graphs](Probability/Hathcock-Strogatz-Moran-Fixation-Actual-Dense-and-Star-Graphs-Two-Gumbel-Neutral-Weak-Selection-20261226/README.md): Rigorous two-Gumbel limit for beneficial dense graph fixation; all nonneutral star fitness (including rare deleterious conditioning), exact neutral and bounded weak-selection diffusion on dense quasi-regular graphs.

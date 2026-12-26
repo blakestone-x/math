@@ -1,0 +1,7 @@
+# Actual Moran star fixation at neutral and vanishing selection
+
+**Status:** Both manuscripts independently mathematically audited twice, priority provisional; no external review or Lean claim.
+
+Completes the complementary selection regimes to the earlier fixed nonneutral star theorem. For n(r_n−1)→a finite, the actual attempted-update fixation time scaled by N³ has the specified conditioned Wright–Fisher hitting law and all moments, regardless of initial center or leaf. At a=0 the exact limiting distribution is the sum of independent exponential variables of rates j(j+1), mean 1 and variance π²/3−3. The complete-graph neutral exponential-series law and star mean are prior. For r_n→1 with n|r_n−1|→∞ arbitrarily slowly, exact D/(1+r²) prefactor and log(nc) centering give the average of two independent Gumbels in the source normalization, with all centered moments. These are actual star results, not all possible graphs, and are related extensions rather than additional named conjecture counts.
+
+[Neutral/finite window proof](manuscript.md) · [PDF](paper.pdf) · [Independent audit 1](formal-audit.md) · [Independent audit 2](energy-audit.md) · [Intermediate diverging window proof](intermediate.md) · [PDF](intermediate.pdf) · [Intermediate audit 1](intermediate-energy-audit.md) · [Intermediate audit 2](intermediate-probability-audit.md) · [Priority screen](priority-screen.md) · [Checksums](SHA256SUMS)

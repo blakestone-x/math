@@ -404,3 +404,10 @@
 **188. Gaussian AR(1) record extremes: sharp simultaneous iid coupling.** Top rank polynomial threshold (1−r)/2 including exact log boundary a=−1/2. Prior fixed-rank strong invariance credited. [Proof and audits](Probability/Majumdar-Gaussian-AR1-Records-Sharp-Growing-Rank-Coupling-20261226/README.md).
 
 **189. Periodic spin chains: no exponential annealed Gaussian convergence.** Two source ensembles have exact nonzero 1/n corrections, ruling out the suggested exponential rate uniformly and all-pointwise. [Proof and audits](Mathematical-Physics/Keating-Linden-Wells-Periodic-Pauli-Chain-Annealed-DOS-Exponential-Rate-Disproof-20261226/README.md).
+
+
+**190. Self-convolutive recurrence: exact trace and modular classifications.** All real parameter finite trace/moment conditions, necessary and sufficient periodicity modulo any modulus, effective prime-power automaticity. Prior classical fraction mechanism credited; wider physical iterated-operator question distinct. [Proof and audits](Discrete-Mathematics/Martin-Kearney-SelfConvolutive-Recurrence-Exact-Trace-Moments-Modular-Automata-20261226/README.md).
+
+**191. Radial records in all dimensions.** Exact directional ladder-height clock, lattice ties, anisotropic norms, joint ranked ages and positive measurement margins under the stated hypotheses. Prior numerical scaling credited. [Proof and audits](Probability/Edery-Kostinski-Berkowitz-Multidimensional-Radial-Record-Exact-Clock-Ages-Margins-20261226/README.md).
+
+**192. Growing-tree entropy: universal logarithmic-diameter threshold.** Exact adaptive atom envelope, and vanishing bidirectional KL and TV counterexample with depth order n/log² n. State-independent models distinct. [Proof and audits](Probability/Mehrabian-Growing-Random-Trees-OP8-2-Adaptive-Entropy-Envelope-20261226/README.md).

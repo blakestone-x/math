@@ -1,0 +1,3 @@
+December 26, 2026: literature screen within each manuscript and independent audit records. Direct public Left to Solve GitHub issue and PR queries separately for arXiv:1707.00165, 1103.4936, 1403.1121, 1403.1114, 1807.04705 and 1812.05652 all returned zero. Exact source wording and relevant prior are credited. Direct full WRS archive not available in this pass; no absolute priority or external acceptance claim.
+
+Prior Edery–Kostinski–Berkowitz DOI10.1029/2011GL048558 (2011) and arXiv1302.0627 (2013), explicitly study distance record statistics and numerical multidimensional scaling. The claim is the new precise functional/ladder-height result, not the first radial observable or the sqrt(n) scaling exponent.
