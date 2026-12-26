@@ -1,0 +1,21 @@
+import EnergyAutarky
+
+#check EnergyAutarky.one_choice_iff_flexibility
+#check EnergyAutarky.two_choices_iff_flexibility
+#check EnergyAutarky.at_most_two_choices
+#check EnergyAutarky.one_choice_legal
+#check EnergyAutarky.two_choices_legal
+#check EnergyAutarky.delayed_job_endpoint_identity
+#check EnergyAutarky.no_battery_zero_step
+#check EnergyAutarky.total_load_identity
+#check EnergyAutarky.schedule_iff_orientation
+#check EnergyAutarky.graph_to_schedule_iff
+
+#print axioms EnergyAutarky.one_choice_iff_flexibility
+#print axioms EnergyAutarky.two_choices_iff_flexibility
+#print axioms EnergyAutarky.at_most_two_choices
+#print axioms EnergyAutarky.delayed_job_endpoint_identity
+#print axioms EnergyAutarky.no_battery_zero_step
+#print axioms EnergyAutarky.total_load_identity
+#print axioms EnergyAutarky.schedule_iff_orientation
+#print axioms EnergyAutarky.graph_to_schedule_iff
