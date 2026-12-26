@@ -1,0 +1,3 @@
+# Pearson configuration-model Conjecture 1.1: exact Gaussian variance under double-loop convention
+
+Complete candidate answer under source iid heavy-tailed degree model, conditional Gaussian limit √n r→N(0,2/μ) and conditional n Var(r)→2/μ. Source Eq2 counts each self-loop twice; supporting variance Eq50 omission of reversed orientation changes coefficient. Independent exact matching covariance, Ghosh 2009 matching combinatorial CLT credited, two cold audits and exact matchings checked. No accepted erratum, no external priority, no erased-model Pearson CLT claim. [Proof](manuscript.md) · [PDF](paper.pdf) · [Audit 1](independent-audit.md) · [Audit 2](second-independent-audit.md).

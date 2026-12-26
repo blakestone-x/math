@@ -1,0 +1,25 @@
+import AldousKrikunRoute
+#check AldousKrikun.routeLength_filter_le
+#check AldousKrikun.feasible_subset
+#check AldousKrikun.routeMax_attained
+#check AldousKrikun.routeMax_actual_maximizer
+#check AldousKrikun.routeMax_le_erase_succ
+#check AldousKrikun.sum_influences_le
+#check AldousKrikun.exact_count_budget_iff
+#check AldousKrikun.deleted_optimum_independent_coordinate
+#check AldousKrikun.sampleMax_fallback_irrelevant
+#check AldousKrikun.optional_sample_real_self_bounding
+#check AldousKrikun.optional_sample_self_bounding
+#check AldousKrikun.finite_route_self_bounding
+#print axioms AldousKrikun.routeLength_filter_le
+#print axioms AldousKrikun.feasible_subset
+#print axioms AldousKrikun.routeMax_attained
+#print axioms AldousKrikun.routeMax_actual_maximizer
+#print axioms AldousKrikun.routeMax_le_erase_succ
+#print axioms AldousKrikun.sum_influences_le
+#print axioms AldousKrikun.exact_count_budget_iff
+#print axioms AldousKrikun.deleted_optimum_independent_coordinate
+#print axioms AldousKrikun.sampleMax_fallback_irrelevant
+#print axioms AldousKrikun.optional_sample_real_self_bounding
+#print axioms AldousKrikun.optional_sample_self_bounding
+#print axioms AldousKrikun.finite_route_self_bounding

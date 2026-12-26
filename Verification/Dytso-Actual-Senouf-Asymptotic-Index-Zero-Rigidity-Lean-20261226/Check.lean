@@ -1,0 +1,27 @@
+import DytsoZeroRigidity
+#check Dytso.original_no_positive_arithmetic_progression
+#check Dytso.original_offdiagonal_no_scaled_inclusion
+#check Dytso.original_diagonal_no_scaled_inclusion
+#check Dytso.expanded_of_senouf_bound
+#check Dytso.expanded_offdiagonal_no_index
+#check Dytso.approx_affine_exact
+#check Dytso.expanded_diagonal_no_index
+#check Dytso.offdiagonal_no_scaled_zero_inclusion
+#check Dytso.diagonal_no_scaled_zero_inclusion
+#check Dytso.approx_shifted_power_impossible
+#check Dytso.expanded_power_approx
+#check Dytso.cast_diff2_eventually_affine
+#check Dytso.shifted_pow_diff2_zero
+#print axioms Dytso.original_no_positive_arithmetic_progression
+#print axioms Dytso.original_offdiagonal_no_scaled_inclusion
+#print axioms Dytso.original_diagonal_no_scaled_inclusion
+#print axioms Dytso.expanded_of_senouf_bound
+#print axioms Dytso.expanded_offdiagonal_no_index
+#print axioms Dytso.approx_affine_exact
+#print axioms Dytso.expanded_diagonal_no_index
+#print axioms Dytso.offdiagonal_no_scaled_zero_inclusion
+#print axioms Dytso.diagonal_no_scaled_zero_inclusion
+#print axioms Dytso.approx_shifted_power_impossible
+#print axioms Dytso.expanded_power_approx
+#print axioms Dytso.cast_diff2_eventually_affine
+#print axioms Dytso.shifted_pow_diff2_zero
