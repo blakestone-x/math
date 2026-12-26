@@ -2,6 +2,8 @@
 
 **26 December 2026 · proposed proofs for evaluation**
 
+[Sharp rates for sparse moments and Gaussian location mixtures](Moments/README.md) · [Manuscript](Moments/paper.pdf)
+
 [Fixed-dimensional off-grid prediction](SeveralDimensions/Prediction/README.md) · [15-page manuscript](SeveralDimensions/Prediction/paper.pdf)
 
 [Fixed-dimensional grid algorithm](SeveralDimensions/README.md) · [12-page manuscript](SeveralDimensions/paper.pdf)

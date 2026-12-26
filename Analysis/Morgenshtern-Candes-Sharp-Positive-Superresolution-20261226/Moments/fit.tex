@@ -1,0 +1,220 @@
+\section{Producing a positive measure to prescribed accuracy}
+
+We give bit details because a mesh of possible source
+locations at the desired precision may have exponential
+size.
+
+\subsection{Convex fitting}
+
+Use the following elementary consequence of fixed-variable
+real algebraic decision \cite{bpr} and the rational
+ellipsoid method \cite{gls,sch}.
+
+\begin{lemma}\label{convex}
+Let $a:Q\to\R^N$ be a list of rational monomials and
+a rational linear combination of functions of the form
+$J_B(\theta\cdot x)$ for rational scalar lists $B$
+in $[-1,1]$ and rational $\|\theta\|_1\le1$.
+Include the constant one. For rational $c$ and rational $0<\err\le1$
+one can find a positive rational atomic measure, with
+rational sites and at most $N$ atoms, with
+$\|\nu(a)-c\|_\infty$ within $\err$ of the minimum.
+One can prescribe mass one. At fixed $k$ the bit cost
+is polynomial in the degrees and explicit input lengths
+and in $\log(1/\err)$.
+\end{lemma}
+
+\begin{proof}
+For unrestricted mass cap it at
+$R=|c_{\rm const}|+\|c\|_\infty$ by comparison with
+zero. For prescribed mass take $R=1$. The attainable
+vectors form $K=R\operatorname{conv}a(Q)$, with zero
+also included in the convex hull for capped mass.
+Compactness and Carath\'eodory's theorem justify this
+description. Take $R>0$, since otherwise the answer
+is zero.
+
+The functions have effective magnitude and Lipschitz
+bounds $M\ge1$ with polynomial bit length. For $J_B$
+the denominator is the maximum of two affine functions,
+the distances measured toward the two extreme sites.
+When they coincide as sites use $|t-b|^{2r-1}$.
+On a regular piece, write $D$ for the denominator.
+The numerator and its derivative have absolute values
+at most $D^{2r}$ and $2rD^{2r-1}$, respectively.
+Thus a Lipschitz bound is $(2r+1)2^{2r-2}$.
+Evaluate zero directions as constants first and omit
+empty and duplicate switching planes.
+A sum uses only polynomially many hyperplanes. In fixed
+dimension their open chambers meeting the cube are
+polynomially many, by the hyperplane arrangement bound
+$\sum_{j=0}^k\binom{l}{j}$ for $l$ planes (insert one
+plane at a time and count splits on that plane).
+One may enumerate them by insertion and strict
+feasibility via rational linear programming.
+Within each chamber, clearing the positive denominators
+of the sum uses polynomial degree and bit length at
+fixed $k$.
+
+Given rational $u\in[-1,1]^N$, maximize $u\cdot a$
+within additive tolerance $\eta$. Decide strict levels
+by the fixed-dimensional real decision algorithm on
+these pieces. Open pieces suffice by continuity.
+Bisect to retain a feasible strict level within $\eta/2$
+of the maximum and repeatedly halve each coordinate
+interval, retaining a box with a strict solution. Its
+rational midpoint works at side length below
+$\eta/(2NM)$ in the maximum-norm Lipschitz convention.
+The bit length of the midpoint and its evaluated column
+is polynomial independently of the length of $u$.
+The operation takes polynomial time also in that length.
+
+Here is the recovery of actual atoms. Put $a_0=\err/4$
+and test a trial error $t$ with the enlarged set
+$K_t=K+t[-1,1]^N$. Inside the dual cube $[-1,1]^N$
+obtain a rational column $v\in K_t$ maximizing $u\cdot v$
+within $a_0/8$, by the preceding oracle with
+$\eta=a_0/(8(1+R))$, the optional zero column, and
+adding $t\operatorname{sign}(u)$.
+Use central ellipsoid cuts starting with the ball
+of radius $\sqrt N$. Outside the dual cube cut toward
+a violated constraint. At a center $u$ inside it, retain
+the column $v$. If $u\cdot(c-v)\ge a_0/4$, then
+$c\notin K_t$ and reject. If $c=v$, accept this single column.
+Otherwise retain the halfspace
+$(y-u)\cdot(c-v)\ge0$.
+
+Use the polynomial-time central-cut ellipsoid bound
+until the remaining ellipsoid cannot hold a ball of
+radius $\rho=a_0/(4(1+\|c\|_1+NRM+Nt))$. Cut normals
+have polynomial bit length by the uniform column bound.
+At termination $c$ must lie within $a_0$ in maximum
+norm of the convex hull of retained columns. Otherwise
+separation gives $\|y_*\|_1=1$ with
+$y_*\cdot(c-v)>a_0$ for every retained column.
+The ball of radius $\rho$ about $y_*/2$ lies in the
+cube and satisfies $y\cdot(c-v)>a_0/4$ for every
+such $v$. It would survive all cuts. A rational LP
+finds the convex combination. Removing the added
+sign vectors gives error at most $t+a_0$.
+
+Bisect from zero to $\|c\|_\infty+RM$, decreasing
+the upper endpoint to a successful trial value,
+increasing the lower endpoint only on rejection,
+and keeping the best witness found. At width $a_0$ the error is within
+$2a_0$ of optimal even with arbitrary choices in
+the tolerance zone. With the integrals just achieved
+fixed, choose a basic nonnegative solution for the
+weights on retained sites to obtain at most $N$ atoms.
+The constant row preserves the mass.
+\end{proof}
+
+\subsection{Univariate compression}
+
+For a positive rational atomic measure on $[-1,1]$,
+Gaussian quadrature gives at most $r$ atoms with the
+same moments through $s$. Here are details including
+the precision issue. If there are at most $r$ sites,
+keep them. Otherwise in the space of polynomials of
+degree less than $r$ with the given integral inner
+product, compress multiplication by $x$ by orthogonal
+projection. The resulting self-adjoint operator $T$
+has spectrum in $[-1,1]$ and cyclic vector $1$, since
+$T^i1=x^i$ for $i<r$. Its spectral measure at $1$
+has $r$ distinct nodes and the required moments,
+by splitting a power between two such vectors with
+at most one extra factor of $T$.
+
+In the monomial basis the Gram matrix $G$ and $T$
+are rational with polynomial bit lengths by minors.
+For any rational $G$-self-adjoint matrix $L$ with
+simple spectrum and characteristic polynomial $P$,
+the projector for root $\lambda$ is
+$\operatorname{adj}(\lambda I-L)/P'(\lambda)$.
+Thus every weight has a rational polynomial formula
+in its root by inversion modulo $P$.
+These operations have polynomial bit cost by rational
+linear systems or subresultants. Isolate the real roots
+by bisection, counting roots below and at $u$ by the
+negative index and nullity of $G(L-uI)$. Symmetric
+elimination uses a nonzero diagonal or an invertible
+two-by-two off-diagonal pivot and Schur complements
+are ratios of minors. After clearing denominators,
+the nonzero discriminant and the elementary root
+bound give separation at least $2^{-\mathrm{poly}}$.
+Only intervals with roots need further division.
+Individual values of the weight polynomials can
+therefore be rounded with polynomial guard precision
+by bounding derivatives on the root interval.
+
+\subsection{The extra function}
+
+Fix $0<\err\le1$. We first prove
+\eqref{raw}--\eqref{smooth} with $e+\err$ in place
+of $e$. For each $\theta$ in Lemma~\ref{directions}
+write $\mu_\theta$ for the projection of $\mu$ by
+$x\mapsto\theta\cdot x$. Compute the univariate moment
+data by expanding $(\theta\cdot x)^j$ in $b$, $0\le j\le s$.
+The coefficient sum is at most one. Fit an unrestricted
+positive measure by Lemma~\ref{convex} using only these
+moments, then apply Gaussian quadrature. Round the nodes
+within the interval so that each moment changes by at
+most $\err$. It suffices to round to
+$\err/((s+1)(1+R))$ with the mass cap of that fit.
+The weights after quadrature need never be used.
+
+Let $B_\theta$ be the resulting list padded to length
+$r$ with zeros, and $\lambda_\theta$ the theoretical
+rounded quadrature with the original quadrature weights.
+Then
+\[
+        \|M_s(\lambda_\theta-\mu_\theta)\|_\infty
+                                           \le 2(e+\err).
+\]
+Both measures have at most $r$ sites, so
+Lemma~\ref{delete} bounds their discrepancy against
+smooth tests. The proxies of Lemma~\ref{proxy} vanish
+on $B_\theta$. Applying the discrepancy bound to them
+and passing to the limit gives
+\begin{equation}\label{proxytrue}
+            \mu_\theta(J_{B_\theta})\le C^r(e+\err).
+\end{equation}
+In particular a single additional function suffices,
+\[
+   F(x)=L_k^{-r}\sum_{\theta\in\Theta}
+                              J_{B_\theta}(\theta\cdot x),
+\]
+with fixed integer $L_k$ large enough that
+$\mu(F)\le e+\err$ by \eqref{proxytrue} and the
+grid cardinality. Fit $(x^\alpha,F)$ to $(b,0)$
+by Lemma~\ref{convex} with tolerance $\err$ and the
+desired mass convention. Since $\mu$ is a comparator,
+the output $\nu$ has
+\[
+       \|M_s(\nu-\mu)\|_\infty\le 2(e+\err),\qquad
+       \nu_\theta(J_{B_\theta})\le 2L_k^r(e+\err).
+\]
+In the unrestricted fit the cap in Lemma~\ref{convex}
+does not change the infimum by the zero comparator.
+
+For each direction interpolate any scalar test on
+$B_\theta$ by Lemma~\ref{delete}. The last two displays
+and the projected moment error give
+\[
+       |(\nu_\theta-\mu_\theta)(g)|
+                                \le C_k^r(e+\err)\loc g .
+\]
+Let $A$ now be the \emph{unknown true} support padded
+to length $r$. The proxies for $\theta A$ vanish on
+$\mu_\theta$. Therefore the last estimate in turn gives
+$\nu_\theta(J_{\theta A})\le C_k^r(e+\err)$.
+Summing and applying Lemma~\ref{directions} yields
+\[
+                        \nu(J_A)\le C_k^r(e+\err).
+\]
+Lemma~\ref{delete} in $k$ dimensions applied at $A$
+proves the desired smooth estimate. The lists from the
+projections need no common labeling. The support bound
+follows from $\binom{s+k}{k}+1=O_k(r^k)$ rows.
+The additional bit cost is polynomial in
+$\log(1/\err)$.

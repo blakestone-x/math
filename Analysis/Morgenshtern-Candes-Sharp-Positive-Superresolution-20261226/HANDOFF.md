@@ -42,3 +42,7 @@ The [fixed-dimensional construction](SeveralDimensions/README.md) proposes a pol
 ## Arbitrary locations in fixed dimension · 26 December 2026
 
 [Prediction in several dimensions](SeveralDimensions/Prediction/README.md) now treats the off-grid problem left in the previous entry. The new ingredient at extremely small error is an upper bound on each joint spectral block dimension by the number of nearby true atoms. Nine conditional finite-dimensional statements are checked in Lean. A [further review](Selection/Leading/sr-review-probability-slice.md) of the probability slice also identifies the classical upper principal representation in odd degree. The asymptotic minimization claim concerns all selections, including those depending on the target degree.
+
+## Positive recovery and Gaussian mixing laws · 26 December 2026
+
+The [moment paper](Moments/README.md) develops a new candidate solution to the local positive realization problem. It gives matching minimax orders jointly in the size of the latent support, precision and Wasserstein order for raw moment observations and known Gaussian noise in fixed dimension. It also supplies the local result needed for a single positive measure predicting every image resolution. The [first exact-branch draft](Moments/reviews/earlier-exact.tex) required a longer perturbation argument for commutators. The current proof removes that step by real skew-adjointness.

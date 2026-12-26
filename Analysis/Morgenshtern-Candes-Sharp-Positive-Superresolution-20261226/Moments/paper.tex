@@ -1,0 +1,177 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{135580}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cA}{\mathcal A}
+\allowdisplaybreaks[2]
+\newcommand{\GG}{G_N}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\babs}[1]{|#1|_{\square}}
+\newcommand{\al}{\alpha}
+\newcommand{\be}{\beta}
+\newcommand{\loc}[1]{\|#1\|_{s,r}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\bx}[1]{\Lambda_{#1}}
+\newcommand{\im}[1]{\mathcal A_{#1}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\err}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\title{Sharp recovery from noisy sparse moments\\
+and Gaussian location mixtures}
+\author{Research draft for independent evaluation}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give proposed minimax rates for recovering a positive
+distribution with at most $r$ atoms on a fixed-dimensional
+cube. The data are noisy moments through total degree
+$2r-1$ or independent samples after standard Gaussian
+convolution. The constants in each rate are independent
+of the number of atoms, noise level, sample size and
+Wasserstein order $1\le p<\infty$. Each upper bound uses
+a single polynomial-time estimator for all $p$.
+The main construction produces a positive measure
+accurate against all smooth tests through order $2r-1$.
+It uses many one-dimensional Gaussian quadratures and
+a single additional nonnegative function in a multivariate
+convex fit. A doubled interpolation list and the deletion
+of a farthest copy explain the choice of this function.
+We give separate arguments for transport at the critical
+order and below it, where a factor depending on both $p$
+and $r$ is necessary.
+\end{abstract}
+
+\section{Results}
+
+Take integers $k,r\ge1$ with $k$ fixed. Let $Q=[-1,1]^k$ with Euclidean distance.
+Let $\mathcal D_r$ be the probabilities on $Q$ carried
+by at most $r$ points. Put
+\[
+    s=2r-1,\qquad M_s\mu=(\mu(x^\alpha))_{|\alpha|\le s},
+    \qquad |\alpha|=\sum_{i=1}^k\alpha_i .
+\]
+Use $W_p(\mu,\nu)=(\inf_\pi\int |x-y|^p\,d\pi)^{1/p}$,
+with the infimum over couplings. We use full variation
+for a signed measure norm and half the variation of a
+difference for total variation distance. The symbol $\asymp_k$
+allows constants depending only on $k$. Unless stated
+otherwise $1\le p<\infty$ and $r\ge2$.
+
+\begin{theorem}[Noisy raw moments]\label{moment}
+For $0<\delta\le1$, put $m=\min(s,1+\log(1/\delta))$.
+Then
+\[
+ \inf_{\widehat\mu}\ \sup_{\mu\in\mathcal D_r,\
+                    \|b-M_s\mu\|_\infty\le\delta}
+     W_p(\widehat\mu(b),\mu)
+     \ \asymp_k\
+           \min(1,p/m)\ \delta^{1/\max(s,p)} .
+\]
+The supremum can use rational input $b$. On rational
+input a deterministic polynomial-time algorithm given
+$r,b$ attains the bounds simultaneously for all $p,\delta$.
+Its output is exact at zero error. For $r=1$ the rate
+is $\delta$ for all $p$.
+\end{theorem}
+
+\begin{theorem}[Gaussian samples]\label{gaussian}
+Observe $n\ge1$ independent draws from
+$\mu*\mathcal N(0,I_k)$. Set
+\[
+ D=\max\{d\in\N:d^d\le n,\ d\ge1\},\qquad
+ a=\min(1,s^{s/2}/\sqrt n).
+\]
+Then
+\[
+  \inf_{\widehat\mu}\ \sup_{\mu\in\mathcal D_r}
+           \E_\mu W_p(\widehat\mu,\mu)
+      \ \asymp_k\
+      \min\big(1,p/\min(s,D)\big)\ a^{1/\max(s,p)} .
+\]
+One estimator given $n,r$ attains the upper bounds for
+all $p$. It uses polynomially many bit operations in
+$n$ and the length of the encoding of $r$, given the
+observations clipped and rounded as specified below.
+For $r=1$ the rate is $1/\sqrt n$ for all $p$.
+\end{theorem}
+
+In both results estimators may take values in all
+probabilities on $Q$. Our outputs have $O_k(r^k)$ atoms.
+In the sample problem this can be reduced to
+$O_k(\min(s,D)^k)$. The bounds on running time have
+degree depending on $k$, independent of $r,p$.
+We make no claim of small polynomial degrees.
+
+For example, at $p=1$ and $s\le D$ the Gaussian rate
+is $s^{-1/2}n^{-1/(2s)}$. For $s>D$ it becomes
+$1/D\asymp(\log\log n)/\log n$ as $n\to\infty$.
+This also gives the rate on the full class of mixing
+probabilities on $Q$. The transition in $p$ depends
+on the number of moments that are informative.
+
+\subsection{A positive reconstruction theorem}
+
+For $g\in C^s(Q)$ set
+\[
+      \loc g=\max_{|\alpha|\le s}r^{-|\alpha|}
+                                      \|\partial^\alpha g\|_\infty .
+\]
+Here derivatives on the interior extend continuously
+to the boundary. Write $C_k$ for effective constants
+that can increase between displays.
+
+\begin{theorem}\label{positive}
+Let $r\ge1$ and let $\mu$ be any finite positive measure
+supported on at most $r$ points in $Q$. Given rational
+$b$ and $r$, write $e=\|b-M_s\mu\|_\infty$. There is
+a deterministic algorithm returning a positive measure
+$\nu$ on $Q$, supported on $O_k(r^k)$ points, with
+\begin{align}
+     \|M_s\nu-M_s\mu\|_\infty&\le C_k e, \label{raw}\\
+            |(\nu-\mu)(g)|&\le C_k^r e\loc g
+                                     \qquad(g\in C^s(Q)).\label{smooth}
+\end{align}
+It needs no $e$. For a known probability input law
+one can require a probability output. The bit cost is
+polynomial in $r$ and the input length. The output uses
+rational coordinates and weights or isolated real
+algebraic numbers with rational polynomial formulas.
+\end{theorem}
+
+The distinction between $C_k$ and $C_k^r$ matters at
+large noise. Arbitrary real input in Theorem~\ref{moment}
+can also be treated by rounding within $\delta$ for the
+minimax upper bound. The algorithmic claims concern
+the stated finite input model.
+
+\input{prior}
+\input{smooth}
+\input{fit}
+\input{exact}
+\input{transport}
+\input{rates}
+\input{lower}
+\input{references}
+\end{document}
