@@ -1,0 +1,3 @@
+# Director scope
+
+Frozen exact manuscript 18,078 B SHA670292469f63f00551fca91aa674a8df5c1e2fe186f72bcb9ffa291858a293af (see SHA256SUMS for authoritative hash). Both cold audits checked source question, connected-component law and interpolation arithmetic independently. Role input partition is polynomially explicit on constructed augmented graphs: original vertices and hub distinguished, interiors indexed by endpoint and path position. Prior known weighted Tutte algorithm credited; no first generic algorithm, and #P-hardness under Turing reductions does not imply an unconditional exponential lower bound. No settled priority.
