@@ -1,5 +1,13 @@
 # Start here: selected mathematical results
 
+## December 26 — Sharp Poisson-order-k double-mode law and immutable labelled-tree Lean replay (02:10 UTC)
+
+- [Poisson order k: first crossover, uniform mode gap and eventual exact attainable modes](Probability/Mane-Poisson-Order-k-Sharp-First-Double-Mode-Eventual-Attainable-Set-20261226/README.md): Logarithmic first crossover s=kλ, including next-order constant −27/320, refutes fitted k^(9/8) mode scale and literal all-λ Conjecture 7.1. Uniform positive mean-mode gap 3k/8+o(k), adjacent positive ties only, upward unit transitions, exact no-gap attainable set for sufficiently large k. Eventual form of numerical k≥42 conjecture and later positive bound, not exact cutoff or all-k result.
+- [Independent immutable public labelled-tree Lean replay](Verification/LabelledTreeDeletion-Public-Lean-Replay-20261226/README.md): All ten immutable Git blobs, nine manifest entries and nine dependency pins; fresh proof object and separately checked importer, 36+36 standard-only axiom reports. Actual finite labelled increasing-tree/multinomial machinery only; not integrated parking EGF or analytic formalization.
+
+One independently audited mathematical program and actual finite public-source Lean replay; novelty provisional, no external peer review.
+
+
 ## December 26 — Field-independent passive matrix-group reconstruction (02:03 UTC)
 
 - [Linear passive reconstruction for bounded-dimensional matrix and projective groups](Algebra/Balister-Illingworth-Scott-Tamitegama-Linear-Projective-Matrix-Target-VC-20261226/README.md): Field-size-independent VC bound from degree-2 GL equations and degree-3 PGL proportionality minors; O(n D² + log(2L)) samples for L targets of dimension ≤D. Linear query full abstract isomorphism for fixed-dimensional residually represented families over polynomial-size fields, including fixed-dimension PSL_d(q) with growing q, arbitrary subdirect products and hybrid abelian factors. Three independent exact math audits; classical zero-pattern prior explicitly credited. No unrestricted full isomorphism, general efficient processing, or sharp dimension/PSL-specific lower claim.
