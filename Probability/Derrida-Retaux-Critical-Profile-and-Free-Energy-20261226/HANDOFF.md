@@ -110,3 +110,46 @@ At fixed $m$ analyticity of the outgoing time parameterization follows by starti
 ### Most promising continuation
 
 Investigate the regularity of the energy at the threshold as a function of activation. [Chen, Theorem 1.1](https://arxiv.org/abs/2405.09741) proves infinite differentiability for deterministic integer arity and integer inputs under a moment condition. To obtain quantitative estimates here, perturb the activation by a complex disk of radius $c/n^3$ along $p_n(f)$. On the first and last fractions of the trajectory reuse the scaled first variations of the two orbits. Across the middle use the weights $n^2,n^3$ and a product of $1+O(1/n)$ factors. This should give a uniform holomorphic neighborhood of fixed width in the phase variable. A Gevrey upper bound and a differentiated version of the full expansion would follow. The strongest next obstruction is whether the periodic coefficient has a complex singularity at finite distance from the real axis. A constant or a finite trigonometric sum would behave differently under high differentiation.
+
+## 26 December 2026, oscillation at every mean and sharp derivative growth
+
+The preceding derivative plan led to an [expanded focused manuscript](Multiplier/paper.pdf), [source and navigation](Multiplier/README.md). This supersedes the narrower conclusions in the earlier 20-page version. The much longer [general manuscript](paper.pdf) remains separate. In particular the results on periodicity here use geometric offspring and the stated two-parameter input families. They do not settle the same question for deterministic binary offspring.
+
+### Strongest proposed statements
+
+Use $B=C/\sqrt{p-p_c}$ and $F(p)=m^{-B}U(B)$. For all admissible deductions $Z>0$ with $\mathbb E\log(1+Z)<\infty$,
+
+$$
+\left|\partial_B^l\left(U(B)-\sum_{j<N}B^{-j}\mathcal H_j(B)\right)\right|
+  \le A^{N+l+1} N!l! B^{-N}.
+$$
+
+Thus the series is useful to order proportional to $B$ with exponentially small relative error. This bound does not prove convergence or Borel summability. Always $F$ is smooth through criticality, with local Gevrey order at most four. A common finite Fourier cutoff for all $\mathcal H_j$ is necessary for order three.
+
+With a finitely supported deduction the leading factor has infinitely many nonzero Fourier coefficients for **every** offspring mean. This includes the unit deduction at mean two previously certified by exact rational arithmetic. The [extension](Multiplier/transforms.tex) applies to meromorphic Laplace transforms for continuous inputs and meromorphic probability generating functions in lattice units. Write $R_g(\theta)$ for the Taylor radius of the leading multiplier at real phase $\theta$, and $R_*=\min R_g$. The radius at physical $p$ is $2C^2 B^{-3}(R_g(B)+o(1))$. The exact order-four growth constant is
+
+$$
+\limsup_{k\to\infty}\left(\frac{\sup_{p_c<p<p_c+\delta}|F^{(k)}(p)|}{(k!)^4}\right)^{1/k}
+  =\frac{27}{2C^2(\log m)^3R_*}.
+$$
+
+This holds for every sufficiently small $\delta>0$, and $R_*$ is also minus the logarithm of the limsup of the $|k|$th roots of the absolute leading Fourier coefficients, divided by $2\pi$. The [full theorem](Multiplier/exacttype.tex) specifies how this law depends on phase and generation number.
+
+
+In the full Polish space of admissible laws with fixed spacing (weak convergence with convergence of the logarithmic moment), a residual set has all Fourier coefficients nonzero and exact Gevrey order four simultaneously for every pair $(m,s_0)$ with an interior transition. The proof of this statement gives no probability measure on the law space. The precise constant above uses the additional analytic continuation hypothesis.
+
+### Where the proof could have failed
+
+* Time translation alone permits constant multipliers. For complex time the escaping region might be disconnected. A path avoiding the countable exceptional set and zeros of a putative extension has a strictly positive minimum modulus for that extension. Choosing one fixed generation $J$ on the path forces escape throughout by comparing at a first threshold contact. Read [Picard](Multiplier/picard.tex) with the [Lean argument](formal/continuation/README.md). The two Lean declarations were built in 4.37.1 with no unfinished goals and only the three usual axioms. This checks just continuation from local hypotheses. The construction of the analytic germs and the estimates at escape are mathematical proofs outside Lean.
+* An asymptotic expansion to each fixed order can lose all information needed at derivative order $k$ comparable to $B$. Cut $r$ generations from either end of a crossing of length $n$ with $r/n$ fixed and small. In $(r x,r^2 h)$ use the logarithm of the pullback to interpolate the central step with an analytic vector field with defect exponentially small in $r$. Match the invariant and integrate the flow time around its upper complex pole. Its residue is one up to exponentially small error after normalization. Extrapolate to inverse generation zero using common samples at $r$ and $2r$. See [the details](Multiplier/interpolation.tex) and [uniform factorial estimates](Multiplier/remainder.tex).
+* The interpolation error on a narrow strip initially has an unknown rate near the limiting Taylor radius. Interpolate the two coordinates a fixed number of steps before departure on a large disk, using propagation by three circles. Only then apply the escape energy on compact smaller disks. This preserves an exponential rate independent of the radius used in Cauchy's formula and gives the exact constant. Keep the radius fixed when sending derivative order to infinity.
+* In the probabilistic proof of generic sharpness, large costs $L$ and $cL$ test linear response on a logarithmic scale. Projection onto a high Fourier mode gives a gamma factor exponentially small in that mode. Real errors must be smaller than this factor. Use exponentially fine mean grids, independent parameters at four odd harmonics and a second grid to pass to the whole parameter range. A single random perturbation need not control a two-parameter continuum.
+
+
+### Open questions and exact next operation
+
+For arbitrary deductions the normal family argument gives generic non-entireness. Approximation by finite laws does not exclude a special limiting law with an entire time multiplier. The obstruction is that singularities can disappear under convergence on real compact sets. A natural first test is a gamma deduction of nonintegral shape with exponential input. Here $\omega(s)=m(s/(s+c))^\beta$ with $\beta>0$ and $c>0$. At zero the continued map can freeze and at $-c$ it can blow up. Track the continuation of the escape product on paths before and after one winding around either branch point. The estimates using $\omega(s)=m+O(1/s)$ must be checked on the reached sheet. They do not automatically hold on the other sheets.
+
+For the unit deduction another concrete target is whether the periodic Taylor radius actually varies. Locate the complex times of first hits of $s_j=0$ or $u_j=0$ by interval continuation of the incoming trial points at a bounded imaginary height. A single isolated hit gives an upper bound on $R_*$. To give a lower bound at a different real phase, cover a closed phase disk by complex interval boxes and certify escape at a common finite generation using the quantitative estimate in [the complex proof](Multiplier/picard.tex). Beware of the closure of the set of hits. Checking just the first few preimages alone cannot prove the lower bound.
+
+The [focused guide](Multiplier/README.md) records the review scopes, exact programs and source dependencies. Refresh upstream main, preserve concurrent work and use the standing authorization in AGENTS.md for dated public mathematical checkpoints only. No external submission or contact is authorized. This internal research record makes no claim of priority or independent external validation.

@@ -113,9 +113,9 @@ Proposed probability theorems on optimal last-car inference, the conditional tim
 
 Proposed exact signed time-gap identity, uniform local limit and spectral formula addressing Mori, Majumdar and Schehr. Cutting a range-biased stable bridge at both extrema gives two independent rescaled paths. Includes internal audits, signed permutation checks and a Lean proof of the rotation lemma.
 
-## [Derrida–Retaux transitions, periodic free energy and Gaussian fluctuations · 26 December 2026](Probability/Derrida-Retaux-Critical-Profile-and-Free-Energy-20261226/README.md)
+## [Oscillatory free energy and sharp Gevrey regularity at a Derrida–Retaux transition · 26 December 2026](Probability/Derrida-Retaux-Critical-Profile-and-Free-Energy-20261226/README.md)
 
-The [focused paper](Probability/Derrida-Retaux-Critical-Profile-and-Free-Energy-20261226/Multiplier/README.md) proposes an all-orders expansion of the free energy with analytic periodic coefficients on geometric trees. Includes random deductions, nonconstancy for large means, isolated possible exceptions under a moment assumption and two exact certificates at mean two with unit deduction and spacing. The broader study gives an interior transition criterion, sharp Gaussian window, survival criteria, internal reviews, partial Lean proofs and detailed prior overlap.
+The [focused paper](Probability/Derrida-Retaux-Critical-Profile-and-Free-Energy-20261226/Multiplier/README.md) proposes an exponentially accurate periodic expansion on geometric trees with random deductions. For every finitely supported deduction law and all offspring means giving an interior transition, it derives infinitely many harmonics and the exact Gevrey order-four growth constant from the Taylor radius of the leading multiplier. Includes a simultaneous generic theorem, quantitative checks, internal audits and partial Lean proofs. The broader study covers the interior transition criterion, Gaussian fluctuations, critical survival and prior overlap.
 
 ## December 26 — Optical stability, complete ideal law and heterogeneous queue exceedance tails
 

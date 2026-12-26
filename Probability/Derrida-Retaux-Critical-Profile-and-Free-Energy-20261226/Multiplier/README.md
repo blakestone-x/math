@@ -1,4 +1,4 @@
-# A periodic prefactor at the Derrida–Retaux transition
+# Oscillatory free energy and sharp Gevrey regularity at a Derrida–Retaux transition
 
 **Research draft, 26 December 2026.** [Read the paper](paper.pdf) · [Editable source](paper.tex) · [Wider research record](../README.md) · [Handoff](../HANDOFF.md)
 
@@ -21,8 +21,47 @@ $$m^B F(p)=\sum_{j=0}^N B^{-j}\mathcal H_j(B)+O(B^{-N-1}).$$
 The coefficients are real analytic functions of period one. The leading one is strictly positive. This is an asymptotic expansion, with no assertion of convergence of its infinite series.
 
 * With a fixed deduction law bounded away from zero, the leading coefficient is nonconstant for all sufficiently large means, uniformly in admissible input families.
-* With the additional assumption that $Z$ has an exponential moment, the possible exceptions for each fixed spacing, including the continuous case, form a bounded set with no accumulation in $(1,\infty)$. Whether any exceptions exist is open.
+* With the additional assumption that $Z$ has an exponential moment, the possible exceptions for each fixed spacing, including the continuous case, form a bounded set with no accumulation in $(1,\infty)$. The possibility of exceptions for this general class remains open. The next result rules them out for finite support.
 * For $Z=1$ and $d=1$ nonconstancy also holds at $m=2$. Geometric offspring of mean two allow arbitrarily many children. The fixed binary recursion remains a separate problem.
+
+## What the oscillation changes
+
+For any finitely supported deduction law, including a fixed unit cost, the leading multiplier has **infinitely many nonzero Fourier coefficients at every offspring mean**. This also holds when the growth factor $\omega(s)$ has a single-valued extension holomorphic on the sphere outside a finite set of singularities and regular at infinity. Examples include geometric deductions in lattice units and exponential deductions for the continuous family.
+
+Although $F$ and all its derivatives vanish at the transition, some derivatives grow very large just above it. For the same laws the exact local Gevrey order is **four**. For suitable $A,a,J>0$,
+
+$$
+ |F^{(k)}(p)|\le A^{k+1}(k!)^4
+$$
+
+throughout a neighborhood, and for arbitrarily large $k$,
+
+$$
+ \max_{1/(Jk^2)\le p-p_c\le J/k^2}|F^{(k)}(p)|\ge a^k(k!)^4.
+$$
+
+The upper bound holds under the logarithmic moment alone. It comes from a disk of analyticity whose radius is comparable to the length of one oscillation. Under the extension condition the proof gives the asymptotic Taylor radius itself. It equals $2C^2 B^{-3}(R_g(B)+o(1))$, where $R_g$ is the positive periodic distance to the closure of certain complex times when the outgoing recursion first reaches a singularity or its ordinary mean vanishes. No assertion of nonconstancy of $R_g$ is needed.
+
+The generic result allows arbitrary logarithmically integrable deductions. Fix $d$ and use weak convergence with convergence of the log moment. For a dense countable intersection of open sets of laws, **every** Fourier coefficient is nonzero and the sharp derivative bounds hold for **all** offspring and input means with interior transitions. This is Baire genericity. It gives no probability under any chosen distribution on laws.
+
+Under the original logarithmic moment assumption the expansion itself has an error bounded by $A^{N+2}(N+1)! B^{-N-1}$ after order $N$, uniformly for large $B$. Thus taking $N$ proportional to $B$ with a sufficiently small constant gives exponentially small relative error. The same argument gives estimates for differentiated remainders.
+
+
+### A constant determined by the oscillation
+
+The derivative statement gives an exact growth rate. Write $R_*$ for the minimum over a real period of the complex Taylor radius of $\mathcal H_0$. It is positive and finite under the extension condition. For each sufficiently small $\delta>0$,
+
+$$
+\limsup_{k\to\infty}\left(\frac{\sup_{p_c<p<p_c+\delta}|F^{(k)}(p)|}{(k!)^4}\right)^{1/k}
+   =\frac{27}{2C^2 R_*(\log m)^3},
+\qquad
+\limsup_{|k|\to\infty}|\widehat{\mathcal H_0}(k)|^{1/|k|}=e^{-2\pi R_*}.
+$$
+
+The [growth constant proof](exacttype.tex) also gives a phase-dependent law on any fixed interval of positive length for the ratio between generation count and derivative order. The [strip result](exactstrip.tex) controls all the higher coefficients on the same open strip. These formulas measure a limsup. They impose no sharp lower bound at each order. [Further examples](transforms.tex) include continuous deductions with exponential moments of every order, and distributions with a meromorphic Laplace transform in the continuous case or meromorphic probability generating function in lattice units.
+
+In plain terms, the oscillation left after dividing out the main exponential may be tiny. Its rate of decay at very high frequencies still fixes the rate at which the largest derivatives grow. The bridge between the two is an approximation of the discrete process at a generation where it is close to the critical state. The comparison can be made exponentially accurate before the process leaves this region. That accuracy allows one to recover features too small to detect in an expansion with any fixed number of terms.
+
 
 ## Where to check the proof
 
@@ -31,10 +70,14 @@ The coefficients are real analytic functions of period one. The leading one is s
 3. [Nonconstancy](outgoing.tex) compares the time derivative on the outgoing curve with the energy there. The large-mean proof permits a random deduction, including laws without a finite mean. Another [three-point proof](../geometric-nonconstant-independent.tex) applies to a unit deduction.
 4. [A mean-two witness](certificate.tex) propagates polynomial inequalities along the outgoing orbit. [The inversion](conclusion.tex) gives the leading multiplier.
 5. [The calculation to all orders](allorders.tex) constructs successive approximate invariants and integrates rational functions on their levels. Parity excludes logarithmic terms from the symmetric part of the integral. [Complex parameter dependence](analytic.tex) gives analyticity and restricts the exceptional means.
+6. [Derivatives](derivatives.tex) give the upper bound and a finite Fourier support condition for order three. [Complex escape](picard.tex) uses one common large generation along an entire path of complex times to show that an entire extension of the outgoing energy is impossible under the continuation hypothesis.
+7. [Exponential interpolation](interpolation.tex) transfers very accurate polynomial approximation of $F$ to its limiting oscillation. The key is to match a discrete trajectory with an analytic flow in the middle while using exact iteration at both ends. Applying it twice on overlapping ranges of generations yields exponentially accurate extrapolation. [The remainder estimate](remainder.tex) uses the same interpolants. [Taylor radii](radius.tex) follow by normal families.
+8. [Linear response](response.tex) varies the mass at large costs. [The simultaneous theorem](simultaneous.tex) uses the resulting Fourier coefficients and a second normal family argument. [An independent argument](sharp.tex) proves generic sharpness by inserting high frequencies through small perturbations of the cost distribution. It also gives common derivative orders for a family satisfying explicit endpoint tests.
+
 
 ## Prior results and uncertainty
 
-[Alsmeyer, Hu and Mallein, Theorems 1.3, 2.6 and 2.12](https://arxiv.org/abs/2502.02991v2) already established the leading logarithmic asymptotic for the geometric model. We use their recurrence. [Li and Zhang](https://arxiv.org/abs/2411.13068v3) analyze higher orders on the critical trajectory. [Hu, Mallein and Pain, Theorem 1.10](https://arxiv.org/abs/1811.08749v2) prove a constant multiplier for their solvable continuous-time model. [Costin and Giacomin](https://arxiv.org/abs/1206.1468) and [Derrida and Giacomin](https://arxiv.org/abs/1303.5971) treat periodic amplitudes in other hierarchical models. See [the literature notes](../LANDSCAPE.md). The potential contribution here is the complete inverse-square-root expansion, the periodic factor in this particular transition and the proof that it can genuinely vary. No worldwide priority or external verification is claimed.
+[Alsmeyer, Hu and Mallein, Theorems 1.3, 2.6 and 2.12](https://arxiv.org/abs/2502.02991v2) already established the leading logarithmic asymptotic for the geometric model. We use their recurrence. [Li and Zhang](https://arxiv.org/abs/2411.13068v3) analyze higher orders on the critical trajectory. [Hu, Mallein and Pain, Theorem 1.10](https://arxiv.org/abs/1811.08749v2) prove a constant multiplier for their solvable continuous-time model. [Costin and Giacomin](https://arxiv.org/abs/1206.1468) and [Derrida and Giacomin](https://arxiv.org/abs/1303.5971) treat periodic amplitudes in other hierarchical models. See [the literature notes](../LANDSCAPE.md). [Chen](https://arxiv.org/abs/2405.09741) proves smoothness for the deterministic integer model. [Giacomin and Zamparo](https://arxiv.org/abs/2405.16991) give Gevrey estimates for a different pinning model inside the localized phase. The potential contributions here include an exponentially accurate expansion, a proof of genuine oscillations for every mean with a finite deduction law, the Taylor radii and the sharp Gevrey order at the transition. No worldwide priority or external verification is claimed.
 
 The paper has a self-contained argument and can be assessed independently of the broader study. That study contains significant overlap with earlier fixed-arity work as [documented here](../priority.tex). The companion paper uses neither the inverse spectral construction nor the general inverse-square-root theorem from that study.
 
@@ -52,3 +95,19 @@ python3 ../check-certificate-independent.py | diff -u ../certificate-independent
 The first checker uses rational coefficient bounds, directed decimal arithmetic and a logarithm series. The second uses Bernstein positivity, directed dyadic arithmetic, twenty more steps and a different logarithm series. Tested with Python 3.12.14 and SymPy 1.14.0. See the [certificate review](../certificate-review.md) and [Lean source and audit](../formal/transit/README.md). Lean verifies propagation of both barriers under specified hypotheses. The analytic reduction to the orbit, verification of the hypotheses by polynomial signs and rational numerical enclosures are outside Lean.
 
 Internal mathematical audits include [the random deduction proof](multiplier-review.md), [a separate review including high-order matching](random-multiplier-review.md), [analyticity and exceptional means](analytic-review.md), [the unit cost sign and transit review](../phase-extension-review.md), [the unit cost expansion](../allorders-review.md) and [the derivative and three-point comparison](../nonconstant-review.md). The reviews record their scopes and include checks by contributors of other sections. They provide no external peer review.
+
+### Further verification on 26 December 2026
+
+* The path argument in the complex proof has a [Lean formalization](../formal/continuation/README.md) including the first threshold and analytic identity argument under the stated analytic and boundary hypotheses. Neither the complex escape estimates nor the full theorem have been formalized.
+* [Derivative bounds](derivatives-review.md) and [the frequency test](bandwidth-review.md) were checked separately. For the extension in the time variable see [complex escape and Picard](picard-review.md), [a separate path check](picard-escape-review.md) and [the radii audit](radius-review.md).
+* [Independent development of the interpolation method](interpolation-independent.md) preceded [a review of the modified equation](interpolation-review.md). See also the separate examinations of [the connection with the discrete passage](interpolation-connection-review.md) and [the extrapolation and derivative argument](interpolation-analysis-review.md).
+* The response calculation has [a variation audit](response-review.md) and [a separate simultaneous-parameter audit](simultaneous-review.md). The [normal family review](normal-family-review.md) covers the generic obstruction to entire continuation and the physical Taylor radii. It includes work by the proposer of the short generic argument.
+* Reviews of the second proof of generic sharpness cover [finite-stage response](sharp-response-review.md), [the probability bound](sharp-generic-review.md) and [the full argument](sharp-analysis-review.md). The second proof uses four independent parameters to control a two-dimensional continuum of physical parameters.
+
+* The [factorial remainder estimate](remainder-review.md) was checked separately. Its reviewer then contributed the exact type and strip proofs. Two other reviewers checked the [transfer of high Taylor coefficients](type-analysis-review.md) and [the formula for short intervals of generation ratios](exact-type-review.md).
+
+Several audits identify the exact source snapshot by checksum. The published versions of interpolation.tex, picard.tex, radius.tex, sharp.tex and simultaneous.tex omit the blank line at the end of the reviewed versions. To reproduce the reviewed checksum of one of these files, for example, use the command below.
+
+~~~sh
+(cat interpolation.tex; printf '\n') | sha256sum
+~~~
