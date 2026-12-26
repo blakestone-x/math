@@ -1,0 +1,21 @@
+import PolygonRotations
+
+#check PolygonRotations.norm_g
+#check PolygonRotations.norm_h
+#check PolygonRotations.norm_coprime
+#check PolygonRotations.prime_factor_separation
+#check PolygonRotations.cross_product_exponents_unique
+#check PolygonRotations.rotation_product_unique
+#check PolygonRotations.rotation_exact_cover_counts
+#check PolygonRotations.set_rotation_product_counts
+#check PolygonRotations.mirrored_set_product_exact_cover
+
+#print axioms PolygonRotations.norm_g
+#print axioms PolygonRotations.norm_h
+#print axioms PolygonRotations.norm_coprime
+#print axioms PolygonRotations.prime_factor_separation
+#print axioms PolygonRotations.cross_product_exponents_unique
+#print axioms PolygonRotations.rotation_product_unique
+#print axioms PolygonRotations.rotation_exact_cover_counts
+#print axioms PolygonRotations.set_rotation_product_counts
+#print axioms PolygonRotations.mirrored_set_product_exact_cover

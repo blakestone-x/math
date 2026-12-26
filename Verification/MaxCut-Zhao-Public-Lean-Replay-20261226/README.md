@@ -1,0 +1,3 @@
+# Independent immutable public Lean replay: MaxCut and Zhao dense monoid
+All 22 public immutable Git blobs from 99e21f8a, 20 manifest entries and exact dependency pins independently checked by two lanes. Both finite source modules and standalone importers passed from fresh object directories, 25+25 standard-only axiom reports. Preexisting pinned dependency cache, not full fresh network bootstrap; no external review. Finite deterministic results, not complexity meta-theory or stochastic limits.
+[Director replay](director-public-replay.md) · [Independent replay](independent-public-replay.md) · [Checksums](SHA256SUMS)
