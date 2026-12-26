@@ -1,0 +1,9 @@
+# Actual global zero-separating degree necessity in Lean
+
+**Status:** Machine-checked for the stated global necessity theorem over infinite fields and arbitrary finite-group coordinate representations. Exact official Lean 4.30.0-rc1 and pinned Mathlib, two fresh modules and an independent importer (see receipt). All 47 reports are standard-only (propext, Classical.choice, Quot.sound); no sorry, admit or new axioms.
+
+The theorem `ElmerGlobal.actual_global_sigma_necessity` defines a literal global bound over every finite coordinate dimension, every representation and nonzero point, requiring an actual positive homogeneous invariant of degree at most d evaluated nonzero. The minimum is a genuine Nat.find of the bound. The proof constructs the nonzero orbit norm and establishes the |G| bound, extracts an actual maximal point when the minimum is |G|, then proves normal Sylow p-subgroup and cyclic quotient by the orbit polynomial and exact scalar character fibers in `ElmerKohls`. For the source's algebraically closed field, coordinate models represent finite-dimensional modules by a choice of basis. The original converse from Elmer–Kohls Theorem 4.3 remains prose, as does that coordinate-model equivalence; the separate β_sep classification is not formalized in these modules.
+
+[Global necessity](ElmerGlobal.lean) · [Actual maximal-point lemma](ElmerKohls.lean) · [Build output](root-build.txt) · [Independent importer](independent-import-audit.md) · [Build script](build.sh) · [Audited prose theorem](../../Algebra/Elmer-Kohls-Zero-Separating-Invariants-Conjecture4-9-Maximal-Degree-Classification-20261226/README.md)
+
+Use exact official pinned Lean and Mathlib cache. Set ELMER_GLOBAL_DEPS to the pinned package directory and LEAN_BIN to the executable, then run bash build.sh, creating fresh proof objects and importing the exact named checks. Priority and external review remain provisional.
