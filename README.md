@@ -1,5 +1,14 @@
 # Mathematical research — Blake Stone
 
+## December 26 — Stable spectral heat asymptotics, Friedman recurrence, global molecular spiders and heat-flow rigidity
+
+- [Killed stable spectral heat content: exact third term across all α](Analysis/Acuna-Valverde-Park-Song-Killed-Stable-Spectral-Heat-Exact-Third-Term-All-Alpha-20261226/README.md): For every fixed 0<α<2 on bounded C¹,¹ domains, the exact first correction beyond known leading terms; threshold α=1/2, critical logarithmic coefficient, Cauchy unit-ball positivity fails in d≥17. Actual killed stable model only; subordinate killed Brownian motion is distinct.
+- [Friedman urns: exact first passage and dimensional recurrence](Probability/Antal-BenNaim-Krapivsky-Balaji-Mahmoud-Friedman-Urn-Exact-First-Hit-and-Recurrence-20261226/README.md): Exact finite all-composition first-hit law and sharp lattice asymptotics; shifted-level finite mean. 2D independent-coordinate model returns infinitely often yet has every positive first-return moment infinite; resolves the 2026 open recurrence-type question without misuse of homogeneous recurrence terminology. All growing imbalance crossover regimes and moment constants, with known balanced/train-start prior credited.
+- [Molecular spiders with memory: exact global-class diffusion limit](Probability/Antal-Krapivsky-Global-Molecular-Spiders-Perturbed-Brownian-Limit-Exact-Range-and-Diffusion-20261226/README.md): For the 2007 model with every fixed leg count equal to span S=L≥2, exact perturbed-Brownian functional limit and range coefficient; genuine slowdown disproves Gaussian marginal conjecture, exact diffusion coefficient by convergent quadrature. No larger-span or hardware claim.
+- [Heat semigroups: exact convexity rigidity](Analysis/Batkai-Bobrowski-Convexity-Dirichlet-Obstruction-Conservative-Wentzell-Rigidity-20261226/README.md): Every nonzero nonpositive smooth convex Dirichlet datum loses convexity at positive time; general negative Dirichlet answer is prior. Exact conservative Wentzell convexity rigidity gives the distinct result in the stated subclass.
+
+Four scoped research groups; independent internal mathematical audits only. Comprehensive priority and external peer review remain provisional.
+
 ## December 26 — Symplectic minimal width, lattice covering counterexample, random polygon sampling and bounded-local-time speeds
 
 - [Symplectic mean width: complete linear criterion and nonlinear counterexample](Geometry/Ahn-Kerman-Linear-Symplectic-Width-Exact-Criterion-and-Nonlinear-Toric-Counterexample-20261226/README.md): Ahn–Kerman Problem 3.1: support-weighted moment commutes with J iff the body globally minimizes linear symplectic mean width, with unique positive position and quantitative gap. Conjecture 3.8 sufficiency is false: strictly convex toric ellipsoids admit Hamiltonian negative second variation in every dimension ≥4; dense open set of ratios. Earlier J-invariant toric linear theorem credited.
