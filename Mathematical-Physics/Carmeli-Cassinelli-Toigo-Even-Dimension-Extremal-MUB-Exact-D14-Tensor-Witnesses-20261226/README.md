@@ -7,7 +7,7 @@ Explicit dimension 14 pair answering source §5.2 by nonzero determinant of 196�
 ## Proof packets
 - [main.md](main.md) · [PDF](main.pdf)
 
-- [Dependency-free exact Python certificate](certificate.py) · [root replay](python-replay.txt). No full Lean formalization claimed.
+- [Dependency-free exact Python certificate](certificate.py) · [root replay](python-replay.txt). [Full finite mathematical witness in Lean](../../Verification/Carmeli-Cassinelli-Toigo-Actual-D14-Haagerup-No-NegOne-Full-Lean-20261226/README.md): all 21 source modules compiled, exact 196 row certificates and actual complex flat unitary/real Haagerup no-−1 theorem; author source compile and independent root regeneration/standalone importer. Credited CCT theorem and tensor extension remain prose.
 
 ## Independent internal audit receipts
 - [formal-audit.md](formal-audit.md)

@@ -1,5 +1,9 @@
 # Mathematical research — Blake Stone
 
+## December 26 — Actual 21-module Lean proof of the dimension-14 Haagerup witness
+
+- [Full source-level CCT finite witness](Verification/Carmeli-Cassinelli-Toigo-Actual-D14-Haagerup-No-NegOne-Full-Lean-20261226/README.md): actual flat complex unitary in both orders, literal source matrix with no nonzero −1 eigenvector, 196 exact rows and 32 final importer statements; standard-only axioms. Independent root regenerated exact data and re-ran the standalone importer against author-compiled objects. Credited extremality theorem and infinite tensor extension remain prose.
+
 ## December 26 — Polynomial Collatz on finite rings, sub-Gaussian kernels, Voronoi width and signed volume corrections
 
 - [Poisson–Voronoi approximation: signed bias and intensity corrections](Geometry/Thale-Yukich-Poisson-Voronoi-Signed-Volume-Second-Order-Bias-and-Intensity-Scaling-Correction-20261226/README.md): Exact second-order signed volume bias for positive C² intensity with interior A, both signs attainable; homogeneous signed mean exponentially small rather than asserted nonzero first-order. Correct homogeneous-score scaling Jacobians for positive bounded boundary intensity. Explicit symmetric difference leading coefficient; no accepted erratum or all face-count claims.

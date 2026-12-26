@@ -1,0 +1,112 @@
+Packed.enc_injective (P : ℕ) (hp : 0 < P) {n : ℕ} (v w : Fin n → ℕ) (hv : ∀ (j : Fin n), v j < P)
+  (hw : ∀ (j : Fin n), w j < P) (he : Packed.enc P v = Packed.enc P w) : v = w
+'Packed.enc_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Packed.enc_digit (P : ℕ) (hp : 0 < P) {n : ℕ} (x : ℕ) (hx : x < P ^ n) : Packed.enc P (Packed.digit P x) = x
+'Packed.enc_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Packed.enc_linear (P : ℕ) {n m : ℕ} (u : Fin m → ℕ) (v : Fin m → Fin n → ℕ) :
+  (Packed.enc P fun j => ∑ k, u k * v k j) = ∑ k, u k * Packed.enc P (v k)
+'Packed.enc_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+Packed.packed_matrix_product (P : ℕ) (hp : 0 < P) {n : ℕ} (a : Fin n → Fin n → ℕ) (b s : Fin n → ℕ)
+  (hb : ∀ (i : Fin n), b i < P ^ n) (hs : ∀ (i : Fin n), s i < P ^ n)
+  (hbound : ∀ (i j : Fin n), ∑ k, a i k * Packed.digit P (b k) j < P) (hpacked : ∀ (i : Fin n), ∑ k, a i k * b k = s i)
+  (i j : Fin n) : ∑ k, a i k * Packed.digit P (b k) j = Packed.digit P (s i) j
+'Packed.packed_matrix_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+PackedMod.raw_cast (a : ℤ) : ↑(PackedMod.rawEntry a) = ↑a
+'PackedMod.raw_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+PackedMod.packed_inverse {n P : ℕ} (hp : 0 < P) (hn : n * 10000 < P) (a : Fin n → Fin n → ℤ) (b s : Fin n → ℕ)
+  (hB : ∀ (i : Fin n), b i < P ^ n) (hS : ∀ (i : Fin n), s i < P ^ n)
+  (hb : ∀ (i j : Fin n), Packed.digit P (b i) j < 101) (hP : ∀ (i : Fin n), ∑ k, PackedMod.rawEntry (a i k) * b k = s i)
+  (hmod : ∀ (i j : Fin n), Packed.digit P (s i) j % 101 = if i = j then 1 else 0) :
+  PackedMod.Kmod a * PackedMod.Bmod P b = 1
+'PackedMod.packed_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+PackedMod.int_det_nonzero_of_inverse {n : ℕ} (a : Fin n → Fin n → ℤ) (B : Matrix (Fin n) (Fin n) (ZMod 101))
+  (hi : PackedMod.Kmod a * B = 1) : (PackedMod.Kint a).det ≠ 0
+'PackedMod.int_det_nonzero_of_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+PackedMod.real_det_nonzero_of_int_det {n : ℕ} (a : Fin n → Fin n → ℤ) (hd : (PackedMod.Kint a).det ≠ 0) :
+  (PackedMod.Kreal a).det ≠ 0
+'PackedMod.real_det_nonzero_of_int_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+PackedMod.no_neg_one {n : ℕ} (K Λ : Matrix (Fin n) (Fin n) ℝ) (r : ℝ) (hK : K = r • (1 + Λ)) (hd : K.det ≠ 0)
+  (v : Fin n → ℝ) (hv : Λ.mulVec v = -v) : v = 0
+'PackedMod.no_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+CCTExact.packed_cert_implies_inverse
+  (hcert :
+    ∀ (i : Fin 196), CCTExact.rowCheck i ∧ CCTExact.boundsCheck i ∧ CCTExact.modCheck i ∧ CCTExact.packedBoundCheck i) :
+  CCTExact.Kmod * CCTExact.Bmod = 1
+'CCTExact.packed_cert_implies_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+CCTExact.det_nonzero_of_cert
+  (hcert :
+    ∀ (i : Fin 196), CCTExact.rowCheck i ∧ CCTExact.boundsCheck i ∧ CCTExact.modCheck i ∧ CCTExact.packedBoundCheck i) :
+  CCTExact.Kint.det ≠ 0
+'CCTExact.det_nonzero_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+CCTExact.real_det_nonzero_of_cert
+  (hcert :
+    ∀ (i : Fin 196), CCTExact.rowCheck i ∧ CCTExact.boundsCheck i ∧ CCTExact.modCheck i ∧ CCTExact.packedBoundCheck i) :
+  CCTExact.Kreal.det ≠ 0
+'CCTExact.real_det_nonzero_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+CCTExact.exponent_index_eq (i j : Fin 196) :
+  (CCTExact.exps (↑j / 14) (↑i % 14) + 8 - CCTExact.exps (↑j / 14) (↑j % 14) + CCTExact.exps (↑i / 14) (↑j % 14) -
+        CCTExact.exps (↑i / 14) (↑i % 14)) %
+      4 =
+    (CCTExact.crossExponent i j % 4).toNat
+'CCTExact.exponent_index_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+CCTExact.Kreal_eq_source : CCTExact.Kreal = 14 • (1 + CCTExact.Lambda)
+'CCTExact.Kreal_eq_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+CCTExact.no_neg_one_eigenvector_of_cert
+  (hcert :
+    ∀ (i : Fin 196), CCTExact.rowCheck i ∧ CCTExact.boundsCheck i ∧ CCTExact.modCheck i ∧ CCTExact.packedBoundCheck i)
+  (v : Fin 196 → ℝ) (hv : CCTExact.Lambda.mulVec v = -v) : v = 0
+'CCTExact.no_neg_one_eigenvector_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+CCTExact.all_cert (i : Fin 196) :
+  CCTExact.rowCheck i ∧ CCTExact.boundsCheck i ∧ CCTExact.modCheck i ∧ CCTExact.packedBoundCheck i
+'CCTExact.all_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+CCTExact.actual_inverse : CCTExact.Kmod * CCTExact.Bmod = 1
+'CCTExact.actual_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+CCTExact.actual_integer_nonsingular : CCTExact.Kint.det ≠ 0
+'CCTExact.actual_integer_nonsingular' depends on axioms: [propext, Classical.choice, Quot.sound]
+CCTExact.actual_real_nonsingular : CCTExact.Kreal.det ≠ 0
+'CCTExact.actual_real_nonsingular' depends on axioms: [propext, Classical.choice, Quot.sound]
+CCTExact.actual_Haagerup_no_neg_one (v : Fin 196 → ℝ) (hv : CCTExact.Lambda.mulVec v = -v) : v = 0
+'CCTExact.actual_Haagerup_no_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+CCTExact.exact_displayed_exponents (i j : Fin 14) : CCTExact.exps ↑i ↑j = CCTExact.displayedE i j
+'CCTExact.exact_displayed_exponents' depends on axioms: [propext]
+CCTExact.phase_cross (a b c d : Fin 4) :
+  (CCTExact.gm (CCTExact.gm (CCTExact.phase a) (CCTExact.gc (CCTExact.phase b)))
+        (CCTExact.gm (CCTExact.phase c) (CCTExact.gc (CCTExact.phase d)))).1 =
+    CCTExact.cos4 (↑↑a - ↑↑b + ↑↑c - ↑↑d)
+'CCTExact.phase_cross' does not depend on any axioms
+CCTExact.H_flat (i j : ℕ) : Complex.normSq (CCTExact.H i j) = 1
+'CCTExact.H_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+CCTExact.H_row_orthogonal (i j : Fin 14) : ∑ k, CCTExact.H ↑i ↑k * star (CCTExact.H ↑j ↑k) = if i = j then 14 else 0
+'CCTExact.H_row_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CCTExact.U_flat (i j : Fin 14) : Complex.normSq (CCTExact.U i j) = 1 / 14
+'CCTExact.U_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+CCTExact.U_row_orthogonal (i j : Fin 14) : ∑ k, CCTExact.U i k * star (CCTExact.U j k) = if i = j then 1 else 0
+'CCTExact.U_row_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CCTExact.Lambda_actual_cross (i j : Fin 196) :
+  CCTExact.Lambda i j =
+    (CCTExact.H (↑j / 14) (↑i % 14) * star (CCTExact.H (↑j / 14) (↑j % 14)) *
+          (CCTExact.H (↑i / 14) (↑j % 14) * star (CCTExact.H (↑i / 14) (↑i % 14)))).re /
+      14
+'CCTExact.Lambda_actual_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+CCTExact.Lambda_normalized_cross (i j : Fin 196) :
+  CCTExact.Lambda i j =
+    14 *
+      (CCTExact.U (CCTExact.rowIndex j) (CCTExact.colIndex i) *
+            star (CCTExact.U (CCTExact.rowIndex j) (CCTExact.colIndex j)) *
+          (CCTExact.U (CCTExact.rowIndex i) (CCTExact.colIndex j) *
+            star (CCTExact.U (CCTExact.rowIndex i) (CCTExact.colIndex i)))).re
+'CCTExact.Lambda_normalized_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+CCTExact.UMat_unitary : CCTExact.UMat * star CCTExact.UMat = 1 ∧ star CCTExact.UMat * CCTExact.UMat = 1
+'CCTExact.UMat_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+CCTExact.sourceHaagerup_eq_Lambda : CCTExact.sourceHaagerup CCTExact.UMat = CCTExact.Lambda
+'CCTExact.sourceHaagerup_eq_Lambda' depends on axioms: [propext, Classical.choice, Quot.sound]
+CCTExact.sourceHaagerup_plus_one_det_nonzero : (1 + CCTExact.sourceHaagerup CCTExact.UMat).det ≠ 0
+'CCTExact.sourceHaagerup_plus_one_det_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CCTExact.actual_even_dimension_witness :
+  ∃ H,
+    H * star H = 1 ∧
+      star H * H = 1 ∧
+        (∀ (i j : Fin 14), Complex.normSq (H i j) = 1 / 14) ∧
+          (1 + CCTExact.sourceHaagerup H).det ≠ 0 ∧
+            ∀ (v : Fin 196 → ℝ), (CCTExact.sourceHaagerup H).mulVec v = -v → v = 0
+'CCTExact.actual_even_dimension_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
