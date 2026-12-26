@@ -1,0 +1,97 @@
+FriedmanUrn.survival_probability (b w : ℕ) (hb : w < b) (hw : 1 ≤ w) (n : ℕ) :
+  have s := b + w;
+  have m := s + n;
+  have r0 := m / 2;
+  ∑ l ∈ Finset.range (m - r0), FriedmanUrn.killedProbability (↑s) (↑b) n (↑r0 + ↑l + 1) =
+    (↑s - 1) / (↑m - 1) * ∑ k ∈ Finset.range (b - w), FriedmanUrn.probability (↑s - 1) (↑w + ↑k) n ↑r0
+'FriedmanUrn.survival_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+FriedmanUrn.first_hit_odd (s b : ℤ) (n : ℕ) (h : (s + ↑n + 1) % 2 ≠ 0) : FriedmanUrn.firstHitProbability s b n = 0
+'FriedmanUrn.first_hit_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+FriedmanUrn.first_hit_even (s b w : ℤ) (d n : ℕ) (hs : s = b + w) (hd : b = w + ↑d) (hb : b > w) (hw : 0 < w)
+  (hEven : (s + ↑n + 1) % 2 = 0) :
+  FriedmanUrn.firstHitProbability s b n =
+    (↑s + ↑n + 1) * (↑s - 1) / (2 * (↑s + ↑n) * (↑s + ↑n - 1)) *
+      ∑ k ∈ Finset.range d,
+        (FriedmanUrn.probability (s - 1) (w + ↑k) n ((s + ↑n + 1) / 2 - 1) -
+          FriedmanUrn.probability (s - 1) (w + ↑k) n ((s + ↑n + 1) / 2))
+'FriedmanUrn.first_hit_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+FriedmanUrn.adjacent_count (s j : ℤ) (n : ℕ) (r : ℤ) :
+  FriedmanUrn.law s (j + 1) n r - FriedmanUrn.law s j n r =
+    FriedmanUrn.law (s - 1) j n (r - 1) - FriedmanUrn.law (s - 1) j n r
+'FriedmanUrn.adjacent_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+FriedmanUrn.reflection_count (s j : ℤ) (n : ℕ) (r : ℤ) :
+  FriedmanUrn.law s j n r = FriedmanUrn.law s (s - j) n (s + ↑n - r)
+'FriedmanUrn.reflection_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+FriedmanUrn.killed_reflection (s j : ℤ) (hj : 2 * j > s) (n : ℕ) (r : ℤ) :
+  FriedmanUrn.killed s j n r = if 2 * r > s + ↑n then FriedmanUrn.law s j n r - FriedmanUrn.law s (s - j) n r else 0
+'FriedmanUrn.killed_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+FriedmanUrn.survival_window_count (s b w : ℤ) (d n : ℕ) (r0 : ℤ) (L : ℕ) (hs : s = b + w) (hd : b = w + ↑d) (hb : b > w)
+  (hr0 : s + ↑n ≤ 2 * r0 + 1) (hupper : ∀ k < d, w + ↑k + ↑n < r0 + ↑L) :
+  ∑ l ∈ Finset.range L, FriedmanUrn.killed s b n (r0 + ↑l + 1) =
+    ∑ k ∈ Finset.range d, FriedmanUrn.law (s - 1) (w + ↑k) n r0
+'FriedmanUrn.survival_window_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+FriedmanUrn.canonical_survival_count (b w : ℕ) (hb : w < b) (hw : 1 ≤ w) (n : ℕ) :
+  have s := b + w;
+  have m := s + n;
+  have r0 := m / 2;
+  ∑ l ∈ Finset.range (m - r0), FriedmanUrn.killed (↑s) (↑b) n (↑r0 + ↑l + 1) =
+    ∑ k ∈ Finset.range (b - w), FriedmanUrn.law (↑s - 1) (↑w + ↑k) n ↑r0
+'FriedmanUrn.canonical_survival_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+FriedmanUrn.denominator_adjacent (s : ℤ) (n : ℕ) :
+  FriedmanUrn.denominator s n * (s - 1) = FriedmanUrn.denominator (s - 1) n * (s + ↑n - 1)
+'FriedmanUrn.denominator_adjacent' depends on axioms: [propext, Quot.sound]
+FriedmanUrn.adjacent_probability (s j : ℤ) (hs : 1 < s) (n : ℕ) (r : ℤ) :
+  FriedmanUrn.probability s (j + 1) n r - FriedmanUrn.probability s j n r =
+    (↑s - 1) / (↑s + ↑n - 1) * (FriedmanUrn.probability (s - 1) j n (r - 1) - FriedmanUrn.probability (s - 1) j n r)
+'FriedmanUrn.adjacent_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+FriedmanUrn.first_moment_closed (s j : ℤ) (hs : 1 < s) (n : ℕ) :
+  FriedmanUrn.moment s j n 1 = (2 * ↑j - ↑s) * (↑s - 1) / (↑s + ↑n - 1)
+'FriedmanUrn.first_moment_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+FriedmanUrn.second_moment_closed (s j : ℤ) (hs : 2 < s) (n : ℕ) :
+  FriedmanUrn.moment s j n 2 =
+    (↑s + ↑n) / 3 + ((2 * ↑j - ↑s) ^ 2 - ↑s / 3) * (↑s - 1) * (↑s - 2) / ((↑s + ↑n - 1) * (↑s + ↑n - 2))
+'FriedmanUrn.second_moment_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+FriedmanUrn.imbalance_variance_closed (s j : ℤ) (hs : 2 < s) (n : ℕ) :
+  FriedmanUrn.imbalanceVariance s j n =
+    (↑s + ↑n) / 3 - ↑s * (↑s - 1) * (↑s - 2) / (3 * (↑s + ↑n - 1) * (↑s + ↑n - 2)) -
+      (2 * ↑j - ↑s) ^ 2 * (↑s - 1) * ↑n / ((↑s + ↑n - 1) ^ 2 * (↑s + ↑n - 2))
+'FriedmanUrn.imbalance_variance_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+FriedmanUrn.weighted_step (s j : ℤ) (n : ℕ) (g : ℤ → ℤ) :
+  ∑ k ∈ Finset.range (n + 2), g (j + ↑k) * FriedmanUrn.law s j (n + 1) (j + ↑k) =
+    ∑ k ∈ Finset.range (n + 1),
+      (g (j + ↑k) * (j + ↑k) + g (j + ↑k + 1) * (s + ↑n - (j + ↑k))) * FriedmanUrn.law s j n (j + ↑k)
+'FriedmanUrn.weighted_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+FriedmanUrn.mass_count_sum (s j : ℤ) (n : ℕ) :
+  ∑ k ∈ Finset.range (n + 1), FriedmanUrn.law s j n (j + ↑k) = FriedmanUrn.denominator s n
+'FriedmanUrn.mass_count_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+FriedmanUrn.probability_nonneg (s j : ℤ) (hs : 0 < s) (hj : 0 ≤ j) (hsj : j ≤ s) (n : ℕ) (r : ℤ) :
+  0 ≤ FriedmanUrn.probability s j n r
+'FriedmanUrn.probability_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+FriedmanUrn.probability_sum (s j : ℤ) (hs : 0 < s) (n : ℕ) :
+  ∑ k ∈ Finset.range (n + 1), FriedmanUrn.probability s j n (j + ↑k) = 1
+'FriedmanUrn.probability_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+FriedmanUrn.probability_step (s j : ℤ) (hs : 0 < s) (n : ℕ) (r : ℤ) :
+  FriedmanUrn.probability s j (n + 1) r =
+    ↑r / (↑s + ↑n) * FriedmanUrn.probability s j n r +
+      (↑s + ↑n - ↑r + 1) / (↑s + ↑n) * FriedmanUrn.probability s j n (r - 1)
+'FriedmanUrn.probability_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+FriedmanUrn.killed_probability_step (s j : ℤ) (n : ℕ) (r : ℤ) :
+  FriedmanUrn.killedProbability s j (n + 1) r =
+    if 2 * r > s + ↑n + 1 then
+      ↑r / (↑s + ↑n) * FriedmanUrn.killedProbability s j n r +
+        (↑s + ↑n - ↑r + 1) / (↑s + ↑n) * FriedmanUrn.killedProbability s j n (r - 1)
+    else 0
+'FriedmanUrn.killed_probability_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+FriedmanUrn.first_moment_count_step (s j : ℤ) (n : ℕ) :
+  FriedmanUrn.momentCount s j (n + 1) 1 = (s + ↑n - 1) * FriedmanUrn.momentCount s j n 1
+'FriedmanUrn.first_moment_count_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+FriedmanUrn.second_moment_count_step (s j : ℤ) (n : ℕ) :
+  FriedmanUrn.momentCount s j (n + 1) 2 =
+    (s + ↑n - 2) * FriedmanUrn.momentCount s j n 2 + (s + ↑n) * FriedmanUrn.denominator s n
+'FriedmanUrn.second_moment_count_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+FriedmanUrn.first_moment_step (s j : ℤ) (n : ℕ) :
+  FriedmanUrn.moment s j (n + 1) 1 = (↑s + ↑n - 1) / (↑s + ↑n) * FriedmanUrn.moment s j n 1
+'FriedmanUrn.first_moment_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+FriedmanUrn.second_moment_step (s j : ℤ) (hs : 0 < s) (n : ℕ) :
+  FriedmanUrn.moment s j (n + 1) 2 = (1 - 2 / (↑s + ↑n)) * FriedmanUrn.moment s j n 2 + 1
+'FriedmanUrn.second_moment_step' depends on axioms: [propext, Classical.choice, Quot.sound]
