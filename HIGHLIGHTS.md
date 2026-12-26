@@ -1,5 +1,15 @@
 # Recent highlights
 
+## December 26 — Complete stochastic explosion, bell-shape counterexamples, network fault windows and universal INAR paths
+
+- [Janson–Shcherbakov–Volkov complete spectral explosion classification](Probability/Janson-Shcherbakov-Volkov-Complete-Metzler-Spectral-Explosion-Classification-20261226/README.md): resolves arXiv Remark 6.2 / journal Remark 6.1 and generalizes to all finite cooperative Metzler matrices, including critical nonexplosion and reducible systems, with uniform exponential-moment lifetime bound.
+- [Simon finite-order bell-shape Conjecture 2 counterexample](Probability/Simon-Selfdecomposable-Finite-Order-Bell-Shape-Conjecture-Arbitrarily-Many-Inflections-20261226/README.md): every n≥2, fixed k(0+), arbitrarily many second-derivative sign changes, even analytic strictly decreasing spectral functions. Distinct from prior all-order bell-shape theorem.
+- [Takabe–Nakano–Wadayama regular network faults: exact all-fixed-k window](Graph-Theory/Takabe-Nakano-Wadayama-Regular-Network-Faults-Quenched-All-k-Connectivity-Critical-Window-20261226/README.md): quenched deterministic spectral/codegree host theorem and uniform-simple logarithmic-degree graph corollary for vertex and edge connectivity. Prior work in progress credited; exact priority remains unsettled.
+- [Universal near-critical INAR no-moment path limit](Probability/Gyorfi-Ispany-Pap-Varga-INAR-Universal-No-Moment-Intrinsic-Clock-Functional-Limit-20261226/README.md): proper marginal convergence alone gives stationary compound-batch immigration–death intrinsic-clock J1 convergence. Earlier restricted-moment functional theorem credited.
+- [Actual finite matching and Pearson variance identities in Lean](Verification/VanDerHofstad-VanDerHoorn-Litvak-Stegehuis-Actual-Finite-Matching-Pearson-Variance-Lean-20261226/README.md): two modules and root/independent importer 44 reports each; actual finite algebra under explicit matching-moment hypotheses, not formal CLT or erased-edge theorem.
+
+Four distinct mathematical research groupings, one finite Lean component; independent internal audits only, not external peer review or settled novelty.
+
 ## December 26 — Uniform additive MST-cost conjecture and exact high-dimensional norm monotonicity
 
 - [Janson–Sorkin Conjecture 11.1 uniform additive upper bound](Probability/Janson-Sorkin-Conjecture11-1-Uniform-Additive-MST-Cost-and-Comparison-Wave-20261226/README.md): comparison cost is at most k²+C uniformly, using the balanced-two-choice exponential moment potential; separate comparison ODE traveling wave and limiting excess. Not a traveling wave for the actual MST process or sharp C≤1.
