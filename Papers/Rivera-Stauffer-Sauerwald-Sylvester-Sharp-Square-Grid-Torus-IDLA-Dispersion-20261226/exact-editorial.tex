@@ -1,0 +1,187 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Sharp dispersion time on two-dimensional finite grids and tori}
+\author{Blake Stone}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For internal diffusion-limited aggregation on the square grid and square torus with \(n=L^2\) vertices, we prove that both sequential and parallel worst-origin expected dispersion times are of order \(n(\log n)^2\). The lower bound holds with probability tending to one for a corner start on the grid and every start on the torus. After \(n-\lfloor\sqrt n\rfloor\) sequential particles have settled, the remaining vacancies lie, with high probability, within coordinate distance \(n^{3/8}+2\) of an antipodal point. This localization reduces the lower bound to a spectral estimate for a walk killed at a small opposite square. The result answers the square-grid and square-torus case of Open Problem 1 of Rivera, Stauffer, Sauerwald and Sylvester. The argument uses classical internal-DLA continuation comparisons; no claim of priority is made.
+\end{abstract}
+
+\section{Introduction}
+In sequential internal diffusion-limited aggregation (IDLA), \(n\) independent simple random walks begin at a fixed vertex \(o\) of an \(n\)-vertex graph. Each walk runs until first encountering a vertex unoccupied by a previous particle, where it settles. Dispersion time is the largest number of steps taken by any particle. In parallel IDLA the particles are instead advanced in rounds using the corresponding collision-resolution rule. We use the definitions and stochastic comparison of \cite{RSSS}. Let \(t_{\rm seq}\) and \(t_{\rm par}\) denote the respective maximum, over starting vertices, of expected dispersion time.
+
+Open Problem 1 in \cite[Section 7.2]{RSSS} asks for the dispersion time on the two-dimensional grid and torus, conjecturing order \(n(\log n)^2\). Their Proposition 5.12 supplies a lower bound of order \(n\log n\); their Theorem 3.1 gives the upper bound of order \(n(\log n)^2\) using the worst-case hitting time. We obtain the matching lower bound using antipodal localization, followed by an exit-time estimate. The continuation comparison in the proof is a standard IDLA method originating in classical inner-bound arguments \cite{LBG}.
+
+\begin{theorem}\label{main}
+Let \(n=L^2\), with \(L\to\infty\) through the integers. On either the nearest-neighbor square grid \(\{0,\ldots,L-1\}^2\) or the square torus \(C_L^2\),
+\[
+ t_{\rm seq},t_{\rm par}=\Theta(n(\log n)^2).
+\]
+For a corner origin on the grid and every origin on the torus, the sequential maximum step count is at least \(c n(\log n)^2\) with probability tending to one, for an absolute \(c>0\).
+Moreover, after \(n-\lfloor\sqrt n\rfloor\) sequential particles have settled, all vacancies are within coordinate distance \(n^{3/8}+2\) of the opposite corner or a torus antipode, with probability tending to one.
+\end{theorem}
+
+We establish the theorem for the indicated square graph families. We do not claim a leading constant, a comparable localization theorem for every grid origin, parallel vacancy localization, or a general graph dispersion theorem.
+
+\section{Symmetric walk and Green estimates}
+Use the continuous-time walk with jump rate \(1\) along each edge; its embedded jump chain is the simple random walk of \cite{RSSS}. The generator \(Q\) is symmetric and is the sum of the two one-dimensional path or cycle generators. Write \(p_t\) for its heat kernel and take \(o=(0,0)\). Let \(a=(L-1,L-1)\) on the grid and \(a=(\lfloor L/2\rfloor,\lfloor L/2\rfloor)\) on the torus. Let \(A\) be the set of farthest one-dimensional positions from zero, one point on a path or even cycle and two adjacent points on an odd cycle. Define
+\[
+ G(x,y)=\int_0^\infty(p_t(x,y)-1/n)\,dt .
+\]
+This matrix is symmetric, has zero row and column sums, and satisfies \(QG(\cdot,y)=1/n-\delta_y\). Distances to \(A^2\) are Euclidean using ordinary or shortest cyclic coordinate distances.
+
+\begin{lemma}\label{green}
+For absolute constants \(c,C>0\) and sufficiently large \(L\),
+\[
+ |G(x,y)|\le C\log n,\qquad
+ G(o,v)-G(o,a)\ge c\,\frac{\operatorname{dist}(v,A^2)^2}{n}.
+\]
+\end{lemma}
+\begin{proof}
+On the path the eigenvalues of the negative generator are
+\(\lambda_j=2(1-\cos(\pi j/L))\), \(0\le j<L\), with counting-measure orthonormal eigenvectors \(L^{-1/2}\) at zero and
+\((2/L)^{1/2}\cos(\pi j(x+1/2)/L)\) otherwise.
+On the cycle use eigenvectors \(L^{-1/2}e^{2\pi ijx/L}\) and eigenvalues \(2(1-\cos(2\pi j/L))\). Direct substitution, including the degree-one endpoints of the path, and geometric sums verify these formulas and orthonormality. The two-dimensional product basis diagonalizes \(G\), with eigenvalues \((\lambda_j+\lambda_k)^{-1}\) except for the zero mode. With \(j'=j\) for the path and \(j'=\min(j,L-j)\) for the cycle, \(\lambda_j\ge c(j')^2/L^2\). Squared product-basis entries are at most \(4/L^2\), so
+\[
+ G(x,x)\le C\sum_{0<(j')^2+(k')^2\le 2L^2}
+ \frac1{(j')^2+(k')^2}\le C\log L.
+\]
+Indeed the number of integer lattice points in an annular shell of radius \(r\) and width one is \(O(r)\), and cyclic frequency multiplicities are bounded. Positive semidefiniteness and Cauchy--Schwarz give the off-diagonal bound.
+
+Write \(h_t(j)\) for the one-dimensional heat kernel from zero, with \(j\) the position on the path or folded cyclic distance. It is nonincreasing in \(j\). To see this, let \(d_j=h_t(j)-h_t(j+1)\). The initial differences are nonnegative. Interior differences satisfy
+\(d_j'=d_{j-1}+d_{j+1}-2d_j\). Path end equations are \(d_0'=d_1-2d_0\) and \(d_{\rm last}'=d_{\rm prev}-2d_{\rm last}\). For cycles, the first equation is \(d_0'=d_1-3d_0\), and the last is \(d_{\rm last}'=d_{\rm prev}-3d_{\rm last}\) on an even cycle or \(d_{\rm last}'=d_{\rm prev}-2d_{\rm last}\) on an odd cycle. These follow from the folded heat equations, whose far endpoint has rate two toward the center on an even cycle and rate one on an odd cycle. For all sufficiently large \(L\) the boundaries are distinct. Each difference system has nonnegative off-diagonal coefficients, and its matrix exponential preserves nonnegative vectors (shift by a scalar identity matrix before applying the exponential). Thus, if \(a_1\) is the selected farthest coordinate, \(h_t(j)\ge h_t(a_1)\), and by the product kernel \(p_t(o,v)\ge p_t(o,a)\) at every time.
+
+For a quantitative difference take \(t\in[C_0L^2,(C_0+1)L^2]\), with \(C_0\) a sufficiently large fixed constant. On the path put \(\theta_j=\pi(j+1/2)/L\) and \(\theta_a=\pi-\pi/(2L)\). Then
+\[
+ h_t(j)-h_t(a_1)=\frac2L\sum_{r=1}^{L-1}
+ e^{-\lambda_rt}\cos\frac{\pi r}{2L}
+ [\cos(r\theta_j)-\cos(r\theta_a)].
+\]
+For cycles put \(\theta_j=2\pi j/L\) and \(\theta_a=2\pi\lfloor L/2\rfloor/L\); the corresponding expansion combines frequencies \(\pm r\), with coefficient \(2/L\) except for the even Nyquist frequency, whose coefficient is \(1/L\).
+
+The first-mode coefficient is at least \(1/L\) and all others have absolute value at most \(2/L\). The Chebyshev bound
+\(\sup_{-1\le u\le1}|T_r'(u)|\le r^2\) follows from
+\(|\sin(r\theta)|\le r\sin\theta\) on \([0,\pi]\), using the integer geometric sum. Hence
+\[
+ |\cos(r\theta_j)-\cos(r\theta_a)|
+ \le r^2(\cos\theta_j-\cos\theta_a).
+\]
+Uniformly over the represented \(r\ge2\),
+\(\lambda_r-\lambda_1\ge c(r^2-1)/L^2\): use
+\(\lambda_r\ge4r^2/L^2\), \(\lambda_1\le\pi^2/L^2\) on the path, and
+\(\lambda_r\ge16r^2/L^2\), \(\lambda_1\le4\pi^2/L^2\) for folded cycle frequencies. Choose \(C_0\) so large that
+\(\sum_{r\ge2}2r^2e^{-cC_0(r^2-1)}<1/2\). The first mode dominates, giving
+\[
+ h_t(j)-h_t(a_1)\ge\frac cL(\cos\theta_j-\cos\theta_a)
+ \ge\frac c{L^3}\operatorname{dist}(j,A)^2.
+\]
+For the last inequality use
+\[
+ \cos\theta_j-\cos\theta_a
+ =2\sin\frac{\theta_a+\theta_j}{2}\sin\frac{\theta_a-\theta_j}{2}.
+\]
+Both sine factors are bounded below by a constant times \(\theta_a-\theta_j\), since \(0\le\theta_j\le\theta_a\le\pi\). On an odd cycle the folded distance deficit is the shortest distance to \(A\). The constant-mode expansion also gives \(h_t(j)\ge c/L\) everywhere in the selected time interval, by increasing \(C_0\) so that \(\sum_{r\ge1}2e^{-cC_0r^2}<1/2\). Multiplying the coordinate kernels and subtracting their antipodal product therefore gives a gap at least \(c\operatorname{dist}(v,A^2)^2/L^4\). Integrate over the interval of length \(L^2\); all remaining times contribute nonnegatively. This proves the lemma.
+\end{proof}
+
+\section{Killed IDLA and localization}
+Put \(k=\lfloor\sqrt n\rfloor\) and \(N=n-k\). Run the first \(N\) particles in a killed process: a particle stops upon first reaching a vacant vertex or first hitting \(a\), whichever is earlier; particles reaching \(a\) are discarded and \(a\) never becomes occupied. Couple this process and ordinary sequential IDLA by using the same full origin paths. By induction the ordinary occupied set contains the killed occupied set. Indeed, if a killed walk settles at \(v\) not already occupied in the ordinary aggregate, its path before \(v\) was entirely in the killed aggregate and hence in the ordinary one, so \(v\) is also its ordinary settlement vertex. If it is discarded or \(v\) is occupied already, inclusion persists.
+
+For \(v\ne a\) define
+\[
+ G^a(x,v)=\mathbb E_x\int_0^{\tau_a}1_{\{X_t=v\}}\,dt .
+\]
+The identity
+\[
+ G^a(x,v)=G(x,v)-G(x,a)-G(a,v)+G(a,a)
+\]
+follows because the right-hand side vanishes at \(a\) and solves
+\(-Qf=\delta_v\) off \(a\). Uniqueness holds by the finite Dirichlet maximum principle. The strong Markov property gives
+\(\mathbb P_x(\tau_v<\tau_a)=G^a(x,v)/G^a(v,v)\). Lemma~\ref{green} implies \(0<G^a(v,v)\le C\log n\).
+
+Among the full paths to \(a\) of \(N\) independent origin walks, let \(M\) count those that hit \(v\) first. It is a sum of independent Bernoulli variables. Equivalently, continue each settled killed walk from its settlement vertex to \(a\) using an independent path preassigned to that vertex. Preassign such mutually independent paths to all vertices, including those never used; the paths are not exposed in constructing the stopping segments. As a vertex is used for settlement at most once, the strong Markov property ensures that the assembled full origin walks are independent and have the original walk law. Explicitly, conditional on the prior full walks and the current stopping segment, the continuation assigned at a newly occupied vertex has its correct independent law. Let \(J\) count the preassigned vertex-started paths hitting \(v\) before \(a\), with the \(a\)-started path contributing zero. If \(v\) remains vacant after \(N\), no origin stopping segment ever hits \(v\); then \(M\le J\). The variable \(J\) is also a sum of independent Bernoulli variables, although it need not be independent of \(M\).
+
+Using zero column sums of \(G\),
+\begin{align*}
+ (\mathbb EM-\mathbb EJ)G^a(v,v)
+ &= (n-k)G^a(o,v)-\sum_xG^a(x,v)\\
+ &= n[G(o,v)-G(o,a)]-kG^a(o,v).
+\end{align*}
+Let \(R=n^{3/8}\). For \(\operatorname{dist}(v,A^2)\ge R\), Lemma~\ref{green} bounds the last expression below by
+\(cn^{3/4}-C\sqrt n\log n\ge c'n^{3/4}\). Consequently
+\(\Delta=\mathbb EM-\mathbb EJ\ge c''n^{3/4}/\log n\).
+Splitting at the midpoint of the two expectations and applying Hoeffding's inequality separately gives
+\[
+ \mathbb P(M\le J)\le2\exp(-\Delta^2/(2n)).
+\]
+A union bound over all vertices tends to zero. Thus, with probability tending to one, all vacant vertices in the killed aggregate, and therefore in the ordinary aggregate, lie in the square \(B\) whose two coordinate distances from \(a\) are at most \(R+2\). Indeed every coordinate of a point of \(A^2\) is at distance at most one from the corresponding coordinate of \(a\). This event depends only upon the first \(N\) trajectories.
+
+\section{Exit times of the final particles}
+Let \(\tau_B\) be the first hitting time of \(B\) by the continuous-time walk. Put \(D=V\setminus B\) and let \(\lambda>0\) be the smallest eigenvalue of \(-Q_D\), the negative generator with Dirichlet killing on \(B\). A nonnegative eigenfunction \(\phi\) with maximum one exists by the Rayleigh variational principle and replacement by absolute value, which does not increase energy. Connectivity of the original graph and nonempty \(B\) ensure positivity of \(\lambda\), without requiring \(D\) connected. Extend \(\phi\) by zero on \(B\). The killed semigroup gives
+\[
+ \mathbb E_x[\phi(X_t);\tau_B>t]=e^{-\lambda t}\phi(x),
+\]
+so \(\mathbb P_x(\tau_B>t)\ge e^{-\lambda t}\) at some maximizer \(x\).
+
+The origin \(o\) maximizes survival. Each coordinate distance from \(a\) is a nearest-neighbor continuous-time birth-and-death chain on \(\{0,\ldots,m\}\), with \(m=L-1\) for the path or \(\lfloor L/2\rfloor\) for the cycle. The rates follow directly by folding the coordinate walk, including the invisible transition at the odd-cycle far endpoint. Two copies starting in order can be coupled in order by running independently until meeting, then synchronously: before meeting, almost surely there are no simultaneous jumps and nearest-neighbor paths cannot cross. Couple the two coordinates separately. Since \(o\) has maximal coordinate distances, its distance pair remains coordinatewise above that of the walk started at any \(x\). The square \(B\) is a down-set, so
+\[
+ \mathbb P_o(\tau_B>t)\ge e^{-\lambda t}.
+\]
+
+To upper-bound \(\lambda\), let \(r\) be the maximum coordinate distance from \(a\), \(R_0=\lceil R+2\rceil\) and \(S=\lfloor L/4\rfloor\). For large \(L\), \(R_0<S\). Use the Rayleigh test function
+\[
+ f(x)=
+ \begin{cases}
+ 0&r\le R_0,\\
+ \log(r/R_0)/\log(S/R_0)&R_0<r<S,\\
+ 1&r\ge S .
+ \end{cases}
+\]
+Here \(\log(S/R_0)\ge c\log n\). Each edge changes \(r\) by at most one, and at most \(C(r+1)\) edges cross consecutive shells, on either graph. The counting-measure Dirichlet energy is exactly the sum over unordered edges, so
+\[
+ \sum_{\{x,y\}\in E}(f(x)-f(y))^2
+ \le\frac C{\log^2(S/R_0)}
+ \sum_{r=R_0}^{S-1}\frac{r+1}{r^2}
+ \le\frac C{\log n}.
+\]
+At least \(cn\) vertices have \(r\ge S\); hence \(\sum_x f(x)^2\ge cn\), and \(\lambda\le C/(n\log n)\). We obtain
+\[
+ \mathbb P_o(\tau_B>t)\ge\exp\{-Ct/(n\log n)\}.
+\]
+
+Conditional on localization after \(N\), each of the remaining \(k\) particles must hit \(B\) before settling because the occupied set only grows. Their independent full trajectories give a conditional bound
+\[
+ \mathbb P(\text{largest remaining duration}<t\mid\text{localization})
+ \le (1-e^{-Ct/(n\log n)})^k .
+\]
+Take \(t=c_0n(\log n)^2\) with \(Cc_0<1/4\). Then \(kn^{-Cc_0}\to\infty\), so the largest continuous-time duration is at least \(t\) with probability tending to one.
+
+\section{Embedded step counts and the upper bound}
+The edge-rate-one walk has total rate \(\deg(x)\in[2,4]\) for these graph families (for sufficiently large \(L\)). Conditional on the embedded chains, use independent rate-one exponential variables \(E_i\) for successive holding times \(E_i/\deg(x_i)\). Settlement indices depend only on the embedded chains. If every duration uses at most \(\lfloor t/2\rfloor\) steps, a union bound shows that the probability of any duration at least \(t\) is at most
+\[
+ n\mathbb P(\operatorname{Gamma}(\lfloor t/2\rfloor,1)\ge t)
+ \le ne^{-c_1t}=o(1).
+\]
+The last inequality follows using the exponential moment parameter \(1/2\). Combining with the duration lower bound proves the claimed step-count lower bound, and hence the expectation lower bound for the indicated origins. The stochastic domination of sequential dispersion by parallel dispersion in \cite[Theorem 4.1]{RSSS} transfers this lower bound to the parallel process.
+
+Finally the mean continuous-time hitting time of \(y\) from \(x\) is
+\(n(G(y,y)-G(x,y))\), by the Dirichlet equation for mean hitting time, and so is at most \(Cn\log n\). Each holding time has conditional mean at least \(1/4\); the mean embedded step count to hit \(y\) is thus at most four times this mean duration. The worst-case hitting time of the embedded walk is bounded by \(Cn\log n\). The upper bound of \cite[Theorem 3.1]{RSSS}, namely \(t_{\rm par},t_{\rm seq}\le C t_{\rm hit}\log n\), yields the other direction of Theorem~\ref{main}. This completes the proof.
+
+\section*{Scope and verification}
+The proof concerns square grids and square tori, answers the conjectured order in the source for these families, and uses classical continuation comparisons and standard spectral and concentration estimates. Priority beyond the cited sources remains to be established. No external peer review or full machine formalization is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{RSSS} N.~Rivera, A.~Stauffer, T.~Sauerwald, and J.~Sylvester,
+\emph{The dispersion time of random walks on finite graphs},
+arXiv:1808.09219v2 (26 November 2019).
+\url{https://arxiv.org/abs/1808.09219v2}.
+\bibitem{LBG} G.~F.~Lawler, M.~Bramson, and D.~Griffeath,
+Internal diffusion limited aggregation,
+\emph{Annals of Probability} \textbf{20} (1992), 2117--2140.
+\end{thebibliography}
+\end{document}

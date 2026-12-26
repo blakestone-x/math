@@ -1,5 +1,14 @@
 # Start here: selected mathematical results
 
+## December 26 — Exact rapid-flip spectral limits and discrete bi-Laplacian positivity
+
+- [Thiffeault rapid Robin flipping all spectral modes, signed ordering and equilibrium](Analysis/Thiffeault-Rapid-Flipping-Robin-All-Modes-Signed-Spectrum-and-Fixed-Point-20261226/README.md): exact rapid limit, strict spectral partial-sum monotonicity, alternating signs and simple moduli, long-interval limits and uniform equilibrium limit. No cooking or laboratory claim.
+- [Gregorio–Mugnolo Remark 6.2 two discrete bi-Laplacian positivity results](Graph-Theory/Gregorio-Mugnolo-BiLaplacian-Universal-Negativity-and-Degree-Counterexample-20261226/README.md): every infinite bounded-degree connected graph row contains a negative entry at any positive time, quantitative finite-exhaustion lower onset; exact natural minimum-degree onset counterexample and source-phrase caveat.
+- [Standalone square-grid/torus sharp IDLA dispersion paper](Papers/Rivera-Stauffer-Sauerwald-Sylvester-Sharp-Square-Grid-Torus-IDLA-Dispersion-20261226/README.md): six-page actual LaTeX and dual fidelity.
+- [Actual INAR all-order moment inversion and residual factorial cumulants in Lean](Verification/Gyorfi-Ispany-Pap-Varga-Actual-AllOrder-Moment-Inversion-Residual-Factorial-Cumulants-Lean-20261226/README.md): substantial portion of original moment theorem algebra, not full source-array identification or moment theorem.
+
+Two scoped research groups, one standalone consolidation and a genuine moment Lean bridge. Internal audits, no externally verified priority.
+
 ## December 26 — All-parameter generalized Petersen surrounding-cop question and fully formal canonical INAR classification
 
 - [Burgess et al. Question 1, surrounding cops](Graph-Theory/Burgess-et-al-Generalized-Petersen-Surrounding-Cops-Question1-All-Parameters-20261226/README.md): σ(GP(n,k))=4 for every n>12, k>1 and 2k<n. Exact finite congruence-pattern/attractor certificate, source upper bound credited, dual mathematical audit and checker replay.
@@ -60,7 +69,7 @@ Two new mathematical research groupings and one standalone consolidation. Indepe
 - [Standalone nine-page complete queueing instability and fluid-rate phase diagram](Papers/Sankararaman-Baccelli-Foss-Conjecture1-17-Exact-All-Load-Spectral-Fluid-Phase-Diagram-20261226/README.md): Audited all-dimensional strict instability, exact homogeneous/finite reducible speeds and directed propagation. Critical slope zero does not imply stability. Actual LaTeX/PDF and two fidelity audits; no additional discovery count.
 - [Standalone nine-page two configuration-model conjectures proof](Papers/VanDerHofstad-VanDerHoorn-Litvak-Stegehuis-Two-Configuration-Model-Conjectures-Erased-Edge-Pearson-20261226/README.md): Audited exact erased-edge exponent/log coefficient and Pearson Gaussian double-loop variance correction candidate. Source and prior credited, no accepted erratum or additional count.
 
-Two mathematical research groupings, one Lean component and two standalone consolidations. Internal audits only; no external review, settled priority or accepted erratum.
+Two mathematical research groupings, one Lean component and one standalone consolidation. Internal audits only; no external review, settled priority or accepted erratum.
 
 ## December 26 — Complete queueing phase diagram, configuration-model results, universal tree limit, stationary run-and-tumble correction
 
