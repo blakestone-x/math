@@ -1,5 +1,18 @@
 # Full research catalog — Blake Stone
 
+[Read the ranked 18-program selection](TOP-RESULTS.md) for the strongest scoped results, formalization status, prior exclusions and immutable links.
+
+## December 26 — FIGARCH stationarity threshold, exact greedy random-walk law, actual sumfree Lean and two standalone papers
+
+- [FIGARCH disorder-pinning threshold and entropy ordering](Probability/Douc-Roueff-Soulier-FIGARCH-Entropy-Pinning-Universal-Threshold-20261226/README.md): Strict entropy monotonicity, sharp universal existence over nondegenerate unit second-moment innovations iff d≥1/2, explicit bounded weak-disorder nonexistence d<1/2, canonical symmetric √n Brownian obstruction. Prior pinning results credited; no individual-law lower-d classification.
+- [Exact greedy random-walk overhead on odd complete graphs](Probability/Orenshtein-Shinkar-Greedy-Random-Walk-Odd-Clique-Exact-Overhead-Law-20261226/README.md): 2014 Remark2.3 sharp Θ(n) overhead, explicit limiting CDF and all moments via independent transition circuits and marked Poisson convergence. Even order and unrestricted all-n Conj4.2 not claimed.
+- [Full actual greedy strict sumfree density-gap theorem in Lean](Verification/VanBerkel-Bosma-Actual-Greedy-Seed-to-Uniform-Density-Gap-Lean-20261226/README.md): Actual greedy set predicate, positive increasing seeds, exact restricted sums and forbidden band, uniform upper density ε-bound all integer windows. Root 66 reports and independent 33 standard-only; no density existence, optimum, or periodicity.
+- [Standalone paper: finite-variance record statistics for random-walk bridges](Papers/Godreche-Majumdar-Schehr-Finite-Variance-Bridge-Record-Universality-20261226/README.md): 8-page self-contained LaTeX + PDF and BibTeX, two fidelity cold audits, no separate discovery count or external submission.
+- [Standalone paper: when aggregation exhausts convex order](Papers/Mao-Wang-Wang-Aggregation-Equality-Local-Criterion-Bounded-Density-Smooth-Obstruction-20261226/README.md): 7-page self-contained LaTeX and PDF with three claims, prior WPY, PWW and fusion credit. Two fidelity cold audits; no separate discovery count or external submission.
+
+Two mathematical research programs, one full actual Lean formalization and two consolidated manuscripts (not additional discovery counts). Internal audits only, priority provisional.
+
+
 ## December 26 — Exact record-bridge universality, convex-order aggregation criterion, hyperbolic perimeter disproof and density-gap Lean
 
 - [Smoothness alone cannot ensure full convex-order aggregation equality](Probability/Mao-Wang-Wang-Smooth-Density-All-n-Aggregation-Equality-Counterexample-20261226/README.md): One fixed C∞ strictly log-concave bounded law fails full aggregation equality for every finite n. Prior conditional-tail obstruction credited; source insufficiently specified smoothness, so stronger endpoint-positive conditions not refuted.

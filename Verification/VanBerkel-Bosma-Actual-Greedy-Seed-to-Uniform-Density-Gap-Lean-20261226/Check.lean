@@ -1,0 +1,67 @@
+import GreedyDensity
+#check GreedySumfree.window_step
+#print axioms GreedySumfree.window_step
+#check GreedySumfree.window_shift
+#print axioms GreedySumfree.window_shift
+#check GreedySumfree.clique_sum
+#print axioms GreedySumfree.clique_sum
+#check GreedySumfree.clique_window
+#print axioms GreedySumfree.clique_window
+#check GreedySumfree.difference_binary
+#print axioms GreedySumfree.difference_binary
+#check GreedySumfree.clique_swap_pointwise
+#print axioms GreedySumfree.clique_swap_pointwise
+#check GreedySumfree.clique_swap_window
+#print axioms GreedySumfree.clique_swap_window
+#check GreedySumfree.shift_clique
+#print axioms GreedySumfree.shift_clique
+#check GreedySumfree.shift_cost_bound
+#print axioms GreedySumfree.shift_cost_bound
+#check GreedySumfree.forbidden_band_swap
+#print axioms GreedySumfree.forbidden_band_swap
+#check GreedySumfree.H_triangle
+#print axioms GreedySumfree.H_triangle
+#check GreedySumfree.H_forbidden_lower
+#print axioms GreedySumfree.H_forbidden_lower
+#check GreedySumfree.finite_window_two_shift_gap
+#print axioms GreedySumfree.finite_window_two_shift_gap
+#check GreedySumfree.finite_window_three_shift_gap
+#print axioms GreedySumfree.finite_window_three_shift_gap
+#check GreedySumfree.finite_window_general_bound
+#print axioms GreedySumfree.finite_window_general_bound
+#check GreedySumfree.finite_window_historical_gap
+#print axioms GreedySumfree.finite_window_historical_gap
+#check GreedySumfree.finite_window_three_seed_exception
+#print axioms GreedySumfree.finite_window_three_seed_exception
+#check GreedySumfree.actual_greedy_density_bounds
+#print axioms GreedySumfree.actual_greedy_density_bounds
+#check GreedySumfree.historical_strict_density_gap
+#print axioms GreedySumfree.historical_strict_density_gap
+#check GreedySumfree.density_mono
+#print axioms GreedySumfree.density_mono
+#check GreedySumfree.finite_window_implies_density
+#print axioms GreedySumfree.finite_window_implies_density
+#check GreedySumfree.seed_sum_strong
+#print axioms GreedySumfree.seed_sum_strong
+#check GreedySumfree.actual_greedy_all_window_bounds
+#print axioms GreedySumfree.actual_greedy_all_window_bounds
+#check GreedySumfree.actual_greedy_forbidden_band
+#print axioms GreedySumfree.actual_greedy_forbidden_band
+#check GreedySumfree.remove_prefix_bound
+#print axioms GreedySumfree.remove_prefix_bound
+#check GreedySumfree.strict_mono_increment
+#print axioms GreedySumfree.strict_mono_increment
+#check GreedySumfree.seed_sum_lower
+#print axioms GreedySumfree.seed_sum_lower
+#check GreedySumfree.seed_sum_band
+#print axioms GreedySumfree.seed_sum_band
+#check GreedySumfree.seed_min_sum
+#print axioms GreedySumfree.seed_min_sum
+#check GreedySumfree.forced_initial_block
+#print axioms GreedySumfree.forced_initial_block
+#check GreedySumfree.tail_binary
+#print axioms GreedySumfree.tail_binary
+#check GreedySumfree.tail_forbidden_from_prefix
+#print axioms GreedySumfree.tail_forbidden_from_prefix
+#check GreedySumfree.restricted_consecutive_sums
+#print axioms GreedySumfree.restricted_consecutive_sums
