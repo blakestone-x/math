@@ -1,0 +1,78 @@
+import ThermostatFinite
+
+#check ThermostatFinite.sign_abs
+#print axioms ThermostatFinite.sign_abs
+#check ThermostatFinite.masses_nonneg
+#print axioms ThermostatFinite.masses_nonneg
+#check ThermostatFinite.amplitude_mul
+#print axioms ThermostatFinite.amplitude_mul
+#check ThermostatFinite.decay_bounds
+#print axioms ThermostatFinite.decay_bounds
+#check ThermostatFinite.decay_difference
+#print axioms ThermostatFinite.decay_difference
+#check ThermostatFinite.advance_bounds
+#print axioms ThermostatFinite.advance_bounds
+#check ThermostatFinite.signed_advance_bounds
+#print axioms ThermostatFinite.signed_advance_bounds
+#check ThermostatFinite.sensor_difference
+#print axioms ThermostatFinite.sensor_difference
+#check ThermostatFinite.sensor_interval_bounds
+#print axioms ThermostatFinite.sensor_interval_bounds
+#check ThermostatFinite.sensor_zero
+#print axioms ThermostatFinite.sensor_zero
+#check ThermostatFinite.sensor_continuous
+#print axioms ThermostatFinite.sensor_continuous
+#check ThermostatFinite.sensor_strict
+#print axioms ThermostatFinite.sensor_strict
+#check ThermostatFinite.hit_exists_unique
+#print axioms ThermostatFinite.hit_exists_unique
+#check ThermostatFinite.hit_bounds
+#print axioms ThermostatFinite.hit_bounds
+#check ThermostatFinite.endpoint_preserves_box
+#print axioms ThermostatFinite.endpoint_preserves_box
+#check ThermostatFinite.sensor_state_difference
+#print axioms ThermostatFinite.sensor_state_difference
+#check ThermostatFinite.endpoint_state_difference
+#print axioms ThermostatFinite.endpoint_state_difference
+#check ThermostatFinite.endpoint_ordered_contract
+#print axioms ThermostatFinite.endpoint_ordered_contract
+#check ThermostatFinite.endpoint_contract
+#print axioms ThermostatFinite.endpoint_contract
+#check ThermostatFinite.contraction_factor
+#print axioms ThermostatFinite.contraction_factor
+#check ThermostatFinite.halfSwitch_exists_unique
+#print axioms ThermostatFinite.halfSwitch_exists_unique
+#check ThermostatFinite.halfSwitch_box
+#print axioms ThermostatFinite.halfSwitch_box
+#check ThermostatFinite.actual_halfSwitch_contraction
+#print axioms ThermostatFinite.actual_halfSwitch_contraction
+#check ThermostatFinite.symmetricStart_box
+#print axioms ThermostatFinite.symmetricStart_box
+#check ThermostatFinite.symmetric_endpoint
+#print axioms ThermostatFinite.symmetric_endpoint
+#check ThermostatFinite.symmetric_sensor
+#print axioms ThermostatFinite.symmetric_sensor
+#check ThermostatFinite.cycleGap_continuous
+#print axioms ThermostatFinite.cycleGap_continuous
+#check ThermostatFinite.cycleGap_root
+#print axioms ThermostatFinite.cycleGap_root
+#check ThermostatFinite.l1_nonneg
+#print axioms ThermostatFinite.l1_nonneg
+#check ThermostatFinite.l1_eq_zero
+#print axioms ThermostatFinite.l1_eq_zero
+#check ThermostatFinite.unique_symmetric_cycle
+#print axioms ThermostatFinite.unique_symmetric_cycle
+#check ThermostatFinite.halfSwitch_iterate_bound
+#print axioms ThermostatFinite.halfSwitch_iterate_bound
+#check ThermostatFinite.sign_mul_abs
+#print axioms ThermostatFinite.sign_mul_abs
+#check ThermostatFinite.cycleGap_signed_formula
+#print axioms ThermostatFinite.cycleGap_signed_formula
+#check ThermostatFinite.symmetric_start_fixed
+#print axioms ThermostatFinite.symmetric_start_fixed
+#check ThermostatFinite.cycleGap_root_unique
+#print axioms ThermostatFinite.cycleGap_root_unique
+#check ThermostatFinite.ordered_hit_Lipschitz
+#print axioms ThermostatFinite.ordered_hit_Lipschitz
+#check ThermostatFinite.hit_Lipschitz
+#print axioms ThermostatFinite.hit_Lipschitz
