@@ -5,3 +5,8 @@
 Explicit binary parity-code support for odd n≥7 and finite nonlinear n5 support gives the missing global cosine deformation to one-uniform endpoint in the source phase ansatz. Signed coordinates exactly scale cos(πτ/2), orientation preserved until endpoint. Preferred companion improves n5 endpoint to level3 and shows same parity family for all n≥6; all n≥5 admit level3 endpoint. Source all-n construction/even existence already prior; n3 excluded, no experimental or minimal physical-resource claim.
 
 [Proof](manuscript.md) · [PDF](paper.pdf) · [Independent audit](independent-audit.md) · [Director audit](director-audit.md) · [Uniform level3 endpoint](uniform-level3-endpoint/README.md) · [Local Jacobian](local-control/README.md) · [Source](https://arxiv.org/abs/2607.16020v2)
+
+## Further exact results
+
+- [Sharp global radius and continuous full attainable interval](../Pauwels-Gisin-EJM-Sharp-Maximum-Continuous-Radius-Interval-20261226/README.md)
+- [All-n actual finite cosine and orbit algebra in Lean](../../Verification/Pauwels-Gisin-EJM-All-n-Actual-Finite-Signed-Cosine-Parity-Code-Orbit-Lean-20261226/README.md)

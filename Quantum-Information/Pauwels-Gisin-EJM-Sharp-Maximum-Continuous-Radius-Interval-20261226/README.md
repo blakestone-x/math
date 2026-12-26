@@ -1,0 +1,7 @@
+# Sharp maximum and continuous radius interval for regular tetrahedral Pauli-orbit measurements
+
+**Status:** Odd, even and continuous interval proofs independently internally audited. Priority provisional; no external review or physical validation.
+
+Sharp R_n=√3 binom(2⌊n/2⌋,⌊n/2⌋)/2^(2⌊n/2⌋) for every n≥4 (and n2 prior), together with even and continuous-range companions. For odd n≥5 majority-support extremizer attains polynomial-order √(6/(πn)) rather than the original explicit exponential-small radius. n3 exact maximum open. Fixed real-phase ansatz; no general measurement, finite-level or hardware resource claim.
+
+[Proof](manuscript.md) · [PDF](paper.pdf) · [Director audit](director-audit.md) · [Independent audit](independent-audit.md) · [Even tie layers](even-tie-layer/README.md) · [Continuous interval](continuous-range/README.md) · [Source](https://arxiv.org/abs/2607.16020v2)
