@@ -1,5 +1,15 @@
 # Chronological release index
 
+## December 26 — Exact thermal weak scaling and reinforcement counterexamples, explicit INAR source disproof in Lean
+
+- [Partial-swap sharp weak-collision criteria and temperature crossover](Quantum-Information/Cusumano-Partial-Swap-Sharp-Weak-Collision-Quadratic-Quartic-Temperature-Crossover-20261226/README.md): quadratic at faithful nontracial bath, quartic at tracial; high-temperature crossover, persistent global mutual information despite local equilibrium.
+- [Exact thin-cone Robin asymptotics](Analysis/Laugesen-Robin-Thin-Cones-Exact-Two-Sided-Asymptotics-20261226/README.md): matching limits for both signs, all fixed d≥2, explicit calibrations; precise disk versus thin-triangle crossing α_c≈21.29973. Companion to prior Conjecture D disproof, not global optimality.
+- [Strong-dissipation depolarizing bath relaxation-scale obstruction](Quantum-Information/Ramirez-Bolanos-Depolarizing-Heat-Bath-Relaxation-Scale-Nonuniversality-20261226/README.md): two-mode finite-T exact counterexample to single-rate calibration with uniform 1/8 trace-norm gap. Not fixed-time disproof.
+- [Trace-reinforced ants positivity clause counterexample](Probability/Kious-Mailler-Schapira-Trace-Ants-Positivity-Clause-Counterexample-20261226/README.md): exact terminal-block reduction and path-plus-triangle examples; deterministic-limit existence remains open.
+- [Actual doubled-Poisson source-conjecture counterexample in Lean](Verification/Gyorfi-Ispany-Pap-Varga-Actual-Doubled-Poisson-INAR-Counterexample-Lean-20261226/README.md): genuine compound-Poisson law with positive second and zero first coefficient; full DSD equivalence and explicit nonattainability.
+
+Two distinct newly scoped programs (relaxation-scale and reinforced positivity) plus two substantial existing-program companions and one Lean component. Internal audits; not externally accepted, confirmed priority, or experimental validation.
+
 ## December 26 — Sharp 2D IDLA dispersion, weak thermal factorization, Robin counterexamples and complete INAR DSD equivalence in Lean
 
 - [Rivera–Stauffer–Sauerwald–Sylvester Open Problem 1](Probability/Rivera-Stauffer-Sauerwald-Sylvester-Sharp-2D-IDLA-Dispersion-Open-Problem1-20261226/README.md): exact order n log² n of sequential and parallel dispersion on square grid (worst origin) and torus (every origin); quantitative antipodal hole localization and survival tail.
