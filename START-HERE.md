@@ -1,5 +1,15 @@
 # Start here: selected mathematical results
 
+## December 26 — Tropical inverse geometry, sharp neutral-delay stability, and random-walk network growth
+
+- [Neutral delay: sharp stability threshold and counterexamples](Analysis/Berezansky-Braverman-Gopalsamy-Neutral-Delay-Sharp-Robust-Stability-Threshold-20261226/README.md): Sharp robust threshold 1/2; explicit source counterexamples; exact bounded-delay critical fixed-sign stability, arbitrary-sign nondecay and Question 6(4).
+- [Tropical phylogenetic medians: complete inverse classification](Geometry/Lin-Yoshida-Tropical-FermatWeber-Essential-Unique-Median-Matroid-Inverse-Classification-20261226/README.md): Three distinct essential binary trees refute the intended star-only restriction; all prescribed target ultrametrics and loopless matroid Bergman fans of rank at least three, with sharp global stability and low-rank classification. Prior nonessential example credited.
+- [Tropical PCA: no optimal segment need contain a median](Geometry/Page-Yoshida-Zhang-Tropical-PCA-Conjecture3-6-Exact-NonNested-Optimum-20261226/README.md): Exact five-tree, four-leaf counterexample to Conjecture 3.6; fit cost 2 unrestricted vs 3 constrained to contain the unique median.
+- [Size-biased random-walk graph growth](Probability/Bloem-Reddy-Orbanz-RWSB-Parity-Marginal-Degree-Tails-Seed-Influence-20261226/README.md): Exact odd/even return-hypothesis classification, false walk-independent degree marginal, robust empirical power tails, persistent star/path seed separation. Conditional theorem itself retained.
+- [Inscribed polytopes: volume/surface separation with d+2 vertices](Geometry/Donahue-Hoehner-Li-HighDimensional-Volume-Surface-Separation-dPlus2-Lp-Phase-20261226/README.md): Explicit dimensions 4 and at least 6, and Lp phase among orthogonal regular simplex pairs; earlier dimension-three disproof credited, no global surface optimum claim.
+
+Five scoped research groupings, independently audited internally; priority provisional and no external peer review.
+
 ## December 26 — Cyclic polytope geometry, Brownian hull multiscale law and convex eigenvalue counterexample
 
 - [Horváth–Lángi cyclic volume, local Property Z and symmetry](Geometry/Horvath-Langi-Cyclic-Polytope-Exact-Even-Dimension-Maximum-PropertyZ-Dihedral-Class-20261226/README.md): Exact cyclic optimum and all d+3 comparison in even d≥4; local classification and dihedral amplitude family with corrected rigidity. Prior global d4 credited.

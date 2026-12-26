@@ -1,0 +1,11 @@
+# Independent cold mathematical PASS: RWSB seed influence
+
+Exact source: Bloem-Reddy-Orbanz-RWSB-Seed-Influence-OpenQuestionA-All-Walk-Laws-Uniform-Star-Path-TotalVariation-Separation-Review-20261226.md, 11932 bytes, replay SHA256 ebfd9cdf5855cebf97ebc914d0ffa0ea28f32f89a59cb10c77044536a1bbe1ef. No edits.
+
+The source is the same size-biased multigraph Algorithm1 already independently read in full arXiv1612.06404v2. Its conclusion §6 question1 asks persistent seed influence, and the manuscript gives exact final JRSS B question(a) cross-reference. Prior PA seed influence and maximum-degree statistic credited explicitly. I did not independently settle final-version accessibility or exhaustive priority; mathematical scope is exact.
+
+Reconstructed proof: stationarity of mixed powers of reversible walk under size-biased start gives first endpoint probability d/(2t), second βd/(2t), overlap βdQvv/(2t). Thus EΔ=(2−α)d/(2t), Δ²≤2Δ. Seed absolute edge count m correct. Center d normalized by B1(m,t) martingale mean m and L² increments ≤2am B1(m,t)/(t B1(m,t+1)²), summation at most Cm independently of t and α since a≥1/2. Chebyshev gives star false-negative probability O(m^-1).
+
+For any d≥1 integer, rising factorial identity verified via ratios Fp(d+1)/Fp(d)=(d+p)/d; second difference p(p−1)Fp(d)/[d(d+1)]. Hence exact recurrence (7) with correction βp(p−1)Qvv Fp(d)/(2t(d+1)). Ratio to F_{p−1}=(d+p−1)/(d+1)≤p. Uniform product comparability Bp(s,t)~(t/s)^{pa} follows harmonic error and summable quadratic correction uniformly a∈[1/2,1). Conditional birth-time history moments valid; normalize p recurrence and use previous order, sum (s/u)^a/u≤3. Path original degrees≤2, newborn=1. Therefore normalized expected fourth-degree sum ≤C[(m+1)+Σ_{s>m}(m/s)^{4a}]≤Cm, and Markov at threshold (m/2)^4 gives false-positive O(m^-3). This is a label-invariant statistic of the actual multigraph; TV lower 1−C/m follows. Uniform common α and arbitrary distinct P_S,P_L valid as constants use only stationarity and jump bound. Common fixed P produces unlabeled homogeneous absolute-time Markov kernel, so TV nonincreasing as claimed even though kernel changes with t; different P no monotonicity claimed. α=1 prior and all-pair identifiability not claimed.
+
+No mathematical gap found. Mathematical PASS, not an external or originality verification.

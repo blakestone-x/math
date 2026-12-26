@@ -1,5 +1,15 @@
 # Research catalog — Blake Stone
 
+## December 26 — Tropical inverse geometry, sharp neutral-delay stability, and random-walk network growth
+
+- [Neutral delay: sharp stability threshold and counterexamples](Analysis/Berezansky-Braverman-Gopalsamy-Neutral-Delay-Sharp-Robust-Stability-Threshold-20261226/README.md): Sharp robust threshold 1/2; explicit source counterexamples; exact bounded-delay critical fixed-sign stability, arbitrary-sign nondecay and Question 6(4).
+- [Tropical phylogenetic medians: complete inverse classification](Geometry/Lin-Yoshida-Tropical-FermatWeber-Essential-Unique-Median-Matroid-Inverse-Classification-20261226/README.md): Three distinct essential binary trees refute the intended star-only restriction; all prescribed target ultrametrics and loopless matroid Bergman fans of rank at least three, with sharp global stability and low-rank classification. Prior nonessential example credited.
+- [Tropical PCA: no optimal segment need contain a median](Geometry/Page-Yoshida-Zhang-Tropical-PCA-Conjecture3-6-Exact-NonNested-Optimum-20261226/README.md): Exact five-tree, four-leaf counterexample to Conjecture 3.6; fit cost 2 unrestricted vs 3 constrained to contain the unique median.
+- [Size-biased random-walk graph growth](Probability/Bloem-Reddy-Orbanz-RWSB-Parity-Marginal-Degree-Tails-Seed-Influence-20261226/README.md): Exact odd/even return-hypothesis classification, false walk-independent degree marginal, robust empirical power tails, persistent star/path seed separation. Conditional theorem itself retained.
+- [Inscribed polytopes: volume/surface separation with d+2 vertices](Geometry/Donahue-Hoehner-Li-HighDimensional-Volume-Surface-Separation-dPlus2-Lp-Phase-20261226/README.md): Explicit dimensions 4 and at least 6, and Lp phase among orthogonal regular simplex pairs; earlier dimension-three disproof credited, no global surface optimum claim.
+
+Five scoped research groupings, independently audited internally; priority provisional and no external peer review.
+
 ## [All scaling limits of critical Derrida–Retaux survival · 26 December 2026](Breakthrough-Mission/2026-12-26-survival-limits/README.md)
 
 Proposed classification for arbitrary critical integer inputs of fixed arity. Survival over time windows recovers a weighted distribution of starting sizes. One law realizes every admissible limit along subsequences. Bursts of masses uᵢ at distinct positive times rᵢ can form the entire singular part exactly when ∑ rᵢuᵢ ≤ 1. [Paper](Breakthrough-Mission/2026-12-26-survival-limits/classification.pdf) · [Proof and sharpness](Breakthrough-Mission/2026-12-26-survival-limits/classification.md) · [Earlier power-law result and priority correction](Breakthrough-Mission/2026-12-26-stable-DR/README.md) · [Research record](Breakthrough-Mission/CURRENT.md)

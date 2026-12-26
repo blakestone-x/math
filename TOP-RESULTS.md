@@ -375,3 +375,14 @@
 **175. Pinsky mixed D–N principal eigenvalue: convex enlargement counterexamples.** Every dimension d≥2 with strictly convex smooth obstacle and outer domain; arbitrary small positive outward bump increases eigenvalue. [Proof and audits](Analysis/Pinsky-Mixed-Dirichlet-Neumann-Convex-Domain-Expansion-Counterexample-20261226/README.md).
 
 **176. Three-patch Lotka–Volterra cycle balance conjecture counterexample.** Positive coexistence equilibrium with positive real linearized eigenvalue under strict weak competition. [Proof and audits](Applied-Mathematics/Chen-Shi-Shuai-Wu-Lotka-Volterra-CycleBalance-Removal-Counterexamples-20261226/README.md).
+
+
+**177. Neutral delay: sharp stability threshold and counterexamples.** Sharp robust threshold 1/2; explicit source counterexamples; exact bounded-delay critical fixed-sign stability, arbitrary-sign nondecay and Question 6(4). [Proof and audits](Analysis/Berezansky-Braverman-Gopalsamy-Neutral-Delay-Sharp-Robust-Stability-Threshold-20261226/README.md).
+
+**178. Tropical phylogenetic medians: complete inverse classification.** Three distinct essential binary trees refute the intended star-only restriction; all prescribed target ultrametrics and loopless matroid Bergman fans of rank at least three, with sharp global stability and low-rank classification. Prior nonessential example credited. [Proof and audits](Geometry/Lin-Yoshida-Tropical-FermatWeber-Essential-Unique-Median-Matroid-Inverse-Classification-20261226/README.md).
+
+**179. Tropical PCA: no optimal segment need contain a median.** Exact five-tree, four-leaf counterexample to Conjecture 3.6; fit cost 2 unrestricted vs 3 constrained to contain the unique median. [Proof and audits](Geometry/Page-Yoshida-Zhang-Tropical-PCA-Conjecture3-6-Exact-NonNested-Optimum-20261226/README.md).
+
+**180. Size-biased random-walk graph growth.** Exact odd/even return-hypothesis classification, false walk-independent degree marginal, robust empirical power tails, persistent star/path seed separation. Conditional theorem itself retained. [Proof and audits](Probability/Bloem-Reddy-Orbanz-RWSB-Parity-Marginal-Degree-Tails-Seed-Influence-20261226/README.md).
+
+**181. Inscribed polytopes: volume/surface separation with d+2 vertices.** Explicit dimensions 4 and at least 6, and Lp phase among orthogonal regular simplex pairs; earlier dimension-three disproof credited, no global surface optimum claim. [Proof and audits](Geometry/Donahue-Hoehner-Li-HighDimensional-Volume-Surface-Separation-dPlus2-Lp-Phase-20261226/README.md).

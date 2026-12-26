@@ -1,0 +1,7 @@
+# Size-biased random-walk graph growth: return obstruction, degree tails, seed influence
+
+**Status:** Internally mathematical-audit passed on the three stated manuscripts, with independently reconstructed proofs; prior-art status provisional, no accepted erratum or external peer review.
+
+For the size-biased starting law RWSB in Bloem-Reddy–Orbanz (2018), the negligible return hypothesis fails on an edge seed whenever the walk-length distribution has positive even mass. The conditional theorem is not itself false; the claimed walk-independent limiting marginal is contradicted. Uniform annealed power-tail order remains valid for every walk law. Two companions give almost-sure empirical tail order and persistent seed influence, in the form of asymptotic total-variation separation for suitable star and path seeds. These statements do not claim exact limiting degree constants, all seed pairs, or the separate RWU model.
+
+[Main proof](manuscript.md) · [PDF](paper.pdf) · [Empirical tail companion](empirical.md) · [PDF](empirical.pdf) · [Seed influence companion](seed-influence.md) · [PDF](seed-influence.pdf) · [Main mathematical audit](energy-audit.md) · [Main and empirical audit](geometry-audit.md) · [Seed audit 1](seed-geometry-audit.md) · [Seed audit 2](seed-probability-audit.md) · [Prior and mathematical audit](prior-audit.md) · [Priority screen](priority-screen.md) · [Checksums](SHA256SUMS)
