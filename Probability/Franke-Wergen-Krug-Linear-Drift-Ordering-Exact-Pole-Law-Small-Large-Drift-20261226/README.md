@@ -5,3 +5,7 @@ For every fixed positive drift and every atomless distribution, exact exponentia
 ## Exact fixed drift and limiting laws
 
 [Proof](main.md) · [PDF](main.pdf) · [formal-audit](formal-audit.md) · [geometry-audit](geometry-audit.md). Independent internal mathematical audits passed; external priority provisional.
+
+## Microscopic drift: scalar free energy, peak dwelling and uniform prefactor
+
+[Proof](microscopic.md) · [PDF](microscopic.pdf) · [microscopic-formal-audit](microscopic-formal-audit.md) · [microscopic-energy-audit](microscopic-energy-audit.md). Independent internal mathematical audits passed; external priority provisional.

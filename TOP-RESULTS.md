@@ -1,4 +1,4 @@
-# One hundred and fifty-five research programs worth reading first
+# One hundred and fifty-nine research programs worth reading first
 
 **Priority correction, December 26:** The fixed-radius labelled Euclidean RGG theorem and cube refutation are independently rediscovered, not first solutions; see [earlier Evidence Press candidate (October 27, 2026)](https://doi.org/10.5281/zenodo.23686157) with stronger linear remainder, and [revised proof packet](Probability/Vippathalla-Coon-Badiu-Random-Geometric-Graph-Entropy-All-Fixed-Radii-Exact-Universal-Region-20261226/README.md). The structural/unlabelled coefficient remains a distinct candidate; their stated limitations leave this open.
 
@@ -328,3 +328,12 @@
 **154. Linear-drift ordering probability: exact pole law.** Every atomless distribution, exact fixed-drift exponential rate and polynomial multiplicity, sharp small-drift density bound, universal joint large-drift law. Not all single-record rates. [Proof and audits](Probability/Franke-Wergen-Krug-Linear-Drift-Ordering-Exact-Pole-Law-Small-Large-Drift-20261226/README.md).
 
 **155. Dense copying graph: exact heavier edge-count tail.** Exact upper and lower double-log survival exponents, upper half heuristic, no density claim. Dey fluctuation theorem credited. [Proof and audits](Probability/Bhat-Krapivsky-Lambiotte-Redner-Dense-Copying-Graph-Exact-Edge-Tail-Exponents-20261226/README.md).
+
+
+**156. Doldo–Pender second critical update period.** Exact unique swapped branch, certified source numerical threshold, supercritical local symmetry breaking activating third queue. No global basin claim. [Proof and audits](Applied-Mathematics/Doldo-Pender-Three-Queue-Second-Critical-Exact-Floquet-Symmetry-Breaking-20261226/README.md).
+
+**157. First-passage resetting gas aging and stationary laws.** Exact critical marked two-time law, fixed-N regular variation, full-vector Gaussian mixture total variation, corrected squared correlation 1/9 (not accepted erratum). [Proof and audits](Probability/Biroli-Majumdar-Schehr-First-Passage-Resetting-Gas-Critical-Aging-Stationary-HeavyTails-20261226/README.md).
+
+**158. Heterogeneous join-shortest-queue geometric prefactors.** Exact absolute normalization of known tilt profile, periodic conditional shape and exponential error; all fixed k and heterogeneous service rates. [Proof and audits](Probability/Kobayashi-Sakuma-Miyazawa-Heterogeneous-JSQ-Exact-Geometric-Prefactors-Periodic-Shape-20261226/README.md).
+
+**159. Unknown-speckle imaging: full covariance identifies the intermediate annulus.** Exact ideal nested-support identifiability and singular cross-block recovery, prior square-root compression credited. No experimental or noisy-device validation. [Proof and audits](Applied-Mathematics/Idier-Nested-Speckle-Full-Covariance-Intermediate-Annulus-Exact-Identification-20261226/README.md).

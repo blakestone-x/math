@@ -1,5 +1,14 @@
 # Research catalog — Blake Stone
 
+## December 26 — Dense clique tails and microscopic record-ordering phase transition
+
+- [Doldo–Pender second critical update period](Applied-Mathematics/Doldo-Pender-Three-Queue-Second-Critical-Exact-Floquet-Symmetry-Breaking-20261226/README.md): Exact unique swapped branch, certified source numerical threshold, supercritical local symmetry breaking activating third queue. No global basin claim.
+- [First-passage resetting gas aging and stationary laws](Probability/Biroli-Majumdar-Schehr-First-Passage-Resetting-Gas-Critical-Aging-Stationary-HeavyTails-20261226/README.md): Exact critical marked two-time law, fixed-N regular variation, full-vector Gaussian mixture total variation, corrected squared correlation 1/9 (not accepted erratum).
+- [Heterogeneous join-shortest-queue geometric prefactors](Probability/Kobayashi-Sakuma-Miyazawa-Heterogeneous-JSQ-Exact-Geometric-Prefactors-Periodic-Shape-20261226/README.md): Exact absolute normalization of known tilt profile, periodic conditional shape and exponential error; all fixed k and heterogeneous service rates.
+- [Unknown-speckle imaging: full covariance identifies the intermediate annulus](Applied-Mathematics/Idier-Nested-Speckle-Full-Covariance-Intermediate-Annulus-Exact-Identification-20261226/README.md): Exact ideal nested-support identifiability and singular cross-block recovery, prior square-root compression credited. No experimental or noisy-device validation.
+- [Dense copying graph all fixed cliques](Probability/Bhat-Krapivsky-Lambiotte-Redner-Dense-Copying-Graph-Exact-Edge-Tail-Exponents-20261226/all-cliques.md): Sharp two logarithmic survival exponents for every fixed clique and all dense transitions with positive parent-link probability, prior limiting-law transfer credited.
+- [Microscopic linear-drift ordering](Probability/Franke-Wergen-Krug-Linear-Drift-Ordering-Exact-Pole-Law-Small-Large-Drift-20261226/microscopic.md): Explicit scalar calibrated free energy, peak-dwelling transition and exact uniform-density prefactor.
+
 ## December 26 — Network controllability obstruction, linear-trend ordering laws and copying-graph tail correction
 
 - [Fixed-fraction network controllability obstruction](Applied-Mathematics/Bof-Baggio-Zampieri-Fixed-Fraction-Network-Controllability-Negative-Sharp-Spectral-Exponent-20261226/README.md): Actual weighted symmetric and asymmetric lazy ER, uniform over all actuator sets and horizons. Negative fixed-percentage result and sharp deterministic spectral exponent; no random rate lower.
