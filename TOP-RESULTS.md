@@ -1,4 +1,4 @@
-# Ninety-one research programs worth reading first
+# Ninety-five research programs worth reading first
 
 **December 26, 2026 — updated selection; older source links pinned to immutable snapshots, newest AG links to this release.** Ranked by breadth, established source importance, exactness and verification, not by commit date. A program can contain multiple papers or companion results; this is not a count of novel conjecture resolutions. All entries have repository-documented internal audits. Human peer review and priority remain provisional. Lean scope is stated separately.
 
@@ -192,3 +192,11 @@
 
 **91. Restricted energy control: geometric permutahedron and vanishing entropy production.** Exact ordinary reachability and arbitrarily small entropy production from uniform initial distribution for common symmetric all-pair gap bound and independently switchable activities, iff target is strictly inside geometric permutahedron. Boundary not finite-time reachable. Exact amplitude infimum; no arbitrary starting state/asymmetric controls or hardware claim. [Proofs and audit receipts](Mathematical-Physics/Kolchinsky-Wolpert-Symmetric-Bounded-Energy-Control-Geometric-Permutahedron-Exact-Reachability-20261226/README.md).
 
+
+**92. Clique-factor blow-up spectra: universal semigroup realization.** Exact all additive submonoids for every clique size r≥3, with connected balanced r-partite realizations; exact r=2 Tutte criterion and complete spectrum possibilities. Prior TrueTuring specific 33-vertex disproof and generator gadget explicitly credited; no original conjecture priority or dense-degree claim. [Proofs and audit receipts](Combinatorics/Magyar-Martin-Embedding-Clique-Factor-Blowup-Spectra-All-Clique-Sizes-20261226/README.md).
+
+**93. Finite catalytic engines: exact Carnot supremum and all heat-ray modes.** Every nontrivial finite hot/cold Hamiltonian exact finite catalyst advantage and every real efficiency below Carnot via sector lift/direct-sum catalysts; exact all strict Clausius heat directions, refrigerator COP and accelerator conditional characterization. Known qubit cyclic and recent refrigerator priors credited; zero-work reciprocal undefined, no hardware or power claim. [Proofs and audit receipts](Mathematical-Physics/Biswas-Lobejko-Mazurek-Horodecki-Finite-Catalytic-Two-Stroke-Engine-All-Heat-Rays-20261226/README.md).
+
+**94. ReLU parameter sensitivity: exact worst-case and sharp architecture bounds.** Exact L∞ constant for arbitrary admissible input measure and fixed architecture with q-output norm, matching finite-p order without bottleneck, sharp width-depth near r=1, exact fixed-architecture floor and nearest quantization infinitesimal constants. Prior perturbation framework credited; not a general approximation-speed or training claim. [Proofs and audit receipts](Analysis/Gonon-Brisebarre-Gribonval-Riccietti-Exact-ReLU-Parameter-Lipschitz-Quantization-20261226/README.md).
+
+**95. Directed polymers: reversible recurrent weak-disorder examples and critical GW strong disorder.** Question2 explicit reversible recurrent weighted graph max degree6 with positive L² threshold, exact compact refresh-kernel criterion; not ordinary unweighted SRW. Question4 critical biased supercritical Galton–Watson tree strong disorder without extra offspring moments, using root renewal non-UI and reversible linear volume, not free energy. [Proofs and audit receipts](Probability/Cosco-Seroussi-Zeitouni-Reversible-Recurrent-Directed-Polymer-Exact-L2-and-Critical-GW-Strong-Disorder-20261226/README.md).
