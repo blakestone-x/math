@@ -1,5 +1,17 @@
 # Chronological release index
 
+## December 26 — Exact critical graphicality probabilities, multiwalker record laws, Ferrers ranks and high-order TUR counterexample
+
+- [Arratia–Liggett critical and subcritical iid degree graphicality](Probability/Arratia-Liggett-IID-Degrees-Exact-Graphicality-Critical-Law-and-Envelope-Sharpness-20261226/README.md): exact sharp critical probability and attainable range; bare-tail moving law, explicit one-sided nonsummable subsequential intervals and arbitrary diverging logarithmic-envelope sharpness. Original source sufficiency credited.
+- [Wergen–Majumdar–Schehr exact Brownian and heavy-tail multirecord laws](Probability/Wergen-Majumdar-Schehr-Multiwalker-Record-Brownian-Maxwell-and-Skew-Stable-20261226/README.md): fixed-N Brownian law and exact source-order Maxwell limit; skew-stable both ordered limits with explicit universal positivity-parameter moment laws; not simultaneous arbitrary-order limit.
+- [Mutafchiev Ferrers-block area rank Conjecture (49)](Probability/Mutafchiev-Ferrers-Area-Rank-Conjecture49-Exact-Exponential-All-Moments-20261226/README.md): exact mean asymptotic log log n, exponential rank law and all positive moments, joint largest-part Gumbel.
+- [Fischer–Chun–Seifert Eq32 free-diffusion higher odd-power TUR counterexamples](Mathematical-Physics/Fischer-Chun-Seifert-Free-Diffusion-TUR-Odd-Power-Conjecture32-Counterexample-20261226/README.md): exact finite Gaussian n=11 counterexample and high-order regimes; literal generalized conjecture only.
+- [Full A/B/C INAR standalone mathematical manuscript and exact Lean references](Papers/Gyorfi-Ispany-Pap-Varga-Full-ABC-Near-Critical-INAR-Classification-and-Lean-20261226/README.md): consolidated proof with final 13-module independent status verified.
+- [Standalone all-alpha fractional heat paper](Papers/Hendy-Macias-Diaz-Compact-Midpoint-Fractional-Heat-All-Alpha-MaxNorm-20261226/README.md): eight-page actual LaTeX consolidation, explicit distinct startup assumptions.
+- [Pitman actual IVP/Floquet deterministic analytic identities in Lean](Verification/Pitman-Conjecture27-Actual-ODE-Floquet-IVP-Integral-Evaluation-Lean-20261226/README.md): positivity/periodic shift derived from actual global fundamental IVP pair, exact source integrals, determinant-one monodromy. Global fundamental existence and Brownian/Feynman–Kac interpretation remain prose.
+
+Four scoped new research groups, two standalone consolidations and a substantive conditional analytic Lean theorem. Internal audits only; comprehensive priority and external peer review provisional.
+
 ## December 26 — Universal lilypond high-dimensional law, sharp quadrature separation, and exact entire-potential heat reachability
 
 - [Daley's 2003 large-dimensional lilypond question](Probability/Daley-Poisson-Lilypond-Universal-High-Dimensional-Norm-Body-Law-and-Rate-20261226/README.md): universal law for arbitrary changing centrally symmetric convex grains, ODE, moment convergence, covered fraction asymptotic ≈1.98091·2^-d, and uniform near-inverse-dimension moment/Wasserstein convergence rates. Euclidean and fixed-p alternate proofs, all cold audits. Not fixed-d cube formulas.
