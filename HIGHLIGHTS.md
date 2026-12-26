@@ -1,5 +1,16 @@
 # Start here: selected mathematical results
 
+## December 26 — Exact record-bridge universality, convex-order aggregation criterion, hyperbolic perimeter disproof and density-gap Lean
+
+- [Smoothness alone cannot ensure full convex-order aggregation equality](Probability/Mao-Wang-Wang-Smooth-Density-All-n-Aggregation-Equality-Counterexample-20261226/README.md): One fixed C∞ strictly log-concave bounded law fails full aggregation equality for every finite n. Prior conditional-tail obstruction credited; source insufficiently specified smoothness, so stronger endpoint-positive conditions not refuted.
+- [Exact local two-atom criterion and bounded-density aggregation theorem](Probability/Mao-Wang-Wang-Exact-Local-Two-Atom-Aggregation-Criterion-Bounded-Density-20261226/README.md): Heterogeneous full interval atomless margins: exact equality iff all common quantile interval one-/two-point contractions attainable. Identical densities m≤f≤M: n≥ceil(6M/m) sufficient. Not sharp or full heterogeneous density bound.
+- [Finite-variance bridge-record universality, local PMF and ranked gaps](Probability/Godreche-Majumdar-Schehr-Finite-Variance-Bridge-Record-Universality-20261226/README.md): All three 2015 finite-variance density-bridge conjectures Eq1.23–1.25, including literal local count PMF, terminal record probability and mean longest age. Joint path/count/ranked ages and all moments, under natural finite canonical return-density scope; no stable-index extension.
+- [Actual finite-window forbidden-translate density gaps in Lean](Verification/VanBerkel-Bosma-Actual-Forbidden-Translation-Density-Gap-Lean-20261226/README.md): Fresh pinned root 34 standard-only and independent 17 reports. Literal binary sequence finite window bounds; deriving forbidden band from greedy seeds and Banach limit remain prose.
+- [Hyperbolic reduced-polygon perimeter conjecture fails at all small widths](Geometry/Sagmeister-Hyperbolic-Reduced-Polygons-Conj4-3-Small-Width-Counterexamples-20261226/README.md): Every fixed odd n≥5: regular ordinary reduced polygon is not a local maximum at sufficiently small positive exact Lassak width. Also literal scalar strict-convexity claim fails near π; no arbitrary-width global minimum or realizability claim.
+
+Three mathematical research programs (aggregation negative and positive companion grouped), plus a substantive Lean package. Two independent internal audits for each mathematical proof; no external acceptance or settled priority. All scope boundaries explicit.
+
+
 ## December 26 — Constrained isoperimetric nonexistence, strict sumfree density gaps, aggregation laws and simplex-shadow Lean
 
 - [Exact threshold-law classification for Choquet and Sugeno roll-call importance](Game-Theory/Kurz-Choquet-Sugeno-Threshold-Exchangeability-Exact-Classification-20261226/README.md): All joint input laws: Choquet equality for every capacity iff averaged threshold coalition law exchangeable; Sugeno iff exchangeable a.e. threshold. Strict two-player counterexample. Original weighted-median identity follows from prior roll-call and 2019 linear embedding results.
