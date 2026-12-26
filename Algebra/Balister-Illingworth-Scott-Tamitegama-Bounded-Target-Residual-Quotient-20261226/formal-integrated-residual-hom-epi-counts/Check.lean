@@ -1,0 +1,37 @@
+import BISTIntegrated
+
+#check BISTIntegrated.corrected_small
+#check BISTIntegrated.corrected_outside
+#check BISTIntegrated.hom_consistent
+#check BISTIntegrated.corrected_true
+#check BISTIntegrated.corrected_surjective
+#check BISTIntegrated.hamming_corrected_iff
+#check BISTIntegrated.clusterToHom_injective
+#check BISTIntegrated.clusterToHom_surjective
+#check BISTIntegrated.clusterEquivHom
+#check BISTIntegrated.hom_count_reconstructed
+#check BISTIntegrated.corrected_representative
+#check BISTIntegrated.representative_image_recovered
+#check BISTIntegrated.epi_count_reconstructed
+#check BISTIntegrated.family_kernel_exact
+#check BISTIntegrated.family_common_good
+#check BISTIntegrated.universal_residual_recovered
+#check BISTIntegrated.universal_residual_equiv
+
+#print axioms BISTIntegrated.corrected_small
+#print axioms BISTIntegrated.corrected_outside
+#print axioms BISTIntegrated.hom_consistent
+#print axioms BISTIntegrated.corrected_true
+#print axioms BISTIntegrated.corrected_surjective
+#print axioms BISTIntegrated.hamming_corrected_iff
+#print axioms BISTIntegrated.clusterToHom_injective
+#print axioms BISTIntegrated.clusterToHom_surjective
+#print axioms BISTIntegrated.clusterEquivHom
+#print axioms BISTIntegrated.hom_count_reconstructed
+#print axioms BISTIntegrated.corrected_representative
+#print axioms BISTIntegrated.representative_image_recovered
+#print axioms BISTIntegrated.epi_count_reconstructed
+#print axioms BISTIntegrated.family_kernel_exact
+#print axioms BISTIntegrated.family_common_good
+#print axioms BISTIntegrated.universal_residual_recovered
+#print axioms BISTIntegrated.universal_residual_equiv
