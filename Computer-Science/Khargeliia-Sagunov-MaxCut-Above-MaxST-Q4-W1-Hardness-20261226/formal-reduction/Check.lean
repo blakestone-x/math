@@ -1,0 +1,27 @@
+import MaxCutMaxST
+
+#check MaxCutMaxST.join_independent_iff
+#check MaxCutMaxST.join_degree_ge_three
+#check MaxCutMaxST.joined_exact_finite_reduction
+#check MaxCutMaxST.unique_heavy_equal_card_max
+#check MaxCutMaxST.star_unique_equal_card_max
+#check MaxCutMaxST.direct_cut_weight_identity
+#check MaxCutMaxST.exact_finite_reduction
+#check MaxCutMaxST.degree_sum_identity
+#check MaxCutMaxST.root_cut_gain_identity
+#check MaxCutMaxST.erase_strictly_increases_gain
+#check MaxCutMaxST.independent_at_least_gain
+#check MaxCutMaxST.cut_above_star_iff_independent
+
+#print axioms MaxCutMaxST.join_independent_iff
+#print axioms MaxCutMaxST.join_degree_ge_three
+#print axioms MaxCutMaxST.joined_exact_finite_reduction
+#print axioms MaxCutMaxST.unique_heavy_equal_card_max
+#print axioms MaxCutMaxST.star_unique_equal_card_max
+#print axioms MaxCutMaxST.direct_cut_weight_identity
+#print axioms MaxCutMaxST.exact_finite_reduction
+#print axioms MaxCutMaxST.degree_sum_identity
+#print axioms MaxCutMaxST.root_cut_gain_identity
+#print axioms MaxCutMaxST.erase_strictly_increases_gain
+#print axioms MaxCutMaxST.independent_at_least_gain
+#print axioms MaxCutMaxST.cut_above_star_iff_independent

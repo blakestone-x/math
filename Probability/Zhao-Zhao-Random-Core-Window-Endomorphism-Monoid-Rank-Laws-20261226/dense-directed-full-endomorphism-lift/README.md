@@ -1,0 +1,3 @@
+# Dense random digraphs: full endomorphism lifts and exact rank enumerator
+**Status:** internally independently audited exact deterministic theorem and independent exhaustive checks; novelty provisional. Under Zhao–Zhao's credited high-probability missing-digon separation event, all endomorphisms parameterized uniquely by eventual retraction, retract automorphism and acyclic compatible lifts. Exact rank generating polynomial, no explicit asymptotic total End count or computational efficiency claim. Maximum defect Poisson follows source result and elementary retraction, not separate novelty.
+[Proof](manuscript.md) · [PDF](paper.pdf) · [Checksums](SHA256SUMS)
