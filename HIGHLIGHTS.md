@@ -1,5 +1,13 @@
 # Recent highlights
 
+## December 26 — All-parameter generalized Petersen surrounding-cop question and fully formal canonical INAR classification
+
+- [Burgess et al. Question 1, surrounding cops](Graph-Theory/Burgess-et-al-Generalized-Petersen-Surrounding-Cops-Question1-All-Parameters-20261226/README.md): σ(GP(n,k))=4 for every n>12, k>1 and 2k<n. Exact finite congruence-pattern/attractor certificate, source upper bound credited, dual mathematical audit and checker replay.
+- [Batch preferential-attachment tree heights and chronological phase law](Probability/MathOverflow151337-Batch-Preferential-Attachment-Sharp-Height-Chronological-Phase-20261226/README.md): exact sharp a.s. coefficient for arbitrary finite-mean batches, chronological phase law under finite variance. Finite-n LTS tail already Lean accepted; discrete loglog tightness is prior-derived from Pain–Sénizergues via sibling grouping. These prior pieces are not new solves.
+- [Complete canonical Lévy representation of near-critical INAR limits in Lean](Verification/Gyorfi-Ispany-Pap-Varga-Actual-Complete-Canonical-Levy-INAR-Attainability-Lean-20261226/README.md): seven modules, actual arbitrary immigration probability laws, DSD iff descending canonical compound mass, exact attainable canonical iff, rare innovations and source doubled-Poisson counterexample. Root and independent each 108 standard-only reports. Original moment theorem and path-space construction remain prose.
+
+One recognized-source candidate closure and one substantial prior-aware existing-source extension, one actual full canonical Lean theorem. Internal audits only, not external peer review or priority-settled.
+
 ## December 26 — Exact thermal weak scaling and reinforcement counterexamples, explicit INAR source disproof in Lean
 
 - [Partial-swap sharp weak-collision criteria and temperature crossover](Quantum-Information/Cusumano-Partial-Swap-Sharp-Weak-Collision-Quadratic-Quartic-Temperature-Crossover-20261226/README.md): quadratic at faithful nontracial bath, quartic at tracial; high-temperature crossover, persistent global mutual information despite local equilibrium.
