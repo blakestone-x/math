@@ -56,6 +56,36 @@ The [fluctuation theorem](fluctuations.tex) identifies the free-energy scale as 
 
 The [stronger bounds](fluctuations-strong.tex) give $c F_\infty\le v\le C K^B F_\infty$. The upper regime includes $n\ge K+C'\log K$, and extinction in probability holds whenever $K-n\to\infty$ and $n\to\infty$. See [the initial theorem review and alternative bound](fluctuations-review.md) and [five reproducible variance enclosures](fluctuation-checks.md).
 
+## The multiplier of the leading exponential
+
+Take a geometric number of children on the positive integers with mean $m>1$. The active input can be exponential, or geometric on positive multiples of $d=1/b$ for an integer $b\ge1$. Assume an interior critical parameter. Put $B=\pi/\sqrt{\kappa L(p-p_c)}$. The proposed [prefactor theorem](prefactor.tex) gives a positive continuous one-periodic function $\mathcal H$ such that
+
+$$F_\infty(p)=m^{-B}(\mathcal H(B)+o(1)).$$
+
+For **all sufficiently large means** the multiplier is nonconstant in every such family. Thus even with exponentially decaying inputs and no contact, dividing by the leading exponential need not give a limit. The earlier [Alsmeyer, Hu and Mallein](https://arxiv.org/abs/2502.02991v2) theorem gives the leading logarithmic asymptotic. [Hu, Mallein and Pain, Theorem 1.10](https://arxiv.org/abs/1811.08749) give a constant prefactor in a solvable continuous-time model.
+
+The argument matches the trajectory entering the almost stationary region to a unique trajectory leaving it. The logarithmic corrections cancel across the passage. The time measured on the outgoing trajectory and the time inferred from the logarithm of the free energy both advance by one per generation. Their difference repeats. A comparison of the rates of change proves that difference can vary. See the [outgoing laws](geometricwindow.tex), [passage calculation](transit.tex), [derivative proof](nonconstant.tex), [independent three-point proof](geometric-nonconstant-independent.tex), [passage audit](phase-extension-review.md) and [nonconstancy audit](nonconstant-review.md). The proof for large $m$ gives no numerical threshold.
+
+For **geometric offspring of mean two and unit lattice spacing**, a [rational certificate](transit-certificate.tex) proves a gap greater than $2.23\cdot 10^{-16}$ in $\tau_{\rm out}(f)-\log_2 f$. This proves nonconstancy here as well. In this example the number of children is random. The formulas do not imply such an oscillation for the fixed binary recursion.
+
+~~~sh
+python3 check-transit.py | diff -u transit-checks.txt -
+python3 check-certificate-independent.py | diff -u certificate-independent.txt -
+~~~
+
+The first computation uses the Python standard library. The second uses SymPy and independently checks the polynomial signs in a Bernstein basis, iterates dyadic intervals and changes the logarithm series. See the [certificate audit](certificate-review.md). The code verifies inequalities used in the proof. The analytical reduction is essential.
+
+## A bounded fluctuation window
+
+The [sharp theorem](fluctuations-sharp.tex) gives $cF_\infty\le v\le CF_\infty$. As $p\downarrow p_c$ and $n\to\infty$, the normalized departure from $F_\infty Z_n$ converges to the normal mixture exactly when $n-K\to+\infty$, and to zero in probability exactly when $n-K\to-\infty$. The bounded intervening range has [uniform exponential moments](fluctuations-exp.tex) for the resource and [subsequential laws](boundedwindow.tex) parametrized by $m^n F_\infty$. See the [sharp proof audit](sharp-review.md). These bounds allow arbitrary input tails within the model, including contacts.
+
+[Holding the tree fixed](thermal.tex) separates variation from the input marks and variation from the tree itself. Each source present contributes on the order of $F_\infty$ to $v$ after removing the population term. See the [review and corrected population factor](thermal-review.md). The conditional characteristic functions converge in mean square.
+
+In the geometric families above, the bounded-window laws converge at fixed phase and the ratio $v/F_\infty$ has a continuous multiplicatively periodic leading term, nonconstant for sufficiently large $m$. At $m^nF_\infty=f$ the first correction to that ratio is strictly negative and of order $n^{-2}$. See the [marginal correction](geometricrate.tex), [variance correction](variancerate.tex), [geometric window review](geometricwindow-review.md), [extension review](geometric-full-review.md), [rate review](geometricrate-review.md), [variance review](variancerate-review.md) and [sign audit](phase-extension-review.md). In review reports “geometricwindow-full” and “variancerate-full” refer to the extensions now in the canonical files. Earlier variants are described in the reviews.
+
+
+The [exponential moment boundary](analyticstrip.tex) is sharp. For each limiting orbit the $m$-moment is infinite at every offset. The convergence radius tends to $m$ into the past. It equals $m$ at every finite offset for entire offspring generating functions and is strictly smaller than $m$ for finite offspring radius.
+
 ## Further results on spectra and random trees
 
 The [marginal window](logwindow.tex) has a unique entrance law, including its spatial profile. See the [review](logwindow-review.md). An [exact rational enclosure](log-check.md) gives $3.11685032187\le T_0\le3.11685032624$. Reproduce it with `python3 log-check.py | diff -u log-check.txt -`. The [continued trace](logtrace.tex) and [odd](logsum.tex) and [full](logfull.tex) spectral sums give, for all eigenvalues $\tau_n$ of the zero-exterior multiplier $\log|\xi|$ on $(-1,1)$,

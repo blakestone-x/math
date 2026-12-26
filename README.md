@@ -102,9 +102,9 @@ From a completed continuum parking layout, picking the car with the least total 
 
 Proposed exact signed time-gap identity, uniform local limit and spectral formula addressing Mori, Majumdar and Schehr. Cutting a range-biased stable bridge at both extrema gives two independent rescaled paths. Includes internal audits, signed permutation checks and a Lean proof of the rotation lemma.
 
-## [Derrida–Retaux transitions, critical survival and Gaussian fluctuations · 26 December 2026](Probability/Derrida-Retaux-Critical-Profile-and-Free-Energy-20261226/README.md)
+## [Derrida–Retaux transitions, periodic free energy and Gaussian fluctuations · 26 December 2026](Probability/Derrida-Retaux-Critical-Profile-and-Free-Energy-20261226/README.md)
 
-Proposed sharp inverse square root criterion at every interior transition for real inputs and random offspring with an exponential moment. Includes regularly varying contact laws, an oscillating correction, a classification of survival limits, an onset scale for Gaussian fluctuations, internal reviews and limited Lean proofs. Earlier overlaps detailed in the project.
+Proposed sharp criterion for the inverse square root law at all interior transitions for real inputs with random arity and a bounded window for the Gaussian limit. A periodic multiplier for the free energy in geometric families is provably nonconstant for large means and certified by two exact computations at mean two with unit spacing. Includes survival criteria, independent internal audits, limited Lean proofs and detailed prior overlap.
 
 ## December 26 — Optical stability, complete ideal law and heterogeneous queue exceedance tails
 
