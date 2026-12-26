@@ -17,3 +17,11 @@ The labelled Euclidean cube and torus law is an independent rediscovery of the e
 The exact dense, thermodynamic and ultrasparse leading entropy regimes hold for all fixed norm balls in cube and torus under the stated shrinking-radius hypotheses. Yuan’s recent ℓ∞ torus three-regime theorem is prior and explicitly credited. The contribution is the norm-universal/cube extension, not the first regime laws.
 
 [Proof](shrinking.md) · [PDF](shrinking.pdf) · [prior audit](shrinking-prior-audit.md) · [independent hypercube audit](shrinking-hypercube-audit.md).
+
+## Fixed-norm profile rank and near-diameter cube
+
+Fixed polyhedral cube active-facet rank, torus structural/unlabelled rank and O(m) structural remainder for quotient rank at least two are distinct candidate results; the labelled torus Fourier-rank theorem already appears in Evidence Press October 2026 DOI10.5281/zenodo.23686157 (stronger O(m) remainder), explicitly credited. No first labelled torus claim.
+
+[Fixed-norm proof](fixed-norm-rank.md) · [PDF](fixed-norm-rank.pdf) · [energy audit](fixed-norm-rank-energy-audit.md) · [formal lane audit](fixed-norm-rank-formal-audit.md).
+
+[Near-diameter Euclidean cube](near-diameter-cube.md) · [PDF](near-diameter-cube.pdf) · [probability audit](near-diameter-cube-probability-audit.md) · [geometry audit](near-diameter-cube-geometry-audit.md). Exact active corner cap and anisotropic two-scale regimes; no all-norm near-diameter claim.
