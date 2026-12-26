@@ -2,6 +2,8 @@
 
 **26 December 2026 · proposed proofs for evaluation**
 
+[One quotient and one subspace for each Szlenk class](Convex/Odell/Universal/README.md) · [15-page paper](Convex/Odell/Universal/paper.pdf) · [Sharp compact-operator threshold and next questions](Convex/Odell/Universal/HANDOFF.md)
+
 [Odell’s quotient problem and isometric subquotients](Convex/Odell/README.md) · [12-page manuscript](Convex/Odell/paper.pdf) · [Complete Lean counterexample on the specified ordinal](Convex/Odell/formal/README.md)
 
 [Convex approximation and the Hilbert obstruction](Convex/README.md) · [15-page manuscript](Convex/paper.pdf) · [Complete Lean proof of the counterexample](Convex/formal/README.md)

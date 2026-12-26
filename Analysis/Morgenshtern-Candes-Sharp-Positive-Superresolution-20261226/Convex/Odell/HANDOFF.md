@@ -1,5 +1,7 @@
 # Research handoff · 26 December 2026
 
+[One quotient and one subspace for each Szlenk class](Universal/README.md) · [15-page paper](Universal/paper.pdf) · [Sharp compact-operator threshold and next questions](Universal/HANDOFF.md)
+
 Start with the [result and proof guide](README.md). The companion [convex approximation paper](../README.md) motivated the original search for a Hilbert subquotient. The principal subquotient theorems are independent of that paper. Corollary 14 uses its Theorems 1 and 7.
 
 ## Findings and paths that failed
