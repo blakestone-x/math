@@ -1,5 +1,14 @@
 # Start here: selected mathematical results
 
+## December 26 — Complete Pitman 1996 Brownian local-time conjecture, exact IDLA constants, and frame/binder classifications
+
+- [Pitman Conjecture 27, Question 26 and auxiliary identity](Probability/Pitman-Brownian-Cover-Return-Conjecture27-Floquet-Identity-20261226/README.md): first cover-return Brownian circle occupation field cyclically stationary; all finite positive measures. Exact Floquet evaluation of Eqs 84, 87–88. Three separate cold audits, prior source credited.
+- [Exact sequential IDLA leading constants](Probability/Rivera-Stauffer-Sauerwald-Sylvester-Sequential-Grid-Torus-IDLA-Exact-Leading-Constants-20261226/README.md): torus 1/(4π), grid corner and worst-origin expectation 1/π in n log² n normalization. Probability and mean/L1 convergence, not parallel upper constant.
+- [Chan frame scalability/factor poset criterion and exact counterexamples](Analysis/Chan-Frame-Scalability-Poset-Conj3-and-Conj4-14-Exact-Criterion-Counterexample-20261226/README.md): source 2016 Conjecture 3 false; 2017 literal Conjecture 4.14 true, stated equivalent false. Complete positive linear criterion and exact witness.
+- [Odd finite abelian Gabor–Steiner binder classification](Combinatorics/Bodmann-King-Gabor-Steiner-Arbitrary-Odd-Abelian-Binder-Exact-Classification-20261226/README.md): all self-annihilating subgroups, enumeration and BIBD iff elementary abelian. Finite-field Fickus–Lake and cyclic Albouy prior exact; no new claim in those cases.
+
+Three scoped research groups, substantial IDLA companion. Internal audits, no external acceptance or comprehensive novelty guarantee.
+
 ## December 26 — Exact rapid-flip spectral limits and discrete bi-Laplacian positivity
 
 - [Thiffeault rapid Robin flipping all spectral modes, signed ordering and equilibrium](Analysis/Thiffeault-Rapid-Flipping-Robin-All-Modes-Signed-Spectrum-and-Fixed-Point-20261226/README.md): exact rapid limit, strict spectral partial-sum monotonicity, alternating signs and simple moduli, long-interval limits and uniform equilibrium limit. No cooking or laboratory claim.
@@ -59,7 +68,7 @@ Four distinct mathematical research groupings, one finite Lean component; indepe
 - [Gouéré–Labéy Section 2.6 asymptotic norm-sum monotonicity](Geometry/Gouere-Labey-High-Dimensional-Lp-Norm-Sum-Exact-Asymptotic-Monotonicity-20261226/README.md): N(p) strictly decreases on [1,2] and increases on [2,∞]; N(1)=3/2, N(2)=√2, N(∞)=2. Finite-dimensional Conjecture 2.4 remains open.
 - [Standalone ten-page exact near-critical INAR limit classification](Papers/Gyorfi-Ispany-Pap-Varga-INAR-Exact-DSD-and-Moment-Classification-20261226/README.md): consolidated audited proof and TeX/PDF, not an additional discovery.
 
-Two new mathematical research groupings and one standalone consolidation. Independent internal audits; no external peer review or settled priority.
+Two new mathematical research groupings. Independent internal audits; no external peer review or settled priority.
 
 ## December 26 — Exact INAR limit classification, actual stationary density log-tail and finite algebraic support in Lean
 
@@ -69,7 +78,7 @@ Two new mathematical research groupings and one standalone consolidation. Indepe
 - [Standalone nine-page complete queueing instability and fluid-rate phase diagram](Papers/Sankararaman-Baccelli-Foss-Conjecture1-17-Exact-All-Load-Spectral-Fluid-Phase-Diagram-20261226/README.md): Audited all-dimensional strict instability, exact homogeneous/finite reducible speeds and directed propagation. Critical slope zero does not imply stability. Actual LaTeX/PDF and two fidelity audits; no additional discovery count.
 - [Standalone nine-page two configuration-model conjectures proof](Papers/VanDerHofstad-VanDerHoorn-Litvak-Stegehuis-Two-Configuration-Model-Conjectures-Erased-Edge-Pearson-20261226/README.md): Audited exact erased-edge exponent/log coefficient and Pearson Gaussian double-loop variance correction candidate. Source and prior credited, no accepted erratum or additional count.
 
-Two mathematical research groupings, one Lean component and one standalone consolidation. Internal audits only; no external review, settled priority or accepted erratum.
+Two mathematical research groupings, one Lean component. Internal audits only; no external review, settled priority or accepted erratum.
 
 ## December 26 — Complete queueing phase diagram, configuration-model results, universal tree limit, stationary run-and-tumble correction
 
@@ -118,7 +127,7 @@ Two scoped mathematical extensions of existing research programs, not separate o
 - [Actual analytic Euler error and conditional k=3 first-zero bracket Lean](Verification/Hermon-Actual-k3-Euler-Error-Conditional-First-Zero-Bracket-Lean-20261226/README.md): Fresh integrated 144 root and 72 independent standard-only axiom reports. Exact transformed coefficient/derivative bounds, local/global Euler error, h=10^-5 error<0.000474, conditional 1.528<r<1.532 on actual real Euler endpoint inequalities and global ODE/first-zero assumptions. Numerical endpoints remain external exact checker.
 - [Standalone exact diagonal ellipsoid entropy and volume rigidity](Papers/Allard-Bolcskei-Regularly-Varying-Diagonal-Ellipsoids-Exact-Entropy-Volume-Rigidity-20261226/README.md): 15-page mathematically audited LaTeX/PDF, exact editorial source and formatting-only diff, detailed prior, strict finite-p,q scope. No extra discovery grouping or new claim.
 
-Two scoped mathematical research groupings, one deterministic Lean component and one standalone consolidation. No external peer review or settled priority.
+Two scoped mathematical research groupings, one deterministic Lean component. No external peer review or settled priority.
 
 [Read the ranked 29-program guide first](TOP-RESULTS.md). It includes source dates, exact claim boundaries, and links to audits and formal proofs.
 
