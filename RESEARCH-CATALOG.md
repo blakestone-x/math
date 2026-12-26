@@ -1,5 +1,12 @@
 # Full research catalog — Blake Stone
 
+## December 26 — Field-independent passive matrix-group reconstruction (02:03 UTC)
+
+- [Linear passive reconstruction for bounded-dimensional matrix and projective groups](Algebra/Balister-Illingworth-Scott-Tamitegama-Linear-Projective-Matrix-Target-VC-20261226/README.md): Field-size-independent VC bound from degree-2 GL equations and degree-3 PGL proportionality minors; O(n D² + log(2L)) samples for L targets of dimension ≤D. Linear query full abstract isomorphism for fixed-dimensional residually represented families over polynomial-size fields, including fixed-dimension PSL_d(q) with growing q, arbitrary subdirect products and hybrid abelian factors. Three independent exact math audits; classical zero-pattern prior explicitly credited. No unrestricted full isomorphism, general efficient processing, or sharp dimension/PSL-specific lower claim.
+
+This compounds the immediately preceding abelianization and bounded-order residual quotient results into a field-independent structural method. Priority remains provisional; no external peer review.
+
+
 ## December 26 — Universal quotient recovery, deterministic abelianization and labelled-tree Lean bridge (01:57 UTC)
 
 - [Bounded-target residual quotient reconstruction](Algebra/Balister-Illingworth-Scott-Tamitegama-Bounded-Target-Residual-Quotient-20261226/README.md): Extends linear passive reconstruction to exact canonical nonabelian residual quotient, Hom/Epi counts, and full abstract group for subgroups of products of bounded targets. O(n log M + log L) for known L targets of maximum size M; universal family O(n log M), sharp linear for fixed M, no growing-log lower. Hybrid arbitrary abelian factor, general unrestricted isomorphism remains open.
