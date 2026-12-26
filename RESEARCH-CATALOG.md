@@ -1,5 +1,13 @@
 # Full research catalog — Blake Stone
 
+## December 26 — Unified weighted curved-product theorem and public integrated Lean replay (02:40 UTC)
+
+- [Weighted curved-product bodies: one sharp depth, face and missed-mass theory](Geometry/Besau-Gusakova-Thale-Weighted-Curved-Product-Unification-20261226/README.md): Unifies the three preceding polytope conjectures and extends to comparable non-product joint sampling densities with negative or positive boundary powers, C²+ curved factors and intervals, and arbitrary comparable power-type test measures. Sharp depth, all expected face and ordinary/weighted missing-mass orders without BP or reference facet theorem. Three exact internal audits, no added named conjecture count or priority claim.
+- [Immutable public integrated BIST Lean replay](Verification/BISTIntegrated-Public-Lean-Replay-20261226/README.md): Actual 14 public Git blobs, thirteen manifest hashes, nine pinned dependencies, fresh three module proof objects (35/21/17) and separate 17-check importer; another independent importer PASS. Conditional deterministic theorem only, not stochastic-sampling VC or runtime formalization.
+
+One substantially generalized mathematical theorem and immutable public formal replay. Priority provisional, no external peer review.
+
+
 ## December 26 — Random polytope conjectures, infinite GUE dynamics and integrated group Lean proof (02:28 UTC)
 
 - [Block-beta random polytopes: all face numbers and sharp depth/vertex order](Geometry/Besau-Gusakova-Thale-Block-Beta-Conj5-2-All-Faces-20261226/README.md): Complete Conjecture 5.2 in its source β≥0 range; all β_i>−1 matching vertex, weighted wet-depth and ordinary missing-volume orders, all-face extension in d=2,3; Poissonization Conjecture 5.7 follows. Higher-dimensional negative-beta facet upper proved in separate companion below; no leading constants.
