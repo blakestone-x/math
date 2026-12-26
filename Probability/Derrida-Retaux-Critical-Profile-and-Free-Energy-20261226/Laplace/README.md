@@ -33,3 +33,7 @@ Build with `latexmk -pdf -halt-on-error paper.tex`. No numerical assumption or c
 ## Priority and scope
 
 The [comparison](prior.tex) and [detailed report](poisson-literature.md) document substantial overlap for the univariate Wasserstein-one upper rate. Earlier estimates on sorted probability vectors and pointwise Poisson approximation already imply it. The claim worth examining is the joint sharp classification, especially lower bounds at and below the transition, the observation-set dependence and simultaneous attainment. Literature coverage is incomplete. Earlier work on compact support, estimating a smooth density, prediction of the counts and empirical Bayes regret addresses distinct targets. No worldwide priority is asserted.
+
+## What if only a few rates occur locally?
+
+A [second paper](Local/README.md) treats infinitely many sites subject to a uniform local count bound, with arbitrary collisions allowed inside a group. It gives faster rates for the same unrestricted likelihood maximizer and a different sensitivity to the choice of real transform observations.

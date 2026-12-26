@@ -1,0 +1,157 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{135580}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\BL}{\operatorname{BL}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\R}{\mathbb R}
+\allowdisplaybreaks[2]
+\title{Adaptation to local sparsity in Poisson mixtures\\
+and the precision of Laplace data}
+\author{Research draft for independent evaluation}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A Poisson mixture may have infinitely many unknown rates,
+with arbitrarily close pairs. Suppose each unit ball contains
+at most a fixed number of rates and the mixing law has tail
+bounded by $M x^{-q}$. In every fixed dimension unrestricted
+maximum likelihood attains the minimax expected squared
+Wasserstein-two risk $(\log n)^{-q}$ in order when $q>2$,
+without either constraint in the optimization. The general
+half-line benchmark is $1/\log n$. We determine sharp rates
+for all positive transport powers and for sparsity on balls
+of growing radius. The threshold scale for recovering an
+unknown discrete law differs between Poisson data, real
+Laplace data reaching zero and Laplace data bounded away
+from zero. A local Fourier estimate requires sparsity of
+only one of the two positive measures. It uses tensor
+Hermite interpolation with a nonnegative error majorant,
+followed by a contraction on localized moments.
+\end{abstract}
+
+\section{Statements}
+
+Write $|x|=\sum_i |x_i|$ in fixed dimension $k$. Let $\mu$
+be a probability on $[0,\infty)^k$. Use the following two
+assumptions on the \emph{true} law, for fixed $M,q,c>0$,
+integer $K\ge1$ and $0\le\gamma<1/2$:
+\begin{align}
+ \mu\{|x|\ge u\}&\le M u^{-q} \qquad (u\ge1),\label{tail}\\
+ \#\big(\operatorname{supp}\mu\cap
+     B(x,c(1+|x|)^\gamma)\big)&\le K
+        \qquad(x\in[0,\infty)^k).\label{sparse}
+\end{align}
+The balls are closed. The assumptions allow infinitely many
+sites and for $K\ge2$ require no positive minimum distance.
+For $\beta>0$ the two losses are infima over all couplings,
+\[
+ d_\beta(\mu,\nu)=\inf\mathbb E(1\wedge |X-Y|^\beta),
+ \qquad W_\beta(\mu,\nu)=\inf\mathbb E|X-Y|^\beta .
+\]
+Use $W_\beta$ only for $q>\beta$. In this paper $W_\beta$
+does not take a root. For $\beta\ge1$ the ordinary
+Wasserstein distance of order $\beta$ is $W_\beta^{1/\beta}$.
+
+Observe $n$ independent vectors of counts. In each draw
+sample $X$ from $\mu$, then sample conditionally independent
+Poisson counts with means $X_i$. Denote the count law by
+$P_\mu$. Maximize the sample likelihood over \emph{all}
+mixing laws on the orthant.
+
+\begin{theorem}\label{stats}
+Set $L=\log n$ and $R=L^{1/(1-2\gamma)}$.
+Under \eqref{tail}--\eqref{sparse} the minimax expected
+losses have orders
+\[
+ \begin{array}{c|cc}
+   &d_\beta&W_\beta\ (q>\beta)\\ \hline
+   \text{Poisson observations}&R^{-q}&R^{\gamma\beta-q}.
+ \end{array}
+\]
+Any measurable choice of unrestricted likelihood maximizer
+attains the upper bounds simultaneously. For $\beta\ge1$
+the minimax expected ordinary Wasserstein distance is of
+order $R^{\gamma-q/\beta}$ when $q>\beta$.
+The minimax expected total variation loss stays bounded
+away from zero.
+\end{theorem}
+
+Here and below constants can depend on all class parameters,
+dimension and loss. Total variation denotes the full norm.
+If a closed set $S$ containing the true support is known and
+its distinct sites obey
+\begin{equation}\label{separated}
+   |x-y|\ge b(1+\min(|x|,|y|))^\gamma \quad(b>0),
+\end{equation}
+maximum likelihood over $S$ also has these transport upper
+bounds and its expected total variation error is $O(R^{-q})$.
+Indeed \eqref{separated} implies \eqref{sparse} with suitable
+constants. The lower bounds for all three costs in this
+known-support setting hold already on a single fixed ray
+with sites $x_0=0$ and $x_{j+1}-x_j=D(1+x_j)^\gamma$
+in the first coordinate, for sufficiently large fixed $D$.
+No lower bound uniform over arbitrarily thin sets is intended.
+
+For deterministic measurements put
+$Q_\mu(r)=\int e^{-r\cdot x}\,d\mu(x)$. Assume
+\[
+       \sup_{r\in E^k}|Q_\mu(r)-Q_\nu(r)|\le\delta,
+       \qquad L=\log(1/\delta).
+\]
+Take suprema of losses over $\mu,\nu$ satisfying
+\eqref{tail}, with \eqref{sparse} imposed only on $\mu$.
+For sequence observations assume $E=\{r_j:j\ge1\}$
+decreases to $r_*>0$ with $r_j-r_*\le C/j$ and
+$r_j-r_{j+1}\ge c_0/j^2$, $c_0>0$.
+
+\begin{theorem}\label{lap}
+The following are sharp orders, uniform in $a$ in the
+last row, with $U=L^{1/(1-\gamma)}$:
+\[
+\begin{array}{l|cc}
+ E&d_\beta&W_\beta\ (q>\beta)\\ \hline
+ \text{fixed compact interval in }(0,\infty)
+        & L^{-q} & L^{\beta-q}\\
+ \text{sequence},\ \gamma=0
+        &(L/\log L)^{-q}&(L/\log L)^{\beta-q}\\
+ \text{sequence},\ \gamma>0
+        &L^{-q}&L^{\beta-q}\\
+ {[a,1]},\quad 0\le a\le1/2
+        & U^{-q}+(a/L)^q
+        & U^{\gamma\beta-q}+(a/L)^{q-\beta}
+\end{array}
+\]
+Intervals have positive length. Lower bounds hold with
+both laws on the fixed ray of sites above. For both
+laws on a common set satisfying \eqref{separated} the
+clipped estimates apply also to total variation, with
+sharpness on that ray.
+\end{theorem}
+
+In particular, any positive growth exponent here removes
+the extra logarithm for the sequence. There is no uniformity
+claim as $\gamma$ decreases to zero. When the real data
+include zero they reach scale $U$, while the statistical
+experiment reaches $R$. At $\gamma>0$, $R$ is larger by a
+power of $L$. The latter experiment gives access to complex
+transform arguments through the count probabilities.
+
+\input{prior}
+\input{recovery}
+\input{pois}
+\input{designs}
+\input{lower}
+\input{references}
+\end{document}
