@@ -1,5 +1,16 @@
 # Mathematical research — Blake Stone
 
+## December 26 — Moran fixation laws, assisted-coherence gap, and complete record-statistics extensions
+
+- [Actual Moran fixation time: dense and star graphs](Probability/Hathcock-Strogatz-Moran-Fixation-Actual-Dense-and-Star-Graphs-Two-Gumbel-Neutral-Weak-Selection-20261226/README.md): Rigorous two-Gumbel limit for beneficial dense graph fixation; all nonneutral star fitness (including rare deleterious conditioning), exact neutral and bounded weak-selection diffusion on dense quasi-regular graphs.
+- [Quantum assisted coherence: exact relaxation and sharp gap](Mathematical-Physics/Regula-Lami-Streltsov-Assisted-Coherence-Exact-Relaxation-Sharp-Rank-Integrality-Gap-20261226/README.md): Universal tightness exactly for m≤3; sharp rank-dependent global ratio κ_r with limiting π/4.
+- [Absolute records: all symmetric stable domains and centered asymmetric laws](Probability/Majumdar-Krug-Absolute-Records-All-Symmetric-Stable-and-Asymmetric-Finite-Variance-20261226/README.md): Full selected ladder-local-time count, ranked ages and meander rate; signed marked Brownian clock, exact variance and arcsine law for asymmetric finite variance.
+- [Gaussian AR(1) record extremes: sharp simultaneous iid coupling](Probability/Majumdar-Gaussian-AR1-Records-Sharp-Growing-Rank-Coupling-20261226/README.md): Top rank polynomial threshold (1−r)/2 including exact log boundary a=−1/2. Prior fixed-rank strong invariance credited.
+- [Periodic spin chains: no exponential annealed Gaussian convergence](Mathematical-Physics/Keating-Linden-Wells-Periodic-Pauli-Chain-Annealed-DOS-Exponential-Rate-Disproof-20261226/README.md): Two source ensembles have exact nonzero 1/n corrections, ruling out the suggested exponential rate uniformly and all-pointwise.
+- [Tropical median inverse: exact smallest sample sizes](Geometry/Lin-Yoshida-Tropical-Median-Exact-Minimum-Essential-Sample-Matroid-Targets-20261226/README.md): Three sites for all nonconstant targets; exact constant target criterion, uniform, projective q+2 and affine max(3,q) formulas.
+
+Six scoped research groupings, internally independently audited; related extensions are not separate new source resolutions. Priority provisional, no external peer review.
+
 ## December 26 — Exact spin-chain spectral asymptotics, volume-product chambers, and absolute-record law
 
 - [Gaussian spin-chain DOS: exact quenched Edgeworth law](Mathematical-Physics/Keating-Linden-Wells-Gaussian-JordanWigner-Exact-Quenched-Edgeworth-DOS-20261226/README.md): Uniform almost-sure n(F_n−Φ)→(11/60)(x³−3x)φ(x); sample-specific remainder O(n^(-5/4)). Exact original Gaussian ensemble, no deterministic generic claim.

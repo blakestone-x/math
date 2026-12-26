@@ -1,0 +1,11 @@
+# Moran fixation time on dense quasi-regular graphs and actual star graphs
+
+**Status:** Both the main manuscript and star companion passed two independent mathematical audits; priority provisional, no external review or Lean claim.
+
+For fixed beneficial fitness, the conditional actual Moran birth-death fixation time on dense quasi-regular graphs has the predicted two-Gumbel limiting distribution, explicit centering and all centered moments under the stated stronger regularity, including fixed-p Erdős–Rényi graphs. A separate result treats actual star graphs (all attempted updates) at every fixed nonneutral fitness r>0, with exact star-specific time scale and centering, two Gumbels weighted by r², and all centered moments. The deleterious rare-fixation conditional law follows by an exact positive harmonic tilt of the embedded leaf process, not a simulation or a high-probability approximation to the rare success event. The source already predicts the Gumbel combinations; prior fixation probabilities and order-of-mean and proxy-chain results credited.
+
+[Dense graph proof](manuscript.md) · [PDF](paper.pdf) · [Independent audit 1](energy-audit.md) · [Independent audit 2](prior-audit.md) · [Actual star companion](star.md) · [PDF](star.pdf) · [Star audit 1](star-energy-audit.md) · [Star audit 2](star-probability-audit.md) · [Priority screen](priority-screen.md) · [Checksums](SHA256SUMS)
+
+The independently audited neutral and bounded weak-selection companions give actual fixation-conditioned weighted voter diffusion on all admissible quasi-regular graphs. For r_n=1+β_n/n with β_n→β∈R, the n² attempt-scale diffusion limit and all hitting-time moments follow from uniform relative harmonic barriers and a true versus approximate conditioned-path likelihood estimate. Both signs of the critical selection window are covered, as is the exact neutral limit for np≫log n. This does not cover fixed deleterious fitness on general dense graphs. The general unconditioned voter-density diffusion results of Chen–Choi–Cox (2016), DOI10.1214/14-AIHP639, arXiv:1311.5786 and later biased variants are prior.
+
+[Neutral proof](neutral.md) · [PDF](neutral.pdf) · [Weak-selection proof](weak-selection.md) · [PDF](weak-selection.pdf) · [Neutral/weak audit 1](neutral-weak-energy-audit.md) · [Neutral/weak audit 2](neutral-weak-geometry-audit.md).

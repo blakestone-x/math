@@ -379,7 +379,7 @@
 
 **177. Neutral delay: sharp stability threshold and counterexamples.** Sharp robust threshold 1/2; explicit source counterexamples; exact bounded-delay critical fixed-sign stability, arbitrary-sign nondecay and Question 6(4). [Proof and audits](Analysis/Berezansky-Braverman-Gopalsamy-Neutral-Delay-Sharp-Robust-Stability-Threshold-20261226/README.md).
 
-**178. Tropical phylogenetic medians: complete inverse classification.** [Actual finite partition Lean theorem](Verification/Lin-Yoshida-Actual-Finite-Partition-Tropical-Strong-Error-Lean-20261226/README.md). Three distinct essential binary trees refute the intended star-only restriction; all prescribed target ultrametrics and loopless matroid Bergman fans of rank at least three, with sharp global stability and low-rank classification. Prior nonessential example credited. [Proof and audits](Geometry/Lin-Yoshida-Tropical-FermatWeber-Essential-Unique-Median-Matroid-Inverse-Classification-20261226/README.md).
+**178. Tropical phylogenetic medians: complete inverse classification.** [Exact sample-size companions](Geometry/Lin-Yoshida-Tropical-Median-Exact-Minimum-Essential-Sample-Matroid-Targets-20261226/README.md). [Actual finite partition Lean theorem](Verification/Lin-Yoshida-Actual-Finite-Partition-Tropical-Strong-Error-Lean-20261226/README.md). Three distinct essential binary trees refute the intended star-only restriction; all prescribed target ultrametrics and loopless matroid Bergman fans of rank at least three, with sharp global stability and low-rank classification. Prior nonessential example credited. [Proof and audits](Geometry/Lin-Yoshida-Tropical-FermatWeber-Essential-Unique-Median-Matroid-Inverse-Classification-20261226/README.md).
 
 **179. Tropical PCA: no optimal segment need contain a median.** Exact five-tree, four-leaf counterexample to Conjecture 3.6; fit cost 2 unrestricted vs 3 constrained to contain the unique median. [Proof and audits](Geometry/Page-Yoshida-Zhang-Tropical-PCA-Conjecture3-6-Exact-NonNested-Optimum-20261226/README.md).
 
@@ -393,3 +393,14 @@
 **183. Volume product of combinatorial simplex free sums.** All arbitrary realizations of each chamber, exact maximum/equality and strict local improving motion. Not the global conjecture across arbitrary combinatorial types; prior k=2 credited. [Proof and audits](Geometry/Alexander-Fradelizi-Zvavitch-Volume-Product-Combinatorial-FreeSum-Simplex-Chambers-20261226/README.md).
 
 **184. Absolute-record statistics of symmetric walks.** Full finite-variance functional count and age-partition law, exact mean, variance and individual record-rate constant; infinite-variance regime remains open. [Proof and audits](Probability/Majumdar-Krug-Absolute-Records-Finite-Variance-Functional-Count-Ranked-Ages-20261226/README.md).
+
+
+**185. Actual Moran fixation time: dense and star graphs.** Rigorous two-Gumbel limit for beneficial dense graph fixation; all nonneutral star fitness (including rare deleterious conditioning), exact neutral and bounded weak-selection diffusion on dense quasi-regular graphs. [Proof and audits](Probability/Hathcock-Strogatz-Moran-Fixation-Actual-Dense-and-Star-Graphs-Two-Gumbel-Neutral-Weak-Selection-20261226/README.md).
+
+**186. Quantum assisted coherence: exact relaxation and sharp gap.** Universal tightness exactly for m≤3; sharp rank-dependent global ratio κ_r with limiting π/4. [Proof and audits](Mathematical-Physics/Regula-Lami-Streltsov-Assisted-Coherence-Exact-Relaxation-Sharp-Rank-Integrality-Gap-20261226/README.md).
+
+**187. Absolute records: all symmetric stable domains and centered asymmetric laws.** Full selected ladder-local-time count, ranked ages and meander rate; signed marked Brownian clock, exact variance and arcsine law for asymmetric finite variance. [Proof and audits](Probability/Majumdar-Krug-Absolute-Records-All-Symmetric-Stable-and-Asymmetric-Finite-Variance-20261226/README.md).
+
+**188. Gaussian AR(1) record extremes: sharp simultaneous iid coupling.** Top rank polynomial threshold (1−r)/2 including exact log boundary a=−1/2. Prior fixed-rank strong invariance credited. [Proof and audits](Probability/Majumdar-Gaussian-AR1-Records-Sharp-Growing-Rank-Coupling-20261226/README.md).
+
+**189. Periodic spin chains: no exponential annealed Gaussian convergence.** Two source ensembles have exact nonzero 1/n corrections, ruling out the suggested exponential rate uniformly and all-pointwise. [Proof and audits](Mathematical-Physics/Keating-Linden-Wells-Periodic-Pauli-Chain-Annealed-DOS-Exponential-Rate-Disproof-20261226/README.md).
