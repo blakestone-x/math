@@ -1,0 +1,20 @@
+# Independent mathematical audit: Lengler et al. pairwise nonadjacent-edge independence exact connectivity threshold
+
+Frozen underlying source 11811 bytes, independently recomputed SHA256 8f767e0df627165c15b803478bfa076a58a5cd4847ed415fec86cc1b016c078b. Mathematical PASS, no priority guarantee.
+
+Direct arXiv:2305.02974 PDF Definition 1 specifies pairwise independence for nonadjacent edges, not mutual independence on matchings. §1.2 defines the minimum-marginal connectivity threshold as infimum; Theorem 7 gives the two-sided finite bounds in the manuscript. Lemmas 20–21 and Definition18/Claim19 confirm prior random isolated-vertex clique/perfect matching construction, not the empty mixture. Thus the result addresses the exact source model, a finite-size improvement, not new limiting order or stronger dependence model.
+
+Independent reconstruction. Thinning to the minimum common marginal multiplies each present indicator by independent retention Bernoulli; disjoint pairs remain independent, and connectivity cannot be created. Complement indicators have common q and pairwise disjoint independence. Set m missing edges, T disjoint missing-edge pairs, M=binom(n,2), N=3binom(n,4). E m=Mq, E T=Nq². Every complement of a disconnected graph contains a component cut and m≥n−1. Cauchy degree bound T≤(n−4)m²/(2n)+m/2. If m<2(n−2), disconnected graph must have singleton component; complement contains its full star, and r=m−n+1 remaining edges contribute at most r(n−3)+binom(r,2). For n≥7 this is strictly below n(n−3)r/4 for positive integer r≤n−4, since n²−9n+22>0. For larger m, concave difference of target affine bound and degree parabola nonnegative (strict below M), endpoint polynomial at m=2(n−2) positive. At m=M equality exact. Equality m=n−1 only star. For n6, interval m≥9 concavity endpoints zero at 9 and 15; m8 singleton star bound 12 or non-singleton forces exact K2,4 with T12, below13.5. n5 small m4,5 by star; m6 degree bound6.6 and integrality; m7–10 concavity. n4 m3 star, m≥4 degree bound m/2≤2(m−3). All constants check.
+
+Take expectation gives Nq²≤C_n(Mq−n+1); n≥6 C=N/(M−n+1), quadratic roots q=1 and 2/(n−2), so q≥2/(n−2). n5 p≤1/sqrt5, n4 p≤sqrt2−1. n3 empty/single-edge disconnected and no disjoint restrictions gives max min1/3; n2 connectivity iff unique edge present. n1 deterministically connected. Matching constructions realize exact bounds: n≥6 empty with w=q², else uniformly isolated-vertex clique, common q; disjoint pair jointly missing iff empty. n4,5 star and complete cross-cut K2,n−2 mixtures, use exchangeability and matching first and second statistics. Weights lie strictly within (0,1) by explicit algebra. Equality at each threshold means strictly positive connectivity only above, as required for infimum.
+
+At n≥7, zero expected slack forces almost surely star or complete complement. Joint missing probability then fixes empty weight q²; common marginals imply all pair sums of isolated-vertex probabilities equal, hence uniform. With arbitrary larger individual marginals, every support graph has positive chance of surviving thinning unchanged; so original support lies in same class. Any edge retained with probability less than one and having positive original marginal may alone be deleted from a positive probability clique state, which would fall outside allowed support. Therefore all retention probabilities one. Unique extremizer claimed only for n≥7 and correct.
+
+Independent exhaustive enumeration (not proof dependency) uses every bitset of complement edges and a reachability closure in original graph; computes T=binom(m,2)−Σbinom(deg,2) and integer slack 4C(m−n+1)−4T. Results:
+n4 disconnected26, failures0, equality {m3:4,m4:3}.
+n5 disconnected296, failures0, equality {m4:5,m6:10}.
+n6 disconnected6064, failures0, equality {m5:6,m9:10,m15:1}.
+n7 disconnected230896, failures0, equality {m6:7,m21:1}.
+Thus all finite cases, first uniqueness order and source model independently check.
+
+No external expert acceptance or definitive priority is asserted. No GitHub writes.

@@ -1,0 +1,11 @@
+# Revised-scope independent audit: Euclidean ordinal dimension
+
+I independently audited the revised exact manuscript (20611 UTF-8 bytes, SHA256 a3011145869a95efa06c907f8e0f46d67b542ed9a5e42e8e0df6361c87a5613e). Mathematical PASS.
+
+The revised attribution correctly identifies the Almendra-Hernández–Martínez-Sandoval February 2026 v2 withdrawal of the matching lower bound in Corollary 4, retaining the n−2 upper theorem. Maldonado–Martínez-Sandoval–Raggi–Roldán-Pensado arXiv2608.15853v3 §1 explicitly gives the open exact strict total-order scope and cites Guttman/Lingoes and Maehara. The manuscript now credits this and does not assert the finite-n exact optimum. It expressly distinguishes strict total orders from general tie/preorder descriptions. The claimed leading-order improvement is provisional, not a priority or peer-review claim.
+
+Corollary 4 passes independently: choose a hard feasible rank R with lower dimension n−O(n/√log n) from Theorem 3, and extend its acyclic comparison graph to a complete strict order of unordered edges. Every Euclidean realization of the extension realizes R, so cannot have smaller dimension. Universal upper n−2 is the established theorem. For independent identically distributed continuous edge lengths, the complete orders are uniform; the induced rank distribution is precisely the random model already bounded using at most floor(n/2)^m linear extensions per rank. The event of small dimension for the complete order is contained in the corresponding event for the rank. This establishes the same exponential concentration and fixed-fraction exponent, without needing to count signs of disjoint-pair comparisons. Bilu–Linial phrasing is expressly for strict orders, consistent with current source.
+
+All remaining mathematical components match the earlier audited structure: acyclic feasibility and O(n²) decision; Stanley exact count; matching-width lower bound and hyperplane-chamber upper; triangular gauge valid for degenerate configurations; Warren strict quadratic sign count in D variables; exact m−D identity, uniform O(n²) error and both typical models. The arXiv v1 count correction 360 versus 426 is accurately version-scoped. No new issue found.
+
+Prior priority remains provisional; no new historical archive search conducted. This is an internal mathematical audit, not peer review or formal verification.
