@@ -1,5 +1,9 @@
 # Research catalog — Blake Stone
 
+## [Derrida–Retaux critical survival and uniform lattice law · 26 December 2026](Probability/Derrida-Retaux-Critical-Profile-and-Free-Energy-20261226/README.md)
+
+Proposed proof of the exact equivalent 4/((m−1)²n²) and the tilted local profile under the conjectured third moment condition. Internal review and exact recurrence checks included. External verification and priority assessment remain open.
+
 ## December 26 — Dense clique tails and microscopic record-ordering phase transition
 
 - [Doldo–Pender second critical update period](Applied-Mathematics/Doldo-Pender-Three-Queue-Second-Critical-Exact-Floquet-Symmetry-Breaking-20261226/README.md): Exact unique swapped branch, certified source numerical threshold, supercritical local symmetry breaking activating third queue. No global basin claim.
