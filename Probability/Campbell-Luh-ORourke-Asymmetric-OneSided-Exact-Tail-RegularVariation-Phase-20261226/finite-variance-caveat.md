@@ -1,0 +1,19 @@
+# Bounded positive tail alone does not suffice for upper Laplacian Gumbel fluctuations under only finite variance
+
+**Post-audit status (December 26, 2026):** Completed two independent cold mathematical and source checks, [caveat-independent-audit.md](caveat-independent-audit.md) and [caveat-formal-audit.md](caveat-formal-audit.md). Frozen pre-status source SHA-256 cac66368b4b00030e01fb007469ee9d6fcfb8065275396ad08da360ccc066953. Internal audit completed, historical candidate wording below refers to pre-audit status. No external peer review or first-priority claim. See [priority screen](priority-screen.md).
+
+Candidate short scope companion, Dec 26 2026. Same source Campbell–Luh–O'Rourke arXiv:2610.09076 and prior sign-specific threshold companion, which gives sufficiency assuming E|ξ|^{2+δ}<∞. The following example shows that replacing that extra moment by finite variance alone is false, despite the positive-tail threshold being satisfied trivially. This complements the earlier exact joint threshold under finite variance; it does not refute the actual source finite-fourth conjecture. Standard Chernoff and Bandeira–van Handel bounded-centered matrix norm inequality credited as earlier. No separate named count or first-priority claim.
+
+Fix p∈(1,3/2) and let Z≥e have tail P(Z>t)=e² t^-2(log t)^-p for t≥e (monotone continuous valid tail, value1 at e). Let ξ=(E Z−Z)/sqrt(Var Z). It is centered, variance one, bounded above, with P(ξ<−x)∼c x^-2(log x)^-p, c>0. E Z² finite since p>1, variance positive, mean finite. No E|ξ|^{2+δ} for any δ>0.
+
+Let A,L as usual symmetric normalized iid atom Laplacian, a_n=√(2log n), b_n as source. We claim
+ λ_1(L)−a_n→−∞ in probability, in particular a_n(λ_1−b_n)→−∞.
+Thus no upper Gumbel with classical center despite zero positive tail for large x.
+
+Proof. Truncate atom at M_n=√n/log n, writing C_ij=ξ_ij1{|ξ_ij|≤M_n}/√n. For all large n the deleted entries are all negative, so L=L_C+Σ_deleted A_ij(e_i−e_j)(e_i−e_j)^T≤L_C in semidefinite order. Hence λ_1(L)≤λ_1(L_C)≤max_i D_i^c+||C||, where D^c row sums of C.
+
+Write μ_n=Eξ1{|ξ|≤M_n}, σ_n²=Var(ξ1{|ξ|≤M_n})=1−d_n. Tail integration gives |μ_n|≤C M_n^-1(log M_n)^-p and E[ξ²1{|ξ|>M_n}]∼(2c/(p−1))(log M_n)^{1−p}; indeed 2∫_M^∞ t P(|ξ|>t)dt∼2c/(p−1) log^{1−p} M and boundary term O(log^-p M) smaller. Thus d_n∼c' (log n)^{1−p}>0, and row mean (n−1)μ_n/√n=O(log^{1−p} n)=o(1). Centered adjacency bounded2/log n per entry, bounded row variance, so BvH centered bound E||C−EC||≤C_0(1+log^-1 n √log n)=O(1), and ||EC||≤√n|μ_n|=o(1). Hence ||C||=O_P(1).
+
+Truncated third moment E|ξ|³1{|ξ|≤M}≤C M(log M)^−p: integrate t² tail bound up to M, split at √M, then log t≥(log M)/2 on upper range. Centering costs at most constant factor. For W=(ξ1{|ξ|≤M_n}−μ_n)/√n, n E|W|³≤C(log n)^−1−p, and |W|≤2/log n. If S=sum of n−1 independent W, variance v_n=(1−1/n)σ_n², its log mgf c_n(t)=v_n t²/2+o(1) uniformly |t|≤C a_n. Indeed Taylor cubic error O(|t|³ n E|W|³ exp(2|t|/log n))=O(log^{1/2−p}n)→0, and logarithmic expansion additional O(t^4/n)→0. Set z_n=(1−d_n/4)a_n, t=z_n/v_n=O(a_n). Chernoff gives P(S>z_n)≤exp(−z_n²/(2v_n)+o(1)). The ratio (1−d/4)²/(1−d)≥1+d/2 for 0<d<1. Thus union over all n rows gives P(max centered row sum>z_n)≤exp(−(d_n/2)log n+o(1))→0, because d_n log n≈log^{2−p} n→∞. Independence between rows not needed. Consequently λ_1(L)≤a_n−(d_n/4)a_n+O_P(1), and d_n a_n grows as a positive constant times log^{3/2−p}n→∞. This proves the claim.
+
+Interpretation: an asymmetric very heavy *negative* tail can suppress normal upper row extremes through a slowly vanishing truncated variance deficit. This does not require positive outlier edges. It establishes only that the extra moment in the sufficient sign-specific theorem cannot be dropped wholesale in favor of finite variance; it does not prove that a power moment strictly above two is necessary, or characterize all opposite-tail log moment conditions. Independent cold review pending.
