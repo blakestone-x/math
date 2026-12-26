@@ -1,0 +1,7 @@
+# The exact two-sided Laplacian universality threshold and critical mixed Poisson phase
+
+**Status:** Both manuscripts independently mathematically audited twice; priority provisional, no external review or Lean claim.
+
+For the fixed iid centered variance-one entry law, joint upper/lower Gaussian-edge Poisson universality holds exactly when x⁴P(|ξ|>x)/(log x)²→0. The criterion is necessary for both-marginal convergence (or the two-sided norm limit) and sufficient with the full signed Poisson processes. This sharpens the earlier weak-fourth-tail sufficiency. At nonzero finite critical signed-tail constants, the distinct companion gives a two-scale limit: independent fine Gaussian edge processes and coarse giant-edge Poisson processes, the corresponding defective fine maximum CDF, and exact conditional Gumbel after excluding supercritical edges. No arbitrary oscillatory tail or single-sided necessity claim in these two manuscripts. The original Gaussian source and random matrix norm prior are credited. Related results form one research program.
+
+[Exact threshold proof](manuscript.md) · [PDF](paper.pdf) · [Independent audit 1](formal-audit.md) · [Independent audit 2](probability-audit.md) · [Critical phase proof](critical.md) · [PDF](critical.pdf) · [Critical audit 1](critical-formal-audit.md) · [Critical audit 2](critical-energy-audit.md) · [Priority screen](priority-screen.md) · [Checksums](SHA256SUMS)
