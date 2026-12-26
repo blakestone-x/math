@@ -1,5 +1,13 @@
 # Math research — Blake Stone
 
+## December 26 — Infinite dislocation classification, all-budget power domination and exact matrix VC encoding (02:58 UTC)
+
+- [Haas–Pitman–Winkel fixed-factor sigma-finite classification](Probability/Haas-Pitman-Winkel-Fixed-Factor-Sigma-Finite-Classification-20261226/README.md): Exhaustive infinite nonbinary conservative dislocations are scaled PD*(α,θ), 0<α<1, −2α<θ≤−α. Extends Gnedin–Haulk–Pitman's probability theorem via finite multiblock rates, weighted beta moment recovery and finite-tilt uniqueness. HPW construction and earlier probability classification credited. Separate dissipative algebraic extension only, no tree or erosion claim outside source. Two independent exact audits, priority provisional.
+- [Fault-tolerant power domination for arbitrary joins and P4-sparse graphs](Graph-Theory/Digrazia-Lucci-Tolomei-All-Budget-Fault-Tolerant-Power-Domination-20261226/README.md): Exact all-budget join and spider formulas give explicit O(n(k+1)^4) P4-sparse / O(n(k+1)^3) cograph optimization and witnesses. Prior fixed-budget generic logic algorithms credited; exact finite checker and independent cold proof audits passed.
+- [Actual Lean matrix/projective VC encodings](Verification/BIST-Matrix-Projective-VC-Lean-20261226/README.md): Quadratic matrix equality and cubic projective minors, exact proportionality and unit-matrix hypotheses, t<6nd²; actual fresh pinned triple build and independent frozen importer checks. No formal subgroup embedding/quotient, sampling, or reconstruction runtime.
+
+Two audited proof packets and one checked formalization bridge. No external peer review or priority determination.
+
 ## December 26 — Regular polygon union conjectures and exact Lean VC bound (02:54 UTC)
 
 - [Regular polygons: modular shift and local critical-point classification](Geometry/Kiss-Vidnyanszky-Regular-Polygon-Unions-Exact-Classification-20261226/README.md): Kiss–Vidnyánszky 2014 Conjectures 4.1 and 4.2 and Question 4.5, exact signed support-line quadratic and rotation-dependent twisted Fourier energy. Higher ratio iff k≡1 mod n for the source shifts; local maximum up to k≤1+n/2 and saddle above. Counterexamples with floor(n/2)+2 copies for every n≥3, disproving proposed minimum n for n≥5 but not establishing exact minimum. Two independent internal audits; priority provisional.
