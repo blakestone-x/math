@@ -1,0 +1,39 @@
+import SBFSupport
+#check SBF.lower_scaled_greatest_converges
+#check SBF.lowerIter_reaches_greatest_on_support
+#check SBF.supercritical_witness_reachable
+#check SBF.supercritical_right_witness
+#check SBF.subcritical_greatest_zero
+#check SBF.subcritical_weighted_no_positive
+#check SBF.fixed_same_support_unique
+#check SBF.greatest_ge_subsolution
+#check SBF.fixed_support_forward
+#check SBF.greatest_fixed_characterization
+#print axioms SBF.lower_scaled_greatest_converges
+#print axioms SBF.lowerIter_reaches_greatest_on_support
+#print axioms SBF.supercritical_witness_reachable
+#print axioms SBF.supercritical_right_witness
+#print axioms SBF.subcritical_greatest_zero
+#print axioms SBF.subcritical_weighted_no_positive
+#print axioms SBF.fixed_same_support_unique
+#print axioms SBF.greatest_ge_subsolution
+#print axioms SBF.fixed_support_forward
+#print axioms SBF.greatest_fixed_characterization
+#check SBF.exists_source_positive_ancestor
+#check SBF.source_SCC_no_external_contribution
+#check SBF.superBlock_reachable_positive
+#check SBF.subBlock_impossible_for_positive_source
+#check SBF.fixed_support_has_supercritical_ancestor_under_witnesses
+#check SBF.full_reducible_support_phase_under_witnesses
+#print axioms SBF.exists_source_positive_ancestor
+#print axioms SBF.source_SCC_no_external_contribution
+#print axioms SBF.superBlock_reachable_positive
+#print axioms SBF.subBlock_impossible_for_positive_source
+#print axioms SBF.fixed_support_has_supercritical_ancestor_under_witnesses
+#print axioms SBF.full_reducible_support_phase_under_witnesses
+#check SBF.positive_source_is_superBlock
+#check SBF.fixed_support_has_supercritical_ancestor
+#check SBF.full_reducible_support_phase
+#print axioms SBF.positive_source_is_superBlock
+#print axioms SBF.fixed_support_has_supercritical_ancestor
+#print axioms SBF.full_reducible_support_phase

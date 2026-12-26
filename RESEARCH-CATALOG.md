@@ -1,5 +1,15 @@
 # Research catalog — Blake Stone
 
+## December 26 — Exact INAR limit classification, actual stationary density log-tail and finite algebraic support in Lean
+
+- [Complete 2007 INAR limit characterization and compound-Poisson conjecture counterexample](Probability/Gyorfi-Ispany-Pap-Varga-Nearly-Critical-INAR-Exact-DSD-Limits-Theorem5-Classification-20261226/README.md): All proper marginal limits in near-critical diverging deficit exactly DSD, every schedule attainability, precise source Thm5(ii) exponential moment subclass, even-Poisson obstruction even summable strict deficits. Prior DSD Steutel–van Harn and Kevei–Kubatovics restricted functional theorem credited.
+- [Exact actual stationary logarithmic survival and pointwise density tails](Probability/Dean-Majumdar-Schawe-Actual-Stationary-Run-Tumble-Survival-and-Pointwise-Log-Density-Tails-20261226/README.md): All fixed 0<n<1/2, rigorous source Eq33 predicted coefficient using Perron Feynman–Kac and reserved single flip density lower + smooth signed mollifier upper. No prefactor/finite-time LDP or novelty of predicted coefficient. Dual cold audits.
+- [Actual complete finite fluid-map support classification in Lean](Verification/Sankararaman-Baccelli-Foss-Actual-Finite-Fluid-Greatest-Fixed-Point-Unconditional-SCC-Support-Lean-20261226/README.md): Root29 combined reports and independent19 standard-only integrated Check; actual greatest fixed point and common-support uniqueness, unconditional support iff reachable from strict right-witness SCC; PF equivalence to spectral radius and stochastic convergence remain prose.
+- [Standalone nine-page complete queueing instability and fluid-rate phase diagram](Papers/Sankararaman-Baccelli-Foss-Conjecture1-17-Exact-All-Load-Spectral-Fluid-Phase-Diagram-20261226/README.md): Audited all-dimensional strict instability, exact homogeneous/finite reducible speeds and directed propagation. Critical slope zero does not imply stability. Actual LaTeX/PDF and two fidelity audits; no additional discovery count.
+- [Standalone nine-page two configuration-model conjectures proof](Papers/VanDerHofstad-VanDerHoorn-Litvak-Stegehuis-Two-Configuration-Model-Conjectures-Erased-Edge-Pearson-20261226/README.md): Audited exact erased-edge exponent/log coefficient and Pearson Gaussian double-loop variance correction candidate. Source and prior credited, no accepted erratum or additional count.
+
+Two mathematical research groupings, one Lean component and two standalone consolidations. Internal audits only; no external review, settled priority or accepted erratum.
+
 ## December 26 — Complete queueing phase diagram, configuration-model results, universal tree limit, stationary run-and-tumble correction
 
 - [Complete strict supercritical interference queue instability conjecture](Probability/Sankararaman-Baccelli-Foss-Conjecture1-17-All-Dimensions-Supercritical-Interference-Queues-20261226/README.md): SBF 2017/2019 Conj1.17 full lattice finite range symmetric nonnegative all dimensions, λΣa>1 implies a.s. backward instability; forward linear escape a.s. via finite near-min Perron bound and uniform monotone tail. Heterogeneous finite spectral extension, no critical stability. Withdrawn Popineau–Shneer 2023 attempt credited.
@@ -63,7 +73,7 @@ All are internally audited; external peer review and priority remain provisional
 
 ## Read the research
 
-- [Ranked guide to the strongest 28 research programs](TOP-RESULTS.md) — ranked by significance, exact scope, independent evidence and readiness.
+- [Ranked guide to the strongest 29 research programs](TOP-RESULTS.md) — ranked by significance, exact scope, independent evidence and readiness.
 - [Recent release index](RELEASE-INDEX.md) — batches and immutable history.
 - [Research catalog and historical indexes](RESEARCH-CATALOG.md).
 - [Proof scoreboard](SCOREBOARD.md) · [Research ledger](RESEARCH_LEDGER.md) · [Reproducibility](REPRODUCIBILITY.md) · [Citation metadata](CITATION.cff).
