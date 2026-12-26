@@ -9,3 +9,7 @@ Exact affine-lattice sinc-Gram limiting spectral measure and explicit Wasserstei
 ## Independent internal receipts
 - [energy-audit.md](energy-audit.md)
 - [geometry-audit.md](geometry-audit.md)
+
+## General spectral transfer and explicit nonuniversality
+
+[Proof](transfer.md) · [PDF](transfer.pdf) · [geometry audit](transfer-geometry-audit.md) · [independent hypercube audit](transfer-hypercube-audit.md). Same local Poisson pair correlations can yield radically different global spectra. Explicit slowly growing phase family uses prior signed periodic all-order Poisson correlations of Lutsko–Technau, not a new arithmetic theorem. No Model B or bimodal-density claim.

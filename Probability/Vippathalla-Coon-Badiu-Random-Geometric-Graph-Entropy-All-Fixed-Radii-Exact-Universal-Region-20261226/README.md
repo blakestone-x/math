@@ -25,3 +25,7 @@ Fixed polyhedral cube active-facet rank, torus structural/unlabelled rank and O(
 [Fixed-norm proof](fixed-norm-rank.md) · [PDF](fixed-norm-rank.pdf) · [energy audit](fixed-norm-rank-energy-audit.md) · [formal lane audit](fixed-norm-rank-formal-audit.md).
 
 [Near-diameter Euclidean cube](near-diameter-cube.md) · [PDF](near-diameter-cube.pdf) · [probability audit](near-diameter-cube-probability-audit.md) · [geometry audit](near-diameter-cube-geometry-audit.md). Exact active corner cap and anisotropic two-scale regimes; no all-norm near-diameter claim.
+
+## Near-diameter Euclidean torus
+
+[Exact three-regime antipodal theorem](near-diameter-torus.md) · [PDF](near-diameter-torus.pdf) · [geometry audit](near-diameter-torus-geometry-audit.md) · [probability audit](near-diameter-torus-probability-audit.md). Distinct antipodal two-type Poisson local law and one-dimensional reciprocal component constant e^(−2λ)(1+λ), no global bipartiteness or first ordinary small-radius claim.

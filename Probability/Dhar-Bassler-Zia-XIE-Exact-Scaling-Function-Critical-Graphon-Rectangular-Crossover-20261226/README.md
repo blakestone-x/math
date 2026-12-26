@@ -15,3 +15,7 @@ The exact critical surface z*=n/m and finite/diverging scaled-bias windows yield
 ## Stationary critical reflected diffusion
 
 [Proof](dynamics.md) · [PDF](dynamics.pdf) · [prior audit](dynamics-prior-audit.md) · [independent hypercube audit](dynamics-hypercube-audit.md). Exact stationary n^4-attempt time process reflected Brownian limit, bias drift and autocovariance, full-chain mixing lower bound only. No arbitrary-start or upper bound.
+
+## Extremal deterministic starts and uniform macroscopic density equilibration
+
+[Proof](extrema.md) · [PDF](extrema.pdf) · [geometry audit](extrema-geometry-audit.md) · [probability audit](extrema-probability-audit.md). Shared-permutation grand coupling, common-driver reflected diffusion from extreme states, uniform later-time normalized edge-density Wasserstein bound. No full-matrix total variation upper or arbitrary-start early path formula.
