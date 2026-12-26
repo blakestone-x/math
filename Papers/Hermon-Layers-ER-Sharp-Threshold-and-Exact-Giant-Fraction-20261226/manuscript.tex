@@ -1,0 +1,991 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{remark}{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Poi}{\operatorname{Pois}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\convp}{\xrightarrow{\mathbb P}}
+\title{Sharp giant-component thresholds and limiting component fractions\\
+in the Erd\H{o}s--R\'enyi layers model}
+\author{Blake Stone}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The layers model retains each vertex of a graph if at most a prescribed
+number of its neighbours have smaller independent uniform ages. Hermon
+asked for the critical mean degree for the emergence of a giant in the
+first three layers of an Erd\H{o}s--R\'enyi random graph.
+For every fixed number of layers \(k\ge3\), we characterize the exact
+critical mean degree \(c_k\) as the first zero of a two-dimensional
+linear differential equation. There is no linear-size component at or below
+\(c_k\), and a giant exists with high probability above \(c_k\).
+The thresholds strictly decrease to one.
+In particular \(1.528<c_3<1.532\), with a reproducible integer
+certificate. Above criticality the largest component fraction converges
+in probability to a specified marked Galton--Watson survival probability,
+characterized by an explicit nonlinear integral equation; the
+second-largest component is sublinear. The proof combines a marked-tree
+attempt process, conservative age quantization, conditional uniform stub
+matchings and a finite exploration that produces an active frontier in
+every compatible type. This method accommodates the dependence of vertex
+retention on the original graph.
+\end{abstract}
+
+\section{Introduction and main results}
+
+Let \(G_n\) be the simple Erd\H{o}s--R\'enyi graph \(G(n,c/n)\) for fixed
+\(c>0\) and \(n>c\). Independently give its vertices uniform ages in
+\([0,1]\). The graph \(T_k(G_n)\) comprises all vertices having at most
+\(k-1\) neighbours of smaller age, with the induced edges. This is the
+layers model of Feige, Hermon and Reichman \cite{FHR} and Hermon
+\cite{Hermon}. It is a dependent vertex percolation rather than an
+independent site-thinning of the original graph.
+
+Hermon \cite[Question~5.4, p.~147]{Hermon} asks for the critical \(c\) for a
+giant in \(T_3(G(n,c/n))\). The preceding discussion records partial
+results near \(c=1\) and for other degree distributions, and identifies
+even the threshold monotonicity in the ER model as unclear. The following
+result establishes the entire fixed-\(c\) threshold and gives the giant
+fraction. The statements about \(k=1,2\) are included for clarity, not
+as claims of priority over the much broader results on \(T_2\) in
+\cite{Hermon,FHR}.
+
+For integers \(j\) set
+\[
+ F_j(x)=
+ \begin{cases}
+ e^{-x}\displaystyle\sum_{r=0}^j x^r/r!,&j\ge0,\\
+ 0,&j<0 .
+ \end{cases}
+\]
+For \(k\ge2\), define \(u,v\) by the initial-value problem
+\begin{equation}
+ \binom{u'}{v'}=
+ \begin{pmatrix}F_{k-2}(x)&F_{k-1}(x)\\
+ -F_{k-3}(x)&-F_{k-2}(x)\end{pmatrix}
+ \binom{u}{v},\qquad u(0)=0,\quad v(0)=1,       \label{eq:ivp}
+\end{equation}
+and let \(c_k\) be the first positive zero of \(v\), or infinity if it
+has no zero. Existence and uniqueness of the solution on \([0,\infty)\)
+follow from linear ODE theory.
+
+\begin{theorem}[All-layer threshold]\label{thm:threshold}
+For each fixed \(k\ge3\), \(1<c_k<\infty\). For the largest component
+order \(L_1\) in \(T_k(G_n)\),
+\begin{enumerate}
+\item if \(c\le c_k\), then \(L_1/n\convp0\);
+\item if \(c>c_k\), there exists \(\varepsilon=\varepsilon(c,k)>0\) such
+that \(\PP(L_1\ge\varepsilon n)\to1\).
+\end{enumerate}
+Moreover \(c_3>c_4>\cdots\downarrow1\), and
+\(1.528<c_3<1.532\) (ordinary numerical integration suggests
+\(c_3\simeq1.5299147\)). For \(k=2\) the largest component is sublinear
+for every finite \(c\); \(T_1\) has no edges.
+\end{theorem}
+
+For the limiting giant fraction, let \(a\in\{0,1\}\) and \(x\in[0,c]\)
+denote a younger-parent flag and a scaled age, respectively.
+Define \(r_a(x)\) as the survival probability of the following attempt
+process: the children of an attempted vertex form a rate-one Poisson
+process of ages on \([0,c]\); if at most \(k-1-a\) ages are smaller than
+\(x\), all children become attempts, otherwise none do. A child of age
+\(y<x\) has flag \(0\), and one of age \(y>x\) has flag \(1\).
+The root has flag \(0\), and each attempt uses independent offspring
+conditional on its type. Put
+\[
+ A(x)=\int_0^x r_0(y)\,dy,\qquad B(x)=\int_x^c r_1(y)\,dy,
+ \qquad \rho_k(c)=c^{-1}\int_0^c r_0(x)\,dx .
+\]
+
+\begin{theorem}[Giant fraction and uniqueness]\label{thm:fraction}
+With \(L_2\) denoting the second-largest component order, and missing
+components assigned order zero,
+\[
+ L_1/n\convp\rho_k(c),\qquad L_2/n\convp0 .
+\]
+For \(k\ge3\), \(\rho_k(c)>0\) exactly when \(c>c_k\).
+The pair \(r\) is the greatest measurable solution in \([0,1]^2\) of
+\begin{equation}
+ r_a(x)=F_{k-1-a}(x)-e^{-A(x)-B(x)}
+                    F_{k-1-a}\bigl(x-A(x)\bigr).  \label{eq:nonlinear}
+\end{equation}
+Iteration of the right-hand side from the constant pair \(1\)
+decreases to this solution.
+\end{theorem}
+
+The thresholds and fractions are for fixed \(k,c\) as \(n\to\infty\).
+There is no assertion of monotonicity of the retained vertex set in
+\(c\). We do not address critical-window scaling or the distinct lattice
+question in \cite{Hermon}. In particular the few printed decimal digits
+beyond the certified interval are illustrative, not part of the theorem.
+
+\section{A positive operator for marked-tree attempts}
+
+Scale ages by \(c\). On the Poisson(\(c\)) Galton--Watson local limit of
+the ER graph, the independent child ages of a vertex form a rate-one
+Poisson point process on \([0,c]\). A nonroot vertex is called an
+attempt whether or not it eventually passes the retention test. This
+choice is useful: ancestor acceptance may depend on an attempted child's
+age, but not on that child's own offspring. Consequently, conditional on
+the attempted types at any generation, all their next reproduction
+variables are independent. The root is an attempt with no parent
+(flag zero). Infinitely many generations of attempts occur precisely
+when the retained component of the root is infinite. Indeed a failed
+attempt has no offspring, and an infinite lineage must consist of
+retained vertices; conversely an infinite locally finite retained
+component has arbitrary levels.
+
+For a nonnegative bounded pair \(f=(f_0,f_1)\), the expected total
+weight of new attempts from type \((a,x)\) is
+\begin{equation}
+ (K_{k,c}f)_a(x)=
+ F_{k-2-a}(x)\int_0^x f_0(y)\,dy+
+ F_{k-1-a}(x)\int_x^c f_1(y)\,dy .              \label{eq:K}
+\end{equation}
+For a specified additional younger child, the number of other younger
+children must be at most \(k-2-a\), whereas for a specified older child
+the bound is \(k-1-a\). The formula follows by the Poisson factorial
+identity \(r\PP(\Poi(t)=r)=t\PP(\Poi(t)=r-1)\), or the equivalent
+standard Poisson insertion formula.
+
+As long as \(v>0\) in \eqref{eq:ivp}, \(u>0\) for \(x>0\) and
+\(v'<0\) (for \(k\ge2\)). At a first finite zero \(c_k\) with
+\(k\ge3\), \(v'(c_k)=-F_{k-3}(c_k)u(c_k)<0\).
+The pair \(f_0=u'\), \(f_1=-v'\) is then continuous and strictly positive
+on \([0,c_k]\), including the endpoints, and
+\[
+ \int_0^x f_0=u(x),\quad \int_x^{c_k}f_1=v(x),
+ \quad K_{k,c_k}f=f.                           \tag{A}
+\]
+If \(c<c_k\), the same pair on \([0,c]\) is continuous and strictly
+positive, and the second integral is \(v(x)-v(c)\). Hence
+\[
+ K_{k,c}f=f-F_{k-1-a}(x)v(c)\le(1-\delta)f
+\]
+componentwise for some \(\delta>0\); the last comparison is uniform on
+the compact type space.
+
+If \(c>c_k\), \(k\ge3\), extend the positive pair (A) to \([0,c]\)
+by giving each coordinate the same sufficiently small positive constant
+\(m\) on \((c_k,c]\). For \(x\le c_k\), the additional older interval
+adds \(m(c-c_k)F_{k-1-a}(x)\), uniformly positive. For \(x>c_k\), the
+first integral includes \(\int_0^{c_k} f_0>0\) and
+\(F_{k-2-a}(x)\) has a positive lower bound there. Choosing \(m\)
+smaller than half this product yields
+\begin{equation}
+ 0<\inf_{a,x} f_a(x)\le\sup_{a,x} f_a(x)<\infty,
+ \qquad K_{k,c}f\ge(1+\delta)f                 \label{eq:super}
+\end{equation}
+for a uniform \(\delta>0\). The extension is piecewise continuous and
+has at most one jump at \(c_k\).
+
+A positive operator cannot simultaneously have two positive bounded
+pairs, both with positive infimum, satisfying \(Kf\le(1-\delta)f\)
+and \(Kg\ge g\): there is a constant \(C\) with \(g\le Cf\), so
+\(g\le K^t g\le C(1-\delta)^t f\), a contradiction. The analogous
+incompatibility of \(Kf=f\) with \(Kg\ge(1+\delta)g\) follows by
+the same iteration.
+
+\section{The critical values}
+
+For \(k=3\), the variable \(w=u+(1+x)v\) simplifies
+\eqref{eq:ivp} to
+\begin{equation}
+ v'=-e^{-x}w,\qquad w'=[1-e^{-x}(x+x^2/2)]v,
+ \qquad v(0)=w(0)=1.                           \label{eq:vw}
+\end{equation}
+The bracket is strictly positive since \(e^x>x+x^2/2\) for \(x\ge0\).
+If \(v\) never vanished, \(w\) would strictly increase from one. This
+would give
+\[
+ v(x)=1-\int_0^x e^{-t}w(t)\,dt,
+ \qquad \int_0^\infty e^{-t}w(t)\,dt>1 ,
+\]
+a contradiction. Thus \(c_3<\infty\).
+
+For \(k\ge3\), \(K_{k,c}\ge K_{3,c}\) on nonnegative pairs. If
+\(c>c_3\) but \(v\) for \(k\) has no zero on \([0,c]\), the strict
+subeigenfunction just constructed contradicts the strict positive
+supereigenfunction for \(k=3\) on this interval. Hence \(c_k\le c_3\).
+
+At \(c=c_k\), take \(f\) from (A) and \(g=K_{k+1,c_k}f\).
+We have \(g\ge f\), strictly for both coordinates at \(x>0\), from
+the strict increase of the Poisson probabilities \(F_j(x)\) with \(j\)
+when \(x>0\). The positive continuous function
+\(K_{k+1,c_k}(g-f)\) is strictly positive in both coordinates everywhere,
+including \(0,c_k\), since an integral over a nonempty positive-age
+range is available at each endpoint. It has a positive minimum.
+Consequently \(K_{k+1,c_k}g\ge(1+\delta)g\). Restricting \(g\) to
+\([0,c']\) for \(c'<c_k\) sufficiently close to \(c_k\) retains a
+strict margin, since only bounded integrals over a short interval are
+lost. The previous comparisons imply \(c_{k+1}<c_k\).
+
+At \(c=1\), the constant pair \(1\) satisfies \(K_{k,1}1\le1\)
+with strict inequality for both coordinates of all \(x>0\), because
+\(F_j(x)<1\) for finite \(j\) and \(x>0\).
+Also \((K_{k,1}^2 1)_a(0)<1\) by integration.
+Since \(K^2 1\le K1\) on positive ages, continuity and compactness give
+\(K^2 1\le(1-\delta)1\). A harmonic or strictly super-eigenfunction
+on \([0,1]\) would contradict this by iteration; hence \(c_k>1\).
+For each fixed \(c>1\), the three coefficients
+\(F_{k-3},F_{k-2},F_{k-1}\) converge uniformly to 1 on \([0,c]\).
+Thus \(K_{k,c}1\ge(1+\delta)1\) for all sufficiently large \(k\),
+and the comparison gives \(c_k<c\). Together, the thresholds decrease
+strictly to 1.
+
+For \(k=2\), \eqref{eq:ivp} gives \(v'=-e^{-x}v\) and
+\(v(x)=\exp(e^{-x}-1)>0\). The strict subeigenfunction applies to
+every finite \(c\). For \(k=1\) two adjacent vertices cannot both be
+local minima.
+
+\subsection{A certified numerical interval for \texorpdfstring{\(c_3\)}{c3}}
+
+In \eqref{eq:vw} write \(y=(v,w)\), \(y'=A(x)y\). For \(x\in[0,2]\)
+the induced infinity norm satisfies \(\|A\|_\infty\le1\) and
+\(\|A'\|_\infty\le1\): the derivative of the lower-left entry is
+\(-e^{-x}(1-x^2/2)\). Therefore
+\(\|y\|_\infty\le e^2\) and \(\|y''\|_\infty\le2e^2\).
+With \(h=10^{-5}\), Euler iteration obeys
+\[
+ \|y(ih)-y_i\|_\infty
+ \le h e^2((1+h)^i-1)
+ \le h e^2(e^2-1)<0.000474 \quad(ih\le2).
+\]
+The first inequality is the geometric accumulation of local error
+at most \(h^2e^2\) under propagation factor \(1+h\).
+
+The accompanying integer checker encloses the Euler iterates using
+denominator \(10^{18}\), outward-rounded fixed-point interval
+multiplication, and the alternating Taylor interval
+\[
+ [1-h+h^2/2-h^3/6,\;1-h+h^2/2]
+\]
+for \(e^{-h}\). At each step it maintains an interval \(E_i\) for
+\(e^{-ih}\), updated by multiplication by that factor. It performs the
+simultaneous Euler update
+\[
+ v_{i+1}=v_i-hE_iw_i,\qquad
+ w_{i+1}=w_i+h[1-E_i(ih+(ih)^2/2)]v_i .
+\]
+The exact interval endpoint numerators for the two values of \(v_i\)
+are as follows, with denominator \(10^{18}\):
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+\(i\)& lower & upper\\
+\midrule
+152800 & 587206610528687 & 587206622091974\\
+153200 & -649629439535038 & -649629427934579\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus \(v(1.528)>0\) and \(v(1.532)<0\). To check that the bracket
+contains the \emph{first} zero, note that the solution of the linear
+system never vanishes simultaneously. Its continuous polar angle
+\(\phi\) in the \((v,w)\)-plane starts at \(\pi/4\) and obeys
+\[
+ \phi'=\frac{[1-e^{-x}(x+x^2/2)]v^2+e^{-x}w^2}{v^2+w^2}\in(0,1].
+\]
+A second zero of \(v\) requires \(\phi=3\pi/2\) and elapsed time
+at least \(5\pi/4>2\). This proves the certified interval. The extra
+decimal digits quoted in Theorem~\ref{thm:threshold} are only an
+illustration from decreasing-step Runge--Kutta integration.
+
+\section{Extinction and the absence of a giant}
+
+Let \(W_t\) be the total \(f\)-weight of attempts in generation \(t\)
+in the marked tree. In the strictly subcritical case the uniform
+subeigenfunction implies \(\EE[W_{t+1}\mid\mathcal F_t]\le
+(1-\delta)W_t\). A nonempty generation has weight bounded below,
+so the probability of survival to generation \(t\) tends to zero.
+At \(c=c_k<\infty\), (A) makes \(W_t\) a nonnegative integrable
+martingale. It converges almost surely to a finite value; therefore,
+as each attempt weighs at least a fixed positive constant, generation
+sizes are bounded almost surely (by a path-dependent finite integer).
+If a nonempty generation has at most \(M\) attempts, the conditional
+probability of extinction in the next generation is at least
+\(e^{-cM}\), by all independent Poisson offspring counts being zero.
+Iteration over generations with at most \(M\) attempts and a countable
+union over fixed \(M\) shows that survival with bounded generation sizes
+has probability zero. This proves extinction also at equality.
+
+For a fixed integer \(M\), the event that a uniformly sampled root in
+\(T_k(G_n)\) has retained component of size at least \(M\) depends on
+its original marked ball of radius \(M+1\). A connected \(M\)-vertex
+witness can be taken within distance \(M-1\), and individual
+acceptability depends only on a vertex's immediate neighbours.
+For each fixed radius the marked ER ball converges in law to the
+marked Poisson Galton--Watson ball. One can verify this by breadth-first
+exposure, truncating the total number of discovered vertices at \(C\),
+using binomial offspring convergence, and a collision bound
+\(O(C^2/n)\) on the truncation. Then \(C\to\infty\) since each finite
+limiting ball is almost surely finite. Independent continuous marks
+give unambiguous comparisons.
+
+The limiting root-component probabilities tend to zero as \(M\to\infty\)
+by tree extinction. On \(L_1\ge\varepsilon n\), with \(\varepsilon n\ge M\),
+at least \(\varepsilon\) of the vertices have retained component of size
+at least \(M\). Markov's inequality gives
+\[
+ \PP(L_1\ge\varepsilon n)\le \varepsilon^{-1}
+ \PP(\text{uniform root's retained component has at least }M).
+\]
+First \(n\to\infty\), then \(M\to\infty\) proves the claimed sublinear
+bound. This concludes the subcritical and critical parts of
+Theorems~\ref{thm:threshold} and~\ref{thm:fraction}.
+
+\section{Conservative age bins and uniform matchings}\label{sec:bins}
+
+We now fix \(k\ge3\), \(c>c_k\). The transfer of supercriticality
+from the tree to the finite retained graph is the substantive
+dependence issue. We prove more: a conservative finite-age model has
+a unique giant whose fraction equals its own tree survival probability.
+
+Choose \(f\) satisfying \eqref{eq:super}. Partition \([0,c]\) into
+finitely many bins \(I_1,\ldots,I_b\), in age order, with lengths
+\(l_i>0\) and right endpoints \(x_i\). Include \(c_k\) as an endpoint.
+For a bin-\(i\) vertex with degree vector \(d=(d_1,\ldots,d_b)\),
+where \(d_j\) counts incident half-edges to bin \(j\), define conservative
+retention by
+\[
+ R_i(d)=\ind\left\{ \sum_{j\le i}d_j\le k-1,\quad
+                   \sum_j d_j\le D\right\}
+\]
+for a fixed integer \(D\ge2\). In a simple graph this rule retains a
+subset of the actual \(T_k\), because all younger neighbours are in bins
+\(j\le i\), and same-bin neighbours are counted as younger even when
+their ages are larger. This turns the retention decision into one based
+solely on the destination-bin degree vector.
+
+Use oriented half-edge types \((j,i)\), source bin \(j\), destination
+bin \(i\), and assign positive weights
+\[
+ z_{ji}=f_a(x_i),\qquad a=\ind_{\{j\le i\}} .
+\]
+When processing a stub of this type reaches a retained new vertex of
+bin \(i\), remaining stubs to bin \(h\) carry weights \(z_{ih}\).
+For independent \(P_h\sim\Poi(l_h)\), the ideal mean additional weight,
+under size bias by the incoming compatible stub count, is
+\begin{equation}
+ \mathcal M_{ji}
+ =\sum_h z_{ih}\frac{\EE[P_j(P_h-\ind_{\{h=j\}})R_i(P)]}{l_j}.
+                                                        \label{eq:mean}
+\end{equation}
+The Poisson two-fold factorial identity gives the ratio in this formula
+as \(l_h\,\EE R_i(P+e_j+e_h)\).
+Without the degree cap, write \(a=\ind_{\{j\le i\}}\),
+\(d=\ind_{\{h\le i\}}\). The latter expectation is
+\(F_{k-1-a-d}(x_i)\). In particular the uncapped mean is
+\[
+ F_{k-2-a}(x_i)\sum_{h<i} l_h f_0(x_h)
+ +F_{k-2-a}(x_i)l_i f_1(x_i)
+ +F_{k-1-a}(x_i)\sum_{h>i} l_h f_1(x_h).
+\]
+The same-bin child has flag 1 here, rather than 0 as in the younger
+integral of \eqref{eq:K}. This changes the Riemann-sum expression by
+\(O(l_i)\). Since \(f\) is piecewise continuous aligned with the
+partition boundary \(c_k\), all Riemann-sum errors on prefixes
+and suffixes tend uniformly to zero with the mesh. The constant
+gap in \eqref{eq:super}, together with the positive infimum of \(f\),
+therefore gives an absolute positive margin above \(z_{ji}\) in the
+uncapped mean, simultaneously for all \(j,i\), for sufficiently fine
+partitions. Inserting the cap reduces the mean by at most
+\(c\sup f\,\PP(\Poi(c)>D-2)\); this tends to zero uniformly as
+\(D\to\infty\). Fix any sufficiently fine partition and sufficiently
+large \(D\), so that for some \(\gamma>0\)
+\begin{equation}
+ \mathcal M_{ji}\ge z_{ji}+4\gamma\quad\text{for all }j,i. \label{eq:margin}
+\end{equation}
+All subsequent constants may depend on these finite choices.
+
+\subsection{Poissonization and the conditional matching law}
+
+In the finite model use independent Poisson edge multiplicities
+\(\lambda_n=c/(n-c)\) on unordered distinct vertex pairs and independent
+Poisson(\(\lambda_n/2\)) loops at each vertex. The probability of simplicity
+is
+\[
+ e^{-n\lambda_n/2}[e^{-\lambda_n}(1+\lambda_n)]^{n(n-1)/2}
+ \ \longrightarrow\ e^{-c/2-c^2/4}>0.
+\]
+Conditioned on simplicity the graph is exactly \(G(n,c/n)\), since
+\(\lambda_n/(1+\lambda_n)=c/n\). Ages are independently sampled from
+\([0,c]\) in both models. Thus high-probability statements about the
+Poissonized graph transfer to the simple graph.
+
+Condition on the bin labels. If \(n_i\) is the number of vertices
+of bin \(i\), the same multigraph may be generated by independently
+taking Poisson(\(\lambda_n n_i n_j\)) edges between each pair \(i<j\),
+with independent uniform endpoints in those bins. Within bin \(i\),
+take Poisson(\(\lambda_n n_i^2/2\)) edges with independent ordered
+uniform endpoints in that bin. Poisson thinning gives the desired
+multiplicities and loops.
+
+Now also condition on every vertex's degree vector, counting loops
+with two stubs. The conditional distribution consists of independent
+uniform bijections between compatible inter-bin stub pools and uniform
+perfect matchings inside each bin's intra-bin pool. Indeed, assigning
+distinct indices to the stubs and conditioning each endpoint list on
+its multiplicities gives a uniform permutation of its labeled stubs.
+The inter-bin endpoint lists on the two sides are independent, and
+pairing consecutive entries of a uniform intra-bin list gives a
+uniform perfect matching. Independence over bin-pair pools is
+preserved by the factorized conditioning. In particular, after any
+revealed compatible pairs, the undisclosed matching of each pool is
+still uniform.
+
+\subsection{A deterministic good degree-data event}
+
+Write \(d_h(v)\) for the stubs at \(v\) to bin \(h\), and
+\(Q_{ij}=\sum_{v\in i}d_j(v)\) for the pool sizes (\(Q_{ij}=Q_{ji}\)
+when \(i\ne j\)). With high probability
+\[
+ \frac{n_i}{n}\to l_i/c,\qquad \frac{Q_{ij}}n\to l_i l_j/c,
+\]
+and
+\[
+ \frac1{n_i}\sum_{v\in i} d_j(v)(d_h(v)-\ind_{\{h=j\}})R_i(d(v))
+ \ \to\ \EE[P_j(P_h-\ind_{\{h=j\}})R_i(P)]
+\]
+jointly for all finitely many triples. Also in each bin the number of
+retained vertices with exactly one stub to itself is asymptotically
+a positive multiple of \(n\), and in every bin \(i\) the number with
+degree vector exactly \(e_j+e_h\) is asymptotically a positive multiple
+of \(n\) for every \(j,h\). These latter vertices satisfy \(R_i=1\)
+even when both stubs go to the same bin, because \(k\ge3,D\ge2\).
+
+For clarity, these facts are elementary empirical statements, not
+independence assumptions about retention. The bin sizes concentrate
+by the law of large numbers. Given asymptotically typical sizes,
+the inter-bin degree counts at a fixed vertex are independent Poisson
+variables of means \(\lambda_n n_h\); its intra-bin count is
+\(\Poi(\lambda_n(n_i-1))\) plus twice an independent
+\(\Poi(\lambda_n/2)\) loop count. Thus it tends in law to the
+independent Poisson(\(l_h\)) vector. All empirical summands above are
+bounded by constants due to \(D\), or are indicators. Two distinct
+vertices share only their one Poisson edge multiplicity variable.
+Replacing it by an independent copy changes a bounded function of one
+degree vector with probability \(O(1/n)\); this yields covariance
+\(O(1/n)\) for the given bounded empirical functions. The requisite
+averages therefore concentrate. Each pool size has direct Poisson
+concentration (twice a Poisson edge count in an intra-bin pool).
+All the one- and two-stub patterns mentioned have positive limiting
+probability since the bin lengths are positive.
+
+Let \(z_{\min},z_{\max}>0\) be the minimum and maximum weights.
+It follows from \eqref{eq:mean}--\eqref{eq:margin} that we may
+condition from now on upon degree data satisfying the following
+deterministic properties, jointly with probability tending to one:
+there are constants \(b_0,C_0,\beta,\beta_1>0\) such that
+\begin{enumerate}
+\item \(b_0n\le Q_{ij}\le C_0n\) for every pool;
+\item at least \(\beta_1n\) retained one-stub vertices in a fixed bin
+and at least \(\beta n\) vertices with degree vector \(e_j+e_h\) in
+bin \(i\), for every triple;
+\item for each type \((j,i)\),
+\begin{equation}
+ \frac{\displaystyle\sum_{v\in i}d_j(v)R_i(d(v))
+    \sum_h (d_h(v)-\ind_{\{h=j\}})z_{ih}}{Q_{ij}}
+ \ge z_{ji}+3\gamma .                             \label{eq:finite-margin}
+\end{equation}
+\end{enumerate}
+A term with \(d_j(v)=0\) is zero; otherwise its interior factors
+are nonnegative. The conditioning preserves the uniform matchings.
+All exploration estimates below hold uniformly over these good data.
+
+\section{Growing a supercritical component}\label{sec:exploration}
+
+We explore only retained vertices in the conservative model. Start a
+trial at an undiscovered retained one-stub vertex, and activate its
+unmatched stub. Repeatedly choose an active stub of type \((j,i)\) and
+reveal its uniformly random compatible partner. Remove the chosen
+stub. If the partner is at an undiscovered retained vertex of bin
+\(i\), discover that vertex and activate all its remaining stubs;
+otherwise activate nothing. If the partner is another active stub,
+remove that stub too (an active collision).
+Every undiscovered retained vertex has all its stubs free: any
+previous revealed pair to it would have discovered it. Conversely,
+a retained vertex in a completed trial has no free stubs when that
+trial's queue empties. Thus a trial discovers precisely a retained
+component unless terminated early by a pair budget. Discarded
+vertices can be met repeatedly without activating their other stubs.
+
+Let \(W\) be the total active weight and \(T\) the number of revealed
+pairs in all trials. Run at most \(J=O(\log n)\) trials, stopping the
+whole procedure upon reaching the global pair budget
+\(\lfloor\eta n\rfloor\) for a small \(\eta>0\). We specify \(J\)
+below. Prior to these caps, at most \(T+J\) retained vertices have
+been discovered and each has degree at most \(D\). Restricting the
+numerator of \eqref{eq:finite-margin} to undiscovered vertices loses
+at most \((T+J)D^2z_{\max}\). Their compatible stubs are all free,
+and the matching partner denominator is at most \(Q_{ij}\).
+Consequently the conditional mean added weight is at least
+\[
+ z_{ji}+3\gamma-\frac{(T+J)D^2z_{\max}}{b_0 n}.
+\]
+The probability of an active collision is at most
+\((T+J)D/(b_0n-2T-1)\), since there are at most that many
+discovered stubs in a pool and at most \(2T\) paired stubs in total;
+we may also exclude the chosen stub in intra-bin matching. Such a
+collision incurs an additional loss at most \(z_{\max}\).
+The deliberately processed stub always costs \(z_{ji}\).
+
+Choose \(\eta>0\) small, then \(n\) sufficiently large. These estimates
+give the uniform drift and bounded-increment conditions
+\begin{equation}
+ \EE[\Delta W\mid\mathcal F]\ge\gamma,\qquad
+ |\Delta W|\le H=(D+2)z_{\max}                  \label{eq:drift}
+\end{equation}
+whenever the trial is nonempty and the pair budget is not yet reached.
+We take \(\eta<\beta_1/4\), so there is always an undiscovered retained
+one-stub seed to begin the next trial within the caps. Its weight
+is at least \(z_{\min}\).
+
+For sufficiently small fixed \(\theta>0\), Taylor's inequality for
+\(|x|\le H\) gives
+\[
+ \EE[e^{-\theta\Delta W}\mid\mathcal F]
+ \le1-\theta\gamma+\tfrac12\theta^2H^2e^{\theta H}\le1 .
+\]
+Therefore \(e^{-\theta W}\) is a supermartingale stopped at queue
+extinction or attainment of the global budget; the stopping index is
+bounded by \(\lfloor\eta n\rfloor\). Optional stopping shows the
+probability of queue extinction before the budget, conditional on the
+entire history at a trial start, is at most \(e^{-\theta z_{\min}}\).
+Count extinction on exactly the budget-reaching step as attainment
+of the budget. With \(p=1-e^{-\theta z_{\min}}>0\), choose
+\(J=\lceil\log(n)/p\rceil\); the probability no trial attains the
+budget is at most \((1-p)^J=o(1)\).
+
+To exclude accumulated long failed trials, use the stopped martingale
+obtained by subtracting the conditional drift from \(W\)'s increments,
+with zero increments after stopping. Its increments are bounded
+by \(2H\). If a trial fails at its \(t\)-th step, the final queue is
+zero and cumulative drift at least \(\gamma t\). Azuma's inequality
+\cite{LP} gives
+\[
+ \PP(\text{trial fails at step }t\mid\text{trial past})
+ \le e^{-\gamma^2t/(8H^2)} .
+\]
+Summing for \(t>C_1\log n\) with \(C_1\) large enough, and over at
+most \(J\) trials, gives probability \(o(1)\) of any long failed
+trial. Thus with high probability the first successful trial reaches
+the global budget, and its previous failed trials used only
+\(O(\log^2 n)\) pairs in total. The successful trial alone reveals
+at least \(\eta n/2\) pairs for all large \(n\). Each originates
+from a stub of a retained vertex discovered in that trial, with
+at most \(D\) such stubs per vertex. Its component therefore has
+at least \(\eta n/(2D)\) vertices.
+
+This proves the supercritical half of Theorem~\ref{thm:threshold}:
+the conservative graph is a subgraph of \(T_k\) after conditioning
+on simplicity. The following sections strengthen this conclusion.
+
+\section{A large frozen frontier in every type}\label{sec:frontier}
+
+We retain the same degree data, weights and small \(\eta\), with
+additional smallness conditions below. We shall stop the first large
+trial with many free active stubs in every type of one component.
+Such a frontier enables a uniform bound on components outside it.
+
+First show that the successful trial at the budget has a linear
+active queue, not just a linear discovered component. Its relative
+duration \(t\) is at least \(\eta n/2\) except on an event of
+probability \(o(1)\). If it reaches the budget at this \(t\) with
+\(W_t<\gamma t/2\), its stopped martingale is at most
+\(-\gamma t/2\), since conditional cumulative drift is at least
+\(\gamma t\). The probability of this event conditional on the
+trial's past is at most \(e^{-\gamma^2 t/(32H^2)}\) by Azuma.
+Union over possible \(t\ge\eta n/2\) and at most \(J\) trials gives
+\(o(1)\). Thus \(W_t\ge\gamma\eta n/4\) with high probability, and
+some type \((j,i)\) has at least \(a_0 n\) active stubs, where
+\(a_0=\gamma\eta/(4z_{\max}b^2)>0\).
+
+During the next controlled matching steps allow \(T\) to increase
+up to \(2\eta n\), without new seeds. In this range, the number of
+discovered retained vertices is at most \(3\eta n\) for all
+large \(n\). By the two-stub degree pattern counts in
+Section~\ref{sec:bins}, with \(\eta<\beta/6\) the probability that
+processing a stub of type \((j,i)\) reaches an undiscovered vertex
+in bin \(i\) of degree vector exactly \(e_j+e_h\) is at least
+\(p_0=\min\{1/2,\beta/(2C_0)\}>0\), for any desired \(h\).
+All stubs of those undiscovered retained vertices are free.
+The active-collision probability is at most
+\(3D\eta n/(b_0n-4\eta n-1)\le C_{\rm col}\eta\)
+for some \(C_{\rm col}\) depending only on fixed degree bounds,
+if \(\eta<b_0/8\).
+
+We use a simple conditional concentration consequence of Azuma:
+for \(N\) indicators of conditional success probability at least
+\(p_0\), fewer than \(p_0N/2\) successes has probability
+\(e^{-\Omega_{p_0}(N)}\). If instead the conditional probability
+is at most \(q>0\), more than \(2qN\) successes has probability
+\(e^{-\Omega_q(N)}\). This follows by subtracting each conditional
+mean and using bounded increments; no mutual independence is
+required.
+
+\subsection{Two-round frontier amplification}
+
+Tag the \(a_0n\) or more available initial type-\((j,i)\) stubs.
+In round 1, process exactly \(t_1=\lfloor a_1n\rfloor\)
+of these initial tagged stubs, where
+\(a_1=\min\{a_0/4,\eta/4\}>0\).
+Availability is deterministic since each revealed pair consumes
+at most two initial tags. For each \(h\), a hit on a new vertex
+of degree pattern \(e_j+e_h\) produces exactly one new type-\((i,h)\)
+active stub. Tag it as round-1 output. These output tags are not
+deliberately processed in round 1. The hit probability per step is
+at least \(p_0\) for each desired \(h\), so with high probability
+at least \(p_0t_1/2\) outputs of every type \((i,h)\) are generated.
+At most \(2C_{\rm col}\eta t_1\) active collisions occur, with
+high probability; each can consume at most one output tag in
+addition to the chosen initial tag. Require
+\(2C_{\rm col}\eta\le p_0/4\).
+There remain at least \(p_0t_1/4\) unpaired round-1 output tags of
+every such type, at least \(s_0 n\) for all large \(n\), where
+\(s_0=p_0a_1/8>0\).
+
+In round 2, for each \(h=1,\ldots,b\) process
+\(t_2=\lfloor s_0n/(4b)\rfloor\) round-1 output tags of type
+\((i,h)\), choosing only those tags as deliberate origins.
+Over the entire round there are at most \(bt_2\le s_0n/4\)
+pairs and each consumes at most two round-1 tags, so the required
+tagged stubs remain available. For each desired \(\ell\), a hit at
+a new bin-\(h\) vertex of degree vector \(e_i+e_\ell\) produces
+one active stub of type \((h,\ell)\), tagged as round-2 output.
+Its conditional probability at each step is at least \(p_0\).
+With high probability there are at least \(p_0t_2/2\) such
+outputs for every pair \(h,\ell\), simultaneously.
+No round-2 output tag is deliberately processed in this round,
+even if its type is the same as a round-1 tag.
+
+Across round 2, with high probability there are at most
+\(2C_{\rm col}\eta b t_2\) active collisions.
+Strengthen the fixed choice of \(\eta\) to
+\(2C_{\rm col}\eta b\le p_0/4\). Each collision can consume at
+most one round-2 output tag. Hence at least \(p_0t_2/4\) unpaired
+active round-2 output tags of each ordered type \((h,\ell)\)
+remain. Their count is at least \(q_0n\) for some \(q_0>0\) and
+all large \(n\).
+
+The total added pairs are \(t_1+bt_2\le \eta n/4+s_0n/4\le\eta n\),
+so the \(2\eta n\) cap is respected. The order of constant choices
+was fixed bins and weights, degree-pattern bounds and \(p_0,C_{\rm col}\),
+then sufficiently small \(\eta\), then \(a_0,a_1,s_0,t_1,t_2\).
+In particular the smallness requirements on \(\eta\) are not circular.
+
+Freeze the resulting partially exposed component, denoted \(C_*\),
+and its active queue, without revealing additional stubs.
+Call the partial history good if all the preceding high-probability
+events occurred. Good histories have probability tending to one,
+uniformly conditional on the good degree data. There are at least
+\(q_0n\) free active stubs of every ordered type in \(C_*\), while
+previously completed components from failed trials account for
+only \(O(\log^2 n)\) vertices in total, each of size \(O(\log n)\).
+All stubs of an undiscovered retained vertex are still free.
+
+\subsection{Avoidance of the frozen frontier}
+
+Given any good frontier history, consider one undiscovered retained
+vertex \(w\). Explore hypothetically its retained component using
+the remaining uniform matchings, stopping if any revealed pair
+hits a frozen frontier stub. Conditional on no previous hit in
+this hypothetical exploration, the compatible partner pool for
+the selected active stub contains at least \(q_0n\) unchanged free
+frontier stubs of its reverse type (the same type for intra-bin
+matching). That pool has size at most \(C_0n\). Thus the conditional
+hit probability at each step is at least
+\(q=\min\{1/2,q_0/C_0\}>0\). A hit joins \(w\)'s retained
+component to \(C_*\), since both sides are retained vertices.
+
+If \(w\) is outside \(C_*\) and its component has at least \(M\)
+vertices, this exploration reveals at least \(M-1\) pairs without
+a hit, because each pair can discover at most one further vertex.
+Therefore
+\begin{equation}
+ \PP(w\notin C_*,\ |C(w)|\ge M\mid\text{good frontier history})
+ \le(1-q)^{M-1}.                                \label{eq:avoid}
+\end{equation}
+Exhaustion of the active queue before these steps only prevents
+the event. The bound applies separately to each hypothetical
+root, not to simultaneous independent explorations.
+
+A union bound over the possible undiscovered vertices with
+\(M=C_2\log n\) for \(C_2\) large shows that all components outside
+\(C_*\) have size \(O(\log n)\) with high probability; previously
+completed components already have that bound. Since \(C_*\) is
+linear, it is the unique largest conservative component with high
+probability. Moreover, for each fixed \(M\), the limsup of the expected
+fraction of vertices in all other components of size at least \(M\)
+is at most \((1-q)^{M-1}\). To see this, condition on a good frontier
+history and sum \eqref{eq:avoid} over unseen vertices; previously
+completed components contribute only \(O(\log^2 n)/n\), and
+bad histories have probability \(o(1)\). This stronger uniform
+non-giant tail is needed for the limiting fraction.
+
+\subsection{Limiting conservative giant fraction}
+
+For fixed \(M\), let \(Z_M^{\rm low}\) be the fraction of all vertices
+with conservative retained component size at least \(M\).
+The marked local limit gives convergence of its expectation to
+\(\rho_M^{\rm low}\), the analogous marked-tree probability for the
+same conservative rule. It also gives convergence in probability.
+Indeed, expose two independently uniformly chosen roots to the
+fixed radius, truncate the exposed total size at \(C\), and observe
+that collision or shared-vertex probability on the truncation is
+\(O(C^2/n)\) and the offspring vectors jointly converge to independent
+Poisson ones. Sending \(C\to\infty\) yields asymptotically independent
+marked limiting balls, hence convergence of the second moment of the
+empirical fraction to the square of its limiting mean.
+The same proof works for the Poissonized multigraph, where loops and
+multiple edges in a bounded exploration have probability \(O(C^2/n)\).
+The conservative rule is local, needing only one extra neighbour layer.
+
+Write \(\rho^{\rm low}=\lim_{M\to\infty}\rho_M^{\rm low}\), the
+tree infinite-component probability. For large \(n\), the linear
+component \(C_*\) contributes all its vertices to \(Z_M^{\rm low}\).
+The rest has limiting expected fraction bounded by
+\((1-q)^{M-1}\) as just proved. Given a positive error tolerance,
+choose \(M\) large so that \(\rho_M^{\rm low}\) is close to
+\(\rho^{\rm low}\) and the non-giant expected fraction is arbitrarily
+small. Use convergence in probability of \(Z_M^{\rm low}\) and
+Markov's inequality for the remaining fraction, and then let
+\(M\to\infty\). This yields convergence in probability of the
+largest conservative component fraction to \(\rho^{\rm low}\).
+Its other components have \(O(\log n)\) vertices with high probability.
+These assertions transfer from the Poissonized graph to the simple
+ER graph by conditioning on the simplicity event of positive limiting
+probability. This completes the fixed conservative-bin theorem.
+
+\section{Exact giant fraction in the original model}
+
+For fixed \(k\ge3,c>c_k\), refine a fixed conservative base
+partition of Section~\ref{sec:bins}, for example by successive
+dyadic subdivisions inside its bins, and increase the cap \(D\)
+through integers to infinity. The base partition already aligns
+with \(c_k\); every refinement preserves that boundary.
+Choose the base sufficiently fine and \(D\) sufficiently large
+that every refinement still meets \eqref{eq:margin}.
+Section~\ref{sec:bins} permits this because the approximation errors
+are uniformly small for sufficiently fine aligned meshes and
+sufficiently large caps.
+
+Let \(\rho_m\) be the conservative marked-tree survival probability
+for the \(m\)-th refinement. Under a common marked Galton--Watson
+tree the conservative retained sets increase with \(m\): splitting a
+bin can only remove mistakenly counted later neighbours from the
+early count, and increasing the cap only helps. Every vertex of
+the countable underlying tree has finite degree, and almost surely
+all distinct vertex ages are unequal. Hence each genuinely acceptable
+vertex is eventually conservatively retained, so the union of
+conservative sets equals the actual retained set. However an
+increasing union of finite components might be infinite. We therefore
+give a survival-level approximation argument, rather than inferring
+survival convergence from this union.
+
+\subsection{A uniform lower survival probability}
+
+In the base conservative tree, a nonroot attempt has current bin
+\(i\) and parent bin \(j\). Its children have independent Poisson
+counts \(P_h\) by bin. Its reproduction requires conservative
+acceptance of \(P+e_j\), including the parent in the total
+degree and in the early count exactly when \(j\le i\). The expected
+weight of new attempts, with child's weight \(z_{ih}\), equals
+\[
+ \sum_h z_{ih}\EE[P_h R_i(P+e_j)]
+ =\sum_h l_h z_{ih}\EE R_i(P+e_j+e_h)
+ =\mathcal M_{ji}.
+\]
+The first equality is simply the Poisson one-fold factorial
+identity; the final expression is the same one as in
+\eqref{eq:mean}. Thus this mean exceeds its own weight uniformly
+by a strictly positive gap, and each attempt has at most \(D-1\)
+children if reproducing.
+
+Explore its family of pending attempts one at a time on the tree.
+The pending total weight has uniformly positive conditional drift
+whenever nonempty and bounded increments. The exponential
+supermartingale argument used for \eqref{eq:drift}, now stopping at
+extinction or a deterministic step cap, bounds extinction before
+that cap by \(e^{-\theta' z_{\min}}\) for some \(\theta'>0\).
+Let the cap tend to infinity. This gives a fixed lower bound
+\(p_*>0\) on survival for every attempted nonroot type in the
+base model. Nonextinction of the exploration is equivalent to an
+infinite family by finite branching. Conditional independence of
+offspring subtrees is exactly as in the original attempt process.
+
+Every refined model has survival probability from any fixed
+parent and current ages at least that of the base model with
+those base age bins, by the monotone coupling of retention
+decisions. Thus \(p_*\) is a uniform lower bound for every such
+age pair in every refinement.
+
+\subsection{Finite-prefix agreement and convergence of survival}
+
+In the actual marked-tree attempt process let \(N_t\) denote
+the number of attempts in generation \(t\), and let \(\rho\)
+denote its root survival probability, so \(\rho=\rho_k(c)\).
+On survival, \(N_t\to\infty\) almost surely. Indeed every visit to
+a nonempty generation of size at most \(M\) gives conditional
+probability at least \(e^{-cM}\) that all independent Poisson
+child counts are zero. Repeating at successive visit times
+shows probability zero of infinitely many such visits without
+extinction. Countably many fixed \(M\) suffice.
+
+For fixed \(t\ge1\), the acceptance decisions through generation
+\(t-1\), and the attempted age/parent pairs at generation \(t\),
+are determined by a finite underlying marked tree ball.
+As the partitions refine and caps increase, all these decisions
+eventually agree almost surely with their actual-tree counterparts:
+every involved degree is finite and the finitely many distinct
+ages eventually lie in separate bins. Denote this agreement
+event by \(A_{m,t}\); \(\PP(A_{m,t}^c)\to0\) for fixed \(t\).
+In particular we may define it so that it requires no offspring
+of generation-\(t\) attempted vertices, only the acceptance
+decisions through the preceding level and their resulting list
+of age pairs. Independent subtrees below these attempts therefore
+remain unexposed conditional on the event and the prefix.
+
+On \(A_{m,t}\cap\{N_t\ge M\}\), the conservative
+\(m\)-th process has at least \(M\) corresponding attempted
+vertices, each with conditional survival probability at least
+\(p_*\), and independent future subtrees. Hence
+\[
+ \rho-\rho_m \le
+ \PP(\text{actual process survives},N_t<M)
+ +\PP(A_{m,t}^c)+(1-p_*)^M .
+\]
+Let \(M\) increase, choose \(t\) large by the growth on survival,
+and finally \(m\) large by finite-prefix agreement.
+This proves \(\rho_m\uparrow\rho\).
+
+\subsection{Lower and upper comparison of finite-graph fractions}
+
+For each fixed refinement \(m\), its conservative largest-component
+fraction converges to \(\rho_m\) by the finite-bin theorem proved
+in Section~\ref{sec:frontier}. This component is contained in
+some component of the actual simple-graph \(T_k\).
+Given \(\varepsilon>0\), choose \(m\) with
+\(\rho_m>\rho-\varepsilon\); the conservative lower bound gives
+\[
+ \PP(L_1/n\ge \rho-2\varepsilon)\to1 .
+\]
+Conversely, take \(Z_M\) to be the fraction of all vertices with
+actual retained component size at least \(M\). The two-root
+local law of large numbers used for \(Z_M^{\rm low}\) applies
+unchanged to the actual continuous-age comparisons (ties have
+probability zero), yielding \(Z_M\convp\rho_M\) for fixed \(M\),
+where \(\rho_M\downarrow\rho\). We have
+\(L_1/n\le \max\{M/n,Z_M\}\). First take \(n\to\infty\)
+and then \(M\to\infty\). This gives the upper bound and hence
+\(L_1/n\convp\rho\). Positivity of \(\rho\) also follows from
+the positive-density conservative giant already proved.
+
+Whenever \(L_1,L_2\ge M\), their combined size contributes to
+\(nZ_M\). Thus if \(L_1\ge M\),
+\[
+ L_2/n\le\max\{M/n,\ Z_M-L_1/n\},
+\]
+and if \(L_1<M\) then \(L_2<M\). Convergence of the largest
+fraction and of \(Z_M\), followed by \(M\to\infty\), proves
+\(L_2/n\convp0\). In particular the actual model's conclusion
+is asymptotic uniqueness, not the stronger logarithmic
+second-component bound proved for fixed conservative bins.
+
+\subsection{Calculation of the survival equation}
+
+It remains to verify the explicit characterization
+\eqref{eq:nonlinear}. Condition on an attempted type \((a,x)\).
+Using the independence of child subtrees, independently mark each
+child of age \(y<x\) as surviving with probability \(r_0(y)\), and
+each child of age \(y>x\) as surviving with probability \(r_1(y)\).
+By Poisson splitting, the number of younger surviving attempts
+has law \(\Poi(A(x))\), the younger unsuccessful count
+\(\Poi(x-A(x))\), and the older surviving count \(\Poi(B(x))\),
+mutually independent. The probability all younger children
+number at most \(k-1-a\) is \(F_{k-1-a}(x)\). The joint event of
+this acceptance and no surviving child has probability
+\(e^{-A(x)-B(x)}F_{k-1-a}(x-A(x))\). Their difference is \eqref{eq:nonlinear}. The map is monotone because it describes
+acceptance and existence of at least one independently marked
+surviving descendant. Iterating from the constant pair \(1\)
+gives survival to successive generations, a decreasing sequence
+of events. Its limit is the survival probability, and every
+other measurable fixed point in \([0,1]^2\) lies below each iterate
+by monotonicity. Finally the root uses \(a=0\) and a uniform
+scaled age on \([0,c]\), giving exactly \(\rho_k(c)\).
+This finishes Theorem~\ref{thm:fraction}.
+
+\section{Scope, verification and prior work}
+
+The source question is the fixed-\(c\) existence threshold of a
+giant in the first three layers of the ER graph
+\cite[Question~5.4, p.~147]{Hermon}. Theorem~\ref{thm:threshold}
+gives the first-zero characterization and extends the statement
+to every fixed layer count. Theorem~\ref{thm:fraction} adds the
+limiting fraction and asymptotic uniqueness, with its nonlinear
+characterization. We do not claim that the giant size itself
+increases in \(c\), an exact finite-\(n\) formula, or a
+simultaneous regime with \(k\) increasing with \(n\).
+
+The marked branching process, Poisson factorial identities,
+configuration matching, martingale concentration and the sampling
+tools used here are classical. The candidate new contribution is
+their application to this dependent retention rule: the two-type
+critical ODE, a finite-graph conditional exploration establishing
+supercriticality, the all-type frontier for its exact fraction,
+and a survival-level passage from finite conservative bins.
+In particular independence of the retained vertices has nowhere
+been assumed.
+
+The original source and earlier layers work \cite{Hermon,FHR} are
+explicitly credited for their partial ER discussion, results on
+trees, and giant results under other graph-degree assumptions.
+Conventional exact-source, author, title, numbered-question,
+topic and indexed proof-repository searches were conducted on
+26 December 2026; they found the source and adjacent general
+percolation results, but not a matching complete ER threshold or
+giant-fraction theorem. Direct checks of the source identifiers in
+the research repository were also negative. Literature priority
+remains provisional; an exhaustive archive or specialist
+bibliographic search is not claimed.
+
+The quantitative numerical bracket is independently reproducible
+from the enclosed standard-library Python integer checker and its
+analytic Euler error bound. The mathematical arguments received
+internal independent proof checks. This manuscript was prepared
+with substantial AI assistance; these checks and the numerical
+certificate are not external peer review or a formal Lean
+verification.
+
+\begin{thebibliography}{9}
+\bibitem{Hermon}
+J.~Hermon,
+\emph{Infinite and Giant Components in the Layers Percolation Model},
+ALEA Latin American Journal of Probability and Mathematical Statistics
+\textbf{15} (2018), 121--149.
+\href{https://doi.org/10.30757/ALEA.v15-06}{doi:10.30757/ALEA.v15-06}.
+\href{https://arxiv.org/abs/1611.01693}{arXiv:1611.01693}.
+
+\bibitem{FHR}
+U.~Feige, J.~Hermon and D.~Reichman,
+\emph{On giant components and treewidth in the layers model},
+Random Structures \& Algorithms \textbf{48} (2016), 524--545.
+\href{https://doi.org/10.1002/rsa.20597}{doi:10.1002/rsa.20597}.
+\href{https://arxiv.org/abs/1401.6681}{arXiv:1401.6681}.
+
+\bibitem{LP}
+R.~Lyons and Y.~Peres,
+\emph{Probability on Trees and Networks},
+Cambridge University Press, 2016.
+\href{https://rdlyons.pages.iu.edu/prbtree/}{Author's book page}.
+\end{thebibliography}
+\end{document}

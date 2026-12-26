@@ -1,0 +1,4 @@
+# Director review
+
+Read complete proof and both reviews: scalar Gibbs concavity, constrained finite-block type geometry, independent source lower with L1 tail, uniform integer conditional rows, scalar cost and distortion supporting-line duals (no unjustified inf/sup interchange), exact continuum λ/μ optimization and truncated inf compactness, positive weight step comparisons, early dyadic net/tail bound, strict scalar J excess using prior generalized Gaussian non-SD, regular-variation uniform/Potter and finite exceptions. Direct Allard–Bölcskei v2 Eq27 and Cor14(ii) indeed bounds, exact Hilbert and infinite-norm cases prior. Donoho literal diagonal weights handled without a claimed erratum or physical-space norm equivalence. No external priority or peer review; exact integral not numerical closed form.
+

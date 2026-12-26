@@ -1,5 +1,19 @@
 # Math research — Blake Stone
 
+## December 26 — Exact ellipsoid entropy, Hermon sharp onset/hierarchy, all-element arithmetic omega and perfect chromatic asymptotics
+
+- [Standalone phase diagram and giant fraction manuscript](Papers/Hermon-Layers-ER-Sharp-Threshold-and-Exact-Giant-Fraction-20261226/README.md): 13-page audited LaTeX/PDF from original threshold and exact fraction proof, reproducible integer certificate. No new discovery count or external submission.
+- [Exact linear giant onset and factorial approach of layer thresholds to one](Probability/Hermon-Layers-Critical-Onset-and-Factorial-Threshold-Asymptotics-20261226/README.md): Fixed k: explicit D_k>0 with rho_k(c)=D_k(c−c_k)+O(square); as k→∞ c_k−1∼e^-1/(k−1)!. Exact threshold/giant companion dependencies; not finite-n critical window or growing-k/n theorem.
+- [Exact asymptotic entropy constant for all finite-p same-norm diagonal ellipsoids](Analysis/Allard-Bolcskei-Exact-Finite-p-Diagonal-Ellipsoid-Entropy-Polynomial-RV-20261226/README.md): Exact scalar variational-integral constant H(ε)∼C_{p,m} n_ε for regularly varying semiaxes, C=m for p=1,2 and strictly >m other finite p; closes same-norm constant gap between prior Allard–Bölcskei 2026 bounds. No distinct-norm or physical Fourier/Sobolev claim.
+- [Actual all-layer deterministic threshold hierarchy in Lean](Verification/Hermon-Actual-All-Layer-Critical-ODE-Threshold-Hierarchy-Lean-20261226/README.md): Actual Poisson integral kernel and all layer first zeros, >1, strictly decreasing to1, conditional on global ODE solutions. Fresh root 128 and independent combined 64 standard-only axiom reports. Global ODE existence, stochastic theorem and numeric bracket remain prose.
+- [Generalized Cattaneo exact atomic propagation and singular-clock decomposition](Analysis/Gorska-Generalized-Cattaneo-Exact-Atomic-Propagation-Decomposition-Prior-Corrected-20261226/README.md): General unbounded Bernstein inverse-clock support, exact all spatial atoms and finite-activity drift-crossing measure, singular continuous Cantor example outside CBF. Prior propagation speed/subordination and special front atoms credited; literal convolution-square and compact spatial ID corrections, no accepted erratum or physical claim.
+- [Complete all-element omega-primality formula for arithmetic numerical monoids](Number-Theory/Chapman-Tripp-Arithmetic-Numerical-Monoids-All-Element-Omega-Formula-20261226/README.md): Explicit congruence formula for every element of minimally arithmetic embedding≥3 monoids, in canonical coordinates; 2019 underlying one-dimensional family gap (distinct from Leamer). Prior 2014 all-generator formulas and embedding-3 multiples and k=1 credited. No first generator or arbitrary semigroup claim.
+- [Sharp logarithmic perfect chromatic number of line graphs](Combinatorics/Sivaraman-Perfect-Chromatic-Line-Graphs-Sharp-Logarithmic-Asymptotic-20261226/README.md): Sivaraman Problem16 preprint: χ_p(L(K_n))/log₂n→1, explicit finite two-sided inequality and arbitrary G log χ(G) extension. Exact finite question remains open; prior Trotter/Maffray and binary signatures credited.
+
+Five scoped theorem groupings (including the Hermon companion), a formal deterministic hierarchy and a standalone consolidation. Internal audits only; priority and external review remain provisional.
+
+[Ranked reader guide: 21 research programs](TOP-RESULTS.md)
+
 ## December 26 — Layers percolation complete phase diagram, finite-p covering variational law, sharp quadratic sumsets and local aggregation Lean
 
 - [Optimal quadratic coordinate order for ordinary and restricted double-sumsets](Number-Theory/Nathanson-Double-Sumsets-Optimal-Quadratic-Coordinate-Order-20261226/README.md): Every attainable ordinary/restricted sumset size of k-element sets is realized in [0,19k²], sharp exponent 2. Prior TrueTuring quartic existence/core already solves original existence; quadratic padding improvement only.
