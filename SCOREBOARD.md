@@ -25,6 +25,10 @@ Proposed sharp dimension-uniform orders and powers, finite-dimensional transitio
 
 **Candidate proofs with internal review.** Optimal last-car probability 0.555228458706… and a sharp conditional transition for late arrivals. The maximum-gap argument supplies a dependence step left conditional by Kumar. Exact enumeration, interval bounds and 128,000 simulated streets. [Lean](Probability/Renyi-Parking-Last-Car-Inference-and-Sharp-Time-Transition-20261226/formal/README.md) covers deterministic lattice lemmas only. Priority remains provisional.
 
+## [Extrema of Lévy flights and stable bridges · 26 December 2026](Probability/Symmetric-Levy-Flight-Extrema-and-Stable-Bridge-Decomposition-20261226/README.md)
+
+Proposed exact signed time-gap identity, uniform local limit and spectral formula addressing Mori, Majumdar and Schehr. Cutting a range-biased stable bridge at both extrema gives two independent rescaled paths. Includes internal audits, signed permutation checks and a Lean proof of the rotation lemma.
+
 ## [Derrida–Retaux scaling and the fractional Laplacian · 26 December 2026](Probability/Derrida-Retaux-Critical-Profile-and-Free-Energy-20261226/README.md)
 
 Proposed classification of critical lattice survival, including the zero limit, and exact logarithmic free-energy rates from fractional and logarithmic Laplacians. The odd heat trace gives a path-count law. Includes a Yule tree at the marginal tail, corrected attribution, internal audits, finite Lean checks and a rational spectral enclosure.

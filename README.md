@@ -47,6 +47,10 @@ Proposed sharp dimension-uniform orders and powers, finite-dimensional transitio
 
 From a completed continuum parking layout, picking the car with the least total space on its two sides is asymptotically optimal. Its limiting success probability is 55.5228%. The proposed proofs also give a sharp transition for reconstructing the late history and a joint law for extreme gaps. [Paper](Probability/Renyi-Parking-Last-Car-Inference-and-Sharp-Time-Transition-20261226/paper.pdf) · [Prior work](Probability/Renyi-Parking-Last-Car-Inference-and-Sharp-Time-Transition-20261226/literature.md).
 
+## [Extrema of Lévy flights and stable bridges · 26 December 2026](Probability/Symmetric-Levy-Flight-Extrema-and-Stable-Bridge-Decomposition-20261226/README.md)
+
+Proposed exact signed time-gap identity, uniform local limit and spectral formula addressing Mori, Majumdar and Schehr. Cutting a range-biased stable bridge at both extrema gives two independent rescaled paths. Includes internal audits, signed permutation checks and a Lean proof of the rotation lemma.
+
 ## [Derrida–Retaux scaling and the fractional Laplacian · 26 December 2026](Probability/Derrida-Retaux-Critical-Profile-and-Free-Energy-20261226/README.md)
 
 Proposed classification of critical lattice survival, including the zero limit, and exact logarithmic free-energy rates from fractional and logarithmic Laplacians. The odd heat trace gives a path-count law. Includes a Yule tree at the marginal tail, corrected attribution, internal audits, finite Lean checks and a rational spectral enclosure.

@@ -1,0 +1,7 @@
+# Scope of the Lean verification
+
+Run **bash replay.sh** here with Lean 4.37.1. The [receipt](receipt.txt) records the compiler commit, file hash and axiom reports. The [module](Extrema.lean) imports only Std. The replay builds the module with warnings fatal and checks each of the four printed axiom lists for exactly propext, Classical.choice and Quot.sound.
+
+The main theorem is **Extrema.signed_rotation_count**. Take any type with an asymmetric strict order, an order reversing involution and a sequence whose value after $n$ steps is the involution of its current value. Suppose $n>0$ and one of the first $2n$ positions is strictly smaller than every other position in this period. For any natural weights on the $2n$ shifts, summing the weights of the shifts whose next $n$ steps go from a strict minimum to a strict maximum gives exactly the weight of that smallest position. The predicate Strip explicitly demands the final height exceed the initial one and all intermediate heights lie strictly between them.
+
+For the manuscript take the ordinary order, reflection $x\mapsto-x$ and the centered path $C_i=S_i-S_n/2$ continued by sign reversal. This verifies the deterministic selection rule in the signed rotation step at all lengths. Constant weights one give exactly one successful rotation. The hypotheses include strict minimality, proved almost surely for the walks in the paper using non-atomicity. Lean does not verify that probabilistic fact, invariance of the increment distribution, the deletion argument, the bridge decomposition or the scaling limits.
