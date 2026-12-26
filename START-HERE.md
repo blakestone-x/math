@@ -1,5 +1,16 @@
 # Start here: selected mathematical results
 
+## December 26 — Full original INAR moment classification Lean, exact hybrid-PDE norm, and four further mathematical programs
+
+- [Full 13-module INAR A/B/C classification in Lean](Verification/Gyorfi-Ispany-Pap-Varga-Actual-Full-ABC-Near-Critical-INAR-Exact-Classification-Lean-20261226/README.md): actual compound-Poisson normalized moment necessity and sufficiency, eventual finite-prefix handling, exact rare-product TV, inverted-rate/normalized moments, full A and B main classification, plus C adjacent-positive-mass theorem for every strict near-critical schedule, including finite deficits. Independent 224 cumulative standard-only reports; root exact incremental and integrated replay verified. Path-space and full summable-deficit limit characterization not claimed.
+- [Exact essential norm and time-norm jump for gene switching](Analysis/Kurasov-Mugnolo-Wolf-Gene-Switching-Exact-Essential-Norm-and-Temporal-Jump-20261226/README.md): compact switched component, no-switch survival formula and exact temporal jump, even with zero interior rates.
+- [Benjamini–Hermon intrinsic range-clock and high-degree cover cutoff](Probability/Benjamini-Hermon-Poisson-Multiwalk-Cover-Intrinsic-Range-Clock-HighDegree-20261226/README.md): sharp all-transitive-kernel intrinsic concentration, Poisson/Gumbel high-degree unweighted case, weighted obstruction. Full original all-degree calendar cutoff open.
+- [Hitczenko–Janson all-parameter staircase diagonal profile](Probability/Hitczenko-Janson-Staircase-Tableaux-All-Parameter-Main-Diagonal-Profile-20261226/README.md): exact Gaussian, rare and Poisson triangular-array regimes; fixed SSEP prior credited.
+- [Thermal equal-interface optimization counterexample and sharp fallback](Analysis/Huang-Liao-Thermal-Rectifier-Equal-Interface-Counterexample-Sharp-Fallback-20261226/README.md): positive polynomial matched local minimum and sharp factor-two/additive-one fallback; related single-crossing sufficient optimality is Lyu 2026 prior, source paywalled scope caveat.
+- [Puccetti–Rigo–Wang exact Cantor complete-mix center sets](Probability/Puccetti-Rigo-Wang-Complete-Mix-Center-Sets-Cantor-Smooth-Encoding-20261226/README.md): Borel countable-product encoding and smooth exact two-center transfer, containing arbitrary bounded sets prior; exact equality construction distinct.
+
+Four scoped groups, an existing-program norm companion, and the complete core source moment theorem in Lean. Internal mathematical audits; comprehensive novelty and external acceptance provisional.
+
 ## December 26 — Critical random covering, full fractional heat convergence and exact hybrid-PDE phase classification
 
 - [Exact harmonic random-covering face-angle and smooth-domain thresholds](Geometry/Dvoretzky-Harmonic-Covering-Polytope-Face-Smooth-Domain-Critical-Thresholds-and-Dimension-20261226/README.md): every convex polytope and smooth bounded regular domain, critical equality, sharp missed-set Hausdorff dimensions and positive Hölder density extension. Original disk solution and Zhou/Shepp prior credited.
