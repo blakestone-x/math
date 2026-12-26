@@ -1,5 +1,7 @@
 # Research checkpoint · 26 December 2026
 
+The [new arbitrary-density analytic proof](Moments/Rio/Whitney/analytic-all.tex) controls the Hessian of small coordinates. The [Banach-valued reduction](Moments/Rio/Whitney/coordinates.tex) identifies precisely the local approximation step left at higher orders. To extend beyond Hilbert space and even-power sequence spaces, test first whether disjoint separable blocks suffice, as suggested in the [audit](Moments/Rio/Whitney/reviews/analytic-all-check.md).
+
 [One quotient and one subspace for each Szlenk class](Convex/Odell/Universal/README.md) · [15-page paper](Convex/Odell/Universal/paper.pdf) · [Sharp compact-operator threshold and next questions](Convex/Odell/Universal/HANDOFF.md)
 
 [Odell checkpoint](Convex/Odell/HANDOFF.md) gives the sharp ordinal subquotient theorem and the convex approximation dichotomy for metric compacta. The most direct further verification target is the constructive sequence-space proof in Section 5.2.

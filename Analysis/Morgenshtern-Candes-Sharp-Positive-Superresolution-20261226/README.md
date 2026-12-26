@@ -8,7 +8,7 @@
 
 [Convex approximation and the Hilbert obstruction](Convex/README.md) · [15-page manuscript](Convex/paper.pdf) · [Complete Lean proof of the counterexample](Convex/formal/README.md)
 
-[Whitney extension on Hilbert space and sharp dimension costs](Moments/Rio/Whitney/README.md) · [26-page manuscript](Moments/Rio/Whitney/paper.pdf) · [Lean verification of the iteration](Moments/Rio/Whitney/formal/README.md)
+[Whitney extension on Hilbert space and sharp dimension costs](Moments/Rio/Whitney/README.md) · [33-page manuscript](Moments/Rio/Whitney/paper.pdf) · [Lean verification of the iteration](Moments/Rio/Whitney/formal/README.md)
 
 [Multidimensional Rio inequality and sharp constants on the line](Moments/Rio/README.md) · [16-page manuscript](Moments/Rio/paper.pdf) · [Lean counterexample](Moments/Rio/formal/README.md)
 
