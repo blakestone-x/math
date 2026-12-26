@@ -1,5 +1,9 @@
 # Research catalog — Blake Stone
 
+## [What small response tests determine · 26 December 2026](Linear-Algebra/Rooted-Response-Recovery-20261226/README.md)
+
+Proposed two-profile inversion and sharp spectral error on a prescribed graph. The first undetermined return length gives the polynomial degree recoverable from scalar Schur measurements. Vanishing reading error changes the graph criterion. [Manuscript](Linear-Algebra/Rooted-Response-Recovery-20261226/paper.pdf) · [Prior art](Linear-Algebra/Rooted-Response-Recovery-20261226/prior-art.md) · [Further questions](Linear-Algebra/Rooted-Response-Recovery-20261226/extensions.md).
+
 ## [Sharp Rényi concavity under Gaussian smoothing · 26 December 2026](Analysis/Renyi-Heat-Concavity-and-Fourier-Variance-20261226/README.md)
 
 Proposed sharp dimension-uniform orders and powers, finite-dimensional transition rates and a Fourier variance inequality. Includes internal reviews, exact checks and partial Lean verification.

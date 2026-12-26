@@ -1,5 +1,9 @@
 # Proof fleet scoreboard
 
+## [What small response tests determine · 26 December 2026](Linear-Algebra/Rooted-Response-Recovery-20261226/README.md)
+
+**Proposed proofs with internal review.** Sharp worst-case prediction gap, quadratic adaptive test count and growing-dimension accuracy thresholds. [Exact checks](Linear-Algebra/Rooted-Response-Recovery-20261226/verification.md) include all 771 connected labelled graphs of orders two through five. [Lean](Linear-Algebra/Rooted-Response-Recovery-20261226/formal/README.md) covers scalar inversion and conditional moment propagation. Graph recovery and sharpness remain prose proofs. Priority is provisional.
+
 ## [Sharp Rényi concavity under Gaussian smoothing · 26 December 2026](Analysis/Renyi-Heat-Concavity-and-Fourier-Variance-20261226/README.md)
 
 Proposed sharp dimension-uniform orders and powers, finite-dimensional transition rates and a Fourier variance inequality. Includes internal reviews, exact checks and partial Lean verification.

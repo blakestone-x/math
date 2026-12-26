@@ -1,0 +1,456 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[letterpaper,margin=1.03in,headheight=15pt]{geometry}
+\usepackage{xcolor,tikz,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{15354B}
+\definecolor{sea}{HTML}{086B68}
+\definecolor{warm}{HTML}{A33E23}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+pdftitle={What small response tests determine},pdfauthor={Mathematics research project}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink} What small response tests determine}
+\fancyhead[R]{\small\color{ink} Research manuscript \enspace / \enspace 26 December 2026}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathcal F}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\dd}{\operatorname{dist}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv #1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi #1}}
+\newcommand{\proofend}{\hfill$\square$}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\thispagestyle{plain}
+{\noindent\small\sffamily\bfseries\color{sea} INVERSE PROBLEMS \quad / \quad 26 DECEMBER 2026 \quad / \quad RESEARCH DRAFT\par}
+\vspace{9pt}
+{\noindent\huge\bfseries\color{ink} What small response tests determine\par}
+\vspace{5pt}
+{\noindent\large Two load settings, hidden cycles and sharp prediction error\par}
+\vspace{13pt}
+\noindent We ask how much one scalar reading on each small group of sensors reveals about a large system. For a real positive definite matrix, two ordered settings recover every accessible entry up to local changes of sign. We give a graph formula for the first potentially undetermined moment. More strongly, for \emph{each fixed support graph and test family}, the worst possible gap in any continuous spectral observable equals twice a best polynomial approximation error. Sharpness uses a folded tridiagonal matrix on one path or one cycle with an access path. We identify the exact change when arbitrarily small reading errors are allowed and derive a sequence of noise thresholds in growing dimension under a richer set of readings.
+
+\section{An example with three sensors}
+Take five independent, centered, unit-variance Gaussian signals $A,B,C,D,E$. The sensors and the two possible targets are
+\[
+  X_1=A+B,\qquad X_2=B+C,\qquad X_3=C+D,\qquad Y_\pm=A\pm D+E .
+\]
+An instrument reports only the variance left after optimally predicting the target. Every single sensor gives identical readings in the two worlds. So does every pair, even after adding any independent Gaussian measurement noise. Indeed $X_2$ has zero target covariance and $X_1,X_3$ are independent. When both endpoints are present without the middle, each sign disappears on squaring. When one endpoint is absent, the target covariances agree up to an overall sign.
+
+\begin{center}
+\begin{tikzpicture}[node distance=1cm, every node/.style={font=\small}]
+\tikzset{dot/.style={circle,draw=ink,thick,fill=ink!5,inner sep=3.2pt}}
+\node[dot] (l) at (0,0) {$X_1$};
+\node[dot] (m) at (2.2,0) {$X_2$};
+\node[dot] (r) at (4.4,0) {$X_3$};
+\node[dot,fill=sea!12] (t) at (2.2,1.35) {$Y$};
+\draw[thick,ink] (l)--node[below] {$1$}(m)--node[below] {$1$}(r);
+\draw[thick,ink] (l)--node[above left] {$1$}(t);
+\draw[very thick,warm] (t)--node[above right] {$\pm1$}(r);
+\node[align=left,anchor=west] at (5.8,.65) {Every proper subset breaks the loop.\\[3pt]
+All three together reveal its sign.};
+\end{tikzpicture}
+\end{center}
+With all three, $X_1-X_2+X_3=A+D$, so the residual variance for $Y_+$ is $1$. For $Y_-$ the best predictor is $(X_1-X_3)/2$, with residual variance $2$ (check orthogonality to all three sensors). The missing information is the sign around the loop. The same phenomenon can occur far from the target, behind several sensors with zero direct target covariance.
+
+\paragraph{Scope.} These are proposed mathematical proofs. The accompanying files separate prior results, computations and the portion checked in Lean. The model records scalar losses, not the underlying samples or regression coefficients. The latter would convey additional information.
+
+\section{Experiments and the main formula}\label{sec:model}
+Let $H$ be a real symmetric $n\times n$ matrix with spectrum in $[a,b]$, where $0<a<b$, and $g\in\R^n$. On a set $S\subseteq [n]$ and nonnegative load vector $z$ observe the scalar
+\begin{equation}\label{gain}
+ f(S,z)=g_S\tr(H_{SS}+\diag z_S)^{-1}g_S,\qquad f(\varnothing,z)=0.
+\end{equation}
+With joint covariance $\left(\begin{smallmatrix}\tau&g\tr\\g&H\end{smallmatrix}\right)$ this is the reduction in optimal linear prediction error variance (also the reduction in conditional variance in the jointly Gaussian case) at a target of variance $\tau$, for observations with independent noise variances $z_i$. Every model in this section has such a realization by choosing $\tau>\|g\|^2/a$. Known noise settings $z$ are separate from errors in reading $f$.
+
+The support graph $G$ has root $0$, sensor vertices $[n]$, edges $0i$ for $g_i\ne0$, and edges $ij$ for $i\ne j$ and $H_{ij}\ne0$. For the main formula fix a connected $G$ with $n\ge1$. Prescribe a downward-closed family $\F$ of tests containing every singleton. Measure \eqref{gain} on every $S\in\F$ at two profiles $z^-,z^+$ with $0\le z_i^-< z_i^+$ for all $i$. Two common scalar settings such as $0$ and $1$ suffice.
+
+For each $S$, keep only the component of $0$ in the graph induced on $\{0\}\cup S$. Call its edges \emph{visible} and let $B$ be the binary span in $\mathbb F_2^{E(G)}$ of the cycles in all these components. Here and below cycles are simple unless stated otherwise. Write $d(U)=\min_{u\in U}\dd_G(0,u)$, using the endpoints of an edge or vertices of a cycle. Define the \emph{first undetermined return length}
+\begin{equation}\label{defL}
+ \boxed{\quad L=\min\left\{\min_{e\ \mathrm{invisible}} (2d(e)+2),\
+                  \min_{C\notin B} (2d(C)+|C|)\right\}.\quad}
+\end{equation}
+Empty minima are infinite. Thus $L\ge3$. The first cost pays to reach an edge, cross it and return. The second pays to reach a loop, go around once and return. A long loop may already be the binary sum of shorter observed loops. Merely listing which loops fit is insufficient.
+
+For a continuous real function $\phi$ on $[a,b]$, put
+\[
+ Q_\phi(H,g)=\frac{g\tr\phi(H)g}{\|g\|^2},\qquad
+ E_j(\phi)=\min_{\deg p\le j}\|\phi-p\|_{\infty,[a,b]},\qquad E_\infty=0 .
+\]
+Singleton readings determine $\|g\|^2$, by recovering $g_i^2$ and $H_{ii}$ wherever $g_i\ne0$. We may set $\|g\|=1$ for comparing identical transcripts.
+
+\begin{theorem}[Sharp diameter]\label{main}
+For every $G,\F$ as above and every such $\phi$,
+\begin{equation}\label{diam}
+ \sup_{\text{identical readings}} |Q_\phi(H,g)-Q_\phi(\widetilde H,\widetilde g)|
+       = 2E_{L-3}(\phi).
+\end{equation}
+Both models have \emph{exactly} the prescribed support. The formula holds unchanged if all nonnegative load profiles are measured on $\F$. The optimal worst-case absolute prediction error is $E_{L-3}(\phi)$. If $L$ is finite, the first moment $Q_{x^j}$ that can differ is $j=L-2$.
+\end{theorem}
+
+The supremum is over all transcripts. Particular readings may leave less ambiguity, and extra edges may require a limit to attain the bound. The upper bound is constructive. One evaluates a best approximating polynomial from the certified moments. Any proposed estimate on a common transcript has error at least half the gap in one of the two worlds.
+
+\begin{corollary}[Prediction and identifiability]\label{inv}
+For $\phi(x)=1/x$ and finite $L$, the diameter is
+\begin{equation}\label{eq:inv}
+ \left(\frac1a-\frac1b\right)
+ \left(\frac{\sqrt b-\sqrt a}{\sqrt b+\sqrt a}\right)^{L-3}.
+\end{equation}
+Thus full gain is determined uniformly precisely when every edge is visible and $B$ is the whole cycle space. This is also the criterion for uniform recovery of $(H,g)$ up to $H\mapsto DHD,\ g\mapsto Dg$, with diagonal $D_{ii}=\pm1$.
+\end{corollary}
+The approximation formula is classical \cite[Corollary 2.2]{kvz}, with degree zero immediate. The recovery assertion follows from Section~\ref{sec:local}. Even when recovery fails, \eqref{diam} quantifies the cost exactly.
+
+
+\section{Exactly what two profiles reveal}\label{sec:local}
+The following inversion result requires positive definiteness, with no prescribed spectral interval, support, nonzero lower bound or normalization. Treat $g_i$ as the weight of $0i$. A switching multiplies each edge weight by the product of signs assigned to its endpoints, with root sign $+1$. Equal magnitudes and equal signs of products around every cycle imply switching equivalence. Indeed make tree weights positive in each model, then read every remaining edge from its fundamental cycle.
+
+\begin{theorem}[Local inversion]\label{local}
+Two models have identical readings at the two profiles on $\F$ if and only if, on each tested set, their induced root components have the same vertices, edges, sensor diagonals and weights up to switching. Switchings may depend on the set. Equivalently their readings agree there at all loads.
+\end{theorem}
+
+\begin{proof}
+The reverse implication follows by block decomposition and sign conjugation. Work on any one tested set and all its subsets, renumbered as the whole ground set. We first recover distances, diagonals and magnitudes within its root component.
+
+\paragraph{Peeling a path.}
+On a chordless prefix $0=v_0,\ldots,v_d=u$ whose earlier vertices have no other neighbors in the experiment, one can read the gain $h$ of an attached graph as seen from $u$. The response is a composition, from the inside out, of maps
+\[
+ h\longmapsto \frac{w_{v_{i-1}v_i}^2}{H_{v_iv_i}+z_{v_i}-h}\quad (i=d,\ldots,1),
+\]
+by successive Schur complements. Each map is injective on the positive-denominator domain. No step is needed for $u=0$. This calculation does not require the signs on the prefix.
+
+Start at the root. For each vertex $u$ at distance $d$ already reached, take a shortest path to it and append each vertex $v$ not reached through layer $d$. Such a $v$ has no edge to an earlier layer than $d$. Inverting the known prefix gives
+\[
+ \frac{w_{uv}^2}{H_{vv}+z_v}.
+\]
+A zero means no edge. Otherwise the reciprocals at two levels give $w_{uv}^2$ and $H_{vv}$. This breadth-first procedure finds all edges between successive layers and all reachable vertices. Edges cannot skip a layer.
+
+\paragraph{A two-by-two calculation.}
+For two endpoints with nonzero incident weights $c_1,c_2$, suppose the same gain $h$ is obtained for matrices with identical diagonal $(p,q)$ but distinct off-diagonals $x,y$. Clearing denominators in
+\[
+ h(pq-x^2)=q c_1^2+p c_2^2-2c_1c_2 x
+\]
+and its $y$ analogue gives
+\begin{equation}\label{fork}
+ (x+y)h=2c_1c_2 .
+\end{equation}
+If the sum $x+y$ stays constant at both settings this is impossible whenever $h$ is the gain of a fixed nonzero coupling vector into a fixed block with the two ordered loads. That gain strictly decreases by strict inverse order of positive definite matrices.
+
+For vertices $u,v$ at the same positive depth, append $v$ to a shortest path to $u$, with predecessor $p_0$ of $u$. If $p_0v$ is absent, peeling gives the magnitude on $uv$ as before. Otherwise peel to $p_0$ and switch to fix the two incident weights. Equation~\eqref{fork} distinguishes any two choices for the single unknown entry on $uv$, including zero. This completes magnitude recovery.
+
+\paragraph{A smallest sign disagreement.}
+Assume a cycle product still differs. Restrict to a smallest vertex set containing the root, connected to it, with such a cycle. Call a cycle \emph{odd} here when the two products have different signs. Take a shortest odd cycle $C$ in this set. It has no chord, since a chord splits the cycle into two and one must be odd. Join the root to $C$ by a shortest path of length $d$. The union covers the set by minimality. The only possible extra edges are from the last predecessor $p_0$ of the path to vertices of $C$.
+
+If $d=0$, or there is just one attachment, peel to the entry vertex $v$ of $C$. The denominator of the remaining gain is the determinant on the path $C-v$. Its value agrees in both systems. The numerator is the quadratic form in its adjugate with the two incident weights. The two endpoint diagonal cofactors are unchanged, while the cross term is twice the cycle product up to a common sign. This follows by expanding the endpoint cofactor of a tridiagonal path, which is the signed product of all path edges. The gains therefore differ.
+
+If $p_0$ has at least two neighbors on $C$, close each arc between successive neighbors through $p_0$. Their binary sum is $C$, hence one is odd. Minimality forces that arc to include every vertex of $C$. There are exactly two neighbors $u,v$, adjacent on $C$, and the triangle $p_0uv$ has agreeing sign by minimality. Peel to $p_0$ and switch so its two incident weights $c_1,c_2$ and the edge $w_{uv}$ agree. Eliminate the interior of the long $u,v$ arc. At each setting the reduced endpoint diagonals agree, since the eliminated block is a path and the diagonal corrections use squared incident weights. The two off-diagonals are
+\[
+                 w_{uv}+\eta(z),\qquad w_{uv}-\eta(z),\qquad \eta(z)\ne0.
+\]
+Indeed the cross correction is a signed product along the long arc divided by the interior determinant, and changes sign. Equation~\eqref{fork} now applies with constant sum $2w_{uv}$. The gain at $p_0$ is exactly that of the nonzero vector supported on $u,v$ into the entire loaded cycle block. It strictly decreases between the settings. This last contradiction finishes the proof.
+\end{proof}
+
+In particular the transcript determines the magnitudes of all visible edges, all reached sensor diagonals and the sign character on $B$. In the other direction those data on fixed $G$ suffice. The theorem is uniform even at cancellations. Using all independently variable loads instead, a shorter proof via irreducibility of the determinant polynomial and principal minors is available \cite{ahmadieh,ubmr}. It does not immediately give the two-profile result.
+
+\begin{proposition}[Which two profiles work?]\label{order}
+For universal local inversion on all subsets of all positive definite models on a fixed nonempty sensor set, two nonnegative profiles suffice precisely when they are strictly coordinatewise ordered in one direction.
+\end{proposition}
+\begin{proof}
+Sufficiency is Theorem~\ref{local}. At a tied coordinate the observed ratio $g_i^2/(H_{ii}+z_i)$ leaves its two parameters ambiguous on an isolated sensor linked to the root. Other sensors can be decoupled. For opposite changes write the loads on two coordinates as $(s,t)$ and $(s+\Delta,t-\Gamma)$ with $\Delta,\Gamma>0$. Take $U>s$ large enough for $V=\Gamma(1+U/\Delta)>t$, and put $W=\sqrt{UV}$. Then $(U+\Delta)(V-\Gamma)=W^2$. Use $g=(\lambda,1)\tr$ and
+\[
+ H_\pm=\begin{pmatrix}\lambda e+U-s&e\pm W\\e\pm W&e/\lambda+V-t\end{pmatrix}.
+\]
+Choose $\lambda>0$ so large that $\lambda(V-t)+(U-s)/\lambda>2W$, then take $e>W$ sufficiently large. Both determinants are positive by the coefficient of $e$ in their expansions. For either load the shifted diagonal is $(\lambda e+u,e/\lambda+v)$ with $uv=W^2$. The pair gain is $\lambda/e$ for both signs by direct substitution, and singleton gains agree. Other sensors can again be decoupled.
+\end{proof}
+
+\paragraph{One setting.}
+At $z=0$ take unit sensor diagonals, $g=(1/10,1/5,1/10)\tr$, $H_{13}=1/5$, $H_{23}=0$ and $H_{12}=1/5$ or $5/7$. Both sensor blocks are strictly diagonally dominant. All gains on at most two sensors agree, but the full gains are $119/2300$ and $3239/55100$. Even with known magnitudes one must take care. For $g=(1/10,1/10,0)\tr$ and unit diagonals take $H_{12}=3/4$, $H_{13}=\pm3/10$, $H_{23}=2/5$. Both are positive definite. All zero-load gains agree, including the full value $1/75$, though the cycle signs differ and the full gains at load $1$ differ. This is precisely the two-attachment obstruction in the proof.
+
+On triangle-free support a single profile determines $(D^{-1}H_{\rm load}D^{-1},D^{-1}g)$ up to switching on every root component, where $H_{\rm load}=H+\diag z$ and $D_{ii}=\sqrt{H_{ii}+z_i}$. Both candidate supports must be triangle-free. The normalized diagonals are known, one reading suffices on a path, and neither of the ambiguous triangle cases can occur.
+
+
+\section{Why the graph length gives the exact error}\label{sec:sharp}
+\subsection{A breadth-first certificate}
+Choose any breadth-first tree $T$ of $G$ rooted at $0$. Write $d_i=\dd_G(0,i)$, $h(uv)=d_u+d_v+1$, and $C_e$ for the fundamental cycle of a non-tree edge $e$.
+
+\begin{lemma}\label{bfs}
+One may compute \eqref{defL} by
+\[
+ L=\min\{h(e): e\in T\text{ invisible, or } e\notin T\text{ and } C_e\notin B\}.
+\]
+After making both trees positive, models with identical readings have the same $g$ and agree entrywise wherever $d_i+d_j+1<L$ in $H$.
+\end{lemma}
+\begin{proof}
+A tree edge has $h(e)=2d(e)+2$. For a non-tree edge $e$, the last common ancestor of its endpoints is closest to the root in $C_e$, giving $2d(C_e)+|C_e|=h(e)$. These facts give one inequality. An invisible non-tree edge belongs to no vector in $B$, so $C_e\notin B$ and $h(e)\le2d(e)+2$. For every $e=uv$ on a cycle $C$, reach a nearest vertex of $C$ and follow its two arcs to $u,v$ without using $e$. This gives $h(e)\le2d(C)+|C|$. If $C\notin B$, at least one of the fundamental cycles indexed by non-tree edges of $C$ lies outside $B$, since they sum to $C$. This proves equality.
+
+All root edges are visible tree edges. Below the cutoff, tree edges are visible, and non-tree edges have fundamental cycle in $B$, which also forces their visibility. With positive tree weights their signs are the fundamental cycle signs. Diagonals with $2d_i+1<L$ are known because the parent edge has cost $2d_i$. Apply Theorem~\ref{local}.
+\end{proof}
+
+A term in $g\tr H^j g$ is a walk of length $j+2$ from the root back to itself with internal vertices among the sensors, allowing diagonal steps. A nonzero term using $H_{uv}$ costs at least $d_u+d_v+1$. Thus all moments through $L-3$ agree. They can be computed after local recovery by zeroing unknown entries in the tree gauge. For finite $L$, subtract a polynomial of degree at most $L-3$ from $\phi$ and apply the spectral theorem twice to get the upper bound in \eqref{diam}. Infinite $L$ gives full agreement in the tree gauge.
+
+\subsection{A sharp witness on a path}
+We include the relevant classical approximation and Jacobi matrix argument \cite{wu,genest} to make clear which constraints the extremizer must preserve.
+
+\begin{lemma}\label{jac}
+For $N\ge1$ and $E_{N-1}(\phi)>0$ there exists a symmetric tridiagonal matrix $J$ indexed by $0,\ldots,N$, with positive subdiagonal, spectrum in $[a,b]$ and invariant under reversal, such that
+\[
+              |e_0\tr\phi(J)e_N|=E_{N-1}(\phi).
+\]
+\end{lemma}
+\begin{proof}
+Take $N+1$ increasing alternation points $x_i$ for a best degree at most $N-1$ approximant, by the Chebyshev alternation theorem. Put $P(x)=\prod_i(x-x_i)$, $s_i=\operatorname{sgn}P'(x_i)$, and let $w_i$ be positive weights proportional to $1/|P'(x_i)|$, normalized to sum to one. Comparing leading coefficients in Lagrange interpolation gives $\sum_i w_i s_i p(x_i)=0$ for $\deg p<N$. Hence $|\sum_i w_i s_i\phi(x_i)|=E_{N-1}(\phi)$.
+
+Orthonormalize $1,x,\ldots,x^N$ on the weighted nodes, with positive leading coefficients, obtaining $p_0,\ldots,p_N$. Then $p_0=1$ and $p_N(x_i)=s_i$ up to a common sign. Multiplication by $x$ in this basis has matrix $J$, tridiagonal by orthogonality with positive subdiagonal by leading coefficients. This gives the displayed entry. The endpoint spectral weights are identical because $p_N^2=1$ on the nodes. A positive-subdiagonal Jacobi matrix is uniquely fixed by its first endpoint measure, since Gram--Schmidt on successive powers applied to the first coordinate returns the coordinate basis in order. Reversing $J$ therefore gives $J$ itself.
+\end{proof}
+
+\subsection{Folding the path into the prescribed graph}
+Suppose $L<\infty$ and the right side of \eqref{diam} is positive. Put $N=L-2$ and take $J$ from Lemma~\ref{jac}. Define $u_\pm=(e_0\pm e_N)/\sqrt2$. Then
+\begin{equation}\label{dist}
+ \left|u_+\tr\phi(J)u_+-u_-\tr\phi(J)u_-\right|=2 E_{L-3}(\phi).
+\end{equation}
+We realize both quantities using only the vertices of a minimizing obstruction in \eqref{defL}, temporarily allowing zeros on all extra edges.
+
+\paragraph{Cycle through the root.}
+For a minimizing cycle of length $m$ containing $0$, deletion of $0$ gives a sensor path of $m-1=N+1$ vertices. Use $H=J$ on the path and $g=u_\pm$. The cycle sign flips and the magnitudes stay fixed.
+
+\paragraph{Cycle reached by a path.}
+Let the minimizing cycle have length $m\ge3$, at distance $r\ge1$. Choose a shortest path from $0$ to it, meeting the cycle only at its last vertex. Now $N=2r+m-2$. For sign $\sigma\in\{+1,-1\}$ form the isometry $U_\sigma$ with ordered columns
+\begin{equation}\label{fold}
+ \frac{e_i+\sigma e_{N-i}}{\sqrt2}\quad(0\le i<r),
+ \qquad e_r,e_{r+1},\ldots,e_{N-r}.
+\end{equation}
+The first $r$ columns represent successive sensors along the access path, ending at the attachment. The $m-1$ others represent the rest of the cycle. Set $H_\sigma=U_\sigma\tr J U_\sigma$ and let $g$ be the first coordinate vector in this smaller system.
+
+\begin{center}
+\begin{tikzpicture}[x=.88cm,y=.80cm,every node/.style={font=\small}]
+\tikzset{pt/.style={circle,fill=ink,inner sep=2.3pt}}
+\foreach \i in {0,...,6}{\node[pt,label=above:{$\i$}] (p\i) at (\i,0) {};}
+\foreach \i in {0,...,5}{\pgfmathtruncatemacro{\j}{\i+1}\draw[thick,ink] (p\i)--(p\j);}
+\draw[sea,dashed,thick] (p0) to[bend right=36] (p6);
+\draw[sea,dashed,thick] (p1) to[bend right=27] (p5);
+\node[align=center] at (3,-2.15) {Pair the two ends with sign $\sigma$};
+\draw[->,thick,sea] (6.6,-.4)--(7.6,-.4);
+\foreach \x/\y/\n in {8/-.4/R,9/-.4/A,10/-.4/B,11/.5/C,12/-.4/D,11/-1.3/E}{\node[pt] (\n) at (\x,\y) {};}
+\draw[ink,thick] (R)--(A)--(B)--(C)--(D)--(E);
+\draw[warm,very thick] (E)--node[below left] {$\sigma$}(B);
+\node[above] at (R) {$0$};
+\node[below] at (A) {$1$};
+\node[align=center] at (10,-2.15) {Access length $2$, cycle length $4$};
+\end{tikzpicture}
+\end{center}
+
+Reversal symmetry leaves the path weights unchanged in the paired part. The last paired column connects to the ends of the middle path with weights $J_{r-1,r}/\sqrt2$ and $\sigma J_{r-1,r}/\sqrt2$. Thus exactly one cycle edge changes sign. Compression preserves the spectral interval. Although the whole column space need not be invariant, it contains the entire $\sigma$ eigenspace of reversal, which \emph{is} invariant under $J$ and contains $u_\sigma$. Consequently $U_\sigma H_\sigma^j g=J^j u_\sigma$ for all $j\ge0$. Interpolation on the finite union of spectra gives the same equality with $\phi$ in place of the power. This explains why the compression preserves \eqref{dist}.
+
+\paragraph{Invisible edge.}
+For a minimizing invisible edge take the shortest path to its nearer endpoint at distance $r$, then append that edge. The last vertex is new by the choice of nearer endpoint, and $r\ge1$. Use \eqref{fold} with $N=2r$ and just one middle column $e_r$. The last coupling is now $(1+\sigma)J_{r-1,r}/\sqrt2$. All other entries agree. The previous invariant-subspace argument still applies.
+
+\paragraph{Restoring exact support.}
+Pad unused sensors with diagonal $(a+b)/2$ and zero couplings. In the cycle cases choose a binary linear functional on edge space vanishing on $B$ and taking value one on the selected cycle. Use its edge bits as signs of the ratio of the two models. By adding a cut (switching), make the bits zero on the chosen access path and cycle with the intended flipped edge removed. This is a tree, so the remaining cycle edge has bit one, as required. All additional prescribed edges can now be given arbitrarily small equal magnitudes with these relative signs. Each measured root component has matching cycle signs. In the invisible-edge case add the same extra entries in both models and replace the zero last coupling by a small positive number. That edge remains invisible by definition on the \emph{full} graph. Both constructions give identical transcripts by Theorem~\ref{local}.
+
+To preserve the spectrum first replace both sensor matrices by $(1-\delta)H+\delta(a+b)I/2$ for $0<\delta<1$. Take added entries of operator norm below $\delta(b-a)/2$, normalize the two equal-norm coupling vectors by their common norm, and let $\delta\downarrow0$. Continuous functional calculus, or uniform polynomial approximation, gives convergence to \eqref{dist}. This proves the lower bound, and completes Theorem~\ref{main}.\proofend
+
+
+\section{Computing and using the cutoff}\label{sec:compute}
+When maximal tests are listed explicitly, find their root components, mark their edges and add a fundamental cycle basis from each to a common binary row space. Smaller tests add nothing to that space. Lemma~\ref{bfs} now needs just one global breadth-first tree and membership tests. For $M$ edges and $P$ listed maximal tests, this takes $O((P+1)(|V|+M^3))$ elementary operations with ordinary elimination and $O(|V|+M^2)$ working space if tests are streamed. This counts the graph calculation. Inverting actual real data and acquiring all subset readings are separate tasks.
+
+\subsection{A budget without enumerating subsets}
+Give each sensor a nonnegative price $w_i$, $w_0=0$, and allow every test with $\sum_{i\in S}w_i\le K$. For the diameter theorem assume $K\ge\max_i w_i$. Give each graph edge $uv$ length $(w_u+w_v)/2$. Write $p(v)$ for the shortest weighted distance from $0$ to $v$ minus $w_v/2$, the least cost of a path excluding $v$. The first budgets showing an edge and an entire cycle are respectively
+\begin{align}
+ c(uv)&=\min(p(u),p(v))+w_u+w_v,\label{edgecost}\\
+ c(C)&=\min_{v\in C}p(v)+\sum_{v\in C} w_v.\label{cyclecost}
+\end{align}
+Indeed a feasible connected set must pay for the vertices and for a path up to its first contact with them. Taking a cheapest access path and adjoining the object gives the reverse inequality. With unit sensor prices, $c(uv)=d(uv)+1$ and $c(C)=d(C)+|C|-1$. In \eqref{defL} the access path is counted \emph{twice}, whereas here it is paid for only once.
+
+\begin{proposition}[Polynomial budget sweep]\label{sweep}
+Take one weighted shortest-path tree from every possible vertex $v$, with arbitrary consistent choices in ties. At every budget $K$, the fundamental cycles of these trees with $c\le K$ span $B$. Thus $O(|V|M)$ candidate cycles suffice simultaneously for all budgets.
+\end{proposition}
+\begin{proof}
+This adapts Horton's cycle basis construction \cite{horton}. Choose a cycle $C$ and a vertex $v\in C$ minimizing $p$. Decompose $C$ into fundamental cycles for the tree from $v$. For a non-tree edge $xy$ on $C$, the walk along the tree from $v$ to $x$, over $xy$ and back to $v$ has weighted length at most $\sum_{i\in C}w_i$, by the two corresponding arcs of $C$. This walk visits its fundamental cycle and counts every visited vertex price at least once. Adjoin a path from $0$ to $v$, paying at most $p(v)$ extra. The fundamental cycle therefore costs at most $c(C)$. Conversely each retained cycle is visible at its stated budget.
+\end{proof}
+
+For a fixed graph, enlarging the family increases $L$ weakly. Sorting the edge and cycle prices and testing the required tree edges and fundamental cycles of Lemma~\ref{bfs} gives the least admissible budget for any required moment order. For a requested error tolerance use \eqref{diam} and the monotonicity of $E_j$. For unit prices the exact recovery budget is the maximum of the largest edge price and the smallest cost cutoff whose cycles span the full cycle space (take zero for a forest). The edge prices can matter even when there is no cycle.
+
+\input{decoding.tex}
+
+\begin{example}[Moving the root]\label{moving}
+Take a square $ABCF$ in cyclic order and a path $A,D,E,G'$ attached to it. Root the same graph first at $A$, then at $D$. Both roots have eccentricity three, and the ordinary cycle sparsity \cite{ubmr} is four. With tests of at most three sensors all edges are visible in both. At $A$ the cycle costs three and $L=\infty$. At $D$ it costs four and $L=6$. On $[1,4]$ the sharp inverse diameters are $0$ and $1/36$. For example, to get the second value use a path of five Jacobi sites folded with $r=1$, $m=4$, and take the extra $DE,EG'$ couplings to zero. This distinction persists even though the number of sensors, the unrooted network and the maximum depth are identical.
+\end{example}
+
+\paragraph{Checks on special cases.}
+On a tree with all tests of size at most $k\ge1$, $L=2k+2$ if the depth exceeds $k$, otherwise $L=\infty$. For arbitrary support the worst possible finite $L$ is $k+2$ in the sense of largest uncertainty, attained by a $(k+2)$-cycle through $0$ when $n\ge k+1$. Indeed an unobserved edge has $d(e)\ge k$ and a cycle outside $B$ has $d(C)+|C|\ge k+2$. Thus the degree guaranteed without graph information is $k-1$, versus $2k-1$ on a deep tree. Even for two different supports, every contributing walk for $j<k$ uses at most $j+1$ distinct sensors and its product is fixed on their tested set by Theorem~\ref{local}. For $k\ge n$ all readings are available.
+
+\paragraph{From load tests to dynamics.}
+Consider $\dot x=-Hx+gu$, output $g\tr x$, with positive symmetric $H$. Clamping coordinates outside $S$ at zero, adding diagonal damping $z_S$ and applying constant unit input gives precisely \eqref{gain} at equilibrium. The same static readings determine the first $L-2$ Taylor coefficients (orders $0$ through $L-3$ for finite $L$) of the normalized impulse response $g\tr e^{-tH}g/\|g\|^2$. At any prescribed time $t$ the exact worst-case error is $E_{L-3}(x\mapsto e^{-tx})$. For $t>0$ and finite $L$ this is positive. The same proof covers the integrated response, by taking $\phi(x)=(1-e^{-tx})/x$. These statements concern collocated symmetric systems, not arbitrary control systems.
+
+\section{What arbitrarily small reading errors change}\label{sec:rob}
+Use the same fixed $G,\F$ and require $\|g\|=1$. Let $\calD_G(\eps)$ be the supremum of the absolute difference of $Q_\phi$ over pairs whose readings differ by at most $\eps$ on each test at both profiles. We also allow the alternative experiment with all nonnegative loads. At $\eps=0$ Theorem~\ref{main} applies. To compute its right limit, consider two kinds of subgraphs of $G$.
+\begin{itemize}
+ \item A simple path of length $r$ starting at $0$ has return cost $2r$.
+ \item A simple cycle of length $m$ with a simple path of length $r$ from $0$ to it, meeting it only at the endpoint, has return cost $2r+m$. The path may be trivial.
+\end{itemize}
+Call either missed if the set of all its sensor vertices is outside $\F$. Let $L_*$ be the minimum return cost among missed subgraphs, again infinite for an empty minimum. These paths need not be shortest in $G$.
+
+\begin{theorem}[Vanishing error]\label{limit}
+For fixed finite dimension,
+\[
+      \lim_{\eps\downarrow0}\calD_G(\eps)=2E_{L_*-3}(\phi).
+\]
+\end{theorem}
+\begin{proof}
+Take a sequence of near-worst pairs with errors tending to zero. Pass to a convergent subsequence by compactness of the closed spectral band and unit sphere. Zero edges may appear in either limit. The two limiting models have identical readings, so Theorem~\ref{local} gives identical root components on every allowed set. They are also the components in the union graph of the two limiting supports. Indeed any first edge taking a union path outside their common component would belong to one of the models and extend that component.
+
+Keep only the root component of the union graph. Any invisible edge in it yields a missed simple path by adjoining the edge to a shortest approach. Any cycle outside the visible span gives a missed cycle with its shortest approach. Thus its cutoff is at least $L_*$. The upper-bound proof of Lemma~\ref{bfs} still works on this union. Low-cost tree edges used for switching are present in both models, and any tree edges on a low-cost fundamental cycle are of no higher cost than that cycle. Invisible edges can be zero in either model. Discarded components contribute nothing. This gives the upper bound by continuity.
+
+For the lower bound keep only a cheapest missed subgraph. On a missed path of length $r$, use the invisible-edge construction with $r-1$ paired sites. On a missed cycle and path use the cycle construction. All tests agree on the resulting sparse pair. No allowed test can reach the final edge of the bare path, or reach and complete the bare cycle. Contract and perturb back to full support as before, now without requiring exact equality. The gain is uniformly continuous in the matrices and vectors, uniformly over all nonnegative loads. For unit vectors the resolvent identity gives
+\[
+ |f(S,z)-\widetilde f(S,z)|\le
+ \frac{2}{a}\|g-\widetilde g\|+\frac{1}{a^2}\|H-\widetilde H\|_{\rm op}.
+\]
+Hence arbitrarily small positive tolerances admit pairs approaching the required gap. If the claimed gap is zero only the upper bound is needed.
+\end{proof}
+
+For a complete graph with $2\le k<n$, testing all sets up to size $k$ gives $L=\infty$ but $L_*=k+2$. Every sensor is directly linked and every cycle is generated by triangles through the root. Yet a long cycle survives as a limit when other couplings vanish. On $[1,4]$ with $k=2$, the exact inverse diameter jumps from $0$ to a right limit of $1/4$. A uniform positive lower bound on all edge magnitudes removes the jump by compactness on that restricted class.
+
+
+\input{robustness.tex}
+
+\section{Sharp accuracy thresholds when dimension grows}\label{sec:noise}
+Here the experiment is richer. We observe \eqref{gain} on all $|S|\le k$ at every common scalar load $t\ge0$. The same conclusions hold with all diagonal loads. Allow arbitrary supports, still with unit $g$ and spectrum in $[a,b]$. Let $\calD_{n,k}(\eps)$ denote the diameter over pairs satisfying one of the following conditions at every reading. The parameter $\alpha$ selects the condition.
+\begin{align*}
+ \alpha=0 \quad &\text{absolute error}\qquad |f-\widetilde f|\le\eps,\\
+ \alpha=1 \quad &\text{relative error}\qquad |f-\widetilde f|\le\eps\max(f,\widetilde f).
+\end{align*}
+Relative error here refers to the gain. These are deterministic pair discrepancies, with no statistical noise assumptions.
+
+\begin{theorem}[Accuracy thresholds]\label{stair}
+Fix $r\ge1$ and $\phi\in C([a,b],\R)$. Allow $k=k(n)\ge r$, put $q=k/n$, and assume $q\to0$. If
+\begin{equation}\label{window}
+ \eps=o(q^{r-\alpha}),\qquad
+ \text{and either } k=r\text{ eventually or }\eps/q^{r+1-\alpha}\longrightarrow\infty ,
+\end{equation}
+then
+\[
+                  \calD_{n,k}(\eps)\longrightarrow 2 E_{r-1}(\phi).
+\]
+More precisely the upper bound for $\eta=\eps q^{-(r-\alpha)}$ sufficiently small is
+\[
+         \calD_{n,k}(\eps)\le 2E_{r-1}(\phi)+O_{a,b,r,\phi}\big(\eta\log^{2r}(1/\eta)\big).
+\]
+The remainder is interpreted as zero at $\eta=0$. The upper bound is uniform for $r\le k\le n$. The lower bound $2E_{r-1}(\phi)$ holds for all sufficiently small $q$ once $\eps\ge C_{a,b,r}\, q^{r+1-\alpha}$, or with zero discrepancy when $k=r<n$.
+\end{theorem}
+
+For example take $k=\lfloor\sqrt n\rfloor$, absolute tolerance $\eps=n^{-5/4}$ and $[a,b]=[1,4]$. The regime is $r=2$. The limiting inverse diameter is $1/4$, even though the exact-data diameter tends to zero. At any fixed positive tolerance with $k/n\to0$, the diameter eventually equals $\max\phi-\min\phi$, by the $r=1$ lower bound and the spectral theorem.
+
+
+\subsection{Recovering low moments by sampling whole blocks}
+\begin{proof}[Proof of the upper bound]
+Partition the sensors into $B_0=\lceil n/\lfloor k/r\rfloor\rceil=O_r(1/q)$ nonempty blocks of size at most $\lfloor k/r\rfloor$. Denote their union over an index set $T$ by $S_T$. Imagine selecting each block independently with probability $p$, writing $S$ for the resulting union. The expectation of any set function $F(S)$ is a polynomial in $p$. Its coefficient of $p^h$ is
+\begin{equation}\label{mob}
+ \sum_{|U|=h}\ \sum_{T\subseteq U}(-1)^{h-|T|}F(S_T)
+\end{equation}
+by expanding the factors $(1-p)$ on omitted blocks. Let $\mathcal A_r F$ be the sum of coefficients of orders $1,\ldots,r$. Computing it requires only allowed readings even though the random union can be large.
+
+Set $y=b/(b+t)$ and $C=I-H/b$. For $0<y\le1$ let $D(y)=\mathcal A_r f(\cdot,t)$. Formula~\eqref{mob} gives
+\begin{equation}\label{errD}
+ |D(y)-\widetilde D(y)|=O_{a,r}(\eta)
+\end{equation}
+uniformly. For absolute error there are $O_r(B_0^r)$ summands. For relative error bound the maximum by $(\|g_{S_U}\|^2+\|\widetilde g_{S_U}\|^2)/a$ and use
+$\sum_{|U|=h}\|g_{S_U}\|^2=\binom{B_0-1}{h-1}$. This saves one power of $B_0$.
+
+The point of this particular linear combination is that the remaining series has dimension-free bounds. Put $M_j(S)=g_S\tr C_{SS}^j g_S$ with value zero at the empty set. The resolvent series gives
+\[
+  D(y)=b^{-1}\sum_{j\ge0} y^{j+1}\mathcal A_r M_j .
+\]
+For each finite partition the interchange is a finite linear combination of convergent series. The polynomial $P_j(p)=\mathbb E_p M_j(S)$ has degree at most $j+1$, because each product term visits at most $j+1$ distinct blocks. Also $P_j(0)=0$ and $|P_j|\le1$ on $[0,1]$, by the spectral bound on principal submatrices. Consequently $\mathcal A_r M_j=P_j(1)=g\tr C^j g$ for $j<r$. For every $j$, iterating Markov's polynomial inequality on $[0,1]$ gives
+\[
+ |\mathcal A_r M_j|
+ \le\sum_{h=1}^r |P_j^{(h)}(0)|/h!
+ \le\sum_{h=1}^r (2(j+1)^2)^h/h! .
+\]
+This bound is uniform in $n,k$. That uniformity would be lost by taking absolute values separately in every high-order subset term.
+
+Truncate $D-\widetilde D$ in $y$ at degree $N=\lceil2\log_2(1/\eta)\rceil$ for small positive $\eta$. On $[0,1/2]$ the tail is $O_{b,r}(N^{2r}2^{-N})=O_{b,r}(\eta)$. By \eqref{errD} the polynomial has sup norm $O_{a,b,r}(\eta)$ there. Applying Markov's inequality again, on $[0,1/2]$, bounds its coefficient of $y^\ell$ by $O_{a,b,r}(\eta (4N^2)^\ell)$ for $1\le\ell\le r$. These coefficients are the differences in the full $C$ moments of orders $\ell-1$, divided by $b$. At zero discrepancy they vanish by equality of power series. Apply these estimates to a fixed best approximant to $\phi(x)$ in powers of $1-x/b$, then use the spectral theorem for the two remainders.
+\end{proof}
+
+\paragraph{Few settings.}
+For positive $\eta$ the same limiting upper bound requires only $r$ suitably chosen common loads. Evaluate \eqref{errD} at $y=\delta i/r$, $i=1,\ldots,r$, with $\delta=\eta^{1/(r+1)}\le1/2$. The tail after degree $r$ is uniformly $O_{b,r}(\delta^{r+1})$ by the first Markov bound. Invert the fixed matrix $((i/r)^\ell)_{1\le i,\ell\le r}$, a Vandermonde matrix times a nonsingular diagonal. The error in coefficient $\ell$ is $O_{a,b,r}((\eta+\delta^{r+1})/\delta^\ell)=O_{a,b,r}(\eta^{1/(r+1)})$. This weaker rate suffices for the limit. It requires loads depending on the accuracy, and makes no noise claim for two preassigned settings.
+
+\subsection{Hiding a path among many sensors}
+\begin{proof}[Proof of the lower bound]
+If $E_{r-1}(\phi)=0$ the claim is automatic. Otherwise take the path $J$ of Lemma~\ref{jac} with $N=r$. For $k=r<n$ the two endpoint combinations $u_\pm$ give identical readings on every tested set, padding with isolated sensors as needed.
+
+For general $k$ split $(r+1)m$ sensors into $r+1$ clusters of $m=\lfloor n/(r+1)\rfloor$ each. Let $U$ have their normalized indicator vectors as columns. Use $c=(a+b)/2$ and define
+\[
+ H=cI+U(J-cI)U\tr,\qquad g_\pm=Uu_\pm .
+\]
+The column space carries $J$, and its orthogonal complement carries $cI$. Hence the full gap is exactly $2E_{r-1}(\phi)$.
+
+For any allowed $S$ and any diagonal loads set $D=cI+\diag z_S$, let $U_S$ denote the rows in $S$, and write
+\[
+ V=D^{-1/2}U_S(J-cI)U_S\tr D^{-1/2},\quad
+ v_\pm=D^{-1/2}(g_\pm)_S,\quad
+ f_\pm=v_\pm\tr(I+V)^{-1}v_\pm .
+\]
+The disjoint columns give $\|U_S\|_{\rm op}^2\le k/m$, so $\rho=\|V\|_{\rm op}=O_{a,b,r}(q)$ and $\|v_\pm\|^2$ have the same value $s=O_{a,r}(q)$. Each factor of $V$ moves at most one cluster, so $v_\pm\tr V^j v_\pm$ agree for $j<r$. When $\rho<1$, the Neumann series gives
+\[
+           |f_+-f_-|\le 2s\rho^r/(1-\rho),\qquad f_\pm\ge s/(1+\rho).
+\]
+These give discrepancies $O_{a,b,r}(q^{r+1})$ absolute and $O_{a,b,r}(q^r)$ relative, including $s=0$ under the stated convention. This proves the theorem.
+\end{proof}
+
+These clustered matrices have the same $H$ and $|g_i|$. By switching signs on the last cluster one may instead give them the same $g$ and identical entry magnitudes throughout. Seeing the strength of every coupling does not eliminate the lower bound.
+
+
+\section{What is inherited and what remains open}
+Binary sign information around cycles is classical. Urschel, Brunel, Moitra and Rigollet \cite{ubmr} characterize the size of principal minors required for symmetric reconstruction via cycle sparsity. Brunel and Urschel \cite[Theorem 2]{brunel} also obtain a quadratic query count in a magnitude-symmetric principal-minor model. In that setting minors anywhere in the graph are directly available. Here only a single rooted scalar is reported. The resulting two prices for a cycle, $c(C)$ for acquiring it and $2d(C)+|C|$ for its effect on moments, are generally different. The rooted cycle bases of \cite{epp} require cycles through a prescribed edge.
+
+Del Hougne \cite{vna} already treats the Schur response with tunable loads, including the one-accessible-port setting, singleton and pair designs, and sign ambiguity. The direct singleton calculation degenerates at zero direct coupling. Hsu \cite{hsu,hsu2} uses a support graph and downward-closed families for the span of voltage corrections and studies realization orders with hidden edits. In the collocated setting the Woodbury identity yields \eqref{gain} with $H=W\tr W$, $g=W\tr h$ and reciprocal loads. That setting also allows singular Gram matrices. We address recovery of sparse positive definite models from scalar readings and the sharp cost of incomplete recovery.
+
+The polynomial upper-bound method has long antecedents in inverse decay and probing \cite{demko,frommer}. Moment matching and approximation duality, as well as reversal symmetry of Jacobi matrices, are established tools \cite{wu,genest}. Weighted walks under partial observation occur in spectral estimation \cite{khetan}, and Bernoulli sampling of vertices in motif counting \cite{klusowski}. The proposed contributions here are the ordered-profile theorem, the fixed-graph realization of sharp approximation gaps by folding, the discontinuity criterion in Section~\ref{sec:rob} and the block calculation with matching clustered examples in Section~\ref{sec:noise}. Priority is unresolved. No claim of solving a named open problem is made.
+
+\paragraph{Next problems.}
+What is the limiting diameter at $\eps\sim c q^{r+1-\alpha}$ for fixed $c>0$? Do two fixed load settings retain the accuracy thresholds of Theorem~\ref{stair}? Can the near-linear stability estimate be made linear with uniform constants? For a given transcript and a positive lower bound on edge magnitudes, how small is its individual range? Finally, for complex Hermitian systems even simultaneous conjugation is invisible to real loads. A binary cycle space alone cannot track arbitrary phases.
+
+\begin{thebibliography}{15}\small
+\bibitem{ubmr} J. Urschel, V.-E. Brunel, A. Moitra and P. Rigollet.
+Learning determinantal point processes with moments and cycles. ICML, 2017.
+\arx{1703.00539}, Definition 1 and Proposition 1.
+\bibitem{brunel} V.-E. Brunel and J. Urschel.
+Recovering a magnitude-symmetric matrix from its principal minors. \arx{2404.06302}.
+\bibitem{ahmadieh} A. Al Ahmadieh.
+The fiber of the principal minor map. \arx{2309.00806}, Lemma 5.1.
+\bibitem{vna} P. del Hougne. Virtual VNA. Minimal-ambiguity scattering matrix estimation with a fixed set of \textquotedblleft virtual\textquotedblright{} load-tunable ports. \arx{2403.08074}, Sections II--III. \doi{10.1109/TIM.2025.3551897}.
+\bibitem{hsu} C. C. Hsu. Affine realizations under sparse conductance edits. Section 1, manuscript, 2026. \doi{10.5281/zenodo.24682382}.
+\bibitem{hsu2} C. C. Hsu. Exact affine realizations under sparse interventions. Section 1, manuscript, 2026. \doi{10.5281/zenodo.24682532}.
+\bibitem{horton} J. D. Horton. A polynomial-time algorithm to find the shortest cycle basis of a graph. SIAM J. Comput. 16 (1987). \doi{10.1137/0216026}.
+\bibitem{epp} D. Eppstein, J. M. McCarthy and B. E. Parrish.
+Rooted cycle bases. \arx{1504.04931}.
+\bibitem{demko} S. Demko, W. F. Moss and P. W. Smith. Decay rates for inverses of band matrices. Math. Comp. 43 (1984). \doi{10.1090/S0025-5718-1984-0758197-9}.
+\bibitem{frommer} A. Frommer, C. Schimmel and M. Schweitzer.
+Analysis of probing techniques for sparse approximation and trace estimation of decaying matrix functions. \arx{2009.01589}, Section 1.
+\bibitem{kvz} J. Kraus, P. Vassilevski and L. Zikatanov.
+Polynomial of best uniform approximation to $x^{-1}$ and smoothing in two-level methods. \arx{1002.1859}, Corollary 2.2.
+\bibitem{wu} Y. Wu and P. Yang.
+Polynomial methods in statistical inference. Theory and practice.
+\arx{2104.07317v2}, Section 2.2, equation (2.9) and Theorem 2.2.1.
+\bibitem{genest} V. Genest, S. Tsujimoto, L. Vinet and A. Zhedanov.
+Persymmetric Jacobi matrices, isospectral deformations and orthogonal polynomials.
+\arx{1605.00708}, Sections 2--3.
+\bibitem{khetan} A. Khetan and S. Oh. Spectrum estimation from a few entries.
+\arx{1703.06327}, Sections 1.2 and 4.
+\bibitem{klusowski} J. M. Klusowski and Y. Wu.
+Counting motifs with graph sampling. \arx{1802.07773}.
+\bibitem{karp} R. M. Karp.
+Reducibility among combinatorial problems. In \emph{Complexity of Computer Computations}, 1972. Undirected Hamilton circuit. \doi{10.1007/978-1-4684-2001-2\_9}.
+\end{thebibliography}
+\end{document}

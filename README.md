@@ -1,5 +1,9 @@
 # Mathematical research — Blake Stone
 
+## [What small response tests determine · 26 December 2026](Linear-Algebra/Rooted-Response-Recovery-20261226/README.md)
+
+Every single-sensor and pair test can agree while all three sensors leave twice as much prediction error variance in one system as in another. A proposed graph formula gives the sharp gap for any allowed family closed under taking subsets and containing the singletons. [Manuscript](Linear-Algebra/Rooted-Response-Recovery-20261226/paper.pdf) · [Exact decoder](Linear-Algebra/Rooted-Response-Recovery-20261226/decoder.py) · [Verification](Linear-Algebra/Rooted-Response-Recovery-20261226/verification.md).
+
 ## [Sharp Rényi concavity under Gaussian smoothing · 26 December 2026](Analysis/Renyi-Heat-Concavity-and-Fourier-Variance-20261226/README.md)
 
 Proposed sharp dimension-uniform orders and powers, finite-dimensional transition rates and a Fourier variance inequality. Includes internal reviews, exact checks and partial Lean verification.
