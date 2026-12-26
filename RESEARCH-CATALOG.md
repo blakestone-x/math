@@ -1,5 +1,14 @@
 # Research catalog — Blake Stone
 
+## December 26 — Polynomial Collatz on finite rings, sub-Gaussian kernels, Voronoi width and signed volume corrections
+
+- [Poisson–Voronoi approximation: signed bias and intensity corrections](Geometry/Thale-Yukich-Poisson-Voronoi-Signed-Volume-Second-Order-Bias-and-Intensity-Scaling-Correction-20261226/README.md): Exact second-order signed volume bias for positive C² intensity with interior A, both signs attainable; homogeneous signed mean exponentially small rather than asserted nonzero first-order. Correct homogeneous-score scaling Jacobians for positive bounded boundary intensity. Explicit symmetric difference leading coefficient; no accepted erratum or all face-count claims.
+- [Higher-order heat kernels: Davies–Gaffney plus on-diagonal implies sub-Gaussian](Analysis/Coulhon-Sikora-Higher-Order-Davies-Gaffney-OnDiagonal-SubGaussian-Kernel-Open-Question49-20261226/README.md): Affirmative source Question4.9 in stated quantitative volume-doubling/continuous-kernel framework, β>2, no positivity requirement. Exact dyadic tail argument, real and complex off-diagonal bound, established angular prior expressly credited. No unconditional nondoubling claim.
+- [Polynomial Collatz: exact average over every finite ring](Algebra/Alon-Behajaina-Paran-Polynomial-Collatz-All-Finite-Rings-Sharp-Average-Stopping-Time-Concentration-20261226/README.md): For every fixed finite commutative nonzero ring and nonzero leading coefficient, mean stopping time (2|R|−1)n, concentration O(√(n log n)), all normalized moments and terminal period degree logarithmic. Prime2 already Inselmann 2025; reversal and deterministic period mechanisms explicitly credited. No integer Collatz or maximum stopping-time claim.
+- [High-dimensional Poisson–Voronoi width: exact variational limit](Geometry/Irlbeck-Kabluchko-Muller-High-Dimensional-Poisson-Voronoi-Width-Conj35-Determinantal-Variational-Limit-20261226/README.md): Positive finite deterministic width limit in normalization λκ_d=1, answering intended Conjecture35; finite determinantal feasibility characterization with certified truncation factor 1+2/√m. Physical rescaling clarified; exact numerical value remains open.
+
+Four scoped new programs; independent internal mathematical audits, external review and comprehensive priority provisional.
+
 ## December 26 — Universal clique-factor spectra, finite thermal catalyst directions, exact ReLU stability and recurrent polymer laws
 
 - [Clique-factor blow-up spectra: universal semigroup realization](Combinatorics/Magyar-Martin-Embedding-Clique-Factor-Blowup-Spectra-All-Clique-Sizes-20261226/README.md): Exact all additive submonoids for every clique size r≥3, with connected balanced r-partite realizations; exact r=2 Tutte criterion and complete spectrum possibilities. Prior TrueTuring specific 33-vertex disproof and generator gadget explicitly credited; no original conjecture priority or dense-degree claim.
