@@ -1,5 +1,12 @@
 # Research catalog — Blake Stone
 
+## December 26 — Exact scale-free connectivity windows and actual INAR total variation in Lean
+
+- [Scale-free fault threshold and exact critical-window connectivity for both graph generation models](Graph-Theory/Takabe-Nakano-Wadayama-Scale-Free-Node-Faults-Exact-Critical-Windows-Two-Models-20261226/README.md): all power-law exponents gamma>2, truncated iid degree model, uniform simple and erased configuration graphs; exact Poisson isolates and connectivity threshold/window. Separate independently audited proofs; conditional degree/retention law, not fixed-host quenched.
+- [Actual canonical INAR construction and total variation convergence in Lean](Verification/Gyorfi-Ispany-Pap-Varga-Actual-Canonical-INAR-Compound-Mass-Total-Variation-Lean-20261226/README.md): four exact source modules, root and independent fresh replay 54 standard-only axiom reports each; actual compound mass, residual, finite recursion and TV limit for any divergent schedule. Canonical sufficiency, not full necessity, moment theorem or functional limit.
+
+One broad research grouping, one actual formal mathematical component. Internal audit, not external acceptance or confirmed novelty.
+
 ## December 26 — Complete stochastic explosion, bell-shape counterexamples, network fault windows and universal INAR paths
 
 - [Janson–Shcherbakov–Volkov complete spectral explosion classification](Probability/Janson-Shcherbakov-Volkov-Complete-Metzler-Spectral-Explosion-Classification-20261226/README.md): resolves arXiv Remark 6.2 / journal Remark 6.1 and generalizes to all finite cooperative Metzler matrices, including critical nonexplosion and reducible systems, with uniform exponential-moment lifetime bound.
