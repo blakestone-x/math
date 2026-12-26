@@ -10,3 +10,7 @@ Gu Eq11 holds universally over positive distributions and all times exactly for 
 ## Independent internal audit receipts
 - [geometry-audit.md](geometry-audit.md)
 - [prior-audit.md](prior-audit.md)
+
+## Literal matrix-exponential counterexample formalized
+
+[Actual finite positive-rate chain, probability flow, all-time positivity, original KL inequality in Lean](../../Verification/Gu-Thermal-Relaxation-Actual-Matrix-Exponential-Three-State-KL-Counterexample-Lean-20261226/README.md). General iff proof remains prose.

@@ -1,5 +1,14 @@
 # Research catalog — Blake Stone
 
+## December 26 — Exact inclusion-process first-empty law, reversible binding first-crossing, run-and-tumble condensation counterexample
+
+- [Nonreversible inclusion process: constant nucleation scale and improved condensation condition](Probability/Kim-Seo-Nonreversible-Inclusion-Uniform-Constant-First-Empty-and-Stationary-Improved-Condition-20261226/README.md): Exact source unscaled complete positive-rate model, uniform order-one first-empty expected time and exponential tail, class-wide sharp constant-order lower example. Stronger stationary sufficient condition d_N N bounded small implies μ(nonpure)≤C d_N log N; full d_N logN conjecture remains open.
+- [Reversible target binding: exact all-threshold first-crossing law](Probability/Grebenkov-Kumar-Reversible-Target-Binding-All-K-N-Exact-Factorial-Renewal-First-Crossing-20261226/README.md): Exact finite single-particle factorial-renewal series for every K≤N, survival, density and post-hit conditional occupancy; explicit certified truncation error, no uniform free approximation. Prior exact K=N and two-particle mean credited, no computational complexity or hardware claim.
+- [Run-and-tumble condensation: exact fixed-law counterexample](Probability/Mori-LeDoussal-Majumdar-Schehr-RunTumble-TailOnly-Condensation-Conjecture-Finite-All-Moments-Counterexample-20261226/README.md): A single completely monotone speed mixture has all moments finite and no nonzero exponential moments; along linear and superlinear displacement subsequences, the conditioned maximal run is fluid and the proposed one-big-jump density relation fails exponentially. Continuous speed-density version included; no general absence of condensation or specific Gaussian-law claim.
+- [Actual Gu positive-rate three-state matrix-exponential KL counterexample Lean](Verification/Gu-Thermal-Relaxation-Actual-Matrix-Exponential-Three-State-KL-Counterexample-Lean-20261226/README.md): actual probability ODE, uniqueness, all-time positivity and original proposed inequality strictly fails. General spectral iff remains prose.
+
+Three scoped new programs and a formal companion; external review and priority provisional.
+
 ## December 26 — Brownian hull fluctuations, sharp fractional Li–Yau correction and actual Lean laws
 
 - [Many Brownian paths: exact fluctuation transfer across dimensions](Probability/Majumdar-Comtet-Randon-Furling-Brownian-Hulls-All-Fixed-Dimensions-Intrinsic-Volumes-Variance-CLT-20261226/README.md): Open and closed Brownian paths, planar strong Gaussian-hull coupling and all fixed d centered localized coupling for every intrinsic volume. Exact variance equivalents and individual CLTs transferred from prior Gaussian-polytope theorems; no exact finite-N law, joint covariance or higher-d mean-shift precision claim.
