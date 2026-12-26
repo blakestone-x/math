@@ -1,5 +1,14 @@
 # Chronological release index
 
+## December 26 — Planar voter functional limits, tensor PFE, regular Ising CLT and explicit fractional stability
+
+- [Planar voter model: functional limit law and Gaussian noise conjectures](Probability/Xue-Planar-Voter-Occupation-Time-Functional-CLT-Conjectures2-2-7-2-Inhomogeneous-20261226/README.md): Conjectures 2.2 and 7.2 in the 2026 source, plus nonconstant uniformly continuous product initialization and finitely many target sites. Single-time CLT and original predicted covariance credited.
+- [Shirokov–Bulinski tensor PFE classification](Mathematical-Physics/Shirokov-Bulinski-PFE-Quantum-Channels-Remark2-Tensor-Classification-20261226/README.md): The remaining tensor-product obstruction holds for any infinite-input partner: class C produces unbounded pure-input output entropy under the exact source scope. No physical channel implementation claim.
+- [Regular Ising graphs: averaged quenched CLT and variance](Probability/Giardina-Giberti-VanDerHofstad-Prioriello-Regular-Ising-Averaged-Quenched-CLT-20261226/README.md): Equal averaged and graph-conditioned variances under uniqueness regimes with the stated zero-field exclusions. All field derivatives have graph fluctuation o(sqrt N) at nonzero field; no ordered/critical zero-field CLT or irregular-degree claim.
+- [Explicit fractional isoperimetric stability bounds](Analysis/Figalli-Fusco-Maggi-Millot-Morini-Fractional-Isoperimetry-Explicit-Constants-20261226/README.md): Elementary explicit fixed-exponent constant for all 0<s<1, sharp small-s order with known priority on the order. No explicit uniform near-one bound or stronger shrinking-radius conjecture.
+- [Actual ABP deterministic period and minimal stopping-time comparison Lean](Verification/Alon-Behajaina-Paran-Actual-Polynomial-Period-and-Minimal-Stopping-Time-Comparison-Lean-20261226/README.md): independent clean 48 standard-only reports; probabilistic concentration remains prose.
+- [Actual finite metric lateration criterion Lean](Verification/Javanmard-Montanari-Actual-Finite-Metric-Lateration-Minimum-Degree-Lean-20261226/README.md): 12 standard-only reports; stochastic hitting-time and rigidity theorems remain prose.
+
 ## December 26 — Exact geometric lateration hitting times, quantum entropy continuity, corrected projected heat-current large deviations
 
 - [Random geometric graphs: exact lateration and rigidity hitting times, including adversarial faults](Geometry/Javanmard-Montanari-Random-Geometric-Graph-Exact-Minimum-Degree-Lateration-Hitting-Time-and-Fault-Resilience-20261226/README.md): For every fixed k in d≥2, the first minimum-degree-k radius is exactly the first k-laterating radius with high probability. The fixed vertex and local-edge fault extension is sharp. Original leading-radius phase is already implied by Penrose and Villányi; the exact process-level refinement is the contribution.

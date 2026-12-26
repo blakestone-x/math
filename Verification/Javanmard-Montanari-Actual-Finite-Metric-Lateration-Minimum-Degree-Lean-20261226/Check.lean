@@ -1,0 +1,13 @@
+import RGGLateration
+#check RGGLateration.deterministic_residual_completion
+#print axioms RGGLateration.deterministic_residual_completion
+#check RGGLateration.order_seed_clique
+#print axioms RGGLateration.order_seed_clique
+#check RGGLateration.full_order_min_degree
+#print axioms RGGLateration.full_order_min_degree
+#check RGGLateration.clique_has_order
+#print axioms RGGLateration.clique_has_order
+#check RGGLateration.dense_cells_core_order
+#print axioms RGGLateration.dense_cells_core_order
+#check RGGLateration.deterministic_cells_lateration_iff_min_degree
+#print axioms RGGLateration.deterministic_cells_lateration_iff_min_degree
