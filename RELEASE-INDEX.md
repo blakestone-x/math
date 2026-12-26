@@ -1,5 +1,10 @@
 # Chronological release index
 
+## Lee–Yang zeros in rings and graph pebbling on trees · 26 December 2026
+
+- [Rooted Lee–Yang moments and the ranks of zeros](Mathematical-Physics/Watanabe-Rooted-Lee-Yang-Moments-Locality-and-Covers-20261226/README.md) · All orders on split-vertex rings and the first two strict moments on arbitrary covers. [Editable source](Mathematical-Physics/Watanabe-Rooted-Lee-Yang-Moments-Locality-and-Covers-20261226/paper.tex) · [Verification](Mathematical-Physics/Watanabe-Rooted-Lee-Yang-Moments-Locality-and-Covers-20261226/checks.txt).
+- [Exact almost stacked test on trees](Graph-Theory/Csernak-Soukup-Almost-Stacked-Exact-Tree-Classification-20261226/README.md) · Proposed tree and diamond classifications, replication of prior counterexamples and partial formal verification. [Editable source](Graph-Theory/Csernak-Soukup-Almost-Stacked-Exact-Tree-Classification-20261226/paper.tex) · [Verification](Graph-Theory/Csernak-Soukup-Almost-Stacked-Exact-Tree-Classification-20261226/lean-check.txt).
+
 ## December 26 — Sharp entropy-ring optimization, Cayley gaps, wired resistance and adaptive raking
 
 - [Markov-ring entropy-passage sharp upper envelopes](Probability/Wampler-Barato-Markov-Ring-Entropy-Passage-Sharp-Upper-Envelopes-OneGap-20261226/README.md): Finite algebraic characterization for all periods; exact period-two maximal skew/kurtosis and kinks; lower-envelope prior credited.

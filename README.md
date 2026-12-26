@@ -1,5 +1,10 @@
 # Mathematical research — Blake Stone
 
+## Lee–Yang zeros in rings and graph pebbling on trees · 26 December 2026
+
+- [When does a spin detect a graph cover?](Mathematical-Physics/Watanabe-Rooted-Lee-Yang-Moments-Locality-and-Covers-20261226/README.md) Proposed proofs give an exact order for every positive Lee–Yang zero across rings of different sizes and a sharp threshold for all rooted moments. The first two strict coefficients are determined on arbitrary covers. [Paper](Mathematical-Physics/Watanabe-Rooted-Lee-Yang-Moments-Locality-and-Covers-20261226/paper.pdf) · [Ring theorem](Mathematical-Physics/Watanabe-Rooted-Lee-Yang-Moments-Locality-and-Covers-20261226/rings.md).
+- [Which sizes fool the almost stacked test?](Graph-Theory/Csernak-Soukup-Almost-Stacked-Exact-Tree-Classification-20261226/README.md) On a five-vertex path the test passes at 25, fails at 26, and settles at 31. A proposed classification covers every tree. The original disproofs are credited to prior work. [Paper](Graph-Theory/Csernak-Soukup-Almost-Stacked-Exact-Tree-Classification-20261226/paper.pdf) · [Research notes](Graph-Theory/Csernak-Soukup-Almost-Stacked-Exact-Tree-Classification-20261226/research.md).
+
 ## December 26 — Sharp entropy-ring optimization, Cayley gaps, wired resistance and adaptive raking
 
 - [Markov-ring entropy-passage sharp upper envelopes](Probability/Wampler-Barato-Markov-Ring-Entropy-Passage-Sharp-Upper-Envelopes-OneGap-20261226/README.md): Finite algebraic characterization for all periods; exact period-two maximal skew/kurtosis and kinks; lower-envelope prior credited.
