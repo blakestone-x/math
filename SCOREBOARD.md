@@ -1,5 +1,9 @@
 # Proof fleet scoreboard
 
+## [Heavy-tailed critical survival in the Derrida–Retaux model · 26 December 2026](Breakthrough-Mission/2026-12-26-stable-DR/README.md)
+
+Proposed proof of the stable survival prediction for every integer arity and power exponent 2 < α ≤ 4, including the logarithmic endpoint. Includes an exact product constant, a uniform local limit and sparse counterexamples for weaker assumptions. [Manuscript](Breakthrough-Mission/2026-12-26-stable-DR/paper.pdf) · [Review pending](Breakthrough-Mission/2026-12-26-stable-DR/review.md) · [Current research handoff](Breakthrough-Mission/CURRENT.md)
+
 ## [What small response tests determine · 26 December 2026](Linear-Algebra/Rooted-Response-Recovery-20261226/README.md)
 
 **Proposed proofs with internal review.** Sharp worst-case prediction gap, quadratic adaptive test count and growing-dimension accuracy thresholds. [Exact checks](Linear-Algebra/Rooted-Response-Recovery-20261226/verification.md) include all 771 connected labelled graphs of orders two through five. [Lean](Linear-Algebra/Rooted-Response-Recovery-20261226/formal/README.md) covers scalar inversion and conditional moment propagation. Graph recovery and sharpness remain prose proofs. Priority is provisional.

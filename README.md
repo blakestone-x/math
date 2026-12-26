@@ -1,5 +1,9 @@
 # Mathematical research — Blake Stone
 
+## [Heavy-tailed critical survival in the Derrida–Retaux model · 26 December 2026](Breakthrough-Mission/2026-12-26-stable-DR/README.md)
+
+Proposed proof of the stable survival prediction for every integer arity and power exponent 2 < α ≤ 4, including the logarithmic endpoint. Includes an exact product constant, a uniform local limit and sparse counterexamples for weaker assumptions. [Manuscript](Breakthrough-Mission/2026-12-26-stable-DR/paper.pdf) · [Review pending](Breakthrough-Mission/2026-12-26-stable-DR/review.md) · [Current research handoff](Breakthrough-Mission/CURRENT.md)
+
 ## [What small response tests determine · 26 December 2026](Linear-Algebra/Rooted-Response-Recovery-20261226/README.md)
 
 Every single-sensor and pair test can agree while all three sensors leave twice as much prediction error variance in one system as in another. A proposed graph formula gives the sharp gap for any allowed family closed under taking subsets and containing the singletons. [Manuscript](Linear-Algebra/Rooted-Response-Recovery-20261226/paper.pdf) · [Exact decoder](Linear-Algebra/Rooted-Response-Recovery-20261226/decoder.py) · [Verification](Linear-Algebra/Rooted-Response-Recovery-20261226/verification.md).
