@@ -8,3 +8,7 @@ Affirmative literal open question; 19-element witness with C2² units, zero/nonu
 
 [Exact quotient-preserving cyclic/noncyclic classification](quotient-classification/README.md)
 [Reproduction script](witness.py): run with Python 3.
+
+## Follow-on result
+
+[Actual 19-element witness machine-checked unconditionally in Lean](../../Verification/Shahzamanian-Actual-19-Monoid-Frobenius-Open-Problem3-10-Lean-20261226/README.md), including the associative contracted complex algebra and its nondegenerate multiplication functional.
