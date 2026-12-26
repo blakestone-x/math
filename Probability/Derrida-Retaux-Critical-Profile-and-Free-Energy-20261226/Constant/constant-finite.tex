@@ -1,0 +1,79 @@
+\subsection{A finite coefficient certificate for the flow}
+\label{sec:constantfinite}
+
+\begin{proposition}\label{lem:finiteconstant}
+For the parameters above, with $s=(1-z)^{-1}$,
+\[
+ P(z)=\frac{T(s)-s}{m(s-U(s))}=\sum_{n\ge0}p_n z^n
+\]
+has a removable value $p_0=0$ at the origin and
+$n^{3/2}p_n>4/25$ for $1\le n\le2048$.
+\end{proposition}
+
+\begin{proof}
+This is a finite interval computation in truncated power
+series. For clarity the parameters used in the program are
+\[
+ \alpha=\frac9{100},\quad w=\frac{27}{100},\quad
+ \beta=\frac35 w^2,\quad D=\frac w4,\quad c=w-\frac\beta w,\quad
+ E=\frac{15}{14}+\log(4/7),\quad m=e^{2E}.
+\]
+Put $B=c+Dz/(1-z)$ and use
+\[
+    x=\tfrac12\big(B+\sqrt{B^2+4\beta}\big),\qquad
+    y=\sqrt{x+\alpha},
+\]
+with positive square roots at zero. Write $Y_\pm$ for
+the shifted values of $y$ satisfying
+$G(Y_\pm)=G(y)\pm E$, where on $(0,1)$ we have
+$G(y)=(1-y)^{-1}+\log(1-y)$ and $G'(y)=y/(1-y)^2$.
+In particular $y(0)=3/5$, $Y_-(0)=3/10$ exactly, and
+$Y_+(0)$ is the unique solution of $G(Y_+(0))=G(3/5)+E$
+between $3/5$ and one. The program first estimates that
+solution, then certifies both ends of a bracket by strict
+inequalities for $G$. Only the bracket is used.
+
+For either choice of sign put
+\[
+       V=\frac{Y-y}{(1-y)^2},\qquad H=1-(1-y)V.
+\]
+Then the implicit equation and its derivative in $V$ are
+\[
+        \frac{V}{H}+\log H=\pm E,\qquad
+        \partial_V\left(\frac{V}{H}+\log H\right)
+                   =\frac{1-(1-y)H}{H^2}=\frac{Y}{H^2}.
+\]
+Both $Y(0)$ and $H(0)$ are positive.
+Given the exact truncation $v$ of $V$ below degree $k$,
+put $h=1-(1-y)v$. For $k<k'\le2k$, the next truncation is
+\[
+ v+\left[\pm E-\frac{v}{h}-\log h\right]_{[k,k')}
+             \frac{h^2}{1-(1-y)h} \pmod{z^{k'}} .
+\]
+Here the brackets retain exactly the indicated degrees.
+Indeed the residual has zero coefficients below $k$ and
+the quadratic error of the implicit equation has order
+at least $2k$. Thus the update encloses the new coefficients
+when evaluated by ball arithmetic on enclosures of the
+known coefficients. No series convergence rate is needed.
+
+With $X_\pm=Y_\pm^2-\alpha$, direct subtraction in the
+coordinate $s$ gives
+\[
+ P(z)=-\frac{V_+(Y_++y)(X_+x+\beta)X_-}
+                {m V_-(Y_-+y)(X_-x+\beta)X_+}.
+\]
+The common factor $(1-y)^2$ has been canceled. Here
+$X_-(0)=0$ and the denominator is nonzero at zero,
+so the expression gives the claimed removable value.
+
+The accompanying \texttt{check-constant-finite.py} performs
+these operations modulo $z^{2049}$, using 384-bit real balls
+in FLINT 3.6.0 through python-flint 0.9.0. It checks the
+truncation lengths, the zero constant term and the strict
+lower bound $4/25$ separately for each positive degree.
+Run \texttt{python check-constant-finite.py} with that library.
+The recorded output in \texttt{check-constant-finite.txt}
+also includes checks at another precision and larger orders.
+This certifies just the stated finite range.
+\end{proof}

@@ -2,6 +2,8 @@
 
 **Research draft, 26 December 2026.** [Read the paper](paper.pdf) · [Editable source](paper.tex) · [Wider research record](../README.md) · [Handoff](../HANDOFF.md)
 
+**Can the oscillation vanish?** [A short independent paper](../Constant/paper.pdf) constructs strictly positive costs with a constant leading amplitude at every interior transition for any prescribed geometric offspring mean and power-law tail exponent. [Construction, certificates and reviews](../Constant/README.md).
+
 ## What is being measured?
 
 Imagine a tree on which each group of children contributes its resources to its parent. The parent pays a cost and keeps any surplus. Near a critical fraction of active leaves, the retained share of the original resources is exponentially small. Previous work determined how fast its logarithm diverges. That still leaves room for a factor multiplying the share itself.
