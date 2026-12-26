@@ -1,5 +1,20 @@
 # Selected recent research highlights
 
+[Ranked reader guide: 19 research programs](TOP-RESULTS.md)
+
+## December 26 — AG tree unification, polynomial FARIMA and complete fixed smooth-density counterexample in Lean
+
+- [Full quenched dimensions of attachment-grafting trees](Probability/Stefansson-Zohren-AG-Trees-Full-Dimensions-Conjecture95-20261226/README.md): Source Eq95 outgrowth height O(1/h) across natural single-spine range, hence d_h=1/α and d_s=2/(1+α). Known endpoints and prior height method credited; no exact 1/(αh) equivalent or non-source heat kernel.
+- [Nonstationary FARIMA polynomial local-increment conjecture](Probability/Sang-Sang-Nonstationary-FARIMA-Polynomial-Local-Increment-Conjecture-20261226/README.md): All nonconstant polynomials with finite 2m innovation moment: common independent Gaussian multiplier joint limit on fixed lag window, 1/2<d<3/2, source asymptotic increment-correlation sense. Nonlinear increments not literally stationary.
+- [Stationary antipersistent FARIMA nonaffine polynomial spectral positivity](Probability/Sang-Sang-Stationary-Antipersistent-FARIMA-Nonaffine-Polynomial-Spectral-Positivity-20261226/README.md): All nonaffine polynomials, −1<d<0, causal ordinary ARMA factors uncancelled at 1, iid innovations with finite 2m moments. ℓ1 covariance and strictly positive f(0); affine functions preserve antipersistence. Arbitrary nonlinear K not claimed.
+- [Full attachment-grafting continuum scaling with explicit dislocation law](Probability/Stefansson-AG-Trees-All-Parameter-Continuum-Scaling-PD-Tilt-20261226/README.md): Source 2012 §7 scaling question: explicit tilted PD dislocation and rooted GHP convergence for every η<1, exact Sibuya renewal/inverse-stable measured interval for caterpillar η=1, deterministic path α=1. Not α=0 or other vertex-splitting models; prior general fragmentation and inverse renewal credited.
+- [Exact AG outgrowth survival coefficient and failure of universality](Probability/Stefansson-Zohren-AG-Outgrowth-Exact-Tail-Nonuniversal-Coefficient-20261226/README.md): Exact hP(height≥h)→E[max_i P_i^α H_i]/Γ(1−α), positive finite coefficient for all noncaterpillar parameters. At each fixed α<1 coefficient tends to 0 as γ↓0; disproves stronger source 1/α speculation even for positive γ. Prior special D=3 α=1/2 credited.
+- [Full actual fixed smooth-density aggregation counterexample Lean](Verification/Mao-Wang-Wang-Actual-Normalized-Smooth-Bump-All-n-Counterexample-Lean-20261226/README.md): Literal normalized globally smooth strictly log-concave probability law, explicit all-n convex-order witness nonrealizability under arbitrary dependence. 122 root and 61 independent standard-only reports; positive theorem remains prose.
+- [Standalone attachment-grafting tree continuum and tail paper](Papers/Stefansson-Zohren-AG-Trees-Continuum-Scaling-Quenched-Dimensions-Exact-Tails-20261226/README.md): 11-page LaTeX/PDF consolidation of all three audited AG results, explicit prior, reviewed twice, not separate discovery count or submission.
+
+Two coherent mathematical programs (three AG packets and two FARIMA packets), one complete actual Lean counterexample and one standalone consolidation; not extra discovery counts. Existing methods and special cases credited. Internal audits only, no external priority or review.
+
+
 [Read the ranked 18-program selection](TOP-RESULTS.md) for the strongest scoped results, formalization status, prior exclusions and immutable links.
 
 ## December 26 — FIGARCH stationarity threshold, exact greedy random-walk law, actual sumfree Lean and two standalone papers

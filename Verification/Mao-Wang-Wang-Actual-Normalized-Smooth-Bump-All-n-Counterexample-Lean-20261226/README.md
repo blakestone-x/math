@@ -1,0 +1,7 @@
+# Full actual fixed smooth-density convex-order aggregation counterexample in Lean
+
+**Status:** Fresh pinned Lean 4.30.0-rc1 two-module direct build and standalone checker passed all 122 standard-only axiom reports. Independent exact direct source and fresh actual object import passed all 61 standard-only reports (45 new). No new axioms, placeholders or admits.
+
+The actual single fixed normalized probability law has density proportional to exp(-1/x-1/(1-x)) on (0,1), globally smooth, positive in the interior, zero outside, and strictly log-concave in the interior. The verified proof constructs the explicit threshold δ=1/(4n+4), conditional means, and two-point convex-order witness for every positive integer n; the actual `bumpWitness_not_realizable` rules out any family of marginals with this distribution on an arbitrary probability space averaging to that witness distribution. No independence requirement. Earlier measure hinge/Jensen obstruction integrated in the first module. This is the whole precise negative theorem; no claim of formalizing the separate positive bounded-density theorem or full local criterion, or a vague unspecified stronger smoothness conjecture.
+
+[Measure contact module](MWWContact.lean) · [Smooth bump theorem](MWWBump.lean) · [Checker](Check.lean) · [Pinned build](build.sh) · [Independent integrated audit](independent-integrated-audit.md) · [Mathematical manuscript](../../Probability/Mao-Wang-Wang-Smooth-Density-All-n-Aggregation-Equality-Counterexample-20261226/README.md)
