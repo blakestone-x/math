@@ -1,5 +1,13 @@
 # Math research — Blake Stone
 
+## December 26 — Infinite Sierpiński diffusion limit and deterministic group Lean core (02:15 UTC)
+
+- [Unrescaled infinite Sierpiński gasket: exact weighted cell-walk finite-dimensional limit](Probability/Croydon-Hambly-Kumagai-Unrescaled-Infinite-Sierpinski-Gaskets-FDD-Weighted-Cell-Walk-20261226/README.md): Answers EJP 2026 Remark 1.4(c) all d≥2. Exact corner-valency transition rates 2/r(v), conditionally independent uniform within-cell observations, and no continuous uniform path tightness. Boundary-choice correction to source heuristic; three independent exact math audits, one alternate mean-hitting derivation. Not a pathwise cell-label limit or separate sharp clock constant.
+- [Lean deterministic group residual reconstruction core](Algebra/Balister-Illingworth-Scott-Tamitegama-Bounded-Target-Residual-Quotient-20261226/formal-deterministic-overlap-stopping-quotient/README.md): Actual nonabelian empirical shift overlap, retained subgroup generation, common stopping exception, Hamming clustering, product kernel and quotient equivalence, conditional on nearby homomorphisms/no-medium stopping. Author and two fresh-object independent replays, 35+35 standard axioms only. Probabilistic VC/sample bounds, majority existence and runtime are not formally verified here.
+
+One substantial source-specific theorem, plus actual deterministic formal core. Priority remains provisional; no external peer review.
+
+
 ## December 26 — Sharp Poisson-order-k double-mode law and immutable labelled-tree Lean replay (02:10 UTC)
 
 - [Poisson order k: first crossover, uniform mode gap and eventual exact attainable modes](Probability/Mane-Poisson-Order-k-Sharp-First-Double-Mode-Eventual-Attainable-Set-20261226/README.md): Logarithmic first crossover s=kλ, including next-order constant −27/320, refutes fitted k^(9/8) mode scale and literal all-λ Conjecture 7.1. Uniform positive mean-mode gap 3k/8+o(k), adjacent positive ties only, upward unit transitions, exact no-gap attainable set for sufficiently large k. Eventual form of numerical k≥42 conjecture and later positive bound, not exact cutoff or all-k result.
