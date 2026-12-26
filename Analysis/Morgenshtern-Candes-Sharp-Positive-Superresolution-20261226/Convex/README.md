@@ -4,6 +4,8 @@
 
 [Manuscript, 15 pages](paper.pdf) · [Editable source](paper.tex) · [Formal statement and replay](formal/README.md) · [Prior work](prior.tex) · [Project index](../README.md)
 
+[Follow-up on Odell’s Problem 4](Odell/README.md) proves the subquotient obstruction and the exact smooth convex approximation dichotomy on spaces of continuous functions over compact metric spaces.
+
 ## What fails in Hilbert space
 
 Azagra asked about global convex \(C^2\) approximation in the [question after Corollary 3](https://arxiv.org/abs/1201.4760v6), p. 4. Azagra and Mudarra asked about smooth convex approximation, globally or from below with accuracy only on a bounded convex set, in [Open Problems 1.4 and 1.5](https://journalofconvexanalysis.com/articles/jca22062/jca22062.pdf), pp. 1199–1200. These problems date back at least to the 2012 and 2014 preprints. Their work includes positive \(C^1\) results. In finite dimensions global convex approximation can even be real analytic.

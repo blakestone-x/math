@@ -2,6 +2,8 @@
 
 **26 December 2026 · proposed proofs for evaluation**
 
+[Odell’s quotient problem and isometric subquotients](Convex/Odell/README.md) · [12-page manuscript](Convex/Odell/paper.pdf) · [Lean verification of the metric quotient and clipping steps](Convex/Odell/formal/README.md)
+
 [Convex approximation and the Hilbert obstruction](Convex/README.md) · [15-page manuscript](Convex/paper.pdf) · [Complete Lean proof of the counterexample](Convex/formal/README.md)
 
 [Whitney extension on Hilbert space and sharp dimension costs](Moments/Rio/Whitney/README.md) · [26-page manuscript](Moments/Rio/Whitney/paper.pdf) · [Lean verification of the iteration](Moments/Rio/Whitney/formal/README.md)

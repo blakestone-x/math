@@ -1,5 +1,7 @@
 # Research checkpoint · 26 December 2026
 
+[Odell checkpoint](Convex/Odell/HANDOFF.md) gives the sharp ordinal subquotient theorem and the convex approximation dichotomy for metric compacta. The most direct further verification target is the constructive sequence-space proof in Section 5.2.
+
 [New checkpoint on smooth convex approximation](Convex/README.md) includes a fully formalized negative answer to the Hilbert questions, a positive theorem for subspaces of c₀(Γ) and a criterion for positive curvature. Continue by checking the subquotient obstruction and approximation preserving the domains of conjugate pairs.
 
 ## Objective and status

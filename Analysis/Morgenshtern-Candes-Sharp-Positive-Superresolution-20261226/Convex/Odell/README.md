@@ -1,0 +1,43 @@
+# Ordinal subquotients and Odell’s Problem 4
+
+**26 December 2026 · proposed solution and representation theorem for evaluation**
+
+[12-page manuscript](paper.pdf) · [Editable source](paper.tex) · [Direct proof for sequence spaces](direct.tex) · [Formal scope and replay](formal/README.md) · [Historical comparisons](prior.tex) · [Research handoff](HANDOFF.md)
+
+## The question
+
+In [Section 3, Problem 4](https://arxiv.org/abs/math/9201219), p. 11 of the preprint, Edward Odell records a problem he calls well known. The article appeared in 1992. If one takes a quotient of the continuous functions on the ordinal interval \([0,\omega^\omega]\), must every infinite-dimensional closed subspace still contain a copy of \(c_0\), the space of sequences tending to zero?
+
+**The proposed answer is no.** Some quotient contains a closed subspace isometric to real \(\ell_2\), which is reflexive. This also answers the more general question on quotients of \(\ell_1\)-preduals attributed to Rosenthal by [Gasparis, p. 2](https://arxiv.org/abs/0809.1808). Earlier examples of reflexive quotients of \(c_0\)-saturated spaces include spaces explicitly proved unable to embed into any such countable compact continuous function space. The order of the two operations matters. Neither a direct quotient onto \(\ell_2\) nor an embedding of \(\ell_2\) into the original space is possible.
+
+A quotient identifies functions whose difference belongs to a chosen closed linear subspace. A subquotient means we both restrict to a subspace and identify functions in this way. In the construction, each vector has a bounded encoding by continuous functions. The encoding itself can be nonlinear. Every scalar measurement of the vector can be read back exactly by averaging evaluations of its encoding. All the ways of encoding a given vector then agree in the quotient, and there the correspondence is linear and preserves lengths.
+
+## General results
+
+Write \(K_\xi=[0,\omega^{\omega^\xi}]\) with the order topology, where \(0<\xi<\omega_1\). The Szlenk index measures how long it takes to remove pieces of small norm diameter from the dual unit ball using relatively weak-star open sets, over all positive accuracies.
+
+* **Theorems 1 and 4.** Every separable real space \(X\) with \(\mathrm{Sz}(X)\le\omega^\xi\) is isometric to a subquotient of \(C(K_\xi)\). This bound is necessary even for isomorphic representation when \(X\) contains no copy of \(c_0\). A bounded real operator with separable range and the same index bound factors through such a subquotient with product of norms exactly its norm. Necessity holds if the closure of the range contains no \(c_0\).
+* **Corollaries 3, 11 and 12.** Varying the countable compact metric space gives exactly the separable real spaces with separable dual. At each index bound the displayed ordinal is least possible even for reflexive targets. At \(\xi=1\), one fixed quotient contains every separable space of index at most \(\omega\) isomorphically, using [Causey–Lancien, Theorem A](https://arxiv.org/abs/2203.13128v2). The isometric statement permits the quotient to depend on the target.
+* **Theorem 13.** Every quotient of \(C(K)\) is \(c_0\)-saturated exactly when \(K\) has finite Cantor–Bendixson height. This holds for arbitrary compact Hausdorff \(K\). Finite height means that repeatedly removing isolated points empties the space in finitely many rounds.
+* **Corollary 14.** For every compact Hausdorff \(K\) of infinite height a convex 1-Lipschitz function on \(C(K)\) has best global convex twice continuously differentiable minorant error on each centered ball equal to its radius. For compact metric \(K\) this gives the exact dichotomy for the [Azagra–Mudarra approximation questions](../README.md).
+* **Proposition 7.** Arbitrarily small distortion is possible for complex scalars. Exact isometry can already fail for complex \(\ell_1^2\).
+
+## How to check it
+
+1. [Single accuracy](compact.tex). Approximate all functionals in a weak-star compact set by a countable compact family of possibly nonlinear functions on the primal unit ball. The last surviving derivative supplies finitely many representatives. Use lower-rank approximations away from that derivative. Each input determines when the representative becomes accurate enough. This controls the topology of the parameter space without needing a countable dense set in the operator domain.
+2. [Reconstruction](reconstruction.tex). Use only finite tuples compatible with a common functional. Feed the error on each successive level into a clipped scalar recursion. For input in the open ball, all corrections tend uniformly to zero, exactly what continuity at the final added point requires. A geometric series of evaluations recovers all scalar pairings. Pass to the kernel quotient to recover a linear map.
+3. [Converse](converse.tex). Unless a map on a subspace fixes a copy of \(c_0\), finitely many initial summands must control it at each accuracy. The compact relation estimate transfers that bound to the Szlenk derivatives. The ordinal cost is sharp by the generalized Baernstein examples of [Causey, Proposition 4.2](https://arxiv.org/abs/1308.5416).
+4. [Applications](examples.tex) and [elementary specialization](direct.tex). For the original problem read Section 5.2 together with Section 3 and the last part of Lemma 6. One can bypass the general transfinite model and the converse entirely.
+
+## Verification status
+
+[Lean](formal/Odell.lean) verifies recovery of a metric quotient from exact pairings and the real scalar recursion, including uniform vanishing and reconstruction. The [28 axiom reports](formal/receipt.txt) have been replayed independently with Lean 4.37.1 and the pinned Mathlib revision. The formal result assumes data whose topological construction is supplied in the paper. It does not yet verify the full answer to Odell or the transfinite classification. [Rational tests](verify.py) exercise the direct construction and both interior and endpoint behavior of clipping. They are finite diagnostics.
+
+~~~sh
+latexmk -pdf -halt-on-error paper.tex
+python3 -B verify.py | diff -u checks.txt -
+set -o pipefail
+bash formal/check.sh /path/to/mathlib4 | diff -u formal/receipt.txt -
+~~~
+
+The [original independent sampling proof](reviews/convex-poly.md) gives arbitrarily small distortion. Two reviewers started from the statement before seeing this proof. See the [first challenge](reviews/odell-first.md), [second assessment](reviews/odell-second.md), [adversarial review of both routes](reviews/odell-strong.md), [independent converse](reviews/odell-classes.md) and [line-by-line audit of the four main source files](reviews/odell-final.md). The reviews include earlier variants, one failed finite truncation, and explorations beyond the manuscript. They are internal research-agent reports. The searches described there have not located a previous resolution. Priority and external peer review remain open.
