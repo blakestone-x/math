@@ -1,5 +1,15 @@
 # Start here: selected mathematical results
 
+## December 26 — Symplectic minimal width, lattice covering counterexample, random polygon sampling and bounded-local-time speeds
+
+- [Symplectic mean width: complete linear criterion and nonlinear counterexample](Geometry/Ahn-Kerman-Linear-Symplectic-Width-Exact-Criterion-and-Nonlinear-Toric-Counterexample-20261226/README.md): Ahn–Kerman Problem 3.1: support-weighted moment commutes with J iff the body globally minimizes linear symplectic mean width, with unique positive position and quantitative gap. Conjecture 3.8 sufficiency is false: strictly convex toric ellipsoids admit Hamiltonian negative second variation in every dimension ≥4; dense open set of ratios. Earlier J-invariant toric linear theorem credited.
+- [Minimal lattice covering: strictly interior unimodular simplices](Geometry/Lian-Xue-Minimal-Lattice-Covering-Strict-Interior-Simplices-Conjecture34-20261226/README.md): Full negative answer to Lian–Xue Conjecture 3.4 in every dimension ≥3, with every simplex vertex strictly interior. Exact finite three-dimensional arithmetic is independently replayed in Python and Lean; geometric extension is prose-audited.
+- [Random polygons: exact geometric-median sampler bias and correction](Probability/Cantarella-Chapman-Reiter-Shonkwiler-GeomMedian-Closure-Conjectures22-23-20261226/README.md): Exact total variation phase law for bounded length arrays, negative heterogeneous examples to Conjecture 22, asymptotically equal-length convergence, induced-volume local equivalence and relative local-knot probabilities for Conjecture 23; corrected scaled-median rule removes bounded-array bias.
+- [Bounded-local-time random walks: exact finite speeds and Bessel limit](Probability/Benjamini-Berestycki-Bounded-Local-Time-Exact-Finite-Cap-Speed-Conjecture5-20261226/README.md): Historical 2008 Conjecture 5: Lγ(L) converges to 3/(1−2/j₀²), with exact finite-cap transfer matrix and conditioned Markov law. Journal speed existence and Brownian result credited; no path-scaling or CLT claim.
+- [Actual Lean finite arithmetic certificate](Verification/Lian-Xue-Actual-Finite-Residue-Private-Anchor-Certificate-Lean-20261226/README.md): 11 declarations; geometry remains prose.
+
+Four scoped research groupings; internal audits only, no settled priority or human peer review.
+
 ## December 26 — Exact critical graphicality probabilities, multiwalker record laws, Ferrers ranks and high-order TUR counterexample
 
 - [Arratia–Liggett critical and subcritical iid degree graphicality](Probability/Arratia-Liggett-IID-Degrees-Exact-Graphicality-Critical-Law-and-Envelope-Sharpness-20261226/README.md): exact sharp critical probability and attainable range; bare-tail moving law, explicit one-sided nonsummable subsequential intervals and arbitrary diverging logarithmic-envelope sharpness. Original source sufficiency credited.
