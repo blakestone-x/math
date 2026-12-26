@@ -1,0 +1,13 @@
+import CayleyHyperplane
+#check CayleyHyperplane.actual_generator_tuple_cut
+#print axioms CayleyHyperplane.actual_generator_tuple_cut
+#check CayleyHyperplane.annihilator_of_fewer
+#print axioms CayleyHyperplane.annihilator_of_fewer
+#check CayleyHyperplane.exists_dot_one
+#print axioms CayleyHyperplane.exists_dot_one
+#check CayleyHyperplane.cut_half
+#print axioms CayleyHyperplane.cut_half
+#check CayleyHyperplane.boundary_zero
+#print axioms CayleyHyperplane.boundary_zero
+#check CayleyHyperplane.exact_hyperplane_cut
+#print axioms CayleyHyperplane.exact_hyperplane_cut

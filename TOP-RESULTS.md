@@ -1,4 +1,4 @@
-# One hundred and sixty-five research programs worth reading first
+# One hundred and seventy-three research programs worth reading first
 
 **Priority correction, December 26:** The fixed-radius labelled Euclidean RGG theorem and cube refutation are independently rediscovered, not first solutions; see [earlier Evidence Press candidate (October 27, 2026)](https://doi.org/10.5281/zenodo.23686157) with stronger linear remainder, and [revised proof packet](Probability/Vippathalla-Coon-Badiu-Random-Geometric-Graph-Entropy-All-Fixed-Radii-Exact-Universal-Region-20261226/README.md). The structural/unlabelled coefficient remains a distinct candidate; their stated limitations leave this open.
 
@@ -351,3 +351,20 @@
 **164. Random acceleration hull expected vertices.** Sharp Θ(√n) order, not conjectured leading constant. [Proof and audits](Probability/Reymbaut-Majumdar-Rosso-Random-Acceleration-Hull-Expected-Vertex-SquareRoot-Order-20261226/README.md).
 
 **165. Confined sheet reactive disk flux and spreading resistance.** Global exact flux bracket, sharper lower flux and uniform crossover including perfect/partial reactivity. No experimental validation. [Proof and audits](Applied-Mathematics/Grebenkov-Krapf-Reaction-Rate-Sheets-Global-Flux-Bracket-Uniform-Spreading-Resistance-20261226/README.md).
+
+
+**166. Markov-ring entropy-passage sharp upper envelopes.** Finite algebraic characterization for all periods; exact period-two maximal skew/kurtosis and kinks; lower-envelope prior credited. [Proof and audits](Probability/Wampler-Barato-Markov-Ring-Entropy-Passage-Sharp-Upper-Envelopes-OneGap-20261226/README.md).
+
+**167. Abelian Cayley conductance and absolute gap.** All group orders with fixed proportional rank slack; explicit connected-whp counterexample to literal no-slack conjecture. [Proof and audits](Graph-Theory/Hermon-Olesker-Taylor-Abelian-Cayley-Cheeger-FixedRankSlack-Sharp-Order-20261226/README.md).
+
+**168. Infinite-network moving particle: sharp wired resistance.** All locally finite per-vertex rates and maximal L² energy form; free resistance not sharp on trees. [Proof and audits](Probability/Chen-Moving-Particle-Infinite-Networks-Sharp-Wired-Resistance-Maximal-Core-20261226/README.md).
+
+**169. Raking-ratio arbitrary iteration and adaptive order.** Uniform analytic stability, schedule-independent projection, arbitrary deterministic-word exact bias/cov and adaptive Gaussian residual. [Proof and audits](Probability/Albertus-Berthet-Raking-Ratio-Arbitrary-Word-Uniform-Analytic-Delta-20261226/README.md).
+
+**170. Extremal beta simplices: exact Weibull and dimension-one obstruction.** All d≥2 simplex dimensions, explicit gamma constants; literal d1 Gamma range counterexample. [Proof and audits](Geometry/Simarova-Extremal-Random-Beta-Simplices-Weibull-Constant-and-Range-Counterexample-20261226/README.md).
+
+**171. High-dimensional Brownian hull sharp laws.** Four sharp leading constants, independent Gamma diameter excess and second-order means; no joint hitting-time law. [Proof and audits](Probability/Panzo-Socher-HighDimensional-Brownian-Hull-Exact-Diameter-Circumradius-Laws-20261226/README.md).
+
+**172. Explicit simple regular dynamic expanders.** Consecutive sizes, O(D) edge updates, expansion Θ(D); no near-Ramanujan claim. [Proof and audits](Graph-Theory/Dinitz-Schapira-Valadarsky-Dynamic-Simple-Regular-Expanding-Expanders-20261226/README.md).
+
+**173. Additive q-Wiener nonlinear Fokker–Planck no-go.** Exact linear-filter covariance contradiction for finite variance nonlinear parameters, including anisotropic exceptional case; no density-dependent SDE claim. [Proof and audits](Mathematical-Physics/Santos-Additive-q-Wiener-Nonlinear-FokkerPlanck-Universal-NoGo-20261226/README.md).

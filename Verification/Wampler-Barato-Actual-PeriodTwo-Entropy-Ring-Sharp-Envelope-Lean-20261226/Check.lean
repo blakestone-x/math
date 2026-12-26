@@ -1,0 +1,31 @@
+import EntropyRingTwo
+#check EntropyRingTwo.kurt_kink_sqrt
+#print axioms EntropyRingTwo.kurt_kink_sqrt
+#check EntropyRingTwo.sourceSkew_square
+#print axioms EntropyRingTwo.sourceSkew_square
+#check EntropyRingTwo.sourceSkew_nonneg
+#print axioms EntropyRingTwo.sourceSkew_nonneg
+#check EntropyRingTwo.sourceSkew_rate_maximum
+#print axioms EntropyRingTwo.sourceSkew_rate_maximum
+#check EntropyRingTwo.skew_original_formula
+#print axioms EntropyRingTwo.skew_original_formula
+#check EntropyRingTwo.kurt_original_formula
+#print axioms EntropyRingTwo.kurt_original_formula
+#check EntropyRingTwo.skew_vertex_value
+#print axioms EntropyRingTwo.skew_vertex_value
+#check EntropyRingTwo.kurt_vertex_value
+#print axioms EntropyRingTwo.kurt_vertex_value
+#check EntropyRingTwo.rateB_surjective
+#print axioms EntropyRingTwo.rateB_surjective
+#check EntropyRingTwo.inverseVariance_range
+#print axioms EntropyRingTwo.inverseVariance_range
+#check EntropyRingTwo.inverseVariance_surjective
+#print axioms EntropyRingTwo.inverseVariance_surjective
+#check EntropyRingTwo.skew_rate_maximum
+#print axioms EntropyRingTwo.skew_rate_maximum
+#check EntropyRingTwo.kurt_rate_maximum
+#print axioms EntropyRingTwo.kurt_rate_maximum
+#check EntropyRingTwo.skew_kink_condition
+#print axioms EntropyRingTwo.skew_kink_condition
+#check EntropyRingTwo.kurt_kink_condition
+#print axioms EntropyRingTwo.kurt_kink_condition

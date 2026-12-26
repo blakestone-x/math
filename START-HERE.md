@@ -1,5 +1,16 @@
 # Start here: selected mathematical results
 
+## December 26 — Sharp entropy-ring optimization, Cayley gaps, wired resistance and adaptive raking
+
+- [Markov-ring entropy-passage sharp upper envelopes](Probability/Wampler-Barato-Markov-Ring-Entropy-Passage-Sharp-Upper-Envelopes-OneGap-20261226/README.md): Finite algebraic characterization for all periods; exact period-two maximal skew/kurtosis and kinks; lower-envelope prior credited.
+- [Abelian Cayley conductance and absolute gap](Graph-Theory/Hermon-Olesker-Taylor-Abelian-Cayley-Cheeger-FixedRankSlack-Sharp-Order-20261226/README.md): All group orders with fixed proportional rank slack; explicit connected-whp counterexample to literal no-slack conjecture.
+- [Infinite-network moving particle: sharp wired resistance](Probability/Chen-Moving-Particle-Infinite-Networks-Sharp-Wired-Resistance-Maximal-Core-20261226/README.md): All locally finite per-vertex rates and maximal L² energy form; free resistance not sharp on trees.
+- [Raking-ratio arbitrary iteration and adaptive order](Probability/Albertus-Berthet-Raking-Ratio-Arbitrary-Word-Uniform-Analytic-Delta-20261226/README.md): Uniform analytic stability, schedule-independent projection, arbitrary deterministic-word exact bias/cov and adaptive Gaussian residual.
+- [Extremal beta simplices: exact Weibull and dimension-one obstruction](Geometry/Simarova-Extremal-Random-Beta-Simplices-Weibull-Constant-and-Range-Counterexample-20261226/README.md): All d≥2 simplex dimensions, explicit gamma constants; literal d1 Gamma range counterexample.
+- [High-dimensional Brownian hull sharp laws](Probability/Panzo-Socher-HighDimensional-Brownian-Hull-Exact-Diameter-Circumradius-Laws-20261226/README.md): Four sharp leading constants, independent Gamma diameter excess and second-order means; no joint hitting-time law.
+- [Explicit simple regular dynamic expanders](Graph-Theory/Dinitz-Schapira-Valadarsky-Dynamic-Simple-Regular-Expanding-Expanders-20261226/README.md): Consecutive sizes, O(D) edge updates, expansion Θ(D); no near-Ramanujan claim.
+- [Additive q-Wiener nonlinear Fokker–Planck no-go](Mathematical-Physics/Santos-Additive-q-Wiener-Nonlinear-FokkerPlanck-Universal-NoGo-20261226/README.md): Exact linear-filter covariance contradiction for finite variance nonlinear parameters, including anisotropic exceptional case; no density-dependent SDE claim.
+
 ## December 26 — Robust Boolean minimum, gossip homogenization, quantum entropy and optical demonstrator
 
 - [Accelerated gossip: exact EPD local limit, instability, homogenization](Applied-Mathematics/Berthier-Li-Accelerated-Gossip-EPD-Exact-Local-Limit-Resonance-Homogenization-20261226/README.md): Unsmoothing, counterexample to general coefficient scaling, universal low-frequency law, strong heat-to-Jacobi transfer in specified periodic/quenched settings.
