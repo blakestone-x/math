@@ -1,5 +1,7 @@
 # Research checkpoint · 26 December 2026
 
+[New checkpoint on smooth convex approximation](Convex/README.md) includes a fully formalized negative answer to the Hilbert questions, a positive theorem for subspaces of c₀(Γ) and a criterion for positive curvature. Continue by checking the subquotient obstruction and approximation preserving the domains of conjugate pairs.
+
 ## Objective and status
 
 Proposed solutions to two questions concerning the resolution of crowded positive sources. Start with the [claims and definitions](paper.tex), [relation to the literature](prior.tex) and [references](references.tex). The [summary](README.md) describes the conclusions. Scope includes arbitrary positive competitors in the first result, and the entire class, including arbitrarily many clusters as bandwidth grows, for the modulus. The second result is also a signed interpolation theorem. Priority is unsettled. Particularly important is obtaining the exact Qiao–Pal statement. Distinguish carefully between the positive minimizer, the two-support modulus and the performance of any given efficient algorithm. Also compare the observation norm, class density and the target norm before making any originality claim.
