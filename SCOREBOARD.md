@@ -12,9 +12,9 @@ Proposed sharp dimension-uniform orders and powers, finite-dimensional transitio
 
 **Candidate proofs with internal review.** Optimal last-car probability 0.555228458706… and a sharp conditional transition for late arrivals. The maximum-gap argument supplies a dependence step left conditional by Kumar. Exact enumeration, interval bounds and 128,000 simulated streets. [Lean](Probability/Renyi-Parking-Last-Car-Inference-and-Sharp-Time-Transition-20261226/formal/README.md) covers deterministic lattice lemmas only. Priority remains provisional.
 
-## [Derrida–Retaux critical survival and uniform lattice law · 26 December 2026](Probability/Derrida-Retaux-Critical-Profile-and-Free-Energy-20261226/README.md)
+## [Derrida–Retaux critical scaling, free energy and open trees · 26 December 2026](Probability/Derrida-Retaux-Critical-Profile-and-Free-Energy-20261226/README.md)
 
-Proposed proof of the exact equivalent 4/((m−1)²n²) and the tilted local profile under the conjectured third moment condition. Internal review and exact recurrence checks included. External verification and priority assessment remain open.
+Proposed exact survival and free energy equivalents, a dual rate formula, and a scaling limit for the measured open tree. Includes a normalization discrepancy, independent internal reviews and three finite Lean proofs. External verification and priority assessment remain open.
 
 ## [Horizon area from reflected power · 24 December 2026](science/black-hole-optics/2026-12-24-power/README.md)
 
