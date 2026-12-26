@@ -2,6 +2,8 @@
 
 **26 December 2026 · proposed proofs for evaluation**
 
+[Whitney extension on Hilbert space and sharp dimension costs](Moments/Rio/Whitney/README.md) · [26-page manuscript](Moments/Rio/Whitney/paper.pdf) · [Lean verification of the iteration](Moments/Rio/Whitney/formal/README.md)
+
 [Multidimensional Rio inequality and sharp constants on the line](Moments/Rio/README.md) · [16-page manuscript](Moments/Rio/paper.pdf) · [Lean counterexample](Moments/Rio/formal/README.md)
 
 [Sharp rates for sparse moments and Gaussian location mixtures](Moments/README.md) · [Manuscript](Moments/paper.pdf)

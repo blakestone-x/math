@@ -55,3 +55,7 @@ The review files record different stages of the draft. Line numbers and hashes r
 ## Next questions
 
 The exact constant in dimensions \(d\ge2\) for \(1<p<2\) is still open in these notes. Test the candidate \(2p\) in the unrooted inequality by trying to insert between arbitrary finite dual potentials. Two levels alone permit a special transformation of a quadratic cutoff. For orders above two, examine how the two-derivative saving transfers to extension of arbitrary polynomial jets on closed subsets. The scalar-valued transition and kernel arguments already address fields with zero positive derivatives. A general polynomial field requires a local approximation that controls the Hessian relative to a varying polynomial.
+
+## Follow-up · 26 December 2026
+
+The midpoint method also gives a [Whitney extension theorem](Whitney/README.md) for scalar second-order jets on arbitrary Hilbert spaces and sharp dimension and order dependence for higher Euclidean jets. Additional reviews of the present study cover [the martingale criterion and strictness](reviews/followup.md) and [an optimal binary trace estimate](reviews/binary.md). The latter is a restricted result in the search for the sharp multidimensional constant below order two.
