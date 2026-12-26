@@ -1,5 +1,15 @@
 # Recent highlights
 
+## December 26 — Robust Boolean minimum, gossip homogenization, quantum entropy and optical demonstrator
+
+- [Accelerated gossip: exact EPD local limit, instability, homogenization](Applied-Mathematics/Berthier-Li-Accelerated-Gossip-EPD-Exact-Local-Limit-Resonance-Homogenization-20261226/README.md): Unsmoothing, counterexample to general coefficient scaling, universal low-frequency law, strong heat-to-Jacobi transfer in specified periodic/quenched settings.
+- [Quantum entropy approximation and energy constraints](Quantum-Information/Shirokov-Becker-Datta-Jabbour-FA-Renyi-Tsallis-Exact-Criteria-Sharp-Modulus-20261226/README.md): Exact FA second surprisal moment criterion, sharp inverse spectral thresholds for Rényi/Tsallis and all-small-distance equivalent. Prior negative example credited.
+- [Random acceleration hull expected vertices](Probability/Reymbaut-Majumdar-Rosso-Random-Acceleration-Hull-Expected-Vertex-SquareRoot-Order-20261226/README.md): Sharp Θ(√n) order, not conjectured leading constant.
+- [Confined sheet reactive disk flux and spreading resistance](Applied-Mathematics/Grebenkov-Krapf-Reaction-Rate-Sheets-Global-Flux-Bracket-Uniform-Spreading-Resistance-20261226/README.md): Global exact flux bracket, sharper lower flux and uniform crossover including perfect/partial reactivity. No experimental validation.
+- [Sharp minimum five-party robust Boolean process counterexample](Quantum-Information/Steffinlongo-Dourdent-Boolean-Process-Transparency-Nine-Party-Counterexample-20261226/minimum.md): all n≥5 robust examples, exact no robust n≤4; prior nine-party packet preserved; actual all-n Lean component (minimality exact JS only).
+- [Optics finite-cumulant frequency classification and synthetic demo](Applied-Mathematics/Idier-Nested-Speckle-Full-Covariance-Intermediate-Annulus-Exact-Identification-20261226/README.md): mean passband exactly universally identified by any finite set of cumulant orders; infinite ideal full law differs.
+- [ADS 1990 comparison update](Probability/Avis-Davis-Steele-OneDimensional-Greedy-Matching-Exact-AlmostSure-Logarithmic-Constant-20261226/README.md): author-hosted partial scan adds prior spacing-bag recurrence, full priority comparison still open.
+
 ## December 26 — Optical stability, complete ideal law and heterogeneous queue exceedance tails
 
 - [Nonquasitransitive infinite cover with growing injectivity radius](Graph-Theory/Woolls-Pryadko-NonQuasitransitive-Common-Infinite-Cover-Sharp-Injectivity-Radius-20261226/README.md): Explicit finite-compatible cover sequence; negative source implication, no percolation claim.
@@ -29,7 +39,7 @@
 
 ## December 26 — Sharp entropy-transport robustness, Schur channel classification and further stochastic laws
 
-- [One-dimensional greedy Euclidean matching: 1988 exact logarithmic constant candidate](Probability/Avis-Davis-Steele-OneDimensional-Greedy-Matching-Exact-AlmostSure-Logarithmic-Constant-20261226/README.md): Almost sure and all finite Lp limit exp(−Euler gamma)/4, and exact Poisson stable partner tail. 1990 full text unavailable, novelty unresolved; triple-coalescence prior credited.
+- [One-dimensional greedy Euclidean matching: 1988 exact logarithmic constant candidate](Probability/Avis-Davis-Steele-OneDimensional-Greedy-Matching-Exact-AlmostSure-Logarithmic-Constant-20261226/README.md): Almost sure and all finite Lp limit exp(−Euler gamma)/4, and exact Poisson stable partner tail. 1990 author-hosted scan located, partial comparison; novelty unresolved; triple-coalescence prior credited.
 - [Aaronson multiplicative robustness and capped Schrödinger Lipschitz theory](Mathematical-Physics/Aaronson-Sinkhorn-Multiplicative-Robustness-Sharp-Finite-Sensitivity-and-Capped-Lipschitz-20261226/README.md): Sharp varying-marginal and relative output bounds, exact original joint-law multiplicative robustness, capped additive exponent 1 versus known 1/8. Prior fixed-positive-kernel log-L1 bound credited.
 - [Rank-two Schur channels and perturbed dephasing](Mathematical-Physics/Wudarski-Petruccione-Perturbed-Dephasing-RankTwo-Schur-Indivisibility-20261226/README.md): Sharp rank-two serial decomposition threshold and dimension-dependent CP/P divisibility; Lovitz tensor geometry prior explicitly credited.
 - [HMV fixed-bias coefficient asymptotics](Probability/He-Muller-Verstraeten-Mallows-Mesoscopic-Cycle-Laws-and-Monotonicity-20261226/fixed-bias.md): All fixed-size coefficient asymptotics and both parity joint odd-cycle limits near 1.

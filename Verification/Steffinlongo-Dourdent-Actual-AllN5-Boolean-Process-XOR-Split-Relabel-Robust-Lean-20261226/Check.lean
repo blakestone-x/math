@@ -1,0 +1,37 @@
+import TransparentBooleanAll
+#check TransparentBoolean.base_robust
+#print axioms TransparentBoolean.base_robust
+#check TransparentBoolean.base_pairs
+#print axioms TransparentBoolean.base_pairs
+#check TransparentBoolean.base_exists
+#print axioms TransparentBoolean.base_exists
+#check TransparentBoolean.base_consistent
+#print axioms TransparentBoolean.base_consistent
+#check TransparentBooleanSplit.consistent_no_self
+#print axioms TransparentBooleanSplit.consistent_no_self
+#check TransparentBooleanSplit.one_edge_changes
+#print axioms TransparentBooleanSplit.one_edge_changes
+#check TransparentBooleanSplit.actual_no_global_past
+#print axioms TransparentBooleanSplit.actual_no_global_past
+#check TransparentBooleanSplit.relabel_robust
+#print axioms TransparentBooleanSplit.relabel_robust
+#check TransparentBooleanSplit.relabel_consistent
+#print axioms TransparentBooleanSplit.relabel_consistent
+#check TransparentBooleanSplit.not_transparent
+#print axioms TransparentBooleanSplit.not_transparent
+#check TransparentBooleanSplit.reindex_consistent
+#print axioms TransparentBooleanSplit.reindex_consistent
+#check TransparentBooleanSplit.reindex_robust
+#print axioms TransparentBooleanSplit.reindex_robust
+#check TransparentBooleanSplit.one_more
+#print axioms TransparentBooleanSplit.one_more
+#check TransparentBooleanSplit.all_larger
+#print axioms TransparentBooleanSplit.all_larger
+#check TransparentBooleanSplit.split_consistent
+#print axioms TransparentBooleanSplit.split_consistent
+#check TransparentBooleanSplit.split_robust
+#print axioms TransparentBooleanSplit.split_robust
+#check TransparentBooleanSplit.robust_nonconstant
+#print axioms TransparentBooleanSplit.robust_nonconstant
+#check TransparentBooleanAll.all_n
+#print axioms TransparentBooleanAll.all_n

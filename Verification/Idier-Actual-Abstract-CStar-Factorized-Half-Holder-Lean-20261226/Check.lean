@@ -1,0 +1,9 @@
+import CrossGramHalf
+#check CrossGramHalf.selfadjoint_norm_of_bounds
+#print axioms CrossGramHalf.selfadjoint_norm_of_bounds
+#check CrossGramHalf.positive_square_upper
+#print axioms CrossGramHalf.positive_square_upper
+#check CrossGramHalf.positive_square_norm_bound
+#print axioms CrossGramHalf.positive_square_norm_bound
+#check CrossGramHalf.factorized_half_holder
+#print axioms CrossGramHalf.factorized_half_holder
