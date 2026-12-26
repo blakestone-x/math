@@ -1,5 +1,17 @@
 # Chronological release index
 
+## December 26 — Alternating Tverberg, critical beta-splitting, sharp random-graph spectral gap and topology corrections (03:42 UTC)
+
+- [Roldán–Pensado Question 3](Geometry/Roldan-Pensado-Alternating-Tverberg-Q3-Linear-DR-20261226/README.md): Explicit universal O(dr+rt) alternating Tverberg bound using signed Cauchy projection discrepancy. Full linear-in-colors/dimension question, exact Q1/Q2 remain open. Three independent internal mathematical audits.
+- [Aldous–Janson critical beta-splitting Open8](Probability/Aldous-Janson-Beta-Splitting-Open8-Exact-All-Scale-Ansatz-20261226/README.md): Exact all-finite-pair positive residue expansion, sharp all-scale/near-diagonal rates and corrected conditions for both summation Ansatz clauses. Prior BCM monotonicity, weaker finite bound and decaying-weight criterion, Svihla sublinear asymptotics and source paintbox credited. Three internal audits.
+- [Kolokolnikov degree-two RSR spectral gap and counting law](Probability/Kolokolnikov-RSR-Degree2-Sharp-Gap-Counting-20261226/README.md): Exact connected/giant gap π²/L_n² and normalized half; unconditional scaled atom with known connectivity probabilities. Corrects original positive-limit claim for exact degree-(2,d) configuration pairing model; companion low-energy counting exponent. Prior connectivity/mixing and broader model restrictions credited, not accepted erratum.
+- [Katona–Szabó all intermediate bounded-chain hypertrees](Combinatorics/Katona-Szabo-Bounded-Chain-Hypertrees-Sharp-Edge-Density-20261226/README.md): Sharp asymptotic max edges binom(n,k−1)/(k−l+1) for all sufficiently large n, fixed 2≤l≤k. Prior diagonal, Steiner feasible l1 and nibble theorem credited. No finite maximum claim.
+- [Weighted embedded codimension-one minimum homological cuts](Topology/RoosHoefgeest-Slot-Weighted-Codim1-All-Degree-Homological-Cuts-20261226/README.md): Exact shortest-path reduction for all s≤n−1 including vertices, fixed Euclidean embedding, source facet theorem credited; not unrestricted Problem1.5.
+- [Rips Hausdorff robustness factor-two correction](Topology/RoosHoefgeest-Slot-Rips-Hausdorff-Sharp-Factor2-Correction-20261226/README.md): Explicit nine-point diameter metric counterexample to source published Thm20; strict >2H sufficient with sharp uniform factor, k=1 strict >H. Not endpoint equality, Euclidean example or accepted erratum.
+- [Actual Lean triangle C5/M8/knapsack graph core](Verification/Ahanjideh-Ekim-Yildiz-Triangle-C5-M8-Knapsack-Lean-20261226/README.md): Fresh pinned SimpleGraph edge theorem with C5 class map, full local deficiency incl endpoint, M8 conditional arithmetic and exact list integer knapsack optimum. No formal deep graph classification/matching reduction or full conjecture Lean claim.
+
+Six scoped mathematical packets and one checked formal core. Internal audits only, not human peer review or established priority.
+
 ## December 26 — Sharp heavy-point coverage, Hardy–Morrey and abelianization reconstruction (03:32 UTC)
 
 - [Csáki–Földes–Révész heavy-point covered-radius conjecture](Probability/Csaki-Foldes-Revesz-Heavy-Point-Covered-Radius-Phase-Diagram-20261226/README.md): Exact threshold-dependent exponent max(1/2,1−a)/(d−2) for δ=(log n)^−a, 0<a<1. Literal permitted source thresholds a<1/2 disprove universal upper, intended near-max a≥1/2 affirmative. All-point uniform deficit bound, prior profile and unrestricted coverage credited. Three independent mathematical audits.
