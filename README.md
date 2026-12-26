@@ -1,5 +1,13 @@
 # Math research — Blake Stone
 
+## December 26 — All-density graph enumeration conjecture (00:48 UTC)
+
+- [Mehrdad Conjecture 1.1: full all-density graph/digraph enumeration bound](Probability/Mehrdad-Graph-Digraph-Enumeration-All-Density-Conjecture1-1-20261226/README.md): Exact inequality G≥√D[(1+2M/n)(1+4M/n)]^(−n), with constant C=4 in source. Two independent mathematical audits; source trail colouring and parity switch, classical BEST credited. Source normalized-cut convergence follows for divergent mean degree in its strictly graphical model. Historical 2013/14 entropy and tree-statistic results are direct source-credited consequences; older priority not independently cleared, no independent novelty claim. Priority for current theorem remains provisional; source companion preprints not located.
+- [Lean exact finite component-local inverse counting](Probability/Mehrdad-Graph-Digraph-Enumeration-All-Density-Conjecture1-1-20261226/formal-inverse-counting/README.md): Actual empty/reciprocal inverse patches, disjoint support reconstruction, exact product code cardinality, fibre bound and global counting, 9+9 standard-only reports with independent local proof/importer. Full conjecture and BEST proof remain prose, public source replay pending.
+
+One primary audited research contribution with related consequences, not separate original conjecture counts; no external peer review.
+
+
 ## December 26 — Weighted MaxCut above MaxST, corrected SubPrism and random hypergraph phase laws (00:38 UTC)
 
 - [Weighted MaxCut above a maximum spanning tree: W[1]-hardness](Computer-Science/Khargeliia-Sagunov-MaxCut-Above-MaxST-Q4-W1-Hardness-20261226/README.md): Exact negative answer to ESA 2026 Open Question 4 unless FPT=W[1]. Parameter-preserving Independent Set reduction with unique maximum spanning star, positive polynomially bounded weights and unit nonstar edges. Prose complexity theorem independently audited.

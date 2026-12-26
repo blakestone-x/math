@@ -1,0 +1,21 @@
+import MehrdadParity
+
+#check MehrdadParity.inverse_patch_forward
+#check MehrdadParity.distinct_component_patches_disjoint
+#check MehrdadParity.component_forward_commute
+#check MehrdadParity.valid_switches_restore
+#check MehrdadParity.component_arc_mass_bound
+#check MehrdadParity.code_cardinality
+#check MehrdadParity.inverse_fibre_bound
+#check MehrdadParity.global_component_local_count
+#check MehrdadParity.disjoint_patch_order
+
+#print axioms MehrdadParity.inverse_patch_forward
+#print axioms MehrdadParity.distinct_component_patches_disjoint
+#print axioms MehrdadParity.component_forward_commute
+#print axioms MehrdadParity.valid_switches_restore
+#print axioms MehrdadParity.component_arc_mass_bound
+#print axioms MehrdadParity.code_cardinality
+#print axioms MehrdadParity.inverse_fibre_bound
+#print axioms MehrdadParity.global_component_local_count
+#print axioms MehrdadParity.disjoint_patch_order
