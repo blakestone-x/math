@@ -12,3 +12,7 @@ Exact Euclidean tetrahedron with distinct distances and j=40, k=66 has a full-su
 - [Generic translation-rank local stability](dynamics-companions/translation-rank/README.md)
 - [Actual four-point derivative and conditional attracting ball in Lean](../../Verification/Aldous-Cruz-Feng-Four-Point-Exact-Tangent-Conditional-Attracting-Ball-Lean-20261226/README.md)
 - [Rank feasibility and near-full ordinal dimension](../../Geometry/Chatziafratis-Indyk-ACF-Ordinal-Triplet-Total-Order-Near-Full-Euclidean-Dimension-20261226/README.md)
+
+## Full finite Conjecture 5 disproof now machine-checked
+
+[Actual iid sample model, stationary map, positive uniform-simplex basin and almost-everywhere counterexample in Lean](../../Verification/Aldous-Cruz-Feng-Conj5-Full-Finite-Metric-Disproof-Lean-20261226/README.md). The complete finite-space statement is checked; Euclidean tetrahedron and large-parameter family remain prose.

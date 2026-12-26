@@ -1,0 +1,8 @@
+# Independent exact replay of second five-qubit support — PASS
+
+Support A={1,4,5,8,9,10,11,16,17,20,21,24,25,26,27} in little-endian binary labels, with n=5, source phase convention and physical circuit as in the main EJM manuscript. Independently formed |ψ> directly in computational basis by applying H_5 and CNOT 5→4,4→3,3→2,2→1 to phase u_z=i^{|z|} except u_0=i, and support multiplier x=exp(iπτ/2). Gaussian-integer amplitudes tracked in powers 1,x, unnormalized by √(2N). For each physical Pauli X_j,Y_j,Z_j, direct matrix inner product yields exact Laurent numerator coefficients in powers x^-1,1,x:
+- All 14 rows except Y_5: [(2,0),(0,0),(2,0)].
+- Y_5: [(-2,0),(0,0),(-2,0)].
+Divide these by 2N=64. Hence every signed Bloch component is exactly s cos(πτ/2)/16, with s=−1 only Y_5; all θ symbolically, not a numerical scan. This reproduces exact EJM starting orientations and zero one-uniform endpoint. The independent direct-state computation does not use the author's Pauli conjugate table.
+
+At τ=1 the endpoint phase polynomial g(z)=max(0,|z|−1)+1_A(z) modulo 4. Independent exact Boolean Möbius transform gives nonzero masks and coefficients 1:1,4:1,8:1,10:1,12:3,16:1, all others zero. Thus g=z1+z3+z4+z2 z4+3 z3 z4+z5 modulo four. Its degree-two odd coefficients imply exact level3 by source Eq4 at precision2, and no higher degree occurs. The original 11-string A5 witness had level4; this second valid 15-string support improves it and matches the parity-code level3 construction for all odd n≥7. Exact diagonal phase criterion only; no minimal implementation cost or hardware claim. Independent internal check, priority remains provisional.
