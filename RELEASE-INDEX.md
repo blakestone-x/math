@@ -1,5 +1,12 @@
 # Chronological release index
 
+## December 26 — Full bounded-degree Ising CLT, C¹ kinetic compactness, Gibbs attraction no-go and critical random environment diffusion
+
+- [Kinetic semigroups: eventual compactness on C¹ boundaries](Analysis/Lods-Mokhtar-Kharroubi-C1-Diffuse-Kinetic-Eventual-Compactness-OpenProblem2-20261226/README.md): An affirmative answer to the exact pure diffuse C¹ boundary question under the original radial and moment hypotheses, with exponential convergence. No claim about irregular or partly diffuse models here.
+- [Quantum friction: finite-temperature Gibbs attraction obstruction](Mathematical-Physics/Zhdanov-Bondar-Seideman-FiniteTemperature-Quantum-Friction-Gibbs-Attraction-NoGo-20261226/README.md): A no-go theorem for genuine all-initial-state Gibbs attraction with a faithful trace-class target, translation-covariant normal dissipator and well-posed Hamiltonian sum, including internal degrees of freedom. Mere Gibbs stationarity is not ruled out.
+- [Critical half-exponent random environment diffusion](Probability/Menshikov-Wade-Perturbed-RWRE-Polynomial-Speeds-Critical-Bessel-and-LogHeight-Maximum-20261226/README.md): Zero-mean critical α=1/2 annealed scaling limit in a Brownian logarithmic potential and random quenched kernels convergence in law, not in probability. Existing stochastic-Bessel continuum law credited.
+- [Full bounded-degree Ising graph variance and averaged quenched CLT](Probability/Giardina-Giberti-VanDerHofstad-Prioriello-Regular-Ising-Averaged-Quenched-CLT-20261226/README.md): At nonzero field and fixed bounded deterministic positive degree counts, deterministic graph variance limit, Gaussian graph fluctuations and averaged quenched CLT; strict positivity when ≥2 positive types have nonvanishing frequencies and β>0. Zero-degree examples broaden the source model, not counterexamples to it.
+
 ## December 26 — Critical random environments, exact Lévy intermittency moments and all-simple-polytope rigidity
 
 - [Perturbed random walks: quenched Bessel laws, exact speeds and critical extremes](Probability/Menshikov-Wade-Perturbed-RWRE-Polynomial-Speeds-Critical-Bessel-and-LogHeight-Maximum-20261226/README.md): All stated weak perturbation speed regimes and α=1 classification, plus exact logarithmic height and Fréchet excursion maxima at the positive-recurrence boundary. No Sinai-background claim.
