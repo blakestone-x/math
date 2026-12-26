@@ -2,6 +2,8 @@
 
 **Research draft, 26 December 2026.** [Paper](paper.pdf) · [Source](paper.tex) · [Companion on oscillations](../Multiplier/README.md) · [Research handoff](../HANDOFF.md)
 
+**Extension with all moments finite.** [Theorem 4 and its two proofs](#a-single-law-with-every-positive-moment-finite) give one law with all moments finite. [A second paper](../Control/README.md) constructs a law with exactly the same moments and a different leading oscillation.
+
 ## What changes at the transition?
 
 A group pools its resources, pays a random cost and passes on the surplus. Each group has an independent geometric number of children. Just above the activation threshold the limiting share retained is exponentially small. An error of one generation in the predicted delay gives an error by a factor of the mean number of children. Even a much smaller error can change the answer to the question of whether the share divided by the leading exponential has a limit.
@@ -44,3 +46,14 @@ The existence theorem is analytic. Run `latexmk -pdf -halt-on-error paper.tex` h
 * [Series calculation](check-constant-finite.py), [justification](constant-finite.tex) and [output](check-constant-finite.txt). The first 2048 coefficients at 384 bits have at least 219 relative bits. Three further runs change the precision or length.
 * [Contour calculation](slit.py) and [output](slit.txt). At 80 bits, 662 outer and 242 lip pieces give the estimates used for every index from 1024 on. The manuscript proves the analytic reduction. The calculations use ball arithmetic and trust the implementation.
 * Internal reviews cover the [invariant graph and alternative construction](constant-embedding-review.md), [alternative and integrated constructions](constant-all-review.md) and [higher powers](constant-high-review.md). Earlier filenames and proposed changes in these reports refer to drafts. The final higher-power proof uses the residual argument in the last report. These reviews are research-team checks. The paper has no end-to-end Lean verification.
+
+## A single law with every positive moment finite
+
+Theorem 4 in the [expanded manuscript](paper.pdf) goes beyond the power-law family. For any fixed $m,d$ it constructs one cost law with constant amplitude at every interior transition, all positive moments finite and no positive exponential moment. The integer count used to generate the cost can dominate a positive multiple of **any prescribed sequence** $b_n>0$ with $n^A b_n\to0$ for every $A>0$. The cost is $d$ times the count for lattice inputs and a sum of that many independent exponentials for exponential inputs. This lower bound permits changes preserving every nonnegative integer moment in the [paper on identical moments and different amplitudes](../Control/README.md).
+
+There are two proofs of the all-moment step. They share the embedding argument, coefficient estimates and the initial construction.
+
+* [Change of space coordinate](smooth-tail.tex) keeps the vector field fixed. Start with exponent two. At each new scale $N$ change the mixing density beyond $N$ to gain one more power, while imposing finitely many cancellations. A second correction removes the next polynomial in the logarithm of the variable. The positive coefficient of degree $n$ at stage $k$ has size comparable to $n^{-k-1}\min(1,N/n)$ for all sufficiently large $n$, with constants independent of the new cutoff $N$. This uniformity makes it possible to keep all signs and the prescribed lower bound in the limit. See the [analytic audit](smooth-review.md) and [probability audit](smooth-prob-review.md).
+* [Change of vector field](primitive/paper.pdf) starts at a nonintegral exponent between one and two. By making corrections directly in the primitive of the field derivative, one can remove the logarithms successively, leaving earlier orders unchanged. Increasing the exponent by less than one at a time controls the effect on every coefficient. See the [source](primitive/allfinite.tex) and [independent review](allfinite-review.md). Build from the primitive subdirectory with the same command as above.
+
+The reviewers of the earlier finite-exponent proof were assessing a different quantifier. Their reports describe what was established at that stage. Neither new proof covers costs with a positive exponential moment.

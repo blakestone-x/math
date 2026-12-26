@@ -2,6 +2,8 @@
 
 **Research draft, 26 December 2026.** [Read the paper](paper.pdf) · [Editable source](paper.tex) · [Wider research record](../README.md) · [Handoff](../HANDOFF.md)
 
+**Identical moments and different amplitudes.** [Paper](../Control/paper.pdf) · [Proof guide and verification](../Control/README.md). At a selected transition, two laws can agree in all nonnegative integer moments, the threshold, the leading rate and the average amplitude. For one the amplitude is constant. For the other the positive frequencies that vanish can be any prescribed finite set. Conversely, knowing the upper endpoint and rates on a sequence of active means tending to it determines the entire cost law. These results use the extension of the constant-amplitude construction to a single law with all moments finite.
+
 **Can the oscillation vanish?** [A short independent paper](../Constant/paper.pdf) constructs strictly positive costs with a constant leading amplitude at every interior transition for any prescribed geometric offspring mean and power-law tail exponent. [Construction, certificates and reviews](../Constant/README.md).
 
 ## What is being measured?
