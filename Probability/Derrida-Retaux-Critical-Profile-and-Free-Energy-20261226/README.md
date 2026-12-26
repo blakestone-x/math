@@ -6,6 +6,8 @@
 
 **Correction to the early checkpoints.** The finite-third-moment results below substantially overlap [Hexagon 2612.02330v2](https://hexagonmath.org/2612.02330v2) and [the earlier working paper and notes H10–H71](https://github.com/jackelinemontalvo221-cyber/derrida-retaux-criticality/tree/78276a4f774d9b5bccebddac46a4ede821e31cb3). These cover even the two transition constants, open counts, limiting measures and the factor of two in (34). A [concurrent project](../../Breakthrough-Mission/2026-12-26-stable-DR) also gives the power-law critical asymptotic, broader weak convergence and examples of irregular survival. This supersedes preliminary search assessments in earlier reviews. We retain these derivations with credit and make no priority claim for the overlapping results. See [scope and comparison](priority.tex).
 
+**Further comparison on 26 December.** The [later concurrent study](../../Breakthrough-Mission/2026-12-26-survival-limits) of arbitrary subsequential survival measures led us to three more primary sources. [Ding, He, Liang, Wang and Zheng](https://github.com/iyalice/DR_Yaglom_lean/blob/e1432b127851396b7b449823fdbffdf0ccd35247/DR_Yaglom.tex) use a string argument for fixed integer arity, integer inputs and a finite third tilted moment. For binary integer power tails, [Zhang and Cui](https://github.com/DelicateNorman/pc-open-questions-20261216/tree/1660232fb00ecf60ff0440f4e38b41d6294800f8/resample) already use two-frequency entrance data and inverse spectral identification. [Bo Chen, sections 3–4](https://github.com/bochencs/pc90217-derrida-retaux-resampling-crossover/blob/ab5a842698f7d7a1a56f9a8c1f87859109c5c98f/PROOF.md) gives a related proof including the endpoint and local law. We make no priority claim for these methods or overlapping statements. These drafts are related sources, so agreement among them cannot be counted as independent validation.
+
 ## When does the inverse square root law hold?
 
 Start with a positive real resource $X^*$ with probability $p$ and zero otherwise. Pool independent copies in groups of size $D$, independently at each node, deducting one and keeping the positive part. Assume $E X^*<\infty$, $m=E D>1$, and the generating function $\phi$ of $D$ has radius $\rho>1$. Define $F_\infty(p)=\lim_n m^{-n} E X_n$ and $p_c=\sup\{p:F_\infty(p)=0\}$.
@@ -27,6 +29,32 @@ Here $P_n^c=\prod_{i<n}\phi'(g_i^c)/m$, $A=\phi''(1)/m$, and $M_{1,n}=E[X_n m^{X
 * [The universal estimate](realstable.tex) is $P_n^c\asymp n^2/(1+E_{p_c}[X_0m^{X_0}\min(X_0^2,n^2)])$. With $Q$ below interpreted as a critical real integral diverging with index $2-r$, $0<r\le2$, the [two-sided window and exact rate](transverse-general.tex) extend to random arity. For $b(N)(p-p_c)\to1$ the equivalent is $-\log F_\infty(p)\sim C_r(\kappa L_r)^{-1/r}N\log m$, $L_r=\lim P_n^c/b(n)$. For $r>1$ the survival coefficient $4c_G$ above becomes $r(r+2)c_G/2$.
 
 Internal checks cover [critical point](pc-real-review.md), [orbit](orbit-review.md), [transversality](transverse-review.md), [phase](phase-review.md), [rounded test](periodic-review.md), [necessity](necessary-review.md), [product estimate including an alternative proof](realstable-review.md) and [stable extension](general-review.md). Reproduce the exact calculation with arity four and input $1/2$ using `python3 check-periodic.py | diff -u periodic-checks.txt -`.
+
+## Criterion for all offspring distributions in the model
+
+The [full theorem](allarity.tex) removes the strict radius condition above. Let $J$ be the generation after the last $i$ with $g_i^c=\rho$, or zero if there are no such indices. At **every interior transition** under the stated assumptions, the inverse square root coefficient is finite and positive exactly when both
+
+$$
+ \sum_i(g_i^c-1)=\infty,\qquad E_{p_c}[X_J^3 m^{X_J}]<\infty.
+$$
+
+The coefficient is still $\pi\log m/\sqrt{\kappa L}$, with $\kappa$ computed using left derivatives. In all other cases the limit is $+\infty$. If there is a contact, the second condition requires both the original third tilted moment and $E[D^3\rho^D]$ to be finite. The [independent review](allarity-review.md) includes a second coupling proof. Restricting the effect of the change in $p$ to arities below a growing cutoff keeps the critical process intact. Ordinary expectations control the error even when the perturbed generating function is infinite.
+
+When the sum is finite, $(p-p_c)\log(1/F_\infty(p))\to\infty$. For [a concrete example](contact.tex) with bounded unit input and offspring probabilities proportional in the tail to $\rho^{-k}k^{-\alpha}$, $\alpha>2$, the result takes a different form. With $\theta=\log(mp/(\rho-1+p))$ and $L_\theta=\log(1/\theta)$,
+
+$$-\log F_\infty(p)=\frac{\log m}{\theta}\left((\alpha-2)L_\theta+\alpha\log L_\theta+T+o(1)\right).$$
+
+See the [constant](contactlimit.tex), [review](contact-review.md), [one-contact extension](generalcontact.tex) including index two and slowly varying factors, and [its audit](generalcontact-review.md).
+
+The [multiple-contact theorem](multicontact.tex) removes both the single-contact assumption and the extra exponential moment of the active input. The rate now has an explicit bounded correction depending on all the contacts. A [two-contact example](contactoscillation.tex) shows that the correction can oscillate even for a pure fifth-power tilted offspring tail. See [the multiple-contact audit](multicontact-review.md) and [the example audit](oscillation-review.md).
+
+## Classification and fluctuations for real inputs
+
+The [positive-index converse](realconverse.tex) recovers the initial regular variation class from a positive limit of $N\sum_{j\ge N} P(X_j>0)$. [Dyadic averages](realcriterion-average.tex) converge even when [spikes](realcorrection.tex) prevent pointwise convergence. The [unit-interval criterion](realcriterion.tex) determines exactly when the pointwise limit holds. [Index zero](realzero.tex) has its own test and [absolute correction](realzero-addendum.tex). These criteria are applied after the last contact. At a nonsummable restart, the positive mass fraction is itself an interior critical parameter by the strict tests, since there is a positive atom at zero. At a summable restart the tail estimate in the zero-index proof excludes a positive survival coefficient. In all cases divergence of $n^2 P(X_n>0)$ to positive infinity is impossible. See [criterion audit](realcriterion-review.md), [converse audit](realconverse-review.md), [correction audit](realcorrection-review.md), [zero-index audit](realzero-review.md) and [Lean proof of the final differential equation step](formal/analytic/README.md).
+
+The [fluctuation theorem](fluctuations.tex) identifies the free-energy scale as the onset of a Gaussian mixture. For the population $Z_n$ at depth $n$, let $v=\lim m^{-n}\operatorname{Var}(X_n-F_\infty Z_n)$ and $K=\log_m(1/F_\infty)$. Then $\log v\sim\log F_\infty$ approaching an interior transition from above. For $n\ge(1+\delta)K$ with fixed $\delta>0$, $(X_n-F_\infty Z_n)/\sqrt{m^n v}$ tends to a standard normal times $\sqrt W$ independently mixed using $W=\lim Z_n/m^n$. For $n\le(1-\delta)K$ it tends to zero in probability as $n\to\infty$.
+
+The [stronger bounds](fluctuations-strong.tex) give $c F_\infty\le v\le C K^B F_\infty$. The upper regime includes $n\ge K+C'\log K$, and extinction in probability holds whenever $K-n\to\infty$ and $n\to\infty$. See [the initial theorem review and alternative bound](fluctuations-review.md) and [five reproducible variance enclosures](fluctuation-checks.md).
 
 ## Further results on spectra and random trees
 

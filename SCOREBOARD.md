@@ -37,9 +37,9 @@ Proposed sharp dimension-uniform orders and powers, finite-dimensional transitio
 
 Proposed exact signed time-gap identity, uniform local limit and spectral formula addressing Mori, Majumdar and Schehr. Cutting a range-biased stable bridge at both extrema gives two independent rescaled paths. Includes internal audits, signed permutation checks and a Lean proof of the rotation lemma.
 
-## [Derrida–Retaux transitions, real inputs and fractional Laplacians · 26 December 2026](Probability/Derrida-Retaux-Critical-Profile-and-Free-Energy-20261226/README.md)
+## [Derrida–Retaux transitions, critical survival and Gaussian fluctuations · 26 December 2026](Probability/Derrida-Retaux-Critical-Profile-and-Free-Energy-20261226/README.md)
 
-Proposed sharp third-moment criterion for the inverse square root law at an interior binary transition with arbitrary real inputs. Includes a random-arity version with a radius condition, spectral rates, a local survival classification, and exact bounds for the marginal constant. Earlier fixed-arity integer results overlap prior work as detailed in the project.
+Proposed sharp inverse square root criterion at every interior transition for real inputs and random offspring with an exponential moment. Includes regularly varying contact laws, an oscillating correction, a classification of survival limits, an onset scale for Gaussian fluctuations, internal reviews and limited Lean proofs. Earlier overlaps detailed in the project.
 
 ## [Horizon area from reflected power · 24 December 2026](science/black-hole-optics/2026-12-24-power/README.md)
 
