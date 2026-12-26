@@ -1,0 +1,58 @@
+\section{The lower envelope and its range}\label{sec:range}
+\begin{prop}\label{prop:envelope}
+Exactly the 25 ordinary profiles of Theorem~\ref{th:graphs} occur for
+$W(K)$ with $K\ge45$. Its optimal degree list is unique and the high
+degrees are unchanged on doubling $K$. The function $P$ fails to be
+differentiable in $(45,90)$ precisely at dyadics (upward jumps of the
+derivative) and 29 quadratic irrationals (downward jumps). There is
+only one three-way tie on the lower envelope, between
+$\prof{12}{13},\prof9{13},\prof6{13}$ at $X=\aX$.
+\end{prop}
+
+Here are the finite steps of the proof. They are implemented in
+\texttt{independent\_envelope.py}. A second calculation in
+\texttt{degree\_envelope.py} derives the list starting with partitions
+of 43, and uses a different elimination test.
+
+\subsection{Counting and certifying the plans}
+
+At a prefix with $m$ clusters, one completion closes the tree at degree $m$. For a nonfinal degree $d$ the new cluster count $m-d+2$ must be at least $d$, since degrees are nondecreasing. Visit every $d$ from the previous degree (initially 3) to $\lfloor m/2\rfloor+1$ and recurse. The bound is sufficient because closure at the next step is possible. Each prefix therefore accounts for exactly one completion by immediate closure. This counts 63,261 plans in each of 45 cells.
+
+On $[s,s+1]$, keep the sorted masses doubled at $x=s+1/2$ and reinsert by binary search after each merge. A mass is integral and constant or integral plus $r=x-s$. Different slopes can exchange order only at an endpoint, where tied weights give the same numerical cost. For a doubled midpoint mass $y$, the constant side of the edge is $u=y/2$ for even $y$ and $u=(2s+1-y)/2$ for odd $y$. Charge $2u(x-u)$ for every initial mass and every nonfinal output, plus $x^2 A(d)$ for every degree, including the closing degree. This constructs the full polynomial directly, with the common denominator $6\operatorname{lcm}(3,\ldots,45)$ cleared.
+
+For the difference $at^2+bt+c$ on a closed subinterval rescaled to $[0,1]$, use the Bernstein coefficients $c,c+b/2,a+b+c$. A plan loses strictly throughout if both outer coefficients are positive and the middle coefficient is nonnegative. Compare against both endpoint winners. Bisect only when the survivors do not already certify a single winner or a single crossing. In the latter case the two endpoint winners have differences of opposite strict signs at the ends and a nonsquare discriminant. Hence they cross exactly once inside, at an irrational phase. Any further survivor must be their polynomial arithmetic mean, verified coefficient by coefficient. The only such case has difference proportional to $r^2+78r-15$ on $[87,88]$.
+
+The check terminates on 65 closed subintervals of depth at most six relative to their unit cells. It confirms matching winners at all boundaries, including the identified phases 45 and 90. The endpoints of these intervals give strict dyadic witnesses for all 25 ordinary profiles. The excluded profile $\prof9{13}$ is the mean plan on the indicated crossing cell and can tie for the minimum only at the irrational root $48+16\sqrt6$. A dyadic $x=K/2^h$ can never reach it. Every witness is realized by all sufficiently large $h$ after taking $K=2^hx$. This proves the list and uniqueness for $W$.
+
+\subsection{All derivative jumps}
+
+On a unit cell let $B=x^2H-2S$, where $S=\sum_i w_i^2$ is the frontier square sum. Near an integer endpoint use the unique winning plan for that endpoint. The check verifies $B'(s+)-B'(s-)>0$ at every integer $46\le s\le89$. This equals $s^2(P'(s+)-P'(s-))$, since $B$ is continuous and $U'(s)=0$. At the identified endpoints, $B(90)=4B(45)$ and differentiating with the left phase rescaled by two gives
+\[
+45^2\big(P'(45+)-2P'(90-)\big)=90+B'(45+)-B'(90-)/2=20.
+\]
+The 90 comes from the term $-180/x$. Off the dyadics, the summands of $U$ are differentiable with summable Lipschitz bounds, so $U$ is differentiable. Combined with the simple irrational switches, this identifies the entire nondifferentiability set in $(45,90)$ as the dyadics and the 29 switches. At each switch the difference between the outgoing and incoming plan crosses simply from negative to positive, so the jump is downward. At noninteger dyadics the size is exactly $2^{3-k}/x^2$ as above.
+
+\subsection{Certifying the two extrema}
+We can use just the 25 ordinary profiles by continuity. On $[s,s+1]$
+put $r=x-s$, $S=89-s+(1+r)^2+4(s-45)$ and $a=\sum_{d\in D} A(d)$.
+Define on each cell
+\begin{align*}
+ G_{D,C}(x)&=x^2(P_D(x)-C)+2U(x)\\
+ &=x^2(4-2\log_2 x-C)-180x+x^2H_D(x)-2S,\\
+ G_{D,C}''(x)&=2(a+2-C)-4\log_2 x-6/\ln 2 .
+\end{align*}
+For the plans that can minimize in a given cell the leading coefficient of $x^2H_D$ satisfies $0\le a<3$. Thus $-28<G_{D,C}''<-4$ for $-4.4\le C\le-4.25$, using $5<\log_2 x<7$ and $1/2<\ln 2<1$. We abbreviate $G_{D,C}$ to $G$ in the following tests.
+\begin{enumerate}
+
+\item For the minimum, $U(x)\le b(x)=r(1-r)$ follows by iterating $b(x)=\tau(x)/2+b(2x)/4$ and using $\tau^2\le\tau/2$. At $C=-37039/8448$ all relevant $G$ have nonnegative endpoint values, with equality possible only at 64 and attained there. The function $G-2b$ is strictly concave, so $G-2U>0$ in each open cell.
+\item For the maximum, at $C_0=-4.2534$ each cell other than $[87,88]$ has one plan with both endpoint values of $G$ below $-6$. Since $G-14r(1-r)$ is convex, $G<-6+14/4<0$ throughout that cell for the selected plan.
+\item At $X$ the rational bounds give $-4.25329358709949<P(X)<-4.25329358709948$. At $C=P(X)$ the slopes of $G$ for $(4^{12},13)$ and $(4^6,13)$ are respectively greater than 4 and less than $-4$. Their tangents bound the envelope from above on the left and right. Strictly away from $X$ this gives $\min_D G_{D,C}(x)<2U(X)-4|x-X|\le 2U(x)$ on $[87,88]$, since $U$ is 2-Lipschitz. Both extrema are unique.
+
+\end{enumerate}
+The numerical enclosures use rational arithmetic. For $1\le y\le2$, put $t=1-1/y$ and truncate $\ln y=\sum_{k\ge1}t^k/k$ after 96 terms. The tail is at most $t^{97}/(97(1-t))$. Enclose $X$ by integer square root, evaluate the first 32 terms of $U$ at the lower endpoint, and use the Lipschitz bound together with the remaining tail $4^{-32}/4$ from $U\le b\le1/4$.
+
+Here square root is bounded by rounding down at scale $10^{30}$ and
+adding one unit for the upper bound. A separate proof by interval
+arithmetic in \texttt{range\_certificate.py} uses the series for
+$\operatorname{arctanh}$, midpoint tests and tangent majorants.
+This completes Theorem~\ref{th:osc}.

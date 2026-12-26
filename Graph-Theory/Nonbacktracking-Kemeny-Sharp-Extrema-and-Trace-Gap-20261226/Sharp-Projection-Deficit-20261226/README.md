@@ -1,5 +1,7 @@
 # The sharp projection deficit for nonbacktracking walks
 
+**Follow-up · 26 December 2026.** [Optimal oscillations](Optimal-Oscillations-20261226/README.md) proposes the exact periodic bounded term and an eventual classification of all maximizing graphs, with 26 possible noncubic degree profiles. [Paper](Optimal-Oscillations-20261226/paper.pdf) · [Reproduction](Optimal-Oscillations-20261226/VERIFY.md). The material below records the earlier stage.
+
 **26 December 2026 · Proposed proof with an exact finite step and partial Lean verification**
 
 [Manuscript](paper.pdf) · [LaTeX source](paper.tex) · [Research checkpoint](CHECKPOINT.md) · [Prior work](PRIOR.md) · [Checks and reviews](VERIFY.md) · [Lean](lean/README.md)
@@ -39,7 +41,7 @@ $$
 \frac{20143}{8448}+o(1)\simeq 2.38435+o(1).
 $$
 
-The improvement is bounded, so both growing terms survive. The grouping is optimal for the [fixed 32-slot problem](prefix.tex). The exact finite graph optimizer is unknown. For any fixed way of connecting equal-sized subtrees, the manuscript gives an explicit oscillating residual. Whether the global optimum also oscillates remains open.
+The improvement is bounded, so both growing terms survive. The grouping is optimal for the [fixed 32-slot problem](prefix.tex). This manuscript did not determine the exact finite graph optimizer. For any fixed way of connecting equal-sized subtrees, the manuscript gives an explicit oscillating residual. The [follow-up](Optimal-Oscillations-20261226/README.md) finds that oscillation survives global optimization.
 
 ## What transfers back to trees
 

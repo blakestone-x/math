@@ -1,5 +1,9 @@
 # Mathematical research — Blake Stone
 
+## [Optimal oscillations of the nonbacktracking projection deficit · 26 December 2026](Graph-Theory/Nonbacktracking-Kemeny-Sharp-Extrema-and-Trace-Gap-20261226/Sharp-Projection-Deficit-20261226/Optimal-Oscillations-20261226/README.md)
+
+The proposed bounded term after $\sqrt{8n/3}+\log_2 n$ oscillates with period one in $\log_4 n$. The proof connects a walk that remembers its arrival edge to a differentiated Takagi series. Integer path lengths select a rare 26th degree pattern at $\Theta(\sqrt R)$ orders up to $R$. [Paper](Graph-Theory/Nonbacktracking-Kemeny-Sharp-Extrema-and-Trace-Gap-20261226/Sharp-Projection-Deficit-20261226/Optimal-Oscillations-20261226/paper.pdf) · [Verification](Graph-Theory/Nonbacktracking-Kemeny-Sharp-Extrema-and-Trace-Gap-20261226/Sharp-Projection-Deficit-20261226/Optimal-Oscillations-20261226/VERIFY.md)
+
 ## December 26 — Recurrence classification, all-dimensional record clocks and fixation crossovers
 
 - [Self-convolutive recurrence: exact trace and modular classifications](Discrete-Mathematics/Martin-Kearney-SelfConvolutive-Recurrence-Exact-Trace-Moments-Modular-Automata-20261226/README.md): All real parameter finite trace/moment conditions, necessary and sufficient periodicity modulo any modulus, effective prime-power automaticity. Prior classical fraction mechanism credited; wider physical iterated-operator question distinct.

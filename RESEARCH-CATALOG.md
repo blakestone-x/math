@@ -1,5 +1,9 @@
 # Research catalog — Blake Stone
 
+## [Optimal oscillations of the nonbacktracking projection deficit · 26 December 2026](Graph-Theory/Nonbacktracking-Kemeny-Sharp-Extrema-and-Trace-Gap-20261226/Sharp-Projection-Deficit-20261226/Optimal-Oscillations-20261226/README.md)
+
+Graph theory, probability and analysis · Proposed classification of all sufficiently large maximizers of the vertex projection gap. A free-degree terminal Wiener problem has 25 profiles and 29 quadratic irrational switches. The walk has an extra profile. A general junction-price theorem identifies the threshold between a star and a binary tree with a bounded number of final merges. [Paper](Graph-Theory/Nonbacktracking-Kemeny-Sharp-Extrema-and-Trace-Gap-20261226/Sharp-Projection-Deficit-20261226/Optimal-Oscillations-20261226/paper.pdf) · [Verification](Graph-Theory/Nonbacktracking-Kemeny-Sharp-Extrema-and-Trace-Gap-20261226/Sharp-Projection-Deficit-20261226/Optimal-Oscillations-20261226/VERIFY.md)
+
 ## December 26 — Recurrence classification, all-dimensional record clocks and fixation crossovers
 
 - [Self-convolutive recurrence: exact trace and modular classifications](Discrete-Mathematics/Martin-Kearney-SelfConvolutive-Recurrence-Exact-Trace-Moments-Modular-Automata-20261226/README.md): All real parameter finite trace/moment conditions, necessary and sufficient periodicity modulo any modulus, effective prime-power automaticity. Prior classical fraction mechanism credited; wider physical iterated-operator question distinct.
