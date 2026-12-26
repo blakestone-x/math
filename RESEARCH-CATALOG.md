@@ -1,8 +1,13 @@
 # Full research catalog — Blake Stone
 
+## December 26 — Independent immutable public ParkingBessel verification (01:12 UTC)
+
+- [ParkingBessel public-source replay](Verification/ParkingBessel-Public-Lean-Replay-20261226/README.md): Both independent lanes verified all 11 immutable public Git blobs, 10 manifest entries, nine dependency pins, fresh proof module and standalone importer EXIT0; 31+31 standard-only axiom reports. Actual transformed formal power-series PDE only, original combinatorial enumeration and analytic theorems remain prose. Pinned dependency cache, no fresh network bootstrap. No new theorem count.
+
+
 ## December 26 — Exact Lean inverse-Borel parking PDE and public verification (01:07 UTC)
 
-- [Lean recursive-tree parking inverse-Borel formal PDE](Combinatorics/Bruner-Panholzer-Recursive-Increasing-Tree-Parking-Bessel-Enumeration-Sharp-Asymptotics-20261226/formal-inverse-borel-pde/README.md): Actual nested formal-power-series existence and uniqueness of transformed PDE via compositional inverse, reciprocal Borel shift, Bessel coefficients, overflow operator. 31+31 standard-only checks and independent local fresh object/importer; source labelled-tree decomposition and explicit enumeration/analytic asymptotic remain prose.
+- [Lean recursive-tree parking inverse-Borel formal PDE](Combinatorics/Bruner-Panholzer-Recursive-Increasing-Tree-Parking-Bessel-Enumeration-Sharp-Asymptotics-20261226/formal-inverse-borel-pde/README.md): Actual nested formal-power-series existence and uniqueness of transformed PDE via compositional inverse, reciprocal Borel shift, Bessel coefficients, overflow operator. 31+31 standard-only checks and independent local and immutable public fresh object/importer; source labelled-tree decomposition and explicit enumeration/analytic asymptotic remain prose.
 - [Independent exact public-source Lean replay: PolygonRotations and PecaComb](Verification/Polygon-Peca-Public-Lean-Replay-20261226/README.md): 22 exact public Git blobs, 20 manifest entries, two independent direct builds/fresh object imports, 25+25 standard/propext-only reports. Geometry and complexity conclusions remain prose; pinned dependency cache, no fresh network bootstrap.
 
 Formal certificate updates to already audited mathematical research, not additional original theorem counts or external peer review.

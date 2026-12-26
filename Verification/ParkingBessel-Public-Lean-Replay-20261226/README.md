@@ -1,0 +1,3 @@
+# Independent immutable public Lean replay: parking inverse-Borel formal PDE
+Exact immutable commit fb02c7e38132191624b3144dd9d03fc7eeba0902. Two independent lanes verified all11 public Git blobs, 10 manifest entries and nine pinned dependencies. Actual fresh proof and independent standalone importer EXIT0, 31+31 standard-only axiom reports, identical object to local build. Exact transformed formal-power-series PDE existence/uniqueness, Borel reciprocal, composition/inverse, Bessel and overflow identities; original tree-count extraction and analytic asymptotics remain prose. No fresh network bootstrap or external review.
+[Director public replay](director-public-replay.md) · [Independent public replay](independent-public-replay.md) · [Checksums](SHA256SUMS)
