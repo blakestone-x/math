@@ -1,5 +1,11 @@
 # Chronological release index
 
+## December 26 — Sharp expander robustness (02:49 UTC)
+
+- [Degree robustness of expanders: Open Problem 1](Graph-Theory/Olesker-Taylor-Sauerwald-Sylvester-Degree-Robustness-Open-Problem1-20261226/README.md): Degree-free lower bound from vertex expansion alone is false; the inverse-degree repair is sharp in degree, and a genuinely degree-free spectral bound under actual spectral expansion retains more than 80% in the source perturbation range. Exact independent mathematical audits. No cover-time OP2 solution or accepted erratum.
+
+One audited mathematical component, with a sharper centering extension. Priority provisional; no external peer review or Lean claim.
+
 ## December 26 — Unified weighted curved-product theorem and public integrated Lean replay (02:40 UTC)
 
 - [Weighted curved-product bodies: one sharp depth, face and missed-mass theory](Geometry/Besau-Gusakova-Thale-Weighted-Curved-Product-Unification-20261226/README.md): Unifies the three preceding polytope conjectures and extends to comparable non-product joint sampling densities with negative or positive boundary powers, C²+ curved factors and intervals, and arbitrary comparable power-type test measures. Sharp depth, all expected face and ordinary/weighted missing-mass orders without BP or reference facet theorem. Three exact internal audits, no added named conjecture count or priority claim.
