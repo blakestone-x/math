@@ -1,0 +1,80 @@
+import InverseMEntropy
+
+#check InverseMEntropy.rowWeight_nonneg
+#print axioms InverseMEntropy.rowWeight_nonneg
+#check InverseMEntropy.colWeight_nonneg
+#print axioms InverseMEntropy.colWeight_nonneg
+#check InverseMEntropy.rowWeight_zero_missing
+#print axioms InverseMEntropy.rowWeight_zero_missing
+#check InverseMEntropy.colWeight_zero_missing
+#print axioms InverseMEntropy.colWeight_zero_missing
+#check InverseMEntropy.row_decomposition
+#print axioms InverseMEntropy.row_decomposition
+#check InverseMEntropy.col_decomposition
+#print axioms InverseMEntropy.col_decomposition
+#check InverseMEntropy.joint_rows
+#print axioms InverseMEntropy.joint_rows
+#check InverseMEntropy.joint_cols
+#print axioms InverseMEntropy.joint_cols
+#check InverseMEntropy.rowMarg_sum
+#print axioms InverseMEntropy.rowMarg_sum
+#check InverseMEntropy.colMarg_sum
+#print axioms InverseMEntropy.colMarg_sum
+#check InverseMEntropy.gibbs_term
+#print axioms InverseMEntropy.gibbs_term
+#check InverseMEntropy.gibbs_term_strict
+#print axioms InverseMEntropy.gibbs_term_strict
+#check InverseMEntropy.joint_nonneg
+#print axioms InverseMEntropy.joint_nonneg
+#check InverseMEntropy.rowMarg_nonneg
+#print axioms InverseMEntropy.rowMarg_nonneg
+#check InverseMEntropy.colMarg_nonneg
+#print axioms InverseMEntropy.colMarg_nonneg
+#check InverseMEntropy.joint_positive
+#print axioms InverseMEntropy.joint_positive
+#check InverseMEntropy.marg_product_positive
+#print axioms InverseMEntropy.marg_product_positive
+#check InverseMEntropy.joint_total
+#print axioms InverseMEntropy.joint_total
+#check InverseMEntropy.marg_product_total
+#print axioms InverseMEntropy.marg_product_total
+#check InverseMEntropy.gapTerm_nonneg
+#print axioms InverseMEntropy.gapTerm_nonneg
+#check InverseMEntropy.gapTerm_pos
+#print axioms InverseMEntropy.gapTerm_pos
+#check InverseMEntropy.entropy_eq_sum_gap
+#print axioms InverseMEntropy.entropy_eq_sum_gap
+#check InverseMEntropy.entropy_nonneg
+#print axioms InverseMEntropy.entropy_nonneg
+#check InverseMEntropy.entropy_positive_of_not_independent
+#print axioms InverseMEntropy.entropy_positive_of_not_independent
+#check InverseMEntropy.independence_forces_rank_one_entry
+#print axioms InverseMEntropy.independence_forces_rank_one_entry
+#check InverseMEntropy.entropy_positive_of_minor
+#print axioms InverseMEntropy.entropy_positive_of_minor
+#check InverseMEntropy.joint_log_identity
+#print axioms InverseMEntropy.joint_log_identity
+#check InverseMEntropy.entropy_expansion
+#print axioms InverseMEntropy.entropy_expansion
+#check InverseMEntropy.row_linear
+#print axioms InverseMEntropy.row_linear
+#check InverseMEntropy.col_linear
+#print axioms InverseMEntropy.col_linear
+#check InverseMEntropy.sandwich_expansion
+#print axioms InverseMEntropy.sandwich_expansion
+#check InverseMEntropy.weighted_entropy_sandwich
+#print axioms InverseMEntropy.weighted_entropy_sandwich
+#check InverseMEntropy.powerField_formula
+#print axioms InverseMEntropy.powerField_formula
+#check InverseMEntropy.powerField_nonpos
+#print axioms InverseMEntropy.powerField_nonpos
+#check InverseMEntropy.powerField_strict_of_minor
+#print axioms InverseMEntropy.powerField_strict_of_minor
+#check InverseMEntropy.entropy_zero_iff_independent
+#print axioms InverseMEntropy.entropy_zero_iff_independent
+#check InverseMEntropy.rowWeight_pos_of_neg
+#print axioms InverseMEntropy.rowWeight_pos_of_neg
+#check InverseMEntropy.colWeight_pos_of_neg
+#print axioms InverseMEntropy.colWeight_pos_of_neg
+#check InverseMEntropy.powerField_strict_of_edges
+#print axioms InverseMEntropy.powerField_strict_of_edges
