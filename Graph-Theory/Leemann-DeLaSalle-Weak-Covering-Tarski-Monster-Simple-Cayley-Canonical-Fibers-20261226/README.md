@@ -15,3 +15,5 @@ Constructs a locally finite infinite simple Cayley graph not quasi-isometric to 
 - [quasitransitive-geometry-audit.md](quasitransitive-geometry-audit.md)
 - [simple-formal-audit.md](simple-formal-audit.md)
 - [simple-geometry-audit.md](simple-geometry-audit.md)
+
+[Actual local SimpleGraph cover and canonical clique-fiber Lean theorem](../../Verification/Leemann-DeLaSalle-Actual-SimpleGraph-Cover-Canonical-Cliques-BaseThree-Digits-Lean-20261226/README.md); full group-theoretic obstruction remains prose.

@@ -1,0 +1,25 @@
+import CliqueCover
+#check CliqueCover.cover_clique_image
+#print axioms CliqueCover.cover_clique_image
+#check CliqueCover.adjacent_fiber_images_disjoint
+#print axioms CliqueCover.adjacent_fiber_images_disjoint
+#check CliqueCover.large_cliques_overlap
+#print axioms CliqueCover.large_cliques_overlap
+#check CliqueCover.canonical_image_clique
+#print axioms CliqueCover.canonical_image_clique
+#check CliqueCover.canonical_unique_clique
+#print axioms CliqueCover.canonical_unique_clique
+#check CliqueCover.digitCode_succ
+#print axioms CliqueCover.digitCode_succ
+#check CliqueCover.digitCode_injective
+#print axioms CliqueCover.digitCode_injective
+#check CliqueCover.decodedDigits_bound
+#print axioms CliqueCover.decodedDigits_bound
+#check CliqueCover.selected_neighbor_union_image
+#print axioms CliqueCover.selected_neighbor_union_image
+#check CliqueCover.actual_external_weighted_count
+#print axioms CliqueCover.actual_external_weighted_count
+#check CliqueCover.decoded_count_uniqueness
+#print axioms CliqueCover.decoded_count_uniqueness
+#check CliqueCover.same_target_lifts_decoded_digits
+#print axioms CliqueCover.same_target_lifts_decoded_digits
