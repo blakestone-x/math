@@ -1,0 +1,95 @@
+\section{Exact optimization using weighted tree distances}
+
+The bridge term in Proposition~\ref{prop:exact} has an independent
+meaning. For a tree $S$ with vertex weights $m_v$ summing to $M$ write
+\[
+ W_m(S)=\sum_{\{v,w\}} m_vm_w\,{\rm dist}_S(v,w)
+\]
+over unordered distinct pairs. This is the vertex-weighted Wiener index.
+Each edge contributes the product of the two weights on its sides.
+The terminal Wiener index $\mathrm{TW}$ uses unit weights on the leaves
+and zero elsewhere \cite{terminalw}.
+
+\begin{prop}\label{prop:huff}
+Fix the degree multiset of a tree $S$ with $t$ leaves. Among graphs
+formed by completing the leaves to triangles, a generalized Huffman
+tree minimizes $\cost$ exactly. Give each leaf weight seven and every
+internal vertex weight equal to its tree degree. For $t\ge3$, there is
+an optimum in which all degree-two vertices occur on the pendant paths,
+distributed as evenly as possible.
+\end{prop}
+\begin{proof}
+Contract the triangles to their attachments with weight seven.
+Now $M=N$ and the bridge term is $2W_m(S)/N^2$. Every other term in
+\eqref{eq:exact} depends only on the prescribed degrees.
+The weights are positive on leaves and nondecreasing in degree among
+internal vertices. Thus Goubko's theorem \cite[Definition 4 and
+Theorem 1]{goubko} applies. The two-vertex case is immediate.
+
+Process the internal vertices in order of increasing degree. At degree
+$d$ join the $d-1$ lightest current leaves to that center and replace
+the star by a single leaf of their combined weight including the center.
+At the final center use all $d$ leaves. These are the steps of the
+generalized Huffman algorithm for the given weights. For $t\ge3$ at
+least one branching vertex remains after processing the degree-two
+centers. Each such center adds two to a lightest leaf. Starting from equal
+weights, this makes the subdivision counts differ by at most one.
+\end{proof}
+
+Thus at fixed $n,t$ one can minimize exactly in the triangle-ended
+family by enumerating integer partitions of $t-2$ into positive
+parts $d-2$ for the branching degrees $d$. For each partition use the
+remaining $n-3t-\#\{\text{parts}\}$ vertices as degree-two centers,
+skipping a negative count. The tree degree sum is then exact.
+
+\paragraph{Back to the terminal Wiener index.}
+For a prefix $T$ with $K\ge3$ slots, its $K$ terminal edges together
+contribute $2(1-1/K)$ to the normalized terminal distance. Therefore
+\[
+ B(T)=2\,\mathrm{TW}(T)/K^2-2(1-1/K)+\sum_{\rm internal} A(d_v).
+\]
+For fixed degrees one may again use Goubko's construction. The internal
+weights are all zero and tied centers are processed by increasing degree.
+One can equivalently use equal positive internal weights tending to zero,
+choosing a common minimizing shape along a subsequence. Degree-two
+vertices can be suppressed when the degree multiset is free.
+The program \texttt{huffman.py} independently recovers the 32-slot minimum
+using the 5604 partitions of 30.
+
+\begin{prop}\label{prop:wiener}
+Over all trees $T$ with $K$ leaves,
+\[
+ \min_T\left(2\,\mathrm{TW}(T)/K^2+\sum_{\rm internal} A(d_v)\right)
+ =2\log_2 K+O(1).
+\]
+In any sequence attaining this to bounded error, the total
+$\sum_v(d_v-3)_+$ stays bounded.
+\end{prop}
+\begin{proof}
+A balanced binary tree gives the upper bound by its diameter. For the
+lower bound suppress degree-two vertices, which only decreases distances
+and leaves both the penalty and excess $r=\sum_v(d_v-3)_+$ unchanged.
+Root at a centroid for uniform mass on the leaves. For $K\ge3$ this
+is a branch. Use the distances of Section~\ref{sec:depth}, putting
+weight $1/K$ at the upper endpoint of each terminal edge as its label.
+Every branch cut charges exactly its descendant labels. Hence
+\[
+ 2\,\mathrm{TW}(T)/K^2=2(1-1/K)+\frac2K\sum_j t_j
+\]
+on the suppressed tree. The count in Lemma~\ref{lem:kraft} applies
+unchanged to this subset of labels, so the average distance of a label
+is at least $\log_2 K-\log_2(1+r)-O(1)$ by the same shortfall argument.
+Since $\sum A(d_v)\ge r/12$, the objective is at least
+$2\log_2 K+r/24-O(1)$. This proves both claims.
+\end{proof}
+
+\paragraph{Remaining question.}
+For any fixed prefix in Proposition~\ref{prop:phase}, the residual
+after subtracting the two growing terms oscillates. Indeed $F(1)=F(2)=0$, $F(3/2)>0$, and taking $n$ near
+$2(K2^H x)^2/3$ realizes any fixed phase $1<x<2$ in the limit.
+Approaching the endpoints gives the same limiting value by continuity.
+These comparisons concern the specified family. Does the minimum over
+\emph{all} graphs have distinct subsequential residual limits?
+Theorem~\ref{th:structure} still permits bounded exceptional components,
+and moving branching points or changing the number of slots can also
+affect the bounded term.

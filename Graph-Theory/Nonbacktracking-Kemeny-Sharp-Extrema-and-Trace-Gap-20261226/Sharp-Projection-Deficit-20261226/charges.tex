@@ -1,0 +1,121 @@
+\section{Paying for the vertices of the core}\label{sec:charges}
+The next inequality apportions the variance among incidences. Its small
+positive margins let us reduce the terminal calculation to a finite one.
+
+\begin{lemma}\label{lem:charge}
+For an incidence of a core link of resistance $r$ at degree $d$ let
+$y$ be its share of the total conductance incident there, counting a loop
+twice. Give it charge
+\[
+ c_d(y)=\frac{w_d+1/2+3/40}{d}
+       +\frac{d-3}{2d}(y-1/d)
+       =\frac{23d+20}{40d^2}+\frac{d-3}{2d}y,\qquad
+ w_d=\tfrac12-1/d .
+\]
+On every bundle of $m$ links between two distinct vertices, the sum of
+the original path variances plus $p/2$ per link covers the endpoint
+charges with the following additional margins:
+\[
+\begin{array}{c|cccc}
+m &1\text{ direct}&1\text{ subdivided}&2&3\ \text{or more}\\ \hline
+\text{margin}&0&3q^2/8&16/225&(m-1)/16.
+\end{array}
+\]
+Each loop has margin at least $1/180$.
+\end{lemma}
+\begin{proof}
+All other resistances incident at $d$ lie between $w_d+1/6$ and $w_d+1/2$.
+Therefore $y\le3/(2d)$ and
+\[
+ c_d(y)\le M_d=\frac{53d-70}{40d^2}\le89/360.
+\]
+This proves the loop and bridge bounds. Put $F(p)=p(3/2-p)$.
+For a single nonbridge link with endpoint shares $y,z$, deleting it
+leaves disjoint edge sets at the two ends. By Cauchy--Schwarz on a
+unit current there, the alternative resistance is at least
+$r[y/(1-y)+z/(1-z)]$. Adding unused incidences only weakens this estimate.
+The parallel law thus gives
+\[
+ p\ge P(y,z)=\frac{y+z-2yz}{1-yz}.
+\]
+Concavity of $F$ reduces the proof to $p=1$ and $p=P$. On the square
+$[0,1/2]^2$ the latter composition is separately concave. Its second
+derivative in $y$ is
+\[
+ \frac{2(1-z)^2}{(1-yz)^4}
+ \left[z(3/2-2P)(1-yz)-(1-z)^2\right]\le0
+\]
+since $z\le P\le2/3$ and the bracket is at most
+$-(1-2z)(1-3z/2)$. The charges are affine in the shares. It remains to
+test the four corners obtained by setting all other incident resistances
+at each endpoint to their lower or upper bound. The subdivision margin
+then follows from \eqref{eq:sub}.
+
+For $m\ge2$ take degrees $d\le e$. Since at most one link is direct,
+the total benefit is at least
+\[
+ mF(p)+(m-1)K(1-p)^2,\qquad K=2w_dw_e/r^2\le1/2 .
+\]
+The derivative divided by $m$ is at least $1/2-1/m^2$ on $[0,1/m]$,
+which contains $p$ by symmetry. Removing the bundle and applying the
+same two-star estimate gives
+\[
+ A=\frac{w_d+1/6}{d-m}+\frac{w_e+1/6}{e-m},\qquad
+ p\ge \frac A{mA+r}.
+\]
+For a zero denominator use $A=\infty$ and $p=1/m$.
+For the charges use the upper share obtained by making all other
+resistances at each endpoint maximal.
+
+\paragraph{Polynomial certificate.}
+Here are the substitutions and coefficient counts for all remaining
+sign checks. They make the small constants reproducible without numerical
+optimization. Put $R=3(de-d-e)$, $L_s=(sd-3)e$, $M_j'=(je-3)d$.
+In units of $1/(3de)$ these are $r$ and the other resistances at degrees
+$d,e$ for endpoint choices $s,j\in\{2,3\}$. Write
+\[
+ D=mL_s+(d-m)R,\qquad x=(23d+20)D+20d(d-3)L_s,\qquad X_0=40d^2D .
+\]
+The charge is $x/X_0$. Obtain $y'/Y_0$ by exchanging $d,e$ and $s,j$.
+For the probability lower bound put
+\[
+ a=L_s(e-m)+M_j'(d-m),\qquad b=ma+(d-m)(e-m)R .
+\]
+For singles use the same choices in the charges and $a/b$.
+For parallels use $s=j=3$ for the charges and $s=j=2$ for $a/b$.
+The numerator after clearing the desired margin $\delta$ is
+\begin{align*}
+ &X_0Y_0\left[ma(3b-2a)R^2+
+ (m-1)9de(d-2)(e-2)(b-a)^2\right]\\
+ &\hspace{23mm} -2b^2 R^2\left[m(xY_0+y'X_0)+\delta X_0Y_0\right].
+\end{align*}
+For singles cancel $R^2$. Substitute $e=d+v$, with $d=3+u$ for
+$m\le3$ and $m=4+w,\ d=m+u$ otherwise. Expansion in $u,v,w$
+gives the following data after clearing the positive denominator of
+$\delta$. The last three rows use margins at least as large as required.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Case & $\delta$ & Degree & Positive coefficients & Negative coefficients\\
+\midrule
+Four single corners, each &0&17&135&0\\
+Double & $16/225$ & 22 & 209 & 0\\
+Triple & $23/180$ & 22 & 204 & 0\\
+$m\ge4$ & $71(m-1)/480$ & 23 & 2151 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+These finite polynomial multiplications are implemented in
+\texttt{endpoint\_certificate.py}. All variables after substitution are
+nonnegative. The indeterminate quotient at $d=e=m$ has limit $1/m$
+from above in the degrees, which suffices there.
+\end{proof}
+
+Summing charges at each vertex and using $\sum_{H}p=h-1$ gives
+$V-\sum w_i\ge3h/40+1/2$ plus all margins. Single subdivided links
+satisfy $1\le2p+q^2$, and in larger bundles $m\le2(m-1)$. Hence
+\begin{equation}\label{eq:sizes}
+ h+k+X=O(\cost(G)),\qquad N\le h(h-1)+2(n-h+k).
+\end{equation}
+For the second bound count direct links and then subdivided paths.
+The coefficient computation in this section applies at all degrees.

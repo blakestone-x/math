@@ -1,5 +1,7 @@
 # How slowly can a walk with memory move?
 
+**Follow-up · 26 December 2026.** [The sharp projection deficit](Sharp-Projection-Deficit-20261226/README.md) proposes $\min\mathcal D=\sqrt{8n/3}+\log_2 n+O(1)$ and improves the binary construction at bounded order. [New paper](Sharp-Projection-Deficit-20261226/paper.pdf). The original manuscript and checkpoint below record the earlier stage.
+
 **26 December 2026 · Proposed proofs, with partial Lean verification.**
 
 [Paper and figures, PDF](paper.pdf) · [LaTeX](paper.tex) · [Prior work](PRIOR.md) · [Research checkpoint](CHECKPOINT.md) · [Verification](VERIFY.md) · [Lean](lean/README.md)
@@ -47,7 +49,7 @@ $$
 ## The translation and what it adds
 
 * **Memory becomes resistance.** At zero forgetting, give edge $ij$ resistance $1-1/d_i-1/d_j$, contracting zero edges. This assignment was already announced by Zixuan He. The new extremal step is a universal bound of $2/11$ ohms per vertex and a description of the near-equality cases. A four-clique between bridges contributes $5/22$ internally plus $1/2$ at its two bridge ends. The proof rules out every more complicated block by a shortest-cycle argument. See [the electrical reduction](electric.tex), [block bound](blocks.tex) and [stability proof](global.tex).
-* **Projection error becomes a spanning-tree question.** Forgetting only at the target turns the projected trace into true first hitting. The change in the flow objective is a variance on the target's incident edges. The two inward currents at opposite ends of an edge sum to its inclusion probability in a weighted spanning tree. [Theorem 2 and Lemma 8](gap.tex) give $\max(K_{\rm hit}-K_{\rm tr})=n/2-\Theta(\sqrt n)$. The square-root coefficient is open.
+* **Projection error becomes a spanning-tree question.** Forgetting only at the target turns the projected trace into true first hitting. The change in the flow objective is a variance on the target's incident edges. The two inward currents at opposite ends of an edge sum to its inclusion probability in a weighted spanning tree. [Theorem 2 and Lemma 8](gap.tex) give $\max(K_{\rm hit}-K_{\rm tr})=n/2-\Theta(\sqrt n)$. The [follow-up](Sharp-Projection-Deficit-20261226/README.md) proposes the exact square-root and logarithmic coefficients.
 * **One real mode causes the cubic delay.** A symmetric compression estimates the singular relaxation time to additive $O(n)$ on every graph. Each nonreal eigenvalue $\lambda$ has $(1-\operatorname{Re}\lambda)^{-1}\le8n^2$. The [spectral proof](spectral.tex) isolates a real eigenvalue accounting for the entire leading arc trace on extremal sequences.
 * **A network can specify a walk.** [Proposition 11](design.tex) gives a reverse construction and a variational formula for first hitting any nonempty proper target set. Under a budget on normalized endpoint resistance reductions a pure choice at each site is optimal for an integer total. Under a budget on actual exclusion probabilities a nine-vertex graph favors randomization by exactly $16/15$ steps.
 

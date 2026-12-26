@@ -1,5 +1,9 @@
 # Research catalog — Blake Stone
 
+## [Sharp projection deficit for nonbacktracking walks · 26 December 2026](Graph-Theory/Nonbacktracking-Kemeny-Sharp-Extrema-and-Trace-Gap-20261226/Sharp-Projection-Deficit-20261226/README.md)
+
+Graph theory, probability and metric graphs · Proposed sharp deficit $\sqrt{8n/3}+\log_2 n+O(1)$, rigidity up to boundedly many exceptional vertices, an exact weighted Wiener reduction for trees with pendant triangles and a generalized Huffman construction at fixed degrees. [Paper](Graph-Theory/Nonbacktracking-Kemeny-Sharp-Extrema-and-Trace-Gap-20261226/Sharp-Projection-Deficit-20261226/paper.pdf) · [Verification](Graph-Theory/Nonbacktracking-Kemeny-Sharp-Extrema-and-Trace-Gap-20261226/Sharp-Projection-Deficit-20261226/VERIFY.md)
+
 ## December 26 — Tropical inverse geometry, sharp neutral-delay stability, and random-walk network growth
 
 - [Neutral delay: sharp stability threshold and counterexamples](Analysis/Berezansky-Braverman-Gopalsamy-Neutral-Delay-Sharp-Robust-Stability-Threshold-20261226/README.md): Sharp robust threshold 1/2; explicit source counterexamples; exact bounded-delay critical fixed-sign stability, arbitrary-sign nondecay and Question 6(4).

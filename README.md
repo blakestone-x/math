@@ -1,5 +1,9 @@
 # Mathematical research — Blake Stone
 
+## [Sharp projection deficit for nonbacktracking walks · 26 December 2026](Graph-Theory/Nonbacktracking-Kemeny-Sharp-Extrema-and-Trace-Gap-20261226/Sharp-Projection-Deficit-20261226/README.md)
+
+The proposed maximum gap between stationary vertex hitting and the projected trace is $n/2-\sqrt{8n/3}-\log_2 n+O(1)$. The proof uses a metric graph identity to control disagreements between rooted spanning trees. A new grouping of 32 subtrees improves the binary construction by $20143/8448+o(1)$. [Paper](Graph-Theory/Nonbacktracking-Kemeny-Sharp-Extrema-and-Trace-Gap-20261226/Sharp-Projection-Deficit-20261226/paper.pdf) · [Verification](Graph-Theory/Nonbacktracking-Kemeny-Sharp-Extrema-and-Trace-Gap-20261226/Sharp-Projection-Deficit-20261226/VERIFY.md)
+
 ## December 26 — Tropical inverse geometry, sharp neutral-delay stability, and random-walk network growth
 
 - [Neutral delay: sharp stability threshold and counterexamples](Analysis/Berezansky-Braverman-Gopalsamy-Neutral-Delay-Sharp-Robust-Stability-Threshold-20261226/README.md): Sharp robust threshold 1/2; explicit source counterexamples; exact bounded-delay critical fixed-sign stability, arbitrary-sign nondecay and Question 6(4).

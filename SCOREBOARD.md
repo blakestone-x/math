@@ -1,5 +1,9 @@
 # Proof fleet scoreboard
 
+## [Sharp projection deficit for nonbacktracking walks · 26 December 2026](Graph-Theory/Nonbacktracking-Kemeny-Sharp-Extrema-and-Trace-Gap-20261226/Sharp-Projection-Deficit-20261226/README.md)
+
+**Proposed proof with partial Lean verification.** Sharp square-root coefficient $\sqrt{8/3}$ and base-two logarithmic coefficient one in the minimum deficit for the projection gap of Breen et al. §5 Question 3. Two exact enumerations agree on 3,771,684 labeled rooted cases. Four internal AI reviewers and 17 Lean component results. The global bounded remainder remains open. [Paper](Graph-Theory/Nonbacktracking-Kemeny-Sharp-Extrema-and-Trace-Gap-20261226/Sharp-Projection-Deficit-20261226/paper.pdf) · [Verification](Graph-Theory/Nonbacktracking-Kemeny-Sharp-Extrema-and-Trace-Gap-20261226/Sharp-Projection-Deficit-20261226/VERIFY.md)
+
 ## Lee–Yang zeros in rings and graph pebbling on trees · 26 December 2026
 
 - [Lee–Yang covers](Mathematical-Physics/Watanabe-Rooted-Lee-Yang-Moments-Locality-and-Covers-20261226/README.md) · Proposed proofs for all ranks and orders on rings and for the first two strict moments on every finite cover. [Exact checks](Mathematical-Physics/Watanabe-Rooted-Lee-Yang-Moments-Locality-and-Covers-20261226/checks.txt) include 260 ordered zeros. [Lean](Mathematical-Physics/Watanabe-Rooted-Lee-Yang-Moments-Locality-and-Covers-20261226/Walks.lean) verifies the walk threshold. General covering comparisons and priority remain open.

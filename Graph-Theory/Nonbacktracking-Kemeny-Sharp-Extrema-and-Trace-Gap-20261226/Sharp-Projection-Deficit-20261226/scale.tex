@@ -1,0 +1,169 @@
+\section{Pinning down the square-root term}\label{sec:scale}
+Set $y=\sqrt n$. It suffices to work along sequences with
+\begin{equation}\label{eq:assume}
+ \cost\le\sqrt{8/3}\,y+\log_2 n+O(1).
+\end{equation}
+Section~\ref{sec:binary} constructs such graphs for every large $n$.
+We have $h+k+X=O(y)$, $N=O(n)$ and $L=O(y)$.
+Two potential obstructions are a dense core that increases $N$ and
+long paths in cycles that do not end at a terminal.
+
+\subsection{A dense core pays half a unit per vertex}
+We prove
+\begin{equation}\label{eq:dense}
+ J_*\ge\tfrac12\sqrt{N-2n}-o(y).
+\end{equation}
+Choose a threshold $D\in[n^{1/10},n^{2/5}]$ so the set $K=\{i:d_i\ge D\}$
+satisfies
+\[
+ \sum_{i\in K}\frac{\#\{ij:j\notin K\}}{d_i}=o(y)
+\]
+in the core. Indeed integrate the left side over $\mathrm dD/D$.
+An edge with $d_i>d_j$ contributes at most
+$\log(d_i/d_j)/d_i\le 1/d_j$, costing at most $h$ in total.
+Divide by the logarithmic length of the interval.
+At most $Dh=o(n)$ direct links touch low vertices. Thus
+$N\le2n+|K|^2+o(n)$.
+
+Remove from $K$ vertices of internal degree less than three and those
+in components of order less than $D/4$. The removed set has size $o(y)$.
+Indeed every such vertex has $\Omega(D)$ incidences belonging to bridges
+or subdivided links, of which there are $O(h+k)$. Write $K'$ for the
+remaining set. Let $F$ consist of the internal direct single links
+between vertices of $K'$.
+With $d_i^F$ their degrees,
+\[
+ \sum_{i\in K'}(1-d_i^F/d_i)=o(y).
+\]
+In addition to the original crossing terms, omitted bridges and
+subdivided or nonsingle links cost $O((h+k)/D)$. Direct links to
+removed vertices cost at most $O(|K'|\,|K\setminus K'|/D)$ by a crude
+count. A sharper bound follows because each removed vertex has either
+internal degree below three or fewer than $D/4$ possible distinct internal
+neighbors. Its direct internal links cost $O(1)$ in the normalized sum.
+This proves the display.
+
+Let $c_e$ be the conductance, $C_i^*$ the sum of nonloop incident
+conductances on $H$. On $F$, $c_e=1+O(1/D)$, and elsewhere $1\le c_e\le3$.
+Hence $\sum_{K'}|C_i^*-d_i|/d_i=o(y)$. For $e=ij\in F$ test the voltage
+$1/d_i,-1/d_j$ at the endpoints and zero elsewhere in the variational
+formula for resistance. With $v_e=1/d_i+1/d_j$, this yields
+\[
+ p_e\ge c_e\left(v_e-\frac{C_i^*-d_i}{d_i^2}
+                    -\frac{C_j^*-d_j}{d_j^2}
+                    -\frac{2c_e}{d_i d_j}\right).
+\]
+The last term uses absence of parallel mates. Thus
+$\sum_F(v_e-p_e)_+=o(y)$, since $\sum_F1/(d_id_j)\le |K'|/D$.
+Now $\sum_F v_e=|K'|-o(y)$ and $\sum_F p_e\le|K'|$ by restricting a
+tree to $K'$. It follows that $\sum_F|p_e-v_e|=o(y)$ and
+$\sum_Fp_e^2=o(y)$.
+
+Keep the unused link surpluses on $F$ from \eqref{eq:baseline}. The
+charges there sum to at most $(1+3/40)|K'|$ by the full vertex sum.
+The benefits sum to $3|K'|/2-o(y)$. Also at every vertex of $K'$ the
+remaining vertex contribution in that proof is at least $3/40$ since
+$M_d<1/6$ at large degrees. There are at most $4h/D=o(y)$ affected
+terminal components, so the terminal subtractions in $J_*$ cost $o(y)$
+there. All other components have nonnegative $J_B$. This proves
+$J_*\ge |K'|/2-o(y)$, giving \eqref{eq:dense}.
+
+\subsection{A tree estimate}
+Suppose a tree with $z$ edges has probability masses at its vertices,
+each at least $2/N$. Let $l$ be an upper bound on its number of leaves,
+taken at least two. For each edge write $\mu$ for the mass on one
+side. Then
+\begin{equation}\label{eq:jensen}
+ \sum 2\mu(1-\mu)\ge l\,g(z/l),\qquad
+ g(m)=\sum_{i=1}^m \frac{4i}{N}\left(1-\frac{2i}{N}\right)
+\end{equation}
+with linear interpolation between integers. Root at a vertex with
+every descendant side of mass at most $1/2$, obtained by walking toward
+any side of mass greater than $1/2$ until none remains. Assign each
+edge to a leaf below it. Edges assigned to one leaf are linearly ordered.
+Numbered from the leaf upward, their masses are at least $2i/N$, and
+there are at most $\lfloor N/4\rfloor$ of them. Thus each group costs
+at least $g(m)$ and the increments of $g$ are increasing in this range.
+Jensen's inequality proves \eqref{eq:jensen}, padding with empty groups.
+The same argument works on any subset of edges. In particular
+$g(m)\ge m^2/N$ throughout this range and
+\begin{equation}\label{eq:expansion}
+ l\,g(z/l)\ge\frac{2z^2}{Nl}-O(1)
+ \quad\text{if } l=\Theta(y),\quad z=O(n).
+\end{equation}
+Indeed the quadratic term comes from summing $4i/N$, and
+$l(1+z/l)^3/N^2=O(1)$.
+
+\subsection{Why almost-bridges cannot supply many new leaves}
+Fix a large constant $K_0$ independent of $n$. Mark every core link with
+$q<K_0/y$, including all bridges. A simple core cycle through such a
+link has length at least $y/(3K_0)$ by the alternative resistance bound
+using that cycle. Let $A_0$ be the marked links, and contract the
+components of $H-A_0$, retaining all marked links. The resulting
+multigraph has cycle rank
+\[
+ r_0=|A_0|-\#\{\text{components of }H-A_0\}+1=O_{K_0}(1).
+\]
+To see this, add all marked links to a spanning forest of $H-A_0$.
+The resulting connected graph has the same rank and girth at least
+$y/(3K_0)$. In a spanning tree of it, split the depth-first tour into
+intervals of length $\lfloor y/(20K_0)\rfloor$. Assign vertices to the
+intervals of their first visits. There are $O_{K_0}(1)$ groups, each
+of tree diameter at most the interval length. Two distinct nontree links
+between the same pair of groups would give a short closed walk using
+each of them once, hence a forbidden short cycle. There cannot be a
+nontree link inside a group either. The number of nontree links is $r_0$.
+
+Let $z$ be the number of original shorts on marked paths.
+By \eqref{eq:run}, summing over all unmarked paths,
+\[
+ z\ge n-O(y)-O(n/K_0),
+\]
+with constants independent of $K_0$, since there are $n-h-k$ shorts
+and $X=O(y)$. No loop is marked for large $n$, so these $z$ shorts
+are disjoint from the retained contributions to $J_*$.
+
+Sample the original weighted spanning tree. It contains every short.
+After contracting everything except these $z$ edges we obtain a tree
+with masses at least $2/N$ and at most $L+2r_0$ leaves when $z>0$.
+Here are details of the leaf count. Let $a$ marked links be missing from
+the induced core tree. Its unmarked forest has $r_0-a$ more components
+than $H-A_0$. Components that split yield at most $2(r_0-a)$ pieces in
+total. Before splitting, every degree-one component in the marked
+quotient meets one marked bridge and no other marked link. It is therefore
+a terminal of the full bridge tree. Indeed all unmarked links are
+nonbridges, and that unique boundary link separates the component.
+A missing marked path loses one endpoint incidence and can create one
+pendant path of shorts at the other end, adding at most two leaves.
+This count can first be made with each retained marked link expanded
+into a path, and each missing one replaced by a pendant edge, even
+when it contains no shorts. Contracting the unwanted edges cannot
+increase the number of leaves. Summing gives $L+2r_0$.
+
+For each marked short, $a_{i,e}$ is the expected mass of the opposite
+side of the random tree cut. Concavity gives $X_e\ge\E[2\mu(1-\mu)]$.
+Apply \eqref{eq:jensen} with $l=\max(2,L+2r_0)$. Since $X=O(y)$ and
+$N=O(n)$, taking one sufficiently large fixed $K_0$ proves
+$L=\Theta(y)$. Applying \eqref{eq:expansion} for every such $K_0$ gives
+\begin{equation}\label{eq:lead}
+ \cost\ge \tfrac23 L+J_*+\frac{2n^2}{NL}
+               -O(y/K_0)-O_{K_0}(1).
+\end{equation}
+
+\subsection{Excluding extra volume}
+Along any convergent subsequence put
+$\lambda=\lim L/y$, $a=\lim\sqrt{N-2n}/y$ and $j=\lim J_*/y$,
+passing to a further subsequence as needed. The ratios are bounded
+and $\lambda>0$. Divide \eqref{eq:lead} by $y$, take the limit inferior,
+then let $K_0\to\infty$. From \eqref{eq:dense} and \eqref{eq:assume},
+\[
+ \sqrt{8/3}\ge \tfrac23\lambda+\frac{2}{(2+a^2)\lambda}+j
+ \ge\frac4{\sqrt{3(2+a^2)}}+\frac a2 .
+\]
+The last expression is strictly increasing on $a\ge0$. Its derivative
+is at least $1/18$ since $a/(2+a^2)^{3/2}$ is maximized at one.
+Equality forces
+\begin{equation}\label{eq:pin}
+ N=2n+o(n),\qquad J_*=o(y),\qquad L/y\longrightarrow\sqrt{3/2}.
+\end{equation}
+In particular \eqref{eq:lost} gives $s_*=o(n)$ since $Z=O(y)$.
