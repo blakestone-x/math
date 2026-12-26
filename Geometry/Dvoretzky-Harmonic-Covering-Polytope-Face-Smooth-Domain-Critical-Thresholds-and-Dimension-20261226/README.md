@@ -1,0 +1,9 @@
+# Exact harmonic random-ball covering thresholds and missed dimensions
+
+For a convex polytope in dimension d, with uniform centers and radius convention κ_d r_n^d=c|K|/n, exact limsup-coverage threshold is max over positive-dimensional faces F of k/(d ω_F), where k=dim F and ω_F is the transverse solid-angle fraction. The threshold includes equality. In smooth bounded regular C² domains the interior threshold is 1 and boundary threshold 2(d−1)/d, with equality covered. The elementary companion proves the critical extinction of the finite-net residual population without invoking the general torus covering theorem, and establishes exact subcritical missed-set Hausdorff dimension on regular strata k−d c ω (with smooth boundary ω=1/2). For positive Hölder densities the same face-angle threshold and missed dimension formulas hold with the appropriate infimum of the density on each stratum and radius convention κ_d r_n^d=c/n. [Exact density companion](density.md) · [PDF](density.pdf) · [Audit 1](density-audit.md) · [Audit 2](density-audit2.md). For every smooth planar domain the full union at c=1 also covers almost surely; arbitrary early large balls affect full-union claims in other regimes.
+
+- [Face-angle main proof](manuscript.md) · [PDF](paper.pdf)
+- [Elementary critical and dimension theorem](elementary.md) · [PDF](elementary.pdf)
+- [First main audit](independent-audit.md) · [First elementary audit](elementary-audit.md) · [Second joint audit](second-independent-audit.md)
+
+Prior: the original disk case [MO458793](https://mathoverflow.net/questions/458793) was solved by jvvk in October 2026 using the classical Shepp result and Zhou ([arXiv:2609.02156](https://arxiv.org/abs/2609.02156)); this packet does not claim novelty for disk or the general torus criterion. General face-angle and critical smooth results, and missed dimensions, are the candidate distinct mathematical contributions. Internal audits; external priority provisional.

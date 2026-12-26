@@ -1,4 +1,4 @@
-# Forty-eight research programs worth reading first
+# Fifty-three research programs worth reading first
 
 **December 26, 2026 — updated selection; older source links pinned to immutable snapshots, newest AG links to this release.** Ranked by breadth, established source importance, exactness and verification, not by commit date. A program can contain multiple papers or companion results; this is not a count of 29 novel conjecture resolutions. All entries have repository-documented internal audits. Human peer review and priority remain provisional. Lean scope is stated separately.
 
@@ -105,3 +105,13 @@
 **47. Fixed block multidimensional normalization (2006).** Full fixed-shape NP-completeness including 2×2. [Proof](Computer-Science/Kaser-Lemire-HOLAP-Fixed-Multidimensional-Block-NP-Completeness-20261226/README.md).
 
 **48. Positive Robin second eigenvalue concavity (2019).** Laugesen Conj C false in every d≥2. [Proof](Analysis/Laugesen-Robin-Conjecture-C-Second-Eigenvalue-Concavity-Convex-Counterexample-20261226/README.md).
+
+**49. Harmonic random-ball coverage.** Exact face solid-angle and smooth boundary thresholds including equality, sharp uncovered dimensions and positive density extension. [Proofs](Geometry/Dvoretzky-Harmonic-Covering-Polytope-Face-Smooth-Domain-Critical-Thresholds-and-Dimension-20261226/README.md).
+
+**50. Fractional heat scheme low-alpha stability (2020).** Full all-alpha max norm and convergence with explicit startup conventions. [Proofs](Numerical-Analysis/Hendy-Macias-Diaz-All-Alpha-Compact-Midpoint-Fractional-Heat-MaxNorm-20261226/README.md).
+
+**51. Fractional unitary metrics and minimax (2013).** Prior-derived metric answer, exact correction and sharp fidelity inequality. [Proof](Quantum-Information/Lee-Chau-Weighted-Fractional-Unitary-Metric-Phase-Minimax-Correction-20261226/README.md).
+
+**52. Asymmetric shear crossings (2006).** Exact absolutely convergent sign quadrature for all positive powers. [Proof](Probability/Bray-Majumdar-Transverse-Shear-Asymmetric-All-Positive-Power-Exact-Intervals-20261226/README.md).
+
+**53. Gene-switching hybrid PDE (2019).** Complete endpoint recurrence and operator phase classification, source corrections and positive rates prior credited. [Proof](Analysis/Kurasov-Mugnolo-Wolf-Gene-Switching-Endpoint-Recurrence-Operator-Classification-20261226/README.md).

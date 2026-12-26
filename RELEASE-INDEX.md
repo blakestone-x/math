@@ -1,5 +1,15 @@
 # Chronological release index
 
+## December 26 — Critical random covering, full fractional heat convergence and exact hybrid-PDE phase classification
+
+- [Exact harmonic random-covering face-angle and smooth-domain thresholds](Geometry/Dvoretzky-Harmonic-Covering-Polytope-Face-Smooth-Domain-Critical-Thresholds-and-Dimension-20261226/README.md): every convex polytope and smooth bounded regular domain, critical equality, sharp missed-set Hausdorff dimensions and positive Hölder density extension. Original disk solution and Zhou/Shepp prior credited.
+- [Hendy–Macías-Díaz all-alpha midpoint fractional heat scheme](Numerical-Analysis/Hendy-Macias-Diaz-All-Alpha-Compact-Midpoint-Fractional-Heat-MaxNorm-20261226/README.md): uniform max-norm stability and O(h⁴+τ^(2−α)) convergence at all 0<α<1 with specified startup and smooth solution; alternate implicit first step removes reaction time-smoothness requirement.
+- [Lee–Chau weighted fractional unitary metrics and Eq. 5 minimax correction](Quantum-Information/Lee-Chau-Weighted-Fractional-Unitary-Metric-Phase-Minimax-Correction-20261226/README.md): affirmative prior-derived metric answer, exact statewise minimax counterexample and sharp corrected fidelity inequality.
+- [Bray–Majumdar asymmetric shear mean crossing intervals](Probability/Bray-Majumdar-Transverse-Shear-Asymmetric-All-Positive-Power-Exact-Intervals-20261226/README.md): exact deterministic absolutely convergent sign quadrature for every α>0, explicit Airy integrand α=1; not elementary closed form, prior area transforms credited.
+- [Kurasov–Mugnolo–Wolf hybrid gene-switching PDE](Analysis/Kurasov-Mugnolo-Wolf-Gene-Switching-Endpoint-Recurrence-Operator-Classification-20261226/README.md): exact endpoint recurrence, stationary integrability, TV convergence and operator phase classification; positive-rate uniform mixing is prior-derived, exact source corrections and operator obstructions separate.
+
+Five scope groupings, internally audited; not five externally confirmed original conjecture solutions. Exact prior boundaries described in each packet.
+
 ## December 26 — Fixed-shape normalization hardness, and Robin concavity counterexamples
 
 - [Kaser–Lemire optimal HOLAP normalization](Computer-Science/Kaser-Lemire-HOLAP-Fixed-Multidimensional-Block-NP-Completeness-20261226/README.md): NP-complete every fixed genuinely multidimensional shape of volume>2 at an allowed fixed cost parameter, including coupled 2×2; existing GI result not claimed.
