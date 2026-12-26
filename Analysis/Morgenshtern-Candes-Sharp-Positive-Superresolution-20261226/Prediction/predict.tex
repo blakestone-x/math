@@ -1,0 +1,321 @@
+\section{Prediction to prescribed precision}\label{approx}
+
+\begin{proposition}\label{add}
+For every integer $b_1\ge1$, the estimate \eqref{image}
+through $H$ holds with additive error $2^{-b_1}$ by
+a finite linear program followed by a linear output map.
+For rational observations the predictions can be made
+rational in polynomial bit cost in the input length,
+$H,f,r,b_1$. The exact-coefficient argument also applies
+to arbitrary complex data.
+\end{proposition}
+
+Use the working cutoffs of Section~\ref{pre}, renamed
+$f,H$, and let $Y_{\rm pol}$ be the preprocessed
+polynomial. Let $L\ge2H$ be a large integer chosen below.
+Use a test grid $G_N=\{j/N:0\le j<N\}$ with
+\[
+           N=\left\lceil 100(r+1)(L+1)(1+T)^2\right\rceil .
+\]
+The vector $Y_x=Y_{\rm pol}(x)/N$ on this grid is
+the sum of an exact component $Y_0$ and errors $Z$.
+Pairings are bilinear, using sums for masses. By
+orthogonality
+\begin{align}
+   \langle q,Y_0\rangle &= \int q\,d\mu \quad(q\in\PP_{d+m}),\\
+    \|Z\|_{\ell^p}&\le C_\kappa^r N^{-1/p'}\|z\|_{L^p}.
+                                                        \label{sampling}
+\end{align}
+Here $\mu$ denotes the working truth after any lift,
+and $z$ is the original error polynomial. For sampling,
+reproduce the preprocessed error polynomial with
+$2K_{2f-1}-K_{f-1}$ where $K_n(t)=|\sum_{j=0}^n
+e(jt)|^2/(n+1)$. The kernel has absolute integral and
+translated absolute grid means bounded by three. Use
+H\"older and sum over grid points, with the direct
+supremum estimate at $p=\infty$.
+
+\subsection{Continuous interpolation from sampled tests}
+
+Let $D$ have rows indexed by $t\in G_N$, $0\le l<r$,
+acting by
+\[
+     (Dh)_{t,l}=(\gamma N/T)^l\Delta^l h(t)/l!,
+                       \qquad \Delta h(t)=h(t+1/N)-h(t).
+\]
+In this paper $h$ ranges only over $\PP_L$. For $w=w_a$
+or $1/w_a$,
+\begin{equation}\label{oversample}
+  (\gamma/T)^l\sup_t w(t)|h^{(l)}(t)|/l!
+                  \le4\max_{x\in G_N}w(x)|(Dh)_{x,l}|.
+\end{equation}
+Take a maximizing $t$ and a nearest grid point $x$.
+The quantity $N^l\Delta^l h(x)$ is the average of
+$h^{(l)}(x+(u_1+\cdots+u_l)/N)$ over the unit cube,
+including the evaluation convention for $l=0$. Its
+difference from $h^{(l)}(t)$ is bounded by
+$2\pi L(l+1)\|h^{(l)}\|_\infty/N$ by Bernstein.
+As $\max w/\min w\le(1+T)^2$, the weighted change is
+at most half the maximum. The weight comparison between
+$t$ and $x$ costs at most two. This proves
+\eqref{oversample}.
+
+Thus for $h\in\PP_L$, \eqref{linear} yields
+\[
+        |I_0 h(x)|\le(C_*/2)^r
+                  \max_{t,l}|(Dh)_{t,l}|/w_x(t).
+\]
+Indeed use the bound on a divided difference of order
+$l$ by the maximum of $|h^{(l)}|/l!$ on its span, with
+weight ratio at most two, and
+$8rK^{106r+10}\le(C_*/2)^r$.
+Complex Hahn--Banach on the range of this test map gives
+$I_0 h|_{G_N}=UDh$ for a matrix $U$ with
+\[
+       [U]_x:=\sum_{t,l} w_x(t)\babs{U_{x,t,l}}\le C_*^r,
+       \qquad \babs{u}=|\Re u|+|\Im u| .
+\]
+The dual of the weighted maximum uses the reciprocal
+weights, and $\babs{u}\le\sqrt2|u|$. No rounding of
+the source locations has occurred.
+
+\subsection{Unknown moments in a finite program}
+
+For each center $a\in G_N$ take as unknowns a functional
+$\nu^{(a)}$ on $\PP_{L+d}$, represented by its
+$2(L+d)+1$ complex moments, two complex matrices $U,W$
+of size $N$ by $rN$, a vector $v$ and nonnegative $\tau_x$.
+Use $I(h)=UDh$, $R(h)=WDh$, and minimize
+$F_a(\tau)=\sum_x\tau_x/w_a(x)$ subject to
+\begin{align}
+  [U]_x&\le C_*^r,\qquad [W]_x+\babs{v_x}\le\tau_x ,
+                                                        \label{rows}\\
+ I(h)&\in\PP_m|_{G_N} \quad (h\in\PP_L),                \label{range}\\
+ \nu^{(a)}(q)&=\langle q,Y+v\rangle
+                                    \quad(q\in\PP_m),   \label{fit}\\
+ \nu^{(a)}(P h)&=\langle P I(h),Y\rangle+
+          \langle P,R(h)\rangle\quad(P\in\PP_d,\ h\in\PP_L).
+                                                        \label{lift}
+\end{align}
+Use Fourier monomials for all test bases, ordinary
+absolute-value auxiliaries and real coordinates.
+For \eqref{range} impose $(1-Q_m)I(h)=0$ on the grid,
+where $Q_m$ is the orthogonal Fourier projection through
+$m$. The blocks are independent.
+
+With the true moments, take the interpolating matrix
+above, $v=-Z$ and $W=-\operatorname{diag}(Z)U$.
+This works because $P I_0(h)$ is measured and agrees with
+$P h$ on the true support. Another witness is the zero
+truth with noise $Y$. Write $M_Y=\|Y\|_1$. Thus for
+each optimal block
+\begin{equation}\label{cost}
+      F_a(\tau)\le C_\kappa^r
+                \min\{F_a(|Z|),F_a(|Y|)\}.
+\end{equation}
+In particular $\|\tau\|_1\le C_\kappa^r(1+T)^2 M_Y$.
+For $h=e(jt)$, $|j|\le L$, we have
+$\|Dh\|_\infty\le e^{2\pi\gamma r}(L/f)^{r-1}$
+by $|e(j/N)-1|\le2\pi|j|/N$ and the exponential series.
+Every index through $L+d$ is the sum of such a $j$
+and an index through $d$. Hence \eqref{lift} gives
+\begin{equation}\label{onlydata}
+    \max_{|j|\le L+d}|\widehat\nu^{(a)}(j)|
+       \le C_\kappa^r(1+T)^2(L/f)^{r-1} M_Y .
+\end{equation}
+The same argument bounds objective sublevels, proving
+attainment. The bound uses only data, with no total
+variation restriction on $\mu$.
+
+\subsection{Truncate only the quotient}
+
+Take $g\in\PP_{uf}$, $f\le uf\le2H$, with
+$\sup w_a|g|\le1$. Use \eqref{decomp} and let $h_L$
+be the Fourier sum of $h$ through $L$. Shifting the
+contour in its Fourier coefficients gives
+\begin{equation}\label{tail}
+    \|h-h_L\|_\infty
+       \le C_\kappa^r u^r(uT)\exp(-2\pi\lambda L/(uT))
+           =:\epsilon_L(u).
+\end{equation}
+The error $G=g-B-P h_L$ belongs to $\PP_{L+d}$ and
+equals $P(h-h_L)$. It vanishes at every true site.
+Consequently $\int G\,d\mu=0$ and
+\[
+    |\nu^{(a)}(G)|\le (2(L+d)+1)\epsilon_L(u)
+             C_\kappa^r (1+T)^2(L/f)^{r-1} M_Y .
+\]
+For the untruncated $h$, Cauchy's inequality at radius
+$\lambda/(2uT)$ and the averaging identity for differences
+give $\max w_a(t)|(Dh)_{t,l}|\le C_\kappa^r u^{2r-1}$.
+All sampling spans are less than $1/(2T)$. The extra
+error in this maximum after truncation is at most
+$(1+T)^2(2N)^r\epsilon_L(u)$.
+
+Assume for now the latter error is at most one and
+$|\nu^{(a)}(G)|\le e_0$. The key identity is
+\[
+  \nu^{(a)}(P h_L)=
+       \langle P I(h_L),Z\rangle+\langle P,R(h_L)\rangle.
+\]
+Indeed $P I(h_L)$ is measured and zero at the true sites
+even if $I$ fails to interpolate them. For $B$, use
+\eqref{fit}. The row bounds and
+$w_a(x)\le w_x(t)w_a(t)$ imply
+\begin{equation}\label{weighted}
+ \left|\nu^{(a)}(g)-\int g\,d\mu\right|
+      \le C_\kappa^r u^s F_a(|Z|)+e_0.
+\end{equation}
+Thus neither projecting the tests nor truncating the
+quotient charges an error against unbounded true masses.
+
+\subsection{A common output for all losses}
+
+Use $n=\lfloor T/4\rfloor$ and the polynomials
+\[
+             \theta_a(t)=K_n(t-a)^2/(N\int K_n^2).
+\]
+They sum to one, and $\theta_a(t)\le C(T/N)w_a(t)^{-2}$,
+including $1\le T<4$. Use orthogonality, the sine formula
+and $\int K_n^2\asymp n+1$. Define the predicted
+functional through $H$ by
+$\nu(g)=\sum_{a\in G_N}\nu^{(a)}(\theta_a g)$.
+This uses degrees at most $2H$.
+
+Divide the circle into $\lfloor T\rfloor$ equal cells
+with centers $a_i$. For $f\le j\le H$, test the Fej\'er
+image error at $j$ on a cell against a function bounded
+by one. The corresponding input test $g$ has degree
+$j$ and $\sup w_{a_i}|g|\le C$. Indeed near the cell
+use the unit integral of $K_j$, and at distance $v>3/T$
+from its center use the bound $C/(jv^2)$ on the kernel
+and the length of the cell. For evaluation at a single
+output point the analogous bound is $Cj$ by $K_j\le j+1$
+and the same tail estimate. For either kind of test
+\[
+   \sup w_a|\theta_a g|\le
+     C(T/N)\,(\sup w_{a_i}|g|)/w_{a_i}(a).
+\]
+Apply \eqref{weighted} with $u=(j+2n)/f\le2j/f$ and
+sum. The convolution bound
+\[
+  \frac TN\sum_a \frac1{w_{a_i}(a)w_a(x)}
+          \le C/w_{a_i}(x)
+\]
+follows by splitting according to which distance is
+at least half $\dd(a_i,x)$, since reciprocal weights
+have grid sums at most $CN/T$. Therefore on cell $i$
+the $L^1$ and $L^\infty$ errors are bounded by $E_i$
+and $jE_i$ respectively, with
+\[
+            E_i=C_\kappa^r(j/f)^s F_{a_i}(|Z|)+C e_0 .
+\]
+As $\sum_i1/w_{a_i}(x)\le C$, weighted H\"older yields
+\[
+ \|(F_{a_i}(|Z|))_i\|_{\ell^p}
+    \le C(N/T)^{1/p'}\|Z\|_{\ell^p}
+    \le C_\kappa^r T^{-1/p'}\|z\|_{L^p}.
+\]
+Interpolate within cells and sum. This proves the
+required estimate up to $C H T e_0$, absorbing
+$r^{1/p'}$ into the exponential. The pushforward
+in Section~\ref{pre} preserves the estimate.
+
+\subsection{Size and precision}
+
+Here are quantitative choices. Large exponents avoid
+fine tuning. Take
+\[
+   B=10^4+\lceil K\rceil+b_1+H+f+r+B_{\rm in},\qquad
+   L=\lceil B^{100}\rceil,\qquad e_0=2^{-B^{10}} .
+\]
+Use the working $H,f$, with $B_{\rm in}$ the original
+data bit length. For exact real coefficients use instead
+a bit bound on $2+\max|y_j|$ in the sense of its
+base-two logarithm. We verify the slack explicitly.
+For the factors from \eqref{decomp}, one may use
+$K^{500r}$ as a bound on the constant multiplying
+$u^r$ in the strip estimate. Indeed in the notation
+of \cite[Section 4]{grid} the initial strip cost is
+at most $K^2 e^{2\pi\lambda r}$, each interpolant
+costs at most $K^{14}$, and on its boundary each
+division costs at most $K^8 u/\lambda$ after
+subtraction. The strip maximum principle with
+$1+T^2\sin^2(\pi(z-a))$ costs less than $100$ per
+division. The singleton bounds are smaller.
+The geometric tail prefactor in \eqref{tail} needs
+at most a further factor $10/\lambda$. Also
+$M_Y\le (2f+1)(f+1)2^B$ and $N\le B^{106}$.
+Thus the logarithms to base two of all prefactors
+in the two error bounds following \eqref{tail} are
+at most $B^5$, using $[U]_x\le C_*^r$ directly in
+\eqref{onlydata} and $u\le2H$. But
+$\lambda L/(uT)\ge B^{78}$ since $uT\le2H$.
+This suffices for both required estimates, with
+$C H T e_0<2^{-b_1}/4$.
+
+For rational input we explain how to implement the
+program by rational linear programming. Keep the
+rational objectives, weights and row bounds exact.
+Set $R_0=2^{N^6}$ and $\xi=2^{-N^{12}}$.
+Restrict every real coordinate including auxiliaries
+to $[-R_0,R_0]$. In \eqref{range}--\eqref{lift} replace
+every final scalar coefficient, including constants,
+by a dyadic within $\xi^2$, and allow tolerance $\xi$
+in each real equation. The coefficient error per row
+is at most its length times $(R_0+1)\xi^2<\xi$.
+All exact witnesses in the box remain feasible and
+the original equations hold within $2\xi$ per real row.
+
+In each block take as comparator the witness for whichever
+term in \eqref{cost} is smaller. Its total noise mass is
+at most $(1+T)^2 M_Y$. Thus all variables lie in the box
+by the row bounds and \eqref{onlydata} applied to this
+witness. In particular the cost estimate persists.
+For an optimal rounded solution \eqref{onlydata} holds
+with $3\xi$ added, by the individual monomial equations.
+This is sufficient in the truncation estimate, including
+when $M_Y=0$.
+
+Expand the tests in \eqref{fit} and \eqref{lift} in
+Fourier monomials. The errors cost at most
+$20N^2\xi(1+\|B_{\rm test}\|_\infty+\|h_L\|_\infty)$,
+where $B_{\rm test}$ denotes the polynomial $B$ in
+\eqref{decomp}. Before using the noiseless moment
+identity in the pairing against $Y$, project $I(h_L)$
+to the exact range by $Q_m$. This changes the test
+by at most $3N\xi\|h_L\|_\infty$ by the individual
+range equations, costing at most this times $M_Y$.
+The projected product now has the exact vanishing
+and degree properties. Its bound for the noise term
+still holds with an increased constant since the
+pointwise correction times $(1+T)^2$ is at most one.
+All displayed errors are below $e_0$ even after
+summation, by the preceding size bounds. In particular
+the full coefficient approximation never multiplies
+an unbounded true amplitude.
+
+All variables and constraints number polynomially
+many. The coefficients use rational operations, roots
+of unity and finite sums of polynomial bit length
+before evaluation of those roots. Standard series with
+guard bits given by absolute coefficient sums therefore
+suffice for the dyadic approximations. A polynomial-time
+rational LP solver \cite{lp} returns polynomial-size
+coordinates. The final weighted sums of moments can
+also be rounded to rational real and imaginary parts
+with error at most $e_0$ per coefficient, using the
+box to bound the needed guard bits. The extra image
+error is at most $(2H+1)e_0$. This finishes the proof of
+Proposition~\ref{add}.
+
+\begin{corollary}\label{two}
+For two admissible supports and arbitrary complex
+amplitudes, \eqref{image} holds with $v$ the moments
+of the second signal and $z$ the polynomial of measured
+differences.
+\end{corollary}
+Indeed take the exact data of the second signal as
+noisy data for the first, apply the same approximate
+program to both interpretations, use the triangle
+inequality and let $b_1\to\infty$.

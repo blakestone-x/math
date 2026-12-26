@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{135580}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cA}{\mathcal A}
+\allowdisplaybreaks[2]
+\newcommand{\GG}{G_N}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\babs}[1]{|#1|_{\square}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Lop}{\mathcal L}
+\newcommand{\F}{\mathcal F}
+\newcommand{\av}{\mathrm{av}}
+\title{Sharp extrapolation of Fourier moments\\
+from crowded off-grid sources}
+\author{Research draft for independent evaluation}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We propose a deterministic polynomial-time method for
+predicting high Fourier moments of arbitrary complex
+point sources on the circle. The sources have no
+location grid, amplitude bound or minimum separation.
+At cutoff $f$ suppose at most $r$ sites occur in any
+arc of length $\kappa r/f$, with $\kappa>1$. For
+normalized Fourier root-mean-square error the sharp
+amplification power is $2r-1$, with a constant independent
+of the total count. We obtain this power for all $f\ge r$,
+including at zero noise for rational observations.
+The method discretizes a space of tests. A polynomial
+truncation error vanishes at every true site.
+To remove additive precision error we compare a recurrence
+for the prediction error with one having doubled true
+roots. This comparison avoids numerical location finding.
+\end{abstract}
+
+\section{What is predicted}
+
+On $\T=\R/\mathbb Z$ let $e(t)=\exp(2\pi i t)$ and use
+unit Lebesgue measure. Write $x_j=\int e(-jt)\,d\mu(t)$
+for the moments of a finite complex measure supported
+on finitely many points. Let $f,r,H$ be positive integers,
+$r\le f\le H$. Fix $\kappa>1$. We assume that at most
+$r$ support points occur in every half-open arc of
+length $\kappa r/f$, with total count at most $r$ if
+that length reaches one. This includes every partition
+into $r$ subsets with within-subset spacing $\kappa r/f$
+or larger. Define
+\[
+  y_j=\ell_j x_j+u_j\quad(|j|\le f),\qquad
+  z(t)=\sum_{|j|\le f}u_j e(jt),
+\]
+where either $\ell_j=1$ for all $j$ or
+$\ell_j=1-|j|/(f+1)$. For a vector of moments $v$ set
+\[
+   \A_h v(t)=\sum_{|j|\le h}\left(1-\frac{|j|}{h+1}\right)
+                  v_j e(jt),\qquad
+   |v|_{h,\av}^2=\frac1{2h+1}\sum_{|j|\le h}|v_j|^2 .
+\]
+Thus $\A_h x$ is the Fej\'er image of $\mu$.
+
+\begin{theorem}\label{main}
+Fix rational $\kappa>1$. For rational real and imaginary
+parts of $y$, there is an algorithm polynomial in
+$f,r,H$ and the input bit length returning moments
+$v_j$, $|j|\le H$, such that simultaneously for
+$f\le h\le H$ and $1\le p\le\infty$,
+\begin{align}
+ \|\A_h(v-x)\|_{L^p}&\le
+    C_\kappa^r (h/f)^{2r-1+1/p'}\|z\|_{L^p},
+                       \qquad 1/p'=1-1/p ,\label{image}\\
+ |v-x|_{h,\av}&\le C_\kappa^r(h/f)^{2r-1}|u|_{f,\av}.
+                                                        \label{rms}
+\end{align}
+The sources and the noise themselves can be arbitrary
+complex numbers. The algorithm needs no noise budget,
+and predicts the moments exactly in the noiseless case.
+Both exponents are optimal, even on positive truths.
+\end{theorem}
+
+The output represents predicted moments. We neither
+require a representation by a sparse signal nor estimate
+individually labeled locations. A rational vector of
+moments defines a trigonometric density, which may be
+complex. Complexity is polynomial in the number of
+moments requested, with degree independent of $r$.
+Large constants preclude an inference of practical speed.
+
+We prove \eqref{image} through $2H$ before restricting
+the answer to $H$. Then \eqref{rms} follows by Parseval
+at $2h$, since the gain is at least $1/2$ through $h$.
+Our first algorithm gives \eqref{image} up to an
+arbitrarily prescribed additive error, in polynomial
+cost in the number of precision bits. This alone does
+not give Theorem~\ref{main}. The second step removes
+the additive term, even if the given rational data are
+arbitrarily close to the measurements of a signal with
+irrational sites. For general real-valued input rounded
+to rational components the same bound applies with
+the rounding counted as part of the measurement noise.
+
+\input{prior}
+\input{cutoff}
+\input{predict}
+\input{exact}
+\input{sharp}
+\input{references}
+\end{document}

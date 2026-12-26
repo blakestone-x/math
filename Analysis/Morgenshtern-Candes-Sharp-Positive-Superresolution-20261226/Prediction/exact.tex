@@ -1,0 +1,179 @@
+\section{Removing the additive tolerance}\label{exact}
+
+We return to the original cutoff and the original data
+before any covering. To simplify the selection argument
+first ask for images through $4H$ with the additive
+algorithm, and report moments through $2H$. The extra
+factor two permits comparison of unweighted moments.
+Here is a way to remove additive error without separating
+a datum from a continuum of possible supports.
+
+Let $B_{\rm in}$ be the total input bit length and
+$A=100+B_{\rm in}+4H+f+r$. Set
+\[
+           \delta=\max_{|j|\le f}|u_j|,\qquad
+           \delta_0=2^{-A^9}.
+\]
+The unknown $\delta$ satisfies $\delta\le\|z\|_{L^p}$
+for every $p$. Divide the given data by their gains on
+the full band and denote the resulting rational complex
+numbers by $y'_j$. The gain division is for this branch
+only. Its possible cost $f+1$ will enter a negligible
+perturbation term.
+
+\subsection{An exact recurrence if one exists}
+
+For any monic polynomial $b(X)=\sum_{l=0}^k b_l X^l$
+of degree $k$ with nonzero constant term, a sequence
+satisfies its recurrence if
+$\sum_{l=0}^k b_l v_{j+l}=0$ at all available shifts.
+Search $0\le k\le f$ for such a recurrence of $y'$
+on $[-f,f]$. Solve rational complex linear equations
+with $b_k=1$, and check that $b_0$ can be nonzero on the
+solution space. One particular solution or its sum with
+a direction suffices. In the degree-zero case the sequence
+must be zero. If successful, extrapolate exactly in both
+directions through $4H$ and call the result $v^R$.
+
+Any two such extensions agree. In fact each extends
+bi-infinitely, and their difference satisfies the product
+recurrence of order at most $2f$ with both endpoint
+coefficients nonzero. The difference already vanishes
+on $2f+1$ successive indices. This also proves uniqueness
+against extensions using arbitrary complex recurrence
+coefficients. The search and extrapolation take polynomial
+bit time. Rational elimination gives polynomial bit
+length, and the fixed recurrence can be iterated using
+one common denominator per step with additive polynomial
+growth in bit length.
+
+\begin{lemma}\label{tiny}
+If $\delta\le\delta_0$, the recurrence search succeeds,
+and $v^R$ satisfies \eqref{image} through $4H$.
+\end{lemma}
+\begin{proof}
+Let $k$ be the true support size, so $k\le f$. The true
+moments satisfy the recurrence with monic polynomial
+\[
+          a(X)=\prod_{t\in\operatorname{supp}\mu}(X-e(-t)).
+\]
+Its constant has modulus one and its coefficient sum in
+absolute value is at most $2^f$. Form the observed
+rectangular matrix
+\[
+       M=(y'_{j+l})_{-f\le j\le f-k,\ 0\le l\le k} .
+\]
+Then $\|Ma\|_\infty\le2^f(f+1)\delta$.
+There is a vector in the exact kernel within
+$2^{A^5}\delta$ of $a$ in coefficient sum norm.
+Indeed choose a nonsingular minor of order the rank
+and correct the residual on its rows using just its
+columns. The remaining equations follow by row rank.
+For rank zero take no correction. To check the size
+bound, clear denominators with the product of all
+input denominators times $(f+1)!$. The resulting
+Gaussian integers and the denominator have moduli at
+most $2^{A^2}$. A nonzero determinant after clearing
+has modulus at least one. The cofactor formula bounds
+every entry of the inverse minor before clearing by
+$2^{3A^3}$, proving the stated bound.
+
+In particular the first and last coefficients remain
+nonzero. Renormalizing yields a monic $b$ of degree $k$
+with
+\[
+     \|b-a\|_{\mathrm{coeff},1}\le2^{2A^5}\delta,\qquad
+                         |b_0|\ge1/2 .
+\]
+This is an existence argument. Even if $b$ is not rational,
+the rational equations with the indicated first and last
+coefficient conditions admit a rational complex solution,
+and every extension equals the one from $b$. When $k=0$
+this gives zero data and the assertion holds.
+
+The difference sequence $e_j^*=v^R_j-x_j$ satisfies
+the product recurrence $ab$ and has modulus at most
+$(f+1)\delta$ throughout $[-f,f]$. Compare it with
+the sequence $E_j$ satisfying the recurrence $a^2$ and
+agreeing with $e_j^*$ on the first $2k$ samples starting
+at $-f$. We claim
+\begin{equation}\label{perturb}
+  \max_{|j|\le4H}|E_j-e_j^*|
+                \le 2^{A^6}\delta^2\le 2^{-A^7}\delta .
+\end{equation}
+
+Indeed the forward and backward shift matrices on $2k$
+successive samples for both recurrences have maximum
+row sum at most $2^{4A}$, by convolution of coefficients
+and the constant-term lower bound. Corresponding matrices
+differ in this norm by at most $2^{3A^5}\delta$, also
+after division by the constant terms in the backward
+direction. Telescope powers of length at most $2A$
+and apply to the common initial vector. The extra factor
+of $\delta$ comes from its size. Applying such a
+perturbation estimate directly to the measured sequence
+could instead introduce the sizes of the true amplitudes.
+
+The sequence $E$ consists of the moments of a functional
+\[
+       g\longmapsto \sum_{t\in\operatorname{supp}\mu}
+                        (\alpha_t g(t)+\beta_t g'(t)).
+\]
+Indeed for each distinct root $\zeta=e(-t)$ the two
+sequences $\zeta^j,j\zeta^j$ solve the squared recurrence.
+They span its $2k$-dimensional solution space by confluent
+Vandermonde invertibility. Equivalently a polynomial of
+degree below $2k$ with zero values and derivatives at all
+$k$ roots must vanish.
+
+The sharp two-support inequality of
+Section~\ref{approx} extends to these functionals.
+Take the difference of measures
+\[
+   \sum_t (\alpha_t-\beta_t/\epsilon)\delta_t
+              -\sum_t(-\beta_t/\epsilon)\delta_{t+\epsilon}
+\]
+and let $\epsilon$ tend to zero. Each support separately
+satisfies the count condition since the translation is
+common. All the needed moments converge. Thus
+\[
+    \|\A_h E\|_{L^p}\le C_\kappa^r(h/f)^{s+1/p'}
+      \left\|\sum_{|j|\le f}\ell_j E_j e(j\,\cdot)\right\|_{L^p}.
+\]
+By \eqref{perturb} the low polynomial on the right
+differs from $z$ in supremum norm by at most
+$(2f+1)2^{-A^7}\delta$. The predicted high images of
+$E$ and $e^*$ likewise differ by at most
+$(8H+1)2^{-A^7}\delta$. Since $\delta\le\|z\|_{L^p}$,
+this proves the lemma.
+\end{proof}
+
+\subsection{Choosing the output}
+
+Take the rational approximate predictions $v^L$ through
+$4H$ with additive error $2^{-A^{14}}$ in \eqref{image}.
+If the recurrence search succeeds and
+\[
+       \max_{|j|\le2H}|v^R_j-v^L_j|\le 2^{-A^{11}},
+\]
+return $v^R$ through $2H$. Otherwise use $v^L$. This test
+uses rational arithmetic by squaring moduli.
+
+For $\delta>\delta_0$ the possible switch changes any
+image through $2H$ by at most $(4H+1)2^{-A^{11}}$,
+which together with the additive error is absorbed in
+$\|z\|_{L^p}$. For $\delta\le\delta_0$ the recurrence
+is safe by Lemma~\ref{tiny}. If it is rejected, compare
+the two image estimates at $4H$. Their Fourier
+coefficients through $2H$ have gains at least $1/2$
+and are bounded by the $L^p$ norms. Hence for each $p$
+\[
+  2^{-A^{11}} <
+       C_\kappa^r (4H/f)^{2r}\|z\|_{L^p}+2^{1-A^{14}} .
+\]
+Since $(4H/f)^{2r}\le 2^{2A^2}$, rejection implies
+$2^{-A^{14}}\le C_\kappa^r\|z\|_{L^p}$. The additive
+term is again absorbed. This proves the asserted
+guarantees, including at zero noise. No root isolation,
+test for exact real-site representability or noise
+estimate is needed.

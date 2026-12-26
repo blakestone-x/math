@@ -30,3 +30,7 @@ Publish substantive mathematical checkpoints directly to the shared main under t
 ## Subsequent algorithm checkpoint · 26 December 2026
 
 The [companion algorithm](Algorithms/HANDOFF.md) addresses the computational question above by linear constraints on a map on tests. It also permits positive output at the two-support exponent.
+
+## Subsequent prediction and selection checkpoint · 26 December 2026
+
+[Prediction](Prediction/HANDOFF.md) gives a proposed polynomial-time method for arbitrary real sites and every identifiable cutoff, returning a sequence of moments. [Selection](Selection/README.md) explains the positive-minimizer distinction at the smallest cutoff and a general moment-cone result. The larger-power lower bound for every tie rule in the first paper used a larger cutoff.

@@ -22,3 +22,7 @@ Independent routes in the review directory include [window correction](reviews/s
 * Extend to continuous sites by allowing the output to be a finite vector of moments and the input tests to the interpolation operator to be high-degree polynomials. Truncate the analytic quotient alone. The truncation error still vanishes on the true sites. For exact noiseless inputs include confluent recurrences in the closure and test whether projection to the measured Hankel kernel gives a uniform error floor.
 * Try a longer covering circle to reach the smallest identifiable cutoff. At total sparsity at most \(r\), alternate the frequency signs of singleton factors. Treat the positive-minimizer endpoint with care because tie breaking can change the rate.
 * Reduce the implementation cost and study higher-dimensional analogues. First seek a multivariate replacement for simple division with loss of exactly one order per layer. Verify priority against the precise papers identified above and in the [companion](../README.md). Follow the shared repository instructions, publish checkpoints to main without force and preserve concurrent work. No external submissions or contacts are authorized.
+
+## Subsequent off-grid checkpoint · 26 December 2026
+
+See [Prediction](../Prediction/HANDOFF.md) for the covering argument, alternating singleton factors, finite test spaces and exact extrapolation using the doubled recurrence. The grid recovery inequalities now have proposed proofs for every f ≥ r.

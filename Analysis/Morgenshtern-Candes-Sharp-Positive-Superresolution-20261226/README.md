@@ -2,6 +2,10 @@
 
 **26 December 2026 · proposed proofs for evaluation**
 
+[Off-grid moment prediction, all cutoffs](Prediction/README.md) · [12-page manuscript](Prediction/paper.pdf)
+
+[Positive selection and ordinary polynomial moments](Selection/README.md) · [7-page manuscript](Selection/paper.pdf)
+
 [Companion algorithm for complex sources at the sharp exponent](Algorithms/README.md) · [15-page manuscript](Algorithms/paper.pdf)
 
 [Manuscript, 17 pages](paper.pdf) | [Editable source](paper.tex) | [Research record and next steps](HANDOFF.md) | [Prior work](superresolution-prior.md) | [Partial Lean check](formal/README.md)

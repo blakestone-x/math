@@ -4,6 +4,8 @@
 
 [Manuscript, 15 pages](paper.pdf) | [Source](paper.tex) | [Handoff](HANDOFF.md) | [Companion on positive recovery](../README.md)
 
+[Subsequent extension to all cutoffs f ≥ r and arbitrary real sites for prediction](../Prediction/README.md)
+
 ## What this would change
 
 Suppose a sensor loses fine detail. Several sources may be very close, and signals of opposite signs may nearly cancel. Can a computer recover the hidden detail about as reliably as is possible in principle, without trying all combinations of source positions? The proposed answer on a fine grid is **yes**, under a bound on local crowding. The running time is polynomial even when the number of sources in a group is a parameter. The polynomial and constants are large. This is a claim about tractability and stability, with no claim of practical speed.
