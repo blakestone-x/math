@@ -1,0 +1,66 @@
+# Affine near-optimal thermal protocols: exact rigidity, arbitrary failure of approximation, and a reversible harmonic realization
+Mathematical manuscript, 26 December 2026. Two independently assigned cold mathematical audits passed; original research priority provisional. Not formally verified or externally peer reviewed. Exact frozen audit source SHA256: f8c2dbe516815325d449f5333f54747730ddd0b7dce23ec55c100c9ba8f07959.
+
+## 1. Exact primary and priority
+Pierre Nazé, *Performance of near-optimal protocols in weak processes*, arXiv:2306.02483, §II Eq(2),(4)–(6), §III Eq(10)–(15), and §V Eq(30)–(32). The current PDF explicitly describes the affine interior
+g_a(t)=(t+a)/(T+2a), a=τ_R,
+as optimal among nonsingular admissible functions. The proof restricts odd-parity variations to affine terms after claiming other odd basis functions lead to singular components; this is not the full class of ordinary smooth odd variations. The expression has ordinary endpoint jumps when completed by the prescribed g(0)=0, g(T)=1; the source includes such endpoint jumps in its “continuous linear part” terminology (excluding distributional delta components in g itself). We use precisely this generous interpretation, and also address genuinely continuous protocols. Source §V conjectures a general near-optimal shape for strong perturbations; “near-optimal” is not quantified universally there, so we do not frame the present unbounded-factor example as a literal formal disproof of a specified universal approximation factor. It does refute the unconditional exact optimality assertion of §III and precludes a universal quality guarantee depending only on T/τ_R.
+
+Major mathematical prior: A. Alfonsi and A. Schied, *Capacitary measures for completely monotone kernels via singular control*, SIAM J Control Optim 51 (2013), arXiv:1201.2756, gives the unique capacity minimizer and two endpoint atoms plus continuous density under finite moments; this is exactly the quadratic measure optimization below, formerly used in mathematical order-execution theory. Gatheral–Schied–Slynko and later symmetric total monotonicity results are related. No novelty claim for existence, uniqueness, endpoint atoms, capacity representation or single exponential optimum. We supply a short elementary proof for the needed class; the added contribution is direct application to the 2023 thermodynamic assertion, exact all-mixture affine rigidity, a divergent approximation ratio and an exact (not linear-response-only) harmonic stochastic model. Exact live repository code search 2306.02483 was zero. Conventional primary searches on source/title and relevant capacity prior found the above literature but no exact thermodynamic correction or divergent approximation family. Indexed aiXiv/Hexagon terms gave no direct hit; direct specialized archive access remains limited, not an exhaustive priority claim.
+
+## 2. Quadratic functional and protocol class
+Let K(t)=∫_(0,∞) exp(-r |t|) ρ(dr), where ρ is nonzero finite positive with ∫r^{-1}ρ(dr)<∞. This is even, continuous, strictly positive definite, and has finite τ_R=∫r^{-1}ρ/ρ((0,∞)). Every finite mixture is an admissible source kernel and is actually realized by a finite reversible overdamped harmonic model in §5.
+
+Complete an ordinary bounded-variation protocol by g(0-)=0, g(T)=1 and let ν=dg be its finite signed Stieltjes derivative on [0,T], with total mass one. Jumps of g are ordinary point masses of ν, not delta distributions in g. For a monotone protocol ν is a probability measure. Define
+E_K(ν)=∫∫ K(t-s)ν(dt)ν(ds).
+Then W_irr=(δλ)^2 E_K(ν)/2 in the source linear-response approximation. For smooth g with fixed endpoints, this follows from the twice-integrated-by-parts source Eq(4), with K'' understood distributionally for a cusp. Equivalently the triangular causal formula symmetrizes to the above. Ordinary endpoint jumps are obtained by smoothly approximating ν weakly with bounded variation; continuous K on compact square ensures energy convergence, with the diagonal self-jump contribution included. No ambiguous one-sided delta convention is needed.
+
+For any nonzero finite real signed measure μ the Fourier representation for each r>0 gives
+E_{exp(-r|.|)}(μ)= (1/(2π))∫ (2r/(r²+ω²)) |μhat(ω)|² dω >0.
+The integral formula follows by Fourier inversion against finite measures since the weight integrable; strictness follows from continuity of μhat and uniqueness of Fourier transforms. Integrating this positive energy over ρ proves strict positivity for K.
+
+The affine completed candidate of §III is
+ν_a=(dt+a(δ_0+δ_T))/(T+2a), a≥0.
+In particular a=τ_R>0. We allow arbitrary a for a stronger classification.
+
+## 3. Exact affine rigidity for every completely monotone mixture
+Theorem. For every T>0 and admissible ρ above, some affine completed protocol ν_a minimizes E among probability measures, or among signed measures with mass one, iff ρ is supported at a single r_0>0. In that case a=1/r_0, exactly τ_R, and the minimizer is unique. Otherwise for every a≥0 there exists a smooth ordinary interior perturbation of g_a, with endpoint jumps unchanged, decreasing the work strictly; perturbation can preserve monotonicity and symmetry.
+
+Proof. Put b=(T+2a)^{-1}. Its potential on the open interval is the explicit function
+U_a(t)=∫ K(t-s)ν_a(ds)
+=b∫[2/r+(a-1/r)(e^{-rt}+e^{-r(T-t)})]ρ(dr).
+For any smooth compactly supported h on (0,T) with ∫h=0, ν_a+εh dt is a probability measure for both signs of sufficiently small ε, since ν_a has constant positive interior density b. Its energy difference is 2ε∫U_a h+ε² E_K(h dt). Thus necessary for optimality is U_a constant on (0,T), and if not constant choose two smooth nonnegative unit-integral bumps in disjoint regions where U differs, subtract in correct order, and choose positive sufficiently small ε: strict decrease. Since U is symmetric, the bumps can be symmetrized about midpoint, preserving ∫h=0 and ∫Uh≠0. Then g perturbed by ε∫_0^t h is ordinary smooth, antisymmetric about midpoint in the sense g(t)=1-g(T-t), monotone, bounded [0,1], and unchanged near endpoints. It satisfies source weak amplitude condition whenever original does. This explains precisely why removing all nonaffine odd variations is invalid.
+
+Suppose U_a constant. Twice differentiate at t=T/2+x with |x|<T/2:
+0=U_a''(T/2+x)=2b∫ r²(a-1/r)e^{-rT/2}cosh(rx) ρ(dr).
+Differentiation is valid on every compact interior subinterval by exponential suppression of large rates and boundedness near zero (and the given ∫r^{-1} assumption for original formula). If a=0 this is strictly negative, impossible. Otherwise set r_0=1/a. Let dM=r²(a-1/r)e^{-rT/2}ρ(dr). It has negative sign for r<r_0 and positive sign for r>r_0. At x=0 its total mass is zero. Subtract cosh(r_0 x) times that equation from equation at any x∈(0,T/2); integrand [cosh(rx)-cosh(r_0 x)]dM is nonnegative everywhere and strictly positive off r_0. Its integral can vanish only if ρ is supported at r_0. Conversely if single rate and a=1/r_0, formula makes U constant even at endpoints by continuity. For any signed mass-one ν, write ν=ν_a+μ with μ total zero. The linear cross term equals zero, so E_K(ν)-E_K(ν_a)=E_K(μ)>0 unless μ=0. QED.
+
+Thus no finite set of affine parameter adjustments solves the problem for genuine multi-rate relaxation, and the obstruction is not subtle high derivative singularities. It occurs within ordinary smooth interior variations of arbitrarily small amplitude, and monotone protocols.
+
+## 4. Correct optimal class and no continuous minimizer (capacity prior)
+For finite mixture or more generally ρ with 0<m_1=∫rρ<∞ and m_2=∫r²ρ<∞, there is a unique positive probability minimizer ν*. Existence by compactness of probability measures and continuity of K; strict energy convexity by strict positivity. Its potential U(t)≥c=E_K(ν*) on [0,T] by variation toward δ_t, with equality on support by integral identity and continuity. Support must be all [0,T]: if an interior component of the complement is (l,r), U is strictly convex there (each exp kernel from outside the gap has strictly positive second derivative). Thus U lies strictly below c between its endpoints, impossible. An initial or final gap also impossible: strictly decreasing K with distance implies strictly smaller U at outside endpoint than nearest support point. A singleton support is excluded by the same fact. Thus U=c on [0,T]. Cross-term calculation shows ν* unique minimizer even over arbitrary signed finite mass-one measures.
+
+Distributional differentiation inside interval gives
+0=U''=(∫ r² exp(-r|.|)ρ(dr))*ν* - 2m_1 ν*.
+The convolution is continuous by finite m_2, hence interior ν* has strictly positive continuous density f equal to this convolution divided by 2m_1. Reflection symmetry follows by uniqueness. Let m=ν*({0})=ν*({T}). At left endpoint,
+0=U'(0+)=-m m_1+∫_(0,T]∫ r exp(-rs)ρ(dr)ν*(ds).
+The derivative valid by bounded m_1; strict positivity of interior mass yields m>0. Thus minimizer has genuine endpoint jumps. Smooth monotone protocols with derivative absolutely continuous approximate ν* weakly, e.g. contract interval slightly and then mollify inside [0,T]; energy tends to same optimum. Since ν* has atoms, no ordinary continuous absolutely continuous or even continuous BV protocol attains exact infimum. This is the simple capacity consequence already in substance prior Alfonsi–Schied; it reinforces that “optimal nonsingular” does not mean an affine optimizer exists among truly continuous paths. In the interpretation admitting ordinary endpoint jumps, Theorem §3 proves nonoptimal even there.
+
+## 5. Exact reversible finite-dimensional harmonic realization
+Fix inverse temperature β=1 by units. Let H_q(x)=∑_(i=1)^m (x_i-c_i q)^2/2, with c_i>0, and independent overdamped Langevin coordinates
+dX_i=-r_i(X_i-c_i q(t))dt+√(2r_i)dB_i.
+Start at equilibrium under q(0-)=q_0>0. At constant q the centered conjugate force ∂_q H=-∑c_i(X_i-c_i q) has covariance K(t)=∑c_i²e^{-r_i|t|}, so source Eq(5) exactly realized with each finite mixture weight ρ_i=c_i². Positive reversible dynamics and finite correlation time. Parametrize q=q_0+δλ g, and q_0 may be arbitrarily large relative to δλ to ensure weak source criterion.
+
+Moreover work formula is exact for every driving amplitude without invoking linear response: means m_i'(t)=-r_i(m_i-c_iq) and centered covariance remains stationary, while deviations l_i=c_iq-m_i satisfy dl_i=c_i dq-r_i l_i dt with l_i(0-)=0. For smooth q, l_i(t)=c_i∫_0^t exp[-r_i(t-s)]dq(s). Mean work W=∑∫ c_i l_i dq. The free energy is independent of q (translation), so symmetrization gives W=(δλ)^2 E_K(dg)/2 exactly. At ordinary jumps the exact harmonic energy change is c_i l_i^- Δq+c_i²(Δq)²/2, reproducing the diagonal term, or equivalently take smooth approximations with bounded variation. Thus this entire correction is also exact for arbitrary amplitude in this solvable model with a shared scalar control; no approximate physical simulation, no claim about arbitrary nonlinear strong driving.
+
+## 6. No universal approximation factor for proposed τ_R affine protocol
+Take T=1 and for a parameter M→∞ choose actual realizable two-rate kernel
+K_M(t)=exp(-M|t|)+M^{-1}exp(-M^{-3}|t|).
+Then τ_R=(M^{-1}+M²)/(1+M^{-1})→∞. Consequently source affine ν_{τ_R} places mass τ_R/(1+2τ_R)→1/2 at each endpoint. The fast mode's diagonal endpoint interactions alone give energy ≥2(τ_R/(1+2τ_R))²→1/2; all other terms nonnegative because ν is positive. Smooth monotone protocol g(t)=t costs at most
+E_K(dt)≤2/M + 1/M =3/M,
+since ∫_0^1∫_0^1 exp(-M|t-s|)dt ds=2/M-2(1-e^{-M})/M² and the slow-mode kernel ≤M^{-1}. Thus
+E_K(ν_{τ_R})/inf_ν E_K(ν) ≥ (2M/3)(τ_R/(1+2τ_R))² ∼ M/6 →∞.
+The infimum is the same whether arbitrary signed finite measures, probability measures, or smooth monotone paths are permitted by §4. In particular even the elementary linear no-jump competitor g=t has a divergent improvement factor. This shows that τ_R alone is not sufficient for a universal “sudden-process” approximation guarantee: T/τ_R→0 here while an energetic fast mode already relaxes on a much shorter timescale. The source numerical examples at fixed kernels are not contradicted by a family of varying kernels; no literal universal factor was claimed. The stronger actual exact §III optimality statement is independently false for every genuine multi-rate mixture, even fixed M. The example also holds in exact arbitrary-amplitude harmonic dynamics, not just quadratic response. The useful applied conclusion is to resolve relaxation spectra rather than designing solely from the integrated correlation time; no hardware validation.
+
+## 7. Scope
+This is a direct mathematical correction/application of known capacity theory. It does not claim new capacitary measure structure or new general finite-time thermodynamic solution. It establishes exact affine rigidity in the specified positive completely monotone kernel class and a rigorous unbounded approximation gap across that class, including smooth reversible harmonic realizations. Arbitrary oscillatory kernels, constrained finite slew rates, nonlinear strong-driving problems, physical experiments and external author acceptance are not settled. Two cold mathematical and source audits passed; no accepted erratum, hardware validation, or priority guarantee.
