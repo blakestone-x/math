@@ -1,5 +1,9 @@
 # Mathematical research — Blake Stone
 
+## [How accurate must local measurements be? · 26 December 2026](Linear-Algebra/Rooted-Response-Accuracy-20261226/README.md)
+
+When tests can use only 1% of the sensors, every local gain can agree within 0.75% while the full gains differ fourfold. Proposed sharp accuracy laws and an adaptive two-round rule explain which settings recover the lost information. [Paper](Linear-Algebra/Rooted-Response-Accuracy-20261226/paper.pdf) · [Calculator](Linear-Algebra/Rooted-Response-Accuracy-20261226/accuracy.py) · [Checks](Linear-Algebra/Rooted-Response-Accuracy-20261226/verification.md)
+
 ## [Sharp stability in positive super-resolution · 26 December 2026](Analysis/Morgenshtern-Candes-Sharp-Positive-Superresolution-20261226/README.md)
 
 [Proposed proofs](Analysis/Morgenshtern-Candes-Sharp-Positive-Superresolution-20261226/paper.pdf) remove target separation in the one-dimensional Fejér estimate of Morgenshtern and give sharp spatial noise exponents 2r for positive residual minimization and 2r−1 for the full class modulus of Morgenshtern and Candès. Includes failure at limiting density, higher-dimensional and transport bounds, [internal audits and reproduction](Analysis/Morgenshtern-Candes-Sharp-Positive-Superresolution-20261226/HANDOFF.md). Priority remains open, especially the comparison with Qiao and Pal. The Lean check is partial.

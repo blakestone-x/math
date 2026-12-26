@@ -1,0 +1,565 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[letterpaper,margin=1.03in,headheight=15pt]{geometry}
+\usepackage{xcolor,tikz,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{15354B}
+\definecolor{sea}{HTML}{086B68}
+\definecolor{warm}{HTML}{A33E23}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+pdftitle={How accurate must local measurements be?},pdfauthor={Mathematics research project}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink} How accurate must local measurements be?}
+\fancyhead[R]{\small\color{ink} Research manuscript \enspace / \enspace 26 December 2026}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathcal F}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\dd}{\operatorname{dist}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv #1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi #1}}
+\newcommand{\proofend}{\hfill$\square$}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathcal P}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\mix}{\mathrm{mix}}
+\newcommand{\cut}{\square}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right|}
+\begin{document}
+\thispagestyle{plain}
+{\noindent\small\sffamily\bfseries\color{sea} INVERSE PROBLEMS \quad / \quad 26 DECEMBER 2026 \quad / \quad RESEARCH DRAFT\par}
+\vspace{9pt}
+{\noindent\huge\bfseries\color{ink} How accurate must local measurements be?\par}
+\vspace{5pt}
+{\noindent\large Two fixed settings, a sharp transition and the role of concentrated signals\par}
+\vspace{12pt}
+\noindent An instrument reports the improvement in prediction obtained by switching on a group of sensors. We can test only a small fraction of the sensors at once. What accuracy is needed to learn even the first spectral moment of the full system?
+
+For absolute error we obtain the entire first transition curve for every continuous spectral observable, uniformly over positive definite systems in a spectral band. Two fixed noise settings give the same asymptotic worst-case diameter as arbitrary independent settings at this transition. Relative error changes the answer. We find three different sharp small-error slopes for the first moment and an optimal second scalar setting. The upper bounds separate interactions carried by a few coordinates from those spread across many. A two-round rule attains the independent-load curve by adjusting the second setting using the reported singleton gains. For systems with vanishing off-diagonal row energies we also recover every fixed-order accuracy threshold with two fixed settings. In arbitrary systems a connected determinant expansion gives stability through moment $r-1$ with $r+1$ fixed settings.
+
+\section{The experiment}
+Let $0<a<b$, $aI\preceq H\preceq bI$ real symmetric of order $n$, and $\|g\|_2=1$. On every panel $S\subseteq[n]$, $|S|\le k$, we read
+\[
+ f(S,z)=g_S\tr(H_{SS}+\diag z_S)^{-1}g_S,\qquad f(\varnothing,z)=0 .
+\]
+For a Gaussian target of variance $\tau>1/a$ with sensor covariance $H$ and cross-covariance $g$, this is the variance explained by the sensors after adding independent noise of known variances $z_i$. Our error tolerance concerns discrepancies in the numbers reported by the instrument. It is separate from $z$.
+
+The three settings policies are two fixed scalar loads $t=0,T$ with $T>0$, all common scalar loads $t\ge0$, and all diagonal loads $z_i\ge0$ chosen independently. Scalar means $z_i=t$ on each active coordinate. Write $\Delta$ for the first model minus the second, and put
+\[
+ Q_\phi=g\tr\phi(H)g,\qquad
+ \calD_\phi(\eps)=\sup|\Delta Q_\phi|,\qquad
+ |\Delta f|\le
+ \begin{cases}
+ \eps &\text{absolute},\\
+ \eps\max(f,\widetilde f)&\text{relative}.
+ \end{cases}
+\]
+The supremum is over pairs satisfying the chosen constraint at every allowed reading, with arbitrary supports. These are pairwise discrepancies. If two models are each within absolute error $\sigma$ of the same readings, the relevant pair tolerance is $2\sigma$.
+
+
+Let $q=k/n\to0$ with $2\le k\le n$. Write $h_k=1-1/k$ and
+\begin{equation}\label{dk}
+ d_k=\max_{x\in\{0,1/k,\ldots,1\}}\frac{x(1-x)}{1+x}.
+\end{equation}
+Pass to any subsequence with $k\to\kappa\in\{2,3,\ldots,\infty\}$ and put $h=\lim h_k$, $d=\lim d_k$. In particular $h_\infty=1$ and $d_\infty=3-2\sqrt2$. For $D\ge0$ define
+\[
+ G_\phi(D)=\max_{\mu,\nu\in\Prob([a,b])}
+ \left\{\left|\int\phi\,d(\mu-\nu)\right|:
+              \left|\int x\,d(\mu-\nu)\right|\le D\right\}.
+\]
+Here $\Prob$ denotes probability measures and $\mathrm{id}(x)=x$. The graph of $\phi$ and its convex hull suffice to compute this number. It is the largest vertical separation in the hull with horizontal separation at most $D$. In particular $G_x(D)=\min(D,b-a)$ and $G_\phi(0)=2E_1(\phi)$, twice the best uniform affine approximation error, by moment duality \cite{wu}.
+
+\begin{theorem}[The first transition]\label{critical}
+For every fixed $c>0$ and continuous real $\phi$ on $[a,b]$,
+\begin{align}
+ \eps/q^2\longrightarrow c \quad&\Longrightarrow\quad
+ \calD_\phi(\eps)\longrightarrow G_\phi(cb^2/d)
+       &&\text{absolute, all three policies},\label{abscrit}\\
+ \eps/q\longrightarrow c \quad&\Longrightarrow\quad
+ \calD_\phi(\eps)\longrightarrow G_\phi(2cb/h)
+       &&\text{relative, independent loads}.\label{relcrit}
+\end{align}
+The relative result also holds for either scalar policy on the class $g_i^2\le C/n$ for any fixed $C>1$, imposed on both models.
+\end{theorem}
+
+\begin{theorem}[Relative error and choice of loads]\label{slope}
+For $\eps/q\to c>0$ the unrestricted first-moment diameter obeys
+\[
+ \limsup\calD_x(\eps)\le \min\{b-a,c\,K\},\qquad
+\begin{array}{ll}
+ K=(b+T)(2b+T)/(hT) &\text{two scalar loads},\\
+ K=(3+2\sqrt2)b/h &\text{all scalar loads},\\
+ K=2b/h &\text{independent loads}.
+\end{array}
+\]
+Each slope is sharp. For $\eps=cq$ both $\limsup_{n\to\infty}\calD_x(cq)/c$ and the corresponding lower limit tend to $K$ as $c\downarrow0$. The best second scalar load is $T=\sqrt2\,b$. We do not assert a complete finite-$c$ curve for the two unrestricted scalar policies.
+\end{theorem}
+
+\paragraph{A design consequence.}
+Theorem~\ref{adapt} allows the second round to use a different load on two classes of sensors. The first-round singleton readings suffice to choose those classes. This attains the independent-load curve for every continuous observable, under the stated relative error model.
+
+\paragraph{Example.}
+On $[1,4]$ with $k\to\infty$ the respective slopes at $T=1$ are $45$, $12+8\sqrt2\approx23.31$ and $8$. Changing the second load from $1$ to $4\sqrt2$ attains the full scalar sweep's slope. The discrepancy can concentrate around one coordinate, even though every individual panel is tested.
+
+\begin{corollary}[Two fixed settings at order two]\label{order2}
+For arbitrary supports the readings at $0,T$ force $\Delta Q_{\mathrm{id}}\to0$ whenever $\eps=o(q^2)$ absolutely or $\eps=o(q)$ relatively. For any continuous $\phi$ the limiting diameter is $2E_1(\phi)$ if in addition $k=2$ eventually, or respectively $\eps/q^3\to\infty$ or $\eps/q^2\to\infty$.
+\end{corollary}
+Indeed monotonicity and the two theorems give the first assertion and the upper bound. Section~\ref{finite} gives a finite error bound uniform in both sizes. Theorem~\ref{loadlist} extends the accuracy thresholds to every order $r$ on arbitrary systems with $r+1$ fixed loads. The matching path construction is recalled in Section~\ref{diffuse}. Section~\ref{diffuse} also treats all orders when each row has vanishing off-diagonal energy.
+
+\paragraph{Scope.}
+Our earlier manuscript \cite{previous} gives exact inversion at two settings in finite dimensions and noise thresholds for a scalar sweep away from the transition scales. Neither statement implies these fixed-setting limits. We give the derivations below. These are proposed results, with priority subject to further review.
+
+
+\section{Extracting interactions by sampling panels}\label{sampling}
+All asymptotic estimates below are uniform in the indicated masks, which may depend on both models. A mask is a vector with entries in $[-1,1]$. The cut norm of an array here is the supremum of its absolute sum against products of separate masks on its indices, with no normalization. There is no requirement that one actually draw panels to use the argument.
+
+Fix one load per label and write
+\[
+ M_U=\sum_{V\subseteq U}(-1)^{|U|-|V|}f(V,z),\qquad
+ s_i=M_{\{i\}},\qquad m_{ij}=M_{\{i,j\}},\quad m_{ii}=0.
+\]
+Thus $f(S,z)=\sum_{U\subseteq S}M_U$. We use $M_j$ for the order-$j$ symmetric array on ordered distinct labels, extended by zero at repeats.
+
+\begin{lemma}[Sampling with a size limit]\label{sample}
+Split the population into one or two groups. From a group of size $N$, draw $\ell$ labels uniformly without replacement and keep each drawn $i$ independently with probability $\beta\theta_i$, where $0\le\beta,\theta_i\le1$. Draw independently across groups. Write $x=\ell\beta/N$ for the first rate and $y$ for the second, taking $y=0$ for a single group. The expected response is the sum over $U$ of $M_U\prod_{i\in U}\theta_i$ multiplied for each group by
+\[
+           \beta^u\frac{(\ell)_u}{(N)_u}\le x^u
+\]
+in the first group, and analogously in the second. Here $u$ counts labels of $U$ in the group, $(N)_u$ is a falling factorial, and the weight vanishes for $u>\ell$.
+
+Each fixed-order array $M_j$ has cut norm $O_{a,b,j}(1)$. Truncating the expectation after any fixed total order $r$ has error $O_{a,b,r}((x+y)^{r+1})$ as $x+y\to0$. If $\ell=1$ in the first group, the error through order two is $O_{a,b}(y^3+xy^2)$ as $y\to0$, uniformly for $x\le1$.
+\end{lemma}
+\begin{proof}
+The weights are inclusion probabilities. The independent-mask polynomial is the classical multilinear extension of a set function \cite{owen}. To control cancellation, first include labels independently with probabilities $X\theta_i,Y\theta_i$ in their respective groups. Put $Z=\diag z$,
+\[
+ L=(bI+Z)^{-1/2}(bI-H)(bI+Z)^{-1/2},\qquad v=(bI+Z)^{-1/2}g.
+\]
+Then $f(S,z)=\sum_{j\ge0} v_S\tr L_{SS}^j v_S$ and $\|L\|_{\op}\le\rho=1-a/b<1$.
+The expected $j$th term is a polynomial in $X,Y$ of degree at most $j+1$, counting distinct visited labels. Its sup norm on the unit square is at most $\rho^j/b$. Applying Markov's polynomial inequality on $[0,1]$ repeatedly in each variable bounds the coefficient of $X^uY^w$ by
+\begin{equation}\label{mark}
+ \frac{\rho^j}{b}\frac{[2(j+1)^2]^{u+w}}{u!\,w!}.
+\end{equation}
+The series of bounds is summable at fixed $u,w$. In one group the coefficient of order $u$ of the expected response is the diagonal contraction of $M_u$ divided by $u!$. Polarize by taking alternating sums at $u^{-1}\sum_{i\in A}\theta^{(i)}$ over $A\subseteq[u]$. Only terms using every mask survive. Splitting signed masks into positive and negative parts gives the cut bound.
+
+
+For the size-limited sample, apply the inclusion weights to the coefficients of each polynomial. Write $\lambda=x+y$. Truncate the original resolvent series at $J=\lceil C\log(1/\lambda)\rceil$ with $C$ large enough that the actual tail and all coefficient tails through order $r$ are $O(\lambda^{r+1})$, using \eqref{mark}. For $j\le J$, $2(j+1)^2\lambda\le1$ eventually. All higher weighted coefficients together then cost at most a constant times
+$\lambda^{r+1}\sum_{j\ge0}(j+1)^{2r+2}\rho^j$.
+For $\ell=1$ use $J$ based on $y$ and keep only $u=0,1$. Their tails start at $w=3,2$ respectively, giving the last assertion. At $y=0$ it is exact.
+\end{proof}
+
+\begin{corollary}\label{cutextract}
+Let $\alpha=0$ for absolute discrepancy and $\alpha=1$ for relative. If $k\ge r$ and $\eps=o(q^{r-\alpha})$, then for each allowed fixed load profile
+\[
+       \|\Delta M_j\|_{\cut}=o(q^{r-j})\qquad (1\le j\le r).
+\]
+With $O$ in the hypothesis we get $O$ in the conclusion.
+\end{corollary}
+\begin{proof}
+Take $\ell=k$, one population, and vary $\beta$ over $r+1$ distinct fixed values in $[0,1]$. Expected discrepancy is bounded by $\eps$ or $2q\eps/a$, since $f(S,z)\le\|g_S\|^2/a$. Interpolate the polynomial through degree $r$ up to $O(q^{r+1})$ errors by Lemma~\ref{sample}. Divide coefficient $j$ by $(k)_j/(n)_j\ge (j!/j^j) q^j$ and polarize.
+\end{proof}
+
+\section{Pair terms with small local discrepancies}\label{transfer}
+From now on $\eps=O(q^{2-\alpha})$. Switch signs independently on the coordinates of each model (conjugating $H$ too) to arrange $g_i,\widetilde g_i\ge0$. Write
+\[
+ p_i=g_i^2,\quad d_i=H_{ii},\quad u_i(t)=d_i+t,\quad
+ w_{ij}=H_{ij}\ (i\ne j),\quad B_{ij}=g_i g_j w_{ij}.
+\]
+Give $w,B$ zero diagonal. For $A\subseteq[n]$ write $Q(A)=g_A\tr H_{AA}g_A$ without renormalizing. At two loads $0,T$,
+\begin{equation}\label{single}
+ |\Delta p_i|+(p_i+\widetilde p_i)|\Delta d_i|
+ \le C_{a,b,T}\sum_{t\in\{0,T\}}|\Delta s_i(t)|,\qquad s_i(t)=p_i/u_i(t).
+\end{equation}
+Indeed clear both denominators and subtract the resulting numerators to get $T\Delta p_i$, then substitute back. Thus the left side sums to $O(q)$ by Corollary~\ref{cutextract}. In the relative case it is $O(q p_i)$ individually by moving a small multiple of $\widetilde p_i$ to the left. These estimates do not assign a diagonal using a zero signal.
+
+
+\begin{lemma}[From small panels to a global mixed norm]\label{mixed}
+Write $\|D\|_{\mix}=\sum_j(\sum_i |D_{ij}|^2)^{1/2}$. For any matrix $D$ of order at most $n$,
+\[
+ \|D\|_{\mix}\le C q^{-3/2}\max_{|S|\le k}\|D_{SS}\|_{\mix},
+ \qquad
+ \|D\|_{\mix}\le\sqrt3\|D\|_{\cut}.
+\]
+Consequently $\|\Delta m\|_{\mix}=o(1)$ under absolute discrepancy. Under relative discrepancy this holds on any submatrix induced by labels with $p_i\le q^{-1/8}/n$. These claims hold for each allowed profile.
+\end{lemma}
+\begin{proof}
+Pad by zeros. The second inequality is a nonoptimal form of the classical mixed Littlewood inequality \cite{littlewood}. Its short proof uses random signs on the first index and optimal signs on the second. For a signed sum $Z$ with coefficient norm $s$, $\E|Z|\ge(\E Z^2)^{3/2}/(\E Z^4)^{1/2}\ge s/\sqrt3$ by H\"older and the fourth moment expansion.
+
+Let $R$ be the maximum in the first inequality. For columns $j$ with maximum entry magnitude at least $\sqrt q$ times their norm $s_j$, choose one maximizing entry. Group those pairs of indices in batches of $\ell=\lfloor k/2\rfloor$. Each batch fits in a panel, so their magnitudes sum to $O(R/q)$ and those column norms sum to $O(R/q^{3/2})$. For the remaining columns take independent uniform $\ell$-sets of rows and columns. For one such column the retained sum of squares $Y$ has $\E Y=(\ell/n)s_j^2$ and
+\[
+ \E Y^2\le(\ell/n)\max_i|D_{ij}|^2\,s_j^2+(\ell/n)^2s_j^4
+ \le 2q^2s_j^4 .
+\]
+Thus $\E\sqrt Y\ge c_0\sqrt q\,s_j$ by the same interpolation, since $\ell/n\ge q/3$. Each column is selected with probability $\ell/n$, and the rectangle lies in the panel on the union. This proves the first inequality.
+
+On any allowed panel in the assertion, discrepancy on all subpanels is $O(L_0 q^2)$, with $L_0=1$ absolutely and $L_0=q^{-1/8}$ relatively by \eqref{single}. Include labels independently with probabilities $X\theta_i$. Truncate both series in Lemma~\ref{sample} at $J=O(\log(1/q))$ so the uniform and second-coefficient tails are $O(q^3)$. The resulting difference polynomial has sup norm $O(L_0q^2)$. Markov twice and polarization give cut norm $O(L_0q^2\log^4(1/q))$ for the panel's pair difference. Apply both inequalities. The result is $O(L_0\sqrt q\log^4(1/q))=o(1)$.
+\end{proof}
+The exponent $3/2$ in the deterministic comparison is necessary, as the all-ones matrix shows. Compare \cite[Theorem 1.5]{rv} for an upper estimate on the expected cut norm using this same column norm.
+
+
+\begin{lemma}[Transfer to a quadratic form]\label{pair}
+On a set $A_0$ suppose $\|\Delta m(t)\|_{\mix}=o(1)$ at $t=0,T$. There is $A\subseteq A_0$ with $\sum_{A_0\setminus A}(p_i+\widetilde p_i)=o(1)$ such that for each fixed allowed scalar load $t$ with the same mixed estimate,
+\begin{equation}\label{transfer-eq}
+  \sum_{i<j\in A} u_i(t)u_j(t)\Delta m_{ij}(t)=-\Delta Q(A)+o(1).
+\end{equation}
+The identity holds uniformly on further subsets of $A$. If the pair difference has cut norm $o(1)$ at $0$, then $\Delta Q(A_0)=o(1)$.
+\end{lemma}
+\begin{proof}
+Discard labels where $p_i+\widetilde p_i=0$, or $|\Delta d_i|+|\Delta p_i|/(p_i+\widetilde p_i)$ exceeds a threshold tending slowly to zero, using \eqref{single}. On the remainder, abbreviate $u_i=u_i(t)$ and $w=w_{ij}$. Direct inversion gives, also for different bounded loads on each endpoint,
+\begin{align}
+ (u_i u_j-w^2)m_{ij}&=w^2(s_i+s_j)-2B_{ij},\label{pairalg}\\
+ |m_{ij}|&\le C[(p_i+p_j)w^2+g_i g_j|w|].\label{pairbound}
+\end{align}
+The first expression inside the bound has bounded absolute sum. The second has bounded mixed norm by Cauchy--Schwarz and $\sum_j w_{ij}^2\le b^2$.
+Subtract \eqref{pairalg} to obtain
+\[
+ 2\Delta B_{ij}=\Delta(w^2)\widetilde f(\{i,j\},t)+E_{ij}(t),
+\quad
+ E_{ij}=w^2\Delta(s_i+s_j)-(u_i u_j-w^2)\Delta m_{ij}
+                 -\Delta(u_i u_j)\widetilde m_{ij}.
+\]
+The error has mixed norm $o(1)$ at both settings by the preceding estimates. The spectral theorem gives $\widetilde f(T)\le b\widetilde f(0)/(b+T)$ on each pair. Subtract and eliminate $\Delta(w^2)$ with bounded entrywise coefficients. Mixed norm respects entrywise domination, so $\|\Delta B\|_{\mix}=o(1)$. Since $\widetilde g_i/g_i=1+o(1)$ uniformly here, we get
+\[
+ \sum_j\sqrt{p_j A_j}=o(1),\qquad A_j=\sum_i p_i|\Delta w_{ij}|^2 .
+\]
+Discard columns with $A_j>p_j$ and their matching rows, losing $o(1)$ mass. On the rest $\sum_j A_j=o(1)$. By Cauchy--Schwarz,
+$\sum_{i,j\in A}(p_i+p_j)|\Delta(w_{ij}^2)|=o(1)$.
+
+Consequently $\Delta(w^2 f(\{i,j\},t))$ has absolute sum $o(1)$ on $A$. For the term $w^2\Delta f$, use \eqref{single} (or its implication at fixed $t$), the mixed bound on $\Delta m$ and bounded column norms of $(w_{ij}^2)$. Now subtract $u_i u_j m_{ij}=w^2 f(\{i,j\},t)-2B_{ij}$. The remaining term $\Delta(u_i u_j)\widetilde m_{ij}$ sums to $o(1)$ since the multiplier is a sum of two products of one-index factors with one uniformly small factor, and Lemma~\ref{sample} bounds the cut norm. Use symmetry for the half sum. The diagonal term in $\Delta Q$ is negligible by \eqref{single}. All estimates persist on subsets. Finally deleting $o(1)$ mass changes $Q$ by $o(1)$ by the operator bound.
+\end{proof}
+
+
+\section{Sharp upper bounds}\label{upper}
+\subsection{Absolute error}
+Use $A$ from Lemma~\ref{pair} on the full population, by Lemma~\ref{mixed}. Sample $\ell=xk$ labels from $[n]$ with thinning $\theta_i=d_i/b$ on $A$, zero elsewhere, at load zero. By Lemma~\ref{sample} and \eqref{transfer-eq},
+\[
+ q^{-2}\E\Delta f
+ =xq^{-1}\sum_i\theta_i\Delta s_i
+   -(x^2-x/k)\frac{n}{n-1}\frac{\Delta Q_{\mathrm{id}}}{b^2}+o(1)
+\]
+uniformly on the grid in \eqref{dk}. Its magnitude is at most $c+o(1)$. The unknown linear term is important. For the same grid,
+\begin{equation}\label{minimax}
+ \min_{\lambda\in\R}\max_x|x^2-\lambda x|=d_k .
+\end{equation}
+Indeed an error bound $e$ implies $\lambda\ge1-e$ at $1$, and $\lambda x-x^2\le e$ then requires $x(1-x)\le e(1+x)$. Conversely $\lambda=1-d_k$ works, using $x^2\le x$ for the other side. Maximizing on the interval gives $x=\sqrt2-1$ for the limiting grid. Thus
+\[
+                     |\Delta Q_{\mathrm{id}}|\le cb^2/d+o(1).
+\]
+
+\subsection{Relative error}
+Now take $\eps/q\to c$. For any allowed fixed scalar loads $0,T$ put
+\[
+ U_i=\Delta p_i/q,\qquad V_i=-p_i\Delta d_i/q,\qquad
+ W_i(t)=U_i+V_i/u_i(t).
+\]
+Each is $O(p_i)$, by \eqref{single}, and
+\begin{equation}\label{W}
+ \frac{u_i(t)\Delta s_i(t)}q=W_i(t)+O(qp_i),
+ \qquad |W_i(t)|\le(c+o(1))p_i,\qquad \sum_i U_i=0.
+\end{equation}
+For an index set as subscript we mean summation, writing $P_A=\sum_{i\in A}p_i$.
+
+Choose $M$ between $q^{-1/16}$ and $q^{-1/8}$ so the set $E=\{i:p_i>M/n\}$ has size $N$ with $MN/n=o(1)$. This is possible since the integral of $M|\{i:p_i>M/n\}|/n$ against $d\log M$ is at most one. The point of $E$ is to separate signals which could individually dominate the responses.
+
+\paragraph{Internal terms.}
+On $E$ we have
+\begin{equation}\label{heavy}
+      \|(\Delta m)_{EE}\|_{\cut}=O(N/n+\sqrt q),\qquad \Delta Q(E)=o(1)
+\end{equation}
+at either load. For $N\ge2$, sample $m_*=\min(k,N)$ from $E$, with an arbitrary nonnegative mask and common thinning factor giving rate $x=\min(m_*/N,\sqrt q)$. Expected discrepancy and singleton difference are $O(qx)$ by the gain bound and \eqref{single}. The pair weight is at least $x^2/2$. Lemma~\ref{sample} through order two and polarization give $O(q/x+x)$, as claimed. Use Lemmas~\ref{mixed} (the cut comparison) and~\ref{pair}. For $N<2$ the conclusions are immediate.
+
+On $E^c$, use Lemmas~\ref{mixed} and \ref{pair} to get a set $A$. Remove also $j\in A$ for which some $i\in E$ has $|w_{ij}|$ or $|\widetilde w_{ij}|$ above $\tau$, with $\tau\to0$ sufficiently slowly. This removes at most $2b^2N/\tau^2$ labels, of total mass $o(1)$ since $MN/n=o(1)$. Keep the notation $A$ for the result. Define
+\[
+ C_A=\Delta Q(A),\qquad C_i=2\sum_{j\in A}\Delta B_{ij},
+ \qquad R_i=\sum_{j\in A}\Delta(w_{ij}^2)\quad (i\in E).
+\]
+We have $\sum_{i\in E}|C_i|\le4b$ by the operator bound with a sign mask. Also
+\begin{equation}\label{split}
+ \Delta Q_{\mathrm{id}}=C_A+\sum_{i\in E}C_i+o(1),\quad
+ P_A+P_E=1+o(1),\quad U_A+U_E=o(1).
+\end{equation}
+
+Sample $k$ labels in $E^c$, at load $l\in\{0,T\}$, thinned by $u_j(l)/(b+l)$ on $A$ and zero elsewhere. Then
+\begin{equation}\label{light}
+       |W_A(l)-h C_A/(b+l)|\le cP_A+o(1).
+\end{equation}
+Indeed the rate is $q(1+o(1))$, the pair weight $q^2(h+o(1))$, and the expected first response is $qP_A/(b+l)+o(q)$ by Lemma~\ref{sample}. Pointwise $\max(f,\widetilde f)\le f/(1-\eps)$. Apply \eqref{W} and \eqref{transfer-eq} to the expected discrepancy and divide by $q^2/(b+l)$. If $E$ is empty this already gives the bound $2bc/h+o(1)$ at $l=0$, in particular for $p_i\le C/n$.
+
+\paragraph{Cross terms.}
+For each allowed combination of fixed loads $t$ on $E$, $l$ on $E^c$, with $t,l\in\{0,T\}$, we claim
+\begin{equation}\label{cross}
+ \left|W_i(t)+\frac{h}{b+l}\left(\frac{p_i R_i}{u_i(t)}-C_i\right)\right|
+ \le cp_i+e_i,\qquad i\in E,\quad e_i\ge0,\quad \sum_{i\in E}e_i=o(1).
+\end{equation}
+The term $R_i$ is the change in the squared strength of couplings to $A$. It can be of order one at a single label even for almost indistinguishable measurements.
+
+
+First, for any $0\le\eta_i\le1$ on $E$, the identity \eqref{pairalg} yields
+\begin{equation}\label{crosscalc}
+ \sum_{i\in E,j\in A}\eta_i u_j(l)\Delta m_{ij}
+  =\sum_{i\in E}\eta_i\left[\frac{p_iR_i}{u_i(t)^2}-\frac{C_i}{u_i(t)}\right]+o(1).
+\end{equation}
+To see this, use $u_i u_j m_{ij}=w^2(s_i+s_j+m_{ij})-2B_{ij}$. On the cross rectangle $\sum p_jw^2\le b^2MN/n=o(1)$ and $\sum w^2|m_{ij}|=O(\tau)$ by \eqref{pairbound}, $\sum (p_i+p_j)w^2\le2b^2$ and $2g_i g_j\le p_i+p_j$. The same holds for the second model. Replacing the second model's $u$ by the first on the left costs $O(q)$ in the sum by separability and the cut bound on $\widetilde m$ (all retained labels have positive mass). In $w^2s_i$ use \eqref{single}. This proves \eqref{crosscalc}.
+
+Assume $N>0$. Take $L\to\infty$ so slowly that $L(N/n+\sqrt q)\to0$. Sample $s=\lceil q L N\rceil$ labels from $E$, thinned by $\eta_i$, and $k-s$ from $E^c$, thinned as for \eqref{light}. Eventually $1\le s\le\min(N,k-1)$ since $0\le s-1<k L N/n=o(k)$ and $k\ge2$. Write
+\[
+              x=s/N\ge qL,\qquad y=(k-s)/(n-N)=q(h+o(1)).
+\]
+Divide the expected difference by $qx$. The terms involving only $E^c$ are $O(q^2)$ before division. If $s=1$ there are no internal pairs from $E$, and the remainder $O(y^3+xy^2)$ is negligible. Otherwise $x\le2qL$, the internal pair difference is $O(x^2(N/n+\sqrt q))$ by \eqref{heavy}, and the remainder $O((qL)^3)$ is negligible too. The expected first response divided by $x$ is $\sum_{i\in E}\eta_i p_i/u_i(t)+o(1)$ by the same expansion with bounded pair coefficients. Thus by \eqref{W} and \eqref{crosscalc},
+\[
+ \left|\sum_{i\in E}\frac{\eta_i}{u_i(t)}
+  \left[W_i(t)+\frac{h}{b+l}\left(\frac{p_i R_i}{u_i(t)}-C_i\right)\right]\right|
+  \le c\sum_{i\in E}\frac{\eta_i p_i}{u_i(t)}+o(1).
+\]
+Use indicators of the two sets of violations (above and below) to obtain \eqref{cross}.
+
+\paragraph{Eliminating the unknowns.}
+Use $(t,l)=(0,0)$ and $(T,l_1)$, where $l_1=T$ for common loads, and $l_1=0$ for independent loads. Multiply \eqref{cross} by $(b+l)u_i(t)$ and subtract the signed expressions to eliminate $R_i$. With $B_1=b+l_1$ this gives
+\[
+ hT C_i\le B_1 T U_i+(B_1-b)d_i W_i(0)
+      +c p_i[B_1(d_i+T)+b d_i]+(2b+T)^2(e_i^{(0)}+e_i^{(1)}).
+\]
+Consequently $h\sum_E C_i\le B_1[U_E+c(2b+T)P_E/T]+o(1)$ by \eqref{W}. From the two singleton tests,
+\[
+ |V_i|\le (2c+o(1))p_i\,d_i(d_i+T)/T.
+\]
+At $l=l_1$, \eqref{light} gives
+\[
+ h C_A\le B_1\left[U_A+cP_A+
+       (2c+o(1))P_A\,\frac{b(b+T)}{T(b+l_1)}\right]+o(1).
+\]
+For $l_1=T$ the desired constant follows immediately from \eqref{split}. For $l_1=0$ use instead $h C_A\le 2bcP_A+o(1)$ and $|U_E|\le (c+2cb/T)P_E+o(1)$ by \eqref{W} at $T$. Take the upper limit first and then $T\to\infty$, giving $2bc/h$. All inequalities bound the opposite sign as well. For all common loads, minimize $T+3b+2b^2/T$ at $T=\sqrt2\,b$. The excess over the minimum is $(T-\sqrt2\,b)^2/T$.
+
+Finally the spectral theorem puts each $(Q_{\mathrm{id}},Q_\phi)$ in the compact convex hull of the graph of $\phi$. The maximum defining $G_\phi$ is attained and continuous in $D$ by compactness from above and mixing the two measures from below for $D>0$. This proves all the claimed upper bounds.
+
+
+\section{Matching examples}
+\subsection{Realizing an entire curve}\label{construction}
+We prove the lower bounds of Theorem~\ref{critical} even for independent loads. Let $e_k=d_k$ for absolute error, $e_k=h_k/2$ for relative error, and $\lambda_k=1-e_k$. Take any pair of laws supported on at most three points each in $[a,b]$, with means $\mu_\pm$ and difference $\delta=\mu_+-\mu_-$ such that
+\[
+            \lim_{n\to\infty} e_{k(n)}|\delta|< c b^{2-\alpha}
+\]
+where the limit is along the given sequence. This suffices by the planar convex hull theorem and continuity in $D$. Realize these as the spectral laws of $3\times3$ matrices $J_\pm$ at the first unit vector $e_0$, by completing the row of square roots of probabilities to an orthogonal matrix (pad with zero weights).
+
+Let $m=\lfloor\sqrt{nk}\rfloor$. Partition into three groups of sizes $n-2m,m,m$ and put their normalized indicators in the columns of $U$. Set
+\[
+ D_\pm=b-q(b-a)\mp\lambda_k q\delta/2,\qquad
+ H_\pm=D_\pm I+U(J_\pm-D_\pm I)U\tr,\qquad g=Ue_0 .
+\]
+The $D_\pm$ are in the band for large $n$. The prescribed full laws are exact and $\max p_i=(1+o(1))/n$. The two smaller groups can carry almost arbitrary spectral information although their fraction of coordinates vanishes.
+
+For an arbitrary query put $y_i=b/(b+z_i)$ on queried first-group labels and pad the list with zeros to length $k$. Write $s=k^{-1}\sum y_i$ and $v=k^{-1}\sum y_i^2$. Uniformly in all queries,
+\begin{align}
+ f_\pm&=(q/b)s(1+O(\sqrt q)),\label{leading}\\
+ f_+-f_-&=(q^2\delta/b^2)(\lambda_k v-s^2)+O(q^{5/2}s).\label{gap}
+\end{align}
+Indeed write $W=(D_\pm I+Z_S)^{-1/2}U_S$ with $Z_S=\diag z_S$. It has orthogonal columns and $\|W\|_{\op}^2=O(k/m)=O(\sqrt q)$. For $r_\pm=\|We_0\|^2$ the inverse expansion gives
+\[
+ f_\pm=r_\pm-(\mu_\pm-D_\pm)r_\pm^2+O(\sqrt q\,r_\pm^2).
+\]
+For the remainder, the norm squared of $W(J_\pm-D_\pm I)W\tr We_0$ is $O(\sqrt q\,r_\pm^2)$ and the remaining inverse is bounded. Directly summing reciprocal differences gives $r_\pm=(q/b)s(1+O(\sqrt q))$ and $r_+-r_-=(\lambda_k q^2\delta/b^2)v(1+O(\sqrt q))$. This proves \eqref{leading}--\eqref{gap}.
+
+For absolute error, $\lambda_k v-s^2$ is convex in each $y_i$ separately since $\lambda_k\ge1/k$. Its maximum is attained at a Boolean vector and is at most $e_k$ by \eqref{minimax}. For the other sign $s^2-\lambda_k v\le e_k s^2$ by $v\ge s^2$. For relative error with $s>0$ we have
+\[
+ \lambda_k v/s-s\le(\lambda_k-1/k)\max_i y_i\le e_k,\qquad
+ s-\lambda_k v/s\le e_k s.
+\]
+At $s=0$ both readings vanish. Thus the strict margin ensures admissibility. This finishes Theorem~\ref{critical}. The construction spreads the first vector over almost all sensors. Taking three equal groups instead would change the leading constants.
+
+\paragraph{A prediction for residual variance.}
+For $\phi(x)=1/x$ write $D_0=\min(D,b-a)$ and $u=\max(a,\sqrt{ab}-D_0)$. Then
+\begin{equation}\label{inverse}
+             G_{1/x}(D)=\frac{a+b-u}{ab}-\frac1{u+D_0}.
+\end{equation}
+For a given mean the chord between endpoints gives the largest reciprocal average, attained by an endpoint law. Jensen gives the smallest, attained by a point mass. Given the first mean $w$, use second mean $\min(w+D_0,b)$. The resulting gap decreases for $w>b-D_0$, and differentiation on the remaining interval gives $u$. For Gaussian prediction this is also the diameter of the full conditional variance at fixed prior variance. On $[1,4]$ it rises from $1/4$ at $D=0$ to $3/4$ at $D=3$.
+
+
+\subsection{Why a common load costs more}\label{stars}
+Take $a<m<b$, $\gamma,\delta>0$ small enough that $m\gamma+\delta/2<\min(m-a,b-m)$. Let $u$ be the normalized all-ones vector on $n-1$ leaves and $p=1/(1+\gamma^2)$. For a constant $v\ge0$ use
+\[
+  g=\sqrt p\binom{1}{\gamma u},\qquad
+  H_\pm=\begin{pmatrix} d_\pm&\xi_\pm u\tr\\\xi_\pm u&mI\end{pmatrix},
+ \quad \xi_\pm=m\gamma\pm\delta/2,\quad
+ d_\pm=m\mp q h_k\gamma\delta v.
+\]
+The matrices lie in the band eventually, by the two-dimensional compression. Then $\Delta Q_{\mathrm{id}}\to 2p\gamma\delta$. Without the center there is no discrepancy. With the center and $\ell$ leaves at common load $t$, put $r=\ell/(n-1)$ and $x=\ell/(k-1)$. Direct inversion gives
+\[
+ f_\pm=p\,\frac{m+t+\gamma^2 r(d_\pm+t)-2\gamma \xi_\pm r}
+                    {(d_\pm+t)(m+t)-\xi_\pm^2 r}.
+\]
+Consequently
+\begin{equation}\label{star}
+ \frac{f_+-f_-}{q\max(f_+,f_-)}
+ =2h_k\gamma\delta\left(\frac{v}{m+t}-\frac{xt}{(m+t)^2}\right)+O(q)
+\end{equation}
+uniformly in $x,t\ge0$ with $x\le1$. To check uniformity, divide by $p/(m+t)$ before expanding. The normalized denominators equal $1+O(q)$, $1/(m+t)\le1/m$, $r=xq h_k+O(q^2)$ and $\xi_+^2-\xi_-^2=2m\gamma\delta$.
+
+At $t=0,T$ choose $v=mT/((m+T)(2m+T))$. The maximum absolute bracket in \eqref{star} is $v/m$ by testing the endpoints $x=0,1$. For the whole scalar sweep, put $y=m/(m+t)$. At the same endpoints the bracket times $m$ is $vy$ or $y^2-(1-v)y$. Its maximum magnitude for $0\le v\le1$ is $\max(v,(1-v)^2/4)$. Take $v=3-2\sqrt2$ to balance the two.
+
+For either choice, fix $0<\eta<1$ and put $\gamma=\delta=\sqrt{(1-\eta)cm/(2hv)}$. For fixed $m$ the band constraint holds for all sufficiently small $c>0$, and for each such $c$ the examples are admissible eventually. The limiting first-moment gap divided by $c$ is $p(1-\eta)m/(hv)$. Let $c\downarrow0$, then $\eta\downarrow0$ and $m\uparrow b$. This proves sharpness in Theorem~\ref{slope}. In particular the factor separating a scalar sweep from arbitrary loads cannot be explained by the number of available readings alone.
+
+
+\paragraph{Finite examples.}
+For the star with $k=R^2$, $n=R^8$, $m=4-1/R$ and $\gamma=\delta=1/(10R)$, take the optimizing $v$ for each pair of common settings in turn. At $R=32$ the first-moment difference divided by the worst relative discrepancy normalized by $q$ is $44.45$ for $0,1$ and $23.15$ for $0,4\sqrt2$ in the accompanying check. For the same first pair of models the next section's two-round rule gives $4.38$. These numbers describe particular examples. The upper limits in Theorem~\ref{slope} concern a supremum and an ordered pair of limits.
+
+\input{design}
+
+\section{Two settings at higher orders}\label{diffuse}
+The two settings are $0,T$, fixed. Define the off-diagonal row energy of $H$ to be
+\[
+              \omega(H)=\max_i\sum_{j\ne i}H_{ij}^2 .
+\]
+Here the signal need not be spread out. A condition on the matrix and a condition on the signal play different roles.
+
+\begin{theorem}\label{allorders}
+Fix $r\ge1$ with $k\ge r$ (here $k=1$ is also allowed for $r=1$), and let $\eps=o(q^{r-\alpha})$. If $\omega(H)+\omega(\widetilde H)\to0$, then
+\[
+            \Delta Q_{x^j}\longrightarrow0\qquad (0\le j<r).
+\]
+Thus the limiting upper bound on $|\Delta Q_\phi|$ is $2E_{r-1}(\phi)$ for every continuous real $\phi$, where $E_m$ denotes the best uniform degree-$m$ approximation error. It is attained by sequences satisfying the row condition if $k=r$ eventually or $\eps/q^{r+1-\alpha}\to\infty$.
+\end{theorem}
+
+\begin{proof}
+Put $D=\diag d$, $D_t=D+tI$, $K=H-D$. For any bounded diagonal $X$, define the homogeneous polynomial
+\[
+          P_j(X)=g\tr X(KX)^{j-1}g .
+\]
+All uniformities involving bounded arguments below hold on any fixed bounded ball. For fixed $j$ and $t$ we first show
+\begin{equation}\label{walks}
+  \frac1{j!}\sum_{i_1,\ldots,i_j} M_j(i_1,\ldots,i_j;t)
+           \prod_{\ell=1}^j X_{i_\ell i_\ell}
+          =(-1)^{j-1}P_j(XD_t^{-1})+o(1).
+\end{equation}
+
+Use the series of Lemma~\ref{sample}, first through any fixed length. Its order-$j$ coefficient counts walks with exactly $j$ different labels, each weighted once by $X$. Split each step into a diagonal hold or a move using $-K/(b+t)$. Compress the holds. We justify deleting all remaining walks with a repeated label, \emph{in signed sum}. For a fixed equality pattern on the compressed positions put the mask on one representative per class. Enforce distinctness across classes by finite inclusion-exclusion. For each resulting sum with a repeat, reserve one required equality between positions separated by at least two moves (a consecutive equality gives zero). All other required equalities can be imposed by independent diagonal sign matrices, putting the same random signs at the two positions of each constraint and averaging their product. Condition on those signs in the matrix product. The reserved equality replaces the segment between the positions by its diagonal part. Each such diagonal entry is bounded by $C\omega(H)$, since the segment starts and ends with $K$ up to bounded diagonal factors, and all intermediate factors have bounded operator norm. The outer products cost a constant for a fixed length. This proves the deletion estimate, even when equality constraints cross.
+
+The remaining compressed walks have $j$ visits and $j-1$ moves. Drop their distinctness constraint by the same argument. Summing diagonal holds at each visit gives the geometric factor $(b+t)/(d_i+t)$. The initial $1/(b+t)$ and the move denominators then give \eqref{walks}. To pass from fixed length to the whole series use \eqref{mark} and polarization on the left. On the unrestricted $j$-visit side the tails are summable in operator norm, since each hold contracts by at most $\rho$ and the number of placements grows polynomially at fixed $j$. This proves \eqref{walks}.
+
+
+For brevity denote the second model by primes. Corollary~\ref{cutextract} and \eqref{walks} with input $XD_t$ give
+\[
+     P_j(X)=P'_j(R_t X)+o(1),\qquad
+     R_t=D_t(D'_t)^{-1}\quad (1\le j\le r).
+\]
+Both ratios and their inverses are bounded. Put $\beta=R_T R_0^{-1}$. By using $R_0^{-1}X$ as input, then $R_0^{-1}\beta X$, we obtain
+\begin{equation}\label{beta}
+           P'_j(X)=P'_j(\beta X)+o(1)=P'_j(\beta^2X)+o(1).
+\end{equation}
+This identity alone only compares scaled polynomials. Odd lengths give more information.
+
+Suppose $X$ is positive diagonal and uniformly bounded above and away from zero. By induction on $s$ with $2s+1\le r$, we claim
+\begin{equation}\label{unscale}
+         \|(\beta-I)(K'X)^s g'\|_2=o(1).
+\end{equation}
+Indeed in $P'_{2s+1}(\beta^\ell X)$ for $\ell=0,1,2$ replace all factors $\beta^\ell X$ except the center by $X$, starting at each end and working inwards. At distance $u<s$ from an end, the error is bounded by a constant times $\|(\beta-I)(K'X)^u g'\|_2$, using symmetry on the left and bounded factors on the other side. This costs $o(1)$ by induction, with no replacements at $s=0$. The second difference in \eqref{beta} is now
+\[
+         \|X^{1/2}(\beta-I)(K'X)^s g'\|_2^2=o(1),
+\]
+proving \eqref{unscale}. The same argument for any $j\le r$ replaces \emph{every} factor in $P'_j(R_0X)$ by $X$, since the nearer end is at distance at most $\lfloor(j-1)/2\rfloor$ and
+\[
+   \beta_{ii}-1=\frac{T(d'_i-d_i)}{d_i(d'_i+T)}.
+\]
+Thus $P_j(X)=P'_j(X)+o(1)$. We may even replace $X$ on the right by any bounded diagonal $X'$ with $|X'_{ii}-X_{ii}|\le C|d_i-d'_i|$ by the same replacement starting with $P'_j(X')$.
+
+For small real $z$ set $X=(I-zD)^{-1}$ and $X'=(I-zD')^{-1}$. Expand
+\[
+ g\tr(I-zH)^{-1}g=\sum_{j=1}^r z^{j-1} P_j(X)+O(|z|^r)
+\]
+by factoring out $I-zD$. The remainder is uniform, as is its counterpart in the other model. Hence the polynomial $\sum_{u=0}^{r-1}z^u\Delta Q_{x^u}$ is $o(1)+O(|z|^r)$ for each small fixed $z$. Every subsequential coefficient limit exists on a further subsequence by boundedness, and the limiting polynomial must vanish to order $r$. This proves moment convergence. Apply a best approximating polynomial and bound both remainders by $E_{r-1}$.
+
+
+For completeness the lower construction of \cite[Section 7]{previous} satisfies the extra hypothesis. If $E_{r-1}>0$, take $r+1$ ordered alternation points $x_i$ and normalize weights
+$w_i\propto1/|\prod_{j\ne i}(x_i-x_j)|$ to sum to one. The alternating sign function $\sigma_i=\pm1$ at the points, matching the residual, is orthogonal in these weights to every degree below $r$ by Lagrange interpolation. Multiplication by $x$ in the orthonormal polynomial basis is tridiagonal $J$ by symmetry and degree, with endpoint basis functions $1,\sigma$ (choosing the final sign). The spectral laws of $u_\pm=(e_0\pm e_r)/\sqrt2$ have weights $w_i(1\pm\sigma_i)$. Their gap for $\phi$ is $2E_{r-1}$.
+
+Use $r+1$ disjoint groups of size $\lfloor n/(r+1)\rfloor$, normalized indicators $U$, and
+$H=c_0I+U(J-c_0I)U\tr$, $g_\pm=Uu_\pm$, $c_0=(a+b)/2$. Every off-diagonal row energy is $O_r(b^2/n)$ by the row norms of $U$. With $k=r$ any queried set misses a group, so no cross term connects the endpoints. In general $W=(c_0I+Z_S)^{-1/2}U_S$ has squared norm $O(q)$. In the local inverse series in $W(J-c_0I)W\tr$, the first $r$ terms agree as each factor moves at most one group. The tail is $O(q^r)\|Wu_\pm\|^2$ and $f_\pm\ge\|Wu_\pm\|^2/(1+O(q))$, with identical norms of order at most $O(\sqrt q)$. These give the claimed attainability for both error conventions, even at independent loads.
+\end{proof}
+
+\paragraph{A further result without the row condition.}
+The separate proof in \texttt{third-order.md} gives the upper conclusion of Theorem~\ref{allorders} through $r=3$ for arbitrary systems. In that argument pair measurements recover squared couplings weighted by the direct signal. To control the effect of hidden outputs, one needs a different weighting. Random signs depending on a third label, followed by truncation and a rank-two estimate, supply the change of weights. This supplement is a proposed proof with a separate review record.
+
+
+\input{finite}
+\input{connected}
+
+\section{Computing the answer and reading the limits}
+The mapping from panel error to allowed mean difference is the inverse problem in this paper. The remaining scalar problem has a simple classical dual form,
+\begin{equation}\label{dual}
+ G_\phi(D)=\min_{\lambda\in\R}
+       \left\{\osc_{[a,b]}(\phi(x)-\lambda x)+D|\lambda|\right\}.
+\end{equation}
+Indeed let $C$ be the convex hull of the graph minus itself (Minkowski difference). Add the horizontal segment $[-D,D]\times\{0\}$. The upper boundary of this compact convex set at horizontal coordinate zero is $G_\phi(D)$. A supporting line of finite slope exists there since zero is interior to the horizontal projection. The intercept of a supporting line of slope $\lambda$ above the set is precisely the expression in braces. This also proves the formula at $D=0$, where optimizing the constant term of an affine approximant gives half the oscillation.
+
+Hence the curve is nondecreasing, concave, constant beyond $b-a$, and changes by at most $2\|\phi-\psi\|_\infty$ when $\phi$ is replaced by $\psi$. For piecewise linear input on $m$ knots only the knot values matter. The dual is a linear program with upper and lower intercepts, a slope, and a variable bounding its absolute value, with $2m+2$ inequalities. Linear interpolation on mesh width $\delta$ changes the answer for a continuous input by at most twice its modulus of continuity at $\delta$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.44cm,y=3.65cm, font=\small]
+\begin{scope}
+ \fill[sea!9] (1,1)--(4,.25) -- plot[domain=4:1,samples=70] (\x,{1/\x}) --cycle;
+ \draw[->,ink] (.82,.15)--(4.25,.15);
+ \draw[->,ink] (.82,.15)--(.82,1.12);
+ \foreach \y/\l in {.25/0.25,.5/0.50,1/1.00} \node[anchor=east] at (.82,\y){\l};
+ \foreach \z in {1,2,3,4} \draw (\z,.15)--++(0,-.018) node[below]{\z};
+ \draw[sea,thick] plot[domain=1:4,samples=70] (\x,{1/\x});
+ \draw[ink,thick] (1,1)--(4,.25);
+ \draw[densely dashed,gray] (1,1)--(2,1);
+ \draw[<->,warm,thick] (2,.5)--(2,1) node[pos=.56,right]{$1/2$};
+ \foreach \x/\y in {1/1,2/.5} \fill[warm] (\x,\y) circle (1.8pt);
+ \node[anchor=west,sea] at (2.12,.96) {$D=1$};
+ \node[anchor=west,ink] at (.82,1.24){\textbf{Feasible means and gains}};
+ \node at (2.5,-.085) {First moment};
+\end{scope}
+\begin{scope}[xshift=7.15cm]
+ \draw[->,ink] (0,.15)--(3.4,.15);
+ \draw[->,ink] (0,.15)--(0,1.12);
+ \foreach \z in {0,1,2,3} \draw (\z,.15)--++(0,-.018) node[below]{\z};
+ \foreach \y/\l in {.25/0.25,.5/0.50,.75/0.75} {
+  \draw[black!15] (0,\y)--(3.17,\y);
+  \node[anchor=east] at (0,\y){\l};
+ }
+ \draw[sea,very thick] (0,.25)--(1,.5) -- plot[domain=1:3,samples=50] (\x,{1-1/(1+\x)})--(3.2,.75);
+ \fill[warm] (1,.5) circle (1.8pt);
+ \node[anchor=west,ink] at (-.18,1.24){\textbf{Worst full gain difference}};
+ \node at (1.6,-.085) {Allowed mean difference $D$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\noindent\small For $\phi(x)=1/x$ on $[1,4]$ the region between the chord and the reciprocal graph is the feasible hull. At $D=1$ the laws concentrated at $1$ and at $2$ attain a gap of $1/2$. The right panel shows \eqref{inverse}, including the positive intercept when means agree.\normalsize
+
+
+\paragraph{What the comparisons establish.}
+One-port network identification with tunable loads already features the Schur response and the off state \cite{vna}. Fisher-information design for a related physical model is studied in \cite{vna4}. We assume real positive definite systems, adversarial error bars, all small panels and a worst-case spectral target. No engineering performance guarantee for a general complex network follows. The spectral hull calculation belongs to moment duality \cite{wu}, and the masked walks have antecedents in matrix sampling \cite{khetan} and motif counting \cite{klusowski}. Approximation from noisy global moments \cite{cheb} starts with data of a different kind. Our main work is proving the sharp amount of global moment information contained in noisy \emph{local} inverse quadratic forms, with matched examples under the same observation constraint.
+
+\paragraph{Open problems.}
+For unrestricted common loads, determine the finite-$c$ curve even for the first moment. The star argument obtains its best ratio by going close to a spectral endpoint while the perturbation shrinks. It does not certify equality for every $c$. Can a fixed bounded interval of available positive loads achieve Theorem~\ref{adapt} with two rounds? For $r\ge4$ can the row assumption in Theorem~\ref{allorders} be deleted with two fixed loads? Is the list length in Theorem~\ref{loadlist} necessary for near-linear stability at those orders? Finally, how many panels suffice if one can give up the sharp constant? Our results compare settings, with all panels of size at most $k$ available.
+
+\begin{thebibliography}{12}\small\raggedright
+\bibitem{previous} Mathematics research project. \emph{What small response tests determine}. 26 December 2026. \href{https://github.com/blakestone-x/math/tree/e8c7b6929b6b7f6de3288861a195daefd85c935e/Linear-Algebra/Rooted-Response-Recovery-20261226}{Manuscript and questions}, Section 7 and \texttt{extensions.md}.
+\bibitem{wu} Y. Wu and P. Yang. Polynomial methods in statistical inference. Theory and practice. \arx{2104.07317v2}, equation (2.9) and Theorem 2.2.1.
+\bibitem{owen} G. Owen. Multilinear extensions of games. \emph{Management Science} 18 (1972), 64--79. \doi{10.1287/mnsc.18.5.64}.
+\bibitem{littlewood} D. Pellegrino. The optimal constants of the mixed $(\ell_1,\ell_2)$-Littlewood inequality. \arx{1501.00965}. \doi{10.1016/j.jnt.2015.08.007}.
+\bibitem{rv} M. Rudelson and R. Vershynin. Sampling from large matrices. An approach through geometric functional analysis. \arx{math/0503442}.
+\bibitem{vna} P. del Hougne. Virtual VNA. Minimal-ambiguity scattering matrix estimation with a fixed set of \textquotedblleft virtual\textquotedblright{} load-tunable ports. \arx{2403.08074}. \doi{10.1109/TIM.2025.3551897}.
+\bibitem{vna4} M. R\"as\"anen et al. Virtual VNA 4.0. DUT-aware multiport antenna characterization with a tunable load network and Fisher-information-based measurement design. \arx{2612.08415}.
+\bibitem{khetan} A. Khetan and S. Oh. Spectrum estimation from a few entries. \arx{1703.06327}.
+\bibitem{klusowski} J. M. Klusowski and Y. Wu. Counting motifs with graph sampling. \arx{1802.07773}.
+\bibitem{rossi} R. Rossi. Determinant diagrammatic Monte Carlo in the thermodynamic limit. \arx{1612.05184v2}, equation (1).
+\bibitem{fast} F. \v Simkovic IV and M. Ferrero. Fast principal minor algorithms for quantum many body systems. \arx{2104.07638}, Section V.
+\bibitem{pisier} G. Pisier. Grothendieck's theorem, past and present. \arx{1101.4195v3}, Theorem 1.1.
+\bibitem{cheb} C. Musco, C. Musco, L. Rosenblatt and A. V. Singh. Sharper bounds for Chebyshev moment matching, with applications. \arx{2408.12385}.
+\end{thebibliography}
+\end{document}

@@ -1,5 +1,9 @@
 # Proof fleet scoreboard
 
+## [How accurate must local measurements be? · 26 December 2026](Linear-Algebra/Rooted-Response-Accuracy-20261226/README.md)
+
+**Proposed proofs, partial Lean verification.** Sharp two-setting rates for bounded panels, optimal two-round relative accuracy and a fixed-load theorem at every order. [Ten Lean theorems](Linear-Algebra/Rooted-Response-Accuracy-20261226/formal/README.md), [648 determinant kernels](Linear-Algebra/Rooted-Response-Accuracy-20261226/determinant.txt) and [independent internal review](Linear-Algebra/Rooted-Response-Accuracy-20261226/verification.md). Full proofs and priority await external review. Two fixed settings at arbitrary order without a row condition remain open.
+
 ## [Sharp stability in positive super-resolution · 26 December 2026](Analysis/Morgenshtern-Candes-Sharp-Positive-Superresolution-20261226/README.md)
 
 [Proposed proofs](Analysis/Morgenshtern-Candes-Sharp-Positive-Superresolution-20261226/paper.pdf) remove target separation in the one-dimensional Fejér estimate of Morgenshtern and give sharp spatial noise exponents 2r for positive residual minimization and 2r−1 for the full class modulus of Morgenshtern and Candès. Includes failure at limiting density, higher-dimensional and transport bounds, [internal audits and reproduction](Analysis/Morgenshtern-Candes-Sharp-Positive-Superresolution-20261226/HANDOFF.md). Priority remains open, especially the comparison with Qiao and Pal. The Lean check is partial.

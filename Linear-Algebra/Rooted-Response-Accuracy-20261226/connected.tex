@@ -1,0 +1,91 @@
+\section{A fixed list of loads at every order}\label{connected}
+There is another way around missing information about the diagonal. It works at every order on arbitrary systems, at the price of a longer list of settings. We use a connected determinant expansion. The underlying subtraction of disconnected contributions is classical in diagrammatic Monte Carlo \cite[Eq.~(1)]{rossi}, including formulations by subset convolution \cite[Section V]{fast}. The key points here are a degree bound in the load and a dimension-independent estimate when only signed sums of the input errors are small.
+
+\begin{theorem}[Fixed-load stability]\label{loadlist}
+Fix $r\ge1$ and any $r+1$ distinct nonnegative scalar loads. Suppose $r\le k\le n$ and $\eta=\eps/q^{r-\alpha}\le1/2$, with $L_\eta$ as in Section~\ref{finite}. For these fixed settings, without a row or signal condition,
+\[
+   \max_{0\le j<r}|\Delta Q_{x^j}|
+        \le C\eta L_\eta^{2(r-\alpha)}.
+\]
+Here and below a zero tolerance gives a zero right side. The constant depends only on the band, $r$ and the chosen loads. Thus for every continuous real $\phi$,
+\[
+        \calD_\phi(\eps)\le2E_{r-1}(\phi)
+                            + C_\phi\eta L_\eta^{2(r-\alpha)}.
+\]
+For $q\to0$, $\eta\to0$ the limiting upper bound is sharp if $k=r$ eventually or $\eps/q^{r+1-\alpha}\to\infty$.
+\end{theorem}
+In particular three fixed settings restore a linear first-moment bound for bounded $k$ under absolute error. The two-setting obstruction in \eqref{sharpfinite} rules out a uniform linear bound there with $0,T$ alone. The previous scalar-sweep argument \cite{previous} obtains similar rates using a continuum of loads or convergence with accuracy-dependent loads. The present comparison uses polynomials of degree at most $r$ even when the panel size is much larger.
+
+\subsection{Subtracting components}
+Use the disjoint subset convolution
+\[
+          (A*B)_U=\sum_{W\subseteq U} A_W B_{U\setminus W}.
+\]
+Its identity is one at the empty set and zero elsewhere. An array with value one at the empty set has a unique inverse by induction. Define
+\[
+ P_U(t)=\det(H_{UU}+tI)\det(\widetilde H_{UU}+tI),\qquad
+ F=(P\cdot\Delta f)*P^{*-1},
+\]
+where the dot is pointwise multiplication and $P_\varnothing=1$. The product $P_U\Delta f(U,t)$ is polynomial by the adjugate formula. Thus $F_U$ is polynomial as well. This is an identity for comparing models. Computing $P$ from the reported gains is not required.
+
+
+\begin{lemma}\label{anchored}
+Let $u=|U|$. Then
+\[
+ F_U=\sum_{\varnothing\ne V\subseteq U}Q_{U,V}\,\Delta M_V,\qquad
+ Q_{U,V}=\sum_{V\subseteq W\subseteq U}P_W(P^{*-1})_{U\setminus W}.
+\]
+Here $Q_{U,U}=P_U$ is monic of degree $2u$. For $\varnothing\ne V\subsetneq U$ with $v=|V|$, $\deg Q_{U,V}\le u+v-1$. In particular $\deg F_U\le u$.
+\end{lemma}
+\begin{proof}
+The formula follows by expanding $\Delta f(W)=\sum_{V\subseteq W}\Delta M_V$. To identify $Q$, expand $P_U$ in pairs of signed permutations on $U$. Give each permutation its own edge color. The weights are the two permutation signs times the corresponding entries, including $d_i+t$ or $\widetilde d_i+t$ at fixed points. Components of the union of the two cycle systems, forgetting directions, carry multiplicative weights and signs.
+
+The coefficient $Q_{U,V}$ is the sum of exactly the terms in which every component meets $V$. Indeed group all terms of $P_U$ by the union $W$ of components meeting $V$. If $A_{W,V}$ is this restricted sum on $W$, then
+\[
+                  P_U=\sum_{V\subseteq W\subseteq U} A_{W,V}P_{U\setminus W}.
+\]
+Convolving with the inverse (extending the left side by zero on sets missing $V$) gives $A_{U,V}=Q_{U,V}$. If $V$ is proper, every vertex outside $V$ has an outgoing nonloop edge, and some vertex of $V$ must send a nonloop edge out of $V$ since the permutations are bijections. At least $u-v+1$ of the $2u$ factors therefore have degree zero.
+
+Finally the expansion at infinity of $M_V(t)$ starts at order $t^{-v}$ or later. By inclusion-exclusion the coefficient of $t^{-j-1}$ counts exactly the signed length-$j$ matrix walks with visited set $V$, and $j+1\ge v$ is required. Each proper-subset term in $F_U$ grows at most as $t^{u-1}$, and the term on $U$ at most as $t^u$. Since $F_U$ is polynomial this proves the claim.
+\end{proof}
+
+
+\subsection{Why summing the extra indices is safe}
+A coefficient of low degree need not be harmless in high dimension. Summing even a bounded factor over a missing label can cost $n$. The condition that each component meets $V$ is what prevents that loss.
+
+\begin{lemma}\label{project}
+Take $1\le v\le u\le r$ and any symmetric $v$-array $B$ on distinct labels. For $Q^*_{U,V}$ either a fixed-load value or a fixed coefficient in $t$ of $Q_{U,V}$, the symmetric $u$-array
+\[
+                 A_U=\sum_{V\subseteq U,\ |V|=v}Q^*_{U,V}B_V
+\]
+has $\|A\|_{\cut}\le C\|B\|_{\cut}$ with no dimension factor. At $u=v$ this includes multiplication by coefficients of $P_U$.
+\end{lemma}
+\begin{proof}
+A product of single-label masks may be inserted into any cut test for free. More generally an array expressible as a sum of such products with sum of absolute coefficients at most $C$ costs at most $C$. We call the infimum of these costs the projective norm. Costs multiply at most under entrywise products even on overlapping labels. A two-label matrix of operator norm at most $b_0$ has projective norm at most $K_G b_0$ by the real Grothendieck inequality \cite[Theorem 1.1]{pisier}. Indeed write its entries as inner products of rows with coordinate vectors, test against an arbitrary matrix of cut norm at most one, and use finite-dimensional duality. A one-label diagonal restriction costs at most $b_0$.
+
+Test $A$ with masks, fix the $v$ input positions used by $B$ and one pair of permutations in Lemma~\ref{anchored}. For a coefficient, expand fixed-point polynomials first. We must sum over the extra $u-v$ labels and leave a bounded projective multiplier on the $v$ retained positions. The pair of permutations is on the \emph{positions} and can be evaluated for arbitrary assigned labels using full matrix entries. Enforce distinctness by multiplying by $1-\mathbf1_{i=j}$ for each pair of positions. Each equality factor is the expectation of a product of two independent-coordinate signs from the same random sign vector, $\E[\sigma_i\sigma_j]$. Independent vectors for different constraints, followed by expansion, cost at most $2^{\binom u2}$ in total. Thus the new sums can use unrestricted labels with extra one-position masks.
+
+
+In each component take a directed Euler tour, possible since indegree equals outdegree and the undirected support is connected. Start at a retained position. Cut this tour at \emph{every} visit to a retained position. All segments now have retained endpoints. Counting visits by outgoing edges, every extra position occurs twice. Give these occurrences separate summation labels, tying them together by equality represented by a fresh sign vector as above. Put each position's original mask, including any distinctness-test factors, on just one occurrence. Fixed-point loops may be kept as edges of a diagonal matrix and charged in the same way.
+
+Conditioning on the signs, summing the internal labels on each segment now produces a matrix product of bounded operators with diagonal masks. Its entries on its endpoints cost a bounded projective norm by Grothendieck, or by the diagonal bound for coincident endpoints. Products across segments and expectations still have bounded cost. There are only boundedly many position choices and terms for fixed $r$. Contract with $B$ to conclude.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{loadlist}]
+Write $R_u=q^{r-u}\eta L_\eta^{2(u-\alpha)}$, nondecreasing in $u$. By Proposition~\ref{nonasym} and Lemma~\ref{project}, at each load every order $u\le r$ of $F$ has cut norm $O(R_u)$. By Lemma~\ref{anchored} interpolate from any $u+1$ settings in the list. Every polynomial coefficient obeys the same estimate, with a constant depending on the fixed nodes.
+
+Set $z=1/t$ and put $p_U(z)=z^{2u}P_U(1/z)$, so $p_U(0)=1$. Use
+\[
+ p_U(z)\Delta M_U(1/z)=z^{2u}F_U(1/z)
+  -\sum_{\varnothing\ne V\subsetneq U}
+       z^{2u}Q_{U,V}(1/z)\Delta M_V(1/z).
+\]
+
+
+Induct on $u$ to control the coefficients through $z^r$ of $\Delta M_U(1/z)$. Each right-hand coefficient has cut norm $O(R_u)$ by the induction hypothesis and Lemma~\ref{project}. On the left solve for successive coefficients starting with the constant term, since every other coefficient of $p_U$ acts by a bounded multiplier by the same lemma. The argument starts at $u=1$ with empty sum.
+
+Sum the order-$(j+1)$ coefficients for $u\le j+1$ over all unordered $U$. This costs at most the sum of the cut bounds divided by the respective factorials. By M\"obius inversion and the expansion at infinity, the result is $(-1)^j\Delta Q_{x^j}$. Apply the best approximating polynomial as before. The lower bound uses the clustered path of Section~\ref{diffuse}.
+\end{proof}
+
+\paragraph{Interpretation.}
+The two measured systems enter symmetrically through the product of their determinants. Clearing denominators directly on a large panel would require a number of settings growing with $k$. Subtracting components supported away from the chosen inputs simultaneously reduces the degree and prevents a dimension factor in the signed estimates. This is a stability argument. It does not assume an oracle for principal minors.
