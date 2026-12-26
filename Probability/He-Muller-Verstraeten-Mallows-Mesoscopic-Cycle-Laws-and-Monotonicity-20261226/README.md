@@ -11,3 +11,7 @@ For q approaching 1 on either side with n|log q|→∞ (arbitrarily slowly), exa
 ## Exact all four strict monotonicities and parity inequality
 
 [Proof](monotonicity.md) · [PDF](monotonicity.pdf) · [monotonicity-energy-audit](monotonicity-energy-audit.md) · [monotonicity-geometry-audit](monotonicity-geometry-audit.md). Independent internal audits passed; external priority provisional.
+
+## All fixed-size coefficient asymptotics and parity odd laws approaching one
+
+[Proof](fixed-bias.md) · [PDF](fixed-bias.pdf) · [fixed-bias-prior-audit](fixed-bias-prior-audit.md) · [fixed-bias-probability-audit](fixed-bias-probability-audit.md). Internal audits passed; external review and priority provisional.

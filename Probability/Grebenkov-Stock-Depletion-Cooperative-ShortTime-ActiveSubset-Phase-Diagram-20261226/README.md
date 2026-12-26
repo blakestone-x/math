@@ -16,3 +16,7 @@ The joint energy receipt above also audits the nonconvex companion. No curved-do
 ## Partial stock and intrinsic travel distance
 
 [Proof](partial.md) · [PDF](partial.pdf) · [partial-energy-audit](partial-energy-audit.md) · [partial-hypercube-audit](partial-hypercube-audit.md). Independent internal audits passed; external priority provisional.
+
+## All bounded one-dimensional drifts and exterior spheres: sharp CDF and density
+
+[Proof](drift.md) · [PDF](drift.pdf) · [drift-geometry-audit](drift-geometry-audit.md) · [drift-energy-audit](drift-energy-audit.md). Internal audits passed; external review and priority provisional.

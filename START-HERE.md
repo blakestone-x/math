@@ -1,5 +1,13 @@
 # Start here: selected mathematical results
 
+## December 26 — Sharp entropy-transport robustness, Schur channel classification and further stochastic laws
+
+- [One-dimensional greedy Euclidean matching: 1988 exact logarithmic constant candidate](Probability/Avis-Davis-Steele-OneDimensional-Greedy-Matching-Exact-AlmostSure-Logarithmic-Constant-20261226/README.md): Almost sure and all finite Lp limit exp(−Euler gamma)/4, and exact Poisson stable partner tail. 1990 full text unavailable, novelty unresolved; triple-coalescence prior credited.
+- [Aaronson multiplicative robustness and capped Schrödinger Lipschitz theory](Mathematical-Physics/Aaronson-Sinkhorn-Multiplicative-Robustness-Sharp-Finite-Sensitivity-and-Capped-Lipschitz-20261226/README.md): Sharp varying-marginal and relative output bounds, exact original joint-law multiplicative robustness, capped additive exponent 1 versus known 1/8. Prior fixed-positive-kernel log-L1 bound credited.
+- [Rank-two Schur channels and perturbed dephasing](Mathematical-Physics/Wudarski-Petruccione-Perturbed-Dephasing-RankTwo-Schur-Indivisibility-20261226/README.md): Sharp rank-two serial decomposition threshold and dimension-dependent CP/P divisibility; Lovitz tensor geometry prior explicitly credited.
+- [HMV fixed-bias coefficient asymptotics](Probability/He-Muller-Verstraeten-Mallows-Mesoscopic-Cycle-Laws-and-Monotonicity-20261226/fixed-bias.md): All fixed-size coefficient asymptotics and both parity joint odd-cycle limits near 1.
+- [Grebenkov all bounded drift and exterior spheres](Probability/Grebenkov-Stock-Depletion-Cooperative-ShortTime-ActiveSubset-Phase-Diagram-20261226/drift.md): Exact sharp short-time CDF/density multipliers, all dimensions and heterogeneous drifts.
+
 ## December 26 — Mallows cycle phase laws, cooperative depletion, and sharp statistical/dynamical companions
 
 - [Near-uniform Mallows cycles: joint odd Poisson law and normalized even/all counts](Probability/He-Muller-Verstraeten-Mallows-Mesoscopic-Cycle-Laws-and-Monotonicity-20261226/README.md): All mesoscopic scales n|log q|→∞, and four strict monotonicity questions plus parity inequality; no centered fluctuation claim; finite-window prior credited.
