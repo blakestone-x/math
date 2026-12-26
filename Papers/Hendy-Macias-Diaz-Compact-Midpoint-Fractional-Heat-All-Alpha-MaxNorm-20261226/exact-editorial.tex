@@ -1,0 +1,296 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\norm}[1]{\left\|#1\right\|_\infty}
+\newcommand{\dd}{\mathrm{d}}
+\title{All-order max-norm stability for the midpoint compact L1 scheme for nonlinear fractional diffusion}
+\author{Blake Stone \\ \small Independent research with substantial AI assistance}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Hendy and Mac\'ias-D\'iaz's 2020 compact Crank--Nicolson scheme with a modified midpoint L1 derivative has a published maximum-norm convergence analysis subject to a lower bound on the fractional order. The remaining low-order range is expressly left open. We give a direct stability argument for the actual discrete evolution for every fixed order $0<\alpha<1$, without a spatial--temporal mesh restriction. A positive-real representation of the temporal symbol, together with a mesh-uniform complex maximum-norm resolvent estimate for the compact spatial difference operator, yields discrete causal convolution bounds. An exponentially weighted contraction then controls the Lipschitz reaction. The method gives the stated pointwise error order $O(h^4+\tau^{2-\alpha})$ for smooth solutions, with an explicitly specified first step: either a constant ghost value under time-smooth reaction data, or a single implicit midpoint reaction step under merely Lipschitz-in-solution assumptions. All later steps are the published midpoint scheme. This analysis does not require positivity of the newest-weight differences in the original scalar Gr\"onwall argument.
+\end{abstract}
+
+\section{Problem and statement}
+
+The time-fractional heat equation is
+\begin{equation}\label{pde}
+ {\mathcal D}_t^\alpha U(x,t)=K U_{xx}(x,t)+f(x,t,U(x,t)),
+\quad 0<x<L,\quad 0<t\le T,
+\end{equation}
+with prescribed Dirichlet and initial data, $K,L,T>0$ and Caputo derivative
+\[
+ {\mathcal D}_t^\alpha U(t)=\Gamma(1-\alpha)^{-1}
+ \int_0^t(t-s)^{-\alpha} U_t(s)\,\dd s .
+\]
+We study the midpoint modified-L1 compact Crank--Nicolson scheme of Hendy and Mac\'ias-D\'iaz \cite{hendy}, especially their equations (7)--(9), (11), (17), (25)--(29) and Theorem 3. Their conclusion explicitly leaves the range $0<\alpha<\log(3/2)/\log 3$ for further work. The issue for their particular proof is the behavior of the newest quadrature weights. The earlier linear midpoint method of Karatay, Kale and Bayramo\u{g}lu \cite{karatay} is prior work. Our argument bypasses the scalar weight-ordering condition rather than asserting that the original Gr\"onwall inequality continues to hold unchanged.
+
+Put $h=L/M,\ \tau=T/N$, with integer $M\ge2,N\ge1$, and define on homogeneous interior perturbations the negative central second difference
+\[
+ (D_h w)_i=(2w_i-w_{i-1}-w_{i+1})/h^2,\quad
+ w_0=w_M=0,\qquad B_h=I-\frac{h^2}{12}D_h .
+\]
+The source's averaging on all grid nodes is $[1,10,1]/12$; the displayed matrix is its restriction to homogeneous perturbations. Let
+\[
+ a_0=2^{\alpha-1},\qquad
+ a_j=(j+1/2)^{1-\alpha}-(j-1/2)^{1-\alpha}\ (j\ge1),
+ \qquad \sigma=\frac{\tau^{-\alpha}}{\Gamma(2-\alpha)}.
+\]
+Write $f_k(w)_i=f(ih,(k+1/2)\tau,w_i)$. For $k\ge1$, the exact scheme, in notation suppressing known inhomogeneous boundary contributions, is
+\begin{equation}\label{scheme}
+ B_h\sigma\sum_{j=0}^k a_{k-j}(u^{j+1}-u^j)
+ =-\frac K2 D_h(u^{k+1}+u^k)
+   +B_h f_k((3u^k-u^{k-1})/2).
+\end{equation}
+At endpoints the untruncated averaging and difference formulas use the prescribed boundary values. The source's expression at $k=0$ contains an unspecified ghost value $u^{-1}$; the history is naturally empty except for the term with $a_0$. We make the startup explicit. Two alternatives are:
+\begin{enumerate}
+ \item Constant ghost: $u^{-1}=u^0$ (an explicit reaction).
+ \item Implicit midpoint reaction: $u^{-1}=2u^0-u^1$ (so the reaction argument is $(u^0+u^1)/2$).
+\end{enumerate}
+The second convention changes no later step and no diffusion or memory weight. At boundary nodes the same ghost convention is evaluated from prescribed data. In what follows, $\norm{\cdot}$ is the maximum norm at the interior nodes, and for operators its induced norm.
+
+\begin{theorem}[All-order maximum-norm estimate]\label{main}
+Fix $0<\alpha<1$. Suppose $f$ is uniformly Lipschitz in its solution argument with constant $L_f$. For two solutions of \eqref{scheme} with the same boundary history and possibly different initial vectors, using either of the specified startups, the difference satisfies
+\[
+ \max_{0\le n\le N}\norm{u^n-v^n}
+ \le C(\norm{u^0-v^0}+R),
+\]
+where $R$ bounds an additive residual difference in \eqref{scheme} before inversion of $B_h$. The constant is independent of $h,\tau$. The explicit constant-ghost scheme exists uniquely for every mesh; the implicit startup exists uniquely for all sufficiently small $\tau$, with a threshold independent of $h$, and all subsequent steps are linear solves.
+
+If the exact solution of \eqref{pde} has bounded mixed spatial and temporal derivatives sufficient for the source's $C^{6,2}$ consistency estimates, then, with exact initial and boundary data, the implicit-midpoint startup gives
+\[
+ \max_{0\le n\le N}\max_{1\le i<M}
+ |u_i^n-U(ih,n\tau)|\le C(h^4+\tau^{2-\alpha}).
+\]
+The constant-ghost startup gives the same order if additionally the reaction is sufficiently smooth in time along the solution that $K U_{xx}+f(x,t,U)$ is uniformly Lipschitz at $t=0$. There is no mesh-ratio restriction. Global Lipschitz continuity is sufficient; local Lipschitz assumptions on the solution range can be handled by extension and the usual small-error bootstrap.
+\end{theorem}
+
+The theorem is for fixed $\alpha$; constants need not remain bounded as $\alpha$ approaches 0 or 1. It does not assert the same order for solutions with singular initial derivatives, or an unspecified arbitrary ghost.
+
+\section{Positive-real temporal symbol}
+
+For $|z|<1$ set $A(z)=\sum_{j\ge0}a_jz^j$ and $\zeta=(1-z)/(1+z)$, which belongs to the right half-plane. Define
+\[
+ F(\zeta)=2\sigma\zeta A\big((1-\zeta)/(1+\zeta)\big).
+\]
+\begin{lemma}\label{positive}
+There is a constant $c_0>0$ and a finite nonnegative measure $\mu$ on $(0,1)$ such that
+\begin{equation}\label{cbf}
+ F(\zeta)=\sigma\left(c_0\zeta+\int_{(0,1)}
+ \frac{\zeta}{\zeta+b}\,\dd\mu(b)\right).
+\end{equation}
+In particular $\Re F(\zeta)>0$ on $\Re\zeta>0$. Moreover,
+\begin{align}
+ |F(\zeta)|&\ge cF(|\zeta|),&
+ |\zeta F'(\zeta)|&\le C|F(\zeta)|.\label{relative}
+\end{align}
+\end{lemma}
+\begin{proof}
+For $j\ge1$, $a_j=(1-\alpha)\int_{j-1/2}^{j+1/2}t^{-\alpha}\dd t$, and use the interval $[0,1/2]$ for $a_0$. The Laplace representation of $t^{-\alpha}$ has density $v^{\alpha-1}/\Gamma(\alpha)$. For each $v>0$ let $q=e^{-v/2}$. Before multiplication by the common positive weight $(1-\alpha)v^{\alpha-1}/\Gamma(\alpha)$, the generating function of the exponential interval integrals is
+\[
+ A_v(z)=\frac{1-q}{v}
+ +\frac{(q^{-1}-q)q^2z}{v(1-q^2z)}.
+\]
+Substituting the disk-to-half-plane variable gives
+\[
+ A_v(z)=a(v)+\frac{c(v)}{\zeta+b(v)},\quad
+ a(v)=\frac{(1-q)^2}{v(1+q^2)},\quad
+ c(v)=\frac{2(q^{-1}-q)q^2}{v(1+q^2)^2},\quad
+ b(v)=\frac{1-q^2}{1+q^2}.
+\]
+These coefficients are strictly positive and $0<b(v)<1$. The original power series is absolutely convergent under the integral for $|z|<1$, because its coefficients are positive and are integrable with the Laplace weight. Near zero, $a(v)=O(v)$ and $c(v)=O(1)$. At infinity they are respectively $O(v^{-1})$ and $O(e^{-v/2}/v)$ (the latter bound is more than sufficient). The weighted integrals are finite for $0<\alpha<1$. Integrating and multiplying by $2\sigma\zeta$ gives \eqref{cbf}, with $\mu$ the push-forward under $b(v)$ of the weighted $2c(v)$ measure.
+
+The terms $\zeta$ and $\zeta/(\zeta+b)$ all have arguments between $0$ and $\arg\zeta$, or in the reversed interval for negative argument. Project onto the midpoint direction of this sector of width less than $\pi/2$. Their projections are at least $1/\sqrt2$ times their moduli, and $|\zeta/(\zeta+b)|\ge|\zeta|/(|\zeta|+b)$. This proves the first estimate in \eqref{relative}. For the derivative, $|\zeta+b|\ge(|\zeta|+b)/\sqrt2$ gives
+\[
+ \frac{|\zeta|b}{|\zeta+b|^2}\le
+ \frac{2|\zeta|}{|\zeta|+b}.
+\]
+Integrating the derivative term and adding the linear term proves the other estimate.
+\end{proof}
+
+Define
+\[
+ D(z)=\sigma(1-z)A(z)=\frac{1+z}{2}F(\zeta),\qquad
+ J(z)=\frac1{|1-z|}+\frac1{|1+z|}.
+\]
+For $0<s\le1$, $z=(1-s)/(1+s)$ is real and nonnegative. The mean value theorem gives $a_j\ge c_\alpha(j+1)^{-\alpha}$. For $z\ge1/2$, summing through $\lfloor(1-z)^{-1}\rfloor$ and using $\log z\ge-2(1-z)$ gives $A(z)\ge c_\alpha(1-z)^{\alpha-1}$. For $z<1/2$ the same bound follows from $a_0$ after changing the constant. Consequently $F(s)\ge c_\alpha\sigma s^\alpha$ for $s\le1$. For $s\ge1$, \eqref{cbf} gives $F(s)\ge c_0\sigma s$. These estimates and \eqref{relative} imply
+\begin{align}
+ |D(z)|&\ge c_\alpha\sigma|1-z|^\alpha,\label{d1}\\
+ |(F(\zeta(z)))'|/|F(\zeta(z))|&\le
+ \frac C{|1-z||1+z|}\le CJ(z),&
+ |A'(z)/A(z)|&\le CJ(z).\label{d2}
+\end{align}
+Indeed, when $|\zeta|\le1$, necessarily $|1+z|\ge1$ and the first lower bound follows from $|1-z|^\alpha|1+z|^{1-\alpha}$. When $|\zeta|\ge1$, $|1-z|\ge1$ and the linear bound applies. For the derivative, use $\zeta'=-2/(1+z)^2$, Lemma \ref{positive}, and $A(z)=F(\zeta)/(2\sigma\zeta)$. The comparison to $J$ follows from $|1-z|+|1+z|\ge2$.
+
+\section{A spatial maximum-norm resolvent}
+
+Set $P_h=K B_h^{-1}D_h$. Both matrices $B_h,D_h$ are real symmetric and commute; $B_h$ is positive definite, and $D_h$ is positive definite on Dirichlet interior vectors. This gives scalar spectral stability but does not alone establish mesh-uniform maximum-norm bounds.
+
+\begin{lemma}\label{spatial}
+For every $s\ne0$, $\Re s\ge0$,
+\begin{equation}
+ \norm{s(s+P_h)^{-1}}\le C,\qquad
+ \norm{P_h(s+P_h)^{-1}}\le 1+C,
+\end{equation}
+with a constant independent of $h$ and $s$.
+\end{lemma}
+\begin{proof}
+Extend a Dirichlet vector by odd reflection to a $2M$-periodic grid. This is an isometry for the maximum norm. The periodic difference and averaging restrict to the original operators since they preserve the odd subspace. Define the continuous periodic multiplier
+\[
+ R(\theta)=\frac{u\,m(\theta)}{u\,m(\theta)+q(\theta)},\qquad
+ u=sh^2/K,\quad
+ q(\theta)=4\sin^2(\theta/2),\quad m(\theta)=1-q(\theta)/12\ge2/3 .
+\]
+Its grid samples are exactly the multiplier of $s(s+P_h)^{-1}$ on the periodic grid. Since $\Re u\ge0$,
+\[
+ |um+q|\ge(|u|m+q)/\sqrt2\ge c(|u|+q).
+\]
+If $0<|u|\le1$, use $q(\theta)\asymp\theta^2$, $|q'(\theta)|\le C|\theta|$ for $-\pi\le\theta\le\pi$. The derivative numerator is $-u q'$, as $m'q-mq'=-q'$. Thus
+\[
+ |R(\theta)|\le C\frac{|u|}{|u|+\theta^2},\qquad
+ |R'(\theta)|\le C\frac{|u||\theta|}{(|u|+\theta^2)^2}.
+\]
+Scaling $\theta=|u|^{1/2}v$ in the squared integrals shows
+$\|R\|_{L^2}\le C|u|^{1/4}$ and
+$\|R'\|_{L^2}\le C|u|^{-1/4}$. For $|u|\ge1$ both norms are uniformly bounded directly. By Parseval and Cauchy--Schwarz, separating Fourier coefficients at integer $J_0\ge1$ gives
+\[
+ \sum_{j\in\mathbb Z}|\widehat R_j|
+ \le C\big(\sqrt{J_0}\|R\|_2+J_0^{-1/2}\|R'\|_2\big).
+\]
+Take $J_0$ of order $|u|^{-1/2}$ for $|u|\le1$ and $J_0=1$ otherwise. The sum is bounded uniformly. The sampled multiplier is therefore realized as an absolutely convergent sum of periodic grid shifts, each a maximum-norm isometry. Restricting to the odd subspace proves the first estimate. The second is the identity $P_h(s+P_h)^{-1}=I-s(s+P_h)^{-1}$.
+\end{proof}
+
+\section{Causal operator coefficients}
+
+Consider the homogeneous-boundary linear equation
+\[
+ \sigma\sum_{j=0}^k a_{k-j}(e^{j+1}-e^j)
+    +\frac{P_h}{2}(e^{k+1}+e^k)=b^k .
+\]
+Let
+\begin{align*}
+ H(z)&=[D(z)I+(1+z)P_h/2]^{-1}
+      =\frac{2}{1+z}[F(\zeta)+P_h]^{-1},\\
+ P(z)&=H(z)[\sigma A(z)I+P_h/2].
+\end{align*}
+The inverse exists throughout the disk by Lemmas \ref{positive} and \ref{spatial}.
+All matrices commute. Write $H_n,P_n$ for their Taylor coefficients. Formal generating series $E(z)=\sum_{n\ge0}e^nz^n$ and $B(z)=\sum_{k\ge0}b^kz^k$ satisfy
+\[
+ E(z)=P(z)e^0+zH(z)B(z).
+\]
+Indeed the generating series of the time increment is $[(1-z)E(z)-e^0]/z$. This formal calculation is valid coefficientwise and imposes no infinite-time convergence assumption.
+
+\begin{lemma}\label{coefs}
+The actual causal coefficients satisfy
+\[
+ \norm{H_n}\le C_\alpha\tau^\alpha(n+1)^{\alpha-1},
+ \qquad
+ \norm{P_n}\le C_\alpha,\quad n\ge0,
+\]
+uniformly in $h,\tau$.
+\end{lemma}
+\begin{proof}
+Using \eqref{d1}, \eqref{d2} and Lemma \ref{spatial},
+\begin{align}
+ \norm{H(z)}&\le C\sigma^{-1}|1-z|^{-\alpha},&
+ \norm{H'(z)}&\le C\sigma^{-1}|1-z|^{-\alpha}J(z),\label{Hb}\\
+ \norm{P(z)}&\le CJ(z),&
+ \norm{P'(z)}&\le CJ(z)^2.\label{Pb}
+\end{align}
+For the first derivative estimate, differentiation of $H=2(1+z)^{-1}(F+P_h)^{-1}$ uses the square-resolvent estimate $C^2/|F|^2$ and \eqref{d2}.
+For \eqref{Pb}, the two terms $\sigma A H$ and $P_h H/2$ have norms bounded by $C/|1-z|$ and $C/|1+z|$, respectively, using the resolvent directly and $D=\sigma(1-z)A$. Differentiating the first term adds a factor $CJ(z)$ by \eqref{d2} and the same resolvent-square argument. For the second term use $P_h(F+P_h)^{-1}$ bounded by Lemma \ref{spatial}, with the other resolvent factor bounded by $C/|F|$. This proves \eqref{Hb}--\eqref{Pb}.
+
+For $n\ge1$, apply the Cauchy coefficient formula to the derivatives at radius $r=n/(n+1)$. The factor $r^{-(n-1)}$ is bounded by $e$. For $-\pi\le\theta\le\pi$, $|1-r e^{i\theta}|\asymp (1-r)+|\theta|$, and there is a corresponding bound for $|1+r e^{i\theta}|$ using distance to angle $\pi$. Consequently
+\[
+ n\norm{H_n}\le C\sigma^{-1}\int_{-\pi}^\pi
+ |1-r e^{i\theta}|^{-\alpha} J(r e^{i\theta})\,\dd\theta
+ \le C_\alpha\sigma^{-1}
+ \big((1-r)^{-\alpha}+\log(1/(1-r))+1\big)
+ \le C_\alpha\sigma^{-1}n^\alpha .
+\]
+The power term comes from a neighborhood of zero and the logarithm from the opposite endpoint. For $P_n$, the integral of $J^2$ is $O((1-r)^{-1})$, so $n\norm{P_n}\le Cn$. For $n=0$, \eqref{Hb} gives the $H_0$ estimate and $P_0=I$. Since $\sigma^{-1}=\Gamma(2-\alpha)\tau^\alpha$, the stated bounds follow.
+\end{proof}
+
+\section{Proof of stability and the startup}
+
+For solutions with identical boundary data, subtraction gives homogeneous perturbations and all endpoint reaction and boundary increments cancel. The matrix $B_h$ has diagonal $10/12$, row off-diagonal sum at most $2/12$, so its inverse maximum norm is at most $3/2$ by diagonal dominance. Invert $B_h$ to get the linear equation of the preceding section with reaction forcing and residual. For the constant ghost, $e^{-1}=e^0$, and at every $k\ge0$ the Lipschitz bound is
+\[
+ \norm{b^k}\le
+ L_f(3\norm{e^k}/2+\norm{e^{k-1}}/2)+3R/2.
+\]
+Lemma \ref{coefs} and the generating identity imply
+\[
+ \norm{e^n}\le C\norm{e^0}+
+ C\tau^\alpha\sum_{k=0}^{n-1}(n-k)^{\alpha-1}
+ (2L_f\max(\norm{e^k},\norm{e^{k-1}})+3R/2).
+\]
+Define $\mathcal M=\max_{0\le n\le N}e^{-\gamma n\tau}\norm{e^n}$ for $\gamma>0$. The weighted kernel is bounded by
+\[
+ \tau^\alpha\sum_{j\ge1}j^{\alpha-1}e^{-\gamma j\tau}
+ =\tau\sum_{j\ge1}(j\tau)^{\alpha-1}e^{-\gamma j\tau}
+ \le \int_0^\infty t^{\alpha-1}e^{-\gamma t}\,\dd t
+ =\Gamma(\alpha)\gamma^{-\alpha}.
+\]
+The inequality is the right Riemann-sum bound for the decreasing positive integrand. Choose fixed $\gamma$ sufficiently large that $2L_f C\Gamma(\alpha)\gamma^{-\alpha}\le1/2$. It follows that
+$\mathcal M\le C(\norm{e^0}+R)+\mathcal M/2$, and the unweighted bound follows by the factor $e^{\gamma T}$. Existence of the explicit step follows since the matrix $\sigma a_0 B_h+K D_h/2$ is symmetric positive definite.
+
+For the alternative first step, set $u^{-1}=2u^0-u^1$. After compact inversion the first-step equation is
+\[
+ (\sigma a_0 I+P_h/2)u^1
+ =(\sigma a_0 I-P_h/2)u^0+f_0((u^0+u^1)/2)
+ +\text{known boundary terms}.
+\]
+By Lemma \ref{coefs}, $H_0=(\sigma a_0 I+P_h/2)^{-1}$ has norm at most $C_\alpha\tau^\alpha$. The displayed equation is a fixed point in $u^1$ with Lipschitz constant at most $C_\alpha \tau^\alpha L_f/2$, at most $1/2$ for all sufficiently small $\tau$ independent of $h$. It has a unique solution by contraction. Subsequent steps are the original linear solves.
+
+At $k=0$, the perturbation forcing now satisfies
+\[
+ \norm{b^0}\le L_f(\norm{e^0}+\norm{e^1})/2+3R/2.
+\]
+The exact coefficient identity $e^1=P_1 e^0+H_0 b^0$ and small-step bound permit absorption of the $\norm{e^1}$ term, giving
+$\norm{e^1}\le C(\norm{e^0}+R)$. For any $n\ge1$ the $k=0$ convolution contribution is bounded by
+$C\tau^\alpha n^{\alpha-1}(\norm{e^0}+R)$, uniformly since $\alpha<1$ and $\tau\le T$. The weighted estimate for $k\ge1$ is unchanged. This proves the stability assertion for both variants.
+
+\section{Consistency for all orders}
+
+We record why the consistency mechanism is independent of the newest-weight monotonicity. The Caputo midpoint quadrature uses the slope of the piecewise linear interpolant on each past full interval and on the newest half interval. On the newest half interval the slope error is $O(\tau)$ from bounded second time derivative, and the fractional kernel integral is $O(\tau^{1-\alpha})$. On each past full interval the slope error has zero integral. Subtract a constant kernel value on that interval; kernel variation times $\tau$ times the $O(\tau)$ slope error bounds its contribution. Summing the variations telescopes and is $O(\tau^{-\alpha})$, since the last full interval is at least $\tau/2$ from the midpoint singularity. Thus the temporal derivative defect is $O(\tau^{2-\alpha})$, including the first step.
+
+The compact spatial identity
+\[
+ (D_h U(\cdot,t))_i=-\frac{U(x_i+h,t)-2U(x_i,t)+U(x_i-h,t)}{h^2}
+\]
+differs from $-B_h U_{xx}(\cdot,t)$ by $O(h^4)$ on a sufficiently spatially smooth solution, where inhomogeneous stencils at boundary-adjacent nodes use the actual boundary values. Taylor expansion to sixth spatial order gives this uniform remainder. Centering diffusion at the midpoint by averaging the two endpoints of the time step incurs $O(\tau^2)$ under the mixed derivative bounds. For $k\ge1$, the extrapolation of the exact solution $(3U(t_k)-U(t_{k-1}))/2$ differs from $U(t_{k+1/2})$ by $O(\tau^2)$; the Lipschitz reaction is evaluated at the same time $t_{k+1/2}$, so its defect is $O(\tau^2)$. These are the source's consistency estimates \cite{hendy} with no weight-order requirement.
+
+For the implicit midpoint startup, the exact average $(U(0)+U(\tau))/2$ differs from $U(\tau/2)$ by $O(\tau^2)$, so the reaction defect has that same bound under Lipschitz continuity in the solution alone. No time differentiation of $f$ is required. The argument applies also at the boundary endpoints in the compact average.
+
+For the constant ghost, the exact extrapolation at $k=0$ instead uses $U(0)$. Under the additional time regularity in Theorem \ref{main}, the PDE gives a useful compatibility. The Caputo expansion as $t\downarrow0$ is
+\[
+ {\mathcal D}_t^\alpha U(x,t)
+ =U_t(x,0)\frac{t^{1-\alpha}}{\Gamma(2-\alpha)}
+ +O(t^{2-\alpha}).
+\]
+The right side of \eqref{pde} is uniformly Lipschitz at zero and vanishes there by continuity, hence is $O(t)$. Dividing by $t^{1-\alpha}$ proves $U_t(x,0)=0$, extending to boundary nodes by regularity. Therefore $U(\tau/2)=U(0)+O(\tau^2)$. The extra assumption is explicitly needed for this justification; it is not silently imposed on the midpoint variant.
+
+In both cases the residual in the original compact equation has uniform bound $R\le C(h^4+\tau^{2-\alpha})$. Exact initial data give $e^0=0$, and Theorem \ref{main}'s stability bound proves its convergence assertion.
+
+\section{Scope and verification}
+
+The source's explicitly unresolved fractional-order range is addressed for the actual midpoint modified-L1 compact difference scheme in the spatial maximum norm. The only completion of the published recurrence is a specified initial ghost; the implicit option uses one reaction fixed point to avoid additional regularity hypotheses on time dependence. The analysis is based on standard Laplace, complex resolvent and Fourier coefficient techniques, applied here to the midpoint symbol. It does not establish the original scalar discrete Gr\"onwall inequality outside its hypotheses, give rates on nonsmooth solutions, or claim results for arbitrarily chosen spatial discretizations. No empirical performance or physical validation is asserted.
+
+This manuscript was prepared using substantial AI assistance and subjected to independent internal mathematical checks. It has not undergone expert peer review. A source- and prior-art search was made for the exact low-order maximum-norm question and the midpoint compact scheme; the threshold retained in closely related follow-up work does not establish priority for the present argument. Priority therefore remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{hendy} A.~S. Hendy and J.~E. Mac\'ias-D\'iaz,
+A discrete Gr\"onwall inequality and energy estimates in the analysis of a discrete model for a nonlinear time-fractional heat equation,
+\emph{Mathematics} \textbf{8} (2020), 1539.
+\href{https://doi.org/10.3390/math8091539}{doi:10.3390/math8091539}.
+\bibitem{karatay} I.~Karatay, N.~Kale and S.~R. Bayramo\u{g}lu,
+A new difference scheme for time fractional heat equations based on the Crank--Nicolson method,
+\emph{Fractional Calculus and Applied Analysis} \textbf{16} (2013), 892--910.
+\href{https://doi.org/10.2478/s13540-013-0055-2}{doi:10.2478/s13540-013-0055-2}.
+\end{thebibliography}
+\end{document}
