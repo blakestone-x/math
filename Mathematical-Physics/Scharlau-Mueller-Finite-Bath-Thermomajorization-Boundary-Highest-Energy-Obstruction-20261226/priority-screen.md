@@ -1,0 +1,3 @@
+December 26, 2026. Scharlau–Müller arXiv1605.06092 Fig.5 and §V directly inspected. Prior qubit approximate-boundary obstruction and von Ende 2022 resonance graph decomposition credited. Meroi et al arXiv2610.35433 (Oct2026) works explicitly with closure, different from exact finite bath. Indexed specialist and conventional searches recorded in receipts; priority provisional.
+
+Additional direct root screening December 26: public Left to Solve GitHub issues and pull requests were queried separately for arXiv 0707.2753, 1109.5360, 1605.06092, 1706.08052, and cond-mat/9801103; all ten queries returned zero. Direct complete WRS catalogue not available, no first-priority claim.

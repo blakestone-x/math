@@ -1,0 +1,3 @@
+December 26, 2026. GLM source arXiv1706.08052 §5 directly asks for discrete bridge extension. Prior Kabluchko–Zaporozhets exact Gaussian bridge formula and Vysotsky–Zaporozhets exchangeability/lifting Thm.4 credited. Source Eq.24 on unconditioned isotropic walks was conjectural outside Gaussian, not a prior full bridge proof. Exact prior searches found no equivalent finite-fourth-moment bridge constant; full archive not exhaustive, priority provisional.
+
+Additional direct root screening December 26: public Left to Solve GitHub issues and pull requests were queried separately for arXiv 0707.2753, 1109.5360, 1605.06092, 1706.08052, and cond-mat/9801103; all ten queries returned zero. Direct complete WRS catalogue not available, no first-priority claim.

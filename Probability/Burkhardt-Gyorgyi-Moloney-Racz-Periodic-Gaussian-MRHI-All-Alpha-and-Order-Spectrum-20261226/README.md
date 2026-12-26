@@ -1,0 +1,7 @@
+# Periodic Gaussian maximum-relative-height and order-spectrum exponents
+
+**Status:** Each of the three manuscripts independently mathematically audited twice; priority provisional, no external peer review or Lean claim.
+
+For periodic 1/f^α Gaussian data, the maximum-relative-height density has the conjectured logarithmic threshold exponent throughout α>1, with sharp control up to logarithmic factors in the rough and critical regimes and an exact leading coefficient in the smooth α>5 regime. The actual finite Fourier-grid accumulated order spectrum has the exact logarithmic exponent across all sublinear ranks in the rough regime, and the smooth α>5 case admits exact constants and joint rank laws. This does not assert pure power constants in rough/critical regimes or an exact adjacent-gap law there. The original predictions are explicitly credited; the localized Cameron–Martin bump mechanism appears in prior work of Li–Xiao–Yang for a distinct Gaussian setting.
+
+[Smooth proof](smooth.md) · [PDF](smooth.pdf) · [Full-alpha proof](full-alpha.md) · [PDF](full-alpha.pdf) · [Rough-grid proof](rough-grid.md) · [PDF](rough-grid.pdf) · [Smooth audit](smooth-prior-audit.md) · [Full-alpha audit](full-alpha-prior-audit.md) · [Independent smooth/full audit](geometry-audit.md) · [Rough-grid audit 1](rough-grid-independent-audit.md) · [Rough-grid audit 2](rough-grid-geometry-audit.md) · [Priority screen](priority-screen.md) · [Checksums](SHA256SUMS)

@@ -1,0 +1,1 @@
+December 26, 2026. Original Mehrabian OP8.2 printed p178, PDF188, and independent scaled-attachment results of Devroye–Fawzi–Fraiman checked. The independent parent model is distinct from the adaptive envelope counterexample. Conventional and specialist indexed prior checks recorded in the two audits; priority provisional.

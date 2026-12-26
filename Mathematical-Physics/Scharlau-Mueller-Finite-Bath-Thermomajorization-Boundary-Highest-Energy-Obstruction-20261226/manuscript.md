@@ -1,0 +1,60 @@
+# Boundary unattainability with finite thermal baths in every dimension: a highest-energy Gibbs-ratio obstruction and sharp resource subclass
+
+**Post-audit status (December 26, 2026):** The mathematical proof passed two independent cold checks, [prior-audit.md](prior-audit.md) and [independent-audit.md](independent-audit.md). Frozen pre-status manuscript SHA-256 e80bcb2d6e8f380b90387fc07e6b5d6e35cb7286c99c9b4ac20c62072b0baf02; candidate wording below describes its pre-audit state. The completed internal mathematical checks and the prior literature limitations are documented; no external peer review or absolute priority claim. See [priority review](priority-screen.md).
+
+Candidate 26 December 2026. Jakob Scharlau and Markus P. Mueller, *Quantum Horn’s lemma, finite heat baths, and the third law of thermodynamics*, Quantum 2,54 (2018), DOI10.22331/q-2018-02-22-54, arXiv1605.06092v4 actual PDF p13 Fig5 caption and §V explicitly conjecture higher-level generalization of inaccessible thermomajorization boundary states for nondegenerate Hamiltonians. Lemma8 proves qubit case and finite truncated oscillator construction and Theorem9 gives qubit resource bound; Cor12 proves relative interior exact finite reachability. We prove inaccessible boundary for every nonequilibrium diagonal initial state in every dimension with unique highest energy, including all nondegenerate systems in literal source. The inaccessible target is explicit, full rank if initial is, not necessarily pure or ground. Quantitative bound remains positive uniformly over all bath spectra at fixed bath dimension; exact optimum on a broad subclass. No catalysts, no external work, no open-system dynamical implementation or hardware claim.
+
+Prior check: current live blakestone-x/math source-ID 1605.06092 zero before derivation. Direct primary source exact above. Conventional targeted author/conjecture, later thermomajorization boundary finite bath, site-limited WRS/TrueTuring/aiXiv indexed queries did not locate matching general theorem; no definitive priority or human review. The original authors’ separate Noisy(n,n) nonconvexity conjecture is already resolved by Nechita–Ouyang–Szczepanek, *Generalized unistochastic matrices*, LAA 721 (2025)339–365 DOI10.1016/j.laa.2024.05.019 (not claimed). Important precise prior: Frederik vom Ende, *Which bath Hamiltonians matter for thermal operations?*, J Math Phys (2022), https://aipp.silverchair-cdn.com/article-minimal/2846069 §II Fig1, Proposition4(iv) and Appendix A explicitly define bath resonance graph by system energy gaps and prove decomposition into its connected components. We use that same standard decomposition (give elementary proof here) with a new highest-energy component obstruction, not first graph reduction. Standard elementary thermal β-swap is prior Scharlau–Mueller Lemma8 and Lostaglio–Alhambra–Perry Quantum2,52 (2018). Gibbs ratio interval characterization is classical thermomajorization. For a Gibbs initial state reachable set singleton, so source conjecture necessarily requires p≠g; this corrects any literal all-p reading.
+
+## 1. Model and exact theorem
+
+System has n≥2 finite energy eigenstates |i>, E_1≤…≤E_n with E_{n−1}<E_n (unique highest state). Fix finite β>0 and Gibbs probabilities g_i=e^(−βE_i)/Σ_j e^(−βE_j). Initial diagonal state p=(p_i) normalized, p≠g, no full-rank assumption. Let r_i=p_i/g_i, r−=min_i r_i, r+=max_i r_i; r−<r+. Choose a ratio R∈{r−,r+} different from r_n, and any donor j<n with r_j=R. Such a choice exists because p≠g and r_n cannot equal both endpoints. Let z=e^(−β(E_n−E_j))=g_n/g_j∈(0,1). Define the two-level β-swap boundary state q* by
+
+q*_n=z p_j=g_n R,
+q*_j=(1−z)p_j+p_n,
+q*_i=p_i for i≠j,n.
+
+Then q* is in the thermomajorization polytope T(p,H_S), on its relative boundary, but cannot be attained exactly by any finite Gibbs bath and any energy-preserving unitary, regardless of bath degeneracies and energies. If p>0, q*>0: thus unattainability is not an artifact of a zero eigenvalue in target.
+
+More quantitatively, let Δ=E_n−E_1>0, m any positive integer bath dimension. For an arbitrary attained population q under such a bath, write e_m=1/(Σ_{k=0}^{m−1}e^{β kΔ}). Then
+
+|q_n−q*_n| ≥ g_n |r_n−R| e_m >0.                         (1)
+
+Consequently trace distance from q* (half trace norm of states) is ≥g_n |r_n−R| e_m for every finite bath of dimension at most m. This remains true for arbitrary initial coherences if the energy populations are p: the top-energy projector commutes with H_S and exact time covariance ensures output populations of a nondegenerate highest eigenstate depend only on energy-diagonal blocks (for lower degeneracies the statement is only made for diagonal p).
+
+An explicit m-level ladder bath with energies 0,d,…,(m−1)d, d=E_n−E_j, and swap unitary between the pairs |n,k>↔|j,k+1>, k=0,…,m−2, all other vectors fixed, gives
+
+D_tr(q^(m),q*)=g_n |r_n−R|/[Σ_{k=0}^{m−1}e^{β k d}].      (2)
+
+Thus boundary is approachable exponentially in bath dimension, but never exact for finite m. If an extreme-ratio donor j can be chosen among the minimum-energy states (d=Δ), the lower (1) and upper (2) match: exact minimum trace-distance error over all bath spectra/degrees and all allowed unitaries with bath dimension≤m. This subclass includes the original qubit case for every nongibbs initial state, and higher-dimensional systems with r_1 one extreme distinct from r_n; no claimed sharp coefficient or exact optimum for other initial states. Exact minimum dimension for tolerance ε in matched subclass is least m≥1 with Σ_{k=0}^{m−1} e^{βkΔ} ≥ g_n|r_n−R|/ε (ε>0). No inference about physical machine costs or finite-time interaction strength.
+
+## 2. Boundary state and finite-bath ratio identity
+
+The population β-swap is column-stochastic and fixes g: on j,n, its matrix in order j,n is [[1−z,1],[z,0]], where g_n=z g_j. Thus q* thermomajorized by p by standard d-stochastic characterization (also explicit approximation below). For any Gibbs-stochastic D, output ratio q_i/g_i = Σ_l (D_il g_l/g_i) r_l is a convex average of initial ratios, since Dg=g. Hence all points in T satisfy r−≤q_i/g_i≤r+. The displayed q* attains either upper or lower extreme for i=n, while p itself has strict inequality at that endpoint. This supporting linear functional is not constant on T; therefore q* lies on its relative boundary. p≠g required; fully Gibbs p stays fixed under all maps. Even if n-level polytope has smaller affine dimension the nonconstant supporting face argument is sufficient.
+
+For clarity prove the finite-bath ratio formula directly at actual microscopic energy eigenstates, not just Gibbs-stochastic system populations. Bath has basis b=1,…,m, arbitrary real eigenenergies B_b (repeated degeneracies allowed), Gibbs weights w_b=e^(−βB_b)/Z_B>0. Put U energy-conserving on system⊗bath, so U_{i b,l c}=0 unless E_i+B_b=E_l+B_c. For diagonal input p⊗w, final joint population P'_{i b}=Σ_{l,c}|U_{i b,l c}|² p_l w_c. But energy equality gives g_l w_c=g_i w_b for every nonzero matrix entry. Therefore
+
+P'_{i b}/(g_i w_b)=Σ_{l,c}|U_{i b,l c}|² r_l,
+
+and row normalization of unitary makes this a convex combination. Marginal ratio q_i/g_i is then the w_b-weighted mixture of these row ratios. If B_b is a maximum bath energy, total E_n+B_b is maximal, and uniqueness of E_n forces every possible input in this shell to have system state n. Hence P'_{n b}/(g_n w_b)=r_n exactly on every such row, even with arbitrary bath degeneracy and unitary. Since each w_b>0, q_n/g_n cannot equal a different global extreme R. For R=r+ we have R−q_n/g_n≥|R−r_n|×Σ_{b top}w_b; for R=r− analogous opposite inequality. This proves finite-bath nonattainment directly. It does not assert every boundary point is unattainable (identity p is always attainable).
+
+## 3. Uniform bath dimension bound (arbitrary spectral widths)
+
+The top-level mass bound in Section2 alone can become tiny if arbitrary bath energies are spread far apart. Energy conservation gives a stronger argument through the standard resonance components. Form graph on distinct bath energies, connecting B and B' iff B−B'=E_i−E_l for any system levels. Each eigenstate of the bath inherits its energy-level component. Nonzero joint matrix elements U cannot connect bath components, by the energy equality. This is the elementary von Ende Proposition4 decomposition: global unitary preserves system⊗component; the Gibbs bath density is the statistical mixture of component thermal densities. 
+Within each component C, any eigenstate b with B_b=max energy of C also has row (n,b) supported only on system n. Indeed input must come from C, and E_l≤E_n and B_c≤max C; equality of sum forces l=n and B_c=max C. Thus all component tops have exact row ratio r_n, even if not global bath maximal energy. Let W_C=Σ_{b∈C}w_b and W_C^top sum over its maximal-energy eigenstates.
+
+Order energies within C with multiplicity, B_{(1)}≤…≤B_{(m_C)}. Consecutive gaps are bounded by Δ: a gap >Δ would disconnect component because all resonance edges have absolute difference ≤Δ. Thus B_{(m_C)}−B_{(m_C−k)}≤kΔ for k=0,…,m_C−1. With degeneracies no issue; the gap is zero. The weight of one top eigenvector relative to W_C obeys
+
+w_top/W_C = 1/[Σ_{k=0}^{m_C−1} exp(β(B_top−B_{(m_C−k)}))]
+≥ 1/[Σ_{k=0}^{m_C−1} exp(β kΔ)]
+≥ e_m.
+
+The whole top eigenspace has at least this weight. Summing disjoint components W_C^top≥e_m W_C and Σ W_C=1 gives total frozen-top row mass ≥e_m. Substitute into row ratio interval bound from Section2 to prove (1) uniformly arbitrary bath spectra. In particular arbitrary common energy shifts and distant nonresonant components cannot evade fixed dimension gap. The marginal event measuring |n><n| bounds trace distance from below by absolute population difference; thus (1) also holds as trace distance for any output even if it contains coherence (for diagonal input with unique top this argument is sufficient).
+
+## 4. Exact ladder construction and matching optimum subclass
+
+Use bath dimension m, spacing d=E_n−E_j>0, bath weights w_k=z^k/Σ_{l=0}^{m−1}z^l for k=0,…,m−1. Define disjoint pair swaps |n,k>↔|j,k+1> for k=0,…,m−2 and identity on the complement. They are exactly energy-preserving even if additional accidental resonances exist, because each swap acts within a total-energy eigenspace. On every output row (n,k), k<m−1, the ratio is r_j=R; on final row (n,m−1) it is r_n. Therefore q_n^(m)/g_n=R(1−w_{m−1})+r_n w_{m−1}. Other marginal populations outside j,n unchanged; conservation of trace means q_j^(m)−q*_j=−(q_n^(m)−q*_n). Consequently trace distance exactly g_n|R−r_n| w_{m−1}, with w_{m−1}=1/Σ_{k=0}^{m−1}e^{βkd}. This proves (2) and closure attainability without relying on ideal thermal operation terminology. It also identifies the exact minimum for d=Δ because all possible operations of dimension≤m satisfy (1) and this ladder has m. For m=1 the formula reduces to identity and exact distance g_n|R−r_n|, as expected. Explicit bound for matched subclass is exponential, asymptotic (1−e^(-βΔ)) e^(-βΔ(m−1)) times g_n|R−r_n|. No claim energy conservation can be relaxed, all boundaries inaccessible, or extension to degenerate highest eigenspace with mixed ratios.
+
+## 5. Scope and source credit
+
+For every finite positive temperature nondegenerate system and every nonequilibrium diagonal input, at least one relative-boundary state unavailable under exact finite baths. This directly resolves Fig5 higher-dimensional nonattainment conjecture, with stronger finite-dimension error bound and exact subclass optimizer. It complements rather than supersedes source Cor12 relative-interior reachability and source qubit Lemma8. The geometric ladder mechanism and resonance-component decomposition are prior as explicitly credited. No claim for the source separate Noisy(n,n) problem (already solved), arbitrary catalysts, thermal operations with average rather than exact energy conservation, general coherent input with degeneracies, or physical experiment. Priority provisional, independent proof and direct priority audit needed.
