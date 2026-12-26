@@ -1,5 +1,12 @@
 # Math research — Blake Stone
 
+## December 26 — Regular polygon union conjectures and exact Lean VC bound (02:54 UTC)
+
+- [Regular polygons: modular shift and local critical-point classification](Geometry/Kiss-Vidnyanszky-Regular-Polygon-Unions-Exact-Classification-20261226/README.md): Kiss–Vidnyánszky 2014 Conjectures 4.1 and 4.2 and Question 4.5, exact signed support-line quadratic and rotation-dependent twisted Fourier energy. Higher ratio iff k≡1 mod n for the source shifts; local maximum up to k≤1+n/2 and saddle above. Counterexamples with floor(n/2)+2 copies for every n≥3, disproving proposed minimum n for n≥5 but not establishing exact minimum. Two independent internal audits; priority provisional.
+- [Actual Lean block-polynomial shattering and 6V bound](Verification/BIST-Block-Polynomial-VC-Shattering-Lean-20261226/README.md): Arbitrary field/domain and degree D; 2^t≤choose(V+Dt,V), degree≤3 gives t<6V using exact rational binomial estimates. Fresh pinned proof builds and separate importer checks, standard axioms only. No Lean matrix encoding, random sampling, or group-query runtime claim.
+
+One audited mathematical result package and one verified formalization component, no external peer review or priority assertion.
+
 ## December 26 — Sharp expander robustness (02:49 UTC)
 
 - [Degree robustness of expanders: Open Problem 1](Graph-Theory/Olesker-Taylor-Sauerwald-Sylvester-Degree-Robustness-Open-Problem1-20261226/README.md): Degree-free lower bound from vertex expansion alone is false; the inverse-degree repair is sharp in degree, and a genuinely degree-free spectral bound under actual spectral expansion retains more than 80% in the source perturbation range. Exact independent mathematical audits. No cover-time OP2 solution or accepted erratum.
