@@ -2,6 +2,8 @@
 
 **26 December 2026 · proposed proofs for evaluation**
 
+[Multidimensional Rio inequality and sharp constants on the line](Moments/Rio/README.md) · [16-page manuscript](Moments/Rio/paper.pdf) · [Lean counterexample](Moments/Rio/formal/README.md)
+
 [Sharp rates for sparse moments and Gaussian location mixtures](Moments/README.md) · [Manuscript](Moments/paper.pdf)
 
 [Fixed-dimensional off-grid prediction](SeveralDimensions/Prediction/README.md) · [15-page manuscript](SeveralDimensions/Prediction/paper.pdf)

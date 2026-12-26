@@ -46,3 +46,7 @@ The [fixed-dimensional construction](SeveralDimensions/README.md) proposes a pol
 ## Positive recovery and Gaussian mixing laws · 26 December 2026
 
 The [moment paper](Moments/README.md) develops a new candidate solution to the local positive realization problem. It gives matching minimax orders jointly in the size of the latent support, precision and Wasserstein order for raw moment observations and known Gaussian noise in fixed dimension. It also supplies the local result needed for a single positive measure predicting every image resolution. The [first exact-branch draft](Moments/reviews/earlier-exact.tex) required a longer perturbation argument for commutators. The current proof removes that step by real skew-adjointness.
+
+## Transport and smooth metrics · 26 December 2026
+
+The [Rio comparison project](Moments/Rio/README.md) grew out of the critical-order transport step in [moment recovery](Moments/README.md). The proposed comparison removes the dependence on support size and gives sharp dimension and order growth, an exact one-dimensional solution and a martingale type criterion. Its [separate formal check](Moments/Rio/formal/README.md) covers the order-ten counterexample. Keep formal and analytic results distinct. The next step for higher derivatives is a dimension-sharp Whitney extension with nonzero polynomial jets. A discounted iteration on directional second differences can subtract an arbitrary local Taylor polynomial exactly if its second directional derivatives are approximated recursively.

@@ -4,6 +4,8 @@
 
 [Manuscript](paper.pdf) · [Editable source](paper.tex) · [Prior work](prior.tex) · [Checks](verify.py) · [Project index](../README.md)
 
+[Subsequent work on transport and smooth probability metrics](Rio/README.md) removes the support-size loss in the critical-order comparison. The proof of the present statistical result stands independently.
+
 ## The statistical question
 
 A measurement is a hidden signal plus Gaussian noise. Many independent measurements come from the same unknown distribution of signals. If the signals can take at most \(r\) values, how accurately can one recover the distribution itself? The values can be arbitrarily close and their probabilities arbitrarily small. Transportation loss measures how far mass has to move to turn one distribution into the other. Increasing the order \(p\) penalizes moving even a small amount of mass a long way.
