@@ -1,5 +1,15 @@
 # Math research — Blake Stone
 
+## December 26 — Full triangle-free extremal conjectures and canonical named-group Lean theorem (03:25 UTC)
+
+- [Ahanjideh–Ekim–Yıldız Conjectures 6.1 and 6.4](Graph-Theory/Ahanjideh-Ekim-Yildiz-Triangle-Free-Full-Degree-Matching-Conjectures-20261226/README.md): Exact triangle-free edge maximum fΔ(d,m) for every d,m; degree-deficiency implies D4 and credited strong Brandt–Thomassé classification, with exact C5 and Andrásfai endpoint cases. Prior constructions and conditional knapsack, known Z(d) results including TruReTuring range credited. Three exact independent internal audits; priority provisional.
+- [Canonical Mathlib GL/SL/PGL/PSL end-to-end full reconstruction in Lean](Verification/BIST-Canonical-Named-Matrix-Groups-Full-Reconstruction-Lean-20261226/README.md): Actual named groups and faithful subgroup-product embedding, not merely assumed explicit representations. Exact uniform-query sufficient-event failure≤2^(1−n), n≥36, m=2560(6nD²+n+ell); ten pinned fresh modules plus independent exact importer. Mathematical noncomputable theorem, no runtime or arbitrary group claim.
+- [Higher-power full-lattice Hardy weights](Analysis/Hake-Keller-Pogorzelski-Lattice-Hardy-Higher-Powers-20261226/README.md): Positive inverse Green kernel capacity extends the common σ≤1 classification to all 0<σ<d/2, criticality threshold, energy equality and sharp near-infinity constant. Prior half-line higher-power theorem credited; no claim of expressly open named problem resolution.
+- [Noncommutative cancellative power-monoid augmentation rigidity](Algebra/Noncommutative-Cancellative-Power-Monoid-Augmentation-20261226/README.md): Infinite-order-unit reconstruction and every reduced finitary power-monoid isomorphism is pointwise augmentation, with unit-group recovery for cancellative monoids. Existing arbitrary-group existence theorem and commutative antecedents credited; torsion-unit case separate.
+- [Generalized elephant C¹ all-interior phase companion](Probability/Maulik-Roy-Sadhukhan-All-Interior-C1-Random-Phase-Companion-20261226/README.md): Exact random ODE phase and atomlessness all interior roots η∈(1/2,1], complement to main transience theorem; no new separate conjecture count.
+
+Three audited mathematical packets, one strengthening companion and one checked consolidated formal theorem. Internal review, not peer review or established priority.
+
 ## December 26 — Static branching survival conjecture, elephant transience and end-to-end represented-group Lean theorem (03:16 UTC)
 
 - [Engländer–Sieben Conjecture 6.1: exact second-order annealed survival](Probability/Englander-Sieben-Conj6-1-Static-Bernoulli-BRW-Second-Order-20261226/README.md): Full positive n^(-3/2) coefficient in dimension one (2010 conjecture restated 2026), additional exact dimension-two and transient-dimension corrections, and companion Gaussian environmental fluctuation theorem through d=4 / non-Gaussian Green scenery limit d≥5. Static iid critical binary branching, prior leading theorem/spine credited; no new priority claim.
