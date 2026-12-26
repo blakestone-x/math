@@ -1,0 +1,1 @@
+December 26, 2026. Original 2011 Table2 values and 2013 positive-margin convention directly checked. Earlier source simulation scaling and one-dimensional ladder formulas credited. Independent derivations and matching nine table values documented. Priority provisional; no new conjecture-resolution count.

@@ -1,0 +1,7 @@
+# Exact finite-bath population reachability for all finite Hamiltonians
+
+**Status:** Both the general theorem and generic-gap corollary passed independent mathematical audits twice; priority provisional, no external review or Lean claim.
+
+For diagonal energy-basis populations of an arbitrary finite real Hamiltonian (including commensurate/incommensurate gaps and stated degeneracies), exact reachability by finite Gibbs baths is characterized by thermomajorization plus strict positivity of the associated integer Laurent polynomial on every nonempty Newton face, or the zero polynomial, for each tight subset constraint. This distinguishes finite-bath attainability from closure. An integer Laurent positive-multiplier theorem (De Angelis 1994 and De Angelis–Tuncel 2001) is the prior algebraic mechanism; a shell count, simultaneous saturation and exact face-relative-interior construction link it to the thermodynamic criterion. The generic rationally independent gap corollary gives the especially simple incident-face condition: exact q is reachable if and only if p lies in its minimal thermomajorization face. No coherent-input or actual device implementation claim.
+
+[General proof](manuscript.md) · [PDF](paper.pdf) · [Independent audit 1](energy-audit.md) · [Independent audit 2](independent-audit.md) · [Generic-gap corollary](generic.md) · [PDF](generic.pdf) · [Generic audit 1](generic-energy-audit.md) · [Generic audit 2](generic-independent-audit.md) · [Priority screen](priority-screen.md) · [Checksums](SHA256SUMS)
