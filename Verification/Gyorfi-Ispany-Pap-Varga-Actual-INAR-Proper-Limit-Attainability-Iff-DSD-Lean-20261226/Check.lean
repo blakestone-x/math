@@ -1,0 +1,100 @@
+import INARConverse
+#check INAR.pgf_continuousOn
+#check INAR.DSD_residual_actual
+#check INAR.runPGF_exact
+#check INAR.survival_tendsto_zero
+#check INAR.runPGF_limit_divergent
+#print axioms INAR.pgf_continuousOn
+#print axioms INAR.DSD_residual_actual
+#print axioms INAR.runPGF_exact
+#print axioms INAR.survival_tendsto_zero
+#print axioms INAR.runPGF_limit_divergent
+#check INAR.levyKernel_deficit_tsum
+#check INAR.deficit_thin_identity
+#check INAR.residual_deficit_identity
+#check INAR.compound_residual_exact
+#check INAR.canonical_binomial_compare
+#check INAR.negBinomial_hasSum
+#check INAR.residualRate_levy
+#print axioms INAR.levyKernel_deficit_tsum
+#print axioms INAR.deficit_thin_identity
+#print axioms INAR.residual_deficit_identity
+#print axioms INAR.compound_residual_exact
+#print axioms INAR.canonical_binomial_compare
+#print axioms INAR.negBinomial_hasSum
+#print axioms INAR.residualRate_levy
+
+#check INAR.canonicalINAR_exact_limit
+#print axioms INAR.canonicalINAR_exact_limit
+
+#check INAR.canonicalINAR_pgf
+#print axioms INAR.canonicalINAR_pgf
+
+#check INAR.canonicalResidualMass_pgf
+#print axioms INAR.canonicalResidualMass_pgf
+
+#check INAR.thinMass_pgf
+#print axioms INAR.thinMass_pgf
+
+#check INAR.canonical_compound_DSD
+#print axioms INAR.canonical_compound_DSD
+
+#check INAR.compoundMass_pgf
+#print axioms INAR.compoundMass_pgf
+
+#check INAR.pgf_mixMass
+#print axioms INAR.pgf_mixMass
+
+#check INAR.pgf_convMass
+#print axioms INAR.pgf_convMass
+
+#check INAR.pgf_coefficient_approx
+#print axioms INAR.pgf_coefficient_approx
+
+#check INAR.pgf_pointwise_coefficient_limit
+#print axioms INAR.pgf_pointwise_coefficient_limit
+
+#check INAR.canonicalINAR_coefficient_limit
+#print axioms INAR.canonicalINAR_coefficient_limit
+
+#check INAR.massL1_prefix_bound
+#print axioms INAR.massL1_prefix_bound
+
+#check INAR.coefficient_limit_massL1
+#print axioms INAR.coefficient_limit_massL1
+
+#check INAR.pgf_pointwise_massL1_limit
+#print axioms INAR.pgf_pointwise_massL1_limit
+
+#check INAR.canonicalINAR_totalVariation_limit
+#print axioms INAR.canonicalINAR_totalVariation_limit
+
+#check INAR.massL1_pgf_limit
+#print axioms INAR.massL1_pgf_limit
+
+#check INAR.proper_pgf_pos
+#print axioms INAR.proper_pgf_pos
+
+#check INAR.residual_mass_compactness
+#print axioms INAR.residual_mass_compactness
+
+#check INAR.runMassFrom_pgf_factor
+#print axioms INAR.runMassFrom_pgf_factor
+
+#check INAR.tailSurvival_extract
+#print axioms INAR.tailSurvival_extract
+
+#check INAR.proper_INAR_limit_DSD
+#print axioms INAR.proper_INAR_limit_DSD
+
+#check INAR.pgf_eq_coeff
+#print axioms INAR.pgf_eq_coeff
+
+#check INAR.DSD_mass_zero_pos
+#print axioms INAR.DSD_mass_zero_pos
+
+#check INAR.DSD_attainment_totalVariation
+#print axioms INAR.DSD_attainment_totalVariation
+
+#check INAR.exact_attainable_DSD_iff
+#print axioms INAR.exact_attainable_DSD_iff

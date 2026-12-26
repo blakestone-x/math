@@ -1,5 +1,14 @@
 # Recent highlights
 
+## December 26 — Sharp 2D IDLA dispersion, weak thermal factorization, Robin counterexamples and complete INAR DSD equivalence in Lean
+
+- [Rivera–Stauffer–Sauerwald–Sylvester Open Problem 1](Probability/Rivera-Stauffer-Sauerwald-Sylvester-Sharp-2D-IDLA-Dispersion-Open-Problem1-20261226/README.md): exact order n log² n of sequential and parallel dispersion on square grid (worst origin) and torus (every origin); quantitative antipodal hole localization and survival tail.
+- [Cusumano et al weak partial-swap factorization](Quantum-Information/Cusumano-Cavina-Keck-DePasquale-Giovannetti-Complete-Weak-Partial-Swap-Factorization-20261226/README.md): all fixed nontrivial angles and finite-dimensional faithful or singular bath states, exponential factorization and vanishing mutual information. Mathematical quantum information, not bench validation.
+- [Laugesen perimeter-scaled Robin Conjecture D counterexamples](Analysis/Laugesen-Perimeter-Scaled-Robin-ConjectureD-Convex-Counterexamples-20261226/README.md): negative alpha unbounded below in convex domains, and planar disk beaten for every 0<alpha≤2pi. Higher-dimensional scaled cone extension, not box conjectures.
+- [Full proper-limit attainable iff DSD theorem in Lean](Verification/Gyorfi-Ispany-Pap-Varga-Actual-INAR-Proper-Limit-Attainability-Iff-DSD-Lean-20261226/README.md): actual arbitrary immigration normalized masses and binomial recursion, compactness necessity and residual-law sufficiency; the classical canonical-rate representation necessity, moment subclass and functional theorem remain prose.
+
+Three scoped mathematical groups, one full main-theorem Lean equivalence component. Independent internal review, not external acceptance or settled novelty.
+
 ## December 26 — Exact scale-free connectivity windows and actual INAR total variation in Lean
 
 - [Scale-free fault threshold and exact critical-window connectivity for both graph generation models](Graph-Theory/Takabe-Nakano-Wadayama-Scale-Free-Node-Faults-Exact-Critical-Windows-Two-Models-20261226/README.md): all power-law exponents gamma>2, truncated iid degree model, uniform simple and erased configuration graphs; exact Poisson isolates and connectivity threshold/window. Separate independently audited proofs; conditional degree/retention law, not fixed-host quenched.
