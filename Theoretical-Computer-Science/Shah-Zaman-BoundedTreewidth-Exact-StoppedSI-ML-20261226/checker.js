@@ -1,0 +1,25 @@
+const gcd=(a,b)=>{a=a<0n?-a:a;while(b){[a,b]=[b,a%b]}return a<0n?-a:a};
+const R=(n,d=1n)=>{n=BigInt(n);d=BigInt(d);if(!d)throw Error("den");if(d<0n){n=-n;d=-d}let g=gcd(n,d);return [n/g,d/g]};
+const add=(a,b)=>R(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),mul=(a,b)=>R(a[0]*b[0],a[1]*b[1]),Z=R(0n),O=R(1n),N=R(-1n);
+const fac=n=>{let a=1n;for(let j=2;j<=n;j++)a*=BigInt(j);return a};
+const perms=a=>!a.length?[[]]:a.flatMap((v,i)=>perms(a.filter((_,j)=>j!==i)).map(p=>[v,...p]));
+const zeros=n=>Array(n).fill(0), key=(flags,p,e)=>JSON.stringify([flags,p,e]);
+function put(M,flags,p,e,c){let k=key(flags,p,e),r=add(M.get(k)||Z,c);if(r[0])M.set(k,r);else M.delete(k)}
+function factor(V){V=[...V].sort((a,b)=>a-b);return {V,D:new Map(perms(V).map(o=>[o.join(","),new Map()]))}}
+function init(V,fn){let F=factor(V);for(let [o,M] of F.D)fn(o?o.split(",").map(Number):[],M,F.V);return F}
+function merge(A,B){let V=[...new Set([...A.V,...B.V])].sort((a,b)=>a-b),F=factor(V),L=V.length;let ia=A.V.map(x=>V.indexOf(x)).concat(L),ib=B.V.map(x=>V.indexOf(x)).concat(L);
+for(let [ok,M] of F.D){let ord=ok?ok.split(",").map(Number):[];let MA=A.D.get(ord.filter(v=>A.V.includes(v)).join(",")),MB=B.D.get(ord.filter(v=>B.V.includes(v)).join(","));
+for(let [ka,a] of MA)for(let [kb,b] of MB){let [fa,pa,ea]=JSON.parse(ka),[fb,pb,eb]=JSON.parse(kb),f=zeros(L),p=zeros(L+1),e=zeros(L+1);for(let i=0;i<ia.length;i++){let j=ia[i];p[j]+=pa[i];e[j]+=ea[i];if(i<fa.length)f[j]+=fa[i]}for(let i=0;i<ib.length;i++){let j=ib[i];p[j]+=pb[i];e[j]+=eb[i];if(i<fb.length)f[j]+=fb[i]}if(f.some(x=>x>1))continue;put(M,f,p,e,mul(a,b))}
+}return F}
+function forget(A,v){let i=A.V.indexOf(v),V=A.V.filter(x=>x!==v),F=factor(V),L=V.length;for(let [ok,M] of A.D){let o=ok.split(",").map(Number),j=o.indexOf(v),lo=j===0?-1:o[j-1],hi=j+1===o.length?-2:o[j+1],out=F.D.get(o.filter(x=>x!==v).join(","));
+for(let [k,c] of M){let [f,p,e]=JSON.parse(k);if(f[i]!==1)continue;let n=p[i],a=e[i],basef=f.filter((_,h)=>h!==i),basep=p.filter((_,h)=>h!==i),basee=e.filter((_,h)=>h!==i);let poly=a===0?[[n+1,R(1,n+1)]]:Array.from({length:n+1},(_,h)=>[h,R((-1n)**BigInt(n-h)*fac(n),fac(h)*BigInt(a)**BigInt(n-h+1))]);for(let [bound,sign] of [[hi,O],[lo,N]])for(let [h,coef] of poly){if(bound===-1&&h>0)continue;let pp=basep.slice(),ee=basee.slice();if(bound!==-1){let at=bound===-2?L:V.indexOf(bound);pp[at]+=h;ee[at]+=a}put(out,basef,pp,ee,mul(mul(c,coef),sign))}
+}}return F}
+function symbolic(adj,b,s){let B=b.reduce((a,x)=>a+x,0);if(!B)return O;let fs=[];for(let v=0;v<b.length;v++){if(v===s){fs.push(init([],(_,M)=>put(M,[],[0],[-b[v]],O)));continue}fs.push(init([v],(_,M)=>put(M,[0],[0,0],[b[v],-b[v]],O)));for(let u of adj[v])if(u===s)fs.push(init([v],(_,M)=>{put(M,[0],[0,0],[-1,0],O);put(M,[1],[0,0],[-1,0],O)}));else if(u<v)fs.push(init([u,v],(ord,M,V)=>{let e=[0,0,0],f=[0,0];e[V.indexOf(ord[0])]=1;e[V.indexOf(ord[1])]=-1;put(M,f,[0,0,0],e,O);f=f.slice();f[V.indexOf(ord[1])]=1;put(M,f,[0,0,0],e,O)}))}
+let todo=b.map((_,v)=>v).filter(v=>v!==s);while(todo.length){let cost=v=>new Set(fs.filter(F=>F.V.includes(v)).flatMap(F=>F.V)).size;todo.sort((a,b)=>cost(a)-cost(b));let v=todo.shift(),bucket=fs.filter(F=>F.V.includes(v));fs=fs.filter(F=>!F.V.includes(v));fs.push(forget(bucket.reduce(merge),v))}let F=fs.reduce(merge),ans=Z;for(let [k,c] of F.D.get("")){let [f,p,e]=JSON.parse(k);if(e[0]>=0)throw Error("nondecaying "+k);ans=add(ans,mul(c,R(fac(p[0]),BigInt(-e[0])**BigInt(p[0]+1))))}return mul(ans,R(B))}
+function subset(adj,b,s){let n=b.length,full=(1<<n)-1,memo=new Map();function rec(mask){if(mask===full)return O;if(memo.has(mask))return memo.get(mask);let rate=0,choices=[];for(let v=0;v<n;v++)if(mask>>v&1){rate+=b[v];for(let w of adj[v])if(!(mask>>w&1)){rate++;choices.push(w)}}let sum=Z;for(let w of choices)sum=add(sum,rec(mask|1<<w));let out=mul(sum,R(1,rate));memo.set(mask,out);return out}return rec(1<<s)}
+function graph(n,mask){let adj=Array.from({length:n},()=>[]),k=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++,k++)if(mask>>k&1){adj[i].push(j);adj[j].push(i)}return adj}
+function conn(adj){let seen=new Set([0]),q=[0];while(q.length)for(let w of adj[q.pop()])if(!seen.has(w)){seen.add(w);q.push(w)}return seen.size===adj.length}
+let checks=0,cyclic=0;function test(A,b){if(!conn(A))return;let cyc=A.reduce((a,l)=>a+l.length,0)>=2*A.length;for(let s=0;s<A.length;s++){let x=symbolic(A,b,s),y=subset(A,b,s);if(x[0]!==y[0]||x[1]!==y[1])throw Error(JSON.stringify({A,b,s,x:x.map(String),y:y.map(String)}));checks++;if(cyc)cyclic++}}
+for(let n=1;n<=4;n++)for(let g=0;g<2**(n*(n-1)/2);g++){let A=graph(n,g);if(!conn(A))continue;for(let b=0;b<2**n;b++)test(A,Array.from({length:n},(_,i)=>(b>>i)&1))}
+let rnd=7313;function rand(n){rnd=(Math.imul(rnd,1664525)+1013904223)>>>0;return rnd%n}for(let n=5;n<=6;n++)for(let i=0;i<25;i++)test(graph(n,rand(2**(n*(n-1)/2))),Array.from({length:n},()=>rand(5)));
+console.log(JSON.stringify({checks,cyclic,status:"PASS"}));
