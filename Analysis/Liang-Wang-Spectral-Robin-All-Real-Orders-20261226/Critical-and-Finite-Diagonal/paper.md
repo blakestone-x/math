@@ -1,0 +1,72 @@
+# Critical logarithmic spectral Robin radius and finite diagonal Green radius: continuation across d=2s
+
+Mathematical manuscript, 26 December 2026. Two independently assigned cold mathematical audits passed; priority provisional. Not formally verified or externally peer reviewed. Exact frozen audit source SHA256: e806eadb579cd250e2da12a2c6899340175ed6375074ebecf9f2d91eb4b4d4df.
+
+Companion to all-real transient spectral Robin theorem exact SHA 8ae68d70128c1537c469e9cb201f6033918f07922767c5656f4beab72c59390e. Liang–Wang arXiv:2609.29288v2 explicitly assumes d>2s; their Theorem 1.7 discussion physical p4 says the planar logarithmic case lies outside its range. Classical planar logarithmic Robin convexity and harmonic/conformal radius theory already prior and credited in both Djitte–Sueur 2602.07221 Remark 1.10 and Liang–Wang. No new claim for classical planar case. Here extend the same bridge mechanism to the critical spectral order s=d/2 in every dimension, and to the finite-diagonal range d/2<s≤(d+1)/2, with complete radius inequality/equality. No claim beyond this latter range. Exact primary and initial conventional searches for critical spectral/Navier logarithmic Robin convexity and radius BM found classical and the transient Liang–Wang theorem, not this full extension; separate prior search pending. Same program, no separate source count.
+
+## Setting and exact theorem
+
+For bounded open convex Ω⊂R^d with nonempty interior, write A=−Δ_D, and K_{s,Ω} for the inverse spectral power kernel, defined by the killed Brownian heat integral t^{s−1}p^Ω_t/Γ(s), Brownian generator Δ. Let c_{d,s}=(4π)^{−d/2}/Γ(s).
+
+At the critical order s=d/2 define the canonical free fundamental kernel Φ(z)=−2c_{d,s}log|z| (zero at |z|=1). Define R_Ω(x) by the continuous diagonal extension of Φ(x−y)−K_{s,Ω}(x,y). Then R is smooth, locally uniformly strictly convex with positive-definite Hessian everywhere, diverges to +∞ at the wall, and has unique nondegenerate minimizing center. Its exponential radius
+r_Ω(x)=exp[−R_Ω(x)/(2c_{d,s})]
+satisfies pointed Brunn–Minkowski concavity exactly as in the transient theorem, with interior-weight equality iff Ω_1−x_1 and Ω_0−x_0 are positive homothetic. Adding any other constant to the fundamental kernel just changes radius by a fixed positive factor.
+
+For d/2<s≤(d+1)/2, put p=2s−d∈(0,1]. The actual (non-renormalized) diagonal Green function G_Ω(x)=K_{s,Ω}(x,x) is positive and smooth inside, extends continuously by zero on the wall, and its power radius r_Ω(x)=G_Ω(x)^{1/p} satisfies the same pointed Minkowski inequality, with interior-weight equality iff positive pointed homothety, **including p=1**. Consequently this radius is strictly concave in x and the diagonal Green function has a unique maximizer in Ω. No Hessian nondegeneracy asserted for the finite-diagonal radius. Taking optimal centers in either regime gives the corresponding Minkowski inequality for maximum radius with equality iff domains are positive homothetic translates.
+
+## 1. The bridge fitting radius and its integrability
+
+Use the standard duration-one Brownian bridge b for generator Δ from 0 to 0; write K for its closed convex hull. Set λ=λ_K(Ω,x)=max{a≥0:x+aK⊂closure Ω}. From the transient companion this positive finite variable is concave in the Minkowski pair (Ω,x) for each K, continuous in nontrivial K for Hausdorff metric, and the duration-t bridge survives in Ω exactly when t<λ² except for one possible threshold equality for each fixed K. The bridge exit law is p^Ω_t(x,x)/g_t(0)=P(survival) and g_t(0)=(4πt)^{-d/2}.
+
+For completeness let M=max_{z∈K}|z|=sup_u |b(u)|. It is almost surely finite positive, has finite moments of all positive orders by the representation b(u)=W_u−uW_1 and Gaussian maximal tails, and has finite inverse moments of all orders: evaluate b at any fixed k distinct interior times, whose joint dk-dimensional Gaussian covariance is positive definite. Its bounded joint density gives P(M≤a)≤C_k a^{dk} for 0<a≤1; choose k so dk exceeds a given inverse moment order and integrate this tail. In particular E|log M|<∞. For δ_x=dist(x,Ω^c)>0 and D=diam Ω,
+δ_x/M ≤ λ ≤ D/M,
+so E|log λ|<∞ and all positive moments of λ are finite. These bounds hold uniformly in x on any interior compact subset (and upper positive moment bound globally).
+
+We also use the support property from the transient companion, strengthened in a straightforward way: for any compact convex hull K_0 of finitely many points including 0, and ε>0, P(d_H(K,K_0)<ε)>0. Construct a continuous path from 0 visiting each generating point and back to 0 by linear interpolation. Its closed convex hull is exactly K_0. Brownian bridge has full uniform support on paths closing at zero, so the desired event has positive probability. For K_0=[0,e] with e unit, this probability is independent of e by isotropy.
+
+## 2. Exact logarithmic normalization
+
+At s=d/2 write c=c_{d,s}. The free fundamental kernel has the convergent subtraction representation off the origin
+Φ(z)=c∫₀^∞[exp(−|z|²/(4t))−exp(−1/(4t))]dt/t=−2c log|z|.
+The identity is Frullani's formula after u=1/t; it fixes the additive constant exactly to make Φ=0 at radius1. Thus the regular part at the diagonal is
+R_Ω(x)=c∫₀^∞[1−p^Ω_t(x,x)/g_t(0)−exp(−1/(4t))]dt/t.           (1)
+This integral genuinely extends the off-diagonal regular part continuously. For t near zero, Hunt's difference term between g_t(y−x) and p^Ω_t(x,y) is exponentially small in 1/t uniformly on compact interior products, using the exit point's distance from y; subtraction term is also exponentially small. For large t, the difference between the two free exponential terms is O(1/t) uniformly on compact x,y. The killed heat kernel decays uniformly exponentially: survival has a uniform positive chance to fail in a fixed time unit in an enclosing ball, and semigroup at the last unit of time bounds kernel by the free kernel supremum times preceding survival. Therefore the weighted integral converges absolutely on both ends and dominated convergence yields continuity through diagonal.
+
+Insert the bridge exit probability in (1), subtract/add the deterministic step 1_{t>1}, and apply Fubini to the difference of the two steps: for each λ,
+∫₀^∞|1_{t>λ²}−1_{t>1}|dt/t=2|log λ|,
+integrable as shown above. The signed integral is −2log λ. The remaining constant integral equals
+∫₀^∞[1_{t>1}−exp(−1/(4t))]dt/t
+=∫₀^∞[1_{u<1/4}−exp(−u)]du/u=γ−log4,
+where γ is Euler's constant (the usual exponential-integral identity). Consequently the exact formula is
+R_Ω(x)=c(γ−log4−2 E log λ),
+r_Ω(x)=2e^{−γ/2} exp(E log λ).                              (2)
+All signs and normalization are fixed by Φ above. For instance classical d=2,s=1 the exponent denominator 2c=1/(2π) is the ordinary conformal radius normalization.
+
+The proof of positive Hessian repeats the transient argument with f(z)=−log z: on the event K is ε-close to [0,e], for x and x±he in an interior compact enlargement of distance δ>0, λ-values lie in (0,2D], and every active normal n has slope n·e/h_K(n)≥δ/(8D), by choosing ε<min(1/4,δ/(4D)). Hence λ(x−he)−λ(x+he)≥2h δ/(8D), λ(x)≥ their average by concavity, and f''(z)=1/z²≥1/(2D)² on this interval. Convex decrease of f gives a uniform positive central second-difference lower bound times h² on that event, nonnegative elsewhere; (2) yields positive compact-uniform Hessian after smoothness below. For wall divergence use the same unit normal at nearest boundary and range-near-segment event with ε<1/4: λ≤δ_x/(1−ε) on an event of fixed positive probability. Elsewhere f(λ)≥log M−log D, an integrable lower bound independent of x, so E f(λ)→+∞ as δ_x→0. This proves existence and uniqueness/nondegeneracy of center.
+
+## 3. Exact finite diagonal normalization
+
+When p=2s−d>0, the Green heat integral is finite at the diagonal even at t=0 since p^Ω_t(x,x)≤g_t(0) and the weight exponent is p/2−1>−1. At infinity killed heat exponential decay gives integrability. Inserting the bridge survival probability and using Tonelli gives the actual diagonal Green kernel
+G_Ω(x)=c_{d,s} E ∫₀^{λ²} t^{p/2−1}dt
+      =(2c_{d,s}/p) E λ^p.                                  (3)
+This identity in fact holds for all p>0; radius concavity below asserted only p≤1.
+
+G is positive. It tends to zero at the boundary. To show this, along any sequence x_m approaching boundary, take a nearest-wall supporting normal n_m and pass to a subsequence with n_m→n. At nearest support gap δ_{x_m}, λ_K(Ω,x_m)≤δ_{x_m}/h_K(n_m) whenever denominator positive. Almost surely h_K(n)>0 because n·b is a nontrivial scalar Brownian bridge and its supremum is strictly positive almost surely (e.g. reflection principle gives P(sup≤a)=1−e^{-a²} for a>0 in generator-Δ scaling). Continuity h_K(n_m)→h_K(n) then gives λ→0 almost surely on that subsequence. Dominated convergence using λ^p≤D^p M^{-p}, integrable above, proves G→0 along it. Every subsequence admits such a further subsequence, giving the full assertion. Smoothness proven next. Positive interior values and boundary zero on bounded Ω yield interior maximum; strict concavity of power radius below guarantees uniqueness.
+
+## 4. Interior smoothness in both regimes
+
+For 0≤p≤1 (critical p=0), define the free renormalized kernel
+Φ_p(z)=c_{d,s}∫₀^∞ t^{p/2−1}[exp(−|z|²/(4t))−exp(−1/(4t))]dt.
+For p=0 take z≠0, agreeing with the logarithmic kernel. For p>0 the integral is continuous even at z=0; near zero t integrable and at infinity the exponential difference is O(1/t), with p<2. Put H_p=Φ_p−K_{s,Ω} off diagonal. Hunt small-time estimates and the same large-time subtraction/exponential killed heat estimate as in §2 give a continuous extension of H_p on Ω×Ω, even at diagonal. It is smooth jointly, as follows.
+
+For any fixed compact interior y-set, differentiation of order k≥1 in y of the free-from-exit Gaussian g_v(y−B_τ) satisfies an integrable bound in the representation
+H_p(x,y)=Γ(s)^{-1}∫₀^∞ t^{s−1}[E_x(1_{τ<t}g_{t−τ}(y−B_τ))−(4πt)^{-d/2}exp(−1/(4t))]dt.
+The reference term is independent of y. For near v=0 all derivatives have exponential suppression from |y−B_τ|≥δ. For v≥1, because Brownian paths are continuous, B_τ lies on the boundary, hence |y−B_τ|≤D. The first derivative then obeys the sharper bound C v^{-d/2−1}; derivatives k≥2 obey C_k v^{−d/2−k/2}≤C_k v^{-d/2−1}. Thus after changing variable v=t−τ the high-v integral weighted by v^{s−1} is finite because d/2+1>s (p≤1). If s≤1 use (v+τ)^{s−1}≤v^{s−1}; otherwise bound by C_s(v^{s−1}+τ^{s−1}). The extra τ moment is uniformly finite over x in Ω by enclosing ball exit tails, and the v-integral with the second term is also finite (at infinity v^{-d/2−1}). Therefore all pure y-derivatives of positive order exist with uniform boundedness on compact interior products, by differentiating differences from a fixed y-value under integrable derivative bounds, so no divergent unsubtracted k=0 integral is used. Continuity in y follows under the same bounds. By symmetry all pure x-derivatives bounded as well. As in the transient companion, localize H_p by compactly supported cutoffs in x and y, use Fubini for weak derivatives and Plancherel with (1+|ξ|²+|η|²)^m≤C_m[(1+|ξ|²)^m+(1+|η|²)^m] to obtain joint H^m for every m, hence C∞ by Sobolev embedding. Consequently the diagonal H_p(x,x) is smooth. At p=0 it equals R; at p>0 the finite diagonal Green equals the finite constant Φ_p(0) minus H_p(x,x), so is smooth. No derivatives of the fitting radius itself were presumed.
+
+## 5. Pointed Minkowski inequality and complete equality, even p=1
+
+The fitting inequality λ_θ≥(1−θ)λ_0+θλ_1 is pathwise by Minkowski inclusion. Define mean M_p(U)=(E U^p)^{1/p} for 0<p≤1 and M_0(U)=exp(E log U). For either, M is increasing, homogeneous, concave on positive random variables with the above integrability. To verify concavity put a=M(U), b=M(V), m=(1−θ)a+θb, η=(1−θ)a/m. Normalize U/a and V/b. For p>0 Jensen for concave z^p gives E[η U/a+(1−η)V/b]^p≥1; for p=0 Jensen for log gives E log[η U/a+(1−η)V/b]≥0. Restoring m proves the assertion. For p<1 equality in these inequalities at interior weights requires U/a=V/b a.s. The formulas (2), (3) yield the stated radius inequalities.
+
+For clarity a single geometric argument gives exact equality characterization even for endpoint p=1 where the mean is linear. If shifted convex bodies A_i=closure Ω_i−x_i are not positive homothetic, their radial lengths r_i(e) have ratios q_e=r_1(e)/r_0(e) nonconstant over unit directions; choose e,f with q_e>q_f and any T with 1<T<q_e/q_f. Let K_0=conv(0,r_0(e)e,(r_0(f)/T)f). The fitting λ_0(K_0)=1 is achieved at the e-vertex on the boundary of A_0, with the f-vertex strictly interior; λ_1(K_0)=Tq_f is achieved at the f-vertex on the boundary of A_1, with the e-vertex strictly interior. These facts follow directly from convexity and radial lengths, and work also in d=1 using opposite directions. At the candidate fit (1−θ)λ_0+θλ_1, the origin and both scaled vertices of K_0 are in the strict interior of (1−θ)A_0+θ A_1: for each nonzero vertex its corresponding two points at the original fits are in the two closed bodies, at least one is strict interior and both coefficients positive. A convex hull of finitely many interior points has a positive margin in that open convex body. Hence λ_θ(K_0)>(1−θ)λ_0(K_0)+θλ_1(K_0). By continuity in K and the bridge support near this finite hull, strict inequality holds on an event of positive probability, while non-strict holds everywhere. The means M_p for 0≤p≤1 are strictly monotone under a positive-probability strict increase; thus the radius inequality is strict in the nonhomothetic case, even p=1. Conversely positive homothety makes λ_0,λ_1 proportional for every K and λ_θ their exact weighted sum; homogeneity gives equality. In a fixed bounded domain distinct points are not positive pointed homotheties by volume and boundedness, so strict concavity follows. Maximizing radii over points gives the claimed equality for optimal radii, since the interpolated point is an available point and strict inequality would persist to the maximum.
+
+This completes the critical and finite-diagonal continuation. For d=2s with s=1 the classical planar theory remains prior; no assertion is made for radius concavity at p>1 or for other boundary conditions.
