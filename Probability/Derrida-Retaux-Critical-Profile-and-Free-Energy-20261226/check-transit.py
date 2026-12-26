@@ -59,8 +59,10 @@ def barriers():
         t = T + [-4*e]
         positive(p, 2, 2*R)
         positive(add(X, scale(-1, p)), 1, 2*R)
+        positive(add([0, 0, 1], scale(-1, p)), 2, 2*R)
         dp = [j*p[j] for j in range(1, len(p))]
         positive(add([1], scale(-1, dp)), 0, 2*R)
+        positive(add(dp, [0, -Q(1, 2), 1]), 2, 2*R)
         dt = [j*t[j] for j in range(1, len(t))]
         positive(add([4, 2], [0, 0] + dt), 0, 2*R)
 

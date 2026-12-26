@@ -39,7 +39,7 @@ Proposed exact signed time-gap identity, uniform local limit and spectral formul
 
 ## [Derrida–Retaux transitions, periodic free energy and Gaussian fluctuations · 26 December 2026](Probability/Derrida-Retaux-Critical-Profile-and-Free-Energy-20261226/README.md)
 
-Proposed sharp criterion for the inverse square root law at all interior transitions for real inputs with random arity and a bounded window for the Gaussian limit. A periodic multiplier for the free energy in geometric families is provably nonconstant for large means and certified by two exact computations at mean two with unit spacing. Includes survival criteria, independent internal audits, limited Lean proofs and detailed prior overlap.
+The [focused paper](Probability/Derrida-Retaux-Critical-Profile-and-Free-Energy-20261226/Multiplier/README.md) proposes an all-orders expansion of the free energy with analytic periodic coefficients on geometric trees. Includes random deductions, nonconstancy for large means, isolated possible exceptions under a moment assumption and two exact certificates at mean two with unit deduction and spacing. The broader study gives an interior transition criterion, sharp Gaussian window, survival criteria, internal reviews, partial Lean proofs and detailed prior overlap.
 
 ## [Horizon area from reflected power · 24 December 2026](science/black-hole-optics/2026-12-24-power/README.md)
 

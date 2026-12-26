@@ -1,0 +1,129 @@
+\subsection{A certified oscillation at mean two}
+\label{sec:transitcertificate}
+
+\begin{proposition}\label{prop:transitcertificate}
+For $m=2$, $d=1$ and $Z=1$ the function
+$\tau_{\rm out}(f)-\log_2 f$ is nonconstant.
+In fact two of its values differ by more than $2.23\cdot10^{-16}$.
+\end{proposition}
+
+\begin{proof}
+Here $\sigma=2$, $h=u$, $w(x)=2(1+x)/(2+x)$ and
+$\tau(x)=-4/x+2\log x$ on the positive side.
+Write $x=x_0^+(f)$ and $h=h_0^+(f)$ along the outgoing orbit.
+Every $x>0$ occurs at exactly one $f$ by continuity, strict
+ordering and the shift relation in
+Theorem~\ref{thm:geometricwindow}. We give all details of the
+finite arithmetic checks, implemented in
+\texttt{../check-transit.py} using only integers and rationals.
+
+Put $R=1/5000$ and define
+\begin{align*}
+ P(x)&=\frac{x^2}4-\frac{x^3}{16}+\frac{x^4}{128}
+      +\frac{3x^5}{512}-\frac{41x^6}{6144}
+      +\frac{103x^7}{24576}-\frac{213x^8}{131072},\\
+ T(x)&=-\frac x8+\frac{x^2}{96}+\frac{5x^3}{768}
+             -\frac{89x^4}{10240}+\frac{2207x^5}{307200}.
+\end{align*}
+We first certify that whenever $0<x\le R$,
+\begin{equation}\label{eq:transitbrackets}
+       |h-P(x)|\le x^9,\qquad
+       |\tau_{\rm out}(f)-\tau(x)-T(x)|\le4x^6.
+\end{equation}
+For $e=\pm1$ set
+$p=P+e x^9$, $t=T-4e x^6$, $z=x+p(x)$ and $v=p(x)/x$.
+Write $L_k(v)=\sum_{j=1}^k(-1)^{j+1}v^j/j$, with $k=8$
+for $e=-1$ and $k=7$ for $e=1$. The polynomials
+\begin{align*}
+ G_e&=e\big((2+z)p(z)-2(1+z)p(x)\big),\\
+ B_e&=-e\big(4p(x)/x^2+
+           (1+v)(2L_k(v)+t(z)-t(x)-1)\big)
+\end{align*}
+are strictly positive for $0<x\le R$. The first nonzero
+coefficients are
+\[
+\begin{array}{c|cc}
+ e &[x^{10}]G_e &[x^7]B_e\\\hline
+ -1&4718089/1048576&82883681/41287680\\
+  1&4719095/1048576&82267039/41287680
+\end{array}
+\]
+For each polynomial $\sum b_jx^j$ with first nonzero term at $l$
+the check is $b_l>\sum_{j>l}|b_j|R^{j-l}$ by direct expansion.
+The same check through $2R$ gives
+$0<p(x)<x$, $p'(x)<1$, $4+2x+x^2t'(x)>0$.
+
+To pass from these polynomial inequalities to the actual orbit,
+consider $D_e(y)=yw(x+y)-p(x+y)$ for $0\le y\le R$.
+This function is strictly increasing by $w\ge1$, $w'\ge0$ and
+$p'<1$ on the indicated range. At $y=p(x)$ it satisfies
+$eD_e(p(x))<0$ by $G_e>0$.
+Suppose that $e(h-p(x))>0$ at an orbit point with $x\le R$.
+The same strict violation must hold at every earlier orbit point,
+since each earlier increment $h$ is less than the next $x$.
+At a step from an earlier point $(x,h)$ to $(x',h')$ the size
+of a positive violation obeys
+\[
+ e(h'-p(x'))\le
+       \sup_{y\text{ between }h\text{ and }p(x)}D_e'(y)
+             \ e(h-p(x)).
+\]
+In the far past $h=O(x^2)$ by \eqref{eq:transitorbits}, so
+$D_e'(y)=w(x+y)+yw'(x+y)-p'(x+y)=1+O(x^2)$ on this interval.
+Here $w'(0)=1/2=2[x^2]P$ is essential.
+The product is bounded since the past squared coordinates are
+summable. The violation tends to zero in the past, a contradiction.
+This proves the first bracket.
+
+For the second bracket put $T_e=\tau+t$. It is increasing through
+$2R$. The expression
+\[
+ (1+v)(T_e(z)-T_e(x)-1)
+    =4p(x)/x^2+(1+v)(2\log(1+v)+t(z)-t(x)-1)
+\]
+has strictly negative sign for $e=1$ and strictly positive sign
+for $e=-1$, by $B_e>0$ and the alternating logarithm bounds.
+For $e=1$ the true next coordinate is at most $z$, and for
+$e=-1$ it is at least $z$. Thus along each step up to the
+given point $T_1$ increases by at most one and $T_{-1}$ by
+at least one. Summing from the past and using
+\eqref{eq:transittimes}, with $t(x)\to0$ as $x\to0$, gives
+the second bracket.
+
+\emph{Evaluation at two points.}
+For the selected $x$ start at $h=P(x)\pm x^9$.
+Use the lower choice with rounding down and the upper choice
+with rounding up. Round both starting coordinates and all
+iterates to multiples of $10^{-60}$. With $q=10^{60}$ and
+integer coordinates $X=q x$, $H=q h$, each update is
+\[
+ X'=X+H,\qquad H'=\operatorname{round}
+                     \left(\frac{2H(q+X')}{2q+X'}\right).
+\]
+The map is increasing in both coordinates. Thus at $N=40150$
+the resulting values $h_N^-,h_N^+$ enclose the true ordinary
+mean. Summing the discounted deductions, which lie in $[0,1]$, gives
+\[
+         0<h_N^--1\le 2^N f\le h_N^+ .
+\]
+For $1\le y\le2$ use $v=(y-1)/(y+1)$ and
+\[
+ 0\le\log y-2\sum_{j=0}^{35}\frac{v^{2j+1}}{2j+1}
+                 \le\frac{2v^{73}}{73(1-v^2)}.
+\]
+Apply these bounds at $2$, $2^{14}x$,
+$2^{-k}(h_N^--1)$ and $2^{-k}h_N^+$, checking all four arguments
+belong to $[1,2]$. Thus one bounds both $\log x$ in
+\eqref{eq:transitbrackets} and $\log_2 f$ by adding the exact
+binary exponents and dividing the remaining logarithm by
+$\log 2$ for the base-two value. Outward bounds on the difference
+$\tau_{\rm out}(f)-\log_2 f$ are
+\[
+\begin{array}{c|r|cc}
+ x& k &\text{lower}&\text{upper}\\\hline
+ 1/10000&130&1.0250759444746401769&1.0250759444746401771\\
+ 80001/800000000&131&1.0250759444746399530&1.0250759444746399532 .
+\end{array}
+\]
+The intervals are disjoint as asserted.
+\end{proof}
