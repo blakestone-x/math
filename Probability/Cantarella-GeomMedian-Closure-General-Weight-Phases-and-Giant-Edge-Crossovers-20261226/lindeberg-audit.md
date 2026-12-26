@@ -1,0 +1,15 @@
+# Independent cold all-Lindeberg CCRS companion
+
+PASS exact 14927-byte manuscript [internal source reference omitted] Main three papers independently audited previously; direct primary arXiv1806.00079 Conj22/23 source correct.
+
+1. Characteristic envelope |φ(t)|≤(1+C||t||²)^−γ assembled near zero, compact annulus and polynomial tail. Concavity log chord and max normalized weight m give product ≤(1+C m²||t||²)^−γ/m², bounded by integrable same expression at fixed sufficiently small m0. Uniform LLT along each Lindeberg sequence valid without bounded weights. Variance-balanced halves cardinalities→∞ (each squared weight≤m²V), densities by LLT; exact critical-level coarea same as main. Coarea weighted metric J_w unchanged. Three covariance concentration coefficients 1/n,w/S,w²/V have squared sums respectively1/n, V/S²≤m² (since V≤max w*S), ≤m². Two-half density domination transfers all concentrations including unweighted.
+
+2. Mixed CLT shift θ/√n+a_i z, exact quadratic sum with cross √c_n. Inequality |θ/√n+a_i z|²≥0.5 a_i²|z|²−|θ|²/n factors product by (1−y)^−γn bounded; uniform tail domination survives. Gaussian integration gives G covariance (1−c)I/d including c=0, conditioning and Q vs bridge concentration correct.
+
+3. Corrected median scaling x=t/√V: each w_i x≤Rm→0, local chart accepted. Cubic remainder Σa_i³≤m; linear term vanishes weighted constraint, quadratic weighted-square covariance, H'/V→(d−1)I/d. Exact prefactor cancels full Gaussian integral to 1; truncated min mass saturation yields true TV and acceptance→1. Original c>0 same x=t/√n mass saturation with coefficient c^{d/2}; no global boundary integral needed.
+
+4. Original c=0: β=√V/S≤m→0. Independent weighted CLT W=ΣwU/√V; Hessian/S positive uniformly fixed small ball by covariance and deterministic local derivative bound. Sphere Rβ objective increment (V/S)[−R||W||+c_d R²/2]>0 with arbitrarily high probability => minimizer inside, acceptance→1. Gradient equation x/β=(d/(d−1))W+o_P(1). Expansion v_i=U_i−P_i x+O(||x||²), Y=Σv/(nβ)=√c_n ΣU/√n−(I−ΣUUᵀ/n)x/β+o_P(1)→−N(0,I/d). Under Q same Y=√c_n G→0. Distinguishing norms >ε then ε→0 proves TV→1. Ψ continuous exactly by bounded min chi-square integrand, compactness covers arbitrary varying c.
+
+5. Local selections variance complement positive enables C split into half variances even when number selected near n; enlarge A by C1 to guarantee both blocks have LLT and use exact marginal convolution. If V_A/V→0, product displacement/√V→0 and LLT gives TV independent without count restriction. For relative factor s^-d/2 need count A=o(n) to discard its empirical unweighted covariance; conditional LLT denominator uniform on small displacement, covariance transfer from C halves, J factor→1. Local knots endpoints ≤2r, so valid for radius r=o(√V); no all short-count claim absent variance condition. All assumptions and conclusions sound.
+
+Scope no claims outside no-dominant m→0, no increasing d, correct source attribution. Full mathematical PASS, priority provisional.
