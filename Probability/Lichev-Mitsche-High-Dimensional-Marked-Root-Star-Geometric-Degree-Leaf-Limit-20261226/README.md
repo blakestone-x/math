@@ -1,0 +1,5 @@
+# High-dimensional nearest-neighbor trees: full marked root-star geometric law
+
+Answers the limit part of Lichev–Mitsche arXiv:2108.13014v3 §7.2: leaf fraction C_d→1/2 as d→∞, exponentially. Stronger full root degree/marked parent and child-time distribution total-variation convergence and all degree moments, via Palm Voronoi volume variance and predictable-intensity coupling. Prior Alishahi–Sharifitabar Voronoi variance and Casse sibling mean credited; no claim that strict inequality C_d<1/2 or monotonicity all d is proved. Dual independent cold audits, priority provisional. [Proof](manuscript.md) · [PDF](paper.pdf) · [Audit 1](independent-audit.md) · [Audit 2](second-independent-audit.md).
+
+**Source concentration convention:** replacing one edge changes at most four endpoint degrees; the edge-Lipschitz count can use constant 4 (each addition/removal individually affects at most two). Source Casse reference: *Siblings in d-dimensional nearest neighbour trees*, arXiv:2302.10795, February 2023.

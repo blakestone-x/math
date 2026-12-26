@@ -1,5 +1,14 @@
 # Mathematical research — Blake Stone
 
+## December 26 — Complete kernel threshold bracket, high-dimensional geometric tree degree, standalone generalized Gaussian proof
+
+- [Complete kernel numerical Hermon k=3 first-zero bracket without external endpoint premises](Verification/Hermon-Actual-Taylor2-All-1532-Kernel-Endpoint-First-Zero-Bracket-Lean-20261226/README.md): Actual taylor_firstZero_bracket proves 1.528<r<1.532 under ODE 0 and FirstZero. All 1532 interval steps reduced in kernel, no native_decide/sorry/extra axioms. Existing root actual six source objects+169 reports, independent 83 #checks/89 standard-only reports; stochastic/global solution existence not formal.
+- [High-dimensional online nearest-neighbor tree degree and marked root-star law](Probability/Lichev-Mitsche-High-Dimensional-Marked-Root-Star-Geometric-Degree-Leaf-Limit-20261226/README.md): Source §7.2 limit C_d→1/2 proved exponentially, geometric root degree/all moments and full marked star TV convergence; prior typical Voronoi cell variance and Casse sibling mean credited. Strict inequality/monotonicity not proved.
+- [Actual fixed-point outward-rounded Euler recurrence and all-n soundness in Lean](Verification/Hermon-Actual-Fixed-Point-Outward-Rounding-Integer-Euler-Soundness-Lean-20261226/README.md): Root fresh 160 standard-only, independent standalone80 standard-only. Exact integer arithmetic containment invariant and conditional bracket from integer endpoint comparisons, external exact endpoints (first-order). Superseded for numerical endpoints by the complete second-order theorem above; retained as reusable verified first-order foundation.
+- [Standalone ten-page generalized Gaussian all-scale additive proof](Papers/Dytso-Bustin-Poor-Shamai-Generalized-Gaussian-Additive-Indecomposability-All-Exceptional-Scales-20261226/README.md): Two fidelity audits and real LaTeX/PDF, original Conj2 and broader finite shape corollary, classical Senouf/Pólya and Salazar multiplicative prior. No extra theorem count.
+
+One mathematical research extension and checked Lean components, plus a standalone paper. Internal mathematical and local Lean verification only; no external review or settled priority.
+
 ## December 26 — Two major complete research problems, certified entropy and consolidated manuscripts
 
 - [Complete Aldous–Krikun Open Problem 5, sharp logarithmic sparse-tour scale](Probability/Aldous-Krikun-OpenProblem5-Sharp-Logarithmic-Sparse-Euclidean-Tours-20261226/README.md): 2005/06 exact OP5 answer, stronger a.s. in Poisson/binomial any common coupling: m/log n→∞ and m/n→0 cost→c*, m=o(log n) cost→0; longest subcritical cheap cycles Θ(log n) a.s., rooted exponential deviations. Prior fixed-density/rooted theorem and BLM concentration credited. No critical-window or OP4 variance.
