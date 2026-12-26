@@ -27,3 +27,7 @@ The strongest C¹ regular-kernel argument uses the time-resolved L¹ slab and re
 - [mixed-energy-audit.md](mixed-energy-audit.md)
 - [time-geometry-audit.md](time-geometry-audit.md)
 - [time-probability-audit.md](time-probability-audit.md)
+
+## Stronger regular-kernel Lipschitz mixed extension
+
+[Time-slab long-pair proof](lipschitz-mixed.md) · [PDF](lipschitz-mixed.pdf) · [hypercube audit](lipschitz-mixed-hypercube-audit.md) · [energy audit](lipschitz-mixed-energy-audit.md). This extends the pure Lipschitz result to regular nonsmooth kernels under the explicit uniform full-flight long-chord condition (automatic for specified isotropic laws), and mixed quasi-compactness with positive uniform accommodation. No arbitrary directional long-chord assumption or bare-A.6 claim.

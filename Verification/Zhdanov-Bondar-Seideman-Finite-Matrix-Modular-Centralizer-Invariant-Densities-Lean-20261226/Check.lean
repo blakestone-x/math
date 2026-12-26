@@ -1,0 +1,23 @@
+import GibbsCentral
+#check GibbsCentral.component_mem
+#print axioms GibbsCentral.component_mem
+#check GibbsCentral.component_sigma
+#print axioms GibbsCentral.component_sigma
+#check GibbsCentral.trace_component_one_frequency
+#print axioms GibbsCentral.trace_component_one_frequency
+#check GibbsCentral.modular_finite_nontrivial_centralizer
+#print axioms GibbsCentral.modular_finite_nontrivial_centralizer
+#check GibbsCentral.central_hermitian_nonscalar
+#print axioms GibbsCentral.central_hermitian_nonscalar
+#check GibbsCentral.hermitian_nontrivial_projection
+#print axioms GibbsCentral.hermitian_nontrivial_projection
+#check GibbsCentral.modular_finite_nontrivial_projection
+#print axioms GibbsCentral.modular_finite_nontrivial_projection
+#check GibbsCentral.sigma_projection_pos
+#print axioms GibbsCentral.sigma_projection_pos
+#check GibbsCentral.normalizedProjection_density
+#print axioms GibbsCentral.normalizedProjection_density
+#check GibbsCentral.normalizedProjection_commute_diagonal
+#print axioms GibbsCentral.normalizedProjection_commute_diagonal
+#check GibbsCentral.finite_common_invariant_densities
+#print axioms GibbsCentral.finite_common_invariant_densities

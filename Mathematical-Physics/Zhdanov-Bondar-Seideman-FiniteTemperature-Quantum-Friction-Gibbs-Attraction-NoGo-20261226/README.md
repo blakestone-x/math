@@ -9,3 +9,5 @@ A no-go theorem for genuine all-initial-state Gibbs attraction with a faithful t
 ## Independent internal audit receipts
 - [formal-audit.md](formal-audit.md)
 - [probability-audit.md](probability-audit.md)
+
+[Actual finite-matrix modular centralizer and invariant densities in Lean](../../Verification/Zhdanov-Bondar-Seideman-Finite-Matrix-Modular-Centralizer-Invariant-Densities-Lean-20261226/README.md). Infinite-dimensional theorem remains prose.
