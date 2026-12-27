@@ -1,0 +1,3 @@
+# Wild-matching Ramsey stability for triangle-core graphs
+
+**Status:** independently internally audited; external priority provisional. Resolves the recent Conjecture 2.2 for every connected graph whose 2-core is a triangle, including arbitrary attached trees, via explicit polynomial-factor comparison. Nonbipartite matching-immune cores more generally admit a conditional all-k result and unconditional density-one stability. The general conjecture remains open, including arbitrary higher clique cores at every k. Classical Ramsey recurrences, binary coloring, source polynomial-growth theorem and matching immunity credited. [Proof](Proof.md) · [audit A](Audit-A.md) · [audit B](Audit-B.md).
