@@ -1,5 +1,11 @@
 # Generalized Erdős distances and the role of bridges
 
+## Chains, dense drawings and arithmetic progressions · 27 December 2026
+
+[Results and scope](beyond-bridgeless/README.md) · [Equal-distance matrix](beyond-bridgeless/operator.pdf) · [Dense families](beyond-bridgeless/dense.pdf) · [Pinned progression theorem](beyond-bridgeless/boxes.pdf) · [Checks](beyond-bridgeless/verification.md)
+
+The proposed sharp bound for the collision count of every fixed path gives $\Omega_k((n/\log n)^k)$ distinct lists on arbitrary planar sets. For hinges the lower bound is $\Omega(n^2/\log^2 n)$, leaving a factor of $\log n$ to the grid. The three new drafts also cover positive-density families of bridgeless drawings and give the full bridge exponent for all fixed graphs on dense subsets of fixed progressions. Internal review only.
+
 ## Arbitrary planar sets · 27 December 2026
 
 [Proposed theorem and scope](arbitrary-plane/README.md) · [Paper](arbitrary-plane/paper.pdf) · [Proof source](arbitrary-plane/paper.tex) · [Verification record](arbitrary-plane/verification.md)
