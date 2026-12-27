@@ -7,3 +7,6 @@
 ## Sharp sparse threshold
 
 [Sparse-threshold companion](sparse-threshold.md) gives the exact probability of a perfect matching on the prescribed mismatch set for every p=o(1) with np→∞: exp[−(n/2)exp(−np/2)]+o(1), including the finite critical limit and lower-density isolation obstruction. The Fourier parity conditioning is relative uniformity on the appropriate balanced bipartite edge set, so it transfers the ordinary matching threshold to the parity-conditioned induced graph. Earlier ordinary random-graph threshold credited. [Cold audit A](sparse-audit-a.md), [cold audit B](sparse-audit-b.md) both PASS. Together the two manuscripts cover the diverging-mean regimes, with the stated near-complete exceptional window.
+
+
+[Actual finite near-complete obstruction Lean](Formal/README.md) independently replayed: 20 standard-only checks; exact graph mismatch/cardinality and finite perfect matching construction. Stochastic results are not formalized.

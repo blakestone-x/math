@@ -1,0 +1,5 @@
+# Event-chain Monte Carlo with fixed chain-length laws: exact random and sequential cutoff
+
+**Status:** two independent mathematical/source audits passed. For the point-particle label-swapping model of [Lei–Krauth 2018](https://arxiv.org/pdf/1806.06786), random-coordinate updates have exact three-phase total-variation profile (coupon, mixed and collective Fourier), with rigorous conditional-count local limit dePoissonization to actual fixed steps. For fixed nonuniform bounded wrapped increment laws, sequential scans need a logarithmic number of sweeps, not generally a constant number. Full sweeps and labeled chain results; unlabeled partial sweeps under precise no-negative-real-max-mode condition including centered Gaussian and noninteger uniform examples. Source uniform-circumference perfect sampling remains prior and intact. Generic product cutoff prior Barrera–Lachaud–Ycart and related work credited. Chain count only, no collision/event count, continuum-hard-sphere global rotation or discretized dynamics assertion. Priority provisional, no external peer review.
+
+[Proof](paper.md) · [Audit A](audit-a.md) · [Audit B](audit-b.md).

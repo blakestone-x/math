@@ -9,3 +9,14 @@ The mechanism connects the exact conductance recursion to stationary random Möb
 [Proof](paper.md) · [Audit A](audit-a.md) · [Audit B](audit-b.md) · [Audit C](audit-c.md).
 
 [Required Perlin 2001 prior-attribution addendum](prior-addendum.md).
+
+## Sharp global regularity companion
+
+[Sharp Sobolev theorem](sharp-regularity.md): for the bounded escape-coordinate law, if K≥2 almost surely at any fixed transient bias, or for unit bias allowing unary offspring, finite mean gives H^(1/6) and L³ density, sharp over the entire finite-mean class. More generally the specified moment E K^(3/4+3s/2)<∞ yields H^s; all moments yield smooth compactly supported escape density; bounded offspring also yield compactly supported smooth conductance density. The unbounded-conductance coordinate has an L³ guarantee but no same sharp Sobolev claim. Perlin 2001's prior bounded-density result for bounded no-unary offspring explicitly credited; full thesis not available for higher smoothness comparison. [Audit A](sharp-regularity-audit-a.md) · [Audit B](sharp-regularity-audit-b.md). Both independent audits PASS. No nonunit unary higher-regularity claim in this companion.
+
+
+[Actual Möbius Zariski-density and scalar branching AC-mass Lean core](Formal/README.md) independently replayed: 21 standard-only checks. Full Fourier/Sobolev and measure proof remains audited prose.
+
+## Unary-pipe regularity at every transient bias
+
+[Exact unary threshold companion](unary-threshold.md), two independent cold audits PASS. With p=Pr(K=1), ρ=min(λ,1/λ), membership of the bounded escape-coordinate density in H^s requires p<ρ^(s+1/2) for λ≠1, and this is sufficient under the explicit high-offspring moment E K^(3/4+3s/2)<∞. With all offspring moments, this is an exact iff, including failure at threshold equality. Unit bias p<1 is automatic under nondegeneracy. No converse high-offspring moment requirement asserted. [Audit A](unary-audit-a.md) · [Audit B](unary-audit-b.md). No priority guarantee or global unbounded-coordinate Sobolev assertion.

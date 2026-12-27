@@ -1,0 +1,44 @@
+import ConductanceMoebius
+
+#check ConductanceMoebius.U_zero
+#print axioms ConductanceMoebius.U_zero
+#check ConductanceMoebius.U_add
+#print axioms ConductanceMoebius.U_add
+#check ConductanceMoebius.U_nat
+#print axioms ConductanceMoebius.U_nat
+#check ConductanceMoebius.relative_B
+#print axioms ConductanceMoebius.relative_B
+#check ConductanceMoebius.lower_conjugate
+#print axioms ConductanceMoebius.lower_conjugate
+#check ConductanceMoebius.mem_zvan
+#print axioms ConductanceMoebius.mem_zvan
+#check ConductanceMoebius.leftPoly_eval
+#print axioms ConductanceMoebius.leftPoly_eval
+#check ConductanceMoebius.rightPoly_eval
+#print axioms ConductanceMoebius.rightPoly_eval
+#check ConductanceMoebius.zvan_mul
+#print axioms ConductanceMoebius.zvan_mul
+#check ConductanceMoebius.Urestrict_eval
+#print axioms ConductanceMoebius.Urestrict_eval
+#check ConductanceMoebius.all_U_zvan
+#print axioms ConductanceMoebius.all_U_zvan
+#check ConductanceMoebius.factor_nonzero_lower
+#print axioms ConductanceMoebius.factor_nonzero_lower
+#check ConductanceMoebius.all_zvan_of_unipotents
+#print axioms ConductanceMoebius.all_zvan_of_unipotents
+#check ConductanceMoebius.source_Zariski_dense
+#print axioms ConductanceMoebius.source_Zariski_dense
+#check ConductanceMoebius.source_Zariski_dense_lambda
+#print axioms ConductanceMoebius.source_Zariski_dense_lambda
+#check ConductanceMoebius.source_action
+#print axioms ConductanceMoebius.source_action
+#check ConductanceMoebius.source_map_bounds
+#print axioms ConductanceMoebius.source_map_bounds
+#check ConductanceMoebius.offspring_power_strict
+#print axioms ConductanceMoebius.offspring_power_strict
+#check ConductanceMoebius.singular_mass_zero
+#print axioms ConductanceMoebius.singular_mass_zero
+#check ConductanceMoebius.two_source_generated_Zariski_dense
+#print axioms ConductanceMoebius.two_source_generated_Zariski_dense
+#check ConductanceMoebius.ac_mass_one
+#print axioms ConductanceMoebius.ac_mass_one

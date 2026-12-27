@@ -1,0 +1,42 @@
+import PrescribedParity
+
+#check PrescribedParity.perfect_even
+#print axioms PrescribedParity.perfect_even
+#check PrescribedParity.perfect_pair_iff
+#print axioms PrescribedParity.perfect_pair_iff
+#check PrescribedParity.cross_of_missing
+#print axioms PrescribedParity.cross_of_missing
+#check PrescribedParity.perfect_four_swap
+#print axioms PrescribedParity.perfect_four_swap
+#check PrescribedParity.perfect_large
+#print axioms PrescribedParity.perfect_large
+#check PrescribedParity.missingMatching_complement
+#print axioms PrescribedParity.missingMatching_complement
+#check PrescribedParity.oddSet_even
+#print axioms PrescribedParity.oddSet_even
+#check PrescribedParity.oddSet_card_eq_twice_edges
+#print axioms PrescribedParity.oddSet_card_eq_twice_edges
+#check PrescribedParity.adj_mem_oddSet
+#print axioms PrescribedParity.adj_mem_oddSet
+#check PrescribedParity.oddSet_pair_obstruction
+#print axioms PrescribedParity.oddSet_pair_obstruction
+#check PrescribedParity.exact_complete_prescription_obstruction
+#print axioms PrescribedParity.exact_complete_prescription_obstruction
+#check PrescribedParity.mismatch_empty
+#print axioms PrescribedParity.mismatch_empty
+#check PrescribedParity.mismatches_of_disjoint
+#print axioms PrescribedParity.mismatches_of_disjoint
+#check PrescribedParity.positive_disjoint_prescription_success
+#print axioms PrescribedParity.positive_disjoint_prescription_success
+#check PrescribedParity.actual_mismatch_complement
+#print axioms PrescribedParity.actual_mismatch_complement
+#check PrescribedParity.complete_degree_prescription
+#print axioms PrescribedParity.complete_degree_prescription
+#check PrescribedParity.actual_positive_disjoint_success
+#print axioms PrescribedParity.actual_positive_disjoint_success
+#check PrescribedParity.odd_order_odd_degree_obstruction
+#print axioms PrescribedParity.odd_order_odd_degree_obstruction
+#check PrescribedParity.baseline_even_of_even_targets
+#print axioms PrescribedParity.baseline_even_of_even_targets
+#check PrescribedParity.near_complete_positive_prescription
+#print axioms PrescribedParity.near_complete_positive_prescription
