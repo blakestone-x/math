@@ -5,3 +5,7 @@
 ## Subcritical and critical-window companion
 
 [Proof](ER-Critical-Mean.md) · [audit A](ER-Critical-Mean-Audit-A.md) · [audit B](ER-Critical-Mean-Audit-B.md). Exact leave-root identity and susceptibility estimate give subcritical finite limiting mean and barely-subcritical asymptotic, critical-window n^{-1/3} mean with Janson–Spencer susceptibility function, and normalized critical-parameter occupation tilt. Not a theorem about actual τ distribution. Classical susceptibility moment/intensity results credited.
+
+## Critical rare conditional-mean and duration-biased environment
+
+[Proof](ER-Critical-Rare-Mean.md) · [audit A](ER-Critical-Rare-Audit-A.md) · [audit B](ER-Critical-Rare-Audit-B.md). Exact finite limiting measure for n^{1/3} Law(R_n/n^{2/3}) away from 0, where R_n is graph-conditioned mean return; duration-biased typical-time environment has independent truncated-Poisson degree and Janson–Spencer size-squared-biased component law. Not a result about actual first-return time τ.

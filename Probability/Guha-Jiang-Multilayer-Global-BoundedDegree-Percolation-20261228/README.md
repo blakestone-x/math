@@ -5,3 +5,11 @@
 ## Finite-layer universal upper bound: explicit disproof
 
 [Proof](FiniteM-UpperBound-Counterexample.md) · [audit A](FiniteM-Audit-A.md) · [audit B](FiniteM-Audit-B.md). For every prescribed finite M, a bounded-degree quasi-transitive diamond-decorated cubic tree and a random simple cubic-base finite sequence have iid bond threshold p_c=√(1−2^{-1/k}) but actual multilayer q_c≥1−2^{-1/M}, violating both stated universal upper bounds with explicit k=4096 M². This is a direct all-fixed-M counterexample to source Remark5/arbitrary-graph conjecture; the original Fig9 key-site mechanism and implicit M=1 obstruction are explicitly credited. Does not contradict the finite iid limit or bounded-degree M→∞ theorem for each fixed graph. No all-M failure on one fixed bounded-degree graph or claim about stronger conditional site-bond bound.
+
+## Exact finite-layer thresholds on every locally finite tree
+
+[Proof](Tree-Perron-Capacity.md) · [audit A](Tree-Perron-Audit-A.md) · [audit B](Tree-Perron-Audit-B.md). For arbitrary finite M≥K the Perron eigenvalue of the overlap mark kernel gives the exact iid bond survival equivalence, including critical equality and unbounded degree trees. Sharp second-order threshold expansion for every fixed K. Classical capacity methods, source K=1 leading asymptotic and finite-type kernel prior credited. This is a model-specific strengthening, not a new solution of the already-known leading limit.
+
+## Refined conditional site-bond upper bound also fails
+
+[Proof](Refined-SiteBond-Upper-Counterexample.md) · [audit A](Refined-SiteBond-Audit-A.md) · [audit B](Refined-SiteBond-Audit-B.md). Explicit rational M=2, k=16, q=3/10 finite-degree witness has the source §IV.A iid site-bond comparator strictly supercritical, actual multilayer process subcritical; genuine cubic-base finite giant contrast. Every fixed M≥2 admits such a strict counterexample with exact asymptotic exponential separation of threshold excesses. This is a distinct conjecture from Remark5; M=1 conditional mapping is exact. Prior status provisional.
