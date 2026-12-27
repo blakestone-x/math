@@ -1,0 +1,3 @@
+# Classical bit-string generation exceeds the conjectured asymptotic Shannon bound
+
+Two independent cold mathematical/source audits of the 2004 source's exact unconditional Shannon criterion. A two-bit alternating-elimination block has exact adversarial minima even under selective malformed-message fallbacks; independent sequential blocks with alternating roles and fresh honest randomness yield each side entropy rate (25/12+log₂3/4)/4≈0.61989 against arbitrary adaptive classical cheating, total exceeding the proposed n+o(n) bound. Earlier finite elimination game credited. No conditional secrecy, average-bias/min-entropy, quantum protocol or operational security claim. [Proof](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md)

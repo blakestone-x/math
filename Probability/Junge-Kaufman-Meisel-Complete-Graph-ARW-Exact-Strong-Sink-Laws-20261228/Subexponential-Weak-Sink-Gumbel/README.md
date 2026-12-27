@@ -1,0 +1,3 @@
+# The entire subexponential weak-sink Gumbel window
+
+Two independent cold mathematical/source audits of the exact proof. For every q√n→0, log(1/q)=o(n), the source complete-graph stationary count has a Gumbel limit with exact implicit binomial center, scale and every positive absolute moment (including variance). Both source restrictions are removed; known moderate polynomial-margin result explicitly credited. This is the subexponential part of the scale classification, with other regimes in linked parent/companion. No general lattice ARW claim. [Proof](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md) · [Complete regime index](../README.md)
