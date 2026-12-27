@@ -2,6 +2,8 @@
 
 ## Selected high-value results for review
 
+**New:** [Signed planar area exact strong NP-completeness + PTAS + no FPTAS](Graph-Theory/Erickson-Weighted-Shoelace-Fixed-Rank-Signed-Tour-PTAS-20261228/), actual finite reduction Lean-checked. [All signed fixed-rank directed tour differential PTAS](Graph-Theory/Erickson-Weighted-Shoelace-Fixed-Rank-Signed-Tour-PTAS-20261228/All-Signed-Fixed-Rank-Differential-PTAS.md) extends the method.
+
 Review priority is provisional, based on exact source scope and independent internal verification, not confirmed novelty or external acceptance.
 
 1. [Six-point Euclidean MST ratio conjecture counterexample](Geometry/Dumitrescu-Pach-Toth-SixPoint-MST-Ratio-Counterexample-20261228/): first unresolved cardinality, exact small-grid points and two independent integer certificate strategies; [actual Lean finite counterexample](Geometry/Dumitrescu-Pach-Toth-SixPoint-MST-Ratio-Counterexample-20261228/Formal-SixPointMST/) replayed, all partitions.
@@ -264,8 +266,17 @@ Latest independently audited checkpoint before this update: [786f780](https://gi
 - **Miłoś Remark4.4:** [uniform compact escape probability has zero exponential rate for every positive-branching source Markov motion](Probability/Milos-Branching-Occupation-Nonexponential-Tightness-20261228/), binary and superprocess, q=0 ballistic exception. Two cold audits; no other-topology LDP.
 - [Actual Matching Cut Lean31 finite port graph equivalence and stationary entropy negativity](Graph-Theory/Feghali-Lucke-Paulusma-Ries-MatchingCut-DegreeFour-HighGirth-20261228/Formal-MatchingPorts-Entropy/), independently replayed; random/girth/existence proof stays prose.
 
-- **Erickson maximum signed shoelace area:** [deterministic PTAS for all rational planar points and all fixed ordinary-rank skew costs](Graph-Theory/Erickson-Weighted-Shoelace-Fixed-Rank-Signed-Tour-PTAS-20261228/), objective-relative assignment dual gauge, heavy arcs, finite rank multiscale row nets. Exact optimization/hardness remains open; source approximation conjecture vague, PTAS precisely established. Two independent audits.
+- **Erickson maximum signed shoelace area:** [deterministic PTAS for all rational planar points and all fixed ordinary-rank skew costs](Graph-Theory/Erickson-Weighted-Shoelace-Fixed-Rank-Signed-Tour-PTAS-20261228/), objective-relative assignment dual gauge, heavy arcs, finite rank multiscale row nets. Exact optimization separately proved strongly NP-complete below; source approximation conjecture vague, PTAS precisely established. Two independent audits.
 
 - **Degenerate variable-speed random lines:** [strict-subcritical product intersection clock convergence and deterministic-time spatial laws plus joint running maxima at exact scales](Probability/Deuschel-EladAltman-Degenerate-Line-Explosion-20261228/Subcritical-Variable-Speed-Intersection-Clock-FDD-Maxima.md), two independent audits. Major partial answer to source scaling, no full J1 process convergence or singular SDE identification.
 
 - [Actual ClockInverse Lean12](Probability/Deuschel-EladAltman-Degenerate-Line-Explosion-20261228/Formal-ClockInverse/): genuine measure-theoretic countable plateaux/Fubini/dilation and monotone inverse lemma, independent replay; not full stochastic VSRW formalization.
+
+- **Erickson exact planar signed area complexity:** [strong NP-completeness, PTAS but no FPTAS](Graph-Theory/Erickson-Weighted-Shoelace-Fixed-Rank-Signed-Tour-PTAS-20261228/Exact-Strong-NP-Completeness-No-FPTAS.md), bounded integer four-rotation reduction from prior induced grid Hamilton circuits, robust generic perturb. Two cold audits. Arbitrary cocircular exact remains open.
+- **Ameli Question F:** [deterministic limit of uniform maximum MST ratio in every d≥2, effective finite-box brackets and strict >2^(1/d)](Geometry/Ameli-Motiei-Saghafian-Maximum-MST-Subset-Hardness-20261228/Random-Maximum-MSTRatio-Thermodynamic-Limit.md). All-moment/a.s. convergence and geometric protected local gain; no closed-form numeric value or planar <2 claim. Two cold audits.
+
+- **All signed directed fixed-rank tour costs:** [differential deterministic PTAS](Graph-Theory/Erickson-Weighted-Shoelace-Fixed-Rank-Signed-Tour-PTAS-20261228/All-Signed-Fixed-Rank-Differential-PTAS.md), max/min within ε Hamilton range, universal assignment range comparison and arbitrary diagonals. Two independent audits. Nonnegative max multiplicative corollary, no general signed multiplicative or unbounded rank.
+
+- **Miłoś weak measure:** [full delayed Poisson cluster good LDP under exponential integrability](Probability/Milos-Branching-Occupation-Nonexponential-Tightness-20261228/Weak-Occupation-Measure-Good-LDP.md), exact singular recession cost and source spatial caveat. Léonard 2000 instantaneous theory credited; delayed transfer and spatial application distinguished. Two independent audits.
+
+- [Actual CompassTour Lean55](Graph-Theory/Erickson-Weighted-Shoelace-Fixed-Rank-Signed-Tour-PTAS-20261228/Formal-CompassTour/): exact integer four-rotation signed shoelace threshold iff grid Hamilton cycle, both directions and run collapse, independent replay. Complexity class/PTAS proofs prose.
