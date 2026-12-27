@@ -18,6 +18,8 @@ This holds through all real energies, with the same order of error in mean absol
 
 **Theorem 3.** The spatial version counts the mass of the spectral projector on squares of side comparable to $\lambda^{-r}$ for some $r>0$. The sum of the absolute errors over those squares admits a power saving. It therefore controls all unions of the squares on one event, including unions selected after seeing the random surface. Eigenfunctions enter through a spectral average. The question about individual eigenfunctions in Problem 4.15 is separate.
 
+**Theorem 4.** In the full domain class there is a counterexample to both the proposed [Courant bound and central limit theorem](https://arxiv.org/pdf/2512.02538v1#page=22). One can take a deterministic Jordan domain with a smooth boundary except at a single point and upper box dimension $1+\gamma^2/4$. Along a deterministic sequence of energies, the absolute discrepancy divided by $\sqrt\lambda\log\lambda$ tends to infinity almost surely. This does not answer the smooth-domain versions. The [construction](rooms.tex) uses many tiny rooms, averaging over how many to attach to prevent cancellation with the discrepancy on the old domain. The proof estimates the change of the random field itself when the rooms are connected.
+
 ## How the proof works
 
 [Section 1.4 of Berestycki and Wong](https://arxiv.org/pdf/2307.05407v3#page=12) describes two obstacles to using renewal theory. The scales are strongly dependent and one would need quantitative control of cutting the domain. The following steps address them.
@@ -32,7 +34,7 @@ This holds through all real energies, with the same order of error in mean absol
 
 This is a proof for specialist review. Two internal reviewers independently checked the main argument. The [priority report](reviews/priority.md) discusses the apparent discrepancy on pp. 2–3 of [Berestycki–Klein](https://arxiv.org/abs/2606.26958v1) and the deterministic precedent of [Endo](https://arxiv.org/abs/2612.13162v1). The earlier coefficient, the convergence in probability, renewal ideas in fractal geometry and the use of harmonic approximation all have precedents. We have no external review or priority certification.
 
-The exponent is not optimized. This theorem does not give a central limit theorem, the optimal order of the second term, the critical case $\gamma=2$ or a regularized determinant at zero. The probabilistic and analytic proof is on paper.
+The exponent is not optimized. This theorem does not give a central limit theorem, the optimal order of the second term, the critical case $\gamma=2$ or a regularized determinant at zero. The [Lean proof](formal/README.md) verifies the last probability step in Theorem 1 for all sufficiently large real parameters. Its input is a power bound in mean absolute error, proved on paper. The field construction, spectral estimates, spatial estimate and rough-domain argument are outside Lean.
 
 From this directory, with LaTeX and Python with SymPy installed, run
 

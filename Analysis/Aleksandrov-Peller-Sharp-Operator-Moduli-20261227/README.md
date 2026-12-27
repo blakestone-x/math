@@ -4,7 +4,9 @@
 
 [Manuscript](paper.pdf) · [Editable source](paper.tex) · [Internal reviews](reviews) · [Formal verification and limits](formal/README.md) · [Run the exact checks](verify.py) · [Research handoff](HANDOFF.md)
 
-## Three companion papers
+## Companion papers
+
+* [Sharp entropy on every compact real spectrum](Entropy/README.md) gives a single increasing bi-Lipschitz function for each compact set. The paper also examines Farforovskaya’s 1994 signed block conjecture and gives an exact corrected formula. [PDF](Entropy/paper.pdf)
 
 * [Higher differences at specified dimension and scale](Joint/README.md) gives a sharp two-parameter formula in every order. In an intermediate range it improves both separate estimates by an unbounded factor. [PDF](Joint/paper.pdf)
 * [Planar Cauchy commutators](Trace/README.md) gives a single rank-one test for holomorphicity, sharp rearrangement bounds, the singular-value asymptotic and a torus extension. [PDF](Trace/paper.pdf)
@@ -44,7 +46,7 @@ Write $\Omega_{f,I,N}(h)$ for the supremum of $\|f(S)-f(T)\|$ for selfadjoint $N
 
 The statements above are mathematical arguments under review. The [formal proof](formal/README.md) establishes the full Lipschitz lower bound in real coordinates with constant $1/4096$, in every dimension and at every scale in Theorem 1. The interpretation by spectral calculus and the upper bounds are on paper. The [exact calculations](checks.txt) test weighted row estimates through depth seven and mixed difference identities through order six. They do not justify passage to all depths or orders. The manuscript gives proofs for those passages. [Source comparison](scope.tex) · [Priority search](reviews/ap-priority-cmb.md) · [Analytic and normal operator audit](reviews/ap-analytic-cmb.md) · [Second normal operator audit](reviews/ap-normal-audit.md).
 
-The reports are independent internal agent checks. No outside review or priority certification has occurred. Coverage of older non-English publications and later work under alternative terminology is incomplete. We make no priority claim for the interval extension. Sharp numerical constants remain separate questions. The higher-order size dependence is treated in the first companion manuscript.
+The reports are independent internal agent checks. No outside review or priority certification has occurred. Coverage of older non-English publications and later work under alternative terminology is incomplete. We make no priority claim for the interval extension. Sharp numerical constants remain separate questions. The higher-order size dependence is treated in the higher differences manuscript.
 
 Run from this directory with LaTeX, Python 3 and SymPy installed.
 

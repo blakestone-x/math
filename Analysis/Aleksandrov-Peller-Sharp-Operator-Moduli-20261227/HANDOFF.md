@@ -22,3 +22,5 @@ The main open question targeted is the sharpness at a prescribed perturbation of
 * Check sources in the remaining original-language literature and recent preprints under the terminology of Schur multipliers, normal intertwining, operator Bernstein inequalities and Dini classes. The extension result may overlap work of Kissin, Shulman and Turowska. Reports in this directory record searches, internal checks and their limits.
 
 Standing instructions in [AGENTS.md](../../AGENTS.md) authorize substantive dated mathematical checkpoints directly on main. Refresh main and preserve concurrent work, never force-push, and verify the remote files. No external correspondence, announcements or journal submissions are authorized.
+
+[Entropy paper](Entropy/README.md) gives a sharp lower bound on every compact real spectrum. Its proof uses hierarchical gaps and the Hilbert transform on each path. The open extension is to ordinary normal perturbations on every planar spectrum. See the discussion in that directory.
