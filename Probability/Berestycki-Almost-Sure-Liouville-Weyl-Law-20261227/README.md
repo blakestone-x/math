@@ -70,3 +70,7 @@ The embedded eigenvalue argument led to a separate [additive spectral paper](Cri
 ## Extreme eigenvalues and self-intersections
 
 [The Edge manuscript](Critical/Anderson/Edge/README.md) proposes a corrected Poisson limit, Gaussian fluctuations of rare wells, sharp tails for the integrated density of states, and exact planar self-intersection probabilities and path laws. The heat kernel application treats critical mixed moments and general positive initial measures. See the [specific handoff](Critical/Anderson/Edge/HANDOFF.md) for verification and follow-up.
+
+## Whole-space white-noise Hamiltonians · 27 December
+
+The [extended manuscript](Critical/Anderson/Edge/README.md) proposes Anderson localization on a deterministic low-energy half-line in the plane and three-space. It also treats long-time heat profiles, path limits, the Gaussian to stable transition, and precise mutual intersection probabilities. See the [verification record](Critical/Anderson/Edge/HANDOFF.md).

@@ -71,3 +71,35 @@ for n0 in range(1, 24):
     cov = Matrix(n0, n0, lambda i, j: min(grid[i], grid[j])-grid[i]*grid[j])
     assert cov.det() == rat(1, n0+1)**(n0+1)
 print("3D radial integral and 23 exact bridge covariance determinants passed")
+
+# Window covariance, cubic completion, variance normalization.
+y, v, w = symbols("y v w", real=True)
+s, q = symbols("s q", positive=True)
+assert simplify(2*s*q**2 - 8*q**3/3 - s**3/6
+                + 8*(q-s/2)**2*(q+s/4)/3) == 0
+assert simplify(((y-v)**2+(y-w)**2)/4
+                - (y-(v+w)/2)**2/2 - (v-w)**2/8) == 0
+sv, sw = t+v/sqrt(t), t+w/sqrt(t)
+mid = (sv+sw)/2
+assert simplify((2*mid**3 - sv**3 - sw**3)/12 + mid*(v-w)**2/(8*t)) == 0
+assert simplify(pi**3/2*s/(s/2)*sqrt(s)/2/(pi**3*sqrt(pi*s/2))
+                - 1/sqrt(2*pi)) == 0
+print("Gaussian window, saddle point and variance normalization passed")
+
+# The constrained optimization underlying the ballistic cost.
+speed, travel = symbols("speed travel", positive=True)
+cost = travel + speed**2/(4*travel)
+assert simplify(cost-speed-(travel-speed/2)**2/travel) == 0
+assert simplify(cost.subs(travel, 1)-1-speed**2/4) == 0
+print("Travel cost minimization identity passed")
+
+# Check explicit admissible multiscale parameters for any mu=1-1/n.
+for n in range(2, 1025):
+    mu = 1-rat(1, n)
+    g = 1+rat(1, 2*n)
+    nu = (1+mu)*(g-1)/2
+    beta = (1+max(nu, mu*g))/2
+    theta = min(1-beta, g-1-nu)/2
+    assert mu*(g-1) < nu < g-1 and g*mu < beta < 1
+    assert 0 < theta < g-1-nu and beta < 1-theta
+print("Multiscale parameter checks through mu=1023/1024 passed")

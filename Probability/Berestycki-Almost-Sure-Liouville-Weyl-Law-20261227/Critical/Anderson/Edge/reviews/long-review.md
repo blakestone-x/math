@@ -1,0 +1,27 @@
+# Internal derivation check for the large-time application
+
+The argument in long.tex is mine, so this is a self-check. It assumes the local stochastic estimates, sharp edge count and fixed-cube heat-kernel continuity in the preceding sections. It has no journal or external review. The local two-pass test in long-build used a copy of Edge with long.tex inserted after pam.tex and long-refs.tex added to the bibliography.
+
+## Normalization
+
+The exact choice R=tb and L=R/sqrt(a) means the spectral contribution of a scaled level s is −τRs after adding τt c_L to the physical logarithm. With J=ta, J/R=M epsilon^{-2}. Travel from a macroscopic point to a well at distance h needs Rh/2 units of scaled time along an approximately optimal straight segment. The Gaussian cost is Rh/2 to first order, and the lost growth is another Rh/2. On the lower bound both halves must be retained. In dimension three the shift sqrt(a)/(4π) remains on the fluctuation scale. Omitting it changes all the limit laws. In the extreme-value trial, multiplying R^d by the small-noise density gives one exactly. Taylor expansion of the physical tail at −c_L contributes exp(M/(4π)) for d=3, cancelling the finite normalization in the physical tail constant. In dimension two a^{−ρ/(4π)} in the prefactor cancels the log shift. Errors in log intensity are o(1) uniformly for |s|=O(log a).
+
+## Enlarged box
+
+The comparison uses a common scalar shift in each pair of cubes. The Gaussian tail in the cosine integral at times up to τ1t is exp(−c D_m²/t), with no annealed integrability assumption. It wins uniformly over exp(Cta_m) since D_m²/(t²a_m) is 2^m a^{4−2α}/M². The scaled patches in each dyadic box need only be uniformly bounded with arbitrarily high probability. Their count is at most exponential in a^α times geometric in m; a sufficiently large tail parameter wins. No independence across scales is needed. The extension to the whole-space fields is joint, and the use near macroscopic points is within fixed compact sets in the rescaled variables.
+
+## Resonant cells
+
+The enlarged volume creates a factor a^{2d}. Taking l=epsilon^{-60}, r=epsilon^{-6} makes a^{2d} r/l go to zero also in d=3. The seam tiles are themselves polynomial cubes large enough for the sharp estimate. Independence is used only for disjoint main-cell trials. The lower cutoff −C0 log a holds simultaneously by the same volume inflation, plus the small IMS energy error. The distant-tail estimate uses a linearly growing location budget and the factor e^s in each unit band. It never requires spectral spacings among all the wells of a polynomially inflated volume.
+
+## Weighted decay
+
+The decisive feature is that the metric is constant on an entire bad main cube. The local spectral projection loss on a strictly lower cube can be commuted with the cutoff and controlled at cost 1/(r δε²) in norm. Squaring and summing disjoint cubes costs Oδ(ε^8) against a gap δε². Caccioppoli needs a cutoff separated from the cube faces, which is available for the main cutoff's derivative because the cutoff vanishes within r. Auxiliary levels never resonate. The cost of turning the metric off in bad cubes is negligible through finite-range dependence. One must use connected animals rather than just straight-line bounds for this step. Removing repeat bad cubes and counting the remaining route gives integer error O(log R), expanded by l=o(R/log R). A good patch statement and its neighboring enlargements use local data including all reconstruction margins.
+
+After absorption an eigenfunction at s is exponentially small away from cubes with s_i within δ of s. Replacing this by all cubes s_i≤s+δ would be insufficient for the two-point kernel. The two endpoints could then use different lower wells and the upper exponent would spuriously lose the travel cost between them. With the narrow window, competing endpoints reduce to a single well by Poisson simplicity on a fixed compact box. The compact truncation precedes shrinking δ. Eigenfunction signs do not threaten the lower bound, which uses positivity and an integral of the kernel in the selected cube with both arguments integrated against the same constant.
+
+## Lower bound and order of limits
+
+A fixed S controls the finite-time cost on nearly free patches. On all other patches the uniform positive lower bound c_S does not depend on the sample or the growing box, by scaling small boxes with uniform data. The bad atom proportion must be selected much smaller than 1/|log c_S|, which is allowed. First prescribe the Euclidean accuracy, then S, the small-data tolerance and finally the allowed bad proportion. Travel walks with tiny net displacement may have many repeated bad steps, but there are then at most O_S(l), negligible after division by R. Choosing step counts to reach every point in the chosen cell at the same time is essential for applying the middle kernel bound. The normalization of the middle first level includes its squared L¹ norm, bounded below by the reciprocal squared sup norm, even if the eigenfunction sign was initially arbitrary.
+
+All probability bounds are compatible with deterministic finite-parameter approximation followed by compact truncation and vanishing error tolerances. The limiting random envelope is locally a finite maximum, by integrating e^s over the linear growth location budget, and so convergence in the locally uniform topology is meaningful.
