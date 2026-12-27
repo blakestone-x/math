@@ -1,0 +1,36 @@
+import HeatGramianFinite
+
+#check HeatGramianFinite.dot_P_sym
+#print axioms HeatGramianFinite.dot_P_sym
+#check HeatGramianFinite.spectral_jensen
+#print axioms HeatGramianFinite.spectral_jensen
+#check HeatGramianFinite.observation_pointwise
+#print axioms HeatGramianFinite.observation_pointwise
+#check HeatGramianFinite.heat_kernel_integral
+#print axioms HeatGramianFinite.heat_kernel_integral
+#check HeatGramianFinite.finite_time_lower
+#print axioms HeatGramianFinite.finite_time_lower
+#check HeatGramianFinite.observation_expand
+#print axioms HeatGramianFinite.observation_expand
+#check HeatGramianFinite.gram_matrix_exact
+#print axioms HeatGramianFinite.gram_matrix_exact
+#check HeatGramianFinite.projection_contraction
+#print axioms HeatGramianFinite.projection_contraction
+#check HeatGramianFinite.finite_time_upper
+#print axioms HeatGramianFinite.finite_time_upper
+#check HeatGramianFinite.sqnorm_pos
+#print axioms HeatGramianFinite.sqnorm_pos
+#check HeatGramianFinite.dim_orthogonal_vector
+#print axioms HeatGramianFinite.dim_orthogonal_vector
+#check HeatGramianFinite.parseval_cross
+#print axioms HeatGramianFinite.parseval_cross
+#check HeatGramianFinite.gram_spectral_expansion
+#print axioms HeatGramianFinite.gram_spectral_expansion
+#check HeatGramianFinite.finite_index_lower
+#print axioms HeatGramianFinite.finite_index_lower
+#check HeatGramianFinite.gram_hermitian
+#print axioms HeatGramianFinite.gram_hermitian
+#check HeatGramianFinite.basis_parseval
+#print axioms HeatGramianFinite.basis_parseval
+#check HeatGramianFinite.true_finite_index_lower
+#print axioms HeatGramianFinite.true_finite_index_lower
