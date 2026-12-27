@@ -163,3 +163,6 @@ Latest independently audited checkpoint before this update: [786f780](https://gi
 
 - **Gorovoy–Zmiaikou (2024) Open Problem 2:** [geodetic graph isomorphism GI-complete](Graph-Theory/Gorovoy-Zmiaikou-Geodetic-GI-Complete-20261228/), with exact isomorphism preservation and sparse bounded-diameter restrictions. Two independent audits; priority provisional; no unconditional non-P claim.
 - **Hujter–Lángi:** [uniform fractional Borsuk gap](Geometry/Hujter-Langi-Fractional-Borsuk-Uniform-Gap-20261228/) for all K4-free 3D diameter graphs, at most 11/3 and geometric optimum in [7/2,11/3]. Prior qualitative result credited. Two independent audits.
+
+- **Exact WFR splitting:** both orders have the same sharp exponent, but an explicit eigenfunction skewness criterion reverses which order gives smaller late KL constant on the same non-Gaussian target. [Companion](Analysis/Wasserstein-Fisher-Rao-KL-Sharp-Spectral-Rate-20261228/Fixed-Step-Splitting.md), two independent audits. Not elapsed-time acceleration.
+- **Multinomial confidence volume:** [actual finite score and Gamma-tilt Lean core](Probability/Chafai-Concordet-SparseMultinomial-ConfidenceVolume-20261228/Formal-MultinomialScore/), 37 independent replay declarations; stochastic asymptotic remains prose.
