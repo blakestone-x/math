@@ -1,5 +1,11 @@
 # Generalized Erdős distances and the role of bridges
 
+## Repeated vectors, sparse grids and arbitrary translates · 27 December 2026
+
+[Main results](hinge-transfer/star/popular-vectors.md) · [Grid runs](hinge-transfer/star/grid-runs.md) · [One-sided residue test](hinge-transfer/star/cluster-lemma.md) · [Translate reduction](hinge-transfer/star/translated.md) · [Proof guide and checks](hinge-transfer/star/README.md)
+
+For $L=\log(2n)$ and fixed $0<\epsilon<1/2$, suppose $O(nL^{1/2-\epsilon})$ displacement vectors cover all but $O(n^2 L^{-\epsilon})$ ordered pairs. We propose the sharp lower bound for every fixed connected graph, with no coordinate restriction. For pins the proposed loss beyond the sharp scale is at most a fixed power of $\log\log(3n)$ under the same condition. On suitably sparse square grids we obtain the sharp pinned scale under a separate condition on prime residues, including a geometric criterion using horizontal and vertical intervals. These are conditional results using the unverified inputs named in the notes. The unrestricted pinned and graph questions remain open here.
+
 ## New pinned results on structured sets · 27 December 2026
 
 [Proof guide and reproducible checks](pin-scales/README.md) · [One bounded-doubling factor](pin-scales/horizontal-doubling.md) · [Congruence restrictions](pin-scales/crt-pins.md) · [Geometric estimates](pin-scales/perpendicular.md) · [Graph consequences](pin-scales/graphs.md)

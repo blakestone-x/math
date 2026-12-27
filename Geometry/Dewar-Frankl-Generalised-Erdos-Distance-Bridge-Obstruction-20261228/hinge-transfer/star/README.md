@@ -4,6 +4,16 @@
 
 The sharp pinned question [Erdős #604](https://www.erdosproblems.com/604) and the formula for all graphs on unrestricted planar sets remain open in these notes. Put $L=\log(2n)$. All logarithms are natural. Counts use distinct points and labeled edges.
 
+## Repeated vectors and arithmetic structure · 27 December 2026
+
+These are proof candidates. The graph and sharp pinned applications rely on the stated steps of [Price](https://hexagonmath.org/2612.03581v1), [Zou](https://www.proofforum.org/abs/PF:2026.000053) and earlier work in this project. The graph argument also assumes the dense drawing estimates.
+
+* [Vector lists](popular-vectors.md) and [variable field degree](degree-range.md). If $O(n L^{1/2-\epsilon})$ vectors cover all but $O(n^2 L^{-\epsilon})$ ordered differences for fixed $0<\epsilon<1/2$, the proposed graph lower bound is $n^{v-1}L^{-k/2}$ up to constants with $k$ bridges. The proposed pin sum is at least a constant times $n^2/(\sqrt L\,(1+\log L)^C)$. A power of log doubling can replace the last factor if smaller.
+* [Across translates](translated.md). Under a small sumset hypothesis, many translated pieces reduce either to boundedly many arithmetic operations on the base or to the pin problem at the size of the translate list. Sections 1–5 do not use the recent preprints.
+* [Light-prime estimates](light-sieve.md), [a large subset with controlled doubling](cluster-lemma.md) and [grid runs](grid-runs.md). On a square grid of $N$ sites with $T=1+\log(N/n)\le L^{1/300}/3$, testing just one side of each split prime up to a fixed power of $2T$ suffices for the proposed sharp pinned bound, with the precise inequalities in the last note. A covering of a fixed fraction by at most $O(n/(2T)^A)$ horizontal and vertical lattice intervals of total length $O(n)$ suffices for a sufficiently large absolute $A$.
+
+Run [check_transfers.py](check_transfers.py) and [check_degree_range.py](check_degree_range.py) with Python 3.10 or later and assertions enabled. Compare the [transfer results](transfers-results.txt) and [degree results](degree-range-results.txt). These finite checks exercise the algebra, exceptional cases and parameter margins. They cannot certify the asymptotic estimates or the external inputs.
+
 ## Quantitative dependence on doubling · 27 December 2026
 
 [Finite-degree coordinates and sparse progressions](finite-degree.md) · [Iteration in a box](log-doubling.md) · [Tests](check_degree.py) · [Output](degree-results.txt)
