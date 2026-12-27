@@ -1,4 +1,49 @@
-# Three arms at one center and branching trees of bridges
+# Pinned distances and arbitrary trees of bridges
+
+**27 December 2026 · Research drafts for independent review**
+
+The sharp pinned question [Erdős #604](https://www.erdosproblems.com/604) and the formula for all graphs on unrestricted planar sets remain open in these notes. Put $L=\log(2n)$. All logarithms are natural. Counts use distinct points and labeled edges.
+
+## New results to check first
+
+* [Pinned distances on bounded-degree curves](algebraic-carriers.md) and [the line and circle cases](carriers.md). With $t$ real algebraic curves of degrees at most a fixed $D$ covering a positive fraction, the proposed lower bound for the sum of the pin counts is $\gg_D n^2/(1+t^{9/7}n^{-2/7})$, with dependence on the fraction. This gives linear growth per pin on a positive fraction for $t=O(n^{2/9})$. It gives the sharp pinned scale up to $t=O(n^{2/9}L^{7/18})$. The proof uses the published Solymosi–Zahl theorem. It is independent of the arithmetic preprints and requires review of the exceptional algebraic surfaces.
+* [All bridge trees](all-trees.md). For **any** fixed connected simple graph on $v$ vertices with $k$ bridges, we propose $\gg n^{v-1}/L^{k/2}$ records if a positive fraction has $O(n/L^\gamma)$ distances for any fixed $\gamma>0$. Even $O(n^2/L^\gamma)$ exceptional pairs are allowed. Separate sufficient conditions use a small auxiliary path count or an initial arithmetic box. These are conditions on the point set. The restriction to paths or a few leaves has been removed from the target graph in this argument.
+* [An inverse statement for pins](pin-inverse.md). Under the short-list or auxiliary-path hypothesis, a total pin count $O(n^2/\sqrt L)$ forces, for each fixed $\delta>0$, a positive fraction into a box of parameter at most $L^\delta$. The fraction can depend on $\delta$. [Coarse pins](coarse-pins.md) gives $\gg_\epsilon n^2/L^{1/2+\epsilon}$ for each fixed $\epsilon>0$ under those same hypotheses.
+* [Three-arm stars](all-trees.md) now require only a positive fraction of pins seeing $\gg n/L^r$ radii for any fixed $r<5/6$. [Radial concentration](radial.md) gives another sufficient test and necessary conditions for counterexamples. Neither supplies the required estimates for arbitrary sets.
+
+The arithmetic proofs use substantial parts of [Liam Price v1](https://hexagonmath.org/2612.03581v1) and a proposed polylogarithmic pin estimate of [Youran Zou v1](https://www.proofforum.org/abs/PF:2026.000053). Both are recent AI-assisted manuscripts. These results are conditional on those inputs and the indicated repository arguments. Finite checks and internal review do not certify them.
+
+## Proof guide
+
+| Step | Role |
+|---|---|
+| [Two scales](two-scales.md) | Obtains a first, coarse box from concentration of almost all pair lengths. |
+| [Weighted neighborhoods](weighted.md) | Completes local sets without losing control of the number of counts at one pin and radius. |
+| [Coarse pins](coarse-pins.md) | Gives a near-sharp pin supply and the start of the iteration. |
+| [Box localization](box-local.md) | Supplies the first pin estimates inside a slowly growing box. |
+| [Four leaves](box-four.md) | Gives a separate endpoint argument and a displacement deletion estimate used in the next step. |
+| [Fine pins](fine-pins.md) | Makes the loss per bridge small enough for any fixed number of bridges. |
+| [All bridge trees](all-trees.md) | Combines the estimates, iterates and states the inverse conclusions. |
+
+The [tilted sieve](tilt.md) and [coarse restart](restart.md) record intermediate arguments with different dependencies and weaker thresholds. The earlier notes below remain as a record of those steps.
+
+## Reproducible checks
+
+Run each Python script from this directory with Python 3.10 or newer. The algebraic coefficient check uses SymPy. The tests cover finite models and arithmetic margins only.
+
+| Test | Recorded output |
+|---|---|
+| [Line and circle eliminations](check_carriers.py) | [Output](carriers-results.txt) |
+| [Algebraic curve identities](check_algebraic_carriers.py) | [Output](algebraic-carriers-results.txt) |
+| [Weighting and affine lines](check_weighted.py) | [Output](weighted-results.txt) |
+| [Inverse and radial estimates](check_inverse.py) | [Output](inverse-results.txt) |
+| [Two scales](check_two_scales.py) | [Output](two-scales-results.txt) |
+| [Four leaves and residue classes](check_box_four.py) | [Output](box-four-results.txt) |
+| [Tilt and restart](check_tilt.py) | [Output](tilt-results.txt) |
+
+---
+
+## Earlier work on three arms at one center and branching trees of bridges
 
 **27 December 2026 · AI-assisted research drafts for independent review**
 
