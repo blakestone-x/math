@@ -38,3 +38,9 @@ python3 -B verify.py | diff -u checks.txt -
 ```
 
 The [receipt](checks.txt) checks algebraic identities and six finite grids only. It cannot certify any stochastic limit.
+
+## Joint clocks and fixed supercritical coupling
+
+[Theorem 16 and Corollary 17](sampled-clocks.tex) add the reference paths, lifetimes and both directions of the clocks from sampled sites. For $0<a<\infty$, on multiplying the excess $\gamma_N-2$ by $b>0$ while keeping the original sample and walk, the limiting choice of constant or moving is common to the entire family. The limiting forward area clocks on the moving part are $e^{-ba}A$ on the same path. On the constant part they are infinite at every positive reference time.
+
+The [separate paper on extremes and aging](Range/README.md) now treats fixed $\gamma>2$, including the pinned infinite lattice and the transition to equilibrium on a torus.

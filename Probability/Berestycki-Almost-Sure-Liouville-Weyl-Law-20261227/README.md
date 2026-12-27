@@ -58,3 +58,7 @@ The [symbolic check](verify.py) supplies explicit choices for the moment and sca
 ## Two normalizations near criticality
 
 The [transition paper](NearCritical/paper.pdf) treats lattice walks in the square with coupling tending to two at any rate from either side, and continuum motion from below on arbitrary bounded planar open sets. Let $c$ be the limit of $\exp[-(\gamma_N-2)_+\log\log N/2]$. Under the normalization giving convergence to critical area the typical lattice clock retains the fraction $c$ of the critical clock. The fraction $1-c$ appears as an atom at zero in limiting scalar spectral measures and as constant paths from mass-sampled sites. [Theorems and limitations](NearCritical/README.md) · [Proofs](NearCritical/paper.tex) · [Reviews](NearCritical/reviews)
+
+## Aging and extremes
+
+[Extremes on the walk range](NearCritical/Range/README.md) gives a proposed conditional Poisson limit directed by the critical clock. At fixed $\gamma>2$ the physical clock converges after normalization to a stable subordinator run at this critical time. This gives aging in the pinned infinite-lattice model and on short time scales in the square, questions raised by Cortines, Louidor, Ma and Svejda. The results include individual lattice displacements and an inverse spectral limit at the equilibrium scale on the torus. [Manuscript](NearCritical/Range/paper.pdf) · [Reviews](NearCritical/Range/reviews)
