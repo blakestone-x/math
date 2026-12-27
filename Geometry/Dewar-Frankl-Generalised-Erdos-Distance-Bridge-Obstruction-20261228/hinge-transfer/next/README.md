@@ -2,6 +2,8 @@
 
 **27 December 2026 · Conditional research drafts for independent review**
 
+**Follow-up for longer paths.** [Four or more bridges in series](longer.md) proposes the lower bound $\gg_{G,\epsilon} n^{v-1}/L^{2(k-1)/3+\epsilon}$ for every fixed $\epsilon>0$ when the contracted tree is a path with $k\ge4$ edges. This uses a rescaled version of the early reduction. For $k=4$ it leaves an arbitrarily small fixed loss in the logarithmic exponent. The two sharp rows below and their inverse consequences have a different scope.
+
 For a connected simple graph $G$ on $v$ vertices, let $\mathcal D_G(P)$ be the set of labeled edge-length lists from injective drawings of its vertices on $P$, an arbitrary set of $n$ distinct points in the Euclidean plane. Delete every bridge of $G$, then contract each remaining component to a vertex and restore the bridges. This gives a tree. Put $L=\log(2n)$.
 
 ## Proposed bounds

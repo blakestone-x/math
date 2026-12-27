@@ -1,5 +1,11 @@
 # Generalized Erdős distances and the role of bridges
 
+## Path of four or more bridges · 27 December 2026
+
+[Longer paths and the two parameter scales](hinge-transfer/next/longer.md) · [Finite checks](hinge-transfer/next/check_longer.py)
+
+For a path of $k\ge4$ bridges, the follow-up proposes the denominator exponent $2(k-1)/3+\epsilon$ for every fixed $\epsilon>0$ on arbitrary planar sets. It combines the repeated-component proof below with a revised compression argument and grouped comparisons. For four bridges this gives every fixed exponent above $2$. The exact exponent $2$ remains open here. The same intermediate dependencies on Price v1 apply. For three bridges see the separate conditional endpoint argument below.
+
 ## Two bridges, longer chains and pinned distances on rows · 27 December 2026
 
 [Results, assumptions and checks](separated-bridges/README.md) · [36-page manuscript](separated-bridges/bridges.pdf) · [Two bridges](separated-bridges/two-bridges.md) · [Longer paths](separated-bridges/long-path.md) · [Pinned rows](separated-bridges/rows-real.md)
