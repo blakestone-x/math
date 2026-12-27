@@ -2,6 +2,13 @@
 
 **27 December 2026** · [Quasianalyticity and exact representations of Euclidean balls](Polydisks/Balls/README.md) · [14-page manuscript](Polydisks/Balls/paper.pdf) · [Independent construction and reviews](Polydisks/Balls/reviews) · [Numerical implications in Lean](Polydisks/Balls/formal/README.md)
 
+## 27 December · height two and three
+
+* [Theorem 37 and Lemma 38](faces-shared-limit.tex) use one common output at the limit of the labels for a finite set of exceptional directions in each group. Finiteness is needed separately at each scale. The initial weight can be arbitrarily close to one, and the late labels for each fixed input go uniformly to zero. The [review](reviews/shared-limit-check.md) prompted explicit choices of the two small neighborhoods. The finite tests verify shifted telescoping and clipping estimates.
+* [Theorem 40](faces-finite-tops.tex) strengthens the lower bound over \(C[0,\omega m]\) to \(\Pi^0_{2m+2}\) even on smooth planes, exact on the constructed family. Proposition 42 is necessary for all \(C^2\) planes. At each fixed positive threshold for the imaginary Hessian, the associated set of supporting orbits must have empty \(m\)-th derivative. Apply the overlap inequality with the limiting variation on the left. Every derivative forces one new atom among the \(m\) limit points, without recharging old atoms. [Review and strengthening](reviews/finite-tops-audit.md) led to use of a closed graph in place of a continuously varying family. The derivative criterion is sufficient on the separated family constructed here.
+* [Theorem 43](faces-height-three.tex) uses a fixed height-three compactum to accommodate finite depths increasing with the group. On the coding side, record the first time each prefix of a pointwise convergent sequence stops changing. The record is closed after adding terminating lists, which are isolated in each fibre. This changes the bound for an empty finite derivative by one while preserving the derivative at \(\omega\). [Independent audit](reviews/height-audit.md) includes a second build, the strengthened finite-limit theorem, and the two-endpoint argument.
+* Next test the converse of Proposition 42. A single group at positive threshold may have nonuniform separations near its last derivative. A sufficiency proof would need control on how much phase variation to assign to each limit point when the contact widths decay arbitrarily slowly. No global Borel upper bound for these fixed ordinal models follows from the compact examples.
+
 [Current claims](README.md) · [Paper](paper.pdf) · [References](references.tex) · [Real predecessor](../paper.pdf) · [Main project](../../../README.md)
 
 ## 27 December extension through Theorem 36

@@ -4,6 +4,22 @@
 
 [Manuscript](paper.pdf) · [Editable source](paper.tex) · [Lean theorem and scope](formal/README.md) · [Exact tests](verify.py) · [Parent study](../README.md) · [Project index](../../../README.md)
 
+## 27 December · arbitrary Hessians
+
+**Theorem 34.** For arbitrary scalar quadratic jets at \(N\) points in a real Hilbert space satisfying the normalized Whitney conditions at \(p=3\), write \(T=1+\log N\) and \(\ell(T)=1+\log T\). The proposed uniform Lipschitz cost of the Hessian is at most
+
+\[
+       C T^{17/22}\ell(T)^{4/11}.
+\]
+
+This improves the earlier general \(CT^{3/2}\) bound here. The lower bound is \(c\sqrt T\). The [conditional Gaussian argument](tangent-smoothed.tex) also gives the full range \(2<p\le3\). The key step optimizes the slopes in a Gaussian average of a smooth minimum of affine functions. Conditional covariances control their response to translations, and an outer supremum controls negative curvature. The [previous gradient penalty](reviews/tangent-variance.tex) and [earlier Moreau argument](reviews/tangent-moreau.tex) remain as historical supplements, each to be read separately after the entropy section. [Adversarial review](reviews/variance-audit.md) · [Scale and exponent audit](reviews/scale-audit.md)
+
+**Theorem 37.** For unrestricted compact scalar cubic data the [two-scale construction](tangent-coarse.tex) gives extension under \(\delta(t)T_t^\beta\ell(T_t)^{3/4-\beta/2}\to0\), where \(T_t=1+\log N(t)\) and \(\beta=(11+\sqrt{217})/32\). The definition of \(\delta\) is below. The proof chooses fewer origins for averaging where the variation of the jets grows rapidly. It requires no doubling condition.
+
+**Theorem 30 and Propositions 32–33.** The sharp finite rate \(T^{(p-2)/2}\) holds up to constants when the Hessians lie on an affine line of symmetric forms. There is no restriction on their ranks. More generally [a quadratic lifting](tangent-lift.tex) allows a controlled Hilbert–Schmidt bound on partial maps and [additional residual tensors](tangent-upgrade.tex) of low rank. [Review](reviews/tangent-audit.md) · [A simultaneous obstruction to that strategy](reviews/tangent-barrier.md).
+
+**Next operation.** At unit distance the chart in Lemma 36 uses a common quadratic subtraction on a radius \(R\), with curvature cost \(A\) comparable to \(R\) for Lipschitz Hessians. Test whether the chart can instead use the nearby jet at each conditional mean. To preserve the Gaussian translation identity any Hessian corrections must be differentiated before imposing the stationarity equations. A second target is better agreement between charts, whose current value discrepancy \(O(1/A)\) costs \(O((\sqrt T/R)^3/A)\) on gluing. No Lean verification of the new estimates is asserted.
+
 ## 27 December · width, entropy and normal derivatives
 
 The new sections ask how much of a high-dimensional space the data actually use. For affine jets on \(N\) sites in dimension \(d\), Theorem 2 below now holds with the **sharp joint parameter** \(\min(d,\log(2N))\). The estimates concern prescribed jets. They do not solve the selection problem for arbitrary function values.
@@ -13,7 +29,6 @@ The new sections ask how much of a high-dimensional space the data actually use.
 * [Theorems 28 and 29](normal.tex) allow arbitrary Banach targets and tensor ranks. For a compact set in a closed subspace \(F\), suppose each term of each polynomial contains at least \(l\) factors normal to \(F\). Then \(\delta(t)(\log(2N(t)))^{(m-l)/2}\to0\) suffices for extension of order \(m\), including the unrestricted case \(l=0\). Purely normal tensors need only be continuous. At \(N\) sites of order \(p=m+\alpha\), \(0<\alpha\le1\), the Hölder cost is at most \(C_m(\log(2N))^{(p-l)/2}\). A nearest-site Gaussian average uses a smaller scale in the normal variables. Each normal factor pays for one derivative on the averaging weights. For the compact endpoint \(l=m\) a uniformly convergent series with shrinking supports suffices.
 * [Adversarial review of width and entropy](reviews/cubic-audit.md) · [Review of normal estimates](reviews/normal-entropy-review.md) · [A limitation of random compression](reviews/cubic-strategy.md). The exact tests now include the product-law moments and dyadic inequalities. An intermediate estimate in the previous [smoothing section](smooth.tex) omitted the common prefactor in a sentence about the highest power. This revision keeps the prefactor and uses the bounded support. The resulting derivative estimate and theorem statements are unchanged.
 
-**Next operation.** For unrestricted scalar Lipschitz Hessians the worst cost on \(N\) points is between constants times \(\sqrt{\log(2N)}\) and \((\log(2N))^{3/2}\) in unrestricted dimension. Remove the purely normal block by Theorem 28. Try to construct a scale-dependent tangential second-order approximation with bounded Hessian and third derivative of order \(\sqrt{\log(2N)}\) at unit scale. A common random projection with low-rank pullbacks faces the tensor obstruction in the strategy note. It is not a lower bound on extension cost. These are proposed proofs. Independent priority checks and external review are still needed.
 
 ## Main finding
 

@@ -99,3 +99,35 @@ def matrix_faces():
 
 if __name__ == "__main__":
     matrix_faces()
+
+
+def limit_point_checks():
+    count = 0
+    for n in range(1, 33):
+        coef = [F(0)]*65
+        coef[n] = 1-F(1, 2**n)
+        for j in range(n, 65):
+            if j > n:
+                coef[j-1] -= F(2**j-2, 2**j)
+                coef[j] += F(2**j-1, 2**j)
+            assert not any(coef[:j]) and coef[j] == 1-F(1, 2**j)
+            eps, step = F(1, 16000*4**j), F(1, 16*2**j)
+            assert step-eps > step/2+eps/4
+            assert 2**(j-1)*(step-eps) >= F(49, 1600)
+            assert 2**j*(step+eps) < F(1, 8)
+            count += 1
+    print(count, "shifted phase telescopes and clipping thresholds verified")
+    x, y, p, q, v = S.symbols("x y p q v")
+    H = p*x+(1-p)*y
+    f = lambda z: (1-q)*z+q*(H+(v-H)/q)
+    assert S.cancel(p*f(x)+(1-p)*f(y)-v) == 0
+    for j in range(10, 501):
+        m = j//10
+        Q = F(1, 2**(3*j+12*(m-1)))
+        assert F(1, 2**(8*j))/Q == F(1, 2**(5*j-12*(m-1)))
+        assert 5*j-12*(m-1) >= F(19, 5)*j+12
+    print("Two-limit splitting identity and 491 varying-depth estimates verified")
+
+
+if __name__ == "__main__":
+    limit_point_checks()

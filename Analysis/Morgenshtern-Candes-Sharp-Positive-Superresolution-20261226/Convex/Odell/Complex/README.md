@@ -4,7 +4,7 @@
 
 **27 December 2026** · [Quasianalyticity and exact representations of Euclidean balls](Polydisks/Balls/README.md) · [14-page manuscript](Polydisks/Balls/paper.pdf) · [Independent construction and reviews](Polydisks/Balls/reviews) · [Numerical implications in Lean](Polydisks/Balls/formal/README.md)
 
-[57-page manuscript](paper.pdf) · [Editable source](paper.tex) · [Proof map, checks and continuation](HANDOFF.md) · [Independent reviews](reviews) · [Real case and Odell’s question](../README.md)
+[72-page manuscript](paper.pdf) · [Editable source](paper.tex) · [Proof map, checks and continuation](HANDOFF.md) · [Independent reviews](reviews) · [Real case and Odell’s question](../README.md)
 
 **27 December update** · [Finite polydisks, certificates and nonattainment](Polydisks/README.md) · [Bochner functions and the cycle criterion](Cycles/README.md)
 
@@ -13,6 +13,8 @@
 In complex dimension \(n\ge2\) the set of norms occurring over \(c_0\) is [\(\Pi^0_3\)-complete in the uniform topology](Cycles/cycles-c0-borel.tex). It stays [\(\Pi^0_3\)-complete in \(C^{1,\alpha}\)](faces-c0-lipschitz.tex) for \(0\le\alpha<1\), including the topology of one continuous derivative. Hardness even holds on a compact family with uniformly Lipschitz first derivatives. In [\(C^k\) for \(2\le k\le\infty\)](faces-c0-smooth.tex) the exact class is \(\Pi^0_2\)-complete.
 
 [Theorem 33](faces-fixed.tex) gives \(\Pi^0_{2\gamma+1}\)-hardness for the model \(C[0,\omega^\gamma m]\) for every positive countable \(\gamma\) and positive finite \(m\), with the finite multiplier on the left in the Borel index. This is exact on a compact family. On that family minimality of this endpoint is complete for differences of two such sets if \(m>1\), and for the class itself if \(m=1\). [Theorem 34](faces-fixed-smooth.tex) treats smooth norms at finite heights. For fixed ordinal models the global upper bound given here is analytic.
+
+**New lower bounds at small heights.** [Theorem 37](faces-shared-limit.tex) lets one limit point handle arbitrarily many finite groups of exceptional directions. [Theorem 40](faces-finite-tops.tex) gives \(\Pi^0_{2m+2}\)-completeness on a compact smooth family for the model over \([0,\omega m]\), with just two possible least endpoints, \(\omega m\) and \(\omega(m+1)\). [Theorem 43](faces-height-three.tex) gives \(\Pi^0_\omega\)-completeness on one compact smooth family for every fixed model over \([0,\omega^\gamma m]\) with integers \(\gamma\ge2,\ m\ge1\). The only possible least endpoints on that family are \(\omega^2\) and \(\omega^\omega\). All these statements hold in each fixed complex dimension at least two.
 
 A subquotient is obtained by taking a closed linear subspace and then a quotient by another closed linear subspace. The order can be reversed. Here the resulting complex linear map has to preserve every length exactly. A space is called representable in this paper if it is isometric to a subquotient of the complex continuous functions on a scattered compact Hausdorff space. Scattered means that every nonempty subset has a relatively isolated point. For separable targets a countable compact space suffices whenever any scattered one works.
 

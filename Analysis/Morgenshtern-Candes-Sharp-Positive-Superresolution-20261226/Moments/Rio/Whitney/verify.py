@@ -162,3 +162,32 @@ def entropy_check():
 
 if __name__ == "__main__":
     entropy_check()
+
+
+def exponent_check():
+    # Exponents as vectors in (log N, log log N).
+    for j in range(1, 257):
+        a = F(j, 256)
+        D = 4+6*a+a*a
+        goal = (a/2 + a*(2+a)/D, 2*a*(1+a)/D)
+        for i, R in enumerate((2/D, -a/D)):
+            A = a*R
+            Sigma = (1+A)/2
+            Lambda = (F(1, 2) if i == 0 else F(0)) - R
+            assert A+a*Sigma == (2+a)*Lambda-A == goal[i]
+        assert a*2/D <= F(1, 2)-2/D
+    assert goal == (F(17, 22), F(4, 11))
+    # Exact arithmetic in Q[sqrt(217)] for the compact exponent.
+    def mul(x, y):
+        return x[0]*y[0]+217*x[1]*y[1], x[1]*y[0]+x[0]*y[1]
+    b = (F(11,32), F(1,32))
+    p, q = mul(b, b)
+    assert 16*p-11*b[0]-F(3,2) == 16*q-11*b[1] == 0
+    # With a=(2b-1)/3 check b=3/2-a(5/2+3/(4b)).
+    a = ((2*b[0]-1)/3, 2*b[1]/3)
+    assert mul(b, (F(3,2)-b[0], -b[1])) == mul(a, (5*b[0]/2+F(3,4), 5*b[1]/2))
+    print("256 finite scale balances and two exact compact exponent identities")
+
+
+if __name__ == "__main__":
+    exponent_check()
