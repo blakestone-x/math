@@ -1,5 +1,7 @@
 # 27 December 2026 · Pointwise order
 
+**27 December 2026** · [A second tensor construction](Daugavet/Powers/rs-double.tex) gives simultaneous projective smoothness and injective strong exposure. [Theorem 30](Daugavet/Powers/rs-assoc-double.tex) adds two real symmetric associates on the same space in every degree. [Manuscript](Daugavet/Powers/paper.pdf) · [Partial Lean check](Daugavet/Powers/formal/README.md).
+
 **27 December 2026** · [Simultaneous failure of the Daugavet property for every ordinary and symmetric projective and injective power of degree at least two](Daugavet/Powers/README.md) over both fields. [Paper](Daugavet/Powers/paper.pdf) and [internal reports](Daugavet/Powers/reviews).
 
 **27 December 2026** · [Octahedrality and the Daugavet property in free Banach lattices](Daugavet/README.md). Proposed answers to Questions 5.1, 5.3 and 5.4 of Dantas and coauthors, [classifications](Daugavet/paper.pdf) and [the cube counterexample in Lean](Daugavet/formal/README.md).

@@ -2,6 +2,8 @@
 
 **26 December 2026 · proposed proofs for evaluation**
 
+**27 December 2026** · [A second tensor construction](Convex/Odell/Complex/Positive/Daugavet/Powers/rs-double.tex) gives simultaneous projective smoothness and injective strong exposure. [Theorem 30](Convex/Odell/Complex/Positive/Daugavet/Powers/rs-assoc-double.tex) adds two real symmetric associates on the same space in every degree. [Manuscript](Convex/Odell/Complex/Positive/Daugavet/Powers/paper.pdf) · [Partial Lean check](Convex/Odell/Complex/Positive/Daugavet/Powers/formal/README.md).
+
 **27 December 2026** · [Exact Euclidean lifts with a wider Gaussian window over both fields](Convex/Odell/Complex/Polydisks/Balls/Compression/cm-cube.tex) and [matching width dependence in the fixed parabolic model](Convex/Odell/Complex/Polydisks/Balls/pricing-lower.tex).
 
 **27 December 2026** · [Simultaneous failure of the Daugavet property for every ordinary and symmetric projective and injective power of degree at least two](Convex/Odell/Complex/Positive/Daugavet/Powers/README.md) over both fields. [Paper](Convex/Odell/Complex/Positive/Daugavet/Powers/paper.pdf) and [internal reports](Convex/Odell/Complex/Positive/Daugavet/Powers/reviews).

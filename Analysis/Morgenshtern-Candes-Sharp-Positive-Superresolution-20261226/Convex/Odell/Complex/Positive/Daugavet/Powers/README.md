@@ -4,6 +4,14 @@
 
 [Manuscript](paper.pdf) · [Editable source](paper.tex) · [Independent mathematical reports](reviews) · [Continuation](HANDOFF.md) · [Related work on free Banach lattices](../README.md)
 
+**Theorem 20** gives a second space over either field. For every degree at least two it has common algebraic smooth points for both projective norms and common strongly exposed points for both injective norms. This time the injective powers have arbitrarily small slices. [Paired construction](rs-double.tex) · [Review](reviews/rs-double-review.md) · [Second review](reviews/rs-double-audit.md).
+
+**Theorems 22–23** use a single real space of prescribed values of dimension three on a Cantor set. It works in every degree for both projective norms. [Proposition 21](rs-quad-rank.tex) shows that dimension two never works for the symmetric square in this model. [Three-dimensional construction](rs-three.tex) · [Common tensor](rs-three-joint.tex) · [Review](reviews/rs-three-analysis-audit.md).
+
+**Theorem 30 and Corollary 32** give one real space for all four conclusions of Theorem 20 and the first two natural symmetric associates, in every degree. These are six tensor norms in total, two ordinary and four symmetric. [Finite test and transfer](rs-associates.tex) · [Simultaneous construction](rs-assoc-double.tex) · [Linear estimates](rs-linear.tex) · [Review](reviews/rs-associates-analysis.md) · [Exact cube checks](rs-assoc-check.py).
+
+[Partial Lean verification](formal/README.md) covers the quantitative real norm argument in [Corollary 19](quantified.tex). The existence and tensor geometry of the examples are paper proofs.
+
 **Theorem 18.** Over each of the real and complex fields there is a single separable Banach space W with the Daugavet property for which every tensor power of degree at least two fails this property in all four versions below.
 
 | Tensor norm on powers of W | Additional conclusion in every degree ≥ 2 |
