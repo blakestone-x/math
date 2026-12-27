@@ -2,6 +2,8 @@
 
 ## Selected high-value results for review
 
+**New:** [Exact Gamma universal random-tree packing constant and all-radius binary local law](Probability/Atamanchuk-Random-Tree-Packing-Exact-Gamma-Constant-20261228/), Pith factor16/UI concerns and ABDH universal skeleton theory credited. [Fixed infinite-chain counterexample to unrestricted finite-correlation entanglement-ergodic equilibration](Mathematical-Physics/Wilming-Entanglement-Ergodicity-Finite-Correlation-Counterexample-20261228/), source boundary-small and product theorem unaffected; no empirical claim.
+
 **New:** [Machine-checked actual finite directed-path UCT reduction](Graph-Theory/Jaffke-deLima-Nikabadi-UCT-Directed-Path-Graphs-20261228/Formal-DualIncidence/) and [prior-derived polynomial UCT on strongly chordal and all leaf powers](Graph-Theory/Jaffke-deLima-Nikabadi-UCT-Directed-Path-Graphs-20261228/Strongly-Chordal-and-Leaf-Powers-Polynomial.md), resolving other §5 class directions; explicit BCK/Farber prior.
 
 **Arbitrary planar point sets.** [Pinned distance tuples for every fixed connected bridgeless graph](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/arbitrary-plane/README.md) · [Proof](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/arbitrary-plane/paper.pdf). Proposed sharp criterion for the full $n^{v-1}$ order, including every cycle, with almost every root location and injective drawings. The general multiple-bridge logarithmic bound remains open. AI-assisted draft, internally reviewed.

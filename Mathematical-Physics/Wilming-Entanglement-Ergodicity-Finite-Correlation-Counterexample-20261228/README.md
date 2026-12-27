@@ -1,0 +1,5 @@
+# Finite correlation, weak entanglement and equilibration: exact obstruction
+
+**Status:** two independent internal mathematical/source audits per theorem. Not external peer review; priority provisional. Unrestricted Definition1 plus nonresonance and finite correlation of initial states does not guarantee even vanishing local temporal fluctuations. Explicit family with log-sized active subspace and a stronger fixed-infinite-chain construction. Source PRL2019 product-state theorem and boundary-small-witness theorem are unaffected; conjectural extension allowed unspecified stronger assumptions, not all of which are refuted. Huang generic-gap and inductive perturbation prior credited. No extensive variance, homogeneous interaction, lower coupling, finite-time or empirical claim.
+
+[Proof](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md) · [Fixed interaction companion](Fixed-Infinite-Chain-Companion.md) · [Audit A](Fixed-Chain-Audit-A.md) · [Audit B](Fixed-Chain-Audit-B.md) · [Source](https://arxiv.org/abs/1802.02052).
