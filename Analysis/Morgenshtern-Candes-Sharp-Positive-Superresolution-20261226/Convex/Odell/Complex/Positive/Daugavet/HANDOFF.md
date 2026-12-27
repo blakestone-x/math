@@ -1,5 +1,7 @@
 # Research continuation · 27 December 2026
 
+**27 December 2026** · [Real polynomial domination](Powers/Domination/real-near.tex) gives a quadratic upper bound up to a squared logarithm, with a [quadratic lower bound](Powers/Domination/real.tex). [Noncommuting rotations](Powers/Domination/Constants/odometer-sparse.tex) attain the Little Grothendieck endpoint for the whole twisted test family. The general endpoint is open here.
+
 **27 December 2026** · [An inherited L₁ example](Powers/rs-Lone-strong.tex) has the Daugavet property with strongly exposed points in every ordinary and symmetric injective power of degree at least two. The [paper](Powers/paper.pdf#page=50) also gives failures for both iterated natural symmetric associates. [Audit](Powers/reviews/rs-iterated-analysis.md).
 
 **27 December 2026** · [Quadratic domination](Powers/Domination/README.md) gives sharp degree and rank bounds on complex triples, joint continuity for nets, an absolute continuity threshold and both Daugavet equations in Problem 4.3. [Manuscript](Powers/Domination/paper.pdf) · [Partial Lean verification](Powers/Domination/formal/README.md).

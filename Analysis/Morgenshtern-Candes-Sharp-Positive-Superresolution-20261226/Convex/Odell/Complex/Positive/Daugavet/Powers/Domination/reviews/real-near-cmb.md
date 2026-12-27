@@ -1,0 +1,27 @@
+# Audit of the upper bound for real function spaces
+
+I checked real-near.tex against the statements and formulas in the Domination paper. I found no gap in the stated \(O(n^2\log^2(n+1))\) estimate, for either real or complex-valued homogeneous polynomials on the real space. The argument for the absolute sum uses real and imaginary parts only after the singleton estimate.
+
+## Continuation and scalar selectors
+
+The complex continuation is used only for finite real cubes. On each coordinate the ellipse parametrization takes \(u=\Re Z/\cosh b\), \(w=\Im Z/\sinh b\) for \(b>0\), with \(w=0\) at \(b=0\). For real \(t\), \(u\cos t+w\sin t\) is contractive, so the upper-half-disk polynomial argument costs exactly \(e^{nb}\). The auxiliary \(q(\tan t)\) can be complex even when evaluating a real polynomial, but the logarithmic Poisson bound for an ordinary polynomial requires no reality. The factor \((\cos t)^n\) removes all poles algebraically. At \(y\to0\) the inequality follows directly by continuity, using the stated elementary real bound. Cauchy's radius is below \(1/2\) already at \(n=2\) and \(nr\log(e/r)\) is uniformly bounded. Passing from real to complex directions costs a factor of at most two.
+
+For \(Q_M\) the sine denominator gives \(M^2/(l^4(t-1)^2)\le 1/(100t^2)\) on the advertised interval. Parity eliminates all fractional powers. For \(B_M\), \(M(1-\cos(\pi/l))\le\pi^2/200\), so the argument lies in the Chebyshev interval, with the zero at one exact. Taking the global small constant sufficiently small ensures \(k\ge1\) in the small entry selector and \(k\ge\sqrt d/(8\delta)\). The lower bound on \(q\) at small entries follows from \(\sin z/z\) on \([0,1/2]\).
+
+## Indicators and circles
+
+Each coordinate has cumulative count at most \(4d4^j\) through level \(j\). There can be many indices with cumulative count one but only one nonempty active level with that count. When \(t_0=1\) all the tail terms vanish. Otherwise the only possible large active level has magnitude at most \(1/2\), and the geometric remainder is at most \(2/100\). The weighted variation estimate follows by disjoint consecutive intervals for the increments, with a valid bound also when \(t_j=1\). The singleton identity for the tail variable is coordinatewise: any nonzero \(r_i\) in a singleton has \(t_0=0\) there. For the small-entry second moment one uses \(Wq(W)^2\le\min(W,d^2/(k^4 W))\le d/k^2\), including zero by continuity. The degrees \(D_j,D_*\) absorb the extra multiplier and the active indicator, and \(D_j\le D_*\) follows from the strict cutoff.
+
+There is uniform room for the ellipse thickening on \(S_0\). To make this explicit, if \(z\) is within \(a\) of \([-3/4,3/4]\) and \(a\) is bounded by any fixed constant then
+\[
+       |z-1|+|z+1|\le 2+C a^2.
+\]
+For \(a<1/8\) use Taylor expansion with uniformly bounded second derivatives and vanishing gradient on the real segment. For larger \(a\) use the triangle inequality. Taking \(a=C\min(1,\sqrt d(u+|\theta|))+c_1/n\) proves the required thickening after choosing the constants in \(b\) and \(C/n\) large. In the top-level case distance of order \(d(u+|\theta|)^2\) for small arguments suffices by the direct triangle bound at the foci. The estimates are uniform also at \(u=0\).
+
+The first derivative estimate along a direction unrestricted in support may be differentiated by Cauchy along a direction supported on \(S_0\) at radius \(c_1/n\). This costs \(CnL\) rather than \(L^2\). The higher terms involve only the thickened subspace, and their polarizations cost at most \(a^a/a!\le e^a\). The commutative state formula in Theorem 1 and the bilinear Grothendieck estimate give the stated \(Ca\)-times-norm bound for lists of simultaneous square sums at most one. It is applied for each fixed activation pattern separately. All these lists are complex, so real polarization or a real version of the domination theorem is unnecessary. The \(1/(n-1)\) prefactor of the mixed term cancels the extra \(n\) up to an absolute factor also at \(n=2\). The small parameter fixes both \(L\delta\) and the geometric sum with ratio \(Cn\delta\) uniformly.
+
+## Sampling and passage to measures
+
+Products add degrees in the activation variables and w exponents. Boolean powers can only reduce the degree after taking expectation. Thus \(v+m\) and \(v-m\) are both nonnegative in every frequency used for the Poisson substitution. No constant or negative w powers arise from projecting to the coordinate space \(S_0\), since that projection is used only for the estimate. The bound at the new radius holds because \(D_*\le C\sqrt d/\delta\). With \(y\le c_2/(L\sqrt d)\), the function \(u\log(e/u)\) is increasing at \(u=\sqrt d\,y\) and the boundary value times \(n\) stays bounded uniformly in both \(n,d\). The second derivative factor is \(1/2\) from \(\sin^2(z/2)\), and the empty contribution vanishes.
+
+For nonnegative rational weights denominated by d, repetitions give the requested normalization, with d subsequently canceled. No signed samples are necessary for the absolute value bound. The compactification construction maps each sampled list to functions vanishing at infinity and approximates the original finite family uniformly. The measure separation in the cited commutative proof works over the real scalars with thresholds \(|P(h)|\). Homogeneity and the zero-polynomial case finish the passage. This proof does not determine whether the logarithmic loss is necessary.

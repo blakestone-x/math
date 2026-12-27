@@ -1,5 +1,7 @@
 # 27 December 2026 · Tensor stability
 
+**27 December 2026** · [Real polynomial domination](Domination/real-near.tex) gives a quadratic upper bound up to a squared logarithm, with a [quadratic lower bound](Domination/real.tex). [Noncommuting rotations](Domination/Constants/odometer-sparse.tex) attain the Little Grothendieck endpoint for the whole twisted test family. The general endpoint is open here.
+
 **27 December 2026** · [Quadratic domination](Domination/README.md) gives sharp degree and rank bounds on complex triples, joint continuity for nets, an absolute continuity threshold and both Daugavet equations in Problem 4.3. [Manuscript](Domination/paper.pdf) · [Partial Lean verification](Domination/formal/README.md).
 
 **27 December 2026** · [Little Grothendieck bounds](Domination/Constants/README.md). We propose solutions of Kalenda, Peralta and Pfitzner Questions 8.1, 8.7, 1.1 and 7.4. The single-functional infimum is √2, attained for atomic triples, while the one-state minimum on algebras is 2. The general single-functional endpoint remains open here. [Manuscript](Domination/Constants/paper.pdf) · [Partial Lean proof](Domination/Constants/formal/README.md).
