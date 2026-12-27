@@ -27,7 +27,7 @@ for spec in "${packages[@]}"; do
   [[ -d "$lib" ]] && lp="$lp:$lib"
 done
 export LEAN_PATH="$lp"
-modules=(GaussianCayley GaussianSine GaussianSkewBound)
+modules=(GaussianCayley GaussianSine GaussianSkewBound GaussianProjection)
 for name in "${modules[@]}"; do
   cp "$here/$name.lean" "$obj/$name.lean"
 done

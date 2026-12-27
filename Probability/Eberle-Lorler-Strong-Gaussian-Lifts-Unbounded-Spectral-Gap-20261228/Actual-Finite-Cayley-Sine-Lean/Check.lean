@@ -1,4 +1,4 @@
-import GaussianSkewBound
+import GaussianProjection
 
 #check GaussianCayley.parts_add
 #print axioms GaussianCayley.parts_add
@@ -206,3 +206,39 @@ import GaussianSkewBound
 #print axioms GaussianCayley.eigen_lambda_ne_neg_one
 #check GaussianCayley.transitive_eigenvalue_iff_root
 #print axioms GaussianCayley.transitive_eigenvalue_iff_root
+#check GaussianProjection.extend_one
+#print axioms GaussianProjection.extend_one
+#check GaussianProjection.isotropic_extension
+#print axioms GaussianProjection.isotropic_extension
+#check GaussianProjection.noiseFree_mem_iff
+#print axioms GaussianProjection.noiseFree_mem_iff
+#check GaussianProjection.noiseFree_dim_lower
+#print axioms GaussianProjection.noiseFree_dim_lower
+#check GaussianProjection.bilin_mulVec
+#print axioms GaussianProjection.bilin_mulVec
+#check GaussianProjection.noiseBilin_apply
+#print axioms GaussianProjection.noiseBilin_apply
+#check GaussianProjection.noiseBilin_alt
+#print axioms GaussianProjection.noiseBilin_alt
+#check GaussianProjection.projection_space_exists
+#print axioms GaussianProjection.projection_space_exists
+#check GaussianProjection.dimension_necessary
+#print axioms GaussianProjection.dimension_necessary
+#check GaussianProjection.scaled_noise_free_lower
+#print axioms GaussianProjection.scaled_noise_free_lower
+#check GaussianProjection.scaled_projection_space_exact
+#print axioms GaussianProjection.scaled_projection_space_exact
+#check GaussianProjection.orthonormal_rows_of_space
+#print axioms GaussianProjection.orthonormal_rows_of_space
+#check GaussianProjection.transpose_isometry
+#print axioms GaussianProjection.transpose_isometry
+#check GaussianProjection.exact_matrix_attainment
+#print axioms GaussianProjection.exact_matrix_attainment
+#check GaussianProjection.matrix_dimension_necessary
+#print axioms GaussianProjection.matrix_dimension_necessary
+#check GaussianProjection.inducedCovariance_quadratic
+#print axioms GaussianProjection.inducedCovariance_quadratic
+#check GaussianProjection.exact_induced_covariance
+#print axioms GaussianProjection.exact_induced_covariance
+#check GaussianProjection.scaled_matrix_feasibility_iff
+#print axioms GaussianProjection.scaled_matrix_feasibility_iff
