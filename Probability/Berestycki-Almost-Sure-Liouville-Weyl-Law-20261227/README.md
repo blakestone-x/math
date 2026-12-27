@@ -22,10 +22,12 @@ This holds through all real energies, with the same order of error in mean absol
 
 **Theorem 6.** If the domain admits bounded Sobolev extension in $H^1$ (for instance, on Lipschitz domains), both global and spatial estimates transfer to the [Neumann spectral problem](neumann.tex) with the *same zero boundary field*. The proof controls the additional harmonic functions by treating a thin strip and the interior separately.
 
-## Two companion papers
+## Companion papers
+
+* [Critical essential spectrum](Critical/README.md) · [PDF](Critical/paper.pdf). At $\gamma=2$ the proposed spectrum and essential spectrum are both the full nonnegative half-line. Wong proved inclusion of zero. The critical paper constructs approximate eigenvectors at every energy and location, with further conclusions for fixed Borel sets and possible embedded eigenvalues.
 
 * [Finite spectra at fixed area](Support/README.md) · [PDF](Support/paper.pdf). The Dirichlet law is equivalent to Lebesgue measure on the full ordered chamber at each fixed area. The Neumann marginals on the disk have sharp intervals. These give negative answers to pathwise versions of [Problem 4.7](https://arxiv.org/pdf/2512.02538v1#page=22). The same construction prescribes area and distinct Dirichlet or Robin eigenvalues within any conformal class on compact surfaces with boundary.
-* [Self-similar measures and the small-coupling transition](Fractals/README.md) · [PDF](Fractals/paper.pdf). Replace planar area by a self-similar probability of dimension $\alpha$. The denominator becomes $\pi(\alpha-\gamma^2/2)$. Deterministic examples have gaps at every depth. In a joint limit the periodic profile evolves by the heat equation with drift on a circle.
+* [Self-similar measures and the small-coupling transition](Fractals/README.md) · [PDF](Fractals/paper.pdf). Replace planar area by a self-similar probability of dimension $\alpha$. The denominator becomes $\pi(\alpha-\gamma^2/2)$. Deterministic examples have gaps at every depth. In a joint limit the periodic profile evolves by the heat equation with drift on a circle. For small fixed coupling, a [random expansion](Fractals/resonances.tex) identifies sharp oscillatory corrections and poles of the spectral zeta function.
 
 ## How the proof works
 

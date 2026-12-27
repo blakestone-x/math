@@ -25,3 +25,13 @@ At $\tau=0$ this holds at continuity points of $P_0$. At infinity the answer is 
 [Endo’s Theorem 3.7](https://arxiv.org/abs/2612.13162v1) gives strong deterministic nonarithmetic results, including Neumann data, under different containment hypotheses. Here the qualitative change due to arbitrarily weak randomness, the transition law, and the almost sure estimate for the planar field are the main proposed advances. The paper does not address intrinsic fractal diffusions, overlaps of the open images or critical chaos. The proofs are analytical and internally reviewed, with neither external priority certification nor formal verification.
 
 Rebuild with `latexmk -pdf -halt-on-error -outdir=/tmp/lqg-fractals paper.tex`. The [handoff](../HANDOFF.md) records the next tests.
+
+## The first correction at fixed small coupling
+
+[Theorem 10 and Corollaries 11–12](resonances.tex) give an almost sure and mean expansion of the normalized count in powers $\lambda^\zeta$ with random coefficients. The exponents solve
+
+$$\sum_i p_i^{1+\zeta}r_i^{-\gamma^2\zeta(1+\zeta)/2}=1.$$
+
+The strip of validity has width bounded below as $\gamma\downarrow0$. The error constants may depend on the fixed coupling. Each amplitude is a limit computed from the actual field on stopping cells. The amplitudes have a joint density in real coordinates modulo conjugation. On the separated equal-weight examples the first correction has sharp relative exponent $(2\pi/a)^2\gamma^2/(2\alpha)+O(\gamma^4)$. Its signed extrema have opposite signs and equal random magnitude. For every prescribed number of conjugate pairs, the spectral zeta function has at least that many genuine pole pairs approaching the leading line for all sufficiently small fixed coupling. The [additional references](resonance-refs.tex) compare branching-process expansions and complex Gaussian chaos.
+
+[Independent check of Theorem 10 and the zeta extension](reviews/resonance-audit.md)

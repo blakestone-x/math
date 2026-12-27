@@ -1,0 +1,19 @@
+# Essential spectrum at criticality
+
+**27 December 2026** · [Research manuscript](paper.pdf) · [LaTeX](paper.tex) · [Independent critical review](reviews/critical-review.md) · [Main project](../README.md)
+
+[Berestycki’s Problem 4.4](https://arxiv.org/pdf/2512.02538v1#page=21) asks what happens to the spectrum at criticality. [Wong’s Theorem 1.7](https://arxiv.org/abs/2609.35681v1) proves that zero belongs to the essential spectrum. Even a sequence of isolated positive eigenvalues accumulating only at zero and infinity would be compatible with that conclusion.
+
+**Our proposed theorem gives the entire nonnegative half-line.** Every positive interval has an infinite-dimensional spectral subspace. For arbitrarily small disks around any prescribed interior point there are approximate modes at any prescribed energy, with the error measured in the dual energy norm including the mass term. This holds on every bounded planar open set with the zero boundary Gaussian free field and critical Liouville speed measure, in Brownian time. The statement survives simultaneous multiplication by arbitrary positive continuous functions. It also holds for critical fields with smooth covariance remainder.
+
+## Why the argument works
+
+* [Theorem 1](critical.tex) uses Wong’s local concentration theorem to get positive spectral points arbitrarily close to zero in one reference disk. Cover a neighborhood of zero by geometric windows. Infinitely many windows are hit, so their probabilities cannot all be exponentially small. This works even for an extremely sparse spectrum.
+* An exponentially large collection of small disks in the original field supplies independent fine fields after conditioning on the outside. A scalar Gaussian can tune a local window to the target energy. A harmonic extension estimate makes the error small even against tests crossing the boundary of the disk. Thus the local modes survive in the full domain.
+* The closed form needs care. [Lacoin, §2.6](https://arxiv.org/abs/2304.05781) points out a problem with an older Brownian occupation argument. Here the proof of full quasi-support uses the local mass bound of Biskup, Gufler and Louidor, a tail zero-one argument for a random subspace of the Sobolev space, and translation of an exact logarithmic field. It uses the Revuz time change. It does not invoke convergence of critical clock approximants.
+* [Theorem 2](critical-averaging.tex) proves that for each fixed bounded Borel function of the operator, its spectrum and essential spectrum almost surely equal the Lebesgue essential range of the function. For any fixed set of positive Lebesgue measure, the corresponding projection compressed to any open subregion has essential norm one. The exceptional event can depend on the set.
+* [Theorem 3](embedded.tex) proves simplicity and joint avoidance of deterministic Lebesgue-null sets by any tuple of distinct point eigenvalues, including the mass coordinate. It compares the equations at two weights and uses separability in the space of eigenfunctions. It does not differentiate embedded eigenvalues.
+
+A dense pure point spectrum could still satisfy the spectral conclusions. It remains open here whether eigenvalues exist and whether individual realizations have absolutely continuous or singular continuous spectrum. In particular the projection theorem cannot be applied to a random null set selected from the same realization.
+
+These are analytical proofs for specialist assessment. The [independent report](reviews/critical-review.md) records primary sources, challenges to the argument and an alternative way to check absence of polar mass. There is no claim of formal verification, external review or worldwide priority. Rebuild with `latexmk -pdf -halt-on-error -outdir=/tmp/lqg-critical paper.tex`. See the [research handoff](../HANDOFF.md) for the next questions.
