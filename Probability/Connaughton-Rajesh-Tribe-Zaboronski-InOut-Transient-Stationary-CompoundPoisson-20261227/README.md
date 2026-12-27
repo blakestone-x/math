@@ -1,0 +1,5 @@
+# Transient-dimensional in-out model: exact phase constant and stationary mass law
+
+Candidate resolution of two conjectures in [Connaughton–Rajesh–Tribe–Zaboronski, 2013](https://arxiv.org/abs/1211.3576): for each dimension d≥3, the critical deposition/evaporation curve has leading constant 1/(4c), where c is simple random-walk escape probability, and the rescaled stationary mass field has the predicted compound Poisson limit with exact mark law and intensity for every α (including the critical α). The proof is based on new use of quantitative two-color voter ancestry estimates. No d≤2, critical finite-parameter, or large-parameter result.
+
+[Manuscript](paper.md) · [Independent audit A](audit-a.md) · [Independent audit B](audit-b.md). Both internal mathematical/source audits passed. Source v2 §1.1 Eq3, §3.3 explicit conjecture p20 checked directly; prior Arratia, van den Berg–Kesten and source negative association credited. The exact source is not found elsewhere in current repository or conventional search; novelty is provisional. No external peer review or Lean end-to-end claim.
