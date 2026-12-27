@@ -2,6 +2,8 @@
 
 ## Selected high-value results for review
 
+**New:** [Donnart–Simon positive AR persistence moment question refuted for every nonunit positive feedback](Probability/Donnart-Simon-AR-Persistence-Positive-Moment-Counterexample-20261228/), with concrete exact measure-level Lean witness. [Szász all finite exceptional sets, sharp logarithmic-logarithmic innovation moment threshold](Probability/Szasz-Locally-Perturbed-Heavy-Tail-Local-CLT-20261228/Sharp-LogLog-Innovation-Moment.md) and full local CLT. Prior overlap caveats retained.
+
 **New:** [Periodic elliptic homogenization: Questions 5.1 and 5.3, all scalar orbits](Analysis/Guo-Sprekeler-Tran-Periodic-Nondivergence-Homogenization-20261228/), with stronger harmonic-data obstruction and constructive diagonal response classification for Q5.2 (not cell-free).
 
 **New:** [Generalized Erdős distance Conj6.6 counterexample and sharp bridge-block logarithmic loss](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/); [Wiese 2019 all-Hurst first-exit/first-span moment conjecture and corrected density formula](Probability/Wiese-FBM-Span-Exit-Mellin-Identity-20261228/). Both internally audited; direct first-span geometric prior additionally credited in the reflected-fBM proof.

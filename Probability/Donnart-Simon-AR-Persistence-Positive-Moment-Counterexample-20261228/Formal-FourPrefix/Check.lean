@@ -1,0 +1,46 @@
+import PersistenceCounterexample
+
+#check PersistenceCounterexample.Word
+#print axioms PersistenceCounterexample.Word
+#check PersistenceCounterexample.center
+#print axioms PersistenceCounterexample.center
+#check PersistenceCounterexample.letter
+#print axioms PersistenceCounterexample.letter
+#check PersistenceCounterexample.Y
+#print axioms PersistenceCounterexample.Y
+#check PersistenceCounterexample.survives
+#print axioms PersistenceCounterexample.survives
+#check PersistenceCounterexample.tested_margin
+#print axioms PersistenceCounterexample.tested_margin
+#check PersistenceCounterexample.count
+#print axioms PersistenceCounterexample.count
+#check PersistenceCounterexample.exact_count
+#print axioms PersistenceCounterexample.exact_count
+#check PersistenceCounterexample.centered
+#print axioms PersistenceCounterexample.centered
+#check PersistenceCounterexample.actual
+#print axioms PersistenceCounterexample.actual
+#check PersistenceCounterexample.scaled
+#print axioms PersistenceCounterexample.scaled
+#check PersistenceCounterexample.jitter_bound
+#print axioms PersistenceCounterexample.jitter_bound
+#check PersistenceCounterexample.real_margin
+#print axioms PersistenceCounterexample.real_margin
+#check PersistenceCounterexample.centered_sign
+#print axioms PersistenceCounterexample.centered_sign
+#check PersistenceCounterexample.actualSurvives
+#print axioms PersistenceCounterexample.actualSurvives
+#check PersistenceCounterexample.robust_survival
+#print axioms PersistenceCounterexample.robust_survival
+#check PersistenceCounterexample.p
+#print axioms PersistenceCounterexample.p
+#check PersistenceCounterexample.exact_p
+#print axioms PersistenceCounterexample.exact_p
+#check PersistenceCounterexample.negative_minor
+#print axioms PersistenceCounterexample.negative_minor
+#check PersistenceCounterexample.no_moment_representation
+#print axioms PersistenceCounterexample.no_moment_representation
+#check PersistenceCounterexample.actual_probability
+#print axioms PersistenceCounterexample.actual_probability
+#check PersistenceCounterexample.actual_not_moments
+#print axioms PersistenceCounterexample.actual_not_moments

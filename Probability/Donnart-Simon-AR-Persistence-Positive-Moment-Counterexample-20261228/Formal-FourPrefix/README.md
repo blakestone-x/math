@@ -1,0 +1,5 @@
+# Lean 4 actual finite persistence counterexample
+
+`actual_not_moments` verifies the contradiction for the θ=1/5 model: under an explicit uniform latent 256-word measure pushforward and arbitrary bounded jitter, the actual probabilities disagree with the moments of any real random variable. The finite counts, strict prefix margin, exact recurrence, jitter sign robustness, integrated square inequality and negative minor are kernel-checked. The construction of the atomless iid interval mixture satisfying the pushforward assumptions and infinite power-series identification are prose. Universal reciprocal parameter theorem is separate, not yet formalized here.
+
+Pinned Lean 4.30.0-rc1 and Mathlib. Author and independent fresh local replay passed, 22 printed axiom reports in each of source/standalone importer, standard axioms or fewer only. No sorry/admit/native_decide/custom axioms. Fresh public checkout CI not yet demonstrated. See [proof](PersistenceCounterexample.lean), [import check](Check.lean), [build](build.sh), [replay](replay.log); set `PERSISTENCE_COUNTEREXAMPLE_DEPS` to the pinned built package directory and `LEAN_BIN` to matching Lean.
