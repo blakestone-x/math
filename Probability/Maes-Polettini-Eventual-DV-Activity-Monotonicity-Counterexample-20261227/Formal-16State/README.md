@@ -1,0 +1,3 @@
+# Actual 16-state oscillator fixture in Lean 4
+
+Fresh pinned module/importer independently passed 67 distinct standard-only axiom checks. Actual rational generator matrix, all off-diagonal rates positive, rows and columns sum zero, real and complex Fourier-plane action, indefinite quadratic forms, existence of centered nonreal first pair and spectral gap from every other centered eigenvalue. The nonlinear Donsker–Varadhan/entropy asymptotic bridge, algebraic simplicity, full evolution and generic/open perturbation conclusions remain prose. This formal packet verifies the actual older 16-state instance; it does not assert formalization of the five-state minimum. Public clean-checkout CI pending.
