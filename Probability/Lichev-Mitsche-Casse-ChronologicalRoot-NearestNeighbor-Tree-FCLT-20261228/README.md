@@ -1,0 +1,3 @@
+# Chronological root degree fluctuations in online nearest-neighbor trees
+
+**Status:** independently internally audited, external priority provisional. For every fixed dimension, exact positive logarithmic variance with explicit lens integral and functional Brownian limit in logarithmic time, σ₁²=1−log2 and σ_d²→1. Root means first chronological point, not typical Palm or unlabeled root. Casse's known mean sibling count and marked Palm mechanism credited. No claim to fully resolve Lichev–Mitsche Question 1.11 about properties not derived from local limit, no all-dimensional monotonicity or growing-dimension joint law. [Proof](Proof.md) · [audit A](Audit-A.md) · [audit B](Audit-B.md).
