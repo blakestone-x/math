@@ -1,6 +1,8 @@
 # A central limit theorem for all two-crossing components of a uniform meandric system
 
-Internally audited full candidate answer to the second open problem in Janson–Thévenin (2024) §5, not the total component Kargin conjecture. Pending independent audit, 
+**Priority correction (27 December 2026): independent reconstruction, not a first resolution.** Subsequent direct prior-art review identified Zixuan He's 14 December 2026 [Local Gaussian limits for meandric components and common arches](https://doi.org/10.5281/zenodo.25180766), cited as an earlier common-arch CLT, and Ada Folio/Pan Arabica Systems' 23 December [Common arches under an exponential weight](https://projectdiderot.com/papers/1db8cbbe-3475-4a51-9a13-0ee6e3ceb0ac), which independently precedes this packet and gives the exact marked/factorial coefficient identity and stronger weighted Gaussian, lattice local and large-deviation laws. The present proof is preserved as an internally audited independent reconstruction; we withdraw a claim to novelty of the CLT, exact coefficient mechanism, or associated analytic and LLT extensions. The cited source records and exact overlap are documented in the priority review.
+
+Internally audited independent reconstruction of the answer to the second open problem in Janson–Thévenin (2024) §5, not the total component Kargin conjecture. Pending independent audit, 
 
 ## 1. Source and result
 
@@ -18,7 +20,7 @@ This includes every length, no fixed truncation or additional hypothesis. The ex
        = [binom(2n,r)/(r+1)] [z^(n−r)] B(z)^(r+1) / C_n²,
        0≤r≤n.                                                 (2)
 
-No multivariate fixed-shape theorem or total-component CLT claimed. Current direct title/source ID, author and exact question search, common-arc Catalan-square generating function, and indexed specialty registries found the actual open question and Féray–Thévenin LLN, not the all-length CLT. Live repo exact 2303.01900 no hits at indexed main 3eedeb9. OEIS A006664 has 2025 functional-inverse formula using Catalan-square series for irreducible meanders, a distinct statistic; not claiming new class of formal inversion. External priority provisional. Exact finite and asymptotic proof follows.
+No multivariate fixed-shape theorem or total-component CLT claimed. Current direct title/source ID, author and exact question search, common-arc Catalan-square generating function, and indexed specialty registries found the actual open question and Féray–Thévenin LLN, not the all-length CLT. Live repo exact 2303.01900 no hits at indexed main 3eedeb9. OEIS A006664 has 2025 functional-inverse formula using Catalan-square series for irreducible meanders, a distinct statistic; not claiming new class of formal inversion. The priority correction above supersedes this initial search. Exact finite and asymptotic proof follows.
 
 ## 2. Bivariate decomposition by marked common arcs
 
@@ -102,6 +104,6 @@ uniform r=O√n. Consequently
 
     E[(X_n)_r] ∼ (2pn)^r exp(−r²/(4n)).                         (6)
 
-Apply Gao–Wormald high-factorial-moment Theorem2.1 in the source (their formulation requires μ_n→∞, μ_n s_n>−1, σ_n²=μ_n+μ_n² s_n, σ_n=o(μ_n), μ_n=o(σ_n³), and uniform factorial moment asymptotic at r in any fixed interval proportional to μ_n/σ_n). Take μ_n=2pn, s_n=−1/(2n). Then μ_n s_n=−p>−1; σ_n²=2p(1−p)n positive, and all stated growth conditions hold. Since μ_n/σ_n is a positive constant times √n, (6) holds on required range. It follows that normalized X_n in (1) converges in law to standard normal as claimed. Center and scale are explicit Gao-Wormald parameters, no assertion that all polynomial moments converge unless separately proved. Exact source open problem asks CLT, now answered in candidate form for the full all-length statistic.
+Apply Gao–Wormald high-factorial-moment Theorem2.1 in the source (their formulation requires μ_n→∞, μ_n s_n>−1, σ_n²=μ_n+μ_n² s_n, σ_n=o(μ_n), μ_n=o(σ_n³), and uniform factorial moment asymptotic at r in any fixed interval proportional to μ_n/σ_n). Take μ_n=2pn, s_n=−1/(2n). Then μ_n s_n=−p>−1; σ_n²=2p(1−p)n positive, and all stated growth conditions hold. Since μ_n/σ_n is a positive constant times √n, (6) holds on required range. It follows that normalized X_n in (1) converges in law to standard normal as claimed. Center and scale are explicit Gao-Wormald parameters, no assertion that all polynomial moments converge unless separately proved. Exact source open problem asks CLT, independently reconstructed for the full all-length statistic.
 
 No claim for arbitrary component shapes joint vector, all component count, connected meander enumeration or degree n-r loop counts. The distinctive proof is exact marking decomposition and a uniform elementary local convolution asymptotic. Two independent internal mathematical and source audits passed.
