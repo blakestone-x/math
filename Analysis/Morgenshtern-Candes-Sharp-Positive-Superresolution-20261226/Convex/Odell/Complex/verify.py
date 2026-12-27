@@ -79,3 +79,23 @@ if __name__ == "__main__":
     ray_lifts()
     cantortest()
     finite_residual()
+
+
+def matrix_faces():
+    s, p, q, d, t = S.symbols("s p q d t", real=True)
+    A = S.Matrix([[1, t*p], [t*q, s+t*d]])
+    H = (p*p+q*q+2*s*p*q)/(1-s*s)
+    det = S.expand((A*A.T-S.eye(2)*(1+t*t*H)).det())
+    for j in range(3):
+        assert S.cancel(det.coeff(t, j)) == 0
+    assert S.cancel(H - ((p+q)**2/(2*(1-s))+(p-q)**2/(2*(1+s)))) == 0
+    print("Spectral Hessian verified by second-order characteristic polynomial and diagonalization")
+    for k, m in product(range(31), range(1, 32)):
+        r = 1-F(1, 3*(k+m))
+        delta = 1-r*r
+        assert 1-(k+1)*delta > (m-1)*delta
+    print("961 exact final-derivative mass budgets checked")
+
+
+if __name__ == "__main__":
+    matrix_faces()
