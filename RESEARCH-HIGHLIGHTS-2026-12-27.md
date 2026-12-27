@@ -8,6 +8,9 @@ Sarvesh Kapre's [Dec. 26 revised preprint](https://sarveshkapre.com/papers/prefe
 
 ## New high-priority results
 
+- [Sharp averaged balance threshold](Probability/Godfrey-Balanced-Hypergraph-NearFull-Allocation-20261228/README.md): universal strict 1/(eβ) for independent scheduled laws versus 1/β per-step, with upper coupling and supercritical exact-balance hierarchy; equality open.
+- [Feynman checker Problems 4 and 9](Mathematical-Physics/Skopenkov-Ustinov-FeynmanCheckers-Problem8-SignChanges-20261228/README.md): corrected endpoint ratio both caustic sides, retarded delta and literal squared-limit divergence with exact finite part. Prior amplitude and continuum formulas credited.
+- [Three-orbit 3-sunlet models](Combinatorics/Gross-Krone-Martin-Cox-Three-Sunlet-All-Abelian-20261228/README.md): complete dimension 10/11 and exact subgroup-pattern hypersurface distinguishability.
 - [Godfrey SODA 2008 near-full allocation](Probability/Godfrey-Balanced-Hypergraph-NearFull-Allocation-20261228/README.md): sharp universal per-step balanced load fraction threshold and vanishing slack, exact independent deletion envelope, original near-full conjecture answered; not averaged/adaptive.
 - [Feynman checkers Problem 8](Mathematical-Physics/Skopenkov-Ustinov-FeynmanCheckers-Problem8-SignChanges-20261228/README.md): exact eventual sign changes including critical Bessel zero splitting, prior Bessel limit credited.
 - [Rational boundary hyperplane covers](Convex-Optimization/Hildebrand-Goess-Boundary-Hyperplane-Covers-20261228/README.md): exact fixed-dimensional encoded decision algorithm and genuine real vs rational cover obstruction.

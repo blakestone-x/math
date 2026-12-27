@@ -7,3 +7,11 @@
 ## Automorphism subgroup extension
 
 [All cyclic groups / all automorphism subgroups](All-Cyclic-Orbit-Models.md) · [orbit checker](Orbit-Checker.js) · [audit A](Orbit-Audit-A.md) · [audit B](Orbit-Audit-B.md). Expected dimension for every cyclic group of size at least five and every automorphism subgroup, except the prime full-automorphism generalized JC model of exact affine dimension 5. More generally two orbit unions generating the group suffice, and every transitive-nonzero model has dimension 5. This includes irreducible automorphism actions on elementary abelian groups by the invariant-span observation; no arbitrary B classification beyond these scopes.
+
+## Complete three-orbit model classification
+
+[Proof](Three-Orbit-Models.md) · [checker](Three-Orbit-Checker.js) · [audit A](Three-Orbit-Audit-A.md) · [audit B](Three-Orbit-Audit-B.md). Affine dimension 10 exactly for an index-two subgroup formed by one nonzero orbit plus zero, otherwise 11. In subgroup-type models, the entire image closure is a linear orbit-pattern subspace or an irreducible determinant hypersurface, yielding exact algebraic reticulate-leaf distinguishability criterion. Standard K2P prior credited; not actual stochastic-image equivalence or all-topology inference.
+
+## Actual finite Lean proof
+
+[Formal-SunletOrbit](Formal-SunletOrbit/) proves the polynomial Jacobian's rank at the explicit pure generating partition, with 39 independently replayed declarations. The generic dimension transfer and exceptional models remain prose results. Public clean-checkout CI not yet checked.
