@@ -1,5 +1,11 @@
 # Generalized Erdős distances and the role of bridges
 
+## A proposed sharp bound for hinges · 27 December 2026
+
+[Proof map and status](hinge-transfer/README.md) · [Direct incidence theorem](hinge-transfer/hinges.pdf) · [Conditional iteration](hinge-transfer/iteration.md) · [Pins anywhere in the plane](hinge-transfer/exterior.md) · [Checks](hinge-transfer/verification.md)
+
+The new conditional argument gives $\Omega(n^2/\log(2n))$ ordered pairs of lengths on injective hinges for arbitrary planar sets. It also predicts a positive-density subset of bounded additive doubling whenever the hinge count has this order. It depends on intermediate arguments in Price v1 and their proposed adaptations. The unrestricted strong pinned question and the full graph formula remain open here. The separate incidence theorem and external-pin draft do not require this iteration.
+
 ## Strong pinned distances under bounded doubling · 27 December 2026
 
 [Results and verification](pinned-604-additive-sets/README.md) · [Manuscript](pinned-604-additive-sets/pinned.pdf) · [Paths of bridges](pinned-604-additive-sets/paths.md) · [Bisector criterion](pinned-604-additive-sets/bisectors.md)
