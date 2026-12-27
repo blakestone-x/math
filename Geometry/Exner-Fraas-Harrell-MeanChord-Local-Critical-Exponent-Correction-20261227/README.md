@@ -8,3 +8,6 @@ Two independent internal mathematical/source audits passed for both the antipoda
 **Critical line now resolved:** at p=3 csc²(πu/L), the circle is a strict uniform local maximizer iff sin²(πu/L)>15/19, and a saddle otherwise. Exact positive sixth-order coefficient 8376/6385729 at the transition. Dual internal audits and independent exact checker replay passed. This supersedes the earlier critical-endpoint open caveat above; global optimality remains out of scope.
 
 [Critical proof](critical-line.md) · [Audit A](critical-audit-a.md) · [Audit B](critical-audit-b.md) · [Exact checker](critical-sixth-checker.js)
+
+
+[Lean exact critical quartic and sixth-order certificate](Formal-Critical/README.md): 36 standard-only declarations independently kernel-replayed; actual algebraic sign transition and rational Fourier coefficient recurrence, not whole analytic local theorem.
