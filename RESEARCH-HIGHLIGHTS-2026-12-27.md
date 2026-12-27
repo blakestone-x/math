@@ -8,6 +8,8 @@ Sarvesh Kapre's [Dec. 26 revised preprint](https://sarveshkapre.com/papers/prefe
 
 ## New high-priority results
 
+- [Limited fork–join queueing independence threshold](Probability/Wang-EtAl-Limited-ForkJoin-Sharp-Independence-Threshold-20261228/README.md): exact lattice-service cube-root transition and explicit critical TV limit; continuous positive service has no such cube-root transition. Source §5.4, internally audited; no job-delay claim.
+- [Continuous Witness Set complexity](Computational-Geometry/Jana-EtAl-Continuous-Witness-Set-NPHard-20261228/README.md): NP-hard on connected polygonal domains with holes, via exact continuous independent-set transfer; addresses source §7, no simple polygon or general NP membership claim.
 - [Dymov individual thermostat energy limits](Mathematical-Physics/Dymov-Finite-Energy-Thermostat-Scattering-20261228/README.md): full printed A1–A6 convergence and strong scattering, residual generic nonequality in literal signed-frequency model. No Hessian assumption needed for energy limits; physical constraints not extrapolated.
 - [Fast-switching contact process](Probability/Blath-Hermann-Reitmeier-Fast-Switching-Contact-Process-20261228/README.md): exact limiting phase threshold, uniform survival and upper stationary interchange of limits; original finite-time averaging and classical block tools credited.
 

@@ -9,3 +9,7 @@
 ## Typeset note
 
 [PDF](paper.pdf) · [LaTeX](paper.tex). Three-page record of the sharp degree theorem and exact cubic/quartic counterexamples for expert review; independent internal audits, not external peer review.
+
+## Finite Lean component
+
+[Actual first-block moment computation, negative fourth cumulants and replay receipt](Formal-Finite-Moments/README.md). 38 declaration checks passed on an independent replay. This is the finite exact core, not a formalization of the whole free-probability theorem.
