@@ -35,3 +35,7 @@ Theorem 4 of the matrix paper gives a test for a putative counterexample. Choose
 [Verification, references and reproduction instructions](verification.md) · [Earlier arbitrary-plane theorem](../arbitrary-plane/README.md) · [Project index](../README.md)
 
 These are AI-assisted research drafts. The proofs are open to correction. Priority, external peer review and formal certification are not claimed.
+
+## Subsequent independent internal audits
+
+The original outside Astra manuscripts `operator.tex` (blob f7d19d2e2bae259689d14aafcc60d9da59fae2ac) and `dense.tex` (blob f40badf96840d466895aa0d8b449a999bf4d951a) at [immutable commit d601803](https://github.com/blakestone-x/math/tree/d601803637fdeb2c7c597fc9d05e6f41e22b8f15) received two independent internal cold mathematical/source audits. Operator sharp norm, worst-case path collision, dense bridgeless fiber, congruence within the retained family, and bridge-path transfer passed. Original authorship preserved; manuscript sources unchanged. [Operator audit A](Independent-Audit-Operator-A.md) · [Dense audit A](Independent-Audit-Dense-A.md) · [Both audit B](Independent-Audit-Operator-Dense-B.md). Boxes and separate additive-set manuscripts are not audited by these receipts. No claim of sharp arbitrary hinge support or external review/priority.

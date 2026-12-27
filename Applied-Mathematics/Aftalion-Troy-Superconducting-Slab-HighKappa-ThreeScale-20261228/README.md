@@ -1,0 +1,5 @@
+# Fixed-width superconducting slab: rigorous high-κ three-scale symmetric branch theorem
+
+Three independent internal cold mathematical/source audits and director review passed, research priority provisional. Fixed-width positive symmetric branches in Aftalion–Troy 1999 Conj3.4: uniform scaled field/amplitude curve hκ(β)/κ→A(β) determined by unique decaying nonlinear oscillator, all bounded-field positive symmetric profiles converge to exact reduced Thomas–Fermi solution, intermediate h→∞ with h/κ→0 has universal limiting layer. At fixed h>h_* β still tends 1 but reduced spatial profile has normal layer; distinction is in profile, not amplitude alone. This makes precise the source's informal asymptotic drawing, not finite-κ monotonicity, fold/stability or asymmetric-branch result. Prior Kwong shooting and Aftalion 1997 low-field minimizers and h_* explicit. Mathematical model only, no hardware claim.
+
+[Proof](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md) · [Audit C](Audit-C.md)
