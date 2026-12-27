@@ -99,7 +99,7 @@ All cases use positive lower factors. The same proof applies to the fixed endpoi
 
 Run **python3 -B robust.py --full** with NumPy and SciPy to reproduce all sixteen rational energy checks and the final comparisons. The array at the top of [robust.py](robust.py) records conservative bounds in integer units for each endpoint. The generator uses five grading levels for $h=10$ and the isothermal case, and four levels at the other endpoints. It uses the same exact integral formulas as [the original verifier](certificate.py), also accumulating gradient energy only in the bridge. The quick command **python3 -B robust.py** checks just the final inequalities with rational arithmetic on these reported bounds. [Quick log](robust.txt) · [Witness checks](witnesses.txt).
 
-The proof gives sufficient margins for the stated uncertainty sets. It does not certify optimal tolerances. A shifted discontinuous material interface is generally a large pointwise coefficient change. Section 5 treats one type of alignment error separately. A distinct question is the effect of thermal contact resistance across the bonded interfaces.
+The proof gives sufficient margins for the stated uncertainty sets. It does not certify optimal tolerances. A shifted discontinuous material interface is generally a large pointwise coefficient change. Section 5 treats one type of alignment error separately. The [internal bond calculation](bonds/README.md) treats contact resistance in separate error scenarios.
 
 
 ## 5. Independent machining errors at the two ends of the bridge

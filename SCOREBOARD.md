@@ -6,6 +6,10 @@
 - [Six equal-optical pieces](science/hidden-heat/finite-designs/slabs/README.md) — Exact coincidence of summed currents under all common drives, peak ratio 233/209, a separating steady end signal and [finite contacts](science/hidden-heat/finite-designs/slabs/contacts.md). [Sharp four-piece optimum](science/hidden-heat/finite-designs/slabs/four.md) if end labels can change.
 - [Fully cooled unit ball](science/hidden-heat/finite-designs/ball/upper.md) — Log of reciprocal maximal scalar gain of order $1/\varepsilon$ even allowing measurable materials, with a [smooth lower example](science/hidden-heat/finite-designs/ball/lower.md). [Directional conductivity](science/hidden-heat/finite-designs/ball/tensors.md) gives cubic order. [Overview and verification](science/hidden-heat/finite-designs/README.md). Proposed proofs and computer-assisted bounds. No experimental or formal validation.
 
+## Thermal contact resistance · 27 December 2026
+
+- [Two-source comparison](science/hidden-heat/finite-designs/bridge/bonds/README.md) — At the stated scale with finite bottom cooling and insulated broad faces, independent internal resistances up to $5\times10^{-6}$ m² K/W preserve a surface gain above 1.58 K and mean decrease above 0.62%. A [separate peak bound](science/hidden-heat/finite-designs/bridge/bonds/peak.md) gives over 1.71% peak increase at the tighter cap $10^{-9}$ m² K/W. [Eight rational checks](science/hidden-heat/finite-designs/bridge/bonds/bonds.txt) and proposed analytic arguments. No experimental validation.
+
 ## Continuum heat and unmarked vibration · 27 December 2026
 
 - [Peak versus mean](science/hidden-heat/geometric-bounds/local-increase.md) — A local increase in conductivity can raise the peak and lower the mean, at arbitrarily small contrast on any bounded convex body in dimension at least two. For conductivities in $[1,1+\varepsilon]$ on the unit ball, the proposed threshold for the logarithm of the gradient bound is of order $1/\varepsilon$. The effect can be very small. [Separate large-contrast cube construction](science/hidden-heat/geometric-bounds/continuum.md).

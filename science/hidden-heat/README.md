@@ -8,6 +8,8 @@
 - [Six layers](finite-designs/slabs/README.md) hide an 11.48% peak gap in the complete summed response. [Coated contacts](finite-designs/slabs/contacts.md) · [Minimum counts and four-piece optimum](finite-designs/slabs/four.md).
 - For a fully cooled ball, the best small-contrast gain is [exponentially small for scalar conductivity](finite-designs/ball/upper.md) and [cubic for directional conductivity](finite-designs/ball/tensors.md).
 
+**[Internal contact resistance](finite-designs/bridge/bonds/README.md) · 27 December 2026** — A localized auxiliary source bounds the effect of uncertain bonds on the corner reading. A [piecewise energy argument](finite-designs/bridge/bonds/peak.md) controls the true peak in a smaller range. [Updated overview](finite-designs/overview/Heat-and-hot-spots.pdf).
+
 **Research drafts · 27 December 2026.** These are proposed proofs with AI-assisted review and reproducible checks. No formal verification, external peer review or claim of priority. All quantities describe ideal linear models.
 
 ## Results for continuous materials

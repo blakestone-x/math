@@ -20,7 +20,7 @@ with the bottom held at zero temperature and all other edges insulated. Use thes
 
 In the second sample change **only** $(3,4)\times(10,13)$ from 1 to 200. This replaces $3/512$ of the material by area. The left strip has a resistive cap and a conductive path to the cold edge. The wider right region has a resistive strip at its base. The bridge lets more heat from the wide region enter the narrow one.
 
-[Layout and temperature contours](Plate.pdf) · [Plot source](diagram.py) · [Independent integration](independent.md) · [Robustness](robustness.md) · [Surface reading](window.md) · [Two materials](../two-material/README.md). Red outlines show the changed patch. Cyan circles locate the largest cell averages in the independent finite-volume calculation at eight cells per unit. The two maps use the same temperature scale.
+[Layout and temperature contours](Plate.pdf) · [Plot source](diagram.py) · [Independent integration](independent.md) · [Robustness](robustness.md) · [Surface reading](window.md) · [Imperfect bonds](bonds/README.md) · [Two materials](../two-material/README.md). Red outlines show the changed patch. Cyan circles locate the largest cell averages in the independent finite-volume calculation at eight cells per unit. The two maps use the same temperature scale.
 
 **Certified claim.** Write $M_0,M_1$ for the essential suprema and $A_0,A_1$ for the spatial averages of temperature rise before and after the change. Then
 
