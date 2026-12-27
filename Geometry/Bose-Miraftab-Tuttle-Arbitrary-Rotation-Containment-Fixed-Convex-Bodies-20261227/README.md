@@ -12,3 +12,6 @@ Exact pair isolation negates a universal positive additional-point guarantee for
 ## Full analytic classification
 
 [Analytic disk-only theorem](analytic-classification.md): for every nondisk planar convex body with regular real-analytic boundary, an arbitrarily large finite sample along a sufficiently short circular arc admits exact pair isolation by positive similarities. Includes zero-curvature points. Disks are the only analytic shapes retaining a known positive asymptotic guarantee. [Independent audit A](analytic-audit-a.md) and [audit B](analytic-audit-b.md) both passed global uniqueness, bifurcation, equality of distant maxima and angle coverage. Classical symmetry-set, medial-axis and tangent-circle bifurcation ideas are related prior; the claimed contribution is the global arbitrary-rotation containment classification, not those classical mechanisms. General smooth nonanalytic bodies are not fully classified. No settled priority.
+
+
+[Actual ellipse pair-isolation Lean theorem](Formal-Ellipse/README.md) independently replayed: 25 standard-only checks, including exact contacts and actual topological boundary. This does not formalize the general analytic or infinite-VC results.

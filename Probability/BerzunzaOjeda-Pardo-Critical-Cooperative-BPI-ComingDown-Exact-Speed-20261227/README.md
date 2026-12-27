@@ -1,0 +1,5 @@
+# Critical cooperative BPI processes: exact coming-down criterion and two speed laws
+
+**Status:** three independent mathematical/source audits passed. [Source arXiv:2501.06684v5 §2.4](https://arxiv.org/pdf/2501.06684v5) explicitly leaves the critical coming-down-from-infinity speed open. Under finite natural first moment, exact integral criterion; heavy cooperative regularly varying tails yield a nondegenerate scaled count limit with incomplete-gamma Laplace transform (the count itself is NOT inverse-Gamma); the quadratic-log borderline yields deterministic logarithmic speed when the log exponent exceeds one. The earlier [v1 theorem](https://arxiv.org/pdf/2501.06684v1) proposed a deterministic count equivalent which is absent in v5; new law gives the genuine fluctuation mechanism in the stated heavy-tail regime. The 2021 critical moment dual and [2025 entrance sufficient theorem](https://alea.impa.br/articles/v22/22-28.pdf) are credited prior. Neither all critical speeds with arbitrary slowly varying tails nor priority settled. No external peer review.
+
+[Proof](paper.md) · [Audit A](audit-a.md) · [Audit B](audit-b.md) · [Audit C](audit-c.md).

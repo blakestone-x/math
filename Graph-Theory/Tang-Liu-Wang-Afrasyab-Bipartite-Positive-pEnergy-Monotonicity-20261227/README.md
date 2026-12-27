@@ -1,0 +1,5 @@
+# Positive p-energy edge addition: exact bipartite phases
+
+**Status:** two independent mathematical/source audits passed both exact manuscripts. In connected simple bipartite graphs, if the added edge preserves bipartiteness, positive p-energy is strictly increasing universally exactly for positive even integers p. For every other p>0 there are counterexamples within the class. If the new edge need not preserve bipartiteness, counterexamples occur from connected bipartite bases for every p>0, including an explicit square-energy family. This is a restricted-class classification, not the unrestricted original problem; [Afrasyab arXiv:2609.13476](https://arxiv.org/pdf/2609.13476) already settled the unrestricted p≥1 question of [Tang–Liu–Wang](https://arxiv.org/pdf/2410.09830v4). Tridiagonal fractional power sign prior [Johnson–Lins–Walch](https://arxiv.org/pdf/1008.3568) credited. The square case concerns positive spectral energy only, not total square energy. Priority provisional.
+
+[Phase proof](paper.md), [audit A](audit-a.md), [joint audit B](audit-b.md). [Square companion](square-companion.md), [audit A](square-audit-a.md), [joint audit B](audit-b.md).
