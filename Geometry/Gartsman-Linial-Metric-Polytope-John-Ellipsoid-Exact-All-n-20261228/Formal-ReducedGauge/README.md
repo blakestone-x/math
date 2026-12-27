@@ -1,0 +1,7 @@
+# Standalone Lean 4 proof: finite reduced gauge and exact scalar root
+
+Two isolated root proof modules and independent standalone importer compiled from the exact checked sources with Lean 4.30.0-rc1 (commit 714601baf118066cbf3f282361339c6d06665b2a) and pinned dependency objects (Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2). All 138 printed axiom reports contain only propext, Classical.choice and Quot.sound. No sorry, admit or newly declared axioms. No error, 24 nonfatal linter warnings. See [replay](replay.log) and build.sh pins.
+
+Actual finite theorem: metric-box triangle and support inequalities, reduced quadratic gauge maximum for all n≥3 and all admissible scalar parameters, equality iff balanced cut, attainment; MetricScalar proves the unique original scalar equation root for real n≥3, strict 1/3<t<2/5 and integrates root-selected exact optimum / equality and attainment without an assumed root. The geometric identification of this reduced gauge with the John ellipsoid, its KKT derivation, projection cancellations and asymptotics remain the independently audited prose proof in ../paper.md; not labeled end-to-end Lean.
+
+Reproduce: place pinned Lean and prebuilt pinned Mathlib package sources as checked in build.sh, set LEAN_BIN and METRIC_SCALAR_DEPS (default .lake/packages), run bash build.sh. It creates separate temporary proof objects, imports exact modules, and checks all statements. Clean module build independently replayed, but not a full fresh download/build of third-party dependencies or public CI run.
