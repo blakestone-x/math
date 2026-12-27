@@ -12,6 +12,8 @@
 
 **New sharp PDE classification:** [Exact all-p commutator interval on every planar polygon, including holes](Analysis/TerElst-Ouhabaz-Polygon-DtN-Exact-Sharp-Commutator-Interval-20261228/), determined by the most reentrant angle; every nonconstant Lipschitz multiplier fails at and outside both endpoints. Dual cold; stronger companion to Problem3, classical kernel/commutator prior credited.
 
+**New actual Lean theorem:** [Normalized determinant of every finite nonempty loopless strongly connected receiving Laplacian is irreducible](Number-Theory/Pineda-Montoya-EtAl-Generic-Directed-Laplacian-SCC-Galois-20261228/DirectedConnectivity-Lean/) — 55 unique standard-only local declarations, three fresh modules and importer. Homogeneous moving characteristic and Galois group remain prose.
+
 **New broad spectral classification:** [Every independently weighted directed Laplacian has exact SCC-product Galois groups](Number-Theory/Pineda-Montoya-EtAl-Generic-Directed-Laplacian-SCC-Galois-20261228/), via two genuinely different proofs (directed ears and asymmetric fast-arc contraction), plus moving-root algebraic independence over constants. Independent reviews, prior simplicity/semisimplicity and universal-refutation work credited. Full Galois prose, priority provisional.
 
 **New graph-specific exact certificate:** [Minimum separating-weight polynomial degree and irreducible component count on complete graphs](Graph-Theory/Pineda-Montoya-EtAl-Separating-Weights-Complete-Graph-Minimum-Degree-20261228/), compressed universal upper, prior symmetric Kalman degree/irreducibility and source difference-vector compression credited. Dual cold; exact sparse case open.

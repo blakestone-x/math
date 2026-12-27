@@ -1,0 +1,114 @@
+import DirectedConnectivity
+
+#check RankOnePencil.det_selected
+#print axioms RankOnePencil.det_selected
+#check RankOnePencil.det_principal_expansion
+#print axioms RankOnePencil.det_principal_expansion
+#check RankOnePencil.det_basis_pencil
+#print axioms RankOnePencil.det_basis_pencil
+#check RankOnePencil.det_rankOne_basis
+#print axioms RankOnePencil.det_rankOne_basis
+#check RankOnePencil.det_rankOne_normalized
+#print axioms RankOnePencil.det_rankOne_normalized
+#check RankOnePencil.powers_apply
+#print axioms RankOnePencil.powers_apply
+#check RankOnePencil.powers_inj
+#print axioms RankOnePencil.powers_inj
+#check RankOnePencil.symbolic_expansion
+#print axioms RankOnePencil.symbolic_expansion
+#check RankOnePencil.symbolic_coeff
+#print axioms RankOnePencil.symbolic_coeff
+#check RankOnePencil.symbolic_coeff_nonsquarefree
+#print axioms RankOnePencil.symbolic_coeff_nonsquarefree
+#check RankOnePencil.rankOne_entry
+#print axioms RankOnePencil.rankOne_entry
+
+#check DirectedCycleCoeff.gram_eq
+#print axioms DirectedCycleCoeff.gram_eq
+#check DirectedCycleCoeff.laplacian_entry
+#print axioms DirectedCycleCoeff.laplacian_entry
+#check DirectedCycleCoeff.normalized_det
+#print axioms DirectedCycleCoeff.normalized_det
+#check DirectedCycleCoeff.symbolic_eq
+#print axioms DirectedCycleCoeff.symbolic_eq
+#check DirectedCycleCoeff.symbolic_coeff
+#print axioms DirectedCycleCoeff.symbolic_coeff
+#check DirectedCycleCoeff.minor_eq_restrict
+#print axioms DirectedCycleCoeff.minor_eq_restrict
+#check DirectedCycleCoeff.duplicate_target_zero
+#print axioms DirectedCycleCoeff.duplicate_target_zero
+#check DirectedCycleCoeff.balanced_zero
+#print axioms DirectedCycleCoeff.balanced_zero
+#check DirectedCycleCoeff.acyclic_distinct_target_one
+#print axioms DirectedCycleCoeff.acyclic_distinct_target_one
+#check DirectedCycleCoeff.rotatedHeight_prev_lt
+#print axioms DirectedCycleCoeff.rotatedHeight_prev_lt
+#check DirectedCycleCoeff.full_cycle_zero
+#print axioms DirectedCycleCoeff.full_cycle_zero
+#check DirectedCycleCoeff.proper_cycle_minor_one
+#print axioms DirectedCycleCoeff.proper_cycle_minor_one
+#check DirectedCycleCoeff.proper_cycle_coeff
+#print axioms DirectedCycleCoeff.proper_cycle_coeff
+#check DirectedCycleCoeff.full_cycle_coeff_zero
+#print axioms DirectedCycleCoeff.full_cycle_coeff_zero
+#check DirectedCycleCoeff.coeff_mul_separate
+#print axioms DirectedCycleCoeff.coeff_mul_separate
+#check DirectedCycleCoeff.coefficient_support_bound
+#print axioms DirectedCycleCoeff.coefficient_support_bound
+#check DirectedCycleCoeff.symbolic_degree_le_one
+#print axioms DirectedCycleCoeff.symbolic_degree_le_one
+#check DirectedCycleCoeff.powers_support
+#print axioms DirectedCycleCoeff.powers_support
+#check DirectedCycleCoeff.powers_empty
+#print axioms DirectedCycleCoeff.powers_empty
+#check DirectedCycleCoeff.powers_disjoint_union
+#print axioms DirectedCycleCoeff.powers_disjoint_union
+#check DirectedCycleCoeff.cross_coeff_nonzero
+#print axioms DirectedCycleCoeff.cross_coeff_nonzero
+#check DirectedCycleCoeff.empty_vars_constant
+#print axioms DirectedCycleCoeff.empty_vars_constant
+#check DirectedCycleCoeff.cycle_vars_all
+#print axioms DirectedCycleCoeff.cycle_vars_all
+#check DirectedCycleCoeff.cycle_factor_constant
+#print axioms DirectedCycleCoeff.cycle_factor_constant
+#check DirectedCycleCoeff.cycle_constant_coeff
+#print axioms DirectedCycleCoeff.cycle_constant_coeff
+#check DirectedCycleCoeff.normalized_cycle_irreducible
+#print axioms DirectedCycleCoeff.normalized_cycle_irreducible
+#check DirectedCycleCoeff.embedded_cycle_minor
+#print axioms DirectedCycleCoeff.embedded_cycle_minor
+#check DirectedCycleCoeff.embedded_cycle_proper_coeff
+#print axioms DirectedCycleCoeff.embedded_cycle_proper_coeff
+#check DirectedCycleCoeff.embedded_cycle_full_coeff_zero
+#print axioms DirectedCycleCoeff.embedded_cycle_full_coeff_zero
+#check DirectedCycleCoeff.singleton_coeff
+#print axioms DirectedCycleCoeff.singleton_coeff
+#check DirectedCycleCoeff.duplicate_target_pair_coeff_zero
+#print axioms DirectedCycleCoeff.duplicate_target_pair_coeff_zero
+#check DirectedCycleCoeff.symbolic_vars_all
+#print axioms DirectedCycleCoeff.symbolic_vars_all
+#check DirectedCycleCoeff.normalized_constant_coeff
+#print axioms DirectedCycleCoeff.normalized_constant_coeff
+#check DirectedCycleCoeff.factor_partition
+#print axioms DirectedCycleCoeff.factor_partition
+#check DirectedCycleCoeff.factor_same_target
+#print axioms DirectedCycleCoeff.factor_same_target
+#check DirectedCycleCoeff.factor_embedded_cycle
+#print axioms DirectedCycleCoeff.factor_embedded_cycle
+#check DirectedCycleCoeff.factor_arcLink
+#print axioms DirectedCycleCoeff.factor_arcLink
+#check DirectedCycleCoeff.factor_connected_constant
+#print axioms DirectedCycleCoeff.factor_connected_constant
+#check DirectedCycleCoeff.normalized_connected_irreducible
+#print axioms DirectedCycleCoeff.normalized_connected_irreducible
+
+#check DirectedConnectivity.simple_list_of_reach
+#print axioms DirectedConnectivity.simple_list_of_reach
+#check DirectedConnectivity.arc_on_cycle
+#print axioms DirectedConnectivity.arc_on_cycle
+#check DirectedConnectivity.incoming_exists
+#print axioms DirectedConnectivity.incoming_exists
+#check DirectedConnectivity.strong_arcLink_connected
+#print axioms DirectedConnectivity.strong_arcLink_connected
+#check DirectedConnectivity.normalized_strong_irreducible
+#print axioms DirectedConnectivity.normalized_strong_irreducible
