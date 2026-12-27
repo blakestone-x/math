@@ -11,3 +11,6 @@ Two independent internal mathematical/source audits passed on each of the undire
 
 
 [Lean actual undirected four-graph counterexample](Formal-Undirected/README.md): 21 standard-only declarations independently replayed, including conditional independence and no restricted clique exponential representation. Directed checker remains separate.
+
+
+[Lean actual directed four-dagoid counterexample](Formal-Directed/README.md): 24 additional standard-only declarations, independently replayed; actual ancestry/decomposition and restricted exponential obstruction, with classical equivalence criterion credited outside the kernel.

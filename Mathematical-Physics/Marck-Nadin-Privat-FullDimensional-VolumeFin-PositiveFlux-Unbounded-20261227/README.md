@@ -5,3 +5,6 @@ Three independent mathematical/source audits passed. For the stated constant-coe
 [Proof](paper.md) · [Audit A](audit-a.md) · [Audit B](audit-b.md) · [Audit C](audit-c.md)
 
 [Actual formal fin-column energy coercivity](Formal-FinColumn/README.md) independently replayed five Lean declarations, not full geometric PDE formalization.
+
+
+[Finite hot-source contact companion](Finite-Hot-Contact/README.md): a separate modeling assumption with sharp finite source cap, nonattainment and exact crossover in the near-tiled sequence. Model-only, no hardware claim.

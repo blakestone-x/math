@@ -1,0 +1,50 @@
+import DirectedMarkovFour
+
+#check DirectedMarkovFour.representatives_acyclic
+#print axioms DirectedMarkovFour.representatives_acyclic
+#check DirectedMarkovFour.representative_signature_exact
+#print axioms DirectedMarkovFour.representative_signature_exact
+#check DirectedMarkovFour.remainder_acyclic
+#print axioms DirectedMarkovFour.remainder_acyclic
+#check DirectedMarkovFour.factor_invariant
+#print axioms DirectedMarkovFour.factor_invariant
+#check DirectedMarkovFour.deterministic_factor
+#print axioms DirectedMarkovFour.deterministic_factor
+#check DirectedMarkovFour.dclique_parallelogram
+#print axioms DirectedMarkovFour.dclique_parallelogram
+#check DirectedMarkovFour.exponential_obstruction
+#print axioms DirectedMarkovFour.exponential_obstruction
+#check DirectedMarkovFour.pairIndex_correct
+#print axioms DirectedMarkovFour.pairIndex_correct
+#check DirectedMarkovFour.orient_covers
+#print axioms DirectedMarkovFour.orient_covers
+#check DirectedMarkovFour.exact_orientation_enumeration
+#print axioms DirectedMarkovFour.exact_orientation_enumeration
+#check DirectedMarkovFour.all_representatives
+#print axioms DirectedMarkovFour.all_representatives
+#check DirectedMarkovFour.sameSignature_trans
+#print axioms DirectedMarkovFour.sameSignature_trans
+#check DirectedMarkovFour.sameSignature_refl
+#print axioms DirectedMarkovFour.sameSignature_refl
+#check DirectedMarkovFour.meta_support
+#print axioms DirectedMarkovFour.meta_support
+#check DirectedMarkovFour.constant_left
+#print axioms DirectedMarkovFour.constant_left
+#check DirectedMarkovFour.constant_right
+#print axioms DirectedMarkovFour.constant_right
+#check DirectedMarkovFour.joint_alt
+#print axioms DirectedMarkovFour.joint_alt
+#check DirectedMarkovFour.conditional_independence
+#print axioms DirectedMarkovFour.conditional_independence
+#check DirectedMarkovFour.p_pos
+#print axioms DirectedMarkovFour.p_pos
+#check DirectedMarkovFour.p_sum
+#print axioms DirectedMarkovFour.p_sum
+#check DirectedMarkovFour.source_counterexample
+#print axioms DirectedMarkovFour.source_counterexample
+#check DirectedMarkovFour.masks_cover_all_subsets
+#print axioms DirectedMarkovFour.masks_cover_all_subsets
+#check DirectedMarkovFour.listed_representatives_correct
+#print axioms DirectedMarkovFour.listed_representatives_correct
+#check DirectedMarkovFour.both_matches_same_representative
+#print axioms DirectedMarkovFour.both_matches_same_representative

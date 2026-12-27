@@ -1,0 +1,38 @@
+# Finite hot-side contact: sharp heat-extraction supremum, nonattainment and crossover
+
+27 December 2026. Independently reconstructed Dreamer candidate from 04:16 UTC; main ideal-temperature fin theorem is earlier audited work. This is a mathematical companion, not hardware evidence, not an engineering novelty claim. Two independent internal mathematical/source audits passed.
+
+Source Marck–Nadin–Privat, arXiv1310.2214v2 §4.3, Eq26–27, SIAM J Appl Math74 (2014)1194–1218 DOI10.1137/130941377, directly reopened: full spatial Laplace model, bounded simply connected solid, specified inlet temperature and Robin exterior/outlet. Original earlier one-dimensional volume pathology prior, and our fixed-box full-dimensional positive-inlet (not literal source opposite signed expression) theorem in publicly linked packet at commit635c7191af6b079d3f06f5eec1dc914ca3ba7d25. Here finite hot contact is a new modeling assumption, not an omitted assumption of the source. Standard finite thermal contact resistance known e.g. ASHRAE Handbook Heat Transfer ch4; no novelty claim for series resistance or finite contact itself. Related Bobaru–Rachakonda 2004 boundary-layer nonoverlap/fin-array nonexistence prior as earlier manuscript. The 2023 Axioms paper DOI10.3390/axioms12010054 explicitly treats Robin-base finite contact in one-dimensional fin modeling; prior credited. Recent targeted source/finite-contact geometry queries found ordinary fin optimization and existing 1D results, not exact below; current repository code queries 'Marck Nadin Privat finite contact' and 'FiniteContact' zero, though source-ID query also returned zero despite known public parent, so code index is not definitive. No settled priority.
+
+## Model and theorem
+
+Use exactly the fixed-box class from preceding work: d≥2, B=(0,1)^{d−1}×(0,1), unit inlet and outlet faces fixed, connected simply connected polyhedral/Lipschitz solid Ω⊂B of exact volume V∈(0,1), with k,h>0 conductivity and lateral convection, h_r≥0 outlet convection. No uniform feature size, area or Lipschitz radius. Reservoir excess temperature ΔT>0, hot contact coefficient g>0 instead of fixed solid trace. Let normalized temperature u=(T−T∞)/ΔT solve Δu=0 and outward flux conditions
+k∂νu=g(1−u) on inlet; −k∂νu=h u lateral; −k∂νu=h_r u outlet.
+Write G=g|Γ_i|=g, C(Ω)=h|Γ_lat|+h_r|Γ_o|, both conductances. Then the positive inlet current Q obeys
+0≤Q/ΔT≤ GC/(G+C)<G
+for every Ω. The supremum over the exact-volume class is GΔT, unattained. There is an explicit near-tiling family Ω_r with (for all small r in its discrete sequence, all g>0)
+A_r g/(1+(g/c)√r) ≤ Q(Ω_r)/(ΔT) ≤ g/(1+(g/C₀)√r),
+where A_r=1−O(r), c,C₀>0 independent of g and r. Therefore Q/ΔT is comparable uniformly to min(g,r^−1/2), and for fixed g its shortfall from g has exact order √r (constants may depend on g). This is a sharp ceiling and crossover ORDER, not a sharp crossover coefficient.
+
+## Variational identity and universal bound
+
+Minimize
+E_g(w)=k∫Ω|∇w|²+h∫lat w²+h_r∫out w²+g∫in(w−1)²
+over all H¹(Ω). Connected bounded Lipschitz and positive-area inlet imply coercivity of the homogeneous quadratic form by the Poincaré inequality with boundary trace (or compactness contradiction), and strict convexity; no uniform coercivity needed. The affine functional has unique minimizer. Clipping to [0,1] does not increase energy, so u in this range. Euler equation is exactly the stated Robin model. Test by u: k∫|∇u|²+h∫lat u²+h_r∫out u²+g∫in u²=g∫in u. Expand the inlet square to obtain E_g(u)=g∫in(1−u)=Q/ΔT, and testing with1 identifies this with outgoing cold current; signs are positive inward. Constant trial w=G/(G+C) yields E_g(w)=GC/(G+C), including C=0 if present. Finiteness of boundary area for each Lipschitz Ω yields strict <G, independent of sign of pointwise normal derivatives. Necessarily Q/(GΔT)≥η implies C≥ηG/(1−η), not sufficient. In particular 90% needs C≥9G. This is mathematical necessary conductance only, not actual device performance or measured coefficient.
+
+## Near-tiled geometry
+
+For integer M→∞ partition cross-section D=(0,1)^{d−1} into M^{d−1} equal cells. Put r=(1−1/M)/M. In every cell except one center a cube Q_j of side r; in remaining cell center trunk T of side r/2 and cross-sectional measure τ=(r/2)^{d−1}. All closures disjoint and strictly interior to D; gaps positive (no uniform lower size). N=M^{d−1}−1, A_r=N r^{d−1}=(1−M^{−(d−1)})(1−1/M)^{d−1}=1−O(1/M)=1−O(r). Take δ=r, L=√r. Form open union full bottom slab D×(0,δ), trunk T×(0,1), all fingers Q_j×(δ/2,δ+L), full upper slab D×(1−b,1), with
+b=(V−τ−(1−τ)δ−A_r L)/(1−τ).
+Then b→V∈(0,1) and δ+L<1−b for large M. Exact volume δ+b+τ(1−δ−b)+A_r L=V. Entire inlet and outlet faces retained. Orthogonal geometry of earlier proof applies unchanged: disjoint closures and gaps, convex open overlaps (nerve tree; bottom with trunk/fingers, top only trunk), contractible by nerve or repeated van Kampen; each junction locally union of halfspace and coordinate orthant, monotone along a direction toward base and into orthant (reflected at top), a Lipschitz graph in this direction. Every finite M domain is Lipschitz. Columns Q_j×(0,δ+L) have actual hot inlet bottom, actual exposed cold sides above δ, and disjoint interiors/lateral patches. No artificial cut boundary condition.
+
+## Lower and upper estimates uniform in g
+
+For each H¹ trial, let m_j(z) average over Q_j. One-coordinate elementary trace estimate ∫Q f²≤2r∫face f²+2r²∫Q |∂_1f|² yields k∫Q|∇f|²+h∫∂Q f²≥h/(2r)∫Q f² for r≤k/h. In d=2 use endpoint counting measure. Jensen and Fubini then charge each column at least
+r^{d−1}[k∫_0^{δ+L}|m'_j|²+(h/(2r))∫_δ^{δ+L}|m_j|²]+g r^{d−1}|m_j(0)−1|².
+For arbitrary m(0)=s, the bracket ≥c r^−1/2 s² by elementary two-case estimate: if some |m|≤|s|/2 on cooled interval, derivative energy ≥ks²/[4(δ+L)]; otherwise mass there gives ≥ h s² L/(8r); s=0 trivial. Thus c=min(k,h)/8 for r≤1. Minimize the resulting scalar quadratic c r^−1/2 s²+g(s−1)², value g/(1+(g/c)√r). Sum disjoint N columns, discard remaining nonnegative terms. This gives lower inequality without assuming cross-sectional uniformity, prescribed trace or any 1D model.
+
+For upper bound let w_r=(1−z/L)_+, whose inlet trace is1. Original pure cold energy ≤C₀ r^−1/2 uniformly in this near-tiling geometry: gradient ≤1/L with active region volume ≤L; horizontal exposed ledges ≤1, base outer side area O(r), finger sides total ≤2(d−1) N r^{d−2}L=O(r^−1/2); trunk side area with nonzero trace O(r^{d−2}L) (d=2 finite), cap and outlet zero. Thus trial s w_r has E_g≤C₀r^−1/2 s²+g(s−1)². Optimize s, giving claimed upper. Taking r→0 fixed g, A_r→1 and lower→g, strict universal cap gives supremum and nonattainment. For fixed g, deficit lower from upper is g−g/(1+(g/C₀)√r) asympt (g²/C₀)√r, and deficit upper from lower ≤g(1−A_r)+g²√r/c=O(√r). For uniform g, A_r≥1/2 and denominators imply comparable min(g,r^−1/2). No claim for other geometries outside sequence.
+
+## Scope
+Actual finite contact removes divergence but still no optimizing solid under fixed volume alone. Additional flow, convection variability, pressure drop, fouling, manufacturability, and minimum feature constraints are absent. Constant h on increasingly crowded columns should not be treated as physical validation. No source-error assertion, sharp surface-budget optimum, practical device recommendation or outside outreach. Independent internal audits passed; separate companion to ideal-temperature original.
