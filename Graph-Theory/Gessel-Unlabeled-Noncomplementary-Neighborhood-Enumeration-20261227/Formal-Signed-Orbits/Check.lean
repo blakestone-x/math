@@ -1,0 +1,64 @@
+import SignedNeighborhood
+
+#check SignedNeighborhood.GraphBits.graph_iff
+#print axioms SignedNeighborhood.GraphBits.graph_iff
+#check SignedNeighborhood.xor_solve
+#print axioms SignedNeighborhood.xor_solve
+#check SignedNeighborhood.xor_row_cancel
+#print axioms SignedNeighborhood.xor_row_cancel
+#check SignedNeighborhood.xor_rearrange
+#print axioms SignedNeighborhood.xor_rearrange
+#check SignedNeighborhood.xor_cancel_right2
+#print axioms SignedNeighborhood.xor_cancel_right2
+#check SignedNeighborhood.xor_switch
+#print axioms SignedNeighborhood.xor_switch
+#check SignedNeighborhood.forced_inside
+#print axioms SignedNeighborhood.forced_inside
+#check SignedNeighborhood.inflate_constrained
+#print axioms SignedNeighborhood.inflate_constrained
+#check SignedNeighborhood.restrict_inflate
+#print axioms SignedNeighborhood.restrict_inflate
+#check SignedNeighborhood.inflate_restrict
+#print axioms SignedNeighborhood.inflate_restrict
+#check SignedNeighborhood.xor_row_iff
+#print axioms SignedNeighborhood.xor_row_iff
+#check SignedNeighborhood.rowDiff_inflate_iff
+#print axioms SignedNeighborhood.rowDiff_inflate_iff
+#check SignedNeighborhood.core_classes_exact
+#print axioms SignedNeighborhood.core_classes_exact
+#check SignedNeighborhood.fixed_inflate_iff
+#print axioms SignedNeighborhood.fixed_inflate_iff
+#check SignedNeighborhood.orbit_recurrence
+#print axioms SignedNeighborhood.orbit_recurrence
+#check SignedNeighborhood.orbit_parity_necessary
+#print axioms SignedNeighborhood.orbit_parity_necessary
+#check SignedNeighborhood.orbit_no_solution
+#print axioms SignedNeighborhood.orbit_no_solution
+#check SignedNeighborhood.orbit_has_exact_two
+#print axioms SignedNeighborhood.orbit_has_exact_two
+#check SignedNeighborhood.pairBits_from
+#print axioms SignedNeighborhood.pairBits_from
+#check SignedNeighborhood.from_pairBits
+#print axioms SignedNeighborhood.from_pairBits
+#check SignedNeighborhood.orderPair_edge
+#print axioms SignedNeighborhood.orderPair_edge
+#check SignedNeighborhood.pairAction_edge
+#print axioms SignedNeighborhood.pairAction_edge
+#check SignedNeighborhood.unordered_twisted_iff
+#print axioms SignedNeighborhood.unordered_twisted_iff
+#check SignedNeighborhood.dependent_eval_eq
+#print axioms SignedNeighborhood.dependent_eval_eq
+#check SignedNeighborhood.all_orbits_count
+#print axioms SignedNeighborhood.all_orbits_count
+#check SignedNeighborhood.inconsistent_orbit_global_none
+#print axioms SignedNeighborhood.inconsistent_orbit_global_none
+#check SignedNeighborhood.fixed_signed_graph_orbit_count
+#print axioms SignedNeighborhood.fixed_signed_graph_orbit_count
+#check SignedNeighborhood.pairAction_inverse
+#print axioms SignedNeighborhood.pairAction_inverse
+#check SignedNeighborhood.pairAction_bijective
+#print axioms SignedNeighborhood.pairAction_bijective
+#check SignedNeighborhood.fixed_signed_graph_orbit_none
+#print axioms SignedNeighborhood.fixed_signed_graph_orbit_none
+#check SignedNeighborhood.GraphBits.ext
+#print axioms SignedNeighborhood.GraphBits.ext
