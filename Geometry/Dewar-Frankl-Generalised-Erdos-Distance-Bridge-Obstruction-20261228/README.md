@@ -2,9 +2,11 @@
 
 ## Arbitrary prime powers and growing blocks · 27 December 2026
 
-[Main proof and scope](growing-blocks.md) · [Section sizes](three-sections.md) · [Independent counting argument for fixed block size](two-powers.md) · [One unrestricted power](one-power.md) · [Replay twelve checks](replay-residue-checks.py)
+[Main proof and scope](growing-blocks.md) · [Section sizes](three-sections.md) · [Independent counting argument for fixed block size](two-powers.md) · [One unrestricted power](one-power.md) · [Replay finite checks](replay-residue-checks.py)
 
 In a Gaussian square with $Q\le m^{1-\epsilon}$, impose an arbitrary joint residue condition within each block of prime powers. The proposed direct proof gives $\sum_x D_x(P)\gg n^2/\sqrt{\log(2n)}$ on every fixed positive fraction of the allowed sites. It covers any bounded number of split primes per block, **all exponents** and any number of inert primes. The number of split primes can also grow, for example when each block contains $O(R^\gamma)$ of them up to every $R$ for a fixed $\gamma<1/6$. See the main proof for the precise tail condition.
+
+The [half-active family](half-active.md) satisfies the growing-block hypothesis and has vanishing normalized additive energy. Even allowing a change of modulus, a product of comparable size capturing a positive fraction on the same grid must keep all but boundedly many original primes together. Section 4 gives a sharp leading constant for the logarithm of the number of products needed for partial covers when both the permitted block size and the ratio of total primes to block size grow.
 
 The hinge and tree bounds follow directly. For graphs with cycles the assembly step also uses the proposed rooted bridgeless result. These proofs are for independent review. The unrestricted strong pinned problem and graph formula remain open here.
 
