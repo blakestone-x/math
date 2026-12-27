@@ -7,3 +7,5 @@ The construction uses a Cayley transform of a finite unilateral shift, rank-one 
 [Complete proof](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md) · [Original question](https://arxiv.org/abs/2402.05041). Two independent internal audits; priority provisional. No sampler speed, hardware or empirical claim.
 
 **Sharp theorem:** [exact cotangent dimension-dependent ceiling and equality rigidity](Exact-Cotangent-Dimensional-Optimum/README.md). The former O(n) upper bound is now improved to exact optimum cot(π/(2n)), attained at each n; extremal drift classified, scalar projection unique up to sign. Two cold mathematical audits passed.
+
+**Structured chain companion:** [serial generalized Langevin all-order coalesced poles](Serial-GLE-Coalesced-Poles/README.md) has increasing asymptotic rate and worsening actual relaxation simultaneously, both of order √n. Classical inverse Jacobi theory explicitly credited.
