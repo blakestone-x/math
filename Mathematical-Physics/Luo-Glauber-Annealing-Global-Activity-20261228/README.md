@@ -7,3 +7,5 @@ A connected cubic graph with eight vertices and an exact positive Gibbs initial 
 [Counterexample](Counterexample.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md) · [Rational checker](Check.js) · [Sharp two-step envelope](Sharp-Two-Step-Envelope.md) · [Envelope audit A](Envelope-Audit-A.md) · [Envelope audit B](Envelope-Audit-B.md) · [Source Eq39](https://arxiv.org/abs/2311.10424)
 
 [Actual finite Lean counterexample](Formal-CubicActivity/): 48 independently replayed declarations.
+
+[Actual generic Lean Gibbs upper envelope](Formal-TwoStepEnvelope/) independently replayed 49 declarations; sharpness asymptotic remains prose.

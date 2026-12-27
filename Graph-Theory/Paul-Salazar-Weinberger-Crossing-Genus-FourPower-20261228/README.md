@@ -5,3 +5,5 @@
 For g≥1 the explicit root-reversed increasing rotation system is not drawable even with arbitrarily many independent-edge crossings and no adjacent-edge crossings once n≥4^g+2. Mod-two triangle homology gives pairwise distinct incident edge labels in the finite symplectic space, and odd complete-graph matching obstruction sharpens by one.
 
 [Proof](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md) · [Original question](https://arxiv.org/abs/2207.00312)
+
+[Actual finite Lean symplectic triangle obstruction](Formal-TrianglePalette/) independently replayed 38 declarations; surface topology remains prose.
