@@ -5,3 +5,7 @@
 ## Balanced rank-at-most-two complementary entropy theorem
 
 [Proof](Rank-Two-Companion.md) · [audit A](Rank-Two-Audit-A.md) · [audit B](Rank-Two-Audit-B.md). A sharper bound for every balanced Hermitian PSD tuple with each rank≤2: D≤(1−V/⌊n/2⌋)^⌊n/2⌋ where V is the sum of λ_i(1−λ_i). Consequently D≤2^(n/2)F_q, the natural noncommutative spectral complement of Nguyen's permanent F. Full even-order equality classification: flat rank-two blocks, exactly two copies per orthogonal two-dimensional subspace. Odd upper not claimed sharp in general; all-rank Nguyen question remains open. Uses classical MSS mixed-characteristic real-rootedness via complement symmetry. Both independent internal audits passed.
+
+## Lean verification of finite projection-swap and entropy-product core
+
+[Actual matrix and finite coupling theorem](Formal-ProjectionSwap/README.md) checks the rank-one trace/Rayleigh width difference, uniform subset exchange averaging, reveal log mean, finite entropy/Gibbs/logsum and product harmonic bound. Independent clean replay: 57 named standard-only declarations, 114 reports, no errors/warnings/placeholders. Real matrices under explicit common complement decomposition and trace/rank premise; full determinant expansion and entropy chain to mixed discriminant remain mathematical prose. Not a Lean formalization of the full mixed-discriminant theorem.
