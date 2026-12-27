@@ -1,0 +1,46 @@
+# Full original kernel class: compact-source phase classification without exponential moments
+Candidate 2026-12-27. Companion to Ducasse-Asymmetric-Periodic-Renewal-Epidemic-FinalState-Exact-ThreePhase-TiltedEigenvalue-CompactSource-and-SlowTail-Classification-Review-20261227.md (18,210 bytes); independent audit needed. Same source program; no additional named resolution. The parent derived the exact bounded-range kernel spectral tilt theorem and full-exponential-moment compact-source trichotomy. This extension removes every exponential moment assumption: no unbounded tilted operator or unproved limiting principal eigenfunction is needed.
+
+## 1. Exact statement
+Under the original general source hypotheses (1.9)–(1.13), Proposition 1.3, and optionally the additional source local square-integrability (1.16) although our argument does not need it, let V=∫Γ, a=g'(0)>0, L=aV. All previous source regularity, local nondegeneracy, diagonal integer periodicity, and f∞ vanishing at infinity retained; no symmetry (1.19) and no spatial exponential condition (1.20). Use the literal source Definitions 1.1 and equation (1.14). Let r0 be the positive periodic principal eigenvalue of unweighted L. For radius R sufficiently large, χ_R(z) is the radial cutoff equal1 on |z|≤R, zero on |z|≥R+1, continuous Lipschitz, increasing in R; define L_{R,p}=aV(x,y)χ_R(y−x)e^{p·(y−x)} on the torus. Its Perron radius r_R(p) is finite for all p. Define
+Λ= sup_R min_{p∈R^d} r_R(p).
+Equivalently Λ=lim_{D→∞} r(L restricted to B_D with zero exterior), as proved below. Then for every nonzero compactly supported f∞:
+(a) r0≤1 iff fading out;
+(b) Λ>1 iff global propagation;
+(c) Λ≤1<r0 iff partial propagation (liminf at infinity 0 and limsup positive).
+For all nonzero source-admissible vanishing f∞, fading iff r0≤1; if Λ>1 then global propagation, and if r0>1 a subexponential positive lower bound on f∞ implies global propagation (parent proof). Intermediate arbitrary tails are not exhaustively classified; same intermediate kernel has both partial and global propagation for different source-admissible forces. Thus the literal kernel-only two-phase criterion cannot hold generally. If a full all-order moment exists then Λ=min r(p), as already established in parent. The truncation characterization here remains valid for arbitrary heavy tails even if no tilted full operator is defined.
+
+## 2. No-moment spectral limit
+For fixed R, parent Sections 2–3 prove
+sup_D r(L_R restricted to B_D)=min_p r_R(p),
+using finite-range periodic h-transform at minimizing tilt, martingale displacement bound and subexponential return. This is valid for every R under source hypotheses: cutoff makes weighted row continuity uniform, and local density lower bound ensures strong positivity after fixed power. For fixed D, V_R=V for R≥2D, so L_R restricted to B_D=L restricted to B_D exactly. Therefore, monotonicity of positive integral operators and commutation of suprema gives
+sup_D r(L restricted to B_D)
+= sup_D sup_R r(L_R restricted to B_D)
+= sup_R sup_D r(L_R restricted to B_D)
+= sup_R min_p r_R(p).
+Similarly r_R(0)→r0 from uniform unweighted row tail by compactness of the row map x→V(x, approximately translated displacement) in L¹ over a fundamental cell; more directly x∈[0,1]^d implies cutoff tail in y outside increasing fixed balls, and L¹-continuity on this compact cell gives uniform integrability of that tail. Hence r0≥Λ. All parent proof comparison steps for positive unforced-equilibrium uniqueness and fade when r0≤1, growth when Λ>1, and absence of fade when r0>1 use only either unweighted operator or one finite-range truncation, and are unchanged here.
+
+## 3. Uniform tilted supersolutions for compact sources: no full moment
+Assume Λ≤1<r0. For each sufficiently large integer R choose a minimizer p_R of r_R. The parent local-ball lower bound r_R(p)≥c exp(c'|p|), where c,c'>0 independent of R, shows all p_R lie in a fixed compact set since r_R(p_R)≤Λ≤1. Extract subsequence p_R→p*. Then p*≠0: choose fixed M with r_M(0)>1 (possible by r_R(0)→r0). Since r_M continuous and r_R(p_R)≥r_M(p_R) for R≥M by positive operator monotonicity, p_R→0 would contradict r_R(p_R)≤1.
+
+Normalize periodic Perron eigenfunction φ_R of L_{R,p_R} by its integral over unit cell equal1. We claim there is c0>0 independent of R (large) such that min_x φ_R(x)≥c0. Indeed L_{R,p_R} has density bounded below uniformly on |x−y|≤ρ by local V positivity, χ_R=1 there, and the fixed compact bound on p_R. There is a fixed integer K and b>0 so that its K-th power on the torus has integral density ≥b relative to unit Haar measure. One way to see this is to connect arbitrary starting and ending phases via a Euclidean path of uniformly bounded length in an appropriate lattice lift, with K intermediate segments of length <ρ/2, and integrate over fixed-radius local balls about intermediate nodes. The product density lower bound and volume yield b, uniformly. Then for all φ_R≥0,
+r_R(p_R)^K φ_R(x)=L_{R,p_R}^K φ_R(x)≥b ∫φ_R=b.
+Since r_R(p_R)≤1, φ_R(x)≥b. This proof needs no independent upper bound on φ_R in supremum norm, and no convergence of the eigenfunctions. Put c0=b.
+
+Write T_R h=∫V_R(x,y)g(h(y))dy and w_R(x)=A e^{p_R·x} φ_R(x). Then L_R w_R=r_R(p_R)w_R≤w_R, so T_R w_R≤w_R. On the fixed compact support K_f of f∞, the lower bound on φ_R and |p_R|≤C ensures w_R≥A c0 exp(−C max_{K_f}|x|). Choose A once, independent of R, so this quantity exceeds ||g||∞ sup_x∫V+||f∞||∞. It follows that w_R≥T_R w_R+f∞ everywhere: outside support from the linear bound, inside from this uniform lower bound and bounded saturation. A fixed sufficiently large constant M is likewise a supersolution, hence W_R=min(M,w_R) is bounded nonnegative supersolution by monotonicity of T_R.
+
+Define actual truncated renewal solution u_R(t,x) using Γ_R(τ,x,y)=χ_R(y−x) Γ(τ,x,y), original f. All source hypotheses (1.9)–(1.13) including local positivity and row continuity hold for each large R; monotone iteration or comparison gives u_R(t,x)≤W_R(x) because f(t,x)≤f∞ and integrating Γ_R in time up to t is bounded by V_R; thus u∞,R≤w_R.
+
+## 4. Genuine monotone exhaustion of the original nonlinear time equation
+By positive monotone g and increasing Γ_R, source unique bounded continuous solutions satisfy u_R(t,x)↑ as R→∞, bounded above by full u(t,x). For completeness monotone Picard iteration from zero is dominated by actual solution, has pointwise bounded limit solving the time equation by DCT, and is continuous: for any bounded measurable h extended by zero to negative times, the convolution in τ,y with Γ_R or Γ is continuous jointly in (t,x). Spatial L¹ row continuity gives uniform modulus in x. For time, translate the kernel in its τ variable extended by zero to τ<0 and use L¹ translation continuity at any fixed x, uniformly near x by row continuity; convolution with bounded h retains that modulus. Thus Picard limit plus continuous f is continuous, source uniqueness identifies it. This supplies the stated comparison, and likewise as R→∞ the monotone limit ū satisfies the untruncated equation by DCT with bounded g, and is continuous by the same convolution estimate, so ū=u. Therefore the original long-time final state is recovered exactly:
+u∞(x)=sup_t u(t,x)=sup_t sup_R u_R(t,x)=sup_R sup_t u_R(t,x)=sup_R u∞,R(x).
+No long-time/unbounded-space interchange beyond suprema of nonnegative monotone functions is invoked.
+
+## 5. Cell-average obstruction and conclusion
+Let Q=[0,1)^d, k∈Z^d. By φ_R periodic and ∫_Qφ_R=1,
+∫_{k+Q} u∞,R(x)dx≤A exp(p_R·k+C√d).
+Along selected subsequence R→∞ monotone convergence yields
+∫_{k+Q} u∞(x)dx≤A exp(p*·k+C√d).
+Choose integer vectors k_j with |k_j|→∞ and p*·k_j→−∞ (e.g. rounded −j p*/|p*|). These cell averages tend to zero. Since u∞≥0, there are points x_j∈k_j+Q with u∞(x_j) no larger than twice the respective average (or zero if average zero), hence liminf at infinity is zero. The parent finite-range moving-block lemma establishes limsup positive for any original nonzero forcing when r0>1; it needs only one R with r_R(0)>1 and never assumes an exponential full kernel. Consequently Λ≤1<r0 produces partial propagation for each compact f∞ under the entire original kernel class. This includes the critical point Λ=1, even when limiting tilt has no finite full exponential moment.
+
+Positive periodic equilibrium and slow positive source tail propagation arguments from parent require only r0>1 and one finite truncation, so are unaffected. Parent Gaussian shifted convolution example verifies that kernel-only threshold does indeed fail for the source's full forcing class. Full no-moment extension, same source program. Prior credits to Berestycki–Coville–Vo general nonlocal eigenvalue theory, Du–Fang–Ni asymmetric convolution proof, and Vo–Xin weighted periodic spectral formulas retained from parent; truncation spectral identity and cell-average supersolution apply to the full diagonal-periodic two-point cumulative renewal kernel. No claim of first general spectral principle or classification of all intermediate-tail forcing. No empirical or applied validation claim. No public edits.

@@ -1,0 +1,5 @@
+# Asymmetric periodic renewal equations: three exact phases
+
+Answers [Ducasse's §2.7 asymmetric-kernel question](https://arxiv.org/pdf/1902.01072) for compact initial forcing in the full original kernel class, without exponential moments. Exact spectral exhaustion by tilted truncations separates fading, global propagation, and partial propagation (including the critical boundary). The same intermediate kernel can exhibit global propagation with subexponential positive forcing tails. No complete arbitrary intermediate-tail classification, clinical forecasting or empirical claim.
+
+The source's r0≤1 fading argument already does not use symmetry, and is credited; recent convolution special cases Vo–Xin and Du–Fang–Ni are credited. [Main proof](paper.md) · [No-moment extension](no-moment.md) · [main audit A](audit-a.md) · [no-moment audit A](no-moment-audit-a.md) · [audit B, both](audit-b.md). Two independent internal mathematics/source audits passed for each. Source and prior search provisional.
