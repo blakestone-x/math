@@ -7,3 +7,5 @@ The mechanism is low-rank orbital jumps and a Haar-frame Gram estimate with sign
 [Complete proof](Proof.md) · [Independent audit A](Audit-A.md) · [Independent audit B](Audit-B.md) · [Original paper](https://arxiv.org/abs/2103.00817)
 
 No arbitrary finer-scale spacing claim, no external peer review, no worldwide priority guarantee.
+
+**General classification:** [all invariant stable matrix arrays at the canonical angular Lévy scale](Canonical-Angular-Classification/README.md), including asymmetry, arbitrary angular limits and attainability. Two independent cold audits passed. No new separate named-conjecture count.
