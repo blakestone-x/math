@@ -9,3 +9,7 @@ Two explicit literal counterexamples separate missing strict limiting spectral g
 ## Stronger irreducible counterexample
 
 [Irreducible companion](Irreducible-Critical-Limit-Counterexample.md) satisfies both literal A/B/C and irreducibility of the nonzero state graph and every finite controlling-count offspring mean matrix. Nonetheless extinction is almost sure, with inverse-linear lower tail and infinite mean. The missing strict limit hypothesis remains material. [Audit A](Irreducible-Audit-A.md) · [Audit B](Irreducible-Audit-B.md).
+
+## Sharp common-vector near-critical extension
+
+[Theorem](Sharp-Near-Critical-Weibull.md) · [Audit A](Near-Critical-Audit-A.md) · [Audit B](Near-Critical-Audit-B.md). Under bounded offspring and accessible zero with a common-vector drift deficit of order (1+s)^−b, optimal guaranteed Weibull exponent is min(1,(1−b)/b) for 0<b<1; b≤1/2 gives exponential moments, b=1 gives finite mean, and b≥1 permits polynomial lower tails. Explicit source-literal examples prove sharp uniform guarantees. Not a classification of all processes without common-vector drift.

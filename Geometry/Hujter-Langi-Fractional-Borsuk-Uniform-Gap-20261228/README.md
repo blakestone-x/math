@@ -7,3 +7,5 @@
 The earlier 11/3 theorem remains sharper than general degeneracy bounds in the broader abstract no-disjoint-odd-cycles class; its abstract universal 17-vertex certificate is sharp for the triangle-plus-bipartite deletion class, not in actual geometry.
 
 [Broader theorem](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md) · [Actual Lean triangle cover](Formal-TriangleCover/), 47 replayed declarations, not a formalization of the sharp geometric theorem.
+
+[Actual finite Lean sharp-geometry palette and odd-wheel core](Formal-SevenPalette/), 52 independent declarations; projective embedding and geometric transfer remain prose.
