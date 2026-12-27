@@ -53,3 +53,7 @@ At a fixed negative energy inside the localized spectrum there are many levels o
 * [Theorem 41](statslimit.tex) takes any fixed number of disjoint deterministic intervals in the $\mathcal N$ coordinate. Their positions may move all the way to zero, the first-level endpoint. If $L^d$ times each length has a finite limit, the levels in the different intervals give independent spatial Poisson processes with those limiting intensities. On windows of width $\delta\to0$ with $L^d\delta\to\infty$, the centered cumulative counts divided by $\sqrt{L^d\delta}$ converge to independent standard Brownian motions. The centering is by finite-volume expectations. The spatial extension of the latter result uses eigenfunction masses.
 
 [Comparison with earlier results](reviews/stats-prior.md) · [Density and Hessian audit](reviews/compare-audit.md) · [Tail derivatives](reviews/review-density.md) · [Several levels](reviews/minami-audit.md) · [Uniform volume dependence](reviews/volume-review.md) · [Moving intervals](reviews/unfold-review.md).
+
+## Continuum alloys · 27 December 2026
+
+The [continuum alloy manuscript](Alloy/README.md) transfers the spectral trace and volume arguments to classical random multiplication sites. Low kinetic energy gives a test by complex squares or two-column traceless compressions. This leads to the full factorial estimate even without covering. See the [handoff](Alloy/HANDOFF.md) for explicit restrictions and the [Lean audit](Alloy/formal/README.md) for the common-zero argument.
