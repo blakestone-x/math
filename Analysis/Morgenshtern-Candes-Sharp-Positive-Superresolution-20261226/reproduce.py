@@ -1,4 +1,4 @@
-"""Rebuild the four dated research trees and compare the recorded outputs."""
+"""Rebuild the five dated research trees and compare the recorded outputs."""
 import argparse
 import difflib
 import subprocess
@@ -11,7 +11,8 @@ ROOT = HERE.parents[1]
 DR = ROOT / "Probability/Derrida-Retaux-Critical-Profile-and-Free-Energy-20261226"
 LEVY = ROOT / "Probability/Symmetric-Levy-Flight-Extrema-and-Stable-Bridge-Decomposition-20261226"
 HEAT = ROOT / "Analysis/Renyi-Heat-Concavity-and-Fourier-Variance-20261226"
-TREES = (HERE, DR, LEVY, HEAT)
+MODULI = ROOT / "Analysis/Aleksandrov-Peller-Sharp-Operator-Moduli-20261227"
+TREES = (HERE, DR, LEVY, HEAT, MODULI)
 POSITIVITY = HERE / "Convex/Odell/Complex/Positive"
 TENSOR = POSITIVITY / "Daugavet/Powers"
 
@@ -43,8 +44,8 @@ def identical(path, expected, actual):
 
 def manuscripts():
     sources = list(paths("paper.tex"))
-    if len(sources) != 37 or {s.with_suffix(".pdf") for s in sources} != set(paths("paper.pdf")):
-        raise SystemExit("Expected 37 source and PDF pairs")
+    if len(sources) != 38 or {s.with_suffix(".pdf") for s in sources} != set(paths("paper.pdf")):
+        raise SystemExit("Expected 38 source and PDF pairs")
     for tex in sources:
         base = tex.parent
         with tempfile.TemporaryDirectory() as out:
@@ -58,8 +59,8 @@ def manuscripts():
 
 def formal(mathlib):
     receipts = list(paths("receipt.txt"))
-    if len(receipts) != 23 or len(list(paths("*.lean"))) != 51:
-        raise SystemExit("Expected 23 receipts and 51 Lean sources")
+    if len(receipts) != 24 or len(list(paths("*.lean"))) != 52:
+        raise SystemExit("Expected 24 receipts and 52 Lean sources")
     audit = 0
     for receipt in receipts:
         base = receipt.parent
@@ -67,7 +68,7 @@ def formal(mathlib):
         actual = command(base, "bash", *args)
         identical(receipt, receipt.read_bytes(), actual)
         audit += actual.count(b"depends on axioms") + actual.count(b"does not depend on any axioms")
-    if audit != 285:
+    if audit != 294:
         raise SystemExit(f"Unexpected axiom report count {audit}")
     print("Lean axiom reports", audit, flush=True)
 

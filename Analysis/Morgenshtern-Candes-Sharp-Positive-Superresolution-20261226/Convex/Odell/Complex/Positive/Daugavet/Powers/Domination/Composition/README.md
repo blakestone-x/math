@@ -2,6 +2,10 @@
 
 **27 December 2026 · proposed proofs for independent evaluation**
 
+**Which functions preserve an approximation rate?** [Theorem 22](profile-preserve.tex) classifies continuous functions g taking a decreasing doubling input rate a into another such rate b in every filtered unital C*-algebra. Ordinary bandwidth on square summable sequences already detects the answer. On every compact interval, control the operator modulus at $a_m$ and the scalar difference of order r at the mean $(a_0+\cdots+a_{m-1})/m$ by $O(b_m)$, with r larger than one and the two dilation exponents. At the common rate $1/(m+1)$ this requires both local operator Lipschitzness and $\omega_2(g,h)=O(h/\log(e/h))$ locally. [Sufficiency](profile-sufficiency.tex) · [A continuously differentiable real example with sharp double-logarithmic loss for matrices](profile-separation.tex)
+
+**Small off-diagonal part.** [Theorems 19](universal-sparse.tex) and [20](universal-prescribed.tex) retain the exact limiting test at the rate $1/(m+1)$ with the singular values of the off-diagonal part bounded by any prescribed positive sequence from the third term on. Its trace norm has unattained infimum one. [Finite rank](universal-obstruction.tex) cannot suffice even modulo an error approximable to order $o(1/m)$. [Compactness](compact.tex) precludes uniform recovery of the entire modulus at fixed bandwidth.
+
 **One matrix, all continuous functions.** [Theorem 18](universal-band.tex) constructs a single selfadjoint contraction A whose best approximation error by matrices of bandwidth m is $1/(m+1)$. For every continuous function g on $[-1,1]$, the limit of $(m+1)E_m(g(A))$ is exactly the operator Lipschitz seminorm of g, including infinite values. At every m the error also recovers the full operator modulus of g at $1/(m+1)$ up to absolute factors.
 
 [Manuscript](paper.pdf) · [Editable source](paper.tex) · [Reviews](reviews) · [Exact tests](verify.py) · [Lean scope](formal/README.md) · [Continuation](HANDOFF.md) · [Origin of the problem](../real-reduction.tex)

@@ -1,0 +1,48 @@
+# Sharp operator moduli of continuity from separated binary spectra
+
+**27 December 2026 · proposed solutions for specialist evaluation**
+
+[Manuscript](paper.pdf) · [Editable source](paper.tex) · [Internal reviews](reviews) · [Formal verification and limits](formal/README.md) · [Run the exact checks](verify.py) · [Research handoff](HANDOFF.md)
+
+## What the problem means
+
+A Lipschitz rule moves two numbers apart by at most a fixed multiple of their original distance. For a symmetric matrix one can apply the rule to each eigenvalue and keep the eigenvectors. Two nearby matrices can have different eigenvectors. How much larger can the change become?
+
+For matrices of size $N$ at distance at most $h$ in operator norm, with spectra in $[-1,1]$, the answer for scalar Lipschitz constant one is, up to absolute factors,
+
+$$h\big(1+\log\min(N,1/h)\big),\qquad 0<h\le1.$$
+
+The proposed proof gives **one real function** witnessing this for all sizes and distances. This matters even in arbitrarily large dimension. Aleksandrov and Peller obtained the logarithm as an upper bound and a square root of the logarithm as a lower bound at prescribed distance. They asked in [§9 of their 2011 paper](https://arxiv.org/abs/1104.3553v1) whether one could lower the logarithmic power. Their sharp result for the dependence on dimension alone permits perturbations much smaller than those required here.
+
+## A short way into the proof
+
+Read [the binary test](tree.tex) first. Use numbers with base 32 digits zero or one. At those numbers take half their value after changing the signs of the even digits. Extend linearly in each gap, joining to zero at $1/2$. Two numbers first differing at digit $j$ have separation comparable to $32^{-j}$. The slope between the two numbers has a sign determined by the parity of $j$.
+
+Successive averages on the binary tree have orthogonal increments. Their alternating sum has norm one. In each row its entries split into groups indexed by the first differing digit. Each group has total absolute weight at least one half. Multiplying the entries by the corresponding slopes aligns the signs and the constant vector sees the sum of all levels. A skew-adjoint matrix then turns this test into two matrices related by a rotation. Because separation decays only exponentially in depth, order $\log(1/h)$ levels still work at distance $h$. A lower estimate based only on selected Fourier coefficients of a bounded derivative is limited by the square sum of those coefficients.
+
+## Results and comparisons
+
+Write $\Omega_{f,I,N}(h)$ for the supremum of $\|f(S)-f(T)\|$ for selfadjoint $N$ by $N$ matrices with spectra in $I$ and $\|S-T\|\le h$. Dropping subscripts removes restrictions. A modulus $\omega$ is nondecreasing, subadditive and continuous at zero with $\omega(0)=0$.
+
+* **Theorems 1 and 2.** For $\omega$ constant beyond one the sharp joint order is
+  $$\omega(h)+h\int_h^{\min(1,Nh)}\omega(t)\frac{dt}{t^2}.$$
+  One real function supported in $[-1/2,1/2]$ with scalar modulus at most $\omega$ realizes this order on $[-1,1]$. For arbitrary $\omega$ on the line, one smooth real function realizes $\omega_*(h)=h\int_h^\infty\omega(t)t^{-2}\,dt$ at every positive scale, allowing infinity. Its tests can move to infinity. Thus $\omega_*=O(\omega)$ is necessary and sufficient for every member of the scalar class to preserve the modulus up to a function-dependent factor. See [the upper estimates in §§7 and 11](https://arxiv.org/abs/0907.3049v2), [the construction](higher.tex) and [the dimension and global arguments](first.tex).
+* **Theorem 5 and Corollary 6.** Under the order-$p$ hypotheses of [the theorem](higher.tex), the integral $h^p\int_h^\infty\omega(t)t^{-p-1}\,dt$ gives the sharp order for $p$th operator differences. Constants here may depend on $p$. For scalar Hölder exponent $\alpha$ the first-order constant grows as $(1-\alpha)^{-1}$.
+* **Theorem 7 and Corollary 8.** If $f$ is zero on the negative ray and nonnegative concave on the positive ray, the exact order is $h\sup_{x\ge h}(f(x)/x)\log(2+\log(x/h))$. In particular the $x/\log\log x$ tail asked about after Theorem 8.12 of the [2011 paper](https://arxiv.org/abs/1104.3553v1) has finite operator modulus for any continuous interpolation on the remaining compact interval. [Proof](concave.tex) · [Two-ray criterion and linear interval extension](gluing.tex).
+* **Theorems 11 and 14.** For unitaries, analytic functions continuous on the closed disk already attain the joint order in Theorem 1. Requiring a continuous derivative bounded by one with modulus at most $\eta$ gives sharp order $h(1+\int_{\max(h,1/N)}^1\min(1,\eta(t))\,dt/t)$. In particular the Dini condition is necessary and sufficient for every function in that class to be operator Lipschitz. [Interpolation](analytic.tex) · [Continuous derivatives and prescribed lower rates](dini.tex).
+* **Theorem 16 and Corollary 17.** For normal $S,T$ and a contraction $X$, control of $\|SX-XT\|\le h$ alone gives $\|f(S)X-Xf(T)\|\le C\omega_*(h)$. The proof addresses the questions following (1.7) and (1.8) in [the 2012 paper](https://arxiv.org/abs/1108.4637). The difference from earlier estimates controlling both the original and the adjoint perturbations is discussed in [Nazarov and Peller §8](https://arxiv.org/abs/1308.5147v1). [Two proofs and domain issues](normal.tex).
+
+## Verification and uncertainties
+
+The statements above are mathematical arguments under review. The [formal proof](formal/README.md) checks the alternating binary kernel in arbitrary depth for the Lipschitz example. The [exact calculations](checks.txt) test weighted row estimates through depth seven and mixed difference identities through order six. They do not justify passage to all depths or orders. The manuscript gives proofs for those passages. [Source comparison](scope.tex) · [Priority search](reviews/ap-priority-cmb.md) · [Analytic and normal operator audit](reviews/ap-analytic-cmb.md) · [Second normal operator audit](reviews/ap-normal-audit.md).
+
+The reports are independent internal agent checks. No outside review or priority certification has occurred. Coverage of older non-English publications and later work under alternative terminology is incomplete. We make no priority claim for the interval extension. Sharp numerical constants and the optimal size dependence in higher orders remain separate questions.
+
+Run from this directory with LaTeX, Python 3 and SymPy installed.
+
+```sh
+set -o pipefail
+latexmk -pdf -halt-on-error -outdir=/tmp/operator-moduli paper.tex
+python3 -B verify.py | diff -u checks.txt -
+bash formal/check.sh /path/to/mathlib4 | diff -u formal/receipt.txt -
+```

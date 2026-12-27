@@ -4,6 +4,14 @@
 
 For a result with a machine-checkable chain of deductions, start with **Odell's problem**. For a proposed sharp theorem with several applications, start with **polynomial domination**. For the difference between a best limiting constant and an attained one, start with **Little Grothendieck**. Priority judgments remain provisional. Independent reports in these directories are internal mathematical reviews. No specialist endorsement is implied.
 
+## Sharp operator moduli of continuity
+
+[Manuscript](../../Analysis/Aleksandrov-Peller-Sharp-Operator-Moduli-20261227/paper.pdf) · [Source](../../Analysis/Aleksandrov-Peller-Sharp-Operator-Moduli-20261227/paper.tex) · [Statements and significance](../../Analysis/Aleksandrov-Peller-Sharp-Operator-Moduli-20261227/README.md) · [Formal scope](../../Analysis/Aleksandrov-Peller-Sharp-Operator-Moduli-20261227/formal/README.md) · [Internal reviews](../../Analysis/Aleksandrov-Peller-Sharp-Operator-Moduli-20261227/reviews) · [Handoff](../../Analysis/Aleksandrov-Peller-Sharp-Operator-Moduli-20261227/HANDOFF.md)
+
+The strongest candidate from this part of the project answers the question in §9 of [Aleksandrov and Peller 2011](https://arxiv.org/abs/1104.3553v1). One scalar Lipschitz function attains operator change of order $h(1+\log\min(N,1/h))$ for matrices of size N with spectra in $[-1,1]$ at every perturbation scale $0<h\le1$. [The short proof](../../Analysis/Aleksandrov-Peller-Sharp-Operator-Moduli-20261227/tree.tex) uses a binary set with separation decreasing geometrically. The divided differences align the signs in an alternating sum of orthogonal projections. The manuscript gives sharp estimates for any prescribed modulus, higher differences and analytic functions on the disk. It also addresses the half-line question after Theorem 8.12 of the same paper and the single quasicommutator questions following (1.7) and (1.8) in [Aleksandrov and Peller 2012](https://arxiv.org/abs/1108.4637). These are proposed proofs. The alternating test in the Lipschitz case has a Lean proof for every finite depth.
+
+The companion [classification of functions acting between approximation classes](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/Composition/profile-preserve.tex) uses the operator modulus at the input rate and a separate scalar difference at the mean input rate. The [limiting seminorm test](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/Composition/universal-prescribed.tex) can have off-diagonal singular values decaying arbitrarily fast after the first two. [A continuously differentiable function](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/Composition/profile-separation.tex) preserves the scalar rate $1/(m+1)$ and induces a sharp double-logarithmic loss on matrices.
+
 ## A single test for the operator Lipschitz seminorm
 
 [Sharp composition laws](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/Composition/paper.pdf) · [Editable manuscript](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/Composition/paper.tex) · [Statements and scope](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/Composition/README.md) · [Internal audits](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/Composition/reviews) · [Partial Lean proof](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/Composition/formal/README.md)
@@ -93,7 +101,7 @@ as distinct $a,b$ tend to any one point of the set. Then one scalar Fréchet $C^
 
 ## Reproduce the record
 
-Work in a fresh checkout or extract the archive containing the four dated project trees. Run the following in the directory containing this guide. The recorded environment used Linux x86-64, Python 3.12.14 with SymPy 1.14.0, TeX Live with latexmk, Poppler pdftotext, Git, Bash and Lean 4.37.1. For the Lean part use a built mathlib4 checkout at [58f6e1a](https://github.com/leanprover-community/mathlib4/commit/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf) with the matching Lake dependencies. Put the release binaries on PATH for the standalone proofs.
+Work in a fresh checkout or extract the archive containing the five dated project trees. Run the following in the directory containing this guide. The recorded environment used Linux x86-64, Python 3.12.14 with SymPy 1.14.0, TeX Live with latexmk, Poppler pdftotext, Git, Bash and Lean 4.37.1. For the Lean part use a built mathlib4 checkout at [58f6e1a](https://github.com/leanprover-community/mathlib4/commit/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf) with the matching Lake dependencies. Put the release binaries on PATH for the standalone proofs.
 
 ```sh
 python3 reproduce.py --only papers
@@ -103,8 +111,8 @@ python3 reproduce.py --only lean --mathlib /path/to/mathlib4
 
 The [script](reproduce.py) also accepts `--mathlib /path/to/mathlib4` alone to run all three stages.
 
-1. Recompile 37 manuscripts in temporary output directories. Compare the complete text extracted with `pdftotext -layout` to the published PDFs. Byte identity of the PDFs is unnecessary. Matching text by itself cannot certify formulas or layout.
+1. Recompile 38 manuscripts in temporary output directories. Compare the complete text extracted with `pdftotext -layout` to the published PDFs. Byte identity of the PDFs is unnecessary. Matching text by itself cannot certify formulas or layout.
 2. Replay the listed computational tests, including the two finite-certificate scripts and independent cross-checks. Most compare transcripts verbatim. Three run with assertions and an exit-status check. Some additional exploratory programs have separate instructions in the local directories.
-3. Check all 23 Lean receipts, with 51 Lean files and 285 axiom reports. These counts include supporting results, repeated dependencies and conditional lemmas. Consult the formal README for the precise scope of each conclusion.
+3. Check all 24 Lean receipts, with 52 Lean files and 294 axiom reports. These counts include supporting results, repeated dependencies and conditional lemmas. Consult the formal README for the precise scope of each conclusion.
 
 To continue the mathematics, the [general endpoint](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/Constants/HANDOFF.md) and [degree dependence for real polynomials](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/HANDOFF.md) are particularly useful tests. The first asks how to retain coupled spectral data in a diffuse limit. The second asks whether a loss from summing over input sizes is intrinsic.
