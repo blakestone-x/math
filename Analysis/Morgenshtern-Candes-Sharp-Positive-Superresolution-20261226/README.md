@@ -2,6 +2,8 @@
 
 **26 December 2026 · proposed proofs for evaluation**
 
+**27 December 2026** · [Gaussian width and sharp entropy thresholds for Whitney extension](Moments/Rio/Whitney/README.md) · [44-page paper](Moments/Rio/Whitney/paper.pdf) · [Arbitrary-rank normal tensors and Banach-valued jets](Moments/Rio/Whitney/normal.tex)
+
 **27 December 2026** · [Cycle criterion for exact complex subquotients](Convex/Odell/Complex/Cycles/README.md) · [Theory and applications](Convex/Odell/Complex/Cycles/paper.pdf) · [All countable ordinal heights in complex dimension two](Convex/Odell/Complex/faces-hierarchy.tex) · [Independent arguments and continuation](Convex/Odell/Complex/Cycles/HANDOFF.md)
 
 **27 December 2026** · [Complex isometries and the sharp modulus threshold](Convex/Odell/Complex/README.md) · [48-page paper](Convex/Odell/Complex/paper.pdf) · [Simultaneous obstruction, audits and continuation](Convex/Odell/Complex/HANDOFF.md)
@@ -16,7 +18,7 @@
 
 [Convex approximation and the Hilbert obstruction](Convex/README.md) · [15-page manuscript](Convex/paper.pdf) · [Complete Lean proof of the counterexample](Convex/formal/README.md)
 
-[Whitney extension on Hilbert space and sharp dimension costs](Moments/Rio/Whitney/README.md) · [33-page manuscript](Moments/Rio/Whitney/paper.pdf) · [Lean verification of the iteration](Moments/Rio/Whitney/formal/README.md)
+[Whitney extension on Hilbert space and sharp dimension costs](Moments/Rio/Whitney/README.md) · [44-page manuscript](Moments/Rio/Whitney/paper.pdf) · [Lean verification of the iteration](Moments/Rio/Whitney/formal/README.md)
 
 [Multidimensional Rio inequality and sharp constants on the line](Moments/Rio/README.md) · [16-page manuscript](Moments/Rio/paper.pdf) · [Lean counterexample](Moments/Rio/formal/README.md)
 

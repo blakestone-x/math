@@ -121,3 +121,44 @@ if __name__ == "__main__":
     envelope_check()
     tail_check()
     kernel_check()
+
+
+def entropy_check():
+    # Two laws with identical first three moments and disjoint supports.
+    mu = {F(-1, 2): F(1, 2), F(1, 2): F(1, 2)}
+    nu = {-1: F(1, 8), 0: F(3, 4), 1: F(1, 8)}
+    moments = lambda law: [sum(p*x**k for x, p in law.items()) for k in range(5)]
+    a, b = moments(mu), moments(nu)
+    assert a[:4] == b[:4] and a[4] != b[4]
+    assert min(abs(x-y) for x in mu for y in nu) == F(1, 2)
+    print("Moment orders 0 to 3 agree, fourth moments", a[4], b[4])
+    # Check the quadratic minimum estimate with -16u^2.
+    for i in range(301):
+        for j in range(101):
+            assert 2*i*i-16*j*i >= i*i-64*j*j
+    print("30401 exact cutoff quadratic inequalities")
+    # For h=m-l the h-th power of the regularized scale is a supremum
+    # of weighted entropy values. Check the two dyadic comparisons,
+    # including lacunary jumps and all m,l through m=8.
+    rng = Random(258301)
+    n = 80
+    for trial in range(48):
+        width = [F(1)]
+        for i in range(n):
+            width.append(width[-1]*rng.choice([1, 1, 2, 3, 2**20]))
+        modulus = [F(1)]
+        for i in range(n):
+            modulus.append(modulus[-1]*rng.choice([F(1), F(3, 4), F(1, 2)]))
+        for h in range(1, 9):
+            z = [x**h for x in width]
+            cap = [m*x for m, x in zip(modulus, z)]
+            for i in range(n-1, -1, -1):
+                z[i] = max(z[i], z[i+1]/2)
+                cap[i] = max(cap[i], cap[i+1])
+                assert z[i] <= z[i+1] <= 2*z[i]
+                assert modulus[i]*z[i] <= cap[i]
+    print(48*n*8, "dyadic entropy and modulus comparisons")
+
+
+if __name__ == "__main__":
+    entropy_check()

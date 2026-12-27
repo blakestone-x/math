@@ -4,6 +4,8 @@
 
 [Manuscript](paper.pdf) · [Editable source](paper.tex) · [Literature comparison](prior.tex) · [Checks](verify.py) · [Lean counterexample](formal/README.md) · [Project index](../../README.md)
 
+**27 December 2026** · [Gaussian width and sharp entropy thresholds for Whitney extension](Whitney/README.md) · [44-page paper](Whitney/paper.pdf) · [Arbitrary-rank normal tensors and Banach-valued jets](Whitney/normal.tex)
+
 ## Question and status
 
 How far must probability mass travel if two distributions look similar to every sufficiently smooth measurement? Wasserstein distance measures the cost of moving the mass. Zolotarev distance measures how well a smooth test can distinguish the distributions. The order \(p\) sets both the penalty for long moves and the smoothness demanded of the test.
