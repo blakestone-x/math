@@ -1,3 +1,6 @@
 # FCFS shot-noise queues: length, delay, and factorial tail
 
 **Status:** independently internally audited; external priority provisional. Addresses the specified Poisson-arrival portions of Boxma–Mandjes Open Problems 2.12–2.13: exact stationary queue length, tagged waiting and sojourn distributions for arbitrary positive finite-mean service requirements, with explicit exponential-service sharp tail asymptotics. Prior workload identities are credited. **Conditional high-workload companion:** [proof](High-Workload.md), [audit A](High-Workload-Audit-A.md), [audit B](High-Workload-Audit-B.md). Exact conditional gamma/GEM clock for exponential service; sharp log–log-corrected Poisson approximation, and regularly varying service geometric limit independent of scaled workload. Both independently audited; not all light or heavy distributions. [Proof](Proof.md), [audit A](Audit-A.md), [audit B](Audit-B.md).
+
+
+**Lean finite queue mechanism:** [actual finite marked arrival theorem](Formal-FIFO/README.md), with unique valid residual state, strict suffix identity, real exponential defect events and tagged waiting/sojourn equivalence. Independent clean replay, 41 distinct standard-only declarations; stationary Poisson and asymptotic laws remain prose.

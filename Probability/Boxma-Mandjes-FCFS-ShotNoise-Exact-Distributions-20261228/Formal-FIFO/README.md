@@ -1,0 +1,5 @@
+# Lean verification of the deterministic FIFO mechanism
+
+Actual finite chronological positive requirements, real residual work, exp-decay shots and tagged events. `valid_state_iff` gives uniqueness of the independently specified valid FIFO residual state for a workload; `count_suffix_identity` is strict and handles ties; `finite_queue_defect_event` and `finite_tagged_events` derive the exact event inequalities from the real workload and marks. Arrival and no-arrival evolution and monotonicity are checked. The Poisson process, stationarity, Campbell integral and asymptotic distributions are established in prose only.
+
+Independent clean local replay: Lean 4.30.0-rc1 and pinned Mathlib dependencies, fresh proof objects, zero warnings or errors, 41 distinct declarations (82 total axiom reports), standard axioms only, no placeholders or introduced axioms. See [replay](replay.log). Reproduction: use the pinned prebuilt dependencies and Lean toolchain from `build.sh`, then `SHOT_FIFO_DEPS=/path/to/.lake/packages LEAN_BIN=/path/to/lean bash build.sh`.
