@@ -1,5 +1,7 @@
 # Hitting-time mixing of random almost-full cycles: a color-switching proof up to n−k=o(n/√log n)
 
+> **Priority correction (27 December 2026).** Chen Shang publicly announced the entire positive sublinear-omission case on October 15, 2026, including the actual stopping-time parity mixture, common-core initialization, averaged insertion and summed newly touched-label errors; Jiahe Shen's December 3 seminar announced a stronger result for all conjugacy classes with support 2≤k≤n−n/(log n)^α (0<α<1/2), covering the remaining k-cycle range together with Shang's announcement. See the [Columbia University Student Probability Seminar schedule](https://www.math.columbia.edu/~jshen/26fall.html), October 15 and December 3. Those two prior announcements jointly cover the full conjecture. This packet is an independent reconstruction, not a new resolution or claim of priority. The exact coefficient identity is retained as an alternative derivation; its novelty is not established. The seminar announcements describe results; we have not obtained their complete new manuscripts.
+
 Internally audited manuscript. External review and worldwide priority remain provisional. 
 
 ## 1. Primary source and theorem
