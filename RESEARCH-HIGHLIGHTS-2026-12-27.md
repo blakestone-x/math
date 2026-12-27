@@ -8,7 +8,14 @@ Sarvesh Kapre's [Dec. 26 revised preprint](https://sarveshkapre.com/papers/prefe
 
 ## New high-priority results
 
-- [Das–Santra PCF3 on chordal bipartite graphs](Graph-Theory/Das-Santra-Chordal-Bipartite-PCF3-NPCompleteness-20261228/README.md): exact NP-completeness and supplied 3/4 gap, completing the fixed-palette dichotomy with source results. Independently audited and 600-base replay passed; formalization pending.
+- [Graph sandwich CSP recognition is undecidable](Graph-Theory/Bodirsky-GuzmanPro-GraphSandwich-CSP-Undecidability-20261228/README.md): exact SODA2026 §10 answer even with finite point-determining forbidden graphs. Prior Braunfeld wheel cofinality plus effective finite blow-up closure, independent audits.
+- [S3 recognition](Geometry/Chepoi-S3-Finite-Convexity-Complexity-20261228/README.md): exact coNP-complete for general succinct hypergraph/Horn convexity input, not graph or general bounded-arity recognition; fixed-rank simplicial input has a complementary polynomial algorithm.
+
+- [Unified ignition–bistable slope phase diagram](Analysis/Alfaro-Ducrot-Faye-Exact-Propagation-Threshold-20261228/Unified-Two-Sided-Slope-Threshold.md): exact all ratios b/a≥0 in fixed dimensions with explicit global below-threshold bound and propagation property; three independent internal audits. This subsumes the endpoints below.
+- [Careless coupon collector, all homogeneous loss regimes](Probability/Cruciani-Dudeja-Careless-Coupon-Collector-All-Loss-Regimes-20261228/README.md): exact finite PGF factorization, all moments, sharp loglog n+logloglog n transition, and exact heterogeneous recurrent transform plus bounded-burden heavy/dust law; Long fixed-p and Kleiner static exposure/product prior credited.
+- [Fixed-dimensional rank-one Lyapunov optimization](Optimization/Altschuler-Parrilo-Rank-One-Lyapunov-Fixed-Dimension-20261228/README.md): exact support bounds and high-precision polynomial time without overlap conditioning, with planar five-support lower. Independently audited.
+
+- [Das–Santra PCF3 on chordal bipartite graphs](Graph-Theory/Das-Santra-Chordal-Bipartite-PCF3-NPCompleteness-20261228/README.md): exact NP-completeness and supplied 3/4 gap, completing the fixed-palette dichotomy with source results. Independently audited, 600-base replay passed, actual finite gadget equivalence and gap Lean-checked (66 declarations); chordal preservation remains prose.
 
 - [ADF exact ignition/bistable threshold coefficients](Analysis/Alfaro-Ducrot-Faye-Exact-Propagation-Threshold-20261228/README.md): all fixed dimensions, matching ignition coefficient 1/√a and cubic bistable 2/√a; source 2021 erratum and earlier half-bounds credited. Independent internal mathematical review passed.
 - [HMT critical random graph Laplacian spectrum](Probability/Heydenreich-Muller-Terveer-Critical-ER-Laplacian-IDS-20261228/README.md): integrated critical spectral law E/6, heat trace and finite-component crossover; prior physical exponent prediction credited. Dual audit passed.

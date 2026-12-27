@@ -1,0 +1,3 @@
+# Lean-checked actual nine-role PCF3 reduction and 3/4 gap
+
+Full finite actual graph gadget, proper conflict-free coloring defined via exact unique-neighbor witnesses, both implications PCF3 iff efficient domination of no-isolate bipartite input, explicit PCF4, no PCF2 for nonempty input, actual bipartition. Fresh author and root replay pass 66 distinct local declarations using standard Lean axioms or fewer; no placeholders. Chordal-bipartite preservation, isolate removal, NP-hardness and complexity classification remain analytical here. Run `LEAN_BIN=lean PCF_GADGET_DEPS=/path/to/pinned/.lake/packages bash build.sh` with the pinned built packages. [Source](PCFGadget.lean) · [checker](Check.lean) · [replay](replay.log).

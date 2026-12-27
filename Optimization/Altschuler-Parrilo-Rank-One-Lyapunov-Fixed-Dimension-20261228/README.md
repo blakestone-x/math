@@ -1,0 +1,3 @@
+# Fixed-dimensional rank-one Lyapunov optimization
+
+**Status:** independently internally audited; external priority provisional. Exact optimal support is bounded by D=d(d+1)/2 in the symmetric case and D(D+1)/2 in general; fixed-dimensional rational inputs admit additive optimization polynomial in input and precision bits without overlap conditioning. Gaussian kernel strict positivity and tensor swap positive index are the proof mechanism. In the plane, five nonsymmetric matrices can be necessary even with rational inputs; upper bound six. This complements the source's variable-dimension hardness, not its higher-rank question. [Proof](Proof.md) · [audit A](Audit-A.md) · [audit B](Audit-B.md) · [planar lower](Planar-Five-Point.md).

@@ -1,0 +1,3 @@
+# Root independent mathematical audit
+
+PASS exact 13,368-byte manuscript. Minimum support yields strict conditional positive definiteness by a constant feasible chord contradiction; the diagonally scaled Gaussian kernel is strictly PD for distinct Euclidean points. Symmetric tensor square rank and arbitrary swap-form positive index yield D and D(D+1)/2 respectively. Exact rational factorization, zero-overlap handling, controlled log series and stationary systems on enumerated faces give polynomial bit-precision algorithm even singular ties or tiny overlap. This does not decide exact transcendental sign, higher rank, or variable dimension. The fixed-dimension result complements source variable-dimension hardness; Schoenberg and exact quadratic formula credited.

@@ -1,0 +1,3 @@
+# Root independent mathematical audit
+
+PASS on 10,033-byte proof with required complexity-class logic editorial: NP≠coNP, not P≠NP, is the correct condition. Semispace certificate for non-S3 is polynomial under explicit closure. The SAT reduction's anchors and literal incompatibility, clause twin multiplicity and large marker forbidden edge force exactly the desired absent-marker both-anchor facets when SAT; in UNSAT both-anchor facets meet markers ≥2, every facet complement and every possible free-face complement are independent. Deleting an anchor from a both-anchor facet permits a distinct one-anchor facet. Thus coNP-complete for succinct explicit minimal-nonface/Horn encoding; graph/fixed arity general Horn not claimed. No published erratum claim.

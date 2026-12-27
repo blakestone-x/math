@@ -1,0 +1,3 @@
+# Recognizing graph sandwich problems that are CSPs is undecidable
+
+**Status:** independently internally audited; external priority provisional. Resolves Bodirsky–Guzmán-Pro SODA2026 §10 question in the negative, even for finite forbidden lists consisting only of point-determining graphs. New effective blow-up closure preserves joint embedding on Braunfeld's cofinal wheel classes; source structural equivalence and classical tiling hardness credited. Co-r.e.-completeness follows with Berger's classical completeness. [Proof](Proof.md) · [audit A](Audit-A.md) · [audit B](Audit-B.md). No claim about the separate tractability meta-question.
