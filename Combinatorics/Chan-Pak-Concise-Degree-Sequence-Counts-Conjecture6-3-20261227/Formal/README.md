@@ -1,0 +1,5 @@
+# Actual labeled degree-sequence counts in Lean 4
+
+The module proves actual `all_positive_degree_counts` via a finite Mathlib simple graph (labeled vertex set) and binary-margin construction; `conditional_degree_concise` proves the explicit logarithmic-polylogarithmic size bound conditional on the prior Kravitz–Sah prime quotient estimate. Actual binary-table row hole/column swap bijections, Ferrers-prefix invariant, block multiplication, forced split partition and actual graph degree count equality are formalized. The numerical KS theorem is a stated external prior premise, not itself formalized; no general nonbinary contingency or unlabeled graph claim.
+
+Independent fresh combined replay compiled exact BicircularPath dependency and FerrersCounts and standalone Check. 151 distinct axiom reports (87 dependency and 64 Ferrers) with standard-only or axiom-free declarations. Exact BicircularPath source copied byte-for-byte from [the earlier formal packet](../../Chan-Pak-Bicircular-Bases-Concise-Conjecture6-1-20261227/Formal/BicircularPath.lean) to allow reproducible standalone builds. Public clean-checkout CI pending; pinned dependencies and wrapper supplied.
