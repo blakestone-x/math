@@ -1,0 +1,5 @@
+# Deterministic planar proximity structures at the same presorted expected time bound
+
+**Status:** Two independent internal cold mathematical/source audits and director review passed; research priority provisional. For two coordinate-presorted input arrays with their matching permutation, deterministic worst-case O(n√log n) Real RAM construction of the source compressed quadtree and cited linear-reduction proximity structures. This addresses the ESA2026 derandomization question at the random bound, not a faster bound or bit complexity. Capped smaller-side search amortizes O(n loglog n) range extrema; prior packed BP range structure/deterministic dictionary credited. The corrected half-open boundary convention is explicit: keep ordinary child if source's literal closed compressed child is undefined; exact literal definition where it is defined. Slower deterministic O(n log n/loglog n) rank-select route includes KD median corollary.
+
+[Proof](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md)
