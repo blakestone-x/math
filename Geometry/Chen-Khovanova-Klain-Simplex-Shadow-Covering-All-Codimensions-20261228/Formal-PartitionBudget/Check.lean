@@ -1,0 +1,92 @@
+import SimplexPartition
+
+#check SimplexPartition.zeroSum
+#print axioms SimplexPartition.zeroSum
+#check SimplexPartition.translatedFits
+#print axioms SimplexPartition.translatedFits
+#check SimplexPartition.assignmentValue
+#print axioms SimplexPartition.assignmentValue
+#check SimplexPartition.coordinateMin
+#print axioms SimplexPartition.coordinateMin
+#check SimplexPartition.max_assignment
+#print axioms SimplexPartition.max_assignment
+#check SimplexPartition.assignment_le_max
+#print axioms SimplexPartition.assignment_le_max
+#check SimplexPartition.translation_iff_assignment
+#print axioms SimplexPartition.translation_iff_assignment
+#check SimplexPartition.fiber
+#print axioms SimplexPartition.fiber
+#check SimplexPartition.subsetValue
+#print axioms SimplexPartition.subsetValue
+#check SimplexPartition.assignment_fibers
+#print axioms SimplexPartition.assignment_fibers
+#check SimplexPartition.support
+#print axioms SimplexPartition.support
+#check SimplexPartition.support_attained
+#print axioms SimplexPartition.support_attained
+#check SimplexPartition.support_upper
+#print axioms SimplexPartition.support_upper
+#check SimplexPartition.fitsTuples
+#print axioms SimplexPartition.fitsTuples
+#check SimplexPartition.allFiberTests
+#print axioms SimplexPartition.allFiberTests
+#check SimplexPartition.tuple_partition_iff
+#print axioms SimplexPartition.tuple_partition_iff
+#check SimplexPartition.image_lt_of_not_surj
+#print axioms SimplexPartition.image_lt_of_not_surj
+#check SimplexPartition.split_label
+#print axioms SimplexPartition.split_label
+#check SimplexPartition.refine_surjective
+#print axioms SimplexPartition.refine_surjective
+#check SimplexPartition.surjTests
+#print axioms SimplexPartition.surjTests
+#check SimplexPartition.surj_partition_iff
+#print axioms SimplexPartition.surj_partition_iff
+#check SimplexPartition.fiber_sum
+#print axioms SimplexPartition.fiber_sum
+#check SimplexPartition.fiber_positive
+#print axioms SimplexPartition.fiber_positive
+#check SimplexPartition.fiber_bound
+#print axioms SimplexPartition.fiber_bound
+#check SimplexPartition.sizes_realized
+#print axioms SimplexPartition.sizes_realized
+#check SimplexPartition.sizeBudget
+#print axioms SimplexPartition.sizeBudget
+#check SimplexPartition.size_budget_iff
+#print axioms SimplexPartition.size_budget_iff
+#check SimplexPartition.symmetric_partition_budget
+#print axioms SimplexPartition.symmetric_partition_budget
+#check SimplexPartition.budgetPolytope
+#print axioms SimplexPartition.budgetPolytope
+#check SimplexPartition.budget_polytope_feasible
+#print axioms SimplexPartition.budget_polytope_feasible
+#check SimplexPartition.affineBudget
+#print axioms SimplexPartition.affineBudget
+#check SimplexPartition.affine_budget_sum
+#print axioms SimplexPartition.affine_budget_sum
+#check SimplexPartition.affine_budget_feasible
+#print axioms SimplexPartition.affine_budget_feasible
+#check SimplexPartition.counts_realized
+#print axioms SimplexPartition.counts_realized
+#check SimplexPartition.weighted_fibers
+#print axioms SimplexPartition.weighted_fibers
+#check SimplexPartition.multiplicityBudget
+#print axioms SimplexPartition.multiplicityBudget
+#check SimplexPartition.size_multiplicity_iff
+#print axioms SimplexPartition.size_multiplicity_iff
+#check SimplexPartition.actual_multiplicity_budget
+#print axioms SimplexPartition.actual_multiplicity_budget
+#check SimplexPartition.budgetPolytope_contains
+#print axioms SimplexPartition.budgetPolytope_contains
+#check SimplexPartition.budgetPolytope_nonempty
+#print axioms SimplexPartition.budgetPolytope_nonempty
+#check SimplexPartition.budgetPolytope_coordinate_bounds
+#print axioms SimplexPartition.budgetPolytope_coordinate_bounds
+#check SimplexPartition.budgetPolytope_closed
+#print axioms SimplexPartition.budgetPolytope_closed
+#check SimplexPartition.budgetPolytope_compact
+#print axioms SimplexPartition.budgetPolytope_compact
+#check SimplexPartition.budgetPolytope_convex
+#print axioms SimplexPartition.budgetPolytope_convex
+#check SimplexPartition.multiplicity_polytope_feasible
+#print axioms SimplexPartition.multiplicity_polytope_feasible
