@@ -1,5 +1,20 @@
 # Selected research highlights — 27 December 2026 UTC
 
+## Selected high-value results for review
+
+Review priority is provisional, based on exact source scope and independent internal verification, not confirmed novelty or external acceptance.
+
+1. [Six-point Euclidean MST ratio conjecture counterexample](Geometry/Dumitrescu-Pach-Toth-SixPoint-MST-Ratio-Counterexample-20261228/): first unresolved cardinality, exact small-grid points and two independent integer certificate strategies; [actual Lean finite counterexample](Geometry/Dumitrescu-Pach-Toth-SixPoint-MST-Ratio-Counterexample-20261228/Formal-SixPointMST/) replayed, all partitions.
+2. [Optimal degree-four high-girth bipartite Matching Cut hardness](Graph-Theory/Feghali-Lucke-Paulusma-Ries-MatchingCut-DegreeFour-HighGirth-20261228/): strengthens degree60 prior to the known optimal threshold.
+3. [Random-line strict explosion and critical phase; constant-speed functional scaling](Probability/Deuschel-EladAltman-Degenerate-Line-Explosion-20261228/): exact lifetime criterion for genuine regular variation, full strict source conjecture, and independent FIN-clock sum scaling. Broader non-RV critical and variable-speed scaling remain open.
+4. [Directional segment fractional chromatic and Hall-ratio binding](Graph-Theory/Duraj-Directional-Segment-Fractional-Hall-Binding-20261228/): both corrected published questions answered, all slope and clique counts, finite nested-lane Lean component.
+5. [All prescribed-dimension fixed-alphabet linear code equivalence counts](Coding-Theory/Li-Wang-Zhou-Random-Code-Rigidity-Critical-Window-20261228/): all three counts, sharp critical stabilizer law and actual finite weighted occupancy Lean identities. Prior near-balanced theorem credited.
+6. [Crossing genus polynomial upper bound](Graph-Theory/Paul-Salazar-Weinberger-Crossing-Genus-FourPower-20261228/Polynomial-Cubic-Upper-Bound.md): stronger than the source's exponential upper question; lower bound unresolved.
+7. [Radial flight exact optimal-index endpoints](Probability/Vahabi-Radial-Levy-Flight-First-Exit-Optimal-Index-20261228/): uniform discrete geometric transition; intermediate regime open.
+8. [Signed Dirichlet Lotka–Volterra full synchronized phase](PDE/Huang-Li-Shi-Dirichlet-Lotka-Volterra-Global-Phase-20261228/) and [k-Hessian Pólya bound strict gap](PDE/Masiello-Salerno-kHessian-Polya-Strict-Gap-20261228/): prior mechanisms credited, exact scoped advances.
+
+The detailed chronological catalog follows.
+
 This is a curated review queue (not an exhaustive list or count of original resolutions), ordered by strength of the result, mathematical breadth, source significance, and current internal evidence. These are AI-assisted research manuscripts; none is represented here as accepted external peer review. Priority is provisional. See each linked packet for exact scope and prior-work credits. A formal component is marked separately from the analytical proof.
 
 ## Independent external attribution
@@ -235,3 +250,12 @@ Latest independently audited checkpoint before this update: [786f780](https://gi
 - [Actual finite nested-lane weighted graph Lean12](Graph-Theory/Duraj-Directional-Segment-Fractional-Hall-Binding-20261228/Formal-NestedLanes/), exact weighted independence/clique bound, separately independently replayed. Geometry and fractional LP remain prose.
 
 - **Full regularly varying line-model almost-sure lifetime classification:** [exact necessary and sufficient integral criterion](Probability/Deuschel-EladAltman-Degenerate-Line-Explosion-20261228/Full-Regularly-Varying-Almost-Sure-Lifetime.md). Finite mean iff a.s. explosion; divergent mean iff a.s. conservativeness proved via reversible kernel two-time correlations, PZ and quenched coalescence/ergodicity. Strict source conjecture under entire log-exponent assumptions separately proved; arbitrary non-RV critical boundary not claimed. Both cold audits.
+
+- **Dumitrescu–Pach–Tóth Conjecture 1:** [exact six-point counterexample](Geometry/Dumitrescu-Pach-Toth-SixPoint-MST-Ratio-Counterexample-20261228/), all 31 nontrivial unordered bipartitions, strict radical gap. Two independent cold checks and exhaustive independent Prüfer replay. Source n≥12 theorem remains valid, n7–11 unresolved.
+- **Deuschel–Elad Altman constant-speed fully degenerate scaling:** [full independent FIN-clock sum functional limit](Probability/Deuschel-EladAltman-Degenerate-Line-Explosion-20261228/Constant-Speed-Full-Functional-Limit.md) under genuine RV, equal/unequal and original annealed vs environment-rescaled quenched distinctions; no original variable-speed singular limit claim. Two independent audits. [Actual PZ/finite resistance Lean12](Probability/Deuschel-EladAltman-Degenerate-Line-Explosion-20261228/Formal-TrapLifetime/), separate replay, not full theorem formal.
+
+- **Matching Cut:** [optimal degree-four NP-completeness on connected bipartite graphs of every fixed girth](Graph-Theory/Feghali-Lucke-Paulusma-Ries-MatchingCut-DegreeFour-HighGirth-20261228/), strengthening known degree60, degree3 poly prior. Robust immune regular core via exact entropy and constant ports. Two independent cold audits, no first high-girth hardness claim.
+
+- **Radial Lévy flights:** [uniform small-index discrete first-exit geometric approximation, all joint large-domain phases, optimal-index endpoints for sufficiently small and large fixed domains](Probability/Vahabi-Radial-Levy-Flight-First-Exit-Optimal-Index-20261228/). Intermediate interior optimizer open, actual signed radial jump model, prior fixed-index scaling credited. Two cold independent audits.
+
+- [Actual six-point Euclidean MST Lean36](Geometry/Dumitrescu-Pach-Toth-SixPoint-MST-Ratio-Counterexample-20261228/Formal-SixPointMST/), minimum existence and ratio at most 11449/11491<1 for every nontrivial bipartition. Independent fresh module/importer replay with standard axioms only or none. Exact maximizer/robustness prose.

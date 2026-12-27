@@ -11,3 +11,9 @@
 ## General regular variation
 
 [Sharp mean-lifetime integral criterion](Regularly-Varying-Mean-Lifetime-Criterion.md) including exact critical logarithmic threshold and all positive clock-count moments; both independent audits [A](RV-Mean-Audit-A.md) and [B](RV-Mean-Audit-B.md). Editorial correction includes tail amplitude C in the α=1 exact log prefactors. This specific proof is for finite mean; no nonexplosion inference from divergent expectation. [Full almost-sure criterion for all regularly varying conductances](Full-Regularly-Varying-Almost-Sure-Lifetime.md), using uniform heat-kernel inverse-volume moments and quenched coupling, now proves finite mean iff almost-sure explosion; otherwise almost-sure conservativeness. Both cold audits [A](Full-RV-Phase-Audit-A.md) and [B](Full-RV-Phase-Audit-B.md). The broader source's H2 log-exponent assumption need not imply regular variation; its arbitrary non-RV critical boundary is not classified.
+
+## Full constant-speed functional scaling
+
+[Joint independent FIN-clock sum limit](Constant-Speed-Full-Functional-Limit.md) for genuine regular variation or finite means: simultaneous equal/unequal heavy indices, all scale-weight subsequences, precise annealed and environment-rescaled quenched scope. Exact source per-neighbor rates total 2; CSRW remains conservative even in explosive variable-speed regimes. Both cold independent [audit A](CSRW-Audit-A.md) and [audit B](CSRW-Audit-B.md). No claim variable-speed singular scaling or arbitrary non-RV tail convergence.
+
+[Actual TrapLifetime Lean12](Formal-TrapLifetime/) formalizes genuine PZ/positive unbounded cutoff and finite resistance/time-change algebra; full process theorems remain prose.
