@@ -1,0 +1,3 @@
+# Strong NP-hardness of farthest Earth Mover's Distance in growing Euclidean dimension
+
+**Status:** independently internally audited, external priority provisional. FWCG2025 Q9 asks Euclidean complexity without dimension specified. Strong NP-completeness for a syntactically restricted binary-coordinate, two integer-distance class in input-dependent dimension; no FPTAS unless P=NP. General variable-d NP-hardness, no fixed d≥2 claim or unrestricted sum-of-square-roots membership in NP. The graph-metric two-distance matching reduction is explicitly credited to Fabila-Monroy et al. arXiv2612.12351v1 §3 Thm3.1; only distinct contribution is the exact binary Euclidean lift. [Proof](Proof.md) · [audit A](Audit-A.md) · [audit B](Audit-B.md).
