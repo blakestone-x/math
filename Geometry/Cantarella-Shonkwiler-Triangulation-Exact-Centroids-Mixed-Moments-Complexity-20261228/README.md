@@ -1,0 +1,5 @@
+# Polygon triangulation centroids, all mixed moments and exact computational complexity
+
+All strict polygon edge lengths: explicit coordinate marginal and centroid box-spline formulas (classical chord-density prior credited). Exact mixed moments for arbitrary triangulations by tree convolution; polynomial arithmetic/bit complexity for equilateral lengths and common rational cap, with moment degree measured by its value. Conversely arbitrary binary-encoded integer edge lengths: exact fan polytope volume, single designated last chord mean (n≥4) and full centroid FP^#P-complete under polynomial-time Turing reductions, using signed subset-sum spline jumps and absolute mass recovered from split means. Classical general convex-volume, centroid hardness, and chord densities credited; no approximation hardness or claim equilateral case hard. Two independent internal mathematical audits per manuscript; priority provisional.
+
+[All mixed moments](mixed-moments.md) · [Audit A](mixed-audit-a.md) · [Audit B](mixed-audit-b.md) · [Exact complexity](complexity.md) · [Audit A](complexity-audit-a.md) · [Audit B](complexity-audit-b.md).
