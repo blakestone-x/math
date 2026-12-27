@@ -1,0 +1,45 @@
+# An almost sure Weyl law for subcritical Liouville quantum gravity
+
+**27 December 2026 · Proposed solution of [Berestycki's Problem 4.5](https://arxiv.org/pdf/2512.02538v1#page=21)**
+
+[Manuscript](paper.pdf) · [Editable source](paper.tex) · [Renewal and full proof audit](reviews/renewal-audit.md) · [Conditional independence audit](reviews/condition-audit.md) · [Prior literature](reviews/priority.md) · [Handoff](HANDOFF.md)
+
+## What changes
+
+Imagine a drum with a wildly uneven distribution of mass. Its natural frequencies depend on where the mass lies. Here the distribution is produced by the two-dimensional Gaussian free field. The question is how many vibration modes have eigenvalue below a high threshold. Berestycki and Wong determined the leading coefficient and proved convergence in probability. For any one sufficiently high threshold, the chance of a large relative error is small. This leaves open whether, for a single randomly sampled drum, large relative errors recur infinitely often as the threshold rises.
+
+Our proposed answer rules this out and gives a rate. Fix $0<\gamma<2$ and a bounded simply connected planar domain $D$. Let $\mu$ be the Liouville measure of the zero boundary field, using the circle average convention of [Berestycki and Wong](https://arxiv.org/abs/2307.05407v3). Use standard Brownian time with generator $\Delta/2$. Let $N(\lambda)$ count the Dirichlet eigenvalues of Liouville Brownian motion up to $\lambda$, with multiplicities.
+
+**Theorem 1.** For some deterministic $\delta(\gamma)>0$, almost surely,
+
+$$ N(\lambda)=\frac{\lambda\mu(D)}{\pi(2-\gamma^2/2)}+O(\lambda^{1-\delta}) \qquad(\lambda\to\infty). $$
+
+This holds through all real energies, with the same order of error in mean absolute value. The almost sure constant may depend on the field. The exceptional null set may depend on the domain and parameter. There is no boundary smoothness hypothesis.
+
+**Theorem 3.** The spatial version counts the mass of the spectral projector on squares of side comparable to $\lambda^{-r}$ for some $r>0$. The sum of the absolute errors over those squares admits a power saving. It therefore controls all unions of the squares on one event, including unions selected after seeing the random surface. Eigenfunctions enter through a spectral average. The question about individual eigenfunctions in Problem 4.15 is separate.
+
+## How the proof works
+
+[Section 1.4 of Berestycki and Wong](https://arxiv.org/pdf/2307.05407v3#page=12) describes two obstacles to using renewal theory. The scales are strongly dependent and one would need quantitative control of cutting the domain. The following steps address them.
+
+1. Use the [Green operator](tools.tex) of ordinary Brownian motion on the random mass space. Cutting a square into four introduces a positive correction whose kernel is the covariance of a harmonic field divided by $\pi$. Its trace is an integral of a log ratio of conformal radii. Projecting harmonic functions onto finitely many samples also controls its spectral tail.
+2. Take expectations for the field of exact logarithmic covariance on a square. The [renewal equation](renewal.tex) uses the distribution on each subsquare separately. The mean contribution of the cuts, integrated in the spectral variable with weight $\lambda^{-2}$, is exactly $(\log 2)/\pi$. Dividing by the Gaussian renewal drift $(2-\gamma^2/2)\log 2$ gives the known Weyl constant.
+3. Use [larger disks around small squares](cells.tex). Group the disks so they are disjoint in each group. The Markov property and a small harmonic correction recover independent copies of the square problem conditional on the weights in that group. Moments slightly above one suffice. [Transfer](transfer.tex) back to the domain, including the uncovered part, then pass to almost sure convergence.
+4. For the [spatial law](consequences.tex), vary the speed measure by arbitrary bounded factors near one on a coarser grid. A finite-dimensional log determinant on the spectral subspace converts the uniform count estimate into an estimate on the eigenfunction densities.
+
+
+## Verification and limits
+
+This is a proof for specialist review. Two internal reviewers independently checked the main argument. The [priority report](reviews/priority.md) discusses the apparent discrepancy on pp. 2–3 of [Berestycki–Klein](https://arxiv.org/abs/2606.26958v1) and the deterministic precedent of [Endo](https://arxiv.org/abs/2612.13162v1). The earlier coefficient, the convergence in probability, renewal ideas in fractal geometry and the use of harmonic approximation all have precedents. We have no external review or priority certification.
+
+The exponent is not optimized. This theorem does not give a central limit theorem, the optimal order of the second term, the critical case $\gamma=2$ or a regularized determinant at zero. The probabilistic and analytic proof is on paper.
+
+From this directory, with LaTeX and Python with SymPy installed, run
+
+```sh
+set -o pipefail
+latexmk -pdf -halt-on-error -outdir=/tmp/lqg-weyl paper.tex
+python3 -B verify.py | diff -u checks.txt -
+```
+
+The [symbolic check](verify.py) supplies explicit choices for the moment and scale inequalities. It divides out endpoint powers and expands the remaining polynomials in the Bernstein basis on the unit interval. Every coefficient is strictly positive. The [receipt](checks.txt) records minimum coefficients. This verifies one piece of bookkeeping throughout the open parameter range. No numerical experiment is used as proof of a spectral limit.

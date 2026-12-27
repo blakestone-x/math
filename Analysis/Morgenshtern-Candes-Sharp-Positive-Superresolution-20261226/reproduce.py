@@ -1,4 +1,4 @@
-"""Rebuild the five dated research trees and compare the recorded outputs."""
+"""Rebuild the six dated research trees and compare the recorded outputs."""
 import argparse
 import difflib
 import subprocess
@@ -12,7 +12,8 @@ DR = ROOT / "Probability/Derrida-Retaux-Critical-Profile-and-Free-Energy-2026122
 LEVY = ROOT / "Probability/Symmetric-Levy-Flight-Extrema-and-Stable-Bridge-Decomposition-20261226"
 HEAT = ROOT / "Analysis/Renyi-Heat-Concavity-and-Fourier-Variance-20261226"
 MODULI = ROOT / "Analysis/Aleksandrov-Peller-Sharp-Operator-Moduli-20261227"
-TREES = (HERE, DR, LEVY, HEAT, MODULI)
+LIOUVILLE = ROOT / "Probability/Berestycki-Almost-Sure-Liouville-Weyl-Law-20261227"
+TREES = (HERE, DR, LEVY, HEAT, MODULI, LIOUVILLE)
 POSITIVITY = HERE / "Convex/Odell/Complex/Positive"
 TENSOR = POSITIVITY / "Daugavet/Powers"
 
@@ -44,8 +45,8 @@ def identical(path, expected, actual):
 
 def manuscripts():
     sources = list(paths("paper.tex"))
-    if len(sources) != 41 or {s.with_suffix(".pdf") for s in sources} != set(paths("paper.pdf")):
-        raise SystemExit("Expected 41 source and PDF pairs")
+    if len(sources) != 42 or {s.with_suffix(".pdf") for s in sources} != set(paths("paper.pdf")):
+        raise SystemExit("Expected 42 source and PDF pairs")
     for tex in sources:
         base = tex.parent
         with tempfile.TemporaryDirectory() as out:
