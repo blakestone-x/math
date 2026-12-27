@@ -7,3 +7,7 @@ Answers the all-field intersection question from Ehrenborg–Hetyei–Readdy (20
 ## Lean recognizable-series core
 
 [Actual source substitution, dimension-doubling decoder and finite membership test](Formal-CDResidual/README.md). Fresh independent module/importer replay, 89 declarations checked twice, standard axioms only. Classical rational-recognizable equivalence and source poset application remain prose.
+
+## Spectral invariants
+
+[Adjacency similarity counterexamples for Eulerianness and shellability](spectral.md) · [Audit A](spectral-audit-a.md) · [Audit B](spectral-audit-b.md). Source Eulerian matrix and doubling framework explicitly credited; distinct similar partner and shellability construction. No claim that spectra never convey information.
