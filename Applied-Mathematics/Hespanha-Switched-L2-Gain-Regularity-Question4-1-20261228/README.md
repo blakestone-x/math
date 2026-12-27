@@ -1,0 +1,5 @@
+# Switched L² gain regularity: discontinuity and nonconvexity
+
+**Status:** two independent internal mathematical/source audits. Hespanha Problem4.1 Q3 extended-real continuity and universal convexity fail. The exact dwell-time gain step is infinite below a critical value and one at/above it (not a finite-to-finite jump). The separate finite-valued example has all mode matrices Hurwitz, uniform exponential stability even fast switching, each mode minimal, rational two-state scalar I/O, and nonconvex gain. Uniform exponential stability gives local Lipschitz regularity at positive dwell. Prior Chitour–Mason–Sigalotti right-continuity and hidden instability example credited. No device/control deployment claim. Priority provisional.
+
+[Exact gain step](Exact-Dwell-Time-Step-and-Stable-Lipschitz.md) · [Finite nonconvexity](Finite-Nonconvexity-Minimal-Modes.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md) · [Source book](https://dcn.nat.fau.eu/wp-content/uploads/UnsolvedProblems_-BlondelMegretski_2004.pdf).
