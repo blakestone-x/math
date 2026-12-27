@@ -1,0 +1,44 @@
+import StructuralMarkovFour
+
+#check StructuralMarkovFour.deterministic_factor
+#print axioms StructuralMarkovFour.deterministic_factor
+#check StructuralMarkovFour.completeness_parallelogram
+#print axioms StructuralMarkovFour.completeness_parallelogram
+#check StructuralMarkovFour.p_pos
+#print axioms StructuralMarkovFour.p_pos
+#check StructuralMarkovFour.p_sum
+#print axioms StructuralMarkovFour.p_sum
+#check StructuralMarkovFour.p_identity_fails
+#print axioms StructuralMarkovFour.p_identity_fails
+#check StructuralMarkovFour.exponential_obstruction
+#print axioms StructuralMarkovFour.exponential_obstruction
+#check StructuralMarkovFour.samePiece_trans
+#print axioms StructuralMarkovFour.samePiece_trans
+#check StructuralMarkovFour.samePiece_symm
+#print axioms StructuralMarkovFour.samePiece_symm
+#check StructuralMarkovFour.samePiece_refl
+#print axioms StructuralMarkovFour.samePiece_refl
+#check StructuralMarkovFour.meta_support
+#print axioms StructuralMarkovFour.meta_support
+#check StructuralMarkovFour.constant_leftEvent
+#print axioms StructuralMarkovFour.constant_leftEvent
+#check StructuralMarkovFour.constant_rightEvent
+#print axioms StructuralMarkovFour.constant_rightEvent
+#check StructuralMarkovFour.joint_alt
+#print axioms StructuralMarkovFour.joint_alt
+#check StructuralMarkovFour.conditional_independence
+#print axioms StructuralMarkovFour.conditional_independence
+#check StructuralMarkovFour.masks_cover_all_subsets
+#print axioms StructuralMarkovFour.masks_cover_all_subsets
+#check StructuralMarkovFour.adjacency_symmetric
+#print axioms StructuralMarkovFour.adjacency_symmetric
+#check StructuralMarkovFour.adjacency_loopless
+#print axioms StructuralMarkovFour.adjacency_loopless
+#check StructuralMarkovFour.no_induced_four_cycle
+#print axioms StructuralMarkovFour.no_induced_four_cycle
+#check StructuralMarkovFour.cliqueVector_parallelogram
+#print axioms StructuralMarkovFour.cliqueVector_parallelogram
+#check StructuralMarkovFour.source_clique_exponential_obstruction
+#print axioms StructuralMarkovFour.source_clique_exponential_obstruction
+#check StructuralMarkovFour.source_counterexample
+#print axioms StructuralMarkovFour.source_counterexample

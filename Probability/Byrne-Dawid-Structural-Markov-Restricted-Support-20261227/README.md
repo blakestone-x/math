@@ -8,3 +8,6 @@ Two independent internal mathematical/source audits passed on each of the undire
 
 
 [Directed minimality certificate](directed-minimum.md) · [Independent audit](directed-minimum-audit.md) · [Exact BigInt checker](directed-minimum-checker.js): four labels and four support classes are minimal; the independent enumeration and the root replay both pass.
+
+
+[Lean actual undirected four-graph counterexample](Formal-Undirected/README.md): 21 standard-only declarations independently replayed, including conditional independence and no restricted clique exponential representation. Directed checker remains separate.
