@@ -1,4 +1,4 @@
-import GaussianSine
+import GaussianSkewBound
 
 #check GaussianCayley.parts_add
 #print axioms GaussianCayley.parts_add
@@ -128,3 +128,81 @@ import GaussianSine
 #print axioms GaussianCayley.scaled_projection_kernel
 #check GaussianCayley.scaled_charpoly
 #print axioms GaussianCayley.scaled_charpoly
+#check GaussianCayley.phaseSign_sq
+#print axioms GaussianCayley.phaseSign_sq
+#check GaussianCayley.phaseSign_abs
+#print axioms GaussianCayley.phaseSign_abs
+#check GaussianCayley.phaseSign_pos
+#print axioms GaussianCayley.phaseSign_pos
+#check GaussianCayley.slope_order_det
+#print axioms GaussianCayley.slope_order_det
+#check GaussianCayley.bilinear_dot
+#print axioms GaussianCayley.bilinear_dot
+#check GaussianCayley.skew_entry
+#print axioms GaussianCayley.skew_entry
+#check GaussianCayley.bilinear_alternating
+#print axioms GaussianCayley.bilinear_alternating
+#check GaussianCayley.transitive_skew_transpose
+#print axioms GaussianCayley.transitive_skew_transpose
+#check GaussianCayley.ordered_bilinear_bound
+#print axioms GaussianCayley.ordered_bilinear_bound
+#check GaussianCayley.signed_order
+#print axioms GaussianCayley.signed_order
+#check GaussianCayley.signed_skew
+#print axioms GaussianCayley.signed_skew
+#check GaussianCayley.signed_entry_bound
+#print axioms GaussianCayley.signed_entry_bound
+#check GaussianCayley.signed_bilinear
+#print axioms GaussianCayley.signed_bilinear
+#check GaussianCayley.signed_norms
+#print axioms GaussianCayley.signed_norms
+#check GaussianCayley.phase_order_bilinear
+#print axioms GaussianCayley.phase_order_bilinear
+#check GaussianCayley.bilinear_inner
+#print axioms GaussianCayley.bilinear_inner
+#check GaussianCayley.arbitrary_bilinear_bound
+#print axioms GaussianCayley.arbitrary_bilinear_bound
+#check GaussianCayley.skew_operator_norm_le_transitive
+#print axioms GaussianCayley.skew_operator_norm_le_transitive
+#check GaussianCayley.complexSkew_entry
+#print axioms GaussianCayley.complexSkew_entry
+#check GaussianCayley.adjacent_row_difference
+#print axioms GaussianCayley.adjacent_row_difference
+#check GaussianCayley.end_row_sum
+#print axioms GaussianCayley.end_row_sum
+#check GaussianCayley.eigen_ratio_root
+#print axioms GaussianCayley.eigen_ratio_root
+#check GaussianCayley.negative_root_re_bound
+#print axioms GaussianCayley.negative_root_re_bound
+#check GaussianCayley.imaginary_ratio_bound
+#print axioms GaussianCayley.imaginary_ratio_bound
+#check GaussianCayley.hermitianSkew_isHermitian
+#print axioms GaussianCayley.hermitianSkew_isHermitian
+#check GaussianCayley.hermitian_eigen_bound
+#print axioms GaussianCayley.hermitian_eigen_bound
+#check GaussianCayley.cot_nonneg
+#print axioms GaussianCayley.cot_nonneg
+#check GaussianCayley.hermitian_norm_upper
+#print axioms GaussianCayley.hermitian_norm_upper
+#check GaussianCayley.complexSkew_norm_upper
+#print axioms GaussianCayley.complexSkew_norm_upper
+#check GaussianCayley.complexify_norm
+#print axioms GaussianCayley.complexify_norm
+#check GaussianCayley.complexSkew_mulVec
+#print axioms GaussianCayley.complexSkew_mulVec
+#check GaussianCayley.realSkew_norm_le_complex
+#print axioms GaussianCayley.realSkew_norm_le_complex
+#check GaussianCayley.transitive_norm_upper
+#print axioms GaussianCayley.transitive_norm_upper
+#check GaussianCayley.transitive_norm_exact
+#print axioms GaussianCayley.transitive_norm_exact
+#check GaussianCayley.skew_cotangent_bound
+#print axioms GaussianCayley.skew_cotangent_bound
+#check GaussianCayley.inverse_skew_sharp_realSchur
+#print axioms GaussianCayley.inverse_skew_sharp_realSchur
+#check GaussianCayley.root_ratio_eigenvector
+#print axioms GaussianCayley.root_ratio_eigenvector
+#check GaussianCayley.eigen_lambda_ne_neg_one
+#print axioms GaussianCayley.eigen_lambda_ne_neg_one
+#check GaussianCayley.transitive_eigenvalue_iff_root
+#print axioms GaussianCayley.transitive_eigenvalue_iff_root
