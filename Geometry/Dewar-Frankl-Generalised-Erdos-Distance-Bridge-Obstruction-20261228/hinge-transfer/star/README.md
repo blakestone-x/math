@@ -4,6 +4,14 @@
 
 The sharp pinned question [Erdős #604](https://www.erdosproblems.com/604) and the formula for all graphs on unrestricted planar sets remain open in these notes. Put $L=\log(2n)$. All logarithms are natural. Counts use distinct points and labeled edges.
 
+## Coupled residues and larger vector lists · 27 December 2026
+
+[Balanced projections](balanced-masks.md) gives a conditional bound $n^2/(\sqrt L\,(1+\log A)^C)$ up to constants in the Gaussian square with a single correlated set of permitted residues, where $A$ is the projection ratio in [the earlier estimate](../../pin-scales/correlated.md). The key is to average over projections that include the changed primes and omit singular primes. [Integer residues](rational-residues.md) supplies alternatives when the ratio grows. Both use the conditional box arguments.
+
+[Arbitrary paired primes](../../all-paired.md), [inert powers](../../split-inert-full.md), [widely separated blocks](separated-blocks.md), [a larger sieve](../../low-patterns.md) and [its logarithmic refinement](../../log-patterns.md) give direct results in the Gaussian model. Their restrictions are different. The first three impose a product across blocks. The latter two allow unrestricted cross-prime dependence under local size bounds.
+
+[Displacement lists for three or more bridges](reduction.md) gives the conditional graph bound under a list with exponent $B<3/2$ for three branching bridges and $B<1/2+1/(3(k-2))$ for $k\ge4$ bridges. The length-by-length test of §2 is more general in the first case. [Reproduce seven diagnostics](../../replay-residue-checks.py).
+
 ## Repeated vectors and arithmetic structure · 27 December 2026
 
 These are proof candidates. The graph and sharp pinned applications rely on the stated steps of [Price](https://hexagonmath.org/2612.03581v1), [Zou](https://www.proofforum.org/abs/PF:2026.000053) and earlier work in this project. The graph argument also assumes the dense drawing estimates.

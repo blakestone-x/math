@@ -1,5 +1,16 @@
 # Generalized Erdős distances and the role of bridges
 
+## Coupled prime restrictions and larger displacement lists · 27 December 2026
+
+Write $L=\log(2n)$. **The unrestricted strong pinned problem and the unrestricted graph formula remain open here.** These are proposed proofs for review.
+
+* [Arbitrary paired primes](all-paired.md) gives the sharp pinned sum $\gg n^2/\sqrt L$ on dense subsets of a Gaussian square restricted by independent blocks of one or two prime factors of $Q\le m^{1-\epsilon}$. The two primes in a pair have exponent one, with arbitrary joint allowed residues and no size comparison. [One split prime with inert powers](split-inert-full.md) and [widely separated blocks](hinge-transfer/star/separated-blocks.md) give further direct cases.
+* [Larger sieve](low-patterns.md) and [ordered summation](log-patterns.md) allow dependence across **all** primes with local row and column bounds. The latter allows a row times column size up to $Cp/(\log\log(3p))^{1+\rho}$ at the relevant split coordinates. The Gaussian proofs in these first two bullets need neither a general pinned theorem nor ordinary-distance compression.
+* [Balanced projections](hinge-transfer/star/balanced-masks.md) gives a conditional route to the sharp scale under the second-moment hypothesis of [correlated residues](pin-scales/correlated.md), with no energy restriction. [An alternative test](hinge-transfer/star/rational-residues.md) allows some strongly unbalanced projections. [Larger displacement lists](hinge-transfer/star/reduction.md) raises the sufficient exponent from $B<1/2$ to $B<3/2$ for three branching bridges when $O(nL^B)$ vectors cover almost all differences with a fixed log saving. These proofs use the Price and Zou inputs detailed in the notes.
+* [Full-rank projections](full-rank-pins.md) gives an elementary linear bound at **every pin** in certain sparse progressions. It also gives the full graph power with a prescribed root in that regime.
+
+Run [replay-residue-checks.py](replay-residue-checks.py) with Python 3.10 or later to compare seven finite diagnostics with the committed outputs. Finite checks cannot establish the asymptotic arguments.
+
 ## Repeated vectors, sparse grids and arbitrary translates · 27 December 2026
 
 [Main results](hinge-transfer/star/popular-vectors.md) · [Grid runs](hinge-transfer/star/grid-runs.md) · [One-sided residue test](hinge-transfer/star/cluster-lemma.md) · [Translate reduction](hinge-transfer/star/translated.md) · [Proof guide and checks](hinge-transfer/star/README.md)
