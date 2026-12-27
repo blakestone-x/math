@@ -2,6 +2,8 @@
 
 ## Selected high-value results for review
 
+**New:** [Exact grid distance-tuple asymptotic for EVERY fixed connected graph](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/Every-Fixed-Graph-Exact-Square-Grid-Law.md) with an independent alternative proof, no rigidity restriction. [Actual universal reciprocal feedback moment obstruction in Lean](Probability/Donnart-Simon-AR-Persistence-Positive-Moment-Counterexample-20261228/Formal-Reciprocal/) replayed. [Stochastic scalar homogenization all-dimension distribution phase](Analysis/Guo-Sprekeler-Tran-Periodic-Nondivergence-Homogenization-20261228/Stochastic-Point-Laws-and-Trace-One-Counterexample.md), basic rates prior and layered counterexample scope explicit.
+
 **New:** [Donnart–Simon positive AR persistence moment question refuted for every nonunit positive feedback](Probability/Donnart-Simon-AR-Persistence-Positive-Moment-Counterexample-20261228/), with concrete exact measure-level Lean witness. [Szász all finite exceptional sets, sharp logarithmic-logarithmic innovation moment threshold](Probability/Szasz-Locally-Perturbed-Heavy-Tail-Local-CLT-20261228/Sharp-LogLog-Innovation-Moment.md) and full local CLT. Prior overlap caveats retained.
 
 **New:** [Periodic elliptic homogenization: Questions 5.1 and 5.3, all scalar orbits](Analysis/Guo-Sprekeler-Tran-Periodic-Nondivergence-Homogenization-20261228/), with stronger harmonic-data obstruction and constructive diagonal response classification for Q5.2 (not cell-free).

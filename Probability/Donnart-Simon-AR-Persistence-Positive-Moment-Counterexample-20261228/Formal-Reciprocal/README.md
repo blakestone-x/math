@@ -1,0 +1,5 @@
+# Actual universal nonunit positive feedback moment obstruction in Lean 4
+
+`every_positive_nonunit` and `pair_obstruction` give explicit strict parameters for every β in (0,1) and rule out a common moment law for either reciprocal positive parameter, under a uniform 64-word latent marginal and bounded jitter. The actual real three-step recurrence, deterministic signs, finite-word counts, measure-level probability bounds and integrated nonnegative square moment contradictions are checked. Independent atomless smooth iid support construction and infinite Stieltjes coefficient expansion remain prose. Both actual source and standalone importer passed a fresh second local replay; all 33 printed axiom reports per file standard or fewer, no placeholders or new axioms. Clean public checkout CI not demonstrated. Pinned Lean/Mathlib via build script (`RECIPROCAL_PERSISTENCE_DEPS`, `LEAN_BIN`).
+
+[Proof](ReciprocalPersistence.lean) · [Check](Check.lean) · [Replay](replay.log) · [Source prose proof](../Proof.md).
