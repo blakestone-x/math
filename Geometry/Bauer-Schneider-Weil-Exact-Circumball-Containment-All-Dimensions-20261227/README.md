@@ -5,3 +5,5 @@ Candidate resolution of the missing explicit geometric probabilities highlighted
 [Proof](paper.md) · [Audit A](audit-a.md) · [Audit B](audit-b.md). Two independent internal mathematical and primary-source audits passed. Priority provisional; no external peer review yet.
 
 Recent related prior: [Henze, arXiv:2611.23402 (November 2026), §5](https://arxiv.org/abs/2611.23402) proves the asymptotic scaled minimum-enclosing-ball center/radius and support laws using Poisson zero cells, including uniform ball sampling. No novelty is claimed for that asymptotic problem; the present coefficient and moment formulas are finite-n exact.
+
+[Actual Lean coefficient inversion](Formal/README.md): 46 fresh independent replayed declarations, Gamma normalization, exact support-weight and moment coefficient identities and low-dimensional examples. Geometry/probability transformation remains prose.

@@ -1,0 +1,94 @@
+import CircumballCoefficient
+
+#check CircumballCoefficient.a_zero
+#print axioms CircumballCoefficient.a_zero
+#check CircumballCoefficient.a_high
+#print axioms CircumballCoefficient.a_high
+#check CircumballCoefficient.chooseR_high
+#print axioms CircumballCoefficient.chooseR_high
+#check CircumballCoefficient.chooseR_weight
+#print axioms CircumballCoefficient.chooseR_weight
+#check CircumballCoefficient.coeff_power_binomial
+#print axioms CircumballCoefficient.coeff_power_binomial
+#check CircumballCoefficient.binomial_support_identity
+#print axioms CircumballCoefficient.binomial_support_identity
+#check CircumballCoefficient.triangular_coeff_unique
+#print axioms CircumballCoefficient.triangular_coeff_unique
+#check CircumballCoefficient.actual_coefficient_inversion
+#print axioms CircumballCoefficient.actual_coefficient_inversion
+#check CircumballCoefficient.f_coeff
+#print axioms CircumballCoefficient.f_coeff
+#check CircumballCoefficient.g_zero
+#print axioms CircumballCoefficient.g_zero
+#check CircumballCoefficient.g_coeff_pos
+#print axioms CircumballCoefficient.g_coeff_pos
+#check CircumballCoefficient.g_coeff_nonneg
+#print axioms CircumballCoefficient.g_coeff_nonneg
+#check CircumballCoefficient.coeff_mul_nonneg
+#print axioms CircumballCoefficient.coeff_mul_nonneg
+#check CircumballCoefficient.a_nonneg
+#print axioms CircumballCoefficient.a_nonneg
+#check CircumballCoefficient.m_nonneg
+#print axioms CircumballCoefficient.m_nonneg
+#check CircumballCoefficient.coeff_g_power_positive
+#print axioms CircumballCoefficient.coeff_g_power_positive
+#check CircumballCoefficient.supportWeight_nonneg
+#print axioms CircumballCoefficient.supportWeight_nonneg
+#check CircumballCoefficient.supportWeight_total
+#print axioms CircumballCoefficient.supportWeight_total
+#check CircumballCoefficient.bFactor_pos
+#print axioms CircumballCoefficient.bFactor_pos
+#check CircumballCoefficient.moment_inversion
+#print axioms CircumballCoefficient.moment_inversion
+#check CircumballCoefficient.coeff_top_power
+#print axioms CircumballCoefficient.coeff_top_power
+#check CircumballCoefficient.g_linear_coeff
+#print axioms CircumballCoefficient.g_linear_coeff
+#check CircumballCoefficient.m_top
+#print axioms CircumballCoefficient.m_top
+#check CircumballCoefficient.bFactor_diag
+#print axioms CircumballCoefficient.bFactor_diag
+#check CircumballCoefficient.moment_top
+#print axioms CircumballCoefficient.moment_top
+#check CircumballCoefficient.a_one_dim_1
+#print axioms CircumballCoefficient.a_one_dim_1
+#check CircumballCoefficient.a_one_dim_2
+#print axioms CircumballCoefficient.a_one_dim_2
+#check CircumballCoefficient.a_two_dim_2
+#print axioms CircumballCoefficient.a_two_dim_2
+#check CircumballCoefficient.coeff_one_dim
+#print axioms CircumballCoefficient.coeff_one_dim
+#check CircumballCoefficient.coeff_two_dim
+#print axioms CircumballCoefficient.coeff_two_dim
+#check CircumballCoefficient.probability_one_dim
+#print axioms CircumballCoefficient.probability_one_dim
+#check CircumballCoefficient.probability_two_dim
+#print axioms CircumballCoefficient.probability_two_dim
+#check CircumballCoefficient.critical_two_dim_edge
+#print axioms CircumballCoefficient.critical_two_dim_edge
+#check CircumballCoefficient.critical_two_dim_triangle
+#print axioms CircumballCoefficient.critical_two_dim_triangle
+#check CircumballCoefficient.f_eq_normalized
+#print axioms CircumballCoefficient.f_eq_normalized
+#check CircumballCoefficient.normalizing_coeff
+#print axioms CircumballCoefficient.normalizing_coeff
+#check CircumballCoefficient.coefficientIter_eq
+#print axioms CircumballCoefficient.coefficientIter_eq
+#check CircumballCoefficient.quotientFactor_iterated
+#print axioms CircumballCoefficient.quotientFactor_iterated
+#check CircumballCoefficient.probability_normalized
+#print axioms CircumballCoefficient.probability_normalized
+#check CircumballCoefficient.rawMoment_factor
+#print axioms CircumballCoefficient.rawMoment_factor
+#check CircumballCoefficient.source_raw_inversion
+#print axioms CircumballCoefficient.source_raw_inversion
+#check CircumballCoefficient.critical_from_moment
+#print axioms CircumballCoefficient.critical_from_moment
+#check CircumballCoefficient.κ_pos
+#print axioms CircumballCoefficient.κ_pos
+#check CircumballCoefficient.κ_zero
+#print axioms CircumballCoefficient.κ_zero
+#check CircumballCoefficient.κ_one
+#print axioms CircumballCoefficient.κ_one
+#check CircumballCoefficient.κ_two
+#print axioms CircumballCoefficient.κ_two
