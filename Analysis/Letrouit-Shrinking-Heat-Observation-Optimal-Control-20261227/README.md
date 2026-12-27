@@ -1,0 +1,9 @@
+# Shrinking heat observability: exact asymptotics and optimal controls
+
+Four mathematically audited manuscripts addressing [Letrouit's 2020 §1.3 questions](https://arxiv.org/pdf/2002.02398), with the intended unsquared final-state norm observation normalization (the printed initial-state display is inconsistent with the subsequent positive statements).
+- [One-dimensional theorem](paper.md): exact constant above the arithmetic observability threshold, universal ε^{3/2} lower bound, arithmetic exponent and rational dipole constant. [Audit A](audit-a.md) · [audit B](audit-b.md).
+- [All-time recovery](all-time-recovery.md): exact normalized constants for every T, strong convergence of optimal controls for every point-controllable datum, operator-norm convergence above threshold. The literal claim of optimal/full convergence for *arbitrary* bounded controls is false; explicit counterexample. [Complementary audit](all-time-audit-a.md) · [independent audit](all-time-audit-b.md).
+- [Rational optimal dipole profile](rational-dipole.md): strong operator-norm limit of scaled controls for all data and T, with projected dipole moment constraints and equivalent boundary control. No unprojected intermediate-time L² dipole-state claim. [Complementary audit](rational-audit-a.md) · [independent audit](rational-audit-b.md).
+- [Central Euclidean balls in all d≥2](central-ball.md): exact squared-log observation cost constant and Airy log^{4/3} correction at fixed time and central shrinking detector. Prior Laurent–Léautaud geometric logarithmic-square order credited. [Audit A](ball-audit-a.md) · [audit B](ball-audit-b.md).
+
+Internal mathematical audits passed; novelty remains provisional. Not a general theorem for all manifolds, critical-time observability classification, joint detector/time limit, or a hardware claim.
