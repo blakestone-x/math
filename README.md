@@ -1,5 +1,7 @@
 # Mathematical research — Blake Stone
 
+**[Selected new mathematical research highlights — December 27](RESEARCH-HIGHLIGHTS-2026-12-27.md)** · exact source scope, priority caveats and Lean verification links.
+
 ## Two diamonds, rook boards and a five-spin reversal · 26 December 2026
 
 - **[Correction and infinite family](Graph-Theory/Csernak-Soukup-Almost-Stacked-Exact-Tree-Classification-20261226/critical/README.md).** John Fairfax-Ball's October nine-vertex counterexample already refutes the critical Almost Stacked Hypothesis for stacking and clearing. A proposed computer-assisted proof gives $A=B=16\cdot2^j-2<T$ for both goals throughout his two-diamond family with $2j$ subdivisions. [Lean](Graph-Theory/Csernak-Soukup-Almost-Stacked-Exact-Tree-Classification-20261226/critical/Eliminate.lean) checks the arithmetic contradiction for the last restricted failure.
