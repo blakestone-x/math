@@ -6,7 +6,7 @@
 
 Review priority is provisional, based on exact source scope and independent internal verification, not confirmed novelty or external acceptance.
 
-1. [Six-point Euclidean MST ratio conjecture counterexample](Geometry/Dumitrescu-Pach-Toth-SixPoint-MST-Ratio-Counterexample-20261228/): first unresolved cardinality, exact small-grid points and two independent integer certificate strategies; [actual Lean finite counterexample](Geometry/Dumitrescu-Pach-Toth-SixPoint-MST-Ratio-Counterexample-20261228/Formal-SixPointMST/) replayed, all partitions.
+1. [Six-point Euclidean MST ratio conjecture counterexample](Geometry/Dumitrescu-Pach-Toth-SixPoint-MST-Ratio-Counterexample-20261228/): first unresolved cardinality, exact small-grid points, [two-page illustrated review note](Geometry/Dumitrescu-Pach-Toth-SixPoint-MST-Ratio-Counterexample-20261228/review-note.pdf), two independent integer certificate strategies; [actual Lean finite counterexample](Geometry/Dumitrescu-Pach-Toth-SixPoint-MST-Ratio-Counterexample-20261228/Formal-SixPointMST/) replayed, all partitions.
 2. [Optimal degree-four high-girth bipartite Matching Cut hardness](Graph-Theory/Feghali-Lucke-Paulusma-Ries-MatchingCut-DegreeFour-HighGirth-20261228/): strengthens degree60 prior to the known optimal threshold.
 3. [Random-line strict explosion and critical phase; constant-speed functional scaling](Probability/Deuschel-EladAltman-Degenerate-Line-Explosion-20261228/): exact lifetime criterion for genuine regular variation, full strict source conjecture, and independent FIN-clock sum scaling. Broader non-RV critical and variable-speed scaling remain open.
 4. [Directional segment fractional chromatic and Hall-ratio binding](Graph-Theory/Duraj-Directional-Segment-Fractional-Hall-Binding-20261228/): both corrected published questions answered, all slope and clique counts, finite nested-lane Lean component.
@@ -289,3 +289,17 @@ Latest independently audited checkpoint before this update: [786f780](https://gi
 
 - **Weighted cyclic imitation:** [positive symmetric weighted RPS path strict nonconsensus open basin, sharp weight threshold](Game-Theory/Griffin-Weighted-RPS-Path-Nonconsensus-20261228/), two cold audits, only weighted-model scope. All-one conjecture untouched.
 - [Actual DirectedGauge Lean31](Graph-Theory/Erickson-Weighted-Shoelace-Fixed-Rank-Signed-Tour-PTAS-20261228/Formal-DirectedGauge/) for finite loopless matrix gauge, matching patch correction and explicit R/3072 bound, independent root replay. Full algorithm and probabilistic assignment comparison prose.
+
+- **Spherical Fréchet means proper subsphere:** [invisible normal score, exact fourth-root half-atom mixture and departure probability1/2](Geometry/Eltzner-Hundrieser-Huckemann-Spherical-Frechet-Mean-Hessian-Phase-20261228/Proper-Great-Sphere-Fourth-Root-ZeroScore.md), away-cut class including all finite-support cases, full moment modulation. Two cold audits and Geyer constrained estimator prior credited; distinct from full-span singular score case.
+
+- **Perasso–Richard–Azzali–Venturino plankton §4:** [sharp prey eigenvalue extinction/persistence threshold, exact critical nonlinear profile and predator-free steady existence](PDE/Perasso-Richard-Azzali-Venturino-Plankton-Threshold-20261228/), both cold independent audits, all source nonlocal responses; no predator coexistence or empirical claims.
+- [Actual SchurHierarchy Lean26](Probability/Zaporozhets-Random-OPUC-Stationary-Rare-Origin-Zeros-20261228/Formal-SchurHierarchy/), finite analytic hierarchy and uniform approximation, independent replay; rare probability/stationarity prose.
+
+- **Optimal convex polygon disk filling:** [exact global N^-2 deficit and every optimal medial-axis center measure](Geometry/Phillips-Optimal-Convex-Polygon-Disc-Filling-20261228/), rigor of Phillips 2012 prior continuum law and full-angle vs half-angle correction, both source papers and final PRL checked. Two cold audits; no Conj1–4/local maxima claim.
+
+- **Perasso et al positive coexistence:** [actual tri-positive stationary state under uniform prey-boundary predator invasion](PDE/Perasso-Richard-Azzali-Venturino-Plankton-Threshold-20261228/Positive-Coexistence-Sufficient-Invasion.md), sufficient condition only, all source light laws and response class, two cold audits. No predator persistence or exact necessary threshold claim.
+
+- **Dynamic dense scale-free percolation:** [finite-box universal vertex LLN, nonlinear critical hub fraction PPP and above-saturation Fréchet phase](Probability/Hazra-Kriukov-Mandjes-Otto-Dynamic-SFP-Dense-Extremes-20261228/), exact source dynamic models on fixed T, sparse full-degree prior credited. Two independent audits.
+- **Spherical invisible normal:** [finite inverse antipodal Hessian moment suffices for exact fourth-root mixture and actual departure probability](Geometry/Eltzner-Hundrieser-Huckemann-Spherical-Frechet-Mean-Hessian-Phase-20261228/Invisible-Normal-Inverse-Antipodal-Moment-Companion.md), inclusive moments q/2q, both independent audits. No infinite-Hessian claim.
+
+- [Actual SphereProjection Lean25](Geometry/Eltzner-Hundrieser-Huckemann-Spherical-Frechet-Mean-Hessian-Phase-20261228/Formal-SphereProjection/) constrained A-metric minimizer, unit ball slack and actual centered Gaussian root-radius half-atom and moment. Independent replay, empirical theorem prose.

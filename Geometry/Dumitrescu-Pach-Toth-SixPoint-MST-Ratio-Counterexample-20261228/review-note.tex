@@ -1,0 +1,90 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref,xcolor}
+\usepackage{tikz}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
+\definecolor{ink}{HTML}{20354B}
+\definecolor{accent}{HTML}{006A73}
+\newcommand{\MST}{\operatorname{mst}}
+\title{\vspace{-2em}\color{ink}Six points do not suffice:\\ an exact counterexample to the MST-ratio conjecture}
+\author{Research note for Blake Stone's mathematical repository}
+\date{December 2026}
+\begin{document}
+\maketitle
+\vspace{-1.1em}
+\begin{abstract}
+Dumitrescu, Pach and T\'oth proved that every planar set of at least twelve points admits a nontrivial bipartition whose two minimum spanning tree lengths sum to more than the original tree length, and conjectured that six points suffice. We exhibit six integer-coordinate points for which every bipartition has a strictly smaller sum. All 31 unordered nontrivial bipartitions admit exact integer interval certificates. A Lean formalization independently checks the finite geometric counterexample.
+\end{abstract}
+\noindent\textbf{Status.} Independently internally audited; exact finite proposition machine-checked. Priority provisional; not externally peer reviewed. Developed with substantial AI assistance.
+
+\section{Counterexample}
+Given a finite planar point set $Q$, let $w(Q)$ be the length of its Euclidean minimum spanning tree, with $w(Q)=0$ if $|Q|=1$. For $|P|\ge2$, write
+\[
+\gamma(P)=\max_{\varnothing\ne R\subsetneq P}\frac{w(R)+w(P\setminus R)}{w(P)}.
+\]
+Conjecture 1 of \cite{DPT} asserts $\gamma(P)>1$ whenever $|P|\ge6$.
+\begin{center}
+\begin{tikzpicture}[scale=0.67, every node/.style={font=\small}]
+\draw[step=1,gray!15,very thin] (-.2,-.3) grid (5.3,4.35);
+\coordinate (p0) at (1,0);\coordinate (p1) at (3,1);\coordinate (p2) at (5,4);
+\coordinate (p3) at (1,4);\coordinate (p4) at (0,2);\coordinate (p5) at (2,2);
+\draw[accent,line width=1.6pt] (p1)--(p5)--(p4)--(p3);
+\draw[accent,line width=1.6pt] (p0)--(p1)--(p2);
+\foreach \i in {0,1,2,3,4,5} {\fill[ink] (p\i) circle (2.7pt);}
+\node[below] at (p0) {$p_0$};\node[below right] at(p1){$p_1$};
+\node[right] at(p2){$p_2$};\node[above] at(p3){$p_3$};\node[left] at(p4){$p_4$};
+\node[above right] at(p5){$p_5$};
+\end{tikzpicture}
+\quad
+\begin{tabular}{c@{\quad}r}
+\toprule
+Point & Coordinates\\\midrule
+$p_0$ & $(1,0)$\\
+$p_1$ & $(3,1)$\\
+$p_2$ & $(5,4)$\\
+$p_3$ & $(1,4)$\\
+$p_4$ & $(0,2)$\\
+$p_5$ & $(2,2)$\\\bottomrule
+\end{tabular}
+\end{center}
+\noindent\textbf{Theorem.} For the displayed set $P$,
+\[
+w(P)=\sqrt2+2+2\sqrt5+\sqrt{13},\qquad
+\max_R\bigl(w(R)+w(P\setminus R)\bigr)=2\sqrt{13}+\sqrt5+2<w(P).
+\]
+\noindent The strict gap is $\sqrt2+\sqrt5-\sqrt{13}>0$, by the strict triangle inequality for $(1,1)$ and $(2,1)$. The theorem refutes the six-point conjecture. The known twelve-point upper threshold remains valid; sizes seven through eleven are not classified here.
+\newpage
+\section{Exact certificate}
+Kruskal's algorithm can compare squared Euclidean lengths, since the square-root function is strictly increasing. For the full set the chosen edge pairs $(1,5),(4,5),(0,1),(3,4),(1,2)$ have squared lengths $2,4,5,5,13$. The following table gives the four selected squared edge lengths across the two parts for every nontrivial unordered bipartition. The mask $m$ is odd because we choose the side containing point $p_0$; its complement has mask $63-m$.
+\begin{center}\small
+\begin{tabular}{r l r@{\quad}r l r}
+\toprule
+$m$ & Squared lengths & Upper & $m$ & Squared lengths & Upper\\\midrule
+1&2,4,5,13&9258&33&5,5,10,13&11243\\
+3&5,4,5,13&10080&35&2,5,5,16&9889\\
+5&32,2,4,5&11309&37&5,13,5,10&11243\\
+7&5,13,4,5&10080&39&2,5,13,5&9495\\
+9&16,2,4,13&11021&41&5,5,10,13&11243\\
+11&5,13,4,13&11449&43&2,5,5,29&11275\\
+13&16,16,2,4&11415&45&5,5,13,10&11243\\
+15&5,13,13,4&11449&47&2,5,5,13&9495\\
+17&5,2,5,13&9495&49&4,5,13,13&11449\\
+19&5,5,5,13&10317&51&2,4,5,16&9652\\
+21&5,29,2,5&11275&53&4,5,13,13&11449\\
+23&5,5,13,5&10317&55&2,4,5,13&9258\\
+25&5,5,2,13&9495&57&4,5,5,13&10080\\
+27&5,5,5,13&10317&59&2,4,5,5&7889\\
+29&5,5,16,2&9889&61&4,5,5,13&10080\\
+31&5,5,5,13&10317&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each upper bound is the sum of integer ceilings of $1000\sqrt{s}$ for the displayed squares $s$. Squaring integers verifies the bounds. The full tree has length at least $11491/1000$; every partition has length sum at most $11449/1000$. Thus $\gamma(P)\le11449/11491<1$. The four maximizing rows (11,15,49,53) have the same radical sum, at least $11446/1000$; all other rows are at most $11415/1000$. This also certifies the exact radical maximum. No floating-point estimates are needed.
+
+\paragraph{Robustness.} Perturbing each point by at most $\varepsilon$ changes any edge length by at most $2\varepsilon$ and any MST sum by at most this times its edge count. The gap changes by at most $18\varepsilon$; $\varepsilon<1/1000$ preserves the counterexample for all partitions.
+
+\paragraph{Reproduction.} The repository includes an exact BigInt Kruskal checker and independent exhaustive Pr\"ufer-word checker (2,367 labeled trees across all tested sets). Lean proves the actual Euclidean ratio bound with cut-connected finite tree predicates, all partitions and minimum existence; its pinned fresh replay checks 36 local declarations with standard axioms only or none. \href{https://github.com/blakestone-x/math/tree/02aa0529b5410e95632428743f26159bfe6a76dd/Geometry/Dumitrescu-Pach-Toth-SixPoint-MST-Ratio-Counterexample-20261228}{Repository proof, audit and Lean files.}
+\begin{thebibliography}{1}\small
+\bibitem{DPT} A. Dumitrescu, J. Pach and G. T\'oth, \emph{Two Trees Are Better than One}, SIAM J. Discrete Math. 39(3), 2025, doi:\href{https://doi.org/10.1137/24M1685365}{10.1137/24M1685365}; arXiv:2312.09916v2, Conjecture 1.
+\end{thebibliography}
+\end{document}

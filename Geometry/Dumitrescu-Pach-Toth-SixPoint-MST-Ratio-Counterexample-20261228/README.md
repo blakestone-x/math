@@ -5,3 +5,5 @@
 [Proof and 31-partition table](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md) · [Source](https://arxiv.org/abs/2312.09916)
 
 Run `node check-kruskal.js` and `node check-independent-prufer.js`. The independent Prüfer-word replay exhausts 2,367 labeled trees across full and split sets; lower full 11491/1000, upper max 11449/1000. [Actual Lean finite counterexample package](Formal-SixPointMST/) independently replayed. It proves every nontrivial bipartition has ratio ≤11449/11491<1 with genuine minimum existence and finite cut-connected tree criterion, real Euclidean square-root weights. Exact radical maximizer and robustness stay prose.
+
+[Two-page review note (PDF with diagram and all 31 partition bounds)](review-note.pdf) · [Editable LaTeX](review-note.tex). Substantial AI assistance and independent-audit status disclosed.
