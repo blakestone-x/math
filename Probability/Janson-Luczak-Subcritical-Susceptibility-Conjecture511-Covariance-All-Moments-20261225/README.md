@@ -9,3 +9,7 @@ Candidate affirmative answer to 2008 Conjecture 5.11 by establishing the source�
 Read the corrected journal version (J. Math. Phys. 49, 125207, p. 14, Conjecture 5.11; the original authors' PDF is referenced in the second audit). It contains the normalized polynomial convention and corrected second diagonal polynomial. This manuscript supplies the uniform-integrability bound and polynomial identity, not a claim that the CLT itself is new.
 
 Reproduce: compile paper-layout.tex twice using pdflatex and verify SHA256SUMS.
+
+## Near-critical extension
+
+[Uniform all-order mixed moments through the entire weakly subcritical regime](near-critical-all-moments.md) · [Audit A](near-critical-audit-a.md) · [Audit B](near-critical-audit-b.md). Distinct stronger quantitative result, not a second conjecture resolution. The original fixed-density manuscript's scope is unchanged.
