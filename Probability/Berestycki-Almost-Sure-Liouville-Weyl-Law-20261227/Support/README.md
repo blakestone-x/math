@@ -1,0 +1,21 @@
+# Finite spectra at fixed area and conformal prescription on surfaces
+
+**27 December 2026** · [Manuscript](paper.pdf) · [LaTeX](paper.tex) · [Primary sources](sources.tex) · [Internal reviews](reviews) · [Main project](../README.md)
+
+For the zero boundary Gaussian free field in a bounded simply connected planar domain, use circle-average Liouville area with $0<\gamma<2$ and Brownian time with energy $\frac12\int|\nabla v|^2$. We ask which low frequencies can occur when total area is fixed. A limit for the number of modes below very high frequencies leaves this question open.
+
+* **Theorem 1.** The joint law of area and the first $k$ Dirichlet eigenvalues is equivalent to Lebesgue measure on the entire positive strictly ordered chamber. For every prescribed positive area the same equivalence holds for the spectral vector under a weakly continuous conditional law. This includes sets of positive volume with empty interior. For the reciprocal Green spectrum, the proof covers any bounded nonempty planar open set.
+* **Theorem 4.** On any compact connected smooth Riemannian surface with nonempty smooth boundary one can prescribe the area and an arbitrary finite strictly increasing positive initial Dirichlet spectrum within the given conformal class. One may keep the metric near the boundary. Separately, the prescription holds for Robin conditions with any given continuous positive coefficient, allowing the boundary metric to change. This theorem uses the conventional geometric Laplacian. No multiplicity prescription is claimed.
+* **Theorem 5.** For the Neumann eigenvalue problem on the disk with the same Dirichlet-field measure, area times the $j$th positive eigenvalue has law equivalent to Lebesgue measure on $(0,4\pi j)$, also at each prescribed area. The upper bound comes from comparison with the sphere. For continuous coordinatewise increasing functions of any finite list, the essential supremum agrees with the supremum for smooth spheres. The joint law has a density. A full description of its positivity set is open.
+
+The results give negative answers to pathwise versions of [Berestycki’s Problem 4.7](https://arxiv.org/pdf/2512.02538v1#page=22). In the Dirichlet case the product of area and the sum of the first $k$ eigenvalues can be arbitrarily small with positive probability for every fixed $k$. On the Neumann side both the count and averaged inequalities with the Weyl coefficient can fail together. These conclusions do not decide inequalities in expectation over fields.
+
+## Proof and status
+
+1. [Condition the area](law.tex) by changing one Gaussian coordinate in a direction positive everywhere inside. Smooth tilts with a scalar correction preserve the conditional measure class at each area. [Differentiate the spectrum](density.tex). We use Cai’s singular square argument for the forward density, including on each area slice.
+2. [Reach the entire chamber](construct.tex). Small amounts of mass on tiny disks control the inverse eigenvalues. The remaining area can have arbitrarily small Green norm, by separation in the dual of the Dirichlet space. Approximate a whole box of targets by smooth tilts of a typical sample, using a countable dictionary. Brouwer gives coverage and Lipschitz maps take null sets to null sets in equal dimensions.
+3. [Use a boundary collar](surface.tex) to keep area fixed while approaching Dirichlet energy in the Robin problem. For [Neumann data](neumann-support.tex), a positive reflected logarithm compares the centered inverse operators on disk and sphere. A concentrating smooth spherical measure attains the limiting comparison.
+
+The [full audit and literature comparison](reviews/finite-audit.md) explains the relation to Cai, He, He–Wang, Girouard–Karpukhin–Lagacé and the sharp spherical theorem of Karpukhin and collaborators. The [slice audit](reviews/support-dir-review.md) checks the order of quantifiers. The [independent approaches](reviews/support-review.md) include another route to the support assertion. The separation argument extending the Green formulation was added after the audits. All results here are proposed analytical proofs. No Lean verification or external adjudication is claimed.
+
+Rebuild from this directory with `latexmk -pdf -halt-on-error -outdir=/tmp/lqg-support paper.tex`. The [handoff](../HANDOFF.md) records further questions.

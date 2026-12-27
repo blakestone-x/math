@@ -8,7 +8,7 @@
 
 **27 December 2026** · [Real polynomial domination on JB*-triples](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/real-triples.tex) includes operator spaces. [Positive contractions](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/real-positive.tex) and [bounded Walsh degree](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/real-walsh.tex) admit the quadratic order. Two obstructions explain the limits of the [last derivative estimate](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/real-barrier.tex) and the [matching formula](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/real-walsh.tex). [Paper](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/paper.pdf) · [Open questions](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/HANDOFF.md)
 
-**27 December 2026** · [Guide to the strongest results, verification and outstanding questions](FINDINGS.md) · [Rebuild 43 manuscripts, the computational tests and 25 Lean receipts](reproduce.py)
+**27 December 2026** · [Guide to the strongest results, verification and outstanding questions](FINDINGS.md) · [Rebuild 45 manuscripts, the computational tests and 25 Lean receipts](reproduce.py)
 
 **27 December 2026** · [Real polynomial domination](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/real-near.tex) gives a quadratic upper bound up to a squared logarithm, with a [quadratic lower bound](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/real.tex). [Noncommuting rotations](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/Constants/odometer-sparse.tex) attain the Little Grothendieck endpoint for the whole twisted test family. The general endpoint is open here.
 
