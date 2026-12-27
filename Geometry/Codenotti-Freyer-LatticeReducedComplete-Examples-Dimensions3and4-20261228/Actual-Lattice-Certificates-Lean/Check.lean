@@ -1,0 +1,100 @@
+import LatticeReducedComplete
+
+#check LatticeReducedComplete.Octa.B_inverse
+#print axioms LatticeReducedComplete.Octa.B_inverse
+#check LatticeReducedComplete.Octa.D_inverse
+#print axioms LatticeReducedComplete.Octa.D_inverse
+#check LatticeReducedComplete.Octa.B_small_coeff
+#print axioms LatticeReducedComplete.Octa.B_small_coeff
+#check LatticeReducedComplete.Octa.D_small_coeff
+#print axioms LatticeReducedComplete.Octa.D_small_coeff
+#check LatticeReducedComplete.Octa.primal_lower
+#print axioms LatticeReducedComplete.Octa.primal_lower
+#check LatticeReducedComplete.Octa.dual_lower
+#print axioms LatticeReducedComplete.Octa.dual_lower
+#check LatticeReducedComplete.Octa.primal_minimum
+#print axioms LatticeReducedComplete.Octa.primal_minimum
+#check LatticeReducedComplete.Octa.dual_minimum
+#print axioms LatticeReducedComplete.Octa.dual_minimum
+#check LatticeReducedComplete.Octa.all_orthants
+#print axioms LatticeReducedComplete.Octa.all_orthants
+#check LatticeReducedComplete.Octa.dual_x_witness
+#print axioms LatticeReducedComplete.Octa.dual_x_witness
+#check LatticeReducedComplete.Octa.dual_y_witness
+#print axioms LatticeReducedComplete.Octa.dual_y_witness
+#check LatticeReducedComplete.Octa.dual_z_witness
+#print axioms LatticeReducedComplete.Octa.dual_z_witness
+#check LatticeReducedComplete.Octa.dual_dot
+#print axioms LatticeReducedComplete.Octa.dual_dot
+#check LatticeReducedComplete.Octa.crosspolytope_support_unique
+#print axioms LatticeReducedComplete.Octa.crosspolytope_support_unique
+#check LatticeReducedComplete.Octa.dual3_iff
+#print axioms LatticeReducedComplete.Octa.dual3_iff
+#check LatticeReducedComplete.Octa.dual3_real_lower
+#print axioms LatticeReducedComplete.Octa.dual3_real_lower
+#check LatticeReducedComplete.DFour.primal_lower
+#print axioms LatticeReducedComplete.DFour.primal_lower
+#check LatticeReducedComplete.DFour.signedPair_eq_add
+#print axioms LatticeReducedComplete.DFour.signedPair_eq_add
+#check LatticeReducedComplete.DFour.single_sum
+#print axioms LatticeReducedComplete.DFour.single_sum
+#check LatticeReducedComplete.DFour.signedPair_sum
+#print axioms LatticeReducedComplete.DFour.signedPair_sum
+#check LatticeReducedComplete.DFour.signedPair_d4
+#print axioms LatticeReducedComplete.DFour.signedPair_d4
+#check LatticeReducedComplete.DFour.signedPair_gauge
+#print axioms LatticeReducedComplete.DFour.signedPair_gauge
+#check LatticeReducedComplete.DFour.IntDot_single
+#print axioms LatticeReducedComplete.DFour.IntDot_single
+#check LatticeReducedComplete.DFour.IntDot_pair
+#print axioms LatticeReducedComplete.DFour.IntDot_pair
+#check LatticeReducedComplete.DFour.dual_twice_integral
+#print axioms LatticeReducedComplete.DFour.dual_twice_integral
+#check LatticeReducedComplete.DFour.dual_difference_integral
+#print axioms LatticeReducedComplete.DFour.dual_difference_integral
+#check LatticeReducedComplete.DFour.dual_iff_doubled_parity
+#print axioms LatticeReducedComplete.DFour.dual_iff_doubled_parity
+#check LatticeReducedComplete.DFour.coordinate_cell
+#print axioms LatticeReducedComplete.DFour.coordinate_cell
+#check LatticeReducedComplete.DFour.half_cell
+#print axioms LatticeReducedComplete.DFour.half_cell
+#check LatticeReducedComplete.DFour.dot_coordinate
+#print axioms LatticeReducedComplete.DFour.dot_coordinate
+#check LatticeReducedComplete.DFour.dot_half
+#print axioms LatticeReducedComplete.DFour.dot_half
+#check LatticeReducedComplete.DFour.cell_coord_bound
+#print axioms LatticeReducedComplete.DFour.cell_coord_bound
+#check LatticeReducedComplete.DFour.coord_support_unique
+#print axioms LatticeReducedComplete.DFour.coord_support_unique
+#check LatticeReducedComplete.DFour.signed_mul_le_abs
+#print axioms LatticeReducedComplete.DFour.signed_mul_le_abs
+#check LatticeReducedComplete.DFour.half_support_unique
+#print axioms LatticeReducedComplete.DFour.half_support_unique
+#check LatticeReducedComplete.DFour.coordinate_dual
+#print axioms LatticeReducedComplete.DFour.coordinate_dual
+#check LatticeReducedComplete.DFour.half_dual
+#print axioms LatticeReducedComplete.DFour.half_dual
+#check LatticeReducedComplete.DFour.dual_support_lower
+#print axioms LatticeReducedComplete.DFour.dual_support_lower
+#check LatticeReducedComplete.DFour.coordinate_shortest_exposes
+#print axioms LatticeReducedComplete.DFour.coordinate_shortest_exposes
+#check LatticeReducedComplete.DFour.half_shortest_exposes
+#print axioms LatticeReducedComplete.DFour.half_shortest_exposes
+#check LatticeReducedComplete.DFour.signedPair_abs
+#print axioms LatticeReducedComplete.DFour.signedPair_abs
+#check LatticeReducedComplete.DFour.facet_point_certificate
+#print axioms LatticeReducedComplete.DFour.facet_point_certificate
+#check LatticeReducedComplete.DFour.halfbox_cell
+#print axioms LatticeReducedComplete.DFour.halfbox_cell
+#check LatticeReducedComplete.DFour.extreme_halfbox
+#print axioms LatticeReducedComplete.DFour.extreme_halfbox
+#check LatticeReducedComplete.DFour.extreme_outside_halfbox
+#print axioms LatticeReducedComplete.DFour.extreme_outside_halfbox
+#check LatticeReducedComplete.DFour.extreme_classification_forward
+#print axioms LatticeReducedComplete.DFour.extreme_classification_forward
+#check LatticeReducedComplete.DFour.exposed_extreme
+#print axioms LatticeReducedComplete.DFour.exposed_extreme
+#check LatticeReducedComplete.DFour.extreme_classification
+#print axioms LatticeReducedComplete.DFour.extreme_classification
+#check LatticeReducedComplete.DFour.every_extreme_shortest_exposed
+#print axioms LatticeReducedComplete.DFour.every_extreme_shortest_exposed
