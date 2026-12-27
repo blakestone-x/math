@@ -1,0 +1,49 @@
+# A single-exponential crossing-genus obstruction by mod-two triangle homology
+
+Internally independently audited theorem; external priority remains provisional. Partial upper-bound answer to an explicit Paul–Salazar–Weinberger open question, not their exact suggested base2 bound and not the crossing-genus algorithm.
+
+## 1. Exact theorem and primary source
+
+For every nonnegative integer g, let f(g) be the least n for which some complete rotation system on n labels has no simple drawing on the closed orientable surface of genus g. Then
+ f(0)=4 (known), and for every g≥1, f(g) ≤ 4^g+2.
+In particular f(g)=O(4^g), replacing the earlier multiple-exponential upper bound by explicit single exponential. More strongly, the same forbidden rotation system has NO drawing even if independent edges may cross arbitrarily many finite times, provided adjacent edges meet only at their common vertex, edges are Jordan arcs and the usual drawing regularity holds (semi-simple drawings). No lower-bound improvement, no O(2^g) claim.
+
+Primary Rosna Paul, Gelasio Salazar, Alexandra Weinberger, Rotation systems and simple drawings in surfaces, Electronic J. Combin.31(2) (2024) #P2.53, DOI10.37236/11368, https://www.combinatorics.org/ojs/index.php/eljc/article/download/v31i2p53/pdf (published Jun28 2024), arXiv2207.00312 https://arxiv.org/abs/2207.00312. Physical p20 §8 explicitly asks a remarkably better upper bound for f(g), offers O(2^g) as an example, and describes their repeated-Ramsey upper as multiple exponential. The same page gives prior elementary f(g)=Ω(sqrt g) embedding lower bound, asks Ω(g). We answer the first general upper-bound question, not the more precise example nor the lower. Their Theorem1 qualitative existence and their explicit different Π_n with two special vertices are prior. The local planar forbidden K4 parity criterion is classical (e.g. the 2014 thesis on good drawings, https://diglib.tugraz.at/download.php?id=576a7385e723c&location=browse printed §3 p29; Aichholzer et al On semi-simple drawings of the complete graph, 2017, and Ábrego et al All Good Drawings of Small Complete Graphs cited in the primary). No claim new mod-two intersection theory, ribbon graph topology, or planar parity. Distinct new mechanism is combining three rooted triangle homologies to eliminate every independent-edge crossing and then using the finite symplectic space as an edge-color palette. Conventional current exact title/author, crossing-genus 4^g and triangle-homology searches found primary but no corresponding theorem; listed specialty indexed source-ID and crossing-genus queries likewise no exact. Live current repository query 2207.00312, title, author and journal ID all zero. Priority provisional; direct specialty gate by independent reviewer requested.
+
+## 2. Explicit rotation system
+
+Let n≥4, labels 0,1,...,n−1. At 0 set the clockwise rotation (n−1,n−2,...,1) in decreasing order. At each i≠0 set clockwise rotation (0,1,...,i−1,i+1,...,n−1), all remaining labels increasing. Restricting to any subset containing0 has same rule. Suppose it is realized by a semi-simple drawing on closed connected orientable genus-g surface Σ. Thus distinct edge arcs with a common endpoint never intersect elsewhere. Independent edge arcs can meet transversally finitely often, no tangencies and no three-crossings, exactly source D1–D4 and simple D5 only relaxed for independent pairs.
+
+Write V=H1(Σ;F2), with its usual alternating intersection pairing < , >. It has dimension 2g, size 2^{2g}=4^g, and <a,a>=0. For distinct nonzero i,j define v_ij=v_ji as the mod2 homology class of the 3-cycle with edges 0i,ij,j0. Adjacent edges have no intersections away from endpoints; each such triangle is a Jordan curve.
+
+We show that for every triple i<j<k of nonzero labels,
+ <v_ij,v_ik> + <v_ij,v_jk> + <v_ik,v_jk> = 1 in F2. (1)
+
+## 3. Two-cycle intersection identity, with shared edge handled
+
+The union of triangles 0ij and 0ik is an abstract theta graph with endpoints 0,i: three paths are common edge 0i, two-edge path through j, and two-edge path through k. Degree-two vertices j,k can be suppressed when considering its oriented ribbon neighborhood. Ignore actual transverse crossings for the moment and form its abstract oriented ribbon graph by using the given cyclic orders at endpoints, replacing edges by untwisted bands (the ambient surface is oriented). At degree-two vertices rotation irrelevant, suppressing them preserves the thickening. Its two triangle cycles form an integral and mod2 basis of H1 of the thickened theta. The intersection pairing of these cycles is 1 if the cyclic orders at its two endpoints, indexed by the three paths common,via-j,via-k, AGREE, and 0 if opposite. To verify directly, label the three parallel path edges a,b,c; halfedges at one endpoint ordered (a,b,c), at the other (a,b,c) or (a,c,b). The face-boundary permutation on six halfedges is rotation-after-edge reversal. In agreeing case it has one six-cycle; in opposite case three 2-cycles. Thickening has χ=2−3=−1, hence respectively genus1 with one boundary or genus0 with three boundaries. The first has nondegenerate rank2 mod2 intersection form, pairing of any basis is1; the second has zero form. This definition depends only on the two orders, and reversing exactly one endpoint toggles it.
+
+Return to the actual drawing. Choose tiny disjoint disks around vertices and crossing points and disjoint narrow edge strips between disks; perturb each cycle inside these strips and disks to count transverse intersections mod2, using parallel copies along shared edge. Along shared edge and at common endpoints, the deformation and pairing are precisely the local ribbon calculation just made. Outside crossing disks, strips of distinct edges are disjoint. At a proper crossing of an edge used only by first cycle and one used only by second, the two perturbed strands intersect exactly once in that disk, because endpoints alternate across its boundary. Crossings of adjacent edges do not exist, and common edge 0i cannot cross any other edge of this theta since every theta edge shares one endpoint with it. The only possible other crossing pairs between the two cycles are 0j with ik and 0k with ij. Each contributes crossing parity x(e,f)∈F2. This argument can equivalently be implemented by a piecewise-linear small perturbation after taking a regular neighborhood of the finite embedded planarized graph, avoiding analytic assumptions about the original Jordan arcs. No pair of cycles has overlapping strips except their common edge; no uncounted self-crossings. Thus
+ <v_ij,v_ik> = ε_i(j,k) + x(0j,ik)+x(0k,ij) (mod2),
+where ε_i(j,k) is the abstract theta pairing just computed. Likewise
+ <v_ij,v_jk> = ε_j(i,k)+x(0i,jk)+x(0k,ij),
+ <v_ik,v_jk> = ε_k(i,j)+x(0i,jk)+x(0j,ik).
+Every crossing term appears twice and cancels on summation, even if independent arcs may cross multiple times. This explicit cancellation is essential: individual pairings are NOT determined by rotations alone.
+
+For clarity, start with the hypothetical increasing root rotation as well as all other rotations increasing. For i<j<k the theta endpoint orders when written from common route are:
+ shared 0i: root (i,j,k), i (0,j,k), agreeing, ε_i=1.
+ shared 0j: root (j,k,i), j (0,i,k), opposite, ε_j=0.
+ shared 0k: root (k,i,j), k (0,i,j), agreeing, ε_k=1.
+These are clockwise orders with route labels identified, so sum 0 mod2. Our actual root reversed toggles ALL three at once, making (ε_i,ε_j,ε_k)=(0,1,0), sum1. This proves (1).
+
+## 4. Finite palette contradiction and improvement at odd order
+
+If any two of v_ij,v_ik,v_jk are equal, alternation forces their mutual pairing zero and their pairings with the third equal, so sum in (1) zero. Hence for every triple the three edge labels are pairwise distinct. In particular, any two edges of K_{n−1} on the nonzero labels with a common endpoint have distinct vectors: complete graph ensures they lie in a triangle. The map ij↦v_ij is therefore a proper edge coloring of K_{n−1} with at most 4^g colors. Each color class is a matching.
+
+At any vertex, its n−2 incident edges must be distinctly colored, so n−2≤4^g; choosing n=4^g+3 impossible for all g. Sharpen for g≥1: n=4^g+2 gives odd m=n−1=4^g+1, and each matching contains at most (m−1)/2 edges. At most m−1=4^g colors could cover at most (m−1)²/2 edges, strictly smaller than m(m−1)/2 required. Thus even n=4^g+2 impossible. For g0, n=4^0+3=4, gives prior f0=4. For all larger n same nonrealizable rotation by restricting to first threshold containing root. The explicit rotation proves the asserted general bound. No reliance on probabilistic existence, Ramsey, or numerical computation.
+
+## 5. Further scope and potential refinement
+
+Equation (1) in fact yields a certificate for any rotation system by replacing its right side with the sum of the three theta order-agreement indicators read from its four-vertex subsystem; this is a necessary finite symplectic labeling constraint on all nonroot edges. A lower bound on the minimum symplectic dimension of any labeling is a crossing-genus lower bound. We do not assert sufficiency of such labeling for a simple or semi-simple realization, nor polynomial-time computation of exact crossing genus.
+
+For our specific rotations all triples satisfy right side1; the coloring proof uses only their consequence that incident labels are unequal. Additional symplectic area constraints may improve 4^g to the source's suggested 2^g, but this remains open here. This is a very short explicit single-exponential improvement and stronger semi-simple obstruction, not an assertion that the complete crossing genus problem is solved. No separate claim on nonorientable surfaces.

@@ -5,3 +5,5 @@
 One selected-element failure and exactly one excess ground element above rank already give NP-completeness even for incidence-transversal matroids of simple loopless connected graphs (bicircular matroids) with every column degree two, all weights one. An elementary universal-column transformation extends to all fixed failure budgets at literal minimum excess in general transversal matroids and one-layer gammoids. No degree-two extension for k>1; no approximation claim.
 
 [Proof](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md) · [Original source](https://arxiv.org/abs/2506.22010) · [Later general prior](https://arxiv.org/abs/2611.16333)
+
+[Truncated partition FPT companion](Truncated-Partition-Failure-Budget-FPT.md), [Audit A](Truncated-FPT-Audit-A.md), [Audit B](Truncated-FPT-Audit-B.md): exact O(2^k poly(n,k)) algorithm for arbitrary capacities and safe/vulnerable weighted items, failure-budget parameter only. Not an answer for unbounded k.
