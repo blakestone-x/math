@@ -7,3 +7,5 @@ The question whether isomorphism of graphs with unique shortest paths can be dec
 [Proof](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md) · [Source](https://arxiv.org/abs/2111.09987)
 
 [Two-connected diameter-five companion](Two-Connected-Diameter-Five.md) strengthens the faithful reduction to a single block without leaves or articulation vertices, and to arbitrarily large fixed girth via classical odd subdivision. [Audit A](Two-Connected-Audit-A.md) · [Audit B](Two-Connected-Audit-B.md).
+
+[Actual Lean length-three fully faithful graph encoding](Formal-DecoratedGI/), 39 independent replay declarations. Unique geodesic proof remains prose.
