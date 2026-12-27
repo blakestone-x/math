@@ -5,3 +5,5 @@
 [Proof](Proof.md) · [audit A](Audit-A.md) · [audit B](Audit-B.md) · [disconnected scope](Disconnected-Scope.md).
 
 [Standalone 2-page proof PDF](paper.pdf) · [LaTeX](paper.tex).
+
+[Actual finite weighted matrix Lean square-eigenvector theorem](Formal-WeightedExtrema/README.md): 21 declarations independently replayed, including directed strongly connected support extension of the finite square criterion. General symmetric all-power spectral step remains prose.

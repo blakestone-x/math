@@ -8,6 +8,9 @@ Sarvesh Kapre's [Dec. 26 revised preprint](https://sarveshkapre.com/papers/prefe
 
 ## New high-priority results
 
+- [Godfrey SODA 2008 near-full allocation](Probability/Godfrey-Balanced-Hypergraph-NearFull-Allocation-20261228/README.md): sharp universal per-step balanced load fraction threshold and vanishing slack, exact independent deletion envelope, original near-full conjecture answered; not averaged/adaptive.
+- [Feynman checkers Problem 8](Mathematical-Physics/Skopenkov-Ustinov-FeynmanCheckers-Problem8-SignChanges-20261228/README.md): exact eventual sign changes including critical Bessel zero splitting, prior Bessel limit credited.
+- [Rational boundary hyperplane covers](Convex-Optimization/Hildebrand-Goess-Boundary-Hyperplane-Covers-20261228/README.md): exact fixed-dimensional encoded decision algorithm and genuine real vs rational cover obstruction.
 - [All cyclic 3-sunlet models with arbitrary automorphism subgroups](Combinatorics/Gross-Krone-Martin-Cox-Three-Sunlet-All-Abelian-20261228/README.md): complete expected-dimension or exact generalized JC exception, also broader orbit generating criterion and two-orbit classification.
 - [Hildebrand–Göß BHC Conjecture 47](Convex-Optimization/Hildebrand-Goess-Boundary-Hyperplane-Covers-20261228/README.md): literal converse fails at tangent ellipsoids, exact repaired all-quadratic classification and factor necessity for sphere-sign-crossing, real covers only.
 - [All-dimensional convex-domain super-guarding](Computational-Geometry/MIT-CompGeom-SuperGuarding-Unbounded-Convex-Polygons-20261228/README.md): exact face-antichain threshold in d≥3 including nonexposed faces and unbounded domains, prior d3 credited.

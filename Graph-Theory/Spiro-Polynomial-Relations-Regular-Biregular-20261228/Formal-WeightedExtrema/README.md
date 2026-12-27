@@ -1,0 +1,3 @@
+# Actual weighted matrix square-eigenvector classification in Lean
+
+21 standard-only declaration checks passed both author compile and independent root replay. Actual finite real matrix, positive row sums, nonnegative entries and strongly connected support (symmetry not assumed in this core): square eigenvector of sqrt-degree forces weighted regular/biregular directed support and normalized adjacency identity. Exact forward power identities are checked. Arbitrary symmetric power→square spectral step remains prose. No general arbitrary-power directed converse claim. [Module](WeightedExtrema.lean) · [check](Check.lean) · [build](build.sh) · [replay](replay.log). Use pinned built packages or `WEIGHTED_EXTREMA_DEPS`.
