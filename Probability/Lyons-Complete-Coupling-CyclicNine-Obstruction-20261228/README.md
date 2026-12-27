@@ -23,3 +23,7 @@ Complete coupling holds in ranks 0–1, fails for every rank ≥2. [Three-orbit 
 ## Formal finite obstruction and quotient proof
 
 [Three Lean modules, exact Fourier Gram masses, all finite cyclic-nine quotients, fresh independent replay](Formal-CyclicNine/README.md). 67 declarations checked twice, standard axioms only. General determinantal point-process measure interpretation remains prose.
+
+## Ternary Fourier zero-support formalization
+
+[Lean finite determinant and quantitative certificate](Formal-TernaryRankTwo/README.md): actual rank-four zero determinants and impossible coupling law, 33 checks in each of fresh module and importer replay. TV-to-event implication and complete representation interpretation remain prose.
