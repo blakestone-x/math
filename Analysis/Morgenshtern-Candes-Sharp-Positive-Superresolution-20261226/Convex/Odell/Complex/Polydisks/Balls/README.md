@@ -2,7 +2,11 @@
 
 **27 December 2026 · proposed theorem for independent evaluation**
 
-[14-page manuscript](paper.pdf) · [Editable source](paper.tex) · [Research handoff](HANDOFF.md) · [Second construction](reviews/universal-plane-blind.md) · [Partial Lean verification](formal/README.md) · [Scalar predecessor](../README.md)
+[18-page manuscript](paper.pdf) · [Editable source](paper.tex) · [Research handoff](HANDOFF.md) · [Second construction](reviews/universal-plane-blind.md) · [Partial Lean verification](formal/README.md) · [Scalar predecessor](../README.md)
+
+## Size and recursive constructions
+
+A [separate paper](Compression/README.md) proposes \(\exp(Cn^{1/3}\log(2n))\) copies for a suitably chosen plane, with either real or complex linear maps. [Theorem 12](tangent.tex) rules out a fixed intermediate space that can produce its own two-fold Euclidean sum using a finite maximum product, even when the strictly convex starting factors have zero curvature at some points. [Corollary 15](tangent.tex) bounds the number of saturated blocks at **every** unit lift. [Proposition 16](pricing.tex) reduces the cost of each individual orientation in the parabolic construction to a polynomial. See the [correction to the previous research plan](HANDOFF.md).
 
 ## Two classes can succeed together
 

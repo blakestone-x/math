@@ -2,9 +2,11 @@
 
 **26 December 2026 · proposed proofs for evaluation**
 
+**27 December 2026** · [Subexponential exact representations of Euclidean balls](Convex/Odell/Complex/Polydisks/Balls/Compression/README.md) · [Real and complex proofs](Convex/Odell/Complex/Polydisks/Balls/Compression/paper.pdf) · [Nine supporting lemmas in Lean](Convex/Odell/Complex/Polydisks/Balls/Compression/formal/README.md) · [Obstruction to fixed recursive sums and correction](Convex/Odell/Complex/Polydisks/Balls/HANDOFF.md)
+
 **27 December 2026** · [All higher orders](Moments/Rio/Whitney/tangent-all.tex) · [Independent derivative audit](Moments/Rio/Whitney/reviews/tangent-all-review.md) · [Conditional Gaussian smoothing for unrestricted scalar Whitney jets](Moments/Rio/Whitney/tangent-smoothed.tex) · [Two covering scales](Moments/Rio/Whitney/tangent-coarse.tex) · [Fixed ordinal models in the smooth topology](Convex/Odell/Complex/faces-height-three.tex) · [New bounds and audits](Convex/Odell/Complex/HANDOFF.md)
 
-**27 December 2026** · [Quasianalyticity and exact representations of Euclidean balls](Convex/Odell/Complex/Polydisks/Balls/README.md) · [14-page manuscript](Convex/Odell/Complex/Polydisks/Balls/paper.pdf) · [Independent construction and reviews](Convex/Odell/Complex/Polydisks/Balls/reviews) · [Numerical implications in Lean](Convex/Odell/Complex/Polydisks/Balls/formal/README.md)
+**27 December 2026** · [Quasianalyticity and exact representations of Euclidean balls](Convex/Odell/Complex/Polydisks/Balls/README.md) · [18-page manuscript](Convex/Odell/Complex/Polydisks/Balls/paper.pdf) · [Independent construction and reviews](Convex/Odell/Complex/Polydisks/Balls/reviews) · [Numerical implications in Lean](Convex/Odell/Complex/Polydisks/Balls/formal/README.md)
 
 **27 December 2026** · [Odd-degree obstruction and nonattainment](Convex/Odell/Complex/Polydisks/README.md) · [Paper](Convex/Odell/Complex/Polydisks/paper.pdf) · [Bochner spaces and absolute sums](Convex/Odell/Complex/Cycles/README.md) · [Complexity of fixed ordinal models](Convex/Odell/Complex/faces-fixed.tex)
 

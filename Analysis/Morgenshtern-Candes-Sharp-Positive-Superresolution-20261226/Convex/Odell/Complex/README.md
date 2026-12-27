@@ -2,7 +2,9 @@
 
 **27 December 2026 · proposed proofs for review**
 
-**27 December 2026** · [Quasianalyticity and exact representations of Euclidean balls](Polydisks/Balls/README.md) · [14-page manuscript](Polydisks/Balls/paper.pdf) · [Independent construction and reviews](Polydisks/Balls/reviews) · [Numerical implications in Lean](Polydisks/Balls/formal/README.md)
+**27 December 2026** · [Subexponential exact representations of Euclidean balls](Polydisks/Balls/Compression/README.md) · [Real and complex proofs](Polydisks/Balls/Compression/paper.pdf) · [Nine supporting lemmas in Lean](Polydisks/Balls/Compression/formal/README.md) · [Obstruction to fixed recursive sums and correction](Polydisks/Balls/HANDOFF.md)
+
+**27 December 2026** · [Quasianalyticity and exact representations of Euclidean balls](Polydisks/Balls/README.md) · [18-page manuscript](Polydisks/Balls/paper.pdf) · [Independent construction and reviews](Polydisks/Balls/reviews) · [Numerical implications in Lean](Polydisks/Balls/formal/README.md)
 
 [72-page manuscript](paper.pdf) · [Editable source](paper.tex) · [Proof map, checks and continuation](HANDOFF.md) · [Independent reviews](reviews) · [Real case and Odell’s question](../README.md)
 
