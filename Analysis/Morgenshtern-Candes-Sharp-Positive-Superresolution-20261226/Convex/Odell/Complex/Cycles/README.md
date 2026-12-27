@@ -2,7 +2,17 @@
 
 **27 December 2026 · proposed characterization and applications**
 
-[Manuscript](paper.pdf) · [Editable source](paper.tex) · [Proof guide and continuation](HANDOFF.md) · [Reviews](reviews) · [Geometry of finite-dimensional norms](../README.md) · [Real representation theorem](../../README.md)
+[45-page manuscript](paper.pdf) · [Editable source](paper.tex) · [Proof guide and continuation](HANDOFF.md) · [Reviews](reviews) · [Geometry of finite-dimensional norms](../README.md) · [Real representation theorem](../../README.md)
+
+**27 December extension** · [Bochner spaces](cycles-bochner.tex) · [Absolute sums](bochner-sums.tex) · [Musielak–Orlicz transfer](bochner-musielak.tex) · [Exact Borel class over \(c_0\)](cycles-c0-borel.tex) · [Finite polydisks and norm attainment](../Polydisks/README.md)
+
+For which spaces \(Y\) does the space of \(Y\)-valued functions on the unit interval with integrable \(p\)-th power of the norm remain representable? Throughout, \(1<p<\infty\) and the spaces are separable.
+
+* **Theorems 12 and 19, Corollary 20.** A quadratic lower bound on the modulus of convexity suffices, as does such a bound on the dual together with strict convexity and the Kadec property. [Local phase potentials](bochner-adaptive.tex) give another sufficient test. For twice continuously differentiable complex planes off zero, representation of the function space is equivalent to representation of the plane itself.
+* **Corollary 18 and Theorem 21.** The square root of \(2-\|b+d\|\) is a cost for moving between unit dual vectors. Take the infimum of summed costs along chains. In the presence of a normalized 1-unconditional basis require representability of \(Y\), and in the nonnegative dual sphere require positive distance from \(B\) to the set where coordinate \(j\) vanishes whenever its limiting norming weight at \(B\) is positive. [This test is exact](bochner-absolute.tex). A [countable norm-attaining boundary](bochner-path.tex) on any subquotient of dimension at least two obstructs representability of the function space.
+* **Theorem 22.** There is a [strictly convex absolute plane](bochner-singular.tex) with strictly convex dual, both with locally Hölder derivatives of every exponent below one off zero, both occurring over \(c_0\), yet neither function space is representable. The example can also retain any prescribed positive nondecreasing lower modulus \(o(t^2)\) up to a constant.
+* **Theorems 23 and 25.** For an absolute sum with a finite or countable normalized 1-unconditional basis, the test for the function space separates exactly into the test for the coefficients and those for all nonzero summands. Replacing the outer power norm by a Luxemburg norm with \(s\Phi_{ss}/\Phi_s\) bounded above and below by positive constants preserves representability. This includes measurable variable exponents bounded away from one and infinity.
+* **Theorem 26.** The norms in any fixed complex dimension at least two occurring isometrically as subquotients of \(c_0\) form a \(\Pi^0_3\)-complete set in the topology of uniform convergence on the Euclidean sphere.
 
 A Banach space is **representable** here when it can be obtained, preserving every length exactly, by taking a closed subspace of complex \(C(K)\) and then dividing by another closed subspace. We require \(K\) compact Hausdorff and scattered, meaning every nonempty subset has a relatively isolated point. For a separable target this permits a countable compact metric model. The intermediate subspace matters, and the quotient norm is the infimum over all representatives.
 

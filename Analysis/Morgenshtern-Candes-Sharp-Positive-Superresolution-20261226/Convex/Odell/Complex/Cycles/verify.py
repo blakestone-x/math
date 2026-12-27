@@ -68,3 +68,42 @@ if __name__ == "__main__":
     polygon()
     errors()
     paths()
+
+
+def transfers():
+    # Positive-support change of weights, A=a^4, B=b^4, H=a^2 b^2.
+    a, b = S.symbols("a b", positive=True)
+    assert S.expand((a*a-b*b)**2 - (a*a-a*b)**2
+                    - (a-b)**2*b*(2*a+b)) == 0
+    # Exact Hellinger affinity of fair and biased binary laws, multiplicative
+    # in the number of selected digits.  Use numerator pairs before division.
+    weights = [1]
+    biased = 0
+    for m in range(1, 13):
+        split = (1, 3) if m in (1, 4, 9) else (2, 2)
+        biased += int(split[0] == 1)
+        weights = [z*d for z in weights for d in split]
+        assert sum(weights) == 4**m
+        pair = sum(S.sqrt(z) for z in weights) / S.sqrt(8**m)
+        assert S.expand(pair - ((1+S.sqrt(3))/S.sqrt(8))**biased) == 0
+    print("Positive-support square roots and 12 levels of binary affinities verified")
+    # For every finite row with eight bits, test squared slope inequalities
+    # including an additional tail of filler forms.
+    for mask in range(1, 256):
+        T = last = None
+        for j in range(1, 17):
+            s = F(1, 100*2**j)
+            if mask & (1 << (j-1)):
+                T = s
+            if T is None:
+                continue
+            I2 = T*s**3
+            assert s**4 <= I2 <= 1
+            if last is not None:
+                assert I2*8 <= last
+            last = I2
+    print("255 nonempty rows and their dyadic tails pass the squared slope bounds")
+
+
+if __name__ == "__main__":
+    transfers()

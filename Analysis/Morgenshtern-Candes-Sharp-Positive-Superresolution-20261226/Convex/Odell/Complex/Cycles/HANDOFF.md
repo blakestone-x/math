@@ -2,6 +2,14 @@
 
 [Statements](README.md) · [Manuscript](paper.pdf) · [Editable source](paper.tex) · [Earlier complex construction](../paper.pdf) · [Real predecessor](../../paper.pdf) · [Project index](../../../../README.md)
 
+## Extension through Theorem 26
+
+1. [Fibre geometry](cycles-bochner.tex) reduces quadratic estimates in the dual to phase estimates at nearly norming points. Deleting the Kadec condition can fail even for a smooth Hilbert renorming, despite all finite-dimensional subspaces having \(c_0\) models. [Review](reviews/cycles-bochner-comb.md).
+2. [Localizing phase rotation](bochner-path.tex) on fields spending at least half their time in a closed orbit produces an obstruction by Baire category. Moving a small portion at a time keeps all intermediate fields in the ball supplied by the category argument. [Adaptive potentials](bochner-adaptive.tex) in the reverse direction require weighting errors by the patch constants before approximating the field by dyadic patterns. [Independent checks](reviews/bochner-reviews.md).
+3. [Unconditional bases](bochner-absolute.tex) give the exact positive-sphere distance test. [Singular curvature](bochner-singular.tex) makes both entire spheres have zero path diameter. A very sparse subsequence of biased digits suffices for singularity while keeping the primal and inverse distribution functions almost Lipschitz. The exact checks include twelve levels of the binary Hellinger affinity product.
+4. [Absolute sums](bochner-sums.tex) transfer to a Hilbert sum using cutoffs controlled by the positive path distance, including on mismatched coordinate patterns. [Independent construction and audit](reviews/bochner-sums-audit.md). For [Musielak–Orlicz spaces](bochner-musielak.tex), the bridge across positive supports takes the square root of the product of a unit function and its norming density. Check the inverse normalization and the change of argument after rotation, which is linear in the gap. [Review](reviews/bochner-musielak-comb.md).
+5. [Finite colorings](cycles-c0-borel.tex) give a closed test for fixed number of pieces and window. Hardness needs intermediate slopes at all scales following a mark, since rows may be arbitrarily sparse. [Audit](reviews/cycles-borel-review.md). The symbolic script also checks all 255 nonempty eight-bit rows through sixteen scales. The [companion](../HANDOFF.md) treats the change of topology and the higher countable ordinal models.
+
 ## Why the proof works
 
 1. [Necessity](necessity.tex) reduces a scattered model to a countable one without assuming norm attainment of lifts. Every unit functional now has a row of complex coefficients of total absolute mass one. Near norm attainment the phase variance is at most twice the gap. Group the rows by a finite set carrying almost all their mass, comparable weights and short arcs of coefficient phases. Averaging the arguments over fixed weights uses exact cancellation of the full imaginary mean. A single shared atom would give only a bounded constant. It would miss the arbitrarily small factor in Theorem 1.
@@ -32,7 +40,7 @@ Python 3, SymPy and mpmath suffice. [Exact tests](verify.py) check the rational 
 
 ## Next research operations
 
-Determine when a vector-valued nonatomic function space preserves representability of its fiber. By Theorem 11 it suffices to take exponent two. Exact common norming vectors can allow zero-cost changes of phase along a chain, even for a fiber that itself embeds into a finite maximum space. Localize such a chain on small disjoint measurable pieces and use a Baire argument on the space of measurable choices. A sufficient condition must handle the opposite problem of estimating rare large deviations of a function from a chosen field of directions.
+Determine whether the hypotheses of Theorem 19 are necessary. Starting with the countable cycle cover in the integral space, pass to a relatively open ball of fields constrained to a closed subset of dual directions. Change a small proportion of the field at each step. The objective is a potential Lipschitz for the unrestricted path cost even along excursions outside the local patch, with arbitrarily small angle error on the patch. The localized rotation proof gives a necessary condition but does not give this potential.
 
 For the ordinal problem, determine precisely which representations in the space vanishing at the endpoint can be recovered by a condition on the dual sphere. At fixed accuracy the compact-ball rank can record mass that escapes at the weak-star boundary. Theorem 9 shows why a converse ignoring that escape fails even on a reflexive space. First try a derivative with varying radial cutoffs, keeping the angular costs only on incidences inside each cutoff.
 

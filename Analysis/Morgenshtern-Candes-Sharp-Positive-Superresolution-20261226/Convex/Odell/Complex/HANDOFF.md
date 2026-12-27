@@ -2,6 +2,12 @@
 
 [Current claims](README.md) · [Paper](paper.pdf) · [References](references.tex) · [Real predecessor](../paper.pdf) · [Main project](../../../README.md)
 
+## 27 December extension through Theorem 36
+
+* [Polydisks](Polydisks/HANDOFF.md) supersedes the finite-model question. [Cycles](Cycles/HANDOFF.md) now gives the exact uniform Borel class over \(c_0\), the stability theorem for absolute sums inside Bochner spaces, and a transfer for Musielak–Orlicz spaces.
+* [Fixed ordinal models](faces-fixed.tex) combine small overlaps of close measurements with countable-compact hyperspace tests. Compare Cúth, Doležal, Kurka and Rondoš [arXiv:2606.21204v1](https://arxiv.org/abs/2606.21204), Theorem II.6 and Corollary II.28, on homeomorphism classes of compacta and ambient real isometry classes. At infinite height there is no ordinal loss in the smooth version. At finite height use a closed graph of the exceptional directions to gain one level, obtaining \(\Pi^0_{2\gamma}\) completeness on a compact smooth family. [Internal review](reviews/faces-fixed-audit.md).
+* At \(c_0\) the [smooth proof](faces-c0-smooth.tex) codes failures at most one orbit at a time. The [lower-regularity proof](faces-c0-lipschitz.tex) uses curvature at separated scales in each patch. Uniform control of Lipschitz constants gives convergence in the lower Hölder norms. The endpoint topology \(C^{1,1}\) is unresolved here. [Smooth audit](reviews/faces-c0-smooth-audit.md) · [Lower-regularity audit](reviews/faces-c0-lipschitz-review.md).
+
 ## Update after the first complex draft
 
 The [cycle paper](Cycles/paper.pdf) now gives a necessary and sufficient condition for all separable spaces. Its Theorem 5 realizes the simultaneous failure of representation in the least possible dimension. This supersedes the dimension question left open by [the first draft](https://github.com/blakestone-x/math/commit/da19b512fa4c8bf7e417ee686d49b31bb5b54c4b). The five-dimensional proof remains as a different mechanism. It uses continuous data and a nonintegrable differential constraint.
@@ -38,5 +44,6 @@ The questions here arose from [Odell, Problem 4](https://arxiv.org/abs/math/9201
 ## Next research operations
 
 * For smooth norms on three or more complex dimensions, try to remove transverse nondegeneracy in Proposition 31. Necessity currently bounds the change in the functional on the first face directions by the square root of the supporting loss at a relative interior point. The step comparing that loss to the squared projective distance uses an inverse function theorem. A candidate replacement uses the infimum of the summed square roots of the two gaps at a common test point. It is necessary to control the change when this point approaches the boundary of the face.
-* In the finite-polydisk problem attack \(\ell_2^2\) first. The computed contact orders permit it. A lifting on a generic smooth patch of the unit sphere would supply finitely many unit complex phases and positive weights satisfying an exact, two-variable, rank-two identity. An obstruction must use more than the order along a single ray.
+* The [polydisk companion](Polydisks/README.md) resolves the finite Euclidean problem left open in the earlier draft. Next try matching the fixed-compactum hardness results with upper bounds. First test the endpoint of a convergent sequence. The exceptional rows may share a single limiting atom, so the finite-cover characterization over sequences tending to zero cannot just be reused.
+
 The repository owner authorizes direct publication of mathematical checkpoints on main under [AGENTS.md](../../../../../AGENTS.md). Refresh the base, preserve concurrent edits and verify after pushing. No external submissions, outreach or announcements are authorized.

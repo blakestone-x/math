@@ -2,7 +2,15 @@
 
 **27 December 2026 · proposed proofs for review**
 
-[48-page manuscript](paper.pdf) · [Editable source](paper.tex) · [Proof map, checks and continuation](HANDOFF.md) · [Independent reviews](reviews) · [Real case and Odell’s question](../README.md)
+[57-page manuscript](paper.pdf) · [Editable source](paper.tex) · [Proof map, checks and continuation](HANDOFF.md) · [Independent reviews](reviews) · [Real case and Odell’s question](../README.md)
+
+**27 December update** · [Finite polydisks, certificates and nonattainment](Polydisks/README.md) · [Bochner functions and the cycle criterion](Cycles/README.md)
+
+## Descriptive complexity at a fixed model
+
+In complex dimension \(n\ge2\) the set of norms occurring over \(c_0\) is [\(\Pi^0_3\)-complete in the uniform topology](Cycles/cycles-c0-borel.tex). It stays [\(\Pi^0_3\)-complete in \(C^{1,\alpha}\)](faces-c0-lipschitz.tex) for \(0\le\alpha<1\), including the topology of one continuous derivative. Hardness even holds on a compact family with uniformly Lipschitz first derivatives. In [\(C^k\) for \(2\le k\le\infty\)](faces-c0-smooth.tex) the exact class is \(\Pi^0_2\)-complete.
+
+[Theorem 33](faces-fixed.tex) gives \(\Pi^0_{2\gamma+1}\)-hardness for the model \(C[0,\omega^\gamma m]\) for every positive countable \(\gamma\) and positive finite \(m\), with the finite multiplier on the left in the Borel index. This is exact on a compact family. On that family minimality of this endpoint is complete for differences of two such sets if \(m>1\), and for the class itself if \(m=1\). [Theorem 34](faces-fixed-smooth.tex) treats smooth norms at finite heights. For fixed ordinal models the global upper bound given here is analytic.
 
 A subquotient is obtained by taking a closed linear subspace and then a quotient by another closed linear subspace. The order can be reversed. Here the resulting complex linear map has to preserve every length exactly. A space is called representable in this paper if it is isometric to a subquotient of the complex continuous functions on a scattered compact Hausdorff space. Scattered means that every nonempty subset has a relatively isolated point. For separable targets a countable compact space suffices whenever any scattered one works.
 
@@ -22,7 +30,7 @@ For real spaces the companion paper gives a representation with an optimal ordin
 * **Theorems 3 and 15.** In finite dimensions a quadratic lower bound on the modulus of convexity suffices. The same bound on the dual modulus suffices if the original norm is strictly convex. A smooth norm in complex dimension two demonstrates failure without that strictness. For every positive nondecreasing \(\mu(t)=o(t^2)\) there is already a nonrepresentable norm in complex dimension two with modulus at least \(c\mu(t)\). [Pair obstruction](pairs.tex) · [Dual case](duality.tex)
 * **Theorem 17.** The same weaker lower bound can hold simultaneously for the space and its dual while both fail to be representable, in complex dimension five. [Theorem 5 of the companion](Cycles/application.tex) achieves dimension two by long directed polygons. For example one norm and its dual can each have a lower bound of every power strictly above two, with constants depending on the power. [Interpolating contacts](contact-interp.tex) · [Proof by incompatible partial derivatives](contact-kernel.tex)
 * **Theorem 4.** On a complex Banach space of dimension at least two the representable equivalent norms form a meagre set. They are dense when the space and its dual are separable. In finite dimensions a residual set of norms precludes representation on every two-dimensional subspace simultaneously. The topology here is uniform relative error on the whole unit sphere.
-* **Theorem 11 and Proposition 13.** Along any outward ray in an isometric subquotient of a finite polydisk the excess norm is locally zero or has order \(2^L\). The least ambient dimension for order \(2^L\), \(L\ge1\), is \(2L-1\) for a ray and \(2L+2d-1\) for all nonzero directions of a complex \(d\)-plane at one point. This gives the least height two for \(\ell_p^n\) when \(n\ge2\), \(1<p<\infty\) and \(p\) is not a power of two. The Euclidean case remains open here. [Finite contact argument](contacts.tex)
+* **Theorem 11 and Proposition 13.** Along any outward ray in an isometric subquotient of a finite polydisk the excess norm is locally zero or has order \(2^L\). The least ambient dimension for order \(2^L\), \(L\ge1\), is \(2L-1\) for a ray and \(2L+2d-1\) for all nonzero directions of a complex \(d\)-plane at one point. This gives the least height two for \(\ell_p^n\) when \(n\ge2\), \(1<p<\infty\) and \(p\) is not a power of two. The [odd-degree argument](Polydisks/README.md) now settles all the remaining exponents including the Euclidean case. [Finite contact argument](contacts.tex)
 * **Theorem 2.** Every finite-dimensional complex norm occurs as a metric quotient of an equivalent strictly convex norm on \(c_0\) that is real analytic off zero. Thus even these two regularity properties together are insufficient for representability in infinite dimensions. [Analytic renorming](negative.tex)
 
 ## A way to see the obstruction

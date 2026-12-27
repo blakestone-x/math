@@ -2,9 +2,11 @@
 
 **26 December 2026 · proposed solution and representation theorem for evaluation**
 
+**27 December 2026** · [Odd-degree obstruction and nonattainment](Complex/Polydisks/README.md) · [Paper](Complex/Polydisks/paper.pdf) · [Bochner spaces and absolute sums](Complex/Cycles/README.md) · [Complexity of fixed ordinal models](Complex/faces-fixed.tex)
+
 **27 December 2026** · [Cycle criterion for exact complex subquotients](Complex/Cycles/README.md) · [Theory and applications](Complex/Cycles/paper.pdf) · [All countable ordinal heights in complex dimension two](Complex/faces-hierarchy.tex) · [Independent arguments and continuation](Complex/Cycles/HANDOFF.md)
 
-**27 December 2026** · [Complex isometries and the sharp modulus threshold](Complex/README.md) · [48-page paper](Complex/paper.pdf) · [Simultaneous obstruction, audits and continuation](Complex/HANDOFF.md)
+**27 December 2026** · [Complex isometries and the sharp modulus threshold](Complex/README.md) · [57-page paper](Complex/paper.pdf) · [Simultaneous obstruction, audits and continuation](Complex/HANDOFF.md)
 
 [One quotient and one subspace for each Szlenk class](Universal/README.md) · [18-page paper](Universal/paper.pdf) · [Sharp compact-operator threshold and next questions](Universal/HANDOFF.md)
 
