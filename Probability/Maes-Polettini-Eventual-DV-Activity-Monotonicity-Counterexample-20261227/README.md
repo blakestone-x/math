@@ -11,3 +11,7 @@ An explicit 16-state Markov chain with strictly positive rational off-diagonal r
 [Five-state rational counterexample](minimum-five.md) gives persistent late-time sign changes for both entropy curvature and Donsker–Varadhan activity with every off-diagonal rate positive. Together with the independently audited ≤4-state affirmative theorem above, this proves the exact minimum number of states is **5** (for existence for either quantity or simultaneously). The exact arithmetic root-isolation and metric-margin certificate [JavaScript](Polettini-Esposito-Maes-FiveState-Minimal-Persistent-DV-Entropy-Exact-BigInt-Interval-Certificate-20261227.js) independently replayed; [root receipt](minimum-five-root-replay.txt) · [independent audit](minimum-five-audit-a.md) · [complementary audit by the older 16-state author](minimum-five-audit-b.md). Priority provisional; no claim of entropy itself increasing or minimum number of edges.
 
 [Actual Lean spectral fixture of the earlier 16-state construction](Formal-16State/README.md): 67 fresh independent checks verify positivity, matrix, dominant plane and indefinite forms. Nonlinear late-time bridge is prose, and this is not a formalization of the 5-state minimum. 
+
+## Five-state exact spectral certificate
+
+[Lean modules, reproduction instructions and fresh independent replay](Formal-FiveState/README.md). 99 checks passed, standard axioms only; nonlinear asymptotic bridge and ≤4-state mathematical proof remain prose.
