@@ -1,0 +1,17 @@
+# Independent second cold audit: van Belle–Klimovsky explicit ER meeting-time centering
+
+PASS exact 10,270-byte candidate the corresponding proof packet
+
+Checked primary arXiv2612.00436v1 directly https://arxiv.org/html/2612.00436v1. Remark 5.7 Eq (5.25) explicitly proposes E(delta)n mu²≈(1−p)² and explains that the correction can dominate CLT scale. Theorem A requires limsup p<1 but Lemma 3.4 only mu≫log n, so the new mean estimate can include p→1. Lemma 3.5 polynomial deterministic t≤n^6, IPR≤n, H≤n². Eqs (5.8),(5.11)–(5.13) give exact Sherman–Morrison and positive residual, Eq (6.11) exact off-diagonal proxy. Source conventions set t=0 and walk-derived terms zero on disconnected or bipartite graphs, IPR=n on empty graph. Source degree and resolvent machinery explicitly credited. Prior lane already performed independent priority screen; no first trajectory CLT claim.
+
+Independent mathematical reconstruction:
+
+Let c=Σπ_i², m=S1, a0=u'R_Ku. Exact t=a0/(1−a0), a0=1−c+1/m−c²+δ, so 1−a0=c(1−ρ) for ρ=1/(cm)−c+δ/c. Expand 1/[c(1−ρ)]−1 to yield t=IPR−2+H+δ/c²+IPR ρ²/(1−ρ). Connected aperiodic spectral norm λ*<1, δ≥0 and a0=t/(1+t)<1 imply δ≤2 everywhere valid; define zero otherwise. This supplies polynomial bad-event bound without inverse-gap proof. Good event degree error O(r), r=√(log n/mu), and λ*=O(mu^-1/2), arbitrary polynomial failure by Chernoff and Lemma3.4. Constants independent of p along superlog sequences.
+
+For i≠j write edge η=A−p and h_i=Σ η. Common-neighbor count (A²)_ij=(n−2)p²+p(h_i+h_j−2η_ij)+D_ij, D=Σ_z η_izη_jz. Exact E D²=(n−2)p²q² (independent across z), no independence across ordered pairs required. Expand d_i d_j/n and c d_i d_j to get remainder p²/n−p(h_i+h_j)/n+2pη_ij+h_i h_j/n+(c−1/n)d_i d_j. The last term squared sum O(V²/n²) where V=Σ(d_i−mean d)²≤Σh_i². E h_i⁴≤3mu²+mu; thus total squared remainder expectation O(mu²) including p³q n²≤mu². Cauchy cross O(√n mu²); denominator m² d_i d_j uniformly n²mu⁴(1+O(r)). Hence E||w||²=(q²+O(r))/(nmu²). Since δ between ||w||²/(1±λ*) same result; no division by q. Multiply by c^-2 on good to get Eδ/c²=n(q²+O(r))/mu². For p→1 these are additive asymptotics (not ratio), explicitly scoped.
+
+Degree centering a=n(n−1)p, β=1+(n−2)p. Independent edge linear L, adjacent unordered quadratic Z, Var L=aq/2, Var Z=n binom(n−1,2)p²q², Cov=0 by centered unmatched factor. U=S1−a=2L, V=S2−aβ=(4β−2)L+2Z; checked directly using η²=pq+(1−2p)η. Exact rational expansion S1²/S2=a/β+2U/β−V/β²+(U−V/β)²/S2. J=−2(1−1/β)L−2Z/β, EJ²=2aq+O(n). Thus EIPR=a/β+2q/mu+O(r/mu+mu^-2), including dense correction; bad graphs harmless by polynomial bound. H=S1³/S2² Hessian orders 1/(nmu³),1/(nmu⁴),1/(nmu⁵), times variance/cross bounds nmu,nmu²,nmu³ leave O(mu^-2). EH=a/β²+O(mu^-2). ρ=q/mu+O(r/mu+mu^-2), E F=n(q²+O(r))/mu², bad terms defined by exact difference and bounded.
+
+Combining gives a/β−2+a/β²+2q/mu+2nq²/mu²+O(nr/mu²). Use a=n(β−q), β=mu+1−2p: first three deterministic terms n−2+mu/β−nq/β². Expanding leaves n−1+1/mu+n(2q²−q)/mu²=n−1+n(p²+q²)/mu². All dropped errors absorbed for mu≤n; p=1 exact t=(n−1)^3/[n(n−2)]=n−1+1/n+O(n^-2), independently consistent. CLT centering ratio O(√(n log n)/mu^{3/2}) for q bounded below, requiring mu³/(n log n)→∞; no assertion below this range or q→0.
+
+No correction needed except optional precise global convention H=0 on empty graph (the manuscript already permits polynomial extension). Source heuristic genuinely justified to stated additive error, relative only when q does not vanish. Not external peer review.
