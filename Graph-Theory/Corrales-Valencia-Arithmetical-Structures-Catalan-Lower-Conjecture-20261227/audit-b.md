@@ -1,0 +1,23 @@
+# Corrales–Valencia Catalan lower conjecture half — independent cold mathematical/source PASS
+
+Exact corrected manuscript 14661 bytes SHA-256 d0b478f5e1d0e2d9ac9898c4810e33aca16084ec557fcad77caff0e777d516d5, dated 2026-12-27. Full exact source independently read. No mathematical issue found. This is only the lower inequality and strict path minimizer; no complete-graph upper inequality.
+
+## Unit pivots, exact collisions and search trees
+
+Forward substitution at diagonal one gives x_v=sum a_vi x_i, reduced diagonal d'_i=d_i-a_iv² and offdiagonal weights a'_ij=a_ij+a_iv a_vj. Symmetric integral positive fill preserves connected support, hence remaining d positive whenever at least two vertices; gcd invariant since removed x_v integer combination. Final singleton (0,1) and reverse recurrence yield strictly positive structure on original graph, fixed r coordinate one. Integer row/column elimination splits [1] direct summand, so critical torsion trivial. All permutations of non-root vertices generate valid structures.
+
+Consecutive nonadjacent elimination commutes in filled weights and inverse diagonals/coordinates, because both fill sets add and neither unit vertex changes other's incident edges. Conversely same structure obtained from two orders, let v first in one. In other order prior to v its unit diagonal remains unchanged: adjacent simultaneously-unit pair in connected graph with third vertex r contradicts two positive equations (both inequalities force a_uv=1 and no other neighbors). Thus v is nonadjacent at each earlier pivot; bubbling v to front is allowed in reverse prefix order and both suffixes yield same unique reduced structure. Induction proves exact equivalence.
+
+Support after eliminating S corresponds to original paths with interior vertices in S, inductively via positive fill; hence swap depends solely on connectivity in induced H[S+u+v], H=G-r. Reverse last-root forest recursion precisely matches descendant-before-ancestor linear extensions. For consecutive u,v, the suffix already removed in reverse leaves components of this induced graph; if same comp later vertex is its root and ancestor of earlier, else incomparable. Standard linear-extension adjacent swap connectivity proves bijection with forest count; supports disconnected H and weighted original graph. 
+
+## Independent exact diagnostic
+
+Enumerated every connected labeled simple graph of orders 2 through 5 (771 total), every designated root and every elimination permutation, 88,298 order instances. Independently computed BigInt filled adjacency, inversely lifted all diagonals and vertex coordinates, verified all original equations. Computed independent recursive last-root forest signature and checked bijection both ways between structure signatures and forest signatures, 34,146 repeated structures through commuting orders; no mismatch. This complements, not replaces, general proof.
+
+## Catalan and uniqueness
+
+Direct Aisbett arXiv:1202.0038v2 p1 lines 28–32 specifically credits Buchstaber–Volodin Thm9.4 for coefficientwise gamma bounds with equality only at path and star. Aisbett Thm4.2 itself provides tree-shift partial order and weak coefficient inequality, as cited; strictness is indeed explicit prior in Introduction, not inferred from partial order alone. Evaluating h(1)=f_0 as positive weighted sum gamma_i 2^(m−1−2i) gives strict vertex bound for non-path trees. Adding edges removes allowed swaps; an extra edge uv splits at least one class via order beginning uv and its swapped order, since in the bigger graph those two lie in one component and last is ancestor, so forests differ. Thus strict Catalan minimal connected search forest count.
+
+Choose r leaf of spanning tree to leave connected G-r. For non-tree with actual leaf, removing it preserves cycle, giving strict Catalan; non-tree with no leaves ordinary Laplacian d=degree>=2 has no unit first pivot and is extra. For non-path tree, delete any suitable leaf preserving a branch: degree>=4 survives, two branches at least one remains, or sole degree3 with n>=5 has an arm length>=2. Unique K1,3 remaining exception uses center x=6, leaf x=1,2,3 and d=1,6,3,2; equation and gcd verified, r=x3 distinguishes all five root-one pivots. Known path count completes only lower half. Singleton convention acknowledged correctly.
+
+Direct source Corrales–Valencia arXiv1604.02502 Conj6.10 final p23 confirms simple connected H and exact displayed lower/upper inequality; acknowledges right side Levine. Valencia–Villagran arXiv2101.05238 Conj3.9 p11 restates. Aisbett prior exact confirmed. No priority guarantee or upper-half claim.
