@@ -8,6 +8,11 @@ Sarvesh Kapre's [Dec. 26 revised preprint](https://sarveshkapre.com/papers/prefe
 
 ## New high-priority results
 
+- [All cyclic 3-sunlet models with arbitrary automorphism subgroups](Combinatorics/Gross-Krone-Martin-Cox-Three-Sunlet-All-Abelian-20261228/README.md): complete expected-dimension or exact generalized JC exception, also broader orbit generating criterion and two-orbit classification.
+- [Hildebrand–Göß BHC Conjecture 47](Convex-Optimization/Hildebrand-Goess-Boundary-Hyperplane-Covers-20261228/README.md): literal converse fails at tangent ellipsoids, exact repaired all-quadratic classification and factor necessity for sphere-sign-crossing, real covers only.
+- [All-dimensional convex-domain super-guarding](Computational-Geometry/MIT-CompGeom-SuperGuarding-Unbounded-Convex-Polygons-20261228/README.md): exact face-antichain threshold in d≥3 including nonexposed faces and unbounded domains, prior d3 credited.
+- [Slow Tribonacci prior-aware refinement](Number-Theory/Chung-Graham-Spiro-Pebody-Slow-Tribonacci-Refinement-20261228/README.md): Pebody already solved bounded multiplicity; improved explicit bound 3763, exact constant-candidate enumeration and typical-depth tail.
+- [Exact-order semimonotone matrices](Linear-Algebra/Chauhan-Dubey-ExactOrder-Semimonotone-Matrices-20261228/README.md): prior-derived Z-class Conj3.11 and all-k Remark4.1 results, unrestricted Conj3.12 still open.
 - [3-sunlet model affine dimension](Combinatorics/Gross-Krone-Martin-Cox-Three-Sunlet-All-Abelian-20261228/README.md): exact all finite abelian groups M≥5 (B trivial), resolving general even-order remaining case; prior odd theorem credited, level-1 consequence.
 - [Unbounded convex polygon opaque super-guarding](Computational-Geometry/MIT-CompGeom-SuperGuarding-Unbounded-Convex-Polygons-20261228/README.md): complete exact counts including parallel and nonparallel rays; Aldous–Barber–Üngör's earlier known regimes credited.
 - [Kao–Osting first spectral gap](Mathematical-Physics/Kao-Osting-Optimal-First-Spectral-Gap-20261228/README.md): exact high-contrast global optimal barrier shrinking constant, refined gap ratio and eventual unique width; prior one-barrier theorem credited.
