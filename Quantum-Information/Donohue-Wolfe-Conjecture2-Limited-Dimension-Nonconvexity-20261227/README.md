@@ -8,3 +8,6 @@ Two independent mathematical/source audits passed. The literal universal convexi
 **Stronger fixed-scenario companion:** four binary inputs per party suffice for nonconvexity at every finite dimension d, even with full local containment for d ≥ 16. Mixtures of at most 1, 2 or 3 dimension-d strategies are likewise nonconvex. Established projection-sum and self-testing results are credited; the source-question implication is prior-derived, not a new projection-sum theorem. Two independent cold audits passed the rationality editorial.
 
 [Four-binary-input companion](four-binary-inputs-companion.md) · [Audit A](four-binary-inputs-audit-a.md) · [Audit B](four-binary-inputs-audit-b.md)
+
+
+[Actual Lean four-projection reflection, compression and rank classification](Formal-FourProjection/README.md): 42 standard-only declarations, independently replayed at pinned versions; full quantum-model application remains prose.
