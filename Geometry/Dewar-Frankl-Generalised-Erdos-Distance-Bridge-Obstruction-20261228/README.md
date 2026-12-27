@@ -1,5 +1,11 @@
 # Generalized Erdős distances and the role of bridges
 
+## Products, sparse grids and algebraic curves · 27 December 2026
+
+[Proof guide and seven diagnostics](pin-fibers/README.md) · [49-page manuscript](pin-fibers/products-and-sparse-grids.pdf) · [Endpoint](pin-fibers/endpoint.md) · [Sparse iteration](pin-fibers/sparse-iteration.md) · [Curve supplement](pin-fibers/curve-pins.md) · [Four leaves](pin-fibers/four-leaves.md)
+
+We propose the sharp pinned order for positive-density subsets of a fixed-rank real progression times arbitrary levels, under the size and shortest-side conditions in the guide. The curve supplement gives a linear exterior-pin bound in specified arithmetic settings and a separate gain for sparse rectangles using two simultaneous rotations. The four-leaf box estimate is conditional and retains a loss when the box parameter grows. Both unrestricted questions remain open in this work.
+
 ## Exterior pins, oblique rows and branching graphs · 27 December 2026
 
 [Scope and checks](branching-and-pins/README.md) · [42-page draft](branching-and-pins/rows-and-branches.pdf) · [Exterior pins](branching-and-pins/few-progressions.md) · [Oblique rows](branching-and-pins/oblique.md) · [Rational shifts](branching-and-pins/rows-powers.md) · [Paths and subdivided stars in boxes](branching-and-pins/spider.md)
