@@ -1,0 +1,5 @@
+# Flux control versus force control: exact response and variance for multivariate OU systems
+
+For stable finite-dimensional Ornstein–Uhlenbeck models with linear responses and constant force inputs, stochastic Norton and Thévenin mean responses are exact reciprocals for every forcing amplitude. We characterize constrained stability, find exact full/drift covariance and the optimal constant martingale control variate, and show that standard subtraction may be arbitrarily harmful under oblique forcing. In a nondegenerate Gaussian scalar case the raw reciprocal estimator has infinite second moment despite a valid weak delta-method CLT; regularization restores the literal variance limit.
+
+[Proof](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md) · [Original paper](https://arxiv.org/abs/2305.08224). Two internal audits; classical OU and source stochastic control-variate mechanisms credited. Partial exact model resolution of response-equivalence question, not general nonlinear or many-body thermodynamic-limit theorem. No empirical or hardware claim.
