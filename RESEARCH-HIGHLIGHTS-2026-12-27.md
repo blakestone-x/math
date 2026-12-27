@@ -169,3 +169,8 @@ Latest independently audited checkpoint before this update: [786f780](https://gi
 
 - **Geodetic GI stronger companion:** [2-connected diameter-five hardness, fully faithful](Graph-Theory/Gorovoy-Zmiaikou-Geodetic-GI-Complete-20261228/Two-Connected-Diameter-Five.md); proof of single-block GI-completeness via classical design operations, two cold audits.
 - **Sliding-subset coupon collection:** [exact all-k centered Gumbel and moments](Probability/Abraham-Brockman-Sapp-Godbole-SlidingSubset-Coupon-20261228/) in the 2009 preprint's contiguous-window problem. Dense entropy shift and relative avoidance across overlapping windows; 2013 published version omitted question, single coupon endpoint prior-derived.
+
+## Flagship Gaussian persistence result
+
+- **Feldheim–Feldheim–Muirhead (2026), Question 3:** [literal marginal spectral mass prediction disproved in every d≥2; exact positive theorem under isotropic pointwise density](Probability/Feldheim-Feldheim-Muirhead-Marginal-Persistence-20261228/). Smooth spectral anisotropy on separated annuli produces different capacity and actual persistence constants along subsequences despite the prescribed radial mass regularity. The weaker capacity-normalized law survives in the example. Two independent cold audits for each theorem, external priority provisional. No d1 general disproof.
+- **Borsuk triangle branch:** [actual Lean generic 3-fold 11-color construction and exact universal 17-node dual](Geometry/Hujter-Langi-Fractional-Borsuk-Uniform-Gap-20261228/Formal-TriangleCover/), 47 independently replayed declarations; no Lean geometry claim.
