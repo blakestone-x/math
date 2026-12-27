@@ -1,0 +1,44 @@
+# Pinned distances on correlated grids, sparse rectangles and graphs
+
+**27 December 2026 · AI-assisted proof candidates for independent review**
+
+[Geometry project](../README.md) · [Earlier grid arguments](../pin-scales/README.md) · [Other approaches to bridge trees](../hinge-transfer/star/README.md)
+
+Write $D_x(P)$ for the number of distinct positive distances from a point $x$ into an $n$-point set $P$ and $L=\log(2n)$. The target in these notes is
+$$
+                       \sum_{x\in P}D_x(P)\gg n^2/\sqrt L.
+$$
+This would imply the strong maximum-pin bound by averaging. For a fixed connected simple graph with $v$ vertices and $k$ bridges the target is $\gg_G n^{v-1}/L^{k/2}$ labeled length records on injective drawings. **Both unrestricted problems remain open in this work.**
+
+## Main direct argument
+
+Take the integer square of side $m$, impose a single set of allowed classes modulo $Q\le m^{1-\epsilon}$ and keep any fixed positive fraction of the allowed sites. A label means one allowed residue pair. Reveal a uniform label one prime power at a time, in the specified order.
+
+* [Equal branching](global-mask.md) reaches the pinned target when $Q$ is a squarefree product of primes $1\bmod4$ and each projection onto any subset of the prime coordinates has equal nonempty fibers. It also gives a version for prime powers.
+* [Unequal probabilities](balanced.md) uses just one chain of conditional laws. At a split prime $p$ the ratio of positive transition probabilities, including across different histories, may grow like $(1+\log p)^\nu$ for fixed $\nu<1/2$, up to a constant. See §1 for the precise singleton, prefix and nonsplit hypotheses. Section 7 gives a family with full individual projections, dependence across the entire chain and vanishing density even after comparison to equal branching at the same modulus and order.
+
+The proof counts a pin and two arms of equal length. The new weights give the same product on each feasible triple but allow a symmetric inequality at a prime where the three conditional supports differ. These two arguments use the earlier elementary sieve and rotation lemmas and do not require the Price or Zou preprints. The tree conclusion follows as in [graph assembly](../pin-scales/graphs.md), since each positive fraction still satisfies the original density requirement with a new constant. Graphs with cycles additionally require the rooted drawing input specified there.
+
+Compare the separate [paired prime](../all-paired.md) and [row and column](../log-patterns.md) arguments. Those impose different restrictions and allow cases with no control on the conditional probabilities.
+
+## What a sparse counterexample would need
+
+Here $N$ is the number of grid sites and $T=\log(N/n)$ is large but at most $c\sqrt{\log N}$.
+
+1. [Leading digits](leading-digits.md) and [an extra digit of squared length](norm-digit.md) give lower bounds when the first nonzero residue digit of a displacement is predictable up to a small list.
+2. [Overlapping successes](overlap.md) allows predictions that succeed only a vanishing fraction of the time.
+3. [Concentration at one depth](concentration.md) deduces a necessary condition with no prediction assumption. At most split primes in a fixed polynomial range, on each side, almost all points must agree through one level and then spread out at the next. Section 4 bounds the **sum of the expected absolute order errors**, weighted by log primes, by $O_A(T^{1-\kappa})$ for some $\kappa>0$ outside an exceptional list. Section 5 turns that estimate into a common ideal with small individual clearing denominators. This allows common depth zero, so it need not reduce the box size.
+
+These arguments rely on the linked local estimates, including the reciprocal-prime input for varying fields in the sparse rectangle results. They do not use the two global distance claims.
+
+## Other results and conditional steps
+
+* [Successive reductions](restart.md) gives a small-difference-set inverse result on grids with a power bound on projection fiber ratios. The condition is imposed once on the original allowed set. The sharp conclusion in §7 is conditional. Compare [the second-moment argument](../hinge-transfer/star/balanced-masks.md), which uses a different measure of the projection fibers.
+* [Mixed local predictors](local-predictors.md) allows different tests at different primes and gives a conditional sharp bound on sparse arithmetic boxes.
+* [Rich isometries](rich-motions.md) §§1–3 use the classical Guth–Katz motion estimate to obtain concentric circles or a subset with a small difference set. Sections 4–7 apply the result conditionally to graphs, including a radial second-moment exponent below $11/6$ for three bridges under the stated arithmetic assumptions.
+
+The conditional steps are subject to the specified repository arguments and intermediate inputs from [Price v1](https://hexagonmath.org/2612.03581v1) and [Zou v1](https://www.proofforum.org/abs/PF:2026.000053). We have not certified those inputs.
+
+## Reproduction
+
+Run `python3 replay.py` in this directory. The [runner](replay.py) uses the standard library and compares all nine scripts with their corresponding text outputs. The tests check finite identities, examples, counts and exponent calculations. They cannot verify the full proofs, the asymptotic estimates or novelty.

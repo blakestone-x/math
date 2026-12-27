@@ -1,5 +1,11 @@
 # Generalized Erdős distances and the role of bridges
 
+## Dependent residue choices, sparse grids and three bridges · 27 December 2026
+
+[Proof guide and nine replay checks](pin-couplings/README.md) · [Unequal conditional probabilities](pin-couplings/balanced.md) · [Aggregate order errors](pin-couplings/concentration.md) · [Rich motions and graphs](pin-couplings/rich-motions.md)
+
+We propose the sharp pinned sum for a class of Gaussian grids allowing unequal branching along a single chain of prime powers. The direct proof avoids the two recent distance preprints. On sparse rectangles, a separate argument forces strong concentration of the local orders in any counterexample, with a weighted bound on the total error outside an exceptional prime list. The three-bridge applications use additional conditional inputs. Neither unrestricted conjecture is claimed here.
+
 ## Coupled prime restrictions and larger displacement lists · 27 December 2026
 
 Write $L=\log(2n)$. **The unrestricted strong pinned problem and the unrestricted graph formula remain open here.** These are proposed proofs for review.
