@@ -1,5 +1,11 @@
 # Generalized Erdős distances and the role of bridges
 
+## Strong pinned distances under bounded doubling · 27 December 2026
+
+[Results and verification](pinned-604-additive-sets/README.md) · [Manuscript](pinned-604-additive-sets/pinned.pdf) · [Paths of bridges](pinned-604-additive-sets/paths.md) · [Bisector criterion](pinned-604-additive-sets/bisectors.md)
+
+The proposed pinned lower bound is $\sum_x D_x(P)\gg_K n^2/\sqrt{\log(2n)}$ whenever $|P+P|\le K n$, uniformly over generators. The graph transfer covers all fixed connected graphs on this class and on sets of positive normalized additive energy. Separate estimates give the sharp lower bound for two bridges under a condition on the number of equal-length segment pairs. These are internal research drafts. Strong #604 and the graph law on unrestricted sets with bridges remain open here.
+
 ## Chains, dense drawings and arithmetic progressions · 27 December 2026
 
 [Results and scope](beyond-bridgeless/README.md) · [Equal-distance matrix](beyond-bridgeless/operator.pdf) · [Dense families](beyond-bridgeless/dense.pdf) · [Pinned progression theorem](beyond-bridgeless/boxes.pdf) · [Checks](beyond-bridgeless/verification.md)
