@@ -1,0 +1,3 @@
+# Exact narrow-sector power-logconcavity normalization and 2/3 threshold
+
+**Status:** independently internally audited, external priority provisional. Determines the optimal scale for circular sectors of narrowing angle, for every fixed power exponent 0<α<1. Limit of −log κ*/ν is max[(1−α)s³+s−atanh(s)] with positive exponent exactly α<2/3. In particular no dimension-dependent positive uniform scale for α=1/2 or any α<2/3, using Cartesian products for higher dimensions. No claim for optimal arbitrary-convex-domain λD² estimate or uniform scale for α≥2/3. Prior existence and unscaled counterexample credited. [Proof](Proof.md) · [audit A](Audit-A.md) · [audit B](Audit-B.md).
