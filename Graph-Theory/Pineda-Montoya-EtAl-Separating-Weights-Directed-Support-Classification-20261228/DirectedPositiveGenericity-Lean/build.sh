@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
-deps="${DIRECTED_GENERICITY_DEPS:-$here/.lake/packages}"
+deps="${DIRECTED_NULL_DEPS:-$here/.lake/packages}"
 lean_bin="${LEAN_BIN:-lean}"
 command -v "$lean_bin" >/dev/null
 "$lean_bin" --version | grep -F 'commit 714601baf118066cbf3f282361339c6d06665b2a'
@@ -16,7 +16,7 @@ packages=(
   'plausible 264309b5c0c10e569025a53ab6440a45c03133e4'
   'proofwidgets 82d457fb3bdd9efadbae06608ff337d689efdddf'
 )
-obj="$(mktemp -d "${TMPDIR:-/tmp}/directed-genericity-build.XXXXXX")"
+obj="$(mktemp -d "${TMPDIR:-/tmp}/directed-null-build.XXXXXX")"
 lp="$obj"
 for spec in "${packages[@]}"; do
   read -r name expected <<<"$spec"
@@ -27,7 +27,7 @@ for spec in "${packages[@]}"; do
   [[ -d "$lib" ]] && lp="$lp:$lib"
 done
 export LEAN_PATH="$lp"
-modules=(RankOnePencil DirectedCycleCoeff DirectedConnectivity DirectedMoving DirectedSeparation DirectedCertificate DirectedGenericity)
+modules=(RankOnePencil DirectedCycleCoeff DirectedConnectivity DirectedMoving DirectedSeparation DirectedCertificate DirectedGenericity DirectedDegree DirectedNull)
 for name in "${modules[@]}"; do
   cp "$here/$name.lean" "$obj/$name.lean"
 done
