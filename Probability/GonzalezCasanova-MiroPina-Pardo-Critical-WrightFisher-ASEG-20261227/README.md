@@ -1,0 +1,5 @@
+# Critical Wright–Fisher efficiency and ASEG: quantitative critical limit and pathwise correction
+
+**Status:** two independent mathematical/source audits PASS. [González Casanova–Miró Pina–Pardo](https://arxiv.org/pdf/1902.07359v4) critical conjecture after Corollary1 p18, κ=1, α=1/2, interpreted in the source SDE and ASEG birth/death normalization; qualitative X→0 already follows from [Berzunza Ojeda–Pardo 2025](https://alea.impa.br/articles/v22/22-28.pdf) Proposition5.7(ii). New candidate quantitative extinction asymptotics, conditional Rayleigh/near-critical tilted limits, fixed-state local probabilities and reflected log-path diffusion. A null-recurrent counterexample refutes the literal almost-sure divergence statement in their Theorem1.13(ii) (journal p720), which valid duality instead supports in probability. No accepted erratum claimed. The earlier source's Eq(2.7) generator display p14 lacks the SDE's half factor. Frozen proof source-version/pinpoint corrections applied only, same mathematical theorem. No settled research priority or external peer review.
+
+[Proof](paper.md) · [Audit A](audit-a.md) · [Audit B](audit-b.md).

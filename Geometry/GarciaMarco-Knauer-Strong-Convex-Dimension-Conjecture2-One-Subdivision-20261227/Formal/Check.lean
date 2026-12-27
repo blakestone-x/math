@@ -1,0 +1,92 @@
+import ParabolicSubdivision
+
+#check ParabolicSubdivision.M_positive
+#print axioms ParabolicSubdivision.M_positive
+#check ParabolicSubdivision.A_big
+#print axioms ParabolicSubdivision.A_big
+#check ParabolicSubdivision.num_bounds
+#print axioms ParabolicSubdivision.num_bounds
+#check ParabolicSubdivision.t_bounds
+#print axioms ParabolicSubdivision.t_bounds
+#check ParabolicSubdivision.t_strictMono
+#print axioms ParabolicSubdivision.t_strictMono
+#check ParabolicSubdivision.sum_num_injective
+#print axioms ParabolicSubdivision.sum_num_injective
+#check ParabolicSubdivision.pair_sum_separation
+#print axioms ParabolicSubdivision.pair_sum_separation
+#check ParabolicSubdivision.midpoint_parabola
+#print axioms ParabolicSubdivision.midpoint_parabola
+#check ParabolicSubdivision.label_bounds
+#print axioms ParabolicSubdivision.label_bounds
+#check ParabolicSubdivision.label_strict
+#print axioms ParabolicSubdivision.label_strict
+#check ParabolicSubdivision.t_of_vertex_bounds
+#print axioms ParabolicSubdivision.t_of_vertex_bounds
+#check ParabolicSubdivision.t_of_vertex_injective
+#print axioms ParabolicSubdivision.t_of_vertex_injective
+#check ParabolicSubdivision.p_bounds
+#print axioms ParabolicSubdivision.p_bounds
+#check ParabolicSubdivision.u_bounds
+#print axioms ParabolicSubdivision.u_bounds
+#check ParabolicSubdivision.u_separation
+#print axioms ParabolicSubdivision.u_separation
+#check ParabolicSubdivision.gap_square
+#print axioms ParabolicSubdivision.gap_square
+#check ParabolicSubdivision.old_support_old
+#print axioms ParabolicSubdivision.old_support_old
+#check ParabolicSubdivision.new_support_new
+#print axioms ParabolicSubdivision.new_support_new
+#check ParabolicSubdivision.old_support_new
+#print axioms ParabolicSubdivision.old_support_new
+#check ParabolicSubdivision.new_support_old
+#print axioms ParabolicSubdivision.new_support_old
+#check ParabolicSubdivision.vertex_exposed
+#print axioms ParabolicSubdivision.vertex_exposed
+#check ParabolicSubdivision.vertex_injective
+#print axioms ParabolicSubdivision.vertex_injective
+#check ParabolicSubdivision.endpoint_injective
+#print axioms ParabolicSubdivision.endpoint_injective
+#check ParabolicSubdivision.u_gap_gt_one
+#print axioms ParabolicSubdivision.u_gap_gt_one
+#check ParabolicSubdivision.mid_abscissa_injective
+#print axioms ParabolicSubdivision.mid_abscissa_injective
+#check ParabolicSubdivision.midpoint_exposed
+#print axioms ParabolicSubdivision.midpoint_exposed
+#check ParabolicSubdivision.midpoint_injective
+#print axioms ParabolicSubdivision.midpoint_injective
+#check ParabolicSubdivision.midpoint_not_vertex
+#print axioms ParabolicSubdivision.midpoint_not_vertex
+#check ParabolicSubdivision.liftVertex_injective
+#print axioms ParabolicSubdivision.liftVertex_injective
+#check ParabolicSubdivision.subdivision_edge_iff
+#print axioms ParabolicSubdivision.subdivision_edge_iff
+#check ParabolicSubdivision.subdivision_midpoint_actual
+#print axioms ParabolicSubdivision.subdivision_midpoint_actual
+#check ParabolicSubdivision.actual_subdivision_drawing
+#print axioms ParabolicSubdivision.actual_subdivision_drawing
+#check ParabolicSubdivision.for_every_simple_graph
+#print axioms ParabolicSubdivision.for_every_simple_graph
+#check ParabolicSubdivision.gridOld_exact
+#print axioms ParabolicSubdivision.gridOld_exact
+#check ParabolicSubdivision.gridNew_exact
+#print axioms ParabolicSubdivision.gridNew_exact
+#check ParabolicSubdivision.grid_exact
+#print axioms ParabolicSubdivision.grid_exact
+#check ParabolicSubdivision.scale_line
+#print axioms ParabolicSubdivision.scale_line
+#check ParabolicSubdivision.scale_midpoint
+#print axioms ParabolicSubdivision.scale_midpoint
+#check ParabolicSubdivision.grid_vertex_exposed
+#print axioms ParabolicSubdivision.grid_vertex_exposed
+#check ParabolicSubdivision.gridMid_exact
+#print axioms ParabolicSubdivision.gridMid_exact
+#check ParabolicSubdivision.grid_midpoint_exposed
+#print axioms ParabolicSubdivision.grid_midpoint_exposed
+#check ParabolicSubdivision.scale_injective
+#print axioms ParabolicSubdivision.scale_injective
+#check ParabolicSubdivision.grid_midpoint_not_vertex
+#print axioms ParabolicSubdivision.grid_midpoint_not_vertex
+#check ParabolicSubdivision.coordinate_bound
+#print axioms ParabolicSubdivision.coordinate_bound
+#check ParabolicSubdivision.polynomial_grid_bound
+#print axioms ParabolicSubdivision.polynomial_grid_bound
