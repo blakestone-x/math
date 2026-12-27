@@ -2,6 +2,8 @@
 
 **27 December 2026 · proposed proofs for review**
 
+**27 December 2026** · [Positive extension operators, complemented copies and strict inclusions in free Banach lattices](Positive/README.md). [New Theorems 11–22](Positive/paper.pdf#page=10) with [two quotient proofs](Positive/HANDOFF.md).
+
 **27 December 2026** · [Analytic completeness on smooth complex planes](Derivatives/../paper.pdf) · [Comparison with prior work](Derivatives/../reviews/analytic-complex-priority.md) · [Cantor–Bendixson derivatives preserve exact subquotients](Derivatives/README.md) · [Successor ordinals and equivalent norms](Derivatives/paper.pdf)
 
 **Theorems 50, 52 and 53.** For every fixed positive finite \(m\), being an isometric subquotient of the continuous functions on \([0,\omega m]\) is complete analytic on smooth norms in each complex dimension at least two. Already on a compact family of smooth planes, the least possible endpoints are exactly \(\omega m\) and \(\omega(m+1)\). The norms have the same segments on their spheres and identical derivatives of every order there and at nonzero real vectors. Thus changes invisible to all those derivatives can decide the existence of a representation. [One limit](faces-analytic-complete.tex) · [Additional dimensions](faces-analytic-many.tex) · [All finite multiplicities in the plane](faces-analytic-plane-many.tex) · [Adversarial review](reviews/plane-many-audit.md)

@@ -1,5 +1,7 @@
 # Complex isometric subquotients · 27 December 2026
 
+**27 December 2026** · [Positive extension operators, complemented copies and strict inclusions in free Banach lattices](Positive/README.md). [New Theorems 11–22](Positive/paper.pdf#page=10) with [two quotient proofs](Positive/HANDOFF.md).
+
 **27 December 2026** · [Analytic completeness on smooth complex planes](Derivatives/../paper.pdf) · [Comparison with prior work](Derivatives/../reviews/analytic-complex-priority.md) · [Cantor–Bendixson derivatives preserve exact subquotients](Derivatives/README.md) · [Successor ordinals and equivalent norms](Derivatives/paper.pdf)
 
 **27 December 2026** · [Positive isometries and the power set algebra](Positive/README.md) · [Negative answers to Rondoš–Sobota 4.6 and Brech–Koszmider](Positive/paper.pdf) · [Complete Lean example for 4.6](Positive/formal/README.md) · [Independent checks](Positive/reviews)
