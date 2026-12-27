@@ -1,5 +1,13 @@
 # Complete coupling of cyclic Fourier determinantal measures fails on Z/9
 
-Negative answer to Russell Lyons's explicit 2003 §11 cyclic-group complete-coupling question. Already the two-mode union marginals contradict a deterministic triangle score inequality for the induced permutation. Inherits to every finite group with a cyclic-nine quotient, and gives positive pair-total-variation separation. No minimal-order claim; separate disjoint-coupling question and nested monotone couplings unaffected. Two independent internal mathematical/source audits passed; priority provisional. Exact integer checker independently replayed for 5,184 normalized admissible permutations; analytic proof needs no enumeration.
+Negative answer to Russell Lyons's explicit 2003 §11 cyclic-group complete-coupling question. Already the two-mode union marginals contradict a deterministic triangle score inequality for the induced permutation. Inherits to every finite group with a cyclic-nine quotient, and gives positive pair-total-variation separation. The original negative proof did not assert minimality; separate disjoint-coupling question and nested monotone couplings unaffected. Two independent internal mathematical/source audits passed; priority provisional. Exact integer checker independently replayed for 5,184 normalized admissible permutations; analytic proof needs no enumeration.
 
 [Proof](paper.md) · [Audit A](audit-a.md) · [Audit B](audit-b.md) · [Exact checker](check.js)
+
+## Exact minimum cyclic order
+
+[Algebraic full-union couplings for every cyclic order 1–8](minimum-nine.md), making 9 the exact smallest cyclic order without complete coupling. Source already reported computational existence through 7. Three independent internal audits ([A](minimum-audit-a.md), [B](minimum-audit-b.md), [C](minimum-audit-c.md)); [exact supplied checker](minimum-check.js) and [independent BigInt full-subset checker](minimum-full-subset-independent-check.js) with 17,576 full subset equations. Priority provisional.
+
+## Elementary abelian binary groups
+
+[Complete coupling holds exactly in dimensions 0–2](walsh.md); dimension 3 admits all simultaneous pair laws but not the required four-mode event, while higher dimensions fail already on pair support. Inherits to groups with (Z/2)^3 quotient. Prior polar/Gram rank obstruction credited. [Audit A](walsh-audit-a.md) · [Editorial audit A](walsh-editorial-audit-a.md) · [Audit B](walsh-audit-b.md).
