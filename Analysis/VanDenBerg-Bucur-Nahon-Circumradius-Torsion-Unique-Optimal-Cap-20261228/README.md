@@ -1,3 +1,7 @@
 # Fixed-circumradius torsion: unique optimal chorded ball and sharp high-dimensional profile
 
 Source already proves existence of a chorded ball optimizer. Here every optimizer is congruent to one unique cap in every dimension, with unique fail point at chord midpoint, strict concavity of the cap normal-slope profile, and uniform √d g_d(h)→√(2/π)√(1−h²), optimizer h_d=O(d^-1/6), normalized optimum error O(d^-1/3). Classical torsion Brunn–Minkowski/moving-plane/source boundary facts credited. No claim of perimeter/volume/diameter resolution here or physical device validation. Two independent internal mathematical/source audits passed; priority provisional. [Proof](paper.md) · [Audit A](audit-a.md) · [Audit B](audit-b.md).
+
+## Strict boundary-slope Minkowski rigidity and other constraints
+
+[New rigidity theorem](strict-minkowski-rigidity.md) proves equality of aligned boundary slope implies positive homothety (superharmonic Hopf, nonsingular inverse-gradient patch, exact Hessian equality, analytic extension). Resolves planar fixed-perimeter uniqueness highlighted in source v2 and all-dimensional fixed-diameter uniqueness; general continuous coercive monotone degree-one Minkowski-sublinear constraints, including mean width. Earlier pointwise torsion BM and integrated equality credited. [Audit A](strict-rigidity-audit-a.md) · [Audit B](strict-rigidity-audit-b.md). No higher-dimensional surface-area or volume claim.
