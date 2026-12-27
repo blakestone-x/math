@@ -2,6 +2,10 @@
 
 This seven-module package proves the exact efficient total k-domination classification, total-domatic number, and injective chromatic number on the actual canonical path-by-cycle Cartesian product for every m≥2,n≥3. These are the three cylinder graph questions identified in Section 6 of Wehrmann–Koster, "Efficient total domination and related invariants in torus graphs", Discrete Applied Mathematics 389 (2026), 106–118, DOI 10.1016/j.dam.2026.03.047. External novelty and acceptance are provisional.
 
+
+**Independent cold public checkout reproduced successfully (27 December 2026).** [Full reproducibility receipt](Cold-Public-Replay.md) · [Minimal reproduction script](reproduce-cold.sh) · [Nine checked illustrative examples](Examples.lean) and [independent finite CSP example audit](Example-Audit.md). Fresh public proof checkout and fresh pinned Mathlib dependency checkout; all 3319 required files downloaded from the official cache anew, seven modules plus standalone importer passed with 236 distinct standard-only declarations. Not a public CI run or a full Mathlib source build.
+
+
 ## Exact theorem scope
 
 1. `CylinderETD.actualCylinder_ETD_classification` proves the stated existence iff for finite subsets of actual graph vertices with exactly k neighbors in the subset at every vertex, all positive integer k. The graph is the pathGraph Cartesian product with a cycle represented on ZMod n; this canonical adjacency was proved explicitly.
