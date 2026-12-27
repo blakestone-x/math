@@ -17,3 +17,9 @@
 [Joint independent FIN-clock sum limit](Constant-Speed-Full-Functional-Limit.md) for genuine regular variation or finite means: simultaneous equal/unequal heavy indices, all scale-weight subsequences, precise annealed and environment-rescaled quenched scope. Exact source per-neighbor rates total 2; CSRW remains conservative even in explosive variable-speed regimes. Both cold independent [audit A](CSRW-Audit-A.md) and [audit B](CSRW-Audit-B.md). No claim variable-speed singular scaling or arbitrary non-RV tail convergence.
 
 [Actual TrapLifetime Lean12](Formal-TrapLifetime/) formalizes genuine PZ/positive unbounded cutoff and finite resistance/time-change algebra; full process theorems remain prose.
+
+## Partial but exact variable-speed scaling result (strict subcritical, both heavy)
+
+[Product intersection clock limit and actual deterministic-time spatial laws and joint maxima](Subcritical-Variable-Speed-Intersection-Clock-FDD-Maxima.md), via annealed heat-density convergence, L² temporal smoothing, initial germ positivity and dilation ergodicity. Both cold [Audit A](VSRW-Audit-A.md) and [Audit B](VSRW-Audit-B.md). Exact conjectured exponents for pure powers and RV norming. The clock may still have random plateaus; full J1 VSRW path convergence, all-interval strictness, source occupation-density equations and arbitrary non-RV tails not proved.
+
+[Actual ClockInverse Lean12](Formal-ClockInverse/) formalizes Fubini/countable plateaux, fixed-level absence under measure-preserving dilations and monotone inverse convergence; full stochastic construction remains prose.
