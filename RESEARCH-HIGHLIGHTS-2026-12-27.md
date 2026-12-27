@@ -12,6 +12,8 @@
 
 **New sharp PDE classification:** [Exact all-p commutator interval on every planar polygon, including holes](Analysis/TerElst-Ouhabaz-Polygon-DtN-Exact-Sharp-Commutator-Interval-20261228/), determined by the most reentrant angle; every nonconstant Lipschitz multiplier fails at and outside both endpoints. Dual cold; stronger companion to Problem3, classical kernel/commutator prior credited.
 
+**New rigorous inverse-PDE correction and repair:** [One-snapshot unknown-initial Lipschitz obstruction and valid two-snapshot theorem](Analysis/Cristofol-Kawano-Inverse-Heat-One-Snapshot-Obstruction-Two-Snapshot-Repair-20261228/), explicit counterfamily to nonvacuous repair, sharp terminal H² and exact sufficient conditions. Original homogeneous positivity is vacuous; no uniqueness disproof, final publisher text not reviewed; earlier stronger analytic-norm prior credited. Dual cold.
+
 **New structural game theorem:** [Nim with shared pass has exact eventual arithmetic periodicity on every fixed slice](Combinatorial-Games/Morrison-Friedman-Landsberg-Nim-With-Pass-Exact-Fixed-Slice-Periodicity-20261228/), all finite pass counts and heap numbers, exact finite-state bound and 89,372 literal checks. Dual cold, fixed-slice question resolved, unrestricted formula open.
 
 **New exact heat-model spectral classification:** [Dual-phase-lag coupled modal evolution, sharp spectral Gevrey loss and singular lag crossover](Analysis/Chirita-Ciarletta-Tibullo-Dual-Phase-Lag-Exact-Modal-Gevrey-Crossover-20261228/), prior qualitative instability/stability explicitly credited; dual cold, specified norm and no hardware validation.
