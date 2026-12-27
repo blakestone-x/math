@@ -2,6 +2,8 @@
 
 ## Selected high-value results for review
 
+**New:** [Periodic elliptic homogenization: Questions 5.1 and 5.3, all scalar orbits](Analysis/Guo-Sprekeler-Tran-Periodic-Nondivergence-Homogenization-20261228/), with stronger harmonic-data obstruction and constructive diagonal response classification for Q5.2 (not cell-free).
+
 **New:** [Generalized Erdős distance Conj6.6 counterexample and sharp bridge-block logarithmic loss](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/); [Wiese 2019 all-Hurst first-exit/first-span moment conjecture and corrected density formula](Probability/Wiese-FBM-Span-Exit-Mellin-Identity-20261228/). Both internally audited; direct first-span geometric prior additionally credited in the reflected-fBM proof.
 
 **New:** [Szász exact local limit and microscopic invariant density](Probability/Szasz-Locally-Perturbed-Heavy-Tail-Local-CLT-20261228/); [actual Lean 4 geometric core of the Phillips nine-vertex counterexample](Geometry/Phillips-Optimal-Convex-Polygon-Disc-Filling-20261228/Formal-ThreeReflex/) independently replayed. The finite geometric coverage/containment is machine-checked; the global optimum argument remains prose.
