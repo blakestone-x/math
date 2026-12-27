@@ -1,0 +1,73 @@
+# Sharp pinned distances on structured sets and tests for the remaining case
+
+**27 December 2026 · AI-assisted research drafts for independent review**
+
+[28-page manuscript](pinned.pdf) · [LaTeX source](pinned.tex) · [Paths supplement](paths.md) · [Bisectors supplement](bisectors.md) · [Project index](../README.md)
+
+Let $P$ consist of $n$ distinct planar points, $L=\log(2n)$, and $D_x(P)$ count positive distances from $x$ to $P$. The strong form of [Erdős problem 604](https://www.erdosproblems.com/604) asks for $\max_xD_x(P)\gg n/\sqrt L$ uniformly over $P$. Our main proposed result is
+
+$$
+ |P+P|\le K n\quad\Longrightarrow\quad
+ \sum_{x\in P}D_x(P)\gg_K n^2/\sqrt L.
+$$
+
+The doubling bound $K$ is fixed. There is no fixed choice of generators, lattice, field, side lengths or angles. The argument permits these to change with $n$. In particular it goes beyond the [companion result for dense subsets of fixed progressions](../beyond-bridgeless/boxes.tex). Constants may deteriorate as $K$ grows. **The unrestricted pin and graph conjectures remain open in this work.**
+
+## Main argument
+
+The proof embeds the set densely in an additive box and preserves all relevant distance tests in an algebraic model. Rotations that preserve many differences generate a sequence of fields. On each range of primes the long coordinates support an order in the corresponding field. The short coordinates tell us which member of a conjugate pair of prime ideals to test. The critical step is bounding how many allocations of valuations can survive at the same length, even when the generators are rationally dependent.
+
+| Part | What to check |
+|---|---|
+| [Main proof](bounded-doubling.md) | Choice of scales, order action, normalized local tests, removal of rare rotations and descent |
+| [Algebraic inputs](specialization.md) | Preservation of sign patterns, degree and height bounds, uniform reciprocal prime sums |
+| [Sieve](sieve.md) | Fourier estimates when exclusions depend on the shorter coordinates, including relative bounds for small sets |
+| [Valuation allocations](leaves.md) | Two-color tensor witnesses, simultaneous determinant charges and the sign rule |
+| [Extensions](extensions.md) | Two dense subsets under arbitrary relative translation, sparse integer rows, high additive energy and graph assembly |
+
+We use the prime-sum argument and one-sided sieve idea in [Price, §§23, 26–27](https://hexagonmath.org/2612.03581v1). The unrestricted ordinary-distance result and inverse statements in that program are not assumed. There are also separate treatments of [rank two](rank-two.md), [all pins in balanced boxes](axes.md) and [unequal sides](anisotropic.md).
+
+## Graph consequences
+
+A record lists the lengths of the labeled edges of an injective drawing. The proposed universal worst-case order for a fixed connected simple graph with $v$ vertices and $b$ bridges is
+
+$$
+                     n^{v-1}/L^{b/2}.
+$$
+
+Square grids give the corresponding upper example. For the lower bound we obtain the following routes, with constants depending on the fixed parameters.
+
+| Input on the point set | Graphs covered | Where to look |
+|---|---|---|
+| Bounded doubling, or $E^+(P)\ge c n^3$ for fixed $c>0$ | Every fixed connected graph | [Extensions §§3–4](extensions.md) |
+| The sparse integer row hypotheses, permitting unrestricted vertical spacings | Every fixed connected graph | [Extensions §2](extensions.md) |
+| A tail condition on perpendicular bisector multiplicities, including $\sum_\ell w_\ell^2=O(n^2 L^{3/2})$ | Every fixed connected graph | [Bisectors](bisectors.md) |
+| At most $O(n^3 L^{1/4})$ pairs of directed positive-length segments of equal length | Every graph with two bridges, even for a positive fraction of all injective drawings | [Hinges, (8)](hinges.md) and [Paths, (2)](paths.md) |
+| The motion count or two-orientation cover condition in the paths supplement | Every graph whose contraction after deleting bridges is a path, also for dense families | [Paths](paths.md) |
+
+In the first three rows, trees need only the pin argument. For graphs with cycles the transfer invokes the separate [bridgeless manuscript](../arbitrary-plane/paper.tex). The last two rows use the incidence estimates in §§2–3 of the [equal-distance matrix manuscript](../beyond-bridgeless/operator.tex) and, for nonsingleton components, the [dense drawing manuscript](../beyond-bridgeless/dense.tex). The 28-page PDF includes the main argument, extensions, hinge and localization results. The paths and bisector notes are later supplements.
+
+## What a counterexample would have to do
+
+Here $E^+(P)$ counts ordered solutions to $a+b=c+d$. If $\max_xD_x(P)=o(n/\sqrt L)$, the same failure persists on every subset of size comparable to $n$. Our arguments impose all of the following restrictions, with sampling recomputed on each such subset.
+
+* [Additive energy](extensions.md) must be $o(n^3)$. Otherwise Balog–Szemerédi–Gowers gives a linear-sized subset with bounded doubling.
+* Choose a uniform ordered distinct pair $(x,y)$ and choose $y'$ uniformly on its circle around $x$. With probability tending to one $y'\ne y$. The [bisector](bisectors.md) of $y,y'$ must contain many more than $\sqrt L$ pins and support many more than $L^{3/2}$ ordered reflected pairs, in the precise sense of divergence in probability.
+* Even given the pin, radius and original endpoint, the chance of locating $y'$ using a fixed number of disks each containing $O(\sqrt n\log n)$ points must vanish. [Localization](localization.md) also controls proper subfields and rotation degrees.
+
+A failure of the sharp support bound for **all injective hinges** would imply the pin failure above, since one pin with $D$ radii gives at least $D(D-1)$ ordered records. It would also force $Q/(n^3 L^{1/4})\to\infty$ for the equal-length count $Q$ in the table. Under uniform hinge sampling followed by a uniform hinge of the same record, [the two arm scales](hinges.md) would have to escape every global list of $O(\log n)$ scale pairs and every bounded-degree relation chosen separately for the two centers. These results do not show that such behavior is impossible. A failure for some other graph need not imply failure for hinges.
+
+## Verification and scope
+
+Three internal mathematical reviews of the bounded-doubling argument and its dependencies found no fatal gap. Separate reviews covered the hinge estimates, the operator decomposition, the extension arguments and the original localization proof. The working drafts include later refinements. None of this is external peer review or formal verification. We do not assert priority.
+
+Use Python 3.10 or later with assertions enabled and no third-party modules. Run each command in this directory and compare stdout to the corresponding saved file.
+
+| Command | Saved output | Diagnostic |
+|---|---|---|
+| `python3 check_allocations.py` | [allocations-results.txt](allocations-results.txt) | Gaussian allocations, 1,920 candidates, 2,118 witness colorings and 1,129 charged minors |
+| `python3 check_boxes.py` | [boxes-results.txt](boxes-results.txt) | Seven exact algebraic examples of ranks two through four |
+| `python3 check_hinges.py` | [hinges-results.txt](hinges-results.txt) | Motion richness by two independent constructions, four choices of orientation and 72 relation checks |
+| `python3 check_profiles.py` | [profiles-results.txt](profiles-results.txt) | Exact bisector weights and sampling probabilities, block counts, motion counts, comparisons and walks through three steps |
+
+Build the paper with two passes of `pdflatex pinned.tex` in a standard TeX Live installation. The diagnostics check finite identities and examples. They cannot establish the asymptotic bounds, uniform constants or geometric inputs.
