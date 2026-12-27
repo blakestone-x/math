@@ -1,0 +1,3 @@
+# Arbitrary-container shadow covering: finite exact optimization and certified approximation
+
+Every fixed full-dimensional convex container: unique optimal translated body and continuity. For fixed polytopal container: exact finite positive-circuit partition constraints and explicit concave algebraic volume program, exact computability for rational inputs. Unrestricted fixed-dimension sharp constant attained and finite certified bracket U_M≤C≤(1+n/M)^n U_M. Klain projection equivalence and classical Farkas/BM/John/QE machinery credited; the analytic unrestricted sharp constant remains open. Two independent internal mathematical audits passed; no efficiency or priority claim. [Proof](paper.md) · [Audit A](audit-a.md) · [Audit B](audit-b.md).
