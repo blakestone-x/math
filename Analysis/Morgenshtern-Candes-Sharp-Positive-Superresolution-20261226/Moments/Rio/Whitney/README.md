@@ -4,6 +4,21 @@
 
 [Manuscript](paper.pdf) · [Editable source](paper.tex) · [Lean theorem and scope](formal/README.md) · [Exact tests](verify.py) · [Parent study](../README.md) · [Project index](../../../README.md)
 
+## 27 December · all orders
+
+**Theorem 38 and Corollary 39.** For every fixed real \(p>2\), set \(m=\lceil p\rceil-1\). The full scalar interpolation cost in the Hölder seminorm of the \(m\)-th derivative of exponent \(p-m\) on \(N\) points is at most
+\[
+ C_p T^{(p-2)/2+b}\ell(T)^{(p-2)(1-b)/2},\quad
+ T=1+\log N,\qquad \ell(T)=1+\log T,\qquad b=\frac{p(p-2)}{p^2+2p-4}.
+\]
+The lower exponent is \((p-2)/2\) by the flat example. The gap \(b<1\) in the power of \(T\) remains open. For compact data prescribed through integer order \(m\ge3\), use \(p=m\) in this display, \(N=N(t)\) and instead take the unique \(b\in(0,1)\) satisfying
+\[
+ b+\frac{2b}{m}\left(1+\frac m{m-1}+\frac m{(m-1)(m-2+2b)}\right)=1.
+\]
+If this cost times \(\delta(t)\) tends to zero, a \(C^m\) extension exists.
+
+The [higher-order proof](tangent-all.tex) controls successive derivatives of the maximizing list in decreasing weighted \(L^s\) spaces. The Hessian of the outer optimization defines a norm for the higher derivatives at the base point. This avoids an extra logarithmic loss at each differentiation. The [independent review](reviews/tangent-all-review.md) of Theorem 38 identified an implicit cutoff estimate. The text now assigns terms with two or more derivatives on the cutoff to the first group as recommended. Two separate derivations agreed on the compact exponent. The [exact checks](checks.txt) include 1,920 rational exponent balances and brackets for the improvement using two nets in orders 3 to 128. They test the calculations and do not establish the analytic inequalities.
+
 ## 27 December · arbitrary Hessians
 
 **Theorem 34.** For arbitrary scalar quadratic jets at \(N\) points in a real Hilbert space satisfying the normalized Whitney conditions at \(p=3\), write \(T=1+\log N\) and \(\ell(T)=1+\log T\). The proposed uniform Lipschitz cost of the Hessian is at most

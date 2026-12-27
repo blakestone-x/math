@@ -191,3 +191,46 @@ def exponent_check():
 
 if __name__ == "__main__":
     exponent_check()
+
+def higher_exponents():
+    count = 0
+    for n in range(65, 1025):
+        p = F(n, 32)
+        for q in [p, p + 1]:
+            D = p*(q-2) + 2*(p+q-2)
+            assert D >= 4*(q-1)
+            b = p*(q-2)/D
+            goal = ((p-2)/2+b, (p-2)*(1-b)/2)
+            for i, R in enumerate((2/D, -(p-2)/D)):
+                A = (q-2)*R
+                Sigma = (1+A)/2
+                Lambda = (F(1, 2) if i == 0 else F(0)) - R
+                assert A+(p-2)*Sigma == p*Lambda-A == goal[i]
+            count += 1
+    print(count, "higher order finite and compact scale balances")
+    # Monotonicity permits exact rational brackets around the two-net exponent.
+    for m in range(3, 129):
+        def gap(b):
+            beta = F(m-2, 2) + b
+            a = 2*b/m
+            extra = F(m, m-2) - m/(2*beta)
+            coeff = 1 + F(m, m-2) - extra/(m-1)
+            assert coeff == 1 + F(m, m-1) + m/(2*beta*(m-1))
+            return beta - (F(m, 2) - a*coeff)
+        lo, hi = F(0), F(m*(m-1), m*m+3*m-2)
+        assert gap(lo) < 0 < gap(hi)
+        for _ in range(50):
+            mid = (lo+hi)/2
+            if gap(mid) > 0:
+                hi = mid
+            else:
+                lo = mid
+        assert gap(lo) <= 0 < gap(hi)
+        if m == 3:
+            poly = lambda b: 16*b**2-11*b-F(3, 2)
+            assert poly(lo+F(1, 2)) <= 0 < poly(hi+F(1, 2))
+    print("126 strict two-net improvements with rational brackets")
+
+
+if __name__ == "__main__":
+    higher_exponents()
