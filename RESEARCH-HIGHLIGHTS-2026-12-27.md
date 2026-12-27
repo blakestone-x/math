@@ -2,6 +2,8 @@
 
 ## Selected high-value results for review
 
+**New:** [Generalized Erdős distance Conj6.6 counterexample and sharp bridge-block logarithmic loss](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/); [Wiese 2019 all-Hurst first-exit/first-span moment conjecture and corrected density formula](Probability/Wiese-FBM-Span-Exit-Mellin-Identity-20261228/). Both internally audited; direct first-span geometric prior additionally credited in the reflected-fBM proof.
+
 **New:** [Szász exact local limit and microscopic invariant density](Probability/Szasz-Locally-Perturbed-Heavy-Tail-Local-CLT-20261228/); [actual Lean 4 geometric core of the Phillips nine-vertex counterexample](Geometry/Phillips-Optimal-Convex-Polygon-Disc-Filling-20261228/Formal-ThreeReflex/) independently replayed. The finite geometric coverage/containment is machine-checked; the global optimum argument remains prose.
 
 **New:** [Reflected fractional Brownian motion: exact continuous Siegmund duality for every Hurst parameter](Probability/Vojta-Gueneau-Reflected-FBM-Continuous-Duality-20261228/), which converts reflecting-wall behavior into absorbing first-passage probabilities, including exact stationary span law and cumulative wall exponent. [Optimal convex-polytope filling in every dimension](Geometry/Phillips-Optimal-Convex-Polygon-Disc-Filling-20261228/All-Convex-Polytopes-Exact-Zador-Law.md): exact weighted quantization law and all-optimal allocation. [Moving-root dynamic percolation](Probability/Hazra-Kriukov-ScaleFree-Percolation-Moving-Root-Degree-20261228/) gives exact spatial covariance and logarithmic hierarchy.
