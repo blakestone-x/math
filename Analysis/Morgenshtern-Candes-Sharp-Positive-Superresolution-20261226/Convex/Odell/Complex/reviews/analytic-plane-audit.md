@@ -1,0 +1,83 @@
+# Independent proof audit of analytic completeness for smooth complex planes
+
+The review covers the 679-line version of `faces-analytic-complete.tex` (SHA-256 beginning 982f4ae21cd9), with `faces-dense.tex` (9642cd08326a), `faces-flat-jets.tex` (49bea1fa9f3c), the scalar recovery lemma in the Complex manuscript, and the compact graph, matrix norm, and complexity arguments used there.
+
+**Verdict.** I found no substantive gap in the claimed complete analytic reduction for the first endpoint or the two-limit upper bound. The precise joint claim about common jets survives. The proof concerns the class of norms with actual isometric subquotient representations. It does not provide a measurable assignment of representations on the whole positive set.
+
+## Challenge before reading the new argument
+
+I tried to derive a Borel upper bound from the known finite-top obstruction. In the one-limit case every positive-threshold set of bad records must project to a finite set. On each such compact set the masses forced at the limit point are uniformly positive. This does not give a uniform estimate on successive sets of smaller widths. Even if the bad directions are enumerated, the question remains whether a single limit value can sustain the phase constraints for arbitrarily close, decreasing-width contacts. A direct countability or derivative test loses the rates at which the off-face norms approach one. I also tried the reverse implication via sharing a common scalar phase on every designated contact. Exact matching there does not bound the residual on nearby points outside the faces. The two-point tests in this proof detect that omission.
+
+A second concern was whether an analytic-complete class could sit inside the coanalytic class of models over arbitrary countable compacta. All the examples here have two-limit models, so the larger class has trivial restriction and there is no inconsistency.
+
+## Detailed checks
+
+### Reduction and lower estimate, lines 1–115
+
+Evaluation on the fixed rational complex vector space is continuous in the smooth topology on the sphere, so the analytic upper bound by lifting open-ball points applies. Equivalently one works on a Polish cone of smooth functions subject to the closed homogeneous norm and triangle constraints and open positivity. The downward coordinatewise majorization test at a vertex is finite. If a branch exists, all coordinatewise majorants of all its initial segments form a prefix-closed cofinite-branching witness. Conversely a branch through such a witness bounds, coordinate by coordinate, a finitely branching subtree of the input with points at every level. This proves a continuous reduction from ill-founded trees. The terminal markers play no part in that quantifier.
+
+For one model over the converging sequence compactum, every norm-one extension of a unit functional lies in the compact extension graph. Convergence of its variations along convergent subsequences follows by domination of the limiting variation and equality of total masses. The initial mass lower bound \(m_v\ge r_v^2\) holds for each vertex separately, regardless of the other widths. In the half-difference estimate one may use any nearby real functional since the real restriction is Euclidean and the norm dominates the maximal singular value.
+
+For a selected child let \(A=\sin a_v\), \(\delta=\max_\pm N(u_{t_v}\pm i y_u v_{t_v})-1\), and \(D\) the half-difference of the two lifts after dividing by \(1+\delta\). Write \(\nu_v\) for the child's variation, \(\mu\) for the weak limit, and \(\lambda\) for its complex extension. The direct inequalities are
+\[
+ \int |D/A|^2\,d\nu_v\le2\delta/A^2,\qquad
+ \int |D/A|^2\,d\mu\le 1+2\delta/A^2,\qquad
+ |\lambda(D/A)|= y_u/(1+\delta).
+\]
+Since \(b\to0\), \(\delta/A^2\to0\). At every isolated atom of positive limiting mass the scaled half-difference tends to zero. The second bound makes the remaining isolated tail negligible by Cauchy–Schwarz, first fixing the finite head. At the unique limit point the limsup is bounded by \(\sqrt{2\alpha}\,y_u/B_u\) by the child lower mass \(b\). There is no need for convergence of the individual limit-point masses. Consequently \(m_u\ge B_u/\sqrt{2\alpha}\). This applies to every forbidden parent through terminal markers, and to every parent with infinitely many high ordinary children. The root has \(m_o\le1<2\). Retaining the low vertices whose entire ancestry is low gives exactly the required subtree.
+
+### Incoming estimates, moving phase and off-region formula, lines 117–263
+
+The exponent at each center is \(1/Q_-\) in the incoming polynomial and \(1/Q_v\) in the outgoing one. These are integers and the signed powers have sum one. The scalar times fixed function decomposition of \(L_{v,b}\) follows by induction, as the coefficient of a real center is one throughout this chart. The pure-step deficit calculation uses \(D=g'-(1-q_v)\sigma_v g_b\). We have \(0\le D\le q_v/8\), thus
+\[
+ \sqrt{(q_v-D)^2+\sigma_v q_v g_b/Q_-}
+       \le q_v-D+\sigma_v g_b/Q_- .
+\]
+Dividing by \(q_v\) loses at most \(2\sigma_v\) in the numerator of the lower gap bound. The sum of the losses stays below \(1/4\) even with one terminal step. The integer-power phase expansion of the next incoming function is valid with error \(O_v(g_b)\), with constants allowed to depend on the finite ancestral path. In the displacement test the coefficient on \(\sqrt{g_b}\) is bounded by \(3Cr_v/Q_-\). The required half-accuracy follows from \(C_0\ge6C\) and \(Q_v=q_vQ_-\). There is no additional exponent loss in \(Q_-\).
+
+The ancestor outputs are uniformly locally Lipschitz on a patch avoiding all earlier centers. The cutoff denominators are bounded away from zero on that patch. This argument only uses the modulus bound on each proposed \(H\), since it is independent of \(b\). Thus \(K_v\) can be picked before the new weight. Where the off formula has positive weight one indeed has \(e\le g_v/2048\). The bound on \(p^1\) uses \(K_v d/q_v=e/2\). Away from \(V_v\), a nonroot incoming function \(w_v\) has a uniform gap by the parent's pure bound in \(g_v\) or the parent's off bound at fixed positive chart distance. The choice of \(q_v\) in (acaway) is consequently independent of the new and later values of \(H\). On \(V_v\) its pure value is already independent of them.
+
+The value \(R_v\) is defined by the hypothetical pure formula at the center, although the actual splitting uses the off formula there. The same gap computation applies to this hypothetical value. Normalizing \(R_v\) to unit modulus is justified by its closeness to \(L_v\). For (acoverwrite), \(g_a\) is bounded below on \(V_v\) for each strict ancestor by projective separation when the window is small enough. The powers for \(L_a,L_v\) are already fixed. Only the comparison for \(H_v\) on \(W_v\) requires the later smallness of \(\beta_v\).
+
+### Transfer and overwrites, lines 265–373
+
+This is the critical part. For a real center \(t_v\) the reading in matrix coordinates has phase \(e^{i\theta}\) times that of \(\cos(t-t_v)\) plus an imaginary term of modulus at most \(|s|\cdot|t-t_v|\) in the short angle chart. In particular \(g_v\) controls both \(1-\rho\) and the square of the angle displacement. The shared dual bound gives \(|\Phi_l-\Phi_0|\le C\sqrt{g_v}\) for every real evaluation angle \(l\) in this fixed chart. In the expansion of \(R_u\) the sole factor possibly contributing a first-order term in \(a_v|s|\) is \(\zeta_u^{1/Q_u}\). The remaining factors have fixed powers depending only on the parent and its ancestors, with total exponent adjusted to one. The incoming expansion at \(v\) uses the same powers but \(\zeta_{d_v}\). Thus the term \(C a_v|s|/Q_u\) has an absolute leading constant. Every other loss can be bounded by \(C'_u(a_v^2+\sqrt{g_v})\). Normalizing the two values to phases costs a bounded factor since both are close to the unit circle. First take \(a_v\) small relative to \(\kappa_v\), then take \(\sqrt{\gamma_v}\) small relative to \(a_v\kappa_v\), with constants depending on the finitely many parent choices. This proves (acangle) without imposing a restriction on future children.
+
+The squared estimate uses precisely
+\[
+ q_v|\phi(w_v)-H_u|^2
+ \le C_1^2 Q_v a_v^2 s^2/Q_u^3
+ \le C_1^2 c_* C_v s^2/Q_u
+ \le g''/8 .
+\]
+The power \(Q_u^2\) in the transfer condition is therefore correct. The vertical lower bound is required only on the indicated outer part of \(V_v\).
+
+On a transferred region the parent necessarily proposes, since \(V_v\subset W_u\) and \(|s|\le 2r_u\) there. No descendant can propose there, since descendants would require \(|s|\le 2r_v<\kappa_v\). In the one-limit case, if descendants overwrite a proposal as the gap tends to zero at a fixed vertex, the first child on each such path escapes any finite list. Hence it is eventually admissible, and an overwrite requires \(|s|\le2\kappa_{\rm child}\to0\). In the two-limit case a same-parity overwrite requires passage through a grandchild, forcing \(|s|\le2r_{\rm child}\to0\). At infinite descents take the comparisons with arbitrarily late proposals and use the specified default. These arguments prove both assertions of (acdecay), including the approach to the real contact point.
+
+### Gap checks and reconstruction, lines 375–449
+
+The inequality \(1-|w_v|\ge g_v\) used in the overwrite estimate follows at the root by equality and at other vertices since \(A_v/Q_-\ge1\). On \(V_v\) with \(|H-L_v|\le\sqrt{g_v}\), squaring the off numerator and using (acsmallq) indeed leaves at least \(g_v/2\) in the squared difference before dividing by \((1-q_v)^2\). In the transferred case the same computation uses \(\Delta=g''+(1-g'')|\phi(w_v)-H_u|^2/2\), whence the remaining squared difference is at least \(g''/2\). On an unaltered \(W_v\), subtraction of \(q_v(1-|R_v|-e)H/(1-q_v)\) has the displayed sign. The coefficient is nonnegative since \(e\le g_v/2048\), and is small enough in view of the positive real inner product. The assertion \(O_v(g_v)\) only needs a fixed vertex. The upper closeness of \(p_{v,b}\) to \(H\) follows by taking the final patch small and using the near-center estimate on \(W_v\), which never transfers. This is uniform under further overwrites since the prescribed comparison on \(V_v\) holds independently of the later choices.
+
+For fixed \(v\), where the off formula contributes and \(g_v\to0\), \(d(b,d_v)=O_v(g_v)\). On overwrites (acdecay) and the phase test give \(w_v-L_v=o(\sqrt{g_v})\), and the off formula preserves that order. On the unaltered inner part the stronger \(O_v(g_v)\) bound holds. The convex mixture of the two formulas has lower gap \(\chi\sigma_v g_b+(1-\chi)c_vg_v\) for some \(c_v>0\), and \(g_b\le 2g_v\) where \(\chi<1\). This supplies the fixed-patch finite phase test even when one of the mixture coefficients tends to zero.
+
+For recovery the \(h\) families must be grouped with the limit value of their parent, as done here. A sequence of escaping vertices has either parents escaping finite sets, covered by the uniform closeness estimates, or a subsequence with fixed parent, covered by continuity at its center. For each \(p\) family the compact annulus outside the child interiors is separated from the center. All exceptional orbits have therefore been excluded there, and a sufficiently small outgoing gap forces pure formulas along the chain. This uses the lower bound \(e/2>0\) on that fixed annulus for the off gap and the fact that a small pure gap forces small \(g_b\), which then forces the pure cutoff to equal one. The integer powers preserve the phase-list property. Fixed-patch continuity gives total boundedness. Recovering the root and exterior families by null sequences is compatible with either number of limit points by the two-entry trick. Infinite descent represents the evaluation because the remainder coefficients tend geometrically to zero. No uniform modulus at infinite depth is needed.
+
+### Geometry, numerical choices and end of reduction, lines 451–679
+
+The sum of the \(C^3\) budgets for the vertex summands is at most one. The auxiliary function of angle can be fixed after all centers are chosen and uses the other unit of budget. It is independent of the bits and can be chosen by smooth bumps on the open complement of the closed angle set. A uniform positive matrix perturbation coefficient therefore precedes the choices of the angular scales. On the region where the perturbation cutoff is one, the second derivative in the vertical direction is \(G\). The mixed derivatives are bounded by \(C\sqrt G\) as in the shared-limit proof, from monotonicity in \(|s|\) and the pointwise bound on \(G_t\) from \(G_{tt}\). The other two tangent directions have positive curvature available in the background norm there. On the transition region the background is already strictly curved modulo the radius. This verifies the use of the common geometric constants.
+
+The location and separation of the sibling intervals imply that a limit angle distinct from all centers lies in the middle halves of a nested chain of unbounded depth. The widths tend to zero, so every nonzero vertical coordinate on such a line has positive curvature summand. At a center the vertical zero interval is exactly the required one by strict positivity of \(\epsilon_v\) and the inequalities among the ancestor and descendant scales. On each such interval and on \(s=0\), every term of a parameter difference vanishes on a neighborhood of each individual point. One does not need a common neighborhood for the entire series. Summable derivative bounds pass this fact to equality of all jets, also after the double integration and the coordinate change. The imaginary Hessian threshold sets are finite because the exception widths tend to zero and the ambient Hessians are uniformly bounded.
+
+The upper probe estimate integrates \(2 C_v\) up to \(y_u\). The corresponding lower bound on the plateau integrates \(C_v\) from \(\kappa_v\) to \(|s|\ge 2\kappa_v\), giving at least \(C_v s^2/8\). Multiplication by \(\varepsilon\rho\), \(\rho\ge1/2\), proves the stated \(c_0\). Crucially the second vertical cutoff has scale \(\kappa_v\), already fixed when \(C_v\) is chosen. Hence the terminal constraint \(C_v\asymp r_v^2\) does not conflict with an arbitrarily high derivative budget. The first cutoff on the much narrower \(r_v\) scale has independently small \(\epsilon_v\).
+
+The ordering of the choices is consistent. All ancestral constants are fixed up to finitely many allowed weight choices. The positive parent summand forces \(|s|\le2r_u\) on a sufficiently small \(V_v\) independently of later summands. The analogous restriction on \(W_v\) follows once the first summand at \(v\) is fixed. To ensure the claimed displacement at most \(3r_v\), for fixed \(r_v\) one may use a threshold strictly between \(r_v\) and \(2r_v\) instead of the latter. Compactness then gives the desired tolerance uniformly, since the limiting face has displacement at most \(r_v\) and the pure imaginary real-unit direction has norm one. The dyadic cumulative weights and the upper bound on their ratio give integral reciprocals. At a terminal marker \(C_0 r_v\le\sqrt{2^{-8}K_0r_v^2}\) as required.
+
+For both low and both high ordinary edges the transfer inequality is exactly (acordinary) and \(K\le c_*\alpha K^2\), respectively. A forbidden parent's marker uses \(K_0\le c_*\alpha K^2\), and an allowed parent's marker uses \(K_0\le c_* K_1\) and \(Q_u\ge\underline Q_u\). The only possible exceptions are low-to-high ordinary edges, finite at each vertex of the witness. The alternating construction works without this witness. The endpoint alternatives follow since every member has a genuinely bad segment. At a terminal child the coefficient difference affects the indicated integral strictly and uniquely. Therefore every parent bit is recovered, proving the compact parametrization is a homeomorphism onto its image.
+
+## Minor expository recommendations
+
+* At (acangle) it would help to write explicitly \(\sqrt{\gamma_v}\ll_u a_v\kappa_v\) when imposing the second smallness requirement. The statement that \(\gamma_v\) is taken sufficiently small already permits that choice.
+* At the start of the gap checks one could add \(A_v/Q_-\ge1\), separating the root by equality. This makes the inherited numerical constant \(1/4\) immediate.
+* In the simultaneous construction, the sibling disjointness required for the \(V_v\) follows from placing their singular-line coordinates in disjoint middle halves. Making this explicit would help distinguish the two uses of sibling separation.
+
+These are optional clarifications. None alters the proof.

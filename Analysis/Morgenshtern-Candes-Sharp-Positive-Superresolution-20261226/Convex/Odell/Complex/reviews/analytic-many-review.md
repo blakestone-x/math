@@ -1,0 +1,49 @@
+# Internal adversarial review of analytic completeness with finitely many limits
+
+This report concerns `faces-analytic-many.tex` at SHA-256 63c1495ed1ae0b8258bc58977dbbe475c587ed4690db511bbc4a41d53ff419c3. The companion `faces-analytic-complete.tex` has SHA-256 982f4ae21cd99d5e45c1389b6d6f0807b52166abba4e0ed6c6d392dc5cf9cce7, identical to the final version reviewed in the separate plane audit. The lower test there explicitly applies to ordinary children of every parent and to terminal children of forbidden parents. The tree-completeness citation and that clarification resolve the natural ambiguity in the earlier wording.
+
+**Result.** I found no substantive gap. In particular, the extra heavy points are completely excluded from the tree extension fibers. A small mass estimate at those points would have been insufficient since the probe thresholds go to zero. The argument for projected phase estimates at the nonsingleton faces also works.
+
+## 1. The smoothing operation, lines 21–97
+
+For \(s_i=N_i(P_ix)\) the composition \(f_i=\psi(s_i)\) is constant in a neighborhood of every zero of \(s_i\). Away from those zeros the Hessian is the sum of two positive semidefinite terms. On the active interval \(\psi''=\psi'/(s-\tau)^2\), giving \((\psi')^2\le C\psi''\) up to one. The \(Df_i\) estimate follows, with no division by the norms at zero.
+
+For \(g_{ij}=f_if_j\), the two terms involving \(D^2f_i,D^2f_j\) in \(D^2g_{ij}\) are nonnegative. The cross term is bounded below by \(-C U\). On the common compact set the factors lie in \([0,1]\), so \(D^2L\ge-CU\) and \(|DL[h]|\le C\sqrt{LU}\). In the Hessian of \(|x|^2 L\) the positive term \(2|h|^2L\) absorbs the term \(4\langle x,h\rangle DL[h]\) up to \(C U\), leaving \(|h|^2L\). This verifies the convexity estimate and strict curvature when two factors are active. Convexity on the specified compact set suffices since the entire candidate ball is contained there. The radial derivative is strictly positive on the defining level because some \(s_i>\tau\) there and \(\psi'>0\) on the active interval. For fixed maps and common equivalence bounds the size of the compact set, the absorption constant and the lower bound for the radial derivative can all be chosen uniformly. The latter follows also from \(F(0)=0\), convexity and \(F(x)=1\).
+
+If one index alone is active at a boundary point then its value \(s_i\) is one, and every inactive term has zero jets, including those exactly at the threshold \(\tau\). Implicit differentiation gives the same jets as \(N_i\circ P_i\) at this point. Two derivatives suffice here. For a unit segment, its interior has only a single active component by strict curvature in multi-active regions. The pullback support at its midpoint also norms both endpoints. Since \(s_i\le1\), both projections lie in the component face, even when the projections coincide. The Hessian identity therefore transfers the good-face condition. Compact sets of good functionals admit the asserted finite phase lists by the local version of the Taylor estimate and a finite net of norming vectors. This argument needs compactness of the actual set being treated. The applications below use closed annuli or a compact complement.
+
+## 2. Distinct heavy atoms and exact exclusion, lines 101–182
+
+The parameter choices are compatible. First fix \(r\) with \(r^2>m/(m+1)\), then choose \(\lambda\in(r,1)\), \(c<1\) sufficiently large and \(\tau>\max(c,\lambda,r/\lambda)\) below one. At angle zero both inequalities for the \(Z\) centers hold strictly and so does the tree restriction \(c^2+\lambda^2\sin^2 t<\tau^2\). Positive angles satisfying all conditions exist. These choices are made before selecting the small tree or the numerical constants in its construction.
+
+The restriction to the \(X\) plane is isometric since the maximal matrix singular value dominates the length of each row, in particular \(|x_2|\). At the \(Z\) endpoints represented by \(P_Z=u_{s_j}\pm i r v_{s_j}\) one has \(|x_2|=|\sin s_j+i r\cos s_j|/\lambda<\tau\). The additional vectors at nearby real \(s\) exist by openness. This is all that is needed for the initial mass argument on \(Z\). An isometric embedding of the whole \(Z\) plane is unnecessary.
+
+For each \(\mu_j\) choose a point \(a_j\) of \(K'\) with \(\mu_j(\{a_j\})\ge r^2/m\). If fewer than \(m-1\) such points exist we immediately have a contradiction, because the half-difference overlap bound forbids reusing a point. For any norm-one extension of a tree functional with variation \(\nu\), the two vectors \((u_t,\pm c,0)\) are in its unit face by the strict inequality for \(P_Z\). Their limiting lifts agree on every atom of \(\nu\). The half-difference of these lifts has supremum norm at most one, and applying the \(j\)-th complex extension gives \(c\cos s_j\). Hence
+\[
+ \mu_j(\operatorname{At}(\nu))\le1-c\cos s_j<r^2/m.
+\]
+In particular \(\nu(\{a_j\})=0\) for every \(j\), exactly. Both the orientation of this overlap estimate and the choice of its large-mass measure are necessary. This works for every extension of the tree functional, including limits of extensions for nearby angles. Merely knowing that the approximating measures vanish at the other limit points would not prove the assertion for weak limits. Here the argument at the limiting functional itself does.
+
+The restriction to \(X\) supplies positive mass on \(K'\) by the original half-difference test using nearby tree-plane functionals, so at least one more limit point is needed. With exactly \(m\) limit points, only one can occur in these fibers. All remaining positive atoms off that point are isolated in the ambient compactum. For the lower probe one may use the original two test vectors in the \(X\) plane with the same norms, and the compact extension graph and isolated-tail estimates apply verbatim.
+
+## 3. Upper construction in the enlarged dual sphere, lines 184–260
+
+The tree pullbacks and the finitely many auxiliary bad orbits are separated in the Euclidean projective chart. In particular the coefficient of \(x_1\) is close to one on the narrow tree, and zero on the \(Z\) pullbacks. Extending the patch balls to the full dual therefore creates no overlap with the auxiliary patches. Tree balls accumulate within their parent as before.
+
+Allowing \(P_Xx\) inside the component ball does not introduce a loss in the vertical lower estimate, since \(1-\rho\ge N_X(P_Xx)-\rho\). At small gap the same matrix reading controls angle, radius and \(|s|\), with the upper bound \(N_X(P_Xx)\le1\). The transfer estimate uses real evaluation phases and the shared quadratic dual estimate for \(M\), which follows from the common smoothness bounds.
+
+The main potential failure was the presence of large \(\ker P_X\) components in near-norming vectors. Let \(w'=\bar\zeta_b x\), \(D=\zeta_b Jx-b\), and \(g=1-b(w')\). On a sequence with \(b\) approaching a tree center and \(g\downarrow0\), every limiting \(w'\) satisfies \(N_X(P_Xw')=1\) and all other \(s_i\le\tau\). Consequently \(D^2M(w')[a,a]\to0\) for unit vectors \(a\) in that kernel. To check the uniform estimate explicitly, for any fixed \(L>0\) apply \(M\ge\Re b\) at \(w'\pm L\sqrt g\,a\). The bound on second derivatives in the limiting directions and uniform Taylor continuity give
+\[
+ L\sqrt g\,|\Re D(a)|\le g+o(g).
+\]
+Using \(ia\) and taking \(L\) arbitrarily large proves the complex restriction estimate. The required compactness holds across the allowed norms by the uniform \(C^3\) bound and common norm equivalences, with implicit differentiation for the transition. At zero gap equality of the functionals follows from smoothness.
+
+Finally \(D(w')=g\). Decompose \(w'\) as the embedded \(P_X w'\) plus a bounded kernel vector. Apply the kernel estimate to the latter and the standard \(O(\sqrt g)\) dual estimate to the difference between \(P_X w'\) and \(u_{t_v}\). Normalization of the two scalar readings costs a common factor since \(b(u_{t_v})\) stays away from zero. This proves (acprojected). At a fixed vertex the little-oh term is absorbed after fixing the weight by decreasing the window and patch radius, before any later bits are selected. At an overwrite the projected convergence suffices by the same inequality. The phase list is needed only on each fixed patch. No simultaneous precision over the whole tree is assumed.
+
+The annular families inside the tree but separated from all distinguished directions consist of good functionals. They may have nonsingleton faces in the bigger space. The replacement by compact good-family phase lists is sufficient throughout the recovery proof. Each auxiliary patch likewise uses compact oriented annuli with only good functionals, converging uniformly to the center evaluation, hence exactly one additional limit point. The compact remainder and the null sequences fit into the existing convergent sequences with no increase in the number of limits.
+
+## 4. Endpoints and complexity, lines 262–272
+
+For \(m=1\) the \(X\) restriction gives necessity directly and the same projected proof applies to a single Euclidean complement. In all cases the restriction to \(X\) preserves injectivity of the parametrization. Finite models are excluded by the bad segments on \(X\). For a countable ordinal below \(\omega(m+1)\) with \(M_0>0\) limits, the compact interval is homeomorphic to \([0,\omega M_0]\). The lower test and the one- or two-limit tree constructions, with the auxiliary sequences, therefore give precisely the two asserted least endpoints. The continuous reduction uses the same tree parameter and the analytic upper bound for fixed compacta.
+
+**Optional clarification.** At lines 178–181 it may be useful to emphasize that the half-difference test is reapplied to the limiting extension as a member of the limiting fiber. The sentence already has the correct quantifier. No mathematical changes appear necessary.

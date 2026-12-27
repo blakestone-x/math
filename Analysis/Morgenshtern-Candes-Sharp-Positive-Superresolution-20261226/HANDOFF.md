@@ -1,5 +1,7 @@
 # Research checkpoint · 26 December 2026
 
+**27 December 2026** · [Analytic completeness on smooth complex planes](Convex/Odell/Complex/Derivatives/../paper.pdf) · [Comparison with prior work](Convex/Odell/Complex/Derivatives/../reviews/analytic-complex-priority.md) · [Cantor–Bendixson derivatives preserve exact subquotients](Convex/Odell/Complex/Derivatives/README.md) · [Successor ordinals and equivalent norms](Convex/Odell/Complex/Derivatives/paper.pdf)
+
 **27 December 2026** · [Positive isometries and the power set algebra](Convex/Odell/Complex/Positive/README.md) · [Negative answers to Rondoš–Sobota 4.6 and Brech–Koszmider](Convex/Odell/Complex/Positive/paper.pdf) · [Complete Lean example for 4.6](Convex/Odell/Complex/Positive/formal/README.md) · [Independent checks](Convex/Odell/Complex/Positive/reviews)
 
 **27 December 2026** · [Subexponential exact representations of Euclidean balls](Convex/Odell/Complex/Polydisks/Balls/Compression/README.md) · [Real and complex proofs](Convex/Odell/Complex/Polydisks/Balls/Compression/paper.pdf) · [Nine supporting lemmas in Lean](Convex/Odell/Complex/Polydisks/Balls/Compression/formal/README.md) · [Obstruction to fixed recursive sums and correction](Convex/Odell/Complex/Polydisks/Balls/HANDOFF.md)

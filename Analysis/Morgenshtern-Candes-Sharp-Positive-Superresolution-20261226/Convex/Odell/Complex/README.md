@@ -2,13 +2,17 @@
 
 **27 December 2026 · proposed proofs for review**
 
+**27 December 2026** · [Analytic completeness on smooth complex planes](Derivatives/../paper.pdf) · [Comparison with prior work](Derivatives/../reviews/analytic-complex-priority.md) · [Cantor–Bendixson derivatives preserve exact subquotients](Derivatives/README.md) · [Successor ordinals and equivalent norms](Derivatives/paper.pdf)
+
+**Theorems 50, 52 and 53.** For every fixed positive finite \(m\), being an isometric subquotient of the continuous functions on \([0,\omega m]\) is complete analytic on smooth norms in each complex dimension at least two. Already on a compact family of smooth planes, the least possible endpoints are exactly \(\omega m\) and \(\omega(m+1)\). The norms have the same segments on their spheres and identical derivatives of every order there and at nonzero real vectors. Thus changes invisible to all those derivatives can decide the existence of a representation. [One limit](faces-analytic-complete.tex) · [Additional dimensions](faces-analytic-many.tex) · [All finite multiplicities in the plane](faces-analytic-plane-many.tex) · [Adversarial review](reviews/plane-many-audit.md)
+
 **27 December 2026** · [Positive isometries and the power set algebra](Positive/README.md) · [Negative answers to Rondoš–Sobota 4.6 and Brech–Koszmider](Positive/paper.pdf) · [Complete Lean example for 4.6](Positive/formal/README.md) · [Independent checks](Positive/reviews)
 
 **27 December 2026** · [Subexponential exact representations of Euclidean balls](Polydisks/Balls/Compression/README.md) · [Real and complex proofs](Polydisks/Balls/Compression/paper.pdf) · [Nine supporting lemmas in Lean](Polydisks/Balls/Compression/formal/README.md) · [Obstruction to fixed recursive sums and correction](Polydisks/Balls/HANDOFF.md)
 
 **27 December 2026** · [Quasianalyticity and exact representations of Euclidean balls](Polydisks/Balls/README.md) · [18-page manuscript](Polydisks/Balls/paper.pdf) · [Independent construction and reviews](Polydisks/Balls/reviews) · [Numerical implications in Lean](Polydisks/Balls/formal/README.md)
 
-[72-page manuscript](paper.pdf) · [Editable source](paper.tex) · [Proof map, checks and continuation](HANDOFF.md) · [Independent reviews](reviews) · [Real case and Odell’s question](../README.md)
+[101-page manuscript](paper.pdf) · [Editable source](paper.tex) · [Proof map, checks and continuation](HANDOFF.md) · [Independent reviews](reviews) · [Real case and Odell’s question](../README.md)
 
 **27 December update** · [Finite polydisks, certificates and nonattainment](Polydisks/README.md) · [Bochner functions and the cycle criterion](Cycles/README.md)
 

@@ -1,6 +1,16 @@
 # Complex isometric subquotients · 27 December 2026
 
+**27 December 2026** · [Analytic completeness on smooth complex planes](Derivatives/../paper.pdf) · [Comparison with prior work](Derivatives/../reviews/analytic-complex-priority.md) · [Cantor–Bendixson derivatives preserve exact subquotients](Derivatives/README.md) · [Successor ordinals and equivalent norms](Derivatives/paper.pdf)
+
 **27 December 2026** · [Positive isometries and the power set algebra](Positive/README.md) · [Negative answers to Rondoš–Sobota 4.6 and Brech–Koszmider](Positive/paper.pdf) · [Complete Lean example for 4.6](Positive/formal/README.md) · [Independent checks](Positive/reviews)
+
+## 27 December · Complete analytic complexity
+
+[Theorem 47](faces-dense.tex) allows any countable collection of projective angles, even dense, with just one limit point. [Theorem 48 and Proposition 49](faces-flat-jets.tex) show how two small transverse probes detect a change that fixes the full jets along the unit segments. [Theorem 50](faces-analytic-complete.tex) codes an allowed subtree with cofinitely many children at each retained word. The coefficient of a plateau at a child angle propagates a lower bound on the mass of the unique limit point for every forbidden parent. In the other direction the allowed subtree permits a reduced splitting weight and protects the preceding phase on most of the child region. [Theorem 52](faces-analytic-many.tex) separates the extra limits geometrically in higher dimension.
+
+For [Theorem 53](faces-analytic-plane-many.tex) instead repeat a finite tree at every occurrence of a word. The new lower estimate forces simultaneous heavy atoms on **all** limit points, after which a single transferred probe works. The upper estimate inverts a finite triangular system of convex averages and treats fixed and small ratios separately. Check the scope of overwriting in (apoverwrite) and the fixed-step estimate in (aptarget) against [the detailed review](reviews/plane-many-audit.md). Other checks cover [dense angles](reviews/faces-dense-audit.md), [common jets](reviews/faces-flat-analytic-audit.md), [the first infinite endpoint](reviews/analytic-plane-audit.md), [extra dimensions](reviews/analytic-many-review.md) and [priority](reviews/analytic-complex-priority.md). The tree reduction was expanded after review to include the proof directly. The geometric estimates are unchanged.
+
+The next objective is analytic completeness on smooth planes at rank two. A simple fan of independent copies may spend an extra isolated limit on every branch without increasing the highest multiplicity. First try infinitely many finite hierarchies converging to a common positive width at each word and force their heavy atoms into the second derivative in a single limit. The small-step estimates then have to permit recovery on sequences of sequences. The [derivative theorem](Derivatives/README.md) gives a different route for infinite-dimensional targets at all successor ranks.
 
 **27 December 2026** · [Subexponential exact representations of Euclidean balls](Polydisks/Balls/Compression/README.md) · [Real and complex proofs](Polydisks/Balls/Compression/paper.pdf) · [Nine supporting lemmas in Lean](Polydisks/Balls/Compression/formal/README.md) · [Obstruction to fixed recursive sums and correction](Polydisks/Balls/HANDOFF.md)
 
