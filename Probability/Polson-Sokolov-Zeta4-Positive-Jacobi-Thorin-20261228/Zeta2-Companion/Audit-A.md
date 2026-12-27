@@ -1,0 +1,7 @@
+# Independent cold audit: ζ(2) alternate-level contraction
+
+PASS exact3218B `Polson-Sokolov-Langlands-Apery-Zeta2-Positive-Thorin-AlternateLevel-Contraction-SignPattern-Companion-20261228.md`. No edits. Dependency ζ4 general theorem exact10483B independently passed, receipt Polson-Sokolov-Zeta4-PositiveJacobi-Independent-Energy3-Cold-Audit-20261228.md.
+
+Direct book tagged https://github.com/VadimSokolov/langlands/blob/v1.4.0/book/chapters/ch_zeta.tex lines970–981 indeed ζ2/5 plus continued fraction b_n=11n²+11n+3, c_n=n⁴. Source correctly describes indefinite symmetric alternating diagonal model and its measure two-sided; no universal impossibility asserted. Candidate properly distinguishes its positive contracted representation, not claim false source calculation.
+
+General theorem applies inf b=3, b_even→∞, ratios c/(b*b) bounded by polynomial comparability. d_n=n², form has exact cross coefficients; B0=3+1/25=76/25, A1=1²2²/25=4/25. Equivalent weighted ℓ² with weights (j+1)², closed finite-support core, compact embedding. Odd-ending Schur complement exact previous proof, monotone finite inverse moments converge ζ2/5 by source fraction. Simple positive spectrum λ≥3 with e0 nonzero each eigenvector; positive spectral probability weights, finite moment B0, hence probability Thorin measure and independent gamma sum mean ζ2/5. Classical fraction and contraction credited. No identical measure with uncontracted indefinite model, no new named problem. PASS.
