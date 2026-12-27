@@ -2,6 +2,8 @@
 
 **26 December 2026 · proposed proofs for evaluation**
 
+**27 December 2026** · [Complex isometries and the sharp modulus threshold](Convex/Odell/Complex/README.md) · [28-page paper](Convex/Odell/Complex/paper.pdf) · [Simultaneous obstruction, audits and continuation](Convex/Odell/Complex/HANDOFF.md)
+
 [Fine approximation on reflexive spaces](Convex/Monotone/fine-geometric.tex) relates the infinite-dimensional line and ray criteria to the Kadec property.
 
 **27 December 2026** · [Uniform Legendre approximation and sharp subdifferential graph distances](Convex/Monotone/README.md) · [Proof map and continuation](Convex/Monotone/HANDOFF.md) · [Sharp Fitzpatrick and Fenchel–Young bounds](Convex/Monotone/Area/README.md)

@@ -2,6 +2,8 @@
 
 **26 December 2026 · proposed solution and representation theorem for evaluation**
 
+**27 December 2026** · [Complex isometries and the sharp modulus threshold](Complex/README.md) · [28-page paper](Complex/paper.pdf) · [Simultaneous obstruction, audits and continuation](Complex/HANDOFF.md)
+
 [One quotient and one subspace for each Szlenk class](Universal/README.md) · [18-page paper](Universal/paper.pdf) · [Sharp compact-operator threshold and next questions](Universal/HANDOFF.md)
 
 [12-page manuscript](paper.pdf) · [Editable source](paper.tex) · [Direct proof for sequence spaces](direct.tex) · [Formal scope and replay](formal/README.md) · [Historical comparisons](prior.tex) · [Research handoff](HANDOFF.md)
