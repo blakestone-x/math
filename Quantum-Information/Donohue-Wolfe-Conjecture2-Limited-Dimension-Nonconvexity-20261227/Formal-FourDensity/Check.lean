@@ -1,0 +1,30 @@
+import FourDensity
+
+#check FourProjection.projection_rank_zero_eq_zero
+#print axioms FourProjection.projection_rank_zero_eq_zero
+#check FourProjection.projection_rank_full_eq_one
+#print axioms FourProjection.projection_rank_full_eq_one
+#check FourProjection.commuting_projection_trivial
+#print axioms FourProjection.commuting_projection_trivial
+#check FourProjection.commuting_hermitian_scalar
+#print axioms FourProjection.commuting_hermitian_scalar
+#check FourProjection.matching_density_scalar
+#print axioms FourProjection.matching_density_scalar
+#check FourProjection.marginalDelta_ne_zero
+#print axioms FourProjection.marginalDelta_ne_zero
+#check FourProjection.rankPattern_marginal
+#print axioms FourProjection.rankPattern_marginal
+#check FourProjection.matching_marginal_vertex
+#print axioms FourProjection.matching_marginal_vertex
+#check FourProjection.midpoint_not_vertex
+#print axioms FourProjection.midpoint_not_vertex
+#check FourProjection.vertex_barycenter
+#print axioms FourProjection.vertex_barycenter
+#check FourProjection.barycenter_not_short
+#print axioms FourProjection.barycenter_not_short
+#check FourProjection.matching_marginal_midpoint_exclusion
+#print axioms FourProjection.matching_marginal_midpoint_exclusion
+#check FourProjection.matching_marginal_hybrid_exclusion
+#print axioms FourProjection.matching_marginal_hybrid_exclusion
+#check FourProjection.every_matching_vertex_attained
+#print axioms FourProjection.every_matching_vertex_attained

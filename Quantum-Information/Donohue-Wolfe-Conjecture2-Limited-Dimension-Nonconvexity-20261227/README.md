@@ -11,3 +11,6 @@ Two independent mathematical/source audits passed. The literal universal convexi
 
 
 [Actual Lean four-projection reflection, compression and rank classification](Formal-FourProjection/README.md): 42 standard-only declarations, independently replayed at pinned versions; full quantum-model application remains prose.
+
+
+[Actual Lean matched-density and hybrid obstruction companion](Formal-FourDensity/README.md): 14 additional standard-only declarations, root independently replayed, including actual simplex vertices and midpoint/barycenter exclusion under the matched-projection hypotheses.
