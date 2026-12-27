@@ -1,0 +1,3 @@
+# All-dimensional degenerate-drift mean-width CLT
+
+Two independent cold mathematical/source audits. Higher-dimensional extension only: for fixed d≥3 and iid deterministic longitudinal drift plus arbitrary centered transverse increments of finite second moment, the first intrinsic volume satisfies a Gaussian CLT with exact trace truncated-covariance center and Brownian angular covariance constant. Actual variance/log convergence holds under finite third moment. The earlier exact planar Dec23 joint envelope law and its mechanism are directly credited; no separate planar first solve or named resolution claim. [Proof](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md)

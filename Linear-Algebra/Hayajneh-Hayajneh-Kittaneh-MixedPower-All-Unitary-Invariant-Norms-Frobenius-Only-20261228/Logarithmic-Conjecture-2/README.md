@@ -1,0 +1,3 @@
+# Exact universal norm family in the logarithmic comparison conjecture
+
+Two independent cold mathematical/source audits. For the 2018 paper's Conjecture 2 over all allowed positive definite A, Hermitian B and t≥1/2, the universal inequality holds for precisely the scaled Frobenius norm. Necessity already follows with two-point A spectrum and t arbitrarily close to 1/2. Earlier Frobenius proof credited, and the existing trace counterexample applies to the different Conjecture 1. No classification for every separately fixed t>1/2. [Proof](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md) · [Mixed-power parent](../README.md)

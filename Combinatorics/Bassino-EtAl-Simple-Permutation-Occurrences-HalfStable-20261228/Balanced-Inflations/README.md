@@ -1,0 +1,3 @@
+# Exact fractional-stable laws for balanced simple-root inflations
+
+Full cold mathematical/source audit plus a complementary independent check from the author of the already-audited parent. For any simple core of size k≥4 and equal-size separable inflation blocks of size m, typical occurrence counts have explicit positive 1/(2m)-stable limits at scale [n²(log n)^(2k−2)]^m. Shared Brownian permuton marks determine the joint laws for common cores; different cores are independent. This extends the source nonseparable distribution question to a substantial nonsimple family, but not general unequal blocks or nested cores. Earlier Brownian permuton and source moment laws credited. [Proof](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md) · [Parent](../README.md)
