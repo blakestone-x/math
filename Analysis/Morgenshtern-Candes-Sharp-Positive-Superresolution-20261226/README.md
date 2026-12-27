@@ -2,6 +2,8 @@
 
 **26 December 2026 · proposed proofs for evaluation**
 
+**27 December 2026** · [Simultaneous failure of the Daugavet property for every ordinary and symmetric projective and injective power of degree at least two](Convex/Odell/Complex/Positive/Daugavet/Powers/README.md) over both fields. [Paper](Convex/Odell/Complex/Positive/Daugavet/Powers/paper.pdf) and [internal reports](Convex/Odell/Complex/Positive/Daugavet/Powers/reviews).
+
 **27 December 2026** · [Octahedrality and the Daugavet property in free Banach lattices](Convex/Odell/Complex/Positive/Daugavet/README.md). Proposed answers to Questions 5.1, 5.3 and 5.4 of Dantas and coauthors, [classifications](Convex/Odell/Complex/Positive/Daugavet/paper.pdf) and [the cube counterexample in Lean](Convex/Odell/Complex/Positive/Daugavet/formal/README.md).
 
 **27 December 2026** · [Positive extension operators, complemented copies and strict inclusions in free Banach lattices](Convex/Odell/Complex/Positive/README.md). [New Theorems 11–22](Convex/Odell/Complex/Positive/paper.pdf#page=10) with [two quotient proofs](Convex/Odell/Complex/Positive/HANDOFF.md).

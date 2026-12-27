@@ -1,5 +1,7 @@
 # Complex isometric subquotients · 27 December 2026
 
+**27 December 2026** · [Simultaneous failure of the Daugavet property for every ordinary and symmetric projective and injective power of degree at least two](Positive/Daugavet/Powers/README.md) over both fields. [Paper](Positive/Daugavet/Powers/paper.pdf) and [internal reports](Positive/Daugavet/Powers/reviews).
+
 **27 December 2026** · [Octahedrality and the Daugavet property in free Banach lattices](Positive/Daugavet/README.md). Proposed answers to Questions 5.1, 5.3 and 5.4 of Dantas and coauthors, [classifications](Positive/Daugavet/paper.pdf) and [the cube counterexample in Lean](Positive/Daugavet/formal/README.md).
 
 **27 December 2026** · [Positive extension operators, complemented copies and strict inclusions in free Banach lattices](Positive/README.md). [New Theorems 11–22](Positive/paper.pdf#page=10) with [two quotient proofs](Positive/HANDOFF.md).

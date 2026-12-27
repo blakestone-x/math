@@ -1,5 +1,7 @@
 # Research continuation · 27 December 2026
 
+**27 December 2026** · [Simultaneous failure of the Daugavet property for every ordinary and symmetric projective and injective power of degree at least two](Powers/README.md) over both fields. [Paper](Powers/paper.pdf) and [internal reports](Powers/reviews).
+
 Read the [summary](README.md), [paper](paper.pdf) and [reviews](reviews). Rebuild with `latexmk -pdf -halt-on-error paper.tex` and check `python3 -B rs-dp-verify.py | diff -u checks.txt -`. The [Lean replay](formal/README.md) is independent of the Python and TeX.
 
 ## Main dependencies and prior work

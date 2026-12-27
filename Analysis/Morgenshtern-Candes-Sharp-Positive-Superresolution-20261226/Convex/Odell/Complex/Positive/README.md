@@ -2,6 +2,8 @@
 
 **27 December 2026 · proposed solutions, with a formal counterexample to Question 4.6**
 
+**27 December 2026** · [Simultaneous failure of the Daugavet property for every ordinary and symmetric projective and injective power of degree at least two](Daugavet/Powers/README.md) over both fields. [Paper](Daugavet/Powers/paper.pdf) and [internal reports](Daugavet/Powers/reviews).
+
 **27 December 2026** · [Octahedrality and the Daugavet property in free Banach lattices](Daugavet/README.md). Proposed answers to Questions 5.1, 5.3 and 5.4 of Dantas and coauthors, [classifications](Daugavet/paper.pdf) and [the cube counterexample in Lean](Daugavet/formal/README.md).
 
 [Manuscript](paper.pdf) · [Source](paper.tex) · [Complete Lean example](formal/README.md) · [Independent reports](reviews) · [Research handoff](HANDOFF.md) · [Related subquotient work](../README.md)

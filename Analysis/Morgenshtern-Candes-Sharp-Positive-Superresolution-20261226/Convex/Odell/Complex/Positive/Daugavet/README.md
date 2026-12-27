@@ -2,6 +2,8 @@
 
 **27 December 2026 · proposed answers to three 2020 questions**
 
+**27 December 2026** · [Simultaneous failure of the Daugavet property for every ordinary and symmetric projective and injective power of degree at least two](Powers/README.md) over both fields. [Paper](Powers/paper.pdf) and [internal reports](Powers/reviews).
+
 [Paper](paper.pdf) · [Source](paper.tex) · [Lean proof for Question 5.4](formal/README.md) · [Exact checks](rs-dp-verify.py) · [Internal reviews](reviews) · [Continuation](HANDOFF.md)
 
 The free Banach lattice over E lets us form maxima, minima and norm limits starting with linear functions. How large a norm can one common unit vector give when added to each of finitely many unit vectors? Arbitrary closeness to two is called octahedrality. The stronger Daugavet property asks to approach two with a specified unit vector even when the added vector is constrained to lie in a given slice of the ball.
