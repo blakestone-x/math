@@ -11,3 +11,7 @@ Independent internal audits: [A (both)](audit-a.md), [B equilibrium](audit-b-equ
 ## Subsequent planar extension
 
 The [planar logarithmic spectral phase theorem](Planar-Spectral/README.md) completes the two-dimensional simultaneous positive-mobility principal-decay regime, with three independent internal audits. It is distinct from the above higher-dimensional endpoint phases.
+
+## Complete higher-dimensional crossover
+
+The [higher-dimensional critical mobility crossover](Higher-Dimensional-Critical/README.md) fills the finite-ratio gap left by the earlier d≥3 two-phase result. Together with the planar spectral theorem and equilibrium law, it classifies the leading asymptotic encounter law and principal decay across all dimensions at least two and simultaneous mobility scales (positive for the spectral statement; equilibrium also includes frozen mobility). The two-ball static capacity input is credited. Both independent internal audits passed.
