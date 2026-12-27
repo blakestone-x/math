@@ -7,3 +7,7 @@
 ## Research manuscript
 
 [Standalone 4-page PDF](paper.pdf) · [LaTeX source](paper.tex) · [additional independent combined audit](Audit-Combined-B.md).
+
+## Optimal inscribed-cone stability
+
+A separate, stronger containment requirement gives a different optimal exponent: 1/max(3,n), improving Groemer's contained exponent 1/(2n²). Actual section and apex upper bound, matching arbitrary-orientation obstructions (tip cutoff n≥3 and clipped base corners n=2). The unrestricted result is unchanged. [Proof](Inscribed-Cone-Sharp-Exponent.md) · [audit A](Inscribed-Audit-A.md) · [audit B](Inscribed-Audit-B.md) · [3-page PDF](inscribed-paper.pdf) · [LaTeX](inscribed-paper.tex).

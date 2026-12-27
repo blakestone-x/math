@@ -7,3 +7,7 @@
 ## Sparse random graphs: Question 2
 
 [Quenched CLT](Sparse-ER-Quenched-CLT.md) · [audit A](Sparse-ER-Audit-A.md) · [audit B with independent cavity-log localization](Sparse-ER-Audit-B.md). Both free energy and Gibbs averaged dimer count, conditionally centered and scaled given G(n,c/n), converge in graph probability to a normal law for fixed c>0 and finite second-moment weights. No joint annealed centering/variance or arbitrary stochastic-degree graph claim. 
+
+## Joint graph-and-disorder fluctuations
+
+[Annealed theorem](Sparse-ER-Joint-Annealed-CLT.md) · [audit A](Joint-Audit-A.md) · [audit B](Joint-Audit-B.md). Both free energy and Gibbs averaged dimer count, centered by unconditional graph-and-disorder mean and normalized by actual joint variance, converge to a standard normal for G(n,c/n) and finite second moment disorder. Verifies prior Wemheuer local approximation theorem and uses activity-weighted clipping. No limiting variance constant or Gibbs-sampled claim.

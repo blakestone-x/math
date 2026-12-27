@@ -8,6 +8,11 @@ Sarvesh Kapre's [Dec. 26 revised preprint](https://sarveshkapre.com/papers/prefe
 
 ## New high-priority results
 
+- [Sharp inscribed-cone Grünbaum stability](Convex-Geometry/Tanganelli-Castrillon-Gruenbaum-Sharp-SquareRoot-Stability-20261228/README.md): optimal contained exponent 1/max(3,n), distinct from unrestricted optimal 1/2; exact matching arbitrary-orientation obstructions. Standalone papers for both.
+- [Universal finite weighted-shift Lie algebra](Mathematical-Physics/Schirmer-Pronko-Universal-Weighted-Shift-Lie-Algebras-20261228/README.md): full classical/exceptional G2/principal and zero-block marked classification. Actual finite all-dimension Cartan Lean component, prior classical subgroup theorem credited.
+- [Spiro Conjectures 5.7 and 5.9](Graph-Theory/Spiro-Polynomial-Relations-Regular-Biregular-20261228/README.md): connected regular/biregular equivalence for all powers, weighted extension and disconnected scope repair.
+- [Alon–Kravitz–O'Bryant Conjecture 17 real quadratic subcase](Combinatorics/Alon-Kravitz-OBryant-Dope-Matrices-Real-Quadratic-20261228/README.md): full real degree-two irrational classification via Pell sparse interpolation, no general degree claim.
+- [Lam–Sen joint sparse ER CLT](Probability/Lam-Sen-Disordered-MonomerDimer-Open-Questions-20261228/README.md): now joint graph-and-disorder centering too, all finite second moments for both observables, prior Wemheuer general theorem credited.
 - [Lam–Sen sparse Erdős–Rényi Question 2](Probability/Lam-Sen-Disordered-MonomerDimer-Open-Questions-20261228/README.md): quenched graph-conditional CLTs for both free energy and Gibbs average dimer count under finite second moments, completing explicit ER example, not annealed graph fluctuations.
 - [Exact sign-drift stationary Euler discretization bias](Probability/Simonsen-EtAl-SignDrift-Euler-Stationary-Bias-20261228/README.md): W1=kh/2 every step size and full first-order smooth weak bias, stationary not transient.
 - [Hamilton cycle two-switch density threshold](Graph-Theory/Kleer-Patel-Stroh-Hamilton-Cycle-TwoSwitch-Threshold-20261228/README.md): improves upper coefficient to 5/6 versus 2/3 lower, exact finite weighted buffer proof, not full conjecture or mixing time.

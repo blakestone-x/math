@@ -1,0 +1,3 @@
+# Actual finite weighted shift / Cartan matrix mechanism
+
+40 standard-only axiom reports passed author and independent root build. Actual finite matrices for every dimension: adjoint reflection envelope, commutator diagonals and grading, nonprincipal obstruction, normalized Cartan commutation entries and exact spin decomposition. No Lean verification of global Lie-generation subtype classification, ground-state subspace or all zero-block locking. [Module](WeightedShift.lean) · [check](Check.lean) · [build](build.sh) · [replay](replay.log). Use compatible Lean and pinned packages under `.lake/packages` or `WEIGHTED_SHIFT_DEPS`.
