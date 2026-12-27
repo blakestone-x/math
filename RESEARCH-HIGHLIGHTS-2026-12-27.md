@@ -2,6 +2,8 @@
 
 ## Selected high-value results for review
 
+**New:** [Exact all-critical-offspring local random-tree packing law](Probability/Atamanchuk-Random-Tree-Packing-Exact-Gamma-Constant-20261228/General-Critical-Offspring-Local-Type-Law.md), [sharp discrete stable-offspring iterated-radius transfer](Probability/Atamanchuk-Random-Tree-Packing-Exact-Gamma-Constant-20261228/Discrete-Stable-Offspring-Iterated-Limit.md) and [actual binary elliptic ODE and asymptotic limit in Lean](Probability/Atamanchuk-Random-Tree-Packing-Exact-Gamma-Constant-20261228/Formal-EllipticType/). No global conditioned stable-tree simultaneous-limit claim.
+
 **New:** [Exact Gamma universal random-tree packing constant and all-radius binary local law](Probability/Atamanchuk-Random-Tree-Packing-Exact-Gamma-Constant-20261228/), Pith factor16/UI concerns and ABDH universal skeleton theory credited. [Fixed infinite-chain counterexample to unrestricted finite-correlation entanglement-ergodic equilibration](Mathematical-Physics/Wilming-Entanglement-Ergodicity-Finite-Correlation-Counterexample-20261228/), source boundary-small and product theorem unaffected; no empirical claim.
 
 **New:** [Machine-checked actual finite directed-path UCT reduction](Graph-Theory/Jaffke-deLima-Nikabadi-UCT-Directed-Path-Graphs-20261228/Formal-DualIncidence/) and [prior-derived polynomial UCT on strongly chordal and all leaf powers](Graph-Theory/Jaffke-deLima-Nikabadi-UCT-Directed-Path-Graphs-20261228/Strongly-Chordal-and-Leaf-Powers-Polynomial.md), resolving other §5 class directions; explicit BCK/Farber prior.
