@@ -1,5 +1,7 @@
 # Three bridges in a path and two bridges with arbitrary attachments
 
+**Branching follow-up.** [Three arms at one center and branching trees of bridges](../star/README.md) treats the other three-bridge shape under additional conditions. The [entry argument](../star/entry.md) links these estimates to the parallel work on subdivisions.
+
 **27 December 2026 · Conditional research drafts for independent review**
 
 **Follow-up for longer paths.** [Four or more bridges in series](longer.md) proposes the lower bound $\gg_{G,\epsilon} n^{v-1}/L^{2(k-1)/3+\epsilon}$ for every fixed $\epsilon>0$ when the contracted tree is a path with $k\ge4$ edges. This uses a rescaled version of the early reduction. For $k=4$ it leaves an arbitrarily small fixed loss in the logarithmic exponent. The two sharp rows below and their inverse consequences have a different scope.

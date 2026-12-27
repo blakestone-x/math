@@ -1,5 +1,11 @@
 # Generalized Erdős distances and the role of bridges
 
+## Three-arm stars and subdivided stars · 27 December 2026
+
+[New sufficient conditions](hinge-transfer/star/README.md) · [Entry into the first box](hinge-transfer/star/entry.md) · [Parallel proof inside a box](branching-and-pins/spider.md) · [Incidence bound](hinge-transfer/star/orientation.md) · [Checks](hinge-transfer/star/results.txt)
+
+The three-arm star is proposed to have $\gg n^3/\log(2n)^{3/2}$ records if a fixed positive fraction of the points each see $\gg n/\log(2n)^r$ radii for fixed $r<\log 2$. A separate sufficient condition for paths and subdivided three-arm stars of bridges is that some fixed positive fraction of the points determine $O(n/\log(2n)^d)$ distinct distances for fixed $d>1-\log 2$. These arguments rely on the specified intermediate results of Price v1 and the repository drafts. The arbitrary-set star problem and sharp pinned problem remain unresolved here.
+
 ## Path of four or more bridges · 27 December 2026
 
 [Longer paths and the two parameter scales](hinge-transfer/next/longer.md) · [Finite checks](hinge-transfer/next/check_longer.py)

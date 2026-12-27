@@ -1,5 +1,7 @@
 # How many different pairs of lengths can meet at one point?
 
+**Branching follow-up.** [Three arms at one center](star/README.md) gives a conditional sharp count assuming a supply of pins below the sharp scale. [Entrance to an arithmetic box](star/entry.md) gives other sufficient conditions for paths and subdivided three-arm stars. The [orientation estimate](star/orientation.md) separately treats arbitrary planar sets with an explicit dependence on radial multiplicities.
+
 **Follow-up.** [Three bridges in series and two with arbitrary attachments](next/README.md) extends the conditional argument to a path of three bridges with intervening bridgeless components. It also gives a second route for two bridges, including separate middle attachment vertices, and records which further inputs yield bounds on the entire set.
 
 **27 December 2026 · AI-assisted research drafts for independent review**
