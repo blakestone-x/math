@@ -15,3 +15,5 @@
 ## Actual finite Lean proof
 
 [Formal-SunletOrbit](Formal-SunletOrbit/) proves the polynomial Jacobian's rank at the explicit pure generating partition, with 39 independently replayed declarations. The generic dimension transfer and exceptional models remain prose results. Public clean-checkout CI not yet checked.
+
+[Formal-SunletJC](Formal-SunletJC/) independently replays the actual generalized two-orbit rank-five Jacobian and nonlinear five-pattern identity (22 new declarations).
