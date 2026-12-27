@@ -2,6 +2,8 @@
 
 ## Selected high-value results for review
 
+**New:** [Normal-domain endpoint completes the broad sparse renewal-spacing program across classical stable domains](Probability/Cunden-Cuppone-MaxMin-Spacing-Renewal-Quota-Laws-20261228/Sparse-Normal-Domain-Exact-Variance-Scale.md), with exact truncated-variance scale and physical bias (no unsupported shrinking-window claim).
+
 **New:** [The natural-boundary dichotomy now covers ALL integral binary forms, including nonmaximal orders](Number-Theory/Lu-Meng-Epstein-Coefficient-Moments-Conjecture5-5-20261228/All-Integral-Binary-Forms-Natural-Boundary.md). Prior Kurokawa individual products credited; conductor-prime rationality and class-specific Fourier common zeros are the distinct extensions.
 
 **New:** [Generalized gamma convolution Poisson restart exact GLOBAL optimality threshold](Probability/Generalized-Gamma-Convolution-Global-Poisson-Restart-20261228/), including positive overhead and all Thorin masses, local threshold prior. [Full sparse index-one renewal spacing law](Probability/Cunden-Cuppone-MaxMin-Spacing-Renewal-Quota-Laws-20261228/Sparse-Index-One-Hard-Critical-Soft.md), finite/infinite mean. [Actual all-dimensional arithmetic shell splitting in Lean](Number-Theory/Lu-Meng-Epstein-Coefficient-Moments-Conjecture5-5-20261228/Formal-HierarchicalShell/) independently replayed.

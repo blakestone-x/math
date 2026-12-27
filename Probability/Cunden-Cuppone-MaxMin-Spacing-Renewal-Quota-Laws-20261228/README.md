@@ -11,3 +11,7 @@
 ## Full index-one boundary, finite or infinite mean
 
 [Complete Gaussian / clipped Cauchy / soft 1-stable law](Sparse-Index-One-Hard-Critical-Soft.md): all sparse quota scales, exact physical and cutoff centers, soft same-sample coupling, no hard shrinking-window derivative claim. [Audit A](Index-One-Audit-A.md) · [Audit B](Index-One-Audit-B.md) · [Complementary geometry contribution and audit](Index-One-Complementary-Audit.md).
+
+## Normal-domain endpoint
+
+[All sparse quotas for every atomless finite-mean normal-domain law](Sparse-Normal-Domain-Exact-Variance-Scale.md), including finite variance without extra moment and arbitrary divergent slowly varying truncated variance. Correct Gaussian normalization, finite/infinite variance physical overshoot centering, nonshrinking physical-window result, soft joint coupling. All normal and regularly varying stable domains covered in this sparse-quotas program, not every law outside those domains. [Audit A](Normal-Domain-Audit-A.md) · [Audit B](Normal-Domain-Audit-B.md) · [Complementary audit](Normal-Domain-Complementary-Audit.md).
