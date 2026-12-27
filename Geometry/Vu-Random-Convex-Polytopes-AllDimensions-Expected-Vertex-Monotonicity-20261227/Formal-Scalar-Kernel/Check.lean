@@ -1,0 +1,54 @@
+import VertexMonotonicityScalar
+
+#check VertexMonotonicityScalar.S_pos
+#print axioms VertexMonotonicityScalar.S_pos
+#check VertexMonotonicityScalar.N_le
+#print axioms VertexMonotonicityScalar.N_le
+#check VertexMonotonicityScalar.psi_succ
+#print axioms VertexMonotonicityScalar.psi_succ
+#check VertexMonotonicityScalar.psi_dim_mono
+#print axioms VertexMonotonicityScalar.psi_dim_mono
+#check VertexMonotonicityScalar.weighted_term
+#print axioms VertexMonotonicityScalar.weighted_term
+#check VertexMonotonicityScalar.sum_cross
+#print axioms VertexMonotonicityScalar.sum_cross
+#check VertexMonotonicityScalar.sum_cross₂
+#print axioms VertexMonotonicityScalar.sum_cross₂
+#check VertexMonotonicityScalar.psi_x_mono
+#print axioms VertexMonotonicityScalar.psi_x_mono
+#check VertexMonotonicityScalar.threshold_transfer
+#print axioms VertexMonotonicityScalar.threshold_transfer
+#check VertexMonotonicityScalar.tail_power_bound
+#print axioms VertexMonotonicityScalar.tail_power_bound
+#check VertexMonotonicityScalar.threshold_tail
+#print axioms VertexMonotonicityScalar.threshold_tail
+#check VertexMonotonicityScalar.scalar4
+#print axioms VertexMonotonicityScalar.scalar4
+#check VertexMonotonicityScalar.scalar5
+#print axioms VertexMonotonicityScalar.scalar5
+#check VertexMonotonicityScalar.scalar6
+#print axioms VertexMonotonicityScalar.scalar6
+#check VertexMonotonicityScalar.scalar7
+#print axioms VertexMonotonicityScalar.scalar7
+#check VertexMonotonicityScalar.scalar_tail
+#print axioms VertexMonotonicityScalar.scalar_tail
+#check VertexMonotonicityScalar.all_dimension_scalar
+#print axioms VertexMonotonicityScalar.all_dimension_scalar
+#check VertexMonotonicityScalar.geom_identity
+#print axioms VertexMonotonicityScalar.geom_identity
+#check VertexMonotonicityScalar.weighted_identity
+#print axioms VertexMonotonicityScalar.weighted_identity
+#check VertexMonotonicityScalar.psi_identity
+#print axioms VertexMonotonicityScalar.psi_identity
+#check VertexMonotonicityScalar.geometric_sum_lower
+#print axioms VertexMonotonicityScalar.geometric_sum_lower
+#check VertexMonotonicityScalar.tangent_power
+#print axioms VertexMonotonicityScalar.tangent_power
+#check VertexMonotonicityScalar.cap_scalar_contradiction
+#print axioms VertexMonotonicityScalar.cap_scalar_contradiction
+#check VertexMonotonicityScalar.positive_tangent_gap
+#print axioms VertexMonotonicityScalar.positive_tangent_gap
+#check VertexMonotonicityScalar.vertexKernel_positive
+#print axioms VertexMonotonicityScalar.vertexKernel_positive
+#check VertexMonotonicityScalar.vertexKernel_integral_positive
+#print axioms VertexMonotonicityScalar.vertexKernel_integral_positive
