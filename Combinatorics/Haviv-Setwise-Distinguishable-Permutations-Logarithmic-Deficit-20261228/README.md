@@ -5,3 +5,5 @@ For Haviv's MFCS 2026 extremal family, we prove $c4^n/n^3\le m(n)\le C_n$, where
 Exact polynomial exponent and the stronger covering/fixed-cardinality construction remain open; no kernelization lower-bound improvement claimed.
 
 [Proof](Proof.md) · [Independent audit A](Audit-A.md) · [Independent audit B](Audit-B.md) · [Primary source](https://doi.org/10.4230/LIPIcs.MFCS.2026.83). Two internal cold audits; priority provisional.
+
+**Algorithmic application:** [Catalan upper bound for arbitrary split-graph list obstructions](Split-List-Coloring-Catalan-Upper/README.md), improving the original kernel vertex upper exponent by a factor of order q via existing transfer. No lower bound improvement.
