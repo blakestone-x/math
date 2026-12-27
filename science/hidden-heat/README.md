@@ -2,6 +2,17 @@
 
 **Research drafts · 27 December 2026.** These are proposed proofs with AI-assisted review and reproducible checks. No formal verification, external peer review or claim of priority. All quantities describe ideal linear models.
 
+## Results for continuous materials
+
+Each row has a different constraint or measurement.
+
+| Experiment | What the proposed proof gives |
+|---|---|
+| [Total current at tied walls](shell/README.md) | [All radial matches to the uniform shell](shell/Heat-shell.pdf), two peaks separated by 3.64947% and a [shaped pulse](shell/pulse.py) with optimal noise order for a single extra inner-current reading. A box with a diagonal tensor gives exact ambiguity with every mode visible. |
+| [Peak under a local increase](geometric-bounds/Conduction-and-peak.pdf) | A local increase can raise the highest temperature and lower the mean on any bounded convex body of dimension at least two. On the unit ball the logarithm of the required gradient bound has order $1/\varepsilon$ at small contrast. [Proof](geometric-bounds/local-increase.md) · [Source](geometric-bounds/Conduction-and-peak.tex). |
+| [Fully cooled exterior](geometric-bounds/README.md) | A size-independent bound for relative peak sensitivity, with sharp order $\sqrt{1+\log\kappa}$ in the conductivity ratio. [High-contrast lower bound on a fixed solid cube](geometric-bounds/continuum.md). No matching of data is required for this bound. |
+| [Small contacts and thin passages](thin-domains/README.md) | The peak ratio can diverge as contact flux error tends to zero. This uses a sequence of increasingly fine geometries and the graph arguments below. [Paper](thin-domains/Heat-in-three-dimensions.pdf) · [Explicit exponent](thin-domains/powers.md). |
+
 ## Network results
 
 Start with the [14-site circuit on page 15](sparse/Hidden-heat-II.pdf#page=15). Both devices have the same labeled graph, the same links to the terminal and unit heat capacities. Every mode appears in the data. Even with independent power and temperature access at eight of the fourteen sites, the two steady maxima differ by exactly $8\frac{1}{3}\%$ under uniform generation.
@@ -17,6 +28,6 @@ The [exact moment check](sparse/measure.txt) covers ten inputs and nine outputs 
 
 ## Frontiers
 
-Do sparse networks have the same sharp leading coefficient with a bounded number of terminal connections? Which three-dimensional media permit exact ambiguity, and which extra measurements identify them?
+Do sparse networks have the same sharp leading coefficient with a bounded number of terminal connections? Can a smooth isotropic three-dimensional material with every mode visible exhibit exact ambiguity? What peak increase is possible at realistic spatial resolution?
 
 [Research index and reproduction instructions](../observability-20261227/README.md)

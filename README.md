@@ -1,5 +1,7 @@
 # Mathematical research — Blake Stone
 
+**[When better conduction raises the peak](science/hidden-heat/geometric-bounds/Conduction-and-peak.pdf) · 27 December 2026** — Proposed sign reversal on convex bodies and a sharp spatial scale on the ball. [Identical shell measurements, different peaks](science/hidden-heat/shell/README.md) · [Thin contacts](science/hidden-heat/thin-domains/README.md) · [Unmarked vibrations at odd prime powers](science/periodic-chains/phase-recovery/README.md).
+
 **[Hidden heat, vibration and rigidity · 27 December](science/observability-20261227/README.md)** — Proposed proofs and reproducible checks. [Degree-three networks with identical responses and different peaks](science/hidden-heat/README.md) · [Unmarked periodic chains](science/periodic-chains/README.md) · [Sphere rigidity](Geometry/Hard-Sphere-Rigidity-20261227/README.md) · [Fragile sensor placement](Graph-Theory/Fragile-Power-Domination-20261227/README.md).
 
 **[Selected new mathematical research highlights — December 27](RESEARCH-HIGHLIGHTS-2026-12-27.md)** · exact source scope, priority caveats and Lean verification links.

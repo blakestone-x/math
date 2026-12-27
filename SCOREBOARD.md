@@ -1,5 +1,12 @@
 # Proof fleet scoreboard
 
+## Continuum heat and unmarked vibration · 27 December 2026
+
+- [Peak versus mean](science/hidden-heat/geometric-bounds/local-increase.md) — A local increase in conductivity can raise the peak and lower the mean, at arbitrarily small contrast on any bounded convex body in dimension at least two. For conductivities in $[1,1+\varepsilon]$ on the unit ball, the proposed threshold for the logarithm of the gradient bound is of order $1/\varepsilon$. The effect can be very small. [Separate large-contrast cube construction](science/hidden-heat/geometric-bounds/continuum.md).
+- [Hidden heat in a shell](science/hidden-heat/shell/README.md) — Classification for uniform reference data, a [3.64947% peak difference](science/hidden-heat/shell/verification.txt), and order $2^{-M}$ worst-case error tolerance for recovery of $M$ decisions from one additional bounded-drive inner-current reading. [Thin domains](science/hidden-heat/thin-domains/README.md) use approximate flux agreement and a companion network argument.
+- [Periodic chains](science/periodic-chains/phase-recovery/README.md) — Unmarked recovery for odd prime powers, and an integer certificate for exactly fifth-order separation of a different infinite family in the specified affine spring model. The general affine question remains open.
+- [Check log](science/observability-20261227/extensions.txt). Proposed proofs and finite checks. Priority and independent peer review pending.
+
 ## Observability and rigidity · 27 December 2026
 
 - [Hidden heat](science/hidden-heat/README.md) — Proposed matching two-parameter bounds under exact data equivalence and full visibility at degree three. An exact 14-site pair gives a 13/12 peak ratio. Degree two stays bounded. [Thermal checks](science/hidden-heat/sparse/finite.jsonl).
