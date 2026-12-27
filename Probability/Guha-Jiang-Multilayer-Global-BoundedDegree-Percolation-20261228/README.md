@@ -13,3 +13,11 @@
 ## Refined conditional site-bond upper bound also fails
 
 [Proof](Refined-SiteBond-Upper-Counterexample.md) · [audit A](Refined-SiteBond-Audit-A.md) · [audit B](Refined-SiteBond-Audit-B.md). Explicit rational M=2, k=16, q=3/10 finite-degree witness has the source §IV.A iid site-bond comparator strictly supercritical, actual multilayer process subcritical; genuine cubic-base finite giant contrast. Every fixed M≥2 admits such a strict counterexample with exact asymptotic exponential separation of threshold excesses. This is a distinct conjecture from Remark5; M=1 conditional mapping is exact. Prior status provisional.
+
+## Lean-checked finite path and capacity core
+
+[Actual finite mark kernel and event comparison](Formal-Finite-Perron-Capacity/README.md). Fresh root kernel replay passed 49 declarations. This formalizes the finite path-weight, first-hit and energy inequalities with their explicit hypotheses, not the full infinite-tree threshold or spectral asymptotics.
+
+## Lean-verified exact rational refined-bound witness
+
+[Actual M=2, k=16, q=3/10 mark enumeration and comparator/path inequalities](Formal-Rational-Diamond-Witness/README.md). Fresh root replay passed 46 declarations; infinite tree/GCC and all-M family arguments remain analytical.

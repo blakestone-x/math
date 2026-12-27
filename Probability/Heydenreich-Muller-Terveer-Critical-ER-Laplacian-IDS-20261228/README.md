@@ -1,0 +1,3 @@
+# Critical sparse Erdős–Rényi Laplacian spectral law
+
+**Status:** independently internally audited; external priority provisional. The integrated positive spectral mass of the standard unnormalized critical graph Laplacian is asymptotic to E/6 at energy E→0, and the annealed variable-speed return probability is 1/2+1/(6t)+o(1/t). This gives a rigorous exact coefficient for the critical regime identified in HMT Remark 1.5(i), plus a finite-component near-critical crossover. Prior physics predicted the exponent and is explicitly credited; no density claim for the purely atomic measure. [Proof](Proof.md) · [audit A](Audit-A.md) · [audit B](Audit-B.md).

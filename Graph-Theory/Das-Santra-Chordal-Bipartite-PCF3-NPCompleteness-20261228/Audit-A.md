@@ -1,0 +1,3 @@
+# Root independent mathematical audit
+
+PASS. Reconstructed the twin baseline forcing and consistent two-shore palette, z forced opposite, y iff x signal, exact closed-neighborhood domination, and every selected/unselected and four-color witness. Checked induced-cycle blowup, private and mixed cases and polynomial hole test. The source asks k=3, while k≥4 is established; efficient dominating set hardness is prior. Independent local replay of the exact checker (author bytes plus one trailing LF, original SHA matched when LF removed) returned 600 bases, 465 yes, 135 no, 306 isolate cases, 29,201 nodes, zero mismatches and zero holes. This supports the proof but is not used as its exhaustive completeness argument. No external priority or formal proof claim.
