@@ -1,0 +1,3 @@
+# Root independent mathematical audit
+
+PASS. Terminal sinks and binary distinct-input rules give singleton closure, exact Carathéodory two, anti-exchange (new points only sinks) and join-hull commutativity. Both-halfspace condition forces any monochromatic premise's sink to its own color. Two prescribed opposite terminal anchors enforce variable literal complements and fixed anchor colors; two premises per clause conflict exactly if all three literals false. Every satisfying assignment extends, no hidden iterative rules, polynomial reduction with singleton designated seeds. This refutes tractability based solely on abstract Carathéodory number two, not graph-specific question. Prior general and C3 hardness credited.

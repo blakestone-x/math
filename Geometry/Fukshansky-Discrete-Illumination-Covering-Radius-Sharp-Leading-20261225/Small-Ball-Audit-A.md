@@ -1,0 +1,3 @@
+# Root independent mathematical audit
+
+PASS. General tiny-ball limit equals minimum enclosing radius of n+1 affine-independent lattice points, attained over lattice tuples by translations/local finiteness. Rectangular lower via each coordinate forced to vary and scalar minimization exact with axis simplex; all tie/zero-coordinate cases covered. Cubic small R near-optimal center forced near (1/n)1 by sum of squares identity, excluded lattice vertices have uniform gap, n=2 square triples congruent, axis simplex strict facet constraints yield inf R+sqrt(1−1/n+R²) not attained, n=1 midpoint exact. Source v2 already corrects v1 and Dec25 rounding result credited. Free translation ball only, no fixed-center claim.

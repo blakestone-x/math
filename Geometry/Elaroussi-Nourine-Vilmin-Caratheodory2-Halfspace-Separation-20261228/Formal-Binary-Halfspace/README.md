@@ -1,0 +1,3 @@
+# Lean-checked actual binary convex geometry/halfspace reduction
+
+51 distinct declarations kernel-checked in two isolated builds. Actual depth-one hull, closure axioms, singleton preservation, Carathéodory exactly two witness and bound, anti-exchange, join-hull commutativity, halfspaces as Boolean valid labels, structured 3SAT singleton separation iff, explicit finite rule-list count and ground-cardinality. No placeholders, standard axioms or fewer. Complexity classes and 3SAT normal form, graph-specific interpretation remain analytical. Run `LEAN_BIN=lean BINARY_HALFSPACE_DEPS=/path/to/pinned/.lake/packages bash build.sh` with pinned built dependencies. [Source](BinaryHalfspace.lean) · [checker](Check.lean) · [replay](replay.log).

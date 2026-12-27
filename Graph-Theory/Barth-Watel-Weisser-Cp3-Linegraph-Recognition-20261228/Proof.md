@@ -1,0 +1,39 @@
+# Barth–Watel–Weisser Table 1: the entire q=3, p≥4 recognition range by a true-twin quotient
+
+Independently internally audited prior-derived transfer, not a new hardness mechanism or full rank-three solution.
+
+## Primary source and exact scope
+
+Dominique Barth, Dimitri Watel, Marc-Antoine Weisser, Correcting a Graph Into a Linegraph Minimizing Hamming Distance Edition Is NP-Complete and FPT by Treewidth, JGAA 29(1),63–90, published 24 April 2025, https://doi.org/10.7155/jgaa.v29i1.3029. Full publisher PDF https://jgaa-v4.cs.brown.edu/index.php/jgaa/article/download/3029/3001. Definition1 p64: C_{p,q} consists of finite simple graphs for which the edges are covered by cliques, each graph vertex in ≤p cliques and each edge in ≤q cliques. Table1 and preceding text p65, and §5 p87 first bullet explicitly leave recognition for q=3 and all p≥3 open; §1.3 explains the resulting unknown edit-parameter tractability. Theorem1 and Remark1 p69 show NP-completeness C3,2 and explain that this proof uses edge-overlap constraints, not C3,3. Theorem2 adds pendant edges to extend the q=2 hardness to larger p.
+
+Essential old primary source: S. Poljak, V. Rödl, D. Turzík, Complexity of representation of graphs by set systems, Discrete Applied Mathematics 3(1981),301–312, direct full PDF https://cedric.cnam.fr/~bentzc/INITREC/Files/DW8.pdf. Theorem2.3 printed pp305–307 proves NP-complete existence of a 4-set representation allowing repeated sets. §3 printed p308 explicitly introduces the quotient by adjacent vertices with the same other neighbors, observes that the quotient is an induced subgraph and every set representation of it is distinct; that quotient is classical prior. Their Theorem2.2 proves hardness of distinct 3-set representations; its proof relies on vertex-separating covers of clause gadgets. That does not resolve the rank-three multihypergraph case. The present contribution is the immediate application of their old quotient to the exact missing infinite range identified in 2025, followed by the pendant padding already used by Barth et al. No new basic quotient or NP-hardness mechanism is claimed.
+
+Ordinary search of latest named/source publications and author pages (Weisser CentraleSupélec, Watel SAMOVAR, publisher) did not find a follow-up resolving this range. Live repository code searches blakestone-x/math for Barth Watel Weisser and linegraph clique covering returned zero; public indexed specialist search found no specific packet. These are provisional, not exhaustive priority evidence.
+
+## The theorem
+
+For every fixed p≥4, deciding G∈C_{p,3} is NP-complete. Hence the only unresolved recognition parameter pair in the authors' Table1 after this result is (p,q)=(3,3), within their cited classification. No connected-input many-one claim is made.
+
+More generally for every fixed k≥1 the problems C_{k,k} and C_{k,k−1} (the latter only k≥2) have the following precise relationship: recognition of C_{k,k} is polynomial-time many-one reducible to recognition of C_{k,k−1}, by true-twin quotient. If C_{k,k} is hard, then C_{p,k−1} is hard for all fixed p≥k by pendant padding. In particular k=4 yields the open q=3 range p≥4. (This does not use the converse reduction to k,k.)
+
+## Proof
+
+A set representation of a graph consists of a finite label set L and subsets A_v⊆L, v∈V(G), such that distinct u,v are adjacent iff A_u∩A_v≠∅. For isolated vertices we may always give a fresh private singleton label, which uses at most p≥1 labels and affects no edges. The class C_{p,q} is exactly representations with |A_v|≤p and |A_u∩A_v|≤q for every adjacent u,v: assign one label per covering clique; conversely labels give cliques, discard empty or singleton cliques and duplicate equal cliques if any. Discarding duplicates only decreases local and edge cover counts while retaining edge coverage. The equivalence includes arbitrary isolated vertices.
+
+True twins are distinct vertices with equal closed neighborhoods N[u]=N[v], so they are adjacent. Equality is an equivalence relation (including reflexivity). In each class choose one representative; Q(G) is the induced subgraph on these representatives. Each class is a clique; between distinct classes edges are either all present or all absent, since true twins have the same external adjacency. Moreover Q(G) itself has no distinct true twins: if two representatives have equal closed neighborhoods in Q(G), then every original class is either included or excluded simultaneously from both full closed neighborhoods, since each representative's original closed neighborhood is a union of entire original twin classes, and equality in Q determines precisely which classes are included. This would identify them as original twins, contradiction.
+
+For any k≥1,
+G∈C_{k,k} iff Q(G)∈C_{k,k}.
+Forward is inherited under induced subgraphs. Reverse: choose a representation of Q with every set nonempty (assign private singleton to any isolated quotient vertex whose set was empty). Replace each representative's set by an identical copy for every vertex in its original twin class. Within each class, duplicates meet because the set is nonempty; across classes intersections are exactly those of representatives. This keeps sizes ≤k, so edge intersection bound k holds automatically.
+
+If a true-twin-free graph H lies in C_{k,k}, each adjacent intersection has size at most k−1. Indeed if |A_u∩A_v|=k, then size constraints imply A_u=A_v, nonempty; for every w distinct from them adjacency to u and v is identical, and u and v adjacent, so their closed neighborhoods coincide. Thus for k≥2, on true-twin-free H membership C_{k,k} and C_{k,k−1} coincide. Consequently the polynomial transformation G↦Q(G) gives the asserted many-one reduction. Its output can be computed by grouping identical closed-neighborhood Boolean rows.
+
+Take k=4 and use the cited PRT Theorem2.3, which has exactly the non-distinct at-most-four set representation convention (and conversion from sets to cliques above). We get NP-hardness C4,3.
+
+For fixed p>4, from H form H' by attaching p−4 new distinct pendant leaves to each old vertex. If H∈C4,3, extend its cover by each new pendant edge as a 2-clique. Each old vertex is now in ≤p cliques, each new leaf in one, old edges unchanged and new edge count exactly1≤3. Conversely every clique containing a pendant edge consists of only its two endpoints, as the leaf has no other neighbor. Thus at least p−4 distinct cliques at each old vertex are reserved for pendants and contain no old-old edge. Remove all such cliques and discard isolated singleton leaf cliques; restrict remaining cliques to H, removing duplicates if any. This covers every old edge with local count≤4 and edge multiplicity≤3. H'∈C_{p,3} iff H∈C4,3. Polynomial size O(p|V(H)|) fixed p. Membership in NP by listing ≤p|V| cliques of size ≥2, checking clique property, edge coverage and counts (source Lemma1). This proves NP-completeness.
+
+The parameter-k edge-edit problem for fixed p≥4,q=3 is already NP-hard when edit budget k=0, by membership equivalence. Thus it is para-NP-hard and cannot have XP, and hence cannot have FPT with edit budget alone, unless P=NP. This closes that portion of source §1.3/§5 as well. No hardness claim for p=3,q=3 or different input promise.
+
+## Remaining rank-three obstacle
+
+The literal p=3,q=3 is the long-standing recognition of intersection graphs of rank-three multihypergraphs; PRT Thm2.2 only covers distinct sets, and Barth Thm1 q=2 relies on the clause's two true twins having a maximum of two common cliques. Taking a twin quotient does not transfer hardness from C3,2 to C3,3 (it can remove exactly the constraint that forces the original clauses). As shown by direct primary and the 2013 discussion https://cstheory.stackexchange.com/questions/14950/recognizing-line-graphs-of-hypergraphs, repeated sets are the unresolved feature. We do not claim this last case.

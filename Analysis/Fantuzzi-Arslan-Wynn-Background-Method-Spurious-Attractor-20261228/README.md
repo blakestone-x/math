@@ -1,0 +1,3 @@
+# A counterexample to the background-method multiplicity conjecture
+
+**Status:** independently internally audited; external priority provisional. In the full literal abstract fixed-balance model of Fantuzzi–Arslan–Wynn §4.3, every spectral eigenvalue is simple at every background parameter, yet the prescribed rank-one simultaneous timestepping has a hyperbolically attracting stationary point violating the spectral constraint. Exact Routh and constructive Lyapunov perturbation certificates, feasible SDP, globally bounded actual dynamics. Prior generic low-rank SDP limitations credited. Not a counterexample for a specific fluid PDE; source's a posteriori spectral test still detects failure. [Proof](Proof.md) · [audit A](Audit-A.md) · [audit B](Audit-B.md).

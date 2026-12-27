@@ -5,3 +5,7 @@
 ## Lean-checked actual finite reduction
 
 [Actual PCF3 iff efficient domination, 3/4 gap and bipartition](Formal-PCF-Gadget/README.md) passed fresh root kernel replay of 66 declarations. Chordal-bipartite preservation, input cleanup and complexity transfer remain prose.
+
+## Complete finite graph reduction in Lean
+
+[Integrated chordal-bipartite preservation and PCF3 equivalence](Formal-Complete-Chordal-Bipartite-Gadget/README.md) now includes actual induced cycle projection in addition to earlier finite gadget proof, 91 kernel-checked declarations on fresh replay. Complexity-class transfer and isolate preprocessing remain prose.
