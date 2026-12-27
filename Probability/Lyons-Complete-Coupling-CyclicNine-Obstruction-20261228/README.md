@@ -11,3 +11,7 @@ Negative answer to Russell Lyons's explicit 2003 §11 cyclic-group complete-coup
 ## Elementary abelian binary groups
 
 [Complete coupling holds exactly in dimensions 0–2](walsh.md); dimension 3 admits all simultaneous pair laws but not the required four-mode event, while higher dimensions fail already on pair support. Inherits to groups with (Z/2)^3 quotient. Prior polar/Gram rank obstruction credited. [Audit A](walsh-audit-a.md) · [Editorial audit A](walsh-editorial-audit-a.md) · [Audit B](walsh-audit-b.md).
+
+## All finite groups of order at most eight
+
+[Exact classification](all-groups-through-eight.md) · [Checker](groups-check.js) · [Audit A](groups-audit-a.md) · [Audit B](groups-audit-b.md). The minimum finite group order that fails is eight: C2³ and C4×C2 fail, whereas C8, D8 and Q8 pass; every smaller group passes. Quotient and one-nonlinear-block lifting are proved explicitly. Distinct from exact minimum cyclic order nine.
