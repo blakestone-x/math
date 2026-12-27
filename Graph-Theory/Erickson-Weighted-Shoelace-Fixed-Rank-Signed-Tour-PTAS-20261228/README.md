@@ -13,3 +13,5 @@
 [Deterministic differential PTAS](All-Signed-Fixed-Rank-Differential-PTAS.md) for arbitrary rational directed matrix rank fixed, max/min error at most ε times attainable Hamilton tour range. Nonnegative maximum multiplicative PTAS, skew previous recovered. [Audit A](Differential-Audit-A.md) · [Audit B](Differential-Audit-B.md). Assignment range ≤3072 Hamilton range for n≥512 all ranks, then finite-rank multiscale patch; not unrestricted-rank approximation or ordinary signed multiplicative claim.
 
 [Actual CompassTour Lean55](Formal-CompassTour/) formalizes the finite threshold equivalence in both directions with integer signed-area determinants and grid unit successors. Independent exact-root replay; complexity class and PTAS prose.
+
+[Actual DirectedGauge Lean31](Formal-DirectedGauge/) independently replayed for two-dual budget, finite loopless centering and grouped matching correction. Full general differential PTAS proof remains prose.

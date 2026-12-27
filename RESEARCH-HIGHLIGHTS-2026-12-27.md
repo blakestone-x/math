@@ -280,3 +280,12 @@ Latest independently audited checkpoint before this update: [786f780](https://gi
 - **Miłoś weak measure:** [full delayed Poisson cluster good LDP under exponential integrability](Probability/Milos-Branching-Occupation-Nonexponential-Tightness-20261228/Weak-Occupation-Measure-Good-LDP.md), exact singular recession cost and source spatial caveat. Léonard 2000 instantaneous theory credited; delayed transfer and spatial application distinguished. Two independent audits.
 
 - [Actual CompassTour Lean55](Graph-Theory/Erickson-Weighted-Shoelace-Fixed-Rank-Signed-Tour-PTAS-20261228/Formal-CompassTour/): exact integer four-rotation signed shoelace threshold iff grid Hamilton cycle, both directions and run collapse, independent replay. Complexity class/PTAS proofs prose.
+
+- **Spherical Fréchet means:** [automatic antipodal integrability, unconditional positive-Hessian CLT and all moments, exact full-span singular/nonsmeary phase](Geometry/Eltzner-Hundrieser-Huckemann-Spherical-Frechet-Mean-Hessian-Phase-20261228/), prior literal Conj7 counterexample and Pal assumptions credited. Two cold audits, no zero-score singular claim.
+
+- **Random OPUC:** [stationary ergodic interior zero point process, uniform-degree rare-origin exact k-zero laws](Probability/Zaporozhets-Random-OPUC-Stationary-Rare-Origin-Zeros-20261228/), atom patterns and β=2 coefficient volume. Simon already solved by Zaporozhets credited. Two cold audits; no boundary-angle claim.
+
+- **Thiel–Sokolov Pareto long-range conductance:** [exact microscopic ordinary-chain existence, recurrence and sharp displacement tail / ℓ¹ short-time kernel](Mathematical-Physics/Thiel-Sokolov-Pareto-LongRange-Conductance-Phase-20261228/), including α=1 log boundary and repeated-edge Γ coefficient. Berger prior credited. Two independent audits; no long-time EMA or stable limit.
+
+- **Weighted cyclic imitation:** [positive symmetric weighted RPS path strict nonconsensus open basin, sharp weight threshold](Game-Theory/Griffin-Weighted-RPS-Path-Nonconsensus-20261228/), two cold audits, only weighted-model scope. All-one conjecture untouched.
+- [Actual DirectedGauge Lean31](Graph-Theory/Erickson-Weighted-Shoelace-Fixed-Rank-Signed-Tour-PTAS-20261228/Formal-DirectedGauge/) for finite loopless matrix gauge, matching patch correction and explicit R/3072 bound, independent root replay. Full algorithm and probabilistic assignment comparison prose.
