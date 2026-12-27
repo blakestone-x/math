@@ -15,3 +15,7 @@ Negative answer to Russell Lyons's explicit 2003 §11 cyclic-group complete-coup
 ## All finite groups of order at most eight
 
 [Exact classification](all-groups-through-eight.md) · [Checker](groups-check.js) · [Audit A](groups-audit-a.md) · [Audit B](groups-audit-b.md). The minimum finite group order that fails is eight: C2³ and C4×C2 fail, whereas C8, D8 and Q8 pass; every smaller group passes. Quotient and one-nonlinear-block lifting are proved explicitly. Distinct from exact minimum cyclic order nine.
+
+## Elementary abelian ternary groups
+
+Complete coupling holds in ranks 0–1, fails for every rank ≥2. [Three-orbit exact certificate](ternary.md), independently strengthened by [direct zero-minor support obstruction and quantitative TV gap](ternary-zero-support.md); all 72 normalized pair-admissible permutations violate rank-four support. Exact pair laws are feasible. [Orbit checker](ternary-orbit-check.js) · [Orbit audit](ternary-orbit-audit.md) · [Zero-support checker](ternary-zero-check.js) · [Zero audit A](ternary-zero-audit-a.md) · [Zero audit B](ternary-zero-audit-b.md).
