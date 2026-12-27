@@ -7,3 +7,9 @@ For the dense local radius regime of random geometric graphs, exact Gram-rank mo
 ## Critical rank-four rigidity
 
 [Companion](critical-rank-four.md) · [Audit A](critical-audit-a.md) · [Audit B](critical-audit-b.md): a uniform positive coverage loss for t=d+5 at sufficiently large fixed d improves the eventual local minimum dimension interval to t−4≤d0loc(K_t)≤t−1. No explicit loss constant or simultaneous high-dimensional graph limit claimed.
+
+## Exact geometric criterion, complete one-dimensional clique classification and codimension-two projection
+
+[Radial edge-law characterization and K5 construction](edge-law-k5.md): exact necessary and sufficient condition for almost-perfect local dense packing for every fixed graph. In dimension one precisely the nonempty cliques K2 through K5 are feasible, disproving the authors' K4 dimension-3 suspicion. All χ≤5 graphs with edges are feasible on the line. [Audit A](edge-law-k5-audit-a.md) · [Audit B](edge-law-k5-audit-b.md).
+
+[Haar regular-simplex codimension-two projection](beta-projection.md) strengthens general upper to max(1,χ−3); combined with previous critical-rank lower, for every sufficiently large fixed t the minimum local dimension is one of the **two adjacent integers t−4 or t−3**. [Projection audit](beta-projection-audit-a.md) · [Independent combined audit](edge-law-beta-audit-c.md). Source fractional matching transfers and classical Beta law credited; internal mathematical reviews passed; priority provisional. No unrestricted sparse Tuza or exact large-t choice claim.
