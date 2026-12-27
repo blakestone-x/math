@@ -1,0 +1,3 @@
+# Exact joint quenched kernel law for diffusion in a Brownian random potential
+
+**Status:** independently internally audited; external priority provisional. Addresses Sabhapandit–Majumdar–Comtet §XI via common-noise joint invariant Riccati law, exact conditional bivariate local/occupation-time resolvent, all joint transform moments and explicit exponential spatial burn-in bounds; reconstructs law of time-indexed one-time quenched kernels and inverse marginals. Classical one-parameter GIG, annealed and asymptotic laws credited. No closed-form distribution of PDF values at each point or full conditional multitime path law claimed. [Proof](Proof.md) · [audit A](Audit-A.md) · [audit B](Audit-B.md).
