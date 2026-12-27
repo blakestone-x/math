@@ -1,5 +1,11 @@
 # Generalized Erdős distances and the role of bridges
 
+## Exterior pins, oblique rows and branching graphs · 27 December 2026
+
+[Scope and checks](branching-and-pins/README.md) · [42-page draft](branching-and-pins/rows-and-branches.pdf) · [Exterior pins](branching-and-pins/few-progressions.md) · [Oblique rows](branching-and-pins/oblique.md) · [Rational shifts](branching-and-pins/rows-powers.md) · [Paths and subdivided stars in boxes](branching-and-pins/spider.md)
+
+The new pinned arguments allow arbitrary angles between the two directions of a thick row set, or independent rational shifts with boundedly many distinct denominator primes. A separate argument bounds the number of exceptional pins in the entire plane for a union of few progressions. The conditional graph argument obtains the sharp bridge exponent for any fixed number of bridges with at most three leaves after contraction, starting in a slowly growing arithmetic box. The [parallel entry argument](hinge-transfer/star/entry.md) gives sufficient conditions for reaching that box. Both unrestricted questions remain open in these drafts.
+
 ## Three-arm stars and subdivided stars · 27 December 2026
 
 [New sufficient conditions](hinge-transfer/star/README.md) · [Entry into the first box](hinge-transfer/star/entry.md) · [Parallel proof inside a box](branching-and-pins/spider.md) · [Incidence bound](hinge-transfer/star/orientation.md) · [Checks](hinge-transfer/star/results.txt)
