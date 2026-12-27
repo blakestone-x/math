@@ -1,0 +1,9 @@
+# Fast-road diffusion: omitted surface mode and exact limit
+
+**Status:** Two independent internal audits of each mathematical manuscript passed. A scoped half-line Rayleigh theorem also passed an independent pinned Lean build. Neither historical priority nor human peer review is established.
+
+The [counterexample and constant-far-field theorem](paper.md) disprove the stated fast-road limit conjecture of Berestycki–Ducasse–Rossi ([2019 preprint](https://arxiv.org/abs/1903.02221), [2020 journal](https://doi.org/10.1007/s00285-020-01537-3)): the coupled surface mode can lie strictly below both the Robin field bottom and road loss rate. Even a smooth nonempty favorable ecological niche yields the discrepancy. The [all-bounded-environments extension](all-bounded-environments.md) gives the exact scalar Robin-resolvent characterization for arbitrary bounded stationary growth profiles and a necessary and sufficient finite fast-road extinction threshold for the source's stationary hostile KPP class.
+
+The [Lean component](Formal-Surface/README.md) covers the actual one-dimensional surface form and exponential minimizer, not the full PDE or ecological threshold.
+
+[Main audit A](audit-a.md), [main audit B](audit-b.md), [general audit A](all-bounded-audit-a.md), [general audit B](all-bounded-audit-b.md). The main manuscript has a source-scope edit: replace quadratic logistic examples by globally Lipschitz saturated KPP nonlinearities with identical linearization, as recommended during review. Mathematical arguments are unchanged. Internal references in the general companion/receipts are normalized. Exact original review hashes are in the receipts. Generalized eigenvalue and classical plane-wave mechanisms are credited. Exact title, source ID and specialist index searches did not establish prior overlap of the new limit; not exhaustive. No moving-climate or empirical prediction claim.
