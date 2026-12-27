@@ -4,6 +4,8 @@
 
 ## Selected high-value results for review
 
+**New:** [Exact Apéry Jacobi spectral-weight action](Analysis/Polson-Sokolov-Apery-Jacobi-Spectral-Asymptotics-20261228/) (Weyl constant is prior-derived); [connected regular-graph survival regions and rational profile criterion](Graph-Theory/Gray-Johnson-Williams-Connected-Regular-Walk-Survival-20261228/); [sharp marginal critical-offspring local packing inverse](Probability/Atamanchuk-Random-Tree-Packing-Exact-Gamma-Constant-20261228/Marginal-Index-One/). All dual internal cold audited, priority provisional.
+
 **New formalization:** [General critical-offspring analytic core in Lean](Probability/Atamanchuk-Random-Tree-Packing-Exact-Gamma-Constant-20261228/GeneralType-Lean/) including finite-variance dominated convergence and exact inverse; author and root pinned local replays pass 83 standard-only declarations each; stochastic/regular-variation steps remain prose.
 
 **New:** [Exact generic bipartite graph Galois groups](Number-Theory/BarySoroker-Garzoni-Sodin-Generic-Bipartite-Galois-20261228/) by perfect-matching dichotomy, and [prior-derived correction of the literal even tridiagonal prediction](Number-Theory/BarySoroker-Garzoni-Sodin-Tridiagonal-Galois-Parity-20261228/). [Uniform two-part F-edge decomposition hardness](Discrete-Mathematics/Lee-Liu-Tsai-TwoPart-F-Edge-Decomposition-20261228/) for all fixed treewidth bounds ≥2, with stronger structural restriction; prior outerthickness announcement credited.
