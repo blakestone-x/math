@@ -160,3 +160,6 @@ Latest independently audited checkpoint before this update: [786f780](https://gi
 - **3-sunlet generalized Jukes–Cantor:** [actual finite Lean rank-five companion](Combinatorics/Gross-Krone-Martin-Cox-Three-Sunlet-All-Abelian-20261228/Formal-SunletJC/), 22 new declarations independently replayed, no generic variety closure claim.
 
 - **WFR KL flow:** [sharp additive spectral rate and exact profile](Analysis/Wasserstein-Fisher-Rao-KL-Sharp-Spectral-Rate-20261228/) beyond log-concavity, including continuous bottom spectrum and compact elliptic arbitrary L1 initial densities. Two cold audits. Continuous math, not a particle acceleration claim.
+
+- **Gorovoy–Zmiaikou (2024) Open Problem 2:** [geodetic graph isomorphism GI-complete](Graph-Theory/Gorovoy-Zmiaikou-Geodetic-GI-Complete-20261228/), with exact isomorphism preservation and sparse bounded-diameter restrictions. Two independent audits; priority provisional; no unconditional non-P claim.
+- **Hujter–Lángi:** [uniform fractional Borsuk gap](Geometry/Hujter-Langi-Fractional-Borsuk-Uniform-Gap-20261228/) for all K4-free 3D diameter graphs, at most 11/3 and geometric optimum in [7/2,11/3]. Prior qualitative result credited. Two independent audits.
