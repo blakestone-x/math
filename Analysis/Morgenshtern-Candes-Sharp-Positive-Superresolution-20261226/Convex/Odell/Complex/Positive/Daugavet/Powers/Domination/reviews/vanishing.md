@@ -1,5 +1,8 @@
 # Reducing an improvement of the cone estimate to a scalar vanishing problem
 
+**Historical reduction, superseded on 27 December 2026.** The [scalar assertion fails](../real-vanishing-counter.tex). The [first-derivative question is resolved](../real-diagonal.tex). The [structured condition](../real-reduction.tex) remains open.
+
+
 One can avoid any error per input when using a nonexplicit polynomial approximation on the whole finite Boolean cube. For F on the cube let E_m(F) be its uniform distance to total degree at most m. If
 \[
  E_m(F)\le C (m/B)^{-\alpha}\qquad(m\ge B),\quad \alpha>2,

@@ -2,6 +2,8 @@
 
 **27 December 2026 · proposed theorem for specialist scrutiny**
 
+**27 December 2026** · [Sharp composition for general profiles](Domination/Composition/README.md) includes [one matrix detecting the operator Lipschitz seminorm](Domination/Composition/universal-band.tex) of every continuous function on the unit interval. [Manuscript](Domination/Composition/paper.pdf) · [Companion Markov estimate](Domination/Composition/../real-diagonal.tex) · [Sharp weighted vanishing threshold](Domination/Composition/../real-vanishing-counter.tex)
+
 **27 December 2026** · [Real polynomial domination on JB*-triples](Domination/real-triples.tex) includes operator spaces. [Positive contractions](Domination/real-positive.tex) and [bounded Walsh degree](Domination/real-walsh.tex) admit the quadratic order. Two obstructions explain the limits of the [last derivative estimate](Domination/real-barrier.tex) and the [matching formula](Domination/real-walsh.tex). [Paper](Domination/paper.pdf) · [Open questions](Domination/HANDOFF.md)
 
 **27 December 2026** · [Real polynomial domination](Domination/real-near.tex) gives a quadratic upper bound up to a squared logarithm, with a [quadratic lower bound](Domination/real.tex). [Noncommuting rotations](Domination/Constants/odometer-sparse.tex) attain the Little Grothendieck endpoint for the whole twisted test family. The general endpoint is open here.

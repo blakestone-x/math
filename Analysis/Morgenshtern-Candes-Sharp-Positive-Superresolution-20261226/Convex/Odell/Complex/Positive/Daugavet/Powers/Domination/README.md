@@ -34,11 +34,25 @@ $$|T(x_1,\ldots,x_n)|\le 24\|T\|\sum_j\|S_jx_j\|^2.$$
 
 This is a weighted estimate for arbitrary jointly distributed inputs on the balls. Global products of seminorms fail in these degrees. Classical absolute summability bounds raise list norms to different powers. The polynomial result avoids the exponential loss from full polarization. Two intermediate proofs give a [cubic cost without classifying the domain](polynomial-cost.tex) and a [direct commutative argument](thin.tex).
 
+## Sharp auxiliary estimates and the real case
+
+The [fixed-rank theorem](real-fixed-rank.tex) determines the cost of the matching extension on Gram matrices of rank at most d, up to factors depending only on d. For even n and sign degree at most r between 2 and n, its norm has order $r^{d-1}$. The lower examples are homogeneous and the upper estimate allows arbitrary ordinary degree. [Proof audit](reviews/real-fixed-rank-cmb.md).
+
+[Theorem 18](real-diagonal.tex) gives a sharp Markov inequality. For a multi-affine degree-m polynomial Q on the unit cube with values in a Banach right module over a unital C*-algebra and algebra elements $r_i$ with row and column norms at most one and $\max\|r_i\|\le1/m$,
+
+$$\left\|\sum_i(\partial_i Q)\cdot r_i\right\|_\infty\le C m\|Q\|_\infty.$$
+
+This resolves the first-derivative difficulty in a [conditional reduction](real-reduction.tex). The remaining approximation estimate depends on the actual activation functions. See the [internal review](reviews/markov-analysis.md).
+
+The tempting scalar substitute fails. For degree n on the real cube, weight $2^j$ for variable j and evaluation at $\tfrac43 2^{-j}$, the threshold for small values is of order $n\log n$. Even polynomials can have every monomial of at least that order and value tending to one while bounded by one on the cube. Compare the [upper bound](weighted-upper.tex), [initial obstruction](real-vanishing-false.tex), [full order construction](real-vanishing-counter.tex) and [review](reviews/weighted-vanishing-audit.md). This does not settle the actual real domination constant.
+
+The [companion paper](Composition/README.md) gives sharp laws for uniform approximation after composition, including a positive decomposition estimate and a functional calculus criterion for operator Lipschitz functions.
+
 ## Consequences and a correction to a factorization implication
 
 * [Theorem 4](nets.tex) upgrades the 2010 sequential theorem of [Peralta, Villanueva, Wright and Ylinen](https://doi.org/10.1017/S030821050900047X) to arbitrary nets on bounded sets for maps whose Aron–Berner extensions have values in the original target. It also applies directly to separately weak-star to weak continuous multilinear maps on JBW*-triples.
-* [Theorem 17](second-ac.tex) proves the exact threshold σ ≥ 1−2/n for universal diagonal dominated (p,σ)-continuity of scalar polynomials on any infinite C(K), n ≥ 3, p ≥ n finite, either field. For every 0 < σ < 1 the diagonal estimate can hold while the mixed one fails. This contradicts implications in Proposition 2.5, Corollary 2.6, Remark 3.1 and Theorem 4.5 of the [archived Achour–Dahia–Rueda–Sánchez Pérez manuscript](https://hdl.handle.net/10251/49170). The comparison is limited to that version. The publisher PDF was unavailable.
-* [Theorem 18](problem43.tex) answers both parts of [Cabezas–Martín–Peralta Problem 4.3](https://arxiv.org/abs/2206.11621v1). Polynomials on a complex JB*-triple with the Daugavet property or its alternative satisfy the corresponding Daugavet equation when their extensions have values in the original triple. This works for a strictly larger class than weakly compact polynomials. The proof uses a holomorphic flow and is independent of the estimates.
+* [Theorem 23](second-ac.tex) proves the exact threshold σ ≥ 1−2/n for universal diagonal dominated (p,σ)-continuity of scalar polynomials on any infinite C(K), n ≥ 3, p ≥ n finite, either field. For every 0 < σ < 1 the diagonal estimate can hold while the mixed one fails. This contradicts implications in Proposition 2.5, Corollary 2.6, Remark 3.1 and Theorem 4.5 of the [archived Achour–Dahia–Rueda–Sánchez Pérez manuscript](https://hdl.handle.net/10251/49170). The comparison is limited to that version. The publisher PDF was unavailable.
+* [Theorem 24](problem43.tex) answers both parts of [Cabezas–Martín–Peralta Problem 4.3](https://arxiv.org/abs/2206.11621v1). Polynomials on a complex JB*-triple with the Daugavet property or its alternative satisfy the corresponding Daugavet equation when their extensions have values in the original triple. This works for a strictly larger class than weakly compact polynomials. The proof uses a holomorphic flow and is independent of the estimates.
 
 ## Evidence and limits
 

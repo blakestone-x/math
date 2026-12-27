@@ -4,6 +4,12 @@
 
 For a result with a machine-checkable chain of deductions, start with **Odell's problem**. For a proposed sharp theorem with several applications, start with **polynomial domination**. For the difference between a best limiting constant and an attained one, start with **Little Grothendieck**. Priority judgments remain provisional. Independent reports in these directories are internal mathematical reviews. No specialist endorsement is implied.
 
+## A single test for the operator Lipschitz seminorm
+
+[Sharp composition laws](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/Composition/paper.pdf) · [Editable manuscript](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/Composition/paper.tex) · [Statements and scope](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/Composition/README.md) · [Internal audits](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/Composition/reviews) · [Partial Lean proof](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/Composition/formal/README.md)
+
+There is a single selfadjoint contraction A on square summable sequences with best error $1/(m+1)$ by matrices of bandwidth m. For every continuous function g on $[-1,1]$, $(m+1)E_m(g(A))$ converges to its exact operator Lipschitz seminorm, possibly infinite. At each scale the error recovers the operator modulus up to absolute factors. See [Theorem 18](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/Composition/universal-band.tex). Related sharp composition laws hold for arbitrary multiplicative filtrations. The paper separates classical univariate upper bounds from the proposed advances. The Lean result concerns the parity obstruction used in a lower bound.
+
 ## Four negative answers with Lean proofs
 
 ### 1. Odell's question about quotients of a function space
@@ -97,8 +103,8 @@ python3 reproduce.py --only lean --mathlib /path/to/mathlib4
 
 The [script](reproduce.py) also accepts `--mathlib /path/to/mathlib4` alone to run all three stages.
 
-1. Recompile 36 manuscripts in temporary output directories. Compare the complete text extracted with `pdftotext -layout` to the published PDFs. Byte identity of the PDFs is unnecessary. Matching text by itself cannot certify formulas or layout.
+1. Recompile 37 manuscripts in temporary output directories. Compare the complete text extracted with `pdftotext -layout` to the published PDFs. Byte identity of the PDFs is unnecessary. Matching text by itself cannot certify formulas or layout.
 2. Replay the listed computational tests, including the two finite-certificate scripts and independent cross-checks. Most compare transcripts verbatim. Three run with assertions and an exit-status check. Some additional exploratory programs have separate instructions in the local directories.
-3. Check all 22 Lean receipts, with 50 Lean files and 276 axiom reports. These counts include supporting results, repeated dependencies and conditional lemmas. Consult the formal README for the precise scope of each conclusion.
+3. Check all 23 Lean receipts, with 51 Lean files and 285 axiom reports. These counts include supporting results, repeated dependencies and conditional lemmas. Consult the formal README for the precise scope of each conclusion.
 
 To continue the mathematics, the [general endpoint](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/Constants/HANDOFF.md) and [degree dependence for real polynomials](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/HANDOFF.md) are particularly useful tests. The first asks how to retain coupled spectral data in a diffuse limit. The second asks whether a loss from summing over input sizes is intrinsic.
