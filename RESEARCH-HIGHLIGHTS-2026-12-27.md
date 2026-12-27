@@ -4,6 +4,8 @@
 
 ## Selected high-value results for review
 
+**New:** [Actual Sachs packing/characteristic zero-factor theorem in Lean](Number-Theory/BarySoroker-Garzoni-Sodin-Generic-AllGraph-Galois-20261228/SachsRank-Lean/) (21 local axiom reports twice; full monodromy remains prose); [positive ζ(4) Jacobi spectral Thorin law](Probability/Polson-Sokolov-Zeta4-Positive-Jacobi-Thorin-20261228/), a classical-contraction-derived answer to the ζ(4) branch of OP30.5, higher-order branch open.
+
 **New:** [Both negative answers to Apéry GGC HCM and van Dantzig OP30.4](Probability/Polson-Sokolov-Apery-GGC-HCM-VanDantzig-20261228/) (discrete Dirichlet mean interior Stieltjes singularities and strict moment obstruction), plus [certified small-index Apéry spectral perturbation error bounds](Analysis/Polson-Sokolov-Apery-Jacobi-Spectral-Asymptotics-20261228/SmallK/) for OP30.1. Dual internal audits; classical identities credited, priority provisional.
 
 **New major structural result:** [Generic spectral Galois groups of every finite weighted graph](Number-Theory/BarySoroker-Garzoni-Sodin-Generic-AllGraph-Galois-20261228/) — nonbipartite connected graphs full symmetric on reduced nonzero roots, bipartite D/B matching dichotomy; maximal rank/simple spectrum prior credited, monodromy dual cold audited, priority provisional. [Actual finite determinant/Galois sign Lean core](Number-Theory/BarySoroker-Garzoni-Sodin-Tridiagonal-Galois-Parity-20261228/PathSquare-Lean/) author and root local replays; full monodromy prose. [Cookson–Shah key8 counterexample](Combinatorics/Cookson-Shah-Key8-Ordered-NoEnvy-EF1-Counterexample-20261228/) exact 864 allocations, stronger ordered-no-envy+EF1 property fails, ordinary EF1 not refuted.
