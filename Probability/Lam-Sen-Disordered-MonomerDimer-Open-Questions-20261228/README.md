@@ -1,0 +1,5 @@
+# Central limit theorems in disordered monomer–dimer models
+
+**Status:** independently internally audited; priority provisional. [Lam–Sen, RSA (2025), §4](https://arxiv.org/abs/2208.02151) Questions 1 and both clauses of 3: free energy and Gibbs expected dimer count obey disorder-standardized CLTs on all bounded-degree graphs of positive edge density with only finite second moments, including exponential volume growth; averaged dimer count disorder variance is bounded below linearly in the edge count for every fixed nondegenerate iid edge law, including atoms, without moment restrictions. Mechanisms: complex fugacity gradient localizes resampling increments, L² clipping, and local ANOVA change of measure. Prior real locality and Chatterjee coupling are credited. No sampled matching or zero-temperature claim; Question 2 separate.
+
+[CLTs](CLT-Finite-Second-Moment.md) · [audit A](CLT-Audit-A.md) · [audit B](CLT-Audit-B.md) · [general variance theorem](Variance-NonGaussian.md) · [audit A](Variance-Audit-A.md) · [audit B](Variance-Audit-B.md).

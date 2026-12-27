@@ -8,6 +8,9 @@ Sarvesh Kapre's [Dec. 26 revised preprint](https://sarveshkapre.com/papers/prefe
 
 ## New high-priority results
 
+- [Lam–Sen disordered monomer–dimer CLTs](Probability/Lam-Sen-Disordered-MonomerDimer-Open-Questions-20261228/README.md): Q1 and both Q3 clauses answered for bounded-degree positive edge-density graphs, arbitrary nondegenerate edge laws for variance, finite second moments for both CLTs.
+- [Geodesic ball packing/covering](Computational-Geometry/Chepoi-Browne-Geodesic-Ball-Covering-20261228/README.md): CEN Q4.1 algorithm and 19-approx Small GD-Cover, Q4.2 numeric planar transfer including holes prior-derived; stated model only.
+- [Pronko Motzkin](Mathematical-Physics/Pronko-Periodic-Motzkin-Lie-Algebra-20261228/README.md) and [Fredkin](Mathematical-Physics/Pronko-Periodic-Fredkin-Lie-Algebra-20261228/README.md) exact all-length Lie algebra and spin formula: source printed Cartan matrices and ranks affirmed, mislabeled B/C types corrected. Prior Conjs1–2 credited.
 - [Optimal Grünbaum aconicity stability](Convex-Geometry/Tanganelli-Castrillon-Gruenbaum-Sharp-SquareRoot-Stability-20261228/README.md): dimension-independent sharp exponent 1/2 replacing 1/(2n), matching unrestricted lower family; internally audited, constants dimension-dependent.
 - [Pak–Panova–Vallejo Conjecture 8.7](Combinatorics/Pak-Panova-Vallejo-Principal-Hook-Character-Vanishing-20261228/README.md): exact 2016 restricted random character vanishing conjecture; first-core exceptional asymptotic and stretched-exponential upper bound for actual nonvanishing, ordinary-column prior credited.
 - [MIT constant-free Graph Orientation](Graph-Theory/MIT-EtAl-ConstantFree-Signed-Graph-Orientation-20261228/README.md): explicit source §3.3 example in P and broader common-deviation feasible class, rooted decomposition prior and exact finite Lean component.
