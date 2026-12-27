@@ -5,3 +5,7 @@ Complete source van der Hofstad–van der Hoorn–Litvak–Stegehuis §2.1 lower
 ## Exact second-order one-stable fluctuations
 
 [Second-order fluctuation theorem](one-stable-fluctuations.md) for iid pure-power tails P(D>x)~C x^{-γ}, 1<γ<2. Explicit deterministic truncated centering and right-skewed 1-stable limit at scale n^{2−γ}; matching randomness negligible at this scale. [Audit A](one-stable-audit-a.md) · [Audit B](one-stable-audit-b.md). Distinct extension of leading constant, not arbitrary slowly varying case or annealed mean centering. Priority provisional.
+
+## General regularly varying tails
+
+[Quantile-normalized one-stable law](regularly-varying-one-stable.md) extends the fluctuation theorem to every iid tail x^{-γ}L(x), 1<γ<2, with exact deterministic b_n and s_n=nP(D>n/a_n), nP(D>a_n)→1. Pairing fluctuations negligible. Two internal independent mathematical audits: [A](regularly-varying-audit-a.md) · [B](regularly-varying-audit-b.md). No generic fixed log-equivalent centering or annealed mean claim; priority provisional.
