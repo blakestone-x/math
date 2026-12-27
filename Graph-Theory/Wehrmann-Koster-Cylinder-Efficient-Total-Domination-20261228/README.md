@@ -1,13 +1,11 @@
-# Complete efficient total domination classification for cylinders
+# All three cylinder graph classifications—fully Lean-verified
 
-For the cylinder P_m × C_n, efficient total domination exists precisely when 4 divides n for odd m, or m+1 divides n for even m. A discrete-wave sawtooth construction realizes the even case and a disjoint translated copy gives exact multiplicity two. All positive multiplicities classified, answering the first of Wehrmann–Koster's three §6 cylinder questions; 2014 odd positive and small-size cases credited. Other two source questions not claimed in this packet. Two independent cold mathematical/source audits passed; external priority provisional.
+Wehrmann–Koster's three §6 cylinder questions, for actual path-by-cycle Cartesian graphs P_m × C_n, m≥2,n≥3, now have complete internally audited written proofs and independently replayed Lean proof statements.
 
-[Proof](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md)
+- [Efficient total k-domination](Proof.md): exact existence for every positive integer k via the odd/even divisibility classification and discrete-wave construction. [Audit A](Audit-A.md) · [Audit B](Audit-B.md).
+- [Total domatic number](Total-Domatic-Classification/README.md): 2 in precisely three exceptional families, 3 otherwise.
+- [Injective chromatic number](Injective-Chromatic-Classification/README.md): 3 or 4 for height 2, exact 4/5 phase for all greater heights.
 
-**Third source question:** [exact injective chromatic number for every cylinder](Injective-Chromatic-Classification/README.md), sharp four/five-color phase and exact height-two exception. Two questions independently audited and published; see the total-domatic classification below.
+**[Complete actual graph Lean package](Actual-Path-Cycle-ETD-Lean/README.md).** All seven modules compiled in a fresh independent replay, followed by standalone importer; 236 distinct theorem reports, only standard Lean axioms, no admissions. All 5-color upper bounds are constructive, not an assumed external coloring theorem.
 
-**Second source question:** [exact total domatic number for every cylinder](Total-Domatic-Classification/README.md), three exceptional families only. All three explicitly proposed §6 cylinder questions now have independently internally audited proofs, with prior mechanisms credited. The finite exclusions have both structural proofs and exact exhaustive certificates. No unrelated torus questions claimed resolved.
-
-**Full actual ETD Lean proof:** [64 checked declarations](Actual-Path-Cycle-ETD-Lean/README.md) prove the exact subset/open-neighborhood-cardinality theorem for actual Mathlib path×cycle Cartesian graphs, every m≥2, n≥3 and k≥1. The injective chromatic classification has independent written proof audits.
-
-**Full total-domatic Lean classification:** the same package expands to 176 distinct checked reports, including exact composition, all-size width and height coverage, and the actual total-domatic greatest-color theorem. Both ETD and total-domatic classifications are fully checked for actual path×cycle graphs; only the third (injective chromatic) classification remains written proof.
+Prior constructions and mechanisms credited; priority and external peer review remain provisional. No unrelated torus questions claimed resolved.

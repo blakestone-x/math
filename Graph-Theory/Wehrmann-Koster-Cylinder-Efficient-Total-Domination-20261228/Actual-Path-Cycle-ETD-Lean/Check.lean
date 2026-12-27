@@ -1,4 +1,4 @@
-import CylinderDomaticCompose
+import CylinderInjectiveMinimum
 
 #check CylinderETD.shift_sum
 #print axioms CylinderETD.shift_sum
@@ -355,3 +355,123 @@ import CylinderDomaticCompose
 #print axioms CylinderDomatic.exact_three_coupons
 #check CylinderDomatic.total_domatic_exact
 #print axioms CylinderDomatic.total_domatic_exact
+#check CylinderInjective.nonzero_three
+#print axioms CylinderInjective.nonzero_three
+#check CylinderInjective.third_unique
+#print axioms CylinderInjective.third_unique
+#check CylinderInjective.odd_nsmul
+#print axioms CylinderInjective.odd_nsmul
+#check CylinderInjective.even_nsmul
+#print axioms CylinderInjective.even_nsmul
+#check CylinderInjective.detect_other
+#print axioms CylinderInjective.detect_other
+#check CylinderInjective.detect_self
+#print axioms CylinderInjective.detect_self
+#check CylinderInjective.odd_sum_avoids
+#print axioms CylinderInjective.odd_sum_avoids
+#check CylinderInjective.large_odd_impossible
+#print axioms CylinderInjective.large_odd_impossible
+#check CylinderInjective.even_steps
+#print axioms CylinderInjective.even_steps
+#check CylinderInjective.odd_small_steps
+#print axioms CylinderInjective.odd_small_steps
+#check CylinderInjective.step_classification
+#print axioms CylinderInjective.step_classification
+#check CylinderInjective.square_zero
+#print axioms CylinderInjective.square_zero
+#check CylinderInjective.double_zero
+#print axioms CylinderInjective.double_zero
+#check CylinderInjective.square_differences
+#print axioms CylinderInjective.square_differences
+#check CylinderInjective.king_square
+#print axioms CylinderInjective.king_square
+#check CylinderInjective.kingA_edge
+#print axioms CylinderInjective.kingA_edge
+#check CylinderInjective.kingB_edge
+#print axioms CylinderInjective.kingB_edge
+#check CylinderInjective.king_steps_ne
+#print axioms CylinderInjective.king_steps_ne
+#check CylinderInjective.king_sums
+#print axioms CylinderInjective.king_sums
+#check CylinderInjective.king_to_steps
+#print axioms CylinderInjective.king_to_steps
+#check CylinderInjective.king_necessary
+#print axioms CylinderInjective.king_necessary
+#check CylinderInjective.cyclic_antiderivative
+#print axioms CylinderInjective.cyclic_antiderivative
+#check CylinderInjective.row_difference
+#print axioms CylinderInjective.row_difference
+#check CylinderInjective.king_construct
+#print axioms CylinderInjective.king_construct
+#check CylinderInjective.king_from_steps
+#print axioms CylinderInjective.king_from_steps
+#check CylinderInjective.king_classification
+#print axioms CylinderInjective.king_classification
+#check CylinderInjective.graph_adj_horizontal
+#print axioms CylinderInjective.graph_adj_horizontal
+#check CylinderInjective.graph_adj_vertical
+#print axioms CylinderInjective.graph_adj_vertical
+#check CylinderInjective.rowAt_val
+#print axioms CylinderInjective.rowAt_val
+#check CylinderInjective.rowAt_next
+#print axioms CylinderInjective.rowAt_next
+#check CylinderInjective.doubleHom_one
+#print axioms CylinderInjective.doubleHom_one
+#check CylinderInjective.no_two_zero
+#print axioms CylinderInjective.no_two_zero
+#check CylinderInjective.graph_to_king
+#print axioms CylinderInjective.graph_to_king
+#check CylinderInjective.king_to_graph
+#print axioms CylinderInjective.king_to_graph
+#check CylinderInjective.odd_projection
+#print axioms CylinderInjective.odd_projection
+#check CylinderInjective.even_projection
+#print axioms CylinderInjective.even_projection
+#check CylinderInjective.graph_four_classification
+#print axioms CylinderInjective.graph_four_classification
+#check CylinderInjective.restrict_torus_pattern
+#print axioms CylinderInjective.restrict_torus_pattern
+#check CylinderInjective.columnCount_succ
+#print axioms CylinderInjective.columnCount_succ
+#check CylinderInjective.columnCount_end
+#print axioms CylinderInjective.columnCount_end
+#check CylinderInjective.no_adjacent_zero
+#print axioms CylinderInjective.no_adjacent_zero
+#check CylinderInjective.col5_step
+#print axioms CylinderInjective.col5_step
+#check CylinderInjective.offset_quad
+#print axioms CylinderInjective.offset_quad
+#check CylinderInjective.f5_quad
+#print axioms CylinderInjective.f5_quad
+#check CylinderInjective.five_large
+#print axioms CylinderInjective.five_large
+#check CylinderInjective.table3_quad
+#print axioms CylinderInjective.table3_quad
+#check CylinderInjective.five_three
+#print axioms CylinderInjective.five_three
+#check CylinderInjective.inj_comp
+#print axioms CylinderInjective.inj_comp
+#check CylinderInjective.four_fin
+#print axioms CylinderInjective.four_fin
+#check CylinderInjective.four_height2
+#print axioms CylinderInjective.four_height2
+#check CylinderInjective.neighbor_card
+#print axioms CylinderInjective.neighbor_card
+#check CylinderInjective.inj_neighbor_image
+#print axioms CylinderInjective.inj_neighbor_image
+#check CylinderInjective.inj_degree_lower
+#print axioms CylinderInjective.inj_degree_lower
+#check CylinderInjective.lower_three
+#print axioms CylinderInjective.lower_three
+#check CylinderInjective.lower_four
+#print axioms CylinderInjective.lower_four
+#check CylinderInjective.height2_degree
+#print axioms CylinderInjective.height2_degree
+#check CylinderInjective.height2_inj_coupon
+#print axioms CylinderInjective.height2_inj_coupon
+#check CylinderInjective.height2_three
+#print axioms CylinderInjective.height2_three
+#check CylinderInjective.five_all
+#print axioms CylinderInjective.five_all
+#check CylinderInjective.injective_chromatic_exact
+#print axioms CylinderInjective.injective_chromatic_exact

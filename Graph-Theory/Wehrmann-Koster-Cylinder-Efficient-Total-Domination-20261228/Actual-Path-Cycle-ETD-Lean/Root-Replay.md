@@ -29,3 +29,16 @@ Actual graph coupon-coloring impossibility at height 4 widths 4,8 and all 16 pos
 27 December 2026, 20:44 UTC. Fresh pinned build of all four modules plus standalone importer passed EXIT0, no warnings/errors. 352 axiom reports, 176 distinct (64 ETD and 112 total-domatic), standard axioms only. No sorry/admit/native_decide/custom axiom. New exact SHA256: CylinderDomaticCompose.lean 3924a838e6180d50795d00375197ea0e0bbe9dd13bbbcf9e091ac652fb47f056; Check.lean 2311de655770739fd83bd3e70d45ef2cc35d409a857db814e935f82564ad8026; build.sh a1982b66c856bc28e35a6f0f96a992ae3ccde8472ad869c1041a5df2be0c31f2. The earlier three exact sources unchanged.
 
 The actual graph theorem `CylinderDomatic.total_domatic_exact` is the greatest k for which the canonical graph has a Fin k coupon coloring. This gives total-domatic number 2 in the three exceptional classes and 3 otherwise, every m≥2,n≥3. Full ETD classification remains checked. Injective chromatic theorem remains a written proof, not part of this formal verification.
+
+
+## Independent complete seven-module replay: all three source cylinder questions
+
+27 December 2026, 21:00 UTC. Fresh pinned compilation of all seven source modules and separate standalone importer passed EXIT0, no warnings/errors. **472 axiom reports; 236 distinct (64 ETD, 112 total-domatic, 60 injective chromatic).** Only Classical.choice, Quot.sound and propext or subsets. No sorry/admit/native_decide/custom axiom. Exact new source SHA256:
+
+- CylinderKing.lean: cd6fbde5ea57e4e03140dd6e7f1d8710cc10213c34bcbc53599d82721fc183b5
+- CylinderInjectiveGraph.lean: 1309886554c512100bd09fa008e9c195c34b64cb7af5463e3ecbfa92194ea34c
+- CylinderInjectiveMinimum.lean: b9bbd9f12015b813ca5e1de372489a58655138f6c50a6a2bce7dcf3c752209cd
+- Check.lean: ac9ada296761e62031e5550e5aee230e12129306fe842a9805cc79382cc74959
+- build.sh: a452741d2777b884ab484ac4d39e9ce1dadb143f40a12832f2e6d598f54f2733
+
+The earlier four source module hashes remain unchanged. `CylinderInjective.injective_chromatic_exact` proves the actual IsLeast minimum open-neighborhood-injective coloring number for every m≥2,n≥3: height two 3 iff 3 divides n, else 4; heights≥3, p=n/gcd(n,2), 4 iff p even or m<p, else 5. Both the 4 classification and complete constructive 5 upper are checked without assuming an external graph coloring theorem. Together with the earlier actual ETD and total-domatic statements, all three formal classifications now complete. Local fresh pinned replay, not public CI or external priority.
