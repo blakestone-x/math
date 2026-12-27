@@ -22,14 +22,14 @@ trap clean_path_check EXIT
 cp "$source_dir"/*.lean "$work"
 (cd "$work"; sha256sum *.lean)
 export LEAN_PATH="$work"
-for unit in Binary; do
+for unit in Binary Extension MatrixTest LogScale; do
     lake env lean -DwarningAsError=true --root="$work" \
         -o "$work/$unit.olean" "$work/$unit.lean" | tee -a "$work/audit"
     test -s "$work/$unit.olean"
 done
-grep -Fxq "'Separated.binary_test' depends on axioms: [propext, Classical.choice, Quot.sound]" "$work/audit"
-test "$(grep -hc '^#print axioms ' "$work"/*.lean | awk '{s+=$1} END{print s}')" -eq 9
-test "$(grep -c "^'Separated\\." "$work/audit")" -eq 9
+grep -Fxq "'Separated.sharp_log_lower' depends on axioms: [propext, Classical.choice, Quot.sound]" "$work/audit"
+test "$(grep -hc '^#print axioms ' "$work"/*.lean | awk '{s+=$1} END{print s}')" -eq 20
+test "$(grep -c "^'Separated\\." "$work/audit")" -eq 20
 if grep -En 'sorry|admit|^axiom |^opaque |^unsafe |native_decide' "$work"/*.lean "$work/audit"; then
     exit 1
 fi
