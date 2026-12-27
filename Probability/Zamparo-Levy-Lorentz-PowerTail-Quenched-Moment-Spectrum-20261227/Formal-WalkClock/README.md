@@ -1,0 +1,3 @@
+# Finite fair binary-path weighted absorption clock
+
+Root fresh pinned Lean 4.30.0-rc1 proof module and separate importer replay EXIT0; 25 named declarations, standard axioms only. Actual finite fair paths killed at endpoints with nonnegative traversed gap costs, exact first-step expectation recurrence, monotone finite-horizon limit and explicit discrete Green solution with upper bound are proved. Gambler's ruin harmonic and unit-clock equations also checked. No infinite-product probability or quenched asymptotic theorem is formalized here. Reproduce using pinned dependency environment in `build.sh`.
