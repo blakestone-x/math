@@ -62,3 +62,7 @@ The [transition paper](NearCritical/paper.pdf) treats lattice walks in the squar
 ## Aging and extremes
 
 [Extremes on the walk range](NearCritical/Range/README.md) gives a proposed conditional Poisson limit directed by the critical clock. At fixed $\gamma>2$ the physical clock converges after normalization to a stable subordinator run at this critical time. This gives aging in the pinned infinite-lattice model and on short time scales in the square, questions raised by Cortines, Louidor, Ma and Svejda. The results include individual lattice displacements and an inverse spectral limit at the equilibrium scale on the torus. [Manuscript](NearCritical/Range/paper.pdf) · [Reviews](NearCritical/Range/reviews)
+
+## Point spectra and white-noise Hamiltonians
+
+The embedded eigenvalue argument led to a separate [additive spectral paper](Critical/Anderson/README.md). On closed surfaces we propose an answer to the joint density question in Bailleul, Dang and Mouzard, smooth factorial densities away from coincidences, a conditional quadratic bound for pairs in small intervals and polynomial nonresonance. The [interval paper](Critical/Anderson/Divisors/README.md) gives a sharp spacing law for differences of sums of eigenvalues.
