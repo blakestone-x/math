@@ -7,3 +7,5 @@ The conjectured intrinsic-volume first-order coefficient is attained **if and on
 ## Exact coefficient algorithm for finite-direction norms
 
 [Endpoint Gram correction](endpoint-gram.md) · [Audit A](gram-audit-a.md) · [Audit B](gram-audit-b.md). The polynomial relations give an explicit finite SPD Gram system computing the full corrected first-order coefficient, not only checking equality.
+
+**Formal core:** [Lean verified endpoint Gram and actual integral residual minimization](Formal-EndpointGram/README.md); fresh independent proof/importer replay (47 declarations). Geometric full annihilator completeness and first variation remain prose.
