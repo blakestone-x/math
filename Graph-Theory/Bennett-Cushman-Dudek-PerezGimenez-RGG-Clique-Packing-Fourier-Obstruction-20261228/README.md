@@ -17,3 +17,5 @@ For the dense local radius regime of random geometric graphs, exact Gram-rank mo
 ## Exact limiting packing fraction, even when perfect covering is impossible
 
 [Continuous geometric primal and dual program](optimum-fraction-primal-dual.md) gives the exact limiting optimal covered fraction for each fixed connected F and dimension d. Feasible subprobability drawing measures have pooled radial law dominated by uniform ball, and continuous nonnegative radial features give an exact dual. This strengthens the perfect-packing criterion to the entire optimum density function; no finite-n or arbitrary sparse claim. [Audit A](optimum-fraction-audit-a.md) · [Audit B](optimum-fraction-audit-b.md) · [Audit C](optimum-fraction-audit-c.md). Three internal reviews passed; priority provisional.
+
+**Formal five-point construction:** [actual ten-distance uniform pushforward law and continuous integral identity in Lean](Formal-FivePointLaw/README.md), 62 declarations independently replayed twice. Stochastic packing and Fourier exclusion remain prose.

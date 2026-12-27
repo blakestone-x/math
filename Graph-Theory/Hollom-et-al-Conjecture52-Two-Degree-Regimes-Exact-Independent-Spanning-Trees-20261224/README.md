@@ -7,3 +7,7 @@ Exact every-root depth≤3 ISTs for d≥3n/4−1 or 20√(n log n)≤d≤n/100, 
 - [Manuscript](paper.pdf) · [Publication TeX](paper.tex) · [Exact audited Markdown](AUDITED-SOURCE.md) · [Typeset source](paper-layout.tex)
 - [Audit 1](AUDIT-1.md) · [Audit 2](AUDIT-2.md) · [Typesetting/combined proof note](TYPESETTING-AUDIT.md) · [Checksums](SHA256SUMS)
 - [Fixed-density companion](../Hollom-et-al-Conjecture52-Fixed-Density-Sandwich-Exact-IST-20261224/README.md).
+
+## Exact exceptional rootwise counts for complements of two-regular graphs
+
+[Pointwise classification](complement-two-regular-rootwise.md): for n≥8, G=K_n−H, H simple 2-regular, max rooted IST count is d−1 precisely at roots in C4 components, d elsewhere; five-cycle repair gives depth≤4. Known connectivity obstruction and prior d−1 lower credited. [Audit A](complement-two-regular-audit-a.md) · [Audit B](complement-two-regular-audit-b.md). Same program, not additional named resolution.
