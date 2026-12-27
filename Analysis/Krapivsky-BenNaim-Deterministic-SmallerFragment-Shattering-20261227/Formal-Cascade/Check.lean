@@ -1,0 +1,64 @@
+import FragmentCascade
+
+#check FragmentCascade.weight_succ
+#print axioms FragmentCascade.weight_succ
+#check FragmentCascade.actual_source_gain_loss
+#print axioms FragmentCascade.actual_source_gain_loss
+#check FragmentCascade.finite_mass_balance
+#print axioms FragmentCascade.finite_mass_balance
+#check FragmentCascade.finite_mass_derivative
+#print axioms FragmentCascade.finite_mass_derivative
+#check FragmentCascade.finite_mass_flux_nonnegative
+#print axioms FragmentCascade.finite_mass_flux_nonnegative
+#check FragmentCascade.finite_mass_summation
+#print axioms FragmentCascade.finite_mass_summation
+#check FragmentCascade.ratio_pos
+#print axioms FragmentCascade.ratio_pos
+#check FragmentCascade.ratio_lt_one
+#print axioms FragmentCascade.ratio_lt_one
+#check FragmentCascade.ratio_sq
+#print axioms FragmentCascade.ratio_sq
+#check FragmentCascade.scaled_fragments
+#print axioms FragmentCascade.scaled_fragments
+#check FragmentCascade.actual_scaled_flux
+#print axioms FragmentCascade.actual_scaled_flux
+#check FragmentCascade.mass_tail_bound
+#print axioms FragmentCascade.mass_tail_bound
+#check FragmentCascade.equilibrium_pos
+#print axioms FragmentCascade.equilibrium_pos
+#check FragmentCascade.equilibrium_recurrence
+#print axioms FragmentCascade.equilibrium_recurrence
+#check FragmentCascade.equilibrium_growth
+#print axioms FragmentCascade.equilibrium_growth
+#check FragmentCascade.equilibrium_monotone
+#print axioms FragmentCascade.equilibrium_monotone
+#check FragmentCascade.equilibrium_bound
+#print axioms FragmentCascade.equilibrium_bound
+#check FragmentCascade.equilibrium_limit
+#print axioms FragmentCascade.equilibrium_limit
+#check FragmentCascade.scaled_gap_from_ode
+#print axioms FragmentCascade.scaled_gap_from_ode
+#check FragmentCascade.envelope_antitone
+#print axioms FragmentCascade.envelope_antitone
+#check FragmentCascade.generation_limit
+#print axioms FragmentCascade.generation_limit
+#check FragmentCascade.fragment_generation_limit
+#print axioms FragmentCascade.fragment_generation_limit
+#check FragmentCascade.flux_generation_limit
+#print axioms FragmentCascade.flux_generation_limit
+#check FragmentCascade.propagate_one
+#print axioms FragmentCascade.propagate_one
+#check FragmentCascade.finite_propagation
+#print axioms FragmentCascade.finite_propagation
+#check FragmentCascade.limit_propagation
+#print axioms FragmentCascade.limit_propagation
+#check FragmentCascade.geometric_target_properties
+#print axioms FragmentCascade.geometric_target_properties
+#check FragmentCascade.geometric_clock_properties
+#print axioms FragmentCascade.geometric_clock_properties
+#check FragmentCascade.geometric_clock_suffices
+#print axioms FragmentCascade.geometric_clock_suffices
+#check FragmentCascade.explicit_limit_propagation
+#print axioms FragmentCascade.explicit_limit_propagation
+#check FragmentCascade.postcritical_positive
+#print axioms FragmentCascade.postcritical_positive
