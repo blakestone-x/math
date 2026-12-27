@@ -1,0 +1,8 @@
+# Independent cold audit — Sarin ambient Cauchy construction
+PASS exact5123-byte `Sarin-Tensor-Flattenings-Explicit-PolynomialBit-Entrywise-Radix-Cauchy-AllSquareMinors-Companion-20261227.md`.
+
+Direct arXiv1806.03567v2 §4 lines672–678 explicitly asks complexity-theoretic explicit tensor in ambient (C^k)^{⊗2N} with maximal all balanced flattenings. Separate from restricted network conjecture (lines690ff). Note states entrywise explicitness and not compact global arithmetic circuit, rigidity, or network membership.
+
+Independently verify for any S partition: row sums and column sums are distinct from injective mixed radix on subsets via extension by zeros. Full denominators 1+digit encoding range 1..∏d_j. A linear dependence on n columns implies rational sum vanishes at n distinct x_i, clearing denominators leaves polynomial degree≤n−1 with n roots; identically zero; substitute distinct −y_j and every coefficient vanishes. Therefore all minors, not merely full flattening ranks. Zero/full partitions and unit-size modes included. Denominator bit length ≤1+Σ log2 d_j; m arithmetic operations on polynomial-length integers give polynomial bit-time coordinate oracle. Characteristic P>product gives distinct parameters/nonzero denominators modulo P; arbitrary prime-characteristic extension with disjoint padded digit blocks and one extra basis coordinate ensures same even if small P, field construction not claimed. All proof exact.
+
+This is a classical Cauchy matrix consequence, prior-derived and appropriately qualified. Full Schmidt rank not equal maximal flat spectrum. No mathematical gap or priority certainty.

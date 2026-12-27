@@ -1,0 +1,53 @@
+# Exact finite-size/field/time Green–Kubo crossover of the periodic noisy harmonic model
+AI-assisted companion dated 27 December 2026. Two independent math/source audits passed; priority provisional.
+
+## 1. Exact finite normalization
+Use the literal source uniform-charge periodic lattice with spatial dimension d, internal d*=2, energy E N^d, fixed γ>0, zero sums of q and v. Let M=N^d, N≥3 (so periodic edges follow standard distinct nearest-neighbor convention), and a_M=2M²/[(M−1)(2M−1)]. Write centered periodic frequency indices ξ, θ=ξ/N, ω²=4Σ_i sin²(πθ_i), p=γω², w=sin²(2πθ_1)/ω², omitting ξ=0. Define κ_{N,B}(t)=E_micro[(Σ_x J_{x,x+e1}([0,t]))²]/(2E²tM), as on source p14 before the thermodynamic limit. Then exactly
+κ_{N,B}(t)=a_M {γ/4 (1−2/M)+(1/(2M))Σ_{ξ≠0} w(ξ/N) J_t(B,ω(ξ/N))}.                         (1)
+Here J_t is exactly the kernel of the thermodynamic-first companion: J_t=∫_0^t(1−s/t)K_B(s,ω)ds. For B=0, K=e^{-ps}; for B>0, K=A e^{-ps}cos(αs)+D e^{-(p+ζ)s}+D e^{-(p−ζ)s}, where α²−ζ²=B²−p²+4ω², α²ζ²=p²B², A=(ζ²+B²)/(α²+ζ²), D=(α²−B²)/(2(α²+ζ²)), A+2D=1. Field magnitude suffices.
+
+Proof: in energy coordinates y=((-Δ)^{1/2}q,v) constrained to mean-zero spatial subspaces, energy=|y|²/2. The source microcanonical measure is the uniform sphere in these coordinates (Appendix C real Fourier diagonalization), dimension L=2d*(M−1)=4(M−1), radius √(2ME). A centered isotropic Gaussian of variance σ²=2ME/L=ME/[2(M−1)] in those coordinates has same independent uniform direction. Deterministic flow and every velocity exchange are linear orthogonal maps in energy coordinates, so current products, including time-integrated bond currents and all second moments, are homogeneous degree four in y conditional on clock trajectories. Sphere versus Gaussian fourth expectation ratio is L/(L+2), exactly, by Gaussian radial moment E|y|⁴=σ⁴L(L+2). Equivalently for the source's qqvv terms the mixed Gaussian Wick factor σ⁴ gets multiplied by L/(L+2). Thus σ⁴ L/(L+2)/(E²/4)=a_M.
+
+For clarity the finite spatial Fourier computation can be read directly from source p18 last Eq before Fourier transform and p19 sine expansion. With C_N(s)=M^{-1}E_micro[J^a_{m tot}(s)J^a_{m tot}(0)], source Eq2.3 and p18 exact reduction give for λ>0
+C̃_N(λ)=−(1/4)(M/(M−1))Σ_x 2 g^2_{λ,N}(x) E_micro[(q_x^1−q_{−x}^1)(q_{e1}^1−q_{−e1}^1)(v_0^1)^2].
+The superscript 2 denotes source's resolvent component, not its square. In Gaussian coordinates q,v independent with covariances σ²(−Δ)^{-1} on mean-zero space and σ² P_0^perp. Thus displayed expectation equals exactly
+(1−1/M)σ⁴ L/(L+2) × (4/M)Σ_{ξ≠0} sin(2πθ·x)sin(2πθ_1)/ω².
+The finite Fourier transform of source's g² equals i sin(2πθ_1) times the rational kernel Laplace transform P/Q in Eq2.2, since the same algebraic resolvent equations are diagonalized at finite ξ (Appendix B). Sine orthogonality and prefactor M/(M−1) cancel zero-mean v correction, yielding
+C̃_N(λ)=(2σ⁴ L/(L+2)/M) Σ_{ξ≠0} w P/Q.
+This is also the finite calculation of source p19 with the approximate ensemble coefficient replaced by the exact spherical one, rather than an interchange of limits. Inversion gives C_N(s)/E²=a_M/(2M)Σ w K. Self-inverse frequencies have sine zero and cause no anomaly.
+
+Source p14 derives exact zero martingale/Hamiltonian cross term and bracket γ t d*/4 times E_micro[(v_{e1}^1)²−(v_0^1)²]² per site; the telescoping stochastic drift sum vanishes. Gaussian v components at distinct sites have covariance −σ²/M, each variance σ²(1−1/M), so Wick gives the squared difference expectation 4σ⁴[(1−1/M)²−M^-2]=4σ⁴(1−2/M). Multiply by L/(L+2) for microcanonical. Divide bracket by 2E²t, add E^-2 ∫_0^t(1−s/t) C_N(s)ds to prove (1).
+
+Stationary periodic value at any finite N (including variable bounded B_t as t→∞) is exactly
+κ_{N,∞}=a_M[γ/4(1−2/M)+(1/(2γM))Σ_{ξ≠0} sin²(2πθ_1)/ω⁴],                      (2)
+independent of B, since ∫_0^∞ K_B(s,ω)ds=1/p from prior rational transform at λ=0. This is a finite periodic observation-time limit, not thermodynamic conductivity or an open chain steady-state limit. For d=1 the sum is (N−1)(N−2)/12: cot²(πj/N)/4, using Σ_{j=1}^{N−1} csc²(πj/N)=(N²−1)/3 (differentiate twice log sin Nx product, subtract j=0 term at x→0). Thus κ_{N,∞}∼N/(24γ).
+
+## 2. Complete simultaneous d=1 profiles
+Let t,N→∞ with bounded B=B_{t,N}≥0; write b=B√t, h=max(t^-1/2,(B²/t)^1/4). The exact outcome along every sequence is classified by Nh and b (subsequence if parameters oscillate).
+(i) If Nh→∞ then κ_{N,B}(t)∼√t F_γ(b), with F exactly as in thermodynamic-first companion:
+F_γ(b)=(4π)^−1∫_R 2u²/(b²+4u²) [H(γu²(1+b/√(b²+4u²)))+H(γu²(1−b/√(b²+4u²)))]du,
+H(x)=∫_0^1(1-v)e^{-xv}dv. In particular F(0)=1/(3√(πγ)) and √b F(b)→4Γ(3/4)/(5π(2γ)^3/4) at b→∞.
+(ii) If Nh→0 then κ_{N,B}(t)∼N/(24γ).
+(iii) If b→b0 finite and t/N²→τ∈(0,∞), equivalent to the finite-b critical Nh scale, put u_j=2πj√τ (j∈Z\{0}), z_j=b0/√(b0²+4u_j²), D_j=2u_j²/(b0²+4u_j²). Then
+κ_{N,B}(t)/N → (τ/2) Σ_{j≠0} D_j [H(γu_j²(1+z_j))+H(γu_j²(1−z_j))].                   (3)
+(iv) If b→∞ and t/(B²N⁴)→s∈(0,∞), equivalent to the large-b critical Nh scale, then
+κ_{N,B}(t)/N → s Σ_{j≠0}(2πj)² H(2γs(2πj)^4).                                      (4)
+Both sums positive, finite. Saturation as τ→∞ with b0 fixed or s→∞ is 1/(24γ) by dominated convergence using H(x)≤1/x and xH(x)→1. The small-τ (respectively small-s) profiles match the bulk constants by the explicit lattice Riemann sums.
+
+Proof: the exact elementary bounds, independently obtained from source kernel in thermodynamic companion, are |J_t|≤min(t/2,2/p), |J_t−1/p|≤(C/p)[1/(t(p−ζ))+1/(tp)], with p−ζ ≍ω⁴/(B²+ω²) and for B=0 use p exactly. Also D≤C min(ω²/B²,1), |Re I_t(p−iα)|≤p/(p²+α²)+2/[t(p²+α²)] with I_t(r)=tH(tr); α²≍B²+ω² near zero. All constants uniform for bounded B and fixed γ. These follow α>B, ζ=pB/α<p, exact p²−ζ²=8p²ω²/[Z(1+√(1−16p²ω²/Z²))], Z=B²+p²+4ω², and ∫K=1/p with all three stationary integrals nonnegative.
+
+(ii) Since smallest nonzero |k|=2π/N, t(p−ζ)≥c min(t/N²,t/(B²N⁴))→∞ uniformly, as Nh→0. Then (2) approximates (1) with vanishing relative error. In (iii) for any fixed j≠0, k_j=2πj/N, ω~|k_j|; t p→γu_j², tζ→γu_j² z_j, D→D_j, tα→∞. Thus J_t/t tends to D_j times sum H, oscillatory term killed by explicit complex integral, including B=0 by its separate kernel. All |J_t|/N²≤C/j² from stationary envelope and |k_j|≤π. Extend missing index terms by zero and use dominated convergence for counting measure. In (iv), for each fixed j≠0, BN→∞, α/B→1, t(p−ζ)→2γs(2πj)^4, B²N²D→2(2πj)². The slow term J_t/N² tends to 2s(2πj)²H(2γs(2πj)^4); fast term ≤D/p=O(B^-2), divided by N² vanishes, and oscillatory bound O(1+1/(tB²)) likewise. Same C/j² envelope and prefactor 1/2 yield (4). Terms at ±N/2 can be assigned one representative, vanish in limit.
+
+(i) For b bounded along a convergent subsequence, k=u/√t has mesh 2π√t/N→0. Then J_t/t converges uniformly on compact u annuli away from 0 to the continuum integrand in F; explicit kernel formulas and complex integral bound give this uniformity, including b→0. Envelope C min(1,u^-2) controls the discrete tails uniformly as mesh→0 (integral test), and removed u-neighborhood of 0 contributes O(radius+mesh). Thus sum times mesh tends to integral, proving bulk equivalent since F positive continuous. For b→∞, scale k=hu, mesh 2π/(Nh)→0. Uniform on compact u annuli: (B²/h²)D→2u², t(p−ζ)→2γu⁴. Envelope for scaled slow summand C min(u²,b) min(1,(1+u²/b)/u⁴)≤C min(u²,u^-2), so same Riemann argument. Fast summed contribution bounded C/B: using D/p≤C min(B^-2,k^-2), count |k|≤B and integrate-test remainder, noting NB=(Nh)√b→∞. Oscillatory summed absolute contribution O(1+1/(tB)): near zero bound C[1+1/(t(B²+k²))], sum bounded by corresponding integral as NB→∞; away p≥c. Both negligible relative t h³/B²=√b/B. Slow gives stated bulk coefficient. Subsequence compactification b→finite or ∞ suffices for arbitrary bounded B and no assumption of monotone scaling.
+
+Small critical parameter matches: in (3) let u mesh 2π√τ tend to zero; integrable bound C min(1,u^-2) gives sum×mesh→integral, so profile≈√τ F(b0). In (4) set u_j=s^1/4 2πj, mesh 2πs^1/4, and use integrable u²H(2γu⁴), giving profile≈s^1/4×4Γ(3/4)/(5π(2γ)^3/4). In both formulas large parameter saturation follows stated H bounds, sum ∑_{j≠0}1/(2πj)²=1/12.
+
+## 3. Complete higher-dimensional size cutoff
+For d=2 let H_N=max(h,1/N), h defined above. Then for all simultaneous t,N→∞, bounded B,
+κ_{N,B}(t) ~ (8πγ)^−1 log(1/H_N).                                           (5)
+For d≥3, simultaneous limit is exactly γ/4+(2γ)^−1∫_{[-1/2,1/2]^d} sin²(2πθ_1)/ω⁴ dθ independently of B, as in thermodynamic-first result.
+
+Proof in d2: for fixed R0≥10, outer |k|≥R0 H_N has J_t=(1/p)(1+O(R0^-2)) uniformly, by previous rate estimate t(p−ζ)≥c min(t|k|²,t|k|⁴/B²). Near zero stationary summand w/p=(1/γ)k_1²/|k|⁴+O(1), all angles uniformly. The discrete sum divided by N² over |k|≥R0 H_N equals corresponding normalized polar integral plus O(1) uniformly: partition into cells of side 2π/N; derivative of homogeneous k_1²/|k|⁴ bounded C|k|^-3, giving integrated error ≤C N^-1/(R0 H_N), and boundary cells at cutoff radius contribute O(1), since cell size≤C H_N. The outer angular integral ∫cos²φ dφ=π gives coefficient log(1/H_N)/(8πγ). If H_N=1/N, inner region contains O(R0²) nonzero lattice points, each normalized |J|/N²≤C/|ξ|², hence O_R0(1). If H_N=h≥1/N, when b≤1 use |J_t|≤t/2 and count ≤C N²(R0 h)², giving O_R0(1). When b≥1, real contributions ≤tD≤Ct|k|²/B²; lattice sum over inner region gives ≤C t(R0 h)^4/B²=O_R0(1). Oscillatory sum over whole torus bounded O(1+t^-1 log(1+B^-2)): near zero sum N^-2Σ(B²+|k|²)^−1≤C[1+log(1+B^-2)] by shell count O(j) for radius j in lattice units and monotone integral estimate; B≥t^-1/2. Divide by diverging log(1/H_N), then let R0→∞ to conclude (5).
+For d≥3, outer |k|≥ε stationary convergence uniform, Riemann sum; inner absolute sum N^-d Σ_{0<|k|≤ε} C/|k|² ≤C ε^{d−2} by lattice shell count O(j^{d−1}) (zero if ε too small for any mode). Thus limits commute jointly in this restricted bounded B class. No claims for arbitrary unbounded field, alternate charges, or changing time-dependent field within a trajectory.
+
+The dimension d*=2 magnetic-plane model is the principal statement. For d*>2 the exact sphere ratio is generally a_M=(M/(M−1))² × [2d*(M−1)]/[2d*(M−1)+2], noise coefficient γ/(2d*) (1−2/M), and add d*−2 unaffected ordinary kernels with coefficient (d*−2)/(d*² M) in (1), replacing magnetic coefficient 1/(2M) by 2/(d*² M). This is direct source Eq2.2 channel decomposition, without claiming magnetic crossover for total conductivity when ordinary channels dominate.
