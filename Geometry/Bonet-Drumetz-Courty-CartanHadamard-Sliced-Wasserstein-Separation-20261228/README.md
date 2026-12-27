@@ -1,0 +1,3 @@
+# Sliced Wasserstein separation and topology on curved spaces
+
+**Status:** independently internally audited, priority provisional. Geodesic slicing separates finite measures on rank-one symmetric spaces; Busemann slicing separates on the stated symmetric, harmonic and finite-product classes. Includes weak topology on the geodesic classes and radial-tail coercivity giving Wasserstein topology on Busemann-separating classes. The original unrestricted Cartan–Hadamard separation question remains open. [Main proof](Proof.md), [topology companion](Topology.md), [audit A](Audit-A.md), [audit B](Audit-B.md). Classical transform inversion is credited.

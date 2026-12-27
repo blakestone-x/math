@@ -1,0 +1,5 @@
+# Lean verification of the six-clock construction at every order
+
+`SixClock.all_orders` is the actual theorem on Mathlib `SimpleGraph`, with cardinality n, connectedness, asymmetry and length n−7 active chain. `ActiveChain` deletes a genuinely pseudosimilar vertex and allows isomorphic relabeling at each subsequent step; all graphs in the chain are connected and asymmetric, including the terminal graph. Classical upper bound remains in the prose proof. The exact proof and standalone importer compiled from fresh local proof objects against the pinned Lean and Mathlib dependency commits: 61 distinct reported declarations, 122 total entries, no warnings or errors, standard axioms only, no sorry/admit. See [replay](replay.log).
+
+Reproduce by providing the pinned Lean 4.30.0-rc1 and already built pinned Mathlib dependency checkouts referenced in `build.sh`, then run `SIX_CLOCK_DEPS=/path/to/.lake/packages LEAN_BIN=/path/to/lean bash build.sh`. The replay does not claim a hosted CI run or the classical upper bound formalized.
