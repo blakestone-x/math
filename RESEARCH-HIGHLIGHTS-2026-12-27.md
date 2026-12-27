@@ -12,6 +12,8 @@
 
 **New sharp PDE classification:** [Exact all-p commutator interval on every planar polygon, including holes](Analysis/TerElst-Ouhabaz-Polygon-DtN-Exact-Sharp-Commutator-Interval-20261228/), determined by the most reentrant angle; every nonconstant Lipschitz multiplier fails at and outside both endpoints. Dual cold; stronger companion to Problem3, classical kernel/commutator prior credited.
 
+**New full algebraic Lean theorem:** [Actual moving characteristic polynomial of every nonempty finite loopless strongly connected directed Laplacian is irreducible over the weight fraction field, monic and separable in char0](Number-Theory/Pineda-Montoya-EtAl-Generic-Directed-Laplacian-SCC-Galois-20261228/DirectedMoving-Lean/). Four fresh modules and standalone importer, 100 unique standard-only local declarations; full Galois and eigenvector separation still prose.
+
 **New full spectral-group classification:** [Every independent directed adjacency support has exact periodic wreath-product Galois group](Number-Theory/Generic-Directed-Adjacency-Full-Periodic-Wreath-Galois-20261228/), including independent cyclic phases, SCCs and arithmetic constants; prior Esterov branch machinery credited, dual cold.
 
 **New planar mathematical-physics theorem:** [Full resonant shrinking inclusion fixed-index spectrum in two dimensions](Analysis/Chesnel-Claeys-Nazarov-Planar-Resonant-Inclusion-Logarithmic-Dipole-Spectral-Threshold-20261228/), logarithmic dipole threshold versus higher power multipoles, rank defect includes non-L² eigenmodes. Two independent audits plus 3D author's complementary review; nonresonant source prior credited, no hardware claim.

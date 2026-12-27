@@ -1,0 +1,205 @@
+import DirectedMoving
+
+#check RankOnePencil.det_selected
+#print axioms RankOnePencil.det_selected
+#check RankOnePencil.det_principal_expansion
+#print axioms RankOnePencil.det_principal_expansion
+#check RankOnePencil.det_basis_pencil
+#print axioms RankOnePencil.det_basis_pencil
+#check RankOnePencil.det_rankOne_basis
+#print axioms RankOnePencil.det_rankOne_basis
+#check RankOnePencil.det_rankOne_normalized
+#print axioms RankOnePencil.det_rankOne_normalized
+#check RankOnePencil.powers_apply
+#print axioms RankOnePencil.powers_apply
+#check RankOnePencil.powers_inj
+#print axioms RankOnePencil.powers_inj
+#check RankOnePencil.symbolic_expansion
+#print axioms RankOnePencil.symbolic_expansion
+#check RankOnePencil.symbolic_coeff
+#print axioms RankOnePencil.symbolic_coeff
+#check RankOnePencil.symbolic_coeff_nonsquarefree
+#print axioms RankOnePencil.symbolic_coeff_nonsquarefree
+#check RankOnePencil.rankOne_entry
+#print axioms RankOnePencil.rankOne_entry
+
+#check DirectedCycleCoeff.gram_eq
+#print axioms DirectedCycleCoeff.gram_eq
+#check DirectedCycleCoeff.laplacian_entry
+#print axioms DirectedCycleCoeff.laplacian_entry
+#check DirectedCycleCoeff.normalized_det
+#print axioms DirectedCycleCoeff.normalized_det
+#check DirectedCycleCoeff.symbolic_eq
+#print axioms DirectedCycleCoeff.symbolic_eq
+#check DirectedCycleCoeff.symbolic_coeff
+#print axioms DirectedCycleCoeff.symbolic_coeff
+#check DirectedCycleCoeff.minor_eq_restrict
+#print axioms DirectedCycleCoeff.minor_eq_restrict
+#check DirectedCycleCoeff.duplicate_target_zero
+#print axioms DirectedCycleCoeff.duplicate_target_zero
+#check DirectedCycleCoeff.balanced_zero
+#print axioms DirectedCycleCoeff.balanced_zero
+#check DirectedCycleCoeff.acyclic_distinct_target_one
+#print axioms DirectedCycleCoeff.acyclic_distinct_target_one
+#check DirectedCycleCoeff.rotatedHeight_prev_lt
+#print axioms DirectedCycleCoeff.rotatedHeight_prev_lt
+#check DirectedCycleCoeff.full_cycle_zero
+#print axioms DirectedCycleCoeff.full_cycle_zero
+#check DirectedCycleCoeff.proper_cycle_minor_one
+#print axioms DirectedCycleCoeff.proper_cycle_minor_one
+#check DirectedCycleCoeff.proper_cycle_coeff
+#print axioms DirectedCycleCoeff.proper_cycle_coeff
+#check DirectedCycleCoeff.full_cycle_coeff_zero
+#print axioms DirectedCycleCoeff.full_cycle_coeff_zero
+#check DirectedCycleCoeff.coeff_mul_separate
+#print axioms DirectedCycleCoeff.coeff_mul_separate
+#check DirectedCycleCoeff.coefficient_support_bound
+#print axioms DirectedCycleCoeff.coefficient_support_bound
+#check DirectedCycleCoeff.symbolic_degree_le_one
+#print axioms DirectedCycleCoeff.symbolic_degree_le_one
+#check DirectedCycleCoeff.powers_support
+#print axioms DirectedCycleCoeff.powers_support
+#check DirectedCycleCoeff.powers_empty
+#print axioms DirectedCycleCoeff.powers_empty
+#check DirectedCycleCoeff.powers_disjoint_union
+#print axioms DirectedCycleCoeff.powers_disjoint_union
+#check DirectedCycleCoeff.cross_coeff_nonzero
+#print axioms DirectedCycleCoeff.cross_coeff_nonzero
+#check DirectedCycleCoeff.empty_vars_constant
+#print axioms DirectedCycleCoeff.empty_vars_constant
+#check DirectedCycleCoeff.cycle_vars_all
+#print axioms DirectedCycleCoeff.cycle_vars_all
+#check DirectedCycleCoeff.cycle_factor_constant
+#print axioms DirectedCycleCoeff.cycle_factor_constant
+#check DirectedCycleCoeff.cycle_constant_coeff
+#print axioms DirectedCycleCoeff.cycle_constant_coeff
+#check DirectedCycleCoeff.normalized_cycle_irreducible
+#print axioms DirectedCycleCoeff.normalized_cycle_irreducible
+#check DirectedCycleCoeff.embedded_cycle_minor
+#print axioms DirectedCycleCoeff.embedded_cycle_minor
+#check DirectedCycleCoeff.embedded_cycle_proper_coeff
+#print axioms DirectedCycleCoeff.embedded_cycle_proper_coeff
+#check DirectedCycleCoeff.embedded_cycle_full_coeff_zero
+#print axioms DirectedCycleCoeff.embedded_cycle_full_coeff_zero
+#check DirectedCycleCoeff.singleton_coeff
+#print axioms DirectedCycleCoeff.singleton_coeff
+#check DirectedCycleCoeff.duplicate_target_pair_coeff_zero
+#print axioms DirectedCycleCoeff.duplicate_target_pair_coeff_zero
+#check DirectedCycleCoeff.symbolic_vars_all
+#print axioms DirectedCycleCoeff.symbolic_vars_all
+#check DirectedCycleCoeff.normalized_constant_coeff
+#print axioms DirectedCycleCoeff.normalized_constant_coeff
+#check DirectedCycleCoeff.factor_partition
+#print axioms DirectedCycleCoeff.factor_partition
+#check DirectedCycleCoeff.factor_same_target
+#print axioms DirectedCycleCoeff.factor_same_target
+#check DirectedCycleCoeff.factor_embedded_cycle
+#print axioms DirectedCycleCoeff.factor_embedded_cycle
+#check DirectedCycleCoeff.factor_arcLink
+#print axioms DirectedCycleCoeff.factor_arcLink
+#check DirectedCycleCoeff.factor_connected_constant
+#print axioms DirectedCycleCoeff.factor_connected_constant
+#check DirectedCycleCoeff.normalized_connected_irreducible
+#print axioms DirectedCycleCoeff.normalized_connected_irreducible
+
+#check DirectedConnectivity.simple_list_of_reach
+#print axioms DirectedConnectivity.simple_list_of_reach
+#check DirectedConnectivity.arc_on_cycle
+#print axioms DirectedConnectivity.arc_on_cycle
+#check DirectedConnectivity.incoming_exists
+#print axioms DirectedConnectivity.incoming_exists
+#check DirectedConnectivity.strong_arcLink_connected
+#print axioms DirectedConnectivity.strong_arcLink_connected
+#check DirectedConnectivity.normalized_strong_irreducible
+#print axioms DirectedConnectivity.normalized_strong_irreducible
+
+#check DirectedMoving.flip_X
+#print axioms DirectedMoving.flip_X
+#check DirectedMoving.flip_C
+#print axioms DirectedMoving.flip_C
+#check DirectedMoving.scale_C
+#print axioms DirectedMoving.scale_C
+#check DirectedMoving.scale_X
+#print axioms DirectedMoving.scale_X
+#check DirectedMoving.lx_ne_zero
+#print axioms DirectedMoving.lx_ne_zero
+#check DirectedMoving.lift_X
+#print axioms DirectedMoving.lift_X
+#check DirectedMoving.lift_C_X
+#print axioms DirectedMoving.lift_C_X
+#check DirectedMoving.lift_C_C
+#print axioms DirectedMoving.lift_C_C
+#check DirectedMoving.flip_mapC
+#print axioms DirectedMoving.flip_mapC
+#check DirectedMoving.lift_unit_pure
+#print axioms DirectedMoving.lift_unit_pure
+#check DirectedMoving.symbolic_rows_zero
+#print axioms DirectedMoving.symbolic_rows_zero
+#check DirectedMoving.full_coeff_zero
+#print axioms DirectedMoving.full_coeff_zero
+#check DirectedMoving.full_eq_X_moving
+#print axioms DirectedMoving.full_eq_X_moving
+#check DirectedMoving.moving_monic
+#print axioms DirectedMoving.moving_monic
+#check DirectedMoving.lift_L_entry
+#print axioms DirectedMoving.lift_L_entry
+#check DirectedMoving.lift_full
+#print axioms DirectedMoving.lift_full
+#check DirectedMoving.lift_moving
+#print axioms DirectedMoving.lift_moving
+#check DirectedMoving.eval_symbolic_L
+#print axioms DirectedMoving.eval_symbolic_L
+#check DirectedMoving.eval_full
+#print axioms DirectedMoving.eval_full
+#check DirectedMoving.eval_zero_full
+#print axioms DirectedMoving.eval_zero_full
+#check DirectedMoving.eval_zero_moving
+#print axioms DirectedMoving.eval_zero_moving
+#check DirectedMoving.map_C_eval_zero
+#print axioms DirectedMoving.map_C_eval_zero
+#check DirectedMoving.factor_X_pow_unit
+#print axioms DirectedMoving.factor_X_pow_unit
+#check DirectedMoving.lift_moving_irreducible
+#print axioms DirectedMoving.lift_moving_irreducible
+#check DirectedMoving.pure_factor_of_moving_unit
+#print axioms DirectedMoving.pure_factor_of_moving_unit
+#check DirectedMoving.moving_irreducible_of_const
+#print axioms DirectedMoving.moving_irreducible_of_const
+#check DirectedMoving.moving_fraction_irreducible_of_const
+#print axioms DirectedMoving.moving_fraction_irreducible_of_const
+#check DirectedMoving.pathLength_exists
+#print axioms DirectedMoving.pathLength_exists
+#check DirectedMoving.height_spec
+#print axioms DirectedMoving.height_spec
+#check DirectedMoving.height_min
+#print axioms DirectedMoving.height_min
+#check DirectedMoving.parent_exists
+#print axioms DirectedMoving.parent_exists
+#check DirectedMoving.parent_target
+#print axioms DirectedMoving.parent_target
+#check DirectedMoving.parent_height
+#print axioms DirectedMoving.parent_height
+#check DirectedMoving.tree_row_root
+#print axioms DirectedMoving.tree_row_root
+#check DirectedMoving.tree_row_parent
+#print axioms DirectedMoving.tree_row_parent
+#check DirectedMoving.tree_charpoly
+#print axioms DirectedMoving.tree_charpoly
+#check DirectedMoving.moving_tree_specialization
+#print axioms DirectedMoving.moving_tree_specialization
+#check DirectedMoving.moving_constant_ne_zero
+#print axioms DirectedMoving.moving_constant_ne_zero
+#check DirectedMoving.moving_strong_irreducible
+#print axioms DirectedMoving.moving_strong_irreducible
+#check DirectedMoving.moving_strong_fraction_irreducible
+#print axioms DirectedMoving.moving_strong_fraction_irreducible
+#check DirectedMoving.moving_degree
+#print axioms DirectedMoving.moving_degree
+#check DirectedMoving.moving_fraction_degree
+#print axioms DirectedMoving.moving_fraction_degree
+#check DirectedMoving.X_coprime_of_const_ne
+#print axioms DirectedMoving.X_coprime_of_const_ne
+#check DirectedMoving.moving_fraction_separable
+#print axioms DirectedMoving.moving_fraction_separable
+#check DirectedMoving.full_fraction_separable
+#print axioms DirectedMoving.full_fraction_separable
