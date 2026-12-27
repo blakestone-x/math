@@ -1,0 +1,98 @@
+# Exact effective-convexity/rate equivalence for variable periodic uniformly elliptic viscous Hamilton–Jacobi equations
+
+Candidate 27 December 2026, independent mathematical and priority audits required. No public edits. This is a prior-derived extension, not a first resolution of the constant-Laplacian problem.
+
+## 1. Precise source and prior
+
+Liu–Tran–Yu, arXiv:2604.19948v1, *Sharp global and almost everywhere convergence rates for periodic homogenization of viscous quadratic Hamilton-Jacobi equations*, https://arxiv.org/html/2604.19948v1, Remark 1.3 lines118–122 explicitly asks the optimal rate for general periodic diffusion ε tr(A(x/ε)D²u), including degenerate setting, besides general strictly convex H for Laplacian. Their theorem uses quadratic mechanical H and Laplacian. **Hard priority gate:** Kai Qin arXiv:2609.30693v2, revised 22 December 2026, https://arxiv.org/html/2609.30693, Theorem 1.1 and Corollary1.2 already completely prove effective-convexity/rate equivalence for constant Laplacian, including global-in-time logarithm, intermediate power and strictly-convex tradeoff; this MUST be credited. Qin §2 introduces the cone sandwich, spatial convolution scales and corrected planes; §3 proves lower bound by diffusion carrying conical gain into strip; §4 invariant density Jensen identity. Our proof transfers all these directions to arbitrary smooth periodic uniformly positive definite diffusion matrices and a substantial explicit class of smooth polynomial-growth convex H, replacing the heat-strip comparison by a convex one-dimensional barrier that works for every diffusion between ellipticity bounds, and verifying variable diffusion cell correctors and chain rule. Also Qin arXiv:2612.22154, Dec14, and Calderon–Chen–Chen–Park–Qi arXiv:2612.24880, Dec15, directly searched: related constant-Laplacian rates and comparison. Author Hung Tran research page https://people.math.wisc.edu/~htran24/R-description.html directly located; source IDs and variable-diffusion focused current searches returned no exact transfer. Exact 2604.19948 live internal GitHub search empty before investment. Indexed specialty registry query no direct result, no comprehensive direct specialty coverage or priority claim. No result on degenerate A or non-superlinear sqrt(1+|p|²).
+
+## 2. Hypotheses and main result
+
+Let A(y) be smooth symmetric periodic n×n, ν I≤A(y)≤Λ I, ν>0. Let H(p,y) smooth periodic in y, convex in p, and for some exponent k>1 and constants c,C>0 satisfy
+  c|p|^k−C≤H(p,y)≤C(1+|p|^k), |D_y H(p,y)|≤C(1+|p|^k).
+Smooth means C^∞ for convenience; no uniform convexity assumed in general theorem. This includes smooth convex polynomial-type kinetic energies with smooth periodic positive coefficients, generalized mechanical Hamiltonians, and quadratic H with arbitrary variable A not necessarily matched to H. Let g globally K-Lipschitz, unbounded permitted. Consider
+  u^ε_t−(ε/2) A(x/ε):D²u^ε+H(Du^ε,x/ε)=0, u^ε(0)=g.
+Cell: −(1/2)A(y):D²_y χ(p,y)+H(p+D_yχ,y)=h(p), mean-zero periodic χ. Effective u solves u_t+h(Du)=0, u(0)=g.
+
+For m≥2 finite define (C_m) iff for every M there is c_M>0 with J_h(p,p')=[h(p)+h(p')]/2−h((p+p')/2)≥c_M|p−p'|^m on ball M. (C_∞) means strict convexity. Then exactly Qin's equivalences hold for the above VARIABLE diffusion class:
+- (C_2) iff every K-Lipschitz initial datum admits uniform global estimate |u^ε−u|≤C_K ε[1+log(1+t/ε)] (uniform x and datum, ε∈(0,1], t≥0).
+- (C_m), m>2, iff uniform global estimate C_K ε^{m/(2m−2)} t^{(m−2)/(2m−2)} (uniform x, datum, ε and t).
+- (C_∞) iff every fixed T>0, sup over K-Lipschitz data, x and ε≤t≤T of |u^ε−u|=o(√(εT)).
+In each converse it suffices that for every M>0 the indicated one-sided upper rate at t=1 holds uniformly in x for g(x)=M|x| alone. A local quadratic curvature failure creates an error larger than ε log; any affine line segment implies √ε lower along this cone. In addition, for all such H (even without strict convexity) the cone has some fixed spatial point q at t=1 with liminf error/[ε log(1/ε)]>0. Thus the log rate is genuinely sharp when it holds. Finally, (C_m) for microscopic H uniformly in y on bounded p-balls implies (C_m) for h; microscopic strict convexity at every y implies strict convexity of h (compactness and positivity). In particular the source's variable-diffusion question is answered for all smooth uniformly elliptic A and smooth uniformly convex-on-balls polynomial-growth H, including original mechanical quadratic. No assertion about degenerate diffusion, nonsmooth A, or arbitrary growth H without cell hypotheses.
+
+## 3. Variable-coefficient cell correctors and comparison setup
+
+We include a direct cell proof so variable coefficients are not a hidden assumption. Discounted equation δχ−(1/2)A:D²χ+H(p+Dχ,y)=0, δ>0. For p in fixed compact ball maximum principle bounds ||δχ||∞≤max_y|H(p,y)| uniformly. At maximum of w=|Dχ|²/2, differentiate equation, dot with Dχ. The derivative H_p term vanishes since Dw=0. The variable coefficient computation gives
+  0=δ|Dχ|²−(1/2)A:D²w+(1/2)Σ_j A Dχ_j·Dχ_j−(1/2)Σ_j χ_j (∂_j A):D²χ+D_y H(p+Dχ,y)·Dχ.
+The first two nonnegative, Hessian-square ≥ν|D²χ|²/2. Young bounds coefficient derivative term by ν|D²χ|²/4+C|Dχ|². Last term bounded below by −C(1+|p+Dχ|^k)|Dχ|. Equation implies |D²χ|≥c'|Dχ|^k−C' because H coercive and δχ bounded. Thus
+  0≥c''|Dχ|^{2k}−C''(1+|Dχ|²+|Dχ|^{k+1}),
+which bounds |Dχ| since k>1. All constants independent δ and p in compact. For discounted existence, interpolate H with smooth y-independent H0=(1+|p|²)^{k/2}, using convex combinations H_s; all growth and derivative constants remain uniform. At s=0 constant solution. For fixed δ the preceding a priori C¹ and ||χ||∞ bounds, linear elliptic W²,r then Schauder estimates (RHS H(p+Dχ,y) Lipschitz on compact slope region and C^{0,α} via W²,r bootstrap) give bounded C^{2,α} norms and closed continuation; derivative δ−(1/2)A:D²+H_p·D invertible by maximum principle and elliptic Fredholm. Thus method of continuity gives smooth periodic solution at s=1. Subtract mean, use gradient/oscillation and Schauder bounds and δ→0, h=lim −δ meanχ, gives cell solution. Uniqueness of constant and mean-zero corrector: subtract two cell equations, −(1/2)A:D²w+b·Dw=h1−h2, integrate positive normalized invariant density of the negative operator, giving h1=h2, then strong maximum principle. Smooth coefficients and compact elliptic spectral theory give this density; equivalently adjoint stationary density, simple kernel by maximum principle and Fredholm. The implicit map in (χ,h) on mean-zero C^{2,α} and scalar is locally invertible by same argument: for any continuous Hölder RHS choose scalar constant by solvability condition against invariant density, solve unique mean-zero. Smooth H gives at least C² dependence on p in C^{2,α}; thus all norms of χ, χ_p, χ_pp, D_yχ_p on compact p-balls are finite. h smooth, locally Lipschitz. At extrema of χ, cell equation bounds h between inf_y H(p,y) and sup_y H(p,y); hence same coercive growth.
+
+Convexity transfer (Qin §4 mechanism): let w=(χ(p)+χ(p'))/2−χ(p0), p0=(p+p')/2; slopes P=p+Dχ(p), P'=p'+Dχ(p'). Cell algebra gives
+  J_h(p,p')−J_{H(·,y)}(P,P')=−(1/2)A:D²w+b(y)·Dw,
+with b=∫_0^1 H_p(p0+Dχ(p0)+s Dw,y)ds. Integrate against invariant probability density ρ_b of (1/2)A:D²−b·D. Density is positive; for compact (p,p') parameter family b varies smoothly in spatial Hölder norms, so normalized density is continuous in parameters by elliptic adjoint solution/compactness and uniqueness. In particular bounded uniformly below by positive constant on compact p-pairs. (This can also follow from uniform heat-kernel lower bound on torus.) Thus h convex. If H satisfies (C_m) uniformly in y on compact slope balls, Jensen and ∫(P−P')=p−p' yield J_h≥c∫|P−P'|^m≥c|p−p'|^m. For pointwise strict convexity, P−P' nonzero somewhere if p≠p', then positive gap on open neighborhood by continuity, weight positive; strict h.
+
+For clarity use stochastic control representation to justify comparisons with explicit smooth barriers without a uniform spatial gradient estimate for u^ε. Let L(v,y)=sup_p[p·v−H(p,y)] convex conjugate, finite continuous with superlinear lower and upper polynomial bounds of exponent k/(k−1), uniformly in y. From (x,t) use adapted drift controls v_s and solve dX_s=−v_s ds+√ε σ(X_s/ε)dB_s, σσ^T=A, smooth periodic square root, cost E[g(X_t)+∫_0^t L(v_s,X_s/ε)ds]. The standard value function is the viscosity solution (dynamic programming); convex duality gives inf_v[L(v,y)−v·P]=−H(P,y). For smooth subsolution P_t−(ε/2)A:D²P+H(DP,y)≤0 of bounded spatial gradient and linear growth, Itô on P(X_s,t−s)+accumulated cost proves P≤value if initial P≤g; upper analogous selecting bounded feedback optimal v=H_p(DP,y) for smooth supersolution. Feedback is Lipschitz in space on each fixed positive-time strip for the explicit barriers used below, or continuous bounded with weak existence; localization then handles linear growth by integrability. Can equivalently use standard viscosity comparison against smooth barriers of bounded slope: add small growing spatial penalty with bounded derivatives to attain contact; only H Lipschitz on bounded slopes of barrier is needed. The feedback/Itô argument for piecewise smooth initial barriers starts at positive times and lifts by continuous limit, with errors controlled by bounded slopes. Thus no hidden assumption of uniform Du^ε. DPP allows restart at time t in lower induction. For short times, use v=0 for upper and L(v,y)−K|v|≥−C_K for lower plus martingale E|∫√εσ dB|≤√(ε nΛ t), obtaining |u^ε(x,t)−g(x)|≤C_K(t+√(εt)). Effective u−g≤Ct by standard Hopf–Lax and h coercive. This handles t≤ε in all claimed rates. These comparison conclusions may alternatively be read conditional on any standard viscosity solution in class u^ε−g bounded on finite time strips.
+
+## 4. Upper rates: transfer Qin's forward/backward cone proof with full variable tensor
+
+Assume strict h; fix M>K. Define U_M(x,t)=max_{|p|≤M}(p·x−t h(p)), t≥0, U_M(x,0)=M|x|. Standard convex duality (or viscosity test using homogeneity) shows it solves effective equation. Its maximizer p_M(x/t) unique for t>0, and gradient U_x=p_M, U_t=−h(p_M). From optimality of p_M(q),p_M(q') against their midpoint:
+  4J_h(p,p')≤(q−q')·(p−p').
+Thus p_M uniformly continuous on R^n (strict convexity and compact ball); modulus ω(δ)=sup_{|q−q'|≤δ}|p_M(q)−p_M(q')|→0. If (C_m), ω(δ)≤C δ^{1/(m−1)}. Cone representation u(X,T)=min_z[g(z)+U_M(X−z,T)] since M>K: minimizer exists by coercivity in z; this is Qin Appendix A.5, also standard infimal convolution with truncated conjugate, follows directly using Hopf–Lax and bounded spatial slope. In short, sup over p ball agrees with h* on velocities selected by Lipschitz-data optimum; the cone semigroup preserves K-Lipschitz and coincides with h on those slopes.
+
+Fix (X,T), T>ε, and a minimizing z. Forward and backward shifted cones
+  W0^+(x,t)=g(z)+U_M(x−z,t+ε),
+  W0^−(x,t)=u(X,T)−U_M(X−x,T−t+ε).
+Both solve effective PDE smoothly C¹ for positive shifted times, with |D|≤M and initial bracket W0^−(0)≤g+Cε, W0^+(0)≥g−Cε by representation and Lipschitz bound in time. At (X,T) both within Cε of u(X,T). Let τ=t+ε for plus and T−t+ε for minus, r=√(ετ), δ=ε/r=√(ε/τ)≤1, r'=±δ/2. Convolve W0 in x with even smooth compactly supported probability kernel at radius r to W1; p1=DW1. The Qin estimates, whose derivation is entirely independent of diffusion, are
+  |p1|≤M, |W1−W0|≤(ε/δ)ω(δ),
+  |W1_t+h(p1)|≤C δ ω(δ),
+  ε(|Dp1|+|∂_t p1|)≤C δ ω(δ), ε²|D²p1|≤C δ² ω(δ).
+For completeness spatial slope change across mollifier support ≤ω(δ); zero first moment gives first value bound. Jensen gap ∫h(p_M(q(a)))−h(avg p_M)≤∫q(a)·(p_M(q(a))−avg p_M) by maximizer optimality, where q(a)=q0±δa. Constant cancels, remaining ≤Cδω; time variation radius contributes r'∫a·p_M, also cancellation. Derivative bounds by moving one/two derivatives onto mollifier kernels with zero integral, yielding powers 1/r or 1/r²; time derivative differentiate W1_t formula and use h locally Lipschitz, r' bounded. This avoids differentiating h twice and avoids growth of q0 far away.
+
+Since our actual cell corrector C² in p, no smoothing in p needed. Set W^ε=W1+εχ(p1,x/ε). Full chain rule for variable nondivergence A has NO derivatives of A:
+  D W^ε=p1+D_yχ+ε(Dp1)^Tχ_p,
+  ∂_t W^ε=∂_t W1+εχ_p·∂_t p1,
+  ε A:D²W^ε=A:D²_yχ+ε A:Dp1
+       +2ε Σ_ij A_ij (D_p∂_{y_i}χ)·∂_{x_j}p1
+       +ε² χ_p·(A:D²p1)
+       +ε² Σ_ij A_ij χ_pp[∂_{x_i}p1,∂_{x_j}p1].
+All compact corrector derivative bounds uniform. The first term cancels exactly via variable cell equation, and H local Lipschitz on bounded slopes. Residual absolute value ≤ C[δω+δ²ω+δ²ω²]≤C'δω because δ≤1, ω≤2M. This is the new variable-diffusion transfer, not just formal substitution in constant Laplace operator. Adding/subtracting time-dependent correction C[ε+εω(δ(0))/δ(0)+∫_0^t δ(s)ω(δ(s))ds] creates actual sub/supersolutions starting below/above g. At (X,T), estimate
+ |u^ε−u|≤C[ε+(ε/δ*)ω(δ*)+∫_ε^{T+ε}√(ε/s)ω(√(ε/s)) ds],
+ δ*=√(ε/(T+ε)), since both endpoint mollification errors bounded by largest needed expression (ω subadditive, monotone; δ ratios at endpoints), and integrals forward/backward identical. More explicitly plus initial δ=1, final δ=δ*, minus reverse; both errors sum εω(1)+εω(δ*)/δ*. This endpoint term is bounded by C integral or directly by the claimed rates. If ω≤Cδ^α, α=1/(m−1), m=2 gives ε log(1+T/ε)+ε; m>2 gives C ε^{(1+α)/2}(T+ε)^{(1−α)/2}, equivalent for T>ε. For strictly convex, fixed T dividing by √(εT) yields vanishing endpoint and integral via dominated convergence: substitute s=(T+ε)r, majorant C/√r, ω(√(ε/[(T+ε)r]))→0 for r>0. For uniform t≤T can use same monotone integral and uniform endpoint bound: ε/δ_t ω(δ_t)≤C[ε+ integral to T+ε] since when t large, integral over s in [(t+ε)/2,t+ε] bounds proportional to √(ε(t+ε))ω(δ_t); when t≤ε short-time estimate. For t≤ε use §3. Thus all forward rates proved.
+
+## 5. Reverse rates: variable-elliptic diffusion carrying a strip gain
+
+We reconstruct Qin §3 and explicitly alter its only constant-diffusion step. Fix M and cone initial M|x|, set microscopic ε=1 evolution U^1. Scaling u_M^ε(q,1)=ε U^1(q/ε,1/ε). Let p0±ae∈B_M, |e|=1, a>0, and assume J_h(p0−ae,p0+ae)<ad, 0<d≤1. Qin elementary convexity lemma: maximize over s∈[-1,1]
+ F(s)=h(p0+ase)−linear interpolation of endpoint h−4ad s².
+Convexity makes F≤−4ad s² and F(0)>−ad, so maximizer s*∈(-1/2,1/2). Put p=p0+as*e, q∈∂h(p). Comparing F(s*+λ/2)≤F(s*) and subgradient inequality, taking λ→0± determines linear term and gives, for |λ|≤1,
+ 0≤h(ξ_λ)−h(p)−(aλ/2)q·e≤adλ², ξ_λ=p+aλe/2.
+Every ξ in B_M. Then define
+ v_λ(x,s)=U^1(x,s)−ξ_λ·x−χ(ξ_λ,x)+s[h(p)+(aλ/2)q·e+2adλ²].
+Initially v_λ≥−C_M by cone slopes and bounded χ. To compare a candidate lower φ(x,s) for v_λ, add it to the corrected plane ℓ_λ=ξ_λ·x+χ−s[...] to form true microscopic lower barrier. Its residual is
+  φ_s−(1/2)A(x):D²φ
+   +H(ξ_λ+Dχ+Dφ,x)−H(ξ_λ+Dχ,x)
+   +h(ξ_λ)−h(p)−(aλ/2)q·e−2adλ².
+If |Dφ|≤M+1 this is ≤φ_s−(1/2)A:D²φ+B|Dφ|−adλ², with fixed B by compact slopes. No bound on DU^1 is necessary. By §3 smooth-barrier comparison (restart at any time) if v_λ≥b at time t, constants with time slope adλ² show v_λ(s)≥b+adλ²(s−t) for s≥t. For |λ|≥1/2 gain≥ad/4 in one unit.
+
+For |λ|≤1/2, suppose all v_λ(·,t)≥b. Set σ=d/[2(1+td²)]≤1/2, z=e·(x−tq)−8tdλ, L0=2+C_M where C_M bounds sup norm χ(p')−χ(p) divided by |p'−p| on ball. Comparing v_(λ+σ) against v_λ directly as in Qin (subtract definitions, upper/lower sign), 4tdσ≤2, yields
+ v_λ(x,t)≥b+(aσ/2)(|z(x)|−L0)_+.
+For example positive side difference vλ−vλ+σ=(aσ/2)[z−4tdσ]+χ(ξλ+σ)−χ(ξλ), and latter bounded below by −C_M aσ/2. Negative side analogous.
+
+**Uniform variable-elliptic transmission:** choose f(r)=(r−L0)_+ (uncapped convex, nondecreasing, 1-Lipschitz). Let w(r,τ)=E f(r−Bτ+√ν W_τ) where W is 1D standard Brownian. For τ>0 smooth, nondecreasing and CONVEX, derivative 0≤w_r≤1, w_rr≥0, solves w_τ−(ν/2)w_rr+B w_r=0. For φ_±(x,s)=b+(aσ/2)w(±z(x),s−t),
+ φ_s−(1/2)A(x):D²φ+B|Dφ|
+ = (aσ/4)(ν−e·A(x)e)w_rr≤0.
+This sign is why use uncapped convex hinge instead of Qin's bounded clipped hinge (the latter has changing second derivative and cannot simply use minimal diffusivity). Gradient ≤aσ/2≤M, so compact H Lipschitz B was enough. At τ=0 φ± below vλ; both grow at most linearly, so comparison via true corrected-plane barrier as above applies, using DPP and Itô, no need global spatial-gradient bound for solution or boundedness of φ. At s=t+1, max φ±≥b+(aσ/2)w(0,1), where
+ w(0,1)=E(√ν W_1−B−L0)_+>0
+uniform positive depending only on ellipticity, H,M. This proves for every λ the one-unit improvement b+c ad/(1+td²). Iterate at integer t through floor T, T=1/ε, and use constant lower comparison for last fractional part. Sum≥c (a/d) log(1+Td²)−C. At (Tq,T) recover
+ (u_M^ε−u_M)(q,1)≥c ε(a/d)log(1+d²/ε)−Cε.        (LB)
+Indeed u_M(q,1)=p·q−h(p) for q∈∂h(p), scaling exact and χ bounded. All lower constants independent of a,d,p in specified ball and of q (bounded since h locally Lipschitz). This extends the actual quantitative lower proof to all uniform elliptic A.
+
+## 6. Extraction of converse and sharpness
+
+Identical algebra to Qin, reproduced to clarify quantifiers. If finite (C_m) fails on ball M, given arbitrarily large R choose pair gap J_h< a^m/R^{m−1} with a=half distance >0, d=(a/R)^{m−1}≤1. Choose p,q by lemma. For m=2 take ε=d^4, with d small by R large. Then log(1+d²/ε)≥(1/2)log(1/ε), and (LB) normalized by εlog(1/ε)≥cR/2−C; contradict any uniform upper cone constant as R arbitrarily large. For m>2 take ε=d²; divide (LB) by ε^{m/(2m−2)}=d^{m/(m−1)} to get ≥c R log2−C (since d≤1 and m/(m−1)≤2). Again contradict arbitrary finite upper. If h has affine segment (failure strict convexity, zero midpoint gap), fixed a>0 and choose d=√ε; (LB)≥c a log2√ε−Cε, contradict o(√ε). Conversely already upper.
+
+For every convex h and M>0 choose a point of differentiability on a line inside ball, so J_h=o(a) as a→0; choose some small fixed a>0, d=1 and obtain p,q with positive lower liminf εlog by (LB). If h twice differentiable at p and e Hessian zero, Taylor bound h(p+ve)−h(p)−vDh(p)·e≤γ v² locally for arbitrary γ>0; use a small fixed a and d=γa≤1 in (LB) directly from local quadratic gap condition, yields liminf quotient ≥c/γ, so divergence on letting γ↓0. For m>2 if directional tangent gap ≤A0|v|^m locally, take d=√ε and a=(d/A0)^{1/(m−1)}, then (LB) gives positive constant times ε^{m/(2m−2)} for sufficiently small ε. Thus both families of rates are sharp under same conditions as Qin. No degenerate A sharpness claim.
+
+## 7. Scope and remaining priority gate
+
+This is explicitly adaptation of latest Qin v2 §§2–4 to smooth variable uniformly elliptic nondivergence A, not first cone method or first convexity/rate equivalence for constant A. Principal new mathematical step is convex hinge lower comparison robust for varying A, plus fully justified variable-coefficient cell Bernstein and tensor chain rule. Source Remark1.3 variable diffusion includes degenerate setting; we solve the full smooth uniformly elliptic case within the stated polynomial-growth C∞ convex H class, not degeneracy or arbitrary H growth. No empirical/hardware claim. Current prior searches exact source and Dec2026 Qin/Calderon papers, conventional variable-diffusion phrases and indexed archive terms found no matching full variable transfer; comprehensive priority provisional, independent reviewer should check current versions and broader literature. Source constant Laplace theorem already much stronger than original LTY; do not conflate either. No public edits.
