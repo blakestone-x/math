@@ -5,3 +5,7 @@ Two independent mathematical/source audits passed. The 2018 conjectural inverse 
 [Proof](paper.md) · [Audit A](audit-a.md) · [Audit B](audit-b.md)
 
 The separately dual-audited [integrated excursion extension](growth-addendum.md) allows arbitrarily deep sufficiently brief negative excursions, beyond any pointwise affine lower envelope. [Audit A](growth-audit-a.md) · [Audit B](growth-audit-b.md). It does not establish the unrestricted continuous-path conjecture.
+
+## Subsequent formal Laplace uniqueness component
+
+[Compact moments, signed exponential tilts and pointwise Laplace uniqueness](Formal-LaplaceUniqueness/README.md) independently replayed 11 named Lean declarations. The full heat resolvent inverse and moving boundary PDE remain audited prose.

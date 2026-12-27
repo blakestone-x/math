@@ -1,0 +1,3 @@
+# Exact finite non-log-concavity counterexample
+
+Root fresh pinned Lean 4.30.0-rc1 module and separate importer replay EXIT0; 22 named declarations, only standard axioms. Actual uniform ordered occupancy draws for η=1 or 3 give all nine transition entries, a positive unique stationary probability, and the strict violation of log concavity. The polynomial selection law meets the endpoint/range and derivative conditions including complete monotonicity of the complement at all orders. No claim to a general formal stochastic CLT or OU limit, or local-CLT refutation. Run `MORAN_LC_DEPS=/path/to/pinned/packages LEAN_BIN=/path/to/lean bash build.sh` using the exact pinned dependencies in the script.
