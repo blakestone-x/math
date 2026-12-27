@@ -8,6 +8,9 @@ Sarvesh Kapre's [Dec. 26 revised preprint](https://sarveshkapre.com/papers/prefe
 
 ## New high-priority results
 
+- [Lam–Sen sparse Erdős–Rényi Question 2](Probability/Lam-Sen-Disordered-MonomerDimer-Open-Questions-20261228/README.md): quenched graph-conditional CLTs for both free energy and Gibbs average dimer count under finite second moments, completing explicit ER example, not annealed graph fluctuations.
+- [Exact sign-drift stationary Euler discretization bias](Probability/Simonsen-EtAl-SignDrift-Euler-Stationary-Bias-20261228/README.md): W1=kh/2 every step size and full first-order smooth weak bias, stationary not transient.
+- [Hamilton cycle two-switch density threshold](Graph-Theory/Kleer-Patel-Stroh-Hamilton-Cycle-TwoSwitch-Threshold-20261228/README.md): improves upper coefficient to 5/6 versus 2/3 lower, exact finite weighted buffer proof, not full conjecture or mixing time.
 - [Lam–Sen disordered monomer–dimer CLTs](Probability/Lam-Sen-Disordered-MonomerDimer-Open-Questions-20261228/README.md): Q1 and both Q3 clauses answered for bounded-degree positive edge-density graphs, arbitrary nondegenerate edge laws for variance, finite second moments for both CLTs.
 - [Geodesic ball packing/covering](Computational-Geometry/Chepoi-Browne-Geodesic-Ball-Covering-20261228/README.md): CEN Q4.1 algorithm and 19-approx Small GD-Cover, Q4.2 numeric planar transfer including holes prior-derived; stated model only.
 - [Pronko Motzkin](Mathematical-Physics/Pronko-Periodic-Motzkin-Lie-Algebra-20261228/README.md) and [Fredkin](Mathematical-Physics/Pronko-Periodic-Fredkin-Lie-Algebra-20261228/README.md) exact all-length Lie algebra and spin formula: source printed Cartan matrices and ranks affirmed, mislabeled B/C types corrected. Prior Conjs1–2 credited.

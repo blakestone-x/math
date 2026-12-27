@@ -1,0 +1,3 @@
+# Actual compact metric strict-packing and cover certificate in Lean
+
+Author compilation and independent root replay passed 22 standard-only axiom reports. The code formalizes finite reverse perturbation, strict pairwise disjoint closed balls, loop extension and compact termination, and exact metric cover/packing factor under the credited local cover property. CEN's geometry, real quantifier elimination and polygon output are prose. [Module](StrictPacking.lean) · [check](Check.lean) · [build](build.sh) · [replay](replay.log). Set `STRICT_PACKING_DEPS` or built pinned packages under `.lake/packages`.
