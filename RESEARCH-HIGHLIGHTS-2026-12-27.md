@@ -2,6 +2,8 @@
 
 ## Selected high-value results for review
 
+**New:** [Upper Clique Transversal is NP-complete on directed path graphs](Graph-Theory/Jaffke-deLima-Nikabadi-UCT-Directed-Path-Graphs-20261228/), answers explicit MFCS2026 §5 direction with shallow oriented host. [Gruber Problem2 sharp small-gap ordinary Epstein basis stability](Number-Theory/Gruber-Epstein-Basis-Stability-Sharp-Modulus-20261228/), optimal coefficient not new square-root rate.
+
 **New:** [Actual GGC finite-Thorin positive overhead global restart theorem in Lean](Probability/Generalized-Gamma-Convolution-Global-Poisson-Restart-20261228/Formal-RestartThreshold/) and [exact discounted/adaptive rate shift](Probability/Generalized-Gamma-Convolution-Global-Poisson-Restart-20261228/Exponential-Deadline-and-Adaptive-Restart.md). [Switched quadratic stochastic operators: exact cumulative nonlinear mixing phase and source repair](Dynamical-Systems/Jamilov-Ladra-Switched-Quadratic-Stochastic-Operators-20261228/), source journal caveat retained.
 
 **New:** [Normal-domain endpoint completes the broad sparse renewal-spacing program across classical stable domains](Probability/Cunden-Cuppone-MaxMin-Spacing-Renewal-Quota-Laws-20261228/Sparse-Normal-Domain-Exact-Variance-Scale.md), with exact truncated-variance scale and physical bias (no unsupported shrinking-window claim).
