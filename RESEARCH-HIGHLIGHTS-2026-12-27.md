@@ -166,3 +166,6 @@ Latest independently audited checkpoint before this update: [786f780](https://gi
 
 - **Exact WFR splitting:** both orders have the same sharp exponent, but an explicit eigenfunction skewness criterion reverses which order gives smaller late KL constant on the same non-Gaussian target. [Companion](Analysis/Wasserstein-Fisher-Rao-KL-Sharp-Spectral-Rate-20261228/Fixed-Step-Splitting.md), two independent audits. Not elapsed-time acceleration.
 - **Multinomial confidence volume:** [actual finite score and Gamma-tilt Lean core](Probability/Chafai-Concordet-SparseMultinomial-ConfidenceVolume-20261228/Formal-MultinomialScore/), 37 independent replay declarations; stochastic asymptotic remains prose.
+
+- **Geodetic GI stronger companion:** [2-connected diameter-five hardness, fully faithful](Graph-Theory/Gorovoy-Zmiaikou-Geodetic-GI-Complete-20261228/Two-Connected-Diameter-Five.md); proof of single-block GI-completeness via classical design operations, two cold audits.
+- **Sliding-subset coupon collection:** [exact all-k centered Gumbel and moments](Probability/Abraham-Brockman-Sapp-Godbole-SlidingSubset-Coupon-20261228/) in the 2009 preprint's contiguous-window problem. Dense entropy shift and relative avoidance across overlapping windows; 2013 published version omitted question, single coupon endpoint prior-derived.
