@@ -1,0 +1,5 @@
+# Extremal Hamiltonian cycles: sufficiently quasirandom and all densities above one half
+
+Two independent internal mathematical/source audits passed on each proof. First: Yuster 2022 Problems 1.1–1.2: for all p and sufficiently small fixed discrepancy, maximum H/E stays bounded; in vanishing discrepancy the sharp limiting ratio is one. Second: for every fixed p>1/2 without quasirandomness, extremal H/E is Θ_p(1), contradicting the √n lower bound in Theorem 1.3 of the accessible arXiv and author-hosted JCTB manuscript. The balanced k-partite Eq. (5) at k≥3 instead has ratio (k/(k−2))^((k−1)/2), constant. Recent Divoux–Wang general matrix estimates and method explicitly credited. Exact independent tripartite DP checks supplied. No claim about publisher PDF not accessed, original 1966 scan not accessed, accepted erratum, or settled priority.
+
+[Quasirandom proof](paper.md) · [Audit A](audit-a.md) · [Audit B](audit-b.md) · [Above-half correction](above-half-companion.md) · [Correction A](above-half-audit-a.md) · [Correction B](above-half-audit-b.md) · [Exact Python check](turan-tripartite-exact.py)
