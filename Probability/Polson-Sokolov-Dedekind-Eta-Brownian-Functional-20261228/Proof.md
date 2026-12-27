@@ -10,6 +10,9 @@ Mandatory classical prior: M. L. Glasser, “Some Integrals of the Dedekind η-F
 
 Direct exact repo query “Polson Sokolov Dedekind eta” at current main returned no result; author problem list still marked open and direct indexed exact-title/Problem31.1, Dedekind eta local time/Brownian maximum exponentials, WRS/Hexagon/MathDB/aiXiv queries found above prior but not this single-path explicit local-time formula. Priority provisional; independent audit required before any public claim. No implication for automorphy or Langlands conjectures.
 
+
+**Additional source attribution:** The book's own accompanying exercises (chapter 11 source, lines 1293 and 1301–1308 at v1.4.0) already give the exact mean 2/√3−3/π, the pentagonal-sum/cosecant transform, first negative zero and obstruction to a pure sum of exponentials. Those are prior, not discoveries here. The claimed distinct contribution is the single-Brownian record-slab atom-plus-exponential construction, with priority provisional. See https://github.com/VadimSokolov/langlands/blob/v1.4.0/book/chapters/ch11.tex.
+
 ## 2. Target distribution and exact additive spectral law
 
 Let E_n iid standard exponentials. M is finite a.s.: for every fixed t>0, expected number of n with E_n>2πnt is Σe^{-2πnt}<∞, and tail P(M>t)≤Σe^{-2πnt}=e^{-2πt}/(1−e^{-2πt}), which tends to0. Its CDF for t>0 is
