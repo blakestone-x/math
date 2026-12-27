@@ -1,0 +1,28 @@
+import BarthTensor
+
+#check BarthTensor.act_apply
+#print axioms BarthTensor.act_apply
+#check BarthTensor.embedding_factor
+#print axioms BarthTensor.embedding_factor
+#check BarthTensor.entry_reconstruct
+#print axioms BarthTensor.entry_reconstruct
+#check BarthTensor.integral_tensor_entries
+#print axioms BarthTensor.integral_tensor_entries
+#check BarthTensor.restriction_injective
+#print axioms BarthTensor.restriction_injective
+#check BarthTensor.saturated_distinct_conditional
+#print axioms BarthTensor.saturated_distinct_conditional
+#check BarthTensor.signed_intersection_identity
+#print axioms BarthTensor.signed_intersection_identity
+#check BarthTensor.no_contradicting_subsets
+#print axioms BarthTensor.no_contradicting_subsets
+#check BarthTensor.fiber_count_constant
+#print axioms BarthTensor.fiber_count_constant
+#check BarthTensor.rational_uniform
+#print axioms BarthTensor.rational_uniform
+#check BarthTensor.signed_uniform_conditional
+#print axioms BarthTensor.signed_uniform_conditional
+#check BarthTensor.filter_card_actual_intersection
+#print axioms BarthTensor.filter_card_actual_intersection
+#check BarthTensor.full_method_obstruction_conditional
+#print axioms BarthTensor.full_method_obstruction_conditional
