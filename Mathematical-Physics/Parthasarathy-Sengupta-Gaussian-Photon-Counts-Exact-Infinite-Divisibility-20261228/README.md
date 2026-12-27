@@ -1,3 +1,6 @@
 # Exact infinite divisibility and mixed-Poisson classification for Gaussian total photon counts
 
 **Status:** independently internally audited; external priority provisional. Resolves exact all-mode/all-displacement total count infinite divisibility by adaptive finite sign criterion, proves all centered states ID and mixed Poisson iff the covariance is at least vacuum, and gives pure-mode sharp thresholds. Includes exact counterexample to the sufficient condition as printed in the accessible 2015 preprint. Classical sub-Poisson examples and centered squeezed-vacuum parity are prior; no journal erratum or first universal disproof claim. No apparatus, data or joint-mode count classification. [Proof](Proof.md), [audit A](Audit-A.md), [audit B](Audit-B.md).
+
+
+**Lean verification:** [actual finite spectral sign criterion](Formal-PhotonSign/README.md), reciprocal pairing/odd positivity, exact threshold for pure pair, dominant-magnitude adaptive finite cutoff and exact source counterexample. 56 distinct declarations, 112 standard-only axiom reports on independent clean replay. Quantum covariance Schur/min-max bridge and compound-Poisson/mixed-Poisson interpretation remain mathematical prose.
