@@ -8,6 +8,14 @@
 
 **Planar distance records.** [Three follow-up drafts](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/beyond-bridgeless/README.md) give a proposed sharp worst-case collision bound for chains, a stronger dense-family theorem for bridgeless graphs, and the full bridge exponent on dense subsets of fixed arithmetic progressions. The hinge support gap on arbitrary sets is one logarithm. [Proof and scope](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/beyond-bridgeless/operator.pdf) · [Verification](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/beyond-bridgeless/verification.md). Internal review only.
 
+**New named analysis question:** [Maz’ya Problem37 all-order spectral alternative](Analysis/Mazya-Problem37-Polyharmonic-Spectral-Alternative-20261228/), affirmative for natural nonnegative form, including fractional and anisotropic symbols and arbitrary domains. Glazman classical modulation credited, dual cold, historical priority provisional.
+
+**New directed spectral theorem:** [Strong connectivity exactly characterizes positive separating weight supports](Graph-Theory/Pineda-Montoya-EtAl-Separating-Weights-Directed-Support-Classification-20261228/) and moving characteristic factor irreducible via directed cycles and variable partition. Dual cold, source universal negative prior credited, no full symmetric group claim.
+
+**New geometry result:** [Sharp box dimension 3/4 of exact recurrent lattice-triangle optimizers](Geometry/Marshall-Steinerberger-Optimal-Lattice-Triangles-Recurring-Slope-Box-Dimension-20261228/), explicit positive-density squarefree family; prior upper bound credited, full classification not claimed. Dual cold.
+
+**New Lean core:** [Actual rank-one determinant and squarefree symbolic coefficient formula](Number-Theory/Emmrich-Poignard-Generic-RankOne-Hermitian-Pencil-Galois-20261228/RankOnePencil-Lean/) 11 unique standard-only declarations, fresh module and importer replay, Galois theorem remains prose.
+
 **New exact support classification:** [Separating weights for undirected adjacency and both normalized Laplacians](Graph-Theory/Pineda-Montoya-EtAl-Separating-Weights-Undirected-Support-Classification-20261228/), spanning Sachs packing and exact bipartite distinction. Two cold reviews (one parent-dependency contributor); prior trureturing universal negative credited, no new named negative count or complete Lean.
 
 **New graph-layout sharp-order result:** [Defective stack/queue density and clique/biclique page counts](Graph-Theory/Bekos-EtAl-Defective-Stack-Queue-Layouts-Sharp-Density-20261228/), uniform all n,h,k and prescribed mixed pages, source OP1/2 order aspects, not exact constants or planar OP2. Dual cold, priority provisional.
