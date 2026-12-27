@@ -1,5 +1,7 @@
 # Finite polydisks and attainment · 27 December 2026
 
+**27 December 2026** · [Sharper count for exact Euclidean lifts over both fields](Balls/Compression/README.md) and [matching exponents for a single orientation with fixed parabolic equations](Balls/pricing-lower.tex).
+
 **27 December 2026** · [Quasianalyticity and exact representations of Euclidean balls](Balls/README.md) · [14-page manuscript](Balls/paper.pdf) · [Independent construction and reviews](Balls/reviews) · [Numerical implications in Lean](Balls/formal/README.md)
 
 [Results](README.md) · [Manuscript](paper.pdf) · [Comparison with prior work](prior.tex) · [Earlier project](../HANDOFF.md)

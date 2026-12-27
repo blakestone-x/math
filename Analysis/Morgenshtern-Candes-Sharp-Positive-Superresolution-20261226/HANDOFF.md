@@ -1,5 +1,7 @@
 # Research checkpoint · 26 December 2026
 
+**27 December 2026** · [Exact Euclidean lifts with a wider Gaussian window over both fields](Convex/Odell/Complex/Polydisks/Balls/Compression/cm-cube.tex) and [matching width dependence in the fixed parabolic model](Convex/Odell/Complex/Polydisks/Balls/pricing-lower.tex).
+
 **27 December 2026** · [Simultaneous failure of the Daugavet property for every ordinary and symmetric projective and injective power of degree at least two](Convex/Odell/Complex/Positive/Daugavet/Powers/README.md) over both fields. [Paper](Convex/Odell/Complex/Positive/Daugavet/Powers/paper.pdf) and [internal reports](Convex/Odell/Complex/Positive/Daugavet/Powers/reviews).
 
 **27 December 2026** · [Octahedrality and the Daugavet property in free Banach lattices](Convex/Odell/Complex/Positive/Daugavet/README.md). Proposed answers to Questions 5.1, 5.3 and 5.4 of Dantas and coauthors, [classifications](Convex/Odell/Complex/Positive/Daugavet/paper.pdf) and [the cube counterexample in Lean](Convex/Odell/Complex/Positive/Daugavet/formal/README.md).

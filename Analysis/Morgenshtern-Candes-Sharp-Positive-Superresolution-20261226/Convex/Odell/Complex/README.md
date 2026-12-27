@@ -2,6 +2,8 @@
 
 **27 December 2026 · proposed proofs for review**
 
+**27 December 2026** · [Exact Euclidean lifts with a wider Gaussian window over both fields](Polydisks/Balls/Compression/cm-cube.tex) and [matching width dependence in the fixed parabolic model](Polydisks/Balls/pricing-lower.tex).
+
 **27 December 2026** · [Simultaneous failure of the Daugavet property for every ordinary and symmetric projective and injective power of degree at least two](Positive/Daugavet/Powers/README.md) over both fields. [Paper](Positive/Daugavet/Powers/paper.pdf) and [internal reports](Positive/Daugavet/Powers/reviews).
 
 **27 December 2026** · [Octahedrality and the Daugavet property in free Banach lattices](Positive/Daugavet/README.md). Proposed answers to Questions 5.1, 5.3 and 5.4 of Dantas and coauthors, [classifications](Positive/Daugavet/paper.pdf) and [the cube counterexample in Lean](Positive/Daugavet/formal/README.md).

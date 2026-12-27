@@ -2,11 +2,13 @@
 
 **27 December 2026 · proposed theorem for independent evaluation**
 
-[18-page manuscript](paper.pdf) · [Editable source](paper.tex) · [Research handoff](HANDOFF.md) · [Second construction](reviews/universal-plane-blind.md) · [Partial Lean verification](formal/README.md) · [Scalar predecessor](../README.md)
+[22-page manuscript](paper.pdf) · [Editable source](paper.tex) · [Research handoff](HANDOFF.md) · [Second construction](reviews/universal-plane-blind.md) · [Partial Lean verification](formal/README.md) · [Scalar predecessor](../README.md)
 
 ## Size and recursive constructions
 
-A [separate paper](Compression/README.md) proposes \(\exp(Cn^{1/3}\log(2n))\) copies for a suitably chosen plane, with either real or complex linear maps. [Theorem 12](tangent.tex) rules out a fixed intermediate space that can produce its own two-fold Euclidean sum using a finite maximum product, even when the strictly convex starting factors have zero curvature at some points. [Corollary 15](tangent.tex) bounds the number of saturated blocks at **every** unit lift. [Proposition 16](pricing.tex) reduces the cost of each individual orientation in the parabolic construction to a polynomial. See the [correction to the previous research plan](HANDOFF.md).
+[Proposition 17 and Corollary 18](pricing-lower.tex) give the matching width dependence for the auxiliary constraints in one orientation. If the normalized transverse width is β, fixed and small, the optimal count is between d to the powers 1 + bβ² and 1 + Cβ², for sufficiently large transverse dimension d. This restriction concerns the fixed parabolic construction with an independent auxiliary system. It does not lower-bound arbitrary exact lifts.
+
+A [separate paper](Compression/README.md) proposes \(\exp(Cn^{1/3}(\log(2n))^{2/3})\) copies for a suitably chosen plane, with either real or complex linear maps. [Theorem 12](tangent.tex) rules out a fixed intermediate space that can produce its own two-fold Euclidean sum using a finite maximum product, even when the strictly convex starting factors have zero curvature at some points. [Corollary 15](tangent.tex) bounds the number of saturated blocks at **every** unit lift. [Proposition 16](pricing.tex) reduces the cost of each individual orientation in the parabolic construction to a polynomial. See the [correction to the previous research plan](HANDOFF.md).
 
 ## Two classes can succeed together
 

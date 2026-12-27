@@ -2,6 +2,10 @@
 
 [Theorem and interpretation](README.md) · [Manuscript](paper.pdf) · [Predecessor](../HANDOFF.md) · [Complex models](../../HANDOFF.md)
 
+## Width and cost
+
+[The new lower and upper bounds](pricing-lower.tex) match in the order of the excess exponent for fixed small β. A support at the north pole persists along a cube of directions. Differentiability of every auxiliary factor pins down a common list of maximum-norm coordinates. For each coordinate compare two witnesses at each dyadic size, placing all scales in one matrix. The trace is large. The entropy cost of intersecting a truncated Gaussian with the row strips controls the full covariance matrix, hence prevents that trace from disappearing. In the upper bound, bias a random word toward a prescribed target and apply a second-moment estimate to the likelihood ratio. Then use a net. The argument for [Proposition 16](pricing.tex) is checked independently in [the report](reviews/pricing-review.md). The lower bound is specific to this template. Try allowing coupled auxiliary corrections in the other equations before drawing conclusions for general fixed balls.
+
 ## 27 December extension to a finite list of classes
 
 [Theorem 9](mixtures.tex) replaces each consecutive ratio by the largest one available at that order. Divergence gives a common quasianalytic majorant and the existing deletion theorem. For convergence an independent argument chooses a slower weight at \(\lfloor\sqrt k\rfloor\) capped by \(k^{1/3}\). Assign each cosine mode to the best class at the square root of its frequency. The [other argument](reviews/integral-proof.md) uses infinite convolutions after comparing the minimum of the associated functions to that of their logarithmic derivatives. The concrete alternating sequence is chosen so the harmonic sum on each block is comparable to the smaller of the two ratios. Each individual series diverges on alternate blocks and the joint series converges.

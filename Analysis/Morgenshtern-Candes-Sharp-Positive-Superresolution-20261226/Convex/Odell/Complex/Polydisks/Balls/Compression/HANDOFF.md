@@ -2,6 +2,12 @@
 
 [Manuscript](paper.pdf) · [Overview](README.md) · [Previous program](../HANDOFF.md)
 
+## Wider window on 27 December
+
+[Theorem 8](cm-cube.tex) improves the logarithmic exponent from one to two thirds over both fields. The vector of transverse coordinates has a box of side proportional to 1/√q. Only the radial variable requires accuracy of order 1/q. A small complex polydisk permits a common Poisson representation of the clipping corrections. Count the multiplicative variables by ordered letters, keeping a square letter distinct from two singletons, with a 1/q weight per transverse letter. This controls both the children of a fixed parent and all products using a particular diagonal. The total log cost is O(q + k log n) and we take R = (n/log n) to the one-third power. [Audit](reviews/cm-cube-review.md). The dependency map below refers to the initial bound.
+
+Next determine if the degree-k moment requirement on every input monomial can be reduced. Counting commutative monomials in q coordinates instead of ordered letters can help the local expansion but leaves the ambient n-variable moment problem in sampling. Proving or disproving a polynomial size bound remains open.
+
 ## Proof map
 
 1. Use the linear span of the chosen lifts of the unit sphere. Every inner product with a unit vector must be a positive mixture of contractive readings. This condition supplies the linear quotient and its norm for free. The features can be discontinuous. The exact budget of one at contact is the main difficulty.
