@@ -1,0 +1,3 @@
+# Scan-gap comparison without any lower spectral floor
+
+Two independent cold mathematical/source audits. For any finite family of common-space self-adjoint contractions, random average absolute gap is at least a fixed sweep absolute gap divided by d²; sharp dimension order for general reversible Gaussian Markov operators, not necessarily fixed-coordinate updates. Exact transported positive-defect criterion for signed sweep and a two-component failure of converse. Earlier Kwon October 2026 linear comparisons under spectral floor and PSD cases credited. No mixing-time or hardware performance claim. [Proof](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md)

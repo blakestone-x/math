@@ -1,0 +1,3 @@
+# True Gaussian nonlocal-heat critical growth and blowup time
+
+Two independent cold mathematical/source audits with version citation corrected. In the accessible arXiv:1001.2541v2 (25 February 2010), Proposition 5.10 and Theorem 5.11(ii),(iii) give too-small threshold; (i) is true but nonsharp. The leading factor-two and exact one-dimensional fixed-time saddle/prefactor are established by 2018/2020 prior work, fully credited. This companion rigorously derives the all-dimensional fixed-time lattice saddle and exact corrected initial-growth threshold, including higher logarithmic term and critical horizon. No first claim for factor two, no final typeset journal or physical model validation claim. [Proof](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md)

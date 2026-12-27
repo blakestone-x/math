@@ -1,0 +1,3 @@
+# Sharp maximum-degree threshold for Q graph recognition
+
+Two cold mathematical/source audits of priority-corrected proof. Q recognition is NP-complete already at maximum degree four and polynomial at maximum degree three. Jaime Nistal's earlier December 2 degree-six and full NP-completeness theorem, incidence and PSD mechanism, and classical degree-three inputs are explicitly credited. The new result is sharp degree threshold only, using linear exact-cover gadget and root-system reduction. Disconnected anchor permitted; no connected/adverse/regular hardness claim or first unrestricted resolution. [Proof](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md)
