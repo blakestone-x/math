@@ -1,0 +1,5 @@
+# All independent symmetric coordinate-pattern spectral Galois groups and exact eigenvalue relation lattices
+
+**Status:** Two independent internal cold mathematical/source audits and director review passed; priority provisional. Every support graph with arbitrary independent diagonal positions over any characteristic-zero base: reduced component group S_q if any loop or nonbipartite; otherwise exact matching D/B. Exact fixed-zero exponent by Sachs loop/edge/cycle packing, arithmetic=geometric product, no extra constants. Rational linear relations only fixed zeros/opposite pairs/trace-zero components; affine closure of exponentiated eigenvalue tuple exactly the corresponding product equations. This resolves the PST §3 independent-coordinate-pattern subclass, not general tied LSSMs. Pavlov Prop3.4 all-free diagonals, PST Eq10–11 and general toric principle prior credited. Separate tied-pencil result linked below.
+
+[Proof](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md) · [Separate tied pencil theorem](../Pavlov-Sturmfels-Telen-Tied-Antibidiagonal-Galois-20261228/)
