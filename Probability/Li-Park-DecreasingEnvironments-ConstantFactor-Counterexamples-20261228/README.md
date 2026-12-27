@@ -19,3 +19,7 @@ Negative answer to Li–Park Question 7.4: deterministic one-drop conductances d
 ## Uniform degree/total bound in the opposite Question7.4 direction
 
 [Branching grouped binary-room construction](q74-uniform-degree-total.md) · [Audit A](q74-uniform-audit-a.md) · [Audit B](q74-uniform-audit-b.md). Fixed graph max degree and total conductance both ≤5, every frozen network transient, actual walk recurrent almost surely. This stronger alternative is not asserted planar, unlike original degree-four spine construction. Same source question; priority provisional.
+
+## Optimal simultaneous combinatorial degree
+
+[Triangle subdivision expander construction](optimal-degree-three.md) gives max degree three and uniformly bounded total conductance three simultaneously, every frozen network recurrent and actual walk transient almost surely. Degree three is optimal under fixed-factor comparable decreasing conductances; the degree-two obstruction is prior one-dimensional recurrence plus the two-sided reduction. Holds for sufficiently small fixed α, while the degree-five direct result above has wider factor range α<1/2. [Degree-four parent construction and exit law](finite-expander-degree-four.md) · [Parent review](finite-expander-degree-four-audit.md) · [Optimal-degree review A](optimal-degree-three-audit-a.md) · [Review B](optimal-degree-three-audit-b.md). Same source program, priority provisional.
