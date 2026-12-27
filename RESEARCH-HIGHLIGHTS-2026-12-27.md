@@ -4,6 +4,8 @@
 
 ## Selected high-value results for review
 
+**New:** [Exact generic bipartite graph Galois groups](Number-Theory/BarySoroker-Garzoni-Sodin-Generic-Bipartite-Galois-20261228/) by perfect-matching dichotomy, and [prior-derived correction of the literal even tridiagonal prediction](Number-Theory/BarySoroker-Garzoni-Sodin-Tridiagonal-Galois-Parity-20261228/). [Uniform two-part F-edge decomposition hardness](Discrete-Mathematics/Lee-Liu-Tsai-TwoPart-F-Edge-Decomposition-20261228/) for all fixed treewidth bounds ≥2, with stronger structural restriction; prior outerthickness announcement credited.
+
 **New:** [Hespanha switched L² gain: exact boundary discontinuity and finite-valued universal convexity counterexample](Applied-Mathematics/Hespanha-Switched-L2-Gain-Regularity-Question4-1-20261228/) even uniformly stable and individually minimal modes. [Sharp Θ(n/log n) worst cocomparability bend order on height-two posets](Geometry/Antic-Cocomparability-Bend-Number-CoBipartite-20261228/), full poset upper still open.
 
 **New:** [Exact all-critical-offspring local random-tree packing law](Probability/Atamanchuk-Random-Tree-Packing-Exact-Gamma-Constant-20261228/General-Critical-Offspring-Local-Type-Law.md), [sharp discrete stable-offspring iterated-radius transfer](Probability/Atamanchuk-Random-Tree-Packing-Exact-Gamma-Constant-20261228/Discrete-Stable-Offspring-Iterated-Limit.md) and [actual binary elliptic ODE and asymptotic limit in Lean](Probability/Atamanchuk-Random-Tree-Packing-Exact-Gamma-Constant-20261228/Formal-EllipticType/). No global conditioned stable-tree simultaneous-limit claim.
