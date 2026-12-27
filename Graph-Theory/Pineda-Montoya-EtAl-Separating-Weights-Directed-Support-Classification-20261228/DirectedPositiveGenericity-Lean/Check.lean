@@ -1,4 +1,6 @@
 import DirectedGenericity
+import DirectedDegree
+import DirectedNull
 
 #check RankOnePencil.det_selected
 #print axioms RankOnePencil.det_selected
@@ -318,3 +320,47 @@ import DirectedGenericity
 #print axioms DirectedGenericity.real_separating_in_every_box
 #check DirectedGenericity.positive_separating_iff_strong
 #print axioms DirectedGenericity.positive_separating_iff_strong
+
+#check DirectedDegree.hom_det_row
+#print axioms DirectedDegree.hom_det_row
+#check DirectedDegree.hom_pow
+#print axioms DirectedDegree.hom_pow
+#check DirectedDegree.hom_laplacian
+#print axioms DirectedDegree.hom_laplacian
+#check DirectedDegree.hom_obs
+#print axioms DirectedDegree.hom_obs
+#check DirectedDegree.hom_reducedObs
+#print axioms DirectedDegree.hom_reducedObs
+#check DirectedDegree.charpoly_principal
+#print axioms DirectedDegree.charpoly_principal
+#check DirectedDegree.hom_charpoly_coeff
+#print axioms DirectedDegree.hom_charpoly_coeff
+#check DirectedDegree.hom_det_weighted
+#print axioms DirectedDegree.hom_det_weighted
+#check DirectedDegree.hom_derivative_coeff
+#print axioms DirectedDegree.hom_derivative_coeff
+#check DirectedDegree.hom_sepDisc
+#print axioms DirectedDegree.hom_sepDisc
+#check DirectedDegree.sum_fin_val
+#print axioms DirectedDegree.sum_fin_val
+#check DirectedDegree.card_below
+#print axioms DirectedDegree.card_below
+#check DirectedDegree.card_pairs
+#print axioms DirectedDegree.card_pairs
+#check DirectedDegree.hom_certificate
+#print axioms DirectedDegree.hom_certificate
+#check DirectedDegree.hom_certificatePoly
+#print axioms DirectedDegree.hom_certificatePoly
+#check DirectedDegree.certificatePoly_totalDegree
+#print axioms DirectedDegree.certificatePoly_totalDegree
+
+#check DirectedNull.cons_measurePreserving
+#print axioms DirectedNull.cons_measurePreserving
+#check DirectedNull.zero_volume_fin
+#print axioms DirectedNull.zero_volume_fin
+#check DirectedNull.zero_volume
+#print axioms DirectedNull.zero_volume
+#check DirectedNull.real_separating_ae
+#print axioms DirectedNull.real_separating_ae
+#check DirectedNull.algebraicIndependent_separating
+#print axioms DirectedNull.algebraicIndependent_separating
