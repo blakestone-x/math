@@ -1,3 +1,7 @@
 # Underdamped crossing-entropy estimator: exact obstruction and Palm correction
 
 Free driven underdamped Langevin ring, exact stationary entropy production f². Direct transfer of overdamped consecutive-crossing relative-entropy estimator can overestimate by arbitrarily large factor; full phase-marked KL exactly f²+2f(N/L)E[V|V|], and dense sign/waiting-only leading coefficient 2fE[V|V|]. Earlier qualitative warning and source path/local separation credited. This is a model-specific exact counterexample to unrestricted underdamped transfer, not a disproof of overdamped source theorem, generic impossibility, or experiment. Two independent internal mathematical/source audits passed; priority provisional. [Proof](paper.md) · [Audit A](audit-a.md) · [Audit B](audit-b.md).
+
+## All smooth periodic potentials on a driven ring
+
+[General theorem](all-periodic-potentials.md) proves stationarity and Gaussian bounds, exact full segment Palm parity correction, and sharp dense section+sign+duration divergence for every smooth periodic potential, strictly positive coefficient at each nonzero drive. The original overdamped theorem is untouched; no generic impossibility or device claim, and the spatially resolved result does not assert equality after discarding section labels. [Audit A](periodic-audit-a.md) · [Audit B](periodic-audit-b.md). Two independent mathematical audits passed; priority provisional.
