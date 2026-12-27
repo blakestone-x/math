@@ -2,6 +2,8 @@
 
 ## Selected high-value results for review
 
+**New:** [Machine-checked actual finite directed-path UCT reduction](Graph-Theory/Jaffke-deLima-Nikabadi-UCT-Directed-Path-Graphs-20261228/Formal-DualIncidence/) and [prior-derived polynomial UCT on strongly chordal and all leaf powers](Graph-Theory/Jaffke-deLima-Nikabadi-UCT-Directed-Path-Graphs-20261228/Strongly-Chordal-and-Leaf-Powers-Polynomial.md), resolving other §5 class directions; explicit BCK/Farber prior.
+
 **Arbitrary planar point sets.** [Pinned distance tuples for every fixed connected bridgeless graph](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/arbitrary-plane/README.md) · [Proof](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/arbitrary-plane/paper.pdf). Proposed sharp criterion for the full $n^{v-1}$ order, including every cycle, with almost every root location and injective drawings. The general multiple-bridge logarithmic bound remains open. AI-assisted draft, internally reviewed.
 
 **New:** [Upper Clique Transversal is NP-complete on directed path graphs](Graph-Theory/Jaffke-deLima-Nikabadi-UCT-Directed-Path-Graphs-20261228/), answers explicit MFCS2026 §5 direction with shallow oriented host. [Gruber Problem2 sharp small-gap ordinary Epstein basis stability](Number-Theory/Gruber-Epstein-Basis-Stability-Sharp-Modulus-20261228/), optimal coefficient not new square-root rate.
