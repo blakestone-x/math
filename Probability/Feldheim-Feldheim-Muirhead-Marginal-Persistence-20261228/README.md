@@ -21,3 +21,7 @@ For a pointwise logarithmic density with boundedness away from origin and smooth
 [Corrected capacity-normalized law](Corrected-Capacity-Normalized-Law.md): all dimensions, broad two-sided logarithmic envelopes plus smooth minorants, arbitrary angular profiles and covariance signs; exact joint cluster set via weak-* rescaled spectral profiles. [Audit A](Unified-Audit-A.md) · [Audit B](Unified-Audit-B.md). This is not a proof for every arbitrary radial-mass-only density in d≥2.
 
 [Three-page mathematical research brief (PDF)](brief.pdf) · [LaTeX source](brief.tex). Summarizes the four theorems, full proofs remain above.
+
+## Further strengthening: envelope-free vague spectral-profile law
+
+[Full theorem](Envelope-Free-Vague-Profile-Law.md) · [Audit A](Envelope-Free-Audit-A.md) · [Audit B](Envelope-Free-Audit-B.md). Removes pointwise envelope and smooth minorants on the original AC density. Exact capacity and moving-level persistence along every coercive bounded-density vague rescaled spectral profile; in particular every actually rotation-invariant AC spectrum satisfies the fixed coefficient in every dimension under source radial mass alone. The nonradial d≥2 counterexample still applies; singular/degenerate angular limits remain open. The PDF brief above predates this last strengthening.

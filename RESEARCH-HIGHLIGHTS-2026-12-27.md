@@ -182,3 +182,6 @@ Latest independently audited checkpoint before this update: [786f780](https://gi
 - **Bilevel matroid basis:** [one-vs-two fixed follower sharp transition](Combinatorics/Buchheim-Henke-Hommelsheim-Bilevel-Matroid-Basis-Fixed-Followers-20261228/), strong NP-completeness over Q with 0/1 matrices and separate exponential oracle lower; graphic case not answered.
 - **Geodetic GI actual Lean encoding:** [39-declaration fully faithful iso equivalence](Graph-Theory/Gorovoy-Zmiaikou-Geodetic-GI-Complete-20261228/Formal-DecoratedGI/), no Lean geodesic theorem.
 - [Gaussian marginal persistence 3-page brief](Probability/Feldheim-Feldheim-Muirhead-Marginal-Persistence-20261228/brief.pdf), with complete proofs linked separately.
+
+- **FFM further generalization:** [envelope-free vague spectral profile](Probability/Feldheim-Feldheim-Muirhead-Marginal-Persistence-20261228/Envelope-Free-Vague-Profile-Law.md), arbitrary original AC spectra with bounded coercive limiting profile; exact rotation-invariant AC law in every dimension. No pointwise density regularity, no universal nonradial fixed coefficient.
+- **Ballistic deposition:** [resolve exact thermodynamic speed convergence](Probability/Matijasevick-Ballistic-Deposition-Thermodynamic-Speed-20261228/) to Penrose constant; general fixed-dimensional finite-range torus, no numeric-value claim, two cold audits.
