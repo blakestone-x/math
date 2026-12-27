@@ -1,0 +1,3 @@
+# Weak NP-completeness of flex-PARTITION for positive integer lists
+
+**Status:** independently internally audited; priority provisional. Cohen–Üngör FWCG2025 Q1 / proceedings §3 asks complexity of flex-PARTITION, requiring a balanced partition after every single deletion. We prove weak NP-completeness for binary-encoded positive integer indexed lists even with all entries odd, permitting repeated indexed values. Distinct numeric-value set variant not covered. Exact signed binary buffer, PARTITION reduction and pseudopolynomial decision algorithm. [Proof](Proof.md) · [audit A](Audit-A.md) · [audit B](Audit-B.md) · [exact smoke checker](check.js), `node check.js`.
