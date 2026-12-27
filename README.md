@@ -1,5 +1,7 @@
 # Mathematical research — Blake Stone
 
+**[Hidden heat, vibration and rigidity · 27 December](science/observability-20261227/README.md)** — Proposed proofs and reproducible checks. [Degree-three networks with identical responses and different peaks](science/hidden-heat/README.md) · [Unmarked periodic chains](science/periodic-chains/README.md) · [Sphere rigidity](Geometry/Hard-Sphere-Rigidity-20261227/README.md) · [Fragile sensor placement](Graph-Theory/Fragile-Power-Domination-20261227/README.md).
+
 **[Selected new mathematical research highlights — December 27](RESEARCH-HIGHLIGHTS-2026-12-27.md)** · exact source scope, priority caveats and Lean verification links.
 
 ## Start here: selected audited discoveries · 27 December 2026

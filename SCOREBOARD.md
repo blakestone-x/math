@@ -1,5 +1,11 @@
 # Proof fleet scoreboard
 
+## Observability and rigidity · 27 December 2026
+
+- [Hidden heat](science/hidden-heat/README.md) — Proposed matching two-parameter bounds under exact data equivalence and full visibility at degree three. An exact 14-site pair gives a 13/12 peak ratio. Degree two stays bounded. [Thermal checks](science/hidden-heat/sparse/finite.jsonl).
+- [Unmarked vibration](science/periodic-chains/README.md) — Proposed recovery at prime and semiprime lengths. Separate integer certificate for 743,184 unmarked classes at lengths 5–24. Arbitrary-length uniqueness remains open.
+- [Sphere rigidity](Geometry/Hard-Sphere-Rigidity-20261227/README.md) and [sensor placement](Graph-Theory/Fragile-Power-Domination-20261227/README.md) — Proposed scaling bounds with specified geometric clearance and a polynomial realization theorem in the graph observation model. [Full check log](science/observability-20261227/verification.txt). AI-assisted arguments and finite checks, pending independent review and priority assessment.
+
 ## Two diamonds, rook boards and a five-spin reversal · 26 December 2026
 
 - **[Correction and infinite family](Graph-Theory/Csernak-Soukup-Almost-Stacked-Exact-Tree-Classification-20261226/critical/README.md).** John Fairfax-Ball's October nine-vertex counterexample already refutes the critical Almost Stacked Hypothesis for stacking and clearing. A proposed computer-assisted proof gives $A=B=16\cdot2^j-2<T$ for both goals throughout his two-diamond family with $2j$ subdivisions. [Lean](Graph-Theory/Csernak-Soukup-Almost-Stacked-Exact-Tree-Classification-20261226/critical/Eliminate.lean) checks the arithmetic contradiction for the last restricted failure.
