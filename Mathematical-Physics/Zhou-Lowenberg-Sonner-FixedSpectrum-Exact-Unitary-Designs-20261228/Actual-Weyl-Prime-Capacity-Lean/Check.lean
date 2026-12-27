@@ -1,0 +1,104 @@
+import OrbitalDesign
+
+#check OrbitalDesign.powered_mul
+#print axioms OrbitalDesign.powered_mul
+#check OrbitalDesign.powered_strict_drop
+#print axioms OrbitalDesign.powered_strict_drop
+#check OrbitalDesign.prime_not_dvd_prod
+#print axioms OrbitalDesign.prime_not_dvd_prod
+#check OrbitalDesign.prime_capacity_power
+#print axioms OrbitalDesign.prime_capacity_power
+#check OrbitalDesign.prime_capacity
+#print axioms OrbitalDesign.prime_capacity
+#check OrbitalDesign.finite_factor_lower
+#print axioms OrbitalDesign.finite_factor_lower
+#check OrbitalDesign.geomFactor_self
+#print axioms OrbitalDesign.geomFactor_self
+#check OrbitalDesign.geomFactor_mul
+#print axioms OrbitalDesign.geomFactor_mul
+#check OrbitalDesign.geomFactor_zero_iff
+#print axioms OrbitalDesign.geomFactor_zero_iff
+#check OrbitalDesign.geomFactor_prime_iff
+#print axioms OrbitalDesign.geomFactor_prime_iff
+#check OrbitalDesign.spectralSet_card
+#print axioms OrbitalDesign.spectralSet_card
+#check OrbitalDesign.staircase_zero_iff
+#print axioms OrbitalDesign.staircase_zero_iff
+#check OrbitalDesign.staircase_prime_iff
+#print axioms OrbitalDesign.staircase_prime_iff
+#check OrbitalDesign.staircase_prime_capacity
+#print axioms OrbitalDesign.staircase_prime_capacity
+#check OrbitalDesign.staircase_factor_count
+#print axioms OrbitalDesign.staircase_factor_count
+#check OrbitalDesign.root_order
+#print axioms OrbitalDesign.root_order
+#check OrbitalDesign.root_norm
+#print axioms OrbitalDesign.root_norm
+#check OrbitalDesign.oddPrimes_mem
+#print axioms OrbitalDesign.oddPrimes_mem
+#check OrbitalDesign.odd_prime_divisor
+#print axioms OrbitalDesign.odd_prime_divisor
+#check OrbitalDesign.odd_prime_index
+#print axioms OrbitalDesign.odd_prime_index
+#check OrbitalDesign.qubitSpectrum_norm
+#print axioms OrbitalDesign.qubitSpectrum_norm
+#check OrbitalDesign.qubit_kills_multiple
+#print axioms OrbitalDesign.qubit_kills_multiple
+#check OrbitalDesign.qubit_optimal_family
+#print axioms OrbitalDesign.qubit_optimal_family
+#check OrbitalDesign.qubit_optimal_lower
+#print axioms OrbitalDesign.qubit_optimal_lower
+#check OrbitalDesign.qubit_exact_count
+#print axioms OrbitalDesign.qubit_exact_count
+#check OrbitalDesign.principalSpectrum_norm
+#print axioms OrbitalDesign.principalSpectrum_norm
+#check OrbitalDesign.principalMatrix_vandermonde
+#print axioms OrbitalDesign.principalMatrix_vandermonde
+#check OrbitalDesign.principal_det_iff_collision
+#print axioms OrbitalDesign.principal_det_iff_collision
+#check OrbitalDesign.principal_denominator_nonzero
+#print axioms OrbitalDesign.principal_denominator_nonzero
+#check OrbitalDesign.principal_collision_divisor
+#print axioms OrbitalDesign.principal_collision_divisor
+#check OrbitalDesign.first_ne_last
+#print axioms OrbitalDesign.first_ne_last
+#check OrbitalDesign.balanced_gap
+#print axioms OrbitalDesign.balanced_gap
+#check OrbitalDesign.balanced_shifted_gap
+#print axioms OrbitalDesign.balanced_shifted_gap
+#check OrbitalDesign.balanced_direct_kill
+#print axioms OrbitalDesign.balanced_direct_kill
+#check OrbitalDesign.divisorCandidates_nonempty
+#print axioms OrbitalDesign.divisorCandidates_nonempty
+#check OrbitalDesign.divisorChoice_spec
+#print axioms OrbitalDesign.divisorChoice_spec
+#check OrbitalDesign.divisorChoice_minimal
+#print axioms OrbitalDesign.divisorChoice_minimal
+#check OrbitalDesign.minimal_composite_small
+#print axioms OrbitalDesign.minimal_composite_small
+#check OrbitalDesign.primitiveSet_bound
+#print axioms OrbitalDesign.primitiveSet_bound
+#check OrbitalDesign.selectedFactors_bounds
+#print axioms OrbitalDesign.selectedFactors_bounds
+#check OrbitalDesign.balanced_selected_kill
+#print axioms OrbitalDesign.balanced_selected_kill
+#check OrbitalDesign.staircase_vandermonde_identity
+#print axioms OrbitalDesign.staircase_vandermonde_identity
+#check OrbitalDesign.staircase_vandermonde_ratio
+#print axioms OrbitalDesign.staircase_vandermonde_ratio
+#check OrbitalDesign.arithmetic_weight_sum
+#print axioms OrbitalDesign.arithmetic_weight_sum
+#check OrbitalDesign.staircaseWeight_sum
+#print axioms OrbitalDesign.staircaseWeight_sum
+#check OrbitalDesign.staircaseWeight_antitone
+#print axioms OrbitalDesign.staircaseWeight_antitone
+#check OrbitalDesign.staircaseWeight_positive_sum
+#print axioms OrbitalDesign.staircaseWeight_positive_sum
+#check OrbitalDesign.C_factor
+#print axioms OrbitalDesign.C_factor
+#check OrbitalDesign.staircaseWeight_budget
+#print axioms OrbitalDesign.staircaseWeight_budget
+#check OrbitalDesign.staircaseWeight_shifted
+#print axioms OrbitalDesign.staircaseWeight_shifted
+#check OrbitalDesign.all_order_staircase_lower
+#print axioms OrbitalDesign.all_order_staircase_lower
