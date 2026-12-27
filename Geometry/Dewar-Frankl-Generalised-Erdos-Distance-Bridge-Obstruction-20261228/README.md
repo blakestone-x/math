@@ -1,5 +1,11 @@
 # Generalized Erdős distances and the role of bridges
 
+## Two bridges, longer chains and pinned distances on rows · 27 December 2026
+
+[Results, assumptions and checks](separated-bridges/README.md) · [36-page manuscript](separated-bridges/bridges.pdf) · [Two bridges](separated-bridges/two-bridges.md) · [Longer paths](separated-bridges/long-path.md) · [Pinned rows](separated-bridges/rows-real.md)
+
+The conditional hinge argument now extends to any fixed connected graph with exactly two bridges, including attachments at different vertices. The proposed sharp lower bound is $\Omega_G(n^{v-1}/\log(2n))$. When the contracted tree is a path of $k\ge3$ bridges, a separate conditional argument gives logarithmic exponent $(4k-3)/5$, leaving a gap to $k/2$. An independent row argument allows arbitrary real heights with horizontally dense integer coordinates and polynomial total horizontal span. These drafts leave the unrestricted strong pinned problem and the full graph law open.
+
 ## Three bridges in series · 27 December 2026
 
 [Conditional argument and checks](hinge-transfer/next/README.md) · [Three-edge path](hinge-transfer/next/pathmarks.md) · [Intervening blocks](hinge-transfer/next/three.md) · [Further inverse consequences](hinge-transfer/next/inverse.md)
