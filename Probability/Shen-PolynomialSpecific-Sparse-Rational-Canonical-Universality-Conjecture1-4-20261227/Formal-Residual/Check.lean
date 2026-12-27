@@ -1,0 +1,34 @@
+import ShenResidual
+
+#check ShenResidual.residual_apply
+#print axioms ShenResidual.residual_apply
+#check ShenResidual.powerSum_recurrence
+#print axioms ShenResidual.powerSum_recurrence
+#check ShenResidual.vandermonde_vector_zero
+#print axioms ShenResidual.vandermonde_vector_zero
+#check ShenResidual.residual_power_injective
+#print axioms ShenResidual.residual_power_injective
+#check ShenResidual.packedMap_injective
+#print axioms ShenResidual.packedMap_injective
+#check ShenResidual.restricted_dimension_sum
+#print axioms ShenResidual.restricted_dimension_sum
+#check ShenResidual.restricted_equal_dimension
+#print axioms ShenResidual.restricted_equal_dimension
+#check ShenResidual.conjugate_residual
+#print axioms ShenResidual.conjugate_residual
+#check ShenResidual.conjugate_support
+#print axioms ShenResidual.conjugate_support
+#check ShenResidual.conjugate_same_dimension
+#print axioms ShenResidual.conjugate_same_dimension
+#check ShenResidual.galois_support_inequality
+#print axioms ShenResidual.galois_support_inequality
+#check ShenResidual.slot_kernel_exact
+#print axioms ShenResidual.slot_kernel_exact
+#check ShenResidual.outside_card_bound
+#print axioms ShenResidual.outside_card_bound
+#check ShenResidual.actual_galois_matroid_rank_inequality
+#print axioms ShenResidual.actual_galois_matroid_rank_inequality
+#check ShenResidual.triangular_information_set_zero
+#print axioms ShenResidual.triangular_information_set_zero
+#check ShenResidual.triangular_information_set_injective
+#print axioms ShenResidual.triangular_information_set_injective
