@@ -12,6 +12,10 @@
 
 **New sharp PDE classification:** [Exact all-p commutator interval on every planar polygon, including holes](Analysis/TerElst-Ouhabaz-Polygon-DtN-Exact-Sharp-Commutator-Interval-20261228/), determined by the most reentrant angle; every nonconstant Lipschitz multiplier fails at and outside both endpoints. Dual cold; stronger companion to Problem3, classical kernel/commutator prior credited.
 
+**New full spectral-group classification:** [Every independent directed adjacency support has exact periodic wreath-product Galois group](Number-Theory/Generic-Directed-Adjacency-Full-Periodic-Wreath-Galois-20261228/), including independent cyclic phases, SCCs and arithmetic constants; prior Esterov branch machinery credited, dual cold.
+
+**New planar mathematical-physics theorem:** [Full resonant shrinking inclusion fixed-index spectrum in two dimensions](Analysis/Chesnel-Claeys-Nazarov-Planar-Resonant-Inclusion-Logarithmic-Dipole-Spectral-Threshold-20261228/), logarithmic dipole threshold versus higher power multipoles, rank defect includes non-L² eigenmodes. Two independent audits plus 3D author's complementary review; nonresonant source prior credited, no hardware claim.
+
 **New rigorous inverse-PDE correction and repair:** [One-snapshot unknown-initial Lipschitz obstruction and valid two-snapshot theorem](Analysis/Cristofol-Kawano-Inverse-Heat-One-Snapshot-Obstruction-Two-Snapshot-Repair-20261228/), explicit counterfamily to nonvacuous repair, sharp terminal H² and exact sufficient conditions. Original homogeneous positivity is vacuous; no uniqueness disproof, final publisher text not reviewed; earlier stronger analytic-norm prior credited. Dual cold.
 
 **New structural game theorem:** [Nim with shared pass has exact eventual arithmetic periodicity on every fixed slice](Combinatorial-Games/Morrison-Friedman-Landsberg-Nim-With-Pass-Exact-Fixed-Slice-Periodicity-20261228/), all finite pass counts and heap numbers, exact finite-state bound and 89,372 literal checks. Dual cold, fixed-slice question resolved, unrestricted formula open.

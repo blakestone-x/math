@@ -1,0 +1,5 @@
+# Exact planar resonant shrinking-inclusion spectrum and logarithmic dipoles
+
+Two independent mathematical/source reviews, plus complementary review by the separate 3D parent author (disclosed). In smooth connected planar host/inclusion, fixed contrast κ≠−1, resonance multiplicity includes dipoles that are not whole-space L² eigenfunctions. Dipole eigenvalues vanish as 1/log(1/δ), higher modes as δ^(2l−2), with explicit host-energy/mass Schur constants; exact fixed-index positive/negative limits and rank-defect resolvent law. Nonresonant 2D results asserted in original source §6 are credited, as are ellipse contrast prior and capacity theory. This is an extension beyond 3D, not a second literal source open-problem count or an accepted erratum. No hardware or variable-contrast claim; external priority provisional.
+
+[Proof](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md) · [Complementary review](Complementary-3D-Author-Audit.md) · [3D parent](../Chesnel-Claeys-Nazarov-Resonant-Shrinking-Inclusion-Full-Fixed-Index-Spectrum-20261228/)
