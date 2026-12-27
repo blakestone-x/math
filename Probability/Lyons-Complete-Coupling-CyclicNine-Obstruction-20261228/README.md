@@ -19,3 +19,7 @@ Negative answer to Russell Lyons's explicit 2003 §11 cyclic-group complete-coup
 ## Elementary abelian ternary groups
 
 Complete coupling holds in ranks 0–1, fails for every rank ≥2. [Three-orbit exact certificate](ternary.md), independently strengthened by [direct zero-minor support obstruction and quantitative TV gap](ternary-zero-support.md); all 72 normalized pair-admissible permutations violate rank-four support. Exact pair laws are feasible. [Orbit checker](ternary-orbit-check.js) · [Orbit audit](ternary-orbit-audit.md) · [Zero-support checker](ternary-zero-check.js) · [Zero audit A](ternary-zero-audit-a.md) · [Zero audit B](ternary-zero-audit-b.md).
+
+## Formal finite obstruction and quotient proof
+
+[Three Lean modules, exact Fourier Gram masses, all finite cyclic-nine quotients, fresh independent replay](Formal-CyclicNine/README.md). 67 declarations checked twice, standard axioms only. General determinantal point-process measure interpretation remains prose.
