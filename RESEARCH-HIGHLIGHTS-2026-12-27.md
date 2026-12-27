@@ -8,6 +8,10 @@
 
 **Planar distance records.** [Three follow-up drafts](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/beyond-bridgeless/README.md) give a proposed sharp worst-case collision bound for chains, a stronger dense-family theorem for bridgeless graphs, and the full bridge exponent on dense subsets of fixed arithmetic progressions. The hinge support gap on arbitrary sets is one logarithm. [Proof and scope](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/beyond-bridgeless/operator.pdf) · [Verification](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/beyond-bridgeless/verification.md). Internal review only.
 
+**New graph-specific exact certificate:** [Minimum separating-weight polynomial degree and irreducible component count on complete graphs](Graph-Theory/Pineda-Montoya-EtAl-Separating-Weights-Complete-Graph-Minimum-Degree-20261228/), compressed universal upper, prior symmetric Kalman degree/irreducibility and source difference-vector compression credited. Dual cold; exact sparse case open.
+
+**New algorithmic companion:** [Direct queue-defect frontier DP and stack hardness transfers](Graph-Theory/Bekos-EtAl-Fixed-Order-Defective-Layouts-Frontier-Algorithm-20261228/), prior-derived fixed-order tractability but sharper explicit exponent relative to cited general theorem. Dual cold; no unrestricted recognition claim.
+
 **New named PDE counterexamples:** [Dirichlet-to-Neumann Problems 2, 3 and 5](Analysis/TerElst-Ouhabaz-DtN-Problems2-3-5-Corner-Counterexamples-20261228/), explicit convex constant-complex and real measurable corner obstructions, every p≠2 some Lipschitz domain, and failure of off-diagonal Poisson bound for Laplace. Smooth complex positive results prior-derived; dual cold, priority provisional.
 
 **New exact arithmetic scope:** [Membership of all squarefree-product recurrent triangle slopes](Geometry/Marshall-Steinerberger-Optimal-Lattice-Triangles-Squarefree-Membership-20261228/), finite iff plus all class-base-minimizer ties, source aligned local result credited, no full unrestricted classification. Dual cold.
