@@ -1,0 +1,3 @@
+# Slow colored-noise response of abstract heterogeneous damped oscillators
+
+**Status:** independently internally audited; priority provisional. Exact mathematical counterexample to the inertia-independence extrapolation following Eq 11 in [Tyloo–Jacquod (2021)](https://arxiv.org/abs/2006.16888), together with general leading and second-order response formula and covariance-invariance classification. The proportional-ratio theorem and original numerical observations are not challenged. No real infrastructure configuration, operational advice, or physical failure claim. [Proof](Proof.md) · [audit](Audit.md).

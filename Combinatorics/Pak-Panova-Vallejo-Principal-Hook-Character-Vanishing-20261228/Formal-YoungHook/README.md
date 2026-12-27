@@ -1,0 +1,3 @@
+# Actual Young-diagram hook and rim-removal core
+
+37 standard-only axiom reports passed both author compilation and independent root replay. Mathlib YoungDiagram: infinite beta bead/hole complement, exact hook-card correspondence, closure and no multiples, explicit row-rim-strip removal with exact cardinality and converse. Classical equivalence of row-rim condition to grid border strip, Murnaghan–Nakayama, hook product, and probability asymptotics remain prose. [Module](YoungHook.lean) · [check](Check.lean) · [build](build.sh) · [replay](replay.log). Run `bash build.sh` with pinned built packages or `YOUNG_HOOK_DEPS`.

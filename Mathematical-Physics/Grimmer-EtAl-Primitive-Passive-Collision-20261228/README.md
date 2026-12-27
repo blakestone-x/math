@@ -1,0 +1,3 @@
+# Primitive repeated collisions with passive non-completely-passive ancillas
+
+**Status:** independently internally audited; priority provisional. The stationary catalytic extraction and fixed disjoint swap structure already occur in Sparaciari–Jennings–Oppenheim (2017), credited in full; no first resolution of stationary antifriction is claimed. Distinct proof: explicit all-initial-state quantum convergence and coherence damping for general passive non-completely-passive states, including rank-deficiency/degeneracy, and closed-unitary Cesàro no-go for completely passive states. Abstract mathematical model only, not a self-powered device, experimental or engineering claim. [Proof](Proof.md) · [audit A](Audit-A.md) · [audit B](Audit-B.md).
