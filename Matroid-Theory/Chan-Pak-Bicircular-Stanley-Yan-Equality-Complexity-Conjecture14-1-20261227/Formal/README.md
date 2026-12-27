@@ -1,0 +1,5 @@
+# Actual Stanley–Yan bicircular equality reduction in Lean
+
+In the actual finite labeled multigraph graph model, independently replayed Lean verifies root identification, rooted tree/basis count addition and multiplication, marked loop max-basis ratio, exact Euclidean quotient budget, disjoint graph and two-loop gadget, exact finite source a0,a1,a2 counts and normalized Stanley–Yan defect, and equality if and only if prescribed basis-count ratios agree. 
+
+Fresh combined module/importer replay checked 139 distinct axiom reports, 87 from the exact BicircularPath dependency and 52 new (50 standard-only, two axiom-free); all passed, no new axioms or placeholders. Larcher residue bound, graph contraction closure, external PH/Toda argument and abstract matroid axioms remain prose. This is substantial formalization of the finite equality-reduction core, **not** end-to-end verification of Conj14.1. Exact BicircularPath source copied from the earlier formal packet for standalone pinned build. Public clean-checkout CI remains pending.
