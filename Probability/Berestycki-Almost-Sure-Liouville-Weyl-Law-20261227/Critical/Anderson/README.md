@@ -34,3 +34,7 @@ python3 -B verify.py | diff -u checks.txt -
 ```
 
 [Exact finite checks](verify.py) cover partial sums and crossing projections in sizes two through nine. They provide [algebra checks](checks.txt) only.
+
+## Extreme eigenvalues and self-intersections
+
+[The Edge manuscript](Edge/README.md) proposes a corrected Poisson limit, Gaussian fluctuations of rare wells, sharp tails for the integrated density of states, and exact planar self-intersection probabilities and path laws. The heat kernel application treats critical mixed moments and general positive initial measures. See the [specific handoff](Edge/HANDOFF.md) for verification and follow-up.

@@ -66,3 +66,7 @@ The [transition paper](NearCritical/paper.pdf) treats lattice walks in the squar
 ## Point spectra and white-noise Hamiltonians
 
 The embedded eigenvalue argument led to a separate [additive spectral paper](Critical/Anderson/README.md). On closed surfaces we propose an answer to the joint density question in Bailleul, Dang and Mouzard, smooth factorial densities away from coincidences, a conditional quadratic bound for pairs in small intervals and polynomial nonresonance. The [interval paper](Critical/Anderson/Divisors/README.md) gives a sharp spacing law for differences of sums of eigenvalues.
+
+## Extreme eigenvalues and self-intersections
+
+[The Edge manuscript](Critical/Anderson/Edge/README.md) proposes a corrected Poisson limit, Gaussian fluctuations of rare wells, sharp tails for the integrated density of states, and exact planar self-intersection probabilities and path laws. The heat kernel application treats critical mixed moments and general positive initial measures. See the [specific handoff](Critical/Anderson/Edge/HANDOFF.md) for verification and follow-up.
