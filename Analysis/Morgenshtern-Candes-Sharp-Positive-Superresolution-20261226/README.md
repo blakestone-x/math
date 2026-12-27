@@ -2,6 +2,8 @@
 
 **26 December 2026 · proposed proofs for evaluation**
 
+**27 December 2026** · [Uniform Legendre approximation and sharp subdifferential graph distances](Convex/Monotone/README.md) · [Proof map and continuation](Convex/Monotone/HANDOFF.md) · [Sharp Fitzpatrick and Fenchel–Young bounds](Convex/Monotone/Area/README.md)
+
 [One quotient and one subspace for each Szlenk class](Convex/Odell/Universal/README.md) · [18-page paper](Convex/Odell/Universal/paper.pdf) · [Sharp compact-operator threshold and next questions](Convex/Odell/Universal/HANDOFF.md)
 
 [Odell’s quotient problem and isometric subquotients](Convex/Odell/README.md) · [12-page manuscript](Convex/Odell/paper.pdf) · [Complete Lean counterexample on the specified ordinal](Convex/Odell/formal/README.md)

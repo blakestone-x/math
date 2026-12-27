@@ -4,6 +4,8 @@
 
 [Manuscript, 15 pages](paper.pdf) · [Editable source](paper.tex) · [Formal statement and replay](formal/README.md) · [Prior work](prior.tex) · [Project index](../README.md)
 
+**27 December 2026** · [Uniform Legendre approximation and sharp subdifferential graph distances](Monotone/README.md) · [Proof map and continuation](Monotone/HANDOFF.md) · [Sharp Fitzpatrick and Fenchel–Young bounds](Monotone/Area/README.md)
+
 [Follow-up on Odell’s Problem 4](Odell/README.md) proves the subquotient obstruction and the exact smooth convex approximation dichotomy on spaces of continuous functions over compact metric spaces.
 
 ## What fails in Hilbert space

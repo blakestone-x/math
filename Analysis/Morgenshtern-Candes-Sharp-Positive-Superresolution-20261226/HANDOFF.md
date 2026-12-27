@@ -1,5 +1,7 @@
 # Research checkpoint · 26 December 2026
 
+**27 December 2026** · [Uniform Legendre approximation and sharp subdifferential graph distances](Convex/Monotone/README.md) · [Proof map and continuation](Convex/Monotone/HANDOFF.md) · [Sharp Fitzpatrick and Fenchel–Young bounds](Convex/Monotone/Area/README.md)
+
 The [new arbitrary-density analytic proof](Moments/Rio/Whitney/analytic-all.tex) controls the Hessian of small coordinates. The [Banach-valued reduction](Moments/Rio/Whitney/coordinates.tex) identifies precisely the local approximation step left at higher orders. To extend beyond Hilbert space and even-power sequence spaces, test first whether disjoint separable blocks suffice, as suggested in the [audit](Moments/Rio/Whitney/reviews/analytic-all-check.md).
 
 [One quotient and one subspace for each Szlenk class](Convex/Odell/Universal/README.md) · [18-page paper](Convex/Odell/Universal/paper.pdf) · [Sharp compact-operator threshold and next questions](Convex/Odell/Universal/HANDOFF.md)
