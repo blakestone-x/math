@@ -1,5 +1,7 @@
 # Selected research highlights — 27 December 2026 UTC
 
+- **Dedekind eta extreme value as one Brownian path:** exact positive local-time representation addressing the literal functional alternative of Polson–Sokolov OP31.1; two cold audits; naturalness and priority provisional, classical transform credited. [Proof and audits](Probability/Polson-Sokolov-Dedekind-Eta-Brownian-Functional-20261228/README.md)
+
 ## Selected high-value results for review
 
 **New:** [Hespanha switched L² gain: exact boundary discontinuity and finite-valued universal convexity counterexample](Applied-Mathematics/Hespanha-Switched-L2-Gain-Regularity-Question4-1-20261228/) even uniformly stable and individually minimal modes. [Sharp Θ(n/log n) worst cocomparability bend order on height-two posets](Geometry/Antic-Cocomparability-Bend-Number-CoBipartite-20261228/), full poset upper still open.
