@@ -11,3 +11,7 @@
 ## Conjectures 3 and 4: both false
 
 [Exact fixed nine-vertex counterexample](Conjectures-3-4-Nine-Vertex-Counterexample.md), every sufficiently large global optimal filling omits a genuine central junction. Six required off-junction disks cover the entire central maximal disk, so occupying it would waste a disk and admit strict area improvement. [Audit A](Junction-Audit-A.md) · [Audit B](Junction-Audit-B.md). Correct source all-filling definition distinguished from maximality; global optima automatically all-filling by replacement. Hole-free nonconvex counterexample, not a convex-only statement. [Illustration](junction-counterexample.svg) shows the exact-coordinate construction.
+
+## All dimensions: convex polytopes
+
+[Sharp global Zador deficit and all optimal center allocations](All-Convex-Polytopes-Exact-Zador-Law.md). Uncovered volume scales as \(N^{-2/(d-1)}\) with explicit weighted medial-sheet coefficient; classical quantization and Phillips's dissertation special cases credited. For a three-dimensional cube the asymptotic uncovered volume fraction is \(320/(9\sqrt3 N)\). [Audit A](All-Convex-Polytopes-Audit-A.md) · [Audit B](All-Convex-Polytopes-Audit-B.md). No microscopic lattice crystallization claim.
