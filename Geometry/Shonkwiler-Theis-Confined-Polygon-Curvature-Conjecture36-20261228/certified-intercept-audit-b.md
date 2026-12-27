@@ -1,0 +1,25 @@
+# Independent cold numerical review: ST certified radius-one curvature intercept
+
+Exact companion the exact reviewed manuscript, 9218 UTF-8 bytes SHA256 7286fd24369fa9775acd17103910f3ff14ad2d7d9ff7ce53a2094df389873e65. Exact checker the exact reviewed manuscript, 2764 bytes SHA256 2fda5077f8a20290e38e15d7560ef63d2604f36a1424d6b60be7e3fe10a6bfe5. Independent mathematical and exact arithmetic PASS, no external acceptance or formal verification. Parent exact analytic theorem separately independently PASS.
+
+## Replay
+
+Read exact checker bytes, executed function cert() in independent V8 isolate (only final console.log replaced by return to collect machine output, all checker code unchanged). Actual output:
+{"N":150,"H":64,"weightSum":0.9999999999999865,"partialIntercept":0.4587977206202041,"tailBound":0.0030162954489121,"bH2":0.004954201970965865,"rows":150}
+No thrown error; all root sign, disjoint interval, weight margin, mass and final scaled-integer assertions satisfied.
+
+## Independent reconstruction
+
+1. Main exact intercept b=5A−q−2E−2D−2C. Set r=1−sz,t=1−sw, A projection L(s,z)=z+s(1−z²)/2. φ(r)=√2cos(qsz), u(r)=q(2sz−1)sin(qsz)/√2. Angular Legendre expansion k=q+Σc_l P_l(A)P_l(D) gives A nonconstant 2q²∫s² f²; C nonconstant q³∫s² gf, its constant zero by u⊥φ; D nonconstant q²∫s P_l(s/2)f. E=q∫sin(qt)[π−2arcsin(t/2)]dt=2q−J by integration by parts. Thus exact formula (A), including all signs and factors, verified. Constant sum −2q+2J. No angular approximation other than certified series truncation.
+
+2. Direct Bernstein primary source Magomed-Kasumov et al. 2024 Eq2.15 https://www.mathnet.ru/php/archive.phtml?jrnid=sm&option_lang=eng&paperid=9891&wshow=paper explicitly gives the bound used; classical Szegő Eq7.3.8 independently found. Since 1−L≥(1−z)^2/2 and 1+L≥1, |P_l(L)|≤l^−1/2 (1−z)^−1/2. Thus |f|,|g|≤2/√l, |P_l(s/2)|≤1/√l. Absolute bracket bound q²[40/3+8q/3+2]/l<50/l. Positive c_h telescopes to q b_H² in tail, l≥2H+1=129. Exact tail bound verified, no cancellation needed.
+
+3. Polynomial degrees. f integrand degree≤l+20 in s, ≤2l+20 in z. g adds at most 1 to sin degree21, so ≤l+22 and ≤2l+22. Highest product s² f g degree≤2l+44=298 for l=127; s²f² degree≤296; s P_l(s/2)f≤275. J polynomial degree80. Rule N=150 exact through299 covers all. Alternating trig errors less than 10^−15 uniformly q<1.6, binomial tail less than (4/3)4^−31. Positive quadrature product weights sum1, bounded actual trigonometric factors and Legendre≤1; total substitution error much less than 10^−12.
+
+4. Fixed-point arithmetic. Exact rational centers proposed by floating Newton, but verified independently with signs at center±10^-14. Legendre recurrence rounding ≤3/S per step, propagation ≤3 times previous maximal error, hence total <2·3^150/S<10^-27. Bracket signs magnitude exceed 10^-25, and disjoint intervals inside (−1,1) account for all 150 simple polynomial roots. Scaled node error≤5·10^-15. Exact [0,1] weight=(1−z²)/(150² P149(z)²), from derivative identity at root. At center certified numerator>0.00025, absolute P149>0.008; Markov derivative≤149² implies relative P change<2.8·10^-8, numerator relative<8.1·10^-11; relative weight error<10^-7 including rounding. Denominator actually ≥1.44 at center, so fixed-point division stable. Product weights relative errors≤3.1·10^-7.
+
+5. Error accounting. Sum sup bounds for three integrands excluding q²c_h ≤10+2q+2<16. Each coordinate derivative bounded generously by 10^6 (Legendre first derivative≤127², L derivatives ≤1 and ≤1/2, trig and simple polynomial factors bounded; at most two Legendre factors). Node displacement per coordinate ≤5·10^-15 gives aggregate error ≤3·5·10^-15·10^6 times q²Σc_h<4. Weight error bound <16·4·3.1·10^-7<2·10^-5. J term bounded and smooth, contributes <5·10^-7. Other scaled integer operations on magnitudes uniformly bounded; recurrence forward error tiny (<10^-27), only bounded multiplications and normalized weighted summations after recurrence, roughly <10^7 operations, bounds safely below 10^-20. For explicit independent verification of q, evaluated Machin q=8 arctan(1/5)−2 arctan(1/239) with 80,30 terms respectively at scale 10^100. Integer result 15707963267948966192313216916397514420985846996875529104874722961539082031431044993140174126710585356, difference from checker q is 29104874722961539082031431044993140174126710585356 scaled units (<10^51). Alternating remainder plus scale-truncation <1000/S. Thus q decimal error <10^-49 independently established. Overall <10^-4 safety allowance more than adequate.
+
+6. Final strict inequalities: checker partial between .4587 and .4589 with error <.0001; tail bound .0030162954489 has >8e-5 margin to .0031, recurrence arithmetic negligible. Therefore .4555<b<.4621 rigorously. Published source Conj36 explicitly b≈.46742 and §8 requests analytic description; this certified interval excludes fitted numerical value but does not refute intended two-term expansion, and no five-decimal precision is claimed.
+
+**Disposition:** exact numerical companion PASS. No edits to either input, no public activity.
