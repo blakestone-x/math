@@ -1,5 +1,7 @@
 # 27 December 2026 · Pointwise order
 
+**27 December 2026** · [Octahedrality and the Daugavet property in free Banach lattices](Daugavet/README.md). Proposed answers to Questions 5.1, 5.3 and 5.4 of Dantas and coauthors, [classifications](Daugavet/paper.pdf) and [the cube counterexample in Lean](Daugavet/formal/README.md).
+
 Start with [the paper](paper.pdf), [formal proof and replay](formal/README.md) and [review of related results](reviews/rs-ramsey-review.md). Build with `latexmk -pdf -halt-on-error paper.tex`. This checkpoint proposes negative answers to Rondoš–Sobota Question 4.6 and the Brech–Koszmider power set question. The former has a complete formal witness. The latter, the stronger separable range theorems, and the original ordinal witness have written proofs.
 
 ## Subsequent results on 27 December

@@ -2,6 +2,8 @@
 
 **26 December 2026 · proposed proofs for evaluation**
 
+**27 December 2026** · [Octahedrality and the Daugavet property in free Banach lattices](Convex/Odell/Complex/Positive/Daugavet/README.md). Proposed answers to Questions 5.1, 5.3 and 5.4 of Dantas and coauthors, [classifications](Convex/Odell/Complex/Positive/Daugavet/paper.pdf) and [the cube counterexample in Lean](Convex/Odell/Complex/Positive/Daugavet/formal/README.md).
+
 **27 December 2026** · [Positive extension operators, complemented copies and strict inclusions in free Banach lattices](Convex/Odell/Complex/Positive/README.md). [New Theorems 11–22](Convex/Odell/Complex/Positive/paper.pdf#page=10) with [two quotient proofs](Convex/Odell/Complex/Positive/HANDOFF.md).
 
 **27 December 2026** · [Analytic completeness on smooth complex planes](Convex/Odell/Complex/Derivatives/../paper.pdf) · [Comparison with prior work](Convex/Odell/Complex/Derivatives/../reviews/analytic-complex-priority.md) · [Cantor–Bendixson derivatives preserve exact subquotients](Convex/Odell/Complex/Derivatives/README.md) · [Successor ordinals and equivalent norms](Convex/Odell/Complex/Derivatives/paper.pdf)

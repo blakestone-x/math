@@ -2,6 +2,8 @@
 
 **27 December 2026 · proposed solutions, with a formal counterexample to Question 4.6**
 
+**27 December 2026** · [Octahedrality and the Daugavet property in free Banach lattices](Daugavet/README.md). Proposed answers to Questions 5.1, 5.3 and 5.4 of Dantas and coauthors, [classifications](Daugavet/paper.pdf) and [the cube counterexample in Lean](Daugavet/formal/README.md).
+
 [Manuscript](paper.pdf) · [Source](paper.tex) · [Complete Lean example](formal/README.md) · [Independent reports](reviews) · [Research handoff](HANDOFF.md) · [Related subquotient work](../README.md)
 
 **Expanded 27 December.** The [positive extension theorem](rs-antichain.tex) strengthens the Boolean example. Every infinite zero-dimensional compact S has a same-weight zero-dimensional compact extension with a positive unital isometric extension operator and a countable union of antichains of clopens. Separability passes to the extension. In particular the bounded sequences can be positively 1-complemented there even though no lattice copy exists. The [star construction](rs-stars.tex) shows that the full chain bounds alone cannot characterize positive embeddings.

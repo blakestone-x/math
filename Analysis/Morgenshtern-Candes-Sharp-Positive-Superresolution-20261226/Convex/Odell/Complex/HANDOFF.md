@@ -1,5 +1,7 @@
 # Complex isometric subquotients · 27 December 2026
 
+**27 December 2026** · [Octahedrality and the Daugavet property in free Banach lattices](Positive/Daugavet/README.md). Proposed answers to Questions 5.1, 5.3 and 5.4 of Dantas and coauthors, [classifications](Positive/Daugavet/paper.pdf) and [the cube counterexample in Lean](Positive/Daugavet/formal/README.md).
+
 **27 December 2026** · [Positive extension operators, complemented copies and strict inclusions in free Banach lattices](Positive/README.md). [New Theorems 11–22](Positive/paper.pdf#page=10) with [two quotient proofs](Positive/HANDOFF.md).
 
 **27 December 2026** · [Analytic completeness on smooth complex planes](Derivatives/../paper.pdf) · [Comparison with prior work](Derivatives/../reviews/analytic-complex-priority.md) · [Cantor–Bendixson derivatives preserve exact subquotients](Derivatives/README.md) · [Successor ordinals and equivalent norms](Derivatives/paper.pdf)
