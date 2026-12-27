@@ -1,0 +1,5 @@
+# Actual arbitrary-dimensional arithmetic recovery core in Lean
+
+Arbitrary-depth signed digit uniqueness, exact rank-one product sign reconstruction, canonical monomial indexing, quantitative rounded approximation, eventual ellipticity and genuine low-shell cardinality two over unbounded integers. The inhomogeneous binary norm completion identity and injectivity are also checked. `recovery_scaled_low_shell` is an actual theorem with explicit approximation and size assumptions. Determinant normalization in arbitrary dimension, ideal-divisor estimates, infinite Epstein convergence and variational infimum remain prose. Pinned Lean/Mathlib, author and independent fresh local replay EXIT0, 48 printed standard-or-fewer reports per proof/importer; no placeholders/custom axioms. Public fresh checkout CI not yet demonstrated. Set `HIERARCHICAL_SHELL_DEPS` and `LEAN_BIN` per build script.
+
+[Proof](HierarchicalShell.lean) · [Check](Check.lean) · [Replay](replay.log) · [Full prose theorem](../All-Dimensions-Arithmetic-Convergence-and-Infimum.md).

@@ -11,3 +11,5 @@
 ## Analytic continuation (separate source question)
 
 [Exact natural-boundary dichotomy for every fundamental-discriminant primitive binary form](Fundamental-Binary-Forms-Natural-Boundary.md). For integer k≥3, no global meromorphic continuation or conventional global reflection identity, with the entire imaginary axis a natural boundary; k=1,2 globally meromorphic. Kurokawa's individual Hecke Hadamard products and determinant extraction are direct prior; distinct extension is common split-prime zeros for the nonmultiplicative class Fourier sum. Nonmaximal-order discriminants not yet included. [Audit A](Natural-Boundary-Audit-A.md) · [Audit B](Natural-Boundary-Audit-B.md).
+
+[Actual arbitrary-dimensional Lean hierarchical shell arithmetic](Formal-HierarchicalShell/), separately replayed: rank-one signs, packed digits, quantitative recovery ellipticity and low-shell cardinality two. Determinant normalization and infinite series remain prose.
