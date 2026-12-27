@@ -1,4 +1,4 @@
-import CylinderDomatic
+import CylinderDomaticCompose
 
 #check CylinderETD.shift_sum
 #print axioms CylinderETD.shift_sum
@@ -244,3 +244,114 @@ import CylinderDomatic
 #print axioms CylinderDomatic.seam_m7pair56_6
 #check CylinderDomatic.seam_m7pair67_7
 #print axioms CylinderDomatic.seam_m7pair67_7
+
+#check CylinderDomatic.stackColor_top
+#print axioms CylinderDomatic.stackColor_top
+#check CylinderDomatic.stackColor_bottom
+#print axioms CylinderDomatic.stackColor_bottom
+#check CylinderDomatic.inTop_neighbors
+#print axioms CylinderDomatic.inTop_neighbors
+#check CylinderDomatic.inBottom_neighbors
+#print axioms CylinderDomatic.inBottom_neighbors
+#check CylinderDomatic.coupon_stack
+#print axioms CylinderDomatic.coupon_stack
+#check CylinderDomatic.coupon_iff_columns
+#print axioms CylinderDomatic.coupon_iff_columns
+#check CylinderDomatic.val_succ
+#print axioms CylinderDomatic.val_succ
+#check CylinderDomatic.val_pred
+#print axioms CylinderDomatic.val_pred
+#check CylinderDomatic.join_col
+#print axioms CylinderDomatic.join_col
+#check CylinderDomatic.shared_col_zero
+#print axioms CylinderDomatic.shared_col_zero
+#check CylinderDomatic.shared_col_one
+#print axioms CylinderDomatic.shared_col_one
+#check CylinderDomatic.coupon_join
+#print axioms CylinderDomatic.coupon_join
+#check CylinderDomatic.join_front
+#print axioms CylinderDomatic.join_front
+#check CylinderDomatic.full3_same_third
+#print axioms CylinderDomatic.full3_same_third
+#check CylinderDomatic.boundary_swap
+#print axioms CylinderDomatic.boundary_swap
+#check CylinderDomatic.boundary_equal_if_not_four_dvd
+#print axioms CylinderDomatic.boundary_equal_if_not_four_dvd
+#check CylinderDomatic.full3_sum_zero
+#print axioms CylinderDomatic.full3_sum_zero
+#check CylinderDomatic.height3_period_three
+#print axioms CylinderDomatic.height3_period_three
+#check CylinderDomatic.period_three_dvd
+#print axioms CylinderDomatic.period_three_dvd
+#check CylinderDomatic.height3_three_or_four
+#print axioms CylinderDomatic.height3_three_or_four
+#check CylinderDomatic.coupon_height3
+#print axioms CylinderDomatic.coupon_height3
+#check CylinderDomatic.actual_height3_necessary
+#print axioms CylinderDomatic.actual_height3_necessary
+#check CylinderDomatic.coupon_height2
+#print axioms CylinderDomatic.coupon_height2
+#check CylinderDomatic.full3_ind
+#print axioms CylinderDomatic.full3_ind
+#check CylinderDomatic.actual_height2_necessary
+#print axioms CylinderDomatic.actual_height2_necessary
+#check CylinderDomatic.coupon_exists_of
+#print axioms CylinderDomatic.coupon_exists_of
+#check CylinderDomatic.color3_neighbors
+#print axioms CylinderDomatic.color3_neighbors
+#check CylinderDomatic.universal_three
+#print axioms CylinderDomatic.universal_three
+#check CylinderDomatic.word4_pair
+#print axioms CylinderDomatic.word4_pair
+#check CylinderDomatic.word4Flip_pair
+#print axioms CylinderDomatic.word4Flip_pair
+#check CylinderDomatic.word4_complement
+#print axioms CylinderDomatic.word4_complement
+#check CylinderDomatic.odd_color_four
+#print axioms CylinderDomatic.odd_color_four
+#check CylinderDomatic.with_front_of
+#print axioms CylinderDomatic.with_front_of
+#check CylinderDomatic.with_front_same
+#print axioms CylinderDomatic.with_front_same
+#check CylinderDomatic.with_front_coupon
+#print axioms CylinderDomatic.with_front_coupon
+#check CylinderDomatic.append_front
+#print axioms CylinderDomatic.append_front
+#check CylinderDomatic.front_multiple
+#print axioms CylinderDomatic.front_multiple
+#check CylinderDomatic.front_semigroup
+#print axioms CylinderDomatic.front_semigroup
+#check CylinderDomatic.stack_exists
+#print axioms CylinderDomatic.stack_exists
+#check CylinderDomatic.width4_semigroup
+#print axioms CylinderDomatic.width4_semigroup
+#check CylinderDomatic.height4_exists
+#print axioms CylinderDomatic.height4_exists
+#check CylinderDomatic.width5_56
+#print axioms CylinderDomatic.width5_56
+#check CylinderDomatic.width5_67
+#print axioms CylinderDomatic.width5_67
+#check CylinderDomatic.width7_56
+#print axioms CylinderDomatic.width7_56
+#check CylinderDomatic.width7_67
+#print axioms CylinderDomatic.width7_67
+#check CylinderDomatic.odd_template_widths
+#print axioms CylinderDomatic.odd_template_widths
+#check CylinderDomatic.height5_exists
+#print axioms CylinderDomatic.height5_exists
+#check CylinderDomatic.height7_exists
+#print axioms CylinderDomatic.height7_exists
+#check CylinderDomatic.height6_exists
+#print axioms CylinderDomatic.height6_exists
+#check CylinderDomatic.tall_exists
+#print axioms CylinderDomatic.tall_exists
+#check CylinderDomatic.coupon_classification
+#print axioms CylinderDomatic.coupon_classification
+#check CylinderDomatic.totalCoupon_upper
+#print axioms CylinderDomatic.totalCoupon_upper
+#check CylinderDomatic.totalCoupon_two
+#print axioms CylinderDomatic.totalCoupon_two
+#check CylinderDomatic.exact_three_coupons
+#print axioms CylinderDomatic.exact_three_coupons
+#check CylinderDomatic.total_domatic_exact
+#print axioms CylinderDomatic.total_domatic_exact

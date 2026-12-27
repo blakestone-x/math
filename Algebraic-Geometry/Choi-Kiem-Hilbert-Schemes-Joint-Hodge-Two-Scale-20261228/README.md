@@ -5,3 +5,5 @@ The Hodge-weighted total degree converges after square-root-size scaling to a lo
 The requested P² and P¹×P¹ examples from Choi–Kiem Remark 5.3 already follow from Bringmann–Dousse's 2014 colored-crank theorem; their priority is explicitly credited. The broader joint Hodge/odd-cohomology/secondary scale result is distinct provisionally; no named first-resolution claim.
 
 [Proof](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md) · [Source](https://arxiv.org/abs/2601.08369). Two independent internal audits, no external priority guarantee.
+
+**Individual coefficient extension:** [uniform full joint Hodge local limit](Uniform-Joint-Hodge-Local-Limit/README.md), exact lattice factors for all four parity and fluctuation regimes. Two cold audits passed.

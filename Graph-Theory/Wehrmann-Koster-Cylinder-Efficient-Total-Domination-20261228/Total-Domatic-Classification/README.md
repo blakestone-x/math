@@ -4,4 +4,4 @@ The total domatic number is 2 exactly for height 2 with circumference not divisi
 
 [Proof](Proof.md) · [Structural supplement](Structural-Exclusions.md) · [Exact checker](checker.js) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md)
 
-[Lean verification](../Actual-Path-Cycle-ETD-Lean/README.md): actual height-four width-four and width-eight three-color coupon impossibility, all sixteen finite template assertions, and ordered seam equalities passed fresh independent kernel/compiler replay. All-size classification additionally uses the written gluing and small-height arguments.
+[Full Lean verification](../Actual-Path-Cycle-ETD-Lean/README.md): the actual all-size total-domatic greatest-color theorem, including construction, necessity, seam composition and all-width semigroup coverage, passed fresh independent kernel/compiler replay. The combined ETD and total-domatic package has 176 distinct checked reports and only standard axioms.

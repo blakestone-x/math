@@ -5,3 +5,5 @@ For the same scalar reversible diffusion with gap 1/2, an explicit n-dimensional
 The construction uses a Cayley transform of a finite unilateral shift, rank-one noise, an exact projection and Gaussian chaos domain identities. Finite-dimensional examples n=2,3 and standard OU spectrum/propagator theory are credited. A dimension-dependent linear upper bound also holds for the strong Gaussian projection class.
 
 [Complete proof](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md) · [Original question](https://arxiv.org/abs/2402.05041). Two independent internal audits; priority provisional. No sampler speed, hardware or empirical claim.
+
+**Sharp theorem:** [exact cotangent dimension-dependent ceiling and equality rigidity](Exact-Cotangent-Dimensional-Optimum/README.md). The former O(n) upper bound is now improved to exact optimum cot(π/(2n)), attained at each n; extremal drift classified, scalar projection unique up to sign. Two cold mathematical audits passed.

@@ -22,3 +22,10 @@ Final `actualCylinder_ETD_classification` has precisely m≥2, n≥3, k≥1, and
 - build.sh: eb80e72f94a03c081e198cf67125eeaf8e45c7d56e26c43f5f438fccb5d2e200
 
 Actual graph coupon-coloring impossibility at height 4 widths 4,8 and all 16 positive finite templates with their seams are checked; arbitrary composition, height 2/3 full rules and injective chromatic remain written proofs. No public CI claimed.
+
+
+## Independent complete four-module replay
+
+27 December 2026, 20:44 UTC. Fresh pinned build of all four modules plus standalone importer passed EXIT0, no warnings/errors. 352 axiom reports, 176 distinct (64 ETD and 112 total-domatic), standard axioms only. No sorry/admit/native_decide/custom axiom. New exact SHA256: CylinderDomaticCompose.lean 3924a838e6180d50795d00375197ea0e0bbe9dd13bbbcf9e091ac652fb47f056; Check.lean 2311de655770739fd83bd3e70d45ef2cc35d409a857db814e935f82564ad8026; build.sh a1982b66c856bc28e35a6f0f96a992ae3ccde8472ad869c1041a5df2be0c31f2. The earlier three exact sources unchanged.
+
+The actual graph theorem `CylinderDomatic.total_domatic_exact` is the greatest k for which the canonical graph has a Fin k coupon coloring. This gives total-domatic number 2 in the three exceptional classes and 3 otherwise, every m≥2,n≥3. Full ETD classification remains checked. Injective chromatic theorem remains a written proof, not part of this formal verification.
