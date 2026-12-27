@@ -1,0 +1,5 @@
+# Actual positive real directed separating weights exactly characterize strong connectivity (Lean)
+
+Independent root replay of seven exact modules and standalone importer with Lean 4.30.0-rc1, all nine dependency pins checked. 156 local declarations (153 standard axioms only; 3 fewer). No warning, error, sorry, admit, unsafe or new axiom. The actual integer polynomial detects S1–S3 for numerical weights, is nonzero iff strong, and its real nonvanishing locus is open dense, with a separating weighting in every nonempty coordinate box. Thus positive real separating weights exist iff the finite nonempty loopless support is strongly connected. The spectral conditions are on actual complex receiving-Laplacian eigenvectors. The graph-specific degree, measure-zero formulation and full spectral Galois classification remain written proofs, not part of this Lean package. No external peer review or priority assertion.
+
+[Exact real theorem](DirectedGenericity.lean) · [Integer certificate](DirectedCertificate.lean) · [Standalone theorem/axiom importer](Check.lean) · [Root replay receipt](Root-Replay.md) · [Build](build.sh)
