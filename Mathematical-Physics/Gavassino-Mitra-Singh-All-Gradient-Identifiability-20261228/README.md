@@ -1,0 +1,5 @@
+# Exact all-gradient identifiability threshold in gapless kinetic hydrodynamics
+
+In the actual Gavassino–Mitra–Singh fixed-temperature massless conservative relaxation model, every formal hydrodynamic gradient coefficient determines the relaxation law when relaxation time grows at most quadratically with energy. Above quadratic growth, explicit strictly increasing schedules at the same temperature have identical coefficients at every order but different causal response and actual density propagation/MSD. In the determinate regime positive Gaussian relaxation quadrature matches increasing gradient orders and converges uniformly for bounded histories and all real frequencies, and to true finite-horizon flight trajectories. Classical generalized-gamma moment thresholds and quadrature credited; this is a source-specific application, not a numbered conjecture claim, experiment or hardware validation. Two independent mathematical/source audits passed; external peer review and priority provisional.
+
+[Proof](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md)

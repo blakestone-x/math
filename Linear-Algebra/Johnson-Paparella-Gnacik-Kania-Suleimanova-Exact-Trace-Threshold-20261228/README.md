@@ -5,3 +5,5 @@ Every even-dimensional normalized list with one positive eigenvalue 1, remaining
 [Proof](Proof.md) · [Source editorial](Source-Editorial.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md) · [Audit C](Audit-C.md)
 
 **Further odd-order classification:** [sharp balanced-frame inequality and exact two-outlier families at every trace](Odd-Two-Outlier-Classification/README.md). This improves the trace-only result for restricted spectral families and supplies new necessary constraints; individual arbitrary odd spectra remain unclassified. Two cold audited, priority provisional due to unavailable 2025 full text.
+
+**Lean scope:** [52 actual finite-matrix declarations](Actual-Finite-Matrix-Core-Lean/README.md) check majorization, Fourier diagonal estimate, even/odd block matrix operations, rank-one odd obstruction and boundary witnesses. Complete real Schur–Horn and Fourier orthonormality existence remain classical written proof; not a fully formalized inverse-eigenvalue theorem.
