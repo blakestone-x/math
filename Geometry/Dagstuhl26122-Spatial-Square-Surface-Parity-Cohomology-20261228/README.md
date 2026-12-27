@@ -1,0 +1,3 @@
+# Square-surface parity via direction cohomology
+
+**Status:** independently internally audited, priority provisional. Abstract squarewise rigid closed surface with possible spatial overlaps: genus zero in any ambient dimension and genus one in R³, separate parity for each direction pair; all genera (including nonorientable) for characteristic-two residue direction-coordinate frame, especially rational unit directions in R³. Embedded genus≤2 parity follows from prior orthogonality theorems and is explicitly credited, not novel. Unrestricted real higher-genus immersed/embedded parity remains open. [Proof](Proof.md) · [audit A](Audit-A.md) · [audit B](Audit-B.md).

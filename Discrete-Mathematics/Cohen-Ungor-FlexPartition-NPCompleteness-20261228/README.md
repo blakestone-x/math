@@ -8,4 +8,8 @@
 
 ## Formal verification: actual indexed-list reduction
 
-[Lean package](Formal-Indexed-List/README.md) proves the actual positive odd list reduction from arbitrary positive integer input, signed binary buffer, all anchor deletions and equivalence. Independent clean replay: 86 distinct declarations, 172 standard/fewer axiom reports, no warnings/errors or placeholders. The distinct-value strengthening is still prose; polynomial bit complexity and complexity-class statements also prose.
+[Lean package](Formal-Indexed-List/README.md) proves the actual positive odd list reduction from arbitrary positive integer input, signed binary buffer, all anchor deletions and equivalence. Independent clean replay: 86 distinct declarations, 172 standard/fewer axiom reports, no warnings/errors or placeholders. The distinct-value strengthening is now verified as the separate integrated Lean package below; polynomial bit complexity and complexity-class statements remain prose.
+
+## Formal verification: literal distinct positive odd integer sets
+
+[Actual Finset theorem and integrated rebuild](Formal-Distinct-Set/README.md): `full_distinct_set_theorem`, `full_distinct_list_input`. The full mathematical reduction including distinctness, four-term deletion-robust binary buffers and anchors is checked independently. 202 named declarations including the prior list dependency, 404 standard/fewer reports, zero warnings/errors or placeholders. Explicit deterministic greedy implementation, bit complexity and NP-completeness remain prose.

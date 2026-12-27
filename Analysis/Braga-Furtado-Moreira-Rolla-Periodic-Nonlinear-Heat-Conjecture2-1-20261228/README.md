@@ -1,0 +1,3 @@
+# Braga–Furtado–Moreira–Rolla Conjecture 2.1: nonlinear periodic heat asymptotics
+
+**Status:** internally independently audited proof under explicitly quantified sufficiently small signed Schwartz data in the stated L1+H2+C^{2+γ} norm, external priority provisional. All analytic strictly irrelevant perturbations in source weighted degree, including genuinely nonlinear dependence on second derivative, global well-posedness in constructed class and harmonic-mean Gaussian limit with exact weighted amplitude. No marginal or relevant perturbation classification, no large-data claim for this fully nonlinear theorem. [Proof](Proof.md) · [audit A](Audit-A.md) · [audit B](Audit-B.md).
