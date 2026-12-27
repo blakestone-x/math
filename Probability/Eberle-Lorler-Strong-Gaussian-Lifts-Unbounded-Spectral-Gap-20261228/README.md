@@ -11,3 +11,5 @@ The construction uses a Cayley transform of a finite unilateral shift, rank-one 
 **Structured chain companion:** [serial generalized Langevin all-order coalesced poles](Serial-GLE-Coalesced-Poles/README.md) has increasing asymptotic rate and worsening actual relaxation simultaneously, both of order √n. Classical inverse Jacobi theory explicitly credited.
 
 **New exact spectral connection:** [finite Laguerre–Wishart singular spectrum and Airy relaxation cutoff](Laguerre-Wishart-Airy-Relaxation/README.md). Full deterministic matrix singular spectrum equals random-matrix tail compression, yielding exact genuine relaxation center π and n^(−2/3) window for the cotangent-optimal family. Classical Laguerre/soft-edge theory credited; two cold mathematical audits passed.
+
+**Every feasible dimension pair:** [exact cotangent attainment for all n≥2m](All-Feasible-Base-Dimensions/README.md) and necessary feasibility, with full multivariate strong domain equality. Induced base only, not arbitrary prescribed matrix.
