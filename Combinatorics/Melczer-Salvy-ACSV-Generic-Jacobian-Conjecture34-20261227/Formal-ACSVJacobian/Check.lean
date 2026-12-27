@@ -1,0 +1,30 @@
+import ACSVJacobian
+
+#check ACSVJacobian.product_expansion
+#print axioms ACSVJacobian.product_expansion
+#check ACSVJacobian.zero_scale_row
+#print axioms ACSVJacobian.zero_scale_row
+#check ACSVJacobian.zero_scale_product_not_surjective
+#print axioms ACSVJacobian.zero_scale_product_not_surjective
+#check ACSVJacobian.axis_product_witness
+#print axioms ACSVJacobian.axis_product_witness
+#check ACSVJacobian.saturated_elimination
+#print axioms ACSVJacobian.saturated_elimination
+#check ACSVJacobian.reducedRelation_iff
+#print axioms ACSVJacobian.reducedRelation_iff
+#check ACSVJacobian.saturated_rank_defect_iff
+#print axioms ACSVJacobian.saturated_rank_defect_iff
+#check ACSVJacobian.torus_product_differential
+#print axioms ACSVJacobian.torus_product_differential
+#check ACSVJacobian.torus_product_zero_iff
+#print axioms ACSVJacobian.torus_product_zero_iff
+#check ACSVJacobian.augmented_projection_rank_defect_iff
+#print axioms ACSVJacobian.augmented_projection_rank_defect_iff
+#check ACSVJacobian.actual_axis_solution
+#print axioms ACSVJacobian.actual_axis_solution
+#check ACSVJacobian.affine_critical_exact
+#print axioms ACSVJacobian.affine_critical_exact
+#check ACSVJacobian.affine_axis_root
+#print axioms ACSVJacobian.affine_axis_root
+#check ACSVJacobian.affine_literal_counterexample
+#print axioms ACSVJacobian.affine_literal_counterexample

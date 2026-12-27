@@ -1,0 +1,3 @@
+# Absolutely continuous fin-column energy coercivity
+
+Root fresh pinned Lean 4.30.0-rc1 proof module and independent importer replay EXIT0; five named declarations, standard axioms only, no warnings. Actual interval Lebesgue integrals, absolutely continuous FTC, Cauchy–Schwarz, transverse Robin trace coercivity, longitudinal lower bound and finite sum packed-column energy inequality proved. Geometry, multidimensional H¹ slicing and traces, PDE flux identity and matching upper estimate remain mathematically audited prose. No physical-performance claim. Reproduce with the exact dependency environment in `build.sh`.
