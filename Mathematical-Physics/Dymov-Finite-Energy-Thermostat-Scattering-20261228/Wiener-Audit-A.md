@@ -1,0 +1,3 @@
+# Root independent mathematical audit
+
+PASS. κ/ν H¹ and bounded gives squared density Fourier L¹; causal memory real frequency dissipation positive outside zero, observed nonsingular Hessian excludes real-symbol nullspace. Wiener unitization and exponential preconditioner give full-line L¹ inverse; nonlinear cutoff compact-history memory commutator L²/L∞, small contraction identifies actual bounded solution in L². Then bath scattering also follows directly. Full stronger energy convergence theorem separately eliminates Hessian conditions for that conclusion, not for unweighted trajectory L². Literal dark-channel equality fibers and harmonic continuity checked. No physical claim.

@@ -1,0 +1,3 @@
+# Lean-checked actual generalized Kneser finite counterexample
+
+Actual k-set graph KG(11,5,3), exact 462 vertices, all degrees 281, actual independent family 31, integer chip-firing effective rank-one certificate of degree 431. Both fresh builds pass 33 standard-or-fewer declarations, no placeholders; finite cardinalities use kernel `decide`, not `native_decide`. Prior AK upper bound α≤31 and source dense theorem/equivalence to divisor rank remain analytical; Lean certificate alone suffices to refute claimed gonality 434. [Source](KneserFinite.lean) · [checker](Check.lean) · [replay](replay.log).

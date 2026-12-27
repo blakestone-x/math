@@ -1,0 +1,3 @@
+# Both Rivera Laboy outerplanar questions answered
+
+**Status:** independently internally audited; external priority provisional. Q5.1 affirmative: screewidth ≤floor√(2m(w+1)) from degree-weighted tree decomposition and prior star inequality, hence sharp square-root order for simple outerplanar graphs. Q5.2 negative: explicit subcubic simple outerplanar cactus chains have gonality Ω(n/log²n) while treewidth, scramble number and screewidth all equal 2. Pflueger displacement tableaux, rank equivalence, old generic high-gonality chains and prior scramble bounds credited. [Q5.1 proof](Screewidth.md) · [Q5.1 audit](Screewidth-Audit-B.md) · [Q5.2 proof](Gonality.md) · [Q5.2 audit](Gonality-Audit-B.md). No sharp gonality maximum order asserted.

@@ -8,9 +8,15 @@ Sarvesh Kapre's [Dec. 26 revised preprint](https://sarveshkapre.com/papers/prefe
 
 ## New high-priority results
 
+- [Dymov individual thermostat energy limits](Mathematical-Physics/Dymov-Finite-Energy-Thermostat-Scattering-20261228/README.md): full printed A1–A6 convergence and strong scattering, residual generic nonequality in literal signed-frequency model. No Hessian assumption needed for energy limits; physical constraints not extrapolated.
+- [Fast-switching contact process](Probability/Blath-Hermann-Reitmeier-Fast-Switching-Contact-Process-20261228/README.md): exact limiting phase threshold, uniform survival and upper stationary interchange of limits; original finite-time averaging and classical block tools credited.
+
+- [Both outerplanar Rivera Laboy questions](Graph-Theory/RiveraLaboy-Outerplanar-Screewidth-Gonality-Questions-5-1-5-2-20261228/README.md): scw O(√n) affirmative, but gon Ω(n/log²n) on subcubic outerplanar cactus with tw=sn=scw=2, negative Q5.2. Classical rank/chain and star prior credited.
+- [Ejsmont–Lehner free infinite divisibility conjecture](Probability/Ejsmont-Lehner-Free-Infinite-Divisibility-Homogeneous-Counterexamples-20261228/README.md): exact homogeneous cubic/quartic negative free cumulants and every degree≥3 failure; degree≤2 prior-informed validity under literal iid cancellation, universal obstruction for each nondegenerate compact input law; [typeset PDF](Probability/Ejsmont-Lehner-Free-Infinite-Divisibility-Homogeneous-Counterexamples-20261228/paper.pdf).
+
 - [Binary–binary alignment quenched TW](Probability/Duan-Matzinger-Popescu-Binary-Alignment-TracyWidom-20261228/README.md): resolves source small-gap Remark for γ<3/34, actual independent binary, general bounded alphabets after composition removal γ<1/17; prior Gaussian case credited.
 - [Exact noninteger logistic tilted eigenfunction](Dynamical-Systems/Defaveri-Smith-Ulam-Lyapunov-Exact-Tilted-Operator-20261228/README.md): source §VII explicit question via Hurwitz zeta, selected continuous-space spectrum and all-scale tails/moment windows; known central law/SCGF credited.
-- [Kneser gonality](Graph-Theory/Ballinas-EtAl-Kneser-Gonality-Linear-Threshold-20261228/README.md): all n≥4k exact, eventual threshold ratio 2.377503…+ε, generalized uniform optimal threshold order and exact high-t/Wilson+1 regimes. Source λ2 and AK dense independence correction prior credited.
+- [Kneser gonality](Graph-Theory/Ballinas-EtAl-Kneser-Gonality-Linear-Threshold-20261228/README.md): all n≥4k exact, eventual threshold ratio 2.377503…+ε, generalized uniform optimal threshold order, exact high-t and exact eventual Wilson threshold for every fixed t≥3. Source λ2 and AK dense independence correction prior credited.
 - [All-Norm Nyström and column selection hardness](Optimization/Belabbas-Wolfe-Nystrom-All-Norms-Near-Identity-NPHard-20261228/README.md): uniform strict weak majorization on rational unit-normalized near-identity cubic graph kernels, prior generic trace/CSSP credited.
 
 - [Background-method principal-multiplicity conjecture counterexample](Analysis/Fantuzzi-Arslan-Wynn-Background-Method-Spurious-Attractor-20261228/README.md): abstract fixed-balance full constant-flow model simple spectrum everywhere, yet rank-one timestepping has attracting spectral-violating stationary point; exact Routh/Lyapunov proof. Not a particular fluid PDE.

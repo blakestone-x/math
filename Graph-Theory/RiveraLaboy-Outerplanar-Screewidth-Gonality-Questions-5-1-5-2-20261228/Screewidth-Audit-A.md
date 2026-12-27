@@ -1,0 +1,3 @@
+# Root independent mathematical audit
+
+PASS. Assign each graph vertex's original degree to one occurrence node in ordinary tree decomposition. Bottom-up residual weight pruning charges at least r+1 disjointly, delete marked bags at cost (w+1) floor(2m/(r+1)). Every remaining graph component lies in one remaining tree component with degree sum≤r, hence size and edge boundary≤r. Star tree-cut decomposition has zero center node adhesion and controlled link adhesions, so scw≤floor√(2m(w+1)). Prior Eriksson star-separator inequality and scramble bound exactly credited. Outerplanar upper and fan lower give sharp exponent, hereditary separator upgrade and planar lower inherited. No gonality upper claim here.

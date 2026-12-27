@@ -1,0 +1,21 @@
+# The odd-cumulant cancellation obstruction holds for every nondegenerate compact input law
+
+Same-program corollary to the sharp degree theorem the corresponding frozen proof No additional named conjecture count; independent internal mathematical audit passed. Source Ejsmont–Lehner 2017, arXiv:1607.06586v4, §5 Conjecture 5.2. Prior free central limit theorem and free cumulant calculus explicitly credited.
+
+**Theorem.** Fix any nondegenerate compactly supported probability law μ on R (not necessarily symmetric or centered, and not necessarily freely infinitely divisible), and any integer d≥3. There are a finite number of inputs and a homogeneous selfadjoint noncommutative polynomial P of degree d having the literal Ejsmont–Lehner property (its output law under *every* compact iid free input law is determined by only that law's even free cumulants) such that for iid free inputs with the specified common law μ, the output has strictly negative fourth free cumulant and therefore is not freely infinitely divisible. Thus in the class of compact nondegenerate FID input laws none is immune to a suitable odd-cumulant-cancelling homogeneous transformation of degree d≥3. No uniform number of inputs, nor any one transformation working for every μ, is claimed.
+
+**Proof.** The parent theorem constructs for each d≥3 a finite homogeneous selfadjoint polynomial R_d in J freely independent standard semicircular variables S_1,…,S_J for which κ_4(R_d(S))=−b_d<0. The cubic and quartic R_d are explicit; the higher degree ones use a finite positive padding count chosen to make κ_4 negative, hence fixed before the present argument. Set σ²=κ_2(μ)>0. For L≥1 choose 2JL freely independent copies X_{j,l,+},X_{j,l,−} of an arbitrary bounded selfadjoint input X, with j=1,…,J, l=1,…,L, and define
+
+Y_{j,L}=(2L)^(-1/2) Σ_{l=1}^L (X_{j,l,+}−X_{j,l,−}).
+
+The Y_{j,L} are selfadjoint and free across j, because disjoint collections of free inputs generate free subalgebras. Multilinearity and vanishing mixed free cumulants give
+
+κ_r(Y_{j,L})=L(2L)^(-r/2)(1+(−1)^r)κ_r(X).
+
+In particular κ_1=0, all odd cumulants vanish, κ_2=κ_2(X) exactly, and for each even r>2 the coefficient is 2^{1−r/2}L^{1−r/2}. Thus the full joint moment sequence of the Y family depends only upon the even input cumulants, for EVERY compact common input law. The polynomial P_{d,L}=R_d(Y_{1,L},…,Y_{J,L}), regarded as polynomial in the 2JL original input variables, is homogeneous of degree d and selfadjoint since each Y is an explicitly selfadjoint linear form and R_d is selfadjoint. All output moments, hence its compact law, depend only on even cumulants. For the fixed input μ and each r>2, κ_r(Y_{j,L})→0. Thus the entire finite mixed moment family through degree 4d converges, directly by the finite noncrossing moment formula, to that of J freely independent semicircular variables σS_j. This is the elementary moment proof of the standard free CLT; no new CLT result is asserted. Therefore the first four moments of P_{d,L} converge to the corresponding moments of R_d(σS). Homogeneity yields R_d(σS)=σ^dR_d(S), so cumulant scaling gives
+
+lim_{L→∞} κ_4(P_{d,L})=σ^{4d} κ_4(R_d(S))=−σ^{4d} b_d<0.
+
+For a sufficiently large finite L=L(μ,d) the fourth cumulant is negative. The polynomial is genuinely nonzero since its evaluation has negative fourth cumulant. Conditional positive definiteness of the cumulant sequence for compact FID laws rules this out (parent proof, classical Nica–Speicher Ch.13). This completes the result. In the degenerate variance-zero case all such normalized differences are zero, so the obstruction cannot apply; excluding point masses is necessary for this construction.
+
+**Attribution and distinction.** The only additional tool over the parent proof is finite-moment convergence of normalized free sums, exactly the standard free CLT. Ejsmont–Lehner 2021 §4.3 and Ejsmont–Lehner–Popa–Szpojankowski 2026 arXiv:2610.15320 Remark 6.2 are credited for preceding higher-degree investigations/nonhomogeneous Lie examples, as detailed in the parent. This is a corollary of the parent sharp counterexample theorem, not a distinct original source conjecture solution, nor a claim of priority for free CLT.
