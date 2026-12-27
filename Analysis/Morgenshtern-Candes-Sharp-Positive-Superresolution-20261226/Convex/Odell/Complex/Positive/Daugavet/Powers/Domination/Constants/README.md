@@ -13,6 +13,8 @@ The problems are from [Kalenda, Peralta and Pfitzner, Studia Mathematica 264 (20
 | Questions 1.1 and 7.4, one state on an algebra | 2 is optimal, including the normal version. Matrix algebras alone force it | [Theorem 4](state.tex), [preserving normality](normal.tex) |
 | Questions 1.2 and 7.1, exact √2 | Proved for all atomic JBW*-triples in the normal version and all JB*-triples with atomic bidual. The general endpoint remains open here | [Theorem 7](atomic.tex) |
 
+**Correction on 27 December.** The last trace comparison in the exploratory [diffuse test](obstacle.tex) of b58d985c did not follow. The replacement uses a second commutator from a pair of consecutive automorphisms. The tail hypothesis is still unproved. No theorem in the table uses the test.
+
 ## Why the distinction matters
 
 The problem asks how cheaply one can control all the outputs of an operator into a Hilbert space using a single measurement of the input. The first measurement uses a functional together with a point where it attains its norm in the bidual. A second, more restrictive choice uses a positive state on an algebra applied to the average of the two products of an element and its adjoint. The two choices have different best universal constants.
