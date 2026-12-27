@@ -2,6 +2,8 @@
 
 ## Selected high-value results for review
 
+**New:** [Exact stochastic spectral heat-content domain criterion and projected-random-hull curvature law](Probability/Sarkar-Spectral-Heat-Content-Domain-and-Curvature-Laws-20261228/). Quantitative C¹,k rate and universal finite-perimeter iff; compact-Q first variation prior Kiderlen–Rataj and finite-probe second variation prior Svane credited. No first geometry or Brownian claim.
+
 **New:** [Complete sparse finite-mean infinite-variance spacing crossover, 1<α<2](Probability/Cunden-Cuppone-MaxMin-Spacing-Renewal-Quota-Laws-20261228/Sparse-Finite-Mean-Infinite-Variance-Crossover.md) with exact critical bounded Lévy jumps and centering; [actual finite uniform maximality/rank closure for the subdivided-double-star theorem](Combinatorics/Jackson-Tanigawa-Subdivided-Double-Star-Maximal-Matroids-20261228/Formal-PairStarRank/) recompiled independently.
 
 **New:** [Nonunique maximal matroids for every balanced subdivided double-star tree](Combinatorics/Jackson-Tanigawa-Subdivided-Double-Star-Maximal-Matroids-20261228/), exact t≥3 and minimal n, uniform maximality and submodularity failure. [Broad quota-edge and critical laws for renewal max-min spacing](Probability/Cunden-Cuppone-MaxMin-Spacing-Renewal-Quota-Laws-20261228/), source exponential special cases and renewal identity credited.
