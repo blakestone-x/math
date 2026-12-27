@@ -1,0 +1,5 @@
+# Formal finite greedy graph characterization
+
+Actual Mathlib `SimpleGraph` chronological greedy acceptance on `Fin n`, all ordered prefixes, exact blocker and independence lemmas, component shared anchors and sharp common-set inequality. `GreedyClawFree.exact_clawfree_prefix` verifies the full hereditary finite graph characterization: exactly claw-free graphs have prefix greedy acceptance count never decreased by edge deletion, including the induced claw four-step converse. A strengthened shared-size bound is also verified. The weighted and exact sharp family extensions and the probabilistic infinite RSA theorem remain prose.
+
+Author source elaboration and independent fresh local pinned proof object and importer both EXIT0. 23 distinct axiom reports, standard-only or axiom-free, zero warnings, no `sorry`, `admit` or native/trusted decision. Use `GREEDY_CLAW_FREE_DEPS`, `LEAN_BIN`, and `bash build.sh` with pinned Lean 4.30.0-rc1 and dependencies. [Axioms](AXIOMS.txt). No public clean-checkout CI claim.
