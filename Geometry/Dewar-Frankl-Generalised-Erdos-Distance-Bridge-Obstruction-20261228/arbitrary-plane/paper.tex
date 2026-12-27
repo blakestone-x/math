@@ -1,0 +1,278 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{accent}{RGB}{17,90,91}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,pdftitle={Pinned distance tuples for bridgeless graphs in the plane},pdfauthor={Blake Stone research repository}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{accent}Distance tuples in the plane}\fancyhead[R]{\small Research draft \quad 27 December 2026}\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\lab}{\mathcal D}
+\newcommand{\e}{\varepsilon}
+\newcommand{\ml}{\mathcal L}
+\setlength{\parskip}{3pt}
+\allowdisplaybreaks
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{accent}\textbf{DISCRETE GEOMETRY}\hfill 27 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}
+\par\bigskip
+\noindent{\LARGE\bfseries Pinned distance tuples for bridgeless graphs\\[3pt] in the plane\par}
+\medskip
+\noindent Blake Stone research repository \quad $\cdot$ \quad AI-assisted manuscript for review
+\par\bigskip
+\noindent\textbf{Abstract.}
+Draw a fixed connected simple graph on an arbitrary set of $n$ points in the plane, recording the length of each labeled edge. We propose a sharp criterion for when every such set yields $\Omega_G(n^{|V|-1})$ different records. The criterion is absence of bridges. Our lower bound allows injective drawings and a prescribed root location at all but an arbitrarily small fraction of the points. In particular it removes the logarithmic losses for all cycles in the estimates of Dewar et al. The proof uses the uniform weak pinned distance theorem of OpenAI, the Szemer\'edi--Trotter theorem and elementary geometry. We also give a reduction for graphs with bridges and a sharp one-bridge consequence conditional on a recent preprint.
+
+\section{Statement and scope}
+For $P\subset\RR^2$, $|P|=n$, write $\lab_G(P)$ for the image of the injective assignments $x:V\to P$ under
+\[
+  x\longmapsto \bigl(|x_u-x_w|^2\bigr)_{uw\in E}.
+\]
+Use a fixed edge order. Crossings are allowed. Squaring preserves the count. The implicit constants in $\ll,\gg$ are positive and independent of $P,n$. A subscript $r=a$ prescribes the image of vertex $r$. A bridge is an edge whose removal disconnects the graph.
+
+\begin{thm}\label{main}
+Let $G$ be a fixed finite connected simple graph on $v$ vertices with no bridge. Fix $r\in V$ and $0<\eta<1$. For all sufficiently large $n$, every $n$-point set in the real plane satisfies
+\[
+   |\lab_{G,r=a}(P)|\ \ge c(G,\eta)n^{v-1}
+     \quad\text{for at least }(1-\eta)n\text{ choices }a\in P .
+\]
+For those pins one may additionally forbid any fixed bounded number of points other than $a$, even if the forbidden set depends on the pin.
+\end{thm}
+
+The bounded exclusions follow by deleting at most $O_G(n^{v-2})$ assignments per excluded point for $v\ge2$. A singleton has one empty record. The exponent cannot increase, even without pinning. On equally spaced collinear sets one can translate one vertex to the origin, leaving at most $(2n-1)^{v-1}$ possibilities.
+
+Conversely, suppose there are $b$ bridges. On the $m$ by $m$ square grid, $n=m^2$, the $b+1$ components obtained by deleting them give at most $O_G(n^{v-b-1})$ internal records by translation. Each bridge contributes at most $O(n/\sqrt{\log n})$ choices by Landau's theorem on sums of two squares \cite{landau}. Thus even allowing repeated vertices gives
+\begin{equation}\label{grid}
+   O_G\bigl(n^{v-1}(\log n)^{-b/2}\bigr).
+\end{equation}
+A subsequence suffices for necessity. This yields an if-and-only-if statement for the universal bound without logarithmic loss. Two triangles joined by an edge already violate the minimum-degree-two proposal in \cite[Conjecture 6.6]{df}. The square-grid obstruction was given separately in this repository \cite{grid}.
+
+Dewar et al.\ \cite[\S5.1]{df} give a sharp bound for triangles and bounds with losses $(\log n)^3$ for $C_4$ and $(\log n)^{13(k-3)/2}$ for $C_k$, $k\ge5$. Their general rigid-graph results are prior work. The issue here is a lower bound for flexible graphs, including cycles and cycles joined at cut vertices. We neither assert a leading constant of one nor settle the sharp logarithmic order for all graphs with bridges.
+
+\paragraph{Strategy.}
+Start at the root and add paths whose endpoints have already been placed. A path returning to the same endpoint is a cycle. For open paths, tracing a competing realization backwards gives a bounded number of choices. For cycles a separate argument extracts a short list of motions from the final two edges. After tracing backwards, the only substantial collisions come from rotations about the pin. We control these by counting the perpendicular bisectors they produce.
+
+\section{Inputs and conventions}
+All little-oh estimates are uniform in the point set for fixed parameters. We call the assignment being counted the original tuple. A competitor is a second assignment with the same edge record and the specified common endpoints.
+
+\paragraph{Radial multiplicity.}
+We invoke the following precise form of the weak pinned distance theorem \cite[Theorem 1.1]{weak}. For any \emph{fixed} $e>0$,
+\begin{equation}\label{wp}
+ \#\{(x,y)\in P^2:x\ne y,\ 
+         \#\{z\in P:|x-z|=|x-y|\}\ge n^e\}=o(n^2).
+\end{equation}
+This pair statement is essential here. A lower bound on the number of radii at typical pins alone would not justify the deletion. Call a directed edge below this threshold light. Competing prefixes of $j$ light steps from a specified pin with prescribed lengths have at most $n^{je}$ possibilities. Indeed, at each competitor pin the chosen edge itself is light. We may require both directions of all pairs in a fixed tuple to be light at a cost of $o(n^k)$ out of $n^k$ tuples of $k$ points.
+
+\paragraph{Curves.}
+Use lines and irreducible real conics with infinitely many real points. Two distinct such curves meet in at most four points by B\'ezout. For $0<d<1/100$, call a curve rich at $d$ if it contains at least $n^{1-d}$ points. There are $O(n^{5d})$ such curves by counting five-element subsets. Remove points on two distinct curves rich at the largest parameter used, at a cost of $O(n^{10d})=o(n)$ points. Richness always refers to the original $P$. Every remaining point belongs to at most one of these curves across all our thresholds.
+
+Fix a sufficiently small constant $\gamma>0$. If a curve contains at least $\gamma n$ points, Theorem~\ref{main} follows directly. Put all nonroot vertices on that curve in spanning-tree order. Exclude the center if the curve is a circle, including as a root. A fixed record leaves at most four choices per child by intersection with a circle about its parent. There are $\gg_{G,\gamma} n^{v-1}$ injective choices, so the bound follows. Henceforth assume every curve contains fewer than $\gamma n$ points. After the intersection deletion, excluding tuples with two entries on one rich curve costs at most $\binom{k}{2}\gamma n^k$. We also omit coincidences and, as needed, collinear triples at cost $O_k(n^{k-1}+\gamma n^k)$.
+
+\section{Rotations about a pin}
+The following estimate uses only the Szemer\'edi--Trotter theorem \cite{st}. It also gives a separate argument for pinned triangles.
+
+\begin{lem}\label{rot}
+For any $\xi>0$, if $\gamma$ is sufficiently small, we can retain a set of ordered pairs $(a,x)$, $a\ne x$, omitting at most $\xi n^2$ pairs, such that
+\[
+   \sum_{a\in P}\sum_{g} m_a(g)^2=O_\xi(n^3),\qquad
+   m_a(g)=\#\{x:(a,x)\text{ retained},\ gx\in P\}.
+\]
+The inner sum includes all rotations about $a$ with positive multiplicity, including the identity.
+\end{lem}
+\begin{proof}
+If $\ml_t$ denotes the lines with at least $t\ge2$ points, then
+\[
+ |\ml_t|\ll n^2/t^3+n/t,\qquad I(P,\ml_t)\ll n^2/t^2+n .
+\]
+The second estimate follows by substituting the first into the incidence theorem. Remove pairs on lines with more than $K$ points. Summing the line bound in doubling ranges up to the maximum occupancy gives a loss $O(n^2/K+\gamma n^2)$. Choose $K$ large, then $\gamma$ small.
+
+For each dyadic $1\le R\le\sqrt n$, set $t_R=\lceil D R^{3/4}\rceil$, for a fixed $D\ge2$ to be chosen. For large $n$, $t_R\le\sqrt n$. Remove pins incident to more than $A R^{1/8}n/t_R^2$ lines of $\ml_{t_R}$ at any of these scales, deleting all pairs from those pins. The number of such pins is $O(n/A)$ by the incidence bound and the convergent dyadic sum of $R^{-1/8}$. Choose $A$ sufficiently large to meet the deletion budget, independently of $D$.
+
+For $g\ne 1$ with rotation angle $\theta$, the perpendicular bisector of $x,gx$ passes through $a$ and has direction that of $ax$ turned by $\theta/2$ modulo $\pi$. This also holds for a half-turn. For a fixed $a,g$ each such bisector therefore accounts for at most $K$ retained $x$. If
+$n/(2R)<m_a(g)\le n/R$, at most
+\[
+    KA R^{1/8} n/t_R^2 \le KA D^{-2}nR^{-11/8}
+\]
+of these $x$ have a bisector in $\ml_{t_R}$. Take $D^2>4KA$. At least half the images then have a bisector with fewer than $t_R$ pins. Each ordered pair $(x,gx)$ of this kind determines the rotation once the pin on its bisector is specified. Thus at this scale the sum of $m_a(g)$ is at most $2t_R n^2$, and the sum of squares is $O_D(n^3 R^{-1/4})$. This is summable.
+
+For the remaining nonidentity rotations $m_a(g)\le\sqrt n$. Their total first moment is bounded by the count of triples $(a,x,y)$ with $x\ne y$ and $|a-x|=|a-y|$. Each bisector has weight at most $n$ since reflection determines $y$ from $x$. At dyadic weight $w$ there are at most $n^2/w$ lines. The incidence theorem bounds the weighted count at that scale by
+\[
+    O\bigl(n^2 w^{1/3}+nw+n^2\bigr).
+\]
+Summation gives $O(n^{7/3})$. Multiplication by $\sqrt n$ suffices. Identities contribute at most $n^3$.
+\end{proof}
+
+For triangles compare only equal signs of the oriented area at $a$. Equal lengths and sign imply that one rotation about $a$ carries one ordered triangle to the other. Retaining the two pairs from $a$ gives a sum of squared signed-label multiplicities over pins bounded by Lemma~\ref{rot}. Forgetting signs costs a factor at most two for noncollinear triangles.
+
+\section{Tracing a path backwards}\label{trace}
+Here and below a reflection in a line $L$ is denoted by $s_L$. We give the deletion argument explicitly since the motion at a step may depend on other vertices.
+
+For any fixed size parameter $k\ge3$ use
+\[
+ e=(10^8 k\,20^k)^{-1},\quad \rho=10ke,\quad
+ T=n^{1-\rho},\quad d_i=20^i(\rho+e)\quad(1\le i\le k).
+\]
+In particular $d_k<1/100$. Consider $x_0=a,x_1,\ldots,x_j$ and a competing light path $y_0=a,y_1,\ldots,y_j$ with the same edge lengths. Suppose $y_j=g x_j$ for some isometry from a list depending only on $a,P$, of size $O_k(n^{2(\rho+e)})$. We will also use this with an additional, unconstrained last vertex after $x_j$. The list must be available before choosing the other vertices.
+
+At a backwards step $i$, starting with $i=1$ at position $j$, write $l=j+1-i$. Given $y_l=g x_l$, the edge equality gives
+\[
+    |x_l-x_{l-1}|=|x_l-g^{-1}y_{l-1}|.
+\]
+Either $y_{l-1}=g x_{l-1}$ or $x_l$ lies on the bisector $L$ of the two distinct comparison points. In the latter case $y_{l-1}=g s_L x_{l-1}$. We call this second case a fold.
+
+After deleting $o(n^k)$ original tuples of $k$ vertices, every fold in every such comparison uses a line rich at $d_i$. Indeed at step $i$ allow the entire initial list composed on the right with any preceding reflections in rich lines at the respective thresholds, also allowing skips. There are at most
+\[
+  O_k\left(n^{2(\rho+e)+5\sum_{h<i}d_h}\right)
+\]
+choices. For each fixed original prefix through $x_{l-1}$ there are at most $n^{(l-1)e}$ competing light prefixes through $y_{l-1}$. For each motion and prefix, a nonrich bisector forbids fewer than $n^{1-d_i}$ choices for $x_l$. Counting all other vertices freely gives the assertion since
+\[
+   2(\rho+e)+5\sum_{h<i}d_h+ke<d_i.
+\]
+This union bound proceeds in order of the first nonrich fold. In particular it does not require a motion inferred from later vertices to be independent of the current one.
+
+\paragraph{Open paths.}
+For a path on $k$ vertices with distinct endpoints fixed in both tuples, begin with $j=k-1$ and the identity. After deleting the exceptional points on two rich curves and the exceptional tuples above, each original tuple has at most $2^{k-1}$ light competitors with the same endpoints. At each step the original vertex determines the only possible rich line and one either folds or skips. Thus all but $o(n^k)$ original tuples can be retained with this bounded multiplicity among retained tuples. This count is global over endpoint choices. It makes no uniform assertion for each prescribed pair of endpoints. It does not require a bound on the maximum curve population.
+
+\paragraph{Returning to the initial pin.}
+For the cycle application take $j=k-2$. Suppose the initial motion has form $U$ or $U s_{L_{k-1}}$, where $U$ fixes $a$ and the optional reflection line is rich at $d_k$ and contains the actual last vertex $x_{k-1}$. In addition to the preceding deletions, exclude tuples with two vertices on a common rich curve. A sequence of folds, including the optional one, forces
+\[
+   s_{L_{i_q}}\cdots s_{L_{i_1}} a=a,\qquad
+   1\le i_1<\cdots<i_q\le k-1,
+\]
+since $y_0=a$ and $U$ fixes $a$. Each $L_i$ is the unique rich line through $x_i$. If $q>0$, hold all original vertices except $x_{i_q}$ fixed. The image $a'$ of $a$ under the earlier reflections is determined. If $a'=a$, the last line would contain $a$ and another vertex, already excluded. Otherwise that line must be the bisector of $a',a$, leaving fewer than $\gamma n$ choices for $x_{i_q}$. Deleting at most $2^{k-1}\gamma n^k$ tuples therefore rules out all nonempty fold sequences. In particular the optional reflection cannot occur.
+
+
+\section{The last two edges of a pinned cycle}
+\begin{lem}\label{cycle}
+Let $k\ge3$ be fixed. For any $\tau>0$ and sufficiently small $\gamma=\gamma(k,\tau)$, under the curve population bound there is a family of at least $(1-\tau)n^k$ injective ordered cycles on $P$ such that
+\[
+     \sum_{a\in P}\sum_{\lambda} N_a(\lambda)^2\le C_{k,\tau} n^k .
+\]
+Here $N_a(\lambda)$ counts retained realizations of the ordinary cycle record $\lambda$ starting at $a$.
+\end{lem}
+\begin{proof}
+Use Lemma~\ref{rot} for $(a,x_1),(a,x_2)$ with deletion parameter $\xi$ small compared to $\tau$. The case $k=3$ was proved after that lemma. Let $k\ge4$. Use the parameters of Section~\ref{trace}, its curve and tuple deletions, and the light restrictions. We count competitors $y$ starting at the same pin $y_0=x_0=a$. Initially refine the record by the sign of the oriented area of $(a,x_{k-2},x_{k-1})$. Exclude collinear triples. A squared count without signs is at most twice the signed squared count.
+
+Write $Q(u,v)=|u|^2-|v|^2$ on $\RR^2\times\RR^2$, with associated bilinear form $B((u,v),(s,t))=u\cdot s-v\cdot t$. Put
+\[
+ D_a=\{(x-a,y-a): x,y\in P\setminus\{a\},\
+     |x-a|=|y-a|,\ (a,x)\text{ light}\}.
+\]
+Thus $D_a\subset\{Q=0\}$ and $|D_a|\le n^{1+e}$. The two final edges impose
+\[
+ h=(x_{k-2}-a,y_{k-2}-a),\qquad
+ z=(x_{k-1}-a,y_{k-1}-a)\in D_a,\quad Q(z-h)=0.
+\]
+For any fixed pair of prefixes through $h$, any class of fewer than $T$ completions $z$ costs in total at most
+\begin{equation}\label{small}
+ n^{k-1+(k-2)e} T=o(n^k).
+\end{equation}
+There are $n^{k-1}$ original prefixes and at most $n^{(k-2)e}$ competitor prefixes for each one. This is an energy estimate, so small classes need not be removed from the family. We apply this estimate separately to the equal-radius case and to residual completions below.
+
+\paragraph{Equal end radii.}
+If $Q(h)=0$, the equal lengths and the sign determine a rotation $U$ about $a$ taking both final original vertices to their competitors. The image of $x_{k-2}\ne a$ already determines $U$. Unless \eqref{small} applies, the graph of $U$ in centered coordinates contains at least $T$ points of $D_a$. The graphs of distinct rotations through $a$ are disjoint on $D_a$, giving at most $n^{\rho+e}$ such rotations. Include them in the initial list of Section~\ref{trace}.
+
+\paragraph{Unequal end radii and lines.}
+Suppose $Q(h)\ne0$. Put $w=h/Q(h)$. Then $Q(w)\ne0$, $h=w/Q(w)$, and the possible completions lie on
+\[
+     H_w=\{z:B(z,w)=1/2\}.
+\]
+First count completions on any affine line contained in $H_w$ carrying at least $T/4$ points of $D_a$. Across all $w$ there are $O((|D_a|/T)^2)$ such lines by counting pairs. On each such line $Q$ vanishes identically because a quadratic with three distinct roots vanishes. Writing it as $(u_0+t u_1,v_0+t v_1)$, the two ordered vector pairs have the same Gram matrix, so $v_i=U_0 u_i$ for some orthogonal map $U_0$. Both direction vectors are nonzero. The first projection cannot pass through zero, since otherwise the original line passes through zero whereas $H_w$ avoids it. Thus $u_0,u_1$ are independent and $U_0$ is unique.
+
+Let $L$ be the first projected line translated back by $a$ and $U(x)=a+U_0(x-a)$. For every $x\in L$,
+\[
+       |x-x_{k-2}|=|x-U^{-1}y_{k-2}|
+\]
+by the two quadratic equations. The comparison points are distinct by $Q(h)\ne0$. Hence $L$ is their bisector, $y_{k-2}=U s_L x_{k-2}$, and the actual $x_{k-1}$ lies on $L$. The projection is injective, so $L$ contains at least $T/4\ge n^{1-d_k}$ points for large $n$. Put all these motions $U s_L$ on the initial list. This list together with the rotations has size $O_k(n^{2(\rho+e)})$ and depends only on $a,P$.
+
+\paragraph{The remaining completions.}
+For each $H_w$ remove from $D_a\cap H_w$ all points on all its lines just considered. If fewer than $T$ points remain, use \eqref{small}. Otherwise denote the residual set by $D'$. Every line in $H_w$ has fewer than $T/4$ points of $D'$.
+
+If no affine two-plane in $H_w$ has at least $T/2$ residual points, there are $\gg T^4$ ordered affinely independent quadruples of $D'$ by choosing successively outside the preceding affine spans. Each determines $H_w$ and then $w$ uniquely, since the right side is fixed and $B$ is nondegenerate. In particular, the four vectors are linearly independent since their affine span misses zero. There are therefore $O(n^{4(\rho+e)})$ possible $h$ for each $a$. Delete original tuples with any such $x_{k-2}$, losing $o(n^k)$.
+
+Otherwise some affine two-plane $\Pi\subset H_w$ contains at least $T/2$ residual points. At least $\gg T^3$ triples span it, so for each $a$ at most $O(n^{3(\rho+e)})$ planes can arise. Fix one. The linear span of $\Pi$ has dimension three since $\Pi$ misses zero. The equations $B(z,w)=1/2$ for $z\in\Pi$ restrict $w$ to a line $w_0+s\theta$, where $\theta\ne0$ is orthogonal under $B$ to this span.
+
+We claim $Q(\theta)\ne0$. Otherwise, after orthogonal coordinate changes in the two factors and scaling, $\theta=(1,0,1,0)$. A point $z$ with $Q(z)=B(z,\theta)=0$ satisfies $z_1=z_3$ and $z_2=\pm z_4$. These are two linear two-planes. Their intersections with $\Pi$ are contained in at most two lines, since $\Pi$ does not contain zero. This contradicts the strict $T/4$ bounds.
+
+Let $u,v$ be the first projections of $w_0,\theta$. The original displacement $x_{k-2}-a$ is
+\[
+        (u+s v)/Q(w_0+s\theta).
+\]
+For dependent $u,v$ it lies on a line through zero, or is zero, which injectivity excludes. For independent $u,v$, writing the displacement as $\alpha u+\beta v$ gives
+\[
+  Q(w_0)\alpha^2+2B(w_0,\theta)\alpha\beta+Q(\theta)\beta^2=\alpha .
+\]
+This is a nonsingular conic through zero since the homogenized matrix has determinant $-Q(\theta)/4$. Thus for each $\Pi$ the possible $x_{k-2}$ lie on a curve through $a$. If rich at $d_1$, the tuple has already been excluded. Otherwise there are fewer than $n^{1-d_1}$ choices per plane. Deleting these tuples costs $O_k(n^{k+3(\rho+e)-d_1})=o(n^k)$. This handles the entire residual case, including placements on degenerate projections.
+
+\paragraph{Finishing the energy count.}
+Use the backwards deletions of Section~\ref{trace} with precisely the list constructed above. The projections and lists above were constructed from the full $P$ and were available before the backwards deletions. The only comparisons left outside \eqref{small} use one rotation about $a$ throughout, since a nonempty fold sequence was excluded. Their number is at most
+\[
+      n^{k-3}\sum_{a,g}m_a(g)^2=O_{k,\tau}(n^k).
+\]
+Indeed the first two free vertices use retained pairs, the other $k-3$ are arbitrary, and all image vertices are determined. First choose $\xi$ small, then $\gamma$ small enough for Lemma~\ref{rot} and all $O_k(\gamma n^k)$ losses, then $n$ sufficiently large. All deletions are of original tuples on the same fixed $P$ and restrict the common family in the statement. This proves the lemma.
+\end{proof}
+
+\section{Assembly at arbitrary vertices}
+\begin{proof}[Proof of Theorem~\ref{main}]
+The large-curve case was treated in Section 2. Start with the singleton $W=\{r\}$. As long as vertices remain, take a connected component of $G-W$. It has at least two edges to $W$ since a unique edge would be a bridge. Join the two new endpoints inside that component by a simple path, possibly of length zero, and include the two attachment edges. If the old endpoints differ, this gives an open path adding at least one vertex. If the old endpoints coincide, simplicity gives a cycle of length at least three with exactly one old vertex. Add the new vertices to $W$ and continue. It is enough to distinguish records on this spanning subgraph.
+
+We spell out the density argument so that choosing one representative of a record never assumes that every realization admits the next extension. Let the number of steps be $s$ and choose $\tau>0$ very small in terms of $s,\eta$. Use the good tuple families above, with loss at most $\tau$ in each step, choosing a common sufficiently small $\gamma$ over the finitely many steps. For each closed step, call a pin exceptional if the sum of squared multiplicities there exceeds $(C_{k,\tau}/\tau)n^{k-1}$. Lemma~\ref{cycle} excludes at most $\tau n$ such pins.
+
+Starting at the full vertex set, mark all injective assignments viable. Work backwards, one step at a time. For a step adding $t$ vertices to $u$ old ones, mark an old assignment viable if it is injective, its pin is nonexceptional in a closed step, and it has at least $n^t/2$ extensions that are both viable at the next stage and good on the new path or cycle. If the next-stage nonviable fraction is $f$ among all $n^{u+t}$ assignments, the fraction failing the extension threshold is at most $2(f+\tau)$. This follows by counting bad extensions over all old assignments. The path or cycle uses distinct vertex indices, so the fraction bad on it is bounded by the local loss even when other vertex indices are unrestricted. The total old nonviable fraction is at most $2f+3\tau+O_G(1/n)$. At the final stage the noninjective fraction was $O_G(1/n)$. For small enough $\tau$ the singleton stage therefore has at least $(1-\eta)n$ viable pins.
+
+From a viable old assignment, an open step gives $\gg_k n^t$ records by bounded multiplicity in Section~\ref{trace}. In a closed step $t=k-1$, so Cauchy--Schwarz gives at least
+\[
+      (n^t/2)^2\big/\big((C_{k,\tau}/\tau)n^t\big)\gg_{k,\tau} n^t
+\]
+records among its viable extensions. Keep one viable extension per new record. Distinct old records stay distinct and the new coordinates come from new edges. Multiplying the factors proves the assertion.
+\end{proof}
+
+\section{Consequences and boundary cases}
+\paragraph{One degree of freedom.}
+With the definition of \cite[Definition 5.7]{df}, one has $|E|=2v-4$, the generic planar rigidity rank is $2v-4$, and $v\ge3$. A component on $s\ge2$ vertices contributes rank at most $2s-3$ by the two translations and the rotation. A singleton contributes zero. Disconnection therefore gives a rank deficit from $2v$ of at least five. A bridge with both sides of size at least two also gives rank at most $2v-5$, by adding their rank bounds and one. Consequently a graph of this rank has a bridge exactly when it has a leaf. This establishes the asymptotic leaf criterion discussed after \cite[Conjecture 6.5]{df}.
+
+A leaf gives flex-genus zero under that definition. Pin an edge not incident to the leaf, hold all other vertices at a generic placement, and vary just the leaf over its complex circle of nonzero squared radius. This closed irreducible rational curve is an entire component of the one-dimensional pinned fiber. Thus the order $\Omega_G(n^{v-1})$ holds in particular for positive flex-genus, including genus one.
+
+The displayed inequality in \cite[Conjecture 6.5]{df} has coefficient one. This is stronger than an order bound and cannot hold literally. On the vertices of a regular $n$-gon simultaneous dihedral motions preserve every record. Burnside's lemma gives at most $(n^v+n\,2^v)/(2n)$ orbits even allowing repeated vertices, since nonidentity rotations fix no vertices and each reflection fixes at most two. This is less than $n^{v-1}$ for large $n$. This distinction concerns the constant only.
+
+\paragraph{One bridge.}
+Let $D(m)$ be the minimum number of distinct nonzero distances in a planar $m$-point set. If deleting a single bridge leaves two bridgeless components, then
+\begin{equation}\label{onebridge}
+ |\lab_G(P)|\gg_G n^{v-2}D(\lfloor n/2\rfloor).
+\end{equation}
+Intersect the sets of good root pins in Theorem~\ref{main} at the two attachment vertices, using $\eta=1/4$. For each distinct distance on the intersection choose one ordered pair of endpoints. Realize the first component avoiding the second endpoint, then the second avoiding all already used vertices. The theorem allows these bounded exclusions. Distinct combinations give distinct records. Guth--Katz \cite{gk} gives $\Omega_G(n^{v-1}/\log n)$. If the ordinary one-set bound of Price \cite[Theorem 1.1]{price} is used, this becomes the sharp $\Omega_G(n^{v-1}/\sqrt{\log n})$. We have not verified that recent preprint and keep this improvement conditional.
+
+\paragraph{More bridges.}
+Let $F(m)$ be the minimum, over planar $m$-point sets, of the maximum number of distinct nonzero distances from one point of the set. Define
+$F_*(n)=\min_{\lceil c n\rceil\le m\le n}F(m)$ for a sufficiently small fixed $c=c(G)>0$. Then for a graph with $b$ bridges,
+\begin{equation}\label{more}
+  |\lab_{G,r=a}(P)|\gg_G n^{v-b-1}F_*(n)^b
+       \quad\text{for at least half the pins } a .
+\end{equation}
+Here is the argument, including the case of several attachment vertices per component. Contract the bridgeless components to a tree, rooted at the component of $r$. Each other component is rooted at its incoming attachment vertex. For each subtree we show that all but $\delta n$ incoming pins in $P$ support the stated product for that subtree, with a constant depending on $\delta$ and with any bounded forbidden set avoiding the pin. Use $\delta=1/2$ at the top and pass error parameter $\delta/(8\max(1,b))$ from a parent to each child. Choose $c$ smaller than every $\delta/8$ used. For leaves use Theorem~\ref{main}.
+
+Let $Y_0$ be the intersection of all the good incoming pin sets for the children. Then $|P\setminus Y_0|\le\delta n/8$. Fewer than $\lceil cn\rceil$ points of $Y_0$ can see fewer than $F_*(n)$ radii into $Y_0$, by applying the definition of $F$ to the subset of those points. Remove from $Y_0$ the fewer than $\lceil cn\rceil$ points with too few radii into $Y_0$, obtaining $W$. Apply Theorem~\ref{main} on $W$ with error $\delta/4$ to place the current component entirely in $W$. The exceptional count in the original $P$ is below $\delta n$. Every outgoing attachment now has at least $F_*(n)$ radii to good child pins, and this loses at most a bounded number when previously used or forbidden points are removed. Since $F_*(n)$ tends to infinity by \eqref{wp}, a constant fraction remains. Choose one endpoint per radius, then the child records in turn, carrying all exclusions forward. This proves \eqref{more} by multiplication.
+
+In particular any maximum-pinned estimate $F(m)\gg m/\sqrt{\log m}$ would give the full square-grid lower order for all graphs. Equation~\eqref{wp} already gives $\Omega_{G,\e}(n^{v-1-\e})$ for every fixed $\e>0$. The sharp multiple-bridge estimate remains open in this argument. Ordinary distinct distances and maximum pinned distances play different roles here.
+
+There is also a useful unconditional consequence for every $b$. Suppose the maximum number $M$ of collinear points in $P$ is at most $C\sqrt{\log n}$. In any subset $S$ of size $m\ge cn$, the sum over pins of the squared radial multiplicities is at most $(M+1)m^2$. Indeed every ordered distinct pair of targets admits at most $M$ pins on its bisector, and repeated targets cost at most $m^2$. Cauchy--Schwarz gives a pin with at least $(m-1)^2/((M+1)m)$ radii. Use the minimum over these actual subsets of $P$ in place of $F_*(n)$ in the proof of \eqref{more}. This gives the square-grid lower order $\Omega_{G,C}(n^{v-1}/(\log n)^{b/2})$.
+
+\paragraph{Verification and scope.}
+This is an AI-generated research draft in the Blake Stone repository. The proof is written mathematics. No claim of formal verification of the new argument, external peer review, or settled priority is made. The accompanying integer checks test finite identities only. The main proof uses the pair version of \cite{weak} as an external theorem. Neither the lattice companion nor \cite{price} is required for Theorem~\ref{main}.
+
+\begin{thebibliography}{9}
+\bibitem{df} S. Dewar, N. Frankl, S. Mansfield, A. Nixon, J. Passant and A. Warren.
+\emph{Generalised Erd\H{o}s distance theory on graphs}. \href{https://arxiv.org/abs/2505.06590v1}{arXiv:2505.06590v1} (2025), especially Sections 5 and 6.4.
+\bibitem{weak} OpenAI. \emph{The weak pinned planar distance theorem} (23 September 2026).
+\href{https://github.com/openai/math/blob/main/preprints/The-weak-pinned-planar-distance-theorem-September-23-2026/paper.pdf}{Preprint}, Theorem 1.1. The external formalization includes the
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/Geometry/PinnedDistances/Model.lean}{definitions} and
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/Geometry/PinnedDistances/Main.lean}{proof of the uniform pair statement}.
+\bibitem{st} E. Szemer\'edi and W. T. Trotter, Jr. \emph{Extremal problems in discrete geometry}. Combinatorica 3 (1983), 381--392.
+\bibitem{landau} E. Landau. \emph{\"Uber die Einteilung der positiven ganzen Zahlen in vier Klassen nach der Mindestzahl der zu ihrer additiven Zusammensetzung erforderlichen Quadrate}. Arch. Math. Phys. 13 (1908), 305--312.
+\bibitem{gk} L. Guth and N. H. Katz. \emph{On the Erd\H{o}s distinct distances problem in the plane}. Ann. of Math. 181 (2015), 155--190. \href{https://arxiv.org/abs/1011.4105}{Preprint}.
+\bibitem{price} L. Price. \emph{A proof of the planar Erd\H{o}s distinct distances conjecture}. \href{https://hexagonmath.org/2612.03581v1}{Hexagon 2612.03581v1} (18 December 2026). Conditional use only.
+\bibitem{grid} Blake Stone research repository. \emph{Every fixed connected graph on the square grid}. \href{https://github.com/blakestone-x/math/blob/bb98f297238d3cfef82766d2ab25ebf6dff7b540/Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/Every-Fixed-Graph-Exact-Square-Grid-Law.md}{Earlier square-grid manuscript and proof}.
+\end{thebibliography}
+\end{document}
