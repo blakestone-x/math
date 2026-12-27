@@ -12,6 +12,10 @@
 
 **New sharp PDE classification:** [Exact all-p commutator interval on every planar polygon, including holes](Analysis/TerElst-Ouhabaz-Polygon-DtN-Exact-Sharp-Commutator-Interval-20261228/), determined by the most reentrant angle; every nonconstant Lipschitz multiplier fails at and outside both endpoints. Dual cold; stronger companion to Problem3, classical kernel/commutator prior credited.
 
+**New named geometry conjecture:** [Power-Wasserstein exact mean-kernel phase and all univariate BW deformation rigidity](Geometry/Thanwerdas-Pennec-Power-Wasserstein-Exact-Mean-Kernel-Threshold-20261228/), unique threshold 2.610<p0<2.611 with rational exact checker; prior Hiai–Petz families and source p≤1 credited, dual cold.
+
+**New named planar graph complexity answer:** [Full CFON2 is NP-complete, with sharp planar bipartite maximum-degree threshold five versus four](Graph-Theory/Hlineny-Malik-Planar-CFON-Two-Coloring-Degree-Threshold-20261228/), prior planar Boolean CSP dichotomy and source leaf idea credited; dual cold.
+
 **New named mathematical-physics resolution:** [2015 resonant shrinking sign-changing inclusion, full fixed-index spectral asymptotics](Analysis/Chesnel-Claeys-Nazarov-Resonant-Shrinking-Inclusion-Full-Fixed-Index-Spectrum-20261228/), exact positive nearfield multipole cluster, ordered positive/negative convergence, rank-m norm-resolvent defect. Independent audits of both proofs, prior nonresonant and negative techniques credited; smooth 3D fixed contrast only, external priority provisional.
 
 **New actual Lean theorem:** [Normalized determinant of every finite nonempty loopless strongly connected receiving Laplacian is irreducible](Number-Theory/Pineda-Montoya-EtAl-Generic-Directed-Laplacian-SCC-Galois-20261228/DirectedConnectivity-Lean/) — 55 unique standard-only local declarations, three fresh modules and importer. Homogeneous moving characteristic and Galois group remain prose.
