@@ -1,0 +1,3 @@
+# Actual finite dope-matrix witness in Lean
+
+22 standard-only declaration checks passed author build and independent root replay. Actual Mathlib polynomials, iterated derivatives, degree constraints and finite row matching imply a normalized quadratic root constraint for any competitor polynomial and any nonzero node, given the exact Pell parameter relations. Existence of Pell parameters, normalization and all-degree equivalence remain prose. [Module](QuadraticDope.lean) · [check](Check.lean) · [build](build.sh) · [replay](replay.log). Set `QUADRATIC_DOPE_DEPS` or pinned built packages under `.lake/packages`.

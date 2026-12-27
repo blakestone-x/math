@@ -8,6 +8,11 @@ Sarvesh Kapre's [Dec. 26 revised preprint](https://sarveshkapre.com/papers/prefe
 
 ## New high-priority results
 
+- [3-sunlet model affine dimension](Combinatorics/Gross-Krone-Martin-Cox-Three-Sunlet-All-Abelian-20261228/README.md): exact all finite abelian groups M≥5 (B trivial), resolving general even-order remaining case; prior odd theorem credited, level-1 consequence.
+- [Unbounded convex polygon opaque super-guarding](Computational-Geometry/MIT-CompGeom-SuperGuarding-Unbounded-Convex-Polygons-20261228/README.md): complete exact counts including parallel and nonparallel rays; Aldous–Barber–Üngör's earlier known regimes credited.
+- [Kao–Osting first spectral gap](Mathematical-Physics/Kao-Osting-Optimal-First-Spectral-Gap-20261228/README.md): exact high-contrast global optimal barrier shrinking constant, refined gap ratio and eventual unique width; prior one-barrier theorem credited.
+- [Variable-gradient kinetic chemotaxis](Mathematical-Physics/Perthame-EtAl-Kinetic-Chemotaxis-Uniform-Drift-20261228/README.md): rigorous even-baseline static varying-gradient diffusion limit with new memory flux; no physical validation.
+- [Dependent-increment adversarial concentration](Probability/Diaconis-Graham-He-Spiro-Dependent-Increment-Chernoff-20261228/README.md): actual source Lemma 3.9 strengthened to sharp quadratic relative deviation exponent under restricted tail hypotheses, no horizon prefactor.
 - [Sharp inscribed-cone Grünbaum stability](Convex-Geometry/Tanganelli-Castrillon-Gruenbaum-Sharp-SquareRoot-Stability-20261228/README.md): optimal contained exponent 1/max(3,n), distinct from unrestricted optimal 1/2; exact matching arbitrary-orientation obstructions. Standalone papers for both.
 - [Universal finite weighted-shift Lie algebra](Mathematical-Physics/Schirmer-Pronko-Universal-Weighted-Shift-Lie-Algebras-20261228/README.md): full classical/exceptional G2/principal and zero-block marked classification. Actual finite all-dimension Cartan Lean component, prior classical subgroup theorem credited.
 - [Spiro Conjectures 5.7 and 5.9](Graph-Theory/Spiro-Polynomial-Relations-Regular-Biregular-20261228/README.md): connected regular/biregular equivalence for all powers, weighted extension and disconnected scope repair.
