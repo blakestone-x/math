@@ -1,0 +1,3 @@
+# Exact rectangular obstacle detour: sharp ratio 1+a₂/a₁
+
+Exact all-dimensional boundary/exterior dilation for a rectangular box depends only on the two shortest sides; same bound for arbitrary orientations of disjoint closed box collections. Resolves the source's disjoint square-rod suspicion: uniform factor two and bounded doubling, independent of lengths and orientations. Distinct interior-only touching convention; no touching-closed/axis-plate claim. Classical fat detour and source path/TSP method credited; randomized PTAS corollary, not new algorithm. Two independent internal mathematical/source audits passed; priority provisional. [Proof](paper.md) · [Audit A](audit-a.md) · [Audit B](audit-b.md).
