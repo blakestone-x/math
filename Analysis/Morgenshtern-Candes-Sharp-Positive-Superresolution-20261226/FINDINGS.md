@@ -1,0 +1,104 @@
+# A guide to the research and its verification
+
+**26–27 December 2026** · [Rebuild script](reproduce.py) · [Research landscape and corrections](../../Probability/Derrida-Retaux-Critical-Profile-and-Free-Energy-20261226/LANDSCAPE.md) · [Project index](README.md)
+
+For a result with a machine-checkable chain of deductions, start with **Odell's problem**. For a proposed sharp theorem with several applications, start with **polynomial domination**. For the difference between a best limiting constant and an attained one, start with **Little Grothendieck**. Priority judgments remain provisional. Independent reports in these directories are internal mathematical reviews. No specialist endorsement is implied.
+
+## Four negative answers with Lean proofs
+
+### 1. Odell's question about quotients of a function space
+
+[Odell, 1992, Problem 4](https://arxiv.org/abs/math/9201219) asks whether every infinite-dimensional closed subspace of every quotient of $C[0,\omega^\omega]$ must contain a copy of $c_0$. Here $c_0$ consists of scalar sequences tending to zero, with the maximum norm.
+
+There is a closed real subspace $N$ such that $C[0,\omega^\omega]/N$ contains a linear isometric copy of $\ell_2$. This closed Hilbert subspace is reflexive, so it cannot contain $c_0$. This also addresses the more general question attributed to Rosenthal by [Gasparis, p. 2](https://arxiv.org/abs/0809.1808).
+
+[Manuscript](Convex/Odell/paper.pdf) · [Formal statement, dependencies and replay](Convex/Odell/formal/README.md) · [Final theorem](Convex/Odell/formal/OrdinalQuotient.lean) · [Source and axiom output](Convex/Odell/formal/receipt.txt)
+
+The formal construction uses the specified ordinal with its order topology. The general representation results in the paper have separate written proofs. The [complex follow-up](Convex/Odell/Complex/README.md) and [cycle criterion](Convex/Odell/Complex/Cycles/README.md) investigate which norms can be represented **isometrically**. Even smooth norms on a complex plane can distinguish different ordinal heights.
+
+### 2. Uniformly smoothing a convex function while preserving convexity
+
+For $f(x)=\|x^+\|_2$ on real $\ell_2$, uniform smoothing fails even though $f$ is convex and 1-Lipschitz. If a convex $C^2$ function $g$ lies below $f+b$ globally and above $f-a$ on positive vectors of length $R$, then $R\le a+b$. A uniform approximation with error $M$ would force every radius to be at most $2M$. A global minorant cannot even achieve error below one on the unit ball. This answers [Azagra and Mudarra, Problems 1.4 and 1.5](https://arxiv.org/abs/1411.0471v1).
+
+[Manuscript](Convex/paper.pdf) · [Precise Lean conclusions](Convex/formal/README.md) · [Proof](Convex/formal/Convex.lean) · [Receipt](Convex/formal/receipt.txt) · [Prior work](Convex/prior.tex)
+
+### 3. Positive isometric embeddings of spaces of continuous functions
+
+The answer to Rondoš and Sobota's Question 4.6 is **no**. The proof gives compact Hausdorff spaces $L,K$ with $L$ nonmetrizable, an isometric embedding $C(L,\mathbb R)\to C(K,\mathbb R)$ and an obstruction to every positive linear isometric embedding for this pair. The [paper](Convex/Odell/Complex/Positive/paper.pdf) also studies which positive projections and lattice embeddings are possible.
+
+[Overview and comparison](Convex/Odell/Complex/Positive/README.md) · [Lean scope](Convex/Odell/Complex/Positive/formal/README.md) · [Final theorem](Convex/Odell/Complex/Positive/formal/Answer.lean) · [Receipt](Convex/Odell/Complex/Positive/formal/receipt.txt)
+
+### 4. Octahedrality in a free Banach lattice
+
+[Question 5.4 of Dantas, Martínez-Cervantes, Rodríguez Abellán and Rueda Zoca](https://arxiv.org/abs/2007.05288v1) fails already for the three-dimensional cube. Octahedrality would let us find a single unit vector whose sum with each of four prescribed unit vectors has norm arbitrarily close to two. Four specific tests give an upper bound of $7/4$. Lean proves the obstruction and attains the bound for those tests **in the concrete function model**. The identification of that model with the free lattice and the matching guarantee for arbitrary finite lists are written proofs.
+
+[Manuscript](Convex/Odell/Complex/Positive/Daugavet/paper.pdf) · [Four tests](Convex/Odell/Complex/Positive/Daugavet/cube.tex) · [Lean model](Convex/Odell/Complex/Positive/Daugavet/formal/README.md) · [Final theorem](Convex/Odell/Complex/Positive/Daugavet/formal/Answer.lean) · [Receipt](Convex/Odell/Complex/Positive/Daugavet/formal/receipt.txt)
+
+## Three proposed theorems to scrutinize next
+
+### Polynomial domination
+
+On a space of complex continuous functions, one probability measure can control *every* input to a fixed scalar homogeneous polynomial $P$ of degree $n\ge2$. The bound is
+
+$$
+ |P(x)|\le Cn\|P\|\|x\|^{n-2}\int |x|^2\,d\mu .
+$$
+
+The factor $n$ has the right order on every infinite compact space. In a complex JB*-triple the integral becomes $\|Sx\|^2$ for one contraction $S$ into Hilbert space. The degree order is sharp at every infinite rank. For $r$ by $r$ matrices the cost has order $\min(n,r)$, and on $d$ complex coordinates with maximum norm it has order $\min(n,\sqrt d)$.
+
+One difficulty is that the projections used to separate large and small entries need not commute. The proof inserts the large parts in random order, sends the small parts through the adjoints in reverse order, and estimates the accumulated energy by telescoping. A signed graph construction gives the lower bound. For real function spaces the quadratic lower bound leaves a squared logarithm unresolved in the upper estimate.
+
+[Paper](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/paper.pdf) · [What changes relative to prior work](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/README.md) · [Upper bound](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/ordered.tex) · [Lower bound](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/star.tex) · [Application to Problem 4.3 of Cabezas, Martín and Peralta](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/problem43.tex) · [Partial Lean verification](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/formal/README.md) · [Reviews](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/reviews) · [Next steps](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/HANDOFF.md)
+
+### Little Grothendieck on complex JB*-triples
+
+[Kalenda, Peralta and Pfitzner](https://arxiv.org/abs/2002.12273v3) ask how well one functional can control a Hilbert-valued operator. For every $\varepsilon>0$ and bounded linear $T$ from a nonzero complex JB*-triple into a Hilbert space the proposed result gives one norm-one functional $\phi$ with
+
+$$
+ \|Th\|\le(\sqrt2+\varepsilon)\|T\|\|h\|_\phi
+ \qquad\text{for every }h.
+$$
+
+The functional can be normal for weak-star to weak continuous maps on JBW*-triples. This gives affirmative answers to Questions 8.1 and 8.7, and the sharp universal infimum in Question 1.2. The analogous one-state question on algebras has optimal constant 2. The proof first perturbs the squared norm on the Hilbert image. The error in its second variation can then be absorbed in the quantity being estimated.
+
+The exact $\sqrt2$ bound is proved for atomic JBW*-triples in the normal setting and for triples with atomic bidual. The general endpoint remains open here. A trace comparison in an exploratory argument was [corrected](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/Constants/obstacle.tex). The proposed diffuse counterexample ultimately admits the [desired functional](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/Constants/odometer-sparse.tex) even when the restricted commuting construction provably fails.
+
+[Paper](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/Constants/paper.pdf) · [Results by question](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/Constants/README.md) · [Perturbation proof](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/Constants/metric.tex) · [Partial Lean verification of the alternative proof](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/Constants/formal/README.md) · [Reviews](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/Constants/reviews) · [Next steps](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/Constants/HANDOFF.md)
+
+### A second-order Whitney extension theorem
+
+[Johanis, Problem 18](https://arxiv.org/abs/2507.09384v1) asks about $\ell_2$. The proposed result applies to any real Hilbert space. On a closed set assign a quadratic Taylor polynomial $P_a$ to each point $a$. Suppose for $j=0,1,2$ that
+
+$$
+ \|D^j(P_a-P_b)(a)\|=o(\|a-b\|^{2-j})
+$$
+
+as distinct $a,b$ tend to any one point of the set. Then one scalar Fréchet $C^2$ function realizes all those Taylor polynomials. The challenge is to keep control of both derivatives without dependence on dimension. The discounted iteration is formalized. The geometric construction and passage to a smooth function require the written proof.
+
+[Paper](Moments/Rio/Whitney/paper.pdf) · [Scope and higher-order estimates](Moments/Rio/Whitney/README.md) · [Formal component](Moments/Rio/Whitney/formal/README.md) · [Internal reviews](Moments/Rio/Whitney/reviews)
+
+## Further lines of investigation
+
+* [Tensor powers and the Daugavet property](Convex/Odell/Complex/Positive/Daugavet/Powers/README.md). Theorem 20 gives a single example over each field whose ordinary and symmetric projective and injective powers all lose the property in every degree at least two. Theorem 38 gives the two injective conclusions for a closed subspace of scalar $L_1$ with its inherited norm. [Manuscript](Convex/Odell/Complex/Positive/Daugavet/Powers/paper.pdf) · [Reviews](Convex/Odell/Complex/Positive/Daugavet/Powers/reviews)
+* [Exact Euclidean representations](Convex/Odell/Complex/Polydisks/Balls/Compression/README.md). Theorem 8 gives a subexponential bound for the number of copies needed in an exact construction using a smooth plane. [Manuscript](Convex/Odell/Complex/Polydisks/Balls/Compression/paper.pdf)
+* [Positive super-resolution](README.md#precise-claims). With the stated crowding and cutoff assumptions, the proposed sharp amplification orders are $(H/f)^{2r}$ for positive residual minimization and $(H/f)^{2r-1}$ for minimax recovery. There is no additional target separation condition. For signed and complex signals see the [algorithm](Algorithms/README.md) and [prediction results](Prediction/README.md).
+* [Derrida–Retaux recursions](../../Probability/Derrida-Retaux-Critical-Profile-and-Free-Energy-20261226/README.md). The [comparison with concurrent work](../../Probability/Derrida-Retaux-Critical-Profile-and-Free-Energy-20261226/LANDSCAPE.md) identifies substantial overlap in early finite-moment results. Read it before assessing the later results on random offspring and fluctuations. Related studies include [Laplace inversion](../../Probability/Derrida-Retaux-Critical-Profile-and-Free-Energy-20261226/Laplace/README.md), [a finite certificate](../../Probability/Derrida-Retaux-Critical-Profile-and-Free-Energy-20261226/Constant/README.md) and [control](../../Probability/Derrida-Retaux-Critical-Profile-and-Free-Energy-20261226/Control/README.md).
+* [Rényi heat flow](../../Analysis/Renyi-Heat-Concavity-and-Fourier-Variance-20261226/README.md) and [extrema of stable processes](../../Probability/Symmetric-Levy-Flight-Extrema-and-Stable-Bridge-Decomposition-20261226/README.md) are separate earlier investigations. Their conclusions and limitations are local to those studies.
+
+## Reproduce the record
+
+Work in a fresh checkout or extract the archive containing the four dated project trees. Run the following in the directory containing this guide. The recorded environment used Linux x86-64, Python 3.12.14 with SymPy 1.14.0, TeX Live with latexmk, Poppler pdftotext, Git, Bash and Lean 4.37.1. For the Lean part use a built mathlib4 checkout at [58f6e1a](https://github.com/leanprover-community/mathlib4/commit/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf) with the matching Lake dependencies. Put the release binaries on PATH for the standalone proofs.
+
+```sh
+python3 reproduce.py --only papers
+python3 reproduce.py --only checks
+python3 reproduce.py --only lean --mathlib /path/to/mathlib4
+```
+
+The [script](reproduce.py) also accepts `--mathlib /path/to/mathlib4` alone to run all three stages.
+
+1. Recompile 36 manuscripts in temporary output directories. Compare the complete text extracted with `pdftotext -layout` to the published PDFs. Byte identity of the PDFs is unnecessary. Matching text by itself cannot certify formulas or layout.
+2. Replay the listed computational tests, including the two finite-certificate scripts and independent cross-checks. Most compare transcripts verbatim. Three run with assertions and an exit-status check. Some additional exploratory programs have separate instructions in the local directories.
+3. Check all 22 Lean receipts, with 50 Lean files and 276 axiom reports. These counts include supporting results, repeated dependencies and conditional lemmas. Consult the formal README for the precise scope of each conclusion.
+
+To continue the mathematics, the [general endpoint](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/Constants/HANDOFF.md) and [degree dependence for real polynomials](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/HANDOFF.md) are particularly useful tests. The first asks how to retain coupled spectral data in a diffuse limit. The second asks whether a loss from summing over input sizes is intrinsic.
