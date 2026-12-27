@@ -54,3 +54,7 @@ python3 -B verify.py | diff -u checks.txt -
 ```
 
 The [symbolic check](verify.py) supplies explicit choices for the moment and scale inequalities. It divides out endpoint powers and expands the remaining polynomials in the Bernstein basis on the unit interval. Every coefficient is strictly positive. The [receipt](checks.txt) records minimum coefficients. This verifies one piece of bookkeeping throughout the open parameter range. No numerical experiment is used as proof of a spectral limit.
+
+## Two normalizations near criticality
+
+The [transition paper](NearCritical/paper.pdf) treats lattice walks in the square with coupling tending to two at any rate from either side, and continuum motion from below on arbitrary bounded planar open sets. Let $c$ be the limit of $\exp[-(\gamma_N-2)_+\log\log N/2]$. Under the normalization giving convergence to critical area the typical lattice clock retains the fraction $c$ of the critical clock. The fraction $1-c$ appears as an atom at zero in limiting scalar spectral measures and as constant paths from mass-sampled sites. [Theorems and limitations](NearCritical/README.md) · [Proofs](NearCritical/paper.tex) · [Reviews](NearCritical/reviews)

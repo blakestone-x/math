@@ -1,6 +1,6 @@
 # Essential spectrum at criticality
 
-**27 December 2026** · [Research manuscript](paper.pdf) · [LaTeX](paper.tex) · [Independent critical review](reviews/critical-review.md) · [Main project](../README.md)
+**27 December 2026** · [Research manuscript](paper.pdf) · [LaTeX](paper.tex) · [Independent critical review](reviews/critical-review.md) · [Embedded eigenvalue review](reviews/embedded-audit.md) · [Main project](../README.md)
 
 [Berestycki’s Problem 4.4](https://arxiv.org/pdf/2512.02538v1#page=21) asks what happens to the spectrum at criticality. [Wong’s Theorem 1.7](https://arxiv.org/abs/2609.35681v1) proves that zero belongs to the essential spectrum. Even a sequence of isolated positive eigenvalues accumulating only at zero and infinity would be compatible with that conclusion.
 
