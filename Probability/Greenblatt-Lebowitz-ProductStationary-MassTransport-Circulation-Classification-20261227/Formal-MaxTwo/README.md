@@ -1,0 +1,5 @@
+# Actual symbolic finite-graph product-measure counterexample in Lean
+
+For η∈(0,1) the actual max-two rates are nonnegative and positive whenever feasible. Actual finite mass-sector states, mass-preserving directed transfers and reverse predecessor; exact stationarity master equality at every state on every finite undirected Mathlib SimpleGraph; uniform sector distribution and geometric product sector weights. `MassCirculation.exact_counterexample` simultaneously verifies every mass-sector balance and proves nonfactorization for ANY positive single-site f, using masses 1,2,3. General circulation classification, continuous example and infinite process theorem remain mathematical prose.
+
+Author elaboration and independent fresh pinned proof module and importer returned EXIT0, 29 distinct standard-only axiom reports and no warnings. No new axiom, sorry/admit or native decision. Build via `MASS_CIRCULATION_DEPS`, `LEAN_BIN`, `bash build.sh` with pinned Lean 4.30.0-rc1 and packages. [Axiom report](AXIOMS.txt). No public clean-checkout CI claim.
