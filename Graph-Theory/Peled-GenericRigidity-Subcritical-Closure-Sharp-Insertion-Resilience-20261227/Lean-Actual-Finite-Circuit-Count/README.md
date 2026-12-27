@@ -1,0 +1,3 @@
+# Actual finite support-minimal circuit count and rigidity stress map in Lean
+
+Two independent pinned local builds passed. For any finite coordinate linear subspace of dimension r, actual inclusion-minimal support vectors give a circuit-support injection into (r−1)-coordinate subsets and hence the exact binomial upper bound, with inserted-coordinate nullity bound. Specializes to an actual Euclidean rigidity stress map and local equilibrium under a stated generic local-independence premise. All 21 distinct axiom reports standard-only. The random graph thickness/thinning and genericity argument remain mathematical prose. No public CI claim.
