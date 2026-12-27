@@ -1,0 +1,75 @@
+# Directionally convex sub-Poisson regularity does not ensure finite space–time SINR delay
+
+Candidate negative answer to the annealed finite-mean interpretation of the arbitrary sub-Poisson delay question in Błaszczyszyn–Yogeshwaran, using their own Bernoulli perturbed-lattice family; sharp logarithmic tail and annealed two-point delay scale. Mathematical stochastic network model only, not actual communications-system performance.
+
+## 1. Source, exact scope and prior
+Bartłomiej Błaszczyszyn and Dhandapani Yogeshwaran, On comparison of clustering properties of point processes, Adv Appl Probab 46 (2014), DOI10.1239/aap/1396360100, https://arxiv.org/pdf/1111.6017, published §6.3.2 (preprint applications and further research): after noting the finite space–time SINR delays for Poisson plus a lattice or a simple perturbed lattice, explicitly leaves generalization to arbitrary sub-Poisson point processes open. Their §4.2.1, preprint pp.10–11 lines529–550, already establishes directional-convex domination for uniform-cell perturbed lattices with Bin(n,λ/n) replication. We use n=1 and λ∈(0,1); no novelty of this PP or its dcx comparison. Lattice periodic shift is used to obtain stationarity while keeping conditional homogeneous intensity.
+
+Underlying source François Baccelli, Bartłomiej Błaszczyszyn and Omid Mirsadeghi, Optimal Paths on the Space–Time SINR Random Graph, https://arxiv.org/pdf/0911.3721. §2 model, Eq(1), Proposition3.1 and Corollary3.3 prove infinite typical-node mean exit delay for Poisson, due to voids, exponential fading and positive noise. Their Prop3.3 proves divergence of the expected two-fold Palm source-destination optimal delay divided by their distance. We extend the *negative* mechanism to a strongly sub-Poisson PP; the source's Poisson void and geometric waiting logic receives full credit. We establish an exact logarithmic exit tail and exact exponent on the log of the annealed delivery expectation in this PP. No assertion of almost-sure quenched divergent linear-distance time constant, which is not implied by an infinite expectation (the original source §3.3 expressly distinguishes those). We don't dispute finite point-to-point delays a.s., nor the finite result when there is a guaranteed filled lattice scaffold. Prior searches of exact source ID/title, “sub-Poisson exit delay”, Bernoulli perturbed lattice time-space SINR, recent authors' work and public proof registries found the original PP and Poisson delay mechanism, not this exact arbitrary sub-Poisson counterexample with sharp exponents. Current repo exact 1111.6017 search empty. Priority provisional.
+
+## 2. Model and result
+Let 0<u≤1 be the occupation probability, and let U be uniform in [0,1)². Given U, partition plane into half-open cells U+k+[0,1)² for k∈Z². Independently each cell is occupied with probability u, in which case it contains one uniformly distributed node; occupied locations independent. Denote Φ_u the resulting stationary simple point process of intensity u. Conditional count per cell is at most one. For every u∈(0,1), Φ_u is strongly dcx sub-Poisson, not merely weakly sub-Poisson.
+
+Use exactly the space–time SNR/SINR channel assumptions in underlying source: time slots, Bernoulli medium access with probability p∈(0,1) independently for all nodes and slots, independent noise W≥0 with w_*:=essinf W∈(0,infty), finite W a.s., i.i.d. exponential fading F of rate μ>0 for all directed pairs and slots. Path loss denominator ℓ(r)=(Ar)^β, A>0, β>2. SINR threshold θ>0. Time marks independent conditional on Φ; interfering signals are summed as in source, and a successful directed edge from x to y requires x transmitting and y not transmitting. Define κ=μ θ A^β w_*>0.
+
+Let L_x be the first time slot count needed to leave node x for any other node (the source's exit delay), and P_{x,y} the shortest space–time path delay to y, allowing advance knowledge of marks as the source does. The Palm laws are denoted P^x and P^{x,y}. Then for every 0<u<1:
+
+    log P^0(L_0>t) ∼ −π |log(1−u)| (log t/κ)^{2/β},  t→∞.     (A)
+
+Every strictly positive annealed moment of L_0 is infinite, while L_0 and each fixed source-destination delay are finite a.s.
+
+Uniformly over deterministic x,y with distance D→∞ (using the explicit twofold Palm version below),
+
+    D^{−β} log E^{x,y} P_{x,y} → κ.                         (B)
+
+In particular the twofold Palm expected optimal delay grows faster than linear, refuting the arbitrary strong sub-Poisson extension even for the same actual metric of source Proposition3.3. For u=1, by contrast, the Palm exit delay has uniformly bounded geometric tails, and one can route from point to point in conditional expected time O(1+D) through adjacent filled cells. Thus any positive thinning, however small, destroys the annealed finite-delay conclusion and produces the exact logarithmic heavy tail. No quenched asymptotic speed assertion for the thinned infinite graph.
+
+## 3. Strong sub-Poisson property and Palm law
+Stationarity: a translation changes U by its translation modulo Z², preserving its uniform law, and reindexes iid cell variables. Conditional mean measure u times Lebesgue measure for every U. Simplicity and local finiteness are immediate. Ergodicity under all translations also holds: invariance under integer shifts and ergodicity of the iid cell field imply a translation-invariant event's conditional indicator depends only on U (a.s.). Invariance under all real shifts then forces constant almost everywhere on the uniform torus.
+
+For disjoint bounded Borel test sets B_1,…,B_m, conditional on U each cell contributes count vector with either zero or one point. Compare it to an independent homogeneous Poisson process of intensity u in the same cell. Its Poisson number K has mean u and dominates Bernoulli(u) in ordinary convex order: for any convex function on the integers, linear interpolation between zero and one is a lower bound for all integer indices. Given K, place K iid uniform cell points in both replication models. If f is dcx on the count vectors, the expectation g(k) of f evaluated at the sum of k iid nonnegative mark-count vectors is discretely convex: the second difference is average mixed incremental difference f(z+v+w)−f(z+v)−f(z+w)+f(z)≥0 for v,w≥0. Hence Bernoulli vs Poisson comparison gives dcx domination for each cell. Finite independent sums preserve dcx order by conditioning on other summands; bounded test sets intersect finitely many cells. Arbitrary overlapping test sets can be treated via their finite disjoint Boolean refinement and nonnegative linear recombination (preserves directional convexity), or directly via the same nonnegative mark argument. The comparison target conditioned on U is a homogeneous Poisson process of intensity u, independent of U in law. Integrating the phase preserves the comparison. Thus Φ_u≤dcx Poisson(u) exactly. This is also a direct instance of the authors' §4.2.1 perturbation theorem.
+
+For fixed phase and x away from cell boundaries, the spatial intensity at x is u regardless of U, so the single-point Palm kernel is obtained by taking U uniform as before, forcing the cell containing x to place its one point exactly at x, and leaving every other cell's independent law unchanged. Formally this follows by the Campbell identity applied to the independent cell marks, integrating their uniform point locations; boundaries have phase-probability zero. For |x−y|>√2 the two points lie in distinct cells for every phase except null boundaries. Their conditional two-point factorial moment density is u² independent of U. Consequently the twofold Palm law has the same uniform phase, forces those two cells to contain the two deterministic points, and leaves all others iid as before. This provides an explicit regular Palm version for every fixed such pair; no claim of Poisson Slivnyak for this process.
+
+## 4. Uniform geometry and Rayleigh conditional delay estimates
+The number of cells that intersect a ball B(x,r) differs from πr² by O(r+1), uniformly in x and U: their union is between the ball and its enlargement by the cell diameter √2. Similarly the number of fully contained cells differs by O(r+1) using erosion by √2. Thus any realization has at most O((1+r)²) nodes in every radius-r ball, even under the above Palm kernels. For a point x of Φ, let R be distance to its nearest other node; Palm R>0 finite a.s. because countably many independent occupied cells, at least one almost surely and local finiteness. Under P^x with u<1, independence gives
+    (1−u)^{π r²+O(r+1)} ≤ P(R>r | U) ≤ (1−u)^{π r²−O(r+1)},
+by forcing absence of all cells intersecting the ball other than the already forced cell (lower bound), and requiring absence of every fully contained non-forced cell (upper). Hence
+    log P^x(R>r)=π r² log(1−u)+O(r+1).                    (1)
+All constants uniform in phase and center. For the twofold Palm law, if r<D=|x−y|, the same lower bound holds for no other node within r of x, because the forced destination cell's sole point is y outside that radius even if the cell intersects the ball. Excluding both forced cells changes at most two counts.
+
+For a given static environment, let p_exit(Φ,x) denote per-slot probability of at least one successful outgoing edge. Suppress interference and ignore access restrictions for an upper bound; a receiver at distance d has success probability ≤exp(−κ d^β), because W≥w_* a.s. With shell counting and β>2,
+    p_exit≤sum_{y≠x} exp(−κ|y−x|^β)
+           ≤ K (1+R)² exp(−κ R^β).                       (2)
+Indeed partition distances into [R+j,R+j+1), j≥0, count ≤K_0(1+R+j)²; (R+j)^β≥R^β+j^β and (1+R+j)²≤(1+R)²(1+j)². Then sum in j finite and uniform.
+
+For a lower bound on a direct successful edge of arbitrary length r>0 from x to y, impose x transmitter and y receiver, probability p(1−p). Its Rayleigh fading conditional factor, averaged over receiver noise and interference, is
+    p(1−p) E exp[−μ θ (Ar)^β W] ×
+       prod_{z∈Φ\{x,y}} (1−p+p/[1+θ(r/|z−y|)^β]).
+This is the standard independent fading/ALOHA product: condition on all other transmit powers and integrate desired exponential fade, then integrate independent exponential interfering fades and Bernoulli access marks. For infinite products, truncate to finite sets and use monotone convergence of exp of negative interference. Interference finite a.s. in each fixed locally finite geometry because distances to a fixed receiver have positive local minimum and far counts O(r²), β>2. For every δ>0 the noise factor is at least a positive constant depending on δ times exp[−(κ+δ)r^β] by the definition of essential infimum. With x_z=θ(r/|z−y|)^β, the negative log of each interference factor is at most [p/(1−p)] x_z/(1+x_z). The sum over z is at most K'(1+r²), uniformly in geometry: use count O((1+r)²) for |z−y|<max(1,r), then dyadic shells beyond max(1,r) with each far contribution bounded by θ r^β/d^β, geometric series convergent since β>2. For r<1 near count O(1) and far sum O(r^β). Thus
+    p_direct(Φ;x,y) ≥ kδ exp[−(κ+δ)r^β−K'(1+r²)]          (3)
+with kδ>0, independent of geometry and endpoints. In particular for nearest neighbor r=R, (3) is a lower bound on p_exit. Since conditional slots iid in time, the first exit delay L_x is geometric with parameter p_exit, and direct-edge waiting delay geometric with parameter p_direct. Geometric variables supported on {1,2,…} are used; any convention differing by one slot has the same asymptotics. Equation (3) also proves all such delays finite a.s. conditional on a static configuration, and direct waiting bounds optimal path delay.
+
+## 5. Exact log exit-delay tail
+Let T be an integer tending to infinity and v=log T. Given ε∈(0,1), set
+    r_+=[(1+ε)v/κ]^(1/β),   r_-=[(1−ε)v/κ]^(1/β).
+On R≥r_+, (2) gives T p_exit→0 uniformly in the event; the polynomial prefactor cannot offset the extra εv exponent and its bound decreases for large R. Therefore P(L_x>T | Φ)≥1−T p_exit→1 uniformly there. Equation (1) gives
+    liminf log P^0(L_0>T)/v^(2/β)
+          ≥ −π|log(1−u)| [(1+ε)/κ]^(2/β).
+On R≤r_-, choose δ>0 small enough that (κ+δ)(1−ε)/κ<1−ε/2. The interference term K'(1+r_-²)=o(v), as β>2. Lower bound (3) with nearest neighbor gives p_exit≥exp[−(1−ε/3)v] for all sufficiently large T, uniformly in the event (absorbing constants). Hence conditional tail ≤exp(−T p_exit)≤exp(−T^(ε/3)), negligible versus the tail in (1). Splitting on R≤r_- or R>r_- yields
+    limsup log P^0(L_0>T)/v^(2/β)
+          ≤ −π|log(1−u)| [(1−ε)/κ]^(2/β).
+Then ε↓0 proves (A). Extension from integer T to real t by monotonicity. Since 2/β<1, the annealed tail is slower than every negative power of t; for any moment order s>0, t^s P(L_0>t)→infty and hence E L_0^s=∞. This is a quenched-geometric mixture, not a contradiction to a.s. finite conditional delays.
+
+## 6. Exact log expected two-point delivery scale
+For D=|x−y|>√2, use P^{x,y} as above. Upper bound by direct waiting (3):
+    E^{x,y} P_{x,y} ≤ kδ^{-1} exp[(κ+δ)D^β+K'(1+D²)].
+For fixed ε∈(0,1), take r=(1−ε)D. The event no other node within distance r of x has probability under this twofold Palm law at least exp[−π|log(1−u)|r²−O(r+1)]. On that event (2) gives conditional mean exit delay ≥K^{-1}(1+r)^{-2}exp(κ r^β), since the geometric mean is inverse probability and the upper bound function decreases for large r. Optimal path to y cannot arrive before exit, whether or not future channel conditions are known. Therefore
+    E^{x,y} P_{x,y} ≥ K^{-1}(1+r)^{-2}
+                    exp[κ r^β−π|log(1−u)|r²−O(r+1)].
+Divide logarithms by D^β and take limits; β>2 makes the quadratic term vanish. Sending δ↓0 and ε↓0 gives (B) uniformly. No claim about almost-sure scaled delay, whose analysis requires different ideas because rare initial configurations dominate this expectation.
+
+For u=1 every cell filled. Nearest-other distance is uniformly bounded (choose any neighbor cell), hence (3) gives a geometry-independent positive lower exit probability and all exponential-in-time moments below a fixed positive rate. For two endpoints choose a route via their occupied cells connected by axis-neighbor cell indices, with O(1+D) hops, each of uniformly bounded Euclidean length. At each hop repeatedly wait for that direct success; the conditional expected waiting time per hop is bounded by a universal constant by (3) and the fresh independent time slots after previous stopping epochs. Thus there is a nonanticipating route with conditional expected delay O(1+D) and finite Palm mean exit delay, consistent with the source's filled-grid mechanism. This illustrates sharp discontinuity at full occupation without generalizing to arbitrary added Poisson marks.
+
+## 7. Review scope
+Cold audit should verify exact source open question vs positive finite grid result; homogeneous conditional intensity for dcx; Palm kernels and uniformly shifted grid cell count; Rayleigh interference product with ALOHA; exact exponent constants, twofold Palm timing and annealed scope. No novelty of model or known Poisson exit-delay obstruction, and no claim of practical network bounds.
