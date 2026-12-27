@@ -1,0 +1,5 @@
+# Actual finite sandpile least-action and comparison mechanism
+
+For arbitrary finite sites and nonnegative zero-diagonal transfer kernel P, the actual normalized legal full-topple recursion stabilizes under exhaustive schedules given a feasible barrier. The Lean theorem proves monotone bounded odometer and mass convergence, complementarity, schedule independence and full least action; strict-barrier affine mixing and permutation-invariant translation comparison; and exact normalization and rescaling for a fixed P. This verifies a central finite mechanism of the calibration-free parent. Uniform lattice barrier existence, continuum PDE and weak-* or uniform continuum convergence remain mathematical prose.
+
+Author source elaboration and independent pinned fresh module and importer EXIT0, 37 distinct standard-only axiom reports, no warnings, [`AXIOMS.txt`](AXIOMS.txt). No sorry/admit/native trusted decision. Local pinned reproducibility, not public clean-checkout CI. Run `bash build.sh` with Lean 4.30.0-rc1 and pinned package cache `SANDPILE_FINITE_DEPS` and `LEAN_BIN`.
