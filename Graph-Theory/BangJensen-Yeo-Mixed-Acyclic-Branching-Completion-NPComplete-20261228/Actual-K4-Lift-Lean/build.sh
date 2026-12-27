@@ -27,7 +27,7 @@ for spec in "${packages[@]}"; do
   [[ -d "$lib" ]] && lp="$lp:$lib"
 done
 export LEAN_PATH="$lp"
-modules=(MixedBranching)
+modules=(MixedBranching BetweennessBranching)
 for name in "${modules[@]}"; do
   cp "$here/$name.lean" "$obj/$name.lean"
 done

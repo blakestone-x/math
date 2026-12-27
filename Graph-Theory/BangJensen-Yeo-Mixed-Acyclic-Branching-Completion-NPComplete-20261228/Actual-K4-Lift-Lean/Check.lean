@@ -1,4 +1,4 @@
-import MixedBranching
+import BetweennessBranching
 
 #check MixedBranching.adj_symm
 #print axioms MixedBranching.adj_symm
@@ -86,3 +86,82 @@ import MixedBranching
 #print axioms MixedBranching.lift_vertex_count
 #check MixedBranching.forward_branches_reachable
 #print axioms MixedBranching.forward_branches_reachable
+
+#check BetweennessBranching.adj_symm
+#print axioms BetweennessBranching.adj_symm
+#check BetweennessBranching.adj_irrefl
+#print axioms BetweennessBranching.adj_irrefl
+#check BetweennessBranching.fixed_disjoint
+#print axioms BetweennessBranching.fixed_disjoint
+#check BetweennessBranching.root_forced
+#print axioms BetweennessBranching.root_forced
+#check BetweennessBranching.forced_parent
+#print axioms BetweennessBranching.forced_parent
+#check BetweennessBranching.forced_y0
+#print axioms BetweennessBranching.forced_y0
+#check BetweennessBranching.forced_za
+#print axioms BetweennessBranching.forced_za
+#check BetweennessBranching.forced_zc
+#print axioms BetweennessBranching.forced_zc
+#check BetweennessBranching.early_inequality
+#print axioms BetweennessBranching.early_inequality
+#check BetweennessBranching.reach_enters_cut
+#print axioms BetweennessBranching.reach_enters_cut
+#check BetweennessBranching.boundary_cut
+#print axioms BetweennessBranching.boundary_cut
+#check BetweennessBranching.cut_root_arc_unused
+#print axioms BetweennessBranching.cut_root_arc_unused
+#check BetweennessBranching.late_inequality_a
+#print axioms BetweennessBranching.late_inequality_a
+#check BetweennessBranching.late_inequality_c
+#print axioms BetweennessBranching.late_inequality_c
+#check BetweennessBranching.nonseparating_reverse
+#print axioms BetweennessBranching.nonseparating_reverse
+#check BetweennessBranching.AFirst_bounds
+#print axioms BetweennessBranching.AFirst_bounds
+#check BetweennessBranching.CFirst_bounds
+#print axioms BetweennessBranching.CFirst_bounds
+#check BetweennessBranching.rank_fixed
+#print axioms BetweennessBranching.rank_fixed
+#check BetweennessBranching.rank_unoriented
+#print axioms BetweennessBranching.rank_unoriented
+#check BetweennessBranching.rank_legal
+#print axioms BetweennessBranching.rank_legal
+#check BetweennessBranching.chosen_legal
+#print axioms BetweennessBranching.chosen_legal
+#check BetweennessBranching.chosen_out_cert
+#print axioms BetweennessBranching.chosen_out_cert
+#check BetweennessBranching.residual_old
+#print axioms BetweennessBranching.residual_old
+#check BetweennessBranching.residual_late_paths
+#print axioms BetweennessBranching.residual_late_paths
+#check BetweennessBranching.residual_all
+#print axioms BetweennessBranching.residual_all
+#check BetweennessBranching.nonseparating_forward
+#print axioms BetweennessBranching.nonseparating_forward
+#check BetweennessBranching.betweenness_equivalence
+#print axioms BetweennessBranching.betweenness_equivalence
+#check BetweennessBranching.initial_fixed_rank
+#print axioms BetweennessBranching.initial_fixed_rank
+#check BetweennessBranching.initial_acyclic
+#print axioms BetweennessBranching.initial_acyclic
+#check BetweennessBranching.nonseparating_unprescribed_equivalence
+#print axioms BetweennessBranching.nonseparating_unprescribed_equivalence
+#check BetweennessBranching.rank_orientation
+#print axioms BetweennessBranching.rank_orientation
+#check BetweennessBranching.rank_fixed_respected
+#print axioms BetweennessBranching.rank_fixed_respected
+#check BetweennessBranching.rank_arc_acyclic
+#print axioms BetweennessBranching.rank_arc_acyclic
+#check BetweennessBranching.finite_betweenness_refinement
+#print axioms BetweennessBranching.finite_betweenness_refinement
+#check BetweennessBranching.finite_linear_betweenness_equivalence
+#print axioms BetweennessBranching.finite_linear_betweenness_equivalence
+#check BetweennessBranching.residual_symm
+#print axioms BetweennessBranching.residual_symm
+#check BetweennessBranching.residual_connected
+#print axioms BetweennessBranching.residual_connected
+#check BetweennessBranching.vertex_count
+#print axioms BetweennessBranching.vertex_count
+#check BetweennessBranching.forward_spanning_reachable
+#print axioms BetweennessBranching.forward_spanning_reachable
