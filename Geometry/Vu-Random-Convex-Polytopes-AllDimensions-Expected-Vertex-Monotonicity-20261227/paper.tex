@@ -1,0 +1,392 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks[2]
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\supp}{\operatorname{supp}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Strict monotonicity of the expected vertex count\\ of random convex hulls in all dimensions}
+\author{Research manuscript for independent review}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(K\subset\R^d\) be a convex body, and let \(P_n\) be the convex hull of \(n\) independent uniform points of \(K\). We prove that the expected number of vertices of \(P_n\) strictly increases with \(n\), for every \(d\ge2\) and \(n\ge d+1\). The planar case was established by Devillers, Glisse, Goaoc, Moroz and Reitzner, and the three-dimensional case by Aiger in December 2026. The new range is every \(d\ge4\), without smoothness assumptions on \(K\). The proof extends Aiger's cap-centroid method using higher-codimension Brunn--Minkowski slice coupling, a dimension-dependent scalar comparison, and a lift-zonotope volume identity. It gives an explicit dimension- and sample-dependent positive lower bound for the increment. Higher face counts in dimension \(d\ge4\) are not addressed.
+\end{abstract}
+
+\section{Introduction and statement}
+The monotonicity of the expected number of vertices of a uniformly sampled convex hull was posed by Vu in 2005 \cite[Section 8.1, p.~1311]{vu}. Devillers, Glisse, Goaoc, Moroz and Reitzner \cite{dggmr} proved the planar case and established eventual facet monotonicity in certain regimes; their question includes other face numbers in higher dimensions. B\'ar\'any, Fradelizi, Goaoc, Hubard and Rote \cite[Section 2.4, p.~706]{bfghr} explicitly reiterated the vertex problem for uniform convex-body samples, in contrast to the counterexamples for general probability distributions. Beermann and Reitzner \cite{br} and Bonnet et al. \cite{bonnet} established facet-number monotonicity for particular distribution families. Most recently, Aiger \cite[Theorem~1.1]{aiger} proved all face-number monotonicities for every convex body in \(\R^3\). His paper reports discovery with an experimental Gemini 4 Carbon harness and a Lean formalization.
+
+We extend Aiger's essential geometric method; the low-dimensional cases are prior. In particular his cap-centroid construction, signed lift-zonotope integral, and cumulative moment subsolution are the conceptual antecedents of the argument below. The new steps are the higher-codimension slice coupling, general dimensional subsolution coefficients and scalar contradiction, and a simple all-dimensional positive kernel calculation.
+
+\begin{theorem}\label{thm}
+Let \(K\subset\R^d\) be a full-dimensional compact convex set, let \(X_1,X_2,\dots\) be independent uniform points in \(K\), and set \(P_n=\conv(X_1,\dots,X_n)\). For \(d\ge2\) and \(n\ge d+1\),
+\[
+   \E f_0(P_{n+1})>\E f_0(P_n).
+\]
+The new range \(d\ge4\) satisfies the explicit bound
+\begin{align*}
+\E f_0(P_{n+1})-\E f_0(P_n)
+&>(d+1)\binom{n}{d+1}
+\int_0^{1/2} w^{n-d-1}\\[-2pt]
+&\qquad\cdot\left[(1-w)^d-w^d-dw^{d-1}(1-2w)\right]\,dw>0.
+\end{align*}
+\end{theorem}
+The proof below treats \(d\ge4\); dimensions two and three follow from \cite{dggmr,aiger}. In dimension one the vertex count is two for every sample of at least two points, so the original non-strict question has an immediate affirmative answer there.
+
+\section{The cap-centroid differential inequality}
+By affine invariance normalize \(\vol_d(K)=1\) and the centroid of \(K\) to zero. For \(u\in S^{d-1}\) and \(w\in(0,1)\), let
+\[
+ C(u,w)=K\cap\{x:u\cdot x\ge t(u,w)\},\qquad
+ b(u,w)=\frac{1}{w}\int_{C(u,w)}x\,dx
+\]
+where the threshold \(t(u,w)\) is chosen to give the cap volume \(w\). Define Dupin's centroid body
+\[
+ B_w=\conv\{b(u,w):u\in S^{d-1}\},\quad
+ v(w)=\vol_d(B_w),\quad q(w)=w^d v(w).
+\]
+We use the following dimension-general version of \cite[Lemma~4.1]{aiger}. Every intermediate slab has positive volume in a convex body, so the cap quantile is unique; continuity of \(t,b\) follows by subsequence compactness and dominated convergence away from a null hyperplane. Distinct unit normals have different caps up to null sets, because otherwise their bounding hyperplanes must coincide on the open interior separating the two sides, with the same outward orientation. The cap \(C(u,w)\) uniquely maximizes \(\int_E u\cdot x\,dx\), among sets \(E\subset K\) of volume \(w\), by comparison after subtracting the threshold. Thus the support function of \(B_w\) is
+\[
+ h_w(u)=u\cdot b(u,w)=\frac1w\int_0^w t(u,s)\,ds>0.
+\]
+The inequality follows from the zero mean and the nonconstant upper tail. Each support direction has a unique exposed point \(b(u,w)\), and distinct normals expose distinct points by strictness of the cap comparison; every boundary point has a support normal. Each \(b(u,w)\) lies strictly inside \(K\), since any supporting plane of \(K\) has zero volume. Compactness of the centroid image and its convex hull gives \(B_w\subset\operatorname{int}K\), and the positive support minimum gives \(0\in\operatorname{int}B_w\). Complementary caps and the zero centroid yield
+\begin{equation}\label{eq:sym}
+ (1-w)B_{1-w}=-wB_w,\qquad q(1-w)=q(w).
+\end{equation}
+
+Write \(\rho_e(w)\) for the radial function of \(B_w\) in direction \(e\), and \(u_w(e)\) for the unique supporting unit normal at \(\rho_e(w)e\). Compactness and uniqueness imply joint continuity of these two functions on \(S^{d-1}\times(0,1)\): on compact \(w\)-intervals the support functions are uniformly positive and bounded, and the maximizing cap centroid and its normal are uniquely identified in each subsequential limit. Since
+\[
+ \partial_w h_w(u)=\frac{t(u,w)-h_w(u)}w,
+\]
+comparison of the radial support inequalities at \(w\) and \(w+\varepsilon\), using their respective normals, squeezes the radial difference quotient to
+\[
+ \partial_w \rho_e(w)=
+ \rho_e(w)\frac{t(u_w(e),w)-h_w(u_w(e))}
+ {w h_w(u_w(e))}.
+\]
+Indeed the upper difference bound uses the normal at \(w\), and the lower bound the normal at \(w+\varepsilon\), with both \(e\cdot u>0\) locally uniformly. Differentiation under the radial volume integral is justified by the resulting uniform bounds on compact \(w\)-intervals. Therefore \(v\) is \(C^1\) and
+\begin{equation}\label{eq:Q}
+ Q(w):=v(w)-wv'(w)
+ =\frac1d\int_{S^{d-1}}\rho_e(w)^d
+ \left[d+1-d\,\frac{t(u_w(e),w)}{h_w(u_w(e))}\right]\,de .
+\end{equation}
+The central geometric result of this paper is \(Q(w)<1\) for \(0<w\le1/2\), in every \(d\ge4\).
+
+\subsection{Reflection and slice variables}
+Fix \(e\), \(u=u_w(e)\), \(b=\rho_e(w)e\), and \(z_*=\lambda b\in\partial K\), where \(\lambda=\rho_K(e)/\rho_e(w)>1\). Set \(H=u\cdot z_*=\lambda h_w(u)>0\),
+\[
+ x=\lambda^{-1},\quad \delta=1-x,\quad
+ \tau=1-t(u,w)/H,\quad \eta=\tau-\delta.
+\]
+Choose a supporting unit normal \(\nu\) of \(K\) at \(z_*\). On \(\widehat K=z_*-K\), use the linear functionals
+\[
+ U(y)=u\cdot y/H,\qquad V(y)=\nu\cdot y/(\nu\cdot z_*).
+\]
+The denominator in \(V\) is positive because \(0\in\operatorname{int}K\). We have \(V\ge0\) on \(\widehat K\); both \(U,V\) have mean one over \(\widehat K\), and both have mean \(\delta\) on its lower cap \(\widehat C=z_*-C(u,w)=\{U\le\tau\}\). These identities follow from the respective centroids \(z_*,\delta z_*\). The cap has positive thickness, so \(\eta>0\). The pointwise estimate needed in \eqref{eq:Q} is
+\[
+ \lambda^d>d+1-d\,t(u,w)/h_w(u).
+\]
+Using \(x=\lambda^{-1}\) and \(t/h_w=(1-\tau)/x\), this is equivalent to
+\begin{equation}\label{eq:target}
+ \eta<\frac{1-x^d}{d x^{d-1}}.
+\end{equation}
+We prove \eqref{eq:target} using a dimension-general cap-moment lemma.
+
+Let \([a,b_*]\) be the range of \(U\) on \(\widehat K\). For the slice at \(U=s\), let \(A(s)\) be \(H\) times its relative \((d-1)\)-volume, and put
+\[
+ f(s)=A(s)^{1/(d-1)},\quad
+ M(s)=H\int_{\widehat K\cap\{U=s\}}V\,d\vol_{d-1},\quad
+ m(s)=M(s)/A(s).
+\]
+The factor \(H\) is the Jacobian of the orthonormal coordinates with longitudinal coordinate \(s=U(y)\). Interior slices have positive relative volume, by joining a small interior ball to points at the two extreme levels. The following inequality generalizes the two-dimensional slice coupling in \cite[Lemma~5.2]{aiger}.
+
+\begin{lemma}\label{lem:slice}
+The function \(f\) is positive concave on \((a,b_*)\), and \(M\ge0\) is continuous there. For \(s_0,s_1\in(a,b_*)\), \(0<\theta<1\), \(s_\theta=(1-\theta)s_0+\theta s_1\),
+\begin{align}
+ M(s_\theta)\ge
+ \big[(1-\theta)f(s_0)+\theta f(s_1)\big]^{d-1}
+ \big[(1-\theta)m(s_0)+\theta m(s_1)\big].\label{eq:moment}
+\end{align}
+\end{lemma}
+\begin{proof}
+Use orthonormal coordinates in the level planes so that \(V=c_0s+c_1r\) depends on the first slice coordinate \(r\) alone (any \(r\) if \(c_1=0\)). At fixed \(s\), the fiber at \(r\) has scaled volume
+\(\ell_s(r)=H\vol_{d-2}(\text{fiber})\), positive and continuous on the interior of its \(r\)-interval by convexity and Brunn--Minkowski. Define \(r_s(p)\), \(0<p<1\), as the inverse distribution function of the density \(\ell_s/A(s)\), so \(r_s'=A(s)/\ell_s(r_s)\). For
+\(r_\theta=(1-\theta)r_{s_0}+\theta r_{s_1}\), convexity and the \((d-2)\)-dimensional Brunn--Minkowski inequality give
+\[
+ \ell_{s_\theta}(r_\theta)^{1/(d-2)}
+ \ge (1-\theta)\ell_0^{1/(d-2)}+\theta\ell_1^{1/(d-2)},
+\]
+where \(\ell_j=\ell_{s_j}(r_{s_j}(p))\). Also
+\(r_\theta'=(1-\theta)A(s_0)/\ell_0+\theta A(s_1)/\ell_1\).
+The power form of H\"older's inequality,
+\[
+ \Big(\sum_j\omega_j a_j\Big)^{d-2}
+ \Big(\sum_j\omega_j b_j\Big)
+ \ge\Big(\sum_j\omega_j a_j^{(d-2)/(d-1)}
+ b_j^{1/(d-1)}\Big)^{d-1},
+\]
+applied to the respective terms, gives
+\[
+ \ell_{s_\theta}(r_\theta) r_\theta'
+ \ge \big[(1-\theta)f(s_0)+\theta f(s_1)\big]^{d-1}.
+\]
+Multiply by nonnegative \(V\) at \((s_\theta,r_\theta)\), which is the affine interpolation of the two matched \(V\) values. Integrate \(p\) over \((0,1)\), changing variable via increasing \(r_\theta\) first on compact subintervals and then by monotone convergence. Its image is contained in the actual slice interval. The right-hand affine average integrates to \((1-\theta)m(s_0)+\theta m(s_1)\). This proves \eqref{eq:moment}. The same argument with integrand one proves concavity of \(f\). Continuity of \(M\) on interior levels follows from the weaker consequence \(M(s_\theta)\ge(1-\theta)^d M(s_0)\): compare a nearby level with \(s_0\) and a fixed endpoint on either side, then reverse the comparison and squeeze.
+\end{proof}
+
+By Fubini the earlier volume and centroid identities become
+\begin{gather*}
+ \int_a^\tau A=w,\qquad \int_a^{b_*}A=1,\\
+ \int_a^\tau sA(s)\,ds=\int_a^\tau M=w\delta,\qquad
+ \int_a^{b_*}sA(s)\,ds=\int_a^{b_*}M=1 .
+\end{gather*}
+Define
+\[
+ W(s)=\int_a^s A,\quad L(s)=\int_a^s W,\quad
+ \vartheta(s)=L(s)/W(s),\quad
+ \gamma=\frac{1-w\delta}{1-w},\quad q_0=(1-w)^{1/d}.
+\]
+Then \(\vartheta(\tau)=\tau-\delta=\eta\), and \(\gamma>\tau\), \(\gamma>1\) because \(\gamma\) is the bulk mean and \(0<\delta<1\). Put \(Y(s)=\gamma-s\) and \(J=\sup_{a<s\le\tau} f(s)\), which is positive and finite.
+
+\subsection{Cone bounds and a differential comparison}
+Brunn--Minkowski applied to nested lower and upper cuts shows the functions \(g=W^{1/d}\) and \(h=(1-W)^{1/d}\) are concave; they are \(C^1\) on interior levels since \(A\) is continuous there. Their values at \(a,b_*\) are respectively \(0,1\) and \(1,0\). Comparing \(-h'=f^{d-1}/(dh^{d-1})\) at later and earlier levels gives \(f(s)\ge J h(s)\) for \(s\ge\tau\). Thus, using \(A\,ds=-d h^{d-1}\,dh\),
+\begin{equation}\label{eq:bulk}
+ \frac{1}{1-w}\int_\tau^{b_*} f(s)A(s)\,ds
+ \ge\frac{d}{d+1}q_0J .
+\end{equation}
+The tangent upper bound on concave \(g\) at \(s\), extended backward to its zero (which lies at or before \(a\)), gives
+\begin{equation*}
+ L(s)\le \frac{g(s)^{d+1}}{(d+1)g'(s)}
+ =\frac{dW(s)^2}{(d+1)A(s)}.
+\end{equation*}
+Hence \(\vartheta'=1-LA/W^2\ge1/(d+1)\), and at \(\tau\),
+\(\eta\le w^{1/d}/[(d+1)g'(\tau)]\).
+The same tangent forward until its value reaches one (at or before \(b_*\)) gives
+\begin{align*}
+ (1-w)(\gamma-\tau)
+ &=\int_\tau^{b_*}(1-W(s))\,ds\\
+ &\ge\frac1{g'(\tau)}\int_{w^{1/d}}^1(1-r^d)\,dr\\
+ &=\frac{d-(d+1)w^{1/d}+w^{(d+1)/d}}{(d+1)g'(\tau)} .
+\end{align*}
+Combining with \(x=(1-w)(\gamma-\delta)\) gives
+\begin{equation}\label{eq:cone}
+ \frac{x}{\eta}\ge\frac{d(1-w^{1/d})}{w^{1/d}}.
+\end{equation}
+
+Now let \(N(s)=\int_a^s M(\xi)\,d\xi\). Fix \(a<r<s\le\tau<t<b_*\). Apply \eqref{eq:moment} at \((1-\theta)\xi+\theta t\) with \(\xi\in[r,s]\). Expanding its right side gives the following lower bound on the difference quotient as \(\theta\downarrow0\):
+\[
+ \big[(d-1)f(t)/f(\xi)-d\big]M(\xi)+A(\xi)m(t).
+\]
+The remainder after division is \(O(\theta)\) uniformly in \(\xi\), since the positive continuous \(f\) has positive minimum and \(M,m\) are bounded on \([r,s]\). Integrate this bound; the change of variable \(\xi_\theta=(1-\theta)\xi+\theta t\) on the left has limiting difference quotient
+\[
+ \int_r^s M +(t-s)M(s)-(t-r)M(r).
+\]
+Using \(M\ge0\), \(f(\xi)\le J\), and dropping the nonpositive endpoint term, then taking \(r\downarrow a\), yields
+\[
+ (t-s)M(s)+[d+1-(d-1)f(t)/J]N(s)\ge m(t)W(s).
+\]
+Average over the bulk with probability density \(A(t)/(1-w)\). The bulk means of \(t\) and \(m(t)\) are both \(\gamma\), and \eqref{eq:bulk} bounds the bulk mean of \(f\). Consequently
+\begin{equation}\label{eq:ode}
+ Y N'+\alpha N\ge\gamma W,\qquad
+ \alpha=d+1-\frac{d(d-1)}{d+1}q_0 .
+\end{equation}
+Here \(Y(s)\ge\gamma-\tau>0\) on \((a,\tau]\).
+
+Define
+\[
+ c=\frac{d+1}{d+2}(1+\alpha)
+ =d+1-\frac{d(d-1)}{d+2}q_0,\qquad
+ D=Y+c\vartheta,\qquad \widetilde N=\gamma L/D.
+\]
+The constant \(c\) is positive, \(\alpha-c=-d(d-1)q_0/[(d+1)(d+2)]<0\), and \(1+\alpha-c=c/(d+1)\). Differentiation gives
+\begin{align*}
+ \frac{D^2}{\gamma}(Y\widetilde N'+\alpha\widetilde N-\gamma W)
+ &= L[(\alpha-c)D+Y-cY\vartheta']\\
+ &= L\left[\frac{c}{d+1}(1-(d+1)\vartheta')Y
+       +c(\alpha-c)\vartheta\right]<0.
+\end{align*}
+We used \(L'=W\), \(\vartheta W=L\), \(Y'=-1\), and \(\vartheta'\ge 1/(d+1)\). Subtracting from \eqref{eq:ode} shows that \(Y^{-\alpha}(N-\widetilde N)\) has strictly positive derivative. At \(a\) its limit is zero because \(N,L\to0\), \(D\ge\gamma-\tau>0\). Hence \(N(\tau)>\widetilde N(\tau)\). Insert \(N(\tau)=w\delta\), \(L(\tau)=w\eta\) and obtain
+\begin{equation}\label{eq:compare}
+ \frac{\gamma}{\delta}-\frac{\gamma-\tau}{\eta}<c .
+\end{equation}
+
+\subsection{Scalar contradiction in all \texorpdfstring{\(d\ge4\)}{d >= 4}}
+Suppose \eqref{eq:target} fails. Put \(z=1-x^d\). Then \(\eta\ge z/(d x^{d-1})\) and \eqref{eq:cone} gives
+\[
+ \frac{z}{d(1-z)}\le\frac{\eta}{x}
+ \le \frac{w^{1/d}}{d(1-w^{1/d})},
+\]
+so \(z\le w^{1/d}\le 2^{-1/d}\). Also \(q_0^d=1-w\le1-z^d\).
+Since \(\gamma=\delta+x/(1-w)\),
+\begin{align*}
+ \frac{\gamma}{\delta}-\frac{\gamma-\tau}{\eta}
+ &=2+\frac{x}{1-w}\left(\frac1\delta-\frac1\eta\right)\\
+ &\ge 2+\frac{\psi_d(x)}{1-w},\qquad
+ \psi_d(x)=\frac{x}{1-x}-\frac{d x^d}{1-x^d}
+           =\frac{\sum_{k=0}^{d-1}kx^k}{\sum_{k=0}^{d-1}x^k}.
+\end{align*}
+Comparing with \eqref{eq:compare}, subtracting two and multiplying by \(q_0^d\) gives
+\[
+ \psi_d(x)<(d-1)q_0^d-\frac{d(d-1)}{d+2}q_0^{d+1}.
+\]
+The tangent bound for the convex function \(t^{(d+1)/d}\) at one yields
+\(q_0^{d+1}\ge((d+1)q_0^d-1)/d\). Therefore
+\begin{equation}\label{eq:scalar}
+ \psi_d(x)<\frac{d-1}{d+2}(1+q_0^d)
+ \le\frac{d-1}{d+2}(2-z^d).
+\end{equation}
+
+The left side \(\psi_d(x)\) is strictly increasing in \(x>0\), because its derivative with respect to \(\log x\) is the positive variance of the weighted index \(k\). It increases with \(d\) at fixed \(x\) by adding the largest index. By the previous bound on \(z\), \(x\ge x_d=(1-2^{-1/d})^{1/d}\). For real \(d\ge3\), \(x_d\) increases: the derivative of \(\log x_d\) is
+\[
+ d^{-2}\left[-\log(1-e^{-u})-\frac{u}{e^u-1}\right],
+ \qquad u=(\log 2)/d .
+\]
+The first term in brackets is greater than one (since \(1-e^{-u}<1/3<e^{-1}\)) and the second is at most one.
+
+For \(d=5,6,7,8\), the following strictly lower bounds follow by direct integer arithmetic. To check \(x_d>A/B\), square or raise positive terms to the indicated powers: it is equivalent to \(2(B^d-A^d)^d>B^{d^2}\). The values of \(\psi_d(A/B)\) are exact.
+\[
+\begin{array}{c|c|c|c}
+ d & A/B & \psi_d(A/B) & \text{strict lower bound}\\ \hline
+ 5 & 66/100 & 315267744/257284336 & 8/7\\
+ 6 & 69/100 & 43164275145/28776833449 & 10/8\\
+ 7 & 71/100 & 5479116619026/3134651029021 & 12/9\\
+ 8 & 73/100 & 681663969057079/340501478077997 & 2
+\end{array}
+\]
+The first three contradict \eqref{eq:scalar} by discarding \(-z^d\); for all \(d\ge8\), monotonicity gives \(\psi_d(x)\ge\psi_8(x_8)>2\), again a contradiction. For \(d=4\), if \(z\le4/5\), then \(x\ge5^{-1/4}>2/3\) and \(\psi_4(2/3)=66/65>1\), contrary to \eqref{eq:scalar}. If \(z>4/5\), its right-hand side is less than \(497/625<9/10\), whereas \(x\ge x_4>63/100\) (same integer power test) and \(\psi_4(63/100)=2173941/2276947>9/10\). This exhausts the dimensions. The finite comparisons are also reproduced by a short exact integer checker.
+
+Thus \eqref{eq:target} holds on every ray. Integrating the strict pointwise inequality in \eqref{eq:Q} gives
+\begin{equation}\label{eq:mainQ}
+ Q(w)<\frac1d\int_{S^{d-1}}\rho_K(e)^d\,de=1
+ \qquad(0<w\le1/2).
+\end{equation}
+Also \(Q(w)>0\), because the cap support averages decrease in \(w\), so \(B_w\) and \(v\) are nonincreasing, with \(v>0\).
+
+\section{Lift-zonotope formula for expected volume}
+We adapt the empirical-zonotope argument of \cite[Proposition~4.2]{aiger}. Let \(V_n=\E\vol_d(P_n)\).
+\begin{lemma}\label{lem:volume}
+For \(n\ge d+1\),
+\begin{equation}\label{eq:volume}
+ V_n=(d+1)\binom{n}{d+1}
+ \int_0^1 (1-w)^{n-d-1}q(w)\,dw.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For \(N\ge d+1\), take \(N\) independent uniform points \(x_i\in K\). Almost surely every \(d\)-subset is linearly independent and every \((d+1)\)-subset is affinely independent, by absolute continuity. Lift to \((1,x_i)/N\) in \(\R^{d+1}\), and let \(Z_N\) be the sum of their segments from zero. Denote its slice at first coordinate \(w\) by \(S_N(w)\), and its projection onto the last \(d\) coordinates by \(D_N\). Each vertical fiber over \(z\in D_N\) has measurable interval endpoints \(w_-(z),w_+(z)\). With \(G(w)=-(1-w)^{n-d}\), Fubini gives
+\begin{align*}
+ &(n-d)\int_0^1(1-w)^{n-d-1}\vol_d(S_N(w))\,dw\\
+ &\hspace{28mm}=\int_{D_N}\big[G(w_+(z))-G(w_-(z))\big]\,dz .
+\end{align*}
+A facet of \(Z_N\) is indexed by an unordered \(d\)-subset \(I\) and one of the two normals \(u\) of the affine hyperplane through those \(x_i\). Write \(t=u\cdot x_i\), nonzero by general position. The facet normal in lifted space is proportional to \((-t,u)\). It is exactly the parallelepiped obtained by summing \((1,x_j)/N\) for \(j\notin I\) with \(u\cdot x_j>t\), and adding the freely varying segments \(s_i(1,x_i)/N\), \(i\in I\). This follows by maximizing the linear functional on each segment separately. Every facet arises this way: general position makes exactly \(d\) segment directions free on a facet. Its projection is bijective with Jacobian \(N^{-d}|\det x_I|\); it lies on the upper boundary if \(t<0\), lower if \(t>0\). Apart from projections of lower-dimensional faces and \(\partial D_N\), projected facets on the same side partition that side: distinct facets intersect in lower-dimensional faces, and no facet can have zero vertical normal component since this would require \(d\) sample vectors in a linear hyperplane through zero.
+
+The last integral is thus a sum over \(I\) and its two normals, of terms
+\[
+ \frac{\operatorname{sgn}(t)|\det x_I|}{N^d}
+ \int_{[0,1]^d}\left(1-\frac{B+\sum_{i\in I}s_i}{N}\right)^{n-d}\,ds ,
+\]
+where \(B=\#\{j\notin I:u\cdot x_j>t\}\).
+The sign matches the upper or lower contribution of \(G\).
+Conditioned on the \(d\)-tuple, \(B\) is binomial with \(N-d\) trials and success probability \(W_*= \vol_d\{x\in K:u\cdot x>t\}\).
+Hence \(B/N\to W_*\) in \(L^2\) uniformly in the conditional parameter. The determinant is bounded on \(K^d\). Taking expectation and using \(\binom Nd/N^d\to1/d!\), the sum converges to
+\[
+ \frac1{d!}\E\left[
+ \sum_{\text{two normals}}\operatorname{sgn}(t)|\det X_I|
+ (1-W_*)^{n-d}\right]=\frac{V_n}{\binom nd}.
+\]
+The equality is the signed-pyramid formula for volume: sum the signed volume of the pyramid from zero to each oriented outward simplex facet, equivalently use the divergence theorem for \(x/d\). The formula is valid even if zero is outside the hull. Conditional on a \(d\)-tuple, a given normal is outward precisely when the other \(n-d\) points are on its inner side, with probability \((1-W_*)^{n-d}\).
+
+For each fixed \(w\), the slice \(S_N(w)\) has support function maximizing
+\(N^{-1}\sum_j c_j u\cdot x_j\) with \(0\le c_j\le1\), \(\sum c_j=Nw\).
+It is bounded above by
+\(w t(u,w)+N^{-1}\sum_j (u\cdot x_j-t(u,w))_+\).
+A lower bound is obtained by taking cap points and scaling their weights down if their count exceeds \(Nw\), or distributing the remainder over other points if it is smaller. Its difference from the empirical cap sum is at most \(R|\widehat w_N-w|\), where \(K\subset B(0,R)\) and \(\widehat w_N\) is the empirical cap fraction.
+By the law of large numbers these bounds converge to the cap integral \(wh_w(u)\). Finite directional nets and uniform Lipschitz bounds in \(u\) yield uniform support convergence in probability. Since \(wB_w\) contains a positive-radius ball, comparison of support functions with its dilates also gives volume convergence in probability. Every slice lies within \(wK\), so \(0\le\vol_d(S_N(w))\le w^d\le1\) and dominated convergence applies to expectations and the \(w\)-integral. The Fubini identity now gives
+\((n-d)\int_0^1(1-w)^{n-d-1}q(w)\,dw=V_n/\binom nd\).
+The binomial prefactor is \((n-d)\binom nd=(d+1)\binom n{d+1}\).
+\end{proof}
+
+\section{A positive kernel and the proof of Theorem~\ref{thm}}
+Efron's identity, obtained by conditioning on all but one sample, gives \(\E f_0(P_{n+1})=(n+1)(1-V_n)\). Therefore the desired increment is
+\[
+ \Delta_n=1-\big[(n+1)V_n-nV_{n-1}\big].
+\]
+Set \(k=n-d-1\ge0\) and \(C_n=(d+1)\binom n{d+1}\). Use \eqref{eq:sym} to fold \eqref{eq:volume} onto \(0<w\le1/2\). Define
+\begin{align*}
+ \kappa(w)&=w^d(1-w)^k+w^{n-1}-(k/n)w^{n-2},\\
+ G_n(w)&=w^2\kappa(w).
+\end{align*}
+For \(k\ge1\),
+\[
+ \kappa(w)=w^d(1-w)[(1-w)^{k-1}-w^{k-1}]
+ +\frac{d+1}{n}w^{n-2}>0 .
+\]
+For \(k=0\), both terms of \(\kappa\) are positive. Differentiation gives
+\begin{align*}
+ G_n'(w)=w^{d+1}\{ &(n+1)[(1-w)^k+w^k]\\
+                   &-k[(1-w)^{k-1}+w^{k-1}]\},
+\end{align*}
+omitting the last term if \(k=0\). Since \(n\binom{n-1}{d+1}=k\binom n{d+1}\) (also for \(k=0\)), and \(V_d=0\), the folded integral gives
+\[
+ (n+1)V_n-nV_{n-1}
+   =C_n\int_0^{1/2}G_n'(w)\frac{v(w)}w\,dw .
+\]
+Here \((v/w)'=-Q/w^2\); at zero \(G_n(w)v(w)/w\to0\) since \(v\le1\) and \(G_n(w)=O(w^{d+2})\). At the midpoint, symmetry gives \(q'(1/2)=0\), hence \(Q(1/2)=(d+1)v(1/2)\), while \(G_n(1/2)=(d+1)/(n2^n)\). Integration by parts on \([\varepsilon,1/2]\), followed by \(\varepsilon\downarrow0\), yields
+\[
+ (n+1)V_n-nV_{n-1}
+  =C_n\left[\frac{2Q(1/2)}{n2^n}
+            +\int_0^{1/2}\kappa(w)Q(w)\,dw\right].
+\]
+The limit is justified by \(0<Q(w)<1\) and integrable \(\kappa\); the derivative expression on the original integral also has integrable behavior at zero. Using \eqref{eq:mainQ} and positivity of \(\kappa\),
+\[
+ \Delta_n>1-C_n\left[\frac{2}{n2^n}+\int_0^{1/2}\kappa(w)\,dw\right].
+\]
+By the beta integral \(C_n^{-1}=\int_0^1w^d(1-w)^k\,dw\). Fold this integral and subtract the displayed terms; simplification gives
+\begin{align*}
+ C_n^{-1}-\int_0^{1/2}\kappa(w)\,dw-\frac{2}{n2^n}
+ &= \int_0^{1/2}w^k[(1-w)^d-w^d]\,dw\\
+ &\quad-\frac{d}{n(n-1)2^{n-1}}\\
+ &=\int_0^{1/2}w^k[(1-w)^d-w^d-dw^{d-1}(1-2w)]\,dw.
+\end{align*}
+The second equality uses \(k+d-1=n-2\) and
+\(\int_0^{1/2} w^{n-2}(1-2w)\,dw=[n(n-1)2^{n-1}]^{-1}\).
+The final integrand is strictly positive on \((0,1/2)\) by strict convexity of \(t^d\), comparing \(1-w\) to the tangent at \(w\). This proves the stated bound and Theorem~\ref{thm}.
+
+\section*{Scope and verification}
+This result answers the vertex-count monotonicity question, not the stronger full-\(f\)-vector question in dimensions \(d\ge4\). It concerns uniform samples in full-dimensional compact convex bodies, not arbitrary probability measures, and does not claim set-inclusion monotonicity. The three-dimensional method and its reported formal verification belong to Aiger; the all-dimensional extension here is a mathematical proof with internal independent review, not a formalized theorem or externally accepted result. Priority screening is provisional.
+
+\begin{thebibliography}{9}
+\bibitem{vu}
+V. H. Vu, Sharp concentration of random polytopes,
+\emph{Geom. Funct. Anal.} \textbf{15} (2005), 1284--1318.
+\href{https://doi.org/10.1007/s00039-005-0541-8}{doi:10.1007/s00039-005-0541-8}.
+
+\bibitem{dggmr}
+O. Devillers, M. Glisse, X. Goaoc, G. Moroz and M. Reitzner,
+The monotonicity of \(f\)-vectors of random polytopes,
+\emph{Electron. Commun. Probab.} \textbf{18} (2013).
+\href{https://doi.org/10.1214/ECP.v18-2469}{doi:10.1214/ECP.v18-2469}.
+
+\bibitem{bfghr}
+I. B\'ar\'any, M. Fradelizi, X. Goaoc, A. Hubard and G. Rote,
+Random polytopes and the wet part for arbitrary probability distributions,
+\emph{Ann. Henri Lebesgue} \textbf{3} (2020), 701--715.
+\href{https://doi.org/10.5802/ahl.44}{doi:10.5802/ahl.44}.
+
+\bibitem{br}
+M. Beermann and M. Reitzner, Monotonicity of functionals of random polytopes,
+2017, \href{https://arxiv.org/abs/1706.08342}{arXiv:1706.08342}.
+
+\bibitem{bonnet}
+G. Bonnet, J. Grote, D. Temesv\'ari, C. Th\"ale, N. Turchi and F. Wespi,
+Monotonicity of facet numbers of random convex hulls,
+\emph{J. Math. Anal. Appl.} \textbf{455} (2017), 1351--1364.
+
+\bibitem{aiger}
+D. Aiger, Monotonicity of Expected Face Numbers of Random Polytopes in \(\R^3\),
+3 December 2026, \href{https://arxiv.org/abs/2612.05819}{arXiv:2612.05819v1}.
+\end{thebibliography}
+\end{document}
