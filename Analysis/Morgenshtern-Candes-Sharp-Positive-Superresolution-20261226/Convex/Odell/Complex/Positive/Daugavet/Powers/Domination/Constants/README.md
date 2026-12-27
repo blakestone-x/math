@@ -13,7 +13,11 @@ The problems are from [Kalenda, Peralta and Pfitzner, Studia Mathematica 264 (20
 | Questions 1.1 and 7.4, one state on an algebra | 2 is optimal, including the normal version. Matrix algebras alone force it | [Theorem 4](state.tex), [preserving normality](normal.tex) |
 | Questions 1.2 and 7.1, exact √2 | Proved for all atomic JBW*-triples in the normal version and all JB*-triples with atomic bidual. The general endpoint remains open here | [Theorem 7](atomic.tex) |
 
-**Correction on 27 December.** The last trace comparison in the exploratory [diffuse test](obstacle.tex) of b58d985c did not follow. The replacement uses a second commutator from a pair of consecutive automorphisms. The tail hypothesis is still unproved. No theorem in the table uses the test.
+**Correction on 27 December.** The last trace comparison in the exploratory [diffuse test](obstacle.tex) of b58d985c did not follow. The replacement uses a second commutator from a pair of consecutive automorphisms. The tail hypothesis fails for the explicit functional constructed in Proposition 8. No theorem in the table uses the test.
+
+## A test of the diffuse endpoint
+
+The original proposed counterexample fails. [Propositions 8 and 9](odometer.tex) give an exact functional using a measure-preserving involution on binary sequences, including [all nonincreasing summable absolute weights](odometer-ext.tex) of sum at most 1/2. [Theorem 10](necessity.tex) determines exactly when one can take the extended left density to commute with all the core diagonal generators. The criterion is square summability of the sequence of tail energies, each of which is the sum of the squares of the later weights. Sparse choices violate it. This excludes a commuting density only. [Construction review](reviews/odo-analysis.md) · [Necessity review](reviews/necessity-cmb-audit.md) · [Exact checks](check-odometer.py).
 
 ## Why the distinction matters
 

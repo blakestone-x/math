@@ -1,5 +1,7 @@
 # 27 December 2026 · Pointwise order
 
+**27 December 2026** · [An inherited L₁ example](Daugavet/Powers/rs-Lone-strong.tex) has the Daugavet property with strongly exposed points in every ordinary and symmetric injective power of degree at least two. The [paper](Daugavet/Powers/paper.pdf#page=50) also gives failures for both iterated natural symmetric associates. [Audit](Daugavet/Powers/reviews/rs-iterated-analysis.md).
+
 **27 December 2026** · [Quadratic domination](Daugavet/Powers/Domination/README.md) gives sharp degree and rank bounds on complex triples, joint continuity for nets, an absolute continuity threshold and both Daugavet equations in Problem 4.3. [Manuscript](Daugavet/Powers/Domination/paper.pdf) · [Partial Lean verification](Daugavet/Powers/Domination/formal/README.md).
 
 **27 December 2026** · [Little Grothendieck bounds](Daugavet/Powers/Domination/Constants/README.md). We propose solutions of Kalenda, Peralta and Pfitzner Questions 8.1, 8.7, 1.1 and 7.4. The single-functional infimum is √2, attained for atomic triples, while the one-state minimum on algebras is 2. The general single-functional endpoint remains open here. [Manuscript](Daugavet/Powers/Domination/Constants/paper.pdf) · [Partial Lean proof](Daugavet/Powers/Domination/Constants/formal/README.md).

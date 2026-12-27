@@ -8,6 +8,10 @@
 
 [Manuscript](paper.pdf) · [Editable source](paper.tex) · [Independent mathematical reports](reviews) · [Continuation](HANDOFF.md) · [Related work on free Banach lattices](../README.md)
 
+**Theorem 38** gives a single separable closed subspace of scalar L₁ over each field with its inherited norm and the Daugavet property. All its ordinary and symmetric injective powers of degree at least two have strongly exposed points. [Proof](rs-Lone-strong.tex) · [Review](reviews/rs-iterated-analysis.md).
+
+**Theorems 33 and 36** address the two iterated natural symmetric associates over both fields. One Daugavet space works in every degree for the [iterated projective associate](rs-iterated-projective.tex), another for the [iterated injective associate](rs-iterated-injective.tex). Each result covers a whole interval of norms. The second construction allows distortion arbitrarily close to one into L₁ while retaining quantitative estimates. The inherited-norm example in Theorem 38 uses a qualitative limit.
+
 **Theorem 20** gives a second space over either field. For every degree at least two it has common algebraic smooth points for both projective norms and common strongly exposed points for both injective norms. This time the injective powers have arbitrarily small slices. [Paired construction](rs-double.tex) · [Review](reviews/rs-double-review.md) · [Second review](reviews/rs-double-audit.md).
 
 **Theorems 22–23** use a single real space of prescribed values of dimension three on a Cantor set. It works in every degree for both projective norms. [Proposition 21](rs-quad-rank.tex) shows that dimension two never works for the symmetric square in this model. [Three-dimensional construction](rs-three.tex) · [Common tensor](rs-three-joint.tex) · [Review](reviews/rs-three-analysis-audit.md).
