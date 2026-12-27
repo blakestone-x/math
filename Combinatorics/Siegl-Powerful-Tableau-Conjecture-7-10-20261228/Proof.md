@@ -1,0 +1,89 @@
+# Siegl Conjecture 7.10: powerful-tableau expansion for every two-clique path
+
+Internally independently audited theorem; external priority remains provisional.
+
+## 1. Exact source and prior
+
+Isaiah Siegl, *Toward Lower Bounds for Chromatic Symmetric Functions in the Elementary Basis*, current arXiv:2509.02841v3 (July 31 2026), https://arxiv.org/abs/2509.02841 and https://arxiv.org/pdf/2509.02841v3. §7, Conjecture 7.10, Eq7.25 physical p39 explicitly predicts that for gamma=(a,2,...,2,b), a,b≥2, the chromatic quasisymmetric function of K_gamma is the generating function over powerful standard P-tableaux by inversion weight and elementary-basis shape. We give the full conjectured identity for arbitrary a,b and arbitrary number of intermediate 2's. No claim for all K-chains: source explicitly says general K-chains fail. Earlier general powerful upper-bound conjecture from v1 has already been disproved by anonymous referee in source v3 Appendix A.2, credited here; not our result. Source v3 Theorem1.10 handles only path, Lemma3.5 gives bijection powerful arrays↔powerful tableaux via top-justify columns. We rely on that bijection and its preservation of column word. No claim of newly proving e-positivity of these graphs, which was already known.
+
+Foster Tom, *A signed e-expansion of the chromatic quasisymmetric function*, arXiv:2311.08020 https://arxiv.org/pdf/2311.08020, Combinatorial Theory 5(2) 2025 #11, DOI10.5070/c65265413. Corollary 4.14, Eq. (4.57), printed pp. 25–26 gives for two glued cliques K_{h,b} with N=h+b−1,
+   X_{K_{h,b}}(x;q)=[h−1]_q![b−1]_q! sum_{k=0}^{min(h−1,b−1)} q^k[N−2k]_q e_{N−k}e_k.    (T)
+His Corollary4.18 gives general K-chain explicit weak-composition formula. Both are prior; we use only (T) for base case, and prove a simple weighted transfer recurrence matching the independently computed powerful array recurrence. For h=1, (T) is merely X_{K_b}=[b]_q!e_b (we interpret singleton first clique), so valid by direct calculation. 
+Direct current author-title and conjecture searches for Siegl Conj7.10, powerful tableaux two complete graphs path, and follow-up found source and talks but no exact resolution; current unversioned arXiv v3 verified. Broad live repo query Siegl strong P tableaux chromatic symmetric returned no matches. Indexed archive searches remain provisional; two independent mathematical and source audits passed. 
+
+## 2. Model and notation
+
+Let K(a,t,b) be clique on A={1,...,a}, path of t edges beginning at a and ending at c=a+t, and clique B={c,...,c+b−1}; total n=a+t+b−1. For t=0 the two cliques share vertex c=a. For main theorem a,b≥2, t≥0. For recurrence we allow a=1, where left clique is a single initial vertex. This is exactly source K_gamma (t copies of 2). Natural unit interval order P on labels 1,...,n is i<_P j iff i<j and ij is not an edge; distinct labels incomparable exactly when adjacent in graph. All connected induced subgraphs of such graph, as of any natural unit interval graph, have consecutive-in-order vertices adjacent in their own sorted list; otherwise a gap with no edge separates components. Connected components of any induced set are noninterleaving label blocks.
+
+Write [j]=1+q+...+q^{j−1} for j≥1, [0]=0, [j]!=product_{r=1}^j[r], [0]!=1, e_0=1. All polynomials over formal q. For a word of distinct vertices, inv is the number of edges whose larger label appears earlier. A powersum word has no P-descent (consecutive x,y with x>_P y) and no nontrivial right-to-left P-minimum (position with x<_P all later entries, except final position).
+
+As in source Definition3.1, a bijective powerful array is an ordered list of nonempty rows w_1,...,w_m of distinct labels partitioning [n], each a powersum word, and for every earlier row u of length h and later row v, v_j must satisfy u_{min(j,h)}<_P v_j for every position j of v. This combines conditions (2),(3) of definition. Its shape λ is the sorted row lengths. Column word reads columns left-to-right, within each bottom-to-top (holes skipped), as source Definition2.13. Weight is q^{inv(colword)} e_λ. By source Lemma3.5 top-justifying gives a bijection to powerful standard P-tableaux preserving sorted shape and column word. Let W_{a,b,t} be total such weight over arrays. We show W=X_{K(a,t,b)} for all parameters.
+
+## 3. Powersum words and row sets
+
+Lemma 1. For any induced subgraph of a natural unit interval graph, a word is powersum iff it has no P-descent and the induced graph on each nonempty suffix is connected. Proof: if suffix disconnected, its components are strictly ordered label blocks, with every pair across blocks P-comparable in label order. The no-descent requirement forces component indices to be weakly increasing along word suffix. Last entry of any nonfinal component is a nontrivial RL P-minimum, contradiction. Conversely connectivity of a suffix with at least two vertices ensures its initial vertex has an adjacent later vertex, so not RL P-minimum. This proves every suffix connected exactly as needed. In particular all row sets are connected.
+
+Lemma 2. In any powerful array for K(a,t,b), the starting clique A lies entirely in the first row. All rows prior to the terminal row containing c are consecutive disjoint blocks along the connecting path, with first row containing A followed by some initial path vertices. The row containing c includes the remaining connecting path and a subset S of B\{c}; it may be followed by at most one final pure B row with the remaining T=B\({c}∪S). No other overlap of row label intervals is possible. Proof: any row containing left-clique vertex but not connected through a into the tail is entirely within A. At most one row can mix A and path/tail since all such connected sets contain a. Two pure A rows cannot coexist (first columns must be P-comparable). If a pure A row precedes mixed A row, some mixed A entry is in same or later column than the earlier row's applicable min-column entry, incomparable, violating the defining condition. If pure A row follows mixed row, earlier first entry cannot be strictly P-less than a vertex of A because labels in A are minimal under P. Thus A is all one row, necessarily first by first-column order and connectedness. This also covers t=0 and a=1. Each row avoiding end-clique overlaps must contain a contiguous interval of path vertices (connectivity); these intervals disjoint and necessarily increasing by first-column comparison. A row mixing into B must contain c, so unique. All other B rows pure, at most one because two pure B first entries incomparable; such row must follow the c-row, since placing it earlier prevents any c-row B entry by the same min-column rule. Rows meeting only path precede these due label order. Hence a cut between earlier consecutive rows is exactly a connecting-path edge, and terminal suffix has the asserted form. This argument relies on bridge cut vertices and complete end cliques; not valid for arbitrary internal large cliques.
+
+## 4. One left-clique/path row, exact inverse-position weight
+
+Lemma 3. Let H be left clique A of size a≥1 followed by a path with j≥0 additional vertices, h=a+j, rightmost label x=max H. For each 1≤r≤h the powersum words having x in position r are in bijection with permutations of the a−1 nondistinguished clique vertices, and their inversion enumerator is [a−1]! q^{h−r}.
+
+Proof: Lemma1 means remove first word entry repeatedly leaving a connected induced graph. Until the right endpoint x is removed, permissible left removals are arbitrary non-cut vertices from the initial clique followed, once depleted, by the cut vertex and subsequent leftmost path vertices. Removing any strictly internal articulation disconnects the suffix, so there are no other choices. Once x is removed while remaining path vertices exist, no P-descent forces next removed vertex to be adjacent to x, hence the next rightmost path vertex (or the left clique cut vertex if it is the only connecting neighbor). This forces descent along the remaining path until only left clique vertices remain, which may be permuted arbitrarily. Before removing x the number of left removals is r−1; the permutation of the other a−1 clique vertices determines their split before/after x. If j=0 this is simply arbitrary complete-clique word with maximal x fixed at r. These operations generate exactly every legal word, no extra conditions by suffix connectivity. Inversions among the a−1 ordinary clique vertices contribute [a−1]!. Inversions involving the clique cut vs those vertices, and path edges traversed descending, total h−r: if r≤a, j such path edges and a−r ordinary clique vertices following the cut; if r>a, all ordinary clique vertices already removed and h−r path edges descending. In either case exactly h−r. This proves lemma, including a=1 where prefix/suffix is the ordinary source path peak formula.
+
+## 5. Exact contribution of a first cut
+
+Consider first row ending in maximum path vertex x=a+j−1 and containing h=a+j−1 labels, with first connecting-path row cut at edge xy, y=x+1, 1≤j≤t. The later array R is exactly powerful array on K(1,t−j,b) relabeled. Let s be position of y in its first row. No other edge joins first-row labels to later ones. All cross-row min-column order conditions are automatic except for incomparable pair x,y. Writing r for position of x in first row, that one condition fails iff r=min(s,h). Cross-row inversion from xy occurs exactly when s≤r (including equal position since lower row read first in column word). Thus for a fixed later array the first-row weight sum, excluding e_h, is by Lemma3
+   [a−1]! sum_{r=1,...,h; r≠min(s,h)} q^{h−r+1{s≤r}}
+    = [a−1]! q[h−1].                                  (C)
+Indeed if s≤h, r<s gives exponents h−s+1..h−1 and r>s gives exponents1..h−s; if s>h, exclude r=h and exponents1..h−1. For h=1 no admissible r, factor q[0]=0. Hence this contribution does not depend on later array at all. The other columns' order constraints unaffected; e-type multiplies by e_h. This is the key first-cut factor.
+
+## 6. Terminal no-cut contribution, exact right-clique split
+
+Now no connecting path edge is cut between rows. Then the first row contains all of the left lollipop H (with h=a+t vertices up through c=max H), plus a subset S of B\{c} of size j, leaving T of size k=b−1−j to a possible final pure clique row; k=0 allowed. Let N=h+b−1, total vertices.
+
+For powersum word w on H∪S, deleting S gives a powersum word w_L on H, and write r for position of c in w_L. The precise classification:
+(i) if r<h, all S occur as a consecutive block immediately BEFORE c, in arbitrary order;
+(ii) if r=h, all H\{c} occur first in w_L order, followed by an arbitrary permutation of {c}∪S.
+Proof: suffix after c cannot contain both H\{c} and S since those have no cross edges and would disconnect. If any H vertex follows c, all S precede c. A move from S to an H\{c} vertex would be a forbidden P-descent unless via c, so S form one block immediately before c. If no H vertex follows c, same no-descent rule places all H\{c} before any S, with c arbitrary in the remaining clique. Removing S preserves no-descent (new predecessor of c if any is smaller), and suffix connectivity on H because S attaches only at c and cannot bridge a disconnected H suffix. Conversely inserting S as described preserves all suffix connectivity and consecutive descent conditions. This proves bijection. If S empty, classification reduces precisely to power words on H. It also works h=1 (only case(ii)).
+
+Rows' defining comparability condition with pure T row is exactly that the first k positions of w lie in H\{c}, since all T vertices are incomparable with c and S but strictly above all H\{c}. Thus k≤h−1 and r≥k+1; automatically k≤b−1. Equivalently in case(i) the first right-clique vertex appears at position r, in case(ii) at position h. A pure T row is arbitrary permutation.
+
+Fix subset S. Lemma3 weights of w_L at r supply [a−1]! q^{h−r}. In case(i) S before c contributes j inversions relative to c, plus arbitrary internal clique permutation [j]!. Case(ii) right-clique permutation weight [j+1]!. Hence sum over first row w with legal prefix is
+   [a−1]![j]! ([j+1] + sum_{r=k+1}^{h−1} q^{j+h−r})
+   =[a−1]![j]! [h+j−k].                            (D)
+The equality follows by finite geometric series, including empty sum when k=h−1. For k=0, classification gives all single-row powersum words.
+
+Column-word inter-row inversions between T and first row occur only with c,S. Since first k entries first row avoid the right clique, all T entries precede all c,S entries in column word: exactly k inversions relative to c, plus number of t∈T,s∈S with t>s. Weight sum over selecting T size k among b−1 labels of B\{c} is q^k Gaussian binomial [b−1 choose k]_q for these cross inversions. This standard binomial counts binary words with inversions (induction by largest label). Multiply by [k]! for pure T row and (D), obtaining
+   [a−1]![b−1]! q^k [h+b−1−2k]e_{h+b−1−k}e_k .
+Summing k=0..min(h−1,b−1) gives entire no-cut contribution. This equals normalized two-clique base formula with h=a+t, multiplied by left/right factorials as above. Set B_{h,b}=sum_k q^k[h+b−1−2k]e_{h+b−1−k}e_k.
+
+Combining (C),(D) and Lemma2, normalize powerful enumeration G_{a,b,t}=W_{a,b,t}/([a−1]![b−1]!). We have exact recurrence, for all a≥1,b≥2,t≥0,
+    G_{a,b,t}=B_{a+t,b} + sum_{j=1}^t q[a+j−2]e_{a+j−1} G_{1,b,t−j}.       (R)
+First-cut h=a+j−1, remaining path length t−j. This includes t=0 (bowtie), a=1, and k=0 one-row boundaries.
+
+## 7. Actual chromatic quasisymmetric function has identical recurrence
+
+Work first with finite ordered colors x_1,...,x_m; compatibility across all m gives symmetric function identity. Weight each proper coloring by q^{asc}, as in source. Define row vectors L_h(i)=x_i e_{h−1}(q x_1,...,q x_{i−1},x_{i+1},...,x_m), and column vector R_b(i)=e_{b−1}(x_1,...,x_{i−1},q x_{i+1},...,q x_m). Let transition matrix T_{ji}=x_i q^{1{j<i}} for j≠i and 0 for j=i. Sum over left-clique colorings ending in color i at its cut vertex: after dividing by [a−1]! the total weight is L_a(i), by inversion/asc enumerator of distinct-color permutations and asc contributions from earlier clique vertices to this last color. Right-clique coloring beginning at its cut vertex i, excluding already counted color variable, has normalized weight R_b(i) by identical reasoning, dividing by [b−1]!. Each of t path edges contributes exactly T. Thus normalized actual function
+   F_{a,b,t}=X_{K(a,t,b)}(x;q)/([a−1]![b−1]!)=L_a T^t R_b.        (E)
+For a=1 or t=0 the same formula includes singleton left clique or shared cut vertex without double-counting.
+
+Crucial polynomial row-vector identity for every h≥1:
+   L_h T = L_{h+1} + q[h−1] e_h L_1.                         (I)
+Proof by monomial coefficients after dividing component i by x_i. Left is
+   q sum_{j<i} x_j e_{h−1}(q x_{<j},x_{>j}) + sum_{j>i} x_j e_{h−1}(q x_{<j},x_{>j}).
+Every term squarefree of degree h. For h-set S of color indices, let p=|S∩[i−1]|. Each contributing j∈S\{i} of rank r in S contributes q^r if j<i and q^{r−1} if j>i. If i∉S, ranks1..p in first group and p+1..h in second give sum q+...+q^p + q^p+...+q^{h−1}=q[h−1]+q^p (empty groups allowed). If i∈S, its rank p+1 omitted and sum exactly q+...+q^{h−1}=q[h−1]. Meanwhile L_{h+1}(i)/x_i has coefficient q^p on S if i∉S and zero otherwise; L_1(i)/x_i=1. This proves (I), including h greater than number of colors (zero polynomials).
+
+Iterate (I), multiplying by T^{remaining}R_b:
+   F_{a,b,t}=F_{a+t,b,0}+sum_{j=1}^t q[a+j−2]e_{a+j−1}F_{1,b,t−j}.
+By Tom's prior exact two-clique identity (T), F_{h,b,0}=B_{h,b} for h≥2; h=1 direct complete-graph identity yields same. Thus F obeys precisely (R), which determines it by induction in t. Consequently G_{a,b,t}=F_{a,b,t} for all a≥1,b≥2,t≥0. Restoring factorials W=X. Source bijection then yields for every partition λ exactly
+   [e_λ]X_{K_gamma}(x;q)=sum_{T∈powST_P(λ)} q^{inv_P(T)}.
+This proves the full Conjecture7.10.
+
+## 8. Independent arithmetic diagnostics and boundaries
+
+Author development enumerated powersum words by prepending labels to legal suffixes (check no P-descent and not RL P-minimum), all bijective powerful arrays by recursive row choices with explicit min-column order condition, and weighted by direct bottom-to-top column word inversions. Compared every polynomial coefficient to exact Tom weak-composition formula (not own recurrence) for all 64 cases a,b∈{2,3,4,5}, t=0,1,2,3, n≤12. All agreed. Examples total array counts at q=1: a=b=4,t=0 576; a=b=5,t=3 115200. Exact JS integer arithmetic counts within safe integer range. The proof above is analytic/combinatorial, does not depend on those finite checks. For general K-chains with internal cliques of size>2, Lemma2 partition structure does not apply; source explicitly states the general powerful equality fails. We do not claim full Stanley–Stembridge or q-e positivity novelty, full strong-tableau conjectures, arbitrary internal-clique extension, or arbitrary P-tableau polynomial upper bound. Existing Tom, source path result, and tableau bijection are indispensable prior credit; new mechanism is the exact first-cut powerful-array polynomial, terminal split count, and transfer identity (I) proving equality of the two recurrences across all requested sizes.
+
+## 9. Scoped corollaries
+
+Source Eq. (1.4) gives strong standard tableaux as a subset of powerful standard tableaux. Accordingly the identity proved here gives the strong-tableau lower bound of Conjecture 1.5 for this special K-chain class only. Nonempty strong tableaux imply a positive coefficient and, combined with source Theorem 1.6, give the corresponding equivalence of Conjecture 4.9 for this class only. No claim on the broader strong lower-bound conjecture or its Left to Solve listing.
