@@ -2,7 +2,7 @@
 
 **Research draft · 26 December 2026**
 
-[17-page paper](paper.pdf) · [Editable source](paper.tex) · [Proof guide and handoff](HANDOFF.md) · [Companion paper on sharp gap estimates](Area/README.md) · [Parent study](../README.md)
+[19-page paper](paper.pdf) · [Editable source](paper.tex) · [Proof guide and handoff](HANDOFF.md) · [Companion paper on sharp gap estimates](Area/README.md) · [Parent study](../README.md)
 
 ## Preserving a convex function and its dual
 
@@ -13,9 +13,10 @@ The original function can have corners, and it can take infinite values. The app
 ## Other conclusions
 
 * [Theorem 2](insert.tex) characterizes when a real-analytic function with locally positive Hessian lower bounds can be inserted strictly between two continuous convex functions. On Hilbert space the upper function must dominate an affine function plus a positive multiple of the norm, and this suffices. [Theorem 11](fine-insertion.tex) gives exact conditions for arbitrarily small point-dependent tolerances, including gradient control for continuously differentiable inputs.
+* [Theorem 12](fine-geometric.tex) gives a geometric criterion on reflexive spaces. Approximation strictly from above within every continuous positive tolerance is equivalent to the Kadec property and absence of an affine line relative to the domain. The Kadec property requires norm convergence whenever points converge weakly to a point of the domain and their values converge to the value there. For a Fréchet differentiable function the analogous lower criterion excludes affine rays and requires the same Kadec property. Without differentiability there is a different compactness test.
 * [Theorem 3 and its corollaries](graph.tex) approximate entire subdifferential graphs and all proximal maps at once. In particular any nearest-point projection onto a closed convex set with interior is uniformly approximable by firmly nonexpansive analytic gradient diffeomorphisms onto that interior. Enlarging the primal and dual domains by radii \(r,s\) has sharp leading proximal cost \(\sqrt{r^2+\lambda^2s^2}\) at parameter \(\lambda\). The bound is sharp among all competitors with the prescribed interiors.
 * [Theorem 6](bounds.tex) gives an exact test for uniform approximation with both strict Hessian bounds, including for nonconvex functions. [The boundary section](domains.tex) treats a question discussed by Borwein and Vanderwerff, with a positive analytic theorem under a growth hypothesis and an obstruction to twice differentiable vanishing-boundary functions on a particular unbounded Hilbert body. It also characterizes pairs of open convex gradient domains.
-* [Theorem 12](angle.tex) gives the sharp inequality
+* [Theorem 13](angle.tex) gives the sharp inequality
 \[
  \operatorname{osc}(f-g)\ge C(\theta)\,d_{\rm H}(\operatorname{gra} A_f,\operatorname{gra} A_g)^2.
 \]

@@ -10,6 +10,14 @@ The domain theorem instead needs two companion results, [the positive curvature 
 
 The [fine criteria](fine-insertion.tex) require compactness of almost supporting points for lower approximation, and local concentration of nearly minimizing barycentric measures for upper approximation. In the two-sided test the tolerance also has to control the measures after being moved a short distance towards their barycenter. Dropping this step gives only one inequality at the barycenter. The conditions force lower linear growth by themselves, so a separate hypothesis about the conjugate is unnecessary in that theorem. Positive Hessian lower bounds at a single point rule out the diffuse near-equality sequence in the two-sided necessity proof. Ordinary strict convexity alone would give the wrong criterion.
 
+## Geometric criterion added on 27 December
+
+[Theorem 12](fine-geometric.tex) reduces the upper test in reflexive spaces to a weak convergence property and absence of relative affine lines. Integrating the usual probability measures directly can lose mass or first moments. Instead put a probability on the unit sphere of the cone over the domain, weighting each atom in proportion to one plus its norm. A sequence of near-minimizers must concentrate near the zero cone of the homogenized potential. Its unit section is norm compact by the Kadec property. The absence of relative affine lines makes that cone pointed and keeps sums of its boundary directions in the boundary of the domain cone. The barycenter contradicts one of these two properties, according as the original first moments are unbounded or bounded. The lower test uses a local condition on supporting planes. Fréchet differentiability converts this to the same Kadec property.
+
+Reflexivity cannot simply be deleted from the upper criterion. On real ℓ₁ use the entire space and the strictly convex continuous function given by the sum of 2⁻ʲ times the squared jth coordinate. The Schur property gives the Kadec implication. Equal point masses at the two signed jth unit vectors violate (B) at zero. The upper criterion therefore fails.
+
+The [additional audit](reviews/analytic-continuation.md) checks the analytic input and the Legendre argument. The angle theorem is now Theorem 13.
+
 ## Scope and review
 
 * The [first review](reviews/monotone-audit.md) concerns the earlier four-file draft. Its formula for sharp Hausdorff stability and its stronger lower examples are now included. [Earlier steepness construction](reviews/previous/steep.tex) concerned the interiors and effective domains. It did not force the primal boundary values.
