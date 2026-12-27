@@ -1,0 +1,5 @@
+# Euclidean bipartite minimum spanning trees for all powers and multiple types
+
+Candidate exact law of large numbers for all dimensions d≥1 and powers p>0, arbitrary bounded positive measurable type-specific densities, arbitrary fixed positive type proportions, and any fixed connected allowed type graph with weighted positive edges (loops allowed), extending [Correddu–Trevisan 2021, §1](https://arxiv.org/pdf/2107.08452). Almost sure and all finite moment convergence; exact positive component series, including singletons, with quantitative truncation. Uniform large-radius component tail and local reciprocal-cluster limit supply the proof. Prior ordinary Euclidean MST all-power convergence, Avram–Bertsimas series, and the source centered concentration result credited. The apparent preprint normalization issues are explicitly scoped; no accepted erratum claim.
+
+[Proof](paper.md) · [Audit A](audit-a.md) · [Audit B](audit-b.md). Two independent internal mathematical/source audits passed; priority provisional.
