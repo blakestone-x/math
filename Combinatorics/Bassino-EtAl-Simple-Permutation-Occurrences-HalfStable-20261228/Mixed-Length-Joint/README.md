@@ -1,0 +1,3 @@
+# Joint independent stable limits over all simple patterns
+
+Two cold mathematical/source audits of this companion. All distinct simple patterns of arbitrary mixed lengths in standard H1 substitution-closed classes have independent positive half-stable limits after their respective logarithmic scaling; countable product convergence, with each point-process intensity as in the audited parent. Union thinning avoids a false independent-fringe assumption. No arbitrary nonsimple/H2/H3 or moment convergence claim and no additional named problem count. [Proof](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md) · [Parent](../README.md)

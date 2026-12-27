@@ -1,0 +1,3 @@
+# Exact law of sizes of uniform self-conjugate simultaneous core partitions
+
+Two independent mathematical/source cold audits. For all coprime s,t with both tending to infinity at arbitrary relative rates, size divided by st(s+t)/2 converges to half the integrated square of a standard Brownian bridge, with every positive moment. All fixed-small-index regimes have explicit finite uniform order-statistic laws. Earlier ordinary Watson law, exact first four self-conjugate moments and charge parameterization are prior. Exact enumeration independently agrees on 557 self-conjugate cores over 55 coprime pairs. No literal named conjecture claim or external priority. [Proof](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md)
