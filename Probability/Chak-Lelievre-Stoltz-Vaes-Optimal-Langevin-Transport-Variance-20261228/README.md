@@ -7,3 +7,5 @@ For the source normalized continuous-time reweighted Langevin estimator, the exa
 **Exact observation-time extension:** [sharp coth interpolation, transport upper envelope and all optimizing endpoint laws](Exact-Discrete-Skeleton/README.md). Exact diffusion skeleton only.
 
 **Source heuristic correction:** [finite limiting variance alone does not force conditional mean balance](Finite-Variance-Nonoptimal-Counterexample/README.md), an exact nonoptimal counterexample complementary to the true optimal case.
+
+**Collective-variable source direction:** [conditional mixed-norm transport law and unbounded hidden-fiber penalty](Collective-Coordinate-Product/README.md), generalized to [all smooth compact submersions](Collective-Coordinate-Product/General-Smooth-Submersion/README.md). These are exact mathematical variance optimization results, not empirical sampler speedup.
