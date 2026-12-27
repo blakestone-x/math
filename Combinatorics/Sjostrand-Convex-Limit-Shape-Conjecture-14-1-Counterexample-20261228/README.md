@@ -1,0 +1,3 @@
+# Counterexample to universal convexity of random permutation limit profiles
+
+Two independent cold mathematical/source audits of the 2023 Annals of Probability source Conjecture 14.1. Four separated uniform squares realize an N-poset constraint; exact weighted classical Plancherel profiles switch active constraints and create a strict downward curvature jump in the derivative. The counterexample survives smooth approximation with connected rectangular support. No claim about the separate diamond Conjecture 3.5. Classical Greene, Dilworth, VKLS and source limits credited. Priority provisional, not externally peer reviewed. [Proof](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md)
