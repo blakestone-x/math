@@ -85,7 +85,7 @@ A ranked guide to high-value results across the program. **Lean-checked** means 
 
 These entries are selected for mathematical substance and reusable methods, not commit count. [Detailed December 27 research catalog](RESEARCH-HIGHLIGHTS-2026-12-27.md).
 
-**Active flagship — not solved:** [Strong Erdős #604 and generalized planar graph distance counts](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/README.md). This separate research lane includes sharp structured-row candidates, an internally audited bridgeless graph draft, and conditional bridge-transfer arguments. The unrestricted single-pin and general graph distance formulas remain open; pooled all-pairs distances and labeled graph length lists are different questions.
+**Active flagship — not solved:** [Strong Erdős #604 and generalized planar graph distance counts](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/README.md). This separate research lane includes sharp structured-row candidates, an internally audited bridgeless graph draft, and conditional bridge-transfer arguments. The latest separate-lane drafts extend pinned sums to arbitrary paired-prime restrictions and coupled residue masks, give direct every-pin results in full-rank sparse progressions, and enlarge displacement-list sufficient exponents; exact finite diagnostics are linked, but do not certify asymptotic proofs. The unrestricted single-pin and general graph distance formulas remain open; pooled all-pairs distances and labeled graph length lists are different questions.
 
 ## Two diamonds, rook boards and a five-spin reversal · 26 December 2026
 
