@@ -1,0 +1,3 @@
+# Global strong adapted existence with continuous Osgood-growth drift
+
+Two independent cold mathematical/source audits. A monotone inf-convolution approximation between fixed logarithmic-growth envelopes proves global strong adapted existence on the given noise for arbitrary continuous b=O(z log z), L^p initial data (1<p≤2) and globally Lipschitz σ. Appropriate polynomial moments and L^p trace; no arbitrary-drift pathwise uniqueness, unchanged exponential moment, p=1 or superlinear noise claim. Prior monotone comparison and local/global stochastic heat theory credited. [Proof](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md)

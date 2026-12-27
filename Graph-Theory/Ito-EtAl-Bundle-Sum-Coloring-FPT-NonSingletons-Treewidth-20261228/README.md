@@ -1,0 +1,3 @@
+# Exact FPT minimum sum bundle coloring in nonsingletons plus treewidth
+
+Two independent cold mathematical/source audits. Resolves the first source §5 FPT tree partition question and generalizes to arbitrary overlapping nonnegative bundles with parameter number of nonsingletons plus treewidth. A classical Grundy logarithmic palette bound makes existing cap enumeration fixed-parameter tractable. Prior Grundy bounds, source XP and dynamic programming explicitly credited. [Proof](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md) · [Constant-bundle hardness companion](Constant-Bundle-Partition-Hardness/README.md)
