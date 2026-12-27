@@ -4,4 +4,6 @@ For the cylinder P_m × C_n, efficient total domination exists precisely when 4 
 
 [Proof](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md)
 
-**Third source question:** [exact injective chromatic number for every cylinder](Injective-Chromatic-Classification/README.md), sharp four/five-color phase and exact height-two exception. Two questions now internally audited and published; total-domatic number remains open in this program.
+**Third source question:** [exact injective chromatic number for every cylinder](Injective-Chromatic-Classification/README.md), sharp four/five-color phase and exact height-two exception. Two questions independently audited and published; see the total-domatic classification below.
+
+**Second source question:** [exact total domatic number for every cylinder](Total-Domatic-Classification/README.md), three exceptional families only. All three explicitly proposed §6 cylinder questions now have independently internally audited proofs, with prior mechanisms credited. The finite exclusions have both structural proofs and exact exhaustive certificates. No unrelated torus questions claimed resolved.
