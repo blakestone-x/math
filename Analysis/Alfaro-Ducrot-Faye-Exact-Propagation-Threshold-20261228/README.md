@@ -5,3 +5,7 @@
 ## Unified exact unequal-slope phase diagram
 
 [Full theorem](Unified-Two-Sided-Slope-Threshold.md) · [audit A](Unified-Audit-A.md) · [audit B](Unified-Audit-B.md) · [audit C](Unified-Audit-C.md). For every fixed dimension, positive right slope a and nonnegative left deficit slope b, under the global below-threshold linear bound and stated fixed-height propagation assumption, both thresholds have leading log coefficient `1/√(a−b)` for `0≤b≤a/2` and `2√b/a` for `b≥a/2`. This covers b>a, needs only slope limits, and derives ignition and cubic bistable endpoints as special cases; lower bound requires only local slopes and sign. The matching upper excludes pushed negative phase outside the global bound. Same research program, not an extra named conjecture count.
+
+## Typeset preprint for review
+
+[PDF](paper.pdf) · [LaTeX source](paper.tex). Five-page presentation of the independently internally audited unified theorem; external review and priority provisional.

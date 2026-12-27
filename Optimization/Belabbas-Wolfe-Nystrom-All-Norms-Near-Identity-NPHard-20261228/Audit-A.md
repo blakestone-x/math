@@ -1,0 +1,3 @@
+# Root independent mathematical audit
+
+PASS. Cubic regular Q=I+εA positive near-identity, Schur expansion uniformly for r∈[1/2,1]. Independent residual eigenvalues ≤1. Nonindependent induced adjacency has top≥1,bottom≤−1, trace zero, hence concave proper-prefix sums ≥1. Taylor/Weyl gap≥ε/4 for prefixes; full trace difference≥ε²/2 using degree and induced-edge term r(r+1). Uniform relative margin ε²/(4m) gives all gauge norms simultaneously via Fan dominance. Rational normalized sparse incidence Gram factor X correct, orthogonal projection minimizes all UI norms by PSD Gram. FPTAS subset obstruction polynomial accuracy, no ordinary PTAS claim. Shitov generic trace/Frobenius prior credited.

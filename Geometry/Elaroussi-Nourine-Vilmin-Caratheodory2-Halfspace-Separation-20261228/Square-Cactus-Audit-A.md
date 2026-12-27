@@ -1,0 +1,3 @@
+# Root independent audit
+
+PASS. Quotient signature embeds isometrically; each side boundary clique projects to at most two vertices of a coordinate class, hence one bridge or two opposite edges of unique square. Coordinate parity makes induced cycles squares; any shortest larger cycle has chord and splits into two squares sharing an edge, contradiction. Exact count b+2s. S2 implies injective signature and square cactus; converse graph is bipartite with induced paths geodesic, median under vertex-gluing, majority closest-pair argument separates disjoint convex sets, hence S4 and all axioms. Disconnected componentwise. Prior median/geodesic separation credited; triangle quotient and specific classification provisional.

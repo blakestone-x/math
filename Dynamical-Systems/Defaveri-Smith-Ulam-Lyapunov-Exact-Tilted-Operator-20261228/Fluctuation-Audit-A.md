@@ -1,0 +1,3 @@
+# Root independent mathematical audit
+
+PASS. Exact sine ratio and log-coth central law prior, conditional-cell grid CDF error ≤2/m, TV branch inverse perturbation away from central critical point integrated O(sqrt δ) gives O(m^{-1/2}). Negative tails uniform across arbitrarily fast thresholds via zero cells, positive moderate via CDF, fixed and vanishing hard-edge gap via rescaled sinc and Taylor. Moment dominated convergence, periodic averaging at q≈1 and uniform negative tail for q≈−1 give exact prefactors and critical crossover. Known central distribution/SCGF not claimed new; LDP endpoint interpreted by neighborhoods, not singleton. No external priority certification.

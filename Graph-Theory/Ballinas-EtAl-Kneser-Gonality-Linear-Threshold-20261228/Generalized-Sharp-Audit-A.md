@@ -1,0 +1,3 @@
+# Root independent mathematical audit
+
+PASS. Hypergeometric coupling exact uniform replacement, each n≥2k positive mass at t and chance selected A label replaced gives strict monotonicity of P(X<t); n=2k symmetry gives high t dense domain. Markov strict at X=1 extends exact cutoff regime. Fixed t≥3, strict above Wilson H1/H2 isolated deficit ≥h_t/n−t, generalized set-pair count M and ordinary spectral g≥d0/2, hitting if h_t d0/(NMn)>8. Both factors monotone n; Stirling rate J(4)=log(19683/16384)>0 and derivative positive gives all n≥Wilson+1 eventually. F1 below threshold strict. No n=Wilson equality or t2 asymptotic asserted.

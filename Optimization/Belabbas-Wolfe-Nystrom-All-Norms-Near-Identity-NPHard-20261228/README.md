@@ -1,0 +1,3 @@
+# All UI landmark and column-subset residual norms are hard on nearly identity kernels
+
+**Status:** independently internally audited; external priority provisional. A common cubic-graph rational Gram family gives strict uniform weak majorization of every independent unselected subset over every nonindependent subset for all powers r∈[1/2,1], hence every unitarily invariant norm. Unit diagonal kernels, sparse rational nonnegative normalized almost orthogonal columns, condition tending to one; inverse-polynomial relative gap rules out subset-output FPTAS unless P=NP. Prior generic CSSP/Frobenius and trace hardness credited. [Proof](Proof.md) · [audit A](Audit-A.md) · [audit B](Audit-B.md).

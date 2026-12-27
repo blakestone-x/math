@@ -1,0 +1,3 @@
+# Lean-checked actual connected triangle-path halfspaces
+
+Actual simple graph Walk.IsPath + no long chord; matching and clique boundary characterized both ways, forced cut and unique oriented/unordered partition per crossing edge, actual residual reachable candidate and all nonempty seeded search iff, finite n−1 bound via spanning tree injection, every bridge/tree edge explicit valid cut. Both fresh builds pass all 43 distinct declarations using standard axioms or fewer, zero placeholders. Algorithm complexity, disconnected patch and square-cactus quotient remain prose. [Source](TriangleHalfspace.lean) · [checker](Check.lean) · [replay](replay.log). Run `LEAN_BIN=lean TRIANGLE_HALFSPACE_DEPS=/path/to/pinned/.lake/packages bash build.sh` with built pins.

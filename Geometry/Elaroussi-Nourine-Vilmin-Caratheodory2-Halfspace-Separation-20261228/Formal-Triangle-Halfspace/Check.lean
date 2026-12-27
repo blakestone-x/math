@@ -1,0 +1,88 @@
+import TriangleHalfspace
+
+#check TriangleHalfspace.TrianglePath
+#print axioms TriangleHalfspace.TrianglePath
+#check TriangleHalfspace.TConvex
+#print axioms TriangleHalfspace.TConvex
+#check TriangleHalfspace.THalfspace
+#print axioms TriangleHalfspace.THalfspace
+#check TriangleHalfspace.shortest_no_long_chord
+#print axioms TriangleHalfspace.shortest_no_long_chord
+#check TriangleHalfspace.shortest_triangle
+#print axioms TriangleHalfspace.shortest_triangle
+#check TriangleHalfspace.convex_preconnected
+#print axioms TriangleHalfspace.convex_preconnected
+#check TriangleHalfspace.MatchingCut
+#print axioms TriangleHalfspace.MatchingCut
+#check TriangleHalfspace.Boundary
+#print axioms TriangleHalfspace.Boundary
+#check TriangleHalfspace.BoundaryClique
+#print axioms TriangleHalfspace.BoundaryClique
+#check TriangleHalfspace.two_edge_triangle
+#print axioms TriangleHalfspace.two_edge_triangle
+#check TriangleHalfspace.halfspace_matching
+#print axioms TriangleHalfspace.halfspace_matching
+#check TriangleHalfspace.matchingCut_compl
+#print axioms TriangleHalfspace.matchingCut_compl
+#check TriangleHalfspace.boundary_clique_compl_iff
+#print axioms TriangleHalfspace.boundary_clique_compl_iff
+#check TriangleHalfspace.induced_shortest_triangle
+#print axioms TriangleHalfspace.induced_shortest_triangle
+#check TriangleHalfspace.halfspace_boundary_clique
+#print axioms TriangleHalfspace.halfspace_boundary_clique
+#check TriangleHalfspace.halfspace_boundary_cliques
+#print axioms TriangleHalfspace.halfspace_boundary_cliques
+#check TriangleHalfspace.matching_clique_convex
+#print axioms TriangleHalfspace.matching_clique_convex
+#check TriangleHalfspace.matching_cliques_halfspace
+#print axioms TriangleHalfspace.matching_cliques_halfspace
+#check TriangleHalfspace.halfspace_iff_boundary
+#print axioms TriangleHalfspace.halfspace_iff_boundary
+#check TriangleHalfspace.Cross
+#print axioms TriangleHalfspace.Cross
+#check TriangleHalfspace.forcedSide
+#print axioms TriangleHalfspace.forcedSide
+#check TriangleHalfspace.forcedCut
+#print axioms TriangleHalfspace.forcedCut
+#check TriangleHalfspace.forcedSide_subset
+#print axioms TriangleHalfspace.forcedSide_subset
+#check TriangleHalfspace.boundary_subset_forced
+#print axioms TriangleHalfspace.boundary_subset_forced
+#check TriangleHalfspace.crossing_forced
+#print axioms TriangleHalfspace.crossing_forced
+#check TriangleHalfspace.cut_agreement_along_walk
+#print axioms TriangleHalfspace.cut_agreement_along_walk
+#check TriangleHalfspace.unique_oriented_halfspace
+#print axioms TriangleHalfspace.unique_oriented_halfspace
+#check TriangleHalfspace.complement_halfspace
+#print axioms TriangleHalfspace.complement_halfspace
+#check TriangleHalfspace.unique_unordered_halfspace
+#print axioms TriangleHalfspace.unique_unordered_halfspace
+#check TriangleHalfspace.residual
+#print axioms TriangleHalfspace.residual
+#check TriangleHalfspace.walk_stays
+#print axioms TriangleHalfspace.walk_stays
+#check TriangleHalfspace.valid_halfspace_residual_component
+#print axioms TriangleHalfspace.valid_halfspace_residual_component
+#check TriangleHalfspace.candidate
+#print axioms TriangleHalfspace.candidate
+#check TriangleHalfspace.forcedSide_residual_reachable
+#print axioms TriangleHalfspace.forcedSide_residual_reachable
+#check TriangleHalfspace.residual_symm_ab
+#print axioms TriangleHalfspace.residual_symm_ab
+#check TriangleHalfspace.candidate_forced_cut_exact
+#print axioms TriangleHalfspace.candidate_forced_cut_exact
+#check TriangleHalfspace.halfspace_candidate_exact
+#print axioms TriangleHalfspace.halfspace_candidate_exact
+#check TriangleHalfspace.connected_cross_exists
+#print axioms TriangleHalfspace.connected_cross_exists
+#check TriangleHalfspace.cross_symm
+#print axioms TriangleHalfspace.cross_symm
+#check TriangleHalfspace.halfspace_family_card_bound
+#print axioms TriangleHalfspace.halfspace_family_card_bound
+#check TriangleHalfspace.bridge_halfspace
+#print axioms TriangleHalfspace.bridge_halfspace
+#check TriangleHalfspace.tree_edge_halfspace
+#print axioms TriangleHalfspace.tree_edge_halfspace
+#check TriangleHalfspace.all_seeded_halfspace_search
+#print axioms TriangleHalfspace.all_seeded_halfspace_search

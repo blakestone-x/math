@@ -1,0 +1,3 @@
+# Root independent mathematical audit
+
+PASS. Even period-two Hurwitz kernel dilation on all b branches verified by even residue splitting; telescoped preimage weight gives actual logistic conjugacy, positive normalized original density and endpoint exponent. Uniform normalized C([0,1]) powers follow finite endpoint terms plus uniform summable tail, parity-dependent rank-one/rank-two limit and spectral radius by positive operator norm. Source integer k1, k2, k3 polynomials match and arXiv prefactor correction follows directly from Eq17, not a journal erratum. Classical unweighted zeta relation and known SCGF credited. No broader spectral space claim.

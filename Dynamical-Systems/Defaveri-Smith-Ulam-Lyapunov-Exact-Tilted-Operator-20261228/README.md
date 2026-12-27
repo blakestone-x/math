@@ -1,0 +1,3 @@
+# Exact tilted logistic eigenfunction and all-scale Lyapunov fluctuations
+
+**Status:** independently internally audited; external priority provisional. Exact positive integrable Hurwitz-zeta right eigenfunction at all real k>1/2 answers Defaveri–Smith §VII's explicit noninteger question; normalized powers converge on specified continuous conjugate-density space, all integer tent degrees. Source central log-coth/SCGF and classical unweighted zeta identities credited. Companion gives uniform total variation, exact relative tails through hard edge, all moment prefactors and ±1 critical windows. [Tilted theorem](Tilted-Eigenfunction.md) · [audits](Tilted-Audit-A.md) · [tail theorem](All-Scale-Fluctuations.md) · [audits](Fluctuation-Audit-B.md).

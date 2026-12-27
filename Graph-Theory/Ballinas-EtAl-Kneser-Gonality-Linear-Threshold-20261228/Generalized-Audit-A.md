@@ -1,0 +1,3 @@
+# Root independent mathematical/source audit
+
+PASS. Independently opened AK 1996 primary Wilson threshold and nontrivial cases(b),(c), H1/H2 exact. Dense formula uses actual α; literal source Cor4.6 example n=11,k=5,t=3 has N462,d281, F1 α31, hence sn=gon431 not 434. Uniform threshold n≥16(t+1)(k−t+1) exact: for high t Markov dense; low t isolated t-intersecting deficit >h_t/2 by AK, doubled generalized disjoint set pairs, ordinary spectral subgraph cut, r=ceil(3N/(2d0)) and arithmetic h_t d0/N>3M. F1 strictly beats star below Wilson in source domain, giving optimal uniform threshold order, not exact cutoff. All use of classical intersection results credited.
