@@ -2,6 +2,8 @@
 
 **27 December 2026 · proposed theorem for specialist scrutiny**
 
+**27 December 2026** · [Little Grothendieck bounds](Domination/Constants/README.md). We propose solutions of Kalenda, Peralta and Pfitzner Questions 8.1, 8.7, 1.1 and 7.4. The single-functional infimum is √2, attained for atomic triples, while the one-state minimum on algebras is 2. The general single-functional endpoint remains open here. [Manuscript](Domination/Constants/paper.pdf) · [Partial Lean proof](Domination/Constants/formal/README.md).
+
 [Manuscript](paper.pdf) · [Editable source](paper.tex) · [Independent mathematical reports](reviews) · [Continuation](HANDOFF.md) · [Related work on free Banach lattices](../README.md)
 
 **Theorem 20** gives a second space over either field. For every degree at least two it has common algebraic smooth points for both projective norms and common strongly exposed points for both injective norms. This time the injective powers have arbitrarily small slices. [Paired construction](rs-double.tex) · [Review](reviews/rs-double-review.md) · [Second review](reviews/rs-double-audit.md).

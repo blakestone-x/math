@@ -2,6 +2,8 @@
 
 **27 December 2026 · proposed solutions, with a formal counterexample to Question 4.6**
 
+**27 December 2026** · [Little Grothendieck bounds](Daugavet/Powers/Domination/Constants/README.md). We propose solutions of Kalenda, Peralta and Pfitzner Questions 8.1, 8.7, 1.1 and 7.4. The single-functional infimum is √2, attained for atomic triples, while the one-state minimum on algebras is 2. The general single-functional endpoint remains open here. [Manuscript](Daugavet/Powers/Domination/Constants/paper.pdf) · [Partial Lean proof](Daugavet/Powers/Domination/Constants/formal/README.md).
+
 **27 December 2026** · [A second tensor construction](Daugavet/Powers/rs-double.tex) gives simultaneous projective smoothness and injective strong exposure. [Theorem 30](Daugavet/Powers/rs-assoc-double.tex) adds two real symmetric associates on the same space in every degree. [Manuscript](Daugavet/Powers/paper.pdf) · [Partial Lean check](Daugavet/Powers/formal/README.md).
 
 **27 December 2026** · [Simultaneous failure of the Daugavet property for every ordinary and symmetric projective and injective power of degree at least two](Daugavet/Powers/README.md) over both fields. [Paper](Daugavet/Powers/paper.pdf) and [internal reports](Daugavet/Powers/reviews).

@@ -1,5 +1,7 @@
 # Complex isometric subquotients · 27 December 2026
 
+**27 December 2026** · [Little Grothendieck bounds](Positive/Daugavet/Powers/Domination/Constants/README.md). We propose solutions of Kalenda, Peralta and Pfitzner Questions 8.1, 8.7, 1.1 and 7.4. The single-functional infimum is √2, attained for atomic triples, while the one-state minimum on algebras is 2. The general single-functional endpoint remains open here. [Manuscript](Positive/Daugavet/Powers/Domination/Constants/paper.pdf) · [Partial Lean proof](Positive/Daugavet/Powers/Domination/Constants/formal/README.md).
+
 **27 December 2026** · [A second tensor construction](Positive/Daugavet/Powers/rs-double.tex) gives simultaneous projective smoothness and injective strong exposure. [Theorem 30](Positive/Daugavet/Powers/rs-assoc-double.tex) adds two real symmetric associates on the same space in every degree. [Manuscript](Positive/Daugavet/Powers/paper.pdf) · [Partial Lean check](Positive/Daugavet/Powers/formal/README.md).
 
 **27 December 2026** · [Exact Euclidean lifts with a wider Gaussian window over both fields](Polydisks/Balls/Compression/cm-cube.tex) and [matching width dependence in the fixed parabolic model](Polydisks/Balls/pricing-lower.tex).
