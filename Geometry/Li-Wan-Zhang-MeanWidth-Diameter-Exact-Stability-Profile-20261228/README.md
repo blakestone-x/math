@@ -1,0 +1,3 @@
+# Exact mean-width/diameter stability profile
+
+Two independent cold mathematical/source audits. For any convex body of fixed diameter and maximal transverse distance from a chosen diameter segment, exact lower and upper mean-width envelopes and full attainment range, with sharp universal quadratic constant and inverse stability. The lower extremizer is the isosceles triangle, and the upper is ball-cylinder symmetral or constant-width body. Earlier triangle observation and source nonsharp stability theorem credited. No distinct immersed-surface Topping claim. [Proof](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md)

@@ -1,0 +1,3 @@
+# Complete positive exponential weak-sink density and lattice phase
+
+Two independent cold mathematical/source audits. For the source complete-graph activated random walk, positive exponential sink log rate determines stationary density by inverse binomial KL divergence up to saturation. Exact centered lattice q-Pochhammer distribution with all moments in the interior, and sharp two-point upper-deficit switches. Prior source density-p and known subexponential Gumbel range and urn representation credited. This companion specifically covers exponentially weak scales; no all-subexponential result claimed here. [Proof](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md) · [Parent exact reversal](../README.md)

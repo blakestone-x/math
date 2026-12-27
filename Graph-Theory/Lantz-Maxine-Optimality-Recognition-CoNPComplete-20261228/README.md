@@ -1,0 +1,3 @@
+# Recognizing guaranteed optimal Maxine is coNP-complete
+
+Two independent mathematical/source cold audits. The degree-deletion heuristic's guaranteed optimality recognition is coNP-complete even on connected diameter-two graphs with tie-independent output cardinality. This means the size is the same across executions for a given graph, not a universal constant across all inputs. Existential optimum recognition is coNP-hard and in Θ₂^P generally; exact promised-family coNP classification. No complete forbidden-subgraph or hereditary class characterization asserted. [Proof](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md)
