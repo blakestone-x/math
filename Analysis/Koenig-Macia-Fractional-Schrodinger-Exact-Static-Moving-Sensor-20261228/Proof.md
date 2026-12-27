@@ -1,0 +1,63 @@
+# Exact sensing for subunit-order fractional Schrödinger dynamics: static and moving masks
+
+Two independent internal mathematical/source audits passed, with mandatory earlier-source correction. No external acceptance or priority guarantee. Armand Koenig, *Lack of null-controllability for the fractional heat equation and related equations*, SIAM J Control Optim 58 (2020), DOI10.1137/19M1256610, arXiv1804.10581v2 (latest direct https://arxiv.org/abs/1804.10581 and https://arxiv.org/pdf/1804.10581 Appendix A.1 p25), Cor A.1 states noncontrollability of fractional Schrödinger for 0≤α<1 on strict open subsets of the real line; subsequent prose discusses tori and proposes the general Riemannian manifold extension. Macià already addresses that qualitative compact manifold open-patch obstruction below. The literal phrase strict open subset requires care for dense open full-measure sets (these are indistinguishable from full observation); our sharp measurable result clarifies the correct hypothesis. This is not a claim for dissipative fractional heat.
+
+Mandatory exact prior: Fabricio Macià, *Observability results related to fractional Schrödinger operators*, arXiv2012.08778 https://arxiv.org/pdf/2012.08778 Theorem1 first bullet and Theorem4 already establish subunit-order compact manifold nonobservability in the presence of an unobserved open patch (and density necessity with smooth time-dependent potential), with stationary semiclassical measures in Proposition7. Their literal proper-open language also requires the null-complement qualification. This is not a first answer to Koenig's qualitative manifold question. The exact weighted measurable static constant, boundary/bounded-potential elementary proof and continuous-space versus rough moving-mask distinction are the scoped refinements. Macià also studies higher orders and GCC. Capistrano-Filho–Pampu arXiv2001.03740 global controllability at higher order. Biccari and Aceves fractional WKB 1D, https://cmc.deusto.eus/wkb-schrodinger/ discusses slow group velocity obstruction for fractional power s<1/2, known mechanism and credited; our quasimode proof uses general metric and arbitrary measurable static masks, and moving mask coverage phase. Hexagon 2612.07742v2 (direct https://hexagonmath.org/pdf/2612.07742v2) recently treats moving windows/intermittent observation of ordinary Schrödinger order2, not the subunit phase; related source Haak–Hoang–Ouhabaz SCL2019 averaged Hautus for nonautonomous evolution, different conditions. Direct indexed queries for sublinear fractional Schrödinger moving coverage, essential inf static masks, source exact and registry sites (LeftToSolve, Hexagon, certXiv, AIProofWatch, TrueTuring) found no exact matching result; current live repo exact ID search only citations in BarcenaPetisco–EtTahri averaged stable Schr and Mazari heat papers. Priority provisional.
+
+## 1 Results
+
+Let M be a smooth compact Riemannian manifold of positive dimension without boundary, volume dx, P=−Δ≥0 on L², 0<α<1, H=P^{α/2}+V, V real bounded measurable, domain D(P^{α/2}), selfadjoint, lower bounded, compact resolvent. Define U(t)=exp(−itH). For T>0 and scalar bounded measurable sensor b(t,x), Gramian G=∫_0^T U(t)* M_{|b(t)|²}U(t)dt (weak integral). Define best observation lower constant c_T=inf_{||f||₂=1}〈f,Gf〉. Exact L² controllability with source b(t,x) times arbitrary L² control equivalent to positive c_T under time reversal of sensor schedule (standard Hilbert Gramian duality). We state observation, no time-direction confusion.
+
+(a) Static b(x)∈L∞(M):
+ c_T=T essinf_x |b(x)|².
+Thus for an indicator, controllability iff its complement has zero measure, including dense proper open masks with positive-measure complement. The same proof for (a) applies to any smooth compact manifold with smooth boundary, Dirichlet or Neumann Laplacian (quasimodes compactly supported in its interior). At α=0 the static formula trivial if P^0=I, V multiplication; not used in moving argument.
+
+(b) Moving b∈L∞(0,T;C(M)) strongly measurable (no time continuity required). Let W(x)=∫_0^T |b(t,x)|²dt, continuous. Then
+ G=M_W+K, K compact selfadjoint, σ_ess(G)=W(M).
+In particular exact observation iff min_M W>0. Not generally equality c_T=min W, discrete eigenvalues below essential spectrum possible. Coverage means every point has positive integrated weight; compactness makes this uniform. Every continuously moving continuous nonzero-weight sensor covering the whole manifold over the time interval suffices, even if no time slice covers it. No unique continuation for eigenfunctions invoked.
+
+(c) For general bounded jointly measurable moving b, essinf W>0 is necessary by the same high-frequency quasimode proof, but NOT sufficient, even on circle with V=0 and indicator masks satisfying W(x)≥T/2 for every x. Thus spatial regularity in (b) is genuine, unlike a simple coverage-only statement. Counterexample explicit below.
+
+## 2 Local high-frequency freezing and static exact constant
+
+Fix relatively compact coordinate ball in interior and a real smooth phase S with |∇S|=1 on a neighborhood of a compactly supported smooth amplitude a. Such phase exists locally by choosing a normal tubular coordinate to a smooth hypersurface, or local distance to a point not in the chosen ball. Normalize ||a||₂=1. Let k positive large and f_k=e^{ikS}a. For a smooth real comparison potential Ṽ, define
+ w_k(t,x)=e^{−it k^α} e^{ikS(x)}e^{−it Ṽ(x)} a(x),
+ extended zero outside the local support. For P acting on w_k,
+ ||(P−k²)w_k(t)||₂≤C_{T,a,S,Ṽ}(k+1)
+ uniform t∈[0,T], by product differentiation and eikonal equation.
+
+For r=α/2∈(0,1/2), all λ≥0, concavity gives |λ^r−k^{2r}|≤k^{2r−2}|λ−k²|: write x=λ/k², use x^r≥x for x∈[0,1], and x^r−1≤r(x−1) for x≥1. By spectral theorem,
+ ||(P^r−k^α)w_k(t)||₂≤C k^{α−1}.
+Hence ||(i∂_t−H)w_k(t)||₂≤C k^{α−1}+||(Ṽ−V)a||₂, since pointwise |w_k|=|a|. Duhamel with unitary U gives
+ sup_{0≤t≤T} ||U(t)f_k−w_k(t)||₂≤TC k^{α−1}+T||(Ṽ−V)a||₂.
+Given fixed a, approximate V by smooth real Ṽ in L² (boundedness on compact, smooth density), so weighted residual tends zero. Take k→∞ first, then approximating error→0. Since sensors bounded, the difference between observation norms squared integrated is controlled by 2T||b||∞² times supremum L² error (both states norm1). Therefore for every normalized compactly supported smooth a in a local eikonal chart,
+ c_T ≤ ∫_M W(x)|a(x)|²dx.
+For jointly measurable b, W measurable bounded. Cover M interior by such charts; any set where W≤essinf W+ε has positive measure in some chart. Approximate its normalized indicator of a compact positive-measure subset by smooth amplitudes supported in that chart in L², normalize, yielding c_T≤essinf W+ε. Let ε→0. This proves necessity in (b),(c), and for static b pointwise unitarity gives reverse inequality c_T≥T essinf|b|², exact. No high-frequency spectral gap or microlocal theorem needed. For boundary, chosen support interior satisfies both Dirichlet and Neumann domains, volume boundary null; same spectral theorem works.
+
+## 3 Moving spatially continuous masks: essential spectrum and low-frequency injectivity
+
+For any smooth real c on closed M, [P^r,M_c] extends to compact bounded L² operator. Elementary proof uses A=1+P and standard Balakrishnan scalar spectral formula
+ A^r=(sin πr/π)∫_0∞ s^{r−1} A(A+s)^−1 ds
+ on domain. Commutator integral
+ [A^r,M_c]=(sin πr/π)∫_0∞ s^r(A+s)^−1[A,M_c](A+s)^−1 ds.
+Here [A,M_c] is first-order differential, so ||[A,M_c](A+s)^−1||≤C(1+s)^−1/2 by spectral H¹ equivalence; outer resolvent norm≤(1+s)^−1 and compact. Integrand norm≤C s^r(1+s)^−3/2 integrable precisely for r<1/2. Thus norm limit of compact integrals. A^r−P^r compact bounded as spectral multiplier (difference→0 at ∞), so desired commutator compact. Formula first on smooth test and bounded extension; multiplication preserves H^α, hence H domain. Bounded multiplication V commutes with M_c. Duhamel commutation
+ U(t)*M_c U(t)−M_c=i∫_0^t U(s)*[H,M_c]U(s)ds
+ compact; compact-operator conjugation norm continuous by finite rank approximation and strong unitary continuity. Extend to arbitrary c∈C(M) by uniform smooth approximation, preserving compactness and norm continuity in t since conjugation is isometric.
+
+Write c(t)=|b(t)|² ∈ L∞(0,T;C(M)) strongly measurable. Approximate in L¹(0,T;C(M)) by simple functions. For each simple approximation the integrated conjugation difference compact by norm continuity; approximation error operator norm≤2||c−c_n||_{L¹ C}. Thus G−M_W compact selfadjoint. W Bochner integral continuous, essential spectrum of multiplication equals its range since every nonempty open patch has positive volume and volume nonatomic in positive dimension; Weyl essential spectrum invariant under compact perturbation. If min W=0 no positive lower bound, also already quasimode result.
+
+If min W>0, G nonnegative Fredholm, so enough to eliminate kernel. If Gf=0 then b(t)U(t)f=0 in L² for almost every t. For each x choose positive δ and a neighborhood B of x such that a measurable positive-measure time set E has |b(t,y)|≥δ for all y∈B, t∈E. Indeed W(x)>0 gives positive measure of times with |b(t,x)|>2δ for some δ; for each such t spatial continuity gives one of countably many nested basis neighborhoods B, so one neighborhood has positive-measure set. The condition inf over B ≥δ is measurable by countable dense points and strong measurability. Then U(t)f|_B=0 a.e. on E. For every g∈L² supported B the scalar F_g(t)=〈U(t)f,g〉 vanishes on E modulo null set. Shift H by constant to H0≥0. The corresponding scalar F_g extends to bounded analytic lower-half-plane function z↦〈exp(−izH0)f,g〉 by spectral theorem, continuous boundary and uniform norm bound. Classical Hardy/Privalov uniqueness for boundary zero set positive Lebesgue measure implies identically zero. Thus F_g(0)=〈f,g〉=0, f vanishes on B. Cover M (finite subcover), f=0. This uses only semibounded spectrum, no spatial unique continuation, and permits time-measurable continuous-space mask. Consequently G invertible and c_T>0.
+
+## 4 Rough moving mask counterexample
+
+M=R/2πZ, P^r=|D|^α, T arbitrary positive. Choose exponent β with 1−α<β<1−α/2; exists since α>0. Fix normalized real a∈C_c∞(−1,1), ||a||₂=1. Choose disjoint open intervals I_j⊂circle whose closures disjoint, of length ℓ_j→0, accumulating only at one point (e.g. around 2^-j). Choose integer k_j→∞ so large that σ_j=k_j^-β, v_j=α k_j^{α−1} obey v_jT+2σ_j<ℓ_j/2 and 2σ_j/v_j<T/2. Choose x_j inside each I_j so that |x−x_j−v_j t|≤σ_j stays inside I_j for t∈[0,T]. Define b(t,x)=1 outside union of these closed moving tubes, zero inside. This is Borel, bounded, for each fixed x at most one tube can ever touch x and time spent in it ≤2σ_j/v_j<T/2. Therefore W(x)≥T/2 everywhere. If desired take open observation in spacetime by adding the limit vertical line at accumulation point to omitted closed set; W essential lower bound remains ≥T/2 though pointwise at that one point becomes zero.
+
+Set f_j(x)=σ_j^-1/2 a((x−x_j)/σ_j)e^{ik_j(x−x_j)}, periodically extended by zero, norm1. Approximate exact Schr evolution by
+ w_j(t,x)=e^{−it k_j^α} e^{ik_j(x−x_j)} σ_j^-1/2 a((x−x_j−v_j t)/σ_j).
+Equivalently evolve Fourier envelope around k_j with linearized dispersion k_j^α+v_j(n−k_j), gives this translated packet. For every integer n,
+ ||n|^α−k^α−α k^{α−1}(n−k)| ≤ C_α k^{α−2}(n−k)².
+For |n−k|≤k/2 Taylor; otherwise scale by k, |n/k−1|≥1/2 and left normalized bounded by C (n/k−1)² using sublinear growth. By Parseval, initial multiplier residual norm≤C k_j^{α−2}σ_j^-2||a''||₂, since two derivatives of envelope scale σ^-2 exactly. Unitary phase difference ≤T times this norm, which→0 since α−2+2β<0. Thus sup_t||U(t)f_j−w_j(t)||₂→0. But w_j supported in jth omitted tube for entire time, so b w_j=0. Observation energy goes to zero with normalized f_j. No observability despite uniformly positive integrated coverage. This exploits motion slower than macroscopic scale yet faster than packet width, not finite-speed wave approximation claims. No device or empirical inference.
+
+## 5 Scope
+
+Exact static constant for all bounded measurable masks and bounded real potentials on compact manifolds, moving continuous-space all measurable time criterion and rough counterexample. No claim all moving rough masks characterized, no arbitrary noncompact manifold sufficiency, no α≥1 or dissipative fractional heat result. The earlier Macià qualitative manifold result is explicitly credited. The exact measurable static constant and moving distinction are the scoped result. Two independent mathematical/source audits passed; external priority remains provisional.
