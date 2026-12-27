@@ -1,0 +1,807 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{sea}{RGB}{15,90,93}
+\definecolor{ink}{RGB}{17,35,51}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Sharp pinned distances under bounded doubling},pdfauthor={Blake Stone research repository}}
+\pdfstringdefDisableCommands{\def\color#1{}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}Discrete geometry \quad / \quad Pinned distances}
+\fancyhead[R]{\small 27 December 2026}
+\fancyfoot[L]{\small\color{sea}Blake Stone research repository \quad / \quad Research draft}
+\fancyfoot[R]{\thepage}
+\renewcommand\headrulewidth{0.3pt}
+\setlength{\parskip}{4.8pt}\setlength{\parindent}{0pt}
+\setcounter{secnumdepth}{0}
+\newcommand\tightlist{\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}}
+\setlength\emergencystretch{2em}
+\widowpenalty=9500\clubpenalty=9500\raggedbottom\allowdisplaybreaks
+\begin{document}\color{ink}
+\thispagestyle{plain}
+{\small\color{sea}\textbf{ERD\H{O}S PROBLEM 604}\hfill 27 DECEMBER 2026\par}
+\vspace{12pt}
+{\huge\bfseries Sharp pinned distances under\\[3pt]bounded additive doubling\par}
+\vspace{5pt}
+{\small Blake Stone research repository \quad / \quad AI-assisted manuscript for independent review\par}
+\vspace{3pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}
+\textbf{Abstract.} We propose the sharp pinned lower bound on planar sets with bounded additive doubling, uniformly in the generators of the associated progressions. The proof separates rotations by the number of displacements they preserve and uses a different field on each range of primes. A sieve chooses which prime ideal to exclude using the short coordinates of a difference. We also give graph consequences and bounds for predicting the two motion scales of matching hinges. A final section gives geometric and algebraic restrictions on equal-radius endpoints. The unrestricted strong pinned problem remains open in this work.
+
+\smallskip
+{\small\color{sea}Main argument \quad p.\,\pageref{mainproof}\qquad Arithmetic \quad p.\,\pageref{alg}\qquad Sieve \quad p.\,\pageref{siev}\qquad Allocations \quad p.\,\pageref{alloc}\par
+Extensions and graphs \quad p.\,\pageref{ext}\qquad Hinge comparisons \quad p.\,\pageref{hing}\qquad Localization \quad p.\,\pageref{loc}\par}
+\label{mainproof}
+
+\subsection{\color{sea}Statement}
+
+For a finite \(A\subset\mathbb C\) write \(D_x(A)\) for the number of different positive distances from \(x\) to \(A\). We propose the following special case of the strong form of \href{https://www.erdosproblems.com/604}{Erdős Problem 604}.
+
+\textbf{Theorem.} For every fixed \(L\), every \(n\)-point set \(A\) with \(|A+A|\le L n\), \(n\ge2\), satisfies
+
+\[
+ \sum_{x\in A}D_x(A)\gg_L n^2/\sqrt{\log(2n)}.                 \tag{1}
+\]
+
+Constants are uniform over the actual coordinates. Subsets of size at least \(\epsilon n\) have doubling at most \(L/\epsilon\), so for sufficiently large \(n\) at most \(\epsilon n\) pins can see fewer than \(c(L,\epsilon)n/\sqrt{\log(2n)}\) radii, by applying (1) to a set of bad pins. The square grid shows the order cannot increase in general. There is no assertion of uniformity as \(L\) grows.
+
+Use \href{https://arxiv.org/pdf/math/0505198\#page=2}{Green--Ruzsa, Theorem 1.1}. The ambient additive group has no nontrivial finite subgroup. Hence \(A\) lies with density bounded below in a proper generalized arithmetic progression of bounded rank. Translations are harmless. Argue by contradiction on a sequence along which the ratio in (1) goes to zero. Take a subsequence with fixed rank and each side length either bounded or tending to infinity. Fix the bounded coordinates by pigeonholing, keeping a constant fraction of \(A\). On the other sides cut the coefficient intervals into a bounded number of intervals of roughly one hundredth the original length and keep one product with at least the original density. Center it at integer coordinates and enlarge by at most two places per side to a symmetric box. Every nonzero difference from its eightfold dilation fits in the old difference box for large sizes, so the new coefficient map is injective on the eightfold dilation. The retained cardinality is comparable to the initial one.
+
+Thus write \(B=\prod_j[-N_j,N_j]\cap\mathbb Z^r\), \(N=\prod_jN_j\), all \(N_j\to\infty\), \(A\subset B\) in coefficient notation, \(|A|\ge\delta N\) for a fixed \(\delta>0\). We need only a positive lower constant along a subsequence. Let \(v(a)=\sum_j a_j z_j\) denote the coordinate map. By \href{https://github.com/blakestone-x/math/blob/main/Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/pinned-604-additive-sets/specialization.md}{algebraic specialization, §1} use algebraic integer generators in a conjugation-stable field \(K\) of bounded degree \(d\), with every conjugate bounded by a fixed power of \(N\). The specialization preserves every distance comparison on the box and injectivity on \(8B\). In particular for \(a\in 2B\) with \(a\ne0\),
+
+\[
+ 1\le |\operatorname{Norm}_{K/\mathbb Q} v(a)|\le N^C.           \tag{2}
+\]
+
+The use of varying fields, arbitrary side lengths and generators which can be rationally dependent is deliberate. See the parallel \href{https://github.com/blakestone-x/math/blob/main/Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/beyond-bridgeless/README.md}{fixed progression draft}. We use the prime-sum argument and one-sided sieve idea from \href{https://hexagonmath.org/2612.03581v1}{Price, §§23, 26--27}. We do not invoke that manuscript's distinct-distance theorem or its inverse results.
+
+\subsection{\color{sea}1. Rotations and scales}
+
+For a rotation multiplier \(u\in K\), \(u\bar u=1\), put
+
+\[
+ S_u=\{a\in 2B:v(b)=uv(a)\text{ for some } b\in2B\}.
+\]
+
+Include zero. The set has bounded doubling in coefficient space. Indeed take all pairs \((a,b)\) in the definition. Their differences lie in \(4B\times4B\) and still satisfy the equation. Partition this larger rectangle into \(O_r(1)\) boxes with differences inside \(2B\times2B\). Subtraction of a representative in each nonempty piece shows that the number of pair differences is at most \(O_r(|S_u|)\), by uniqueness of \(b\). Projection gives the claim.
+
+For \(t\ge2\) form the field \(F(t)\) over \(\mathbb Q\) generated by rotations with absolute multiplicative height \(H(u)\le t\) and \(|S_u|\ge N/t\). These fields are stable under conjugation since \(\bar u=1/u\). They are nested in \(K\), with boundedly many strict increases. Height is defined in \href{https://github.com/blakestone-x/math/blob/main/Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/pinned-604-additive-sets/specialization.md}{§3 of the algebraic note}. There are finitely many rotations below any height cutoff, so all jumps are attained.
+
+Let \(M=\max N_j\). Mark \(2\), all \(N_j\), and all jumps of \(F(t)\) in \([2,M]\). By passing to a subsequence fix the ordering and number of marks. Group adjacent marks whose logarithms have bounded ratio, taking subsequences so all remaining adjacent ratios tend to infinity. Use the transitive grouping, which still has bounded log ratio within a group. Write \(U_i,T_i\) for the minimum and maximum of group \(i=0,\ldots,s\), in increasing order. Thus \(T_0=O(1)\), \(T_s=M\), \(\log T_{i-1}=o(\log U_i)\) and \(\log T_i=O(\log U_i)\). Here and below constants may depend on this subsequence.
+
+Band \(i\) for \(1\le i\le s\) has field \(F_i=F(T_{i-1})\). Its long indices have \(N_j\ge U_i\), while the remaining short indices have \(N_j\le T_{i-1}\). We record two facts.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  A rotation of height \(<U_i\) outside \(F_i\) has \(|S_u|\le N/U_i\). Otherwise it would enter the generating list at some \(t<U_i\) where the field is still contained in \(F_i\).
+\item
+  For the lattice \(\Lambda=\sum_{\rm long}\mathbb Z z_j\) (as an abstract free group) there is a full order \(\mathcal R_i\subseteq\mathcal O_{F_i}\) acting on \(\Lambda\) by multiplication with \(|\operatorname{disc}\mathcal R_i|\le T_{i-1}^{C_1}\).
+\end{enumerate}
+
+For the second claim abbreviate \(T=T_{i-1}\). Choose at most \(d\) rotations from the defining list generating \(F_i\). For each generator \(u\) and long \(j\), fix all source coordinates except \(j\) and fix the target short coordinates by pigeonholing in the equation for \(S_u\). Some fiber has \(\gg_r N_j/T^{r+1}\) pairs, since there are \(O_r((N/N_j)T^r)\) choices of the fixed data. This lower bound tends to infinity. Two successive source indices differ by \(h\ll_r T^{r+1}\). Subtraction gives \(hu z_j\in\Lambda\). Taking a product over the long indices supplies \(m\le T^{O_r(1)}\) with \(mu\Lambda\subseteq\Lambda\). Thus \(mu\) is integral by the characteristic polynomial on the nonzero free abelian group \(\Lambda\). The order generated by all these integral elements acts on \(\Lambda\). Products of length at most \(d\) span the field, since their rational spans increase until stable. Their conjugates are \(T^{O_{r,d}(1)}\) by the height bound. A basis selected from these products has trace discriminant at most \(T^{O_{r,d}(1)}\) in absolute value. The order discriminant divides it. For the trivial field use \(\mathbb Z\).
+
+\subsection{\color{sea}2. Choosing local exclusions}
+
+Use the estimates of \href{https://github.com/blakestone-x/math/blob/main/Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/pinned-604-additive-sets/sieve.md}{the sieve note} with a large minimum prime \(H_0\) and small exponent \(\theta>0\). The constants in its pair estimates stay bounded on decreasing \(\theta\). Band \(i\) consists of rational primes in
+
+\[
+ X_{i-1}<p\le X_i,\qquad X_i=U_i^\theta\ (i\ge1),\qquad X_0=H_0 .
+\]
+
+For each band choose an \(F_i\)-linear map \(\phi_i:K\to F_i\) nonzero on every nonzero displacement in \(2B\). This is possible by avoiding finitely many proper subspaces in the dual over an infinite field. No bound on the height of the map is used. When \(v(b)/v(a)=u\in F_i\), the quotient of the projections is the same \(u\).
+
+For a prime ideal \(J\) of \(F_i\) over \(p\), normalize the valuation of \(\phi_i(v(a))\) by subtracting the minimum valuation of the long coefficients \(\phi_i(z_j)\). This minimum is finite. Equivalently divide locally by a uniformizer to that power before computing the valuation. Call the side active when the normalized \textbf{short sum} is integral there. If inactive, the normalized valuation is negative and determined by the short coefficients alone. For each two-element orbit \(\{J,\bar J\}\) under conjugation test its only active side if exactly one is active, a predetermined side if both are active, and neither otherwise. Exclude positive normalized valuation on the tested side. Ignore fixed prime ideals.
+
+For fixed short entries this is a union of exclusions modulo \(p\) in the long variables. Each side costs at most \(1/p\), since some normalized long coefficient is a unit. When \(p\) does not divide the order discriminant, each side costs at most \(p^{-f_J}\) where \(f_J\) is its residue degree. Indeed the span of the reduced normalized long coefficients over \(\mathbb F_p\) is nonzero and stable under the reduction of \(\mathcal R_i\) by the lattice action and linearity of \(\phi_i\). This reduction is the full residue field because \(p\) misses the index of the order. The span is therefore the full field. An affine equation in these residues has the claimed density or is empty.
+
+Pad the exclusion at \(p\) to the sum \(g_p\) of these upper bounds over the two-element orbits, one term per orbit, using \(1/p\) at discriminant primes. Both members have the same residue degree. The target size is integral on the active residue box since \(f_J\) cannot exceed the number of long indices at good primes by the span argument. Define the padding deterministically for every integer short tuple, including tuples beyond the original box. Use valuation \(+\infty\) at zero in the tests. Choose \(H_0>2d\). We have \(g_p\le d/p\). Write \(W\) for the resulting pass indicator and \(\Omega=\prod(1-g_p)\). Then
+
+\[
+ \Omega\gg 1/\sqrt{\log N}.                                    \tag{3}
+\]
+
+Indeed the number of discriminant primes above \(X_{i-1}\) in each band is bounded, by \(\log|\operatorname{disc}\mathcal R_i|\ll\log T_{i-1}\) and the bounded ratios of logarithms within each group. The higher residue degrees cost \(O_d(\sum_p p^{-2})\). Apply \href{https://github.com/blakestone-x/math/blob/main/Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/pinned-604-additive-sets/specialization.md}{§2 of the algebraic note} to \(F_i\) between \(\log X_{i-1}\) and \(\log X_i\) for degree one, choosing one side of each exchanged pair. Its hypothesis holds with a fixed positive constant along the subsequence. This bounds \(\sum g_p\) over a band by \(\tfrac12\log(\log X_i/\log X_{i-1})+O(1)\). Sum and use \(\sum g_p^2=O_d(1)\). Constants in (3) may depend on \(\theta\).
+
+\subsection{\color{sea}3. Keeping pairs with controlled small primes}
+
+First pass to subsets \(A_1,A_2\) of \(A\) of size \(\gg_\delta N\) such that for every \(a=x-y\) with \(x\in A_1,y\in A_2\) and every embedding \(\sigma\),
+
+\[
+ |\sigma v(a)|\asymp \max_j N_j|\sigma z_j|.
+\]
+
+To do so partition the scaled embedding coordinates of \(A\) by squares of a sufficiently small fixed side \(\xi\), dividing each coordinate by the displayed maximum. They lie in a bounded product of disks. Keep a largest cell for \(A_1\). For each embedding discard from \(A_2\) points within \(4\xi\) of the corresponding cell center. Fixing all integer coordinates except a maximizing \(j\) shows that this costs \(O_r((\xi+1/N_j)N)\) points per embedding. This proves the assertion, including a uniform upper bound on all conjugates of ratios of such displacements. Take \(H_0\) in the sieve sufficiently large for these densities.
+
+The sieve gives at least \(c_0\Omega N^2\) passing pairs from \(A_1\times A_2\), with \(c_0>0\) independent of further decreases in \(\theta\). We impose an additional restriction in the \textbf{ambient field} \(K\), without the maps \(\phi_i\). For this step only, put primes \(p\le H_0\) into the first band as well. For every prime ideal \(J\) of \(K\) over a prime in band \(i\), put
+
+\[
+ b_J(a)=v_J(v(a))-\min_{\rm long\ j} v_J(z_j).
+\]
+
+For fixed short coefficients, \(b_J\ge k\) has density at most \(p^{-\lceil k/d\rceil}\) in long residues modulo \(p^k\) for \(k\ge1\). A long coefficient is a unit after normalization. Varying that entry, any two solutions differ by an integer divisible by \(p^{\lceil k/e_J\rceil}\) where \(e_J\le d\) is the ramification index. A nonintegral short sum gives no solutions. The auxiliary bound of the sieve, dropping the ordinary test at \(p\) if needed, bounds the count of passing pairs satisfying the event by \(O(\Omega N^2p^{-\lceil k/d\rceil})\) for \(p^k\le U_i^\lambda\).
+
+Use the cap \(k_p=d\lceil 2\log X_i/\log p\rceil\). Then \(p^{k_p}\le U_i^{3d\theta}\), so take \(3d\theta<\lambda\). Discard pairs hitting any cap. This costs \(O_d(\Omega N^2\sum_i X_i^{-1})\) by summing over at most \(dX_i\) ideals per band. Among remaining pairs the sum of
+
+\[
+ \sum_{J\text{ in band }i} b_J(a)^+\log p
+\]
+
+over passing pairs is \(O(\Omega N^2\log X_i)\), since \(\sum_{k\ge1}p^{-\lceil k/d\rceil}=d/(p-1)\) and \(\sum_{p\le X_i}\log p/(p-1)\ll\log X_i\). Hence we can retain at least \((c_0/2)\Omega N^2\) pairs satisfying simultaneously
+
+\[
+ \sum_{J\text{ in band }i} b_J(a)^+\log p\le C_2\theta\log U_i
+ \quad(1\le i\le s).                                         \tag{4}
+\]
+
+Choose \(C_2\) large in terms of the fixed number of bands and the pair estimate, independently of \(\theta\). This step controls positive valuations only. The short entries may still cause very large negative normalized valuations.
+
+\subsection{\color{sea}4. Small rotations outside the band fields}
+
+Fix \(\beta>0\) with \(\beta d(d+1)<1/4\) and \(\beta<1\). For every \(i\) remove all passing pairs whose displacement coefficient belongs to any \(S_u\) with \(u\) a rotation outside \(F_i\) and \(H(u)\le U_i^\beta\). There are \(O_d(U_i^{\beta d(d+1)})\) such rotations by the algebraic note. Each of these sets has size at most \(N/U_i\) and bounded doubling by §1. Apply (4) of \href{https://github.com/blakestone-x/math/blob/main/Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/pinned-604-additive-sets/sieve.md}{the sieve note} to get at most \(O(\Omega N/\sqrt{U_i})\) passing vectors in each set. Each vector occurs for at most \(O_r(N)\) pairs. Thus the total loss is \(o(\Omega N^2)\), even if \(U_i\) grows very slowly. In particular, for any two remaining displacements of equal length,
+
+\[
+ H(v(b)/v(a))\le U_i^\beta \quad\Longrightarrow\quad v(b)/v(a)\in F_i.
+ \tag{5}
+\]
+
+We also impose the fixed cap at the finitely many primes up to \(H_0\) described at the end of §5 before partitioning any classes.
+
+The relative bound in the small-set sieve is useful here. A count without the factor \(\Omega\) could exceed the retained mass at early scales.
+
+\subsection{\color{sea}5. Classifying displacements of one length}
+
+Fix one positive length and consider its surviving \textbf{distinct} coefficient displacements. Injectivity makes these equivalent to their complex values. We will bound their number independently of \(N\).
+
+First partition them so the valuations of \(v(a)\) in \(K\) are the same over every rational prime \(p>X_s\) within a class. There are boundedly many classes. Indeed the nonzero algebraic integer \(v(a)\overline{v(a)}\) is fixed by the length. By (2) the sum of its prime ideal exponents over \(p>X_s\) is at most \(2C\log N/\log X_s=O(1)\). Each exponent \(h\) allows at most \(h+1\le 2^h\) choices.
+
+Next refine these classes using the \textbf{unsifted} form of \href{https://github.com/blakestone-x/math/blob/main/Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/pinned-604-additive-sets/leaves.md}{the allocation lemma} separately in \(K\) for each band, including the primes below \(H_0\) in the first band. The valuations are \(b_J\) from §3. Their sums on conjugate pairs are constant since the length is fixed. Their truncations at zero are determined by the linear forms of the short coordinates because the normalized long terms are integral. The short height is at most \(T_{i-1}\) and (4) gives the budget for positive valuations. Fixed prime ideals have constant valuation and need no partition. This uses at most \(2^{rs}\) extra classes per initial class. For any two members and \(u=v(b)/v(a)\) in the same refined class we now have
+
+\[
+ \sum_{J\text{ in band }i}|v_J(u)|\log\mathrm N J
+ \le C_3(\log T_{i-1}+C_2\theta\log U_i) .                    \tag{6}
+\]
+
+Here and below \(\mathrm N J\) denotes ideal norm. The constant \(C_3\) depends only on the rank and degree, with no dependence on \(\theta\).
+
+Descend from \(i=s\) to \(1\), assuming at the start of step \(i\) that valuations in \(K\) already agree over all \(p>X_i\). By (6) the log norm of the denominator ideal of any ratio in this class is at most
+
+\[
+ C_3\sum_{j\le i}(\log T_{j-1}+C_2\theta\log U_j)
+ \le (o(1)+C_3s C_2\theta)\log U_i .
+\]
+
+The archimedean ratios are bounded by §3. Therefore \href{https://github.com/blakestone-x/math/blob/main/Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/pinned-604-additive-sets/specialization.md}{the height estimate in §3 of the algebraic note} gives \(H(u)\le U_i^\beta\) for sufficiently large sizes, provided \(C_3s C_2\theta<\beta/2\). We fix \(\theta\) meeting this and all previous upper bounds. The constant in (3) and the number of initial classes can depend on this fixed choice. By (5) all the ratios lie in \(F_i\).
+
+Now apply the \textbf{sifted} allocation lemma to the projected displacements \(\phi_i(v(a))\) in \(F_i\) over \(X_{i-1}<p\le X_i\), excluding \(p\le H_0\) even for \(i=1\). The projected values have pairwise ratios \(u\) satisfying \(u\bar u=1\), so the sums of normalized valuations on conjugate pairs are fixed. Their negative parts come from the short terms. The selection rule of §2 ensures that every variable allocation has both entries nonpositive, as verified at the end of \href{https://github.com/blakestone-x/math/blob/main/Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/pinned-604-additive-sets/leaves.md}{the lemma}. Since \(X_{i-1}\ge T_{i-1}^{c_i}\) for some fixed \(c_i>0\), the lemma gives only boundedly many simultaneous allocations. Refine by those allocations. The valuations of each ratio \(u\) now vanish throughout this band in \(F_i\), including at fixed ideals where they vanish automatically. They vanish upstairs in \(K\) as well by extension of valuations. This gives exactly the induction hypothesis for the next step.
+
+At the end only \(p\le H_0\) can occur in a denominator. At these primes all \(N_j\) are long in the first band for large sizes, because \(T_0\) is bounded. Thus the normalized valuations in \(K\) are nonnegative. To obtain a bound independent of \(N\), also impose at the outset a fixed large cap \(k_*\) at these finitely many primes. The same auxiliary estimate in §3 costs \(O_{H_0,d}(\Omega N^2 2^{-\lceil k_*/d\rceil})\), less than \(c_0\Omega N^2/8\) for a suitable fixed choice. Hence denominators are bounded within the final classes. Bounded conjugates and the uniform multiplier count give only \(O(1)\) ratios to one representative in each class. The number of classes is bounded. This proves the required uniform multiplicity among the retained displacement vectors.
+
+Each vector gives at most one target from any specified pin. We have retained \(\gg\Omega N^2\) pairs, so the number of pin and positive radius combinations is \(\gg N^2/\sqrt{\log N}\) by (3). This contradicts the assumed sequence and finishes the proposed proof of (1).
+
+\subsection{\color{sea}Limits}
+
+The proof uses bounded rank and positive density in the coefficient box at several points. No control uniform in a growing doubling constant follows. The graph consequence uses an additional, separately reviewable input described in \href{https://github.com/blakestone-x/math/blob/main/Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/pinned-604-additive-sets/README.md}{the overview}. This is a written mathematical argument, with no claim of formal verification, priority or external acceptance.
+
+\clearpage\phantomsection\label{alg}
+\section{\color{sea}Algebraic coordinates, prime sums and rotation counts}
+
+The constants below are uniform in the generators. The dimension of a coefficient box stays fixed. These reductions alone give no bound on how many distinct radii a pin sees.
+
+\subsection{\color{sea}1. Specialization with bounded degree and polynomial height}
+
+Let \(N\ge2\) and let \(z_1,\ldots,z_r\) be complex generators. Write \(v(a)=\sum_{j=1}^r a_j z_j\). Take a finite set \(S\subset\mathbb Z^r\) containing zero with \(\max_{a\in S}\|a\|_\infty\le N^C\). There are complex algebraic integers \(w_j\) in a single conjugation-stable number field \(K\) such that
+
+\[
+[K:\mathbb Q]\le D_r,\qquad
+\max_{j,\sigma:K\hookrightarrow\mathbb C}|\sigma w_j|\le N^{O_{r,C}(1)},
+\qquad |\operatorname{disc} K|\le N^{O_{r,C}(1)}.
+\]
+
+For \(v'(a)=\sum_j a_j w_j\) and all \(a,b\in S\) the comparison of \(|v'(a)|\) with \(|v'(b)|\) is the same as the comparison of \(|v(a)|\) with \(|v(b)|\), including equality and comparison with zero. We may take \(K\) normal. The degree bound is independent of \(C\) and \(|S|\).
+
+For example, for a symmetric progression with coefficient box \(B=\prod_j[-L_j,L_j]\cap\mathbb Z^r\), take \(S=16B\) (dilation of the box). This preserves differences of all pairs from \(8B\), all their distance comparisons and all coincidences, so injectivity on \(8B\) is preserved. For nonsymmetric boxes one can simply include every required difference. A common translation is immaterial. One can enlarge \(S\) by any other polynomially bounded coefficient vectors. The assertion does not preserve rational independence outside the chosen finite tests.
+
+\subsubsection{A sampling lemma}
+
+For fixed \(k,d\) consider any finite family of integer polynomials in \(k\) real variables, of degree at most \(d\) and coefficient absolute values at most \(H\ge2\). Every realized simultaneous sign pattern has a real algebraic sample point. Its coordinates lie in a common field of degree \(O_{k,d}(1)\), have absolute values \(\le H^{O_{k,d}(1)}\) under every embedding, and have a common positive integer denominator \(\le H^{O_{k,d}(1)}\) clearing them into algebraic integers. No bound on the number of polynomials enters these estimates.
+
+Here is the cylindrical decomposition argument, using all minors to simplify the treatment of exceptional fibers. For the projection and lifting method see \href{https://users.fmf.uni-lj.si/cimpric/courses04/seminar/SAG.pdf}{M. Coste, \emph{An introduction to semialgebraic geometry}, Theorem 2.19 and the subsequent construction}. We give the bounds needed here explicitly.
+
+Induct on \(k\), with the zero-dimensional space a single point. Write the last variable as \(T\). Put all coefficient polynomials into a projection family on the first \(k-1\) variables. For every pair of polynomials include the minors of their Sylvester matrix, and also do this for each polynomial and its \(T\)-derivative. Include the matrices for all possible truncations of the degrees, so the actual specialized degrees can be used whenever a leading coefficient vanishes. Only pairs of positive degrees need matrices. A nonzero constant has no roots. Ignore identically zero projection polynomials. Each matrix has bounded size, so degrees remain bounded and coefficient sizes are \(H^{O_{k,d}(1)}\) regardless of the length of the list.
+
+Inductively partition the base into connected cells of constant signs for this projection family, with a sample per cell. On each cell a specialized polynomial either vanishes identically in \(T\) throughout the cell or has constant degree. The degree of the greatest common divisor of two nonzero specialized polynomials is constant, by the ranks read from the minors. Indeed the kernel of the Sylvester map \((A,B)\mapsto Af+Bg\) for \(\deg A<\deg g,\ \deg B<\deg f\) consists of multiples of \((g/h,-f/h)\) by polynomials of degree less than \(\deg h\), with \(h=\gcd(f,g)\). In particular each nonconstant polynomial has a constant number of distinct complex roots by the derivative test.
+
+Locally around any base point, take disjoint small disks around the distinct roots of the whole nonzero family. Each polynomial has the same number of roots with multiplicities in each disk as at the base point, by continuity of roots (or Rouché's theorem on the finitely many boundaries). For an individual polynomial, splitting a distinct root would increase its number of distinct roots, since no roots in different disks can merge. Hence its roots persist with the same multiplicities. A coincidence of roots belonging to two polynomials cannot break either. Such a break decreases their gcd degree and no new common root can form locally. Conjugation now keeps every real root real. It follows by connectedness that the combined distinct real roots give continuous ordered sections above the cell, with constant membership in each polynomial's zero set. The graphs and the open intervals between them, including the two outer intervals, are connected cells carrying constant signs. If there are no roots the full cylinder is one such cell.
+
+Sample over the chosen base sample by taking the relevant root, the midpoint of two neighboring roots, an extreme root shifted out by one, or zero in a root-free fiber. At most two roots, each of bounded degree over the base field, are needed. To check the height bounds, substitute the base sample and clear coefficient denominators by a bounded power of its common denominator. Each nonzero specialized polynomial then has algebraic integer coefficients of polynomial size at every embedding. For its leading coefficient \(a\ne0\), the nonzero integer \(|\operatorname{Norm}(a)|\) is polynomially bounded. The other conjugates are polynomially bounded too, so every conjugate of \(a\) is bounded below in absolute value by an inverse polynomial. The elementary root bound \(1+\max_{j<d'}|a_j/a|\) in degree \(d'\) therefore bounds all conjugates of every selected root. For any such root \(t\), \(at\) is integral by scaling its equation to a monic one, and \(\operatorname{Norm}(a)/a\) is integral by the characteristic polynomial of \(a\). Thus the integer \(|\operatorname{Norm}(a)|\) clears \(t\). The previous common denominator, at most two new denominators and a factor two suffice at this lift. This proves the induction.
+
+\subsubsection{Application to distances}
+
+Use \(k=2r\), taking real and imaginary coordinates \(X_j,Y_j\) of the generators. Include all differences of the quadratic forms
+
+\[
+Q_a(X,Y)=\left(\sum_j a_jX_j\right)^2+
+          \left(\sum_j a_jY_j\right)^2,\qquad a\in S.
+\]
+
+Their coefficients are bounded by \(4N^{2C}\). Sample the signs realized by the original generators. Adjoin \(i\) and pass to the normal closure, increasing the bounded degree by at most a bounded factorial after adjoining \(i\). Multiply all sampled generators by the same positive integer denominator. This preserves all tests and gives the asserted algebraic integers. To bound the discriminant, take integral generators of the field consisting of the cleared sampled coordinates, their conjugates and \(i\). Products of at most \([K:\mathbb Q]-1\) of these, including the empty product, span \(K\). Indeed the successive spans grow in dimension until stable under all generators. Select a basis from the products. Its trace discriminant is a nonzero integer of polynomial size by the embedding bounds and is a multiple of the field discriminant by the square-index formula.
+
+In particular any nonzero \(v'(a)\) in the chosen box has integral norm of absolute value between \(1\) and \(N^{O_{r,C}(1)}\). Every conjugate therefore has absolute value between an inverse polynomial and a polynomial. This observation applies even when the original generators had unbounded height.
+
+\subsection{\color{sea}2. Uniform sum over degree-one primes}
+
+Let \(F\) be any number field of degree \(d\), \(\Delta=|\operatorname{disc}F|\), and \(B\ge A\ge1\) with \(A\ge c(d+\log\Delta)\), where \(c>0\). Write \(\mathrm N\) for ideal norm. Then
+
+\[
+\sum_{A<\log\mathrm N\mathfrak p\le B}\frac{1}{\mathrm N\mathfrak p}
+\le \log(B/A)+O_c(1).
+\]
+
+The sum includes all prime ideals and so bounds the subsum of residue degree one. If \(F\) has an involution, choosing one prime from each two-element orbit of degree-one primes in this interval replaces the right side by \(\tfrac12\log(B/A)+O_c(1)\), since the two norms coincide. For such a choice \(\mathcal T\) one also has
+
+\[
+\prod_{\mathfrak p\in\mathcal T}
+(1-1/\mathrm N\mathfrak p)\gg_{c,d}\sqrt{A/B}
+\]
+
+by summing the quadratic remainder in the logarithm over at most \(d\) primes above each rational prime.
+
+This is the argument of \href{https://hexagonmath.org/2612.03581v1}{L. Price, \emph{A proof of the planar Erdős distinct distances conjecture}, Lemma 23.1}. We record it separately to isolate the analytic input. The explicit formula in \href{https://www.cs.uleth.ca/~kadiri/articles/zero-free-region-Dedekind-June07-2011.pdf\#page=7}{H. Kadiri, \emph{Explicit zero-free regions for Dedekind zeta functions}, §2.1.2} reads, for real \(1<s\le2\),
+
+\[
+-\frac{\zeta_F'}{\zeta_F}(s)
+=-\sum_\rho\Re\frac1{s-\rho}+\tfrac12\log\Delta
++\frac1s+\frac1{s-1}+\frac{\gamma_F'}{\gamma_F}(s)
+\le \frac1{s-1}+\tfrac12\log\Delta+O(d).
+\]
+
+The sum is over nontrivial zeros. The sign follows from \(\Re\rho\le1\) and the last term is \(O(d)\) on this real interval by the gamma factors. With \(y_{\mathfrak p}=\log\mathrm N\mathfrak p\), the positive logarithmic derivative series at \(s=1+1/V\) gives
+
+\[
+\sum_{y_{\mathfrak p}\le V}\frac{y_{\mathfrak p}}{\mathrm N\mathfrak p}
+\ll_c V\qquad(V\ge A),
+\]
+
+since \(e^{-y_{\mathfrak p}/V}\ge e^{-1}\) there. Integrate the explicit-formula bound from \(1+1/B\) to \(1+1/A\). Keep only first powers in the interval of interest in the positive series. The resulting weighted sum has weights \(e^{-y_{\mathfrak p}/B}-e^{-y_{\mathfrak p}/A}\) and upper bound \(\log(B/A)+O_c(1)\). Replacing the first exponential by one costs \(O_c(1)\) by \(1-e^{-t}\le t\) and the preceding estimate at \(B\). Removing the second costs \(O_c(1)\) by partitioning into \(2^jA<y_{\mathfrak p}\le2^{j+1}A\), where the reciprocal mass is \(O_c(1)\) and the exponential is at most \(e^{-2^j}\). This proves the estimate without assuming the global distance claim in Price's manuscript.
+
+\subsection{\color{sea}3. A uniform count for algebraic multipliers}
+
+For an algebraic number \(u\) of degree \(e\) with primitive irreducible integer polynomial of positive leading coefficient \(a\) and roots \(u_1,\ldots,u_e\), use the absolute multiplicative height
+
+\[
+H(u)^e=a\prod_{j=1}^e\max(1,|u_j|).
+\]
+
+For \(T\ge1\) the total number of algebraic numbers of degree \(\le D\) and height \(\le T\) is at most
+
+\[
+\sum_{e=1}^D e\left(2\lfloor 2^e T^e\rfloor+1\right)^{e+1}
+\ll_D T^{D(D+1)}.
+\]
+
+Every coefficient is bounded by \(2^eT^e\) by the elementary symmetric functions, and each polynomial supplies at most \(e\) roots.
+
+In particular, let \(u\) lie in any field of degree at most \(D\). If \(|\sigma u|\le M\) for all embeddings, \(M\ge1\), and its denominator ideal \(\mathfrak b=\{x\in\mathcal O_F:xu\in\mathcal O_F\}\) has norm \(b\le T\), then \(bu\) is integral since \(b\) annihilates \(\mathcal O_F/\mathfrak b\). Substituting \(bX\) in the monic minimal polynomial of \(bu\) and dividing by the content bounds the primitive leading coefficient of \(u\) by \(b^e\). Thus \(H(u)\le MT\) and the above list has size \(O_D((MT)^{D(D+1)})\). This estimate counts the multipliers across fields as well as inside any one field.
+
+\clearpage\phantomsection\label{siev}
+\section{\color{sea}A sieve on boxes with several length scales}
+
+The one-sided selection of prime ideals is motivated by \href{https://hexagonmath.org/2612.03581v1}{Price, §§26--27}. We give the argument for exclusions that may change with the shorter coordinates. All estimates are independent of the excluded residues themselves.
+
+\subsection{\color{sea}Setting and bounds}
+
+Fix dimension \(r\), a bound \(s\) for the number of bands and a constant \(D\). Use integer boxes with side cardinalities comparable to \(N_1,\ldots,N_r\), with \(N=\prod N_j\). Fixed enlargements are allowed. Write \(U_1<\cdots<U_s\) for scales tending to infinity. For band \(i\) the active indices are exactly \(I_i=\{j:N_j\ge U_i\}\), and the other indices are short. In particular \(I_1\supseteq\cdots\supseteq I_s\). There is at least one active index per band. Use disjoint lists of rational primes \(p\le U_i^\theta\) in the respective bands. An exclusion at \(p\) may depend arbitrarily on the exact short entries of the \textbf{difference} \(x-y\). With those fixed it excludes a subset of active residues modulo \(p\), of density \(g_p\le D/p\) independent of the short entries. A smaller excluded set can be padded to the indicated number of residues. Let \(W\) be the indicator of passing all tests and \(\Omega=\prod_p(1-g_p)\).
+
+For fixed \(\delta>0\), choose a sufficiently large fixed minimum prime \(H\) and sufficiently small \(\theta>0\). For subsets \(A,B\) of the box of size at least \(\delta N\),
+
+\[
+ \sum_{x\in A,y\in B} W(x-y)\gg_\delta\Omega N^2 . \tag{1}
+\]
+
+The following upper bounds hold with constants independent of the chosen primes and of any further decrease of \(\theta\).
+
+\begin{itemize}
+\tightlist
+\item
+  If every tested prime exceeds \(P\ge H\), for arbitrary \(A,B\) in fixed enlargements the sum is at most \[
+   C\Omega\big(|A||B|+N^2/P\big).
+   \tag{2}
+  \]
+\item
+  Impose also one auxiliary condition in band \(i\), at a prime \(p\) not tested in any band. For fixed short entries let this condition have density at most \(b\) modulo \(p^k\) in the active entries, with \(p^k\le U_i^\lambda\) for a sufficiently small fixed \(\lambda=\lambda(r,s)>0\). The resulting sum is at most \(C b\Omega N^2\). A test at that prime may first be dropped at bounded cost. A prime below \(H\) is allowed for the auxiliary condition.
+\end{itemize}
+
+All estimates are for sufficiently large scales. In the one-band version in \href{https://github.com/blakestone-x/math/blob/main/Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/pinned-604-additive-sets/rank-two.md}{rank two} allow moduli \(p^{a_p}\) instead of \(p\), where \(a_p=1\) except at a fixed finite set with fixed exponents and \(g_p\le D/p^{a_p}\). The minimum modulus then replaces the minimum prime. We may prescribe any fixed positive exponent for the polynomial denominator bound below by reducing \(\theta\).
+
+\subsection{\color{sea}One band}
+
+Freeze all short entries. On uniform active residues the events in the band are independent by the Chinese remainder theorem. Put \(X=U_i^\theta\) and group the primes into intervals \((X^{2^{-j-1}},X^{2^{-j}}]\) for \(j\ge0\). The sums of \(g_p\) in individual blocks are at most a constant \(C_0\) by the Chebyshev prime bound and partial summation. We may assume every \(g_p\le1/2\). Thus each block survival probability \(\mu_j\) is at least \(c_0=\exp(-2C_0)\).
+
+Use the even inclusion-exclusion polynomial \(U_j'\) through degree \(2(M+j)\) in the bad event indicators of block \(j\). Use the positive elementary symmetric polynomial \(E_j'\) at the next degree. For the block survival indicator \(W_j\), Bonferroni gives \(0\le W_j\le U_j'\) and \(U_j'-W_j\le E_j'\). Write \(u_j,e_j\) for the respective means of the polynomials. Then
+
+\[
+ \mu_j\le u_j\le\mu_j+e_j,\qquad
+ e_j\le C_0^{2(M+j)+1}/(2(M+j)+1)! .
+\]
+
+For the band define \(U=\prod_j U_j'\) and \(E=\sum_j E_j'\prod_{l\ne j}U_l'\), skipping empty blocks. Both are nonnegative. They satisfy \(0\le U-W_{\rm band}\le E\). Choose \(M\) so \(\sum e_j/c_0\le \eta\) for a small fixed \(\eta>0\). The means obey
+
+\[
+ \Omega_i\le \widehat U(0)\le e^\eta\Omega_i,\qquad
+ 0\le\widehat E(0)\le\eta\widehat U(0),\qquad
+ \Omega_i=\prod_{p\text{ in band }i}(1-g_p).
+\]
+
+The means are constant in the short entries. In particular \(L=U-E\) is a minorant with mean at least \(0.9\Omega_i\) for \(\eta\le1/10\).
+
+Use characters \(e^{2\pi i\xi\cdot z}\) and probability-normalized coefficients. A nontrivial frequency in one block has nonempty prime support \(S\). In either block polynomial its coefficient has modulus at most \(e^{C_0}\prod_{p\in S}g_p\), by summing over all supersets of the support. Each term factors by the Chinese remainder theorem. For a frequency nontrivial in \(t\ge1\) blocks, the coefficient in \(U\) or \(E\) is bounded by
+
+\[
+ \widehat U(0)(1+t+\eta)\left(\frac{D e^{C_0}}{c_0 P}\right)^t\ll \Omega_i/P.
+\]
+
+Here the summands in \(E\) using \(E'_j\) at a trivial block have total relative cost at most \(\eta\). Every frequency has a common coordinate denominator at most \(X^{\sum_{j\ge0}(2(M+j)+1)2^{-j}}\) times a fixed factor for prime powers if applicable. Choose \(\theta\) small enough that this is at most \(U_i^\lambda\). For the auxiliary condition multiply \(U\) by the indicator after padding to the largest allowed integer cardinality. By coprimality its mean is constant at most \(b e^\eta\Omega_i\). All coefficients are bounded in modulus by this number by nonnegativity. Its denominator bound is \(U_i^{2\lambda}\).
+
+\subsection{\color{sea}Several bands}
+
+Consider a product of nonnegative factors, one per band, each equal to \(U\) or \(E\), allowing one \(U\) with auxiliary condition. When estimating an upper bound normalize the auxiliary factor by dividing by \(b>0\) (zero is immediate). Each band factor has a constant mean \(m_i\le e^\eta\Omega_i\) on its active residues. Nonzero coefficients are at most \(C\Omega_i/P\) for ordinary factors, and at most \(C\Omega_i\) for the normalized auxiliary factor.
+
+We claim the pair sum for this product equals
+
+\[
+ |A||B|\prod_i m_i+O\left(N^2\Omega/P\right)
+ \tag{3}
+\]
+
+without auxiliary factor. With the normalized auxiliary factor use \(O(N^2\Omega)\) error. Remove the largest band first. Fix the short entries of both endpoints. The lower-band product \(R\) is now a nonnegative trigonometric polynomial in the current active differences, since all its short entries are fixed and the other frozen entries merely translate characters. Let \(r_0\) be its constant coefficient in these variables. Every coefficient has modulus at most \(r_0\). The top factor times \(R\), minus \(m_s R\), has frequencies with coefficients at most \(C r_0\Omega_s/P\) in the ordinary case. All contributing top frequencies are nonzero and their decomposition from lower frequencies is unique by disjoint prime supports. With the auxiliary factor the same argument works with \(1/P\) replaced by 1.
+
+On these active entries put \(V=\prod_{\rm active}N_j\). The frequency denominators are individually at most \(Q=U_s^{2s\lambda}\). There are \(O_r(Q^{r+1})\) possible frequencies, separated in some coordinate by \(Q^{-2}\). The character Gram matrix on the active box has diagonal \(O(V)\) and off-diagonal entries \(O(V Q^2/U_s)\) by geometric summation. Choose \(2s\lambda(r+3)<1\). The absolute row sums are \(O(V)\), hence for any slice \(A'\),
+
+\[
+ \sum_\xi\left|\sum_{a\in A'}e^{2\pi i\xi\cdot a}\right|^2\ll V|A'|.
+\]
+
+By Cauchy--Schwarz the error on this slice pair is \(O(r_0\Omega_s V^2/P)\). The sum of \(R\) over two \textbf{full} active boxes is at least a constant times \(r_0 V^2\). Indeed each nonzero frequency contributes at most \(O(r_0 V^2 Q^2/U_s)\) even by summing just one endpoint nontrivially, and the sum is \(o(r_0 V^2)\). Thus the sum of \(r_0 V^2\) over all short pairs is bounded by a constant times the full-box lower-band sum, which by induction is \(O(N^2\prod_{i<s}\Omega_i)\). The main term after removing the top factor is its constant mean times the original pair sum for lower bands. This proves (3) by induction, starting with the empty product. Constants can be bounded uniformly for \(0<\eta\le1/10\).
+
+The product of upper factors majorizes \(W\), giving (2) and the auxiliary estimate. Subtracting the sum of products with one \(U\) replaced by \(E\) gives a pointwise minorant by telescoping. Its main term in (3) is at least \((1-s\eta)\Omega|A||B|\). Choose \(\eta<1/(10s)\) and then \(H\) sufficiently large in terms of \(\delta\) to prove (1).
+
+\subsection{\color{sea}Small sets of displacements}
+
+Suppose \(S\) in a fixed enlargement has \(m\) coefficient vectors and \(|S-S|\le C_*m\). Then
+
+\[
+ \sum_{v\in S}W(v)\ll_{C_*}\Omega N(m/N)^{1/2}. \tag{4}
+\]
+
+For \(0<m\le N\), drop tests at primes up to \(P=H(N/m)^2\). The new product is at most \(O(\Omega(1+\log(N/m))^{C_D})\) by the reciprocal prime sum bound, with \(H\) fixed. Each surviving \(v\) is represented \(m\) times as \(a-b\) with \(a\in S,b\in S-S\). Apply (2) to these sets and divide by \(m\). Absorb the logarithmic power into \((N/m)^{1/2}\). For \(m>N\) use the same argument without dropping tests. The tests are defined on all integer vectors, including the enlarged boxes.
+
+\clearpage\phantomsection\label{alloc}
+\section{\color{sea}Simultaneous control of valuation allocations}
+
+This lemma concerns finite collections of candidate displacements with a common squared norm. It uses only linear algebra and discrete valuations. The constants are independent of the coefficients, the number of primes and the size of the norm.
+
+\subsection{\color{sea}Statement}
+
+Write \(T\ge 2\). Each candidate \(w\) carries an integer vector \(y(w)\in[-T,T]^r\), called its short coordinates. Use \(u(w)=(1,y(w))\) so affine functions become linear. Let \(K\) be a number field of degree at most \(d\) with an involution and let \(\mathcal P\) consist of distinct unordered pairs of unequal prime ideals \(\{P,\bar P\}\) exchanged by it. Write \(p\) for the rational prime below the pair. Use integral valuations with \(v_P(p)=e_P\), the ramification index.
+
+For each pair attach two finite integer valuations \(a_P(w),a_{\bar P}(w)\) whose sum is constant over the candidates. Subtracting fixed integer offsets from ordinary valuations is allowed. For every pair whose allocation varies assume, on both sides \(J=P,\bar P\), that there is a linear form \(f_J\) over the local field such that
+
+\[
+ \min(0,a_J(w))=\min(0,v_J(f_J(u(w)))) ,
+ \qquad v_J(0)=+\infty .
+\]
+
+For example, this holds when the normalized displacement equals the indicated linear form plus a term integral at \(J\).
+
+\textbf{Sifted case.} Suppose both valuations are nonpositive for every pair whose allocation varies. There is a partition into at most \(2^r\) classes \(S\) such that, writing \(s_P(S)=\max_S a_P-\min_S a_P\) (the same range on either side),
+
+\[
+\sum_{\{P,\bar P\}\in\mathcal P} s_P(S)\log p \ \ll_{r,d}\ \log T .
+\tag{1}
+\]
+
+Consequently the number of possible simultaneous allocations on all pairs over \(p>T^c\) is \(O_{r,d,c}(1)\) for every fixed \(c>0\). Within a class the total logarithmic ideal norm of the valuation differences between two candidates, counting both sides with absolute values, is also \(O_{r,d}(\log T)\).
+
+\textbf{Unsifted case.} There is no sign restriction. If each candidate, or just each member of the witness sets constructed below, satisfies
+
+\[
+ \sum_{\{P,\bar P\}\in\mathcal P}
+       \big(a_P(w)^++a_{\bar P}(w)^+\big)\log p\le L,
+ \qquad t^+=\max(t,0),
+\]
+
+then the same partition satisfies (1) with right side \(O_{r,d}(\log T+L)\). The witness sum may be restricted to pairs whose allocation varies within its class.
+
+\subsection{\color{sea}Proof}
+
+Split a class whenever its vectors \(u\) are covered by two proper rational linear subspaces of their span, assigning overlaps arbitrarily. The rank drops in each child and never goes below one. Thus the depth is at most \(r\). In a terminal class \(S\) of rank \(k\) choose a witness set \(W\subseteq S\) whose tensors \(u\otimes u\) form a basis for the span of all such tensors from the class. Then \(|W|\le k(k+1)/2\).
+
+In any two-coloring of \(W\), one color spans the entire rank-\(k\) space. Otherwise choose for each color a rational linear functional vanishing on that color but nonzero on the space. Their product vanishes on \(W\) and hence on every vector of \(S\), since it is a linear functional of the tensor. This would give the forbidden cover.
+
+Fix a pair with spread \(s=s_P(S)>0\). Put \(m_J=\min_S a_J\) on each side. For every candidate the two nonnegative differences \(a_J-m_J\) sum to \(s\). Color each witness by a side where the difference is at least \(t=\lceil s/2\rceil\). On one side \(J\) there are \(k\) independent witnesses of that color. Put \(h=m_J+t\). On their vectors \(v_J(f_J(u))\ge\min(0,h)\).
+
+Take a nonzero \(k\)-row minor \(\Delta\) of the matrix with these witnesses as columns. If \(m_J<0\), a minimizing candidate has \(v_J(f_J(u))=m_J\). Cramer's rule expresses \(\Delta\) times the minimizing vector as an integral combination of these columns. Apply \(f_J\) and the ultrametric inequality to obtain
+
+\[
+ e_J v_p(\Delta)\ge \min(0,h)-m_J=t-h^+.
+\]
+
+When \(m_J\ge 0\) the same inequality is automatic since \(t-h^+\le 0\). If \(h>0\), any of the chosen witnesses has \(a_J(w)^+\ge h\). Thus, even in the unsifted case,
+
+\[
+ s\le 2e_J v_p(\Delta)+2\sum_{w\in W}a_J(w)^+ .
+\]
+
+In the sifted case the last term vanishes. The product \(M\) of the absolute values of all nonzero \(k\)-row, \(k\)-column minors of the full witness matrix is a positive integer with \(\log M\ll_r \log T\), by the bounded witness count and \(|\Delta|\le k!\,T^k\). Above each rational prime the selected sides are distinct prime ideals and the sum of their ramification indices is at most \(d\). Replace \(v_p(\Delta)\) by \(v_p(M)\) and sum to bound the left side of (1) by \(2d\log M+2|W|L\).
+
+In the sifted case for \(p>T^c\) this gives \(\sum s_P(S)\ll_{r,d}1/c\). There are at most \(\prod(1+s_P(S))\le 2^{\sum s_P(S)}\) simultaneous allocations per class on these primes. Sum over the bounded number of classes. For the ideal-norm claim use \(\log N(J)\le d\log p\) on both sides of each pair. This proves all assertions.
+
+\subsection{\color{sea}How to meet the sign hypothesis}
+
+For each side \(J\) let \(b_J\) be the minimum valuation of a nonzero long-coordinate coefficient and normalize by subtracting \(b_J\). A side is active when the short part has valuation at least \(b_J\). An inactive side already has strictly negative normalized valuation determined by the short part. When exactly one side is active, test that side for normalized valuation zero. When both are active, test a predetermined side for zero. When neither is active, impose no test.
+
+For a fixed normalized sum \(h\ge0\), a surviving candidate necessarily had both sides active, so the predetermined zero fixes the allocation. For \(h<0\) both sides are nonpositive on all survivors. After division locally by a uniformizer to the power \(b_J\), the long part is integral, giving the truncated formula. This argument applies when the set of long indices, offsets and predetermined side are fixed over the candidates for each prime pair.
+
+\clearpage\phantomsection\label{ext}
+\section{\color{sea}Extensions and the remaining planar problem}
+
+These are corollaries and variants of the \href{https://github.com/blakestone-x/math/blob/main/Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/pinned-604-additive-sets/bounded-doubling.md}{bounded-doubling proof candidate}. The graph statements below identify where an additional geometric theorem enters.
+
+\subsection{\color{sea}1. Two dense subsets, with an arbitrary relative translation}
+
+Let \(A\) have \(n\) points and \(|A+A|\le Ln\). For \(X,Y\subset A\) of size at least \(\delta n\) and any \(w\in\mathbb C\) we obtain
+
+\[
+ \sum_{x\in X}D_x(Y+w)\gg_{L,\delta} n^2/\sqrt{\log(2n)} .
+ \tag{7}
+\]
+
+In particular all but an arbitrarily small fixed fraction of pins in \(A\) see this order into the prescribed target set. The constant depends on the exception fraction. Here are the details of the modification, including the issue of very short coordinates.
+
+Take a putative failing sequence. In the proper progression given by Green--Ruzsa, fix the bounded coordinates separately for the two sets. On each growing side partition both into intervals of a common small length, for example by using 100 pieces differing in size by at most one. Keep a dense product slice for each set. Translating each product to the same centered coefficient box changes the relative displacement by one fixed complex vector \(z_0\). With the old growing coordinates injective on \(8B\), represent the two slices by a new coordinate equal to 0 and 1 respectively with generator \(z_0\). If the relative translation is zero simply omit this coordinate. Both sets have size comparable to \(N\) in the enlarged coefficient box. Include all its displacements in the comparison tests for specialization.
+
+The extra side of radius 1 may destroy injectivity across slices. On \(8B\) with that extra interval adjoined the map now has multiplicity at most 17 by fixing the last coordinate. This bound suffices in §1 for \(|S_u-S_u|=O_r(|S_u|)\), because the number of ordered coefficient solutions is at most \(17|S_u|\). In the fiber pigeonhole for the order action use one image per source. The extra coordinate is short in every band, is included in the short tuple of the allocation lemma and is omitted from the growing marks. The projections avoid zero on all \textbf{nonzero images}, which include every nonzero generator. Count only nonzero images, with at most a fixed multiplicity in the last step.
+
+For the separation step use the maximum over the growing directions at each embedding. If the relative shift exceeds \(4r\) times this maximum in magnitude, every cross difference there is comparable to the shift. Otherwise partition the first slice as in §3 and exclude a neighborhood of its center in the shifted second slice. The same one-coordinate count bounds the cost. This ensures nonzero cross images and bounded conjugates of all ratios.
+
+For \(p\le H_0\) the short terms can now give negative normalized valuations even in the first band. Impose the same fixed cap on positive valuations as in §5. Apply the unsifted allocation lemma \textbf{once more} in \(K\) to just these primes, with bounded short height and bounded positive budget. Its bounded number of extra classes gives bounded valuation differences, which is exactly the denominator bound required at the end. None of the estimates depend on the shift. This proves (7).
+
+\subsection{\color{sea}2. A sparse class with no bound on additive doubling}
+
+Identify \(\mathbb Z^2\) with the Gaussian integers. Fix \(C,\alpha>0\). Suppose a fixed positive fraction of an \(n\)-point set lies on distinct horizontal integer rows. On row \(j\) take \(m_j\ge n^\alpha\) points with integer first coordinates lying in an interval of length at most \(C m_j\). Suppose all these first coordinates together have span at most \(n^C\). \textbf{Vertical spacings are unrestricted integers.} Then the sum of pinned counts is \(\gg n^2/\sqrt{\log n}\). Similarities of this model are allowed.
+
+Work on the selected points. For every rational prime \(p\equiv1\bmod4\) up to \(n^\theta\) select one Gaussian prime above it and forbid divisibility of the difference by its \(a_p\)-th power, where \(a_p\) is the least positive integer with \(p^{a_p}\ge H\) for a large fixed \(H\). Fix any ordered pair of rows. On their horizontal difference the exclusion is a \textbf{single} residue modulo \(p^{a_p}\), since the map from the rational integers to the split prime-power quotient is onto. Indeed its kernel is \(p^{a_p}\mathbb Z\) and the quotient has that same size.
+
+The one-band Bonferroni minorant in \href{https://github.com/blakestone-x/math/blob/main/Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/pinned-604-additive-sets/sieve.md}{the sieve note} has mean at least \(0.9\Omega\) and nonconstant coefficients \(O(\Omega/H)\) uniformly in the row pair, with \(\Omega=\prod(1-p^{-a_p})\gg1/\sqrt{\log n}\) by the degree-one prime estimate for \(\mathbb Q(i)\). Choose \(\theta\) so denominators are at most \(n^{\alpha/10}\). The one-dimensional Gram bound applies to each row separately, irrespective of its initial coordinate. The sum of squared exponential sums over these frequencies on row \(j\) is \(O_C(m_j^2)\). Thus Cauchy--Schwarz gives at least \((0.9-O_C(1/H))\Omega m_jm_k\) surviving pairs between rows \(j,k\). Sum and remove diagonals.
+
+A surviving displacement \((a,b)\) has \(|a|\le n^C\). If \(|b|>n^{2C}+1\), comparison with any other displacement at the same length forces the absolute vertical and horizontal components to agree, by consecutive square gaps. Otherwise the squared length is \(O(n^{4C})\). At split primes below the cutoff the tested exponent is zero except for a fixed finite list with bounded exponents. At larger primes the sum of exponents is bounded in terms of \(C,\theta\). Gaussian factorization leaves only boundedly many possibilities per length, including units. This proves the assertion. The argument works on every fixed positive-density subset of the selected points by discarding rows where the retained fraction is too small and reducing \(\alpha\) if necessary.
+
+For example take \(m\) points at positions \(1,\dots,m\) on each of the rows \(2^j\) for \(1\le j\le m\). The vertical sumset has order \(m^2\) and the horizontal sumset has order \(m\), so the doubling constant grows proportionally to \(m\). This example illustrates the extra scope, without claiming the lower bound is tight on it.
+
+\subsection{\color{sea}3. Additive energy}
+
+Set \(E^+(P)=\#\{(a,b,c,d)\in P^4:a+b=c+d\}\). If \(E^+(P)\ge c n^3\) for fixed \(c>0\), the \href{https://arxiv.org/abs/2308.10245}{Balog--Szemerédi--Gowers theorem, e.g.~Reiher and Schoen}, gives a subset of size \(\gg_c n\) with bounded difference ratio. By the \href{https://ocw.mit.edu/courses/18-225-graph-theory-and-additive-combinatorics-fall-2023/mit18_225_f23_lec_full.pdf}{Plünnecke--Ruzsa inequality} its doubling is bounded too. Apply (1) within this subset. This gives the sharp order for the total count on \(P\) and for at least a positive proportion of pins, with no claim about the other pins.
+
+Consequently the unrestricted strong problem reduces to ruling out a sequence with both
+
+\[
+ E^+(P)=o(n^3),\qquad
+ \max_{x\in P}D_x(P)=o(n/\sqrt{\log n}).
+\]
+
+These conditions pass to every sequence of subsets of fixed positive relative size. Any such sequence must also have \(\omega(n^2\sqrt{\log n})\) ordered triples of distinct points with two equal distances at the pin, by Cauchy--Schwarz on the radii at each pin. On any such subset the count using bases whose perpendicular bisectors contain \textbf{more than} \(K\sqrt{\log n}\) pins still has this order for each fixed \(K\). The other bases contribute at most \(K n^2\sqrt{\log n}\).
+
+\subsection{\color{sea}4. The graph law on the classes above}
+
+Assume the \href{https://github.com/blakestone-x/math/blob/main/Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/arbitrary-plane/paper.tex}{bridgeless planar theorem} in the repository. That is an additional proof candidate, independent of the arithmetic argument here. For every fixed connected simple graph \(G\) with \(v\) vertices and \(b\) bridges, the above classes give at least
+
+\[
+ c_G n^{v-1}(\log(2n))^{-b/2}
+\]
+
+different ordered lists of edge lengths, even with injective assignments. The constant also depends on the class parameters. For trees there is no need for the bridgeless theorem. The square grid supplies the matching worst-case upper bound whenever the class contains square grids (e.g.~doubling bound at least 4). This is not a two-sided estimate on each individual set.
+
+Here is the transfer in detail. In each case we can restrict to a subset \(Q\) of comparable size where \textbf{every} subset of fixed positive relative size has a pin with \(\gg n/\sqrt{\log n}\) radii, with constants depending on the relative size. For bounded doubling take all of \(P\). For large energy take the subset from §3. For the sparse class take the selected rows. In particular all but any prescribed fixed fraction of \(Q\) see that order into \(Q\), by applying the same fact to bad pins.
+
+Delete the bridges and root the tree of resulting components. For each subtree and each fixed \(\epsilon>0\), inductively keep all but \(\epsilon|Q|\) incoming root locations, allowing deletion of any fixed bounded number of other points. At a parent ask each child for error \(\epsilon/(8(b+1))\). Intersect their good locations to get \(Y\) missing at most \(\epsilon|Q|/8\) points. All but \(\epsilon|Q|/8\) members of \(Y\) have \(\gg n/\sqrt{\log n}\) radii into \(Y\), by the hereditary pin property applied to any bad subset of that size. Put the parent component in this remaining set. By the pinned bridgeless theorem with error \(\epsilon/2\) we have \(\gg n^{v_i-1}\) component lists for all required pins except at most \(\epsilon |Q|\) in total, where \(v_i\) is the size of the component. A singleton has one empty list. Choose one placement per list. Each child bridge now has the required choices of radii into good child pins. Choose one endpoint per radius and use the child lists successively, forbidding all previously used points. Bounded exclusions lose only boundedly many bridge radii and are allowed by the component theorem. Different choices remain distinguished in the labeled coordinates. Multiplication gives the claimed bound since \(\sum_i(v_i-1)=v-1-b\). For trees this used only singleton components.
+
+The argument provides almost every pin on \(Q\) with constants depending on the allowed exception fraction. For the high-energy class \(Q\) may be a proper subset. For unrestricted point sets the hereditary sharp pinned input remains missing.
+
+\clearpage\phantomsection\label{hing}
+\section{\color{sea}Comparing both arms of a hinge at once}
+
+Blake Stone research repository · 27 December 2026 · Proposed extension of the \href{https://github.com/blakestone-x/math/blob/d6018036/Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/beyond-bridgeless/operator.tex}{equal-distance matrix paper at d601803}
+
+\subsection{\color{sea}Result}
+
+Let \(P\) be any set of \(n\) distinct points in the Euclidean plane and \(L=\log(2n)\). A hinge has a center and two labeled endpoints, each different from the center. Compare two hinges with the same ordered pair of arm lengths. Each arm comparison determines a unique direct motion taking one directed segment to the other and a unique orientation-reversing motion. Choose either orientation separately for each arm. A motion has \textbf{richness} \(k\) when it maps exactly \(k\) points of \(P\) to points of \(P\). Its scale is \(h=2^{\lfloor\log_2 k\rfloor}\).
+
+For each pair \(z\) of centers prescribe an arbitrary relation \(R_z\) on the two dyadic scales. Suppose each row and each column has at most \(B\) entries, with \(B\ge1\). The proposed bound for the number of ordered equal-record comparisons obeying this relation is
+
+\[
+                  O(B n^4 L).                                      \tag{1}
+\]
+
+For example the second scale can be any permutation of the first, chosen separately for every pair of centers. Richnesses within a factor of two are another example with \(B\le3\). Allowing all four choices of orientations costs only a factor four.
+
+Use any family \(\mathcal H\) of \(m\ge\delta n^3\) positive-arm hinges with \(H\) distinct records. Choose a uniform family member, then a uniform family member with the same record. If the probability of satisfying the relation is \(q\), then
+
+\[
+                   H\gg_\delta \frac{q^2 n^2}{B L}.                 \tag{2}
+\]
+
+In particular constant probability and bounded \(B\) give the \textbf{sharp hinge lower bound on that class}. The unrestricted second moment has size \(O(n^4 L^2)\), attained on grids. No positive lower bound on \(q\) for arbitrary sets is asserted.
+
+\subsection{\color{sea}Geometric input}
+
+Use the projective lines for ordered point matches from §§2--3 of the linked manuscript. For direct motions use \(P\times P\). For reverse motions reflect the second copy before applying the same construction, using the caps for the union of both copies. In each family of \(n^2\) lines a point of concurrence represents a motion, including translations via the projective chart. The total number of lines through a point is at most \(n\). A pair of different meeting lines gives a positive-length comparison. We use just the following two inputs from the manuscript.
+
+\begin{itemize}
+\tightlist
+\item
+  For any \(s\) lines, the set of intersection points incident to one of them and at least one other line has at most \(C n^2\sqrt{s}\) incidences with the \textbf{full} family. This is its incidence lemma with \(m=n^2\).
+\item
+  For any \(s\) lines, the number of points on at least \(t\) of them, \(t\ge t_0\) for an absolute constant \(t_0\), is at most \(C(s^{3/2}/t^2+ns/t^3+s/t)\). This is the rich-point estimate there, from the Guth--Katz incidence bound. For the full family at \(2\le h\le n\) the number of points with total multiplicity at least \(h\) is \(O(n^3/h^2)\). For bounded \(h\) use the first input with the whole family.
+\end{itemize}
+
+This note is conditional on these geometric inputs. In particular the first estimate is part of the concurrent research draft. The full-family tail implies that on any \(u\) distinct intersection points the \textbf{sum} of total multiplicities is \(O(n^{3/2}\sqrt u)\), by summing the decreasing rearrangement.
+
+\subsection{\color{sea}A square sum over the scales}
+
+For either line family let \(d_h(z)\) be the number of other lines meeting line \(z\) at a point of full multiplicity in \([h,2h)\). We prove
+
+\[
+              \sum_{z,h} d_h(z)^2\ll n^4 L .                       \tag{3}
+\]
+
+For each \(h\) choose a subset \(\mathcal B_h\) of lines, of size \(s_h\), with repetitions across scales allowed. Write \(S=\sum_h s_h\). We first show
+
+\[
+ \sum_h\sum_{z\in\mathcal B_h}d_h(z)
+ \ll n^2\sqrt S+n^{3/2}\sum_h s_h^{3/4}.                            \tag{4}
+\]
+
+At a point of full multiplicity \(k\in[h,2h)\), let \(r_h\) count the lines of \(\mathcal B_h\) incident there. Its contribution is \(r_h(k-1)\). If \(r_h<t_0\), apply the incidence lemma once to the \textbf{union} of the selected line sets. Every point belongs to just one full scale and its contribution is at most \(t_0 k\). This costs \(O(n^2\sqrt S)\).
+
+For the rest use doubling ranges \(t\le r_h<2t\) starting at \(t_0\) (take \(t_0\) a power of two). For each \((h,t)\) the number of such points is at most
+
+\[
+ C\left[\min\{n^3/h^2,\ s_h^{3/2}/t^2\}
+                   + n s_h/t^3+s_h/t\right].
+\]
+
+Assign the points to three groups of these respective capacities, with a harmless factor of two. To avoid any rounding issue one can assign fractional masses adding to one per point, with the indicated upper bounds on group totals. The decreasing-rearrangement estimate holds also for point weights at most one by filling the largest multiplicities first.
+
+For the first group use contribution \(O(ht)\) per point. At fixed \(h\) the sum is at most
+
+\[
+ C\sum_t\min\{ n^3 t/h,\ h s_h^{3/2}/t\}
+                 \ll n^{3/2}s_h^{3/4} .
+\]
+
+The two geometric sequences cross at \(t=h s_h^{3/4}/n^{3/2}\), and restricting the sum only decreases it. \textbf{For the other groups fix \(t\) first.} Pool all \(h\). Full scales are disjoint and the pooled mass is \(O(nS/t^3+S/t)\). The full-family rearrangement, using contribution at most \(2tk\), gives
+
+\[
+ O\left(n^2\sqrt{S/t}+n^{3/2}\sqrt{St}\right).
+\]
+
+Summing over doubling values to \(n\) costs \(O(n^2\sqrt S)\). This proves (4). In particular the lower-order terms in the incidence estimate have been paid for just once across the full scales.
+
+There are \(J=O(L)\) scales. For the \(S\) largest entries of the single array indexed by \((z,h)\), use \(\sum s_h^{3/4}\le J^{1/4}S^{3/4}\) in (4). Thus entry number \(S\) in decreasing order is at most
+
+\[
+ C(n^2 S^{-1/2}+n^{3/2}J^{1/4}S^{-1/4}).
+\]
+
+Squaring and summing up to \(n^2 J\) costs \(O(n^4\log(2n^2J)+n^4 J)\), giving (3).
+
+This order cannot be improved in general. The square-grid construction in §4 of the matrix paper gives \(\sum_{z,h}d_h(z)\gg n^3 L\) for direct motions. Cauchy--Schwarz on the \(O(n^2 L)\) entries gives the matching lower bound in (3), even for the scale equality relation with repeated endpoints allowed.
+
+\subsection{\color{sea}Consequences and the open step}
+
+For each center pair \(z\), the number of comparisons respecting \(R_z\) is at most \(\sum_{(h,l)\in R_z}d_h^1(z)d_l^2(z)\), with the two orientation choices indicated by superscripts. Apply \(2ab\le a^2+b^2\) and the two degree bounds. Summing (3) gives (1). In the sampling scheme each ordered comparison of a record of multiplicity \(a\) has probability \(1/(ma)\). The sum of the squared probabilities is \(H/m^2\). Cauchy--Schwarz on (1) proves (2).
+
+If \(H=o(n^2/L)\) then even the \textbf{best} such relation of any fixed degree captures vanishing probability. In particular the logarithmic richnesses of the two arms separate by more than any fixed distance in probability, for all four choices of orientations simultaneously. This still permits the two scales to vary nearly independently. The following sections relax the degree condition.
+
+For the family of all injective hinges, such a failure also forces \(\max_xD_x(P)=o(n/\sqrt L)\), since distinct radii at one center give \(D_x(P)(D_x(P)-1)\) records. By \href{https://github.com/blakestone-x/math/blob/main/Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/pinned-604-additive-sets/extensions.md}{the additive argument}, it forces \(E^+(P)=o(n^3)\). These conclusions hold on every fixed positive-density subset with the corresponding comparison law recomputed there. By the earlier motion theorem in the matrix paper all four richnesses must individually tend to infinity in probability as well. Ruling out this joint behavior for a counterexample, or proving the sharp support bound without doing so, remains open.
+
+\subsection{\color{sea}Arbitrary sparse lists of scale pairs}
+
+We can allow \textbf{any} global list \(R\) of \(m_0\) pairs of scales, without row or column bounds. The number of comparisons whose two scales belong to this list is
+
+\[
+                   O\big(n^4(J+m_0)\big),                         \tag{5}
+\]
+
+where \(J=\lfloor\log_2 n\rfloor\) for \(n\ge2\). The list can depend on the point set and the orientations. The same bound holds if each center pair chooses any subset of that list. In particular one scale may predict the other by an arbitrary global function. This differs from (1), where the entire list itself may vary with the centers.
+
+Here and below a star denotes decreasing rearrangement, with ties broken arbitrarily. Put \(D(z)=\sum_h d_h(z)\), the same for both orientations. By the degree bound in §5 of the matrix paper,
+
+\[
+ D^*(j)\ll n^2 j^{-1/2}+n^{3/2}Jj^{-1/4}.                       \tag{6}
+\]
+
+For completeness, take the same \(s\) selected lines at every scale in the proof of (4). The small multiplicity term costs \(O(n^2\sqrt s)\) using the union. At fixed \(t\) the number of points over \textbf{all} full scales is at most \(C(s^{3/2}/t^2+ns/t^3+s/t)\) because the selected multiplicity is independent of the full scale. Pool these points before assigning capacities. The last two terms again cost \(O(n^2\sqrt s)\) in total. The first group at each \(h\) still has both bounds \(O(n^3/h^2)\) and \(O(s^{3/2}/t^2)\), so costs \(O(n^{3/2}s^{3/4})\) per scale after summing over \(t\). Divide by \(s\) for (6).
+
+In each orientation split \(d_h=a_h+b_h\) as follows. At rank \(j\) of scale \(h\) set
+
+\[
+ a_h(z)=\big(d_h(z)-C_1 n^{3/2} j^{-1/4}\big)^+,\qquad b_h=d_h-a_h ,
+\]
+
+with \(C_1\) larger than the implied constant in (4). Thus \(b_h^*(j)\ll n^{3/2}j^{-1/4}\). The array of all \(a_h\) together satisfies \(a^*(j)\ll n^2 j^{-1/2}\). Indeed at threshold \(t>0\) take \(s_h\) equal to the \textbf{last} rank where \(a_h>t\), or zero. The sum over the first \(s_h\) entries of \(d_h\) is at least \(ts_h+C_1n^{3/2}s_h^{3/4}\). Apply (4) to those initial segments to get \(tS\ll n^2\sqrt S\), proving the assertion without needing monotonicity of the remainders.
+
+Discard the largest \(\lfloor n^2/J^4\rfloor\) entries of \(D\). Their entire contribution is \(O(n^4 J)\) by summing the squares in (6). On the rest \(a_h\le D\ll nJ^2\). Hence
+
+\[
+ \sum_{z\ {\rm remaining}}\sum_h a_h(z)^2
+ \ll\sum_{j\le n^2J}\min(n^2J^4,n^4/j)
+ \ll n^4\log(2J).
+\]
+
+The \(a,a\) contribution uses the matrix with ones on \(R\) and zeros elsewhere. Its norm is at most its Frobenius norm \(\sqrt{m_0}\). Apply this pointwise in \(z\), then Cauchy--Schwarz across \(z\), for cost \(O(n^4\sqrt{m_0}\log(2J))\). For any single allowed pair the mixed contribution is bounded by rearranging the two factors, giving \(O(n^{7/2}\sum_{j\le n^2}j^{-3/4})=O(n^4)\). The \(b,b\) term costs \(O(n^3\sum_{j\le n^2}j^{-1/2})=O(n^4)\) per pair. Since \(\sqrt{m_0}\log(2J)\ll m_0+J\), this proves (5).
+
+Thus the probability on \textbf{any} \(m_0\) scale pairs is \(O_\delta(\sqrt{H(J+m_0)}/n)\) under the earlier sampling law. In particular if \(H=o(n^2/L)\), the most probable \(O(\log n)\) pairs together carry vanishing probability. For any fixed positive captured probability, the required list size is then \(\gg_\delta n^2/H\), with a constant also depending on that probability.
+
+\subsection{\color{sea}What if the centers choose an arbitrary function?}
+
+Suppose the second scale must equal \(f_z(h)\) for a function that may depend on both centers and need not have bounded preimages. Let \(M_h\) count the different possible outputs at \(h\) across all centers. The following bound includes a loss for unrestricted variation.
+
+\[
+              O\left(n^4\left[J+\sum_h M_h^{1/4}\right]\right)
+                        \ll n^4 J^{5/4}.                          \tag{7}
+\]
+
+Put \(w_l(z)=\sum_{h:f_z(h)=l} d_h^1(z)\). Apply (4) with weights \(w_l(z)\) to the second orientation by integrating threshold sets. Since \(\sum_{j\le s}j^{-\gamma}\asymp s^{1-\gamma}\) for \(0<\gamma<1\), the count is at most a constant times
+
+\[
+ n^2\sum_j j^{-1/2}w^*(j)+n^{3/2}\sum_l T(w_l),
+ \qquad T(g)=\sum_j j^{-1/4}g^*(j).
+\]
+
+The \(k\) largest entries of the entire \(w\) array sum to at most the sum of the \(k\) largest entries of \(D\) padded by zeros, by grouping entries at a common center pair. Partial summation and (6) bound the first term by \(O(n^4J)\). The functional \(T\) is subadditive by rearrangement. Using (4) on just one scale gives \(T(d_h^1)\ll n^{5/2}\). Splitting that function into \(M_h\) disjoint restrictions multiplies the sum of \(T\) by at most \(O(M_h^{1/4})\). Indeed integrate the threshold-set inequality \(\sum_i s_i^{3/4}\le M_h^{1/4}(\sum_i s_i)^{3/4}\). Sum over \(h\) and apply subadditivity to obtain (7).
+
+An abstract example explains the loss. Distribute \(n^2\) indices \(z\) as evenly as possible among labels \(h_z\) from the \(J\) scales. Take both arrays equal to \(d_h(z)=n+nJ^{1/4}{\bf1}_{h=h_z}\). They satisfy (3), (4) and (6) up to constants. In (4) the extra contribution per scale is bounded by \(nJ^{1/4}\min(s_h,\lceil n^2/J\rceil)\ll n^{3/2}s_h^{3/4}\). Yet \(f_z(h)=h_z\) captures order \(n^4J^{5/4}\). This is a limitation of those inequalities alone. No planar realization of this example is claimed.
+
+\subsection{\color{sea}A sufficient condition using ordinary equal-distance comparisons}
+
+Write \(Q\) for the number of ordered pairs of positive-length directed segments of equal length, allowing common points. There is a further sufficient condition for sharp hinge support that does not assume any scale prediction. In either orientation let \(M_h\) count motions in the dyadic range \([h,2h)\) for \(h=2,4,\ldots,2^J\). Set \(\tau_h=h^2M_h/n^3\). The equality \(Q=\sum_g k_g(k_g-1)\) over motions of richness \(k_g\ge2\) gives \(\sum_h\tau_h\asymp Q/n^3\). We have
+
+\[
+ \sum_z D(z)^2\ll n^4\left(L+\left(\sum_h\tau_h^{2/3}\right)^2\right).
+                                                                    \tag{8}
+\]
+
+In particular \(\sum_h\tau_h^{2/3}=O(\sqrt L)\) in \textbf{either} orientation gives \(H\gg_\delta n^2/L\) for every dense family of hinges. This includes every set satisfying \(Q=O(n^3 L^{1/4})\), since Hölder gives \(\sum_h\tau_h^{2/3}\le J^{1/3}(\sum_h\tau_h)^{2/3}\). Equivalently, a failure of the sharp hinge bound forces \(Q/(n^3 L^{1/4})\to\infty\). This is a necessary condition, with no claim of sufficiency for failure.
+
+To verify (8), repeat the proof of (6) with \(s\) selected lines. In the first group at scale \(h\) replace the full-family bound by the actual count \(M_h\). Its cost at that scale is at most
+
+\[
+ C\sum_{t\le 2h} ht\min(M_h,s^{3/2}/t^2)
+ \ll\min(n^3\tau_h,n^{3/2}\sqrt{\tau_h}\,s^{3/4}),
+\]
+
+where the sum is dyadic. The first estimate uses \(\sum t\ll h\) and the second sums the two geometric series around their crossing. Pool the other terms exactly as for (6). Divide by \(s\) to obtain
+
+\[
+ D^*(s)\ll n^2s^{-1/2}
+   +\sum_h\min(n^3\tau_h/s,n^{3/2}\sqrt{\tau_h}\,s^{-1/4}).
+\]
+
+The first term has Euclidean norm \(O(n^2\sqrt L)\) over the ranks. For each \(h\) with \(\tau_h>0\) split the sum of squares at \(s_0=n^2\tau_h^{2/3}\). Below that point the sum is at most \(O(n^3\tau_h\sqrt{s_0})\), above it at most \(O(n^6\tau_h^2/s_0)\). Both are \(O(n^4\tau_h^{4/3})\). The triangle inequality gives (8). Finally, \(\sum_zD(z)^2\) counts every positive-arm comparison allowing repeated endpoints. Cauchy--Schwarz on record multiplicities proves the support claim.
+
+A useful check is a grid of size \(m\asymp n/L^{1/4}\) augmented by generic points. The added points can be chosen sequentially so that new positive lengths are distinct from one another and from all old ones at each step, by avoiding finitely many circles and lines. Thus \(Q\asymp m^3\log m+n^2\asymp n^3 L^{1/4}\). The grid alone contributes \(\gg m^4(\log m)^2\asymp n^4 L\) hinge comparisons. More generally with \(m\asymp n/L^a\), \(0<a<1/4\), the hinge energy exceeds \(n^4 L\) by an unbounded factor. Thus the exponent \(1/4\) in this sufficient condition cannot be increased if one insists on controlling the entire second moment in this way. The example has many distinct records outside its grid.
+
+\clearpage\phantomsection\label{loc}
+\section{\color{sea}How spread out must equal-radius endpoints be?}
+
+Blake Stone research repository · 27 December 2026 · Research draft for independent review
+
+These unconditional tests for strong \href{https://www.erdosproblems.com/604}{Problem 604} use elementary sampling and incidence theorems. They do not rely on the arithmetic proof or the graph drafts.
+
+\subsection{\color{sea}Sampling}
+
+Let \(P\) have \(n\ge3\) planar points. Write \(D_x\) for the number of positive radii at \(x\), \(M=\max_{x\in P}D_x\), \(\rho=M/n\). Draw a uniform ordered pair \((x,y)\) of distinct points. Reveal \(x\) and \(r=|y-x|\). We ask how well we can locate \(y\). A prediction may use the full set \(P\) and any other data conditionally independent of \(y\) given \(x,r\). In particular one can reveal a first endpoint, then hide a second endpoint drawn independently and uniformly from the same circle around the same pin. We give two restrictions on a sequence with \(M=o(n/\sqrt{\log n})\).
+
+\begin{itemize}
+\tightlist
+\item
+  Even knowing the pin and radius, the best choice of \(O(\sqrt{\log n})\) disks each containing \(O(\sqrt n)\) points of \(P\) captures a vanishing probability. A fixed number of disks can even contain \(O(\sqrt n\log n)\) points each.
+\item
+  Normalize \(0,1\in P\) by a direct similarity and set \(F=\mathbb Q(P,\bar P)\). For number fields of bounded degree, with probability tending to one the rotation matching the first endpoint to the second about the pin \textbf{generates the entire field}. If \(F\) is transcendental, the rotation is transcendental with probability tending to one. There is also a quantitative estimate for varying degrees.
+\end{itemize}
+
+Both conclusions apply to the last endpoint in a random matched hinge. Choose a uniform injective hinge, then a uniform injective hinge with that record. Reveal the first hinge, the second center, and one second-hinge endpoint. Use the other endpoint for \(y\) and its center for \(x\). The second hinge is marginally uniform, by summing over first hinges of a given record. Given the revelations, the hidden endpoint is uniform on its circle in \(P\) with at most one deletion. Thus for either experiment \((x,y)\) is marginally uniform, and with \(h=h(x,r)\) the full circle occupancy, each conditional atom has probability at most \(2/h\). These two properties alone suffice. In particular
+
+\[
+              \mathbb E[1/h]=\frac{\sum_xD_x}{n(n-1)}\le2\rho .
+\]
+
+\subsection{\color{sea}1. Localizing by arbitrary small disks}
+
+Fix a family of subsets \(S\subset P\) of sizes at most \(s\) and \(\sum_S |S|\le Cn\). The family is chosen before sampling and may overlap. For a prediction consisting of at most \(k\) members of this family the success probability is
+
+\[
+ \Pr(y\text{ covered})\ll_C (s^2/n)^{1/5}(k\rho)^{4/5}+k\rho.       \tag{1}
+\]
+
+This bound holds for \textbf{any} \(k\) Euclidean disks chosen after the revelations, subject only to each having at most \(s\) points.
+
+For the first claim, for each possible \((x,r)\) take the \(k\) blocks with the largest occupancies on that circle, or all blocks if fewer. Whatever the extra revelations, the conditional hit probability is at most twice the sum of these occupancies divided by \(h\). The probability of \((x,r)\) is \(h/(n(n-1))\). It therefore suffices to bound the sum of those selected occupancies. Each block of size \(t\) is selected by some \(u\) distinct circles. Across blocks \(\sum u\le knM\). By \href{https://math.nyu.edu/~pach/publications/incidences.pdf}{Pach and Sharir}, using three degrees of freedom and multiplicity type two, the total selected occupancy is at most
+
+\[
+ C'\sum(t^{3/5}u^{4/5}+t+u)
+ \ll_C(ns^2)^{1/5}(knM)^{4/5}+n+knM
+\]
+
+by Hölder and \(\sum t^3\le Cns^2\). Division by \(n(n-1)\) proves (1). This also covers choosing balls of any precision for a fixed ultrametric, since maximal traces of size at most \(s\) form a disjoint family.
+
+We record an alternative estimate used below. Let \(h_S(x,r)\) count circle points in \(S\), where \(|S|=t\). For positive radii,
+
+\[
+ \sum_{x\in P,r}h_S(x,r)^2\ll nt+n^{2/3}t^{5/3}+t^2 .
+\]
+
+The diagonal is at most \(nt\). Each ordered pair of distinct points of \(S\) contributes the pins on its perpendicular bisector. Each bisector has weight at most \(t\) since reflection fixes the partner, and the total weight is at most \(t^2\). At integer level \(j\le t\) apply the real Szemerédi--Trotter theorem to the \(m_j\) lines of weight at least \(j\). Sum \(O((nm_j)^{2/3}+n+m_j)\) using \(\sum m_j\le t^2\) and Hölder. This proves the estimate.
+
+Summing over the family and using the uniform marginal gives
+
+\[
+ \mathbb E\sum_{S\ni y}h_S(x,r)
+ \ll_C 1+(s^2/n)^{1/3}.
+\]
+
+The chance of being in any block of occupancy above \(T\) on this circle is at most the right side divided by \(T\). Blocks of occupancy at most \(T\) in the prediction have conditional success probability at most \(2kT/h\) in total. Average and optimize \(T\) to obtain a second upper bound \(O_C(\sqrt{k\rho(1+(s^2/n)^{1/3})})\).
+
+For disks use \href{https://drops.dagstuhl.de/storage/00lipics/lipics-vol034-socg2015/LIPIcs.SOCG.2015.719/LIPIcs.SOCG.2015.719.pdf\#page=5}{Chan and Tsakalidis, Definition 3 and Fact 5}, on shallow cuttings in three dimensions. Associate to \(y\) the plane \(z=|y|^2-2y\cdot u\). A disk with center \(u\) and radius \(R\) is represented by \((u,R^2-|u|^2)\). There are finitely many traces on \(P\). Pick one representative query per trace and move its height slightly so membership is strict and no membership changes. General position of planes can now be imposed by a small perturbation.
+
+There are \(O(n/s)\) vertices of level \(O(s)\) whose upper hull covers these level-at-most-\(s\) queries from above. Only the finite query region matters. At a query, take a point vertically above it on a triangular face of the hull, triangulating if necessary. A plane below the query is below at least one of the three vertices by affinity. Thus every requested trace is covered by three fixed vertex lists, each of size \(O(s)\). Apply the first result with \(3k\). For \(s\) comparable to \(n\) the single full block also suffices.
+
+\subsection{\color{sea}2. Localizing by proper subfields}
+
+Fix a proper conjugation-stable subfield \(E\subsetneq F\). Predict at most \(k\) sets of the form \(x+cE\), with \(0\ne c\in F\) chosen using the revealed data. Then
+
+\[
+                     \Pr(y\text{ covered})\ll(k\rho)^{2/3}.           \tag{2}
+\]
+
+The constants are absolute. Here is the adaptation of \href{https://hexagonmath.org/2612.03581v1}{Price, §2.5} to pinned comparisons.
+
+An affine \(E\)-line contains at most \(2M\) points. Indeed if the line contained all points then \(0,1\in P\) would force it to be \(E\), contradicting the definition of \(F\). If it contains more than \(2M\) points, any outside pin sees three of them at equal distance. Move the line to \(E\) by similarity. The three points are noncollinear in the Euclidean plane. Subtract their squared-distance equations to get two independent linear equations for the transformed pin and its conjugate over \(E\), forcing the pin into \(E\).
+
+The number of \(E\)-lines with at least \(j\ge2\) points is \(O(n^2/j^3+n/j)\). Take coordinates on the finite-dimensional \(E\)-span of \(P\). Noncollinear triples remain noncollinear over \(\mathbb C\) by minors. A generic complex linear map into \(\mathbb C^2\) preserves these finitely many conditions and keeps points distinct. The conclusion follows from \href{https://arxiv.org/abs/math/0305283}{Tóth's complex Szemerédi--Trotter theorem}, using the pair count at bounded \(j\). The proportion of ordered pairs on lines with more than \(\sqrt n\) points is \(O(n^{-1/2}+\rho)\) by summing over dyadic sizes up to \(2M\). This is \(O(\rho)\) since two distinct pins and a pair of prescribed positive radii determine at most two points, so \(n-2\le2M^2\).
+
+Consider smaller lines of size \(m\le\sqrt n\) and a threshold \(T\ge 3\). On one such line count incidences \(I\) with distinct circles centered at points of that line in \(P\) and containing more than \(T\) members of the line in \(P\). If \(m<T^2/4\), the second moment of circle degrees at the \(m\) points gives
+
+\[
+ I^2\le m\big(I+2(I/T)^2\big).
+\]
+
+Indeed at most \(I/T\) circles occur and distinct circles meet at most twice. Thus \(I\le2m\). If \(m\ge T^2/4\), the squared occupancy estimate from §1 applied with both pins and targets in this \(m\)-point set gives \(I\ll m^{7/3}/T\). For dyadic sizes \(m\) up to \(\sqrt n\) there are \(O(n^2/m^3)\) lines per size range. Summing the first bound from \(m>T\) costs \(O(n^2/T^2)\). Summing the second from \(m\ge T^2/4\) costs \(O(n^2/T^{7/3})\). Each hit with more than \(T\) choices on its predicted line gives such a pin and target incidence since the line goes through \(x\).
+
+Hence the success probability is \(O(\rho+T^{-2}+kT\rho)\). Take \(T=(k\rho)^{-1/3}\) when this is at least 3 and otherwise use the trivial bound. This proves (2).
+
+In particular choose a reference vector \(c\) of length \(r\) in \(F\) from the revealed data. The multiplier \(u=(y-x)/c\) has \(u\bar u=1\). For either orientation of a matching arm take the first directed arm or its conjugate for \(c\). For two matched arms one can also multiply this choice by the already revealed unit multiplier of the other arm, obtaining the ratio of the two rotations. Formula (2) controls all these tests.
+
+\subsection{\color{sea}3. Simultaneous degree bound}
+
+If \(F\) is transcendental use \(E=F\cap\overline{\mathbb Q}\) in (2), where \(\overline{\mathbb Q}\) is the algebraic closure of the rationals in the complex numbers. This bounds the probability that \textbf{any} of the \(k\) predicted multipliers is algebraic.
+
+If \(F\) has degree \(d>1\), choose a uniformly random embedding \(\sigma:F\to\mathbb C\) other than the given inclusion, independently of the experiment. Set
+
+\[
+ E_\sigma=\{a\in F:\sigma(a)=a,\ \sigma(\bar a)=\bar a\}.
+\]
+
+This is a proper conjugation-stable subfield, whether or not the embedding commutes with conjugation. For any rotation \(u\in F\) the equation \(\sigma(u)=u\) implies \(\sigma(\bar u)=\bar u\) by inversion. Of the \(d\) embeddings, exactly \(d/[\mathbb Q(u):\mathbb Q]\) fix \(u\), by separability. For \(k\) reference vectors \(c_j\in F\) of the given length, chosen independently of \(\sigma\) using the revealed data, write \(d_j=[\mathbb Q((y-x)/c_j):\mathbb Q]\). Averaging (2) over embeddings and keeping just the best individual probability at each outcome gives
+
+\[
+           \mathbb E\max_{j\le k}\frac{1/d_j-1/d}{1-1/d}
+                 \ll(k\rho)^{2/3}.                                   \tag{3}
+\]
+
+Consequently if \(d\) stays bounded, a proper degree costs probability \(O_d((k\rho)^{2/3})\). For \(d\to\infty\), the probability of a degree at most \(a\le d/2\) is \(O(a(k\rho)^{2/3})\). In degree one generation is automatic. The bounded-degree conclusion supplies little information in a quadratic imaginary field, where almost every rotation already generates it.
+
+The first restriction measures concentration of endpoints. The second measures algebraic relations between two arms. Neither excludes many well-separated choices on each circle. These tests alone give no universal sharp bound.
+
+\end{document}
