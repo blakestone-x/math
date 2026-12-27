@@ -4,6 +4,16 @@
 
 The sharp pinned question [Erdős #604](https://www.erdosproblems.com/604) and the formula for all graphs on unrestricted planar sets remain open in these notes. Put $L=\log(2n)$. All logarithms are natural. Counts use distinct points and labeled edges.
 
+## Quantitative dependence on doubling · 27 December 2026
+
+[Finite-degree coordinates and sparse progressions](finite-degree.md) · [Iteration in a box](log-doubling.md) · [Tests](check_degree.py) · [Output](degree-results.txt)
+
+For arbitrary subsets of fixed-rank planar progressions with polynomially bounded coefficient ranges, the proposed lower bound for the sum of positive pin counts is
+$$
+ \frac{c n^2}{\sqrt L\, (1+\log(|P-P|/n))^C}.
+$$
+The rank and the coefficient exponent are fixed. No density inside the progression is assumed. When the doubling ratio is polylogarithmic this loses only a power of $\log\log(3n)$ beyond the conjectured order. This is conditional on the arithmetic and pinned inputs detailed in the proofs. It does not remove the dependence on doubling.
+
 ## New results to check first
 
 * [Pinned distances on bounded-degree curves](algebraic-carriers.md) and [the line and circle cases](carriers.md). With $t$ real algebraic curves of degrees at most a fixed $D$ covering a positive fraction, the proposed lower bound for the sum of the pin counts is $\gg_D n^2/(1+t^{9/7}n^{-2/7})$, with dependence on the fraction. This gives linear growth per pin on a positive fraction for $t=O(n^{2/9})$. It gives the sharp pinned scale up to $t=O(n^{2/9}L^{7/18})$. The proof uses the published Solymosi–Zahl theorem. It is independent of the arithmetic preprints and requires review of the exceptional algebraic surfaces.

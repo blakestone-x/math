@@ -2,6 +2,8 @@
 
 ## Curves, pinned distances and all bridge trees · 27 December 2026
 
+[Quantitative doubling follow-up](hinge-transfer/star/finite-degree.md) · [Box iteration](hinge-transfer/star/log-doubling.md). For subsets of fixed-rank progressions with polynomial coefficient ranges, we propose a bound losing only a power of $1+\log(|P-P|/n)$ beyond the conjectured pinned order. This conditional result allows the doubling ratio to grow.
+
 [Proof guide and checks](hinge-transfer/star/README.md) · [Arbitrary bounded-degree curves](hinge-transfer/star/algebraic-carriers.md) · [Line and circle cases](hinge-transfer/star/carriers.md) · [All bridge trees](hinge-transfer/star/all-trees.md) · [Inverse theorem for pins](hinge-transfer/star/pin-inverse.md)
 
 We propose the sharp pinned order for a positive fraction covered by $O(n^{2/9}\log^{7/18}(2n))$ algebraic curves of bounded degree. Separately, the conditional graph argument now allows every fixed connected graph when a positive fraction has any fixed logarithmic saving in its number of distances, even when a fraction $O(1/\log^\gamma(2n))$ of the pairs are exceptional for fixed $\gamma>0$. It uses the candidate arguments of Price and Zou. The sufficient exponent for a positive fraction of high pins in the three-arm star problem extends to every $r<5/6$. Both unrestricted problems remain open in this work.
