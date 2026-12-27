@@ -1,0 +1,15 @@
+# Independent cold audit: Chan–Pak Conjecture 6.5
+
+Exact 9,715-byte manuscript Chan-Pak-CountingCoincidences-Conjecture6-5-AllTreeSubgraph-Counts-Optimal-Logarithmic-Caterpillar-Forests-BinaryRoot-SquareRootResidual-Review-20261227.md. Mathematical PASS and source scope confirmed. No public edits.
+
+Direct original arXiv:2308.10214 PDF https://arxiv.org/pdf/2308.10214, printed p17 §6.8 defines tree subgraphs of all sizes in a simple planar graph, explicitly using an edgeless n-vertex graph's n singletons to establish almost completeness. Thus disconnected forests are allowed, and this is not the spanning-tree count. Conjecture 6.5 asks conciseness; the exact optimal logarithmic-order host size is stronger than polynomial in log target. The trivial t=1 convention is handled by log(t+1), consistent with finite exceptions in asymptotic conciseness.
+
+Independently derive rooted count r and total count u. For a new root-adjacent leaf retaining the root, r'=2r, u'=u+r+1; for a new root with previous root as its sole neighbor, r'=r+1, u'=u+r+1. The bit-one composition has r'=2r+1,u'=u+3r+2, so invariant r≤u≤3r holds on each completed bit. The root spine extends one vertex on each bit-one operation; all added leaves stay attached to that spine, so the graph is a caterpillar. At most 2 new vertices per bit.
+
+For t≥4096, B=2^floor(log₂t/2), L=log₂B, R=floor((t−L)/(B+3))−1≥1. Add a vertex w incident to old root and L new leaves at w. The disjoint classification of tree subgraphs with or without w gives z=B(R+1)+u+L. Therefore z≤(B+3)(R+1)+L≤t. Also t−z < B+3+3(R+1)≤7√t+3≤8√t. Since t≥4096, this is ≤t/8; if positive its logarithm is ≤(3/4) log₂t. The construction adds at most 3 log₂t+2 vertices at each stage. Disjoint union sums exact counts, empty residual stops, small t handled using t singletons. Geometric summation gives ≤16 log₂t+4095, polynomial-bit algorithm. Forest count ≤2ⁿ−1, planar count ≤2^(n+m)≤2^(4n), so asymptotic order cannot improve within general simple planar graphs.
+
+Independent BigInt recursion replay passed all t=1,...,100000 and t=2^b−17, b=64,256,1000,10000, with output sizes exactly 1393,996,3823,30657. Checked r=R, r≤u≤3r, positive component, nonnegative residual, residual²≤64t and strict decrease, exact count addition. Max recursion depth 10 in these cases. Proof itself does not rely on the computation.
+
+Priority: exact source ID repo search blakestone-x/math returned zero in current live check. Targeted conventional searches for author, Conjecture 6.5, concise planar trees and logarithmic forest realization produced no matching theorem; broad terms only irrelevant tools/literature. Parent author has direct MathDB and other prior gate. Distinguish Chan–Pak own matching-function forest arithmetic and Stong/Chan–Kontorovich–Pak spanning-tree literature. Provisional no exact prior found, not definitive.
+
+Verdict: full exact source conjecture holds in the stated construction. No connected-host, sharp leading minimum-size constant or spanning-tree conjecture conclusion.
