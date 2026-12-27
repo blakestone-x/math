@@ -11,3 +11,7 @@ The [finite-index and Galerkin companion](finite-index-galerkin.md) resolves the
 ## Subsequent formal finite-index component
 
 The [actual finite heat Gramian matrix eigenvalue theorem](Formal-Finite/README.md) passed independent pinned local replay of 17 named declarations. It verifies the finite-dimensional support/energy-to-sorted-eigenvalue bridge and exact finite time integration, not the infinite-dimensional Weyl proof.
+
+## Exact macroscopic Galerkin phase
+
+The [macroscopic spectral law and sharp pollution fraction](Macroscopic-Galerkin/README.md) completes the continuum spectral-compression asymptotics, including indicator support volume fraction and measurable weights. Both independent internal audits passed. It is not a claim about arbitrary Galerkin bases or finite-size exponential tail rates.
