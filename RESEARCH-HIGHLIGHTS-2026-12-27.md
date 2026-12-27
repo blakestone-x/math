@@ -12,6 +12,8 @@
 
 **New sharp PDE classification:** [Exact all-p commutator interval on every planar polygon, including holes](Analysis/TerElst-Ouhabaz-Polygon-DtN-Exact-Sharp-Commutator-Interval-20261228/), determined by the most reentrant angle; every nonconstant Lipschitz multiplier fails at and outside both endpoints. Dual cold; stronger companion to Problem3, classical kernel/commutator prior credited.
 
+**New broad structured spectral classification:** [Independent directed adjacency](Number-Theory/Generic-Directed-Adjacency-Primitive-Periodic-Galois-20261228/) full symmetric Galois for every primitive support, exact periodic quotient via Esterov prior; [actual row-stochastic transition matrices](Number-Theory/Generic-Markov-Transition-SCC-Spectral-Galois-Separation-20261228/) exact SCC primitive/periodic quotient groups and separation support iff primitive full cycle packing or prime cycle. Dual cold each, period inner kernel open, no extra named count.
+
 **New named geometry conjecture:** [Power-Wasserstein exact mean-kernel phase and all univariate BW deformation rigidity](Geometry/Thanwerdas-Pennec-Power-Wasserstein-Exact-Mean-Kernel-Threshold-20261228/), unique threshold 2.610<p0<2.611 with rational exact checker; prior Hiai–Petz families and source p≤1 credited, dual cold.
 
 **New named planar graph complexity answer:** [Full CFON2 is NP-complete, with sharp planar bipartite maximum-degree threshold five versus four](Graph-Theory/Hlineny-Malik-Planar-CFON-Two-Coloring-Degree-Threshold-20261228/), prior planar Boolean CSP dichotomy and source leaf idea credited; dual cold.
