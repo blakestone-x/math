@@ -11,3 +11,7 @@ Negative answer to Li–Park Question 7.4: deterministic one-drop conductances d
 ## Uniform total conductance by exact bundle lumping
 
 [Bundle lift](uniform-total.md) · [Audit A](uniform-total-audit-a.md) · [Audit B](uniform-total-audit-b.md) gives an almost-sure decreasing-recurrence reversal with every weighted vertex total ≤1. This is a separate answer to the other alternative in Remark6.5, not simultaneously bounded degree; elementary strong lumping credited.
+
+## Simultaneous bounded degree and total conductance
+
+[Direct weighted shortcut and finite binary-tree room construction](simultaneous-bounded-degree-total.md) strengthens the earlier separate reductions: max combinatorial degree and every weighted vertex total are both ≤5, all edge weights≤1, deterministic one-drop fixed-factor decrease, every frozen network recurrent and actual walk transient almost surely. This simultaneously meets both restrictions in Remark6.5 and answers the final §7 almost-sure question. [Audit A](simultaneous-audit-a.md) · [Audit B](simultaneous-audit-b.md). No uniform positive lower bound on weights.
