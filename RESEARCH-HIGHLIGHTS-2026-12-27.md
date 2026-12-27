@@ -2,6 +2,8 @@
 
 ## Selected high-value results for review
 
+**New:** [An exact graphical distance-count dichotomy for every fixed full-rank planar lattice](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/Every-Fixed-Lattice-Gram-Dichotomy.md), with known nonarithmetic four-displacement criterion explicitly credited; [three-page illustrated square-grid paper](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/grid-review-note.pdf); [actual finite pinned-displacement Lean arithmetic](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/Formal-PinnedDisplacement/) independently replayed.
+
 **Companion:** [Donnart–Simon θ=1 nonsymmetric (even centered) case also fails the general moment assertion](Probability/Donnart-Simon-AR-Persistence-Positive-Moment-Counterexample-20261228/Theta-One-Nonsymmetric-Followup.md). Both survival and printed first-passage moment formulations fail; symmetric arcsine prior remains.
 
 **New:** [Exact grid distance-tuple asymptotic for EVERY fixed connected graph](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/Every-Fixed-Graph-Exact-Square-Grid-Law.md) with an independent alternative proof, no rigidity restriction. [Actual universal reciprocal feedback moment obstruction in Lean](Probability/Donnart-Simon-AR-Persistence-Positive-Moment-Counterexample-20261228/Formal-Reciprocal/) replayed. [Stochastic scalar homogenization all-dimension distribution phase](Analysis/Guo-Sprekeler-Tran-Periodic-Nondivergence-Homogenization-20261228/Stochastic-Point-Laws-and-Trace-One-Counterexample.md), basic rates prior and layered counterexample scope explicit.

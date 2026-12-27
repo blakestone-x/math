@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.83in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref,xcolor,tikz}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
+\definecolor{ink}{HTML}{20354B}
+\definecolor{accent}{HTML}{006A73}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Z}{\mathbb Z}
+\title{\vspace{-2em}\color{ink}Exactly when bridges cost a logarithm:\\ distance tuples for every fixed graph on a square grid}
+\author{Research note for Blake Stone's mathematical repository}
+\date{December 2026}
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+Dewar, Frankl, Mansfield, Nixon, Passant and Warren conjectured a universal lower bound of order $|P|^{|V|-1}$ for labeled graph-distance tuples of every connected graph of minimum degree two. We refute this in square grids and determine the exact grid order for \emph{every} fixed connected graph. Each bridge contributes a factor $(\log |P|)^{-1/2}$; there are no other logarithmic losses. A uniform pinned path energy estimate and a spanning ear construction supply the lower bound, including flexible bridgeless graphs. This is a grid theorem, not an unrestricted planar-set lower bound.
+\end{abstract}
+\noindent\textbf{Status.} Two independent internal mathematical audits; a separate alternative energy proof is available. Priority provisional; not externally peer reviewed. Developed with substantial AI assistance.
+
+\section{Statement and obstruction}
+Fix a finite connected simple graph $G=(V,E)$, $v=|V|$, and let $b$ count its bridges. Write $P_m=\{0,\ldots,m-1\}^2$, $n=m^2$, and let $D_G(P_m)$ be the image of $P_m^V$ under the vector of squared Euclidean edge lengths, in fixed labeled edge order.
+
+\medskip
+\noindent\textbf{Theorem.} As $m\to\infty$,
+\[
+ |D_G(P_m)|=\Theta_G\!\left(n^{v-1}(\log n)^{-b/2}\right).
+\]
+If $G$ is bridgeless, the lower bound holds already for injective placements.
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+\draw[step=.5,gray!19] (-.5,-.5) grid (5.5,2.5);
+\draw[accent,thick] (0,0)--(1.5,1.5)--(2,0)--cycle;
+\draw[accent,thick] (3,0)--(4,1.5)--(5,0)--cycle;
+\draw[orange!80!black,ultra thick] (2,0)--(3,0);
+\foreach \a/\b in {0/0,1.5/1.5,2/0,3/0,4/1.5,5/0}\fill[ink] (\a,\b) circle (2.5pt);
+\node[orange!80!black,below] at (2.5,0) {bridge};
+\node[accent,above] at (1,1.65) {rigid block};
+\node[accent,above] at (4.2,1.65) {rigid block};
+\end{tikzpicture}
+\end{center}
+The six-vertex two-triangle graph has minimum degree two but only $\Theta(n^5/\sqrt{\log n})$ tuples. It disproves literal Conjecture 6.6 of \cite{D}. No conclusion is drawn about Conjecture 6.5 or the possibility that bridgeless graphs satisfy a no-log bound on arbitrary planar point sets.
+
+\newpage
+\section{Pinned pair energy}
+For $M\ge2$ let $B_M=\Z^2\cap[-M,M]^2$, and
+\[
+ \R_M=\{(u,w)\in B_M^2:|u|^2=|w|^2\}.
+\]
+Let $N_k^M(A,B)$ count $k$ ordered such pairs summing separately to $A,B$. All constants below are uniform in endpoints, with fixed $k$.
+
+\textbf{Lemma.} $|\R_M|=O(M^2\log M)$; $N_2^M(0,0)=|\R_M|$; $N_2^M(A,B)=O(M^2)$ for equal nonzero endpoint norms and $O(M^{3/2})$ for unequal endpoint norms. For every fixed $k\ge3$, $N_k^M(A,B)=O_k(M^{2k-2})$.
+
+\paragraph{One and two pairs.} Put $d=u-w$, $s=u+w$; then $d\cdot s=0$. For both nonzero, write $d=la$, $s=jJa$, where $a$ is primitive, $J$ is rotation by $90^\circ$, and $l,j$ are nonzero integers. In a dyadic shell $r\le |a|_\infty<2r$, there are $O(r^2)$ directions and $O(M/r)$ choices each of $l,j$. The resulting $O(M^2)$ per shell sums to $O(M^2\log M)$; $d=0$ or $s=0$ adds $O(M^2)$.
+
+For two pairs the additional equation is
+\[
+ (A-B)\cdot s+(A+B)\cdot d=|A|^2-|B|^2=C .
+\]
+When $C=0$ and $B\ne0$, fixing $u$ gives $w$ on a circle and a line $B\cdot w=A\cdot u$, hence at most two options. When $C\ne0$, fixing $a$ leaves one genuine linear equation in $l,j$, hence $O(M/r)$ options for each of $O(r^2)$ directions. Conversely, fixing $l,j$ gives a genuine linear equation in $a$ because $J^T(A-B)$ and $A+B$ have determinant of magnitude $|C|$. This gives shell bounds $O(Mr)$ and $O(M^2/r)$; summing their minimum yields $O(M^{3/2})$. The zero $d$ or $s$ cases contribute $O(M)$.
+
+\paragraph{Three closed pairs.} Equal edge lengths give congruent triangles, including degenerate ones, so a single orthogonal map carries the three first vectors to the second. For a nonzero integer vector, an orientation-preserving such map is a rational rotation
+\[
+ R=h^{-1}\begin{pmatrix}a&-c\\c&a\end{pmatrix},
+ \quad a^2+c^2=h^2,\quad \gcd(a,c,h)=1 .
+\]
+Reflection adds a factor two. The lattice $\{u\in\Z^2:Ru\in\Z^2\}$ has index $h$ (one congruence modulo $h$), is invariant under $J$, and is a Gaussian-integer ideal. It is a square lattice of spacing $\sqrt h$. Thus whenever nonzero vectors occur in $B_M$, $h\le2M^2$ and there are $O(M^2/h)$ choices of each of the first two vectors. The third is fixed by closure. Primitive Pythagorean parametrization gives $O(H)$ rotations with $h\le H$, and hence $\sum_R h(R)^{-2}<\infty$. This proves $N_3^M(0,0)=O(M^4)$, including the all-zero triple.
+
+\paragraph{Induction.} Split off the final two pairs. Unequal residual endpoint norms contribute at most\[O(M^{3/2})|\R_M|^{k-2}=O_k(M^{2k-2}).\] Equal positive residual norms contribute $O(M^2)N_{k-1}^{2M}(A,B)$ by appending the residual pair to the prefix. Zero residual contributes $|\R_M|N_{k-2}^M(A,B)$. The preceding closed-triple estimate and two-pair estimates start the induction at $k=3$; $k=4$ uses the uniform $O(M^2\log M)$ two-pair bound for the last term. This proves the lemma.
+
+\newpage
+\section{From paths to every graph}
+\paragraph{Bridgeless graphs.} Begin with a cycle of length $k\ge3$, and a visited set $W$ consisting of its vertices. Any component of $G-W$ has at least two edges to $W$ (otherwise the sole one is a bridge). Join their endpoints by a simple internal path: the resulting open ear has length $\ell\ge2$, or closed ear has length $\ell\ge3$. Each adds $\ell-1$ vertices. Iterate to get a spanning subgraph.
+
+Consider pairs of injective placements with identical edge lengths. The first anchor has $n^2$ possible pairs of positions; the cycle displacements contribute $O(n^{k-1})$ by the closed-path lemma. At each ear the old endpoints are fixed, so its new vertices contribute $O(n^{\ell-1})$. For open ears of length two, injectivity excludes the exceptional zero-zero endpoint case. Thus the total equal-label energy is $O(n^{v+1})$. There are $\Theta(n^v)$ injective placements, so Cauchy--Schwarz on the fibers gives $\Omega(n^{v-1})$ distinct labels. Anchoring one vertex and counting relative integer coordinates gives the matching upper bound. A singleton is trivial.
+
+\paragraph{All connected graphs.} Removing $b$ bridges leaves $b+1$ bridgeless components $H_i$, with $v_i$ vertices, and contraction produces a tree. The internal labels contribute $O(n^{v_i-1})$ per component. Each bridge squared length is zero or a sum of two integer squares not exceeding $2(m-1)^2$. By the classical Landau--Ramanujan theorem this gives $O(n/\sqrt{\log n})$ choices per bridge \cite{MR}. Since $\sum_i(v_i-1)=v-b-1$, the product gives the upper bound.
+
+For the lower bound, take a smaller square grid of side $\lfloor m/[10(b+2)]\rfloor$. Choose arbitrary internal label vectors and representatives on this smaller grid for every component. Independently choose each bridge label as a positive sum of two squares no larger than the smaller side minus one, squared. Translate the root component to the center of $P_m$; along each tree edge, translate the child so its incoming endpoint is displaced from the parent endpoint by an integer vector having the chosen bridge norm. Total coordinate deviation is bounded by $(2b+1)$ times the smaller side, less than $m/4$. All positions fit inside the original grid. Choices of label vectors are recovered by their own labeled edge coordinates, so no collisions reduce this product count. The bridgeless lower bound and Landau--Ramanujan supply the matching order.
+
+\medskip
+\noindent\textbf{Consequences.} Exactly bridges cause logarithmic losses on square grids. Cycles and all other fixed bridgeless graphs have $\Theta(n^{v-1})$ distinct tuples. The minimum-degree condition in the source conjecture does not imply bridge-freeness; its stated universal lower bound is therefore false. The general question for arbitrary planar point sets is still open.
+
+\paragraph{Audit and reproducibility.} The repository contains the detailed proof, a genuinely different pinned-difference dyadic proof, independent audit receipts, and small exact integer diagnostics. Classical arithmetic counting and the source rigidity results are credited. The possible neighboring WRS papers P008275 and P008271 have not been checked in full; priority remains provisional. \href{https://github.com/blakestone-x/math/tree/bb98f297238d3cfef82766d2ab25ebf6dff7b540/Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228}{Repository proof and audit material.}
+
+\begin{thebibliography}{9}\small
+\bibitem{D} S. Dewar, N. Frankl, D. Mansfield, A. Nixon, J. Passant and A. Warren, \emph{Generalised Erd\H os distance theory on graphs}, arXiv:\href{https://arxiv.org/abs/2505.06590}{2505.06590}, Conjecture 6.6 and Section 5.1.
+\bibitem{MR} P. Moree and H. J. J. te Riele, \emph{Principal forms $X^2+nY^2$ representing many integers}, Eq.~(1), \href{https://pure.mpg.de/rest/items/item_3122284_3/component/file_3122285/content}{author manuscript}; classical Landau--Ramanujan asymptotics.
+\end{thebibliography}
+\end{document}

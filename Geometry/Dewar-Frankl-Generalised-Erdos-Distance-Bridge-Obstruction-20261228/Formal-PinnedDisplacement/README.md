@@ -1,0 +1,5 @@
+# Actual finite pinned-displacement arithmetic in Lean
+
+`full_unequal_two_pair_bound` checks the explicit dyadic min-sum bound on actual integer two-pair configurations with unequal endpoint squared norms. Primitive direction extraction by Bézout and gcd, determinant independence, both finite injections, dyadic cover, diagonal count and `nonzero_second_bound` circle-line count are all included. No formalization claim for the asymptotic evaluation of the sum, triangle Gaussian-lattice argument, higher convolutions, ear decomposition or full all-graph result.
+
+Pinned Lean 4.30.0-rc1 and Mathlib; author and fresh independent local replay both EXIT0. 56 printed axioms per source and standalone importer, standard or fewer only; no placeholders or custom axioms. Public clean-checkout CI not yet demonstrated. Set `PINNED_DISPLACEMENT_DEPS` and `LEAN_BIN` per build script. [Proof](PinnedDisplacement.lean) · [Check](Check.lean) · [Replay](replay.log) · [Full prose theorem](../Every-Fixed-Graph-Exact-Square-Grid-Law.md).
