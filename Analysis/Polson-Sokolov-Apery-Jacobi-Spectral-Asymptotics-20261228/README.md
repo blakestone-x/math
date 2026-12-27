@@ -5,3 +5,5 @@
 [Proof](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md)
 
 Subsequent [quantitative small-k error companion](SmallK/) independently audited. Closed spectral formula remains a further question.
+
+[Explicit entire transcendental spectral connection equation and residues](Connection-Equation/) independently audited; addresses the source's allowed equation alternative, not elementary roots. All concrete OP30.1 clauses now have internally audited answers (Weyl prior-derived).

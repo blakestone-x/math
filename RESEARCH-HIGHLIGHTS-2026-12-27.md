@@ -4,6 +4,8 @@
 
 ## Selected high-value results for review
 
+**New:** [Explicit entire Apéry spectral connection equation and weight residues](Analysis/Polson-Sokolov-Apery-Jacobi-Spectral-Asymptotics-20261228/Connection-Equation/) completes the concrete OP30.1 clauses with earlier small/large-index companions; [Beukers Laguerre non-P-recursiveness, exact tensor Legendre coefficients and sharp ideal control variance](Analysis/Polson-Sokolov-Beukers-Laguerre-Legendre-Expansions-20261228/) addresses OP30.3 precisely. Two internal cold audits each; priority provisional; classical λ=0 and diagonal identities credited.
+
 **New:** [Actual Sachs packing/characteristic zero-factor theorem in Lean](Number-Theory/BarySoroker-Garzoni-Sodin-Generic-AllGraph-Galois-20261228/SachsRank-Lean/) (21 local axiom reports twice; full monodromy remains prose); [positive ζ(4) Jacobi spectral Thorin law](Probability/Polson-Sokolov-Zeta4-Positive-Jacobi-Thorin-20261228/), a classical-contraction-derived answer to the ζ(4) branch of OP30.5, higher-order branch open.
 
 **New:** [Both negative answers to Apéry GGC HCM and van Dantzig OP30.4](Probability/Polson-Sokolov-Apery-GGC-HCM-VanDantzig-20261228/) (discrete Dirichlet mean interior Stieltjes singularities and strict moment obstruction), plus [certified small-index Apéry spectral perturbation error bounds](Analysis/Polson-Sokolov-Apery-Jacobi-Spectral-Asymptotics-20261228/SmallK/) for OP30.1. Dual internal audits; classical identities credited, priority provisional.
