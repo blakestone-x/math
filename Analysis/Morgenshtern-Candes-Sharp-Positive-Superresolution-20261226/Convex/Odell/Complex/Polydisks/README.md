@@ -2,6 +2,8 @@
 
 **27 December 2026 · proposed proofs for specialist evaluation**
 
+**27 December 2026** · [Quasianalyticity and exact representations of Euclidean balls](Balls/README.md) · [11-page manuscript](Balls/paper.pdf) · [Independent construction and reviews](Balls/reviews) · [Numerical implications in Lean](Balls/formal/README.md)
+
 [14-page paper](paper.pdf) · [Editable source](paper.tex) · [Verification and handoff](HANDOFF.md) · [Internal reviews](reviews) · [Earlier contact bounds and infinite models](../README.md)
 
 Imagine a description of the ordinary Euclidean ball in two complex coordinates by adjoining finitely many auxiliary complex coordinates, imposing complex linear equations, and requiring that each new coordinate have absolute value at most one. The paper proves that such a description is impossible, even if one can choose arbitrarily many auxiliary coordinates. With a sequence of coordinates tending to zero one can recover every length as an infimum. **For every such model the infimum is missed at every nonzero vector.**

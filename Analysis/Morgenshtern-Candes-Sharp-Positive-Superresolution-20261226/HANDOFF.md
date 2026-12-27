@@ -1,5 +1,7 @@
 # Research checkpoint · 26 December 2026
 
+**27 December 2026** · [Quasianalyticity and exact representations of Euclidean balls](Convex/Odell/Complex/Polydisks/Balls/README.md) · [11-page manuscript](Convex/Odell/Complex/Polydisks/Balls/paper.pdf) · [Independent construction and reviews](Convex/Odell/Complex/Polydisks/Balls/reviews) · [Numerical implications in Lean](Convex/Odell/Complex/Polydisks/Balls/formal/README.md)
+
 **27 December 2026** · [Odd-degree obstruction and nonattainment](Convex/Odell/Complex/Polydisks/README.md) · [Paper](Convex/Odell/Complex/Polydisks/paper.pdf) · [Bochner spaces and absolute sums](Convex/Odell/Complex/Cycles/README.md) · [Complexity of fixed ordinal models](Convex/Odell/Complex/faces-fixed.tex)
 
 **27 December 2026** · [Gaussian width and sharp entropy thresholds for Whitney extension](Moments/Rio/Whitney/README.md) · [44-page paper](Moments/Rio/Whitney/paper.pdf) · [Arbitrary-rank normal tensors and Banach-valued jets](Moments/Rio/Whitney/normal.tex)

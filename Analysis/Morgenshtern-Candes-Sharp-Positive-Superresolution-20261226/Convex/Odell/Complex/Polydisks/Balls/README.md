@@ -1,0 +1,27 @@
+# Quasianalyticity and exact representations of Euclidean balls
+
+**27 December 2026 · proposed theorem for independent evaluation**
+
+[11-page manuscript](paper.pdf) · [Editable source](paper.tex) · [Research handoff](HANDOFF.md) · [Second construction](reviews/universal-plane-blind.md) · [Partial Lean verification](formal/README.md) · [Scalar predecessor](../README.md)
+
+## The geometric question
+
+Can you describe a high-dimensional Euclidean ball by taking a product of smaller balls, cutting it by linear equations through the center and projecting linearly? Require the result exactly. The answer depends sharply on how smooth the smaller balls are in the sense of bounds on derivatives of every order.
+
+**Analytic balls cannot do it.** Even a product of a million ordinary three-dimensional balls cannot produce a four-dimensional Euclidean ball this way. More generally, for a finite model in the same quasianalytic class, every factor of dimension below the target dimension can be deleted simultaneously. This holds for a general target as long as its norm or dual norm has the same regularity.
+
+**One fixed smooth plane can do it in every finite dimension.** Its boundary can have positive curvature and the norm can be as close to Euclidean through two derivatives as desired. Both the norm and its dual can satisfy every Gevrey order above one at the same time. The construction uses at most \(C^n\) factors in dimension \(n\). It works for real spaces and for complex spaces with complex linear equations.
+
+## The exact threshold
+
+For a positive logarithmically convex weight \(m\), bound derivatives divided by their multi-index factorials on compact subsets off zero by \(AB^k m_k\) at order \(k\). The three conditions of Theorem 1 are equivalent.
+
+1. \(\sum_{k\ge0}m_k/((k+1)m_{k+1})<\infty\). This is nonquasianalyticity by the classical Denjoy–Carleman theorem.
+2. One plane with norm and dual norm in the class produces every finite Euclidean dimension by taking finite maximum products and isometric subquotients.
+3. At least one Euclidean ball of dimension at least two is obtainable from finitely many factors of strictly smaller dimensions, each with norm or dual norm in the class.
+
+A quasianalytic function is determined locally by all its derivatives at a point. For the obstruction, a supporting measurement forces a unique tuple of points of smaller spheres, up to simultaneous rotation. The first smooth center of a resolution that meets this tuple would have to map onto the target space of lines with odd degree at a regular value. Deforming that map into a smaller space of lines rules this out. [Degree argument](resolution.tex) · [Application and nonattainment](certificates.tex)
+
+For the construction, a tiny parabolic portion of the plane's ball charges exactly a sum of squares. Linear constraints let large coordinates leave that portion while preserving equality on a neighborhood of the selected direction. Finitely many rotations suffice. [Explicit construction](construction.tex) · [Simultaneous classes](simultaneous.tex) · [Real proof and scope relative to cone lifts](discussion.tex)
+
+These results concern fixed-radius balls and homogeneous linear equations. Usual second-order cone lifts permit variable radii. [Internal reviews](reviews) and [exact checks](checks.txt) accompany the proofs. Specialist review and worldwide priority remain open.
