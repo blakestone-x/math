@@ -12,6 +12,8 @@
 
 **New sharp PDE classification:** [Exact all-p commutator interval on every planar polygon, including holes](Analysis/TerElst-Ouhabaz-Polygon-DtN-Exact-Sharp-Commutator-Interval-20261228/), determined by the most reentrant angle; every nonconstant Lipschitz multiplier fails at and outside both endpoints. Dual cold; stronger companion to Problem3, classical kernel/commutator prior credited.
 
+**New exact heat-model spectral classification:** [Dual-phase-lag coupled modal evolution, sharp spectral Gevrey loss and singular lag crossover](Analysis/Chirita-Ciarletta-Tibullo-Dual-Phase-Lag-Exact-Modal-Gevrey-Crossover-20261228/), prior qualitative instability/stability explicitly credited; dual cold, specified norm and no hardware validation.
+
 **New named Diophantine follow-up:** [Das–Simmons matrix Baker Q4.1 all three universal assertions false, exact ordinary extremality PI dichotomy](Number-Theory/Das-Simmons-Matrix-Baker-Question4-1-Ordinary-Extremality-PI-Dichotomy-20261228/), four-word separation from multiplicative extremality. Classical AL, Amitsur and ABRS credited, dual cold; original theorem not contradicted.
 
 **New exact curvature dimension dichotomy:** [All nonspecial mixed-power Euclidean SPD metrics](Geometry/Thanwerdas-Pennec-Mixed-Power-Euclidean-Curvature-Dimension-Dichotomy-20261228/), nonpositive in matrix dimension 2, both signs unbounded in dimension ≥3; source Fig2 numerical prediction resolved, dual cold and exact prior credited.
