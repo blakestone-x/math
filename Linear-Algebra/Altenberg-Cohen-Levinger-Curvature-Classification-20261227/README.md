@@ -1,0 +1,5 @@
+# Exact curvature classification of Levinger's spectral-radius homotopy
+
+Candidate full classification of nonnegative 3×3 matrices: constant case, strictly concave case, or at most one concavity switch on each half, with an exact scalar endpoint criterion. Every interior switch location is realizable with a strictly positive matrix, so there is no uniform midpoint concavity interval. In higher dimension [a separate construction](arbitrary-many.md) realizes arbitrarily many alternating curvature intervals near prescribed locations in strictly positive rational matrices; a finite algebraic sign-decision/bound accompanies it. Source [Altenberg–Cohen](https://arxiv.org/pdf/2007.02618) Fiedler midpoint, Bapat, Thm11, Prop1 direct sum and perturbation prior explicitly credited. No general exact maximum switch count or full arbitrary-d classification.
+
+[Proof](paper.md) · [Audit A](audit-a.md) · [Audit B](audit-b.md) · [many-switch audit A](many-audit-a.md) · [many-switch audit B](many-audit-b.md). Two independent internal mathematical/source audits passed for each; priority provisional.
