@@ -1,5 +1,7 @@
 # Research continuation · 27 December 2026
 
+**27 December 2026** · [Real polynomial domination on JB*-triples](Powers/Domination/real-triples.tex) includes operator spaces. [Positive contractions](Powers/Domination/real-positive.tex) and [bounded Walsh degree](Powers/Domination/real-walsh.tex) admit the quadratic order. Two obstructions explain the limits of the [last derivative estimate](Powers/Domination/real-barrier.tex) and the [matching formula](Powers/Domination/real-walsh.tex). [Paper](Powers/Domination/paper.pdf) · [Open questions](Powers/Domination/HANDOFF.md)
+
 **27 December 2026** · [Real polynomial domination](Powers/Domination/real-near.tex) gives a quadratic upper bound up to a squared logarithm, with a [quadratic lower bound](Powers/Domination/real.tex). [Noncommuting rotations](Powers/Domination/Constants/odometer-sparse.tex) attain the Little Grothendieck endpoint for the whole twisted test family. The general endpoint is open here.
 
 **27 December 2026** · [An inherited L₁ example](Powers/rs-Lone-strong.tex) has the Daugavet property with strongly exposed points in every ordinary and symmetric injective power of degree at least two. The [paper](Powers/paper.pdf#page=50) also gives failures for both iterated natural symmetric associates. [Audit](Powers/reviews/rs-iterated-analysis.md).

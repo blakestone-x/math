@@ -121,3 +121,83 @@ for n in range(2, 8):
         assert max(abs(sum(x*y for x, y in zip(signs, col)))
                    for col in zip(*stars)) <= 2
 print("Signed-star diagonal formula and all signed sums passed for degrees 2 to 7")
+
+# Order 3 in the real selector construction. Here alpha=1/2.
+# Q(t)=(3-t)/2, D(t)=(1-t/4)(1-t). The bound holds on [0,4].
+def scale(a, t):
+    return add(Z, a, t)
+
+
+def total(items):
+    result = Z
+    for item in items:
+        result = add(result, item)
+    return result
+
+
+def selector(a):
+    q = add(scale(I, F(3, 2)), a, F(-1, 2))
+    r = mul(add(I, a, F(-1, 4)), add(I, a, -1))
+    diff = add(add(I, mul(r, r), -1), mul(a, mul(q, q)), -1)
+    assert psd(diff)
+    return q, r
+
+
+def rotation(x, y, z):
+    return ((F(x, z), F(-y, z)), (F(y, z), F(x, z)))
+
+
+def bands(left, right, first, second):
+    return tuple(mul(mul(left, a), tr(right)) for a in
+                 [((first, 0), (0, 0)), ((0, 0), (0, second))])
+
+
+u, v = rotation(3, 4, 5), rotation(5, 12, 13)
+data = [bands(I, u, Q, F(1, 3)), bands(u, v, F(3, 4), F(1, 4)),
+        bands(v, I, F(4, 5), F(1, 6)), bands(tr(v), tr(u), Q, F(1, 8))]
+
+
+def support(x):
+    a = mul(x, tr(x))
+    return scale(a, 1/(a[0][0]+a[1][1]))
+
+
+def row(indices, right=False):
+    rem = I
+    terms = {}
+    for j in range(3):
+        blocks = {(i, k): support(tr(x) if right else x)
+                  for i in indices for k, x in enumerate(data[i])
+                  if (2 if k and i > 0 else k) == j}
+        a = total(blocks.values())
+        q, r = selector(a)
+        for key, p in blocks.items():
+            terms[key] = mul(mul(rem, q), p)
+        rem = mul(rem, r)
+        mass = total(mul(t, tr(t)) for t in terms.values())
+        assert psd(add(add(I, mass, -1), mul(rem, tr(rem)), -1))
+    return terms
+
+for mask in range(16):
+    indices = [i for i in range(4) if mask & (1 << i)]
+    left, right = row(indices), row(indices, True)
+    x = total(mul(mul(t, data[i][k]), tr(right[i, k]))
+              for (i, k), t in left.items())
+    assert psd(add(I, mul(x, tr(x)), -1))
+    if len(indices) == 1:
+        assert x == total(data[indices[0]])
+    # The positive interval selector uses the same Q but acts on whole inputs.
+    positives = [total(mul(y, tr(y)) for y in data[i]) for i in indices]
+    b = total(positives)
+    q, _ = selector(b)
+    pieces = []
+    for a in positives:
+        mat, _ = selector(a)
+        (r, s), (t, w) = mat
+        inv = scale(((w, -s), (-t, r)), 1/(r*w-s*t))
+        pieces.append(mul(inv, mul(a, inv)))
+    z = mul(q, mul(total(pieces), q))
+    assert psd(z) and psd(add(I, z, -1))
+    if len(indices) == 1:
+        assert z == b
+print("All 16 activation patterns passed for the real rows and positive interval")
