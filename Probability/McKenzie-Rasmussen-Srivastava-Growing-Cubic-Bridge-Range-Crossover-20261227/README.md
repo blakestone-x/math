@@ -6,3 +6,6 @@
 - [Exact order companion](matching.md), [audit A](matching-audit-a.md), [audit B](matching-audit-b.md).
 
 The exact frozen proof texts retain pre-audit labels; read the linked receipts for subsequent verification. Earlier SSV irregular graphs and open-walk block estimate are credited. The latter is applied at the exact block length stated and proved in Lemma 3.3; no shorter-time claim is used. Prior search remains provisional.
+
+
+[Actual cubic construction and trial-energy bounds in Lean](Formal/README.md): fresh pinned replay passed, 34 standard-only theorem checks. Full probabilistic range theorem remains in audited prose.

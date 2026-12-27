@@ -1,0 +1,5 @@
+# Descendant-leaf protection in random recursive trees
+
+**Status:** independently audited precise factorial-tail expansion and growing-rank extreme-value law, Poisson critical window and two-point concentration. [Holmgren–Janson](https://arxiv.org/pdf/1601.03691) §10.2 supplies the original exact recursive equation and [their earlier fringe theorem](https://arxiv.org/pdf/1406.6883) supplies growing-fringe Poisson approximation. Recent [Stepanyants–Krapivsky–Hartle–Krioukov](https://arxiv.org/pdf/2608.04303) studies **undirected** closest degree-one leaf, not rooted descendant-leaf protection. Their maximum coefficient 1/2 is therefore not contradicted; credit shared recurrence and bounds in the required prior addendum. The ANALCO 2019 paper's full text was inaccessible; novelty provisional.
+
+[Proof](paper.md) · [Audit A](audit-a.md) · [Audit B](audit-b.md) · [Direct prior distinction](prior-addendum.md). Mathematical text matches audited original SHA256 35d97cbfc92399700e1b245f22a2661e9241181bd353b4cf6244b748888849f1 except three repaired display-escape control characters and matching LaTeX delimiters. Not externally peer-reviewed.
