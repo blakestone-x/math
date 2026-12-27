@@ -12,6 +12,8 @@
 
 **New sharp PDE classification:** [Exact all-p commutator interval on every planar polygon, including holes](Analysis/TerElst-Ouhabaz-Polygon-DtN-Exact-Sharp-Commutator-Interval-20261228/), determined by the most reentrant angle; every nonconstant Lipschitz multiplier fails at and outside both endpoints. Dual cold; stronger companion to Problem3, classical kernel/commutator prior credited.
 
+**New named stochastic-process asymptotic:** [Exact high-degree weak contact/SIS threshold λ₁(q)=1/q+1/(3q³)+O(q⁻⁴)](Probability/Cantwell-Moore-SIS-Regular-Tree-Exact-High-Degree-Cubic-Threshold-20261228/) for (q+1)-regular trees. Source PRE2026 Eq34 conjectured order and questioned 1/4; exact coefficient from integrated wedge hierarchy. Two independent audits, earlier sharpness/count/bracket and finite-network connection credited; priority provisional.
+
 **New exact quantum-model theorem:** [Weak-diagonal macroscopic Aubry–André spectral band and uniform-in-time single-site confinement](Mathematical-Physics/Zhan-Tian-He-Shi-Zhang-Macroscopic-Aubry-Andre-Weak-Diagonal-Exact-Confinement-20261228/), deterministic arbitrary weak diagonal proof, source numerical mechanisms credited, dual cold. No broader topology or physical validation.
 
 **New broad combinatorial game theorem:** [Held-pass arbitrary finite background: all fixed SG levels, complete axis rows, pass parity and exact eventual equal-pair cancellation](Combinatorial-Games/Morrison-Friedman-Landsberg-Nim-With-Pass-All-Grundy-Levels-Finite-Background-20261228/), dual cold and exact 148,689 +223,604 checks; classical FSM methodology credited, no unrestricted Gale formula claim.
