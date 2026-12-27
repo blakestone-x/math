@@ -2,6 +2,12 @@
 
 Candidate manuscript, 2026-12-27. For independent adversarial mathematical and prior review; no external priority or acceptance claimed.
 
+## Priority update — 27 December 2026
+
+Yana Teplitskaya's [research page](https://sites.google.com/view/yanateplitskaya/) links a [21 December 2026 problem tracker](https://drive.google.com/file/d/1QTI-BI3XU22k-XIz76aQlgyKQ9kwvEu4/view?usp=sharing). The tracker was directly read on 27 December 2026. Its Question 2.2 row already reports a proposed affirmative result in R^d, with exceptional-set Hausdorff dimension at most dn−1, explicitly marked **Proposed**. The tracker defines Proposed as a draft proof that covers the listed case, and notes that AI-assisted proofs remain in need of independent verification.
+
+This earlier public tracker predates the present packet. We accordingly treat the main generic-uniqueness and global exceptional-dimension upper bound here as an **independent reconstruction of an already proposed result**, not a first solution or priority claim. The extracted Q2.2 row does not include an author name or accessible proof text; the relationship between methods and the extent of overlap with the stronger local equal-length result remain unverified. The two mathematical audits remain evidence of internal checking of this manuscript, not validation of the earlier draft or external acceptance. This update supersedes the initial negative prior-search statement. No mathematical proof has been changed.
+
 ## 1. Original open question, exact scope, and primary prior
 
 Yana Teplitskaya, *Open problems on Steiner trees and maximal distance minimizers*, arXiv:2511.18217 (Nov 2025), direct https://arxiv.org/pdf/2511.18217, physical p3 Question 2.2: asks whether a solution to the Steiner tree problem is unique for a general input, after noting the prior positive finite planar answer and that the planar exceptional set has Hausdorff dimension at most 2n−1. We give the all-dimensional finite Euclidean result, and indeed prove the stronger analogous separation of lengths of distinct locally minimal trees. We do **not** assert pointwise uniqueness for every configuration (e.g. square), nor rule out codirected trees at exceptional configurations, the distinct Question 2.1 in this survey.
