@@ -2,6 +2,8 @@
 
 **26 December 2026 · proposed proofs for evaluation**
 
+**27 December 2026** · [Positive isometries and the power set algebra](Convex/Odell/Complex/Positive/README.md) · [Negative answers to Rondoš–Sobota 4.6 and Brech–Koszmider](Convex/Odell/Complex/Positive/paper.pdf) · [Complete Lean example for 4.6](Convex/Odell/Complex/Positive/formal/README.md) · [Independent checks](Convex/Odell/Complex/Positive/reviews)
+
 **27 December 2026** · [Subexponential exact representations of Euclidean balls](Convex/Odell/Complex/Polydisks/Balls/Compression/README.md) · [Real and complex proofs](Convex/Odell/Complex/Polydisks/Balls/Compression/paper.pdf) · [Nine supporting lemmas in Lean](Convex/Odell/Complex/Polydisks/Balls/Compression/formal/README.md) · [Obstruction to fixed recursive sums and correction](Convex/Odell/Complex/Polydisks/Balls/HANDOFF.md)
 
 **27 December 2026** · [All higher orders](Moments/Rio/Whitney/tangent-all.tex) · [Independent derivative audit](Moments/Rio/Whitney/reviews/tangent-all-review.md) · [Conditional Gaussian smoothing for unrestricted scalar Whitney jets](Moments/Rio/Whitney/tangent-smoothed.tex) · [Two covering scales](Moments/Rio/Whitney/tangent-coarse.tex) · [Fixed ordinal models in the smooth topology](Convex/Odell/Complex/faces-height-three.tex) · [New bounds and audits](Convex/Odell/Complex/HANDOFF.md)

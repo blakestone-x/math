@@ -2,6 +2,8 @@
 
 **27 December 2026 · proposed proofs for review**
 
+**27 December 2026** · [Positive isometries and the power set algebra](Positive/README.md) · [Negative answers to Rondoš–Sobota 4.6 and Brech–Koszmider](Positive/paper.pdf) · [Complete Lean example for 4.6](Positive/formal/README.md) · [Independent checks](Positive/reviews)
+
 **27 December 2026** · [Subexponential exact representations of Euclidean balls](Polydisks/Balls/Compression/README.md) · [Real and complex proofs](Polydisks/Balls/Compression/paper.pdf) · [Nine supporting lemmas in Lean](Polydisks/Balls/Compression/formal/README.md) · [Obstruction to fixed recursive sums and correction](Polydisks/Balls/HANDOFF.md)
 
 **27 December 2026** · [Quasianalyticity and exact representations of Euclidean balls](Polydisks/Balls/README.md) · [18-page manuscript](Polydisks/Balls/paper.pdf) · [Independent construction and reviews](Polydisks/Balls/reviews) · [Numerical implications in Lean](Polydisks/Balls/formal/README.md)

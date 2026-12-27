@@ -1,0 +1,13 @@
+# Pointwise chains and positive embeddings
+
+**27 December 2026 · proposed solutions, with a formal counterexample to Question 4.6**
+
+[Manuscript](paper.pdf) · [Source](paper.tex) · [Complete Lean example](formal/README.md) · [Independent reports](reviews) · [Research handoff](HANDOFF.md) · [Related subquotient work](../README.md)
+
+What can be lost when one asks a linear embedding to preserve nonnegativity? Even if the original embedding preserves every distance, every positive operator between the same two spaces can have separable range while the domain is nonseparable.
+
+* **Rondoš and Sobota, [Question 4.6](https://arxiv.org/pdf/2408.08016v2#page=17).** Take the continuous real functions on the first uncountable ordinal interval and evaluate against all signed measures of norm at most one. The map is a linear isometry. The images of the ordinal cuts under any positive operator must form a norm-separable family. They and the constant generate a dense linear subspace. A second example using all decreasing cuts of the real line has a [Lean proof](formal/Answer.lean).
+* **General obstruction.** On every symmetric compact convex set in a locally convex space, even with bounded asymmetry, all pointwise ordered families of continuous functions are norm separable. A countable cover gives finite length bounds within each class at each prescribed separation. This forces every regular operator from C(L) into such a space to have separable range whenever L is a closed subspace of a countable product of compact lines.
+* **Brech and Koszmider, [introduction, p. 3](https://arxiv.org/pdf/1505.04776v1#page=3).** A [binary construction](zero.tex) gives a separable zero-dimensional compact Z with a norm-one complemented isometric copy of the bounded sequences in C(Z), yet no copy of the power set algebra of the integers in the clopens. In fact the clopens are a countable union of families of pairwise incomparable sets. Every regular operator from the bounded sequences into C(Z) is [weakly compact with separable range](weakcompact.tex). More generally any infinite-dimensional Banach space embeds isometrically in such a C(Z) with the chain bounds and weight equal to its density. Separability of Z here is asserted for the bounded-sequences example.
+
+The two reviewers worked independently on the original obstruction before reading the short proof. See [ordinal variation](reviews/rs-ordinal-note.md), [matching finite-dimensional data](reviews/rs-blind-analysis.md), [first audit](reviews/rs-ramsey-audit.md) and [second audit with priority search](reviews/rs-ramsey-review.md). These are internal research checks. External assessment of originality and significance remains open.
