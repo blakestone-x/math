@@ -1,5 +1,11 @@
 # Generalized Erdős distances and the role of bridges
 
+## Three bridges in series · 27 December 2026
+
+[Conditional argument and checks](hinge-transfer/next/README.md) · [Three-edge path](hinge-transfer/next/pathmarks.md) · [Intervening blocks](hinge-transfer/next/three.md) · [Further inverse consequences](hinge-transfer/next/inverse.md)
+
+For any fixed connected graph whose bridgeless components form a path joined by three bridges, the proposed lower bound on arbitrary planar sets is $n^{v-1}/\log(2n)^{3/2}$ up to a graph-dependent factor. The proof also gives a second route to the [parallel two-bridge result](separated-bridges/two-bridges.md). Both rows are conditional on intermediate estimates from Price v1 and their adaptations. The three-arm star and the general pinned problem remain outside this argument.
+
 ## A proposed sharp bound for hinges · 27 December 2026
 
 [Proof map and status](hinge-transfer/README.md) · [Direct incidence theorem](hinge-transfer/hinges.pdf) · [Conditional iteration](hinge-transfer/iteration.md) · [Pins anywhere in the plane](hinge-transfer/exterior.md) · [Checks](hinge-transfer/verification.md)

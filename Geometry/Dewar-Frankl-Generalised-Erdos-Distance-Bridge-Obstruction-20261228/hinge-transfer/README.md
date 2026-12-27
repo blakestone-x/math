@@ -1,5 +1,7 @@
 # How many different pairs of lengths can meet at one point?
 
+**Follow-up.** [Three bridges in series and two with arbitrary attachments](next/README.md) extends the conditional argument to a path of three bridges with intervening bridgeless components. It also gives a second route for two bridges, including separate middle attachment vertices, and records which further inputs yield bounds on the entire set.
+
 **27 December 2026 · AI-assisted research drafts for independent review**
 
 Let $P$ be $n\ge3$ distinct points in the Euclidean plane, $L=\log(2n)$, and write
