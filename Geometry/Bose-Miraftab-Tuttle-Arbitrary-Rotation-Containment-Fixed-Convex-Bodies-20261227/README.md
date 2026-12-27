@@ -15,3 +15,6 @@ Exact pair isolation negates a universal positive additional-point guarantee for
 
 
 [Actual ellipse pair-isolation Lean theorem](Formal-Ellipse/README.md) independently replayed: 25 standard-only checks, including exact contacts and actual topological boundary. This does not formalize the general analytic or infinite-VC results.
+
+
+[Actual rotation-only coding/shattering Lean theorem](Formal-Rotation/README.md) independently replayed: 50 standard-only checks, including explicit smooth realization, frontier and signed-curvature bound; final geometric convexity bridge remains prose.

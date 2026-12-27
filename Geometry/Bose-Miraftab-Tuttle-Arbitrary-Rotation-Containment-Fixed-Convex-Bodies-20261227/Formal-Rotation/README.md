@@ -1,0 +1,5 @@
+# Lean 4 actual rotation-only shattering and positive signed curvature
+
+Fresh independently replayed pinned build passed 50 distinct theorem checks, 100 axiom reports across module and importer, standard axioms only, no warnings/errors or sorryAx/new axioms observed. The formal code verifies all-level closed angular coding, smooth exact contact realization, one fixed centrally symmetric filled radial body, exact shattering of each finite sample size by actual rotations, selected points on the actual Mathlib frontier, C²-small radial scaling and explicit positive signed curvature bound. The standard geometric step from a simple closed positive-curvature radial curve to a convex body and arbitrary C∞-neighborhood approximation remain in the mathematical text and are not formalized. No full analytic-body classification formal claim.
+
+Reproduce with Lean 4.30.0-rc1 and precompiled pinned package directories in build.sh, set ROTATION_CONTACT_DEPS and LEAN_BIN, run bash build.sh. AXIOMS.txt gives the exact declarations.
