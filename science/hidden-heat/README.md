@@ -1,5 +1,13 @@
 # Peak temperature from boundary observations
 
+## Finite designs and small-contrast limits · 27 December 2026
+
+[Illustrated overview](finite-designs/overview/Heat-and-hot-spots.pdf) · [Technical index and verification](finite-designs/README.md) · AI-assisted proposed proofs, pending external review
+
+- A [rectangular bridge](finite-designs/bridge/README.md) raises the peak by over 20% while the mean falls by over 10%. A [surface square](finite-designs/bridge/window.md) certifies a finite reading with losses and errors. [Two-material alternative](finite-designs/two-material/README.md) · [Single insert in a uniform plate](finite-designs/plate/README.md).
+- [Six layers](finite-designs/slabs/README.md) hide an 11.48% peak gap in the complete summed response. [Coated contacts](finite-designs/slabs/contacts.md) · [Minimum counts and four-piece optimum](finite-designs/slabs/four.md).
+- For a fully cooled ball, the best small-contrast gain is [exponentially small for scalar conductivity](finite-designs/ball/upper.md) and [cubic for directional conductivity](finite-designs/ball/tensors.md).
+
 **Research drafts · 27 December 2026.** These are proposed proofs with AI-assisted review and reproducible checks. No formal verification, external peer review or claim of priority. All quantities describe ideal linear models.
 
 ## Results for continuous materials

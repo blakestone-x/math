@@ -1,5 +1,7 @@
 # Mathematical research — Blake Stone
 
+**[Hot spots in finite designs](science/hidden-heat/finite-designs/overview/Heat-and-hot-spots.pdf) · 27 December 2026** — A conducting bridge changes 3/512 of a plate, raises peak temperature rise by 20.5–22% and lowers the mean by over 10% under fixed bottom cooling. [Surface reading](science/hidden-heat/finite-designs/bridge/window.md) · [Six layers with identical summed currents](science/hidden-heat/finite-designs/slabs/README.md) · [Exponential versus cubic on a ball](science/hidden-heat/finite-designs/README.md). Proposed proofs and rational checks, pending external review.
+
 **[When better conduction raises the peak](science/hidden-heat/geometric-bounds/Conduction-and-peak.pdf) · 27 December 2026** — Proposed sign reversal on convex bodies and a sharp spatial scale on the ball. [Identical shell measurements, different peaks](science/hidden-heat/shell/README.md) · [Thin contacts](science/hidden-heat/thin-domains/README.md) · [Unmarked vibrations at odd prime powers](science/periodic-chains/phase-recovery/README.md).
 
 **[Hidden heat, vibration and rigidity · 27 December](science/observability-20261227/README.md)** — Proposed proofs and reproducible checks. [Degree-three networks with identical responses and different peaks](science/hidden-heat/README.md) · [Unmarked periodic chains](science/periodic-chains/README.md) · [Sphere rigidity](Geometry/Hard-Sphere-Rigidity-20261227/README.md) · [Fragile sensor placement](Graph-Theory/Fragile-Power-Domination-20261227/README.md).

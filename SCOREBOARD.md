@@ -1,5 +1,11 @@
 # Proof fleet scoreboard
 
+## Heat conduction in finite designs · 27 December 2026
+
+- [Rectangular bridge](science/hidden-heat/finite-designs/bridge/README.md) — Peak rise up 20.5–22%, mean down over 10% with isothermal bottom cooling. A [1 mm square on the surface](science/hidden-heat/finite-designs/bridge/window.md) gains over 1.27 K at the stated scale with finite cooling and the specified combined errors. [Two materials at contrast 20](science/hidden-heat/finite-designs/two-material/README.md) give over 5.37% peak gain. [A uniform two-lobed plate](science/hidden-heat/finite-designs/plate/README.md) admits one insert that works at every contrast above one.
+- [Six equal-optical pieces](science/hidden-heat/finite-designs/slabs/README.md) — Exact coincidence of summed currents under all common drives, peak ratio 233/209, a separating steady end signal and [finite contacts](science/hidden-heat/finite-designs/slabs/contacts.md). [Sharp four-piece optimum](science/hidden-heat/finite-designs/slabs/four.md) if end labels can change.
+- [Fully cooled unit ball](science/hidden-heat/finite-designs/ball/upper.md) — Log of reciprocal maximal scalar gain of order $1/\varepsilon$ even allowing measurable materials, with a [smooth lower example](science/hidden-heat/finite-designs/ball/lower.md). [Directional conductivity](science/hidden-heat/finite-designs/ball/tensors.md) gives cubic order. [Overview and verification](science/hidden-heat/finite-designs/README.md). Proposed proofs and computer-assisted bounds. No experimental or formal validation.
+
 ## Continuum heat and unmarked vibration · 27 December 2026
 
 - [Peak versus mean](science/hidden-heat/geometric-bounds/local-increase.md) — A local increase in conductivity can raise the peak and lower the mean, at arbitrarily small contrast on any bounded convex body in dimension at least two. For conductivities in $[1,1+\varepsilon]$ on the unit ball, the proposed threshold for the logarithm of the gradient bound is of order $1/\varepsilon$. The effect can be very small. [Separate large-contrast cube construction](science/hidden-heat/geometric-bounds/continuum.md).
