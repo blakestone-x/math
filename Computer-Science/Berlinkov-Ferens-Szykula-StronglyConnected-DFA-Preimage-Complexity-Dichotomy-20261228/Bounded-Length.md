@@ -1,0 +1,21 @@
+# The companion bounded-length problem has the same sharp threshold: NP-complete for k≤2 and PSPACE-complete for k≥3
+
+Candidate prior-aware consequence of the full strongly-connected Problem9 classification frozen15617B in `Berlinkov-Ferens-Szykula-Preimage-Problem9-AllStronglyConnected-Automata-Exact-Sharp-Polynomial-Two-PSPACEComplete-Three-Binary-DoubleStar-Guard-WeightedIdempotent-Review-20261228.md`. Both results concern deterministic complete finite automata, not nondeterministic or partial models. The parent and this companion passed independent mathematical/source audits.
+
+## Primary source and exact scope
+M. V. Berlinkov, R. Ferens, M. Szykuła, arXiv:1704.08233v4, https://arxiv.org/pdf/1704.08233. §4.2 p19 (PDF physical page19), Problem12 (lines1290–1292) asks for fixed k≥1, subset S with |Q\\S|≤k and nonnegative integer ℓ given in binary, whether S is extensible by word of length at most ℓ. §6 p27 lines1868–1871 explicitly leaves this strong-connected complexity gap open, together with the unbounded Problem9; known NP-hardness by Corollary14, but not general NP membership. Direct source Theorem13 and Corollary14 lines1519–1539 establish NP-completeness for singleton avoidance by short word and NP-completeness of Problem12 on strongly connected synchronizing binary automata. Our proof uses these exact hardness results, not a novel singleton short-word lower bound. Same direct Project Diderot Browse negative ID/title/author searches as base note; contemporary indexed exact-topic searches no distinct later full classification found. Priority provisional.
+
+## Theorem
+For each fixed k≥1, on strongly connected deterministic complete finite automata:
+- if k=1 or 2, bounded Problem12 is NP-complete;
+- if k≥3, bounded Problem12 is PSPACE-complete.
+Both lower bounds hold for binary automata. The hardness for k≤2 is the source's known singleton-complement restriction, allowed by |Q\\S|≤k. The k≥3 lower bound even uses exactly k complement states. No claim of an exact k=2 complement NP-hardness here. The unbounded Problem9 classification is separately P versus PSPACE at the same threshold.
+
+## Proof
+Write F=Q\\S, n=|Q|. Every shrinking word corresponds in reverse order to a path of predecessor transitions F↦F a^-1 on the subset graph, with success when cardinal falls strictly below |F|. Each successor is computed in O(n) using the given transition map. Since there are at most 2^n subset states, any success has a shortest path of length≤2^n−1; there is no need to revisit a previously visited subset. For bounded length, nondeterministically guess at most min(ℓ,2^n−1) letters in this reversed order, storing current subset and binary length counter; both polynomial space, so membership in PSPACE by NPSPACE=PSPACE. This is valid even if binary ℓ itself is enormous.
+
+For k≥3, use the companion's binary strongly connected unbounded PSPACE-hard instances with exactly k complement states. Map each to the same automaton and S, with binary cap ℓ=2^n−1 (n ones in binary). Above finite-state bound makes bounded and unbounded answers equivalent. The reduction is input-polynomial, preserves exact complement and alphabet, so bounded PSPACE-hard. Combined with membership, PSPACE-complete.
+
+For k≤2, the companion establishes a universal upper bound L(n)=O(n⁴) on the length of some extending word whenever one exists (singleton covered by source Thm12, size0 impossible, size2 weighted minimum-rank prefix). Hence if the bounded instance is positive, there is a successful word of length≤min(ℓ,L(n)): if ℓ<L(n), the actual bounded witness works; if ℓ≥L(n), use the companion's universal witness. A nondeterministic polynomial-time verifier guesses that word, checks its length against binary ℓ, applies it to all n states and counts preimages. Thus NP membership. Source Theorem13/Corollary14 NP-hardness for singleton complement even binary, strongly connected and synchronizing supplies both k=1 and k=2 cases because complement size at most k is the source statement. QED.
+ 
+Separate length-constrained shortest optimization is not claimed tractable. This is a concise consequence, not an independent new mechanism: the major step is the same Problem9 threshold proof. It closes the second literal open table gap in the original source while giving full credit to already known NP lower bounds. No public edits.
