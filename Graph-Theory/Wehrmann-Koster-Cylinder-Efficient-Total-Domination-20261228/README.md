@@ -9,3 +9,5 @@ For the cylinder P_m × C_n, efficient total domination exists precisely when 4 
 **Second source question:** [exact total domatic number for every cylinder](Total-Domatic-Classification/README.md), three exceptional families only. All three explicitly proposed §6 cylinder questions now have independently internally audited proofs, with prior mechanisms credited. The finite exclusions have both structural proofs and exact exhaustive certificates. No unrelated torus questions claimed resolved.
 
 **Full actual ETD Lean proof:** [64 checked declarations](Actual-Path-Cycle-ETD-Lean/README.md) prove the exact subset/open-neighborhood-cardinality theorem for actual Mathlib path×cycle Cartesian graphs, every m≥2, n≥3 and k≥1. The other two classifications have independent written proof audits.
+
+**Lean expansion:** the same package now checks 57 further declarations (121 distinct combined), including the actual graph height-four width-four/eight coupon exclusions, all sixteen positive templates and seam equalities. General total-domatic composition and height-two/three rules remain written proofs.

@@ -1,4 +1,4 @@
-import CylinderETDGraph
+import CylinderDomatic
 
 #check CylinderETD.shift_sum
 #print axioms CylinderETD.shift_sum
@@ -129,3 +129,118 @@ import CylinderETDGraph
 #print axioms CylinderETD.actualCylinder_neighbors
 #check CylinderETD.actualCylinder_ETD_classification
 #print axioms CylinderETD.actualCylinder_ETD_classification
+
+#check CylinderDomatic.full3_iff
+#print axioms CylinderDomatic.full3_iff
+#check CylinderDomatic.missing_spec
+#print axioms CylinderDomatic.missing_spec
+#check CylinderDomatic.missing_symm
+#print axioms CylinderDomatic.missing_symm
+#check CylinderDomatic.missing_ne_left
+#print axioms CylinderDomatic.missing_ne_left
+#check CylinderDomatic.missing_ne_right
+#print axioms CylinderDomatic.missing_ne_right
+#check CylinderDomatic.missing_involution
+#print axioms CylinderDomatic.missing_involution
+#check CylinderDomatic.full4_repeat
+#print axioms CylinderDomatic.full4_repeat
+#check CylinderDomatic.full4_ends_repeat
+#print axioms CylinderDomatic.full4_ends_repeat
+#check CylinderDomatic.boundary_distinct
+#print axioms CylinderDomatic.boundary_distinct
+#check CylinderDomatic.boundary_missing
+#print axioms CylinderDomatic.boundary_missing
+#check CylinderDomatic.height4_width4_impossible
+#print axioms CylinderDomatic.height4_width4_impossible
+#check CylinderDomatic.unique_third
+#print axioms CylinderDomatic.unique_third
+#check CylinderDomatic.proper_opposite
+#print axioms CylinderDomatic.proper_opposite
+#check CylinderDomatic.sector_C_forced
+#print axioms CylinderDomatic.sector_C_forced
+#check CylinderDomatic.sector_B_forced
+#print axioms CylinderDomatic.sector_B_forced
+#check CylinderDomatic.sector_shift
+#print axioms CylinderDomatic.sector_shift
+#check CylinderDomatic.sector_no_equal02
+#print axioms CylinderDomatic.sector_no_equal02
+#check CylinderDomatic.sector_impossible
+#print axioms CylinderDomatic.sector_impossible
+#check CylinderDomatic.evenSite_succ
+#print axioms CylinderDomatic.evenSite_succ
+#check CylinderDomatic.evenSite_pred
+#print axioms CylinderDomatic.evenSite_pred
+#check CylinderDomatic.oddSite_succ
+#print axioms CylinderDomatic.oddSite_succ
+#check CylinderDomatic.oddSite_pred
+#print axioms CylinderDomatic.oddSite_pred
+#check CylinderDomatic.oddSite_left
+#print axioms CylinderDomatic.oddSite_left
+#check CylinderDomatic.oddSite_right
+#print axioms CylinderDomatic.oddSite_right
+#check CylinderDomatic.height4_width8_impossible
+#print axioms CylinderDomatic.height4_width8_impossible
+#check CylinderDomatic.row0_neighbors
+#print axioms CylinderDomatic.row0_neighbors
+#check CylinderDomatic.row1_neighbors
+#print axioms CylinderDomatic.row1_neighbors
+#check CylinderDomatic.row2_neighbors
+#print axioms CylinderDomatic.row2_neighbors
+#check CylinderDomatic.row3_neighbors
+#print axioms CylinderDomatic.row3_neighbors
+#check CylinderDomatic.coupon_height4
+#print axioms CylinderDomatic.coupon_height4
+#check CylinderDomatic.actual_height4_width4_no_coupon
+#print axioms CylinderDomatic.actual_height4_width4_no_coupon
+#check CylinderDomatic.actual_height4_width8_no_coupon
+#print axioms CylinderDomatic.actual_height4_width8_no_coupon
+#check CylinderDomatic.check_to_coupon
+#print axioms CylinderDomatic.check_to_coupon
+#check CylinderDomatic.template_m4_n3
+#print axioms CylinderDomatic.template_m4_n3
+#check CylinderDomatic.template_4_7
+#print axioms CylinderDomatic.template_4_7
+#check CylinderDomatic.template_4_5
+#print axioms CylinderDomatic.template_4_5
+#check CylinderDomatic.template_4_11
+#print axioms CylinderDomatic.template_4_11
+#check CylinderDomatic.template_5_5
+#print axioms CylinderDomatic.template_5_5
+#check CylinderDomatic.template_5_6
+#print axioms CylinderDomatic.template_5_6
+#check CylinderDomatic.template_5_6_second
+#print axioms CylinderDomatic.template_5_6_second
+#check CylinderDomatic.template_5_7
+#print axioms CylinderDomatic.template_5_7
+#check CylinderDomatic.template_6_4
+#print axioms CylinderDomatic.template_6_4
+#check CylinderDomatic.template_6_5
+#print axioms CylinderDomatic.template_6_5
+#check CylinderDomatic.template_6_6
+#print axioms CylinderDomatic.template_6_6
+#check CylinderDomatic.template_6_7
+#print axioms CylinderDomatic.template_6_7
+#check CylinderDomatic.template_7_5
+#print axioms CylinderDomatic.template_7_5
+#check CylinderDomatic.template_7_6
+#print axioms CylinderDomatic.template_7_6
+#check CylinderDomatic.template_7_6_second
+#print axioms CylinderDomatic.template_7_6_second
+#check CylinderDomatic.template_7_7
+#print axioms CylinderDomatic.template_7_7
+#check CylinderDomatic.seam_m4pair_7
+#print axioms CylinderDomatic.seam_m4pair_7
+#check CylinderDomatic.seam_m5pair56_6
+#print axioms CylinderDomatic.seam_m5pair56_6
+#check CylinderDomatic.seam_m5pair67_7
+#print axioms CylinderDomatic.seam_m5pair67_7
+#check CylinderDomatic.seam_m6blocks_5
+#print axioms CylinderDomatic.seam_m6blocks_5
+#check CylinderDomatic.seam_m6blocks_6
+#print axioms CylinderDomatic.seam_m6blocks_6
+#check CylinderDomatic.seam_m6blocks_7
+#print axioms CylinderDomatic.seam_m6blocks_7
+#check CylinderDomatic.seam_m7pair56_6
+#print axioms CylinderDomatic.seam_m7pair56_6
+#check CylinderDomatic.seam_m7pair67_7
+#print axioms CylinderDomatic.seam_m7pair67_7
