@@ -1,0 +1,3 @@
+# Standardized permutation cycles at a dominant atom
+
+**Status:** independently internally audited mathematical extension of Guerder's March 2026 theorems; external priority provisional. Exact primitive splitting, the finite-intensity Dirichlet/dust limit and the divergent-intensity Poisson–Dirichlet, Gaussian/exponential and microscopic limits are proved under the precise conditions in the manuscript. The source's bounded-away-from-one result is credited. No claim to resolve a named conjecture. [Proof](Proof.md), [audit 1](Audit-1.md), [audit 2](Audit-2.md), [exact finite checker](check.js). Run `node check.js`.

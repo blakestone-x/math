@@ -1,0 +1,23 @@
+# Independent cold audit — Tirnakli–Marques–Tsallis / Zamora–Tsallis beta-binomial discrete large deviations
+
+Verdict: PASS, for the literal normalized point-mass sum and its explicitly distinct ordinary count law. No correction needed. Exact audited parent 14,312 UTF-8 bytes, SHA256 605ca1e7467e1f3344aa03f95f191ab9d6ba09287be3ea1a4bfbb72aa7cdc2f4, Proof.md.
+
+## Source and priority scope
+
+The direct latest arXiv:2202.01058 PDF (v1, 23 December 2021; published Physica D 431, 133132, DOI 10.1016/j.physd.2021.133132) confirms its p.3 equations (4),(7)–(11), specifically the inverse discrete width proportional to [x(1−x)]^{3/2}, and normalized sum over 1,…,N−1. In the paragraph before Eq.(12), the prose first describes the ordinary n/N threshold but explicitly defines the operation more precisely as summed values whose transformed coordinate exceeds z. Fig.1 caption verifies unit sum and non-equidistant abscissae. Fig.2 caption, p.4, expressly reports five-neighbor cubic numerical interpolation, with calculations z in [0.035,0.17]. Eq.(12)–(14) proposes q-exponential fit and q=2−1/Q, Eq.(17),(19) a fitted rate. Direct follow-up Zamora–Tsallis arXiv:2205.00110 v1 (29 April 2022), published Physica A DOI10.1016/j.physa.2022.128275, Eq.(11),(12) the equivalent beta parameter; its Fig.1 caption again unit-sum nonequidistant ordinates, Fig.3 expressly linear interpolation, and conclusion leaves analytic full-z law unavailable. Thus the result does not silently identify source numerical interpolated distributions with the exact discrete point-mass law; it establishes literal staircase rather than a claim about the interpolation scheme. The exact source is https://arxiv.org/pdf/2202.01058 and follow-up https://arxiv.org/pdf/2205.00110 . The follow-up's apparent printed inverted ratio is not needed: primary Eq.(7) and follow-up beta law provide the exact model. No external priority guarantee asserted.
+
+## Independent algebra and asymptotics
+
+Set a=(3−Q)/(2(Q−1))>0 and b=a+3/2=Q/(Q−1). The raw count row is beta-binomial with parameter a. Reweighted point mass is its exact product with [x(1−x)]^{3/2} divided by D_N. Conditional Binomial(N,V) given V~Beta(a,a) yields x→V and D_N→B(b,b)/B(a,a) by bounded continuous convergence. The limiting reweighted x law is Beta(b,b).
+
+At j=N−n, the positive endpoint-normalized abscissa is exactly
+t_{N,j}= (1/2)(1−2j/N)/(1−2/N) sqrt[(1−1/N)/(j(1−j/N))].
+This follows by canceling (Q−1) and evaluating the maximum at j=1. It decreases strictly toward the midpoint. For fixed j, t_{N,j}→1/(2√j) with relative correction −3(j−1)/(2N)+O(N^-2), so equality at any j≥2 limiting breakpoint excludes that j eventually. For j=1, t=1/2 identically and strict z<1/2 is required. Thus J={positive integers j<1/(4z²)} exactly eventually for each fixed z∈(0,1/2); no spurious rounding convention.
+
+From direct beta-function expansion, for j≥1 with j=o(N), uniformly relative over such ranges,
+N^b w_N(N−j)= (1+o(1)) j^{3/2} Γ(a+j)/(j! B(b,b)).
+Proof: cancel raw Γ(a)'s with D_N's limit and use two large-argument gamma ratios involving N and N−j, whose leading powers are uniform whenever max j/N→0. Fixed z sum therefore has exact staircase prefactor; j tending infinity gives summand asymptotic j^{b−1}/B(b,b). Summing over J_N→∞ yields J_N^b/(b B(b,b)), with fixed small j negligible. In moderate regime z_N→0, √N z_N→∞ the formula for t gives J_N∼1/(4 z_N²). In central regime √N z_N→λ≥0 the threshold for the limiting Beta(b,b) variable is (1+λ/√(1+λ²))/2, and no atom exists there. Ordinary count event x>1/2+z instead has positive Beta(a,a) tail at fixed interior z, not a polynomially small tail. These calculations cover the exact endpoint conventions and the moving threshold scales stated.
+
+The transformation h(x)=(x−1/2)/√[x(1−x)] has inverse x=(1+h/√(1+h²))/2 and Jacobian 1/[2(1+h²)^{3/2}]. For Beta(a,a), product x(1−x)=1/[4(1+h²)] gives density 2^{1−2a}/B(a,a)(1+h²)^{−a−1/2}; replaces a by b under reweighted mass law. This confirms the explicit distinction between the plotted coordinate-density attractor and the probability distribution obtained by summing point ordinates.
+
+Finally b=1/(q−1) for q=2−1/Q agrees with the fitted index via the exact power exponent. The fixed-z q-rate under conventional prefactor one is C(z)^(-1/b)/(q−1); for general fitted P0 and r only P0[(q−1)r]^(-b) is identifiable at leading order. The discontinuous positive C(z) on interval interior cannot equal the proposed smooth product over all fixed z. No inference of literal failure for cubic or linear interpolated curves, no current priority over already-known beta-binomial/gamma ratio methods, and no q→1 joint limit outside fixed Q claimed.
