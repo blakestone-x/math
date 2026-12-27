@@ -2,6 +2,8 @@
 
 ## Selected high-value results for review
 
+**New:** [Higher Epstein coefficient moments have an exact natural boundary for every fundamental binary form](Number-Theory/Lu-Meng-Epstein-Coefficient-Moments-Conjecture5-5-20261228/Fundamental-Binary-Forms-Natural-Boundary.md). Class-number-one and individual product cases prior Kurokawa; specific finite class Fourier-sum common-zero argument independently audited.
+
 **New:** [Lu–Meng Conjecture 5.5 refuted in every higher order and exact planar infimum established](Number-Theory/Lu-Meng-Epstein-Coefficient-Moments-Conjecture5-5-20261228/), including primitive arithmetic approximants and narrower principal norm counterexamples; all-dimensional convergence/variational relaxation and an actual Lean low-shell arithmetic core. Classical ordinary Epstein minimum prior.
 
 **New:** [Exact stochastic spectral heat-content domain criterion and projected-random-hull curvature law](Probability/Sarkar-Spectral-Heat-Content-Domain-and-Curvature-Laws-20261228/). Quantitative C¹,k rate and universal finite-perimeter iff; compact-Q first variation prior Kiderlen–Rataj and finite-probe second variation prior Svane credited. No first geometry or Brownian claim.

@@ -7,3 +7,7 @@
 - [All dimensions: sharp arithmetic convergence threshold and infimum relaxation](All-Dimensions-Arithmetic-Convergence-and-Infimum.md) · [Audit A](All-Dimensions-Audit-A.md) · [Audit B](All-Dimensions-Audit-B.md). No new named source count, ordinary high-dimensional Epstein optimizer may be unknown.
 - [Actual Lean primitive shell splitting / determinant core](Formal-PrimitiveShell/), not formalized infinite series.
 - [Primary source Conj 5.5](https://arxiv.org/abs/2211.12682).
+
+## Analytic continuation (separate source question)
+
+[Exact natural-boundary dichotomy for every fundamental-discriminant primitive binary form](Fundamental-Binary-Forms-Natural-Boundary.md). For integer k≥3, no global meromorphic continuation or conventional global reflection identity, with the entire imaginary axis a natural boundary; k=1,2 globally meromorphic. Kurokawa's individual Hecke Hadamard products and determinant extraction are direct prior; distinct extension is common split-prime zeros for the nonmultiplicative class Fourier sum. Nonmaximal-order discriminants not yet included. [Audit A](Natural-Boundary-Audit-A.md) · [Audit B](Natural-Boundary-Audit-B.md).
