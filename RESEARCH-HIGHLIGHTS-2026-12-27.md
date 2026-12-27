@@ -12,6 +12,8 @@
 
 **New sharp PDE classification:** [Exact all-p commutator interval on every planar polygon, including holes](Analysis/TerElst-Ouhabaz-Polygon-DtN-Exact-Sharp-Commutator-Interval-20261228/), determined by the most reentrant angle; every nonconstant Lipschitz multiplier fails at and outside both endpoints. Dual cold; stronger companion to Problem3, classical kernel/commutator prior credited.
 
+**New complete stochastic spectral-group corollary:** [Full periodic Markov SCC wreath groups and synchronized arithmetic constants](Number-Theory/Generic-Markov-Transition-Full-Periodic-Wreath-SCC-Galois-20261228/), exact Perron-root stabilizer and nonsource similarity gauge, dual cold. Depends on full adjacency theorem, no separate named count.
+
 **New full algebraic Lean theorem:** [Actual moving characteristic polynomial of every nonempty finite loopless strongly connected directed Laplacian is irreducible over the weight fraction field, monic and separable in char0](Number-Theory/Pineda-Montoya-EtAl-Generic-Directed-Laplacian-SCC-Galois-20261228/DirectedMoving-Lean/). Four fresh modules and standalone importer, 100 unique standard-only local declarations; full Galois and eigenvector separation still prose.
 
 **New full spectral-group classification:** [Every independent directed adjacency support has exact periodic wreath-product Galois group](Number-Theory/Generic-Directed-Adjacency-Full-Periodic-Wreath-Galois-20261228/), including independent cyclic phases, SCCs and arithmetic constants; prior Esterov branch machinery credited, dual cold.
