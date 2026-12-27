@@ -1,6 +1,6 @@
 # Exact condition for one-dimensional Fourier thermal rectification
 
-Two independent cold mathematical audits passed. In the specified steady scalar Fourier model, the mixed log-resistivity derivative characterizes directional flux ordering on every spatial subinterval and every thermal bias. Derives a nonperturbative quantitative gap and optimal sorted material rearrangement at fixed inventory. Not an iff for one whole fixed bar alone, no hardware validation. Earlier separability, perturbative and Hoff–Eselsberg necessary/sufficient work is credited; inaccessible full text means priority remains provisional.
+Two independent cold mathematical audits passed. In the specified steady scalar Fourier model, the mixed log-resistivity derivative characterizes directional flux ordering on every spatial subinterval and every thermal bias. Derives a nonperturbative quantitative gap and optimal sorted material rearrangement at fixed inventory. Not an iff for one whole fixed bar alone, no hardware validation. Earlier separability, perturbative and Hoff's 1988 necessary/sufficient work is credited; inaccessible full text means priority remains provisional.
 
 - [Proof](paper.md)
 - [Audit A](audit-a.md)

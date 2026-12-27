@@ -1,0 +1,5 @@
+# Local Lean verification of the actual support-realization gadgets
+
+Actual finite normalized joint tables with nonnegative entries, positivity iff allowed and exact margins; binary diagonal, antidiagonal, three-corner and full tables; ranked involution binary global pair-context tables under supplied ranks; exact ternary indicator addition gadget; gate-indexed monotone circuit inequalities feasible iff evaluated false, with explicit true-deficit induction and false witness; actual natural multiplicity buffered absorption rewrite with positive grading invariant. These are central local finite mechanisms of the published no-signalling support theorem. The full Gordan alternative converse, graph ranking existence, complexity-class reductions/membership and total Bell duplication remain prose; no quantum realizability claim.
+
+Author elaboration and independent pinned local module/importer returned EXIT0, 32 standard-only reports, zero warnings, no new axiom or sorry/admit. Reproduce using Lean 4.30.0-rc1 and pinned Mathlib dependencies with `SUPPORT_GADGETS_DEPS`, `LEAN_BIN`, `bash build.sh`. [Axioms](AXIOMS.txt). No public clean-checkout CI claim.
