@@ -1,0 +1,3 @@
+# Positive solution uniqueness and exact critical endpoint inclusion/exclusion
+
+Two independent cold mathematical/source audits. A positive remainder identity shows uniqueness of nonnegative locally bounded integral solutions with compact jump support without growth assumptions. Two continuous radial kernels with identical leading endpoint power and coefficient can have opposite boundary-time convergence behavior for the same exact initial data. Prior positive minimality and Poisson expansion credited; no unrestricted signed uniqueness or hardware claim. [Proof](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md)

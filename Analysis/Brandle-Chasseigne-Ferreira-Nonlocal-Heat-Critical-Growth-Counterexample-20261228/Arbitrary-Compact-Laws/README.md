@@ -1,0 +1,3 @@
+# Exact convergence radius of arbitrary compact jump laws
+
+Two independent cold mathematical reviews (one claim-first independent reconstruction, the other separate probability audit). The directional maximum of the endpoint Laplace transform determines the exact critical convolution-series radius even for nonradial jump laws. At r log r+b r growth the radius is governed precisely by the largest atom on the extreme support sphere; atomless laws give global existence. General boundary behavior needs extra hypotheses. Source continuous density conjecture and prior leading scale credited, v2 pinpoints; no new named count or hardware claim. [Proof](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md)

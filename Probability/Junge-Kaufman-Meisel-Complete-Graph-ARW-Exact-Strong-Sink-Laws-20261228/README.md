@@ -1,0 +1,3 @@
+# Exact stationary supremum representation and full strong-sink crossover
+
+Two independent cold mathematical/source audits. For complete-graph activated random walks with the source's self-loops, exact time reversal yields a stationary Ehrenfest-minus-Poisson supremum law. The entire q√n→∞ fast-sink Gaussian regime follows without a polynomial margin; at q√n→σv the exact critical limit is the non-Gaussian OU-minus-linear-drift supremum, with all moments. Source Proposition 5, §6.2 existing urn/Poissonization and OU scaling, and prior weak-sink Gumbel result credited. No new weak-sink or other-graph theorem asserted. [Proof](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md)
