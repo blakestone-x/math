@@ -2,6 +2,8 @@
 
 ## Selected high-value results for review
 
+**New:** [Complete sparse finite-mean infinite-variance spacing crossover, 1<α<2](Probability/Cunden-Cuppone-MaxMin-Spacing-Renewal-Quota-Laws-20261228/Sparse-Finite-Mean-Infinite-Variance-Crossover.md) with exact critical bounded Lévy jumps and centering; [actual finite uniform maximality/rank closure for the subdivided-double-star theorem](Combinatorics/Jackson-Tanigawa-Subdivided-Double-Star-Maximal-Matroids-20261228/Formal-PairStarRank/) recompiled independently.
+
 **New:** [Nonunique maximal matroids for every balanced subdivided double-star tree](Combinatorics/Jackson-Tanigawa-Subdivided-Double-Star-Maximal-Matroids-20261228/), exact t≥3 and minimal n, uniform maximality and submodularity failure. [Broad quota-edge and critical laws for renewal max-min spacing](Probability/Cunden-Cuppone-MaxMin-Spacing-Renewal-Quota-Laws-20261228/), source exponential special cases and renewal identity credited.
 
 **New:** [An exact graphical distance-count dichotomy for every fixed full-rank planar lattice](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/Every-Fixed-Lattice-Gram-Dichotomy.md), with known nonarithmetic four-displacement criterion explicitly credited; [three-page illustrated square-grid paper](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/grid-review-note.pdf); [actual finite pinned-displacement Lean arithmetic](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/Formal-PinnedDisplacement/) independently replayed.
