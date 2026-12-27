@@ -1,0 +1,5 @@
+# J-redirection random trees: exact height and degree laws
+
+For the actual random-growth model in [Lambiotte–Ausloos](https://arxiv.org/abs/physics/0612148), use the hidden recursive target tree and a reflected random walk to prove the full depth phase across all redirection probabilities, including critical half-normal fluctuations and condensation regime, and the exact almost-sure fixed-depth growth exponent in the stated subcritical/critical range. The [degree-law companion](degree-law.md) gives the exact all-p limiting empirical stationary bulk PGF via killed multitype branching and an independent exponential age, exact limiting mean and the cumulative log-tail exponent for 0<p≤1/j. Source numerical and mean-field phase predictions credited; supercritical degree-tail exponent remains unproved.
+
+[Height proof](paper.md) · [Audit A](height-audit-a.md) · [Audit B](height-audit-b.md). [Degree proof](degree-law.md) · [Audit A](degree-audit-a.md) · [Audit B](degree-audit-b.md). Two independent internal mathematical/source audits per manuscript; priority provisional.
