@@ -30,3 +30,7 @@ The argument invokes [OpenAI's weak pinned distance theorem](https://github.com/
 - With multiple bridges, the sharp general logarithmic lower bound remains unresolved here. Section 7 gives a reduction to maximum pinned distances and an unconditional result under a bound on collinearity. The classical single-distance problem is separate.
 
 To reproduce the computations, run `python3 check.py` and `python3 check_cone.py` with Python 3.10 or newer and assertions enabled. To build the manuscript, run `pdflatex paper.tex` twice in a standard TeX Live environment. The two scripts use only the Python standard library.
+
+## Independent internal review (27 December 2026)
+
+Two independent cold mathematical/source audits passed the immutable [original outside research draft at commit 525ead2](https://github.com/blakestone-x/math/tree/525ead2056f5778ab4cab1eee0974ad42b54cd70/Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/arbitrary-plane). Both independently checked the imported OpenAI uniform weak pinned ordered-pair statement, pinned rotation energy, backwards rich-line folds, residual split-cone incidence count, and viable ear assembly. [Audit A](Independent-Cold-Audit-A.md) · [Audit B](Independent-Cold-Audit-B.md). This is internal mathematical review, not full Lean verification, external peer review or settled priority. The original paper, verification files and author attribution are unchanged.
