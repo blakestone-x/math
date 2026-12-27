@@ -2,7 +2,7 @@
 
 **27 December 2026 · proposed proofs for specialist evaluation**
 
-**27 December 2026** · [Quasianalyticity and exact representations of Euclidean balls](Balls/README.md) · [11-page manuscript](Balls/paper.pdf) · [Independent construction and reviews](Balls/reviews) · [Numerical implications in Lean](Balls/formal/README.md)
+**27 December 2026** · [Quasianalyticity and exact representations of Euclidean balls](Balls/README.md) · [14-page manuscript](Balls/paper.pdf) · [Independent construction and reviews](Balls/reviews) · [Numerical implications in Lean](Balls/formal/README.md)
 
 [14-page paper](paper.pdf) · [Editable source](paper.tex) · [Verification and handoff](HANDOFF.md) · [Internal reviews](reviews) · [Earlier contact bounds and infinite models](../README.md)
 

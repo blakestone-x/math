@@ -1,6 +1,6 @@
 # Research handoff · 26 December 2026
 
-**27 December 2026** · [Quasianalyticity and exact representations of Euclidean balls](Complex/Polydisks/Balls/README.md) · [11-page manuscript](Complex/Polydisks/Balls/paper.pdf) · [Independent construction and reviews](Complex/Polydisks/Balls/reviews) · [Numerical implications in Lean](Complex/Polydisks/Balls/formal/README.md)
+**27 December 2026** · [Quasianalyticity and exact representations of Euclidean balls](Complex/Polydisks/Balls/README.md) · [14-page manuscript](Complex/Polydisks/Balls/paper.pdf) · [Independent construction and reviews](Complex/Polydisks/Balls/reviews) · [Numerical implications in Lean](Complex/Polydisks/Balls/formal/README.md)
 
 **27 December 2026** · [Odd-degree obstruction and nonattainment](Complex/Polydisks/README.md) · [Paper](Complex/Polydisks/paper.pdf) · [Bochner spaces and absolute sums](Complex/Cycles/README.md) · [Complexity of fixed ordinal models](Complex/faces-fixed.tex)
 

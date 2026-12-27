@@ -2,6 +2,12 @@
 
 [Theorem and interpretation](README.md) · [Manuscript](paper.pdf) · [Predecessor](../HANDOFF.md) · [Complex models](../../HANDOFF.md)
 
+## 27 December extension to a finite list of classes
+
+[Theorem 9](mixtures.tex) replaces each consecutive ratio by the largest one available at that order. Divergence gives a common quasianalytic majorant and the existing deletion theorem. For convergence an independent argument chooses a slower weight at \(\lfloor\sqrt k\rfloor\) capped by \(k^{1/3}\). Assign each cosine mode to the best class at the square root of its frequency. The [other argument](reviews/integral-proof.md) uses infinite convolutions after comparing the minimum of the associated functions to that of their logarithmic derivatives. The concrete alternating sequence is chosen so the harmonic sum on each block is comparable to the smaller of the two ratios. Each individual series diverges on alternate blocks and the joint series converges.
+
+Prior work on decomposing infinitely differentiable functions into quasianalytic sums includes Mandelbrojt [1940](https://doi.org/10.1007/BF02546326), Khryptun [Ukrainian Mathematical Journal 31](https://doi.org/10.1007/BF01089023) and Khryptun–Sikora [volume 35](https://doi.org/10.1007/BF01056241). These three were located bibliographically through Crossref and citation lists. Attempts to retrieve their full texts from Springer and Project Euclid did not succeed. Do not claim novelty for Fourier decomposition. Compare their hypotheses with Lemma 10 first. The geometric consequence for prescribed products, the common-class obstruction and the simultaneous control of curvature and dual norms are the focus here. No Lean verification of the added section.
+
 ## Evidence and dependency map
 
 1. The [odd-degree argument](../odd.tex) excluded complex scalar disks, and [the alternate proof](../polydisk-resolution.tex) used a lift of the projective line into the three-sphere. For higher-dimensional blocks one cannot simply fix the first phase globally. The [initial block draft](reviews/earlier-blocks.tex) introduced a common projective class of all saturated entries and a homotopy between the target and any selected block. This is a historical insert for the earlier paper, with a [review of that version](reviews/pd-blocks-review.md).

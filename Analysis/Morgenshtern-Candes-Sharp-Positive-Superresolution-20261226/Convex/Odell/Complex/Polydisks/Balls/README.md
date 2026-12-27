@@ -2,7 +2,11 @@
 
 **27 December 2026 · proposed theorem for independent evaluation**
 
-[11-page manuscript](paper.pdf) · [Editable source](paper.tex) · [Research handoff](HANDOFF.md) · [Second construction](reviews/universal-plane-blind.md) · [Partial Lean verification](formal/README.md) · [Scalar predecessor](../README.md)
+[14-page manuscript](paper.pdf) · [Editable source](paper.tex) · [Research handoff](HANDOFF.md) · [Second construction](reviews/universal-plane-blind.md) · [Partial Lean verification](formal/README.md) · [Scalar predecessor](../README.md)
+
+## Two classes can succeed together
+
+[Theorem 9](mixtures.tex) gives an exact criterion for finitely many prescribed weights. Write \(R_k=\max_i m_k^{(i)}/m_{k-1}^{(i)}\). Planes from the given classes can jointly produce all finite Euclidean dimensions if and only if \(\sum_{k\ge1}1/(kR_k)<\infty\). In particular **two quasianalytic classes can work together while each fails separately**. The proof divides a radial function into Fourier series belonging to the prescribed classes and averages two-dimensional sections with a shared coordinate. [A second proof](reviews/integral-proof.md) uses the minimum of the associated functions.
 
 ## The geometric question
 

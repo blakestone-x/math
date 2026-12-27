@@ -1,6 +1,6 @@
 # Complex isometric subquotients · 27 December 2026
 
-**27 December 2026** · [Quasianalyticity and exact representations of Euclidean balls](Polydisks/Balls/README.md) · [11-page manuscript](Polydisks/Balls/paper.pdf) · [Independent construction and reviews](Polydisks/Balls/reviews) · [Numerical implications in Lean](Polydisks/Balls/formal/README.md)
+**27 December 2026** · [Quasianalyticity and exact representations of Euclidean balls](Polydisks/Balls/README.md) · [14-page manuscript](Polydisks/Balls/paper.pdf) · [Independent construction and reviews](Polydisks/Balls/reviews) · [Numerical implications in Lean](Polydisks/Balls/formal/README.md)
 
 [Current claims](README.md) · [Paper](paper.pdf) · [References](references.tex) · [Real predecessor](../paper.pdf) · [Main project](../../../README.md)
 

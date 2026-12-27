@@ -1,6 +1,6 @@
 # Finite polydisks and attainment · 27 December 2026
 
-**27 December 2026** · [Quasianalyticity and exact representations of Euclidean balls](Balls/README.md) · [11-page manuscript](Balls/paper.pdf) · [Independent construction and reviews](Balls/reviews) · [Numerical implications in Lean](Balls/formal/README.md)
+**27 December 2026** · [Quasianalyticity and exact representations of Euclidean balls](Balls/README.md) · [14-page manuscript](Balls/paper.pdf) · [Independent construction and reviews](Balls/reviews) · [Numerical implications in Lean](Balls/formal/README.md)
 
 [Results](README.md) · [Manuscript](paper.pdf) · [Comparison with prior work](prior.tex) · [Earlier project](../HANDOFF.md)
 
