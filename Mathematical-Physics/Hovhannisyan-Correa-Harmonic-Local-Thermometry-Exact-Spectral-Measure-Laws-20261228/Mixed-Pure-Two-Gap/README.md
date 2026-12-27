@@ -1,0 +1,3 @@
+# Exact two-gap thermal activation for arbitrary finite harmonic subsystems
+
+Two independent cold mathematical/source audits. At zero temperature with arbitrary mixed and vacuum Williamson modes, local temperature QFI has log-activation exponent lim T log F = −min(2a,b), where a is the locally visible frequency gap and b the pure canonical subspace's visible gap. Gives uniform two-sided bounds resolving the singular metric. Earlier finite-state support mechanism of De Pasquale et al. and Monras Gaussian metric credited. No general interacting or exact singular prefactor claim, no hardware or performance validation. [Proof](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md) · [Parent](../README.md)

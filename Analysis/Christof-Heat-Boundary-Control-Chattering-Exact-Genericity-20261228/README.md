@@ -1,0 +1,3 @@
+# Exact generic chattering and switching regularity threshold for heat boundary control
+
+Two independent cold mathematical/source audits. In the exact 1D box-constrained terminal tracking problem, generic positive-cost controls chatter for H^s target regularity s≤1/2, while open dense finite switching holds for 1/2<s<3/2. A residual-target homeomorphism and exact compatibility hierarchy characterize finer constrained strata; finite switching is dense even in the chattering-generic class. Prior Christof source existence and inverse-adjoint mechanism credited, as are finite-pattern constructions. No new first existence claim, no hardware or algorithmic impossibility assertion. [Proof](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md)
