@@ -1,0 +1,96 @@
+import WeightedOccupancy
+
+#check WeightedOccupancy.occupancy
+#print axioms WeightedOccupancy.occupancy
+#check WeightedOccupancy.occupancy_card
+#print axioms WeightedOccupancy.occupancy_card
+#check WeightedOccupancy.occupancy_sum
+#print axioms WeightedOccupancy.occupancy_sum
+#check WeightedOccupancy.localKernel
+#print axioms WeightedOccupancy.localKernel
+#check WeightedOccupancy.actual_stabilizer_card
+#print axioms WeightedOccupancy.actual_stabilizer_card
+#check WeightedOccupancy.SameOccupancy
+#print axioms WeightedOccupancy.SameOccupancy
+#check WeightedOccupancy.permutation_preserves_occupancy
+#print axioms WeightedOccupancy.permutation_preserves_occupancy
+#check WeightedOccupancy.sameOccupancyPerm
+#print axioms WeightedOccupancy.sameOccupancyPerm
+#check WeightedOccupancy.sameOccupancyPerm_spec
+#print axioms WeightedOccupancy.sameOccupancyPerm_spec
+#check WeightedOccupancy.sameOccupancy_iff
+#print axioms WeightedOccupancy.sameOccupancy_iff
+#check WeightedOccupancy.orbitMap
+#print axioms WeightedOccupancy.orbitMap
+#check WeightedOccupancy.orbitFiberEquiv
+#print axioms WeightedOccupancy.orbitFiberEquiv
+#check WeightedOccupancy.orbit_kernel_card
+#print axioms WeightedOccupancy.orbit_kernel_card
+#check WeightedOccupancy.tupleMass
+#print axioms WeightedOccupancy.tupleMass
+#check WeightedOccupancy.tupleMass_occupancy
+#print axioms WeightedOccupancy.tupleMass_occupancy
+#check WeightedOccupancy.occupancy_mass_constant
+#print axioms WeightedOccupancy.occupancy_mass_constant
+#check WeightedOccupancy.localKernel_constant
+#print axioms WeightedOccupancy.localKernel_constant
+#check WeightedOccupancy.weighted_class_mass
+#print axioms WeightedOccupancy.weighted_class_mass
+#check WeightedOccupancy.MonomialLocal
+#print axioms WeightedOccupancy.MonomialLocal
+#check WeightedOccupancy.monomial_local_card
+#print axioms WeightedOccupancy.monomial_local_card
+#check WeightedOccupancy.tuple_mass_zero_multiplier
+#print axioms WeightedOccupancy.tuple_mass_zero_multiplier
+#check WeightedOccupancy.monomial_weighted_class_mass
+#print axioms WeightedOccupancy.monomial_weighted_class_mass
+#check WeightedOccupancy.uniform_weighted_class
+#print axioms WeightedOccupancy.uniform_weighted_class
+#check WeightedOccupancy.geometricMass
+#print axioms WeightedOccupancy.geometricMass
+#check WeightedOccupancy.geometric_normalized
+#print axioms WeightedOccupancy.geometric_normalized
+#check WeightedOccupancy.geometric_equal_prob
+#print axioms WeightedOccupancy.geometric_equal_prob
+#check WeightedOccupancy.geometric_zero_prob
+#print axioms WeightedOccupancy.geometric_zero_prob
+#check WeightedOccupancy.compositionMass
+#print axioms WeightedOccupancy.compositionMass
+#check WeightedOccupancy.composition_mass_formula
+#print axioms WeightedOccupancy.composition_mass_formula
+#check WeightedOccupancy.composition_mass_constant
+#print axioms WeightedOccupancy.composition_mass_constant
+#check WeightedOccupancy.saddle_geometric_equal
+#print axioms WeightedOccupancy.saddle_geometric_equal
+#check WeightedOccupancy.saddle_geometric_zero
+#print axioms WeightedOccupancy.saddle_geometric_zero
+#check WeightedOccupancy.compMultiset
+#print axioms WeightedOccupancy.compMultiset
+#check WeightedOccupancy.compMultiset_count
+#print axioms WeightedOccupancy.compMultiset_count
+#check WeightedOccupancy.compMultiset_card
+#print axioms WeightedOccupancy.compMultiset_card
+#check WeightedOccupancy.compositionEquiv
+#print axioms WeightedOccupancy.compositionEquiv
+#check WeightedOccupancy.composition_count
+#print axioms WeightedOccupancy.composition_count
+#check WeightedOccupancy.conditioned_uniform
+#print axioms WeightedOccupancy.conditioned_uniform
+#check WeightedOccupancy.compTupleEquiv
+#print axioms WeightedOccupancy.compTupleEquiv
+#check WeightedOccupancy.compTuple
+#print axioms WeightedOccupancy.compTuple
+#check WeightedOccupancy.compTupleFiber
+#print axioms WeightedOccupancy.compTupleFiber
+#check WeightedOccupancy.compTuple_occupancy
+#print axioms WeightedOccupancy.compTuple_occupancy
+#check WeightedOccupancy.tupleComposition
+#print axioms WeightedOccupancy.tupleComposition
+#check WeightedOccupancy.tupleComposition_eq_iff
+#print axioms WeightedOccupancy.tupleComposition_eq_iff
+#check WeightedOccupancy.tupleCompositionFiber
+#print axioms WeightedOccupancy.tupleCompositionFiber
+#check WeightedOccupancy.total_uniform_weighted
+#print axioms WeightedOccupancy.total_uniform_weighted
+#check WeightedOccupancy.total_monomial_weighted
+#print axioms WeightedOccupancy.total_monomial_weighted

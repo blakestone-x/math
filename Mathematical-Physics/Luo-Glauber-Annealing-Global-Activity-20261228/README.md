@@ -9,3 +9,8 @@ A connected cubic graph with eight vertices and an exact positive Gibbs initial 
 [Actual finite Lean counterexample](Formal-CubicActivity/): 48 independently replayed declarations.
 
 [Actual generic Lean Gibbs upper envelope](Formal-TwoStepEnvelope/) independently replayed 49 declarations; sharpness asymptotic remains prose.
+
+
+## Positive uniform-start restriction
+
+[Abelian Cayley and Cartesian product theorem](Uniform-Start-Abelian-Cayley-Positive-Companion.md): the first two actual Glauber activity values are at most one-half from uniform start with arbitrary nonnegative inverse temperatures and arbitrary energies. Includes spin-flip hypercubes but not later-time cooling history or positive-temperature initial Gibbs laws. [Audit A](Cayley-Audit-A.md) · [Audit B](Cayley-Audit-B.md).
