@@ -1,0 +1,16 @@
+# Independent cold audit: Jukna–Schnitger near-linear min-rank gap
+
+PASS mathematics and source scope. Exact assigned8093B the frozen manuscript.
+
+Direct primary https://arxiv.org/pdf/1005.1009 p10 §4 Remarks4.1/4.2 define robust independent rows/columns as vectors never made dependent by setting stars; Proposition group exactly forced fully specified odd subset sum criterion. p18 Lemma8.4 prior logarithmic gap and p19 Problem9.3 explicitly seek larger ratio mr/max(mrcol,mrrow). Source distinct conjecture about semi-linear solution sizes unaffected. No first-priority claim; near-linear but not optimal universal asymptotic.
+
+Independent reconstruction:
+1. Cell match probability 1/2+1/4=3/4 independent per matrix entry. Rank≤r matrix factors n×r times r×n over F2, padded bases, at most 2^(2nr) products (upper bound not requiring uniqueness). Union ≤exp(n²ln(3/4)+2nr ln2), choose r=⌊n/10⌋, exponent≤n²(−0.28768+0.13863)=−.149...n². Thus linear lower with high probability, mr≤n.
+
+2. For fixed k-subset S, specified count per column Bin(k,1/2); heavy means >3k/4. Hoeffding e^(−2(k/4)^2/k)= e^(−k/8). Distinct columns cells independent. Union all S and l distinct heavy columns ≤n^(k+l)e^(−kl/8); with k=ceil128 ln n and l=ceil(k/8), exponent ≤(9k/8+1)ln n−k²/64 ≤(−7k/8+1)ln n→−∞. Uniform all S genuinely required. k,l≤n eventually. For each S at most l−1 heavy columns; impose linear parity with stars zero, codimension≤l−1 so dimension ≥k−(l−1)≥7k/8 (ceil arithmetic). For each light j, any vector whose support is fully specified lies in coordinate subspace of dimension ≤3k/4, hence at most2^(3k/4) vectors; exclude all of them, not only odd parity, union ≤n 2^(3k/4), even overcount zero harmless. W has ≥2^(7k/8) > n2^(3k/4)+1 eventually because 2^(k/8)≥ exp(16 ln2 ln n)≫n. Choose nonzero surviving x. Heavy columns zero stars realize imposed parity; light columns each have at least one star in nonzero support, set one to cancel specified parity and others zero. These choices independent across columns. Fill outside S arbitrarily. Thus actual completion makes chosen nonempty combination zero, every S of size k not robust independent. Larger robust set impossible by hereditary, transpose same law and union events (no independence assumption).
+
+3. b=floor((log2 n)/2) fixed first rows. Complete columns count Bin(n,2^−b), mean≥sqrt n, eventually≥2b w.h.p. by standard binomial bound. Conditional complete-column index set, bits independent fair in b-dimensional F2. For ≥2b columns every nonzero functional all-zero with prob≤2^−2b, union ≤2^−b. Full row rank gives selection of b column basis ⇒ fully specified invertible b×b minor. Consequently both these b rows and b columns independent in every completion, simultaneous lower. No need independent transpose event.
+
+4. Ratio Θ(n/log n) w.h.p., deterministic existence every sufficiently large n. Trivial upper n if mr>0: at least one specified 1 (otherwise all-zero completion) gives robust row and col ≥1. Exact universal extremal gap remains open; no efficient deterministic construction or other minrank conjecture claim.
+
+All proof components sound, no correction required. Novelty priority provisional.
