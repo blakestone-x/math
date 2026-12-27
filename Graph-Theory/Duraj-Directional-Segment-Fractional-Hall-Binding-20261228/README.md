@@ -5,3 +5,5 @@
 [Fractional proof](Fractional-Binding.md) · [Audit A](Fractional-Audit-A.md) · [Audit B](Fractional-Audit-B.md)
 
 [Hall ratio proof](Hall-Ratio-Binding.md) · [Audit A](Hall-Audit-A.md) · [Audit B](Hall-Audit-B.md) · [Final source](https://doi.org/10.1007/s00454-025-00737-2)
+
+[Actual finite nested-lane weighted graph theorem in Lean](Formal-NestedLanes/) independently replayed, exact weighted independence maximum and clique bound. Segment geometry and fractional duality remain prose.
