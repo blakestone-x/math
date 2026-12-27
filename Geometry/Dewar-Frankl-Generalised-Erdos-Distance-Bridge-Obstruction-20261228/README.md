@@ -1,5 +1,13 @@
 # Generalized Erdős distances and the role of bridges
 
+## Arbitrary prime powers and growing blocks · 27 December 2026
+
+[Main proof and scope](growing-blocks.md) · [Section sizes](three-sections.md) · [Independent counting argument for fixed block size](two-powers.md) · [One unrestricted power](one-power.md) · [Replay twelve checks](replay-residue-checks.py)
+
+In a Gaussian square with $Q\le m^{1-\epsilon}$, impose an arbitrary joint residue condition within each block of prime powers. The proposed direct proof gives $\sum_x D_x(P)\gg n^2/\sqrt{\log(2n)}$ on every fixed positive fraction of the allowed sites. It covers any bounded number of split primes per block, **all exponents** and any number of inert primes. The number of split primes can also grow, for example when each block contains $O(R^\gamma)$ of them up to every $R$ for a fixed $\gamma<1/6$. See the main proof for the precise tail condition.
+
+The hinge and tree bounds follow directly. For graphs with cycles the assembly step also uses the proposed rooted bridgeless result. These proofs are for independent review. The unrestricted strong pinned problem and graph formula remain open here.
+
 ## Dependent residue choices, sparse grids and three bridges · 27 December 2026
 
 [Proof guide and nine replay checks](pin-couplings/README.md) · [Unequal conditional probabilities](pin-couplings/balanced.md) · [Aggregate order errors](pin-couplings/concentration.md) · [Rich motions and graphs](pin-couplings/rich-motions.md)

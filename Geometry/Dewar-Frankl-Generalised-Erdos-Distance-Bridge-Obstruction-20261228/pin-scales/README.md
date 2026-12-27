@@ -4,6 +4,10 @@
 
 For $P\subset\mathbb R^2$ with $|P|=n$, write $D_x(P)$ for the number of positive distances seen by $x$ into $P$, and $L=\log(2n)$. We seek $\max_{x\in P}D_x(P)\gg n/\sqrt L$, the strong form of [Erdős #604](https://www.erdosproblems.com/604). The papers here give proposed proofs for several classes. **The unrestricted pin bound and the unrestricted graph formula remain open in this work.** No priority or external certification is claimed.
 
+## Growing blocks of prime powers · 27 December 2026
+
+[Arbitrarily correlated blocks](../growing-blocks.md) proposes the sharp hereditary bound with no fiber regularity and no exponent limit. It suffices to have at most $C R^\gamma$ split primes up to each $R$ in each block for fixed $\gamma<1/6$, and the result allows more general tails. Inert primes have no count restriction. The proof uses [three section sizes](../three-sections.md), with a [second proof for fixed block size](../two-powers.md). See [§7](../growing-blocks.md#7-consequences-for-hinges-trees-and-bridges) for the graph consequences and [the replay script](../replay-residue-checks.py) for the finite checks. Unrestricted strong #604 remains open here.
+
 ## Further results on dependencies · 27 December 2026
 
 The [paired-prime extension](../all-paired.md) removes the comparison of prime sizes for pairs with both exponents one. [Inert powers](../split-inert-full.md) allows one split prime with arbitrary dependence on odd inert prime powers. [Separated blocks](../hinge-transfer/star/separated-blocks.md) permits many split primes with rapid growth. For one coupled mask see the [larger sieve](../low-patterns.md) and [logarithmic refinement](../log-patterns.md). These Gaussian arguments are independent of Price and Zou.
