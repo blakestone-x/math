@@ -1,0 +1,143 @@
+import GaussianProjectionLaw
+
+#check GaussianProjection.abs_pair
+#print axioms GaussianProjection.abs_pair
+#check GaussianProjection.positive_kappa
+#print axioms GaussianProjection.positive_kappa
+#check GaussianProjection.kappa_identity
+#print axioms GaussianProjection.kappa_identity
+#check GaussianProjection.support_ge_norm
+#print axioms GaussianProjection.support_ge_norm
+#check GaussianProjection.test_nonneg
+#print axioms GaussianProjection.test_nonneg
+#check GaussianProjection.test_upper
+#print axioms GaussianProjection.test_upper
+#check GaussianProjection.test_decompose
+#print axioms GaussianProjection.test_decompose
+#check GaussianProjection.test_axis
+#print axioms GaussianProjection.test_axis
+#check GaussianProjection.test_slant
+#print axioms GaussianProjection.test_slant
+#check GaussianProjection.test_lipschitz_l1
+#print axioms GaussianProjection.test_lipschitz_l1
+#check GaussianProjection.hinge_nonneg
+#print axioms GaussianProjection.hinge_nonneg
+#check GaussianProjection.hinge_integrable
+#print axioms GaussianProjection.hinge_integrable
+#check GaussianProjection.hingeMean_mono
+#print axioms GaussianProjection.hingeMean_mono
+#check GaussianProjection.absMean_nonneg
+#print axioms GaussianProjection.absMean_nonneg
+#check GaussianProjection.test_integrable_section
+#print axioms GaussianProjection.test_integrable_section
+#check GaussianProjection.test_integrable_prod
+#print axioms GaussianProjection.test_integrable_prod
+#check GaussianProjection.sourceMean_lower
+#print axioms GaussianProjection.sourceMean_lower
+#check GaussianProjection.singularMean_formula
+#print axioms GaussianProjection.singularMean_formula
+#check GaussianProjection.equal_weight_gap
+#print axioms GaussianProjection.equal_weight_gap
+#check GaussianProjection.equal_support
+#print axioms GaussianProjection.equal_support
+#check GaussianProjection.std_abs_integrable
+#print axioms GaussianProjection.std_abs_integrable
+#check GaussianProjection.std_sq_integral
+#print axioms GaussianProjection.std_sq_integral
+#check GaussianProjection.std_absMean_le_one
+#print axioms GaussianProjection.std_absMean_le_one
+#check GaussianProjection.pdf_lower
+#print axioms GaussianProjection.pdf_lower
+#check GaussianProjection.std_interval_lower
+#print axioms GaussianProjection.std_interval_lower
+#check GaussianProjection.std_hinge_lower
+#print axioms GaussianProjection.std_hinge_lower
+#check GaussianProjection.convexTest_convex
+#print axioms GaussianProjection.convexTest_convex
+#check GaussianProjection.quad_pos
+#print axioms GaussianProjection.quad_pos
+#check GaussianProjection.sd_ge_linear
+#print axioms GaussianProjection.sd_ge_linear
+#check GaussianProjection.noisy_projected_support
+#print axioms GaussianProjection.noisy_projected_support
+#check GaussianProjection.noiseMean_upper
+#print axioms GaussianProjection.noiseMean_upper
+#check GaussianProjection.noisyMixture_upper
+#print axioms GaussianProjection.noisyMixture_upper
+#check GaussianProjection.actual_strict_gap
+#print axioms GaussianProjection.actual_strict_gap
+#check GaussianProjection.rational_covariance_fixture
+#print axioms GaussianProjection.rational_covariance_fixture
+#check GaussianProjection.std_map_neg
+#print axioms GaussianProjection.std_map_neg
+#check GaussianProjection.projMean_even
+#print axioms GaussianProjection.projMean_even
+#check GaussianProjection.projMean_neg_integrable
+#print axioms GaussianProjection.projMean_neg_integrable
+#check GaussianProjection.convex_three
+#print axioms GaussianProjection.convex_three
+#check GaussianProjection.actual_scalar_three_convex_order
+#print axioms GaussianProjection.actual_scalar_three_convex_order
+#check GaussianProjection.actual_equal_weight_scalar_order
+#print axioms GaussianProjection.actual_equal_weight_scalar_order
+
+#check GaussianProjectionLaw.std_scale_law
+#print axioms GaussianProjectionLaw.std_scale_law
+#check GaussianProjectionLaw.product_sum_law
+#print axioms GaussianProjectionLaw.product_sum_law
+#check GaussianProjectionLaw.pair_gaussian_law
+#print axioms GaussianProjectionLaw.pair_gaussian_law
+#check GaussianProjectionLaw.triple_gaussian_law
+#print axioms GaussianProjectionLaw.triple_gaussian_law
+#check GaussianProjectionLaw.source_projection_law
+#print axioms GaussianProjectionLaw.source_projection_law
+#check GaussianProjectionLaw.noisy_projection_law
+#print axioms GaussianProjectionLaw.noisy_projection_law
+#check GaussianProjectionLaw.noisyMap_measurable
+#print axioms GaussianProjectionLaw.noisyMap_measurable
+#check GaussianProjectionLaw.third_ne_zero
+#print axioms GaussianProjectionLaw.third_ne_zero
+#check GaussianProjectionLaw.third_ne_top
+#print axioms GaussianProjectionLaw.third_ne_top
+#check GaussianProjectionLaw.third_toReal
+#print axioms GaussianProjectionLaw.third_toReal
+#check GaussianProjectionLaw.mixture_integrable_iff
+#print axioms GaussianProjectionLaw.mixture_integrable_iff
+#check GaussianProjectionLaw.mixture_integral
+#print axioms GaussianProjectionLaw.mixture_integral
+#check GaussianProjectionLaw.target_projection_law
+#print axioms GaussianProjectionLaw.target_projection_law
+#check GaussianProjectionLaw.sourceLaw_projection_law
+#print axioms GaussianProjectionLaw.sourceLaw_projection_law
+#check GaussianProjectionLaw.scale_integrable
+#print axioms GaussianProjectionLaw.scale_integrable
+#check GaussianProjectionLaw.scale_integral
+#print axioms GaussianProjectionLaw.scale_integral
+#check GaussianProjectionLaw.actual_projected_convex_order
+#print axioms GaussianProjectionLaw.actual_projected_convex_order
+#check GaussianProjectionLaw.convexTest_noisy_integrable
+#print axioms GaussianProjectionLaw.convexTest_noisy_integrable
+#check GaussianProjectionLaw.convexTest_noisy_integral
+#print axioms GaussianProjectionLaw.convexTest_noisy_integral
+#check GaussianProjectionLaw.convexTest_source_integrable
+#print axioms GaussianProjectionLaw.convexTest_source_integrable
+#check GaussianProjectionLaw.convexTest_target_integrable
+#print axioms GaussianProjectionLaw.convexTest_target_integrable
+#check GaussianProjectionLaw.actual_multivariate_failure
+#print axioms GaussianProjectionLaw.actual_multivariate_failure
+#check GaussianProjectionLaw.convex_real_measurable
+#print axioms GaussianProjectionLaw.convex_real_measurable
+#check GaussianProjectionLaw.linear_projection_rep
+#print axioms GaussianProjectionLaw.linear_projection_rep
+#check GaussianProjectionLaw.all_linear_projected_order
+#print axioms GaussianProjectionLaw.all_linear_projected_order
+#check GaussianProjectionLaw.component_gaussian
+#print axioms GaussianProjectionLaw.component_gaussian
+#check GaussianProjectionLaw.source_gaussian
+#print axioms GaussianProjectionLaw.source_gaussian
+#check GaussianProjectionLaw.covariance_entries
+#print axioms GaussianProjectionLaw.covariance_entries
+#check GaussianProjectionLaw.distinct_component_laws
+#print axioms GaussianProjectionLaw.distinct_component_laws
+#check GaussianProjectionLaw.planar_three_gaussian_counterexample
+#print axioms GaussianProjectionLaw.planar_three_gaussian_counterexample

@@ -1,0 +1,5 @@
+# Actual three-component planar Gaussian convex-order counterexample in Lean 4
+
+The independently replayed exact combined modules prove `planar_three_gaussian_counterexample` using actual probability measures and product Gaussian pushforwards: three equal-weight centered Gaussian components with exact rational positive-definite covariance, pairwise distinct laws, every one-dimensional linear projection ordered in convex expectations for real-valued convex tests integrable under both laws, but an explicit convex test strictly separates the multivariate laws. Exact noise standard deviation 10^-15.
+
+Fresh independent full build and importer passed **70 distinct standard-only axiom reports** (40 base and 30 probability-law bridge); no new axioms or placeholders. The full arbitrary weights, ambient dimensions/ranks, common-radial extension, and extended-valued test conventions remain mathematical prose. This is the actual specific planar equal-weight counterexample, not just a geometric surrogate. Pinned Lean/Mathlib build wrapper supplies dependencies, public clean-checkout CI pending.
