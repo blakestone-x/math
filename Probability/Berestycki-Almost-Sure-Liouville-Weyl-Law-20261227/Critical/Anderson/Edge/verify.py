@@ -103,3 +103,52 @@ for n in range(2, 1025):
     assert mu*(g-1) < nu < g-1 and g*mu < beta < 1
     assert 0 < theta < g-1-nu and beta < 1-theta
 print("Multiscale parameter checks through mu=1023/1024 passed")
+
+# Hessian identity and gradient volume on a fully explicit pencil.
+from itertools import combinations, product
+from sympy import diff, trace
+u, v, w = symbols("s u w", real=True)
+A = diag(-1, 0, 0, 2)
+e1 = Matrix([[1, 2, 0, 1], [2, 5, 1, 2],
+             [0, 1, 1, 0], [1, 2, 0, 1]])
+e2 = Matrix([1, 0, 2, -1])
+e2 = e2 * e2.T
+Auv = A + u*e1 + v*e2
+def dd(x, y):
+    return 4*(x*x+x*y+y*y) + 2
+def gram_entry(e, f):
+    return sum(dd(A[i,i], A[j,j])*e[i,j]*f[j,i]
+               for i in range(A.rows) for j in range(A.rows))
+F = trace(Auv**4 + Auv**2)
+hessian = Matrix(2, 2, lambda i,j: diff(F, [u,v][i], [u,v][j]))
+pred = Matrix(2, 2, lambda i,j: gram_entry([e1,e2][i], [e1,e2][j]))
+assert hessian.subs({u:0,v:0}) == pred
+assert pred.is_positive_definite
+# Compare integrated Jacobian to the area from the boundary curve.
+primitive = diff(F,u)
+def boundary(variable, fixed, high, low, l, r):
+    term=primitive*diff(F,v,variable)
+    return integrate(term.subs(fixed, high)-term.subs(fixed,low),(variable,l,r))
+area=integrate(hessian.det(),(u,-1,1),(v,-1,1))
+assert area == boundary(v,u,1,-1,-1,1)-boundary(u,v,1,-1,-1,1)
+print("Hessian on a double eigenvalue, integrated determinant", area)
+
+# Disjoint families of Cauchy-Binet terms in the multiplicity count.
+for k in (1,2,3):
+    n=k+1
+    rows=Matrix(k,n, lambda i,j: (i+1)**j)
+    comps=[rows.row(i).T*rows.row(i) for i in range(k)]
+    G=Matrix(k, k, lambda i,j: trace(comps[i]*comps[j]))
+    cols=Matrix([list(M) for M in comps])
+    total=0
+    for a_idx in combinations(range(n),k):
+        sub=0
+        for b_idx in product(a_idx, repeat=k):
+            sub+=cols[:,[a*n+b for a,b in zip(a_idx,b_idx)]].det()**2
+        # Normalize an interpolating vector and use Cauchy-Schwarz.
+        S=rows[:,a_idx]
+        y=S.inv()*Matrix.ones(k,1)
+        assert sub*y.dot(y)**k >= S.det()**2 > 0
+        total+=sub
+    assert 0 < total <= G.det()
+    print("Restricted / full Gram determinant, k =",k, total,"/",G.det())
