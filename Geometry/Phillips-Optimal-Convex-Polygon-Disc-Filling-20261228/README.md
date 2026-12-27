@@ -15,3 +15,7 @@
 ## All dimensions: convex polytopes
 
 [Sharp global Zador deficit and all optimal center allocations](All-Convex-Polytopes-Exact-Zador-Law.md). Uncovered volume scales as \(N^{-2/(d-1)}\) with explicit weighted medial-sheet coefficient; classical quantization and Phillips's dissertation special cases credited. For a three-dimensional cube the asymptotic uncovered volume fraction is \(320/(9\sqrt3 N)\). [Audit A](All-Convex-Polytopes-Audit-A.md) · [Audit B](All-Convex-Polytopes-Audit-B.md). No microscopic lattice crystallization claim.
+
+### Machine-checked geometric core
+
+[Actual Lean 4 six-disk containment and central disk redundancy](Formal-ThreeReflex/), separately replayed with 46 declarations and standard axioms only. The global variational/topological conclusion is prose, not fully formalized.
