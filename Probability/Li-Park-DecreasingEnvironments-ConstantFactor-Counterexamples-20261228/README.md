@@ -15,3 +15,7 @@ Negative answer to Li–Park Question 7.4: deterministic one-drop conductances d
 ## Simultaneous bounded degree and total conductance
 
 [Direct weighted shortcut and finite binary-tree room construction](simultaneous-bounded-degree-total.md) strengthens the earlier separate reductions: max combinatorial degree and every weighted vertex total are both ≤5, all edge weights≤1, deterministic one-drop fixed-factor decrease, every frozen network recurrent and actual walk transient almost surely. This simultaneously meets both restrictions in Remark6.5 and answers the final §7 almost-sure question. [Audit A](simultaneous-audit-a.md) · [Audit B](simultaneous-audit-b.md). No uniform positive lower bound on weights.
+
+## Uniform degree/total bound in the opposite Question7.4 direction
+
+[Branching grouped binary-room construction](q74-uniform-degree-total.md) · [Audit A](q74-uniform-audit-a.md) · [Audit B](q74-uniform-audit-b.md). Fixed graph max degree and total conductance both ≤5, every frozen network transient, actual walk recurrent almost surely. This stronger alternative is not asserted planar, unlike original degree-four spine construction. Same source question; priority provisional.
