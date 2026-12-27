@@ -9,3 +9,5 @@ For arbitrary end-clique sizes and any number of intermediate 2-cliques, the act
 ## Complete K-chain boundary
 
 [All K-chains classification](All-K-Chains-Classification.md) · [Audit A](Classification-Audit-A.md) · [Audit B](Classification-Audit-B.md). Powerful-tableau equality for every elementary shape holds iff every internal clique has size 2. Any internal clique of size≥3 gives an explicit distinct strict-slot witness in shape (n−2,2), hence coefficient overcount at q=1 of at least the sum of internal excess sizes. Positive direction uses the audited Conj7.10 proof; source non-slotting coefficient prior credited. No general e-positivity claim.
+
+[Actual Lean all-composition negative witness](Formal-StrictSlot/), 40 independently replayed declarations. Source generating-function bridge remains prose.
