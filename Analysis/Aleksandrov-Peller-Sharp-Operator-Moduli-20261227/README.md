@@ -4,6 +4,12 @@
 
 [Manuscript](paper.pdf) · [Editable source](paper.tex) · [Internal reviews](reviews) · [Formal verification and limits](formal/README.md) · [Run the exact checks](verify.py) · [Research handoff](HANDOFF.md)
 
+## Three companion papers
+
+* [Higher differences at specified dimension and scale](Joint/README.md) gives a sharp two-parameter formula in every order. In an intermediate range it improves both separate estimates by an unbounded factor. [PDF](Joint/paper.pdf)
+* [Planar Cauchy commutators](Trace/README.md) gives a single rank-one test for holomorphicity, sharp rearrangement bounds, the singular-value asymptotic and a torus extension. [PDF](Trace/paper.pdf)
+* [Differential constraints and the weak trace ideal](Trace/Constraints/README.md) proposes a general explanation for the two distinct logarithmic exponents in the planar theorem. A third case has an estimate by total variation without any logarithmic factor. [PDF](Trace/Constraints/paper.pdf)
+
 ## What the problem means
 
 A Lipschitz rule moves two numbers apart by at most a fixed multiple of their original distance. For a symmetric matrix one can apply the rule to each eigenvalue and keep the eigenvectors. Two nearby matrices can have different eigenvectors. How much larger can the change become?
@@ -32,11 +38,13 @@ Write $\Omega_{f,I,N}(h)$ for the supremum of $\|f(S)-f(T)\|$ for selfadjoint $N
 * **Theorems 11 and 14.** For unitaries, analytic functions continuous on the closed disk already attain the joint order in Theorem 1. Requiring a continuous derivative bounded by one with modulus at most $\eta$ gives sharp order $h(1+\int_{\max(h,1/N)}^1\min(1,\eta(t))\,dt/t)$. In particular the Dini condition is necessary and sufficient for every function in that class to be operator Lipschitz. [Interpolation](analytic.tex) · [Continuous derivatives and prescribed lower rates](dini.tex).
 * **Theorem 16 and Corollary 17.** For normal $S,T$ and a contraction $X$, control of $\|SX-XT\|\le h$ alone gives $\|f(S)X-Xf(T)\|\le C\omega_*(h)$. The proof addresses the questions following (1.7) and (1.8) in [the 2012 paper](https://arxiv.org/abs/1108.4637). The difference from earlier estimates controlling both the original and the adjoint perturbations is discussed in [Nazarov and Peller §8](https://arxiv.org/abs/1308.5147v1). [Two proofs and domain issues](normal.tex).
 
+* **Theorem 18 and Corollary 19.** A single trace-norm bound on $SX-XT$ of size h gives $s_j(f(S)X-Xf(T))\le C\omega(h/j)$ by the established Caspers–Sukochev–Zanin weak theorem and Lipschitz approximation. The resulting estimates in every Schatten–Lorentz space of first index above one are sharp for each given modulus. One symbol works for all exponents and perturbation sizes, with one rank-one perturbation for each h. This is sharpness of the quasi-norms. We do not claim the same perturbation attains the pointwise bound at all j. [Proof](ap-lorentz.tex) · [Audit](reviews/ap-endpoint-audit.md)
+
 ## Verification and uncertainties
 
 The statements above are mathematical arguments under review. The [formal proof](formal/README.md) establishes the full Lipschitz lower bound in real coordinates with constant $1/4096$, in every dimension and at every scale in Theorem 1. The interpretation by spectral calculus and the upper bounds are on paper. The [exact calculations](checks.txt) test weighted row estimates through depth seven and mixed difference identities through order six. They do not justify passage to all depths or orders. The manuscript gives proofs for those passages. [Source comparison](scope.tex) · [Priority search](reviews/ap-priority-cmb.md) · [Analytic and normal operator audit](reviews/ap-analytic-cmb.md) · [Second normal operator audit](reviews/ap-normal-audit.md).
 
-The reports are independent internal agent checks. No outside review or priority certification has occurred. Coverage of older non-English publications and later work under alternative terminology is incomplete. We make no priority claim for the interval extension. Sharp numerical constants and the optimal size dependence in higher orders remain separate questions.
+The reports are independent internal agent checks. No outside review or priority certification has occurred. Coverage of older non-English publications and later work under alternative terminology is incomplete. We make no priority claim for the interval extension. Sharp numerical constants remain separate questions. The higher-order size dependence is treated in the first companion manuscript.
 
 Run from this directory with LaTeX, Python 3 and SymPy installed.
 

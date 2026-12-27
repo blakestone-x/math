@@ -44,8 +44,8 @@ def identical(path, expected, actual):
 
 def manuscripts():
     sources = list(paths("paper.tex"))
-    if len(sources) != 38 or {s.with_suffix(".pdf") for s in sources} != set(paths("paper.pdf")):
-        raise SystemExit("Expected 38 source and PDF pairs")
+    if len(sources) != 41 or {s.with_suffix(".pdf") for s in sources} != set(paths("paper.pdf")):
+        raise SystemExit("Expected 41 source and PDF pairs")
     for tex in sources:
         base = tex.parent
         with tempfile.TemporaryDirectory() as out:
