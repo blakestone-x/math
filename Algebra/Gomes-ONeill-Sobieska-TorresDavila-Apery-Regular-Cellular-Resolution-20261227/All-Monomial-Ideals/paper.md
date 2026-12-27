@@ -1,0 +1,56 @@
+# All monomial ideals of every numerical semigroup ring admit explicit Taylor-like regular cellular resolutions
+
+27 December 2026. Two independent internal mathematical/source audits passed. Companion to the regular cellular realization of the infinite Apéry resolution, not a separate claimed new Coxeter topology. External priority remains provisional.
+
+## 1. Exact source and scope
+
+Gomes, O'Neill, Sobieska, Torres Dávila, *Infinite free resolutions over numerical semigroup algebras via Apéry specialization*, Ark. Mat. 64 (2026), 67–89, DOI 10.4310/ARKIV.2026.v64.n1.a3. Preprint arXiv:2405.01700v1 printed p.19, §6 Problem 6.7 asks for a Taylor-like resolution for monomial ideals over R, the numerical semigroup algebra; the author-uploaded final journal version retains Problem 6.7 on printed p.87: https://www.researchgate.net/publication/405348476_Infinite_free_resolutions_over_numerical_semigroup_algebras_via_Apery_specialization. Their Conjecture 6.5 (cellular structure on infinite Apéry resolution) is addressed by the parent companion, which provides the actual regular CW normal-words model and signs. This note answers Problem 6.7 affirmatively in the explicit sense of a combinatorially indexed, monomial-labeled, generally infinite, regular cellular free resolution with finite rank in every homological degree. It resolves arbitrary monomial ideals and their quotients over R itself, not over the ambient polynomial ring. It is generally nonminimal, like Taylor's original construction, and uses all m minimal residue representatives of the ideal, rather than only its minimal R-generators. No universal finite projective dimension claim.
+
+The source directly credits [38], Aleksandra Sobieska, *A Taylor resolution over complete intersections*, Journal of Algebra 636 (2023), 716–731. That prior handles an ambient polynomial ring modulo a regular sequence, not arbitrary numerical semigroup rings. We also found a 2026 author seminar by Janet Vassilev about joint work with Margherita Barile giving Taylor-like and Barile–Macchia-like resolutions on rational normal surfaces: https://math.nmsu.edu/activities/algebra-seminar.html, different ring family. No priority claim against these broad strands of monomial resolution theory. Prior CW normal-word theorem: Björner (1984), *Posets, regular CW complexes and Bruhat order*, §2.5, p.9; Björner–Wachs (1982) normal-word Bruhat universal Coxeter correspondence. See parent for exact links and incidence proof.
+
+## 2. The ideal Apéry representatives
+
+Let S⊂N be a cofinite numerical semigroup, m its multiplicity, and R=k[t^s:s∈S] for any field k. Use positive residue representatives a_r as the source: a_r=min{positive s∈S:s≡r mod m}, so a_0=m. Let I≠0 be any monomial ideal in R. Write E={s∈S:t^s∈I}. It is an additive S-ideal, E+S⊂E, cofinite because it contains e+S for any e∈E. For each r∈Z/m define h_r=min{e∈E:e≡r}. These representatives are nonnegative (strictly positive for proper I). Every e∈E of residue r is uniquely h_r+lm for l∈N, and every such number lies in E. Hence I is free of rank m over k[y], y=t^m, with monomial basis t^{h_r}. These h_r exist for every nonzero monomial ideal, including principal ideals and I=R. They generate I over R, not necessarily minimally. For distinct residues i,j, the ideal property gives h_i+a_{j−i}∈E with residue j, so
+
+ c_{ij}=(h_i+a_{j−i}−h_j)/m ∈ N.
+
+All exponents are genuine nonnegative integers, including c_{0j}, c_{i0}. For any a increments use b_{uv}=(a_u+a_v−a_{u+v})/m≥0 as in the source, with all residue sums computed modulo m. For the maximal monomial ideal I=m_R, h_r=a_r, so this specializes exactly to the parent source resolution shifted by one, not merely something of the same ranks.
+
+## 3. Explicit regular cellular free resolution
+
+The space X is the regular CW complex of nonempty normal words in Z/m, face order by subsequence, prior Bruhat CW realization. Each word v=(v_1,...,v_d) has d−1-dimensional cell; vertices are all residues, and distinct adjacent letters are required. The oriented incidence to a normal facet formed by deleting position i is (−1)^{d−i}. A deletion producing adjacent equality is not a facet and is omitted. The empty word is the formal augmentation. See the parent detailed regular realization, orientation signs and proof of facet adjacency; these are independent of S and I.
+
+For a nonempty word v label the (d−1)-cell by
+
+ L_I(v)=h_{v_1}+∑_{j=2}^d a_{v_j−v_{j−1}},   M_I(v)=t^{L_I(v)}.
+
+L_I(v) lies in E by the ideal property. Every normal facet u formed by deleting one position has L_I(v)−L_I(u)∈S, explicitly:
+- deletion i=1, d≥2: h_{v_1}+a_{v_2−v_1}−h_{v_2}=m c_{v_1,v_2};
+- deletion 1<i<d: a_{v_i−v_{i−1}}+a_{v_{i+1}−v_i}−a_{v_{i+1}−v_{i−1}}=m b_{v_i−v_{i−1},v_{i+1}−v_i};
+- deletion i=d, d≥2: a_{v_d−v_{d−1}};
+- vertex residue r: monomial t^{h_r} for augmentation to I.
+Any face comparison factors through facets by gradedness, so all face labels divide in R. Distinct positions of a normal word cannot yield identical deleted word, hence each nonzero differential entry is a single signed monomial.
+
+Define F_n(I)=⊕_{|v|=n+1} R(−L_I(v)), with basis e_v for n≥0, free rank m(m−1)^n for m≥2. For m=1 only the single vertex occurs and all higher modules vanish. The augmentation F_0→I sends e_(r) to t^{h_r}. For n≥1 the map F_n→F_{n−1} is
+
+ ∂e_v=Σ_{i: v\i normal} (−1)^{|v|−i} t^{L_I(v)−L_I(v\i)} e_{v\i}.
+
+Thus the differential is completely explicit from S and I's m residue data, without any Gröbner calculation, syzygy recursion or minimization. This is the homogenization of the oriented cellular chain and ∂²=0 by telescoping exponents and incidence cancellation. The augmented complex is F_•→I. Composing F_0→I with I⊂R and then R→R/I gives the free complex resolving the quotient, with G_0=R, G_{n+1}=F_n(I). An ideal I=0 has the trivial zero resolution, quotient R free. If I=R the displayed complex resolves R (and with augmentation into R resolves the zero quotient nonminimally); no special labels are needed. For proper nonzero I all labels are positive.
+
+## 4. Exactness by finite homogeneous contraction
+
+Fix integer s. The homogeneous degree-s chain of F_n(I) has one k-basis element t^{s−L_I(v)}e_v for each cell with s−L_I(v)∈S. Such cells form a subcomplex X_s because labels divide along faces. It is finite: |v|≤1+s/m when s≥0 as h_r≥0 and each increment a_r≥m; for negative s none. In degree s with s∉E there are no cells (L_I(v)∈E, residual is in S), and the target I has zero component. If s∈E then the target is k t^s and the augmentation on each vertex in X_s is coefficient +1, so exactness is reduced acyclicity of the augmented cellular chains. At least one vertex q=s mod m is present: s−h_q is a nonnegative multiple of m.
+
+Define a degree-raising homotopy H of the augmented cellular chain by appending q to every nonempty normal v whose last letter differs from q, and zero if its last letter equals q. On the empty symbol define H(empty)=(q). This preserves X_s: if r=q−last(v) is nonzero, then s−L_I(v)∈S and has residue r since L_I(v)≡v_d. Therefore s−L_I(v)=a_r+lm for l≥0 and the appended word adds exactly a_r to the label, leaving residual lm∈S. Appending is normal because last(v)≠q.
+
+With the reverse-index signs, ∂H+H∂=Id on each word. If last(v)≠q, deleting the appended q gives v with +1, while deleting an earlier letter has sign opposite to its original deletion; the resulting word is the append of that deletion and cancels the corresponding H∂ term. If deletion would be nonnormal, the appended result is still nonnormal; if deletion of the last letter makes the new last letter q, the attempted append degenerates and both corresponding terms vanish. If last(v)=q then H(v)=0; all deletions except the last still end in q and have H=0, while deleting the last has sign +1 and appending recovers v, including the one-letter case using H(empty). The empty case is ∂H(empty)=empty. These identities hold integrally and therefore over every field. The augmented complex in every degree is exact, and so is the graded R-free chain. This proves the Taylor-like resolution in full, including all ideals and all multiplicities.
+
+## 5. Exact polyhedral ideal-data refinement and scope of Problem 6.6
+
+For fixed m, regard a_r and h_r as data with integer residue constraints. The a's obey source semigroup inequalities and h's obey h_r∈S, h_i+a_{j−i}≥h_j for all distinct i,j. Two pairs (S,I), (S',I') with same m need not give the same Betti numbers solely from the underlying semigroup's Kunz cone face. But the exact zero pattern of the finite nonnegative arrays b_{uv}, c_{ij} determines the entire complex after tensoring with the respective residue fields, because every nonzero first-merge exponent is c, every middle-merge b, and all last-face monomials have positive degree and vanish. Thus equal zero patterns give identical signed integral matrix patterns on the normal words; over a fixed field (or fields of the same characteristic), the resulting complexes give all the same Betti numbers. No cross-characteristic constancy without torsion-freeness is asserted. This is a finite polyhedral chamber refinement on augmented ideal Apéry data. It also gives joint simultaneous matrix specialization from the same formal finite arrays, and simultaneous minimization by row and column operations on unit coefficients if desired. We claim no general equality on semigroup face alone.
+
+One concrete full family of source Problem 6.6 is the maximal monomial ideal and all its translations by a principal monomial: if I=t^s m_R, then h_r=s+a_{r−s mod m}, and modulo the natural translation of residues the c-array equals the b-array. The shifted complex resolves I in a way depending on the underlying Kunz face, and its Betti numbers coincide with those of m_R; the source already proves the latter, so this is prior-derived rather than a new solution to the full Problem 6.6. The specific source's example M=R/⟨x_1,...,x_{m−1}⟩ is not asserted to be constant across unrefined Kunz faces: its h_0=minimum of a_i+a_{−i} over nonzero i can change minimizer set as the pair varies. Our data-refined equality covers it only when the extra zero pattern is fixed. No unresolved Problem 6.6 claim is required for the exact Problem 6.7 theorem.
+
+## 6. Priority and verification
+
+Parent frozen manuscript: [parent proof](../paper.md), 14079 UTF-8 bytes. The parent and this extension received separate independent mathematical audits. Current live blakestone-x/math exact arXiv 2405.01700 search returned no files immediately before parent freeze. Direct source/title and exact Taylor-like numerical semigroup searches located the actual paper and its published open question, prior complete intersection construction and different rational normal surface work, no exact all-semigroup ideal formula. Same-author primary recent publications page (Sobieska, https://soloist.ai/combinatola/research) lists complete-intersection Taylor resolution and original infinite Apéry paper, not this all-ideal extension. Specialty indexed aiXiv/WRS searches for Apéry resolution no matching title; incomplete direct archive coverage means priority remains provisional. No historical first claim, no numerical or physical experiment.
