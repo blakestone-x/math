@@ -1,0 +1,5 @@
+# Worst-case stationary GI/GI/1 mean wait: exact compactification and certified global approximation
+
+Two independent mathematical/source audits. Arbitrary simultaneous varying independent nonnegative arrival/service distributions with bounded second moments have exact weak-limit mean-wait defect equal to escaping service second moment divided by twice drift, while arrival escape cancels. Full fixed-iid joint two-moment supremum exactly equals continuous corrected objective maximum over the weak compact at-most-moments core; all optimizing limits characterized, certified rational arbitrary-accuracy global approximation by explicit horizon and moment-preserving grid. Earlier bounded-core variance-defect/restoration and EvidencePress Dec9 DKT-II disproof explicitly credited; no duplicate theorem, closed numerical sharp value, efficiency claim or unrestricted exact-moment attainment. No operational queue guarantee. Priority provisional.
+
+[Proof](Proof.md) · [Audit A](Audit-A.md) · [Audit B](Audit-B.md)

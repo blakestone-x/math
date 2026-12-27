@@ -12,6 +12,8 @@
 
 **New sharp PDE classification:** [Exact all-p commutator interval on every planar polygon, including holes](Analysis/TerElst-Ouhabaz-Polygon-DtN-Exact-Sharp-Commutator-Interval-20261228/), determined by the most reentrant angle; every nonconstant Lipschitz multiplier fails at and outside both endpoints. Dual cold; stronger companion to Problem3, classical kernel/commutator prior credited.
 
+**New queueing extremal method:** [Unrestricted joint GI/GI/1 exact variance escape law, attained weak compact core and certified global approximation](Probability/VanLeeuwaarden-Worst-Case-GIGI1-Exact-Variance-Escape-Compactification-20261228/), source fixed bounded-core prior and Dec9 DKT-II disproof explicitly credited. Service variance escape only, no explicit closed optimizer claim. Dual cold.
+
 **New stochastic geometry theorem:** [All intrinsic volumes of drifted random-walk and averaged convex hulls have exact covariance-only variational LIL constants and joint cluster sets](Probability/Cygan-Sandric-Sebek-Wade-Drifted-Hull-All-Intrinsic-Volumes-Slice-LIL-20261228/), deterministic stretch-to-slices identity solves intermediate-volume obstacle, published path/endpoint prior credited, numerical variational constants remain open, dual cold.
 
 **New full symbolic support theorem in Lean:** [Directed separating weights S1–S3 iff strong connectivity](Graph-Theory/Pineda-Montoya-EtAl-Separating-Weights-Directed-Support-Classification-20261228/DirectedSeparation-Lean/), actual fraction-field eigenvectors, and all numerical nonstrong weights obstructed. Five modules and stand-alone importer fresh replay123 unique standard-only declarations. Exact positive-domain polynomial and degree remain prose; full symmetric Galois not formalized.
