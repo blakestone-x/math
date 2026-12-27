@@ -1,0 +1,5 @@
+# Noisy sample-space reduction: exact lifetimes and terminal-size laws
+
+Candidate disproof of [Yadav's 2017 statistical equivalence conjecture](https://arxiv.org/pdf/1609.05727), explicitly reiterated in the 2025 continuous work. The exact finite-N PGF yields an exponential fixed-noise limit, whereas the drifted Cauchy record count has a separately known nonexponential Mittag–Leffler law in the interior regime. All crossover limits and moments follow, including the literal exclusive-reset chain.
+ 
+[Discrete proof](paper.md) · [audit A](audit-a.md) · [audit B](audit-b.md). [Continuous companion](continuous.md) for [Chhimpa–Yadav 2025](https://arxiv.org/pdf/2507.18086): exact lifetime PGF and crossovers, terminal size uniform under their uniform dynamics and independent of lifetime, and exact weighted occupation exponent above threshold (not a terminal distribution). [Audit A](continuous-audit-a.md) · [audit B](continuous-audit-b.md). Two independent internal math/source audits passed per manuscript, priority provisional. The record limit and power law mechanism already in prior; no claim about unreleased code or physical fragmentation.
