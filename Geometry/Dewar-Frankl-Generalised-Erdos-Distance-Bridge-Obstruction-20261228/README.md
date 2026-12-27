@@ -1,5 +1,11 @@
 # Generalized Erdős distances and the role of bridges
 
+## New pinned results on structured sets · 27 December 2026
+
+[Proof guide and reproducible checks](pin-scales/README.md) · [One bounded-doubling factor](pin-scales/horizontal-doubling.md) · [Congruence restrictions](pin-scales/crt-pins.md) · [Geometric estimates](pin-scales/perpendicular.md) · [Graph consequences](pin-scales/graphs.md)
+
+The new drafts reach the sharp pinned scale for dense subsets of oblique products with one bounded-doubling factor and for grids with independent restrictions at the prime powers of a modulus. The perpendicular-direction argument gives linear counts at every grid pin in specified sparse regimes. The unrestricted pinned conjecture and the universal bridge formula remain unresolved here.
+
 ## Curves, pinned distances and all bridge trees · 27 December 2026
 
 [Quantitative doubling follow-up](hinge-transfer/star/finite-degree.md) · [Box iteration](hinge-transfer/star/log-doubling.md). For subsets of fixed-rank progressions with polynomial coefficient ranges, we propose a bound losing only a power of $1+\log(|P-P|/n)$ beyond the conjectured pinned order. This conditional result allows the doubling ratio to grow.
