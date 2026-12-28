@@ -2,7 +2,7 @@
 
 ## Selected independently audited mathematical milestones · 28 December 2026
 
-- [Fullerene normalized character Open Problem 5](Graph-Theory/Bille-Buchstaber-Spodarev-Fullerene-Normalized-Character-Open-Problem-5-20261228/README.md): all feasible sizes, point-mass limit zero, linear range from fixed primitive capped tubes; prior local limit credited.
+- [Fullerene normalized character Open Problem 5](Graph-Theory/Bille-Buchstaber-Spodarev-Fullerene-Normalized-Character-Open-Problem-5-20261228/README.md): all feasible sizes, point-mass limit zero, linear range from fixed primitive capped tubes; prior local limit credited. [Universal unnormalized twelve-cone correction](Graph-Theory/Bille-Buchstaber-Spodarev-Fullerene-Normalized-Character-Open-Problem-5-20261228/Universal-Twelve-Cone-Correction.md) conditional on He’s good-shape theorem; [global size-order obstruction](Graph-Theory/Bille-Buchstaber-Spodarev-Fullerene-Normalized-Character-Open-Problem-5-20261228/Size-Order-Obstruction.md) follows from the parent all-size limits.
 
 - [Annals 2004 planar cover-time lower-coefficient conjecture](Probability/Dembo-Peres-Rosen-Zeitouni-Planar-Cover-Time-Conjecture-Counterexamples-20261228/README.md): exact connected simple planar counterexamples for all named maximum degrees; prior numerical concern and exact lattice/GFF ingredients credited. [Five-page manuscript](Probability/Dembo-Peres-Rosen-Zeitouni-Planar-Cover-Time-Conjecture-Counterexamples-20261228/Planar-Cover-Times.pdf). [Stronger extremal upper bound](Probability/Dembo-Peres-Rosen-Zeitouni-Planar-Cover-Time-Conjecture-Counterexamples-20261228/Extremal-Upper-Infimum.md): attainable limiting coefficients at most 2/d times the proposed constants for d=3,4,6; no optimal universal lower claim.
 

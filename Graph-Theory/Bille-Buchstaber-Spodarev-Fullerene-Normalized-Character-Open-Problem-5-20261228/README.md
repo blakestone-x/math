@@ -2,6 +2,8 @@
 
 Internally audited theorem, 28 December 2026. Two independent cold mathematical/source checks and director reconstruction passed; external priority provisional. This answers the published Open Problem 5, and disproves the suggested nondegenerate Gamma-shaped limiting law. It is a new consequence of recent local convergence and classical cap constructions, with both fully credited. No claim the prior local weak convergence theorem, or the separate character-injectivity conjecture, is new.
 
+**Follow-on results:** [universal twelve-cone correction](Universal-Twelve-Cone-Correction.md), conditional on He’s cone-shape compactness theorem; [fixed character parameters cannot globally order sizes](Size-Order-Obstruction.md), an immediate consequence of this parent.
+
 ## 1. Source and scope
 Artur Bille, Victor Buchstaber, Evgeny Spodarev, "Some Open Mathematical Problems on Fullerenes", J. Chem. Inf. Model. 65 (2025), 2911–2923, DOI https://doi.org/10.1021/acs.jcim.4c01997, preprint current unversioned https://arxiv.org/abs/2410.19322 v1 Oct25 2024, full HTML https://arxiv.org/html/2410.19322v1. Final published §5.2 p.2921 Eq.(4) (preprint Eq.(3) lines 387–395) Open Problem 5 explicitly asks for convergence and explicit law of
  [ch_{1/2,1/4}(T_n)−min_G ch_{1/2,1/4}(G)]/[max_G ch_{1/2,1/4}(G)−min_G ch_{1/2,1/4}(G)]
