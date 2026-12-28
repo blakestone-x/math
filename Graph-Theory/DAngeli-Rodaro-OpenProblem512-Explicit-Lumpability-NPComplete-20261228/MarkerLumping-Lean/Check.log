@@ -1,0 +1,330 @@
+MarkerLumping.mem_block.{u_1, u_3} {V : Type u_1} {L : Type u_3} [Fintype V] [DecidableEq V] [DecidableEq L] {p : V → L}
+  {a : L} {i : V} : i ∈ MarkerLumping.block p a ↔ p i = a
+'MarkerLumping.mem_block' depends on axioms: [propext, Quot.sound]
+MarkerLumping.block_formula.{u_1, u_2} {V : Type u_1} {D : Type u_2} [Fintype V] [Fintype D] [DecidableEq V]
+  [DecidableEq D] (C : ℚ) (u b : V → D → ℚ) (i : V) (B : Finset V) :
+  ∑ j ∈ B, MarkerLumping.adj C u b i j = ↑B.card * C + MarkerLumping.dot (u i) (MarkerLumping.blockSum b B)
+'MarkerLumping.block_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.block_constraint.{u_1, u_2, u_3} {V : Type u_1} {D : Type u_2} {L : Type u_3} [Fintype V] [Fintype D]
+  [DecidableEq V] [DecidableEq D] [DecidableEq L] {C : ℚ} {u b : V → D → ℚ} {p : V → L}
+  (h : MarkerLumping.Lumpable (MarkerLumping.adj C u b) p) {i i' : V} (hi : p i = p i') (a : L) :
+  MarkerLumping.dot (u i - u i') (MarkerLumping.blockSum b (MarkerLumping.block p a)) = 0
+'MarkerLumping.block_constraint' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.block_zero_lump.{u_1, u_2, u_3} {V : Type u_1} {D : Type u_2} {L : Type u_3} [Fintype V] [Fintype D]
+  [DecidableEq V] [DecidableEq D] [DecidableEq L] {C : ℚ} {u b : V → D → ℚ} {p : V → L}
+  (h : ∀ (a : L), MarkerLumping.blockSum b (MarkerLumping.block p a) = 0) :
+  MarkerLumping.Lumpable (MarkerLumping.adj C u b) p
+'MarkerLumping.block_zero_lump' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.span_annihilator.{u_1, u_2} {V : Type u_1} {D : Type u_2} [Fintype V] [Fintype D] [DecidableEq V]
+  [DecidableEq D] {u : V → D → ℚ} (hspan : MarkerLumping.SpanningRows u) {B : Finset V} (hB : Fintype.card D < B.card)
+  (z : D → ℚ) (hz : ∀ i ∈ B, ∀ j ∈ B, MarkerLumping.dot (u i - u j) z = 0) : z = 0
+'MarkerLumping.span_annihilator' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.strict_dot_nonzero.{u_2} {D : Type u_2} [Fintype D] [DecidableEq D] (x z : D → ℚ)
+  (hz : ∀ (k : D), 0 ≤ z k) (hZ : ∃ k, 0 < z k) (hx : (∀ (k : D), 0 < x k) ∨ ∀ (k : D), x k < 0) :
+  MarkerLumping.dot x z ≠ 0
+'MarkerLumping.strict_dot_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.nonmarker_block_impossible.{u_1, u_2, u_3} {V : Type u_1} {D : Type u_2} {L : Type u_3} [Fintype V]
+  [Fintype D] [DecidableEq V] [DecidableEq D] [DecidableEq L] {C : ℚ} {u b : V → D → ℚ} {p : V → L}
+  (hOrd : MarkerLumping.OrderedRows u) (hL : MarkerLumping.Lumpable (MarkerLumping.adj C u b) p) {i j : V} (hij : i ≠ j)
+  (hEq : p i = p j) (a : L) (hB : (MarkerLumping.block p a).Nonempty)
+  (hPos : ∀ x ∈ MarkerLumping.block p a, (∀ (k : D), 0 ≤ b x k) ∧ ∃ k, 0 < b x k) : False
+'MarkerLumping.nonmarker_block_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.only_marker_labels.{u_1, u_2, u_3} {V : Type u_1} {D : Type u_2} {L : Type u_3} [Fintype V] [Fintype D]
+  [DecidableEq V] [DecidableEq D] [DecidableEq L] {C : ℚ} {u b : V → D → ℚ} {p : V → L} {v₁ v₂ : V}
+  (hOrd : MarkerLumping.OrderedRows u) (hL : MarkerLumping.Lumpable (MarkerLumping.adj C u b) p)
+  (hMerge : ∃ i j, i ≠ j ∧ p i = p j) (hPos : ∀ (x : V), x ≠ v₁ → x ≠ v₂ → (∀ (k : D), 0 ≤ b x k) ∧ ∃ k, 0 < b x k)
+  (x : V) : p x = p v₁ ∨ p x = p v₂
+'MarkerLumping.only_marker_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.markers_distinct.{u_1, u_3} {V : Type u_1} {L : Type u_3} [Fintype V] [DecidableEq V] [DecidableEq L]
+  {p : V → L} {v₁ v₂ : V} (hlabels : ∀ (x : V), p x = p v₁ ∨ p x = p v₂) (hnon : ∃ i j, p i ≠ p j) : p v₁ ≠ p v₂
+'MarkerLumping.markers_distinct' depends on axioms: [propext, Quot.sound]
+MarkerLumping.large_marker_block.{u_1, u_2, u_3} {V : Type u_1} {D : Type u_2} {L : Type u_3} [Fintype V] [Fintype D]
+  [DecidableEq V] [DecidableEq D] [DecidableEq L] {p : V → L} {v₁ v₂ : V} (hlabels : ∀ (x : V), p x = p v₁ ∨ p x = p v₂)
+  (hdim : 2 * Fintype.card D < Fintype.card V) :
+  Fintype.card D < (MarkerLumping.block p (p v₁)).card ∨ Fintype.card D < (MarkerLumping.block p (p v₂)).card
+'MarkerLumping.large_marker_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.all_block_zero.{u_1, u_2, u_3} {V : Type u_1} {D : Type u_2} {L : Type u_3} [Fintype V] [Fintype D]
+  [DecidableEq V] [DecidableEq D] [DecidableEq L] {C : ℚ} {u b : V → D → ℚ} {p : V → L} {v₁ v₂ : V}
+  (hOrd : MarkerLumping.OrderedRows u) (hSpan : MarkerLumping.SpanningRows u)
+  (hdim : 2 * Fintype.card D < Fintype.card V) (hL : MarkerLumping.Lumpable (MarkerLumping.adj C u b) p)
+  (hMerge : ∃ i j, i ≠ j ∧ p i = p j) (hPos : ∀ (x : V), x ≠ v₁ → x ≠ v₂ → (∀ (k : D), 0 ≤ b x k) ∧ ∃ k, 0 < b x k)
+  (a : L) : MarkerLumping.blockSum b (MarkerLumping.block p a) = 0
+'MarkerLumping.all_block_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.columns_total.{u_1, u_2} {A : Type u_1} {D : Type u_2} [Fintype A] [Fintype D] [DecidableEq A]
+  [DecidableEq D] (inc : A → D → ℚ) : MarkerLumping.blockSum (MarkerLumping.columns inc) Finset.univ = 0
+'MarkerLumping.columns_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.first_block_sum.{u_1, u_2, u_3} {A : Type u_1} {D : Type u_2} {L : Type u_3} [Fintype A] [Fintype D]
+  [DecidableEq A] [DecidableEq D] [DecidableEq L] (inc : A → D → ℚ) (p : MarkerLumping.Vertices A → L)
+  (h : p MarkerLumping.first ≠ p MarkerLumping.second) (k : D) :
+  MarkerLumping.blockSum (MarkerLumping.columns inc) (MarkerLumping.block p (p MarkerLumping.first)) k =
+    ∑ i ∈ MarkerLumping.selected p, inc i k - 1
+'MarkerLumping.first_block_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.second_block_sum.{u_1, u_2, u_3} {A : Type u_1} {D : Type u_2} {L : Type u_3} [Fintype A] [Fintype D]
+  [DecidableEq A] [DecidableEq D] [DecidableEq L] (inc : A → D → ℚ) (p : MarkerLumping.Vertices A → L)
+  (h : p MarkerLumping.first ≠ p MarkerLumping.second) (k : D) :
+  MarkerLumping.blockSum (MarkerLumping.columns inc) (MarkerLumping.block p (p MarkerLumping.second)) k =
+    (∑ i, if p (Sum.inl i) = p MarkerLumping.second then inc i k else 0) + (1 - ∑ i, inc i k)
+'MarkerLumping.second_block_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.labels_selected.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] (J : Finset A) :
+  MarkerLumping.selected (MarkerLumping.labels J) = J
+'MarkerLumping.labels_selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.labels_regular.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] (J : Finset A) :
+  ∃ i j, MarkerLumping.labels J i ≠ MarkerLumping.labels J j
+'MarkerLumping.labels_regular' depends on axioms: [propext, Quot.sound]
+MarkerLumping.labels_merge.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] (J : Finset A) [Nonempty A] :
+  ∃ i j, i ≠ j ∧ MarkerLumping.labels J i = MarkerLumping.labels J j
+'MarkerLumping.labels_merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.exactCover_lump.{u_1, u_2} {A : Type u_1} {D : Type u_2} [Fintype A] [Fintype D] [DecidableEq A]
+  [DecidableEq D] {inc : A → D → ℚ} {J : Finset A} (hJ : MarkerLumping.ExactCover inc J) (C : ℚ)
+  (u : MarkerLumping.Vertices A → D → ℚ) :
+  MarkerLumping.Lumpable (MarkerLumping.adj C u (MarkerLumping.columns inc)) (MarkerLumping.labels J)
+'MarkerLumping.exactCover_lump' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.columns_nonmarker.{u_1, u_2} {A : Type u_1} {D : Type u_2} [Fintype A] [Fintype D] [DecidableEq A]
+  [DecidableEq D] (inc : A → D → ℚ) (hInc : ∀ (i : A), (∀ (k : D), 0 ≤ inc i k) ∧ ∃ k, 0 < inc i k)
+  (v : MarkerLumping.Vertices A) (h₁ : v ≠ MarkerLumping.first) (h₂ : v ≠ MarkerLumping.second) :
+  (∀ (k : D), 0 ≤ MarkerLumping.columns inc v k) ∧ ∃ k, 0 < MarkerLumping.columns inc v k
+'MarkerLumping.columns_nonmarker' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.lump_exactCover.{u_1, u_2, u_3} {A : Type u_1} {D : Type u_2} {L : Type u_3} [Fintype A] [Fintype D]
+  [DecidableEq A] [DecidableEq D] [DecidableEq L] {inc : A → D → ℚ} {u : MarkerLumping.Vertices A → D → ℚ} {C : ℚ}
+  (hInc : ∀ (i : A), (∀ (k : D), 0 ≤ inc i k) ∧ ∃ k, 0 < inc i k) (hOrd : MarkerLumping.OrderedRows u)
+  (hSpan : MarkerLumping.SpanningRows u) (hdim : 2 * Fintype.card D < Fintype.card (MarkerLumping.Vertices A))
+  (p : MarkerLumping.Vertices A → L) (hL : MarkerLumping.Lumpable (MarkerLumping.adj C u (MarkerLumping.columns inc)) p)
+  (hMerge : ∃ i j, i ≠ j ∧ p i = p j) (hNon : ∃ i j, p i ≠ p j) :
+  p MarkerLumping.first ≠ p MarkerLumping.second ∧
+    MarkerLumping.ExactCover inc (MarkerLumping.selected p) ∧
+      ∀ (i j : MarkerLumping.Vertices A),
+        p i = p j ↔
+          MarkerLumping.labels (MarkerLumping.selected p) i = MarkerLumping.labels (MarkerLumping.selected p) j
+'MarkerLumping.lump_exactCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.reduction_iff.{u_1, u_2} {A : Type u_1} {D : Type u_2} [Fintype A] [Fintype D] [DecidableEq A]
+  [DecidableEq D] {inc : A → D → ℚ} {u : MarkerLumping.Vertices A → D → ℚ} {C : ℚ} [Nonempty A]
+  (hInc : ∀ (i : A), (∀ (k : D), 0 ≤ inc i k) ∧ ∃ k, 0 < inc i k) (hOrd : MarkerLumping.OrderedRows u)
+  (hSpan : MarkerLumping.SpanningRows u) (hdim : 2 * Fintype.card D < Fintype.card (MarkerLumping.Vertices A)) :
+  (∃ p,
+      MarkerLumping.Lumpable (MarkerLumping.adj C u (MarkerLumping.columns inc)) p ∧
+        (∃ i j, i ≠ j ∧ p i = p j) ∧ ∃ i j, p i ≠ p j) ↔
+    ∃ J, MarkerLumping.ExactCover inc J
+'MarkerLumping.reduction_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.centered_total.{u_1, u_2} {V : Type u_1} {D : Type u_2} [Fintype V] [Fintype D] [DecidableEq V]
+  [DecidableEq D] (a : V → D → ℚ) : MarkerLumping.blockSum (MarkerLumping.centered a) Finset.univ = 0
+'MarkerLumping.centered_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.centered_ordered.{u_1, u_2} {V : Type u_1} {D : Type u_2} [Fintype V] [Fintype D] [DecidableEq V]
+  [DecidableEq D] {a : V → D → ℚ} (h : MarkerLumping.OrderedRows a) :
+  MarkerLumping.OrderedRows (MarkerLumping.centered a)
+'MarkerLumping.centered_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.centered_spanning.{u_1, u_2} {V : Type u_1} {D : Type u_2} [Fintype V] [Fintype D] [DecidableEq V]
+  [DecidableEq D] {a : V → D → ℚ} (h : MarkerLumping.SpanningRows a) :
+  MarkerLumping.SpanningRows (MarkerLumping.centered a)
+'MarkerLumping.centered_spanning' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.row_regular.{u_1, u_2} {V : Type u_1} {D : Type u_2} [Fintype V] [Fintype D] [DecidableEq V]
+  [DecidableEq D] {C : ℚ} {u b : V → D → ℚ} (hb : MarkerLumping.blockSum b Finset.univ = 0) (i : V) :
+  ∑ j, MarkerLumping.adj C u b i j = ↑(Fintype.card V) * C
+'MarkerLumping.row_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.column_regular.{u_1, u_2} {V : Type u_1} {D : Type u_2} [Fintype V] [Fintype D] [DecidableEq V]
+  [DecidableEq D] {C : ℚ} {u b : V → D → ℚ} (hu : MarkerLumping.blockSum u Finset.univ = 0) (j : V) :
+  ∑ i, MarkerLumping.adj C u b i j = ↑(Fintype.card V) * C
+'MarkerLumping.column_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.adj_positive.{u_1, u_2} {V : Type u_1} {D : Type u_2} [Fintype V] [Fintype D] [DecidableEq V]
+  [DecidableEq D] {C : ℚ} {u b : V → D → ℚ} (hC : 0 < C) (hbound : ∀ (i j : V), |MarkerLumping.dot (u i) (b j)| ≤ C / 2)
+  (i j : V) :
+  0 < MarkerLumping.adj C u b i j ∧ C / 2 ≤ MarkerLumping.adj C u b i j ∧ MarkerLumping.adj C u b i j ≤ 3 * C / 2
+'MarkerLumping.adj_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.functional_dot.{u_2} {D : Type u_2} [Fintype D] [DecidableEq D] (f : (D → ℚ) →ₗ[ℚ] ℚ) (x : D → ℚ) :
+  f x = MarkerLumping.dot x fun k => f (Pi.single k 1)
+'MarkerLumping.functional_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.annihilator_spanning.{u_1, u_2} {V : Type u_1} {D : Type u_2} [Fintype V] [Fintype D] [DecidableEq V]
+  [DecidableEq D] (u : V → D → ℚ)
+  (h :
+    ∀ (B : Finset V),
+      Fintype.card D < B.card → ∀ (z : D → ℚ), (∀ i ∈ B, ∀ j ∈ B, MarkerLumping.dot (u i - u j) z = 0) → z = 0) :
+  MarkerLumping.SpanningRows u
+'MarkerLumping.annihilator_spanning' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.moment_ordered (p n d : ℕ) (hp : 0 < p) : MarkerLumping.OrderedRows (MarkerLumping.moment p n d)
+'MarkerLumping.moment_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.augmented_mod (p n d : ℕ) (e : Fin (d + 1) → Fin n) :
+  (MarkerLumping.augmented p n d e).map ⇑(Int.castRingHom (ZMod p)) = Matrix.vandermonde fun i => ↑(↑(e i) + 1)
+'MarkerLumping.augmented_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.augmented_det (p n d : ℕ) [Fact (Nat.Prime p)] (hn : n < p) (e : Fin (d + 1) → Fin n)
+  (he : Function.Injective e) : (MarkerLumping.augmented p n d e).det ≠ 0
+'MarkerLumping.augmented_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.augmentedRat_det (p n d : ℕ) [Fact (Nat.Prime p)] (hn : n < p) (e : Fin (d + 1) → Fin n)
+  (he : Function.Injective e) : (MarkerLumping.augmentedRat p n d e).det ≠ 0
+'MarkerLumping.augmentedRat_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.augmentedRat_apply_zero (p n d : ℕ) (e : Fin (d + 1) → Fin n) (i : Fin (d + 1)) :
+  MarkerLumping.augmentedRat p n d e i 0 = 1
+'MarkerLumping.augmentedRat_apply_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.augmentedRat_apply_succ (p n d : ℕ) (e : Fin (d + 1) → Fin n) (i : Fin (d + 1)) (k : Fin d) :
+  MarkerLumping.augmentedRat p n d e i k.succ = MarkerLumping.moment p n d (e i) k
+'MarkerLumping.augmentedRat_apply_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.moment_spanning (p n d : ℕ) [Fact (Nat.Prime p)] (hn : n < p) :
+  MarkerLumping.SpanningRows (MarkerLumping.moment p n d)
+'MarkerLumping.moment_spanning' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.ordered_pullback.{u_1, u_2, u_3} {V : Type u_1} {W : Type u_2} {D : Type u_3} [Fintype V] [Fintype W]
+  [Fintype D] [DecidableEq V] [DecidableEq W] [DecidableEq D] {a : W → D → ℚ} (h : MarkerLumping.OrderedRows a)
+  (e : V ↪ W) : MarkerLumping.OrderedRows (a ∘ ⇑e)
+'MarkerLumping.ordered_pullback' depends on axioms: [propext, Quot.sound]
+MarkerLumping.spanning_pullback.{u_1, u_2, u_3} {V : Type u_1} {W : Type u_2} {D : Type u_3} [Fintype V] [Fintype W]
+  [Fintype D] [DecidableEq V] [DecidableEq W] [DecidableEq D] {a : W → D → ℚ} (h : MarkerLumping.SpanningRows a)
+  (e : V ↪ W) : MarkerLumping.SpanningRows (a ∘ ⇑e)
+'MarkerLumping.spanning_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.constructed_ordered.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (p d : ℕ) (hp : 0 < p) :
+  MarkerLumping.OrderedRows (MarkerLumping.constructedRows V p d)
+'MarkerLumping.constructed_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.constructed_spanning.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (p d : ℕ) [Fact (Nat.Prime p)]
+  (hn : Fintype.card V < p) : MarkerLumping.SpanningRows (MarkerLumping.constructedRows V p d)
+'MarkerLumping.constructed_spanning' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.constructed_centered.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (p d : ℕ) :
+  MarkerLumping.blockSum (MarkerLumping.constructedRows V p d) Finset.univ = 0
+'MarkerLumping.constructed_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.cover_incidence_iff.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] {d : ℕ} (sets : A → Finset (Fin d))
+  (J : Finset A) : MarkerLumping.ExactCover (MarkerLumping.incidence sets) J ↔ MarkerLumping.X3Cover sets J
+'MarkerLumping.cover_incidence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.incidence_nonzero.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] {d : ℕ} (sets : A → Finset (Fin d))
+  (hsets : ∀ (i : A), (sets i).card = 3) (i : A) :
+  (∀ (k : Fin d), 0 ≤ MarkerLumping.incidence sets i k) ∧ ∃ k, 0 < MarkerLumping.incidence sets i k
+'MarkerLumping.incidence_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.columns_cast.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] {d : ℕ} (sets : A → Finset (Fin d))
+  (v : MarkerLumping.Vertices A) (k : Fin d) :
+  ↑(MarkerLumping.columnsInt sets v k) = MarkerLumping.columns (MarkerLumping.incidence sets) v k
+'MarkerLumping.columns_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.rows_cast.{u_2} {V : Type u_2} [Fintype V] (p d : ℕ) (v : V) (k : Fin d) :
+  ↑(MarkerLumping.rowsInt V p d v k) = MarkerLumping.constructedRows V p d v k
+'MarkerLumping.rows_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.dotInt_cast.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] {d : ℕ} (p : ℕ) (sets : A → Finset (Fin d))
+  (i j : MarkerLumping.Vertices A) :
+  ↑(MarkerLumping.dotInt p sets i j) =
+    MarkerLumping.dot (MarkerLumping.constructedRows (MarkerLumping.Vertices A) p d i)
+      (MarkerLumping.columns (MarkerLumping.incidence sets) j)
+'MarkerLumping.dotInt_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.dot_bound.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] {d : ℕ} (p : ℕ) (sets : A → Finset (Fin d))
+  (i j : MarkerLumping.Vertices A) :
+  |MarkerLumping.dot (MarkerLumping.constructedRows (MarkerLumping.Vertices A) p d i)
+        (MarkerLumping.columns (MarkerLumping.incidence sets) j)| ≤
+    ↑(MarkerLumping.shiftC p sets) / 2
+'MarkerLumping.dot_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.graphInt_cast.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] {d : ℕ} (p : ℕ) (sets : A → Finset (Fin d))
+  (i j : MarkerLumping.Vertices A) :
+  ↑(MarkerLumping.graphInt p sets i j) =
+    MarkerLumping.adj (↑(MarkerLumping.shiftC p sets)) (MarkerLumping.constructedRows (MarkerLumping.Vertices A) p d)
+      (MarkerLumping.columns (MarkerLumping.incidence sets)) i j
+'MarkerLumping.graphInt_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.graphInt_positive.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] {d : ℕ} (p : ℕ)
+  (sets : A → Finset (Fin d)) (i j : MarkerLumping.Vertices A) : 0 < MarkerLumping.graphInt p sets i j
+'MarkerLumping.graphInt_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.graphNat_cast.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] {d : ℕ} (p : ℕ) (sets : A → Finset (Fin d))
+  (i j : MarkerLumping.Vertices A) :
+  ↑(MarkerLumping.graphNat p sets i j) =
+    MarkerLumping.adj (↑(MarkerLumping.shiftC p sets)) (MarkerLumping.constructedRows (MarkerLumping.Vertices A) p d)
+      (MarkerLumping.columns (MarkerLumping.incidence sets)) i j
+'MarkerLumping.graphNat_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.graph_positive.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] {d : ℕ} (p : ℕ)
+  (sets : A → Finset (Fin d)) (i j : MarkerLumping.Vertices A) : 0 < MarkerLumping.graphNat p sets i j
+'MarkerLumping.graph_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.graph_row_regular.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] {d : ℕ} (p : ℕ)
+  (sets : A → Finset (Fin d)) (i : MarkerLumping.Vertices A) :
+  ∑ j, MarkerLumping.graphNat p sets i j = Fintype.card (MarkerLumping.Vertices A) * MarkerLumping.shiftC p sets
+'MarkerLumping.graph_row_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.graph_column_regular.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] {d : ℕ} (p : ℕ)
+  (sets : A → Finset (Fin d)) (j : MarkerLumping.Vertices A) :
+  ∑ i, MarkerLumping.graphNat p sets i j = Fintype.card (MarkerLumping.Vertices A) * MarkerLumping.shiftC p sets
+'MarkerLumping.graph_column_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.natLumpable_iff.{u_2, u_3} {V : Type u_2} {L : Type u_3} [Fintype V] [DecidableEq L] (G : V → V → ℕ)
+  (p : V → L) : MarkerLumping.NatLumpable G p ↔ MarkerLumping.Lumpable (fun i j => ↑(G i j)) p
+'MarkerLumping.natLumpable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.explicit_X3C_reduction.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] {d : ℕ} [Nonempty A] (p : ℕ)
+  [Fact (Nat.Prime p)] (hp : Fintype.card (MarkerLumping.Vertices A) < p)
+  (hdim : 2 * d < Fintype.card (MarkerLumping.Vertices A)) (sets : A → Finset (Fin d))
+  (hsets : ∀ (i : A), (sets i).card = 3) :
+  (∃ l, MarkerLumping.NatLumpable (MarkerLumping.graphNat p sets) l ∧ (∃ i j, i ≠ j ∧ l i = l j) ∧ ∃ i j, l i ≠ l j) ↔
+    ∃ J, MarkerLumping.X3Cover sets J
+'MarkerLumping.explicit_X3C_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.rankTwo_block_sum.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] (C ε : ℚ) (v : V → ℚ) (i : V)
+  (B : Finset V) : ∑ j ∈ B, MarkerLumping.rankTwoAdj C ε v i j = ↑B.card * C + ε * v i * ∑ j ∈ B, v j
+'MarkerLumping.rankTwo_block_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.rankTwo_structure.{u_1, u_2} {V : Type u_1} {L : Type u_2} [Fintype V] [DecidableEq V] [DecidableEq L]
+  {C ε : ℚ} {v : V → ℚ} (he : ε ≠ 0) (p : V → L) :
+  MarkerLumping.Lumpable (MarkerLumping.rankTwoAdj C ε v) p ↔
+    (∀ (i j : V), p i = p j → v i = v j) ∨ ∀ (a : L), ∑ k ∈ MarkerLumping.block p a, v k = 0
+'MarkerLumping.rankTwo_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.rankTwo_distinct_iff.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V] {C ε : ℚ} {v : V → ℚ} (he : ε ≠ 0)
+  (hv : Function.Injective v) (hsum : ∑ i, v i = 0) (hn : 3 ≤ Fintype.card V) :
+  (∃ p, MarkerLumping.Lumpable (MarkerLumping.rankTwoAdj C ε v) p ∧ (∃ i j, i ≠ j ∧ p i = p j) ∧ ∃ i j, p i ≠ p j) ↔
+    ∃ S, MarkerLumping.properSubset S ∧ ∑ i ∈ S, v i = 0
+'MarkerLumping.rankTwo_distinct_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.explicit_all_lumps.{u_1, u_2} {A : Type u_1} {L : Type u_2} [Fintype A] [DecidableEq A] [DecidableEq L]
+  {d : ℕ} (p : ℕ) [Fact (Nat.Prime p)] (hp : Fintype.card (MarkerLumping.Vertices A) < p)
+  (hdim : 2 * d < Fintype.card (MarkerLumping.Vertices A)) (sets : A → Finset (Fin d))
+  (hsets : ∀ (i : A), (sets i).card = 3) (l : MarkerLumping.Vertices A → L)
+  (hL : MarkerLumping.NatLumpable (MarkerLumping.graphNat p sets) l) (hM : ∃ i j, i ≠ j ∧ l i = l j)
+  (hN : ∃ i j, l i ≠ l j) :
+  l MarkerLumping.first ≠ l MarkerLumping.second ∧
+    MarkerLumping.X3Cover sets (MarkerLumping.selected l) ∧
+      ∀ (i j : MarkerLumping.Vertices A),
+        l i = l j ↔
+          MarkerLumping.labels (MarkerLumping.selected l) i = MarkerLumping.labels (MarkerLumping.selected l) j
+'MarkerLumping.explicit_all_lumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.canonical_labels_inv.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A]
+  (l : MarkerLumping.Vertices A → Bool) (h₁ : l MarkerLumping.first = false) (h₂ : l MarkerLumping.second = true) :
+  MarkerLumping.labels (MarkerLumping.selected l) = l
+'MarkerLumping.canonical_labels_inv' depends on axioms: [propext, Quot.sound]
+MarkerLumping.momentNat_bound (p n d : ℕ) (hp : 0 < p) (hle : p ≤ 2 * n) (i : Fin n) (k : Fin d) :
+  MarkerLumping.momentNat p n d i k ≤ 4 * n ^ 2
+'MarkerLumping.momentNat_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.rowsInt_bound.{u_1} {V : Type u_1} [Fintype V] (p d : ℕ) (hp : 0 < p) (hle : p ≤ 2 * Fintype.card V)
+  (i : V) (k : Fin d) : (MarkerLumping.rowsInt V p d i k).natAbs ≤ 4 * Fintype.card V ^ 3
+'MarkerLumping.rowsInt_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.columnsInt_bound.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] {d : ℕ} (sets : A → Finset (Fin d))
+  (j : MarkerLumping.Vertices A) (k : Fin d) :
+  (MarkerLumping.columnsInt sets j k).natAbs ≤ Fintype.card (MarkerLumping.Vertices A)
+'MarkerLumping.columnsInt_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.dotInt_bound.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] {d : ℕ} (p : ℕ) (sets : A → Finset (Fin d))
+  (hp : 0 < p) (hle : p ≤ 2 * Fintype.card (MarkerLumping.Vertices A))
+  (hd : d ≤ Fintype.card (MarkerLumping.Vertices A)) (i j : MarkerLumping.Vertices A) :
+  (MarkerLumping.dotInt p sets i j).natAbs ≤ 4 * Fintype.card (MarkerLumping.Vertices A) ^ 5
+'MarkerLumping.dotInt_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.shiftC_bound.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] {d : ℕ} (p : ℕ) (sets : A → Finset (Fin d))
+  (hp : 0 < p) (hle : p ≤ 2 * Fintype.card (MarkerLumping.Vertices A))
+  (hd : d ≤ Fintype.card (MarkerLumping.Vertices A)) :
+  MarkerLumping.shiftC p sets ≤ 1 + 8 * Fintype.card (MarkerLumping.Vertices A) ^ 5
+'MarkerLumping.shiftC_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.explicit_arc_count_bound.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] {d : ℕ} (p : ℕ)
+  (sets : A → Finset (Fin d)) (hp : 0 < p) (hle : p ≤ 2 * Fintype.card (MarkerLumping.Vertices A))
+  (hd : d ≤ Fintype.card (MarkerLumping.Vertices A)) :
+  ∑ i, ∑ j, MarkerLumping.graphNat p sets i j ≤
+    Fintype.card (MarkerLumping.Vertices A) ^ 2 * (1 + 8 * Fintype.card (MarkerLumping.Vertices A) ^ 5)
+'MarkerLumping.explicit_arc_count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.exists_explicit_reduction.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] {d : ℕ} [Nonempty A]
+  (hdim : 2 * d < Fintype.card (MarkerLumping.Vertices A)) (sets : A → Finset (Fin d))
+  (hsets : ∀ (i : A), (sets i).card = 3) :
+  ∃ G k,
+    (∀ (i j : MarkerLumping.Vertices A), 0 < G i j) ∧
+      (∀ (i : MarkerLumping.Vertices A), ∑ j, G i j = k) ∧
+        (∀ (j : MarkerLumping.Vertices A), ∑ i, G i j = k) ∧
+          ∑ i, ∑ j, G i j ≤
+              Fintype.card (MarkerLumping.Vertices A) ^ 2 * (1 + 8 * Fintype.card (MarkerLumping.Vertices A) ^ 5) ∧
+            ((∃ l, MarkerLumping.NatLumpable G l ∧ (∃ i j, i ≠ j ∧ l i = l j) ∧ ∃ i j, l i ≠ l j) ↔
+              ∃ J, MarkerLumping.X3Cover sets J)
+'MarkerLumping.exists_explicit_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.copied_cover_project.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] {d t : ℕ}
+  (sets : A → Finset (Fin d)) {J : Finset (A × Fin t)} (hJ : MarkerLumping.X3Cover (MarkerLumping.copiedSets sets) J) :
+  MarkerLumping.X3Cover sets (Finset.image Prod.fst J)
+'MarkerLumping.copied_cover_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.copied_cover_lift.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] {d t : ℕ} (ht : 0 < t)
+  (sets : A → Finset (Fin d)) {J : Finset A} (hJ : MarkerLumping.X3Cover sets J) :
+  ∃ J', MarkerLumping.X3Cover (MarkerLumping.copiedSets sets) J'
+'MarkerLumping.copied_cover_lift' depends on axioms: [propext, Quot.sound]
+MarkerLumping.copied_cover_iff.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] {d t : ℕ} (ht : 0 < t)
+  (sets : A → Finset (Fin d)) :
+  (∃ J, MarkerLumping.X3Cover (MarkerLumping.copiedSets sets) J) ↔ ∃ J, MarkerLumping.X3Cover sets J
+'MarkerLumping.copied_cover_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkerLumping.padded_explicit_X3C.{u_1} {A : Type u_1} [Fintype A] [DecidableEq A] {d : ℕ} [Nonempty A]
+  (sets : A → Finset (Fin d)) (hsets : ∀ (i : A), (sets i).card = 3) :
+  let V := MarkerLumping.Vertices (A × Fin (2 * d + 2));
+  ∃ G k,
+    (∀ (i j : V), 0 < G i j) ∧
+      (∀ (i : V), ∑ j, G i j = k) ∧
+        (∀ (j : V), ∑ i, G i j = k) ∧
+          ∑ i, ∑ j, G i j ≤ Fintype.card V ^ 2 * (1 + 8 * Fintype.card V ^ 5) ∧
+            ((∃ l, MarkerLumping.NatLumpable G l ∧ (∃ i j, i ≠ j ∧ l i = l j) ∧ ∃ i j, l i ≠ l j) ↔
+              ∃ J, MarkerLumping.X3Cover sets J)
+'MarkerLumping.padded_explicit_X3C' depends on axioms: [propext, Classical.choice, Quot.sound]

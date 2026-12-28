@@ -56,3 +56,7 @@ Priority update from independent prior worker, direct live WRS: exact 2607.17335
 - [Parsimonious balanced quotient](Parsimonious-Balanced-Quotient.md): two dummy coordinate classes force equal-sized quotient blocks and exactly one unordered proper partition per original labeled exact cover. Independently originated by the prior reviewer, with separate mathematical audit of the low-rank theorem and independently audited final editorial by the probability reviewer. This strengthens the metric counting reduction; the main theorem remains unchanged.
 
 [Independent math audit](Audit-LowRank-Probability.md) and [prior/technical review with disclosed overlap](Audit-LowRank-Prior.md). No fixed-k, simple graph or nonsynchronizing coloring-count claim.
+
+## Lean verification
+
+[71 actual finite declarations](MarkerLumping-Lean/README.md) prove the explicit polynomial-arc X3C construction: modular Vandermonde ordered affine spanning rows, positive Eulerian natural-number adjacency, exact marker and partition equivalence, padding and arc count bound, plus distinct-rank-two zero-subset characterization. Fresh independent replay passed (142 standard-only/fewer reports). Complexity classes, binary-weight PSD hardness and parsimonious counting remain mathematical prose.
