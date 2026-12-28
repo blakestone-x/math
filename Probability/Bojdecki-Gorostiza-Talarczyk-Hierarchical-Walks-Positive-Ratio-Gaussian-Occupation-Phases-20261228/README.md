@@ -105,3 +105,7 @@ At ν=k critical, e.g. choose tails r_j proportional to a^j j^d, so s_j=w_j/λ_j
 ## Lean kernel verification
 
 [27 declarations](SpectralProjection-Lean/README.md) verify the actual finite-deviation configuration carrier, coordinate averages, ball and sphere projections, spectral weights and exact finite plus infinite summable-rate generator eigenvalues. Independent replay passed. Classical spectral facts credited; semigroup convergence, equilibrium and stochastic limits remain prose.
+
+## Infinite-variance branching (§4.5)
+
+[Strict-intermediate functional stable theorem](Stable-Intermediate.md) completes the explicit preliminary §4.5 regime with all asymptotically geometric ratios and both homogeneous Poisson and canonical equilibrium starts. [Upper-critical/large stable temporal theorem](Stable-Critical-Large.md) contributes exact summable-vs-divergent Green-power boundary, stable independent increments and both starts. Both passed separate two cold mathematical audits; earlier Euclidean analogues and DGW single-time high case expressly credited. The latter theorem is finite-dimensional only; no jump-process Skorokhod claim or general offspring domain-of-attraction.
