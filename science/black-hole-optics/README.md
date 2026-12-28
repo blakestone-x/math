@@ -11,6 +11,10 @@ The explicit pair on pages 4–5 has a millionfold horizon area ratio. Maxwell's
 
 [What half the returned power can tell us about a horizon](2026-12-24-power/README.md) asks whether a massive scalar probe can measure area without knowing when the signal will return. The proposed recovery requires a vacuum connection between the dominant photon orbit and the horizon. A [counterexample](2026-12-24-power/hidden-power.md) shows why a single photon sphere alone is insufficient. [Run the checks](2026-12-24-power/replay_power.py) · [Recorded results](2026-12-24-power/run.txt).
 
+## Follow-up · 27 December 2026
+
+[Incoming, self-gravitating probes and near-horizon rotating obstructions](2026-12-27-observability/README.md) collects the current analytical candidates and independent checks, including bounded-proper-mass Kerr-ended Cauchy data, a general regularity obstruction, the failure of the earlier long-throat construction, and the exact coupled spherical returning-pulse comparison. [Full historical research archive](2026-12-27-observability/history/README.md) preserves earlier work and failed attempts. No global rotating horizonless stability proof, formal verification or experimental result is claimed.
+
 ## Read by question
 
 | Question | Where to look |

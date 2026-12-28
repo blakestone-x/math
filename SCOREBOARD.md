@@ -1,5 +1,11 @@
 # Proof fleet scoreboard
 
+## [Black-hole observability · 27 December 2026](science/black-hole-optics/2026-12-27-observability/README.md)
+
+- **Coupled kinetic probes:** proposed exact finite-duration spherical horizon/non-horizon ambiguity with a shared fixed positive-mass incident returning pulse. Near the photon sphere admissible mass may be small; arbitrary mass version is weak-field only.
+- **Rotating data:** exact Kerr-ended initial constraints at every fixed subextremal spin with proper volume and energy bounds independent of matching distance; future complete rotating dispersion not proved. Earlier centered long throat traps.
+- **Obstructions:** weighted inner collar regularity and stationary maximal resource lower bounds exponential in the guaranteed exterior gate. [Proofs and checks](science/black-hole-optics/2026-12-27-observability/README.md). Analytic candidates, not formal or experimental results.
+
 ## Heat conduction in finite designs · 27 December 2026
 
 - [Rectangular bridge](science/hidden-heat/finite-designs/bridge/README.md) — Peak rise up 20.5–22%, mean down over 10% with isothermal bottom cooling. A [1 mm square on the surface](science/hidden-heat/finite-designs/bridge/window.md) gains over 1.27 K at the stated scale with finite cooling and the specified combined errors. [Two materials at contrast 20](science/hidden-heat/finite-designs/two-material/README.md) give over 5.37% peak gain. [A uniform two-lobed plate](science/hidden-heat/finite-designs/plate/README.md) admits one insert that works at every contrast above one.
