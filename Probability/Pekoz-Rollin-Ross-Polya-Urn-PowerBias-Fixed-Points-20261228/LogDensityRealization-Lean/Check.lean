@@ -1,0 +1,71 @@
+import PowerBiasRealization
+
+#check PowerBiasUnique.abs_arctan_bound
+#print axioms PowerBiasUnique.abs_arctan_bound
+#check PowerBiasUnique.test_measurable
+#print axioms PowerBiasUnique.test_measurable
+#check PowerBiasUnique.power_nonneg
+#print axioms PowerBiasUnique.power_nonneg
+#check PowerBiasUnique.powerTerm_measurable
+#print axioms PowerBiasUnique.powerTerm_measurable
+#check PowerBiasUnique.centered_pointwise
+#print axioms PowerBiasUnique.centered_pointwise
+#check PowerBiasUnique.integral_pair_nonneg
+#print axioms PowerBiasUnique.integral_pair_nonneg
+#check PowerBiasUnique.test_product_continuousOn
+#print axioms PowerBiasUnique.test_product_continuousOn
+#check PowerBiasUnique.quantile_derivative
+#print axioms PowerBiasUnique.quantile_derivative
+#check PowerBiasUnique.quantile_product_deriv
+#print axioms PowerBiasUnique.quantile_product_deriv
+#check PowerBiasUnique.quantile_rigidity
+#print axioms PowerBiasUnique.quantile_rigidity
+#check PowerBiasUnique.score_measurable
+#print axioms PowerBiasUnique.score_measurable
+#check PowerBiasUnique.score_integrable
+#print axioms PowerBiasUnique.score_integrable
+#check PowerBiasUnique.score_test_sign
+#print axioms PowerBiasUnique.score_test_sign
+#check PowerBiasUnique.allPowerBias_quantile_unique
+#print axioms PowerBiasUnique.allPowerBias_quantile_unique
+#check PowerBiasUnique.score_integral
+#print axioms PowerBiasUnique.score_integral
+#check PowerBiasUnique.quantile_endpoint_identity
+#print axioms PowerBiasUnique.quantile_endpoint_identity
+#check PowerBiasUnique.inverse_density_ODE
+#print axioms PowerBiasUnique.inverse_density_ODE
+#check PowerBiasUnique.logDensity_scale_unique
+#print axioms PowerBiasUnique.logDensity_scale_unique
+
+#check PowerBiasRealization.densityLaw_apply
+#print axioms PowerBiasRealization.densityLaw_apply
+#check PowerBiasRealization.densityLaw_probability
+#print axioms PowerBiasRealization.densityLaw_probability
+#check PowerBiasRealization.actualCDF_eq_integral
+#print axioms PowerBiasRealization.actualCDF_eq_integral
+#check PowerBiasRealization.actualCDF_continuous
+#print axioms PowerBiasRealization.actualCDF_continuous
+#check PowerBiasRealization.actualCDF_deriv
+#print axioms PowerBiasRealization.actualCDF_deriv
+#check PowerBiasRealization.actualCDF_eq_cdf
+#print axioms PowerBiasRealization.actualCDF_eq_cdf
+#check PowerBiasRealization.cdf_support_range
+#print axioms PowerBiasRealization.cdf_support_range
+#check PowerBiasRealization.realize_quantile
+#print axioms PowerBiasRealization.realize_quantile
+#check PowerBiasRealization.powerTerm_monotone
+#print axioms PowerBiasRealization.powerTerm_monotone
+#check PowerBiasRealization.score_continuousOn_support
+#print axioms PowerBiasRealization.score_continuousOn_support
+#check PowerBiasRealization.left_density_zero
+#print axioms PowerBiasRealization.left_density_zero
+#check PowerBiasRealization.quantile_tendsto_bot
+#print axioms PowerBiasRealization.quantile_tendsto_bot
+#check PowerBiasRealization.endpoint_density_extension
+#print axioms PowerBiasRealization.endpoint_density_extension
+#check PowerBiasRealization.score_summable_from_moments
+#print axioms PowerBiasRealization.score_summable_from_moments
+#check PowerBiasRealization.realize_logDensity
+#print axioms PowerBiasRealization.realize_logDensity
+#check PowerBiasRealization.densityLaw_scale_unique
+#print axioms PowerBiasRealization.densityLaw_scale_unique

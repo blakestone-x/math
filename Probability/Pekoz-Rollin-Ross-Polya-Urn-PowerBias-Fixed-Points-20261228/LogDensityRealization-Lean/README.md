@@ -1,0 +1,29 @@
+# Automatic quantile realization and full positive log-density scale theorem
+
+Combined pinned separate-object author build PASS: **34 distinct checked theorems, 68 axiom reports exactly standard 3, zero warnings/errors/admissions** (18 earlier unchanged PowerBiasUnique +16 new PowerBiasRealization). Independent fresh pinned replay passed, separately compiling both objects and the standalone importer.
+
+Actual mathematical theorem `PowerBiasRealization.densityLaw_scale_unique` takes two `PositiveLogDensity` records on real log coordinates, each a nonnegative normalized integrable density g, positive precisely on an open downward-convex support (all ℝ or a left-unbounded open interval), satisfies the exact source log-density score equation g'=w(1−Σ_i a_i exp(k_i y))g and finite actual coefficient-weighted exponential moments m_i under volume.withDensity(ofReal g). The moment vector is same for both, summable; coefficients and powers positive real, countable families, w>0. Its conclusion is equality of the positive-variable actual Mathlib measure laws after a deterministic positive scaling. **No quantile, finite/upper endpoint, derivative of inverse, score summability/continuity or density tail hypothesis remains in the final theorem.** These are proved from actual density data, not assumed. The density ODE and support/density model themselves are explicit hypotheses. Deriving this ODE/density representation from an arbitrary original fixed-point distribution remains audited prose, not yet kernel checked. Literal exponential UL formula derivative and original probability convolution disintegration also not in this package. Finite-support existence is separate 44-theorem module; arbitrary-support existence and inverse urn convergence remain prose.
+
+## New proof details
+
+`densityLaw g` actual volume.withDensity(ofReal g), normalized to IsProbabilityMeasure; actual CDF is measure Iic converted to real, proved equals integral of g on Iic globally. Continuous via indefinite integral; derivative equal g wherever continuous. Its range on the prescribed open downward interval is exactly (0,1), strict monotonicity via derivative positive, outside support CDF=1. Limits at ±∞ from Mathlib probability CDF; intermediate value supplies all t.
+
+Realization constructs actual order isomorphism from support to (0,1) using strict CDF monotonicity and surjectivity, continuous inverse (order-connected subtypes), measurable extension by zero outside. Pushforward equals actual density law by checking every Iic: inside support inverse membership equals t≤CDF(y), outside support all quantiles below y. Exact Lebesgue interval lengths and measure extensionality. This proves existence of q, not an axiom of quantile representation.
+
+For each y in support, positive upper-tail mass p=1−CDF(y)>0. Monotone exponential term and actual moment integral imply a_i exp(k_i y)≤m_i/p. Summable m gives pointwise score convergence. Local score continuity by summable uniform bound at some z>y inside support, since exponents positive. On left tail x≤z score bounded between zero and its value at z, so norm of g' bounded by constant times integrable g. Mathlib integrable-function-and-derivative theorem gives g→0 at −∞. Actual quantile q(t)→−∞ as t↓0, giving g(q(t))→0.
+
+Derivative of composed density via earlier inverse_CDF_ODE theorem equals V(t)=w(1−score a k q t). V integrable by exact series/weighted moments. Define A(t)=∫_0^t V; continuous [0,1], A0=0. On interior g(q(t))−A(t) has derivative zero, hence constant, and left limit zero gives constant zero. Thus A is automatic continuous endpoint extension, even if right boundary density nonzero. Earlier PowerBiasUnique exact endpoint identity proves common right heights from weighted moments; bounded arctan proof gives scale equality. No assumed improper integrability of displacement.
+
+## Reproduction
+Use unchanged PowerBiasUnique.lean from earlier exact source plus new PowerBiasRealization.lean, Check.lean, build.sh. `LEAN_BIN=/path/to/pinned/lean POWERBIASREALIZATION_DEPS=/path/to/pinned/.lake/packages bash build.sh` builds both in fresh temporary object root, then standalone importer. Lean 4.30.0-rc1 commit714601baf118066cbf3f282361339c6d06665b2a, Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2 and eight dependency commits embedded and checked. Pinned prebuilt caches required, no public CI claim. Author fresh object /tmp/power-bias-realization-build.wHxj7E; log SHA256 430a8cd7a5537b15ce2a3cbc6ca8204347dd30e984655aed6ef0e24e65c007ea. Exact 68 reports all [propext, Classical.choice, Quot.sound], no errors/warnings/admissions.
+
+- earlier PowerBiasUnique.lean 27574B SHA36e460f6d2f41bca1f77a65c63ad38427069d8eb77b3713973ce7a38bcb1602f unchanged
+- new PowerBiasRealization.lean 26953B SHA921fee21c47555c01681806a9f38fcbb88e6e06b49909e7b621c891ab2e66d54
+- Check 3378B SHA5f3a5a465f1d65e953d616b1fc3e71c8a6aa8b4dce898f485d77fbc5e42b6dfa
+- build 1679B SHAe24079eabaebfa05a67199d12501ee4603d6940af9d94b58234e66838196fbe8
+
+This package materially removes all technical quantile premises of the earlier theorem, leaving only actual normalized log-density equation and law hypotheses, not the desired conclusion. No public edits. Source prior and original PRR characterization fully credited.
+
+## Independent replay
+
+Source SHA-256 (new module) `921fee21c47555c01681806a9f38fcbb88e6e06b49909e7b621c891ab2e66d54`. Unchanged PowerBiasUnique source `36e460f6d2f41bca1f77a65c63ad38427069d8eb77b3713973ce7a38bcb1602f`. The two module logs contain 18 and 16 standard-only reports; the importer has 34. All 68 are exactly propext, Classical.choice and Quot.sound; no warnings, errors or admissions. [Module](PowerBiasRealization.log) and [standalone importer](Check.log) logs. The underlying density and score ODE remain hypotheses; generic fixed-point-to-density representation is not yet kernel checked.
