@@ -85,3 +85,9 @@ No external submission or peer-review claim. No claim on computational planted s
 ## Universal finite-motif extension
 
 [Companion theorem](All-Finite-Forced-Motif-Mixtures.md) handles arbitrary fixed finite simple motifs and mixtures, including isolates, disconnected motifs, matchings and cliques. With dense known common edge density at the critical forcing scale, the entire limiting likelihood depends on only two effective weighted invariants: wedge and triangle counts. It gives the exact pairwise total-variation formula and iff asymptotic equivalence for two such models. Chandrasekhar–Jackson's subgraph-generated model and earlier statistical program are prior; new statement is precise asymptotic critical experiment.
+
+
+## Second planting scale and actual finite Lean mechanism
+
+- [Matching batches and mixed critical scales](Matching-Batches-Mixed-Critical-Scales.md): the quadratic matching-batch scale adds one variance invariant for the normalized edge count to the two wedge/triangle location invariants. Exact pairwise Gaussian TV and equivalence iff all three match for these scales and matching known density. Prior occupancy/edge-arrival literature credited. No new named-solution count.
+- [64 actual Lean declarations](Actual-RIG-Score-Lean/README.md) independently replayed: finite product Bernoulli probability, exact graph counts, monomial/score mean and variance, forcing pushforward and moving-reference density Eq.(1). Drift concentration, Taylor error, Gaussian CLT, LAN, likelihood and TV remain prose.
