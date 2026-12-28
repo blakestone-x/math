@@ -1,6 +1,9 @@
 # Vertex clique cover separates atom reductions from simplicial reductions: exact answer to Dagstuhl 25041 §4.3
 
-Two independent internal mathematical audits passed; current source and prior scope checked. No external acceptance, first-priority, or Lean claim.
+Two independent internal mathematical audits passed; exact earlier solution now identified. No external acceptance, first-priority, or Lean claim.
+
+**Priority correction (28 December 2026):** Zixuan He, [Minimum vertex clique partition separates simplicial and atom reductions](https://worldresearchstate.com/research/papers/WRS-P003226/v/1/), WRS-P003226-v1, 4 December 2026, already establishes both exact conditions of Dagstuhl §4.3 with the same simplicial closed-neighborhood rule, clique-plus-P3 hereditary class, and clause-clique/variable-P3 SAT construction. The core result below is retained as an independent reconstruction of that prior theorem, not a new source solution. The supplementary recognition/size threshold is separately scoped; its priority is not established.
+
 
 ## Source and priority
 
@@ -11,7 +14,7 @@ This is not a question about a particular graph class alone; the universal first
 
 The associated CIAC 2025 paper K. Boddy, K. K. Dabrowski, D. Paulusma, *Atoms Versus Avoiding Simplicial Vertices*, LNCS15680 pp299–315 DOI10.1007/978-3-031-92935-9_19, publisher https://link.springer.com/chapter/10.1007/978-3-031-92935-9_19 (online 18 May 2025) establishes structural classifications of minimal nonatoms with no simplicial vertices. That abstract is directly verified. Its accepted version is listed https://eprints.ncl.ac.uk/305099 and https://durham-repository.worktribe.com/output/4645986, but direct full download not recovered in current environment (empty response / HTTP403), so do not claim full accepted text checked. The literal open problem is independently directly available in the unrestricted Dagstuhl report, and the author's current publication list https://danielpaulusma.github.io/Papers/papers.html lists CIAC paper; no matching later answer found. Ordinary graph coloring, vertex clique cover, simplicial reductions and clique-separator methods are classical. The proposed contribution is the exact separation witnessed by the classical natural problem VERTEX CLIQUE COVER, with a short explicit hardness construction; not a claim of first discovery of clique-cover hardness or the elementary simplicial rule.
 
-Current repo exact searches for title, authors, and Dagstuhl 25041 atoms returned no matches; prior related H3 induced-path work not this question. Searches targeted title, DOI, graph clique cover atoms simplicial and specialist-indexed WRS/AIProofWatch/Hexagon/LTS/aiXiv did not find an identical solution. Prior remains provisional; no exhaustive live registry guarantee. Some literature calls the edge-covering problem “Clique Cover”; here the vertex-covering-by-cliques problem is explicitly intended. Our answer is equivalent to ordinary Coloring on the complement, not EDGE CLIQUE COVER.
+Current repo exact searches for title, authors, and Dagstuhl 25041 atoms returned no matches; prior related H3 induced-path work not this question. Searches targeted title, DOI, graph clique cover atoms simplicial and specialist-indexed WRS/AIProofWatch/Hexagon/LTS/aiXiv did not find an identical solution. These historical indexed searches missed the exact December 4 WRS paper credited above; the central result is prior. Some literature calls the edge-covering problem “Clique Cover”; here the vertex-covering-by-cliques problem is explicitly intended. Our answer is equivalent to ordinary Coloring on the complement, not EDGE CLIQUE COVER.
 
 ## 1. The natural problem and universal equivalence
 
@@ -57,4 +60,4 @@ F_1 are split graphs, recognizable in polynomial time by standard split graph re
 
 ## 5. Limitations and verification
 
-The universal algorithm is Turing polynomial-time through induced nonsimplicial components, and the hardness is ordinary many-one reduction from 3-SAT. Exact cover partition equivalence, empty graph conventions, disconnected handling, and atom search without a given partition are explicit. We make no claim for edge-covering by cliques, weighted vertex-cover-by-cliques, general atom decomposition algorithms, or the other open questions in Dagstuhl report. No formal proof or external acceptance. Priority still requires independent audit of possible exact previous application of the elementary clique cover rule and SAT gadget to this precise question.
+The universal algorithm is Turing polynomial-time through induced nonsimplicial components, and the hardness is ordinary many-one reduction from 3-SAT. Exact cover partition equivalence, empty graph conventions, disconnected handling, and atom search without a given partition are explicit. We make no claim for edge-covering by cliques, weighted vertex-cover-by-cliques, general atom decomposition algorithms, or the other open questions in Dagstuhl report. No formal proof or external acceptance. Exact prior application verified and credited above; do not count the central result as original.
