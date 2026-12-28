@@ -1,5 +1,15 @@
 # Generalized Erdős distances and the role of bridges
 
+## Erdős 604, real shifts below the square-root threshold · 28 December 2026
+
+[Real shifts](pinned-604-additive-sets/real-shifts.md) proposes
+$$
+       \sum_x D_x(P)\gg_{\delta,\epsilon} n^2/\sqrt{\log(2n)}
+$$
+for $n\ge\delta mM^2$ distinct sites in $m\le M^{2-\epsilon}$ arbitrary translates of the integer square $[M]^2$, up to a common similarity. If a fixed positive fraction of displacements are outside $\mathbb Q(i)$ in these coordinates, the proposed lower bound is quadratic.
+
+[Rational translates](pinned-604-additive-sets/parabola.md) removes the previous height condition using a common square test across parabolas. The [field argument](pinned-604-additive-sets/real-shifts.md#3-identifying-the-field-from-the-length) then deals with real offsets. These proposals use earlier geometry and arithmetic proofs. The [plane](pinned-604-additive-sets/README.md), [grid](pin-couplings/README.md) and [prescribed-root](pin-depth/README.md) guides have 72 finite diagnostics. **Unrestricted strong #604 remains open.** No such cover is known for a general set, and the step lattices here are all the same.
+
 ## Erdős 604, arbitrary translates of one square · 28 December 2026
 
 [Translated squares](pinned-604-additive-sets/translated-squares.md) proposes the sharp sum $\sum_xD_x(P)\gg_{\epsilon,\delta}n^2/\sqrt{\log(2n)}$ when $n\ge\delta mM^2$ sites are drawn from $m\le M^{1-\epsilon}$ arbitrary translates of $[M]^2$. The shifts are real and the squares may overlap. For rational shifts of individual height at most $M^A$ after translation, the proof allows $m\le M^{2-\epsilon}$ with constants also depending on $A$.

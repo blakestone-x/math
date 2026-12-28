@@ -13,6 +13,13 @@ $$
 
 The doubling bound $K$ is fixed. There is no fixed choice of generators, lattice, field, side lengths or angles. The argument permits these to change with $n$. In particular it goes beyond the [companion result for dense subsets of fixed progressions](../beyond-bridgeless/boxes.tex). Constants may deteriorate as $K$ grows. **The unrestricted pin and graph conjectures remain open in this work.**
 
+## Real shifts below the square-root threshold · 28 December 2026
+
+[Real shifts](real-shifts.md) proposes the sharp pin sum for $n\ge\delta m M^2$ distinct sites in $m\le M^{2-\epsilon}$ arbitrary real translates of $[M]^2$. The constants depend only on $\delta,\epsilon$. In particular a failing sequence in the unrestricted plane could have only $o(n)$ sites covered by $m\le n^{1/2-\eta}$ translates with $mM^2=O(n)$, even after a common similarity.
+
+* [Rational translates](parabola.md) first removes the individual height restriction of [Translated squares §7](translated-squares.md). At a fixed pin, parabolic matches between one piece and many others force one rational square condition on the targets of that piece.
+* [Crossing arms](real-shifts.md#3-identifying-the-field-from-the-length) give a quadratic pin sum if a fixed fraction of displacements are outside $\mathbb Q(i)$ in grid coordinates. When the two displacement coordinates generate a field of degree at most four and have polynomial height, the squared length usually determines the field. Counting possible ideals then reduces to comparisons on lines over $\mathbb Q(i)$.
+
 ## Arbitrary translates of one square · 28 December 2026
 
 [Translated squares](translated-squares.md) proposes the sharp sum for any $m\le M^{1-\epsilon}$ translates of $[M]^2$ with $n\ge\delta mM^2$ distinct sites in the union. The shifts can be real and the squares can overlap. If after one translation the shifts are rational of height at most $M^A$, the [wider range](translated-squares.md#polynomial-individual-heights) is $m\le M^{2-\epsilon}$. Here $\delta,\epsilon,A$ are fixed.
@@ -106,10 +113,12 @@ A failure of the sharp support bound for **all injective hinges** would imply th
 
 Three internal mathematical reviews of the bounded-doubling argument and its dependencies found no fatal gap. Separate reviews covered the hinge estimates, the operator decomposition, the extension arguments and the original localization proof. The working drafts include later refinements. None of this is external peer review or formal verification. We do not assert priority.
 
-Use Python 3.10 or later with assertions enabled and no third-party modules. Run `python3 -B replay.py` in this directory to compare all twenty-one scripts with their saved outputs, or run the commands individually.
+Use Python 3.10 or later with assertions enabled and no third-party modules. Run `python3 -B replay.py` in this directory to compare all twenty-three scripts with their saved outputs, or run the commands individually.
 
 | Command | Saved output | Diagnostic |
 |---|---|---|
+| `python3 check_real_shifts.py` | [real-shifts-results.txt](real-shifts-results.txt) | Fields of squared lengths, rotations and ideals |
+| `python3 check_parabola.py` | [parabola-results.txt](parabola-results.txt) | Affine ranks, common square test and Gaussian ideals |
 | `python3 check_translated_squares.py` | [translated-squares-results.txt](translated-squares-results.txt) | Rotations, orders on both sides and repeated residue labels |
 | `python3 check_sampled_axes.py` | [sampled-axes-results.txt](sampled-axes-results.txt) | Repeated axes, witness dependence, first reuse and growth of components |
 | `python3 check_pin_rank.py` | [pin-rank-results.txt](pin-rank-results.txt) | Matrix scaling, linearized reflection, sampling and collision deletion |
