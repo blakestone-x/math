@@ -1,0 +1,181 @@
+import PowerBiasFixed
+
+#check PowerBiasUnique.abs_arctan_bound
+#print axioms PowerBiasUnique.abs_arctan_bound
+#check PowerBiasUnique.test_measurable
+#print axioms PowerBiasUnique.test_measurable
+#check PowerBiasUnique.power_nonneg
+#print axioms PowerBiasUnique.power_nonneg
+#check PowerBiasUnique.powerTerm_measurable
+#print axioms PowerBiasUnique.powerTerm_measurable
+#check PowerBiasUnique.centered_pointwise
+#print axioms PowerBiasUnique.centered_pointwise
+#check PowerBiasUnique.integral_pair_nonneg
+#print axioms PowerBiasUnique.integral_pair_nonneg
+#check PowerBiasUnique.test_product_continuousOn
+#print axioms PowerBiasUnique.test_product_continuousOn
+#check PowerBiasUnique.quantile_derivative
+#print axioms PowerBiasUnique.quantile_derivative
+#check PowerBiasUnique.quantile_product_deriv
+#print axioms PowerBiasUnique.quantile_product_deriv
+#check PowerBiasUnique.quantile_rigidity
+#print axioms PowerBiasUnique.quantile_rigidity
+#check PowerBiasUnique.score_measurable
+#print axioms PowerBiasUnique.score_measurable
+#check PowerBiasUnique.score_integrable
+#print axioms PowerBiasUnique.score_integrable
+#check PowerBiasUnique.score_test_sign
+#print axioms PowerBiasUnique.score_test_sign
+#check PowerBiasUnique.allPowerBias_quantile_unique
+#print axioms PowerBiasUnique.allPowerBias_quantile_unique
+#check PowerBiasUnique.score_integral
+#print axioms PowerBiasUnique.score_integral
+#check PowerBiasUnique.quantile_endpoint_identity
+#print axioms PowerBiasUnique.quantile_endpoint_identity
+#check PowerBiasUnique.inverse_density_ODE
+#print axioms PowerBiasUnique.inverse_density_ODE
+#check PowerBiasUnique.logDensity_scale_unique
+#print axioms PowerBiasUnique.logDensity_scale_unique
+
+#check PowerBiasRealization.densityLaw_apply
+#print axioms PowerBiasRealization.densityLaw_apply
+#check PowerBiasRealization.densityLaw_probability
+#print axioms PowerBiasRealization.densityLaw_probability
+#check PowerBiasRealization.actualCDF_eq_integral
+#print axioms PowerBiasRealization.actualCDF_eq_integral
+#check PowerBiasRealization.actualCDF_continuous
+#print axioms PowerBiasRealization.actualCDF_continuous
+#check PowerBiasRealization.actualCDF_deriv
+#print axioms PowerBiasRealization.actualCDF_deriv
+#check PowerBiasRealization.actualCDF_eq_cdf
+#print axioms PowerBiasRealization.actualCDF_eq_cdf
+#check PowerBiasRealization.cdf_support_range
+#print axioms PowerBiasRealization.cdf_support_range
+#check PowerBiasRealization.realize_quantile
+#print axioms PowerBiasRealization.realize_quantile
+#check PowerBiasRealization.powerTerm_monotone
+#print axioms PowerBiasRealization.powerTerm_monotone
+#check PowerBiasRealization.score_continuousOn_support
+#print axioms PowerBiasRealization.score_continuousOn_support
+#check PowerBiasRealization.left_density_zero
+#print axioms PowerBiasRealization.left_density_zero
+#check PowerBiasRealization.quantile_tendsto_bot
+#print axioms PowerBiasRealization.quantile_tendsto_bot
+#check PowerBiasRealization.endpoint_density_extension
+#print axioms PowerBiasRealization.endpoint_density_extension
+#check PowerBiasRealization.score_summable_from_moments
+#print axioms PowerBiasRealization.score_summable_from_moments
+#check PowerBiasRealization.realize_logDensity
+#print axioms PowerBiasRealization.realize_logDensity
+#check PowerBiasRealization.densityLaw_scale_unique
+#print axioms PowerBiasRealization.densityLaw_scale_unique
+
+#check PowerBiasUL.density_tail_positive
+#print axioms PowerBiasUL.density_tail_positive
+#check PowerBiasUL.score_summable_from_moments_no_continuity
+#print axioms PowerBiasUL.score_summable_from_moments_no_continuity
+#check PowerBiasUL.term_derivative
+#print axioms PowerBiasUL.term_derivative
+#check PowerBiasUL.potential_derivative
+#print axioms PowerBiasUL.potential_derivative
+#check PowerBiasUL.ulLogDensity_ODE
+#print axioms PowerBiasUL.ulLogDensity_ODE
+#check PowerBiasUL.potential_summable_of_one_le
+#print axioms PowerBiasUL.potential_summable_of_one_le
+#check PowerBiasUL.UL_positiveLogDensity
+#print axioms PowerBiasUL.UL_positiveLogDensity
+#check PowerBiasUL.UL_scale_unique
+#print axioms PowerBiasUL.UL_scale_unique
+
+#check PowerBiasFixed.expLeft_measurable
+#print axioms PowerBiasFixed.expLeft_measurable
+#check PowerBiasFixed.expLeft_nonneg
+#print axioms PowerBiasFixed.expLeft_nonneg
+#check PowerBiasFixed.expLeft_bound
+#print axioms PowerBiasFixed.expLeft_bound
+#check PowerBiasFixed.shiftedDensity_measurable
+#print axioms PowerBiasFixed.shiftedDensity_measurable
+#check PowerBiasFixed.shiftedDensityENN_le
+#print axioms PowerBiasFixed.shiftedDensityENN_le
+#check PowerBiasFixed.shiftedDensity_nonneg
+#print axioms PowerBiasFixed.shiftedDensity_nonneg
+#check PowerBiasFixed.shiftedDensity_ofReal
+#print axioms PowerBiasFixed.shiftedDensity_ofReal
+#check PowerBiasFixed.convolution_density
+#print axioms PowerBiasFixed.convolution_density
+#check PowerBiasFixed.expLeft_integrable
+#print axioms PowerBiasFixed.expLeft_integrable
+#check PowerBiasFixed.expLeft_total
+#print axioms PowerBiasFixed.expLeft_total
+#check PowerBiasFixed.expLeft_probability
+#print axioms PowerBiasFixed.expLeft_probability
+#check PowerBiasFixed.shiftedDensity_eq_integral
+#print axioms PowerBiasFixed.shiftedDensity_eq_integral
+#check PowerBiasFixed.shiftedDensity_normalized
+#print axioms PowerBiasFixed.shiftedDensity_normalized
+#check PowerBiasFixed.shiftedDensity_pos_iff
+#print axioms PowerBiasFixed.shiftedDensity_pos_iff
+#check PowerBiasFixed.tailSupport_downward
+#print axioms PowerBiasFixed.tailSupport_downward
+#check PowerBiasFixed.tailSupport_open
+#print axioms PowerBiasFixed.tailSupport_open
+#check PowerBiasFixed.tailSupport_convex
+#print axioms PowerBiasFixed.tailSupport_convex
+#check PowerBiasFixed.shiftedDensity_continuous
+#print axioms PowerBiasFixed.shiftedDensity_continuous
+#check PowerBiasFixed.scoreENN_measurable
+#print axioms PowerBiasFixed.scoreENN_measurable
+#check PowerBiasFixed.biasLaw_probability
+#print axioms PowerBiasFixed.biasLaw_probability
+#check PowerBiasFixed.biasLaw_density
+#print axioms PowerBiasFixed.biasLaw_density
+#check PowerBiasFixed.weighted_density_integrable
+#print axioms PowerBiasFixed.weighted_density_integrable
+#check PowerBiasFixed.shiftedDensity_tail_formula
+#print axioms PowerBiasFixed.shiftedDensity_tail_formula
+#check PowerBiasFixed.shiftedDensity_tail_formula_density
+#print axioms PowerBiasFixed.shiftedDensity_tail_formula_density
+#check PowerBiasFixed.tail_integrable
+#print axioms PowerBiasFixed.tail_integrable
+#check PowerBiasFixed.tail_primitive_derivative
+#print axioms PowerBiasFixed.tail_primitive_derivative
+#check PowerBiasFixed.shiftedDensity_derivative
+#print axioms PowerBiasFixed.shiftedDensity_derivative
+#check PowerBiasFixed.fixedpoint_positiveLogDensity
+#print axioms PowerBiasFixed.fixedpoint_positiveLogDensity
+#check PowerBiasFixed.fixedpoint_scale_unique
+#print axioms PowerBiasFixed.fixedpoint_scale_unique
+#check PowerBiasFixed.biasLaw_sum
+#print axioms PowerBiasFixed.biasLaw_sum
+#check PowerBiasFixed.betaLaw_probability
+#print axioms PowerBiasFixed.betaLaw_probability
+#check PowerBiasFixed.betaLaw_CDF
+#print axioms PowerBiasFixed.betaLaw_CDF
+#check PowerBiasFixed.ordinaryBias_weight
+#print axioms PowerBiasFixed.ordinaryBias_weight
+#check PowerBiasFixed.map_exp_biasLaw
+#print axioms PowerBiasFixed.map_exp_biasLaw
+#check PowerBiasFixed.map_exp_conv_product
+#print axioms PowerBiasFixed.map_exp_conv_product
+#check PowerBiasFixed.exp_map_injective
+#print axioms PowerBiasFixed.exp_map_injective
+#check PowerBiasFixed.ordinary_fixed_log
+#print axioms PowerBiasFixed.ordinary_fixed_log
+#check PowerBiasFixed.ordinary_fixed_scale_unique
+#print axioms PowerBiasFixed.ordinary_fixed_scale_unique
+#check PowerBiasFixed.rawPowerMoment_pos
+#print axioms PowerBiasFixed.rawPowerMoment_pos
+#check PowerBiasFixed.mixtureCoefficient_pos
+#print axioms PowerBiasFixed.mixtureCoefficient_pos
+#check PowerBiasFixed.sourceMixtureBias_weight
+#print axioms PowerBiasFixed.sourceMixtureBias_weight
+#check PowerBiasFixed.sourcePowerFixed_realize
+#print axioms PowerBiasFixed.sourcePowerFixed_realize
+#check PowerBiasFixed.sourcePowerFixed_scale_unique
+#print axioms PowerBiasFixed.sourcePowerFixed_scale_unique
+#check PowerBiasFixed.sourceMixtureBias_sum
+#print axioms PowerBiasFixed.sourceMixtureBias_sum
+#check PowerBiasFixed.positiveLogDensity_is_UL
+#print axioms PowerBiasFixed.positiveLogDensity_is_UL
+#check PowerBiasFixed.sourcePowerFixed_UL
+#print axioms PowerBiasFixed.sourcePowerFixed_UL

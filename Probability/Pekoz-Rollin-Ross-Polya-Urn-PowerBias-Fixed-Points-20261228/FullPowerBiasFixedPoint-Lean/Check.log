@@ -1,0 +1,538 @@
+PowerBiasUnique.abs_arctan_bound (x : ℝ) : |Real.arctan x| ≤ Real.pi / 2
+'PowerBiasUnique.abs_arctan_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasUnique.test_measurable {q r : ℝ → ℝ} (hq : Measurable q) (hr : Measurable r) :
+  Measurable (PowerBiasUnique.test q r)
+'PowerBiasUnique.test_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasUnique.power_nonneg {a k : ℝ} (ha : 0 ≤ a) (q : ℝ → ℝ) (t : ℝ) : 0 ≤ PowerBiasUnique.powerTerm a k q t
+'PowerBiasUnique.power_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasUnique.powerTerm_measurable {q : ℝ → ℝ} (hq : Measurable q) (a k : ℝ) :
+  Measurable (PowerBiasUnique.powerTerm a k q)
+'PowerBiasUnique.powerTerm_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasUnique.centered_pointwise {a b k : ℝ} (ha : 0 < a) (hb : 0 < b) (hk : 0 < k) (q r : ℝ → ℝ) (t : ℝ) :
+  0 ≤
+    (PowerBiasUnique.powerTerm b k r t - PowerBiasUnique.powerTerm a k q t) *
+      (PowerBiasUnique.test q r t - Real.arctan ((Real.log a - Real.log b) / k))
+'PowerBiasUnique.centered_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasUnique.integral_pair_nonneg {a b k : ℝ} (ha : 0 < a) (hb : 0 < b) (hk : 0 < k) {q r : ℝ → ℝ}
+  (hq : Measurable q) (hr : Measurable r)
+  (hA : MeasureTheory.Integrable (PowerBiasUnique.powerTerm a k q) PowerBiasUnique.unitMeasure)
+  (hB : MeasureTheory.Integrable (PowerBiasUnique.powerTerm b k r) PowerBiasUnique.unitMeasure)
+  (hm :
+    ∫ (t : ℝ), PowerBiasUnique.powerTerm a k q t ∂PowerBiasUnique.unitMeasure =
+      ∫ (t : ℝ), PowerBiasUnique.powerTerm b k r t ∂PowerBiasUnique.unitMeasure) :
+  0 ≤
+    ∫ (t : ℝ),
+      (PowerBiasUnique.powerTerm b k r t - PowerBiasUnique.powerTerm a k q t) *
+        PowerBiasUnique.test q r t ∂PowerBiasUnique.unitMeasure
+'PowerBiasUnique.integral_pair_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasUnique.test_product_continuousOn {u q r : ℝ → ℝ} (hu : ContinuousOn u PowerBiasUnique.unitClosed)
+  (hq : ContinuousOn q PowerBiasUnique.unitOpen) (hr : ContinuousOn r PowerBiasUnique.unitOpen) (h0 : u 0 = 0)
+  (h1 : u 1 = 0) : ContinuousOn (fun t => u t * PowerBiasUnique.test q r t) PowerBiasUnique.unitClosed
+'PowerBiasUnique.test_product_continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasUnique.quantile_derivative {q r : ℝ → ℝ} {A B t : ℝ} (hq : HasDerivAt q A⁻¹ t) (hr : HasDerivAt r B⁻¹ t)
+  (hA : 0 < A) (hB : 0 < B) :
+  HasDerivAt (PowerBiasUnique.test q r) (-(B - A) / (A * B) / (1 + PowerBiasUnique.displacement q r t ^ 2)) t
+'PowerBiasUnique.quantile_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasUnique.quantile_product_deriv {q r A B : ℝ → ℝ} {t w U V : ℝ} (hq : HasDerivAt q (A t)⁻¹ t)
+  (hr : HasDerivAt r (B t)⁻¹ t) (hA : HasDerivAt A (w * (1 - U)) t) (hB : HasDerivAt B (w * (1 - V)) t) (hAp : 0 < A t)
+  (hBp : 0 < B t) :
+  HasDerivAt (fun s => (B s - A s) * PowerBiasUnique.test q r s)
+    (-w * ((V - U) * PowerBiasUnique.test q r t) -
+      (B t - A t) ^ 2 / (A t * B t * (1 + PowerBiasUnique.displacement q r t ^ 2)))
+    t
+'PowerBiasUnique.quantile_product_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasUnique.quantile_rigidity {q r A B U V : ℝ → ℝ} {w : ℝ} (hw : 0 < w)
+  (hq : ∀ t ∈ PowerBiasUnique.unitOpen, HasDerivAt q (A t)⁻¹ t)
+  (hr : ∀ t ∈ PowerBiasUnique.unitOpen, HasDerivAt r (B t)⁻¹ t)
+  (hA : ∀ t ∈ PowerBiasUnique.unitOpen, HasDerivAt A (w * (1 - U t)) t)
+  (hB : ∀ t ∈ PowerBiasUnique.unitOpen, HasDerivAt B (w * (1 - V t)) t) (hAp : ∀ t ∈ PowerBiasUnique.unitOpen, 0 < A t)
+  (hBp : ∀ t ∈ PowerBiasUnique.unitOpen, 0 < B t) (hAc : ContinuousOn A PowerBiasUnique.unitClosed)
+  (hBc : ContinuousOn B PowerBiasUnique.unitClosed) (h0 : A 0 = B 0) (h1 : A 1 = B 1)
+  (hUc : ContinuousOn U PowerBiasUnique.unitOpen) (hVc : ContinuousOn V PowerBiasUnique.unitOpen) (hUm : Measurable U)
+  (hVm : Measurable V) (hqm : Measurable q) (hrm : Measurable r)
+  (hi :
+    MeasureTheory.IntegrableOn (fun t => (V t - U t) * PowerBiasUnique.test q r t) PowerBiasUnique.unitOpen
+      MeasureTheory.volume)
+  (hs : 0 ≤ ∫ (t : ℝ) in PowerBiasUnique.unitOpen, (V t - U t) * PowerBiasUnique.test q r t) :
+  (∀ t ∈ PowerBiasUnique.unitOpen, A t = B t) ∧ ∃ c, ∀ t ∈ PowerBiasUnique.unitOpen, r t = q t + c
+'PowerBiasUnique.quantile_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasUnique.score_measurable.{u_1} {ι : Type u_1} [Countable ι] (a k : ι → ℝ) {q : ℝ → ℝ} (hq : Measurable q)
+  (ha : ∀ (i : ι), 0 ≤ a i) : Measurable (PowerBiasUnique.score a k q)
+'PowerBiasUnique.score_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasUnique.score_integrable.{u_1} {ι : Type u_1} [Countable ι] {a k m : ι → ℝ} {q : ℝ → ℝ} (hq : Measurable q)
+  (ha : ∀ (i : ι), 0 ≤ a i)
+  (hi : ∀ (i : ι), MeasureTheory.Integrable (PowerBiasUnique.powerTerm (a i) (k i) q) PowerBiasUnique.unitMeasure)
+  (hm : ∀ (i : ι), ∫ (t : ℝ), PowerBiasUnique.powerTerm (a i) (k i) q t ∂PowerBiasUnique.unitMeasure = m i)
+  (hs : Summable m) (hS : ∀ t ∈ PowerBiasUnique.unitOpen, Summable fun i => PowerBiasUnique.powerTerm (a i) (k i) q t) :
+  MeasureTheory.Integrable (PowerBiasUnique.score a k q) PowerBiasUnique.unitMeasure
+'PowerBiasUnique.score_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasUnique.score_test_sign.{u_1} {ι : Type u_1} [Countable ι] {a b k m : ι → ℝ} {q r : ℝ → ℝ} (hq : Measurable q)
+  (hr : Measurable r) (ha : ∀ (i : ι), 0 < a i) (hb : ∀ (i : ι), 0 < b i) (hk : ∀ (i : ι), 0 < k i)
+  (hA : ∀ (i : ι), MeasureTheory.Integrable (PowerBiasUnique.powerTerm (a i) (k i) q) PowerBiasUnique.unitMeasure)
+  (hB : ∀ (i : ι), MeasureTheory.Integrable (PowerBiasUnique.powerTerm (b i) (k i) r) PowerBiasUnique.unitMeasure)
+  (hmA : ∀ (i : ι), ∫ (t : ℝ), PowerBiasUnique.powerTerm (a i) (k i) q t ∂PowerBiasUnique.unitMeasure = m i)
+  (hmB : ∀ (i : ι), ∫ (t : ℝ), PowerBiasUnique.powerTerm (b i) (k i) r t ∂PowerBiasUnique.unitMeasure = m i)
+  (hm : Summable m) (hSA : ∀ t ∈ PowerBiasUnique.unitOpen, Summable fun i => PowerBiasUnique.powerTerm (a i) (k i) q t)
+  (hSB : ∀ t ∈ PowerBiasUnique.unitOpen, Summable fun i => PowerBiasUnique.powerTerm (b i) (k i) r t) :
+  MeasureTheory.IntegrableOn
+      (fun t => (PowerBiasUnique.score b k r t - PowerBiasUnique.score a k q t) * PowerBiasUnique.test q r t)
+      PowerBiasUnique.unitOpen MeasureTheory.volume ∧
+    0 ≤
+      ∫ (t : ℝ) in PowerBiasUnique.unitOpen,
+        (PowerBiasUnique.score b k r t - PowerBiasUnique.score a k q t) * PowerBiasUnique.test q r t
+'PowerBiasUnique.score_test_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasUnique.allPowerBias_quantile_unique.{u_1} {ι : Type u_1} [Countable ι] {a b k m : ι → ℝ} {q r A B : ℝ → ℝ}
+  {w : ℝ} (hw : 0 < w) (hqm : Measurable q) (hrm : Measurable r) (ha : ∀ (i : ι), 0 < a i) (hb : ∀ (i : ι), 0 < b i)
+  (hk : ∀ (i : ι), 0 < k i)
+  (hAi : ∀ (i : ι), MeasureTheory.Integrable (PowerBiasUnique.powerTerm (a i) (k i) q) PowerBiasUnique.unitMeasure)
+  (hBi : ∀ (i : ι), MeasureTheory.Integrable (PowerBiasUnique.powerTerm (b i) (k i) r) PowerBiasUnique.unitMeasure)
+  (hmA : ∀ (i : ι), ∫ (t : ℝ), PowerBiasUnique.powerTerm (a i) (k i) q t ∂PowerBiasUnique.unitMeasure = m i)
+  (hmB : ∀ (i : ι), ∫ (t : ℝ), PowerBiasUnique.powerTerm (b i) (k i) r t ∂PowerBiasUnique.unitMeasure = m i)
+  (hm : Summable m) (hSA : ∀ t ∈ PowerBiasUnique.unitOpen, Summable fun i => PowerBiasUnique.powerTerm (a i) (k i) q t)
+  (hSB : ∀ t ∈ PowerBiasUnique.unitOpen, Summable fun i => PowerBiasUnique.powerTerm (b i) (k i) r t)
+  (hq : ∀ t ∈ PowerBiasUnique.unitOpen, HasDerivAt q (A t)⁻¹ t)
+  (hr : ∀ t ∈ PowerBiasUnique.unitOpen, HasDerivAt r (B t)⁻¹ t)
+  (hA : ∀ t ∈ PowerBiasUnique.unitOpen, HasDerivAt A (w * (1 - PowerBiasUnique.score a k q t)) t)
+  (hB : ∀ t ∈ PowerBiasUnique.unitOpen, HasDerivAt B (w * (1 - PowerBiasUnique.score b k r t)) t)
+  (hAp : ∀ t ∈ PowerBiasUnique.unitOpen, 0 < A t) (hBp : ∀ t ∈ PowerBiasUnique.unitOpen, 0 < B t)
+  (hAc : ContinuousOn A PowerBiasUnique.unitClosed) (hBc : ContinuousOn B PowerBiasUnique.unitClosed) (h0 : A 0 = B 0)
+  (h1 : A 1 = B 1) (hUc : ContinuousOn (PowerBiasUnique.score a k q) PowerBiasUnique.unitOpen)
+  (hVc : ContinuousOn (PowerBiasUnique.score b k r) PowerBiasUnique.unitOpen) :
+  (∀ t ∈ PowerBiasUnique.unitOpen, A t = B t) ∧
+    ∃ c, ∀ t ∈ PowerBiasUnique.unitOpen, Real.exp (r t) = Real.exp c * Real.exp (q t)
+'PowerBiasUnique.allPowerBias_quantile_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasUnique.score_integral.{u_1} {ι : Type u_1} [Countable ι] {a k m : ι → ℝ} {q : ℝ → ℝ} (ha : ∀ (i : ι), 0 ≤ a i)
+  (hA : ∀ (i : ι), MeasureTheory.Integrable (PowerBiasUnique.powerTerm (a i) (k i) q) PowerBiasUnique.unitMeasure)
+  (hmA : ∀ (i : ι), ∫ (t : ℝ), PowerBiasUnique.powerTerm (a i) (k i) q t ∂PowerBiasUnique.unitMeasure = m i)
+  (hm : Summable m) : ∫ (t : ℝ), PowerBiasUnique.score a k q t ∂PowerBiasUnique.unitMeasure = ∑' (i : ι), m i
+'PowerBiasUnique.score_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasUnique.quantile_endpoint_identity.{u_1} {ι : Type u_1} [Countable ι] {a k m : ι → ℝ} {q A : ℝ → ℝ} (w : ℝ)
+  (hqm : Measurable q) (ha : ∀ (i : ι), 0 ≤ a i)
+  (hAi : ∀ (i : ι), MeasureTheory.Integrable (PowerBiasUnique.powerTerm (a i) (k i) q) PowerBiasUnique.unitMeasure)
+  (hmA : ∀ (i : ι), ∫ (t : ℝ), PowerBiasUnique.powerTerm (a i) (k i) q t ∂PowerBiasUnique.unitMeasure = m i)
+  (hm : Summable m) (hSA : ∀ t ∈ PowerBiasUnique.unitOpen, Summable fun i => PowerBiasUnique.powerTerm (a i) (k i) q t)
+  (hA : ∀ t ∈ PowerBiasUnique.unitOpen, HasDerivAt A (w * (1 - PowerBiasUnique.score a k q t)) t)
+  (hAc : ContinuousOn A PowerBiasUnique.unitClosed) : A 1 - A 0 = w * (1 - ∑' (i : ι), m i)
+'PowerBiasUnique.quantile_endpoint_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasUnique.inverse_density_ODE.{u_1} {ι : Type u_1} [Countable ι] {a k : ι → ℝ} {q CDF g A : ℝ → ℝ} {w t : ℝ}
+  (hqc : ContinuousAt q t) (hleft : ∀ᶠ (s : ℝ) in nhds t, CDF (q s) = s) (hCDF : HasDerivAt CDF (g (q t)) (q t))
+  (hgpos : 0 < g (q t)) (hg : HasDerivAt g (w * (1 - PowerBiasUnique.score a k id (q t)) * g (q t)) (q t))
+  (hA : ∀ᶠ (s : ℝ) in nhds t, A s = g (q s)) :
+  HasDerivAt q (A t)⁻¹ t ∧ HasDerivAt A (w * (1 - PowerBiasUnique.score a k q t)) t
+'PowerBiasUnique.inverse_density_ODE' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasUnique.logDensity_scale_unique.{u_1} {ι : Type u_1} [Countable ι] {a b k m : ι → ℝ} {q r A B ga gb : ℝ → ℝ}
+  {w : ℝ} (hw : 0 < w) (hqm : Measurable q) (hrm : Measurable r) (hqc : ContinuousOn q PowerBiasUnique.unitOpen)
+  (hrc : ContinuousOn r PowerBiasUnique.unitOpen) (ha : ∀ (i : ι), 0 < a i) (hb : ∀ (i : ι), 0 < b i)
+  (hk : ∀ (i : ι), 0 < k i)
+  (hAi :
+    ∀ (i : ι),
+      MeasureTheory.Integrable (PowerBiasUnique.powerTerm (a i) (k i) id)
+        (MeasureTheory.Measure.map q PowerBiasUnique.unitMeasure))
+  (hBi :
+    ∀ (i : ι),
+      MeasureTheory.Integrable (PowerBiasUnique.powerTerm (b i) (k i) id)
+        (MeasureTheory.Measure.map r PowerBiasUnique.unitMeasure))
+  (hmA :
+    ∀ (i : ι),
+      ∫ (y : ℝ), PowerBiasUnique.powerTerm (a i) (k i) id y ∂MeasureTheory.Measure.map q PowerBiasUnique.unitMeasure =
+        m i)
+  (hmB :
+    ∀ (i : ι),
+      ∫ (y : ℝ), PowerBiasUnique.powerTerm (b i) (k i) id y ∂MeasureTheory.Measure.map r PowerBiasUnique.unitMeasure =
+        m i)
+  (hm : Summable m) (hSA : ∀ t ∈ PowerBiasUnique.unitOpen, Summable fun i => PowerBiasUnique.powerTerm (a i) (k i) q t)
+  (hSB : ∀ t ∈ PowerBiasUnique.unitOpen, Summable fun i => PowerBiasUnique.powerTerm (b i) (k i) r t)
+  (hleftA :
+    ∀ t ∈ PowerBiasUnique.unitOpen,
+      ((MeasureTheory.Measure.map q PowerBiasUnique.unitMeasure) (Set.Iic (q t))).toReal = t)
+  (hleftB :
+    ∀ t ∈ PowerBiasUnique.unitOpen,
+      ((MeasureTheory.Measure.map r PowerBiasUnique.unitMeasure) (Set.Iic (r t))).toReal = t)
+  (hCDFa :
+    ∀ t ∈ PowerBiasUnique.unitOpen,
+      HasDerivAt (fun y => ((MeasureTheory.Measure.map q PowerBiasUnique.unitMeasure) (Set.Iic y)).toReal) (ga (q t))
+        (q t))
+  (hCDFb :
+    ∀ t ∈ PowerBiasUnique.unitOpen,
+      HasDerivAt (fun y => ((MeasureTheory.Measure.map r PowerBiasUnique.unitMeasure) (Set.Iic y)).toReal) (gb (r t))
+        (r t))
+  (hga : ∀ t ∈ PowerBiasUnique.unitOpen, HasDerivAt ga (w * (1 - PowerBiasUnique.score a k id (q t)) * ga (q t)) (q t))
+  (hgb : ∀ t ∈ PowerBiasUnique.unitOpen, HasDerivAt gb (w * (1 - PowerBiasUnique.score b k id (r t)) * gb (r t)) (r t))
+  (hAp : ∀ t ∈ PowerBiasUnique.unitOpen, 0 < ga (q t)) (hBp : ∀ t ∈ PowerBiasUnique.unitOpen, 0 < gb (r t))
+  (hAeq : ∀ t ∈ PowerBiasUnique.unitOpen, A t = ga (q t)) (hBeq : ∀ t ∈ PowerBiasUnique.unitOpen, B t = gb (r t))
+  (hAc : ContinuousOn A PowerBiasUnique.unitClosed) (hBc : ContinuousOn B PowerBiasUnique.unitClosed) (hA0 : A 0 = 0)
+  (hB0 : B 0 = 0) (hUc : ContinuousOn (PowerBiasUnique.score a k q) PowerBiasUnique.unitOpen)
+  (hVc : ContinuousOn (PowerBiasUnique.score b k r) PowerBiasUnique.unitOpen) :
+  ∃ c > 0,
+    MeasureTheory.Measure.map (Real.exp ∘ r) PowerBiasUnique.unitMeasure =
+      MeasureTheory.Measure.map (fun x => c * x) (MeasureTheory.Measure.map (Real.exp ∘ q) PowerBiasUnique.unitMeasure)
+'PowerBiasUnique.logDensity_scale_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasRealization.densityLaw_apply {g : ℝ → ℝ} (hg : MeasureTheory.Integrable g MeasureTheory.volume)
+  (hn : ∀ (y : ℝ), 0 ≤ g y) {s : Set ℝ} (hs : MeasurableSet s) :
+  (PowerBiasRealization.densityLaw g) s = ENNReal.ofReal (∫ (y : ℝ) in s, g y)
+'PowerBiasRealization.densityLaw_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasRealization.densityLaw_probability {g : ℝ → ℝ} (hg : MeasureTheory.Integrable g MeasureTheory.volume)
+  (hn : ∀ (y : ℝ), 0 ≤ g y) (h1 : ∫ (y : ℝ), g y = 1) :
+  MeasureTheory.IsProbabilityMeasure (PowerBiasRealization.densityLaw g)
+'PowerBiasRealization.densityLaw_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasRealization.actualCDF_eq_integral {g : ℝ → ℝ} (hg : MeasureTheory.Integrable g MeasureTheory.volume)
+  (hn : ∀ (y : ℝ), 0 ≤ g y) (y : ℝ) : PowerBiasRealization.actualCDF g y = ∫ (z : ℝ) in Set.Iic y, g z
+'PowerBiasRealization.actualCDF_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasRealization.actualCDF_continuous {g : ℝ → ℝ} (hg : MeasureTheory.Integrable g MeasureTheory.volume)
+  (hn : ∀ (y : ℝ), 0 ≤ g y) : Continuous (PowerBiasRealization.actualCDF g)
+'PowerBiasRealization.actualCDF_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasRealization.actualCDF_deriv {g : ℝ → ℝ} (hg : MeasureTheory.Integrable g MeasureTheory.volume)
+  (hn : ∀ (y : ℝ), 0 ≤ g y) {y : ℝ} (hc : ContinuousAt g y) : HasDerivAt (PowerBiasRealization.actualCDF g) (g y) y
+'PowerBiasRealization.actualCDF_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasRealization.actualCDF_eq_cdf {g : ℝ → ℝ} (hg : MeasureTheory.Integrable g MeasureTheory.volume)
+  (hn : ∀ (y : ℝ), 0 ≤ g y) (h1 : ∫ (y : ℝ), g y = 1) (y : ℝ) :
+  PowerBiasRealization.actualCDF g y = ↑(ProbabilityTheory.cdf (PowerBiasRealization.densityLaw g)) y
+'PowerBiasRealization.actualCDF_eq_cdf' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasRealization.cdf_support_range {g : ℝ → ℝ} {s : Set ℝ} (hg : MeasureTheory.Integrable g MeasureTheory.volume)
+  (hn : ∀ (y : ℝ), 0 ≤ g y) (h1 : ∫ (y : ℝ), g y = 1) (hopen : IsOpen s) (hconv : Convex ℝ s)
+  (hdown : ∀ ⦃x y : ℝ⦄, x ≤ y → y ∈ s → x ∈ s) (hpos : ∀ y ∈ s, 0 < g y) (hzero : ∀ y ∉ s, g y = 0)
+  (hc : ContinuousOn g s) :
+  StrictMonoOn (PowerBiasRealization.actualCDF g) s ∧
+    PowerBiasRealization.actualCDF g '' s = PowerBiasUnique.unitOpen ∧ ∀ y ∉ s, PowerBiasRealization.actualCDF g y = 1
+'PowerBiasRealization.cdf_support_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasRealization.realize_quantile {g : ℝ → ℝ} {s : Set ℝ} (hg : MeasureTheory.Integrable g MeasureTheory.volume)
+  (hn : ∀ (y : ℝ), 0 ≤ g y) (h1 : ∫ (y : ℝ), g y = 1) (hopen : IsOpen s) (hconv : Convex ℝ s)
+  (hdown : ∀ ⦃x y : ℝ⦄, x ≤ y → y ∈ s → x ∈ s) (hpos : ∀ y ∈ s, 0 < g y) (hzero : ∀ y ∉ s, g y = 0)
+  (hc : ContinuousOn g s) :
+  ∃ q,
+    Measurable q ∧
+      ContinuousOn q PowerBiasUnique.unitOpen ∧
+        MeasureTheory.Measure.map q PowerBiasUnique.unitMeasure = PowerBiasRealization.densityLaw g ∧
+          ∀ t ∈ PowerBiasUnique.unitOpen, q t ∈ s ∧ PowerBiasRealization.actualCDF g (q t) = t
+'PowerBiasRealization.realize_quantile' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasRealization.powerTerm_monotone {a k : ℝ} (ha : 0 ≤ a) (hk : 0 ≤ k) :
+  Monotone (PowerBiasUnique.powerTerm a k id)
+'PowerBiasRealization.powerTerm_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasRealization.score_continuousOn_support.{u_1} {ι : Type u_1} [Countable ι] {a k : ι → ℝ} {s : Set ℝ}
+  (hopen : IsOpen s) (ha : ∀ (i : ι), 0 ≤ a i) (hk : ∀ (i : ι), 0 ≤ k i)
+  (hsum : ∀ y ∈ s, Summable fun i => PowerBiasUnique.powerTerm (a i) (k i) id y) :
+  ContinuousOn (PowerBiasUnique.score a k id) s
+'PowerBiasRealization.score_continuousOn_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasRealization.left_density_zero.{u_1} {ι : Type u_1} [Countable ι] {a k : ι → ℝ} {g : ℝ → ℝ} {s : Set ℝ} {w : ℝ}
+  (hw : 0 < w) (hg : MeasureTheory.Integrable g MeasureTheory.volume) (hn : ∀ (y : ℝ), 0 ≤ g y) (hqm : Measurable g)
+  (hne : s.Nonempty) (hdown : ∀ ⦃x y : ℝ⦄, x ≤ y → y ∈ s → x ∈ s) (ha : ∀ (i : ι), 0 ≤ a i) (hk : ∀ (i : ι), 0 ≤ k i)
+  (hsum : ∀ y ∈ s, Summable fun i => PowerBiasUnique.powerTerm (a i) (k i) id y)
+  (hODE : ∀ y ∈ s, HasDerivAt g (w * (1 - PowerBiasUnique.score a k id y) * g y) y) :
+  Filter.Tendsto g Filter.atBot (nhds 0)
+'PowerBiasRealization.left_density_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasRealization.quantile_tendsto_bot {g q : ℝ → ℝ} {s : Set ℝ}
+  (himage : PowerBiasRealization.actualCDF g '' s = PowerBiasUnique.unitOpen)
+  (hmono : StrictMonoOn (PowerBiasRealization.actualCDF g) s) (hdown : ∀ ⦃x y : ℝ⦄, x ≤ y → y ∈ s → x ∈ s)
+  (hq : ∀ t ∈ PowerBiasUnique.unitOpen, q t ∈ s ∧ PowerBiasRealization.actualCDF g (q t) = t) :
+  Filter.Tendsto q (nhdsWithin 0 (Set.Ioi 0)) Filter.atBot
+'PowerBiasRealization.quantile_tendsto_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasRealization.endpoint_density_extension.{u_1} {ι : Type u_1} [Countable ι] {a k m : ι → ℝ} {g q : ℝ → ℝ}
+  {s : Set ℝ} {w : ℝ} (hqm : Measurable q) (hqc : ContinuousOn q PowerBiasUnique.unitOpen)
+  (hg : MeasureTheory.Integrable g MeasureTheory.volume) (hn : ∀ (y : ℝ), 0 ≤ g y) (h1 : ∫ (y : ℝ), g y = 1)
+  (gmeas : Measurable g) (hopen : IsOpen s) (hconv : Convex ℝ s) (hdown : ∀ ⦃x y : ℝ⦄, x ≤ y → y ∈ s → x ∈ s)
+  (hpos : ∀ y ∈ s, 0 < g y) (hzero : ∀ y ∉ s, g y = 0) (ha : ∀ (i : ι), 0 ≤ a i) (hk : ∀ (i : ι), 0 ≤ k i) (hw : 0 < w)
+  (hsum : ∀ y ∈ s, Summable fun i => PowerBiasUnique.powerTerm (a i) (k i) id y)
+  (hODE : ∀ y ∈ s, HasDerivAt g (w * (1 - PowerBiasUnique.score a k id y) * g y) y)
+  (hQ : ∀ t ∈ PowerBiasUnique.unitOpen, q t ∈ s ∧ PowerBiasRealization.actualCDF g (q t) = t)
+  (hAi : ∀ (i : ι), MeasureTheory.Integrable (PowerBiasUnique.powerTerm (a i) (k i) q) PowerBiasUnique.unitMeasure)
+  (hmA : ∀ (i : ι), ∫ (t : ℝ), PowerBiasUnique.powerTerm (a i) (k i) q t ∂PowerBiasUnique.unitMeasure = m i)
+  (hm : Summable m) :
+  ∃ A, ContinuousOn A PowerBiasUnique.unitClosed ∧ A 0 = 0 ∧ ∀ t ∈ PowerBiasUnique.unitOpen, A t = g (q t)
+'PowerBiasRealization.endpoint_density_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasRealization.score_summable_from_moments.{u_1} {ι : Type u_1} [Countable ι] {a k m : ι → ℝ} {g : ℝ → ℝ}
+  {s : Set ℝ} (hg : MeasureTheory.Integrable g MeasureTheory.volume) (hn : ∀ (y : ℝ), 0 ≤ g y) (h1 : ∫ (y : ℝ), g y = 1)
+  (hopen : IsOpen s) (hconv : Convex ℝ s) (hdown : ∀ ⦃x y : ℝ⦄, x ≤ y → y ∈ s → x ∈ s) (hpos : ∀ y ∈ s, 0 < g y)
+  (hzero : ∀ y ∉ s, g y = 0) (hc : ContinuousOn g s) (ha : ∀ (i : ι), 0 ≤ a i) (hk : ∀ (i : ι), 0 ≤ k i)
+  (hAi :
+    ∀ (i : ι), MeasureTheory.Integrable (PowerBiasUnique.powerTerm (a i) (k i) id) (PowerBiasRealization.densityLaw g))
+  (hmA : ∀ (i : ι), ∫ (y : ℝ), PowerBiasUnique.powerTerm (a i) (k i) id y ∂PowerBiasRealization.densityLaw g = m i)
+  (hm : Summable m) (y : ℝ) : y ∈ s → Summable fun i => PowerBiasUnique.powerTerm (a i) (k i) id y
+'PowerBiasRealization.score_summable_from_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasRealization.realize_logDensity.{u_1} {ι : Type u_1} [Countable ι] {a k m : ι → ℝ} {w : ℝ}
+  (d : PowerBiasRealization.PositiveLogDensity a k m w) (ha : ∀ (i : ι), 0 ≤ a i) (hk : ∀ (i : ι), 0 ≤ k i) (hw : 0 < w)
+  (hm : Summable m) :
+  ∃ q A,
+    Measurable q ∧
+      ContinuousOn q PowerBiasUnique.unitOpen ∧
+        MeasureTheory.Measure.map q PowerBiasUnique.unitMeasure = PowerBiasRealization.densityLaw d.g ∧
+          (∀ t ∈ PowerBiasUnique.unitOpen, q t ∈ d.supportSet ∧ PowerBiasRealization.actualCDF d.g (q t) = t) ∧
+            ContinuousOn A PowerBiasUnique.unitClosed ∧
+              A 0 = 0 ∧
+                (∀ t ∈ PowerBiasUnique.unitOpen, A t = d.g (q t)) ∧
+                  (∀ t ∈ PowerBiasUnique.unitOpen, Summable fun i => PowerBiasUnique.powerTerm (a i) (k i) q t) ∧
+                    ContinuousOn (PowerBiasUnique.score a k q) PowerBiasUnique.unitOpen
+'PowerBiasRealization.realize_logDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasRealization.densityLaw_scale_unique.{u_1} {ι : Type u_1} [Countable ι] {a b k m : ι → ℝ} {w : ℝ}
+  (da : PowerBiasRealization.PositiveLogDensity a k m w) (db : PowerBiasRealization.PositiveLogDensity b k m w)
+  (ha : ∀ (i : ι), 0 < a i) (hb : ∀ (i : ι), 0 < b i) (hk : ∀ (i : ι), 0 < k i) (hw : 0 < w) (hm : Summable m) :
+  ∃ c > 0,
+    MeasureTheory.Measure.map Real.exp (PowerBiasRealization.densityLaw db.g) =
+      MeasureTheory.Measure.map (fun x => c * x)
+        (MeasureTheory.Measure.map Real.exp (PowerBiasRealization.densityLaw da.g))
+'PowerBiasRealization.densityLaw_scale_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasUL.density_tail_positive {g : ℝ → ℝ} {s : Set ℝ} (hg : MeasureTheory.Integrable g MeasureTheory.volume)
+  (hn : ∀ (y : ℝ), 0 ≤ g y) (hopen : IsOpen s) (hpos : ∀ y ∈ s, 0 < g y) (hzero : ∀ y ∉ s, g y = 0) {y : ℝ}
+  (hy : y ∈ s) : 0 < (PowerBiasRealization.densityLaw g).real (Set.Ioi y)
+'PowerBiasUL.density_tail_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasUL.score_summable_from_moments_no_continuity.{u_1} {ι : Type u_1} [Countable ι] {a k m : ι → ℝ} {g : ℝ → ℝ}
+  {s : Set ℝ} (hg : MeasureTheory.Integrable g MeasureTheory.volume) (hn : ∀ (y : ℝ), 0 ≤ g y) (h1 : ∫ (y : ℝ), g y = 1)
+  (hopen : IsOpen s) (hpos : ∀ y ∈ s, 0 < g y) (hzero : ∀ y ∉ s, g y = 0) (ha : ∀ (i : ι), 0 ≤ a i)
+  (hk : ∀ (i : ι), 0 ≤ k i)
+  (hAi :
+    ∀ (i : ι), MeasureTheory.Integrable (PowerBiasUnique.powerTerm (a i) (k i) id) (PowerBiasRealization.densityLaw g))
+  (hmA : ∀ (i : ι), ∫ (y : ℝ), PowerBiasUnique.powerTerm (a i) (k i) id y ∂PowerBiasRealization.densityLaw g = m i)
+  (hm : Summable m) (y : ℝ) : y ∈ s → Summable fun i => PowerBiasUnique.powerTerm (a i) (k i) id y
+'PowerBiasUL.score_summable_from_moments_no_continuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasUL.term_derivative (a k y : ℝ) (hk : 0 < k) :
+  HasDerivAt (fun x => PowerBiasUnique.powerTerm a k id x / k) (PowerBiasUnique.powerTerm a k id y) y
+'PowerBiasUL.term_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasUL.potential_derivative.{u_1} {ι : Type u_1} [Countable ι] {a k : ι → ℝ} {s : Set ℝ} (hopen : IsOpen s)
+  (ha : ∀ (i : ι), 0 ≤ a i) (hk : ∀ (i : ι), 0 < k i)
+  (hS : ∀ y ∈ s, Summable fun i => PowerBiasUnique.powerTerm (a i) (k i) id y)
+  (hP : ∀ y ∈ s, Summable fun i => PowerBiasUnique.powerTerm (a i) (k i) id y / k i) {y : ℝ} (hy : y ∈ s) :
+  HasDerivAt (PowerBiasUL.potential a k) (PowerBiasUnique.score a k id y) y
+'PowerBiasUL.potential_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasUL.ulLogDensity_ODE.{u_1} {ι : Type u_1} [Countable ι] {a k : ι → ℝ} {s : Set ℝ} {w C : ℝ} (hopen : IsOpen s)
+  (ha : ∀ (i : ι), 0 ≤ a i) (hk : ∀ (i : ι), 0 < k i)
+  (hS : ∀ y ∈ s, Summable fun i => PowerBiasUnique.powerTerm (a i) (k i) id y)
+  (hP : ∀ y ∈ s, Summable fun i => PowerBiasUnique.powerTerm (a i) (k i) id y / k i) {y : ℝ} (hy : y ∈ s) :
+  HasDerivAt (PowerBiasUL.ulLogDensity a k w C s)
+    (w * (1 - PowerBiasUnique.score a k id y) * PowerBiasUL.ulLogDensity a k w C s y) y
+'PowerBiasUL.ulLogDensity_ODE' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasUL.potential_summable_of_one_le.{u_1} {ι : Type u_1} [Countable ι] {a k : ι → ℝ} (ha : ∀ (i : ι), 0 ≤ a i)
+  (hk : ∀ (i : ι), 1 ≤ k i) {y : ℝ} (hS : Summable fun i => PowerBiasUnique.powerTerm (a i) (k i) id y) :
+  Summable fun i => PowerBiasUnique.powerTerm (a i) (k i) id y / k i
+'PowerBiasUL.potential_summable_of_one_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasUL.UL_positiveLogDensity.{u_1} {ι : Type u_1} [Countable ι] {a k m : ι → ℝ} {w C : ℝ} {s : Set ℝ}
+  (ha : ∀ (i : ι), 0 ≤ a i) (hk : ∀ (i : ι), 1 ≤ k i) (hC : 0 < C) (hopen : IsOpen s) (hconv : Convex ℝ s)
+  (hdown : ∀ ⦃x y : ℝ⦄, x ≤ y → y ∈ s → x ∈ s)
+  (hi : MeasureTheory.Integrable (PowerBiasUL.ulLogDensity a k w C s) MeasureTheory.volume)
+  (ht : ∫ (y : ℝ), PowerBiasUL.ulLogDensity a k w C s y = 1)
+  (hAi :
+    ∀ (i : ι),
+      MeasureTheory.Integrable (PowerBiasUnique.powerTerm (a i) (k i) id)
+        (PowerBiasRealization.densityLaw (PowerBiasUL.ulLogDensity a k w C s)))
+  (hmA :
+    ∀ (i : ι),
+      ∫ (y : ℝ),
+          PowerBiasUnique.powerTerm (a i) (k i) id
+            y ∂PowerBiasRealization.densityLaw (PowerBiasUL.ulLogDensity a k w C s) =
+        m i)
+  (hm : Summable m) : ∃ d, d.g = PowerBiasUL.ulLogDensity a k w C s
+'PowerBiasUL.UL_positiveLogDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasUL.UL_scale_unique.{u_1} {ι : Type u_1} [Countable ι] {a b k m : ι → ℝ} {w C D : ℝ} {s t : Set ℝ}
+  (ha : ∀ (i : ι), 0 < a i) (hb : ∀ (i : ι), 0 < b i) (hk : ∀ (i : ι), 1 ≤ k i) (hw : 0 < w) (hC : 0 < C) (hD : 0 < D)
+  (hs : IsOpen s) (ht : IsOpen t) (hcs : Convex ℝ s) (hct : Convex ℝ t) (hds : ∀ ⦃x y : ℝ⦄, x ≤ y → y ∈ s → x ∈ s)
+  (hdt : ∀ ⦃x y : ℝ⦄, x ≤ y → y ∈ t → x ∈ t)
+  (hAi : MeasureTheory.Integrable (PowerBiasUL.ulLogDensity a k w C s) MeasureTheory.volume)
+  (hBi : MeasureTheory.Integrable (PowerBiasUL.ulLogDensity b k w D t) MeasureTheory.volume)
+  (hnA : ∫ (y : ℝ), PowerBiasUL.ulLogDensity a k w C s y = 1)
+  (hnB : ∫ (y : ℝ), PowerBiasUL.ulLogDensity b k w D t y = 1)
+  (hMA :
+    ∀ (i : ι),
+      MeasureTheory.Integrable (PowerBiasUnique.powerTerm (a i) (k i) id)
+        (PowerBiasRealization.densityLaw (PowerBiasUL.ulLogDensity a k w C s)))
+  (hMB :
+    ∀ (i : ι),
+      MeasureTheory.Integrable (PowerBiasUnique.powerTerm (b i) (k i) id)
+        (PowerBiasRealization.densityLaw (PowerBiasUL.ulLogDensity b k w D t)))
+  (hmA :
+    ∀ (i : ι),
+      ∫ (y : ℝ),
+          PowerBiasUnique.powerTerm (a i) (k i) id
+            y ∂PowerBiasRealization.densityLaw (PowerBiasUL.ulLogDensity a k w C s) =
+        m i)
+  (hmB :
+    ∀ (i : ι),
+      ∫ (y : ℝ),
+          PowerBiasUnique.powerTerm (b i) (k i) id
+            y ∂PowerBiasRealization.densityLaw (PowerBiasUL.ulLogDensity b k w D t) =
+        m i)
+  (hm : Summable m) :
+  ∃ c > 0,
+    MeasureTheory.Measure.map Real.exp (PowerBiasRealization.densityLaw (PowerBiasUL.ulLogDensity b k w D t)) =
+      MeasureTheory.Measure.map (fun x => c * x)
+        (MeasureTheory.Measure.map Real.exp (PowerBiasRealization.densityLaw (PowerBiasUL.ulLogDensity a k w C s)))
+'PowerBiasUL.UL_scale_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.expLeft_measurable (w : ℝ) : Measurable (PowerBiasFixed.expLeft w)
+'PowerBiasFixed.expLeft_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.expLeft_nonneg {w : ℝ} (hw : 0 < w) (x : ℝ) : 0 ≤ PowerBiasFixed.expLeft w x
+'PowerBiasFixed.expLeft_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.expLeft_bound {w : ℝ} (hw : 0 < w) (x : ℝ) : PowerBiasFixed.expLeft w x ≤ w
+'PowerBiasFixed.expLeft_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.shiftedDensity_measurable (w : ℝ) (ν : MeasureTheory.Measure ℝ) [MeasureTheory.SFinite ν] :
+  Measurable (PowerBiasFixed.shiftedDensity w ν)
+'PowerBiasFixed.shiftedDensity_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.shiftedDensityENN_le {w : ℝ} (hw : 0 < w) (ν : MeasureTheory.Measure ℝ)
+  [MeasureTheory.IsProbabilityMeasure ν] (y : ℝ) : PowerBiasFixed.shiftedDensityENN w ν y ≤ ENNReal.ofReal w
+'PowerBiasFixed.shiftedDensityENN_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.shiftedDensity_nonneg (w : ℝ) (ν : MeasureTheory.Measure ℝ) (y : ℝ) :
+  0 ≤ PowerBiasFixed.shiftedDensity w ν y
+'PowerBiasFixed.shiftedDensity_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.shiftedDensity_ofReal {w : ℝ} (hw : 0 < w) (ν : MeasureTheory.Measure ℝ)
+  [MeasureTheory.IsProbabilityMeasure ν] (y : ℝ) :
+  ENNReal.ofReal (PowerBiasFixed.shiftedDensity w ν y) = PowerBiasFixed.shiftedDensityENN w ν y
+'PowerBiasFixed.shiftedDensity_ofReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.convolution_density {w : ℝ} (hw : 0 < w) (ν : MeasureTheory.Measure ℝ)
+  [MeasureTheory.IsProbabilityMeasure ν] :
+  (PowerBiasRealization.densityLaw (PowerBiasFixed.expLeft w)).conv ν =
+    PowerBiasRealization.densityLaw (PowerBiasFixed.shiftedDensity w ν)
+'PowerBiasFixed.convolution_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.expLeft_integrable {w : ℝ} (hw : 0 < w) :
+  MeasureTheory.Integrable (PowerBiasFixed.expLeft w) MeasureTheory.volume
+'PowerBiasFixed.expLeft_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.expLeft_total {w : ℝ} (hw : 0 < w) : ∫ (x : ℝ), PowerBiasFixed.expLeft w x = 1
+'PowerBiasFixed.expLeft_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.expLeft_probability {w : ℝ} (hw : 0 < w) :
+  MeasureTheory.IsProbabilityMeasure (PowerBiasRealization.densityLaw (PowerBiasFixed.expLeft w))
+'PowerBiasFixed.expLeft_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.shiftedDensity_eq_integral {w : ℝ} (hw : 0 < w) (ν : MeasureTheory.Measure ℝ) (y : ℝ) :
+  PowerBiasFixed.shiftedDensity w ν y = ∫ (z : ℝ), PowerBiasFixed.expLeft w (y - z) ∂ν
+'PowerBiasFixed.shiftedDensity_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.shiftedDensity_normalized {w : ℝ} (hw : 0 < w) (ν : MeasureTheory.Measure ℝ)
+  [MeasureTheory.IsProbabilityMeasure ν] :
+  MeasureTheory.Integrable (PowerBiasFixed.shiftedDensity w ν) MeasureTheory.volume ∧
+    ∫ (y : ℝ), PowerBiasFixed.shiftedDensity w ν y = 1
+'PowerBiasFixed.shiftedDensity_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.shiftedDensity_pos_iff {w : ℝ} (hw : 0 < w) (ν : MeasureTheory.Measure ℝ)
+  [MeasureTheory.IsProbabilityMeasure ν] (y : ℝ) :
+  0 < PowerBiasFixed.shiftedDensity w ν y ↔ y ∈ PowerBiasFixed.tailSupport ν
+'PowerBiasFixed.shiftedDensity_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.tailSupport_downward (ν : MeasureTheory.Measure ℝ) {x y : ℝ} (hxy : x ≤ y)
+  (hy : y ∈ PowerBiasFixed.tailSupport ν) : x ∈ PowerBiasFixed.tailSupport ν
+'PowerBiasFixed.tailSupport_downward' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.tailSupport_open (ν : MeasureTheory.Measure ℝ) : IsOpen (PowerBiasFixed.tailSupport ν)
+'PowerBiasFixed.tailSupport_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.tailSupport_convex (ν : MeasureTheory.Measure ℝ) : Convex ℝ (PowerBiasFixed.tailSupport ν)
+'PowerBiasFixed.tailSupport_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.shiftedDensity_continuous {w : ℝ} (hw : 0 < w) (ν : MeasureTheory.Measure ℝ)
+  [MeasureTheory.IsProbabilityMeasure ν] [MeasureTheory.NoAtoms ν] : Continuous (PowerBiasFixed.shiftedDensity w ν)
+'PowerBiasFixed.shiftedDensity_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.scoreENN_measurable.{u_1} {ι : Type u_1} [Countable ι] (a k : ι → ℝ) :
+  Measurable (PowerBiasFixed.scoreENN a k)
+'PowerBiasFixed.scoreENN_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.biasLaw_probability.{u_1} {ι : Type u_1} [Countable ι] {a k m : ι → ℝ} {μ : MeasureTheory.Measure ℝ}
+  (ha : ∀ (i : ι), 0 ≤ a i) (hAi : ∀ (i : ι), MeasureTheory.Integrable (PowerBiasUnique.powerTerm (a i) (k i) id) μ)
+  (hmA : ∀ (i : ι), ∫ (y : ℝ), PowerBiasUnique.powerTerm (a i) (k i) id y ∂μ = m i) (hms : Summable m)
+  (hm1 : ∑' (i : ι), m i = 1) : MeasureTheory.IsProbabilityMeasure (PowerBiasFixed.biasLaw a k μ)
+'PowerBiasFixed.biasLaw_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.biasLaw_density.{u_1} {ι : Type u_1} [Countable ι] {a k : ι → ℝ} {g : ℝ → ℝ} {s : Set ℝ}
+  (hg : Measurable g) (ha : ∀ (i : ι), 0 ≤ a i) (hn : ∀ (y : ℝ), 0 ≤ g y) (hzero : ∀ y ∉ s, g y = 0)
+  (hS : ∀ y ∈ s, Summable fun i => PowerBiasUnique.powerTerm (a i) (k i) id y) :
+  PowerBiasFixed.biasLaw a k (PowerBiasRealization.densityLaw g) =
+    PowerBiasRealization.densityLaw fun y => PowerBiasUnique.score a k id y * g y
+'PowerBiasFixed.biasLaw_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.weighted_density_integrable {g : ℝ → ℝ} (hgm : Measurable g) (hn : ∀ (y : ℝ), 0 ≤ g y)
+  [MeasureTheory.IsProbabilityMeasure (PowerBiasRealization.densityLaw g)] :
+  MeasureTheory.Integrable g MeasureTheory.volume
+'PowerBiasFixed.weighted_density_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.shiftedDensity_tail_formula {w : ℝ} (hw : 0 < w) (ν : MeasureTheory.Measure ℝ) (y : ℝ) :
+  PowerBiasFixed.shiftedDensity w ν y = w * Real.exp (w * y) * ∫ (z : ℝ) in Set.Ioi y, Real.exp (-(w * z)) ∂ν
+'PowerBiasFixed.shiftedDensity_tail_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.shiftedDensity_tail_formula_density {w : ℝ} (hw : 0 < w) {h : ℝ → ℝ} (hm : Measurable h)
+  (hn : ∀ (y : ℝ), 0 ≤ h y) (y : ℝ) :
+  PowerBiasFixed.shiftedDensity w (PowerBiasRealization.densityLaw h) y =
+    w * Real.exp (w * y) * ∫ (z : ℝ) in Set.Ioi y, Real.exp (-(w * z)) * h z
+'PowerBiasFixed.shiftedDensity_tail_formula_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.tail_integrable {w : ℝ} (hw : 0 < w) {h : ℝ → ℝ} (hi : MeasureTheory.Integrable h MeasureTheory.volume)
+  (hn : ∀ (y : ℝ), 0 ≤ h y) (a : ℝ) :
+  MeasureTheory.IntegrableOn (fun z => Real.exp (-(w * z)) * h z) (Set.Ioi a) MeasureTheory.volume
+'PowerBiasFixed.tail_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.tail_primitive_derivative {w : ℝ} (hw : 0 < w) {h : ℝ → ℝ}
+  (hi : MeasureTheory.Integrable h MeasureTheory.volume) (hn : ∀ (y : ℝ), 0 ≤ h y) {y : ℝ} (hc : ContinuousAt h y) :
+  HasDerivAt (fun x => ∫ (z : ℝ) in Set.Ioi x, Real.exp (-(w * z)) * h z) (-(Real.exp (-(w * y)) * h y)) y
+'PowerBiasFixed.tail_primitive_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.shiftedDensity_derivative {w : ℝ} (hw : 0 < w) {h : ℝ → ℝ} (hgm : Measurable h)
+  (hi : MeasureTheory.Integrable h MeasureTheory.volume) (hn : ∀ (y : ℝ), 0 ≤ h y) {y : ℝ} (hc : ContinuousAt h y) :
+  HasDerivAt (PowerBiasFixed.shiftedDensity w (PowerBiasRealization.densityLaw h))
+    (w * (PowerBiasFixed.shiftedDensity w (PowerBiasRealization.densityLaw h) y - h y)) y
+'PowerBiasFixed.shiftedDensity_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.fixedpoint_positiveLogDensity.{u_1} {ι : Type u_1} [Countable ι] {a k m : ι → ℝ} {w : ℝ}
+  (d : PowerBiasFixed.LogPowerFixed a k m w) (ha : ∀ (i : ι), 0 ≤ a i) (hk : ∀ (i : ι), 0 ≤ k i) (hw : 0 < w)
+  (hms : Summable m) (hm1 : ∑' (i : ι), m i = 1) : ∃ p, d.μ = PowerBiasRealization.densityLaw p.g
+'PowerBiasFixed.fixedpoint_positiveLogDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.fixedpoint_scale_unique.{u_1} {ι : Type u_1} [Countable ι] {a b k m : ι → ℝ} {w : ℝ}
+  (da : PowerBiasFixed.LogPowerFixed a k m w) (db : PowerBiasFixed.LogPowerFixed b k m w) (ha : ∀ (i : ι), 0 < a i)
+  (hb : ∀ (i : ι), 0 < b i) (hk : ∀ (i : ι), 0 < k i) (hw : 0 < w) (hms : Summable m) (hm1 : ∑' (i : ι), m i = 1) :
+  ∃ c > 0,
+    MeasureTheory.Measure.map Real.exp db.μ =
+      MeasureTheory.Measure.map (fun x => c * x) (MeasureTheory.Measure.map Real.exp da.μ)
+'PowerBiasFixed.fixedpoint_scale_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.biasLaw_sum.{u_1} {ι : Type u_1} [Countable ι] {a k : ι → ℝ} (μ : MeasureTheory.Measure ℝ) :
+  PowerBiasFixed.biasLaw a k μ =
+    MeasureTheory.Measure.sum fun i =>
+      μ.withDensity fun y => ENNReal.ofReal (PowerBiasUnique.powerTerm (a i) (k i) id y)
+'PowerBiasFixed.biasLaw_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.betaLaw_probability {w : ℝ} (hw : 0 < w) : MeasureTheory.IsProbabilityMeasure (PowerBiasFixed.betaLaw w)
+'PowerBiasFixed.betaLaw_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.betaLaw_CDF {w x : ℝ} (hw : 0 < w) (hx : 0 < x) (hx1 : x ≤ 1) :
+  (PowerBiasFixed.betaLaw w) (Set.Iic x) = ENNReal.ofReal (x ^ w)
+'PowerBiasFixed.betaLaw_CDF' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.ordinaryBias_weight.{u_1} {ι : Type u_1} {a k : ι → ℝ} {x : ℝ} (hx : 0 < x) :
+  PowerBiasFixed.scoreENN a k (Real.log x) = ∑' (i : ι), ENNReal.ofReal (a i * x ^ k i)
+'PowerBiasFixed.ordinaryBias_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.map_exp_biasLaw.{u_1} {ι : Type u_1} [Countable ι] (a k : ι → ℝ) (μ : MeasureTheory.Measure ℝ) :
+  MeasureTheory.Measure.map Real.exp (PowerBiasFixed.biasLaw a k μ) =
+    PowerBiasFixed.ordinaryBiasLaw a k (MeasureTheory.Measure.map Real.exp μ)
+'PowerBiasFixed.map_exp_biasLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.map_exp_conv_product (μ ν : MeasureTheory.Measure ℝ) [MeasureTheory.SFinite μ]
+  [MeasureTheory.SFinite ν] :
+  MeasureTheory.Measure.map Real.exp (μ.conv ν) =
+    MeasureTheory.Measure.map (fun p => p.1 * p.2)
+      ((MeasureTheory.Measure.map Real.exp μ).prod (MeasureTheory.Measure.map Real.exp ν))
+'PowerBiasFixed.map_exp_conv_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.exp_map_injective : Function.Injective (MeasureTheory.Measure.map Real.exp)
+'PowerBiasFixed.exp_map_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.ordinary_fixed_log.{u_1} {ι : Type u_1} [Countable ι] {a k m : ι → ℝ} {w : ℝ}
+  (d : PowerBiasFixed.PositivePowerFixed a k m w) (ha : ∀ (i : ι), 0 ≤ a i) (hw : 0 < w) (hm : Summable m)
+  (hm1 : ∑' (i : ι), m i = 1) : ∃ l, MeasureTheory.Measure.map Real.exp l.μ = d.P
+'PowerBiasFixed.ordinary_fixed_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.ordinary_fixed_scale_unique.{u_1} {ι : Type u_1} [Countable ι] {a b k m : ι → ℝ} {w : ℝ}
+  (da : PowerBiasFixed.PositivePowerFixed a k m w) (db : PowerBiasFixed.PositivePowerFixed b k m w)
+  (ha : ∀ (i : ι), 0 < a i) (hb : ∀ (i : ι), 0 < b i) (hk : ∀ (i : ι), 0 < k i) (hw : 0 < w) (hm : Summable m)
+  (hm1 : ∑' (i : ι), m i = 1) : ∃ c > 0, db.P = MeasureTheory.Measure.map (fun x => c * x) da.P
+'PowerBiasFixed.ordinary_fixed_scale_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.rawPowerMoment_pos {P : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure P]
+  (hp : ∀ᵐ (x : ℝ) ∂P, 0 < x) {k : ℝ} (hi : MeasureTheory.Integrable (fun x => x ^ k) P) :
+  0 < PowerBiasFixed.rawPowerMoment P k
+'PowerBiasFixed.rawPowerMoment_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.mixtureCoefficient_pos.{u_1} {ι : Type u_1} {P : MeasureTheory.Measure ℝ}
+  [MeasureTheory.IsProbabilityMeasure P] {k ψ : ι → ℝ} (hp : ∀ᵐ (x : ℝ) ∂P, 0 < x)
+  (hi : ∀ (i : ι), MeasureTheory.Integrable (fun x => x ^ k i) P) (hψ : ∀ (i : ι), 0 < ψ i) (i : ι) :
+  0 < PowerBiasFixed.mixtureCoefficient P k ψ i
+'PowerBiasFixed.mixtureCoefficient_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.sourceMixtureBias_weight.{u_1} {ι : Type u_1} {P : MeasureTheory.Measure ℝ} {k ψ : ι → ℝ} {x : ℝ}
+  (hx : 0 < x) :
+  PowerBiasFixed.scoreENN (PowerBiasFixed.mixtureCoefficient P k ψ) k (Real.log x) =
+    ∑' (i : ι), ENNReal.ofReal (ψ i * (x ^ k i / PowerBiasFixed.rawPowerMoment P (k i)))
+'PowerBiasFixed.sourceMixtureBias_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.sourcePowerFixed_realize.{u_1} {ι : Type u_1} [Countable ι] {k ψ : ι → ℝ} {w : ℝ}
+  (d : PowerBiasFixed.SourcePowerFixed k ψ w) : ∃ p, p.P = d.P
+'PowerBiasFixed.sourcePowerFixed_realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.sourcePowerFixed_scale_unique.{u_1} {ι : Type u_1} [Countable ι] {k ψ : ι → ℝ} {w : ℝ}
+  (da db : PowerBiasFixed.SourcePowerFixed k ψ w) (hk : ∀ (i : ι), 0 < k i) (hψ : ∀ (i : ι), 0 < ψ i) (hw : 0 < w)
+  (hm : Summable ψ) (hm1 : ∑' (i : ι), ψ i = 1) : ∃ c > 0, db.P = MeasureTheory.Measure.map (fun x => c * x) da.P
+'PowerBiasFixed.sourcePowerFixed_scale_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.sourceMixtureBias_sum.{u_1} {ι : Type u_1} [Countable ι] {P : MeasureTheory.Measure ℝ} {k ψ : ι → ℝ}
+  (hp : ∀ᵐ (x : ℝ) ∂P, 0 < x) (hi : ∀ (i : ι), MeasureTheory.Integrable (fun x => x ^ k i) P) :
+  PowerBiasFixed.sourceMixtureBias P k ψ =
+    MeasureTheory.Measure.sum fun i =>
+      P.withDensity fun x => ENNReal.ofReal (ψ i * (x ^ k i / PowerBiasFixed.rawPowerMoment P (k i)))
+'PowerBiasFixed.sourceMixtureBias_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.positiveLogDensity_is_UL.{u_1} {ι : Type u_1} [Countable ι] {a k m : ι → ℝ} {w : ℝ}
+  (d : PowerBiasRealization.PositiveLogDensity a k m w) (ha : ∀ (i : ι), 0 ≤ a i) (hk : ∀ (i : ι), 1 ≤ k i)
+  (hm : Summable m) : ∃ C > 0, d.g = PowerBiasUL.ulLogDensity a k w C d.supportSet
+'PowerBiasFixed.positiveLogDensity_is_UL' depends on axioms: [propext, Classical.choice, Quot.sound]
+PowerBiasFixed.sourcePowerFixed_UL.{u_1} {ι : Type u_1} [Countable ι] {k ψ : ι → ℝ} {w : ℝ}
+  (d : PowerBiasFixed.SourcePowerFixed k ψ w) (hk : ∀ (i : ι), 1 ≤ k i) (hψ : ∀ (i : ι), 0 < ψ i) (hw : 0 < w)
+  (hm : Summable ψ) (hm1 : ∑' (i : ι), ψ i = 1) :
+  ∃ C > 0,
+    ∃ s,
+      IsOpen s ∧
+        Convex ℝ s ∧
+          (∀ ⦃x y : ℝ⦄, x ≤ y → y ∈ s → x ∈ s) ∧
+            d.P =
+              MeasureTheory.Measure.map Real.exp
+                (PowerBiasRealization.densityLaw
+                  (PowerBiasUL.ulLogDensity (PowerBiasFixed.mixtureCoefficient d.P k ψ) k w C s))
+'PowerBiasFixed.sourcePowerFixed_UL' depends on axioms: [propext, Classical.choice, Quot.sound]
