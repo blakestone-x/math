@@ -1,5 +1,16 @@
 # Research catalog — Blake Stone
 
+## Selected audited additions · 28 December 2026
+
+- [Adams total persistence: high-dimensional counterexample and planar proof](Topology/Adams-Aminian-Arbitrary-Measure-Persistence-Diagram-LLN-20261228/README.md). One compact AC law simultaneously disproves the claimed scaling in all indicated low degrees in d≥6; [four-page PDF](Topology/Adams-Aminian-Arbitrary-Measure-Persistence-Diagram-LLN-20261228/Multisphere-Counterexample.pdf). The weaker diagram limit holds for arbitrary compact laws; [Rips H1 weighted scaling](Topology/Adams-Aminian-Arbitrary-Measure-Persistence-Diagram-LLN-20261228/Vietoris-Rips-H1-All-Dimensions.md) is positive in all dimensions. Independent internal reviews; original bounded-density/mixture prior credited.
+- [Complete global-coalition Conjecture 54](Graph-Theory/Anholcer-Besharati-Mojdeh-Samadzadeh-GlobalCoalitions-20261228/README.md). All complete multipartite graphs, actual attaining partition; [58 Lean declarations](Graph-Theory/Anholcer-Besharati-Mojdeh-Samadzadeh-GlobalCoalitions-20261228/Actual-Global-Coalitions-Lean/README.md) independently replayed.
+- [Pedon q-metallic signed log-concavity](Number-Theory/Pedon-QMetallic-Signed-LogConcavity-20261228/README.md). All indices by prose analysis and exact finite disk checks; [actual n=19 complex dominant pair and algebraic transfer in Lean](Number-Theory/Pedon-QMetallic-Signed-LogConcavity-20261228/Actual-N19-Root-Lean/README.md), 82 declarations. All-index analytic argument remains prose.
+- [Heat control edge placement](PDE/Apraiz-BarcenaPetisco-MetricGraphHeat-Robust-Placement-20261228/README.md). Exact coefficient-robust optimum via rooted forests and spanning-tree algorithm, one fixed adverse potential; no arbitrary fixed-coefficient or hardware performance claim.
+- [Tridiagonal sign-pattern classification](Linear-Algebra/Rana-Bandopadhyay-Tridiagonal-Sign-Pattern-Classification-20261228/README.md). Exact all-order inertia, universal simple spectrum and consistency criteria, with prior conditions credited.
+- [Renewal resetting correlations and marked compact-group gaps](Probability/Wald-EvidencePress-RenewalResetting-TwoTime-PhaseCorrelations-20261228/README.md). Prior one-time theorem explicitly credited; distinct uniform two-time and all-finite-time phase law, arbitrary coupled compact increments and local L1 path law.
+
+All novel priority labels remain provisional pending external review; see individual scope and source sections.
+
 ## Two diamonds, rook boards and a five-spin reversal · 26 December 2026
 
 - [The critical pebbling test fails at every even subdivision count](Graph-Theory/Csernak-Soukup-Almost-Stacked-Exact-Tree-Classification-20261226/critical/README.md) · Correction to the earlier status, replication of Fairfax-Ball's example and proposed family proof.

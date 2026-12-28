@@ -1,5 +1,14 @@
 # Proof fleet scoreboard
 
+## Selected independently audited mathematical milestones · 28 December 2026
+
+- [Complete finite global-coalition conjecture](Graph-Theory/Anholcer-Besharati-Mojdeh-Samadzadeh-GlobalCoalitions-20261228/Actual-Global-Coalitions-Lean/README.md): actual theorem and attaining partition, 58 Lean declarations, fresh independent replay.
+- [Exceptional index 19 q-metallic roots](Number-Theory/Pedon-QMetallic-Signed-LogConcavity-20261228/Actual-N19-Root-Lean/README.md): actual dominant pair theorem, all 40 unique simple disks, 82 scoped Lean declarations, fresh independent replay; full all-index analytic theorem remains prose.
+- [Adams universal total-persistence scaling](Topology/Adams-Aminian-Arbitrary-Measure-Persistence-Diagram-LLN-20261228/README.md): high-dimensional Čech counterexample (fixed AC law, common subsequence), positive planar result and [all-d Rips H1 scaling](Topology/Adams-Aminian-Arbitrary-Measure-Persistence-Diagram-LLN-20261228/Vietoris-Rips-H1-All-Dimensions.md). [Paper](Topology/Adams-Aminian-Arbitrary-Measure-Persistence-Diagram-LLN-20261228/Multisphere-Counterexample.pdf).
+- [Exact robust metric-graph heat control placement](PDE/Apraiz-BarcenaPetisco-MetricGraphHeat-Robust-Placement-20261228/README.md): coefficient-robust forest characterization and weighted algorithm. Fixed arbitrary-coefficient minimum remains open.
+
+Internal audit is not external peer review; no public priority claim is implied.
+
 ## [Nonlinear photon-sphere delay and rotating collar obstruction](science/black-hole-optics/2026-12-27-kerr-and-delay/README.md) · 27 December 2026
 
 Analytical candidates: returning self-gravitating spherical particles cannot beat the same-pericentre Schwarzschild null return time under a mass floor; the centered fixed-spin Kerr mirror traps before influence from the cap; a near-extremal derivative hierarchy limits exact matching gates. No general rotating stability or event-horizon identification.
