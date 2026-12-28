@@ -15,3 +15,7 @@
 
 ### Curvature-balance converse under nondegenerate multicontact
 [Equivalence in a stated smooth class](Curvature-Balance-ND-Converse.md): for strictly convex C² norms where two independent support normals sharing a tangent cannot both be flat there, uniform curvature balance is necessary and sufficient. Projected ascent and minimax argument yield contractibility. No assertion CB alone suffices or full smooth classification; no example outside positive curvature currently asserted. Three cold checks and direct prior gate.
+
+
+### Exact criterion and decidability for all semialgebraic strictly convex C² norms
+[Semialgebraic CB equivalence](Semialgebraic-CB-Characterization.md) removes the previous nondegenerate-multicontact assumption: curvature balance forces ND by a quotient and semialgebraic growth/rotation argument. Therefore IP iff CB in all semialgebraic strictly convex norms C² off the origin, in any dimension. For explicit rational/algebraic semialgebraic descriptions, finite quantifier elimination decides the exact property. Three cold audits; no simple list, runtime bound, or assertion for arbitrary nonsemialgebraic/nonsmooth norms.

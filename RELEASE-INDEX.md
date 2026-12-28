@@ -1,5 +1,11 @@
 # Chronological release index
 
+## Exact semialgebraic smooth criterion and end-to-end weighted reduction core · 28 December
+
+**[Semialgebraic strictly convex C² norms: exact curvature-balance equivalence and decidability](Geometry/Adams-Polyhedral-and-Smooth-Intersection-Property-20261228/Semialgebraic-CB-Characterization.md)** · Eliminates earlier ND condition via quotient, growth and rotation, giving necessary and sufficient quantified curvature condition and exact real-algebraic decision procedure. Three cold audits; not arbitrary norms.
+
+**[Literal weighted width-two nucleolus reduction mathematically verified in Lean](Game-Theory/Benedek-Ordinary-Permutation-Game-Nucleolus-Polynomial-20261228/Lean-Literal-Reduction/README.md)** · 309 declarations, 618 axiom reports, independent source replay; exact computable graph, true coalition values, actual imputation lex nucleolus, Boolean X3C map and polynomial size/weight bounds. Machine-model runtime and complexity-class inference not formalized; unweighted width four not included.
+
 ## Automata priors and conditional smooth classification · 28 December
 
 **[Four complexity classes via canonical automata-language signatures](Computer-Science/Dorfmann-Isomorphic-Priors-Automata-Four-Classes-20261228/README.md)** · Answers two predicted PSPACE/NEXPTIME examples and supplies natural #P/EXPTIME examples in FOCS 2026 prior-retrieval model. Classical bisimulation and source storage lemma credited, no ordinary algorithms or complexity separation.

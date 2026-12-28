@@ -25,3 +25,7 @@ The [Benedek–Biró–Csáji–Johnson–Paulusma–Ye EJOR 2026 paper, §5](ht
 
 ### Literal X3C graph and both gap directions in Lean
 [132-declaration exact graph formalization](Lean-X3CGraph/README.md) independently compiled and imported. Actual graph counting and exceptional no-cover exclusion now proven, not hypotheses. Explicit YES witness gives negative slack; NO exact gap positive for all feasible proper coalitions. Full grand packing and complexity/nucleolus not yet formalized in this packet.
+
+
+### End-to-end mathematical weighted width-two reduction, 309 Lean declarations
+[Literal reduction and solver map](Lean-Literal-Reduction/README.md) has now independently replayed all exact modules and imports with no admissions. The mathematical reduction is complete: standard restricted X3C, literal computable graph and bounded integer weights, actual characteristic values, both efficient and imputation lex nucleolus, and exact Boolean reverse map. Cardinalities 3888m³ players, 7776m³ graph vertices, positive integer edge weights≤432m². The formal complexity-class inference and machine runtime proof remain prose, and unweighted width four remains outside this formal scope.
