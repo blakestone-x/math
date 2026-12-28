@@ -2,7 +2,7 @@
 
 Internally audited theorem, 28 December 2026. Two independent mathematical/source cold audits, director reconstruction, and direct live WRS/Diderot priority checks completed. Not an external priority claim.
 
-[Five-page manuscript (PDF)](Planar-Cover-Times.pdf) · [LaTeX source](Planar-Cover-Times.tex) · [Stronger infimum upper bounds: factor 2/d for named degrees](Extremal-Upper-Infimum.md) · [Exact matching infimum in the fixed-periodic planar class](Periodic-Conductivity-Determinant-Exact-Infimum.md)
+[Five-page manuscript (PDF)](Planar-Cover-Times.pdf) · [LaTeX source](Planar-Cover-Times.tex) · [Stronger infimum upper bounds: factor 2/d for named degrees](Extremal-Upper-Infimum.md) · [Exact matching infimum in the fixed-periodic planar class](Periodic-Conductivity-Determinant-Exact-Infimum.md) · [44 Lean polygon/dual-energy results](PolygonDFT-Lean/README.md)
 
 ## Source and scope
 

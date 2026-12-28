@@ -1,6 +1,8 @@
 # Sharp determinant bound for periodic planar networks and exact named-degree periodic cover-coefficient infima
 Internally audited theorem, 28 December 2026. Two independent mathematical cold checks and director reconstruction passed; external priority provisional. This is the stronger restricted exact lower complement, not a proof of the lower bound over all finite planar graph sequences.
 
+[Lean-checked sharp signed polygon area and finite dual determinant reduction (44 theorems)](PolygonDFT-Lean/README.md).
+
 ## 1. Sources, priority and statements
 Dembo–Peres–Rosen–Zeitouni, Ann Math 160 (2004), 433–464, §9 item3 printed p462, https://annals.math.princeton.edu/wp-content/uploads/annals-v160-n2-p02.pdf, proposed coefficient d tan(π/d)/(4π) for planar maximum degree at most d, specifically d=3,4,6. Mendonça 2011 numerical predecessor arXiv:1106.4227, DOI10.1103/PhysRevE.84.022103, credited. Jonasson–Schramm arXiv:math/0002034 established positive bounded-degree planar lower order c_d n log²n, not this restricted explicit coefficient. Parent same-program periodic/pillowcase disproof established exact cover coefficient ρ/(2π sqrt(det K)) for fixed periodic networks and bounded decorations, and sparse-supercell upper companion established upper 1/(2π sqrt(det K)) approaching regular base values. Both earlier results credited fully. Exact dependency paths:
 - [Parent periodic/pillowcase theorem](README.md)
