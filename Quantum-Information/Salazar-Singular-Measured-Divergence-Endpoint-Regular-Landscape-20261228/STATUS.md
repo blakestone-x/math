@@ -1,0 +1,3 @@
+# Status
+
+Two cold mathematical/source audits for both the endpoint-regular singular-state theorem and the simultaneous square-root cusp sharpness companion. Salazar arXiv:2609.27767v1 Question 12.2's unrestricted answer is already negative by He WRS-P002782-v1; the positive subclass and both-endpoint sharpness refinement are distinct. Fang–Fawzi–Fawzi variational and source interior results credited. Includes binary Jensen–Shannon accessible information for arbitrary PSD matrices including singular endpoints; no general OFL claim without endpoint condition and no claim about ordinary Hellinger in this packet. Prose proof; external priority provisional.
