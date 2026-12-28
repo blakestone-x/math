@@ -95,3 +95,8 @@ The parent direct source-ID registry gates WRS fulltext 1505.03178 zero, Diderot
 ## Arbitrary-dimensional actual product-grid CDI in Lean
 
    [Complete arbitrary-dimensional finite rectangular-grid CDI kernel verification](Analysis/Maas-Matthes-QDD-Boundary-Improvement-and-Spectral-Gap-Obstruction-20261228/ProductCDI-Lean/README.md): exact normalized product generator, physical cell averages and mesh-uniform coefficient, 34 new and 108 combined Lean declarations independently replayed. The positive Fokker–Planck/QDD trajectory and implicit Euler transfer remain prose in this packet.
+
+
+## End-to-end finite-grid decay inequalities in Lean
+
+   [Complete finite-grid improved FP/QDD and implicit Euler decay inequalities in Lean](Analysis/Maas-Matthes-QDD-Boundary-Improvement-and-Spectral-Gap-Obstruction-20261228/DecayCDI-Lean/README.md): 47 new, 155 combined declarations independently replayed, all six source inequalities with the actual mesh-independent improved rate. Explicit known source FP convergence/access and positive trajectory or implicit solution hypotheses remain; continuum PDE and existence not formalized.
