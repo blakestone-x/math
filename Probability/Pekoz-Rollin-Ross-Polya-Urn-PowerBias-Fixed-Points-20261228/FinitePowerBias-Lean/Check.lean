@@ -1,0 +1,90 @@
+import PowerBiasFinite
+
+#check PowerBiasFinite.singleKernel_integrable
+#print axioms PowerBiasFinite.singleKernel_integrable
+#check PowerBiasFinite.kernel_positive
+#print axioms PowerBiasFinite.kernel_positive
+#check PowerBiasFinite.kernel_continuous_y
+#print axioms PowerBiasFinite.kernel_continuous_y
+#check PowerBiasFinite.kernel_continuous_u
+#print axioms PowerBiasFinite.kernel_continuous_u
+#check PowerBiasFinite.kernel_bound
+#print axioms PowerBiasFinite.kernel_bound
+#check PowerBiasFinite.kernel_integrable
+#print axioms PowerBiasFinite.kernel_integrable
+#check PowerBiasFinite.Z_positive
+#print axioms PowerBiasFinite.Z_positive
+#check PowerBiasFinite.Z_continuous
+#print axioms PowerBiasFinite.Z_continuous
+#check PowerBiasFinite.objective_continuous
+#print axioms PowerBiasFinite.objective_continuous
+#check PowerBiasFinite.kernel_shift
+#print axioms PowerBiasFinite.kernel_shift
+#check PowerBiasFinite.Z_shift
+#print axioms PowerBiasFinite.Z_shift
+#check PowerBiasFinite.objective_shift
+#print axioms PowerBiasFinite.objective_shift
+#check PowerBiasFinite.gauge_zero
+#print axioms PowerBiasFinite.gauge_zero
+#check PowerBiasFinite.gauge_closed
+#print axioms PowerBiasFinite.gauge_closed
+#check PowerBiasFinite.exists_gauge_shift
+#print axioms PowerBiasFinite.exists_gauge_shift
+#check PowerBiasFinite.single_integral_positive
+#print axioms PowerBiasFinite.single_integral_positive
+#check PowerBiasFinite.gaugeCap_positive
+#print axioms PowerBiasFinite.gaugeCap_positive
+#check PowerBiasFinite.gaugeCap_bound
+#print axioms PowerBiasFinite.gaugeCap_bound
+#check PowerBiasFinite.gauge_linear_bound
+#print axioms PowerBiasFinite.gauge_linear_bound
+#check PowerBiasFinite.gauge_superlevel_bound
+#print axioms PowerBiasFinite.gauge_superlevel_bound
+#check PowerBiasFinite.actual_objective_maximum
+#print axioms PowerBiasFinite.actual_objective_maximum
+#check PowerBiasFinite.perturb_zero
+#print axioms PowerBiasFinite.perturb_zero
+#check PowerBiasFinite.kernel_perturb_derivative
+#print axioms PowerBiasFinite.kernel_perturb_derivative
+#check PowerBiasFinite.kernel_perturb_bound
+#print axioms PowerBiasFinite.kernel_perturb_bound
+#check PowerBiasFinite.Z_coordinate_derivative
+#print axioms PowerBiasFinite.Z_coordinate_derivative
+#check PowerBiasFinite.linearTerm_perturb
+#print axioms PowerBiasFinite.linearTerm_perturb
+#check PowerBiasFinite.objective_coordinate_derivative
+#print axioms PowerBiasFinite.objective_coordinate_derivative
+#check PowerBiasFinite.actual_finite_power_mixture_existence
+#print axioms PowerBiasFinite.actual_finite_power_mixture_existence
+#check PowerBiasFinite.moment_integrable
+#print axioms PowerBiasFinite.moment_integrable
+#check PowerBiasFinite.normalized_density_integrable
+#print axioms PowerBiasFinite.normalized_density_integrable
+#check PowerBiasFinite.actual_density_normalized
+#print axioms PowerBiasFinite.actual_density_normalized
+#check PowerBiasFinite.biased_density_integrable
+#print axioms PowerBiasFinite.biased_density_integrable
+#check PowerBiasFinite.actual_biased_density_normalized
+#print axioms PowerBiasFinite.actual_biased_density_normalized
+#check PowerBiasFinite.tail_derivative
+#print axioms PowerBiasFinite.tail_derivative
+#check PowerBiasFinite.tail_tendsto_zero
+#print axioms PowerBiasFinite.tail_tendsto_zero
+#check PowerBiasFinite.actual_tail_integral
+#print axioms PowerBiasFinite.actual_tail_integral
+#check PowerBiasFinite.actual_log_density_fixedpoint
+#print axioms PowerBiasFinite.actual_log_density_fixedpoint
+#check PowerBiasFinite.actual_finite_mixture_normalized_log_fixedpoint
+#print axioms PowerBiasFinite.actual_finite_mixture_normalized_log_fixedpoint
+#check PowerBiasFinite.moment_positive
+#print axioms PowerBiasFinite.moment_positive
+#check PowerBiasFinite.logDensity_positive
+#print axioms PowerBiasFinite.logDensity_positive
+#check PowerBiasFinite.biasedLogDensity_positive
+#print axioms PowerBiasFinite.biasedLogDensity_positive
+#check PowerBiasFinite.moment_as_density_integral
+#print axioms PowerBiasFinite.moment_as_density_integral
+#check PowerBiasFinite.actual_power_bias_density_formula
+#print axioms PowerBiasFinite.actual_power_bias_density_formula
+#check PowerBiasFinite.actual_finite_positive_power_bias_fixedpoint
+#print axioms PowerBiasFinite.actual_finite_positive_power_bias_fixedpoint

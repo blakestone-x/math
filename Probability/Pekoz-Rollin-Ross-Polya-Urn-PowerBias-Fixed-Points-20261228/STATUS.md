@@ -21,3 +21,8 @@ Two independent cold mathematical/source audits passed. Exact affirmative Questi
 ## Universal deterministic renewal normalization
 
    [Universal deterministic reciprocal-renewal potential](Probability/Pekoz-Rollin-Ross-Polya-Urn-PowerBias-Fixed-Points-20261228/Universal-Renewal-Potential.md): every iid interarrival law bounded below by 1, exact deterministic centering H(x)−F(x) converges a.s. and in L²; explicit positive a.s. urn normalization n exp(−F(n)) for all means. Two cold audits. Newman 1990 exact reciprocal criterion known; stronger centering priority contingent on unavailable full prior text.
+
+
+## Supporting actual finite-mixture Lean proof
+
+   [44 Lean declarations establish actual normalized finite-positive-real-power mixture existence](Probability/Pekoz-Rollin-Ross-Polya-Urn-PowerBias-Fixed-Points-20261228/FinitePowerBias-Lean/README.md), including continuous log-density variational maximum, coefficient identities, density normalization and exact power-biased convolution. Independent replay passed; arbitrary Borel extension and scale uniqueness still prose.
