@@ -4,7 +4,7 @@
 
 Selected high-value work, ranked by mathematical scope and the strength of the evidence presently available. This is a research guide, **not** a list of externally accepted first resolutions. Each packet distinguishes primary-source prior results, candidate extensions, internal audits, and kernel-checked finite components.
 
-**[Adaptive ALOHA: counterexample to universal stability](Probability/Foss-Hajek-Turlikov-Doubly-Randomized-ALOHA-Conjecture2-20261228/README.md)** · Admissible feedback can have zero long-run throughput even at every positive subcritical load: variance overwhelms corrective drift. Two independent internal audits; priority provisional.
+**[Adaptive ALOHA: counterexample to universal stability](Probability/Foss-Hajek-Turlikov-Doubly-Randomized-ALOHA-Conjecture2-20261228/README.md)** · Admissible feedback can have zero long-run throughput even at every positive subcritical load: variance overwhelms corrective drift. Two independent internal audits; priority provisional. **Positive companion:** [stable below a+b=1](Probability/Foss-Hajek-Turlikov-Doubly-Randomized-ALOHA-Conjecture2-20261228/Positive-Power-Stability.md), while above it throughput vanishes (admissible power schedules; integer C=1, Poisson subcritical loads); equality open, dual audits.
 
 ## Top mathematical results
 

@@ -2,7 +2,7 @@
 
 ## December 28 — Adaptive ALOHA instability
 
-**[Adaptive ALOHA: counterexample to universal stability](Probability/Foss-Hajek-Turlikov-Doubly-Randomized-ALOHA-Conjecture2-20261228/README.md)** · Admissible feedback can have zero long-run throughput even at every positive subcritical load: variance overwhelms corrective drift. Two independent internal audits; priority provisional.
+**[Adaptive ALOHA: counterexample to universal stability](Probability/Foss-Hajek-Turlikov-Doubly-Randomized-ALOHA-Conjecture2-20261228/README.md)** · Admissible feedback can have zero long-run throughput even at every positive subcritical load: variance overwhelms corrective drift. Two independent internal audits; priority provisional. **Positive companion:** [stable below a+b=1](Probability/Foss-Hajek-Turlikov-Doubly-Randomized-ALOHA-Conjecture2-20261228/Positive-Power-Stability.md), while above it throughput vanishes (admissible power schedules; integer C=1, Poisson subcritical loads); equality open, dual audits.
 
 
 ## Two diamonds, rook boards and a five-spin reversal · 26 December 2026

@@ -48,7 +48,7 @@ Can one extra pixel per car length change the odds of recognizing the last car? 
 
 **[Selected new mathematical research highlights — December 27](RESEARCH-HIGHLIGHTS-2026-12-27.md)** · exact source scope, priority caveats and Lean verification links.
 
-**[Adaptive ALOHA: counterexample to universal stability](Probability/Foss-Hajek-Turlikov-Doubly-Randomized-ALOHA-Conjecture2-20261228/README.md)** · Admissible feedback can have zero long-run throughput even at every positive subcritical load: variance overwhelms corrective drift. Two independent internal audits; priority provisional.
+**[Adaptive ALOHA: counterexample to universal stability](Probability/Foss-Hajek-Turlikov-Doubly-Randomized-ALOHA-Conjecture2-20261228/README.md)** · Admissible feedback can have zero long-run throughput even at every positive subcritical load: variance overwhelms corrective drift. Two independent internal audits; priority provisional. **Positive companion:** [stable below a+b=1](Probability/Foss-Hajek-Turlikov-Doubly-Randomized-ALOHA-Conjecture2-20261228/Positive-Power-Stability.md), while above it throughput vanishes (admissible power schedules; integer C=1, Poisson subcritical loads); equality open, dual audits.
 
 ## Start here: selected audited discoveries · 27–28 December 2026
 
