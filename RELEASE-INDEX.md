@@ -1,5 +1,11 @@
 # Chronological release index
 
+## December 28 — Rolling diffusion classification and formal functional LCE
+
+**[Randomly rolling convex polyhedra: exact nonreversible diffusion and sharp isotropy classification](Geometry/Moore-Pach-Rolling-Polyhedra-Nonreversible-Diffusion-20261228/README.md)** · Full-support face-Markov chains, exact deterministic trace closure and finite spin1/spin2 linear systems for a nondegenerate diffusion tensor. Universal isotropy iff not all vertex defects are π; exceptional tetrahedra have anisotropic positive reversible laws. Classical Crépel recurrence and Gorostiza CLT credited; prior-derived closure, distinct explicit diffusion. Dual cold audits.
+
+**[Functional-graph LCE three-phase comparator in Lean](Computer-Science/Alanko-Depuydt-Marchet-Puglisi-Linear-SBWT-Union-20261228/Lean/README.md)** · 73 actual named declarations, 146 independently replayed standard-or-fewer reports. Five-window comparison, eventual periods, exact lexicographic order, infinite LCE and triple-cycle unrolling. Imported optimal suffix structures and SBWT repair remain prose.
+
 ## December 28 — Exact Dirichlet RWRE moment phases, endpoint factors and exponential rate
 
 **[Dirichlet random environments: exact L² endpoint law and all-dimensional rate](Probability/Barraquand-Hartmann-LeDoussal-Dirichlet-RWRE-Exact-Moment-Phases-20261228/README.md)** · Arbitrary positive parameters, every interior tilt. Positive meeting-renewal gives exact L² second moment and forward/backward independent endpoint factors d≥3, sharp critical point-to-line moments, exact endpoint exponential second-moment growth all d≥1 via finite convex duality. Axial BHL threshold/resolvent and classical/recent scalar polymer factorization (Junk–Lacoin) credited. Dual cold reviews each; no quenched disorder threshold claim.

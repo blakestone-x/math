@@ -11,3 +11,6 @@ The new mechanism compares arbitrary two finite prefixes of infinite words gener
 
 
 **[Full output-optimal Boolean companion](All-Boolean-Operations.md):** all f(0,0)=0 operations, including intersection, both differences and symmetric difference, O(n+M) deterministic time and words. M can exceed n due to new necessary dummy prefixes. Gabow–Tarjan static path union is prior; new distinct-prefix enumeration and radix order proof. [Director audit](Audit-Boolean-Director.md) · [Hypercube audit](Audit-Boolean-Hypercube.md). Separate exhaustive `node check-boolean.js` passed `{ cases: 526464 }` in independent fresh replay. Explicit string oracle tests canonical logic, not the imported optimal data structure implementation or benchmarks.
+
+
+**[Actual Lean functional LCE comparator](Lean/README.md):** 73 named declarations, independent fresh object/importer replay, 146 standard-or-fewer axiom reports. Exact finite five-window comparison, eventual periodicity, infinite LCE and triple-cycle representation. Imported suffix/level ancestor complexity and canonical SBWT Boolean repair remain prose.
