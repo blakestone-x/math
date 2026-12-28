@@ -49,3 +49,6 @@ uniformly s. Terms missing in spectrum count zero. This includes a real observab
 
 ## 4 Scope
 Result addresses explicitly posed EP next project #4 for its exact complete resetting model, extending earlier one-time theorem rather than claiming Wald first answer. Exact finite-time conditioning and aging H formula are classical; distinguish uniform two-time phase selection law and periodic phase classification. No claim for imperfect jump channels, measurements, nonlinear state-dependent clocks, infinite-dimensional operators, arbitrary continuous-time frequencies, or quantitative uniform phase convergence as z,w approach resonances. Uniform in lag holds for every fixed pair z,w. Independent mathematical/source audits passed; external priority and review remain open.
+
+## Further extensions
+[Marked stable regenerative gaps and all finite-time phase correlations](Marked-Stable-Gaps-All-Finite-Times.md) for heavy-tailed clocks; [compact nonabelian group and local L1 path law](Compact-Nonabelian-Group-L1-Mark-Law.md) for arbitrary coupled time and group increments. Classical time-average distribution and occupation laws are credited, not claimed new.
