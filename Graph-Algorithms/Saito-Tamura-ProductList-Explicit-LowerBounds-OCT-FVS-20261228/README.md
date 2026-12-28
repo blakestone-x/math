@@ -5,3 +5,6 @@ A quantitative unconditional answer to the representation-size direction in [Sai
 The FVS primary framework gets exponential lower bounds for both product and compact lists on connected subcubic graphs (≥3^{k/2}, N=4k) and connected planar subcubic graphs (≥(3/2)^{k/2}, N=3k). These do not rule out FPT list construction for FVS, nor claim optimal exponential base.
 
 [OCT theorem](OCT.md) · [FVS companion](FVS.md) · [Independent cold audit and literature gate](Audit-Prior.md) · [Director audit](Audit-Director.md) · [Geometry audit](Audit-Geometry.md) · [Analysis audit](Audit-Analysis.md). Both branches received independent internal mathematical audits; other proof claim-first checks summarized in director audit. Classical circular prism, K4/K3,3, Guo/Misra compact lists, and prior simultaneous OCT conditional result credited. Priority provisional. No general decision complexity, implicit representation or enumeration-delay lower bound; no peer review.
+
+
+[Actual Lean lower-bound theorem and independent replay](Lean-Actual-OCT-Lower/README.md) (scope and remaining prose stated there).

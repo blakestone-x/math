@@ -20,6 +20,9 @@
 
 **[Exact unitary spectral gap for disjoint-hole hypergraphs](Mathematical-Physics/Alon-Puder-Disjoint-Hole-Unitary-Spectral-Gap-20261228/README.md)** · Alon–Puder Conj. 1.7 confirmed for arbitrary sizes and weights of pairwise disjoint block complements via Grassmannian Radon singular products and degree-two Gram domination, exact spectral-gap matrices. General overlapping case open. Classical Radon machinery, unrestricted KMP prior and He example credited; two cold audits.
 
+
+**[Actual Lean theorem: Saito–Tamura OCT explicit list lower](Graph-Algorithms/Saito-Tamura-ProductList-Explicit-LowerBounds-OCT-FVS-20261228/Lean-Actual-OCT-Lower/README.md)** · 84 declarations, 168 standard-or-fewer axiom reports; independent fresh kernel replay. Literal connected subcubic simple graph, deletion bipartiteness, minimum OCT=2t and arbitrary product-list length ≥r^t, no uniform f(k)N^C explicit list bound. Planarity/treewidth and FVS remain prose; no generic algorithm lower.
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
