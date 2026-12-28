@@ -2,6 +2,8 @@
 
 ## Selected audited additions · 28 December 2026
 
+- [Exact graph conductance spectrum near 5/9](Graph-Theory/Bassan-Simon-Skerman-Spiro-Exact-Conductance-Spectrum-Near-Five-Ninths-20261228/README.md). Complete all-large nonstar templates, five arithmetic sequences and unique eventual extremizer, answering the infinite near-cutoff portion of Bassan–Simon–Skerman–Spiro Q1.1. Underlying source stability and previously resolved higher gaps credited.
+
 - [Full-control semilinear heat exact boundary action](Analysis/Trelat-Zhang-Pighin-Cubic-Heat-Stationary-Set-Measure-Turnpike-20261226/Full-Control-Boundary-Action-Selector-20261228.md). Exact two-term value and low-gap selection, conditional uniform qualitative turnpike; original O(1) bound, LQ and finite-dimensional prior credited.
 
 - [Two-state weighted directed-cycle migration optimum](Dynamical-Systems/Monmarche-Schreiber-Strickler-TwoState-Weighted-Directed-Cycle-Growth-20261228/README.md). Arbitrary rates and induced-cycle irreducible supergraphs; periodic and quenched interior optimum. Prior general multi-state classification and equal-rate four-cycle credited.
