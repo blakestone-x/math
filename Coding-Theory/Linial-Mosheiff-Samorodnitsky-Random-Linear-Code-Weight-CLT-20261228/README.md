@@ -154,3 +154,8 @@ Important independent audit checkpoints: (i) exact MacWilliams sum for iid parit
 ## All prime-power alphabets
 
 [General finite-field companion](All-Prime-Power-Alphabets.md) proves the full joint Gaussian weak law for every fixed prime-power q in the interior proportional-weight and rate regime, with exact projective normalization and asymmetric entropy-band covariance. In nonbinary codes a new total-loss phase appears: the normalized variable with unit finite variance can converge in probability to zero even when its mean shell count grows exponentially. Earlier q-ary finite moment results and fixed-code single-word normal approximations explicitly credited. No growing alphabet, endpoint rate or affine syndrome claim in this companion.
+
+
+## Affine cosets and single-code empirical law
+
+[Affine-syndrome companion](Affine-Cosets-Quenched-Empirical-Law.md) gives the exact marked projective CLT for arbitrary finite deterministic syndrome lists over any fixed finite field, including dependent nonproportional lists. Distinct projective syndrome classes yield independent Gaussian blocks. For one typical sampled code, the empirical distribution of shell counts across all its actual cosets converges to the same deterministic Gaussian, in probability against every continuous polynomial-growth function and every fixed finite Wasserstein order. The common truncation event transfers all empirical moments, despite divergence of some annealed raw moments. Prior finite coset joint moments and fixed-code single-word law credited. This is not simultaneous Gaussian process convergence across exponentially many labels or an individual worst-case coset bound.
