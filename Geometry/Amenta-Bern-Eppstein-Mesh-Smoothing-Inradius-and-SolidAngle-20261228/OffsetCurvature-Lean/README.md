@@ -1,0 +1,23 @@
+# Lean: actual offset wedge, generalized secant curvature, strictly concave local active boundary, and parallel transition
+
+Source problem: Amenta–Bern–Eppstein, *Optimal Point Placement for Mesh Smoothing*, J. Algorithms 30 (1999), DOI 10.1006/jagm.1998.0984, arXiv:cs/9809081 §4 (quadrilateral inradius feasible-region conjecture). The audited arbitrary convex polygon companion strengthens the quadrilateral result. Its global geometric proof remains prose; this file formalizes its exact local analytic and offset-wedge mechanism, including arbitrary remote fixed normals with β≥0.
+
+## Verified mathematical scope
+
+Let g_α(s)=√(1+(s−α)²), F_β(s)=(g_α(s)−g_α(0)+β)/s, and w(t)=(C−g_α(t))/t. Source active branch satisfies β≥0, s,t>0, F_β(s)=w(t)<g_α'(s), w(t)<−g_α'(t).
+
+- Actual real derivatives of g, g', secant Fβ, boundary value w, and latter derivative functions are checked. The strengthened ordinary secant curvature estimate uses a new direct rational proof: with p=g(s)−(s−α)>0 and q=g(0)+α>p, s=(q−p)(1+1/(pq))/2, F0=(1−pq)/(1+pq). At fixed s, the difference between s·g''(s) and 2(1−g'(s))(g'(s)−F0(s))/(1−F0(s)) is exactly 4p³(q−p)²/[q(1+p²)³], established inside the proof. This avoids assuming a global inverse for generalized secants. Transfer β≥0 via Fβ≥F0 and the decreasing ratio (g'−w)/(1−w); proves source generalized inverse logarithmic slope ≤2/(1−w). Exact source curvature bracket t·g''(t)+2z_t−(inverse log slope) z_t²>0, z_t=−g'(t)−w.
+- The theorem `local_active_branch` constructs an actual inverse branch S by Mathlib's inverse function theorem. It proves S(t)=s, Fβ(S(y))=w(y) near t, exact first derivative at t, local feasible predicate Fβ(s')≤w(t') iff s'≤S(t') near (s,t), an actual negative second derivative of S (HasDerivAt (deriv S) q t with q<0), and `StrictConcaveOn` of S on an open neighborhood of t. It proves nearby second derivative negativity from continuous branch/tangency conditions and differentiates the actual derivative, not an assumed slope or curvature function.
+- Actual source projective side offsets: U=√(1+u²), V=√(1+v²), apex Y_D=[2−r(U+V)]/(u+v), X_D=1−rV−vY_D. The two disk-center offset inequalities are exactly the apex minus the cone with positive vertical component and slopes between −v and u (`wedge_iff`). For a strictly interior fixed inward normal X+αY with v<α, strict cone positivity forces any feasible center at a tight apex fixed offset to equal the apex (`active_apex_center`). Exact change to source generalized secant criterion with s=u+α,t=α−v, β=(−1−c0)/r, C=(1−c0)/r−√(1+α²), checked. Tight fixed offset gives Y_D=−r Fβ(s), and strictly positive actual moving-side tangency-foot heights yield both source derivative inequalities. 
+- Exact parallel transition v=α: extended ordinary secant F0(t)=(t−2α)/(g_α(t)+g_α(0)) agrees off zero and is continuous, at zero −α/√(1+α²); under tight parallel offset, apex Y_D=−r Fβ(s). Positive moving-side foot and Y_center≤Y_D imply F0(0)+Fβ(s)<0 and actual two-variable nearby strict inequality by continuous extension. No switch ambiguity.
+
+**Boundary of verification:** The actual local branch curvature and wedge algebra above are formally checked, not the whole arbitrary-polygon theorem. Geometric facts ensuring tangency feet strictly in side interiors, the fixed polyhedron facet-fan necessity/sufficiency, moving-normal finite interval union, global connectedness/relative closedness, Tietze–Nakajima local-to-global and projective convexity/closure arguments remain audited manuscript prose. No general non-Euclidean inner gauge, 3D, many-moving-vertices, complexity or external priority claim.
+
+## Reproduction
+
+Pinned source files:
+- OffsetCurvature.lean 28166 bytes SHA256 140939df7d6762d091d3beb242c205828e02306ecfc1bb53db13a8bbfd6d3929.
+- Check.lean 3191 bytes SHA256 f1bb1240618ca3c06b746797f7b1fff7fe06308d5f6f8b16f68904567bf0b7f1.
+- build.sh 1647 bytes SHA256 19ffe2187f7bb08050cbc0a6c5784c6d11fc5296d18d2d9c9a157eeb1a47dc4b.
+
+Pinned Lean 4.30.0-rc1 commit 714601baf118066cbf3f282361339c6d06665b2a and Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2. Use matching prebuilt dependencies via OFFSETCURVATURE_DEPS and compiler path LEAN_BIN; run bash build.sh. Script verifies nine dependency commits, compiles exact proof object in fresh isolated temporary directory, then separate importing Check process. Author fresh clean replay EXIT0, 37 distinct declarations twice (74 axiom reports), each only standard propext, Classical.choice, Quot.sound, no warnings/errors/placeholders/custom axiom. Independent fresh root object and importer replay passed (74 standard-only axiom reports, no warnings/errors). [Replay log](root-replay.log). Local pinned replay, not public CI/external review claim.
