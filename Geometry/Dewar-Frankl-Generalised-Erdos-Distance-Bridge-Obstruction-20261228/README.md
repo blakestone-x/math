@@ -1,5 +1,11 @@
 # Generalized Erdős distances and the role of bridges
 
+## Counting simultaneous rotations · 27 December 2026
+
+The [angular argument](angular.md) raises the sufficient growth exponent for a single arbitrary joint condition from below $1/6$ to **below $1/4$**. It suffices that the modulus of this condition have at most $C R^\gamma$ distinct split prime divisors up to each $R$, for fixed $\gamma<1/4$. All prime powers are allowed. Additional independent regular blocks can use the other primes. The proof counts intersections on one segment and uses angular separation to sum over the smallest of three factors. [Exact diagnostics](check_angular.py) · [Output](angular-results.txt).
+
+This is a proposed proof for the specified grids. Unrestricted strong #604 and the universal graph formula remain open in this project.
+
 ## Arbitrary prime powers and growing blocks · 27 December 2026
 
 [Main proof and scope](growing-blocks.md) · [Section sizes](three-sections.md) · [Independent counting argument for fixed block size](two-powers.md) · [One unrestricted power](one-power.md) · [Replay finite checks](replay-residue-checks.py)
