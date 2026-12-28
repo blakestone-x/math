@@ -1,5 +1,9 @@
 # Chronological release index
 
+## December 28 — Hierarchical transport fluctuations
+
+**[Hierarchical mirror model: marginal log conductance and Gaussian CLT](Mathematical-Physics/Lefevere-Tasaki-Madrid-Hierarchical-Lorentz-Mirror-CLT-and-Marginal-Scaling-20261228/README.md)** · d=2 large positive even seed mean n/12, variance n/18, CLT; all d≥3 positive even seed Gaussian W₂ CLT. Newer Lefevere–Madrid d≥3 2/3/mean prior credited; dual internal audits, no nonhierarchical or experimental claim.
+
 ## December 28 — Exact long-range displacement conductivity
 
 **[Long-range harmonic rings: exact microscopic displacement Green–Kubo law](Mathematical-Physics/Andreucci-Lepri-LongRange-Harmonic-Ring-Displacement-GreenKubo-20261228/README.md)** · For the specified shortest-arc current the swap term carries r² and diverges for α≤3; pinned joint threshold α>3,δ>5/2. Explicit odd-ring/current convention, prior nearest-swap thresholds credited; dual audits, no open-reservoir or experiment claim.
