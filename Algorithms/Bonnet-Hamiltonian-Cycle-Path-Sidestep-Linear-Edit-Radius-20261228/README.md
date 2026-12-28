@@ -83,3 +83,7 @@ Confirm exact current final source Q1/Table1 and integer rounding monotonicity; 
 ## Question 4: simultaneous primal/dual certificate planting
 
 [All five exact optimization variants](All-Five-Optimizations.md) match the power exponents of the prior decision lower bounds; the constructive upper for max-degree metric has factor two, and total unit-budget n^(4/3) holds eventually. Not exact critical coefficients.
+
+## Question 3: robust dominating-set twin amplification
+
+[Dominating set under maximum-degree edits](Dominating-Set-MaxDegree.md) is hard at every fixed power n^(1−β), versus source tractability at every fixed positive linear fraction. This is an exponent result, not hardness at n/log n or every sublinear function. He’s exact total-edit Q2 prior is distinct and credited.

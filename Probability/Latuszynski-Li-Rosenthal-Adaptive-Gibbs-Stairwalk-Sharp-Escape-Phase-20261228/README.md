@@ -103,3 +103,7 @@ The WRS live paper and PDF page registries returned no matches by source ID 1808
 - [Borderline and nonsummable targets, all positive decay indices, marginal clock and MGF threshold](Borderline-And-Nonsummable-Targets.md)
 
 - [Unified frozen clocks at all macroscopic levels: diffusion versus exponential initiation, exact joint laws](All-Macroscopic-Levels-Clock.md)
+
+## Consolidated manuscript
+
+[10-page PDF](Birth-Death-Clocks.pdf) · [LaTeX source](Birth-Death-Clocks.tex). Consolidates the independently audited general positive-decay escape phase, conditional speed, frozen clocks and moments into one self-contained manuscript; the finer inverse-square LIL theorem remains in its separate companion. Independent source-fidelity review and two-pass PDF compile/render inspection passed. This is not formal Lean verification or human peer review.
