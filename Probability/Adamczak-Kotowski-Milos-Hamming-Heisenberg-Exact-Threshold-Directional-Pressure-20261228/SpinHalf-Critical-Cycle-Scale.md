@@ -78,3 +78,5 @@ For nonnegative c<4/3 use conditional Jensen: E(M_N⁴|a_N)≥(E M_N²|a_N)^2=Q_
 ## 6. Scope and limitations
 
 The new sharp N^{3/4} order applies to every fixed finite scaled parameter τ, including both signs and τ=0, for the complete graph. It is not a result for the finite-dimensional Hamming or arbitrary high-degree expander critical window, which need quantitative finite-size control of spin shape. Unlike the unweighted interchange critical scale, weights 2^{cycles} alter the exponent. The proof uses no approximation of cycles by FK components and no assertion of asymptotic independence among actual cycle lengths. The distribution of the entire nonnegative sorted ℓ² vector, beyond its colored sign-series law and moment/tightness constraints, remains uncharacterized. The classical spin quartic mechanism and earlier exact spin weights are explicitly credited. Independent cold mathematical and source checks passed. No historical priority or external review guarantee.
+
+[Further critical-cycle intensity and expected power sums](SpinHalf-Critical-Cycle-Intensity.md) and [kernel-checked quartic and tail estimates](QuarticEntropy-Lean/README.md).

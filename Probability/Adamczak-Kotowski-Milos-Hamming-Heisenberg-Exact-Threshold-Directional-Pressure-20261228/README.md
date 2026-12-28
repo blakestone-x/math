@@ -132,3 +132,7 @@ Audit checklist: source's exponent 2^{C(X)}, rate beta/(n−1), singleton cycles
 ## Continuous spin-half critical window: exact cycle scale
 
 [Spin-half complete-graph critical theorem](SpinHalf-Critical-Cycle-Scale.md) proves the sharp N^{3/4} largest-cycle scale in probability at every finite scaled parameter τ, strong ranked ℓ² tightness and absence of Gaussian residual squared-mass dust. Prior spin quartic scaling/representation credited; no unique ranked-cycle law or Poisson–Dirichlet conclusion. Two cold mathematical audits passed and direct live prior checks found no matching result.
+
+## Critical-cycle intensity and analytic Lean bounds
+
+[Exact critical intensity](SpinHalf-Critical-Cycle-Intensity.md) establishes the expected point intensity for every mesoscopic positive length and all p≥2 power-sum expectations. Every ranked ℓ² subsequential limit is ℓ¹ almost surely with exact expected total mass; finite-N ℓ¹ norm diverges, and there is no ℓ¹ tightness or full PD law claim. [15 Lean quartic entropy and deterministic fourth-tail declarations](QuarticEntropy-Lean/README.md) independently check analytic components; stochastic critical window remains prose.
