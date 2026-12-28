@@ -1,0 +1,68 @@
+import AllocationWitness
+
+#check AllocationWitness.vspan_mem
+#print axioms AllocationWitness.vspan_mem
+#check AllocationWitness.tspan_mem
+#print axioms AllocationWitness.tspan_mem
+#check AllocationWitness.vspan_le
+#print axioms AllocationWitness.vspan_le
+#check AllocationWitness.vspan_le_of_mem
+#print axioms AllocationWitness.vspan_le_of_mem
+#check AllocationWitness.product_tensor_eval
+#print axioms AllocationWitness.product_tensor_eval
+#check AllocationWitness.two_color_tensor
+#print axioms AllocationWitness.two_color_tensor
+#check AllocationWitness.tensor_witness_exists
+#print axioms AllocationWitness.tensor_witness_exists
+#check AllocationWitness.vspan_rank_pos
+#print axioms AllocationWitness.vspan_rank_pos
+#check AllocationWitness.proper_split
+#print axioms AllocationWitness.proper_split
+#check AllocationWitness.combine_partitions
+#print axioms AllocationWitness.combine_partitions
+#check AllocationWitness.terminal_partition
+#print axioms AllocationWitness.terminal_partition
+#check AllocationWitness.tensor_witness_square
+#print axioms AllocationWitness.tensor_witness_square
+#check AllocationWitness.integer_cramer_ambient
+#print axioms AllocationWitness.integer_cramer_ambient
+#check AllocationWitness.integer_cramer_linear
+#print axioms AllocationWitness.integer_cramer_linear
+#check AllocationWitness.valuation_sum_lower
+#print axioms AllocationWitness.valuation_sum_lower
+#check AllocationWitness.valuation_linear_combination
+#print axioms AllocationWitness.valuation_linear_combination
+#check AllocationWitness.valuation_cramer_bound
+#print axioms AllocationWitness.valuation_cramer_bound
+#check AllocationWitness.charge_arithmetic
+#print axioms AllocationWitness.charge_arithmetic
+#check AllocationWitness.determinant_spread_charge
+#print axioms AllocationWitness.determinant_spread_charge
+#check AllocationWitness.allocation_high_side
+#print axioms AllocationWitness.allocation_high_side
+#check AllocationWitness.allocation_two_color_side
+#print axioms AllocationWitness.allocation_two_color_side
+#check AllocationWitness.adaptive_sign
+#print axioms AllocationWitness.adaptive_sign
+#check AllocationWitness.witness_positive_charge
+#print axioms AllocationWitness.witness_positive_charge
+#check AllocationWitness.positive_charge_sum
+#print axioms AllocationWitness.positive_charge_sum
+#check AllocationWitness.nonzero_row_minor
+#print axioms AllocationWitness.nonzero_row_minor
+#check AllocationWitness.integer_minor_cramer
+#print axioms AllocationWitness.integer_minor_cramer
+#check AllocationWitness.bit_pair_sum
+#print axioms AllocationWitness.bit_pair_sum
+#check AllocationWitness.bit_separation
+#print axioms AllocationWitness.bit_separation
+#check AllocationWitness.bit_classes_needed
+#print axioms AllocationWitness.bit_classes_needed
+#check AllocationWitness.terminal_partition_rank_bound
+#print axioms AllocationWitness.terminal_partition_rank_bound
+#check AllocationWitness.tensor_witness_color_ready
+#print axioms AllocationWitness.tensor_witness_color_ready
+#check AllocationWitness.allocation_count
+#print axioms AllocationWitness.allocation_count
+#check AllocationWitness.det_entry_bound
+#print axioms AllocationWitness.det_entry_bound
