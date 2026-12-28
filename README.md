@@ -84,6 +84,12 @@ Can one extra pixel per car length change the odds of recognizing the last car? 
 
 ## Start here: selected audited discoveries
 
+**[Radial AKNS inverse spectra: negative closed-range answer](Mathematical-Physics/Gobin-Grebert-Helffer-Nicoleau-Radial-AKNS-Nonclosed-Range-20261228/README.md)** · Gobin–Grébert–Helffer–Nicoleau Theorem1.2/Remark7.3 (0,2) derivative is injective by source but cannot have closed range: every finite same-parity angular family has an infinite-dimensional Hilbert–Schmidt interior restriction. Nonlinear inverse Hölder obstructions; no nonlinear uniqueness claim. Two cold audits.
+
+**[Four joint ordinary and Banach convergence degrees](Analysis/Leonetti-Joint-Density-Degrees-All-Metric-Spaces-20261228/Four-Ordinary-Banach-Degrees.md)** · Exact all-metric compatibility: each ordinary/Banach pair satisfies the classification, plus nested order only. Uniform deterministic irrational-rotation interval sampler and nested compact empirical families. Two cold audits; companion beyond source ordinary question.
+
+**[Growing graph: actual finite Lean prepaid queue and probe algebra](Probability/Jorritsma-Maillard-Morters-GrowingGraph-Sharp-BarelySupercritical-Rate-20261228/PrepaidQueue-Lean/README.md)** · 79 real named declarations, two isolated builds/importers, 158 standard-or-fewer axiom reports. Finite exact hit-proportional discovery cost, stopped drift, conditional binomial domination; full infinite branching/graph coupling and BKT asymptotics remain prose.
+
 **[Joint upper and lower convergence degrees on every metric space](Analysis/Leonetti-Joint-Density-Degrees-All-Metric-Spaces-20261228/README.md)** · Complete Leonetti §1.4 characterization, including arbitrary noncompact metric spaces and countable compact spaces. A new exact complement-capacity restriction arises only in countable compact spaces; noncompact case uses escaping mass. Leonetti Thm1.8, Eqs13–14 and Lem2.2 compact atom-envelope/diffuse mechanisms credited. Two independent cold audits.
 
 **[Full Hamiltonian-control quantum work curvature: exact unitality criterion](Mathematical-Physics/Bittner-SilvaAcuna-Full-Control-Curvature-Unitality-20261228/README.md)** · For every finite dimension and fixed relaxing GKSL dissipator, full curvature vanishes iff dissipator is unital; reconstruct the stationary-state commutator by an exact Lyapunov integral. He preprint qubit correction and planar work prior; final JCP corrected model, no final-paper error or hardware claim. Two cold audits.

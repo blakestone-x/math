@@ -11,7 +11,7 @@ $$\frac{\chi_n}{D_\gamma^2 n\exp(-\pi/\kappa_n)}\longrightarrow1\quad\text{in pr
 
 - [Complete proof](Full-Moving-Prefactor.md) · [Technical clarifications](Full-Moving-Prefactor-Technical-Precision.md) · [L1 and susceptibility](Full-Moving-Prefactor-Consequences.md).
 - [Geometry cold audit](Audit-Full-Geometry.md) · [Hypercube cold audit](Audit-Full-Hypercube.md) · [Prior audit](Audit-Full-Prior.md).
-- Three independent internal cold mathematical audits passed the full proof. The fixed-parameter logarithmic law and earlier literature are credited, and Leifhelm's 2024 thesis is not available in full; historical priority remains provisional. Not externally peer-reviewed. Full asymptotic result is prose, not Lean; 55 actual Lean declarations certify the finite algebraic ingredients below.
+- Three independent internal cold mathematical audits passed the full proof. The fixed-parameter logarithmic law and earlier literature are credited, and Leifhelm's 2024 thesis is not available in full; historical priority remains provisional. Not externally peer-reviewed. Full asymptotic result is prose, not Lean; 55 actual Toeplitz and 79 actual prepaid queue/probe Lean declarations certify finite ingredients below.
 - [Near-boundary extension](Near-Boundary-Prefactor.md): even $\kappa_n\log n\downarrow\pi$ is permitted once $\log n-\pi/\kappa_n\gg\log(1/\kappa_n)$. Two internal cold audits; the secondary critical window itself remains open.
 - Exact critical equality window and dependent preferential-attachment models remain outside this theorem.
 
@@ -31,3 +31,6 @@ The technique combines log-age Toeplitz spectral asymptotics, weighted multitype
 **Exact sequential prefactor (distinct from finite-n transfer):** the fixed-parameter limiting branching-process giant fraction θ(β), taken after graph size tends to infinity, obeys θ(β)∼D_γ exp(−π/(2κ)) with explicitly characterized positive D_γ via the unique normalized critical autonomous ODE front. [Full prefactor proof](Sequential-BKT-Prefactor.md) · [Geometry audit](Audit-Sequential-Geometry.md) · [Prior audit](Audit-Sequential-Prior.md). At this stage the finite moving-graph multiplicative transfer was still open; see the full theorem above. Source cites Leifhelm's 2024 thesis for leading sequential rate; full thesis unavailable, so **no first-prefactor priority claim**.
 
 [55 actual Lean declarations](GrowingToeplitz-Lean/README.md) verify finite Toeplitz precision, Robin quadratic form and eigenvector/branching-variance algebra, with an independent kernel replay. Full stochastic and BKT results remain prose.
+
+
+**[Actual finite prepaid active queue and adaptive probe Lean package](PrepaidQueue-Lean/README.md)** independently replays 79 declarations and 158 axiom reports, verifying the exact finite stopping drift, overshoot, hit-proportional discovery cost, adaptive charge bound and binomial-tail domination. Infinite martingale passage, embedding, Poisson/ODE asymptotic remain prose.

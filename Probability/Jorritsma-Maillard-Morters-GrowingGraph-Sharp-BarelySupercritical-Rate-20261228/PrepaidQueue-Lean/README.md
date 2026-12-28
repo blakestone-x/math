@@ -1,0 +1,35 @@
+# Lean finite prepaid active queue and adaptive probe algebra for the JMM moving prefactor
+
+This standalone exact finite proof accompanies Jorritsma–Maillard–Mörters arXiv2512.18937v1, specifically new prefactor proof Sections 6–7 (prepaid queue and adaptive probe budget/conditional binomial domination). It complements the separate GrowingToeplitz Lean archive. It does not claim to formalize the infinite branching process, actual graph exploration coupling, giant-component asymptotic, or critical ODE.
+
+## Exact formal scope
+
+### PrepaidQueue
+
+* Actual finite state consists of a list of weights of active particles and a list of pending Bernoulli trials (each has probability and child weight). Potential is total active weight plus the sum of expected pending child weights. A dependent finite adaptive Run indexed by state has three constructors: stop (hit/extinct/cutoff), start a parent with weight w and a full list of trials of exact expected total lam*w (remove parent, prepay), and one pending Bernoulli reveal (replace its prepaid expectation by actual child weight on success, zero on failure; append discovered child to active list). The yes/no continuation can be arbitrary conditional on the entire history; no independence between different continuation choices is assumed. The exact finite expectation is recursively defined by actual branch probability weights, expectation of a constant is proved constant, and monotonicity holds for valid probability weights. This is finite-history probability calculus, not a Mathlib measure-space martingale model.
+* Verify exact deterministic start increment (lam−1)w and exact mean-zero reveal (individual increments (1−p)w or −pw). Induction over actual Run proves expected_prepay_drift: E final potential = initial potential+(lam−1) E total started parent weight. Likewise expected_discovered_accounting: initial active mass + E mass of all new successful discoveries = E started mass + E terminal active mass. For source initialization idle queue with a single root this equals all discovered mass.
+* Validity includes pre-start/reveal potential <H, bounded nonnegative parent/child weights ≤C, correct probability interval [0,1], and correct terminal labels (hit: potential≥H; extinct: active/pending lists empty; cutoff: unconstrained). Given nonnegative bounded initial state and initial potential≤H+lam C, for lam≥1 prove every terminal potential≤H+lam C. Also prove unspent prepayment ≤lam C when true initially (always true for idle root), hence at any hit the actual remaining active mass is ≥H−lam C. The proofs use the explicit start and reveal transitions, not an assumed bounded overshoot.
+* For lam>1, expected_charge_cap and expected_discovered_cap prove
+  E started mass ≤[(H+lam C)/(lam−1)] P(hit or cutoff),
+  initial active mass + E new mass ≤[(H+lam C)/(lam−1)+(H+lam C)] P(hit or cutoff).
+  These exact inequalities include finite horizon truncation. When no leaf is cutoff, complete_live_eq_hit identifies live probability with hit probability and completed_discovered_cap proves the desired hit-only bound. Hit probability is formally in [0,1]. No claim a truncated finite run has hit-only bound unless completed. This matches Section 6's finite optional-drift calculation; its infinite-time termination and bounded/monotone convergence passage remain prose.
+* For finite lists of types, actual binomial trial list has N_j copies of Bernoulli trial of probability p_j and weight w_j, and its total prepayment is exactly Σ_j N_j p_j w_j. Therefore any source finite-type Perron mean identity Σ_j N_j p_{ij} w_j=lam*w_i supplies exactly the parent start premise. Probabilities/weights bounds transfer to every repeated trial.
+
+### AdaptiveProbe
+
+* Actual finite binary conditional-history probe tree with stop, silent observation (random refinement with no probe charge or hit), and a probe with conditional hit probability p and conditional expected cost, arbitrary yes/no continuations. If every charged probe has cost ≤A p (where cost is conditional expected charge) and every path counts at most S hits, prove E total charge ≤A E hit count≤A S. Thus the near-critical rare-success budget does not require unconditional independence of probes; skipped probes can be represented as zero-cost/no-hit choices or omitted. Additional observations are represented by silent branching.
+* Actual depth-n binary hit tree allows history-dependent p at each node. Exact recursive probability of at least k hits and of exactly k hits; positivity, boundedness, threshold monotonicity, and above-length support proved. For iid tree with common q, prove exact binomial PMF choose(n,k) q^k (1−q)^(n−k) and tail as its finite sum. If every history has conditional success probability p≥q with p≤1 and 0≤q≤1, theorem conditional_binomial_tail proves for every k that this iid binomial upper-tail sum is ≤ actual hit probability tail. This is the exact finite stochastic domination needed after padding in Section 7, not an iid assumption for adaptive roots. Chernoff asymptotic and actual random-root empirical law remain prose.
+
+## Source scope
+
+The graph seed construction, exact embedding into currently unused target sets, indefinite branching process survival/termination, conditional expectation with respect to the actual graph σ-fields, stopped-horizon convergence, uniform root labels independently sampled from the full graph, Poisson marks, ODE profile/prefactor and asymptotic convergence are not formalized here. This checks the load-bearing finite queue drift and adaptive conditional algebra under the precise stated model. Classical optional-drift/branching/conditional sampling principles are not claimed new.
+
+## Exact reproducibility
+
+* PrepaidQueue.lean 30141 bytes SHA256 97ecba111dbdc4273439999427b455f7e803c3373063e99413b60792c4374684
+* Check.lean 6216 bytes SHA256 cf26a0f5424e092b9d1e7412142bf0e26cc791b3716b2b0c9b354a00e541a207
+* build.sh 1638 bytes SHA256 9edaa7e4bbbcc32aa186307da17ef04035b962a788a5ca6158b1578ee1e8cc9a
+
+Run LEAN_BIN=/path/to/lean PREPAIDQUEUE_DEPS=/path/to/pinned/packages bash build.sh with prebuilt dependency libraries at the exact pins. Lean 4.30.0-rc1 commit 714601baf118066cbf3f282361339c6d06665b2a; Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2; all listed transitive pins checked. Fresh isolated module/object build and separate importer; 79 named declarations including state/tree structures and inductives, checked twice. This is not a from-source rebuild of all upstream Mathlib and not a claim of public CI.
+
+Author fresh compile+separate importer EXIT0. 158 reports, of which 156 exactly [propext, Classical.choice, Quot.sound] and 2 axiom-free; no warnings/errors/admissions/custom axioms or native-decision trust. Author log SHA256 25917e7e4ff5f08f002956fe4423ff81251dc34fe32a5a762d321929ab3c956d. Independent director fresh object build and standalone importer EXIT0. Source hashes match exactly. 158 reports; 156 standard triples, two axiom-free; zero warnings/errors/admissions. Director replay log SHA256 f5a199f344c4d24f63666bed3e96382c87f32bb135e47f3726997b8258887c4a.
