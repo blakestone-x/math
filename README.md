@@ -70,6 +70,9 @@
 **[SO(n)-only compatible-split spectral gap](Mathematical-Physics/Alon-Puder-Compatible-Splits-Special-Orthogonal-Gap-20261228/README.md)** · Exact two-particle DM(1/2) reduction including orientation-odd sectors, using separating pair reflections and even harmonic degree 4 domination. Covers special-orthogonal coordinate rotations separately from full O(n), not arbitrary graph Kac dynamics. Two cold audits.
 
 
+**[SU(n)-only compatible-split spectral gap](Mathematical-Physics/Alon-Puder-Compatible-Splits-Special-Unitary-Gap-20261228/README.md)** · Exact two-particle KMP reduction for special-unitary Haar coordinate updates, including all partial determinant-charge sectors, via complementary phase separation and pairwise extension twist. Compatible tree splits only; not arbitrary crossing or circuit embeddings. Two cold audits.
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 **Geometric entropy priority correction (28 December):** [He WRS-P004712-v1](https://worldresearchstate.com/research/papers/WRS-P004712/v/1/) already covers all labelled Euclidean varying-radius regimes, including near-diameter cube and torus. [Exact packet comparison](Probability/Vippathalla-Coon-Badiu-Random-Geometric-Graph-Entropy-All-Fixed-Radii-Exact-Universal-Region-20261226/Priority-Editorial-20261228.md) distinguishes remaining general-norm, dense structural and explicit one-dimensional refinements. All priority provisional.

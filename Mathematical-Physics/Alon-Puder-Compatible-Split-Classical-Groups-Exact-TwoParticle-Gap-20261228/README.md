@@ -8,3 +8,6 @@ This establishes Alon–Puder [Conj. 1.7/1.14](https://arxiv.org/html/2603.00353
 
 
 **Special-orthogonal companion:** [SO(n)-only dynamics on compatible splits](../Alon-Puder-Compatible-Splits-Special-Orthogonal-Gap-20261228/README.md), separately resolves oriented sectors rather than assuming O=SO.
+
+
+**Special-unitary companion:** [SU(n)-only dynamics on compatible splits](../Alon-Puder-Compatible-Splits-Special-Unitary-Gap-20261228/README.md), separately resolves nonzero determinant-charge sectors.
