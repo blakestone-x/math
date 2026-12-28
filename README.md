@@ -18,6 +18,10 @@
 
 **[Planar boundary-supported convex order and repaired projection argument](Geometry/Tokmachev-Projection-Convex-Order-Total-Splittability-20261228/Planar-Boundary-Support.md)** · Exact all-probability continuous planar criterion, finite pairwise chord certificate, higher-dimensional obstruction prior-derived; fixes false unrestricted Tokmachev Lemma2 and unsupported crossing location while preserving the planar equal-centroid theorem. Bhandari finite and NRY cap results credited; dual cold.
 
+## From logarithmic to near-square-root edge gain in line distance orders · 28 December
+
+**[All-order-realizable graphs via adaptive rank pairing](Geometry/Maldonado-Distance-Orders-Adaptive-Rank-Balancing-20261228/README.md)** · Source exponential cycle length becomes O(k log k), extremal lower n+Ω(√(n/log n)) versus source logarithmic lower, any graph sufficiently long equal even subdivisions. Three cold mathematical audits, latest v3 and direct prior screening; sharp asymptotic unknown.
+
 ## Two exact negative answers: weighted cuts and uniform SHK energy · 28 December
 
 **[Weighted MaxCut above MaxST is W[1]-hard; rational fixed k=1 NP-complete](Graph-Algorithms/Khargeliia-Sagunov-Weighted-MaxCut-Above-MaxST-20261228/README.md)** · Source ESA2026 Q4; exact independence surplus, integer k1 polynomial, two fixed integer weights strong hardness. Three cold audits. No first-priority certainty.
