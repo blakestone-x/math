@@ -1,0 +1,7 @@
+# Many binary phylogenetic trees: optimal deterministic incompatibility graph algorithm
+
+For k fully binary rooted trees on the same n labeled leaves, all incompatibility edges between node occurrences can be enumerated in deterministic O(nk+d) time and space where d is the output edge count. Equivalent result for unrooted binary trees by rooting at a fixed taxon. This is the complete binary same-leaf-set subclass of [Lafond's WABI2026 many-tree question, §3.5](https://drops.dagstuhl.de/storage/00lipics/lipics-vol390-wabi2026/html/LIPIcs.WABI.2026.25/LIPIcs.WABI.2026.25.html). **General multifurcating or different-leaf-set many-tree problem remains open in this work.**
+
+The proof combines reference-tree interval representations charged to actual crossing edges, deterministic suffix-array cluster deduplication, binary maximal-laminar charging of missing clusters, and output-sized contraction around common clusters. The source's pair algorithm, LCA preprocessing, fixed-leaf rooting and related Owen–Provan common-split preprocessing are credited. No probabilistic hashing. Standard integer word-RAM assumptions stated explicitly. Two independent internal cold audits and director reconstruction; novelty provisional, no external peer review/Lean claim.
+
+[Complete proof](Proof.md) · [Independent audit 1](Audit-1.md) · [Director audit](Audit-Director.md). Second independent audit appended to the proof.

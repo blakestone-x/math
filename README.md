@@ -10,6 +10,9 @@
 ## Alternating Tverberg partitions: dimension-five integer gap reduced to one · 28 December
 
 **[Exact 44-point rational moment-curve certificate and all-r/t lower bound](Geometry/Roldan-Pensado-AlternatingTverberg-D5-OneUnitGap-20261228/README.md)** · For every r≥6 and t≥0, r(t+8)−3≤c_t(5,r)≤r(t+8)−2, improving the source lower bound to within one integer of its upper bound. Two cold exact BigInt replays and director independent Fraction replay. No 45-point witness or impossibility claim. Earlier stronger general-order Q3 results credited.
+## Optimal output-sensitive incompatibility graph construction for binary trees · 28 December
+
+**[Many binary phylogenetic trees in O(nk+d) deterministic time](Graph-Algorithms/Lafond-Many-Binary-Trees-Optimal-Incompatibility-20261228/README.md)** · Full same-leaf-set binary subclass of Lafond's WABI2026 many-tree question, including unrooted binary. Canonical interval-string IDs, maximal laminar missing-cluster charge, compressed common zones; input/output complexity optimal. Two cold audits and director review. Multifurcating trees remain open, source pair method and prior common-split preprocessing credited.
 
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
