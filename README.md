@@ -97,6 +97,9 @@
 **[Natural Brownian regenerative embedding for all complete Bernstein subordinators](Probability/Vidmar-Warren-Complete-Bernstein-Subordinators-Natural-Regenerative-Embedding-20261228/README.md)** · Broad infinite-activity positive log-convex potential class, killed/drift cases, deterministic Brownian excursion marks, exact range-clock reconstruction and full regeneration. Classical FFS/Bertoin range theorem credited. Arbitrary two-sided infinite activity remains open. Two cold audits.
 
 
+**[Actual rhombus geometric and finite incidence core Lean-verified](Geometry/Clemen-Fuhrer-RocheNewton-Geometric-Sidon-Rhombus-Free-All-Planar-20261228/Lean-Actual-Geometry-Incidence/README.md)** · Literal arbitrary distinct real planar points, rhombus Γ≤2 and Δ3≤3, exact finite bad-rhombus/line-incidence injection and alteration. 51 declarations, 102 independent standard-only reports; Szemerédi–Trotter/Guo–Warnke and full asymptotic Ω(n^(2/3)) remain prose.
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 **Geometric entropy priority correction (28 December):** [He WRS-P004712-v1](https://worldresearchstate.com/research/papers/WRS-P004712/v/1/) already covers all labelled Euclidean varying-radius regimes, including near-diameter cube and torus. [Exact packet comparison](Probability/Vippathalla-Coon-Badiu-Random-Geometric-Graph-Entropy-All-Fixed-Radii-Exact-Universal-Region-20261226/Priority-Editorial-20261228.md) distinguishes remaining general-norm, dense structural and explicit one-dimensional refinements. All priority provisional.

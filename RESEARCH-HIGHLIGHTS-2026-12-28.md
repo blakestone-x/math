@@ -59,6 +59,9 @@
 
 **[Natural Brownian regenerative embedding for all complete Bernstein subordinators](Probability/Vidmar-Warren-Complete-Bernstein-Subordinators-Natural-Regenerative-Embedding-20261228/README.md)** · Broad infinite-activity positive log-convex potential class, killed/drift cases, deterministic Brownian excursion marks, exact range-clock reconstruction and full regeneration. Classical FFS/Bertoin range theorem credited. Arbitrary two-sided infinite activity remains open. Two cold audits.
 
+
+**[Actual rhombus geometric and finite incidence core Lean-verified](Geometry/Clemen-Fuhrer-RocheNewton-Geometric-Sidon-Rhombus-Free-All-Planar-20261228/Lean-Actual-Geometry-Incidence/README.md)** · Literal arbitrary distinct real planar points, rhombus Γ≤2 and Δ3≤3, exact finite bad-rhombus/line-incidence injection and alteration. 51 declarations, 102 independent standard-only reports; Szemerédi–Trotter/Guo–Warnke and full asymptotic Ω(n^(2/3)) remain prose.
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
