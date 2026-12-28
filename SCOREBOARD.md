@@ -1,5 +1,9 @@
 # Proof fleet scoreboard
 
+## Measurement limits for layered heat conduction · 27 December 2026
+
+- [Matching upper and lower bounds](science/hidden-heat/finite-designs/slabs/switching/information/README.md) for peak recovery in maximum and integrated error. The estimate uses one end meter and stepped heaters at two total joint resistances. The [noisy version](science/hidden-heat/finite-designs/slabs/switching/information/noise.md) resolves the worst rate with bounded end-current errors. Ideal controls and a relative minimum layer width are assumed. [Illustrated report](science/hidden-heat/finite-designs/slabs/switching/information/Hidden-hot-spots.pdf).
+
 ## Hidden peaks in binary conductors · 27 December 2026
 
 - [Sharp order of the worst peak ratio](science/hidden-heat/finite-designs/slabs/switching/contrast.md) in contrast, join count and resistance. [Explicit finite examples](science/hidden-heat/finite-designs/slabs/switching/binary.md) include a quadratic heater separating means at every resistance.

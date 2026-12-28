@@ -1,5 +1,7 @@
 # When two layered bars give the same readings
 
+**[Measurement theorem](information/README.md)** · [Noise extension](information/noise.md) · [Illustrated report](information/Hidden-hot-spots.pdf). A lower bound for continuous measurements meets a stepped-heater protocol under a layer-spacing condition. The finite-test obstruction extends to arbitrary preassigned integrable heater and weight families.
+
 **27 December 2026 · AI-assisted research drafts.** The peaks throughout these notes are temperature rises under steady uniform generation with the ends at zero. The resistance at every join has the same nonnegative value. Mean temperature refers to the average along the bar.
 
 ## Which measurements are enough?

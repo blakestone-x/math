@@ -1,5 +1,7 @@
 # Peak temperature from boundary observations
 
+**[Optimal recovery of a peak curve](finite-designs/slabs/switching/information/README.md) · 27 December 2026.** A [noise bound](finite-designs/slabs/switching/information/noise.md) and a protocol using only one end meter complement the impossibility results. [Five-page report](finite-designs/slabs/switching/information/Hidden-hot-spots.pdf).
+
 ## Two end currents and a mean can miss a doubling · 27 December 2026
 
 [Finite binary rearrangements](finite-designs/slabs/switching/README.md) give sharp growth rates and arbitrarily many reversals of the peak comparison. The tests here concern steady measurements under spatially varying heaters.
