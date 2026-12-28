@@ -1,5 +1,16 @@
 # Chronological release index
 
+## Two sharp complexity boundaries in scheduling and matching · 28 December
+
+**[Weakly close matching: strong NP-completeness at width two and two fixed weights](Game-Theory/Benedek-Weakly-Close-Matching-Width-Two-Two-Weights-20261228/README.md)** · Complete source OP1 at the first nontrivial parameters; efficient targets and fixed integer weights/deviation on components of at most 16 vertices. Dual cold, exact 38,090 cycle matching checks. No OP2 claim.
+
+**[Energy-autarky scheduling: exact flexibility-two boundary](Computer-Science/Bredereck-Fluschnik-Heeger-Energy-Autarky-Flexibility-Two-20261228/README.md)** · Strong NP-completeness with two start choices and two integer energies if lengths vary; one energy P; literal unary unit-length Q070 in P instead of strong hardness, exact battery DP. Dual cold and 4,000 finite checks; classical graph balancing prior credited. Mathematical model only.
+
+## Recurrence to universal quenched Brownian scaling · 28 December
+
+**[A general recurrence-to-functional-CLT theorem and Chan's horizontal–vertical walk conjecture on a nontrivial interval](Probability/Chan-Greco-Levine-Li-Recurrence-Quenched-FCLT-20261228/README.md)** · Uniform sublinear range and finite-state spatial telescoping give Brownian scaling for arbitrary deterministic initial labels at q∈(2/5,2/3). Three cold checks; fixed native-law and covariance prior credited. Remaining q open in this proof, no scenery convergence claim.
+
+
 ## A stronger odd-versus-even product complexity separation · 28 December
 
 **[Feedback vertex set hard on odd path products of easy planar bases](Graph-Algorithms/Diester-Odd-Strong-Product-FVS-Degree-Five-20261228/README.md)** · Planar degree five, leaf-free recognizable class with base and even products trivial; exact odd product 3ln−α(H). He's 10 December degree-seven Q38 result credited; two independent reconstructions plus cold audits support only this sharper construction.
