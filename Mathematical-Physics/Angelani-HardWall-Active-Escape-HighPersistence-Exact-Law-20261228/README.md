@@ -97,3 +97,5 @@ The stated exact hard-wall NA source regime has a finite active-limit escape pre
 End frozen manuscript.
 
 [Independent mathematical audit 1](Audit-Probability.md) · [Independent mathematical/source audit 2](Audit-Formal.md).
+
+[38 Lean declarations](ActiveDisk-Lean/README.md) verify the actual analytic folded scan, deformed exponential, unique continuous resolvent, positivity, finite mathematical point-target mean and strict narrow-aperture improvement. Two fresh local object/importer replays succeeded, 76 standard-only axiom reports. Stochastic trajectory identification and waiting-time convergence remain audited prose.
