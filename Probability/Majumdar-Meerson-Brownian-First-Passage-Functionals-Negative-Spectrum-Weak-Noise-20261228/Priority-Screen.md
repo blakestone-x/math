@@ -1,0 +1,12 @@
+# Direct priority rescreen – Majumdar–Meerson negative spectral and weak-noise packet
+
+Dec28 10:08 UTC. Author-side search, not independent mathematical audit. Exact manuscripts 14526B / 1453B / 13447B respectively:
+- Negative-Power-Spectral-Theorem.md
+- Pointwise-Regularity.md
+- Weak-Noise-Three-Phases.md
+
+Primary https://arxiv.org/abs/1911.06668, source DOI10.1088/1742-5468/ab6844, title Statistics of first-passage Brownian functionals. Direct PDF and source's published abstract explicitly distinguish driftless exact laws and drifted OFM including n>0 tail and negative-power dynamical phase. Author-side proof and independent Hypercube/Geometry audits already frozen.
+
+Direct live WRS research search UI (13,749 papers, 13,943 versions): exact 1911.06668 zero; author pair Majumdar Meerson zero; first-passage Brownian functionals zero. Project Diderot live UI (330 papers): Majumdar zero, Brownian functional one unrelated paper Marked loops across cuts in uniform meandric systems; no relevant match. Luminary direct all-papers index https://research.luminaryoddities.org/papers (918 lines): no first-passage, Brownian, Majumdar title. Direct trureturing conjectures https://www.trureturing.org/conjectures.html?lang=en (4827 lines) no 1911.06668, Majumdar or first-passage; direct research https://www.trureturing.org/research no Meerson. Indexed exact source / aliases in WRS, Diderot, Luminary, trureturing and ordinary web found no same result. No claim exhaustive coverage or external acceptance.
+
+Specialty searches for drifted Brownian negative powers additive first passage spectral exponential tails, weak noise CLT and n=−1/2 threshold found source, generic time change and classical killed-diffusion theory, stochastic resetting arXiv2202.02715 (different model; exponential tails under resetting, not drift), outward/inward first-passage duality (prior already credited), logarithmic potentials 2307.12699 (different drift). Negative spectral statement applies to no-reset inward drift with all −2<n<0, not stochastic resetting. Weak-noise phase credits original OFM near-minimum prediction and flat branch; distinguishes rigorous fluctuation limits, critical log and below-critical nonGaussian limit, moving-start spectral branch finer than speed D^-1. No exact same later proof located. Release only after director's independent review; conventional and registry priority provisional. 
