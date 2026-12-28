@@ -2,6 +2,8 @@
 
 ## Selected audited additions · 28 December 2026
 
+- [Fractional rotating Gross–Pitaevskii confinement](Mathematical-Physics/Antoine-Tang-Zhang-Fractional-Rotating-GPE-20261228/README.md). Full harmonic DDI nonexistence question plus exact radial power rotation phase and critical linear compactness; mathematical model only.
+
 - [Switched strictly convex Onsager dynamics](Mathematical-Physics/Buceta-Lindenberg-Parrondo-StrictlyConvex-Switched-Onsager-Patterns-20261228/README.md). Exact finite-wavelength onset, nonlinear periodic patterns and local orbital stability though each isolated phase decays. Earlier general switching Turing prior credited; deterministic mathematical model only.
 
 - [Exact dense random-intersection critical profile](Probability/Brennan-Bresler-Nagaraj-Bresler-Guo-Polyanskiy-RIG-Critical-Window-20261228/README.md). Gaussian likelihood, precise TV and optimal wedge-plus-triangle test; earlier threshold, RGT approximation and spherical critical profile credited. [All finite forced motif mixtures](Probability/Brennan-Bresler-Nagaraj-Bresler-Guo-Polyanskiy-RIG-Critical-Window-20261228/All-Finite-Forced-Motif-Mixtures.md) gives exact pairwise TV and two-invariant equivalence; SUGM prior credited.
