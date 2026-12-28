@@ -13,6 +13,19 @@ $$
 
 The doubling bound $K$ is fixed. There is no fixed choice of generators, lattice, field, side lengths or angles. The argument permits these to change with $n$. In particular it goes beyond the [companion result for dense subsets of fixed progressions](../beyond-bridgeless/boxes.tex). Constants may deteriorate as $K$ grows. **The unrestricted pin and graph conjectures remain open in this work.**
 
+## More arbitrary affine grids · 28 December 2026
+
+Let $n\ge\delta mM^2$ sites lie on $m$ affine images of $[M]^2$ and set $\ell_1=\log(2n)$, $\ell_{j+1}=\log(2\ell_j)$. We propose the sharp sum $\sum_x D_x\gg_\delta n^2/\sqrt{\ell_1}$ for **arbitrary shifts and arbitrary invertible real step matrices** whenever
+$$
+                 \log m\le c_\delta\sqrt{\ell_1\ell_2}/\ell_3^{1/4}.
+$$
+This includes any fixed power of $\log n$ pieces at large $n$. [Popular powers](popular-powers.md) clears frequent prime powers across the pieces and varies both input sites when estimating denominators. [Kernel averages](kernel-rectangles.md) gives the displayed range by estimating the weight lost to pairs sharing a residual prime. These arguments extend [Affine translates §7](affine-translates.md).
+
+* [Step intervals](step-intervals.md) gives a separate sharp sum for Gaussian steps with arbitrary overlap and powers in the split supports. It assumes polynomial step heights, nonnegative split orders, shifts locally divisible by their steps there and uniform reciprocal tails. It allows $m\le M^{2-\epsilon}$ for rational shifts and arbitrary $m$ with polynomial shift heights.
+* [Triples of fractions](fraction-triples.md) applies without a cover. With $N=n^2/\sum_xD_x$ tending to infinity, rational half-angle parameters of height at most $N^{4/3-\epsilon}$ have vanishing probability for uniform sampling on the circle. For the next target the exponent becomes $7/3-\epsilon$. The note also allows changes of angular origin depending on the bisector.
+
+These are proposed proofs for review. The affine cover assumption and arithmetic restrictions are substantive. **Strong #604 remains open.**
+
 ## Similar squares with independent scales · 28 December 2026
 
 Let $S=\sum_xD_x$, $K=\mathbb Q(i)$ and $n\ge\delta mM^2$. Suppose the sites are assigned to $m\le M^{2-\epsilon}$ pieces $a_j+b_j[M]^2$ with arbitrary complex shifts and nonzero steps. [Similar squares](similar-squares.md) proposes $S\gg n^2$ whenever a fixed positive fraction of pairs cross distinct $a_j+b_jK$ or have step ratios of height above $M^C$. This removes all relative length restrictions in [Rotated squares](rotated-squares.md). The [local lemma](scale-curves.md) uses a shared cubic curve to discard $O(M\log M)$ indices once per high offset. If $S=o(n^2)$, after one similarity almost all sites lie on pieces with Gaussian rational shifts and polynomial-height Gaussian rational steps.
@@ -165,10 +178,14 @@ A failure of the sharp support bound for **all injective hinges** would imply th
 
 Three internal mathematical reviews of the bounded-doubling argument and its dependencies found no fatal gap. Separate reviews covered the hinge estimates, the operator decomposition, the extension arguments and the original localization proof. The working drafts include later refinements. None of this is external peer review or formal verification. We do not assert priority.
 
-Use Python 3.10 or later with assertions enabled and no third-party modules. Run `python3 -B replay.py` in this directory to compare all forty-six scripts with their saved outputs, or run the commands individually.
+Use Python 3.10 or later with assertions enabled and no third-party modules. Run `python3 -B replay.py` in this directory to compare all fifty scripts with their saved outputs, or run the commands individually.
 
 | Command | Saved output | Diagnostic |
 |---|---|---|
+| `python3 check_kernel_rectangles.py` | [kernel-rectangles-results.txt](kernel-rectangles-results.txt) | Conditional entropy, clipped factors and restrictions on the two labels |
+| `python3 check_popular_powers.py` | [popular-powers-results.txt](popular-powers-results.txt) | Frequent prime powers, affine tiling, joint lifts and cut rectangles |
+| `python3 check_step_intervals.py` | [step-intervals-results.txt](step-intervals-results.txt) | Overlapping split supports, allocations and two choices of inputs |
+| `python3 check_fraction_triples.py` | [fraction-triples-results.txt](fraction-triples-results.txt) | Affine ratios, denominator profiles and transformations of the unit circle |
 | `python3 check_similar_squares.py` | [similar-squares-results.txt](similar-squares-results.txt) | Two-pin fields, repeated multipliers and positive ideal orders |
 | `python3 check_scale_curves.py` | [scale-curves-results.txt](scale-curves-results.txt) | Rank-three matches, quadratic fibers and fractional linear maps |
 | `python3 check_chord_lists.py` | [chord-lists-results.txt](chord-lists-results.txt) | Rotation lists and triples of rational half-angle parameters |

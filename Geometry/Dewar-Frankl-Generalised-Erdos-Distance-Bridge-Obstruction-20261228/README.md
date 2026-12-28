@@ -1,5 +1,20 @@
 # Generalized Erdős distances and the role of bridges
 
+## Erdős 604 · More arbitrary affine grids · 28 December 2026
+
+Let $n\ge\delta mM^2$ sites lie on $m$ affine images of $[M]^2$ and set $\ell_1=\log(2n)$, $\ell_{j+1}=\log(2\ell_j)$. We propose the sharp sum $\sum_x D_x\gg_\delta n^2/\sqrt{\ell_1}$ for **arbitrary shifts and arbitrary invertible real step matrices** whenever
+$$
+                 \log m\le c_\delta\sqrt{\ell_1\ell_2}/\ell_3^{1/4}.
+$$
+This includes any fixed power of $\log n$ pieces at large $n$. [Popular powers](pinned-604-additive-sets/popular-powers.md) clears frequent prime powers across the pieces and varies both input sites when estimating denominators. [Kernel averages](pinned-604-additive-sets/kernel-rectangles.md) gives the displayed range by estimating the weight lost to pairs sharing a residual prime. These arguments extend [Affine translates §7](pinned-604-additive-sets/affine-translates.md).
+
+* [Step intervals](pinned-604-additive-sets/step-intervals.md) gives a separate sharp sum for Gaussian steps with arbitrary overlap and powers in the split supports. It assumes polynomial step heights, nonnegative split orders, shifts locally divisible by their steps there and uniform reciprocal tails. It allows $m\le M^{2-\epsilon}$ for rational shifts and arbitrary $m$ with polynomial shift heights.
+* [Triples of fractions](pinned-604-additive-sets/fraction-triples.md) applies without a cover. With $N=n^2/\sum_xD_x$ tending to infinity, rational half-angle parameters of height at most $N^{4/3-\epsilon}$ have vanishing probability for uniform sampling on the circle. For the next target the exponent becomes $7/3-\epsilon$. The note also allows changes of angular origin depending on the bisector.
+
+These are proposed proofs for review. The affine cover assumption and arithmetic restrictions are substantive. **Strong #604 remains open.**
+
+The plane, grid and prescribed-root guides have 99 finite checks in this release.
+
 ## Erdős 604 · Similar squares with independent scales · 28 December 2026
 
 Let $S=\sum_xD_x$, $K=\mathbb Q(i)$ and $n\ge\delta mM^2$. Suppose the sites are assigned to $m\le M^{2-\epsilon}$ pieces $a_j+b_j[M]^2$ with arbitrary complex shifts and nonzero steps. [Similar squares](pinned-604-additive-sets/similar-squares.md) proposes $S\gg n^2$ whenever a fixed positive fraction of pairs cross distinct $a_j+b_jK$ or have step ratios of height above $M^C$. This removes all relative length restrictions in [Rotated squares](pinned-604-additive-sets/rotated-squares.md). The [local lemma](pinned-604-additive-sets/scale-curves.md) uses a shared cubic curve to discard $O(M\log M)$ indices once per high offset. If $S=o(n^2)$, after one similarity almost all sites lie on pieces with Gaussian rational shifts and polynomial-height Gaussian rational steps.

@@ -7,7 +7,8 @@ import sys
 
 
 BASE = Path(__file__).resolve().parent
-TOPICS = ("similar-squares", "scale-curves", "chord-lists", "angle-denominators",
+TOPICS = ("popular-powers", "step-intervals", "fraction-triples",
+          "similar-squares", "scale-curves", "chord-lists", "angle-denominators",
           "block-matching", "local-scales", "scale-agreement", "local-heights",
           "length-fields", "angle-cells", "complex-circles", "sampled-rotations",
           "short-frames", "expanding-triangles", "random-pins", "effective-rank", "recursive-rank", "gaussian-localization",
@@ -15,7 +16,7 @@ TOPICS = ("similar-squares", "scale-curves", "chord-lists", "angle-denominators"
           "real-shifts", "parabola", "translated-squares", "allocations", "boxes", "hinges", "profiles", "arcs", "unit-angles", "seed-pins", "pin-rank", "sampled-axes", "chord-triangles", "cross-grids",
           "owned-grids", "common-shifts", "effective-lines", "field-cosets",
           "step-heights", "shift-heights",
-          "shift-incidences", "row-denominators", "cycles")
+          "shift-incidences", "row-denominators", "cycles", "kernel-rectangles")
 
 
 def main():
