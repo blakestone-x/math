@@ -6,6 +6,8 @@
 
 - [Exact near-cutoff conductance classification](Graph-Theory/Bassan-Simon-Skerman-Spiro-Exact-Conductance-Spectrum-Near-Five-Ninths-20261228/README.md): eleven templates, five arithmetic families, unique eventual extremizer. Two mathematical audits and independent 2,568-case exact supplemental checker; finite-small spectrum open.
 
+- [Gabriel star and EMST DFS entropy companion](Computational-Geometry/Antic-Fiala-Gabriel-Stars-DFS-Entropy-20261228/README.md): exact star result and general bounds, not unrestricted source Q3.
+
 - [Pareto spectra: exact orthant orbit, 2010 uniform mean and 2023 singular-count table](Random-Matrix-Theory/PintoDaCosta-Seeger-Sossa-Pareto-Spectral-Orbit-Mean-20261228/README.md): internally audited, prior Young ordinary spectral law explicitly credited; no random-count concentration claim.
 
 - [Reflecting random frequency criterion and quantitative Erlang transfer](Analysis/EvidencePress-He-Reflecting-Conormal-Random-Frequency-Reversibility-20261228/README.md): arbitrary bounded stationary ergodic forcing, finite Markov strictness, small irreversible witnesses; explicit prior exclusions credited.
@@ -14,7 +16,7 @@
 
 - [Weighted directed-cycle two-state growth optimum](Dynamical-Systems/Monmarche-Schreiber-Strickler-TwoState-Weighted-Directed-Cycle-Growth-20261228/README.md): sufficient support condition, arbitrarily small contrast, periodic and quenched attained interior maxima; no full irreversible classification.
 
-- [Full planar unconstrained Hosoya NP-hardness](Computational-Geometry/Bowers-McCoy-Nasrawt-Pawlak-Unconstrained-Euclidean-Hosoya-20261228/README.md), source §4; polynomial rational reduction, no length constraint or NP membership claim.
+- [Full planar unconstrained Hosoya NP-hardness](Computational-Geometry/Bowers-McCoy-Nasrawt-Pawlak-Unconstrained-Euclidean-Hosoya-20261228/README.md), source §4; polynomial rational reduction, no length constraint or NP membership claim. [Actual Lean finite octagon and threshold gap](Computational-Geometry/Bowers-McCoy-Nasrawt-Pawlak-Unconstrained-Euclidean-Hosoya-20261228/Lean/README.md) (21 theorem statements, full complexity proof prose).
 
 - [Full binary linear-code weight-distribution weak CLT](Coding-Theory/Linial-Mosheiff-Samorodnitsky-Random-Linear-Code-Weight-CLT-20261228/README.md): Linial–Mosheiff §6.2 fixed-proportional distribution and finite-shell covariance, sharp variance escape; [all fixed prime-power alphabets](Coding-Theory/Linial-Mosheiff-Samorodnitsky-Random-Linear-Code-Weight-CLT-20261228/All-Prime-Power-Alphabets.md) with three phases; [affine-coset and quenched empirical all-moment theorem](Coding-Theory/Linial-Mosheiff-Samorodnitsky-Random-Linear-Code-Weight-CLT-20261228/Affine-Cosets-Quenched-Empirical-Law.md). [All-rate Poisson–Gaussian independence](Coding-Theory/Linial-Mosheiff-Samorodnitsky-Random-Linear-Code-Weight-CLT-20261228/All-Rate-Mean-Boundaries-Poisson-Gaussian.md) and [Cumulative Hamming balls](Coding-Theory/Linial-Mosheiff-Samorodnitsky-Random-Linear-Code-Weight-CLT-20261228/Cumulative-Hamming-Ball-Laws.md) and [Manuscript](Coding-Theory/Linial-Mosheiff-Samorodnitsky-Random-Linear-Code-Weight-CLT-20261228/Code-Weight-CLT.pdf). Two independent audits, external priority provisional.
 
