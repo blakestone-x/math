@@ -85,3 +85,8 @@ The parent direct source-ID registry gates WRS fulltext 1505.03178 zero, Diderot
 ## Exact Lean proof of the central nonlinear estimate
 
    [36 Lean declarations prove the entire actual finite positive-path Bregman coercivity inequality I₀/(1458N²)≤R](Analysis/Maas-Matthes-QDD-Boundary-Improvement-and-Spectral-Gap-Obstruction-20261228/MeshCoercivity-Lean/README.md), independently replayed; this is the load-bearing nonlinear step, not the weighted dynamics/transfer.
+
+
+## Actual weighted one-dimensional finite-volume Lean theorem
+
+   [38 additional Lean statements prove the actual normalized one-dimensional finite-volume weighted CDI and source rate](Analysis/Maas-Matthes-QDD-Boundary-Improvement-and-Spectral-Gap-Obstruction-20261228/WeightedCDI-Lean/README.md), including cell-average curvature, exact Bregman shift/coalescence and differential Fisher identity for every mesh. 74 combined declarations independently replayed; arbitrary-dimensional product and flow transfer remain prose.
