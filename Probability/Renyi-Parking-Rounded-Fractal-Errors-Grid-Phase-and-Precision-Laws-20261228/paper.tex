@@ -1,0 +1,1726 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,tikz,fancyhdr,enumitem}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{183350}
+\definecolor{sea}{HTML}{006E68}
+\definecolor{rust}{HTML}{A3421B}
+\hypersetup{colorlinks,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Reading a rounded street},pdfauthor={Blake Stone research repository}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}Reading a rounded street}\rhead{\small\color{ink}Grid phases and recovery}\cfoot{\thepage}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=*}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}
+\newcommand{\TV}{\mathrm{TV}}\newcommand{\Law}{\mathcal L}
+\newcommand{\Exp}{\operatorname{Exp}}\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\ind}{\mathbf 1}\newcommand{\dd}{\,d}\newcommand{\ph}{\Phi}
+\newcommand{\R}{\mathbb R}\newcommand{\eps}{\varepsilon}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\allowdisplaybreaks[2]\raggedbottom
+
+\newcommand{\Aff}{\operatorname{Aff}}
+\newcommand{\ddim}{\operatorname{dim}}
+\newcommand{\Sc}{\mathcal S}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\bk}{\mathcal B}
+\newcommand{\Normal}{\mathcal N}
+\newcommand{\G}{\mathcal G}
+\newcommand{\smax}{M}
+\newcommand{\pr}{\mathsf P}
+\newcommand{\bcrit}{B_*}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\sffamily\bfseries\color{sea} PROBABILITY \quad / \quad RESEARCH MANUSCRIPT \hfill 28 DECEMBER 2026}
+\par\bigskip
+\noindent{\Huge\bfseries\color{ink}Reading a rounded street\par}
+\medskip
+\noindent{\Large\color{ink}A heat equation for optimal history recovery\par}
+\bigskip
+\noindent
+A street fills with cars in random order. The only evidence left is a
+photograph. The camera shifts each position by an independent error
+and then rounds to a common grid. We are given the cars in their true
+spatial order. Consider two questions.
+\begin{itemize}
+\item How much does each additional guess improve the chance of naming
+the last car?
+\item How well can we recover the joint law of \emph{all} late
+arrival times that we would predict from a perfect photograph?
+\end{itemize}
+The two answers determine a normalized curve from zero to one. In a critical
+regime that curve is exactly the remaining fraction of a quadratic
+quantity under heat flow in the plane.
+
+\begin{center}
+\input{heatplot.tex}
+\end{center}
+
+\noindent
+Let $D_j$ be the improvement from adding a $j$th name. Let $\G$ be
+the gain in log Hellinger affinity over an empty report for times
+later than a fixed scaled time $\tau>0$. At one end of the transition
+$\sum D_j^2$ is negligible compared with $\G$. At the other end,
+\[
+ \boxed{\displaystyle \G\sim\frac{\pi}{2\tau^2}\sum_{j\ge1}D_j^2 .}
+\]
+In between, a Laguerre expansion recovers the whole leading history
+coefficient from the limiting list increments. The heat equation comes
+from ordering a Poisson process. The cars never move after parking.
+
+\medskip\noindent
+We derive the transition for errors with independent binary digits in
+a separated base. We also find a second list transition at exponentially
+coarser precision in a resonant example, and a cube-root law for
+the number of fractional pixel shifts. In one fixed bounded error
+law, adding a single pixel per car length changes the success exponent
+from $1$ to $4/7$ (Section~\ref{sec:one}). Section~\ref{sec:tag}
+gives a converse. With observed offsets, the decay exponent of optimal
+recovery determines the correlation dimension of the offsets.
+
+\medskip\noindent{\small\color{sea}
+Research proofs for review. Finite Lean results, experiments and
+literature comparisons have separate scopes. The graph illustrates
+two explicit profiles of the general theorem.}
+\newpage
+\section{The two decisions}\label{sec:decisions}
+
+On $[0,L]$, unit cars attempt to park at the points of a Poisson
+process of intensity $dx\,dt$ on $[0,L-1]\times(0,\infty)$. Accept
+a car if it fits without interior overlap. At saturation let $X_i$
+be the starts in increasing order. We observe their count and
+\begin{equation}\label{eq:camera}
+ Y_i=\left\lfloor\frac{X_i+dE_i-o}{h}\right\rfloor,\qquad
+ E_i=\sum_{k\ge1}B^{-k}\xi_{ik},\qquad B>3 ,
+\end{equation}
+where the bits are iid Bernoulli$(p)$, $0<p<1$, independent of parking.
+The observer knows the parameters including the origin $o$, and
+keeps the labels even when the shifts reorder the reports.
+Write
+\[
+ A=e^{-2\gamma}L,\quad \lambda=Ad,\quad\eta=Ah,\quad
+ \theta=\{1/h\},\qquad \lambda/\eta=aB^n,
+\]
+where $\gamma$ is Euler's constant. One may take $1\le a<B$.
+In limiting arguments we also allow any $a$ bounded above and away
+from zero. The fractional part of a car length in pixels is $\theta$.
+The phase of the first position in a local triple is a different
+variable. An arbitrary common shift of the grid is allowed.
+
+The scaled rate of a car is $A$ times the sum of the free gaps
+on its two sides. We use the late-opening Poisson experiment of
+\cite{Exact,Blur,Fractal}. The new kernel and the comparison with
+the full photograph are derived in Sections~\ref{sec:tent}
+and~\ref{sec:street}. Until the street comparison all theorems
+about scores refer to the Poisson model. Throughout this paper
+$x\ll y$ and $y\gg x$ for positive scales mean $x/y\to0$.
+
+\paragraph{Poisson clocks.}
+True rates have intensity $dr$ on $(0,\infty)$. Each point has
+an independent continuous identifier, a mark $y$ drawn from a channel depending on $r$,
+and a clock with density $r e^{-rt}$ in units of $A$. The clocks
+are independent of the marks conditionally on the rates. All draws
+are independent across points. Only the marks with these ancillary labels are observed.
+Write $\mu$ for their intensity and $\pi_y$ for the rate posterior,
+so $\int\pi_y(dr)\mu(dy)=dr$. We assume a standard Borel mark space
+and $\sigma$-finite intensity. The random largest time is unique and
+has distribution $e^{-1/t}$ for $t>0$. By Poisson insertion the winning
+rate has density
+\begin{equation}\label{eq:w}
+ w(r)=\int_0^\infty r e^{-rt-1/t}\,dt .
+\end{equation}
+It is bounded by one and has all polynomial moments, by integration
+or the bound $w(r)\le 2 e^{-\sqrt{2r}}$.
+
+\paragraph{Lists.}
+Write $\Sc_K$ for the greatest probability that at most $K$ proposed
+labels include the winner and $D_j=\Sc_j-\Sc_{j-1}$, $\Sc_0=0$.
+For brevity use $\pi_y(f)=\int f\,d\pi_y$. With
+$\varphi_i(t)=\pi_{y_i}(e^{-rt})$ and
+$\psi_i(t)=\pi_{y_i}(r e^{-rt})$ the conditional winning probabilities
+are
+\begin{equation}\label{eq:win}
+ U_i=\int_0^\infty\psi_i(t)\prod_{j\ne i}(1-\varphi_j(t))\,dt .
+\end{equation}
+Take the $K$ largest. In decreasing order $D_j=\E U_{(j)}$.
+Indeed conditional on the marks, the posterior rates are independent
+by Poisson marking. The nonnegative scores sum to one almost surely.
+
+\paragraph{Histories.}
+A clock is reported empty at time at most $\tau$, and otherwise keeps
+its time. The reference $P$ is the law of all these clocks given
+the true rates. On the street it is the conditional time law given
+the entire perfect layout, with physical cutoff $A\tau$.
+Let $\Ac$ be the largest mean affinity $\E\int\sqrt{dP\,dQ}$ over
+all distributions $Q$ supplied using the observation. Define the gain
+\begin{equation}\label{eq:gain}
+ \G=\log\Ac+(2-2\log2)/\tau .
+\end{equation}
+The second term subtracts the log score of always predicting empty in
+the Poisson model. For one mark write
+\[
+ C_y=\pi_y(\sqrt{1-e^{-\tau r}}),\quad
+ Z_y(t)=\pi_y(\sqrt r\,e^{-rt/2}),\quad
+ H_y=(C_y^2+\int_\tau^\infty Z_y(t)^2\,dt)^{1/2}.
+\]
+The optimal law at that label has mass $C_y^2/H_y^2$ at empty and
+density $Z_y^2/H_y^2$ otherwise. This is the normalized square of
+the conditional mean square root of the target density, by
+Cauchy--Schwarz. Use its product over the labels. Thus
+\begin{equation}\label{eq:localgain}
+ \G=\int (H_y-C_y)\,\mu(dy),\qquad
+ 0\le H_y-C_y\le 2\pi_y(e^{-\tau r/2})^2 .
+\end{equation}
+Indeed norms factor on finite products and the Poisson product
+formula gives the integral after taking logarithms. The empty action
+has $\int (1-C_y)d\mu=(2-2\log2)/\tau$. This finiteness allows
+exhaustion by finite windows, using projection for the upper bound
+and empty completions for the lower. The inequality follows from
+$\|Z_y\|_2\le\pi_y(e^{-\tau r/2})$ and
+$C_y\ge1-\pi_y(e^{-\tau r/2})$, by rationalization when the last
+posterior expectation is at most $1/2$ and the triangle inequality
+otherwise.
+
+
+\section{An identity for general observation channels}\label{sec:heat}
+
+Consider a sequence of channels such that $\pi_y$ has a density
+$g(r,y)$ in $r$. Take $v(y)\ge0$ and $I=\int v^2\,d\mu\in(0,\infty)$,
+all depending on the sequence index. Assume for almost every fixed $r>0$
+\begin{equation}\label{eq:flat}
+ \|g(r,\cdot)-v\|_{L^2(\mu)}=o(\sqrt I),\qquad
+ \|g(r,\cdot)\|_{L^2(\mu)}\le C(1+r)^C\sqrt I
+\end{equation}
+with the latter bound uniform. Thus the posterior is nearly constant
+across bounded rates in a mean-square sense. Usually $v=g(0,\cdot)$
+by right continuity. Let $V$ be the decreasing rearrangement of
+$v$ relative to $\mu$, characterized up to null sets by
+$|\{x>0:V(x)>t\}|=\mu(v>t)$ for $t>0$.
+
+\begin{thm}[Recovery identity]\label{th:heat}
+Under \eqref{eq:flat}, $I\to0$. With $P_j(t)=e^{-t}t^j/j!$,
+\begin{align}
+ \G&\sim \frac{\pi}{2\tau^2}\,I,\label{eq:hist}\\
+ \sum_{j\ge0}\left(D_{j+1}-\int_0^\infty V(t)P_j(t)\,dt\right)^2
+    &=o(I).\label{eq:ranks}
+\end{align}
+For $F(x)=V(|x|^2)$ on $\R^2$ and the ordinary Laplacian $\Delta$,
+\begin{equation}\label{eq:heat}
+ \frac{\pi\sum_{j\ge1} D_j^2}{2\tau^2\G}
+ =\frac{\langle F,e^{\Delta/4}F\rangle}{\langle F,F\rangle}+o(1).
+\end{equation}
+\end{thm}
+
+\begin{proof}
+For fixed $R$, $v_R=\pi_y((0,R])/R$ differs from $v$ in norm by
+$o(\sqrt I)$ by dominated convergence and Minkowski's inequality.
+Since $v_R\le1/R$ and $\int v_R\,d\mu=1$, letting $R$ grow proves
+$I\to0$. For every $\epsilon>0$ choose $1/R<\epsilon/2$.
+The same comparison gives $\int_{v>\epsilon}v^2\,d\mu=o(I)$.
+
+Integrate \eqref{eq:flat} against any fixed function $f$ with
+$\int|f(r)|(1+r)^Cdr<\infty$. This gives
+$\|\pi_\cdot(f)-v\int f(r)\,dr\|_2=o(\sqrt I)$.
+In particular $b_y=\pi_y(e^{-\tau r/2})$ satisfies
+$\int_{b>\epsilon}b^2d\mu=o(I)$ for each $\epsilon>0$.
+For $b\le\epsilon<1/2$, rationalizing $H-C$ gives
+$(1/2+O(\epsilon))\|Z\|_2^2$. Moreover
+\[
+ I^{-1}\int Z_y(t)^2\mu(dy)\to
+       \left(\int_0^\infty\sqrt r\, e^{-rt/2}dr\right)^2
+       =2\pi t^{-3}.
+\]
+The left side is bounded by $C_\tau t^{-3}$ for $t\ge\tau$ from
+\eqref{eq:flat}. Integrate in $t$, use \eqref{eq:localgain} for
+large $b$ and let $\epsilon$ decrease to zero. This proves \eqref{eq:hist}.
+
+Insert a mark $y$ into the independent Poisson competition and let
+$W(t)$ be the product in \eqref{eq:win} over all competitors.
+By the Poisson product formula,
+\[
+ \E W(t)=e^{-1/t},\qquad
+ \operatorname{Var}W(t)=e^{-2/t}(e^{J(t)}-1)
+           \le e^{-1/t}J(t),\quad
+ J(t)=\int\varphi_y(t)^2d\mu\le 1/t .
+\]
+Also $J(t)\le C I t^{-2}(1+1/t)^C$ by \eqref{eq:flat},
+and $\psi_y(t)\le C\varphi_y(t/2)/t$. Campbell's formula and
+Minkowski, first integrating in $t$, now give
+\begin{equation}\label{eq:camp}
+ \left(\E\sum_i |U_i-\pi_{y_i}(w)|^2\right)^{1/2}
+ \le C\int_0^\infty e^{-1/(2t)}
+       \sqrt{J(t)J(t/2)}\,\frac{dt}{t}=O(I).
+\end{equation}
+No independence of the scores is needed. As $\int w=1$,
+replacing $\pi_{y_i}(w)$ by $v(y_i)$ costs $o(\sqrt I)$ in this
+same norm. Sorting nonnegative sequences contracts $\ell^2$ by the
+rearrangement inequality and truncation. Thus the mean ordered
+scores are within $o(\sqrt I)$ of those of a Poisson cloud of weights
+$v(y_i)$. In law its decreasing list is $V(T_j)$ at the successive
+unit Poisson epochs $T_j$, padding with zeros if necessary. Integrating
+their gamma densities proves \eqref{eq:ranks}. Jensen gives
+$\sum_{j\ge0}(\int V P_j)^2\le\int V^2=I$.
+
+The squared norm of this last transform is
+\[
+ \int_0^\infty\!\!\int_0^\infty V(s)V(t)
+ e^{-(s+t)}I_0(2\sqrt{st})\,ds\,dt,\qquad
+ I_0(2\sqrt{st})=\sum_{j\ge0}\frac{(st)^j}{(j!)^2}.
+\]
+In polar coordinates the same kernel comes from angular averaging
+$\pi^{-1}\exp(-|x-y|^2)$, the planar heat kernel at time $1/4$.
+Indeed the squared radii are $s,t$ and the angular average of
+$\exp(2\sqrt{st}\cos\alpha)$ is $I_0(2\sqrt{st})$ by expansion.
+Thus the display equals $\langle F,e^{\Delta/4}F\rangle/\pi$,
+where $\|F\|_2^2=\pi I$. This proves \eqref{eq:heat}.
+\end{proof}
+
+\subsection{A transition and an inverse formula}
+
+Suppose there are scales $\eta,N>0$ with $\eta\to\infty$ and
+\[
+ c_n=\eta/N,\qquad Q_n(t)=\eta V(c_n t)\ \longrightarrow\ Q(t)
+     \quad\text{in }L^2(0,\infty),\qquad 0<\|Q\|_2<\infty.
+\]
+In particular $I=\|Q_n\|_2^2/(\eta N)$. For $c>0$ define
+\[
+ d_j(c)=\int_0^\infty Q(t)P_j(ct)\,dt,\quad j=0,1,\ldots,\qquad
+ f(x)=Q(|x|^2).
+\]
+
+\begin{cor}[Heat profile and recovery from lists]\label{cor:heat}
+If $c_n\to c$ in the extended positive half-line then
+\begin{align}
+ \eta N\G&\to\frac{\pi}{2\tau^2}\|Q\|_2^2,\label{eq:gainlimit}\\
+ \frac{\pi\sum_{j\ge1}D_j^2}{2\tau^2\G}
+ &\to R_Q(c)=\frac{\langle f,e^{\Delta/(4c)}f\rangle}{\|f\|_2^2}.
+ \label{eq:profile}
+\end{align}
+The continuous endpoint values are $0,1$ at $0,\infty$ respectively.
+For fixed $Q$, $R_Q$ is strictly increasing and, in the variable
+$1/c$, completely monotone. For $0<c<\infty$,
+\begin{align}
+ (ND_{j+1})_{j\ge0}&\to(d_j(c))_{j\ge0}\quad\text{in }\ell^2,\qquad
+ R_Q(c)=\frac{c\sum_{j\ge0}d_j(c)^2}{\|Q\|_2^2},\label{eq:d}\\
+ \|Q\|_2^2&=
+ 2c\sum_{k=0}^\infty
+ \left[\sum_{j=0}^k \binom{k}{j}(-2)^j d_j(c)\right]^2 .
+ \label{eq:inverse}
+\end{align}
+Thus at a single finite positive ratio the complete limiting list curve
+determines the history coefficient. At $c=\infty$ no inversion is
+needed. More precisely, if $K/c_n\to x\in(0,\infty)$ there,
+\begin{equation}\label{eq:macro}
+ N\Sc_K\to \int_0^x Q(t)\,dt .
+\end{equation}
+\end{cor}
+
+\begin{proof}
+Scale squared radius by $c_n$ in \eqref{eq:heat}. Heat evolution
+contracts $L^2$, so one can replace $Q_n$ by $Q$. In unitary Fourier
+coordinates $R_Q(c)$ is the average of $e^{-|\xi|^2/(4c)}$ under
+the probability density $|\widehat f|^2/\|f\|_2^2$. This proves all
+profile assertions, including strictness since the origin has zero
+area. For $c_n\to c>0$ finite, the gamma transform is continuous in
+$\ell^2$ by its contraction after dilation and continuity of dilation
+in $L^2$. This proves \eqref{eq:d}. For \eqref{eq:inverse} expand
+$Q$ in the orthonormal basis
+$\sqrt{2c}e^{-ct} L_k(2ct)$, with
+$L_k(z)=\sum_{j=0}^k \binom{k}{j}(-z)^j/j!$.
+Orthogonality follows from the Laguerre Rodrigues formula by
+integration by parts. Completeness follows since orthogonality to all
+the basis functions makes every derivative of the Laplace transform
+at $c$ vanish. Analyticity and uniqueness then give zero.
+Parseval proves the formula. In particular it refers to exact
+\emph{limiting} increments. Its alternating binomial sums can greatly
+amplify measurement errors.
+
+For \eqref{eq:macro}, the total error from \eqref{eq:ranks} after
+multiplication by $N$ is $o(\sqrt{K/c_n})$. The remaining expression
+is the integral of $Q_n(t)$ against
+$\PP(\Pois(c_n t)<K)$, converging in $L^2$ as a test function to
+$\ind_{t<x}$. Indeed its integral is $K/c_n$ and it is between zero
+and one, with the claimed pointwise limit off $x$.
+\end{proof}
+
+\paragraph{Why the profile may vary.}
+For $Q(t)=e^{-t}$, the increments $d_j=c^j/(1+c)^{j+1}$ give
+$R_Q=2c/(1+2c)$. For $Q=\ind_{[0,1]}$, they are
+$\PP(X>j)/c$ for $X$ Poisson of mean $c$. Thus
+$R_Q=\E\min(X,X')/c$ with $X'$ an independent copy.
+Both examples are possible in an actual Poisson observation channel.
+More generally, for any nonzero decreasing nonnegative $Q\in L^2$,
+take bounded truncations $Q_n$ on finite intervals with
+$Q_n\to Q$ in $L^2$, $\sup Q_n=o(\eta)$,
+$\int Q_n\le N/2$ where $\eta,N\to\infty$. Output a tag $t$ with
+density
+\[
+ Q_n(t)N^{-1}\ind_{\{0<r\le \eta/Q_n(t)\}}
+\]
+where $Q_n(t)>0$. Otherwise output only the bin of $r$ of width
+$M=(1+\eta N)^2$, with the first bin starting at zero. On the tag
+part $\mu=c_n\,dt$ and $g=(Q_n/\eta)\ind_{r\le\eta/Q_n}$.
+The remaining bins have masses at least $M/2$ each and contribute
+at most $2/M$ to the squared norm at any $r$. Take $v=Q_n/\eta$
+on tags and zero elsewhere. This proves \eqref{eq:flat} and realizes
+the prescribed profile. The heat representation is universal under
+the assumptions, while no single scalar curve fits every sensor.
+
+
+\paragraph{Limitations of the inverse.}
+The supplementary note \texttt{heat.md} proves that any finite
+number of limiting increments, even with the total mass fixed,
+can coexist with arbitrarily large history coefficient. It also
+constructs two smooth decreasing profiles with the same norm and
+the same heat ratio at every precision, yet different first increments
+at every precision. At the critical camera profiles below it sharpens
+the low-ratio end to
+$R_Q(c)\sim d_*^2 c\log^2(1/c)/\|Q\|_2^2$ and proves
+$\int_0^x Q(t)dt\sim d_*\log x$. Thus even integrability of the
+limiting weights would be too strong an assumption.
+
+\section{The rounded sensor and its two scales}\label{sec:tent}
+
+Use pixel units $s=r/\eta$. The two free lengths are
+$s(V_0,1-V_0)$ for a fresh uniform split $V_0$. In the Poisson
+experiment the first start of a triple has uniform phase modulo the
+pixel. Adding its own error preserves this uniform phase independently
+of the error triple. Take the two successive bin differences less
+$\lfloor1/h\rfloor$ each. For any pair $x$ of real increments, the
+probability that the two integer increments are $i\in\mathbb Z^2$ is
+\begin{equation}\label{eq:tent}
+ W(i-x),\qquad W(y)=(1-\max\{|y_1|,|y_2|,|y_1+y_2|\})_+ .
+\end{equation}
+Indeed the common phase lies in the intersection of three unit
+intervals starting at $0,y_1,y_1+y_2$. The maximum in \eqref{eq:tent}
+is the diameter of these starts. The hat $W$ integrates to one and
+its integer translates sum to one. It is also the density of the two
+differences of three independent uniform variables on $[0,1]$.
+
+The gap errors use iid difference digits
+$Z=(\xi_0-\xi_-,\xi_+-\xi_0)$. Write $q_0=p(1-p)$.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Digit $z$ & Probability $p_z$ per digit\\\midrule
+$(0,0)$ & $1-3q_0$\\
+$(0,1),(1,-1),(-1,0)$ & $q_0(1-p)$\\
+$(1,0),(-1,1),(0,-1)$ & $q_0p$\\\bottomrule
+\end{tabular}
+\end{center}
+Let $H$ and $\sigma^2>0$ be the mean and variance of $-\log p_Z$.
+Set $B_*=\exp H$, $\delta=\log B-H$. Let $D^0=\sum_{k\ge1} B^{-k}Z'_k$
+be a fresh copy of the infinite difference noise. Read the $n$ digits
+above it from fine to coarse as $b=(Z_1,\ldots,Z_n)$, independently.
+Use
+\begin{align*}
+ P_b&=\prod_{j=1}^n p_{Z_j},&
+ T_b&=\theta(1,1)+a\sum_{j=1}^n B^{j-1}Z_j,\\
+ u(v,s)&=\E W(v-aD^0-s(V_0,1-V_0)),&
+ p_i(s)&=\sum_b P_b u(i-T_b,s).
+\end{align*}
+The actual difference shifts in pixels have the law of
+$T_b-\theta(1,1)+aD^0$. Thus the one-point experiment has
+\begin{equation}\label{eq:site}
+ m_i=\int_0^\infty p_i(s)\,ds,\qquad
+ \mu_i=\eta m_i,\quad g(r,i)=\frac{p_i(r/\eta)}{\eta m_i},\qquad
+ z_i=\frac{p_i(0)}{m_i}.
+\end{equation}
+Zero masses are dropped. The integer part of $T_b$ can be removed in
+sums by reindexing. Its fractional part in the \emph{two}-torus
+usually cannot.
+
+\subsection{The walk window}
+
+In this section and the next, $p$ is fixed, $B_*>3$, $n\to\infty$,
+$B=B_n\to B_*$ and $a=a_n\to a_0\in(0,\infty)$ unless specified.
+Use either line of the table, with $\phi,\Phi$ the normal density
+and CDF.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Regime & $N$ & $d_*$\\\midrule
+$\delta\sqrt n/\sigma\to\kappa\in\R$ & $\sqrt n$ &
+$2(\phi(\kappa)+\kappa\Phi(\kappa))/\sigma$\\
+$\delta\downarrow0,\ \delta\sqrt n\to+\infty$ & $1/\delta$ & $2/\sigma^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The second line describes approach from the informative side.
+For prefixes $b_{1:j}$ set
+\[
+ S_j=-\log P_{b_{1:j}}-j\log B,\qquad M_n=\max_{0\le j\le n} S_j,
+ \qquad S_0=0.
+\]
+The drift is $-\delta$. The following theorem gives the pixel
+transition at the entropy boundary.
+
+\begin{thm}[List budgets and precision]\label{th:pixel}
+Assume $\eta$ stays bounded below by a positive constant.
+\begin{enumerate}
+\item For $U=\log(KN/\eta)\to\infty$ with $U=o(N)$,
+\begin{equation}\label{eq:small}
+ \boxed{\displaystyle \Sc_K\sim d_*\,\frac{\log(KN/\eta)}{N}.}
+\end{equation}
+In particular the leading one-name equivalent for bounded pixels
+at criticality is $(\log n)/(\sigma\sqrt{2\pi n})$.
+\item In the critical window, if $\log(K/\eta)/(\sigma\sqrt n)\to x$,
+then
+\[
+ \Sc_K\to\Phi(x+\kappa)-e^{-2\kappa x}\Phi(\kappa-x),\qquad x\ge0 .
+\]
+In the second regime if $2\delta\log(K/\eta)/\sigma^2\to x$ the
+limit is $1-e^{-x}$ for $x\ge0$. Both limits are zero at negative
+$x$ and extend by continuity to infinite endpoints.
+\item For $\eta\to\infty$, \eqref{eq:flat} holds with $v(i)=z_i/\eta$.
+On any subsequence admitting the conditional phase limits below, let
+$Q_n$ be the decreasing rearrangement of the positive $z_i$ with
+masses $N m_i$. Then $Q_n\to Q$ in $L^2$ for a bounded nonzero
+profile. All of Corollary~\ref{cor:heat} holds with $c_n=\eta/N$.
+If $p=1/2$ there is convergence on the entire sequence for arbitrary
+grid alignments $\theta_n$.
+\end{enumerate}
+\end{thm}
+
+Thus when the pixel width in scaled units reaches $K N$, the small-list
+logarithm gives way to the Poisson ranks in \eqref{eq:d} or the
+cumulative integral in \eqref{eq:macro}. The history sees the
+second moment of the same measure. The profile $Q$ is held fixed
+when varying $c$ in the monotonicity assertion. In particular the
+head-to-pixel calibration $a$ must be accounted for.
+
+
+\subsection{Proof of Theorem~\ref{th:pixel}}
+
+The accompanying \emph{When each pixel hides many last openings}
+(\texttt{coarse-pixels.md}, henceforth Note C) supplies the detailed
+estimates, with $\eta\ge1$. For a fixed smaller lower bound on
+$\eta$, replace the upper signal cutoff $j+1$ in pixel units in
+its Section 4 by $(j+1)/\min(1,\inf\eta)$. This only changes
+constants. We give the argument here to exhibit the limiting profile.
+
+\paragraph{Survival input.}
+We use Lemma 4 and the maximum limits of \cite{Fractal}. Let $h_0(l)$
+be the expected position at first strict crossing of $l\ge0$ by the
+centered walk, i.e.\ at $B_*$. It lies between $l$ and $l+C$.
+A regular ceiling $l>0$ avoids the countably many centered prefix
+heights. For those ceilings
+\[
+ N\PP(M_n\le l)\to d_*h_0(l),\qquad
+ \Law(b\mid M_n\le l)\to\PP^l
+\]
+on finite prefixes. The multiplier on centered prefixes of length $j$
+is $\ind_{\{M_j^0\le l\}}h_0(l-S_j^0)/h_0(l)$, with superscript
+zero denoting centering. Uniformly, $\PP(M_n\le l)\le C(1+l)/N$,
+with equivalent $d_*l/N$ as $l\to\infty$, $l=o(N)$. Also
+\[
+ N\E\left[\ind_{\{M_n\le l\}}\sum_{j=0}^n e^{S_j-l}\right]
+ \le C(1+l)\quad(l=o(N)).
+\]
+For fixed regular $l$ the contribution from $j>m$ tends to zero
+as $n\to\infty$ then $m\to\infty$.
+
+\paragraph{A local denominator.}
+Insert a word $b$ and pixel signal $s$. For $v=i-T_b$ write
+\[
+ A_b(v,t)=p_i(t)/P_b,\qquad
+ L_b(v)=m_i/P_b=\int_0^\infty u(v,t)\,dt+
+                     \sum_{j=1}^n Q_j(v).
+\]
+Here $Q_j$ sums all competing words whose largest differing
+index is $j$, using their integrated likelihoods divided by $P_b$.
+For real $v$ use the same translations $v+T_b-T_{b'}$ in the
+likelihood of a competitor $b'$. Each layer depends only on
+the first $j$ letters of $b$. Separation and the bounded tail
+give $O((1+s)^2)$ possibilities in either direction between
+compatible words and marks, with $|v|\le C(1+s)$.
+For $j>C_1(1+\log(1+s))$ we have
+\begin{equation}\label{eq:layer}
+ c e^{S_j}\ind_{\{Z_j=(1,0)\ \mathrm{or}\ (0,1)\}}
+     \le Q_j(v)\le C e^{S_j}.
+\end{equation}
+Indeed a positive signal compensating the change has size
+comparable with $B^j$, by separation. The signal density in the
+quadrant is $1/(x_1+x_2)$ under $dt\,dV_0$. For the displayed
+digits one can change to $(0,-1)$ or $(-1,0)$ respectively, moving
+strictly into the quadrant for every continuation. Sum the alternatives
+using cancellation of their common coarse suffix. Likewise
+$A_b(v,t)\le C(1+s+t)^C$, since all contributing changes have
+$j\le C(1+\log(1+s+t))$. The Lipschitz bound gives
+$L_b(v)\ge u(v,s)^2/2$.
+
+
+Conditional on the probability rows, each upward step has an
+independent chance $1/3$ of being favorable as in \eqref{eq:layer}.
+For all large $n$ each nonzero letter gives a positive increment bounded away
+from zero because $B_*\le 2^{11/4}<27/4$ and the nonzero masses are at most $4/27$.
+The entropy bound follows by equalizing the nonzero masses at fixed
+zero mass $\ge1/4$. Missing all favorable steps in the last $x$
+units climbed before a maximum costs at most $Ce^{-cx}$ by bounded
+step size, allowing $O(1+\log(1+s))$ initial levels to be ignored.
+Also any zero beyond the initial cutoff plus one affords a two-digit
+improvement in both coordinates. At the zero decrease one coordinate,
+at the next finer digit decrease the other, choosing the latter
+where the actual digit exceeds $-1$. Thus on bounded $v$ a zero
+after a fixed initial stretch gives $L_b(v)\ge c>0$ by using the
+first such zero. The chance of having none is exponentially small.
+
+\paragraph{Lists.}
+For an insertion in true rate band $[j,j+1)$, $j\ge0$, write
+$b_{ij}=\pi_i([j,j+1))$. The numerator bound and missed favorable
+steps show
+\[
+ \PP(\eta b_{ij}\ge e^{-x}/(1+j)^2\mid\mathrm{rows},r)
+ \le\min(1,C\exp[-c(M_n-x-C'\log(j+2))]).
+\]
+For $x\ge0$, averaging in unit bands gives
+$C(1+x+\log(j+2))/N$. At fixed $j$ and $1\ll x\ll N$ the
+upper bound improves to $(d_*+o(1))x/N$ by cutting at
+$x+\sqrt x+C'\log(j+2)$. Take $x=(1+\eps)U$.
+The total probability for selected labels below the thresholds,
+in their true bands, is at most $C K e^{-x}/\eta$ by posterior
+conditioning. For the rest integrate the insertion bound against $w$.
+Conversely take labels with $\eta\pi_i((0,R])\ge e^{-x}$,
+$x=(1-\eps)U$, $R>1$ fixed. Their expected count is at most
+$C_R\eta e^x(1+x)/N=o(K)$ by disintegration and the same bound.
+Conditioning on an inserted winner and its time only thins the other
+labels. On $M_n\le x-\sqrt x$ the insertion passes this test
+with conditional probability tending to one, uniformly for $r\le R$.
+Indeed with probability $1-O_R(b_0)$ its own $u$ is at least $b_0$,
+by counting marks, yielding a positive divided numerator after
+multiplication by $\eta$. The occupation bound makes
+$L_b=o_{\PP}(e^x)$ conditionally. Send $b_0,\eps$ to zero and $R$ to
+infinity. This proves \eqref{eq:small}. For the larger windows,
+$-\log(\eta\pi_i((0,R]))=M_n+o_{\PP}(N)$ on these insertions,
+by the same bounds on $L_b$ and the maximum versus exponential sum
+comparison of \cite{Fractal}, Section 5.3. Use thresholds with
+$x=\log(K/\eta)\pm\eps N$ and the walk maximum limits.
+See Note C, Section 4 for details.
+
+
+\paragraph{Limit measure.}
+Take a common subsequence on which finite prefixes and $T_b$ modulo
+one have joint limits under each $M_n\le l$ for an increasing
+unbounded sequence of regular ceilings. Compactness suffices.
+Denote the limits by $\E^{l,T}$ in expectations. At limiting
+parameters use $A_\infty,L_\infty$ on these infinite paths.
+For bounded $v,t$ the first expression is local and the latter
+converges by \eqref{eq:layer} and exponential occupation.
+Write $z(v)=A_\infty(v,0)/L_\infty(v)$ when $u(v,0)>0$.
+For continuous $F$ compactly supported in $(0,\infty)$,
+\begin{equation}\label{eq:nu}
+ \nu(F)=\lim_{l\to\infty}d_*h_0(l)\E^{l,T}
+    \sum_{i:\,u(v,0)>0} u(v,0)\frac{F(z(v))}{z(v)},
+       \qquad v=i-T .
+\end{equation}
+In fact $\nu_n=N\sum_{i:z_i>0}m_i\delta_{z_i}$ converges vaguely
+to $\nu$, with convergence of second moments. To see this, use
+$m_i z_i=p_i(0)$ to insert a word in $\nu_n(F)$. Under a fixed
+ceiling the finite-layer approximation is continuous after
+reindexing, with negligible small $u(v,0)$ by its prefactor.
+The conditional layer tail vanishes by occupation.
+
+Here are the bounds justifying removal of the ceiling and control
+of the moments. Define $J_n(s)=\sum_i p_i(s)^2/m_i$. Cauchy over
+the compatible words at a given mark yields
+\begin{equation}\label{eq:J}
+ J_n(s)\le C(1+s)^2\E_b
+    \sum_{i:u(v,s)>0}\frac{u(v,s)^2}{L_b(v)}
+ \le \frac{C(1+s)^C}{N},\quad v=i-T_b .
+\end{equation}
+Each summand is bounded by two and by a constant times the exponential
+of minus the best available favorable height. Averaging over letters
+within rows, the whole sum is at most $C(1+s)^C e^{-cM_n}$.
+Restriction to $M_n>l$ therefore saves an extra
+$C(1+l)e^{-cl}$ in \eqref{eq:J}, also for the square of the
+restricted likelihood. By Cauchy this controls its cross term with
+the full likelihood as well. This proves the required ceiling control.
+At small $z$ within a fixed ceiling, $F(z)/z=z$ for the second
+moment. Large $z$ outside a fixed compact upper bound require words
+with no zero after the initial stretch, costing $O(N e^{-cn})$
+by the bound two. The limiting second moment is finite and strictly
+positive by the positive weights for each inserted word, since
+$\sum_i u(i-T,0)=1$.
+
+Now $Q$ is the decreasing rearrangement with tail measure $\nu$.
+Convergence of tail masses at continuity levels gives convergence
+of their generalized inverses almost everywhere by monotonicity.
+Convergence of the squared norms then gives $L^2$ convergence
+(apply dominated convergence to $\min(Q_n,Q)^2$).
+For fixed true $r$ and growing $\eta$,
+\[
+ N\sum_i\frac{(p_i(r/\eta)-p_i(0))^2}{m_i}\to0 .
+\]
+Indeed above any ceiling apply the preceding restricted bound twice.
+Below it the bounded number of compatible words and marks, the
+positive denominator from the first zero and Lipschitz continuity
+give $O_l((r/\eta)^2)$ apart from $O(N e^{-cn})$.
+Together with \eqref{eq:J} and $I=J_n(0)/\eta$ this proves
+\eqref{eq:flat}. For details see Note C, Sections 3, 5 and 6.
+The phase argument below finishes the theorem.
+
+When $1\ll\eta\ll N$ we can sharpen the zero endpoint of the heat
+profile to $\sum_j D_j^2\sim D_1^2$. Indeed each fixed $D_j$, $j>1$,
+is $o(D_1)$ by \eqref{eq:small}. The upper threshold bound with
+$x=2\log(jN/\eta)$ gives
+$D_j/D_1\le\Sc_j/(j D_1)\le C(1+\log j)/j$, square summable.
+
+
+\subsection{The bounded-pixel history coefficient}
+
+Suppose $\eta\to\eta_0\in(0,\infty)$ along the same subsequence.
+For a probability distribution $\pi$ on positive rates, use the
+single-site definitions of Section~\ref{sec:decisions} and put
+\[
+ D(\pi)=\frac{H_\pi-C_\pi}{\pi(e^{-\tau r/2})},
+ \qquad \pi_v(dr)=\frac{A_\infty(v,r/\eta_0)}{\eta_0 L_\infty(v)}\,dr .
+\]
+Only terms of positive insertion likelihood are used. Then
+\begin{equation}\label{eq:fixedhist}
+ N\G\to\lim_{l\to\infty}d_* h_0(l)\E^{l,T}
+ \int_0^\infty e^{-\tau r/2}\!
+  \sum_{i} u(i-T,r/\eta_0)D(\pi_{i-T})\,dr\ \in (0,\infty).
+\end{equation}
+To prove this, insert the factor $\pi_i(e^{-\tau r/2})$ in
+\eqref{eq:localgain} and disintegrate to get the exact finite version
+with $N\E_b$ and $r/\eta$. The posterior densities under a fixed
+ceiling converge with truncation of denominator layers as before.
+The tails in posterior total variation are controlled by the same
+layers since they are integrated likelihoods, and fixed layers have
+bounded rate support. At fixed insertion $r$, restrict first to
+$u\ge\epsilon$ to bound the denominator below. Then $D$ is
+continuous under posterior total variation, by the bounded norm
+of each square-root clock law, and $0<D\le2$ by
+\eqref{eq:localgain}. This removes the restriction and permits
+integration on the ceiling. Outside it use the sharper
+\[
+ D(\pi_i)\le 2\pi_i(e^{-\tau r/2})
+      \le C(1+s)^C/L_b(v)
+\]
+at inserted pixel signal $s$, from the polynomial numerator bound.
+Taking the minimum with two and using the favorable-height argument
+of \eqref{eq:J} gives $O((1+l)e^{-cl})$ for the omitted integral
+after scaling. Positivity follows already at one ceiling.
+This also explains why for finite $\eta_0$ replacing the posterior
+everywhere by its density at zero would be unjustified.
+
+\section{The arithmetic of the grid}\label{sec:arith}
+
+The two-coordinate phase must be analyzed \emph{under survival}.
+The complete proof is in the companion \emph{The limiting phase
+after quantization} (\texttt{phase.md}, Note P). Write
+$\|x\|_{\mathbb T}$ for distance to the nearest integer. If
+\[
+ \sum_{j=0}^{n-1}\|m a B^j\|_{\mathbb T}^2\longrightarrow\infty
+ \qquad\text{for every positive integer }m,
+\]
+then $T$ is independent uniform on the two-torus, even jointly
+with the limiting prefixes under each regular ceiling. This holds
+for every approach if $B_*$ is not Pisot or
+$a_0\notin\mathbb Q(B_*)$. A Pisot number is a real algebraic
+integer greater than one whose other conjugates all have modulus
+less than one. The arithmetic input is classical \cite{Pisot}.
+
+
+For example at $p=1/2$ one only needs the following argument.
+For any fixed $m$, $\|ma_0 B_*^j\|_{\mathbb T}$ stays bounded
+away from zero along an infinite subsequence. Otherwise, taking
+$j=4k$ and $4k+1$ would make both $ma_0$ and $ma_0B_*$ rational.
+Indeed a number whose multiples by successive powers of $2048$ approach
+integers must eventually have zero signed error since small enough
+errors just multiply by $2048$. But $B_*=2^{11/4}$ is irrational.
+For any nonzero character choose two of the six nonzero digits whose
+difference pairs to a nonzero integer with the character, taking $m$
+to be its absolute value. Conditional on the zero/nonzero pattern,
+every nonzero step is uniform on the six choices. Its Fourier modulus
+at the indicated indices is bounded strictly below one. Any finite
+set of these indices beyond a tested prefix still contracts for
+all large $n$. Under $\PP^l$ infinitely many of them are nonzero
+almost surely, since $S_j^0\to-\infty$ by occupation and the next
+nonzero probability is then bounded below by the $h_0$ ratios.
+Conditional Borel--Cantelli gives the assertion. Taking larger finite
+sets annihilates the character even against bounded prefix tests.
+This proves full convergence in Theorem~\ref{th:pixel}.
+
+For fixed Pisot $B=B_*$ and fixed $a\in\mathbb Q(B)$ let $q$ be
+the least positive integer for which $qa B^j$ approaches integers.
+With $r_j$ the corresponding signed distances and $\theta$ fixed,
+the limiting phase is
+\[
+ \theta(1,1)+U_q+q^{-1}\sum_{j\ge0}r_j Z^*_{j+1}\pmod1,
+\]
+where $U_q$ is independent uniform on the $q$ by $q$ grid and
+$Z^*$ has law $\PP^l$. The $r_j$ decay exponentially. For integer
+base and rational multiplier, $q$ is the largest factor of the
+reduced denominator coprime to $B$. In particular a coprime
+denominator gives $r_j=0$ for all $j$.
+
+For small changes of calibration there are additional possibilities.
+For instance if $a_n B_n^n-a B^n\to u_0$ and
+$B^n\log(B_n/B)\to v_0$ at such an exceptional point, add an
+independent
+\[
+ \sum_{k\ge1}(u_0-a k v_0)B^{-k}Z'_k
+\]
+to the preceding phase. Note P proves these statements by replacing
+late digits under survival, and treats fixed-base subsequences and
+the size of exceptional parameter sets. Within a single probability
+row a character can be constant at a noninteger argument. Thus simply
+taking a product of unconditional contractions under survival would
+leave a gap. Nor does a change of phase law by itself prove a change
+of optimal score. Section~\ref{sec:grid} proves such a change in a
+separate regime.
+
+
+\section{A second transition in the far tail}\label{sec:rare}
+
+When $\eta/(KN)\to\infty$ the list seeks the largest possible
+weights. An $L^2$ limit alone does not control them. Write
+$Q_*=\sup\operatorname{supp}\nu$. For independent uniform limiting
+phase at each ceiling, or fixed integer $a,B=B_*$ and fixed
+$\theta$, Note C, Section 8 proves
+\[
+ \eta\Sc_K/K\to Q_*
+ \qquad\text{if }\log(\eta/K)=o(n).
+\]
+The following example shows why the growth qualification matters.
+
+\begin{thm}[Rare words]\label{th:rare}
+Take $B=B_*=6$, $a=4$, $\theta=0$ and a bias $p\in(1/4,1/3)$
+with $H=\log6$ (numerically $p\simeq0.33233637$). Put
+\[
+ Q_{\rm bare}=\max_{i\in\mathbb Z^2:\,u(i,0)>0}
+       \frac{u(i,0)}{\int_0^\infty u(i,s)\,ds},
+ \qquad \beta_n=\frac{\eta n [p(1-p)]^n}{K}.
+\]
+There is a locally finite measure $\mathcal R$ on
+$(Q_*,Q_{\rm bare}]$ with $0<Q_*<Q_{\rm bare}$.
+For $\eta/(K\sqrt n)\to\infty$ and $\beta_n\to\beta\in[0,\infty]$,
+\[
+ \frac{\eta\Sc_K}{K}\to C_k(\beta)=Q_*+
+ \int_{Q_*}^{Q_{\rm bare}}
+ f_k\big(\beta\,\mathcal R((t,Q_{\rm bare}])\big)\,dt ,
+\]
+where $K\to k$, $f_k(x)=\E\min(k,\Pois(kx))/k$ for finite $k$,
+$f_\infty(x)=\min(1,x)$, and $f_k(+\infty)=1$. The limits at zero
+and infinity are $Q_*$ and $Q_{\rm bare}$. All intermediate
+values at positive finite $\beta$ are strictly between them.
+For $\alpha=-\log(1-p)/\log(6(1-p))$ there is a positive,
+continuous, nonconstant one-periodic function $\Psi_k$ with
+\[
+ Q_{\rm bare}-C_k(\beta)=\beta^{-1/\alpha}
+  \left[\Psi_k\left(\log_{1/(1-p)}\beta\right)+o(1)\right]
+  \quad (\beta\to\infty).
+\]
+This last assertion concerns the limiting profile, an iterated limit.
+\end{thm}
+
+\paragraph{Proof and mechanism.}
+We give the main steps with the full counting and oscillation proofs
+in Note C, Sections 8--10, equations (11)--(21). The existence of $p$
+follows by evaluating $H$ at the endpoints. At zero rate every mark
+has a unique generating word and one of seven integer offsets in the
+closed unit hexagon. The tail has radius at most $4/5$ and distinct
+heads are separated by at least $12/5$. Each local offset has positive
+likelihood. Thus append operations on the coarse end can only
+decrease a weight by adding denominator layers. In this setting
+$\eta\pi_i(w)=z_i+o(1)$ uniformly. For the seven offsets use
+the positive local denominator and Lipschitz continuity, and for all
+other marks the true pixel signal must be at least $1/5$.
+By \eqref{eq:camp} the scaled expected top-$K$ error from ranking
+by $\pi_i(w)$ is $O(1/(N\sqrt K))$.
+
+
+A path of positive limiting weight under a fixed ceiling has
+infinitely many zeros. The first zero after the initial digit
+necessarily adds a uniformly positive denominator layer by the
+two-letter improvement, giving $Q_*<Q_{\rm bare}$. Conversely,
+a weight above $Q_*+\epsilon$ can have zeros only at bounded
+indices. Otherwise compactness gives a limiting path with finite
+denominator and infinitely many zeros. Summing the positive-step
+stretches back from those zeros gives finite exponential occupation.
+Such a path can be approximated by prescribing a long prefix under
+a high enough ceiling and keeping the future exponential sum bounded
+in its own units, with positive probability. Its weight would
+therefore be in the closure of the ordinary support.
+
+The two minimal letters $(-1,0),(0,-1)$ add nothing and have
+combined probability $q_0$. Above bounded indices a high word can
+use only these and $(-1,1),(1,-1)$ since the walk is then climbing.
+A change at $(-1,1)$ must preserve an entire preceding run of
+first coordinates $-1$ to avoid overshooting. This row also has
+probability $q_0$. With the opposite orientation use the second
+coordinate. Decompose at the last nonminimal symbol and the start
+of its row. The row and the remaining minimal tail have identical
+probability per letter, so the free location of the last nonminimal
+symbol supplies a factor $n$. The competing denominator constraint
+forces a long initial minimal string in each late row, giving
+summable bounds for its start index. The normalized measure
+$(nq_0^n)^{-1}\sum m_i\delta_{z_i}$ above $Q_*$ converges to
+$\mathcal R$ of Note C (14). Poisson counting and integration over
+thresholds give the displayed optimal law.
+
+Finally, after $m$ initial minimal letters in the dominant row,
+the distance to the bare optimum shrinks on scale $[6(1-p)]^{-m}$
+against probability $(1-p)^m$. Its rescaled coefficient contains
+a random series supported on a set of dimension $s<1$ given by
+$(6p)^{-s}+(6(1-p))^{-s}=1$, by separation of the two branches
+(Note C, Section 10.3). Singularity forces a nonconstant periodic
+factor in the measure tail. In logarithmic coordinates the
+optimization integrates the inverse tail with a kernel whose Fourier
+multipliers have no zeros, so the oscillation survives. This is
+proved in Note C, Section 10.4, including the growing-list case.
+Meanwhile \eqref{eq:gainlimit} is unchanged throughout this
+exponential window. A whole-history score and a fixed list can
+therefore respond to different populations of words.
+
+
+\section{A cube-root transition for readable digits}\label{sec:grid}
+
+We now move away from the walk window. Consider a setting where
+all large error digits can effectively be identified, and their only
+lasting effect is to shift the pixel phases. Start with an ideal
+experiment. At each point an independent uniform phase pair on
+$\{0,\ldots,q-1\}^2/q$ is added to $\theta(1,1)$ and is observed.
+No tail remains. Subtracting those known offsets from the integer
+reports, the corrected mark $y$ is on
+$\Lambda_t=((\mathbb Z-t)/q)^2$, $t=\{q\theta\}$, with probability
+\[
+ q^{-2}K_s(y),\qquad K_s(y)=\E W(y-s(V_0,1-V_0)).
+\]
+The mark recovers its own offset modulo one. Under independent
+continuous uniform phases the corresponding density is $K_s(y)$,
+the same channel as for independent uniform position errors.
+The discrete version interpolates between aligned pixels and that
+continuous sensor.
+
+Here $\eta\to\infty$, $q$ is any positive integer, and we seek
+$\Sc_1$, writing $S=\Sc_1$. Set
+\[
+ \rho=\eta/q^3,\quad \ell=1-\{2t\},\quad
+ u_j=(j+\ell)/q,\quad d_j=\eta u_j^2/(2q),\qquad
+ G(x)=\frac{1-e^{-x}}x,\quad G(0)=1 .
+\]
+The $d_j$ in this section are cell counts, unrelated to \eqref{eq:d}.
+
+\begin{thm}[Fractional shifts]\label{th:q}
+The following laws hold for the optimal rule using both increments.
+\begin{enumerate}
+\item If $\rho$ stays bounded, uniformly over $t$,
+\begin{equation}\label{eq:cube}
+ S=\sum_{j\ge0}\frac{u_j}{q}
+            \exp\left(-\sum_{k<j}d_k\right)G(d_j)
+            +o(\eta^{-2/3}).
+\end{equation}
+For $\rho\to0$ this is equivalent to
+$6^{2/3}\Gamma(2/3)/(3\eta^{2/3})$.
+\item If $\rho\to\infty$ and $t$ is fixed, then
+$S\sim 2q/(\eta\ell)$. In this regime
+\[
+ \sup_{0\le t<1} S\sim
+ \frac{1}{\sqrt{\eta q}}\max_{x>0}\frac{2(1-e^{-x^2/2})}{x}.
+\]
+The constant is $0.902512\ldots$. A sequence is asymptotically
+optimal exactly when $\ell\sqrt\rho\to x_*=1.58520\ldots$,
+the unique positive root of $e^{x^2/2}=1+x^2$.
+\item Fix $q\ge2$ and $\eta^{-1}\ll V\ll\eta^{-1/2}$.
+Two phases have identical conditional laws of the corrected
+outer span at every rate. Yet their optimal scores satisfy
+\begin{align}
+ S(1/2-qV)&\sim 2V/q,\nonumber\\
+ S(1-qV)&=\frac{2V}{q}\left[1+(1-1/q)
+ G\left(\frac{\eta(q-1)V^2}{q^2}\log(1/V)\right)+o(1)\right].
+ \label{eq:two}
+\end{align}
+In particular for $\eta V^2\log(1/V)\to0$ the advantage tends
+to $2-1/q$ as a ratio.
+\end{enumerate}
+\end{thm}
+
+
+\subsection{Likelihood ratios and the first span layer}
+
+Write $P_y=W(y)$, $m_y=\int_0^\infty K_s(y)\,ds$ and
+$R_y=P_y/m_y$ with zero used when $P_y=0$. Let $C_y$ here denote
+independent counts of means $\eta m_y/q^2$ and set
+\[
+ S^\circ=\frac1\eta \E\max_{y:C_y>0} R_y .
+\]
+We shall use the uniform bound
+\begin{equation}\label{eq:proxy}
+ |S-S^\circ|\le C/\eta .
+\end{equation}
+Indeed $m_y\ge K_s(y)^2/2$ by Lipschitz continuity, and at most
+$C q^2(1+s)^2$ marks occur at $s$. Thus $\|g(r,\cdot)\|_2^2\le
+C(1+r)^2/\eta$ for $\eta\ge1$. The proof of \eqref{eq:camp}
+uses only this upper bound, giving $O(1/\eta)$ expected maximum
+error. The further expected sum of absolute errors in replacing
+$\pi_y(w)$ by $R_y/\eta$ is at most
+\[
+ \int_0^\infty w(r)\sum_{y\in\Lambda_t}
+       q^{-2}|K_{r/\eta}(y)-K_0(y)|\,dr=O(1/\eta)
+\]
+by Lipschitz continuity for $r\le\eta$ and the tail of $w$.
+
+The span variable $U=1+y_1+y_2$ has possible positive values $u_j$.
+Its probability at $u$ is $q^{-1}(1-|u-1-s|)_+$, since the
+two outer fractional shifts have a uniform difference modulo one.
+Equivalently, for fixed sum the sum of $W$ along a line of
+unit-spaced first coordinates is the one-dimensional tent on the
+sum. This follows by ignoring the middle interval when summing
+the common-phase lengths. Averaging the $q$ possibilities gives
+the stated probability. Thus for $u\le1$ the zero-signal mass
+is $u/q$ and the count mean is $\eta u^2/(2q)$. Ranking the
+span-only proxy on these layers gives the corresponding terms in
+\eqref{eq:cube}. Other positive-likelihood layers $u>1$ have
+bounded ratio, contributing $O(1/\eta)$.
+
+For $P_y>0$ put $h_y=\min(1,1+y_1,1+y_2,U)$.
+Every decreasing argument of the minimum defining $W$ after a
+signal of size $s$ has initial value at least $h_y$ and slope
+at least $-1$. Hence
+\[
+ K_s(y)\ge P_y(1-s/h_y)_+,\qquad R_y\le 2/h_y .
+\]
+For $y_1,y_2\le0$ we have $K_s(y)=(U-s)_+$ and $R_y=2/U$.
+For a mixed cell $y=(V-1,b)$ with $0<V<1$ and $0<b\le1-V$,
+integration over the first gap $x\in[0,s]$ gives, for $0<s<V+b$,
+\begin{align}
+ K_s(y)&=\frac{V^2-(V-s)_+^2-(s-b)_+^2}{2s},\nonumber\\
+ m_y&=\tfrac12\left[V^2(1+\log(1+b/V))+bV-b^2\log(1+V/b)\right].
+ \label{eq:mixed}
+\end{align}
+Indeed integrate $\min(V-x,V+b-s)_+$ and divide by $s$.
+The kernel vanishes for $s\ge V+b$.
+
+
+For $b\ge V$, even allowing $b>1-V$ with $P_y>0$,
+\begin{equation}\label{eq:logside}
+ m_y\ge cV^2(1+\log(b/V)),\qquad
+ R_y\le C/[V(1+\log(b/V))].
+\end{equation}
+On $V\le s\le b$ the first-gap integrand is $(V-x)_+$,
+and for $V/2\le s\le V$, $x\le V/4$ it is at least $V/4$.
+Use $P_y\le V$.
+
+The first layer $U=u_0$ attains the maximum ratio $2/u_0$.
+When $t<1/2$ it has $q$ nonpositive-coordinate cells and every
+mixed cell has $V\ge(1-t)/q\ge u_0$. When $t\ge1/2$ it has
+$q-1$ such cells and two mixed cells with $V=b=u_0/2$.
+These have $m_y=V^2$ and $P_y=V$. Other mixed cells with this
+smallest $V$ have $V\le b\le1-V$, so $m_y$ is at least as large
+by the integrand for \eqref{eq:mixed}. All remaining mixed cells
+have $V\ge u_0$. Positive-coordinate cells have $h_y=1$.
+This proves maximality including the case $q=1$.
+
+\subsection{Proof in the transition and dense regions}
+
+Write $\epsilon=\eta^{-1/3}$, so $q\epsilon$ is bounded below.
+A subset of marks contributes at most its zero-signal mass to
+$S^\circ$, or its maximum ratio divided by $\eta$. We show that
+mixed cells do not affect the leading term. For $V\ge M\epsilon$
+the latter bound gives $2\epsilon^2/M$. Of the rest, those with
+$V<d\epsilon$ cost at most $C d(d+1/(q\epsilon))\epsilon^2$
+by summing their masses, while $b<d$ costs
+$O_M((d+1/q)\epsilon^2)$. On
+$d\epsilon\le V<M\epsilon$, $b\ge d$, \eqref{eq:logside}
+gives $R_y=o(1/\epsilon)$ for fixed $d,M$. Take $d\downarrow0$,
+$M\to\infty$. Cells with both coordinates nonnegative cost
+$O(1/\eta)$.
+
+It remains to count nonpositive-coordinate cells with
+$U\le M\epsilon$. Those above the cutoff cost at most
+$2\epsilon^2/M$. Each retained layer has
+$q+O(q M\epsilon+1)$ such cells. Coupling to exactly $q$ cells
+per layer costs at most the zero-rate mass of the difference,
+$O_M(\epsilon^3)$. With $q$ cells the first occupied layer wins,
+giving \eqref{eq:cube}, since even the formal infinite extension
+past the cutoff costs at most $2\epsilon^2/M$.
+For $\rho\to0$, divide by $\epsilon^2$ and use
+$u_j/\epsilon$ as a Riemann variable with mesh $\rho^{1/3}$.
+The cumulative mean tends to $x^3/6$ and the integral is
+$\int_0^\infty x e^{-x^3/6}\,dx$. At any strictly positive finite
+limit of $\rho$, substitution gives a positive limiting series for
+each limiting $\ell\in[0,1]$, with $G(0)=1$.
+
+
+\begin{center}
+\input{cubeplot.tex}
+\end{center}
+\noindent{\small The leading scaled success from \eqref{eq:cube}.
+Decreasing $\rho$ fills in the fractional shifts. The left and right
+endpoints coincide since a zero-width layer has zero mass.}
+
+\subsection{Proof in the sparse region and near a phase boundary}
+
+Let $\rho\to\infty$. At fixed $t$ the first layer is occupied with
+probability tending to one. Its maximality and \eqref{eq:proxy}
+prove the equivalent when $q\to\infty$. For bounded $q$ take a
+constant subsequence. Only a fixed finite set of marks occurs for
+$s\le1$. The chance of a winner outside this set is bounded by the
+tail of $w$ past $\eta$. Within the set, omit impossible marks.
+With exponentially high probability each count is at least a
+positive constant times $\eta$. By symmetry the entries of each
+score vector agree within a mark. Thus the maximum discrepancy
+between $U_i$ and $\pi_i(w)$ on the set is bounded by the
+$\ell^2$ discrepancy divided by a constant times $\sqrt\eta$,
+apart from exponentially small expectation. Equation~\eqref{eq:camp}
+now gives $o(1/\eta)$ and pointwise
+$\eta\pi_i(w)\to R_i$ by integration against $w$.
+
+For optimization put $x=\ell\sqrt\rho$. The first layer alone
+gives exactly
+\[
+ \frac{2(1-e^{-x^2/2})}{x\sqrt{\eta q}}
+\]
+in the proxy. This also bounds the leading term from above as
+follows. If $x\to\infty$ even the maximal ratio gives
+$o((\eta q)^{-1/2})$. Otherwise $\ell\to0$ and we can take
+$t$ approaching $1/2$ or $1$ from below. Outside the first layer
+all relevant ratios are $O(q)$ except possibly for mixed cells
+with $t\to1$ and $V=(1-t)/q=u_0/2$. Since
+$(q/\eta)\sqrt{\eta q}=1/\sqrt\rho$, the $O(q)$ ratios
+are negligible. The exceptional mixed cells have
+$b=V+k/q$, $1\le k\le q-1$, in either orientation. Their total
+zero-signal mass is $2(q-1)V/q^2$, negligible on this scale if
+$x\to0$. For $x$ bounded away from zero, $b/V\ge 2/\ell$,
+so \eqref{eq:logside} makes them negligible too. The proxy error
+is smaller still. Maximizing the continuous function of $x$
+proves the necessary and sufficient tuning rule.
+
+
+For \eqref{eq:two} both phases have $\ell=2qV$, so the span law
+above agrees exactly. The first layer has $d_0=2\eta V^2/q=o(1)$
+and gives $(2V/q)(1+o(1))$. All errors of order $q/\eta$ are
+now $o(V)$ at fixed $q$. For the second phase alone, each of the
+$2(q-1)$ extra cells has
+$m_y\sim(V^2/2)\log(1/V)$ by \eqref{eq:mixed}.
+Their ratios are asymptotically equal. Conditional on no first-layer
+mark, their contribution to the proxy is their total zero-rate mass
+times $G$ of their total count mean, up to $o(V)$, by independence
+of the counts. This gives \eqref{eq:two} for all three limits of
+$\eta V^2\log(1/V)$, including infinity. The proof of
+Theorem~\ref{th:q} is complete.
+
+\subsection{Realizing the grid by the original digit camera}
+
+Let $B$ be an integer, $B\ge 14$, $a$ rational of reduced
+denominator $q$ coprime to $B$, with fixed $0<p<1$.
+Suppose $\eta\ge1$, $a/(B-1)\le1$, and $a\ge C(1+R/\eta)$,
+where $R\ge1$. The one-name scores in the original Poisson
+digit camera and the ideal grid differ by at most
+\begin{equation}\label{eq:reveal}
+ C\left[(R+\eta)(a/B+q e^{-c n/q^2})+
+     \frac{\eta(1+R/\eta)^2}{a}+e^{-c\sqrt R}\right].
+\end{equation}
+Constants may depend on $p$.
+
+\begin{proof}
+Give every label its true finite head as extra information.
+After subtracting it only the phase pair and the fine tail
+matter. For any nontrivial character modulo $q$ at least one
+of the independent bit coefficients in a step is nonzero
+modulo $q$, since $B$ and the reduced numerator are units.
+Its modulus is at most $e^{-c/q^2}$. Parseval and Cauchy give
+$Cq e^{-cn/q^2}$ total variation error for uniformity of the
+phase. The remaining head information is ancillary given phase.
+Deleting the tail costs $O(a/B)$ in mark variation per point
+by Lipschitz continuity and bounded overlap of tent translates,
+uniformly in the signal and phase.
+
+Keep only corrected marks of sup norm at most $R/\eta+3$.
+All points of rate at most $R$ are included and no rate above
+$C(R+\eta)$ is included. Replacing the target by the last retained
+clock costs at most $\int_R^\infty w(r)dr\le Ce^{-c\sqrt R}$.
+The discarded process is independent of this new decision.
+We can therefore couple the two experiments on the deterministic
+rate window for the stated first term. This step does not tell
+the observer which rates fall below $R$.
+
+
+For the reverse comparison try every admissible finite head and
+apply the same corrected-mark cutoff. A false match first differing
+at the largest changed index $j$ requires the true pair of pixel
+gaps to be in a square of side $C(1+R/\eta)$ at sup distance
+at least $c a B^{j-1}$ from the origin by separation.
+There are at most $7^j$ such alternatives per true head.
+The gap intensity is $\eta\,dx_1dx_2/(x_1+x_2)$ on the positive
+quadrant, so the expected number of false matches is bounded by
+\[
+ \frac{C\eta(1+R/\eta)^2}{a}
+       \sum_{j=1}^n\frac{7^j}{B^{j-1}}.
+\]
+The sum is bounded. Unless such a match occurs one reproduces
+the entire retained observation with heads disclosed. On ambiguity
+use any fixed convention. This proves \eqref{eq:reveal}.
+\end{proof}
+
+Take $R$ a sufficiently large multiple of $(\log\eta)^2$,
+$a\gg\eta^2$, $B\gg a\eta^2$ and $n$ large enough for
+\eqref{eq:reveal} to be $o(1/\eta)$. These sufficient separations
+are deliberately generous. They allow an experiment in which
+the street and displacement law are held identical for two cameras.
+Let $E\to\infty$, $q=\lceil E^{1/2}\rceil$, $M=\lceil E^3\rceil$,
+$B$ sufficiently large and coprime to $q$, and take reciprocal
+pixel widths
+\[
+ k_1=qMJ,\qquad k_2=(qM+1)J,\qquad
+ d=B^n/(qJ),\qquad A=E k_1
+\]
+with a common arbitrary large positive integer $J$. The respective
+multipliers are $M$ and $M+1/q$, both car lengths in pixels are
+integers and the scaled widths are equivalent to $E$. Thus
+\begin{equation}\label{eq:pair}
+ S^{(1)}\sim 2/E,\qquad
+ S^{(2)}\sim 6^{2/3}\Gamma(2/3)/(3 E^{2/3}).
+\end{equation}
+Increasing $M$ and then $B,n,J$ makes the relative change of
+resolution as small as prescribed. The two grids need not be
+nested. This example varies the base and the displacement law
+along the sequence, always keeping them common within a pair.
+
+
+\section{Transfer to a finite photograph}\label{sec:street}
+
+Write $\Sc_K^L,\G^L$ for the street values using all of
+\eqref{eq:camera} and the normalization in \eqref{eq:gain}.
+No local restriction is imposed on the estimator.
+\begin{thm}[Street comparison]\label{th:street}
+For sufficiently large $L$ put
+$\Delta_L=(1+\lambda+\eta)^2(1+\log L)^{10}/L$.
+Then
+\[
+ \sup_{K\ge1}|\Sc_K^L-\Sc_K|\le C\Delta_L,\qquad
+ |\G^L-\G|\le C_\tau\sqrt{\Delta_L}.
+\]
+The constants are uniform over the error digits and grid origin.
+\end{thm}
+\begin{proof}
+We give the changes to the local comparison, Lemma 3 and the
+growing-window argument of \cite{Blur}. Their geometric estimates
+and peak replacement are used here as prior results. Use a window
+$H'=C(1+\lambda+\eta)(1+\log L)^2$. If it exceeds
+$\sqrt L/(1+\log L)^3$ the conclusions are trivial after adjusting
+constants. The empty prediction gives a uniform lower bound for
+mean affinity as explained below. Conditional on the layout, the
+marginal time of each label is
+stochastically dominated by the exponential clock of its local rate
+\cite{Exact,Blur}. In the remaining range the bin left endpoints approximate
+true starts within $H'/(100A)$, since $0\le E_i\le1/(B-1)$.
+Select interior centers with scaled outer-span estimate at most $H'$,
+using these endpoints less two car lengths. This includes true
+rates up to $H'/2$ and excludes rates above $2H'$.
+
+There are two assertions in the local comparison.
+\begin{enumerate}
+\item The measured multiset at selected centers is within
+$O((H')^2(1+\log L)^6/L)$ in total variation of the corresponding
+restricted Poisson process. Indeed the proof in \cite{Blur} counts
+active intervals at $60\log L$, uses the uniform split and assigns
+independent marks per car, shared on overlaps. Its local pair bounds
+use only the selection envelope. In the stationary first moment,
+conditional on a triple of errors, translate the left anchor by
+its error before taking the phase. The two partial bins still cost
+$O(h H'/A)$, uniformly in the shift. The remaining phase average
+is exactly \eqref{eq:tent}. This step uses no independent-phase
+assumption on different cars of the street.
+\item Given the full photograph, the true rates and clocks at the
+selected labels admit the product posterior and independent-clock
+replacement with the same error in mean total variation. The proof
+of \cite{Blur} first drops nearby pairs, wall cases, early centers
+and poor exterior margins, and replaces the time density at selected
+peaks. Up to the stated error this makes their clocks independent
+given the true layout. Revealing exterior positions and times then
+leaves the reference triple density proportional to
+$dx_-\,dx_0\,dx_+/(x+y)$, where $x,y$ denote the two positive
+gaps. The logarithmic oscillation cut in that proof uses only the
+local position envelope. In particular it is uniform in the volume
+compatible with the observation.
+
+
+For our combined sensor, integrate the errors with their original
+product law. For fixed errors change variables to the left
+\emph{displaced} start in its measured bin, $s=(x+y)/h$ and
+$V_0=x/(x+y)$. The weighted volume element becomes
+$h^2\,dU\,ds\,dV_0$, where $U$ runs through the unit interval.
+The next two bin conditions cut out exactly \eqref{eq:tent}.
+Consequently the averaged posterior is \eqref{eq:site}, independent
+of the absolute first bin and the exterior revelation. This
+calculation applies to singular error laws by translation of the
+Lebesgue variables before integration. Forget the exterior data by
+convexity of total variation.
+\end{enumerate}
+In the argument above the error is $O(\Delta_L)$.
+The growing-window argument in \cite{Blur} replaces the winner by
+the last selected center at this cost, using time $1/(5\log L)$,
+the wall bound $O(H'/L)$ and domination above rate $H'/2$.
+The same bounds with fixed $\tau$ allow all unselected times to
+be set to empty in mean total variation. The winner argument uses
+only an error probability, so applies uniformly to any list length.
+
+For histories first apply peak replacement \emph{given the layout}
+to the target on the selected centers. A mean total variation
+error $O(\Delta_L)$ changes the mean affinity against any action by
+$O(\sqrt{\Delta_L})$ by the square-root inequality and Jensen.
+For this new target the preceding posterior comparison and multiset
+comparison cost only $O(\Delta_L)$ since the payoff is bounded.
+Projection and completion by empties handle the omitted coordinates.
+Finally even reporting all empty has mean affinity tending to
+$\exp(-(2-2\log2)/\tau)>0$ on the street by the true-rate
+window result of \cite{Blur}, independent of the sensor. This permits
+taking logarithms and also handles the trivial range.
+\end{proof}
+
+For instance, $\lambda+\eta=L^{o(1)}$ suffices to transfer the
+critical list equivalents, the history coefficients and the rare-word
+window above. The squared list norms differ by $O(\Delta_L)$ since
+individual increments differ by at most $2C\Delta_L$ and the two
+sequences each sum to one. This transfers the heat ratio too.
+For \eqref{eq:pair}, once $E,M,B,n,q$ have been chosen, $J$ can
+be increased without changing either Poisson experiment to make
+all comparison errors negligible. For general growth we assert
+relative equivalents only when the error is little-oh of the
+quantity under study.
+
+
+\section{One extra pixel per car}\label{sec:one}
+
+Can one keep a \emph{single fixed bounded noise law} and change
+the reciprocal resolution by just one? Yes. The error itself then
+becomes the residual phase of the second camera. Its dimension
+controls a new exponent. This section uses a nonstationary sequence
+of digit weights, distinct from the single-base model in
+\eqref{eq:camera}.
+
+\begin{thm}[Consecutive resolutions]\label{th:one}
+For an integer $b\ge8$, fix the displacement law defined by
+\[
+ b_i=b^{i+\sum_{l\ge1:\,4^l<i}2^l},\qquad
+ E=\sum_{i\ge1}\xi_i/b_i,\qquad
+ \xi_i\ \text{iid fair bits}.
+\]
+Use $d=1$ in car lengths. The support has Hausdorff dimension
+$D=\log2/\log b$. Fix $z>0$ and let $h'\to\infty$ through integers.
+Set
+\[
+ n=4^{h'},\qquad j=2\cdot4^{\lfloor h'/3\rfloor},\qquad
+ \eta=z\,2^j b_j^2,\qquad M=\lceil\eta^3\rceil,\quad
+ k=M b_n,\quad L=e^{2\gamma}\eta k .
+\]
+Observe exactly the same displaced starts at $k$ or $k+1$ pixels
+per unit car. Denote their optimal street values by subscripts
+$-$ and $+$ respectively. For one guess and any fixed $\tau>0$,
+\begin{align}
+ S_-&\sim 2/\eta,\qquad
+ S_+\sim\frac{C_b(z)}{2^j b_j}=\eta^{-(1+D)/(2+D)+o(1)},
+                 \label{eq:one}\\
+ \eta\G_-&\to\pi/\tau^2,\qquad
+ \eta\G_+\to\pi J_b/(2\tau^2),\qquad 2<J_b<\infty .
+ \label{eq:onehist}
+\end{align}
+In particular the success exponent at $b=8$ changes from $1$ to
+$4/7$. The relative change of resolution is $L^{-1+o(1)}$.
+
+To specify $C_b$, let $Z$ be the difference of two independent
+ordinary fair base-$b$ series with digits zero and one. Put
+\begin{align}
+ \zeta &=\sum_{l\in\mathbb Z}2^{-l-1}
+                   \Law\big(b^{-l}(1+Z)\big),\nonumber\\
+ F(x)&=\tfrac12\int_{(0,x)}v^2\,\zeta(dv),\qquad
+ C_b(z)=\int_0^\infty x e^{-z F(x)}\,\zeta(dx).
+ \label{eq:oneC}
+\end{align}
+Then $z^{(1+D)/(2+D)}C_b(z)$ is positive, continuous and
+nonconstant with multiplicative period $2b^2$.
+\end{thm}
+
+\begin{proof}
+The digits have gaps of relative size bounded below because
+$b_{i+1}/b_i\ge b$. Thus depth-$i$ cylinders are separated by
+$c/b_i$, have diameter at most $C/b_i$ and masses $2^{-i}$.
+Since $\log b_i=(i+o(i))\log b$, the covers give the dimension
+upper bound. For $1/b_{i+1}<r\le1/b_i$, an interval of length $r$
+meets boundedly many depth-$i$ cylinders, giving mass at most
+$C2^{-i}\le C_\epsilon r^{D-\epsilon}$ for every $0<\epsilon<D$.
+This proves the lower bound.
+
+
+\paragraph{What is observable.}
+Write $H=\sum_{i\le n}\xi_i/b_i$. First reveal $H$ for every car,
+subtract $kH$ (always integral) from its bin report, and retain
+$H$ as a tag. For reciprocal width $k'=k$ or $k+1$ the remaining
+displacement in pixels equals
+\[
+ (k'-k)H+k'(E-H),\qquad
+ k'|E-H|\le C M b^{-2^{h'}} .
+\]
+The second term is smaller than every power of $\eta^{-1}$
+since $\log\eta=O(j)=o(2^{h'})$. The first is in $[0,1/7]$.
+The tagged correction is now a bounded sensor in \emph{pixels}.
+The proof of Theorem~\ref{th:street} applies with residual
+envelope $2$ pixels and independent per-car tags. Indeed the
+stationary first moment samples the three tags independently.
+Conditional on the tags, the three residual error measures in the
+Lebesgue translation calculation merely use their respective
+conditional laws. The multiset proof keeps the tags as extra mark
+coordinates and the product posterior uses them. The only
+dependence on the three tags in the resulting likelihood is
+through their two differences.
+
+Take window $H'=C(1+\eta)(1+\log L)^2$ as in that proof.
+All four comparison errors, for either task and either camera,
+are smaller than every power of $\eta^{-1}$ since
+$\log L\asymp n$, $\log\eta\asymp j$ and $j=o(n)$.
+On the selected window we can ignore the remaining tail in pixels
+at the same accuracy by the Lipschitz coupling of
+\eqref{eq:reveal}, using the $O(H')$ true-rate envelope and
+the square-root inequality if needed. For the plus camera we can
+also extend each tag by independent new digits and replace $H$
+by $E$ in its first term, at cost $O(H'/b_{n+1})$ in variation.
+Appending independent digits prior to this replacement is
+uninformative. The plus camera actually has scaled width
+$\eta_+=\eta k/(k+1)$, and $\eta_-=\eta$. We retain the
+respective widths throughout. Thus the oracle comparison gives
+Poisson cameras with known displacements $0$ or $E$ in pixels
+and no additional error.
+
+
+To remove the oracle, work first with its finite tags and exact
+residual law. For every interior triple try all two-coordinate
+difference words of length $n$ and subtract the corresponding
+integer differences $k(H_0-H_-,H_+-H_0)$. Test whether the
+two recovered increments after subtracting the car lengths have
+sum at most $H'/\eta_\pm$ and each is at least $-2$.
+The true difference word passes exactly at the selected centers.
+No individual tag is needed to compute the product rule once
+these differences are recovered, including its posterior for the
+unrevealed fine digits. The optimal action on all remaining sites
+in the reduced problem is empty for histories and unused for lists.
+
+A false word whose first discrepancy is at $i$ from the coarse
+end requires the true gap pair in car units to lie in a square of
+side at most $C W/k$ at distance at least $c/b_i$ from the
+origin, where $W=3+H'/\eta_\pm=O((1+\log L)^2)$.
+Indeed the displacement difference in some coordinate is at least
+$(1-2/(b-1))/b_i$ before scaling by $k$, and $M\gg W$.
+There are at most $7^{n-i+1}$ choices at that index.
+The two-gap intensity bound from \cite{Blur}, integrated in
+position including wall strips for interior triples, is
+\[
+ CL\left(\frac1{x+y}+
+           (1+|\log x|)(1+|\log y|)\right)\,dx\,dy,
+ \qquad 0<x,y<1.
+\]
+Condition on the actual digits of a potential triple in the
+intensity integral. Their law is independent of the triple.
+Sum the first term using
+$\sum_{i=1}^n 7^{n-i+1} b_i\le C b_n$ since $b>7$.
+For the second integrate each logarithm on an interval of length
+$CW/k$. The probability of \emph{any} false match is at most
+\[
+ C\eta W^2\left(\frac1M+
+             \frac{7^n(1+\log k)^2}{k}\right)=o(1/\eta).
+\]
+Here powers of $n$ are dominated by $\eta$. Consequently the
+oracle product rules on the reduced window can be reproduced from
+the original photographs at this cost for either bounded payoff.
+Resolve observable ambiguities by a fixed convention. The observer
+does not need to recognize an undetected false match. The empty-action
+lower bound permits taking logs. The same reasoning applies
+uniformly to lists. This proves the required two-sided comparison
+without revealing any digits to the actual observer.
+
+
+\paragraph{Optimality in the two ideal cameras.}
+For the minus camera Theorem~\ref{th:q} at $q=1,t=0$ gives
+$S_-$. In the plus camera generate three iid tags, write
+$T=(E_0-E_-,E_+-E_0)$, and conditional on them use $y\in\mathbb Z^2-T$.
+Definitions $K_s,m_y,R_y$ from Section~\ref{sec:grid} apply
+unchanged. Summation now means summing on this translate and
+averaging in $T$. The bound \eqref{eq:proxy} holds by the same
+argument on each translated lattice with bounded overlap, using
+the averaged second moment in \eqref{eq:camp}.
+
+Take $J_b=\E_T\sum_{y\in\mathbb Z^2-T} W(y)^2/m_y$ with zero
+summands dropped. For either sensor, \eqref{eq:flat} holds with
+$v(y)=R_y/\eta_\pm$. Indeed for fixed $r$ the unscaled difference
+$(K_{r/\eta_\pm}(y)-W(y))^2/m_y$ tends to zero with a bounded
+dominator on a bounded number of cells because $K_s(y)^2\le2m_y$.
+For arbitrary $r$ the number of cells is polynomial in $1+r$.
+At zero displacement only $y=(0,0)$ contributes, giving $2$.
+In the plus camera the corresponding sum is at least the
+span-only value by Cauchy. Almost surely the first positive span
+is $u\in(0,1)$ since $E$ is nonatomic. Its contribution is
+$u^2/(u^2/2)=2$, and the next span $1+u$ has strictly positive
+contribution too. This proves \eqref{eq:onehist} via \eqref{eq:hist}.
+In particular the heat identity at its coarse endpoint holds
+for both, by taking the fixed rearrangement of $R_y$ under
+the integrated masses with $N=1$.
+
+\paragraph{A small outer span controls the leading term.}
+Let $\omega$ be the restriction of the difference law
+$\Law(E_- -E_+)$ to the positive half-line and put
+$\epsilon=1/b_j$. This law has no atoms. For
+$U=1+y_1+y_2<1/2$ of positive zero-rate likelihood, the
+corresponding span is $U=E_--E_+>0$. Span counts there have
+intensity $\eta_+ u^2\omega(du)/2$ and individual ratio $2/u$.
+The proxy using only these spans gives
+\begin{equation}\label{eq:smallspan}
+ \int u\exp\left(-\tfrac12\eta_+\!
+               \int_{(0,u)}v^2\,\omega(dv)\right)\omega(du).
+\end{equation}
+Indeed there is almost surely no tie, and the exponential is the
+void probability for smaller spans. Projecting to the span gives
+a lower bound for the optimal proxy by conditional expectation
+and convexity of the maximum.
+
+
+For an upper bound, nonpositive-coordinate cells with $U<1/2$
+have exactly the span ratio, and those with $U\ge1/2$ have
+bounded ratio. Cells in the positive quadrant are harmless too.
+A mixed cell with negative coordinate $V-1$ and $V$ small
+requires one adjacent tag difference of magnitude $V$. For every
+fixed $A_0>0$,
+\[
+ \PP(|E_0-E_-|\le A_0\epsilon)\le C_{A_0}2^{-j}
+\]
+by separation through $j-O_{A_0}(1)$ digits. Thus $V<d\epsilon$
+for $d<1$ contributes at most $Cd\epsilon 2^{-j}$ by zero-rate
+mass. For $d\epsilon\le V<B_0\epsilon$, $B_0$ fixed, the other
+coordinate being in $(0,d)$ costs $o_{d\downarrow0}(1)$
+conditionally on the two relevant tags, uniformly by nonatomicity
+of the third one. Its contribution is hence
+$o_{d\downarrow0}(1)C_{B_0}\epsilon 2^{-j}$.
+For the other coordinate at least $d$, the logarithm in
+\eqref{eq:logside} gives $o(1/\epsilon)$ in ratio for fixed
+$d,B_0$. Finally $V\ge B_0\epsilon$ costs
+$O(1/(\eta B_0\epsilon))$. Since
+$1/(\eta\epsilon)=\epsilon 2^{-j}/z$, sending $d$ down then
+$B_0$ up proves that the error in \eqref{eq:smallspan} is
+$o(\epsilon 2^{-j})$. This scale also absorbs \eqref{eq:proxy}
+and the street error.
+
+\paragraph{Limit and oscillation.}
+The measures $\zeta_j=2^j\Law(b_j(E_--E_+))|_{(0,\infty)}$
+converge vaguely to $\zeta$ of \eqref{eq:oneC}. Indeed the
+first discrepancy at $j+l$, in the required direction, has
+probability $2^{-j-l-1}$. Each fixed block around $j$ eventually
+has ordinary ratios $b$, since $j$ recedes from the two neighboring
+powers of four. Thus the rescaled conditional difference tends to
+$b^{-l}(1+Z)$ by geometric control of the tail. Only boundedly
+many indices $l$ can contribute on a compact subset away from
+zero. Moreover $\zeta_j((0,d))$ stays bounded for $d\le1$ by the
+separation estimate.
+
+
+Put $F_j(x)=\tfrac12\int_{(0,x)}v^2\,\zeta_j(dv)$.
+The convergence $F_j\to F$ is locally uniform by continuity of
+the limit and monotonicity. In \eqref{eq:smallspan}, rescale
+$u=\epsilon x$ and divide by $\epsilon 2^{-j}$.
+The resulting integral has integrand $x\exp(-z_+F_j(x))$
+against $\zeta_j$ where $z_+=z\eta_+/\eta\to z$.
+The tail past $B_0$ costs at most $2/(z_+ B_0)$ by integrating
+$2e^{-z_+F_j}dF_j/x$ with continuous $F_j$. The small end is
+uniformly negligible too. This proves \eqref{eq:oneC}, positivity,
+finiteness and continuity. The exponent in \eqref{eq:one} follows
+from the growth of $b_j$.
+
+Finally $\zeta(b\,dx)=2\zeta(dx)$, so $F(bx)=2b^2 F(x)$
+and $C_b(2b^2z)=C_b(z)/(2b)$. To prove nonconstancy let
+$X(t)=\inf\{x:F(x)>t\}$ for $t>0$. Then
+\[
+ C_b(z)=2\int_0^\infty e^{-zt}\,\frac{dt}{X(t)} .
+\]
+This substitution uses the continuous cumulative $F$, which
+increases from zero to infinity in the broad sense. There are
+open gaps between successive scaled supports of $1+Z$.
+Therefore the monotone function $1/X$ has genuine jumps.
+If $C_b(z)$ were a constant times $z^{-(1+D)/(2+D)}$, uniqueness
+of the Laplace transform would make $1/X(t)$ equal almost
+everywhere to a continuous power function. Its jumps preclude this.
+\end{proof}
+
+For $b=8$, \texttt{checks/extra.py} independently bounds
+\eqref{eq:oneC} by finite cylinders with tail estimates.
+For $H(z)=z^{4/7}C_8(z)$, this gives
+\[
+ 1.25419138635\le H(8)/H(64)\le1.25419138639 .
+\]
+\begin{center}
+\input{oneplot.tex}
+
+{\small One period of $H(z)$. The line uses numerical integration.
+The dots show the eight independently enclosed values on a logarithmic axis.}
+\end{center}
+The companion proof in \texttt{checks/extra.md} shows that every
+logarithmic Fourier harmonic is present and that there is exactly
+one maximum and one minimum per period at $b=8$, both nondegenerate.
+
+The least period factor in general is $2b^2$. Indeed any period factor
+$\lambda>1$ forces $X(\lambda t)=\lambda^{1/(2+D)}X(t)$ almost
+everywhere by Laplace uniqueness. Thus one-sided limits preserve
+multiplicative jump sizes. The gaps between successive scaled copies
+of the support of $1+Z$ have endpoint ratio $b-2$, whereas gaps
+within any copy have ratio at most $b/(b-2)$. Thus the largest jump
+ratios of $X$ occur precisely at one geometric progression with
+factor $2b^2$ by the scaling of $F$. Multiplication by $\lambda$
+must preserve that progression.
+
+
+\input{tagged.tex}
+
+\section{Verification and questions}
+
+\paragraph{Prior results and scope.}
+The integral operator in Section~\ref{sec:heat} is classical
+Sz\'asz--Durrmeyer \cite{Szasz}, also the squared-radius form
+of planar heat flow. The projection coefficients used for inversion
+already occur in mixed Poisson estimation \cite{Roueff}.
+Close-pair probabilities and extremes are connected in other
+settings \cite{Faranda}, and Laplace transforms of log-periodic
+laws have a substantial theory \cite{Kevei}.
+Our proposed contributions include the reduction from two optimal
+decisions to this operator, the rounded critical camera profile,
+the conditional phase analysis, the remote list transition, the
+one-pixel example and the two-way test \eqref{eq:iff}. These are
+research proofs subject to review. The search record in
+\texttt{literature.md} and the companion notes gives more specific
+comparisons. It cannot certify priority.
+
+\paragraph{Checks.}
+Exact rational exponential mixtures test the Laguerre formula,
+and a disk-overlap integral, Bessel evaluation and Poisson sum test
+the heat constants independently. The grid check integrates the
+mixed cells using an independent phase coordinate. At $q=4$ in
+the narrow branch of \eqref{eq:two} its frontier proxy ratio is
+$1.74997$ at $\eta=10^{18}$ against limit $1.75$. The
+one-pixel integral has a separate integer interval certificate.
+The Lean suite verifies 140 finite statements, including the
+integer phase kernel, top-$K$ thinning, mixing and the finite triangular
+transform. The probability limits and street arguments are analytic
+proofs outside Lean.
+
+\clearpage
+\paragraph{Reading a pair of finite photographs.}
+We also simulated 12,000 coupled streets of length 16,384 with
+a \emph{single} fair digit of displacement $0$ or $1/8$ in car
+lengths. For each interior label try all seven possible difference
+digits, require both corrected gaps above $-1$ pixel, and take
+the smallest positive corrected span $1+y_1+y_2$, choosing uniformly
+among tied labels. The same rule with known digits gives a comparison.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Information & 64 pixels & 65 pixels & Paired gain (s.e.)\\
+\midrule
+Photograph & .01601 & .03517 & .01916 (.00140)\\
+Digits supplied & .02210 & .04836 & .02625 (.00145)\\
+\bottomrule
+\end{tabular}
+\end{center}
+This tests a specific rule at finite size. The power $4/7$ in
+Theorem~\ref{th:one} concerns the infinite sparse-scale series. The paired changes show how often the extra pixel helps
+this rule on average after accounting for instances where it
+hurts. Supplying the digits improves both scores in this small
+experiment.
+
+\paragraph{Which hypotheses matter?}
+\begin{center}
+\small
+\begin{tabular}{@{}p{.30\linewidth}p{.65\linewidth}@{}}
+\toprule
+Observation & What follows\\\midrule
+Any Poisson channel with \eqref{eq:flat} &
+Equation~\eqref{eq:heat} connects two Bayes values. A fixed limiting
+profile gives strict monotonicity. The ratio need not have a
+common shape across sensors.\\[5pt]
+Rounded independent Bernoulli series near the entropy boundary &
+Theorem~\ref{th:pixel} and \eqref{eq:fixedhist} apply in the walk
+windows. Coefficients can depend on the limiting calibration.
+Theorem~\ref{th:street} controls the transfer to the whole street.\\[5pt]
+Known finite grid of shifts &
+Theorem~\ref{th:q} gives the transition. One must keep track of
+both increments near the narrow boundary in \eqref{eq:two}.\\[5pt]
+Consecutive integer resolutions with one fixed displacement law &
+Theorem~\ref{th:one} compares ordinary photographs with hidden
+errors. The large separations in its sparse series allow a
+separate street argument.\\[5pt]
+Observed iid nonatomic shifts &
+Theorems on regular variation and dimension in
+Section~\ref{sec:tag} use the distribution of close phase pairs.
+They do not presume that arbitrary hidden shifts can be read.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Next question.}
+Can a fixed \emph{ordinary} self-similar error, without the sparse
+omissions in Theorem~\ref{th:one}, produce two different powers
+at consecutive resolutions? In the present proof the omissions do
+two jobs. They make false matches rare even over the whole street
+and they make the unrevealed tail negligible in pixels. At fixed
+base the tail can blur the very phases whose close encounters
+give \eqref{eq:iff}. A solution would require controlling those
+effects jointly. Other open issues include the sharp transfer
+range with very large unresolved errors and stability of inversion
+under a priori regularity bounds on the profile.
+
+
+\clearpage
+\section*{Supplementary proofs and reproducibility}
+The following files are part of this research record. Each proof
+note gives the definitions locally so that it can also be read
+separately.
+\begin{itemize}
+\item \texttt{heat.md} gives the inverse examples, endpoint asymptotics
+and first-rank criterion. It identifies close precedents for the
+integral operator and projection coefficients.
+\item \texttt{coarse-pixels.md} gives the likelihood estimates and
+the detailed proof of the rare-word transition, including its
+nonconstant logarithmic oscillation after optimization.
+\item \texttt{phase.md} proves the arithmetic classification, the
+late-digit replacement under survival and the sensitivity to
+calibration.
+\item \texttt{checks/extra.md} proves the shape theorem for
+$z^{4/7} C_8(z)$ and derives the integer enclosures in
+\texttt{checks/extra.txt}.
+\item \texttt{formal/README.md} maps the finite formal statements to
+their roles in the proofs.
+\item \texttt{checks/README.md} describes the
+independent experiments and rebuild commands.
+\end{itemize}
+\begin{thebibliography}{9}
+\bibitem{Exact} Blake Stone research repository.
+\emph{Which car parked last? Inference from a jammed street and a sharp
+transition in the accuracy of independent clocks}. Research manuscript.
+\href{https://github.com/blakestone-x/math/commit/073312ec98e312a0a45f0a1b61e31ae1477ff1c9}{Commit 073312ec}.
+\bibitem{Blur} Blake Stone research repository.
+\emph{History from a blurred street. Optimal recovery after continuum
+R\'enyi parking}. Research manuscript.
+\href{https://github.com/blakestone-x/math/commit/b0df64b421829161879e8d9994a7be0192216381}{Commit b0df64b4}.
+\bibitem{Fractal} Blake Stone research repository.
+\emph{Fractal errors and parking history. An entropy threshold and two
+critical recovery laws}. Research manuscript.
+\href{https://github.com/blakestone-x/math/commit/c026895136d08c7ed81b4f1dd93f1a5d744aad8c}{Commit c0268951}.
+\bibitem{BGT} N. H. Bingham, C. M. Goldie and J. L. Teugels.
+\emph{Regular Variation}. Cambridge, 1987.
+\doi{10.1017/CBO9780511721434}.
+\bibitem{Pisot} J. Schleischitz. Integral powers of numbers in small
+intervals modulo 1, Theorem 1.4. \arxiv{1501.07176}.
+See also J. Br\'emont, Self-similar measures and the Rajchman
+property, \arxiv{1910.03463}.
+\bibitem{Szasz} T. \'Swiderski. Inverse theorem for the
+Sz\'asz--Durrmeyer operators. \emph{Rev. Anal. Num\'er. Th\'eor.
+Approx.} 38 (2009), 182--190. \doi{10.33993/jnaat382-914}.
+\bibitem{Roueff} F. Roueff and T. Ryd\'en.
+Nonparametric estimation of mixing densities for discrete distributions.
+\emph{Ann. Statist.} 33 (2005), 2066--2108. \arxiv{math/0602217}.
+\bibitem{Faranda} D. Faranda and S. Vaienti. Correlation dimension
+and phase space contraction via extreme value theory.
+\arxiv{1711.03021}.
+\bibitem{Kevei} P. Kevei. Regularly log-periodic functions and some
+applications. \arxiv{1709.01996}.
+\end{thebibliography}
+\end{document}
