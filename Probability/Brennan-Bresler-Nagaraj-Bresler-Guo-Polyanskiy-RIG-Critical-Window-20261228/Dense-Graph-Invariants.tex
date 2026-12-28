@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\TV}{d_{\rm TV}}
+\title{Two critical invariants for dense subgraph-generated graphs}
+\author{Blake Stone\\\small Independent research, with substantial AI assistance}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the full critical likelihood experiment for an independent dense Erd\H{o}s--R\'enyi background with arbitrary fixed finite mixtures of forced graph motifs. Forcing occurs at a total rate of order $n^{3/2}$; the reference model has the exact same edge marginal. Only two weighted counts survive: wedges and triangles. We prove the exact Gaussian likelihood and pairwise total-variation limit by a moving-reference forward equation, orthogonal multilinear score, and truncated exponential tilt. The result gives an exact critical-window comparison for the random-intersection graph via the prior extra-triangle approximation. A connected planted cycle and a disconnected planted pair of cycles can have asymptotically identical full graph laws, despite different finite distributions.
+\end{abstract}
+\section{Model and theorem}
+Let $F_j$ be a fixed finite family of labeled simple graphs with $k_j$ vertices, and $\theta_{j,n}\ge0$ bounded with $\theta_{j,n}\to\theta_j$. Isolated vertices and disconnected graphs are allowed. Start with $\mathrm{ER}(n,p_{0,n})$, $p_{0,n}\to p\in(0,1)$. Each injection of $F_j$ into $[n]$ independently forces its image edges at Poisson rate $\theta_{j,n}n^{3/2-k_j}$. Repeated images are counted as separate clocks. Stop at $s_n\to s\ge0$. The family is a dense critical specialization of subgraph-generated models \cite{cj}, generalizing the extra-triangle model in \cite{bgp}.
+
+Write $\varepsilon=n^{-3/2}$. Let $w(F)=\sum_v\binom{\deg(v)}2$ count two-edge wedges, including wedges of triangles, and let $t(F)$ count triangles. Define
+\[
+ a_n=\sum_{j:k_j\ge3}2\theta_{j,n}w(F_j)\frac{(n-3)_{k_j-3}}{n^{k_j-3}},
+ \quad
+ b_n=\sum_{j:k_j\ge3}6\theta_{j,n}t(F_j)\frac{(n-3)_{k_j-3}}{n^{k_j-3}} .
+\]
+Let $a,b$ be their limits. A fixed edge has total forcing rate
+\[
+ \lambda_n=\sum_{j:k_j\ge2}2\theta_{j,n}|E(F_j)|n^{3/2-k_j}(n-2)_{k_j-2}.
+\]
+The final edge marginal is $q_n=1-(1-p_{0,n})e^{-s_n\lambda_n}$. Under $Q_n=\mathrm{ER}(n,q_n)$ set $y_e=(A_e-q_n)/q_n$,
+\[
+ W_n=\varepsilon\sum_{\text{wedges }H}\prod_{e\in H}y_e,\quad
+ T_n=\varepsilon\sum_{\text{triangles }H}\prod_{e\in H}y_e,\quad
+ C=\operatorname{diag}(r^2/2,r^3/6),\quad r=(1-p)/p.
+\]
+Put $S_n=(W_n,T_n)$, $Z_n=a_n W_n+b_nT_n$, $\eta=s(a,b)$ and $V=(a,b)C(a,b)^\top$.
+\begin{theorem}[Two-invariant likelihood]
+Let $P_n$ be the forced-motif law. Under $Q_n$, $S_n\Rightarrow N(0,C)$ and
+\[
+ \log \frac{dP_n}{dQ_n}=s_n Z_n-\frac{s_n^2V}{2}+o_{Q_n}(1).
+\]
+The two measures are mutually contiguous. Under $P_n$, $S_n\Rightarrow N(C\eta,C)$ and the likelihood approximation still holds. For any two models of this kind with exact common marginal $q_n$,
+\[
+ \TV(P_n^{(1)},P_n^{(2)})
+ \longrightarrow 2\Phi\left(\frac{\sqrt{(\eta_1-\eta_2)^\top C(\eta_1-\eta_2)}}{2}\right)-1 .
+\]
+Here $\Phi$ is the standard normal distribution function. The two limiting effective coefficients coincide if and only if the graph laws become equivalent in total variation at this scale.
+\end{theorem}
+The finite model and prior threshold are established in earlier work \cite{cj,bgp,bbn}. This theorem identifies the dense critical likelihood, not the first model or the first threshold. Priority remains provisional; internal mathematical audit is not external peer review.
+
+\section{Moving-reference generator}
+For a clock $B$ let $E_B$ be its image edge set and $\gamma_B$ its rate. At a variable time $u$ write $q(u)=1-(1-p_{0,n})e^{-u\lambda_n}$. All estimates below are uniform on bounded $u$-intervals. In the product reference $Q_u$, put $Y_H=\prod_{e\in H} y_e$, $r_u=(1-q)/q$. Distinct nonempty monomials are orthogonal, with variance $r_u^{|H|}$. Define
+\[
+ h_B=\prod_{e\in E_B}(1+y_e),\qquad
+ A_u f=\sum_B\gamma_B h_B(\mathcal E_B f-f),
+\]
+where $\mathcal E_B$ resamples the forced edges independently at marginal $q$. The density of the actual forced pushforward of $fQ_u$ is $h_B\mathcal E_B f$: summing over old forced bits and dividing by their new all-one reference probability gives this identity directly. The moving product density has derivative
+$\partial_u\log Q_u=\lambda_n\sum_e y_e$. The singleton terms of $\sum_B\gamma_B(h_B-1)$ cancel this derivative exactly.
+
+For a nonempty edge subset $H$ with $v$ incident vertices, the exact total rate of clocks containing $H$ is
+\[
+ \lambda_H=\sum_j\theta_{j,n}n^{3/2-k_j}\operatorname{inj}(H,F_j)(n-v)_{k_j-v},
+\]
+where $\operatorname{inj}$ counts edge-preserving injections into the motif (a term is zero if $v>k_j$). In particular $\lambda_H=O(n^{3/2-v})$. For wedges and triangles this is respectively $\varepsilon a_n$ and $\varepsilon b_n$. Therefore the actual density $f$ obeys
+\begin{equation}
+ \partial_u f=(Z_u+R_u)f+A_u f,\quad
+ R_u=\sum_{H:v(H)\ge4}\lambda_H Y_H .                 \tag{1}
+\end{equation}
+Orthogonality gives $\E_{Q_u}R_u^2=O(n^{-1})$ by summing $O(n^v)$ terms of squared size $O(n^{3-2v})$ over the fixed finite range of $v$. This is a finite probability identity, not an independence approximation.
+
+\section{Concentration of the leading-score drift}
+Put $D_u=\partial_u Z_u-A_uZ_u$ and
+$V_u=\E_{Q_u}Z_u^2=\varepsilon^2\binom n3(3a_n^2r_u^2+b_n^2r_u^3)$, which tends uniformly to $V$.
+We show
+\begin{equation}
+ \E_{Q_u}(D_u-V_u)^2=O(n^{-1}).                       \tag{2}
+\end{equation}
+Write $Z_u=\varepsilon\sum_H c_HY_H$ over wedges and triangles, $c_H=a_n$ or $b_n$. Since $\partial_qy_e=-(1+y_e)/q$ and $q'=\lambda_n(1-q)$, distribute the derivative over clocks containing each edge. For $m=|E_B\cap H|\ge1$, the resulting bracket in $D_u$ is
+\[
+ r_u^m h_B Y_{H\setminus E_B}
+       -r_u\sum_{e\in H\cap E_B}(Y_{H\setminus\{e\}}+Y_H),
+\]
+multiplied by $\varepsilon c_H\gamma_B$. If $m=1$ with shared edge $e$, this equals
+\[
+ r_u(1+y_e)Y_{H\setminus\{e\}}
+        \left(\prod_{f\in E_B\setminus\{e\}}(1+y_f)-1\right).
+\]
+Every expanded monomial has at least two distinct edges and hence at least three incident vertices. The union of the motif placement and $H$ has at most $k_j+1$ vertices. A monomial with $v$ incident vertices can thus occur in at most $O(n^{k_j+1-v})$ terms of type $j$, giving coefficient $O(n^{1-v})$ after the rate and $\varepsilon$. Orthogonality bounds the squared norm of this part by $\sum_{v\ge3}O(n^{2-v})=O(n^{-1})$.
+If $m\ge2$, all three vertices of $H$ lie inside the placement. Nonconstant monomials have $v\ge2$ and coefficient $O(n^{-v})$, giving squared norm $O(n^{-2})$. Constants occur exactly for $H\subset E_B$ and sum to $\sum_H\varepsilon c_H\lambda_H r_u^{|H|}=V_u$. This proves (2).
+
+For resampling a particular $B$, the law weighted by $h_B$ fixes its old bits to one; all outside bits are still independent. Condition also on the new bits. The change in $Z_u$ is supported by leading monomials meeting $E_B$. Terms with all vertices in the image of $B$ have total bounded magnitude $O(\varepsilon)$. Every other term involves one exterior vertex, and grouping by that vertex gives independent centered groups of size $O(\varepsilon)$. Hence
+\[
+ \E_{Q_u}[h_B\mathcal E_B(\Delta Z)^2]\le C_0 n^{-2}.
+\]
+As the sum of all clock rates is $O(n^{3/2})$, smooth bounded $g$ satisfies
+\begin{equation}
+ \E_{Q_u}|A_ug(Z_u)-g'(Z_u)A_u Z_u|
+          \le C_1\|g''\|_\infty n^{-1/2}.             \tag{3}
+\end{equation}
+The argument includes disconnected motifs and isolates: only fixed support sizes and placement multiplicities enter.
+
+\section{Normal score and the actual likelihood}
+For completeness, the joint score CLT follows by moments. Each wedge or triangle monomial has three vertices; a product has nonzero expectation only if each edge occurs at least twice. In a component of $m$ factors connected by shared edges, if all factors are wedges the union has at most $m+1\le3m/2$ vertices, with equality only an identical pair. If the component contains $t>0$ triangles, it contains a cycle and has at most $m+t/2\le3m/2$ vertices. Equality forces every factor a triangle and the union unicyclic, hence all are the same triangle occurring exactly twice. Distinct components sharing vertices lose a further power of $n$. Thus the only leading moment terms are identical pairs on disjoint vertex triples, giving Gaussian moments with covariance $C$ by orthogonality. This proves the joint CLT along every bounded parameter path.
+
+For $M_0>1$ let $\chi_{M_0}$ be a smooth cutoff equal to one on $[-M_0,M_0]$, zero outside $[-M_0-1,M_0+1]$, with uniformly bounded first two derivatives, and put
+$g_u(z)=\chi_{M_0}(z)e^{uz-u^2V/2}$.
+Consider the trial mass $g_u(Z_u)Q_u$. By (1)--(3) its residual relative to the physical forward equation, in $L^1(Q_u)$, is
+\[
+ V\chi_{M_0}'(Z_u)e^{uZ_u-u^2V/2}+o(1)
+\]
+uniformly on bounded $u$-intervals, for fixed cutoff. This follows by the chain rule: the principal terms are
+$-uVg_u+g'_uD_u-R_ug_u$, plus the Taylor error. The actual finite-state forcing semigroup contracts signed total mass norm. Variation of constants bounds the distance to the trial mass by the initial cutoff error plus the integral of the residual. Using the just-proved normal limit $G\sim N(0,V)$, the limsup of this distance for $u\in[0,S]$ is bounded by
+\[
+ \Pr(|G|\ge M_0)+ SV\sup_{u\le S}\E|\chi_{M_0}'(G)|e^{uG-u^2V/2}.
+\]
+It tends to zero as $M_0\to\infty$. Consequently the actual likelihood has an $L^1$ approximation by the truncated exponential tilt, in the iterated cutoff limit. In particular it is uniformly integrable asymptotically, and it differs in null probability from the untruncated tilt, which is bounded away from zero in probability by tightness of $Z_u$. This proves mutual contiguity and the stated log-likelihood approximation. Gaussian exponential tilting sends $N(0,C)$ to $N(C\eta,C)$.
+
+For two models, both cutoff likelihoods are functions of the same score under the common reference. Their half-$L^1$ difference converges to that of the two Gaussian tilts by bounded convergence in law at fixed cutoffs, followed by Gaussian integrability. The latter equals the total variation of two Gaussians with common covariance $C$. The exact formula in Theorem 1 follows from the linear log-ratio test with separation $\sqrt{(\eta_1-\eta_2)^\top C(\eta_1-\eta_2)}$. The case $V=0$ is included, with zero score and limiting likelihood one. This completes the proof without assuming uniform exponential moments of the full untruncated graph score.
+
+\section{Interpretation and matched examples}
+For the prior dense random-intersection model, take $d/n^3\to\lambda>0$, $d\delta^2\to c>0$ and $p=1-e^{-c}$. The extra-triangle approximation of \cite[Theorem 1.3]{bgp} applies since $d\gg n^{5/2}$. Its triangle probability is $1-e^{-d\delta^3(1-\delta)^{n-3}}$, giving $s=c^{3/2}/\sqrt{\lambda}$ with $a=b=1$. The reference marginal is $1-e^{-d\delta^2}$, differing from the true marginal $1-(1-\delta^2)^d$ by $O(d^{-1})$, enough for product-graph TV $o(1)$. The same likelihood transfers in probability: the two alternatives differ by $o(1)$ in TV, the two nulls by $o(1)$, and the reference-density ratio tends to one. Thus the dense critical-profile contribution is an explicit completion of the prior threshold description.
+
+For a different illustration, an eight-cycle and two disjoint four-cycles have identical vertex, edge, wedge and triangle counts (8,8,8,0). Under equal rate and background their exact marginals match and their full graph laws approach one another in TV, despite distinct connectivity. The finite laws are not equal: the queried four-cycle has 0 embeddings into the former and 16 into the latter, while every proper edge subset has equal embedding counts; the corresponding Poisson void probabilities differ by the factor $\exp(16 t n^{-13/2}(n-4)_4)$ for elapsed intensity $t$. A six-cycle and two disjoint triangles likewise match the edge and wedge counts but not triangles. At $p=1/2$ and elapsed intensity $1/12$, their limiting TV is $2\Phi(1/(2\sqrt6))-1\approx0.162$.
+
+A separately audited companion derives the quadratic-scale matching-batch variance law and the three-invariant experiment when both planting scales occur; another analysis of unknown density is separate. The fixed dense known-marginal model is essential here. We do not claim sparse or composite results from this theorem alone.
+
+\begin{thebibliography}{9}
+\bibitem{cj} A. G. Chandrasekhar, M. O. Jackson, \emph{A network formation model based on subgraphs}, Rev. Econ. Stud. 92(6), 3741--3787 (2025), arXiv:1611.07658.
+\bibitem{bgp} G. Bresler, C. Guo, Y. Polyanskiy, \emph{Algorithmic decorrelation and planted clique in dependent random graphs: the case of extra triangles}, arXiv:2305.09995.
+\bibitem{bbn} M. Brennan, G. Bresler, D. Nagaraj, \emph{Phase transitions for detecting latent geometry in random graphs}, Probab. Theory Relat. Fields 178, 1215--1289 (2020), arXiv:1910.14167. The authors credit contemporaneous independent threshold work of Bubeck, R\'acz and Richey. A separate in-preparation intersection-graph work on Richey's webpage was not available for priority comparison.
+\end{thebibliography}
+\end{document}

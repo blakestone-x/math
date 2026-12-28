@@ -91,3 +91,9 @@ No external submission or peer-review claim. No claim on computational planted s
 
 - [Matching batches and mixed critical scales](Matching-Batches-Mixed-Critical-Scales.md): the quadratic matching-batch scale adds one variance invariant for the normalized edge count to the two wedge/triangle location invariants. Exact pairwise Gaussian TV and equivalence iff all three match for these scales and matching known density. Prior occupancy/edge-arrival literature credited. No new named-solution count.
 - [64 actual Lean declarations](Actual-RIG-Score-Lean/README.md) independently replayed: finite product Bernoulli probability, exact graph counts, monomial/score mean and variance, forcing pushforward and moving-reference density Eq.(1). Drift concentration, Taylor error, Gaussian CLT, LAN, likelihood and TV remain prose.
+
+
+## Unknown-density extension and four-page paper
+
+- [Unknown density, random-density mixture and exact minimax](Unknown-Density-Random-Mixture-Minimax.md): after allowing an unknown common edge marginal, the mixed-scale variance component becomes nonidentifiable in local/global minimax risk; the two motif components retain their exact Gaussian separation. For increased variance, full-graph random-density mixture equivalence also gives a directional pointwise ROC bound. Known-density and reverse-order pointwise scopes remain distinct; classical empirical-centering and Gaussian invariance prior credited.
+- [Four-page dense-motif manuscript](Dense-Graph-Invariants.pdf) and [LaTeX source](Dense-Graph-Invariants.tex) provide the self-contained two-score forcing theorem, critical RIG application and matched examples. Mixed scales and unknown-density results are in their detailed linked companions.
