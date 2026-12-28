@@ -6,6 +6,17 @@
 
 Choosing separate weights for one arm and the other two raises the proposed sufficient radial exponent from below $3$ to below $55/18$. A positive semidefinite matrix transformation handles different attachment vertices. As in the preceding incidence argument, the structural conclusion for a putative counterexample is polylogarithmic doubling on a positive fraction. The sharp graph conclusion uses either of the two arithmetic hypotheses and the cited unverified inputs.
 
+## Erdős 604, repeated chords and cycle records · 28 December 2026
+
+The target is a point seeing $\gg n/\sqrt{\log(2n)}$ positive distances. **The unrestricted question remains open.** These AI-assisted proof candidates narrow the possible obstructions. They await external review.
+
+* [Dependent grid restrictions](pin-couplings/support.md) give the sharp pinned sum for a fixed positive fraction of the allowed sites. At each split prime, multiply the largest conditional probability by the largest number of possible next residues. A bound $Cp^{1/100000}$ on this product suffices. There is no marginal condition or restriction on the first joint nonsplit level. [Proof with comparable probabilities](pin-couplings/marginals.md) · [Example separating earlier tests](pin-couplings/selector.md).
+* [Consecutive chords](pinned-604-additive-sets/arcs.md) give a geometric obstruction. On a failing sequence almost every consecutive ordered pair on a pinned circle would recur consecutively at far more than $\log n$ pins. The proof also gives a logarithmic gain in a two-pin counting test.
+* [Rationally shifted rows](pinned-604-additive-sets/row-denominators.md) permit unbounded numbers of denominator primes under two summability hypotheses. A positive fraction of pairs across rows with irrational squared height gaps gives a linear average pin count.
+* [Cycle records](pinned-604-additive-sets/cycles.md) separate congruent and noncongruent comparisons under a bound on points per line or conic. The applications to graphs with bridges in §§4–6 are conditional on the cited inputs. They include a sharper sufficient pin exponent for five or more bridges.
+
+The [grid guide](pin-couplings/README.md) and [geometry guide](pinned-604-additive-sets/README.md) include the sources and replay commands. The next grid question is whether a change can be charged using the probabilities of the histories where it occurs, so that rare large branches no longer dominate the estimate.
+
 ## Restricted line intersections and three bridges · 27 December 2026
 
 [Incidence argument and application](cross-arms.md) · [Checks](check_cross_arms.py) · [Output](cross-arms-results.txt)

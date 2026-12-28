@@ -13,6 +13,15 @@ $$
 
 The doubling bound $K$ is fixed. There is no fixed choice of generators, lattice, field, side lengths or angles. The argument permits these to change with $n$. In particular it goes beyond the [companion result for dense subsets of fixed progressions](../beyond-bridgeless/boxes.tex). Constants may deteriorate as $K$ grows. **The unrestricted pin and graph conjectures remain open in this work.**
 
+## Further results · 28 December 2026
+
+* [Consecutive pairs on circles](arcs.md) gives sufficient criteria for a dense family of pin–target pairs. In particular the maximum number of ordered reflections on one bisector may be $O(\log^2(2n))$. On a hypothetical failing sequence the same consecutive chord must usually recur at far more than $\log n$ pins. This sampling rule differs from drawing a second endpoint uniformly.
+* [Thick rows](row-denominators.md) treats real heights and rational horizontal shifts. The two denominator conditions allow unbounded numbers of prime factors. The proof includes a separate linear bound under the irrational squared-gap hypothesis.
+* [Cycle records](cycles.md) gives a power saving for noncongruent comparisons if every line and conic contains $O(n^{1-\beta})$ points for fixed $\beta>0$. The bridge applications in §§4–6 have additional dependencies. In particular the proposed inverse for a graph containing both a cycle and a bridge uses a polylogarithmic pinned theorem.
+* [A companion grid argument](../pin-couplings/support.md) gives the sharp pinned sum for classes with one restriction on the transitions of their residue laws.
+
+These drafts supplement the earlier PDF. The checks and new proofs are separate from the formal [finite allocation result](Actual-Tensor-Valuation-Lean/README.md).
+
 ## Main argument
 
 The proof embeds the set densely in an additive box and preserves all relevant distance tests in an algebraic model. Rotations that preserve many differences generate a sequence of fields. On each range of primes the long coordinates support an order in the corresponding field. The short coordinates tell us which member of a conjugate pair of prime ideals to test. The critical step is bounding how many allocations of valuations can survive at the same length, even when the generators are rationally dependent.
@@ -61,7 +70,7 @@ A failure of the sharp support bound for **all injective hinges** would imply th
 
 Three internal mathematical reviews of the bounded-doubling argument and its dependencies found no fatal gap. Separate reviews covered the hinge estimates, the operator decomposition, the extension arguments and the original localization proof. The working drafts include later refinements. None of this is external peer review or formal verification. We do not assert priority.
 
-Use Python 3.10 or later with assertions enabled and no third-party modules. Run each command in this directory and compare stdout to the corresponding saved file.
+Use Python 3.10 or later with assertions enabled and no third-party modules. Run `python3 -B replay.py` in this directory to compare all seven scripts with their saved outputs, or run the commands individually.
 
 | Command | Saved output | Diagnostic |
 |---|---|---|
@@ -69,5 +78,8 @@ Use Python 3.10 or later with assertions enabled and no third-party modules. Run
 | `python3 check_boxes.py` | [boxes-results.txt](boxes-results.txt) | Seven exact algebraic examples of ranks two through four |
 | `python3 check_hinges.py` | [hinges-results.txt](hinges-results.txt) | Motion richness by two independent constructions, four choices of orientation and 72 relation checks |
 | `python3 check_profiles.py` | [profiles-results.txt](profiles-results.txt) | Exact bisector weights and sampling probabilities, block counts, motion counts, comparisons and walks through three steps |
+| `python3 check_arcs.py` | [arcs-results.txt](arcs-results.txt) | Consecutive steps, target thinning and short chords across two pins |
+| `python3 check_row_denominators.py` | [row-denominators-results.txt](row-denominators-results.txt) | Fractional digits, mixed projections in walks and repeated row labels |
+| `python3 check_cycles.py` | [cycles-results.txt](cycles-results.txt) | Nine cycle counts, geometric identities and exponent checks |
 
 Build the paper with two passes of `pdflatex pinned.tex` in a standard TeX Live installation. The diagnostics check finite identities and examples. They cannot establish the asymptotic bounds, uniform constants or geometric inputs.

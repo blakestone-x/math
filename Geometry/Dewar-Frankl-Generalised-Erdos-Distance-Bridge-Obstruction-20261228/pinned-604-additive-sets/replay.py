@@ -1,0 +1,30 @@
+"""Reproduce the finite checks in the pinned-distance proof guide."""
+
+from difflib import unified_diff
+from pathlib import Path
+from subprocess import PIPE, run
+import sys
+
+
+BASE = Path(__file__).resolve().parent
+TOPICS = ("allocations", "boxes", "hinges", "profiles", "arcs", "row-denominators", "cycles")
+
+
+def main():
+    for topic in TOPICS:
+        script = "check_" + topic.replace("-", "_") + ".py"
+        recorded = BASE / (topic + "-results.txt")
+        # The profiles and cycles diagnostics import local geometry helpers.
+        result = run([sys.executable, "-B", script], cwd=BASE, check=True,
+                     stdout=PIPE, text=True, encoding="utf-8")
+        expected = recorded.read_text(encoding="utf-8")
+        if result.stdout != expected:
+            raise SystemExit("".join(unified_diff(
+                expected.splitlines(True), result.stdout.splitlines(True),
+                fromfile=recorded.name, tofile=script)))
+        print("PASS", script, flush=True)
+    print("All finite checks reproduced. Proofs require separate review.")
+
+
+if __name__ == "__main__":
+    main()

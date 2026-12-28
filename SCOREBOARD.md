@@ -5,6 +5,14 @@
 - [Sharp order of the worst peak ratio](science/hidden-heat/finite-designs/slabs/switching/contrast.md) in contrast, join count and resistance. [Explicit finite examples](science/hidden-heat/finite-designs/slabs/switching/binary.md) include a quadratic heater separating means at every resistance.
 - [Repeated reversals with identical readings](science/hidden-heat/finite-designs/slabs/switching/matched.md) for predetermined finite polynomial tests. A [separate ordered family](science/hidden-heat/finite-designs/slabs/switching/ordered.md) gives exactly two reversals per added contact pair with strictly lower mean for every resistance. The results are steady, with a common per-contact resistance. External review pending.
 
+## Erdős 604 and planar graph distances · 28 December 2026
+
+* **[Dependent grid restrictions](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/pin-couplings/support.md).** For $Q\le m^{1-\epsilon}$ and fixed positive density among the permitted sites, the proposed sharp pin sum follows from $V_pW_p\le Cp^{1/100000}$ at each split prime. These are the largest next-symbol probability and the largest support size across histories. [An example](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/pin-couplings/selector.md) separates earlier criteria at the same modulus.
+* **[Bisectors](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/pinned-604-additive-sets/arcs.md) and [shifted rows](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/pinned-604-additive-sets/row-denominators.md).** New sufficient tests use repeated short chords or summability of denominator primes. The row argument also gives a linear average under its irrational squared-gap condition.
+* **[Cycle records](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/pinned-604-additive-sets/cycles.md).** Under a line and conic cap, noncongruent comparisons admit a power saving. The later applications to graphs with bridges depend on the specified external and repository inputs.
+
+These are research drafts with [finite checks](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/README.md). Unrestricted strong #604 and the full graph formula remain open.
+
 ## Contact resistance and the sign of peak change · 27 December 2026
 
 - [Arbitrary spatial variation](science/hidden-heat/finite-designs/bridge/bonds/sweep/README.md) — A new square-average lemma and 2,048 local upper bounds per cooling law close the earlier peak gap through dimensionless cap 0.007 and beyond. The modified surface square alone beats the previous maximum.
