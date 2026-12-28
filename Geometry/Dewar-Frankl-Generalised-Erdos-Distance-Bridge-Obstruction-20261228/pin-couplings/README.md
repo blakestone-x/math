@@ -10,6 +10,15 @@ $$
 $$
 This would imply the strong maximum-pin bound by averaging. For a fixed connected simple graph with $v$ vertices and $k$ bridges the target is $\gg_G n^{v-1}/L^{k/2}$ labeled length records on injective drawings. **Both unrestricted problems remain open in this work.**
 
+## More thin affine grids · 28 December 2026
+
+[Choosing the tied digit](../pinned-604-additive-sets/low-prime-tests.md) increases the number $m$ of arbitrary affine grids of side $M$ covered by [Thin grids](../pinned-604-additive-sets/thin-grids.md). Put $\ell_1=\log(2n)$ and $\ell_{i+1}=\log(2\ell_i)$. For any fixed $A\ge1,C\ge0$, the proposed sharp pin sum applies at $n\ge m M^2(\log(2M))^{-A}$ for
+$$
+            \log m\le\sqrt{\ell_1\ell_2}\,\ell_3^{-(1-\log 2)/4}
+                                                \exp(C\sqrt{\ell_4}).
+$$
+The earlier denominator exponent was $1/4$. An example limits the new selection argument when the residual supports are fixed.
+
 ## Sparse periodic patterns and affine covers · 28 December 2026
 
 [Thin masks](thin-masks.md) proposes the sharp pin sum for **any subset of relative density at least $(\log(2m))^{-A}$** of any nonempty periodic pattern on $[m]^2$, for any fixed $A>0$ and integer period $Q\le m^{1-\epsilon}$, $\epsilon>0$ fixed. It also treats translates of a square in the standard integral basis of a varying imaginary quadratic field under the stated height and size bounds. The proof controls the probability that both inputs concentrate on the same tuple of primes. [Checks](check_thin_masks.py) · [Output](thin-masks-results.txt)

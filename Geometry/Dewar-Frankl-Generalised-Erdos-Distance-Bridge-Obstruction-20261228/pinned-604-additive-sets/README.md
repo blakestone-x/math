@@ -13,6 +13,29 @@ $$
 
 The doubling bound $K$ is fixed. There is no fixed choice of generators, lattice, field, side lengths or angles. The argument permits these to change with $n$. In particular it goes beyond the [companion result for dense subsets of fixed progressions](../beyond-bridgeless/boxes.tex). Constants may deteriorate as $K$ grows. **The unrestricted pin and graph conjectures remain open in this work.**
 
+## Fractional linear images and measurements with unknown scales · 28 December 2026
+
+[Fractional fields](fractional-fields.md) gives a new class with a pin sum above the requested order. If an embedding of the field of the sites and their conjugates acts on the sites as **one nonaffine fractional linear map**, then for $L=\log(2n)$ the proposed estimate is
+$$
+                         \sum_xD_x\gg n^2/(L\log(2L))^{2/9}.
+$$
+An example consists of reciprocals $1/(s-a)$ for $s$ in any subfield of $\mathbb C$ and $a$ outside that field. The lift sends targets on each physical circle to one complex line. The count uses complex line incidences and real point-circle incidences.
+
+[Recovering the metric](projective-lengths.md) allows an arbitrary unknown multiplier at **each end** of a squared length. Write $\rho=n^{-2}\sum_x D_x$ and $B=\{x:D_x\le n/10\}$. For sufficiently small $\rho$, any $C\rho n^2$ directed observations generate a field containing all normalized squared lengths on $B$. The note also proves height bounds and random recovery from squared absolute cross ratios with corrupted answers. The pinned equalities recover the point at infinity using two pairs of concentric circles.
+
+[Two scales](rotation-scales.md) and [One coefficient](one-coefficient.md) address a rotation $u$ from $y-x$ to $z-x$ on one pinned circle. They test only $g=p_x u/(t_y(1-u))$ with nonzero scales chosen independently at pins and targets. For fixed positive success on uniform targets or windows, if $\rho$ and $L\rho^4$ are sufficiently small, readings in a field $F$ force all normalized coordinates and their conjugates on $B$ into $F\bar F$. For uniform targets and sufficiently wide windows the conclusion improves to $F$ itself. The height estimate uses just the same single reading. [Twisted angles](twisted-angles.md) controls products and quotients of independent rotations with an arbitrary fixed multiplier.
+
+[Operator families](operator-families.md) gives a related simultaneous estimate. For a finite set $A\subset\mathbb C$ and $k=\log(2K)$ with $\log|A|\ge C k^2$, all scalars $\lambda$ with $|A+\lambda A|\le K|A|$ generate a single field of degree $D=O(k)$ and satisfy $D h(\lambda)=O(k)$ in logarithmic height. It applies even to a comparison test using different additive sets at each pin and target.
+
+[Choosing the tied digit](low-prime-tests.md) increases the number $m$ of arbitrary affine grids of side $M$ covered by [Thin grids](thin-grids.md). Put $\ell_1=\log(2n)$ and $\ell_{i+1}=\log(2\ell_i)$. For any fixed $A\ge1,C\ge0$, the proposed sharp pin sum applies at $n\ge m M^2(\log(2M))^{-A}$ for
+$$
+            \log m\le\sqrt{\ell_1\ell_2}\,\ell_3^{-(1-\log 2)/4}
+                                                \exp(C\sqrt{\ell_4}).
+$$
+The earlier denominator exponent was $1/4$. An example limits the new selection argument when the residual supports are fixed.
+
+These are proposed proofs for independent review. The tests impose necessary conditions on a counterexample. We have no argument forcing one of the required arithmetic or cover hypotheses. **Unrestricted sharp #604 remains open.**
+
 ## Thin affine grids and conditional rotations · 28 December 2026
 
 [Thin affine grids](thin-grids.md) addresses unions of $m$ affine images of $[M]^2$ with **arbitrary translations and invertible real step matrices**. For $n\ge2$ sites in the union put $\ell_1=\log(2n)$ and $\ell_{i+1}=\log(2\ell_i)$. For fixed $A\ge1$ and some $c_A>0$ the proposed implication is
@@ -232,7 +255,7 @@ A failure of the sharp support bound for **all injective hinges** would imply th
 
 Three internal mathematical reviews of the bounded-doubling argument and its dependencies found no fatal gap. Separate reviews covered the hinge estimates, the operator decomposition, the extension arguments and the original localization proof. The working drafts include later refinements. None of this is external peer review or formal verification. We do not assert priority.
 
-Use Python 3.10 or later with assertions enabled and no third-party modules. Run `python3 -B replay.py` in this directory to compare all seventy-one scripts with their saved outputs, or run the commands individually.
+Use Python 3.10 or later with assertions enabled and no third-party modules. Run `python3 -B replay.py` in this directory to compare all seventy-eight scripts with their saved outputs, or run the commands individually.
 
 | Command | Saved output | Diagnostic |
 |---|---|---|
@@ -243,6 +266,13 @@ Use Python 3.10 or later with assertions enabled and no third-party modules. Run
 | `python3 check_consecutive_heights.py` | [consecutive-heights-results.txt](consecutive-heights-results.txt) | Multipliers around cycles, linear systems and repeated chords |
 | `python3 check_sparse_tangents.py` | [sparse-tangents-results.txt](sparse-tangents-results.txt) | Erased anchors, repeated directions and Jacobian certificates |
 | `python3 check_branching_shifts.py` | [branching-shifts-results.txt](branching-shifts-results.txt) | Defects at split primes and incompatible translations |
+| `python3 check_one_coefficient.py` | [one-coefficient-results.txt](one-coefficient-results.txt) | Two-chord determinants, lifted lines, formal conjugate variables and mixed triples |
+| `python3 check_projective_lengths.py` | [projective-lengths-results.txt](projective-lengths-results.txt) | Conic and full-rank Gram recovery, concentric circles and infinitesimal inversion |
+| `python3 check_fractional_fields.py` | [fractional-fields-results.txt](fractional-fields-results.txt) | An embedding without conjugation symmetry and products on cycles |
+| `python3 check_rotation_scales.py` | [rotation-scales-results.txt](rotation-scales-results.txt) | Scale recovery, exceptional bisectors and single predictions |
+| `python3 check_twisted_angles.py` | [twisted-angles-results.txt](twisted-angles-results.txt) | Fractional linear graphs on two lines and opposite rays |
+| `python3 check_operator_families.py` | [operator-families-results.txt](operator-families-results.txt) | Simultaneous invariance and root scales in small sums |
+| `python3 check_low_prime_tests.py` | [low-prime-tests-results.txt](low-prime-tests-results.txt) | Random side choices, kernel moments and fixed residual supports |
 | `python3 check_thin_steps.py` | [thin-steps-results.txt](thin-steps-results.txt) | Step heights, congruences with unequal minima and the stopping product |
 | `python3 check_middle_avoidance.py` | [middle-avoidance-results.txt](middle-avoidance-results.txt) | Conditional hit sums, isolated tuples and Bonferroni truncation |
 | `python3 check_thin_grids.py` | [thin-grids-results.txt](thin-grids-results.txt) | Missing inputs, frequency separation and weighted clearing |
