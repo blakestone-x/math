@@ -17,6 +17,9 @@
 
 **[Three-body Godbersen: all-dimensional equality criterion and full endpoint rigidity](Geometry/Artstein-Avidan-Chor-Ostrover-ThreeBody-Godbersen-Equality-AllDimensions-20261228/README.md)** · Exact touching-cone equality test for arbitrary convex bodies and every mixed order; complete homothetic-simplex classification at j=1,n−1 in every dimension, without polytopality or smoothness. New connected support-gap mechanism; Fryš same-body support machinery and source inequality credited. Intermediate explicit classification open. Two cold audits per result.
 
+
+**[Exact unitary spectral gap for disjoint-hole hypergraphs](Mathematical-Physics/Alon-Puder-Disjoint-Hole-Unitary-Spectral-Gap-20261228/README.md)** · Alon–Puder Conj. 1.7 confirmed for arbitrary sizes and weights of pairwise disjoint block complements via Grassmannian Radon singular products and degree-two Gram domination, exact spectral-gap matrices. General overlapping case open. Classical Radon machinery, unrestricted KMP prior and He example credited; two cold audits.
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
