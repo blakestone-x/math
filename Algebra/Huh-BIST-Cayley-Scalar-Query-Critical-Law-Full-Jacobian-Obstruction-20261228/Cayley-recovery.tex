@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.80in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\title{Exact recovery of a group multiplication tensor\\from scalar queries: a sharp critical window\\and a whole-Jacobian interpolation obstruction}
+\author{Blake Stone\\\small AI-assisted mathematical research draft}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We distinguish two observation models for a group multiplication tensor: a product query supplies the product of two labels, whereas a scalar Boolean query supplies only whether a specified third label is their product. For independently sampled uniform scalar queries, the exact uniqueness threshold is $(n^2/6)\log n$. At $m=(n^2/6)(\log n+t)$, $t>0$, the number of consistent labeled group tables converges to $2^Z$ with $Z$ Poisson of mean $-\log(1-e^{-t})-e^{-t}$; for $t\le0$ it diverges in probability. The proof combines the ordinary-query near-table reduction of Balister--Illingworth--Scott--Tamitegama with a new directed-cycle law. Separately, for the original whole-Jacobian regularizer of the HyperCube model, we construct exact sparse interpolators whose objective lies strictly below every exact full numerical reconstruction when fewer than $n^{3/2}$ product cells are observed. We do not make this latter claim for the masked empirical Hessian on product cells or for argmax classification.
+\end{abstract}
+
+\section{Observation models and main results}
+Let $G$ be an arbitrary group of order $n$ whose labels form $Q=[n]$. Write $P=\{(a,b,a*b):a,b\in Q\}$ and $\delta=\mathbf 1_P$. A scalar query is drawn independently uniformly from $Q^3$, with replacement, and reveals its Boolean membership in $P$. A product query instead samples $(a,b)$ and reveals $a*b$. The latter is the model of Balister--Illingworth--Scott--Tamitegama \cite{bist}, who prove the coupon-like threshold $(n/3)\log n$. The distinction matters for Huh's Open Problem 2 \cite{huh}, which discusses flatness-regularized tensor completion with $O(n\log n)$ samples. The original whole-Jacobian penalty \cite{iclr} and the masked empirical Hessian are also distinct.
+
+\begin{theorem}\label{main}
+For any sequence of labeled groups, let $C_n$ be the number of \emph{all} labeled group laws consistent with $m=\lfloor(n^2/6)(\log n+t)\rfloor$ independent scalar queries and their answers. For fixed $t>0$,
+\[
+C_n\ \Longrightarrow\ 2^Z,\qquad
+Z\sim {\rm Poisson}\big(-\log(1-e^{-t})-e^{-t}\big).
+\]
+For fixed $t\le0$, $C_n\to\infty$ in probability. Thus the limiting uniqueness probability is $e^{e^{-t}}(1-e^{-t})$ for $t>0$ and zero otherwise. If the true table is a uniformly relabeled fixed known group, the optimal Bayesian exact recovery probability is $\exp(-\E Z/2)$ on the positive side and zero on the nonpositive side.
+\end{theorem}
+In particular, the first unique scalar reconstruction time $T_n$ has $6T_n/n^2-\log n$ converging in law to the indicated uniqueness distribution. No efficiency of a reconstruction algorithm is asserted.
+
+\section{Reducing consistent tables to small relabelings}
+A scalar query is positive with probability $1/n$. Accepted positives form an iid stream of ordinary uniform product queries, and their count is $(1/6+o_{\PP}(1))n\log n$. For any fixed $\delta_0>0$, use \cite[Lemma 1]{bist} on the first $K(\epsilon)n$ accepted queries to reduce the candidate set to at most $n^{3\epsilon n/2}$ group laws with high probability. A candidate differing in at least $\delta_0 n^2$ product cells survives the next $\lfloor n\log n/12\rfloor$ positive queries with probability at most $(1-\delta_0)^{\lfloor n\log n/12\rfloor}$. Choosing $3\epsilon/2<\delta_0/13$ and taking a conditional union bound shows that all scalar-consistent candidates differ in fewer than $\delta_0n^2$ cells. Both stages fit inside the positive stream with high probability.
+
+The homomorphism stability argument \cite[Theorem 4 and Section 2.2]{bist} gives, for $\delta_0<2/9$, an isomorphism from the true law to each near candidate agreeing with the identity except on at most $3\delta_0 n/2$ labels. Thus every consistent law is $\sigma P$ for some permutation $\sigma$ of support size $k\le c_0n$, where $c_0$ can be any sufficiently small fixed constant.
+
+For such a permutation put $D_\sigma=P\triangle\sigma P$. Latin uniqueness means that modifying exactly one coordinate of a positive triple makes it negative. If the support is $R$ of size $k$, the number of positive triples with exactly one coordinate in $R$ is between $3k(n-2k)$ and $3kn$, by fixing the moved label and its coordinate and using the Latin property. Applying this also to $\sigma P$ yields
+\begin{equation}\label{diff}
+6k(n-2k)\le |D_\sigma|\le 6kn.
+\end{equation}
+Consistency implies no positive sample with exactly one coordinate in $R$. For $n^{3/5}\le k\le c_0 n$, union over support \emph{sets} gives probability bounded by
+\[
+\binom nk\exp\{-3mk(n-2k)/n^3\}
+\le\exp\{k[1+\log(n/k)-\tfrac12(1-2k/n)(\log n+t+o(1))]\}.
+\]
+For $c_0\le1/40$ the sum tends to zero. Thus every consistent table has a representing permutation with $k<n^{3/5}$, with high probability. Two such permutations representing the same law differ by an automorphism fixing more than $n/2$ labels. Its fixed set is a subgroup, hence the whole group. Representation is therefore unique in this range.
+
+For $t>0$, \eqref{diff} and at most $n^k$ candidate permutations moving $k$ labels give a probability at most $\exp(-(t-o(1))k)$ of any consistent permutation of that size, uniformly for $k<n^{3/5}$. The support sizes of all consistent permutations are consequently bounded in probability.
+
+\section{Poisson law of consistent cycles}
+A directed cycle of length $\ell\ge2$ acts as its permutation on the labels and fixes all others. Let $X_\ell$ count cycles consistent with the scalar samples. For a fixed finite list of distinct cycles, let $V$ be their union of vertices, $v=|V|$, and let $e$ be the number of distinct oriented arcs in their union. Then, uniformly over embeddings and the true group,
+\begin{equation}\label{union}
+\left|\bigcup_\gamma D_\gamma\right|=3(v+e)n+O_{v,e}(1).
+\end{equation}
+Indeed, true triples with exactly one label in $V$ number $3vn+O(v^2)$ and all are moved out by at least one cycle. For each distinct arc $a\to b$, replacing the one moved label $a$ of a true triple by $b$ makes $3n+O(v)$ new negative triples, each in the indicated union. These sets are disjoint across arcs by Latin uniqueness in the target coordinate. Triples with two or more $V$ labels number at most $3v^2$ in each of the finitely many positive tensors. Triples containing none are unchanged. This proves \eqref{union}.
+
+The probability of simultaneous consistency is thus
+\[
+(1-|\cup D_\gamma|/n^3)^m
+=n^{-(v+e)/2}e^{-t(v+e)/2}(1+o(1)).
+\]
+Every vertex in the arc union has in- and out-degree at least one. If distinct cycles intersect then $e\ge v+1$: equality $e=v$ would force a disjoint union of simple cycles. For fixed lengths the number of embeddings of the intersection pattern is $O(n^v)$, so all overlapping contributions to mixed factorial moments are $o(1)$.
+
+For disjoint cycles $e=v$. The ordered list of $r_\ell$ cycles of each length has $(n)_v/\prod_\ell\ell^{r_\ell}$ embeddings. Its contribution converges to
+$\prod_\ell(e^{-\ell t}/\ell)^{r_\ell}$. Thus each finite vector $(X_2,\ldots,X_L)$ converges to independent Poisson variables of means $e^{-\ell t}/\ell$. The overlapping bound also excludes intersecting consistent cycles of bounded length with high probability.
+
+\section{Composing cycles, uniqueness, and posterior success}
+For a bounded-support permutation $\sigma$ with disjoint constituent cycles $\gamma_j$, put $U=\cup_j D_{\gamma_j}$. On triples containing at most one member of its support, $D_\sigma$ and $U$ coincide; on the remaining triples their symmetric difference is $O_K(1)$ if the support size is at most $K$. This follows by counting positive triples with two specified support coordinates in each of $P,\sigma P,\gamma_1 P,\ldots$.
+
+The probability of avoiding either $D_\sigma$ or $U$ is $O_K(n^{-k})$ for a permutation of support $k$. Conditional on this avoidance, the probability of hitting the symmetric difference is $O_K(m/n^3)=O_K(\log n/n)$. Union over at most $n^k$ permutations of each bounded size shows, with high probability, consistency of each such permutation is equivalent to joint consistency of its constituent cycles.
+
+For $t>0$ the support tightness above implies all consistent cycles have bounded length with arbitrarily high probability. They are mutually disjoint with high probability for bounded lengths, and their total support is tight by $\sum_{\ell\ge2} e^{-\ell t}<\infty$. Increasing the bound $K$ in the equivalence argument, all subsets of these cycles give consistent permutations and every consistent law arises this way. The count $C_n$ is then $2^{\sum_{\ell\ge2}X_\ell}$, up to an error probability tending to zero after the cutoffs. The finite Poisson limits and summable tail give Theorem~\ref{main}. When $t\le0$, $\sum_{\ell=2}^L e^{-\ell t}/\ell$ diverges as $L\to\infty$. The distinct bounded cycles represent distinct tables by the automorphism argument, so $C_n\to\infty$ in probability.
+
+The labeled-orbit prior is uniform and the observation indices are independent of the table; the posterior is therefore uniform on consistent orbit members. The near-table reduction ensures that all candidates are isomorphic with high probability. Optimal success is the expected reciprocal of the count, whose limit is $\E[2^{-Z}]=\exp(-\E Z/2)$ when $t>0$, and zero otherwise. The stopping-time and sharp-leading-order assertions follow by monotonicity.
+
+\section{A deterministic obstruction for the whole Jacobian}
+Let $S$ now be a set of $m$ observed \emph{product cells}, with all $n$ numerical tensor coordinates in each cell specified. The HyperCube model \cite{iclr,hhj} uses matrix slices $A_a,B_b,C_c$ of size $n\times n$ and
+\[
+T_{abc}=\tfrac1n\operatorname{Tr}(A_aB_bC_c),\qquad
+\|M\|^2=\tfrac1n\operatorname{Tr}(M^*M).
+\]
+The original whole Jacobian penalty is, up to normalization,
+\[
+H=\sum_{a,b}\|A_aB_b\|^2+\sum_{b,c}\|B_bC_c\|^2+
+\sum_{c,a}\|C_cA_a\|^2.
+\]
+Because the target is Latin, this is also the regularizer used for exact Latin reconstruction by Huh--Horesh--Jeong \cite{hhj}. Fix one index $0$, write $E_{ij}$ for the standard matrix units, and take
+\[
+B_b=tE_{b,0},\qquad C_c=tE_{0,c},\qquad
+A_a=\frac n{t^2}\sum_{b:(a,b)\in S}E_{a*b,b}.
+\]
+Then $T$ equals the true one-hot tensor on the observed cells and vanishes on every unobserved cell. Direct multiplication and Hilbert--Schmidt orthogonality give $H=n(t^4+2m/t^2)$, minimized at $t^6=m$, with value $3nm^{2/3}$.
+
+The matrix AM--GM bound of \cite[Lemma 5 and Eq.~(22)]{hhj} is
+\[
+\|XY\|^2+\|YZ\|^2+\|ZX\|^2
+\ge3|\operatorname{Tr}(XYZ)/n|^{4/3}.
+\]
+Summing over the positive Latin support counts every pair once, hence $H\ge3\sum_{a,b}|T_{a,b,a*b}|^{4/3}$. Exact full numerical recovery requires $H\ge3n^2$. Thus when $0<m<n^{3/2}$, an exact observed-cell interpolator has strictly smaller objective than any exact full tensor representation. This also rules out exact recovery by a minimizing sequence below $3n^2$ if no optimum is attained.
+
+More quantitatively, for any parameters with $H\le3nm^{2/3}$, Jensen yields
+\[
+\frac1{n^2}\sum_{a,b}|T_{a,b,a*b}|\le\frac{\sqrt m}{n^{3/4}},\qquad
+\frac{\|T-\delta\|_F}{\|\delta\|_F}\ge 1-\frac{\sqrt m}{n^{3/4}}.
+\]
+For a nonnegative data loss vanishing at the sparse witness, the same $H$ upper bound holds at any global minimizer of loss plus positive multiple of $H$. Thus $O(n\log n)$ product cells cannot guarantee exact full numerical recovery under the whole Jacobian penalty.
+
+This does not imply wrong argmax classifications. The empirical Hessian trace on observed product cells differs:
+\[
+H_S^{\rm emp}=\sum_{(a,b)\in S}
+\left(\sum_c\|B_bC_c\|^2+\sum_c\|C_cA_a\|^2+n\|A_aB_b\|^2\right)
+\]
+up to common normalization. The argument above is not a comparison for this masked objective. The scalar-query impossibility instead holds for \emph{any} estimator in its own observation model.
+
+\paragraph{Scope and verification.} BIST's ordinary-query result and homomorphism stability, and Huh--Horesh--Jeong's matrix inequality and full reconstruction results, are essential prior. The distinct contributions concern independently sampled scalar membership queries and the numerical whole-Jacobian obstruction. Two independent internal mathematical audits and direct specialty searches passed on 28 December 2026. External priority and peer review remain provisional.
+\begin{thebibliography}{9}
+\bibitem{huh} D. Huh, Open problem: separating geometric and algorithmic compression via Cayley-table completion, \href{https://arxiv.org/abs/2605.29885}{arXiv:2605.29885v1} (2026), Open Problem 2.
+\bibitem{iclr} D. Huh, Discovering group structures via unitary representation learning, ICLR 2025, Eqs.~(5)--(6), Appendix C.
+\bibitem{hhj} D. Huh, L. Horesh and H. Jeong, Functional compression as Occam's razor: algebraic complexity from sensitivity minimization, \href{https://arxiv.org/abs/2511.23152}{arXiv:2511.23152v5} (2026), Eq.~(2), Appendix C.2.
+\bibitem{bist} P. Balister, F. Illingworth, A. Scott and Y. Tamitegama, Reconstructing groups, \href{https://arxiv.org/abs/2612.23357}{arXiv:2612.23357v1} (2026), Lemma 1 and Theorem 4.
+\end{thebibliography}
+\end{document}
+
