@@ -99,3 +99,5 @@ The two thresholds come from distinct mechanisms: stationary-scale excursion suc
 The WRS live paper and PDF page registries returned no matches by source ID 1808.10121 or exact phrase; 17 adaptive-Gibbs versions were unrelated. Diderot and AI Proof Watch live searches by source and title returned no matches. Conventional searches located the original papers and the December 6 Left to Solve proof, credited above. This is a bounded search, not a guarantee of novelty.
 
 - [Arbitrary irregular regularly varying target weights, exact threshold, speed and frozen exponential clock](General-RV-Targets.md)
+
+- [Borderline and nonsummable targets, all positive decay indices, marginal clock and MGF threshold](Borderline-And-Nonsummable-Targets.md)
