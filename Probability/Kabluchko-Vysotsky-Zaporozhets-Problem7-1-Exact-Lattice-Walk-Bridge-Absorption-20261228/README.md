@@ -10,3 +10,6 @@ The method builds directly on Kabluchko's [2026 cycle-rank formulas](https://arx
 ## Standalone and exact reproduction
 
 [Eight-page PDF](manuscript.pdf) · [LaTeX](manuscript.tex) · [Exact Python checker](check_planar.py) (run `python check_planar.py`; no dependencies). Root independently reproduced all counts. SHA-256 PDF `f1b1a018b1e054d6f44db300593c9ca44576f1da0638fc06beeb79ef02a35578`, TeX `745bb9f73d939dabf6f713ee9b74741398704afbcc839d78dda848163aad61fe`, checker `a996be7917aa9788cb5a3317322edae90ba0f57cfb3a6ea707f2f18d51914f55`.
+
+
+**High-dimensional follow-up:** [Problem 7.2: critical and lower exact phase laws and sharp supercritical closed absorption](../Kabluchko-Vysotsky-Zaporozhets-Problem7-2-High-Dimensional-Lattice-Phase-20261228/README.md).

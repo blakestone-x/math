@@ -26,6 +26,9 @@
 
 **[Aldous-type spectral gaps for all classical groups on compatible splits](Mathematical-Physics/Alon-Puder-Compatible-Split-Classical-Groups-Exact-TwoParticle-Gap-20261228/README.md)** · Exact reduction of infinite-dimensional Haar O(n), U(n), compact Sp(n) dynamics to two-particle Dirichlet–multinomial finite chain for every compatible weighted tree-split system, any orientation. Stronger than laminar/disjoint support. Arbitrary crossing splits and SO-only not claimed. Radon/known KMP priors credited; two independent cold audits.
 
+
+**[KVZ Problem 7.2: corrected sharp logarithmic-dimensional lattice phase diagram](Probability/Kabluchko-Vysotsky-Zaporozhets-Problem7-2-High-Dimensional-Lattice-Phase-20261228/README.md)** · Critical CLT and subcritical exact large-deviation equivalents for closed/interior walk and bridge; supercritical closed absorption behaves as 1/(2d) and 3/(2d), not general-position power law. Sharp upper interior open, no arbitrary d/n claim. Two independent cold audits.
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
