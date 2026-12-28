@@ -6,7 +6,7 @@
 
 - [Actual CGW finite-to-continuous reduction and endpoint Lean](Computational-Geometry/Cardinal-Goaoc-Wajsbrot-Affine-Polyhedron-Hitting-20261228/Actual-Affine-Hitting-Lean/README.md): 59 independently replayed actual declarations; [finite-cover criterion and expected bit-FPT](Computational-Geometry/Cardinal-Goaoc-Wajsbrot-Affine-Polyhedron-Hitting-20261228/Finite-Cover-Optimal-Witness-Expected-Bit-FPT.md) remain prose. [Paper](Computational-Geometry/Cardinal-Goaoc-Wajsbrot-Affine-Polyhedron-Hitting-20261228/Affine-Hitting.pdf).
 
-- [Dense critical random intersection graphs](Probability/Brennan-Bresler-Nagaraj-Bresler-Guo-Polyanskiy-RIG-Critical-Window-20261228/README.md): exact Gaussian likelihood/TV curve at d∼λn³, not simply first threshold; dense known-null model and prior attribution explicit.
+- [Dense critical random intersection graphs](Probability/Brennan-Bresler-Nagaraj-Bresler-Guo-Polyanskiy-RIG-Critical-Window-20261228/README.md): exact Gaussian likelihood/TV curve at d∼λn³, not simply first threshold; [all finite forced motif mixtures](Probability/Brennan-Bresler-Nagaraj-Bresler-Guo-Polyanskiy-RIG-Critical-Window-20261228/All-Finite-Forced-Motif-Mixtures.md) exactly classify asymptotic pairwise TV by two invariants. Dense known-null model and prior attribution explicit.
 
 - [GRT finite rigidity and determinant algebra Lean](Computational-Geometry/Gurjar-Rothmund-Thierauf-BoundedTreewidth-Rigidity-NC-20261228/Actual-Rigidity-Moment-Lean/README.md): 38 actual independently replayed declarations; entire high-dimensional rank branch with degeneracy orientation, low-dimensional NC argument remains prose.
 
