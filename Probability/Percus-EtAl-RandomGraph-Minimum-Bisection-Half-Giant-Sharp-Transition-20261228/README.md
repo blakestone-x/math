@@ -66,3 +66,7 @@ The dual branching rate c−1−log c equals c*−1−log c* for c*=c(1−ρ_c),
 [Companion: sharp half-log-log correction and all-optimal-cut geometry](Second-Logarithmic-Correction.md).
 
 [Exact bounded periodic correction and asymptotic greedy optimality](Bounded-Periodic-Correction.md): completes the O(1) correction for surplus bounded away from zero in the natural D scale, with no claim of exact integer optimum. Two independent cold audits.
+
+## Lean-checked finite allocation and analytic profile
+
+[GreedyBisection Lean module](GreedyBisection-Lean/README.md) independently compiled: 36 declarations and 72 standard-only axiom reports in separate proof and importer. The exact finite cut construction, branch charging and real periodic profile are checked; stochastic random-graph asymptotics are not formalized.
