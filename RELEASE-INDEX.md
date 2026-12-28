@@ -1,5 +1,9 @@
 # Chronological release index
 
+## December 28 — Convex plane tree reconfiguration algorithms
+
+**[Convex plane tree reconfiguration: explicit length-parameter FPT for all four flip types](Computational-Geometry/Aichholzer-Dorfer-Vogtenhuber-Convex-Plane-Tree-Reconfiguration-FPT-20261228/README.md)** · Deterministic $2^{O(k\log(k+1))}n$ for unrestricted, compatible, rotation and slide distance at most k, including unique edge labels. The GD2025 source already proves unrestricted/compatible FPT; rotation/slide length-parameter algorithms and broad bounded-edit MSO reduction are the distinct scopes. Two cold audits and precise Nichols empty-triangle clarification; no full unparameterized OP3 claim.
+
 ## December 28 — Full moving-parameter giant-component conjecture
 
 **[Growing random graphs: full strict above-window multiplicative giant law](Probability/Jorritsma-Maillard-Morters-GrowingGraph-Sharp-BarelySupercritical-Rate-20261228/README.md)** · Complete internally audited proof of **Jorritsma–Maillard–Mörters Conjecture 2.6** (arXiv:2512.18937v1): |L_n|/(n exp(−π/(2κ_n)))→D_γ>0 whenever β_n→β_c and liminf κ_n log n>π. D_γ is characterized by a unique critical ODE front; second-largest is o_P(nθ), and susceptibility χ_n/(nθ²)→1. Three cold mathematical audits; earlier Leifhelm thesis inaccessible, priority provisional. Boundary window remains open; full stochastic proof is prose.
