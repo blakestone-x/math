@@ -44,6 +44,9 @@
 
 **[Eulerian Cartesian complete-graph arborescence extrema](Graph-Theory/Gilman-Cartesian-Complete-Graphs-Arborescence-Extrema-20261228/README.md)** · Gilman unrestricted aspect growth: log extremal ratio Θ(min(m,n)) and sharp leading logarithmic constants log cosh1 and 1/2 throughout min=o(max), both parity families. Exact balanced-aspect constants and multiplicative counts open. Two cold audits; classical Pfaffian prior credited.
 
+
+**[Exact two-particle Dirichlet–multinomial sector in Lean](Mathematical-Physics/Alon-Puder-Compatible-Split-Classical-Groups-Exact-TwoParticle-Gap-20261228/Lean-Exact-Two-Particle-Sector/README.md)** · All occupation states summing to two, arbitrary positive rational site weights/blocks/rates, literal transition matrix, detailed balance, normalization, projection idempotence and unlabeled lumping; 76 names and 152 independent standard-only reports. Group representation/spectral equivalence remain prose; CQS prior, no KMP novelty claim.
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.

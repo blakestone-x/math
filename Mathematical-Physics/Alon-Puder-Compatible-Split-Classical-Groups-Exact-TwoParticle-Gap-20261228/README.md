@@ -16,3 +16,6 @@ This establishes Alon–Puder [Conj. 1.7/1.14](https://arxiv.org/html/2603.00353
 ## Standalone manuscript and exact example
 
 [Seven-page PDF](paper.pdf) · [TeX](paper.tex) · [BibTeX](references.bib) · [Exact SymPy replay](replay.py) · [Output](replay-output.txt). The explicit 10-state nonlaminar example has strictly smaller quadratic than linear gap for O(4) and U(4); Sp(4) ties at 8/3. Independently rerun with byte-identical output. The crossing example obstructs this proof mechanism, not the unrestricted conjecture. SHA-256 PDF `9865195aba2aefe79dd07fc45954d922118f08663f1572f96ad3855b1f782e3f`; TeX `f68ce665586ddc3142cd04955d3a2b086625ee3572f9faf66dac76544f3773d1`; replay `6a883584fc9151982800a0e959f0a25b6a2f19af5630d52038b2d0794aedd113`.
+
+
+[Actual finite two-particle sector in Lean](Lean-Exact-Two-Particle-Sector/README.md): formal matrix, balance and projection properties. Full group spectral equality remains prose.
