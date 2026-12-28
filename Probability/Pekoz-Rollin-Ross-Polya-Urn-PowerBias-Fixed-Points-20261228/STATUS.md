@@ -1,3 +1,8 @@
 # Status and scope
 
 Two independent cold mathematical/source audits passed. Exact affirmative Question 3.1 (unique scale), negative Question 3.3 (no distinct parameter solutions), arbitrary positive-integer power-bias mixture existence, and Conjecture 3.2 inversion under source Theorem 1.3 hypotheses. Explicit necessary endpoint correction for arbitrary UL coefficients in arXiv v2 Lemma 1.1, not a claim that the actual urn limit theorem fails. The family/characterization and source limiting constants are prior. He deterministic immigration calendar prior distinct. No first priority beyond provisional negative registry search; prose proof, not Lean or independent human acceptance.
+
+
+## All-renewal Q3.7 follow-up
+
+   [Q3.7 all-renewal almost-sure normalization](Probability/Pekoz-Rollin-Ross-Polya-Urn-PowerBias-Fixed-Points-20261228/All-Renewal-Normalization.md): exact finite-mean LlogL threshold and deterministic slowly varying correction, all real conditional moments in admissible range; infinite-mean reciprocal criterion prior Newman 1990 credited, source PRR integer/epoch formulas and He deterministic calendar prior. Two cold audits, no general fixed-point law identification outside source.

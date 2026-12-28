@@ -76,3 +76,8 @@ For any sequence a as source whose ψ products sum to1 (exact criterion §2), po
 
 
 Priority follow-up: direct Diderot and Luminary exact and author/topic queries found no matching fixed-point resolution. He WRS-P009553 treats deterministic immigration calendars, not this fixed-point identification; separate calendar results must credit it. Direct WRS exact and broad queries found no corresponding fixed-point theorem. Historical priority remains provisional. Definition 2.1 admits a zero index, but the positive-integer mixture class in Proposition 2.2(ii) and the question itself is the stated scope of this packet.
+
+
+## All-renewal Q3.7 follow-up
+
+   [Q3.7 all-renewal almost-sure normalization](Probability/Pekoz-Rollin-Ross-Polya-Urn-PowerBias-Fixed-Points-20261228/All-Renewal-Normalization.md): exact finite-mean LlogL threshold and deterministic slowly varying correction, all real conditional moments in admissible range; infinite-mean reciprocal criterion prior Newman 1990 credited, source PRR integer/epoch formulas and He deterministic calendar prior. Two cold audits, no general fixed-point law identification outside source.
