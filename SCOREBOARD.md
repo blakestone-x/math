@@ -1,5 +1,10 @@
 # Proof fleet scoreboard
 
+## Contact resistance and the sign of peak change · 27 December 2026
+
+- [Arbitrary spatial variation](science/hidden-heat/finite-designs/bridge/bonds/sweep/README.md) — A new square-average lemma and 2,048 local upper bounds per cooling law close the earlier peak gap through dimensionless cap 0.007 and beyond. The modified surface square alone beats the previous maximum.
+- [Common uniform resistance](science/hidden-heat/finite-designs/bridge/bonds/optimized/README.md) — At least one peak crossing in (0.158, 0.169) with fixed cooling and (0.452, 0.475) with finite exchange. [All-resistance proof](science/hidden-heat/finite-designs/bridge/bonds/optimized/extreme.md) of lower mean in both cases and limiting peak ratio 129/1120. Proposed computer-assisted proofs. Uniqueness of crossings and experimental validation remain open.
+
 ## [Black-hole observability · 27 December 2026](science/black-hole-optics/2026-12-27-observability/README.md)
 
 - **Coupled kinetic probes:** proposed exact finite-duration spherical horizon/non-horizon ambiguity with a shared fixed positive-mass incident returning pulse. Near the photon sphere admissible mass may be small; arbitrary mass version is weak-field only.

@@ -1,5 +1,7 @@
 # What happens when the materials are imperfectly bonded?
 
+**Follow-up · 27 December 2026.** We can now [certify the peak throughout the stated resistance range](sweep/README.md), even for independent profiles. [Optimized trials](optimized/README.md) also bracket a sign reversal for each cooling law with one common uniform resistance. The [all-resistance calculation](optimized/extreme.md) proves the corresponding mean always falls. The estimates below record the earlier method and its limits.
+
 **27 December 2026 · Addendum to the [rectangular plate](../README.md).** This is a proposed continuum proof with a rational arithmetic certificate. The added bridge connects unlike materials in the original design. Putting resistance at every remaining change of material could alter the temperature pattern. We allow independent contact resistances, including perfect contacts, in the two specimens.
 
 ## 1. Results at the illustrative scale
@@ -99,4 +101,4 @@ Run **OPENBLAS_NUM_THREADS=1 python3 -B verify_bonds.py** here, with NumPy and S
 
 For $f$ use the original flux $(W_y,y-16-W_x)$. For $g$ use $(W_y,-\mathbf{1}_{x<1}\min(16-y,1)-W_x)$. The added vertical component has the required divergence and vanishes at the top. Its discontinuity across $x=1$ is tangential. The stream function has the same zero traces as before. On an edge of length $l$ the integral of $(v-W')^2$ for constant $v$ is $lv^2-2v(W(l)-W(0))+\int|W'|^2$. All joins are unions of full polynomial cell edges. The edge stiffness matrix integrates the final term exactly. The bounds on $P_f,D_f$ and all square roots in the final comparisons use outward rounding.
 
-**Open calculation.** The peak estimate here uses continuous temperature trials even at imperfect contacts. Optimizing discontinuous trials and including the interface contribution in the flux minimization should reduce the error at a specified positive resistance. Whether the true peak still rises over the entire range covered by the two-source estimate remains unresolved.
+**Earlier open calculation, now resolved in the follow-up.** The peak estimate here uses continuous temperature trials even at imperfect contacts. Optimizing discontinuous trials and including the interface contribution in the flux minimization should reduce the error at a specified positive resistance. The [square-average proof](sweep/README.md) now covers the true peak over the full range.

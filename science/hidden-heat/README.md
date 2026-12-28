@@ -1,5 +1,9 @@
 # Peak temperature from boundary observations
 
+## How the bridge changes sign · 27 December 2026
+
+[Spatially varying bonds](finite-designs/bridge/bonds/sweep/README.md) still give a higher maximum throughout the previous resistance range. [Uniform-bond certificates](finite-designs/bridge/bonds/optimized/README.md) bracket two sign changes, one for each cooling law. [The mean falls for every common resistance](finite-designs/bridge/bonds/optimized/extreme.md). All are proposed model results pending external review.
+
 ## Finite designs and small-contrast limits · 27 December 2026
 
 [Illustrated overview](finite-designs/overview/Heat-and-hot-spots.pdf) · [Technical index and verification](finite-designs/README.md) · AI-assisted proposed proofs, pending external review
