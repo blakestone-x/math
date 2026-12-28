@@ -13,3 +13,8 @@ Two separate internal cold mathematical/source audits passed for each of the tra
 ## Uniform moving-rate follow-up
 
    [Uniform moving-rate terminal crossover](Probability/Grebenkov-Exterior-Catalytic-Branching-Critical-All-Geometries-20261228/Uniform-Near-Critical-Terminal-Crossover.md): uniform coefficient error O(k^(−5/2)), exact exp(−Bs²) cutoff for (θ−1)√k→s and finite/full terminal tail including defective mass; dual audits, not an observation-time law.
+
+
+## Finite-time near-critical window
+
+   [Finite-time near-critical rare-population limit](Probability/Grebenkov-Exterior-Catalytic-Branching-Critical-All-Geometries-20261228/Near-Critical-Finite-Time-Rare-Law.md): exact fractional Riccati measure, all integer moment profiles and every positive real p phase with critical p=1/2 logarithm; two cold audits. He constant-rate mean prior credited; single-time not path law.
