@@ -1,3 +1,5 @@
 # Chordal Identification is W[2]-hard under arbitrary vertex mergers
 
 Complete negative answer to [Golovach–Morelle–Paulusma IPEC 2026, arXiv2604.24325v2 §6](https://arxiv.org/html/2604.24325v2): arbitrary (including nonadjacent) identifications to chordal graphs is W[2]-hard, exact optimum-preserving Hitting Set reduction, even connected input with no induced holes longer than four. Replicated gadgets protect the arbitrary-bag quotient; earlier Lokshtanov–Misra–Saurabh edge-contraction graph expressly credited. Interval identification separate/unknown; no W[2] membership claim or concrete approximation factor beyond cost-preserving transfer. [Proof](Proof.md) · [Three cold audits](Audit-Analysis.md), [Proof](Audit-Proof.md), [Director](Audit-Director.md). Direct latest published source gates no exact matching arbitrary identification theorem, priority provisional.
+
+**Lean verification:** [Actual Hitting Set reduction and optimum iff](Lean/README.md), 47 declarations and 94 axiom reports; independently replayed. Full finite mathematical reduction, not the separate complexity inference or input-class restriction.
