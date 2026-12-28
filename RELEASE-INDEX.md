@@ -1,5 +1,9 @@
 # Chronological release index
 
+## December 28 — Exact unequal urn critical mixing law and growing-graph attribution
+
+**[Unequal macroscopic Bernoulli–Laplace: exact Gaussian profile and one-step critical correction](Probability/Griffin-Unequal-Bernoulli-Laplace-Macroscopic-Gaussian-Profile-20261228/README.md)** · All fixed positive capacity/color proportions with contraction bounded away ±1, uniform t≥2 and exact one-step variance defect. Explicit h=1/5,η=2/5,k/n=4/25 yields mixing time1 at TV accuracy1/2, refuting literal Griffin v1 Thm4.2 lower2. Existing center/window and He sublinear Gaussian profile credited. Dual cold audits; no general cutoff or near-full claim.
+
 ## December 28 — Linear sorting of all functional-graph words
 
 **[Exact linear-time ordered partition of all infinite functional-graph words](Computer-Science/Alanko-Depuydt-Marchet-Puglisi-Linear-SBWT-Union-20261228/All-Infinite-Orbit-Sorting.md)** · Parity-depth recursive sorting of transient states with periodic rank boundary, O(N) deterministic time/words even polynomial integer alphabet. Simultaneous union of arbitrarily many same-k DNA SBWTs in O(total padded inputs), and allowed membership selection O(N+M). Cotumaccio linear circular suffixes and earlier general DFA sorting credited. Two cold audits and 9,330 exact logic tests; no general DFA linear claim.
