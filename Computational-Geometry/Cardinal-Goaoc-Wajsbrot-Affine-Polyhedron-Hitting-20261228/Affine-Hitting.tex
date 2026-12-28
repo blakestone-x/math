@@ -1,0 +1,110 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\title{Hitting affine families of polyhedra:\\ nonattainment, hardness, and a one-parameter repair}
+\author{Blake Stone\\\small Independent research, with substantial AI assistance}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study two open directions in Cardinal, Goaoc and Wajsbrot's MFCS 2025 paper. A family of nonempty planar polyhedra has a finite, unattained stabbing frontier, refuting their proposed endpoint criterion. A separate exact embedding of arbitrary finite bounded polytope families into a two-parameter affine family gives W[1]-hardness even for nonempty axis-aligned rectangles in dimension two and constant constraint normals. Nevertheless the intended one-parameter decision theorem survives: tracking open and closed reachable frontiers and evaluating infinitesimal LP feasibility gives $O_d(km^2)$ operations in the source's bounded-degree real algebraic model. Fixed $k,d$ retain the source's polynomial bit-complexity interpretation. We distinguish the hardness transfer, based on Marx's discrete hardness theorem, from the new continuous embedding.
+\end{abstract}
+\section{Model and two questions}
+For an interval or a compact polytope $\Omega$, consider
+\[
+ P(\omega)=\{x\in\R^d:A(\omega)x\le b(\omega)\},
+\]
+where the coefficient functions are affine. A hitting set meets every fiber. Cardinal, Goaoc and Wajsbrot \cite{cgw} give a quadratic one-parameter algorithm for bounded fibers at fixed dimension and budget; their Section 5 asks about unbounded endpoints and parameterized tractability. We treat closed polyhedra, including empty and unbounded ones, and preserve the source's convention for infeasibility. The results below are internal mathematical reconstructions, not externally peer-reviewed.
+
+\begin{theorem}[Nonempty endpoint counterexample]
+There is an affine family of nonempty polyhedra with an unattained single-point hitting frontier, even though the terminal polyhedron is nonempty.
+\end{theorem}
+\begin{proof}
+On $[0,1]$ put
+\[
+ P(t)=\{(x,y):y\le2t,\ (1-t)x+y\ge t\}.
+\]
+Every fiber contains $(0,t)$. For $t<1$, the point $(t/(1-t),0)$ lies in $P(0)\cap P(t)$. At a fixed point the constraints are affine in the parameter, so this point hits every intermediate fiber. Thus the supremum of hittable prefixes is 1. But $P(0)$ requires $y\le0$, while $P(1)$ requires $1\le y\le2$. Their intersection is empty, although both fibers are nonempty. In fact any point hitting both $0$ and $t<1$ has $x\ge t/(1-t)$, so the witness escapes to infinity.
+\end{proof}
+
+\section{Finite families inside a continuous two-parameter family}
+\begin{theorem}[Exact embedding]
+Every finite family $Q_1,\ldots,Q_N$ of nonempty bounded rational polytopes in $\R^d$ is equivalent, for arbitrary hitting sets, to an affine polyhedron family on a rational two-dimensional parameter polytope. All fibers are nonempty and bounded, and their constraint normals are constant. If the $Q_i$ are axis-aligned rectangles, so are all fibers. The construction has polynomial encoding length.
+\end{theorem}
+\begin{proof}
+Take a common rational box $B$ containing all $Q_i$, and write $Q_i=\{x:A_ix\le b_i\}$. If needed repeat an element to make $N\ge3$. Set
+\[
+ v_i=(i,i^2),\qquad \Omega=\operatorname{conv}\{v_1,\dots,v_N\},\qquad
+ h_i(t,s)=s-2it+i^2.
+\]
+The polygon has rational lower edge inequalities
+$s\ge(2i+1)t-i(i+1)$ and upper edge $s\le(N+1)t-N$. At a vertex $h_i(v_j)=(j-i)^2$. Affinity gives $h_i\ge0$ on $\Omega$, and for $i\ne j$, $h_i+h_j\ge1$ there. Hence at most one index has $h_i(\omega)<1/2$.
+Choose a rational $M\ge0$ large enough that
+$a^\top x-b\le M/2$ on $B$ for every row inequality of every original polytope. Such a bound follows directly from the box endpoints. Define
+\[
+ P(\omega)=B\cap\bigcap_{i=1}^N
+ \{x:A_ix\le b_i+M h_i(\omega){\bf 1}\}.
+\]
+A group with $h_i\ge1/2$ is redundant on $B$. At $v_i$, $P(v_i)=Q_i$; at any other parameter, either every group is redundant or only one group may be active, so $P(\omega)$ contains one $Q_i$ (or all, if it equals $B$). Therefore a point set hits all fibers iff it hits every $Q_i$. The box bound and coefficients have polynomial bit length; axis-aligned constraints remain axis-aligned. If the input polytopes are full-dimensional, every fiber is too.
+\end{proof}
+\begin{theorem}[Fixed-dimension hardness]
+Affine-family hitting is W[1]-hard in the hitting budget $k$, even when $d=2$ and the parameter dimension is two, all fibers are nonempty bounded rectangles and their normals are constant.
+\end{theorem}
+\begin{proof}
+Marx's W[1]-hard unit-square covering problem \cite[Theorem 5]{marx} uses half-open translates. On a rational grid of step $\delta=1/D$ with $D\ge2$, a set fits such a square iff both coordinate spreads are at most $1-\delta$. Rescale by $1/(1-\delta)$ to obtain precisely closed-unit-square covering, without changing $k$ or polynomial encoding length. By symmetry, covering points $c_i$ with $k$ arbitrary closed-unit-square translates is equivalent to piercing $Q_i=c_i+[-1/2,1/2]^2$ with $k$ points. Apply Theorem 2. The continuous parameter domain has constant dimension and the optimum is preserved exactly. This gives the claimed lower bound, conditional in the usual sense on $\mathrm{FPT}\ne\mathrm{W[1]}$.
+\end{proof}
+For the source's finite-adaptability reduction, take no first-stage decision, zero objective, and two-dimensional recourse. The same construction gives the hardness of choosing $k$ fixed second-stage vectors satisfying the affine constraints for every uncertainty scenario. This is not a new discrete hardness result, nor a general assertion about approximation.
+
+\section{Repairing the one-parameter algorithm}
+Let $I=[a,b]$. The hit set of a fixed point is a closed interval, possibly empty or a singleton. Define
+\[
+ R_j=\{t:[a,t]\text{ has a hitting set of at most }j\text{ points}\}.
+\]
+If $P(a)$ is empty, reject. Otherwise each $R_j$ is a nonempty initial interval, and is represented by a frontier $s_j=\sup R_j$ and the bit indicating attainment. The first set satisfies
+$t\in R_1$ iff $P(a)\cap P(t)\ne\varnothing$.
+\begin{lemma}[Exact frontier recurrence]
+For $t<s_j$, $t\in R_{j+1}$. For $t\ge s_j$, membership is equivalent to
+\[
+\begin{cases}
+P(s_j)\cap P(t)\ne\varnothing,&s_j\in R_j,\\
+\exists\, v\in[a,s_j):P(v)\cap P(t)\ne\varnothing,&s_j\notin R_j.
+\end{cases}
+\]
+\end{lemma}
+\begin{proof}
+An overlap point extends a covered prefix, proving sufficiency. For necessity, a finite interval cover of $[a,t]$ yields a chain from $a$ to $t$ by choosing at each endpoint a covering interval that extends furthest. Unless $t$ is already reached, one such interval extends beyond the endpoint, by finiteness of the cover. No interval repeats. If $j+1$ intervals are needed, the first $j$ cover a prefix ending at $v\in R_j$ and the last also covers $t$. If the frontier is attained, the last covers $s_j$ because $v\le s_j\le t$. If open, $v<s_j$. The case already covered with $j$ points is immediate.
+\end{proof}
+
+\begin{theorem}[Unbounded decision algorithm]
+For affine families on one finite interval with arbitrary closed polyhedral fibers, the $k$-point decision problem has an exact $O_d(km^2)$ real-algebraic operation algorithm in the source's bounded-degree model. Fixed $k,d$ have polynomial bit complexity for rational inputs.
+\end{theorem}
+\begin{proof}
+For an open frontier $s$ and $t\ge s$, the existence of an overlap at some $v<s$ is equivalent to overlap for all sufficiently close $v=s-\varepsilon$: the same point hits intermediate parameters. Substitute $s-\varepsilon$ in the two-fiber LP feasibility test. A fixed-dimensional LP comparison uses sign tests on polynomials of bounded degree in the coefficients, as in \cite{cgw,megiddo}. Each substituted sign for sufficiently small positive $\varepsilon$ is the sign of its first nonzero coefficient in $\varepsilon$. A finite decision path has a common ordinary positive interval on which all its comparisons are valid. Thus the symbolic test represents actual left-hand feasibility, not a limiting point at infinity. If necessary, a bounded-below Phase I LP minimizes $u\ge0$ under $Ax\le b+u{\bf1}$.
+
+To locate $r=\sup R_{j+1}$, compare any trial $t$ to $r$ by evaluating membership at $t-\delta$ and $t+\delta$ for positive infinitesimal $\delta$. For an interior trial the two-bit outcomes $(1,1),(1,0),(0,0)$ distinguish $t<r$, equality and $t>r$. At the endpoints use the relevant one-sided comparison. If the inner $\varepsilon$ is needed, first extract its coefficient signs and then those in $\delta$; this implements the ordered quantifiers without requiring a uniform $\varepsilon$ across $\delta$. All degrees remain bounded in fixed dimension. The comparator costs $O_d(m)$.
+
+Apply the source's parametric search: simulate its bounded-degree comparator at the unknown $r$. For each comparison polynomial isolate its boundedly many real roots and use the comparator at those roots to determine which interval contains $r$, or detect equality. A path that encounters no equality root would persist on a neighborhood of $r$ and could not distinguish equality from nearby points. Thus at most $O_d(m)$ comparisons, each with $O_d(m)$ search cost, locate $r$. A separate ordinary membership test gives its attainment bit. Iterate for $k$ steps, accepting exactly when $b$ is attained. For fixed $k,d$ each endpoint is described by a bounded-length chain of selected bounded-degree algebraic roots, giving the same fixed-parameter bit interpretation as the source. No variable-$k$ deterministic Turing FPT conclusion is claimed here.
+\end{proof}
+\section{Finite cover existence and actual optimal witnesses}
+\begin{theorem}[Finite cover criterion]
+If $a<b$, there exists a finite hitting set if and only if every $t\in(a,b]$ has some $v<t$ in $I$ with $P(v)\cap P(t)\ne\varnothing$, and every $t\in[a,b)$ has some $w>t$ in $I$ with $P(t)\cap P(w)\ne\varnothing$. For fixed $d$ these conditions are decidable in polynomial bit time on rational inputs.
+\end{theorem}
+\begin{proof}
+If a finite family of closed hit intervals covers $I$, a sequence approaching $t$ from the required side must have infinitely many members in one interval. That interval contains $t$ by closedness and some point strictly on that side. Conversely the two promised intervals at each interior point cover a relative neighborhood; endpoints need only their one-sided interval. Compactness gives a finite subcover. Each condition is a quantified real-algebraic formula in at most $d+2$ variables, using degree at most two and $O(m)$ constraints, so fixed-dimensional quantifier elimination has polynomial bit complexity in the input \cite{bpr}.
+\end{proof}
+Consequently one can first test whether any finite cover exists, then run the frontier algorithm only if it does. At the first attained $b$, backtrack the chain of prefixes: use an LP witness of overlap at each attained previous frontier; at an open one, choose an actual positive $\varepsilon$ small enough to preserve the symbolic feasibility path and solve at $s-\varepsilon$. At each stage this gives a genuine point covering the next interval. The result is an optimal finite hitting set. For a strengthened randomized expected bit-FPT construction in $(d,k)$ with local Seidel comparisons and exact root-ordinal representations, see the accompanying mathematical proof; it is separate from the deterministic real-operation bound above.
+
+\section{Scope}
+The first theorem disproves the literal endpoint conjecture; the second and third address the distinct general parameterized-hardness question. The last theorem repairs the intended positive one-parameter result despite nonattainment. The proofs use standard linear programming and parametric search, and the hardness relies on an earlier discrete result. The contribution is the continuous embedding and the open/closed frontier correction. External novelty and scrutiny remain open. These mathematical statements do not constitute a practical performance claim about a commercial robust-optimization solver.
+
+\begin{thebibliography}{9}
+\bibitem{cgw} J. Cardinal, X. Goaoc, S. Wajsbrot, \emph{Hitting and covering affine families of convex polyhedra, with applications to robust optimization}, MFCS 2025, LIPIcs 345, article 33. \href{https://doi.org/10.4230/LIPIcs.MFCS.2025.33}{doi:10.4230/LIPIcs.MFCS.2025.33}; arXiv:2504.16642.
+\bibitem{marx} D. Marx, \emph{Efficient approximation schemes for geometric problems?}, ESA 2005, LNCS 3669, 448--459. \url{https://www.cs.bme.hu/~dmarx/papers/marx-esa2005.pdf}.
+\bibitem{megiddo} N. Megiddo, \emph{Linear programming in linear time when the dimension is fixed}, J. ACM 31(1), 114--127 (1984).
+\bibitem{bpr} S. Basu, R. Pollack, M.-F. Roy, \emph{Algorithms in Real Algebraic Geometry}, 2nd ed., Springer (2006).
+\end{thebibliography}
+\end{document}
