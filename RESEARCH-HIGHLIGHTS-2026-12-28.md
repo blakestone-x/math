@@ -16,6 +16,8 @@ Selected high-value work, ranked by mathematical scope and the strength of the e
 
 **[Resonant quantum quenches: exact orbit criterion and sharp log-law counterexample](Mathematical-Physics/Qing-Chen-Zhang-FreeFermion-MobilityEdge-CutSpectralMass-and-Generic-GAA-Volume-Law-20261228/Resonant-Orbit-Criterion.md)** · Arbitrary energy degeneracy/gap resonance; maximal eigenvector balance alone can still yield only Θ(log L) random mean entropy. [Sharp beta-Hankel bound](Mathematical-Physics/Qing-Chen-Zhang-FreeFermion-MobilityEdge-CutSpectralMass-and-Generic-GAA-Volume-Law-20261228/Sharp-Logarithmic-Entropy.md), dual internal audits; classical SLAC dispersion credited. [Nonlocal Poisson sharp L²/log regularity](Analysis/Mustapha-Alali-Albin-Nonlocal-Poisson-Sharp-Interior-Regularity-20261228/README.md): prior-derived exact source application and unified all-dimensional classification, dual audits with explicit prior correction.
 
+**[Cograph eigenspaces: universal graph-only sensors under arbitrary diagonal potentials](Graph-Theory/Ghorbani-Cographs-Universal-Sensors-Heterogeneous-Diagonal-Potentials-20261228/README.md)** · At most Dilworth width coordinates determine eigenspaces of aA+bJ+diag(c), sharp, away from explicit diagonal resonances. Prior ordinary Q/adjacency cases credited; dual audits, broad prior-derived unification.
+
 ## Top mathematical results
 
 | Rank | Result | What is new in this packet | Evidence and limits |

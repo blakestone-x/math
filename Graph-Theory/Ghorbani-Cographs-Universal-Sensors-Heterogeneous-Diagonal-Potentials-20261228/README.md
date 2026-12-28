@@ -1,0 +1,7 @@
+# Universal sensor sets for cographs with arbitrary diagonal potentials
+
+For a fixed cograph G of vicinal (Dilworth) width w, choose a graph-only set S of at most w vertices. For **every** real matrix M=aA+bJ+diag(c_v) with arbitrary heterogeneous diagonal, the same coordinates determine every eigenspace at λ outside the explicitly finite diagonal resonance set {c_v,c_v−a}. Hence multiplicity≤w; at exceptional λ with r offending coordinates, multiplicity≤r+w(residual induced graph). The upper bound is sharp. An alternative connected example with nonzero all-pairs coupling and heterogeneous real potentials achieves equality at all w (ordinary adjacency connected sharpness is known).
+
+The theorem unifies the classical A, Seidel, distance and ordinary-Q multiplicity bounds, with arbitrary heterogeneous potentials and a universal observation set as the distinct extension. **Mandatory prior:** Ghorbani's 2018 threshold module and alternating zero propagation; Ghorbani's connected sharpness; Lou–Lin and Li–Wang–Brunetti graph-specific cases; He WRS-P007109/P011418/P013050 already address Manna–Mandal–Tura OP14.4 ordinary Q density/multiplicity/cospectrality. No first named solve, no ordinary Q sharpness novelty, no new physical implementation claim.
+
+[Proof](Proof.md) · [Connected sharpness example](Connected-Sharpness.md) · [Geometry audit](Audit-Geometry.md) · [Director audit](Audit-Director.md). Two independent internal audits, historical priority provisional, no external peer review or Lean claim.
