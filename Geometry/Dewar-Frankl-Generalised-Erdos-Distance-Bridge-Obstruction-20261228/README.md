@@ -1,5 +1,9 @@
 # Generalized Erdős distances and the role of bridges
 
+## Erdős 604, unbounded powers on sparse primes · 28 December 2026
+
+[Sparse powers](pin-couplings/sparse-powers.md) proposes the sharp pin sum for arbitrary correlated residue patterns modulo $Q\le m^{1-\epsilon}$ at fixed positive density on permitted sites in a Gaussian square of side $m$, when $\sum_{p\equiv1\bmod4,\ v_p(Q)>K}p^{-1/40}$ is bounded for some fixed $K$. The exponents in this sum can grow arbitrarily. A [stable inequality](pin-couplings/sparse-powers.md#5-a-stable-inequality-for-the-orders) pays for specifying the exceptional powers. The next question is to remove the summability condition. The unrestricted planar question is open.
+
 ## Erdős 604, arbitrary masks at bounded split exponents and a planar rank test · 28 December 2026
 
 * [Moving cosets](pin-couplings/prime-square.md) and [three choices of fixed label](pin-couplings/three-labels.md) propose $\sum_x D_x(P)\gg n^2/\sqrt{\log(2n)}$ on Gaussian squares of side $m$, for **any** nonempty residue pattern modulo $Q\le m^{1-\epsilon}$ with $v_p(Q)\le K$ at primes $p\equiv1\bmod4$. The exponent bound is fixed, and $P$ has fixed positive density on the allowed sites. The proof handles a first digit specified by previous primes with arbitrary lifts. It also handles correlations across both coordinates and all prime powers.

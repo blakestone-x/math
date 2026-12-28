@@ -10,6 +10,10 @@ $$
 $$
 This would imply the strong maximum-pin bound by averaging. For a fixed connected simple graph with $v$ vertices and $k$ bridges the target is $\gg_G n^{v-1}/L^{k/2}$ labeled length records on injective drawings. **Both unrestricted problems remain open in this work.**
 
+## Unbounded powers on sparse primes · 28 December 2026
+
+[Sparse powers](sparse-powers.md) allows arbitrary exponents on the split primes above a fixed exponent bound $K$ provided their sum of $p^{-1/40}$ stays bounded. This includes any fixed number of such primes, or any sequence growing at least geometrically. All other assumptions of [Three labels](three-labels.md) are unchanged. A stability estimate on the orders controls the cost of specifying these powers. [Checks](check_sparse_powers.py) · [Output](sparse-powers-results.txt)
+
 ## Every mask at bounded split exponents · 28 December 2026
 
 [Three choices of fixed label](three-labels.md) proposes the sharp pin sum whenever $Q\le m^{1-\epsilon}$ and $v_p(Q)\le K$ for every prime $p\equiv1\bmod4$, with $K$ fixed. Take any nonempty set of Gaussian residues modulo $Q$ and fixed positive density on the allowed sites of the square of side $m$. There are no conditions on the probabilities, branching or correlations of the residues. The exponents at all other primes are unrestricted.
@@ -123,4 +127,4 @@ The conditional steps are subject to the specified repository arguments and inte
 
 ## Reproduction
 
-Run `python3 replay.py` in this directory. The [runner](replay.py) uses the standard library and compares all twenty-nine scripts with their corresponding text outputs. The tests check finite identities, examples, counts and exponent calculations. They cannot verify the full proofs, the asymptotic estimates or novelty.
+Run `python3 replay.py` in this directory. The [runner](replay.py) uses the standard library and compares all thirty scripts with their corresponding text outputs. The tests check finite identities, examples, counts and exponent calculations. They cannot verify the full proofs, the asymptotic estimates or novelty.
