@@ -20,4 +20,8 @@
 
 ## Question 2: weighted smooth positive compact flat torus
 
-[Exact expected weighted coefficient](Question2-Weighted-Flat-Torus.md), for every exponent in the source’s original dimension-dependent ranges: the limit equals the homogeneous interlacement constant multiplied by the integral of the density to power 1−p/(d−2). Two independent mathematical/source audits passed ([prior](Audit-Q2-Weighted-Flat-Prior.md), [hypercube](Audit-Q2-Weighted-Flat-Hypercube.md)); earlier [GHTW interlacement stationary identity](https://hexagonmath.org/2611.01214v1) and Q1 dependencies credited. This addresses the smooth strictly positive flat-torus case only; noncompact OU and general weighted manifolds not established by this proof.
+[Exact expected weighted coefficient](Question2-Weighted-Flat-Torus.md), for every exponent in the source’s original dimension-dependent ranges: the limit equals the homogeneous interlacement constant multiplied by the integral of the density to power 1−p/(d−2). Two independent mathematical/source audits passed ([prior](Audit-Q2-Weighted-Flat-Prior.md), [hypercube](Audit-Q2-Weighted-Flat-Hypercube.md)); earlier [GHTW interlacement stationary identity](https://hexagonmath.org/2611.01214v1) and Q1 dependencies credited. This proof addresses the smooth strictly positive flat-torus case only; the separate Gaussian result follows below.
+
+### Gaussian Ornstein–Uhlenbeck, exact coefficient
+
+[Full Gaussian OU Q2 within the source’s applicable subcritical range](Question2-Gaussian-OU.md): the predicted expected coefficient is exactly c(I,d,p)(2π)^{d(1−α)/2}α^(−d/2), α=1−p/(d−2), d≥5 and 0<p<d−2, or d=3,4 and 0<p<(d−2)/2. Two independent mathematical/source audits ([hypercube](Audit-Q2-Gaussian-OU-Hypercube.md), [formal](Audit-Q2-Gaussian-OU-Formal.md)). No a.s. claim or arbitrary noncompact density result; broad compact manifold case is not yet included.
