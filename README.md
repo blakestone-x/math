@@ -1,5 +1,11 @@
 # Mathematical research — Blake Stone
 
+## How fast can a random walk cover a graph? · 28 December 2026
+
+At $n\log n$ steps, how large can the chance of having seen all $n$ vertices be? [The proposed sharp limit is $1/e$](Probability/Dubroff-Kahn-Early-Cover-Exponent-20261228/README.md). The complete graph achieves it. With at most three neighbors per vertex the corresponding time doubles.
+
+Three linked proof proposals cover [planar graphs and surfaces](Probability/Dembo-Peres-Rosen-Zeitouni-Planar-Cover-Time-Conjecture-Counterexamples-20261228/Sharp-Surface-Law/Surface-cover-times.pdf), [the fastest graphs and questions of Dubroff and Kahn](Probability/Dubroff-Kahn-Early-Cover-Exponent-20261228/Early-cover.pdf), and [early coverage of tori and random interlacements](Probability/Sharp-Early-Cover-Tori-and-Interlacements-20261228/Tori-and-interlacements.pdf). They include a candidate sharp replacement for the 2004 planar conjecture and proofs of the window formulas predicted by Li and Shi. Independent review is pending. [Surface proof review](Probability/Dembo-Peres-Rosen-Zeitouni-Planar-Cover-Time-Conjecture-Counterexamples-20261228/Sharp-Surface-Law/Audit.md) · [Extremal proof review](Probability/Dubroff-Kahn-Early-Cover-Exponent-20261228/Audit.md) · [Lattice proof review](Probability/Sharp-Early-Cover-Tori-and-Interlacements-20261228/Audit.md)
+
 ## [Reading a rounded street · 28 December 2026](Probability/Renyi-Parking-Rounded-Fractal-Errors-Grid-Phase-and-Precision-Laws-20261228/README.md)
 
 Can one extra pixel per car length change the odds of recognizing the last car? For the same parked street and one fixed bounded error law, the proposed optimal success exponent changes from **1 to 4/7** along consecutive resolutions. With observed fractional shifts, the recovery exponent determines their correlation dimension. A planar heat equation connects shortlist gains to optimal prediction of the whole late history. [Paper](Probability/Renyi-Parking-Rounded-Fractal-Errors-Grid-Phase-and-Precision-Laws-20261228/paper.pdf) · [Predictions and limits](Probability/Renyi-Parking-Rounded-Fractal-Errors-Grid-Phase-and-Precision-Laws-20261228/checkpoint.md) · [Prior work](Probability/Renyi-Parking-Rounded-Fractal-Errors-Grid-Phase-and-Precision-Laws-20261228/literature.md)

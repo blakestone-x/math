@@ -1,0 +1,269 @@
+% Part of Tori-and-interlacements.tex
+\section{The torus with a deterministic time budget}\label{sec:torus}
+
+In this section set
+\[
+ t=\lfloor\gone nr\rfloor,\quad S=ne^{-r},\quad
+ \Delta=n/r,\quad R=\lceil r^{10}\rceil,\quad h=\lceil r^4\rceil.
+\]
+Partition each cyclic coordinate using as many intervals of length $R$
+as possible with gaps of at least one, placing the remainder in a gap.
+Take products of the selected intervals as our boxes. They are disjoint
+and have no edges between them. Test sites of distance at least $2h$
+from the complement of their box. The number of untested sites is
+\begin{equation}\label{eq:untested}
+ O(n(h/R+R/N))=O(n r^{-6}),
+\end{equation}
+using $r\le2\log n$. Every tested vertex has a neighbor deep in the
+same box. By translation invariance of the cover event we can start
+at a fixed exterior vertex.
+
+\subsection{A clock measurable from outside}
+
+Starting at time zero, list successive times at which the walk is
+outside all boxes. Each passage to the next listed time is either
+an exterior step or an entry, a stay in one box and an exit.
+For the latter record the first inside site and the exit site,
+with no record of the duration. Write $\F_k$ for the resulting
+information through $k$ passages and $\tau_k$ for their actual total
+length. Conditional on $\F_k$ the inside paths are independent
+bridges of the type in \sect{sec:bridge}. This is immediate from
+the Markov path product, summing separately over all possible
+durations and internal paths between each entry and exit.
+It remains true at any bounded stopping index of this exterior
+record, by conditioning separately on the value of the index.
+
+The conditional length of a passage has an exponential tail on
+scale $C R^3$, uniformly in the record. To see this, the unconditioned
+expected exit time from a box is $O(R^2)$ from any start, by using
+one coordinate and its elementary interval exit time. Markov's
+inequality and the strong Markov property at multiples of $C R^2$
+give a tail $\le 2e^{-c\ell/R^2}$ at length $\ell$.
+The specified exit has probability at least $(2d)^{-dR-1}$ since a
+path of at most $dR+1$ steps can reach it. Dividing by this lower
+bound and truncating by one gives a tail bounded by
+$2e^{-c'\ell/R^3}$ after reducing $c'$.
+In particular each conditional mean lies in $[1,CR^3]$ including
+the entry step. Given the record these means depend only on the
+individual passages.
+
+For $t_0=t+2\Delta$ or $t-2\Delta$, stop at the first $k$ for
+which the sum $A_k$ of the conditional means is at least $t_0$.
+This index is determined by the record and at most $\lceil t_0\rceil$.
+Write $\tau=\tau_k$ and $\F=\F_k$ at this stop. We have
+\begin{equation}\label{eq:clock}
+ t_0\le \E(\tau\mid\F)=A_k\le t_0+CR^3,\qquad
+ \PP(|\tau-A_k|>\Delta\mid\F)\le 2e^{-c n/r^{63}} .
+\end{equation}
+Indeed the exponential tail gives centered moments of order $j\ge2$
+bounded by $j!(C R^3)^j$. Expanding the moment generating function
+bounds its logarithm by $C s^2R^6$ for $|s|\le c/R^3$.
+Multiply over at most $O(nr)$ independent passages and optimize the
+exponential Markov bound on both sides. The exponent is bounded
+below by a constant times
+$\min(\Delta^2/(nrR^6),\Delta/R^3)$, as claimed.
+In particular $CR^3=o(\Delta)$ and $n/r^{63}\gg S$, with ratio
+tending to infinity. The time $\tau$ is also a stopping time for the
+original walk, since the mean sum is updated at each actual return
+to the exterior. These observations allow us to compare with a fixed
+time without conditioning the bridges on a total length.
+
+\subsection{Upper bound on early coverage}
+
+Use $t_0=t+2\Delta$. If the walk covers by $t$ and $\tau\ge t$,
+it covers all tested sites by $\tau$. Conditional on the record we
+can multiply \eqref{eq:tangent} over boxes, with $a_i=r$ everywhere.
+The sum of all tested $m_i$ is at most $A_k+1$ since the walk visits
+only $\tau+1$ sites with multiplicities. By \eqref{eq:untested},
+\[
+ \sum_{i\text{ tested}}\big(1+r-m_i/\gone\big)
+ \ge (n-O(nr^{-6}))(1+r)-(t+2\Delta+CR^3+1)/\gone
+ =(1-o(1))n .
+\]
+Hence
+\begin{equation}\label{eq:torus-up}
+ \PP(T\le t)\le \exp\{-(1-o(1))S\}+2e^{-cn/r^{63}} .
+\end{equation}
+The error is negligible even when $S\to0$, since $S\ge1/n$.
+This is the desired lower bound on the negative logarithm.
+
+\subsection{Ordinary vacancy estimates}
+
+For any vertex $i$ and adjacent pair $i,j$, let $H_A$ be the first
+hit of a set $A$, allowing time zero. Uniformly in the starting
+vertex and for $t'=t+O(\Delta)$,
+\begin{equation}\label{eq:ordinary}
+ \PP(H_{\{i\}}>t')\le(1+o(1))e^{-r},\qquad
+ \PP(H_{\{i,j\}}>t')\le e^{-(1+c_d)r}
+\end{equation}
+for some $c_d>0$. We give details including the periodic case.
+
+Write $P_N$ for the torus transition matrix and
+$G_N=(I-P_N)^\dagger$ for the inverse on mean-zero functions,
+extended by zero on constants. Its diagonal is
+$\gone+O(N^{-1}\log N)$, and for neighbors
+$G_N(i,j)=G_N(i,i)-1+1/n$ by symmetry and the defining equation.
+For the diagonal use frequencies $\theta=2\pi k/N$ on the frequency
+torus, with eigenvalues $p(\theta)=d^{-1}\sum_a\cos\theta_a$.
+The diagonal is the grid mean of $(1-p)^{-1}$ omitting the origin.
+The normalized integral is $\gone$ by Fourier inversion, first
+summing with a geometric damping and then taking its limit using
+the integrable singularity. Near zero the integrand is $O(|\theta|^{-2})$
+with gradient $O(|\theta|^{-3})$. The innermost mesh cells cost
+$O(N^{2-d})$. Integrating the gradient bound on the remaining cells
+gives the claimed error.
+
+For $A$ one point or two neighbors, let $\nu$ be its uniform probability
+vector. For $f$ vanishing on $A$, write $\bar f$ for its mean and
+$E=f^T(I-P_N)f$. Applying Cauchy--Schwarz on mean-zero functions to
+$\nu^T(f-\bar f\1)=-\bar f$ gives
+$\bar f^2\le(\nu^T G_N\nu)E$. The torus gap is at least $c/N^2$
+by the same frequencies, so
+\[
+ \sum_x f(x)^2\le (n\nu^T G_N\nu+C N^2)E.
+\]
+The spectral radius of the principal submatrix of $P_N$ off $A$ is
+its largest eigenvalue by nonnegativity and symmetry. The last
+display bounds it by $1-(n\nu^TG_N\nu+C N^2)^{-1}$. From the uniform
+start the survival probability to time $l$ is at most this bound to
+the power $l$, by the matrix norm on the indicator of the complement.
+
+For arbitrary starts, skip a random initial number of steps equal
+to $b$ or $b+1$ with equal probabilities, where
+$b=\lceil N^2\log^2 n\rceil$. This gives a distribution bounded above
+by $(1+o(1))/n$ at each site. Indeed the frequency $-1$ when present
+is canceled by the averaging. All other nonconstant eigenvalues
+are bounded in modulus by $1-c/N^2$, including when $N$ is odd,
+by the cosine formula. Avoiding $A$ up to $t'$ requires survival
+during the next $\lfloor t'\rfloor-b-1$ steps after the random skip.
+Since $b=o(\Delta)$, the stated spectral bound proves
+\eqref{eq:ordinary}, with
+$\nu^TG_N\nu$ approaching $\gone$ or $\gone-1/2$, respectively.
+The diagonal approximation error times $r$ tends to zero.
+
+\subsection{A lower bound and the cost of the last visits}
+
+Use $t_0=t-2\Delta$ in \eqref{eq:clock}. With probability at least
+$1-2e^{-cn/r^{63}}$ the actual length lies in
+$[t-3\Delta,t-\Delta/2]$. Each site's probability of being missed
+at $\tau$ is at most $(1+o(1))e^{-r}$ by \eqref{eq:ordinary}, and
+each adjacent pair's is at most $e^{-(1+c)r}$ with $c>0$.
+Thus \eqref{eq:inputs} holds, with the first bound sharpened to
+$(1+o(1))S$. For its second bound use \eqref{eq:reversepair}
+with a deep neighbor for each tested site, then average over $\F$.
+The third follows by \eqref{eq:untested}.
+
+If $S\to0$, the simple union bound at deterministic time $t$ using
+\eqref{eq:ordinary} suffices. It gives
+$\PP(T\le t)\ge1-(1+o(1))S$. Along sequences bounded away from
+zero, \eqref{eq:almost} shows that the walk up to $\tau$ misses at
+most $k_0=\lfloor S/r^2\rfloor$ vertices, and has length at most
+$t-\Delta/2$, with probability at least
+\begin{equation}\label{eq:nearprob}
+ \exp\{-(1+o(1))S\}.
+\end{equation}
+Here we subtracted the clock error in \eqref{eq:clock}, negligible
+relative to this bound. We can pass to these two kinds of subsequences
+from any given sequence.
+
+For each such stopped path we now insert at most $2k_0$ extra steps.
+Every connected component of unvisited vertices has an edge to
+a visited vertex. Choose one such edge and a spanning tree of the
+component. Insert at a visit to this neighboring vertex a traversal
+of the tree and the connecting edge, out and back on each edge.
+Make every choice deterministic, fixing an order in case several
+insertions share a site. This covers the torus and fits the time
+budget since $2k_0=o(\Delta)$.
+
+Here is the multiplicity bound, including when the original lengths
+vary. Partition the original successful prefixes by the set $J$ of
+inserted step positions within $\{1,\ldots,t\}$. For fixed $J$, the
+new prefixes are disjoint as cylinder events on length-$t$ paths.
+Indeed deleting those positions recovers the original walk up to
+its stopping time $\tau$, determined by the exterior record.
+Two distinct original stopped prefixes cannot be prefixes of one
+another, and deleting the same positions preserves the prefix
+relation. Each new prefix has probability $(2d)^{-|J|}$ times that
+of the old prefix. Therefore the probability in \eqref{eq:nearprob}
+is bounded above by
+\[
+ \PP(T\le t)\sum_{l=0}^{2k_0}\binom{t}{l}(2d)^l .
+\]
+The sum is one for $k_0=0$, and otherwise its logarithm is
+$O(k_0\log(e t/k_0))=O(S/r)=o(S)$ by $S=ne^{-r}$.
+This proves the lower bound and completes Theorem~\ref{thm:torus}.
+
+
+\subsection{How uniform is the time allocation?}
+
+The tangent bound can be used with a different slope at each
+site, chosen after observing the exterior. This gives a condition
+on walks realizing the rare event.
+
+\begin{thm}[Conditional time allocation]\label{thm:tprofile}
+Suppose $r\to\infty$ and $S=ne^{-r}\to\infty$.
+Take any deterministic partition of the torus into
+$p=o(n/r^{63})$ sets $P_j$. Write $L_j(t)$ for the number of visits
+to $P_j$ through $t=\lfloor\gone nr\rfloor$, counting time zero.
+For every $\epsilon>0$ there is $c_\epsilon>0$ such that
+\begin{equation}\label{eq:timeallocation}
+ \PP\left(\sum_{j=1}^p\left|L_j(t)-\frac{(t+1)|P_j|}{n}\right|
+      >\epsilon n\ \middle|\ T\le t\right)
+   \le e^{-c_\epsilon S}
+\end{equation}
+for all sufficiently large $n$, from any start.
+\end{thm}
+
+Thus the total discrepancy on this partition is $o(n)$ in
+conditional probability, even though the walk has order $nr$ steps.
+The exponent 63 comes from a coarse estimate of the exit time.
+
+\begin{proof}
+Translate the box layout so that the start is exterior, keeping
+the prescribed partition unchanged. Use the upper clock $t_0=t+2\Delta$.
+Given the record, write $m_i$ for the expected occupation of every
+site through $\tau$ and $W$ for the tested set. For $i\in W$
+put $D_i=r-m_i/\gone$. Then
+$\sum_W D_i\ge-o(n)$ by the clock bound and \eqref{eq:untested}.
+Choose $a_i=r-\delta\operatorname{sgn}(D_i)$, $0<\delta<1/2$,
+and $s_i=r-a_i$. The elementary inequalities
+\[
+ e^{s_i}(1-s_i)\ge1-2\delta^2,\qquad
+ e^{s_i}D_i\ge D_i+\tfrac12\delta|D_i|
+\]
+and Lemma~\ref{lem:tangent} give, conditionally on any record,
+\[
+ -\log\PP(W\text{ covered by }\tau\mid\F)
+ \ge S\left(1-2\delta^2+
+           \frac{\delta}{2n}\sum_W |D_i|-o(1)\right).
+\]
+For each fixed $\eta>0$ choose $\delta$ sufficiently small in
+terms of $\eta$. On records with $\sum_W |D_i|>\eta n$ the last
+bound is at least $(1+c_\eta)S$. For the other records
+$\sum_{i\notin W} m_i\le\gone\eta n+o(n)$, by
+$\sum_i m_i=A_k+1$ with $A_k$ denoting the stopped mean in
+\eqref{eq:clock}. It follows that
+\[
+ \sum_i|m_i-(t+1)/n|\le2\gone\eta n+o(n).
+\]
+
+For any choice of $p$ signs, the signed sum of the $L_j(\tau)$
+has independent random contributions from the passages given the
+record. Their absolute values, counting only sites after the
+initial site of each passage, are bounded by the passage lengths.
+The estimate proving \eqref{eq:clock} thus gives failure probability
+at most $2e^{-c n/r^{63}}$ for a deviation bigger than $\Delta$.
+A union bound over $2^p$ sign choices shows that
+\[
+ \sum_j\left|L_j(\tau)-\sum_{i\in P_j}m_i\right|\le\Delta
+\]
+outside probability $\exp(-c'n/r^{63})$. By \eqref{eq:clock}
+we may also assume $t\le\tau\le t+4\Delta$ at the same cost.
+The two sets of visit counts then differ in total by at most
+$4\Delta$. Choose $2\gone\eta<\epsilon$. On the event in
+\eqref{eq:timeallocation} with $T\le t$, up to these exceptional
+probabilities, we have a record of the first type and $W$ is
+covered by $\tau$. Divide the resulting probability bound by
+$\exp(-(1+o(1))S)$ from Theorem~\ref{thm:torus} and use
+$n/r^{63}\gg S$.
+\end{proof}

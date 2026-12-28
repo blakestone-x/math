@@ -1,0 +1,108 @@
+% Part of Early-cover.tex
+\subsection{Coverage by independent random sets}\label{sec:randomsets}
+
+We need a relative bound even if the chance of covering is quite small.
+A fixed number of inclusion-exclusion terms would be insufficient.
+The following general estimate uses independence between sets.
+The law within a set can be arbitrary.
+
+\begin{lem}[Independent sets of visits]\label{lem:randomsets}
+Let $Y_b$ be finitely many independent random subsets of a nonempty
+finite target set $H$, with $|Y_b|\le D$. Write
+\[
+ p_{bi}=\PP(i\in Y_b),\quad p_{bij}=\PP(i,j\in Y_b),\quad
+ q_i=\prod_b(1-p_{bi}),
+\]
+\[
+ q=\max_{i\in H}q_i,\qquad a=\max_i\sum_b p_{bi},\quad h=\max_{i\ne j}\sum_b p_{bij}
+\]
+with $h=0$ for a singleton target. Suppose $p_*=\max_{b,i}p_{bi}\le1/4$ and
+$\epsilon=Dq(1+a)\exp(h/(1-p_*))\le10^{-3}$, where $D\ge1$.
+Writing $F(S)=\PP(S\subseteq\bigcup_bY_b)$, we have $F(S)>0$ for
+all $S\subseteq H$ and
+\begin{align}
+ \left|\frac{\PP(i\text{ missed}\mid S\text{ covered})}{q_i}-1\right|
+ &\le 14\epsilon\qquad(i\notin S),\label{eq:conditionalmiss}\\
+ \left|\frac{-\log F(H)}{\sum_{i\in H} q_i}-1\right|
+ &\le20\epsilon .\label{eq:setlaw}
+\end{align}
+\end{lem}
+
+\begin{proof}
+We first prove the upper half of \eqref{eq:conditionalmiss}
+by induction on $|S|$. This half does not require the pair bound.
+It holds at the empty set. At a subsequent step the previous bounds
+give $F(U)>0$ for $U\subseteq S$ and
+\begin{equation}\label{eq:remove}
+ F(U\setminus T)\le(1-2q)^{-D}F(U)\le(1+8Dq)F(U)
+ \qquad(|T|\le D)
+\end{equation}
+by adding the removed sites one at a time.
+
+Here is the induction step in a form useful also for the lower
+bound. In each draw we may forbid any event $A_b$ of probability
+$d_b\le1/4$ depending on that draw alone, with $\sum_b d_b\le a$.
+Interpolate from its original law $\mu_b$ to its law conditioned
+on $A_b^c$ by
+$\mu_{b,t}=(1-t)\mu_b+t\mu_b(\cdot\mid A_b^c)$, $0\le t\le1$,
+retaining independence. Write $F_t$ for the resulting coverage
+probabilities. We claim
+\begin{equation}\label{eq:increase}
+ \max_{U\subseteq S}\frac{F_t(U)}{F(U)}\le e^{12tDqa}.
+\end{equation}
+At any time $t$, choose a maximizing $U$. Its ratio is at least
+one by the empty set. By maximality, \eqref{eq:remove} holds at
+this $U$ with $F_t$ in place of $F$. Fix all the other
+\emph{laws} at time $t$ and let $H_b(T)$ be the probability of
+covering $U$ with draw $b$ fixed at $T$. We have
+\[
+ 0\le H_b(T)-H_b(\varnothing)
+ \le \tfrac32\big(F_t(U\setminus T)-F_t(U)\big)
+ \le 12 Dq F_t(U)\qquad (|T|\le D).
+\]
+Indeed the left difference requires that other draws cover
+$U\setminus T$ and fail to cover $U$. Select a missing site
+deterministically given these draws. A fresh draw $b$ from
+$\mu_{b,t}$ still misses it with probability at least $2/3$, since
+$p_{bi}/(1-d_b)\le1/3$.
+
+Differentiating with respect to the law of draw $b$ therefore costs
+at most $12d_b Dq F_t(U)$ in absolute value. The original law is a
+mixture of the two conditional laws with weights $d_b,1-d_b$, so
+the difference to the new law is $d_b$ times their difference.
+Sum over $b$. The maximum of finitely many polynomials is absolutely
+continuous and at almost every time its derivative is that of an
+active term. Integration gives \eqref{eq:increase}.
+
+Choose $A_b=\{i\in Y_b\}$ for $i\notin S$. Then
+\[
+ \PP(i\text{ missed}\mid S\text{ covered})
+ =q_i\,F_1(S)/F(S)\le q_i e^{12 Dqa}\le q_i(1+14\epsilon).
+\]
+This closes the induction and proves positivity for all subsets.
+
+For the other direction, couple these conditioned draws to the
+original ones by resampling any draw that hits $i$, independently
+according to the conditioned law. If $S$ was covered and ceases
+to be, some $j\in S$ was hit only by draws that also hit $i$.
+Designate one such draw $b$ and condition on its outcome $T$
+containing both sites. For every $c\ne b$ forbid
+$A_c=\{j\in Y_c,\ i\notin Y_c\}$, and do not modify draw $b$ in
+\eqref{eq:increase}. The probability of the restrictions on the
+other draws is bounded by
+\[
+ \prod_{c\ne b}(1-p_{cj}+p_{cij})
+ \le\tfrac43 q_j \exp(h/(1-p_*)).
+\]
+Given these restrictions the other draws must cover $S\setminus T$.
+Their probability of doing so is at most $e^{12Dqa}F(S\setminus T)$
+by restoring an ordinary independent draw $b$ and using
+\eqref{eq:increase}. This is at most $2F(S)$ by \eqref{eq:remove}.
+Summing over $j,b$ and using $\sum_{j\in S,b}p_{bij}\le Da$ gives
+\[
+ F(S)-F_1(S)\le 3 Daq \exp(h/(1-p_*)) F(S),
+\]
+where $F_1$ again denotes the law conditioned on missing $i$.
+This proves \eqref{eq:conditionalmiss}. Adding sites successively
+and using $x\le-\log(1-x)\le x/(1-x)$ proves \eqref{eq:setlaw}.
+\end{proof}

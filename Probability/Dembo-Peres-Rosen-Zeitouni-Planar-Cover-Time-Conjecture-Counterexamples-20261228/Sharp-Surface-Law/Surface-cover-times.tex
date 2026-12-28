@@ -1,0 +1,1226 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=0.91in,bottom=0.94in,left=1in,right=1in,headheight=22pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,bm,booktabs,array}
+\usepackage[final]{microtype}
+\usepackage{graphicx,xcolor,fancyhdr,enumitem,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing}
+\definecolor{ink}{HTML}{172C44}
+\definecolor{accent}{HTML}{006D69}
+\definecolor{ice}{HTML}{E6F4F0}
+\definecolor{ochre}{HTML}{A84F23}
+\definecolor{lightline}{HTML}{B4CACE}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Sharp cover times on planar graphs and surfaces},
+  pdfauthor={Blake Stone math project with OpenAI Codex}]{hyperref}
+\usepackage{bookmark}
+\usepackage{titlesec}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\textcolor{accent}{\thesection}}{0.65em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{accent}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{2.1ex plus .5ex minus .2ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .5ex minus .2ex}{.6ex}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{ink}SHARP COVER TIMES}
+\fancyhead[R]{\sffamily\footnotesize\color{accent}PROBABILITY \quad / \quad SURFACES}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink}Research draft \enspace $\cdot$ \enspace 28 December 2026}
+\fancyfoot[R]{\sffamily\small\color{accent}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{lightline}\leaders\hrule height 0.45pt\hfill}}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2.3pt plus .5pt minus .5pt}
+\setlength{\emergencystretch}{1.8em}
+\setlist{nosep,leftmargin=*}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheoremstyle{packet}{7pt}{6pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{packet}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\D}{\mathbb D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\kk}{\kappa}
+\newcommand{\la}{\lambda}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sect}[1]{Section~\ref{#1}}
+\newcommand{\figcaptiontext}[1]{\par\smallskip\begingroup\small\sffamily\color{ink}\noindent#1\par\endgroup}
+\begin{document}
+\thispagestyle{empty}
+{\noindent\color{accent}\sffamily\bfseries RESEARCH DRAFT \hfill 28 DECEMBER 2026\par}
+\vspace{5pt}
+{\color{lightline}\hrule height 0.8pt}
+\vspace{12pt}
+{\noindent\LARGE\bfseries\sffamily\color{ink} Sharp cover times on planar graphs\\[3pt] and surfaces\par}
+\vspace{8pt}
+{\noindent\sffamily Blake Stone math project \enspace $\cdot$ \enspace AI-assisted proof proposal with OpenAI Codex\par}
+\vspace{10pt}
+\noindent
+How fast can a random walk visit every vertex if the graph must fit on a given
+surface? Write $n$ for its number of vertices, $m$ for its number of edges,
+$d\ge3$ for a fixed degree bound, and $g$ for a bound on its orientable genus.
+We propose that whenever $g+1=o(n)$, the number of jumps to cover the
+graph satisfies, with high probability from every start,
+\begin{equation}\label{eq:main}
+ T\ \ge\ (1-o(1))\,\underbrace{\frac{\tan(\pi/d)}{2\pi}}_{a_d}\,
+           m\log n\log\frac{n}{g+1}.
+\end{equation}
+For $d=3,4,6$ the coefficient is sharp even with $m$ replaced by $n$.
+For planar graphs this gives the optimal replacement for the conjectural
+constant of Dembo, Peres, Rosen and Zeitouni \cite{DPRZ}. A second consequence
+concerns the dependence on $d$ in a question of Jonasson and Schramm \cite{JS}.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{@{}clcc@{}}
+\toprule
+$d$ & Base lattice & Proposed in \cite{DPRZ} & Here, minimum over planar graphs\\
+\midrule
+$3$ & Honeycomb & $3\sqrt 3/(4\pi)$ & $\sqrt 3/(2\pi)$\\
+$4$ & Square    & $1/\pi$            & $1/(2\pi)$\\
+$6$ & Triangular & $\sqrt 3/(2\pi)$ & $1/(2\pi\sqrt 3)$\\
+\bottomrule
+\end{tabular}
+\figcaptiontext{Coefficients of $n(\log n)^2$. The earlier values are recovered when the
+edge density tends to $d/2$.}
+\end{center}
+
+\noindent\textbf{Why the edge count appears.}
+A lattice can carry most of the electrical current while small trees attached
+at sparse sites carry most of the vertices. This reduces $m/n$ almost to one.
+Conversely the time scale per edge has a geometric lower bound. We glue one
+tile per vertex and prove a sharp energy inequality using the side averages of
+any test function. A multiscale Gaussian comparison then gives the constant.
+A separate local-time argument makes the lower tail uniform even for graphs
+with large bottlenecks.
+
+\noindent\textbf{How to read the proof.}
+Sections~\ref{sec:statements}--\ref{sec:packing} give the lower bound. The
+plane requires just one conformal chart and skips \sect{sec:collars}.
+Sections~\ref{sec:periodic}--\ref{sec:sharp} give constructions and the matching
+upper bound. Section~\ref{sec:rigidity} proves strict improvement at every other integer
+cap. Section~\ref{sec:growing} treats growing planar degrees and narrows
+the large-degree leading constant to a factor $2\sqrt3/\pi$.
+Sections~\ref{sec:snub}--\ref{sec:snubstability} optimize square
+grids with a matching of diagonals and quantify stability.
+Section~\ref{sec:weighted} proves a sharp determinant bound
+$\sqrt{\det K}\le D/(2\sqrt3)$ for arbitrary periodic networks
+of weighted degree at most $D$.
+The proof uses established theorems on uniformization, Gaussian
+comparison and random walks. The main claims await independent scrutiny.
+The finite checks in the companion files do not certify the analytic proof.
+
+\newpage
+\section{Statements and context}\label{sec:statements}
+All logarithms are natural. A graph is finite, simple, undirected and connected.
+Unless stated otherwise, $d\ge3$ is a fixed integer and $g\ge0$ is an integer genus budget. The genus is the least
+number of handles on a closed orientable surface in which the graph embeds.
+We can use a cellular embedding of genus $h\le g$ by thickening the graph and
+capping all boundary circles. The random walk jumps uniformly to a neighbor.
+The time $T$ counts jumps through the first visit to the final unvisited vertex.
+Write
+\[
+ a_d=\frac{\tan(\pi/d)}{2\pi},\qquad
+ L(N,g)=\log\frac{N}{g+1},\qquad F_d(N,g)=\sqrt{a_d\log N\, L(N,g)}
+\]
+when $N>g+1$. In particular $a_d=1/(2\pi\kk)$ for $\kk=\cot(\pi/d)$.
+Let $\eta$ be the Gaussian free field (GFF) pinned at any one vertex with unit
+edge conductances. Its squared increment metric is effective resistance $R$.
+The mean maximum $M(W)=\E\max_{v\in W}\eta_v$ is independent of the pin,
+since changing the pin subtracts a centered common random variable.
+
+\begin{thm}[Width and local time]\label{thm:width}
+For any $W\subseteq V$ of size $N$ with $L(N,g)\to\infty$,
+\begin{equation}\label{eq:width}
+ M(W)\ \ge\ (1-o(1))F_d(N,g).
+\end{equation}
+Give the walk independent mean-one exponential holding times, and let $C_W$
+be the continuous time by which it has visited all of $W$. Set
+$\ell_t(v)=\deg(v)^{-1}\int_0^t\ind_{\{X_s=v\}}\,ds$. For every fixed
+$\eps>0$, uniformly in the start,
+\begin{equation}\label{eq:most}
+ \frac1N\sum_{v\in W}\PP\left\{\ell_{C_W}(v)
+       <(1-\eps)\frac{F_d(N,g)^2}{2}\right\}=o(1).
+\end{equation}
+There is no restriction on the size of the ambient graph relative to $N$.
+\end{thm}
+
+\begin{thm}[Extremal law]\label{thm:law}
+If $g+1=o(n)$, then for each $\eps>0$,
+\[
+ \sup_{G,x}\PP_x\{T<(1-\eps)mF_d(n,g)^2\}\longrightarrow0.
+\]
+Here the supremum is over $n$-vertex graphs of genus at most $g$, maximum
+degree at most $d$, and all their starts. For $d=3,4,6$, for every such sequence
+of genus budgets, there exist graphs at every sufficiently large order, with
+maximum degree exactly $d$ and $m/n\to1$, such that
+\begin{equation}\label{eq:match}
+ \frac{T}{n F_d(n,g)^2}\ \longrightarrow\ 1
+\end{equation}
+in probability and in every fixed positive moment uniformly in the start.
+Consequently the minimum of the worst-start expected cover time is
+$(1+o(1))\,n F_d(n,g)^2$. The same is true for the best start.
+\end{thm}
+
+\paragraph{Other degree caps.}
+Theorem~\ref{thm:gap} characterizes when the coefficient is sharp.
+For $d=5$ and $d\ge7$ we obtain a positive, non-explicit improvement.
+Theorem~\ref{thm:growing} locates the transition to order $n\log n$ at
+$d$ of order $\log n$ in the plane. Theorem~\ref{thm:snub} narrows
+the degree-five interval with an optimizing snub square pattern.
+Throughout, probability limits refer
+to the individual laws of the walks, with no coupling across orders.
+
+\paragraph{Prior results.}
+Jonasson and Schramm \cite{JS} proved the every-start planar lower order
+$n\log^2 n$ for bounded degree by circle packing and Matthews' method.
+Their question about $1/\log(d+2)$ is addressed in \sect{sec:degree}.
+Dembo, Peres, Rosen and Zeitouni \cite[p.~462, \S9, item 3]{DPRZ} proposed
+$d\,a_d/2$ for degree caps $3,4,6$. Item 2 discusses the lattice coefficient.
+Mendon\c ca \cite{Men} gave numerical evidence against the planar formula.
+The same project's earlier periodic examples \cite{Earlier} already give
+counterexamples and the planar upper infima used here. They also give a sharp
+periodic determinant inequality. They leave the general lower bound open.
+
+Matsumoto and Takai \cite{MT} obtained a genus-dependent lower bound under
+additional geometric hypotheses. The spectral method in Benjamini \cite[p.~5]{Ben}
+gives an absolute constant times $n\log^2 n/d$ in the plane. Our lower
+bound retains the edge count, gives a sharp coefficient for the three named
+degrees, and permits $g$ to approach $n$ subject to $n/(g+1)\to\infty$.
+The general GFF approach to cover time is due to Ding, Lee and Peres and
+subsequent work \cite{DLP,Ding,Lupu,Zhai}. We need two distinct consequences
+of it. Local-time domination is used below, while the concentration estimate
+for the full cover is used only on the constructed upper examples.
+
+\section{Turning a width bound into a local-time bound}\label{sec:transfer}
+We prove a transfer statement for any finite connected conductance network
+without loops, with jump probabilities proportional to edge conductances.
+Write $c_v$ for the sum of conductances at $v$ and normalize local time
+by $c_v$. Throughout this section $R$ and the GFF belong to that network.
+
+\begin{prop}[Transfer on a target set]\label{prop:transfer}
+Let $|W|=N\to\infty$, let $b=b_N\to\infty$ satisfy $b\le\log N$,
+and let $f=f_N>0$. Suppose
+\[
+ M(U)\ge (1-o(1)) f
+ \qquad\text{for every } U\subseteq W,\quad |U|\ge Ne^{-\sqrt b}.
+\]
+Then \eqref{eq:most} holds with $f$ in place of $F_d(N,g)$, uniformly in
+the start. No bound on the maximum hitting time is required.
+\end{prop}
+
+\begin{proof}
+For a walk started at $a$ let $\sigma_a(t)=\inf\{s:\ell_s(a)\ge t\}$.
+Zhai's finite-network domination \cite[Theorem 3.1]{Zhai}, related to
+Lupu's metric-graph coupling \cite{Lupu}, says
+that the vector of square roots of local times at $\sigma_a(t)$ is
+stochastically dominated coordinatewise by
+$((\eta_v+\sqrt{2t})_+/\sqrt2)_v$ with pin $a$. Thus for $a\in U$,
+\begin{equation}\label{eq:dom}
+ \PP_a(C_U<\sigma_a(t))\le
+ \PP\{\max_{v\in U}\eta_v\le\sqrt{2t}\}.
+\end{equation}
+Indeed every visited vertex has positive local time strictly after its first
+visit, and the field is symmetric. The strict event avoids a holding-time
+endpoint issue.
+
+Two elementary local-time facts will also be used. For $v\ne a$,
+$\ell_{H_v}(a)$ is exponential of mean $R(a,v)$, where $H_v$ denotes the
+first hit of $v$. Moreover
+\begin{equation}\label{eq:variance}
+ \E_a\ell_{\sigma_a(t)}(v)=t,\qquad
+ \Var_a\ell_{\sigma_a(t)}(v)=2tR(a,v).
+\end{equation}
+Departures from $a$ in its local-time clock are Poisson of rate $c_a$.
+Each excursion hits $v$ with probability $1/(c_a R(a,v))$, by the unit
+voltage characterization of conductance. Thinning gives the first fact.
+After hitting $v$, local time at $v$ before returning to $a$ has the reversed
+exponential law of mean $R(a,v)$. Its compound Poisson sum gives
+\eqref{eq:variance}, also valid for $a=v$ with variance zero.
+
+Fix $0<\eps<1$. Put $u=(1-\eps)f^2/2$ and
+$r=f^2 b^{-1/8}$, $s=f^2 b^{1/8}$. Balls are closed resistance balls.
+Call $v\in W$ dense if $U=B(v,r)\cap W$ has size at least $Ne^{-\sqrt b}$.
+Start the comparison at the first hit $a$ of $U$. No member of $U$ was
+visited earlier. The strong Markov property allows any possible $a$ as pin.
+The pinned variances on $U$ are at most $2r$. The Gaussian lower-tail
+inequality \cite{Ledoux} and \eqref{eq:dom} with $t=(1-\eps/2)f^2/2$
+give $\PP_a(C_U<\sigma_a(t))=o(1)$ uniformly. On the complementary event
+the clock at $v$ has had at least until $\sigma_a(t)$ to run. By
+\eqref{eq:variance} and Chebyshev, its probability of being below $u$ there
+is $O_\eps(r/f^2)=o(1)$. This proves the claim for every dense $v$.
+
+Let $S$ be the set of the remaining vertices in $W$. If $v\in S$ and
+$U=B(v,s)\cap S$ has at least $N/b$ members, take a maximal subset of $U$
+with mutual distances greater than $r$. Its $r$-balls cover $U$ and each
+contains fewer than $Ne^{-\sqrt b}$ targets. Thus there are at least
+$e^{\sqrt b}/b$ separated points. Sudakov--Fernique comparison
+\cite{LT} with independent Gaussians of variance $r/2$ yields
+\[
+ M(U)\ge c\sqrt{r\log(e^{\sqrt b}/b)}\ge c' f b^{3/16}
+\]
+for absolute positive $c,c'$ and all large $b$. At the first entrance to $U$
+repeat the previous argument with $t=f^2 b^{1/4}$. Now
+$M(U)\gg\sqrt t$, the maximum pinned variance is at most $2s=o(t)$,
+and $u=o(t)$. Both error probabilities again tend to zero.
+
+Finally suppose $v\in S$ and $|B(v,s)\cap S|<N/b$. Unless $v$ is among
+the last $\lceil N/b\rceil$ distinct first visits in $S$, at its first visit
+there is an unvisited $w\in S$ at distance greater than $s$. This condition
+and a deterministic choice of $w$ are measurable then. By the strong Markov
+property the chance that local time at $v$ up to this hit of $w$ is below $u$
+is at most $u/s=o(1)$. At most $\lceil N/b\rceil$ targets can be exceptions
+on any trajectory. Summing the probabilities proves the proposition.
+\end{proof}
+
+\begin{proof}[Deduction of the lower tail from \eqref{eq:width}]
+Take $b=L(N,g)$. For $|U|\ge Ne^{-\sqrt b}$, both logarithms in $F_d$
+decrease by at most $\sqrt b=o(b)$, so \eqref{eq:width} supplies the
+hypothesis of Proposition~\ref{prop:transfer}. For $W=V$, Markov's inequality
+shows that all but $o_{\PP}(n)$ vertices reach local time
+$(1-\eps)F_d(n,g)^2/2$ at $C_V$. Since $\sum_v\deg(v)\ell_{C_V}(v)=C_V$,
+$m\ge n-1$ and $d$ is fixed, this yields the claimed lower bound in continuous
+time, with arbitrarily small slack. Conditional on the jump chain,
+$C_V$ is the sum of $T\ge n-1$ independent mean-one exponentials. Hence
+$C_V/T\to 1$ in probability uniformly. This proves the discrete-time claim.
+\end{proof}
+
+\section{From an embedded graph to a surface of triangles}\label{sec:surface}
+
+Each vertex $v$ of degree $k$ corresponds to a face of the cellular dual.
+Its $k$ sides are indexed by its incident edges in their cyclic order.
+Use $k$ identical Euclidean isosceles triangles, of base one, apex angle
+$2\pi/d$ and height $H=\kk/2$. Join their legs cyclically about a common
+apex. This is a disk with a possible cone point, including the monogon
+($k=1$, two legs identified) and digon cases. Glue the base sides according
+to the dual map by length-preserving orientation-reversing identifications.
+The result is a closed oriented Euclidean cone surface $S$ of genus $h$.
+Repeated corners in a face are treated as separate occurrences before gluing.
+A bridge of the original graph presents no problem, as the two sides of its
+dual edge still come from the two end vertices. One can subdivide each base
+before gluing to implement loops in the dual cell structure.
+
+The usual flat charts and the power map $z\mapsto z^{2\pi/\theta}$ in a cone
+of angle $\theta$ give a Riemann surface. The scalar Dirichlet energy
+$\cE_S(F)=\int_S |\nabla F|^2$ is invariant in these conformal coordinates.
+No curvature bound is assumed at the corners.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.96, font=\small, line join=round, line cap=round]
+\begin{scope}[shift={(-4,0)}]
+ \foreach \i in {0,...,5} {
+    \coordinate (X\i) at (60*\i:1.20);
+ }
+ \fill[ice] (X0)--(X1)--(X2)--(X3)--(X4)--(X5)--cycle;
+ \foreach \i in {0,...,5} {\draw[accent!60] (0,0)--(X\i);}
+ \draw[ink,thick] (X0)--(X1)--(X2)--(X3)--(X4)--(X5)--cycle;
+ \draw[ochre,very thick] (X1)--(X2);
+ \fill[accent] (0,0) circle(2pt);
+ \fill[white,draw=accent,thick] (0.2,-.65) circle(.15);
+ \node[above,ochre] at (0,1.04) {$s_i$};
+ \node[below,ink] at (0,-1.20) {one tile};
+\end{scope}
+\begin{scope}[shift={(0,-0.85)}]
+ \fill[ice] (-1.2,0)--(1.2,0)--(0,2.078)--cycle;
+ \draw[ink,thick] (-1.2,0)--(1.2,0)--(0,2.078)--cycle;
+ \draw[ochre,very thick] (-1.2,0)--(1.2,0);
+ \draw[accent,dashed] (0,2.078)--(0,0) node[midway,right] {$H$};
+ \node[above] at (0,2.078) {$0$};
+ \node[left] at (-1.2,0) {$b_i$};
+ \node[right] at (1.2,0) {$b_{i+1}$};
+ \node[below,ochre] at (0,0) {$q_i=b_{i+1}-b_i$};
+ \node[below,ink] at (0,-0.35) {stream function};
+\end{scope}
+\begin{scope}[shift={(4,0)}]
+ \fill[ice] (-1.04,0)--(0,0.6)--(0,-0.6)--cycle;
+ \fill[ice] (1.04,0)--(0,0.6)--(0,-0.6)--cycle;
+ \draw[accent,thick] (-1.04,0)--(0,0.6)--(1.04,0)--(0,-0.6)--cycle;
+ \draw[ink,thick] (-1.04,0)--(1.04,0);
+ \draw[ochre,very thick] (0,-.6)--(0,.6);
+ \foreach \x in {-1.04,1.04} {\fill[ink] (\x,0) circle(2pt);}
+ \node[below left,ink] at (-1.04,0) {$u_v$};
+ \node[below right,ink] at (1.04,0) {$u_w$};
+ \node[above,ochre] at (0,0.65) {$s_e$};
+ \node[below,ink] at (0,-1.2) {common trace};
+\end{scope}
+\end{tikzpicture}
+\figcaptiontext{The six-valent case. The small disk marks a test patch.
+Each primal edge crosses a common side. The orange quantity in the middle
+panel is the flux tested against a side average.}
+\end{center}
+
+For a continuous finite-energy test function $F$ let $s_e$ denote its
+arclength average on the common base of the two triangles at $e$.
+Define $u_v$ as the arithmetic mean of the $s_e$ at $v$.
+
+\begin{lem}[Sharp energy comparison]\label{lem:tile}
+For each tile $P_v$, and then for the whole graph,
+\begin{align}
+ \sum_{e\ni v}(s_e-u_v)^2 &\le \frac{\kk}{2}\int_{P_v}|\nabla F|^2,
+ \label{eq:tile}\\
+ \cE_G(u):=\sum_{vw\in E}(u_v-u_w)^2 &\le \kk\,\cE_S(F).
+ \label{eq:energy}
+\end{align}
+\end{lem}
+
+\begin{proof}
+For $k=1$ the left side of \eqref{eq:tile} vanishes. For $k\ge2$ take
+arbitrary real $q_i$ of sum zero on the $k$ sides. Write $q_i=b_{i+1}-b_i$
+cyclically with $\sum_i b_i=0$. Put the values $b_i$ on the corners
+of this abstract tile and zero at the apex. Extend affinely on each triangle
+to a function $B$. Rotate $\nabla B$ by a quarter turn, choosing the sign
+for outward component $q_i$ on base $i$. The resulting constant vector
+fields on the triangles have cancelling normal fluxes on paired legs, since
+the tangential derivatives of $B$ agree. Integration by parts and
+Cauchy--Schwarz give
+\begin{equation}\label{eq:flux}
+ \left(\sum_i q_i s_i\right)^2
+ \le\left(\int_{P_v}|\nabla B|^2\right)\left(\int_{P_v}|\nabla F|^2\right).
+\end{equation}
+Only a single abstract tile is used for $B$, so coincident corners in the
+surface need not receive equal values. The integration is ordinary weak
+integration by parts in individual Euclidean triangles. For the functions
+below, continuity, smoothness in finitely many pieces off the corners and
+finite conformal energy suffice. One may also excise small circles at the
+corners and use boundedness of $F$ to let the added boundary terms vanish.
+
+The two components of the gradient on triangle $i$ are $q_i$ and
+$-(b_i+b_{i+1})/(2H)$ in coordinates along the base and toward the apex.
+The area is $H/2$. Thus
+\begin{equation}\label{eq:fan}
+ \int_{P_v}|\nabla B|^2
+ =\frac{\kk}{4}\sum_i q_i^2+\frac{1}{4\kk}\sum_i(b_i+b_{i+1})^2
+ \le \frac{\kk}{2}\sum_i q_i^2.
+\end{equation}
+Indeed by discrete Fourier expansion the ratio of the plus to minus
+squared multipliers on frequency $j\ne0$ is
+$|1+e^{2\pi i j/k}|^2/|1-e^{2\pi i j/k}|^2
+=\cot^2(\pi j/k)\le\cot^2(\pi/k)\le\kk^2$.
+The constant frequency is absent. This includes $k=2$, for which the
+plus multiplier vanishes. Taking $q_i=s_i-u_v$ in \eqref{eq:flux} gives
+\eqref{eq:tile}, including the zero case. Finally apply
+$(u_v-u_w)^2\le 2(u_v-s_e)^2+2(u_w-s_e)^2$ and sum.
+For a regular $d$-gon and a nonconstant affine $F$, the side means are the
+midpoint values. Their centered sum of squares is $dH^2|\nabla F|^2/2$,
+which attains the tile bound.
+\end{proof}
+
+Choose in each tile one flat open disk $D_v$ compactly inside one of its
+triangles, with the same relative position and size for all vertices.
+For any fixed $0<\lambda<1$, write $D'_v=\lambda D_v$ for the concentric
+disk of reduced radius. There is a constant $A=A(d,\lambda)$ such that
+\begin{equation}\label{eq:patch}
+ \left|u_v-\operatorname{avg}_{D'_v}F\right|\ \le A\sqrt{\cE_S(F)}
+ \quad\text{if $F$ is constant on $D'_v$}.
+\end{equation}
+Here the average is over the original flat patch.
+Indeed the base average on the chosen triangle differs from the patch
+average by at most a constant times the gradient norm on that triangle.
+This follows from the trace inequality and Poincar\'e after subtracting
+the triangle mean. Inequality \eqref{eq:tile} controls the difference
+between the base average and $u_v$. The fixed-size restriction is in the
+original triangle, regardless of the shape of its image on uniformization.
+
+If $F$ equals $H_1,H_2$ on $D'_v,D'_w$ respectively, the variational
+definition of resistance gives the useful rule
+\begin{equation}\label{eq:rule}
+ \sqrt{R(v,w)}\ \ge\
+ \frac{1}{\sqrt\kk}\left(\frac{|H_1-H_2|}{\sqrt{\cE_S(F)}}-2A\right)_+.
+\end{equation}
+Use a test function of positive energy. When the right side is positive,
+$u_v\ne u_w$ by \eqref{eq:patch}, so the discrete energy is positive too.
+
+\section{Planar coordinates and the logarithmic cost}\label{sec:radial}
+For $h=0$, uniformize $S$ to the Riemann sphere and send to infinity
+a point outside the closed disks $D_v$ (for instance a point on a seam).
+We obtain one plane chart. We also allow disjoint
+bounded chart domains for the higher-genus argument below. In these,
+each assigned center will have a fixed coordinate margin $\nu>0$ and
+its local coordinate derivative will be bounded by an absolute constant.
+In the plane we set $\nu=\infty$ with no derivative bound.
+
+Write $f_v$ for the coordinate map on $D_v$ parametrized by the unit
+disk, $z_v=f_v(0)$ and $\rho_v=|f_v'(0)|$. In the plane $f_v$ is
+univalent on $\D$. In the bounded case we will have a univalent extension
+in the chosen lift to the full unit disk. A fixed fraction
+$\lambda_0 D_v$ lies in its chart. Koebe's growth theorem \cite{Duren}
+gives a disk of radius $c_0\rho_v$ inside its image, with
+$c_0=\lambda_0/(1+\lambda_0)^2$. In bounded charts choose $\lambda_0$
+so small that $c_0\rho_v<\nu$. The inner disks are disjoint in each chart.
+Choose a smaller fixed $\lambda$ in \eqref{eq:patch} with
+$C_0=\lambda/(1-\lambda)^2<c_0/4$. Then the tested patch $D'_v$ lies
+in the coordinate disk of radius $C_0\rho_v$ about $z_v$.
+All coordinate distances below are Euclidean.
+
+The radial function with inner radius $p$ and outer radius $q>p$,
+\[
+ F(z)=\left(\log \frac{q}{\max\{p,|z-z_v|\}}\right)_+,
+\]
+extended by zero, has plateau height $J=\log(q/p)$ and energy $2\pi J$.
+Outer disks will always lie inside the chart. For two such disjoint disks
+use opposite signs, setting either summand to zero if necessary. When
+the two patches lie in their respective plateaus or outside the other
+support in the one-disk case, \eqref{eq:rule} gives
+\begin{equation}\label{eq:res}
+ \sqrt{R(v,w)}\ \ge\ \left(\sqrt{a_d (J_v+J_w)}-A'\right)_+,
+ \qquad A'=2A/\sqrt\kk.
+\end{equation}
+In particular we get the following comparisons, with constants depending
+only on the fixed chart margins, $d$ and the patch choice.
+
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=4pt]
+\item For vertices in distinct charts use $p_i=C_0\rho_i$ and
+$q_i=\nu/2$. If both radii satisfy $\rho_i\le e^{-D}$ with $D$ large,
+then $J_v+J_w\ge 2D-O(1)$.
+\item In a common chart, for $\rho_v\le\rho_w/2$, use only
+the disk about $v$ with $q_v=c_0\rho_w/2$ and $p_v=C_0\rho_v$.
+Since $|z_v-z_w|\ge c_0(\rho_v+\rho_w)$, this support misses the
+entire test patch about $w$. The available height is
+$\log(\rho_w/\rho_v)-O(1)$.
+\item In one chart with $r\le\rho_v,\rho_w\le2r$ use
+$q_i=\min\{\nu/2,|z_v-z_w|/3\}$ and $p_i=2C_0r$, omitting the
+margin cutoff in the plane. When $q_i>p_i$ this gives
+$J_v+J_w\ge 2\log(\min\{\nu,|z_v-z_w|\}/r)-O(1)$.
+\end{enumerate}
+
+For the plane,
+proceed directly to \sect{sec:packing}, retaining every point.
+
+
+\section{Charts for positive genus and long cylinders}\label{sec:collars}
+
+This section addresses a possible obstruction to using planar estimates.
+A single thin part of a surface can have arbitrarily large conformal length,
+even at fixed genus. We will use such a part directly as a resistor if
+too many large patches lie there.
+
+\begin{lem}[Charts at positive genus]\label{lem:charts}
+Let $h\ge1$, $L=L(N,g)\to\infty$ and $0<\delta<1/4$ be fixed apart from $L$.
+Either $M(W)\ge (1-o(1))F_d(N,g)$, or a fixed positive fraction of $W$
+can be assigned to disjoint charts as in \sect{sec:radial}, with fixed
+margins and
+\begin{equation}\label{eq:small}
+ \rho_v\le \exp(-(1-\delta)L/2).
+\end{equation}
+The choice of fixed patch sizes and chart constants is uniform in the
+conformal structure.
+\end{lem}
+
+\begin{proof}
+We spell out the geometry. In genus at least two use the hyperbolic metric
+of curvature $-1$ in the conformal class. The thick--thin decomposition
+and collar theorem \cite{Buser} give a thick part with injectivity radius
+bounded below by an absolute constant and $O(h)$ disjoint thin cylinders.
+For clarity, choose a small fixed length $\epsilon_0$ in the Margulis range.
+A component where injectivity radius is below $\epsilon_0$ is a collar about
+a simple closed geodesic of length $\ell<2\epsilon_0$. In upper half-plane
+coordinates sending the axis to the imaginary axis its generator acts
+by $z\mapsto e^\ell z$. With $w=(\log z)/\ell$, a lift of this collar
+is a horizontal strip modulo translation by one. Indeed the displacement
+of this generator has half-distance hyperbolic sine
+$\sinh(\ell/2)/\sin(\arg z)$, so the boundary curves are horizontal
+in $w$. Level curves of injectivity radius $\epsilon_0$ can be included
+in the thick part. The number of collars is at most $3h-3$.
+
+Remove from each strip a conformal width of at most two at each end,
+keeping the middle for the cylinder charts. The removed parts have
+injectivity radius bounded below uniformly. To see this, put
+$\theta_0=\arcsin(\sinh(\ell/2)/\sinh\epsilon_0)$. Within width two of
+an end, $\sin(\arg z)\le\sin\theta_0+2\ell$, so the half-displacement
+sine is at least $(1/\sinh\epsilon_0+4)^{-1}$. The shortest loop in
+the thin part is represented by the primitive generator, by the
+thick--thin theorem. This handles short strips as well.
+
+The centers in the resulting thick region can be covered by $O(h)$
+embedded hyperbolic disks of fixed small radius $r_0$. Take a maximal
+$r_0$-separated set there. The half-radius disks are disjoint and the
+total area is $4\pi(h-1)$. The disks of radius $4r_0$ have intersection
+graph of bounded degree by the same area packing in larger disks.
+Take $r_0$ sufficiently small compared to the injectivity bound.
+Color the enlarged disks by a bounded number of colors so that each
+color gives disjoint domains. In a Poincar\'e disk chart recentered at the
+net point, centers in the smaller disk have fixed Euclidean margin.
+The map on a tile disk $D_v$ lifts to an injective holomorphic map of
+$\D$ to $\D$. Schwarz--Pick guarantees inclusion of a fixed small
+concentric fraction in the enlarged chart and bounds its coordinate
+derivative uniformly. Thus the Koebe comparisons apply.
+
+On a thin middle cylinder use Euclidean coordinate disks in the $w$-strip
+of small fixed radii, for instance radius $1/32$ for coverage and $1/8$
+for the enlarged domains. A maximal separated net and the same coloring
+argument work in the flat cylinder. For the patch estimate, lift $D_v$ to
+the hyperbolic plane and compose with the half-plane logarithm above.
+This map is univalent and its image omits the translate of its center by
+one, since the original disk is embedded on the surface. Koebe's quarter
+theorem bounds its derivative in modulus by four. The growth theorem
+now puts a fixed fraction of the patch in the enlarged chart, giving the
+required comparisons. Use separate colors for thick and cylinder charts.
+Choose $\lambda_0$ and then $\lambda$ as in \sect{sec:radial} uniformly
+over all these charts.
+
+In genus one, normalize the flat torus by a shortest period of length
+one. A reduced second period is $\beta+iY$ with $|\beta|\le1/2$ and
+$Y\ge\sqrt3/2$. A fundamental strip is a circumference-one cylinder
+with twisted ends identified. The same net and Koebe argument apply.
+Centers near the ends use disks on the torus across the seam, of which
+only $O(1)$ are needed. If $Y$ is bounded the entire torus needs just
+$O(1)$ disks.
+
+Assign each center to one covering disk. One color retains $\ge cN$
+centers. Within any chosen chart the number violating \eqref{eq:small}
+is $O(e^{(1-\delta)L})$ by the disjoint inner disks. In a unit length
+of any cylinder the same bound holds, since only $O(1)$ net disks there
+are needed. For any fixed $B>1$, the total number of violating centers
+in the thick region and within $2BL$ of the ends of the cylinders is
+therefore
+\[
+ O\big((g+1)(1+BL)e^{(1-\delta)L}\big)=o(N).
+\]
+If a fixed fraction satisfies \eqref{eq:small} we have finished.
+Otherwise at least $cN/2$ violating centers remain deep in the cylinders,
+for large $N$ (using, for example, $cN/4$ as the cutoff for the first case).
+
+Choose greedily from those centers, requiring axial separation at least
+$3BL$ within each cylinder. This gives a set of size
+\[
+ P\ge \frac{c_1 N}{(1+BL)e^{(1-\delta)L}},
+ \qquad \log P\ge (\delta/2)\log N
+\]
+for large $N$, as $L\le\log N$ and $\log(1+BL)=o(\log N)$.
+At each chosen center use a function on the entire circumference equal
+to one within axial distance one, declining linearly to zero at distance
+$BL$ on either side, and zero elsewhere. Its energy is $2/(BL-1)$
+by conformal invariance. The supports are disjoint and contain the
+test patches in their plateaus. Apply \eqref{eq:rule} with opposite
+signs to obtain $R(v,w)\ge BL/(2\kk)$ for large $L$.
+Comparison with independent Gaussians of variance $BL/(4\kk)$ gives
+\[
+ M(W)\ge (1-o(1))\sqrt{BL\log P/(2\kk)}.
+\]
+Here we used the elementary asymptotic $\E\max_{i\le P}Z_i\sim\sqrt{2\log P}$
+for independent standard normals. Taking $B$ fixed sufficiently large
+in terms of $\delta$ proves the alternative. The preceding counts were
+valid for this same fixed $B$.
+\end{proof}
+
+\section{A Gaussian comparison at every scale}\label{sec:packing}
+
+\begin{proof}[Proof of \eqref{eq:width}]
+Set $L=L(N,g)$. Fix an integer $K\ge 2$ and $0<\delta<1/4$ before
+sending $L$ to infinity. Use the plane chart if $h=0$, and otherwise
+Lemma~\ref{lem:charts}. In the latter case we may assume we have
+$\ge cN$ points in the small-patch alternative. We first group the
+points so that each group is a separated planar set with its own scale.
+
+In each chart partition the real numbers $-\log\rho_v$ into consecutive
+half-open blocks of length $2L$. Keep the more numerous parity of blocks
+in each chart. Within each retained block keep a most numerous dyadic
+radius class $r\le\rho_v<2r$, with $r$ a power of two. Call each
+resulting class in its chart and block a group. There are at most
+$2+2L/\log 2$ classes per block, hence at least $c_2N/(1+L)$ points
+survive in total. Normalize each group's coordinates by dividing by its
+own $r$. The points in one group are now at mutual distance $\ge c_0$.
+No upper diameter or lower bound on $r$ was needed.
+
+Let
+\[
+ b=\left\lfloor\exp\left(\frac{(1-2\delta)L}{2(K+1)}\right)\right\rfloor,
+ \qquad v_*=(1-\delta)a_d\log b .
+\]
+For $L$ sufficiently large we have, simultaneously for $1\le j\le K$,
+\begin{equation}\label{eq:split}
+ R(x,y)\ge 2jv_*
+ \quad\text{if the groups differ or the normalized distance is at least }b^j .
+\end{equation}
+For different charts \eqref{eq:small} gives total height at least
+$(1-\delta)L-O(1)$ by comparison (i). Separate retained blocks in the same
+chart have log-radius difference at least $2L$, so (ii) suffices.
+Within one group, (iii) gives total height at least $2j\log b-O(1)$,
+since in bounded charts $\nu/r\ge\nu e^{(1-\delta)L/2}\gg b^K$.
+In each case the additive error in \eqref{eq:res} is absorbed by the
+factor $1-\delta$ in $v_*$, uniformly since $K$ is fixed and $\log b\to\infty$.
+
+In each group use a nested square grid, from side $b^K$ down to side
+$b$, with half-open squares and a common origin in that group. At each
+of the $K$ levels keep the most numerous of the four parity classes of
+the two square indices, counting remaining points. Previously retained
+levels remain selected. Points in different retained squares at side
+$b^j$ in one group are separated by at least $b^j$. Finally keep one
+representative in each occupied side-$b$ square. Such a square originally
+contained $O(b^2)$ points by separation. The number $P$ of representatives
+satisfies
+\begin{equation}\label{eq:leaves}
+ P\ge c_K N/((1+L)b^2).
+\end{equation}
+Give every retained square an independent centered Gaussian of variance
+$v_*$, independent across levels and groups. Write $Y_x$ for the sum
+along the $K$ squares containing representative $x$. If two paths first
+separate at side $b^j$, exactly $j$ summands on each are disjoint.
+When the groups differ all $K$ are disjoint. By \eqref{eq:split} and
+Sudakov--Fernique,
+\begin{equation}\label{eq:sf}
+ M(W)\ \ge\ \E\max_x Y_x .
+\end{equation}
+
+We give the full lower estimate for this possibly very irregular forest.
+A path is successful if each of its $K$ increments is at least
+\[
+ t=(1-\delta)\sqrt{\frac{2v_*\log N}{K+1}} .
+\]
+Write $p$ for the probability for one increment. The normal tail gives
+$\log(1/p)=((1-\delta)^2/(K+1)+o(1))\log N$. For independent uniform
+representatives $x,y$ sampled with replacement, let $J$ count common
+initial levels. Any square at the $i$th level from the top has at most
+$b^{2(K-i)}$ representatives. Thus by \eqref{eq:leaves}, for $1\le i\le K$,
+\begin{align*}
+ \PP(J\ge i)
+ &\le \frac{b^{2(K-i)}}{P}
+ \le C_K(1+L)\frac{b^{2(K-i+1)}}N\\
+ &\le \exp\left[\left(-\frac{i}{K+1}+o(1)\right)\log N\right].
+\end{align*}
+The last line uses $L\le\log N$. If $Z$ counts successful paths, independence
+of the square variables gives the exact identity and bound
+\[
+ \frac{\E Z^2}{(\E Z)^2}=\E p^{-J}
+ \le 1+\sum_{i=1}^K p^{-i}\PP(J\ge i)=1+o(1).
+\]
+This includes the diagonal $x=y$. Hence $\PP(Z>0)\to1$.
+The negative part of the maximum is bounded by the absolute value of
+a single fixed path, of expected size $O(\sqrt{K v_*})=o(Kt)$.
+Substitution in \eqref{eq:sf} shows
+\[
+ \liminf \frac{M(W)}{F_d(N,g)}
+ \ge \frac K{K+1}\,(1-\delta)^{3/2}\sqrt{1-2\delta}.
+\]
+Taking $K$ arbitrarily large and $\delta$ arbitrarily small proves
+\eqref{eq:width}. Together with \sect{sec:transfer} this proves
+Theorem~\ref{thm:width} and the lower half of Theorem~\ref{thm:law}.
+\end{proof}
+
+
+\section{Periodic ingredients for sharpness}\label{sec:periodic}
+
+For completeness we give the needed upper estimates, including the planar
+construction from \cite{Earlier}. The positive-genus construction uses
+expanding permutations of sheets. The basic lattice has cells indexed by
+$x\in\Z^2$. In the honeycomb there are two vertices $A_x,B_x$, with
+$A_x$ joined to $B_{x+z}$ for $z=0,e_1,e_2$. In the square or triangular
+lattice there is one vertex per cell, with edge offsets $e_1,e_2$ and
+additionally $e_1-e_2$ in the triangular case. Reverse edges are implicit.
+These are the standard cellular planar tilings, with equilateral basis
+in the first and last cases.
+
+Take an even period $P\ge4$ and a side length $Q=Pq$ in original cells.
+Start with the side-$Q$ torus. In the square and triangular cases choose
+the two vertical edges in each $P$-period given by the edge $0$ to $e_2$
+and its image under $I:x\mapsto-x$. In the honeycomb take $A_0B_0$ and
+its image under $I:A_x\leftrightarrow B_{-x+(1,1)}$. Use all $P$-translates.
+The two chosen edge types per period are distinct. Subdividing each once
+by a new midpoint replaces the conductance by $1/2$ on eliminating that
+midpoint. We first study the resulting weighted network on the old vertices.
+
+\subsection{Cell energy and the Green kernel}
+Use the $P$-period as the new cell, with $k$ labels per cell. Count each
+edge type once with conductance $c_e$, initial label $i$, final label $j$
+and displacement $z_e$ in these cells. Define $K_P$ by
+\[
+ \theta^T K_P\theta=\min_h\sum_e c_e
+    \big(\theta\cdot z_e+h_j-h_i\big)^2 ,
+ \qquad a(P)=\frac{1}{2\pi\sqrt{\det K_P}} .
+\]
+The full lift is connected, so zero cost forces zero tilt by following
+paths to the two translates of a fixed label. On the unmodified lattice
+the corresponding original-cell matrices are
+\[
+ K_3=I_2-\frac{\bm 1\bm 1^T}{3},\qquad
+ K_4=I_2,\qquad K_6=\begin{pmatrix}2&-1\\-1&2\end{pmatrix}.
+\]
+For $K_3$ minimize $u^2+(u+\theta_1)^2+(u+\theta_2)^2$ over $u$.
+The other matrices are directional square sums. Thus
+$\sqrt{\det K_d}=\cot(\pi/d)$ for the three choices.
+
+For a tilt $\theta$ on the $P$-cell, use the old optimal tilt
+$\theta/P$ with its old correction. This defines compatible increments
+$u_e=O(|\theta|/P)$, whose squared sum equals $\theta^T K_d\theta$
+because the old cells occur $P^2$ times. They are divergence-free as
+currents on the original unit edges by stationarity, even on enlarging the
+period. Therefore $\sum_e u_e w_e=\sum_e u_e^2$ for any other increments
+$w_e$ of the same tilt. Completing squares gives
+\[
+ \sum_e c_e w_e^2\ge 2\sum_e u_e w_e-\sum_e u_e^2/c_e
+ =\theta^T K_d\theta-\sum_{e\text{ chosen}}u_e^2.
+\]
+Testing $u$ for the reverse bound yields
+$K_d-O(P^{-2})I_2\preceq K_P\preceq K_d$.
+In particular $a(P)\to a_d$.
+
+Let $\mathcal L$ be the unnormalized weighted graph Laplacian on the
+torus and $G=\mathcal L^\dagger$ its inverse on the orthogonal complement
+of constants, extended by zero on constants. For fixed $P$, if $D$ is
+the Euclidean torus distance in $P$-cell coordinates, then
+\begin{align}
+ G(x,y)&=a(P)\log\frac q{1+D(x,y)}+O_P(1),\label{eq:green}\\
+ (e^{-Q^2\mathcal L})_{xx}&=O_P(Q^{-2}).\label{eq:heat}
+\end{align}
+Both estimates are uniform over labels. We include details to fix the
+normalization and the off-diagonal control at inversion points.
+
+At frequency $\theta$ the Hermitian Fourier form is
+$\sum_e c_e|v_i-e^{i\theta\cdot z_e}v_j|^2$. At zero its kernel consists
+of constants. Elsewhere on the frequency torus a kernel vector would
+propagate phases along paths to all translates, forcing
+$e^{i\theta_1}=e^{i\theta_2}=1$. Near zero, the simple small eigenvalue
+and its orthogonal projector satisfy
+\[
+ \la_0(\theta)=\theta^T K_P\theta/k+O_P(|\theta|^3),\qquad
+ \Pi_0(\theta)=\bm1\bm1^T/k+O_P(|\theta|).
+\]
+Indeed analytic perturbation of the simple eigenvalue gives a normalized
+eigenvector with positive overlap with $\bm1$. Conjugation under
+$\theta\mapsto-\theta$ makes its linear term purely imaginary.
+Writing that term as $ih/\sqrt k$ gives the cell form divided by $k$
+to second order. Its minimum is also an upper bound to second order
+by testing the phases $e^{ih_j}/\sqrt k$ for minimizing $h$.
+All other eigenvalues are bounded below away from zero. The heat estimate
+follows by summing $q^{-2}\exp(-c_P Q^2 |j/q|^2)$ over representative
+frequencies $j$ plus an exponentially small term.
+
+For the inverse, the zero mode with constant removed contributes
+$O_P(q^{-2})$. In a fixed small disk about zero the inverse symbol entries
+are $(\theta^T K_P\theta)^{-1}+O_P(|\theta|^{-1})$. The summed error after
+division by $q^2$ is bounded by annulus counting, as is the part outside
+the disk. The remaining sum is
+\[
+ \frac{1}{4\pi^2}\sum_{0<|j|\le c q}
+ \frac{\cos(2\pi j\cdot z/q)}{j^T K_P j},
+\]
+where $z$ is a shortest cell difference of length $D$. Up to
+$J=\min(cq,q/(1+D))$, replacing cosines by one costs $O_P(1)$ by
+the quadratic error bound. Comparison with the radial integral gives
+$(2\pi/\sqrt{\det K_P})\log(1+J)+O_P(1)$ before the prefactor.
+Indeed the gradient error away from the origin is summable like $|j|^{-3}$,
+and diagonalizing $K_P$ gives the stated angular integral. On any remaining
+dyadic annulus of radius $R_0$ sum first along a coordinate with
+$|z_i|\ge D/\sqrt2$. Geometric partial sums cost $O(q/D)$, and the
+weight on each slice has supremum and total variation $O_P(R_0^{-2})$
+on at most two intervals. Summation by parts over $O(R_0)$ slices costs
+$O_P(q/(D R_0))$ for the annulus. The tail is thus bounded, proving
+\eqref{eq:green}.
+
+\subsection{A planar quotient}\label{sec:pillow}
+The embedding of each standard tiling realizes $I$ as a half-turn of
+the torus, with four fixed points. In the honeycomb choose the cell
+origin midway between $A_x$ and $B_x$ so the geometric map is a half-turn
+followed by the translation $(1,1)$. The quotient surface is a sphere.
+Indeed local quotients at fixed points are disks, orientation is preserved,
+and the branched double covering gives Euler characteristic two.
+
+Every edge orbit has size two and the quotient graph is simple for $Q$
+large and even. In the square and triangular cases a fixed edge or a loop
+would require $2x=-z$ modulo $Q$ for a unit direction $z$, impossible by
+parity. Identifications among distinct neighbors require $2x=-z-z'$.
+Different unoriented directions have different residues modulo two,
+so the only possibility is $z'=-z$ and $x$ fixed, when the edges already
+belong to one orbit. In the honeycomb each vertex orbit has one $A$ label.
+The quotient edge is the unordered pair
+$\{x,-x+(1,1)-z\}$ for $z\in\{0,e_1,e_2\}$. Parity excludes equality
+of its endpoints and their sum determines $z$. Interchanging the endpoints
+just gives the inverted edge. The selected edges are invariant as a set,
+so subdivision commutes with taking this quotient. Degrees do not increase.
+
+For the centered torus GFF $\phi$ with covariance $G$, a quotient field
+in an orbit-size weighted mean-zero gauge is
+$\psi_{[x]}=(\phi_x+\phi_{Ix})/\sqrt2$. Orthogonal projection onto the
+even subspace restricts the precision form since it commutes with $I$.
+Each edge has two lifts, accounting for the factor $\sqrt2$ after
+projection. Edge conductances in the quotient equal the individual
+lift conductances. In particular
+\[
+ \Var\psi_{[x]}=a(P)\big(2\log q-\log(1+D(x,Ix))\big)+O_P(1).
+\]
+There are $O_P((1+r)^2)$ labels with $D(x,Ix)\le r$, since for each
+label the displacement in cell coordinates is twice the position plus
+a fixed shift up to sign, and doubling has fibers of size at most four.
+It follows that
+\begin{equation}\label{eq:quotient}
+ \E\max\psi\le (2\sqrt{a(P)}+o(1))\log q,
+ \qquad \max_{x,y}R(x,y)=O_P(\log q).
+\end{equation}
+For the first inequality sort $1+D$ into bins from $q^{\alpha-\xi}$
+to $q^\alpha$ with a fixed small mesh $\xi$ on $[0,1]$ (include endpoints).
+The count is $O_P(q^{2\alpha})$, the variance at most
+$a(P)(2-\alpha+\xi)\log q+O_P(1)$. Since
+$\alpha(2-\alpha)\le1$, the Gaussian union bound at
+$(2\sqrt{a(P)}+\eps)\log q$ tends to zero for $\xi$ sufficiently small.
+Gaussian concentration with maximum variance $O_P(\log q)$ turns this
+into the claimed expectation bound. The second assertion follows by
+bounding the variance of a difference.
+
+
+\section{Growing genus by joining lattice sheets}\label{sec:lifts}
+
+We need graphs on a surface of genus $O(s)$ made from $s$ copies of
+the side-$Q$ weighted torus. Constants below are independent of $s$.
+The copies are joined along a bounded number of intervals, each of
+macroscopic length. We give the construction and its estimates.
+
+\subsection{Permutations and faces}
+Choose $p=24$ permutations $\sigma_1,\ldots,\sigma_p$ of $[s]$ for which
+\begin{equation}\label{eq:expander}
+ \sum_t (a_t-\bar a)^2\le C\sum_{i,t}(a_t-a_{\sigma_i(t)})^2
+ \quad\text{for all real }(a_t).
+\end{equation}
+For $s=1$ this is automatic. For $s\ge2$, independent uniform permutations
+work with positive probability. For a set of size $u\le s/2$, failure
+to send at least $u/2$ distinct elements outside the set in the union of
+its images implies all images lie in that set together with some
+$\lfloor u/2\rfloor$ further points. The union bound over the choices
+of both sets is at most
+\[
+ \binom{s}{u}\binom{s}{\lfloor u/2\rfloor}
+       (3u/(2s))^{pu}
+ \le \left[(es/u)(2es/u)^{1/2}(3u/(2s))^p\right]^u .
+\]
+The bracket increases with $u/s$ and is less than $1/20$ at $1/2$.
+Summing over $u$ gives less than one. The edge expansion in the resulting
+$2p$-regular undirected multigraph implies \eqref{eq:expander}.
+For detail, for a nonnegative $b_t$ supported on at most $s/2$ indices,
+integrating the boundary size of $\{b_t^2>z\}$ in $z$ gives
+$\sum_{i,t}|b_t^2-b_{\sigma_i(t)}^2|\ge\frac12\sum_t b_t^2$.
+Cauchy--Schwarz and
+$\sum_{i,t}(b_t+b_{\sigma_i(t)})^2\le4p\sum b_t^2$ prove the required
+inequality for $b$. Apply it to both parts about a median and use
+minimality of the mean squared deviation at $\bar a$.
+
+Cut at the horizontal-coordinate seam from $Q-1$ to $0$. Partition
+the vertical-coordinate indices into $p$ consecutive intervals of sizes
+$\lfloor Q/p\rfloor$ or $\lceil Q/p\rceil$. For an edge crossing the seam
+in the positive first-coordinate direction, use the interval $i$ of its
+tail's second coordinate. Route this edge from sheet $t$ to sheet
+$\sigma_i(t)$, with the reverse pairing on traversing backwards.
+All other edge lifts stay in their own sheet. The resulting projection
+is locally bijective with weights preserved. It gives a simple graph
+because the base is simple. It is connected because each cut-open
+sheet is connected, every interval contains horizontal edges, and
+\eqref{eq:expander} implies connectivity on sheets.
+
+Lift the cyclic orders at vertices and cap the resulting faces, giving
+an orientable cellular embedding. A face of the base not crossing the
+seam has trivial permutation around it. If all its seam crossings are
+within one interval, the permutation is also trivial because the signed
+number of crossings of this contractible face is zero. There are at most
+a fixed number $D_0$ of other faces. Indeed each is within bounded
+lattice distance of an interval endpoint on the seam, since the face
+lengths and edge ranges are bounded. Each base face contributes as many
+lifted faces as there are cycles in its permutation. Vertices and edges
+multiply by $s$. Thus the lifted Euler characteristic is at least
+$-D_0(s-1)$, and the genus is at most $1+D_1(s-1)$ for a fixed integer
+$D_1\ge\max(1,D_0/2)$.
+
+\subsection{A gap on the scale of one sheet}
+Let $\widetilde{\mathcal L}$ be the unnormalized weighted Laplacian.
+We claim
+\begin{equation}\label{eq:gap}
+ \lambda_2(\widetilde{\mathcal L})\ge c Q^{-2}.
+\end{equation}
+Let $f_t(i,j)$ be the value at the cell representative $(i,j)$ in
+sheet $t$, using $A$ in the honeycomb. Write $E_t$ for the energy
+inside this cut-open sheet, $E$ for full energy and $\mu_t$ for the
+average of its representatives. Horizontal and vertical grid differences
+inside the square are controlled, in sum of squares, by $C E_t$.
+In the honeycomb join adjacent representatives through $B$ in the
+higher-coordinate cell. These paths have length two and bounded
+congestion, and every conductance is at least $1/2$. Values at $B$
+also differ from their own representatives in total square by at most
+$2E_t$. Thus
+\begin{equation}\label{eq:sheet}
+ \sum_{i,j}|f_t(i,j)-\mu_t|^2\le C Q^2 E_t .
+\end{equation}
+This is the ordinary grid Poincar\'e estimate, obtained by applying the
+one-dimensional estimate first within rows and then to row averages.
+The one-dimensional bound follows by summing the Cauchy--Schwarz
+inequality along paths between pairs of entries.
+
+For either boundary column and any interval of rows of size
+$\ge Q/(2p)$, the mean of the boundary entries differs from $\mu_t$
+in square by at most $C_p E_t$. Indeed, replace each boundary entry by
+its row mean. The mean squared cost is at most $Q$ times the row energy
+averaged over the chosen rows, up to the grid comparison constant.
+For a set of $m_0$ chosen rows the mean
+of their row averages differs from the overall mean in square by at most
+the left side of \eqref{eq:sheet} divided by $Qm_0$. For interval $i$ compare the right boundary
+average in sheet $t$ to the left one in sheet $\sigma_i(t)$.
+The squared difference is at most $C_p/Q$ times the sum of the energies
+of the connecting paths, by Jensen. Use the horizontal edge alone on
+the two one-label lattices and the two-edge path through $B$ on the
+honeycomb. These paths again have bounded total congestion.
+It follows that
+\[
+ \sum_{i,t}(\mu_t-\mu_{\sigma_i(t)})^2\le C_p E.
+\]
+Apply \eqref{eq:expander}, multiply by the number of vertices per sheet,
+and use \eqref{eq:sheet} and the $B$ comparison. This bounds the total
+squared deviation about the grand representative mean by $C_p Q^2 E$.
+Minimizing over common constants proves \eqref{eq:gap}.
+
+\subsection{Return probabilities on the lift}
+The continuous-time walk with edge jump rates given by conductances,
+whose semigroup is $e^{-t\mathcal L}$, is used here only as a Laplacian
+identity. The lifted walk projects to the base walk. Hence
+\[
+ (e^{-t\widetilde{\mathcal L}})_{xx}\le
+       (e^{-t\mathcal L})_{\pi x,\pi x}.
+\]
+Write $N_0$ for the base vertex count. Integrating the lifted diagonal
+minus $1/(sN_0)$ up to $Q^2$ costs at most
+$G(\pi x,\pi x)+Q^2/N_0$, since the centered base diagonal is
+nonnegative by its spectral expansion. The remaining integral costs
+at most $\lambda_2(\widetilde{\mathcal L})^{-1}
+(e^{-Q^2\widetilde{\mathcal L}})_{xx}=O_P(1)$ by
+\eqref{eq:gap} and \eqref{eq:heat}. Thus the zero-mean lifted field satisfies
+\begin{equation}\label{eq:liftvar}
+ \max_x\Var\widetilde\phi_x\le a(P)\log q+O_P(1)
+\end{equation}
+uniformly over the number of sheets. The estimate retains the precise
+one-sheet coefficient even when the sheet count greatly exceeds the
+vertices per sheet.
+
+\section{Attaining the bound}\label{sec:sharp}
+Use the planar quotient for $g=0$. Otherwise choose
+$s=1+\lfloor(g-1)/D_1\rfloor$, so the genus is at most $g$ and
+$s\asymp g+1$. First fix $P$ and a positive integer $J$. Restore the
+subdivision vertices and attach a pendant path of $J$ new edges to each.
+The result is simple and has maximum degree $d$ because the new midpoint
+has degree three and vertices of original degree $d$ remain.
+
+To obtain exactly $n$ vertices let $q$ be the largest integer for which
+this construction fits in the budget. More precisely, if $k_0=2$ for
+honeycomb and $1$ otherwise, put $B_0=k_0P^2+2(1+J)$. For $g\ge1$
+the count is $sB_0 q^2$. In the plane it is
+$(B_0 q^2+f_0)/2$, where $f_0=0$ for honeycomb and $4$ otherwise,
+from the fixed vertices. The number of midpoints is $2s q^2$ or $q^2$
+respectively. As $n/(g+1)\to\infty$, $q\to\infty$ and the unused budget
+is $O_{P,J}((g+1)q)$, smaller than the number of midpoints. Extend
+that many distinct paths by one edge. Thus, uniformly in the two cases,
+\begin{equation}\label{eq:sizes}
+ 2\log q=L(n,g)+O_{P,J}(1),\qquad
+ \frac mn=1+\frac{(d/2-1)k_0P^2}{B_0}+o(1).
+\end{equation}
+The latter identity follows also by observing that subdivisions and
+pendant additions preserve $m-n$.
+
+Use a zero-mean gauge on the old vertices, with orbit weights in the
+plane. Completing squares shows that the field at a midpoint is the
+average of its two old endpoints plus an independent normal of variance
+$1/2$. A pendant path adds independent unit normal increments. Therefore
+the increase in the mean maximum is at most $O_J(\sqrt{\log n})$ by the
+Gaussian union bound, and the resistance diameter is $O_{P,J}(\log q)$.
+With $g\ge1$, \eqref{eq:liftvar} bounds the mean maximum on old vertices
+by $\sqrt{2(a(P)\log q+O_P(1))\log n}$. With $g=0$ use
+\eqref{eq:quotient} and $\log n=2\log q+O_{P,J}(1)$. In either case
+the full mean maximum satisfies
+\[
+ M(V)\le (1+o(1))\sqrt{a(P)\log n\, L(n,g)}.
+\]
+For these fixed parameters, $R_*=\max R(x,y)=O_{P,J}(L(n,g))$.
+By \cite[Theorem 1.1]{Zhai}, for each start, the continuous cover time
+has deviation from $m M(V)^2$ of at most
+$C m(M(V)\sqrt{z R_*}+z R_*)$ except with probability $C e^{-cz}$
+for $z\ge C$. Integration shows that the deviation divided by
+$m\log n\,L(n,g)$ tends to zero in every fixed positive absolute moment,
+since the two error factors are $O_{P,J}(\sqrt{z/\log n})$ and
+$O_{P,J}(z/\log n)$. Conditional on $T$, the continuous time has
+moment of order $b>0$ equal to $\Gamma(T+b)/\Gamma(T)=(1+o(1))T^b$
+uniformly for $T\ge n-1$. This transfers the moment bounds to the jump
+chain, and the probability bounds transfer by the holding-time argument.
+
+For each desired tolerance first fix $P$ large enough that $a(P)$ is
+close to $a_d$, then $J$ large enough that the density in \eqref{eq:sizes}
+is close to one. For these fixed choices take $n$ sufficiently large along
+the given genus budgets. To obtain \eqref{eq:match} by a diagonal
+choice, for tolerance $1/i$ enforce the corresponding upper tolerance for the
+first $i$ integer moments and the upper tail uniformly in starts, using
+smaller parameter tolerances if necessary. Use these choices between
+increasing thresholds in $n$. The proved lower tail supplies the opposite
+bound in probability. Bounded higher integer moments give convergence
+of all positive moments. This completes Theorem~\ref{thm:law}.
+
+
+\section{Degree hypotheses and the two planar questions}\label{sec:degree}
+
+Write $c^*_d$ for the infimum of limiting lower coefficients of
+$\max_x \E_x T/(n\log^2 n)$ over planar sequences of maximum degree at
+most $d$. Theorem~\ref{thm:law} gives $c^*_d\ge a_d$ with equality for
+$d=3,4,6$. Requiring maximum degree exactly $d$ has the same answer
+for these three cases.
+
+\begin{cor}[Prescribed density and minimum degree]\label{cor:density}
+Fix $d\in\{3,4,6\}$ and an integer $1\le k\le d$ with $k\le5$.
+For planar sequences with minimum degree at least $k$ and maximum degree
+at most $d$, every limiting ratio $\rho=m/n$ belongs to
+$[\max(1,k/2),d/2]$. Each ratio in this interval can be attained with
+cover coefficient exactly $\rho a_d$ in probability and all fixed positive
+moments from every start. This coefficient is minimal at the specified
+density.
+\end{cor}
+
+\begin{proof}
+The lower bounds on the density follow from connectivity and degree sum,
+and the cover lower bound is Theorem~\ref{thm:law}. For $k<d$, set
+$r=\max(2,k)$. There are arbitrarily large connected simple planar
+$r$-regular blocks of orders in a fixed arithmetic progression. Use cycles
+for $r=2$. For $r=3,4,5$ take copies of the tetrahedron, octahedron or
+icosahedron graph, respectively. To join two blocks remove one nonbridge
+edge on an exposed face of each and join the two pairs of freed endpoints
+by two uncrossed edges. Either block can be reflected, and a face at the
+next selected edge can be exposed by changing the point at infinity.
+The two new edges preserve degrees and connectivity. Repeat using an edge
+of a surviving cycle.
+
+Use the planar torus quotient in \sect{sec:pillow}, with the sparse
+subdivisions. Each midpoint is joined by one bridge each to
+$\max(1,k-2)$ disjoint such blocks, using one port vertex per block.
+All old vertices except at most four have degree $d$. At any exceptional
+vertex below $k$, add just enough separate one-bridge blocks to reach $k$.
+The resulting degrees are in $[k,d]$, since a port has degree $r+1\le d$.
+The blocks can be drawn in disjoint sectors. Hold their sizes and $P$
+fixed while $q\to\infty$. Each attachment changes the maximum only by
+$O_{P,\text{blocks}}(\sqrt{\log n})$ in expectation and the resistance
+diameter by a bounded additive amount. Indeed pin each attached graph
+at its attachment point and factor the field energy. The same bounds
+as in \sect{sec:sharp} apply.
+
+Next let $P$ grow. If the order of each block divided by $P^2$ tends
+to a prescribed value in $[0,\infty]$, the fraction of vertices in blocks
+varies from zero to one. The number of bridges and subdivision points is
+$o(n)$ in these successive limits. Thus the limiting density is the
+corresponding convex combination of $d/2$ and $r/2$. Diagonalize
+as in \sect{sec:sharp}.
+
+For $k=d=3$ use the unsubdivided honeycomb quotient, which is cubic.
+For $k=d=4$ use the unsubdivided square quotient and replace each of its
+four degree-two vertices by an octahedron with an edge removed. Join
+the two deficient vertices of each replacement to the two former
+neighbors, one each. The endpoints lie on a common face, so the replacement
+is planar. The old graph is recovered by contracting each gadget.
+The resistance between any two vertices increases by at most a constant
+over that between their projected vertices. Indeed extend a minimizing
+unit flow on the old graph through the four fixed gadgets, routing the
+prescribed imbalances along fixed spanning trees. Each old edge current
+has absolute value at most one by taking a level cut of the electrical
+potential, so the extra energy is bounded. For a pair with the same
+projection route directly inside the gadget. Sudakov--Fernique with
+independent bounded-variance Gaussian noise at the new indices now bounds
+the increase of the expected maximum by $O(\sqrt{\log n})$.
+The argument of \sect{sec:sharp} applies. Finally, $k=d=6$ is impossible
+in a finite simple planar graph by Euler's inequality.
+\end{proof}
+
+In particular the proposed coefficient of \cite{DPRZ} is attained and
+optimal on the regular cubic and quartic classes and for asymptotically
+full degree in all three cases. Its failure for a maximum-degree cap
+alone comes from the possible change of density.
+
+\begin{cor}[Dependence on the degree cap]\label{cor:js}
+The absolute $c'/\log(d+2)$ lower coefficient proposed after
+Theorem 1.2 of \cite{JS} cannot hold for all planar graphs. In fact for
+$d\ge12$ and $j=\lfloor d/6\rfloor-1$,
+\[
+ \frac{\tan(\pi/d)}{2\pi}\ \le\ c_d^*\
+ \le\ \frac{1}{\pi\sqrt3\,(j+2)}.
+\]
+In particular $c_d^*=\Theta(1/d)$ as $d\to\infty$.
+\end{cor}
+
+\begin{proof}
+Start with an unsubdivided triangular planar quotient. Along each edge
+keep the original edge and add $j$ internally disjoint two-edge paths
+with distinct new internal vertices. Put these parallel paths in a narrow
+strip around the edge. At every internal vertex attach a pendant path of
+length $J$. The graph is simple and planar, of maximum degree
+$6(j+1)\le d$. After elimination of the new vertices the conductance
+of every old edge is $1+j/2$. The old field is thus scaled by
+$(1+j/2)^{-1/2}$. For fixed $j,J$ the added Gaussian fluctuations change
+the expected maximum by at most $O_{j,J}(\sqrt{\log n})$ and the
+resistance diameter stays logarithmic. Apply \eqref{eq:quotient} with
+the unmodified triangular matrix and the cover upper bound of
+\sect{sec:sharp}. Send $J\to\infty$ after the size limit, so $m/n\to1$.
+This gives $a_6/(1+j/2)$ as an upper bound. The lower bound was already
+proved. To contradict a positive absolute $c'$ it suffices to use the
+subsequence $d=6(j+1)$.
+\end{proof}
+
+The fixed-degree inequality can be strict. We now prove this, then
+treat varying planar degree bounds.
+
+\input{Rigidity}
+\input{Growing-degree}
+\input{Diagonal-grids}
+\input{Snub-stability}
+\input{Weighted-degree}
+
+\paragraph{Limits of the results.}
+The strict gap proved here does not determine the exact coefficient at
+$d=5$ or any fixed $d\ge7$. The bounds in \eqref{eq:large} leave room
+for a further improvement. We also leave open the exact constant for
+genus proportional to $n$, where the logarithmic scales used in
+\sect{sec:packing} need no longer diverge.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{Ben} I. Benjamini, \emph{A spectral criterion for recurrence of local
+limits}, \href{https://arxiv.org/abs/2612.18293}{arXiv:2612.18293v1} (2026), p.~5.
+\bibitem{Buser} P. Buser, \emph{Geometry and Spectra of Compact Riemann
+Surfaces}, Birkh\"auser, 1992, Chapter 4 (collars and thin parts).
+\bibitem{DPRZ} A. Dembo, Y. Peres, J. Rosen and O. Zeitouni,
+\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v160-n2-p02.pdf}
+{\emph{Cover times for Brownian motion and random walks in two dimensions}},
+Ann. Math. \textbf{160} (2004), 433--464, especially p.~462.
+\bibitem{Ding} J. Ding, \emph{Asymptotics of cover times via Gaussian free
+fields: Bounded-degree graphs and general trees}, Ann. Probab.
+\textbf{42} (2014), 464--496.
+\bibitem{DLP} J. Ding, J. R. Lee and Y. Peres, \emph{Cover times, blanket
+times, and majorizing measures}, Ann. Math. \textbf{175} (2012), 1409--1471.
+\bibitem{Duren} P. L. Duren, \emph{Univalent Functions}, Springer, 1983.
+\bibitem{Feige} U. Feige, \emph{A tight lower bound on the cover time for
+random walks on graphs}, Random Structures Algorithms \textbf{6} (1995), 433--438.
+\bibitem{JS} J. Jonasson and O. Schramm, \emph{On the cover time of planar graphs},
+Electron. Commun. Probab. \textbf{5} (2000), 85--90.
+\href{https://arxiv.org/abs/math/0002034}{arXiv:math/0002034v3}, p.~2.
+\bibitem{Ledoux} M. Ledoux, \emph{The Concentration of Measure Phenomenon},
+Amer. Math. Soc., 2001.
+\bibitem{LT} M. Ledoux and M. Talagrand, \emph{Probability in Banach Spaces},
+Springer, 1991 (Gaussian comparison).
+\bibitem{Lupu} T. Lupu, \emph{From loop clusters and random interlacements
+to the free field}, \href{https://arxiv.org/abs/1402.0298}{arXiv:1402.0298}.
+\bibitem{MT} N. Matsumoto and Y. Takai, \emph{Cover time of graphs with
+bounded genus}, \href{https://arxiv.org/abs/2205.03757}{arXiv:2205.03757v1}
+(2022), Theorem 3 and its hypotheses.
+\bibitem{Men} J. Ricardo G. Mendon\c ca, \emph{Numerical evidence against
+a conjecture on the cover time of planar graphs}, Phys. Rev. E \textbf{84}
+(2011), 022103. \href{https://arxiv.org/abs/1106.4227}{arXiv:1106.4227}.
+\bibitem{Stein} E. M. Stein, \emph{Singular Integrals and Differentiability
+Properties of Functions}, Princeton University Press, 1970 (maximal theorem).
+\bibitem{Earlier} Blake Stone math project with AI assistance,
+\href{https://github.com/blakestone-x/math/tree/20d7996d6fb31380b8e32dd76bb3b1be18b8ac51/Probability/Dembo-Peres-Rosen-Zeitouni-Planar-Cover-Time-Conjecture-Counterexamples-20261228}
+{\emph{Periodic planar cover times}}, including the sparse decoration and
+periodic determinant companions, research repository, 28 December 2026.
+\bibitem{Zhai} A. Zhai, \emph{Exponential concentration of cover times},
+\href{https://arxiv.org/abs/1407.7617}{arXiv:1407.7617v1}, Theorems 1.1 and 3.1,
+Remark 1.4 and \S2.
+\end{thebibliography}
+\end{document}

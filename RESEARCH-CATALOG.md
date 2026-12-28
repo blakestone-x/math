@@ -1,5 +1,13 @@
 # Research catalog — Blake Stone
 
+## Probability · Extremal and early cover times · 28 December 2026
+
+Three proof proposals, with primary-source comparisons, editable manuscripts, finite checks and saved transcripts. Independent review is pending.
+
+- [Sharp cover times on planar graphs and surfaces](Probability/Dembo-Peres-Rosen-Zeitouni-Planar-Cover-Time-Conjecture-Counterexamples-20261228/Sharp-Surface-Law/README.md). Edge density, sublinear genus, sharp coefficients for the three lattice degree caps, rigidity, growing degree, optimal diagonal patterns and a weighted determinant bound.
+- [The exponent for early graph coverage](Probability/Dubroff-Kahn-Early-Cover-Exponent-20261228/README.md). Questions 1.5 and 1.8 of Dubroff and Kahn, coverage by independent sets, extremal Gumbel limits and minimum expectation with or without a fixed degree cap.
+- [Early coverage on discrete tori and by random interlacements](Probability/Sharp-Early-Cover-Tori-and-Interlacements-20261228/README.md). Sharp moving torus rate, shape independence at fixed linear times, the Li–Shi window and conditional occupation profiles.
+
 ## [Reading a rounded street · 28 December 2026](Probability/Renyi-Parking-Rounded-Fractal-Errors-Grid-Phase-and-Precision-Laws-20261228/README.md)
 
 Probability. Optimal inference after rounding noisy Rényi parking data. Proposed two-way law for correlation dimension, a square-integrability criterion, an example at consecutive integer resolutions and a planar heat identity. Includes a critical pixel scale, a separate rare-word transition and a cube-root threshold for rational shifts. [Paper](Probability/Renyi-Parking-Rounded-Fractal-Errors-Grid-Phase-and-Precision-Laws-20261228/paper.pdf) · [Phase analysis](Probability/Renyi-Parking-Rounded-Fractal-Errors-Grid-Phase-and-Precision-Laws-20261228/phase.md) · [Rare words](Probability/Renyi-Parking-Rounded-Fractal-Errors-Grid-Phase-and-Precision-Laws-20261228/coarse-pixels.md) · [Heat and inversion](Probability/Renyi-Parking-Rounded-Fractal-Errors-Grid-Phase-and-Precision-Laws-20261228/heat.md)

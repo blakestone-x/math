@@ -1,0 +1,132 @@
+% Part of Early-cover.tex
+\subsection{Charging discarded sites}\label{sec:charge}
+
+The next estimate is for a fixed length in either range. Everything
+in its hypothesis can be read from the block endpoints. Let
+\[
+ E_B=\left\{i\in\sat:\sum_b p_{bi}^2>1/16\right\},\qquad
+ U_B=\{i\in\sat\setminus E_B:\alpha_i<L-10\log L\}.
+\]
+For $i\in\sat\setminus E_B$ each conditional hit probability is
+at most $1/4$.
+
+\begin{lem}[Sites with low total hit probability]\label{lem:low}
+Up to an event of probability $n^{-\omega(1)}$, on coverage by $m$
+we have $|U_B|\le n/L^3$ simultaneously for all candidate lengths.
+\end{lem}
+
+\begin{proof}
+Fix $B$ and an endpoint record satisfying \eqref{eq:pairhit},
+with $|U_B|>n/L^3$. Consider only $U_B$ as targets. Conditional
+on the record, the sets visited in the blocks are independent and
+each has size at most $B+1$. Help the walk by supplying extra
+independent draws, each hitting a single specified target or the
+empty set. At $i\in U_B$ use probabilities at most $L^{-2}$ with
+sum $L-10\log L-\alpha_i$. This brings every total hit probability,
+meaning the sum over draws, to $L-10\log L$. The new draws add at
+most $1/L$ to the sum of squares at each site. They add no joint hits.
+
+Apply Lemma~\ref{lem:randomsets} with $D=B+1$. The new vacancy
+probabilities satisfy
+\[
+ e^{-1} L^{10}/n\le q_i\le L^{10}/n
+\]
+by $-x-2x^2\le\log(1-x)\le-x$ on $[0,1/4]$. Since
+$h\le8\zeta L=o(L)$, the error parameter is at most
+$n^{-99/100+o(1)}$. The probability of covering even with the
+extra draws is at most $\exp(-c L^7)$. Integrate over the indicated
+records and use Lemma~\ref{lem:co} and a union bound over lengths.
+\end{proof}
+
+Write $M_i^B=\sum_b m_{bi}$ to specify the length being used.
+Thus $\sum_i M_i^B=m+1+O(m/B)$. For any one set $U$ determined
+by the endpoints at length $B$,
+\begin{equation}\label{eq:exposure}
+ \left|\sum_{i\in U}M_i^B-\sum_{t=0}^m\ind_{\{X_t\in U\}}\right|
+ \le n/L
+\end{equation}
+except with probability $n^{-\omega(1)}$. Indeed conditional on the
+endpoints the block totals have ranges at most $B+1$ and are
+independent. Use Hoeffding, allowing $O(m/B)$ repeated endpoints.
+The same assertion holds simultaneously for any specified
+polynomial number of such rules, by a union bound.
+
+\begin{lem}[Retained sites]\label{lem:charge}
+Suppose $\PP(T\le m)\ge n^{-A_1}$ for a fixed $A_1>0$.
+For $B\in\mathcal B_1$ satisfying \eqref{eq:collision} put
+\[
+ W_*=\{i\in\sat\setminus E_B:L-10\log L\le\alpha_i\le2L\}.
+\]
+Except on an event of probability $n^{-\omega(1)}$, on $\{T\le m\}$
+the records at all these lengths satisfy
+\begin{equation}\label{eq:retained}
+ |W_*|=(1-o(1))n,\qquad
+ \sum_{i\in W_*}\alpha_i\le |W_*|(L+z)+o(n).
+\end{equation}
+These are conditions on the respective records with uniform errors.
+The probability qualification bounds the intersection of coverage
+with failure of the conditions.
+\end{lem}
+
+\begin{proof}
+The following accounting is on coverage, outside exceptions of
+probability $n^{-\omega(1)}$. We first remove $\bad$. For $d=|\bad|$,
+\begin{equation}\label{eq:badtime}
+ \sum_{i\in\bad} M_i^B\ge d(L+z)-o(n).
+\end{equation}
+If $d<n/L^2$ the right side can be made nonpositive. Otherwise
+trace the chain on this fixed set as in \sect{sec:early-target}.
+From any entrance the chance of covering it in $d(L-7\log L)$
+trace steps is $n^{-\omega(1)}$ by \eqref{eq:new}. The exponent
+has magnitude at least $(1-o(1))L^5$, and the prefactors are
+polynomial by \eqref{eq:poly}. Lemma~\ref{lem:returns} gives
+$d\log L=o(n)$. Now use \eqref{eq:exposure}.
+
+Next remove $E=E_B$. We claim
+\begin{equation}\label{eq:etime}
+ \sum_{i\in E}M_i^B\ge |E|(L+z)-o(n).
+\end{equation}
+By \eqref{eq:collision}, $|E|\le16n L^{-4/5}$. This gives $o(n)$
+sites but their time allowance might still exceed order $n$.
+Unlike $\bad$, they are selected using the walk. We use shorter
+blocks to estimate their cost.
+
+Let $\mathcal U$ consist of every possible value of $E_B$ for
+every $B\in\mathcal B_1$. Since there are at most $2+m/K^{1/2}$
+recorded states at these lengths, counted for each choice of length,
+\[
+ \log|\mathcal U|\le \log|\mathcal B_1|+
+             (2+m/K^{1/2})\log n\le nL^3/K^{1/2}.
+\]
+Thus the simultaneous bound \eqref{eq:localized} applies.
+If actual visits to $E$ are at least $|E|(L+z)$ then
+\eqref{eq:exposure} proves the claim. Otherwise there are at most
+$O(nL^{1/5})$ such visits. Some $B'\in\mathcal B_2$ then satisfies
+\[
+ \sum_{b\text{ at }B'}\sum_{i\in E}p_{bi}^2
+ \le O(nL^{1/5-1-7/8}\log L)+O(nL^{-4})=o(n/L).
+\]
+In particular $|E\cap E_{B'}|=o(n/L)$.
+By Lemma~\ref{lem:low} also $|U_{B'}|=o(n/L)$.
+Every remaining site of $E$ has $M_i^{B'}\ge L-10\log L$.
+All coarse endpoints occur among the fine ones since the lengths
+are powers of two, with the same terminal time $m$.
+Thus $E$ is measurable for the finer record. Applying
+\eqref{eq:exposure} at both lengths gives
+\[
+ \sum_{i\in E}M_i^B
+ \ge \sum_{i\in E}M_i^{B'}-2n/L
+ \ge |E|(L-10\log L)-o(n).
+\]
+Only $O(L^2)$ pairs of lengths need be considered for this
+concentration step. This proves \eqref{eq:etime} since
+$|E|\log L=o(n)$.
+
+Finally remove $U_B$, losing $o(n)$ in time allowance by
+Lemma~\ref{lem:low}, and the remaining sites with $\alpha_i>2L$.
+Each of the latter has $M_i^B\ge\alpha_i$. Subtracting the bounds
+from $\sum_i M_i^B$ gives the budget in \eqref{eq:retained}.
+Moreover, at most $O(n\log L/L)+o(n)$ sites are removed in this
+last step, since every site then under consideration has
+$\alpha_i\ge L-10\log L$. This proves the size assertion.
+\end{proof}

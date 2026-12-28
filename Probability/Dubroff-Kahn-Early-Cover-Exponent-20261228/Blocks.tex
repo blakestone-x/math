@@ -1,0 +1,145 @@
+% Part of Early-cover.tex
+\subsection{Smoothing inside a bridge}\label{sec:blocks}
+
+Use two ranges of lengths,
+\[
+ \mathcal B_1=\{2^j:K^{1/2}\le2^j\le K/4\},\qquad
+ \mathcal B_2=\{2^j:K^{1/24}\le2^j\le K^{1/12}\}.
+\]
+Choose a length $B$ in either range.
+Break the path of $m$ steps into consecutive blocks of $B$ steps with
+a possible shorter last block. Both endpoints are included in each
+block, so the total multiplicity excess is $O(m/B)$. Let $\mathcal F_B$
+record the endpoints of all blocks. Conditional on it the blocks
+are independent by the Markov property. Write
+\[
+ p_{bi}=\PP(b\text{ visits }i\mid\mathcal F_B),\qquad
+ m_{bi}=\E\left[\sum_{t\in b}\ind_{\{X_t=i\}}\ \middle|\ \mathcal F_B\right],
+ \qquad p_{bi}\le m_{bi}.
+\]
+These depend on $B$. For a number bounded by $O_D(n^{-D})$
+for every fixed $D>0$ we use the notation $n^{-\omega(1)}$.
+
+\begin{lem}[Squared hit probabilities]\label{lem:smooth}
+Except on an event of probability $n^{-\omega(1)}$, a fraction at
+least $1-O(L^{-3/40}\log L)$ of the lengths in $\mathcal B_1$ satisfy
+\begin{equation}\label{eq:collision}
+ \sum_{b,i\in\sat}p_{bi}^2\le n L^{-4/5}.
+\end{equation}
+The notation sums over all blocks and all $i\in\sat$.
+There is also the following localized assertion. Fix any deterministic
+family $\mathcal U$ of subsets of $\sat$ with
+$\log|\mathcal U|\le nL^3/K^{1/2}$. Then except with probability
+$n^{-\omega(1)}$, simultaneously for all $U\in\mathcal U$,
+\begin{equation}\label{eq:localized}
+ \frac1{|\mathcal B_2|}
+ \sum_{B\in\mathcal B_2}\sum_b\sum_{i\in U}p_{bi}^2
+ \le C\frac{\delta\log L}{L}\sum_{t=0}^m\ind_{\{X_t\in U\}}
+       +O(nL^{-4}).
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Use $U=\sat$ for the first range and any fixed $U\in\mathcal U$
+for the second. Fix $B$ and put $s=\lfloor B/L^{12}\rfloor$.
+For the actual path set
+\[
+ Z_{bi}=\sum_{t\in b}P^s_{X_t i},\qquad
+ \bar m_{bi}=\E[Z_{bi}\mid\mathcal F_B].
+\]
+First,
+\begin{equation}\label{eq:entropyblock}
+ \sum_{b,i}|m_{bi}-\bar m_{bi}|=O(nL^{-4})
+\end{equation}
+outside an event of probability $n^{-\omega(1)}$. To see this, a
+block of length $d$ with endpoints $x,y$ has relative entropy
+$-\log P^d_{xy}$ with respect to the unconditioned walk from $x$.
+With the stated probability all these costs are at most $L^2$,
+by summing the probabilities of endpoints with $P^d_{xy}<e^{-L^2}$.
+Under a bridge let $a_j$ be the expected conditional relative entropy
+of step $j$ given the past, compared to the original transition row.
+The chain rule gives $\sum a_j\le L^2$ on such endpoint records.
+For every stretch of $s$ steps starting at offset $t$, the distance
+in $\ell^1$ between the final marginal and the initial marginal
+advanced by $P^s$ is at most
+$\sqrt{2\sum_{j=t+1}^{t+s}a_j}$. This follows from the same chain
+rule conditional on the past, Pinsker's inequality and averaging.
+Summing over stretches costs at most $\sqrt{2(B+1)s}\,L$ by
+Cauchy--Schwarz. The first and last $s$ entries cost at most $2s$
+in comparing the two occupation vectors, also sufficient for a
+shorter block. Summing over blocks proves \eqref{eq:entropyblock}.
+Consequently
+\begin{equation}\label{eq:smoothed}
+ \sum_{b,i\in U}p_{bi}^2\le
+ \E\left[\sum_{b,i\in U} Z_{bi}^2\ \middle|\ \mathcal F_B\right]
+ +O(nL^{-4})
+\end{equation}
+by Jensen and the Lipschitz bound for $x\mapsto\min(1,x)^2$
+on $x\ge0$.
+
+Here are the details converting this conditional second moment to
+return probabilities. We will use errors $O(nL^{-4})$ outside events
+of probability $n^{-\omega(1)}$, simultaneously for the $O(L)$
+choices of $B$. First the conditional expectation in
+\eqref{eq:smoothed} differs from the realized sum by such an error.
+Indeed, conditional on $\mathcal F_B$ each block contributes at most
+$(B+1)^2$ and the blocks are independent. Hoeffding's inequality
+gives a tail bound $2\exp(-c n^2 L^{-8}/(m B^3))$.
+
+Write
+\[
+ F_i(x)=\sum_{r=0}^B P^{s+r}_{xi}\quad(i\in U),\qquad
+ F_i(x)=0\quad(i\notin U).
+\]
+Then $0\le F_i\le1+\delta$ by first hitting $i$ and using
+$s+B\le K$. Expanding the squares and ordering their times gives
+\begin{align}
+ \sum_{b,i\in U}Z_{bi}^2
+ &\le4\sum_{t=0}^{m}\sum_{r=0}^B\sum_{i\in U}
+                    P^s_{X_t i}P^s_{X_{t+r} i}\nonumber\\
+ &=4\sum_{t=0}^m\sum_i P^s_{X_t i}F_i(X_t)+O(nL^{-4})\nonumber\\
+ &=4\sum_{t=0}^m F_{X_{t+s}}(X_t)+O(nL^{-4})\nonumber\\
+ &=4\sum_{t=0}^m\ind_{\{X_{t+s}\in U\}}
+       \sum_{r=0}^B P^{2s+r}_{X_{t+s},X_{t+s}}+O(nL^{-4}).
+       \label{eq:reversal}
+\end{align}
+We extend the walk by $B$ steps in the first line. The factor four
+allows for both time orders and shared endpoints. In the second
+line we replace the sum over $r,i$ at each $t$ by its conditional
+mean given the path through $t$. In the third line we perform the
+reverse replacement over $s$ steps. In the last line we run the path
+backwards and take conditional means over $s$ steps in that direction.
+The convolution is $\sum_x P^s_{ix}F_i(x)$, which uses no bound on
+ratios of individual degrees.
+
+For justification, if a summand uses a time interval of length
+$d\le B$ and is bounded by $B+1$, split the starting times into
+residue classes modulo $d$. Within each, the centered differences
+from the forward conditional means are martingale differences.
+Azuma's inequality and a union bound give a failure probability at
+most $2d\exp(-c n^2 L^{-8}/(m d B^2))$ at tolerance $nL^{-4}$.
+The same estimate holds in the other direction up to a factor
+$n^{1+A_0}$, since the density of the entire reversed path relative
+to a chain with the same transition matrix and initial distribution
+$\pi$ is at most $1/\pi_x$ for original start $x$. This proves all
+three replacements. A single extension by $K$ steps suffices for
+every candidate length.
+
+In the second range the concentration bounds for the conditional
+sum and the three replacements permit a union bound over
+$\mathcal U$. Indeed their negative log probabilities are at least
+$c n/(L^9 K^{1/4})$, dominating $\log|\mathcal U|$. The endpoint
+entropy exception in \eqref{eq:entropyblock} is common to all $U$,
+so no union over the family is needed there.
+
+In the last line of \eqref{eq:reversal} extend the time sum to
+$[0,m+K]$ by nonnegativity. Each positive lag up to $K$ belongs to at
+most $O(\log L)$ of the bands $[2s,2s+B]$, and each range contains
+order $L$ lengths. Thus for any fixed state in $U$ the average of
+the band sums is $O(\delta\log L/L)$. The $K$ extra times are
+absorbed by the stated error. This proves \eqref{eq:localized}.
+For the first range the average squared hit sum is consequently
+$O(n L^{-7/8}\log L)$, proving \eqref{eq:collision} for the
+asserted fraction. The conclusions depend only on the original path,
+so the extension can be marginalized.
+\end{proof}

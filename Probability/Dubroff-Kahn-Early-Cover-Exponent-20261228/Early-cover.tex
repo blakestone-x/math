@@ -1,0 +1,555 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=0.91in,bottom=0.94in,left=1in,right=1in,headheight=22pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,bm,booktabs,array}
+\usepackage[final]{microtype}
+\usepackage{graphicx,xcolor,fancyhdr,enumitem,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing}
+\definecolor{ink}{HTML}{172C44}
+\definecolor{accent}{HTML}{075BA5}
+\definecolor{ice}{HTML}{E9F4FA}
+\definecolor{ochre}{HTML}{A84F23}
+\definecolor{lightline}{HTML}{B4CACE}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={The exponent for early graph coverage},
+  pdfauthor={Blake Stone math project with OpenAI Codex}]{hyperref}
+\usepackage{bookmark}
+\usepackage{titlesec}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\textcolor{accent}{\thesection}}{0.65em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{accent}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{2.1ex plus .5ex minus .2ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .5ex minus .2ex}{.6ex}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{ink}EARLY COVERAGE}
+\fancyhead[R]{\sffamily\footnotesize\color{accent}PROBABILITY \quad / \quad RANDOM WALKS}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink}Research draft \enspace $\cdot$ \enspace 28 December 2026}
+\fancyfoot[R]{\sffamily\small\color{accent}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{lightline}\leaders\hrule height 0.45pt\hfill}}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2.3pt plus .5pt minus .5pt}
+\setlength{\emergencystretch}{1.8em}
+\setlist{nosep,leftmargin=*}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheoremstyle{packet}{7pt}{6pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{packet}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\D}{\mathbb D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\kk}{\kappa}
+\newcommand{\la}{\lambda}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sect}[1]{Section~\ref{#1}}
+\newcommand{\figcaptiontext}[1]{\par\smallskip\begingroup\small\sffamily\color{ink}\noindent#1\par\endgroup}
+\begin{document}
+\newcommand{\G}{\mathcal G}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\ph}{\varphi}
+\newcommand{\one}{\bm 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rate}{\mathcal R}
+\thispagestyle{empty}
+{\noindent\color{accent}\sffamily\bfseries RESEARCH DRAFT \hfill 28 DECEMBER 2026\par}
+\vspace{5pt}
+{\color{lightline}\hrule height 0.8pt}
+\vspace{12pt}
+{\noindent\LARGE\bfseries\sffamily\color{ink} The exponent for early graph coverage\par}
+\vspace{8pt}
+{\noindent\sffamily Blake Stone math project \enspace $\cdot$ \enspace AI-assisted proof proposal with OpenAI Codex\par}
+\vspace{16pt}
+\noindent
+How likely is a random walk to visit all $n$ vertices of a graph in
+$Cn$ steps? Dubroff and Kahn \cite[Question 1.8]{DK} asked for the
+dependence on $C$ in the exponential bound for simple graphs.
+We propose a quantitative answer. The optimal exponent is asymptotic to
+$e^{-C}$, and the estimate extends to growing $C$ near the
+coupon-collector threshold.
+
+\medskip
+\noindent
+Let $p_n(C)$ be the largest probability of visiting every vertex by
+step $\lfloor Cn\rfloor$, maximizing over connected simple undirected
+graphs of order $n$ and all starting vertices. Write
+\[
+ I(C)=\lim_{n\to\infty}\frac{-\log p_n(C)}n\qquad (C\ge1).
+\]
+We prove existence of this limit, with $I(1)=\log 2$ and $I$ convex
+and strictly decreasing. Our proposed bounds as $C\to\infty$ are
+\begin{equation}\label{eq:lead}
+ \boxed{\quad
+  I(C)=(1+o(1))e^{-C}.\quad}
+\end{equation}
+The upper bound on the rate uses the complete graph. The lower bound
+comes from a signed Gaussian integral for coverage by random loops.
+Two applications of a Gaussian product inequality recover the constant.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\foreach \x/\w/\txt in {0/3.1/{A walk covers},3.9/3.2/{A loop spans},7.9/3.4/{All sites occur},12.1/3.3/{Gaussian cost}}{
+ \draw[fill=ice,draw=accent!40,rounded corners=3pt] (\x,0) rectangle ++(\w,.94);
+ \node[ink] at ({\x+\w/2},.47) {\txt};}
+\foreach \x in {3.16,7.16,11.36}{
+ \draw[accent,thick,-{Stealth[length=5pt]}] (\x,.47)--++(.67,0);}
+\end{tikzpicture}
+\figcaptiontext{One marked transition closes the trajectory. For the sharp estimate
+we allow the covering visits to be supplied by many different loops.}
+\end{center}
+
+\noindent\textbf{What the estimate gives at growing times.}
+If $C=C(n)\to\infty$ with $C\le\log n+O(\log\log n)$, then
+\[
+ -\log p_n(C)=(1+o(1))n e^{-C}.
+\]
+At the last window we get the sharp limiting probability
+$p_n(\log n+z)\to\exp(-e^{-z})$ for every fixed real $z$.
+Consequently the minimum expected time, over all graphs and starts, is
+$n(\log n+\gamma_{\rm E}+o(1))$, with $\gamma_{\rm E}$ Euler's constant.
+Section~\ref{sec:window} proves these last two statements even for
+reversible chains with polynomial stationary weight ratios.
+
+\noindent\textbf{What if degrees are bounded?}
+Under a fixed maximum degree $d\ge3$ the fastest window and
+minimum expectation acquire a factor $(d-1)/(d-2)$.
+Section~\ref{sec:cap} proves the extremal inequality and matches it
+using random regular graphs with a modification at odd orders.
+
+\noindent\textbf{A separate answer to Question 1.5.}
+Section~\ref{sec:partition} gives the requested partition on every
+simple graph by tracking self-return probabilities through bisections.
+
+\medskip
+\noindent\textbf{Scope.}
+The complete graph attains the unrestricted window bounds.
+Exact optimality for large fixed $C$ remains open. The proof is a new proposal
+awaiting independent review. The accompanying finite checks test
+identities and constants on examples.
+
+\newpage
+\section{A finite bound}\label{sec:early-main}
+
+Use natural logarithms. The initial state counts as visited at step zero.
+Let $P$ be the transition matrix of an irreducible reversible chain on
+$n\ge2$ states, with stationary probability vector $\pi$. Holding is allowed.
+Write $T$ for the first step by which all states have been visited.
+Write $\ph,\Phi$ for the standard normal density and distribution
+function. Define, for $0<u<1$,
+\begin{equation}\label{eq:variational}
+ J(u)=\inf_{z\ge0}\left\{\frac{u z^2}{2}-\log\Phi(z)\right\},
+ \qquad \rate(C,u)=J(u)+C\log(1-u).
+\end{equation}
+
+\begin{thm}[Finite reversible chains]\label{thm:early}
+For every integer $m\ge1$ and every $0<u<1$,
+\begin{equation}\label{eq:finite}
+ \PP_\pi(T\le m)
+ \le \frac{2e(m+1)}{(1-e^{-1/2})(1-u)}
+       \exp\{-n J(u)-m\log(1-u)\}.
+\end{equation}
+For a fixed start $x$ multiply the right side by $1/\pi_x$.
+In particular for simple graphs the extra factor is at most $n(n-1)$.
+For all real $C\ge1$, set
+\begin{equation}\label{eq:choose}
+ z=\sqrt{2C},\quad u_C=\frac{\ph(z)}{z\Phi(z)},\quad
+ R(C)=\rate(C,u_C)=-\log\Phi(z)+C(u_C+\log(1-u_C)).
+\end{equation}
+Then
+\begin{align}
+ p_n(C)&\le 24 n^2(\lfloor Cn\rfloor+1)\exp\{-n R(C)\},\label{eq:easy}\\
+ R(C)&\ge\frac{e^{-C}}{3\sqrt{4\pi C}},\qquad
+ R(C)\sim\frac{e^{-C}}{\sqrt{4\pi C}}\quad(C\to\infty).
+ \label{eq:asym}
+\end{align}
+\end{thm}
+
+Benjamini, Gurel-Gurevich and Morris \cite{BGM} proved exponential
+decay for bounded degrees. Dubroff and Kahn \cite{DK} proved it for
+arbitrary simple graphs, as conjectured by Benjamini. They asked for
+quantitative dependence on $C$ and suggested the complete graph as
+a possible guide for large $C$. Formula \eqref{eq:easy} gives an
+explicit exponential bound for each fixed $C$ and sufficiently large
+$n$, with a single rate function valid also when $C$ grows.
+For $C<1$ the event eventually becomes impossible.
+
+The stationarity qualification in \eqref{eq:finite} matters. A nearest
+neighbor walk biased strongly to the right on a finite path is reversible
+but can cover it in linear time with high probability from the left end.
+The mass of that starting point is exponentially small. In a simple graph
+the stationary probabilities are proportional to unweighted degrees.
+
+For the explicit bound we use two inequalities. The first is a discrete version
+of a consequence of Lupu's loop-soup coupling \cite[Theorem 1]{Lupu}.
+We give a direct counting proof to handle the marking of one transition,
+holding probabilities and the normalization. The second is a bound
+for a Gaussian orthant obtained by translating to the conditional mean
+before applying the entropy chain rule. Section~\ref{sec:activity}
+proves the sharper asymptotic by a different estimate on the same loops.
+
+\section{From paths to signs}\label{sec:loops}
+
+For a nonnegative symmetric matrix $A$ with spectral radius less than
+one, a loop of length $k$ will mean an ordered $k$-tuple
+$(i_1,\ldots,i_k)$ with closing step $i_{k+1}=i_1$. Give each tuple an
+independent Poisson number of copies of mean
+\begin{equation}\label{eq:loop}
+ \frac{1}{2k}\prod_{\ell=1}^k A_{i_\ell i_{\ell+1}}.
+\end{equation}
+The total intensity is $\sum_{k\ge1}\tr(A^k)/(2k)<\infty$.
+Repetition of vertices is allowed. A loop spans if its tuple contains
+all $n$ states.
+
+\begin{lem}[Loop bound]\label{lem:loop}
+For $X\sim N(0,(I-A)^{-1})$, the probability of a spanning loop in this
+ensemble is at most $2\PP(X>0)$, with the inequality inside the
+probability understood coordinatewise.
+\end{lem}
+
+\begin{proof}
+For each pair $i\le j$ count all traversals of that unoriented edge
+in the ensemble as $N_{ij}$, including holds. For variables
+$0\le t_{ij}=t_{ji}\le1$ set $A(t)_{ij}=A_{ij}t_{ij}$.
+The generating function of the counts is
+\begin{equation}\label{eq:pgf}
+ \E\prod_{i\le j}t_{ij}^{N_{ij}}
+ =\exp\left\{\sum_{k\ge1}\frac{\tr(A(t)^k)-\tr(A^k)}{2k}\right\}
+ =\frac{\det(I-A(t))^{-1/2}}{\det(I-A)^{-1/2}} .
+\end{equation}
+Indeed the first equality is the Poisson formula and the second
+uses the convergent scalar logarithm series on each eigenvalue.
+The spectral radius condition for $A(t)$ follows from nonnegativity
+and domination by $A$.
+
+Write $Z=\det(I-A)^{-1/2}$. For a vector $z>0$ put
+$w_{ij}=A_{ij}z_i z_j$ for $i<j$ and $w_{ii}=A_{ii}z_i^2/2$.
+Let $D_z$ be a multigraph with independent Poisson counts of means
+$w_{ij}$. Let $\mathcal E$ denote even degree at every vertex, counting
+each hold twice, and $\mathcal C$ connectivity of all $n$ vertices.
+The Gaussian integral for the numerator in \eqref{eq:pgf}, expanded
+in the $t_{ij}$, gives
+\begin{equation}\label{eq:counts}
+ \PP(N\text{ connected})
+ =\frac{2^n}{Z}\int_{z>0}
+ e^{z^TAz/2}\,\PP(D_z\in\mathcal E\cap\mathcal C)
+ \prod_i\ph(z_i)\dd z_i .
+\end{equation}
+To see this, sum over the $2^n$ possible signs in the integral
+$\int e^{x^TA(t)x/2}\prod_i\ph(x_i)\dd x_i$. Every monomial of odd
+degree at some vertex cancels. Every remaining monomial has the
+Poisson factorial denominators and weights, with the exponential
+normalization restored by $e^{\sum w_{ij}}$. The expansion is absolutely
+integrable by replacing each $x_i$ by $|x_i|$ and using positive
+definiteness of $I-A$. The coefficient identity can therefore be
+summed over connected counts.
+
+To bound the probability inside the integral, draw independent Poisson
+counts of means $2w_{ij}$ and color every copy red with probability
+$1/2$, independently. The red graph has law $D_z$. If the total
+multigraph is disconnected, the red graph cannot be connected. If it
+is connected, its uncolored edge copies contain a spanning tree.
+Fix all colors outside this tree. Exactly one choice on its $n-1$
+edges makes every red degree even, by eliminating leaves.
+The final parity follows from the handshake identity. Consequently
+\[
+ \PP(D_z\in\mathcal E\cap\mathcal C)\le2^{1-n}.
+\]
+Substitution in \eqref{eq:counts} gives $2\PP(X>0)$.
+A spanning loop makes the counts connected, proving the lemma.
+\end{proof}
+
+\subsection{Closing the trajectory with one marked step}
+
+Fix $a,b>0$ with $a+b=1-u$. Write $D=\operatorname{diag}(\pi)$,
+$v_i=\sqrt{\pi_i}$ and
+\[
+ A=aD^{1/2}P D^{-1/2}+bvv^T .
+\]
+It is symmetric by reversibility and similar to
+$aP+b\one\pi^T$, whose row sums are $1-u$. Thus it is nonnegative
+with spectral radius $1-u$ and $I-A\succeq uI$.
+
+In each product in \eqref{eq:loop}, use the two terms in $A$ as
+alternative labels for a step. Split each Poisson variable into
+independent Poisson variables with the corresponding means. Consider
+only spanning tuples of length $m+1$ in which exactly one step uses
+the second term. The total mean of their count is exactly
+\begin{equation}\label{eq:mark}
+ \frac12 b a^m\PP_\pi(T\le m).
+\end{equation}
+Indeed we may compute products in the similar matrix
+$aP+b\one\pi^T$, since the diagonal factors telescope around the loop.
+For a mark at the last position, the weight of $(i_0,\ldots,i_m)$
+before the prefactor is
+$b a^m\pi_{i_0}P_{i_0 i_1}\cdots P_{i_{m-1}i_m}$.
+Every other mark position gives the same sum by rotation. The $m+1$
+distinct labels of the marked position cancel the divisor $m+1$,
+even if the underlying unmarked word repeats.
+
+Set $h=b a^m\PP_\pi(T\le m)\le1$. At least one such loop occurs
+with probability $1-e^{-h/2}\ge(1-e^{-1/2})h$, by concavity.
+Lemma~\ref{lem:loop} gives
+\begin{equation}\label{eq:path}
+ (1-e^{-1/2}) b a^m\PP_\pi(T\le m)\le2\PP(X>0).
+\end{equation}
+Using a return trajectory of the original walk instead of a marked
+step could charge a second exponentially small probability. The rank-one
+term in $A$ keeps the cost of closure polynomial.
+
+\section{The entropy of a Gaussian orthant}\label{sec:entropy}
+
+\begin{lem}[Conditional-mean inequality]\label{lem:entropy}
+Let $\gamma$ be the centered Gaussian law of positive definite precision
+$L$ and $\mu$ its conditional law on the positive orthant $O$.
+Write $h=\E_\mu X$ and let $\sigma_i^2$ be the conditional variance of
+coordinate $i$ given its predecessors in any fixed order under $\gamma$.
+Then
+\begin{equation}\label{eq:entropy}
+ -\log\gamma(O)\ge\tfrac12 h^TLh+
+               \sum_i-\log\Phi(h_i/\sigma_i).
+\end{equation}
+In particular if $L\succeq uI$ and $L_{ii}\le1$ for all $i$ then
+$\gamma(O)\le\exp(-nJ(u))$.
+\end{lem}
+
+\begin{proof}
+Use $D(\cdot\|\cdot)$ for relative entropy and $\gamma_h$ for the
+translate of $\gamma$ by $h$. Directly from the Gaussian densities,
+\[
+ -\log\gamma(O)=D(\mu\|\gamma)
+          =\tfrac12 h^TLh + D(\mu\|\gamma_h).
+\]
+The chain rule for densities expresses the last entropy as the sum
+of the expected conditional relative entropies of the coordinates,
+conditioning on predecessors. Under $\gamma_h$ the conditional
+distribution at $i$ is normal of variance $\sigma_i^2$ and mean
+\[
+ b_i=h_i+\sum_{j<i}a_{ij}(X_j-h_j)
+\]
+for deterministic regression coefficients. Under $\mu$ the conditional
+distribution is supported on the positive half-line. Its entropy
+relative to this normal law is therefore at least
+$-\log\Phi(b_i/\sigma_i)$, by conditioning the comparison law to that
+half-line and using nonnegativity of relative entropy. Since
+$\E_\mu b_i=h_i$ and $-\log\Phi$ is convex on the whole line,
+Jensen gives \eqref{eq:entropy}. For convexity, the second derivative
+is $\ph(y)(y\Phi(y)+\ph(y))/\Phi(y)^2$, nonnegative since
+$y\Phi(y)+\ph(y)=\int_{-\infty}^y (y-x)\ph(x)\dd x$.
+
+Conditioning a Gaussian on all other coordinates can only decrease
+its conditional variance, by least squares. The resulting variance
+is $1/L_{ii}$ by completing the square. Thus $\sigma_i\ge1$ under the
+given hypotheses. Since each $h_i$ is positive, replacing $\sigma_i$
+by one can only decrease the lower bound. Use $h^TLh\ge u\|h\|^2$
+and minimize each coordinate separately.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:early}]
+Apply Lemma~\ref{lem:entropy} to $L=I-A$, whose diagonal entries
+are at most one. In \eqref{eq:path} choose
+$b=(1-u)/(m+1)$ and $a=(1-u)m/(m+1)$. Then
+$b a^m\ge(1-u)^{m+1}/(e(m+1))$, proving \eqref{eq:finite}.
+The bound from $x$ follows by isolating its summand in the stationary
+mixture. The simple graph estimate uses $\pi_x=\deg(x)/(2|E|)$.
+
+For $z=\sqrt{2C}$ put $s=\ph(z)/z=e^{-C}/\sqrt{4\pi C}$. Then
+$u_C\le2s<1/4$. The derivative in \eqref{eq:variational} vanishes at
+$z$ for this choice, and convexity proves \eqref{eq:choose}.
+Since $\lfloor Cn\rfloor\le Cn$, \eqref{eq:finite} gives \eqref{eq:easy}.
+Integration by parts yields
+\[
+ \frac{z^2}{1+z^2}s\le1-\Phi(z)\le s.
+\]
+Moreover $Cs=\sqrt{C}e^{-C}/\sqrt{4\pi}\le 1/(e\sqrt{4\pi})<1/8$,
+so
+\[
+ 0\le C(-u_C-\log(1-u_C))
+   \le\frac{C u_C^2}{2(1-u_C)}
+   \le \tfrac83 Cs^2\le s/3 .
+\]
+This correction is $o(s)$ as $C\to\infty$. The first term
+$-\log\Phi(z)$ is at least $2s/3$ and asymptotic to $s$,
+proving \eqref{eq:asym}.
+\end{proof}
+
+\input{Sharp-rate}
+
+\section{The complete graph and the growing-time bound}\label{sec:sharp}
+
+Before proving existence of the limit write $I_-(C)$ and $I_+(C)$
+for the liminf and limsup in its definition.
+
+\begin{thm}[Large-$C$ asymptotic]\label{thm:scales}
+Both $I_-(C)$ and $I_+(C)$ satisfy \eqref{eq:lead}. Jointly whenever $C=C(n)\to\infty$
+and $ne^{-C}/\log n\to\infty$,
+\begin{equation}\label{eq:joint}
+ -\log p_n(C)=(1+o(1))n e^{-C}.
+\end{equation}
+In particular for fixed $0<c<1$,
+$-\log p_n(c\log n)\sim n^{1-c}$.
+There is an absolute constant $K$ such that from every start on every
+connected simple graph, with probability at least $1-O(n^{-2})$,
+\begin{equation}\label{eq:threshold}
+ T\ge n\left(\log n-\log\log n-K\right).
+\end{equation}
+\end{thm}
+
+\begin{proof}
+For the lower bound on the negative logarithm use \eqref{eq:new}
+with the cost of fixing the start bounded by $n^2$.
+The polynomial costs in \eqref{eq:joint} are negligible since
+$C\le\log n$ eventually in that regime. For \eqref{eq:threshold}
+use \eqref{eq:new} at the value inside parentheses. The magnitude
+of its exponent is asymptotic to $e^K\log n$, so taking $K=2$ suffices.
+
+For the opposite inequality sample uniform coupons independently
+from $n$ types and delete consecutive repeats. The remaining sequence
+is simple random walk on the complete graph from a uniform start.
+Thus if the first $m$ coupons cover, this walk covers in at most $m$
+steps. The start can also be fixed by symmetry. Set
+\[
+ m=\lfloor Cn\rfloor,\quad
+ \delta=C e^{-C/3},\quad D=C-\delta
+\]
+for sufficiently large $C$. Use an independent Poisson number $Y$
+of coupons of mean $nD$. The type counts are independent Poisson
+variables of mean $D$, so
+\[
+ p_n(C)\ge(1-e^{-D})^n-\PP(Y>m)
+ \ \ge\ (1-e^{-D})^n-\exp(-n\delta^2/(2C)).
+\]
+For the last inequality the Poisson Chernoff exponent per site is
+$C\log(C/D)-C+D\ge\delta^2/(2C)$ by the logarithm series.
+Now $-\log(1-e^{-D})=(1+o(1))e^{-C}$ while
+$\delta^2/(2C)\gg e^{-C}$ in the sense that their ratio tends to infinity.
+The second term is negligible both for large fixed $C$ as $n\to\infty$
+and in the stated joint regime. This proves \eqref{eq:lead} and
+\eqref{eq:joint}. Substitution proves the fixed-$c$ assertion.
+\end{proof}
+
+In particular $I_\pm(C)$ need no assumption of equality to satisfy
+$\lim_{C\to\infty} C^{-1}\log I_\pm(C)=-1$.
+Feige's general expected-time estimate \cite{Feige} is
+$(1-o(1))n\log n$ as a lower bound. The probability estimate here
+gives an explicit uniform lower tail. It does not control the upper
+tail on graphs with bottlenecks.
+
+\input{Rate-limit}
+
+\section{Target sets, return probabilities and examples}\label{sec:early-target}
+
+Let $W$ have $N\ge2$ states in any finite irreducible reversible chain.
+After the first entrance record only the successive visits to $W$,
+including consecutive stays. Write $T_W'$ for the number of steps of
+this recorded sequence to cover $W$, counting its first visit as
+step zero. If the entrance law is $\nu$, then \eqref{eq:finite} applies
+with $n=N$ and extra factor
+$\max_{x\in W}\nu_x\pi(W)/\pi_x$.
+Indeed the recorded chain is Markov by the strong Markov property and
+is reversible for $\pi|_W/\pi(W)$ by reversing the paths with interiors
+outside $W$. In particular a chain of arbitrary size cannot cover $W$
+in $(1-\eps)N\log N$ visits with appreciable probability if the ratio
+of largest to smallest stationary weights on $W$ is polynomial in $N$.
+Time outside $W$ is irrelevant to this assertion.
+
+The entropy proof can exploit short returns. If the trace chain $P'$
+has $P'_{ii}\ge h$ at every vertex for some fixed $0<h<1$, the diagonal
+of $I-A$ is at most $1-ah$ with the same choice of $a,b$ in
+\sect{sec:entropy}. Rescaling the scalar minimization in
+Lemma~\ref{lem:entropy} replaces $J(u)$ by $J(u/(1-ah))$.
+Here $u/(1-ah)<1$ because $a<1-u$. This is one way to see the extra
+time caused by self-transitions.
+
+\paragraph{Why the Gaussian argument has a gap.}
+Take the rank-one transition matrix $P=\one\pi^T$ with uniform $\pi$.
+For this example we can evaluate the Gaussian sign exponent at fixed
+$u$ and compare it with the entropy bound as $u\downarrow0$. In fact $A=(1-u)\one\one^T/n$ and
+\[
+ X_i=Z_i+\sqrt{\frac{1-u}{nu}}\,Z_0 ,
+\]
+where the normals $Z_0,Z_1,\ldots,Z_n$ are independent and standard.
+Conditioning on $Z_0$ and integrating a one-dimensional density gives
+\[
+ \lim_{n\to\infty}\frac{-\log\PP(X>0)}{n}
+ =\inf_{z\ge0}\left\{\frac{u z^2}{2(1-u)}-\log\Phi(z)\right\}.
+\]
+This follows by the elementary Laplace estimate, truncating outside
+a large compact interval by the Gaussian tail and bounding below in
+a neighborhood of a minimizer. Negative shifts cannot improve the
+minimum. At $u=u_C$ the displayed infimum exceeds $J(u)$ by at most
+$Cu^2/(1-u)=o(e^{-C}/\sqrt C)$, by testing $z=\sqrt{2C}$.
+So at this choice of $u$ improving the entropy estimate alone cannot
+remove the factor of order $\sqrt C$ lost in \eqref{eq:asym}.
+The signed product \eqref{eq:signed} retains the extra information.
+
+\paragraph{What remains open.}
+What is the next term in $I(C)$? Can other graphs beat complete graphs for
+arbitrarily large $C$? The argument gives no extremal classification.
+
+\input{Partitions}
+\input{Window}
+\input{Random-sets}
+\input{Blocks}
+\input{Pairs}
+\input{Charge}
+\input{Last-sites}
+\input{Degree}
+\input{Degree-blocks}
+\input{Expanders}
+\input{Occupations}
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{BGM} I. Benjamini, O. Gurel-Gurevich and B. Morris,
+\emph{Linear cover time is exponentially unlikely},
+\href{https://arxiv.org/abs/1011.3118}{arXiv:1011.3118v1} (2010),
+Theorem 1.1.
+\bibitem{CDP} W.-K. Chen, N. Dafnis and G. Paouris,
+\emph{Improved H\"older and reverse H\"older inequalities for Gaussian
+random vectors}, Adv. Math. \textbf{280} (2015), 643--689,
+\href{https://doi.org/10.1016/j.aim.2014.09.029}{doi:10.1016/j.aim.2014.09.029}.
+\bibitem{CF} C. Cooper and A. Frieze, \emph{The cover time of
+random regular graphs}, SIAM J. Discrete Math. \textbf{18} (2005), 728--740.
+\bibitem{DK} Q. Dubroff and J. Kahn, \emph{Linear cover time is
+exponentially unlikely}, Ann. Probab. \textbf{53} (2025), 1--22,
+\href{https://doi.org/10.1214/24-AOP1699}{doi:10.1214/24-AOP1699}.
+Question numbers refer to
+\href{https://arxiv.org/abs/2109.01237v2}{arXiv:2109.01237v2},
+pp.~2--3, especially Question 1.8.
+\bibitem{Feige} U. Feige, \emph{A tight lower bound on the cover time
+for random walks on graphs}, Random Structures Algorithms \textbf{6}
+(1995), 433--438,
+\href{https://doi.org/10.1002/rsa.3240060406}{doi:10.1002/rsa.3240060406}.
+\bibitem{HK} L. Hartung and A. Klippel, \emph{Second-order cover
+time of random regular graphs},
+\href{https://arxiv.org/abs/2610.26363v1}{arXiv:2610.26363v1}
+(2026), Theorem 1.1 and Proposition 4.1.
+\bibitem{Lupu} T. Lupu, \emph{From loop clusters and random interlacements
+to the free field}, \href{https://arxiv.org/abs/1402.0298}{arXiv:1402.0298},
+Theorem 1 and the loop measure (1.1).
+\bibitem{Surface} Blake Stone math project with AI assistance,
+\emph{Sharp cover times on planar graphs and surfaces},
+research proposal in the same repository, 28 December 2026,
+Section 2 (local times).
+\bibitem{Zhai} A. Zhai, \emph{Exponential concentration of cover times},
+\href{https://arxiv.org/abs/1407.7617v1}{arXiv:1407.7617v1},
+Theorem 3.1 and Section 2.
+\end{thebibliography}
+\end{document}

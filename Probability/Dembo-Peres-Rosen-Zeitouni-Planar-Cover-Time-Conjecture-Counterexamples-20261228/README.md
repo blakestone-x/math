@@ -4,6 +4,8 @@ Internally audited theorem, 28 December 2026. Two independent mathematical/sourc
 
 [Five-page manuscript (PDF)](Planar-Cover-Times.pdf) · [LaTeX source](Planar-Cover-Times.tex) · [Stronger infimum upper bounds: factor 2/d for named degrees](Extremal-Upper-Infimum.md) · [Exact matching infimum in the fixed-periodic planar class](Periodic-Conductivity-Determinant-Exact-Infimum.md) · [44 Lean polygon/dual-energy results](PolygonDFT-Lean/README.md)
 
+**Follow-up proposal, 28 December 2026.** [Sharp cover times on planar graphs and surfaces](Sharp-Surface-Law/README.md) proposes the matching lower bound for all planar graphs at the named degree caps, addresses a conjecture of Jonasson and Schramm and extends the result to sublinear genus. [Manuscript](Sharp-Surface-Law/Surface-cover-times.pdf) · [Proof review](Sharp-Surface-Law/Audit.md). The earlier internal audits below do not cover this follow-up.
+
 ## Source and scope
 
 Dembo, Peres, Rosen, Zeitouni, *Cover times for Brownian motion and random walks in two dimensions*, Annals of Mathematics 160 (2004), 433–464, direct journal PDF https://annals.math.princeton.edu/wp-content/uploads/annals-v160-n2-p02.pdf, printed p.462, §9 item 3: the proposed asymptotic lower coefficient for all planar graphs of maximum degree at most d is (C_d=d\tan(\pi/d)/(4\pi)), specifically asking d=3,4,6. The statement is not restricted to regular graphs, minimum degree≥2, or lattices. Item 2 already proposes by adaptation of its earlier method the lattice-disk coefficient (A/(2\pi\sqrt{\det\Gamma})). Credit this prior explicitly; we do not claim first lattice homogenization or general GFF/cover-time concentration. Item 3 appears to transpose the customary triangular and honeycomb lattice names.

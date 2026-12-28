@@ -1,0 +1,173 @@
+% Part of Early-cover.tex
+\section{An extremal rate exists}\label{sec:existence}
+
+The worst starting vertex for an early-cover bound may be visited
+many times. Connecting graphs by a new edge at that vertex would
+change every departure probability. We avoid this cost by joining
+two identical graphs at their starting points and interleaving the
+excursions there.
+
+\begin{thm}[Extremal rate]\label{thm:limit}
+For each $C\ge1$ the limit
+\[
+ I(C)=\lim_{n\to\infty}-n^{-1}\log p_n(C)
+\]
+exists. It is positive, continuous, convex and strictly decreasing on
+$[1,\infty)$. Moreover $I(1)=\log 2$. For $1\le C\le2$,
+\begin{equation}\label{eq:nearone}
+ I(C)\ge C\big(\log2-\mathcal H(1/C)\big),\qquad
+ \mathcal H(p)=-p\log p-(1-p)\log(1-p),
+\end{equation}
+with $0\log 0=0$. Thus $I_-=I_+=I$ in \eqref{eq:lead}.
+\end{thm}
+
+\subsection{A comparison in both time directions}
+
+Fix endpoints $x,y$ and $m\ge n-1$. For a covering walk
+$\omega=(v_0=x,\ldots,v_m=y)$, let $f_i$ be the fraction of neighbors
+of $v_i$ absent from $v_0,\ldots,v_i$ and $b_i$ the fraction absent
+from $v_i,\ldots,v_m$. Then $f_i+b_i\le1$ since the walk covers.
+For $z\ge1$ consider a new forward walk which gives weight $z$ to
+each unvisited neighbor and weight one to each previously visited
+neighbor. If $P_x,Q_x$ denote the original and new path probabilities,
+\[
+ \frac{Q_x(\omega)}{P_x(\omega)}
+ =z^{n-1}\prod_{i=0}^{m-1}(1+(z-1)f_i)^{-1}.
+\]
+Exactly $n-1$ transitions discover a new vertex. Apply the same change
+to the reversed walk $\omega^\leftarrow$ started at $y$, using $b_i$
+for $1\le i\le m$. For each internal position the geometric mean
+of the two denominator factors is at most $(1+z)/2$. The two unpaired
+endpoint factors are at most $z$ each. By path reversal and
+Cauchy--Schwarz, with $d_v$ the degree,
+\begin{align*}
+ \PP_x(T\le m,X_m=y)
+ &=\sqrt{d_y/d_x}\sum_{\omega}
+    \sqrt{P_x(\omega)P_y(\omega^\leftarrow)}\\
+ &\le \sqrt{d_y/d_x}\,z^{2-n}
+   ((1+z)/2)^{m-1}.
+\end{align*}
+Here the sum is over the stated covering walks, and the sum of
+$\sqrt{Q_x(\omega)Q_y(\omega^\leftarrow)}$ is at most one.
+Summing over $y$ costs at most a polynomial. Take $m=\lfloor Cn\rfloor$.
+For $1<C\le2$, setting $z=1/(C-1)$ gives \eqref{eq:nearone}
+for the lower rate. For $C=1$ send $z$ to infinity after $n$.
+A path graph walked from end to end without reversal has probability
+$2^{-(n-2)}$. This gives the matching upper rate at $C=1$ and,
+by monotonicity and \eqref{eq:nearone}, right continuity there.
+
+\subsection{Pairing and concatenation}
+
+Fix $C>1$ and a graph and start $x$ attaining $p_n(C)$. Write
+$m=\lfloor Cn\rfloor$. Stop each successful path at the first cover time
+$t\le m$. Classify it by $t$, its last vertex $y$ and the number $k$ of
+complete excursions from $x$ back to $x$ before its final departure
+from $x$. One class $\mathcal A$ has probability
+\begin{equation}\label{eq:class}
+ p\ge p_n(C)/(n(m+1)^2).
+\end{equation}
+Here $y\ne x$ is visited only at the very end. Each path consists of
+$k$ ordered return excursions and a terminal segment from $x$ to $y$.
+
+Take two disjoint copies and identify their $x$ vertices to form a
+single vertex $o$. This is a connected simple graph of order $2n-1$.
+We describe paths from $y_1$ in the first copy to $y_2$ in the
+second. Choose a path from $\mathcal A$ in each copy. Follow the first
+terminal segment backwards, run the first copy's reversed list of
+reversed return excursions interleaved in any order with the second
+copy's forward list, preserving the order within each list, and then
+run the second terminal segment forwards. Every resulting path has
+length $2t$ and covers the pair. The two endpoints occur only once
+each. These paths are distinct as the two paths and interleaving vary,
+since the visits to $o$ and the labels of the copies recover the two
+ordered excursion lists and both terminal segments.
+
+\begin{center}
+\begin{tikzpicture}[scale=.84,line join=round,line cap=round,font=\sffamily\small]
+\foreach \j in {0,1}{
+ \begin{scope}[shift={({9.7*\j},0)}]
+ \fill[ice] (-4.2,-.52) -- (-4.2,.52) -- (-1.55,1.53) -- (0,0) --
+ (-1.55,-1.53) -- cycle;
+ \fill[ochre!9] (4.2,-.52) -- (4.2,.52) -- (1.55,1.53) -- (0,0) --
+ (1.55,-1.53) -- cycle;
+ \draw[accent,very thick,-{Stealth}] (-3.9,0)--(-2.65,.34)--(-.08,0);
+ \draw[ochre,very thick,-{Stealth}] (.08,0)--(2.65,-.34)--(3.9,0);
+ \foreach \s/\pencol in {-1/accent,1/ochre}{
+  \foreach \t in {-1,1}{
+   \draw[\pencol,thick] (0,0) .. controls (1.95*\s,1.91*\t) and
+    (3.4*\s,.8*\t) .. (0,0);
+   \ifnum\j=0
+    \pgfmathtruncatemacro{\a}{ifthenelse(\s<0,ifthenelse(\t>0,1,2),ifthenelse(\t>0,3,4))}
+   \else
+    \pgfmathtruncatemacro{\a}{ifthenelse(\s<0,ifthenelse(\t>0,1,3),ifthenelse(\t>0,2,4))}
+   \fi
+   \node[fill=white,inner sep=1.2pt,text=\pencol] at (1.62*\s,1.01*\t) {\a};
+  }}
+ \foreach \x/\lab in {-3.95/y_1,0/o,3.95/y_2}{
+  \fill[ink] (\x,0) circle (2.25pt);
+  \node[below,ink] at (\x,-.1) {$\lab$};}
+ \end{scope}}
+\end{tikzpicture}
+\figcaptiontext{Two orders of four excursions at the shared vertex.
+Both keep the order within each copy. At $k=2$ there are six interleavings.}
+\end{center}
+
+Reversal of the first path multiplies its probability in its own
+copy by $d_x/d_y$. The shared vertex now has twice its original
+degree and there are $2k+1$ departures there. Thus the sum of
+probabilities just constructed is
+\begin{equation}\label{eq:pair}
+ \frac{d_x}{d_y}p^2\,2^{-(2k+1)}\binom{2k}{k}
+ \ \ge\ \frac{p^2}{2n(2k+1)} .
+\end{equation}
+We used the largest term in the binomial sum. The interleavings
+pay for the increase in degree up to a polynomial.
+
+Set
+\[
+ L=\left\lceil\frac{C+1}{C-1}\right\rceil,\qquad B=2n-1+L.
+\]
+After $y_2$ append $L$ new vertices in a path and join the last one
+to the $y_1$ of the next pair. The block of $B$ vertices consumes
+at most $2t+L+1\le CB$ steps including that joining step.
+Entry at $y_1$ with one extra neighbor costs a factor at most two
+in probability since it occurs only once. Leaving $y_2$ on the added
+path has probability at least $1/n$. Requiring all $L$ forward steps
+thereafter costs at most a factor $2^L$. Consequently each block,
+including its exit, has success probability at least
+\begin{equation}\label{eq:block}
+ b_n(C)=
+ \frac{p_n(C)^2}{n^2(m+1)^4}
+ \cdot \frac1{2n(2m+1)}\cdot\frac1{2n\,2^L}.
+\end{equation}
+The first or last block may omit an extra edge only to its advantage.
+
+For arbitrary large order $N=qB+r$, $0\le r<B$, use $q$ such
+blocks in a line, extending the last path by $r$ vertices. The walk
+can cover by $\lfloor CN\rfloor$ steps with probability at least
+$b_n(C)^q 2^{-r}$. First send $N\to\infty$ at fixed $n$. This gives
+\[
+ I_+(C)\le\frac{-\log b_n(C)}{B}
+ \le \frac{-2\log p_n(C)+O_C(\log n)}{2n-1+L}.
+\]
+Now take $n$ along a subsequence realizing $I_-(C)$. The rate exists.
+
+\subsection{Mixing time budgets}
+
+For $1<C_1<C_2$ use a line of blocks of the two types at fixed
+base orders, constructed as above. Let $\lambda\in(0,1)$ and
+$C=\lambda C_1+(1-\lambda)C_2$. At order $N$ use
+$\lceil\lambda N/B_1\rceil$ blocks of type one, then as many of type
+two as fit, and fill the bounded remainder by the final path.
+This fits the time budget because at least $\lambda N$ vertices
+are in type one and the remainder costs at most one step per vertex.
+Taking logarithms, sending $N\to\infty$ and then sending both base
+orders to infinity gives
+\[
+ I(C)\le\lambda I(C_1)+(1-\lambda)I(C_2).
+\]
+Right continuity at one extends convexity to the endpoint. Finiteness
+and convexity give continuity on the interior. Positivity follows
+from Theorem~\ref{thm:early}, and convergence to zero from
+\eqref{eq:lead}. A nonincreasing convex function with these properties
+is strictly decreasing, completing Theorem~\ref{thm:limit}.
