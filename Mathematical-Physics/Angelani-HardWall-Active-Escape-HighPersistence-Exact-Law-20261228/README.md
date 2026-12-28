@@ -99,3 +99,6 @@ End frozen manuscript.
 [Independent mathematical audit 1](Audit-Probability.md) · [Independent mathematical/source audit 2](Audit-Formal.md).
 
 [38 Lean declarations](ActiveDisk-Lean/README.md) verify the actual analytic folded scan, deformed exponential, unique continuous resolvent, positivity, finite mathematical point-target mean and strict narrow-aperture improvement. Two fresh local object/importer replays succeeded, 76 standard-only axiom reports. Stochastic trajectory identification and waiting-time convergence remain audited prose.
+
+
+[Higher-dimensional narrow-cap law](Higher-Ball-Narrow-Cap.md): the mathematically specified non-aligning hard-wall ball in every d≥3, for any bounded normalized tumbling-rate sequence, has exact small-cap time scale a^{−(d−2)} with exponential limit and every positive moment. In d=3 and joint high-persistence limit α Eτ∼2π/a; the exact point target is never hit, unlike the planar case. [Two independent internal audits](Audit-Higher-Ball-Hypercube.md) · [Additional audit](Audit-Higher-Ball-Energy.md). No fast-tumbling, arbitrary geometry, or empirical device claim.
