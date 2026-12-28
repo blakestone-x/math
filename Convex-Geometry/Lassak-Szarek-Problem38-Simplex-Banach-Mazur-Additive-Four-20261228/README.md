@@ -69,3 +69,5 @@ The ordinary distance n is a lower bound by source Theorem 17; alternatively Min
 
 The elementary join together with Paley and Helfgott answers precisely the requested estimates of Problem 38, with the absolute additive gap less than four. The arithmetic grouping is also compatible with all existing Hadamard order advances; no use of proposed recent unreviewed gap theorems is necessary.
 [Three-page standalone manuscript](Simplex-distance.pdf) · [LaTeX source](Simplex-distance.tex).
+
+[Actual all-dimensional centroid simplex and polar certificate Lean formalization](Lean/README.md): 65 declarations, exact finite geometric construction and residue inequalities, with Paley Hadamard and Helfgott inputs stated as premises and justified by published theorems. No claim those arithmetic theorems are formalized here.
