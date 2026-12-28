@@ -2,6 +2,9 @@
 
 ## Selected independently audited mathematical milestones · 28 December 2026
 
+- [Continuum Young-matrix shape classification](Random-Matrices/Bisi-Cunden-Hartarsky-Wagner-Continuum-Young-Shapes-20261228/README.md): exact isospectral invariant and full compact-parameter range for bounded nondegenerate shapes; graphon LSD is prior.
+- [IID depth environment fluctuations](Probability/Kammerer-He-DepthWeighted-Recursive-Tree-Genealogical-Boundary-20261228/IID-Chernoff-Localization.md): exact cube-root clock correction and two-thirds-power depth-displacement law; new companion, not a new named conjecture count.
+
 - [Complete finite global-coalition conjecture](Graph-Theory/Anholcer-Besharati-Mojdeh-Samadzadeh-GlobalCoalitions-20261228/Actual-Global-Coalitions-Lean/README.md): actual theorem and attaining partition, 58 Lean declarations, fresh independent replay.
 - [Exceptional index 19 q-metallic roots](Number-Theory/Pedon-QMetallic-Signed-LogConcavity-20261228/Actual-N19-Root-Lean/README.md): actual dominant pair theorem, all 40 unique simple disks, 82 scoped Lean declarations, fresh independent replay; full all-index analytic theorem remains prose.
 - [Adams universal total-persistence scaling](Topology/Adams-Aminian-Arbitrary-Measure-Persistence-Diagram-LLN-20261228/README.md): high-dimensional Čech counterexample (fixed AC law, common subsequence), positive planar result and [all-d Rips H1 scaling](Topology/Adams-Aminian-Arbitrary-Measure-Persistence-Diagram-LLN-20261228/Vietoris-Rips-H1-All-Dimensions.md). [Paper](Topology/Adams-Aminian-Arbitrary-Measure-Persistence-Diagram-LLN-20261228/Multisphere-Counterexample.pdf).
