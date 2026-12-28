@@ -1,5 +1,7 @@
 # Research highlights — 28 December 2026
 
+**Prior-art correction (28 December)**: He’s earlier [critical beta-splitting results](https://worldresearchstate.com/research/papers/WRS-P006607/v/1/) cover the bare Open8 Ansatz counterexamples and first-order complex clade-power limits; see the [updated all-scale analysis](Probability/Aldous-Janson-Beta-Splitting-Open8-Exact-All-Scale-Ansatz-20261226/README.md) and [superlinear fluctuation scope](Probability/Aldous-Janson-Critical-Beta-Splitting-Superlinear-Clade-Power-Limits-20261226/README.md) for the distinct extensions.
+
 Selected high-value work, ranked by mathematical scope and the strength of the evidence presently available. This is a research guide, **not** a list of externally accepted first resolutions. Each packet distinguishes primary-source prior results, candidate extensions, internal audits, and kernel-checked finite components.
 
 ## Top mathematical results
