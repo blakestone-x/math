@@ -1,5 +1,9 @@
 # Chronological release index
 
+## December 28 — Actual finite Wheeler Lean theorem
+
+**[Lean verifies the actual Wheeler finite theorem](Computer-Science/Alanko-PerezLopez-Wheeler-Kmer-Counting-Linear-States-20261228/Lean/README.md)** · 85 declarations, 170 standard-or-fewer axiom reports independently replayed: exact 3n−3 all-start states, true distinct k-mer cardinalities, matrix counts, endpoint filtering and integer recurrence. Algorithmic complexity remains prose.
+
 ## December 28 — Exact random Cayley critical mixing profiles
 
 **[Polynomial-degree random Cayley walks: exact critical compound-Poisson mixing law](Probability/Zhu-Random-Cayley-Polynomial-Degree-Critical-Compound-Poisson-20261228/README.md)** · All finite groups, directed/symmetric, full quenched density law, entropy and uniform continuous-time TV profiles at bounded steps; abelian doubling and centralizer statistics give explicit group dependence, symmetric groups realize sharp lower extremes. Zhu v2 subpolynomial cutoff, existing polynomial no-cutoff and Roichman fixed-step threshold credited. Two cold audits; no cutoff-conjecture claim.
