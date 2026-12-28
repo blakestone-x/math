@@ -54,3 +54,7 @@ Direct unversioned current source PDF and arXiv versions checked. A live reposit
 ## Exact corrected pentagon theorem
 
 [Gauss-identity repair](Pentagon-Corrected-Minimum.md) proves the exact minimum 3−1/√5 and recovers the original claimed affine-regular equality shape, without the invalid printed small-constant exclusion. Two independent audits and director review passed. The optimizer attribution is prior; this is a numerical and proof correction, not another named solution.
+
+## Lean exact regular reflection certificates
+
+[RegularReflection module](RegularReflection-Lean/README.md) independently compiled: 20 actual analytic and determinant statements, 40 standard-only reports. Geometric ratio identification and vertex truncation, and the global corrected minimum, remain prose.

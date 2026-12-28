@@ -1,0 +1,42 @@
+import RegularReflection
+
+#check RegularReflection.from_zero_nonneg
+#print axioms RegularReflection.from_zero_nonneg
+#check RegularReflection.sin_cubic_lower
+#print axioms RegularReflection.sin_cubic_lower
+#check RegularReflection.cos_quartic_upper
+#print axioms RegularReflection.cos_quartic_upper
+#check RegularReflection.sin_quintic_upper
+#print axioms RegularReflection.sin_quintic_upper
+#check RegularReflection.half_offset_support_max
+#print axioms RegularReflection.half_offset_support_max
+#check RegularReflection.half_offset_support_attained
+#print axioms RegularReflection.half_offset_support_attained
+#check RegularReflection.odd_point_gap_formula
+#print axioms RegularReflection.odd_point_gap_formula
+#check RegularReflection.odd_point_strict
+#print axioms RegularReflection.odd_point_strict
+#check RegularReflection.full_support_lower
+#print axioms RegularReflection.full_support_lower
+#check RegularReflection.half_support_upper
+#print axioms RegularReflection.half_support_upper
+#check RegularReflection.line_support_strict
+#print axioms RegularReflection.line_support_strict
+#check RegularReflection.nonagon_polynomial_positive
+#print axioms RegularReflection.nonagon_polynomial_positive
+#check RegularReflection.nonagon_point_strict
+#print axioms RegularReflection.nonagon_point_strict
+#check RegularReflection.unit_chord_determinant
+#print axioms RegularReflection.unit_chord_determinant
+#check RegularReflection.polygon_chord_sum
+#print axioms RegularReflection.polygon_chord_sum
+#check RegularReflection.pentagon_ear_exact
+#print axioms RegularReflection.pentagon_ear_exact
+#check RegularReflection.pentagon_ear_exceeds_printed
+#print axioms RegularReflection.pentagon_ear_exceeds_printed
+#check RegularReflection.full_line_ratio
+#print axioms RegularReflection.full_line_ratio
+#check RegularReflection.half_line_ratio
+#print axioms RegularReflection.half_line_ratio
+#check RegularReflection.actual_line_ratio_comparison
+#print axioms RegularReflection.actual_line_ratio_comparison
