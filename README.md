@@ -18,6 +18,12 @@
 
 **[Planar boundary-supported convex order and repaired projection argument](Geometry/Tokmachev-Projection-Convex-Order-Total-Splittability-20261228/Planar-Boundary-Support.md)** · Exact all-probability continuous planar criterion, finite pairwise chord certificate, higher-dimensional obstruction prior-derived; fixes false unrestricted Tokmachev Lemma2 and unsupported crossing location while preserving the planar equal-centroid theorem. Bhandari finite and NRY cap results credited; dual cold.
 
+## Chordal identification hardness and critical Brownian functional aging · 28 December
+
+**[Chordal Identification W[2]-hard, exact optimum transfer](Graph-Algorithms/Golovach-Morelle-Paulusma-Chordal-Identification-W2Hard-20261228/README.md)** · Complete source parameter question negative via replicated Hitting Set gadget handles arbitrary mergers; earlier edge-contraction graph credited. Three cold checks; interval identification open.
+
+**[Critical regenerative Brownian multitime excursion and occupation law](Probability/Critical-Killed-Brownian-Regeneration-Functional-Aging-20261228/README.md)** · General conditional theorem for RV−1 lifetimes with divergent truncated mean and path convergence; retention/refresh process, L² transformed-time occupation, critical cones. Three cold; one-time and classical renewal/meander prior credited.
+
 ## Exact dyadic distance-order realization in Lean and global CPWL finite algorithm · 28 December
 
 **[Adaptive signed ranks and actual rational line realization verified in Lean](Geometry/Maldonado-Distance-Orders-Adaptive-Rank-Balancing-20261228/Lean-Adaptive-Ranks/README.md)** · 60 declarations/120 reports independently replayed; dyadic even subdivisions including arbitrary finite branch graph, exact edge-order gaps. Final extremal asymptotic remains prose.
