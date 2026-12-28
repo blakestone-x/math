@@ -5,6 +5,10 @@
 
 **[Phylogenetic incompatibility: a conditional complexity barrier and two random-tree universality classes](Graph-Algorithms/Lafond-Many-Binary-Trees-Optimal-Incompatibility-20261228/README.md)** · Height-two arbitrary branching yields quadratic Boolean matrix multiplication if the open optimal algorithm exists, with classical overlap/BMM prior credited; no unconditional lower bound. Iid random split environments give entropy law incl Yule coefficient 2; uniform PDA cladograms have sharply different expectation (2/√π)n^{3/2}log n. Dual cold audits per proof, no PDA typical-concentration claim.
 
+## Fixed-size graph inversions: complete answer to MFCS Question 17 · 28 December
+
+**[Odd-size obstruction and even-size threshold removal](Graph-Theory/Horsch-Picasarri-Arrieta-FixedInversion-Q17-OddObstruction-EvenTheorem-20261228/README.md)** · YES to Question 17/Q8.1 via explicit 6-vertex tournament and all k≥2 odd p≤2k; no even p obstruction under n≥p+2, removing extraneous order threshold. Degree parity and GF(2) clique spans; source Jackson and prior simulation credited. Two independent cold audits plus director, no whole odd-order classification.
+
 ## Talagrand-style creating convexity for a broad non-Gaussian family · 28 December
 
 **[All centered subgaussian Gaussian convolutions, including nonmixable asymmetric shifts](Probability/Johnston-McSwiggen-GaussianConvolution-CreatingConvexity-20261228/README.md)** · Dimension-independent finite sum decomposition and actual creation of a large symmetric convex body from distinct high-product-mass Borel sets. Compensation network exports each shift to other Gaussian rows, cancels it exactly while preserving every product marginal. For mixable shifts r=3/4 refinement; HST Gaussian theorem and classical comparison credited. Two cold audits and director reconstruction; sufficient family, not complete classification.
