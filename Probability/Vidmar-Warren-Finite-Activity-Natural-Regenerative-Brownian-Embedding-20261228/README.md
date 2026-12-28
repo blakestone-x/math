@@ -10,3 +10,6 @@ Combined with source Theorem 3.2, this gives complete classification in the fini
 ## Standalone manuscript
 
 [Six-page PDF](manuscript.pdf) · [LaTeX](manuscript.tex). SHA-256 PDF `1e49951e0964bc776f311c167800d9c0a3d940a125a5d6a9cb0cad33f06fe782`, TeX `8ae1d7993aa5a31125080767ed1cd9f48c618eec938ea9d7cdf20e754876d0c8`.
+
+
+**Infinite-activity follow-up:** [Natural regenerative embedding of all complete Bernstein subordinators](../Vidmar-Warren-Complete-Bernstein-Subordinators-Natural-Regenerative-Embedding-20261228/README.md), a broad one-sided class; not general infinite activity.

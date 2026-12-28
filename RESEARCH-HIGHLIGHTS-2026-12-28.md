@@ -56,6 +56,9 @@
 
 **[Minimum Sum Vertex Cover: optimal square-root exponent on minor-free graphs](Graph-Algorithms/Biniaz-MSVC-Minor-Free-Tight-Square-Root-Exponent-20261228/README.md)** · Exact 2^{O_H(√n)} all degrees on every fixed excluded-minor class, removing source log gap and matching planar ETH lower. Orientation histogram compression plus weighted treewidth; source orientation, Aleksandrov separators, Marx–Pilipczuk–Węgrzycki degree-log precedent credited. Unrestricted tree polynomial complexity open; dual cold.
 
+
+**[Natural Brownian regenerative embedding for all complete Bernstein subordinators](Probability/Vidmar-Warren-Complete-Bernstein-Subordinators-Natural-Regenerative-Embedding-20261228/README.md)** · Broad infinite-activity positive log-convex potential class, killed/drift cases, deterministic Brownian excursion marks, exact range-clock reconstruction and full regeneration. Classical FFS/Bertoin range theorem credited. Arbitrary two-sided infinite activity remains open. Two cold audits.
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
