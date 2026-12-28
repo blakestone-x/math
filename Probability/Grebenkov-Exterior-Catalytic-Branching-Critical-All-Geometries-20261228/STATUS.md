@@ -1,0 +1,3 @@
+# Verification and scope
+
+Two separate internal cold mathematical/source audits passed for each of the transient and terminal theorems. Primary source arXiv:2512.05637v3 §III.6 and arXiv:2606.14133v2 §§5–6; spherical regimes and Grebenkov–Chaigneau arXiv:2407.09864v3 unweighted spectral asymptotics explicitly credited. All fixed smooth connected exterior domains in d≥3, nonnegative smooth catalytic profile, no killing. Exact critical/subcritical factorial-moment laws and critical terminal point probabilities and tail, not just exponent. No far-from-critical exponential cutoff or supercritical time theorem. No experimental or hardware claim. External priority and peer review remain provisional; no Lean claim.
