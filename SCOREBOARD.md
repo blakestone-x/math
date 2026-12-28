@@ -1,5 +1,9 @@
 # Proof fleet scoreboard
 
+## [Nonlinear photon-sphere delay and rotating collar obstruction](science/black-hole-optics/2026-12-27-kerr-and-delay/README.md) · 27 December 2026
+
+Analytical candidates: returning self-gravitating spherical particles cannot beat the same-pericentre Schwarzschild null return time under a mass floor; the centered fixed-spin Kerr mirror traps before influence from the cap; a near-extremal derivative hierarchy limits exact matching gates. No general rotating stability or event-horizon identification.
+
 ## Measurement limits for layered heat conduction · 27 December 2026
 
 - [Matching upper and lower bounds](science/hidden-heat/finite-designs/slabs/switching/information/README.md) for peak recovery in maximum and integrated error. The estimate uses one end meter and stepped heaters at two total joint resistances. The [noisy version](science/hidden-heat/finite-designs/slabs/switching/information/noise.md) resolves the worst rate with bounded end-current errors. Ideal controls and a relative minimum layer width are assumed. [Illustrated report](science/hidden-heat/finite-designs/slabs/switching/information/Hidden-hot-spots.pdf).

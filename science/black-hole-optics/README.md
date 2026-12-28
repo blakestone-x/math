@@ -15,6 +15,10 @@ The explicit pair on pages 4–5 has a millionfold horizon area ratio. Maxwell's
 
 [Incoming, self-gravitating probes and near-horizon rotating obstructions](2026-12-27-observability/README.md) collects the current analytical candidates and independent checks, including bounded-proper-mass Kerr-ended Cauchy data, a general regularity obstruction, the failure of the earlier long-throat construction, and the exact coupled spherical returning-pulse comparison. [Full historical research archive](2026-12-27-observability/history/README.md) preserves earlier work and failed attempts. No global rotating horizonless stability proof, formal verification or experimental result is claimed.
 
+## Follow-up · 27 December 2026 (checkpoint 97)
+
+[Nonlinear photon-sphere delay and rotating collar obstruction](2026-12-27-kerr-and-delay/README.md). Analytical candidates: returning self-gravitating spherical particles cannot beat the same-pericentre Schwarzschild null return time under a mass floor; the centered fixed-spin Kerr mirror traps before influence from the cap; a near-extremal derivative hierarchy limits exact matching gates. No general rotating stability or event-horizon identification.
+
 ## Read by question
 
 | Question | Where to look |
