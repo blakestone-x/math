@@ -42,6 +42,8 @@ Selected high-value work, ranked by mathematical scope and the strength of the e
 
 ## Top mathematical results
 
+**[Linear-time union of compact DNA k-mer sets](Computer-Science/Alanko-Depuydt-Marchet-Puglisi-Linear-SBWT-Union-20261228/README.md)** · Affirmative full answer to WABI2026 §5 O(n)-time SBWT union, n total padded input rows, O(n) words not succinct bits. New functional-graph infinite-word LCE oracle via cycle unrolling and classical rooted tree suffix-tree/ancestor tools; source linear padding repair credited. Two independent cold audits and 65,808 exhaustive small binary union checks. No practical runtime claim.
+
 **[Exact local and global binomial edge-ideal v-numbers for every tree](Algebra/Liwski-Dey-Binomial-Edge-Ideals-All-Tree-V-Numbers-20261228/README.md)** · All cutsets and all fields, including adjacent cuts and singleton/two-vertex components. Acyclic determinant pair-selection gives exact local minimum and polynomial tree DP for global minimum. Liwski v2 (H)-restricted support and equality priors, He complete binary global prior, KPT cycle global prior explicitly credited. Three cold mathematical audits. No all-graph claim.
 
 **[Exact deterministic Wheeler k-mer counting via linear-state all-start automaton](Computer-Science/Alanko-PerezLopez-Wheeler-Kmer-Counting-Linear-States-20261228/README.md)** · ≤3n−3 reachable nonempty endpoint intervals using laminar gap sets. O(n²) preprocessing and O(n^{log₂7} log(k+1)) exact arithmetic (or cubic naive), improving CPM2026's O(n⁴ log k). Gagie et al. all-start path coherence and Bille et al. single-start output-linear result credited. Two cold audits; no optimal exponent claim.

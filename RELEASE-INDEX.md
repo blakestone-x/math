@@ -1,5 +1,9 @@
 # Chronological release index
 
+## December 28 — Linear DNA k-mer union
+
+**[Linear-time union of compact DNA k-mer sets](Computer-Science/Alanko-Depuydt-Marchet-Puglisi-Linear-SBWT-Union-20261228/README.md)** · Affirmative full answer to WABI2026 §5 O(n)-time SBWT union, n total padded input rows, O(n) words not succinct bits. New functional-graph infinite-word LCE oracle via cycle unrolling and classical rooted tree suffix-tree/ancestor tools; source linear padding repair credited. Two independent cold audits and 65,808 exhaustive small binary union checks. No practical runtime claim.
+
 ## December 28 — Exact v-numbers for all trees
 
 **[Exact local and global binomial edge-ideal v-numbers for every tree](Algebra/Liwski-Dey-Binomial-Edge-Ideals-All-Tree-V-Numbers-20261228/README.md)** · All cutsets and all fields, including adjacent cuts and singleton/two-vertex components. Acyclic determinant pair-selection gives exact local minimum and polynomial tree DP for global minimum. Liwski v2 (H)-restricted support and equality priors, He complete binary global prior, KPT cycle global prior explicitly credited. Three cold mathematical audits. No all-graph claim.
