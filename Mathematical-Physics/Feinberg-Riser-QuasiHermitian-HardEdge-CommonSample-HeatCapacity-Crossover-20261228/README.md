@@ -83,3 +83,7 @@ Here r_2 and inverse gap (r_2−1)^-1 tight from almost surely positive simple f
 ## 6. Scope and next steps
 
 The matrix comparison can transfer other hard-edge limits whenever relative Haar isotropy holds and inverse trace tightness is supplied; mass effective rank condition is weaker than a uniformly bounded spectrum. It does not establish bulk or upper-edge spectral universality beyond known correlated Wishart theory. At temperatures τ_N→∞ simultaneous with N→∞ the macroscopic linear specific heat crossover would require a mesoscopic low-spectrum counting theorem; no claim for this additional simultaneous regime is made here. The established finite-τ random law and activated low-τ law answer a distinct finer finite-size spectral/thermal question in exact source random model. Two independent cold mathematical/source audits passed (source numbering corrected); no practical device performance or empirical claim.
+
+## Every mesoscopic temperature scale
+
+[Mesoscopic heat-capacity theorem](Mesoscopic-Linear-Heat-Capacity.md) covers all prescribed simultaneous T_N→0 with N T_N→∞, exact linear coefficient, uniform compact-temperature convergence and all positive moments under the stated bounded-norm-moment hypothesis. Prior local laws and macroscopic coefficient credited. Two independent cold reviews passed. Together with the microscopic and activated limits above this treats all three low-temperature regimes of the Gaussian model, not a material/device validation.
