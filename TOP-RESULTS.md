@@ -11,6 +11,7 @@
 5. [Actual Lean OCT product list lower bound](Graph-Algorithms/Saito-Tamura-ProductList-Explicit-LowerBounds-OCT-FVS-20261228/Lean-Actual-OCT-Lower/README.md): 84 declarations, 168 independent kernel reports, literal connected subcubic graph and exact list lower; planarity/treewidth prose. No generic decision lower.
 6. [All planar point sets admit rhombus-free subsets of order n^(2/3)](Geometry/Clemen-Fuhrer-RocheNewton-Geometric-Sidon-Rhombus-Free-All-Planar-20261228/README.md): affirmative full rich-line removal in Clemen–Führer–Roche-Newton §5, absolute constant and no extra logarithmic loss. [Four-page PDF](Geometry/Clemen-Fuhrer-RocheNewton-Geometric-Sidon-Rhombus-Free-All-Planar-20261228/manuscript.pdf). Not optimality.
 7. [Polynomial integer programming for symmetric totally equimodular matrices](Optimization/Pisanu-Symmetric-Totally-Equimodular-Polynomial-IP-20261228/README.md): full affirmative named source question, exact polynomial optimization, feasibility and unboundedness, rational rectangular doubly-TE extension.
+8. [Optimal square-root exponent for MSVC on minor-free graphs](Graph-Algorithms/Biniaz-MSVC-Minor-Free-Tight-Square-Root-Exponent-20261228/README.md): 2^{O_H(√n)} exact all-degree algorithm and planar ETH-optimal exponent; general tree P/NP open.
 
 All proofs internally checked; novelty remains provisional and peer review separate.
 

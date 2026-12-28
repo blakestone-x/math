@@ -53,6 +53,9 @@
 
 **[Polynomial integer programming for symmetric/doubly totally equimodular matrices](Optimization/Pisanu-Symmetric-Totally-Equimodular-Polynomial-IP-20261228/README.md)** · Complete affirmative answer to Pisanu §6 second question, arbitrary rational free variable constraints and objective incl feasibility/unboundedness; TU, parity lattice and thin complete branches, fixed-dimensional thick case. Extends to rational rectangular A and Aᵀ both TE. No unrestricted TE or strongly polynomial claim. Two cold audits, source classification credited.
 
+
+**[Minimum Sum Vertex Cover: optimal square-root exponent on minor-free graphs](Graph-Algorithms/Biniaz-MSVC-Minor-Free-Tight-Square-Root-Exponent-20261228/README.md)** · Exact 2^{O_H(√n)} all degrees on every fixed excluded-minor class, removing source log gap and matching planar ETH lower. Orientation histogram compression plus weighted treewidth; source orientation, Aleksandrov separators, Marx–Pilipczuk–Węgrzycki degree-log precedent credited. Unrestricted tree polynomial complexity open; dual cold.
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
