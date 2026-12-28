@@ -1,0 +1,295 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Int}{\operatorname{int}}
+\title{Exact convex-hull absorption for lattice random walks and bridges:\\ cycle coefficients and polynomial-time algorithms}
+\author{Blake Stone}
+\date{December 28, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Kabluchko, Vysotsky and Zaporozhets posed the exact computation of origin-absorption probabilities for simple symmetric lattice random walks and their bridges in 2017. We give finite coefficient formulas for both, including the ambient-interior variants, and exact algorithms of polynomial bit complexity for each fixed dimension and support size. The formulas combine the recent permutation-cycle rank identity of Kabluchko with finite subspace-poset M\"obius inversion; a type-A reflection argument handles conditioning on return. A second algorithm uses signed normal-arrangement cell counts and finite-state path recursions, dispensing with symmetry of the increment law. Exact planar coefficients reproduce the source's enumeration, while independently enumerated returning paths verify the bridge formulas. These are constructive exact computations, not elementary scalar closed forms or high-dimensional asymptotics.
+\end{abstract}
+\section{Problem and main results}
+Let \(X_i\) be iid vectors in \(\R^d\), and put \(S_k=\sum_{i=1}^k X_i\). For \(n\ge1\), define
+\[
+p_n=\PP(0\notin\conv(S_1,\ldots,S_n)),\qquad
+q_n=\PP(0\notin\Int\conv(S_1,\ldots,S_n)).
+\]
+Interior always means ambient \(d\)-dimensional interior. If \(n\ge2\) and \(b_n=\PP(S_n=0)>0\), define \(p_n^{\rm br},q_n^{\rm br}\) similarly for \(S_1,\ldots,S_{n-1}\), conditioned on \(S_n=0\).
+
+Problem 7.1 of Kabluchko--Vysotsky--Zaporozhets \cite{KVZ} asks for the exact absorption probability \(1-p_n\) for simple symmetric random walk on \(\Z^d\), and the conditional bridge absorption probability \(1-p_n^{\rm br}\). Kabluchko's subsequent work \cite{K} derives sharp fixed-dimensional asymptotics without general position, and notes the lack of a simple exact formula even in the planar lattice case. His Proposition 3.4 gives a finite probabilistic representation in terms of permutation-cycle ranks. We use this representation and his general reflection chamber count (Corollary 2.10) to obtain explicit coefficients. A separate signed-cell method works without increment symmetry.
+
+\begin{theorem}\label{thm:main}
+For any fixed rational finite-support increment distribution on \(\Q^d\), the four probabilities \(p_n,q_n,p_n^{\rm br},q_n^{\rm br}\) (the latter two when \(b_n>0\)) can be computed exactly in polynomial bit complexity in \(n\) and the rational input bit length, for fixed dimension and support size. Explicit finite coefficient formulas are given below for the bridge probabilities for arbitrary such laws, and for the unconditioned probabilities when \(X_i\stackrel d=-X_i\). The second algorithm applies to all four without symmetry.
+\end{theorem}
+
+In particular, this provides a constructive exact-computation answer to both parts of Problem 7.1 for every fixed \(d\), not merely enumeration of exponentially many paths. It does not assert an elementary formula in a fixed number of scalar functions, and does not address Problem 7.2 concerning high-dimensional asymptotic regimes. The original chamber correspondences and Kabluchko's cycle representation, the cycle-index formula, M\"obius inversion, and Euler characteristic are prior mathematical tools, not claimed here as new.
+
+\paragraph{Related generating functions.}
+Bolotin--Zaporozhets \cite{BZ} already express arbitrary-law walk nonabsorption through the convex hull of independent permutation-cycle sums. Their identity involves independent-point hull probabilities, not evaluated coefficients for the lattice case; they also note that simply replacing hulls by interiors is invalid. Our bridge excludes the terminal return point, and the formulas here evaluate both closed and ambient-interior events. The symmetric general-position generating function has an earlier conic-intrinsic-volume derivation \cite{PRZ}, and Kabluchko--Tarasov \cite{KT} give a wall-crossing proof in general position. Gusakova--Wachtel--Zaporozhets \cite{GWZ} also report a nonsymmetric planar generating function; we have not inspected its complete text and make no priority assertion over its details. Our scope is exact finite-support computation in every fixed dimension, including the return-conditioned bridge and ambient-interior variants.
+
+Throughout, assume the finite support \(\mathcal A\) spans \(\R^d\). Otherwise, for closed-hull probabilities work in its linear span; ambient interior is empty. The rank-zero case is trivial. Rational coordinates may be scaled by a common denominator so that the support is contained in \(\Z^d\), without changing the hull events.
+
+\section{Cycle coefficients for the symmetric walk}
+Fix \(N\ge n\), and let \(T_N\) be the finite set of zero and all possible sums of at most \(N\) increments. Define finite partially ordered sets
+\[
+\mathcal L=\{\spn B:B\subseteq T_N\},\qquad
+\mathcal H=\{\spn B:B\subseteq\mathcal A\},
+\]
+ordered by inclusion, with respective M\"obius functions \(\mu_{\mathcal L},\mu_{\mathcal H}\). Both contain \(0\) and \(\R^d\). Put
+\[
+\beta(U)=\sum_{V\in\mathcal L:V\supseteq U}
+\mu_{\mathcal L}(U,V)(-1)^{\dim V}.
+\]
+Finite-poset M\"obius inversion gives
+\begin{equation}
+(-1)^{\dim R}=\sum_{U\supseteq R}\beta(U),\qquad
+\mathbf1_{W=\R^d}=\sum_{H\supseteq W}\mu_{\mathcal H}(H,\R^d),
+\label{eq:moebius}
+\end{equation}
+where \(R\in\mathcal L,W\in\mathcal H\).
+
+Let \(\pi\) be an independent uniform permutation of \([n]\). Independently retain each cycle with probability \(1/2\); let \(M\) be the number retained, \(R\) the span of the retained cycle sums \(\sum_{i\in C}X_i\), and \(W=\spn(X_1,\ldots,X_n)\). For symmetric increments, Kabluchko \cite[Prop.~3.4]{K} proves exactly
+\begin{equation}
+p_n=\E[(-1)^{M+\dim R}],\qquad
+q_n=1-(-1)^d\E[(-1)^{\dim R}\mathbf1_{W=\R^d}].
+\label{eq:K}
+\end{equation}
+
+For \(H\in\mathcal H, U\in\mathcal L, a\in\{-1,1\}\), define the formal series (truncated beyond degree \(N\))
+\[
+G_{H,U}^a(z)=
+\exp\left(\sum_{k=1}^N\frac{z^k}{2k}
+\left[\PP(X_1\in H)^k+
+a\PP(X_1,\ldots,X_k\in H,S_k\in U)\right]\right).
+\]
+Then
+\begin{equation}
+[z^n]G_{H,U}^a(z)=\E[a^M\mathbf1_{W\subseteq H,R\subseteq U}].
+\label{eq:G}
+\end{equation}
+Indeed, distinct permutation cycles use disjoint increments and independent retention flags. A cycle of length \(k\) contributes the average of the unrestricted (apart from raw increments in \(H\)) unretained term and the signed retained term requiring its sum in \(U\). For \(m_k\) cycles of length \(k\), the number of permutations is \(n!/\prod_k k^{m_k}m_k!\) \cite{FS}; summing the products of these contributions gives the exponential coefficient.
+
+Combining \eqref{eq:moebius}--\eqref{eq:G} yields
+\begin{equation}
+\boxed{p_n=[z^n]\sum_{U\in\mathcal L}\beta(U)G_{\R^d,U}^{-1}(z),}
+\label{eq:p}
+\end{equation}
+\begin{equation}
+\boxed{q_n=1-(-1)^d[z^n]\sum_{H\in\mathcal H}\mu_{\mathcal H}(H,\R^d)
+\sum_{U\in\mathcal L}\beta(U)G_{H,U}^{+1}(z).}
+\label{eq:q}
+\end{equation}
+The superscripts denote the sign parameter, not reciprocal powers.
+
+\section{The conditioned bridge and type-A cycles}
+Condition on \(S_n=0\), where \(b_n>0\). The increment tuple remains exchangeable even without symmetry. Put \(E=\mathbf1^\perp\subset\R^n\), \(A e_i=X_i\), and \(L_0=\ker A\cap E\); here \(A\mathbf1=0\). A closed fundamental type-A chamber is
+\[
+K=\{x\in E:x_1\ge\cdots\ge x_n\}.
+\]
+For \(x\in K\), write \(\lambda_j=x_j-x_{j+1}\ge0\), \(1\le j<n\). Since \(S_n=0\),
+\[
+Ax=\sum_{j=1}^{n-1}\lambda_jS_j.
+\]
+Conversely every nonnegative vector \(\lambda\) determines a unique \(x\in K\) by imposing \(\sum_i x_i=0\), and \(x\ne0\) iff some \(\lambda_j>0\). Thus the closed-hull absorption event is \(L_0\cap K\ne\{0\}\), the type-A correspondence of \cite{KVZ}. The interior event is equivalent to both \(W=\R^d\) and \(L_0\cap\Int_E K\ne\varnothing\): the latter gives strictly positive convex weights on all tested partial sums, and full span prevents those weights from yielding a point on a supporting hyperplane. Conversely, if zero is interior, a small negative multiple of the sum of all tested partial sums lies in the hull. Adding equal positive weights to a convex representation of that point gives the desired strictly positive representation of zero. The tested partial sums span \(W\), because the final increment is \(-S_{n-1}\).
+
+For a uniform permutation \(\pi\), let \(M\) count all cycles (no thinning), and let \(R\) be the span of all cycle sums. The fixed subspace \(F_\pi^E\) in \(E\) has dimension \(M-1\): vectors fixed in \(\R^n\) are constant on each cycle, and the sum-zero condition removes one dimension. Since \(A\mathbf1=0\), the image under \(A\) of \(F_\pi^E\) equals the image of the full fixed space, namely \(R\). Hence
+\[
+\dim(L_0\cap F_\pi^E)=M-1-\dim R.
+\]
+The type-A reflection arrangement is essential in \(E\). By conditional exchangeability, average the chamber events over uniform \(\pi\) just as in \cite{KVZ}. Kabluchko's Corollary 2.10 \cite{K} (valid for arbitrary linear subspaces, no general position) gives the number of closed chambers meeting \(L_0\) only at zero as the sum of \((-1)^{\dim(L_0\cap F_\pi^E)}\). Its open-chamber count has the additional sign \((-1)^{\dim L_0}\det(\pi|_E)\). On \(W=\R^d\), \(\dim L_0=n-1-d\) and \(\det(\pi|_E)=(-1)^{n-M}\). The resulting exact identities are
+\begin{align}
+p_n^{\rm br}&=-\E[(-1)^{M+\dim R}\mid S_n=0],\
+q_n^{\rm br}&=1-(-1)^d\E[(-1)^{\dim R}\mathbf1_{W=\R^d}\mid S_n=0].
+\label{eq:br}
+\end{align}
+In the interior formula the sign exponent on full rank is
+\((n-1-d)+(M-1-\dim R)+(n-M)\), of parity \(d+\dim R\).
+
+Use vector Laurent monomials \(y^x=\prod_{i=1}^d y_i^{x_i}\), after scaling to lattice coordinates. For \(a\in\{-1,1\}\), define
+\[
+B_{H,U}^a(z,y)=
+\exp\left(a\sum_{k=1}^N\frac{z^k}{k}
+\sum_{x\in U\cap T_N}
+\PP(X_1,\ldots,X_k\in H,S_k=x)y^x\right).
+\]
+This time each cycle is included. The same permutation cycle index shows
+\[
+[z^n y^0]B_{H,U}^a=
+\E[a^M\mathbf1_{W\subseteq H,R\subseteq U,S_n=0}].
+\]
+The Laurent monomial marks the sum of \,all\, cycle sums, enforcing the bridge endpoint by extraction of \(y^0\). Every \(z\)-coefficient has finite Laurent support. The bridge coefficient formulas are therefore
+\begin{equation}
+\boxed{p_n^{\rm br}=-b_n^{-1}[z^n y^0]\sum_{U\in\mathcal L}\beta(U)
+B_{\R^d,U}^{-1}(z,y),}
+\label{eq:pb}
+\end{equation}
+\begin{equation}
+\boxed{q_n^{\rm br}=1-
+\frac{(-1)^d}{b_n}[z^n y^0]\sum_{H\in\mathcal H}\mu_{\mathcal H}(H,\R^d)
+\sum_{U\in\mathcal L}\beta(U)B_{H,U}^{+1}(z,y).}
+\label{eq:qb}
+\end{equation}
+Unlike \eqref{eq:p}--\eqref{eq:q}, these require no symmetry of the increments.
+
+\section{Integer recurrences and polynomial complexity}
+Let \(D\) be a common positive integer denominator of the rational step probabilities. For each \(H\), compute the integer restricted convolution counts
+\[
+C_{k,H}(x)=D^k\PP(X_1,\ldots,X_k\in H,S_k=x)
+\]
+by ordinary weighted path recursion with step weights \(D\PP(X=a)\), restricting each step to \(H\). Write
+\[
+a_k=\left(\sum_{a\in\mathcal A\cap H} D\PP(X=a)\right)^k,
+\qquad c_k=\sum_{x\in U}C_{k,H}(x).
+\]
+For fixed \(H,U,a\), the integer-scaled coefficients
+\(E_m=(2D)^m m![z^m]G_{H,U}^a\) satisfy
+\[
+E_0=1,\qquad
+E_m=\sum_{k=1}^m 2^{k-1}\frac{(m-1)!}{(m-k)!}(a_k+a c_k)E_{m-k}.
+\]
+Similarly for \(F_m(y)=D^m m![z^m]B_{H,U}^a(z,y)\),
+\[
+F_0(y)=1,\qquad
+F_m(y)=\sum_{k=1}^m\frac{(m-1)!}{(m-k)!}
+a\left(\sum_{x\in U} C_{k,H}(x)y^x\right)F_{m-k}(y).
+\]
+Both recurrences follow by formal differentiation in \(z\). Thus all arithmetic can be exact integer arithmetic until final division.
+
+For fixed support size \(r\), there are at most \((N+1)^r\) elements of \(T_N\), by counting multiplicity vectors of steps. Every subspace of \(\mathcal L\) has a basis of at most \(d\) elements of \(T_N\), so enumeration of basis candidates, canonical rational row reduction and inclusion testing construct the poset in polynomial time for fixed \(r,d\). M\"obius inversion on this finite poset is polynomial. The integer M\"obius values have polynomial bit length: strict chains have length at most \(d+1\), and the alternating sum over chains bounds their absolute values by a polynomial in poset cardinality for fixed \(d\).
+
+The Laurent support of \(F_m\) lies in \(T_m\), so polynomial multiplication of the finitely supported coefficients can also be performed using polynomially many states. The probabilistic interpretations of the series bound individual absolute integer coefficients by \((2D)^m m!\) and \(D^m m!\) respectively; intermediate restricted convolution counts and recurrence sums likewise have polynomial bit length. Coordinates of \(T_N\) have polynomial bit length after rational scaling. These observations give the advertised exact polynomial bit complexity for the cycle formulas. Conditioning uses \(b_n=C_{n,\R^d}(0)/D^n\), and division occurs only when this is positive.
+
+\section{Planar simple random walk}
+For \(d=2\), rank parity is \(+1\) except at rank one, where it is \(-1\). For a line \(L\), let
+\[
+a_L(z)=\sum_{k\ge1}\PP(S_k\in L)z^k/k,
+\qquad a_0(z)=\sum_{k\ge1}\PP(S_k=0)z^k/k.
+\]
+The events of rank one are disjoint according to the unique line spanned by nonzero retained sums. Therefore for \(n\ge1\)
+\begin{equation}
+p_n=-2[z^n](1-z)^{-1/2}
+\sum_L\left(e^{-a_L(z)/2}-e^{-a_0(z)/2}\right).
+\label{eq:line}
+\end{equation}
+Here the sum may range over primitive lattice direction lines modulo sign; it is coefficientwise finite. This follows since \(\E[(-1)^M]\) has generating series 1 by the cycle index, and the signed coefficient for the event of all retained sums in a given line is \((1-z)^{-1/2}e^{-a_L(z)/2}\).
+
+For the nearest-neighbor planar walk, the transformation \((x,y)\mapsto(x+y,x-y)\) turns a step into two independent fair signs. For a primitive integer line direction \((u,v)\),
+\[
+\PP(S_k\in\spn(u,v))=
+4^{-k}\sum_{j\in\Z}
+\binom{k}{(k+j(u+v))/2}\binom{k}{(k+j(u-v))/2},
+\]
+with binomial coefficient zero for noninteger or out-of-range lower arguments. The return probability is \(4^{-k}\binom{k}{k/2}^2\). Thus \eqref{eq:line} is a direct finite coefficient formula involving binomial sums, without permutation enumeration.
+
+For completeness, the interior version is similarly explicit. Let \(R_i\) denote the event that the retained cycle sums have rank \(i\), and let \(W_0\) be the event all raw increments lie on one coordinate axis, which for \(n\ge1\) has probability \(2^{1-n}\). From \eqref{eq:K},
+\[
+q_n=2\PP(R_1)-\PP(W_0)+2\PP(R_0\cap W_0).
+\]
+The generating series for \(\PP(R_1)\) is
+\((1-z)^{-1/2}\sum_L(e^{a_L(z)/2}-e^{a_0(z)/2})\).
+For \(R_0\cap W_0\), conditioning on all steps along a specified axis leaves an independent one-dimensional simple symmetric walk \(T_k\); the coefficient for rank zero is given by
+\[
+\PP(R_0\cap W_0)=2^{1-n}[z^n](1-z)^{-1/2}
+\exp\left(\frac12\sum_{k\ge1}\PP(T_k=0)z^k/k\right).
+\]
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{r|rr|rrr}
+\toprule
+ & \multicolumn{2}{c|}{Walk, count out of \(4^n\)} &
+ \multicolumn{3}{c}{Bridge, conditional counts}\\
+\(n\)& closed & interior & closed & interior & return count\\
+\midrule
+1&0&0&--&--&--\\
+2&4&0&0&0&4\\
+3&16&0&--&--&--\\
+4&84&0&16&0&36\\
+5&344&0&--&--&--\\
+6&1560&64&232&0&400\\
+7&6360&504&--&--&--\\
+8&27468&3248&3200&264&4900\\
+9&111552&18096&--&--&--\\
+10&470608&90712&44480&7920&63504\\
+11&1906000&443816&--&--&--\\
+12&7933560&2032120&--&--&--\\
+\bottomrule
+\end{tabular}
+\caption{Exact planar absorption counts from the integer recurrences. Walk entries through \(n=10\) reproduce Kabluchko's Table 1; bridge entries independently checked by explicit returning-path enumeration with exact geometric halfplane tests. Dashes denote uncomputed entries or zero return probability.}
+\end{table}
+The accompanying Python program \texttt{check\_planar.py} reproduces these values using integer arithmetic and a separate returning-path enumerator. The values are evidence checking the formulas, not a replacement for the preceding proofs.
+
+\section{A second exact algorithm without symmetry}
+This section provides a different argument for Theorem \ref{thm:main}, valid for all four probabilities without symmetric increments. We use a fixed central hyperplane arrangement normal to all nonzero vectors in \(T_N\), together with compact-support Euler characteristic as developed for polyhedra in \cite[Section 2]{K}. This is complementary to the cycle formulas and uses classical Euler-cell additivity.
+
+\subsection{Strict normals and closed-hull nonabsorption}
+On the unit sphere \(S^{d-1}\), form the arrangement of all \(v^\perp\), \(v\in T_N\setminus\{0\}\). Its relatively open sign cells \(C\) have dimensions \(\dim C\); choose a nonzero representative \(u_C\) in each cell. These representatives need not have unit length. Full span ensures no final cell has all dot products zero, and each cell lies in an open hemisphere where gnomonic projection identifies it with a relatively open convex polyhedron.
+
+For a realized path with tested positions \(S_1,\ldots,S_h\), \(h\ge1\), define
+\[
+U=\{u\in S^{d-1}:u\cdot S_j>0\text{ for every }1\le j\le h\}.
+\]
+Strict separation says \(0\notin\conv(S_1,\ldots,S_h)\) iff \(U\ne\varnothing\). In the nonempty case \(S_1\ne0\), and \(U\) lies in the hemisphere with pole \(S_1\). Gnomonic projection onto \(u\cdot S_1=1\) makes \(U\) an open convex polyhedron of dimension \(d-1\), whose compact-support Euler characteristic is \((-1)^{d-1}\). Every arrangement cell contained in \(U\) maps in the same chart to a relatively open convex polyhedron of its own dimension. Additivity now gives the pointwise identity
+\begin{equation}
+\mathbf1_{0\notin\conv(S_1,\ldots,S_h)}
+=(-1)^{d-1}\sum_C(-1)^{\dim C}
+\mathbf1_{u_C\cdot S_j>0\ \forall j\le h}.
+\label{eq:eulerStrict}
+\end{equation}
+It also holds for empty \(U\), when no cell contributes.
+
+For each representative, the expectation of the indicator on the right is an ordinary constrained random-walk probability. Compute it by convolution on the finite reachable state set, discarding any partial sum violating the strict test at a tested time. For an unconditioned walk, take \(h=n\) and sum all terminal weights. For a bridge take \(h=n-1\), perform the last step without a sign test, select endpoint 0, then divide the resulting sums by \(b_n\). Thus \eqref{eq:eulerStrict} gives both exact closed-hull probabilities for arbitrary finite-support laws.
+
+\subsection{Weak normals and ambient-interior nonabsorption}
+Put \(W=\spn(S_1,\ldots,S_h)\). If \(W\ne\R^d\), ambient interior is empty. For full rank, the set
+\[
+V=\{u\in S^{d-1}:u\cdot S_j\ge0\text{ for every }1\le j\le h\}
+\]
+is nonempty exactly when zero is not in the ambient interior. If \(V\ne\varnothing\) and \(W=\R^d\), then for every \(u\in V\) at least one tested dot product is positive; hence \(u\cdot\sum_{j=1}^h S_j>0\). This puts the entire compact set \(V\) in a common open hemisphere, and its gnomonic image is a nonempty compact convex polyhedron, possibly of lower dimension. Its Euler characteristic is 1. Finite-cell additivity in that chart therefore gives
+\begin{equation}
+\begin{split}
+\mathbf1_{0\notin\Int\conv(S_1,\ldots,S_h)}&=
+\mathbf1_{W\ne\R^d}\,+\mathbf1_{W=\R^d}\sum_C(-1)^{\dim C}
+\mathbf1_{u_C\cdot S_j\ge0\ \forall j\le h}.
+\end{split}
+\label{eq:eulerWeak}
+\end{equation}
+The rank flag matters: without it a feasible set may contain antipodal normals, invalidating the compact-convex chart argument.
+
+In the unconditioned walk the span of the tested positions equals the span of all increments. For the bridge this remains true on the return event, since \(X_n=-S_{n-1}\). Thus the same constrained convolution recursion can be augmented by the subset of support types already used, to retain or discard the full-rank terminal states. There are at most \(2^r\) such subset states for fixed support size. Compute the deficient-rank term similarly without the sign tests. Formula \eqref{eq:eulerWeak} gives the two interior probabilities, conditional or unconditional as above.
+
+\subsection{Exact polynomial implementation}
+For fixed dimension a central arrangement of \(m\) hyperplanes has polynomially many cells of all dimensions: each zero-constraint flat is specified by at most \(d\) independent normals, and the full-dimensional regions of the remaining restricted arrangement on that flat have the usual polynomial region-count bound. Here \(m\le |T_N|\le(N+1)^r\).
+
+One can enumerate sign patterns incrementally, adding the next sign choice and testing feasibility. In any pattern with a nonzero sign, homogeneous rescaling makes all strict inequalities equivalent to rational inequalities \(u\cdot v\ge1\) or \(u\cdot v\le-1\), together with the zero equalities. For an all-zero intermediate pattern, feasibility simply means the common kernel has positive dimension. Every intermediate arrangement has a polynomial number of patterns for fixed dimension, including at most one all-zero pattern. Exact rational linear programming provides representatives of polynomial bit length; the dimension is the rank-based dimension of the common zero subspace minus one, since the strict constraints are relatively open there. No approximation of cell volumes or angles is required.
+
+Finally the constrained path recursions use at most polynomially many partial-sum states, augmented by at most \(2^r\) support subsets. Path weights have common denominator \(D^n\) with integer numerators bounded by \(D^n\) before the final signed sum, and the number of cells is polynomial. The return-conditioned denominator is obtained by the same unconstrained convolution. This proves the polynomial bit complexity of all four exact probabilities without symmetry and completes Theorem \ref{thm:main}.
+
+\section{Scope and disclosure}
+Both methods compute the probabilities in the 2017 question exactly. In particular, they address lattice degeneracies without replacing the increments by a continuous perturbation or assuming general position. The coefficient formulas expose the role of cycle sums and their linear dependencies, whereas the normal-cell method counts finite-state paths under geometric constraints. The latter gives an independent generalization to nonsymmetric finite-support laws. A concise elementary scalar closed form, the growing-dimension problem, and a corresponding complexity analysis when dimension or support size grows remain separate questions.
+
+This manuscript was developed with substantial AI assistance, including independent derivation of the normal-cell approach by another research worker. The cited chamber counts, classical cycle index, M\"obius inversion and Euler characteristic are explicitly prior. The mathematics is independently checkable; the paper has not been externally peer-reviewed and priority is provisional.
+
+\begin{thebibliography}{9}
+\bibitem{KVZ} Z. Kabluchko, V. Vysotsky and D. Zaporozhets,
+Convex hulls of random walks, hyperplane arrangements, and Weyl chambers,
+\emph{Geometric and Functional Analysis} 27 (2017), 880--918, DOI \href{https://doi.org/10.1007/s00039-017-0415-x}{10.1007/s00039-017-0415-x}, \href{https://arxiv.org/abs/1510.04073}{arXiv:1510.04073v4}, Problem 7.1.
+\bibitem{K} Z. Kabluchko, \emph{Asymptotic non-absorption probabilities for convex hulls of symmetric random walks}, \href{https://arxiv.org/abs/2612.39201}{arXiv:2612.39201v1}, December 2026, Corollary 2.10, Proposition 3.4 and Table 1.
+\bibitem{BZ} A. Bolotin and D. Zaporozhets, \emph{Absorption probabilities of random walks without symmetry or general position}, \href{https://arxiv.org/abs/2610.33216v1}{arXiv:2610.33216v1}, October 2026.
+\bibitem{PRZ} F. Petrov, J. Randon-Furling and D. Zaporozhets, Convex hulls of random walks: conic intrinsic volumes approach, \emph{Zapiski Nauchnykh Seminarov POMI} 526 (2023), 159--171.
+\bibitem{KT} Z. Kabluchko and A. Tarasov, \emph{Absorption probabilities for random convex hulls: distribution-freeness via the wall-crossing method}, \href{https://arxiv.org/abs/2608.16752}{arXiv:2608.16752}, August 2026.
+\bibitem{GWZ} A. Gusakova, V. Wachtel and D. Zaporozhets, Absorption probability for non-symmetric planar random walk, \emph{Pure and Applied Functional Analysis} 10 (2025), 1355--1363.
+\bibitem{FS} P. Flajolet and R. Sedgewick, \emph{Analytic Combinatorics}, Cambridge University Press, 2009.
+\end{thebibliography}
+\end{document}
