@@ -2,6 +2,8 @@
 
 ## Selected audited additions · 28 December 2026
 
+- [Bille–Buchstaber–Spodarev fullerene Open Problem 5](Graph-Theory/Bille-Buchstaber-Spodarev-Fullerene-Normalized-Character-Open-Problem-5-20261228/README.md). Exact degenerate normalized spectral-character limit along all sizes, displacing empirical Gamma suggestion, including induced hexagon subgraph; new consequence of credited local convergence and cap construction.
+
 - [Ferrari–Niederhauser 2006 true-Harris spatial exhaustion](Probability/Ferrari-Niederhauser-True-Harris-Harness-Spatial-Exhaustion-20261228/README.md). Actual same-noise a.s. convergence through nested thinning and maximal bound; UI invariant classification and coset-mean basin. Original L² and Gaussian recoupling credited. [Exact moment phase for all innovation laws](Probability/Ferrari-Niederhauser-True-Harris-Harness-Spatial-Exhaustion-20261228/Exact-Innovation-Moment-Phase.md): finite moment 1+2/r iff invariant law in rank≥3, no nondegenerate invariant in lower rank, centered true-Harris exhaustion at threshold; Toom strict synchronous power law credited.
 
 - [Attractive spring interactions in threshold-resetting gases](Probability/Biroli-Majumdar-Schehr-First-Passage-Resetting-Gas-Critical-Aging-Stationary-HeavyTails-20261226/Attractive-Spring-Graph-Stationarity-20261228.md). Exact connectivity-count phase, survival constant, full killed and stationary tail laws; source independent model and prior internal results credited.

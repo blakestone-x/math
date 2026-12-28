@@ -2,6 +2,8 @@
 
 ## Selected independently audited mathematical milestones · 28 December 2026
 
+- [Fullerene normalized character Open Problem 5](Graph-Theory/Bille-Buchstaber-Spodarev-Fullerene-Normalized-Character-Open-Problem-5-20261228/README.md): all feasible sizes, point-mass limit zero, linear range from fixed primitive capped tubes; prior local limit credited.
+
 - [2006 true-Harris spatial exhaustion and integrable equilibrium classification](Probability/Ferrari-Niederhauser-True-Harris-Harness-Spatial-Exhaustion-20261228/README.md): full rank≥3 same-coupling a.s. answer, all finite-variance centered noises; UI uniqueness scope only. [Exact moment phase for all innovation laws](Probability/Ferrari-Niederhauser-True-Harris-Harness-Spatial-Exhaustion-20261228/Exact-Innovation-Moment-Phase.md): finite moment 1+2/r iff invariant law in rank≥3, no nondegenerate invariant in lower rank, centered true-Harris exhaustion at threshold; Toom strict synchronous power law credited.
 
 - [Biroli–Majumdar–Schehr attractive spring interaction extension](Probability/Biroli-Majumdar-Schehr-First-Passage-Resetting-Gas-Critical-Aging-Stationary-HeavyTails-20261226/Attractive-Spring-Graph-Stationarity-20261228.md): stationarity iff at least three components, sharp survival and tail law; no arbitrary interactions claim.
