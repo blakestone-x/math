@@ -14,6 +14,9 @@
 
 **[Kabluchko–Vysotsky–Zaporozhets Problem 7.1: exact lattice absorption](Probability/Kabluchko-Vysotsky-Zaporozhets-Problem7-1-Exact-Lattice-Walk-Bridge-Absorption-20261228/README.md)** · Both 2017 walk and return-conditioned bridge exact-computation questions now have explicit finite coefficient formulas and fixed-dimension polynomial-time exact algorithms, with ambient interior and arbitrary finite rational step laws included. Builds on Kabluchko’s 2026 cycle-rank formulas; two cold audits and independent exact planar checks. Not an elementary closed-form claim or solution of Problem 7.2.
 
+
+**[Three-body Godbersen: all-dimensional equality criterion and full endpoint rigidity](Geometry/Artstein-Avidan-Chor-Ostrover-ThreeBody-Godbersen-Equality-AllDimensions-20261228/README.md)** · Exact touching-cone equality test for arbitrary convex bodies and every mixed order; complete homothetic-simplex classification at j=1,n−1 in every dimension, without polytopality or smoothness. New connected support-gap mechanism; Fryš same-body support machinery and source inequality credited. Intermediate explicit classification open. Two cold audits per result.
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
