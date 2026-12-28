@@ -92,3 +92,5 @@ Full nonnegative (a,b) range incl all negative beta >−1 and all fixed block di
 ## Complete signed-exponent extension in the original regime
 
 - [All real exponents, exact moment finiteness and phase](Signed-Exponents.md): completes β≥0; negative β only sufficient and excluded regions.
+
+- [Additional negative-beta necessary divergence when θ≥d](Negative-Beta-Divergence.md), two independent cold reviews passed. The signed finite-region gap remains open.

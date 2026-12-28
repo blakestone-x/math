@@ -1,0 +1,14 @@
+# BGT signed T-functional: additional necessary divergence region for negative beta
+
+Internally audited addendum (two independent mathematical audits and director reconstruction passed), to exact positive-moment parent and full-real-exponent companion, same Open Problem5.5 program, no extra source-solve count. Primary arXiv2411.19163v1 §5 https://arxiv.org/pdf/2411.19163. All finite parameters as in parent, β_i>−1, A_i=β_i+(d_i+1)/2, u_i=(d_i+1)/2, p_i=u_i−1. For b real define
+ θ(b)=max_{∅≠S⊆[m]} [Σ_{i∈S}p_i−b(Σ_{i∈S}u_i−1)]/[Σ_{i∈S}A_i].
+Then for every N≥d+1 and every a real,
+    θ(b)≥d  ⇒  E T_{a,b}(P_N)=∞.
+Together with prior companion's a≤−1 or b≤−2 divergences, this sharpens necessary conditions in the negative-beta gap. It is not an exact finite-moment classification for all β<0.
+
+Proof: choose a maximizing subset S and set depth grid integer j_i=L for i∈S, j_i=0 otherwise, L→∞, with fixed sufficiently large base B and δ_i=δ0 B^−j_i as in parent. At each tuple, the separated angular net and local d simplex patch event of parent §4 produce at least c∏δ_i^−p_i possible disjoint groups. Each group yields an actual facet with area both bounded above and below by constant times S(δ)=∏δ_i^u_i/min δ_i: scaled simplex uniformly nondegenerate, radial normal component positive in each block, maximal and minimal physical hyperplane Jacobian comparable. Its distance h to plane (or literal facet) bounded away zero and above by fixed constants. Hence for arbitrary real a,b, not just nonnegative, weight ≥c S(δ)^b. For fixed N≥d+1 and sufficiently fine tuple the probability of exactly one selected sample in each patch and no others in enlarged cap F is ≥c_N T(δ)^d, T(δ)=∏δ_i^{A_i}, because μ(F)≤C T→0 and factor (N)_d positive. Parent's patch unions disjoint across depth tuples via radial deficits comparable to δ_i, base B chosen larger than ratio of constants; within tuple disjoint angular centers. Therefore an actual facet cannot be counted by two group events, and Tonelli applies across infinitely many tuples at fixed sample size (finite random number of facets may have arbitrarily large weights).
+Summing over L, ignoring fixed coarse depth factors, lower bound is
+   c_N Σ_{L large} B^{L[ Σ_{i∈S}p_i−b(Σ_{i∈S}u_i−1)−d Σ_{i∈S}A_i]}.
+If θ(b)≥d, exponent is nonnegative, so diverges even in exact equality case. This is rigorous and uses only parent local lower facet construction; no inverse-volume upper bound needed in this divergent regime.
+
+Example: d=m=2, d1=d2=1, both β=−0.95. Then u_i=1,p_i=0,A_i=.05. For b<0, θ=−10b from the pair S={1,2}. Hence divergence already for b≤−.2, even though ordinary interior affine-degeneracy threshold is −2. Parent sufficient region b>−2κ=−.1, leaving a gap between these; no claim it is filled. Interpretation: arbitrarily fine corner-local small facets create divergent negative moments before ordinary interior degeneracy does. No external publication or acceptance claim.

@@ -64,3 +64,5 @@ Consequently for β≥0 finite iff a>−1 and b>−2, with exact asymptotic powe
 ## 7. Prior and scopes
 
 Parent credits earlier internal Dec26 BGT all faces/all β curved-products cap witnesses; Kabluchko–Temesvari–Thäle arXiv1707.02253 Theorem 2.11 exact bounded-beta single-block T-functional (Theorem 2.13 concerns beta-prime), Hoehner–Li–Roysdon–Thäle DOI10.1002/mana.202200495 sphere/general density prior. The classical affine Blaschke–Petkantschin Jacobian and inverse-distance integration are known, no novelty asserted. New result exact multiblock signed phase and moment domain for source β≥0, and negative-beta sufficient domain. Exact-source and T-functional prior searches done in parent; no matching multiblock result found, two independent source reviews and director checked; external priority remains provisional. No full β<0 signed domain, exact leading constant, or uniform moving exponent claim.
+
+Follow-up: [θ(b)≥d gives divergence even for finite N](Negative-Beta-Divergence.md), a stronger necessary condition in negative-beta instances; this does not establish sufficiency in the remaining interval.

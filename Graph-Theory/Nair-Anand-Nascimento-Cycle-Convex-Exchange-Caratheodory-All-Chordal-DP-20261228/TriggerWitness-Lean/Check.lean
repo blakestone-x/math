@@ -1,0 +1,86 @@
+import TriggerWitness
+
+#check TriggerWitness.mem_restrict
+#print axioms TriggerWitness.mem_restrict
+#check TriggerWitness.restrict_mono
+#print axioms TriggerWitness.restrict_mono
+#check TriggerWitness.restrict_union
+#print axioms TriggerWitness.restrict_union
+#check TriggerWitness.restrict_erase
+#print axioms TriggerWitness.restrict_erase
+#check TriggerWitness.restrict_erase_other
+#print axioms TriggerWitness.restrict_erase_other
+#check TriggerWitness.mem_active
+#print axioms TriggerWitness.mem_active
+#check TriggerWitness.active_mono
+#print axioms TriggerWitness.active_mono
+#check TriggerWitness.Gate_mono
+#print axioms TriggerWitness.Gate_mono
+#check TriggerWitness.resistant_is_minimal
+#print axioms TriggerWitness.resistant_is_minimal
+#check TriggerWitness.supported_of_resistant
+#print axioms TriggerWitness.supported_of_resistant
+#check TriggerWitness.supported_restrict_empty
+#print axioms TriggerWitness.supported_restrict_empty
+#check TriggerWitness.restrict_disjoint
+#print axioms TriggerWitness.restrict_disjoint
+#check TriggerWitness.local_resistant_of_resistant
+#print axioms TriggerWitness.local_resistant_of_resistant
+#check TriggerWitness.allowance_of_resistant
+#print axioms TriggerWitness.allowance_of_resistant
+#check TriggerWitness.resistant_of_local
+#print axioms TriggerWitness.resistant_of_local
+#check TriggerWitness.resistant_iff_trigger
+#print axioms TriggerWitness.resistant_iff_trigger
+#check TriggerWitness.empty_pivot_allowed
+#print axioms TriggerWitness.empty_pivot_allowed
+#check TriggerWitness.resistant_empty_iff
+#print axioms TriggerWitness.resistant_empty_iff
+#check TriggerWitness.minimal_iff_trigger
+#print axioms TriggerWitness.minimal_iff_trigger
+#check TriggerWitness.restriction_domain
+#print axioms TriggerWitness.restriction_domain
+#check TriggerWitness.domain_disjoint
+#print axioms TriggerWitness.domain_disjoint
+#check TriggerWitness.supported_eq_union
+#print axioms TriggerWitness.supported_eq_union
+#check TriggerWitness.union_card_eq_sum
+#print axioms TriggerWitness.union_card_eq_sum
+#check TriggerWitness.supported_card_eq_sum
+#print axioms TriggerWitness.supported_card_eq_sum
+#check TriggerWitness.union_supported
+#print axioms TriggerWitness.union_supported
+#check TriggerWitness.union_restrict_eq
+#print axioms TriggerWitness.union_restrict_eq
+#check TriggerWitness.union_resistant
+#print axioms TriggerWitness.union_resistant
+#check TriggerWitness.union_minimal
+#print axioms TriggerWitness.union_minimal
+#check TriggerWitness.resistant_card_upper
+#print axioms TriggerWitness.resistant_card_upper
+#check TriggerWitness.resistant_card_attained
+#print axioms TriggerWitness.resistant_card_attained
+#check TriggerWitness.singleton_active_iff
+#print axioms TriggerWitness.singleton_active_iff
+#check TriggerWitness.singleton_active_none
+#print axioms TriggerWitness.singleton_active_none
+#check TriggerWitness.singleton_active_root
+#print axioms TriggerWitness.singleton_active_root
+#check TriggerWitness.singleton_allow_unused_root
+#print axioms TriggerWitness.singleton_allow_unused_root
+#check TriggerWitness.singleton_allow_no_extra_root
+#print axioms TriggerWitness.singleton_allow_no_extra_root
+#check TriggerWitness.vertexGate_empty
+#print axioms TriggerWitness.vertexGate_empty
+#check TriggerWitness.vertex_resistant_pivot_self
+#print axioms TriggerWitness.vertex_resistant_pivot_self
+#check TriggerWitness.vertex_resistant_iff
+#print axioms TriggerWitness.vertex_resistant_iff
+#check TriggerWitness.vertex_singleton_active_empty
+#print axioms TriggerWitness.vertex_singleton_active_empty
+#check TriggerWitness.vertex_singleton_resistant_iff
+#print axioms TriggerWitness.vertex_singleton_resistant_iff
+#check TriggerWitness.block_score_threshold_iff
+#print axioms TriggerWitness.block_score_threshold_iff
+#check TriggerWitness.vertex_score_threshold_iff
+#print axioms TriggerWitness.vertex_score_threshold_iff
