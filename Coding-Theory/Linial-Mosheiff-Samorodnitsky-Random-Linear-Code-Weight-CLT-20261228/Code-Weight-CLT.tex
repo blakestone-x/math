@@ -1,0 +1,137 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\F}{\mathbb F_2}
+\title{The weak Gaussian law of random binary linear-code weight counts}
+\author{Blake Stone\\\small Independent research, with substantial AI assistance}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We address the weak-distribution and inter-weight correlation questions of Linial and Mosheiff. At every fixed admissible proportional weight and codimension, the standardized shell count of an iid binary parity-check code converges to a centered Gaussian, but its limiting variance can be strictly less than one. The variance is the central mass of an explicit arcsine distribution; neighboring same-parity shells have a nonzero limiting covariance despite exact zero finite-size covariance. A dual Fourier representation permits deletion of negligible-probability extreme dual words while retaining the central spectral mass. A matroid decomposition and radial Hellinger argument establish all fixed moments of the truncated variable. This differs from convergence of the raw high moments, whose growth was established by earlier work.
+\end{abstract}
+
+\section{Statement and prior}
+Let $K$ be an $m=m_n$ by $n$ matrix of independent uniform bits. Write $D=2^m$ and $C=\ker K$. For $i\in\{1,\ldots,n\}$ set
+\[
+ N_i=\binom ni,\quad X_i=\#\{x\in C:|x|=i\},\qquad
+ Z_i=\frac{X_i-N_i/D}{\sqrt{(N_i/D)(1-D^{-1})}}.
+\]
+Distinct nonzero binary vectors are linearly independent; their membership indicators have exact pairwise independence under this model. Consequently $\E Z_i=0$, $\E Z_i^2=1$ and distinct shells have zero covariance.
+
+Linial and Mosheiff \cite[Section 6.2]{lm} determined the behavior of many normalized moments and explicitly left the weak distribution and the correlation structure open. Samorodnitsky \cite{sam} extended their moment estimates and related them to Krawtchouk norms. Earlier exact finite moment formulas by Blinovsky--Erez--Litsyn \cite{bel} and \"Ozen \cite{ozen} are likewise prior; they do not establish this weak limit. The weak limit need not retain all raw moments; the following theorem identifies it at every fixed proportional parameter in the stated range.
+
+\begin{theorem}[Weak Gaussian law]
+Suppose $m/n\to\lambda\in(0,1)$, $i/n\to\gamma\in(0,1)$ and $\lambda<h(\gamma)$, where $h$ is binary entropy in base two. Let $\delta\in(0,1/2)$ solve $h(\delta)=1-\lambda$. Put $a=\sqrt{\gamma(1-\gamma)}$, $c=1-2\delta$, and
+\[
+ \theta=\arccos\min\{1,c/(2a)\},\qquad
+ v=1-\frac{2\theta}{\pi}=\frac2\pi\arcsin\min\{1,c/(2a)\}.
+\]
+Then $Z_i\Rightarrow N(0,v)$. The escaped fraction of the second moment is exactly $1-v$, in the sense
+\[
+ \lim_{L\to\infty}\limsup_n\E[Z_i^2{\bf1}_{|Z_i|>L}]
+ =\lim_{L\to\infty}\liminf_n\E[Z_i^2{\bf1}_{|Z_i|>L}]=1-v.
+\]
+In particular $Z_i^2$ is uniformly integrable iff
+$\lambda\ge1-h(1/2-\sqrt{\gamma(1-\gamma)})$.
+\end{theorem}
+
+\begin{theorem}[Joint shells]
+For a fixed finite collection of sequences of admissible weights, pass to any subsequence on which every pairwise offset is fixed or tends to infinity in absolute value. The joint limit is centered Gaussian with covariance $V$: diagonal $V_{jj}=v_j$, cross term zero for diverging offsets, and for a fixed offset $d$ between shells of common proportion $\gamma$,
+\[
+ V_{jk}=\frac1\pi\int_\theta^{\pi-\theta}\cos(dt)\,dt.
+\]
+For nonzero even $d$ this equals $-2\sin(d\theta)/(\pi d)$, and for odd $d$ it is zero. If the offset-dependent covariance converges on the full sequence, so does the full Gaussian vector. Both theorems hold also for uniform fixed-dimensional binary subspaces with their own exact normalization.
+\end{theorem}
+
+The prior arcsine limit for discrete orthogonal-polynomial modes \cite{ledoux} and classical matroid partition \cite{edmonds} are crucial. The additional argument is a simultaneous direct/Fourier truncation and radial decorrelation for balanced linear-relation patterns. The result is an internal mathematical audit, not external peer review or an absolute priority claim.
+
+\section{Dual representation and variance truncation}
+For $x,z\in\F^n$ put $\chi_x(z)=(-1)^{x\cdot z}$ and
+\[
+ f_i(z)=N_i^{-1/2}\sum_{|x|=i}\chi_x(z).
+\]
+Under uniform measure $\mu$ on $\F^n$, this is a real radial Krawtchouk polynomial, with $\E_\mu f_i=0$, $\E_\mu f_if_l={\bf1}_{i=l}$, and normalized Fourier transform $\widehat f_i(x)=N_i^{-1/2}{\bf1}_{|x|=i}$. Summing the character representation of membership gives exactly
+\begin{equation}
+ Z_i=(D-1)^{-1/2}\sum_{a\in\F^m\setminus\{0\}}f_i(K^\top a).       \tag{1}
+\end{equation}
+Images of any independent list of messages are independent uniform vectors; all other dependencies are their binary linear relations.
+
+Let $z(U)=1-2|U|/n$. Multiplication by $z$ in the orthonormal basis $(f_i)$ has zero diagonal and off-diagonal entries $\sqrt{(i+1)(n-i)}/n$: multiplying each weight-$i$ character by a coordinate character raises or lowers its weight by one, with the corresponding counting multiplicity. Thus for fixed powers, the diagonal Jacobi moments converge to those of $2a\cos\Theta$, $\Theta$ uniform on $[0,\pi]$, by finite nearest-neighbor path counting. For offset $d$ fixed the off-diagonal limit is the signed measure obtained by weighting with $\cos(d\Theta)$, and if the offset diverges each fixed power eventually has zero entry. Polynomial approximation on $[-1,1]$ proves these spectral measure limits. For signed measures local total variation is bounded by the geometric mean of the two diagonal masses. The diagonal limits are atomless, so integrating on intervals with moving endpoints is legitimate. This is the classical mode arcsine mechanism \cite{ledoux}, here with the off-diagonal form used for joint shells.
+
+Let $\rho_n$ be the largest atom among the finitely many measures $\E[f_i^2{\bf1}_{z\in\cdot}]$. Atomlessness gives $\rho_n\to0$. Set $\varepsilon_n=\max(\sqrt{\rho_n},1/n)$. For $W\sim{\rm Bin}(n,1/2)$ let $k_n$ be the least integer with $D\Pp(W\le k_n)\ge\varepsilon_n$. Entropy estimates and the ratio of consecutive binomial masses give
+\[
+ k_n/n\to\delta,\quad D\Pp(W\le k_n)=O(\varepsilon_n),\quad
+ D\Pp(W=k_n)\ge c_0\varepsilon_n.
+\]
+The ratios near $\delta$ are bounded away from both zero and one. The central band $B_n=\{k_n\le |U|\le n-k_n\}$ has complement probability $t_n=O(\varepsilon_n/D)$ and all its individual weight probabilities at least $c_0\varepsilon_n/D$ by unimodality. Define
+\[
+ F_i=f_i{\bf1}_{B_n}-\E f_i{\bf1}_{B_n},\qquad
+ Y_i=(D-1)^{-1/2}\sum_{a\ne0}F_i(K^\top a).
+\]
+A union bound gives absence of all extreme dual words with probability $1-O(Dt_n)\to1$, and the centering correction times $\sqrt D$ is at most $\sqrt{Dt_n}\to0$. Thus $Z-Y\to0$ in probability jointly.
+
+For any fixed finite linear combination $F=\sum_j u_jF_{i_j}$, write
+\[
+ L=\|F\|_2=O(1),\quad A=\|F\|_\infty=o(\sqrt D),
+ \quad B=\|\widehat F\|_\infty=o(D^{-1/2}).
+                                                        \tag{2}
+\]
+Indeed on the band $f_i^2\le \rho_n/\min_{B_n}\pi_n=O(D\rho_n/\varepsilon_n)=o(D)$. The Fourier change is bounded by $\sqrt{t_n}$, with zero coefficient exactly zero after centering; $N_i^{-1/2}=o(D^{-1/2})$ because $h(\gamma)>\lambda$. By the spectral calculation the covariance of $Y$ converges to $V$: integrate on $|z|\le c$ to obtain precisely the displayed cosine integrals. For $F$ with $L^2\to\sigma^2>0$, the radial probability $F^2\,d\mu/L^2$ has asymptotically no mass near $z=0$ (bound by the sum of the finitely many atomless diagonal spectral measures) and its $|z|$ is bounded away from 1 in probability by the common band. These properties are stronger than the two sup bounds alone.
+
+\section{All imbalanced rank patterns vanish}
+Expand a fixed $k$-th moment of $Y_F=(D-1)^{-1/2}\sum_{a\ne0}F(K^\top a)$. A tuple of rank $r$ has one of finitely many relation patterns, with $O_k(D^r)$ realizations. Represent it by a rank-$r$ binary column matroid. For a subset $I$ minimizing $r(I)-|I|/2$, let $J$ be its complement, $r_I=r(I)$, $r_J=r-r_I$.
+
+The restriction to $I$ contains two disjoint bases: minimality gives $|I\setminus H|\ge2(r_I-r(H))$ for every $H\subset I$, equivalently $|A'|\le2 r^*(A')$ for the dual restriction. By matroid partition \cite{edmonds} that dual partitions into two independent sets; their complementary sets contain disjoint primal bases. For the contraction to $J$, minimality gives $|H|\le2r_{\rm contr}(H)$ for every $H\subset J$, so it partitions into independent sets and its dual contains two disjoint bases.
+
+The $I$-images are sampled from the binary row space with independent uniform coordinates in any primal basis. Cauchy--Schwarz on the two disjoint bases bounds their direct absolute product expectation by $L^{2r_I} A^{|I|-2r_I}$. Conditional on these images, the $J$-images are uniform on an affine coset of the contracted row space. Fourier expansion followed by averaging permits only characters in the orthogonal relation space; the affine offset adds only unit phases. The two dual bases project that relation space bijectively onto $G^{|J|-r_J}$, where $G=\F^n$. Cauchy--Schwarz with counting measure and Parseval bounds the conditional expectation by $L^{2(|J|-r_J)} B^{2r_J-|J|}$. Thus, writing $s=|I|-2r_I\ge0$ and $t=2r_J-|J|\ge0$,
+\[
+ D^{r-k/2}\left|\E\prod_{j=1}^kF(K^\top a_j)\right|
+ \le O_k(1)(A/\sqrt D)^s(B\sqrt D)^t
+\]
+since $(t-s)/2=r-k/2$. By (2) this tends to zero unless $s=t=0$. In that balanced case $r=k/2$ and every subset has size at most twice its rank, so the original columns partition into two disjoint bases covering all positions. This establishes the reduction for all finite ranks, including affine fibers and centered loops, without any independence shortcut.
+
+\section{Balanced nonpairs: radial decorrelation}
+Order the two bases as $x=(x_1,\ldots,x_r)$ and $y=Tx$ for an invertible binary matrix $T$. A permutation $T$ is exactly an ordinary pair diagram. For every nonpermutation, we show that the expectation of $\prod_j|F(x_j)F(y_j)|$ tends to zero.
+
+Let $P$ be the product probability with each coordinate of density $F^2/L^2$ under $\mu$, and $Q=T^{-1}_*P$. Then the absolute expectation equals $L^{2r}\int\sqrt{dP\,dQ}$. Under $P$, conditional on each word's weight, its signs are a uniform permutation of a fixed list, independently across words. If $z_j=n^{-1}\sum_l(-1)^{(x_j)_l}$, the bias of an XOR of any fixed subset of the words has conditional expectation the product of their biases and conditional variance $O_r(1/n)$: for distinct coordinates of a single word, the sign-product expectation is $(nz_j^2-1)/(n-1)$, within $1/(n-1)$ of $z_j^2$. Consequently under $P$ the forward relations
+\[
+ z(y_j)\simeq\prod_{k:T_{jk}=1}z(x_k)
+\]
+hold in probability, with errors tending to zero, uniformly over possible weights. Under $Q$, with $S=T^{-1}$, the reverse relations $z(x_i)\simeq\prod_{j:S_{ij}=1}z(y_j)$ hold in probability.
+
+View $S,T$ now as ordinary integer zero-one matrices. Their integer product equals the identity modulo two. If it were exactly the identity, each row sum of $S$ would be at most one (each row of $T$ has positive row sum), hence both matrices would be permutations. Thus for a nonpermutation there is a row of the integer product with its diagonal at least one and at least two extra factors. On the bias band $\eta\le |z(x_i)|\le c_*<1$, the composed forward and backward products would force a number of absolute value at least $\eta$ to agree, up to an arbitrarily small error, with itself times factors of absolute value at most $c_*^2$. This is impossible. More explicitly if each product error is at most $\xi<\eta(1-c_*^2)/(2(1+r))$, the composed relation violates the stated gap.
+
+Let $E_n$ be the event of this bias band and the forward relations within $\xi$. Under $Q$, its probability tends to zero by the backward concentration. Under $P$ its complement has limsup bounded by $r$ times the maximal single-coordinate mass near zero, which tends to zero as $\eta\downarrow0$, since the truncated radial spectral density has the two properties noted in Section 2. Therefore
+\[
+ \int\sqrt{dP\,dQ}\le \sqrt{P(E_n)Q(E_n)}
+                    +\sqrt{P(E_n^c)Q(E_n^c)}\longrightarrow0.
+\]
+This is the essential structural step: small direct and Fourier suprema alone do not imply a Gaussian limit for general functions.
+
+\section{Moments of the truncation and escape of raw variance}
+Every nonpair pattern now vanishes. For $k=2r$ there are $(2r-1)!!$ pair partitions, each with $\prod_{j=0}^{r-1}(D-2^j)$ ways of choosing independent distinct messages for its blocks. Their expectation is $L^{2r}$. Dividing by $(D-1)^r$ gives
+\[
+ \E Y_F^{2r}\to(2r-1)!!(\sigma^2)^r,\qquad
+ \E Y_F^{2r+1}\to0,\qquad \sigma^2=\lim L^2=u^\top V u.
+\]
+If $\sigma^2=0$ use pairwise independence to get $L^2$ convergence to zero directly. Otherwise Gaussian moment determinacy gives weak normal convergence. Cram\'er--Wold and $Y-Z\to0$ in probability give the theorems' joint weak law, including singular covariance.
+
+For any linear combination, its exact raw variance is $\|u\|^2$; the truncated variance tends to $\sigma^2$ and its fourth moments are bounded. At fixed $L_0$, capped second moments $\min(Z_F^2,L_0^2)$ and $\min(Y_F^2,L_0^2)$ have asymptotically equal expectations by convergence of their difference in probability. The latter tend in the iterated limit to $\sigma^2$ by the fourth-moment bound. Hence $\E (Z_F^2-L_0^2)_+$ has iterated limit $\|u\|^2-\sigma^2$; replacing it by the raw tail changes it by at most $L_0^2\Pp(|Z_F|>L_0)=O(L_0^{-2})$ in limsup, by comparison with $Y_F$. This proves the exact escaped variance. The scalar threshold follows from central arcsine mass being one iff $1-2\delta\ge2a$.
+
+Finally, full row rank of $K$ fails with probability at most $(D-1)2^{-n}=o(1)$ by a union bound. Conditional on full rank the kernel is uniform at dimension $n-m$. Its nonzero-vector membership probability is $p=(2^{n-m}-1)/(2^n-1)$ and distinct-vector covariance is $-p(1-p)/(2^n-2)$ by exact counting. Stirling shows every shell size is $o(2^n)$, so its normalized variance agrees asymptotically and its standardized center shift tends to zero. Weak laws and bounded capped expectations transfer by conditioning in TV; the separate exact variance calculation then transfers the escape statement without transferring unbounded moments by TV. No full moment convergence for the original variables is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{lm} N. Linial, J. Mosheiff, \emph{On the weight distribution of random binary linear codes}, Random Structures Algorithms 56(1), 5--36 (2020), arXiv:1806.08392.
+\bibitem{sam} A. Samorodnitsky, \emph{Weight distribution of random linear codes and Krawchouk polynomials}, arXiv:2205.02051.
+\bibitem{ledoux} M. Ledoux, \emph{Distributions of invariant ensembles from the classical orthogonal polynomials: the discrete case}, Electron. J. Probab. 10 (2005), DOI:10.1214/EJP.v10-282.
+\bibitem{edmonds} J. Edmonds, \emph{Minimum partition of a matroid into independent subsets}, J. Res. NBS 69B, 67--72 (1965).
+\bibitem{bel} V. Blinovsky, U. Erez, S. Litsyn, \emph{Weight distribution moments of random linear/coset codes}, Designs, Codes and Cryptography (2010), DOI:10.1007/s10623-009-9356-1.
+\bibitem{ozen} I. \"Ozen, \emph{Fourth moments of the code-weights}, Communications in Algebra 51(4), 1761--1771 (2023), DOI:10.1080/00927872.2022.2143514.
+\end{thebibliography}
+\end{document}

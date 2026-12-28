@@ -2,6 +2,8 @@
 
 ## Selected independently audited mathematical milestones · 28 December 2026
 
+- [Full binary linear-code weight-distribution weak CLT](Coding-Theory/Linial-Mosheiff-Samorodnitsky-Random-Linear-Code-Weight-CLT-20261228/README.md): Linial–Mosheiff §6.2 fixed-proportional distribution and finite-shell covariance, sharp variance escape. [Manuscript](Coding-Theory/Linial-Mosheiff-Samorodnitsky-Random-Linear-Code-Weight-CLT-20261228/Code-Weight-CLT.pdf). Two independent audits, external priority provisional.
+
 - [Fixed compact Euclidean host comparison](Geometry/Brahme-Ott-Adams-Frick-Majhi-McBride-Fixed-Compact-Euclidean-GH-20261228/README.md): linear near-isometry rigidity and GH/H positive host constant, including singular sets; reach-uniform and intrinsic prior remain distinct. [Fixed smooth normed chord negative](Geometry/Brahme-Ott-Adams-Frick-Majhi-McBride-Fixed-Compact-Euclidean-GH-20261228/Smooth-Norm-Chord-Counterexample.md) shows linear comparison fails in non-Euclidean bi-Lipschitz finite-dimensional connected host.
 
 - [Maximum-weight fixed-line segment clique](Computational-Geometry/Keil-Mondal-Fixed-Arbitrary-Endpoint-Lines-Maximum-Clique-20261228/README.md): full source open case and generalization; exact finite smoke versus exhaustive subsets.

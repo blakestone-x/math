@@ -2,6 +2,8 @@
 
 ## Selected audited additions · 28 December 2026
 
+- [Linial–Mosheiff full random binary code weak CLT](Coding-Theory/Linial-Mosheiff-Samorodnitsky-Random-Linear-Code-Weight-CLT-20261228/README.md) and [five-page manuscript](Coding-Theory/Linial-Mosheiff-Samorodnitsky-Random-Linear-Code-Weight-CLT-20261228/Code-Weight-CLT.pdf). Exact escaped second moment, Gaussian variance and joint finite-shell covariance in the entire fixed-proportional source range; raw higher moments not claimed. Classical moment, arcsine and matroid priors credited.
+
 - [Every fixed compact Euclidean host: linear internal rigidity](Geometry/Brahme-Ott-Adams-Frick-Majhi-McBride-Fixed-Compact-Euclidean-GH-20261228/README.md). Exact positive GH/H constant for arbitrary fixed chord subsets, including fractal/boundary; classical ambient IAP and recent He/Brahme–Ott prior credited, no uniform bound. [Smooth norm counterexample](Geometry/Brahme-Ott-Adams-Frick-Majhi-McBride-Fixed-Compact-Euclidean-GH-20261228/Smooth-Norm-Chord-Counterexample.md) distinguishes normed chord hosts; fixed intrinsic tree prior credited.
 
 - [Keil–Mondal fixed arbitrary endpoint line clique](Computational-Geometry/Keil-Mondal-Fixed-Arbitrary-Endpoint-Lines-Maximum-Clique-20261228/README.md). Weighted exact XP algorithm even without stabbing; prior grounded results credited, reproducible finite smoke test.
