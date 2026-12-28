@@ -1,5 +1,11 @@
 # Generalized Erdős distances and the role of bridges
 
+## Restricted line intersections and three bridges · 27 December 2026
+
+[Incidence argument and application](cross-arms.md) · [Checks](check_cross_arms.py) · [Output](cross-arms-results.txt)
+
+The proposed incidence estimate imposes multiplicity caps only at the intersection and spanning plane of each counted pair, with a separate regulus bound. It keeps the lines involved in discarded pairs. Under the stated graph inputs, a three-bridge counterexample with radial second moment $O(n^2 L^{3-\epsilon})$, $L=\log(2n)$, on a positive fraction would force a positive fraction with polylogarithmic doubling. Under either additional arithmetic assumption and its dependencies this gives the sharp three-bridge bound. These are conditional implications.
+
 ## Conditional densities and a larger range of prime restrictions · 27 December 2026
 
 [Proof](density-sections.md) · [Checks](check_density_sections.py) · [Output](density-sections-results.txt)

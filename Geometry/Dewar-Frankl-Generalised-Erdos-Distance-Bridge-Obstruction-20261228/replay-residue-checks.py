@@ -7,6 +7,7 @@ import difflib
 ROOT = Path(__file__).resolve().parent
 STAR = ROOT / 'hinge-transfer' / 'star'
 CASES = [(ROOT, 'one-power'), (ROOT, 'two-powers'), (ROOT, 'packing'), (ROOT, 'sections'), (ROOT, 'removal'),
+         (ROOT, 'cross-arms'),
          (ROOT, 'density-sections'),
          (ROOT, 'block-pins'),
          (ROOT, 'angular'),
