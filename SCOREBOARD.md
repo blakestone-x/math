@@ -2,7 +2,7 @@
 
 ## Selected independently audited mathematical milestones · 28 December 2026
 
-- [2006 true-Harris spatial exhaustion and integrable equilibrium classification](Probability/Ferrari-Niederhauser-True-Harris-Harness-Spatial-Exhaustion-20261228/README.md): full rank≥3 same-coupling a.s. answer, all finite-variance centered noises; UI uniqueness scope only.
+- [2006 true-Harris spatial exhaustion and integrable equilibrium classification](Probability/Ferrari-Niederhauser-True-Harris-Harness-Spatial-Exhaustion-20261228/README.md): full rank≥3 same-coupling a.s. answer, all finite-variance centered noises; UI uniqueness scope only. [Exact moment phase for all innovation laws](Probability/Ferrari-Niederhauser-True-Harris-Harness-Spatial-Exhaustion-20261228/Exact-Innovation-Moment-Phase.md): finite moment 1+2/r iff invariant law in rank≥3, no nondegenerate invariant in lower rank, centered true-Harris exhaustion at threshold; Toom strict synchronous power law credited.
 
 - [Exact near-cutoff conductance classification](Graph-Theory/Bassan-Simon-Skerman-Spiro-Exact-Conductance-Spectrum-Near-Five-Ninths-20261228/README.md): eleven templates, five arithmetic families, unique eventual extremizer. Two mathematical audits and independent 2,568-case exact supplemental checker; finite-small spectrum open. [Four-page manuscript](Graph-Theory/Bassan-Simon-Skerman-Spiro-Exact-Conductance-Spectrum-Near-Five-Ninths-20261228/Conductance.pdf).
 
