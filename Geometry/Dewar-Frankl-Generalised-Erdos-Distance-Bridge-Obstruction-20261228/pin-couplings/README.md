@@ -10,6 +10,10 @@ $$
 $$
 This would imply the strong maximum-pin bound by averaging. For a fixed connected simple graph with $v$ vertices and $k$ bridges the target is $\gg_G n^{v-1}/L^{k/2}$ labeled length records on injective drawings. **Both unrestricted problems remain open in this work.**
 
+## Translating the coordinate lines · 28 December 2026
+
+[Moving axes](moving-axes.md) gives a proposed sharp pin sum with independently moving inactive coordinates at split prime powers. Earlier residues may determine where each line lies. Point symbols must coincide or differ on both sides modulo the prime. The proof uses bounds on active marginal atoms and an average first-digit condition for moving lines and two active coordinates. It retains the modulus and density hypotheses below. Section 6 gives an example escaping bounded coverings by the earlier common-origin masks. [Finite checks](check_moving_axes.py) · [Saved output](moving-axes-results.txt)
+
 ## Restrictions chosen by earlier split residues · 28 December 2026
 
 [Adaptive axes](adaptive-axes.md) removes the earlier restriction on when to use a point or a coordinate line through a common origin. The choices can depend on all previous symbols, in any fixed prime order. It also permits two active coordinates under a marginal atom bound and an average condition on the first digit. The method uses a reference label chosen from a cycle of six labels.
@@ -73,4 +77,4 @@ The conditional steps are subject to the specified repository arguments and inte
 
 ## Reproduction
 
-Run `python3 replay.py` in this directory. The [runner](replay.py) uses the standard library and compares all nineteen scripts with their corresponding text outputs. The tests check finite identities, examples, counts and exponent calculations. They cannot verify the full proofs, the asymptotic estimates or novelty.
+Run `python3 replay.py` in this directory. The [runner](replay.py) uses the standard library and compares all twenty scripts with their corresponding text outputs. The tests check finite identities, examples, counts and exponent calculations. They cannot verify the full proofs, the asymptotic estimates or novelty.

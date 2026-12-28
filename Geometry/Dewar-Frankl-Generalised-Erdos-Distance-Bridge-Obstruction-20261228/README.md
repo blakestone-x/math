@@ -1,5 +1,13 @@
 # Generalized Erdős distances and the role of bridges
 
+## Erdős 604, a common lattice and moving lines · 28 December 2026
+
+* On a fixed positive density in $m\le M^{1-\epsilon}$ affine images of an $M$ by $M$ grid, a pin sum $o(n^2/\sqrt{\log(2n)})$ would force one quadratic lattice on grids covering $(1-o(1))n$ sites. After normalization its [common denominator](pinned-604-additive-sets/owned-grids.md) is at most $(2m)^{O(m)}$ and the cleared square has side at most $M(2m)^{O(m)}$. See the [guide](pinned-604-additive-sets/README.md) for the step, translation, incidence and conic estimates.
+* For arbitrary planar sets, [rotations on pinned circles](pinned-604-additive-sets/effective-lines.md) give a necessary condition. If the sharp maximum pin bound fails, any set of rotations capturing a fixed positive probability supplies rational expressions of controlled complexity for every normalized point.
+* [Moving axes](pin-couplings/moving-axes.md) extends the proposed sharp estimate for correlated Gaussian squares to history-dependent translated coordinate lines, with active marginal, first-digit and point separation hypotheses. [Longer paths](pin-depth/longer-paths.md) gives the proposed coefficient of logarithmic loss for every fixed tree rooted at a leaf at intermediate lattice densities.
+
+Internal review covered the affine interpolation, sieve projections, divisor averages, simultaneous determinants and asymmetric line estimate. All 50 finite checks across the three linked guides reproduced their recorded results. These are proposals awaiting independent review. **Unrestricted strong #604 remains open.** The next issues are controlling point symbols differing on just one split side and exploiting the subgrids inside a possibly sparse quadratic square.
+
 ## Erdős 604, adaptive grids and translations · 28 December 2026
 
 * [Adaptive axes](pin-couplings/adaptive-axes.md) allows every earlier split symbol to influence later choices among points and coordinate lines through a common origin. [Split selectors](pin-couplings/split-selectors.md) handles arbitrary initial split residues that determine later widths, subject to a bound on order changes. Both give proposed sharp pin sums on the restricted Gaussian squares of the [grid guide](pin-couplings/README.md).

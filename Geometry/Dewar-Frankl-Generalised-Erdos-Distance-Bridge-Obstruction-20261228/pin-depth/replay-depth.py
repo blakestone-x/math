@@ -5,6 +5,7 @@ import sys
 
 BASE = Path(__file__).resolve().parent
 TOPICS = [
+    "longer-paths",
     "radial-quantiles",
     "critical-pins",
     "rooted-path",

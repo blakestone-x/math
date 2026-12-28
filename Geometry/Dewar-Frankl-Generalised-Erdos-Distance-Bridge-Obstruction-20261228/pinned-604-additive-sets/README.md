@@ -13,6 +13,17 @@ $$
 
 The doubling bound $K$ is fixed. There is no fixed choice of generators, lattice, field, side lengths or angles. The argument permits these to change with $n$. In particular it goes beyond the [companion result for dense subsets of fixed progressions](../beyond-bridgeless/boxes.tex). Constants may deteriorate as $K$ grows. **The unrestricted pin and graph conjectures remain open in this work.**
 
+## One quadratic lattice for many grids · 28 December 2026
+
+Consider a hypothetical sequence with $\sum_xD_x(P)=o(n^2/\sqrt L)$. Suppose $n\ge\rho mM^2$ sites are drawn from $m\le M^{1-\epsilon}$ arbitrary invertible affine images of $[M]^2$, with fixed positive $\rho,\epsilon$. The grids may overlap.
+
+* [Step heights](step-heights.md) finds a reference grid so that the normalized Gram matrix and relative step matrices for grids carrying almost all sites have rational height $(2m)^{O(1)}$. Even a subquadratic sum forces [a single quadratic coset](field-cosets.md) on almost all sites. The crossing estimate also treats different box sizes and arbitrary pins.
+* [Overlapping grids](owned-grids.md) and [Common shifts](common-shifts.md) give one similarity and a common integer denominator $Q\le(2m)^{O(m)}$ on grids carrying all but $o(n)$ points. After clearing $Q$ the coordinates in $1,\sqrt{-d}$ are integers of magnitude at most $M(2m)^{O(m)}$, with squarefree $d\le(2m)^{O(1)}$. The smaller-$m$ proof uses a sieve that accounts for first membership in a grid. The other proof averages conic counts over parallel slices.
+* [Shift heights](shift-heights.md) gives a separate height bound using logarithmically many variables. In particular if the maximum pin count fails at the sharp scale then **every site** has polynomial height in the field normalization when $\log(2m)\ll(\log n)^{1/3}(\log\log(3n))^{2/3}$. See [Common shifts §6](common-shifts.md#6-individual-denominators) for individual denominators.
+* [Recovering sites from rotations](effective-lines.md) works on any planar set. If the maximum pin count fails, any prescribed set of rotations that captures a fixed fraction of the random comparisons in §1 supplies short rational expressions for all normalized sites. This includes height bounds when the input rotations have bounded height.
+
+The resulting lattice square can still be sparse. There is no unconditional assertion that arbitrary planar sets admit this decomposition. These are research drafts open for review.
+
 ## Further results · 28 December 2026
 
 * [Affine grids](cross-grids.md) treats $m\le n^{1/3-\epsilon}$ pieces in $n^{1+o(1)}$ available sites. A subquadratic pin sum forces grids carrying almost all the points to have the same rational span of step vectors, a scalar multiple of an imaginary quadratic field.
@@ -73,10 +84,16 @@ A failure of the sharp support bound for **all injective hinges** would imply th
 
 Three internal mathematical reviews of the bounded-doubling argument and its dependencies found no fatal gap. Separate reviews covered the hinge estimates, the operator decomposition, the extension arguments and the original localization proof. The working drafts include later refinements. None of this is external peer review or formal verification. We do not assert priority.
 
-Use Python 3.10 or later with assertions enabled and no third-party modules. Run `python3 -B replay.py` in this directory to compare all ten scripts with their saved outputs, or run the commands individually.
+Use Python 3.10 or later with assertions enabled and no third-party modules. Run `python3 -B replay.py` in this directory to compare all sixteen scripts with their saved outputs, or run the commands individually.
 
 | Command | Saved output | Diagnostic |
 |---|---|---|
+| `python3 check_field_cosets.py` | [field-cosets-results.txt](field-cosets-results.txt) | Repeated cosets, arbitrary pins, different steps and both orientations |
+| `python3 check_step_heights.py` | [step-heights-results.txt](step-heights-results.txt) | Interpolation, frequency projections and rotations grouped by split valuations |
+| `python3 check_shift_heights.py` | [shift-heights-results.txt](shift-heights-results.txt) | Pin recovery, clearing rows and lifting groups to lines |
+| `python3 check_common_shifts.py` | [common-shifts-results.txt](common-shifts-results.txt) | Root counts, divisor averages, parallel slices and common minors |
+| `python3 check_owned_grids.py` | [owned-grids-results.txt](owned-grids-results.txt) | First membership, character cancellation on progression sections and simultaneous denominators |
+| `python3 check_effective_lines.py` | [effective-lines-results.txt](effective-lines-results.txt) | Asymmetric growth, collinear ratios, formal polynomials and circumcenters |
 | `python3 check_allocations.py` | [allocations-results.txt](allocations-results.txt) | Gaussian allocations, 1,920 candidates, 2,118 witness colorings and 1,129 charged minors |
 | `python3 check_boxes.py` | [boxes-results.txt](boxes-results.txt) | Seven exact algebraic examples of ranks two through four |
 | `python3 check_hinges.py` | [hinges-results.txt](hinges-results.txt) | Motion richness by two independent constructions, four choices of orientation and 72 relation checks |
