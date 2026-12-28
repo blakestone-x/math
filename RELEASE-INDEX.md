@@ -1,5 +1,9 @@
 # Chronological release index
 
+## December 28 — Local geometry of the barely-supercritical giant
+
+**[Growing-graph entire marked local limit and exact age moments](Probability/Jorritsma-Maillard-Morters-GrowingGraph-Sharp-BarelySupercritical-Rate-20261228/Giant-Local-Weak-Limit.md)** · Beyond full Conj2.6, the vanishing giant's fixed-radius neighborhoods approach an explicit harmonic critical Poisson one-spine tree, with exact root age density and all positive moments. Two cold audits of each consequence; known fixed-density/Palm and source many-to-one spine credited. Strict and superpolylog surplus regimes only.
+
 ## December 28 — Radial inverse stability, four density degrees and formal queue
 
 **[Radial AKNS inverse spectra: negative closed-range answer](Mathematical-Physics/Gobin-Grebert-Helffer-Nicoleau-Radial-AKNS-Nonclosed-Range-20261228/README.md)** · Gobin–Grébert–Helffer–Nicoleau Theorem1.2/Remark7.3 (0,2) derivative is injective by source but cannot have closed range: every finite same-parity angular family has an infinite-dimensional Hilbert–Schmidt interior restriction. Nonlinear inverse Hölder obstructions; no nonlinear uniqueness claim. Two cold audits.

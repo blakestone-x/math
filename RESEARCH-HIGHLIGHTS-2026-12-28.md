@@ -42,6 +42,8 @@ Selected high-value work, ranked by mathematical scope and the strength of the e
 
 ## Top mathematical results
 
+**[Growing-graph entire marked local limit and exact age moments](Probability/Jorritsma-Maillard-Morters-GrowingGraph-Sharp-BarelySupercritical-Rate-20261228/Giant-Local-Weak-Limit.md)** · Beyond full Conj2.6, the vanishing giant's fixed-radius neighborhoods approach an explicit harmonic critical Poisson one-spine tree, with exact root age density and all positive moments. Two cold audits of each consequence; known fixed-density/Palm and source many-to-one spine credited. Strict and superpolylog surplus regimes only.
+
 **[Radial AKNS inverse spectra: negative closed-range answer](Mathematical-Physics/Gobin-Grebert-Helffer-Nicoleau-Radial-AKNS-Nonclosed-Range-20261228/README.md)** · Gobin–Grébert–Helffer–Nicoleau Theorem1.2/Remark7.3 (0,2) derivative is injective by source but cannot have closed range: every finite same-parity angular family has an infinite-dimensional Hilbert–Schmidt interior restriction. Nonlinear inverse Hölder obstructions; no nonlinear uniqueness claim. Two cold audits.
 
 **[Four joint ordinary and Banach convergence degrees](Analysis/Leonetti-Joint-Density-Degrees-All-Metric-Spaces-20261228/Four-Ordinary-Banach-Degrees.md)** · Exact all-metric compatibility: each ordinary/Banach pair satisfies the classification, plus nested order only. Uniform deterministic irrational-rotation interval sampler and nested compact empirical families. Two cold audits; companion beyond source ordinary question.

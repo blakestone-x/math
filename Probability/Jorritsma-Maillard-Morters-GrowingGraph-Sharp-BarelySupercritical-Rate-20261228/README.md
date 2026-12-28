@@ -34,3 +34,6 @@ The technique combines log-age Toeplitz spectral asymptotics, weighted multitype
 
 
 **[Actual finite prepaid active queue and adaptive probe Lean package](PrepaidQueue-Lean/README.md)** independently replays 79 declarations and 158 axiom reports, verifying the exact finite stopping drift, overshoot, hit-proportional discovery cost, adaptive charge bound and binomial-tail domination. Infinite martingale passage, embedding, Poisson/ODE asymptotic remain prose.
+
+
+**Beyond size and susceptibility: the local geometry of the giant.** [Full marked local weak limit](Giant-Local-Weak-Limit.md) identifies the critical Poisson one-spine tree with harmonic h(x)=e^{x/2}(1+ax), explicit spine transition and tilted root distribution. [Exact log-age law and every positive moment](Giant-Age-Profile.md) gives density e^{-x/2}(1+ax)/(2+4a), and L1 convergence of all positive moments for the measure normalized by nθ. Both consequences hold in strict and superpolylog surplus regimes. Two independent cold mathematical passes each: [local energy](Audit-Local-Weak-Energy.md), [local director](Audit-Local-Weak-Director.md), [age geometry](Audit-Age-Geometry.md), [age director](Audit-Age-Director.md). Source whole-graph/many-to-one Laplace spine, classical fixed-density giant local law, harmonic/Palm prior credited; no additional named conjecture count.
