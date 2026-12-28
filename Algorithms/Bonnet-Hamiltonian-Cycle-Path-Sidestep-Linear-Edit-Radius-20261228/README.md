@@ -79,3 +79,7 @@ Confirm exact current final source Q1/Table1 and integer rounding monotonicity; 
 ## Related Question 6: robust clique factors
 
 [All fixed clique factors](All-Clique-Factors.md) extends the controlled-reservoir technique to triangle partition and every fixed clique size, proving linear total-edge-edit hardness order. Two cold audits; perfect-completeness packing gap prior credited. Not a per-vertex bound.
+
+## Question 4: simultaneous primal/dual certificate planting
+
+[All five exact optimization variants](All-Five-Optimizations.md) match the power exponents of the prior decision lower bounds; the constructive upper for max-degree metric has factor two, and total unit-budget n^(4/3) holds eventually. Not exact critical coefficients.
