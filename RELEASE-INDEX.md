@@ -23,6 +23,9 @@
 
 **[Actual Lean theorem: Saito–Tamura OCT explicit list lower](Graph-Algorithms/Saito-Tamura-ProductList-Explicit-LowerBounds-OCT-FVS-20261228/Lean-Actual-OCT-Lower/README.md)** · 84 declarations, 168 standard-or-fewer axiom reports; independent fresh kernel replay. Literal connected subcubic simple graph, deletion bipartiteness, minimum OCT=2t and arbitrary product-list length ≥r^t, no uniform f(k)N^C explicit list bound. Planarity/treewidth and FVS remain prose; no generic algorithm lower.
 
+
+**[Aldous-type spectral gaps for all classical groups on compatible splits](Mathematical-Physics/Alon-Puder-Compatible-Split-Classical-Groups-Exact-TwoParticle-Gap-20261228/README.md)** · Exact reduction of infinite-dimensional Haar O(n), U(n), compact Sp(n) dynamics to two-particle Dirichlet–multinomial finite chain for every compatible weighted tree-split system, any orientation. Stronger than laminar/disjoint support. Arbitrary crossing splits and SO-only not claimed. Radon/known KMP priors credited; two independent cold audits.
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.

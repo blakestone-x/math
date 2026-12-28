@@ -1,6 +1,17 @@
 # One hundred and seventy-six research programs worth reading first
 
 
+
+## Current priority-ranked additions, 28 December (23:37 UTC)
+
+1. [Classical compact-group spectral gaps on compatible splits](Mathematical-Physics/Alon-Puder-Compatible-Split-Classical-Groups-Exact-TwoParticle-Gap-20261228/README.md): exact low-dimensional Markov chain for weighted O(n), U(n), Sp(n) Haar block dynamics on tree split systems; restricted source conjecture, all crossing supports remain open.
+2. [Godbersen all-dimensional equality and unrestricted endpoint classification](Geometry/Artstein-Avidan-Chor-Ostrover-ThreeBody-Godbersen-Equality-AllDimensions-20261228/README.md): exact geometric criterion for all orders; equality iff positive homothetic simplices at the endpoints, arbitrary convex bodies. Middle explicit classification open; [eight-page PDF](Geometry/Artstein-Avidan-Chor-Ostrover-ThreeBody-Godbersen-Equality-AllDimensions-20261228/manuscript.pdf).
+3. [KVZ 2017 Problem 7.1](Probability/Kabluchko-Vysotsky-Zaporozhets-Problem7-1-Exact-Lattice-Walk-Bridge-Absorption-20261228/README.md): constructive exact coefficient formulas and fixed-dimensional polynomial algorithms for walk/bridge and interior; not elementary closed form. [Eight-page paper and checker](Probability/Kabluchko-Vysotsky-Zaporozhets-Problem7-1-Exact-Lattice-Walk-Bridge-Absorption-20261228/manuscript.pdf).
+4. [Sharp cone-survival moment obstruction](Probability/Hoang-Raschel-He-VanishingDrift-Wedge-Moment-Lower-Obstruction-20261228/README.md): every q<p moment insufficient for universal wedge survival coefficient even with smooth exact-covariance laws; endpoint UI p open. Builds directly on He and own prior work.
+5. [Actual Lean OCT product list lower bound](Graph-Algorithms/Saito-Tamura-ProductList-Explicit-LowerBounds-OCT-FVS-20261228/Lean-Actual-OCT-Lower/README.md): 84 declarations, 168 independent kernel reports, literal connected subcubic graph and exact list lower; planarity/treewidth prose. No generic decision lower.
+
+All proofs internally checked; novelty remains provisional and peer review separate.
+
 ## Current priority-ranked additions, 28 December (21:55 UTC)
 
 This new ranked shortlist supplements, rather than renumbers, the older detailed ranking below. Internal mathematical checks are not peer review; all first-priority claims remain provisional.
