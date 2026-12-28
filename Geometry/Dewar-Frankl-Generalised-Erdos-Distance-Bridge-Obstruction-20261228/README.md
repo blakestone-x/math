@@ -1,5 +1,13 @@
 # Generalized Erdős distances and the role of bridges
 
+## Erdős 604, arbitrary point symbols and three collinear pins · 28 December 2026
+
+* [Free point symbols](pin-couplings/free-points.md) proposes the sharp pin sum at fixed positive density in a Gaussian square restricted by $Q\le m^{1-\epsilon}$. At each split prime power $p^k$ a history can designate each coordinate separately as having bounded support or maximum atom at most $Cp^{1/100-k}$. No separation or first-digit hypothesis is assumed. The proof uses extra digits of two fixed inputs and a spacing bound. [First digits](pin-couplings/unbalanced-axes.md) gives a different argument for separated point symbols.
+* For arbitrary planar sets, [three pins](pinned-604-additive-sets/unit-angles.md) constrains any failure of the sharp estimate. A typical triple sampled on a consecutive chord shares more than any fixed multiple of $\log n$ consecutive chords with high probability. Their rotations generate a group whose rank exceeds the transcendence degree of its field by $\gg\log\log(3n)$.
+* [Mixed branches](pin-depth/mixed-branches.md) proposes a matching formula for the leading logarithmic loss at a prescribed root for every fixed connected graph on subsets of an $N$-site square when $1\le\log(N/n)=o(W\log W)$, $W=\log\log N$. For trees the sizes of the branches at the root suffice.
+
+Internal review covered the lift and spacing estimates, the exceptional scales, the unit equation, the crossing count and the conditional Fourier estimate. All 54 finite checks in the three guides reproduced their saved output. These are proof candidates. **Unrestricted strong #604 remains open.** The next questions are how to treat intermediate marginal widths that depend on past symbols and how the common chords at different triples constrain one another.
+
 ## Erdős 604, a common lattice and moving lines · 28 December 2026
 
 * On a fixed positive density in $m\le M^{1-\epsilon}$ affine images of an $M$ by $M$ grid, a pin sum $o(n^2/\sqrt{\log(2n)})$ would force one quadratic lattice on grids covering $(1-o(1))n$ sites. After normalization its [common denominator](pinned-604-additive-sets/owned-grids.md) is at most $(2m)^{O(m)}$ and the cleared square has side at most $M(2m)^{O(m)}$. See the [guide](pinned-604-additive-sets/README.md) for the step, translation, incidence and conic estimates.

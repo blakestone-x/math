@@ -8,6 +8,7 @@ For $n$ points, let $D_x$ count positive distances from $x$ to the others and pu
 
 | Note | Main conclusion | Scope |
 | --- | --- | --- |
+| [Mixed branches](mixed-branches.md) | Proposes a matching formula for the leading logarithmic loss of every fixed connected graph. For trees only branch sizes at the chosen root enter. This closes the gap in the longer-path example below. | Prescribed root in an $N$-site lattice square, $W=\log\log N$, $1\le T=\log(N/n)=o(W\log W)$. |
 | [Longer paths](longer-paths.md) | For fixed trees rooted at a leaf with $t+1$ edges the proposed coefficient reaches $t(2^{1/t}-1/2)$ when $T/W\ge J(2^{1/t})$. The proof treats all downstream vertices under one translation. | Prescribed root in a lattice square, $W=\log\log N$, $1\le T=o(W\log W)$. See (2)–(3) for graphs with several branches and §6 for a gap. |
 | [Intermediate densities for a two-edge path](radial-quantiles.md#paths-of-two-edges) | The proposed coefficient of $W=\log\log N$ in the worst logarithmic loss reaches $3/2$ at $T/W=2\log 2-1$ and stays there. | Prescribed endpoint and $1\le T=o(W\log W)$, where $T=\log(N/n)$. See (19) for several paths and additional leaves. |
 | [Radius quantiles](radial-quantiles.md) | Estimates the minimum number of distances at a prescribed grid site up to bounded factors through $T=O(\log\log N)$ and gives the leading logarithmic loss at larger budgets. The graph expansion has bounded error at fixed density. | Here $N$ is the number of available square sites, $T=\log(N/n)$, and the first range starts at $T=1$ or any fixed density strictly between zero and one. Intermediate graph bounds can differ. |
@@ -30,4 +31,4 @@ The separate [single transition condition](../pin-couplings/support.md) pursues 
 
 ## Reproduce the checks
 
-Run `python3 -I replay-depth.py` from this directory. It executes the fourteen standard-library scripts in separate processes and compares stdout against the recorded files. Each note links to its own script and output. These finite computations check identities, small cases and parameter inequalities. They cannot establish uniform estimates as the point count grows.
+Run `python3 -I replay-depth.py` from this directory. It executes the fifteen standard-library scripts in separate processes and compares stdout against the recorded files. Each note links to its own script and output. These finite computations check identities, small cases and parameter inequalities. They cannot establish uniform estimates as the point count grows.

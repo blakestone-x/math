@@ -5,6 +5,8 @@ import sys
 
 BASE = Path(__file__).resolve().parent
 TOPICS = [
+    "free-points",
+    "unbalanced-axes",
     "moving-axes",
     "adaptive-axes",
     "split-selectors",

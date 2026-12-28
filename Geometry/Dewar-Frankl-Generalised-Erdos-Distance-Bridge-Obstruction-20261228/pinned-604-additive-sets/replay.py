@@ -7,7 +7,7 @@ import sys
 
 
 BASE = Path(__file__).resolve().parent
-TOPICS = ("allocations", "boxes", "hinges", "profiles", "arcs", "chord-triangles", "cross-grids",
+TOPICS = ("allocations", "boxes", "hinges", "profiles", "arcs", "unit-angles", "chord-triangles", "cross-grids",
           "owned-grids", "common-shifts", "effective-lines", "field-cosets",
           "step-heights", "shift-heights",
           "shift-incidences", "row-denominators", "cycles")

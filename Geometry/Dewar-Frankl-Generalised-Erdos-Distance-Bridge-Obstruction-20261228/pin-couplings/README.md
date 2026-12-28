@@ -10,6 +10,13 @@ $$
 $$
 This would imply the strong maximum-pin bound by averaging. For a fixed connected simple graph with $v$ vertices and $k$ bridges the target is $\gg_G n^{v-1}/L^{k/2}$ labeled length records on injective drawings. **Both unrestricted problems remain open in this work.**
 
+## Arbitrary point symbols and mixtures of lines · 28 December 2026
+
+[Free point symbols](free-points.md) gives a proposed sharp pin sum for positive density on Gaussian squares with $Q\le m^{1-\epsilon}$. After any history, each split coordinate modulo $p^k$ can have bounded support or maximum atom at most $Cp^{1/100-k}$. There is no restriction on their coupling. The two coordinates can switch roles or both use the same alternative. The proof works in any fixed order of the split primes, after revealing the nonsplit residue. In particular neither first-digit uniformity nor separation on two sides is required. Intermediate marginal sizes still pose a problem.
+
+* [Two-label estimate](free-points.md#8-four-bounds-on-the-same-bin) · [Checks](check_free_points.py) · [Output](free-points-results.txt). Even after fixing two labels, an output with bounded support can prescribe extra digits. The spacing argument then uses both known lists of primes.
+* [First digits](unbalanced-axes.md) · [Checks](check_unbalanced_axes.py) · [Output](unbalanced-axes-results.txt). An alternative proof for separated deterministic points and single lines uses three estimates fixing just one label each and counts a fraction of the comparisons.
+
 ## Translating the coordinate lines · 28 December 2026
 
 [Moving axes](moving-axes.md) gives a proposed sharp pin sum with independently moving inactive coordinates at split prime powers. Earlier residues may determine where each line lies. Point symbols must coincide or differ on both sides modulo the prime. The proof uses bounds on active marginal atoms and an average first-digit condition for moving lines and two active coordinates. It retains the modulus and density hypotheses below. Section 6 gives an example escaping bounded coverings by the earlier common-origin masks. [Finite checks](check_moving_axes.py) · [Saved output](moving-axes-results.txt)
@@ -77,4 +84,4 @@ The conditional steps are subject to the specified repository arguments and inte
 
 ## Reproduction
 
-Run `python3 replay.py` in this directory. The [runner](replay.py) uses the standard library and compares all twenty scripts with their corresponding text outputs. The tests check finite identities, examples, counts and exponent calculations. They cannot verify the full proofs, the asymptotic estimates or novelty.
+Run `python3 replay.py` in this directory. The [runner](replay.py) uses the standard library and compares all twenty-two scripts with their corresponding text outputs. The tests check finite identities, examples, counts and exponent calculations. They cannot verify the full proofs, the asymptotic estimates or novelty.
