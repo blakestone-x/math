@@ -101,3 +101,5 @@ The WRS live paper and PDF page registries returned no matches by source ID 1808
 - [Arbitrary irregular regularly varying target weights, exact threshold, speed and frozen exponential clock](General-RV-Targets.md)
 
 - [Borderline and nonsummable targets, all positive decay indices, marginal clock and MGF threshold](Borderline-And-Nonsummable-Targets.md)
+
+- [Unified frozen clocks at all macroscopic levels: diffusion versus exponential initiation, exact joint laws](All-Macroscopic-Levels-Clock.md)
