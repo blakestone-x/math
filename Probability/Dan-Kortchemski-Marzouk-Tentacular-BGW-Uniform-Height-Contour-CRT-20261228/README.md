@@ -69,3 +69,7 @@ The normalized height, diameter and any bounded-degree polynomial distance or in
 
 ## 6. Scope and robustness
 The positivity of μ(2) is essential to the specific nearly binary argument; no claim is made about residue classes when the least allowed branching degree exceeds 2. The theorem allows arbitrarily slowly diverging k (even log-log n), unlike naive union over n vertices; only O(k) slot paths are used. The second moment of the original offspring law is not assumed. All high-degree control is from a small-parameter analytic tilt, not unproved regularity. The Gromov–Hausdorff–Prokhorov convergence includes uniform mass over all original unary and non-unary vertices, not just uniform skeleton measure, because of the Dirichlet–multinomial time comparison.
+
+## All offspring supports, including absent binary branching
+
+[General admissible-support theorem](All-Offspring-Supports.md) handles any positive branching excess minimum h, gives the exact lattice feasibility condition and verifies uniform height/contour plus moments even on rare admissible residue classes. Two independent cold audits and director reconstruction passed. Prior sampled-tree and GHP theory remains credited.
