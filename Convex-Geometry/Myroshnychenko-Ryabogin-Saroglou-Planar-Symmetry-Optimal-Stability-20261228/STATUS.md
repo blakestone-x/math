@@ -1,0 +1,3 @@
+# Evidence and scope
+
+Two independent cold mathematical/source audits passed. Source MRS arXiv:2609.27192v1 already proves the variable q≥4 rigidity and cubic example; the current theorem gives exact circle spectrum, sharp inverse half-derivative/convex stability and fixed q=3 plus analytic variable-q classification. Arbitrary nonsmooth variable q≥3 not claimed by this packet. Exact sharp 4/(n+4) for forbidden Fourier-mode RMS data, not asserted sharp for RMS full projection distance. Classical harmonic techniques and related Cinna Davis higher-projection prior credited. Historical priority and external peer review remain provisional.
