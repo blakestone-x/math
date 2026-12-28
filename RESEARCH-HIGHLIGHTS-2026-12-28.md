@@ -10,6 +10,8 @@ Selected high-value work, ranked by mathematical scope and the strength of the e
 
 **[Tree recurrence: exact obstruction to radial cutset criteria](Probability/Baumler-Carleson-Tree-Recurrence-Depth-Only-Cutset-Obstruction-20261228/README.md)** · No universal depth-only family, even at fixed degree D≥3; explicit degree-three witness and exact capacity regularization. Carleson 1957 classical obstruction credited; prior-derived with distinct elementary and fixed-degree extension, dual internal audits. [Two-pass shuffle spectrum](Computer-Science/Juge-Vialette-Global-Shuffle-Decomposition-Fixed-Alphabet-Complexity-20261228/Two-Pass-Shuffle-Spectrum.md): exact all multiplicities, dual audits, restricted structural companion.
 
+**[Mirror rerouting on surfaces: negative answer for all fixed orientable genera](Computational-Geometry/Brand-Felsner-Rerouting-Curves-Mirror-Genus-Separator-20261228/README.md)** · Explicit planar 4-connected triangulations cannot be mirrored even on a torus; genus necessary Ω(grid width), via a facial-defect separator argument. Full source OP2 negative, dual internal audits, priority provisional.
+
 ## Top mathematical results
 
 | Rank | Result | What is new in this packet | Evidence and limits |

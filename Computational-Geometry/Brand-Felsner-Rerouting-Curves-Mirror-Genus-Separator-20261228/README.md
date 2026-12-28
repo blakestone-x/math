@@ -1,0 +1,5 @@
+# A genus obstruction to rerouting a planar graph into its mirror
+
+Negative answer to [Brand et al., ESA 2026, Open Problem 2](https://doi.org/10.4230/LIPIcs.ESA.2026.28), in its fixed-vertex single-edge rerouting model. For each fixed orientable surface genus g≥1, explicit 4-connected planar triangulations have two mirror-image interior embeddings (same labeled positions) which cannot be reconfigured, even allowing intermediate edges anywhere on the surface. For a subdivided octahedral graph containing an l×l grid, any such mirroring requires genus g≥(l−2)/48. The proof is a topological separator argument: only O(g) vertices can be defective in an intermediate rotation system, leaving a large coherent-sign grid component. It does not assume cellular intermediate embeddings.
+
+[Full proof](Proof.md) · [Independent prior/source audit](Audit-Prior.md) · [Independent director audit](Audit-Director.md). Both internal mathematical audits passed. Historical priority provisional; source same-rotation positive results and different general negative gadget explicitly credited. No nonorientable/forest or complexity claim, nor external peer review or Lean claim.
