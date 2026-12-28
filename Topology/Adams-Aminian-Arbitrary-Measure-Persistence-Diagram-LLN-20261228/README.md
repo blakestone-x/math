@@ -118,3 +118,6 @@ Finally deterministic full moment bound uniformly for all n (integrate (3) from 
 ## Scope
 
 Full vague law for arbitrary compact μ in both ambient filtrations and all degrees, strong planar ambient Čech total-persistence theorem for all 0<p<2. Source Conj4.3 planar ambient entirely covered (H0 prior; H1 new scoped candidate), higher dimensions and Rips total persistence not established. No statement about arbitrary μ empirical barcode-count normalized law including diagonal, which prior internal Dec25 disproves in R4. Proof is prose, internally independently audited; external peer review pending.
+
+
+[Full empirical lifetime CDF for arbitrary compact AC laws](Vietoris-Rips-H1-Empirical-Lifetime-CDF.md): weak finite-measure limit, universal bar count and continuous lifetime marginal, completing the degree-one Rips versions of Conjectures 6.1–6.2. Classical RNG and prior vague law credited. No claim for singular unweighted laws or higher Rips degrees.

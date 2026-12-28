@@ -92,3 +92,6 @@ Finite by compact support and p<d. As scaled lifetimes multiplied by n^(1/d), th
 ## Conclusion
 
 Full degree-one Rips case of source's total-persistence scaling, arbitrary compact measure and all subcritical powers. Explicit geometry of disjoint central RNG tubes supplies missing high-birth control and is also independent proximity-graph length estimate. Prior generic RNG size/birth correspondence and homogeneous/regular-density limit laws fully credited. Distinct from ambient Čech case; no higher Rips q, no first claim of Goff's fixed-scale result, no external acceptance or publication. Independent audits required.
+
+
+[Full empirical lifetime CDF for arbitrary compact AC laws](Vietoris-Rips-H1-Empirical-Lifetime-CDF.md): weak finite-measure limit, universal bar count and continuous lifetime marginal, completing the degree-one Rips versions of Conjectures 6.1–6.2. Classical RNG and prior vague law credited. No claim for singular unweighted laws or higher Rips degrees.
