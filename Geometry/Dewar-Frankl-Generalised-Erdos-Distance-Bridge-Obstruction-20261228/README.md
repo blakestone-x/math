@@ -29,9 +29,11 @@ The proposed incidence estimate imposes multiplicity caps only at the intersecti
 
 For the Gaussian square with modulus $Q\le m^{1-\epsilon}$ we propose the sharp pinned estimate on every fixed positive fraction of the permitted sites, under an arbitrary joint residue restriction in each independent block. A sufficiently small tail of $\sum p^{-1/3}$ over split primes per block suffices. In particular each block can have $O(R^\gamma)$ split primes up to $R$ for any fixed $\gamma<1/3$. This improves the earlier $1/6$ threshold per block and $1/4$ threshold for a single joint mask. The proof uses stability in one local field, conditional ranks and a common random shift. The arbitrary planar problem remains open in this work.
 
-## Pinned distances at prime powers · 27 December 2026
+## Sharp unequal-endpoint count and dependent grid restrictions · 27 December 2026
 
-The [four notes and reproducible checks](pin-depth/README.md) give a joint entropy obstruction for sparse Gaussian squares, a dependent congruence criterion allowing tiny transition probabilities, an extension to occasional leading-digit predictions and conditional translation tests for graphs with three bridges. The notes separate the direct grid arguments from the applications requiring external preprints. The unrestricted pinned and graph problems remain open in this project.
+[Unequal endpoints](pin-depth/unequal-endpoints.md) gives a proposed sharp $O(m\log(2m))$ lattice bound with a matching construction and a direct rooted graph argument for $m\le n^{1-\delta}$. [Block entropy](pin-depth/block-entropy.md) gives a growing gain for each bridge on the squares of §7, including an example with every proper local digit projection uniform and matching log energy deficit bounds. [Projection sizes](pin-depth/profile-cover.md) removes the two extra alternatives A and B from the earlier transition-law test.
+
+The [seven notes and reproducible checks](pin-depth/README.md) also cover joint entropy, occasional leading-digit predictions and conditional translation tests for graphs with three bridges. The unrestricted pinned and graph problems remain open in this project.
 
 ## Unions of small-doubling sets · 27 December 2026
 
