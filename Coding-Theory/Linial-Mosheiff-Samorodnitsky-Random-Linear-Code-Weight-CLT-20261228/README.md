@@ -159,3 +159,8 @@ Important independent audit checkpoints: (i) exact MacWilliams sum for iid parit
 ## Affine cosets and single-code empirical law
 
 [Affine-syndrome companion](Affine-Cosets-Quenched-Empirical-Law.md) gives the exact marked projective CLT for arbitrary finite deterministic syndrome lists over any fixed finite field, including dependent nonproportional lists. Distinct projective syndrome classes yield independent Gaussian blocks. For one typical sampled code, the empirical distribution of shell counts across all its actual cosets converges to the same deterministic Gaussian, in probability against every continuous polynomial-growth function and every fixed finite Wasserstein order. The common truncation event transfers all empirical moments, despite divergence of some annealed raw moments. Prior finite coset joint moments and fixed-code single-word law credited. This is not simultaneous Gaussian process convergence across exponentially many labels or an individual worst-case coset bound.
+
+
+## Rate and mean boundaries, mixed Poisson–Gaussian law
+
+[All-rate companion](All-Rate-Mean-Boundaries-Poisson-Gaussian.md) extends every fixed interior shell proportion to all rates between zero and one and arbitrary slow divergent means, including the entropy equality. Finite-mean projective counts have joint independent Poisson limits, and the Gaussian-normalized diverging-mean shells are asymptotically independent of these rare counts. The conditional annihilator argument supplies the new mixed independence. Prior marked low-weight point process and minimum-distance results explicitly credited; not a first low-tail Poisson law or affine boundary extension.
