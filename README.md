@@ -176,6 +176,8 @@ A ranked guide to high-value results across the program. **Lean-checked** means 
 
 These entries are selected for mathematical substance and reusable methods, not commit count. [Detailed December 27 research catalog](RESEARCH-HIGHLIGHTS-2026-12-27.md).
 
+**[Erdős 604, arbitrary translates of one square · 28 December 2026](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/pinned-604-additive-sets/translated-squares.md)** — Proposed sharp pin sum for $n\ge\delta mM^2$ sites in $m\le M^{1-\epsilon}$ translated integer squares of side $M$. Real shifts and overlaps are allowed. The range widens to $m\le M^{2-\epsilon}$ for shifts of polynomial rational height after translation. The general planar question remains open.
+
 **[Erdős 604, every correlated grid pattern · 28 December 2026](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/pin-couplings/all-powers.md)** — Proposed sharp pin sum for arbitrary nonempty Gaussian residue patterns modulo $Q\le m^{1-\epsilon}$, at fixed positive density on allowed sites in the square of side $m$. [Cell scores](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/pin-couplings/cell-scores.md) remove the split exponent condition. The unrestricted planar question remains open.
 
 **[Erdős 604, sparse powers · 28 December 2026](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/pin-couplings/sparse-powers.md)** — The proposed sharp pin sum for arbitrary correlated grid masks extends to unbounded powers at split primes with bounded sum of $p^{-1/40}$. The density and modulus size assumptions remain.

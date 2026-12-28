@@ -10,6 +10,10 @@ $$
 $$
 This would imply the strong maximum-pin bound by averaging. For a fixed connected simple graph with $v$ vertices and $k$ bridges the target is $\gg_G n^{v-1}/L^{k/2}$ labeled length records on injective drawings. **Both unrestricted problems remain open in this work.**
 
+## Beyond a common modulus · 28 December 2026
+
+[Translated squares](../pinned-604-additive-sets/translated-squares.md) applies the grid argument to positive density in $m\le M^{1-\epsilon}$ arbitrary real translates of $[M]^2$, allowing repeated residues and overlapping squares. It gives a wider range $m\le M^{2-\epsilon}$ with polynomial bounds on the individual rational heights of the shifts. The earlier common-denominator requirements below refer to the periodic model.
+
 ## Every modulus and every pattern in the periodic model · 28 December 2026
 
 [All powers](all-powers.md) proposes the sharp pin sum for **any** nonempty set of Gaussian residues modulo $Q\le m^{1-\epsilon}$. Take any fixed positive density among the sites of $[0,m)^2$ allowed by those residues. The implied constant depends only on the density and $\epsilon$. This supersedes the restrictions on the local laws and exponents in the earlier grid notes below.

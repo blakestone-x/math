@@ -13,6 +13,12 @@ $$
 
 The doubling bound $K$ is fixed. There is no fixed choice of generators, lattice, field, side lengths or angles. The argument permits these to change with $n$. In particular it goes beyond the [companion result for dense subsets of fixed progressions](../beyond-bridgeless/boxes.tex). Constants may deteriorate as $K$ grows. **The unrestricted pin and graph conjectures remain open in this work.**
 
+## Arbitrary translates of one square · 28 December 2026
+
+[Translated squares](translated-squares.md) proposes the sharp sum for any $m\le M^{1-\epsilon}$ translates of $[M]^2$ with $n\ge\delta mM^2$ distinct sites in the union. The shifts can be real and the squares can overlap. If after one translation the shifts are rational of height at most $M^A$, the [wider range](translated-squares.md#polynomial-individual-heights) is $m\le M^{2-\epsilon}$. Here $\delta,\epsilon,A$ are fixed.
+
+[Shift heights](shift-heights.md) reduces the first case to individual rational shifts of log height $O((\log M)^3)$. The new argument uses [all powers](../pin-couplings/all-powers.md) with the actual multiplicities of the residue classes. It counts rotations separately for each pin and ordered pair of pieces, so no polynomial common denominator is required. Arbitrary changes of the step lattice remain a further question.
+
 ## Reusing sampled reflection axes · 28 December 2026
 
 [Sampled axes](sampled-axes.md) proposes the sharp maximum-pin bound for any planar set with coordinate transcendence degree or linearized nullity $\gg n^{1/3}/\sqrt{\log(2n)}$. In the [previous rank argument](pin-rank.md), the extra logarithmic factor came from sampling new witnesses in each round. Here the same samples can be used throughout. Overlapping lists of axes give many reflected images directly. Sparse overlap allows counting short cycles to find large connected components.
@@ -100,10 +106,11 @@ A failure of the sharp support bound for **all injective hinges** would imply th
 
 Three internal mathematical reviews of the bounded-doubling argument and its dependencies found no fatal gap. Separate reviews covered the hinge estimates, the operator decomposition, the extension arguments and the original localization proof. The working drafts include later refinements. None of this is external peer review or formal verification. We do not assert priority.
 
-Use Python 3.10 or later with assertions enabled and no third-party modules. Run `python3 -B replay.py` in this directory to compare all twenty scripts with their saved outputs, or run the commands individually.
+Use Python 3.10 or later with assertions enabled and no third-party modules. Run `python3 -B replay.py` in this directory to compare all twenty-one scripts with their saved outputs, or run the commands individually.
 
 | Command | Saved output | Diagnostic |
 |---|---|---|
+| `python3 check_translated_squares.py` | [translated-squares-results.txt](translated-squares-results.txt) | Rotations, orders on both sides and repeated residue labels |
 | `python3 check_sampled_axes.py` | [sampled-axes-results.txt](sampled-axes-results.txt) | Repeated axes, witness dependence, first reuse and growth of components |
 | `python3 check_pin_rank.py` | [pin-rank-results.txt](pin-rank-results.txt) | Matrix scaling, linearized reflection, sampling and collision deletion |
 | `python3 check_seed_pins.py` | [seed-pins-results.txt](seed-pins-results.txt) | Bisector recovery, linearized equalities and sign sampling |

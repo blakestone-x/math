@@ -1,5 +1,11 @@
 # Generalized Erdős distances and the role of bridges
 
+## Erdős 604, arbitrary translates of one square · 28 December 2026
+
+[Translated squares](pinned-604-additive-sets/translated-squares.md) proposes the sharp sum $\sum_xD_x(P)\gg_{\epsilon,\delta}n^2/\sqrt{\log(2n)}$ when $n\ge\delta mM^2$ sites are drawn from $m\le M^{1-\epsilon}$ arbitrary translates of $[M]^2$. The shifts are real and the squares may overlap. For rational shifts of individual height at most $M^A$ after translation, the proof allows $m\le M^{2-\epsilon}$ with constants also depending on $A$.
+
+This uses [All powers](pin-couplings/all-powers.md) without needing a polynomial common denominator for the shifts. The [new checks](pinned-604-additive-sets/check_translated_squares.py) examine how rotations and repeated labels are counted. **The unrestricted planar question remains open**, including models with varying step lattices.
+
 ## Erdős 604, arbitrary correlated grids · 28 December 2026
 
 [All powers](pin-couplings/all-powers.md) proposes $\sum_xD_x(P)\gg_{\epsilon,\delta} n^2/\sqrt{\log(2n)}$ for every nonempty Gaussian residue pattern modulo $Q\le m^{1-\epsilon}$ and density at least $\delta$ on the permitted sites of the square of side $m$. This removes the restrictions on prime powers and transitions. [Cell scores](pin-couplings/cell-scores.md) control tests at arbitrary depths. A separate [averaging argument](pin-couplings/all-powers.md#6-when-the-pin-bound-is-truncated) controls arbitrarily many orders of agreement.
