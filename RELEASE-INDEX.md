@@ -41,6 +41,9 @@
 
 **[All finite-activity Lévy laws admit natural-filtration regenerative Brownian embedding](Probability/Vidmar-Warren-Finite-Activity-Natural-Regenerative-Brownian-Embedding-20261228/README.md)** · Vidmar–Warren §1 solved for finite-jump-activity targets, arbitrary drift and jump law, optional killing. Clock restart generates marks from the Brownian path itself and satisfies full regenerative identity, no external randomness. Infinite-activity classification open. Khoshnevisan compensated embedding and classical embedding tools credited; two cold audits.
 
+
+**[Eulerian Cartesian complete-graph arborescence extrema](Graph-Theory/Gilman-Cartesian-Complete-Graphs-Arborescence-Extrema-20261228/README.md)** · Gilman unrestricted aspect growth: log extremal ratio Θ(min(m,n)) and sharp leading logarithmic constants log cosh1 and 1/2 throughout min=o(max), both parity families. Exact balanced-aspect constants and multiplicative counts open. Two cold audits; classical Pfaffian prior credited.
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
