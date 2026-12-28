@@ -2,6 +2,8 @@
 
 ## Selected independently audited mathematical milestones · 28 December 2026
 
+- [Calendar-time cumulative records](Probability/Alcalde-Gouet-Lafuente-Lopez-Sanz-Calendar-Record-Sums-20261228/README.md): sharp Fréchet functional law, record-sum tail and non-Fréchet limits; distinct from prior fixed-rank problem.
+
 - [Symbolic algebraic spiky rank](Complexity-Theory/Hambardzumyan-Myasnikov-Riazanov-Shirley-Shraibman-SpikyRank-Algebraic-20261228/README.md): linear lower bound, fixed-degree near-half threshold and sparse radical exact half threshold; scoped model only.
 
 - [Continuum Young-matrix shape classification](Random-Matrices/Bisi-Cunden-Hartarsky-Wagner-Continuum-Young-Shapes-20261228/README.md): exact inverse invariant, now [all probability parameters and global Stieltjes law](Random-Matrices/Bisi-Cunden-Hartarsky-Wagner-Continuum-Young-Shapes-20261228/Unbounded-Local-L1-Global-Stieltjes.md) for thin-tail local limits; prior bounded graphon LSD credited.
