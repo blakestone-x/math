@@ -95,3 +95,6 @@ Full degree-one Rips case of source's total-persistence scaling, arbitrary compa
 
 
 [Full empirical lifetime CDF for arbitrary compact AC laws](Vietoris-Rips-H1-Empirical-Lifetime-CDF.md): weak finite-measure limit, universal bar count and continuous lifetime marginal, completing the degree-one Rips versions of Conjectures 6.1–6.2. Classical RNG and prior vague law credited. No claim for singular unweighted laws or higher Rips degrees.
+
+
+[High-degree Vietoris–Rips counterexamples](Vietoris-Rips-High-Degree-Counterexamples.md): robust long-lived matching joins and induced-matchings give one compact AC law with divergent normalized total persistence in every h≥3, h<d, in d≥4, and additionally H2 for d≥9. This refutes the literal universal scaling conjecture for Rips itself, consistent with the positive H1 theorem. Goff's static Betti constructions fully credited; no bounded-density or remaining low-dimensional H2 claim.
