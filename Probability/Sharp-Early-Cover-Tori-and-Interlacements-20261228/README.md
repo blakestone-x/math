@@ -1,6 +1,8 @@
 # Early coverage on discrete tori and by random interlacements
 
-**28 December 2026 · Proof proposals · Independent review pending**
+**28 December 2026 · RI portions independently mathematically audited; external review pending**
+
+**Independent RI review update (28 December):** [two separate cold mathematical audits passed](Independent-RI-Status.md) the random-interlacement moving-window and conditional occupation-profile portions (Theorems 2 and 8), pinned to the original source commit. Prior search found no exact overlap; external priority and peer review remain provisional. The broader torus/linear-rate parts have a first internal mathematical review only.
 
 [Read the paper](Tori-and-interlacements.pdf) · [Editable source](Tori-and-interlacements.tex) · [Proof review and prior work](Audit.md) · [Reproduce finite checks](verify.sh)
 

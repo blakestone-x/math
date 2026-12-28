@@ -75,7 +75,7 @@ Selected high-value work, ranked by mathematical scope and the strength of the e
 
 ## Cover-time extensions awaiting review
 
-The [surface argument](Probability/Dembo-Peres-Rosen-Zeitouni-Planar-Cover-Time-Conjecture-Counterexamples-20261228/Sharp-Surface-Law/README.md) proposes a matching unrestricted lower bound for the earlier planar upper infima in degrees 3, 4 and 6, with a sublinear-genus extension. Two related proposals address [the fastest coverage among graphs](Probability/Dubroff-Kahn-Early-Cover-Exponent-20261228/README.md) and [sharp lower tails on tori and for random interlacements](Probability/Sharp-Early-Cover-Tori-and-Interlacements-20261228/README.md). These extensions have separate proof reviews and finite checks. They have not received the independent audits of the earlier planar entry.
+The [surface argument](Probability/Dembo-Peres-Rosen-Zeitouni-Planar-Cover-Time-Conjecture-Counterexamples-20261228/Sharp-Surface-Law/README.md) proposes a matching unrestricted lower bound for the earlier planar upper infima in degrees 3, 4 and 6, with a sublinear-genus extension. Two related proposals address [the fastest coverage among graphs](Probability/Dubroff-Kahn-Early-Cover-Exponent-20261228/README.md) and [sharp lower tails on tori and for random interlacements](Probability/Sharp-Early-Cover-Tori-and-Interlacements-20261228/README.md). These extensions have separate proof reviews and finite checks. The random-interlacement portions alone have [two internal cold mathematical audit passes](Probability/Sharp-Early-Cover-Tori-and-Interlacements-20261228/Independent-RI-Status.md); the other proposals have their first internal mathematical audits, not external or second certification.
 
 ## Gaussian barrier proposals awaiting review
 

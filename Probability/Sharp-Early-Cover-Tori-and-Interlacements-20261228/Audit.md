@@ -30,3 +30,8 @@ Run `bash verify.sh`. [check.py](check.py) works over the rationals. It solves t
 ## Useful next questions
 
 The estimate in Theorem 5 has a coarse restriction on the partition size. The exit-time scale and the cost of taking a union over signs could both be improved. A sharper question is to characterize the smallest regions on which conditional coverage forces nearly uniform time allocation. At fixed $C$ the proof gives existence and qualitative properties of the volume rate without an explicit optimizer. In two dimensions the deep-site Green function diverges and the uniform pair gap closes. The estimates in this paper cannot simply be continued to $d=2$.
+
+
+## Scoped independent review update
+
+**Independent RI review update (28 December):** [two separate cold mathematical audits passed](Independent-RI-Status.md) the random-interlacement moving-window and conditional occupation-profile portions (Theorems 2 and 8), pinned to the original source commit. Prior search found no exact overlap; external priority and peer review remain provisional. The broader torus/linear-rate parts have a first internal mathematical review only.
