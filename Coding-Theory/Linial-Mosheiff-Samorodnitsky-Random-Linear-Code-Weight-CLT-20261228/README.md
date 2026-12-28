@@ -164,3 +164,8 @@ Important independent audit checkpoints: (i) exact MacWilliams sum for iid parit
 ## Rate and mean boundaries, mixed Poisson–Gaussian law
 
 [All-rate companion](All-Rate-Mean-Boundaries-Poisson-Gaussian.md) extends every fixed interior shell proportion to all rates between zero and one and arbitrary slow divergent means, including the entropy equality. Finite-mean projective counts have joint independent Poisson limits, and the Gaussian-normalized diverging-mean shells are asymptotically independent of these rare counts. The conditional annihilator argument supplies the new mixed independence. Prior marked low-weight point process and minimum-distance results explicitly credited; not a first low-tail Poisson law or affine boundary extension.
+
+
+## Cumulative Hamming balls and weighted radial profiles
+
+[Cumulative binary companion](Cumulative-Hamming-Ball-Laws.md) gives exact fixed-proportional Hamming-ball/tail phase laws via geometric superposition of the shell CLT. A Poisson-kernel-weighted arcsine integral gives the abundant-tail variance; at or beyond half-radius the broad lower ball under iid parity checks has complete variance escape, whereas exact rank conditioning changes upper-complement normalization. Extends to joint anchored ℓ² radial profiles and arbitrarily slowly divergent expected counts. Prior Mergen lower-tail bounded and moderate-mean process, and Doron et al. relative discrepancy credited; no new first low-count claim or uniform all-centers process theorem.
