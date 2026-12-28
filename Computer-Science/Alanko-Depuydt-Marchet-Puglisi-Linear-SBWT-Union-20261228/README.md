@@ -14,3 +14,6 @@ The new mechanism compares arbitrary two finite prefixes of infinite words gener
 
 
 **[Actual Lean functional LCE comparator](Lean/README.md):** 73 named declarations, independent fresh object/importer replay, 146 standard-or-fewer axiom reports. Exact finite five-window comparison, eventual periodicity, infinite LCE and triple-cycle representation. Imported suffix/level ancestor complexity and canonical SBWT Boolean repair remain prose.
+
+
+**[Even broader linear all-infinite-word sorting](All-Infinite-Orbit-Sorting.md):** deterministic O(N) ordered partition of all orbit words of any labeled functional graph, including periodic ties, by smaller-parity transient recursion with common finite/full ranks. The polynomial integer alphabet trie canonicalization is rigorously closed in the [Hypercube cold audit](Audit-Sorting-Hypercube.md). Consequently the canonical union of arbitrarily many same-k DNA SBWT inputs is linear in total padded size, without a log-number-of-inputs factor; selected memberships with O(N) total evaluation need O(N+M). [Director audit](Audit-Sorting-Director.md). Existing Cotumaccio circular order and general DFA sorting prior credited; no general DFA or linear-bit workspace claim.

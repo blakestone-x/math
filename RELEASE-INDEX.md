@@ -1,5 +1,9 @@
 # Chronological release index
 
+## December 28 — Linear sorting of all functional-graph words
+
+**[Exact linear-time ordered partition of all infinite functional-graph words](Computer-Science/Alanko-Depuydt-Marchet-Puglisi-Linear-SBWT-Union-20261228/All-Infinite-Orbit-Sorting.md)** · Parity-depth recursive sorting of transient states with periodic rank boundary, O(N) deterministic time/words even polynomial integer alphabet. Simultaneous union of arbitrarily many same-k DNA SBWTs in O(total padded inputs), and allowed membership selection O(N+M). Cotumaccio linear circular suffixes and earlier general DFA sorting credited. Two cold audits and 9,330 exact logic tests; no general DFA linear claim.
+
 ## December 28 — Exact rank-one ALDI spectrum and actual tree graph Lean proof
 
 **[Exact Gaussian rank-one ensemble Langevin spectrum and sharp gap](Probability/Tan-Chen-ALDI-Gaussian-RankOne-Exact-Spectrum-20261228/README.md)** · All ambient d and ensemble N on every nonzero rank-one invariant component. Explicit Hermite/spherical/Morse spectral sets and exact gap (N−2)/N for N≥3; sign components for N=2. Tan–Chen qualitative prior, prior project all-rank invariant law, classical Morse credited. Two cold audits, not full-rank total gap.

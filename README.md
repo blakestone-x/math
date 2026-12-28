@@ -84,6 +84,8 @@ Can one extra pixel per car length change the odds of recognizing the last car? 
 
 ## Start here: selected audited discoveries
 
+**[Exact linear-time ordered partition of all infinite functional-graph words](Computer-Science/Alanko-Depuydt-Marchet-Puglisi-Linear-SBWT-Union-20261228/All-Infinite-Orbit-Sorting.md)** · Parity-depth recursive sorting of transient states with periodic rank boundary, O(N) deterministic time/words even polynomial integer alphabet. Simultaneous union of arbitrarily many same-k DNA SBWTs in O(total padded inputs), and allowed membership selection O(N+M). Cotumaccio linear circular suffixes and earlier general DFA sorting credited. Two cold audits and 9,330 exact logic tests; no general DFA linear claim.
+
 **[Exact Gaussian rank-one ensemble Langevin spectrum and sharp gap](Probability/Tan-Chen-ALDI-Gaussian-RankOne-Exact-Spectrum-20261228/README.md)** · All ambient d and ensemble N on every nonzero rank-one invariant component. Explicit Hermite/spherical/Morse spectral sets and exact gap (N−2)/N for N≥3; sign components for N=2. Tan–Chen qualitative prior, prior project all-rank invariant law, classical Morse credited. Two cold audits, not full-rank total gap.
 
 **[Actual finite graph Lean support-isolation theorem for all-tree v-numbers](Algebra/Liwski-Dey-Binomial-Edge-Ideals-All-Tree-V-Numbers-20261228/Lean/README.md)** · 59 declarations, 118 independently replayed standard-or-fewer reports. Actual graph upper separator, internal vertex forcing and exact local component isolation, endpoint allocation; polynomial ideal and acyclic algebra degree-capacity proof remain prose.
