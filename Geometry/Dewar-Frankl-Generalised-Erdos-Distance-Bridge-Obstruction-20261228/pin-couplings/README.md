@@ -10,6 +10,10 @@ $$
 $$
 This would imply the strong maximum-pin bound by averaging. For a fixed connected simple graph with $v$ vertices and $k$ bridges the target is $\gg_G n^{v-1}/L^{k/2}$ labeled length records on injective drawings. **Both unrestricted problems remain open in this work.**
 
+## Shared prime orders · 28 December 2026
+
+[Shared primes](../pinned-604-additive-sets/shared-orders.md) proposes the sharp sum $\sum_xD_x\gg n^2/\sqrt L$ on subsets of $m$ axis-parallel squares of side count $M$ whose origins lie along a common side direction. It allows $n\ge m M^2(\log(2M))^{-A}$ and $\log m\le C(\log(2M))^{1-\epsilon}$ with arbitrary real spacings, for fixed $A,C\ge1$ and $0<\epsilon<1$. The proof predicts the displacement orders before tiling. The note gives a more general allocation criterion.
+
 ## More thin affine grids · 28 December 2026
 
 [Choosing the tied digit](../pinned-604-additive-sets/low-prime-tests.md) increases the number $m$ of arbitrary affine grids of side $M$ covered by [Thin grids](../pinned-604-additive-sets/thin-grids.md). Put $\ell_1=\log(2n)$ and $\ell_{i+1}=\log(2\ell_i)$. For any fixed $A\ge1,C\ge0$, the proposed sharp pin sum applies at $n\ge m M^2(\log(2M))^{-A}$ for

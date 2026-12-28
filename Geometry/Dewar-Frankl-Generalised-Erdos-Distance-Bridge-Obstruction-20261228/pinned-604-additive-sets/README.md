@@ -13,6 +13,28 @@ $$
 
 The doubling bound $K$ is fixed. There is no fixed choice of generators, lattice, field, side lengths or angles. The argument permits these to change with $n$. In particular it goes beyond the [companion result for dense subsets of fixed progressions](../beyond-bridgeless/boxes.tex). Constants may deteriorate as $K$ grows. **The unrestricted pin and graph conjectures remain open in this work.**
 
+## A quantitative estimate for unrestricted planar pins · 28 December 2026
+
+[Quantitative pins](quantitative-pins.md) proposes an explicit rate for **every** planar set of $n$ distinct sites. Choose $(x,y)$ uniformly among ordered distinct pairs and write $k(x,y)$ for the number of sites on the circle at $x$ through $y$, counting $y$. For $L=\log(2n)$ and absolute $C,c>0$ the proposed tail is
+$$
+               \Pr(\log k(x,y)\ge a)\le e^{-ca}\qquad(a\ge C\sqrt L).
+$$
+In particular $D_x\ge n\exp(-C_\epsilon\sqrt L)$ outside at most $\epsilon n$ pins for every fixed $\epsilon>0$. The proof uses the hierarchies and geometric arguments of OpenAI's *The weak pinned planar distance theorem*. A new restriction estimate uses random thinning of one cell with some targets held fixed. [Small rotations](light-rotations.md) gives a refinement. For groups on the pinned circles whose pairwise rotations lie in a common field of degree $d$ and have logarithmic height at most $H$, the group-size threshold becomes $C\sqrt\Lambda\log(2+L/\Lambda)$, $\Lambda=d(1+H)$.
+
+
+[Surfaces](lift-surfaces.md) gives a different test. Put $\rho=n^{-2}\sum_xD_x$. Suppose a second complex planar realization of the labels with $D_x\le n/10$ preserves their pinned equalities and has no zero squared distance between distinct labels. Unless it comes from a similarity, every degree-$d$ algebraic surface in the four paired coordinates contains $O(d\rho n)$ labels. A fixed nontrivial degree-$e$ polynomial relation on the two squared lengths holds at most $O(e^2\rho n^2)$ times.
+
+[Shared primes](shared-orders.md) proposes the sharp sum $\sum_xD_x\gg n^2/\sqrt L$ on subsets of $m$ axis-parallel squares of side count $M$ whose origins lie along a common side direction. It allows $n\ge m M^2(\log(2M))^{-A}$ and $\log m\le C(\log(2M))^{1-\epsilon}$ with arbitrary real spacings, for fixed $A,C\ge1$ and $0<\epsilon<1$. The proof predicts the displacement orders before tiling. The note gives a more general allocation criterion.
+
+[Uniform graph counts](quantitative-graphs.md) uses the pin moment to control the number of other injective drawings with the same record. [Longer ears](long-ears.md) proposes, for all $3\le k\le n$, that the full class size $M_k$ of a uniform drawing satisfies
+$$
+                     (\mathbb E M_k^\theta)^{1/\theta}
+                               \le C^k(1+L^k/n)
+$$
+for absolute $\theta,C>0$ for cycles with one pinned site and paths with both endpoints specified. The argument uses powers of a weighted equal-distance matrix. It gives graph bounds with absolute constants through ear size $L/\log L$. A [two-sided estimate on the square grid](ear-lower.md) gives the transition for each fixed moment order $0<\alpha\le1$. Up to factors exponential in $k$, $\mathbb E M_k^\alpha$ there is $1+n^{-\alpha} L^{(2^\alpha-1)(k-1)}$, even for $k=n$.
+
+These are proposed proofs for independent review. **The unrestricted sharp order in #604 and the sharp general graph loss remain open here.**
+
 ## Fractional linear images and measurements with unknown scales · 28 December 2026
 
 [Fractional fields](fractional-fields.md) gives a new class with a pin sum above the requested order. If an embedding of the field of the sites and their conjugates acts on the sites as **one nonaffine fractional linear map**, then for $L=\log(2n)$ the proposed estimate is
@@ -255,7 +277,7 @@ A failure of the sharp support bound for **all injective hinges** would imply th
 
 Three internal mathematical reviews of the bounded-doubling argument and its dependencies found no fatal gap. Separate reviews covered the hinge estimates, the operator decomposition, the extension arguments and the original localization proof. The working drafts include later refinements. None of this is external peer review or formal verification. We do not assert priority.
 
-Use Python 3.10 or later with assertions enabled and no third-party modules. Run `python3 -B replay.py` in this directory to compare all seventy-eight scripts with their saved outputs, or run the commands individually.
+Use Python 3.10 or later with assertions enabled and no third-party modules. Run `python3 -B replay.py` in this directory to compare all eighty-five scripts with their saved outputs, or run the commands individually.
 
 | Command | Saved output | Diagnostic |
 |---|---|---|
@@ -266,6 +288,13 @@ Use Python 3.10 or later with assertions enabled and no third-party modules. Run
 | `python3 check_consecutive_heights.py` | [consecutive-heights-results.txt](consecutive-heights-results.txt) | Multipliers around cycles, linear systems and repeated chords |
 | `python3 check_sparse_tangents.py` | [sparse-tangents-results.txt](sparse-tangents-results.txt) | Erased anchors, repeated directions and Jacobian certificates |
 | `python3 check_branching_shifts.py` | [branching-shifts-results.txt](branching-shifts-results.txt) | Defects at split primes and incompatible translations |
+| `python3 check_quantitative_pins.py` | [quantitative-pins-results.txt](quantitative-pins-results.txt) | Extremal weights, subset thinning, nested fractions, variance and limiting maps |
+| `python3 check_lift_surfaces.py` | [lift-surfaces-results.txt](lift-surfaces-results.txt) | Surface dependence, exceptional circles, row packing and resultants |
+| `python3 check_shared_orders.py` | [shared-orders-results.txt](shared-orders-results.txt) | Displacement orders before tiling and shared prime allocations |
+| `python3 check_quantitative_graphs.py` | [quantitative-graphs-results.txt](quantitative-graphs-results.txt) | Path and cycle classes, ordered entropy and bridge comparisons |
+| `python3 check_long_ears.py` | [long-ears-results.txt](long-ears-results.txt) | Sparse matrix powers, weighted walks and incidence sampling |
+| `python3 check_ear_lower.py` | [ear-lower-results.txt](ear-lower-results.txt) | Grid displacements, weighted path counts, permutations and length records |
+| `python3 check_light_rotations.py` | [light-rotations-results.txt](light-rotations-results.txt) | Rotation heights and restrictions on shared fibers |
 | `python3 check_one_coefficient.py` | [one-coefficient-results.txt](one-coefficient-results.txt) | Two-chord determinants, lifted lines, formal conjugate variables and mixed triples |
 | `python3 check_projective_lengths.py` | [projective-lengths-results.txt](projective-lengths-results.txt) | Conic and full-rank Gram recovery, concentric circles and infinitesimal inversion |
 | `python3 check_fractional_fields.py` | [fractional-fields-results.txt](fractional-fields-results.txt) | An embedding without conjugation symmetry and products on cycles |

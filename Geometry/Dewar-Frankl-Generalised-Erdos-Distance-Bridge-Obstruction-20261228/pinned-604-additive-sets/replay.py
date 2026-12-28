@@ -7,7 +7,8 @@ import sys
 
 
 BASE = Path(__file__).resolve().parent
-TOPICS = ("one-coefficient", "projective-lengths", "fractional-fields", "rotation-scales",
+TOPICS = ("quantitative-pins", "quantitative-graphs", "lift-surfaces", "shared-orders",
+          "one-coefficient", "projective-lengths", "fractional-fields", "rotation-scales",
           "twisted-angles", "operator-families", "low-prime-tests",
           "thin-steps", "middle-avoidance", "thin-grids", "radial-lists", "adaptive-digits", "digit-characters",
           "dyadic-sampler", "sampling-walk", "dilate-height", "rotation-spaces", "consecutive-heights",
@@ -23,7 +24,8 @@ TOPICS = ("one-coefficient", "projective-lengths", "fractional-fields", "rotatio
           "real-shifts", "parabola", "translated-squares", "allocations", "boxes", "hinges", "profiles", "arcs", "unit-angles", "seed-pins", "pin-rank", "sampled-axes", "chord-triangles", "cross-grids",
           "owned-grids", "common-shifts", "effective-lines", "field-cosets",
           "step-heights", "shift-heights",
-          "shift-incidences", "row-denominators", "cycles", "kernel-rectangles")
+          "shift-incidences", "row-denominators", "cycles", "kernel-rectangles",
+          "long-ears", "ear-lower", "light-rotations")
 
 
 def main():

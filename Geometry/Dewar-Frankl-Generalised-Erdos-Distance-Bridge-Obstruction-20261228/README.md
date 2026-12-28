@@ -1,5 +1,29 @@
 # Generalized Erdős distances and the role of bridges
 
+## Erdős 604 · A quantitative estimate for unrestricted planar pins · 28 December 2026
+
+[Quantitative pins](pinned-604-additive-sets/quantitative-pins.md) proposes an explicit rate for **every** planar set of $n$ distinct sites. Choose $(x,y)$ uniformly among ordered distinct pairs and write $k(x,y)$ for the number of sites on the circle at $x$ through $y$, counting $y$. For $L=\log(2n)$ and absolute $C,c>0$ the proposed tail is
+$$
+               \Pr(\log k(x,y)\ge a)\le e^{-ca}\qquad(a\ge C\sqrt L).
+$$
+In particular $D_x\ge n\exp(-C_\epsilon\sqrt L)$ outside at most $\epsilon n$ pins for every fixed $\epsilon>0$. The proof uses the hierarchies and geometric arguments of OpenAI's *The weak pinned planar distance theorem*. A new restriction estimate uses random thinning of one cell with some targets held fixed. [Small rotations](pinned-604-additive-sets/light-rotations.md) gives a refinement. For groups on the pinned circles whose pairwise rotations lie in a common field of degree $d$ and have logarithmic height at most $H$, the group-size threshold becomes $C\sqrt\Lambda\log(2+L/\Lambda)$, $\Lambda=d(1+H)$.
+
+
+[Surfaces](pinned-604-additive-sets/lift-surfaces.md) gives a different test. Put $\rho=n^{-2}\sum_xD_x$. Suppose a second complex planar realization of the labels with $D_x\le n/10$ preserves their pinned equalities and has no zero squared distance between distinct labels. Unless it comes from a similarity, every degree-$d$ algebraic surface in the four paired coordinates contains $O(d\rho n)$ labels. A fixed nontrivial degree-$e$ polynomial relation on the two squared lengths holds at most $O(e^2\rho n^2)$ times.
+
+[Shared primes](pinned-604-additive-sets/shared-orders.md) proposes the sharp sum $\sum_xD_x\gg n^2/\sqrt L$ on subsets of $m$ axis-parallel squares of side count $M$ whose origins lie along a common side direction. It allows $n\ge m M^2(\log(2M))^{-A}$ and $\log m\le C(\log(2M))^{1-\epsilon}$ with arbitrary real spacings, for fixed $A,C\ge1$ and $0<\epsilon<1$. The proof predicts the displacement orders before tiling. The note gives a more general allocation criterion.
+
+[Uniform graph counts](pinned-604-additive-sets/quantitative-graphs.md) uses the pin moment to control the number of other injective drawings with the same record. [Longer ears](pinned-604-additive-sets/long-ears.md) proposes, for all $3\le k\le n$, that the full class size $M_k$ of a uniform drawing satisfies
+$$
+                     (\mathbb E M_k^\theta)^{1/\theta}
+                               \le C^k(1+L^k/n)
+$$
+for absolute $\theta,C>0$ for cycles with one pinned site and paths with both endpoints specified. The argument uses powers of a weighted equal-distance matrix. It gives graph bounds with absolute constants through ear size $L/\log L$. A [two-sided estimate on the square grid](pinned-604-additive-sets/ear-lower.md) gives the transition for each fixed moment order $0<\alpha\le1$. Up to factors exponential in $k$, $\mathbb E M_k^\alpha$ there is $1+n^{-\alpha} L^{(2^\alpha-1)(k-1)}$, even for $k=n$.
+
+These are proposed proofs for independent review. **The unrestricted sharp order in #604 and the sharp general graph loss remain open here.**
+
+The plane, grid and prescribed-root guides have 137 finite checks in this release.
+
 ## Erdős 604 · Fractional linear images and measurements with unknown scales · 28 December 2026
 
 [Fractional fields](pinned-604-additive-sets/fractional-fields.md) gives a new class with a pin sum above the requested order. If an embedding of the field of the sites and their conjugates acts on the sites as **one nonaffine fractional linear map**, then for $L=\log(2n)$ the proposed estimate is
