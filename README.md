@@ -18,6 +18,12 @@
 
 **[Planar boundary-supported convex order and repaired projection argument](Geometry/Tokmachev-Projection-Convex-Order-Total-Splittability-20261228/Planar-Boundary-Support.md)** · Exact all-probability continuous planar criterion, finite pairwise chord certificate, higher-dimensional obstruction prior-derived; fixes false unrestricted Tokmachev Lemma2 and unsupported crossing location while preserving the planar equal-centroid theorem. Bhandari finite and NRY cap results credited; dual cold.
 
+## Perfect compatibility hardness and a benchmark for Erdős #604 · 28 December
+
+**[Perfect compatibility with exactly two vertices per country](Game-Theory/Benedek-Weakly-Close-Matching-Width-Two-Two-Weights-20261228/Perfect-Compatibility.md)** · The same fixed-weight matching OP1 remains strongly NP-complete even when all maximum matchings are perfect, each country exactly two, all data fixed. Three cold audits; not a separate original problem solution.
+
+**[Grid benchmark: typical pair ≠ typical distance record](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/pinned-604-additive-sets/Grid-Pair-Record-Benchmark.md)** · A fixed fraction of pairs with circle multiplicity ≤A√log n is impossible even on the sharp grid; reciprocal-weighted records concentrate on lower multiplicities. Audited negative proof-route result, classical arithmetic credited; unrestricted #604 remains open.
+
 ## Exact minimax diffusion sampling and deeper Lean verification · 28 December
 
 **[Sharp heavy-tail and exponential-tail diffusion sampling rates](Statistics/Yu-Yu-HeavyTail-Diffusion-Minimax-TV-20261228/README.md)** · Complete global minimax TV law under stated nondegenerate Sobolev classes, exact critical logarithm and Gaussian reverse realization; natural fractional interpretation repaired. Three cold checks; Goldenshluger–Lepski and earlier source-specific formal mismatch credited. No specific score runtime claim.
