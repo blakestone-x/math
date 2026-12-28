@@ -101,3 +101,4 @@ if __name__ == "__main__":
     from cyclic_check import check as cyclic_inertia
     cyclic_inertia()
     dimensions()
+    runpy.run_path(str(Path(__file__).with_name("tube_cups.py")))

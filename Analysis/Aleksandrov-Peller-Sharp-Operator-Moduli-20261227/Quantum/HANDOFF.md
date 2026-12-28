@@ -12,6 +12,8 @@ For rank three the [cyclic argument](Variance/cyclic.tex) with [affine persisten
 
 **28 December 2026** · For [two complex tests](Variance/Ranges/two.tex) the scalar rank needed as a center for matrix endpoints is now either $2d-1$ or $2d$. The lower example excludes the entire open segment and has a [Lean proof in quadratic-form coordinates](Variance/Ranges/formal/README.md). The lower value suffices for commuting pairs supported on two lines through the center. [Determinant criterion at the remaining rank](Variance/Ranges/determinant.tex) · [Independent review](Variance/Ranges/reviews/an-det.md)
 
+**28 December 2026** · [Four observables on eleven levels](Variance/tubes.tex). A generic counterexample would need an odd component in the graph of top eigenvalue crossings or a nonzero integral class with an odd period on a compact twenty-dimensional manifold. Its products with the third and sixth powers of the plane class vanish modulo two and rationally, respectively. Both possibilities remain open. [Crossing review](Variance/reviews/tubes-audit.md) · [Integral argument](Variance/reviews/compact-audit.md) · [Next operations](Variance/HANDOFF.md)
+
 The [scalar compression manuscript](Variance/paper.pdf) now includes a sharp [one-coordinate extension theorem](Variance/tensor.tex) for repeated, possibly noncommuting blocks in every rank, with arbitrary couplings. The general Weaver conjecture remains open.
 
 ## Why this problem

@@ -32,6 +32,15 @@ All reviews here are internal. The geometric proofs have not been verified in Le
 
 ## Rank three for any number of tests
 
+**Four observables on eleven levels · 28 December 2026.** This remains the first unresolved rank-three case here. The [crossing argument](tubes.tex) treats a difficulty absent for triples. As the direction varies, the top eigenline can run into another eigenline. The closure of its graph then has a sphere of boundary values at each crossing. The new argument connects these spheres in pairs by carrying along every line in the top two-dimensional space. It gives a [conditional theorem](paper.pdf) with two explicit alternatives for a generic counterexample.
+
+* Some connected component of the graph defined in Section 17 has odd size. Each joining path across a failed edge has to permit a left-hand change followed by a right-hand change in degree six, in the sense defined there.
+* A two-code whose space of possible extension vectors has dimension two can have the same readings as a mixture on that space. The set where this happens must have a nonseparating component in the locus of such two-codes. A loop must meet the mixture condition an odd number of times. Its dual class must lie in the kernel of a specified Gysin map.
+
+Neither alternative has been ruled out. [Review of the gluing and transport argument](reviews/tubes-audit.md) · [First calculation on the defect locus](reviews/eleven-topology.md) · [Next operations](HANDOFF.md)
+
+The loop condition has additional consequences. Write $a$ for the first Chern class of the tautological two-plane on the defect-one locus. The class dual to the mixed locus is killed by $a^3$ modulo two. It has an integral lift with an odd period, killed by $a^6$ over the rationals. Thus either of two explicit cup product injections would rule out the second alternative. [Exact elimination and coefficient checks](tube_cups.py) · [Transcript](checks.txt). Both tests now hold on the compact smooth incidence obtained by recording a line in the kernel. In the [compact calculation](reviews/compact-audit.md) the possible correction in degree seven vanishes because a loop carrying a three-dimensional cokernel has zero period. This uses the geometry of the boundary of a convex set of density matrices. Neither cup product injection has been proved.
+
 **28 December 2026 · Second checkpoint.** For a complex operator system of dimension $D\ge2$, including the identity, the [cyclic argument](cyclic.tex) and [persistence lemma](cayley.tex) give
 $$
               2D+1\le\tau(D,3)\le\lfloor5D/2\rfloor .
