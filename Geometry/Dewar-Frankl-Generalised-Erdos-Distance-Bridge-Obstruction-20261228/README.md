@@ -1,5 +1,12 @@
 # Generalized Erdős distances and the role of bridges
 
+## Erdős 604, arbitrary masks at bounded split exponents and a planar rank test · 28 December 2026
+
+* [Moving cosets](pin-couplings/prime-square.md) and [three choices of fixed label](pin-couplings/three-labels.md) propose $\sum_x D_x(P)\gg n^2/\sqrt{\log(2n)}$ on Gaussian squares of side $m$, for **any** nonempty residue pattern modulo $Q\le m^{1-\epsilon}$ with $v_p(Q)\le K$ at primes $p\equiv1\bmod4$. The exponent bound is fixed, and $P$ has fixed positive density on the allowed sites. The proof handles a first digit specified by previous primes with arbitrary lifts. It also handles correlations across both coordinates and all prime powers.
+* [Sampled axes](pinned-604-additive-sets/sampled-axes.md) improves the dimension test for arbitrary real planar sets. A counterexample sequence to the strong maximum-pin order would have linearized nullity and coordinate transcendence degree $o(n^{1/3}/\sqrt{\log(2n)})$. It gives the same restriction on a subset of size $(1-o(1))n$ for failure of the sum bound.
+
+These are proposed proofs. The [grid](pin-couplings/README.md), [plane](pinned-604-additive-sets/README.md) and [prescribed-root](pin-depth/README.md) guides have 66 finite diagnostics. **Unrestricted strong #604 remains open.** Two further questions are to remove the bound on split exponents, and to reduce the rank bound below the scale where sampling reflection pairs gives a graph of positive average degree.
+
 ## Erdős 604, probabilities at higher split powers · 28 December 2026
 
 [First-digit fibers](pin-couplings/fibers.md) proposes the sharp pin sum on Gaussian squares with arbitrary prime exponents in $Q\le m^{1-\epsilon}$ and positive density on the allowed sites, under either of two [marginal conditions](pin-couplings/README.md) at each history. Both allow very different probabilities on the full residues. At exponent one there are no restrictions. The proof controls changes using a minimum of two regularized scores and a bound on the number of inputs for each output at a singular prime.

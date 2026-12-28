@@ -5,6 +5,8 @@ import sys
 
 BASE = Path(__file__).resolve().parent
 TOPICS = [
+    "three-labels",
+    "prime-square",
     "fibers",
     "scores",
     "drift",

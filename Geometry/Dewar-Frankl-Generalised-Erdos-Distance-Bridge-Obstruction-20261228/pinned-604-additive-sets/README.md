@@ -13,6 +13,10 @@ $$
 
 The doubling bound $K$ is fixed. There is no fixed choice of generators, lattice, field, side lengths or angles. The argument permits these to change with $n$. In particular it goes beyond the [companion result for dense subsets of fixed progressions](../beyond-bridgeless/boxes.tex). Constants may deteriorate as $K$ grows. **The unrestricted pin and graph conjectures remain open in this work.**
 
+## Reusing sampled reflection axes · 28 December 2026
+
+[Sampled axes](sampled-axes.md) proposes the sharp maximum-pin bound for any planar set with coordinate transcendence degree or linearized nullity $\gg n^{1/3}/\sqrt{\log(2n)}$. In the [previous rank argument](pin-rank.md), the extra logarithmic factor came from sampling new witnesses in each round. Here the same samples can be used throughout. Overlapping lists of axes give many reflected images directly. Sparse overlap allows counting short cycles to find large connected components.
+
 ## A smaller dimension for a potential counterexample · 28 December 2026
 
 [Rank from reflected pairs](pin-rank.md) proposes that if $\rho=n^{-2}\sum_xD_x$ is sufficiently small, the pins with $D_x\le c n$ have linearized nullity and coordinate transcendence degree at most $O(n^{1/3}\rho\log^{2/3}(2/\rho))$. Thus for $L=\log(2n)$ either dimension $\gg n^{1/3}(\log L)^{2/3}/\sqrt L$ on all sites suffices for the sharp maximum-pin bound. The proof uses matrix scaling for sparsely repeated comparisons and propagates zero velocities using pairs sharing a reflection axis in the high repetition case. The degree and height bounds from [seed sites](seed-pins.md) remain unchanged.
@@ -96,10 +100,11 @@ A failure of the sharp support bound for **all injective hinges** would imply th
 
 Three internal mathematical reviews of the bounded-doubling argument and its dependencies found no fatal gap. Separate reviews covered the hinge estimates, the operator decomposition, the extension arguments and the original localization proof. The working drafts include later refinements. None of this is external peer review or formal verification. We do not assert priority.
 
-Use Python 3.10 or later with assertions enabled and no third-party modules. Run `python3 -B replay.py` in this directory to compare all nineteen scripts with their saved outputs, or run the commands individually.
+Use Python 3.10 or later with assertions enabled and no third-party modules. Run `python3 -B replay.py` in this directory to compare all twenty scripts with their saved outputs, or run the commands individually.
 
 | Command | Saved output | Diagnostic |
 |---|---|---|
+| `python3 check_sampled_axes.py` | [sampled-axes-results.txt](sampled-axes-results.txt) | Repeated axes, witness dependence, first reuse and growth of components |
 | `python3 check_pin_rank.py` | [pin-rank-results.txt](pin-rank-results.txt) | Matrix scaling, linearized reflection, sampling and collision deletion |
 | `python3 check_seed_pins.py` | [seed-pins-results.txt](seed-pins-results.txt) | Bisector recovery, linearized equalities and sign sampling |
 | `python3 check_unit_angles.py` | [unit-angles-results.txt](unit-angles-results.txt) | Three-pin equation, exponent ranks, progressions and sampling |

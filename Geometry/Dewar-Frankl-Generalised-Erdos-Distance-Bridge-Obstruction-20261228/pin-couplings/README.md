@@ -10,6 +10,15 @@ $$
 $$
 This would imply the strong maximum-pin bound by averaging. For a fixed connected simple graph with $v$ vertices and $k$ bridges the target is $\gg_G n^{v-1}/L^{k/2}$ labeled length records on injective drawings. **Both unrestricted problems remain open in this work.**
 
+## Every mask at bounded split exponents · 28 December 2026
+
+[Three choices of fixed label](three-labels.md) proposes the sharp pin sum whenever $Q\le m^{1-\epsilon}$ and $v_p(Q)\le K$ for every prime $p\equiv1\bmod4$, with $K$ fixed. Take any nonempty set of Gaussian residues modulo $Q$ and fixed positive density on the allowed sites of the square of side $m$. There are no conditions on the probabilities, branching or correlations of the residues. The exponents at all other primes are unrestricted.
+
+* [Moving cosets](prime-square.md) treats the next digit of a moving cell by giving the successive digits different weights. At the largest change it estimates the remaining choices from the two earlier histories. This also gives a separate bounded variation criterion. [Checks](check_prime_square.py) · [Output](prime-square-results.txt)
+* [Large variation](three-labels.md#3-three-bounds) uses three estimates for the same pair of arms. The cases of equality are incompatible in a sufficiently large family at the same pin and length. [Checks](check_three_labels.py) · [Output](three-labels-results.txt)
+
+The exponent bound still enters the score estimates and the argument about orders in a family. Also the modulus size and density restrictions leave the unrestricted planar question open.
+
 ## Uneven probabilities at higher split powers · 28 December 2026
 
 [First-digit fibers](fibers.md) extends the [squarefree argument](drift.md) to arbitrary split exponents under a choice of two marginal conditions. Take the same modulus size and density assumptions. Reveal a uniform label jointly on the nonsplit part, then in any fixed order on the split powers. At each history and on each side of $p^k$ allow either
@@ -114,4 +123,4 @@ The conditional steps are subject to the specified repository arguments and inte
 
 ## Reproduction
 
-Run `python3 replay.py` in this directory. The [runner](replay.py) uses the standard library and compares all twenty-seven scripts with their corresponding text outputs. The tests check finite identities, examples, counts and exponent calculations. They cannot verify the full proofs, the asymptotic estimates or novelty.
+Run `python3 replay.py` in this directory. The [runner](replay.py) uses the standard library and compares all twenty-nine scripts with their corresponding text outputs. The tests check finite identities, examples, counts and exponent calculations. They cannot verify the full proofs, the asymptotic estimates or novelty.
