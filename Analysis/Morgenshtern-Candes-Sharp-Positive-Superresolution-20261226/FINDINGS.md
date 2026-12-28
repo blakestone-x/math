@@ -1,5 +1,7 @@
 # A guide to the research and its verification
 
+**28 December 2026** · [Sharp operator perturbation bounds on every compact Euclidean spectrum](../../Analysis/Aleksandrov-Peller-Sharp-Operator-Moduli-20261227/Entropy/Plane/README.md). One Lipschitz function works at every scale and rank budget $N\ge2$ on every prescribed commuting selfadjoint tuple with that spectrum. The proposed sharp order is $h(1+\log\min\{N,P(E,h)\})$ in each fixed dimension. Includes ordinary perturbations of normal operators and sharp Schatten commutator ratios for $p\ge2$. [Paper](../../Analysis/Aleksandrov-Peller-Sharp-Operator-Moduli-20261227/Entropy/Plane/paper.pdf) · [Independent internal reviews](../../Analysis/Aleksandrov-Peller-Sharp-Operator-Moduli-20261227/Entropy/Plane/reviews/README.md) · [Eight supporting Lean results](../../Analysis/Aleksandrov-Peller-Sharp-Operator-Moduli-20261227/Entropy/Plane/formal/README.md) · [Handoff](../../Analysis/Aleksandrov-Peller-Sharp-Operator-Moduli-20261227/Entropy/Plane/HANDOFF.md)
+
 **26–28 December 2026** · [Rebuild script](reproduce.py) · [Research landscape and corrections](../../Probability/Derrida-Retaux-Critical-Profile-and-Free-Energy-20261226/LANDSCAPE.md) · [Project index](README.md)
 
 For a result with a machine-checkable chain of deductions, start with **Odell's problem**. For a proposed sharp theorem with several applications, start with **polynomial domination**. For the difference between a best limiting constant and an attained one, start with **Little Grothendieck**. Priority judgments remain provisional. Independent reports in these directories are internal mathematical reviews. No specialist endorsement is implied.
@@ -185,8 +187,8 @@ python3 reproduce.py --only lean --mathlib /path/to/mathlib4
 
 The [script](reproduce.py) also accepts `--mathlib /path/to/mathlib4` alone to run all three stages.
 
-1. Recompile 55 manuscripts in temporary output directories. Compare the complete text extracted with `pdftotext -layout` to the published PDFs. Byte identity of the PDFs is unnecessary. Matching text by itself cannot certify formulas or layout.
+1. Recompile 56 manuscripts in temporary output directories. Compare the complete text extracted with `pdftotext -layout` to the published PDFs. Byte identity of the PDFs is unnecessary. Matching text by itself cannot certify formulas or layout.
 2. Replay the listed computational tests, including the two finite-certificate scripts and independent cross-checks. Most compare transcripts verbatim. Four run with assertions and an exit-status check. Some additional exploratory programs have separate instructions in the local directories.
-3. Check all 28 Lean receipts, with 66 Lean files and 379 axiom reports. These counts include supporting results, repeated dependencies and conditional lemmas. Consult the formal README for the precise scope of each conclusion.
+3. Check all 29 Lean receipts, with 68 Lean files and 387 axiom reports. These counts include supporting results, repeated dependencies and conditional lemmas. Consult the formal README for the precise scope of each conclusion.
 
 To continue the mathematics, the [general endpoint](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/Constants/HANDOFF.md) and [degree dependence for real polynomials](Convex/Odell/Complex/Positive/Daugavet/Powers/Domination/HANDOFF.md) are particularly useful tests. The first asks how to retain coupled spectral data in a diffuse limit. The second asks whether a loss from summing over input sizes is intrinsic.

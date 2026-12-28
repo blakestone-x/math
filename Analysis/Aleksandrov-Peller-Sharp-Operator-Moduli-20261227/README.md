@@ -1,5 +1,7 @@
 # Sharp operator moduli of continuity from separated binary spectra
 
+**28 December 2026** · [Sharp operator perturbation bounds on every compact Euclidean spectrum](Entropy/Plane/README.md). One Lipschitz function works at every scale and rank budget $N\ge2$ on every prescribed commuting selfadjoint tuple with that spectrum. The proposed sharp order is $h(1+\log\min\{N,P(E,h)\})$ in each fixed dimension. Includes ordinary perturbations of normal operators and sharp Schatten commutator ratios for $p\ge2$. [Paper](Entropy/Plane/paper.pdf) · [Independent internal reviews](Entropy/Plane/reviews/README.md) · [Eight supporting Lean results](Entropy/Plane/formal/README.md) · [Handoff](Entropy/Plane/HANDOFF.md)
+
 **28 December 2026** · [Quantum information and disturbance](Quantum/README.md) · [Sharp scalar compressions for three Hermitian matrices](Quantum/Variance/README.md) · [Research handoff](Quantum/HANDOFF.md)
 
 **27 December 2026 · proposed solutions for specialist evaluation**

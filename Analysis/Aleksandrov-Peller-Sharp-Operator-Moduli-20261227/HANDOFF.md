@@ -1,5 +1,7 @@
 # Research handoff · 27 December 2026
 
+**28 December 2026** · [Sharp operator perturbation bounds on every compact Euclidean spectrum](Entropy/Plane/README.md). One Lipschitz function works at every scale and rank budget $N\ge2$ on every prescribed commuting selfadjoint tuple with that spectrum. The proposed sharp order is $h(1+\log\min\{N,P(E,h)\})$ in each fixed dimension. Includes ordinary perturbations of normal operators and sharp Schatten commutator ratios for $p\ge2$. [Paper](Entropy/Plane/paper.pdf) · [Independent internal reviews](Entropy/Plane/reviews/README.md) · [Eight supporting Lean results](Entropy/Plane/formal/README.md) · [Handoff](Entropy/Plane/HANDOFF.md)
+
 **28 December 2026** · [Quantum information and disturbance](Quantum/README.md) · [Sharp scalar compressions for three Hermitian matrices](Quantum/Variance/README.md) · [Research handoff](Quantum/HANDOFF.md)
 
 [Statements, significance and navigation](README.md) · [PDF](paper.pdf) · [Source](paper.tex) · [Independent reports](reviews) · [Earlier program](../Morgenshtern-Candes-Sharp-Positive-Superresolution-20261226/FINDINGS.md)
@@ -25,4 +27,4 @@ The main open question targeted is the sharpness at a prescribed perturbation of
 
 Standing instructions in [AGENTS.md](../../AGENTS.md) authorize substantive dated mathematical checkpoints directly on main. Refresh main and preserve concurrent work, never force-push, and verify the remote files. No external correspondence, announcements or journal submissions are authorized.
 
-[Entropy paper](Entropy/README.md) gives a sharp lower bound on every compact real spectrum. Its proof uses hierarchical gaps and the Hilbert transform on each path. The open extension is to ordinary normal perturbations on every planar spectrum. See the discussion in that directory.
+[Entropy paper](Entropy/README.md) gives a sharp lower bound on every compact real spectrum. Its proof uses hierarchical gaps and the Hilbert transform on each path. The [joint spectrum manuscript](Entropy/Plane/README.md) now proposes the extension to every planar spectrum and beyond.
