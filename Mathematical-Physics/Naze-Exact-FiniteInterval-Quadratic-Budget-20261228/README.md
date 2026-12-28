@@ -1,0 +1,5 @@
+# Exact optimization under a quadratic driving budget
+
+For the literal finite interval in [Nazé](https://arxiv.org/html/2606.01988v1), distinguish exact L² norm C from ≤C. Constant rate is infeasible for exact equality except at the minimum norm; for a cap, it is optimal iff the row integral of the kernel is constant. A complete compact positive-operator resolvent classification distinguishes active λ>0, inactive cap and hard-equality nonattainment. An even periodic extension adds a Hankel term absent from the original interval. The exponential example gives a positive nonconstant finite-budget protocol, with classical regularized cosh formula already published by [Schied–Strehle v6 Example7](https://arxiv.org/pdf/1706.04844v6); not a novel generic regularized solution. Prior capacitary/finance work and machine critique credited. Two cold audits. No claim about source numerical data or physical implementation.
+
+[Proof](Proof.md) · [Director audit](Audit-Director.md) · [Hypercube audit](Audit-Hypercube.md).

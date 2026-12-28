@@ -1,5 +1,13 @@
 # Chronological release index
 
+## December 28 — Sharp interval budget, moving Robin, and covariance stability
+
+**[Exact hard quadratic budget for finite-interval weak driving](Mathematical-Physics/Naze-Exact-FiniteInterval-Quadratic-Budget-20261228/README.md)** · General continuous positive-type kernels, exact norm cap/equality phase and nonattainment, constant-rate criterion and corrected source Toeplitz/Hankel issue. Schied–Strehle v6 Example7 exponential cosh and capacitary prior credited. Two cold audits; no numerical misconduct or first regularization claim.
+
+**[Sharp moving-parameter positive magnetic Robin rectangles](Geometry/Vu-Positive-Magnetic-Robin-Moving-Parameter-20261228/README.md)** · For σ_B/√B→0, exact optimal b∼(12σ/B²)^{1/3} and energy∼3·12^{-1/3}σ^{2/3}B^{2/3} under fixed area/perimeter, even σ vanishes or grows. He P005861 fixed positive result prior; Vu v2 revised to true Neumann, no named current-conjecture solve. Dual audits.
+
+**[Sharp planar covariance gap: boundary versus area](Geometry/Shen-Planar-Convex-Covariance-Gap-20261228/README.md)** · Cov(boundary)−Cov(area)≽(2/3)(area/perimeter)^2 I, strict for all full bodies; thin rectangles establish sharp matrix constant. Shen v3 qualitative p=2 and exact quadratic method, v1 slope mixture credited. Two mathematical cold audits; all higher p not claimed.
+
 ## December 28 — Rolling diffusion classification and formal functional LCE
 
 **[Randomly rolling convex polyhedra: exact nonreversible diffusion and sharp isotropy classification](Geometry/Moore-Pach-Rolling-Polyhedra-Nonreversible-Diffusion-20261228/README.md)** · Full-support face-Markov chains, exact deterministic trace closure and finite spin1/spin2 linear systems for a nondegenerate diffusion tensor. Universal isotropy iff not all vertex defects are π; exceptional tetrahedra have anisotropic positive reversible laws. Classical Crépel recurrence and Gorostiza CLT credited; prior-derived closure, distinct explicit diffusion. Dual cold audits.
