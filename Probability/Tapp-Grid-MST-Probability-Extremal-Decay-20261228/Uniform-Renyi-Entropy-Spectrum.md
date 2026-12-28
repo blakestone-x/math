@@ -80,3 +80,5 @@ Tapp's source literal Questions 11.1–11.2 and Conjecture11.3 directly checked;
 
 
 [Energy audit](Audit-Renyi-Energy.md) · [Formal lane audit](Audit-Renyi-Formal.md).
+
+[Actual finite Lean proof](BlockRenyi-Lean/README.md) checks all nonnegative orders for finite joint laws, actual relation and coordinate support injections, entropy product identity and explicit logarithmic bound; graph Kruskal and infinite asymptotic steps remain separately audited prose.

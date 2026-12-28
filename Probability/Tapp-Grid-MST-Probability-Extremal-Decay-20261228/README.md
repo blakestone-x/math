@@ -60,3 +60,7 @@ Core novel argument is Hall matching + grouping interval orientations + independ
 ## Finite Hall and rank-packet Lean core
 
 [36 checked declarations](GridMSTPackets-Lean/README.md), fresh module and standalone importer with 72 axiom reports (all standard or fewer), actual finite Hall saturation, disjoint packet labels and exact uniform rank count. Infinite-grid asymptotic and iid continuous rank distribution remain prose.
+
+### Exact finite Rényi support proof in Lean
+
+[78 actual finite declarations](BlockRenyi-Lean/README.md), fresh module and standalone importer passed 156 standard-only axiom reports, no warnings/admissions. All nonnegative entropy orders including Shannon, zero, infinity; support counting, disjoint product, and sharp explicit logarithmic boundary bound. Actual infinite MSF/Følner and AEP arguments remain prose.
