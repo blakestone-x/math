@@ -59,3 +59,8 @@ Scope ending: strong positive fixed-host theorem covers Euclidean chord metric a
 ## Sharp boundary of the Euclidean result
 
 [Negative companion](Smooth-Norm-Chord-Counterexample.md): one fixed compact path-connected finite-length set embedded in a smooth three-dimensional normed space has GH/Hausdorff ratio tending to zero, even for continuous almost-isometries and finite pairs of samples. Flat axial cap and radial spiral shift give explicit estimates. Prior fixed finite-length intrinsic-tree counterexample credited; the new scope is a fixed doubling isometric normed chord host, not Euclidean and not asserted for strictly convex norms.
+
+
+## Strictly convex analytic norm extension
+
+[Stronger negative companion](Strictly-Convex-Analytic-Norm-Counterexample.md) removes the flat cap: an explicit strictly convex real-analytic norm on R⁵ and one fixed compact connected finite-length chord host violate the linear Hausdorff/GH comparison. The exact zero-transverse-gradient cusp and plateau-backbone construction are new relative to the simple flat-cap proof. This does not assert strong quadratic curvature or arbitrary norm classes.
