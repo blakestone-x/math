@@ -64,3 +64,7 @@ Core novel argument is Hall matching + grouping interval orientations + independ
 ### Exact finite Rényi support proof in Lean
 
 [78 actual finite declarations](BlockRenyi-Lean/README.md), fresh module and standalone importer passed 156 standard-only axiom reports, no warnings/admissions. All nonnegative entropy orders including Shannon, zero, infinity; support counting, disjoint product, and sharp explicit logarithmic boundary bound. Actual infinite MSF/Følner and AEP arguments remain prose.
+
+### Gaussian CLT does not rescue the variance extrapolation
+
+[Exact Poisson-spine variance and genuine Gaussian central limit theorem](Double-Comb-Exact-CLT.md), along every construction size n=t⁷ with the stated double-comb family. Its scaled log-passing-time variance converges to a finite strictly positive explicit integral variance and the CLT holds, yet the true decay base remains 1/4. Two independent mathematical/source audits ([Energy](Audit-Exact-CLT-Energy.md), [Geometry](Audit-Exact-CLT-Geometry.md)). No universal all-side CLT or second named conjecture claim.
