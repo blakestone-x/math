@@ -8,3 +8,5 @@ Exact zero defect in compact states, matching sharp endpoint power in supercriti
 - [Mandatory related prior work credit](prior-scope-addendum.md)
 - [Priority review](priority-screen.md)
 - [SHA256SUMS](SHA256SUMS)
+
+[Unconditional global bounded weak-flow completion](Unconditional-Weak-Flow-Metastability.md): constructs unique flux weak solution and establishes weighted dissipation even on degenerate wells; existing conditional persistence rates therefore apply to the actual PDE. Classical regularization and duality credited.
