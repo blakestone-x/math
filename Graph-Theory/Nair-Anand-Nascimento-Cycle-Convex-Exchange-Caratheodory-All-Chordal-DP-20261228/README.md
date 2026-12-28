@@ -96,3 +96,7 @@ Proof is self-contained apart from standard graph-theory chordal clique-tree and
 ## Lean exact finite trigger gate
 
 [TriggerWitness](TriggerWitness-Lean/README.md) checks ordinary/resistant witness decomposition, exact Option score and reconstruction with cardinality. Independently replayed 42 declarations, 84 standard-only reports. Chordal graph reduction and graph runtime remain prose.
+
+## Sharp P4-tidy bounds and explicit few-P4 algorithm
+
+[Sharp P4-tidy characterization](P4-Tidy.md) answers the explicit Carathéodory bound question: c≤4, e≤5, exact C5 component criterion. [Direct few-P4 algorithm](Few-P4-FPT.md) proves 2^q n^{O(1)} on the promised (q,q−4) class; generic FPT follows from prior clique-width/MSO machinery. Both passed two cold mathematical reviews. No general unrestricted graph classification or sharp q bound.

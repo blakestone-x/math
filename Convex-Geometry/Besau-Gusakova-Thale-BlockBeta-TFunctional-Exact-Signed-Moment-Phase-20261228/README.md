@@ -94,3 +94,7 @@ Full nonnegative (a,b) range incl all negative beta >−1 and all fixed block di
 - [All real exponents, exact moment finiteness and phase](Signed-Exponents.md): completes β≥0; negative β only sufficient and excluded regions.
 
 - [Additional negative-beta necessary divergence when θ≥d](Negative-Beta-Divergence.md), two independent cold reviews passed. The signed finite-region gap remains open.
+
+## Standalone manuscript
+
+[Eight-page PDF](Block-Beta-Signed-Facet-Moments.pdf) · [LaTeX](Block-Beta-Signed-Facet-Moments.tex). Independently checked fidelity to the audited proofs and primary sources; full original β≥0 domain, positive powers for all β>−1, and explicit negative-β signed sufficient/divergent regions. No additional theorem count or external review claim.
