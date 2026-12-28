@@ -29,3 +29,6 @@ The [Benedek–Biró–Csáji–Johnson–Paulusma–Ye EJOR 2026 paper, §5](ht
 
 ### End-to-end mathematical weighted width-two reduction, 309 Lean declarations
 [Literal reduction and solver map](Lean-Literal-Reduction/README.md) has now independently replayed all exact modules and imports with no admissions. The mathematical reduction is complete: standard restricted X3C, literal computable graph and bounded integer weights, actual characteristic values, both efficient and imputation lex nucleolus, and exact Boolean reverse map. Cardinalities 3888m³ players, 7776m³ graph vertices, positive integer edge weights≤432m². The formal complexity-class inference and machine runtime proof remain prose, and unweighted width four remains outside this formal scope.
+
+
+[Executable enumeration and polynomial charged-work model](Lean-Literal-Reduction/Enumerator-README.md) now independently checked: 388 cumulative declarations, 776 axiom reports. Declared conservative word-table charges only, not actual machine runtime nor complexity classification.

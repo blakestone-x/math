@@ -6,7 +6,7 @@
 | Result | Status | Scope and remaining work |
 |---|---|---|
 | [Semialgebraic smooth norm intersection property](Geometry/Adams-Polyhedral-and-Smooth-Intersection-Property-20261228/README.md) | Three mathematical audits | Exact semialgebraic strictly convex C² criterion; all polyhedral and ℓp families; arbitrary norms open. |
-| [Weighted width-two literal reduction](Game-Theory/Benedek-Ordinary-Permutation-Game-Nucleolus-Polynomial-20261228/Lean-Literal-Reduction/README.md) | 309 Lean declarations, 618 reports independently replayed | Entire mathematical X3C graph and nucleolus reduction; not formal complexity-class/runtime theorem, unweighted outside scope. |
+| [Weighted width-two literal reduction](Game-Theory/Benedek-Ordinary-Permutation-Game-Nucleolus-Polynomial-20261228/Lean-Literal-Reduction/README.md) | 376 Lean declarations, 776 reports independently replayed; scoped word-table charges | Entire mathematical X3C graph and nucleolus reduction; not formal complexity-class/runtime theorem, unweighted outside scope. |
 | [Heavy-tail minimax TV](Statistics/Yu-Yu-HeavyTail-Diffusion-Minimax-TV-20261228/README.md) | Three mathematical audits | Exact rates for nondegenerate classes, critical log, reverse Gaussian conditional-law sampling. |
 | [ARW slowly divergent sink Gumbel](Probability/Junge-Kaufman-Meisel-ARW-Gumbel-All-Divergent-Sink-Scales-20261228/README.md) | Three mathematical audits | Lower gap only, existing critical/upper prior credited. |
 | [Fair matching width two, fixed weights](Game-Theory/Benedek-Weakly-Close-Matching-Width-Two-Two-Weights-20261228/README.md) | Independent audited proof | Complete fixed width/weight source branch; perfect exact-two companion. |
