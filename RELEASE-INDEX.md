@@ -1,5 +1,9 @@
 # Chronological release index
 
+## December 28 — Complete metric convergence-degree classification
+
+**[Joint upper and lower convergence degrees on every metric space](Analysis/Leonetti-Joint-Density-Degrees-All-Metric-Spaces-20261228/README.md)** · Complete Leonetti §1.4 characterization, including arbitrary noncompact metric spaces and countable compact spaces. A new exact complement-capacity restriction arises only in countable compact spaces; noncompact case uses escaping mass. Leonetti Thm1.8, Eqs13–14 and Lem2.2 compact atom-envelope/diffuse mechanisms credited. Two independent cold audits.
+
 ## December 28 — Quantum curvature and Euclidean scaling obstructions
 
 **[Full Hamiltonian-control quantum work curvature: exact unitality criterion](Mathematical-Physics/Bittner-SilvaAcuna-Full-Control-Curvature-Unitality-20261228/README.md)** · For every finite dimension and fixed relaxing GKSL dissipator, full curvature vanishes iff dissipator is unital; reconstruct the stationary-state commutator by an exact Lyapunov integral. He preprint qubit correction and planar work prior; final JCP corrected model, no final-paper error or hardware claim. Two cold audits.
