@@ -2,6 +2,8 @@
 
 ## Selected audited additions · 28 December 2026
 
+- [Keil–Mondal fixed arbitrary endpoint line clique](Computational-Geometry/Keil-Mondal-Fixed-Arbitrary-Endpoint-Lines-Maximum-Clique-20261228/README.md). Weighted exact XP algorithm even without stabbing; prior grounded results credited, reproducible finite smoke test.
+
 - [Fractional rotating Gross–Pitaevskii confinement](Mathematical-Physics/Antoine-Tang-Zhang-Fractional-Rotating-GPE-20261228/README.md). Full harmonic DDI nonexistence question plus exact radial power rotation phase and critical linear compactness; mathematical model only.
 
 - [Switched strictly convex Onsager dynamics](Mathematical-Physics/Buceta-Lindenberg-Parrondo-StrictlyConvex-Switched-Onsager-Patterns-20261228/README.md). Exact finite-wavelength onset, nonlinear periodic patterns and local orbital stability though each isolated phase decays. Earlier general switching Turing prior credited; deterministic mathematical model only.
