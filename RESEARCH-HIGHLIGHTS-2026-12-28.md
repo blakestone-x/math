@@ -4,6 +4,10 @@
 
 Selected high-value work, ranked by mathematical scope and the strength of the evidence presently available. This is a research guide, **not** a list of externally accepted first resolutions. Each packet distinguishes primary-source prior results, candidate extensions, internal audits, and kernel-checked finite components.
 
+**[A 1992 graph-core complexity question: sharp threshold at independence number three](Discrete-Mathematics/Hell-Nesetril-1992-Core-Recognition-Independence-Three-20261228/README.md)** · Full internally audited coNP-completeness proof for connected simple graphs with independence exactly three, contrasting the original polynomial algorithm at independence ≤2. Pivot is a five-block odd-cycle guard and strict-Hall triangle-factor padding. Two cold audits, source question directly confirmed; historical priority and external acceptance provisional.
+
+**[Exact minimal convex-order tests for all finite marked point sets](Geometry/Tokmachev-Projection-Convex-Order-Total-Splittability-20261228/All-Finite-Configurations.md)** · Canonical indispensable convex roofs, least max-affine arity and least projection dimension from all-marked coarsest regular subdivisions; finite-support counterexamples for every insufficient threshold. Extends the vertex-support result to arbitrary marks; dual cold and geometric priors credited.
+
 **[Sharp finite-field graph symmetry representations](Discrete-Mathematics/Banerjee-Prescribed-Linear-Actions-Sharp-Graph-Minimum-20261228/README.md)** · Complete semilinear minimum across all finite fields; linear minimum except q=4, with 2N–3N bounds there. Prime-power Fourier allocation gives reusable lower bound despite arbitrary restriction kernels; Banerjee's q=3,5 and evaluation graph prior credited. Dual cold audits.
 
 **[Exact multicolor Bernoulli–Laplace mixing profile](Probability/Griffin-Multicolor-Bernoulli-Laplace-Macroscopic-Exact-Profile-20261228/README.md)** · Source §5.1 positive-proportion fixed-color macroscopic case, exact Gaussian Mahalanobis profile and rank-one one-step critical defect, dual cold. No sublinear/near-full or growing-color claim.

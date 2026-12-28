@@ -4,6 +4,12 @@
 
 **Prior-art correction (28 December)**: He’s earlier [critical beta-splitting results](https://worldresearchstate.com/research/papers/WRS-P006607/v/1/) cover the bare Open8 Ansatz counterexamples and first-order complex clade-power limits; see the [updated all-scale analysis](Probability/Aldous-Janson-Beta-Splitting-Open8-Exact-All-Scale-Ansatz-20261226/README.md) and [superlinear fluctuation scope](Probability/Aldous-Janson-Critical-Beta-Splitting-Superlinear-Clade-Power-Limits-20261226/README.md) for the distinct extensions.
 
+## A 34-year graph theory question and a convex-order classification · 28 December
+
+**[A 1992 graph-core complexity question: sharp threshold at independence number three](Discrete-Mathematics/Hell-Nesetril-1992-Core-Recognition-Independence-Three-20261228/README.md)** · Full internally audited coNP-completeness proof for connected simple graphs with independence exactly three, contrasting the original polynomial algorithm at independence ≤2. Pivot is a five-block odd-cycle guard and strict-Hall triangle-factor padding. Two cold audits, source question directly confirmed; historical priority and external acceptance provisional.
+
+**[Exact minimal convex-order tests for all finite marked point sets](Geometry/Tokmachev-Projection-Convex-Order-Total-Splittability-20261228/All-Finite-Configurations.md)** · Canonical indispensable convex roofs, least max-affine arity and least projection dimension from all-marked coarsest regular subdivisions; finite-support counterexamples for every insufficient threshold. Extends the vertex-support result to arbitrary marks; dual cold and geometric priors credited.
+
 ## New sharp structural and probability theorems · 28 December
 
 **[Sharp finite-field graph symmetry representations](Discrete-Mathematics/Banerjee-Prescribed-Linear-Actions-Sharp-Graph-Minimum-20261228/README.md)** · Complete semilinear minimum across all finite fields; linear minimum except q=4, with 2N–3N bounds there. Prime-power Fourier allocation gives reusable lower bound despite arbitrary restriction kernels; Banerjee's q=3,5 and evaluation graph prior credited. Dual cold audits.

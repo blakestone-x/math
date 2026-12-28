@@ -5,3 +5,7 @@ For a finite full-dimensional vertex set V=Vert(P), fix any positive law ν on a
 [Tokmachev](https://arxiv.org/html/2607.08869v1) states a broad projection equivalence not generally true; the finite vertex classification specifies exactly when it holds. Bhandari 1988 finite equal-weight planar boundary-order theorem and classical lift zonoid/counterexamples credited. [Herrmann–Joswig](https://arxiv.org/abs/0901.0231) classification is prior, not a new geometric type list. Two independent cold mathematical audits passed; historical priority provisional.
 
 [Complete proof](Proof.md) · [Hypercube cold audit](Audit-Hypercube.md) · [Director cold audit](Audit-Director.md).
+
+## All finite marked point configurations
+
+[Full hierarchy theorem](All-Finite-Configurations.md) now gives exact canonical minimal convex tests, least max-affine test arity, and least projection dimension, for every finite point set (including interior and boundary marks) and every fixed full-support dominating law. Extreme rays of the all-marked secondary-fan cones are precisely the indispensable roofs. The least test arity is the maximum cell count and least projection dimension the maximum affine gradient rank of the genuine coarsest subdivisions. Failure below either bound has finite-support witnesses. Prior Herrmann–Joswig and Herrmann marked classifications are explicitly credited; no new geometric classification or full arbitrary-measure source conjecture claim. [Cold audit one](Audit-All-Marks-Hypercube.md) · [Cold audit two](Audit-All-Marks-Probability.md).

@@ -1,0 +1,7 @@
+# Core recognition for independence number three — the 1992 Hell–Nešetřil question
+
+**Result:** Recognizing whether a connected finite simple graph of independence number exactly three is its own core is coNP-complete; recognizing noncores is NP-complete. The original 1992 paper showed polynomial-time recognition for independence number at most two and explicitly asked about three in the last paragraph of Section 4.
+
+A graph is a core when it cannot be compressed by a noninjective edge-preserving map to itself. Our reduction converts balanced tripartite triangle partition into noncore recognition. A five-block odd-cycle guard forces every proper retraction to keep all guard vertices and the A part, and strict-Hall padding forces both other parts to map bijectively to A. The resulting fibers encode a triangle factor exactly. Hence the easy/hard complexity boundary is sharp.
+
+[Full proof](Proof.md) · [Geometry cold audit](Audit-Geometry.md) · [Independent director audit](Audit-Director.md) · [Original 1992 source](https://doi.org/10.1016/0012-365X(92)90282-K). Triangle partition NP-hardness is due to [Ćustić–Klinz–Woeginger (2015), Proposition 5.1](https://doi.org/10.1016/j.disopt.2015.07.002). Two independent mathematical audits passed; no formal Lean verification or external peer review yet. Current literature searches located the original question but no equivalent resolution; novelty and historical priority remain provisional.
