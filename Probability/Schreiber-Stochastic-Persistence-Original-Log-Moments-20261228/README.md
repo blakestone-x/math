@@ -99,3 +99,7 @@ Hening–Nguyen–Chesson, *A general theory of coexistence and extinction for s
 
 - [Conjecture 5](Conjecture5-Extinction-Accessibility.md): the literal φ-irreducibility condition alone does not guarantee extinction. A scalar compact bounded-log counterexample uses an absorbing positive state. Under the stated negative weighted invasion condition, a corrected actual accessibility criterion characterizes global exponential-product extinction for the weak log-moment or common-envelope settings. The 2019 bounded-log accessibility repair is prior. [Two audits](Audit-Extinction-Bennett-Geometry.md), [independent scope](Audit-Extinction-Energy.md).
 - [All q>2 sharp logarithmic persistence rate](Sharp-All-Log-Moments-Bennett.md): dyadic conditional Bennett truncation extends the sharp q−1 power to every q>1, and gives a matching-order upper for local extinction confidence (not a sharpness claim for eventual extinction). Earlier martingale methods and Lindley workload tail credited. [Two audits](Audit-Extinction-Bennett-Geometry.md), [formal-lane prose audit](Audit-Bennett-Formal.md).
+
+## Lean verification of the probability core
+
+[14 actual finite-time probability declarations](PersistenceWindow-Lean/README.md) check the L² martingale variance, actual Mathlib Doob maximal bound, deterministic last-low visit telescope and dyadic-window tail inequality (independent replay, 28 standard-only reports). This is the q=2 tail core under explicit drift hypotheses; the ecological drift reduction, all-q extension and extinction/HNC results remain separate audited prose.

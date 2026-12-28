@@ -1,0 +1,71 @@
+PersistenceWindow.shifted_martingale.{u_1} {Ω : Type u_1} [m : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {M : ℕ → Ω → ℝ} {F : MeasureTheory.Filtration ℕ m}
+  (hM : MeasureTheory.Martingale M F μ) (a : ℕ) :
+  MeasureTheory.Martingale (PersistenceWindow.shifted M a) (PersistenceWindow.shiftFiltration F a) μ
+'PersistenceWindow.shifted_martingale' depends on axioms: [propext, Classical.choice, Quot.sound]
+PersistenceWindow.shifted_memLp.{u_1} {Ω : Type u_1} [m : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {M : ℕ → Ω → ℝ} (h : ∀ (k : ℕ), MeasureTheory.MemLp (M k) 2 μ) (a k : ℕ) :
+  MeasureTheory.MemLp (PersistenceWindow.shifted M a k) 2 μ
+'PersistenceWindow.shifted_memLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+PersistenceWindow.square_submartingale.{u_1} {Ω : Type u_1} [m : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {M : ℕ → Ω → ℝ} {F : MeasureTheory.Filtration ℕ m}
+  (hM : MeasureTheory.Martingale M F μ) (h₂ : ∀ (k : ℕ), MeasureTheory.MemLp (M k) 2 μ) :
+  MeasureTheory.Submartingale (fun k ω => M k ω ^ 2) F μ
+'PersistenceWindow.square_submartingale' depends on axioms: [propext, Classical.choice, Quot.sound]
+PersistenceWindow.second_moment_increment.{u_1} {Ω : Type u_1} [m : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {M : ℕ → Ω → ℝ} {F : MeasureTheory.Filtration ℕ m}
+  (hM : MeasureTheory.Martingale M F μ) (h₂ : ∀ (k : ℕ), MeasureTheory.MemLp (M k) 2 μ) (i j : ℕ) (hij : i ≤ j) :
+  ∫ (ω : Ω), M j ω ^ 2 ∂μ = ∫ (ω : Ω), M i ω ^ 2 ∂μ + ∫ (ω : Ω), (M j ω - M i ω) ^ 2 ∂μ
+'PersistenceWindow.second_moment_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+PersistenceWindow.shifted_second_moment.{u_1} {Ω : Type u_1} [m : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {M : ℕ → Ω → ℝ} {F : MeasureTheory.Filtration ℕ m}
+  (hM : MeasureTheory.Martingale M F μ) (h₂ : ∀ (k : ℕ), MeasureTheory.MemLp (M k) 2 μ) {C : ℝ}
+  (hC : ∀ (k : ℕ), ∫ (ω : Ω), (M (k + 1) ω - M k ω) ^ 2 ∂μ ≤ C) (a L : ℕ) :
+  ∫ (ω : Ω), PersistenceWindow.shifted M a L ω ^ 2 ∂μ ≤ C * ↑L
+'PersistenceWindow.shifted_second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+PersistenceWindow.martingale_window_bound.{u_1} {Ω : Type u_1} [m : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {M : ℕ → Ω → ℝ} {F : MeasureTheory.Filtration ℕ m}
+  (hM : MeasureTheory.Martingale M F μ) (h₂ : ∀ (k : ℕ), MeasureTheory.MemLp (M k) 2 μ) {C : ℝ}
+  (hC : ∀ (k : ℕ), ∫ (ω : Ω), (M (k + 1) ω - M k ω) ^ 2 ∂μ ≤ C) (a L : ℕ) {r : ℝ} (hr : 0 < r) :
+  μ (PersistenceWindow.windowEvent M a L r) ≤ ENNReal.ofReal (C * ↑L / r ^ 2)
+'PersistenceWindow.martingale_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PersistenceWindow.last_low_telescope {V d M : ℕ → ℝ} {J B δ : ℝ} (h : PersistenceWindow.DriftPath V d M J B δ) (a L : ℕ)
+  (hL : 1 ≤ L) (ha : V a ≤ J) (hHigh : ∀ (k : ℕ), 0 < k → k < L → J < V (a + k)) :
+  V (a + L) ≤ J + B - δ * ↑(L - 1) + M (a + L) - M a
+'PersistenceWindow.last_low_telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+PersistenceWindow.no_low_telescope {V d M : ℕ → ℝ} {J B δ : ℝ} (h : PersistenceWindow.DriftPath V d M J B δ) (n : ℕ)
+  (hHigh : ∀ k < n, J < V k) : V n ≤ V 0 - δ * ↑n + M n - M 0
+'PersistenceWindow.no_low_telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+PersistenceWindow.exists_last_low {V : ℕ → ℝ} {J : ℝ} {n : ℕ} (h : ∃ k ≤ n, V k ≤ J) (hn : J < V n) :
+  ∃ a < n, V a ≤ J ∧ ∀ (k : ℕ), a < k → k ≤ n → J < V k
+'PersistenceWindow.exists_last_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+PersistenceWindow.exists_dyadic_window (R k : ℕ) (hR : 0 < R) : ∃ j, k ≤ R * 2 ^ j ∧ (j = 0 ∨ R * 2 ^ (j - 1) < k)
+'PersistenceWindow.exists_dyadic_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+PersistenceWindow.lastEvent_subset.{u_1} {Ω : Type u_1} [m : MeasurableSpace Ω] {V d M : ℕ → Ω → ℝ} {J B δ : ℝ}
+  (h : ∀ (ω : Ω), PersistenceWindow.DriftPath (fun t => V t ω) (fun t => d t ω) (fun t => M t ω) J B δ) (n R : ℕ)
+  (hR : 0 < R) (hRJ : J ≤ ↑R) (hRB : J + B + δ ≤ ↑R / 2) (hδ : 0 < δ) :
+  PersistenceWindow.lastEvent V n R J ⊆ ⋃ j, PersistenceWindow.dyadicWindow M n R (min 1 δ) j
+'PersistenceWindow.lastEvent_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+PersistenceWindow.dyadic_measure_bound.{u_1} {Ω : Type u_1} [m : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {M : ℕ → Ω → ℝ} {F : MeasureTheory.Filtration ℕ m}
+  (hM : MeasureTheory.Martingale M F μ) (h₂ : ∀ (k : ℕ), MeasureTheory.MemLp (M k) 2 μ) {C c : ℝ}
+  (hC : ∀ (k : ℕ), ∫ (ω : Ω), (M (k + 1) ω - M k ω) ^ 2 ∂μ ≤ C) (hC0 : 0 ≤ C) (n R : ℕ) (hR : 0 < R) (hc : 0 < c)
+  (j : ℕ) : μ (PersistenceWindow.dyadicWindow M n R c j) ≤ ENNReal.ofReal (16 * C / (c ^ 2 * ↑R)) * 2⁻¹ ^ j
+'PersistenceWindow.dyadic_measure_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PersistenceWindow.lastEvent_measure_bound.{u_1} {Ω : Type u_1} [m : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {V d M : ℕ → Ω → ℝ} {F : MeasureTheory.Filtration ℕ m}
+  (hM : MeasureTheory.Martingale M F μ) (h₂ : ∀ (k : ℕ), MeasureTheory.MemLp (M k) 2 μ) {C J B δ : ℝ}
+  (hC : ∀ (k : ℕ), ∫ (ω : Ω), (M (k + 1) ω - M k ω) ^ 2 ∂μ ≤ C) (hC0 : 0 ≤ C)
+  (h : ∀ (ω : Ω), PersistenceWindow.DriftPath (fun t => V t ω) (fun t => d t ω) (fun t => M t ω) J B δ) (n R : ℕ)
+  (hR : 0 < R) (hRJ : J ≤ ↑R) (hRB : J + B + δ ≤ ↑R / 2) (hδ : 0 < δ) :
+  μ (PersistenceWindow.lastEvent V n R J) ≤ ENNReal.ofReal (32 * C / (min 1 δ ^ 2 * ↑R))
+'PersistenceWindow.lastEvent_measure_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PersistenceWindow.persistence_tail.{u_1} {Ω : Type u_1} [m : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {V d M : ℕ → Ω → ℝ} {F : MeasureTheory.Filtration ℕ m}
+  (hM : MeasureTheory.Martingale M F μ) (h₂ : ∀ (k : ℕ), MeasureTheory.MemLp (M k) 2 μ) {C J B δ Vinit : ℝ}
+  (hC : ∀ (k : ℕ), ∫ (ω : Ω), (M (k + 1) ω - M k ω) ^ 2 ∂μ ≤ C) (hC0 : 0 ≤ C)
+  (h : ∀ (ω : Ω), PersistenceWindow.DriftPath (fun t => V t ω) (fun t => d t ω) (fun t => M t ω) J B δ)
+  (hinit : ∀ (ω : Ω), V 0 ω ≤ Vinit) (n R : ℕ) (hn : 0 < n) (hR : 0 < R) (hRJ : J ≤ ↑R) (hRB : J + B + δ ≤ ↑R / 2)
+  (hδ : 0 < δ) (hninit : Vinit ≤ δ * ↑n / 2) :
+  μ {ω | ↑R < V n ω} ≤ ENNReal.ofReal (32 * C / (min 1 δ ^ 2 * ↑R)) + ENNReal.ofReal (4 * C / (δ ^ 2 * ↑n))
+'PersistenceWindow.persistence_tail' depends on axioms: [propext, Classical.choice, Quot.sound]

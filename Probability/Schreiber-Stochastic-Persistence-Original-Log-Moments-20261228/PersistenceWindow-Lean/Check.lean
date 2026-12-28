@@ -1,0 +1,30 @@
+import PersistenceWindow
+
+#check PersistenceWindow.shifted_martingale
+#print axioms PersistenceWindow.shifted_martingale
+#check PersistenceWindow.shifted_memLp
+#print axioms PersistenceWindow.shifted_memLp
+#check PersistenceWindow.square_submartingale
+#print axioms PersistenceWindow.square_submartingale
+#check PersistenceWindow.second_moment_increment
+#print axioms PersistenceWindow.second_moment_increment
+#check PersistenceWindow.shifted_second_moment
+#print axioms PersistenceWindow.shifted_second_moment
+#check PersistenceWindow.martingale_window_bound
+#print axioms PersistenceWindow.martingale_window_bound
+#check PersistenceWindow.last_low_telescope
+#print axioms PersistenceWindow.last_low_telescope
+#check PersistenceWindow.no_low_telescope
+#print axioms PersistenceWindow.no_low_telescope
+#check PersistenceWindow.exists_last_low
+#print axioms PersistenceWindow.exists_last_low
+#check PersistenceWindow.exists_dyadic_window
+#print axioms PersistenceWindow.exists_dyadic_window
+#check PersistenceWindow.lastEvent_subset
+#print axioms PersistenceWindow.lastEvent_subset
+#check PersistenceWindow.dyadic_measure_bound
+#print axioms PersistenceWindow.dyadic_measure_bound
+#check PersistenceWindow.lastEvent_measure_bound
+#print axioms PersistenceWindow.lastEvent_measure_bound
+#check PersistenceWindow.persistence_tail
+#print axioms PersistenceWindow.persistence_tail
