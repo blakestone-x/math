@@ -87,3 +87,7 @@ Confirm exact current final source Q1/Table1 and integer rounding monotonicity; 
 ## Question 3: robust dominating-set twin amplification
 
 [Dominating set under maximum-degree edits](Dominating-Set-MaxDegree.md) is hard at every fixed power n^(1−β), versus source tractability at every fixed positive linear fraction. This is an exponent result, not hardness at n/log n or every sublinear function. He’s exact total-edit Q2 prior is distinct and credited.
+
+## Lean exact finite graph certificates
+
+[SidestepPlant](SidestepPlant-Lean/README.md) independently kernel-checks actual graph operations for all five optimizations, exact edit counts, balanced partitions and numerical bounds: 42 declarations, 84 standard-only reports. Complexity and decision lower-bound transfer remain prose.
