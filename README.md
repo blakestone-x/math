@@ -34,7 +34,7 @@
 
 **[Uniform SHK sharp regularization iff volume noncollapse](Analysis/Laschos-SHK-Uniform-Energy-Collapsing-Convex-Domain-20261228/Noncollapse-Exact-Criterion.md)** · Complete geometric condition and matching Θ exponent for all source powers, collapse forces c/t uniform lower at every small t. Three cold checks; no PDE or uniform collapse upper claim.
 
-**[Multipacking: planar/nowhere-dense FPT and subcubic bipartite hardness](Graph-Algorithms/Das-Islam-Lokshtanov-Multipacking-NowhereDense-Subcubic-20261228/README.md)** · Exact directed older source and planar parameter question via FO; bounded-degree classical NP-complete even arbitrary fixed girth. Three cold checks, source and model-checking prior credited. General planar classical complexity open.
+**[Multipacking: planar/nowhere-dense FPT and subcubic bipartite hardness](Graph-Algorithms/Das-Islam-Lokshtanov-Multipacking-NowhereDense-Subcubic-20261228/README.md)** · Prior repository directed/planar FPT theorem repeated for context; new bounded-degree classical NP-complete even arbitrary fixed girth. Three cold checks, source and model-checking prior credited. General planar classical complexity open.
 
 **[Standalone 13-page geometry manuscript](Papers/Adams-Intersection-Property-Classification-20261228/README.md)** · Exact polyhedral, ℓp and semialgebraic norm classifications, complete proofs and source credits, downloadable PDF and TeX. No external submission or review claim.
 
