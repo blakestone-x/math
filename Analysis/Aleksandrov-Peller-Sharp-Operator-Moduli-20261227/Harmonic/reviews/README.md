@@ -1,0 +1,10 @@
+# Internal mathematical reviews · 28 December 2026
+
+[Manuscript](../paper.pdf) · [Research guide](../README.md) · [Formal scope](../formal/README.md)
+
+These reports come from research agents working on different parts of the problem. They include earlier versions and alternative proofs. They are internal checks, with no external certification or conclusive originality determination.
+
+* [Problem statements and literature](harmonic-prior.md) checks the actual questions and the Russian 2019, 2022 and 2026 sources. The [final report](harmonic-final-audit.md) also compares the 2013 model-space theorems. Their individual rational terms are particularly close. The paper now cites both the 2013 derivative conditions and the related area estimate.
+* [Lower examples](harmonic-lower-review.md) separates failure of the three regularity properties, checks the Cayley substitution and the line argument, and discusses the boundary Schur test. [Upper estimates](harmonic-upper-review.md) includes an alternative quasicommutator derivation and then checks the assembled finite Schatten proof against the weak type theorem.
+* [Representation audit](cauchy-review.md) tests the two-sided pole argument and derives stronger criteria. The [assembled proof review](harmonic-final-audit.md) checks the actual single samples, three quotient arguments, critical weighted inversion, distance to the closure, and the dimension and exponent choices in the lower bound. Its inversion tests are supporting computations. The proof uses uniform geometric sums.
+* [General extension investigation](extension-cycle.md) and [finite-set result](extension-cycle.finite.md) are separate research notes on the 2026 problem. The first gives a uniform theorem for a fixed number of retracts, a reduction to compact countable sets and a dual test. The second proposes a sharp logarithmic bound for extension of scalar Lipschitz data from a finite set. The unrestricted question uses the original **operator** Lipschitz norm. Neither estimate settles it. These notes have had less review than the harmonic manuscript.

@@ -67,3 +67,7 @@ diff -u <(pdftotext -layout paper.pdf -) <(pdftotext -layout "$out/paper.pdf" -)
 ~~~
 
 The [exact rational tests](checks.txt) exercise centering, first moments, 17 overlapping correction terms on 64 leaves, action on every input in both coordinates, the order of noncommuting factors, and the martingale and terminal-leaf energy estimates. They use synthetic data for those identities and a discrete skew matrix for the centering check. Additional exact checks cover 23,376 ordered pairs in the disk construction and the Haar tests at depths 1 through 6. The remaining 25 polar, 16 tensor and 900 supplementary polar tests use floating point arithmetic. The fifteen Lean results verify supporting inequalities, including the corrected $\epsilon/p$ polar normalization. The scripts do not certify the full proof.
+
+## Follow-up on the trace exponent · 28 December 2026
+
+A [Walsh construction](reviews/lower-cycle.md) with a [concave majorant proof](reviews/lower-cycle-bellman.md) gives a trace ratio at least $c h^{2/3}$ on every complete lacunary binary planar tree of height $h$ with one arbitrary direction per level and consecutive scale ratios at most $10^{-3}/h$. The scalar argument has a [matching minimax upper bound](reviews/bellman-review.md). The upper bound covers the martingale model. The full matrix variation bound, and the extremum over all planar configurations, remain open. See the [continuation](HANDOFF.md) and the [harmonic extension results](../../Harmonic/README.md).

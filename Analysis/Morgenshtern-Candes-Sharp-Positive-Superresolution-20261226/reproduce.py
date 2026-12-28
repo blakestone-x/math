@@ -45,8 +45,8 @@ def identical(path, expected, actual):
 
 def manuscripts():
     sources = list(paths("paper.tex"))
-    if len(sources) != 56 or {s.with_suffix(".pdf") for s in sources} != set(paths("paper.pdf")):
-        raise SystemExit("Expected 56 source and PDF pairs")
+    if len(sources) != 57 or {s.with_suffix(".pdf") for s in sources} != set(paths("paper.pdf")):
+        raise SystemExit("Expected 57 source and PDF pairs")
     for tex in sources:
         base = tex.parent
         with tempfile.TemporaryDirectory() as out:
@@ -60,8 +60,8 @@ def manuscripts():
 
 def formal(mathlib):
     receipts = list(paths("receipt.txt"))
-    if len(receipts) != 29 or len(list(paths("*.lean"))) != 69:
-        raise SystemExit("Expected 29 receipts and 69 Lean sources")
+    if len(receipts) != 30 or len(list(paths("*.lean"))) != 70:
+        raise SystemExit("Expected 30 receipts and 70 Lean sources")
     audit = 0
     for receipt in receipts:
         base = receipt.parent
@@ -69,7 +69,7 @@ def formal(mathlib):
         actual = command(base, "bash", *args)
         identical(receipt, receipt.read_bytes(), actual)
         audit += actual.count(b"depends on axioms") + actual.count(b"does not depend on any axioms")
-    if audit != 394:
+    if audit != 405:
         raise SystemExit(f"Unexpected axiom report count {audit}")
     print("Lean axiom reports", audit, flush=True)
 

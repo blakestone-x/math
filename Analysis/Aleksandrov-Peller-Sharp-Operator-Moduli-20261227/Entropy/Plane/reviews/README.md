@@ -20,3 +20,7 @@ The source search has gaps, particularly older literature. The reports found no 
 * [Quotient audit](quotient-audit.md) derives the direct trace test on line slices and checks both induced maps. [Ideal audit](GK-review.md) examines Problem 5.10, the spectral convention, minimal-ideal membership and the limits of the constants. Its optional argument for norms equivalent to operator norm is separate from the manuscript.
 
 These reports were written at different stages. Theorem numbers, constants and descriptions of proposed improvements in the reports can predate the assembled paper. The scripts [rotating-check.py](rotating-check.py) and [trace-polar-audit.py](trace-polar-audit.py) run from [the parent verification script](../verify.py). They include floating point stress tests, distinguishable from the exact checks by the [transcript](../checks.txt).
+
+## Follow-up on the trace exponent · 28 December 2026
+
+[Initial lower-bound investigation](lower-cycle.md) gives the Walsh realization and first strategies. The obstruction at its end is overcome by the [Bellman proof](lower-cycle-bellman.md). The [adversarial review](bellman-review.md) checks the nonaccumulating envelope gap and adds a sharp upper theorem for the scalar model. [Matrix recovery investigation](channel-cycle.md) records a stronger weighted polar error and examples obstructing simple power estimates. These are research notes following the manuscript.
