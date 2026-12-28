@@ -33,3 +33,5 @@ The source preprint Theorem3.3 n^{O(δ_max)} and final ISAAC Theorem5 concern ve
 
 
 [Formal lane audit](Audit-Formal.md) · [Energy audit](Audit-Energy.md).
+
+[Actual finite decision-equivalence Lean proof](HedgeForest-Lean/README.md) accompanies the forest construction; complexity-class conclusions remain prose.
