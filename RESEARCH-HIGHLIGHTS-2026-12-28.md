@@ -1,5 +1,11 @@
 # Research highlights — 28 December 2026
 
+## Complete polyhedral norm classification and actual X3C graph proof · 28 December
+
+**[Intersection property: exact polyhedral classification and a broad smooth class](Geometry/Adams-Polyhedral-and-Smooth-Intersection-Property-20261228/README.md)** · All finite-dimensional polyhedral norms characterized by products of intervals and centrally symmetric polygons; C¹,¹ strongly convex squared norms also satisfy IP. Triple cold for each. Classical Moreno–Schneider same-class different-property and prior GH bound credited, arbitrary norm classification open.
+
+**[Literal X3C graph, NO gap and constructive YES witness in Lean](Game-Theory/Benedek-Ordinary-Permutation-Game-Nucleolus-Polynomial-20261228/Lean-X3CGraph/README.md)** · 132 declarations, 264 axiom reports, independent replay. Actual graph combinatorics establish NO gap ≥1/(108m²) and YES example −1/(18m), not assumed. Full nucleolus/complexity still outside exact formal scope.
+
 ## Perfect compatibility hardness and a benchmark for Erdős #604 · 28 December
 
 **[Perfect compatibility with exactly two vertices per country](Game-Theory/Benedek-Weakly-Close-Matching-Width-Two-Two-Weights-20261228/Perfect-Compatibility.md)** · The same fixed-weight matching OP1 remains strongly NP-complete even when all maximum matchings are perfect, each country exactly two, all data fixed. Three cold audits; not a separate original problem solution.

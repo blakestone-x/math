@@ -21,3 +21,7 @@ The [Benedek–Biró–Csáji–Johnson–Paulusma–Ye EJOR 2026 paper, §5](ht
 
 ### Weighted clone and source arithmetic verified in Lean
 [Weighted clone extension](Lean-WeightedClone/README.md) independently replayed 70 declarations, including 42 beyond the first gadget. Actual weighted-value preservation, coalition cardinality and width-two fiber, exact rational count-case gap and equal-efficient uniqueness are formalized; graph combinatorial count/no-cover implications and full complexity theorem remain outside formal scope.
+
+
+### Literal X3C graph and both gap directions in Lean
+[132-declaration exact graph formalization](Lean-X3CGraph/README.md) independently compiled and imported. Actual graph counting and exceptional no-cover exclusion now proven, not hypotheses. Explicit YES witness gives negative slack; NO exact gap positive for all feasible proper coalitions. Full grand packing and complexity/nucleolus not yet formalized in this packet.
