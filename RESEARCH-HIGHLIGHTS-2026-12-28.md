@@ -9,6 +9,10 @@
 
 **[Q17 odd inversion obstruction: actual Lean theorem](Graph-Theory/Horsch-Picasarri-Arrieta-FixedInversion-Q17-OddObstruction-EvenTheorem-20261228/Lean-Odd-Obstruction/README.md)** · 41 declarations and 82 standard-only axiom reports; all actual tournament arcs, cut counts, individual outdegree parity under any sequence of exact odd p inversions, explicit family contradiction. Full existential negative-feasibility answer, not full classification or the APX theorem.
 
+## Functional limit transfer for branching random walks and failure of almost-sure transfer · 28 December
+
+**[Empirical ancestral path FCLT at finite offspring mean; explicit counterexample to general a.s. convergence](Probability/Fellin-Kaiser-BRW-Ancestral-Functional-Transfer-AS-Counterexample-20261228/README.md)** · Conditional spatial convergence in probability for almost every surviving genealogy, even infinite offspring LlogL; a bounded-degree nearest-neighbor chain with all-start common Brownian FCLT and deterministic binary branching has two a.s. distinct subsequential endpoint laws. Perturbation gives irreducible counterexample with positive failure probability. Classical Seneta–Heyde/Biggins/Weibel prior; specific biased spatial GW a.s. remains open. Seven-page manuscript and two cold audits.
+
 ## Full uniform APX-hardness conjecture and formal dimension-five Tverberg lower theorem · 28 December
 
 **[Conjecture 19/8.3: one absolute approximation hardness constant for all fixed p≥3,k≥1](Graph-Theory/Horsch-Picasarri-Arrieta-FixedInversion-Q17-OddObstruction-EvenTheorem-20261228/Uniform-APX-Hardness.md)** · Complete conditional proof under P≠NP, using batched bounded-degree Vertex Cover items, exact selected-vertex accounting, and finite small-p known bounds. Two cold audits and director. No claim new small-p theorem or optimal ε.
