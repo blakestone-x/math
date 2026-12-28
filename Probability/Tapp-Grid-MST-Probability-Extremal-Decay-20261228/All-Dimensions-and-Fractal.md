@@ -87,3 +87,5 @@ Fractal tree generator: recursively for square anchored x,y with side 2^k, at k=
 The proof of all-d sharp lower from Hall and triangular grouping is a genuine higher-dimensional generalization of named source answer. Thermodynamic limit and strict upper gap are broad results even without full maximizing tree shape or closed value; the fractal effective answer addresses Q11.2 existence/value computability, explicitly not closed expression in familiar constants or efficient practical approximation. Gaussian Jensen conjecture 11.3 remains open here. Author source and current prior searches recorded; independent further specialty gate and two audits required.
 
 [Geometry audit](Audit-Geometry.md) · [Hypercube audit](Audit-Hypercube.md). Exact 4×4 fractal probability independently reproduced by two dual chord-subset integer DP runs, 1522649411196673/107716736412020736000. No closed-form fractal constant claimed.
+
+[Finite Hall and rank-packet Lean core](GridMSTPackets-Lean/README.md) accompanies the finite packet argument; graph boundary and probability asymptotics remain prose.

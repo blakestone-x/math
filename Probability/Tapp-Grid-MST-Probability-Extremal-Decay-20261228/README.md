@@ -48,3 +48,15 @@ Direct exact source PDF p2 screenshot, v3 HTML theorem/definition and §§10–1
 Core novel argument is Hall matching + grouping interval orientations + independent triangular constraints. It does not estimate variance of log passing time and does not claim CLT large-deviation extrapolation.
 
 [Geometry audit](Audit-Geometry.md) · [Hypercube audit](Audit-Hypercube.md) · [All-dimensional and fractal companion](All-Dimensions-and-Fractal.md).
+
+## Conjecture 11.3 is false under its actual hypotheses
+
+[Full counterexample](Conjecture11-3-Double-Comb.md): square-grid double combs satisfy all three stated assumptions, with exactly Q=1/4 and a finite strictly positive scaled log-passing-time variance limit along a source-admissible infinite subsequence. Hence the conjectured variance formula gives the wrong decay base. Two independent mathematical/source audits passed. This is not a claim against the source's proved Theorem 6.5, nor explicit CLT or scalar variance.
+
+## Information-theoretic companion
+
+[Uniform entire nonnegative Rényi entropy spectrum and exponential AEP](Uniform-Renyi-Entropy-Spectrum.md) on all finite-range periodic lattices, arbitrary Følner shapes, and infinite free/wired MSF edge restrictions, two independent mathematical/source audits. No negative orders or full large-deviation claim.
+
+## Finite Hall and rank-packet Lean core
+
+[36 checked declarations](GridMSTPackets-Lean/README.md), fresh module and standalone importer with 72 axiom reports (all standard or fewer), actual finite Hall saturation, disjoint packet labels and exact uniform rank count. Infinite-grid asymptotic and iid continuous rank distribution remain prose.
