@@ -1,4 +1,8 @@
 # Research highlights — 28 December 2026
+## Exact rare spectral tails for arbitrary complex random-permutation polynomials · 28 December
+
+**[All-rank tangle thresholds for signed and complex coefficient polynomials](Probability/Parraud-ArbitraryComplex-RandomPermutationSpectralTails-AllRanks-20261228/README.md)** · Complete source coefficient-extension question: every fixed scalar or matrix polynomial, every rank m≥1, exact tail exponent N^−m between consecutive model norm thresholds, plus spectral windows for selfadjoint evaluations. Polynomial filter removes the trivial representation where it is extraneous; classical low-rank expansion and finite-tangle embedding support the proof. Two independent cold audits and director reconstruction. No full neighborhood large-deviation principle or threshold-boundary claim.
+
 ## Optimal output-sensitive incompatibility graph construction for binary trees · 28 December
 
 **[Many binary phylogenetic trees in O(nk+d) deterministic time](Graph-Algorithms/Lafond-Many-Binary-Trees-Optimal-Incompatibility-20261228/README.md)** · Full same-leaf-set binary subclass of Lafond's WABI2026 many-tree question, including unrooted binary. Canonical interval-string IDs, maximal laminar missing-cluster charge, compressed common zones; input/output complexity optimal. Two cold audits and director review. Multifurcating trees remain open, source pair method and prior common-split preprocessing credited.
