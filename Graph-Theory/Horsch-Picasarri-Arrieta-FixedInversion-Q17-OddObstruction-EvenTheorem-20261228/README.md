@@ -9,3 +9,7 @@ The companion shows **no even-p counterexample** for simple directed graphs allo
 ## Complete uniform inapproximability conjecture
 
 [Full Conjecture 19 / arXiv v3 Conjecture 8.3](Uniform-APX-Hardness.md): a single positive approximation-hardness gap works for all fixed p≥3,k≥1 under P≠NP, even on 2k-edge-connected oriented graphs. Large p via bounded-degree vertex-cover batching; finite smaller p via source Theorems 5.3 and 5.9, constants uniform in k. [Cold audit 1](APX-Audit-1.md) · [Cold audit 2](APX-Audit-2.md) · [Director audit](APX-Director-Audit.md). No new small-p claim, no optimal hardness constant, priority provisional.
+
+## Stronger exact tournament classification
+
+[All-order odd p classification](Odd-Tournament-Classification.md), n≥p+2. At n=2k+1 all outdegree parities must equal k mod 2; at n=2k+2 precisely k+1 labels must have parity k+1; at n≥2k+3 every tournament can be made k-arc-strong. For smaller n impossible by degree. This gives a sharp threshold for tournaments wherever p permits the counterexample; non-tournament odd threshold remains open. Elementary matching-edge parity adjustment and classical clique span/triangle toggle. [Cold audit 1](Tournament-Audit-1.md) · [Cold audit 2](Tournament-Audit-2.md) · [Director](Tournament-Director-Audit.md).

@@ -5,6 +5,8 @@
 
 **[Phylogenetic incompatibility: a conditional complexity barrier and two random-tree universality classes](Graph-Algorithms/Lafond-Many-Binary-Trees-Optimal-Incompatibility-20261228/README.md)** · Height-two arbitrary branching yields quadratic Boolean matrix multiplication if the open optimal algorithm exists, with classical overlap/BMM prior credited; no unconditional lower bound. Iid random split environments give entropy law incl Yule coefficient 2; uniform PDA cladograms have sharply different expectation (2/√π)n^{3/2}log n. Dual cold audits per proof, no PDA typical-concentration claim.
 
+**[Exact odd-size tournament inversion classification at every admissible order](Graph-Theory/Horsch-Picasarri-Arrieta-FixedInversion-Q17-OddObstruction-EvenTheorem-20261228/Odd-Tournament-Classification.md)** · For n=2k+1 or 2k+2, exact individual outdegree parity criteria; for n≥2k+3 always possible when n≥p+2. Sharp tournament-only threshold (where p permits), not arbitrary digraphs. Elementary score-pairing and clique-span proof, two cold audits.
+
 ## Full uniform APX-hardness conjecture and formal dimension-five Tverberg lower theorem · 28 December
 
 **[Conjecture 19/8.3: one absolute approximation hardness constant for all fixed p≥3,k≥1](Graph-Theory/Horsch-Picasarri-Arrieta-FixedInversion-Q17-OddObstruction-EvenTheorem-20261228/Uniform-APX-Hardness.md)** · Complete conditional proof under P≠NP, using batched bounded-degree Vertex Cover items, exact selected-vertex accounting, and finite small-p known bounds. Two cold audits and director. No claim new small-p theorem or optimal ε.
