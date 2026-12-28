@@ -1,5 +1,18 @@
 # Research catalog — Blake Stone
 
+
+## Selected audited research additions — 28 December, 21:55 UTC
+
+This new ranked shortlist supplements, rather than renumbers, the older detailed ranking below. Internal mathematical checks are not peer review; all first-priority claims remain provisional.
+
+1. **[Exact intersection-property criterion for semialgebraic smooth strictly convex norms](Geometry/Adams-Polyhedral-and-Smooth-Intersection-Property-20261228/README.md)**: complete polyhedral and classical ℓp classifications, broad C¹,¹ strongly convex sufficient class, and necessary/sufficient semialgebraic C² curvature balance with an exact real-algebraic decision procedure. General norms remain open; classical Moreno–Schneider different-property classification and He GH theorem credited.
+2. **[Weighted width-two nucleolus reduction mathematically formalized in Lean](Game-Theory/Benedek-Ordinary-Permutation-Game-Nucleolus-Polynomial-20261228/Lean-Literal-Reduction/README.md)**: 309 declarations, 618 independently replayed axiom reports; actual graph, imputation nucleolus and exact Boolean X3C reduction proof. Complexity-class inference and machine-model running time not formalized; ordinary weighted P and unweighted width four proofs remain separately documented.
+3. **[Sharp minimax total variation for heavy-tail diffusion sampling](Statistics/Yu-Yu-HeavyTail-Diffusion-Minimax-TV-20261228/README.md)**: exact three regimes including critical logarithm; fractional Sobolev and exponential tails; Gaussian reverse conditional-law realization. Lower bounds assume nondegenerate slack, existing density-estimation prior credited.
+4. **[A 1992 graph core recognition question](Discrete-Mathematics/Hell-Nesetril-1992-Core-Recognition-Independence-Three-20261228/README.md)**: coNP-completeness at independence number three contrasting prior polynomial threshold ≤2, independent internal audits, standalone manuscript.
+5. **[Activated random walk Gumbel all divergent lower scales](Probability/Junge-Kaufman-Meisel-ARW-Gumbel-All-Divergent-Sink-Scales-20261228/README.md)**: principal killed-semigroup method removes polynomial lower gap within source moderate upper regime; He critical and upper prior credited.
+6. **[Fair matching complexity sharp width/weight threshold](Game-Theory/Benedek-Weakly-Close-Matching-Width-Two-Two-Weights-20261228/README.md)**: strongly NP-complete at width two and two fixed weights; companion exact two-vertex countries and perfect graph matchings. No fixed country-count OP2 claim.
+7. **[Generalized Erdős distance program](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/README.md)**: sharp square-grid bridge-log law and geometric lattice scope. [Pair/record benchmark](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/pinned-604-additive-sets/Grid-Pair-Record-Benchmark.md) rejects a false fixed-fraction shortcut. Unrestricted strong #604 remains open; independent author research distinguished from swarm.
+
 ## Probability · Gaussian barriers and rare events · 28 December 2026
 
 - [Fixed asymmetric barriers](Probability/Feldheim-Feldheim-Mukherjee-Two-Sided-Barriers-20261228/README.md). Periodic averaging after entropy centering, one-sided and two-sided exponents, conditional mean and strict spectral comparison. Includes an infinite-density exception in the source's stated class.

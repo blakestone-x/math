@@ -1,5 +1,17 @@
 # Proof fleet scoreboard
 
+
+## Audited research results, 28 December 21:55 UTC
+
+| Result | Status | Scope and remaining work |
+|---|---|---|
+| [Semialgebraic smooth norm intersection property](Geometry/Adams-Polyhedral-and-Smooth-Intersection-Property-20261228/README.md) | Three mathematical audits | Exact semialgebraic strictly convex C² criterion; all polyhedral and ℓp families; arbitrary norms open. |
+| [Weighted width-two literal reduction](Game-Theory/Benedek-Ordinary-Permutation-Game-Nucleolus-Polynomial-20261228/Lean-Literal-Reduction/README.md) | 309 Lean declarations, 618 reports independently replayed | Entire mathematical X3C graph and nucleolus reduction; not formal complexity-class/runtime theorem, unweighted outside scope. |
+| [Heavy-tail minimax TV](Statistics/Yu-Yu-HeavyTail-Diffusion-Minimax-TV-20261228/README.md) | Three mathematical audits | Exact rates for nondegenerate classes, critical log, reverse Gaussian conditional-law sampling. |
+| [ARW slowly divergent sink Gumbel](Probability/Junge-Kaufman-Meisel-ARW-Gumbel-All-Divergent-Sink-Scales-20261228/README.md) | Three mathematical audits | Lower gap only, existing critical/upper prior credited. |
+| [Fair matching width two, fixed weights](Game-Theory/Benedek-Weakly-Close-Matching-Width-Two-Two-Weights-20261228/README.md) | Independent audited proof | Complete fixed width/weight source branch; perfect exact-two companion. |
+| [Grid record benchmark for #604](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/pinned-604-additive-sets/Grid-Pair-Record-Benchmark.md) | Two mathematical audits | Classical arithmetic calibration refutes a proposed shortcut, unrestricted #604 open. |
+
 ## Gaussian crossings and hard walls · 28 December 2026
 
 **Proof proposals awaiting independent review.** The source-level questions and exceptions are distinguished in the two proof reviews.
