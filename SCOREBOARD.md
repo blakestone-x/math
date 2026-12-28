@@ -10,6 +10,8 @@
 
 - [Exact near-cutoff conductance classification](Graph-Theory/Bassan-Simon-Skerman-Spiro-Exact-Conductance-Spectrum-Near-Five-Ninths-20261228/README.md): eleven templates, five arithmetic families, unique eventual extremizer. Two mathematical audits and independent 2,568-case exact supplemental checker; finite-small spectrum open. [Four-page manuscript](Graph-Theory/Bassan-Simon-Skerman-Spiro-Exact-Conductance-Spectrum-Near-Five-Ninths-20261228/Conductance.pdf). [Lean finite core and arithmetic](Graph-Theory/Bassan-Simon-Skerman-Spiro-Exact-Conductance-Spectrum-Near-Five-Ninths-20261228/Lean/README.md): 47 kernel-checked theorem statements; source stability and general graph reduction remain prose.
 
+- [Eide–Prałat sparse general-position density](Graph-Theory/Eide-Pralat-Sparse-General-Position-Leaf-Law-Core-Certificate-20261228/README.md): exact bounded-mean and giant/fractional laws; prior He ordinary logarithmic exponent, no first solve claim.
+
 - [Gabriel star and EMST DFS entropy companion](Computational-Geometry/Antic-Fiala-Gabriel-Stars-DFS-Entropy-20261228/README.md): exact star result and general bounds, not unrestricted source Q3.
 
 - [Three-token complete bipartite all-aspect asymptotics](Graph-Theory/BenitezBobadilla-ThreeToken-Bipartite-Domination-All-Aspect-20261228/README.md): exact two-phase formula and all-growth-rate leading term, not full finite or k≥4.
