@@ -7,3 +7,7 @@
 
 ### Complete classical ℓp classification
 [Exact ℓp dichotomy](Lp-Dichotomy.md): in dimensions ≥3 only p=2 or ∞ satisfy the intersection property; in dimension≤2 all p qualify, as already known. For 1<p<2 and 2<p<∞ explicit two open unit balls fail for every sufficiently large dilation, with full ambient separator. p=1 uses the polyhedral classification. Three cold checks and topical direct prior gates; arbitrary norms remain open.
+
+
+### General necessary C² obstruction
+[Uniform directional curvature balance](C2-Curvature-Balance.md): for any C² norm satisfying the property, curvature in a common tangent at a supporting normal is uniformly controlled by curvature of every positive decomposition into supporting normals annihilating that tangent. Explicit disconnected exterior from violating configuration, at most 3(d−1) unit balls. Strictly convex case yields homogeneous curvature profile comparable to subadditive envelope. Necessary only; no all-C² sufficiency claim. [Three audits](Audit-Curvature-Analysis.md), [proof](Audit-Curvature-Proof.md), [director](Audit-Curvature-Director.md).

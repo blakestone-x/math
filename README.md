@@ -18,6 +18,12 @@
 
 **[Planar boundary-supported convex order and repaired projection argument](Geometry/Tokmachev-Projection-Convex-Order-Total-Splittability-20261228/Planar-Boundary-Support.md)** · Exact all-probability continuous planar criterion, finite pairwise chord certificate, higher-dimensional obstruction prior-derived; fixes false unrestricted Tokmachev Lemma2 and unsupported crossing location while preserving the planar equal-centroid theorem. Bhandari finite and NRY cap results credited; dual cold.
 
+## All slowly divergent random-walk sink scales and curvature obstruction · 28 December
+
+**[ARW Gumbel lower gap eliminated](Probability/Junge-Kaufman-Meisel-ARW-Gumbel-All-Divergent-Sink-Scales-20261228/README.md)** · Exact source normalization for r/√n→∞ arbitrarily slowly within moderate upper range; principal killing and moving hazard method. Three cold checks, He critical and upper prior credited.
+
+**[Uniform directional curvature-balance obstruction](Geometry/Adams-Polyhedral-and-Smooth-Intersection-Property-20261228/C2-Curvature-Balance.md)** · For any C² norm, necessary quantitative inequality tested by explicit disconnected exterior intersections, ≤3(d−1) balls. Three cold audits; not sufficient alone.
+
 ## Exact ℓp intersection-property dichotomy · 28 December
 
 **[Classifying all finite-dimensional ℓp norms](Geometry/Adams-Polyhedral-and-Smooth-Intersection-Property-20261228/Lp-Dichotomy.md)** · In dimensions ≥3 exactly p=2 and p=∞ satisfy the property; explicit two-unit-ball counterexamples for 1<p<2 and p>2, every dimension ≥3. Positive endpoint/planar cases credited, three cold checks. No general norm classification.
