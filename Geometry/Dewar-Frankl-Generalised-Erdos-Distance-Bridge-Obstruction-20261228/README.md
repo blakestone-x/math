@@ -1,5 +1,11 @@
 # Generalized Erdős distances and the role of bridges
 
+## Erdős 604, probabilities at higher split powers · 28 December 2026
+
+[First-digit fibers](pin-couplings/fibers.md) proposes the sharp pin sum on Gaussian squares with arbitrary prime exponents in $Q\le m^{1-\epsilon}$ and positive density on the allowed sites, under either of two [marginal conditions](pin-couplings/README.md) at each history. Both allow very different probabilities on the full residues. At exponent one there are no restrictions. The proof controls changes using a minimum of two regularized scores and a bound on the number of inputs for each output at a singular prime.
+
+All 27 [grid checks](pin-couplings/replay.py) reproduce their saved outputs. A first digit determined by the past with arbitrary lifts at $p^2$ is already outside the new hypotheses. **Unrestricted strong #604 remains open.**
+
 ## Erdős 604, dimension of a potential counterexample · 28 December 2026
 
 [Rank from reflected pairs](pinned-604-additive-sets/pin-rank.md) strengthens the [seed site restriction](pinned-604-additive-sets/seed-pins.md) on arbitrary planar sets. With $L=\log(2n)$, failure of the strong maximum-pin estimate would force both the transcendence degree of the coordinates and the nullity of the linearized pinned equalities to be $o(n^{1/3}(\log L)^{2/3}/\sqrt L)$. For failure of the sum estimate the same holds on a subset of size $(1-o(1))n$.

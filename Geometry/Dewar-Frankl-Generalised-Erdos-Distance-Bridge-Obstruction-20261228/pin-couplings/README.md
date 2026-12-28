@@ -10,6 +10,15 @@ $$
 $$
 This would imply the strong maximum-pin bound by averaging. For a fixed connected simple graph with $v$ vertices and $k$ bridges the target is $\gg_G n^{v-1}/L^{k/2}$ labeled length records on injective drawings. **Both unrestricted problems remain open in this work.**
 
+## Uneven probabilities at higher split powers · 28 December 2026
+
+[First-digit fibers](fibers.md) extends the [squarefree argument](drift.md) to arbitrary split exponents under a choice of two marginal conditions. Take the same modulus size and density assumptions. Reveal a uniform label jointly on the nonsplit part, then in any fixed order on the split powers. At each history and on each side of $p^k$ allow either
+
+* at most $C$ supported full values over each digit modulo $p$, or
+* support size $a\le p^L$ with each digit modulo $p$ having probability at most $C/\min(a,p)$.
+
+The coupling is arbitrary. The proof uses the smaller of two observed scores. A [counterexample to using just one score](fibers.md#3-the-cost-of-changes) explains its role. See [§5](fibers.md#5-discarded-symbols-and-limitations) for the extension on acceptable symbols. [Exact checks](check_fibers.py) · [Output](fibers-results.txt)
+
 ## Arbitrary masks at squarefree split primes · 28 December 2026
 
 [Signed differences of scores](drift.md) proposes the sharp pin sum for every set of allowed Gaussian residues modulo $Q\le m^{1-\epsilon}$ with $v_p(Q)\le1$ at primes $p\equiv1\bmod4$. The points have fixed positive density among the allowed sites of the lattice square of side $m$. There are no hypotheses on support sizes, probabilities or correlations. Nonsplit prime powers are unrestricted.
@@ -105,4 +114,4 @@ The conditional steps are subject to the specified repository arguments and inte
 
 ## Reproduction
 
-Run `python3 replay.py` in this directory. The [runner](replay.py) uses the standard library and compares all twenty-six scripts with their corresponding text outputs. The tests check finite identities, examples, counts and exponent calculations. They cannot verify the full proofs, the asymptotic estimates or novelty.
+Run `python3 replay.py` in this directory. The [runner](replay.py) uses the standard library and compares all twenty-seven scripts with their corresponding text outputs. The tests check finite identities, examples, counts and exponent calculations. They cannot verify the full proofs, the asymptotic estimates or novelty.
