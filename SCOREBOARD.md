@@ -2,6 +2,8 @@
 
 ## Selected independently audited mathematical milestones · 28 December 2026
 
+- [2006 true-Harris spatial exhaustion and integrable equilibrium classification](Probability/Ferrari-Niederhauser-True-Harris-Harness-Spatial-Exhaustion-20261228/README.md): full rank≥3 same-coupling a.s. answer, all finite-variance centered noises; UI uniqueness scope only.
+
 - [Exact near-cutoff conductance classification](Graph-Theory/Bassan-Simon-Skerman-Spiro-Exact-Conductance-Spectrum-Near-Five-Ninths-20261228/README.md): eleven templates, five arithmetic families, unique eventual extremizer. Two mathematical audits and independent 2,568-case exact supplemental checker; finite-small spectrum open.
 
 - [Pareto spectra: exact orthant orbit, 2010 uniform mean and 2023 singular-count table](Random-Matrix-Theory/PintoDaCosta-Seeger-Sossa-Pareto-Spectral-Orbit-Mean-20261228/README.md): internally audited, prior Young ordinary spectral law explicitly credited; no random-count concentration claim.
