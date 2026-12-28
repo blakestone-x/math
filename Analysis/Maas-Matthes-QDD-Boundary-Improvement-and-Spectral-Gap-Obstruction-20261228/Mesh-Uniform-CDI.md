@@ -90,3 +90,8 @@ The parent direct source-ID registry gates WRS fulltext 1505.03178 zero, Diderot
 ## Actual weighted one-dimensional finite-volume Lean theorem
 
    [38 additional Lean statements prove the actual normalized one-dimensional finite-volume weighted CDI and source rate](Analysis/Maas-Matthes-QDD-Boundary-Improvement-and-Spectral-Gap-Obstruction-20261228/WeightedCDI-Lean/README.md), including cell-average curvature, exact Bregman shift/coalescence and differential Fisher identity for every mesh. 74 combined declarations independently replayed; arbitrary-dimensional product and flow transfer remain prose.
+
+
+## Arbitrary-dimensional actual product-grid CDI in Lean
+
+   [Complete arbitrary-dimensional finite rectangular-grid CDI kernel verification](Analysis/Maas-Matthes-QDD-Boundary-Improvement-and-Spectral-Gap-Obstruction-20261228/ProductCDI-Lean/README.md): exact normalized product generator, physical cell averages and mesh-uniform coefficient, 34 new and 108 combined Lean declarations independently replayed. The positive Fokker–Planck/QDD trajectory and implicit Euler transfer remain prose in this packet.
