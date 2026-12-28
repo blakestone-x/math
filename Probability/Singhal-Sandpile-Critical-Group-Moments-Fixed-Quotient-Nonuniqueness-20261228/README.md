@@ -109,3 +109,7 @@ Internal repository exact IDs 2607.10056 and 2606.10214 returned zero from curre
 ## Standalone manuscript
 
 [Ten-page PDF](Singhal-Parity-Resolved-Sandpiles.pdf) · [LaTeX source](Singhal-Parity-Resolved-Sandpiles.tex). Consolidates the audited fixed-aspect two-primary theorem and all-prime quotient-preserving obstruction only. Third independent fidelity/source check passed; two compile passes clean, all pages rendered and inspected. No formal full-proof or external peer-review claim. Critical-window results remain separate.
+
+## Kernel verification of the fixed-quotient perturbation mechanism
+
+[39 exact Lean declarations](MomentKernel-Lean/README.md): infinite annihilating q-series, actual cyclic-product homomorphism counts and signed moment cancellation, genuine quotient additive-group isomorphisms. Independent module/importer replay succeeded. Full probability-law construction and limiting matrix theorem remain prose.

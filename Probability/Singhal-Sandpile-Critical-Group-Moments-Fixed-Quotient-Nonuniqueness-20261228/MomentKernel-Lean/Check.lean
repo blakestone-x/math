@@ -1,0 +1,80 @@
+import SandpileMoments
+
+#check SandpileMoments.coeff_zero
+#print axioms SandpileMoments.coeff_zero
+#check SandpileMoments.coeff_succ
+#print axioms SandpileMoments.coeff_succ
+#check SandpileMoments.coeff_closed
+#print axioms SandpileMoments.coeff_closed
+#check SandpileMoments.triangular_exponent
+#print axioms SandpileMoments.triangular_exponent
+#check SandpileMoments.term_ratio_bound
+#print axioms SandpileMoments.term_ratio_bound
+#check SandpileMoments.term_summable
+#print axioms SandpileMoments.term_summable
+#check SandpileMoments.term_abs_summable
+#print axioms SandpileMoments.term_abs_summable
+#check SandpileMoments.G_zero
+#print axioms SandpileMoments.G_zero
+#check SandpileMoments.term_functional_recurrence
+#print axioms SandpileMoments.term_functional_recurrence
+#check SandpileMoments.G_functional
+#print axioms SandpileMoments.G_functional
+#check SandpileMoments.G_finite_product
+#print axioms SandpileMoments.G_finite_product
+#check SandpileMoments.G_at_inverse_powers
+#print axioms SandpileMoments.G_at_inverse_powers
+#check SandpileMoments.annTerm_eq
+#print axioms SandpileMoments.annTerm_eq
+#check SandpileMoments.ann_summable
+#print axioms SandpileMoments.ann_summable
+#check SandpileMoments.ann_abs_summable
+#print axioms SandpileMoments.ann_abs_summable
+#check SandpileMoments.ann_tsum_eq
+#print axioms SandpileMoments.ann_tsum_eq
+#check SandpileMoments.exact_scalar_annihilation
+#print axioms SandpileMoments.exact_scalar_annihilation
+#check SandpileMoments.cyclic_hom_count
+#print axioms SandpileMoments.cyclic_hom_count
+#check SandpileMoments.product_hom_count
+#print axioms SandpileMoments.product_hom_count
+#check SandpileMoments.pi_hom_count
+#print axioms SandpileMoments.pi_hom_count
+#check SandpileMoments.long_group_hom_count
+#print axioms SandpileMoments.long_group_hom_count
+#check SandpileMoments.homDiff_factor
+#print axioms SandpileMoments.homDiff_factor
+#check SandpileMoments.actual_hom_difference_summable
+#print axioms SandpileMoments.actual_hom_difference_summable
+#check SandpileMoments.actual_hom_difference_abs_summable
+#print axioms SandpileMoments.actual_hom_difference_abs_summable
+#check SandpileMoments.actual_hom_difference_annihilates
+#print axioms SandpileMoments.actual_hom_difference_annihilates
+#check SandpileMoments.actual_hom_difference_flat
+#print axioms SandpileMoments.actual_hom_difference_flat
+#check SandpileMoments.truncMap_surjective
+#print axioms SandpileMoments.truncMap_surjective
+#check SandpileMoments.cyclic_truncation_kernel
+#print axioms SandpileMoments.cyclic_truncation_kernel
+#check SandpileMoments.short_factor_killed
+#print axioms SandpileMoments.short_factor_killed
+#check SandpileMoments.truncation_kernel_exact
+#print axioms SandpileMoments.truncation_kernel_exact
+#check SandpileMoments.cyclic_p_torsion_count
+#print axioms SandpileMoments.cyclic_p_torsion_count
+#check SandpileMoments.target_p_torsion_count
+#print axioms SandpileMoments.target_p_torsion_count
+#check SandpileMoments.actual_hom_difference_all_cyclic_targets
+#print axioms SandpileMoments.actual_hom_difference_all_cyclic_targets
+#check SandpileMoments.truncatedGroupEquiv
+#print axioms SandpileMoments.truncatedGroupEquiv
+#check SandpileMoments.successive_truncated_quotients_equiv
+#print axioms SandpileMoments.successive_truncated_quotients_equiv
+#check SandpileMoments.cyclicHomEquiv
+#print axioms SandpileMoments.cyclicHomEquiv
+#check SandpileMoments.piHomEquiv
+#print axioms SandpileMoments.piHomEquiv
+#check SandpileMoments.productHomEquiv
+#print axioms SandpileMoments.productHomEquiv
+#check SandpileMoments.torsionPiEquiv
+#print axioms SandpileMoments.torsionPiEquiv
