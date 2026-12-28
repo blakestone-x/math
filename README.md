@@ -84,6 +84,10 @@ Can one extra pixel per car length change the odds of recognizing the last car? 
 
 ## Start here: selected audited discoveries
 
+**[Exact Gaussian rank-one ensemble Langevin spectrum and sharp gap](Probability/Tan-Chen-ALDI-Gaussian-RankOne-Exact-Spectrum-20261228/README.md)** · All ambient d and ensemble N on every nonzero rank-one invariant component. Explicit Hermite/spherical/Morse spectral sets and exact gap (N−2)/N for N≥3; sign components for N=2. Tan–Chen qualitative prior, prior project all-rank invariant law, classical Morse credited. Two cold audits, not full-rank total gap.
+
+**[Actual finite graph Lean support-isolation theorem for all-tree v-numbers](Algebra/Liwski-Dey-Binomial-Edge-Ideals-All-Tree-V-Numbers-20261228/Lean/README.md)** · 59 declarations, 118 independently replayed standard-or-fewer reports. Actual graph upper separator, internal vertex forcing and exact local component isolation, endpoint allocation; polynomial ideal and acyclic algebra degree-capacity proof remain prose.
+
 **[Exact hard quadratic budget for finite-interval weak driving](Mathematical-Physics/Naze-Exact-FiniteInterval-Quadratic-Budget-20261228/README.md)** · General continuous positive-type kernels, exact norm cap/equality phase and nonattainment, constant-rate criterion and corrected source Toeplitz/Hankel issue. Schied–Strehle v6 Example7 exponential cosh and capacitary prior credited. Two cold audits; no numerical misconduct or first regularization claim.
 
 **[Sharp moving-parameter positive magnetic Robin rectangles](Geometry/Vu-Positive-Magnetic-Robin-Moving-Parameter-20261228/README.md)** · For σ_B/√B→0, exact optimal b∼(12σ/B²)^{1/3} and energy∼3·12^{-1/3}σ^{2/3}B^{2/3} under fixed area/perimeter, even σ vanishes or grows. He P005861 fixed positive result prior; Vu v2 revised to true Neumann, no named current-conjecture solve. Dual audits.

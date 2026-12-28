@@ -9,3 +9,6 @@ The determinant product yields a separator and a rank-one divisibility argument 
 [Liwski latest v2](https://arxiv.org/html/2610.18213v2) §7.2 already establishes restricted internal-support and two-neighbor lower conditions under (H), plus partial equalities. Dey et al. empty-cut results and [He P006629](https://worldresearchstate.com/research/papers/WRS-P006629/v/1/) complete-binary-tree global resolution are prior. KPT global cycle result also prior; our earlier local cycle classification is separate. Only the unrestricted all-tree determinant-capacity formula and algorithm claimed as distinct; no all-graph or §4 Question2 general resolution. Three cold mathematical audits, historical priority provisional.
 
 [Proof](Proof.md) · [Director audit](Audit-Director.md) · [Hypercube audit](Audit-Hypercube.md) · [Prior audit](Audit-Prior.md).
+
+
+**[Actual Lean graph support-isolation proof](Lean/README.md):** 59 declarations, 118 standard-or-fewer axiom reports from independent fresh module and standalone importer. Full graph support-connected upper argument, internal-core forcing, exact local merged-component isolation, endpoint allocation. Polynomial ideal/transversal separator and acyclic degree-capacity algebra remain prose; the complete v-number result is not claimed fully formalized.
