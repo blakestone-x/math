@@ -1,0 +1,37 @@
+# Research handoff · 28 December 2026
+
+[Overview](README.md) · [Channel paper](paper.pdf) · [Scalar compression handoff](Variance/HANDOFF.md) · [Broader program](../../Morgenshtern-Candes-Sharp-Positive-Superresolution-20261226/FINDINGS.md)
+
+## Why this problem
+
+The motivation goes back to the dimension-independent information–disturbance inequalities in [Kretschmann, Schlingemann and Werner, Theorem 3](https://arxiv.org/abs/quant-ph/0605009). A closely related second problem is the design of codes for arbitrary error sets, Krüger and Werner's Problem 14. A third is [Weaver's lower quantum Turán problem](https://arxiv.org/abs/1802.07394v1). The upper problem for cliques has different quantifiers. See [the comparison](Variance/reviews/variance-prior.md). The three choices were linked by an opportunity to use the geometry of recovering a state to judge a candidate code, then to study the code search itself.
+
+* [Bény and Oreshkov](https://arxiv.org/abs/0907.5391v4) give fidelity duality. [Picozzi, Supplement (S1)](https://arxiv.org/abs/2611.07344v1) gives the crucial identity for optimized recovery in half diamond distance. Together with Fuchs–van de Graaf the two weak inequalities already follow. Exact boundary behavior calls for extremizers and equality cases. The equality set here changes with dimension even when adding arbitrary ancillary output space is permitted.
+* [Zhang, v2](https://yuxuanzhang1995.github.io/assets/pdf/agentic/tough-error-models-v2.pdf), 16 November 2026, gives general existence at $n\ge Dk-1$ and an ideal arithmetic search. [Liu, Theorem 1 and Section 4](https://arxiv.org/abs/2612.14414v1) treats the sharp rank-two case without a search time bound. The challenge was to exploit the quaternionic directions away from a critical point and to control ill-conditioned linear systems at higher ranks. Our polynomial estimates measure dense rational input size, and the explicit recovery gives an operational error. They have no implication of an efficient quantum circuit or exact finite-step termination.
+* Finite scalar sums of projections were classified by Kruglyak, Rabanovich and Samoilenko. The literature check includes [Musat and Rørdam](https://arxiv.org/abs/1806.10242v4), which already uses arithmetic to give nonclosed sets of quantum objects. See [source notes](reviews/channel-audit.md). The classification proof here is self-contained in the square-number case. The proposed new link is to equality in the optimized recovery bound.
+
+Both manuscripts need independent specialist review. The priority checks were targeted searches of primary papers, arXiv and Crossref. No conclusions depend on attributing the scalar classification or standard fidelity inequalities to this project.
+
+## How to reconstruct the channel proof
+
+1. Start with the two minimax formulas in [tradeoff.tex](tradeoff.tex). A distance-optimal center and a fidelity-minimax input must saturate every inequality at the dimension-free upper boundary. Commutation then isolates mass on a kernel. A small full-rank perturbation of the center rules out that endpoint. The common binary test with $a=(1-t)/2$ holds leakage fixed during flagged interpolation.
+2. In [finite.tex](finite.tex) bound the acceptance of a complementary-channel test by expanding a fidelity-optimal decoded isometry in Weyl coordinates. Combine this with the binary fidelity inequality. The two constraints exchange roles at $s=(1-2/n^2)^2$. For the reverse inequality use the diamond SDP to obtain $\Theta\le C_\sigma+t\Gamma$ in completely positive order. Weyl averaging gives $\Gamma\le n^2 C_{\Gamma(I/n)}$. Interpolate the two centers before measuring fidelity.
+3. At equality the classical overlap inequality is sharp term by term. This yields a public and a private part even if the original center or input is singular. Kraus orthogonality of the nontrivial Weyl translates forces the reference to be maximally mixed. Differentiating the center only on its support forces the public projection to have scalar partial trace. [equality.tex](equality.tex) gives both constructions and the arithmetic test. One early candidate, equality only at multiples of $1/n^2$, misses a qubit example with $t=1/3,\ s=17/36$. The finite search verified this example directly.
+4. In [gaps.tex](gaps.tex) direct sums with matching effects achieve the chords. For qubits the uniform input minimizes a useful square-root lower bound on the optimized fidelity in every eigenbasis. This observation need not follow in larger dimension, where off-diagonal row norms can differ. Under commutation, splitting into retained and added mass and minimizing a partial trace second moment proves chord optimality under the stated input condition. For noncommuting matrices there is generally no positive common part of the two states of trace one minus their trace distance. Replacing the scalar minimum by a matrix minimum without a proof breaks this route.
+
+## Main unresolved question and next operations
+
+With $M=n^2$, $a_0=0$, $a_{j+1}=1/(M(1-a_j))$, the unclassified gaps lie between consecutive $a_j$ and their reflections inside $[0,1-1/M]$. Except where proved, the **secant conjecture** is that the exact maximum on a gap $(a,b)$ is $L_{a,b}(t)=(2-a-b-1/M)t+ab$. Any counterexample must escape the hypotheses of the last theorem in [gaps.tex](gaps.tex). The upper bound on $s$ from the quadratic alone does not imply the conjecture.
+
+A precise first target is $s\le2(1-1/M)t$ for $n=3$ without assuming the uniform input is worst. Try the decoder SDP in [check_channel_audit.py](check_channel_audit.py) on complex isometries obtained by perturbing a flagged mixture of the $0,1/M$ extremizers, allowing rotations of the two environment flags through the system. Maximize the excess over the secant. Check any positive excess with rational primal data for the leakage upper bound and a rational dual solution for the decoding lower bound. Solver tolerances alone are inadequate.
+
+A second target is the uniform input without commutation. For a positive operator $X\le S\otimes I_n$, consider the stronger inequality
+$$
+\|\operatorname{Tr}_n\sqrt X\|_2^2+xy\operatorname{Tr} S
+       \ \ge\ (x+y)\operatorname{Tr}X,\qquad x=n(1-b),\quad y=n(1-a).
+$$
+It gives the desired public contribution when the complement consists of two separate flagged parts and the public part is dominated by a constant channel. It would not by itself decompose an arbitrary channel. For fixed $S$ the left square norm is concave in $X$ by Weyl averaging and Lieb concavity. Thus test $X=(\sqrt S\otimes I)P(\sqrt S\otimes I)$ for projections $P$ of arbitrary rank. The proof for $[P,S\otimes I]=0$ is already in the paper. The off-diagonal second variation around the direct sum of two extremal projection blocks is the next useful object. In particular a proof involving $\sqrt X$ cannot simply replace it with $(\sqrt S\otimes I)P$.
+
+## Verification
+
+The individual proof reports in [reviews](reviews) specify scope and source versions. The qubit and general algorithms are separate. [check_approximate.py](check_approximate.py) tests singular matrices and a stack of deficient rank with zero or small nonzero gradient. [verify.py](verify.py) adds exact arithmetic of reduced ratios and a numerical qubit test. The direct diamond test has a separate transcript and optional dependencies to keep it independent of the deterministic replay. The original abstract was corrected to require $D<n$ for the qubit algorithm.

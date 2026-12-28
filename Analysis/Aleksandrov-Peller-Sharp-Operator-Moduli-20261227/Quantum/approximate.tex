@@ -1,0 +1,401 @@
+\section{A polynomial search for general compression rank}
+\label{sec:approximate}
+
+We extend the variational method of \cite{Zhang} to a larger
+range of dimensions. The key step is a linear system coupling a
+variation to a correction term. Its number of unknowns exceeds
+its number of equations even when the matrix of compressed
+columns has full row rank. We first give the approximation
+algorithm, then deduce exact existence by compactness.
+
+Let $A_0=I,A_1,\ldots,A_{p-1}$ be complex Hermitian $n$-by-$n$
+matrices of operator norm at most one, of real span dimension $D$.
+Repetitions and dependencies are allowed. For $2\le k\le n$ put
+\[
+   r=(Dk-n)_+,\qquad u=\min(r,k),\qquad
+   \tau(T)=T-\operatorname{Tr}(T)I_k/k\quad(T\in M_k(\mathbb C)).
+\]
+For $X\ne0$ of size $n$ by $k$ write
+\[
+   R=\|X\|_F^2,\quad T_j=\tau(X^*A_jX),\qquad
+   f(X)=R^{-2}\sum_{j=0}^{p-1}\|T_j\|_F^2.
+\]
+Here $\|\cdot\|_F$ is the Frobenius norm and $\|\cdot\|$ the
+operator norm. Use any known bound $1\le\mu\le p$ satisfying
+\begin{equation}\label{eq:muvariance}
+       \sum_j\|X^* A_j X\|_F^2\le\mu\|X\|_F^4
+                         \quad\text{for all }X .
+\end{equation}
+One can always take $\mu=p$.
+
+\begin{theorem}\label{thm:polystack}
+Suppose
+\begin{equation}\label{eq:stackdim}
+                      D>u(2r-u).
+\end{equation}
+For $0<\delta\le1$ the algorithm below obtains a nonzero $X$
+with $f(X)\le\delta$ in at most
+$\lceil 2^{20}\mu^2/\delta^2\rceil$ iterations. For rational
+complex matrices and rational $\mu,\delta$, the search returns
+rational $X$ deterministically with bit cost per iteration
+polynomial in the dense input length, including the lengths of
+$\mu,\delta$. For arbitrary complex data a rank-$k$ simultaneous
+scalar compression exists.
+\end{theorem}
+
+For $r\le k$ the condition reads $D>r^2$, and for $r\ge k$
+it reads $D>k(2r-k)$. In particular $D\ge5$ suffices at
+$n=Dk-2$, one dimension below the general bound of
+\cite[Theorem~2.1]{Zhang}. The improvement can grow with $D$.
+For fixed $k$ and $D>k^2$, all integer deficits
+$r<(D+k^2)/(2k)$ are allowed. The rank-two result in
+Section~\ref{sec:search} gives a stronger guarantee when $k=2$.
+
+\subsection{A rational choice of subspace}
+
+The following elementary procedure avoids any promise on the
+gaps between distinct singular values. It uses only rational
+operations and comparisons on rational inputs.
+
+\begin{lemma}\label{lem:stackprojection}
+For a matrix $B$ with $k$ columns and $\lambda>0$, one can
+compute an orthogonal projection $P$ such that
+\begin{equation}\label{eq:support}
+   \|B(I-P)\|\le 2\lambda,\qquad
+   \|Bx\|\ge (\lambda/\sqrt{2})\|x\|\quad (x\in\operatorname{ran}P).
+\end{equation}
+For rational $B,\lambda^2$ the output is rational and the bit
+cost is polynomial in their input length.
+\end{lemma}
+\begin{proof}
+Put $A=B^*B$ and $h=\lambda^2/(4k)$. Among the $k+1$ equally
+spaced points of $[\lambda^2,2\lambda^2]$ including its endpoints,
+choose $t$ such that $[t-h,t+h]$ contains no eigenvalue of $A$.
+The intervals are disjoint. Inertia computations including nullities
+at their endpoints find such a $t$. By congruence elimination take a
+maximal positive subspace $S$ for $A-tI$. Project orthogonally
+onto $A^m S$ with $m=5k$ to obtain $P$.
+
+For the proof only, split into the spectral spaces above and
+below $t$ and write $A=A_+\oplus A_-$. The subspace $S$ is the
+graph of a map $J$ from the first to the second space, by
+positivity and dimension. Put $D_+=A_+-tI$, $D_-=tI-A_-$.
+Both are at least $hI$. Positivity gives
+$J=D_-^{-1/2} C D_+^{1/2}$ with $\|C\|\le1$.
+The image $A^m S$ is the graph of $J_m=A_-^m J A_+^{-m}$, and
+\begin{align*}
+ \|J_m A_+^{1/2}\|
+ &\le \frac{(t-h)^m}{\sqrt h}
+          \sup_{y\ge t+h}(y-t)^{1/2}y^{1/2-m}\\
+ &\le \sqrt{t+h}\left(\frac{t-h}{t+h}\right)^m
+ \le \sqrt{t+h}.
+\end{align*}
+The supremum is at $t+h$ by differentiation since
+$m\ge 1+t/(2h)$. Thus $\|J_m\|\le1$. On vectors $(v,J_m v)$
+the quadratic form of $A$ is at least $t\|v\|^2$. On vectors
+$(-J_m^*w,w)$ it is at most $(t+h+t-h)\|w\|^2$.
+This proves \eqref{eq:support}, with the empty spectral spaces
+also immediate.
+
+Inertia and a positive subspace are obtained by Hermitian
+elimination with one- or two-dimensional pivots. If all remaining
+diagonal entries vanish, a nonzero off-diagonal entry gives an
+invertible two-dimensional pivot of opposite signs. Its positive
+line can be chosen rationally by making the cross term positive.
+Lift the positive lines through the congruence. Schur complement
+entries are ratios of minors, so clearing denominators and using
+the determinant bound gives polynomial bit lengths. The triangular
+substitutions have the same property. Matrix powering to exponent
+$5k$ has polynomial bit cost, as seen by first clearing a common
+denominator. For a basis matrix $V$ of the resulting image use
+$P=V(V^*V)^{-1}V^*$, taking $P=0$ for the zero space.
+\end{proof}
+
+\subsection{A direction of descent}
+\begin{proof}[Proof of Theorem~\ref{thm:polystack}]
+Maintain $1\le\|X\|_F<2$ by rescaling by powers of two. Start at
+any unit coordinate matrix. We describe one step when
+$f=f(X)>\delta$. By \eqref{eq:muvariance}, $f\le\mu$.
+
+Let $L\subset\mathbb R^p$ be the orthogonal complement of the
+real relations between the $A_j$, and let $a$ be the orthogonal
+projection onto $L$ of the first coordinate vector.
+Then $\sum_j a_j A_j=I$. Define
+\[
+  M=[A_0X\ \cdots\ A_{p-1}X],\quad
+  B_j=T_j-f R a_j I_k,\quad
+  B=\begin{bmatrix} B_0\\ \vdots\\ B_{p-1}\end{bmatrix},\quad
+  G=MB .
+\]
+Both $B$ and $M^*$ take values in
+$\mathcal E=L_{\mathbb C}\otimes\mathbb C^k$, by the relations.
+For $W$ of the same size as $X$ consider
+\[
+ g(W)=\sum_j\|\tau((X+W)^*A_j(X+W))\|_F^2-f\|X+W\|_F^4 .
+\]
+Its constant term is zero and its linear term is
+$4\operatorname{Re}\operatorname{Tr}(W^*G)$.
+The quadratic part is
+\begin{align*}
+ q(W)={}&\sum_j\|\tau(X^*A_jW+W^*A_jX)\|_F^2\\
+ &+2\sum_j\operatorname{Tr}(B_j W^*A_j W)
+                  -4 f(\operatorname{Re}\operatorname{Tr}X^*W)^2 .
+\end{align*}
+The subtraction involving $a_j$ accounts for the term
+$-2 fR \|W\|_F^2$.
+
+Set
+\[
+       \lambda^2=\frac{f^2}{64\mu},\qquad
+       \eta^2=\frac{f\lambda^2}{16}=\frac{f^3}{1024\mu}.
+\]
+We claim that if $\|G\|_F^2<\eta^2$ one can find a nonzero
+$W$ with $q(W)\le-f\|W\|_F^2$. Apply
+Lemma~\ref{lem:stackprojection} to $B$ and $\lambda^2$ and set
+$d=\operatorname{rank} P$. The following negative bound is the
+reason for retaining the trace term in each $B_j$. We have
+\begin{equation}\label{eq:negtrace}
+     \sum_j\operatorname{Tr}(PB_j) A_j\le-\tfrac34 k f I_n .
+\end{equation}
+Indeed the sum with $I_k$ in place of $P$ is $-k fR I_n$.
+For the omitted part the vector of coefficients has Euclidean
+norm at most $\sqrt k\|B(I-P)\|_F\le2k\lambda$.
+Testing \eqref{eq:muvariance} on single-column inputs gives
+$\|\sum_j b_j A_j\|\le\sqrt\mu\|b\|_2$ for real $b$.
+The omitted sum thus has norm at most $2k\lambda\sqrt\mu=k f/4$.
+In particular $d\ge1$.
+
+\paragraph{A linear system.}
+Take unknowns $c\in L$, $Y\in\mathbb C^{n\times k}$ with $Y=YP$,
+and $U\in\mathbb C^{k\times k}$ with $U=PUP$. Write
+$Z=c\otimes P$, the vertical stack of $c_jP$. Solve
+\begin{equation}\label{eq:stacklinearsystem}
+             M^*Y=Z+BU,\qquad
+             PB^* Z=\sum_j c_j P B_j P=0 .
+\end{equation}
+The first equation takes values in maps from $\operatorname{ran}P$
+to $\mathcal E$. The second takes values in Hermitian matrices
+on $\operatorname{ran}P$. Thus over the reals the number of
+unknowns minus the number of constraints is at least
+\[
+       D+2nd+2d^2-2Dkd-d^2=D-d\big(2(Dk-n)-d\big)>0 .
+\]
+The final inequality follows by maximizing $d(2r-d)$ over
+$0\le d\le k$. Take a nonzero solution. Since $Z$ and $BU$
+are orthogonal in Frobenius inner product, $Y=0$ would force
+$Z=BU=0$, hence $c=0$ and by \eqref{eq:support} also $U=0$.
+Consequently $Y\ne0$. Writing $E=BU$, we have
+\begin{align*}
+ \|E\|_F^2
+ &=\operatorname{Re}\operatorname{Tr}(Y^*G U)
+ \le \|Y\|_F\|G\|_F\|U\|_F
+ \le \frac{\sqrt2}{\lambda}\|Y\|_F\|G\|_F\|E\|_F .
+\end{align*}
+In particular $\|E\|_F^2\le(f/8)\|Y\|_F^2$.
+
+\paragraph{Averaging variations.}
+Use the Hermitian matrices $H$ consisting of $e_{aa}$ with
+weight one and $e_{ab}+e_{ba}$, $i(e_{ab}-e_{ba})$ for $a<b$
+with weight $1/2$, where $e_{ab}$ are matrix units. Denote this
+weighted sum by $\sum_H'$. Multiplying matrix units gives
+$\sum_H' H T H=\operatorname{Tr}(T)I_k$ for every $T$.
+For $W_H=iY H P$ this yields
+\[
+ \sum_H'\|W_H\|_F^2=d\|Y\|_F^2,\qquad
+ \sum_H'W_H^*A_j W_H=\operatorname{Tr}(Y^*A_jY)P .
+\]
+The $j$th block of $M^* W_H$ is $ic_j P H P+i E_j H P$,
+where $E_j$ denotes the corresponding block of $E$.
+Its first summand is skew-Hermitian, so the positive term in
+$q(W_H)$ is at most $4\|E H P\|_F^2$. Its weighted sum is
+at most $4d\|E\|_F^2$. Now \eqref{eq:negtrace} gives
+\[
+ \sum_H' q(W_H)\le
+      4d\|E\|_F^2-\tfrac32 k f\|Y\|_F^2
+      \le -f\sum_H'\|W_H\|_F^2 .
+\]
+Testing the $k^2$ rational directions thus finds a nonzero
+one with the claimed property.
+
+\paragraph{Step length and rounding.}
+By \eqref{eq:muvariance} the vector-valued quadratic
+$X\mapsto(\tau(X^* A_j X))_j$ has norm at most
+$\sqrt\mu\|X\|_F^2$. Its real symmetric polarization has norm
+at most $\sqrt\mu\|X\|_F\|W\|_F$ on $(X,W)$, by polarizing
+unit inputs and applying the parallelogram identity. Expanding
+squares, the homogeneous part of degree $b$ in $g(W)$ is bounded
+in absolute value by
+$2\mu\binom4b\|X\|_F^{4-b}\|W\|_F^b$.
+For degree four the upper bound $\mu\|W\|_F^4$ suffices.
+The linear bound gives $\|G\|_F\le16\mu$.
+
+If $\|G\|_F^2\ge\eta^2$ set $V=-G/(64\mu)$. Then
+$\|V\|_F\le1/4$. The terms of degrees two through four in
+$g(V)$ sum to at most $(48+16+1)\mu\|V\|_F^2$, so
+$g(V)\le-\|G\|_F^2/(32\mu)$. Since
+$\|X+V\|_F^4\le(9/4)^4<32$, the loss drops by at least
+$f^3/(2^{20}\mu^2)$.
+
+Otherwise use the variation $W$ just constructed. Scale it by
+a power of two to $V$ with
+$f/(16\mu)\le\|V\|_F^2\le f/(4\mu)$. Averaging $g(V)$ and
+$g(-V)$ cancels the odd terms, leaving at most
+$-f\|V\|_F^2+\mu\|V\|_F^4\le-f^2/(32\mu)$.
+Both trial norms lie in $[1/2,5/2]$. The better trial therefore
+reduces the loss by at least $f^2/(2^{11}\mu)$, hence also by
+$f^3/(2^{20}\mu^2)$.
+
+Rescale the chosen trial to norm in $[1,2)$. On inputs of
+norm at least $1/2$ the function $f$ is $16\mu$-Lipschitz in
+Frobenius norm. Indeed normalization there costs at most a
+factor four, and the polarization bound gives Lipschitz
+constant $4\mu$ for the squared quadratic norm on the unit
+sphere. Round to dyadic entries with total Frobenius error at
+most $\delta^3/(2^{25}\mu^3)$, then rescale again if needed.
+The net decrease is at least $f^3/(2^{21}\mu^2)$. Stopping at once if the
+new loss is zero, we find that $1/f^2$ increases by at least $1/(2^{20}\mu^2)$
+per step, giving the claimed count.
+
+The rounding uses $O(1+\log(nk)+\log(\mu/\delta))$ fractional
+bits, so each iteration starts with data of polynomial bit
+length. Apart from Lemma~\ref{lem:stackprojection}, each step
+uses a fixed number of stages of rational matrix products,
+linear solves, comparisons and scalings by powers of two.
+One can simply impose all the matrix identities in
+\eqref{eq:stacklinearsystem} and the support constraints in real
+coordinates, without choosing orthonormal bases. Linear systems
+have polynomial bit cost by fraction-free elimination. The
+polynomial list of trial directions is tested independently.
+All bounds involving square roots are implemented by squared
+comparisons.
+
+Finally the descent construction applies also to arbitrary
+complex data in exact arithmetic. Let $\delta$ decrease to zero
+and take a convergent subsequence of normalized outputs on the
+unit sphere. Its limit $X$ satisfies $f(X)=0$. Since $A_0=I$,
+$X^*X=I_k/k$ and $\sqrt k X$ is the required isometry.
+\end{proof}
+
+\subsection{Channel codes and the role of the Kraus count}
+
+\begin{theorem}\label{thm:largercode}
+Let $E_1,\ldots,E_e$ be Kraus matrices of a channel
+$\mathcal N$ with input dimension $n$ and output dimension $b$.
+Put $D=\dim_{\mathbb C}\operatorname{span}\{E_a^*E_j\}$ and
+$s_0=\min(e,kb)$. Under \eqref{eq:stackdim}, for
+$0<\epsilon\le1$ one can find a $k$-dimensional encoding $Q$
+and a recovery $\mathcal R$ satisfying
+\[
+  \|\mathcal R\mathcal N\mathcal E_Q-\mathrm{id}_k\|_\diamond
+        \le\epsilon
+\]
+in at most $\lceil 2^{32}s_0^2 k^4/\epsilon^4\rceil$ search
+iterations, with deterministic bit cost polynomial in the dense
+input length and $1/\epsilon$ for rational input. The output
+representation is as in Theorem~\ref{thm:quatcode}.
+\end{theorem}
+\begin{proof}
+Use $I$ and the Hermitian real and imaginary parts of all
+ordered products $E_a^*E_j$, as in Section~\ref{sec:search}.
+Their real span has dimension $D$, since the product span is
+adjoint-closed and contains $I$. Put
+\[
+ W_X=[E_1 X\ \cdots\ E_e X],\qquad K_X=W_X^*W_X,
+ \qquad G_X=X^*X.
+\]
+The left side of \eqref{eq:muvariance} equals
+$\|G_X\|_F^2+\|K_X\|_F^2$. Both matrices are positive of
+trace $\|X\|_F^2$, so $\mu=2$ suffices. Analyze the output
+rescaled to $\|X\|_F=1$. With $\Lambda$ the matrix of traces
+of the $k$-by-$k$ blocks of $K_X$,
+\[
+ f(X)=\|G_X-I_k/k\|_F^2+
+              \|K_X-\Lambda\otimes I_k/k\|_F^2 .
+\]
+Indeed the two squared norms for Hermitian real and imaginary
+parts sum to the squared norm of the block, also after removing
+its trace. Here $\Lambda$ is a density matrix of rank at most
+$s_0$, being a Gram matrix of the $b$-by-$k$ matrices $E_aX$.
+
+Take $\delta=\epsilon^2/(32s_0 k^2)$ in
+Theorem~\ref{thm:polystack}. Then $G_X\ge I_k/(2k)$.
+For $Q=XG_X^{-1/2}$, $K=K_Q$ and $L=\Lambda\otimes I_k$,
+\begin{equation}\label{eq:largegrams}
+   \|K-L\|_F\le 2k\|K_X-\Lambda\otimes G_X\|_F
+                  \le 2k\sqrt{2 f(X)} .
+\end{equation}
+The first inequality is congruence by $I_e\otimes G_X^{-1/2}$,
+and the second uses $\|\Lambda\|_F\le1$.
+
+We refine the transpose recovery estimate to avoid a factor
+$\sqrt k$ in passing from Frobenius to trace norm. Use the
+partial polar decoder from Theorem~\ref{thm:quatcode}, now with
+logical dimension $k$ and fallback state $I_k/k$. Put $T=\sqrt K-\sqrt L$ and
+$S=\operatorname{Tr}_{\mathbb C^e}(T^2)$. The same cross-term
+calculation gives
+\[
+  \mathcal R\mathcal N\mathcal E_Q(\rho)-\rho
+       =\Psi(\rho)-(S\rho+\rho S)/2,\qquad
+  \Psi(\rho)=\operatorname{Tr}_{\mathbb C^e}
+                            [T(I_e\otimes\rho)T] .
+\]
+The Kraus operators of $\Psi$ are the blocks of $T$. Stacking
+them into a column $V$ gives $V^*V=S$, so multiplying by
+$V,V^*$ and taking a partial trace bounds
+$\|\Psi\|_\diamond\le\|S\|$. Thus the error is at most
+$2\|S\|$.
+
+Diagonalize $\Lambda$ with eigenpairs $(\lambda_a,v_a)$.
+For a unit vector $z$ put $w_a=v_a\otimes z$. Then
+\[
+ \|T w_a\|^2
+  =\| (\sqrt K-\sqrt{\lambda_a} I)w_a\|^2
+  \le \langle w_a,|K-\lambda_a I| w_a\rangle
+  \le \|(K-L)w_a\| .
+\]
+The first inequality is scalar functional calculus and the
+second is Cauchy--Schwarz. Terms with $\lambda_a=0$ vanish
+because $K_X$ is positive and its partial trace is $\Lambda$,
+so both $K_X$ and $K$ annihilate $v_a\otimes\mathbb C^k$.
+Summing over $a$ therefore yields
+\[
+    \langle z,S z\rangle\le\sqrt{s_0}\|K-L\|_F .
+\]
+By \eqref{eq:largegrams} the diamond error is at most
+$4k\sqrt{2s_0 f(X)}\le\epsilon$. The iteration count follows
+by substitution. The exact output formulas and evaluation
+argument in Theorem~\ref{thm:quatcode} apply unchanged because
+$Q$ is invariant under positive scalar rescaling of $X$.
+\end{proof}
+
+For comparison, \cite[Corollary~6.2]{Zhang} assumes
+square Kraus matrices, $e\ge2$ and $n\ge e^2k-1$, and gives an ideal-arithmetic bound of order
+$e^4k^4/\epsilon^4$. The bound here counts steps of a different
+algorithm. Each step can involve the linear system
+\eqref{eq:stacklinearsystem} and the projection in
+Lemma~\ref{lem:stackprojection}, so the iteration counts alone
+do not compare total arithmetic costs.
+
+\paragraph{Tough error models.}
+For an unnormalized $e$-dimensional linear error space in
+$M_n(\mathbb C)$, $e\ge 2$, put $D_0=e^2+1$ to allow for
+adjoining the identity to the pairwise product span. Take
+$k\ge2$ and any integer $r_0\ge0$ with
+\[
+ n=D_0 k-r_0,\qquad
+ F(r_0)<D_0,\qquad
+ F(r)=\max_{0\le d\le k,\ d\in\mathbb Z}d(2r-d).
+\]
+Then the worst-case largest correctable dimension is exactly
+$k$. Indeed if the actual dimension is $D=D_0-m$ and
+$r=r_0-km>0$, then $F(r)\le F(r_0)-km<D$ since $F$ increases
+by at least one per integer step on the nonnegative integers.
+For $r\le0$ the hypothesis of Theorem~\ref{thm:polystack}
+holds automatically. Apply the theorem to rescaled Hermitian
+generators. The resulting scalar compression of all pairwise
+products is the Knill--Laflamme condition. Since
+$r_0\le F(r_0)<D_0$, the upper construction of
+\cite[Section~3]{Zhang} gives $\lceil n/D_0\rceil=k$.
+This includes all the integer deficits in this criterion,
+among them $r_0=2$ for every $e\ge2$. The qubit result
+extends through the full rounding interval when $k=2$.

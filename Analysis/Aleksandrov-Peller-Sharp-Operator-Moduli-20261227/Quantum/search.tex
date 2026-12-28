@@ -1,0 +1,287 @@
+\section{Approximation at the sharp rank-two threshold}
+\label{sec:search}
+
+Let $H_0=I,H_1,\ldots,H_m$ be complex Hermitian $n$-by-$n$
+matrices. Repeated and dependent constraints are permitted.
+Write $D$ for the dimension of their real span, also the complex
+dimension of their complex span. The relevant rank-two threshold
+is $D<n$. Liu \cite[Theorem~1]{Liu} proves exact simultaneous
+scalar compression at this threshold, using a quaternionic dimension count
+and four Pauli rotations of a variation of a minimizing
+two-frame \cite[Lemma~4 and Section~4]{Liu}. The diagonal system of dimension $n$
+shows sharpness. This settles the case $k=1$ of the lower
+quantum Tur\'an conjecture in \cite[after Theorem~2.11]{Weaver}.
+For general compression rank $k$, Zhang
+\cite[Theorems~2.1, 5.1]{Zhang} proves existence and gives an
+ideal-arithmetic search at $n\ge Dk-1$. At $k=2$ that condition
+reads $n\ge 2D-1$.
+
+Here we use a homogeneous formulation. One step requires
+a single null-vector calculation and four trial evaluations.
+The update gives an iteration count at $D<n$ and a bit bound
+for rational inputs. We do not claim exact finite termination.
+
+\subsection{A quaternionic search}
+
+We use the quaternions $\mathbb H=\mathbb C+\mathbb C\mathbf j$,
+with $\mathbf i=i$, $\mathbf j^2=-1$ and
+$\mathbf j \alpha=\bar\alpha\mathbf j$ for $\alpha\in\mathbb C$.
+Columns over $\mathbb H$ form a right vector space. For
+quaternionic skew-Hermitian matrices $A_j$ of size $n$ and
+positive real weights $b_j$ put
+\[
+ f(z)=\frac{\sum_j b_j|z^*A_j z|^2}{\|z\|^4}\qquad(z\ne0).
+\]
+Let $B>0$ be any known upper bound for $f$. Suppose
+the real span of the $A_j$ has dimension less than $n$.
+
+\begin{lemma}\label{lem:quatstep}
+From any nonzero starting column, in exact real arithmetic
+including square roots
+one can obtain $f(z_N)\le B/(N+1)$ after $N$ steps.
+For rational real components, rational weights and rational
+$B,\tau>0$ with $\tau<B$, a dyadic implementation achieves
+$f\le\tau$ in at most $\lceil 8B/\tau\rceil$ steps, with
+bit cost per step polynomial in the input length.
+\end{lemma}
+\begin{proof}
+Given $z$ with $f(z)>0$, solve the right-linear system
+$z^*A_j w=0$ for a nonzero $w$. There are fewer than $n$
+independent quaternionic equations, and skew-Hermiticity
+gives $w^*A_jz=0$ as well. For
+$a\in\{1,\mathbf i,\mathbf j,\mathbf k\}$ choose its sign
+so that $\operatorname{Re}(z^*wa)\ge0$. For $t>0$ put
+$u=t^2\|w\|^2/\|z\|^2$. Then
+\[
+ (z+twa)^*A_j(z+twa)=z^*A_j z+t^2\bar a(w^*A_j w)a .
+\]
+The conjugations average each purely imaginary quaternion
+to zero, regardless of the signs. The squared norms of the
+trial columns are at least $(1+u)\|z\|^2$. Averaging numerators
+shows that the best trial obeys
+\[
+       f(z_{\rm new})\le \frac{f(z)+u^2 f(w)}{(1+u)^2}.
+\]
+Choose $u=f(z)/B$ to obtain the bound
+$f(z)/(1+f(z)/B)$ and iterate reciprocals.
+A zero can always be retained. In particular compactness of
+the sphere gives simultaneous exact isotropy of the forms.
+
+For the bit claim start at a coordinate vector. Stop at
+$f(z)\le\tau$. Otherwise choose $t$ a power of two such that
+$f(z)/(4B)\le u\le f(z)/B$. Before rounding, the loss drops
+by at least $f(z)^2/(4B)$: writing $x=f(z)/B$,
+\[
+ x-\frac{x+u^2}{(1+u)^2}
+       \ge \frac{2xu-u^2}{(1+u)^2}
+       \ge \frac{x^2}{4}.
+\]
+For the last inequality use $u\in[x/4,x]$,
+$0<x\le1$, and
+$(2v-v^2)/(1+v)^2\ge1/4$ on $1/4\le v\le1$.
+Rescale the best trial by a power of two to norm in $[1,2)$.
+The normalized loss $f$ is $16 B$-Lipschitz between columns
+of norm at least $1/2$. Indeed on the unit ball the
+vector-valued quadratic $q(z)=(\sqrt{b_j}z^*A_j z)_j$
+has norm at most $\sqrt B$. Its symmetric real polarization
+has norm at most $\sqrt B$ by the parallelogram identity,
+so $\|q(u)-q(v)\|\le 2\sqrt B\|u-v\|$ there. Normalization
+on columns of norm at least $1/2$ costs at most a factor four.
+Round the rescaled trial to dyadic coordinates with Euclidean
+error at most $\tau^2/(128B^2)$. The loss still decreases by at
+least $f(z)^2/(8B)$, proving the claimed step bound.
+
+There are $4n$ real coordinates, so this rounding requires
+only $O(1+\log n+\log(B/\tau))$ fractional bits.
+The null-vector computation uses rational linear equations
+in real coordinates. Standard exact elimination has polynomial
+bit cost, as is also seen from the minor bounds for the
+solutions after clearing denominators. All trial choices,
+rescalings, comparisons and roundings use rational arithmetic
+with polynomial bit lengths. The rounding prevents growth
+of the iteration input from one step to the next.
+\end{proof}
+
+For a complex Hermitian $H$ the matrix $\mathbf i H$ is
+skew-Hermitian over $\mathbb H$. For $z=x+y\mathbf j$
+and $X=[x\ y]$,
+\begin{equation}\label{eq:quatidentity}
+ z^*\mathbf i H z=i(x^*Hx-y^*Hy)+2i(x^*Hy)\mathbf j,\qquad
+ |z^*\mathbf i H z|^2
+    =2\|\operatorname{tl}(X^* H X)\|_F^2 ,
+\end{equation}
+where $\operatorname{tl}(L)=L-\frac12\operatorname{Tr}(L)I_2$
+and $\|\cdot\|_F$ is the Frobenius norm. In particular the
+equation for $I$ imposes equality of the two column lengths
+and orthogonality. This recovers Liu's existence theorem
+without constraining the search to the Stiefel manifold.
+If $\|z\|=1$ and the $I$ term has weight one, the eigenvalues
+of $G=X^*X$ lie in
+$[(1-\sqrt{f(z)})/2,(1+\sqrt{f(z)})/2]$.
+For $f(z)\le1/4$ one can therefore pass to the isometry
+$Q=XG^{-1/2}$ with $\|G^{-1}\|\le4$.
+
+
+\subsection{Application to normalized channels}
+
+Let $\mathcal N$ have $r\ge1$ Kraus operators
+$E_1,\ldots,E_r$ from $\mathbb C^n$ into a common $p$-dimensional
+output space, with $\sum_a E_a^*E_a=I$. For an encoding
+isometry $Q$ write $\mathcal E_Q(\rho)=Q\rho Q^*$.
+We use the full trace-norm convention for $\|\cdot\|_\diamond$.
+
+\begin{theorem}\label{thm:quatcode}
+Suppose
+\[
+ D=\dim_{\mathbb C}\operatorname{span}
+                 \{E_a^*E_b:1\le a,b\le r\}<n .
+\]
+For any $0<\epsilon\le1$ an encoding of a qubit and a recovery
+channel $\mathcal R$ with
+$\|\mathcal R\mathcal N\mathcal E_Q-\mathrm{id}_2\|_\diamond
+\le\epsilon$ can be obtained using
+$O(\min(r,p)/\epsilon^2)$ steps of Lemma~\ref{lem:quatstep}.
+For rational Kraus matrices and rational $\epsilon$ the
+algorithm can return exact formulas for the encoding and
+decoder in deterministic time polynomial in the dense input
+length and $1/\epsilon$. The formulas use rational operations
+and positive matrix square roots, with inverses only on
+specified supports. Given a requested precision of $l$ binary places,
+the entries can be evaluated within absolute error $2^{-l}$
+in time polynomial in $l$ and the same parameters.
+\end{theorem}
+
+The construction uses the usual transpose recovery
+\cite{Ng}. The new search estimate concerns a fixed encoding
+dimension of two. Zhang's \cite[Corollary~6.2]{Zhang}
+search for arbitrary $k$ assumes $n\ge r^2 k-1$ and counts
+$O(r^4 k^4/\epsilon^4)$ ideal-arithmetic iterations with
+a polar recovery. We count steps on the given dense data,
+not operations polynomial in the number of qubits.
+
+\begin{proof}
+For the search use $I$ and the Hermitian real and imaginary
+parts of \emph{all} $E_a^*E_b$, turning each into a
+skew-Hermitian quaternionic matrix by left multiplication
+by $\mathbf i$. Their real span has dimension $D$ because
+the product span is adjoint-closed and already contains $I$.
+All weights equal one. For unit $z$ as in
+\eqref{eq:quatidentity}, put
+\[
+ W_X=[E_1 X,\ldots,E_r X],\quad
+ K_X=W_X^*W_X,\quad \Lambda_{ab}=\operatorname{Tr}((K_X)_{ab}).
+\]
+Here the trace in $\Lambda_{ab}$ is the trace of the $2$-by-$2$
+block. Then $K_X,\Lambda\ge0$ have trace one, and
+\[
+ f(z)=2\|G-I/2\|_F^2+
+                 2\|K_X-\Lambda\otimes I/2\|_F^2\le 3.
+\]
+Indeed the squared Frobenius norms of the two Hermitian
+parts add to the squared Frobenius norm of the original
+block, also after removing its trace. Orthogonal projection
+and the unit trace of $K_X$ bound the second term by two.
+The first term is at most one.
+
+For $f=f(z)\le1/4$ form $Q$ as above. Write $K=K_Q$ and
+$L=\Lambda\otimes I_2$. Since $\|\Lambda\|_F\le1$,
+\[
+ \|K-L\|_F
+ \le4\|K_X-\Lambda\otimes G\|_F
+ \le4\big(\|K_X-\Lambda\otimes I/2\|_F+\|G-I/2\|_F\big)
+ \le4\sqrt f .
+\]
+Let $r_0=\min(r,2p)$. The matrix $\Lambda$ has rank at most
+$r_0$ as the Gram matrix of the two-column matrices $E_aX$.
+Both $K$ and $L$ are supported on
+$\operatorname{ran}(\Lambda)\otimes\mathbb C^2$, by positivity
+and the partial trace description for $K_X$. Thus
+\begin{equation}\label{eq:Gram1}
+              \|K-L\|_1\le4\sqrt{2r_0 f}.
+\end{equation}
+
+For completeness we derive the trace-to-diamond estimate,
+retaining the cancellation of the linear terms.
+Let $W_Q=U\sqrt K$ be the partial polar decomposition
+and use the fixed state $\rho_*=I_2/2$. Define
+\[
+ \mathcal R(\sigma)=\operatorname{Tr}_{\mathbb C^r}
+                    (U^*\sigma U)+
+                    \operatorname{Tr}[(I-UU^*)\sigma]\rho_* .
+\]
+This is a channel even when $U$ cannot be extended to an
+isometry on the entire domain. The recovered channel is
+\[
+  \Phi(\rho)=\operatorname{Tr}_{\mathbb C^r}
+                      [\sqrt K(I_r\otimes\rho)\sqrt K].
+\]
+Put $T=\sqrt K-\sqrt L$ and
+$\Psi(\rho)=\operatorname{Tr}_{\mathbb C^r}
+                  [T(I_r\otimes\rho)T]$.
+Since $\sqrt L=\sqrt\Lambda\otimes I_2$, the two cross
+terms are $C\rho$ and $\rho C$ with the same Hermitian
+$C$, by cyclicity on the traced-out factor. Trace preservation
+gives $2C=-\operatorname{Tr}_{\mathbb C^r}(T^2)$. It follows
+from the trace ideal inequality, applied to the blocks of
+$T$ and also after tensoring with an identity, that
+\[
+ \|\Phi-\mathrm{id}_2\|_\diamond
+      \le 2\operatorname{Tr}(T^2)\le 2\|K-L\|_1 .
+\]
+For the first inequality, $\|\Psi\|_\diamond$ is at most the
+sum of squared operator norms of the blocks of $T$, hence
+at most $\operatorname{Tr}(T^2)$, and $2\|C\|$ is bounded
+by the same quantity. For the second, the Powers--St{\o}rmer
+inequality, use
+\[
+ \|K-L\|_1\ge\operatorname{Tr}((K-L)\operatorname{sgn}T)
+       =\operatorname{Tr}(|T|(\sqrt K+\sqrt L))
+       \ge\operatorname{Tr}(T^2).
+\]
+The last estimate follows on the diagonal in a basis of
+eigenvectors of $T$. In fact the same trace-to-diamond
+argument holds for any logical dimension and any environment
+state $\Lambda$.
+
+Use Lemma~\ref{lem:quatstep} with $B=3$ and
+$\tau=\epsilon^2/(128r_0)$. Equation~\eqref{eq:Gram1}
+proves the claim. There is no need to normalize the rational
+search result before forming $Q$: the formula
+$Q=X(X^*X)^{-1/2}$ is invariant under positive scalar
+rescaling.
+
+To spell out the output representation, write
+\[
+ R=W_Q W_Q^*=\sum_a E_a X(X^*X)^{-1}X^* E_a^* .
+\]
+It is rational, as are its support projection and
+Moore--Penrose inverse, computable by exact elimination
+on a range basis with polynomial bit lengths. One has
+$U=(R^+)^{1/2}W_Q$. This gives exact symbolic formulas.
+For a rational positive semidefinite matrix of polynomial
+bit length and dimension, its nonzero eigenvalues are bounded
+above and below by $2^b$ and $2^{-b}$ for a polynomially
+bounded $b$. Indeed the operator norm has this upper bound,
+and the product of the nonzero eigenvalues is a nonzero
+rational characteristic coefficient of polynomial bit
+length. One can compute inverse square roots on the
+support with polynomial bit cost. Scale the matrix $M$
+by a power of four to norm at most one, and start with
+its support projection $Y_0$. For
+$Y_{s+1}=Y_s(3I-M Y_s^2)/2$, each nonzero eigenvalue of
+$\sqrt M Y_s$ evolves by $t\mapsto t(3-t^2)/2$. It grows
+by a factor at least $11/8$ through $1/2$, then the
+error to one contracts geometrically. Thus polynomially
+many steps suffice even after allowing for division by the
+smallest nonzero eigenvalue of $\sqrt M$. Exact iterates
+have norm at most $2^{O(b)}$. The polynomial update is
+$2^{O(b)}$-Lipschitz on the unit neighborhoods of all
+these iterates by the product rule, so rounding with
+$O(b+1)$ extra binary places per remaining step, plus a
+logarithmic dimension allowance, controls all errors by
+induction. Multiplication by $M$ also yields its positive
+square root. All remaining fixed-depth matrix operations
+cost polynomially many guard bits. The exact formulas
+describe channels; finite-precision entries refer to
+numerical evaluation of those formulas.
+\end{proof}

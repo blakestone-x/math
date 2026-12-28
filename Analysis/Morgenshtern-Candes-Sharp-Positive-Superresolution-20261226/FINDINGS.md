@@ -1,6 +1,6 @@
 # A guide to the research and its verification
 
-**26–27 December 2026** · [Rebuild script](reproduce.py) · [Research landscape and corrections](../../Probability/Derrida-Retaux-Critical-Profile-and-Free-Energy-20261226/LANDSCAPE.md) · [Project index](README.md)
+**26–28 December 2026** · [Rebuild script](reproduce.py) · [Research landscape and corrections](../../Probability/Derrida-Retaux-Critical-Profile-and-Free-Energy-20261226/LANDSCAPE.md) · [Project index](README.md)
 
 For a result with a machine-checkable chain of deductions, start with **Odell's problem**. For a proposed sharp theorem with several applications, start with **polynomial domination**. For the difference between a best limiting constant and an attained one, start with **Little Grothendieck**. Priority judgments remain provisional. Independent reports in these directories are internal mathematical reviews. No specialist endorsement is implied.
 
@@ -39,6 +39,10 @@ For a result with a machine-checkable chain of deductions, start with **Odell's 
 ## [Anderson level statistics from the first eigenvalue into the bulk · 27 December 2026](../../Probability/Berestycki-Almost-Sure-Liouville-Weyl-Law-20261227/Critical/Anderson/Edge/README.md)
 
 [Proof proposals](../../Probability/Berestycki-Almost-Sure-Liouville-Weyl-Law-20261227/Critical/Anderson/Edge/paper.pdf) for spatial white noise in two and three dimensions give exponential dynamical localization on a half-line, sharp asymptotics of every fixed derivative of the integrated density of states, and joint Poisson and Brownian limits on moving intervals. A [Hessian determinant argument](../../Probability/Berestycki-Almost-Sure-Liouville-Weyl-Law-20261227/Critical/Anderson/Edge/statsminami.tex) yields [factorial moment bounds](../../Probability/Berestycki-Almost-Sure-Liouville-Weyl-Law-20261227/Critical/Anderson/Edge/minami-optimal.tex) of order $(L^d |I|)^k$ at all fixed orders on compact low-energy bands. [Literature](../../Probability/Berestycki-Almost-Sure-Liouville-Weyl-Law-20261227/Critical/Anderson/Edge/reviews/stats-prior.md) · [Audits](../../Probability/Berestycki-Almost-Sure-Liouville-Weyl-Law-20261227/Critical/Anderson/Edge/reviews) · [Handoff](../../Probability/Berestycki-Almost-Sure-Liouville-Weyl-Law-20261227/Critical/Anderson/Edge/HANDOFF.md).
+
+## [Quantum recovery and the search for exact codes · 28 December 2026](../../Analysis/Aleksandrov-Peller-Sharp-Operator-Moduli-20261227/Quantum/README.md)
+
+[Information and disturbance](../../Analysis/Aleksandrov-Peller-Sharp-Operator-Moduli-20261227/Quantum/paper.pdf) proposes the exact attainable leakage and recovery errors across finite dimensions, a sharp leakage maximum at fixed input dimension and an arithmetic criterion for equality in the reverse bound. Some sharp suprema require unbounded output dimension. [The variance proof](../../Analysis/Aleksandrov-Peller-Sharp-Operator-Moduli-20261227/Quantum/Variance/paper.pdf) proposes the exact dimension threshold for negative curvature at every positive critical point for $D\ge9$, $k\ge3$. A perfect code can coexist with a strict positive local minimum. [Exact rank-three certificate](../../Analysis/Aleksandrov-Peller-Sharp-Operator-Moduli-20261227/Quantum/Variance/verify.py) · [Internal reviews](../../Analysis/Aleksandrov-Peller-Sharp-Operator-Moduli-20261227/Quantum/reviews) · [Sharpness review](../../Analysis/Aleksandrov-Peller-Sharp-Operator-Moduli-20261227/Quantum/Variance/reviews) · [Open gaps and algorithms](../../Analysis/Aleksandrov-Peller-Sharp-Operator-Moduli-20261227/Quantum/HANDOFF.md). Weaver’s general existence conjecture remains open here.
 
 ## [Factorial Minami estimates for continuum alloys · 27 December 2026](../../Probability/Berestycki-Almost-Sure-Liouville-Weyl-Law-20261227/Critical/Anderson/Edge/Alloy/README.md)
 
@@ -157,7 +161,7 @@ python3 reproduce.py --only lean --mathlib /path/to/mathlib4
 
 The [script](reproduce.py) also accepts `--mathlib /path/to/mathlib4` alone to run all three stages.
 
-1. Recompile 52 manuscripts in temporary output directories. Compare the complete text extracted with `pdftotext -layout` to the published PDFs. Byte identity of the PDFs is unnecessary. Matching text by itself cannot certify formulas or layout.
+1. Recompile 54 manuscripts in temporary output directories. Compare the complete text extracted with `pdftotext -layout` to the published PDFs. Byte identity of the PDFs is unnecessary. Matching text by itself cannot certify formulas or layout.
 2. Replay the listed computational tests, including the two finite-certificate scripts and independent cross-checks. Most compare transcripts verbatim. Three run with assertions and an exit-status check. Some additional exploratory programs have separate instructions in the local directories.
 3. Check all 26 Lean receipts, with 57 Lean files and 322 axiom reports. These counts include supporting results, repeated dependencies and conditional lemmas. Consult the formal README for the precise scope of each conclusion.
 

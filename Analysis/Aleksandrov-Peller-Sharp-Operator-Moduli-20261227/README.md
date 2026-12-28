@@ -1,5 +1,7 @@
 # Sharp operator moduli of continuity from separated binary spectra
 
+**28 December 2026** · [Quantum information and disturbance](Quantum/README.md) · [The sharp variance threshold](Quantum/Variance/README.md) · [Research handoff](Quantum/HANDOFF.md)
+
 **27 December 2026 · proposed solutions for specialist evaluation**
 
 [Manuscript](paper.pdf) · [Editable source](paper.tex) · [Internal reviews](reviews) · [Formal verification and limits](formal/README.md) · [Run the exact checks](verify.py) · [Research handoff](HANDOFF.md)
