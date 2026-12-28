@@ -1,4 +1,7 @@
 # Chronological release index
+## A complete fluctuation phase diagram for the first-passage resetting gas · 28 December
+
+**[All particle counts: two-scale occupation fluctuations](Probability/Biroli-Majumdar-Schehr-ResettingGas-AllN-Occupation-Fluctuations-20261228/README.md)** · Exact inverse-stable, critical 1-stable, stable, anomalous Gaussian and ordinary Gaussian regimes. Count-corrected local rewards yield a smaller Gaussian mode, with precise dependence on the clock. Two cold audits and director reconstruction, classical renewal-reward prior credited. New source-specific extension, not a named conjecture resolution.
 
 ## Chordal identification hardness and critical Brownian functional aging · 28 December
 
