@@ -24,4 +24,8 @@
 
 ### Gaussian Ornstein–Uhlenbeck, exact coefficient
 
-[Full Gaussian OU Q2 within the source’s applicable subcritical range](Question2-Gaussian-OU.md): the predicted expected coefficient is exactly c(I,d,p)(2π)^{d(1−α)/2}α^(−d/2), α=1−p/(d−2), d≥5 and 0<p<d−2, or d=3,4 and 0<p<(d−2)/2. Two independent mathematical/source audits ([hypercube](Audit-Q2-Gaussian-OU-Hypercube.md), [formal](Audit-Q2-Gaussian-OU-Formal.md)). No a.s. claim or arbitrary noncompact density result; broad compact manifold case is not yet included.
+[Full Gaussian OU Q2 within the source’s applicable subcritical range](Question2-Gaussian-OU.md): the predicted expected coefficient is exactly c(I,d,p)(2π)^{d(1−α)/2}α^(−d/2), α=1−p/(d−2), d≥5 and 0<p<d−2, or d=3,4 and 0<p<(d−2)/2. Two independent mathematical/source audits ([hypercube](Audit-Q2-Gaussian-OU-Hypercube.md), [formal](Audit-Q2-Gaussian-OU-Formal.md)). No a.s. claim or arbitrary noncompact density result; the full compact manifold case is established in the next companion.
+
+### Every closed compact weighted Riemannian manifold, full source powers
+
+[Exact expected coefficient for every connected smooth closed compact weighted Riemannian manifold](Question2-Full-Compact-Manifolds.md): c(I,d,p) ∫ρ^(1−p/(d−2)) dv_g in all source dimension-dependent exponent ranges, with smooth positive stationary density and geodesic transport cost. Two independent mathematical/source audits ([geometry](Audit-Q2-Full-Compact-Geometry.md), [prior](Audit-Q2-Full-Compact-Prior.md)). This proves the compact portion of Q2 and, together with separate OU proof, the specific noncompact Gaussian example. Arbitrary noncompact weights, boundaries and nonreversible dynamics remain outside scope.
