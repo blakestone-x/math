@@ -13,6 +13,22 @@ $$
 
 The doubling bound $K$ is fixed. There is no fixed choice of generators, lattice, field, side lengths or angles. The argument permits these to change with $n$. In particular it goes beyond the [companion result for dense subsets of fixed progressions](../beyond-bridgeless/boxes.tex). Constants may deteriorate as $K$ grows. **The unrestricted pin and graph conjectures remain open in this work.**
 
+## Recovering the sites from a few pins · 28 December 2026
+
+[Tangents at rich bisectors](tangent-rank.md) gives a proposed restriction for **arbitrary** planar sets. For $n$ distinct sites, let $r_1$ be the dimension of velocity fields preserving all pinned equalities to first order. With an absolute $c>0$,
+$$
+        \max_x D_x\le cn\quad\Longrightarrow\quad
+        \operatorname{trdeg}_{\mathbb Q}\mathbb Q(P)\le r_1\ll\log(2n).
+$$
+If $\sum_xD_x=o(n^2)$ the bound holds on $(1-o(1))n$ sites. The proof interpolates the normal velocities on a common bisector. Three reflections around a triangle give a radial constraint, and two pins suffice in the case of many repeated sides.
+
+* [Coordinate recovery](coordinate-seeds.md) uses a uniform sample of $O(\log^2 n)$ pin coordinates together with the labeled pinned equalities when $\max_x D_x\le n/4$. With high probability these inputs determine all the sites uniquely, with rational formulas of degree $O(n)$. A realization preserving the distance order and orientations exists in a single number field of degree at most $\exp(O(\log^3 n))$. This last statement allows changing the coordinates. [Private rows](private-rows.md) and [Incident directions](incident-directions.md) give the sampling estimates using polynomials affine along prescribed lines.
+* [Ratio samples](ratio-samples.md) applies on the sites with $D_x\le n/10$ when $\rho=n^{-2}\sum_x D_x$ is sufficiently small. With the equalities given, $O(\log n)$ random ratios of squared distances at pins give local uniqueness up to similarity. The current global argument uses $O(\log^3 n/\log(1/\rho))$ ratios.
+* [Modal orders](modal-orders.md) proposes the sharp sum $\sum_xD_x\gg n^2/\sqrt{\log(2n)}$ for $n\ge\delta mM^2$ sites on $m$ squares $a_j+g_j[M]^2$ with Gaussian rational parameters and polynomial step heights. At every split prime both orders of $a_j/g_j$ must be nonnegative after a common choice of origin. The orders of $g_j$ have **arbitrary signs and powers**, with unrestricted overlap. The result allows $m\le M^{2-\epsilon}$ or any $m$ with polynomial shift heights. [Leading digits](unit-sieve.md) gives the local estimates, including reconstruction of a pin from two targets.
+* [Quotients at two pins](chord-quotients.md) bounds the chance of predicting the ratio of rotations of one chord using a list that can depend on the bisector and a sampled pivot. It also strengthens simultaneous height bounds when the rotations are algebraic.
+
+These are proposed proofs for independent review. The sharp bound for arbitrary planar sets remains open.
+
 ## More arbitrary affine grids · 28 December 2026
 
 Let $n\ge\delta mM^2$ sites lie on $m$ affine images of $[M]^2$ and set $\ell_1=\log(2n)$, $\ell_{j+1}=\log(2\ell_j)$. We propose the sharp sum $\sum_x D_x\gg_\delta n^2/\sqrt{\ell_1}$ for **arbitrary shifts and arbitrary invertible real step matrices** whenever
@@ -178,10 +194,18 @@ A failure of the sharp support bound for **all injective hinges** would imply th
 
 Three internal mathematical reviews of the bounded-doubling argument and its dependencies found no fatal gap. Separate reviews covered the hinge estimates, the operator decomposition, the extension arguments and the original localization proof. The working drafts include later refinements. None of this is external peer review or formal verification. We do not assert priority.
 
-Use Python 3.10 or later with assertions enabled and no third-party modules. Run `python3 -B replay.py` in this directory to compare all fifty scripts with their saved outputs, or run the commands individually.
+Use Python 3.10 or later with assertions enabled and no third-party modules. Run `python3 -B replay.py` in this directory to compare all fifty-eight scripts with their saved outputs, or run the commands individually.
 
 | Command | Saved output | Diagnostic |
 |---|---|---|
+| `python3 check_coordinate_seeds.py` | [coordinate-seeds-results.txt](coordinate-seeds-results.txt) | Recovering coordinates, certificates and changing the sample |
+| `python3 check_private_rows.py` | [private-rows-results.txt](private-rows-results.txt) | Moment curve polynomials, local evaluation and labeled row spans |
+| `python3 check_incident_directions.py` | [incident-directions-results.txt](incident-directions-results.txt) | Multiple zeros and grouping on projective curves |
+| `python3 check_ratio_samples.py` | [ratio-samples-results.txt](ratio-samples-results.txt) | Local uniqueness, the quadratic velocity field and ratio Jacobians |
+| `python3 check_tangent_rank.py` | [tangent-rank-results.txt](tangent-rank-results.txt) | Repeated derivatives, normal velocities and reflection cycles |
+| `python3 check_modal_orders.py` | [modal-orders-results.txt](modal-orders-results.txt) | Signed widths, changes of input and summation over digit depths |
+| `python3 check_unit_sieve.py` | [unit-sieve-results.txt](unit-sieve-results.txt) | Conditional leading digits, products of tests and reconstructed pins |
+| `python3 check_chord_quotients.py` | [chord-quotients-results.txt](chord-quotients-results.txt) | Sampling pivots on bisectors, rotation quotients and height exponents |
 | `python3 check_kernel_rectangles.py` | [kernel-rectangles-results.txt](kernel-rectangles-results.txt) | Conditional entropy, clipped factors and restrictions on the two labels |
 | `python3 check_popular_powers.py` | [popular-powers-results.txt](popular-powers-results.txt) | Frequent prime powers, affine tiling, joint lifts and cut rectangles |
 | `python3 check_step_intervals.py` | [step-intervals-results.txt](step-intervals-results.txt) | Overlapping split supports, allocations and two choices of inputs |

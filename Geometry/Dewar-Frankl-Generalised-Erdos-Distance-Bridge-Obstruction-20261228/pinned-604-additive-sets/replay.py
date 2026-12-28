@@ -7,7 +7,9 @@ import sys
 
 
 BASE = Path(__file__).resolve().parent
-TOPICS = ("popular-powers", "step-intervals", "fraction-triples",
+TOPICS = ("private-rows", "incident-directions", "coordinate-seeds", "ratio-samples",
+          "tangent-rank", "modal-orders", "unit-sieve", "chord-quotients",
+          "popular-powers", "step-intervals", "fraction-triples",
           "similar-squares", "scale-curves", "chord-lists", "angle-denominators",
           "block-matching", "local-scales", "scale-agreement", "local-heights",
           "length-fields", "angle-cells", "complex-circles", "sampled-rotations",

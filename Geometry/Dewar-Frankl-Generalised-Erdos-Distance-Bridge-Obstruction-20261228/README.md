@@ -1,5 +1,23 @@
 # Generalized Erdős distances and the role of bridges
 
+## Erdős 604 · Recovering the sites from a few pins · 28 December 2026
+
+[Tangents at rich bisectors](pinned-604-additive-sets/tangent-rank.md) gives a proposed restriction for **arbitrary** planar sets. For $n$ distinct sites, let $r_1$ be the dimension of velocity fields preserving all pinned equalities to first order. With an absolute $c>0$,
+$$
+        \max_x D_x\le cn\quad\Longrightarrow\quad
+        \operatorname{trdeg}_{\mathbb Q}\mathbb Q(P)\le r_1\ll\log(2n).
+$$
+If $\sum_xD_x=o(n^2)$ the bound holds on $(1-o(1))n$ sites. The proof interpolates the normal velocities on a common bisector. Three reflections around a triangle give a radial constraint, and two pins suffice in the case of many repeated sides.
+
+* [Coordinate recovery](pinned-604-additive-sets/coordinate-seeds.md) uses a uniform sample of $O(\log^2 n)$ pin coordinates together with the labeled pinned equalities when $\max_x D_x\le n/4$. With high probability these inputs determine all the sites uniquely, with rational formulas of degree $O(n)$. A realization preserving the distance order and orientations exists in a single number field of degree at most $\exp(O(\log^3 n))$. This last statement allows changing the coordinates. [Private rows](pinned-604-additive-sets/private-rows.md) and [Incident directions](pinned-604-additive-sets/incident-directions.md) give the sampling estimates using polynomials affine along prescribed lines.
+* [Ratio samples](pinned-604-additive-sets/ratio-samples.md) applies on the sites with $D_x\le n/10$ when $\rho=n^{-2}\sum_x D_x$ is sufficiently small. With the equalities given, $O(\log n)$ random ratios of squared distances at pins give local uniqueness up to similarity. The current global argument uses $O(\log^3 n/\log(1/\rho))$ ratios.
+* [Modal orders](pinned-604-additive-sets/modal-orders.md) proposes the sharp sum $\sum_xD_x\gg n^2/\sqrt{\log(2n)}$ for $n\ge\delta mM^2$ sites on $m$ squares $a_j+g_j[M]^2$ with Gaussian rational parameters and polynomial step heights. At every split prime both orders of $a_j/g_j$ must be nonnegative after a common choice of origin. The orders of $g_j$ have **arbitrary signs and powers**, with unrestricted overlap. The result allows $m\le M^{2-\epsilon}$ or any $m$ with polynomial shift heights. [Leading digits](pinned-604-additive-sets/unit-sieve.md) gives the local estimates, including reconstruction of a pin from two targets.
+* [Quotients at two pins](pinned-604-additive-sets/chord-quotients.md) bounds the chance of predicting the ratio of rotations of one chord using a list that can depend on the bisector and a sampled pivot. It also strengthens simultaneous height bounds when the rotations are algebraic.
+
+These are proposed proofs for independent review. The sharp bound for arbitrary planar sets remains open.
+
+The plane, grid and prescribed-root guides have 107 finite checks in this release.
+
 ## Erdős 604 · More arbitrary affine grids · 28 December 2026
 
 Let $n\ge\delta mM^2$ sites lie on $m$ affine images of $[M]^2$ and set $\ell_1=\log(2n)$, $\ell_{j+1}=\log(2\ell_j)$. We propose the sharp sum $\sum_x D_x\gg_\delta n^2/\sqrt{\ell_1}$ for **arbitrary shifts and arbitrary invertible real step matrices** whenever
