@@ -1,5 +1,9 @@
 # Peak temperature from boundary observations
 
+## Two end currents and a mean can miss a doubling · 27 December 2026
+
+[Finite binary rearrangements](finite-designs/slabs/switching/README.md) give sharp growth rates and arbitrarily many reversals of the peak comparison. The tests here concern steady measurements under spatially varying heaters.
+
 ## How the bridge changes sign · 27 December 2026
 
 [Spatially varying bonds](finite-designs/bridge/bonds/sweep/README.md) still give a higher maximum throughout the previous resistance range. [Uniform-bond certificates](finite-designs/bridge/bonds/optimized/README.md) bracket two sign changes, one for each cooling law. [The mean falls for every common resistance](finite-designs/bridge/bonds/optimized/extreme.md). All are proposed model results pending external review.

@@ -1,5 +1,7 @@
 # When better conduction raises the peak
 
+**Steady tests · 27 December 2026.** [How much can both separate end currents and a mean miss?](slabs/switching/README.md) A binary rearrangement can hide a twofold peak difference. The sequel gives matching upper and lower growth rates and repeated reversals as resistance varies.
+
 **Follow-up · 27 December 2026.** [Independent contact variation](bridge/bonds/sweep/README.md) preserves the higher peak over the full earlier window range. The [uniform contact calculation](bridge/bonds/optimized/README.md) brackets a reversal for each cooling law, while the [mean stays lower at every common resistance](bridge/bonds/optimized/extreme.md). These proofs extend the scope of the original overview.
 
 **27 December 2026 · AI-assisted research drafts.** [Eight-page illustrated overview](overview/Heat-and-hot-spots.pdf) · [TeX](overview/Heat-and-hot-spots.tex) · [Check runner](run_checks.py) · [Recorded run](verification.txt)

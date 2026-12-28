@@ -1,5 +1,10 @@
 # Proof fleet scoreboard
 
+## Hidden peaks in binary conductors · 27 December 2026
+
+- [Sharp order of the worst peak ratio](science/hidden-heat/finite-designs/slabs/switching/contrast.md) in contrast, join count and resistance. [Explicit finite examples](science/hidden-heat/finite-designs/slabs/switching/binary.md) include a quadratic heater separating means at every resistance.
+- [Repeated reversals with identical readings](science/hidden-heat/finite-designs/slabs/switching/matched.md) for predetermined finite polynomial tests. A [separate ordered family](science/hidden-heat/finite-designs/slabs/switching/ordered.md) gives exactly two reversals per added contact pair with strictly lower mean for every resistance. The results are steady, with a common per-contact resistance. External review pending.
+
 ## Contact resistance and the sign of peak change · 27 December 2026
 
 - [Arbitrary spatial variation](science/hidden-heat/finite-designs/bridge/bonds/sweep/README.md) — A new square-average lemma and 2,048 local upper bounds per cooling law close the earlier peak gap through dimensionless cap 0.007 and beyond. The modified surface square alone beats the previous maximum.

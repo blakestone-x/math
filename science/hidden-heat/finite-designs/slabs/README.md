@@ -1,5 +1,7 @@
 # Six pieces, the same measured heat flow and an 11.48% difference in peak temperature
 
+**Follow-up · 27 December 2026.** [Two materials, steady heating and separate meters](switching/README.md) give a different ambiguity with sharp growth rates and repeated reversals. For time-dependent heating with a summed meter, see the six-piece experiment below.
+
 **27 December 2026 · Research draft with exact algebraic checks.** The experiment uses a common temperature on the two end faces, spatially uniform heat generation, and one meter measuring their **sum** of outward heat currents. The side faces are insulated. The samples have unit volumetric heat capacity, perfect interfaces, zero initial temperature and temperature-independent scalar conductivities. All units below are dimensionless.
 
 [Four pieces if the ends change](four.md) · [Two-material uniqueness](binary.md) · [Resistive contacts](contacts.md) · [Layer and temperature figure](Layers.pdf)
