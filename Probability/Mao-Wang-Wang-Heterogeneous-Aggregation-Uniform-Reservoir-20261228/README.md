@@ -99,3 +99,8 @@ Theorem B provides a reservoir construction for joint mixability of entirely unr
 ## Follow-up
 
    [Multivariate rectangular reservoir](Probability/Mao-Wang-Wang-Heterogeneous-Aggregation-Uniform-Reservoir-20261228/Vector-Reservoir.md): exact prescribed vector sum laws throughout a support-width neighborhood, even arbitrarily correlated targets and entirely heterogeneous atomic residuals. Two cold audits; Shmalo homogeneous AC convolution-power and convex-body prior explicitly credited. No vector convex-order or optimal dimension threshold claim.
+
+
+## Exact endpoint-index follow-up
+
+   [Exact regularly varying endpoint-index dichotomy](Probability/Mao-Wang-Wang-Heterogeneous-Aggregation-Uniform-Reservoir-20261228/Regularly-Varying-Endpoints.md): if both indices exceed −1 eventual full equality, if either integrable index is −1 failure for every finite n; extends to heterogeneous finite families with sufficiently many repeats. Includes all beta laws, explicit sufficient bounds, two cold audits; no unrestricted smoothness claim.
