@@ -1,5 +1,11 @@
 # Generalized Erdős distances and the role of bridges
 
+## Two orientations for three bridges · 27 December 2026
+
+[Proof and dependencies](mixed-arms.md) · [Checks](check_mixed_arms.py) · [Output](mixed-arms-results.txt)
+
+Choosing separate weights for one arm and the other two raises the proposed sufficient radial exponent from below $3$ to below $55/18$. A positive semidefinite matrix transformation handles different attachment vertices. As in the preceding incidence argument, the structural conclusion for a putative counterexample is polylogarithmic doubling on a positive fraction. The sharp graph conclusion uses either of the two arithmetic hypotheses and the cited unverified inputs.
+
 ## Restricted line intersections and three bridges · 27 December 2026
 
 [Incidence argument and application](cross-arms.md) · [Checks](check_cross_arms.py) · [Output](cross-arms-results.txt)
