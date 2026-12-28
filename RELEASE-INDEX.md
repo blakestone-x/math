@@ -1,5 +1,9 @@
 # Chronological release index
 
+## December 28 — Exact Dirichlet RWRE moment phases, endpoint factors and exponential rate
+
+**[Dirichlet random environments: exact L² endpoint law and all-dimensional rate](Probability/Barraquand-Hartmann-LeDoussal-Dirichlet-RWRE-Exact-Moment-Phases-20261228/README.md)** · Arbitrary positive parameters, every interior tilt. Positive meeting-renewal gives exact L² second moment and forward/backward independent endpoint factors d≥3, sharp critical point-to-line moments, exact endpoint exponential second-moment growth all d≥1 via finite convex duality. Axial BHL threshold/resolvent and classical/recent scalar polymer factorization (Junk–Lacoin) credited. Dual cold reviews each; no quenched disorder threshold claim.
+
 ## December 28 — Strict interior warped-product hot spots
 
 **[Hatcher's warped-product hot-spots conjecture: explicit affine counterexample](Geometry/Hatcher-Warped-Product-Hot-Spots-Affine-Warp-Counterexample-20261228/README.md)** · All total dimensions and every closed connected fiber after rescaling: a strictly increasing affine warp can yield a tied second Neumann eigenfunction with **all global maxima interior**. Exact scalar endpoint-chord criterion and explicit positive margin. Source v2 conjecture literal, mixed-mode and monotonicity prior; dual cold audits, not general planar Euclidean conjecture.

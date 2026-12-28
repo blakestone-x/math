@@ -1,0 +1,9 @@
+# Exact second-moment phase and endpoint factorization for Dirichlet random environments
+
+For the [Barraquand–Hartmann–Le Doussal space-time Dirichlet random walk](https://arxiv.org/html/2607.20279v1), with arbitrary positive Dirichlet parameters and every interior tilt, let G be the independent tilted difference-walk Green function, c=A/(A+1), h=cΣ q_i²/α_i−(1−c). In d≥3 the exact normalized point-probability L² threshold is hG<c. In this region the normalized endpoint probability converges in law and in a precise finite-slab L² approximation to independent forward and backward martingale limit factors; second moment c/(c−hG)². At and beyond threshold the second moment diverges. Exact critical point-line moments and supercritical pole rates also follow.
+
+The [all-dimensional companion](Endpoint-Exponential-Rate.md) determines the exponential rate of the normalized endpoint second moment in every interior direction via a finite convex minimization, positive iff hG>c (including recurrent d≤2 interpretation). This is not the quenched free energy or a claim about actual weak/strong disorder boundary.
+
+Mandatory priors: source Eq118/132 and RemarkB2 symmetric axial threshold/moment/resolvent; scalar-potential local factorization of Sinai–Vargas–Comets and [Junk–Lacoin 2026](https://arxiv.org/abs/2611.02998); Yilmaz space-time martingale results. Distinct scope is exact all-tilt correlated outgoing vector model and actual endpoint L² approximation plus all-dimensional rate. Two independent cold audits of each proof; historical priority remains provisional and no external review yet.
+
+[Complete L² proof](Proof.md) · [All-dimensional rate](Endpoint-Exponential-Rate.md) · [Director L² audit](Audit-Director.md) · [Hypercube L² audit](Audit-Hypercube.md) · [Director rate audit](Audit-Rate-Director.md) · [Hypercube rate audit](Audit-Rate-Hypercube.md).
