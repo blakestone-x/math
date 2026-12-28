@@ -7,3 +7,5 @@ An extension of [Moharrami–Subramanian–Liu–Sundaresan, The Erlang Weighted
 - [Formal lane audit](Audit-Formal.md) · [Geometry audit](Audit-Geometry.md).
 
 Both independent mathematical/source audits passed; external review and historical priority remain provisional. The original source clips finite capacities at n−1. General all-capacity giant transfer explicitly relies on the previously established bounded-capacity theorem, not importing infinite-mean results without proof.
+
+[55 actual finite/analytic-core Lean declarations](EWTFactors-Lean/README.md): uniform strict binomial survival gap, gamma linearization, exact dyadic path exponents and critical bound, Poisson harmonic-tail summable identity and limit. Fresh root module and standalone importer passed 110 standard-or-fewer reports, no warnings/errors/admissions. Full stochastic fixed-point, giant and spectral theorems remain audited prose.

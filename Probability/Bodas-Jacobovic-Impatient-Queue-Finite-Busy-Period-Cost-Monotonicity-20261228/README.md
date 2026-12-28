@@ -1,0 +1,7 @@
+# Exact finite-busy-period counterexample and corrected universal impatient-queue cost ordering
+
+A rigorous strengthening of the negative direction for [Bodas–Jacobovic Conjecture 1](https://arxiv.org/abs/2406.12745). **He Dec14 WRS-P009895-v1 already gives literal unrestricted negative counterexamples when the homogeneous comparator need not clear.** [Jacobovic–Stiebel 2026](https://arxiv.org/abs/2607.29439) also gives the prior adverse path mechanism and independence positive path comparison. No first bare negative claim.
+
+The distinct result: even when both busy periods are a.s. finite with finite means, two ordered bounded deterministic time-varying intensities can reverse the busy-time stochastic ordering and the expectation, with exact two-pulse calculation and robust smooth/periodic variants. For each of the two integrated cost functionals A,A*, universal monotonicity over independent service/patience marks holds precisely for functions with a nondecreasing a.e. representative (scoped finite nonnegative locally integrable test class); over arbitrary joint marks only the zero-a.e. cost remains universal. See exact definitions and source class in proof.
+
+[Full proof](Finite-Busy-Period-Cost-Classification.md) · [Mandatory prior scope](Prior-Scope.md) · [Energy audit](Audit-Energy.md) · [Prior audit](Audit-Prior.md). Two internal mathematical/source audits passed; external review and historical priority remain provisional.
