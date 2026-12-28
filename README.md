@@ -432,7 +432,7 @@ The chronological research narratives and release notes for 26–28 December are
 
 ## Read the research
 
-- [Ranked guide to the strongest 29 research programs](TOP-RESULTS.md) — ranked by significance, exact scope, independent evidence and readiness.
+- [Ranked guide to research programs](TOP-RESULTS.md) — ranked by significance, exact scope, independent evidence and readiness.
 - [Recent release index](RELEASE-INDEX.md) — batches and immutable history.
 - [Research catalog and historical indexes](RESEARCH-CATALOG.md).
 - [Proof scoreboard](SCOREBOARD.md) · [Research ledger](RESEARCH_LEDGER.md) · [Reproducibility](REPRODUCIBILITY.md) · [Citation metadata](CITATION.cff).
