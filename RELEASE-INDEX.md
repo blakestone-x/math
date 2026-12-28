@@ -1,5 +1,9 @@
 # Chronological release index
 
+## December 28 — Exact random Cayley critical mixing profiles
+
+**[Polynomial-degree random Cayley walks: exact critical compound-Poisson mixing law](Probability/Zhu-Random-Cayley-Polynomial-Degree-Critical-Compound-Poisson-20261228/README.md)** · All finite groups, directed/symmetric, full quenched density law, entropy and uniform continuous-time TV profiles at bounded steps; abelian doubling and centralizer statistics give explicit group dependence, symmetric groups realize sharp lower extremes. Zhu v2 subpolynomial cutoff, existing polynomial no-cutoff and Roichman fixed-step threshold credited. Two cold audits; no cutoff-conjecture claim.
+
 ## December 28 — Linear DNA k-mer union
 
 **[Linear-time union of compact DNA k-mer sets](Computer-Science/Alanko-Depuydt-Marchet-Puglisi-Linear-SBWT-Union-20261228/README.md)** · Affirmative full answer to WABI2026 §5 O(n)-time SBWT union, n total padded input rows, O(n) words not succinct bits. New functional-graph infinite-word LCE oracle via cycle unrolling and classical rooted tree suffix-tree/ancestor tools; source linear padding repair credited. Two independent cold audits and 65,808 exhaustive small binary union checks. No practical runtime claim.

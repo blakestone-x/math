@@ -1,0 +1,7 @@
+# Exact bounded-step mixing profiles for polynomial-degree random Cayley walks
+
+For any sequence of finite groups of order n with k iid uniform random generators, fixed critical step m and k^m/n→λ∈(0,∞), the exact quenched endpoint-density distribution is asymptotic in Wasserstein-1 to an explicit group-specific compound-Poisson mixture. Its jump rates count how permutations and signs on a single m-subset collide. This gives exact total variation and Shannon entropy deficits, and the uniform continuous-time profile for all t≥0. Directed abelian and symmetric exponent-two cases have simple Poisson laws, all abelian groups via doubling, directed m=2 via centralizer sizes, and symmetric groups attain unit-jump sharp lower bounds.
+
+[Zhu arXiv:2610.41347v2](https://arxiv.org/html/2610.41347v2) already proves cutoff in the subpolynomial regime, recognizes bounded polynomial-degree mixing and failure of continuous cutoff, and credits the fixed-step threshold upper to Roichman. All are prior; **no cutoff-conjecture resolution claimed**. Arratia–Goldstein–Gordon process approximation is classical; the distinct contribution is the exact group-sensitive critical quenched profile and entropy in the polynomial-degree setting. Two independent cold mathematical audits passed, historical priority remains provisional.
+
+[Complete proof](Proof.md) · [Director cold audit](Audit-Director.md) · [Hypercube cold audit](Audit-Hypercube.md).
