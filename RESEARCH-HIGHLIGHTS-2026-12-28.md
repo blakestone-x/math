@@ -7,6 +7,8 @@
 
 **[Exact odd-size tournament inversion classification at every admissible order](Graph-Theory/Horsch-Picasarri-Arrieta-FixedInversion-Q17-OddObstruction-EvenTheorem-20261228/Odd-Tournament-Classification.md)** · For n=2k+1 or 2k+2, exact individual outdegree parity criteria; for n≥2k+3 always possible when n≥p+2. Sharp tournament-only threshold (where p permits), not arbitrary digraphs. Elementary score-pairing and clique-span proof, two cold audits.
 
+**[Q17 odd inversion obstruction: actual Lean theorem](Graph-Theory/Horsch-Picasarri-Arrieta-FixedInversion-Q17-OddObstruction-EvenTheorem-20261228/Lean-Odd-Obstruction/README.md)** · 41 declarations and 82 standard-only axiom reports; all actual tournament arcs, cut counts, individual outdegree parity under any sequence of exact odd p inversions, explicit family contradiction. Full existential negative-feasibility answer, not full classification or the APX theorem.
+
 ## Full uniform APX-hardness conjecture and formal dimension-five Tverberg lower theorem · 28 December
 
 **[Conjecture 19/8.3: one absolute approximation hardness constant for all fixed p≥3,k≥1](Graph-Theory/Horsch-Picasarri-Arrieta-FixedInversion-Q17-OddObstruction-EvenTheorem-20261228/Uniform-APX-Hardness.md)** · Complete conditional proof under P≠NP, using batched bounded-degree Vertex Cover items, exact selected-vertex accounting, and finite small-p known bounds. Two cold audits and director. No claim new small-p theorem or optimal ε.

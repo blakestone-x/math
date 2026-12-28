@@ -1,0 +1,7 @@
+# Actual Q17 odd fixed-size inversion obstruction in Lean 4
+
+`FixedInversion.odd_obstruction` states for every k≥2 and odd fixed p with 3≤p≤2k, the existence of an actual tournament of order 2k+2, n≥p+2, all nontrivial underlying cuts ≥2k+1 (hence no cut of size 2k), so that **every** list of inversions of exactly p vertices fails k-arc-strongness. The construction is literal cyclic regular tournament plus universal source; the proof is actual degree totals, cut double sums, and parity invariance of the executed list of finite-set inversions, not an assumed abstract obstruction lemma.
+
+`Tournament.lean` defines the Boolean arc matrix, cut/degree identities, actual inversion and execution; `Odd.lean` proves cyclic degree, source construction and obstruction. `CheckOdd.lean` imports and checks actual proposition. Fresh pinned independent director build all modules and importer EXIT0: 41 declarations/82 standard-only reports, 42 standard three,18 propext+Quot.sound,6 propext,16 none; no warnings or admissions. [Director log](director-build.log). Use `bash build.sh` with pinned `LEAN_BIN`, `CLONECHAIN_DEPS`; script checks exact dependencies. [SHA256SUMS](SHA256SUMS).
+
+This kernel-check covers the mathematical content answering the source's literal existential question affirmatively, not entire odd parity classification, even branch, or uniform APX-hardness (those remain prose). No historical priority or external peer review claim. [Proof](../Odd-Obstruction.md).
