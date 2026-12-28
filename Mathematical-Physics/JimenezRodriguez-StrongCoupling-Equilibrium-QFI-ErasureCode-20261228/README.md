@@ -62,3 +62,5 @@ Finite S/B fixed, fixed inverse temperature β>0, arbitrary Hermitian interactio
 
 
 [Independent mathematical/source audit 1](Audit-Prior.md) · [Independent mathematical/source audit 2](Audit-Formal.md).
+
+[50 actual finite complex-matrix Lean declarations](GroundQFI-Lean/README.md) prove the attained purification-gauge infimum and Hermitian ambient SLD trace supremum equal the spectral QFI for arbitrary rectangular Schmidt support, including singular fixed system support. Two fresh local object/importer replays passed, 100 standard-only axiom reports. The ground-cluster perturbation, limiting thermal information matrix, erasure-code and ceiling classification remain dual-audited mathematical prose.
