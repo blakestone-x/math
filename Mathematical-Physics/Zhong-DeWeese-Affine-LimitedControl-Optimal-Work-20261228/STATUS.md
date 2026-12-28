@@ -1,0 +1,3 @@
+# Verification and limits
+
+Two independent cold mathematical/source audits passed. Source arXiv:2205.08662v2 and PC-676, exact source free-final-law, fixed endpoints and unconstrained actuator speed. Prior source first law and Pontryagin equations, Damböck, Wang and related FP controls credited; direct PC-676 contributions screened. This theorem is deterministic compact convex finite-dimensional affine potential control, on the stated regularity and nonredundancy conditions, including nonconvex potentials. Global attainment, strong compactness, interior Lipschitz optimizer and global grid error O(N^-2). No arbitrary nonlinear actuator control, fast numerical algorithm, experimental validation or commercialization claim. External priority remains provisional.
