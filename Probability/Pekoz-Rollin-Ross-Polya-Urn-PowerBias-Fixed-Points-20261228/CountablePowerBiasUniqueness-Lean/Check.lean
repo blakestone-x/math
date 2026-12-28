@@ -1,0 +1,38 @@
+import PowerBiasUnique
+
+#check PowerBiasUnique.abs_arctan_bound
+#print axioms PowerBiasUnique.abs_arctan_bound
+#check PowerBiasUnique.test_measurable
+#print axioms PowerBiasUnique.test_measurable
+#check PowerBiasUnique.power_nonneg
+#print axioms PowerBiasUnique.power_nonneg
+#check PowerBiasUnique.powerTerm_measurable
+#print axioms PowerBiasUnique.powerTerm_measurable
+#check PowerBiasUnique.centered_pointwise
+#print axioms PowerBiasUnique.centered_pointwise
+#check PowerBiasUnique.integral_pair_nonneg
+#print axioms PowerBiasUnique.integral_pair_nonneg
+#check PowerBiasUnique.test_product_continuousOn
+#print axioms PowerBiasUnique.test_product_continuousOn
+#check PowerBiasUnique.quantile_derivative
+#print axioms PowerBiasUnique.quantile_derivative
+#check PowerBiasUnique.quantile_product_deriv
+#print axioms PowerBiasUnique.quantile_product_deriv
+#check PowerBiasUnique.quantile_rigidity
+#print axioms PowerBiasUnique.quantile_rigidity
+#check PowerBiasUnique.score_measurable
+#print axioms PowerBiasUnique.score_measurable
+#check PowerBiasUnique.score_integrable
+#print axioms PowerBiasUnique.score_integrable
+#check PowerBiasUnique.score_test_sign
+#print axioms PowerBiasUnique.score_test_sign
+#check PowerBiasUnique.allPowerBias_quantile_unique
+#print axioms PowerBiasUnique.allPowerBias_quantile_unique
+#check PowerBiasUnique.score_integral
+#print axioms PowerBiasUnique.score_integral
+#check PowerBiasUnique.quantile_endpoint_identity
+#print axioms PowerBiasUnique.quantile_endpoint_identity
+#check PowerBiasUnique.inverse_density_ODE
+#print axioms PowerBiasUnique.inverse_density_ODE
+#check PowerBiasUnique.logDensity_scale_unique
+#print axioms PowerBiasUnique.logDensity_scale_unique
