@@ -31,3 +31,7 @@ Fixed polyhedral cube active-facet rank, torus structural/unlabelled rank and O(
 ## Near-diameter Euclidean torus
 
 [Exact three-regime antipodal theorem](near-diameter-torus.md) · [PDF](near-diameter-torus.pdf) · [geometry audit](near-diameter-torus-geometry-audit.md) · [probability audit](near-diameter-torus-probability-audit.md). Antipodal two-type Poisson model and general coefficient are He prior; separate explicit one-dimensional reciprocal component constant e^(−2λ)(1+λ), no global bipartiteness or first ordinary small-radius claim.
+
+## Arbitrary bounded positive density: all Euclidean radii
+
+[Nonuniform all-deterministic-radius theorem](nonuniform-all-radii.md) fills the interior and near-diameter branches for every fixed measurable density bounded above and away from zero, including oscillatory corner densities, exact nonisolated-corner mass normalization, and heterogeneous two-layer antipodal local coefficients. He WRS-P004712-v1 already covers all uniform Euclidean radii and bounded-positive nonuniform shrinking, explicitly credited; only the new nonuniform interior/upper branches and scoped structural terms are proposed distinct. [Audit one](nonuniform-all-radii-hypercube-audit.md) · [Audit two](nonuniform-all-radii-director-audit.md).

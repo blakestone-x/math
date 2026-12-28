@@ -1,0 +1,7 @@
+# Bidirected periodic temporal trees: exact algorithms and parameterized approximation
+
+For independently labeled reverse arcs on a tree, weighted aggregate waiting is exactly the sum of local nonnegative bilinear cross terms. We obtain exact XP algorithms at fixed period or maximum degree, a binary-period compression to at most 2(n−1) distinct consecutive phases (while keeping original period in the objective), polynomial exact optimization for sufficiently large periods, and a deterministic (1+ε)-approximation FPT jointly in period and reciprocal accuracy. The rounding proof avoids multiplicative inflation across subtree depth.
+
+The zero-waiting branch-length criterion is entirely prior-derived from [Meusel–Müller-Hannemann–Reinhardt (2025), Observation 5](https://arxiv.org/abs/2504.07920), which also gives its linear algorithm. [He's directed general-graph result](https://worldresearchstate.com/research/papers/WRS-P011361/v/1/) does not settle bidirected trees. The [SAND 2026 paper §4](https://doi.org/10.4230/LIPIcs.SAND.2026.19) raises this model; its undirected EPTAS is prior. This packet is a partial structural and algorithmic answer, not the general complexity classification or Q075 hardness solution.
+
+[Proof](Proof.md) · [Mandatory prior editorial](Prior-Editorial.md) · [Cold audit one](Audit-Geometry.md) · [Cold audit two](Audit-Director.md). No first-priority or external acceptance claim.

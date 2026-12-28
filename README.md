@@ -16,6 +16,14 @@
 
 **[Planar boundary-supported convex order and repaired projection argument](Geometry/Tokmachev-Projection-Convex-Order-Total-Splittability-20261228/Planar-Boundary-Support.md)** · Exact all-probability continuous planar criterion, finite pairwise chord certificate, higher-dimensional obstruction prior-derived; fixes false unrestricted Tokmachev Lemma2 and unsupported crossing location while preserving the planar equal-centroid theorem. Bhandari finite and NRY cap results credited; dual cold.
 
+## Approximation equivalence and algorithms for structured random networks · 28 December
+
+**[Reversible critical-set optimization equivalent to general monotone circuits](Graph-Algorithms/Marcilon-Reversible-Critical-Sets-Monotone-Circuit-Approximation-Equivalence-20261228/README.md)** · Full shared-DAG port–connector compiler with arbitrarily small 1+δ loss and exact monotone circuit reverse, strong Dinur–Safra prior hardness transfer even bipartite diameter ≤4. Source §5 approximation direction, no exact optimal ratio; He kernel prior credited. Dual cold.
+
+**[Bounded-positive nonuniform Euclidean RGG entropy at all radii](Probability/Vippathalla-Coon-Badiu-Random-Geometric-Graph-Entropy-All-Fixed-Radii-Exact-Universal-Region-20261226/nonuniform-all-radii.md)** · Interior and near-diameter nonuniform branches, measurable corner normalization and heterogeneous antipodal Poisson intensities. Prior He all uniform and nonuniform shrinking exact, not a new resolution of source uniform question. Dual cold.
+
+**[Bidirected temporal tree waiting: exact regimes and FPT approximation](Graph-Algorithms/Meusel-Bidirected-Temporal-Tree-Waiting-FPT-Approximation-20261228/README.md)** · Binary-period compression, large-period integral LP, XP exact fixed degree/period and (1+ε) scheme FPT jointly in period and accuracy. Zero criterion exact Meusel 2025 prior; general hardness Q075 open. Two cold audits.
+
 ## Approximate geometric decompositions and model identification · 28 December
 
 **[Sharp Euclidean approximate biclique covers: logarithmic factor unavoidable](Geometry/Buchin-HarPeled-Approximate-Biclique-Cover-Sharp-LogFactor-20261228/README.md)** · ESA2026 §7 Theorem20 tight fixed-dimensional ε dependence for n≥Cε⁻², via integer lattice annulus intersection capacity and separated bands; general metrics sharp along polynomially small ε only. Two cold audits, source upper and Gauss discrepancy prior credited.
