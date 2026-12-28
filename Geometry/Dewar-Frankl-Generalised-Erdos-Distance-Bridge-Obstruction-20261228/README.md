@@ -1,5 +1,11 @@
 # Generalized Erdős distances and the role of bridges
 
+## Erdős 604, dimension of a potential counterexample · 28 December 2026
+
+[Rank from reflected pairs](pinned-604-additive-sets/pin-rank.md) strengthens the [seed site restriction](pinned-604-additive-sets/seed-pins.md) on arbitrary planar sets. With $L=\log(2n)$, failure of the strong maximum-pin estimate would force both the transcendence degree of the coordinates and the nullity of the linearized pinned equalities to be $o(n^{1/3}(\log L)^{2/3}/\sqrt L)$. For failure of the sum estimate the same holds on a subset of size $(1-o(1))n$.
+
+The two cases use a block matrix rank estimate and recovery by sampled reflections sharing an axis. [Exact checks](pinned-604-additive-sets/check_pin_rank.py) · [Output](pinned-604-additive-sets/pin-rank-results.txt). Removing the logarithmic loss in the sampling argument is open, as is unrestricted strong #604.
+
 ## Erdős 604, arbitrary residue patterns at squarefree split primes · 28 December 2026
 
 [The proposed grid bound](pin-couplings/drift.md) removes all conditions on conditional probabilities and support sizes when $v_p(Q)\le1$ at every $p\equiv1\bmod4$. For an arbitrary nonempty set of Gaussian residues modulo $Q\le m^{1-\epsilon}$, take $n\ge2$ points with fixed positive density among the allowed sites of the square of side $m$. The proposed lower bound on the sum of pin counts is $\gg n^2/\sqrt{\log(2n)}$. [Scores for a finite law](pin-couplings/scores.md) handle rare observations without losing the exponential comparison used to count rotations. Internal review covered the clipping, interval argument, conditioning and rotation counts. All 26 grid diagnostics reproduced their recorded outputs.

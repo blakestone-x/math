@@ -13,6 +13,10 @@ $$
 
 The doubling bound $K$ is fixed. There is no fixed choice of generators, lattice, field, side lengths or angles. The argument permits these to change with $n$. In particular it goes beyond the [companion result for dense subsets of fixed progressions](../beyond-bridgeless/boxes.tex). Constants may deteriorate as $K$ grows. **The unrestricted pin and graph conjectures remain open in this work.**
 
+## A smaller dimension for a potential counterexample · 28 December 2026
+
+[Rank from reflected pairs](pin-rank.md) proposes that if $\rho=n^{-2}\sum_xD_x$ is sufficiently small, the pins with $D_x\le c n$ have linearized nullity and coordinate transcendence degree at most $O(n^{1/3}\rho\log^{2/3}(2/\rho))$. Thus for $L=\log(2n)$ either dimension $\gg n^{1/3}(\log L)^{2/3}/\sqrt L$ on all sites suffices for the sharp maximum-pin bound. The proof uses matrix scaling for sparsely repeated comparisons and propagates zero velocities using pairs sharing a reflection axis in the high repetition case. The degree and height bounds from [seed sites](seed-pins.md) remain unchanged.
+
 ## Recovering pins from few input sites · 28 December 2026
 
 [Seed sites](seed-pins.md) proposes a restriction on arbitrary planar sets with $\rho=n^{-2}\sum_xD_x$ sufficiently small. From the coordinates of $O((n\rho^2)^{1/3})$ sites and the labeled equal-distance relations, one can recover all pins with $D_x\le c n$ in $O(\log\log(3n))$ rounds. The argument intersects two distinct bisectors found using the old targets and a fresh batch of sites. In particular the sharp maximum-pin bound follows if the transcendence degree of the coordinates, or the nullity of the linearized pinned equalities, is $\gg(n/\log(2n))^{1/3}$. A failure would admit an algebraic realization preserving the order of all distances, including equalities, with field degree and log heights $\exp(o(n^{1/3}))$.
@@ -92,10 +96,11 @@ A failure of the sharp support bound for **all injective hinges** would imply th
 
 Three internal mathematical reviews of the bounded-doubling argument and its dependencies found no fatal gap. Separate reviews covered the hinge estimates, the operator decomposition, the extension arguments and the original localization proof. The working drafts include later refinements. None of this is external peer review or formal verification. We do not assert priority.
 
-Use Python 3.10 or later with assertions enabled and no third-party modules. Run `python3 -B replay.py` in this directory to compare all eighteen scripts with their saved outputs, or run the commands individually.
+Use Python 3.10 or later with assertions enabled and no third-party modules. Run `python3 -B replay.py` in this directory to compare all nineteen scripts with their saved outputs, or run the commands individually.
 
 | Command | Saved output | Diagnostic |
 |---|---|---|
+| `python3 check_pin_rank.py` | [pin-rank-results.txt](pin-rank-results.txt) | Matrix scaling, linearized reflection, sampling and collision deletion |
 | `python3 check_seed_pins.py` | [seed-pins-results.txt](seed-pins-results.txt) | Bisector recovery, linearized equalities and sign sampling |
 | `python3 check_unit_angles.py` | [unit-angles-results.txt](unit-angles-results.txt) | Three-pin equation, exponent ranks, progressions and sampling |
 | `python3 check_field_cosets.py` | [field-cosets-results.txt](field-cosets-results.txt) | Repeated cosets, arbitrary pins, different steps and both orientations |
