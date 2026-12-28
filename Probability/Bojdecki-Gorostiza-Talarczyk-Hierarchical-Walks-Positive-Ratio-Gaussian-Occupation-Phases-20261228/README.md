@@ -114,3 +114,8 @@ At ν=k critical, e.g. choose tails r_j proportional to a^j j^d, so s_j=w_j/λ_j
 ## Further stable boundary regime
 
    [Lower summable persistence boundary](Probability/Bojdecki-Gorostiza-Talarczyk-Hierarchical-Walks-Positive-Ratio-Gaussian-Occupation-Phases-20261228/Stable-Lower-Persistence.md): full C-path convergence, fresh H=1 oscillatory stable and equilibrium stable random slope under exact summability of the lower-tail ratio law; two cold reviews, no divergent-integral claim.
+
+
+## Further supporting formal verification
+
+   [29 Lean actual finite ultrametric shell counts and Green-power convolution declarations](Probability/Bojdecki-Gorostiza-Talarczyk-Hierarchical-Walks-Positive-Ratio-Gaussian-Occupation-Phases-20261228/GreenShell-Lean/README.md), separately replayed; no infinite stochastic-limit formalization.

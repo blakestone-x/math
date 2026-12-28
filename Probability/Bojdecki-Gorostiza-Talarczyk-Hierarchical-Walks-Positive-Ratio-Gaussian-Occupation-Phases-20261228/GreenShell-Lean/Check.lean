@@ -1,0 +1,60 @@
+import HierarchicalShell
+
+#check HierarchicalShell.radius_le_iff
+#print axioms HierarchicalShell.radius_le_iff
+#check HierarchicalShell.radius_le_dim
+#print axioms HierarchicalShell.radius_le_dim
+#check HierarchicalShell.radius_zero
+#print axioms HierarchicalShell.radius_zero
+#check HierarchicalShell.radius_neg
+#print axioms HierarchicalShell.radius_neg
+#check HierarchicalShell.radius_sub_le
+#print axioms HierarchicalShell.radius_sub_le
+#check HierarchicalShell.radius_sub_eq_left
+#print axioms HierarchicalShell.radius_sub_eq_left
+#check HierarchicalShell.radius_sub_eq_right
+#print axioms HierarchicalShell.radius_sub_eq_right
+#check HierarchicalShell.radius_eq_zero_iff
+#print axioms HierarchicalShell.radius_eq_zero_iff
+#check HierarchicalShell.mem_ball
+#print axioms HierarchicalShell.mem_ball
+#check HierarchicalShell.mem_shell
+#print axioms HierarchicalShell.mem_shell
+#check HierarchicalShell.card_ball
+#print axioms HierarchicalShell.card_ball
+#check HierarchicalShell.shell_eq_sdiff
+#print axioms HierarchicalShell.shell_eq_sdiff
+#check HierarchicalShell.card_shell
+#print axioms HierarchicalShell.card_shell
+#check HierarchicalShell.sub_translation_injective
+#print axioms HierarchicalShell.sub_translation_injective
+#check HierarchicalShell.equishell_translate_subset
+#print axioms HierarchicalShell.equishell_translate_subset
+#check HierarchicalShell.equishell_sum_bound
+#print axioms HierarchicalShell.equishell_sum_bound
+#check HierarchicalShell.radial_convolution_split
+#print axioms HierarchicalShell.radial_convolution_split
+#check HierarchicalShell.radial_convolution_bound
+#print axioms HierarchicalShell.radial_convolution_bound
+#check HierarchicalShell.radial_power_green_bound
+#print axioms HierarchicalShell.radial_power_green_bound
+#check HierarchicalShell.radialSum_shell
+#print axioms HierarchicalShell.radialSum_shell
+#check HierarchicalShell.radialSum_ball_zero
+#print axioms HierarchicalShell.radialSum_ball_zero
+#check HierarchicalShell.ball_succ_union
+#print axioms HierarchicalShell.ball_succ_union
+#check HierarchicalShell.ball_shell_disjoint
+#print axioms HierarchicalShell.ball_shell_disjoint
+#check HierarchicalShell.radialSum_ball
+#print axioms HierarchicalShell.radialSum_ball
+#check HierarchicalShell.card_ball_cyclic
+#print axioms HierarchicalShell.card_ball_cyclic
+#check HierarchicalShell.card_shell_cyclic
+#print axioms HierarchicalShell.card_shell_cyclic
+#check HierarchicalShell.radialSum_high
+#print axioms HierarchicalShell.radialSum_high
+#check HierarchicalShell.radialSum_low
+#print axioms HierarchicalShell.radialSum_low
+#check HierarchicalShell.shell_green_power_bound
+#print axioms HierarchicalShell.shell_green_power_bound
