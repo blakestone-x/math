@@ -8,3 +8,8 @@
 - [Independent planar proof](../Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)
 
 The intermediate-order explicit classification (n≥4, 2≤j≤n−2) and zero-volume classification are not claimed. The source inequality and mixed-area support machinery are prior. Two independent readers checked each result; external review and research priority remain provisional.
+
+
+## Standalone manuscript
+
+[Eight-page PDF](manuscript.pdf) · [LaTeX](manuscript.tex). Includes general criterion, endpoint rigidity and independent planar proof. SHA-256 PDF `a4aee4bd95ee55acacfa37460b279a41bc265fc1975eaad0d351ee738e9a5df8`, TeX `d8bf8d6b9c8afa18ffb1c082bf27ad3ace9866ba7f56d6df96b3e3c0e14a9c20`.
