@@ -11,3 +11,7 @@
 
 ### General necessary C² obstruction
 [Uniform directional curvature balance](C2-Curvature-Balance.md): for any C² norm satisfying the property, curvature in a common tangent at a supporting normal is uniformly controlled by curvature of every positive decomposition into supporting normals annihilating that tangent. Explicit disconnected exterior from violating configuration, at most 3(d−1) unit balls. Strictly convex case yields homogeneous curvature profile comparable to subadditive envelope. Necessary only; no all-C² sufficiency claim. [Three audits](Audit-Curvature-Analysis.md), [proof](Audit-Curvature-Proof.md), [director](Audit-Curvature-Director.md).
+
+
+### Curvature-balance converse under nondegenerate multicontact
+[Equivalence in a stated smooth class](Curvature-Balance-ND-Converse.md): for strictly convex C² norms where two independent support normals sharing a tangent cannot both be flat there, uniform curvature balance is necessary and sufficient. Projected ascent and minimax argument yield contractibility. No assertion CB alone suffices or full smooth classification; no example outside positive curvature currently asserted. Three cold checks and direct prior gate.

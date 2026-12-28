@@ -1,5 +1,11 @@
 # Research highlights — 28 December 2026
 
+## Automata priors and conditional smooth classification · 28 December
+
+**[Four complexity classes via canonical automata-language signatures](Computer-Science/Dorfmann-Isomorphic-Priors-Automata-Four-Classes-20261228/README.md)** · Answers two predicted PSPACE/NEXPTIME examples and supplies natural #P/EXPTIME examples in FOCS 2026 prior-retrieval model. Classical bisimulation and source storage lemma credited, no ordinary algorithms or complexity separation.
+
+**[Curvature balance is sufficient under nondegenerate multicontact](Geometry/Adams-Polyhedral-and-Smooth-Intersection-Property-20261228/Curvature-Balance-ND-Converse.md)** · Exact equivalence for specified strictly convex C² class, projected ascent + mountain pass. Three cold audits; unrestricted classification remains open.
+
 ## All slowly divergent random-walk sink scales and curvature obstruction · 28 December
 
 **[ARW Gumbel lower gap eliminated](Probability/Junge-Kaufman-Meisel-ARW-Gumbel-All-Divergent-Sink-Scales-20261228/README.md)** · Exact source normalization for r/√n→∞ arbitrarily slowly within moderate upper range; principal killing and moving hazard method. Three cold checks, He critical and upper prior credited.
