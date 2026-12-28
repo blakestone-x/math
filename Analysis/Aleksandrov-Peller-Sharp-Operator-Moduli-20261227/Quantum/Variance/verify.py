@@ -98,4 +98,6 @@ if __name__ == "__main__":
     import runpy
     from pathlib import Path
     runpy.run_path(str(Path(__file__).with_name("nine_check.py")))
+    from cyclic_check import check as cyclic_inertia
+    cyclic_inertia()
     dimensions()

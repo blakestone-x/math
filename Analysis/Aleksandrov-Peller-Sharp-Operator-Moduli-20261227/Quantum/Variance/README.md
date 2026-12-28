@@ -30,6 +30,20 @@ The loss measures the failure of all three compressed matrices to be scalar. At 
 
 All reviews here are internal. The geometric proofs have not been verified in Lean. No worldwide priority determination or external endorsement is implied.
 
+## Rank three for any number of tests
+
+**28 December 2026 · Second checkpoint.** For a complex operator system of dimension $D\ge2$, including the identity, the [cyclic argument](cyclic.tex) and [persistence lemma](cayley.tex) give
+$$
+              2D+1\le\tau(D,3)\le\lfloor5D/2\rfloor .
+$$
+This reduces the leading coefficient in the general upper bound from $17/6$ to $5/2$. It improves the previously identified bounds for every $D\ge5$. It gives $17\le QR(3,3)\le20$ using [Sadhu's Theorem 1.3](https://doi.org/10.5281/zenodo.25602759), and $T^\downarrow(12,2)=6$. For two arbitrary error operators on twelve levels the worst-case code dimension is exactly three, **including unnormalized pairs**. Dimension eleven remains undecided here.
+
+The idea is to separate two tasks. First make the compressed matrices diagonal in the same three coordinates. A cyclic permutation of those coordinates gives a topological obstruction to keeping their three readings different somewhere in the list, for every choice of coordinates. The conclusion is a single choice making every diagonal constant. At odd $D$ the endpoint needs one extra degree of cohomology. Project onto the third line and turn the remaining equations into the complement of one hypersurface. A compact cycle in the highest possible homology degree persists under small changes of that line, including across singular equations. At a spectral line there is extra room, so the cycle must vanish there. Connectedness forces vanishing everywhere.
+
+* [Original cyclic proof review](reviews/cyclic-audit.md) covers $2n\ge5D$. [Persistence review and literature](reviews/cayley-audit.md) includes $2n=5D-1$. [Alternative proof details](reviews/alternative-persistence.tex)
+* [Limitation of the curvature method](cyclic-limit.tex). The proved lower bound on the number of negative directions is within two of optimal at all $D\ge4,\ n\ge 2D+1$. Even the optimum cannot by itself reach the conjectural dimension for $D\ge5$. [Integer check](cyclic_check.py) · [Independent verification and correction record](reviews/cyclic-barrier-review.md) · [Second verifier](reviews/va-cyclic-check.py)
+* [Formal scope](formal/README.md). Lean verifies the two abstract linear index arguments and the integer cases for the larger-system theorem. The existence proofs rely on further mathematics outside these formalizations.
+
 ## Threshold for negative curvature in larger systems
 
 [Earlier literature report](reviews/variance-prior.md) · [Updated overlap assessment](reviews/three-prior.md) · [Proof audit](reviews/variance-audit.md) · [Coexistence check](reviews/coexistence-review.md) · [Lean verification of the unbounded integer case split](formal/README.md)

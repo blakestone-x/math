@@ -22,10 +22,10 @@ clean_replay() {
     rmdir "$work"
 }
 trap clean_replay EXIT
-cp "$source_dir"/Variance{Cases,Sizes}.lean "$work"
-(cd "$work" && sha256sum Variance{Cases,Sizes}.lean)
+cp "$source_dir"/Variance{Cases,Sizes,Index}.lean "$work"
+(cd "$work" && sha256sum Variance{Cases,Sizes,Index}.lean)
 export LEAN_PATH="$work"
-for unit in VarianceCases VarianceSizes; do
+for unit in VarianceCases VarianceSizes VarianceIndex; do
     lake env lean -DwarningAsError=true --root="$work" \
         -o "$work/$unit.olean" "$work/$unit.lean" | tee -a "$work/audit"
     test -s "$work/$unit.olean"
@@ -35,6 +35,6 @@ if grep -En 'sorry|admit|^axiom |^opaque |^unsafe |native_decide' "$work"/*.lean
 fi
 awk '/^theorem / {
     printf "\047Variance.%s\047 depends on axioms: [propext, Classical.choice, Quot.sound]\n", $2
-}' "$work"/Variance{Cases,Sizes}.lean > "$work/expected"
-test "$(wc -l < "$work/expected")" -eq 23
+}' "$work"/Variance{Cases,Sizes,Index}.lean > "$work/expected"
+test "$(wc -l < "$work/expected")" -eq 25
 diff -u "$work/expected" "$work/audit"

@@ -6,6 +6,8 @@
 
 **Sharp dimension for three tests.** The [companion manuscript](Variance/paper.pdf) proposes that every trace-preserving channel with at most two Kraus operators has an exact code of dimension $\lceil n/4\rceil$. This would be sharp at every input dimension. It gives a proposed affirmative answer to [Sadhu's Problem 7.2](https://doi.org/10.5281/zenodo.25602759) via a proof for all three Hermitian observables. [Reviews and scope](Variance/README.md)
 
+For rank three the [cyclic argument](Variance/cyclic.tex) with [affine persistence](Variance/cayley.tex) reaches $n\ge\lfloor5D/2\rfloor$ for $D\ge2$. This determines $c(2,12)=3$ for arbitrary pairs of errors, even without channel normalization. The algorithmic guarantees below use separate hypotheses. [Independent audit](Variance/reviews/cayley-audit.md)
+
 ## What the two papers ask
 
 Noise sends some information about a quantum state into the environment. How well can we restore the original state if we know how much escaped? And if we can choose how to encode the state first, can a search for a protected subspace get stuck?
