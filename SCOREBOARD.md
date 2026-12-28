@@ -8,7 +8,7 @@
 
 - [Fixed compact Euclidean host comparison](Geometry/Brahme-Ott-Adams-Frick-Majhi-McBride-Fixed-Compact-Euclidean-GH-20261228/README.md): linear near-isometry rigidity and GH/H positive host constant, including singular sets; reach-uniform and intrinsic prior remain distinct. [Fixed smooth normed chord negative](Geometry/Brahme-Ott-Adams-Frick-Majhi-McBride-Fixed-Compact-Euclidean-GH-20261228/Smooth-Norm-Chord-Counterexample.md) shows linear comparison fails in non-Euclidean bi-Lipschitz finite-dimensional connected host. [Strictly convex analytic extension](Geometry/Brahme-Ott-Adams-Frick-Majhi-McBride-Fixed-Compact-Euclidean-GH-20261228/Strictly-Convex-Analytic-Norm-Counterexample.md) removes flat caps, no strongly convex claim.
 
-- [Maximum-weight fixed-line segment clique](Computational-Geometry/Keil-Mondal-Fixed-Arbitrary-Endpoint-Lines-Maximum-Clique-20261228/README.md): full source open case and generalization; exact finite smoke versus exhaustive subsets.
+- [Maximum-weight fixed-line segment clique](Computational-Geometry/Keil-Mondal-Fixed-Arbitrary-Endpoint-Lines-Maximum-Clique-20261228/README.md): full source open case and generalization; exact finite smoke versus exhaustive subsets, [89 actual Lean declarations](Computational-Geometry/Keil-Mondal-Fixed-Arbitrary-Endpoint-Lines-Maximum-Clique-20261228/Actual-Slope-Clique-Lean/README.md) for geometric algorithm and state count, complexity implementation prose.
 
 - [Antoine–Tang–Zhang Remark 3.1](Mathematical-Physics/Antoine-Tang-Zhang-Fractional-Rotating-GPE-20261228/README.md): all nonzero rotations no ground state for harmonic sublinear dispersion and any 2D dipolar sign; broader exact radial threshold and linear compactness. Scope and prior credited.
 

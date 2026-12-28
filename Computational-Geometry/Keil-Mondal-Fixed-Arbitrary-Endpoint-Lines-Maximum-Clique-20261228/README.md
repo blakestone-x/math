@@ -86,3 +86,8 @@ The answer to Keil–Mondal's missing stabbed fixed-line case is affirmative in 
 Run `node exact-rational-smoke.js` (no dependencies). The independently implemented checker uses canonical rational interval endpoints and exact small safe-integer arithmetic, seed 812983, 2,000 instances of eight weighted segments on mixed support lines with degeneracies, each compared with all 256 subset candidates. Expected output `{"runs":2000,"states":469657,"status":"PASS"}`; independently rerun by the director. SHA-256 of the exact checker: `26ae0b3d77ad6bfa75f87833dd07ceb4bacb6f3c27331f9b058919fdf15e9ebe`. This is a bounded regression test, not the proof of the theorem.
 
 No external submission or peer-review claim.
+
+
+## Full actual finite algorithm correctness in Lean
+
+[89 independently replayed declarations](Actual-Slope-Clique-Lean/README.md) verify the exact geometric pair test, four-state sufficiency and updates, skip/include and pruning correctness, sorted sweep, global weighted clique optimum incl arbitrary raw segments and point cases, actual integer shear, and exact finite state/record bound (n+3)^(8k). Rational bit-level runtime implementation and line-cover discovery remain prose.
