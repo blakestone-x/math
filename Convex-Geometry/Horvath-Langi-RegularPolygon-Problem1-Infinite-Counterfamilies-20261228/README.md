@@ -46,3 +46,7 @@ For sufficiently small positive λ this remains strictly below (4). This proves 
 
 ## 4. Prior gate and limits
 Direct unversioned current source PDF and arXiv versions checked. A live repository source ID search for 1302.6164 yielded no matching packet at time of investigation. Indexed exact source-author/Problem 1 searches on World Research State, Project Diderot, Hexagon, Left to Solve, plus standard author/title and regular-octagon queries, yielded no matching answer to these regular-polygon claims. This is not proof of priority; independent direct live WRS (13,646 papers) and Luminary Archive (802 papers) searches completed; no matching Problem 1 result located, priority provisional. Distinct exact work Hexagon 2611.00401 concerns the source's translative constant-volume conjecture (Petty polar projection direction), not its polygonal Problem 1, and no novelty is asserted on that result. The proposed contribution is only the exact all-m families of strict regularity failures above, not a first assertion about determinants, nor a solution of every clause of Problem 1. No numerical approximation is used.
+
+## All three universal regularity assertions disconfirmed
+
+[Companion covering odd central reflection and line reflection](All-Three-Clauses.md) closes the remaining third universal equality negatively and shows the printed pentagon constant is inconsistent with the claimed optimizer. Two independent cold reviews passed. The exact general minimizing polygons remain open.
