@@ -2,6 +2,8 @@
 
 ## Selected independently audited mathematical milestones · 28 December 2026
 
+- [Buceta–Lindenberg–Parrondo equilibrium-switching direction](Mathematical-Physics/Buceta-Lindenberg-Parrondo-StrictlyConvex-Switched-Onsager-Patterns-20261228/README.md): deterministic reversible-gradient realization, exact patterned periodic solutions and local orbital proof; no thermal pattern claim.
+
 - [Actual CGW finite-to-continuous reduction and endpoint Lean](Computational-Geometry/Cardinal-Goaoc-Wajsbrot-Affine-Polyhedron-Hitting-20261228/Actual-Affine-Hitting-Lean/README.md): 59 independently replayed actual declarations; [finite-cover criterion and expected bit-FPT](Computational-Geometry/Cardinal-Goaoc-Wajsbrot-Affine-Polyhedron-Hitting-20261228/Finite-Cover-Optimal-Witness-Expected-Bit-FPT.md) remain prose. [Paper](Computational-Geometry/Cardinal-Goaoc-Wajsbrot-Affine-Polyhedron-Hitting-20261228/Affine-Hitting.pdf).
 
 - [Dense critical random intersection graphs](Probability/Brennan-Bresler-Nagaraj-Bresler-Guo-Polyanskiy-RIG-Critical-Window-20261228/README.md): exact Gaussian likelihood/TV curve at d∼λn³, not simply first threshold; dense known-null model and prior attribution explicit.
