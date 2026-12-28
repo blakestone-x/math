@@ -1,5 +1,12 @@
 # Chronological release index
 
+## Formalized permutation gadget and dynamical spectral arithmetic · 28 December
+
+**[Actual clone-chain projection and inverse lift in Lean](Game-Theory/Benedek-Ordinary-Permutation-Game-Nucleolus-Polynomial-20261228/Lean-CloneChain/README.md)** · Independently compiled 28 local declarations; equivalence of permitted expanded permutations and original permutations, exact complete-owner coalition gate. Weighted objective and hardness proof remain prose.
+
+**[Deterministic diffusion: quantitative Markov parameter mesh and exact spectral alias criterion](Dynamical-Systems/Klages-Dorfman-Markov-Parameter-Mesh-and-Spectral-Alias-20261228/README.md)** · Exponentially dense finite-partition slopes and corrected periodic-mode versus absorbing escape correspondence for finite Markov lifts. Two cold audits, Groeneveld 1995/2002 prior credited, no first qualitative conjecture-resolution claim.
+
+
 ## December 28 — Two complexity encoding answers, signed FPK, and directed forest concavity
 
 **[Two unary encoding questions: Product Knapsack and Challenge-the-Champ](Computer-Science/Chaudhary-Molter-Zehavi-Unary-Product-Knapsack-CBCCT-20261228/README.md)** · Both NP-complete; CBCCT even fixed rational threshold 1/2 with all individual probabilities unary, costs binary. X3C prime products and certified exact log-budget gap; 37,376 author subsets checked, dual cold, direct source/prior gates. Computational complexity only.

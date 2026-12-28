@@ -13,3 +13,7 @@ The [Benedek–Biró–Csáji–Johnson–Paulusma–Ye EJOR 2026 paper, §5](ht
 ## Weighted width two and unweighted width four: stronger hardness
 
 [Exact strengthened theorem](Partitioned-WidthTwoFour.md): the same source's restricted Exact 3-Cover allocation can be perturbed to enforce a strict positive gap on every proper coalition in NO instances. Complete-owner clone chains yield NP-hard exact nucleolus already for specified directed-graph games with positive integer weights and width exactly two, sharp against ordinary width one. Unweighted width≤4 follows via private two-cycle uplift. Width2–3 **unweighted** remains open here. No complete-zero-matrix convention assumed for the weighted graph; missing arcs forbidden, dummy zero loops for unused vertices only. The earlier width-six proof above remains a separate simpler antecedent, not a separate named problem count. [Independent audit](Partitioned-WidthTwoFour-Audit-Geometry.md), [second audit](Partitioned-WidthTwoFour-Audit-Proof.md), [director audit](Partitioned-WidthTwoFour-Audit-Director.md). No historical-priority or human-peer-review claim.
+
+
+### Actual clone-chain core verified in Lean
+[Formalization and replay](Lean-CloneChain/README.md): arbitrary finite chain lengths, exact projection/lift inverse, all-or-nothing activation and coalition gate. 28 declarations independently replayed; this does not formalize the weighted sum, X3C gap, or nucleolus classification.

@@ -1,5 +1,12 @@
 # Research highlights — 28 December 2026
 
+## Formalized permutation gadget and dynamical spectral arithmetic · 28 December
+
+**[Actual clone-chain projection and inverse lift in Lean](Game-Theory/Benedek-Ordinary-Permutation-Game-Nucleolus-Polynomial-20261228/Lean-CloneChain/README.md)** · Independently compiled 28 local declarations; equivalence of permitted expanded permutations and original permutations, exact complete-owner coalition gate. Weighted objective and hardness proof remain prose.
+
+**[Deterministic diffusion: quantitative Markov parameter mesh and exact spectral alias criterion](Dynamical-Systems/Klages-Dorfman-Markov-Parameter-Mesh-and-Spectral-Alias-20261228/README.md)** · Exponentially dense finite-partition slopes and corrected periodic-mode versus absorbing escape correspondence for finite Markov lifts. Two cold audits, Groeneveld 1995/2002 prior credited, no first qualitative conjecture-resolution claim.
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 **Geometric entropy priority correction (28 December):** [He WRS-P004712-v1](https://worldresearchstate.com/research/papers/WRS-P004712/v/1/) already covers all labelled Euclidean varying-radius regimes, including near-diameter cube and torus. [Exact packet comparison](Probability/Vippathalla-Coon-Badiu-Random-Geometric-Graph-Entropy-All-Fixed-Radii-Exact-Universal-Region-20261226/Priority-Editorial-20261228.md) distinguishes remaining general-norm, dense structural and explicit one-dimensional refinements. All priority provisional.
