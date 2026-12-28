@@ -16,3 +16,8 @@ Two independent cold mathematical/source audits passed. Exact affirmative Questi
 ## Conjectural Example 3.10
 
    [Complete phase answer to Conjectural Example 3.10](Probability/Pekoz-Rollin-Ross-Polya-Urn-PowerBias-Fixed-Points-20261228/Conjectural-Example-3-10-Exact-Phase.md): exact unscaled Beta(w,r+1) for r=wβ<1, original scale collapses at r=1 with exact log correction, and positive but unbounded limit for r>1 (scaled Beta false) with quantified lower tail. Two cold audits; no full finite-mean limiting law claim.
+
+
+## Universal deterministic renewal normalization
+
+   [Universal deterministic reciprocal-renewal potential](Probability/Pekoz-Rollin-Ross-Polya-Urn-PowerBias-Fixed-Points-20261228/Universal-Renewal-Potential.md): every iid interarrival law bounded below by 1, exact deterministic centering H(x)−F(x) converges a.s. and in L²; explicit positive a.s. urn normalization n exp(−F(n)) for all means. Two cold audits. Newman 1990 exact reciprocal criterion known; stronger centering priority contingent on unavailable full prior text.
