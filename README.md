@@ -4,6 +4,12 @@
 
 **Prior-art correction (28 December)**: He’s earlier [critical beta-splitting results](https://worldresearchstate.com/research/papers/WRS-P006607/v/1/) cover the bare Open8 Ansatz counterexamples and first-order complex clade-power limits; see the [updated all-scale analysis](Probability/Aldous-Janson-Beta-Splitting-Open8-Exact-All-Scale-Ansatz-20261226/README.md) and [superlinear fluctuation scope](Probability/Aldous-Janson-Critical-Beta-Splitting-Superlinear-Clade-Power-Limits-20261226/README.md) for the distinct extensions.
 
+## New sharp structural and probability theorems · 28 December
+
+**[Sharp finite-field graph symmetry representations](Discrete-Mathematics/Banerjee-Prescribed-Linear-Actions-Sharp-Graph-Minimum-20261228/README.md)** · Complete semilinear minimum across all finite fields; linear minimum except q=4, with 2N–3N bounds there. Prime-power Fourier allocation gives reusable lower bound despite arbitrary restriction kernels; Banerjee's q=3,5 and evaluation graph prior credited. Dual cold audits.
+
+**[Exact multicolor Bernoulli–Laplace mixing profile](Probability/Griffin-Multicolor-Bernoulli-Laplace-Macroscopic-Exact-Profile-20261228/README.md)** · Source §5.1 positive-proportion fixed-color macroscopic case, exact Gaussian Mahalanobis profile and rank-one one-step critical defect, dual cold. No sublinear/near-full or growing-color claim.
+
 ## A structural conjecture about maximum-perimeter polygons · 28 December 2026
 
 For every number of sides, [the internally audited proof of Mulansky–Potschka Conjecture 1](Geometry/Mulansky-Potschka-Maximum-Perimeter-Small-Polygons-Conjecture1-20261228/README.md) shows that a maximum-perimeter unit-diameter polygon contains every corner of its Reuleaux completion. It gives uniform analytic saturation for every power of two, extending [Guo–Luo’s prior finite saturation at n=16,32,64](https://arxiv.org/abs/2608.08001v3) to all n≥128. This enables the authors’ zonogon formulation for the full structural class, but does not yet determine the actual maximum perimeter. External review and historical priority remain provisional.

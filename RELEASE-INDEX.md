@@ -1,5 +1,11 @@
 # Chronological release index
 
+## December 28 — Sharp finite-field symmetry graphs and multicolor mixing
+
+**[Sharp finite-field graph symmetry representations](Discrete-Mathematics/Banerjee-Prescribed-Linear-Actions-Sharp-Graph-Minimum-20261228/README.md)** · Complete semilinear minimum across all finite fields; linear minimum except q=4, with 2N–3N bounds there. Prime-power Fourier allocation gives reusable lower bound despite arbitrary restriction kernels; Banerjee's q=3,5 and evaluation graph prior credited. Dual cold audits.
+
+**[Exact multicolor Bernoulli–Laplace mixing profile](Probability/Griffin-Multicolor-Bernoulli-Laplace-Macroscopic-Exact-Profile-20261228/README.md)** · Source §5.1 positive-proportion fixed-color macroscopic case, exact Gaussian Mahalanobis profile and rank-one one-step critical defect, dual cold. No sublinear/near-full or growing-color claim.
+
 ## December 28 — Exact Gaussian ALDI quotients and total-splittability convex order
 
 **[Gaussian ALDI arbitrary-rank exact autonomous Markov quotients](Probability/Tan-Chen-ALDI-Gaussian-Exact-HigherRank-Markov-Quotients-20261228/README.md)** · Independent oriented Grassmann Brownian plane plus projectively consistent inverse-covariance compressions, reciprocal Wishart stationary laws and exact directional Morse spectrum. For full rank N=d+k fixed excess k, total L² gap ≤O(1/d), not equality. Same-author Dec2026 exact mean/cov/inverse SDE and classical geometry/Wishart prior credited. Both dual cold.
