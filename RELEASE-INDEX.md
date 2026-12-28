@@ -1,5 +1,9 @@
 # Chronological release index
 
+## December 28 — Sharper weighted width threshold
+
+**[Sharper permutation-game complexity boundary](Game-Theory/Benedek-Ordinary-Permutation-Game-Nucleolus-Polynomial-20261228/Partitioned-WidthTwoFour.md)** · Weighted specified-arc partitioned games NP-hard already width2 (polynomial positive integer weights), sharp against ordinary width1 P; unweighted now width≤4. Strict source X3C core-gap and complete-owner chain, three cold audits. Unweighted widths2–3 open in this proof; no duplicate named-solve count.
+
 ## December 28 — Polynomial nucleolus, actual Lean local algebra and variance theorems
 
 **[Nucleolus complexity: ordinary games polynomial, partitioned games NP-hard](Game-Theory/Benedek-Ordinary-Permutation-Game-Nucleolus-Polynomial-20261228/README.md)** · Complete ordinary branch of EJOR 2026 OP1 and exact Q076 rational LP reduction. Core span-avoiding separation = shortest nonzero directed cycle; prior LSA and nonzero-cycle tools credited, dual cold and 750 exact checks. Separate unweighted partitioned width≤6 exact NP-hardness proof with three independent audits, FP^NP Turing completeness; both OP1 branches addressed, width2–5 open here.
