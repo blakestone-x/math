@@ -6,3 +6,8 @@ Two separate internal cold mathematical/source audits passed for each of the tra
 ## Follow-up
 
    [Exact near-critical fixed-rate exponential cutoff in both phases](Probability/Grebenkov-Exterior-Catalytic-Branching-Critical-All-Geometries-20261228/Near-Critical-Fixed-Rate-Point-Law.md): point probabilities ∼cθ z*(θ)^(−k) k^(−3/2)/(2√π), quadratic cutoff radius and linear supercritical survival; two cold audits, no general far-rate or moving-window claim.
+
+
+## Uniform moving-rate follow-up
+
+   [Uniform moving-rate terminal crossover](Probability/Grebenkov-Exterior-Catalytic-Branching-Critical-All-Geometries-20261228/Uniform-Near-Critical-Terminal-Crossover.md): uniform coefficient error O(k^(−5/2)), exact exp(−Bs²) cutoff for (θ−1)√k→s and finite/full terminal tail including defective mass; dual audits, not an observation-time law.
