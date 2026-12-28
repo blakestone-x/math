@@ -1,0 +1,8 @@
+# Stationary reversibility for arbitrary degenerate two-dimensional KCMs
+
+Answers the specific d=2 entropy-production obstruction in [Martinelli–Shapira–Toninelli 2025, Remark 2.16](https://arxiv.org/html/2510.20461v1): every stationary law is reversible, without translation invariance, even for zero transition rates. The positive entropy-flux estimate avoids the logarithmic boundary loss and gives a divergent reciprocal-shell argument. 
+
+- [Exact stationary theorem](Stationary-Reversibility.md): bounded finite-range single-site rates, uniformly nondegenerate product reference, any finite alphabet. FA-1f stationary mixtures and FA-2f empty-bootstrap case follow for the source models, not arbitrary additional zero rates.
+- [Finite-energy reference and invariant-law ensembles](Gibbs-Invariant-Law-Ensembles.md): includes Gibbs reference, nonhomogeneous rates and arbitrary degeneracy in dimensions one and two; all invariant probability ensembles on law-space supported on reversible stationary laws, no nonconstant periodic law orbit, every orbit attracted in time average. No pointwise convergence or general Gibbs identification claim.
+
+[Geometry audit](Audit-Geometry.md) · [Probability audit](Audit-Probability.md). Both passed independent internal mathematical/source review. Classical Holley/Liggett entropy methods, source d1/translation-invariant results and [Jahnel–Köppl positive-rate theory](https://arxiv.org/html/2303.10640v2) explicitly credited. This does not settle the general bootstrap component conjecture or the full source Conjectures 1–3. External review and historical priority remain provisional.
