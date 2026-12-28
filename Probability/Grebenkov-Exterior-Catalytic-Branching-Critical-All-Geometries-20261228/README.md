@@ -118,3 +118,8 @@ The theorem answers the original Grebenkov–Ye general exterior mean gap and la
 ## Planar weak-rate crossover
 
    [Planar d=2 weak-catalyst logarithmic-time process](Probability/Grebenkov-Exterior-Catalytic-Branching-Critical-All-Geometries-20261228/Planar-Weak-Rate-Log-Time.md): exact marked binary tree threshold, compactified M1 process limit, Catalan/Pareto laws and moment phase with supercritical double-log exponent. Two cold audits; no actual finite-time explosion claim, fixed-rate spectral prior credited.
+
+
+## Planar exact critical spectral clock
+
+   [Planar exact spectral-clock critical rare law](Probability/Grebenkov-Exterior-Catalytic-Branching-Critical-All-Geometries-20261228/Planar-Exact-Spectral-Clock.md): universal logarithmic Volterra kernel with transform 1/log λ, rare measure and all positive p moment phases including exact log L/√π half-moment; dual audits. No finite-time PMF or rare path-law claim.
