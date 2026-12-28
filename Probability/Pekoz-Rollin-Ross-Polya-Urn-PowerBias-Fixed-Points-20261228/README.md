@@ -81,3 +81,8 @@ Priority follow-up: direct Diderot and Luminary exact and author/topic queries f
 ## All-renewal Q3.7 follow-up
 
    [Q3.7 all-renewal almost-sure normalization](Probability/Pekoz-Rollin-Ross-Polya-Urn-PowerBias-Fixed-Points-20261228/All-Renewal-Normalization.md): exact finite-mean LlogL threshold and deterministic slowly varying correction, all real conditional moments in admissible range; infinite-mean reciprocal criterion prior Newman 1990 credited, source PRR integer/epoch formulas and He deterministic calendar prior. Two cold audits, no general fixed-point law identification outside source.
+
+
+## Arbitrary real power mixtures
+
+   [Every Borel nonnegative real exponent law except pure zero](Probability/Pekoz-Rollin-Ross-Polya-Urn-PowerBias-Fixed-Points-20261228/All-Borel-Real-Exponent-Mixtures.md): exact existence, scale uniqueness, all moments and weak normalized continuity, including collapse to δ₀ with higher moments escaping as exponents tend to zero. Two cold audits; earlier single-exponent generalized gamma result credited. Abstract extension, not an actual noninteger urn model.
