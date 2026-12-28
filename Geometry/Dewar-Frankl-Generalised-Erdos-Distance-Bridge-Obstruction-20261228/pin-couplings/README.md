@@ -10,6 +10,12 @@ $$
 $$
 This would imply the strong maximum-pin bound by averaging. For a fixed connected simple graph with $v$ vertices and $k$ bridges the target is $\gg_G n^{v-1}/L^{k/2}$ labeled length records on injective drawings. **Both unrestricted problems remain open in this work.**
 
+## Arbitrary masks at squarefree split primes · 28 December 2026
+
+[Signed differences of scores](drift.md) proposes the sharp pin sum for every set of allowed Gaussian residues modulo $Q\le m^{1-\epsilon}$ with $v_p(Q)\le1$ at primes $p\equiv1\bmod4$. The points have fixed positive density among the allowed sites of the lattice square of side $m$. There are no hypotheses on support sizes, probabilities or correlations. Nonsplit prime powers are unrestricted.
+
+[Regularizing a finite law](scores.md) assigns scores to the symbols on each marginal. An optimization over permutations of a fixed probability vector controls both rare agreements and exponential averages against a competing law. The rotation argument uses these scores after the current digit is observed. [Score checks](check_scores.py) · [Output](scores-results.txt) · [Rotation and inequality checks](check_drift.py) · [Output](drift-results.txt). For higher split powers the output can be partly determined before taking the free digits. See [§8](drift.md#8-scope-and-checks) for the remaining restrictions.
+
 ## Arbitrary imbalance between the two coordinates · 28 December 2026
 
 [Unequal widths](unequal-widths.md) removes the minimum-width inequality in the preceding research on intermediate widths. It proposes the sharp pin sum on Gaussian squares with $Q\le m^{1-\epsilon}$ and fixed positive density among the allowed sites. After the joint nonsplit residue, reveal the split powers in any fixed order. At each history the two marginal support sizes $m_i$ can vary independently, subject to $m_i\le p^L$ for fixed $L$, maximum atom $O(1/m_i)$ and maximum first-digit atom $O(1/\min(p,m_i))$. Thus one coordinate can be fixed and the other have any number of values from 1 to $p$ at a squarefree split level. The coupling is arbitrary. See [§8](unequal-widths.md#8-scope-examples-and-checks) for discarded symbols.
@@ -99,4 +105,4 @@ The conditional steps are subject to the specified repository arguments and inte
 
 ## Reproduction
 
-Run `python3 replay.py` in this directory. The [runner](replay.py) uses the standard library and compares all twenty-four scripts with their corresponding text outputs. The tests check finite identities, examples, counts and exponent calculations. They cannot verify the full proofs, the asymptotic estimates or novelty.
+Run `python3 replay.py` in this directory. The [runner](replay.py) uses the standard library and compares all twenty-six scripts with their corresponding text outputs. The tests check finite identities, examples, counts and exponent calculations. They cannot verify the full proofs, the asymptotic estimates or novelty.

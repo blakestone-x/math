@@ -8,6 +8,7 @@ For $n$ points, let $D_x$ count positive distances from $x$ to the others and pu
 
 | Note | Main conclusion | Scope |
 | --- | --- | --- |
+| [Cycles and rotation quotients](rotation-quotients.md) | Proposed exact variational coefficient for the leading log loss at a prescribed root when every vertex shares a cycle with it. For cycles of length $k+1$, $\sqrt{k} C_k$ tends to approximately $0.15295139$ as $k$ grows. | $N$-site lattice square, $T=\log(N/n)\to\infty$ up to $(1-\epsilon)\log n$. Certain graphs including complete graphs extend through $\log n$. |
 | [Triangles and ternary rotations](ternary-rotations.md) | The proposed logarithmic loss for a triangle at a prescribed root has leading term $\tfrac12\log(9/5) T/\log T$. The note gives a second term and a stability result on the split prime allocations. | Subsets of an $N$-site lattice square, $T=\log(N/n)\to\infty$ through $\log n$. Includes bouquets of triangles and bounds for other bridgeless graphs. |
 | [Mixed branches](mixed-branches.md) | Proposes a matching formula for the leading logarithmic loss of every fixed connected graph. For trees only branch sizes at the chosen root enter. This closes the gap in the longer-path example below. | Prescribed root in an $N$-site lattice square, $W=\log\log N$, $1\le T=\log(N/n)=o(W\log W)$. |
 | [Longer paths](longer-paths.md) | For fixed trees rooted at a leaf with $t+1$ edges the proposed coefficient reaches $t(2^{1/t}-1/2)$ when $T/W\ge J(2^{1/t})$. The proof treats all downstream vertices under one translation. | Prescribed root in a lattice square, $W=\log\log N$, $1\le T=o(W\log W)$. See (2)–(3) for graphs with several branches and §6 for a gap. |
@@ -32,4 +33,4 @@ The separate [single transition condition](../pin-couplings/support.md) pursues 
 
 ## Reproduce the checks
 
-Run `python3 -I replay-depth.py` from this directory. It executes the sixteen standard-library scripts in separate processes and compares stdout against the recorded files. Each note links to its own script and output. These finite computations check identities, small cases and parameter inequalities. They cannot establish uniform estimates as the point count grows.
+Run `python3 -I replay-depth.py` from this directory. It executes the seventeen standard-library scripts in separate processes and compares stdout against the recorded files. Each note links to its own script and output. These finite computations check identities, small cases and parameter inequalities. They cannot establish uniform estimates as the point count grows.

@@ -1,5 +1,13 @@
 # Generalized Erdős distances and the role of bridges
 
+## Erdős 604, arbitrary residue patterns at squarefree split primes · 28 December 2026
+
+[The proposed grid bound](pin-couplings/drift.md) removes all conditions on conditional probabilities and support sizes when $v_p(Q)\le1$ at every $p\equiv1\bmod4$. For an arbitrary nonempty set of Gaussian residues modulo $Q\le m^{1-\epsilon}$, take $n\ge2$ points with fixed positive density among the allowed sites of the square of side $m$. The proposed lower bound on the sum of pin counts is $\gg n^2/\sqrt{\log(2n)}$. [Scores for a finite law](pin-couplings/scores.md) handle rare observations without losing the exponential comparison used to count rotations. Internal review covered the clipping, interval argument, conditioning and rotation counts. All 26 grid diagnostics reproduced their recorded outputs.
+
+[Cycles at a prescribed root](pin-depth/rotation-quotients.md) proposes an exact variational expression for the leading logarithmic loss in a lattice square when each vertex shares a cycle with the root. Cycles and complete graphs of the same size have the same leading coefficient within the stated density range. The proof also gives the asymptotic of this coefficient for long cycles.
+
+**Unrestricted strong #604 remains open.** For the grid proof the next case is a split prime square with an arbitrary distribution on the two successive digits. In the unrestricted plane, [recovery from seed sites](pinned-604-additive-sets/seed-pins.md) gives a different reduction.
+
 ## Erdős 604, unequal widths and recovery from few sites · 28 December 2026
 
 * [Unequal widths](pin-couplings/unequal-widths.md) proposes the sharp pin sum for correlated Gaussian squares under the modulus, density and atom bounds in the [guide](pin-couplings/README.md). There is no longer an imbalance condition between the two marginal support sizes. In particular a fixed projection can be paired with an arbitrary intermediate width after any history.
