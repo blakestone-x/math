@@ -5,6 +5,8 @@ import sys
 
 BASE = Path(__file__).resolve().parent
 TOPICS = [
+    "requested-lifts",
+    "slower-revelation",
     "cube-root",
     "mask-lifts",
     "spread-sieve",

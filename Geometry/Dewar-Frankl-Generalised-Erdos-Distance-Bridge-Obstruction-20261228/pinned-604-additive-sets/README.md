@@ -13,6 +13,20 @@ $$
 
 The doubling bound $K$ is fixed. There is no fixed choice of generators, lattice, field, side lengths or angles. The argument permits these to change with $n$. In particular it goes beyond the [companion result for dense subsets of fixed progressions](../beyond-bridgeless/boxes.tex). Constants may deteriorate as $K$ grows. **The unrestricted pin and graph conjectures remain open in this work.**
 
+## Beyond a square root in the log density loss · 28 December 2026
+
+For $n\ge2$ arbitrary sites of a planar arithmetic rectangle of volume $N$, put $L=\log(2N)$. [Slower revelation](../pin-couplings/slower-revelation.md) proposes that for an absolute $c>0$ and sufficiently large $N$,
+$$
+    \log(N/n)\le c\sqrt{\frac{L\log L}{\log\log L}}
+      \quad\Longrightarrow\quad
+              \sum_{x\in P}D_x(P)\gg n^2/\sqrt{\log(2n)} .
+$$
+The steps may be any two independent vectors. [Requested digits](../pin-couplings/requested-lifts.md) reaches log density loss $c_0\sqrt L$ by revealing extra digits according to the probability of agreement at each prime. To go further we reveal them more slowly at the larger primes and center one prime-power agreement at a time inside the sieve moment.
+
+[Rational actions](rational-actions.md) proposes a linear average distance count if an embedding acts on the sites with $D_x\le n/10$ by a fixed rational function of degree at least two over the algebraic numbers. It also bounds the number of sites expressible using groups of small rank. [Chords on a hypersurface](hypersurface-chords.md) uses a second realization preserving the pinned equalities. Under its hypotheses, a fixed-degree equation on a positive fraction of paired sites forces short chords on bisectors containing $\gg\rho^{-3}$ sites, where $\rho=n^{-2}\sum_xD_x$. The comparisons have bounded separation in the circular order.
+
+These are proposed proofs for independent review. **The sharp unrestricted bound in #604 remains open.**
+
 ## Sparser arithmetic rectangles and periodic patterns · 28 December 2026
 
 [The cube root range](../pin-couplings/cube-root.md) proposes the sharp sum $\sum_{x\in P}D_x(P)\gg_{A,\gamma} n^2/\sqrt{\log(2n)}$ in any planar arithmetic rectangle of volume $N$ with arbitrary independent steps. For $n\ge2$ sites and $L=\log(2N)$ the proposed density condition is
@@ -294,7 +308,7 @@ A failure of the sharp support bound for **all injective hinges** would imply th
 
 Three internal mathematical reviews of the bounded-doubling argument and its dependencies found no fatal gap. Separate reviews covered the hinge estimates, the operator decomposition, the extension arguments and the original localization proof. The working drafts include later refinements. None of this is external peer review or formal verification. We do not assert priority.
 
-Use Python 3.10 or later with assertions enabled and no third-party modules. Run `python3 -B replay.py` in this directory to compare all eighty-nine scripts with their saved outputs, or run the commands individually.
+Use Python 3.10 or later with assertions enabled and no third-party modules. Run `python3 -B replay.py` in this directory to compare all ninety-one scripts with their saved outputs, or run the commands individually.
 
 | Command | Saved output | Diagnostic |
 |---|---|---|
@@ -305,6 +319,8 @@ Use Python 3.10 or later with assertions enabled and no third-party modules. Run
 | `python3 check_consecutive_heights.py` | [consecutive-heights-results.txt](consecutive-heights-results.txt) | Multipliers around cycles, linear systems and repeated chords |
 | `python3 check_sparse_tangents.py` | [sparse-tangents-results.txt](sparse-tangents-results.txt) | Erased anchors, repeated directions and Jacobian certificates |
 | `python3 check_branching_shifts.py` | [branching-shifts-results.txt](branching-shifts-results.txt) | Defects at split primes and incompatible translations |
+| `python3 check_hypersurface_chords.py` | [hypersurface-chords-results.txt](hypersurface-chords-results.txt) | Reflection weights, common projections and branch counts |
+| `python3 check_rational_actions.py` | [rational-actions-results.txt](rational-actions-results.txt) | Heights, ramification, finite fibers and coset exchanges |
 | `python3 check_shared_lifts.py` | [shared-lifts-results.txt](shared-lifts-results.txt) | Different integer spacings, split orders and lift digits |
 | `python3 check_power_density.py` | [power-density-results.txt](power-density-results.txt) | Large residue observations, centered powers and order allocations |
 | `python3 check_order_entropy.py` | [order-entropy-results.txt](order-entropy-results.txt) | Conditional entropy, capacities and finite cuts |

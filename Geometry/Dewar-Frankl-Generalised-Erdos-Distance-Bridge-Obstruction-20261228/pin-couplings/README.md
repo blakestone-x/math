@@ -10,6 +10,20 @@ $$
 $$
 This would imply the strong maximum-pin bound by averaging. For a fixed connected simple graph with $v$ vertices and $k$ bridges the target is $\gg_G n^{v-1}/L^{k/2}$ labeled length records on injective drawings. **Both unrestricted problems remain open in this work.**
 
+## Beyond a square root in the log density loss · 28 December 2026
+
+For $n\ge2$ arbitrary sites of a planar arithmetic rectangle of volume $N$, put $L=\log(2N)$. [Slower revelation](slower-revelation.md) proposes that for an absolute $c>0$ and sufficiently large $N$,
+$$
+    \log(N/n)\le c\sqrt{\frac{L\log L}{\log\log L}}
+      \quad\Longrightarrow\quad
+              \sum_{x\in P}D_x(P)\gg n^2/\sqrt{\log(2n)} .
+$$
+The steps may be any two independent vectors. [Requested digits](requested-lifts.md) reaches log density loss $c_0\sqrt L$ by revealing extra digits according to the probability of agreement at each prime. To go further we reveal them more slowly at the larger primes and center one prime-power agreement at a time inside the sieve moment.
+
+[Rational actions](../pinned-604-additive-sets/rational-actions.md) proposes a linear average distance count if an embedding acts on the sites with $D_x\le n/10$ by a fixed rational function of degree at least two over the algebraic numbers. It also bounds the number of sites expressible using groups of small rank. [Chords on a hypersurface](../pinned-604-additive-sets/hypersurface-chords.md) uses a second realization preserving the pinned equalities. Under its hypotheses, a fixed-degree equation on a positive fraction of paired sites forces short chords on bisectors containing $\gg\rho^{-3}$ sites, where $\rho=n^{-2}\sum_xD_x$. The comparisons have bounded separation in the circular order.
+
+These are proposed proofs for independent review. **The sharp unrestricted bound in #604 remains open.**
+
 ## Sparser arithmetic rectangles and periodic patterns · 28 December 2026
 
 [The cube root range](cube-root.md) proposes the sharp sum $\sum_{x\in P}D_x(P)\gg_{A,\gamma} n^2/\sqrt{\log(2n)}$ in any planar arithmetic rectangle of volume $N$ with arbitrary independent steps. For $n\ge2$ sites and $L=\log(2N)$ the proposed density condition is
@@ -202,4 +216,4 @@ The conditional steps are subject to the specified repository arguments and inte
 
 ## Reproduction
 
-Run `python3 replay.py` in this directory. The [runner](replay.py) uses the standard library and compares all thirty-nine scripts with their corresponding text outputs. The tests check finite identities, examples, counts and exponent calculations. They cannot verify the full proofs, the asymptotic estimates or novelty.
+Run `python3 replay.py` in this directory. The [runner](replay.py) uses the standard library and compares all forty-one scripts with their corresponding text outputs. The tests check finite identities, examples, counts and exponent calculations. They cannot verify the full proofs, the asymptotic estimates or novelty.
