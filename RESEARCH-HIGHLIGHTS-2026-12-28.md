@@ -12,6 +12,8 @@ Selected high-value work, ranked by mathematical scope and the strength of the e
 
 **[Mirror rerouting on surfaces: negative answer for all fixed orientable genera](Computational-Geometry/Brand-Felsner-Rerouting-Curves-Mirror-Genus-Separator-20261228/README.md)** · Explicit planar 4-connected triangulations cannot be mirrored even on a torus; genus necessary Ω(grid width), via a facial-defect separator argument. Full source OP2 negative, dual internal audits, priority provisional.
 
+**[Euclidean k-tree/path approximation: 2−2/k+ε via modular Steiner forests](Computational-Geometry/DiazBanez-Euclidean-K-Matching-Modular-Steiner-Forest-PTAS-20261228/README.md)** · Deterministic geometric modular PTAS, also explicit finite commutative monoids. k=3 improves the older general-metric ~8/3 bound to 4/3+ε. GW1995 and BKM2015 mandatory priors; two internal audits, no exact-k PTAS claim.
+
 ## Top mathematical results
 
 | Rank | Result | What is new in this packet | Evidence and limits |

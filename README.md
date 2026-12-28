@@ -56,6 +56,8 @@ Can one extra pixel per car length change the odds of recognizing the last car? 
 
 **[Mirror rerouting on surfaces: negative answer for all fixed orientable genera](Computational-Geometry/Brand-Felsner-Rerouting-Curves-Mirror-Genus-Separator-20261228/README.md)** · Explicit planar 4-connected triangulations cannot be mirrored even on a torus; genus necessary Ω(grid width), via a facial-defect separator argument. Full source OP2 negative, dual internal audits, priority provisional.
 
+**[Euclidean k-tree/path approximation: 2−2/k+ε via modular Steiner forests](Computational-Geometry/DiazBanez-Euclidean-K-Matching-Modular-Steiner-Forest-PTAS-20261228/README.md)** · Deterministic geometric modular PTAS, also explicit finite commutative monoids. k=3 improves the older general-metric ~8/3 bound to 4/3+ε. GW1995 and BKM2015 mandatory priors; two internal audits, no exact-k PTAS claim.
+
 ## Start here: selected audited discoveries · 27–28 December 2026
 
 A ranked guide to high-value results across the program. **Lean-checked** means the indicated theorem or component passed the recorded kernel/compiler check. **Internally audited** means independent mathematical reconstruction and source comparison, not external peer review or a claim to worldwide priority. Existing research proposals and conditional results remain separately labeled below.
