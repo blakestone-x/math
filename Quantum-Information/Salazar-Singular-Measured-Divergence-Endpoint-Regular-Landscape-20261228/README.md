@@ -66,3 +66,8 @@ The known negative unrestricted case by He WRS-P002782-v1 constructs an OFL gene
 
 
 Bibliographic precision: Kun Fang, Hamza Fawzi, Omar Fawzi, arXiv:2502.07745v2, IEEE Transactions on Information Theory 72(3), 1751–1760 (2026), credited for the measured-divergence variational principle. No novel generic variational mechanism claimed.
+
+
+## Prescribed Rényi orders
+
+   [All finite positive measured Rényi orders, including KL and Hellinger](Quantum-Information/Salazar-Singular-Measured-Divergence-Endpoint-Regular-Landscape-20261228/All-Finite-Renyi-Orders.md): strict improving two-vector rotation at every nonglobal projective PVM of arbitrary singular or faithful finite-dimensional density matrices; exact support compression treats difficult cusp, including extended-real infinite optima. Two cold audits; no α=0 or ∞ claim.
