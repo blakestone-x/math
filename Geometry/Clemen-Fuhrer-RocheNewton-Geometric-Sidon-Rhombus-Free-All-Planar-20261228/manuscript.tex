@@ -1,0 +1,148 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Rhombus-free subsets of arbitrary planar point sets:\\removing the rich-line hypothesis}
+\author{Blake Stone\\\small Independent research, with substantial AI assistance}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Clemen, F\"uhrer and Roche-Newton proved that a planar set of \(n\) points with no line containing more than \(n^{2/3-\varepsilon}\) points has a rhombus-free subset of order \(n^{2/3}\). They asked whether the line-richness restriction could be removed. We prove that it can. We separate the rhombi having a rich diagonal from the remaining rhombi and show that the former contribute only \(O(n^2)\) configurations. For the latter we apply the pseudo-random fixed-set inclusion theorem of Guo and Warnke for the semi-random independent-set algorithm. Constant thinning and alteration remove the rich-diagonal configurations without sacrificing the order \(n^{2/3}\). The common-triple codegree required for the pseudo-random algorithm follows from a rigidity property of equilateral triangles.
+\end{abstract}
+
+\section{Introduction}
+A rhombus is a set of four distinct planar points which, in a cyclic order, have four equal successive Euclidean distances. Such a set is a parallelogram, with perpendicular diagonals bisecting one another. Indeed, for any pair of opposite vertices, the other two are the two distinct intersections of circles of equal radius about that pair.
+
+Clemen, F\"uhrer and Roche-Newton \cite{CFR} study geometric subset selection problems, among them finding large subsets of a planar point set that contain no rhombus. Their Theorem~8 states that a set of \(n\) points with at most \(n^{2/3-\varepsilon}\) points on any line admits a rhombus-free subset of size \(\Omega_\varepsilon(n^{2/3})\). In their concluding remarks they explicitly suggest removing this line-richness condition, obtaining only the weaker general bound
+\[
+ \Omega\left(n^{2/3}\left(\frac{\log\log n}{\log n}\right)^{1/3}\right).
+\]
+We establish the unrestricted bound.
+
+\begin{theorem}\label{thm:main}
+There exists an absolute constant \(c>0\) such that every set \(P\subset\mathbb R^2\) of \(n\) distinct points contains a rhombus-free subset of cardinality at least \(cn^{2/3}\).
+\end{theorem}
+
+The main ingredient is not a new hypergraph independence-number theorem. Instead, we use a stronger property of the independent sets constructed by the semi-random method: Guo and Warnke \cite{GW} show that each fixed admissible set of bounded size is included with asymptotically the probability it would have in an independent binomial sample. This allows a sparse family of unwanted configurations to be removed after the main independence step.
+
+\section{Separating the rich-diagonal rhombi}
+Throughout the proof, \(n\) is sufficiently large; finitely many smaller cases can be handled by decreasing the final constant. Set \(t=n^{3/5}\) and let \(\mathcal L\) be the lines containing at least \(t\) points of \(P\). The standard rich-line consequence of the Szemer\'edi--Trotter theorem \cite{ST} gives
+\[
+ |\mathcal L|=O(n^2/t^3+n/t)=O(n^{2/5}).
+\]
+In addition, the \emph{total} incidence with these lines is \(O(n)\). Indeed, if \(d_p\) is the number of lines of \(\mathcal L\) incident to \(p\), then
+\[
+ \sum_{p\in P}\binom{d_p}{2}\leq \binom{|\mathcal L|}{2}.
+\]
+Using \(m\leq1+\binom m2\) for every nonnegative integer \(m\), we obtain
+\begin{equation}\label{eq:incidence}
+ \sum_{\ell\in\mathcal L}|P\cap\ell|
+ =\sum_{p\in P}d_p\leq n+\binom{|\mathcal L|}{2}=O(n).
+\end{equation}
+Call a rhombus \emph{bad} if a diagonal lies on a line in \(\mathcal L\), and \emph{good} otherwise.
+
+\begin{lemma}\label{lem:bad}
+The number of bad rhombi is at most \(C_Gn^2\) for an absolute constant \(C_G\).
+\end{lemma}
+\begin{proof}
+Fix \(\ell\in\mathcal L\), a diagonal endpoint \(a\in P\cap\ell\), and an adjacent vertex \(b\in P\setminus\ell\). The diagonal center is the orthogonal projection \(m\) of \(b\) onto \(\ell\). Hence the other two vertices must be \(2m-a\) and \(2m-b\), and at most one rhombus arises. Summing over choices and using \eqref{eq:incidence} gives the bound \(n\sum_{\ell\in\mathcal L}|P\cap\ell|=O(n^2)\).
+\end{proof}
+
+\section{The good-rhombus hypergraph}
+By \cite[Corollary~3]{CFR}, there is \(Q\subset P\) of size at least \(n/2\) such that every circle centered at a point of \(Q\) contains at most \(n^{1/2}\) points of \(Q\). By \cite[Lemma~4]{CFR}, there are at most \(C_Rn^2\log n\) rhombi in \(P\), for an absolute \(C_R>0\). Delete from \(Q\) every vertex incident to more than \(16C_Rn\log n\) rhombi of the original \(P\). The sum of vertex degrees is at most \(4C_Rn^2\log n\), so at most \(n/4\) vertices are deleted. Let \(V\) be the remainder and \(N=|V|\geq n/4\).
+
+Let \(H\) be the simple 4-uniform hypergraph on \(V\) whose edges are the good rhombi, and \(G\) the hypergraph whose edges are the bad rhombi on \(V\). They are disjoint edge families. For a hypergraph \(H\), write \(\Delta_a(H)\) for the maximum number of its edges containing any fixed \(a\)-set. Define also
+\[
+ \Gamma(H)=\max_{v\ne w}
+ \#\{S\in\tbinom V3:\ S\cup\{v\},S\cup\{w\}\in E(H),
+ \ v,w\notin S\}.
+\]
+This is the common-triple codegree of Guo--Warnke \cite[Eq.~(2)]{GW}.
+
+\begin{lemma}\label{lem:degrees}
+For an absolute constant \(C_D\geq 1\) we have
+\[
+ \Delta_1(H)\leq D:=C_Dn\log n,\quad
+ \Delta_2(H)\leq n^{1/2}+n^{3/5},\quad
+ \Delta_3(H)\leq3,\quad \Gamma(H)\leq2.
+\]
+\end{lemma}
+\begin{proof}
+The first estimate follows from the degree pruning, with \(C_D\geq16C_R\).
+
+Fix distinct \(p,q\in V\). If they are adjacent in a rhombus, the other neighbor \(s\) of \(q\) is on the circle centered at \(q\) with radius \(|p-q|\); there are at most \(n^{1/2}\) choices and the final vertex is \(p+s-q\). If \(p,q\) are opposite, the other diagonal lies on their perpendicular bisector. In a good rhombus that line is not rich, so there are fewer than \(t\) choices for one of the other diagonal endpoints, and the last endpoint is then determined. This proves the second estimate.
+
+Any three vertices of a rhombus form an isosceles triangle. Choosing the common endpoint of its two equal sides determines the fourth vertex as the sum of the other two minus the chosen endpoint. There are at most three choices, proving the third estimate.
+
+For the common-triple codegree, fix \(v\ne w\) and suppose a triple has completions \(v\) and \(w\). The triple then has two different isosceles apex choices and is necessarily equilateral. Relabel its points as \(a,b,c\) to satisfy
+\[
+ v=a+b-c,\qquad w=a+c-b.
+\]
+In particular \(a=(v+w)/2\) and \(z:=b-c=(v-w)/2\) are fixed. The midpoint \(m=(b+c)/2\) satisfies
+\[
+ (m-a)\perp z,\qquad |m-a|=\frac{\sqrt3}{2}|z|.
+\]
+There are at most two choices of \(m\), and each determines \(b=m+z/2,\ c=m-z/2\). Thus \(\Gamma(H)\leq2\).
+\end{proof}
+
+\section{Pseudo-random independence followed by alteration}
+For clarity, the precise external result we require is the following special formulation of Guo--Warnke \cite[Theorems~2 and~5]{GW}. For an \(r\)-uniform \(N\)-vertex hypergraph, with fixed \(r\), assume parameters \(D,f\) and a fixed \(\beta>0\) satisfy
+\[
+ \Delta_1\leq D,\qquad
+ \Delta_a\leq\frac{D^{(r-a)/(r-1)}}{f}\ (2\leq a\leq r-1),
+ \qquad\Gamma\leq D/f,
+\]
+\[
+ f\geq(\log N)^{c_0},\qquad
+ \min\{D^{1/(r-1)}, N/D^{1/(r-1)}\}\geq f^\beta,
+\]
+where \(c_0=c_0(r,\beta)>0\) is the constant of their theorem. Their semi-random algorithm constructs an independent set \(I\) such that, for any fixed \(L\), uniformly for all \(W\subset V\) with \(|W|\leq L\) that contain no edge,
+\begin{equation}\label{eq:spread}
+ \Pr(W\subset I)=(1+o(1))\rho^{|W|},\qquad
+ \rho=\xi\left(\frac{\log f}{D}\right)^{1/(r-1)}
+\end{equation}
+for a positive constant \(\xi\) in that theorem. We only need \eqref{eq:spread} for sizes one and four.
+
+Apply the result with \(r=4,\ L=4,\ \beta=1,\ f=n^{1/100}\), and \(D=C_Dn\log n\) from Lemma~\ref{lem:degrees}. As \(N\geq n/4\), the two parameter-growth requirements hold. Further,
+\[
+ n^{3/5}=o(D^{2/3}/f),\qquad 3=o(D^{1/3}/f),
+ \qquad 2=o(D/f).
+\]
+All codegree requirements therefore hold for sufficiently large \(n\). Set
+\[
+ c_*=\xi(100C_D)^{-1/3}>0,\qquad \rho=c_*n^{-1/3}.
+\]
+The singleton case of \eqref{eq:spread} gives \(\mathbb E|I|\geq n\rho/8\) for large \(n\). Every edge of \(G\) has size four and contains no edge of \(H\), since the two 4-uniform edge families are disjoint. Thus the size-four case of \eqref{eq:spread} and Lemma~\ref{lem:bad} give
+\[
+ \mathbb E|E(G[I])|\leq 2C_Gn^2\rho^4.
+\]
+
+Independently retain each vertex of \(I\) with a constant probability \(\eta\in(0,1]\) to obtain \(J\). The set \(J\) remains \(H\)-independent, and
+\[
+ \mathbb E\bigl[|J|-|E(G[J])|\bigr]
+ \geq \frac{\eta n\rho}{8}-2C_Gn^2\eta^4\rho^4.
+\]
+Choose \(\eta>0\) sufficiently small, depending only on \(c_*,C_G\), that \(2C_G\eta^3c_*^3\leq1/16\). Then this expectation is at least
+\[
+ \frac{\eta n\rho}{16}=\frac{\eta c_*}{16}n^{2/3}.
+\]
+Some realization attains at least the expectation. Deleting at most one vertex for each of its bad rhombi leaves a set \(S\) containing no bad rhombus and, since \(S\subset J\), no good rhombus. This proves Theorem~\ref{thm:main}.
+
+\section{Scope and attribution}
+We prove the unrestricted lower bound proposed in the concluding remarks of \cite{CFR}, not an optimality theorem for the exponent. The key new application of the pseudo-random method is to set aside the \(O(n^2)\) rhombi with exceptionally rich diagonals, rather than treating all such diagonal pairs as forbidden 2-edges. All incidence estimates and the semi-random independence theorem are credited to their original sources. The analytic argument was developed with substantial AI assistance and is subject to independent mathematical scrutiny; internal checks are not external peer review. Priority remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{CFR} F. C. Clemen, J. F\"uhrer and O. Roche-Newton,
+\emph{Geometric Sidon Problems}, arXiv:2606.05841v1, June 4, 2026, especially Corollary~3, Lemma~4, Theorem~8 and Section~5.
+\href{https://arxiv.org/abs/2606.05841}{arXiv:2606.05841}.
+\bibitem{GW} H. Guo and L. Warnke,
+\emph{Semi-random greedy independent set algorithm}, author-hosted manuscript, 52 pp., Theorems~2 and~5; accessed December 28, 2026.
+\href{https://heguo.site/files/papers/ISET.pdf}{Author PDF}.
+\bibitem{ST} E. Szemer\'edi and W. T. Trotter, Jr.,
+\emph{Extremal problems in discrete geometry}, Combinatorica \textbf{3} (1983), 381--392.
+\end{thebibliography}
+\end{document}
+

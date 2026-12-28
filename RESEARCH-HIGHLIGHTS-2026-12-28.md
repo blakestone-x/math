@@ -35,6 +35,9 @@
 
 **[SU(n)-only compatible-split spectral gap](Mathematical-Physics/Alon-Puder-Compatible-Splits-Special-Unitary-Gap-20261228/README.md)** · Exact two-particle KMP reduction for special-unitary Haar coordinate updates, including all partial determinant-charge sectors, via complementary phase separation and pairwise extension twist. Compatible tree splits only; not arbitrary crossing or circuit embeddings. Two cold audits.
 
+
+**[All planar point sets admit Ω(n^(2/3)) rhombus-free subsets](Geometry/Clemen-Fuhrer-RocheNewton-Geometric-Sidon-Rhombus-Free-All-Planar-20261228/README.md)** · Full removal of Clemen–Führer–Roche-Newton Theorem 8 rich-line hypothesis, answering §5 affirmatively, no logarithmic loss. New rich-diagonal split + Guo–Warnke pseudorandom alteration and Γ≤2 from equilateral rigidity; three independent cold audits. Optimal exponent not claimed. [Four-page paper](Geometry/Clemen-Fuhrer-RocheNewton-Geometric-Sidon-Rhombus-Free-All-Planar-20261228/manuscript.pdf).
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
