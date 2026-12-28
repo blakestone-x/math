@@ -1,5 +1,13 @@
 # Generalized Erdős distances and the role of bridges
 
+## Erdős 604, unequal widths and recovery from few sites · 28 December 2026
+
+* [Unequal widths](pin-couplings/unequal-widths.md) proposes the sharp pin sum for correlated Gaussian squares under the modulus, density and atom bounds in the [guide](pin-couplings/README.md). There is no longer an imbalance condition between the two marginal support sizes. In particular a fixed projection can be paired with an arbitrary intermediate width after any history.
+* [Recovering pins](pinned-604-additive-sets/seed-pins.md) gives a proposed sharp maximum-pin bound on arbitrary planar sets whose coordinates have transcendence degree $\gg(n/\log(2n))^{1/3}$. The same sufficient condition holds for the dimension of the space of infinitesimal motions preserving all pinned equalities to first order. Failing sequences would have a realization preserving distance comparisons in a single real number field per configuration of degree $\exp(o(n^{1/3}))$.
+* [Ternary rotations](pin-depth/ternary-rotations.md) proposes two asymptotic terms for the logarithmic loss of a triangle at a prescribed root in a lattice square of $N$ available sites. For growing $T=\log(N/n)\le\log n$ the leading term is $\tfrac12\log(9/5) T/\log T$.
+
+Internal reviews covered the rotation counts with two input labels, the scalar inequalities, reconstruction and sign sampling, and the ternary allocation estimate. The three guides have 58 reproducible finite diagnostics. **Unrestricted strong #604 remains open.** Next questions include nonuniform conditional probabilities in a single split coordinate and reducing the number of input sites or the degree of the algebraic realization.
+
 ## Erdős 604, intermediate widths chosen after any history · 28 December 2026
 
 [Intermediate widths](pin-couplings/intermediate.md) gives a proposed sharp pin sum on correlated Gaussian squares with $Q\le m^{1-\epsilon}$ and fixed positive density among the allowed sites. Subject to the [marginal bounds](pin-couplings/README.md), each split prime power may use very different widths on different histories. For example, at a squarefree split prime the two widths can be $p$ and $\lceil(\log\log(3p))^2\rceil$, or both can be one on another history.

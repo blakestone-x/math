@@ -10,6 +10,12 @@ $$
 $$
 This would imply the strong maximum-pin bound by averaging. For a fixed connected simple graph with $v$ vertices and $k$ bridges the target is $\gg_G n^{v-1}/L^{k/2}$ labeled length records on injective drawings. **Both unrestricted problems remain open in this work.**
 
+## Arbitrary imbalance between the two coordinates · 28 December 2026
+
+[Unequal widths](unequal-widths.md) removes the minimum-width inequality in the preceding research on intermediate widths. It proposes the sharp pin sum on Gaussian squares with $Q\le m^{1-\epsilon}$ and fixed positive density among the allowed sites. After the joint nonsplit residue, reveal the split powers in any fixed order. At each history the two marginal support sizes $m_i$ can vary independently, subject to $m_i\le p^L$ for fixed $L$, maximum atom $O(1/m_i)$ and maximum first-digit atom $O(1/\min(p,m_i))$. Thus one coordinate can be fixed and the other have any number of values from 1 to $p$ at a squarefree split level. The coupling is arbitrary. See [§8](unequal-widths.md#8-scope-examples-and-checks) for discarded symbols.
+
+The proof charges agreements on the coordinate where they occur, counts rotations by fixing two input labels and averages over arms widening in opposite directions. [Exact checks](check_unequal_widths.py) · [Output](unequal-widths-results.txt). A remaining question is how to handle many scales of probabilities within one marginal law.
+
 ## Intermediate widths determined by the whole history · 28 December 2026
 
 [Intermediate widths](intermediate.md) proposes the sharp sum for $Q\le m^{1-\epsilon}$ and fixed positive density among the allowed sites. In any fixed order after the nonsplit residue, let $m_i$ be the two next marginal support sizes at $p^k$. The conditions in (1) are
@@ -93,4 +99,4 @@ The conditional steps are subject to the specified repository arguments and inte
 
 ## Reproduction
 
-Run `python3 replay.py` in this directory. The [runner](replay.py) uses the standard library and compares all twenty-three scripts with their corresponding text outputs. The tests check finite identities, examples, counts and exponent calculations. They cannot verify the full proofs, the asymptotic estimates or novelty.
+Run `python3 replay.py` in this directory. The [runner](replay.py) uses the standard library and compares all twenty-four scripts with their corresponding text outputs. The tests check finite identities, examples, counts and exponent calculations. They cannot verify the full proofs, the asymptotic estimates or novelty.

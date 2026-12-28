@@ -5,6 +5,7 @@ import sys
 
 BASE = Path(__file__).resolve().parent
 TOPICS = [
+    "ternary-rotations",
     "mixed-branches",
     "longer-paths",
     "radial-quantiles",
