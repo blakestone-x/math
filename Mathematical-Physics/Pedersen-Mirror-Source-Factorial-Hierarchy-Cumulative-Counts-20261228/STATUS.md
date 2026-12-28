@@ -1,0 +1,3 @@
+# Scope
+
+Two independent cold mathematical/source audits passed. Source arXiv:1809.03749v1 exact rectangular mirror model, discussion of approximate Poisson and unresolved higher-order moment characterization. Classical random-shift lattice counts and source mirror dependence explicitly credited. This proves exact all factorial moment measures and covariance for indexed paths, uniform cumulative variance Θ(R²), total variation separation from cumulative Poisson and all subsequential count laws at R scale. At fixed boundary receiver, coincident delays retain multiplicities. No local thin-shell Poisson refutation, empirical room measurement or practical hardware claim. External priority provisional.
