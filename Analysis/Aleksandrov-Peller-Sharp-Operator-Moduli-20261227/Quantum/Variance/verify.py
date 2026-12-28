@@ -102,3 +102,4 @@ if __name__ == "__main__":
     cyclic_inertia()
     dimensions()
     runpy.run_path(str(Path(__file__).with_name("tube_cups.py")))
+    runpy.run_path(str(Path(__file__).with_name("meridians.py")))
