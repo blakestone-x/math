@@ -67,3 +67,7 @@ The seemingly dimension-dependent Debye-polynomial problem requires none of the 
 ## General smooth-shell coexact topology
 
 [All smooth Euclidean shell finite-enclosure theorem](Smooth-Shell-Coexact-Betti-Constants.md): explicit positive-mode coexact form constants in terms of alternating Betti-number sums for all degrees, with disconnected topology and absolute/relative boundary conditions. In even dimension the scalar and physical vector constants become (0,−b0,−b0,b0−b1) of the interface. Classical inside/outside parity (Bordag et al. 2001 Eq3.65), local heat invariants, Teo’s geometric Hodge framework and Mayer–Vietoris explicitly credited. Two mathematical audits ([prior](Audit-Smooth-Shell-Prior.md), [geometry](Audit-Smooth-Shell-Geometry.md)). Finite enclosing ball spectral differences only; no new parity principle, exterior free-energy limit or physical force claim.
+
+## Kernel-checked all-even-dimensional coefficient calculation
+
+[33 Lean declarations](TeoShell-Lean/README.md) check the literal source angular factorial polynomial identities and all four truncated zeta expression constants for D=2n+4, using actual Mathlib Riemann zeta trivial zeros and integer-shift Hurwitz continuation. Independently rebuilt, 66 standard-only axiom reports, no admissions. Source spectral/heat continuation and topology companion remain audited prose.
