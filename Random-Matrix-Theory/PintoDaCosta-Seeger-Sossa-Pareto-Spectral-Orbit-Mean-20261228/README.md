@@ -2,6 +2,8 @@
 
 Internally audited theorem, 28 December 2026. Two independent mathematical checks (the second including the ordinary count dependency transfer), plus director reconstruction; external priority remains provisional. The exact expectation identity is finite-dimensional and elementary; ordinary non-Hermitian random-matrix universality is imported and explicitly credited. No worst-case Pareto capacity or distributional concentration of Pareto counts is claimed.
 
+[Lean-checked actual finite sign-orbit and binomial counting theorem (57 statements)](Lean/README.md).
+
 ## 1. Primary sources and actual scope
 
 A. Pinto da Costa and A. Seeger, "Cone-constrained eigenvalue problems: Theory and algorithms", Computational Optimization and Applications 45 (2010), 25–57, DOI https://doi.org/10.1007/s10589-008-9167-8. Direct author publication record https://researchportal.ulisboa.pt/en/publications/cone-constrained-eigenvalue-problems-theory-and-algorithms/; actual article full text indexed at https://www.researchgate.net/publication/226720172_Cone-constrained_eigenvalue_problems_Theory_and_algorithms. Section 2.4, Tables 6–7, after Proposition 10, predicts expected cardinality asymptotic c√n for iid uniform [−1,1] entries, explicitly states no formal proof, and includes independent standard normal numerical comparisons. The authors already know Edelman–Kostlan–Shub's ordinary real eigenvalue count asymptotic. Their Lemma 1 (principal submatrix support characterization, itself credited to earlier work) is imported. Their separate odd-cardinality conjecture and worst-case capacity are not addressed by the new mean formula. Recent Adly et al. arXiv:2607.23320 and 2607.29580 concern full capacities n=3,4 and parity; distinct.

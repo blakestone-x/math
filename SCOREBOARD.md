@@ -22,7 +22,7 @@
 
 - [Three-token complete bipartite all-aspect asymptotics](Graph-Theory/BenitezBobadilla-ThreeToken-Bipartite-Domination-All-Aspect-20261228/README.md): exact two-phase formula and all-growth-rate leading term, not full finite or k≥4.
 
-- [Pareto spectra: exact orthant orbit, 2010 uniform mean and 2023 singular-count table](Random-Matrix-Theory/PintoDaCosta-Seeger-Sossa-Pareto-Spectral-Orbit-Mean-20261228/README.md): internally audited, prior Young ordinary spectral law explicitly credited; no random-count concentration claim.
+- [Pareto spectra: exact orthant orbit, 2010 uniform mean and 2023 singular-count table](Random-Matrix-Theory/PintoDaCosta-Seeger-Sossa-Pareto-Spectral-Orbit-Mean-20261228/README.md): internally audited, prior Young ordinary spectral law explicitly credited; no random-count concentration claim. [57 Lean actual finite orbit statements](Random-Matrix-Theory/PintoDaCosta-Seeger-Sossa-Pareto-Spectral-Orbit-Mean-20261228/Lean/README.md); genericity and random-matrix limits remain prose.
 
 - [Reflecting random frequency criterion and quantitative Erlang transfer](Analysis/EvidencePress-He-Reflecting-Conormal-Random-Frequency-Reversibility-20261228/README.md): arbitrary bounded stationary ergodic forcing, finite Markov strictness, small irreversible witnesses; explicit prior exclusions credited.
 

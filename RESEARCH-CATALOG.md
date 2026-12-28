@@ -22,7 +22,7 @@
 
 - [Three-token domination all aspect ratios](Graph-Theory/BenitezBobadilla-ThreeToken-Bipartite-Domination-All-Aspect-20261228/README.md). Sharp two-phase coefficient, uniform o(n²) error and matching-label allocation; source balanced case credited.
 
-- [Pinto da Costa–Seeger Pareto eigenvalue mean and rectangular Pareto singular spectrum](Random-Matrix-Theory/PintoDaCosta-Seeger-Sossa-Pareto-Spectral-Orbit-Mean-20261228/README.md). Exact orthant orbit identity, 2010 uniform mean √n constant 2/√π through credited Young transfer, all rectangular mean-count formulas and crossover.
+- [Pinto da Costa–Seeger Pareto eigenvalue mean and rectangular Pareto singular spectrum](Random-Matrix-Theory/PintoDaCosta-Seeger-Sossa-Pareto-Spectral-Orbit-Mean-20261228/README.md). Exact orthant orbit identity, 2010 uniform mean √n constant 2/√π through credited Young transfer, all rectangular mean-count formulas and crossover. [57 Lean actual finite orbit statements](Random-Matrix-Theory/PintoDaCosta-Seeger-Sossa-Pareto-Spectral-Orbit-Mean-20261228/Lean/README.md); genericity and random-matrix limits remain prose.
 
 - [Reflecting elliptic diffusion quenched reversibility classification](Analysis/EvidencePress-He-Reflecting-Conormal-Random-Frequency-Reversibility-20261228/README.md). Full reflecting random monotonicity iff detailed balance, strictness and O(N⁻¹ᐟ²) general cyclic-clock transfer; He’s prior periodic/closed cases credited.
 
