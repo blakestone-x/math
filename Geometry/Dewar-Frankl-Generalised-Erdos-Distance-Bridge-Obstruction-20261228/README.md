@@ -1,5 +1,13 @@
 # Generalized Erdős distances and the role of bridges
 
+## Erdős 604, adaptive grids and translations · 28 December 2026
+
+* [Adaptive axes](pin-couplings/adaptive-axes.md) allows every earlier split symbol to influence later choices among points and coordinate lines through a common origin. [Split selectors](pin-couplings/split-selectors.md) handles arbitrary initial split residues that determine later widths, subject to a bound on order changes. Both give proposed sharp pin sums on the restricted Gaussian squares of the [grid guide](pin-couplings/README.md).
+* [Affine grids](pinned-604-additive-sets/cross-grids.md) gives a necessary condition for a subquadratic pin sum on $m\le n^{1/3-\epsilon}$ grids with $n^{1+o(1)}$ available sites. Grids carrying all but $o(n)$ points must have a common rational span of step vectors, a scalar multiple of an imaginary quadratic field. For [translates](pinned-604-additive-sets/shift-incidences.md) of one lattice, the count also depends on how often the same shift occurs modulo that span.
+* [Quantiles at a prescribed pin](pin-depth/radial-quantiles.md) gives estimates within constant factors at every position of an $N$-site square when $1\le T=\log(N/n)\le C\log\log N$ or the density is fixed strictly between zero and one. For a [two-edge path rooted at an endpoint](pin-depth/radial-quantiles.md#paths-of-two-edges), the leading coefficient of the worst logarithmic loss reaches $3/2$ at $T/\log\log N=2\log 2-1$ and then stays there within the stated range.
+
+These are proposed arguments with reproducible finite checks. Internal review covered the two choices of input at a rotation, selector lifts, incidence multiplicities, uniform conic bounds and the quantile estimates. They have no formal certification or external review. Unrestricted strong #604 remains open. Two further questions are how to handle freely moving line origins on adaptive paths and how to control large families of translations that differ by rational vectors.
+
 ## Erdős 604, opposite directions and exceptional pins · 28 December 2026
 
 [Variable widths](pin-couplings/widths.md) gives a proposed sharp pin sum for Gaussian squares with $Q\le m^{1-\epsilon}$ and fixed positive density among the allowed sites. At squarefree split primes the initial nonsplit residue may specify any number of choices. Their contents may depend on the whole history. This resolves the point with opposite line directions in that setting. [Higher powers](pin-couplings/deep-widths.md) and [an adaptive axis argument](pin-couplings/axis-switches.md) give extensions under different hypotheses.

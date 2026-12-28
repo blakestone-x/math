@@ -10,6 +10,14 @@ $$
 $$
 This would imply the strong maximum-pin bound by averaging. For a fixed connected simple graph with $v$ vertices and $k$ bridges the target is $\gg_G n^{v-1}/L^{k/2}$ labeled length records on injective drawings. **Both unrestricted problems remain open in this work.**
 
+## Restrictions chosen by earlier split residues · 28 December 2026
+
+[Adaptive axes](adaptive-axes.md) removes the earlier restriction on when to use a point or a coordinate line through a common origin. The choices can depend on all previous symbols, in any fixed prime order. It also permits two active coordinates under a marginal atom bound and an average condition on the first digit. The method uses a reference label chosen from a cycle of six labels.
+
+[Split selectors](split-selectors.md) treats arbitrary joint restrictions at a group of split prime powers that set the widths at the remaining levels. A bounded number of bounded exponents works without further tests on that group. The [general condition](split-selectors.md#1-a-condition-on-pairs-of-initial-residues) compares changes of orders to differences in subsequent widths, and can hold on just a positive fraction of pairs. The [example](split-selectors.md#7-a-family-where-many-orders-can-change) has unboundedly many possible changes.
+
+Both proposed proofs use $Q\le m^{1-\epsilon}$ and fixed positive density among the permitted sites. Arbitrary correlated restrictions remain open.
+
 ## Opposite line directions · 28 December 2026
 
 [Arbitrary widths at squarefree split primes](widths.md) allows the initial nonsplit residue to set each later number of choices. Their identities may depend on the full history. This includes arbitrary switches among uniform point, line and plane laws, since unique factorization fixes their sizes on each initial class. The result uses spacing between rotations subject to two divisibility conditions.
@@ -65,4 +73,4 @@ The conditional steps are subject to the specified repository arguments and inte
 
 ## Reproduction
 
-Run `python3 replay.py` in this directory. The [runner](replay.py) uses the standard library and compares all seventeen scripts with their corresponding text outputs. The tests check finite identities, examples, counts and exponent calculations. They cannot verify the full proofs, the asymptotic estimates or novelty.
+Run `python3 replay.py` in this directory. The [runner](replay.py) uses the standard library and compares all nineteen scripts with their corresponding text outputs. The tests check finite identities, examples, counts and exponent calculations. They cannot verify the full proofs, the asymptotic estimates or novelty.

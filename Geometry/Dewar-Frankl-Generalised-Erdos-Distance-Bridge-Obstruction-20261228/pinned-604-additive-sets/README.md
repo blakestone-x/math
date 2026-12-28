@@ -15,6 +15,8 @@ The doubling bound $K$ is fixed. There is no fixed choice of generators, lattice
 
 ## Further results · 28 December 2026
 
+* [Affine grids](cross-grids.md) treats $m\le n^{1/3-\epsilon}$ pieces in $n^{1+o(1)}$ available sites. A subquadratic pin sum forces grids carrying almost all the points to have the same rational span of step vectors, a scalar multiple of an imaginary quadratic field.
+* [Translated squares](shift-incidences.md) treats the same step lattice. For $m\le n^{1/3-\epsilon}$ squares and fixed density, a positive proportion of arms across distinct shifts modulo $\mathbb Q^2$ gives a quadratic pin sum when the shifts have bounded multiplicity in the quotient. The sharp pin scale persists for multiplicities $O((\log(2n))^{2/3})$. [The affine extension](cross-grids.md#8-translates-of-one-affine-lattice) permits any common invertible step matrix.
 * [Three reflections](chord-triangles.md) shows that the bisector tests can omit directions in $T$ with $|T\bar T T|=o(n)$. For a partition into $m$ sets of small doubling, it improves the denominator from $m$ to $\sqrt m$ in the alternative forcing one large set of small doubling. See §4 for the quantitative assumptions and §5 for the conditional graph application.
 * [Consecutive pairs on circles](arcs.md) gives sufficient criteria for a dense family of pin–target pairs. In particular the maximum number of ordered reflections on one bisector may be $O(\log^2(2n))$. On a hypothetical failing sequence the same consecutive chord must usually recur at far more than $\log n$ pins. This sampling rule differs from drawing a second endpoint uniformly.
 * [Thick rows](row-denominators.md) treats real heights and rational horizontal shifts. The two denominator conditions allow unbounded numbers of prime factors. The proof includes a separate linear bound under the irrational squared-gap hypothesis.
@@ -71,7 +73,7 @@ A failure of the sharp support bound for **all injective hinges** would imply th
 
 Three internal mathematical reviews of the bounded-doubling argument and its dependencies found no fatal gap. Separate reviews covered the hinge estimates, the operator decomposition, the extension arguments and the original localization proof. The working drafts include later refinements. None of this is external peer review or formal verification. We do not assert priority.
 
-Use Python 3.10 or later with assertions enabled and no third-party modules. Run `python3 -B replay.py` in this directory to compare all eight scripts with their saved outputs, or run the commands individually.
+Use Python 3.10 or later with assertions enabled and no third-party modules. Run `python3 -B replay.py` in this directory to compare all ten scripts with their saved outputs, or run the commands individually.
 
 | Command | Saved output | Diagnostic |
 |---|---|---|
@@ -79,6 +81,8 @@ Use Python 3.10 or later with assertions enabled and no third-party modules. Run
 | `python3 check_boxes.py` | [boxes-results.txt](boxes-results.txt) | Seven exact algebraic examples of ranks two through four |
 | `python3 check_hinges.py` | [hinges-results.txt](hinges-results.txt) | Motion richness by two independent constructions, four choices of orientation and 72 relation checks |
 | `python3 check_profiles.py` | [profiles-results.txt](profiles-results.txt) | Exact bisector weights and sampling probabilities, block counts, motion counts, comparisons and walks through three steps |
+| `python3 check_cross_grids.py` | [cross-grids-results.txt](cross-grids-results.txt) | Rational pin recovery, primitive directions, lattice indices and trace spacing |
+| `python3 check_shift_incidences.py` | [shift-incidences-results.txt](shift-incidences-results.txt) | Conic slices, both isometry orientations, spacing and incidences with repeated shifts |
 | `python3 check_chord_triangles.py` | [chord-triangles-results.txt](chord-triangles-results.txt) | Reflection products, windows of consecutive chords, directions and singleton counts |
 | `python3 check_arcs.py` | [arcs-results.txt](arcs-results.txt) | Consecutive steps, target thinning and short chords across two pins |
 | `python3 check_row_denominators.py` | [row-denominators-results.txt](row-denominators-results.txt) | Fractional digits, mixed projections in walks and repeated row labels |

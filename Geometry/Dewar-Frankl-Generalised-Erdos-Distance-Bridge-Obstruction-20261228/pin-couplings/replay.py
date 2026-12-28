@@ -5,6 +5,8 @@ import sys
 
 BASE = Path(__file__).resolve().parent
 TOPICS = [
+    "adaptive-axes",
+    "split-selectors",
     "widths",
     "deep-widths",
     "axis-switches",
