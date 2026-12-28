@@ -2,6 +2,8 @@
 
 ## Selected independently audited mathematical milestones · 28 December 2026
 
+- [Cardinal–Goaoc–Wajsbrot MFCS 2025 §5](Computational-Geometry/Cardinal-Goaoc-Wajsbrot-Affine-Polyhedron-Hitting-20261228/README.md): endpoint conjecture counterexample, fixed-two-dimension W[1] hardness and [positive unbounded one-parameter repair](Computational-Geometry/Cardinal-Goaoc-Wajsbrot-Affine-Polyhedron-Hitting-20261228/Unbounded-One-Parameter-Algorithm.md). Scope and prior credited.
+
 - [Cavity transport gradient dichotomy](Mathematical-Physics/Becker-Nelissen-Cleuren-Partoens-VanDenBroeck-Cavity-Transport-20261228/README.md): exact finite reservoir response and all-capacity Hermite equality interactions; bulk sign prior-derived.
 
 - [Calendar-time cumulative records](Probability/Alcalde-Gouet-Lafuente-Lopez-Sanz-Calendar-Record-Sums-20261228/README.md): sharp Fréchet functional law, record-sum tail and non-Fréchet limits; distinct from prior fixed-rank problem.

@@ -2,6 +2,8 @@
 
 ## Selected audited additions · 28 December 2026
 
+- [Affine-family hitting: two negative answers](Computational-Geometry/Cardinal-Goaoc-Wajsbrot-Affine-Polyhedron-Hitting-20261228/README.md) and [one-parameter algorithm repair](Computational-Geometry/Cardinal-Goaoc-Wajsbrot-Affine-Polyhedron-Hitting-20261228/Unbounded-One-Parameter-Algorithm.md). Nonattainment counterexample, W[1] lower bound with ambient and parameter dimension two, and exact open/closed frontier algorithm for arbitrary unbounded polyhedra.
+
 - [Finite cavity transport response and Hermite classification](Mathematical-Physics/Becker-Nelissen-Cleuren-Partoens-VanDenBroeck-Cavity-Transport-20261228/README.md). Exact strict global response deficit and all-capacity gradient equality; known bulk sign and two-capacity prior credited. Theoretical model, no hardware.
 
 - [Calendar-time record-sum limits](Probability/Alcalde-Gouet-Lafuente-Lopez-Sanz-Calendar-Record-Sums-20261228/README.md). Joint Fréchet path law, exact backward recursion and sharp tail; all classical max-domains, fixed-rank and Poisson priors credited.
