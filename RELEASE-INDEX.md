@@ -1,5 +1,9 @@
 # Chronological release index
 
+## December 28 — Generic quantum mobility-edge quench
+
+**[Free-fermion quench: exact spectral-cut criterion and generic GAA volume law](Mathematical-Physics/Qing-Chen-Zhang-FreeFermion-MobilityEdge-CutSpectralMass-and-Generic-GAA-Volume-Law-20261228/README.md)** · Sharp extensive/subextensive test under nonresonant gaps and actual three-product volume law for generic mixed/extended open chains with positive-measure subcritical slice. Two cold audits; [81 finite Lean declarations](Mathematical-Physics/Qing-Chen-Zhang-FreeFermion-MobilityEdge-CutSpectralMass-and-Generic-GAA-Volume-Law-20261228/Lean/README.md), continuous-time and spectral bridges prose; no finite-time or experimental claim.
+
 ## December 28 — Adaptive ALOHA instability
 
 **[Adaptive ALOHA: counterexample to universal stability](Probability/Foss-Hajek-Turlikov-Doubly-Randomized-ALOHA-Conjecture2-20261228/README.md)** · Admissible feedback can have zero long-run throughput even at every positive subcritical load: variance overwhelms corrective drift. Two independent internal audits; priority provisional. **Positive companion:** [stable below a+b=1](Probability/Foss-Hajek-Turlikov-Doubly-Randomized-ALOHA-Conjecture2-20261228/Positive-Power-Stability.md), while above it throughput vanishes (admissible power schedules; integer C=1, Poisson subcritical loads); equality open, dual audits.
