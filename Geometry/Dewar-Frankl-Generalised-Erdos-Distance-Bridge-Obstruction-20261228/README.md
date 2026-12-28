@@ -1,5 +1,17 @@
 # Generalized Erdős distances and the role of bridges
 
+## Erdős 604 · Distance ratios in arbitrary local units · 28 December 2026
+
+Let $\rho=n^{-2}\sum_xD_x$ be sufficiently small and $B=\{x:D_x\le n/10\}$. [Local scales](pinned-604-additive-sets/local-scales.md) allows arbitrary positive $\lambda_x$ at each pin. In particular the measurement $\lambda_x|x-y|^2$ can be a ratio of two squared distances at $x$ with a reference chosen separately at each pin.
+
+* [Agreement](pinned-604-additive-sets/scale-agreement.md) gives probability $O(d\rho)$ that a measurement at a uniform ordered pair has degree at most $d$ over a given field if the normalized squared lengths within $B$ generate an extension of larger degree. The proof counts the exceptional pairs arising from inversions.
+* [Heights](pinned-604-additive-sets/local-heights.md) requires just $C\rho n^2$ measurements of algebraic height at most $H\ge2$ for a bound $H^{O(1)}$ on all normalized lengths in squared form. Each output uses at most 9,120 inputs with boundedly many arithmetic operations and square-root choices.
+* Given the labeled positive equalities on $B$, [random ratios](pinned-604-additive-sets/scale-agreement.md#7-a-few-random-ratios-generate-the-metric-field) determine the real configuration there up to similarity with high probability. The sample size is $n^{o(1)}$ even if a fixed fraction below one half of the values are changed, for sufficiently small $\rho$ depending on that fraction. This uniqueness proof uses [Random pins](pinned-604-additive-sets/random-pins.md).
+
+These are proposed proofs. They allow a hypothetical failure where almost every ratio has high degree or large height. **Strong #604 remains open.**
+
+The plane, grid and prescribed-root guides have 90 finite checks in this release.
+
 ## Erdős 604 · Fields of lengths and rotations · 28 December 2026
 
 Let $\rho=n^{-2}\sum_xD_x$ be sufficiently small and $B=\{x:D_x\le n/10\}$. The following proposed results apply to arbitrary planar sets. Choose a uniform ordered pair $x,y$ of distinct sites from the full set.

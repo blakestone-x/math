@@ -13,6 +13,16 @@ $$
 
 The doubling bound $K$ is fixed. There is no fixed choice of generators, lattice, field, side lengths or angles. The argument permits these to change with $n$. In particular it goes beyond the [companion result for dense subsets of fixed progressions](../beyond-bridgeless/boxes.tex). Constants may deteriorate as $K$ grows. **The unrestricted pin and graph conjectures remain open in this work.**
 
+## Distance ratios in arbitrary local units · 28 December 2026
+
+Let $\rho=n^{-2}\sum_xD_x$ be sufficiently small and $B=\{x:D_x\le n/10\}$. [Local scales](local-scales.md) allows arbitrary positive $\lambda_x$ at each pin. In particular the measurement $\lambda_x|x-y|^2$ can be a ratio of two squared distances at $x$ with a reference chosen separately at each pin.
+
+* [Agreement](scale-agreement.md) gives probability $O(d\rho)$ that a measurement at a uniform ordered pair has degree at most $d$ over a given field if the normalized squared lengths within $B$ generate an extension of larger degree. The proof counts the exceptional pairs arising from inversions.
+* [Heights](local-heights.md) requires just $C\rho n^2$ measurements of algebraic height at most $H\ge2$ for a bound $H^{O(1)}$ on all normalized lengths in squared form. Each output uses at most 9,120 inputs with boundedly many arithmetic operations and square-root choices.
+* Given the labeled positive equalities on $B$, [random ratios](scale-agreement.md#7-a-few-random-ratios-generate-the-metric-field) determine the real configuration there up to similarity with high probability. The sample size is $n^{o(1)}$ even if a fixed fraction below one half of the values are changed, for sufficiently small $\rho$ depending on that fraction. This uniqueness proof uses [Random pins](random-pins.md).
+
+These are proposed proofs. They allow a hypothetical failure where almost every ratio has high degree or large height. **Strong #604 remains open.**
+
 ## Fields of lengths and rotations · 28 December 2026
 
 Let $\rho=n^{-2}\sum_xD_x$ be sufficiently small and $B=\{x:D_x\le n/10\}$. The following proposed results apply to arbitrary planar sets. Choose a uniform ordered pair $x,y$ of distinct sites from the full set.
@@ -143,10 +153,13 @@ A failure of the sharp support bound for **all injective hinges** would imply th
 
 Three internal mathematical reviews of the bounded-doubling argument and its dependencies found no fatal gap. Separate reviews covered the hinge estimates, the operator decomposition, the extension arguments and the original localization proof. The working drafts include later refinements. None of this is external peer review or formal verification. We do not assert priority.
 
-Use Python 3.10 or later with assertions enabled and no third-party modules. Run `python3 -B replay.py` in this directory to compare all thirty-eight scripts with their saved outputs, or run the commands individually.
+Use Python 3.10 or later with assertions enabled and no third-party modules. Run `python3 -B replay.py` in this directory to compare all forty-one scripts with their saved outputs, or run the commands individually.
 
 | Command | Saved output | Diagnostic |
 |---|---|---|
+| `python3 check_local_scales.py` | [local-scales-results.txt](local-scales-results.txt) | Calibrating noncollinear and collinear anchors |
+| `python3 check_scale_agreement.py` | [scale-agreement-results.txt](scale-agreement-results.txt) | Dual forms, inversions, projector formulas and extra ties |
+| `python3 check_local_heights.py` | [local-heights-results.txt](local-heights-results.txt) | Line and circle ambiguities, auxiliary pins and recovery |
 | `python3 check_length_fields.py` | [length-fields-results.txt](length-fields-results.txt) | Squared lengths, the agreement quadric and perpendicular planes |
 | `python3 check_angle_cells.py` | [angle-cells-results.txt](angle-cells-results.txt) | Embedding agreement on pinned circles and exact probability masses |
 | `python3 check_complex_circles.py` | [complex-circles-results.txt](complex-circles-results.txt) | Concentrated centers, cylinders and infinitesimal rotations |

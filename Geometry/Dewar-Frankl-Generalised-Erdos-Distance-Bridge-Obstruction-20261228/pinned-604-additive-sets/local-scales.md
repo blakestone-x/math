@@ -1,0 +1,75 @@
+# Measuring each pin in its own units
+
+**28 December 2026 · Proposed proof for independent review**
+
+[Plane guide](README.md) · [Common scale](length-fields.md) · [Checks](check_local_scales.py) · [Output](local-scales-results.txt)
+
+## 1. Ratios at a pin
+
+For $n$ distinct planar sites $P$, let $D_x$ count positive distances from $x$ into $P$ and write
+$$
+              \rho=n^{-2}\sum_xD_x,\qquad B=\{x:D_x\le n/10\}.
+$$
+Assume $\rho$ sufficiently small, so $|P\setminus B|\le10\rho n$. Fix distinct $p,q\in B$. Put
+$$
+               L_{ab}=|a-b|^2/|p-q|^2 .
+$$
+Choose arbitrary positive real numbers $\lambda_x$, one for each pin. The observations are $d_{xy}=\lambda_x|x-y|^2$ for ordered pairs of distinct sites. No scale values need to be supplied.
+
+**Height.** Suppose at least $C\rho n^2$ observations are algebraic of absolute multiplicative height at most $H\ge2$, with $C$ a sufficiently large absolute constant. Then every $L_{ab}$ within $B$ is algebraic of height $H^{O(1)}$. This also holds for the normalized complex sites $(a-p)/(q-p)$ within $B$ by [Length fields §1](length-fields.md) and the usual height inequalities.
+
+**Degree.** Let $F\subseteq\mathbb C$ be any subfield, and $E=F(L_{ab}:a,b\in B)$. Then for each positive integer $d$, with $x,y$ sampled uniformly among distinct ordered pairs of the whole set,
+$$
+          [E:F]>d \quad\Longrightarrow\quad
+                          \Pr([F(d_{xy}):F]\le d)\ll d\rho .             \tag{1}
+$$
+
+Choose in particular $\lambda_x=1/|x-z_x|^2$ for **any** other site $z_x$ chosen separately at each pin. Both tests apply to ratios of squared distances. They also apply to a random denominator drawn independently of $y$ given $x$, by fixing one denominator per pin to maximize the number of successful observations. This includes drawing $y,z$ independently uniformly among all sites other than $x$, allowing $y=z$. In this last experiment when $r=[E:F]$ is finite we have
+$$
+                       \Pr(F(d_{xy})\ne E)\ll r\rho.                      \tag{2}
+$$
+Indeed the sites are in $B$ except with probability $O(\rho)$. There the ratio lies in $E$, so (1) with $d=r-1$ suffices if $r>1$. We make no such generation claim for arbitrary $\lambda_x$.
+
+Thus on a hypothetical failure of the sharp pin sum in [Erdős 604](https://www.erdosproblems.com/604), if a positive proportion of the last experiment gives ratios of degree at most $d=O(\sqrt{\log(2n)})$ over $\mathbb Q$, all the $L_{ab}$ in $B$ lie in one field of degree at most $d$ and almost every draw generates it. If the ratios also have polynomial height on a positive proportion of draws, then the normalized sites in $B$ have polynomial individual heights. These statements allow $B=P$ in the maximum-pin version.
+
+The proofs are in [Scale agreement](scale-agreement.md) for degree and [Local heights](local-heights.md) for height. [Scale agreement §§6–7](scale-agreement.md#6-uniqueness-and-joint-fields) also gives geometric uniqueness among real realizations preserving the positive equalities on $B$. When supplied with those equalities and the sampled labels, $n^{o(1)}$ random ratios suffice with high probability even if a fixed fraction strictly below half of the numerical answers are changed, for sufficiently small $\rho$ depending on that fraction. This is an identifiability statement. The proof uses [Random pins](random-pins.md) to count the possible patterns of agreement.
+
+We give a small direct reconstruction result below which identifies units using rational operations under an interpolation condition. In particular the targets may be observed entirely from one line.
+
+## 2. Reading the relative scales
+
+For a real site $(s,t)$ write $r=s^2+t^2$. Say nine target sites are independent for interpolation if their evaluation matrix on the functions
+$$
+                     1,s,t,s^2,st,t^2,sr,tr,r^2                          \tag{3}
+$$
+has rank nine. These are exactly a basis for restrictions of inhomogeneous quadratic polynomials in $(s,t,r)$ to the paraboloid. Independence is unchanged under similarities.
+
+Suppose four distinct anchors (pins) have all their observations to nine such targets supplied. Designate one anchor $x$. We will recover the ratios $\lambda_a/\lambda_x$ by a bounded number of field operations. Choices of minors and cases can use the actual realization.
+
+
+### Three noncollinear anchors
+
+Take any such triple $x_1,x_2,x_3$ and consider the nine columns of observations $(d_{x_i y})_{i=1}^3$. These are the images of $(s,t,r)$ for the target $y$ under the invertible affine map
+$$
+               (s,t,r)\longmapsto
+               \left(\lambda_{x_i}(r-2x_i\cdot(s,t)+|x_i|^2)\right)_i .
+$$
+Invertibility follows by noncollinearity and positivity of the scales. By (3) there is a unique affine quadratic relation among the columns up to a factor. Find it by linear elimination. The quadratic homogeneous part has rank two and its kernel is generated by $(\lambda_{x_i})_i$, the image of the vertical direction. This gives the ratios. Every remaining anchor can replace one in a noncollinear triple, giving all ratios. After rescaling, the observations give ordinary scaled squared lengths in the unit of $x$. No nonzero conic contains the nine targets by (3), so [Gram interpolation](length-fields.md#6-bounded-height-from-a-set-of-pairs) on any noncollinear anchor triple gives all its mutual lengths in squared form and all scaled squared distances among targets.
+
+### Four collinear anchors
+
+In orthonormal coordinates take the anchors at $(T,0)$ on one line. In the space of nine entries write $\mathbf1$ for the all-ones row, $S$ for the row of first target coordinates and $R$ for the squared target norms. These three vectors are independent by (3). A supplied row is
+$$
+                       d_T=\lambda_T(R-2TS+T^2\mathbf1).
+$$
+The four projective rows are on a nonsingular conic in their projective plane, and its fifth known point is $[\mathbf1]$, corresponding to $T=\infty$. Indeed in the basis $R,S,\mathbf1$ it is the conic $v^2=4uw$ in coordinates $[u:v:w]$. The five points are distinct, with no three collinear. Hence they determine that conic by linear elimination in any available basis of the span. For instance each of the five can be separated from the rest by the product of two line equations.
+
+The tangent at $[\mathbf1]$ is given by $u=0$. Thus a nonzero linear functional on the span defining the recovered tangent evaluates on $d_T$ to a common nonzero multiple of $\lambda_T$. This gives all the ratios without knowing $R,S$.
+
+After rescaling to the units at $x$, the rows as vectors are a quadratic function of $T$. Their differences modulo $\mathbf1$ are proportional to differences of $T$ with common nonzero vector factor, since $S$ is nonconstant. So one can normalize any two anchor parameters to $0,1$ and read the others by linear operations. Interpolating any target column as a quadratic of this normalized parameter gives the scaled squared separation of the two chosen anchors as leading coefficient. This works for each pair. Scaled squared distances between targets are then determined up to the transverse sign choices of [Length fields §7](length-fields.md#7-heights-from-a-list-of-size-comparable-to-the-pin-sum). Two targets reflected across the line can give identical columns.
+
+## 3. Scope and checks
+
+[The exact script](check_local_scales.py) tests both cases, including the all-ones point of the conic and reflection ambiguities. See [the saved output](local-scales-results.txt). This four-anchor lemma only requires the observations in its own table and does not require a small pin count.
+
+Compared with the [common scale result](length-fields.md), (1) allows unrelated pin scales but concludes only for the normalized metric. Its proof must handle circles on which an inversion changes all the observations at a pin by one factor. Neither the degree nor the height test forces a dense set of inputs satisfying its hypothesis. The unrestricted sharp pin sum is still open. A next question is whether information on ratios of lengths from different pins to the **same** pair of targets can force additional control of the metric, for instance through cross ratios.

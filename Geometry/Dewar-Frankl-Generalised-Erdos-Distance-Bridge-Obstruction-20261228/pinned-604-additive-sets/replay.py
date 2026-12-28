@@ -7,7 +7,8 @@ import sys
 
 
 BASE = Path(__file__).resolve().parent
-TOPICS = ("length-fields", "angle-cells", "complex-circles", "sampled-rotations",
+TOPICS = ("local-scales", "scale-agreement", "local-heights",
+          "length-fields", "angle-cells", "complex-circles", "sampled-rotations",
           "short-frames", "expanding-triangles", "random-pins", "effective-rank", "recursive-rank", "gaussian-localization",
           "cluster-rank", "affine-translates", "quadratic-rotations", "rotated-squares", "gaussian-steps",
           "real-shifts", "parabola", "translated-squares", "allocations", "boxes", "hinges", "profiles", "arcs", "unit-angles", "seed-pins", "pin-rank", "sampled-axes", "chord-triangles", "cross-grids",
