@@ -18,3 +18,8 @@ Two separate internal cold mathematical/source audits passed for each of the tra
 ## Finite-time near-critical window
 
    [Finite-time near-critical rare-population limit](Probability/Grebenkov-Exterior-Catalytic-Branching-Critical-All-Geometries-20261228/Near-Critical-Finite-Time-Rare-Law.md): exact fractional Riccati measure, all integer moment profiles and every positive real p phase with critical p=1/2 logarithm; two cold audits. He constant-rate mean prior credited; single-time not path law.
+
+
+## Planar weak-rate crossover
+
+   [Planar d=2 weak-catalyst logarithmic-time process](Probability/Grebenkov-Exterior-Catalytic-Branching-Critical-All-Geometries-20261228/Planar-Weak-Rate-Log-Time.md): exact marked binary tree threshold, compactified M1 process limit, Catalan/Pareto laws and moment phase with supercritical double-log exponent. Two cold audits; no actual finite-time explosion claim, fixed-rate spectral prior credited.
