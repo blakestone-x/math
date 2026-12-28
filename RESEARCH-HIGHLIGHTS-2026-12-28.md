@@ -36,6 +36,8 @@ Selected high-value work, ranked by mathematical scope and the strength of the e
 
 **[Hierarchical mirror model: marginal log conductance and Gaussian CLT](Mathematical-Physics/Lefevere-Tasaki-Madrid-Hierarchical-Lorentz-Mirror-CLT-and-Marginal-Scaling-20261228/README.md)** · d=2 large positive even seed mean n/12, variance n/18, CLT; all d≥3 positive even seed Gaussian W₂ CLT. Newer Lefevere–Madrid d≥3 2/3/mean prior credited; dual internal audits, no nonhierarchical or experimental claim.
 
+**[Hierarchical mirror model: exact actual third and fourth cumulants](Mathematical-Physics/Lefevere-Tasaki-Madrid-Hierarchical-Lorentz-Mirror-CLT-and-Marginal-Scaling-20261228/Third-Fourth-Cumulants.md)** · κ₃/μ→4/15, κ₄/μ→−8/105 for all higher-dimensional even seeds and marginal large seeds, rigorous source-predicted derivative limits. Auxiliary fifth contraction; joint LT/LM predictions credited, two audits.
+
 ## Top mathematical results
 
 | Rank | Result | What is new in this packet | Evidence and limits |
