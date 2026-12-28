@@ -124,3 +124,7 @@ Audit checklist: source's exponent 2^{C(X)}, rate beta/(n−1), singleton cycles
 ## Standalone manuscript and complete-graph coexistence window
 
 [12-page general expander manuscript](Hamming-Expander-Color-Law.pdf) · [LaTeX source](Hamming-Expander-Color-Law.tex). Independently checked fidelity; no new theorem count. [Complete-graph finite-size first-order theorem](Complete-Graph-First-Order-Window.md) gives the exact shifted logarithmic coexistence window, explicit logistic mixture and within-well Schur row shape when q≥3, with ordered well selected at fixed critical degree. This resolves mixture weights on the complete graph only; the general expander theorem and standalone manuscript intentionally leave them unspecified. Prior static coexistence and earlier transforms credited; two cold mathematical audits passed.
+
+## Lean verification of exact core mechanisms
+
+[21 exact finite and scalar declarations](ColorAlignment-Lean/README.md) prove actual finite color averages and variance/Chebyshev, weighted finite symmetric alignment, critical Potts tie and stationary relation. Independent module+importer replay passed; the full stochastic/Haar/quantum tomography theorems remain prose.
