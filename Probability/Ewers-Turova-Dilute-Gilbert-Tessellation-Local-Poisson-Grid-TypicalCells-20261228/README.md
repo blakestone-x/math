@@ -1,0 +1,9 @@
+# Dilute rectangular Gilbert tessellations: exact local Poisson grid and typical-cell distribution
+
+Three audited probability theorems extend Ewers–Turova’s [rectangular Gilbert tessellation](https://arxiv.org/pdf/2412.04212). Under the rare horizontal orientation limit q→0, they identify the entire anisotropic local geometry and its count-typical and area-biased cell laws, not just tail bounds.
+
+- [Rayleigh/Exponential lengths and crossing field](Rare-Orientation-Lengths.md): minority horizontal Rayleigh paired endpoints, majority vertical stopping times on the dilute scale, exact crossing field and all stated moments.
+- [Marked Poisson horizontal segment process and finite multi-Palm laws](Entire-Marked-Segment-Field.md): joint vertical-axis stopping distributions including quantified shared-shock correlations.
+- [Area-preserving local row/slab grid and typical cell](Complete-Local-Grid-and-Cell-Laws.md): full local tessellation converges to Poisson rows and independently marked row slabs. The true count-typical cell area tends to Exp(1), whereas the Crofton/zero cell area tends to Gamma(2,1), under the stated seed-intensity normalization. This is an actual typical-cell transfer (not merely naming a cell of the limiting grid).
+
+Two mathematical audits per manuscript ([base prior](Audit-Base-Prior.md), [geometry base/spatial](Audit-Base-Spatial-Geometry.md), [prior spatial/local](Audit-Spatial-Local-Prior.md), [geometry local](Audit-Local-Geometry.md)). Burridge–Cowan–Ma’s 2013 direct opposite-ray independence and balanced Taylor expansion are prior, alongside Ewers–Turova’s modern proof and tail bounds; thus the fixed-density nonexponential small-total observation is prior-derived. New candidate scope is the dilute phase and entire local/multi-Palm cell law, not a first named fixed-density solve or arbitrary growing-window law. External priority and acceptance provisional.
