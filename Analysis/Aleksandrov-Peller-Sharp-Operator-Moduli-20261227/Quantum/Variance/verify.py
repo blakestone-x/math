@@ -103,3 +103,4 @@ if __name__ == "__main__":
     dimensions()
     runpy.run_path(str(Path(__file__).with_name("tube_cups.py")))
     runpy.run_path(str(Path(__file__).with_name("meridians.py")))
+    runpy.run_path(str(Path(__file__).with_name("transport.py")))

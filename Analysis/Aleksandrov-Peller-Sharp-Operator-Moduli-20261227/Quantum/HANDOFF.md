@@ -16,6 +16,8 @@ For rank three the [cyclic argument](Variance/cyclic.tex) with [affine persisten
 
 **28 December 2026** · [A linear test for joining crossings](Variance/monodromy.tex). Given the monodromy, Theorem 31 computes the relative group using a 154-dimensional symplectic space. A [paired degeneration](Variance/vanishing.tex) gives integral dual cycles. Four linked circles show that the transfer test can fail for abstract integral transformations. Realization by the actual matrices remains open. [Manuscript](Variance/paper.pdf#page=44) · [Independent audit](Variance/reviews/pr-cycles.md) · [Computations](Variance/meridians.py)
 
+**28 December 2026** · [An exact test for endpoint transport](Variance/dual.tex). For four observables on eleven levels, the remaining discrepancy along a generic path is one coordinate on a [four-dimensional quotient](Variance/tate.tex). Given the monodromy and that coordinate, agreement is equivalent to solvability of linear equations modulo two. Eight linked circles obstruct this test for abstract integral data. Whether actual matrices can do so remains open. [Paper](Variance/paper.pdf#page=48) · [Solver](Variance/transport.py) · [Review](Variance/reviews/pr-tate.md) · [Handoff](Variance/HANDOFF.md#exact-transport-test)
+
 The [scalar compression manuscript](Variance/paper.pdf) now includes a sharp [one-coordinate extension theorem](Variance/tensor.tex) for repeated, possibly noncommuting blocks in every rank, with arbitrary couplings. The general Weaver conjecture remains open.
 
 ## Why this problem
