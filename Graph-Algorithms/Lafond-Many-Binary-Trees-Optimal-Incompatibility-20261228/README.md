@@ -10,3 +10,11 @@ The proof combines reference-tree interval representations charged to actual cro
 
 - [Fixed identical full arity q≥2](Fixed-Arity.md): exact optimal deterministic O_q(nk+d) extends beyond binary to all common fixed full arities, using subtree leaf counts modulo q−1. [Cold audit](Fixed-Arity-Audit.md); the second audit is appended. All trees must share arity and leaf set; unrestricted varying branching remains open.
 - [Sharp random-tree incompatibility density](Random-Density.md): for the source's ideal fair independent-bit conditioned nonempty recursive splits, E D_n=(n/2)(log₂ n)^2+O(n log n), and same L¹ error. Fixed biased Patricia splits give entropy coefficient 1/(2H(p)H(q)) under n(log n)^2 scaling. [Independent audit 1](Random-Density-Audit-1.md) · [Independent audit 2](Random-Density-Audit-2.md). This answers the source §4.2 expected-density side question for its own ideal recursive law, not uniform tree shapes or biological simulation.
+
+## General branching barrier and broader stochastic phases
+
+- [Height-two BMM conditional barrier](BMM-Barrier.md): exact transfer to Lafond's unrestricted tree question; O(nk+d) would imply quadratic Boolean matrix multiplication, a truly subcubic combinatorial algorithm contradicts the conventional combinatorial BMM conjecture. Balanced height-two class equivalent up to two BMM calls. Classical genomic conflict graph/BMM precedence Asano–Rosselló–Valiente and Bafna et al. credited. [Audit](BMM-Audit.md); no unconditional impossibility.
+- [IID random split environments](Random-Environment.md): entropy law with Yule–Harding coefficient 2 and Aldous beta>−1. [Audit](Random-Environment-Audit.md); fixed split probabilities already in earlier proof.
+- [Uniform PDA cladogram law](PDA-Expectation.md): E D_n~(2/√π)n^{3/2}log n, a different expectation scaling from Yule. [Audit](PDA-Audit.md). Classical clade enumeration credited; no typical-concentration or all beta≤−1 claim.
+
+Each proof was independently internally audited twice and reconstructed by the director. Their priorities remain provisional. The combined standalone manuscript is being updated to include these audited companions.
