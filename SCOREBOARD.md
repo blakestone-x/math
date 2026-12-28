@@ -4,6 +4,8 @@
 
 - [Exact near-cutoff conductance classification](Graph-Theory/Bassan-Simon-Skerman-Spiro-Exact-Conductance-Spectrum-Near-Five-Ninths-20261228/README.md): eleven templates, five arithmetic families, unique eventual extremizer. Two mathematical audits and independent 2,568-case exact supplemental checker; finite-small spectrum open.
 
+- [Pareto spectra: exact orthant orbit, 2010 uniform mean and 2023 singular-count table](Random-Matrix-Theory/PintoDaCosta-Seeger-Sossa-Pareto-Spectral-Orbit-Mean-20261228/README.md): internally audited, prior Young ordinary spectral law explicitly credited; no random-count concentration claim.
+
 - [Pighin full-control two-term value and variational selector](Analysis/Trelat-Zhang-Pighin-Cubic-Heat-Stationary-Set-Measure-Turnpike-20261226/Full-Control-Boundary-Action-Selector-20261228.md): arbitrary bounded data, conditional qualitative uniform turnpike; no full local/exponential result.
 
 - [Weighted directed-cycle two-state growth optimum](Dynamical-Systems/Monmarche-Schreiber-Strickler-TwoState-Weighted-Directed-Cycle-Growth-20261228/README.md): sufficient support condition, arbitrarily small contrast, periodic and quenched attained interior maxima; no full irreversible classification.
