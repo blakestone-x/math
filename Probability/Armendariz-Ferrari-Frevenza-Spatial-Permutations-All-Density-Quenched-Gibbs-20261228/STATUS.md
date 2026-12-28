@@ -1,0 +1,3 @@
+# Verification and exact scope
+
+Two separate internal mathematical/source audits passed. Fichtner 1991 already formulated the strong Gibbs condition and proved lower-density continuum existence; Betz periodic lattices, Biskup–Richthammer 1D and AFY annealed boson location laws explicitly credited. The broader theorem gives stationary quenched existence for arbitrary prescribed stationary particle environments with the stated integrable row log-weight, including any density/temperature Poisson quadratic model. No uniqueness, finite/infinite cycle or macroscopic transition claim. Real-shift covariance stated for simple processes only. Not end-to-end Lean or independent human peer review.
