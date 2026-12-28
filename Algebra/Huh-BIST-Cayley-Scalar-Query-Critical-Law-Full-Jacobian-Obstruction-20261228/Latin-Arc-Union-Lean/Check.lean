@@ -1,0 +1,140 @@
+import LatinArcUnion
+
+#check LatinDifference.fiber_card
+#print axioms LatinDifference.fiber_card
+#check LatinDifference.double_fiber_card
+#print axioms LatinDifference.double_fiber_card
+#check LatinDifference.one_moved_lower_aux
+#print axioms LatinDifference.one_moved_lower_aux
+#check LatinDifference.one_moved_lower
+#print axioms LatinDifference.one_moved_lower
+#check LatinDifference.one_moved_disjoint
+#print axioms LatinDifference.one_moved_disjoint
+#check LatinDifference.exactly_one_lower
+#print axioms LatinDifference.exactly_one_lower
+#check LatinDifference.meets_upper
+#print axioms LatinDifference.meets_upper
+#check LatinDifference.moved_iff
+#print axioms LatinDifference.moved_iff
+#check LatinDifference.permuted_card
+#print axioms LatinDifference.permuted_card
+#check LatinDifference.one_moved_outside
+#print axioms LatinDifference.one_moved_outside
+#check LatinDifference.exactly_one_outside
+#print axioms LatinDifference.exactly_one_outside
+#check LatinDifference.difference_inside_meets
+#print axioms LatinDifference.difference_inside_meets
+#check LatinDifference.difference_half_bounds
+#print axioms LatinDifference.difference_half_bounds
+#check LatinDifference.difference_card_equal
+#print axioms LatinDifference.difference_card_equal
+#check LatinDifference.difference_bounds
+#print axioms LatinDifference.difference_bounds
+#check LatinDifference.triple_zero
+#print axioms LatinDifference.triple_zero
+#check LatinDifference.triple_one
+#print axioms LatinDifference.triple_one
+#check LatinDifference.triple_two
+#print axioms LatinDifference.triple_two
+#check LatinDifference.support_mem
+#print axioms LatinDifference.support_mem
+#check LatinDifference.support_pair01
+#print axioms LatinDifference.support_pair01
+#check LatinDifference.support_pair02
+#print axioms LatinDifference.support_pair02
+#check LatinDifference.support_pair12
+#print axioms LatinDifference.support_pair12
+#check LatinDifference.support_pair_latin
+#print axioms LatinDifference.support_pair_latin
+#check LatinDifference.operation_difference_bounds
+#print axioms LatinDifference.operation_difference_bounds
+#check LatinDifference.group_difference_bounds
+#print axioms LatinDifference.group_difference_bounds
+#check LatinDifference.family_fixed
+#print axioms LatinDifference.family_fixed
+#check LatinDifference.family_fixed_symm
+#print axioms LatinDifference.family_fixed_symm
+#check LatinDifference.family_moved_image
+#print axioms LatinDifference.family_moved_image
+#check LatinDifference.arc_membership
+#print axioms LatinDifference.arc_membership
+#check LatinDifference.arc_endpoints
+#print axioms LatinDifference.arc_endpoints
+#check LatinDifference.rect_fiber_card
+#print axioms LatinDifference.rect_fiber_card
+#check LatinDifference.source_fiber_bounds_aux
+#print axioms LatinDifference.source_fiber_bounds_aux
+#check LatinDifference.source_fiber_bounds
+#print axioms LatinDifference.source_fiber_bounds
+#check LatinDifference.arc_block_card
+#print axioms LatinDifference.arc_block_card
+#check LatinDifference.arc_block_bounds
+#print axioms LatinDifference.arc_block_bounds
+#check LatinDifference.arc_block_iff
+#print axioms LatinDifference.arc_block_iff
+#check LatinDifference.arc_block_one_target
+#print axioms LatinDifference.arc_block_one_target
+#check LatinDifference.pair_agreement
+#print axioms LatinDifference.pair_agreement
+#check LatinDifference.arc_block_neg
+#print axioms LatinDifference.arc_block_neg
+#check LatinDifference.arc_blocks_disjoint
+#print axioms LatinDifference.arc_blocks_disjoint
+#check LatinDifference.negative_blocks_card
+#print axioms LatinDifference.negative_blocks_card
+#check LatinDifference.negative_blocks_bounds
+#print axioms LatinDifference.negative_blocks_bounds
+#check LatinDifference.negative_blocks_notin
+#print axioms LatinDifference.negative_blocks_notin
+#check LatinDifference.negative_blocks_subset_unionDiff
+#print axioms LatinDifference.negative_blocks_subset_unionDiff
+#check LatinDifference.exactlyOne_subset_unionDiff
+#print axioms LatinDifference.exactlyOne_subset_unionDiff
+#check LatinDifference.exactlyOne_subset_P
+#print axioms LatinDifference.exactlyOne_subset_P
+#check LatinDifference.positive_negative_disjoint
+#print axioms LatinDifference.positive_negative_disjoint
+#check LatinDifference.union_diff_lower
+#print axioms LatinDifference.union_diff_lower
+#check LatinDifference.multi_mem_iff
+#print axioms LatinDifference.multi_mem_iff
+#check LatinDifference.multi_card
+#print axioms LatinDifference.multi_card
+#check LatinDifference.exactly_one_card_upper
+#print axioms LatinDifference.exactly_one_card_upper
+#check LatinDifference.one_coord_membership
+#print axioms LatinDifference.one_coord_membership
+#check LatinDifference.permuted_pair_latin
+#print axioms LatinDifference.permuted_pair_latin
+#check LatinDifference.many_blocks_upper
+#print axioms LatinDifference.many_blocks_upper
+#check LatinDifference.negative_single_in_blocks
+#print axioms LatinDifference.negative_single_in_blocks
+#check LatinDifference.union_diff_cover
+#print axioms LatinDifference.union_diff_cover
+#check LatinDifference.union_diff_upper
+#print axioms LatinDifference.union_diff_upper
+#check LatinDifference.operation_union_difference_bounds
+#print axioms LatinDifference.operation_union_difference_bounds
+#check LatinDifference.group_union_difference_bounds
+#print axioms LatinDifference.group_union_difference_bounds
+#check LatinDifference.arc_source_surjective
+#print axioms LatinDifference.arc_source_surjective
+#check LatinDifference.vertex_le_arc_count
+#print axioms LatinDifference.vertex_le_arc_count
+#check LatinDifference.unique_arc_at_equal_count
+#print axioms LatinDifference.unique_arc_at_equal_count
+#check LatinDifference.moved_step
+#print axioms LatinDifference.moved_step
+#check LatinDifference.moved_iterate
+#print axioms LatinDifference.moved_iterate
+#check LatinDifference.equal_count_moves_agree
+#print axioms LatinDifference.equal_count_moves_agree
+#check LatinDifference.equal_count_iterates_agree
+#print axioms LatinDifference.equal_count_iterates_agree
+#check LatinDifference.equal_count_overlapping_cycles_equal
+#print axioms LatinDifference.equal_count_overlapping_cycles_equal
+#check LatinDifference.overlapping_distinct_cycles_arc_excess
+#print axioms LatinDifference.overlapping_distinct_cycles_arc_excess
+#check LatinDifference.disjoint_support_arc_count
+#print axioms LatinDifference.disjoint_support_arc_count
