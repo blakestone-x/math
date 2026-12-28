@@ -1,0 +1,7 @@
+# Finite-ring random walks: exact spectrum, partition denominators, and matrix reset–absorption mixing
+
+The main new internally audited specialization computes the uniform-multiplication spectrum and exact reduced stationary denominators for semisimple finite rings, and proves the sharp all-rate worst-start total-variation profile for uniform matrix-ring walks across all field/dimension limits. The latter is an explicit product of survival of the reset clock and the pure-death rank absorption entrance-law tail, up to uniform o(1).
+
+**Important prior:** Ayyer–Singla's [noncommutative sequel, Theorem 3.2](https://arxiv.org/abs/1807.04082) already gives linear stationary-coordinate denominators for all conjugacy-invariant multipliers; the resulting general denominator splitting is a direct prior-derived consequence, not a novel noncommutative result. Kovacs' 1987–88 finite product-rank/zero laws and Van Peski's p-adic rank results are credited; the stationary geometric mixture of finite rank laws is also prior-derived. No claim for arbitrary nonuniform multiplier mixing.
+
+[Stationary/spectrum proof](Stationary-Spectrum.md) · [Mandatory source-credit editorial](Prior-Editorial.md) · [Sharp reset mixing proof](Reset-Absorption-Mixing.md) · [Cold audit one, denominator](Audit-Energy-Denominator.md) · [Cold audit one, TV](Audit-Energy-Mixing.md) · [Second cold audit](Audit-Hypercube.md). No external acceptance or historical first claim.

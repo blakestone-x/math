@@ -6,9 +6,17 @@
 
 ## A 34-year graph theory question and a convex-order classification · 28 December
 
-**[A 1992 graph-core complexity question: sharp threshold at independence number three](Discrete-Mathematics/Hell-Nesetril-1992-Core-Recognition-Independence-Three-20261228/README.md)** · Full internally audited coNP-completeness proof for connected simple graphs with independence exactly three, contrasting the original polynomial algorithm at independence ≤2. Pivot is a five-block odd-cycle guard and strict-Hall triangle-factor padding. Two cold audits, source question directly confirmed; historical priority and external acceptance provisional.
+**[A 1992 graph-core complexity question: sharp threshold at independence number three](Discrete-Mathematics/Hell-Nesetril-1992-Core-Recognition-Independence-Three-20261228/README.md)** · Full internally audited coNP-completeness proof for connected simple graphs with independence exactly three, contrasting the original polynomial algorithm at independence ≤2. Pivot is a five-block odd-cycle guard and strict-Hall triangle-factor padding. Two cold audits, source question directly confirmed; historical priority and external acceptance provisional. [Standalone 5-page PDF](Discrete-Mathematics/Hell-Nesetril-1992-Core-Recognition-Independence-Three-20261228/paper.pdf) now includes diameter-two and arbitrarily dense co-tripartite strengthening.
 
 **[Exact minimal convex-order tests for all finite marked point sets](Geometry/Tokmachev-Projection-Convex-Order-Total-Splittability-20261228/All-Finite-Configurations.md)** · Canonical indispensable convex roofs, least max-affine arity and least projection dimension from all-marked coarsest regular subdivisions; finite-support counterexamples for every insufficient threshold. Extends the vertex-support result to arbitrary marks; dual cold and geometric priors credited.
+
+## New exact mixing and formal algebra results · 28 December
+
+**[Sharp matrix-ring reset and rank-absorption mixing](Probability/Ayyer-Singla-Finite-Ring-Walk-Spectrum-Stationary-Reset-Mixing-20261228/README.md)** · Uniform worst-TV profile across all reset rates and field/dimension scales; exact uniform spectrum and semisimple stationary denominator. General denominator splitting is explicitly prior-derived from Ayyer–Singla II Thm3.2, finite rank law Kovacs prior; dual cold.
+
+**[Near-full unequal-residual Bernoulli–Laplace profile](Probability/Griffin-Bernoulli-Laplace-NearFull-Exact-Profile-20261228/README.md)** · Completes the excluded positive-proportion two-color near-full regime, including bounded and zero individual residual draws. Crossing/overshoot coupling gives sharp Gaussian shift profile; balanced complement He prior credited. Two cold audits.
+
+**[Unconditional rank-one ideal and tree pair-capacity Lean verification](Algebra/Liwski-Dey-Binomial-Edge-Ideals-All-Tree-V-Numbers-20261228/Lean/RankOnePairCapacity/README.md)** · Genuine monomial fiber straightening proves kernel equality and primality, removes external algebraic prime premise; 85 declarations, 170 independently replayed standard-or-fewer reports. Full local v-number formula and DP remain prose.
 
 ## New sharp structural and probability theorems · 28 December
 

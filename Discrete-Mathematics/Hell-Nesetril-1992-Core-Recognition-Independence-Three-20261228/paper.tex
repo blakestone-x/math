@@ -1,0 +1,184 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hmargin=1.02in,vmargin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usetikzlibrary{positioning,arrows.meta}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{E}
+\newcommand{\A}{A}
+\newcommand{\B}{B}
+\newcommand{\C}{C}
+\title{Core recognition at independence number three}
+\author{Independent research manuscript}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Hell and Ne\v{s}et\v{r}il asked in 1992 for the complexity of recognizing graph cores with independence number three, following a polynomial-time algorithm for independence number at most two. We show that core recognition is coNP-complete at independence number three, even for graphs of diameter two that admit a partition into three cliques and have minimum degree arbitrarily close to the number of vertices. A reduction from tripartite triangle partition builds a graph with three variable cliques and a five-block guard. Every proper retraction fixes the guard and exactly one variable clique, and maps the other two bijectively onto that clique. The retraction fibers are precisely a triangle factor in the complementary tripartite graph.
+\end{abstract}
+
+\section{Introduction}
+A finite simple graph is a \emph{core} if every endomorphism is an automorphism. Hell and Ne\v{s}et\v{r}il~\cite{HN} studied the recognition problem and gave a polynomial-time algorithm for graphs of independence number at most two. At the end of Section~4, after Theorem~9, they explicitly asked for the complexity at independence number three. We prove the following threshold result.
+
+\begin{theorem}\label{thm}
+Recognizing whether a connected finite simple graph of independence number exactly three is a core is coNP-complete. This remains true on graphs of diameter two. Equivalently, deciding whether such a graph admits a proper retraction is NP-complete.
+\end{theorem}
+
+The new restriction is important: general core recognition and the algorithm at independence number at most two are prior results of Hell and Ne\v{s}et\v{r}il, not claims of this work.
+
+\section{Preliminaries and triangle-factor padding}
+A retraction of a graph $G$ onto an induced subgraph $G[R]$ is a homomorphism $f:G\to G[R]$ that fixes each vertex of $R$. It is proper if $R\ne V(G)$. Any noninjective endomorphism of a finite graph yields a proper retraction by taking a positive power: the iterated image stabilizes at a proper subset, and the map on that subset is a permutation, so take a sufficiently large exponent divisible by its order. Noncore recognition is therefore in NP; a noninjective endomorphism is a polynomial-size certificate. The input restrictions also can be tested in polynomial time by enumerating vertex triples and quadruples and computing distances.
+
+We use balanced tripartite triangle partition: given a graph $H_0$ with independent parts $A_0,B_0,C_0$ each of size $n$, determine whether its vertices can be partitioned into triangles. This problem is NP-complete even on 6-regular tripartite graphs by \'{C}usti\'{c}, Klinz and Woeginger~\cite{CKW}, Proposition~5.1.
+
+Precheck whether both bipartite graphs $A_0$--$B_0$ and $A_0$--$C_0$ have perfect matchings. If either fails, the instance has no triangle factor. Replace it with the fixed NO instance on three singleton parts, having its $A_0B_0$ and $A_0C_0$ edges, but no $B_0C_0$ edge. This ensures both prechecked matchings exist for every retained instance, including the fixed NO case.
+
+Add two fresh triples $(a_1,b_1,c_1),(a_2,b_2,c_2)$, one vertex in each respective part. Let $A,B,C$ be the resulting parts, each of size $t=n+2$. Define the tripartite graph $H_{\mathrm{var}}$ by:
+\begin{itemize}
+\item retaining all original edges and adding each dummy triangle;
+\item adding every edge from $a_1$ to $B$, and from $A$ to $b_1$;
+\item adding every edge from $a_2$ to $C$, and from $A$ to $c_2$;
+\item adding no other edges.
+\end{itemize}
+In particular the only new $B$--$C$ edges are $b_1c_1$ and $b_2c_2$.
+
+\begin{lemma}\label{padding}
+The graph $H_{\mathrm{var}}$ has a triangle factor if and only if $H_0$ does. It satisfies the following strict Hall conditions for every nonempty proper subset $S\subset A$:
+\begin{equation}\label{hall}
+|N_B(S)|>|S|,\qquad |N_C(S)|>|S|.
+\end{equation}
+Furthermore each $ab\in E(H_{\mathrm{var}})$ with $a\in A,b\in B$ has a witness $c\in N_C(a)\setminus N_C(b)$, and each $ac\in E(H_{\mathrm{var}})$ with $a\in A,c\in C$ has a witness $b\in N_B(a)\setminus N_B(c)$.
+\end{lemma}
+
+\begin{proof}
+No triangle mixes original and dummy vertices. If its $B$--$C$ edge is original, both ends are original; dummy $a_1$ has no original $C$ neighbor and $a_2$ has no original $B$ neighbor. If its $B$--$C$ edge is dummy, it is $b_ic_i$; a real $A$ vertex has only $b_1,c_2$ as new neighbors and thus cannot complete this edge. The two dummy triangles always give a factor on the dummy vertices. This proves the first claim.
+
+Extend the prechecked $A_0$--$B_0$ matching by $a_ib_i$ for $i=1,2$. For $a_1\in S$, all $B$ are neighbors; for $a_1\notin S$, the neighbor $b_1$ is outside the matched image of $S$. This proves the first inequality of~\eqref{hall}. The second follows by the same argument with $a_2,c_2$.
+
+For the first witness claim, if $a$ is real, use $c_2$: the neighbor $b$ is real or $b_1$ and neither sees $c_2$. If $a$ is a dummy, it sees both $c_1,c_2$ and no $B$ vertex sees both. Symmetrically for the second claim use $b_1$ if $a$ is real and otherwise use the fact that $a$ sees both $b_1,b_2$, whereas no $C$ vertex does.
+\end{proof}
+
+\section{The five-block guard}
+Set $M=6t+1$. To $H_{\mathrm{var}}$ adjoin five independent blocks $P_0,\ldots,P_4$, each of size $M$. Put all edges between $P_i$ and $P_{i+1\bmod 5}$ and no other guard--guard edges. Join all vertices of $B$ to every vertex of $P_0$, and all of $C$ to every vertex of $P_1$, and add no other guard--variable edges. Denote the resulting graph by $H$ and output the simple complement $G=\overline H$.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small},block/.style={draw,rounded corners,fill=blue!6,minimum width=13mm,minimum height=9mm},var/.style={draw,rounded corners,fill=green!8,minimum width=12mm,minimum height=9mm},line/.style={thick}]
+\node[block] (p0) at (0,2) {$P_0$};
+\node[block] (p1) at (2,1) {$P_1$};
+\node[block] (p2) at (1.3,-1.3) {$P_2$};
+\node[block] (p3) at (-1.3,-1.3) {$P_3$};
+\node[block] (p4) at (-2,1) {$P_4$};
+\draw[line] (p0)--(p1)--(p2)--(p3)--(p4)--(p0);
+\node[var] (b) at (4.2,2) {$B$};
+\node[var] (c) at (4.2,0) {$C$};
+\node[var] (a) at (6,1) {$A$};
+\draw[line,blue!70!black] (p0)--(b);
+\draw[line,blue!70!black] (p1)--(c);
+\draw[dashed] (a)--(b)--(c)--(a);
+\node[below=2mm of p3,align=center] {guard blocks: \\ $M$ vertices each};
+\node[below=2mm of c,align=center] {variable parts: \\ $t$ vertices each};
+\end{tikzpicture}
+\caption{The complement-side construction $H$. A solid link denotes a complete bipartite adjacency, a dashed link denotes the prescribed tripartite input edges, and each block is independent. The desired graph is $G=\overline H$.}
+\label{fig}
+\end{figure}
+
+The guard subgraph of $H$ is triangle-free. A variable sees at most one guard block, which is independent; a guard sees only one variable part, which also is independent. Thus every triangle in $H$ is entirely within $H_{\mathrm{var}}$, which is tripartite and contains the dummy triangles. Hence $\omega(H)=3$, or $\alpha(G)=3$ exactly.
+
+In $G$ the guard subgraph is connected: each guard block is a clique and the nonconsecutive types form a five-cycle. Every variable has guard neighbors in $G$. In fact $G$ has diameter two, since each edge of $H$ has endpoints with a common neighbor in $G$. For a guard--guard edge between $P_i,P_{i+1}$ use any vertex of $P_{i+3}$. For a guard--variable edge choose a guard type from $i,i+2,i+3$ other than the variable's at most one forbidden type (and choose a vertex distinct from the given guard). For an edge between variables, use a guard type outside the at most two forbidden types. Since $H$ contains edges, the diameter is exactly two. There are $5M+3t=33t+5$ vertices, so its explicit adjacency representation has polynomial size.
+
+\section{Rigidity of retractions}
+Let $f:G\to G[R]$ be any retraction. Say $x$ is \emph{moved} if $x\notin R$. If moved $x$ maps to fixed $y$, then $xy\in E(H)$, since a $G$-edge cannot map to a loop. Any fiber of $f$ is an $H$-clique, of size at most three. A second necessary condition is
+\begin{equation}\label{imp}
+x\notin R,\quad f(x)=y\in R,\quad z\in R\setminus\{y\},\quad yz\in E(H)
+\quad\Longrightarrow\quad xz\in E(H).
+\end{equation}
+Otherwise $xz$ would be a $G$-edge mapped to a nonedge $yz$.
+
+\begin{lemma}\label{guard}
+All guards are fixed, and no variable maps to a guard.
+\end{lemma}
+\begin{proof}
+Let $Y$ be the set of fixed guard targets receiving a moved guard preimage. Suppose $Y$ is nonempty. For every $y\in Y$, choose a moved guard $x$ mapping to $y$. Each guard $H$-neighbor $z$ of $y$ must be moved: if fixed, then~\eqref{imp} would force the guard triangle $xyz$, since $xy$ is also an $H$-edge. Thus $Y$ is independent in the guard graph, and occupies $s\in\{1,2\}$ nonadjacent block types. Their neighboring types consist of at least $s+1$ distinct blocks, all of whose vertices must move. At least $(s+1)M$ guards move.
+
+Each $y\in Y$ receives at most one moved guard, because guard fibers cannot contain a guard triangle. Thus at most $sM$ guards move to another guard. At most $2(3t)=6t$ guards move to variable targets, because any fixed target has at most two moved preimages. This contradicts
+\[
+(s+1)M>sM+6t.
+\]
+Hence there is no guard-to-guard move.
+
+There can now be at most $6t$ moved guards altogether; every block contains a fixed guard. If a variable maps to a guard $y\in P_i$, then $y$ has a fixed guard neighbor in $H$ in each of $P_{i-1},P_{i+1}$, whereas the variable sees at most one such block. This contradicts~\eqref{imp}.
+
+If a guard $x\in P_i$ maps to a variable $y$, the edge $xy$ of $H$ forces either $i=0,y\in B$ or $i=1,y\in C$. Take a fixed guard $z$ in $P_i$; $z\ne x$. Then $yz\in E(H)$ but $xz\notin E(H)$, again contradicting~\eqref{imp}. The conclusion follows.
+\end{proof}
+\begin{lemma}\label{moves}
+The only possible moves are from $B$ to $A$ and from $C$ to $A$. In particular $A$ is pointwise fixed.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{guard}, each move lies between variables, and its endpoints are $H$-adjacent, hence in distinct parts. By~\eqref{imp} and fixedness of all guards, the guard-neighbor type set of the target must be contained in that of the source. These three sets are $\varnothing,\{0\},\{1\}$ for $A,B,C$ respectively. The only nontrivial inclusions give the stated move directions.
+\end{proof}
+
+\begin{lemma}\label{allornothing}
+Either every vertex of $B$ moves bijectively to $A$, or no vertex of $B$ moves. The same holds for $C$.
+\end{lemma}
+\begin{proof}
+Let $T\subseteq A$ be the targets receiving a moved $B$ vertex. Each such target receives exactly one moved $B$ vertex, since $B$ is independent in $H$ and fibers are $H$-cliques. Thus the number of moved $B$ vertices is $|T|$.
+
+For $a\in T$ choose the moved vertex $b\in B$ mapping to $a$. Every $b'\in N_B(a)$ must move: if fixed, it is distinct from $b$, so~\eqref{imp} requires the absent edge $bb'$ of $H$. Consequently $N_B(T)$ is contained in the moved $B$ set. By strict Hall~\eqref{hall}, $T$ cannot be nonempty and proper. Thus either $T=\varnothing$ or $T=A$, with the claimed bijective movement. Replace $B$ by $C$ for the other assertion.
+\end{proof}
+
+\begin{lemma}\label{fullmoves}
+A proper retraction moves all of $B$ and all of $C$.
+\end{lemma}
+\begin{proof}
+Lemmas~\ref{guard}--\ref{allornothing} imply that at least one of $B,C$ moves entirely. If only $B$ moves, choose any $b\to a$. Its endpoints form an edge $ab$ of $H_{\mathrm{var}}$. Lemma~\ref{padding} gives $c\in N_C(a)\setminus N_C(b)$; this is fixed, violating~\eqref{imp}. If only $C$ moves use the symmetric witness. Hence both move in full.
+\end{proof}
+
+\section{Completion of the reduction}
+If a proper retraction exists, by Lemma~\ref{fullmoves} each $a\in A$ receives exactly one $b\in B$ and one $c\in C$. The fiber $\{a,b,c\}$ is an $H$-clique and hence an $H_{\mathrm{var}}$ triangle. The fibers partition $H_{\mathrm{var}}$, giving a triangle factor.
+
+Conversely, given a triangle factor of $H_{\mathrm{var}}$, fix all guards and all $A$, and map each $B$ or $C$ vertex to the $A$ member of its triangle. A variable--variable $G$-edge must have endpoints in different triangles, so it maps to an edge of the $A$ clique in $G$. A variable--guard $G$-edge maps to an edge because all of $A$ are adjacent to all guards in $G$. A guard--guard edge is fixed. Hence this is a proper retraction. The two constructions are inverse; the input $H_0$ has a triangle factor precisely when $G$ is not a core. The polynomial-time reduction and NP membership prove Theorem~\ref{thm}. \qed
+
+The image in a YES instance has order $5M+t=31t+5$. It is itself a core: any further proper retraction could be composed with the first, omitting some guard or $A$ vertex of the original graph, contrary to Lemmas~\ref{guard} and~\ref{moves}. In a NO instance the core order is $5M+3t=33t+5$. Thus every proper retraction removes exactly two thirds of the variable vertices, a consequence of the exact retraction classification.
+
+\section{Arbitrarily dense co-tripartite graphs}
+The same construction yields a stronger restriction.
+
+\begin{theorem}\label{dense}
+For every fixed rational $\varepsilon>0$, core recognition is coNP-complete even for graphs $G$ of independence number exactly three, diameter exactly two, minimum degree at least $(1-\varepsilon)|V(G)|$, and admitting a partition into three cliques. The partition can be supplied with the input. The hardness reduction also works for every fixed real $\varepsilon>0$ as a promise restriction.
+\end{theorem}
+\begin{proof}
+Fix an odd integer $L\ge \max\{5,3/\varepsilon\}$. Replace the five-cycle guard by $L$ independent guard blocks of size $M=6t+1$ arranged cyclically, with the same attachments $B$ to $P_0$ and $C$ to $P_1$. Keep the padding and fixed NO fallback exactly as above. There are $N=LM+3t$ vertices, so the construction is polynomial for fixed $L$.
+
+The triangle argument is unchanged, because $C_L$ is triangle-free. The graph $H$ is moreover explicitly 3-colorable: color $A,B,C$ by $1,2,3$ respectively; color the guard types $0,\ldots,L-2$ alternately $1,2$, starting with $1$, and color the last type $L-1$ by $3$. This respects the two attachments and closes the odd cycle properly. Complementation supplies the three cliques in $G$. For a guard--guard edge in $H$, the two consecutive cycle types together have only four types in their closed neighborhoods; any other type gives a common $G$-neighbor. For a guard--variable nonedge of $G$, a guard type outside the guard's closed cycle neighborhood supplies a common neighbor, because the variable's forbidden type is precisely the given guard's type. For two variables a type outside the at most two forbidden types does the same. Thus $G$ still has diameter two. The maximum degree in $H$ is at most $2M+t$, since guards see two full neighboring blocks and at most one full variable part, and variables have degree at most $M+2t\le 2M+t$. Consequently
+\[
+\delta(G)\ge N-1-(2M+t),\qquad
+\frac{2M+t+1}{N}\le
+\frac{2+(t+1)/M}{L}<\frac3L\le\varepsilon.
+\]
+
+Only the first counting step of guard rigidity needs modification. Let $S$ be the distinct guard types in the target set $Y$ of Lemma~\ref{guard}. If nonempty, it is independent in $C_L$. Its neighbor set contains both cyclic translates $S+1$ and $S-1$. If these translates were equal, then $S=S+2$ and, since $L$ is odd, any nonempty such $S$ would be the entire cycle, contradicting independence. Therefore $|N_{C_L}(S)|\ge |S|+1$. As before this forces at least $(|S|+1)M$ moved guards but there are at most $|S|M$ moves to guard targets (at most one per target by triangle freeness), and at most $6t$ moves to variable targets. This is a contradiction. Every block consequently contains a fixed guard, and all subsequent guard and variable rigidity steps, and the triangle-factor equivalence, are identical. Membership for fixed rational $\varepsilon$ follows from the same certificate and polynomial checks (the three-clique partition may be supplied). This completes the proof.
+\end{proof}
+
+This strengthening uses the same reduction and is not a separate solution to an additional named question. The long odd-cycle modification follows from an independent geometry-lane reconstruction of the guard argument.
+
+\section*{Verification and scope}
+The result answers the stated independence-number-three recognition question, not a general classification of graph cores or graph homomorphisms. Two independent internal cold mathematical audits passed the frozen reduction; the diameter-two and arbitrary-density consequences are proved explicitly above. Preliminary direct and conventional prior searches found the cited earlier independence-number-two algorithm and general recognition results, but no matching independence-number-three theorem. Internal audit and literature search are not a claim of external refereeing or comprehensive priority.
+
+\begin{thebibliography}{9}
+\bibitem{HN} P. Hell and J. Ne\v{s}et\v{r}il,
+The core of a graph,
+\emph{Discrete Mathematics} \textbf{109} (1992), 117--126.
+\href{https://doi.org/10.1016/0012-365X(92)90282-K}{doi:10.1016/0012-365X(92)90282-K}.
+See Section 4, final paragraph after Theorem 9.
+\bibitem{CKW} A. \'{C}usti\'{c}, B. Klinz, and G. J. Woeginger,
+Geometric versions of the three-dimensional assignment problem under general norms,
+\emph{Discrete Optimization} \textbf{18} (2015), 38--55.
+\href{https://doi.org/10.1016/j.disopt.2015.07.002}{doi:10.1016/j.disopt.2015.07.002}.
+\href{https://arxiv.org/abs/1409.0845}{arXiv:1409.0845}. See Proposition 5.1.
+\end{thebibliography}
+\end{document}
