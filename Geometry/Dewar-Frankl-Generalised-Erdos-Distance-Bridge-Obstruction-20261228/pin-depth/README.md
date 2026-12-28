@@ -8,6 +8,8 @@ For $n$ points, let $D_x$ count positive distances from $x$ to the others and pu
 
 | Note | Main conclusion | Scope |
 | --- | --- | --- |
+| [How much can a prescribed root lose?](prescribed-root.md) | Upper and lower bounds of matching order for the log loss on a single edge, bridgeless graphs and several other cases. The location of a marked vertex can change the scale even for a triangle with a leaf. | Worst prescribed root on subsets of a square of side $\lceil\sqrt{n e^T}\rceil$, $1\le T\le\log n$. This differs from choosing a favorable pin in #604. |
+| [Typical pins and bridges](typical-pairs.md) | A stronger estimate outside a small exceptional set of pins. Gives matching order of log loss for graphs with bridges when none touches the prescribed root. | Uses prime-power counts and Fourier orthogonality on the square. The two-edge path rooted at an endpoint is still outside the matching intermediate cases. |
 | [Sharp count for unequal endpoints](unequal-endpoints.md) | A uniform $O(m\log(2m))$ upper bound and matching construction. Rooted bridgeless graphs admit the full power of $n$ at almost every root. | The count holds for a lattice square and arbitrary real endpoints of unequal norm. The graph argument assumes $m\le n^{1-\delta}$ for fixed $\delta>0$. It uses the classical incidence theorem. |
 | [An entropy test with no bound on the modulus](block-entropy.md) | A growing gain for pinned distances, and for every bridge in §7, even when every proper subset of the local digits is uniform. The example has matching upper and lower bounds on the log energy deficit. | See (1) for the direct entropy criterion on sparse squares and (8) for a hereditary family. Uses the preceding rooted result for cycles. |
 | [Projection sizes](profile-cover.md) | Removes both additional projection-size conditions A and B from the conditional-law argument below. | Retains its marginal condition and the bound on largest atom times largest support. |
@@ -18,6 +20,8 @@ For $n$ points, let $D_x$ count positive distances from $x$ to the others and pu
 
 Here “direct” means that the argument does not invoke a general distance theorem of Price or Zou. Earlier local estimates, standard theorems and all newly proposed proofs still require scrutiny. An implication that assumes auxiliary results does not certify them.
 
+The separate [single transition condition](../pin-couplings/support.md) pursues the larger family without the marginal hypothesis of the projection argument. It requires its own review.
+
 ## Reproduce the checks
 
-Run `python3 -I replay-depth.py` from this directory. It executes the seven standard-library scripts in separate processes and compares stdout against the recorded files. Each note links to its own script and output. These finite computations check identities, small cases and parameter inequalities. They cannot establish uniform estimates as the point count grows.
+Run `python3 -I replay-depth.py` from this directory. It executes the nine standard-library scripts in separate processes and compares stdout against the recorded files. Each note links to its own script and output. These finite computations check identities, small cases and parameter inequalities. They cannot establish uniform estimates as the point count grows.

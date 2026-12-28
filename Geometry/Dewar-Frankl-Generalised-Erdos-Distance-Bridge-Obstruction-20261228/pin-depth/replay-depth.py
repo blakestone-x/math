@@ -1,4 +1,4 @@
-"""Run all seven finite checks and compare their output with the tracked files."""
+"""Run all nine finite checks and compare their output with the tracked files."""
 from pathlib import Path
 import subprocess
 import sys
@@ -12,6 +12,8 @@ TOPICS = [
     "block-entropy",
     "profile-cover",
     "unequal-endpoints",
+    "prescribed-root",
+    "typical-pairs",
 ]
 
 

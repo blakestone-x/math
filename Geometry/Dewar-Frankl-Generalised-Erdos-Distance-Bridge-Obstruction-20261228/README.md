@@ -29,11 +29,13 @@ The proposed incidence estimate imposes multiplicity caps only at the intersecti
 
 For the Gaussian square with modulus $Q\le m^{1-\epsilon}$ we propose the sharp pinned estimate on every fixed positive fraction of the permitted sites, under an arbitrary joint residue restriction in each independent block. A sufficiently small tail of $\sum p^{-1/3}$ over split primes per block suffices. In particular each block can have $O(R^\gamma)$ split primes up to $R$ for any fixed $\gamma<1/3$. This improves the earlier $1/6$ threshold per block and $1/4$ threshold for a single joint mask. The proof uses stability in one local field, conditional ranks and a common random shift. The arbitrary planar problem remains open in this work.
 
-## Sharp unequal-endpoint count and dependent grid restrictions · 27 December 2026
+## Prescribed roots, lattice endpoints and dependent restrictions · 27 December 2026
 
-[Unequal endpoints](pin-depth/unequal-endpoints.md) gives a proposed sharp $O(m\log(2m))$ lattice bound with a matching construction and a direct rooted graph argument for $m\le n^{1-\delta}$. [Block entropy](pin-depth/block-entropy.md) gives a growing gain for each bridge on the squares of §7, including an example with every proper local digit projection uniform and matching log energy deficit bounds. [Projection sizes](pin-depth/profile-cover.md) removes the two extra alternatives A and B from the earlier transition-law test.
+[Prescribed roots](pin-depth/prescribed-root.md) and [typical pairs](pin-depth/typical-pairs.md) give proposed matching orders of logarithmic loss for several graph families on subsets of a lattice square. Moving the prescribed vertex on a triangle with a leaf can change that order. The proof separates a prescribed pin from the favorable pin sought in #604.
 
-The [seven notes and reproducible checks](pin-depth/README.md) also cover joint entropy, occasional leading-digit predictions and conditional translation tests for graphs with three bridges. The unrestricted pinned and graph problems remain open in this project.
+[Unequal endpoints](pin-depth/unequal-endpoints.md) sharpens the two-pair lattice estimate to $O(m\log(2m))$ with a matching example. [Block entropy](pin-depth/block-entropy.md) gives a growing gain per bridge on the squares in §7, even with every proper local digit projection uniform. [Projection sizes](pin-depth/profile-cover.md) removes the two extra alternatives A and B from the earlier transition-law test.
+
+The [nine notes and reproducible checks](pin-depth/README.md) also cover joint entropy, occasional leading-digit predictions and conditional translation tests for graphs with three bridges. Unrestricted strong #604 and the universal graph law remain open in this project.
 
 ## Unions of small-doubling sets · 27 December 2026
 
