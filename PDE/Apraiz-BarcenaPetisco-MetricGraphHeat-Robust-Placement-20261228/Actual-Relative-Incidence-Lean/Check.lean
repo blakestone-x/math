@@ -1,0 +1,98 @@
+import RelativeIncidence
+
+#check RelativeIncidence.comp_edge
+#print axioms RelativeIncidence.comp_edge
+#check RelativeIncidence.extend_interior
+#print axioms RelativeIncidence.extend_interior
+#check RelativeIncidence.extend_boundary
+#print axioms RelativeIncidence.extend_boundary
+#check RelativeIncidence.gradient_apply
+#print axioms RelativeIncidence.gradient_apply
+#check RelativeIncidence.kernel_edge
+#print axioms RelativeIncidence.kernel_edge
+#check RelativeIncidence.kernel_constant
+#print axioms RelativeIncidence.kernel_constant
+#check RelativeIncidence.onComponent_comp
+#print axioms RelativeIncidence.onComponent_comp
+#check RelativeIncidence.onComponent_anchored
+#print axioms RelativeIncidence.onComponent_anchored
+#check RelativeIncidence.expand_boundary
+#print axioms RelativeIncidence.expand_boundary
+#check RelativeIncidence.extend_fromFree
+#print axioms RelativeIncidence.extend_fromFree
+#check RelativeIncidence.fromFree_ker
+#print axioms RelativeIncidence.fromFree_ker
+#check RelativeIncidence.sum_indicator
+#print axioms RelativeIncidence.sum_indicator
+#check RelativeIncidence.transpose_is_gradient
+#print axioms RelativeIncidence.transpose_is_gradient
+#check RelativeIncidence.potential_nullity
+#print axioms RelativeIncidence.potential_nullity
+#check RelativeIncidence.incidence_rank_add_free
+#print axioms RelativeIncidence.incidence_rank_add_free
+#check RelativeIncidence.flux_nullity_add_rank
+#print axioms RelativeIncidence.flux_nullity_add_rank
+#check RelativeIncidence.relative_flux_dimension
+#print axioms RelativeIncidence.relative_flux_dimension
+#check RelativeIncidence.comp_eq_of_connected
+#print axioms RelativeIncidence.comp_eq_of_connected
+#check RelativeIncidence.free_none_if_boundary
+#print axioms RelativeIncidence.free_none_if_boundary
+#check RelativeIncidence.free_one_if_no_boundary
+#print axioms RelativeIncidence.free_one_if_no_boundary
+#check RelativeIncidence.connected_flux_boundary
+#print axioms RelativeIncidence.connected_flux_boundary
+#check RelativeIncidence.connected_flux_no_boundary
+#print axioms RelativeIncidence.connected_flux_no_boundary
+#check RelativeIncidence.restricted_col
+#print axioms RelativeIncidence.restricted_col
+#check RelativeIncidence.independent_iff_no_flux
+#print axioms RelativeIncidence.independent_iff_no_flux
+#check RelativeIncidence.independent_card_le
+#print axioms RelativeIncidence.independent_card_le
+#check RelativeIncidence.independent_extension
+#print axioms RelativeIncidence.independent_extension
+#check RelativeIncidence.empty_independent
+#print axioms RelativeIncidence.empty_independent
+#check RelativeIncidence.minimum_deleted
+#print axioms RelativeIncidence.minimum_deleted
+#check RelativeIncidence.independent_component_count
+#print axioms RelativeIncidence.independent_component_count
+#check RelativeIncidence.connected_optimum_flux
+#print axioms RelativeIncidence.connected_optimum_flux
+#check RelativeIncidence.independent_mono
+#print axioms RelativeIncidence.independent_mono
+#check RelativeIncidence.forbidden_feasibility
+#print axioms RelativeIncidence.forbidden_feasibility
+#check RelativeIncidence.maximal_independent_card
+#print axioms RelativeIncidence.maximal_independent_card
+#check RelativeIncidence.minimum_deleted_forbidden
+#print axioms RelativeIncidence.minimum_deleted_forbidden
+#check RelativeIncidence.nonnegative_extension_saved_weight
+#print axioms RelativeIncidence.nonnegative_extension_saved_weight
+#check RelativeIncidence.Trail.sign_ne_zero
+#print axioms RelativeIncidence.Trail.sign_ne_zero
+#check RelativeIncidence.Trail.flux_at
+#print axioms RelativeIncidence.Trail.flux_at
+#check RelativeIncidence.Trail.flux_ne_zero
+#print axioms RelativeIncidence.Trail.flux_ne_zero
+#check RelativeIncidence.Trail.signed_column
+#print axioms RelativeIncidence.Trail.signed_column
+#check RelativeIncidence.telescoping
+#print axioms RelativeIncidence.telescoping
+#check RelativeIncidence.Trail.incidence_flux
+#print axioms RelativeIncidence.Trail.incidence_flux
+#check RelativeIncidence.Trail.cycle_obstruction
+#print axioms RelativeIncidence.Trail.cycle_obstruction
+#check RelativeIncidence.Trail.boundary_path_obstruction
+#print axioms RelativeIncidence.Trail.boundary_path_obstruction
+#check RelativeIncidence.independent_incident_index
+#print axioms RelativeIncidence.independent_incident_index
+#check RelativeIncidence.restricted_hypothesis_necessary
+#print axioms RelativeIncidence.restricted_hypothesis_necessary
+#check RelativeIncidence.rooted_no_flux
+#print axioms RelativeIncidence.rooted_no_flux
+#check RelativeIncidence.rooted_hypothesis
+#print axioms RelativeIncidence.rooted_hypothesis
+#check RelativeIncidence.freeEquiv
+#print axioms RelativeIncidence.freeEquiv
