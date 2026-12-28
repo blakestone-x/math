@@ -2,6 +2,8 @@
 
 ## Selected audited additions · 28 December 2026
 
+- [Algebraic linear spiky-rank lower bounds](Complexity-Theory/Hambardzumyan-Myasnikov-Riazanov-Shirley-Shraibman-SpikyRank-Algebraic-20261228/README.md). Prime radicals meet the linear target in a specified exact symbolic model, not rational/Boolean explicitness or circuit lower bounds. Lokam and Williams prior credited.
+
 - [Continuum Young-shape inverse spectral classification](Random-Matrices/Bisi-Cunden-Hartarsky-Wagner-Continuum-Young-Shapes-20261228/README.md). Exact coefficient moments, normalized diagonal equivalence and compact parameter realization; [unbounded thin-tail extension](Random-Matrices/Bisi-Cunden-Hartarsky-Wagner-Continuum-Young-Shapes-20261228/Unbounded-Local-L1-Global-Stieltjes.md) gives finite-variance convergence, every probability invariant and absolute continuity. Prior Gram graphon theorem credited.
 - [Depth-weighted recursive trees in iid environments](Probability/Kammerer-He-DepthWeighted-Recursive-Tree-Genealogical-Boundary-20261228/IID-Chernoff-Localization.md). Exact Brownian-parabola Chernoff localization and secondary clock law; original He resolutions credited.
 

@@ -2,6 +2,8 @@
 
 ## Selected independently audited mathematical milestones · 28 December 2026
 
+- [Symbolic algebraic spiky rank](Complexity-Theory/Hambardzumyan-Myasnikov-Riazanov-Shirley-Shraibman-SpikyRank-Algebraic-20261228/README.md): linear lower bound, fixed-degree near-half threshold and sparse radical exact half threshold; scoped model only.
+
 - [Continuum Young-matrix shape classification](Random-Matrices/Bisi-Cunden-Hartarsky-Wagner-Continuum-Young-Shapes-20261228/README.md): exact inverse invariant, now [all probability parameters and global Stieltjes law](Random-Matrices/Bisi-Cunden-Hartarsky-Wagner-Continuum-Young-Shapes-20261228/Unbounded-Local-L1-Global-Stieltjes.md) for thin-tail local limits; prior bounded graphon LSD credited.
 - [IID depth environment fluctuations](Probability/Kammerer-He-DepthWeighted-Recursive-Tree-Genealogical-Boundary-20261228/IID-Chernoff-Localization.md): exact cube-root clock correction and two-thirds-power depth-displacement law; new companion, not a new named conjecture count.
 
