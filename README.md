@@ -76,6 +76,8 @@ Can one extra pixel per car length change the odds of recognizing the last car? 
 
 **[Random graph balancedness: exact critical lattice probability](Graph-Theory/Hussain-Hassan-Naqvi-BalancedGraphs-Colorability-Recognition-Clique-Hardness-20261228/Random-Balancedness-Lattice-Profile.md)** · Prior Gao–Pérez-Giménez–Sato already imply core singleton criterion and half-loglog threshold. Distinct O(1) Gaussian/Poisson lattice critical profile and direct proof, dual audits; no first OP3 claim.
 
+**[Long-range harmonic rings: exact microscopic displacement Green–Kubo law](Mathematical-Physics/Andreucci-Lepri-LongRange-Harmonic-Ring-Displacement-GreenKubo-20261228/README.md)** · For the specified shortest-arc current the swap term carries r² and diverges for α≤3; pinned joint threshold α>3,δ>5/2. Explicit odd-ring/current convention, prior nearest-swap thresholds credited; dual audits, no open-reservoir or experiment claim.
+
 ## Start here: selected audited discoveries · 27–28 December 2026
 
 A ranked guide to high-value results across the program. **Lean-checked** means the indicated theorem or component passed the recorded kernel/compiler check. **Internally audited** means independent mathematical reconstruction and source comparison, not external peer review or a claim to worldwide priority. Existing research proposals and conditional results remain separately labeled below.
