@@ -1,5 +1,10 @@
 # Chronological release index
 
+## A stronger odd-versus-even product complexity separation · 28 December
+
+**[Feedback vertex set hard on odd path products of easy planar bases](Graph-Algorithms/Diester-Odd-Strong-Product-FVS-Degree-Five-20261228/README.md)** · Planar degree five, leaf-free recognizable class with base and even products trivial; exact odd product 3ln−α(H). He's 10 December degree-seven Q38 result credited; two independent reconstructions plus cold audits support only this sharper construction.
+
+
 ## Formalized permutation gadget and dynamical spectral arithmetic · 28 December
 
 **[Actual clone-chain projection and inverse lift in Lean](Game-Theory/Benedek-Ordinary-Permutation-Game-Nucleolus-Polynomial-20261228/Lean-CloneChain/README.md)** · Independently compiled 28 local declarations; equivalence of permitted expanded permutations and original permutations, exact complete-owner coalition gate. Weighted objective and hardness proof remain prose.
