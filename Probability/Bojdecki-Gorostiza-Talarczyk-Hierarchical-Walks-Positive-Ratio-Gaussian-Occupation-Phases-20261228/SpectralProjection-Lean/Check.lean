@@ -1,0 +1,56 @@
+import HierarchicalProjection
+
+#check HierarchicalProjection.A_sub
+#print axioms HierarchicalProjection.A_sub
+#check HierarchicalProjection.A_idempotent
+#print axioms HierarchicalProjection.A_idempotent
+#check HierarchicalProjection.A_comm
+#print axioms HierarchicalProjection.A_comm
+#check HierarchicalProjection.E_sub
+#print axioms HierarchicalProjection.E_sub
+#check HierarchicalProjection.A_E_comm
+#print axioms HierarchicalProjection.A_E_comm
+#check HierarchicalProjection.A_absorb
+#print axioms HierarchicalProjection.A_absorb
+#check HierarchicalProjection.E_absorb_le
+#print axioms HierarchicalProjection.E_absorb_le
+#check HierarchicalProjection.E_comm
+#print axioms HierarchicalProjection.E_comm
+#check HierarchicalProjection.E_comp_max
+#print axioms HierarchicalProjection.E_comp_max
+#check HierarchicalProjection.E_D_low
+#print axioms HierarchicalProjection.E_D_low
+#check HierarchicalProjection.E_D_high
+#print axioms HierarchicalProjection.E_D_high
+#check HierarchicalProjection.sphere_identity
+#print axioms HierarchicalProjection.sphere_identity
+#check HierarchicalProjection.sphere_D_before
+#print axioms HierarchicalProjection.sphere_D_before
+#check HierarchicalProjection.sphere_D_at
+#print axioms HierarchicalProjection.sphere_D_at
+#check HierarchicalProjection.sphere_D_after
+#print axioms HierarchicalProjection.sphere_D_after
+#check HierarchicalProjection.update_tail_iff
+#print axioms HierarchicalProjection.update_tail_iff
+#check HierarchicalProjection.E_delta
+#print axioms HierarchicalProjection.E_delta
+#check HierarchicalProjection.E_delta_diagonal
+#print axioms HierarchicalProjection.E_delta_diagonal
+#check HierarchicalProjection.D_delta_diagonal
+#print axioms HierarchicalProjection.D_delta_diagonal
+#check HierarchicalProjection.D_idempotent
+#print axioms HierarchicalProjection.D_idempotent
+#check HierarchicalProjection.D_orthogonal
+#print axioms HierarchicalProjection.D_orthogonal
+#check HierarchicalProjection.gen_eigen
+#print axioms HierarchicalProjection.gen_eigen
+#check HierarchicalProjection.infinite_gen_eigen
+#print axioms HierarchicalProjection.infinite_gen_eigen
+#check HierarchicalProjection.finiteDev_update
+#print axioms HierarchicalProjection.finiteDev_update
+#check HierarchicalProjection.A_finiteDev_congr
+#print axioms HierarchicalProjection.A_finiteDev_congr
+#check HierarchicalProjection.E_finiteDev_congr
+#print axioms HierarchicalProjection.E_finiteDev_congr
+#check HierarchicalProjection.S_finiteDev_congr
+#print axioms HierarchicalProjection.S_finiteDev_congr

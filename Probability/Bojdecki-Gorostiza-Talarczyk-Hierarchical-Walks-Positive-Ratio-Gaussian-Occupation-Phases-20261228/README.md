@@ -101,3 +101,7 @@ At ν=k critical, e.g. choose tails r_j proportional to a^j j^d, so s_j=w_j/λ_j
 ## Equilibrium initial configurations
 
 [Equilibrium-start theorem](Equilibrium-Start.md) resolves source §4.3 and extends to every transient positive-ratio law. Includes critical ν=1 transient random-slope phase, remote-past third moment, low-phase functional and high-phase f.d.d. convergence. Two independent cold reviews passed. No infinite-variance or nontransient equilibrium claim.
+
+## Lean kernel verification
+
+[27 declarations](SpectralProjection-Lean/README.md) verify the actual finite-deviation configuration carrier, coordinate averages, ball and sphere projections, spectral weights and exact finite plus infinite summable-rate generator eigenvalues. Independent replay passed. Classical spectral facts credited; semigroup convergence, equilibrium and stochastic limits remain prose.
