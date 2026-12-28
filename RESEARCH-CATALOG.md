@@ -2,6 +2,8 @@
 
 ## Selected audited additions · 28 December 2026
 
+- [Exact dense random-intersection critical profile](Probability/Brennan-Bresler-Nagaraj-Bresler-Guo-Polyanskiy-RIG-Critical-Window-20261228/README.md). Gaussian likelihood, precise TV and optimal wedge-plus-triangle test; earlier threshold, RGT approximation and spherical critical profile credited.
+
 - [Generic rigidity on bounded-treewidth graphs](Computational-Geometry/Gurjar-Rothmund-Thierauf-BoundedTreewidth-Rigidity-NC-20261228/README.md). [38 checked actual Lean declarations](Computational-Geometry/Gurjar-Rothmund-Thierauf-BoundedTreewidth-Rigidity-NC-20261228/Actual-Rigidity-Moment-Lean/README.md) cover the high-dimensional moment curve and determinant-degree/exterior/span/grid machinery; global NC proof remains prose.
 
 - [Affine-family hitting: two negative answers](Computational-Geometry/Cardinal-Goaoc-Wajsbrot-Affine-Polyhedron-Hitting-20261228/README.md) and [one-parameter algorithm repair](Computational-Geometry/Cardinal-Goaoc-Wajsbrot-Affine-Polyhedron-Hitting-20261228/Unbounded-One-Parameter-Algorithm.md). Nonattainment counterexample, W[1] lower bound with ambient and parameter dimension two, and exact open/closed frontier algorithm for arbitrary unbounded polyhedra.
