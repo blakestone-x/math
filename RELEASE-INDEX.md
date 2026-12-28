@@ -1,5 +1,9 @@
 # Chronological release index
 
+## December 28 — Full moving-parameter giant-component conjecture
+
+**[Growing random graphs: full strict above-window multiplicative giant law](Probability/Jorritsma-Maillard-Morters-GrowingGraph-Sharp-BarelySupercritical-Rate-20261228/README.md)** · Complete internally audited proof of **Jorritsma–Maillard–Mörters Conjecture 2.6** (arXiv:2512.18937v1): |L_n|/(n exp(−π/(2κ_n)))→D_γ>0 whenever β_n→β_c and liminf κ_n log n>π. D_γ is characterized by a unique critical ODE front; second-largest is o_P(nθ), and susceptibility χ_n/(nθ²)→1. Three cold mathematical audits; earlier Leifhelm thesis inaccessible, priority provisional. Boundary window remains open; full stochastic proof is prose.
+
 ## December 28 — Exact hierarchical transport cumulants
 
 **[Hierarchical mirror model: exact actual third and fourth cumulants](Mathematical-Physics/Lefevere-Tasaki-Madrid-Hierarchical-Lorentz-Mirror-CLT-and-Marginal-Scaling-20261228/Third-Fourth-Cumulants.md)** · κ₃/μ→4/15, κ₄/μ→−8/105 for all higher-dimensional even seeds and marginal large seeds, rigorous source-predicted derivative limits. Auxiliary fifth contraction; joint LT/LM predictions credited, two audits.
@@ -26,11 +30,11 @@
 
 ## December 28 — Balanced graphs and critical ODE prefactor
 
-**[Balanced graphs: coloring hardness near 10/3 and full clique inapproximability](Graph-Theory/Hussain-Hassan-Naqvi-BalancedGraphs-Colorability-Recognition-Clique-Hardness-20261228/README.md)** · Source OP1/2/4, sharp off-endpoint density frontier, one-flow strict recognition (prior-derived), N^(1−ε) clique hardness via linear regular double. Dual audits. [Sequential JMM exact BKT prefactor](Probability/Jorritsma-Maillard-Morters-GrowingGraph-Sharp-BarelySupercritical-Rate-20261228/Sequential-BKT-Prefactor.md) via critical ODE, not finite-n transfer; Leifhelm thesis priority unresolved.
+**[Balanced graphs: coloring hardness near 10/3 and full clique inapproximability](Graph-Theory/Hussain-Hassan-Naqvi-BalancedGraphs-Colorability-Recognition-Clique-Hardness-20261228/README.md)** · Source OP1/2/4, sharp off-endpoint density frontier, one-flow strict recognition (prior-derived), N^(1−ε) clique hardness via linear regular double. Dual audits. [Sequential JMM exact BKT prefactor](Probability/Jorritsma-Maillard-Morters-GrowingGraph-Sharp-BarelySupercritical-Rate-20261228/Sequential-BKT-Prefactor.md) via critical ODE; full finite-n transfer now proved in the later release; Leifhelm thesis priority unresolved.
 
 ## December 28 — Sharp growing-graph transition and coherent Cesàro formalization
 
-**[Growing random graphs: sharp simultaneous barely-supercritical rate](Probability/Jorritsma-Maillard-Morters-GrowingGraph-Sharp-BarelySupercritical-Rate-20261228/README.md)** · κ_n log(n/|L_n|)→π/2 throughout the strict above-window regime, full Remark2.11 susceptibility divergence, exact exponent part of Conj2.6; multiplicative constant and boundary open. Dual audits. [31 actual coherent Cesàro Lean declarations](Mathematical-Physics/Qing-Chen-Zhang-FreeFermion-MobilityEdge-CutSpectralMass-and-Generic-GAA-Volume-Law-20261228/ResonantOrbit-Lean/README.md) extend the resonant quantum finite core (full physical/entropy bridges prose).
+**[Growing random graphs: sharp simultaneous barely-supercritical rate](Probability/Jorritsma-Maillard-Morters-GrowingGraph-Sharp-BarelySupercritical-Rate-20261228/README.md)** · κ_n log(n/|L_n|)→π/2 throughout the strict above-window regime, full Remark2.11 susceptibility divergence, exact exponent part of Conj2.6; multiplicative constant was then open and is established in the full proof above; boundary still open. Dual audits. [31 actual coherent Cesàro Lean declarations](Mathematical-Physics/Qing-Chen-Zhang-FreeFermion-MobilityEdge-CutSpectralMass-and-Generic-GAA-Volume-Law-20261228/ResonantOrbit-Lean/README.md) extend the resonant quantum finite core (full physical/entropy bridges prose).
 
 ## December 28 — Non-Euclidean exact clustering
 
