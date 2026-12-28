@@ -10,6 +10,8 @@ For rank three the [cyclic argument](Variance/cyclic.tex) with [affine persisten
 
 **28 December 2026** · [Sharp matrix targets and ambient dimension](Variance/Ranges/paper.pdf). For $m\ge3$ complex Hermitian tests and $d\ge2$, the proposed exact rank guaranteeing a scalar star center for arbitrary $d$-column matrix targets is $\min(md,(m+1)d-\lceil(m+1)/2\rceil)$. The least size guaranteeing a nonempty star-shaped scalar range in every larger or equal size is asymptotic to $(m^2-1)d$ uniformly in $m$. [Robust diagonal lower examples](Variance/Ranges/size.tex) · [Matrix proof](Variance/Ranges/matrix-sharp.tex) · [Sign correction and reviews](Variance/Ranges/reviews/README.md) · [Remaining two-test gap](Variance/Ranges/HANDOFF.md)
 
+**28 December 2026** · For [two complex tests](Variance/Ranges/two.tex) the scalar rank needed as a center for matrix endpoints is now either $2d-1$ or $2d$. The lower example excludes the entire open segment and has a [Lean proof in quadratic-form coordinates](Variance/Ranges/formal/README.md). The lower value suffices for commuting pairs supported on two lines through the center. [Determinant criterion at the remaining rank](Variance/Ranges/determinant.tex) · [Independent review](Variance/Ranges/reviews/an-det.md)
+
 The [scalar compression manuscript](Variance/paper.pdf) now includes a sharp [one-coordinate extension theorem](Variance/tensor.tex) for repeated, possibly noncommuting blocks in every rank, with arbitrary couplings. The general Weaver conjecture remains open.
 
 ## Why this problem

@@ -63,3 +63,41 @@ if __name__ == '__main__':
     for pair in [(3, 2), (3, 3), (4, 2), (5, 4), (7, 5), (8, 3), (9, 3)]:
         verify_matrix(*pair)
     verify_cone()
+
+
+def determinant_tests():
+    p, q, r, s = symbols("p q r s", real=True)
+    V = Matrix([[p, r], [q, s]])
+    T, S = [u*u.T for u in (V[:, 0], V[:, 1])]
+    a = T[:, 0] + S[:, 1]
+    form = a*a.T - a[0]*T - a[1]*S
+    core = Matrix([[-r*s, p*s], [p*s, -p*q]])
+    assert (form - V*core*V.T).applyfunc(expand) == zeros(2)
+    assert expand(core.det() + p*s*V.det()) == 0
+    for sign in (-1, 1):
+        example = form.subs({p: 1, s: 1, q: sign*2, r: sign*2})
+        assert (-sign*example).is_positive_definite
+    # Test the transverse derivative at zero with a non-normal Jordan block.
+    for d in (2, 3, 4):
+        e = eye(d)
+        U = e[:, :2]
+        direction = -U[:, 1] - I*U[:, 0]
+        N = I*e + direction*(e[0, :] - I*e[1, :])
+        # Use u_1=e_1 and u_2=e_0 in zero-based coordinates here.
+        assert N*U[:, 0] == -U[:, 1]
+        assert (N-I*e)**2 == zeros(d)
+        columns = []
+        for j in range(d):
+            for k in range(d):
+                for phase in (1, I):
+                    X = phase*e[:, j]*e[k, :]
+                    result = (X+X.H).col_join(N*X+(N*X).H)
+                    raw = result.reshape(2*d*d, 1)
+                    re, im = raw.as_real_imag()
+                    columns.append(re.col_join(im))
+        assert Matrix.hstack(*columns).rank() == 2*d*d
+    print("determinant sign factorization and transverse derivatives OK")
+
+
+if __name__ == '__main__':
+    determinant_tests()
