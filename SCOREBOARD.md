@@ -12,6 +12,8 @@
 
 - [Exact near-cutoff conductance classification](Graph-Theory/Bassan-Simon-Skerman-Spiro-Exact-Conductance-Spectrum-Near-Five-Ninths-20261228/README.md): eleven templates, five arithmetic families, unique eventual extremizer. Two mathematical audits and independent 2,568-case exact supplemental checker; finite-small spectrum open. [Four-page manuscript](Graph-Theory/Bassan-Simon-Skerman-Spiro-Exact-Conductance-Spectrum-Near-Five-Ninths-20261228/Conductance.pdf). [Lean finite core and arithmetic](Graph-Theory/Bassan-Simon-Skerman-Spiro-Exact-Conductance-Spectrum-Near-Five-Ninths-20261228/Lean/README.md): 47 kernel-checked theorem statements; source stability and general graph reduction remain prose.
 
+- [Funk weighted envelope and eventual Conj10.2 regime](Geometry/Faifman-Vernicos-Walsh-Funk-Flag-Envelope-Eventual-Ratio-20261228/README.md) · [companion](Geometry/Faifman-Vernicos-Walsh-Funk-Flag-Envelope-Eventual-Ratio-20261228/Eventual-Monotonicity.md): finite-radius upper flag inequality; uniform finite critical points/positive eventual derivative, not full monotone ratio.
+
 - [Eide–Prałat sparse general-position density](Graph-Theory/Eide-Pralat-Sparse-General-Position-Leaf-Law-Core-Certificate-20261228/README.md): exact bounded-mean and giant/fractional laws; prior He ordinary logarithmic exponent, no first solve claim.
 
 - [Gabriel star and EMST DFS entropy companion](Computational-Geometry/Antic-Fiala-Gabriel-Stars-DFS-Entropy-20261228/README.md): exact star result and general bounds, not unrestricted source Q3.

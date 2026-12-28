@@ -12,6 +12,8 @@
 
 - [Exact graph conductance spectrum near 5/9](Graph-Theory/Bassan-Simon-Skerman-Spiro-Exact-Conductance-Spectrum-Near-Five-Ninths-20261228/README.md). Complete all-large nonstar templates, five arithmetic sequences and unique eventual extremizer, answering the infinite near-cutoff portion of Bassan–Simon–Skerman–Spiro Q1.1. Underlying source stability and previously resolved higher gaps credited. [Four-page manuscript](Graph-Theory/Bassan-Simon-Skerman-Spiro-Exact-Conductance-Spectrum-Near-Five-Ninths-20261228/Conductance.pdf). [Lean finite core and arithmetic](Graph-Theory/Bassan-Simon-Skerman-Spiro-Exact-Conductance-Spectrum-Near-Five-Ninths-20261228/Lean/README.md): 47 kernel-checked theorem statements; source stability and general graph reduction remain prose.
 
+- [Funk flag envelope and eventual ratio monotonicity](Geometry/Faifman-Vernicos-Walsh-Funk-Flag-Envelope-Eventual-Ratio-20261228/README.md) · [tame ratio theorem](Geometry/Faifman-Vernicos-Walsh-Funk-Flag-Envelope-Eventual-Ratio-20261228/Eventual-Monotonicity.md). Sharp upper weighted envelope, equality transfer and eventual derivative sign in all globally subanalytic symmetric bodies. Earlier endpoint/lower theorem credited.
+
 - [Sparse general-position exact leaf law and fractional core mechanism](Graph-Theory/Eide-Pralat-Sparse-General-Position-Leaf-Law-Core-Certificate-20261228/README.md). Bounded mean exact constants, giant, all subpolynomial density law, random regular fractional upper. He WRS-P004180 exact ordinary exponent fully credited.
 
 - [Exact Gabriel star and tree proximity bounds](Computational-Geometry/Antic-Fiala-Gabriel-Stars-DFS-Entropy-20261228/README.md). Exact all stars; general leaf bound; sharp algorithm-specific DFS entropy coefficient, not general optimum.
