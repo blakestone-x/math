@@ -9,3 +9,8 @@ The [2017 problem](https://arxiv.org/html/1510.04073v4#S7) asks for lattice coun
 [Full proof](proof.md) · [Two independent mathematical audits and prior comparison](audit.md) · [Exact fixed-dimensional computation (Problem 7.1)](../Kabluchko-Vysotsky-Zaporozhets-Problem7-1-Exact-Lattice-Walk-Bridge-Absorption-20261228/README.md)
 
 The proof uses Kabluchko's 2026 rank representation, the exact bridge version derived in our companion, classical cycle count and hypergeometric concentration. The rare rank-defect analysis is essential in the upper branch. No external peer review or confirmed priority.
+
+
+## Standalone manuscript
+
+[Eight-page PDF](manuscript.pdf) · [LaTeX](manuscript.tex). SHA-256 PDF `5d3729e736573878f33eb0c8fbe568faf7f20681070e95d644e5bf29b171fd96`, TeX `4523f1694ae7c2903ee4a4551796caa08b670def1080f2383630e054eba2bc12`.

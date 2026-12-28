@@ -1,0 +1,270 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\Int}{\operatorname{int}}
+\title{High-dimensional lattice walk and bridge convex-hull absorption:\\ critical limits, sharp lower deviations, and the upper-regime lattice obstruction}
+\author{Blake Stone}
+\date{December 28, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Problem 7.2 of Kabluchko, Vysotsky and Zaporozhets asks for lattice counterparts of their high-dimensional convex-hull absorption limit theorems. We establish the same Gaussian critical window for simple symmetric nearest-neighbor random walks and return-conditioned bridges, as well as asymptotic equivalence to the exact general-position probabilities on the absorption-likely side of the transition, including its sharp prefactor. On the other side, closed-hull absorption is instead asymptotic to \(1/(2d)\) for walks and \(3/(2d)\) for bridges, rather than the general-position power of the number of steps. This sharp lattice obstruction arises from duplicate singleton-cycle coordinate directions and vanishing length-two cycle sums. The proof combines Kabluchko's recent permutation-cycle rank identity with quantitative rank control, including a conditioned-multiset argument for bridges and exponential tilting of cycle counts for rare nonabsorption.
+\end{abstract}
+\section{Problem and statements}
+Let \(X_1,\ldots,X_n\) be iid uniform on \(\{\pm e_i:1\le i\le d\}\), and \(S_j=\sum_{i\le j}X_i\). In the walk model test the hull of \(S_1,\ldots,S_n\). In the bridge model take even \(n\), condition on \(S_n=0\), and test the hull of \(S_1,\ldots,S_{n-1}\). In either model let \(p\) denote the probability that zero is outside the closed hull, and \(q\) the probability that it is outside its ambient interior.
+
+Kabluchko--Vysotsky--Zaporozhets \cite{KVZ} give exact general-position absorption probabilities and sharp high-dimensional limits. Their Problem 7.2 asks for lattice analogues of Theorems 5.2 and 5.5, describing the critical window and two large-deviation regimes. The earlier work of Eldan \cite{Eldan} and Tikhomirov--Youssef \cite{TY} gives exponential-scale threshold bounds, but not these sharp lattice limits. The recent identity of Kabluchko \cite{K} gives an opportunity to access the lattice degeneracies themselves, rather than remove them by a continuous perturbation.
+
+Let \(M\) be the count of independently retained cycles (each retained with probability \(1/2\)) of a uniform permutation of \([n]\) in the walk case, and the count of all cycles in the bridge case. Put \(K=M\) for walk and \(K=M-1\) for bridge, and let
+\[
+g_{n,d}=2\PP(K\le d-1,\ K\equiv d-1\pmod2).
+\]
+This is the corresponding exact general-position nonabsorption probability. Throughout, \(u=1/2\) for walks, \(u=1\) for bridges.
+
+\begin{theorem}\label{thm:phase}
+As \(n\to\infty\) (along even \(n\) for bridges), the following hold.
+\begin{enumerate}
+\item If \(d=u\log n+a\sqrt{u\log n}+o(\sqrt{\log n})\) for some \(a\in\R\), then
+\[
+p,q\longrightarrow\Phi(a).
+\]
+\item If \(d=u x_n\log n\), \(x_n\to x\in(0,1)\), then \(p\sim q\sim g_{n,d}\). More precisely, with \(I(x)=x\log x-x+1\),
+\[
+p\sim q\sim
+\frac{n^{-uI(x_n)}}{\sqrt{2\pi ux\log n}\,\Gamma(\theta(x))}C(x),
+\]
+where
+\[
+\begin{array}{c|cc}
+&\theta(x)&C(x)\\\hline
+\text{walk}&(1+x)/2&2x/(1-x^2)\\
+\text{bridge}&x&2/(1-x^2).
+\end{array}
+\]
+\item If \(d=u x_n\log n\), \(x_n\to x>1\), then for closed-hull absorption
+\[
+1-p\sim
+\begin{cases}
+1/(2d),&\text{walk},\\
+3/(2d),&\text{bridge}.
+\end{cases}
+\]
+\end{enumerate}
+\end{theorem}
+
+Thus the literal upper-branch general-position power law cannot transfer to closed lattice hulls; the theorem gives its sharp replacement. Indeed already \(\PP(S_2=0)=1/(2d)\) is a direct obstruction; for bridges, \(\PP(S_2=0\mid S_n=0)=\PP(S_2=0)\PP(S_{n-2}=0)/\PP(S_n=0)\ge 1/(2d)\), by the contraction of convolution on \(\ell^2\) for even-time return probabilities. The proof below identifies the leading constants. We do not assert a sharp upper-branch interior-absorption asymptotic, nor results outside the stated logarithmic dimension regimes. The lower prefactor is derived directly from the exact parity sum rather than assumed from a printed large-deviation formula.
+
+\section{Cycle ranks and the bridge law}
+Let \(R\) be the dimension of the span of the retained cycle sums in the walk model, and of all cycle sums in the bridge model. Let \(W\) denote the span of the individual increments. Kabluchko's Proposition 3.4 \cite{K} gives
+\begin{equation}
+p=\E(-1)^{K-R},\qquad
+q=1-(-1)^d\E[(-1)^R\mathbf1_{W=\R^d}]
+\label{eq:rank}
+\end{equation}
+in the walk case. The companion paper \cite{companion} gives the same formulas conditional on return for the bridge, using the type-A reflection chamber count in \cite[Corollary 2.10]{K}. Briefly, on return the increments are exchangeable and their linear map \(Ae_i=X_i\) satisfies \(A\mathbf1=0\). Type A acts on \(E=\mathbf1^\perp\); the fixed space of a permutation with \(M\) cycles has dimension \(M-1\) in \(E\), and its image under \(A\) is the span of those cycle sums. Thus the dimension of its intersection with \(\ker A\cap E\) is \(M-1-R\). The type-A closed-chamber counting sign is \((-1)^{M-1-R}\); the open-chamber sign on full increment rank has the additional factor \((-1)^{n-1-d}\det(\pi|_E)\), giving the second formula of \eqref{eq:rank}.
+
+Reveal the retained cycles in increasing size in the walk model. In the bridge model reveal all cycles in increasing size except a largest cycle, which is reserved, as its sum is minus the sum of all others and does not affect the final rank. Break ties by any fixed rule independent of increments. There are exactly \(K\) revealed sums.
+
+Let
+\[
+\mathcal B=\{R<\min(K,d)\}.
+\]
+If rank is replaced by \(R^*=\min(K,d)\) and the full-span indicator by one in \eqref{eq:rank}, both expressions equal \(g_{n,d}\), because \(\E(-1)^K=0\) (the cycle generating functions give this immediately for walks with \(n\ge1\) and bridges with \(n\ge2\)). Therefore
+\begin{equation}
+|p-g_{n,d}|\le2\PP(\mathcal B),\qquad
+|q-g_{n,d}|\le2\PP(\mathcal B)+\PP(W\ne\R^d).
+\label{eq:compare}
+\end{equation}
+Rank deficiency of raw increments means some coordinate axis was never used. Its probability is at most \(d(1-1/d)^n\) for the walk; for the bridge divide this by the return probability. For even \(n\), Cauchy--Schwarz gives
+\[
+\PP(S_n=0)=\sum_x\PP(S_{n/2}=x)^2\ge(n+1)^{-d}.
+\]
+Consequently the deficient-span probability is negligible faster than every fixed inverse power of \(n\) in all the regimes considered.
+
+Let \(F\) count failures of rank increase while the preceding rank is strictly less than \(d\) (do not count further failures once rank reaches \(d\)). On \(\mathcal B\), rank never reaches \(d\), and
+\begin{equation}
+F=K-R\ge\max(K-d+1,1).
+\label{eq:failcount}
+\end{equation}
+If \(K\le d\), then \(F=K-R\) whether or not rank deficiency occurs.
+
+\section{Conditioning on the complete bridge multiset}
+All the regimes have \(d\asymp\log n\). In the bridge, condition on the total multiplicities of the \(2d\) signed step types; given these counts, the order of the increments is uniform over their permutations. With overwhelming probability every signed-step multiplicity differs from \(n/(2d)\) by at most relative error \(\epsilon=d^{-3}\). Under unconditioned iid increments, Chernoff bounds give the complement probability at most
+\(4d\exp(-c n\epsilon^2/d)\). Dividing by the return lower bound \((n+1)^{-d}\) shows the same exceptional event under bridge conditioning has probability at most \(\exp(-n/\mathrm{polylog}(n))\), for all sufficiently large \(n\). Constants in this and subsequent bounds can depend on a fixed interval bounding \(d/\log n\) but not on individual cycle sizes.
+
+Fix the permutation with \(M\le C_1d\), where \(C_1\) is fixed. Its largest cycle has size at least \(n/(C_1d)\). Its ordered cycle blocks induce a deterministic ordering of the increment positions independent of the increments. Before any nonlast cycle, the remaining pool size \(N_0\) is at least the largest-cycle size, and the next cycle size \(k\le N_0/2\), since the reserved cycle has size at least \(k\).
+
+Given the total balanced counts, every suffix of size \(N_0\ge n/(C_1d)\) has hypergeometric signed-type counts with expectations comparable to \(N_0/d\). The sampling-without-replacement concentration bound \cite{Hoeffding} implies the probability those counts leave fixed constant-factor bounds is at most \(4d\exp(-cN_0/d^2)\). Union over all suffix lengths and over the initial imbalance shows that, except with probability \(\exp(-n/\mathrm{polylog}(n))\), every such remaining pool has between \(cN_0/d\) and \(CN_0/d\) members of each signed type. Call this the good-pool event. The estimate is uniform over the fixed permutation on \(M\le C_1d\) and survives arbitrary tilting of permutation counts, since the permutation is independent of the bridge increments.
+
+We use the good pre-pool property as a condition on the already revealed counts, not on future samples. Given such a pool, the selected cycle is a uniform draw without replacement. Even after revealing all but the last one, two or three of its \(k\) steps, the remaining pool has size at least \(N_0/2\) and each signed type has conditional probability at most \(C'/d\). In the unconditioned walk the revealed cycles have independent iid increments, so these step-probability bounds hold without any pool restriction.
+
+\section{Conditional rank-failure bounds}
+Let \(U\) be the preceding span with rank \(r<d\). Testing whether a cycle sum belongs to \(U\) reduces, after exposing some of its increments, to an affine-flat membership test for the remaining sum.
+
+\begin{lemma}\label{lem:basic}
+Given the good pre-pool condition for a bridge (unconditionally for a walk), the conditional probability of rank failure in a length-\(k\) cycle has the bounds
+\[
+\PP(\text{failure}\mid\text{past})\le C(r+1)/d,
+\qquad
+\PP(\text{failure}\mid\text{past})\le C\sqrt{d/k}\quad(k\gg d).
+\]
+\end{lemma}
+\begin{proof}
+For the first bound, expose all but the last step. Any affine \(r\)-flat lies in a linear space of dimension at most \(r+1\), hence contains at most \(2(r+1)\) signed coordinate vectors. Each next type has probability at most \(C/d\).
+
+For the second, choose a nonzero normal to \(U\) and an axis \(i\) with nonzero coefficient in this normal. In the walk, the number of selected steps along this axis has binomial mean \(k/d\); Chebyshev bounds the probability of fewer than \(k/(2d)\) such steps by \(4d/k\). Given the other steps, the selected signs are independent fair signs with maximum sum atom \(C/\sqrt{k/d}\). A normal equality fixes at most one signed-sum atom.
+
+In the bridge, the good pool has axis-\(i\) population \(L_i\asymp N_0/d\), with both signs in constant proportions. The selected count \(K_i\) is hypergeometric with mean at least \(ck/d\), and the complementary count \(J_i=L_i-K_i\) has mean at least \(cN_0/d\), since \(k\le N_0/2\). Their variances are at most their means. Chebyshev bounds by \(Cd/k\) the probability either count is less than \(c'k/d\). Condition on selected non-axis steps and on \(K_i\). The selected positive-axis count is hypergeometric within that axis population, so its maximal atom is at most \(C\sqrt{L_i/(K_iJ_i)}\le C'\sqrt{d/k}\). For the atom bound, the hypergeometric mode differs by \(O(1)\) from its mean. If both sample and complement sizes are large, Stirling's formula at that mode gives the stated bound (the entropy factor is at most one by concavity); if one is bounded, enlarge the constant to obtain the trivial bound. The mode and unimodality follow by the ratio of consecutive probabilities. Again the normal equality fixes at most one atom. This proves the lemma.
+\end{proof}
+
+We also need a sharper estimate for small ranks.
+\begin{lemma}\label{lem:sharp}
+Under the same conditional assumptions, if \(k\ge3\), the rank-failure probability is at most
+\[
+C\left(\frac{r+1}{d^2}+\frac{r^2+r^3}{d^3}\right).
+\]
+For a length-two cycle, the probability of a failure with nonzero sum is at most \(C(r+r^2)/d^2\). For length-one cycles exposed before any others, failure means a duplicated coordinate axis.
+\end{lemma}
+\begin{proof}
+Choose \(d-r\) coordinate vectors whose images form a basis in \(\R^d/U\), and call the remaining \(r\) coordinate axes exceptional. For \(k\ge3\), expose all but the last three steps. Count ordered signed triples with a prescribed image sum in the quotient. Three basis steps have at most \(Cd\) possibilities: either the target determines a bounded list without cancellation, or an opposite cancelling pair can occur on any basis axis. With one exceptional step the bound is \(Crd\), because the remaining two basis steps have at most \(Cd\) possibilities for each exceptional step. With two exceptional steps the bound is \(Cr^2\), and with three it is \(Cr^3\). Each type triple has conditional probability at most \((C/d)^3\), even without replacement. This gives the first bound.
+
+For two steps with nonzero sum lying in \(U\), two basis steps cannot have zero image unless they are opposite on the same axis, giving actual sum zero. If one step is exceptional, there are at most \(Cr\) pairs with image zero; if both, at most \(Cr^2\). The final statement follows because previous singleton sums span their coordinate axes.
+\end{proof}
+
+\section{Cycle count estimates and the critical window}
+Let \(L=d^8\) and call a cycle short if its length is at most \(L\). Let \(K_s\) be the number of revealed short cycles.
+
+For \(x>0\) define the permutation tilt with weight \(x^M/\E x^M\). By the ordinary cycle-index formula,
+\[
+Z_n(x):=\E x^M=\frac{(\theta(x))_n}{n!},\qquad
+\theta(x)=
+\begin{cases}(1+x)/2&\text{walk},\\ x&\text{bridge}.\end{cases}
+\]
+Here \((\theta)_n=\theta(\theta+1)\cdots(\theta+n-1)\). Under the tilted law, additional weight \(e^{aM}\) has expectation \(Z_n(xe^a)/Z_n(x)=O(n^{\theta(xe^a)-\theta(x)})\) for fixed \(a\) and \(x\) bounded in a compact positive interval. Thus \(M>C_1 d\) tails, even weighted by a fixed exponential of \(M\), are negligible to any prescribed inverse power of \(n\) by choosing \(C_1\) large.
+
+For short counts, extra weight \(e^{\lambda K_s}\) can be bounded by counting every short eligible cycle, even a reserved one. Its expectation under tilt is
+\[
+\frac{[z^n](1-z)^{-\theta}
+\exp\left(c\sum_{j\le L}z^j/j\right)}
+{[z^n](1-z)^{-\theta}},
+\]
+where \(c=(x/2)(e^\lambda-1)\) for walks and \(c=x(e^\lambda-1)\) for bridges. For \(\lambda>0\), the second factor has nonnegative coefficients \(a_j\). The ratio of coefficients of \((1-z)^{-\theta}\) at indices \(n-j,n\) is bounded by a constant for \(j\le n/2\), by the gamma-ratio estimate, and by a polynomial in \(n\) for all \(j\le n\). Moreover evaluating the second factor at \(e^{1/L}\) bounds the coefficient tail \(\sum_{j>n/2}a_j\) by \(e^{-n/(2L)}L^{C}\). It follows that
+\begin{equation}
+\E_x e^{\lambda K_s}\le C d^{C}
+\label{eq:shortMGF}
+\end{equation}
+for fixed \(\lambda,x\) in the specified range. Consequently expectations of any fixed exponential in \(K_s\), restricted to \(K_s>C_2\log d\), can be made negligible to any prescribed inverse power of \(d\) by choosing \(C_2\) large.
+
+Use first the original permutation law \(x=1\), and restrict to \(M\le C_1d\), \(K_s\le C_2\log d\). For bridge also restrict to good pools; all three exceptional events have vanishing probability. Summing Lemma \ref{lem:basic} over short cycles (preceding rank at most \(K_s\)) and long cycles gives
+\[
+\PP(\mathcal B)\le o(1)+
+C\frac{\log^2d}{d}+C d\sqrt{d/L}=o(1).
+\]
+For the bridge this uses failure probabilities masked by the good pre-pool condition, so no future conditioning is implicit. By \eqref{eq:compare}, the lattice probabilities differ from \(g_{n,d}\) by \(o(1)\). The general-position CLT of \cite[Theorem 5.2]{KVZ} gives the first claim of Theorem \ref{thm:phase}.
+
+\section{Sharp lower deviations}
+Suppose \(d=u x_n\log n\), \(x_n\to x\in(0,1)\) and now tilt by \(x_n\), abbreviated \(x'\). Put \(b=-\log x'>0\). On \(\mathcal B\), \eqref{eq:failcount} implies \((x')^{d-M}\le(x')^{-F}\) for both models (for bridges use \(K=M-1\)). Also \(F\ge1\). Thus
+\begin{equation}
+\PP(\mathcal B)\le
+\frac{Z_n(x')(x')^{-d}}{1-x'}\,
+\E_{x'}[e^{bF}-1].
+\label{eq:tilt}
+\end{equation}
+
+We bound the failure moment. For the bridge, use a masked count \(\widetilde F\) of failures only with a good pre-pool, and while rank is less than \(d\); this equals \(F\) on the good-pool event. For the walk use \(\widetilde F=F\). Given permutation and (for bridges) initial total counts, iterate conditional Bernoulli moment factors using Lemma \ref{lem:basic}. No independence of failures is needed. We obtain
+\[
+\E_{x'}[e^{b\widetilde F}-1\mid\pi,\text{counts}]
+\le
+\exp\left(C_b\left[\min\{K_s(K_s+1)/d,K_s\}
++M\sqrt{d/L}\right]\right)-1.
+\]
+On \(M\le C_1d\), \(K_s\le C_2\log d\), this is \(O(\log^2d/d)\). For larger \(K_s\) with the same bound on \(M\), apply \eqref{eq:shortMGF} to the crude exponential in \(K_s\) and choose \(C_2\) large. For larger \(M\), the crude \(e^{bF}\le e^{bM}\) and the exponentially weighted count tail suffice. For bridges, on the exceptional pool event with \(M\le C_1d\) use the same crude bound and the previously proved exceptional probability, which is much smaller than any inverse power of \(n\). These estimates imply
+\[
+\E_{x'}(e^{bF}-1)=O(\log^2 d/d)=o(d^{-1/2}).
+\]
+It follows from \eqref{eq:tilt} that
+\[
+\PP(\mathcal B)=o\bigl(Z_n(x')(x')^{-d}/\sqrt d\bigr).
+\]
+
+To evaluate \(g_{n,d}\) and its order, under tilt \(x'\) the cycle count \(M\) is a sum of independent Bernoulli variables with success probabilities \(x'/(2j-1+x')\) for walks and \(x'/(j-1+x')\) for bridges, \(1\le j\le n\). Its mean and variance are both \(u x'\log n+O(1)=d+O(1)\). The elementary local CLT yields, for every fixed integer \(k\),
+\[
+\PP_{x'}(M=d-k)\sim(2\pi d)^{-1/2},\qquad
+\sup_m \PP_{x'}(M=m)\le C/\sqrt d.
+\]
+For completeness this follows by Fourier inversion: the centered characteristic function rescaled by \(\sqrt d\) converges to \(e^{-t^2/2}\), by Taylor expansion and sum of third centered absolute moments \(O(d)\); the product magnitude is bounded by \(\exp(-cd\sin^2(t/2))\) on \([-\pi,\pi]\), giving domination on the scaled interval.
+
+Undoing tilt,
+\[
+\PP(M=d-k)=Z_n(x')(x')^{-d}(x')^k\PP_{x'}(M=d-k).
+\]
+The parity sum defining \(g_{n,d}\) uses \(k=1,3,5,\ldots\) for walks and \(k=0,2,4,\ldots\) for bridges. The uniform local bound and geometric factors give dominated convergence; thus
+\[
+g_{n,d}\sim\frac{Z_n(x')(x')^{-d}}{\sqrt{2\pi d}}
+\begin{cases}
+2x/(1-x^2)&\text{walk},\\
+2/(1-x^2)&\text{bridge}.
+\end{cases}
+\]
+This calculation uses the exact parity sum and not a presumed prefactor. The gamma ratio \(Z_n(x')\sim n^{u(x'-1)}/\Gamma(\theta(x))\), together with \(d=u x'\log n\), gives the exponent and prefactor in the theorem. By \eqref{eq:compare} and the negligible rank-deficient raw-span probability, it also proves \(p\sim q\sim g_{n,d}\).
+
+\section{Sharp upper-regime closed-hull absorption}
+Assume \(d=u x_n\log n\), \(x_n\to x>1\). A Chernoff bound from \(Z_n\) gives \(\PP(K>d)\le n^{-c+o(1)}=o(1/d)\) for some \(c>0\). On its complement \(K-R=F\); by \eqref{eq:rank},
+\begin{equation}
+1-p=2\PP(F\text{ odd})+o(1/d).
+\label{eq:parity}
+\end{equation}
+
+Choose \(C_1,C_2\) so that the count exceptions in Section 5 have probabilities \(o(1/d)\), and use the good-pool control for bridges. By Lemma \ref{lem:sharp}, the total probability of some rank failure from a short cycle of length at least three, or from a length-two cycle with nonzero sum, is
+\[
+O\left(\frac{\log^3d}{d^2}+\frac{\log^4d}{d^3}\right)=o(1/d).
+\]
+Here preceding rank during short cycles is at most \(C_2\log d\). By Lemma \ref{lem:basic}, long failure probability is \(O(d\sqrt{d/L})=o(1/d)\). On the complement of these events and \(K>d\), every rank failure is exactly a duplicated singleton coordinate or a zero length-two cycle sum.
+
+Let \(K_1,K_2\) be the numbers of eligible singleton and length-two cycles in the permutation (with retention for walks). The largest bridge cycle has size greater than two except on \(M\ge n/2\), already negligible. Let \(D_0\) count unordered singleton pairs sharing an axis, plus zero length-two cycle sums. Under the iid reference law, conditioning on \(K_1,K_2\),
+\[
+\E(D_0\mid K_1,K_2)=\frac{\binom{K_1}{2}}{d}+\frac{K_2}{2d}.
+\]
+Two distinct duplicate-pair events (even if sharing an index) have probability \(d^{-2}\); two distinct zero-cycle events and mixed pairs likewise have order \(d^{-2}\). Consequently \(\E[D_0(D_0-1)]=O(d^{-2})\) because the fixed short-cycle counts have bounded factorial moments from the permutation cycle index. Ordinary uniform permutations satisfy \(\E(K_1)_2=1\), \(\E K_2=1/2\); independent half-retention changes these to \(1/4,1/4\). Thus the iid reference probabilities satisfy
+\[
+\PP(D_0=1)\sim \E D_0=
+\begin{cases}
+1/(4d)&\text{retained cycles (walk)},\\
+3/(4d)&\text{all cycles (bridge reference)}.
+\end{cases}
+\]
+
+It remains to justify this reference for the bridge at the required precision. On the strongly balanced total-count event of Section 3 and the cap \(K_1+K_2\le C_2\log d\), the initially exposed \(K_1+2K_2\) increments are sampled without replacement from a pool with signed-type proportions within relative error \(d^{-3}\) of uniform. Sequential maximal coupling bounds the total variation distance between this sample and an iid uniform signed-type sample by
+\[
+C\log d\left(d^{-3}+\frac{\log d}{n}\right)=o(1/d).
+\]
+Indeed, after \(j\) draws the categorical distribution differs from the original uniform probabilities in total variation by at most \(C(d^{-3}+j/n)\); sum these deviations over the sample. The exceptional pool and count events have probability \(o(1/d)\); permutation counts are independent of the bridge multiset. Therefore the true bridge values of \(\PP(D_0=1)\) and \(\PP(D_0\ge2)\) agree with the iid reference to error \(o(1/d)\).
+
+When \(K\le d\) and no other failure occurs, \(D_0=0\) gives no failures and \(D_0=1\) gives exactly one failure. The event \(D_0\ge2\) is negligible to order \(1/d\) by the second-factorial-moment bound and coupling above (a triple singleton coincidence need not count pairwise failures, but is in this negligible event). Hence \(\PP(F\text{ odd})\sim1/(4d)\) or \(3/(4d)\) in the respective models. Equation \eqref{eq:parity} proves the claimed constants and finishes Theorem \ref{thm:phase}.
+\hfill\(\square\)
+
+\section{Scope and interpretation}
+In the stated logarithmic dimension regimes the closed-hull version of Problem 7.2 receives a corrected sharp phase diagram: a Gaussian critical window, the exact general-position-equivalent lower deviation, and a different upper deviation forced by lattice degeneracies. The walk's high-dimensional upper-regime absorption is asymptotically accounted for by its immediate two-step return, while the bridge has a larger coefficient from its type-A cycle degeneracies. We do not identify each bridge contribution with an actual point return. The upper-regime interior absorption is a distinct problem, not resolved sharply here.
+
+The lower prefactor in Section 6 follows from the exact Bernoulli-cycle law and its parity sum. In particular for type B the tilted local mass at offset \(k\) from \(d\) scales as \(x^{-k}\) for upward offsets, whereas a factor \(x^{-k/2}\) appears in the displayed local asymptotic in the source arXiv proof of Theorem 5.5. We rely only on the directly proved exact asymptotic here.
+
+\paragraph{Disclosure.} This manuscript was developed with substantial AI assistance. The classical cycle-index identities, general-position formulas, reflection chamber counts and sampling inequalities are prior results. The mathematical arguments are independently checkable; the manuscript has not been externally peer-reviewed and priority is provisional.
+
+\begin{thebibliography}{9}
+\bibitem{KVZ} Z. Kabluchko, V. Vysotsky and D. Zaporozhets, Convex hulls of random walks, hyperplane arrangements, and Weyl chambers, \emph{Geom. Funct. Anal.} 27 (2017), 880--918, \href{https://arxiv.org/abs/1510.04073}{arXiv:1510.04073v4}, Problem 7.2.
+\bibitem{K} Z. Kabluchko, \emph{Asymptotic non-absorption probabilities for convex hulls of symmetric random walks}, \href{https://arxiv.org/abs/2612.39201}{arXiv:2612.39201v1}, December 2026.
+\bibitem{companion} B. Stone, \emph{Exact convex-hull absorption for lattice random walks and bridges: cycle coefficients and polynomial-time algorithms}, \href{https://github.com/blakestone-x/math/blob/708ed6499fedbfa9d02a949039890d8f31516489/Probability/Kabluchko-Vysotsky-Zaporozhets-Problem7-1-Exact-Lattice-Walk-Bridge-Absorption-20261228/manuscript.pdf}{companion manuscript}, December 28, 2026.
+\bibitem{Eldan} R. Eldan, Extremal points of high-dimensional random walks and mixing times of a Brownian motion on the sphere, \emph{Ann. Inst. Henri Poincar\'e Probab. Stat.} 50 (2014), 95--110.
+\bibitem{TY} K. Tikhomirov and P. Youssef, When does a discrete-time random walk in \(\R^n\) absorb the origin into its convex hull?, \emph{Ann. Probab.} 45 (2017), 965--1002.
+\bibitem{Hoeffding} W. Hoeffding, Probability inequalities for sums of bounded random variables, \emph{J. Amer. Statist. Assoc.} 58 (1963), 13--30.
+\end{thebibliography}
+\end{document}
