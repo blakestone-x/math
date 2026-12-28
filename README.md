@@ -7,6 +7,9 @@
 
 **[All particle counts: two-scale occupation fluctuations](Probability/Biroli-Majumdar-Schehr-ResettingGas-AllN-Occupation-Fluctuations-20261228/README.md)** · Exact inverse-stable, critical 1-stable, stable, anomalous Gaussian and ordinary Gaussian regimes. Count-corrected local rewards yield a smaller Gaussian mode, with precise dependence on the clock. Two cold audits and director reconstruction, classical renewal-reward prior credited. New source-specific extension, not a named conjecture resolution.
 **[Chordal Identification Hitting Set reduction: actual Lean verification](Graph-Algorithms/Golovach-Morelle-Paulusma-Chordal-Identification-W2Hard-20261228/Lean/README.md)** · 47 declarations, 94 axiom reports in two clean pinned builds. Actual arbitrary quotient, full chordality and all-budget exact optimum iff. Graph-class restrictions and complexity-class inference remain prose.
+## Alternating Tverberg partitions: dimension-five integer gap reduced to one · 28 December
+
+**[Exact 44-point rational moment-curve certificate and all-r/t lower bound](Geometry/Roldan-Pensado-AlternatingTverberg-D5-OneUnitGap-20261228/README.md)** · For every r≥6 and t≥0, r(t+8)−3≤c_t(5,r)≤r(t+8)−2, improving the source lower bound to within one integer of its upper bound. Two cold exact BigInt replays and director independent Fraction replay. No 45-point witness or impossibility claim. Earlier stronger general-order Q3 results credited.
 
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
