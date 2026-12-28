@@ -1,8 +1,10 @@
 # Random geometric entropy: fixed-radius structural coefficient and independently rediscovered labelled law
 
+**Additional priority correction (28 December 2026):** Zixuan He, [Leading entropy across every radius scale of hard geometric graphs (WRS-P004712-v1, December 10, 2026)](https://worldresearchstate.com/research/papers/WRS-P004712/v/1/), Theorems 1–2 and Appendices C–E, already proves the full labelled Euclidean varying-radius result on both cube and torus, including all shrinking scales, the antipodal two-layer thermodynamic coefficient, and the cube's weak transverse-resolution scale near diameter. Our Euclidean labelled formulas are independent rediscoveries, not first solutions of the original varying-radius question. Distinct candidate scope is general norms beyond Euclidean and known ℓ∞ torus, dense structural/unlabelled decomposition where not covered, and explicit d=1 antipodal Palm constant, priority provisional. Earlier Evidence Press fixed-radius and Yuan ℓ∞ torus priors remain credited. [Detailed priority comparison](Priority-Editorial-20261228.md).
+
 **Priority correction (26 December 2026):** Anonymous, *Universal vertices and effective dimension in geometric-graph entropy*, Evidence Press, 27 October 2026, v1.1.0-candidate, [DOI 10.5281/zenodo.23686157](https://doi.org/10.5281/zenodo.23686157) ([author release](https://evidencepress.org/releases/geometric-graph-entropy/)), already states the exact fixed-radius labelled Euclidean coefficient (Theorem 3.1), strict cube correction (Proposition 4.1), and full-range torus coefficient (Corollary 5.6), with a stronger O(n) remainder. The labelled coefficient proof below is an independent rediscovery, not a novel solution; the separate structural/unlabelled entropy coefficient is not covered by their stated results and remains a candidate distinct contribution, with comprehensive priority provisional. This earlier candidate is unrefereed, not a peer-reviewed verdict.
 
-The labelled Euclidean cube and torus law is an independent rediscovery of the earlier candidate above. The exact structural/unlabelled coefficient is the remaining distinct candidate; no varying-radius claim in this paper.
+The labelled Euclidean cube and torus law is an independent rediscovery of the earlier candidate above. The exact structural/unlabelled coefficient is the remaining distinct candidate; fixed-radius paper only.
 
 **Status:** Independent internal audits passed; external review and comprehensive priority provisional.
 
@@ -14,7 +16,7 @@ The labelled Euclidean cube and torus law is an independent rediscovery of the e
 
 ## Shrinking-radius classification across all fixed norms
 
-The exact dense, thermodynamic and ultrasparse leading entropy regimes hold for all fixed norm balls in cube and torus under the stated shrinking-radius hypotheses. Yuan’s recent ℓ∞ torus three-regime theorem is prior and explicitly credited. The contribution is the norm-universal/cube extension, not the first regime laws.
+The exact dense, thermodynamic and ultrasparse leading entropy regimes hold for all fixed norm balls in cube and torus under the stated shrinking-radius hypotheses. Yuan’s recent ℓ∞ torus three-regime theorem is prior and explicitly credited. The Euclidean cube and torus regime laws are also already He prior; general norms and dense structural scope remain candidates.
 
 [Proof](shrinking.md) · [PDF](shrinking.pdf) · [prior audit](shrinking-prior-audit.md) · [independent hypercube audit](shrinking-hypercube-audit.md).
 
@@ -24,8 +26,8 @@ Fixed polyhedral cube active-facet rank, torus structural/unlabelled rank and O(
 
 [Fixed-norm proof](fixed-norm-rank.md) · [PDF](fixed-norm-rank.pdf) · [energy audit](fixed-norm-rank-energy-audit.md) · [formal lane audit](fixed-norm-rank-formal-audit.md).
 
-[Near-diameter Euclidean cube](near-diameter-cube.md) · [PDF](near-diameter-cube.pdf) · [probability audit](near-diameter-cube-probability-audit.md) · [geometry audit](near-diameter-cube-geometry-audit.md). Exact active corner cap and anisotropic two-scale regimes; no all-norm near-diameter claim.
+[Near-diameter Euclidean cube](near-diameter-cube.md) · [PDF](near-diameter-cube.pdf) · [probability audit](near-diameter-cube-probability-audit.md) · [geometry audit](near-diameter-cube-geometry-audit.md). The entire labelled active-cap and two-scale formula is He prior; independent rediscovery, not new.
 
 ## Near-diameter Euclidean torus
 
-[Exact three-regime antipodal theorem](near-diameter-torus.md) · [PDF](near-diameter-torus.pdf) · [geometry audit](near-diameter-torus-geometry-audit.md) · [probability audit](near-diameter-torus-probability-audit.md). Distinct antipodal two-type Poisson local law and one-dimensional reciprocal component constant e^(−2λ)(1+λ), no global bipartiteness or first ordinary small-radius claim.
+[Exact three-regime antipodal theorem](near-diameter-torus.md) · [PDF](near-diameter-torus.pdf) · [geometry audit](near-diameter-torus-geometry-audit.md) · [probability audit](near-diameter-torus-probability-audit.md). Antipodal two-type Poisson model and general coefficient are He prior; separate explicit one-dimensional reciprocal component constant e^(−2λ)(1+λ), no global bipartiteness or first ordinary small-radius claim.

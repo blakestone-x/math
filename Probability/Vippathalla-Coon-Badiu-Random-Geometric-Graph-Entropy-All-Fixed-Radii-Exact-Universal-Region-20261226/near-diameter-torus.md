@@ -1,5 +1,7 @@
 # Near-diameter Euclidean quotient-torus graph entropy: antipodal two-colour Palm law
 
+**Additional priority correction:** [He WRS-P004712-v1](https://worldresearchstate.com/research/papers/WRS-P004712/v/1/) Theorem 2(2), Appendix D already proves all labelled near-diameter torus regimes and the antipodal two-sheet local model/reciprocal component expectation and finite structural bounds. Only the dense structural split and explicit d=1 Palm evaluation remain scoped candidate refinements. [Exact comparison](Priority-Editorial-20261228.md).
+
 **Review status:** Independent internal mathematical audits passed. Original frozen source SHA256 `2bde66000b55e8bb4953846a4702a843e420be58188da0b9a03df0be8dff35fe`. No external peer review or settled priority.
 
 Independently internally audited companion, 26 December 2026, to Euclidean cube near-diameter three-regime theorem SHA dc16234128d5d045ac4fb1ddd1aa0cc5699eb059234821394a165cdf46194727 and all-norm shrinking-radius result SHA6b83d93e… . Same Vippathalla–Coon–Badiu arXiv2601.10778v1 §V printed p7 variable-radius open direction, now for the other endpoint on their Euclidean quotient torus. Yuan arXiv2612.29593v1 Dec17 2026 Thm2–4 gives Shannon regimes for shrinking ordinary ℓ∞ torus radius, and is credited as material prior; that graph's local Palm law is one-color, not the antipodal complement near Euclidean diameter here. Direct prior searches on RGG Shannon entropy, torus antipodes/near-diameter complement, and both exact sources found no exact near-diameter Euclidean torus formula. Priority provisional. No new separate named-conjecture count, no accepted external review.
@@ -102,3 +104,6 @@ For all j, log A_m(j)≥2j logm−j logj−O(j) using descending factorial avera
 ## Scope
 
 No arbitrary quotient norm near-diameter claim, no equal-all-constant guess for max norm torus (its diametral set different), no Rényi, no graph-only encoder. Prior small-radius entropy mechanisms reused with credit, but exact antipodal geometry and distinct two-cloud thermodynamic constant (especially explicit d=1 formula) are essential; cannot simply substitute δ into ordinary graphs' constants. Together with separate Euclidean cube endpoint and prior shrinking-radius/fixed-radius work this addresses near-diameter scaling in the precise VCB Euclidean models. No historical first or external-review claim.
+
+**Additional priority correction:** [He WRS-P004712-v1](https://worldresearchstate.com/research/papers/WRS-P004712/v/1/) Theorem 2(2), Appendix D already proves all labelled near-diameter torus regimes and the antipodal two-sheet local model/reciprocal component expectation and finite structural bounds. Only the dense structural split and explicit d=1 Palm evaluation remain scoped candidate refinements. [Exact comparison](Priority-Editorial-20261228.md).
+

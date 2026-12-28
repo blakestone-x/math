@@ -2,6 +2,10 @@
 
 **Start here:** [Ranked research guide](TOP-RESULTS.md) · [Current detailed highlights](RESEARCH-HIGHLIGHTS-2026-12-28.md) · [Full catalog](RESEARCH-CATALOG.md) · [Release history](RELEASE-INDEX.md) · [Detailed timeline](RESEARCH-TIMELINE-2026-12-26-28.md) · [Proof scoreboard](SCOREBOARD.md) · [Reproducibility](REPRODUCIBILITY.md).
 
+**Geometric entropy priority correction (28 December):** [He WRS-P004712-v1](https://worldresearchstate.com/research/papers/WRS-P004712/v/1/) already covers all labelled Euclidean varying-radius regimes, including near-diameter cube and torus. [Exact packet comparison](Probability/Vippathalla-Coon-Badiu-Random-Geometric-Graph-Entropy-All-Fixed-Radii-Exact-Universal-Region-20261226/Priority-Editorial-20261228.md) distinguishes remaining general-norm, dense structural and explicit one-dimensional refinements. All priority provisional.
+
+**Priority correction (28 December):** [He’s earlier reversible critical-set kernel lower bound](https://worldresearchstate.com/research/papers/WRS-P005017/v/1/) covers the existing [kernel component](Graph-Algorithms/Reversible-f-Critical-Set-Kernel-and-Quadratic-ETH-2120/README.md); the separately stated quadratic parameter result remains priority-provisional.
+
 **Prior-art correction (28 December)**: He’s earlier [critical beta-splitting results](https://worldresearchstate.com/research/papers/WRS-P006607/v/1/) cover the bare Open8 Ansatz counterexamples and first-order complex clade-power limits; see the [updated all-scale analysis](Probability/Aldous-Janson-Beta-Splitting-Open8-Exact-All-Scale-Ansatz-20261226/README.md) and [superlinear fluctuation scope](Probability/Aldous-Janson-Critical-Beta-Splitting-Superlinear-Clade-Power-Limits-20261226/README.md) for the distinct extensions.
 
 ## A 34-year graph theory question and a convex-order classification · 28 December
@@ -11,6 +15,12 @@
 **[Exact minimal convex-order tests for all finite marked point sets](Geometry/Tokmachev-Projection-Convex-Order-Total-Splittability-20261228/All-Finite-Configurations.md)** · Canonical indispensable convex roofs, least max-affine arity and least projection dimension from all-marked coarsest regular subdivisions; finite-support counterexamples for every insufficient threshold. Extends the vertex-support result to arbitrary marks; dual cold and geometric priors credited.
 
 **[Planar boundary-supported convex order and repaired projection argument](Geometry/Tokmachev-Projection-Convex-Order-Total-Splittability-20261228/Planar-Boundary-Support.md)** · Exact all-probability continuous planar criterion, finite pairwise chord certificate, higher-dimensional obstruction prior-derived; fixes false unrestricted Tokmachev Lemma2 and unsupported crossing location while preserving the planar equal-centroid theorem. Bhandari finite and NRY cap results credited; dual cold.
+
+## Approximate geometric decompositions and model identification · 28 December
+
+**[Sharp Euclidean approximate biclique covers: logarithmic factor unavoidable](Geometry/Buchin-HarPeled-Approximate-Biclique-Cover-Sharp-LogFactor-20261228/README.md)** · ESA2026 §7 Theorem20 tight fixed-dimensional ε dependence for n≥Cε⁻², via integer lattice annulus intersection capacity and separated bands; general metrics sharp along polynomially small ε only. Two cold audits, source upper and Gauss discrepancy prior credited.
+
+**[Applied science: single-outlet counterflow heat exchanger identification](https://github.com/blakestone-x/science/tree/bb531b20e50911e543eacc2ae0f16ff378e085b7/heat-exchanger-identification/2026-12-28-wavefront)** · Independently audited theorem for the constant-coefficient model: controlled cold inlet perturbation determines both velocities and heat-transfer coefficients after first transit. Science repository; no field test. [Companion unknown-initial-state theorem and synthetic conditioning tests](https://github.com/blakestone-x/science/tree/02ce2af03c968e3c233bcc16983f7a2ebb69f156/heat-exchanger-identification/2026-12-28-nine-frequencies) distinguish exact identifiability from numerical robustness.
 
 ## New exact mixing and formal algebra results · 28 December
 
