@@ -97,3 +97,7 @@ This follows immediately by t=v/s, dominated using Potter bounds at v near zero/
 Subcritical: B_0 positive, 2K_0 weighted norm<1 by positive eigenfunction of B0. Direct infinite-time branching recursion or monotone t→∞ and Neumann series yields finite m1∞=1+B_0^-1 q. Inductively finite lower moments make upper factorial moment finite with B0^-1 forcing, yielding stated recursive limits. At interior same Poisson extension. This is compatible with later source general stationary equation; no novel claim on its existence by itself.
 
 The theorem answers the original Grebenkov–Ye general exterior mean gap and later Grebenkov nonspherical time-dependence question at criticality for every integer moment, with explicit dimensions and geometry. Critical terminal distribution, and extension of exponential cutoff away from critical, separate problems. No source contact, hardware, or publication claim.
+
+## Follow-up
+
+   [Exact near-critical fixed-rate exponential cutoff in both phases](Probability/Grebenkov-Exterior-Catalytic-Branching-Critical-All-Geometries-20261228/Near-Critical-Fixed-Rate-Point-Law.md): point probabilities ∼cθ z*(θ)^(−k) k^(−3/2)/(2√π), quadratic cutoff radius and linear supercritical survival; two cold audits, no general far-rate or moving-window claim.
