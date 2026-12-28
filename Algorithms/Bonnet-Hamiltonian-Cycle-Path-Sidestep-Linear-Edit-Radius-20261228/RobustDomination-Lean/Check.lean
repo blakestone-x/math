@@ -1,0 +1,52 @@
+import RobustDomination
+
+#check RobustDomination.mem_missed
+#print axioms RobustDomination.mem_missed
+#check RobustDomination.mem_badClones
+#print axioms RobustDomination.mem_badClones
+#check RobustDomination.missed_singleton
+#print axioms RobustDomination.missed_singleton
+#check RobustDomination.missed_insert
+#print axioms RobustDomination.missed_insert
+#check RobustDomination.sum_missed_singletons
+#print axioms RobustDomination.sum_missed_singletons
+#check RobustDomination.exists_shrinking_clone
+#print axioms RobustDomination.exists_shrinking_clone
+#check RobustDomination.choose_few_clones
+#print axioms RobustDomination.choose_few_clones
+#check RobustDomination.covering_few_clones
+#print axioms RobustDomination.covering_few_clones
+#check RobustDomination.closedAdj_deleted
+#print axioms RobustDomination.closedAdj_deleted
+#check RobustDomination.closedAdj_added
+#print axioms RobustDomination.closedAdj_added
+#check RobustDomination.closed_block_neighbors
+#print axioms RobustDomination.closed_block_neighbors
+#check RobustDomination.bad_clone_bound
+#print axioms RobustDomination.bad_clone_bound
+#check RobustDomination.robust_complete
+#print axioms RobustDomination.robust_complete
+#check RobustDomination.elementBlock_card
+#print axioms RobustDomination.elementBlock_card
+#check RobustDomination.uncovered_block_never_closed
+#print axioms RobustDomination.uncovered_block_never_closed
+#check RobustDomination.robust_sound
+#print axioms RobustDomination.robust_sound
+#check RobustDomination.split_robust_gap
+#print axioms RobustDomination.split_robust_gap
+#check RobustDomination.integer_radius_bound
+#print axioms RobustDomination.integer_radius_bound
+#check RobustDomination.integer_resource_bounds
+#print axioms RobustDomination.integer_resource_bounds
+#check RobustDomination.finite_clone_budget
+#print axioms RobustDomination.finite_clone_budget
+#check RobustDomination.explicit_power_split_gap
+#print axioms RobustDomination.explicit_power_split_gap
+#check RobustDomination.floor_radius_power
+#print axioms RobustDomination.floor_radius_power
+#check RobustDomination.actual_floor_power_budget
+#print axioms RobustDomination.actual_floor_power_budget
+#check RobustDomination.explicit_vertex_count
+#print axioms RobustDomination.explicit_vertex_count
+#check RobustDomination.actual_frozen_floor_split_gap
+#print axioms RobustDomination.actual_frozen_floor_split_gap

@@ -91,3 +91,7 @@ Confirm exact current final source Q1/Table1 and integer rounding monotonicity; 
 ## Lean exact finite graph certificates
 
 [SidestepPlant](SidestepPlant-Lean/README.md) independently kernel-checks actual graph operations for all five optimizations, exact edit counts, balanced partitions and numerical bounds: 42 declarations, 84 standard-only reports. Complexity and decision lower-bound transfer remain prose.
+
+## Lean robust split-graph domination
+
+[RobustDomination](RobustDomination-Lean/README.md) verifies the actual graph construction and both adversarial gap implications using deterministic clone averaging, actual edit-neighbor charging and explicit floor power budgets; independently replayed 25 declarations with 50 standard-only reports. The underlying Gap Set Cover and complexity transfer remain prose.

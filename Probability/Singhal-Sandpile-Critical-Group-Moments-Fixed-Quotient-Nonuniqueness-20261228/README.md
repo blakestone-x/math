@@ -97,3 +97,7 @@ Internal repository exact IDs 2607.10056 and 2606.10214 returned zero from curre
 ## Stronger information resolves the actual two-primary conjecture
 
 [Actual two-Sylow distribution theorem and joint row parity](Actual-Two-Sylow-Distribution.md) completes the full source Conjecture 1.3(2) from the author's own uniform row-parity moment estimates, by identifying all parity-conditioned moments and proving fixed-parity uniqueness. The critical distinction is conditioning **every moment** on parity, not merely supplying the parity probability. The unconditional nonuniqueness above is consistent with the positive theorem. Two independent cold reviews and director reconstruction passed. Prior-derived completion, external priority and specialist review provisional.
+
+## Critical aspect-ratio window: rank law for unbiased modulo-two entries
+
+[Critical-window theorem](Critical-Window-Two-Rank.md) sharpens Koplewitz's prior leading positive-part binomial approximation at the moving threshold, with exact bounded correction and alternating residual distribution. Applies only to independent unbiased mod-two entries, not higher digits or biased law. Two independent mathematical reviews passed.
