@@ -18,6 +18,14 @@
 
 **[Planar boundary-supported convex order and repaired projection argument](Geometry/Tokmachev-Projection-Convex-Order-Total-Splittability-20261228/Planar-Boundary-Support.md)** · Exact all-probability continuous planar criterion, finite pairwise chord certificate, higher-dimensional obstruction prior-derived; fixes false unrestricted Tokmachev Lemma2 and unsupported crossing location while preserving the planar equal-centroid theorem. Bhandari finite and NRY cap results credited; dual cold.
 
+## Encoding-boundary complexity and analytic structure · 28 December
+
+**[Two unary encoding questions: Product Knapsack and Challenge-the-Champ](Computer-Science/Chaudhary-Molter-Zehavi-Unary-Product-Knapsack-CBCCT-20261228/README.md)** · Both NP-complete; CBCCT even fixed rational threshold 1/2 with all individual probabilities unary, costs binary. X3C prime products and certified exact log-budget gap; 37,376 author subsets checked, dual cold, direct source/prior gates. Computational complexity only.
+
+**[Signed no-moment Fokker–Planck evolution and generator core](Analysis/Dai-Dieker-Signed-Fokker-Planck-No-Moment-Degenerate-Uniqueness-20261228/README.md)** · Arbitrarily degenerate globally Lipschitz drift and C¹ globally Lipschitz diffusion, no moment assumptions on finite signed solutions; semigroup uniqueness, invariant Jordan parts and C_c∞ graph core. Original elliptic and constant-noise core priors BRS/Ethier–Kurtz credited. Dual cold.
+
+**[Universal Levinger concavity for all directed forest supports](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Directed-Forest-Support.md)** · Exact reciprocal-edge and loop disjointness criterion, arbitrary one-way/reciprocal directions, mixed double-star and pure oriented forests. Prior general curvature and source block mechanism credited, dual cold, direct gate. No general arbitrary digraph classification.
+
 ## Sharper weighted and unweighted nucleolus hardness · 28 December
 
 **[Sharper permutation-game complexity boundary](Game-Theory/Benedek-Ordinary-Permutation-Game-Nucleolus-Polynomial-20261228/Partitioned-WidthTwoFour.md)** · Weighted specified-arc partitioned games NP-hard already width2 (polynomial positive integer weights), sharp against ordinary width1 P; unweighted now width≤4. Strict source X3C core-gap and complete-owner chain, three cold audits. Unweighted widths2–3 open in this proof; no duplicate named-solve count.

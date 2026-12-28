@@ -9,3 +9,7 @@ Independently rediscovered classification of nonnegative 3×3 matrices, earlier 
 ## Universal support-pattern classification
 
 [Graph support theorem](Universal-Support.md): for every connected undirected support on n≥3 with free nonnegative opposite arc weights and specified loops, every admissible Levinger homotopy is concave iff the support is a star with loops permitted only at its center, or a hollow triangle. The graph-level obstruction is exactly two disjoint edges or a loop disjoint from an edge. Strict violation can be placed near any prescribed point within a half period. Source block perturbation and prior He individual-matrix classifications credited; distinct support-family theorem, no fixed directed support claim. [Cold audit one](Universal-Support-Audit-Geometry.md) · [two](Universal-Support-Audit-Director.md).
+
+## Complete fixed directed forest support classification
+
+[Directed forest support theorem](Directed-Forest-Support.md): arbitrary single-direction/reciprocal prescribed arcs and optional loops, all admissible weights. Universal concavity iff no reciprocal edge is disjoint from another edge and no allowed loop is disjoint from any edge; pure orientations, stars and mixed double stars give exact sufficiency. Optional consistently oriented cycle n≥4 obstruction, no full arbitrary-directed classification. Mandatory earlier He individual curvature and source oriented paths/blocks credited. [Independent audit and registry screen](Directed-Forest-Audit-Prior.md) · [second audit](Directed-Forest-Audit-Director.md).
