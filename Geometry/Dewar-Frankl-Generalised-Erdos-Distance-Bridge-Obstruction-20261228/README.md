@@ -1,5 +1,15 @@
 # Generalized Erdős distances and the role of bridges
 
+## Erdős 604 and graphs with a prescribed root · 28 December 2026
+
+* [Two edges starting at a prescribed root](pin-depth/rooted-path.md) gives a proposed resolution of the remaining case for the logarithmic loss on sparse lattice squares. For a graph with a bridge, the larger loss occurs precisely when a leaf is adjacent to the root in the regimes where the two orders differ. See the [three cases](pin-depth/rooted-path.md#1-result).
+* [Exceptional pins](pin-depth/exceptional-pins.md) estimates how many pins can fall below a given radius threshold for dense targets. On square grids it gives matching examples and the first two terms of the proposed worst prescribed-root loss at fixed density.
+* [Conditional projections](pin-couplings/paths.md) and [endpoint weights](pin-couplings/endpoint-weights.md) extend the proposed sharp pin sum on correlated grids, including switches from a single symbol to a full plane. [One wide transition](pin-couplings/rare.md) gives a sharp comparison with earlier tests.
+
+The two guides cover [rooted graphs](pin-depth/README.md) and [grid restrictions](pin-couplings/README.md). These are proposed proofs pending external review. Strong #604 for arbitrary planar points remains open.
+
+Internal checks covered the two orientations at a changed prime, the admissible-path restriction, the exceptional-pin probability comparison, and the chord Fourier estimate. The local diagnostics include 4,500 projected or joint bounds on lifts and an exact comparison of over four million off-diagonal collisions with the character formula. These checks do not certify the asymptotics. The next targets are the change between opposite line directions at a point pin, the critical value in [the fixed-density count](pin-depth/exceptional-pins.md#8-the-correction-term-for-a-fixed-grid-density), and leading constants for a prescribed two-edge path at intermediate density.
+
 ## Two orientations for three bridges · 27 December 2026
 
 [Proof and dependencies](mixed-arms.md) · [Checks](check_mixed_arms.py) · [Output](mixed-arms-results.txt)
@@ -15,7 +25,7 @@ The target is a point seeing $\gg n/\sqrt{\log(2n)}$ positive distances. **The u
 * [Rationally shifted rows](pinned-604-additive-sets/row-denominators.md) permit unbounded numbers of denominator primes under two summability hypotheses. A positive fraction of pairs across rows with irrational squared height gaps gives a linear average pin count.
 * [Cycle records](pinned-604-additive-sets/cycles.md) separate congruent and noncongruent comparisons under a bound on points per line or conic. The applications to graphs with bridges in §§4–6 are conditional on the cited inputs. They include a sharper sufficient pin exponent for five or more bridges.
 
-The [grid guide](pin-couplings/README.md) and [geometry guide](pinned-604-additive-sets/README.md) include the sources and replay commands. The next grid question is whether a change can be charged using the probabilities of the histories where it occurs, so that rare large branches no longer dominate the estimate.
+The [grid guide](pin-couplings/README.md) and [geometry guide](pinned-604-additive-sets/README.md) include the sources and replay commands. The [path argument](pin-couplings/paths.md) above addresses rare large branches. The next question is how to handle simultaneous variation in size and direction, as in [the opposite-line example](pin-couplings/endpoint-weights.md#opposite-directions).
 
 ## Restricted line intersections and three bridges · 27 December 2026
 
@@ -35,7 +45,7 @@ For the Gaussian square with modulus $Q\le m^{1-\epsilon}$ we propose the sharp 
 
 [Unequal endpoints](pin-depth/unequal-endpoints.md) sharpens the two-pair lattice estimate to $O(m\log(2m))$ with a matching example. [Block entropy](pin-depth/block-entropy.md) gives a growing gain per bridge on the squares in §7, even with every proper local digit projection uniform. [Projection sizes](pin-depth/profile-cover.md) removes the two extra alternatives A and B from the earlier transition-law test.
 
-The [nine notes and reproducible checks](pin-depth/README.md) also cover joint entropy, occasional leading-digit predictions and conditional translation tests for graphs with three bridges. Unrestricted strong #604 and the universal graph law remain open in this project.
+The [notes and reproducible checks](pin-depth/README.md) also cover joint entropy, occasional leading-digit predictions and conditional translation tests for graphs with three bridges. Unrestricted strong #604 and the universal graph law remain open in this project.
 
 ## Unions of small-doubling sets · 27 December 2026
 

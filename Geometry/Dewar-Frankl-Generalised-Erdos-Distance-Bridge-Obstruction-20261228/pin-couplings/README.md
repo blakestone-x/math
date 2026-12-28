@@ -10,6 +10,14 @@ $$
 $$
 This would imply the strong maximum-pin bound by averaging. For a fixed connected simple graph with $v$ vertices and $k$ bridges the target is $\gg_G n^{v-1}/L^{k/2}$ labeled length records on injective drawings. **Both unrestricted problems remain open in this work.**
 
+## Projections and exceptional branches · 28 December 2026
+
+[Conditional projections](paths.md) allows one to control the two split projections separately, even for arbitrary dependence between them. An alternative test assigns weights to the actual symbols on a path. The product up to each scale $U$ can fall as low as a constant times $U^{-\kappa}$ for fixed $0\le\kappa<9/1600$ on a positive fraction of the sites. [One wide transition per path](rare.md) gives matching bounds on the number of earlier masks needed to cover an example.
+
+[Endpoint weights](endpoint-weights.md) gives a second proof candidate. The two projections at one history may grow or shrink together by any factor. Uniform conditional laws can switch among points, permutation graphs, full planes and balls of arbitrary depths. The general criterion includes a reciprocal sum, and §7 shows both a separation from the path criterion and an obstruction involving oppositely directed lines.
+
+These results concern the square and density conditions below. The two proofs have undergone internal mathematical review. The unrestricted question and arbitrary correlated masks remain open here.
+
 ## Removing the marginal conditions · 28 December 2026
 
 The [single transition condition](support.md) combines the [earlier one-sided estimate](../pin-depth/one-sided-chain.md) with a new use of overlapping predictions. At split prime $p$ let $V_p$ be the largest next-symbol probability and $W_p$ the largest support size, both over all feasible histories. We propose the target under $V_pW_p\le C p^{10^{-5}}$ alone at these levels. Reveal the nonsplit part first, then split prime powers in descending prime order. There is no test of the unconditional laws, common projection depths or minimum positive probability. The result still requires the square, modulus and relative density conditions below.
@@ -49,4 +57,4 @@ The conditional steps are subject to the specified repository arguments and inte
 
 ## Reproduction
 
-Run `python3 replay.py` in this directory. The [runner](replay.py) uses the standard library and compares all eleven scripts with their corresponding text outputs. The tests check finite identities, examples, counts and exponent calculations. They cannot verify the full proofs, the asymptotic estimates or novelty.
+Run `python3 replay.py` in this directory. The [runner](replay.py) uses the standard library and compares all fourteen scripts with their corresponding text outputs. The tests check finite identities, examples, counts and exponent calculations. They cannot verify the full proofs, the asymptotic estimates or novelty.

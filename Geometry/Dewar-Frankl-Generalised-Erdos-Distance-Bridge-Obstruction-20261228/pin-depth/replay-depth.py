@@ -1,10 +1,12 @@
-"""Run all nine finite checks and compare their output with the tracked files."""
+"""Run all finite checks and compare their output with the tracked files."""
 from pathlib import Path
 import subprocess
 import sys
 
 BASE = Path(__file__).resolve().parent
 TOPICS = [
+    "rooted-path",
+    "exceptional-pins",
     "rare-digits",
     "entropy-depth",
     "translation-packets",
