@@ -1,5 +1,9 @@
 # Chronological release index
 
+## December 28 — Random balancedness critical profile
+
+**[Random graph balancedness: exact critical lattice probability](Graph-Theory/Hussain-Hassan-Naqvi-BalancedGraphs-Colorability-Recognition-Clique-Hardness-20261228/Random-Balancedness-Lattice-Profile.md)** · Prior Gao–Pérez-Giménez–Sato already imply core singleton criterion and half-loglog threshold. Distinct O(1) Gaussian/Poisson lattice critical profile and direct proof, dual audits; no first OP3 claim.
+
 ## December 28 — Growing-graph finite Lean theorem
 
 **[Growing-graph finite Toeplitz Lean core](Probability/Jorritsma-Maillard-Morters-GrowingGraph-Sharp-BarelySupercritical-Rate-20261228/GrowingToeplitz-Lean/README.md)** · 55 actual declarations, independent replay 110 standard-or-fewer axiom reports. Exact inverse, Robin energy, eigenvector minimum and branching variance algebra; stochastic graph theorem remains prose.
