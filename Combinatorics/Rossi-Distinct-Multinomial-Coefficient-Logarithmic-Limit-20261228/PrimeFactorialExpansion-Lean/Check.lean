@@ -1,0 +1,108 @@
+import PrimeFactorialExpansion
+
+#check PrimeFactorialExpansion.valuation
+#print axioms PrimeFactorialExpansion.valuation
+#check PrimeFactorialExpansion.factor
+#print axioms PrimeFactorialExpansion.factor
+#check PrimeFactorialExpansion.valuation_mul
+#print axioms PrimeFactorialExpansion.valuation_mul
+#check PrimeFactorialExpansion.valuation_injective
+#print axioms PrimeFactorialExpansion.valuation_injective
+#check PrimeFactorialExpansion.rawProd
+#print axioms PrimeFactorialExpansion.rawProd
+#check PrimeFactorialExpansion.signature
+#print axioms PrimeFactorialExpansion.signature
+#check PrimeFactorialExpansion.rawProd_pos
+#print axioms PrimeFactorialExpansion.rawProd_pos
+#check PrimeFactorialExpansion.signature_formula
+#print axioms PrimeFactorialExpansion.signature_formula
+#check PrimeFactorialExpansion.signature_eq_iff
+#print axioms PrimeFactorialExpansion.signature_eq_iff
+#check PrimeFactorialExpansion.spectrum
+#print axioms PrimeFactorialExpansion.spectrum
+#check PrimeFactorialExpansion.rawSpectrum
+#print axioms PrimeFactorialExpansion.rawSpectrum
+#check PrimeFactorialExpansion.mem_spectrum
+#print axioms PrimeFactorialExpansion.mem_spectrum
+#check PrimeFactorialExpansion.mem_rawSpectrum
+#print axioms PrimeFactorialExpansion.mem_rawSpectrum
+#check PrimeFactorialExpansion.spectrum_card
+#print axioms PrimeFactorialExpansion.spectrum_card
+#check PrimeFactorialExpansion.factor_one
+#print axioms PrimeFactorialExpansion.factor_one
+#check PrimeFactorialExpansion.signature_ones
+#print axioms PrimeFactorialExpansion.signature_ones
+#check PrimeFactorialExpansion.zero_mem_spectrum
+#print axioms PrimeFactorialExpansion.zero_mem_spectrum
+#check PrimeFactorialExpansion.spectrum_nonempty
+#print axioms PrimeFactorialExpansion.spectrum_nonempty
+#check PrimeFactorialExpansion.signature_append
+#print axioms PrimeFactorialExpansion.signature_append
+#check PrimeFactorialExpansion.spectrum_add_subset
+#print axioms PrimeFactorialExpansion.spectrum_add_subset
+#check PrimeFactorialExpansion.spectrum_mono
+#print axioms PrimeFactorialExpansion.spectrum_mono
+#check PrimeFactorialExpansion.factor_mem_spectrum
+#print axioms PrimeFactorialExpansion.factor_mem_spectrum
+#check PrimeFactorialExpansion.prime_factorial_self_val
+#print axioms PrimeFactorialExpansion.prime_factorial_self_val
+#check PrimeFactorialExpansion.prime_factor_diag
+#print axioms PrimeFactorialExpansion.prime_factor_diag
+#check PrimeFactorialExpansion.prime_factor_upper_zero
+#print axioms PrimeFactorialExpansion.prime_factor_upper_zero
+#check PrimeFactorialExpansion.gen
+#print axioms PrimeFactorialExpansion.gen
+#check PrimeFactorialExpansion.linComb
+#print axioms PrimeFactorialExpansion.linComb
+#check PrimeFactorialExpansion.linComb_add
+#print axioms PrimeFactorialExpansion.linComb_add
+#check PrimeFactorialExpansion.linComb_zero
+#print axioms PrimeFactorialExpansion.linComb_zero
+#check PrimeFactorialExpansion.linComb_sub
+#print axioms PrimeFactorialExpansion.linComb_sub
+#check PrimeFactorialExpansion.linComb_eq_zero
+#print axioms PrimeFactorialExpansion.linComb_eq_zero
+#check PrimeFactorialExpansion.linComb_injective
+#print axioms PrimeFactorialExpansion.linComb_injective
+#check PrimeFactorialExpansion.digitCube
+#print axioms PrimeFactorialExpansion.digitCube
+#check PrimeFactorialExpansion.digitCube_card
+#print axioms PrimeFactorialExpansion.digitCube_card
+#check PrimeFactorialExpansion.digitCube_zero
+#print axioms PrimeFactorialExpansion.digitCube_zero
+#check PrimeFactorialExpansion.digitCube_succ_subset
+#print axioms PrimeFactorialExpansion.digitCube_succ_subset
+#check PrimeFactorialExpansion.digitCube_subset_nsmul
+#print axioms PrimeFactorialExpansion.digitCube_subset_nsmul
+#check PrimeFactorialExpansion.budget
+#print axioms PrimeFactorialExpansion.budget
+#check PrimeFactorialExpansion.digitCube_one_subset_spectrum
+#print axioms PrimeFactorialExpansion.digitCube_one_subset_spectrum
+#check PrimeFactorialExpansion.finite_expansion_nnrat
+#print axioms PrimeFactorialExpansion.finite_expansion_nnrat
+#check PrimeFactorialExpansion.finite_expansion
+#print axioms PrimeFactorialExpansion.finite_expansion
+#check PrimeFactorialExpansion.rawSpectrum_card_pos
+#print axioms PrimeFactorialExpansion.rawSpectrum_card_pos
+#check PrimeFactorialExpansion.log_expansion
+#print axioms PrimeFactorialExpansion.log_expansion
+#check PrimeFactorialExpansion.quantitative_log_growth
+#print axioms PrimeFactorialExpansion.quantitative_log_growth
+#check PrimeFactorialExpansion.partialSpectrum
+#print axioms PrimeFactorialExpansion.partialSpectrum
+#check PrimeFactorialExpansion.middle
+#print axioms PrimeFactorialExpansion.middle
+#check PrimeFactorialExpansion.badSpectrum
+#print axioms PrimeFactorialExpansion.badSpectrum
+#check PrimeFactorialExpansion.signature_split
+#print axioms PrimeFactorialExpansion.signature_split
+#check PrimeFactorialExpansion.filter_sum_le
+#print axioms PrimeFactorialExpansion.filter_sum_le
+#check PrimeFactorialExpansion.filterComp
+#print axioms PrimeFactorialExpansion.filterComp
+#check PrimeFactorialExpansion.filter_mem_partialSpectrum
+#print axioms PrimeFactorialExpansion.filter_mem_partialSpectrum
+#check PrimeFactorialExpansion.badSpectrum_subset
+#print axioms PrimeFactorialExpansion.badSpectrum_subset
+#check PrimeFactorialExpansion.badSpectrum_card_bound
+#print axioms PrimeFactorialExpansion.badSpectrum_card_bound

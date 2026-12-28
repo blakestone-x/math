@@ -7,3 +7,5 @@
 - [Two independent mathematical/source audits](Audit-Hypercube.md) · [Formal lane audit](Audit-Formal.md)
 
 Source counting and fixed-arity results credited. External review and historical priority remain provisional.
+
+[Actual finite Lean theorem](PrimeFactorialExpansion-Lean/README.md): 53 checked declarations, independently root-replayed fresh module and importer with 106 standard-or-fewer axiom reports, no warnings or admissions. Formalizes actual factorial-product valuation, normalized fixed-shift semigroup, independent prime-factorial digit cube and finite growth via classical Plünnecke–Ruzsa, and exact bad-signature image-count upper bound across all representations. The Plünnecke route is an alternative to the prose Brunn–Minkowski argument, not a claim of new additive-combinatorics machinery. Prime availability and asymptotic concentration remain audited prose.
