@@ -114,3 +114,5 @@ The source already discovered the radial cutpoint second-moment mechanism and is
 
 
 [Companion: Conjecture 1.5 positive subunit moments](Subunit-Moments-Conjecture-1-5.md), a source-derived argument with strict-overshoot clarification.
+
+[Problem 1.6: sharp near-critical integral phase](Near-Critical-Integral-Phase.md) and [sharp last-cutpoint radius tail](Last-Cutpoint-Location.md): general bounded adapted/Markov comparison scales; exact log-log threshold, with nearest-neighbor prior credited. Two independent internal mathematical audits passed.
