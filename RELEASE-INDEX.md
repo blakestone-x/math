@@ -1,5 +1,9 @@
 # Chronological release index
 
+## December 28 — Actual complex determinant formalization
+
+**[Macdonald-permanental count laws: actual Lean determinant-log finite criterion](Probability/Sra-Macdonald-QT-Permanent-Finite-Complex-Cycle-Criterion-20261228/Lean/README.md)** · The formal theorem applies to arbitrary complex matrices. 124 actual declarations, 248 axiom checks, independent fresh object/importer replay with only standard axioms. Trace-log/cycle and PGF identification remain prose. Classical heap positivity credited.
+
 ## December 28 — Convex plane tree reconfiguration algorithms
 
 **[Convex plane tree reconfiguration: explicit length-parameter FPT for all four flip types](Computational-Geometry/Aichholzer-Dorfer-Vogtenhuber-Convex-Plane-Tree-Reconfiguration-FPT-20261228/README.md)** · Deterministic $2^{O(k\log(k+1))}n$ for unrestricted, compatible, rotation and slide distance at most k, including unique edge labels. The GD2025 source already proves unrestricted/compatible FPT; rotation/slide length-parameter algorithms and broad bounded-edit MSO reduction are the distinct scopes. Two cold audits and precise Nichols empty-triangle clarification; no full unparameterized OP3 claim.
