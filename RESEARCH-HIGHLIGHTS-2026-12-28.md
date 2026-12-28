@@ -1,5 +1,9 @@
 # Research highlights — 28 December 2026
 
+## Exact ℓp intersection-property dichotomy · 28 December
+
+**[Classifying all finite-dimensional ℓp norms](Geometry/Adams-Polyhedral-and-Smooth-Intersection-Property-20261228/Lp-Dichotomy.md)** · In dimensions ≥3 exactly p=2 and p=∞ satisfy the property; explicit two-unit-ball counterexamples for 1<p<2 and p>2, every dimension ≥3. Positive endpoint/planar cases credited, three cold checks. No general norm classification.
+
 ## Complete polyhedral norm classification and actual X3C graph proof · 28 December
 
 **[Intersection property: exact polyhedral classification and a broad smooth class](Geometry/Adams-Polyhedral-and-Smooth-Intersection-Property-20261228/README.md)** · All finite-dimensional polyhedral norms characterized by products of intervals and centrally symmetric polygons; C¹,¹ strongly convex squared norms also satisfy IP. Triple cold for each. Classical Moreno–Schneider same-class different-property and prior GH bound credited, arbitrary norm classification open.
