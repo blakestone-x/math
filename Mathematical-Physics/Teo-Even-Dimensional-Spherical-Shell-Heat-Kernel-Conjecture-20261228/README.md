@@ -63,3 +63,7 @@ This is independent of radius (as expected for a dimensionless constant coeffici
 ## 4. Distinct mathematical insight
 
 The seemingly dimension-dependent Debye-polynomial problem requires none of the Debye recursion: all its possible contributions are odd angular indices, absent in even spatial dimension, and the surviving zeta values count precisely missing low angular modes. The exceptional low-degree cases are essential: X has nonzero constant at D=4, and the scalar Neumann zero-angular-mode replacement contributes a separate −1/2. A separate geometric/topological generalization may be possible through full-form heat trace and subtraction of harmonic forms; its scope is not assumed here.
+
+## General smooth-shell coexact topology
+
+[All smooth Euclidean shell finite-enclosure theorem](Smooth-Shell-Coexact-Betti-Constants.md): explicit positive-mode coexact form constants in terms of alternating Betti-number sums for all degrees, with disconnected topology and absolute/relative boundary conditions. In even dimension the scalar and physical vector constants become (0,−b0,−b0,b0−b1) of the interface. Classical inside/outside parity (Bordag et al. 2001 Eq3.65), local heat invariants, Teo’s geometric Hodge framework and Mayer–Vietoris explicitly credited. Two mathematical audits ([prior](Audit-Smooth-Shell-Prior.md), [geometry](Audit-Smooth-Shell-Geometry.md)). Finite enclosing ball spectral differences only; no new parity principle, exterior free-energy limit or physical force claim.
