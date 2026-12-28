@@ -28,6 +28,8 @@ Selected high-value work, ranked by mathematical scope and the strength of the e
 
 **[Macdonald-permanental count laws: finite complex criterion](Probability/Sra-Macdonald-QT-Permanent-Finite-Complex-Cycle-Criterion-20261228/README.md)** · Full Sra Problem6.2: finitely many squarefree aggregate cycle sums iff all coefficients nonnegative; classical heap positivity credited, O(n³2^n) exact DP. Dual audits. [Full-escape Markov LR law](Mathematical-Physics/Lorenz-MoseritzSchmidt-Ketzmerick-Markov-LeftRight-Midpoint-Equilibrium-20261228/Full-Escape-Horizon-Classification.md) classifies arbitrary reducible/periodic survivor graphs and quadratic horizon crossover; dual audits, not quantum.
 
+**[Growing-graph finite Toeplitz Lean core](Probability/Jorritsma-Maillard-Morters-GrowingGraph-Sharp-BarelySupercritical-Rate-20261228/GrowingToeplitz-Lean/README.md)** · 55 actual declarations, independent replay 110 standard-or-fewer axiom reports. Exact inverse, Robin energy, eigenvector minimum and branching variance algebra; stochastic graph theorem remains prose.
+
 ## Top mathematical results
 
 | Rank | Result | What is new in this packet | Evidence and limits |
