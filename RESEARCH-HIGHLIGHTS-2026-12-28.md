@@ -9,6 +9,10 @@
 
 **[Q17 odd inversion obstruction: actual Lean theorem](Graph-Theory/Horsch-Picasarri-Arrieta-FixedInversion-Q17-OddObstruction-EvenTheorem-20261228/Lean-Odd-Obstruction/README.md)** · 41 declarations and 82 standard-only axiom reports; all actual tournament arcs, cut counts, individual outdegree parity under any sequence of exact odd p inversions, explicit family contradiction. Full existential negative-feasibility answer, not full classification or the APX theorem.
 
+## Unconditional explicit output-size barriers for deletion-set product lists · 28 December
+
+**[Odd-cycle transversal product lists need N^{k/2} order in connected planar subcubic bounded-treewidth graphs](Graph-Algorithms/Saito-Tamura-ProductList-Explicit-LowerBounds-OCT-FVS-20261228/README.md)** · Every explicit k-product list requires at least (N/(2k)−1)^{k/2} entries on an infinite family, no f(k)N^C bound. FVS and compact list companion gives explicit exponential-in-k lower bounds. Source IPEC2026 asks representation lower bounds; prior conditional simultaneous-OCT obstruction and classical compact-list framework credited. Two cold audits, no lower bound for arbitrary compressed representations or FVS decision.
+
 ## Functional limit transfer for branching random walks and failure of almost-sure transfer · 28 December
 
 **[Empirical ancestral path FCLT at finite offspring mean; explicit counterexample to general a.s. convergence](Probability/Fellin-Kaiser-BRW-Ancestral-Functional-Transfer-AS-Counterexample-20261228/README.md)** · Conditional spatial convergence in probability for almost every surviving genealogy, even infinite offspring LlogL; a bounded-degree nearest-neighbor chain with all-start common Brownian FCLT and deterministic binary branching has two a.s. distinct subsequential endpoint laws. Perturbation gives irreducible counterexample with positive failure probability. Classical Seneta–Heyde/Biggins/Weibel prior; specific biased spatial GW a.s. remains open. Seven-page manuscript and two cold audits.
