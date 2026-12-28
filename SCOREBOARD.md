@@ -8,6 +8,8 @@
 
 - [Gabriel star and EMST DFS entropy companion](Computational-Geometry/Antic-Fiala-Gabriel-Stars-DFS-Entropy-20261228/README.md): exact star result and general bounds, not unrestricted source Q3.
 
+- [Three-token complete bipartite all-aspect asymptotics](Graph-Theory/BenitezBobadilla-ThreeToken-Bipartite-Domination-All-Aspect-20261228/README.md): exact two-phase formula and all-growth-rate leading term, not full finite or k≥4.
+
 - [Pareto spectra: exact orthant orbit, 2010 uniform mean and 2023 singular-count table](Random-Matrix-Theory/PintoDaCosta-Seeger-Sossa-Pareto-Spectral-Orbit-Mean-20261228/README.md): internally audited, prior Young ordinary spectral law explicitly credited; no random-count concentration claim.
 
 - [Reflecting random frequency criterion and quantitative Erlang transfer](Analysis/EvidencePress-He-Reflecting-Conormal-Random-Frequency-Reversibility-20261228/README.md): arbitrary bounded stationary ergodic forcing, finite Markov strictness, small irreversible witnesses; explicit prior exclusions credited.

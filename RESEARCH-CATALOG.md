@@ -8,6 +8,8 @@
 
 - [Exact Gabriel star and tree proximity bounds](Computational-Geometry/Antic-Fiala-Gabriel-Stars-DFS-Entropy-20261228/README.md). Exact all stars; general leaf bound; sharp algorithm-specific DFS entropy coefficient, not general optimum.
 
+- [Three-token domination all aspect ratios](Graph-Theory/BenitezBobadilla-ThreeToken-Bipartite-Domination-All-Aspect-20261228/README.md). Sharp two-phase coefficient, uniform o(n²) error and matching-label allocation; source balanced case credited.
+
 - [Pinto da Costa–Seeger Pareto eigenvalue mean and rectangular Pareto singular spectrum](Random-Matrix-Theory/PintoDaCosta-Seeger-Sossa-Pareto-Spectral-Orbit-Mean-20261228/README.md). Exact orthant orbit identity, 2010 uniform mean √n constant 2/√π through credited Young transfer, all rectangular mean-count formulas and crossover.
 
 - [Reflecting elliptic diffusion quenched reversibility classification](Analysis/EvidencePress-He-Reflecting-Conormal-Random-Frequency-Reversibility-20261228/README.md). Full reflecting random monotonicity iff detailed balance, strictness and O(N⁻¹ᐟ²) general cyclic-clock transfer; He’s prior periodic/closed cases credited.
