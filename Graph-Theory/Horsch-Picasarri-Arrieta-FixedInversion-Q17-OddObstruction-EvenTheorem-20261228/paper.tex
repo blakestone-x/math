@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Inv}{\operatorname{Inv}}
+\newcommand{\sinv}{\operatorname{sinv}}
+\newcommand{\Ftwo}{\mathbb F_2}
+\title{Fixed-size inversions and uniform inapproximability of arc-connectivity augmentation}
+\author{Blake Stone Research Repository\\\small Substantially AI-assisted research; independent review pending}
+\date{December 28, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Question 17 and prove Conjecture 19 of H\"orsch and Picasarri-Arrieta (MFCS 2026), also numbered Question 8.1 and Conjecture 8.3 in their latest preprint. First, for every $k\ge2$ and odd $3\le p\le2k$, a tournament of order $2k+2$ with edge-connectivity $2k+1$ cannot be made $k$-arc-strong by exact $p$-vertex inversions, although it is not a $k$-obstruction. We characterize odd-size feasibility on every tournament satisfying $n\ge p+2$; the uniform tournament threshold is $2k+3$. Conversely, for even $p\ge2$, every $2k$-edge-connected digraph on at least $p+2$ vertices can be made $k$-arc-strong by exact $p$-vertex inversions. Finally, we establish a single positive approximation gap for minimizing the number of at-most-$p$ inversions, uniformly over all fixed $p\ge3$ and $k\ge1$, unless $\mathrm P=\mathrm{NP}$. The last result uses batched stars in a bounded-degree Vertex Cover reduction, combined with the original paper's fixed-$p$ hardness bounds.
+\end{abstract}
+
+\section{Introduction and conventions}
+H\"orsch and Picasarri-Arrieta \cite{HP} develop connectivity augmentation by vertex-set inversions. Their characterization of exact-size feasibility requires a lower bound on the order of the digraph. Their approximation hardness for bounded-size inversions gives a constant factor gap for each fixed inversion bound $p$, but the published gap depends on $p$. The concluding questions ask, in particular, whether the order requirement can be removed and whether one positive inapproximability gap works for all $p$. This note resolves the literal existence question and the uniform hardness conjecture. It does not classify all small-order odd-inversion obstructions or determine the best approximation ratio.
+
+A digraph has no loops or same-direction parallel arcs; opposite arcs (digons) are allowed. An oriented graph has no digons. A tournament is an orientation of a complete graph. The underlying multigraph retains both edges of each digon. For a nonempty proper vertex set $S$, write $d_D^+(S)$ for arcs leaving $S$, $d_D^-(S)$ for arcs entering $S$, and $d_G(S)$ for the undirected cut size. A digraph is $k$-arc-strong if every such cut has at least $k$ arcs in each direction. We call $X$-inversion the reversal of all arcs with both endpoints in $X$. The operation is involutive. The digraph is $(k,p)$-invertible if some sequence of inversions of size exactly $p$ is $k$-arc-strong. Let $\sinv_k^{\le p}(D)$ be the minimum length of such a sequence when each inversion has at most $p$ vertices.
+
+We use the original definition of a $k$-obstruction only through its necessary property: a $k$-obstruction has a nonempty proper vertex set whose underlying cut has size exactly $2k$ \cite[Theorem 1.5 and preceding definition]{HP}. All examples below exclude even this necessary condition.
+
+\section{Odd inversions: a negative feasibility example}
+\begin{theorem}\label{odd}
+For every $k\ge2$ and every odd integer $3\le p\le2k$, there is a tournament of order $n=2k+2$ with $n\ge p+2$, whose underlying graph is $(2k+1)$-edge-connected and which is not a $k$-obstruction, but which is not $(k,p)$-invertible.
+\end{theorem}
+\begin{proof}
+Let $T$ be the regular tournament on the cyclic group $\mathbb Z/(2k+1)\mathbb Z$, with arc $i\to j$ if $j-i\in\{1,\ldots,k\}$ modulo $2k+1$. Add a new vertex $s$ with an arc $s\to v$ to every $v\in V(T)$. The old vertices have outdegree $k$; the new vertex has outdegree $2k+1$. The underlying graph is $K_{2k+2}$, whose minimum cut size is $2k+1$, so this tournament is not a $k$-obstruction.
+
+Inverting any odd number $p$ of vertices in a tournament preserves every vertex's outdegree modulo $2$. Indeed, for a selected vertex with $a$ outgoing arcs to the other selected vertices, its degree changes by $p-1-2a$, an even integer. Unselected degrees do not change. This parity invariant holds after every sequence of such inversions.
+
+A $k$-arc-strong tournament on $2k+2$ vertices has every outdegree in $\{k,k+1\}$, since both degrees must be at least $k$ and their sum is $2k+1$. All $2k+1$ old vertices are therefore forced to have outdegree $k$. The remaining vertex has outdegree at most $k+1$. This bounds the total by
+\[
+ (2k+1)k+(k+1)=nk+1<nk+k+1=\binom{n}{2}.
+\]
+Every tournament must have total outdegree $\binom n2$, a contradiction.
+\end{proof}
+The smallest member of this family has $k=2$, $p=3$ and $n=6$: orient a cyclic regular tournament on five vertices and add a universal source. It forces target outdegrees $2,2,2,2,2,3$, whose sum $13$ is less than the necessary $15$. Theorem~\ref{odd} answers Question 17 (current Question 8.1) affirmatively. In particular, the $n\ge p+2$ requirement alone cannot replace the larger order hypothesis in the source's odd-size characterization.
+
+\section{Even inversions: removing the additional order hypothesis}
+For even sizes we show that the extra condition $n\ge2k+2$ in \cite[Theorem 1.4]{HP} is unnecessary. The following elementary linear-algebra argument makes the flip space explicit. The underlying simulation of individual reversals in the presence of an inactive pair belongs to earlier work \cite{BHH}; we make no priority claim for that simulation.
+
+\begin{lemma}\label{span}
+Let $p\ge2$ be even and $n\ge p+2$. In $\Ftwo^{\binom n2}$, the span of the edge indicators of $p$-cliques in $K_n$ contains every vector of even weight. It is the full space when $p\equiv2\pmod4$, and exactly the even-weight space when $p\equiv0\pmod4$.
+\end{lemma}
+\begin{proof}
+For $p=2$ the generators are individual edges. Let $p\ge4$. Choose distinct vertices $a,b,c,d$ and a disjoint set $S$ of size $p-2$. The sum of the indicators of the four cliques on
+\[
+ S\cup\{a,c\},\quad S\cup\{a,d\},\quad
+ S\cup\{b,c\},\quad S\cup\{b,d\}
+\]
+is precisely the four-cycle $ac,ad,bc,bd$. Now take any distinct $a,b,c$ and a set $T$ of size $p-1$ containing $a$ but avoiding $b,c$. Summing the clique indicators on $T\cup\{b\}$ and $T\cup\{c\}$ leaves exactly the edges $bt,ct$ for $t\in T$. Pair the $p-2$ vertices of $T\setminus\{a\}$ and cancel their edges in pairs using four-cycles. This leaves only $ba,ca$. Hence the sum of any two incident edges belongs to the span. The line graph of $K_n$ is connected, so telescoping along a path of incident edges gives the sum of any two edge indicators. These generate the even-weight space. The parity of a $p$-clique's weight is the parity of $p(p-1)/2$, proving both claims.
+\end{proof}
+
+\begin{theorem}\label{even}
+If $D$ is a $2k$-edge-connected digraph on $n\ge p+2$ vertices and $p\ge2$ is even, then $D$ is $(k,p)$-invertible.
+\end{theorem}
+\begin{proof}
+Track each unordered vertex pair by a binary flip variable; an exact $p$-inversion adds its clique indicator. A pair with no arc or a digon is inactive: reversing it does not change the digraph.
+
+Suppose an inactive pair exists. Any desired set of flips on singly occupied pairs extends to an even-weight vector by setting the inactive coordinate appropriately. By Lemma~\ref{span}, it is attainable. To find a $k$-arc-strong target orientation with all digons preserved, use Jackson's extension of the Nash-Williams orientation theorem \cite[Theorem 2.3]{HP}. Preorient every double edge as its original digon and leave the remaining graph undirected. For every proper nonempty cut $S$, the number of preoriented arcs leaving $S$ plus half the remaining undirected cut size is exactly half the underlying cut size, hence at least $k$. Jackson's theorem completes this partial orientation to a $k$-arc-strong one. Its active flips are attainable.
+
+Otherwise $D$ is a tournament, so edge-connectivity implies $n\ge2k+1$. Choose $2k+1$ vertices and orient them as a cyclic regular tournament. For a nonempty proper subset of this core of size $a$, both directed cuts have size
+\[
+ ak-\binom a2=\frac{a(2k+1-a)}2\ge k.
+\]
+Attach each remaining vertex to the core by at least $k$ arcs in each direction (possible because the core has $2k+1$ vertices), and orient the remaining arcs arbitrarily. The resulting tournament is $k$-arc-strong: a cut splitting the core already has both directions witnessed there, and otherwise a vertex on the opposite side has $k$ arcs in each direction to the core.
+
+The regular core contains a directed triangle. Reversing its three arcs preserves all its outdegrees, hence its directed cut sizes and the entire target's $k$-arc-strongness. Thus we have two valid target tournaments that differ by three flips. At least one differs from $D$ in an even number of pairs, so Lemma~\ref{span} guarantees attainability.
+\end{proof}
+The theorem addresses the even-size alternative of Question 17. It does not remove the separate $n\ge p+2$ condition.
+
+
+\section{Exact all-order odd-size classification for tournaments}
+The obstruction in Theorem~\ref{odd} is part of a complete tournament characterization. We include it as a tournament-only refinement: the arbitrary-digraph odd-size classification without the source's larger order assumption remains open.
+
+\begin{theorem}\label{oddclass}
+Let $D$ be a tournament of order $n$, with $k\ge1$, odd $p\ge3$ and $n\ge p+2$. Then $D$ is $(k,p)$-invertible exactly in the following cases:
+\begin{enumerate}
+\item $n=2k+1$ and every vertex has outdegree parity $k$;
+\item $n=2k+2$ and exactly $k+1$ vertices have outdegree parity $k+1$;
+\item $n\ge2k+3$.
+\end{enumerate}
+When $n<2k+1$ it is impossible. In particular, the tournament-only uniform order bound $2k+3$ is sharp whenever $p\le2k$.
+\end{theorem}
+\begin{proof}
+An odd $p$-clique indicator is an even-degree graph. The four-clique cancellation used in Lemma~\ref{span} is also valid for odd $p$, giving every four-cycle. Every even-degree graph is a sum of triangles over $\Ftwo$: decompose its edges into cycles and triangulate each cycle by a fan. An even-weight even-degree graph is then a sum of an even number of triangles. Pair the triangle terms. Any two triples of vertices can be joined by a sequence of triples differing in one vertex at a time, and the sum of consecutive triangles is a four-cycle. Telescoping gives the sum of the two original triangles. Therefore the $p$-clique span contains every even-weight even-degree graph. If $p\equiv3\pmod4$ a $p$-clique has odd weight and the span is the entire even-degree space; if $p\equiv1\pmod4$ the span is exactly its even-weight subspace. This span argument uses the same elementary inversion identities as the earlier fixed-size simulation literature \cite{BHH}.
+
+Suppose there is a $k$-arc-strong tournament on these labels with the prescribed vertex outdegree parities. Its difference from $D$ is an even-degree graph. If $p\equiv1\pmod4$ and the difference has odd weight, reverse a directed triangle in the target. Such a triangle exists in every strongly connected tournament. A triangle reversal preserves all scores, hence all directed cut sizes (the outgoing cut of $S$ equals the sum of its scores minus $\binom{|S|}{2}$), and changes the parity of the flip set. By the span description the resulting target is attainable. Thus it suffices to construct a suitable parity-matched target.
+
+If $n<2k+1$, degree bounds already prohibit $k$-arc-strongness. At $n=2k+1$ all target scores must be $k$; the regular cyclic tournament works if this parity holds everywhere. At $n=2k+2$ all target scores must be $k$ or $k+1$, with precisely $k+1$ of each by the total score identity. When the parity count permits this, delete a vertex from a regular cyclic tournament on $2k+3$ vertices to obtain half the vertices with score $k$ and half with score $k+1$, and relabel to match the desired parities. Both targets have all in- and outdegrees at least $k$. For a cut, use its smaller side of size $a\le k+1$; both directed cut counts are at least $ak-\binom a2\ge k$, as $a\le2k$. Thus they are $k$-arc-strong.
+
+For odd $n=2m+1\ge2k+3$, start with a regular tournament of score $m$. The number of labels whose prescribed parity differs from $m$ is even, since the total score of every tournament equals $\binom n2$. Pair these labels and reverse the unique arc of each pair. This changes each wrong-parity score by one, and all in- and outdegrees remain at least $m-1\ge k$. For the smaller side of any cut, of size $a\le m$,
+\[
+ a(m-1)-\binom a2\ge m-1\ge k
+\]
+because $m\ge2$ and $a\le2(m-1)$. The target is $k$-arc-strong.
+
+For even $n=2m\ge2k+3$, start with a near-regular tournament obtained by deleting a vertex from a regular tournament of order $2m+1$. Exactly $m$ scores are $m$ and $m$ are $m-1$. Let $r$ be the number of labels whose prescribed parity is $m\bmod2$. The total score identity implies $r\equiv m\pmod2$. Relabel to match as many parities as possible, so that all $|r-m|$ unmatched labels are in a single degree class. Pair these unmatched labels and reverse the unique arcs of the pairs. All in- and outdegrees remain at least $m-2\ge k$, and the parities are correct. When $m\ge4$, the smaller cut side has size $a\le m\le2(m-2)$, so both directed cut counts are at least $a(m-2)-\binom a2\ge m-2\ge k$. The only remaining even case is $n=6$, $k=1$. Here $r\in\{1,3,5\}$, and at most one pair is reversed. In each direction at most one vertex has degree one, with all other vertices of degree at least two. On a smaller cut side with $a\le3$, the cut count is at least $2a-1-\binom a2\ge1$. This supplies the required target in every case.
+
+Finally, sharpness under $p\le2k$ follows directly from Theorem~\ref{odd}.
+\end{proof}
+
+\section{Uniform inapproximability for bounded-size inversions}
+
+\begin{theorem}\label{hard}
+There is an absolute constant $\varepsilon>0$ such that, for each fixed pair of integers $p\ge3$ and $k\ge1$, a polynomial-time $(1+\varepsilon)$-approximation for $\sinv_k^{\le p}$ on oriented graphs with $2k$-edge-connected underlying graphs implies $\mathrm P=\mathrm{NP}$.
+\end{theorem}
+\begin{lemma}\label{batch}
+Let $G=(V,E)$ be a nonempty graph of maximum degree at most three, put $n=|E|$, and let $\tau$ denote its vertex-cover number. For fixed $p\ge4$ and $k\ge1$, construct an oriented graph $D$ in polynomial time with
+\[
+ \frac{n+\tau}{p}\ \le\ \sinv_k^{\le p}(D)\
+ \le\ \frac{n+\tau}{p-3}+1.
+\]
+Its underlying graph is $2k$-edge-connected. From any feasible inversion sequence of length $L$, one can extract a vertex cover of $G$ of size at most $pL-n$ in polynomial time.
+\end{lemma}
+\begin{proof}
+Associate an element vertex $x_e$ with each edge $e\in E$ and a center vertex $y_v$ with each vertex $v\in V$. The element vertices form an independent set and the center vertices form an independent set. Add $y_v\to x_e$ for each incidence $v\in e$. Introduce an anchor tournament $A$ of odd order at least $\max(2k+1,(2k-1)n)$ and orient it cyclically regularly. It is $k$-arc-strong by the cut formula above.
+
+For each $x_e$, choose $k$ incoming and $k-1$ outgoing private anchor neighbors, with all these chosen vertices distinct over all $e$. Add the corresponding arcs, making its initial outdegree exactly $k-1$. For each center $y_v$, add arcs from $k$ distinct anchor vertices to $y_v$ and arcs from $y_v$ to $k$ other anchor vertices. Different centers may reuse anchor vertices. The induced core on $A$ and all centers is $k$-arc-strong, by the same cut argument as in Theorem~\ref{even}. This completes $D$.
+
+\emph{Lower bound and extraction.} Let an arbitrary sequence of $L$ inversions of at most $p$ vertices make $D$ $k$-arc-strong. Each element's outdegree must increase from $k-1$ to at least $k$. Thus at least one initially incoming arc must be reversed, so that some inversion includes the element and an initially incoming neighbor. Choose one such neighbor per element. It is either its incident center or one of its private incoming anchor vertices. The distinct chosen neighbors form a cover of $E$ by incident-edge sets associated with centers, plus singletons associated with private neighbors. Replace each singleton by an incident endpoint of its edge, at no additional cost. This extracts a vertex cover of $G$ of size at most the number of distinct chosen neighbors. Every element vertex and every chosen neighbor appears in some inversion, and the two categories are disjoint. Consequently the number of chosen distinct neighbors is at most $pL-n$. In particular $pL\ge n+\tau$. The argument works even if the inversions alter anchor arcs or involve repeated vertices in different sets.
+
+\emph{Upper bound.} Choose a minimum vertex cover. Assign each edge to one of its chosen endpoints. Form one item consisting of each used center and its assigned element vertices. Items are disjoint and each has size at most four, because $G$ has maximum degree three. Total size is at most $n+\tau$. Pack these items in bins of capacity $p$ by the next-fit rule. Every nonlast bin has load at least $p-3$, because the next item has size at most four and did not fit. Thus at most $(n+\tau)/(p-3)+1$ bins suffice.
+
+Invert the set of vertices in each bin. No anchor vertex is selected, and centers are independent, so no core arcs change. Each element's assigned incidence arc reverses, giving at least one outgoing arc to the core. Additional incidence flips can only help its outdegree; its $k$ private incoming and $k-1$ private outgoing anchor arcs remain untouched. Consequently every element has at least $k$ incoming and outgoing arcs to the unchanged $k$-arc-strong core, which implies the whole digraph is $k$-arc-strong. This proves the upper bound and, since its underlying graph is unchanged by inversions, also $2k$-edge-connectivity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{hard}]
+Minimum Vertex Cover in graphs of maximum degree three is APX-hard by Alimonti and Kann \cite{AK}. In particular there is a fixed rational $\delta\in(0,1]$ for which a polynomial-time $(1+\delta)$-approximation would imply $\mathrm P=\mathrm{NP}$. Put
+\[
+ P_0=\left\lceil3+\frac{192}{\delta}\right\rceil,
+ \qquad \varepsilon_0=\frac{\delta}{64}.
+\]
+For every $p\ge P_0$, we have $p/(p-3)\le1+\delta/64$.
+
+Suppose an approximation algorithm with factor $1+\varepsilon_0$ exists for some fixed $p\ge P_0$ and $k\ge1$. On a nonempty Vertex Cover instance $G$, let $R=\lceil16p/\delta\rceil$ and apply Lemma~\ref{batch} to the disjoint union of $R$ copies of $G$. It has $Rn$ edges and vertex-cover number $R\tau$. By the upper bound the algorithm outputs a feasible sequence of length $L_{\mathrm{alg}}$ satisfying
+\[
+ L_{\mathrm{alg}}\le(1+\varepsilon_0)\left(\frac{R(n+\tau)}{p-3}+1\right).
+\]
+Extract a cover by the lower-bound procedure and take the best cover among the $R$ copies. It has size at most $(pL_{\mathrm{alg}}-Rn)/R$. Since $n\le3\tau$ and $\tau\ge1$, its relative excess over $\tau$ is at most
+\[
+\begin{aligned}
+ \frac{\tau_{\mathrm{alg}}-\tau}{\tau}
+ &\le 4\left[(1+\varepsilon_0)\frac p{p-3}-1\right]
+    +\frac{p(1+\varepsilon_0)}R \\
+ &\le 4\left[\left(1+\frac{\delta}{64}\right)^2-1\right]
+    +\frac{\delta(1+\delta/64)}{16}<\delta.
+\end{aligned}
+\]
+This is a forbidden polynomial-time approximation for cubic Vertex Cover. All constructions are polynomial for fixed $p,k$, and their replication depends only on the fixed constants, not on the instance's size. The bound applies to every $p\ge P_0$ and every $k\ge1$.
+
+For the finitely many remaining $3\le p<P_0$, the source \cite[Theorems 5.3 and 5.9]{HP} provides a positive hardness constant for each $p$, explicitly independent of $k$. The minimum of those finitely many positive constants and $\varepsilon_0$ is positive. Taking half that minimum gives the absolute $\varepsilon$ required in the theorem.
+\end{proof}
+
+\paragraph{Value-gap formulation.} The same bounds also give a direct gap if the approximation problem is stated in terms of estimating the optimum: use the standard constant-gap version of cubic Vertex Cover. For $\tau\le t$ versus $\tau\ge(1+\delta)t$, it suffices to consider $t\ge1$ and $n\le3t$. On $R$ copies the yes upper bound is $U=R(n+t)/(p-3)+1$. The no lower bound is at least $R(n+t)(1+\delta/4)/p$. Their ratio is at least
+\[
+ \frac{1+\delta/4}{p/(p-3)+p/[R(n+t)]}
+ \ge \frac{1+\delta/4}{1+5\delta/64}>1+\delta/64.
+\]
+Thus the large-$p$ gap remains uniform even with this convention.
+
+The source's fixed-$p$ gap came from a hypergraph matching reduction in which increasing the hyperedge size also increased the universe size relative to the gain from each packed hyperedge. Here the total number of inverted vertices controls both selected elements and distinct incidence witnesses. Batching bounded-size stars keeps the cost loss from unused inversion capacity at most three vertices per bin. The ratio converges to one as $p$ grows, preserving the input cover gap. Theorem~\ref{hard} gives the requested uniform hardness conjecture, not an explicit optimal hardness constant.
+
+\section*{Scope and verification}
+The existential odd-size question, the exact tournament characterization, the even-size sufficiency extension, and the uniform bounded-size hardness conjecture have been independently checked internally by separate AI-assisted proof reviewers. This is not external peer review or a formal Lean verification. Prior-art searches were conducted against the original published and latest preprint versions, related inversion simulation and orientation literature, and publicly indexed result registries. Research priority remains provisional. The remaining algorithmic questions (uniform upper approximation factor and the two parameterized complexity questions) are not answered here.
+
+\section*{AI disclosure}
+This manuscript was developed with substantial generative AI assistance, including theorem discovery, proof construction, literature search, and adversarial mathematical checks. It is part of Blake Stone's independent mathematical research repository, \url{https://github.com/blakestone-x/math}. External mathematical review has not been completed.
+
+\begin{thebibliography}{9}
+\bibitem{HP} F. H\"orsch and L. Picasarri-Arrieta.
+Increasing arc-connectivity by bounded- and fixed-size inversions.
+\emph{MFCS 2026}, LIPIcs 386, Article 52.
+\href{https://doi.org/10.4230/LIPIcs.MFCS.2026.52}{doi:10.4230/LIPIcs.MFCS.2026.52}.
+Full preprint, version 3, 18 November 2026: \url{https://arxiv.org/abs/2604.22584v3}.
+\bibitem{BHH} J. Bang-Jensen, F. Havet, F. H\"orsch, C. Rambaud, A. Reinald, and C. Silva.
+Making an oriented graph acyclic using inversions of bounded or prescribed size.
+Preprint, \url{https://arxiv.org/abs/2511.22562}, 2025.
+\bibitem{AK} P. Alimonti and V. Kann.
+Some APX-completeness results for cubic graphs.
+\emph{Theoretical Computer Science} 237 (2000), 123--134.
+\href{https://doi.org/10.1016/S0304-3975(98)00158-3}{doi:10.1016/S0304-3975(98)00158-3}.
+\end{thebibliography}
+\end{document}
+

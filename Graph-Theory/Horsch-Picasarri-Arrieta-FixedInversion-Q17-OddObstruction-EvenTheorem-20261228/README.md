@@ -13,3 +13,5 @@ The companion shows **no even-p counterexample** for simple directed graphs allo
 ## Stronger exact tournament classification
 
 [All-order odd p classification](Odd-Tournament-Classification.md), n≥p+2. At n=2k+1 all outdegree parities must equal k mod 2; at n=2k+2 precisely k+1 labels must have parity k+1; at n≥2k+3 every tournament can be made k-arc-strong. For smaller n impossible by degree. This gives a sharp threshold for tournaments wherever p permits the counterexample; non-tournament odd threshold remains open. Elementary matching-edge parity adjustment and classical clique span/triangle toggle. [Cold audit 1](Tournament-Audit-1.md) · [Cold audit 2](Tournament-Audit-2.md) · [Director](Tournament-Director-Audit.md).
+
+**[Combined 7-page standalone manuscript](paper.pdf)** · [LaTeX](paper.tex) · [BibTeX](references.bib) · [SHA256SUMS](SHA256SUMS). Includes complete Conjecture19/8.3, Q17 both branches, and exact odd tournament classification. Compiled cleanly and all pages visually inspected, substantial AI assistance disclosed. No external review or formal verification claimed for the combined manuscript.
