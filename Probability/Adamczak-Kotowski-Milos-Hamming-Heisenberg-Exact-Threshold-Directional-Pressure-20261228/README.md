@@ -128,3 +128,7 @@ Audit checklist: source's exponent 2^{C(X)}, rate beta/(n−1), singleton cycles
 ## Lean verification of exact core mechanisms
 
 [21 exact finite and scalar declarations](ColorAlignment-Lean/README.md) prove actual finite color averages and variance/Chebyshev, weighted finite symmetric alignment, critical Potts tie and stationary relation. Independent module+importer replay passed; the full stochastic/Haar/quantum tomography theorems remain prose.
+
+## Continuous spin-half critical window: exact cycle scale
+
+[Spin-half complete-graph critical theorem](SpinHalf-Critical-Cycle-Scale.md) proves the sharp N^{3/4} largest-cycle scale in probability at every finite scaled parameter τ, strong ranked ℓ² tightness and absence of Gaussian residual squared-mass dust. Prior spin quartic scaling/representation credited; no unique ranked-cycle law or Poisson–Dirichlet conclusion. Two cold mathematical audits passed and direct live prior checks found no matching result.
