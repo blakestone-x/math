@@ -82,3 +82,8 @@ This covers first §8 question in explicit broad bounded nondegenerate topology.
 ## Effective isospectrality criterion beyond Young diagrams
 
 [Companion theorem](NonYoung-Effective-Isospectral-Criterion.md) gives an exact finite-moment criterion for all finite weighted block diagrams with integer multiplicities in the structural-rank normalization: for two diagrams of total type count s, the first 2^s−1 moments suffice. It also gives a localized polynomial certificate and a singly exponential exact algorithm. This addresses §8's second direction effectively, not by geometric classification; prior graphon tree sums, Alonso–Mora–Raimondo (1992) product-degree/order bound and LICS2023 EqAlg decidability explicitly credited. This finite criterion is a direct prior-derived application.
+
+
+## Actual formal-series inverse in Lean
+
+[37 independently replayed declarations](Actual-Young-Spectral-Inverse-Lean/README.md) verify the literal formal exponential coefficient law, finite coefficient and derivative recurrences, explicit two-sided recursive inverse, finite atom-weight identification on distinct common support, all-order triangle and square Catalan benchmarks, and exact finite diagonal histogram floor-step survival. Continuum geometry, limiting random-matrix laws, analytic Stieltjes inversion, absolute continuity and determinacy for general measures are still prose.
