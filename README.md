@@ -1,5 +1,11 @@
 # Mathematical research — Blake Stone
 
+## When does a Gaussian signal cross a barrier? · 28 December 2026
+
+[Fixed unequal barriers](Probability/Feldheim-Feldheim-Mukherjee-Two-Sided-Barriers-20261228/README.md) and [rare high crossings](Probability/Gaussian-Rare-Events-and-Hard-Walls-20261228/README.md) lead to different spectral tests. The first proposal gives a formula for the cost of staying inside any fixed interval. The second characterizes when a short-interval crossing rate remains valid over arbitrarily long times. Even with smooth paths and compact spectrum, the normalized long-time rate can have any closed subinterval of $[0,1]$ as its cluster set.
+
+[Fixed-barrier paper](Probability/Feldheim-Feldheim-Mukherjee-Two-Sided-Barriers-20261228/Barriers.pdf) · [High crossings, lattice walls and Gaussian maxima](Probability/Gaussian-Rare-Events-and-Hard-Walls-20261228/Gaussian-walls.pdf). Both are proof proposals awaiting independent review.
+
 ## How fast can a random walk cover a graph? · 28 December 2026
 
 At $n\log n$ steps, how large can the chance of having seen all $n$ vertices be? [The proposed sharp limit is $1/e$](Probability/Dubroff-Kahn-Early-Cover-Exponent-20261228/README.md). The complete graph achieves it. With at most three neighbors per vertex the corresponding time doubles.

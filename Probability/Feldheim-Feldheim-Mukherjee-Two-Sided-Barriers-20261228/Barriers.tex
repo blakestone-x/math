@@ -1,0 +1,252 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=0.91in,bottom=0.94in,left=1in,right=1in,headheight=22pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,bm,booktabs,array}
+\usepackage[final]{microtype}
+\usepackage{graphicx,xcolor,fancyhdr,enumitem,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing}
+\definecolor{ink}{HTML}{172C44}
+\definecolor{accent}{HTML}{005B58}
+\definecolor{ice}{HTML}{E3F3F2}
+\definecolor{ochre}{HTML}{A7440A}
+\definecolor{lightline}{HTML}{B4CACE}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Asymmetric barriers for Gaussian fields},
+  pdfauthor={Blake Stone math project with OpenAI Codex}]{hyperref}
+\usepackage{bookmark}
+\usepackage{titlesec}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\textcolor{accent}{\thesection}}{0.65em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{accent}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{2.1ex plus .5ex minus .2ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .5ex minus .2ex}{.6ex}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{ink}ASYMMETRIC BARRIERS}
+\fancyhead[R]{\sffamily\footnotesize\color{accent}PROBABILITY \quad / \quad GAUSSIAN FIELDS}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink}Research draft \enspace $\cdot$ \enspace 28 December 2026}
+\fancyfoot[R]{\sffamily\small\color{accent}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{lightline}\leaders\hrule height 0.45pt\hfill}}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2.3pt plus .5pt minus .5pt}
+\setlength{\emergencystretch}{1.8em}
+\setlist{nosep,leftmargin=*}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheoremstyle{packet}{7pt}{6pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{packet}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\D}{\mathbb D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\kk}{\kappa}
+\newcommand{\la}{\lambda}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sect}[1]{Section~\ref{#1}}
+\newcommand{\figcaptiontext}[1]{\par\smallskip\begingroup\small\sffamily\color{ink}\noindent#1\par\endgroup}
+\begin{document}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\ph}{\varphi}
+\newcommand{\pbar}{\overline\Phi}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\KL}{\mathrm{D}}
+\newcommand{\one}{\bm 1}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\wh}{\widehat}
+\newcommand{\sg}{\sigma}
+\newcommand{\Mc}{\mathcal M}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\vhat}{\wh v}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\om}{\Omega}
+\newcommand{\score}{\mathcal S}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\J}{\mathcal J}
+\newcommand{\I}{\mathcal I}
+\newcommand{\K}{\mathcal K}
+\newcommand{\T}{\mathbb T}
+\newcommand{\A}{\mathcal A}
+\newcommand{\lc}{L^2_{\rm loc}}
+\newcommand{\st}{\mathrm{st}}
+\newcommand{\positive}{\mathrm{pos}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\cost}{\mathfrak c}
+\newcommand{\cen}{\mathfrak C}
+\newcommand{\en}{\mathcal E}
+\newcommand{\ba}{\overline}
+\newcommand{\rk}{\mathcal H}
+\newcommand{\epsa}{\varepsilon}
+\newcommand{\oneB}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Diff}{\operatorname{Diff}}
+\newcommand{\rate}{\mathcal R}
+\newcommand{\sinc}{\operatorname{sinc}}
+\thispagestyle{empty}
+{\noindent\color{accent}\sffamily\bfseries RESEARCH DRAFT \hfill 28 DECEMBER 2026\par}
+\vspace{5pt}
+{\color{lightline}\hrule height 0.8pt}
+\vspace{12pt}
+{\noindent\LARGE\bfseries\sffamily\color{ink}
+Asymmetric barriers for Gaussian fields\\[3pt]
+and the cost of shifting the mean\par}
+\vspace{8pt}
+{\noindent\sffamily Blake Stone math project \enspace $\cdot$ \enspace AI-assisted proof proposal with OpenAI Codex\par}
+\vspace{13pt}
+
+\noindent
+Let $X$ be a real continuous stationary centered Gaussian process.
+What is the exponential cost of staying between two unequal barriers
+throughout $[0,T]$? For $I=(a,b)$ we propose the formula
+\begin{equation}\label{eq:first}
+ \boxed{\displaystyle
+ \lim_{T\to\infty}\frac{-1}T\log\PP\{X([0,T])\subset I\}
+     =\inf_{z\in I}\left\{\frac{z^2}{2m}+\cost_\mu(I-z)\right\}.}
+\end{equation}
+Here $m$ is the spectral density at zero in the symmetric derivative
+sense, assumed positive and possibly infinite. We use frequencies
+in cycles per unit time. The second term is a centered cost obtained
+from finite intervals and linear tilts of Gaussian measure.
+It always has a limit per unit time. It only sees the absolutely
+continuous part of the spectrum.
+
+\medskip
+\noindent\textbf{The question.}
+Feldheim, Feldheim and Mukherjee \cite[Remark 8]{FFM} asked for
+existence of the asymmetric barrier exponent under this spectral
+hypothesis and a mild regularity assumption. Formula~\eqref{eq:first}
+allows both signs of $a$, as well as $a=0$, and includes one-sided
+constraints by allowing one infinite endpoint. It also applies in
+discrete time. We give extensions to fields on boxes, a
+large-deviation law for the mean under the barrier, and a comparison
+for adding independent Gaussian noise.
+
+\medskip
+\noindent\textbf{The mechanism.}
+Courtade's tilted Gaussian correlation inequality
+\cite[Corollary 2]{Courtade} gives subadditivity for a cost with
+mean fixed at zero. For a shifted profile, repeat it periodically
+and average over all phases. Convexity then bounds the cost below
+by the same centered cost at the \emph{average} shift.
+This leaves a scalar optimization. A low-frequency shift with
+nearly constant mean attains the other bound.
+
+\medskip
+\noindent\textbf{Other questions from \cite{FFM}.}
+We prove strict comparison for the ball exponent when the added
+spectrum has a nonzero absolutely continuous component, and for
+one-sided persistence when $0<m<\infty$ and the added spectral
+density at zero is zero. The infinite-density exception matters
+for the literal statements of Remarks 3 and 4. We also discuss
+the continuity question in Remark 5.
+
+\medskip
+\noindent\textbf{Status.}
+Proofs proposed for independent review. Finite calculations in
+the accompanying files test specific identities and examples.
+
+\newpage
+\section{Definitions and main theorem}\label{sec:main}
+
+Work on $E=\R^d$ or $E=\Z^d$, $d\ge1$, using Lebesgue or counting
+measure. Let $X$ be a centered real stationary Gaussian field, with
+continuous paths in the real-parameter case. Its spectral measure
+$\mu$ is finite, symmetric, and supported on $\R^d$ or
+$\T^d=[-1/2,1/2)^d$, respectively, with the convention
+\[
+ \E X(s)X(t)=\int e^{2\pi\ii(t-s)\cdot\xi}\dd\mu(\xi).
+\]
+Write $Q_T=E\cap[0,T)^d$, $V_T=T^d$ with integer $T$ on the lattice.
+In statements about continuous fields we include boundary points
+when imposing constant barriers. For closed intervals this follows
+automatically by continuity. Write $H_T(I)$ for the negative natural
+logarithm of the probability that all values on this box lie in $I$.
+
+Let $J$ be a proper open interval containing zero. One endpoint
+may be infinite. For finite $S\subset E$ define the centered cost
+\begin{equation}\label{eq:C}
+ \cen_\mu(S,J)=-\log\inf_{\beta\in\R^S}
+       \E\left[\exp\Big(\sum_{s\in S}\beta_s X(s)\Big)
+                     \oneB_{\{X(s)\in\overline J,\ s\in S\}}\right].
+\end{equation}
+For an arbitrary set of sites take the supremum over its finite
+subsets. The centered cost per unit volume will be
+\begin{equation}\label{eq:c}
+ \cost_\mu(J)=\lim_{T\to\infty}\frac{\cen_\mu(Q_T,J)}{V_T}
+             =\inf_{T>0}\frac{\cen_\mu(Q_T,J)}{V_T},
+\end{equation}
+with positive integer $T$ on the lattice. We prove the assertions
+in \eqref{eq:c} below. For $J=(-r,r)$ evenness makes $\beta=0$
+optimal. In general the tilt enforces zero conditional mean at
+every site used in the computation.
+
+For $0\le m<\infty$ our assumption at the origin is
+\begin{equation}\label{eq:tangent}
+ T^d\mu(\,\cdot\,/T)\ \xrightarrow{\ \mathrm{vague}\ }\ m\,\dd\xi
+                \quad\text{on }\R^d .
+\end{equation}
+On the torus use the indicated fundamental domain.
+In dimension one, symmetry makes this equivalent to
+\begin{equation}\label{eq:derivative}
+ \lim_{x\downarrow0}\frac{\mu([-x,x])}{2x}=m.
+\end{equation}
+Indeed the masses on intervals with one endpoint at zero determine
+the vague limit, with no atom at zero when $m$ is finite.
+For $m=\infty$ we instead assume
+\begin{equation}\label{eq:infinite}
+ T^d\mu(\{|\xi|\le 1/T\})\longrightarrow\infty ,
+\end{equation}
+again equivalent to \eqref{eq:derivative} for $d=1$.
+These conditions may be taken for real $T$ also on the lattice,
+as integer dilations give the same hypotheses by approximation.
+Write $q_m(z)=z^2/(2m)$ with $q_\infty=0$ and $q_0$ equal to zero
+at zero and $+\infty$ elsewhere.
+
+\begin{thm}[Barrier exponent]\label{thm:main}
+Let $I$ be any nonempty proper open interval, possibly a half-line.
+Under \eqref{eq:tangent} or \eqref{eq:infinite} with $0<m\le\infty$,
+\begin{equation}\label{eq:main}
+ \lim_{T\to\infty}\frac{H_T(I)}{V_T}
+      =\inf_{z\in I}\{q_m(z)+\cost_\mu(I-z)\}.
+\end{equation}
+The result holds also with either or both finite endpoints included.
+For $m=0$ it holds when $0\in I$ or $0\notin\overline I$,
+and at a finite endpoint zero if $\mu$ has a nonzero absolutely
+continuous part. In that last case the cost per volume is infinite.
+\end{thm}
+
+For $d=1$, \cite[Theorem 1]{FFM} already proves existence in
+the one-sided case under its log-moment assumption and
+$0<m\le\infty$. Their Fourier convention uses angular frequencies
+so our $m$ is $2\pi$ times their symmetric spectral derivative.
+For example, independent $N(0,v)$ variables on the lattice have
+$m=v$. In this case the formula reduces to the usual scalar
+Gaussian probability, as checked in \sect{sec:examples}.
+
+\input{Center}
+\input{Shift}
+\input{Mean}
+\input{Strict}
+\clearpage
+\input{Examples}
+\input{References}
+\end{document}

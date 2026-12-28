@@ -1,5 +1,12 @@
 # Research catalog — Blake Stone
 
+## Probability · Gaussian barriers and rare events · 28 December 2026
+
+- [Fixed asymmetric barriers](Probability/Feldheim-Feldheim-Mukherjee-Two-Sided-Barriers-20261228/README.md). Periodic averaging after entropy centering, one-sided and two-sided exponents, conditional mean and strict spectral comparison. Includes an infinite-density exception in the source's stated class.
+- [Rare Gaussian exceedances and hard walls](Probability/Gaussian-Rare-Events-and-Hard-Walls-20261228/README.md). Uniform block estimate without a dimension cap, spectral cutoff, sharp high-level persistence tests and counterexamples, Li–Shi profiles and an optimal power for the Gaussian maximum.
+
+Both research proposals include editable proofs, primary-source comparisons, finite checks, quadrature probes and explicit open boundaries.
+
 ## Probability · Extremal and early cover times · 28 December 2026
 
 Three proof proposals, with primary-source comparisons, editable manuscripts, finite checks and saved transcripts. Independent review is pending.

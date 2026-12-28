@@ -1,5 +1,15 @@
 # Proof fleet scoreboard
 
+## Gaussian crossings and hard walls · 28 December 2026
+
+**Proof proposals awaiting independent review.** The source-level questions and exceptions are distinguished in the two proof reviews.
+
+| Question | Proposed result | Evidence and limits |
+|---|---|---|
+| [Feldheim–Feldheim–Mukherjee, Remark 8](Probability/Feldheim-Feldheim-Mukherjee-Two-Sided-Barriers-20261228/README.md) | Fixed asymmetric barrier exponent, centered pressure formula and conditional large deviations for the mean. Strictness in Remark 4 with an infinite-density exception for one-sided persistence. | [Paper](Probability/Feldheim-Feldheim-Mukherjee-Two-Sided-Barriers-20261228/Barriers.pdf) · [Review](Probability/Feldheim-Feldheim-Mukherjee-Two-Sided-Barriers-20261228/Audit.md). Includes a directional variance deficit, exact phase-average checks and correlated-chain tests. |
+| [When is the Pickands rate uniform in time?](Probability/Gaussian-Rare-Events-and-Hard-Walls-20261228/README.md) | Necessary and sufficient spectral tests, all cluster intervals for smooth signals and signed correlations. Optimal power comparison for Gaussian maxima. | [Paper](Probability/Gaussian-Rare-Events-and-Hard-Walls-20261228/Gaussian-walls.pdf) · [Review](Probability/Gaussian-Rare-Events-and-Hard-Walls-20261228/Audit.md). Assumes the local Pickands covariance expansion for continuous signals. |
+| [Li–Shi hard-wall profile and spectral extension](Probability/Gaussian-Rare-Events-and-Hard-Walls-20261228/Harmonic.tex) | Conditional large deviations, critical windows, a budget of violations and moving walls. | [Spectral hypotheses](Probability/Gaussian-Rare-Events-and-Hard-Walls-20261228/Spectral.tex) · [Proof](Probability/Gaussian-Rare-Events-and-Hard-Walls-20261228/Profiles.tex). The Gaussian free field probability and critical minimizer were already obtained by Li and Shi. |
+
 ## How fast can a random walk cover a graph? · 28 December 2026
 
 **Proposed proofs awaiting independent review.** The earlier internal audits of the periodic planar constructions apply to those constructions only.

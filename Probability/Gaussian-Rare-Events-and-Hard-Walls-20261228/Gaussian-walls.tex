@@ -1,0 +1,225 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=0.91in,bottom=0.94in,left=1in,right=1in,headheight=22pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,bm,booktabs,array}
+\usepackage[final]{microtype}
+\usepackage{graphicx,xcolor,fancyhdr,enumitem,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing}
+\definecolor{ink}{HTML}{172C44}
+\definecolor{accent}{HTML}{8E244D}
+\definecolor{ice}{HTML}{FCEBF0}
+\definecolor{ochre}{HTML}{006F73}
+\definecolor{lightline}{HTML}{B4CACE}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Rare Gaussian exceedances and hard walls},
+  pdfauthor={Blake Stone math project with OpenAI Codex}]{hyperref}
+\usepackage{bookmark}
+\usepackage{titlesec}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\textcolor{accent}{\thesection}}{0.65em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{accent}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{2.1ex plus .5ex minus .2ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .5ex minus .2ex}{.6ex}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{ink}RARE EXCEEDANCES}
+\fancyhead[R]{\sffamily\footnotesize\color{accent}PROBABILITY \quad / \quad GAUSSIAN FIELDS}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink}Research draft \enspace $\cdot$ \enspace 28 December 2026}
+\fancyfoot[R]{\sffamily\small\color{accent}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{lightline}\leaders\hrule height 0.45pt\hfill}}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2.3pt plus .5pt minus .5pt}
+\setlength{\emergencystretch}{1.8em}
+\setlist{nosep,leftmargin=*}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheoremstyle{packet}{7pt}{6pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{packet}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\D}{\mathbb D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\kk}{\kappa}
+\newcommand{\la}{\lambda}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sect}[1]{Section~\ref{#1}}
+\newcommand{\figcaptiontext}[1]{\par\smallskip\begingroup\small\sffamily\color{ink}\noindent#1\par\endgroup}
+\begin{document}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\ph}{\varphi}
+\newcommand{\pbar}{\overline\Phi}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\KL}{\mathrm{D}}
+\newcommand{\one}{\bm 1}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\wh}{\widehat}
+\newcommand{\sg}{\sigma}
+\newcommand{\Mc}{\mathcal M}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\vhat}{\wh v}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\om}{\Omega}
+\newcommand{\score}{\mathcal S}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\J}{\mathcal J}
+\newcommand{\I}{\mathcal I}
+\newcommand{\K}{\mathcal K}
+\newcommand{\T}{\mathbb T}
+\newcommand{\A}{\mathcal A}
+\newcommand{\lc}{L^2_{\rm loc}}
+\newcommand{\st}{\mathrm{st}}
+\newcommand{\positive}{\mathrm{pos}}
+\thispagestyle{empty}
+{\noindent\color{accent}\sffamily\bfseries RESEARCH DRAFT \hfill 28 DECEMBER 2026\par}
+\vspace{5pt}
+{\color{lightline}\hrule height 0.8pt}
+\vspace{12pt}
+{\noindent\LARGE\bfseries\sffamily\color{ink}
+Rare Gaussian exceedances\\[3pt] and hard walls\par}
+\vspace{8pt}
+{\noindent\sffamily Blake Stone math project \enspace $\cdot$ \enspace AI-assisted proof proposal with OpenAI Codex\par}
+\vspace{13pt}
+
+\noindent
+How long can a random signal avoid crossing a high level?
+The chance of a crossing in a short interval is often known.
+The difficulty is that the probability of no crossings over the
+whole observation may be much smaller than any error in a local
+approximation. We use a block estimate that has no upper limit on
+the length of the observation.
+
+\medskip
+\noindent\textbf{A finite-dimensional result.}
+Partition the coordinates of a standard-marginal Gaussian vector
+into blocks. Within each block allow arbitrary correlations.
+Between blocks assume correlations are bounded above by a fixed
+number less than one. Suppose the largest block size and the operator
+norm of the correlation matrix are $\exp(o(u^2))$ as $u\to\infty$.
+Writing $p_B$ for the probability of any exceedance of $u$ in
+block $B$, our proposed conclusion is
+\begin{equation}\label{eq:intro}
+ -\log\PP\{\text{no exceedance anywhere}\}
+       =(1+o(1))\sum_B p_B .
+\end{equation}
+The error is relative even when the sum diverges. The quantitative
+form allows a small positive exponential growth rate.
+
+\medskip
+\noindent\textbf{Two applications.}
+For stationary Gaussian signals with a local Pickands expansion,
+we characterize when the high-level rate holds uniformly on long
+intervals. The one-sided criterion requires an absolutely continuous
+spectrum, $O(x)$ mass within $x$ of frequency zero, and
+$o(1/\log M)$ mass where the density exceeds $M$. For smooth signals
+the tail of the spectral density gives both limiting rates. Even
+with compact spectrum and constant positive density near zero,
+the normalized long-time rate can have any closed subinterval of
+$[0,1]$ as its set of subsequential limits.
+
+For lattice fields with a power singularity at zero we derive a
+fractional Sobolev variational formula and a conditional
+large-deviation principle. This also identifies the harmonic
+profile asked for by Li and Shi \cite[\S0.4]{LS} for the lattice
+Gaussian free field.
+
+\medskip
+\noindent\textbf{Two tools.}
+Courtade's tilted Gaussian correlation inequality \cite{Courtade}
+gives the inexpensive direction of \eqref{eq:intro}. We also give
+a differential refinement for halfspaces with an explicit nonnegative
+remainder. It identifies the optimal uniform power of $\Phi(h)$
+as a lower bound for a Gaussian maximum distribution at $h$
+(Corollary~\ref{cor:power}). The other direction in \eqref{eq:intro} comes from a
+Gaussian splitting. Under conditioning on no exceedance, the sites
+where the second part matters still account for the correct cost,
+while their cross-block covariances have small total square.
+
+\medskip
+\noindent\textbf{Status.}
+These are proof proposals for independent review. The finite
+computations supplied with the paper only test individual steps.
+
+\newpage
+\section{A block estimate without a length restriction}\label{sec:main}
+
+Use natural logarithms, and write $\ph,\Phi,\pbar$ for the standard
+normal density, distribution function and upper tail, respectively.
+A standard-marginal Gaussian vector is jointly Gaussian with
+one-dimensional laws $N(0,1)$. Its covariance matrix $C$ can be
+singular. Use $\|\cdot\|_\op$ for operator norm on Euclidean space,
+and $\|\cdot\|_\HS$ for the square root of the sum of the squared
+entries. All partitions below are deterministic.
+
+\begin{thm}[Rare exceedances in blocks]\label{thm:block}
+Fix $0<\epsilon\le 10^{-3}$, put $\kk=\epsilon/10^4$, and let
+$u$ be sufficiently large in terms of $\epsilon$.
+Take any nonempty finite standard-marginal Gaussian vector $(X_i)$
+and a partition $\BB$ of its coordinates into nonempty blocks.
+Suppose that
+\begin{align}
+ C_{ij}&\le 1-1000\epsilon &&\text{for sites in different blocks},
+       \label{eq:gap}\\
+ \max\left(\|C\|_\op,\max_{B\in\BB}|B|\right)&\le \exp(\kk u^2),
+       &|h_i/u-1|&\le\epsilon/200 .\label{eq:op}
+\end{align}
+Write
+\[
+ p_B=\PP\{\exists\,i\in B:\ X_i>h_i\},\quad
+ S=\sum_{B\in\BB}p_B,\qquad
+ H=-\log\PP\{ X_i\le h_i\text{ for all }i\}.
+\]
+Then
+\begin{equation}\label{eq:block}
+ \boxed{\quad |H-S|\le e^{-\kk u^2} S .\quad}
+\end{equation}
+\end{thm}
+
+The constants are chosen for convenience. In particular, a fixed
+upper correlation gap between blocks and subexponential growth
+on the $u^2$ scale suffice. The operator norm concerns the full
+correlation matrix, without taking entrywise absolute values.
+For scalar blocks and $h_i=u$ the right scale is the expected
+number of exceedances. For a sampled continuous signal, treating
+all coordinates separately could count the same excursion many times.
+
+The probability may be exponentially small in the number of blocks.
+An additive error estimate for a distribution function can lose all
+information there. We will estimate the negative logarithm directly.
+Sections~\ref{sec:convex}--\ref{sec:selection} prove
+Theorem~\ref{thm:block}. Section~\ref{sec:signal} gives the
+bounded-density application, and \sect{sec:peaks} establishes
+the spectral criterion and the examples. Sections~\ref{sec:lattice}--\ref{sec:gff}
+treat stationary lattice fields. The final section gives a
+separate refinement for Gaussian halfspaces.
+
+\input{Product}
+\input{Selection}
+\input{Signals}
+\input{Peaks}
+\input{Spectral}
+\input{Profiles}
+\input{Harmonic}
+\input{Pressure}
+\clearpage
+\input{References}
+\end{document}

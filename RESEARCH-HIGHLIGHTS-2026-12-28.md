@@ -76,6 +76,10 @@ Selected high-value work, ranked by mathematical scope and the strength of the e
 
 The [surface argument](Probability/Dembo-Peres-Rosen-Zeitouni-Planar-Cover-Time-Conjecture-Counterexamples-20261228/Sharp-Surface-Law/README.md) proposes a matching unrestricted lower bound for the earlier planar upper infima in degrees 3, 4 and 6, with a sublinear-genus extension. Two related proposals address [the fastest coverage among graphs](Probability/Dubroff-Kahn-Early-Cover-Exponent-20261228/README.md) and [sharp lower tails on tori and for random interlacements](Probability/Sharp-Early-Cover-Tori-and-Interlacements-20261228/README.md). These extensions have separate proof reviews and finite checks. They have not received the independent audits of the earlier planar entry.
 
+## Gaussian barrier proposals awaiting review
+
+For [fixed unequal barriers](Probability/Feldheim-Feldheim-Mukherjee-Two-Sided-Barriers-20261228/README.md), a mean shift and a centered entropy cost yield a candidate formula for the question of Feldheim, Feldheim and Mukherjee. For [rare high crossings](Probability/Gaussian-Rare-Events-and-Hard-Walls-20261228/README.md), a relative block estimate gives a spectral test and examples with every possible closed interval of normalized limiting rates. The same paper proposes a conditional large-deviation principle for Li and Shi's harmonic profile. The prior Sire project's reviews are separate.
+
 ## Independent parallel research
 
 The [Erdős #604 / generalized distance program](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/README.md) contains new proposed sharp bounds for specific graph and arithmetic configurations and increasingly strong structural reductions. The unrestricted pinned-distance conjecture is still open; consult the individual assumptions and conditional dependencies rather than treating all restricted theorems as one solution.
