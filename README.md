@@ -44,6 +44,9 @@
 ## Sharp-side obstruction for the cone-survival moment condition · 28 December
 
 **[Necessary moment order p in narrow planar wedges; smooth changing-row rare-jump obstruction](Probability/Hoang-Raschel-He-VanishingDrift-Wedge-Moment-Lower-Obstruction-20261228/README.md)** · For every p>2 and q<p, exact drift and fixed covariance, coordinatewise smooth lattice transitions, killed irreducibility and convergent/UI q-moments can coexist with t^(-p) survival diverging. At the p endpoint, bounded but non-UI moments can violate any universal coefficient determined by the limiting row. Builds on the two December 24 proofs cited by He and his subsequent sufficient max(4,p+1) condition; no claim p-UI sufficiency. Two cold audits and direct source prior.
+## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
+
+**[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
 
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 

@@ -9,6 +9,10 @@
 
 **[Q17 odd inversion obstruction: actual Lean theorem](Graph-Theory/Horsch-Picasarri-Arrieta-FixedInversion-Q17-OddObstruction-EvenTheorem-20261228/Lean-Odd-Obstruction/README.md)** · 41 declarations and 82 standard-only axiom reports; all actual tournament arcs, cut counts, individual outdegree parity under any sequence of exact odd p inversions, explicit family contradiction. Full existential negative-feasibility answer, not full classification or the APX theorem.
 
+## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
+
+**[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
+
 ## Sharp-side obstruction for the cone-survival moment condition · 28 December
 
 **[Necessary moment order p in narrow planar wedges; smooth changing-row rare-jump obstruction](Probability/Hoang-Raschel-He-VanishingDrift-Wedge-Moment-Lower-Obstruction-20261228/README.md)** · For every p>2 and q<p, exact drift and fixed covariance, coordinatewise smooth lattice transitions, killed irreducibility and convergent/UI q-moments can coexist with t^(-p) survival diverging. At the p endpoint, bounded but non-UI moments can violate any universal coefficient determined by the limiting row. Builds on the two December 24 proofs cited by He and his subsequent sufficient max(4,p+1) condition; no claim p-UI sufficiency. Two cold audits and direct source prior.
