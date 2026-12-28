@@ -77,3 +77,8 @@ This covers first §8 question in explicit broad bounded nondegenerate topology.
 ## Unbounded-shape and finite-variance extension
 
 [Companion theorem](Unbounded-Local-L1-Global-Stieltjes.md): arbitrary possibly infinite-area thin-tail lower sets in local L¹, finite entry variance, all probability invariants (including moment-indeterminate laws), global exact Stieltjes inverse, absolute continuity and limiting moment criterion. A single vanishing-width long row shows empirical moment convergence is not automatic. Prior bounded graphon LSD credited; no skew/non-thinning shape claim.
+
+
+## Effective isospectrality criterion beyond Young diagrams
+
+[Companion theorem](NonYoung-Effective-Isospectral-Criterion.md) gives an exact finite-moment criterion for all finite weighted block diagrams with integer multiplicities in the structural-rank normalization: for two diagrams of total type count s, the first 2^s−1 moments suffice. It also gives a localized polynomial certificate and a singly exponential exact algorithm. This addresses §8's second direction effectively, not by geometric classification; prior graphon tree sums and LICS2023 EqAlg decidability explicitly credited.
