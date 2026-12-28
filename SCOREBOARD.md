@@ -2,6 +2,8 @@
 
 ## Selected independently audited mathematical milestones · 28 December 2026
 
+- [Maximum-weight fixed-line segment clique](Computational-Geometry/Keil-Mondal-Fixed-Arbitrary-Endpoint-Lines-Maximum-Clique-20261228/README.md): full source open case and generalization; exact finite smoke versus exhaustive subsets.
+
 - [Antoine–Tang–Zhang Remark 3.1](Mathematical-Physics/Antoine-Tang-Zhang-Fractional-Rotating-GPE-20261228/README.md): all nonzero rotations no ground state for harmonic sublinear dispersion and any 2D dipolar sign; broader exact radial threshold and linear compactness. Scope and prior credited.
 
 - [Buceta–Lindenberg–Parrondo equilibrium-switching direction](Mathematical-Physics/Buceta-Lindenberg-Parrondo-StrictlyConvex-Switched-Onsager-Patterns-20261228/README.md): deterministic reversible-gradient realization, exact patterned periodic solutions and local orbital proof; no thermal pattern claim.
