@@ -13,6 +13,16 @@ $$
 
 The doubling bound $K$ is fixed. There is no fixed choice of generators, lattice, field, side lengths or angles. The argument permits these to change with $n$. In particular it goes beyond the [companion result for dense subsets of fixed progressions](../beyond-bridgeless/boxes.tex). Constants may deteriorate as $K$ grows. **The unrestricted pin and graph conjectures remain open in this work.**
 
+## Localized rank and changing grids · 28 December 2026
+
+[Cluster rank](cluster-rank.md) proposes $O(n^{1/4}\log^5(2n))$ for the dimension of the first-order motions preserving pinned equalities, and hence for coordinate transcendence degree, on the sites with $D_x\le c_1 n$ when the total pin count is at most $c_0 n^2$. It uses even moments of a scaled matrix to find many comparisons within a smaller set of targets.
+
+For $n\ge\delta m M^2$ sites covered by $m$ grids with index set $[M]^2$, the shifts below are arbitrary.
+
+* [Affine translates](affine-translates.md) proposes the sharp sum for $m\le M^{1-\epsilon}$ translates of any one affine grid. It also allows different step matrices with common split valuations in an imaginary quadratic field. For $m\le c\log(2n)/\log\log(3n)$ all invertible matrices are allowed. The [rotation estimate](quadratic-rotations.md) saves a power of the field discriminant.
+* [Rotated squares](rotated-squares.md) proposes a quadratic sum if a fixed positive fraction of pairs cross affine Gaussian rational spans for $m\le M^{2-\epsilon}$ individually rotated equal squares, also allowing rational squared step lengths of polynomial height. In a subquadratic sequence almost all sites lie on pieces with Gaussian rational step ratios of polynomial height to one reference.
+* [Gaussian steps](gaussian-steps.md) proposes the sharp sum for $m\le M^{2-\epsilon}$ and individual Gaussian rational steps of polynomial height with nonnegative split orders supported on a bounded number of distinct primes per step. The exponents can vary within the height bound.
+
 ## Real shifts below the square-root threshold · 28 December 2026
 
 [Real shifts](real-shifts.md) proposes the sharp pin sum for $n\ge\delta m M^2$ distinct sites in $m\le M^{2-\epsilon}$ arbitrary real translates of $[M]^2$. The constants depend only on $\delta,\epsilon$. In particular a failing sequence in the unrestricted plane could have only $o(n)$ sites covered by $m\le n^{1/2-\eta}$ translates with $mM^2=O(n)$, even after a common similarity.
@@ -113,10 +123,15 @@ A failure of the sharp support bound for **all injective hinges** would imply th
 
 Three internal mathematical reviews of the bounded-doubling argument and its dependencies found no fatal gap. Separate reviews covered the hinge estimates, the operator decomposition, the extension arguments and the original localization proof. The working drafts include later refinements. None of this is external peer review or formal verification. We do not assert priority.
 
-Use Python 3.10 or later with assertions enabled and no third-party modules. Run `python3 -B replay.py` in this directory to compare all twenty-three scripts with their saved outputs, or run the commands individually.
+Use Python 3.10 or later with assertions enabled and no third-party modules. Run `python3 -B replay.py` in this directory to compare all twenty-eight scripts with their saved outputs, or run the commands individually.
 
 | Command | Saved output | Diagnostic |
 |---|---|---|
+| `python3 check_cluster_rank.py` | [cluster-rank-results.txt](cluster-rank-results.txt) | Even moments, localization and matching witnesses |
+| `python3 check_affine_translates.py` | [affine-translates-results.txt](affine-translates-results.txt) | Affine index lattices and lifts at split primes |
+| `python3 check_quadratic_rotations.py` | [quadratic-rotations-results.txt](quadratic-rotations-results.txt) | Primitive generators, denominators and angular separation |
+| `python3 check_rotated_squares.py` | [rotated-squares-results.txt](rotated-squares-results.txt) | Weighted conics and rotation uniqueness across pins |
+| `python3 check_gaussian_steps.py` | [gaussian-steps-results.txt](gaussian-steps-results.txt) | Missing digits, valuation records and two-input congruences |
 | `python3 check_real_shifts.py` | [real-shifts-results.txt](real-shifts-results.txt) | Fields of squared lengths, rotations and ideals |
 | `python3 check_parabola.py` | [parabola-results.txt](parabola-results.txt) | Affine ranks, common square test and Gaussian ideals |
 | `python3 check_translated_squares.py` | [translated-squares-results.txt](translated-squares-results.txt) | Rotations, orders on both sides and repeated residue labels |

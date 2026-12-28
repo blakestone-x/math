@@ -1,5 +1,17 @@
 # Generalized Erdős distances and the role of bridges
 
+## Erdős 604 · Localized rank and changing grids · 28 December 2026
+
+[Cluster rank](pinned-604-additive-sets/cluster-rank.md) proposes $O(n^{1/4}\log^5(2n))$ for the dimension of the first-order motions preserving pinned equalities, and hence for coordinate transcendence degree, on the sites with $D_x\le c_1 n$ when the total pin count is at most $c_0 n^2$. It uses even moments of a scaled matrix to find many comparisons within a smaller set of targets.
+
+For $n\ge\delta m M^2$ sites covered by $m$ grids with index set $[M]^2$, the shifts below are arbitrary.
+
+* [Affine translates](pinned-604-additive-sets/affine-translates.md) proposes the sharp sum for $m\le M^{1-\epsilon}$ translates of any one affine grid. It also allows different step matrices with common split valuations in an imaginary quadratic field. For $m\le c\log(2n)/\log\log(3n)$ all invertible matrices are allowed. The [rotation estimate](pinned-604-additive-sets/quadratic-rotations.md) saves a power of the field discriminant.
+* [Rotated squares](pinned-604-additive-sets/rotated-squares.md) proposes a quadratic sum if a fixed positive fraction of pairs cross affine Gaussian rational spans for $m\le M^{2-\epsilon}$ individually rotated equal squares, also allowing rational squared step lengths of polynomial height. In a subquadratic sequence almost all sites lie on pieces with Gaussian rational step ratios of polynomial height to one reference.
+* [Gaussian steps](pinned-604-additive-sets/gaussian-steps.md) proposes the sharp sum for $m\le M^{2-\epsilon}$ and individual Gaussian rational steps of polynomial height with nonnegative split orders supported on a bounded number of distinct primes per step. The exponents can vary within the height bound.
+
+The three guides have 77 finite diagnostics in this release. The proofs depend on earlier proposals. Arbitrary varying grids with many pieces and the unrestricted strong problem remain open.
+
 ## Erdős 604, real shifts below the square-root threshold · 28 December 2026
 
 [Real shifts](pinned-604-additive-sets/real-shifts.md) proposes

@@ -10,6 +10,10 @@ $$
 $$
 This would imply the strong maximum-pin bound by averaging. For a fixed connected simple graph with $v$ vertices and $k$ bridges the target is $\gg_G n^{v-1}/L^{k/2}$ labeled length records on injective drawings. **Both unrestricted problems remain open in this work.**
 
+## Varying the grid · 28 December 2026
+
+[Affine translates](../pinned-604-additive-sets/affine-translates.md) applies the correlated label argument to translates of any affine grid, using a [uniform rotation estimate](../pinned-604-additive-sets/quadratic-rotations.md) in imaginary quadratic fields. [Gaussian steps](../pinned-604-additive-sets/gaussian-steps.md) handles a bounded number of distinct split primes per piece, and [rotated squares](../pinned-604-additive-sets/rotated-squares.md) constrains the relative orientations in a subquadratic sequence.
+
 ## Larger families of translates · 28 December 2026
 
 [Parabolic matches](../pinned-604-additive-sets/parabola.md) and [real shifts](../pinned-604-additive-sets/real-shifts.md) propose the full range $m\le M^{2-\epsilon}$ for **arbitrary real translates** of the same integer square $[M]^2$ and $n\ge\delta mM^2$ sites. This supersedes both shift restrictions in the next entry.
