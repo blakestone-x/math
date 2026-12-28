@@ -17,4 +17,4 @@ The proof combines reference-tree interval representations charged to actual cro
 - [IID random split environments](Random-Environment.md): entropy law with Yule–Harding coefficient 2 and Aldous beta>−1. [Audit](Random-Environment-Audit.md); fixed split probabilities already in earlier proof.
 - [Uniform PDA cladogram law](PDA-Expectation.md): E D_n~(2/√π)n^{3/2}log n, a different expectation scaling from Yule. [Audit](PDA-Audit.md). Classical clade enumeration credited; no typical-concentration or all beta≤−1 claim.
 
-Each proof was independently internally audited twice and reconstructed by the director. Their priorities remain provisional. The combined standalone manuscript is being updated to include these audited companions.
+Each proof was independently internally audited twice and reconstructed by the director. Their priorities remain provisional. **[Complete standalone 11-page manuscript](manuscript.pdf)** · [LaTeX](manuscript.tex) · [SHA256SUMS](SHA256SUMS). Includes the fixed-arity algorithm, the BMM conditional barrier and all audited random density/entropy/PDA results. Two clean compile passes, all pages inspected.

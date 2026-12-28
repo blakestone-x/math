@@ -1,0 +1,383 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\cl}{\operatorname{cl}}
+\title{Output-sensitive incompatibility graphs of homogeneous phylogenetic trees and the sharp density of random binary trees}
+\author{Blake Stone\\\small Independent research, with substantial AI assistance}
+\date{December 28, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Lafond (WABI 2026) gives an optimal \(O(n+d)\) algorithm for the cluster-incompatibility graph of two phylogenetic trees and asks whether \(O(nk+d)\) is possible for \(k\) trees; he also asks about the expected density of the graph for randomly split binary trees. We give a deterministic \(O_q(nk+d)\) algorithm for trees on a common set of \(n\) labels in which every internal node has the same fixed arity \(q\ge2\). It uses canonical interval encodings against one reference tree, charges noncommon clusters to actual conflicts, and contracts shared subtrees locally without scanning whole tree pairs. For two independent ideal fair-coin recursive binary-split trees, exactly the split law implemented in the source experiments, we prove that the number \(D_n\) of incompatibilities satisfies
+\[
+ \E D_n=\frac n2(\log_2 n)^2+O(n\log n),\qquad
+ \E\left|D_n-\frac n2(\log_2 n)^2\right|=O(n\log n).
+\]
+For fixed biased split probabilities \(p_1,p_2\in(0,1)\), possibly different between the trees, we obtain the leading law
+\[
+ \frac{D_n}{n(\log n)^2}\longrightarrow
+ \frac1{2H(p_1)H(p_2)}\quad\text{in }L^1,
+\]
+where \(H\) is binary entropy in natural units. For heterogeneous multifurcations we give an explicit Boolean matrix multiplication (BMM) reduction even on height-two trees, with a matching balanced-instance converse, building on classical genomics overlap-matrix antecedents. This is a conditional barrier for combinatorial algorithms, not an unconditional lower bound. For general i.i.d.\ random split parameters, the entropy law persists with mean binary entropy; the Yule--Harding model has coefficient \(2\). Uniform labeled cladograms instead have \(\E D_n\sim (2/\sqrt\pi)n^{3/2}\log n\); this last result concerns the expectation only.
+\end{abstract}
+
+\section{Introduction and statements}
+
+A rooted phylogenetic tree has labeled leaves and no unary internal nodes. The cluster \(C_T(v)\) at a node \(v\) consists of its descendant leaves. Two clusters \(A,B\) are incompatible if all three sets
+\[
+ A\cap B,\qquad A\setminus B,\qquad B\setminus A
+\]
+are nonempty. The incompatibility graph of \(k\) trees has one vertex for each internal-node occurrence, and an edge for each incompatible pair of clusters from distinct trees. Identical subsets at distinct occurrences remain distinct graph vertices. Denote the number of edges by \(d\).
+
+Lafond~\cite{Lafond} proves an \(O(n+d)\) algorithm for two trees on a common \(n\)-leaf set (Theorem 6), with extensions to unrooted trees and different leaf sets. His Section 3.5 poses the problem of constructing the graph for \(k\) trees in \(O(nk+d)\), rather than the \(O(nk^2+d)\) obtained by applying the pair algorithm separately. Common-split decomposition is an antecedent in the Owen--Provan tree-space algorithm~\cite{OP}, and Lafond notes its use and repeated-enumeration cost in Sections 4.1 and 4.3. We avoid repeated scanning by globally encoding cluster IDs and charging each missing cluster to an actual edge.
+
+\begin{theorem}\label{thm:algorithm}
+Let \(k\ge1\), and let \(T_1,\ldots,T_k\) be rooted phylogenetic trees on the same labeled leaf set \([n]\). Suppose every internal node of every tree has \(q\) children, for a common fixed integer \(q\ge2\). Their incompatibility graph, including its isolated vertices, can be constructed deterministically in \(O_q(nk+d)\) time and space in the standard word-RAM model allowing linear integer sorting and suffix-array construction. No advance knowledge of \(d\) is needed. The analogous result holds for unrooted trees all of whose internal vertices have degree \(q+1\).
+\end{theorem}
+
+Separately, Lafond's Section 4.2 reports that the graph density decreases rapidly for random binary trees and identifies its expected behavior as an interesting question. His accompanying code~\cite{LafondCode}, \texttt{treeutil.h}, function \texttt{get\_random\_binary\_tree\_rec}, assigns each label to left or right by \texttt{rand()\%2}, repeating a split if either side is empty. We analyze its ideal independent fair-bit split distribution. We also analyze the general model in which left and right probabilities are \(p\) and \(1-p\), with rejection of empty children. In both models the split decisions and recursive subtrees use independent fresh randomness. This is the compressed digital-trie model, not the uniform split-size or uniform cladogram distribution.
+
+\begin{theorem}\label{thm:fair}
+For two independent fair-split trees on the same \(n\) labeled leaves, let \(D_n\) be the number of pairwise cluster incompatibilities. Then
+\[
+ \E D_n=\frac n2(\log_2 n)^2+O(n\log n),\qquad
+ \E\left|D_n-\frac n2(\log_2 n)^2\right|=O(n\log n).
+\]
+In particular the expected graph density is asymptotic to \((\log_2 n)^2/(2n)\), and \(D_n/[n(\log_2 n)^2]\to1/2\) in \(L^1\).
+\end{theorem}
+
+\begin{theorem}\label{thm:bias}
+For two independent biased-split trees, with respective fixed probabilities \(p_1,p_2\in(0,1)\),
+\[
+ \frac{D_n}{n(\log n)^2}\ \xrightarrow{L^1}\
+ \frac1{2H(p_1)H(p_2)},\qquad
+ H(p)=-p\log p-(1-p)\log(1-p).
+\]
+No uniformity as \(p_i\to0\) or \(1\) is asserted.
+\end{theorem}
+
+\section{A deterministic output-sensitive algorithm}
+
+Throughout this section, \(q\) is fixed. Each full \(q\)-ary tree has \(O(n)\) nodes and every subtree has leaf count congruent to \(1\) modulo \(q-1\).
+
+\subsection{Canonical cluster identifiers}
+
+Choose \(R=T_1\) as reference, order its children arbitrarily, and give the leaves their depth-first order \(1,\ldots,n\). Every reference cluster is a consecutive interval. Compute interval endpoints \([l(v),r(v)]\) for all reference nodes.
+
+For each \(T_i\), \(i>1\), use Lafond's two-tree algorithm~\cite[Theorem 6]{Lafond} to compute all incompatibilities with \(R\) in \(O(n+d_{1i})\) time, where \(d_{1i}\) is the number of such edges. Also compute the two LCA maps
+\[
+ \mu(u)=\operatorname{lca}_{R}(C_{T_i}(u)),\qquad
+ \nu(v)=\operatorname{lca}_{T_i}(C_R(v)).
+\]
+This can be done in \(O(n)\) by postorder folding over children, after linear-time LCA preprocessing; constant-time ancestor tests follow from the usual depth-first intervals.
+
+For a node \(u\) in \(T_i\), encode its cluster \(A=C_{T_i}(u)\) as the sorted list of maximal consecutive intervals of leaf indices in the reference order. If \(|A|=|C_R(\mu(u))|\), containment by definition implies equality; emit that one interval. Otherwise start at \(w=\mu(u)\), whose children meet \(A\) in at least two distinct subtrees. Timestamp-mark all reference nodes incompatible with \(u\), using its adjacency list. Recursively traverse the children of \(w\), in reference depth-first order. At a visited node \(v\), apply the following rules:
+\begin{enumerate}
+\item If \(\nu(v)\) is a descendant of, or equal to, \(u\), then \(C_R(v)\subseteq A\). Emit the full interval of \(v\) and stop there.
+\item Otherwise, if \(v\) is marked incompatible with \(u\), visit its children.
+\item Otherwise skip the entire subtree.
+\end{enumerate}
+For correctness of the third rule, \(v\) is a strict descendant of \(w\), so \(A\subseteq C_R(v)\) would contradict minimality of \(w\). Since \(C_R(v)\nsubseteq A\) and the two clusters are compatible, they are disjoint. The first rule is precisely the inverse-LCA test for containment. This argument includes leaf nodes. Merge adjacent emitted intervals online, yielding the canonical encoding.
+
+Only the initial \(w\) and incompatible reference nodes expand. Thus the work and output size for \(u\) are \(O(q(1+\deg_R u))\). The mark array is initialized once and reused with timestamps; no \(O(n)\) clearing per cluster occurs. Reference nodes already have one interval. Including singleton and root clusters, the sum of encodings and work is
+\[
+ O_q\left(nk+\sum_{i>1}d_{1i}\right)=O_q(nk+d).
+\]
+Here \(q\) is fixed and \(\sum_i d_{1i}\le d\).
+
+Assign integer IDs to exactly equal encodings without hash collisions. Radix-sort all endpoint pairs by their two integer coordinates in \([n]\), assigning a dense symbol to each distinct interval. Replace intervals by their symbols and concatenate the strings with a common separator not used for an interval (and a final unique sentinel). A deterministic linear-time suffix array and LCP construction~\cite{KSB} sorts the starts of the cluster strings; compute LCPs between consecutive retained starts by scanning intervening suffix-array LCP entries. Two retained strings are equal exactly when their lengths agree and their LCP is at least that length. Equal strings form contiguous groups, since the separator is a distinct symbol. Give each group one ID. The alphabet, total string length and sorting work are \(O_q(nk+d)\). The IDs record clusters including leaves and root; within a single tree all IDs are distinct because unary nodes are excluded.
+
+\subsection{Charging noncommon clusters to incompatibilities}
+
+\begin{lemma}\label{lem:charge}
+In a full \(q\)-ary tree \(T\), any nonempty subset \(A\) with \(|A|\equiv1\pmod{q-1}\) that is compatible with every cluster of \(T\) is itself a cluster.
+\end{lemma}
+\begin{proof}
+Let \(w=\operatorname{lca}_T(A)\). If \(A=C_T(w)\), there is nothing to prove. Otherwise \(w\) is internal and \(A\) meets at least two of its children, but is contained in none. Compatibility with each met child forces the entire child cluster to lie in \(A\), so \(A\) is the union of exactly \(t\) child clusters, \(2\le t\le q\). Each child cluster has size congruent to \(1\) modulo \(q-1\); hence \(t\equiv1\pmod{q-1}\). The only such \(t\) in the range is \(q\), also when \(q=2\). This gives \(A=C_T(w)\), a contradiction.
+\end{proof}
+
+For a pair \(i,j\), denote by \(X_{ij}\) the cluster occurrences in \(T_i\) whose IDs are absent from \(T_j\), and by \(Y_{ij}\) the reverse list. Only internal nodes can be absent because roots and singleton leaves are shared. By Lemma~\ref{lem:charge}, every absent cluster conflicts with at least one cluster in the other tree. Thus
+\[
+ m_{ij}:=|X_{ij}|+|Y_{ij}|\le2d_{ij}.
+\]
+A pair with \(d_{ij}=0\) therefore has no absent cluster.
+
+Generate all noncommon lists in total output-sensitive time rather than scanning all tree pairs. Group occurrences globally by cluster ID using integer sorting. For an ID present in the tree-index set \(J\subseteq[k]\), skip it if \(J=[k]\). Otherwise enumerate each \(i\in J,j\notin J\), placing the occurrence pointer in a record indexed by the unordered tree pair and side \(i\). A timestamp array and one scan of \([k]\) obtain the complement. Its cost is absorbed by \(|J|(k-|J|)\ge k-1\) for \(1\le|J|<k\). The number of records is exactly \(\sum_{i<j}m_{ij}\le2d\); sorting them by the canonical tree-pair indices via two counting sorts costs \(O(k+d)\). Thus no work is wasted on pairs with no records.
+
+\subsection{Local contraction of common clusters}
+
+Fix a pair \(i,j\) with records. Let \(\calC\) be its family of common clusters, including the root and all singletons. Every common cluster is compatible with every cluster in both trees, so all conflict endpoints are noncommon. For a noncommon cluster \(A\), its zone is the smallest common cluster \(U\) strictly containing \(A\). The atoms of zone \(U\) are its maximal proper common subclusters. They partition \(U\), since singletons are common. Compatibility with the atoms implies that \(A\) is a union of atoms: if it meets an atom without containing it, it would be properly contained in that atom, contrary to minimality of \(U\). Replacing atoms by distinct labels preserves all three nonempty intersections testing incompatibility of two clusters in the same zone.
+
+Clusters in different zones cannot conflict. If the zone roots are disjoint this is immediate. Otherwise, suppose \(V\subsetneq U\) are common zone roots. A cluster \(A\) in zone \(U\), being compatible with \(V\), is either disjoint from \(V\) or contains \(V\); it cannot be contained in \(V\) by minimality of its zone. Hence it is compatible with every cluster in zone \(V\).
+
+For each active zone \(U\), take in each original tree the subtree rooted at the occurrence of \(U\), retaining the root and its noncommon internal descendants until each first common child is reached. Replace that child subtree by a leaf with its common-cluster ID. The retained internal nodes other than the root are exactly the noncommon clusters of the zone, and both contracted trees have the same atom leaves. Each retained internal node has \(q\) children. If the atom count is \(a\), the local internal count is \((a-1)/(q-1)\); the zone is active exactly when \(a>q\), a condition independent of which side was used.
+
+The contraction can be computed without reading all common subtrees. Mark the noncommon occurrences in each original tree using the two recorded lists; every noncommon node whose parent is unmarked identifies an active common zone root. Deduplicate these roots with a timestamp array. Starting at each such root, follow all children of its root and noncommon internals, stopping at every common child. Each active root has at least one noncommon descendant in the local contraction, and every noncommon node is retained exactly once. The total number of local vertices is consequently \(O_q(m_{ij})\). Match zone roots by global cluster IDs and remap local atom IDs to a consecutive leaf alphabet with reusable timestamp arrays. There is no scan of a common subtree, even if its size is large.
+
+Apply Lafond's pair algorithm to each pair of contracted trees. It runs in \(O(a+d_U)\) for a zone with \(a\) atoms and \(d_U\) incompatibilities. Maintain occurrence pointers so that each local edge is exported between its original endpoints. The zone argument proves exactness and disjointness of the outputs. Total pair work is
+\[
+ O_q(m_{ij}+d_{ij})=O_q(d_{ij}).
+\]
+Summing over recorded pairs, together with the global preprocessing and isolated-vertex output, proves the rooted assertion of Theorem~\ref{thm:algorithm}. For unrooted trees of internal degree \(q+1\), root at the neighbor of a fixed common leaf, remove that leaf, and use the side of each nontrivial split not containing it as a rooted cluster. The four-intersection criterion for split incompatibility gives precisely the three cluster intersections, the fourth containing the fixed leaf, as in Lafond~\cite[Proposition 8]{Lafond}. Trivial leaf splits are isolated. The resulting rooted trees are full \(q\)-ary, proving the unrooted assertion.
+
+\section{A conditional obstruction for arbitrary arity}
+
+The restriction to homogeneous arity is substantive. In general, a missing cluster can be compatible with an entire tree, so the charging argument fails. In fact there is a direct connection to Boolean matrix multiplication (BMM), already a classical mechanism in genomic conflict and template matrices. Bafna et al.~\cite{BGHY} related potentially incompatible genomic site pairs to BMM, and Asano, Rossell\'o and Valiente~\cite{ARV} explicitly expressed genomic conflict graphs as the intersection of the three template matrices \(M_{01},M_{10},M_{11}\), with corresponding Boolean multiplication relationships. We use this established set-overlap mechanism and transfer it to Lafond's precise multi-tree question.
+
+\begin{theorem}\label{thm:bmm}
+An \(O(nk+d)\) algorithm for the occurrence incompatibility graph of arbitrary rooted phylogenetic trees on a common leaf set implies an \(O(N^2)\) algorithm for multiplying two \(N\times N\) Boolean matrices. The implication already holds for height-two trees with exactly two internal nodes each, \(k=\Theta(n)=\Theta(N)\), and also for the unrooted analogue with two internal vertices. Conversely, the balanced height-two problem reduces to two Boolean matrix products and \(O(N^2)\) overhead. Under the standard combinatorial BMM conjecture, no \(O(N^{3-\delta})\) combinatorial algorithm for this balanced subclass exists for any fixed \(\delta>0\); this is not an unconditional or algebraic lower bound.
+\end{theorem}
+\begin{proof}
+Given Boolean matrices \(A,B\) of size \(N\times N\), use leaf labels
+\[
+ L=[N]\cup\{\ell_i^1,\ell_i^2:i\in[N]\}
+       \cup\{r_j^1,r_j^2:j\in[N]\},
+\]
+all distinct, of size \(5N\). Define
+\[
+ U_i=\{h:A_{ih}=1\}\cup\{\ell_i^1,\ell_i^2\},\quad
+ W_j=\{h:B_{hj}=1\}\cup\{r_j^1,r_j^2\}.
+\]
+For each of these \(2N\) sets \(S\), build a rooted tree whose root has one internal child with the leaves \(S\) and has each remaining label as a direct leaf child. Every \(S\) has at least two labels, and its complement has at least two, even at \(N=1\), so these are valid height-two trees with exactly two internal vertices. The root cluster \(L\) is compatible with everything. Private labels guarantee both differences between any two distinct nonroot cluster occurrences are nonempty. Thus the cross edge \(U_i,W_j\) exists exactly when \(U_i\cap W_j\ne\varnothing\), equivalently \((AB)_{ij}=1\) in Boolean arithmetic. Same-side edges are harmless and \(d\le\binom{2N}{2}\). Building the input, initializing the Boolean output, and reading all cross edges cost \(O(N^2)\), so the claimed runtime implications follow with \(n=5N,\ k=2N\). For unrooted trees append one shared leaf \(z\) at each root and forget directions. The unique nontrivial split of each tree has side \(S\) not containing \(z\); the complement-complement intersection contains \(z\), and the other three conditions are exactly the cluster test.
+
+For the converse, let \(X\in\{0,1\}^{k\times n}\) be the incidence matrix of the unique nonroot clusters \(S_i\) in these height-two trees. The Boolean products \(P=XX^\top\) and \(Q=X(1-X)^\top\) encode nonempty intersections and differences, respectively. Edge \(i,j\) occurs exactly when \(P_{ij}=Q_{ij}=Q_{ji}=1\). Building incidence, scanning the products and reporting the graph cost \(O(nk+k^2)\). Padding gives two square BMM calls and quadratic overhead in the balanced regime. The unrooted analogue is obtained by orienting split sides away from a fixed common leaf. The conditional statement follows because a truly subcubic combinatorial algorithm for this subclass would give one for Boolean multiplication. No restriction on algebraic BMM algorithms is asserted.
+\end{proof}
+
+Thus the unrestricted source question already contains a classical BMM bottleneck, whereas the homogeneous fixed-arity case separates from that obstruction. This is a transfer of established overlap-matrix ideas to the exact multi-tree problem, not a new BMM hardness mechanism.
+
+\section{Random split trees as digital tries}
+
+Give each of the \(n\) labels an independent infinite Bernoulli bit string in each tree, with bit probability \(p_i\) in tree \(i\). For a prefix of length \(h\), its bucket comprises all labels sharing the prefix; it is branching when both one-bit extensions have nonempty buckets. Compress unary paths, retaining exactly branching buckets as internal clusters. Distinct strings separate eventually almost surely. In each bucket, the first nontrivial fresh-bit split has precisely the conditional independent Bernoulli split law, and the child suffixes give independent recursive subtrees. This proves the stated correspondence.
+
+Let \(D_{h,k}\) count incompatibilities between branching buckets of prefix lengths \(h,k\) in the two tries. (These are uncompressed prefix lengths, not compressed depths.) Internal clusters correspond uniquely to branching prefixes, so
+\[
+ D_n=\sum_{h,k\ge0}D_{h,k},\qquad
+ 0\le D_{h,k}\le \min(n,2^{h+k}).
+ \tag{1}\label{eq:count}
+\]
+For the second inequality, all nonempty intersections between fixed-level bucket pairs partition the labels, so each incompatible pair uses at least one distinct label. If either depth is zero, the full bucket is compatible with everything and \(D_{h,k}=0\).
+
+Write \(b_{i,h}\) for the probability that a specified label belongs to a branching bucket at depth \(h\) in tree \(i\). Charging each incompatible pair to at least one label in both its branching buckets gives
+\[
+ \E D_{h,k}\le n b_{1,h}b_{2,k},
+ \tag{2}\label{eq:branch}
+\]
+by independence of the two trees.
+
+\section{Proof of the fair-split law}
+
+Set \(L=\lfloor\log_2 n\rfloor\). By \eqref{eq:count}, the shallow part with \(h,k\le L\) has the deterministic upper bound
+\[
+ \sum_{h,k\le L}\min(n,2^{h+k})
+ \le \frac n2L^2+O(nL).
+ \tag{3}\label{eq:shallow}
+\]
+Indeed, the diagonals \(h+k\ge L\) contain \((L+1)(L+2)/2\) pairs, and the lower diagonals contribute at most
+\(\sum_{s<L}(s+1)2^s=O(nL)\).
+
+For a specified label, membership in a branching bucket at depth \(h\) requires some other label with the same prefix, so the union bound gives
+\[
+ b_{i,h}\le\min(1,(n-1)2^{-h}).
+\]
+Consequently \(\sum_{h>L} b_{i,h}=O(1)\) and \(\sum_{h\ge0}b_{i,h}=O(L)\). By \eqref{eq:branch}, the total expected contribution of pairs with \(\max(h,k)>L\) is \(O(nL)\). In particular, \eqref{eq:shallow} yields
+\[
+ \E D_n\le nL^2/2+O(nL),\qquad
+ \E(D_n-nL^2/2)_+=O(nL).
+ \tag{4}\label{eq:upper}
+\]
+
+For the lower bound fix \(1\le h,k\le L\) with \(h+k\ge L\). Count a label if its two prefix buckets \(A,B\) both branch, \(A\setminus B\) and \(B\setminus A\) are nonempty, and no other label belongs to \(A\cap B\). Each such label identifies a genuine distinct incompatible pair. Conditional on its prefixes and next bits, the probability the first bucket does not branch is
+\((1-2^{-h-1})^{n-1}\le e^{-(n-1)2^{-h-1}}\).
+The event \(A\setminus B=\varnothing\) has probability
+\[
+ (1-2^{-h}(1-2^{-k}))^{n-1}
+ \le e^{-(n-1)2^{-h-1}},
+\]
+since \(k\ge1\). The analogous statements hold for \(B\). Another label shares the intersection with probability at most \((n-1)2^{-h-k}\), by the union bound. Hence
+\[
+ \E D_{h,k}\ge n\bigl(1-2e^{-(n-1)2^{-h-1}}
+ -2e^{-(n-1)2^{-k-1}}-(n-1)2^{-h-k}\bigr).
+ \tag{5}\label{eq:lower}
+\]
+Even if this right-hand side is negative on a boundary, the inequality remains valid. There are \(L^2/2+O(L)\) qualifying depth pairs. The sums of each exponential deficit are \(O(nL)\) because
+\[
+ \sum_{h=1}^L e^{-(n-1)2^{-h-1}}
+ \le \sum_{j\ge0} e^{-2^{j-2}}<\infty,
+\]
+using \(n-1\ge2^{L-1}\). The sum of the collision deficits is also \(O(nL)\), bounded by \(n(n-1)(L+1)\sum_{s\ge L}2^{-s}\). Summing \eqref{eq:lower} therefore gives \(\E D_n\ge nL^2/2-O(nL)\). Combining with \eqref{eq:upper} proves the expected value. For the \(L^1\) conclusion use
+\[
+ \E|D_n-a|=2\E(D_n-a)_+-(\E D_n-a)
+\]
+with \(a=nL^2/2\). Replacing \(L\) by \(\log_2n\) changes the center by \(O(n\log n)\).
+
+A rooted binary tree has exactly \(n-1\) internal nodes, so the density denominator of Lafond's experiment is \((n-1)^2\). Attaching the same additional leaf at each root, as in the source's unrooting procedure, changes neither the conflict edges nor the internal-node count: the root is still compatible with every cluster, and all other clusters are unchanged. This completes Theorem~\ref{thm:fair}.
+
+\section{Proof of the biased entropy law}
+
+Write \(H_i=H(p_i)\) and \(L_i=(\log n)/H_i\). For a fixed label, let \(Q_{i,h}\) be the probability mass of its random depth-\(h\) prefix. Then \(-\log Q_{i,h}\) is a sum of \(h\) independent bounded positive increments with mean \(H_i\). For any fixed \(C,\delta>0\), Hoeffding's inequality gives uniformly over \(h\le C\log n\)
+\[
+ \Pp(|-\log Q_{i,h}-hH_i|>\delta\log n)
+ \le 2n^{-c}
+ \tag{6}\label{eq:hoeffding}
+\]
+for some \(c>0\) depending on \(p_i,C,\delta\). For \(p_i=1/2\) or \(h=0\) the corresponding deterministic statement suffices.
+
+Fix \(0<\epsilon<1/10\) and use \eqref{eq:hoeffding} with \(\delta=\epsilon/10\). We bound three types of depth pairs.
+
+\paragraph{Deep tails.}
+Since branching requires another label sharing the prefix,
+\[
+ b_{i,h}\le\E\min(1,(n-1)Q_{i,h}).
+\]
+For \((1+\epsilon)L_i<h\le C\log n\), \eqref{eq:hoeffding} implies \(Q_{i,h}\le n^{-1-0.9\epsilon}\) with probability \(1-o(1)\), uniformly, so \(b_{i,h}=o(1)\). For \(h>C\log n\), use
+\[
+ b_{i,h}\le(n-1)\E Q_{i,h}
+ =(n-1)(p_i^2+(1-p_i)^2)^h.
+\]
+Choose \(C\) large enough for both geometric tails to be \(o(1)\). Thus \(\sum_{h>(1+\epsilon)L_i}b_{i,h}=o(\log n)\) and \(\sum_h b_{i,h}=O(\log n)\). Equation~\eqref{eq:branch} shows that the total deep contribution has expectation \(o(n(\log n)^2)\).
+
+\paragraph{Shallow, low information.}
+At fixed depths \(h,k\), the number of occupied intersections of buckets equals the sum over labels of the reciprocal size of their intersection bucket. Given a specified label's two prefixes, the intersection size has distribution \(1+\operatorname{Bin}(n-1,z)\), where \(z=Q_{1,h}Q_{2,k}\). The elementary binomial identity
+\[
+ \E\frac1{1+\operatorname{Bin}(n-1,z)}
+ =\frac{1-(1-z)^n}{nz}\le\min(1,(nz)^{-1})
+\]
+therefore bounds \(\E D_{h,k}\) by \(n\E\min(1,(nQ_{1,h}Q_{2,k})^{-1})\), irrespective of branching. For shallow depths \(h,k\le(1+\epsilon)L_i\) with \(hH_1+kH_2\le(1-\epsilon)\log n\), typical prefixes have product at least \(n^{-1+0.8\epsilon}\). By \eqref{eq:hoeffding}, the expectation is uniformly \(o(1)\). Summing over these \(O((\log n)^2)\) pairs gives \(o(n(\log n)^2)\).
+
+For remaining shallow pairs, the deterministic bound \(D_{h,k}\le n\) suffices. Their count divided by \(L_1L_2\) tends, by the lattice Riemann sum, to the area of
+\[
+ [0,1+\epsilon]^2\cap\{(x,y):x+y>1-\epsilon\},
+\]
+which tends to \(1/2\) as \(\epsilon\downarrow0\). With the low and deep expectation bounds, this gives both the desired expectation limsup and, writing \(a_n=n(\log n)^2/(2H_1H_2)\), the bound \(\E(D_n-a_n)_+/(n(\log n)^2)\to0\), by taking \(n\to\infty\) before \(\epsilon\downarrow0\).
+
+\paragraph{High-information interior lower bound.}
+Consider depth pairs
+\[
+ \epsilon L_1\le h\le(1-\epsilon)L_1,\quad
+ \epsilon L_2\le k\le(1-\epsilon)L_2,\quad
+ hH_1+kH_2\ge(1+\epsilon)\log n.
+\]
+With probability \(1-o(1)\) uniformly over these pairs, \eqref{eq:hoeffding} gives
+\[
+ n^{-1+0.9\epsilon}\le Q_{i,h_i}\le n^{-0.9\epsilon},\qquad
+ Q_{1,h}Q_{2,k}\le n^{-1-0.8\epsilon}.
+\]
+Conditional on prefixes and next bits, branching fails with probability at most \(e^{-c_i(n-1)Q_{i,h_i}}\), \(c_i=\min(p_i,1-p_i)>0\). The absence of \(A\setminus B\) or \(B\setminus A\) has probability at most the corresponding \(e^{-(n-1)Q_{i,h_i}(1-Q_{\text{other}})}\). A second label in the intersection has probability at most \((n-1)Q_{1,h}Q_{2,k}\). All these are \(o(1)\) on the typical event. The unique qualifying-label argument from the fair case gives \(\E D_{h,k}\ge n(1-o(1))\) uniformly. The rescaled count of these pairs tends to the area of
+\[
+ [\epsilon,1-\epsilon]^2\cap\{(x,y):x+y\ge1+\epsilon\},
+\]
+which tends to \(1/2\). Hence \(\liminf \E D_n/(n(\log n)^2)\ge1/(2H_1H_2)\). Together with the upper bounds and the same positive-part identity as in the fair case, this proves Theorem~\ref{thm:bias}.
+
+\section{Independent random split environments}
+
+In each tree, give each binary prefix an independent random parameter \(U\) with law \(\nu\) supported in \((0,1)\). Conditional on this environment, labels perform independent Bernoulli choices at each prefix, with success probability \(U\). Erase unary nodes, including unary stretches preceding the root. Equivalently, at a node with \(m\) labels, draw a fresh \(U\) and split the labels independently conditional on \(U\); on an empty child redraw both \(U\) and the assignments. This equivalence follows from independence of the untouched environments below every visited prefix. The parameter cannot in general be held fixed on repeated failed draws.
+
+\begin{theorem}\label{thm:rand}
+For two independent trees with respective random split laws \(\nu_1,\nu_2\), let
+\[
+ H_i=\E[-U_i\log U_i-(1-U_i)\log(1-U_i)].
+\]
+Then \(H_i>0\) and \(D_n/[n(\log n)^2]\to 1/(2H_1H_2)\) in \(L^1\).
+In particular, uniform \(U_i\) gives the Yule--Harding law and coefficient \(2\). For \(U_i\sim\mathrm{Beta}(\beta_i+1,\beta_i+1)\), \(\beta_i>-1\), the entropy is \(\psi(2\beta_i+3)-\psi(\beta_i+2)\), where \(\psi=\Gamma'/\Gamma\).
+\end{theorem}
+
+\begin{proof}
+A specified label follows independent size-biased child proportions \(W\), with
+\[
+ \E g(W)=\E[Ug(U)+(1-U)g(1-U)].
+\]
+For \(X=-\log W\), \(\E X=H\), \(\Pp(X>x)\le 2e^{-x}\), and \(\rho=\E W=\E[U^2+(1-U)^2]<1\). The prefix mass \(Q_h\) thus has \(-\log Q_h\) a sum of independent \(X\)'s and \(\E Q_h=\rho^h\). Since \(X\) has a moment-generating function near zero, Chernoff's inequality gives (6) with new constants, uniformly for \(h\le C\log n\): choose the exponential tilt sufficiently small that its centered log-moment-generating function times \(C\) is at most half the fixed deviation times the tilt. Conditional on the two environments and the specified label's paths, all other labels are independent, with bucket probabilities given by the same \(Q_{i,h}\).
+
+Repeat the deep-tail bound using \(\rho_i^h\) in place of the fixed-bias collision factor. The low-information bound uses the same conditional binomial identity and Chernoff estimate. For the interior lower bound, the fresh next chosen child proportion \(W_i\) is independent of the previous path masses. The event \(1-W_i\ge n^{-\epsilon/4}\) has probability tending to one because \(W_i<1\) almost surely. On this and the typical interior event, the opposite-child mass is at least \(n^{-1+0.65\epsilon}\), so the probability of no other label in that child is \(o(1)\). The two difference-bucket and joint-collision bounds are unchanged. Thus the uniform qualifying-label estimate, triangular Riemann counts, positive-part expectation argument and \(L^1\) conclusion of Theorem~\ref{thm:bias} all apply.
+
+When \(U\) is uniform, the unconditioned count of labels in one child is uniform on \(\{0,\ldots,m\}\), by the beta integral. Conditional on a nonempty split it is uniform on \(\{1,\ldots,m-1\}\), and the child label set is uniformly chosen at that size. This is the recursive Yule--Harding distribution. Its entropy is \(1/2\). More generally, integrating the binomial split law against the symmetric beta distribution gives Aldous's beta-splitting model for \(\beta>-1\)~\cite{Aldous}; differentiating the beta integral yields the stated digamma formula.
+\end{proof}
+
+\section{Uniform labeled cladograms: a distinct density scale}
+
+Now let each tree be uniformly chosen among the \(\phi(n)=(2n-3)!!\) non-plane rooted binary trees with \(n\) labeled leaves, using \(\phi(1)=1\). This is the proportional-to-distinguishable-arrangements (PDA) model. Its expected clade-size profile is classical~\cite{ZTW}.
+
+\begin{theorem}\label{thm:pda}
+For two independent PDA trees on \([n]\),
+\[
+ \E D_n\sim \frac{2}{\sqrt\pi}n^{3/2}\log n.
+\]
+Their expected graph density is therefore asymptotic to \(2\log n/\sqrt{\pi n}\). No concentration or distributional limit is asserted.
+\end{theorem}
+
+\begin{proof}
+A prescribed \(k\)-set is a clade if and only if it is the leaf set of a subtree that can be contracted to one leaf of the remaining tree. Thus the mean number of clades of size \(k\) is
+\[
+ m_n(k)=\binom nk\frac{\phi(k)\phi(n-k+1)}{\phi(n)}
+ =\frac nk\frac{\binom{2k-2}{k-1}\binom{2(n-k)}{n-k}}
+                  {\binom{2n-2}{n-1}}.
+\]
+By exchangeability across label sets and independence across the two trees,
+\[
+ \E D_n=\sum_{k,l=2}^n m_n(k)m_n(l)P_n(k,l),
+\]
+where \(P_n(k,l)\) is the probability that independent uniformly chosen \(k\)- and \(l\)-sets overlap and neither contains the other. It is at most \(\min(1,kl/n)\) by the expected intersection size. Stirling's formula gives the uniform bound
+\[
+ m_n(k)\le Cn k^{-3/2}\sqrt{\frac{n}{n-k+1}}
+\]
+and \(m_n(k)\sim n/(\sqrt\pi k^{3/2})\) uniformly whenever \(k\to\infty\) and \(k/n\to0\). In particular \(\sum_{k\ge n/2} m_n(k)=O(\sqrt n)\); terms with either large index contribute \(O(n^{3/2})\), since the other total clade count is \(n-1\).
+
+For \(k,l<n/2\), one has
+\[
+ \sum_l l^{-3/2}\min(1,kl/n)=O(\sqrt{k/n})
+\]
+by splitting at \(l=n/k\). Consequently the sum over \(k\) outside \([n^\epsilon,n^{1-\epsilon}]\), \(0<\epsilon<1/2\), contributes at most \(O(\epsilon n^{3/2}\log n+n^{3/2})\). For \(k\) in this middle range set \(N=n/k\), and restrict \(l\) to \([\delta N,MN]\) for fixed \(0<\delta<1<M\). The removed inner terms are bounded by \(O((\sqrt\delta+M^{-1/2})\sqrt{k/n})\) after weighting by \(l^{-3/2}\), so their total error is \(O((\sqrt\delta+M^{-1/2})n^{3/2}\log n)\).
+
+In the retained range, \(k,l\) both tend to infinity and are \(o(n)\), uniformly. The disjointness probability is
+\[
+ \prod_{j=0}^{l-1}\left(1-\frac{k}{n-j}\right)
+ =\exp(-kl/n+o(1)).
+\]
+The error is uniform because \(kl/n\) is bounded and \((k+l)/n\to0\). Either containment probability is \(o(1)\), using the bounds \((l/n)^k\) and \((k/n)^l\). Hence \(P_n(k,l)=1-e^{-l/N}+o(1)\) uniformly. The uniform Stirling estimates and Riemann sum now give the retained inner sum
+\[
+ \sum_{\delta N\le l\le MN}m_n(l)P_n(k,l)
+ =\frac{n}{\sqrt{\pi N}}\left[
+ \int_\delta^M u^{-3/2}(1-e^{-u})\,du+o(1)\right].
+\]
+Multiplying by \(m_n(k)\) and summing yields \(n^{3/2}/\pi\) times \(((1-2\epsilon)\log n+O(1))\) times this integral, with \(o(n^{3/2}\log n)\) error. Let \(n\to\infty\), then \(\delta\downarrow0\), \(M\to\infty\), and \(\epsilon\downarrow0\). Integration by parts gives \(\int_0^\infty u^{-3/2}(1-e^{-u})du=2\sqrt\pi\), as required.
+\end{proof}
+
+\section{Scope and open directions}
+
+These results quantify distinct aspects of the source questions. The deterministic proof improves a naive pairwise preprocessing factor on homogeneous multifurcations; its use of common clusters is connected to earlier common-split decomposition, but the global interval IDs and absence-to-incompatibility charge prevent repeated expensive enumeration. Heterogeneous node degrees invalidate the missing-cluster charge and have the conditional combinatorial BMM obstruction of Theorem~\ref{thm:bmm}. An unconditional complexity classification and different-leaf-set algorithms still require other arguments.
+
+The density theorem applies to the specific fair coin generator in the author's experiment under independent ideal draws. Its coefficient is the area of a triangular region of pairs of information depths: both buckets typically contain many labels, while their joint prefix has so much information that each intersection typically contains only one label. It predicts average edge count \(O(n\log^2n)\), sparse relative to the quadratically many possible internal-node pairs. The random-environment extension includes the Yule--Harding and integrable symmetric beta-splitting laws. The separate PDA expectation demonstrates that changing the tree model can change the density order itself. Sharp second-order terms beyond the fair model, fluctuation limits, PDA concentration, nonintegrable beta-splitting regimes, and unrestricted algorithms beyond the conditional barrier remain further questions.
+
+\paragraph{Verification and attribution.}
+This AI-assisted manuscript presents analytic proofs. Internal independent checks are not external peer review. We rely on Lafond's published pair algorithm and experimental generator, Owen--Provan's common-split antecedent, Bafna et al. and Asano--Rossell\'o--Valiente's classical genomics overlap-matrix antecedents, classical deterministic integer suffix sorting, and standard probability inequalities. Priority comparisons are provisional and no novelty is claimed for these ingredients.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{Lafond}
+M. Lafond, \emph{Constructing Incompatibility Graphs of Pairs of Trees in Optimal Output-Sensitive Time}, WABI 2026, LIPIcs 390, Article 25, \href{https://doi.org/10.4230/LIPIcs.WABI.2026.25}{DOI 10.4230/LIPIcs.WABI.2026.25}. Final text, Sections 3.5 and 4.2.
+\bibitem{LafondCode}
+M. Lafond, \emph{incompa-tree}, accompanying source, function \texttt{get\_random\_binary\_tree\_rec} in \texttt{treeutil.h}, \url{https://github.com/manuellafond/incompa-tree}. Accessed December 28, 2026.
+\bibitem{OP}
+M. Owen and J. S. Provan, A fast algorithm for computing geodesic distances in tree space, \emph{IEEE/ACM Transactions on Computational Biology and Bioinformatics} 8(1) (2011), 2--13.
+\bibitem{BGHY}
+V. Bafna, D. Gusfield, S. Hannenhalli and S. Yooseph, A note on efficient computation of haplotypes via perfect phylogeny, \emph{Journal of Computational Biology} 11(5) (2004), 858--866, \href{https://doi.org/10.1089/cmb.2004.11.858}{DOI 10.1089/cmb.2004.11.858}.
+\bibitem{ARV}
+T. Asano, F. Rossell\'o and G. Valiente, \emph{Efficient Computation of Template Matrices}, 2006, Section 1 and Lemma 1, \url{https://bioinfo.uib.es/~cesc/recerca/publicacions/jmda-template.pdf}. 
+\bibitem{KSB}
+J. K\"arkk\"ainen, P. Sanders, and S. Burkhardt, Linear work suffix array construction, \emph{Journal of the ACM} 53(6) (2006), 918--936.
+\bibitem{Hoeffding}
+W. Hoeffding, Probability inequalities for sums of bounded random variables, \emph{Journal of the American Statistical Association} 58 (1963), 13--30.
+\bibitem{Aldous}
+D. Aldous, Probability distributions on cladograms, in \emph{Random Discrete Structures}, IMA Volumes in Mathematics and its Applications 76 (1996), 1--18, \url{https://www.stat.berkeley.edu/~aldous/Papers/me69.pdf}.
+\bibitem{ZTW}
+S. Zhu, C. Than and T. Wu, Clades and clans: a comparison study of two evolutionary models, \emph{Journal of Mathematical Biology} 71 (2015), 99--113, \url{https://arxiv.org/abs/1407.3880}.
+\end{thebibliography}
+\end{document}
+
+
