@@ -6,6 +6,8 @@
 
 - [Pareto spectra: exact orthant orbit, 2010 uniform mean and 2023 singular-count table](Random-Matrix-Theory/PintoDaCosta-Seeger-Sossa-Pareto-Spectral-Orbit-Mean-20261228/README.md): internally audited, prior Young ordinary spectral law explicitly credited; no random-count concentration claim.
 
+- [Reflecting random frequency criterion and quantitative Erlang transfer](Analysis/EvidencePress-He-Reflecting-Conormal-Random-Frequency-Reversibility-20261228/README.md): arbitrary bounded stationary ergodic forcing, finite Markov strictness, small irreversible witnesses; explicit prior exclusions credited.
+
 - [Pighin full-control two-term value and variational selector](Analysis/Trelat-Zhang-Pighin-Cubic-Heat-Stationary-Set-Measure-Turnpike-20261226/Full-Control-Boundary-Action-Selector-20261228.md): arbitrary bounded data, conditional qualitative uniform turnpike; no full local/exponential result.
 
 - [Weighted directed-cycle two-state growth optimum](Dynamical-Systems/Monmarche-Schreiber-Strickler-TwoState-Weighted-Directed-Cycle-Growth-20261228/README.md): sufficient support condition, arbitrarily small contrast, periodic and quenched attained interior maxima; no full irreversible classification.
