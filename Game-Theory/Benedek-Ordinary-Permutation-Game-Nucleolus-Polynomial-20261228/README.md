@@ -17,3 +17,7 @@ The [Benedek–Biró–Csáji–Johnson–Paulusma–Ye EJOR 2026 paper, §5](ht
 
 ### Actual clone-chain core verified in Lean
 [Formalization and replay](Lean-CloneChain/README.md): arbitrary finite chain lengths, exact projection/lift inverse, all-or-nothing activation and coalition gate. 28 declarations independently replayed; this does not formalize the weighted sum, X3C gap, or nucleolus classification.
+
+
+### Weighted clone and source arithmetic verified in Lean
+[Weighted clone extension](Lean-WeightedClone/README.md) independently replayed 70 declarations, including 42 beyond the first gadget. Actual weighted-value preservation, coalition cardinality and width-two fiber, exact rational count-case gap and equal-efficient uniqueness are formalized; graph combinatorial count/no-cover implications and full complexity theorem remain outside formal scope.

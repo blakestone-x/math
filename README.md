@@ -18,6 +18,12 @@
 
 **[Planar boundary-supported convex order and repaired projection argument](Geometry/Tokmachev-Projection-Convex-Order-Total-Splittability-20261228/Planar-Boundary-Support.md)** · Exact all-probability continuous planar criterion, finite pairwise chord certificate, higher-dimensional obstruction prior-derived; fixes false unrestricted Tokmachev Lemma2 and unsupported crossing location while preserving the planar equal-centroid theorem. Bhandari finite and NRY cap results credited; dual cold.
 
+## Exact minimax diffusion sampling and deeper Lean verification · 28 December
+
+**[Sharp heavy-tail and exponential-tail diffusion sampling rates](Statistics/Yu-Yu-HeavyTail-Diffusion-Minimax-TV-20261228/README.md)** · Complete global minimax TV law under stated nondegenerate Sobolev classes, exact critical logarithm and Gaussian reverse realization; natural fractional interpretation repaired. Three cold checks; Goldenshluger–Lepski and earlier source-specific formal mismatch credited. No specific score runtime claim.
+
+**[Weighted clone-chain and exact rational gap, 70 Lean declarations](Game-Theory/Benedek-Ordinary-Permutation-Game-Nucleolus-Polynomial-20261228/Lean-WeightedClone/README.md)** · Independent fresh replay five modules, actual weighted value and coalition size/width, exact 1/(108m²) arithmetic gap; underlying source graph-counting hypotheses and full complexity proof not formalized.
+
 ## Two sharp complexity boundaries in scheduling and matching · 28 December
 
 **[Weakly close matching: strong NP-completeness at width two and two fixed weights](Game-Theory/Benedek-Weakly-Close-Matching-Width-Two-Two-Weights-20261228/README.md)** · Complete source OP1 at the first nontrivial parameters; efficient targets and fixed integer weights/deviation on components of at most 16 vertices. Dual cold, exact 38,090 cycle matching checks. No OP2 claim.
