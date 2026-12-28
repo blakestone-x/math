@@ -8,6 +8,10 @@
 
 For rank three the [cyclic argument](Variance/cyclic.tex) with [affine persistence](Variance/cayley.tex) reaches $n\ge\lfloor5D/2\rfloor$ for $D\ge2$. This determines $c(2,12)=3$ for arbitrary pairs of errors, even without channel normalization. The algorithmic guarantees below use separate hypotheses. [Independent audit](Variance/reviews/cayley-audit.md)
 
+**28 December 2026** · [Sharp star centers](Variance/Ranges/paper.pdf) proposes the exact rank forcing every higher-rank scalar reading of $m$ Hermitian matrices to see a full segment to each rank-$d$ reading. For complex matrices and $m,d\ge2$ it is $\min((m-1)d,md-\lceil m/2\rceil)$. This is also a sharp convexity threshold for [structured linear images of isometries](Variance/Ranges/README.md). The paper gives real and quaternionic versions and [open sets of ranges retracting onto a sphere](Variance/Ranges/holes.tex). [Supporting Lean proofs](Variance/Ranges/formal/README.md) · [Review and correction record](Variance/Ranges/reviews/README.md)
+
+The [scalar compression manuscript](Variance/paper.pdf) now includes a sharp [one-coordinate extension theorem](Variance/tensor.tex) for repeated, possibly noncommuting blocks in every rank, with arbitrary couplings. The general Weaver conjecture remains open.
+
 ## What the two papers ask
 
 Noise sends some information about a quantum state into the environment. How well can we restore the original state if we know how much escaped? And if we can choose how to encode the state first, can a search for a protected subspace get stuck?

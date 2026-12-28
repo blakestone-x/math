@@ -46,6 +46,10 @@ The idea is to separate two tasks. First make the compressed matrices diagonal i
 
 ## From spectral inequalities to scalar compressions
 
+**28 December extension.** At $n=D(k-1)+1$ every tuple compressing on a hyperplane to $B_i\otimes I_{k-1}$ for $D$ by $D$ Hermitian $B_i$ has a $k$-code containing $z\otimes\mathbb C^{k-1}$ for some line $z$. The last row and column of each test are arbitrary. The [incidence and transfer proof](tensor.tex) covers noncommuting $B_i$ and also yields existence with some copies conjugated. [Independent check and source comparison](reviews/tensor-audit.md)
+
+[Coupled Gram equations](graph.tex) give another family at the conjectured size, including arbitrarily many cyclic rank-one couplings. The [distinguished-line argument](depth-lemma.tex) gives a sufficient criterion via closed families of readings in the complementary spaces. The [companion paper](Ranges/README.md) exhibits a persistent obstacle to that strategy and determines sharp universal ranks for star centers of joint scalar ranges.
+
 **28 December 2026 · Third checkpoint.** Suppose $r$ Hermitian forms on $n$ dimensions sum to zero. If their numbers of strictly positive eigenvalues are $d_1\le\cdots\le d_r$ with sum $N$, the optimal guaranteed dimension on which all compressions vanish is
 $$
 \max\{0,n-N+d_1,N-(r-2)n-d_r\}.

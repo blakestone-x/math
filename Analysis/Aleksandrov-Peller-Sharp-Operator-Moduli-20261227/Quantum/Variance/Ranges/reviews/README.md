@@ -1,0 +1,8 @@
+# Internal review record · 28 December 2026
+
+These are independent agent checks and working arguments. They come from the same research program. Some reviewers also contributed proofs. They are not external referees.
+
+* [Complex case and primary sources](star-audit.md), [second check and error diagnosis](star-variance.md), [real and quaternionic audit](fields-audit.md). A proposed second-variation argument used a lower bound on a restricted rank in the wrong direction. It was discarded. The [replacement](../rotation.tex) rotates a frame and uses compactness. It has no dependence on that count.
+* The reviews concern the [first complex rotation](complex-rotation.tex), [first isometric construction](complex-lower.tex) and [independent flow argument](starflow.tex). The current lower examples in [the manuscript](../lower.tex) use a uniform coordinate construction for both complex and quaternionic matrices. The choice of columns formerly made by genericity is now explicit. The final step of the rotation proof uses the equivalent closed-cover argument in [Lean](../formal/RangeRotation.lean).
+* [Sphere audit](holes-audit.md). Review of the [first argument](first-holes.tex) led to the stronger retraction theorem and the special six-level construction. The acyclicity proposition referenced in that earlier fragment is in the [companion paper](../../depth-lemma.tex).
+* All TeX files in this directory are fragments, preserved to distinguish independent arguments and earlier forms of claims. The source of record is [paper.tex](../paper.tex). Source locations used while searching refer to temporary copies of the papers linked in the reports.
