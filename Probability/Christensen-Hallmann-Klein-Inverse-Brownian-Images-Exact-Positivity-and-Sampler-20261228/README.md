@@ -1,0 +1,10 @@
+# Positive inverse Brownian images: a sharp obstruction, exact characterization and constructive samplers
+
+Four mathematical manuscripts address the positivity/existence problem studied by Christensen–Hallmann–Klein, [arXiv:2404.16615v1](https://arxiv.org/html/2404.16615v1). Each passed two independent internal audits. Source §5.3 gives numerical indications for concave curves, not a formal universal theorem.
+
+1. [Strict analytic concavity is not sufficient](Concavity-Obstruction.md): explicit third derivative inequality, strictly increasing concave analytic counterexample and uniform finite-horizon separation.
+2. [Exact complete-monotonicity criterion](Complete-Monotonicity-Iff.md): for the stated locally Lipschitz boundary class, positive images exist iff bridge-crossing tails are completely monotone across time slices. Source Proposition 2.3 supplies necessity; converse uses backward heat and measure compatibility. No single-slice criterion or elementary boundary-only characterization claim.
+3. [Constructive Bernstein reciprocal boundaries](Bernstein-Subordinator-Construction.md): exact positive image measure via subordinator/parabola first crossing and Esscher tilt, including exact constructive proofs of the source’s two numerical examples √(1+t) and log(2+t). Explicit compound Poisson samplers, all stated finite horizons.
+4. [Exact first-passage sampler](Exact-First-Passage-Sampler.md): rejection construction using positive images and square-root envelope, optimized within the stated envelope family; logarithmic example finite expected inner work, square-root example almost surely terminating but this inner implementation infinite mean. No first generic curved-boundary simulation claim.
+
+Earlier Lerche strict concavity, Zipkin slope constraints, source bridge identity, existing square-root FPT/positive LP results and general exact samplers are credited. [Independent prior audit of 1–2](Audit-Obstruction-CM-Prior.md), [3–4](Audit-Construction-Sampler-Prior.md), [all four](Audit-All-Four-Formal.md). External priority and scholarly acceptance remain provisional; no physical, engineering or financial performance claim.
