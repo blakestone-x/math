@@ -114,3 +114,7 @@ No external submission, publication or historical novelty claim authorized by th
 ## Monitored trajectory recurrence
 
 [Faithful reversed-mass CP renewal lemma](Monitored-Return.md) upgrades origin all-state Green divergence to almost-sure infinitely many returns under local coin irreducibility, without assuming global position-coin irreducibility. Earlier globally irreducible monitored-equivalence and first-return decomposition credited. Two independent cold reviews passed. For other target sites, recurrence is conditional on hitting once; no all-target accessibility claim or arbitrary reducible classification.
+
+## Lean formalization of return-map algebra
+
+[25 actual first-return and finite reversed-Kraus PSD mass declarations](ReversedReturn-Lean/README.md), independent module/importer replay. Verifies exact unique word decomposition, actual complex matrix prefix-free effect/mass bounds; infinite CP renewal and monitored recurrence probability remain prose.

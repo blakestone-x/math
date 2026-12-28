@@ -38,3 +38,5 @@ Our base theorem gives all-state Green divergence exactly when local-channel irr
 For an accessible target site different from initial site, conditional on hitting it at least once, the same local irreducible theorem applies to the internal coin at hitting time, and all further returns occur almost surely in the recurrent regime. This does not claim probability one of initially hitting every target merely because its expected Green occupation diverges; there can be inaccessible compatibility classes for portions of an initial mixture, as described in our reachable-site companion.
 
 No assertion for arbitrary reducible coin, for coined unitary dynamics where monitoring changes position probabilities, or exact first-return time distribution. The first-return decomposition and global irreducibility results are prior; new scope is local coin irreducibility, including spatially reducible walks, using faithful reversed mass.
+
+[Lean verification of finite return-word and mass algebra](ReversedReturn-Lean/README.md).

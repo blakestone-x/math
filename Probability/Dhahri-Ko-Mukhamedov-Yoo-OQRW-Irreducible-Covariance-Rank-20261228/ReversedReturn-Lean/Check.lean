@@ -1,0 +1,52 @@
+import ReversedReturn
+
+#check ReversedReturn.displacement_append
+#print axioms ReversedReturn.displacement_append
+#check ReversedReturn.displacement_reverse
+#print axioms ReversedReturn.displacement_reverse
+#check ReversedReturn.displacement_neg
+#print axioms ReversedReturn.displacement_neg
+#check ReversedReturn.reverse_prefix_displacement
+#print axioms ReversedReturn.reverse_prefix_displacement
+#check ReversedReturn.firstReturn_reverse
+#print axioms ReversedReturn.firstReturn_reverse
+#check ReversedReturn.firstReturn_reverse_iff
+#print axioms ReversedReturn.firstReturn_reverse_iff
+#check ReversedReturn.firstReturn_prefix_free
+#print axioms ReversedReturn.firstReturn_prefix_free
+#check ReversedReturn.return_decomposition_exists
+#print axioms ReversedReturn.return_decomposition_exists
+#check ReversedReturn.shared_prefix_compare
+#print axioms ReversedReturn.shared_prefix_compare
+#check ReversedReturn.return_decomposition_unique
+#print axioms ReversedReturn.return_decomposition_unique
+#check ReversedReturn.return_decomposition
+#print axioms ReversedReturn.return_decomposition
+#check ReversedReturn.Lword_cons
+#print axioms ReversedReturn.Lword_cons
+#check ReversedReturn.Lword_append
+#print axioms ReversedReturn.Lword_append
+#check ReversedReturn.reversed_word
+#print axioms ReversedReturn.reversed_word
+#check ReversedReturn.reverse_effect
+#print axioms ReversedReturn.reverse_effect
+#check ReversedReturn.tree_deficit_psd
+#print axioms ReversedReturn.tree_deficit_psd
+#check ReversedReturn.tree_effect_as_words
+#print axioms ReversedReturn.tree_effect_as_words
+#check ReversedReturn.childCode_mem
+#print axioms ReversedReturn.childCode_mem
+#check ReversedReturn.childCode_prefixFree
+#print axioms ReversedReturn.childCode_prefixFree
+#check ReversedReturn.empty_word_forces_singleton
+#print axioms ReversedReturn.empty_word_forces_singleton
+#check ReversedReturn.treeWords_codeTree
+#print axioms ReversedReturn.treeWords_codeTree
+#check ReversedReturn.prefixFree_effect_psd
+#print axioms ReversedReturn.prefixFree_effect_psd
+#check ReversedReturn.reversed_labels_normalized
+#print axioms ReversedReturn.reversed_labels_normalized
+#check ReversedReturn.reverse_code_prefixFree
+#print axioms ReversedReturn.reverse_code_prefixFree
+#check ReversedReturn.reversed_finite_mass_deficit
+#print axioms ReversedReturn.reversed_finite_mass_deficit
