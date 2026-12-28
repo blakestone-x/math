@@ -266,8 +266,8 @@ can be tested against the same table in seconds.
 table"; "minimum description length nuclear masses". Nearest result: none found.
 
 **Sources.**
-1. Compress physics, checkpoint of 17 December 2026. https://github.com/blakestone-x/math/blob/main/science/compress-physics/CHECKPOINT-2026-12-17.md (seen: page)
-2. The data table and where it comes from (NUBASE2020). https://github.com/blakestone-x/math/blob/main/science/compress-physics/nuclear-masses/data/SOURCE.md (seen: page)
+1. Compress physics, checkpoint of 17 December 2026. https://github.com/blakestone-x/science/blob/main/compress-physics/CHECKPOINT-2026-12-17.md (seen: page)
+2. The data table and where it comes from (NUBASE2020). https://github.com/blakestone-x/science/blob/main/compress-physics/nuclear-masses/data/SOURCE.md (seen: page)
 ```
 
 ## Disputes

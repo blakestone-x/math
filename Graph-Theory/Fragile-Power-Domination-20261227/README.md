@@ -136,4 +136,4 @@ The largest possible number of regimes for effective degree $D\ge3$ is left open
 
 Run `python3 verify.py` from this directory. It uses only the Python standard library. It computes marking closures directly and compares polynomial coefficients or exact rational values. The tests provide checks of the constructions, not a computational proof of the asymptotic estimates.
 
-[Earlier tree proof](../../science/observability-20261227/baseline/sensor-proof.md) · [Research index](../../science/observability-20261227/README.md)
+[Earlier tree proof](https://github.com/blakestone-x/science/blob/main/observability-20261227/baseline/sensor-proof.md) · [Research index](https://github.com/blakestone-x/science/blob/main/observability-20261227/README.md)
