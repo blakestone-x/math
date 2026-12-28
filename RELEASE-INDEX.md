@@ -1,5 +1,11 @@
 # Chronological release index
 
+## December 28 — Exact cycle local v-numbers and near-boundary growing graph
+
+**[Exact local Vasconcelos numbers of every cycle](Algebra/Kumar-Pomeroy-Tran-Liwski-Exact-Cycle-Local-V-Numbers-20261228/README.md)** · Complete Kumar–Pomeroy–Tran Question 5.10 and Liwski Question 5.4, all fields. For each admissible cut T with k≥3, v_T=n−k+number of singleton intervals. Rank-one adjacency determinant divisibility closes every singleton gap. Global conjecture already proved by KPT Thm5.8; not claimed new. Two internal cold audits.
+
+**[Growing-graph exact prefactor closer to the secondary boundary](Probability/Jorritsma-Maillard-Morters-GrowingGraph-Sharp-BarelySupercritical-Rate-20261228/Near-Boundary-Prefactor.md)** · Full giant, $L^1$ and susceptibility conclusions extend to moving parameters with $R_n=\log n-\pi/\kappa_n\gg\log(1/\kappa_n)$, including $\kappa_n\log n\downarrow\pi$. Two independent cold audits; actual smaller secondary critical window remains open.
+
 ## December 28 — Actual complex determinant formalization
 
 **[Macdonald-permanental count laws: actual Lean determinant-log finite criterion](Probability/Sra-Macdonald-QT-Permanent-Finite-Complex-Cycle-Criterion-20261228/Lean/README.md)** · The formal theorem applies to arbitrary complex matrices. 124 actual declarations, 248 axiom checks, independent fresh object/importer replay with only standard axioms. Trace-log/cycle and PGF identification remain prose. Classical heap positivity credited.

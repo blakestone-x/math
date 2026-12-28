@@ -12,6 +12,7 @@ $$\frac{\chi_n}{D_\gamma^2 n\exp(-\pi/\kappa_n)}\longrightarrow1\quad\text{in pr
 - [Complete proof](Full-Moving-Prefactor.md) · [Technical clarifications](Full-Moving-Prefactor-Technical-Precision.md) · [L1 and susceptibility](Full-Moving-Prefactor-Consequences.md).
 - [Geometry cold audit](Audit-Full-Geometry.md) · [Hypercube cold audit](Audit-Full-Hypercube.md) · [Prior audit](Audit-Full-Prior.md).
 - Three independent internal cold mathematical audits passed the full proof. The fixed-parameter logarithmic law and earlier literature are credited, and Leifhelm's 2024 thesis is not available in full; historical priority remains provisional. Not externally peer-reviewed. Full asymptotic result is prose, not Lean; 55 actual Lean declarations certify the finite algebraic ingredients below.
+- [Near-boundary extension](Near-Boundary-Prefactor.md): even $\kappa_n\log n\downarrow\pi$ is permitted once $\log n-\pi/\kappa_n\gg\log(1/\kappa_n)$. Two internal cold audits; the secondary critical window itself remains open.
 - Exact critical equality window and dependent preferential-attachment models remain outside this theorem.
 
 ## Earlier milestones (historical scope)
