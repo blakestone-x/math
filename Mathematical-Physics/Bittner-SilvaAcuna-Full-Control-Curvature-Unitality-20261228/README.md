@@ -1,0 +1,7 @@
+# Full Hamiltonian-control curvature and dissipator unitality
+
+For a fixed finite-dimensional relaxing GKSL dissipator D, with Hamiltonian H varying across all traceless Hermitian control directions, the full work curvature is zero **if and only if D(I)=0**. An exact invertible Lyapunov relation reconstructs the stationary-state commutator from the full curvature; the theorem works even for nonnormal generators and nonfaithful stationary states. A diagonal stationary qubit can have nonzero transverse curvature, contrary to an overly broad coherence-only statement.
+
+[Primary preprint](https://arxiv.org/html/2606.22517v1) and [earlier work](https://arxiv.org/html/2603.24557v2). The final JCP article DOI10.1063/5.0349301 corrects the preprint pure-dephasing model to amplitude damping. [He P006158](https://worldresearchstate.com/research/papers/WRS-P006158/v/1/) already proves the qubit correction and planar curvature; [P006159](https://worldresearchstate.com/research/papers/WRS-P006159/v/1/) covers related para-Kähler geometry. Only the full-dimensional iff and reconstruction are asserted as distinct, with priority provisional and no final-paper error claim.
+
+[Proof](Proof.md) · [Mandatory priority editorial](Prior-Editorial.md) · [Prior cold audit](Audit-Prior.md) · [Hypercube cold audit](Audit-Hypercube.md). Two independent internal mathematical reviews passed. No actual device, power or efficiency claim.

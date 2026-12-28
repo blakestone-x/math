@@ -1,5 +1,11 @@
 # Chronological release index
 
+## December 28 — Quantum curvature and Euclidean scaling obstructions
+
+**[Full Hamiltonian-control quantum work curvature: exact unitality criterion](Mathematical-Physics/Bittner-SilvaAcuna-Full-Control-Curvature-Unitality-20261228/README.md)** · For every finite dimension and fixed relaxing GKSL dissipator, full curvature vanishes iff dissipator is unital; reconstruct the stationary-state commutator by an exact Lyapunov integral. He preprint qubit correction and planar work prior; final JCP corrected model, no final-paper error or hardware claim. Two cold audits.
+
+**[Driven dissipative Euclidean bounce: exact mass/shape obstruction and Fourier rigidity](Mathematical-Physics/Pathak-Driven-Dissipative-Bounce-Scaling-Rigidity-20261228/README.md)** · Source's literal two-parameter universality fails under arbitrarily weak drive; analytic cubic/quartic counterfamilies and corrected variables. Caldeira–Leggett scaling/static damping prior; no contradiction of unspecified numerical table, real-time rate or device claim. Two cold audits.
+
 ## December 28 — Exact cycle local v-numbers and near-boundary growing graph
 
 **[Exact local Vasconcelos numbers of every cycle](Algebra/Kumar-Pomeroy-Tran-Liwski-Exact-Cycle-Local-V-Numbers-20261228/README.md)** · Complete Kumar–Pomeroy–Tran Question 5.10 and Liwski Question 5.4, all fields. For each admissible cut T with k≥3, v_T=n−k+number of singleton intervals. Rank-one adjacency determinant divisibility closes every singleton gap. Global conjecture already proved by KPT Thm5.8; not claimed new. Two internal cold audits.
