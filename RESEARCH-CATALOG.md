@@ -2,6 +2,8 @@
 
 ## Selected audited additions · 28 December 2026
 
+- [Generic rigidity on bounded-treewidth graphs](Computational-Geometry/Gurjar-Rothmund-Thierauf-BoundedTreewidth-Rigidity-NC-20261228/README.md). [38 checked actual Lean declarations](Computational-Geometry/Gurjar-Rothmund-Thierauf-BoundedTreewidth-Rigidity-NC-20261228/Actual-Rigidity-Moment-Lean/README.md) cover the high-dimensional moment curve and determinant-degree/exterior/span/grid machinery; global NC proof remains prose.
+
 - [Affine-family hitting: two negative answers](Computational-Geometry/Cardinal-Goaoc-Wajsbrot-Affine-Polyhedron-Hitting-20261228/README.md) and [one-parameter algorithm repair](Computational-Geometry/Cardinal-Goaoc-Wajsbrot-Affine-Polyhedron-Hitting-20261228/Unbounded-One-Parameter-Algorithm.md). Nonattainment counterexample, W[1] lower bound with ambient and parameter dimension two, and exact open/closed frontier algorithm for arbitrary unbounded polyhedra.
 
 - [Finite cavity transport response and Hermite classification](Mathematical-Physics/Becker-Nelissen-Cleuren-Partoens-VanDenBroeck-Cavity-Transport-20261228/README.md). Exact strict global response deficit and all-capacity gradient equality; known bulk sign and two-capacity prior credited. Theoretical model, no hardware.

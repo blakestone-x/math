@@ -1,0 +1,78 @@
+import RigidityMoment
+
+#check RigidityMoment.moment_difference_fin
+#print axioms RigidityMoment.moment_difference_fin
+#check RigidityMoment.moment_difference
+#print axioms RigidityMoment.moment_difference
+#check RigidityMoment.incoming_moment_independent
+#print axioms RigidityMoment.incoming_moment_independent
+#check RigidityMoment.rows_independent
+#print axioms RigidityMoment.rows_independent
+#check RigidityMoment.rigidity_full_row_rank
+#print axioms RigidityMoment.rigidity_full_row_rank
+#check RigidityMoment.augmented_det
+#print axioms RigidityMoment.augmented_det
+#check RigidityMoment.gram_isHermitian
+#print axioms RigidityMoment.gram_isHermitian
+#check RigidityMoment.symmetric_det_factor
+#print axioms RigidityMoment.symmetric_det_factor
+#check RigidityMoment.factor_ne_zero
+#print axioms RigidityMoment.factor_ne_zero
+#check RigidityMoment.factor_degree
+#print axioms RigidityMoment.factor_degree
+#check RigidityMoment.gramDet_factor
+#print axioms RigidityMoment.gramDet_factor
+#check RigidityMoment.gramDet_degree
+#print axioms RigidityMoment.gramDet_degree
+#check RigidityMoment.augmented_det_degree
+#print axioms RigidityMoment.augmented_det_degree
+#check RigidityMoment.gram_eigen_nonnegative
+#print axioms RigidityMoment.gram_eigen_nonnegative
+#check RigidityMoment.factor_coeff_nonnegative
+#print axioms RigidityMoment.factor_coeff_nonnegative
+#check RigidityMoment.coeff_mul_nonnegative
+#print axioms RigidityMoment.coeff_mul_nonnegative
+#check RigidityMoment.coeff_prod_nonnegative
+#print axioms RigidityMoment.coeff_prod_nonnegative
+#check RigidityMoment.gramDet_coeff_nonnegative
+#print axioms RigidityMoment.gramDet_coeff_nonnegative
+#check RigidityMoment.gramDet_constant
+#print axioms RigidityMoment.gramDet_constant
+#check RigidityMoment.bilinear_mem_span
+#print axioms RigidityMoment.bilinear_mem_span
+#check RigidityMoment.attainable_merge_span
+#print axioms RigidityMoment.attainable_merge_span
+#check RigidityMoment.linear_extract_span
+#print axioms RigidityMoment.linear_extract_span
+#check RigidityMoment.actual_basis_selection
+#print axioms RigidityMoment.actual_basis_selection
+#check RigidityMoment.nonzero_span_witness
+#print axioms RigidityMoment.nonzero_span_witness
+#check RigidityMoment.polynomial_degree_witness
+#print axioms RigidityMoment.polynomial_degree_witness
+#check RigidityMoment.exterior_swap
+#print axioms RigidityMoment.exterior_swap
+#check RigidityMoment.exterior_even_commutes_single
+#print axioms RigidityMoment.exterior_even_commutes_single
+#check RigidityMoment.exterior_even_commutes_even
+#print axioms RigidityMoment.exterior_even_commutes_even
+#check RigidityMoment.exterior_local_factor_commutes
+#print axioms RigidityMoment.exterior_local_factor_commutes
+#check RigidityMoment.exterior_quadratic_square_zero
+#print axioms RigidityMoment.exterior_quadratic_square_zero
+#check RigidityMoment.exterior_shared_row_zero
+#print axioms RigidityMoment.exterior_shared_row_zero
+#check RigidityMoment.exterior_row_factor_collapse
+#print axioms RigidityMoment.exterior_row_factor_collapse
+#check RigidityMoment.exterior_weighted_row_collapse
+#print axioms RigidityMoment.exterior_weighted_row_collapse
+#check RigidityMoment.actual_wedge_det
+#print axioms RigidityMoment.actual_wedge_det
+#check RigidityMoment.integer_grid_witness
+#print axioms RigidityMoment.integer_grid_witness
+#check RigidityMoment.moment_injective
+#print axioms RigidityMoment.moment_injective
+#check RigidityMoment.integerLabel_injective
+#print axioms RigidityMoment.integerLabel_injective
+#check RigidityMoment.integer_moment_realization
+#print axioms RigidityMoment.integer_moment_realization

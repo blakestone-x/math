@@ -2,6 +2,8 @@
 
 ## Selected independently audited mathematical milestones · 28 December 2026
 
+- [GRT finite rigidity and determinant algebra Lean](Computational-Geometry/Gurjar-Rothmund-Thierauf-BoundedTreewidth-Rigidity-NC-20261228/Actual-Rigidity-Moment-Lean/README.md): 38 actual independently replayed declarations; entire high-dimensional rank branch with degeneracy orientation, low-dimensional NC argument remains prose.
+
 - [Cardinal–Goaoc–Wajsbrot MFCS 2025 §5](Computational-Geometry/Cardinal-Goaoc-Wajsbrot-Affine-Polyhedron-Hitting-20261228/README.md): endpoint conjecture counterexample, fixed-two-dimension W[1] hardness and [positive unbounded one-parameter repair](Computational-Geometry/Cardinal-Goaoc-Wajsbrot-Affine-Polyhedron-Hitting-20261228/Unbounded-One-Parameter-Algorithm.md). Scope and prior credited.
 
 - [Cavity transport gradient dichotomy](Mathematical-Physics/Becker-Nelissen-Cleuren-Partoens-VanDenBroeck-Cavity-Transport-20261228/README.md): exact finite reservoir response and all-capacity Hermite equality interactions; bulk sign prior-derived.
