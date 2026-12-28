@@ -98,3 +98,8 @@ No physical device or practical rate claim. No weak-flow regularity beyond what 
 ## Follow-up: mesh-uniform result and exact formal counterexample
 
    [Mesh-uniform improved rate for every source grid and positive implicit step](Analysis/Maas-Matthes-QDD-Boundary-Improvement-and-Spectral-Gap-Obstruction-20261228/Mesh-Uniform-CDI.md), strict additive δ=e^(−3 osc(V)/2−λ/2)/2916, including fixed flat potentials and all spatial resolutions. Two cold audits; [32 Lean declarations prove the actual two-cell all-four spectral-gap counterexample](Analysis/Maas-Matthes-QDD-Boundary-Improvement-and-Spectral-Gap-Obstruction-20261228/TwoCell-Lean/README.md), separate independent replay. Full mesh-uniform proof remains prose.
+
+
+## Exact Lean proof of the central nonlinear estimate
+
+   [36 Lean declarations prove the entire actual finite positive-path Bregman coercivity inequality I₀/(1458N²)≤R](Analysis/Maas-Matthes-QDD-Boundary-Improvement-and-Spectral-Gap-Obstruction-20261228/MeshCoercivity-Lean/README.md), independently replayed; this is the load-bearing nonlinear step, not the weighted dynamics/transfer.
