@@ -1,5 +1,9 @@
 # Generalized Erdős distances and the role of bridges
 
+## Pinned distances at prime powers · 27 December 2026
+
+The [four notes and reproducible checks](pin-depth/README.md) give a joint entropy obstruction for sparse Gaussian squares, a dependent congruence criterion allowing tiny transition probabilities, an extension to occasional leading-digit predictions and conditional translation tests for graphs with three bridges. The notes separate the direct grid arguments from the applications requiring external preprints. The unrestricted pinned and graph problems remain open in this project.
+
 ## Unions of small-doubling sets · 27 December 2026
 
 [Proof and consequences](block-pins.md) · [Checks](check_block_pins.py) · [Output](block-pins-results.txt)

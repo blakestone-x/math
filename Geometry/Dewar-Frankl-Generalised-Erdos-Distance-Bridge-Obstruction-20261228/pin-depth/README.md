@@ -1,0 +1,20 @@
+# Pinned distances at prime powers and translation overlaps
+
+**27 December 2026 · Research notes for review** · [Project index](../README.md)
+
+For $n$ points, let $D_x$ count positive distances from $x$ to the others and put $L=\log(2n)$. A lower bound of order $n^2/\sqrt L$ for $\sum_x D_x$ guarantees a pin with at least a constant times $n/\sqrt L$ distinct distances. Our estimates require additional hypotheses. Neither unrestricted Erdős #604 nor the full graph formula is proved here.
+
+## What to read
+
+| Note | Main conclusion | Scope |
+| --- | --- | --- |
+| [Joint information at biased prime powers](entropy-depth.md) | Under a small pin sum, almost all points must occupy few joint residue classes at the selected depths. Section 8 gives a stronger pin bound for arbitrarily correlated labels in restricted alphabets. | Gaussian squares of log density loss $T=\log(m^2/n)$ with large $T\le c\sqrt{\log(m^2)}$. Direct argument using earlier sieve and cluster estimates. |
+| [Conditional laws with no lower atom bound](one-sided-chain.md) | The sharp order of the pin lower bound for two classes of dependent congruence restrictions. Section 7 exhibits full single-coordinate projections and separates the example from smaller distortion and independent product tests. | Dense subsets of allowed grid sites. See §1 for the transition, coset and marginal hypotheses. Direct argument using earlier sieve and height estimates. |
+| [Occasional digit predictions](rare-digits.md) | Even occasional correct guesses of a leading digit can control rotations. Section 6 gives structure in the small pin regime. | Imaginary quadratic boxes with a separate cost bound on all unpredicted primes. The sharp conclusion in §7 is conditional on the one-step and terminal results cited there. |
+| [Translation overlaps for three bridges](translation-packets.md) | Converts a family of motions sharing one linear part into many translations, then gives two sufficient tests for the three-bridge law. | The translation calculation in §2 is elementary. The graph consequences depend on the earlier reductions, external preprints and rooted estimates listed in the note. |
+
+Here “direct” means that the argument does not invoke a general distance theorem of Price or Zou. Earlier local estimates, standard theorems and all newly proposed proofs still require scrutiny. An implication that assumes auxiliary results does not certify them.
+
+## Reproduce the checks
+
+Run `python3 -I replay-depth.py` from this directory. It executes the four standard-library scripts in separate processes and compares stdout against the recorded files. Each note links to its own script and output. These finite computations check identities, small cases and parameter inequalities. They cannot establish uniform estimates as the point count grows.
