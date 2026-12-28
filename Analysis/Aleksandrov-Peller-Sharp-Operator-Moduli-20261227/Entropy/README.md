@@ -1,6 +1,8 @@
 # Sharp operator entropy bounds on every compact real spectrum
 
-**28 December 2026** · [Sharp operator perturbation bounds on every compact Euclidean spectrum](Plane/README.md). One Lipschitz function works at every scale and rank budget $N\ge2$ on every prescribed commuting selfadjoint tuple with that spectrum. The proposed sharp order is $h(1+\log\min\{N,P(E,h)\})$ in each fixed dimension. Includes ordinary perturbations of normal operators and sharp Schatten commutator ratios for $p\ge2$. [Paper](Plane/paper.pdf) · [Independent internal reviews](Plane/reviews/README.md) · [Eight supporting Lean results](Plane/formal/README.md) · [Handoff](Plane/HANDOFF.md)
+**28 December 2026** · [Operator and trace class Lipschitz functions on the plane](Plane/README.md). Proposed answers to [Aleksandrov–Peller §4](https://arxiv.org/pdf/2402.09843v1#page=7). One compactly supported real $C^1$ function is uniformly Lipschitz in every Schatten norm $1\le p\le2$ but fails the operator norm estimate on every disk about zero. Includes the sharp reverse inclusion, an exact two-symbol characterization, finite tests in Gohberg–Krein ideals and a local criterion for compact normals. [Manuscript](Plane/paper.pdf) · [Internal reviews](Plane/reviews/README.md) · [Fifteen supporting Lean results](Plane/formal/README.md) · [Handoff](Plane/HANDOFF.md)
+
+[Sharp operator perturbation bounds on every compact Euclidean spectrum](Plane/README.md). One Lipschitz function works at every scale and rank budget $N\ge2$ on every prescribed commuting selfadjoint tuple with that spectrum. The proposed sharp order is $h(1+\log\min\{N,P(E,h)\})$ in each fixed dimension. Includes ordinary perturbations of normal operators and sharp Schatten commutator ratios for $p\ge2$.
 
 **27 December 2026 · proposed theorems**
 

@@ -22,14 +22,14 @@ trap clean_path_check EXIT
 cp "$source_dir"/*.lean "$work"
 (cd "$work"; sha256sum *.lean)
 export LEAN_PATH="$work"
-for unit in Accumulation OperatorEnergy; do
+for unit in Accumulation OperatorEnergy PolarLoss; do
     lake env lean -DwarningAsError=true --root="$work" \
         -o "$work/$unit.olean" "$work/$unit.lean" | tee -a "$work/audit"
     test -s "$work/$unit.olean"
 done
 grep -Fxq "'Packing.input_energy_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]" "$work/audit"
-test "$(grep -hc '^#print axioms ' "$work"/*.lean | awk '{s+=$1} END{print s}')" -eq 8
-test "$(grep -c "^'Packing\\." "$work/audit")" -eq 8
+test "$(grep -hc '^#print axioms ' "$work"/*.lean | awk '{s+=$1} END{print s}')" -eq 15
+test "$(grep -c "^'Packing\\." "$work/audit")" -eq 15
 if grep -En 'sorry|admit|^axiom |^opaque |^unsafe |native_decide' "$work"/*.lean "$work/audit"; then
     exit 1
 fi

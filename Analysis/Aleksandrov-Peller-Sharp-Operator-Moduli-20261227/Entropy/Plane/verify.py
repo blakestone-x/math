@@ -1,5 +1,9 @@
 """Exact algebra checks for the tree proof, independent of asymptotic estimates."""
+import os
 import sys
+import subprocess
+from pathlib import Path
+from exit_checks import check as disk_check
 import sympy as s
 
 I = s.eye(2)
@@ -151,4 +155,10 @@ if __name__ == "__main__":
     for a in range(2):
         connectors(a)
         energy(a)
-    print("All exact finite checks passed.")
+    for depth in (2, 3, 4):
+        disk_check(depth)
+    print("Exact connector and exit checks passed.", flush=True)
+    for script in ("rotating-check.py", "trace-polar-audit.py"):
+        file = Path(__file__).parent / "reviews" / script
+        subprocess.run([sys.executable, "-B", str(file)], check=True,
+                       env=dict(os.environ, OPENBLAS_NUM_THREADS="1"))
