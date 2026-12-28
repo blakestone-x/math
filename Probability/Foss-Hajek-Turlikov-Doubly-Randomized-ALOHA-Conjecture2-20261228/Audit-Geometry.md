@@ -1,0 +1,27 @@
+# Independent cold audit: negative ALOHA Conjecture 2 via variance-dominated update
+
+Exact 11,413B `Counterexample.md`. Mathematical PASS; no blocking correction.
+
+## Source
+
+Direct primary https://arxiv.org/pdf/1304.7626 v3 printed §4 pp8–9 lines397–402 precisely h nondecreasing, s−h nondecreasing both divergent, h(1)=0,h/s→0; eps in (0,1/2], eps→0, h eps²→∞; lines420–435 exact class A3 transmission and success/failure updates; line444–445 universal Conjecture2 any A3 stabilizes any λ<e^-1. Candidate is within this class, with integer-state special case and unbounded finite-variance arrivals including Poisson for every positive λ in stated range. It does not challenge A1 existence or Conj1, nor any broader binary protocol viability. Prior gate provisional per author.
+
+## Admissible parameters and concavity
+
+Choose a∈(1/2,1), b>0, 2b<a and a+b>1, e.g. .9,.3. At integer k set h(k)=floor(k^a−1), linearly interpolate. Since derivative a x^{a−1}<1 on [1,∞), adjacent floor values differ0/1; h and s−h nondecreasing, h∼s^a, s−h∼s, h(1)=0, h≤s−1. Thus clipped downward update inactive and integer initial stays integer. eps=s^-b/2, admissible h eps²→∞. 
+
+For success probabilities j± half n p(1−p)^{n−1}, |j+−j−|≤K eps uniformly for s≥2: derivative n(1−p)^{n−2}(1−np) times 1/s bounded uniformly using p∈[1/(2s),1/s], exponential decay in n/s, finite small n incl1 separately. Also j≤min(1,n/s); at bounded s≤L success probability≤n(1−1/(2L))^{n−1} uniformly, trivial n0. Define q=2−2a∈(0,1), F(s)=(R+s)^q. On interval [s−h,s+h], negative second derivative asymptotic q(1−q)s^-2a independent of fixed shift, h²∼s^2a; Taylor each plus/minus success yields linear ±F'h and negative fixed curvature remainder c=q(1−q)/8 for all sufficiently large s. Failure increment≤CF'. Thus EΔF≤CF'+F'h |j+−j−|−c j≤e_R(s)−c j with e_R→0 since q−1+a−b=1−a−b<0. This is exact uniform bias-vs-variance, not merely formal diffusion approximation. Conditional increment square bounded K_R(1+j s^q) using mean-value success magnitude O(s^{1−a}) and failure bounded; j s^q≤max(n,1)^q by cases s≤max(n,1) or larger and q<1. Bounded s direct. Consequently centered conditional variance bound K(1+n^q) for F and V=N−kF using arrival finite second moment and J bounded, no unjustified independence needed.
+
+Choose k=2/c and large R to make k C sup F'≤λ/8. At s≥L large k e_R≤λ/4, EΔV=λ−j−k EΔF≥3λ/4+(kc−1)j. At s≤L, uniform j→0 as n large, success increments bounded there and failure ≤C sup F', yields EΔV≥λ/2 for n≥K. Thus positive drift outside compact. V may be negative unbounded, proof correctly uses V≤N (rather than Foster positiveness).
+
+## Escape
+
+From n=m large and s bounded, τ first N<K, stopped centered V martingale square expectation ≤K' t(1+m+t)^q: bound N_i≤m+Σ_arrivals, concave q Jensen and finite mean. Initial V0≥3m/4 for large m uniformly bounded s. On τ finite, Vτ≤Nτ<K and accumulated drift≥λτ/2, so stopped Mτ≤−m/2−λτ/2 for suitably m. Dyadic Doob maximal ≤O(m^{q−1}) by horizon m then intervals (2^j m,2^(j+1)m]; numerator O((2^j m)^(q+1)), denominator squared const (2^j m)^2. Geometric sum finite q<1, tending0. This is a true uniform probability of never returning below fixed K, no assumptions of irreducibility. For any bounded joint state N+S≤B, next estimate S'≤B+h(B)+C; arbitrary unbounded arrival law gives fixed positive probability of one sufficiently large finite arrival value/range, ensuring N'≥ξ−1 large; choose enlarged threshold K_B≥K and >B and uniform escape estimate ≤1/2 for all such resulting states. Independence of arrivals and Markov property give uniform δ_B chance never to revisit compact after this slot. Iterated strong Markov at distinct visits bounds probability ≥r visits geometrically, including consecutive visit times. Thus all compact joint-size bounds visited finitely a.s. from every finite state; no inaccessible-state issue. Countable integer B intersection establishes escape of N+S.
+
+## Zero throughput and separate coordinate limits
+
+Unstopped centered martingale variances EΔ²≤K(1+t)^q at fixed start, normalized sum of increments/(t+1) square summable, converges in L² and a.s.; Kronecker gives martingale/t→0. Same bounded increments for J−j. Once outside compact, d_V≥λ/2 always, finite initial drift error negligible; liminf V/t≥λ/2 and V≤N, hence N_t≥λ t/3 eventually. On every fixed s≤L0, conditional success probability uniformly exponentially small on that asymptotic N, so its time sum finite a.s. Conditional BC shows finitely many successes when S≤L0. To deduce S→∞, fix B, choose L0≥B with s−h(s)>B for all s>L0. After last success at s≤L0, a crossing from s>B to ≤B impossible (big starting s downward constrained, within L0 no success, failures increase). If still below B, failures take it above in finite time; thereafter stays. Countable B yields S→∞.
+
+Now concavity d_F≤e_R(S)−c j eventually and e_R(S)→0; telescoping F_t≥0 and M^F_t/t→0 give limsup average j≤0. Thus average actual successes→0 via its martingale, and N_t/t→λ via arrival SLLN. Integrating same deterministic-start escape under any hypothetical invariant probability yields stationary compact masses→0 by bounded convergence, contradiction. No weak tight probability limit. All-start proof sound, including finite real S initial and integer N; integer subcase suffices original conjecture disproof.
+
+Conclusion mathematical PASS, source literal class/quantifier verified. Classical tools credited and no claim all A3 or all binary feedback fails, no Conj1 or external acceptance.

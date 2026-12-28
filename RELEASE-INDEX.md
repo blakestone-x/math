@@ -1,5 +1,10 @@
 # Chronological release index
 
+## December 28 — Adaptive ALOHA instability
+
+**[Adaptive ALOHA: counterexample to universal stability](Probability/Foss-Hajek-Turlikov-Doubly-Randomized-ALOHA-Conjecture2-20261228/README.md)** · Admissible feedback can have zero long-run throughput even at every positive subcritical load: variance overwhelms corrective drift. Two independent internal audits; priority provisional.
+
+
 ## Two diamonds, rook boards and a five-spin reversal · 26 December 2026
 
 - [The critical pebbling test fails at every even subdivision count](Graph-Theory/Csernak-Soukup-Almost-Stacked-Exact-Tree-Classification-20261226/critical/README.md) · Correction to the earlier status, replication of Fairfax-Ball's example and proposed family proof.

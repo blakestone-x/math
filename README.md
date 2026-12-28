@@ -48,6 +48,8 @@ Can one extra pixel per car length change the odds of recognizing the last car? 
 
 **[Selected new mathematical research highlights — December 27](RESEARCH-HIGHLIGHTS-2026-12-27.md)** · exact source scope, priority caveats and Lean verification links.
 
+**[Adaptive ALOHA: counterexample to universal stability](Probability/Foss-Hajek-Turlikov-Doubly-Randomized-ALOHA-Conjecture2-20261228/README.md)** · Admissible feedback can have zero long-run throughput even at every positive subcritical load: variance overwhelms corrective drift. Two independent internal audits; priority provisional.
+
 ## Start here: selected audited discoveries · 27–28 December 2026
 
 A ranked guide to high-value results across the program. **Lean-checked** means the indicated theorem or component passed the recorded kernel/compiler check. **Internally audited** means independent mathematical reconstruction and source comparison, not external peer review or a claim to worldwide priority. Existing research proposals and conditional results remain separately labeled below.
