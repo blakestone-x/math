@@ -76,3 +76,6 @@ Since floor(N/100000)≤floor(9m/100000)≤floor(m/10000)=d, any legally returne
 ## 8. Independent review checklist
 
 Confirm exact current final source Q1/Table1 and integer rounding monotonicity; verify Karpinski–Schmied symmetric gap source (not asymmetric) and supplied threshold; edge count and all-path residual relation including singletons; random A permutation per perturbation and union bound; degree identities and distinct inserted edges; endpoint correction for paths; explicit constants and N size; priority via live WRS, Luminary, Diderot and other current archives before any public novelty claim. Internal audits passed; not represented as externally accepted.
+## Related Question 6: robust clique factors
+
+[All fixed clique factors](All-Clique-Factors.md) extends the controlled-reservoir technique to triangle partition and every fixed clique size, proving linear total-edge-edit hardness order. Two cold audits; perfect-completeness packing gap prior credited. Not a per-vertex bound.
