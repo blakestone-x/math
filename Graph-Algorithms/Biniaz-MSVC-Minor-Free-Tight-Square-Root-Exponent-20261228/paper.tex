@@ -1,0 +1,181 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\msvc}{\operatorname{msvc}}
+\newcommand{\wtw}{\operatorname{wtw}}
+\title{An exact square-root-exponential algorithm for Minimum Sum Vertex Cover on minor-free graphs}
+\author{Blake Stone Research Repository\\\small Substantially AI-assisted research; external review pending}
+\date{December 28, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Biniaz, De Carufel, Maheshwari, Odak and Smid (ISAAC 2026) give an exact $2^{O(\sqrt n\log n)}$-time algorithm for Minimum Sum Vertex Cover on planar and, more generally, fixed-minor-free graphs, and an ETH lower bound excluding $2^{o(\sqrt n)}$ time on planar graphs. We remove the logarithmic factor for all their minor-free classes, without a degree bound. The algorithm combines an edge-orientation description of the objective with integer partitions to compress the global load histogram. A cost-weighted tree decomposition controls the remaining bag states. For every fixed excluded minor $H$, the resulting deterministic algorithm runs in $2^{O_H(\sqrt n)}$ time and space, recovering an optimal ordering. The exponent is optimal under ETH on planar graphs. The same method is polynomial for simultaneous fixed treewidth and maximum degree; it does not settle the polynomial-time versus NP-hard question on unrestricted trees.
+\end{abstract}
+
+\section{Problem and results}
+
+For a finite simple undirected graph $G=(V,E)$ with $n=|V|$ and $m=|E|$, Minimum Sum Vertex Cover (MSVC) asks for an ordering $\sigma$ of the vertices that minimizes
+\[
+ \operatorname{cost}(\sigma)
+ =\sum_{uv\in E}\min\{\sigma^{-1}(u),\sigma^{-1}(v)\}.
+\]
+Write $\msvc(G)$ for the optimum. The objective was introduced in the minimum-sum set cover framework of Feige, Lov\'asz and Tetali \cite{FLT}. Cardinal, Fiorini and Joret \cite{CFJ} observed its relation to most-unbalanced edge orientations.
+
+Our starting point is the recent work of Biniaz et al. \cite{BDMOS}, which establishes a $2^{O(\sqrt n\log n)}$ exact algorithm for planar, bounded-genus and fixed-minor-free graphs (Corollary 15 of the final ISAAC paper), and an ETH lower bound of $2^{\Omega(\sqrt n)}$ on planar graphs (Theorem 18). We obtain the following algorithmic sharpening.
+
+\begin{theorem}\label{main}
+For every fixed graph $H$, there is a deterministic algorithm that computes $\msvc(G)$ and an optimal ordering of any $n$-vertex $H$-minor-free graph in time and space $2^{O_H(\sqrt n)}$.
+\end{theorem}
+
+In particular this matches the known planar lower bound in the exponent, conditional on ETH. It does not assert a matching lower bound for every excluded minor. We prove a more general statement about a supplied tree decomposition and then obtain the required decomposition using recent results on weighted treewidth. The independent planar proof via classical cost-weighted separators is also given.
+
+\section{Orientation loads and an exact histogram}
+
+Assign each edge to one of its endpoints, equivalently orient it toward its assigned endpoint. For such an assignment let $d_v$ be the number of assigned edges at $v$ and write $d_{(1)}\ge \cdots\ge d_{(n)}$ for the sorted loads. These loads need not arise from an acyclic orientation.
+\begin{lemma}\label{load}
+The value of MSVC equals the minimum, over all edge assignments, of
+\[
+ C(d)=\sum_{i=1}^n i d_{(i)}
+ =\sum_{j\ge1}\binom{N_j+1}{2},
+ \qquad N_j=|\{v:d_v\ge j\}|.
+\]
+An assignment minimizing this expression yields an optimal ordering by sorting vertices in decreasing load.
+\end{lemma}
+\begin{proof}
+An optimal ordering assigns each edge to its earlier endpoint. Its cost is the sum of each vertex's position multiplied by its assigned load; rearrangement into decreasing load cannot increase this weighted sum. Thus some assignment has $C(d)\le\msvc(G)$. Conversely, for any assignment, order the vertices by decreasing load. The actual first-covered position of each edge is at most the position of its assigned endpoint, so the cost of this ordering is at most $C(d)$. The inequalities prove the equality and the reconstruction claim. Finally, in the sorted sequence, the vertices with load at least $j$ occupy its first $N_j$ positions. Sum their position contributions over $j$ to obtain the second formula.
+\end{proof}
+
+The positive histogram $h=(h_1,h_2,\ldots)$, where $h_r$ is the number of vertices of load exactly $r\ge1$, determines every $N_j=\sum_{r\ge j}h_r$. The zero-load vertices do not affect the cost. As the total assigned load is $m$, the histogram is an integer partition of $m$ written by multiplicity. During a dynamic program we will only need histograms of total load at most $m$, whose number is $\exp(O(\sqrt{m+1}))$.
+
+For completeness, denote the partition function by $p(a)$. For $m\ge1$ take $q=e^{-1/\sqrt m}$. Euler's generating function gives
+\[
+ \log\prod_{r\ge1}(1-q^r)^{-1}
+ =\sum_{k\ge1}\frac{q^k}{k(1-q^k)}
+ \le\sqrt m\sum_{k\ge1}k^{-2},
+\]
+where the inequality follows from $e^x-1\ge x$. Thus
+$p(a)\le q^{-a}\prod_{r\ge1}(1-q^r)^{-1}=\exp(O(\sqrt m))$
+for $a\le m$. The factor $m+1$ from summing over $a$ is absorbed by the same exponent.
+
+\section{A tree-decomposition algorithm}
+
+For each vertex set $B$, define its bag cost by
+\[
+ \ell(B)=\sum_{v\in B}\max\{1,\lceil\log_2(\deg_G(v)+1)\rceil\}.
+\]
+The degrees here are in the original graph. The weight of a supplied tree decomposition is $L=\max_B\ell(B)$ over its bags.
+
+\begin{theorem}\label{dp}
+Given a tree decomposition of bag cost at most $L$, one can solve MSVC exactly in time and space
+\[
+ \operatorname{poly}(n,m,\text{number of bags})
+ \cdot 2^{O(L+\sqrt{m+1})}.
+\]
+If the maximum degree is $\Delta$, the histogram part of the running time can instead be bounded by $(n+1)^{O(\Delta)}$.
+\end{theorem}
+\begin{proof}
+Convert the decomposition to a rooted nice decomposition with an empty root and empty leaves, introduce-vertex and forget-vertex nodes, join nodes, and an introduce-edge node for each original edge. The last nodes introduce an edge at a bag containing both endpoints. Each edge is introduced exactly once. This standard conversion is polynomial and uses only subbags of original bags, so does not increase the bag cost.
+
+For each node store a Boolean table of feasible partial assignments of edges introduced in its descendant subtree. A state consists of two pieces:
+\begin{itemize}
+\item For each active bag vertex $v$, its load $a_v$ from those introduced edges, in the range $0,\ldots,\deg_G(v)$.
+\item The histogram of final positive loads of vertices in the subtree which have already been forgotten, i.e., are outside the current bag. All edges incident to these vertices have been introduced, by the connected occurrence property of a tree decomposition.
+\end{itemize}
+The exact transitions are as follows. At an empty leaf only the zero state is feasible. Introduce a vertex with load zero. Introduce an edge by assigning it to either endpoint and incrementing that endpoint's active load. Forget a vertex by adding one to its histogram entry indexed by its load if positive, and deleting its active coordinate. At a join, combine two child states by coordinatewise addition of the active loads and addition of the histograms, rejecting loads exceeding their degree bounds. The two child subtrees have disjoint edge-introduction sets and share vertices only in the bag, so this counts every assigned edge and every forgotten vertex exactly once. Conversely, every assignment decomposes according to these transitions. Induction on the decomposition therefore proves exact realizability of the states. Store a backpointer for each feasible state.
+
+At the empty root only a full histogram remains. Minimize the expression of Lemma~\ref{load}, recover a realizing assignment using the backpointers and return its decreasing-load ordering. The case $m=0$ is immediate.
+
+The active load table contains at most
+\[
+ \prod_{v\in B}(\deg_G(v)+1)\le 2^{L}
+\]
+possible vectors, and the histogram has total load at most $m$. The partition bound above gives at most $\exp(O(\sqrt{m+1}))$ choices. All state encodings and arithmetic are polynomial length, and the answer is at most $nm$. Even the naive join that inspects all pairs of states merely squares this bound and thus retains its asymptotic exponent. With at most $\Delta$ histogram coordinates, the alternative count is at most $(n+1)^\Delta$. This proves the stated complexity and reconstruction.
+\end{proof}
+
+Note that this algorithm enumerates the realizable load histograms, not the orderings themselves. The distinction is essential: a bag-width DP tracking arbitrary vertex positions, or a global ordered list of loads, would introduce unnecessary permutation factors. More generally the same histogram table allows any permutation-invariant orientation-load objective that can be evaluated in polynomial time from the histogram.
+
+\section{Fixed-minor-free graphs: weighted width bound}
+
+Marx, Pilipczuk and W\k{e}grzycki \cite{MPW}, Theorem 1.2, prove that for every fixed $H$, the weighted treewidth of an $H$-minor-free graph, with positive integer vertex weights $w(v)$, satisfies
+\[
+ \wtw(G)\le c_H\left(\sum_{v\in V}w(v)^2\right)^{1/2}
+\]
+for a computable constant $c_H$. Their Theorem 1.1 constructs, in time polynomial in $m+\sum_vw(v)$ for fixed $H$, a decomposition of weighted width at most
+\[
+ 10^{21}\wtw(G)+d_H\max_v w(v).
+\]
+The same degree-log weighting idea appears explicitly in their application to Capacitated Dominating Set (Section 1.3, Theorem 1.11). We use precisely this prior technique; the additional ingredient needed for MSVC is the global partition-state representation above.
+
+Set
+$w(v)=\max\{1,\lceil\log_2(\deg_G(v)+1)\rceil\}$.
+For an absolute constant $K$ we have $w(v)^2\le K(\deg_G(v)+1)$, since squared logarithms grow more slowly than their argument. The classical sparsity bound for any fixed excluded minor gives $m=O_H(n)$ \cite{Mader}. Consequently
+\[
+ \sum_v w(v)^2=O_H(n),\qquad
+ \max_v w(v)=O(\log(n+1)),\qquad
+ m+\sum_v w(v)=O_H(n).
+\]
+The quoted algorithm produces, in polynomial time, a decomposition with bag cost $L=O_H(\sqrt n)$. In Theorem~\ref{dp} we also have $m=O_H(n)$. Substitution gives $2^{O_H(\sqrt n)}$ time and space, proving Theorem~\ref{main}.
+
+\section{Alternative planar separator proof and consequences}
+
+The planar case can be established without the recent minor-free weighted-treewidth theorem. The classical cost-weighted separator theorem of Aleksandrov, Djidjev, Guo and Maheshwari \cite[Theorem 2]{ADGM} constructs a vertex separator $S$ of a planar graph with nonnegative vertex costs $w(v)$ and masses $\mu(v)$ so that each remaining component has mass at most $t\sum_v\mu(v)$, and
+\[
+ \sum_{v\in S} w(v)\le 4\sqrt{\frac{2}{t}\sum_{v\in V}w(v)^2}
+\]
+for any $0<t<1$. The construction takes linear time in addition to a shortest path tree computation; Dijkstra's algorithm suffices with positive integer costs. The earlier work of Djidjev \cite{Djidjev} developed related vertex-cost separators.
+
+Use the same original-graph logarithmic costs $w$ and set $\mu=w^2$. Apply the separator theorem to each current induced subgraph with $t=1/2$, recursively decomposing the connected components of its complement. A decomposition node stores its separator together with all ancestor separators; singleton components may be removed as their own separators. This is a valid tree decomposition: each vertex appears at its removal node and all descendants, hence connected bags, and an edge whose endpoints survive always stays within a single recursive component until its first endpoint is removed. When its later endpoint is removed the two share a bag. The ancestor masses decrease geometrically. Thus on every root-to-leaf path the accumulated separator cost is at most a constant times
+\[
+ \sqrt{\mu(V)}\sum_{j\ge0}2^{-j/2}=O(\sqrt n).
+\]
+Every induced subgraph is planar, and the construction is polynomial (the depth is logarithmic, the components at each level disjoint, and separator finding polynomial). This supplies the same $L=O(\sqrt n)$ tree decomposition by a separate classical route.
+
+The degree-bound variant of Theorem~\ref{dp} gives polynomial-time exact algorithms on all classes of simultaneously fixed treewidth and maximum degree. In particular this includes all bounded-degree trees, not just caterpillars. With no degree bound but fixed treewidth, the trivial bag bound $L=O(\log(n+1))$ and $m=O(n)$ give exact $2^{O(\sqrt n)}$ time. It remains open here whether MSVC on arbitrary trees is polynomial-time solvable or NP-hard. Our algorithm does not settle that problem, and the planar ETH lower bound cannot be transferred to trees.
+
+\section*{Reproducibility, scope and AI disclosure}
+
+The companion \texttt{replay.py} implements the tree specialization of the histogram recurrence with exact integers. It checks all attainable positive-load histograms against exhaustive orientations on 120 tree instances and checks the optimum against every permutation on 84 small instances. These are reproducible implementation checks, not the source of the general theorem.
+
+The elementary orientation model, integer partition estimates, and both theorems on weighted decomposition/separation are prior mathematics. The source-specific improvement investigated here is an exact histogram-based MSVC dynamic program that combines with those width bounds to remove the logarithmic factor in the exponent on all fixed-minor-free classes. No claim is made of discovering the degree-log weighting approach of Marx--Pilipczuk--W\k{e}grzycki independently, or improving general-graph approximation ratios.
+
+This manuscript was developed with substantial generative AI assistance including theorem discovery, literature investigation, proof construction and adversarial mathematical checks. It is part of Blake Stone's independent research repository, \url{https://github.com/blakestone-x/math}. External peer review and priority confirmation have not been completed.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{FLT} U. Feige, L. Lov\'asz and P. Tetali.
+Approximating min sum set cover.
+\emph{Algorithmica} 40, 219--234, 2004.
+\bibitem{CFJ} J. Cardinal, S. Fiorini and G. Joret.
+Minimum entropy orientations.
+\emph{Operations Research Letters} 36(6), 680--683, 2008.
+\url{https://doi.org/10.1016/j.orl.2008.06.010}.
+\bibitem{BDMOS} A. Biniaz, J.-L. De Carufel, A. Maheshwari, S. Odak and M. Smid.
+Minimum Sum Vertex Cover via Minimum Vertex Cover.
+\emph{ISAAC 2026}, LIPIcs 399, Article 11.
+\url{https://doi.org/10.4230/LIPIcs.ISAAC.2026.11}.
+Full version \url{https://arxiv.org/abs/2609.27117v1}.
+\bibitem{MPW} D. Marx, M. Pilipczuk and K. W\k{e}grzycki.
+Weighted Treewidth on Minor-Free Graphs: Combinatorics and Approximation.
+Preprint, 10 December 2026.
+\url{https://arxiv.org/abs/2612.17200v1}.
+\bibitem{Mader} W. Mader.
+Homomorphies\"atze f\"ur Graphen.
+\emph{Mathematische Annalen} 178, 154--168, 1968.
+\bibitem{ADGM} L. Aleksandrov, H. Djidjev, H. Guo and A. Maheshwari.
+Partitioning planar graphs with costs and weights.
+\emph{ALENEX 2002}, LNCS 2409, 98--107.
+Expanded author manuscript, Theorem 2:
+\url{https://people.scs.carleton.ca/~maheshwa/papers/alenex-graphsep-2002.pdf}.
+\bibitem{Djidjev} H. N. Djidjev.
+Partitioning planar graphs with vertex costs: algorithms and applications.
+\emph{Algorithmica} 28(1), 51--75, 2000.
+\end{thebibliography}
+\end{document}
