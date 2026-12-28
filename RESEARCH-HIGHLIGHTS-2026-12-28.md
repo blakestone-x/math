@@ -5,6 +5,12 @@
 
 **[Phylogenetic incompatibility: a conditional complexity barrier and two random-tree universality classes](Graph-Algorithms/Lafond-Many-Binary-Trees-Optimal-Incompatibility-20261228/README.md)** · Height-two arbitrary branching yields quadratic Boolean matrix multiplication if the open optimal algorithm exists, with classical overlap/BMM prior credited; no unconditional lower bound. Iid random split environments give entropy law incl Yule coefficient 2; uniform PDA cladograms have sharply different expectation (2/√π)n^{3/2}log n. Dual cold audits per proof, no PDA typical-concentration claim.
 
+## Full uniform APX-hardness conjecture and formal dimension-five Tverberg lower theorem · 28 December
+
+**[Conjecture 19/8.3: one absolute approximation hardness constant for all fixed p≥3,k≥1](Graph-Theory/Horsch-Picasarri-Arrieta-FixedInversion-Q17-OddObstruction-EvenTheorem-20261228/Uniform-APX-Hardness.md)** · Complete conditional proof under P≠NP, using batched bounded-degree Vertex Cover items, exact selected-vertex accounting, and finite small-p known bounds. Two cold audits and director. No claim new small-p theorem or optimal ε.
+
+**[Actual Lean all-r/t dimension-five Tverberg lower bound](Geometry/Roldan-Pensado-AlternatingTverberg-D5-OneUnitGap-20261228/Lean-All-RT/README.md)** · 57 declarations/114 axiom reports, fresh independent five-module kernel replay, explicit ordered moment-curve parameters with Vandermonde positivity, actual surviving convex hulls and exact t-deletion for every r≥6,t≥0; threshold lower r(t+8)−3. Source upper still prose and 45-point gap unresolved.
+
 ## Fixed-size graph inversions: complete answer to MFCS Question 17 · 28 December
 
 **[Odd-size obstruction and even-size threshold removal](Graph-Theory/Horsch-Picasarri-Arrieta-FixedInversion-Q17-OddObstruction-EvenTheorem-20261228/README.md)** · YES to Question 17/Q8.1 via explicit 6-vertex tournament and all k≥2 odd p≤2k; no even p obstruction under n≥p+2, removing extraneous order threshold. Degree parity and GF(2) clique spans; source Jackson and prior simulation credited. Two independent cold audits plus director, no whole odd-order classification.
