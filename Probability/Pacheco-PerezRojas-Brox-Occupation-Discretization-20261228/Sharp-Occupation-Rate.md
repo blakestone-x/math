@@ -1,0 +1,100 @@
+# Sharp three-quarters occupation-time discretization rate in every continuous potential, including Brox diffusion
+
+Three independent internal mathematical audits passed; historical priority and external expert review remain provisional. Complete answer to the source's fixed-horizon occupation-time rate question, not a long-time environment reconstruction rate or estimator CLT.
+
+## Precise source and prior
+
+Carlos G. Pacheco, Mariana Pérez-Rojas, Environment Reconstruction for a Class of Diffusions, Methodology and Computing in Applied Probability 28 article6 (2026), published Jan12, DOI10.1007/s11009-025-10231-0, direct publisher https://link.springer.com/article/10.1007/s11009-025-10231-0. Actual Eq(1) formal dX=dβ−V'(X)dt/2, Eq(2) generator L=(1/2)e^V(d/dx)(e^(−V)d/dx), Eqs(3),(4) scale derivative e^V and speed density 2e^(−V), Eqs(5),(6) Ito–McKean time-scale construction, V continuous possibly random, X recurrent, analysis quenched. Definition7 exactly Γ_{X_Δ}(t,[a,b])=Δ∑_{k=0}^{floor(t/Δ)}1_[a,b](X_{kΔ}), includes terminal observed sample. Proposition8 proves a.s. consistency; equality of sum vs integral in its Eq(9) has harmless O(Δ) endpoint discrepancy. §5 Open Problem2 explicitly asks rate as Δ→0 when V lacks differentiability; mentions two-sided Brownian potential. Theorem14 cites Ngo–Ogawa for differentiable coefficients, displays Δ^{-3/4} as inverse normalization (actual error vanishes at Δ^{3/4} scale). Our theorem is exact quenched RMSE rate for every continuous V in source, even arbitrary locally bounded oscillation, and no other estimator from same grid can improve rate in probability. Source formula for local time irrelevant here.
+
+Mandatory prior (all explicitly credited, not first stationary or Brownian rate):
+* Ngo and Ogawa, On the discrete approximation of occupation time of diffusion processes, EJS5 (2011) 1374–1393, source cited; smooth diffusions and indicators rate.
+* Altmeyer–Chorowski, Estimation error for occupation time functionals of stationary Markov processes, SPA128 (2018) 1830–1848, arXiv1610.05225, DOI10.1016/j.spa.2017.08.013, general reversible spectral-functional approach. The stationary spectral inequality used below is their method, with direct elementary calculation and extension to σ-finite invariant initial measure explicitly shown. No first general spectral estimation theorem.
+* Altmeyer, Approximation of occupation time functionals, arXiv1706.03418, Bernoulli27 (2021) 2714–2739, general related nonstationary process bounds and Brownian lower rates. Altmeyer–Le Guével (arXiv2108.11632) exact symmetric stable (including Brownian) optimal L² constants. Classical bridge conditional-variance argument also prior, not new principle.
+* Classical local parabolic Harnack inequality for symmetric strongly local forms on locally doubling, local Poincaré spaces: Sturm, Analysis on local Dirichlet spaces III, J Math Pures Appl75 (1996), 273–297 Theorem3.5 (also cited explicitly in Sturm, Diffusion processes and heat kernels on metric spaces, Ann Prob26 (1998), p41 https://projecteuclid.org/journals/annals-of-probability/volume-26/issue-1/Diffusion-processes-and-heat-kernels-on-metric-spaces/10.1214/aop/1022855410.pdf). Standard local PDE for continuous positive weight; proof only uses local bounds, not global doubling.
+New candidate source-specific derivation: use global speed form but local one-sided heat-density bound at deterministic start, remove any modulus of differentiability or global potential bounds; obtain exact rate no logarithm. Independently derive lower probability for ALL skeleton estimators from killed bridge scaled spectral convergence, no semimartingale X requirement. Prior stationary result alone does not state this quenched all-continuous fixed-point theorem; source still asks 2026. 
+
+Priority gates: direct current repo exact title/authors/DOI/Brox diffusion code queries no overlapping manuscript (Brox two incidental RWRE mentions only). Direct WRS 13,749 papers/13,943 versions exact s11009-025-10231-0 and Brox diffusion both zero; live Diderot 330 papers Brox zero; direct Luminary Brox diffusion zero. Broad conventional exact source/author/rough Brownian potential and estimator queries yielded source and cited prior, no exact full continuous-potential result. External priority provisional. 
+
+## 1. Theorem
+
+Let V:R→R continuous, and fix any deterministic x0, with X the conservative regular diffusion having scale density e^V and speed density 2 e^(−V), as in source (recurrence sufficient and required there). This is well-defined without derivative V. Let T>0, a<b finite, f=1_[a,b]. Set
+ I=∫_0^T f(X_s)ds,  I_Δ=Δ∑_{j=0}^{floor(T/Δ)}f(X_{jΔ}).
+With quenched P_{V,x0}, there are finite positive constants C,c,p_0 and Δ_0 depending only on fixed V,x0,T,a,b such that for 0<Δ<Δ_0,
+  (E|I_Δ−I|²)^{1/2} ≤ C Δ^{3/4}.                        (A)
+Moreover for **every** estimator Ī_Δ measurable with respect to all observed grid values {X_{jΔ}:0≤j≤floor(T/Δ)}, regardless of knowledge of V,
+  P(|Ī_Δ−I|>c Δ^{3/4}) ≥ p_0,                         (B)
+and thus its RMSE is at least c√p_0 Δ^{3/4}. Independent auxiliary randomization in estimator is allowed. In particular exact Θ(Δ^{3/4}) RMSE for source estimator and not o_P(Δ^{3/4}). No Gaussian limit asserted. The lower statement is not P(error>c scale)→1, and on paths that never hit either boundary the actual error can be O(Δ). For random continuous potential satisfying source conservativeness/recurrence a.s. (Brox included), constants are environment-dependent, and theorem holds for almost every environment quenched as requested. No annealed L² rate uniform in V or simultaneous growing T, shrinking [a,b], or pathwise error exponent claimed.
+
+## 2. Symmetric speed measure and one-sided local heat density
+
+Use μ(dx)=e^(−V(x))dx, half the source speed measure; multiplying reference measure by a constant changes neither process nor estimates. The generator on L²(μ) is negative selfadjoint −H with Dirichlet form
+ ℰ(g,g)= (1/2) ∫ |g'|² dμ,
+ domain closure of compactly supported smooth functions in form norm (conservative recurrent regular diffusion on R, no endpoint killing; its standard diffusion Dirichlet form agrees). In particular compactly supported H¹ functions belong to form domain by local equivalence of μ and Lebesgue. Markov semigroup P_t=e^(−tH) symmetric, μ invariant (σ-finite, possibly infinite). This standard scale-speed construction gives continuous transition kernel p_t(x,y) w.r.t μ; one way to check local representative: form functions are locally H¹, and evaluation at x is bounded in local H¹ norm by Sobolev, hence in form norm since μ comparable to dx locally. P_{t/2} maps L² to form domain by spectral theorem, so evaluation has L² Riesz kernel. Composing gives p_t(x,y)=⟨p_{t/2}(x,·),p_{t/2}(y,·)⟩, continuous in x,y locally by 1D H¹ modulus and spectral bound, symmetric, nonnegative. This identifies standard diffusion transition law for every start (regular diffusion, no exceptional interior points; points positive capacity, continuous representative). As a function of t>0 and x, p_t(x,y) is nonnegative local weak solution, by semigroup property and form generator. Total ∫p_t(z,y) μ(dz)=1 by symmetry and conservativeness. If sub-Markov would suffice ≤1.
+
+For the fixed x0 and horizon T, we require only
+  sup_y p_s(x0,y)≤ C_{V,x0,T} s^{−1/2},   0<s≤T.              (2)
+Proof via local PHI: on compact ball of radius C√T about x0, weight w=e^(−V) has finite positive minimum and finite maximum. Thus local doubling and scale-invariant Poincaré (for subintervals in ball) hold with constants controlled by w_max/w_min; intrinsic metric for this form is Euclidean up to fixed factor (Γ derivative² constant). Standard PHI on any interior parabolic cylinder yields p_s(x0,y)≤C p_{c_1s}(z,y) for all |z−x0|≤c_2√s and every y, with fixed c_1>1, c_2>0 (choose cylinder starting strictly after time0, scaled √s, compare earlier/later subcylinders; e.g. standard (t−3r²,t−2r²) and (t−r²,t) with r²=s/4, appropriate t). Continuity extends essential bounds to points. Integrate in z and use mass1:
+ p_s(x0,y) μ([x0−c_2√s,x0+c_2√s])≤C,
+ while μ of interval≥c√s. This proves (2) uniformly y even for unbounded rough V. No global PHI, no heat derivative, no finite invariant mass, no assumption of bounded drift. If required, one can alternatively get only O_P by reflecting compactification and usual Nash bound; (2) gives exact global quenched L².
+
+We also use killed semigroup P^D_t on any fixed bounded open interval D; its transition kernel p^D exists, ≤p globally and local form gives uniform upper p^D_t(x,y)≤C_D t^-1/2 for t≤T and x in a fixed compact subset (same (2) with uniform local constants, or reflecting Nash). This upper is sufficient for bridge denominators and good count. Killed kernel strictly positive between interior points for positive time, jointly continuous; standard consequence of 1D regular diffusion or PHI plus chaining. A direct compact-scale proof of needed near-diagonal lower and positivity supplied §5 below.
+
+## 3. Spectral quadrature bound with σ-finite invariant initial law
+
+Let f∈L²(μ), and Δ>0, m positive integer. Let error over m full intervals starting at 0 be
+ E_{m,Δ}(f)=∫_0^{mΔ}f(X_s)ds−Δ∑_{j=0}^{m−1}f(X_{jΔ}).
+Use σ-finite path measure ∫P_x μ(dx), denoting integrated expectation E_μ. Absolute integrability of relevant products follows Cauchy–Schwarz and invariance: E_μ|f(X_s) f(X_t)|≤||f||²_{L²(μ)}. Also mean square each error finite, e.g. Minkowski on this path measure. For real f, covariation kernel under E_μ equals ⟨f,P_{|t−s|} f⟩, using stationarity by invariance and Markov. Spectral measure ν_f of f for H≥0 yields this equals∫e^{−λ|t−s|}ν_f(dλ). Let signed quadrature measure η(du)=1_{[0,Δ]}(u)du−Δδ_0(du), support [0,Δ], mass0. Sum interval translates of η, integrate the exponential kernel.
+
+For a diagonal interval, double integral D_λ=∫∫e^{−λ|u−v|}η(du)η(dv) ≤ C Δ² min(1,λΔ), since for λΔ≤1 one can subtract constant1, and |e^{−x}−1|≤x; total variation of η≤2Δ. For λΔ≥1 bound integrand by1. For two distinct intervals separated jΔ with j≥1, ordering u≤jΔ+v, exact double integral
+ e^{−λjΔ} [∫ e^{+λu}η(du)] [∫e^{−λv}η(dv)] ≤0.
+First factor in brackets is nonnegative and second nonpositive, directly since both exponentials compare with their value1 at atom0. This sign is important; no crude sum over all lags. Thus squared-error spectral scalar kernel ≤m D_λ, and
+ E_μ|E_{m,Δ}(f)|² ≤ C mΔ² ∫ min(1,λΔ) ν_f(dλ).             (3)
+This is the stationary prior mechanism with no normalization needed for σ-finite μ. Spectral integral ≤||f||² and for g in form domain ≤Δℰ(g,g). More directly A_Δ= min(1,ΔH) bounded positive operator, its square-root norm triangle gives ⟨f,A_Δ f⟩≤2||f−g||²+2Δℰ(g,g).
+
+For f=1_[a,b], take continuous piecewise-linear g_ε from0 to1 over ε-neighborhood of a and down at b (ε small <(b−a)/4), equals f except there. Compactly supported and form-admissible. Bounds 
+ ||f−g_ε||²_{L²(μ)}≤C ε,
+ ℰ(g_ε,g_ε)≤C/ε,
+by local finite upper weight and derivative magnitude≤1/ε. Choose ε=√Δ. Then (3) gives
+ E_μ|E_{m,Δ}(f)|² ≤ C (mΔ) Δ^{3/2}.                       (4)
+No differentiability of V, no smooth approximation of dynamics, only compact support f.
+
+## 4. Exact deterministic-start L² upper, no log loss
+
+Use mesh M=floor(T/Δ), first full interval j=0 handled by pathwise |error|≤Δ. Partition remaining j=1,...,M−1 into blocks [2^k, min(2^{k+1},M)) of integer indices, starting time s=2^kΔ and length ℓ≤s, for k≥0 with start<M. For block error, initial law at s dominated by C s^-1/2 μ by (2). Markov property yields
+ E_{x0}|E_{block}|² ≤ C s^-1/2 E_μ|E_{m,Δ}|² ≤ C s^{1/2} Δ^{3/2}.
+L² triangle over all blocks:
+ ||sum block errors||₂≤C Δ^{3/4}∑_{k:2^kΔ<T}(2^kΔ)^{1/4}
+ ≤C_T Δ^{3/4},
+since geometric sequence summing backwards from maximal scale. First block and final partial interval contribute ≤2Δ. Source includes extra terminal term Δ f(X_{MΔ}), so final remainder/extra sample absolute discrepancy ≤2Δ (even ≤Δ but unnecessary). Therefore (A). Constants all fixed as Δ→0. This removes deterministic-start density singularity without log and proves actual global L² rate, not merely compactified rate.
+
+## 5. Killed small-interval kernels: precise local scaling without rough drift derivative
+
+For lower optimality fix D large bounded open interval containing x0 and [a,b] strictly inside. Work on positive probability E={τ_D>T}. The killed law has product transition densities with additional survival to T, and conditional on observed grid and E, the bridges on each full mesh interval are independent killed-D bridges (final partial interval independent too; can simply bound its occupation by Δ). We will obtain uniform bridge fluctuation at scales √Δ close to threshold a.
+
+Claim: for any fixed bounded open interval J=(u,v) and its scaled copy J_Δ=a+√Δ J, for fixed r>0 and compact K⊂J,
+ √Δ p^{J_Δ}_{rΔ}(a+√Δ x,a+√Δ y) → p^{BM,J}_r(x,y)/w(a)
+uniformly x,y∈K, with w=e^(−V). Here p^{BM,J} is standard Brownian killed kernel relative Lebesgue, strictly positive interior. In fact uniform on closure suffices and holds. Proof self-contained via form/eigenfunctions: after space/time scaling, reference weight w_Δ(x)=w(a+√Δ x) on J and generator form (1/2)∫_J w_Δ|g'|², inner product ∫ w_Δ|g|², domain H^1_0(J). The rescaled kernel relative w_Δ dy equals √Δ p^{J_Δ}_{rΔ}. We have w_Δ→w(a)>0 uniformly. Compact embedding H¹_0→L², eigenvalues by minmax satisfy λ_k^Δ→λ_k^0=(1/2)(π k/(v−u))² each k and c k²≤λ_k^Δ≤C k² uniformly all k. Normalized eigenfunction φ^Δ_k is bounded in H¹ at fixed k, sup norm≤C√λ_k^Δ (1D Sobolev), and subsequential uniform convergence on J̄. Weak eigenfunction equation (integrate w_Δ φ'_k g'/2=λ_k^Δ∫ w_Δ φ_k g) passes to constant-weight Brownian Dirichlet equation because weak derivatives converge and w_Δ uniform. Limit norm1 and simple Brownian spectrum identifies φ^0_k up to sign; products φ_k(x)φ_k(y) converge uniformly irrespective sign. Then spectral expansion ∑ e^{−r λ_k^Δ} φ_k^Δ(x)φ_k^Δ(y) uniformly dominated by C∑k² e^{−c r k²}, finite. This proves kernel convergence, uniformly also r in any fixed [r_min,r_max] with r_min>0. Classical killed diffusion spectral kernel agrees by continuous kernel uniqueness. Brownian positivity at interior times is elementary (paths remain in interval, heat semigroup), or via reflection. Same argument uniformly for a in any fixed compact interior because w uniformly continuous there, so local killed lower uniformly for nearby x,y at small times with scaled interior margin. Chaining finitely many these transitions along compact line segment and remaining time gives p^D_s(x0,z) uniformly positive for s∈[T/4,T/2] and z in small fixed neighborhood of a. More explicitly choose fixed small mesh length t*=T/(large integer), chain x0→a within D along interior, step distances ≤const√t* by choosing many steps; local kernel lower for all step lengths within fixed [t*,2t*], subdivide any s in interval into equal such lengths and integrate intermediate small balls contained D. Number of steps ranges over finitely many integers, product positive uniform. Similar chain at a gives survival probability to any remaining time≤T uniformly positive for starts near a (e.g. survival to T by repeated small-step interior balls). This justifies all killed lower estimates without general smooth heat lower.
+
+Let B_Δ=[a−√Δ/4,a+√Δ/4]. For both mesh endpoints x,y∈B_Δ, under killed-D bridge of duration Δ, conditional occupation of [a,b] over the full interval has variance at least c Δ², uniformly small Δ. To see two contrasting events: during middle 80% time (from Δ/10 to 9Δ/10), require path stays in scaled band J^+_Δ=a+√Δ(1,2) or J^-_Δ=a+√Δ(−2,−1), respectively. For small Δ, J^+ wholly in [a,b], J^- outside, and J^0_Δ=a+√Δ(−4,4) inside D. For E^+ event also restrict first and last tenths to stay inside J^0_Δ, and both times Δ/10,9Δ/10 to subband a+√Δ[5/4,7/4] (negative version [−7/4,−5/4]). Density of resulting sub-event with endpoint y given x is product of three killed kernels integrated over those two subbands:
+ ∫∫ p^{J^0_Δ}_{Δ/10}(x,u) p^{J^+_Δ}_{8Δ/10}(u,v) p^{J^0_Δ}_{Δ/10}(v,y) μ(du) μ(dv).
+All pairs of scaled coordinates in fixed compact interior sets, so each p≥c Δ^-1/2 by local scaling lemma, and each integration band μ-length≥c√Δ. Thus numerator≥c Δ^-1/2. Divide by full killed-D p^D_Δ(x,y)≤C Δ^-1/2 from §2, giving conditional probability≥c'>0. Negative band same. Under E^+, occupation≥.8Δ; under E^− ≤.2Δ. Therefore cond variance≥c'' Δ² by independent-copy formula Var(U)=.5 E(U−U')² and two disjoint events each probability≥c'. This provides fluctuations even if grid endpoints happen to coincide.
+
+## 6. Many good bridges, conditional Berry–Esseen and optimality for every estimator
+
+Let P^*=P_{x0}(·|τ_D>T), valid positive probability (regular diffusion; also follows chaining above). For mesh indices i with T/4≤iΔ≤T/2 and i+1≤M, let Y_i=1{X_{iΔ},X_{(i+1)Δ}∈B_Δ}. Count N_Δ=∑Y_i. Under P^*, every such Y_i has E^*Y_i≥c√Δ: by killed Markov product
+ P(τ_D>T,Y_i=1)=∫_{B_Δ}∫_{B_Δ} p^D_{iΔ}(x0,x) p^D_Δ(x,y) P_y(τ_D>T−(i+1)Δ) μ(dx)μ(dy).
+First and last factors uniformly positive by above, middle≥cΔ^-1/2 (kill in J^0_Δ), each μ band≥c√Δ. Divide by fixed P(τ_D>T). Thus E^*N_Δ≥c Δ^-1/2.
+
+For second moment, upper drop endpoint requirement of Y_i beyond initial band. P^*(Y_i=1)≤C√Δ by p^D_{iΔ} upper. For j>i, bound joint by P(X_{iΔ},X_{jΔ}∈B_Δ,τ_D>T)/P(E) ≤ C√Δ·[C√Δ ((j−i)Δ)^−1/2]=C√Δ/(√(j−i)), using uniform one-sided heat upper for starts x∈B_Δ, and remaining survival≤1. Then
+ E^*N_Δ²≤C[Δ^-1/2+Δ^-1√Δ ∑_{l≤C/Δ} l^-1/2]≤C Δ^-1.
+Paley–Zygmund gives P^*(N_Δ≥c_0 Δ^-1/2)≥p_1>0 uniformly Δ.
+
+Condition on grid values under P^*. For each full mesh interval let U_i its occupation in [a,b]. Conditional independent by Markov bridges and E survival product. Conditional centered U_i bounded by Δ, and total conditional variance σ_Δ²≥c N_Δ Δ² by §5. On event G={N_Δ≥c_0 Δ^-1/2}, σ_Δ≥c_2 Δ^{3/4}. Berry–Esseen for independent nonidentical centered variables applies conditionally, with
+ ∑ E^*|U_i−E^*(U_i|grid)|³|grid ≤Δ∑Var^*(U_i|grid)=Δσ_Δ²,
+so Kolmogorov distance of standardized centered sum to normal ≤C Δ/σ_Δ≤C' Δ^{1/4} on G. In particular for **any** interval of length 4c Δ^{3/4} and any center (could depend arbitrarily on grid), conditional probability that ∑ U_i lies in that interval is ≤(4c/c_2)/√(2π)+2C'Δ^{1/4}. Choose c>0 small so ≤1/2 for sufficiently small Δ. If remainder interval between MΔ and T present, its occupation ≤Δ; hence event |I−Ī_Δ|≤cΔ^{3/4} implies ∑U_i lies in interval centered Ī_Δ of length at most 2cΔ^{3/4}+2Δ≤4cΔ^{3/4} eventually. Therefore conditional on grid and G lower probability of |I−Ī_Δ|>cΔ^{3/4} at least1/2. Integrate under P^* then P:
+ P(|I−Ī_Δ|>cΔ^{3/4}) ≥ P(E) P^*(G)/2 ≥P(E)p_1/2>0.
+Constants independent of estimator. If randomization auxiliary independent of path, condition on it too, no change. Thus (B), and L² lower follows even if estimator infinite mean square. Lower is for actual source horizon T and complete exact observed grid, not discretized simulated path. This matches upper exponent.
+
+## 7. Scope and consequence
+
+Theorem answers fixed-time Open Problem2 of actual source for all continuous recurrent potentials, including Brownian potential almost surely, with exact source error rate Θ(Δ^{3/4}) in quenched RMSE and sharp in probability even among all skeleton estimators. It makes no claim about random-environment annealed moment constants (could be large), long-time occupation ratio reconstruction with t→∞ and shrinking neighborhoods, statistical optimization of sampling times, asymptotic variance/mixed normal CLT or practical empirical prediction. Classical Altmeyer–Chorowski spectral method and smooth/Brownian prior clearly credited. Main new ingredient is local PHI transfer of σ-finite form estimate to deterministic start plus all-continuous bridge optimal lower (scale spectral convergence); independent audits and external specialist priority still required. No public edits.
