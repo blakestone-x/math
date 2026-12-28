@@ -1,5 +1,21 @@
 # Chronological release index
 
+## December 28 — Polynomial nucleolus, actual Lean local algebra and variance theorems
+
+**[Nucleolus complexity: ordinary games polynomial, partitioned games NP-hard](Game-Theory/Benedek-Ordinary-Permutation-Game-Nucleolus-Polynomial-20261228/README.md)** · Complete ordinary branch of EJOR 2026 OP1 and exact Q076 rational LP reduction. Core span-avoiding separation = shortest nonzero directed cycle; prior LSA and nonzero-cycle tools credited, dual cold and 750 exact checks. Separate unweighted partitioned width≤6 exact NP-hardness proof with three independent audits, FP^NP Turing completeness; both OP1 branches addressed, width2–5 open here.
+
+**[Unconditional Lean local and global v-number formulas for all trees](Algebra/Liwski-Dey-Binomial-Edge-Ideals-All-Tree-V-Numbers-20261228/Lean/FullLocalColon/README.md)** · Full actual radical decomposition for every finite graph, generated prime algebra, exact local attained minimum, global prime-colon objective threshold with no external decomposition hypothesis; 357 declarations, 714 independently replayed reports, zero warnings/admissions/extra axioms. Global DP runtime remains prose.
+
+**[Universal Levinger concavity: exact support-graph classification](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Universal-Support.md)** · For arbitrary admissible opposite arc magnitudes on a connected graph, universality exactly stars with center loops or hollow triangles (n≥3). Disjoint edge/loop obstruction robust, hollow triangle curvature identity exact; earlier He individual-matrix ranges and source perturbation prior credited. Dual cold.
+
+**[Voronoi estimation variance comparison: exact iff and high-intensity counterexamples](Probability/Heveling-Reitzner-Voronoi-Volume-Estimator-Variance-Characterization-20261228/README.md)** · Heveling–Reitzner 2009 proposed broad principle false even for periodic ergodic examples and fixed convex windows; complementary all-iid stationary renewal second-moment classification and arithmetic phase. Dual cold for both; Poisson original results untouched.
+
+**[Bipartite convex k-plane density improved leading constant](Geometry/Pfister-Bipartite-Outer-k-Planar-Sharp-Boundary-MaxCut-20261228/README.md)** · Pfister §6 boundary-condition direction, m≤[(1+a)√k+15]n with a=−min sinc≈.217234, leading 1.217234 versus prior general √2. Sharp optimum open, dual cold.
+
+**[Science: rare-event reflected-path weights can have infinite variance](https://github.com/blakestone-x/science/tree/800196ae8c8a5a154c49a661f2f3cbfa4382caa5/active-brownian-reweighting/2026-12-28-moment-and-tail-phase)** · Exact moment threshold, low-noise/weak-activity scales and exact two-sided Pareto tails, stable/critical Gaussian estimator limits. Source identity valid; He and Beare–Seo–Toda prior credited. Mathematical model only, not experimental.
+
+**Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
+
 ## December 28 — Monotone-circuit equivalence, heterogeneous random geometry and temporal trees
 
 **[Reversible critical-set optimization equivalent to general monotone circuits](Graph-Algorithms/Marcilon-Reversible-Critical-Sets-Monotone-Circuit-Approximation-Equivalence-20261228/README.md)** · Full shared-DAG port–connector compiler with arbitrarily small 1+δ loss and exact monotone circuit reverse, strong Dinur–Safra prior hardness transfer even bipartite diameter ≤4. Source §5 approximation direction, no exact optimal ratio; He kernel prior credited. Dual cold.

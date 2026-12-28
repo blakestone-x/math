@@ -1,0 +1,10 @@
+# Permutation-game nucleolus: ordinary polynomial algorithm and partitioned hardness
+
+The [Benedek–Biró–Csáji–Johnson–Paulusma–Ye EJOR 2026 paper, §5](https://doi.org/10.1016/j.ejor.2025.12.046) asks for the complexity of the nucleolus of permutation and partitioned permutation games. This packet proves the entire ordinary weighted branch: exact deterministic polynomial time for rational utility matrices, including the literal [Reduction Research Q076](https://codingthrust.github.io/problem-reductions/open-questions/permutation-game-nucleolus-to-linear-programming.html) rational LP reduction. On the core, span-avoiding least excess is exactly a shortest nonzero directed cycle, enabling the lexicographic LP stages. Existing Ebert–Ellerbrock general LSA-MinExcess reduction and Hörsch et al. directed nonzero cycle algorithm are mandatory credited tools; no new general oracle claim.
+
+[Proof](Proof.md) · [Cold audit](Audit-Geometry.md) · [Second audit](Audit-Director.md) · [Exact finite checker](verify.js). Independent Node replay of 750 seeded small instances passed; this checks the separation identity, not arbitrary full LP outputs. The ordinary proof is separate from the partitioned theorem below. Internal proof audit, not external acceptance or medical advice; priority provisional.
+
+
+## Partitioned games: exact hardness even unweighted at width ≤6
+
+[Full partitioned proof](Partitioned-WidthSix.md): the same source's other OP1 branch is NP-hard to compute, even on unweighted games where each owner has at most six vertices. Reduction from the source's width-two hard core-membership instances uses exact complete-owner clone chains and a disjoint privileged bonus cycle. Exact nucleolus equals 3·1 iff source tested allocation in core. Exact computation has FP^NP upper and Turing completeness. No width 2–5 threshold claimed here, no approximation hardness. [Independent cold audits](Partitioned-Audit-Geometry.md), [two](Partitioned-Audit-Director.md) and [three](Partitioned-Audit-Prior.md). Both ordinary and partitioned branches addressed with different computational outcomes. No clinical or allocation-system advice.
