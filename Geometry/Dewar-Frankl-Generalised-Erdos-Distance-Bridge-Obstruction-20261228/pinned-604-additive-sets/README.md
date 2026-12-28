@@ -13,6 +13,14 @@ $$
 
 The doubling bound $K$ is fixed. There is no fixed choice of generators, lattice, field, side lengths or angles. The argument permits these to change with $n$. In particular it goes beyond the [companion result for dense subsets of fixed progressions](../beyond-bridgeless/boxes.tex). Constants may deteriorate as $K$ grows. **The unrestricted pin and graph conjectures remain open in this work.**
 
+## Recovering the plane from random pins · 28 December 2026
+
+Let $L=\log(2n)$ and $U=\sqrt{L\log L}$. If $\max_xD_x\le(1/2-\sigma)n$ for fixed $\sigma>0$, [Random pins](random-pins.md) proposes recovery of the entire labeled configuration from a uniform sample of $\exp(O(U))=n^{o(1)}$ sites and pinned equalities, with probability at least $1-n^{-10}$. There is a polynomial exact-arithmetic decoder and a certificate with at most $5n$ positive equalities, even allowing extra ties in a competing realization. [The smaller-sample argument](random-pins.md#5-a-smaller-sample-for-few-eligible-targets) allows a decreasing $\sigma$ at cost $\sigma^{-1}\exp(O(U))$, capped at $n$.
+
+* [Recursive rank](recursive-rank.md) gives subpolynomial dimension for first-order motions preserving the equalities, and hence for coordinate transcendence degree, under a sufficiently small linear maximum. The [Gaussian selection](gaussian-localization.md) bounds the loss at each reduction. High moments alone also yield $n^{o(1)}$.
+* [Effective rank](effective-rank.md) recovers actual sites by lifting the targets to a paraboloid. It yields a model preserving all distance and orientation signs with field degree and log heights at most $\exp(\exp(O(U)))$. The [sampled equations](random-pins.md#2-the-row-covering) can supply almost all comparison rows from their linear span. On the $6\times6$ diagnostic, seven sampled pins suffice in four rounds.
+* For a subquadratic pin sum the tests apply on a subset of $(1-o(1))n$ sites. **Strong #604 remains open.** These results still permit sets determined by very few sites, including rigid algebraic configurations.
+
 ## Localized rank and changing grids · 28 December 2026
 
 [Cluster rank](cluster-rank.md) proposes $O(n^{1/4}\log^5(2n))$ for the dimension of the first-order motions preserving pinned equalities, and hence for coordinate transcendence degree, on the sites with $D_x\le c_1 n$ when the total pin count is at most $c_0 n^2$. It uses even moments of a scaled matrix to find many comparisons within a smaller set of targets.
@@ -123,10 +131,14 @@ A failure of the sharp support bound for **all injective hinges** would imply th
 
 Three internal mathematical reviews of the bounded-doubling argument and its dependencies found no fatal gap. Separate reviews covered the hinge estimates, the operator decomposition, the extension arguments and the original localization proof. The working drafts include later refinements. None of this is external peer review or formal verification. We do not assert priority.
 
-Use Python 3.10 or later with assertions enabled and no third-party modules. Run `python3 -B replay.py` in this directory to compare all twenty-eight scripts with their saved outputs, or run the commands individually.
+Use Python 3.10 or later with assertions enabled and no third-party modules. Run `python3 -B replay.py` in this directory to compare all thirty-two scripts with their saved outputs, or run the commands individually.
 
 | Command | Saved output | Diagnostic |
 |---|---|---|
+| `python3 check_random_pins.py` | [random-pins-results.txt](random-pins-results.txt) | Decoder, coverage, iterative lifts and certificate rank |
+| `python3 check_effective_rank.py` | [effective-rank-results.txt](effective-rank-results.txt) | Lifted linear recovery, small eigenvalues and collinear pins |
+| `python3 check_recursive_rank.py` | [recursive-rank-results.txt](recursive-rank-results.txt) | Separate pin variables, two passes and high moments |
+| `python3 check_gaussian_localization.py` | [gaussian-localization-results.txt](gaussian-localization-results.txt) | Projection identities, conditional overlap and leverages |
 | `python3 check_cluster_rank.py` | [cluster-rank-results.txt](cluster-rank-results.txt) | Even moments, localization and matching witnesses |
 | `python3 check_affine_translates.py` | [affine-translates-results.txt](affine-translates-results.txt) | Affine index lattices and lifts at split primes |
 | `python3 check_quadratic_rotations.py` | [quadratic-rotations-results.txt](quadratic-rotations-results.txt) | Primitive generators, denominators and angular separation |

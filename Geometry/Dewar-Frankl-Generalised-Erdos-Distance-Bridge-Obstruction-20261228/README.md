@@ -1,5 +1,15 @@
 # Generalized Erdős distances and the role of bridges
 
+## Erdős 604 · Recovering the plane from random pins · 28 December 2026
+
+Let $L=\log(2n)$ and $U=\sqrt{L\log L}$. If $\max_xD_x\le(1/2-\sigma)n$ for fixed $\sigma>0$, [Random pins](pinned-604-additive-sets/random-pins.md) proposes recovery of the entire labeled configuration from a uniform sample of $\exp(O(U))=n^{o(1)}$ sites and pinned equalities, with probability at least $1-n^{-10}$. There is a polynomial exact-arithmetic decoder and a certificate with at most $5n$ positive equalities, even allowing extra ties in a competing realization. [The smaller-sample argument](pinned-604-additive-sets/random-pins.md#5-a-smaller-sample-for-few-eligible-targets) allows a decreasing $\sigma$ at cost $\sigma^{-1}\exp(O(U))$, capped at $n$.
+
+* [Recursive rank](pinned-604-additive-sets/recursive-rank.md) gives subpolynomial dimension for first-order motions preserving the equalities, and hence for coordinate transcendence degree, under a sufficiently small linear maximum. The [Gaussian selection](pinned-604-additive-sets/gaussian-localization.md) bounds the loss at each reduction. High moments alone also yield $n^{o(1)}$.
+* [Effective rank](pinned-604-additive-sets/effective-rank.md) recovers actual sites by lifting the targets to a paraboloid. It yields a model preserving all distance and orientation signs with field degree and log heights at most $\exp(\exp(O(U)))$. The [sampled equations](pinned-604-additive-sets/random-pins.md#2-the-row-covering) can supply almost all comparison rows from their linear span. On the $6\times6$ diagnostic, seven sampled pins suffice in four rounds.
+* For a subquadratic pin sum the tests apply on a subset of $(1-o(1))n$ sites. **Strong #604 remains open.** These results still permit sets determined by very few sites, including rigid algebraic configurations.
+
+The four manuscripts are proposed proofs for independent review. The plane, grid and prescribed-root guides have 81 finite checks in this release.
+
 ## Erdős 604 · Localized rank and changing grids · 28 December 2026
 
 [Cluster rank](pinned-604-additive-sets/cluster-rank.md) proposes $O(n^{1/4}\log^5(2n))$ for the dimension of the first-order motions preserving pinned equalities, and hence for coordinate transcendence degree, on the sites with $D_x\le c_1 n$ when the total pin count is at most $c_0 n^2$. It uses even moments of a scaled matrix to find many comparisons within a smaller set of targets.
