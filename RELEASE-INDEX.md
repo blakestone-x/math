@@ -50,6 +50,9 @@
 
 **[Exact stochastic Euler Lyapunov conjugate pairing](Mathematical-Physics/Kalgi-PunshonSmith-Euler-Lyapunov-Conjugate-Pairing-20261228/README.md)** · Full stationary finite-time inverse-tangent distribution and all-exponent pairing in any dimension under reversible parity, exactly λ₂=−ε, λ₃=−λ₁−2ε for Euler triad. Anisotropic metric extension; source top and classical pairing prior, no new quantitative top bound. Two cold audits.
 
+
+**[Polynomial integer programming for symmetric/doubly totally equimodular matrices](Optimization/Pisanu-Symmetric-Totally-Equimodular-Polynomial-IP-20261228/README.md)** · Complete affirmative answer to Pisanu §6 second question, arbitrary rational free variable constraints and objective incl feasibility/unboundedness; TU, parity lattice and thin complete branches, fixed-dimensional thick case. Extends to rational rectangular A and Aᵀ both TE. No unrestricted TE or strongly polynomial claim. Two cold audits, source classification credited.
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
