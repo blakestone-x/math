@@ -6,7 +6,7 @@ Two independent mathematical/source audits passed. Historical priority and exter
 
 Vincent Jugé and Stéphane Vialette, *On the Structure and Complexity of Shuffle Decompositions*, ISAAC 2026, LIPIcs 399, article 43, DOI 10.4230/LIPIcs.ISAAC.2026.43 (published 2 December 2026), https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ISAAC.2026.43 and full 13-page PDF https://drops.dagstuhl.de/storage/00lipics/lipics-vol399-isaac2026/LIPIcs.ISAAC.2026.43/LIPIcs.ISAAC.2026.43.pdf .
 
-Section 2 defines a k-shuffle as a word partitionable into k identical subsequences, and the three global classes using proper divisors 1<k<n of length n. For composite lengths, full means all, primitive none, partial some but not all. Our hardness constructions have composite lengths; conventions at n=0,1 or primes can be checked separately in membership algorithms. Source Theorems 12,18 establish NP, coNP, DP completeness respectively but allow alphabets growing with the instance. Final §7 p43:13 explicitly asks whether these classifications persist over fixed alphabets, particularly binary. Source also asks about spectrum and enumeration, not solved here. The source's fixed-pair Proposition 17 is not fully settled for every fixed pair by this note.
+Section 2 defines a k-shuffle as a word partitionable into k identical subsequences, and the three global classes using proper divisors 1<k<n of length n. For composite lengths, full means all, primitive none, partial some but not all. Our hardness constructions have composite lengths; conventions at n=0,1 or primes can be checked separately in membership algorithms. Source Theorems 12,18 establish NP, coNP, DP completeness respectively but allow alphabets growing with the instance. Final §7 p43:13 explicitly asks whether these classifications persist over fixed alphabets, particularly binary. Source also asks about spectrum and enumeration; a partial two-pass spectrum theorem is linked below, not a general answer. The source's fixed-pair Proposition 17 is not fully settled for every fixed pair by this note.
 
 **Theorem A.** For every fixed alphabet of size at least three, full shuffle decomposability is NP-complete and shuffle primitivity is coNP-complete. Both hardness claims hold for lengths p² where p is a prime varying with input. At these lengths deciding p-shufflability is NP-complete.
 
@@ -74,9 +74,15 @@ Wsq: if X is p-shuffle with root r, its p copies provide p² ordered rows, each 
 
 For word length n enumerate proper divisors by trial division ≤n. Each d-shufflability certificate assigns positions to copies, verified in polynomial time. Full NP (certificates all admissible d), primitive coNP (complement certifies one positive d for composite lengths; prime/tiny predetermined), partial DP (at least one positive and at least one negative, equivalently complement primitive ∩ complement full with trivial conventions handled). Uniform for every fixed alphabet. Thus Theorems A/B give completeness.
 
-Binary square result Bulteau–Vialette 2020 DOI 10.1016/j.tcs.2019.01.012 separate k=2, not needed. Simpler ternary primitivity reduction from binary squares appending exactly two fresh markers is possible, weaker prime-square promise and redundant. Binary global full/partial classification not settled, nor all source Proposition 17 fixed pairs. No spectrum or enumeration claims.
+Binary square result Bulteau–Vialette 2020 DOI 10.1016/j.tcs.2019.01.012 separate k=2, not needed. Simpler ternary primitivity reduction from binary squares appending exactly two fresh markers is possible, weaker prime-square promise and redundant. Binary global full/partial classification not settled, nor all source Proposition 17 fixed pairs. No general spectrum or enumeration claims.
 
 Priority gate: exact repository code search "On the Structure and Complexity of Shuffle Decompositions" on blakestone-x/math default branch returned zero. Conventional exact title plus fixed alphabet yields original source and earlier classical hardness, no matching fixed-alphabet global classification found. Specialized registry search separately requested; no first priority guarantee. Mandatory credit WH 1984 and 1981 root forcing and binary hardness, JV 2026 own square/divisible lifts and original Theorem 18 reduction.
 
 
 [Geometry audit](Audit-Geometry.md) · [Prior audit](Audit-Prior.md).
+
+## Structural companion: all multiplicities of two alphabet-ordered passes
+
+For W=(a₁^A₁…aₘ^Aₘ)(a₁^B₁…aₘ^Bₘ), all shuffle multiplicities are given by a floor/ceiling arithmetic criterion, not just k=2. Increasing-root versus unique descent provides an exact dichotomy, with divisibility bands and examples of both upward and downward failures in the general class. The prior binary four-run square theorem is explicitly credited. This is a partial answer to the source spectrum question, not arbitrary-word classification.
+
+[Full theorem](Two-Pass-Shuffle-Spectrum.md) · [Energy audit](Audit-TwoPass-Energy.md) · [Director audit including 18,249 finite checks](Audit-TwoPass-Director.md) · [Reproducer](check_two_pass.js). Two independent internal audits, priority provisional.

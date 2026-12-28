@@ -1,5 +1,9 @@
 # Chronological release index
 
+## December 28 — Radial recurrence and shuffle arithmetic
+
+**[Tree recurrence: exact obstruction to radial cutset criteria](Probability/Baumler-Carleson-Tree-Recurrence-Depth-Only-Cutset-Obstruction-20261228/README.md)** · No universal depth-only family, even at fixed degree D≥3; explicit degree-three witness and exact capacity regularization. Carleson 1957 classical obstruction credited; prior-derived with distinct elementary and fixed-degree extension, dual internal audits. [Two-pass shuffle spectrum](Computer-Science/Juge-Vialette-Global-Shuffle-Decomposition-Fixed-Alphabet-Complexity-20261228/Two-Pass-Shuffle-Spectrum.md): exact all multiplicities, dual audits, restricted structural companion.
+
 ## December 28 — Generic quantum mobility-edge quench
 
 **[Free-fermion quench: exact spectral-cut criterion and generic GAA volume law](Mathematical-Physics/Qing-Chen-Zhang-FreeFermion-MobilityEdge-CutSpectralMass-and-Generic-GAA-Volume-Law-20261228/README.md)** · Sharp extensive/subextensive test under nonresonant gaps and actual three-product volume law for generic mixed/extended open chains with positive-measure subcritical slice. Two cold audits; [81 finite Lean declarations](Mathematical-Physics/Qing-Chen-Zhang-FreeFermion-MobilityEdge-CutSpectralMass-and-Generic-GAA-Volume-Law-20261228/Lean/README.md), continuous-time and spectral bridges prose; no finite-time or experimental claim.
