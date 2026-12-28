@@ -1,0 +1,1 @@
+Two independent mathematical/source audits passed in the divergent sublogarithmic regime only: a=N2^-K→∞, a=o(log N), mean exp(-a/2)→θ; Gaussian-marked Poisson maximal cubes and exact SAT threshold. The Omega Institute/trureturing finite-boundary result #37191 and fixed-k threshold coefficient prior credited. No finite-boundary first resolution or untruncated count moment claim.

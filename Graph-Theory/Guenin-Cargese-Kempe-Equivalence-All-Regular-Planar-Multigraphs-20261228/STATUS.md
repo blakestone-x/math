@@ -1,0 +1,1 @@
+Two independent mathematical/source audits passed, including explicit dodecahedron matching and Hamilton-cycle reconstruction. Negative answer for every r≥3, connected exponential classes, prior seed results credited; multigraph scope, not simple graph all-degree claim. No external acceptance.
