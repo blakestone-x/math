@@ -230,3 +230,7 @@ He WRS-P006607 Theorem 4 already obtained all-level first-order LLN in unweighte
 
 
 [Exact covariance nullspace](Gaussian-Nondegeneracy.md) · [Geometry audit](Audit-Geometry.md) · [Prior audit](Audit-Prior.md).
+
+## Exact deterministic stretched-exponential width-tail rate
+
+[Uniform tail proof and parent-size concentration](Exact-Width-Tail-Constant.md) establishes the exact log-tail constant 1/√C_ht for both integer and open bands, strict exponential square-root-height threshold, and parent clade log-size concentration. The source He prior width inequalities and Ma's exact maximum-height constant are credited. Two independent mathematical/source audits ([Hypercube](Audit-Tail-Hypercube.md), [Geometry](Audit-Tail-Geometry.md)). No first original width-profile/height claim or joint varying-n,j limit.
