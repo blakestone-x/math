@@ -1,5 +1,11 @@
 # Generalized Erdős distances and the role of bridges
 
+## Erdős 604, intermediate widths chosen after any history · 28 December 2026
+
+[Intermediate widths](pin-couplings/intermediate.md) gives a proposed sharp pin sum on correlated Gaussian squares with $Q\le m^{1-\epsilon}$ and fixed positive density among the allowed sites. Subject to the [marginal bounds](pin-couplings/README.md), each split prime power may use very different widths on different histories. For example, at a squarefree split prime the two widths can be $p$ and $\lceil(\log\log(3p))^2\rceil$, or both can be one on another history.
+
+The proof averages over the pin using the geometric mean of endpoint laws. Kneser's addition theorem supplies a uniform saving even for small changes of width. Internal review covered this estimate, the weighted sum over singular primes, higher powers and the extension allowing discarded symbols. All 23 grid diagnostics matched their recorded outputs. **Unrestricted strong #604 remains open.** The next case is a bounded projection paired with a freely varying intermediate projection.
+
 ## Erdős 604, arbitrary point symbols and three collinear pins · 28 December 2026
 
 * [Free point symbols](pin-couplings/free-points.md) proposes the sharp pin sum at fixed positive density in a Gaussian square restricted by $Q\le m^{1-\epsilon}$. At each split prime power $p^k$ a history can designate each coordinate separately as having bounded support or maximum atom at most $Cp^{1/100-k}$. No separation or first-digit hypothesis is assumed. The proof uses extra digits of two fixed inputs and a spacing bound. [First digits](pin-couplings/unbalanced-axes.md) gives a different argument for separated point symbols.

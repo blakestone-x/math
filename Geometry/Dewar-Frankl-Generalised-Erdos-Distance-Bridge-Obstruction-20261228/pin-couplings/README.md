@@ -10,6 +10,15 @@ $$
 $$
 This would imply the strong maximum-pin bound by averaging. For a fixed connected simple graph with $v$ vertices and $k$ bridges the target is $\gg_G n^{v-1}/L^{k/2}$ labeled length records on injective drawings. **Both unrestricted problems remain open in this work.**
 
+## Intermediate widths determined by the whole history · 28 December 2026
+
+[Intermediate widths](intermediate.md) proposes the sharp sum for $Q\le m^{1-\epsilon}$ and fixed positive density among the allowed sites. In any fixed order after the nonsplit residue, let $m_i$ be the two next marginal support sizes at $p^k$. The conditions in (1) are
+
+* $m_i\le p^{L_0}$ for fixed $L_0$, with maximum atom $O(1/m_i)$ and maximum first-digit atom $O(1/\min(p,m_i))$,
+* $\min_i m_i\gg(\log(2+\log(\max_i m_i)))^{1+\rho}$ for some fixed $\rho>0$.
+
+These permit history-dependent changes of size from points to intermediate widths to full planes at bounded prime exponents. The coupling need not be a product. The [extension to discarded symbols](intermediate.md#an-extension-allowing-discarded-symbols) works on part of each law when enough complete paths survive. The [example and remaining issues](intermediate.md#8-a-family-and-the-remaining-gaps) include the failure of a deletion argument based on realized information. [Exact checks](check_intermediate.py) · [Saved output](intermediate-results.txt)
+
 ## Arbitrary point symbols and mixtures of lines · 28 December 2026
 
 [Free point symbols](free-points.md) gives a proposed sharp pin sum for positive density on Gaussian squares with $Q\le m^{1-\epsilon}$. After any history, each split coordinate modulo $p^k$ can have bounded support or maximum atom at most $Cp^{1/100-k}$. There is no restriction on their coupling. The two coordinates can switch roles or both use the same alternative. The proof works in any fixed order of the split primes, after revealing the nonsplit residue. In particular neither first-digit uniformity nor separation on two sides is required. Intermediate marginal sizes still pose a problem.
@@ -84,4 +93,4 @@ The conditional steps are subject to the specified repository arguments and inte
 
 ## Reproduction
 
-Run `python3 replay.py` in this directory. The [runner](replay.py) uses the standard library and compares all twenty-two scripts with their corresponding text outputs. The tests check finite identities, examples, counts and exponent calculations. They cannot verify the full proofs, the asymptotic estimates or novelty.
+Run `python3 replay.py` in this directory. The [runner](replay.py) uses the standard library and compares all twenty-three scripts with their corresponding text outputs. The tests check finite identities, examples, counts and exponent calculations. They cannot verify the full proofs, the asymptotic estimates or novelty.
