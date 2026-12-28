@@ -1,6 +1,6 @@
 # Research handoff · 27 December 2026
 
-**28 December 2026** · [Quantum information and disturbance](Quantum/README.md) · [The sharp variance threshold](Quantum/Variance/README.md) · [Research handoff](Quantum/HANDOFF.md)
+**28 December 2026** · [Quantum information and disturbance](Quantum/README.md) · [Sharp scalar compressions for three Hermitian matrices](Quantum/Variance/README.md) · [Research handoff](Quantum/HANDOFF.md)
 
 [Statements, significance and navigation](README.md) · [PDF](paper.pdf) · [Source](paper.tex) · [Independent reports](reviews) · [Earlier program](../Morgenshtern-Candes-Sharp-Positive-Superresolution-20261226/FINDINGS.md)
 

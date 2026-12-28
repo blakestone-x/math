@@ -1,10 +1,38 @@
-# When descent fails for the quantum anticlique problem
+# Sharp scalar compressions of three Hermitian matrices
 
-**28 December 2026 · Proposed sharp theorem**
+**28 December 2026 · Proposed resolution of the four-dimensional case of Weaver's lower quantum Turán conjecture**
 
-[12-page paper](paper.pdf) · [Source](paper.tex) · [Research handoff](HANDOFF.md) · [Related channel results](../README.md) · [Prior work](reviews/variance-prior.md) · [Proof audit](reviews/variance-audit.md) · [Second review of coexistence](reviews/coexistence-review.md)
+[Manuscript](paper.pdf) · [Editable source](paper.tex) · [Closest prior results](reviews/three-prior.md) · [Independent check of the proof](reviews/nine-audit.md) · [Handoff](HANDOFF.md) · [Algorithm and channel paper](../README.md)
 
-## The result
+## Main result
+
+Given any three complex Hermitian $n\times n$ matrices, there is an isometry $X$ with $k$ columns such that
+$$
+X^* A_j X=\lambda_j I_k\qquad (1\le j\le3)
+$$
+whenever $n\ge4k-3$. This is sharp. In dimension $4k-4$ split the input into four orthogonal blocks of size $k-1$. Test the first three projections. If all compressions are scalar then so is the fourth. None can have rank $k$, forcing all four to vanish, whereas they sum to the identity.
+
+**What this means.** Think of three measurements on a quantum system. There is always a subspace of at least a quarter of the original dimension, rounded up, on which every state gives exactly the same three mean readings. The conclusion includes all superpositions within that subspace. This concerns the means, and need not imply equality of the entire distributions of three arbitrary observables. For a single measurement with four possible outcomes the conclusion does cover the whole distribution, since the probabilities of three outcomes determine the fourth.
+
+* [Weaver's conjecture](https://arxiv.org/abs/1802.07394v1) predicts $\tau(D,k)=D(k-1)+1$ for every complex operator-system dimension $D$, including the identity. The proposed result gives $\tau(4,k)=4k-3$ for every $k$, or $T^\downarrow(n,j)=5$ on $4j<n\le5j$. It answers [Sadhu's Problem 7.2](https://doi.org/10.5281/zenodo.25602759) affirmatively. **The general conjecture remains open here.**
+* [Abylkairov](https://doi.org/10.5281/zenodo.25188339) reached $4k-2$. The remaining endpoint $4k-3$ for each $k\ge3$ decides sharpness. In particular, nine levels always suffice at rank three. Rank two was already known by Soga and Liu. [Source comparison](reviews/three-prior.md)
+* Every trace-preserving quantum channel with at most two Kraus operators admits a perfectly correctable subspace of dimension $\lceil n/4\rceil$, and this guarantee is exact even for channels with equal input and output dimensions. Two unrestricted error operators can require a fifth constraint when the identity is adjoined. The normalized assertion alone does not settle that question.
+
+## How the proof gets past the obstruction
+
+The loss measures the failure of all three compressed matrices to be scalar. At rank three in dimension nine it can have a strict positive local minimum even with a perfect code elsewhere. This phenomenon is prior work. [An explicit example with a sum-of-squares proof](strict.tex) and [exact check](nine_check.py) are included. Searching for a decreasing direction at each nonzero stationary point cannot work in this dimension.
+
+1. At rank three, study **all** two-dimensional codes at once. If no third line can be added, a [separation argument](ellipsoid.tex) excludes even a probability mixture of candidate lines with the right mean readings. This step uses the connectedness of a determinant hypersurface and a rank calculation at an exceptional maximum.
+2. Separation produces a continuous direction on the two-code space. [An index bound](family.tex) forces every map to the two-sphere to kill its degree-two cohomology class. Yet over the sphere of top eigenlines that class must survive. The [family theorem](family.tex) extends Soga's fixed-system argument using a finite antipodal quotient. It avoids any assumption that one can make continuous choices of codes. [The contradiction](nine.tex) completes the proof.
+3. For $k\ge4$ the [fourth-order argument](fourth.tex) rules out positive local minima. [Examples](flat.tex) have nonnegative second variation, so this extra step can matter. [A different proof by generic transversality](generic.tex) also gives existence for all inputs by taking limits.
+
+[Checks of the family theorem](reviews/lift-audit.md) · [Second check and another proof of the lifting step](reviews/va-rankthree.md) · [Fourth-order audit](reviews/fourth-audit.md) · [Second fourth-order audit](reviews/va-fourth-audit.md) · [Joint proof audit](reviews/nine-audit.md) · [Computation transcript](checks.txt)
+
+All reviews here are internal. The geometric proofs have not been verified in Lean. No worldwide priority determination or external endorsement is implied.
+
+## Threshold for negative curvature in larger systems
+
+[Earlier literature report](reviews/variance-prior.md) · [Updated overlap assessment](reviews/three-prior.md) · [Proof audit](reviews/variance-audit.md) · [Coexistence check](reviews/coexistence-review.md) · [Lean verification of the unbounded integer case split](formal/README.md)
 
 Write $I,A_1,\ldots,A_{D-1}$ for a Hermitian basis of a complex operator system on $\mathbb C^n$. On the Grassmannian of $k$-planes take the sum of squared Frobenius norms of the traceless parts of the compressions of the $A_j$. A zero makes every observable scalar on the plane. When the system is spanned by Kraus products, those planes are exactly the codes correcting the channel.
 
@@ -20,7 +48,7 @@ For $D\ge9,\ k\ge3$ put $h=\lfloor\sqrt D\rfloor$ and define $b$ by this table.
 * **Throughout $D(k-1)<n\le Dk-b$** some systems have both a positive local minimum and a regular zero. For $D\ge k^2$ and in the incomplete-test case of the paper the minimum can have a positive definite Hessian. In those cases both features persist under small perturbations. The paper realizes the loss, up to scale, as the sum over all ordered Kraus products of a normalized channel.
 * **At or below $D(k-1)$** the familiar block obstruction can preclude codes altogether, subject to $k\le n,\ D\le n^2$.
 
-The improvement in the sufficient dimension grows linearly with $D$ for each fixed $k$. The sharpness is for this second-order criterion. **Weaver's general conjecture** that $n>D(k-1)$ suffices for a code **remains open** in this work.
+**Attribution update.** [Yu-Xuan Zhang, Theorem 2](https://doi.org/10.5281/zenodo.25294971) and [Sadhu, Theorem 1.4](https://doi.org/10.5281/zenodo.25602759) already give the real-coefficient bound and its leading asymptotics. The sufficient dimension here agrees or improves by one. The main further claim is an exact threshold with matching examples throughout the excluded interval. The sharpness is for this second-order criterion. **Weaver's general conjecture** that $n>D(k-1)$ suffices for a code **remains open** in this work.
 
 ## Why the proof is different
 

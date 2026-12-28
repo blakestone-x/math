@@ -20,6 +20,25 @@ def projectors():
     print("Reduced integer ratios checked:", count)
 
 
+def ordered():
+    import sympy as sp
+    v = sp.Matrix([1, 2])/sp.sqrt(5)
+    w = sp.Matrix([2, -1])/sp.sqrt(5)
+    A = (v+24*w)*(v+24*w).T/30
+    D = v*v.T
+    diff = (A+D)**2-A**2
+    assert list(diff.diagonal()) == [Rational(64, 75), Rational(16, 75)]
+    assert (A+D)[0, 1] == -Rational(509, 75)
+    r = [Rational(4, 5), Rational(1, 5)]
+    proj2 = sum(r[j]*D[j, j]**2 for j in range(2))
+    assert proj2 == Rational(4, 25) and (D**2).trace()-proj2 > 3*diff.trace()/4
+    x, y = sp.symbols('x y')
+    q = (x+y)*(x*y*y-x-2*y+2)+2*(x-y)**2
+    assert sp.expand(sp.discriminant(q,x) -
+                     (y-1)**2*(y**4+2*y**3-11*y**2-28*y+4)) == 0
+    print("Ordered inequality discriminant and two-qubit obstruction verified.")
+
+
 def qubits():
     rng = np.random.default_rng(112318)
     count = 0
@@ -48,6 +67,7 @@ def qubits():
 if __name__ == "__main__":
     projectors()
     qubits()
+    ordered()
     support()
     step(S.Zero)
     step(Rational(1, 2**16))

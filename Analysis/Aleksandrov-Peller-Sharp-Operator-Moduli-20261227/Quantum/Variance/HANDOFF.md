@@ -1,8 +1,24 @@
-# Variance threshold handoff · 28 December 2026
+# Scalar compression handoff · 28 December 2026
 
-[Statement and test case](README.md) · [Manuscript](paper.pdf) · [Channel problem](../HANDOFF.md)
+[Results](README.md) · [Paper](paper.pdf) · [Priority comparison](reviews/three-prior.md) · [Joint proof audit](reviews/nine-audit.md) · [Channel problem](../HANDOFF.md)
 
-## Status
+## Four-dimensional operator systems
+
+Proposed sharp proof for every rank. The [first-order equations](descent.tex) serve both proofs. The [generic argument](generic.tex) is independently sufficient at $k\ge4$ by approximation. The stronger [fourth-order proof](fourth.tex) rules out positive local minima for every input at those ranks. In the exceptional relation one needs an inactive direction perpendicular to $e$, hence $k\ge4$. If $D_1$ vanishes on $W_0$, the mixed moments for labels two and three give strict negative curvature. Otherwise the nonzero real value on $W_0$ supplies a correction to the inactive block at order two. Do not infer a positive minimum from the [flat Hessian](flat.tex).
+
+For the missing $k=3$ read [the family argument](family.tex), [the exceptional-locus proof](ellipsoid.tex) and [the sphere argument](nine.tex) in sequence. On the full two-code space the index is at least five, which suffices for the degree-four injection. On the six-dimensional family of orthogonal complements the relative cohomology vanishes through degree six, including the crucial degree five. All cohomology here can be taken modulo two. In the exceptional set the complement must have dimension exactly two. The rank-five condition costs two **complex** equations, and its derivative is onto when the kernel vector has two independent components. A rank-one kernel vector instead gives a spectral line. To propagate this condition, extend its three independent image columns in an ambient chart, even at singular points of the spectral incidence. A top line precludes propagation to the entire incidence. [Full review](reviews/nine-audit.md)
+
+The first literature pass missed several December publications outside arXiv. Use [the updated comparison](reviews/three-prior.md) for all priority judgments. Earlier proofs include the strict minimum in nine levels, the sharp fixed-system qubit theorem and the basic real-coefficient estimate in general dimension. The proposed new existence result is the simultaneous attainment of the conjectural $4k-3$ for all $k\ge3$. Independent specialist review is needed. The [Lean receipt](formal/receipt.txt) verifies only the integer analysis of the larger-system theorem.
+
+### Next mathematical operation
+
+For four tests ($D=5$) at rank three the conjectural dimension is eleven. Study
+$$
+F=\{(P,x):P\text{ a two-code},\ x\text{ a line in }(\mathcal VP)^\perp\}.
+$$
+In the absence of a three-code the normalized expectation difference is a map $F\to S^3$. The rank-two index is at least six, so $H^3$ of the two-code space vanishes. It would suffice to descend the class of the difference map to that space, and to detect it over the top-eigenline incidence. The latter has generically simple eigenlines away from finitely many directions and needs a degree-one argument at the crossings. The family estimate in complex rank seven reaches degree three exactly. The former has a real obstruction. The joint numerical range of four Hermitians can be nonconvex even in high dimension. Over the first degeneracy stratum of $P$ the projective fiber jumps from a point to a projective line. Compute the degree-one contribution of this stratum to the degree-three cohomology of $F$, or find an argument excluding a mixed-state witness on it. Neither follows from the three-test convexity theorem.
+
+## Larger-system status
 
 The threshold for a negative second variation at every positive critical point has a proposed sharp proof for all $D\ge9,\ k\ge3$. The examples with a regular exact code show why moving the dimension threshold of this argument all the way to Weaver's bound is impossible. The upper bound on the smallest dimension forcing a code has improved. The lower quantum Turán conjecture itself is still unresolved here. The claims concern the specified squared loss, with arbitrary Hermitian bases and no circuit restrictions.
 
@@ -20,7 +36,7 @@ The threshold for a negative second variation at every positive critical point h
 
 1. For existence try a change of criterion, since the positive minimum can be robust even when a code exists. A useful test is to minimize over the joint scalar target as well as the frame with a nonquadratic loss. On the supplied $24$-dimensional example check the first variation of a spectral norm or a log determinant as the penalty approaches a nonsmooth limit. Ordinary small smooth changes preserve the strict local minimum by the implicit function theorem. A proof that all local minima are codes must evade this stability.
 2. At a putative positive **global** minimum compare to the full family of $k$-planes in the complementary space. Separation chooses $D_j$ to affect the Hessian only. It gives no control over the global optimization there. One concrete route is to seek a probability measure on alternative planes whose mean compression error is smaller, depending on the complementary blocks. Uniform averaging incurs a cost proportional to the squares of those blocks and cannot give a universal estimate.
-3. For $D<9$ the active rank two has extra quaternionic structure. In the two-dimensional support, a tuple of quaternionic two-by-two matrices has $4m$ real parameters. The stationarity stack imposes at most four real constraints because multiplication by $i$ takes traceless Hermitians into quaternions. Every extra relation costs at most four more. One still needs variations with scalar Hermitian part in the **full** $k$-space. A scalar on the active support alone need not be scalar globally. That obstacle invalidates a direct extension by zero.
+3. For active rank two the generic lifting in [generic.tex](generic.tex) now handles all list lengths at the conjectural dimension for almost every tuple. In dimension four [fourth.tex](fourth.tex) gives an all-tuples result for $k\ge4$. The earlier difficulty extending a scalar variation by zero was real. Both proofs compensate the inactive compression.
 4. The [approximation algorithm](../approximate.tex) controls the real-coefficient range. Try to obtain quantitative crossing and extreme-eigenvector estimates for the remaining sharp dimensions. Their exact proof uses zero relations. A small residual cannot be treated as an exact rank condition.
 
 All four operations have distinct goals. The most important one remains the general existence problem.

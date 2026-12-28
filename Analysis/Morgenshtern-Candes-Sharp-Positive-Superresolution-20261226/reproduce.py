@@ -60,8 +60,8 @@ def manuscripts():
 
 def formal(mathlib):
     receipts = list(paths("receipt.txt"))
-    if len(receipts) != 26 or len(list(paths("*.lean"))) != 57:
-        raise SystemExit("Expected 26 receipts and 57 Lean sources")
+    if len(receipts) != 27 or len(list(paths("*.lean"))) != 59:
+        raise SystemExit("Expected 27 receipts and 59 Lean sources")
     audit = 0
     for receipt in receipts:
         base = receipt.parent
@@ -69,7 +69,7 @@ def formal(mathlib):
         actual = command(base, "bash", *args)
         identical(receipt, receipt.read_bytes(), actual)
         audit += actual.count(b"depends on axioms") + actual.count(b"does not depend on any axioms")
-    if audit != 322:
+    if audit != 345:
         raise SystemExit(f"Unexpected axiom report count {audit}")
     print("Lean axiom reports", audit, flush=True)
 

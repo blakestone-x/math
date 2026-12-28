@@ -93,4 +93,9 @@ def dimensions():
 
 if __name__ == "__main__":
     certificate()
+    from fourth_check import check
+    check()
+    import runpy
+    from pathlib import Path
+    runpy.run_path(str(Path(__file__).with_name("nine_check.py")))
     dimensions()
