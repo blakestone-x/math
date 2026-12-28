@@ -1,0 +1,13 @@
+# Independent cold LDP audit
+
+The auditor authored the previously audited point-exponent dependency, not this separate rate evaluation. Independent review of the LDP proof, not a review of their own dependency.
+
+
+
+The ER(1/2) unlabeled mass = n!/Aut(G) times 2^(−binom(n,2)); uniform O(n log n) prefactor yields log Radon–Nikodym /n² = ln2(1/2−J(W_G))+o(1). Continuous bounded J from acknowledged dependency, Chatterjee–Varadhan rate ln2(1/2−H) gives tilted rate ln2(J−H). No normalizing constant since probabilities normalized; direct constant graphon gives inf rate zero as confirmation. Goodness via compact cut metric, lower semicontinuity of prior ER rate and continuity J. Prior Peng 2612.04411 general quadratic LDP and abstract zero closure mandatory, manuscript correctly credits; existence isn't new.
+
+Attainment: fixed marginal coupling compact; dyadic blocks boundaries null uniformly; induced time sub-measures have mass≤Leb so distribution functions equi-Lipschitz and converge uniformly under weak coupling convergence. Step W gives continuous integrand perspective, and L1 approximating W gives uniform-in-coupling error since pair marginal x,y independent Leb, perspective uniformly continuous. Strict Jensen concavity equality iff conditional edge value constant over a.e. past slab, exactly p(x,t). Pullback of W on coupling space equals chronological propensity kernel pullback via (t,p) map almost surely; common probability space proves weak isomorphism. Converse chronology with uniform time has atomless standard law, measure-preserving representation, time deterministic conditional on representing vertex, past slab constant. No assumption density or independent t,p. Thus zero set is explicit and actual representation, and closed from lsc.
+
+Continuity locus: H upper semicontinuous and zero precisely random-free. Random-free finite graphon approximants dense, J continuous, hence upper envelope ln2 J exactly. At H=0 lsc plus limsup matches; at positive H these approximants show strict discontinuity. Sup ln2/2 via finite quasirandom approximation of 1/2; unattained since J=1/2 uniquely constant1/2 and H then 1/2. All signs and factors correct.
+
+Linear speed prior normalization: finite KL latent law absolutely continuous time; quantile rank transform preserves pair order almost surely and conditional p-entropy under a.e. inverse. Chain rule removes nonnegative time KL, inf may restrict uniform time. Any chronological representation of constant graphon forces p=a almost surely (past time positive and graphon constant), singular conditional law, so linear rate infinite despite quadratic rate zero. No first linear speed claim. No mathematical blocker. No public edits.
