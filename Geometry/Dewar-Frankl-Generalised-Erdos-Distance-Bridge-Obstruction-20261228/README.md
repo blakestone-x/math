@@ -1,5 +1,11 @@
 # Generalized Erdős distances and the role of bridges
 
+## Erdős 604, arbitrary correlated grids · 28 December 2026
+
+[All powers](pin-couplings/all-powers.md) proposes $\sum_xD_x(P)\gg_{\epsilon,\delta} n^2/\sqrt{\log(2n)}$ for every nonempty Gaussian residue pattern modulo $Q\le m^{1-\epsilon}$ and density at least $\delta$ on the permitted sites of the square of side $m$. This removes the restrictions on prime powers and transitions. [Cell scores](pin-couplings/cell-scores.md) control tests at arbitrary depths. A separate [averaging argument](pin-couplings/all-powers.md#6-when-the-pin-bound-is-truncated) controls arbitrarily many orders of agreement.
+
+The [grid](pin-couplings/README.md), [plane](pinned-604-additive-sets/README.md) and [prescribed-root](pin-depth/README.md) guides have 69 finite checks. The earlier common-modulus restrictions below describe previous stages. Separate denominators of shifts pose a further question. **The unrestricted plane problem is open.**
+
 ## Erdős 604, unbounded powers on sparse primes · 28 December 2026
 
 [Sparse powers](pin-couplings/sparse-powers.md) proposes the sharp pin sum for arbitrary correlated residue patterns modulo $Q\le m^{1-\epsilon}$ at fixed positive density on permitted sites in a Gaussian square of side $m$, when $\sum_{p\equiv1\bmod4,\ v_p(Q)>K}p^{-1/40}$ is bounded for some fixed $K$. The exponents in this sum can grow arbitrarily. A [stable inequality](pin-couplings/sparse-powers.md#5-a-stable-inequality-for-the-orders) pays for specifying the exceptional powers. The next question is to remove the summability condition. The unrestricted planar question is open.

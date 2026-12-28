@@ -10,6 +10,15 @@ $$
 $$
 This would imply the strong maximum-pin bound by averaging. For a fixed connected simple graph with $v$ vertices and $k$ bridges the target is $\gg_G n^{v-1}/L^{k/2}$ labeled length records on injective drawings. **Both unrestricted problems remain open in this work.**
 
+## Every modulus and every pattern in the periodic model · 28 December 2026
+
+[All powers](all-powers.md) proposes the sharp pin sum for **any** nonempty set of Gaussian residues modulo $Q\le m^{1-\epsilon}$. Take any fixed positive density among the sites of $[0,m)^2$ allowed by those residues. The implied constant depends only on the density and $\epsilon$. This supersedes the restrictions on the local laws and exponents in the earlier grid notes below.
+
+* [Cell scores](cell-scores.md) optimize the logarithmic score subject to convex constraints on every residue class at every depth. This repairs a failure of ordinary powered probabilities when one digit is excluded. [Checks](check_cell_scores.py) · [Output](cell-scores-results.txt)
+* [Limiting orders](all-powers.md#4-limits-of-fixed-families) allow distinct orders of agreement to coincide after rescaling. The resulting distributional inequality is independent of the number of orders and the gaps between them. [Checks](check_all_powers.py) · [Output](all-powers-results.txt)
+
+The common modulus, size and density assumptions remain. For example, even if every shift of a translated square has polynomial height, clearing all the shifts at once could require a much larger modulus.
+
 ## Unbounded powers on sparse primes · 28 December 2026
 
 [Sparse powers](sparse-powers.md) allows arbitrary exponents on the split primes above a fixed exponent bound $K$ provided their sum of $p^{-1/40}$ stays bounded. This includes any fixed number of such primes, or any sequence growing at least geometrically. All other assumptions of [Three labels](three-labels.md) are unchanged. A stability estimate on the orders controls the cost of specifying these powers. [Checks](check_sparse_powers.py) · [Output](sparse-powers-results.txt)
@@ -127,4 +136,4 @@ The conditional steps are subject to the specified repository arguments and inte
 
 ## Reproduction
 
-Run `python3 replay.py` in this directory. The [runner](replay.py) uses the standard library and compares all thirty scripts with their corresponding text outputs. The tests check finite identities, examples, counts and exponent calculations. They cannot verify the full proofs, the asymptotic estimates or novelty.
+Run `python3 replay.py` in this directory. The [runner](replay.py) uses the standard library and compares all thirty-two scripts with their corresponding text outputs. The tests check finite identities, examples, counts and exponent calculations. They cannot verify the full proofs, the asymptotic estimates or novelty.
