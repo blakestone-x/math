@@ -87,3 +87,6 @@ Lower P(t)≥e^−tE_t N(E_t)≥exp(−C′ tE_t) by original Stieltjes integral
 ## 7. Boundaries and integrity
 
 φ and K independent essential to lower joint cost. g>0 fixed (no uniform g→0). Drift b arbitrary finite fixed, harmless in CM and Gaussian tails. α∈(0,1) required for both sublinear ψ and positive ζ; includes all stable and slowly varying modifications in small jump intensity. Gamma logarithmic ψ, finite activity, positive deterministic absorber drift, signed jumps, and exact leading constant not resolved here. A priori infinite total Lévy activity remains positive finite measure on each bounded interval by subordinator integrability, so all finite-domain arguments apply. Source broad open question addressed in this explicit substantive regime, not a full statement for every Lévy process. Two independent cold source and mathematical audits passed, including rigorous finite-form operator comparison; external review remains provisional.
+## Complementary logarithmically doubling class
+
+[Gamma and log-doubling positive absorbers](LogDoubling-Gamma.md) establishes sharp log-scale bounds in a distinct class, including the source's gamma example and logarithmic exponent 3/2 for the spectral tail and heat transform. Two independent cold audits passed. Full slowly varying and signed cases remain outside the claim.

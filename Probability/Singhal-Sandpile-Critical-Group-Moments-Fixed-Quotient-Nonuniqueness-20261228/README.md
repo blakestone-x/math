@@ -101,3 +101,7 @@ Internal repository exact IDs 2607.10056 and 2606.10214 returned zero from curre
 ## Critical aspect-ratio window: rank law for unbiased modulo-two entries
 
 [Critical-window theorem](Critical-Window-Two-Rank.md) sharpens Koplewitz's prior leading positive-part binomial approximation at the moving threshold, with exact bounded correction and alternating residual distribution. Applies only to independent unbiased mod-two entries, not higher digits or biased law. Two independent mathematical reviews passed.
+
+## Full critical-window group law for Haar two-adic edge entries
+
+[Defective full-group law](Critical-Haar-Full-Group.md) identifies all finite-group atoms, exact conditional TV and missing rank-escape mass. Higher-digit Haar randomness is essential. No Bernoulli graph full-group theorem at the moving critical threshold is claimed. Two independent audits passed; known ordinary symmetric shape law credited.
