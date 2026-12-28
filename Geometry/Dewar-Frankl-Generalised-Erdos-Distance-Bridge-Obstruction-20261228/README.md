@@ -1,5 +1,11 @@
 # Generalized Erdős distances and the role of bridges
 
+## Unions of small-doubling sets · 27 December 2026
+
+[Proof and consequences](block-pins.md) · [Checks](check_block_pins.py) · [Output](block-pins-results.txt)
+
+For a partition of a planar set into $m$ parts of size at least $n/H$ and difference doubling at most $H\ge\max(2,\log(2n))$, we propose an elementary dichotomy. Either the sum of pinned distance counts is $\gg n^2/m$ or some half-sized or larger subset has difference set of size at most $nH^{5500}$. The proof counts repeated pins on bisectors. The subsequent graph applications, including a radial exponent below $7/3$ in two arithmetic settings for three bridges, depend on additional unverified inputs.
+
 ## Counting simultaneous rotations · 27 December 2026
 
 The [angular argument](angular.md) raises the sufficient growth exponent for a single arbitrary joint condition from below $1/6$ to **below $1/4$**. It suffices that the modulus of this condition have at most $C R^\gamma$ distinct split prime divisors up to each $R$, for fixed $\gamma<1/4$. All prime powers are allowed. Additional independent regular blocks can use the other primes. The proof counts intersections on one segment and uses angular separation to sum over the smallest of three factors. [Exact diagnostics](check_angular.py) · [Output](angular-results.txt).
