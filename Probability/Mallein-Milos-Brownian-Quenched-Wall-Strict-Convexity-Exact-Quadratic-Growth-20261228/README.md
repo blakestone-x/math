@@ -84,3 +84,7 @@ At β=0 use source γ(0)=1/2; all β by symmetry, and the additional universal l
 
 ## 6. Boundaries and further questions
 The result is for the source's independent continuous Brownian motion exponent, hence applies to source random-walk universality only where its own theorem identifies the exponent with precisely that γ. Source a.s./Lp existence is credited, not reproved. The order of limits is T→∞ at fixed β, then |β|→∞; no uniform-in-β,T theorem, no finite-horizon correction and no strict convexity of sqrt γ itself are asserted. The exact leading coefficient comes from the negative-drift Brownian argmax first moment and the factor 1/2 in the Cameron–Martin energy. Classical concave-majorant results and Gaussian inequalities are not new. No Lean or external peer review claim.
+
+## General scaling-ergodic walls and unequal Ornstein–Uhlenbeck rates
+
+[General theorem](General-Ergodic-Wall-Unequal-OU.md) proves deterministic quenched persistence exponent existence under the stated continuous-flow ergodic and moment assumptions, exact large-amplitude coefficient from a drifted supremum, and all unequal OU strong-amplitude coefficients. Two cold audits passed; source OU exponent existence is prior, not new. [30 Lean declarations](AnchoredProjection-Lean/README.md) check actual finite anchored obstacle projection existence, contact-certificate equivalence, uniqueness and least concave nondecreasing polygonal majorant; continuous limit and stochastic theorem remain prose.

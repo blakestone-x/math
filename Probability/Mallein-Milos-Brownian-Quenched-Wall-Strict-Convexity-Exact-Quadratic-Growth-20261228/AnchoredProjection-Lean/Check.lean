@@ -1,0 +1,62 @@
+import AnchoredProjection
+
+#check AnchoredProjection.discrete_parts
+#print axioms AnchoredProjection.discrete_parts
+#check AnchoredProjection.parts_contact
+#print axioms AnchoredProjection.parts_contact
+#check AnchoredProjection.energy_expand
+#print axioms AnchoredProjection.energy_expand
+#check AnchoredProjection.projection_gap
+#print axioms AnchoredProjection.projection_gap
+#check AnchoredProjection.certificate_minimizes
+#print axioms AnchoredProjection.certificate_minimizes
+#check AnchoredProjection.certificate_unique
+#print axioms AnchoredProjection.certificate_unique
+#check AnchoredProjection.spike_zero
+#print axioms AnchoredProjection.spike_zero
+#check AnchoredProjection.slope_perturb
+#print axioms AnchoredProjection.slope_perturb
+#check AnchoredProjection.energy_perturb
+#print axioms AnchoredProjection.energy_perturb
+#check AnchoredProjection.spike_feasible_up
+#print axioms AnchoredProjection.spike_feasible_up
+#check AnchoredProjection.spike_feasible_down
+#print axioms AnchoredProjection.spike_feasible_down
+#check AnchoredProjection.gridEnergy_nonneg
+#print axioms AnchoredProjection.gridEnergy_nonneg
+#check AnchoredProjection.minimizer_certificate
+#print axioms AnchoredProjection.minimizer_certificate
+#check AnchoredProjection.finite_projection_iff
+#print axioms AnchoredProjection.finite_projection_iff
+#check AnchoredProjection.increment_bound
+#print axioms AnchoredProjection.increment_bound
+#check AnchoredProjection.height_bound
+#print axioms AnchoredProjection.height_bound
+#check AnchoredProjection.extend_eval
+#print axioms AnchoredProjection.extend_eval
+#check AnchoredProjection.extend_continuous
+#print axioms AnchoredProjection.extend_continuous
+#check AnchoredProjection.energy_continuous
+#print axioms AnchoredProjection.energy_continuous
+#check AnchoredProjection.extend_agrees
+#print axioms AnchoredProjection.extend_agrees
+#check AnchoredProjection.extend_energy
+#print axioms AnchoredProjection.extend_energy
+#check AnchoredProjection.extend_feasible
+#print axioms AnchoredProjection.extend_feasible
+#check AnchoredProjection.finite_min_exists
+#print axioms AnchoredProjection.finite_min_exists
+#check AnchoredProjection.certificate_adjacent_slope
+#print axioms AnchoredProjection.certificate_adjacent_slope
+#check AnchoredProjection.certificate_descending
+#print axioms AnchoredProjection.certificate_descending
+#check AnchoredProjection.certificate_nonnegative_slope
+#print axioms AnchoredProjection.certificate_nonnegative_slope
+#check AnchoredProjection.certificate_strict_drop_contact
+#print axioms AnchoredProjection.certificate_strict_drop_contact
+#check AnchoredProjection.certificate_positive_terminal_contact
+#print axioms AnchoredProjection.certificate_positive_terminal_contact
+#check AnchoredProjection.certificate_majorant
+#print axioms AnchoredProjection.certificate_majorant
+#check AnchoredProjection.certificate_least_majorant
+#print axioms AnchoredProjection.certificate_least_majorant
