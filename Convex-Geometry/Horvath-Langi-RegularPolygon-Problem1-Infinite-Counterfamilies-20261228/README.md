@@ -50,3 +50,7 @@ Direct unversioned current source PDF and arXiv versions checked. A live reposit
 ## All three universal regularity assertions disconfirmed
 
 [Companion covering odd central reflection and line reflection](All-Three-Clauses.md) closes the remaining third universal equality negatively and shows the printed pentagon constant is inconsistent with the claimed optimizer. Two independent cold reviews passed. The exact general minimizing polygons remain open.
+
+## Exact corrected pentagon theorem
+
+[Gauss-identity repair](Pentagon-Corrected-Minimum.md) proves the exact minimum 3−1/√5 and recovers the original claimed affine-regular equality shape, without the invalid printed small-constant exclusion. Two independent audits and director review passed. The optimizer attribution is prior; this is a numerical and proof correction, not another named solution.
