@@ -1,0 +1,52 @@
+# Exact equality in the neutral-cone dimension bound: positive subspaces, orthant rigidity and a superharmonic tight-frame product
+
+Internally audited theorem, 28 December 2026. Two independent cold mathematical checks and director reconstruction passed; priority provisional. Companion to Biroli–Majumdar–Schehr interacting threshold resetting (same program, not another named source question). Source *First Passage Resetting Gas*, EPL153(2026)31002, https://arxiv.org/html/2512.00440 lines190–193 asks interaction extension. Parent full symmetric zero-row-sum classification current 18986B [Companion theorem](Complete-Symmetric-Stationarity-Classification-20261228.md) and exact coefficient/current 16674B [Companion theorem](Neutral-Cone-Exact-Coefficient-Yaglom-20261228.md) give actual PSD lifetime power and exact coefficient. Parent previously had p≥m by Gaussian geometric Brascamp–Lieb and exact equality only for m=2. This standalone geometric theorem gives the full equality classification and an elementary supersolution proof of the inequality. It does not derive any new stationary probability theorem for matrices without Q1=0; another agent owns that extension. Mandatory prior Zixuan He WRS-P000186-v1 Nov30 2026 https://worldresearchstate.com/research/papers/WRS-P000186/v/1/ establishes attractive graph-component cone order, NESS iff >2 components and renewal law; that subclass is prior, not this equality result. Classical cone persistence and principal heat-kernel facts credited to Bañuelos–Smits https://www.math.purdue.edu/~banuelos/Papers/cones.pdf, geometric tight frame relation to standard Gaussian BL already credited in parent. Direct indexed searches of spherical cone eigenvalues, projected orthant persistence, superharmonic product, tight-frame orthant equality found ordinary cone formula and BL but no exact equality classification; no exhaustive prior certification, parent must route specialist gate if public.
+
+## Theorem
+
+Let V⊂R^N be a linear subspace of dimension m≥1, which contains at least one vector with all coordinates strictly positive. Let C=V∩(0,∞)^N, the full-dimensional pointed convex polyhedral cone in V. Let p be its Brownian Dirichlet cone homogeneity exponent, i.e. p=1 in dimension one and for m≥2 p>0 solves p(p+m−2)=λ_1 of the spherical Dirichlet Laplacian on Ω=C∩S(V).
+
+Then p≥m. Equality holds **if and only if** V is spanned by m vectors with pairwise disjoint nonempty supports whose union is the full coordinate set, each vector strictly positive on its support (zero outside). Equivalently V=diag(x_0) A for some strictly positive vector x_0∈V, where A is the space of all block-constant vectors for a partition of {1,...,N} into m nonempty blocks. In fact this equivalence holds for every choice of positive x_0∈V once equality holds. Equivalently C is an ordinary Euclidean orthant in V after an orthogonal change of basis, with disjoint-support generating rays. If 1∈V, equality iff V itself is exactly block-constant, i.e. spanned by the m block indicators.
+
+Consequently in the symmetric PSD zero-row-sum resetting model of parent, fixing neutral nullity m, the lowest possible survival exponent m/2 and corresponding minimal moment threshold occur **exactly** for neutral kernels that are indicator spans of a partition, even if interactions of either sign happen to have such a kernel. Every genuinely non-block neutral kernel has strictly faster polynomial survival decay, p/2>m/2. This strengthens the parent two-dimensional equality to every dimension and does not claim any uniform gap independent of kernel; such a gap can shrink near a block kernel. For attractive spring components, block indicators and exponent m/2 were already exactly known in He. In the parent stationary case, tail moment threshold p−2 is correspondingly minimal exactly on block kernels.
+
+## Proof
+
+Dimension one: a strictly positive vector spanning V is itself the unique required support vector, C is a positive ray, p=1. Assume m≥2. Let P be the orthogonal projection onto V, e_i standard coordinate axes, c_i=P_ii=||P e_i||². Every c_i>0: if c_i=0 then every x∈V has x_i=0, contrary to a strictly positive vector. Define u_i=P e_i/sqrt(c_i). These are unit vectors of V and obey
+```
+ Σ_i c_i u_i⊗u_i = I_V,   Σ_i c_i=m.
+```
+The first follows since sum P e_i⊗P e_i=P, acting as identity on V; the second by trace.
+
+Define positive function F:C→R by
+```
+ F(x)=∏_i (u_i·x)^{c_i},        u_i·x=x_i/sqrt(c_i)>0.
+```
+It is smooth inside C, homogeneous of degree m, positive, and extends continuously as zero to ∂C within V because at every boundary point in the closed orthant at least one coordinate vanishes with positive exponent, the others locally bounded. It is also continuous at the tip 0. Define T:V→R^N by (T w)_i=sqrt(c_i)(u_i·w)=w_i; this is exactly the inclusion, an isometry with T*T=I_V and TT*=P. Put a_i(x)=sqrt(c_i)/(u_i·x)=c_i/x_i. Logarithmic differentiation gives
+```
+ Δ_V F/F = ||∇ log F||² + Δ log F
+          = ||Σ_i c_i u_i/(u_i·x)||² − Σ_i c_i/(u_i·x)^2
+          = ||T* a||² − ||a||²
+          = −||(I−P)a||² ≤0.                          (1)
+```
+Here every u_i is unit, so log second derivative sum has exactly the stated magnitude. Moreover equality pointwise in (1) holds iff (c_i/x_i)_i∈V.
+
+Write f=F|_{Ω} and λ0=m(m+m−2)=2m(m−1). Polar Laplacian for a homogeneous degree m function gives (Δ_S+λ0)f≤0, with f positive in Ω and continuous zero boundary. Avoid any assumption that f belongs to H_0^1, which could fail for small c_i near faces: use the killed spherical Brownian semigroup P_t^Ω with generator Δ_S (speed twice the standard sphere Brownian). For each x∈Ω apply Itô to exp(λ0 s) f(B_s) stopped at exit of nested relatively compact smooth exhaustion domains and time t. Localized derivatives bounded, drift nonpositive by (1). On exhaustion exit approaching Ω boundary, f→0 by continuity; for fixed t all stopped values uniformly bounded by exp(λ0 t)||f||∞. By continuity of paths, exhaustion exits increase to the actual open-domain exit time; dominated convergence gives
+```
+ e^{λ0 t} P_t^Ω f ≤ f                   for every t>0. (2)
+```
+All functions here are bounded on the spherical section, Lipschitz-domain killed semigroup is self-adjoint on surface L², and its positive first eigenfunction φ_1 has P_tφ_1=e^{−λ1 t}φ_1. Pair (2) with φ_1:
+```
+ e^{(λ0−λ1)t} ⟨f,φ_1⟩ ≤ ⟨f,φ_1⟩ .
+```
+Positive finite inner product implies λ1≥λ0 and hence p≥m. In equality case λ1=λ0, the nonnegative difference in (2) has zero integral against positive φ_1, hence vanishes a.e. for each t. Thus P_t f=e^{−λ1 t} f in L² for each t. Strong continuity and the generator definition imply f is in the generator domain and Δ_S f=−λ1 f distributionally; since smooth inside, this holds pointwise there. Hence F harmonic in C and (1) equality everywhere. No boundary integration by parts, boundary differentiability or equality case in Brascamp–Lieb is needed.
+
+It remains to characterize that algebraic equality. Fix any positive x_0∈V. Let W=diag(1/x_0)V, a real linear subspace containing 1. Set d_i=c_i/x_{0,i}²>0. For every w∈W with all w_i>0, x=diag(x_0) w∈C, so (c_i/x_i)∈V implies (d_i/w_i)∈W. In particular d∈W. For arbitrary v∈W, substitute w=1+t v for all sufficiently small |t| (finite coordinates), differentiate at 0; W closed and difference quotients in W, giving −diag(d)v∈W. Thus diag(d) maps W into W; it is injective, hence onto W by finite dimension, with inverse preserving W. Applying this inverse to (d_i/w_i) shows coordinatewise reciprocal w^{-1}∈W for every positive w∈W. Substituting 1+t v and differentiating twice at 0 yields 2 v_i² in W for all v∈W. Polarization gives (v_i z_i)_i∈W for all v,z∈W. So W is a unital coordinatewise real algebra.
+
+For completeness every such subalgebra is exactly a block-constant space. Define i~j iff w_i=w_j for every w∈W, an equivalence relation. W is obviously contained in all vectors constant on its equivalence classes. Pick w∈W with distinct values on distinct classes: for each class pair the equality constrains a proper linear subspace of W by the definition; a finite union of proper subspaces cannot cover a real vector space (for instance nonzero product of their defining linear forms is not identically zero). For each class B with w-value a_B, polynomial interpolation gives q_B(t)=∏_{C≠B}(t−a_C)/(a_B−a_C). Because W is coordinatewise unital algebra, q_B(w)∈W, and it equals block indicator 1_B. Thus all such indicators lie in W; W is exactly their span, with number of blocks=m. Multiplying by diag(x_0) shows V spanned by the stated positive disjoint-support vectors, each nonzero. If 1∈V choose x_0=1, yielding literal unweighted block indicators.
+
+Conversely such rays are mutually orthogonal by disjoint supports. Normalize them to form an orthonormal basis v_B. A vector x=Σ_B a_B v_B belongs to C iff every a_B>0, because coordinates cover all supports and ray values there positive. Hence in these orthonormal coordinates C is the standard positive orthant. Its Brownian survival from fixed positive start factors into m independent one-dimensional half-line survival functions, each order t^-1/2 by reflection, exactly t^-m/2. The classical cone exponent thus p=m; alternatively the product of m coordinate functions is harmonic homogeneous degree m, positive zero-boundary, hence first angular Dirichlet eigenfunction. This proves all equivalences.
+
+## Scope and interpretation
+
+The theorem is an abstract spherical spectral rigidity result for arbitrary fixed positive subspaces, not generic acute cones or arbitrary positive definite covariance Brownian orthants. It applies to the cone determined by the actual orthogonal projection onto the neutral subspace. Arbitrary diagonal scaling of a subspace generally changes angle; scaling was used only to characterize the equality case, not to transfer arbitrary exponents. The actual orthogonal disjoint-support basis gives the equality converse in the original Euclidean geometry. No output is an independent stationarity result beyond the previously audited zero-row-sum model, and no clinical or device claims. The algebraic rigidity reduction is independently [checked in Lean (39 statements)](BlockAlgebra-Lean/README.md), with the harmonic and spherical semigroup part in prose; external priority provisional.
