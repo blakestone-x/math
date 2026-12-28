@@ -41,6 +41,9 @@
 ## Unconditional explicit output-size barriers for deletion-set product lists · 28 December
 
 **[Odd-cycle transversal product lists need N^{k/2} order in connected planar subcubic bounded-treewidth graphs](Graph-Algorithms/Saito-Tamura-ProductList-Explicit-LowerBounds-OCT-FVS-20261228/README.md)** · Every explicit k-product list requires at least (N/(2k)−1)^{k/2} entries on an infinite family, no f(k)N^C bound. FVS and compact list companion gives explicit exponential-in-k lower bounds. Source IPEC2026 asks representation lower bounds; prior conditional simultaneous-OCT obstruction and classical compact-list framework credited. Two cold audits, no lower bound for arbitrary compressed representations or FVS decision.
+## Sharp-side obstruction for the cone-survival moment condition · 28 December
+
+**[Necessary moment order p in narrow planar wedges; smooth changing-row rare-jump obstruction](Probability/Hoang-Raschel-He-VanishingDrift-Wedge-Moment-Lower-Obstruction-20261228/README.md)** · For every p>2 and q<p, exact drift and fixed covariance, coordinatewise smooth lattice transitions, killed irreducibility and convergent/UI q-moments can coexist with t^(-p) survival diverging. At the p endpoint, bounded but non-UI moments can violate any universal coefficient determined by the limiting row. Builds on the two December 24 proofs cited by He and his subsequent sufficient max(4,p+1) condition; no claim p-UI sufficiency. Two cold audits and direct source prior.
 
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
