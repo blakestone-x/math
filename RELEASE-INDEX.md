@@ -38,6 +38,9 @@
 
 **[All planar point sets admit Ω(n^(2/3)) rhombus-free subsets](Geometry/Clemen-Fuhrer-RocheNewton-Geometric-Sidon-Rhombus-Free-All-Planar-20261228/README.md)** · Full removal of Clemen–Führer–Roche-Newton Theorem 8 rich-line hypothesis, answering §5 affirmatively, no logarithmic loss. New rich-diagonal split + Guo–Warnke pseudorandom alteration and Γ≤2 from equilateral rigidity; three independent cold audits. Optimal exponent not claimed. [Four-page paper](Geometry/Clemen-Fuhrer-RocheNewton-Geometric-Sidon-Rhombus-Free-All-Planar-20261228/manuscript.pdf).
 
+
+**[All finite-activity Lévy laws admit natural-filtration regenerative Brownian embedding](Probability/Vidmar-Warren-Finite-Activity-Natural-Regenerative-Brownian-Embedding-20261228/README.md)** · Vidmar–Warren §1 solved for finite-jump-activity targets, arbitrary drift and jump law, optional killing. Clock restart generates marks from the Brownian path itself and satisfies full regenerative identity, no external randomness. Infinite-activity classification open. Khoshnevisan compensated embedding and classical embedding tools credited; two cold audits.
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
