@@ -1,0 +1,85 @@
+# Exact averaged Schrödinger controllability on an interval for every real diffusivity law: the sharp nonzero-atom criterion
+
+Internally audited, prior-aware extension, 28 December 2026. Two independent mathematical cold audits and director reconstruction passed. Primary J.A. Bárcena-Petisco and F. Et-Tahri, arXiv:2503.04465v2, conclusion p23. **Mandatory priority: Zixuan He, WRS-P004750-v1 (10 December 2026), https://worldresearchstate.com/research/papers/WRS-P004750/v/1/ already settles the source's infinitely discrete nonnegative diffusivity question on the Dirichlet interval for any positive-measure mask and all T.** He also proves all-real necessity, mixed-sign sufficiency when speeds have a gap away from zero, full-volume iff some atom for arbitrary bounded Dirichlet domains, and a disk counterexample. The distinct new claim here is removal of the mixed-sign accumulation-at-zero gap via translation-intersection kernel elimination, together with circle and Neumann interval scope. This is not a first atomic criterion, first source-question solution, or first Gramian decomposition. No higher-dimensional domain claim here.
+
+The central mechanism is high-frequency observability modulo a finite-dimensional kernel, using spatial oscillatory orthogonality to suppress exact or near temporal resonances between arbitrary finite diffusivity scales. A translation-intersection argument on the circle then shows such a finite-dimensional kernel is zero on every positive-measure observation mask, even if it has empty interior. This avoids analyticity in time (which can fail for arbitrary signed diffusivity laws) and no regularity of the mask is needed.
+
+## 1. Statement and exact control model
+
+Let I=(0,L), A=−∂_{xx} positive Dirichlet Laplacian on L²(I), λ_n=(π n/L)², e_n=(2/L)^{1/2}sin(π n x/L), n≥1. Fix a measurable ω⊂I of positive Lebesgue measure, any probability law µ on R, and T>0. Let deterministic complex L² control f(t,x) supported in ω drive
+ u_t+iα A u=1_ω f,     u(0)=u_0∈L²(I),      α∼µ fixed in time.
+Sign convention is interchangeable by conjugation or reflecting µ. The actual average terminal state is
+ E u(T)=ϕ(−TA)u_0+ ∫₀^T ϕ(−(T−s)A)1_ω f(s)ds,
+where ϕ(ξ)=∫exp(iαξ)µ(dα) is the usual characteristic function. For all u_0, every target in L²(I) is reachable by an open-loop deterministic control iff the bounded control-to-average-terminal operator from L²((0,T)×ω) onto L²(I) is surjective; by Hilbert duality iff
+ ∫₀^T∫_ω | ϕ(tA)g(x)|² dxdt ≥ c ||g||²₂ for all g∈L²(I),       (1)
+some c>0. No time-evolution semigroup for ϕ(tA) is assumed. This is exact averaged control, not just null initial-to-zero control.
+
+**Theorem.** If 0<|ω|<L, (1) holds iff µ has at least one atom at a nonzero real number. If |ω|=L, (1) holds iff µ has at least one atom anywhere, including zero. All assertions every T>0. In particular for every countably supported probability distribution not concentrated at zero, exact (hence null) averaged controllability holds on an interval from every positive-measure observation set, independently of signs or accumulation points of support. If the law is purely δ₀, control exact only when observation fills the interval a.e.
+
+The sufficiency result and main obstruction are proved first on a circle, which is slightly stronger geometrically and supplies the translation argument. The Dirichlet case follows by odd extension. The same proof on even subspace gives Neumann intervals, with the zero spatial eigenvalue harmless. No arbitrary higher-dimensional geometry assertion.
+
+## 2. Circle spectral and observation framework
+Use periodic circle of circumference 2L, orthonormal Fourier basis e_n=(2L)^−1/2 exp(iπ n x/L), n∈Z, A=−∂_{xx}, λ_n=κ² n², κ=π/L. Denote any positive-measure mask E on circle and P_E multiplication by 1_E. The observation map O_µ:g ↦ P_E ϕ(tA)g ∈ L²((0,T)×circle) is bounded by √T times initial norm. Equivalently its range lies in L² on E. Put M_{nm}=⟨e_m,P_E e_n⟩ with conjugation according to convention; it depends only on m−n, bounded by1, M_nn=|E|/(2L)=m_E>0, and M_nm→0 uniformly as |n−m|→∞ by Riemann–Lebesgue for indicator. Let H_N span all |n|≥N, counting n and −n separately.
+
+We prove a uniform high-frequency lower bound on H_N for sufficiently large N, depending on µ,E,T, whenever µ has a nonzero atom. This gives finite-dimensional kernel: projection of ker O onto the finite head {|n|<N} is injective since kernel intersects H_N trivially. Then §4 proves zero kernel by translations, not a smooth unique-continuation assumption.
+
+## 3. High-frequency coercivity for arbitrary nonzero atomic part
+
+### 3a. Finite nonzero atoms: same-scale and mixed scales
+For finite distinct nonzero real numbers a_j with positive masses p_j, define O_j g=P_E e^{it a_j A}g. For g supported high, squared norm of ∑p_j O_j equals sesquilinear Gram summation with entries
+ M_nm ∫₀^T exp(i t κ²(a_j n²−a_k m²))dt
+(up to harmless conjugation). We use |∫₀^T e^{itb}dt|≤min(T,2/|b|), exact T at b=0.
+
+For j=k, the pairs |n|=|m| have same time frequency. Their diagonal-in-|n| 2×2 block is T times the spatial mask Gram on e_n,e_{−n}; diagonal m_E and offdiagonal M_{n,−n}=o(1). Hence it tends uniformly on high |n| to T m_E I₂. Off-block entries have row and column absolute sums O(log(2+|n|)/|n|) because multiplicity at most2 for every absolute index m and
+ ∑_{k≥1,k≠n} 1/|n²−k²| ≤ C log(2+n)/n.
+Proof split k<n/2, n/2≤k≤2n excluding n, k>2n; first O(n/n²), middle ≤C/(n|n−k|), last O(∑_{k>2n} k^-2). This proves operator norm of off-block on H_N→0 by the row/column Schur test.
+
+For j≠k with opposite signs, |a_j n²−a_k m²|≥c(n²+m²), so row sums O(1/|n|), column analog, hence mixed operator on H_N tends to zero.
+
+For distinct a_j,a_k same sign, put r=√(|a_j|/|a_k|)>0, r≠1. Denominator is |a_k|⋅||m|²−r²|n|²|. For fixed n, exclude the one or two nonnegative integers nearest r|n| (e.g. floor and ceil, truncated to high indices); other terms have row sum O(log(2+|n|)/|n|), by splitting at r|n|/2 and 2r|n| and summing reciprocal integer distances in middle, where outside floor/ceil distances are bounded below by positive successive integers up to constant. Negative m doubles count only. At excluded m, the temporal integral≤T, while ||m|−|n||≥|r−1||n|−1→∞, so |m−n|→∞ regardless of signs. Thus spatial M_nm=o(1) uniformly there; at most four excluded entries each row, row sum o(1). For columns use identical argument with r^-1, excluding nearest n to r^-1|m|, so column sum o(1) too (no need same exceptional pairs in row and column proof). Schur gives operator norm→0. This explicitly covers exact rational square resonances and arbitrarily near irrational resonances; their spatial wave numbers diverge, no Diophantine restriction.
+
+For every fixed finite atom list, therefore
+ ||∑ p_j O_j g||² = T m_E (∑ p_j²)||g||² + o_N(1)||g||², g∈H_N.       (2)
+The o_N constant depends on finite list, T and E but not g. If a zero atom p0 δ0 is included, its own positive Gram p0² T ||P_E g||² remains, not diagonalized. Its cross terms with each nonzero a_j vanish in high-frequency operator norm: ∫₀^T P_E action against time-constant O0 yields cross matrix M_nm times scalar ∫₀^T exp(i t a_j λ_m)dt (depending on which side is constant). This is P_E times a diagonal Fourier multiplier with coefficients O(1/m²); on H_N norm O(N^-2), using ||P_E||≤1. Its adjoint same. Hence with zero atom too the lower bound in (2) survives, with additional nonnegative p0² T||P_E g||² term. No cancellation from zero atom at high frequencies.
+
+### 3b. Arbitrary atomless remainder and infinite atomic tail
+Decompose µ=µ_at+µ_c, finite positive measures, µ_c atomless. For the atomless part's FULL-space time observation (before restriction) diagonal Parseval:
+ ∫₀^T ||ϕ_c(tA)g||²₂ dt =∑_n |g_n|² d_n,
+ d_n=∫₀^T |ϕ_c(κ²n²t)|²dt.
+For n→∞,
+ d_n = ∫∫ [∫₀^T e^{iκ²n²t(a−b)}dt] µ_c(da)µ_c(db) →0
+by dominated convergence off the diagonal, which has product measure zero. This elementary Wiener Cesàro argument holds for singular continuous as well as absolutely continuous µ_c; no pointwise Fourier decay or moment needed. The finitely many low-frequency components are finite rank into space-time, so the atomless observation map is compact, and its norm on H_N→0 uniformly. The atomless and all-real necessity mechanism is prior in He; we give the direct elementary argument for completeness.
+
+Assume µ has some atom a_*≠0 of mass p_*>0. Choose finite atomic sublist containing it and including atom0 if present, such that remaining atomic mass r_tail < p_*√m_E/8. Its observation norm as operator is ≤√T r_tail by triangle inequality because each unitary branch norm≤√T. For the finite retained list, choose N large enough in (2) and zero-atom cross estimate to give lower norm ≥p_*√(T m_E)/√2 for all g∈H_N. Simultaneously choose N for compact atomless remainder norm ≤p_*√(T m_E)/8. Subtract tails via triangle inequality to conclude
+ ||O_µ g||≥ (p_*√(T m_E)/4)||g||,   g∈H_N,
+after harmless weakening of constants. Hence high-frequency coercivity and finite-dimensional kernel for every positive-measure mask on circle and every real probability law with a nonzero atom. Truncation chosen before N; no uniformity in support separation or tail rates needed.
+
+## 4. Removing finite-dimensional invisible space by translation intersections
+This is a general elementary compactness-uniqueness mechanism for translation-invariant observations that have finite-dimensional kernels for every positive-measure mask, and do not kill any finite Fourier series identically on the time interval. It does not assume one-sided diffusivity, analytic continuation in time, or spatial open mask.
+
+Let g∈L²(circle) satisfy O_µ g=0 on (0,T)×E a.e. Suppose its Fourier support infinite; enumerate distinct indices n_1,n_2,... with nonzero coefficients. For translations τ_h g(x)=g(x+h), choose h_j→0 inductively so
+ det[e^{iκ n_i h_k}]_{1≤i,k≤j}≠0 for every j,
+ and |E\(E−h_j)|<2^{-j-2}|E|.
+Translation continuity of indicator in L¹ lets the latter hold for all sufficiently small |h_j|. For j=1 any h_1. Given previous nonsingular (j−1)-minor, the determinant for j as function of h_j is a nonzero trigonometric polynomial: expansion in final column contains frequency n_j with coefficient exactly the old determinant up to sign, nonzero; frequencies n_i distinct, so it cannot vanish identically or on any real interval. Choose h_j arbitrarily close to0 with nonzero determinant and small symmetric-difference loss (also |h_j|≤1/j). This argument does not require any measure intersection to be open. Projecting τ_{h_k}g onto first j frequencies multiplies the determinant rows by nonzero g_{n_i}; thus τ_{h_1}g,...,τ_{h_j}g linearly independent in L² for every j.
+
+Since ϕ(tA) commutes with translations on circle, each τ_{h_j}g is invisible on E−h_j. The common measurable mask
+ E'= E ∩ ⋂_{j≥1}(E−h_j)
+has measure ≥|E|−∑2^{-j-2}|E|>0. For each fixed j its observation is zero on E', hence all these independent vectors belong to ker O_µ for E'. Step 3 applies to E' as to every positive-measure mask (no uniform constants over all masks needed) and says that kernel is finite-dimensional. Contradiction. Therefore every kernel vector g has finite Fourier support.
+
+For such g, ϕ(tA)g is finite trigonometric polynomial for each t. For almost every t it vanishes on E of positive measure, hence vanishes identically (nonzero finite trigonometric polynomial has finite zeros on circle, after multiplying by a suitable monomial). Thus for each active n, ϕ(tλ_n)g_n=0 for almost every 0<t<T. But ϕ is continuous with ϕ(0)=1, so it is nonzero on sufficiently short interval for that fixed n, including λ_0=0. Therefore g_n=0. No kernel remains.
+
+From high-frequency lower bound and zero kernel to full observability: if no lower bound on all L², choose ||g_i||=1 with ||O g_i||→0. Pass weak subsequence g_i⇀g. Bounded linear O gives Og=0, so g=0. Finite-dimensional head P_{|n|<N}g_i→0 strongly. The high projections then have norms→1 and O(P_{|n|≥N}g_i)→0 by triangle inequality, contradicting step 3. Thus (1) for entire circle. This proves strong/full exact observation not merely a frequency-dependent bound.
+
+## 5. Sharp necessity, full mask, boundary interval transfer
+If µ has no nonzero atom, write µ=p0δ0+µ_c, possibly p0=0. If complement of E has positive measure, choose infinite orthonormal sequence g_i supported in complement (exists since Lebesgue measure non-atomic, e.g. disjoint positive-measure subsets). It is weakly null, has zero static contribution P_E g_i, and atomless observation compact by §3b, so ||Oµg_i||→0. This contradicts (1). Even if complement has no open interval, the argument works; no geometric thickness needed.
+
+If E has full measure, exact observation diagonalizes by spatial orthogonality, weights d_n=∫₀^T|ϕ(λ_n t)|²dt. For general µ, the same double integral dominated-convergence argument gives d_n→T (µ⊗µ)(diagonal)=T∑_a µ({a})² for |n|→∞. Each fixed d_n>0 by characteristic-function continuity at zero. Thus uniform weight lower iff at least one atom anywhere. If µ entirely atomless this also proves lack of exact observation on every mask by single high modes.
+
+On Dirichlet I, odd extension to the circle (length 2L) multiplied by 1/√2 is unitary onto odd subspace; −∂² and its spectral functional calculus identify sine basis with odd Fourier modes. Reflect the observation mask ω into E=ω∪(−ω). The circle observation norm on odd normalized extension equals the interval norm exactly: two reflected halves each carry half the squared mass. Circle lower bound gives interval lower bound. Necessity for proper interval mask follows directly from interval orthonormal sequence supported complement and compactness of atomless observation via sine Parseval; no need odd extension for necessity. For full interval mask the same weight argument holds. Neumann even extension proof identical including n=0. Thus the all-real extension and exact controllability by Hilbert bounded-operator duality follow; nonnegative and gap-separated mixed-sign Dirichlet regimes were already obtained by He. Any nonzero atom away from zero suffices even when its mass arbitrarily tiny, though lower constant may then be small; no uniform control-cost claim over laws.
+
+## 6. Source/prior gate and limitations
+Primary direct arXiv:2503.04465 unversioned source v2, physical p23 conclusion explicitly names discrete random (not finite) diffusivity as future research; their L² exact-negative theorem for absolutely continuous variables is prior. Their 1D stable shifted/centered null-control questions have separate existing repo proofs (distinct: exact L² versus null averaged). Direct specialist search located He's exact prior WRS-P004750-v1 above. Both proof and exclusions were inspected, including explicit exclusion of mixed-sign speeds accumulating at zero (p6). Prior source attribution is mandatory. Novelty is limited to the removed restriction and stated geometry extensions; no external priority guarantee.
+
+Mandatory Lohéac–Zuazua, *Averaged controllability of parameter dependent conservative semigroups*, JDE262(2017)1540–1574 DOI10.1016/j.jde.2016.10.017, direct author institutional metadata https://cmc.deusto.eus/avrg-control-semigroups/ and publisher https://www.sciencedirect.com/science/article/pii/S0022039616303515: develops perturbations near atomic reference, averaged Ingham inequalities and finite/discrete parameter cases including wave analysis. Independent reviewer retrieved the complete author-hosted earlier preprint at https://verso.mat.uam.es/web/ezuazua/documentos_public/archivos/publicaciones/AverageSchrod-25.pdf: Theorem 2.1 is perturbative around a Dirac measure, Theorem 3.1 finite discrete with longer time/nonresonance requirements, and Propositions 3.3–3.4 concern the string boundary problem. Their general techniques, finite-parameter special cases and perturbative results are prior; present distinct full all-real law exact criterion handles non-dominant arbitrary atoms, singular continuous admixtures, arbitrary accumulation and no separation or moment hypotheses. Also Lü–Zuazua J. Math. Pures Appl.105(2016)367–414, averaged random evolution equations, credited for control framework and conservative/parabolic distinction. Bárcena-Petisco–Zuazua SCL158 (2021)105055 final discussion explicitly notes arbitrary Schrödinger law problem still open; random heat analogues different PDE. The Fourier Cesàro/Wiener lemma, Schur estimates, Riemann–Lebesgue and Hilbert surjectivity duality are classical. No claim of first exact control for finite Dirac perturbations. Novelty provisional.
+
+No statement for signed-vs-unsigned controls (complex control as Schrödinger framework), simultaneous control, arbitrary multi-dimensional domains, or full null-control classification in atomless cases; both laws with and without null control already known. No practical hardware or empirical assertion. 
