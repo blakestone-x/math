@@ -14,6 +14,8 @@ Selected high-value work, ranked by mathematical scope and the strength of the e
 
 **[Euclidean k-tree/path approximation: 2−2/k+ε via modular Steiner forests](Computational-Geometry/DiazBanez-Euclidean-K-Matching-Modular-Steiner-Forest-PTAS-20261228/README.md)** · Deterministic geometric modular PTAS, also explicit finite commutative monoids. k=3 improves the older general-metric ~8/3 bound to 4/3+ε. GW1995 and BKM2015 mandatory priors; two internal audits, no exact-k PTAS claim.
 
+**[Resonant quantum quenches: exact orbit criterion and sharp log-law counterexample](Mathematical-Physics/Qing-Chen-Zhang-FreeFermion-MobilityEdge-CutSpectralMass-and-Generic-GAA-Volume-Law-20261228/Resonant-Orbit-Criterion.md)** · Arbitrary energy degeneracy/gap resonance; maximal eigenvector balance alone can still yield only Θ(log L) random mean entropy. [Sharp beta-Hankel bound](Mathematical-Physics/Qing-Chen-Zhang-FreeFermion-MobilityEdge-CutSpectralMass-and-Generic-GAA-Volume-Law-20261228/Sharp-Logarithmic-Entropy.md), dual internal audits; classical SLAC dispersion credited. [Nonlocal Poisson sharp L²/log regularity](Analysis/Mustapha-Alali-Albin-Nonlocal-Poisson-Sharp-Interior-Regularity-20261228/README.md): prior-derived exact source application and unified all-dimensional classification, dual audits with explicit prior correction.
+
 ## Top mathematical results
 
 | Rank | Result | What is new in this packet | Evidence and limits |

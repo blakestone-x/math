@@ -7,3 +7,9 @@
 - **Formal core:** [81 actual finite Lean declarations](Lean/README.md) including finite fixed-N subset covariance, complex propagated projection cross variance, unitary and spectral double-balance bounds. Time averages, entropy inequalities, actual GAA transfer/spectral theory remain prose.
 
 Both mathematical proofs passed two independent internal mathematical/source audits: [finite audit](Audit-Abstract-Formal.md), [joint audit](Audit-Geometry.md), [actual model audit](Audit-GAA-Formal.md). Essential AFK 2011 rotation-reducibility and Wang et al. 2021 spectral theory credited; direct WRS/Diderot and broad comparison found no exact matching theorem, not a historical-priority guarantee. No finite-time saturation rate, specific numerical λ nonexception claim, fully localized mobility-edge conclusion, interacting system, hardware, or external peer-review claim.
+
+## Arbitrary spectral resonances and a sharp counterexample
+
+For **any finite Hermitian generator**, with degeneracies and repeated gaps, the exact coherent grouped-gap orbit score M characterizes extensive random fixed-density time-averaged entropy, and κM is the exact mean number variance. Flat perfectly cut-balanced Fourier eigenvectors and simple equally spaced energies do not guarantee volume law: fractional translation has O(log L) entropy uniformly over all site products and all times, with matching Θ(log L) random fixed-density mean. The translation-logarithm/linear-sawtooth dispersion itself is classical SLAC, credited. This is not a counterexample to the actual real nearest-neighbor GAA model.
+
+[General orbit criterion and resonance example](Resonant-Orbit-Criterion.md) · [Sharp logarithmic bound via beta Hankel positivity](Sharp-Logarithmic-Entropy.md) · [Hyper audit](Audit-Resonant-Hypercube.md) · [Formal lane prose audit](Audit-Resonant-Formal.md). Both independent internal audits passed; these companions are prose, not an extension of the Lean verification label.
