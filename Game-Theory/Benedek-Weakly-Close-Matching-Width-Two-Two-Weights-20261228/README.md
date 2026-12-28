@@ -5,3 +5,5 @@
 
 ### Perfect matchings and exactly two vertices per country
 [Stronger companion](Perfect-Compatibility.md) proves strong hardness even when every welfare maximum is perfect, every country consists of exactly two vertices, integer D=6, all targets fixed in {96,99,101,102}. Three cold mathematical audits. Same original OP1; not counted as another solution.
+
+**Actual Lean mathematical reduction:** [Q073 literal graph formalization](Lean-Q073-Literal-Graph/README.md). All 227 declarations and 454 local/importer axiom reports checked again on a fresh pinned build. Exact original 3-CNF to graph matching fairness iff, simple bipartite degree≤3 and component-fiber size≤16; standard complexity inference and planar drawing remain prose. This formalizes the previously audited stronger companion rather than claiming another solution.

@@ -1,6 +1,10 @@
 # Chronological release index
 **[Lafond follow-up: optimal algorithms for fixed full arity and sharp random tree density](Graph-Algorithms/Lafond-Many-Binary-Trees-Optimal-Incompatibility-20261228/README.md)** · Exact deterministic O_q(nk+d) for all same-common-arity full rooted and corresponding unrooted trees, not mixed arities. The separate expected-density question has exact leading (n/2)(log₂n)^2 edges and L¹ error O(n log n) for the source's fair recursive split model; arbitrary fixed biased probabilities give entropy coefficient 1/(2H(p)H(q)). Two cold audits and director review per theorem, source and classical prior credited.
 
+## Actual Lean verification of the strongest Q073 fair maximum matching reduction · 28 December
+
+**[Original 3-CNF ↔ fair maximum matching on the literal constructed graph](Game-Theory/Benedek-Weakly-Close-Matching-Width-Two-Two-Weights-20261228/Lean-Q073-Literal-Graph/README.md)** · 227 declarations/454 axiom reports, fresh independent pinned nine-module build. Exact countries of size two, fixed weights 48/54, tolerance six, efficient target, all maxima perfect, actual simple bipartite graph degree≤3 and component size≤16. Full finite mathematical reduction; complexity inference and planar drawing remain prose. No clinical claim.
+
 ## Exact rare spectral tails for arbitrary complex random-permutation polynomials · 28 December
 
 **[All-rank tangle thresholds for signed and complex coefficient polynomials](Probability/Parraud-ArbitraryComplex-RandomPermutationSpectralTails-AllRanks-20261228/README.md)** · Complete source coefficient-extension question: every fixed scalar or matrix polynomial, every rank m≥1, exact tail exponent N^−m between consecutive model norm thresholds, plus spectral windows for selfadjoint evaluations. Polynomial filter removes the trivial representation where it is extraneous; classical low-rank expansion and finite-tangle embedding support the proof. Two independent cold audits and director reconstruction. No full neighborhood large-deviation principle or threshold-boundary claim.
