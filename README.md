@@ -62,6 +62,8 @@ Can one extra pixel per car length change the odds of recognizing the last car? 
 
 **[Cograph eigenspaces: universal graph-only sensors under arbitrary diagonal potentials](Graph-Theory/Ghorbani-Cographs-Universal-Sensors-Heterogeneous-Diagonal-Potentials-20261228/README.md)** · At most Dilworth width coordinates determine eigenspaces of aA+bJ+diag(c), sharp, away from explicit diagonal resonances. Prior ordinary Q/adjacency cases credited; dual audits, broad prior-derived unification.
 
+**[Classical resonance measures: exact midpoint Gibbs law](Mathematical-Physics/Lorenz-MoseritzSchmidt-Ketzmerick-Markov-LeftRight-Midpoint-Equilibrium-20261228/README.md)** · Primitive Markov shift, normalized left/right geometric mean yields equilibrium at midpoint pressure tilt even for mutually singular conditionals. Exact Hellinger exponent and prefactor. Prior CAKB interpolation credited; not actual quantum or optimized Ulam family. Dual audits.
+
 ## Start here: selected audited discoveries · 27–28 December 2026
 
 A ranked guide to high-value results across the program. **Lean-checked** means the indicated theorem or component passed the recorded kernel/compiler check. **Internally audited** means independent mathematical reconstruction and source comparison, not external peer review or a claim to worldwide priority. Existing research proposals and conditional results remain separately labeled below.

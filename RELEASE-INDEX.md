@@ -1,5 +1,9 @@
 # Chronological release index
 
+## December 28 — Classical resonance equilibrium
+
+**[Classical resonance measures: exact midpoint Gibbs law](Mathematical-Physics/Lorenz-MoseritzSchmidt-Ketzmerick-Markov-LeftRight-Midpoint-Equilibrium-20261228/README.md)** · Primitive Markov shift, normalized left/right geometric mean yields equilibrium at midpoint pressure tilt even for mutually singular conditionals. Exact Hellinger exponent and prefactor. Prior CAKB interpolation credited; not actual quantum or optimized Ulam family. Dual audits.
+
 ## December 28 — Universal spectral observability
 
 **[Cograph eigenspaces: universal graph-only sensors under arbitrary diagonal potentials](Graph-Theory/Ghorbani-Cographs-Universal-Sensors-Heterogeneous-Diagonal-Potentials-20261228/README.md)** · At most Dilworth width coordinates determine eigenspaces of aA+bJ+diag(c), sharp, away from explicit diagonal resonances. Prior ordinary Q/adjacency cases credited; dual audits, broad prior-derived unification.
