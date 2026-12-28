@@ -13,6 +13,18 @@ $$
 
 The doubling bound $K$ is fixed. There is no fixed choice of generators, lattice, field, side lengths or angles. The argument permits these to change with $n$. In particular it goes beyond the [companion result for dense subsets of fixed progressions](../beyond-bridgeless/boxes.tex). Constants may deteriorate as $K$ grows. **The unrestricted pin and graph conjectures remain open in this work.**
 
+## Similar squares with independent scales · 28 December 2026
+
+Let $S=\sum_xD_x$, $K=\mathbb Q(i)$ and $n\ge\delta mM^2$. Suppose the sites are assigned to $m\le M^{2-\epsilon}$ pieces $a_j+b_j[M]^2$ with arbitrary complex shifts and nonzero steps. [Similar squares](similar-squares.md) proposes $S\gg n^2$ whenever a fixed positive fraction of pairs cross distinct $a_j+b_jK$ or have step ratios of height above $M^C$. This removes all relative length restrictions in [Rotated squares](rotated-squares.md). The [local lemma](scale-curves.md) uses a shared cubic curve to discard $O(M\log M)$ indices once per high offset. If $S=o(n^2)$, after one similarity almost all sites lie on pieces with Gaussian rational shifts and polynomial-height Gaussian rational steps.
+
+Three related proposed bounds apply without a cover. Write $N=n^2/S$.
+
+* [Chord lists](chord-lists.md) bounds prediction from the pin and bisector. As $N\to\infty$, Gaussian rational half-angle parameters of height at most $N^{9/7-\epsilon}$ occur with vanishing probability for a uniform second target on the circle. For the next target in circular order the exponent becomes $16/7-\epsilon$.
+* [Angle denominators](angle-denominators.md) gives one Gaussian integer box of log side length $n^{o(1)}$ for a positive fraction of the sites if a positive fraction of uniform-circle rotations have a common polynomial denominator.
+* [Block matching](block-matching.md) gives a sharp logarithmic bound for coordinate tests on matched pairs of lines. Under the stated principal angle hypothesis, and a sufficiently small linear maximum pin count, the dimension of infinitesimal motions is $O(K_0\log^3(2n))$ for angle ratio bound $K_0$. The second pass requires no angle hypothesis.
+
+**Strong #604 remains open.** The sharp sum bound is still missing even for the resulting Gaussian rational steps with unrestricted split prime support.
+
 ## Distance ratios in arbitrary local units · 28 December 2026
 
 Let $\rho=n^{-2}\sum_xD_x$ be sufficiently small and $B=\{x:D_x\le n/10\}$. [Local scales](local-scales.md) allows arbitrary positive $\lambda_x$ at each pin. In particular the measurement $\lambda_x|x-y|^2$ can be a ratio of two squared distances at $x$ with a reference chosen separately at each pin.
@@ -153,10 +165,15 @@ A failure of the sharp support bound for **all injective hinges** would imply th
 
 Three internal mathematical reviews of the bounded-doubling argument and its dependencies found no fatal gap. Separate reviews covered the hinge estimates, the operator decomposition, the extension arguments and the original localization proof. The working drafts include later refinements. None of this is external peer review or formal verification. We do not assert priority.
 
-Use Python 3.10 or later with assertions enabled and no third-party modules. Run `python3 -B replay.py` in this directory to compare all forty-one scripts with their saved outputs, or run the commands individually.
+Use Python 3.10 or later with assertions enabled and no third-party modules. Run `python3 -B replay.py` in this directory to compare all forty-six scripts with their saved outputs, or run the commands individually.
 
 | Command | Saved output | Diagnostic |
 |---|---|---|
+| `python3 check_similar_squares.py` | [similar-squares-results.txt](similar-squares-results.txt) | Two-pin fields, repeated multipliers and positive ideal orders |
+| `python3 check_scale_curves.py` | [scale-curves-results.txt](scale-curves-results.txt) | Rank-three matches, quadratic fibers and fractional linear maps |
+| `python3 check_chord_lists.py` | [chord-lists-results.txt](chord-lists-results.txt) | Rotation lists and triples of rational half-angle parameters |
+| `python3 check_angle_denominators.py` | [angle-denominators-results.txt](angle-denominators-results.txt) | Families of large targets and common denominators |
+| `python3 check_block_matching.py` | [block-matching-results.txt](block-matching-results.txt) | Gaussian observations, projections and reflection identities |
 | `python3 check_local_scales.py` | [local-scales-results.txt](local-scales-results.txt) | Calibrating noncollinear and collinear anchors |
 | `python3 check_scale_agreement.py` | [scale-agreement-results.txt](scale-agreement-results.txt) | Dual forms, inversions, projector formulas and extra ties |
 | `python3 check_local_heights.py` | [local-heights-results.txt](local-heights-results.txt) | Line and circle ambiguities, auxiliary pins and recovery |
