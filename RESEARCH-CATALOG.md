@@ -2,6 +2,8 @@
 
 ## Selected audited additions · 28 December 2026
 
+- [Finite cavity transport response and Hermite classification](Mathematical-Physics/Becker-Nelissen-Cleuren-Partoens-VanDenBroeck-Cavity-Transport-20261228/README.md). Exact strict global response deficit and all-capacity gradient equality; known bulk sign and two-capacity prior credited. Theoretical model, no hardware.
+
 - [Calendar-time record-sum limits](Probability/Alcalde-Gouet-Lafuente-Lopez-Sanz-Calendar-Record-Sums-20261228/README.md). Joint Fréchet path law, exact backward recursion and sharp tail; all classical max-domains, fixed-rank and Poisson priors credited.
 
 - [Algebraic linear spiky-rank lower bounds](Complexity-Theory/Hambardzumyan-Myasnikov-Riazanov-Shirley-Shraibman-SpikyRank-Algebraic-20261228/README.md). Prime radicals meet the linear target in a specified exact symbolic model, not rational/Boolean explicitness or circuit lower bounds. Lokam and Williams prior credited.
