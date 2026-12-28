@@ -7,7 +7,8 @@ import sys
 
 
 BASE = Path(__file__).resolve().parent
-TOPICS = ("quantitative-pins", "quantitative-graphs", "lift-surfaces", "shared-orders",
+TOPICS = ("shared-lifts", "one-sided-dynamics", "order-entropy", "power-density",
+          "quantitative-pins", "quantitative-graphs", "lift-surfaces", "shared-orders",
           "one-coefficient", "projective-lengths", "fractional-fields", "rotation-scales",
           "twisted-angles", "operator-families", "low-prime-tests",
           "thin-steps", "middle-avoidance", "thin-grids", "radial-lists", "adaptive-digits", "digit-characters",

@@ -10,6 +10,23 @@ $$
 $$
 This would imply the strong maximum-pin bound by averaging. For a fixed connected simple graph with $v$ vertices and $k$ bridges the target is $\gg_G n^{v-1}/L^{k/2}$ labeled length records on injective drawings. **Both unrestricted problems remain open in this work.**
 
+## Sparser arithmetic rectangles and periodic patterns · 28 December 2026
+
+[The cube root range](cube-root.md) proposes the sharp sum $\sum_{x\in P}D_x(P)\gg_{A,\gamma} n^2/\sqrt{\log(2n)}$ in any planar arithmetic rectangle of volume $N$ with arbitrary independent steps. For $n\ge2$ sites and $L=\log(2N)$ the proposed density condition is
+$$
+                n/N\ge\exp\!\left(-A\big(L(\log L)^\gamma\big)^{1/3}\right)
+                        \qquad (A>0,\ 0\le\gamma<2).
+$$
+The [sieve](spread-sieve.md) groups targets by their two index residues at exceptional primes. [Longer lifts](long-lifts.md) chooses digit depths by observing how frequently two sites agree. To reach the cube root range, the proof refines larger primes less often and bounds the test weights on small sets of labels.
+
+[Periodic patterns](mask-lifts.md) treats any nonempty residue pattern of period $Q\le m^{1-\epsilon}$ in $[m]^2$ for fixed $\epsilon>0$. The same conclusion is proposed at density $\exp(-A(\log(2m))^{1/8})$ **inside the pattern**, with dependence also on $\epsilon$. The argument controls the source distribution on a whole list of prime powers selected by the targets. [Many squares](../pinned-604-additive-sets/shared-lifts.md) treats up to $M^{1-\kappa}$ squares of side count $M$ with origins on a line of fixed direction and integer spacings of log size $O((\log(2M))^{1-\epsilon})$, allowing log density loss $O((\log(2M))^r)$ for $0<r\le3/10$ and $2r<\epsilon$.
+
+[Power density](../pinned-604-additive-sets/power-density.md) studies the rectangle problem for $K=N/n$ with $\log K$ large and at most $c\log N$. If additive energy is at most $n^3 K^{-\epsilon}$, the proposed sum is $\gg_\epsilon n^2\sqrt{\log K/\log(2n)}$. The note gives additional geometric criteria and a quantitative inverse statement.
+
+[Order entropy](../pinned-604-additive-sets/order-entropy.md) gives a bound based on the number of prime ideal factors in the denominator of a random rotation within a pinned circle, without a bound on their norms. [Polynomial actions](../pinned-604-additive-sets/one-sided-dynamics.md) proposes a linear number of distances per pin on average when one field embedding acts by a fixed polynomial over the algebraic numbers of degree at least two. Separately it bounds ordered isosceles triples by $O_F(n^2)$ on finite subsets of the preperiodic points of any fixed rational map $F$ of degree at least two.
+
+These are proposed proofs for independent review. **The sharp unrestricted bound in #604 remains open here.**
+
 ## Shared prime orders · 28 December 2026
 
 [Shared primes](../pinned-604-additive-sets/shared-orders.md) proposes the sharp sum $\sum_xD_x\gg n^2/\sqrt L$ on subsets of $m$ axis-parallel squares of side count $M$ whose origins lie along a common side direction. It allows $n\ge m M^2(\log(2M))^{-A}$ and $\log m\le C(\log(2M))^{1-\epsilon}$ with arbitrary real spacings, for fixed $A,C\ge1$ and $0<\epsilon<1$. The proof predicts the displacement orders before tiling. The note gives a more general allocation criterion.
@@ -185,4 +202,4 @@ The conditional steps are subject to the specified repository arguments and inte
 
 ## Reproduction
 
-Run `python3 replay.py` in this directory. The [runner](replay.py) uses the standard library and compares all thirty-five scripts with their corresponding text outputs. The tests check finite identities, examples, counts and exponent calculations. They cannot verify the full proofs, the asymptotic estimates or novelty.
+Run `python3 replay.py` in this directory. The [runner](replay.py) uses the standard library and compares all thirty-nine scripts with their corresponding text outputs. The tests check finite identities, examples, counts and exponent calculations. They cannot verify the full proofs, the asymptotic estimates or novelty.

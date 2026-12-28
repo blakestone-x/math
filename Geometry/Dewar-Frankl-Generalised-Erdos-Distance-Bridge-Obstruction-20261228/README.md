@@ -1,5 +1,32 @@
 # Generalized Erdős distances and the role of bridges
 
+## Erdős 604 · Sparser arithmetic rectangles and periodic patterns · 28 December 2026
+
+[The cube root range](pin-couplings/cube-root.md) proposes the sharp sum $\sum_{x\in P}D_x(P)\gg_{A,\gamma} n^2/\sqrt{\log(2n)}$ in any planar arithmetic rectangle of volume $N$ with arbitrary independent steps. For $n\ge2$ sites and $L=\log(2N)$ the proposed density condition is
+$$
+                n/N\ge\exp\!\left(-A\big(L(\log L)^\gamma\big)^{1/3}\right)
+                        \qquad (A>0,\ 0\le\gamma<2).
+$$
+The [sieve](pin-couplings/spread-sieve.md) groups targets by their two index residues at exceptional primes. [Longer lifts](pin-couplings/long-lifts.md) chooses digit depths by observing how frequently two sites agree. To reach the cube root range, the proof refines larger primes less often and bounds the test weights on small sets of labels.
+
+[Periodic patterns](pin-couplings/mask-lifts.md) treats any nonempty residue pattern of period $Q\le m^{1-\epsilon}$ in $[m]^2$ for fixed $\epsilon>0$. The same conclusion is proposed at density $\exp(-A(\log(2m))^{1/8})$ **inside the pattern**, with dependence also on $\epsilon$. The argument controls the source distribution on a whole list of prime powers selected by the targets. [Many squares](pinned-604-additive-sets/shared-lifts.md) treats up to $M^{1-\kappa}$ squares of side count $M$ with origins on a line of fixed direction and integer spacings of log size $O((\log(2M))^{1-\epsilon})$, allowing log density loss $O((\log(2M))^r)$ for $0<r\le3/10$ and $2r<\epsilon$.
+
+[Power density](pinned-604-additive-sets/power-density.md) studies the rectangle problem for $K=N/n$ with $\log K$ large and at most $c\log N$. If additive energy is at most $n^3 K^{-\epsilon}$, the proposed sum is $\gg_\epsilon n^2\sqrt{\log K/\log(2n)}$. The note gives additional geometric criteria and a quantitative inverse statement.
+
+[Order entropy](pinned-604-additive-sets/order-entropy.md) gives a bound based on the number of prime ideal factors in the denominator of a random rotation within a pinned circle, without a bound on their norms. [Polynomial actions](pinned-604-additive-sets/one-sided-dynamics.md) proposes a linear number of distances per pin on average when one field embedding acts by a fixed polynomial over the algebraic numbers of degree at least two. Separately it bounds ordered isosceles triples by $O_F(n^2)$ on finite subsets of the preperiodic points of any fixed rational map $F$ of degree at least two.
+
+These are proposed proofs for independent review. **The sharp unrestricted bound in #604 remains open here.**
+
+Separate AI reviews of the cube root argument examined the moment counts, the conditional kernel bound, row pruning and the two different costs of the extra digits. The conclusion relies on the earlier rotation estimates, including the slow-pair argument in [All powers](pin-couplings/all-powers.md). The passage to arbitrary planar sets still lacks a way to recover usable arithmetic structure from many repeated pinned distances.
+
+To reproduce the 145 finite checks in this release, run the following from this directory with Python 3.10 or later. These compare the diagnostic outputs with the saved files. The asymptotic proofs and their dependencies require separate review.
+
+```sh
+python3 -I pinned-604-additive-sets/replay.py
+python3 -I pin-couplings/replay.py
+python3 -I pin-depth/replay-depth.py
+```
+
 ## Erdős 604 · A quantitative estimate for unrestricted planar pins · 28 December 2026
 
 [Quantitative pins](pinned-604-additive-sets/quantitative-pins.md) proposes an explicit rate for **every** planar set of $n$ distinct sites. Choose $(x,y)$ uniformly among ordered distinct pairs and write $k(x,y)$ for the number of sites on the circle at $x$ through $y$, counting $y$. For $L=\log(2n)$ and absolute $C,c>0$ the proposed tail is

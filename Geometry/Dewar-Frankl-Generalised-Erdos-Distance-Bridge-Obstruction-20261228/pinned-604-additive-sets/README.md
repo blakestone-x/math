@@ -13,6 +13,23 @@ $$
 
 The doubling bound $K$ is fixed. There is no fixed choice of generators, lattice, field, side lengths or angles. The argument permits these to change with $n$. In particular it goes beyond the [companion result for dense subsets of fixed progressions](../beyond-bridgeless/boxes.tex). Constants may deteriorate as $K$ grows. **The unrestricted pin and graph conjectures remain open in this work.**
 
+## Sparser arithmetic rectangles and periodic patterns · 28 December 2026
+
+[The cube root range](../pin-couplings/cube-root.md) proposes the sharp sum $\sum_{x\in P}D_x(P)\gg_{A,\gamma} n^2/\sqrt{\log(2n)}$ in any planar arithmetic rectangle of volume $N$ with arbitrary independent steps. For $n\ge2$ sites and $L=\log(2N)$ the proposed density condition is
+$$
+                n/N\ge\exp\!\left(-A\big(L(\log L)^\gamma\big)^{1/3}\right)
+                        \qquad (A>0,\ 0\le\gamma<2).
+$$
+The [sieve](../pin-couplings/spread-sieve.md) groups targets by their two index residues at exceptional primes. [Longer lifts](../pin-couplings/long-lifts.md) chooses digit depths by observing how frequently two sites agree. To reach the cube root range, the proof refines larger primes less often and bounds the test weights on small sets of labels.
+
+[Periodic patterns](../pin-couplings/mask-lifts.md) treats any nonempty residue pattern of period $Q\le m^{1-\epsilon}$ in $[m]^2$ for fixed $\epsilon>0$. The same conclusion is proposed at density $\exp(-A(\log(2m))^{1/8})$ **inside the pattern**, with dependence also on $\epsilon$. The argument controls the source distribution on a whole list of prime powers selected by the targets. [Many squares](shared-lifts.md) treats up to $M^{1-\kappa}$ squares of side count $M$ with origins on a line of fixed direction and integer spacings of log size $O((\log(2M))^{1-\epsilon})$, allowing log density loss $O((\log(2M))^r)$ for $0<r\le3/10$ and $2r<\epsilon$.
+
+[Power density](power-density.md) studies the rectangle problem for $K=N/n$ with $\log K$ large and at most $c\log N$. If additive energy is at most $n^3 K^{-\epsilon}$, the proposed sum is $\gg_\epsilon n^2\sqrt{\log K/\log(2n)}$. The note gives additional geometric criteria and a quantitative inverse statement.
+
+[Order entropy](order-entropy.md) gives a bound based on the number of prime ideal factors in the denominator of a random rotation within a pinned circle, without a bound on their norms. [Polynomial actions](one-sided-dynamics.md) proposes a linear number of distances per pin on average when one field embedding acts by a fixed polynomial over the algebraic numbers of degree at least two. Separately it bounds ordered isosceles triples by $O_F(n^2)$ on finite subsets of the preperiodic points of any fixed rational map $F$ of degree at least two.
+
+These are proposed proofs for independent review. **The sharp unrestricted bound in #604 remains open here.**
+
 ## A quantitative estimate for unrestricted planar pins · 28 December 2026
 
 [Quantitative pins](quantitative-pins.md) proposes an explicit rate for **every** planar set of $n$ distinct sites. Choose $(x,y)$ uniformly among ordered distinct pairs and write $k(x,y)$ for the number of sites on the circle at $x$ through $y$, counting $y$. For $L=\log(2n)$ and absolute $C,c>0$ the proposed tail is
@@ -277,7 +294,7 @@ A failure of the sharp support bound for **all injective hinges** would imply th
 
 Three internal mathematical reviews of the bounded-doubling argument and its dependencies found no fatal gap. Separate reviews covered the hinge estimates, the operator decomposition, the extension arguments and the original localization proof. The working drafts include later refinements. None of this is external peer review or formal verification. We do not assert priority.
 
-Use Python 3.10 or later with assertions enabled and no third-party modules. Run `python3 -B replay.py` in this directory to compare all eighty-five scripts with their saved outputs, or run the commands individually.
+Use Python 3.10 or later with assertions enabled and no third-party modules. Run `python3 -B replay.py` in this directory to compare all eighty-nine scripts with their saved outputs, or run the commands individually.
 
 | Command | Saved output | Diagnostic |
 |---|---|---|
@@ -288,6 +305,10 @@ Use Python 3.10 or later with assertions enabled and no third-party modules. Run
 | `python3 check_consecutive_heights.py` | [consecutive-heights-results.txt](consecutive-heights-results.txt) | Multipliers around cycles, linear systems and repeated chords |
 | `python3 check_sparse_tangents.py` | [sparse-tangents-results.txt](sparse-tangents-results.txt) | Erased anchors, repeated directions and Jacobian certificates |
 | `python3 check_branching_shifts.py` | [branching-shifts-results.txt](branching-shifts-results.txt) | Defects at split primes and incompatible translations |
+| `python3 check_shared_lifts.py` | [shared-lifts-results.txt](shared-lifts-results.txt) | Different integer spacings, split orders and lift digits |
+| `python3 check_power_density.py` | [power-density-results.txt](power-density-results.txt) | Large residue observations, centered powers and order allocations |
+| `python3 check_order_entropy.py` | [order-entropy-results.txt](order-entropy-results.txt) | Conditional entropy, capacities and finite cuts |
+| `python3 check_one_sided_dynamics.py` | [one-sided-dynamics-results.txt](one-sided-dynamics-results.txt) | Sign changes, multiplicities and equal-length triples |
 | `python3 check_quantitative_pins.py` | [quantitative-pins-results.txt](quantitative-pins-results.txt) | Extremal weights, subset thinning, nested fractions, variance and limiting maps |
 | `python3 check_lift_surfaces.py` | [lift-surfaces-results.txt](lift-surfaces-results.txt) | Surface dependence, exceptional circles, row packing and resultants |
 | `python3 check_shared_orders.py` | [shared-orders-results.txt](shared-orders-results.txt) | Displacement orders before tiling and shared prime allocations |
