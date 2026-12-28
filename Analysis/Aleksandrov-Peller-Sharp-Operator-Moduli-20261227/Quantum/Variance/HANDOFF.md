@@ -75,6 +75,18 @@ Run `python3 -B transport.py` for the six- and eight-component examples. In [tra
 
 **Next mathematical operation.** The lift from the ordered relative kernel $(x+y)^3$ gives exactly $t_\mu$. Its evaluation against $w^4$ vanishes. Changing the lift cannot help. Test the degree-ten analogue by computing the component in $H^2(C^+;F_6)$ of the degree-eight obstruction described at the end of the [review](reviews/pr-tate.md), where $F_6$ is the degree-six ordered relative direct image. Fiberwise calculations miss this component. Try the projection of the ordered fiber to the first projective factor, with its exceptional locus over the threefold of rank drop, and the second projection exchanged by swap. A second concrete question is whether actual monodromy preserves a quadratic refinement on $N$ with its own symplectic form. The eight-component example cannot do so. Its first three distinct labels $Du_i$ have sum zero and pair to zero, whereas preservation under each nontrivial transvection would require value one on all three. Existence in the matrix family and sufficiency of this additional constraint both remain open.
 
+### Linking criterion
+
+**28 December 2026.** [Theorem 36](link.tex) settles the sufficiency question about quadratic refinements in the negative for abstract data. In its six-component example there is only one norm label and even the full mod-two image on $H$ is abelian. The [check](link_check.py) compares the formula with the group equations for all 64 fixed representatives in each of two eight-dimensional models. They give respectively 32 and zero failures. The [independent proof](reviews/pr-link.md) also gives the version before the integral simplification.
+
+When the actions on $N$ commute, take one representative $v_i$ per discriminant component, $n_i=Dv_i$, and $b_{ij}=\langle v_i,v_j\rangle$. With mod-two linking numbers $l_{ij}$ in the filled base (index zero for the pole), compute
+$$
+r_i=\sum_{j\ne i}l_{ij} b_{ij} v_j
+$$
+for compact $i$. Longitude commutation gives $Dr_i=0$. The obstruction for $t_\lambda$ is the vector of $\lambda([r_i])$ modulo the image of $y\mapsto(l_{i0} B(y,n_i))_i$. The vector for $\mu$ must lie in that image by the ordered relative extension. A proper strand can contribute to the sum but gives no row. The abelian hypothesis requires orthogonality for **all based** meridian labels. Checking an arbitrary list of just one per component need not establish it.
+
+**Next operation in this case.** Choose a compact component unlinked modulo two with the pole. Track the marked vanishing sphere along a longitude and compute the transfer of $r_i$ in the unordered fiber. Its $wb$ coefficient must vanish. Determine whether its $w^5$ coefficient can survive using the actual degeneration of the two projections. With odd pole linking use linear combinations of rows that annihilate the pole term. A path with no compact components and abelian action on $N$ already passes, even if the map from the end group is far from surjective. None of these reductions removes the separate compact mixed-state problem.
+
 For four tests ($D=5$) at rank three the conjectural dimension is eleven. Study
 $$
 F=\{(P,x):P\text{ a two-code},\ x\text{ a line in }(\mathcal VP)^\perp\}.

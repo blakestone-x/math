@@ -20,6 +20,8 @@ For rank three the [cyclic argument](Variance/cyclic.tex) with [affine persisten
 
 **28 December 2026** · [An exact test for endpoint transport](Variance/dual.tex). For four observables on eleven levels, the remaining discrepancy along a generic path is one coordinate on a [four-dimensional quotient](Variance/tate.tex). Given the monodromy and that coordinate, agreement is equivalent to solvability of linear equations modulo two. Eight linked circles obstruct this test for abstract integral data. Whether actual matrices can do so remains open. [Paper](Variance/paper.pdf#page=48) · [Solver](Variance/transport.py) · [Review](Variance/reviews/pr-tate.md) · [Handoff](Variance/HANDOFF.md#exact-transport-test)
 
+**28 December 2026** · [When linking numbers suffice](Variance/link.tex). For commuting actions on the smaller space the endpoint test reduces to one equation per compact component. A single common label still permits failure in an abstract example with two compatible quadratic refinements. [Independent proof](Variance/reviews/pr-link.md) · [Exact checks](Variance/link_check.py) · [Remaining geometric question](Variance/HANDOFF.md#linking-criterion)
+
 The [scalar compression manuscript](Variance/paper.pdf) now includes a sharp [one-coordinate extension theorem](Variance/tensor.tex) for repeated, possibly noncommuting blocks in every rank, with arbitrary couplings. The general Weaver conjecture remains open.
 
 ## What the two papers ask
