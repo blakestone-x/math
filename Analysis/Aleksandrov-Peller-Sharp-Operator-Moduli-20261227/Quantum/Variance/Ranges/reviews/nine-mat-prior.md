@@ -1,0 +1,11 @@
+# Compression by contractions for nullity at least d
+
+The direct proof in degree.tex checks out over all three fields. Generic perturbation to rank $n-d$ is taken inside the rank bound. With disjoint kernels, $U^* A$ is surjective and $A V$ injective. The two determinant conditions on $Q$ therefore hold on a common dense open set. Rescale the bases independently, taking care that $U$ occurs on the left as $U^*$. The only quadratic term is $Z U^* A V W$, since $A U=V^*A=0$ and $Z^*=Z$. The identity $I+W M=(I+ZM)^{-1}$ is valid also for noncommuting $Z,M$. Injectivity of $[U,V]$ turns blowup of either coefficient into blowup of $T$. The cutoffs place the single affine zero in the bounded domain, while the singular-$Z$ face has a common negative direction and the other faces have positive trace. There is no limiting argument across a pole.
+
+The theorem says equivalently that the spatial $d$-matricial range is closed under all contractive congruences, or that adjoining an arbitrary zero direct summand does not enlarge that range. Indeed every contraction factors as a frame times a square contraction, and every contraction is the top part of a frame with $d$ added rows. A projection of rank $n-d+1$ excludes an improved universal rank test.
+
+## Literature check
+
+The closest confirmed source was [Lau, Li, Poon and Sze, JFA 2018, Theorem 2.3](https://arxiv.org/abs/1710.09555). It uses a high-rank scalar compression to obtain a star center in a joint matricial range. For two Hermitian parts and ordinary $d$-column compressions its scalar rank condition is $4d$. Their [real and congruence paper](https://doi.org/10.1007/s43036-019-00009-w) considers real spatial compressions and complex transpose congruence. Neither of the checked texts gave the contraction-image equality from a kernel of dimension $d$. Several other papers under “matricial ranges” concern images under completely positive maps, a different definition from the single-frame compression considered here.
+
+Targeted searches of arXiv, OpenAlex and Crossref for rank, nullity, star-shapedness, direct sums, compressions, contractions and spatial matricial ranges produced no identical statement. Some arXiv calls timed out and some OpenAlex searches returned 429, so this is a preliminary comparison only. Full text of both Lau et al. papers was checked locally.

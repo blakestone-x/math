@@ -1,0 +1,7 @@
+# Audit of the cyclic four-point obstruction
+
+I checked the all-strict version with cyclic shifts of \(A=(8,-7,0,0)\), \(B=(6,-1,-3,-1)\), and \(T=(15,-6,-6,-1)/2\). The shifts are to the right and the coordinates sum to one. Exact computations in `pr-c4.py` confirm both representations of \(p\), the four positive weights in the tetrahedron, the determinant \(85\) with rows \(A_0,B_0,B_1,A_1\), and determinant \(932\) for the tetrahedron. The rows of values of \(L=(56,64,61,89)\) are \((0,85,-135,320),(0,0,45,225),(1/2,2,-19/2,277)\). For \(H=-x_0\), the strict positivity on the remaining coordinates holds after eliminating the negative tetrahedron coordinates.
+
+At a code near \(p\), take a unit vector killing \(A_2\) and every \(T_2\). Its norm off the triangle is \(O(\sqrt{L(y)})\) and its three triangle weights stay bounded below. A second unit vector, orthogonal to it and vanishing on every \(T_0\), is controlled on the triangle by \(O(\sqrt{L(y)})\) times its norm on the remaining coordinates outside the circuit. This follows from the displayed determinant and mixed equations. Then the positive lower bound for \(H\) outside the circuit forces \(H(y)\ge0\) locally. Four cyclic shifts impose incompatible constraints on a star center. The disjoint supports give the regularity argument in `pr-star.tex`.
+
+The extension in `eight.tex` eliminates the extra tetrahedra, replacing them with larger triangle spaces and obtaining dimension \(8d-8\). Its endpoint codes need a different perturbation argument.

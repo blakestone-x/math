@@ -99,5 +99,10 @@ def six_level():
 
 
 if __name__ == "__main__":
+    from runpy import run_path
+    from pathlib import Path
+    run_path(str(Path(__file__).with_name("eight_check.py")))
+    run_path(str(Path(__file__).with_name("high_check.py")), run_name="__main__")
+    run_path(str(Path(__file__).with_name("matrix_check.py")), run_name="__main__")
     isometric_examples()
     six_level()
