@@ -1,5 +1,11 @@
 # Research highlights — 28 December 2026
 
+## Exact dyadic distance-order realization in Lean and global CPWL finite algorithm · 28 December
+
+**[Adaptive signed ranks and actual rational line realization verified in Lean](Geometry/Maldonado-Distance-Orders-Adaptive-Rank-Balancing-20261228/Lean-Adaptive-Ranks/README.md)** · 60 declarations/120 reports independently replayed; dyadic even subdivisions including arbitrary finite branch graph, exact edge-order gaps. Final extremal asymptotic remains prose.
+
+**[Finite global Pareto-minimum convex decomposition of CPWL maps](Optimization/Brandenburg-Grillo-Hertrich-CPWL-Global-Minimal-Decomposition-20261228/README.md)** · Resolves explicit source/OWR finite-procedure gap for exact algebraic descriptions by finite search bounds and real QE, two cold audits. Polynomial piece-count and efficiency open; classical methods credited.
+
 ## Complete SHK regularization criterion, multipacking and manuscript release · 28 December
 
 **[Uniform SHK sharp regularization iff volume noncollapse](Analysis/Laschos-SHK-Uniform-Energy-Collapsing-Convex-Domain-20261228/Noncollapse-Exact-Criterion.md)** · Complete geometric condition and matching Θ exponent for all source powers, collapse forces c/t uniform lower at every small t. Three cold checks; no PDE or uniform collapse upper claim.
