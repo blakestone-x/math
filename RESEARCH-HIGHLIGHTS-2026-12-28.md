@@ -22,6 +22,8 @@ Selected high-value work, ranked by mathematical scope and the strength of the e
 
 **[Exact projective clustering in non-Euclidean norms](Computational-Geometry/Bentert-Fomin-Exact-Projective-Clustering-Polyhedral-and-Lp-Norms-20261228/README.md)** · Rational polyhedral norms all flat dimensions, rational ℓp hyperplanes, integer-p point losses with compatible exponents. Exact XP and algebraic witness via common denominator catalogue, dual audits. No general arbitrary nonpolyhedral claim.
 
+**[Growing random graphs: sharp simultaneous barely-supercritical rate](Probability/Jorritsma-Maillard-Morters-GrowingGraph-Sharp-BarelySupercritical-Rate-20261228/README.md)** · κ_n log(n/|L_n|)→π/2 throughout the strict above-window regime, full Remark2.11 susceptibility divergence, exact exponent part of Conj2.6; multiplicative constant and boundary open. Dual audits. [31 actual coherent Cesàro Lean declarations](Mathematical-Physics/Qing-Chen-Zhang-FreeFermion-MobilityEdge-CutSpectralMass-and-Generic-GAA-Volume-Law-20261228/ResonantOrbit-Lean/README.md) extend the resonant quantum finite core (full physical/entropy bridges prose).
+
 ## Top mathematical results
 
 | Rank | Result | What is new in this packet | Evidence and limits |
