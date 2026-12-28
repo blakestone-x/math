@@ -1,0 +1,7 @@
+# Sharpness of linear dependence on original fatness
+
+Two independent mathematical audits passed. Same research program, not a new named result. For every fixed d≥2 and 0<ε≤1 let K_ε={(s,z)∈R×R^(d−1):0≤s≤1,||z||≤ε s}. Its fatness is comparable to ε: ball centered (1/2,0) radius ε/4 lies inside, since any ball point s≥1/2−ε/4≥1/4 and ||z||≤ε/4≤εs, s≤3/4. Circumradius≤√(1+ε²)≤√2 by centering at apex0, so ρ(K_ε)≥ε/(4√2). On the other hand inradius≤ε because projection to any transverse line has width≤2ε, and circumradius≥1/2 due axial segment, hence ρ(K_ε)≤2ε.
+
+For any finite partition of K_ε into compact convex full-dimensional pieces, at least one piece C contains the apex0. If its largest inscribed ball has center (s,z) and radius r, then the containing cone side plane ν·u−εt=0 for any unit transverse ν implies r≤(εs−ν·z)/√(1+ε²); choose ν parallel z or arbitrary if z=0. Therefore r≤ε s≤ε||(s,z)||. Since both center and apex belong to C, R(C)≥||(s,z)||/2. The center cannot be apex as r>0, hence ρ(C)≤2ε≤8√2 ρ(K_ε). This holds for any piece count, any finite compact convex partition, whether equal volumes or not, and any cut method. Thus uniform guarantee linear in initial fatness in the all-d theorem has optimal order as ρ→0, up to dimension constants; no dimension-constant optimality claimed. Direct proof, classical cone geometry.
+
+[Prior joint audit](Audit-Prior.md) · [Hypercube independent cone audit](Audit-Cone-Hypercube.md).

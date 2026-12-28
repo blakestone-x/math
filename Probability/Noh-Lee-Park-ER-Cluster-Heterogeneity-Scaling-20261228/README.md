@@ -102,3 +102,5 @@ The heterogeneity window n^−1/5 is wider than usual largest component critical
 
 
 [Hypercube audit](Audit-Hypercube.md) · [Formal lane audit](Audit-Formal.md). The original lattice scaling exponents and logarithmic tail shape are prior, not asserted new; rigorous ER exact scaling function and constants distinguish this packet.
+
+[Actual finite Bernoulli ER component proof in Lean](ERFiniteOverlap-Lean/README.md): 101 checked declarations, root independent module+importer 202 standard-only or fewer axiom reports, no warnings/admissions. Includes normalized finite edge-set probability, connected component cylinders, ordered disjoint vertex choices, overlap correction and exact first/second factorial moments using the explicit tree-catalog count premise. Cayley enumeration and moving asymptotics remain audited prose.
