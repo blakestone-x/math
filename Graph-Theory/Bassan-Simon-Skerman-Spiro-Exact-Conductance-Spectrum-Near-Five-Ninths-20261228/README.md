@@ -2,7 +2,7 @@
 
 Internally audited theorem, 28 December 2026. Two independent cold audits and director reconstruction completed; current exact-source and prior checks completed, external priority provisional. A sharpened answer to the infinite sporadic part of Bassan–Simon–Skerman–Spiro Question 1.1, not a characterization of every small-graph sporadic value or a new proof of their existing stability theorem. Uses that theorem as central prior. Also not the already solved Q1.7 high-gap exclusion.
 
-[Four-page manuscript (PDF)](Conductance.pdf) · [LaTeX source](Conductance.tex)
+[Four-page manuscript (PDF)](Conductance.pdf) · [LaTeX source](Conductance.tex) · [47 Lean-checked finite core results](Lean/README.md)
 
 ## 1. Source, statements and scope
 
