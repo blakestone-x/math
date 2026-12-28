@@ -157,3 +157,7 @@ The new result is a sharp critical-window point process including a shared-seed 
 
 
 [Audit 1](Audit-Energy.md) · [Audit 2](Audit-Hypercube.md). No first power threshold or adjacent-root common descendant claim.
+
+## Random-outdegree extension
+- [IID outdegree / exact LlogL phase](Random-Outdegree-LlogL.md): complete usual-scale branching/extinction and descendant laws, earliest Cox process in the finite-log regime; proof handles infinite variance. Classical branching martingale and fixed-d prior credited. [Audit 1](Audit-Random-Outdegree-Prior.md) · [Audit 2](Audit-Random-Outdegree-Geometry.md).
+- [Every finite mean: exact corrected Seneta–Heyde descendant and first-missing scales](All-Finite-Mean-Seneta-Heyde.md): restores nondegenerate survival law when the usual branching martingale vanishes; distinct truncated-drift slowly varying earliest normalization and marked Cox process. Classical Kurtz CT ODE norming and Seneta–Heyde prior credited; new claim is the DAG transfer, no expectation/UI claim for new heavy-tail normalization. [Audit 1](Audit-Seneta-Heyde-Prior.md) · [Audit 2](Audit-Seneta-Heyde-Hypercube.md). No additional first fixed-degree named solve.

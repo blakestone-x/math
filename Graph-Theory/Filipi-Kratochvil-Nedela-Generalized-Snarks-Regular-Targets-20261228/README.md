@@ -104,3 +104,6 @@ Exact complete result for simple regular target all d≥3 (plus elementary d≤2
 
 
 [One-sided neighborhood entropy](One-Sided-Neighborhood-Entropy.md): extends the exact strength/cover equivalence to unequal complete bipartite targets and wider degree-separated recoverable-neighborhood bipartite targets. The entropy gap arises from a forced parallel port and reciprocal neighbor-degree weights; polynomial witness for fixed target. [Audit 1](Audit-OneSided-Energy.md) · [Audit 2](Audit-OneSided-Prior.md). Low-degree and unrestricted semiregular cases explicitly scoped.
+
+- [Stable degree-refinement blocks](Stable-Degree-Refinement-Blocks.md): exact strength/cover classification for the stated families of regular and recoverable biregular blocks; same-sheet lift composition, specific semi-edge restrictions. [Two independent audits](Audit-Stable-Refinement-Prior.md) and [second](Audit-Stable-Marked-Energy.md).
+- [Marked-cycle bipartite branch kernels](Marked-Cycle-Branch-Kernel.md): all fully subdivided bipartite kernels and more generally C4-free unsubdivided edge subgraphs, including arbitrary simple bipartite min-degree≥3 of girth≥6, with allowed tree fringe. Decomposition and odd/C4 witness, not all irregular targets. [Audit 1](Audit-Marked-Geometry.md) · [Audit 2](Audit-Stable-Marked-Energy.md).
