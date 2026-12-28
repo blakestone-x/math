@@ -1,0 +1,27 @@
+# Independent cold mathematical audit — complete Jordan sign-set test
+
+Verdict PASS exact 20,207-byte Sa-Ribeiro-Prosen-Bernard-GeneralRealMarkovSymmetries-Exact-AllMatrices-Intrinsic-Jordan-SignSet-Criterion-AllIndividualAndCompatibleTriple-PrimitiveQuotient-Companion-20261229.md. No authorship overlap; independently audited its eight-state antecedent earlier. No substantive mathematical blocker. Historical priority of simultaneous sign conditions remains provisional; all individual canonical classifications have direct prior.
+
+## Algebraic equivalence
+
+For inverse R_+ form H and S, derive HS=R_-^{-T}, hence (HS)^T=f HS. From H^T=eH obtain S^T H=ef HS and S^T H S=efs H. Conversely given H,S with these relations, R_-=(HS)^-T=f S^-1 H^-1; R_-R_+^-T=ef S^-1=efs S. Skew-adjointness A^T HS=−HS A follows from A^T H=HA and AS=−SA. Thus R_-=f(HS)^-1 conjugates A^T to −A, transpose signs and exact Eq13 multiplier valid. Source itself permits arbitrary real GL; prior audit of actual §2, Table1, §6 applies here.
+
+## Primitive quotient necessity
+
+For nilpotent N, K_k/(K_{k−1}+NK_{k+1}) has one dimension per size-exact-k chain, verified chainwise. Both quotient relations vanish for B(u,N^{k−1}v) since B moves N to δN. Radical proof correct: if u annihilates K_k, N^{k−1}u lies in its B-annihilator im N^k; write N^{k−1}u=N^k w, then w∈K_{k+1} and u−Nw∈K_{k−1}. Thus form sign eδ^{k−1}, perfect. For selfadjoint nilpotent and S anticommuting, descend S through both K and NK and get sign χ=efs(−1)^{k−1} exactly.
+
+Selfadjoint A's generalized eigenspaces are mutually orthogonal in complex bilinear extension (not Hermitian), spectral polynomial projection selfadjoint; skew form restriction forces even each m_{λ,k}. Skew-adjoint A pairs exactly E_λ and E_−λ perfectly, matching each Jordan size; at zero skew-adjoint primitive sign f(−1)^{k−1}. S alone gives sign pairing sizes, zero real quotient S²=−I forces even dimensions; pure-imaginary quotient C S is antilinear, anticommutes with N_λ since barλ=−λ, and squares to sI. Determinant modulus argument gives even complex m for s negative. No spurious evenness on non-imaginary quartets.
+
+Real zero primitive test checked independently: involution with χ=−1 pairs its two isotropic eigenspaces perfectly so equal dimensions; S²=−I gives even m for either χ. In skew form e=− and S²=−I, χ=−, complex eigenspaces ±i are mutually orthogonal (product eigenvalues +1, multiplier −1), each nondegenerate alternating, so dimension m/2 even. This proves factor four necessity, not just determinant parity. Other cases no hidden restriction by explicit constructions.
+
+## Sufficiency
+
+With nilpotent superdiagonal N, reversal E and alternating D, N^T E=EN, DN=−ND, D^T E D=(−1)^{k−1}E, E D has transpose sign (−1)^{k−1} and is skew-adjoint form. On ordinary paired λ,−λ, H diagonal blocks proportional by χ, S maps with D and sD; verify S²=sI and H isometry multiplier κ=efs. Conjugate quartet copied coefficients. For pure imaginary, choose w=1 or i with bar w/w=χ; H conjugate diagonal forms, S uses D⊗T real identical maps in both directions. T=I or J sums with T^TFT=F, T²=s. Reality and isometry exactly correct, no additional constraint for either f.
+
+Zero primitive sufficiency: four choices (s,χ): (+,+) T=I; (+,−) T=diag(I,−I), F offdiagonal blocks I,eI; (−,+) T=J⊗I, F=I or T; (−,−) T=J⊗I, F=Z⊗I or Z⊗J_r with r even required only for e=−. All F nondegenerate of sign e and satisfy T^TFT=χF, including 4-divisible alternating anti-isometry. Tensor E⊗F, D⊗T gives desired κ and all chain relations. Construction descends to real matrices in conjugate Jordan chain basis by conjugation consistency.
+
+Individual R_- uses G=ED and pairing λ,−λ offdiagonal H blocks wG and f(wG)^T in purely imaginary case; w choice makes conjugate pair blocks consistent, all skew-adjoint and perfect. Individual R+ and S constructions are special cases of same elementary chain algebra. Nilpotent counterexample J1(0)⊕J2(0) has no triple despite each structure separately; all zero-size odd, e=s=+ only then χ opposite for the two sizes. Minor clarification optional: a shifted Markov A with spectrum {0} forces shift zero because L has eigenvalue 0; then trL=0 forces no offdiag rates. Thus the illustrative nontrivial nilpotent A is not Markov, as already stated.
+
+## Direct primary prior
+
+Joven–Paras 2019 direct PDF https://mathsociety.ph/matimyas/images/vol42/JovenMatimyas2.pdf Thm3.1 p24–25 is precisely individual S²=−I criterion (Jordan pairing plus even pure-imaginary and zero sizes). Lancaster–Rodman 2005 direct article https://www.sciencedirect.com/science/article/pii/S0024379505001874 DOI10.1016/j.laa.2005.03.035 confirms canonical self/skew-adjoint regular skew/symmetric forms; Taussky–Zassenhaus classical transpose theorem already direct. Candidate explicitly credits all, also cites neighboring doubly structured matrix work. No claim of novelty of single-form tests or full fixed-structure canonical classification. Source-specific complete normalized real GL compatibility test is mathematically correct and provides a replacement invariant of sets of admissible signs, not a realization theorem for arbitrary Jordan types by Markov generators. No repo edits.
