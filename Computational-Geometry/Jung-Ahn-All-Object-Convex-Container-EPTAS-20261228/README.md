@@ -57,3 +57,7 @@ No repo changes.
 ## Translation-only coreset
 
 [Whole-object Farkas circuit coreset](Translation-Object-Coreset.md) retains O_d(ε^{-(d²−1)}) input objects while approximating the optimal volume/mean width; the directional offset algorithm improves the dependence on ε. Two independent mathematical audits per proof; prior convex translation perimeter allows a direct discretized LP for mean width, not claimed as first generic approximation. See [prior audit](Audit-Both-Prior.md).
+
+## Optimal-order translation mean-width coreset
+
+[Further audited theorem](Optimal-Mean-Width-Coreset.md): second-order bounded-variation midpoint quadrature and sparse LP duality yield a whole-object coreset of size O_d(ε^{-(d−1)/2}), and rational line-segment examples give the matching worst-case lower order. The mean-width translation approximation is fully polynomial; prior convexity and classical inscribed-polytope approximation are explicitly credited. [Prior audit](Audit-Optimal-Mean-Width-Prior.md) and [independent audit](Audit-Optimal-Mean-Width-Formal.md). No volume or rigid-motion coreset improvement.
