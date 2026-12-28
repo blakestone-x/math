@@ -86,3 +86,8 @@ Priority follow-up: direct Diderot and Luminary exact and author/topic queries f
 ## Arbitrary real power mixtures
 
    [Every Borel nonnegative real exponent law except pure zero](Probability/Pekoz-Rollin-Ross-Polya-Urn-PowerBias-Fixed-Points-20261228/All-Borel-Real-Exponent-Mixtures.md): exact existence, scale uniqueness, all moments and weak normalized continuity, including collapse to δ₀ with higher moments escaping as exponents tend to zero. Two cold audits; earlier single-exponent generalized gamma result credited. Abstract extension, not an actual noninteger urn model.
+
+
+## Conjectural Example 3.10
+
+   [Complete phase answer to Conjectural Example 3.10](Probability/Pekoz-Rollin-Ross-Polya-Urn-PowerBias-Fixed-Points-20261228/Conjectural-Example-3-10-Exact-Phase.md): exact unscaled Beta(w,r+1) for r=wβ<1, original scale collapses at r=1 with exact log correction, and positive but unbounded limit for r>1 (scaled Beta false) with quantified lower tail. Two cold audits; no full finite-mean limiting law claim.
