@@ -64,6 +64,8 @@ Can one extra pixel per car length change the odds of recognizing the last car? 
 
 **[Classical resonance measures: exact midpoint Gibbs law](Mathematical-Physics/Lorenz-MoseritzSchmidt-Ketzmerick-Markov-LeftRight-Midpoint-Equilibrium-20261228/README.md)** · Primitive Markov shift, normalized left/right geometric mean yields equilibrium at midpoint pressure tilt even for mutually singular conditionals. Exact Hellinger exponent and prefactor. Prior CAKB interpolation credited; not actual quantum or optimized Ulam family. Dual audits.
 
+**[Exact projective clustering in non-Euclidean norms](Computational-Geometry/Bentert-Fomin-Exact-Projective-Clustering-Polyhedral-and-Lp-Norms-20261228/README.md)** · Rational polyhedral norms all flat dimensions, rational ℓp hyperplanes, integer-p point losses with compatible exponents. Exact XP and algebraic witness via common denominator catalogue, dual audits. No general arbitrary nonpolyhedral claim.
+
 ## Start here: selected audited discoveries · 27–28 December 2026
 
 A ranked guide to high-value results across the program. **Lean-checked** means the indicated theorem or component passed the recorded kernel/compiler check. **Internally audited** means independent mathematical reconstruction and source comparison, not external peer review or a claim to worldwide priority. Existing research proposals and conditional results remain separately labeled below.
