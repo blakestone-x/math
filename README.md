@@ -20,6 +20,9 @@
 ## Actual Lean verification of the strongest Q073 fair maximum matching reduction · 28 December
 
 **[Original 3-CNF ↔ fair maximum matching on the literal constructed graph](Game-Theory/Benedek-Weakly-Close-Matching-Width-Two-Two-Weights-20261228/Lean-Q073-Literal-Graph/README.md)** · 227 declarations/454 axiom reports, fresh independent pinned nine-module build. Exact countries of size two, fixed weights 48/54, tolerance six, efficient target, all maxima perfect, actual simple bipartite graph degree≤3 and component size≤16. Full finite mathematical reduction; complexity inference and planar drawing remain prose. No clinical claim.
+## Talagrand-style creating convexity for a broad non-Gaussian family · 28 December
+
+**[All centered subgaussian Gaussian convolutions, including nonmixable asymmetric shifts](Probability/Johnston-McSwiggen-GaussianConvolution-CreatingConvexity-20261228/README.md)** · Dimension-independent finite sum decomposition and actual creation of a large symmetric convex body from distinct high-product-mass Borel sets. Compensation network exports each shift to other Gaussian rows, cancels it exactly while preserving every product marginal. For mixable shifts r=3/4 refinement; HST Gaussian theorem and classical comparison credited. Two cold audits and director reconstruction; sufficient family, not complete classification.
 
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 

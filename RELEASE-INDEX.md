@@ -1,6 +1,10 @@
 # Chronological release index
 **[Lafond follow-up: optimal algorithms for fixed full arity and sharp random tree density](Graph-Algorithms/Lafond-Many-Binary-Trees-Optimal-Incompatibility-20261228/README.md)** · Exact deterministic O_q(nk+d) for all same-common-arity full rooted and corresponding unrooted trees, not mixed arities. The separate expected-density question has exact leading (n/2)(log₂n)^2 edges and L¹ error O(n log n) for the source's fair recursive split model; arbitrary fixed biased probabilities give entropy coefficient 1/(2H(p)H(q)). Two cold audits and director review per theorem, source and classical prior credited.
 
+## Talagrand-style creating convexity for a broad non-Gaussian family · 28 December
+
+**[All centered subgaussian Gaussian convolutions, including nonmixable asymmetric shifts](Probability/Johnston-McSwiggen-GaussianConvolution-CreatingConvexity-20261228/README.md)** · Dimension-independent finite sum decomposition and actual creation of a large symmetric convex body from distinct high-product-mass Borel sets. Compensation network exports each shift to other Gaussian rows, cancels it exactly while preserving every product marginal. For mixable shifts r=3/4 refinement; HST Gaussian theorem and classical comparison credited. Two cold audits and director reconstruction; sufficient family, not complete classification.
+
 ## Actual Lean verification of the strongest Q073 fair maximum matching reduction · 28 December
 
 **[Original 3-CNF ↔ fair maximum matching on the literal constructed graph](Game-Theory/Benedek-Weakly-Close-Matching-Width-Two-Two-Weights-20261228/Lean-Q073-Literal-Graph/README.md)** · 227 declarations/454 axiom reports, fresh independent pinned nine-module build. Exact countries of size two, fixed weights 48/54, tolerance six, efficient target, all maxima perfect, actual simple bipartite graph degree≤3 and component size≤16. Full finite mathematical reduction; complexity inference and planar drawing remain prose. No clinical claim.
