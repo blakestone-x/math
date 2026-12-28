@@ -63,3 +63,6 @@ All sharpness facts concern exact characteristic polynomials, no simulations. As
 
 ## Scope
 Strong quantitative answer to Simons Problem3.4, with exact prior attribution to qualitative Jia–Stewart theorem and standard equal-dimensional Hermitian bounds. Do not call the qualitative question newly solved, do not claim 3.5 random Krylov or 3.6 Ritz distribution solved, no finite-precision convergence. Independent review checked projected frame geometry, Schur count with overlapping closed disks, conditioning normalization, all sharp examples especially r=0 and s=2, and direct prior. External review and priority remain provisional.
+
+
+[Separate two-step Gaussian Krylov theorem](Two-Step-Random-Krylov-Conditioning.md) addresses the remaining normal and polynomially-conditioned diagonalizable classes at k=2 in Problem 3.5. This is not a claim for all k or optimal pseudospectral exponent.
