@@ -1,5 +1,9 @@
 # Chronological release index
 
+## December 28 — Output-optimal SBWT Boolean operations
+
+**[Output-optimal exact Boolean operations on compact DNA k-mer sets](Computer-Science/Alanko-Depuydt-Marchet-Puglisi-Linear-SBWT-Union-20261228/All-Boolean-Operations.md)** · All Boolean selections f(0,0)=0 including intersection, difference and symmetric difference in O(n+M) time and words, n padded input and M padded output. New canonical dummy-prefix enumeration via classical static-tree union; dual cold audits and 526,464 exact independently replayed small tests. O(n) union is the special case M≤n.
+
 ## December 28 — Actual finite Wheeler Lean theorem
 
 **[Lean verifies the actual Wheeler finite theorem](Computer-Science/Alanko-PerezLopez-Wheeler-Kmer-Counting-Linear-States-20261228/Lean/README.md)** · 85 declarations, 170 standard-or-fewer axiom reports independently replayed: exact 3n−3 all-start states, true distinct k-mer cardinalities, matrix counts, endpoint filtering and integer recurrence. Algorithmic complexity remains prose.

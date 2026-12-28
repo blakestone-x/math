@@ -8,3 +8,6 @@ The new mechanism compares arbitrary two finite prefixes of infinite words gener
 
 
 **Reproducible small-instance reconstruction test:** `node check-union.js` independently returned `{ cases: 65808 }` on a fresh replay. The checker compares exact reconstruction to direct union for all ordered binary spectra up to k=3; it deliberately uses direct comparisons rather than testing an optimized functional LCE implementation.
+
+
+**[Full output-optimal Boolean companion](All-Boolean-Operations.md):** all f(0,0)=0 operations, including intersection, both differences and symmetric difference, O(n+M) deterministic time and words. M can exceed n due to new necessary dummy prefixes. Gabow–Tarjan static path union is prior; new distinct-prefix enumeration and radix order proof. [Director audit](Audit-Boolean-Director.md) · [Hypercube audit](Audit-Boolean-Hypercube.md). Separate exhaustive `node check-boolean.js` passed `{ cases: 526464 }` in independent fresh replay. Explicit string oracle tests canonical logic, not the imported optimal data structure implementation or benchmarks.

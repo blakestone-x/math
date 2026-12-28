@@ -84,6 +84,8 @@ Can one extra pixel per car length change the odds of recognizing the last car? 
 
 ## Start here: selected audited discoveries
 
+**[Output-optimal exact Boolean operations on compact DNA k-mer sets](Computer-Science/Alanko-Depuydt-Marchet-Puglisi-Linear-SBWT-Union-20261228/All-Boolean-Operations.md)** · All Boolean selections f(0,0)=0 including intersection, difference and symmetric difference in O(n+M) time and words, n padded input and M padded output. New canonical dummy-prefix enumeration via classical static-tree union; dual cold audits and 526,464 exact independently replayed small tests. O(n) union is the special case M≤n.
+
 **[Lean verifies the actual Wheeler finite theorem](Computer-Science/Alanko-PerezLopez-Wheeler-Kmer-Counting-Linear-States-20261228/Lean/README.md)** · 85 declarations, 170 standard-or-fewer axiom reports independently replayed: exact 3n−3 all-start states, true distinct k-mer cardinalities, matrix counts, endpoint filtering and integer recurrence. Algorithmic complexity remains prose.
 
 **[Polynomial-degree random Cayley walks: exact critical compound-Poisson mixing law](Probability/Zhu-Random-Cayley-Polynomial-Degree-Critical-Compound-Poisson-20261228/README.md)** · All finite groups, directed/symmetric, full quenched density law, entropy and uniform continuous-time TV profiles at bounded steps; abelian doubling and centralizer statistics give explicit group dependence, symmetric groups realize sharp lower extremes. Zhu v2 subpolynomial cutoff, existing polynomial no-cutoff and Roichman fixed-step threshold credited. Two cold audits; no cutoff-conjecture claim.
