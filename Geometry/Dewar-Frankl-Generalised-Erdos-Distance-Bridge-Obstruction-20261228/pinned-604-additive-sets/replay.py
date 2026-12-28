@@ -7,7 +7,8 @@ import sys
 
 
 BASE = Path(__file__).resolve().parent
-TOPICS = ("dyadic-sampler", "sampling-walk", "dilate-height", "rotation-spaces", "consecutive-heights",
+TOPICS = ("thin-steps", "middle-avoidance", "thin-grids", "radial-lists", "adaptive-digits", "digit-characters",
+          "dyadic-sampler", "sampling-walk", "dilate-height", "rotation-spaces", "consecutive-heights",
           "sparse-tangents", "branching-shifts",
           "private-rows", "incident-directions", "coordinate-seeds", "ratio-samples",
           "tangent-rank", "modal-orders", "unit-sieve", "chord-quotients",

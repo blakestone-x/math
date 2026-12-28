@@ -13,6 +13,23 @@ $$
 
 The doubling bound $K$ is fixed. There is no fixed choice of generators, lattice, field, side lengths or angles. The argument permits these to change with $n$. In particular it goes beyond the [companion result for dense subsets of fixed progressions](../beyond-bridgeless/boxes.tex). Constants may deteriorate as $K$ grows. **The unrestricted pin and graph conjectures remain open in this work.**
 
+## Thin affine grids and conditional rotations · 28 December 2026
+
+[Thin affine grids](thin-grids.md) addresses unions of $m$ affine images of $[M]^2$ with **arbitrary translations and invertible real step matrices**. For $n\ge2$ sites in the union put $\ell_1=\log(2n)$ and $\ell_{i+1}=\log(2\ell_i)$. For fixed $A\ge1$ and some $c_A>0$ the proposed implication is
+$$
+ n\ge m M^2(\log(2M))^{-A},\qquad \log m\le c_A\frac{\sqrt{\ell_1\ell_2}}{\ell_3^{1/4}}
+       \quad\Longrightarrow\quad \sum_xD_x\gg_A n^2/\sqrt{\log(2n)} .
+$$
+This matches the number of pieces in [Kernel averages](kernel-rectangles.md) while permitting inverse logarithmic density. For a common matrix or common split minima, $m\le M^{1-\epsilon}$ suffices with dependence also on fixed $\epsilon>0$. [Recovering steps](thin-steps.md) gives the initial height bound. [Middle avoidance](middle-avoidance.md) keeps a constant fraction of the sieve weight after accounting for simultaneous concentrations.
+
+[Thin masks](../pin-couplings/thin-masks.md) proposes the sharp pin sum for **any subset of relative density at least $(\log(2m))^{-A}$** of any nonempty periodic pattern on $[m]^2$, for any fixed $A>0$ and integer period $Q\le m^{1-\epsilon}$, $\epsilon>0$ fixed. It also treats translates of a square in the standard integral basis of a varying imaginary quadratic field under the stated height and size bounds. The proof controls the probability that both inputs concentrate on the same tuple of primes. [Checks](../pin-couplings/check_thin_masks.py) · [Output](../pin-couplings/thin-masks-results.txt)
+
+[Radial lines](radial-lists.md) gives new tests for arbitrary sets. Write $N=n^2/\sum_x D_x$ and draw a uniform ordered pair of distinct sites $x,y$. Choose $z$ on the circle centered at $x$ through $y$. To predict the rotation from $y-x$ to $z-x$ with fixed positive probability, even using lists depending on the pin and the bisector of $y,z$, the proposed lower bounds on list length are $\gg N^3$ for uniform $z$ and $\gg N^4$ for the next target in circular order. Diagonals count as misses.
+
+[Adaptive digits](adaptive-digits.md) and [characters on the digit groups](digit-characters.md) propose a sharp exponent in a related inverse theorem. For $A\subset\mathbb C$ finite, $\lambda\ne0$, $|A+\lambda A|\le K|A|$ and $\log|A|\ge C\log^2(2K)$ with $C$ sufficiently large, the degree and log Mahler measure of $\lambda$ are $O(\log(2K))$. The exponent two is necessary. This lowers the size threshold in both [uniform](dilate-height.md) and [consecutive](consecutive-heights.md) rotation height estimates.
+
+These are proposed proofs for independent review. Neither an appropriate cover nor a short list is known for a general hypothetical failure. **Strong #604 remains open.**
+
 ## Thin rectangles and frequent rotations · 28 December 2026
 
 [Thin rectangles](../pin-couplings/thin-squares.md) proposes the sharp pin sum for **arbitrary subsets at inverse logarithmic density** in any planar arithmetic rectangle. Let the two steps be real-linearly independent, let $N$ be the product of the side counts and take any fixed $A>0$. For $n\ge2$ selected sites,
@@ -215,7 +232,7 @@ A failure of the sharp support bound for **all injective hinges** would imply th
 
 Three internal mathematical reviews of the bounded-doubling argument and its dependencies found no fatal gap. Separate reviews covered the hinge estimates, the operator decomposition, the extension arguments and the original localization proof. The working drafts include later refinements. None of this is external peer review or formal verification. We do not assert priority.
 
-Use Python 3.10 or later with assertions enabled and no third-party modules. Run `python3 -B replay.py` in this directory to compare all sixty-five scripts with their saved outputs, or run the commands individually.
+Use Python 3.10 or later with assertions enabled and no third-party modules. Run `python3 -B replay.py` in this directory to compare all seventy-one scripts with their saved outputs, or run the commands individually.
 
 | Command | Saved output | Diagnostic |
 |---|---|---|
@@ -226,6 +243,12 @@ Use Python 3.10 or later with assertions enabled and no third-party modules. Run
 | `python3 check_consecutive_heights.py` | [consecutive-heights-results.txt](consecutive-heights-results.txt) | Multipliers around cycles, linear systems and repeated chords |
 | `python3 check_sparse_tangents.py` | [sparse-tangents-results.txt](sparse-tangents-results.txt) | Erased anchors, repeated directions and Jacobian certificates |
 | `python3 check_branching_shifts.py` | [branching-shifts-results.txt](branching-shifts-results.txt) | Defects at split primes and incompatible translations |
+| `python3 check_thin_steps.py` | [thin-steps-results.txt](thin-steps-results.txt) | Step heights, congruences with unequal minima and the stopping product |
+| `python3 check_middle_avoidance.py` | [middle-avoidance-results.txt](middle-avoidance-results.txt) | Conditional hit sums, isolated tuples and Bonferroni truncation |
+| `python3 check_thin_grids.py` | [thin-grids-results.txt](thin-grids-results.txt) | Missing inputs, frequency separation and weighted clearing |
+| `python3 check_radial_lists.py` | [radial-lists-results.txt](radial-lists-results.txt) | Radial lines, rotation probabilities, determinants and quotient heights |
+| `python3 check_adaptive_digits.py` | [adaptive-digits-results.txt](adaptive-digits-results.txt) | Finite-place digits, conjugates, ranks and conditional entropy |
+| `python3 check_digit_characters.py` | [digit-characters-results.txt](digit-characters-results.txt) | Characters on digit quotients, real lifts and refinement costs |
 | `python3 check_coordinate_seeds.py` | [coordinate-seeds-results.txt](coordinate-seeds-results.txt) | Recovering coordinates, certificates and changing the sample |
 | `python3 check_private_rows.py` | [private-rows-results.txt](private-rows-results.txt) | Moment curve polynomials, local evaluation and labeled row spans |
 | `python3 check_incident_directions.py` | [incident-directions-results.txt](incident-directions-results.txt) | Multiple zeros and grouping on projective curves |

@@ -1,5 +1,24 @@
 # Generalized Erdős distances and the role of bridges
 
+## Erdős 604 · Thin affine grids and conditional rotations · 28 December 2026
+
+[Thin affine grids](pinned-604-additive-sets/thin-grids.md) addresses unions of $m$ affine images of $[M]^2$ with **arbitrary translations and invertible real step matrices**. For $n\ge2$ sites in the union put $\ell_1=\log(2n)$ and $\ell_{i+1}=\log(2\ell_i)$. For fixed $A\ge1$ and some $c_A>0$ the proposed implication is
+$$
+ n\ge m M^2(\log(2M))^{-A},\qquad \log m\le c_A\frac{\sqrt{\ell_1\ell_2}}{\ell_3^{1/4}}
+       \quad\Longrightarrow\quad \sum_xD_x\gg_A n^2/\sqrt{\log(2n)} .
+$$
+This matches the number of pieces in [Kernel averages](pinned-604-additive-sets/kernel-rectangles.md) while permitting inverse logarithmic density. For a common matrix or common split minima, $m\le M^{1-\epsilon}$ suffices with dependence also on fixed $\epsilon>0$. [Recovering steps](pinned-604-additive-sets/thin-steps.md) gives the initial height bound. [Middle avoidance](pinned-604-additive-sets/middle-avoidance.md) keeps a constant fraction of the sieve weight after accounting for simultaneous concentrations.
+
+[Thin masks](pin-couplings/thin-masks.md) proposes the sharp pin sum for **any subset of relative density at least $(\log(2m))^{-A}$** of any nonempty periodic pattern on $[m]^2$, for any fixed $A>0$ and integer period $Q\le m^{1-\epsilon}$, $\epsilon>0$ fixed. It also treats translates of a square in the standard integral basis of a varying imaginary quadratic field under the stated height and size bounds. The proof controls the probability that both inputs concentrate on the same tuple of primes. [Checks](pin-couplings/check_thin_masks.py) · [Output](pin-couplings/thin-masks-results.txt)
+
+[Radial lines](pinned-604-additive-sets/radial-lists.md) gives new tests for arbitrary sets. Write $N=n^2/\sum_x D_x$ and draw a uniform ordered pair of distinct sites $x,y$. Choose $z$ on the circle centered at $x$ through $y$. To predict the rotation from $y-x$ to $z-x$ with fixed positive probability, even using lists depending on the pin and the bisector of $y,z$, the proposed lower bounds on list length are $\gg N^3$ for uniform $z$ and $\gg N^4$ for the next target in circular order. Diagonals count as misses.
+
+[Adaptive digits](pinned-604-additive-sets/adaptive-digits.md) and [characters on the digit groups](pinned-604-additive-sets/digit-characters.md) propose a sharp exponent in a related inverse theorem. For $A\subset\mathbb C$ finite, $\lambda\ne0$, $|A+\lambda A|\le K|A|$ and $\log|A|\ge C\log^2(2K)$ with $C$ sufficiently large, the degree and log Mahler measure of $\lambda$ are $O(\log(2K))$. The exponent two is necessary. This lowers the size threshold in both [uniform](pinned-604-additive-sets/dilate-height.md) and [consecutive](pinned-604-additive-sets/consecutive-heights.md) rotation height estimates.
+
+These are proposed proofs for independent review. Neither an appropriate cover nor a short list is known for a general hypothetical failure. **Strong #604 remains open.**
+
+The plane, grid and prescribed-root guides have 123 finite checks in this release.
+
 ## Erdős 604 · Thin rectangles and frequent rotations · 28 December 2026
 
 [Thin rectangles](pin-couplings/thin-squares.md) proposes the sharp pin sum for **arbitrary subsets at inverse logarithmic density** in any planar arithmetic rectangle. Let the two steps be real-linearly independent, let $N$ be the product of the side counts and take any fixed $A>0$. For $n\ge2$ selected sites,

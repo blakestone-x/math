@@ -5,6 +5,7 @@ import sys
 
 BASE = Path(__file__).resolve().parent
 TOPICS = [
+    "thin-masks",
     "mixed-poles",
     "thin-squares",
     "all-powers",
