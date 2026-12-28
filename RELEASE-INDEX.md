@@ -1,5 +1,9 @@
 # Chronological release index
 
+## December 28 — Balanced graphs and critical ODE prefactor
+
+**[Balanced graphs: coloring hardness near 10/3 and full clique inapproximability](Graph-Theory/Hussain-Hassan-Naqvi-BalancedGraphs-Colorability-Recognition-Clique-Hardness-20261228/README.md)** · Source OP1/2/4, sharp off-endpoint density frontier, one-flow strict recognition (prior-derived), N^(1−ε) clique hardness via linear regular double. Dual audits. [Sequential JMM exact BKT prefactor](Probability/Jorritsma-Maillard-Morters-GrowingGraph-Sharp-BarelySupercritical-Rate-20261228/Sequential-BKT-Prefactor.md) via critical ODE, not finite-n transfer; Leifhelm thesis priority unresolved.
+
 ## December 28 — Sharp growing-graph transition and coherent Cesàro formalization
 
 **[Growing random graphs: sharp simultaneous barely-supercritical rate](Probability/Jorritsma-Maillard-Morters-GrowingGraph-Sharp-BarelySupercritical-Rate-20261228/README.md)** · κ_n log(n/|L_n|)→π/2 throughout the strict above-window regime, full Remark2.11 susceptibility divergence, exact exponent part of Conj2.6; multiplicative constant and boundary open. Dual audits. [31 actual coherent Cesàro Lean declarations](Mathematical-Physics/Qing-Chen-Zhang-FreeFermion-MobilityEdge-CutSpectralMass-and-Generic-GAA-Volume-Law-20261228/ResonantOrbit-Lean/README.md) extend the resonant quantum finite core (full physical/entropy bridges prose).
