@@ -1,0 +1,38 @@
+import VisibleSpectrum
+
+#check VisibleSpectrum.covariance_hermitian
+#print axioms VisibleSpectrum.covariance_hermitian
+#check VisibleSpectrum.psd_sandwich_zero
+#print axioms VisibleSpectrum.psd_sandwich_zero
+#check VisibleSpectrum.finite_ck_annihilation
+#print axioms VisibleSpectrum.finite_ck_annihilation
+#check VisibleSpectrum.finite_ck_covariance
+#print axioms VisibleSpectrum.finite_ck_covariance
+#check VisibleSpectrum.cov_fixed_range
+#print axioms VisibleSpectrum.cov_fixed_range
+#check VisibleSpectrum.cov_commute
+#print axioms VisibleSpectrum.cov_commute
+#check VisibleSpectrum.finite_ck_projection
+#print axioms VisibleSpectrum.finite_ck_projection
+#check VisibleSpectrum.projection_trace_rank
+#print axioms VisibleSpectrum.projection_trace_rank
+#check VisibleSpectrum.distinct_blocks_zero
+#print axioms VisibleSpectrum.distinct_blocks_zero
+#check VisibleSpectrum.group_idempotent
+#print axioms VisibleSpectrum.group_idempotent
+#check VisibleSpectrum.group_integer_trace
+#print axioms VisibleSpectrum.group_integer_trace
+#check VisibleSpectrum.finite_ck_visible_groups
+#print axioms VisibleSpectrum.finite_ck_visible_groups
+#check VisibleSpectrum.weighted_trace_identity
+#print axioms VisibleSpectrum.weighted_trace_identity
+#check VisibleSpectrum.weighted_trace_diagonal
+#print axioms VisibleSpectrum.weighted_trace_diagonal
+#check VisibleSpectrum.covariance_nonnegative
+#print axioms VisibleSpectrum.covariance_nonnegative
+#check VisibleSpectrum.trace_group_sum
+#print axioms VisibleSpectrum.trace_group_sum
+#check VisibleSpectrum.spectral_trace_integer_sum
+#print axioms VisibleSpectrum.spectral_trace_integer_sum
+#check VisibleSpectrum.finite_ck_trace_law
+#print axioms VisibleSpectrum.finite_ck_trace_law
