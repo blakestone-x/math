@@ -105,3 +105,7 @@ Internal repository exact IDs 2607.10056 and 2606.10214 returned zero from curre
 ## Full critical-window group law for Haar two-adic edge entries
 
 [Defective full-group law](Critical-Haar-Full-Group.md) identifies all finite-group atoms, exact conditional TV and missing rank-escape mass. Higher-digit Haar randomness is essential. No Bernoulli graph full-group theorem at the moving critical threshold is claimed. Two independent audits passed; known ordinary symmetric shape law credited.
+
+## Standalone manuscript
+
+[Ten-page PDF](Singhal-Parity-Resolved-Sandpiles.pdf) · [LaTeX source](Singhal-Parity-Resolved-Sandpiles.tex). Consolidates the audited fixed-aspect two-primary theorem and all-prime quotient-preserving obstruction only. Third independent fidelity/source check passed; two compile passes clean, all pages rendered and inspected. No formal full-proof or external peer-review claim. Critical-window results remain separate.
