@@ -1,3 +1,7 @@
 # Sharp obstruction to uniform sub-t^-1 SHK regularization on collapsing convex domains
 
 [Laschos arXiv:2611.40057v1 §9 item4](https://arxiv.org/html/2611.40057v1) asks whether arbitrary unbounded convex domains without global Sobolev inequality admit uniform-over-initial-probabilities power-energy O(t^-α) for α=d(p−1)/(d(p−1)+2)<1. Answer no: every collapsing unit-ball-volume convex domain obstructs uniform o(1/t), and one fixed smooth strictly convex example in every dimension≥3 gives sup energy≥c/t for all sufficiently small t. Proof uses actual source minimizing movement and exact mass retention cut, not unproved weak PDE identification. Classical collapsing convex geometry Leonardi–Ritoré–Vernadakis credited. No matching uniform t^-1 upper or noncollapsing sufficiency assertion. [Proof](Proof.md) · [Three audits](Audit-Proof.md), [Prior](Audit-Prior.md), [Director](Audit-Director.md). Direct registry gates no exact theorem found, priority provisional.
+
+
+### Complete sharp geometric iff criterion
+[Full iff theorem](Noncollapse-Exact-Criterion.md) now establishes uniform O(t^{-β}) (β=d(p−1)/(d(p−1)+2)) exactly when inf unit-ball local volume>0, sharp Θ under noncollapse. For collapse, liminf t sup_initial E>0 at all sufficiently small times by continuity. All source positive sums of powers (constant linear term removable). No PDE identification/global Sobolev assumption. Three independent audits. This supersedes the partial negative-only scope while preserving the explicit collapsing example.

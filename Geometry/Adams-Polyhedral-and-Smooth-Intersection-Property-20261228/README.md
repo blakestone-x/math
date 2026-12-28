@@ -23,3 +23,6 @@
 
 ### Actual polyhedral mixed-normal algebra in Lean
 [Finite algebraic classification](Lean-Mixed-Pivot/README.md): 84 declarations and 168 axiom reports independently replayed, no admissions. Derives row shape from true extreme points, constructs actual pivot, proves matching and block product, verifies coordinatewise max criterion. Topological nerve and geometric sign-rule steps remain prose; no full norm theorem formalization claim.
+
+
+[Consolidated 13-page manuscript and editable LaTeX](../../Papers/Adams-Intersection-Property-Classification-20261228/README.md), containing the complete verified geometry program with attribution and limits, prepared for human review, not submitted.
