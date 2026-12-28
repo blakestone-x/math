@@ -18,6 +18,12 @@
 
 **[Planar boundary-supported convex order and repaired projection argument](Geometry/Tokmachev-Projection-Convex-Order-Total-Splittability-20261228/Planar-Boundary-Support.md)** · Exact all-probability continuous planar criterion, finite pairwise chord certificate, higher-dimensional obstruction prior-derived; fixes false unrestricted Tokmachev Lemma2 and unsupported crossing location while preserving the planar equal-centroid theorem. Bhandari finite and NRY cap results credited; dual cold.
 
+## Two exact negative answers: weighted cuts and uniform SHK energy · 28 December
+
+**[Weighted MaxCut above MaxST is W[1]-hard; rational fixed k=1 NP-complete](Graph-Algorithms/Khargeliia-Sagunov-Weighted-MaxCut-Above-MaxST-20261228/README.md)** · Source ESA2026 Q4; exact independence surplus, integer k1 polynomial, two fixed integer weights strong hardness. Three cold audits. No first-priority certainty.
+
+**[Collapsing convex geometry obstructs uniform SHK smoothing](Analysis/Laschos-SHK-Uniform-Energy-Collapsing-Convex-Domain-20261228/README.md)** · Source Laschos §9(4) uniform sub-t^-1 bound false even a single smooth strictly convex domain d≥3, general noncollapse necessity. Three cold checks, classical geometry credited, no weak PDE or upper claim.
+
 ## Exact semialgebraic smooth criterion and end-to-end weighted reduction core · 28 December
 
 **[Semialgebraic strictly convex C² norms: exact curvature-balance equivalence and decidability](Geometry/Adams-Polyhedral-and-Smooth-Intersection-Property-20261228/Semialgebraic-CB-Characterization.md)** · Eliminates earlier ND condition via quotient, growth and rotation, giving necessary and sufficient quantified curvature condition and exact real-algebraic decision procedure. Three cold audits; not arbitrary norms.
