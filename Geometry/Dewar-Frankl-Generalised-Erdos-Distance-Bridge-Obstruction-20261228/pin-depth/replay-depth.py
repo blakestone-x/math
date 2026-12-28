@@ -5,6 +5,7 @@ import sys
 
 BASE = Path(__file__).resolve().parent
 TOPICS = [
+    "critical-pins",
     "rooted-path",
     "exceptional-pins",
     "rare-digits",

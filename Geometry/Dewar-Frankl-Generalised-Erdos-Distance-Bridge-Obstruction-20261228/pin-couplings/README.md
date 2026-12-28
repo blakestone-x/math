@@ -10,6 +10,14 @@ $$
 $$
 This would imply the strong maximum-pin bound by averaging. For a fixed connected simple graph with $v$ vertices and $k$ bridges the target is $\gg_G n^{v-1}/L^{k/2}$ labeled length records on injective drawings. **Both unrestricted problems remain open in this work.**
 
+## Opposite line directions · 28 December 2026
+
+[Arbitrary widths at squarefree split primes](widths.md) allows the initial nonsplit residue to set each later number of choices. Their identities may depend on the full history. This includes arbitrary switches among uniform point, line and plane laws, since unique factorization fixes their sizes on each initial class. The result uses spacing between rotations subject to two divisibility conditions.
+
+[Higher powers](deep-widths.md) allows arbitrarily large changes of width at any exponent if both projected laws are uniform on supports of sizes fixed by the initial residue. Without this assumption the note allows ratios up to $p^{7/4}$ at higher powers. [The axis argument](axis-switches.md) treats points and perpendicular lines with a common origin, including adaptive directions at any depth. Its §6 gives a family with adaptive widths and measures the cost of covering it by earlier criteria.
+
+These are proposed proofs for the Gaussian square with the modulus and density assumptions below. The hypotheses on how the widths are chosen still matter.
+
 ## Projections and exceptional branches · 28 December 2026
 
 [Conditional projections](paths.md) allows one to control the two split projections separately, even for arbitrary dependence between them. An alternative test assigns weights to the actual symbols on a path. The product up to each scale $U$ can fall as low as a constant times $U^{-\kappa}$ for fixed $0\le\kappa<9/1600$ on a positive fraction of the sites. [One wide transition per path](rare.md) gives matching bounds on the number of earlier masks needed to cover an example.
@@ -57,4 +65,4 @@ The conditional steps are subject to the specified repository arguments and inte
 
 ## Reproduction
 
-Run `python3 replay.py` in this directory. The [runner](replay.py) uses the standard library and compares all fourteen scripts with their corresponding text outputs. The tests check finite identities, examples, counts and exponent calculations. They cannot verify the full proofs, the asymptotic estimates or novelty.
+Run `python3 replay.py` in this directory. The [runner](replay.py) uses the standard library and compares all seventeen scripts with their corresponding text outputs. The tests check finite identities, examples, counts and exponent calculations. They cannot verify the full proofs, the asymptotic estimates or novelty.

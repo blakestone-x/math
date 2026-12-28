@@ -1,5 +1,15 @@
 # Generalized Erdős distances and the role of bridges
 
+## Erdős 604, opposite directions and exceptional pins · 28 December 2026
+
+[Variable widths](pin-couplings/widths.md) gives a proposed sharp pin sum for Gaussian squares with $Q\le m^{1-\epsilon}$ and fixed positive density among the allowed sites. At squarefree split primes the initial nonsplit residue may specify any number of choices. Their contents may depend on the whole history. This resolves the point with opposite line directions in that setting. [Higher powers](pin-couplings/deep-widths.md) and [an adaptive axis argument](pin-couplings/axis-switches.md) give extensions under different hypotheses.
+
+[Three reflections](pinned-604-additive-sets/chord-triangles.md) gives a geometric restriction on arbitrary planar counterexamples. The bisector tests can ignore any direction set $T$ with $|T\bar T T|=o(n)$. A decomposition into $O(\log n)$ pieces of polylogarithmic doubling would force one set containing almost all the points to have polylogarithmic doubling, under the size assumptions in §1.
+
+[Critical density](pin-depth/critical-pins.md) estimates the number of exceptional pins at the previously open threshold in dense lattice squares. At that threshold $n^{1-o(1)}$ pins are possible, yet the count is smaller than $n$ divided by any fixed power of $\log n$. The worst prescribed-root loss for graphs has a proposed third term.
+
+The linked notes and scripts cover the arguments, limitations and checks. Internal review included the rotation spacing, normalization for unequal branch sizes, projected estimates at high powers, adaptive covers, reflection counting and the transition at fixed grid density. External review is pending. Unrestricted strong #604 remains open. The next grid question is how to sum over directions when the widths themselves can depend on earlier split symbols. The geometric question is whether the repeated singleton configurations in the three-reflection test can persist across scales.
+
 ## Erdős 604 and graphs with a prescribed root · 28 December 2026
 
 * [Two edges starting at a prescribed root](pin-depth/rooted-path.md) gives a proposed resolution of the remaining case for the logarithmic loss on sparse lattice squares. For a graph with a bridge, the larger loss occurs precisely when a leaf is adjacent to the root in the regimes where the two orders differ. See the [three cases](pin-depth/rooted-path.md#1-result).
@@ -8,7 +18,7 @@
 
 The two guides cover [rooted graphs](pin-depth/README.md) and [grid restrictions](pin-couplings/README.md). These are proposed proofs pending external review. Strong #604 for arbitrary planar points remains open.
 
-Internal checks covered the two orientations at a changed prime, the admissible-path restriction, the exceptional-pin probability comparison, and the chord Fourier estimate. The local diagnostics include 4,500 projected or joint bounds on lifts and an exact comparison of over four million off-diagonal collisions with the character formula. These checks do not certify the asymptotics. The next targets are the change between opposite line directions at a point pin, the critical value in [the fixed-density count](pin-depth/exceptional-pins.md#8-the-correction-term-for-a-fixed-grid-density), and leading constants for a prescribed two-edge path at intermediate density.
+Internal checks covered the two orientations at a changed prime, the admissible-path restriction, the exceptional-pin probability comparison, and the chord Fourier estimate. The local diagnostics include 4,500 projected or joint bounds on lifts and an exact comparison of over four million off-diagonal collisions with the character formula. These checks do not certify the asymptotics. The newer work above addresses opposite line directions and the critical density threshold. Leading constants for a prescribed two-edge path at intermediate density remain open.
 
 ## Two orientations for three bridges · 27 December 2026
 

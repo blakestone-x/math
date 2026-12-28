@@ -8,6 +8,7 @@ For $n$ points, let $D_x$ count positive distances from $x$ to the others and pu
 
 | Note | Main conclusion | Scope |
 | --- | --- | --- |
+| [Critical density threshold](critical-pins.md) | Gives a proposed order for $\log\log(n/E)$ at the critical value left in the exceptional-pin estimates. The worst rooted graph loss gains a third term $\tfrac j2\log\log\log n$ for $j$ incident bridges. | Dense square grids, with $n$ the number of grid sites and $E$ the maximum number of exceptional pins. At the new boundary §8 bounds the coefficient for individual pins and centered stars. |
 | [Two edges at a prescribed endpoint](rooted-path.md) | Gives the missing logarithmic loss for a bridge incident to a root with no adjacent leaf. With the earlier bounds, this proposes an exhaustive three-case classification for fixed connected graphs. | All budgets in the square model. The full displacement is kept through the first collision count. |
 | [Exceptional pins](exceptional-pins.md) | Gives a proposed sharp exponent for the count of pins below a specified radius threshold. At fixed grid density, each bridge at the root contributes $\log 2$ and each other bridge $1/2$ to the leading loss coefficient. | The plane bound has a dense target in a fixed number field. The matching examples and graph expansion are for square grids. |
 | [How much can a prescribed root lose?](prescribed-root.md) | Upper and lower bounds of matching order for the log loss on a single edge, bridgeless graphs and several other cases. The location of a marked vertex can change the scale even for a triangle with a leaf. | Worst prescribed root on subsets of a square of side $\lceil\sqrt{n e^T}\rceil$, $1\le T\le\log n$. This differs from choosing a favorable pin in #604. |
@@ -26,4 +27,4 @@ The separate [single transition condition](../pin-couplings/support.md) pursues 
 
 ## Reproduce the checks
 
-Run `python3 -I replay-depth.py` from this directory. It executes the eleven standard-library scripts in separate processes and compares stdout against the recorded files. Each note links to its own script and output. These finite computations check identities, small cases and parameter inequalities. They cannot establish uniform estimates as the point count grows.
+Run `python3 -I replay-depth.py` from this directory. It executes the twelve standard-library scripts in separate processes and compares stdout against the recorded files. Each note links to its own script and output. These finite computations check identities, small cases and parameter inequalities. They cannot establish uniform estimates as the point count grows.

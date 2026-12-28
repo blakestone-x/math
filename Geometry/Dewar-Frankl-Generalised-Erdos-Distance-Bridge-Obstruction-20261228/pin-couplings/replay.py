@@ -5,6 +5,9 @@ import sys
 
 BASE = Path(__file__).resolve().parent
 TOPICS = [
+    "widths",
+    "deep-widths",
+    "axis-switches",
     "paths",
     "rare",
     "endpoint-weights",
