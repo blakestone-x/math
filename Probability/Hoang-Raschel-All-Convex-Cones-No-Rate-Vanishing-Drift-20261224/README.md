@@ -7,3 +7,5 @@ Complete candidate answer to Hoang–Raschel Conjecture (3) under its stated suf
 - Earlier steps: [fixed support](../Hoang-Raschel-Fixed-Finite-Support-Vanishing-Drift-20261224/README.md), [changing support/exponential](../Hoang-Raschel-Changing-Support-Exponential-Moments-Vanishing-Drift-20261224/README.md), [power-rate polynomial](../Hoang-Raschel-Changing-Support-Polynomial-Moments-Vanishing-Drift-20261224/README.md). These are one research program, not separate full conjecture resolutions.
 
 Status: independently internally audited mathematical candidate; no external review, Lean verification or confirmed priority.
+
+**Subsequent literature (28 December 2026):** [Zixuan He, *A lower moment condition for survival in a cone with vanishing drift*, WRS-P013683-v1](https://worldresearchstate.com/research/papers/WRS-P013683/v/1/) acknowledges both December 24 repository manuscripts and proves a lower sufficient moment exponent under the regular-spherical-section scope stated in that preprint. This is external scholarly attribution and an important follow-up; it does not constitute peer review or establish historical priority for our work.
