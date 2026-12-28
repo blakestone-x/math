@@ -1,5 +1,11 @@
 # Chronological release index
 
+## December 28 — Exact Gaussian ALDI quotients and total-splittability convex order
+
+**[Gaussian ALDI arbitrary-rank exact autonomous Markov quotients](Probability/Tan-Chen-ALDI-Gaussian-Exact-HigherRank-Markov-Quotients-20261228/README.md)** · Independent oriented Grassmann Brownian plane plus projectively consistent inverse-covariance compressions, reciprocal Wishart stationary laws and exact directional Morse spectrum. For full rank N=d+k fixed excess k, total L² gap ≤O(1/d), not equality. Same-author Dec2026 exact mean/cov/inverse SDE and classical geometry/Wishart prior credited. Both dual cold.
+
+**[Universal projection convex order iff total splittability](Geometry/Tokmachev-Projection-Convex-Order-Total-Splittability-20261228/README.md)** · Every positive vertex law on P admits projection→convex order for all probability laws exactly when P is totally splittable. Explicit finite Farkas witnesses outside class and indispensable split-hinge tests inside. Herrmann–Joswig entire oriented-matroid classification, Bhandari finite planar and lift-zonoid priors credited. Dual cold reviews.
+
 ## December 28 — Exact unequal urn critical mixing law and growing-graph attribution
 
 **[Unequal macroscopic Bernoulli–Laplace: exact Gaussian profile and one-step critical correction](Probability/Griffin-Unequal-Bernoulli-Laplace-Macroscopic-Gaussian-Profile-20261228/README.md)** · All fixed positive capacity/color proportions with contraction bounded away ±1, uniform t≥2 and exact one-step variance defect. Explicit h=1/5,η=2/5,k/n=4/25 yields mixing time1 at TV accuracy1/2, refuting literal Griffin v1 Thm4.2 lower2. Existing center/window and He sublinear Gaussian profile credited. Dual cold audits; no general cutoff or near-full claim.

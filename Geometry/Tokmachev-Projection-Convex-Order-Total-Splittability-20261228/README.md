@@ -1,0 +1,7 @@
+# When does comparison of all scalar projections imply convex order?
+
+For a finite full-dimensional vertex set V=Vert(P), fix any positive law ν on all vertices. Then comparison of every scalar projection of μ with ν implies full multivariate convex order for every μ **if and only if P is totally splittable**. Every coarsest regular subdivision being a split is the existing Herrmann–Joswig criterion. Their complete oriented-matroid classification is prior: simplex, polygon, crosspolytope, simplex prism or iterated joins. Our equivalence connects that classification to probability order. For every prescribed positive vertex law outside the class, finite Farkas separation provides a strict counterexample; within the class the inequalities at every split plane plus mean/support suffice and each split-hinge is indispensable among finite lists.
+
+[Tokmachev](https://arxiv.org/html/2607.08869v1) states a broad projection equivalence not generally true; the finite vertex classification specifies exactly when it holds. Bhandari 1988 finite equal-weight planar boundary-order theorem and classical lift zonoid/counterexamples credited. [Herrmann–Joswig](https://arxiv.org/abs/0901.0231) classification is prior, not a new geometric type list. Two independent cold mathematical audits passed; historical priority provisional.
+
+[Complete proof](Proof.md) · [Hypercube cold audit](Audit-Hypercube.md) · [Director cold audit](Audit-Director.md).

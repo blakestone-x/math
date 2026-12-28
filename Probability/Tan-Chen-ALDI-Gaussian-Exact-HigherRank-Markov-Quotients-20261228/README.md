@@ -1,0 +1,7 @@
+# Independent Grassmann and projective inverse-covariance dynamics in Gaussian ALDI
+
+For a finite Gaussian ensemble of any fixed intrinsic rank, the oriented particle-index column plane is autonomous Grassmannian Brownian motion with generator Δ/N, independent of the joint centered covariance/mean process for deterministic initial data. Exact lifted Plücker and centered projection eigenmodes give gap upper bounds. Separately every orthonormal compression of inverse covariance is an autonomous, consistent matrix diffusion; its reciprocal has classical Schur-complement Wishart stationary law. The scalar directional quotient admits explicit Morse spectrum and exact gap, implying an O(1/d) upper bound on full-rank total L² gap for N=d+k fixed k. This is not a total higher-rank gap equality or sampler benchmark.
+
+Mandatory [same-author Tan–Chen Dec2026](https://arxiv.org/abs/2612.12191) already proves full-rank Gaussian mean/covariance/inverse dynamics; original ALDI, project all-rank invariant law and rank-one spectrum, classical Grassmann geometry, Wishart and Morse priors credited. Only distinct exact quotient/autonomy and lifted spectra claimed; both proofs received two independent cold mathematical audits.
+
+[Grassmann quotient](Grassmann-Quotient.md) · [Projective inverse covariance](Projective-Inverse-Covariance.md) · [Mandatory prior](Prior-Editorial.md) · [Prior cold audit](Audit-Prior.md) · [Director cold audit](Audit-Director.md).
