@@ -19,3 +19,7 @@
 
 ### Exact criterion and decidability for all semialgebraic strictly convex C² norms
 [Semialgebraic CB equivalence](Semialgebraic-CB-Characterization.md) removes the previous nondegenerate-multicontact assumption: curvature balance forces ND by a quotient and semialgebraic growth/rotation argument. Therefore IP iff CB in all semialgebraic strictly convex norms C² off the origin, in any dimension. For explicit rational/algebraic semialgebraic descriptions, finite quantifier elimination decides the exact property. Three cold audits; no simple list, runtime bound, or assertion for arbitrary nonsemialgebraic/nonsmooth norms.
+
+
+### Actual polyhedral mixed-normal algebra in Lean
+[Finite algebraic classification](Lean-Mixed-Pivot/README.md): 84 declarations and 168 axiom reports independently replayed, no admissions. Derives row shape from true extreme points, constructs actual pivot, proves matching and block product, verifies coordinatewise max criterion. Topological nerve and geometric sign-rule steps remain prose; no full norm theorem formalization claim.

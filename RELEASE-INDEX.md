@@ -1,5 +1,9 @@
 # Chronological release index
 
+## Formal finite geometry: the mixed-normal pivot · 28 December
+
+**[84-declaration Lean core for polyhedral classification](Geometry/Adams-Polyhedral-and-Smooth-Intersection-Property-20261228/Lean-Mixed-Pivot/README.md)** · Actual extreme polar row shape, finite pivot construction, matching and exact block factorization and strict coordinatewise-max witness. Independent root replay passed. Conditional on geometric sign-rule/simplicity hypotheses; topological proof prose.
+
 ## From logarithmic to near-square-root edge gain in line distance orders · 28 December
 
 **[All-order-realizable graphs via adaptive rank pairing](Geometry/Maldonado-Distance-Orders-Adaptive-Rank-Balancing-20261228/README.md)** · Source exponential cycle length becomes O(k log k), extremal lower n+Ω(√(n/log n)) versus source logarithmic lower, any graph sufficiently long equal even subdivisions. Three cold mathematical audits, latest v3 and direct prior screening; sharp asymptotic unknown.
