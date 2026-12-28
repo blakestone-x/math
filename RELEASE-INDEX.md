@@ -1,5 +1,9 @@
 # Chronological release index
 
+## December 28 — Finite complex cycle criterion and survivor horizon laws
+
+**[Macdonald-permanental count laws: finite complex criterion](Probability/Sra-Macdonald-QT-Permanent-Finite-Complex-Cycle-Criterion-20261228/README.md)** · Full Sra Problem6.2: finitely many squarefree aggregate cycle sums iff all coefficients nonnegative; classical heap positivity credited, O(n³2^n) exact DP. Dual audits. [Full-escape Markov LR law](Mathematical-Physics/Lorenz-MoseritzSchmidt-Ketzmerick-Markov-LeftRight-Midpoint-Equilibrium-20261228/Full-Escape-Horizon-Classification.md) classifies arbitrary reducible/periodic survivor graphs and quadratic horizon crossover; dual audits, not quantum.
+
 ## December 28 — Balanced graphs and critical ODE prefactor
 
 **[Balanced graphs: coloring hardness near 10/3 and full clique inapproximability](Graph-Theory/Hussain-Hassan-Naqvi-BalancedGraphs-Colorability-Recognition-Clique-Hardness-20261228/README.md)** · Source OP1/2/4, sharp off-endpoint density frontier, one-flow strict recognition (prior-derived), N^(1−ε) clique hardness via linear regular double. Dual audits. [Sequential JMM exact BKT prefactor](Probability/Jorritsma-Maillard-Morters-GrowingGraph-Sharp-BarelySupercritical-Rate-20261228/Sequential-BKT-Prefactor.md) via critical ODE, not finite-n transfer; Leifhelm thesis priority unresolved.
