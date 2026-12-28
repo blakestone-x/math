@@ -2,6 +2,8 @@
 
 Internally audited theorem, 28 December 2026. Two independent cold audits and director reconstruction completed; current exact-source and prior checks completed, external priority provisional. A sharpened answer to the infinite sporadic part of Bassan–Simon–Skerman–Spiro Question 1.1, not a characterization of every small-graph sporadic value or a new proof of their existing stability theorem. Uses that theorem as central prior. Also not the already solved Q1.7 high-gap exclusion.
 
+[Four-page manuscript (PDF)](Conductance.pdf) · [LaTeX source](Conductance.tex)
+
 ## 1. Source, statements and scope
 
 Michal Bassan, Dániel G. Simon, Fiona Skerman, Sam Spiro, *What are the Possible Values of the Conductance of a Graph?*, current arXiv:2612.13221v1 Dec8 2026, https://arxiv.org/html/2612.13221. Finite simple graphs without isolated vertices; their conductance h(G)=min_S e(S,V\S)/min(vol(S),vol(V\S)), nonempty proper S. vol is sum degrees. Their Question1.1 lines54–56 asks possible conductance values; Theorem1.4 gives every rational≤5/9 and discrete above, with accumulation to 5/9; Theorem1.5 lines113–115 proves that for each ε>0, sufficiently large graphs farther than εN edits from K_{3,N−3} are either stars or h≤5/9−δ. Their lines116–128 raise more precise sporadic values, including separate Q1.7 high gaps. Our new result upgrades qualitative edit stability to an exact finite-template classification and describes the entire infinite spectrum just above 5/9, up to finitely many exceptions away from cutoff.

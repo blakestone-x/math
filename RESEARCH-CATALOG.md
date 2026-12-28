@@ -4,7 +4,7 @@
 
 - [Ferrari–Niederhauser 2006 true-Harris spatial exhaustion](Probability/Ferrari-Niederhauser-True-Harris-Harness-Spatial-Exhaustion-20261228/README.md). Actual same-noise a.s. convergence through nested thinning and maximal bound; UI invariant classification and coset-mean basin. Original L² and Gaussian recoupling credited.
 
-- [Exact graph conductance spectrum near 5/9](Graph-Theory/Bassan-Simon-Skerman-Spiro-Exact-Conductance-Spectrum-Near-Five-Ninths-20261228/README.md). Complete all-large nonstar templates, five arithmetic sequences and unique eventual extremizer, answering the infinite near-cutoff portion of Bassan–Simon–Skerman–Spiro Q1.1. Underlying source stability and previously resolved higher gaps credited.
+- [Exact graph conductance spectrum near 5/9](Graph-Theory/Bassan-Simon-Skerman-Spiro-Exact-Conductance-Spectrum-Near-Five-Ninths-20261228/README.md). Complete all-large nonstar templates, five arithmetic sequences and unique eventual extremizer, answering the infinite near-cutoff portion of Bassan–Simon–Skerman–Spiro Q1.1. Underlying source stability and previously resolved higher gaps credited. [Four-page manuscript](Graph-Theory/Bassan-Simon-Skerman-Spiro-Exact-Conductance-Spectrum-Near-Five-Ninths-20261228/Conductance.pdf).
 
 - [Exact Gabriel star and tree proximity bounds](Computational-Geometry/Antic-Fiala-Gabriel-Stars-DFS-Entropy-20261228/README.md). Exact all stars; general leaf bound; sharp algorithm-specific DFS entropy coefficient, not general optimum.
 

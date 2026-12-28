@@ -4,7 +4,7 @@
 
 - [2006 true-Harris spatial exhaustion and integrable equilibrium classification](Probability/Ferrari-Niederhauser-True-Harris-Harness-Spatial-Exhaustion-20261228/README.md): full rank≥3 same-coupling a.s. answer, all finite-variance centered noises; UI uniqueness scope only.
 
-- [Exact near-cutoff conductance classification](Graph-Theory/Bassan-Simon-Skerman-Spiro-Exact-Conductance-Spectrum-Near-Five-Ninths-20261228/README.md): eleven templates, five arithmetic families, unique eventual extremizer. Two mathematical audits and independent 2,568-case exact supplemental checker; finite-small spectrum open.
+- [Exact near-cutoff conductance classification](Graph-Theory/Bassan-Simon-Skerman-Spiro-Exact-Conductance-Spectrum-Near-Five-Ninths-20261228/README.md): eleven templates, five arithmetic families, unique eventual extremizer. Two mathematical audits and independent 2,568-case exact supplemental checker; finite-small spectrum open. [Four-page manuscript](Graph-Theory/Bassan-Simon-Skerman-Spiro-Exact-Conductance-Spectrum-Near-Five-Ninths-20261228/Conductance.pdf).
 
 - [Gabriel star and EMST DFS entropy companion](Computational-Geometry/Antic-Fiala-Gabriel-Stars-DFS-Entropy-20261228/README.md): exact star result and general bounds, not unrestricted source Q3.
 
