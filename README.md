@@ -10,6 +10,8 @@
 
 **[Exact minimal convex-order tests for all finite marked point sets](Geometry/Tokmachev-Projection-Convex-Order-Total-Splittability-20261228/All-Finite-Configurations.md)** · Canonical indispensable convex roofs, least max-affine arity and least projection dimension from all-marked coarsest regular subdivisions; finite-support counterexamples for every insufficient threshold. Extends the vertex-support result to arbitrary marks; dual cold and geometric priors credited.
 
+**[Planar boundary-supported convex order and repaired projection argument](Geometry/Tokmachev-Projection-Convex-Order-Total-Splittability-20261228/Planar-Boundary-Support.md)** · Exact all-probability continuous planar criterion, finite pairwise chord certificate, higher-dimensional obstruction prior-derived; fixes false unrestricted Tokmachev Lemma2 and unsupported crossing location while preserving the planar equal-centroid theorem. Bhandari finite and NRY cap results credited; dual cold.
+
 ## New exact mixing and formal algebra results · 28 December
 
 **[Sharp matrix-ring reset and rank-absorption mixing](Probability/Ayyer-Singla-Finite-Ring-Walk-Spectrum-Stationary-Reset-Mixing-20261228/README.md)** · Uniform worst-TV profile across all reset rates and field/dimension scales; exact uniform spectrum and semisimple stationary denominator. General denominator splitting is explicitly prior-derived from Ayyer–Singla II Thm3.2, finite rank law Kovacs prior; dual cold.

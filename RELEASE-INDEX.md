@@ -1,5 +1,9 @@
 # Chronological release index
 
+## December 28 — Planar boundary-supported convex order and source repair
+
+**[Planar boundary-supported convex order and repaired projection argument](Geometry/Tokmachev-Projection-Convex-Order-Total-Splittability-20261228/Planar-Boundary-Support.md)** · Exact all-probability continuous planar criterion, finite pairwise chord certificate, higher-dimensional obstruction prior-derived; fixes false unrestricted Tokmachev Lemma2 and unsupported crossing location while preserving the planar equal-centroid theorem. Bhandari finite and NRY cap results credited; dual cold.
+
 ## December 28 — Dense graph-core paper, exact mixing and unconditional Lean algebra
 
 [Standalone core paper, five pages](Discrete-Mathematics/Hell-Nesetril-1992-Core-Recognition-Independence-Three-20261228/paper.pdf): arbitrarily dense co-tripartite diameter-two hardness as proved companion, two independent reviews.
