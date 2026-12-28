@@ -1,5 +1,9 @@
 # Chronological release index
 
+## December 28 — Strict interior warped-product hot spots
+
+**[Hatcher's warped-product hot-spots conjecture: explicit affine counterexample](Geometry/Hatcher-Warped-Product-Hot-Spots-Affine-Warp-Counterexample-20261228/README.md)** · All total dimensions and every closed connected fiber after rescaling: a strictly increasing affine warp can yield a tied second Neumann eigenfunction with **all global maxima interior**. Exact scalar endpoint-chord criterion and explicit positive margin. Source v2 conjecture literal, mixed-mode and monotonicity prior; dual cold audits, not general planar Euclidean conjecture.
+
 ## December 28 — Output-optimal SBWT Boolean operations
 
 **[Output-optimal exact Boolean operations on compact DNA k-mer sets](Computer-Science/Alanko-Depuydt-Marchet-Puglisi-Linear-SBWT-Union-20261228/All-Boolean-Operations.md)** · All Boolean selections f(0,0)=0 including intersection, difference and symmetric difference in O(n+M) time and words, n padded input and M padded output. New canonical dummy-prefix enumeration via classical static-tree union; dual cold audits and 526,464 exact independently replayed small tests. O(n) union is the special case M≤n.
