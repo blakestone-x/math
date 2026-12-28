@@ -109,3 +109,8 @@ At ν=k critical, e.g. choose tails r_j proportional to a^j j^d, so s_j=w_j/λ_j
 ## Infinite-variance branching (§4.5)
 
 [Strict-intermediate functional stable theorem](Stable-Intermediate.md) completes the explicit preliminary §4.5 regime with all asymptotically geometric ratios and both homogeneous Poisson and canonical equilibrium starts. [Upper-critical/large stable temporal theorem](Stable-Critical-Large.md) contributes exact summable-vs-divergent Green-power boundary, stable independent increments and both starts. Both passed separate two cold mathematical audits; earlier Euclidean analogues and DGW single-time high case expressly credited. The latter theorem is finite-dimensional only; no jump-process Skorokhod claim or general offspring domain-of-attraction.
+
+
+## Further stable boundary regime
+
+   [Lower summable persistence boundary](Probability/Bojdecki-Gorostiza-Talarczyk-Hierarchical-Walks-Positive-Ratio-Gaussian-Occupation-Phases-20261228/Stable-Lower-Persistence.md): full C-path convergence, fresh H=1 oscillatory stable and equilibrium stable random slope under exact summability of the lower-tail ratio law; two cold reviews, no divergent-integral claim.

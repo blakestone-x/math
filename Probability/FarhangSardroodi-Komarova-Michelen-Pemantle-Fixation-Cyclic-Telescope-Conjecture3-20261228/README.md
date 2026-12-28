@@ -80,3 +80,8 @@ Sum k≤n/2 using summable (k+1)^-3/2 and √(n−k+1)≥c√(n+1); k>n/2 gives 
 ## 6. Limits of inference and a reusable deterministic theorem
 
 Identity (1) and bound (A) hold for any cyclically invariant vector of bounded real increments, irrespective of independence, and are strictly stronger than the zero-total source Theorem4. Thus any triangular family with max increment h_N→0 admits a uniform conditional reciprocal partition estimate depending only on the law of total T_N. For instance if T_N/a_N⇒Y, a_N→∞ and negative parts UI after scaling, then N E f_N/a_N→E Y^−, and size bias by Y^- under the successful event, provided E Y^- >0. If a_N bounded and T_N⇒Y with absolute UI, then N E f_N→E F(Y). These follow immediately by the same inequalities; no assertion that all such dependent laws are actual biological environments. The all-δ uniform result (D) uses the given source's specific three-point site distribution. No circle habitat, spatially interior mutant, non-small fixed-δ constant, or broader model claimed.
+
+
+## Follow-up
+
+   [Exact nonvanishing-variation coefficient](Probability/FarhangSardroodi-Komarova-Michelen-Pemantle-Fixation-Cyclic-Telescope-Conjecture3-20261228/Nonvanishing-Fitness.md), including continuous extension to the strong-variation endpoint C(1)≈0.592080027; two cold reviews. This is a limit from δ<1, not the reducible δ=1 dynamics.
