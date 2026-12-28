@@ -2,7 +2,7 @@
 
 ## Selected audited additions · 28 December 2026
 
-- [Every fixed compact Euclidean host: linear internal rigidity](Geometry/Brahme-Ott-Adams-Frick-Majhi-McBride-Fixed-Compact-Euclidean-GH-20261228/README.md). Exact positive GH/H constant for arbitrary fixed chord subsets, including fractal/boundary; classical ambient IAP and recent He/Brahme–Ott prior credited, no uniform bound.
+- [Every fixed compact Euclidean host: linear internal rigidity](Geometry/Brahme-Ott-Adams-Frick-Majhi-McBride-Fixed-Compact-Euclidean-GH-20261228/README.md). Exact positive GH/H constant for arbitrary fixed chord subsets, including fractal/boundary; classical ambient IAP and recent He/Brahme–Ott prior credited, no uniform bound. [Smooth norm counterexample](Geometry/Brahme-Ott-Adams-Frick-Majhi-McBride-Fixed-Compact-Euclidean-GH-20261228/Smooth-Norm-Chord-Counterexample.md) distinguishes normed chord hosts; fixed intrinsic tree prior credited.
 
 - [Keil–Mondal fixed arbitrary endpoint line clique](Computational-Geometry/Keil-Mondal-Fixed-Arbitrary-Endpoint-Lines-Maximum-Clique-20261228/README.md). Weighted exact XP algorithm even without stabbing; prior grounded results credited, reproducible finite smoke test.
 
