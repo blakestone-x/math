@@ -1,0 +1,3 @@
+# Scope
+
+Two independent cold mathematical/source audits passed. Exact original Cargèse 2024 Problem 5 output-sensitive question, negative unless P=NP even pair inputs. Exact rank-two structural characterization through prior Cluster Deletion and standard graph colorability; rank-capped and all fixed uniform input rank extension; graphic, regular, fixed finite-field classes and specified bounded-line classes inapproximability for full count. No full structural theorem for arbitrary input family, no approximation claim for unrestricted rank-two total count. Scope and conventional/direct prior gate recorded in paper; external priority and peer review provisional.
