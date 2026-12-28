@@ -5,3 +5,6 @@
 Source missing trigonometric family, classical Bessel expansions and Serier analytic sequence-map prior credited. Recent same authors' MIT bag work uses different boundary conditions. No claim of nonlinear nonuniqueness, sharp positive Hölder threshold or empirical measurement validation. Two cold mathematical reviews passed; historical priority provisional.
 
 [Complete proof](Proof.md) · [Hypercube cold audit](Audit-Hypercube.md) · [Director cold audit](Audit-Director.md).
+
+
+**Stronger nonlinear theorem:** [Discontinuity at the free spectrum itself](Pointwise-Inverse-Discontinuity.md), for every finite same-parity angular family. There exist smooth compactly supported potentials in every arbitrarily small zero ball, with norms bounded away from zero along the sequence, whose spectral data converge to free. Thus any local inverse, if it exists, fails continuity at the free spectrum. [Hypercube audit](Audit-Pointwise-Hypercube.md) · [Director audit](Audit-Pointwise-Director.md); classical norming deformations and Serier prior credited. No exact nonlinear nonuniqueness claim.

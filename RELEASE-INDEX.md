@@ -1,5 +1,11 @@
 # Chronological release index
 
+## December 28 — Faster Wheeler count and nonlinear AKNS inverse instability
+
+**[Exact deterministic Wheeler k-mer counting via linear-state all-start automaton](Computer-Science/Alanko-PerezLopez-Wheeler-Kmer-Counting-Linear-States-20261228/README.md)** · ≤3n−3 reachable nonempty endpoint intervals using laminar gap sets. O(n²) preprocessing and O(n^{log₂7} log(k+1)) exact arithmetic (or cubic naive), improving CPM2026's O(n⁴ log k). Gagie et al. all-start path coherence and Bille et al. single-start output-linear result credited. Two cold audits; no optimal exponent claim.
+
+**[Radial AKNS inverse discontinuity at the free spectrum](Mathematical-Physics/Gobin-Grebert-Helffer-Nicoleau-Radial-AKNS-Nonclosed-Range-20261228/Pointwise-Inverse-Discontinuity.md)** · Stronger than nonclosed derivative range: every finite same-parity angular family has smooth compactly supported potential sequences with nonvanishing norm but spectra converging to free. Classical regular isospectral deformations + uniform interior comparison; dual cold audits. No exact nonlinear nonuniqueness claim.
+
 ## December 28 — Local geometry of the barely-supercritical giant
 
 **[Growing-graph entire marked local limit and exact age moments](Probability/Jorritsma-Maillard-Morters-GrowingGraph-Sharp-BarelySupercritical-Rate-20261228/Giant-Local-Weak-Limit.md)** · Beyond full Conj2.6, the vanishing giant's fixed-radius neighborhoods approach an explicit harmonic critical Poisson one-spine tree, with exact root age density and all positive moments. Two cold audits of each consequence; known fixed-density/Palm and source many-to-one spine credited. Strict and superpolylog surplus regimes only.
