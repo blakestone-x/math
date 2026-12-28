@@ -1,0 +1,8 @@
+# Two mesh-smoothing questions from Amenta–Bern–Eppstein (1998/1999)
+
+[Original paper](https://arxiv.org/pdf/cs/9809081), *Optimal Point Placement for Mesh Smoothing*, §4 and §6. Two explicit open geometric convexity questions receive affirmative proofs in the stated orientation-preserving domains.
+
+- [Quadrilateral inradius](Quadrilateral-Inradius.md): for three fixed vertices and one moving vertex, every inradius superlevel is convex, including weakly convex closure. Uses projective offset wedges, local active-boundary curvature and a connectedness argument. This establishes the geometric premise for the source's quasiconvex optimization framework.
+- [Fixed-vertex solid angle](Fixed-Vertex-Solid-Angle.md): in every dimension, adding a movable ray to a fixed convex cone gives convex solid-angle superlevels in the admissible halfspace. Stronger reciprocal convexity and convex perspective. Classical BBL and gnomonic geometry (including Licht arXiv2610.05883) are credited. No claim of constant-time high-dimensional exact angle computation.
+
+[Independent source and mathematical audit](Audit-Prior.md) · [Second mathematical audit](Audit-Hypercube.md) · [Additional inradius check](Audit-Root-Inradius.md). Internal audit only; neither peer review nor settled priority. The original paper's existing LP framework is prior; no claim of a new general mesh-smoothing solver or new hardware application.

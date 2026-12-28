@@ -1,0 +1,36 @@
+import StoppedVariance
+
+#check StoppedVariance.second_moment_increment
+#print axioms StoppedVariance.second_moment_increment
+#check StoppedVariance.predictable_succ
+#print axioms StoppedVariance.predictable_succ
+#check StoppedVariance.increment_memLp
+#print axioms StoppedVariance.increment_memLp
+#check StoppedVariance.predictable_memLp
+#print axioms StoppedVariance.predictable_memLp
+#check StoppedVariance.increment_stronglyMeasurable
+#print axioms StoppedVariance.increment_stronglyMeasurable
+#check StoppedVariance.predictable_adapted
+#print axioms StoppedVariance.predictable_adapted
+#check StoppedVariance.increment_condExp_zero
+#print axioms StoppedVariance.increment_condExp_zero
+#check StoppedVariance.predictable_martingale
+#print axioms StoppedVariance.predictable_martingale
+#check StoppedVariance.predictable_isometry
+#print axioms StoppedVariance.predictable_isometry
+#check StoppedVariance.indicator_variance
+#print axioms StoppedVariance.indicator_variance
+#check StoppedVariance.predictable_variance_isometry
+#print axioms StoppedVariance.predictable_variance_isometry
+#check StoppedVariance.stopping_interval_measurable
+#print axioms StoppedVariance.stopping_interval_measurable
+#check StoppedVariance.stopping_variance_isometry
+#print axioms StoppedVariance.stopping_variance_isometry
+#check StoppedVariance.stopping_count
+#print axioms StoppedVariance.stopping_count
+#check StoppedVariance.stopped_occupation_bound
+#print axioms StoppedVariance.stopped_occupation_bound
+#check StoppedVariance.stopping_tail_variance_bound
+#print axioms StoppedVariance.stopping_tail_variance_bound
+#check StoppedVariance.rare_stopped_increment
+#print axioms StoppedVariance.rare_stopped_increment
