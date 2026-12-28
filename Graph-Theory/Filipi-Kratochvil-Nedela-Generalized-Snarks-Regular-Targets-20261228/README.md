@@ -101,3 +101,6 @@ Exact complete result for simple regular target all d≥3 (plus elementary d≤2
 [Independent mathematical/source audit 1](Audit-Prior.md) · [Independent mathematical/source audit 2](Audit-Probability.md).
 
 [Irregular branch-kernel and low-cycle targets](Irregular-Branch-Kernel-and-Low-Cycle-Targets.md): all simple targets obtained from a simple connected regular branch kernel by subdivisions and rooted tree fringe; plus exact decorated cyclic-word classification for all simple tree/unicyclic targets. The low-cycle results are elementary prior-derived, not extra named solves. [Complementary audit by regular antecedent author](Audit-Irregular-Hypercube.md) · [Independent mathematical audit](Audit-Irregular-Energy.md). No general arbitrary irregular-target theorem.
+
+
+[One-sided neighborhood entropy](One-Sided-Neighborhood-Entropy.md): extends the exact strength/cover equivalence to unequal complete bipartite targets and wider degree-separated recoverable-neighborhood bipartite targets. The entropy gap arises from a forced parallel port and reciprocal neighbor-degree weights; polynomial witness for fixed target. [Audit 1](Audit-OneSided-Energy.md) · [Audit 2](Audit-OneSided-Prior.md). Low-degree and unrestricted semiregular cases explicitly scoped.
