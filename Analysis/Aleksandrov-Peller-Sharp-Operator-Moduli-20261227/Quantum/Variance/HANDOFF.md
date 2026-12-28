@@ -2,6 +2,14 @@
 
 [Results](README.md) · [Paper](paper.pdf) · [Priority comparison](reviews/three-prior.md) · [Joint proof audit](reviews/nine-audit.md) · [Channel problem](../HANDOFF.md)
 
+## Removing tests by inertia
+
+Start with [the matrix fixed point](inertia.tex) and [its review](reviews/balanced-audit.md). For zero-sum lists the optimal guaranteed zero dimension follows from one application to the list, one to its negative, then three types of diagonal examples. The extension of an isometry between two stacked ranges needs zero padding only on the target side. The matrix roots at the fixed point can be singular.
+
+For $n=D(k-1)+1+s$ set $d=k-1$. At the first unresolved rank-three size, $D=5,n=11$, it now suffices to treat full-dimensional $\Omega_3$. More strongly, a least-$D$ counterexample must pass **every** [unequal-index inequality](allocation.tex). For $A_i$ spanning $\ell$ directions modulo scalars and summing to $\gamma I$, try to find indices $q_i$ with $\sum q_i-\min q_i\le\ell d+s$ and $\sum\lambda_{q_i+1}(A_i)\le\gamma$. Such a list would reduce the problem. For the eleven-level example the three signed rows on the first seven entries are $(6,-25,-11,-43,-11,-2,-8)$, $(-2,-27,27,-21,-1,-18,-56)$ and $(-4,-38,-16,-26,12,20,-26)$. The cyclic determinants at gap three are $1,1,9,5,1,3,11$. The perturbation estimate has strictly positive margin $1/7300-1/10000$.
+
+A strict interior state need not be realizable. The Pauli example with an extra summand in the paper rules out all interior states, even at very large $n$. In the full-dimensional case, try to enlarge a $(k-1)$-code in the complement of a line, keeping track of all possible readings there. Another test is to add one arbitrary row and column to the $D$-block obstruction. The resulting matrices need not commute.
+
 ## Rank three for variable system dimension
 
 The [three-line proof](cyclic.tex) and [affine complement argument](cayley.tex) give $n\ge\lfloor5D/2\rfloor$ for $D\ge2$. Write $Y=(\mathbb{CP}^{n-1})^3$ and $M$ for the zero locus of all mixed entries of the $D$ tests including $I$. The Euler class of $D-1$ copies of the nontrivial order-three complex character is the power $h^{D-1}$ on the lens space with coefficients in $\mathbb F_3$. The diagonal section shows it survives on the bundle with fiber $Y$. It survives on the subbundle with fiber $M$ if $H^i(Y,M)=0$ through $2D-2$.

@@ -44,6 +44,19 @@ The idea is to separate two tasks. First make the compressed matrices diagonal i
 * [Limitation of the curvature method](cyclic-limit.tex). The proved lower bound on the number of negative directions is within two of optimal at all $D\ge4,\ n\ge 2D+1$. Even the optimum cannot by itself reach the conjectural dimension for $D\ge5$. [Integer check](cyclic_check.py) · [Independent verification and correction record](reviews/cyclic-barrier-review.md) · [Second verifier](reviews/va-cyclic-check.py)
 * [Formal scope](formal/README.md). Lean verifies the two abstract linear index arguments and the integer cases for the larger-system theorem. The existence proofs rely on further mathematics outside these formalizations.
 
+## From spectral inequalities to scalar compressions
+
+**28 December 2026 · Third checkpoint.** Suppose $r$ Hermitian forms on $n$ dimensions sum to zero. If their numbers of strictly positive eigenvalues are $d_1\le\cdots\le d_r$ with sum $N$, the optimal guaranteed dimension on which all compressions vanish is
+$$
+\max\{0,n-N+d_1,N-(r-2)n-d_r\}.
+$$
+Every feasible list has a diagonal worst case. This also works for real symmetric forms. The [proof](inertia.tex) uses a fixed point for matrix square roots. One consequence is that a projective measurement and an arbitrary second measurement with the same labels have identical statistics on some subspace of dimension at least the smallest rank of an outcome of the projective one.
+
+For the general scalar problem, intersect the inequalities $p(A)\le\lambda_k(A)$ over all Hermitian elements of the system with $p(I)=1$. This is a convex outer bound on the possible readings. If it lies in an affine space of dimension at most three, then $n>D(k-1)$ suffices for a code, **regardless of the number of tests**. The proof repeatedly removes a set of constraints by a common zero compression. A singleton is necessarily attained. In contrast, with four tests and arbitrarily large $n$, the region can have interior with every interior point unattainable.
+
+* [Unequal eigenvalue indices](allocation.tex) give a stronger necessary condition on any smallest counterexample. The eleven-dimensional example there has full-dimensional outer region but still admits a reduction.
+* [Independent argument and prior work](reviews/balanced-audit.md). The complex two-form case follows from Li and Sze. The full classification of positive-index lists grew out of this review. These proofs have no Lean verification.
+
 ## Threshold for negative curvature in larger systems
 
 [Earlier literature report](reviews/variance-prior.md) · [Updated overlap assessment](reviews/three-prior.md) · [Proof audit](reviews/variance-audit.md) · [Coexistence check](reviews/coexistence-review.md) · [Lean verification of the unbounded integer case split](formal/README.md)
