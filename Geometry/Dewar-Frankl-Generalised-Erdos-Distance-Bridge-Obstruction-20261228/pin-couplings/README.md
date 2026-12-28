@@ -10,6 +10,19 @@ $$
 $$
 This would imply the strong maximum-pin bound by averaging. For a fixed connected simple graph with $v$ vertices and $k$ bridges the target is $\gg_G n^{v-1}/L^{k/2}$ labeled length records on injective drawings. **Both unrestricted problems remain open in this work.**
 
+## Thin arithmetic rectangles · 28 December 2026
+
+[Thin rectangles](thin-squares.md) proposes the sharp pin sum for **arbitrary subsets at inverse logarithmic density** in any planar arithmetic rectangle. Let the two steps be real-linearly independent, let $N$ be the product of the side counts and take any fixed $A>0$. For $n\ge2$ selected sites,
+$$
+           n\ge N/(\log(2N))^A
+                  \quad\Longrightarrow\quad
+           \sum_x D_x(P)\gg_A n^2/\sqrt{\log(2n)} .
+$$
+The proof chooses a depth at which the next block of residue digits has bounded conditional entropy loss. A separate estimate bounds the number of primes missed between the small-prime tests and the sieve on the sparse sets. The aspect ratio, angle and step lengths are unrestricted.
+
+* The many-piece version allows a common imaginary quadratic field and common minimum orders at split primes, under the stated size and integrality hypotheses. [Checks](check_thin_squares.py) · [Output](thin-squares-results.txt)
+* [Different denominators](mixed-poles.md) allows both steps and shifts to have different poles with a polylogarithmic cost per piece as specified there. A list depending on the pin bounds the possible cancellations between opposite orders. [Checks](check_mixed_poles.py) · [Output](mixed-poles-results.txt)
+
 ## Varying the grid · 28 December 2026
 
 [Affine translates](../pinned-604-additive-sets/affine-translates.md) applies the correlated label argument to translates of any affine grid, using a [uniform rotation estimate](../pinned-604-additive-sets/quadratic-rotations.md) in imaginary quadratic fields. [Gaussian steps](../pinned-604-additive-sets/gaussian-steps.md) handles a bounded number of distinct split primes per piece, and [rotated squares](../pinned-604-additive-sets/rotated-squares.md) constrains the relative orientations in a subquadratic sequence.
@@ -148,4 +161,4 @@ The conditional steps are subject to the specified repository arguments and inte
 
 ## Reproduction
 
-Run `python3 replay.py` in this directory. The [runner](replay.py) uses the standard library and compares all thirty-two scripts with their corresponding text outputs. The tests check finite identities, examples, counts and exponent calculations. They cannot verify the full proofs, the asymptotic estimates or novelty.
+Run `python3 replay.py` in this directory. The [runner](replay.py) uses the standard library and compares all thirty-four scripts with their corresponding text outputs. The tests check finite identities, examples, counts and exponent calculations. They cannot verify the full proofs, the asymptotic estimates or novelty.

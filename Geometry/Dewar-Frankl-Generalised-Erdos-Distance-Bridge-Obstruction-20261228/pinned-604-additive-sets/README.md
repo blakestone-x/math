@@ -13,6 +13,27 @@ $$
 
 The doubling bound $K$ is fixed. There is no fixed choice of generators, lattice, field, side lengths or angles. The argument permits these to change with $n$. In particular it goes beyond the [companion result for dense subsets of fixed progressions](../beyond-bridgeless/boxes.tex). Constants may deteriorate as $K$ grows. **The unrestricted pin and graph conjectures remain open in this work.**
 
+## Thin rectangles and frequent rotations · 28 December 2026
+
+[Thin rectangles](../pin-couplings/thin-squares.md) proposes the sharp pin sum for **arbitrary subsets at inverse logarithmic density** in any planar arithmetic rectangle. Let the two steps be real-linearly independent, let $N$ be the product of the side counts and take any fixed $A>0$. For $n\ge2$ selected sites,
+$$
+           n\ge N/(\log(2N))^A
+                  \quad\Longrightarrow\quad
+           \sum_x D_x(P)\gg_A n^2/\sqrt{\log(2n)} .
+$$
+The proof chooses a depth at which the next block of residue digits has bounded conditional entropy loss. A separate estimate bounds the number of primes missed between the small-prime tests and the sieve on the sparse sets. The aspect ratio, angle and step lengths are unrestricted.
+
+* The many-piece version allows a common imaginary quadratic field and common minimum orders at split primes, under the stated size and integrality hypotheses. [Checks](../pin-couplings/check_thin_squares.py) · [Output](../pin-couplings/thin-squares-results.txt)
+* [Different denominators](../pin-couplings/mixed-poles.md) allows both steps and shifts to have different poles with a polylogarithmic cost per piece as specified there. A list depending on the pin bounds the possible cancellations between opposite orders. [Checks](../pin-couplings/check_mixed_poles.py) · [Output](../pin-couplings/mixed-poles-results.txt)
+
+[Rotation spaces](rotation-spaces.md) applies to arbitrary planar sets with $\rho=n^{-2}\sum_x D_x$ small. Draw distinct $x,y$ uniformly, then take $z$ uniform on the circle at $x$ through $y$, or the next target in circular order. Suppose a single list of $m$ rotations captures $(z-x)/(y-x)$ with fixed positive probability. Write $k=\log(2m)$ and $L=\log(2n)$.
+
+* If $L\ge Ck^2$, all sites with $D_x\le n/10$ and their conjugates, after normalization at two such sites, belong to one number field of degree $D=O(k)$. If $L\ge Ck^3$, the individual logarithmic heights multiplied by $D$ are $O(k(1+\log n/\log(1/\rho))^2)$ for [uniform targets](dilate-height.md) and $O(kL^2)$ for [consecutive targets](consecutive-heights.md). Constants and the threshold on $\rho$ can depend on the success probability.
+* [Small sums with a dilate](dilate-height.md) bounds the full Mahler measure by $K^{O(1)}$ if $|A+\lambda A|\le K|A|$ for finite $A\subset\mathbb C$, $\lambda\ne0$ and $\log|A|\ge C\log^3(2K)$. [Dyadic sampling](dyadic-sampler.md) and [the sampling walk](sampling-walk.md) supply a progression in $4A-4A$. They use ideas of Fei and of Hosseini, Kelley and Lovett. The notes also give a total variation estimate in arbitrary finite abelian groups.
+* [Sparse comparisons](sparse-tangents.md) gives logarithmic random samples for infinitesimal motions and local stability under $\max D_x\le(1/2-\sigma)n$ for fixed $\sigma>0$. [Different shifts](branching-shifts.md) gives a sharp sum on Gaussian squares allowing bounded losses of digits on most pairs with further restrictions on leading digits.
+
+These are proposed proofs for independent review. A general set with few distances need not be known to have a short rotation list or a sufficiently dense grid cover. **Strong #604 remains open.**
+
 ## Recovering the sites from a few pins · 28 December 2026
 
 [Tangents at rich bisectors](tangent-rank.md) gives a proposed restriction for **arbitrary** planar sets. For $n$ distinct sites, let $r_1$ be the dimension of velocity fields preserving all pinned equalities to first order. With an absolute $c>0$,
@@ -194,10 +215,17 @@ A failure of the sharp support bound for **all injective hinges** would imply th
 
 Three internal mathematical reviews of the bounded-doubling argument and its dependencies found no fatal gap. Separate reviews covered the hinge estimates, the operator decomposition, the extension arguments and the original localization proof. The working drafts include later refinements. None of this is external peer review or formal verification. We do not assert priority.
 
-Use Python 3.10 or later with assertions enabled and no third-party modules. Run `python3 -B replay.py` in this directory to compare all fifty-eight scripts with their saved outputs, or run the commands individually.
+Use Python 3.10 or later with assertions enabled and no third-party modules. Run `python3 -B replay.py` in this directory to compare all sixty-five scripts with their saved outputs, or run the commands individually.
 
 | Command | Saved output | Diagnostic |
 |---|---|---|
+| `python3 check_dyadic_sampler.py` | [dyadic-sampler-results.txt](dyadic-sampler-results.txt) | Cancellation across dyadic shifts and moments for a fourfold convolution |
+| `python3 check_sampling_walk.py` | [sampling-walk-results.txt](sampling-walk-results.txt) | Reverse exposure, cyclic kernels and boxes in a cyclic model |
+| `python3 check_dilate_height.py` | [dilate-height-results.txt](dilate-height-results.txt) | Polynomial fibers, reflected roots, entropy and two partners |
+| `python3 check_rotation_spaces.py` | [rotation-spaces-results.txt](rotation-spaces-results.txt) | Rational subspaces, transport and two kinds of lines |
+| `python3 check_consecutive_heights.py` | [consecutive-heights-results.txt](consecutive-heights-results.txt) | Multipliers around cycles, linear systems and repeated chords |
+| `python3 check_sparse_tangents.py` | [sparse-tangents-results.txt](sparse-tangents-results.txt) | Erased anchors, repeated directions and Jacobian certificates |
+| `python3 check_branching_shifts.py` | [branching-shifts-results.txt](branching-shifts-results.txt) | Defects at split primes and incompatible translations |
 | `python3 check_coordinate_seeds.py` | [coordinate-seeds-results.txt](coordinate-seeds-results.txt) | Recovering coordinates, certificates and changing the sample |
 | `python3 check_private_rows.py` | [private-rows-results.txt](private-rows-results.txt) | Moment curve polynomials, local evaluation and labeled row spans |
 | `python3 check_incident_directions.py` | [incident-directions-results.txt](incident-directions-results.txt) | Multiple zeros and grouping on projective curves |

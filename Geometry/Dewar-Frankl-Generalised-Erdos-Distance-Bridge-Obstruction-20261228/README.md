@@ -1,5 +1,28 @@
 # Generalized Erdős distances and the role of bridges
 
+## Erdős 604 · Thin rectangles and frequent rotations · 28 December 2026
+
+[Thin rectangles](pin-couplings/thin-squares.md) proposes the sharp pin sum for **arbitrary subsets at inverse logarithmic density** in any planar arithmetic rectangle. Let the two steps be real-linearly independent, let $N$ be the product of the side counts and take any fixed $A>0$. For $n\ge2$ selected sites,
+$$
+           n\ge N/(\log(2N))^A
+                  \quad\Longrightarrow\quad
+           \sum_x D_x(P)\gg_A n^2/\sqrt{\log(2n)} .
+$$
+The proof chooses a depth at which the next block of residue digits has bounded conditional entropy loss. A separate estimate bounds the number of primes missed between the small-prime tests and the sieve on the sparse sets. The aspect ratio, angle and step lengths are unrestricted.
+
+* The many-piece version allows a common imaginary quadratic field and common minimum orders at split primes, under the stated size and integrality hypotheses. [Checks](pin-couplings/check_thin_squares.py) · [Output](pin-couplings/thin-squares-results.txt)
+* [Different denominators](pin-couplings/mixed-poles.md) allows both steps and shifts to have different poles with a polylogarithmic cost per piece as specified there. A list depending on the pin bounds the possible cancellations between opposite orders. [Checks](pin-couplings/check_mixed_poles.py) · [Output](pin-couplings/mixed-poles-results.txt)
+
+[Rotation spaces](pinned-604-additive-sets/rotation-spaces.md) applies to arbitrary planar sets with $\rho=n^{-2}\sum_x D_x$ small. Draw distinct $x,y$ uniformly, then take $z$ uniform on the circle at $x$ through $y$, or the next target in circular order. Suppose a single list of $m$ rotations captures $(z-x)/(y-x)$ with fixed positive probability. Write $k=\log(2m)$ and $L=\log(2n)$.
+
+* If $L\ge Ck^2$, all sites with $D_x\le n/10$ and their conjugates, after normalization at two such sites, belong to one number field of degree $D=O(k)$. If $L\ge Ck^3$, the individual logarithmic heights multiplied by $D$ are $O(k(1+\log n/\log(1/\rho))^2)$ for [uniform targets](pinned-604-additive-sets/dilate-height.md) and $O(kL^2)$ for [consecutive targets](pinned-604-additive-sets/consecutive-heights.md). Constants and the threshold on $\rho$ can depend on the success probability.
+* [Small sums with a dilate](pinned-604-additive-sets/dilate-height.md) bounds the full Mahler measure by $K^{O(1)}$ if $|A+\lambda A|\le K|A|$ for finite $A\subset\mathbb C$, $\lambda\ne0$ and $\log|A|\ge C\log^3(2K)$. [Dyadic sampling](pinned-604-additive-sets/dyadic-sampler.md) and [the sampling walk](pinned-604-additive-sets/sampling-walk.md) supply a progression in $4A-4A$. They use ideas of Fei and of Hosseini, Kelley and Lovett. The notes also give a total variation estimate in arbitrary finite abelian groups.
+* [Sparse comparisons](pinned-604-additive-sets/sparse-tangents.md) gives logarithmic random samples for infinitesimal motions and local stability under $\max D_x\le(1/2-\sigma)n$ for fixed $\sigma>0$. [Different shifts](pinned-604-additive-sets/branching-shifts.md) gives a sharp sum on Gaussian squares allowing bounded losses of digits on most pairs with further restrictions on leading digits.
+
+These are proposed proofs for independent review. A general set with few distances need not be known to have a short rotation list or a sufficiently dense grid cover. **Strong #604 remains open.**
+
+The plane, grid and prescribed-root guides have 116 finite checks in this release.
+
 ## Erdős 604 · Recovering the sites from a few pins · 28 December 2026
 
 [Tangents at rich bisectors](pinned-604-additive-sets/tangent-rank.md) gives a proposed restriction for **arbitrary** planar sets. For $n$ distinct sites, let $r_1$ be the dimension of velocity fields preserving all pinned equalities to first order. With an absolute $c>0$,
