@@ -94,3 +94,8 @@ For arbitrary (not finite) G<=_cx H, support necessarily [a,b] (use calls/puts),
 ## 7. Significance and boundaries
 
 Theorem B provides a reservoir construction for joint mixability of entirely unrelated laws, with common uniform interval length but differing translations, even with heterogeneous atomic residuals and some marginals lacking any uniform density piece. The finite equality constraints isolate at most two fractional rows, which allows exact correction, not approximate variance minimization. Theorem A then gives *all* aggregate distributions for heterogeneous uniformly nondegenerate bounded marginals. It extends the source uniform result and prior homogeneous bounded-density result in a genuinely different direction; no improvement of their homogeneous constant claimed. The general smoothness conjecture is already false as He showed; the positive regularity class is explicit and avoids that counterexample. Theorems do not assert necessity of density/width hypotheses, sharp dimension threshold, arbitrary smooth endpoint degeneracy, or general aggregation-set characterization when equality fails. No financial product recommendation or data application. Two independent cold mathematical/source audits passed.
+
+
+## Follow-up
+
+   [Multivariate rectangular reservoir](Probability/Mao-Wang-Wang-Heterogeneous-Aggregation-Uniform-Reservoir-20261228/Vector-Reservoir.md): exact prescribed vector sum laws throughout a support-width neighborhood, even arbitrarily correlated targets and entirely heterogeneous atomic residuals. Two cold audits; Shmalo homogeneous AC convolution-power and convex-body prior explicitly credited. No vector convex-order or optimal dimension threshold claim.
