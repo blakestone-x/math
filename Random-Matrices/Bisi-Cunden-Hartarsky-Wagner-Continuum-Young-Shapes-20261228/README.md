@@ -73,3 +73,7 @@ Given any compactly supported probability ν on [0,∞), take a nondecreasing qu
 ## 7. Limits of claim
 
 This covers first §8 question in explicit broad bounded nondegenerate topology. It does not classify non-Young or skew patterns, nor unbounded rescaled dimensions where support and high moment bounds may fail, nor edge statistics of singular values. No claim the finite original combinatorial identity is new; novelty provisional for the complete continuum classification and exact moment/inverse formulas. Independent cold reviews explicitly reconstructed geometric staircase convergence and antidiagonal interpolation, normalization of the corrected source M/G, moment variance shared-edge cases, compact moment inversion and range realization. The broader Zhu prior has been explicitly included above.
+
+## Unbounded-shape and finite-variance extension
+
+[Companion theorem](Unbounded-Local-L1-Global-Stieltjes.md): arbitrary possibly infinite-area thin-tail lower sets in local L¹, finite entry variance, all probability invariants (including moment-indeterminate laws), global exact Stieltjes inverse, absolute continuity and limiting moment criterion. A single vanishing-width long row shows empirical moment convergence is not automatic. Prior bounded graphon LSD credited; no skew/non-thinning shape claim.

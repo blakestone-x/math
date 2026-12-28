@@ -2,7 +2,7 @@
 
 ## Selected independently audited mathematical milestones · 28 December 2026
 
-- [Continuum Young-matrix shape classification](Random-Matrices/Bisi-Cunden-Hartarsky-Wagner-Continuum-Young-Shapes-20261228/README.md): exact isospectral invariant and full compact-parameter range for bounded nondegenerate shapes; graphon LSD is prior.
+- [Continuum Young-matrix shape classification](Random-Matrices/Bisi-Cunden-Hartarsky-Wagner-Continuum-Young-Shapes-20261228/README.md): exact inverse invariant, now [all probability parameters and global Stieltjes law](Random-Matrices/Bisi-Cunden-Hartarsky-Wagner-Continuum-Young-Shapes-20261228/Unbounded-Local-L1-Global-Stieltjes.md) for thin-tail local limits; prior bounded graphon LSD credited.
 - [IID depth environment fluctuations](Probability/Kammerer-He-DepthWeighted-Recursive-Tree-Genealogical-Boundary-20261228/IID-Chernoff-Localization.md): exact cube-root clock correction and two-thirds-power depth-displacement law; new companion, not a new named conjecture count.
 
 - [Complete finite global-coalition conjecture](Graph-Theory/Anholcer-Besharati-Mojdeh-Samadzadeh-GlobalCoalitions-20261228/Actual-Global-Coalitions-Lean/README.md): actual theorem and attaining partition, 58 Lean declarations, fresh independent replay.
