@@ -92,6 +92,9 @@
 
 **[Pinwheel Covering PSPACE-hard arbitrarily close below sharp universal density](Graph-Algorithms/Pinwheel-Covering-PSPACE-Near-Universal-Density-20261229/README.md)** · Exact rational-interval PSPACE-completeness in any neighborhood immediately under known universal sufficiency τ. Prior threshold/dyadic transform credited, no all intermediate intervals or irrational comparison claim. Two cold audits.
 
+
+**[Pinwheel Covering actual finite reverse-slack proof core in Lean](Graph-Algorithms/Fotakis-Et-Al-Pinwheel-Covering-PSPACE-Complete-20261229/Lean-Actual-Finite-Reverse-Slack/README.md)** · Literal window clock/payload counts, common modular cut, exact phase saturation, full-day rank descent, endpoint mass averaging including repeated periods, retained length. 55 names/110 independent standard-only reports. Source compiler and full PSPACE inference remain prose.
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.

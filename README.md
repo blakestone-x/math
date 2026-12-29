@@ -130,6 +130,9 @@
 **[Pinwheel Covering PSPACE-hard arbitrarily close below sharp universal density](Graph-Algorithms/Pinwheel-Covering-PSPACE-Near-Universal-Density-20261229/README.md)** · Exact rational-interval PSPACE-completeness in any neighborhood immediately under known universal sufficiency τ. Prior threshold/dyadic transform credited, no all intermediate intervals or irrational comparison claim. Two cold audits.
 
 
+**[Pinwheel Covering actual finite reverse-slack proof core in Lean](Graph-Algorithms/Fotakis-Et-Al-Pinwheel-Covering-PSPACE-Complete-20261229/Lean-Actual-Finite-Reverse-Slack/README.md)** · Literal window clock/payload counts, common modular cut, exact phase saturation, full-day rank descent, endpoint mass averaging including repeated periods, retained length. 55 names/110 independent standard-only reports. Source compiler and full PSPACE inference remain prose.
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 **Geometric entropy priority correction (28 December):** [He WRS-P004712-v1](https://worldresearchstate.com/research/papers/WRS-P004712/v/1/) already covers all labelled Euclidean varying-radius regimes, including near-diameter cube and torus. [Exact packet comparison](Probability/Vippathalla-Coon-Badiu-Random-Geometric-Graph-Entropy-All-Fixed-Radii-Exact-Universal-Region-20261226/Priority-Editorial-20261228.md) distinguishes remaining general-norm, dense structural and explicit one-dimensional refinements. All priority provisional.
