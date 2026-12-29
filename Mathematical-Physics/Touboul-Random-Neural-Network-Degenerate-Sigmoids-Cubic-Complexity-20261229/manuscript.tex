@@ -1,0 +1,225 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.93in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\title{Cubic equilibrium complexity at every finite odd-order\\
+degeneracy of random neural networks}
+\author{Blake Stone\\Independent research with substantial AI assistance}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Touboul's recent variational theorem determines the annealed equilibrium complexity of Gaussian random recurrent neural networks. Its transition analysis covers an activation with nonzero cubic correction but leaves higher-order degeneracies open. We show that the complexity remains cubic in the distance from the transition for every finite negative odd-order first nonlinearity, though its coefficient changes with the order and its equilibrium shell changes scale. The proof uses an exactly variance-matched Gaussian comparison with a fourth-order duality error, and a Gaussian integration by parts identity that cancels all linear nonlinear corrections simultaneously. We obtain explicit local shell profiles and a global result under the source's Lipschitz-one hypothesis.
+\end{abstract}
+
+\section{Model and theorem}
+Consider the random recurrent neural network
+\[
+ \dot x_i=-x_i+\sum_{j=1}^n J_{ij}S(x_j),\qquad
+ J_{ij}\overset{\mathrm{iid}}{\sim}N(0,\sigma^2/n).
+\]
+We impose Touboul's assumptions (A) \cite{T}: $S:\R\to\R$ is bounded, $C^2$ and globally Lipschitz, $S(0)=0$, $S'(0)=1$, $S(y)\ne0$ for $y\ne0$, and the supremum $\bar s=\sup S^2$ is attained only on a Lebesgue-null set. We will additionally suppose that, for some integer $k\ge1$ and $a>0$, $S$ is $C^{2k+1}$ near zero and
+\begin{equation}\label{local}
+ S(y)=y-ay^{2k+1}+o(|y|^{2k+1}),\qquad
+ S'(y)=1-a(2k+1)y^{2k}+o(|y|^{2k}).
+\end{equation}
+No parity assumption away from zero is imposed. Write $q_n(x)=n^{-1}\sum_i S(x_i)^2$ and
+\[
+ N_n(\delta,r)=\#\{x:x=JS(x),\ \delta\le q_n(x)\le r\},
+ \qquad
+ \Sigma_{\delta,r}(\sigma)=
+ \lim_{n\to\infty}n^{-1}\log\E N_n(\delta,r).
+\]
+We take $0<\delta<\bar s$, $\delta<r\le\infty$. Existence and the variational formula for this limit are due to Touboul \cite[Proposition 13]{T}. This is the annealed complexity, not the expectation of a logarithm or a typical count.
+
+For $Z\sim N(0,1)$ put $m_{2j}=\E Z^{2j}$ and define
+\[
+ A=a m_{2k+2},\qquad B=4k^2a^2 m_{4k},\qquad
+ b_c=A^{-1/k},\qquad b_m=(2/(3A))^{1/k},
+\]
+\[
+ p_k(b)=B b^{2k}(1-A b^k),\qquad
+ C_k=\frac{4B}{27A^2}
+     =\frac{16 k^2m_{4k}}{27m_{2k+2}^2}.
+\]
+
+\begin{theorem}\label{main}
+Under the preceding assumptions, there exists $r_0>0$ such that, as $\varepsilon=\sigma-1\downarrow0$:
+\begin{enumerate}
+\item For every fixed $0<r\le r_0$, uniformly for $0<\delta<(b_m/2)\varepsilon^{1/k}$,
+\[
+ \Sigma_{\delta,r}(1+\varepsilon)=C_k\varepsilon^3+o(\varepsilon^3).
+\]
+\item For every fixed $0<b_1<b_2$ with $b_1<b_c$,
+\[
+ \Sigma_{b_1\varepsilon^{1/k},\,b_2\varepsilon^{1/k}}
+ (1+\varepsilon)
+ =\varepsilon^3\max_{b\in[b_1,b_2]\cap[0,b_c]}p_k(b)
+   +o(\varepsilon^3).
+\]
+\item For every $\theta>b_c$, for all sufficiently small $\varepsilon$ and all $\theta\varepsilon^{1/k}<r\le r_0$,
+\[
+ \Sigma_{\theta\varepsilon^{1/k},r}(1+\varepsilon)
+ \le -c_\theta\varepsilon^2
+\]
+with $c_\theta>0$. Below the transition, there are $c>0$ and $\eta_0>0$ such that for $0<\eta<\eta_0$ and $0<\delta<r\le r_0$,
+$\Sigma_{\delta,r}(1-\eta)\le-c\eta^2$.
+\end{enumerate}
+If additionally $|S'|\le1$ on $\R$ (source assumption (A')), the upper restriction $r\le r_0$ can be removed, including $r=\infty$. In particular the global complexity $\Sigma(1+\varepsilon)=\sup_{\delta>0}\Sigma_{\delta,\infty}(1+\varepsilon)$ equals $C_k\varepsilon^3+o(\varepsilon^3)$.
+\end{theorem}
+
+For $k=1$, $C_1=16/81$ and $b_m=2/(9a)$, the coefficient and shell of Touboul's Theorems 3--5, with a weaker error statement here. The cubic law for the hyperbolic tangent was obtained by Stubenrauch et al.\ \cite{S}, superseding the earlier coefficient in Wainrib and Touboul \cite{WT}, as discussed in \cite{T}. Touboul explicitly leaves vanishing quadratic and cubic corrections outside his transition theorem. The new scope is every finite higher odd first contraction, $k\ge2$. For example $k=2$ gives $C_2=448/405$ and shell scale $\sqrt{\varepsilon}$. The result does not address unrestricted degeneracy or infinitely flat activations.
+
+\section{Variational comparison with a matched Gaussian}
+We use the source's Kac--Rice, determinant and variational results as a black box. For a density $\nu$ with finite second moment, write $q(\nu)=\int S^2\,d\nu$, $m_2(\nu)=\int y^2\,d\nu$, and $H(\nu)$ for differential entropy. The source functional is
+\[
+ F(\nu,\tau)=H(\nu)-\tfrac12\log(2\pi\sigma^2q(\nu))
+ -\frac{m_2(\nu)}{2\sigma^2q(\nu)}
+ +\tfrac12\int\log(1+\tau S'^2)\,d\nu-\frac{\tau}{2\sigma^2}.
+\]
+For $q>0$ and $0\le\tau\le\sigma^2$, the dual function is
+\[
+ \Psi(q,\tau,\lambda)=
+ \log\E\!\left[\sqrt{1+\tau S'(\sigma\sqrt q Z)^2}
+ e^{-\lambda(S(\sigma\sqrt q Z)^2-q)}\right]
+ -\frac{\tau}{2\sigma^2}.
+\]
+By \cite[Proposition 11]{T}, for $0<q<\bar s$,
+\begin{equation}\label{dual}
+ g(q,\tau):=\sup_{\nu:q(\nu)=q}F(\nu,\tau)
+ =\inf_{\lambda\in\R}\Psi(q,\tau,\lambda),\qquad
+ \Sigma_{\delta,r}=\sup_{\substack{\delta\le q\le r\\0\le\tau\le\sigma^2}}
+ g(q,\tau),
+\end{equation}
+with $q\ge\bar s$ contributing $-\infty$.
+
+Let $Y=\sqrt v Z$, $\nu_v=N(0,v)$, and $U(y)=S(y)-y$. Put
+\[
+ R(v)=\frac{\E S(Y)^2}{v},\qquad D(v)=\E S'(Y)^2.
+\]
+Gaussian integration by parts, $\E[YU(Y)]/v=\E U'(Y)$, gives the exact cancellation
+\begin{equation}\label{cancel}
+ D(v)-R(v)=\E U'(Y)^2-\frac{\E U(Y)^2}{v}.
+\end{equation}
+Consequently
+\begin{equation}\label{exp}
+ R(v)=1-2A v^k+o(v^k),\qquad
+ D(v)-R(v)=B v^{2k}+o(v^{2k}).
+\end{equation}
+Indeed \eqref{local} and bounded Lipschitz $S$ imply the global domination
+$|U(y)|\le C|y|^{2k+1}$ and $|U'(y)|\le C|y|^{2k}$; dominated convergence gives the expansion. In \eqref{cancel} the coefficient of $v^{2k}$ is
+$a^2[(2k+1)^2m_{4k}-m_{4k+2}]=B$ by Gaussian moments. This identity avoids expanding any intermediate higher-order Taylor coefficients.
+
+The map $q(v)=vR(v)=\E S(\sqrt v Z)^2$ is strictly increasing for small $v>0$, since differentiating gives
+\[
+ q'(v)=\E\left[S(\sqrt v Z)S'(\sqrt v Z)Z/\sqrt v\right]\longrightarrow1.
+\]
+Domination by $\|S'\|_\infty^2 Z^2$ justifies differentiation and convergence. Thus sufficiently small $q$ has a matched Gaussian $\nu_v$, with $v/q\to1$. Define
+\[
+ \beta=\sigma^2 q(v),\quad
+ \rho=v/\beta=\frac1{\sigma^2R(v)},\quad
+ \lambda=\tfrac12(1/v-1/\beta).
+\]
+
+\begin{lemma}\label{gap}
+For small $|\varepsilon|=|\sigma-1|$, $v>0$ sufficiently small, and $0\le\tau\le\sigma^2$,
+\[
+ 0\le g(q(v),\tau)-F(\nu_v,\tau)
+ \le C(|\varepsilon|+v^k+\tau)^2v^{2k}.
+\]
+\end{lemma}
+\begin{proof}
+Gaussian feasibility gives the lower bound. Factoring
+$e^{-y^2/(2\beta)-\lambda S(y)^2}
+=e^{-y^2/(2v)}e^{\lambda(y^2-S(y)^2)}$ in the dual and using $\E S(Y)^2=q(v)$ gives the exact identity
+\[
+ \Psi(q(v),\tau,\lambda)-F(\nu_v,\tau)
+ =\log\E e^H-\E H,\qquad
+ H=\tfrac12\log(1+\tau S'(Y)^2)+\lambda(Y^2-S(Y)^2).
+\]
+The constants cancel using $\lambda v=(1-\rho)/2$. Subtract the deterministic term $\frac12\log(1+\tau)$ from $H$ to obtain $H_0$. Globally,
+\[
+ |H_0|\le C[\tau|Y|^{2k}+|\lambda||Y|^{2k+2}],
+ \qquad |H_0|\le C[\tau+|\lambda|Y^2].
+\]
+The first uses \eqref{local} and the corresponding global polynomial bounds; the second uses bounded $S'$ and $|S(y)|\le\|S'\|_\infty|y|$. Also $|\lambda|v=O(|\varepsilon|+v^k)\to0$. Use
+$\log\E e^{H-\E H}\le\frac12\E[(H-\E H)^2e^{|H-\E H|}]$, which follows from the exponential Taylor inequality. The first bound controls the squared term by $v^{2k}(\tau+|\lambda|v)^2$ times a fixed polynomial in $|Z|$, and the second controls its exponential by a constant times $e^{C|\lambda|v Z^2}$, with centering bounded likewise. Gaussian weighted polynomial moments are uniformly finite for small $|\lambda|v$. Taking the dual upper bound proves the claim.
+\end{proof}
+
+\section{Scalar maximization}
+Write $F_G=F(\nu_v,\tau)$ and $t=\tau R(v)$. The source's Gaussian entropy formula, and Taylor expansion of the log about $R(v)$, give
+\begin{align}
+ F_G&=F_0(\rho,t)+\frac{\tau(D(v)-R(v))}{2(1+\tau R(v))}
+        +O(\tau^2 v^{2k}), \label{scalar}\\
+ F_0(\rho,t)&=\tfrac12[1+\log\rho-\rho+\log(1+t)-\rho t].
+\end{align}
+The Taylor error holds uniformly in bounded $\tau$, since
+$\E(S'(Y)^2-R(v))^2=O(v^{2k})$ and the second derivative of
+$\log(1+\tau x)$ is bounded in absolute value by $\tau^2$ on $x\ge0$.
+The concave scalar function $F_0$ on $t\ge0$ has optimizer
+\[
+ t_0=(1/\rho-1)_+=(\sigma^2 R(v)-1)_+.
+\]
+Its maximum is zero when $\rho\le1$, and
+$\frac12(1+\log\rho-\rho)$ when $\rho>1$. On bounded $t$ the curvature gives $F_0(\rho,t)\le\max F_0-c(t-t_0)^2$ uniformly near $\rho=1$, including a boundary maximum.
+
+\subsection{Localization}
+We first restrict to small $q$, equivalently small $v$. Choosing $\lambda=0$ and Jensen's inequality in \eqref{dual} gives
+\[
+ g(q,\tau)\le \tfrac12\log(1+\tau D(\beta))-\frac{\tau}{2\sigma^2}.
+\]
+By \eqref{exp}, $D(\beta)\le1$ for small $\beta$. Thus
+$g\le\varepsilon\tau-c\tau^2$ for $\sigma$ close to one, uniformly in $0\le\tau\le\sigma^2$.
+For $\varepsilon>0$, all $\tau\ge C_0\varepsilon$ for a sufficiently large fixed $C_0$ yield $g\le-c'\varepsilon^2$.
+
+With $\tau\le C_0\varepsilon$, if $v^k\ge K\varepsilon$ for sufficiently large fixed $K$, then $\rho-1\ge c v^k$. Therefore $F_0\le-c'v^{2k}$. By \eqref{scalar}, its correction is $O(\varepsilon v^{2k})$, and Lemma~\ref{gap} gives error $O(v^{4k})$. By taking $v,\varepsilon$ small enough these errors are absorbed, yielding $g\le-c''v^{2k}\le-c'''\varepsilon^2$.
+
+If $\sigma=1-\eta$ with small $\eta>0$, the Jensen bound handles $\tau\ge C_0(\eta+v^k)$ by $g\le-c(\eta+v^k)^2$. For smaller $\tau$, $\rho-1\ge c(\eta+v^k)$ by \eqref{exp}, so $F_0\le-c'(\eta+v^k)^2$ again. Corrections in \eqref{scalar} and Lemma~\ref{gap} are respectively $O((\eta+v^k)v^{2k})$ and $O((\eta+v^k)^2v^{2k})$, negligible uniformly relative to $(\eta+v^k)^2$ for small parameters (use $v^{2k}\le(\eta+v^k)^2$). Thus $g\le-c''\eta^2$ for all small $q$ and allowable $\tau$.
+
+\subsection{Critical profile}
+It suffices above the transition to consider $v^k\le K\varepsilon$ and $\tau\le C_0\varepsilon$. Set $b=v/\varepsilon^{1/k}$. Uniformly on this range,
+\[
+ D(v)-R(v)=B v^{2k}+o(\varepsilon^2),\quad
+ R(v)=1-2A v^k+o(\varepsilon),\quad
+ t_0=2\varepsilon(1-A b^k)_++o(\varepsilon).
+\]
+The comparison gap and Taylor errors are $O(\varepsilon^4)$, so
+\[
+ g(q,\tau)=F_0(\rho,t)+(B/2)\tau v^{2k}+o(\varepsilon^3).
+\]
+By the uniform quadratic curvature, a linear correction in $t-t_0$ of size $O(v^{2k})|t-t_0|$ can be absorbed with an error $O(v^{4k})$. Hence
+\[
+ \sup_\tau g(q,\tau)
+ \le \varepsilon^3 B b^{2k}(1-A b^k)_+
+   +o(\varepsilon^3).
+\]
+For $b$ in a compact subset of $(0,b_c)$, $\rho<1$, the maximum scalar value is zero, and the feasible choice $\tau=t_0/R(v)$ yields the matching lower bound by the Gaussian itself. For bounded $b\ge\theta>b_c$, $\rho-1\ge c_\theta\varepsilon$; the negative scalar maximum is at most $-c'_\theta\varepsilon^2$, dominating all cubic corrections. The preceding localization extends this last bound uniformly to all $v/\varepsilon^{1/k}\ge\theta$ in the small-$v$ range.
+
+Since $q(v)/v\to1$, the same profiles hold with $b=q/\varepsilon^{1/k}$ on bounded ranges, using a slightly smaller $\theta'>b_c$ for the one-sided exponential upper bound. Taking the supremum in \eqref{dual} on a shell gives its stated profile: if $b_1<b_c$, there is a positive profile value inside the shell and the maximum in $[b_1,b_2]\cap[0,b_c]$ can be approached by interior $b$ with $0<b<b_c$. The lower bound comes from those matched Gaussians; the upper bound is uniform. Finally the maximum over all $b$ is achieved at $A b^k=2/3$, giving $C_k=4B/(27A^2)$. Choosing $v=b_m\varepsilon^{1/k}$ attains this leading value inside every fixed local upper radius and above all the cutoffs $\delta$ of part 1 for small $\varepsilon$. This proves the local statements, with $r_0$ chosen within the proven small-$q$ range.
+
+\section{Globalization for Lipschitz-one activations}
+Suppose $|S'|\le1$ on $\R$. The strict local correction in \eqref{local} then implies that some $c>0$ satisfies
+\[
+ S(y)^2\le y^2[1-c\min(|y|^{2k},1)]\qquad(y\in\R).
+\]
+Near zero this is the expansion; on compact annuli away from zero use the deficit in $|S|$ at a small positive or negative endpoint and the global Lipschitz-one bound to keep a strictly positive absolute deficit. For large $|y|$ use boundedness of $S$. For any fixed lower bound $q\ge r_0$, $\beta=\sigma^2q$ is bounded away from zero uniformly for $\sigma$ close to one. With $Y=\sqrt\beta Z$, we thus have $S(Y)^2/q\le \sigma^2 W$ for a random variable $W=Z^2[1-c'\min(|Z|^{2k},1)]$ with $0\le W\le Z^2$, $\E W<1$, and fixed $c'>0$. Choose $\lambda=-\theta/q$ in the dual. The bound on $S'$ gives
+\[
+ g(q,\tau)\le \kappa(\sigma)+\log \E e^{\theta(\sigma^2 W-1)},
+ \qquad \kappa(\sigma)=\log\sigma-\tfrac12+\tfrac1{2\sigma^2},
+\]
+for $\sigma\ge1$ by the source's scalar bound. At $\sigma=1$ the derivative of the log moment at $\theta=0$ is $\E W-1<0$. A fixed small positive $\theta$ therefore makes the right side negative uniformly in $\sigma$ sufficiently close to one by continuity and Gaussian exponential domination. This excludes every $q\ge r_0$ from the maximal cubic complexity and proves the global upper shell statement. Below one the global assertion already follows from Touboul's Corollary 2. Theorem~\ref{main} follows.
+
+\paragraph{Scope and disclosure.}
+The proof concerns the expected number of equilibria in the source's order of limits, first $n\to\infty$, then $\sigma\to1$. It does not establish a typical count, stability or a full classification of all degenerate activations. This work was developed with substantial AI assistance in discovery, proof construction, drafting, literature checks and independent internal mathematical audits; these are not external peer review. Priority is provisional and the cited variational theorem and cubic $k=1$ result are antecedents.
+
+\begin{thebibliography}{9}
+\bibitem{T} J. Touboul. On the number of equilibria of random recurrent neural networks. \href{https://arxiv.org/abs/2612.43803v1}{arXiv:2612.43803v1}, December 27, 2026.
+\bibitem{S} J. Stubenrauch, C. Keup, A. C. Kurth, M. Helias and A. van Meegen. Fixed point geometry in chaotic neural networks. \emph{Physical Review Research} 7 (2025), 023203.
+\bibitem{WT} G. Wainrib and J. Touboul. Topological and dynamical complexity of random neural networks. \emph{Physical Review Letters} 110 (2013), 118101.
+\end{thebibliography}
+\end{document}
+
