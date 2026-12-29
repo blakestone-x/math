@@ -1,0 +1,227 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\del}{\delta}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\DeclareMathOperator{\diag}{diag}
+\title{Exact annealed equilibrium counts for bounded finite-knot activations in random recurrent networks}
+\author{Blake Stone\\ \small Independent research, with AI assistance}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Touboul's variational formula for the annealed complexity of random recurrent neural networks counts equilibria outside a fixed small shell under smooth activation hypotheses. We establish the corresponding formula for bounded globally Lipschitz activations which are piecewise \(C^2\) with finitely many knots, nonzero off the origin, and possess a nondegenerate one-sided H\"older linearization at zero. Crucially, the result also gives the exponential rate of the expected \emph{entire nonzero equilibrium count}, without a fixed activity cutoff. The proof combines the source Gaussian determinant estimate with a stronger bound in the nearly singular radial direction, whose decay makes infinitely many small-activity bins summable. Conditional-product entropy tensorization controls changing Gaussian reference variances uniformly down to zero. The maximal activity shell has an exact finite-dimensional formula, including plateau cases. No claim is made about typical counts, dynamical stability, or a universal transition exponent.
+\end{abstract}
+
+\section{Statement}
+Let \(S:\R\to\R\) be bounded and globally Lipschitz with constant \(L>0\), and \(C^2\) on open intervals separated by finitely many knots. Assume \(S(0)=0\), \(S(y)\ne0\) for \(y\ne0\), and that for constants \(\alpha>0\), \(a_+,a_-\ne0\), and \(C<\infty\),
+\begin{equation}\label{local}
+ |S(y)-a_\pm y|\le C|y|^{1+\alpha},\qquad
+ |S'(y)-a_\pm|\le C|y|^\alpha
+\end{equation}
+for sufficiently small \(0<\pm y\). Choose \(a>0\) so that these inequalities hold on \((-a,a)\) off zero, with no other knots there and \(|S(y)|\ge c_0|y|\) for \(|y|<a\), for some \(c_0>0\). We may include zero as a knot. No uniform lower bound on \(|S|\) outside this neighborhood is required. In particular, \(S\) may tend to zero at infinity.
+
+Fix \(\sigma>0\), write \(J\) for an \(n\times n\) matrix with independent \(N(0,\sigma^2/n)\) entries, and consider
+\[
+ x=JS(x),\qquad q_n(x)=\frac1n\sum_{i=1}^n S(x_i)^2.
+\]
+Here and throughout \(S\) acts componentwise. Let \(N_n^*\) be the number of nonzero real equilibria and let \(N_n(\delta)\) count equilibria with \(q_n(x)\ge\delta>0\). Set \(Q=\sup_y S(y)^2>0\). Write \(\gamma_v=N(0,v)\), let \(D(\nu\|\mu)\) denote relative entropy, and for a probability law \(\nu\) put
+\begin{align*}
+ q(\nu)&=\int S^2\,d\nu,\\
+ \Phi_\sigma(\nu)&=\max_{\tau\ge0}
+ \left\{\frac12\int\log(1+\tau S'(y)^2)\,d\nu(y)
+                  -\frac{\tau}{2\sigma^2}\right\},\\
+ F_\sigma(\nu)&=\Phi_\sigma(\nu)-D(\nu\|\gamma_{\sigma^2 q(\nu)}).
+\end{align*}
+In \(F_\sigma\) we use the convention \(-\infty\) if \(q=0\) or the entropy is infinite; values assigned to \(S'\) at the knots are immaterial for finite-entropy laws and may be chosen bounded by \(L\). Denote
+\[
+ \Sigma_\delta=\sup_{q(\nu)\ge\delta} F_\sigma(\nu),
+ \qquad \Sigma=\sup_{q(\nu)>0} F_\sigma(\nu).
+\]
+Dependencies on \(S,\sigma\) are suppressed in this notation.
+
+\begin{theorem}\label{main}
+Under the assumptions above all actual equilibrium counts are finite almost surely. For every \(0<\delta<Q\),
+\[
+ \lim_{n\to\infty}\frac1n\log\E N_n(\delta)=\Sigma_\delta,
+ \qquad
+ \lim_{n\to\infty}\frac1n\log\E N_n^*=\Sigma
+     =\sup_{\delta>0}\Sigma_\delta.
+\]
+The rates are finite real numbers in these ranges. At \(\delta=Q\), set
+\(A_\pm=\{y:S(y)=\pm\sqrt Q\}\) and
+\(\pi_\pm=\gamma_{\sigma^2 Q}(A_\pm)\). Then
+\[
+ \E N_n(Q)=(\pi_++\pi_-)^n,\qquad
+ \Sigma_Q=\log(\pi_++\pi_-).
+\]
+If \(\delta>Q\), \(N_n(\delta)=0\) and \(\Sigma_\delta=-\infty\). We use \(\log0=-\infty\). Including the origin in the count gives rate \(\max(0,\Sigma)\).
+\end{theorem}
+The cutoff formula agrees with Touboul \cite[Theorem~1]{T} in the overlap of the smooth hypotheses. The source explicitly leaves nonsmooth extensions open in its discussion of the clipped activation \cite[Section~5]{T}. Our own companion arguments treat a hard-clipped activation and the broader finite-piecewise-affine class \cite{HC,PA}. The present theorem permits genuinely nonlinear behavior arbitrarily close to zero and proves the all-nonzero rate. Its new local determinant estimate is needed precisely where a deterministic positive lower bound on activity is unavailable.
+
+\section{Regularity and Kac--Rice}
+
+First, almost surely no nonzero root lies on a coordinate knot plane. Fix a compact part of such a plane with \(|x|\ge\eta>0\), and restrict for the moment to \(\norm{J}\le B\) in operator norm. The map \(f_J(x)=-x+JS(x)\) is Lipschitz with constant at most \(1+BL\) on this event. A mesh of size \(\varepsilon\) in this compact plane part has \(O(\varepsilon^{-(n-1)})\) points, chosen in the part or in a slight enlargement still away from zero. At each deterministic mesh point the Gaussian vector \(f_J(x)\) has covariance \(\sigma^2 q_n(x)I\). Continuity of \(S\) and its nonvanishing away from zero give a positive lower bound on \(q_n\) on the compact enlargement. Thus the unconditional probability of \(|f_J(x)|\le C_B\varepsilon\) is \(O(\varepsilon^n)\), uniformly on the mesh. Existence of a root on the plane with \(\norm J\le B\) implies such an event at some mesh point. The union bound is \(O(\varepsilon)\) and tends to zero. Exhaust compacts away from zero, then \(B\) and the finitely many planes. This argument includes the plane of a zero coordinate of a nonzero root.
+
+Within each product cell away from zero, \(f_J\) is a \(C^2\) Gaussian field with positive one-point covariance. Its density is bounded uniformly on each compact in the cell, including for values near zero. The nondegeneracy criterion of Aza\"is and Wschebor \cite[Proposition~6.5]{AW}, exactly as used in \cite[Proposition~8]{T}, excludes singular roots almost surely there. Exhaust the cells by compacts. All nonzero roots are therefore regular and isolated. The origin is itself isolated almost surely: for each sign pattern the diagonal matrix \(D_0\) with entries \(a_\pm\) satisfies \(\det(I-JD_0)\ne0\) almost surely, since this polynomial equals 1 at \(J=0\). The minimum smallest singular value over the finitely many patterns is positive. By \eqref{local},
+\[
+ S(x)=D_0x+R,\qquad |R|\le C\norm{x}_\infty^\alpha |x|,
+\]
+with either sign allowed for zero coordinates. Hence \((I-JD_0)x=JR\) is impossible for nonzero sufficiently small \(x\). Every equilibrium also satisfies \(|x|\le\norm J\sqrt{nQ}\). An infinite set of roots would have a limit root by compactness, contradicting isolation or the boundary exclusion. This proves the finiteness assertion.
+
+Apply Kac--Rice on open cells away from the origin, using \cite[Theorem~6.2]{AW}, summing cells and exhausting by compact sets as necessary. Denote the \(n\)-fold \(\gamma_{\sigma^2 q}\) density by \(p_q\). The expected count on a Borel subset away from zero is the integral of
+\begin{equation}\label{KR}
+ p_{q_n(x)}(x)\,\E |\det(A+GB)|,
+\end{equation}
+where \(G\) is an independent copy of \(J\) and
+\[
+ u=\frac{S(x)}{|S(x)|},\quad P=I-uu^T,\quad
+ D_x=\diag(S'(x_i)),\quad v=\frac{D_xS(x)}{|S(x)|^2},
+ \quad A=-I+xv^T,\quad B=PD_x .
+\]
+Indeed, conditioning on \(JS(x)=x\) fixes each row's action on \(u\), leaving the Gaussian action on its orthogonal complement independent, as in \cite[Lemma~7]{T}. All statements concern interiors of cells; knots have Lebesgue measure zero and contain no counted roots almost surely.
+
+\section{Determinant estimates and the small radial direction}
+Let \(\nu_n=n^{-1}\sum_i\delta_{x_i}\), \(\Phi_n=\Phi_\sigma(\nu_n)\), and
+\(\rho=\min(1,|1-v\cdot x|/(1+|x||v|))\). Touboul's general Gaussian matrix theorem \cite[Theorem~6]{T} and the proof of its Proposition~9 give
+\begin{equation}\label{det}
+ \rho^2 e^{-C n^{2/3}}e^{n\Phi_n}
+ \le \E|\det(A+GB)|
+ \le \sqrt{3n}(1+L|x|/|S(x)|)^2e^{n\Phi_n}
+\end{equation}
+for all sufficiently large \(n\), uniformly in \(x\ne0\) off the knots. We recall the algebra for use in the improved estimate. With \(R_x=D_xPD_x\), the source formula is
+\begin{equation}\label{second}
+ \E\det(A+GB)^2
+ =\frac n{\sigma^2}\int_0^\infty
+ e^{-nt/\sigma^2}\det(A^TA+tR_x)\,dt .
+\end{equation}
+The source first/second moment comparison bounds the absolute first moment between \(e^{-O(n^{2/3})}\) times the square root of \eqref{second} and that square root. Set \(\pi(t)=\prod_i(1+tS'(x_i)^2)\). The determinant lemma for the rank-one update \(R_x=D_x^2-(D_xu)(D_xu)^T\) gives
+\[
+ \frac{\pi(t)}{1+tL^2}\le\det(I+tR_x)\le\pi(t).
+\]
+Moreover \(A^TA-I\) has rank at most two; its two exceptional eigenvalues in \(A^TA\) have product \((1-v\cdot x)^2\) and neither exceeds \((1+|x||v|)^2\). Thus
+\(\rho^2 I\preceq A^TA\preceq(1+|x||v|)^2I\). The conjugated matrix
+\[
+ C_t=(I+tR_x)^{-1/2}(A^TA+tR_x)(I+tR_x)^{-1/2}
+\]
+has all but at most two eigenvalues equal to 1, and its spectrum lies in \([\rho^2,(1+|x||v|)^2]\). These statements hold for signed slopes and include singular \(A\). The maximum of \(e^{-nt/\sigma^2}\pi(t)\) is \(e^{2n\Phi_n}\), attained for \(0\le t\le\sigma^2\): beyond \(\sigma^2\) its log derivative is at most \(n/t-n/\sigma^2\). Integrate over that compact interval and use, for \(t=\sigma^2 y\), \(y\ge1\),
+\begin{equation}\label{tailpoly}
+ e^{-nt/\sigma^2}\pi(t)
+ \le (ye^{1-y})^n e^{2n\Phi_n}
+ \le ye^{1-y}e^{2n\Phi_n}.
+\end{equation}
+Integration over length \(1/n\) to the right of a maximizer also gives the matching lower integral bound up to a fixed positive factor using \(\pi\) nondecreasing. These comparisons give \eqref{det} (with the constant in the lower subexponential factor enlarged). All are pointwise matrix arguments; they do not require global smoothness. Also \(0\le\Phi_\sigma\le K:=\frac12\log(1+\sigma^2 L^2)\).
+
+The following stronger estimate is the key to summing activity bins extending all the way to zero.
+\begin{lemma}\label{localdet}
+For nonzero \(x\) with every coordinate in \((-a,a)\), off the knots,
+\[
+ \E|\det(A+GB)|
+ \le C\sqrt n\,\norm{x}_\infty^\alpha e^{n\Phi_n}
+ \le C'\sqrt n\,(nq_n(x))^{\alpha/2}e^{n\Phi_n}.
+\]
+The constants are independent of \(n,x\).
+\end{lemma}
+\begin{proof}
+Put \(e=x/|x|\). The local estimates \eqref{local} imply
+\[
+ |D_xx-S(x)|\le C\norm{x}_\infty^\alpha |x|,\qquad
+ |S(x)|\ge c_0|x|.
+\]
+Thus
+\[
+ |PD_xe|\le C\norm{x}_\infty^\alpha,\qquad
+ |Ae|=|1-v\cdot x|
+   \le |D_xx-S(x)|/|S(x)|\le C\norm{x}_\infty^\alpha .
+\]
+The Rayleigh quotient of \(A^TA+tR_x\) relative to \(I+tR_x\) on \(e\) is at most \(C(1+t)\norm{x}_\infty^{2\alpha}\), since its denominator is at least 1. Consequently the smallest eigenvalue of \(C_t\) is at most that quantity, while all eigenvalues are at most the fixed \(U=(1+L/c_0)^2\) and at most two differ from 1. If the Rayleigh bound is less than 1, this small eigenvalue is one of the exceptional factors in the determinant; otherwise the crude \(U^2\) bound suffices. In either case
+\[
+ \det(A^TA+tR_x)\le C(1+t)\norm{x}_\infty^{2\alpha}\pi(t).
+\]
+By \eqref{tailpoly}, the additional factor \(1+t\) is integrable against the same upper tail, uniformly in \(n\). Substituting in \eqref{second} gives at most \(Cn\norm{x}_\infty^{2\alpha}e^{2n\Phi_n}\); Jensen gives the first assertion. Finally \(nq_n=|S(x)|^2\ge c_0^2|x|^2\ge c_0^2\norm{x}_\infty^2\).
+\end{proof}
+
+\section{Upper bound by conditioning the product reference}
+
+Let \(\Lambda\) denote \(\Sigma\) for the complete nonzero count or \(\Sigma_\delta\) for a fixed cutoff \(0<\delta<Q\). In either case \(\Lambda\) is finite: \(F\le K\), while a smooth probability density supported in an open bounded region where \(S^2>\delta\) (or merely \(S^2>0\) for the full count) yields finite entropy at positive variance.
+
+Fix \(0<h<1\) and \(M\ge1\). Partition \(0<q_n\le Q\) into the countably many bins \((r/(1+h),r]\), with \(r=Q(1+h)^{-j}\), \(j\ge0\). A cutoff means intersecting bins with \(q_n\ge\delta\). The product reference on a bin is \(\mu_r=\gamma_{\sigma^2r}^{\otimes n}\). Pointwise,
+\begin{equation}\label{ratio}
+ \frac{p_{q_n}(x)}{p_r(x)}
+ = (r/q_n)^{n/2}
+    \exp\!\left[-\frac{|x|^2}{2\sigma^2}(q_n^{-1}-r^{-1})\right]
+ \le (1+h)^{n/2}.
+\end{equation}
+Take a finite grid in \([0,\sigma^2]\) of mesh at most \(h\); for each grid \(\tau_\ell\) set \(\psi_\ell(y)=\tfrac12\log(1+\tau_\ell S'(y)^2)\). Divide the range of each empirical average \(\int\psi_\ell\,d\nu_n\) into intervals of length at most \(h\). The resulting rectangles are finite in number for fixed \(h\). Two average vectors in the same closed rectangle give values of \(\Phi_\sigma\) differing by at most \(C h\), since \(\psi_\tau\) and the linear penalty have uniform Lipschitz constants in \(\tau\). No continuity at knots is needed.
+
+Call bins with \(r\le a^2/(2Mn)\) tiny; there are \(O_{h,M,S}(1+\log n)\) moderate bins above that threshold. First restrict to the norm event \(|x|^2/(nq_n)\le M\). In tiny bins it implies \(|x|^2\le Mnr\le a^2/2\), so Lemma~\ref{localdet} applies. Fix one bin and observable rectangle, intersect with the norm event and cutoff if required, and call the resulting event \(E\). If \(\mu_r(E)=0\) its integral is zero. Otherwise let \(\mu=\mu_r(\cdot\mid E)\) and \(\nu=n^{-1}\sum_i\mu_i\) be its averaged coordinate marginals. Entropy tensorization and convexity \cite{CT} give
+\begin{equation}\label{tensor}
+ -\log\mu_r(E)=D(\mu\|\mu_r)
+ \ge\sum_i D(\mu_i\|\gamma_{\sigma^2r})
+ \ge nD(\nu\|\gamma_{\sigma^2r}).
+\end{equation}
+The averages of \(q_n\) and the observables under \(\mu\) are exactly those of \(\nu\). Thus \(q=q(\nu)\) lies in the same bin closure, the cutoff if any is retained, \(\Phi_n\le\Phi_\sigma(\nu)+Ch\), and \(\int y^2d\nu\le Mr\). The Gaussian reference change is exact:
+\begin{align*}
+ D(\nu\|\gamma_{\sigma^2q})-D(\nu\|\gamma_{\sigma^2r})
+ &=\frac12\log(q/r)+\frac{1/q-1/r}{2\sigma^2}\int y^2\,d\nu\\
+ &\le Mh/(2\sigma^2).
+\end{align*}
+In particular the bound does not deteriorate as \(r\downarrow0\).
+Combine \eqref{ratio}, \eqref{tensor}, \eqref{det} on moderate bins and Lemma~\ref{localdet} on tiny bins. The integral over \(E\) is at most
+\begin{equation}\label{bin}
+ C_{M,L}\sqrt n\,w_r
+ \exp\!\left(n\left[\Lambda+\tfrac12\log(1+h)+Ch+Mh/(2\sigma^2)\right]\right),
+\end{equation}
+where \(w_r=1\) on moderate bins and \(w_r=(nr)^{\alpha/2}\) on tiny bins. The sum of weights over tiny bins is at most a constant times \(1/(1-(1+h)^{-\alpha/2})\), because their first \(nr\) is bounded by \(a^2/(2M)\). The moderate sum is \(O(1+\log n)\). Thus the entire bounded-norm integral has upper rate \(\Lambda+\frac12\log(1+h)+Ch+Mh/(2\sigma^2)\).
+
+For the discarded norm tail use the same bins, without observable rectangles. Under \(\mu_r\) write \(W=|x|^2/(nr)\), which has law \(\sigma^2\chi^2_n/n\), independent of \(r\). The tail implies \(W>M/(1+h)\ge M/2\), the general determinant prefactor in \eqref{det} is bounded by \(C_L\sqrt n(1+W)\), and \(\Phi_n\le K\). Choose fixed \(0<t<1/(4\sigma^2)\). The chi-square exponential moment gives
+\[
+ \E_{\mu_r}\!\left[(1+W)\mathbf 1_{\{W>M/2\}}\right]
+ \le C_\sigma\exp(C_\sigma n-tnM/2).
+\]
+Indeed tilt by \(e^{tnW}\), bounding the prefactor with one extra such exponential if needed. The same bound suffices for all moderate bins. In tiny bins with all coordinates local, Lemma~\ref{localdet} supplies the summable factor \((nr)^{\alpha/2}\), times this Gaussian tail bound. For tiny bins with some \(|x_i|\ge a\), also \(W\ge a^2/(nr)\); the two inequalities imply \(W\ge M/4+a^2/(2nr)\), so
+\[
+ \E_{\mu_r}\!\left[(1+W)\mathbf 1_{\{W>M/2,\ W\ge a^2/(nr)\}}\right]
+ \le C_\sigma\exp(C_\sigma n-tnM/4-ta^2/(2r)).
+\]
+The final factor is summable over every geometric sequence \(r=Q(1+h)^{-j}\), independently of \(n\). This is why no condition on the size of \(S\) outside \((-a,a)\) is required. With \eqref{ratio} and \eqref{det}, the tail integral has upper rate at most
+\[
+ K+\tfrac12\log2+C_\sigma-tM/4.
+\]
+It tends to \(-\infty\) as \(M\to\infty\). All the displayed weight sums are finite, also establishing finite expectations for sufficiently large \(n\). First choose fixed \(M\) making the tail rate smaller than \(\Lambda\); then let \(h\downarrow0\) in \eqref{bin}. This proves the asserted upper bounds, uniformly through arbitrarily small positive activity.
+
+\section{Matching lower bound and maximal shell}
+
+Let \(\nu\) have finite entropy to \(\gamma_{\sigma^2q}\), \(q=q(\nu)>\delta\), and suppose
+\[
+ t_0=\int T(y)\,d\nu(y)\ne0,\qquad
+ T(y)=S(y)^2-yS(y)S'(y).
+\]
+The second moment is finite by the entropy variational inequality using truncated \(y^2\) and a Gaussian exponential moment. Thus \(T\) is integrable, having at most linear growth. Under \(\nu^{\otimes n}\) the empirical activity, \(T\) mean, second moment, log likelihood relative to \(\gamma_{\sigma^2q}^{\otimes n}\) and the finitely many grid observables above obey the law of large numbers. The log likelihood is integrable, since its negative part is integrable and the entropy is finite. For any small tolerance \(\eta>0\) take typical events of \(\nu^{\otimes n}\)-probability tending to one on which activity and all means are within tolerance, the second moment is bounded, and log likelihood per coordinate is at most \(D(\nu\|\gamma_{\sigma^2q})+\eta\). Choose the grid mesh tending to zero with the tolerance. The uniform grid approximation then bounds \(\Phi_n\) below by \(\Phi_\sigma(\nu)-O(\eta)\).
+
+On these events \(1-v\cdot x=(\int T\,d\nu_n)/q_n\) stays bounded away from zero in absolute value, \(|x||v|\le L\sqrt{(\int y^2\,d\nu_n)/q_n}\) is bounded, and therefore \(\rho\) in \eqref{det} is uniformly positive. The density ratio \(p_{q_n}/p_q\) is at least \(e^{-n O(\eta)}\) by its explicit expression and the bounded second moment. Change of measure shows that the Gaussian product mass of the typical event is at least its \(\nu^{\otimes n}\)-mass times \(e^{-n(D+\eta)}\). Applying the lower estimate \eqref{det} in Kac--Rice and letting \(n\to\infty\), then \(\eta\downarrow0\), gives
+\[
+ \liminf_{n\to\infty}n^{-1}\log\E N_n(\delta)\ge F_\sigma(\nu).
+\]
+
+The trial conditions are dense in objective among finite-entropy laws with \(q\ge\delta\). If \(q=\delta<Q\), mix tiny mass from a smooth density supported where \(S^2>\delta\). To enforce \(t_0\ne0\), mix tiny mass from a smooth density with \(\int T\ne0\), avoiding the at most one mixing coefficient making this affine integral zero and preserving \(q>\delta\). Such a density exists: if \(T=0\) almost everywhere, \(S\ne0\) off zero implies \(yS'=S\) there. The locally absolutely continuous quotient \(S(y)/y\) then has derivative zero a.e. on each half-line, hence is constant there. Boundedness forces both constants to be zero, impossible. Since \(T\) is continuous on each open smooth cell, some bounded open subinterval has \(T\) of constant nonzero sign, supporting a smooth density. All mixing approximations converge in objective: \(q\) and the integrals of bounded \(\psi_\tau\) change continuously, the latter uniformly in \(\tau\le\sigma^2\); at fixed Gaussian reference entropy convergence follows by convexity and lower semicontinuity, and changing the variance to the new \(q\) is continuous by the explicit second-moment formula. This proves the lower bound \(\Sigma_\delta\). Finally \(N_n^*\ge N_n(\delta)\) for every \(\delta>0\); taking the supremum gives the full lower bound \(\Sigma\), since every positive \(q\) admits some \(0<\delta<Q\) with \(q\ge\delta\).
+
+At the maximal shell \(q_n=Q\) every coordinate has activation \(\pm\sqrt Q\). For each fixed \(s\in\{-1,1\}^n\) the only candidate is \(x=J(s\sqrt Q)\), with independent \(\gamma_{\sigma^2Q}\) coordinates. It is valid exactly when \(x_i\in A_{s_i}\). Distinct valid signs cannot give the same root because the activation determines its own sign. Sum these probabilities to get \((\pi_++\pi_-)^n\). For any finite-entropy law with \(q=Q\), its support lies in \(A_+\cup A_-\). The derivative is zero Lebesgue almost everywhere on these level sets (at a differentiability point where the derivative is nonzero the point is isolated in its level set; such points are countable, and knots finite). Hence \(\Phi_\sigma=0\), and minimum entropy to the reference is \(-\log(\pi_++\pi_-)\), achieved by conditioning if the mass is positive; otherwise no finite-entropy law exists. The endpoint formula follows also if \(Q\) is not attained. For \(\delta>Q\) the assertion is immediate. Adding the always-present origin changes the expected count from \(a_n\) to \(1+a_n\), whose exponential rate is \(\max(0,\Sigma)\). This completes Theorem~\ref{main}.
+
+\paragraph{Scope and disclosure.}
+The result is an annealed statement under its explicit finite-knot, boundedness, nonvanishing and local H\"older assumptions. It does not assert a formula without these assumptions, a universal onset coefficient, typical equilibrium abundance or a dynamical property. The smooth cutoff formula and determinant comparison are prior \cite{T}; the nonsmooth finite-affine and clipped cases have separate companion proofs \cite{PA,HC}. The author used AI assistance in developing, checking and writing this manuscript. Independent mathematical audits are not peer review.
+
+\begin{thebibliography}{9}
+\bibitem{T} J. Touboul, \emph{On the number of equilibria of random recurrent neural networks}, arXiv:2612.43803v1 (2026), especially Theorems 1 and 6, Lemma 7, Propositions 8 and 9, and Section~5. \url{https://arxiv.org/abs/2612.43803v1}.
+\bibitem{AW} J.-M. Aza\"is and M. Wschebor, \emph{Level Sets and Extrema of Random Processes and Fields}, Wiley, 2009, Chapter 6.
+\bibitem{CT} T. M. Cover and J. A. Thomas, \emph{Elements of Information Theory}, second edition, Wiley, 2006 (relative entropy chain rule and convexity).
+\bibitem{HC} B. Stone, with AI assistance, \emph{Hard-clipped activation: rigorous equilibrium complexity and sharp quadratic onset}, companion research manuscript, 29 December 2026.
+\bibitem{PA} B. Stone, with AI assistance, \emph{Exact annealed equilibrium complexity for bounded finite-piecewise-affine activations}, companion research manuscript, 29 December 2026.
+\end{thebibliography}
+\end{document}
