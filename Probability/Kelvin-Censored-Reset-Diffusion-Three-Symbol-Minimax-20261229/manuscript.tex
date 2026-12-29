@@ -1,0 +1,189 @@
+\documentclass[11pt]{article}
+\usepackage[left=1in,right=1in,top=0.85in,bottom=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\KL}{\operatorname{KL}}
+\title{Three-symbol exit observations recover a one-dimensional diffusion at the full-duration minimax rate}
+\author{Kelvin Research Programme}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a diffusion killed at the endpoints of an interval, with Poissonian restarting to its observed initial position. Instead of recording the exit time, independently exponentially censor the experiment and retain just one of three outcomes: exit left, exit right, or censoring. For an integer $s\ge2$ and a uniformly elliptic bounded $C^s$ coefficient class, this experiment identifies diffusivity, physical drift, and normalized drift and attains the sharp expected sup-norm rate $(\log N/N)^{s/(2s+5)}$ for each coefficient. The same order holds for uncensored exit-pair observations with fixed-rate resetting; its lower bound follows by a stopped-likelihood transfer from a recent full exit-pair result. Every fixed binary coarsening of the three outcomes loses identifiability of each individual coefficient. The result concerns fixed rates and independent uniformly distributed observed starts, not arbitrary binary experimental designs or optimization of physical observation time.
+\end{abstract}
+
+\section{Model and result}
+Newton and Vega Coso \cite{NVC} establish sup-norm reconstruction rates for observations of reset-free exit pairs and for exit sides at two positive reset rates. The latter experiment loses a derivative in diffusivity and physical drift relative to the full pair. We consider a different finite observation design: at a single fixed reset rate, add a known independent exponential censoring clock. The three possible outcomes retain two spatial channel functions without recording any time. Classical exit-channel identities and the renewal mechanism are antecedents of our construction; see \cite{NVrig,EM,Abundo,BalChou}. The new scope considered here is the three-symbol rate, fixed-bit obstruction, and transfer to the uncensored reset experiment.
+
+Fix an integer $s\ge2$, $0<d_*<1<M/2$, and put
+\[
+\mathcal P_s=\{(D,b):D,b\in C^s[0,1],\ D\ge d_*,
+\ \|D\|_{C^s}+\|b\|_{C^s}\le M\},
+\quad
+\|f\|_{C^s}=\sum_{j=0}^s\|f^{(j)}\|_\infty .
+\]
+The killed diffusion has generator $L=D\partial_x^2+b\partial_x$. Set $r=1/D$ and $g=b/D$. In each of $N$ independent trials draw $X$ uniformly on $[0,1]$ and observe its value. Start the diffusion at $X$, restart at rate $\lambda\ge0$ to this \emph{same} $X$, and run until endpoint absorption. Let $(J_R,T_R)$ denote the endpoint and total physical time including unsuccessful excursions. Independently draw $S\sim\operatorname{Exp}(a)$ with $a>0$; the sole outcome beyond $X$ is $Y=J_R$ if $T_R\le S$, and $Y=c$ otherwise. Neither the censor time nor the reset count is recorded.
+
+\begin{theorem}\label{thm:main}
+The conditional probabilities of the ternary outcome uniquely determine $(D,b)$. For each $f\in\{D,b,g\}$,
+\[
+ \inf_{\widehat f}\sup_{(D,b)\in\mathcal P_s}
+ \E_{D,b}\|\widehat f-f\|_\infty
+ \asymp \left(\frac{\log N}{N}\right)^{s/(2s+5)}.
+\]
+The constants may be chosen uniformly for $\lambda\in[0,L_0]$ and $a\in[a_{\min},a_{\max}]$, for fixed finite $L_0$, $0<a_{\min}\le a_{\max}<\infty$. The same sharp rate holds if the uncensored reset exit pair $(X,J_R,T_R)$ is observed instead, at every fixed finite $\lambda\ge0$ (uniformly in a compact interval of reset rates). The ternary assertion is proved directly below; the full-pair lower bound uses the full-likelihood inequality of \cite[Eq.~(5.8), Sections 5.3--5.4]{NVC}.
+\end{theorem}
+
+\begin{theorem}\label{thm:bit}
+Let a fixed, possibly randomized, binary coarsening of $Y$ have conditional bit-one probabilities $\theta_0,\theta_1,\theta_c\in[0,1]$ given each of the three symbols, independently of $X$. For every such choice there exist two elements of $\mathcal P_s$ with the same joint distribution of $X$ and the bit, but different $D$, different $b$, and different $g$. Consequently no estimator consistent over $\mathcal P_s$ for any one of these coefficients exists under that fixed bit design.
+\end{theorem}
+
+\section{Renewal and stable inverse}
+For the reset-free absorption pair $(J,T)$ define $\eta=\lambda+a$ and
+\[
+ u_j(x)=\E_x[e^{-\eta T}\mathbf 1_{\{J=j\}}],\quad
+ F=u_0+u_1,\quad A_j(x)=\Pp(Y=j\mid X=x),\qquad j\in\{0,1\}.
+\]
+A single excursion exits at $j$ before either clock with probability $u_j$, resets with probability $\lambda(1-F)/\eta$, and censors with probability $a(1-F)/\eta$. After reset the clocks have their original independent residual laws and the process starts again at $x$. Summing the geometric series gives
+\begin{equation}\label{eq:renewal}
+ A_j=\frac{\eta u_j}{a+\lambda F},\quad
+ A:=A_0+A_1=\frac{\eta F}{a+\lambda F},\quad
+ 1-A=\frac{a(1-F)}{a+\lambda F},\qquad
+ u_j=\frac{aA_j}{\eta-\lambda A}.
+\end{equation}
+Both denominators are at least $a$ since $0\le A,F\le1$.
+
+The backward equation and its fixed endpoint values are
+\begin{equation}\label{eq:ode}
+ u_j''+g u_j'=\eta r u_j,\quad
+ (u_0(0),u_0(1))=(1,0),\quad (u_1(0),u_1(1))=(0,1).
+\end{equation}
+These follow from the killed diffusion's Laplace exit formula. We verify uniform bounds explicitly, including the endpoints. Choose $K>0$ such that $d_*K^2-MK-\eta\ge0$. Then $w(x)=e^{K(x-1)}$ satisfies $(L-\eta)w\ge0$ and $w\le F$ at the endpoints. The maximum principle gives $F\ge e^{-K}=:m>0$. The same argument at rate $\lambda$ instead of $\eta$ gives a uniform positive probability of absorption before a reset; thus $T_R$ is finite almost surely, also when the censor is absent. Each $u_j$ has derivative of magnitude one at a point by the mean value theorem. Integrating the first-order equation for $u_j'$ in either direction from that point bounds $\|u_j'\|_\infty$ uniformly. Iterated differentiation of \eqref{eq:ode}, together with $D\ge d_*$ and the $C^s$ coefficient bound, gives uniform $C^{s+2}$ norms of both channels.
+
+Define $W=u_0u_1'-u_1u_0'$. The equations give $W'=-gW$. Writing $G(x)=\int_0^x g(v)\,dv$ and integrating $(u_1/F)'=W/F^2$ from $0$ to $1$ gives
+\[
+ W(x)=\frac{e^{-G(x)}}{\displaystyle\int_0^1 e^{-G(v)}F(v)^{-2}\,dv}
+ \ge m^2e^{-2\|g\|_\infty}>0 .
+\]
+Solving the two equations \eqref{eq:ode} pointwise yields
+\begin{equation}\label{eq:inverse}
+ g=\frac{u_1u_0''-u_0u_1''}{W},\qquad
+ r=\frac{u_0''u_1'-u_1''u_0'}{\eta W},\qquad D=r^{-1},\quad b=g/r .
+\end{equation}
+In particular $r\ge M^{-1}$ throughout the model. Together \eqref{eq:renewal} and \eqref{eq:inverse} prove identification, even if conditional profiles are initially known only almost everywhere, by continuity. They give a uniformly Lipschitz map from a sufficiently small neighborhood of all admissible second-order measured jets to the coefficient values. All jet magnitudes and denominator lower bounds are controlled by the stated constants; continuity on bounded jet neighborhoods away from zero denominators suffices. The $A_j$ themselves have uniformly bounded $C^{s+2}$ norms by \eqref{eq:renewal}. These bounds are uniform over the rate compacts in Theorem~\ref{thm:main}.
+
+\section{Endpoint-safe estimator}
+Put $K_N=\lceil(N/\log N)^{1/(2s+5)}\rceil$, $h=1/K_N$ for $N\ge3$. Partition the interval into equal bins, assigning any shared endpoint to one neighboring bin. Let $p_0,\ldots,p_{s+1}$ be a fixed orthonormal polynomial basis of degrees at most $s+1$ in $L^2[0,1]$. For bin $I$ with left endpoint $v$, the projection coefficients of $t\mapsto A_j(v+ht)$ are estimated by
+\[
+ \widehat c_{j,I,k}=\frac1{Nh}\sum_{i=1}^N
+ \mathbf 1_{\{X_i\in I,Y_i=j\}}\,
+ p_k((X_i-v)/h).
+\]
+Uniform design makes these estimators unbiased. Every rescaled summand is bounded in absolute value by $C_s/h$ and has variance at most $C_s/h$. Bernstein's inequality and a union bound over $2(s+2)K_N$ coefficients show that all coefficient errors are at most
+\[
+ C_s\left(\sqrt{\frac{\log N}{Nh}}+\frac{\log N}{Nh}\right)
+\]
+with probability at least $1-N^{-3}$, after increasing the constant. On each bin evaluate the estimated polynomial and its first two rescaled derivatives. To bound the projection bias, use the Taylor polynomial of degree $s+1$ at $v$. The remainder in derivative order $d\le2$ is $O(h^{s+2-d})$; the projected remainder has coefficients $O(h^{s+2})$, and hence rescaled derivative cost $O(h^{s+2-d})$ because the polynomial space is fixed. Thus on the good event the simultaneous jet errors in order $d$ are
+\[
+ O\left(h^{s+2-d}
+       +h^{-d}\sqrt{\frac{\log N}{Nh}}
+       +h^{-d}\frac{\log N}{Nh}\right)=O(h^s),
+ \qquad d=0,1,2.
+\]
+Polynomial-side derivatives at bin endpoints are used directly, not global weak derivatives. This includes the endpoints of $[0,1]$.
+
+Use \eqref{eq:renewal}, differentiating it twice, followed by \eqref{eq:inverse}. Guard all denominators using half the known positive lower bounds, and require the estimated jets to lie in a fixed bounded neighborhood of admissible jets. Use a bounded default estimate if the guard fails at any point; otherwise clip outputs to the known supremum bounds. For all sufficiently large $N$ the good event implies all guards pass and gives sup-norm error $O(h^s)$ for each coefficient. The complementary event costs only $O(N^{-3})$ in expected error. This establishes the upper bound including endpoints. In the full-pair experiment simulate the independent censor using a Bernoulli variable of probability $e^{-aT_R}$ conditional on the observed time and retain its side on success. Randomized estimators suffice, or condition their bounded output on the original observations and apply convexity of the sup-norm loss.
+
+\section{Standalone ternary lower bound}
+At the baseline $D=1,b=0$ the channels are
+\[
+ u_0^0(x)=\frac{\sinh(\sqrt\eta(1-x))}{\sinh\sqrt\eta},
+ \qquad
+ u_1^0(x)=\frac{\sinh(\sqrt\eta x)}{\sinh\sqrt\eta}.
+\]
+On a fixed compact interior strip, $u_0^0,u_1^0,(u_1^0)',W^0$ have positive lower bounds, and $F^0<1$ by the strict maximum principle. Hence all three baseline conditional probabilities are bounded below by a positive constant there. Choose $\psi\in C_c^\infty((-1/2,1/2))$ with $\psi(0)=\psi'(0)=0$, $\psi''(0)=1$. Pack $K_h\asymp h^{-1}$ disjoint intervals of width $h$ with centers $x_k$ in that strip. In alternative $k$, replace the channels by
+\[
+ u_{0,k}(x)=u_0^0(x)+\varepsilon h^{s+2}\psi((x-x_k)/h),\qquad
+ u_{1,k}(x)=u_1^0(x).
+\]
+Define $r_k,g_k$ via \eqref{eq:inverse}, and then $D_k,b_k$. The perturbation is $O(\varepsilon)$ in $C^{s+2}$ uniformly in $h\le1$. The reciprocal and product derivative rules give $O(\varepsilon)$ perturbation of $D,b$ in $C^s$, since the original denominators have positive lower bounds. Choose a small fixed $\varepsilon>0$ so all alternatives satisfy the class constraints, $W>0$, and $r>0$. Their channels solve \eqref{eq:ode} by construction and have the same endpoint values. Uniqueness by the maximum principle therefore shows they are the true Laplace exit channels of those coefficients, rather than merely formal profiles. Everything agrees with baseline off the chosen interval.
+
+At $x_k$ the values and first derivatives of both channels still match baseline, while the second derivative of the left channel increases by $\delta=\varepsilon h^s$. Exactly,
+\[
+ \Delta g=\frac{u_1^0\delta}{W^0},\qquad
+ \Delta r=\frac{(u_1^0)'\delta}{\eta W^0}.
+\]
+Both are positive of order $h^s$. As $r^0=1,g^0=0$, the changes of $D=1/r$ and $b=g/r$ also have absolute size bounded below by a constant times $h^s$. The other packed alternatives remain baseline at $x_k$, giving pairwise sup-norm separation for each of $D,b,g$.
+
+The forward map \eqref{eq:renewal} shows that each ternary probability differs from baseline by $O(h^{s+2})$ on the support and is identical elsewhere. For categorical laws $p,q$ with positive $q$, $\KL(p\|q)\le\sum_i(p_i-q_i)^2/q_i$, using $\log z\le z-1$. On the perturbed strip the baseline has uniform positive masses; off the support both conditional laws coincide, including any degenerate endpoint masses. Integrating over the common uniform design bounds one-trial divergence to baseline by $Ch^{2s+5}$.
+
+Take $h=\gamma(\log N/N)^{1/(2s+5)}$ with a sufficiently small fixed $\gamma>0$. Since $\log K_h\sim \log N/(2s+5)$, the $N$-trial divergence bound is less than a fixed fraction of $\log K_h$. Fano's inequality (using the common null as reference) yields a positive lower bound on worst-case classification error. For each coefficient separately, nearest-alternative decoding would classify correctly whenever its sup-norm estimation error is below half the separation. Expected sup-norm loss is therefore bounded below by $ch^s$. The bounds can all be chosen uniformly on compact rate ranges by the displayed formulas and baseline continuity. This completes the direct ternary minimax proof.
+
+\section{Full reset pairs: likelihood transfer}
+The preceding lower bound does not by itself imply a lower bound for the more informative full reset pair. We now transfer the full-likelihood bound from \cite{NVC}. Conditional on initial $x$, let $P_\theta^x$ denote the reset-free law of a pair $(J,T)$ for parameter $\theta=(D,b)$, and let $\theta_0$ denote the baseline. Generate independent latent pairs $Z_i=(J_i,T_i)$ of this law, each with an independent reset clock $R_i\sim\operatorname{Exp}(\lambda)$; if $\lambda=0$, take $R_i=\infty$. Stop at
+\[
+ M_x=\min\{i:T_i\le R_i\}.
+\]
+The actual reset output is the measurable function $(J_{M_x},\,\sum_{i<M_x}R_i+T_{M_x})$. The success probability is $p_\theta(x)=\E_\theta[e^{-\lambda T}\mid x]$, uniformly positive by the exponential barrier above. Thus $\E_\theta M_x=1/p_\theta(x)$.
+
+On the disjoint union of finite stopped records, the likelihood ratio relative to $\theta_0$ is the product of the pair-likelihood ratios: clocks have the same law and the deterministic stopping rule uses the same record coordinates. Whenever the one-pair divergence is finite, the log-likelihood increment has finite absolute expectation (its negative part is bounded in expectation by $1/e$). The event $M_x\ge i$ depends only on the preceding records and is independent of the $i$th increment. Consequently absolute summability and conditional expectation give the exact stopped divergence
+\[
+ \KL(\text{stopped record}_\theta^x\|\text{stopped record}_{\theta_0}^x)
+ =\frac{\KL(P_\theta^x\|P_{\theta_0}^x)}{p_\theta(x)} .
+\]
+Data processing to the actual reset pair and integration over the \emph{same} uniformly distributed observed design now give
+\begin{equation}\label{eq:transfer}
+ \KL(P_{\theta,R}\|P_{\theta_0,R})
+ \le c_\lambda^{-1}\KL(P_\theta\|P_{\theta_0}),
+ \qquad c_\lambda=\inf_{\theta,x}p_\theta(x)>0,
+\end{equation}
+where unconditioned laws include the observed $X$. Integrated finiteness of the right side implies its conditional finiteness almost everywhere; this is all that is needed. We do not assert a parameter-independent transformation of one reset-free pair into a reset pair.
+
+The reciprocal-diffusivity perturbation family of \cite[Section 5.3]{NVC} and the coordinate-change drift family of \cite[Section 5.4]{NVC} furnish disjoint-band alternatives with one-pair full-likelihood bound $Ch^{2s+5}$ to the Brownian baseline, explicitly \cite[Eq.~(5.8)]{NVC}. The latter family, with coordinate map $\phi$, has $D=(\phi')^{-2}$, $b=-\phi''/(\phi')^3$ and $g=-\phi''/\phi'$. Hence both drift components have the required order-$h^s$ separations. The bound in the cited paper concerns the entire uncensored density, including short- and long-time tails. It is not inferred from the source's abstract minimax theorem. Inequality \eqref{eq:transfer} preserves that order, and the same Fano packing argument proves the full reset-pair lower bound. Its upper bound was proved in Section~3, completing Theorem~\ref{thm:main}.
+
+\section{Every fixed binary coarsening loses each coefficient}
+A fixed bit design observes, given $x$, a Bernoulli variable with parameter
+\[
+ B(x)=\theta_c+(\theta_0-\theta_c)A_0(x)+(\theta_1-\theta_c)A_1(x).
+\]
+Select a nonzero vector $v\in\R^2$ perpendicular to the coefficient pair $(\theta_0-\theta_c,\theta_1-\theta_c)$, choosing any nonzero vector if that pair vanishes. At the Brownian baseline write $\mathbf A=(A_0^0,A_1^0)^\top$ and $\mathbf u=(u_0^0,u_1^0)^\top$. We may add any sufficiently small smooth interior bump times $v$ to $\mathbf A$ without changing $B$. Positivity of all three probabilities on a fixed compact interior interval and smooth inverse formulas ensure these perturbations are valid: the constructed channels solve the same boundary value problem for the perturbed coefficients.
+
+To ensure every coefficient changes, choose an interior $x_0$ where
+\[
+ \det(v,\mathbf A(x_0))\ne0,\qquad
+ \det(v,\mathbf A'(x_0))\ne0 .
+\]
+Such a point exists: the baseline $\mathbf A$ is real analytic on $(0,1)$, and neither determinant is identically zero. For the first, both endpoints lie on different coordinate axes, so the curve is not contained in a line through the origin. For the second, otherwise integration implies that the curve lies in an affine line parallel to $v$; evaluating the endpoints makes that line $A_0+A_1=1$, contradicted by the strictly positive interior censor probability. The zero sets of the two nonidentically-zero analytic functions are discrete, so a common nonzero point exists.
+
+Let $\Phi(\mathbf u)=\eta\mathbf u/(a+\lambda(u_0+u_1))$ and $J=d\Phi_{\mathbf u}(x_0)$. Its determinant is $\eta^2 a/(a+\lambda F)^3>0$. Also $J\mathbf u$ is a nonzero multiple of $\mathbf A$, and $J\mathbf u'=\mathbf A'$. Choose a smooth bump $\chi$ supported in a small interior neighborhood of $x_0$, with $\chi(x_0)=\chi'(x_0)=0$, $\chi''(x_0)=1$, and perturb the measured channels to $\mathbf A+\varepsilon \chi v$. At the center the inverse channel values and their first derivatives remain unchanged; the second derivative increment is exactly $\varepsilon J^{-1}v$. Formula \eqref{eq:inverse} shows that $\Delta g=0$ precisely when $J^{-1}v$ is parallel to $\mathbf u$, and $\Delta r=0$ precisely when it is parallel to $\mathbf u'$. Neither holds by the choice of $x_0$. Thus $g,r,D$ change, and since baseline $b=g=0$, so does $b$. For sufficiently small nonzero $\varepsilon$ the perturbed coefficients remain in the class by the strict baseline margin and $C^s$ stability of the inverse, and the true channels equal the perturbed profiles by uniqueness as before.
+
+The two parameters induce identical distributions of all observed $(X,\mathrm{bit})$ samples for every $N$, yet each coefficient has a fixed positive sup-norm separation. The triangle inequality gives a fixed positive lower bound on worst-case expected loss for each coefficient; it also precludes consistency in probability at both parameters. This proves Theorem~\ref{thm:bit}. It does not exclude a binary design varying with $x$, changing its map across labeled trials, or adapting experimentally. Three symbols are minimal only in this fixed coarsening sense.
+
+\section{Scope, verification and provenance}
+The proof fixes known censor and reset rates and measures risk per independent trial. It makes no claim about rates tending to zero or infinity with $N$, exact minimax constants, wall-clock experimental cost, unknown clock rates, or resetting to a newly sampled start. The primary reference's likelihood estimate is used only in the full-pair lower bound. The ternary rate and bit obstruction use the direct ODE and elementary statistical construction presented here.
+
+The mathematical argument was reviewed by two independent internal referees. Exact arithmetic diagnostics include six symbolic renewal/ODE identities and 13,580 rational cases in the initial derivation; one independent checker verified 181,930 renewal and 201,110 Cramer identities, while a second verified 86,730 renewal and 50,022 Cramer/bump identities. These are algebraic checks, not numerical evidence for continuum minimax rates. No Lean certification or external peer review is claimed. The recent literature search found the original and companion preprints and classical antecedents; it did not establish priority. 
+
+\begin{thebibliography}{9}
+\bibitem{NVC} T.~Newton and J.~A. Vega Coso,
+\emph{From exit pairs to finite data: sharp minimax reconstruction for one-dimensional diffusions},
+arXiv:2612.37289v1 (2026), \url{https://arxiv.org/abs/2612.37289}.
+\bibitem{NVrig} T.~Newton and J.~A. Vega Coso,
+\emph{Exit-pair rigidity, neutral restart laws, and inverse reconstruction in one dimension},
+arXiv:2611.27853v1 (2026), \url{https://arxiv.org/abs/2611.27853}.
+\bibitem{EM} M.~R. Evans and S.~N. Majumdar,
+\emph{Diffusion with stochastic resetting},
+Phys. Rev. Lett. \textbf{106} (2011), 160601.
+\bibitem{Abundo} M.~Abundo,
+\emph{Inverse first-passage problems of a diffusion with resetting},
+Theory Probab. Math. Statist. \textbf{112} (2025), 17--36, \url{https://doi.org/10.1090/tpms/1225}.
+\bibitem{BalChou} G.~Bal and T.~Chou,
+\emph{On the reconstruction of diffusions from first-exit time distributions},
+Inverse Problems \textbf{20} (2004), 1053--1065.
+\end{thebibliography}
+\end{document}
+
