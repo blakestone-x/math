@@ -12,3 +12,6 @@ No unary or compact-multiplicity claim, no finite-k-visits classification, and n
 ## Standalone manuscript
 
 [Five-page PDF](paper.pdf) · [TeX](paper.tex) · [BibTeX](references.bib). PDF SHA-256 `ef912fc2534f462b8f87b87e7ae4adb0f74b1afc3f71ad47cce049550c572fe6`; TeX `ff29e58eb0dc551481ea541a048eb2b9dbe1dcc8d2e3d4c5d527a80d5af6040b`. The third independent cold audit confirmed the source compiler and extension lemma, low-deviation/big-gap endpoint control, retained saturation, rank reversal, and reduction size.
+
+
+**Near-threshold strengthening:** [PSPACE-complete on explicit rational density bands arbitrarily close below the sharp sufficient density](../Pinwheel-Covering-PSPACE-Near-Universal-Density-20261229/README.md).

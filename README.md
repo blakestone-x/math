@@ -127,6 +127,9 @@
 **[Pittel large-imbalance stable-matching rank conjecture](Probability/Pittel-Large-Imbalance-Uniform-Wives-Rank-Conjecture-20261229/README.md)** · Full accessible 2017 rank conjecture without upper growth restriction, uniform all-stable empirical wife rank law via first-two-choice collisions, quantitative rates and CLT/Brownian bridge for m≫n^(3/2). Journal final text paywalled; second moment distinct. Dual cold. [Five-page PDF](Probability/Pittel-Large-Imbalance-Uniform-Wives-Rank-Conjecture-20261229/manuscript.pdf).
 
 
+**[Pinwheel Covering PSPACE-hard arbitrarily close below sharp universal density](Graph-Algorithms/Pinwheel-Covering-PSPACE-Near-Universal-Density-20261229/README.md)** · Exact rational-interval PSPACE-completeness in any neighborhood immediately under known universal sufficiency τ. Prior threshold/dyadic transform credited, no all intermediate intervals or irrational comparison claim. Two cold audits.
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 **Geometric entropy priority correction (28 December):** [He WRS-P004712-v1](https://worldresearchstate.com/research/papers/WRS-P004712/v/1/) already covers all labelled Euclidean varying-radius regimes, including near-diameter cube and torus. [Exact packet comparison](Probability/Vippathalla-Coon-Badiu-Random-Geometric-Graph-Entropy-All-Fixed-Radii-Exact-Universal-Region-20261226/Priority-Editorial-20261228.md) distinguishes remaining general-norm, dense structural and explicit one-dimensional refinements. All priority provisional.

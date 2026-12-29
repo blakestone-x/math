@@ -89,6 +89,9 @@
 
 **[Pittel large-imbalance stable-matching rank conjecture](Probability/Pittel-Large-Imbalance-Uniform-Wives-Rank-Conjecture-20261229/README.md)** · Full accessible 2017 rank conjecture without upper growth restriction, uniform all-stable empirical wife rank law via first-two-choice collisions, quantitative rates and CLT/Brownian bridge for m≫n^(3/2). Journal final text paywalled; second moment distinct. Dual cold. [Five-page PDF](Probability/Pittel-Large-Imbalance-Uniform-Wives-Rank-Conjecture-20261229/manuscript.pdf).
 
+
+**[Pinwheel Covering PSPACE-hard arbitrarily close below sharp universal density](Graph-Algorithms/Pinwheel-Covering-PSPACE-Near-Universal-Density-20261229/README.md)** · Exact rational-interval PSPACE-completeness in any neighborhood immediately under known universal sufficiency τ. Prior threshold/dyadic transform credited, no all intermediate intervals or irrational comparison claim. Two cold audits.
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
