@@ -1,0 +1,6 @@
+# Lean verification of Werman dimension-four exact finite algebra and data
+
+28 actual declarations and 56 axiom reports (54 standard three axioms, two propext-only), six mathematical modules and successful standalone importer in two independent fresh pinned builds. Kernel checks seven literal Gale pencil equations, unique singular line, impossibility of positive real rank-two factor, exact integer/real Gale annihilation and all sorted triple minors, all seven Radon dependency agreements and exact scaled camera products, positive homogenizers and mixed depth signs. Camera rank minors, geometric equivalence with reconstruction, Radon uniqueness and the full higher-dimensional chirality theorem remain prose; no claim of full Lean proof of the geometric theorem.
+
+## Reproduce
+Lean 4.30.0-rc1 (commit 714601baf118066cbf3f282361339c6d06665b2a) and pinned Mathlib/dependencies in build.sh with their compiled library caches. Run `CLONECHAIN_DEPS=/path/to/.lake/packages LEAN_BIN=/path/to/lean bash build.sh`. The script validates pins, builds six fresh object modules, and imports the checked statements in a separate file. No sorry/admit/native_decide. [Independent replay log](root-replay.log).
