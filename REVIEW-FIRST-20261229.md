@@ -2,6 +2,15 @@
 
 *Editorial ranking of selected current results, 29 December 2026. Ranked by breadth, direct relevance to an identified open question, and verification evidence; not a claim of absolute impact or priority. Every manuscript here is AI-assisted. Internal mathematical audits and Lean verification are not external peer review; novelty claims remain provisional.*
 
+### 07:39 CST additions — substantial connections and asymptotics
+
+- **[Permutation reservoirs and Ewens(2) cycles](Combinatorics/Hiveley-Schneider-Zeilberger-Permutation-Reservoirs-Ewens-Width-Profile-20261229/README.md).** Full normality conjecture candidate via exact joint width-profile bijection, Gamma mod-Poisson, quantitative and local laws. Direct checker through nine bars, [actual Lean finite record-block theorem](Combinatorics/Hiveley-Schneider-Zeilberger-Permutation-Reservoirs-Ewens-Width-Profile-20261229/Lean/ReservoirRecords/README.md), full probability proof prose. Classical Foata and Ewens limiting laws prior; new connection reservoir-specific.
+- **[Efron weak-bias crossover](Probability/Li-Deng-Efron-Biased-Coin-Tempered-Fractional-Crossover-20261229/README.md).** Exact all-window joint limits interpolating ordinary and fractional operators; source fixed-bias prior. [Actual Lean tempered radical bounds](Probability/Li-Deng-Efron-Biased-Coin-Tempered-Fractional-Crossover-20261229/Lean/TemperedRadical/README.md); full Fourier/stochastic limit audited prose.
+- **[Hidden-crossing heavy-tailed genealogy](Probability/Bruno-Hermange-Trevezas-HeavyTailGenealogy-SharpRecordingThreshold-20261229/Hidden-Crossing/README.md).** Exact chronological TV limit and bounded duplicate loss, including infinite offspring variance. Source finite-variance method and early estimator credited; no storage CLT.
+
+All three independently audited internally, recent and historical priority screens provisional, no external acceptance claimed.
+
+
 ### 07:33 CST update — selected latest research for outside review
 
 1. **[Mixed fractional half-cylinders: sharp spectral counting](Analysis/Ignatev-Nazarov-Nichitenko-Tursunbaev-Fractional-Half-Cylinder-Infinite-Discrete-Spectrum-20261229/Sharp-Threshold-Counting/README.md).** Universal disproof of the source uniqueness conjecture, strengthened to the matching growth order of the eigenvalue count, all dimensions and fractional orders. Leading coefficient remains open. Two internal mathematical audits; full functional-analytic proof is prose.
