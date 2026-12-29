@@ -1,0 +1,9 @@
+# Passive heat trace: exact finite-dimensional full-rank criterion and generic nonnegative references
+
+**Status:** complete scoped finite-dimensional rank theorem and general 3D extension; independent hard audits of both. [Evaluation quotient selection Lean-verified](Lean/EvaluationQuotient/README.md). Analytic PDE/Runge and inverse recovery remain prose. No external review, priority provisional.
+
+[PDF](manuscript.pdf) · [Source](manuscript.tex) · [Audit](AUDIT.md)
+
+Liu–Wu arXiv:2612.40573v1 §9 asks for higher-dimensional contrast spaces allowing full-rank reference tests. For separated modal tests with horizontal absorption, sole source-only modal separation is necessary and sufficient at any fixed admissible nonnegative absorption for arbitrary finite absorption profile dimension. For full homogeneous tests, arbitrary bounded Lipschitz localization Ω* with connected exterior, arbitrary nonnegative fixed q*, and arbitrary finite-dimensional 3D absorption and time-coefficient contrast spaces, exact full-test source separation is likewise the sole rank condition. A relatively open dense set of nonnegative nonzero reference sources works, including smooth compactly supported sources in relative L². Finite point evaluation independence modulo source row span and concentrated reference weights are the broader mechanism. Source Thm6.4/Cor6.8/Cor7.9/Thm5.6 and trace identities and classical Runge/UCP credited. Rank iff is for the full-rank method, not equivalence to actual nonlinear identifiability; no global uniqueness, infinite-dimensional recovery, arbitrary given reference plane, or noise bound.
+
+Eight pages visually checked. SHA-256 source 0b2b07e2dfd442de2bb0f132e0299829830a815ff8446ee05827aed9f3eff2e7; PDF b90745a623998abe05d78621dfaa837536e6181b7fad0407b4869b97a2521621.

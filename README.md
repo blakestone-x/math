@@ -12,6 +12,11 @@
 - **[Generalized Pólya queues exact rare-service phase](Probability/Pena-Barraza-Gambini-Generalized-Polya-Queues-Exact-Rare-Service-Phase-20261229/README.md):** queue vanishes in probability but rare service rates can cause mean or higher moment divergence; exact all-moment/tail thresholds including source golden-ratio transition. [Actual Lean reflection and Beta integral core](Probability/Pena-Barraza-Gambini-Generalized-Polya-Queues-Exact-Rare-Service-Phase-20261229/Lean/RareQueue/README.md). Prior ordinary Pólya and Cox clock results credited.
 
 
+### New proof candidate for outside review (29 December, 06:38 CST)
+
+- **[Exact finite-dimensional passive heat trace rank criterion](Analysis/Liu-Wu-Passive-Heat-Trace-Generic-Finite-Dimensional-Rank-20261229/README.md):** generic nonnegative reference for arbitrary finite 3D absorption and time-contrast spaces and admissible fixed nonnegative q*, source visibility exactly the full-rank method condition. [Lean finite evaluation selection](Analysis/Liu-Wu-Passive-Heat-Trace-Generic-Finite-Dimensional-Rank-20261229/Lean/EvaluationQuotient/README.md); source PDE trace and Runge prior, no global identifiability/noise claim.
+
+
 ### New proof candidates for outside review (29 December, 06:35 CST)
 
 - **[General cyclic-cover sandpile mixed limits](Discrete-Mathematics/Quadir-Directed-Abelian-Sandpile-General-Cyclic-Covers-20261229/README.md):** exact comparison images and active-prime cokernels for source primitive twisted determinant, positive-width dichotomy and exact period/depth growth, source fixed-depth prior.
