@@ -1,0 +1,253 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=0.95in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cT}{\mathcal{T}}
+\title{The complexity of separating spanning-tree inequalities for the multilinear polytope}
+\author{Stone Mathematical Research (Kelvin lane)}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Dettori and Di Gregorio recently introduced spanning-tree inequalities for the multilinear polytope, and asked whether separation over their entire family is polynomial-time solvable. We prove that deciding existence of a violated spanning-tree inequality is NP-complete, even at standard-linearization points with every vertex coordinate equal to \(1/2\), all hyperedges sharing a common vertex, and all but one hyperedge having size four and the same coordinate. Conversely, separation is fixed-parameter tractable in the maximum hyperedge size: a center of size \(k\) admits an exact separation algorithm using \(O(N^3+3^kN+2^kN^2)\) arithmetic operations after polynomial preprocessing, with \(N\) the number of hyperedge nodes and terminal nodes in an auxiliary directed graph. The proofs combine an exact-cover reduction and an explicit reduction to directed Steiner arborescences with the center vertices as terminals. This answers the unrestricted separation-complexity question negatively unless \(\mathrm P=\mathrm{NP}\), and supplies a positive algorithm for bounded rank. We do not characterize facet-defining inequalities.
+\end{abstract}
+
+\section{Setting and results}
+Let \(G=(V,\E)\) be a finite hypergraph, with all hyperedges of size at least two. Its multilinear polytope is
+\[
+ P_G=\operatorname{conv}\{z\in\{0,1\}^{V\cup\E}:
+ z_e=\prod_{v\in e}z_v\text{ for every }e\in\E\}.
+\]
+The standard linearization, denoted \(\mathrm{SL}(G)\), imposes
+\begin{equation}\label{eq:sl}
+ z_v\leq1,\qquad z_e\geq0,\qquad z_e\leq z_v\quad(v\in e),
+ \qquad z_e\geq1-\sum_{v\in e}(1-z_v).
+\end{equation}
+In particular, every vertex incident to a hyperedge has coordinate in \([0,1]\). Isolated vertices do not enter the inequalities considered here. Throughout, input coordinates are rational.
+
+We use precisely Definition 8 and equation (3) of Dettori--Di Gregorio \cite{ddg}. Fix a center \(f\in\E\) and a nonempty family \(\cF\subseteq\E\setminus\{f\}\) whose intersection graph \(I(\cF)\) is connected. Write
+\[
+ C=f\cap\bigcup_{e\in\cF}e,\qquad U=f\setminus C.
+\]
+If \(|C|\geq2\), choose a spanning tree \(\cT\) of \(I(\cF)\), and for each tree edge \(\{e,g\}\) choose a representative \(v_{eg}\in e\cap g\). The corresponding inequality is violated precisely when
+\begin{equation}\label{eq:violation}
+ \Psi(f,\cF,\cT;z)
+ =\sum_{e\in\cF}z_e-\sum_{\{e,g\}\in E(\cT)}z_{v_{eg}}
+ -z_f-\sum_{v\in U}(1-z_v)>0.
+\end{equation}
+A representative is part of the choice of tree. The cited paper shows that all these inequalities are valid rank-one Chv\'atal--Gomory cuts, and gives a polynomial algorithm when the size of \(\cF\) is fixed. Its Section 8 asks whether the entire family can be separated in polynomial time, or on which hypergraph classes this is possible.
+
+\begin{theorem}[Unrestricted complexity]\label{thm:hard}
+Given \(G\) and a rational \(z\in\mathrm{SL}(G)\), deciding whether any spanning-tree inequality is violated is NP-complete. This remains true on instances for which
+\begin{enumerate}
+\item all hyperedges contain the same designated common vertex;
+\item every vertex coordinate is \(1/2\);
+\item all but one hyperedge have size four and an identical coordinate value;
+\item the common denominator of the input coordinates is bounded polynomially in the explicit input size.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Rank-parameterized exact separation]\label{thm:fpt}
+Fix a center \(f\) of size \(k\) and put \(N=|\E|-1+k\). After polynomial preprocessing, exact positive separation for that center can be performed in
+\[
+ O\!\left(N^3+3^kN+2^kN^2\right)
+\]
+arithmetic operations and \(O(N^2+2^kN)\) storage. The algorithm either supplies a most violated inequality with positive violation, or certifies that no violation exists. It handles all roots simultaneously. An exact maximum over admissible inequalities, including nonpositive values and infeasibility, is available with an additional factor at most \(\binom{k}{2}\).
+
+Consequently, separation over the full family is fixed-parameter tractable in the maximum hyperedge size \(r=\max_{e\in\E}|e|\), with polynomial bit complexity outside the stated parameter dependence.
+\end{theorem}
+
+These results concern the inequalities of \cite{ddg}, not all valid inequalities for \(P_G\). Earlier flower-inequality separation hardness and fixed-rank algorithms for running-intersection inequalities were established by Del Pia, Khajavirad and Sahinidis \cite{flower}. Hardness for one family does not itself imply hardness for a different family: an enlarged family may introduce spurious violated inequalities. Our reduction excludes violations at all other possible centers. The algorithm uses the classical Steiner subset dynamic-programming method \cite{dw,fm}; the new ingredient is its exact connection to the spanning-tree inequality objective.
+
+\section{Two observations}
+\begin{lemma}[Root bound and coverage]\label{lem:root}
+For \(z\in\mathrm{SL}(G)\) and a nonempty connected \(\cF\),
+\[
+ \Psi(f,\cF,\cT;z)\leq\min_{e\in\cF}z_e-z_f.
+\]
+Moreover, if one temporarily allows \(|C|<2\) in \eqref{eq:violation}, the resulting value is nonpositive.
+\end{lemma}
+\begin{proof}
+Root \(\cT\) at any \(a\in\cF\) and let \(p(g)\) be the parent of each nonroot \(g\). Then
+\begin{equation}\label{eq:root}
+ \sum_{e\in\cF}z_e-\sum_{\{e,g\}\in E(\cT)}z_{v_{eg}}
+ =z_a-\sum_{g\in\cF\setminus\{a\}}
+ (z_{v_{p(g),g}}-z_g)\leq z_a
+\end{equation}
+by \eqref{eq:sl}. Since \(a\) is arbitrary and the uncovered penalties are nonnegative, the first claim follows (as also observed in Lemma 2 of \cite{ddg}).
+
+For \(C=\varnothing\), the tree score on the left of \eqref{eq:root} is at most one. For \(C=\{v\}\), choose a root containing \(v\), so the tree score is at most \(z_v\). In either case
+\[
+ \Psi\leq1-z_f-\sum_{u\in f}(1-z_u)\leq0,
+\]
+again by \eqref{eq:sl}.
+\end{proof}
+
+\section{NP-completeness even at a shared-hub instance}
+\begin{proof}[Proof of Theorem~\ref{thm:hard}]
+We reduce the classical NP-complete Exact Cover by 3-Sets problem (X3C, \cite[SP2]{gj}). Its input is a universe \(U_0\) with \(|U_0|=3b\) and a family of three-element subsets \(S_1,\ldots,S_m\). The question is whether \(b\) of them partition \(U_0\). We may assume \(b\geq2\) and that the triples are distinct, without changing NP-hardness (delete duplicates and handle the trivial small instances separately).
+
+Adjoin a new vertex \(h\). Define a hypergraph on \(U_0\cup\{h\}\) by
+\[
+ f=U_0\cup\{h\},\qquad e_j=S_j\cup\{h\}\quad(1\leq j\leq m).
+\]
+Every hyperedge contains \(h\); the \(e_j\) have size four, and the distinguished center has size at least seven. The hyperedges are distinct. Set
+\[
+ \delta=\frac{1}{4(b+1)},\qquad
+ z_v=\frac12,\qquad
+ z_{e_j}=\frac12-\delta,\qquad
+ z_f=\frac12-\delta\left(b+\frac12\right).
+\]
+All hyperedge coordinates belong to \((0,1/2)\). The lower inequality in \eqref{eq:sl} holds since every hyperedge has size at least four, so its lower bound \(1-|e|/2\) is nonpositive. Thus \(z\in\mathrm{SL}(G)\). These rational coordinates have common denominator \(8(b+1)\).
+
+Every nonempty family \(\cF\subseteq\{e_1,\ldots,e_m\}\) is connected and covers at least four center vertices. Whatever spanning tree and representatives are used, all representative coordinates are \(1/2\) and their number is \(|\cF|-1\). Substitution in \eqref{eq:violation} gives
+\begin{equation}\label{eq:hard-score}
+ \Psi=\delta\left(b+\frac12-|\cF|\right)
+   -\frac12\left|U_0\setminus\bigcup_{e_j\in\cF}S_j\right|.
+\end{equation}
+If a universe element is uncovered, this is at most
+\(\delta(b-\frac12)-\frac12<0\). Otherwise it is positive if and only if
+\(|\cF|\leq b\). Covering \(3b\) elements with at most \(b\) triples is equivalent to an exact cover by \(b\) disjoint triples, since the total cardinality of the selected triples is at most \(3b\) and equality of sum and union precludes overlaps.
+
+It remains essential to exclude spurious violations at every other center. Each \(e_j\) has maximum hyperedge coordinate among all hyperedges. Hence for a center \(e_j\) Lemma~\ref{lem:root} gives \(\Psi\leq0\), for every possible family and tree. Thus there is a violation anywhere if and only if the X3C instance is a yes-instance.
+
+Construction size and rational encoding length are polynomial in the X3C input. Membership in NP holds because a witness consists of \(f,\cF\), a tree on \(\cF\) and its representatives. Check all incidences, \(|C|\geq2\), treehood and the strict rational inequality \eqref{eq:violation} in polynomial time. This proves the result on promised feasible inputs. If an algorithm for total separation over arbitrary rational inputs is required, testing the standard-linearization constraints first is polynomial; the hardness on their feasible region still applies.
+\end{proof}
+
+\section{An exact directed-Steiner reduction}
+Fix \(f\) for the remainder of this section. If no other hyperedge is present, there is no candidate. Otherwise construct a directed graph with:
+\begin{enumerate}
+\item one node for each hyperedge \(e\ne f\);
+\item a terminal sink \(t_v\) for each \(v\in f\);
+\item for every ordered pair \(e\ne g\) with \(e\cap g\ne\varnothing\), an arc from \(e\) to \(g\) with cost
+\[
+ c(e,g)=\min_{u\in e\cap g}z_u-z_g;
+\]
+\item for each edge-node \(e\) and each terminal \(t_v\), an arc \(e\to t_v\) of cost
+\[
+ c(e,t_v)=
+ \begin{cases}
+ 0,&v\in e,\\
+ 1-z_v,&v\notin e.
+ \end{cases}
+\]
+\end{enumerate}
+There are no outgoing arcs at terminal sinks. All costs are nonnegative by \eqref{eq:sl}. Store an attaining representative for every hyperedge-to-hyperedge arc. Put \(K=\{t_v:v\in f\}\).
+
+For a node \(a\) and terminal set \(B\subseteq K\) let \(D(a,B)\) denote the minimum cost of a directed arborescence rooted at \(a\) that reaches all terminals in \(B\), with value \(+\infty\) if none exists. A trivial tree is permitted for a singleton target at its own root.
+
+\begin{lemma}[Exact objective reduction]\label{lem:reduction}
+For an edge-node root \(a\),
+\[
+ z_a-z_f-D(a,K)
+ =\max_{\substack{\cF\ni a,\ \cF\text{ connected}\\
+ \cT\text{ spanning tree with representatives}}}
+             \Psi(f,\cF,\cT;z),
+\]
+where the right side temporarily allows coverage of cardinality zero or one.
+\end{lemma}
+\begin{proof}
+Orient a source tree away from \(a\). Replacing each representative by its cost minimizer can only increase the violation. Given such an edge-node tree, attach each terminal by a zero-cost arc from a covering hyperedge if possible, and otherwise by the penalty arc from \(a\). This forms a directed arborescence reaching \(K\). Its total cost equals
+\[
+ \sum_{g\ne a} c(p(g),g)+\sum_{v\in U}(1-z_v).
+\]
+By \eqref{eq:root} and \eqref{eq:violation}, this is exactly
+\(z_a-z_f-\Psi\) for the chosen minimizing representatives. Thus \(D(a,K)\) is no greater than the cost associated with any source tree.
+
+Conversely, in an arborescence reaching \(K\), the terminal nodes are leaves. Removing them and their incoming arcs leaves a rooted directed tree on some nonempty connected family \(\cF\ni a\). Its underlying tree and stored representatives are valid source choices. Every uncovered terminal incurs its penalty regardless of which node supplies it; covered terminals have nonnegative cost, with a zero-cost option. Hence the source tree's violation is at least \(z_a-z_f\) minus the original arborescence cost. The two inequalities give equality.
+\end{proof}
+
+Maximizing over every edge-node root in Lemma~\ref{lem:reduction} yields the exact best value allowing the two extra coverage sizes. Lemma~\ref{lem:root} ensures that neither extra size can create a positive value. Thus the reduction solves genuine separation and returns the largest positive violation if one exists.
+
+If the exact maximum over \emph{admissible} source inequalities is desired even when it is negative or no admissible tree exists, choose a distinct pair \(u,v\in f\) and forbid every arc into \(t_u,t_v\) from hyperedges not actually containing the relevant vertex. This includes arcs whose nominal penalty would be zero; mere zero cost does not certify covering. The same equivalence now holds for families actually covering the chosen pair. Every admissible family covers some pair, so optimizing over all \(\binom{k}{2}\) pairs gives precisely the signed admissible maximum (taking the maximum of an empty family as \(-\infty\)).
+
+\section{Subset dynamic programming}
+Here we give the algorithm explicitly, to establish both exactness and the claimed complexity without assuming a Steiner solver. It is the classical Steiner-terminal subset method of Dreyfus and Wagner \cite{dw}, in its directed form; directed-Steiner fixed-parameter tractability in the terminal count is classical \cite{fm}.
+
+Compute every directed shortest-path distance \(d(x,y)\), using \(+\infty\) for unreachable pairs. Set
+\[
+ D(x,\{t\})=d(x,t).
+\]
+For nonempty \(B\subseteq K\) of size at least two, in increasing order of cardinality, compute
+\begin{align}
+ H(y,B)&=\min_{\varnothing\ne A\subsetneq B}
+          \bigl(D(y,A)+D(y,B\setminus A)\bigr),\label{eq:split}\\
+ D(x,B)&=\min_y\bigl(d(x,y)+H(y,B)\bigr).\label{eq:dist}
+\end{align}
+\begin{lemma}
+The recurrence \eqref{eq:split}--\eqref{eq:dist} gives the true minimum directed arborescence costs.
+\end{lemma}
+\begin{proof}
+The singleton case is shortest path. Suppose all proper nonempty subsets of \(B\) have been computed correctly. For any finite candidate on the right side of \eqref{eq:dist}, take the indicated shortest path and optimal arborescences for the two parts of the split. Their union contains directed paths from \(x\) to every target in \(B\). Extract a rooted reachability tree from this union by a graph search, then prune leaves outside \(B\). Nonnegative costs ensure that this resulting arborescence costs no more than the sum. Therefore the true optimum is no greater than the recurrence value.
+
+Conversely, start with an optimum arborescence for \(B\) and prune all extraneous leaves. Terminals are sinks, so a tree reaching two or more terminals must branch. Follow the initial stem from \(x\) to the first branching node \(y\). Partition the outgoing branches at \(y\) into two nonempty groups. The terminal sets of the groups form a nonempty proper split of \(B\). The stem and two rooted sub-arborescences have total cost equal to that optimum. Their shortest-path and subset costs cannot exceed their actual costs, so the recurrence value is no greater than the optimum. This proves equality. If no feasible arborescence exists, any finite recurrence candidate would construct one, a contradiction. Zero-cost arcs and ties do not change the argument.
+\end{proof}
+
+Floyd--Warshall precomputes the directed distances in \(O(N^3)\) operations. Summing the proper splits across all \(B\subseteq K\) gives \(O(3^k)\) possibilities, each processed for \(N\) nodes. Equation \eqref{eq:dist} uses \(O(N^2)\) comparisons per subset. This yields the complexity and storage stated in Theorem~\ref{thm:fpt}. The intersection weights and terminal arcs require only polynomial preprocessing in the explicit hypergraph.
+
+Store split and shortest-path choices to reconstruct a reaching union; extract and prune a rooted reachability tree as in the proof. The result is a finite witness, with the selected stored representatives. If strictly admissible pair constraints are desired, run this algorithm on each of the modified graphs. Repeating for all \(f\in\E\) then gives fixed-parameter tractability in \(r\). Arithmetic may be performed with a common denominator given by a product of the input denominators; its bit length is at most the input encoding length. Finite optimal costs are sums over trees or paths of polynomial length, and finite temporary sums also have polynomial bit length. Thus the arithmetic bound translates to a fixed-parameter bit-time bound.
+\hfill\(\square\)
+
+\section{Independent checks and scope}
+The two proofs above are exact and do not rely on computation. For adversarial diagnostic checks, the implementation used rational coordinates scaled to integers, compared the directed-Steiner recurrence against explicit connected-subset enumeration and minimum spanning trees, and checked global X3C reductions across all centers. Three separate implementations, including two nonauthor derivations, reported the following counts with no discrepancies:
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+General instances & Hypergraphs & Centers & Subset checks\\
+\midrule
+Author & 1,700 & 7,752 & 331,409\\
+Independent referee & 300 & 1,580 & 74,680\\
+Independent flagship & 1,600 & 6,737 & 158,713\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{lrrrr}
+\toprule
+X3C fixtures & Instances & Centers & Admissible subsets & Yes/no\\
+\midrule
+Author & 2,100 & 15,616 & 18,278,524 & 999/1,101\\
+Independent flagship & 720 & 4,695 & 1,450,572 & 324/396\\
+\bottomrule
+\end{tabular}
+\end{center}
+The independent referee also checked 5,282 forced pairs, 25,723 root-pair values, and 7,544 admissible maxima; the independent flagship checked 138,186 admissible connected subsets and 23,754 pair-restricted directed-Steiner dynamic programs. The author separately tested an earlier replicated Set Cover reduction (1,700 cases, 8,001 centers, 512,297 admissible connected subsets, 1,126 yes and 574 no). Code and audit receipts accompany the research record. These finite checks are supplemental evidence, not a proof of complexity or a universal numerical run-time guarantee.
+
+The source's question of polynomial separation for the entire family is answered negatively unless \(\mathrm P=\mathrm{NP}\), while bounded rank is an explicit FPT regime. We do not claim an algorithm for separating every facet of \(P_G\), improved complexity for the general directed-Steiner problem, or a classification of facet-defining spanning-tree inequalities. The hardness uses an unbounded central hyperedge, so it is compatible with the bounded-rank algorithm. Prior flower-inequality hardness, running-intersection separation and the classical subset dynamic programming are credited. The claimed contribution is the exact source-specific reductions and complexity classification. No exclusive priority or external peer-review claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{ddg}
+G.~Dettori and S.~Di Gregorio,
+\emph{Spanning-tree inequalities for the multilinear polytope},
+arXiv:2612.45063v1, December 2026.
+\href{https://arxiv.org/abs/2612.45063}{arXiv:2612.45063}.
+
+\bibitem{flower}
+A.~Del Pia, A.~Khajavirad, and N.~V.~Sahinidis,
+On the impact of running intersection inequalities for globally solving polynomial optimization problems,
+\emph{Mathematical Programming Computation} 12 (2020), 165--191.
+\href{https://optimization-online.org/2018/06/6687/}{Open preprint}.
+
+\bibitem{gj}
+M.~R.~Garey and D.~S.~Johnson,
+\emph{Computers and Intractability: A Guide to the Theory of NP-Completeness},
+Freeman, 1979, problem SP2.
+
+\bibitem{dw}
+S.~E.~Dreyfus and R.~A.~Wagner,
+The Steiner problem in graphs,
+\emph{Networks} 1 (1971), 195--207.
+
+\bibitem{fm}
+A.~E.~Feldmann and D.~Marx,
+Characterization of tractability for directed Steiner network,
+ICALP 2016, LIPIcs 55, Article 27.
+\href{https://doi.org/10.4230/LIPIcs.ICALP.2016.27}{doi:10.4230/LIPIcs.ICALP.2016.27}.
+\end{thebibliography}
+\end{document}

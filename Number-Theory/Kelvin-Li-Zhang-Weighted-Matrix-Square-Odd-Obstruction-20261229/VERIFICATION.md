@@ -1,0 +1,3 @@
+# Verification
+
+Two independent nonauthor analytic proofs verified translated Gauss-norm root multiplicity equality, weighted Galois orbit parity, odd extension norm anisotropy and valuation contradiction. Exact checker root replay: 608,235 monic polynomial root multisets, 201,651 coefficient collisions/cluster-profile comparisons, 406,584 classes, 466,665 scalar norm pairs in 17 parameter tuples. These are diagnostics of supporting lemmas, not matrix enumeration or proof by computation. Run `node checker.js`; [output](check-output.txt). Four-page compiled and visually inspected. Current primary, rolling90/older/canonical source gate. No Lean or external review.

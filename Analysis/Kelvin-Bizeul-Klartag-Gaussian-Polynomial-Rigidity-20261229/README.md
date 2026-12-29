@@ -5,3 +5,7 @@ All-degree equality classification for Bizeul–Klartag's source inequality: asi
 [PDF manuscript](manuscript.pdf) · [LaTeX](manuscript.tex) · [Verification](VERIFICATION.md)
 
 [Bizeul–Klartag 2612.44755v1](https://arxiv.org/abs/2612.44755v1), Cheng–Zhou, De Philippis–Figalli and Courtade–Fathi credited. No historical priority or external peer acceptance claim.
+
+## Companion
+
+[Fixed-degree qualitative Wasserstein stability](Fixed-Degree-Qualitative-Stability/README.md): independently audited qualitative compactness extension, fixed d and m only. Not a separate numbered release.
