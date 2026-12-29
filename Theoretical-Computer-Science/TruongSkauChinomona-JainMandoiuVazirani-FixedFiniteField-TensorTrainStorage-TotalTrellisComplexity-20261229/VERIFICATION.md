@@ -1,0 +1,12 @@
+# Verification
+
+Frozen proof candidate 18728 UTF-8 bytes, 29 December 2026. Dual independent hard audits completed by prior and discovery lanes. Checked exact primary source and historical objective definitions, Kashyap Prop. 3.1 plus inclusive branch-rank upper from bag decomposition, polynomial deterministic finite-field construction, both greedy rational potential inequalities (binary and all larger fixed prime powers), trace nonzero weight and half-span argument, arbitrary interleaving threshold rounding with d+1 rank loss, simultaneous grouped upper bounds, exact field and threshold bit lengths, NP certificate and near-exponential gap for every fixed epsilon. All three objectives covered as stated; no general dense-input claim.
+
+Independent exact sanity of greedy potential (not proof): q=2,t=3,Q=32,ell=2500,L=80000, minimum nonzero trace weight1289 (>1000), min word weight38704; q=3,t=3,Q=27,ell=3000,L=81000, min trace2076 (>1800), min word51930. The analytic construction itself works for every t without relying on finite checks.
+
+Priority gate: actual Truong et al. arXiv:2612.41468v1 sole current Dec24 §3.7 line238 excludes fixed mode size; Jain–Mandoiu–Vazirani 1998 primary p2 explicitly leaves fixed-field totals, while Kashyap 2008 proves max-state only. ROABP max-width prior distinct. Live WRS source0, trellis0, tensor train2 unrelated; own exact source0. Expanded historical/24m/90d fixed-field total states/edges, implicit TT storage and approximation search no matching later theorem. Source software references gourav18dart/tt-mode-opt issues0, sole closed/merged package-update PR (no theorem) and lanl/thor ordering issues0; no direct author supplement. These are provisional priority checks, not external peer review.
+
+Proof relies on classical rank/trellis identities, Kashyap's graphic state-width theorem, explicit field traces and conditional expectation; no first general trellis or balanced-code technique claim. All claimed conclusions proved analytically. No full Lean formalization asserted.
+
+
+Independent pinned root Lean replay: 12 declarations compiled and separately imported, 24 standard-only axiom reports, no admissions. The exact arbitrary-order thresholds, codimension-one completion, union rank loss, threshold rank inequality, and binary half-weight obstruction are formalized. The finite-field trace construction, tensor rank scaling and complexity theorem remain prose.

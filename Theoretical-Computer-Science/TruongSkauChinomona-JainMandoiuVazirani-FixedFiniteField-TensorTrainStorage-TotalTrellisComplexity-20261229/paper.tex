@@ -1,0 +1,189 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.84in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\pw}{\operatorname{pw}}
+\title{Hardness of exact tensor-train storage and total trellis complexity over fixed finite fields}
+\author{Blake Stone\\\small Independent research, with substantial OpenAI AI assistance}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Truong, Skau and Chinomona proved hardness of exact tensor-train storage minimization for implicitly specified code-indicator tensors using mode sizes that grow with the input. We prove NP-completeness for every fixed mode size that is a prime power, in particular binary modes. The same reduction establishes NP-completeness for minimizing the total number of states or labeled edges of the minimal trellis of a linear code over any fixed finite field, the total-count cases of the fixed-field question left by Jain, Mandoiu and Vazirani in 1998. For all three objectives, we exclude deterministic polynomial-time approximation with factor $2^{D^{1-\varepsilon}}$ for every fixed $0<\varepsilon<1$, where $D$ is the number of modes or code coordinates, unless $\mathrm{P}=\mathrm{NP}$. The reduction uses explicit nearly balanced inner linear encodings whose half-block spans have codimension at most one. This permits a rank-amplification lower bound even when an arbitrary ordering interleaves all encoded blocks.
+\end{abstract}
+\section{Problems and statements}
+Fix a finite field $\F_q$, with $q\ge2$ a constant prime power. A generator matrix $A$ over this field specifies a linear code $C$ of length $D$, its row space. The associated real-valued tensor of order $D$ has entries $\mathbf{1}_{\{(x_1,\ldots,x_D)\in C\}}$, with $q$ positions in every mode. Its input representation is \emph{implicit}: the generator matrix, not the full tensor of $q^D$ entries.
+
+For a mode order $\pi$ and its prefix sets $S_j$ (where $S_0=\varnothing$), let $r(S)$ be the ordinary real matrix rank of the unfolding across $S,S^c$. The exact tensor-train (TT) storage in the dense-core-entry convention of Truong, Skau and Chinomona~\cite{truong} is
+\[
+ P(\pi)=\sum_{j=1}^D q\,r(S_{j-1})r(S_j).
+\]
+For the same code and coordinate order, denote by $V(\pi)$ and $E(\pi)$ the total numbers of states and labeled edges, respectively, of the usual minimal trellis (one symbol per stage and both terminal states included).
+\begin{theorem}\label{thm}
+For every fixed finite field $\F_q$, each of the following three threshold problems is NP-complete under deterministic polynomial-time many-one reductions:
+\[
+ \min_\pi P(\pi)\le B,\qquad
+ \min_\pi V(\pi)\le B,\qquad
+ \min_\pi E(\pi)\le B.
+\]
+The input is a code generator matrix over $\F_q$ and a binary-encoded integer threshold $B$. For every fixed $0<\varepsilon<1$, each minimization problem admits no deterministic polynomial-time approximation of factor $2^{D^{1-\varepsilon}}$ unless $\mathrm P=\mathrm{NP}$. The same statement excludes two-sided multiplicative value estimates of this accuracy.
+\end{theorem}
+
+Truong et al.~\cite[Section 3.7, Theorem 2]{truong} prove TT-storage hardness for code indicators over an alphabet growing with $D$, and explicitly exclude fixed mode size from that result. Their rank formula and exact storage convention are used here. Jain, Mandoiu and Vazirani~\cite[Theorems 4.4--4.5]{jmv} proved trellis total-state and total-edge hardness over variable fields, explicitly leaving fixed fields, including $\F_2$, open. Kashyap~\cite{kas} subsequently settled fixed-field \emph{maximum state dimension} hardness via graphic matroids. We use his precise graph construction; our claim for trellis concerns total counts rather than that already-solved maximum-state problem. The related fixed-cut-index hardness and ROABP width-ordering results are distinct~\cite{kas,roabp}. The field-evaluation and conditional-expectation tools below are classical ingredients of explicit balanced-code constructions; we claim no first such construction.
+
+\section{Cut ranks and trellis counts}
+Write $k=\rk_{\F_q}A$, and for a column set $S$ put $R(S)=\rk_{\F_q}A[S]$ (rank of the selected columns). Define its connectivity
+\[
+ \lambda(S)=R(S)+R(S^c)-k .
+\]
+It is nonnegative, is zero at the two boundary cuts, and changes by at most one when a single column is added.
+
+For completeness, each nonzero row of the real indicator unfolding at $S$ is indexed by a left projected codeword. Its nonzero entries form the indicator of a coset of right projections of codewords with left side zero. Two such rows have identical or disjoint supports. The number of left values is $q^{R(S)}$, and the subspace of left differences extendible with right side zero has dimension $k-R(S^c)$. Thus there are exactly $q^{\lambda(S)}$ distinct nonzero rows, linearly independent over the reals by disjointness of their supports. This proves the source rank identity $r(S)=q^{\lambda(S)}$ and hence
+\begin{equation}\label{costP}
+ P(\pi)=\sum_{j=1}^D q^{1+\lambda(S_{j-1})+\lambda(S_j)}.
+\end{equation}
+Exact unfolding ranks are simultaneously attained by the exact TT representation, as in the source definition.
+
+The classical minimum state space at cut $S_j$ is the quotient of $C$ by the sum of the subcodes supported on $S_j$ and $S_j^c$. Its dimension is $\lambda(S_j)$. The minimum labeled branch space at step $j$ similarly quotients by the subcodes supported on $S_{j-1}$ and $S_j^c$. Its dimension is
+\[
+ \beta_j=R(S_j)+R(S_{j-1}^c)-k.
+\]
+These standard formulas, or equivalently the column-span intersection characterization of branch dimension in Jain et al.~\cite[proof of Theorem 4.5]{jmv}, give
+\begin{equation}\label{costVE}
+ V(\pi)=\sum_{j=0}^D q^{\lambda(S_j)},\qquad
+ E(\pi)=\sum_{j=1}^D q^{\beta_j}.
+\end{equation}
+In particular $\beta_j\ge\max(\lambda(S_{j-1}),\lambda(S_j))$, since the branch expression includes the current column in both of its rank sets. It also exceeds either adjacent $\lambda$ by at most one. We count labeled edges, not edges obtained by merging parallel labels.
+
+Given a permutation, Gaussian elimination computes the relevant ranks in polynomial time. All exponents in (\ref{costP}) and (\ref{costVE}) are at most $1+2D$, so the costs have $O(D\log q+\log(D+1))$ bits. Thus all three threshold problems belong to NP.
+
+\section{A hard maximum-branch parameter}
+Let $A$ now denote an original generator matrix with $d$ columns, and use $S$ and $T$ for the columns strictly before and after the current column $i$ in a permutation. Define
+\[
+ b(\pi)=\max_i\big(R(S\cup\{i\})+R(T\cup\{i\})-k\big),\qquad
+ b^*=\min_\pi b(\pi).
+\]
+This is the minimum maximal branch dimension. It is at least the minimum maximal state dimension, but the difference could be one on general matrices. We need an exact hard family.
+
+\begin{lemma}\label{branch}
+On the graphic matrices arising from Kashyap's construction~\cite[Proposition 3.1]{kas}, $b^*=\pw(G)+1$, where $G$ is the input graph.
+\end{lemma}
+\begin{proof}
+From a simple graph $G$ form a multigraph $H$ by doubling every edge and adding a new apex $x$ with two parallel edges to every original vertex. Take an oriented incidence matrix of $H$ over $\F_q$, with the apex row deleted. This represents the cycle matroid of $H$ over every field and has full row rank $k=|V(G)|$, since the apex edges supply a basis. It has $d=2(|E(G)|+|V(G)|)$ columns. Kashyap's cited proposition proves that the minimum maximum state dimension of exactly this matrix equals $\pw(G)+1$. Since every branch dimension dominates either bordering state dimension, $b^*\ge\pw(G)+1$.
+
+For the reverse inequality, take a path decomposition $(X_1,\ldots,X_m)$ of $G$ with maximum bag size $\pw(G)+1$. Assign each edge of $H$ to the earliest bag containing its original endpoints, or its single original endpoint if incident with the apex. Order edges by their assigned bags, with arbitrary internal orders. At a current edge of bag $j$, all nonzero rows of the prefix incidence matrix \emph{including} the current edge lie in $U^-=\bigcup_{h\le j}X_h$, and those of the suffix \emph{including} the current edge lie in $U^+=\bigcup_{h\ge j}X_h$. Their ranks sum minus $k$ is at most
+\[
+ |U^-|+|U^+|-|V(G)|=|X_j|.
+\]
+The equality follows from the path-decomposition interval condition, $U^-\cap U^+=X_j$, and from their union being all original vertices. This is Kashyap's upper-rank argument with the current edge included on both sides. It proves $b^*\le\pw(G)+1$.
+\end{proof}
+Computing graph pathwidth is NP-hard~\cite{kas}. Thus deciding $b^*\le B_0$ is hard on these explicit graphic matrices, for every fixed field. We use this direct branch refinement of the known reduction, not a new claim for maximum-state hardness.
+
+\section{A deterministic half-spanning inner encoding}
+\begin{lemma}\label{inner}
+For each positive integer $t$ and fixed $\F_q$, one can construct deterministically in time polynomial in $t$ a multiset $\mathcal V$ of $L$ vectors of $\F_q^t$, where $L$ is even and $L=O_q(t\log(t+2))$, spanning the whole space. Every set of at least $L/2$ positions spans dimension at least $t-1$. If $q\ge3$, every such set spans dimension exactly $t$.
+\end{lemma}
+\begin{proof}
+Let $Q=q^m$ be the smallest power of $q$ strictly greater than $8t$, so $8t<Q\le8qt$. Construct $\F_Q$ over $\F_q$ by enumerating monic degree-$m$ polynomials and testing irreducibility; even trial division by monic polynomials of degrees up to $m/2$ is polynomial in $Q$. For the trace $\operatorname{Tr}:\F_Q\to\F_q$, the polynomial $x+x^q+\cdots+x^{q^{m-1}}$ has degree less than $Q$ and is nonzero, so the trace is a nonzero linear functional. Its image is in $\F_q$, and hence it is surjective. For any $a\ne0$, $y\mapsto\operatorname{Tr}(ay)$ is also surjective.
+
+Set $\ell=500m\lceil\log_2q\rceil$. Choose a multiset $Y$ of $\ell$ field elements greedily by conditional expectation. For each nonzero $a\in\F_Q$, let $w_a$ count the selected $y$ with $\operatorname{Tr}(ay)\ne0$.
+
+In the binary case, take the rational potential $\Phi=\sum_{a\ne0}2^{-w_a}$. Its average after appending a uniformly chosen next $y$ is $(3/4)\Phi$, so a minimizing choice has at most this potential. After $\ell$ choices
+\[
+ \Phi\le(Q-1)(3/4)^\ell<2^{-2\ell/5},
+\]
+because $(3/4)^5\,2^2=243/256$ and $(256/243)^{100}>2$ by Bernoulli's inequality. Therefore each $w_a>2\ell/5$.
+
+If $q\ge3$, use $\Phi=\sum_{a\ne0}(3/4)^{w_a}$. The average multiplier is $(3q+1)/(4q)\le5/6$. Thus
+\[
+ \Phi\le(Q-1)(5/6)^\ell<(3/4)^{3\ell/5},
+\]
+since $(5/6)^5/(3/4)^3=200000/209952$, whose inverse to the power 100 exceeds two, and $Q\le 2^{m\lceil\log_2 q\rceil}$. This time every $w_a>3\ell/5$. All minimizing choices can be made by exact dyadic-rational comparison, evaluating $Q$ candidates and $Q-1$ terms at each of $\ell$ steps. The common denominators have $O(\ell)$ bits, so this is deterministic polynomial time.
+
+For each $x\in\F_Q$ and each of the $\ell$ positions $y\in Y$, form the vector
+\[
+ v(x,y)=\big(\operatorname{Tr}(y x^j)\big)_{j=0}^{t-1}\in\F_q^t.
+\]
+Take all these $L=Q\ell=O_q(t\log(t+2))$ vectors, with their multiplicities. For a nonzero $a=(a_0,\ldots,a_{t-1})$, the polynomial $f_a(x)=\sum a_jx^j$ is nonzero at more than $7Q/8$ values of $x$, since it has at most $t-1$ roots. Thus the word of evaluations $a\cdot v$ over the $L$ positions has relative nonzero weight greater than $(7/8)(2/5)=7/20>1/3$ for $q=2$, and greater than $(7/8)(3/5)=21/40>1/2$ for $q\ge3$. In particular the vectors span the whole space.
+
+For binary $q=2$, if $a,b$ are independent linear functionals, the fraction of positions where both are zero equals one minus half the sum of the relative weights of $a,b,a+b$: for each nonzero pair of values exactly two of these three evaluations are one. The fraction is strictly less than $1/2$ by the above weight bounds. Hence no codimension-two subspace can contain half the positions. For $q\ge3$ the weight bound already shows that no hyperplane contains half. This proves the conclusion. The $t=1$ binary half-span lower bound is trivial, and full span of the whole multiset still follows from the weight bound.
+\end{proof}
+
+\section{Amplification against arbitrary interleaving}
+Take an original full-row-rank $k$-by-$d$ matrix $A$ and parameter $t$. Replace each column $a_i$ by the block of $L$ columns
+\[
+ a_i\otimes v,\quad v\in\mathcal V,
+\]
+as supplied by Lemma~\ref{inner}. Denote the resulting matrix by $A'$, with $D=dL$ columns and $kt$ rows over the same fixed field. All positions are ordinary scalar code coordinates, not constrained grouped modes. The full rank is $kt$, as the full blocks span $\operatorname{span}(A)\otimes\F_q^t$.
+
+For an original index set $U$, the full union of its blocks has rank $tR(U)$. If only at least half the positions of each block in $U$ are retained, the resulting rank is at least $tR(U)-|U|$. Indeed each retained block spans a subspace of codimension at most one in its own full block, by Lemma~\ref{inner}. Adding at most one missing spanning vector per block recovers the full union. No independence between different blocks is assumed.
+
+Let $\lambda'$ and $\beta'$ denote the state and branch ranks for $A'$. We claim that
+\begin{align}
+ \text{there exists an order with}\quad
+ &\max_j\lambda'(S_j)\le tb^*,\qquad \max_j\beta'_j\le tb^*,\label{up}\\
+ \text{every order has}\quad
+ &\max_j\lambda'(S_j)\ge tb^*-d-1.\label{low}
+\end{align}
+For (\ref{up}), take an optimum original branch-rank order, and place its blocks contiguously, in arbitrary internal order. For a position within a current original block $i$, the prefix and suffix, even when both include the current position, are contained in the full unions for $S\cup\{i\}$ and $T\cup\{i\}$ of the original order. Their ranks sum minus $kt$ is at most $t b_i\le t b^*$. This gives both state and branch bounds, also at between-block cuts and the endpoints.
+
+For (\ref{low}), consider \emph{any} order of the $D$ positions. For each original block define its threshold to be the instant its $L/2$-th position is processed. These instants are distinct. They induce an order of the original columns. At the cut just after the threshold of block $i$, all earlier blocks and $i$ have at least half their positions selected; all later blocks and $i$ have at least half their positions unselected. The current block has exactly half in each part. With $S,T$ the earlier and later original columns in this rounded order, the union rank bounds give
+\[
+ \begin{split}
+ \rk(\text{selected}) &\ge tR(S\cup\{i\})-(|S|+1),\\
+ \rk(\text{unselected}) &\ge tR(T\cup\{i\})-(|T|+1).
+ \end{split}
+\]
+Subtracting the full rank $kt$ proves $\lambda'\ge tb_i-d-1$ at this cut. Maximizing over the rounded order proves (\ref{low}). This establishes the lower bound with unrestricted interleaving, not merely for orders respecting the blocks.
+
+\section{Hardness of the summed objectives}
+If an order of $A'$ has maximum state rank $w'$, then (\ref{costP}) gives $P\ge q^{2w'}$: for $w'>0$, a maximizing cut has an adjacent cut with state rank at least $w'-1$, and the corresponding storage term has exponent at least $2w'$. For $w'=0$ the bound is automatic. Likewise $V\ge q^{w'}$ and $E\ge q^{w'}$ (branch rank dominates adjacent state ranks). By (\ref{up})--(\ref{low}), the three optimum costs satisfy
+\begin{equation}\label{gap}
+\begin{array}{rcl}
+ q^{2tb^*-2(d+1)}&\le \min P &\le Dq^{1+2tb^*},\\
+ q^{tb^*-(d+1)} &\le \min V &\le (D+1)q^{tb^*},\\
+ q^{tb^*-(d+1)} &\le \min E &\le Dq^{tb^*}.
+\end{array}
+\end{equation}
+Negative lower exponents, if any, give harmless trivial bounds. All upper bounds hold for the same grouped order, but we make no claim that it is optimum for a total objective.
+
+Reduce from a pathwidth threshold $(G,h)$ using Lemma~\ref{branch}, with $B_0=h+1$. The trivial $h$ outside the range $0\le h\le |V(G)|$ and empty graph cases may be handled separately. Thus the yes-case has $b^*\le B_0$ and the no-case $b^*\ge B_0+1$. Choose $t=16(d+1)^2$. For each objective separately use its amplified matrix $A'$ and its corresponding integer threshold
+\[
+ B_P=Dq^{1+2t B_0},\qquad B_V=(D+1)q^{t B_0},\qquad B_E=Dq^{t B_0}.
+\]
+The upper estimates in (\ref{gap}) put yes-instances below the corresponding threshold. In the no-case the ratios of the lower estimates to these thresholds are at least
+\begin{equation}\label{rat}
+ \frac{q^{2t-2(d+1)-1}}{D}\quad\hbox{for }P,
+ \qquad \frac{q^{t-(d+1)}}{D+1}\quad\hbox{for }V,E.
+\end{equation}
+As $D=O_q(dt\log(t+2))$, each ratio exceeds one for all sufficiently large $d$. Bounded smaller $d$ can be handled by exhaustive pathwidth computation and outputting a fixed yes/no instance; the bound depends only on the fixed field and $d\ge2|V(G)|$. Alternatively one can explicitly increase $t$ until these rational inequalities hold.
+
+The output matrix has $kt$ rows and $D$ columns and is constructed in deterministic polynomial time; every exponent defining a threshold is $O(t(d+1))$, with fixed base $q$, so the threshold bit length is polynomial. We never construct the dense tensor or trellis. The reduction is therefore polynomial in the input graph size. Together with NP membership proved above, this proves all three NP-completeness statements.
+
+\section{Near-exponential approximation hardness}
+Fix $0<\varepsilon<1$ and choose an integer $a\ge2$ with $a\varepsilon>1-\varepsilon$. Use
+\[
+ t=\max\{16(d+1)^2,(d+1)^a\}
+\]
+in the preceding deterministic reduction. This is still polynomial for fixed $\varepsilon$. The resulting number of positions satisfies
+\[
+ \frac{D^{1-\varepsilon}}t
+ =O_q\big(d^{1-\varepsilon}t^{-\varepsilon}(\log(t+2))^{1-\varepsilon}\big)
+ \longrightarrow0.
+\]
+For sufficiently large $d$, even the smaller of the ratios in (\ref{rat}) is at least $q^{3t/4}$, whereas $2^{D^{1-\varepsilon}}\le q^{t/4}$. Thus an approximate feasible order with this factor, or even an estimated optimum allowed to err by this factor on either side, would distinguish the yes- and no-cases: compare its computed cost or estimated value against $B q^{\lfloor t/3\rfloor}$, with $B$ the objective's corresponding threshold. In the yes-case the value is at most $Bq^{t/4}$; in the no-case even a value underestimated by the factor is at least $Bq^{t/2}$. This is a strict separation for all sufficiently large $t$. Integer thresholds have polynomial bit length, and the finitely many bounded smaller $d$ can again be treated directly. Such a deterministic polynomial-time approximation would imply $\mathrm P=\mathrm{NP}$.
+
+This completes Theorem~\ref{thm}. The hardness factors are stated in the number $D$ of coordinates of the implicit-code representation, not in the number of explicit tensor entries or as exponents of the full input-bit length. We make no claim for randomized approximation under $\mathrm P\ne\mathrm{NP}$ alone, for arbitrary precompressed TT inputs, for sparse cores or approximate ranks, for quadratic-form tensors, or for merged-edge trellis representations.
+
+\begin{thebibliography}{9}
+\bibitem{truong} D. P. Truong, E. Skau and R. Chinomona. \emph{Globally Optimal Mode Ordering for Tensor Trains via Subset Dynamic Programming}. arXiv:\href{https://arxiv.org/abs/2612.41468v1}{2612.41468v1}, 2026, Section 3.7, Theorem 2.
+\bibitem{jmv} K. Jain, I. Mandoiu and V. V. Vazirani. The art of trellis decoding is computationally hard---for large fields. \emph{IEEE Transactions on Information Theory} 44(3) (1998), 1211--1214. \href{https://ics.uci.edu/~vazirani/trellis-hard.pdf}{Author-hosted manuscript}.
+\bibitem{kas} N. Kashyap. Matroid Pathwidth and Code Trellis Complexity. \emph{SIAM Journal on Discrete Mathematics} 22(1) (2008), 256--272. \href{https://arxiv.org/abs/0705.1384}{arXiv:0705.1384}, Proposition 3.1, Lemma 3.4 and Corollary 3.3.
+\bibitem{roabp} V. Bhargava, P. Dutta, S. Ghosh and A. Tengse. The complexity of order-finding for ROABPs. arXiv:\href{https://arxiv.org/abs/2411.18981}{2411.18981}, 2024.
+\end{thebibliography}
+\end{document}
+
