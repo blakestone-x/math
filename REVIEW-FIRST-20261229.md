@@ -6,6 +6,10 @@
 
 **Priority correction (29 December):** [Allagan deficit-two asymptotics](Combinatorics/Allagan-Deficit-Two-Choice-Thresholds-0337-0344/README.md) are an independent certificate-based rediscovery of Yoon-Jong Lee's December 4–5 result; the eventual and exact finite threshold theorems remain distinct from that earlier work. The unrestricted sharp-adjunction conjecture was already refuted by [ElonSG/trureturing, PR #38249](https://github.com/the-omega-institute/trureturing/pull/38249) on December 2. Corrected PDFs, LaTeX and attribution are in the packet. No new claim on either earlier result.
 
+### 14:55 CST — exact metric coarsening ordinal spectrum
+
+**[Every countable stabilization ordinal, even with a compatible dominated metric](Geometry/JaafariShahoseini-MetricCoarsening-ExactAllCountableOrdinals-CompatibleMinorant-FixedCompactTargets-20261229/README.md).** Sharp realization of the countable stabilization bound in Ja'afari Kalvan–Shahoseini: even complete separable initial metrics on a fixed Cantor target attain every countable ordinal while retaining a dominated compatible metric. Prior abstract relation closure ranks and source upper bound/restoration credited. Three dual-audited proofs; [actual Lean matching metric and shortest-chain core](Geometry/JaafariShahoseini-MetricCoarsening-ExactAllCountableOrdinals-CompatibleMinorant-FixedCompactTargets-20261229/lean/README.md) 13 declarations; topology and transfinite rank prose.
+
 ### 14:52 CST — Habiro positivity conjectures
 
 **[All shifted torus Habiro families and intended Ramanujan family positivity](Number-Theory/GoswamiJhaKimOsburn-Habiro-ReciprocalPositivity-AllShiftedTorusAndIntendedRamanujanFamilies-20261229/README.md).** Full Goswami–Jha–Kim–Osburn Conjecture 4.1(2) and intended Ahlgren–Kim–Lovejoy family in (3), every parameter. The distinct literal printed exponent is not covered; source Table 7 discrepancy is explicitly verified. Chicharro Gordo's positivity criterion, part (1) and prior special cases credited. Dual internal audits and 1,785 exact supplemental coefficient checks; standalone five-page proof, no Lean claim.
