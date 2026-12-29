@@ -7,3 +7,7 @@ For the source class with positive local C² target density on an open full-targ
 [Actual Gaussian logarithmic-time companion](../Krauth-Shmalo-GaussianCriticalD2-ActualShrinkingStrip-LogTimeFCLT-20261229/README.md).
 
 **Status:** internally audited proof, not external peer review or absolute priority determination.
+
+[Full actual-terminal and full-path fluctuation limits in critical two-dimensional identical-noise diffusion](../Krauth-Shmalo-GeneralSmoothTarget-CriticalD2-FullActualTerminal-MixedLogTimeFCLT-20261229/README.md).
+
+[Actual mesoscopic stable mixed fluctuation fields in every higher diffusion dimension](../Krauth-Shmalo-AllHigherDimensions-SmoothTargets-ActualMesoscopicStableMixedField-20261229/README.md).
