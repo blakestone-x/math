@@ -1,0 +1,126 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\cl}{\operatorname{cl}}
+\title{Adaptive five-column online rank-four basis prefixes with extension-universal completion}
+\author{Kelvin mathematical research program}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Four sequentially revealed rank-four bases whose joint restriction is binary can be placed in a five-column board with distinct omissions, so that every fifth basis in every rank-preserving matroid extension completes the board. The omission matching is chosen after the second reveal, not prescribed in advance. The proof is an exhaustive finite certificate on 51 binary basis orbits and a closure-witness argument valid in nonrepresentable extensions. Pairing rank-four flag grades with singleton grades transfers the result to arbitrary ranks divisible by five. A mixed four- and five-block construction treats a single rank-four grade in every rank at least twenty. This is a companion to the earlier square-block result, not a proof of unrestricted Rota's basis conjecture.
+\end{abstract}
+\section{Local statement}
+Distinct occurrences of the same represented vector may be distinct parallel matroid elements. Online placement means that once a row is placed, its entries cannot be moved. A rank-preserving extension contains the old matroid as a restriction and has the same total rank; it need not be representable.
+
+\begin{theorem}\label{thm:local}
+Let $B_0,B_1,B_2,B_3$ be four rank-four bases, revealed one at a time, with their joint restriction representable over $\F$. Consider five columns. Every row occupies four columns and the omitted columns of the five rows are to be distinct. The first omitted column and the first row placement may be arbitrary. On reveal of $B_1$, choose its placement and irrevocably specify the omission matching for rows $1,2,3,4$. Then there exists an online placement of $B_2,B_3$ respecting that choice such that the completed prefix has one full rank-four column and four independent triples. Every final rank-four basis $B_4$ of every rank-preserving extension completes these four triples, leaving the full column unchanged.
+\end{theorem}
+The adaptive choice of omission matching is essential to the quantifiers of the proof. We do not claim that every fixed or predetermined omission schedule works.
+
+\begin{lemma}[Actual-element witnesses]\label{lem:hall}
+Let $M$ have rank $d$ and let $C_1,\ldots,C_d$ be independent $(d-1)$-element sets. Suppose that, after ordering, for each $i$ there is an actual element $v_i$ of $M$ such that
+\[
+ v_i\in \bigcap_{j<i}\cl_M(C_j),\qquad v_i\notin\cl_M(C_i).
+\]
+Then any basis in any rank-preserving extension of $M$ can be matched bijectively to the $C_i$ so that every augmented set is a basis.
+\end{lemma}
+\begin{proof}
+In the extension, put $H_i=\cl(C_i)$. Closure membership of an old element relative to old sets is unchanged. For any subset $J$ of indices, use the restricted order. Each new intersection of flats is strictly contained in the preceding intersection, as witnessed by the corresponding $v_i$. Hence $\rk(\bigcap_{i\in J}H_i)\le d-|J|$. If $B$ is a final basis, the union of its elements outside at least one of those flats has size at least $|J|$, since $B$ is independent. Hall's marriage theorem on the graph joining column $i$ to $b\in B$ when $b\notin H_i$ completes all columns.
+\end{proof}
+
+\section{The finite game and its certificate}
+Normalize the first row to omission $0$ and column entries $1,2,4,8$ in columns $1,2,3,4$, encoding nonzero vectors of $\F^4$ as integers $1,\ldots,15$. A revealed vector is recoverable from rank queries: coordinate bit $i$ is one precisely when replacing the corresponding first-basis vector produces a rank-four basis. This uses the binary representation promise. Vector encoding does not identify distinct occurrences as matroid elements when invoking Lemma~\ref{lem:hall}.
+
+There are
+\[
+ \frac{(16-1)(16-2)(16-4)(16-8)}{4!}=840
+\]
+unordered bases. Simultaneously permuting the four first-basis coordinates and their column labels preserves the first row physically. The 840 bases have 51 orbits under this action. At the second reveal choose a representative of its orbit, and use the resulting labels to designate omissions $1,2,3,4$ for rows $1,2,3,4$. This designation occurs before $B_2$ is revealed.
+
+Write the second row permutation $p=(p_0,p_1,p_2,p_3)$ in columns $0,2,3,4$ and the third row permutation $q=(q_0,q_1,q_2,q_3)$ in columns $0,1,3,4$. Their partial column lists are
+\[
+ (p_0,q_0),\quad(1,q_1),\quad(2,p_1),\quad
+ (4,p_2,q_2),\quad(8,p_3,q_3).
+\]
+Require the first three spans $C_0,C_1,C_2$ to have rank two and last two spans $H,J$ rank three. Let $E=B_0\cup B_1\cup B_2$ in the vector encoding. For fourth basis $B_3$, test its permutations $r=(r_0,r_1,r_2,r_3)$ in columns $0,1,2,4$. Require $r_i\notin C_i$ for $0\le i\le2$ and $r_3\notin J$. The resulting column $4$ has rank four. Let $h_0,h_1,h_2$ be the unique nonzero annihilator vectors of the new rank-three column spans and $h_3$ that of $H$.
+
+For each actual vector $v\in E\cup B_3$, form the four-bit pattern
+\[
+ P(v)=(h_0\cdot v,h_1\cdot v,h_2\cdot v,h_3\cdot v).
+\]
+Start with remaining index set $\{0,1,2,3\}$. Repeatedly delete an index for which some actual pattern restricted to the remaining indices is a singleton at that index; if blocked, reject. If all indices are deleted, reversing the deletion order exhibits the actual-element witness chain of Lemma~\ref{lem:hall}. It also certifies independence of the four normals by a triangular pairing matrix. A greedy choice of eligible singleton cannot spoil existence: deleting an additional index early only removes a forbidden coordinate, so the unused singleton witnesses for other indices remain valid when their turn comes. No auxiliary projective points are adjoined.
+
+The certificate has the quantifier order
+\[
+ \forall B_1\text{ (orbit representative)}\
+ \exists p\
+ \forall B_2\
+ \exists q\
+ \forall B_3\
+ \exists r.
+\]
+The full search using exact binary arithmetic succeeds for all 51 representatives. Two separately implemented checkers accompany this manuscript. Both iterate unordered bases and needed row permutations, use bit sets for vector spans and parity for annihilators. A robust state of the fourth-row game consists exactly of three rank-two spans, distinguished rank-three spans $H,J$, and actual vector set $E$. Acceptance is invariant under an invertible linear change of coordinates and a permutation of the first three rank-two spans. Both implementations cache states after invertible normalization, using different normalization orders. Equality of cache keys implies a genuine such transformation, whether or not normalization is a complete orbit invariant. Thus caching cannot introduce false positives. The independent checker finds successful second-row placements without a precomputed winning table.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrr}
+\toprule
+Quantity & original search & independent replay\\
+\midrule
+Unordered binary bases & 840 & 840\\
+Second-basis orbit representatives & 51 & 51\\
+Successful representatives & 51 & 51\\
+Winning representative/third-basis pairs & 42,840 & 42,840\\
+Distinct tested robust states & 58,912 & 57,964\\
+Exact-equivalence cache hits & 55,569 & 57,200\\
+Actual fourth-row placements tested & 199,662,605 & 212,291,774\\
+\bottomrule
+\end{tabular}
+\caption{Exact counts. Early rejected states and different cache normalization produce different search counts.}
+\end{table}
+The independent replay performed 22,710,608 actual fourth-basis tests and found the same winning second-row placement in every orbit. The 42,840 winning pairs each cover all 840 fourth bases, i.e. 35,985,600 logical fourth-basis cases. The original search recorded 33,905 rejected and 25,007 accepted distinct robust states. Counts describe an exhaustive finite certificate, not random tests.
+
+By the verified quantifier order, after the second reveal select a successful $p$ and the omission matching. On third reveal choose a corresponding $q$; on fourth reveal choose a successful $r$. Lemma~\ref{lem:hall} with $d=4$ completes Theorem~\ref{thm:local} in arbitrary rank-preserving extensions.
+
+\section{Flag transfer}
+Let $F_0\subsetneq F_1\subsetneq\cdots\subsetneq F_s=E(M)$ be a flag of flats starting with the rank-zero flat. Write $d_j=\rk(F_j)-\rk(F_{j-1})$. A basis adapted to the flag has $d_j$ elements in $F_j\setminus F_{j-1}$, giving a basis in the quotient grade $(M|F_j)/F_{j-1}$.
+
+\begin{theorem}\label{thm:flag}
+Suppose $M$ has rank $n$, $5\mid n$, all flag increments are one or four, and the number of singleton grades is at least the number of rank-four grades. Given $n-1$ sequentially revealed adapted bases whose revealed rank-four grade restrictions are binary, there is an online placement of these bases into an $n\times n$ board such that every final basis in every rank-preserving extension completes the columns to bases.
+\end{theorem}
+\begin{proof}
+Pair each rank-four grade with a distinct singleton grade. If there are $p$ pairs then $5p\le n$. Index rows and columns by $\mathbb Z_n$. Choose a subgroup of order five and allocate a distinct coset of this subgroup as the set of offsets column minus row for each pair. Each pair thereby receives disjoint complete $5\times5$ subboards between row and column cosets; positions for different pairs are disjoint. Leftover individual offsets supply the remaining singleton grades, each exactly one cell in every row and column.
+
+In a paired block apply Theorem~\ref{thm:local} to rank-four quotient bases and place the paired singleton grade entry in that row's omitted cell. Adaptation of omissions after the second local reveal is confined to its reserved pair subboard. In blocks with five disclosed rows the fifth local grade basis completes online. In blocks with the final global row missing, the four deficient rank-four columns and the one deficient singleton column are the five columns of that subboard. Every global column before the last row has one missing grade element and is independent of rank $n-1$ by rank addition along the flag.
+
+For a global column deficient in grade $j$, its closure intersects $F_j$ in precisely the closure inside $F_j$ of $F_{j-1}$ and its grade-$j$ entries. Indeed the lower entries span $F_{j-1}$ and the higher entries are collectively independent modulo $F_j$ by successively taking quotient grades. They cannot increase the intersection rank with $F_j$. These rank statements about old elements persist under extension.
+
+Order the deficient columns by descending deficient grade, and within a rank-four grade by local reverse-peeling witness order. Each local actual-element witness in the quotient is represented by a disclosed actual element of its grade. In the original matroid it lies in all preceding hyperplanes having higher deficient grade, because they contain the lower flat, and in all preceding same-grade hyperplanes by the quotient witness condition. It lies outside its own hyperplane by that condition. For a singleton deficiency any old element from the grade in an earlier adapted row supplies a witness; there is only one such deficient column for this grade. Lemma~\ref{lem:hall} with $d=n$ completes the global board for every final basis, with no adaptation or representability requirement on that final basis.
+\end{proof}
+
+\begin{corollary}
+If exactly one grade has rank four and all other grades are singletons, the same conclusion holds whenever $n=4a+5b$ with $b\ge1$ and $a=0$ or $a\ge2$. Together with the earlier square-block theorem for $4\mid n$, this includes every $n\ge20$.
+\end{corollary}
+\begin{proof}
+Partition rows and columns into $a$ corresponding groups of four and $b$ corresponding groups of five. Reserve the full diagonal four- and five-blocks for the rank-four grade, sharing the five-blocks with one paired singleton. On the four-block rows and columns, give this singleton a perfect matching between distinct four-blocks by deranging their block indices, possible if $a\ge2$. The joint reserved board is five-regular. Its complement is $(n-5)$-regular bipartite and decomposes into perfect matchings, one for each remaining singleton grade. Use the existing square-block theorem on four-blocks and Theorem~\ref{thm:local} on five-blocks; the preceding witness transfer is unchanged. For $n\ge20$, choose $a$ from $\{0,2,3,4,6\}$ so $4a\equiv n\pmod5$ and $4a\le n$ (the smallest boundary cases fit in $20,\ldots,24$). Then $b=(n-4a)/5\ge0$; $b=0$ uses the earlier square-block theorem.
+\end{proof}
+
+\section{Prior work, verification and limitations}
+Ercan \cite{Ercan}, especially Section~5.2 and Theorem~28, establishes online completion for flag increments one and two in arbitrary matroids and develops the relevant extension-robust closure machinery. Farhat \cite{Farhat} treats small flags with binary rank-three completion; Petkov \cite{Petkov} treats pinned cyclic bands, direct sums and two-sums in an offline setting. Ordinary rank-four/five results and binary rank-five online finite-game certificates cited there are not claims of this manuscript. The prior local square-block theorem and its grade transfer in our companion research are explicitly used and not reproved as new here. The new restricted result is the adaptive five-column rank-four finite game with actual-element witnesses, and its paired-singleton grade transfer. No theorem here supplies a fixed omission matching, unrestricted rank-four grade flags, arbitrary nonbinary revealed rank-four grades, or unrestricted Rota's basis conjecture.
+
+Two independent internal mathematical audits passed: one separately reimplemented and executed the exhaustive search and verified grade transfer; the other reconstructed the mathematical and finite-certificate logic without duplicating the large search. Checked source versions and a recent literature/registry search (30 September--29 December 2026) found no exact matching adaptive theorem; the search is bounded, not a priority guarantee. The exact checkers are supplied as JavaScript executable by Node.js; this is not a claim of Lean formalization or external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{Ercan} E. Ercan, \emph{Rota's basis conjecture in dimension and characteristic $p$}, arXiv:2612.11136v1, 7 December 2026. \url{https://arxiv.org/abs/2612.11136v1}.
+\bibitem{Farhat} S. Farhat, \emph{Rota's basis conjecture for flags with small rank increments}, Hexagon/aiXiv:2612.11252v1, 27 December 2026. \url{https://aixiv.online/abs/2612.11252}.
+\bibitem{Petkov} S. Petkov, \emph{Rota's Basis Conjecture for Two-Sums of Rank at Most Four Matroids and All Rank-Five Matroids Without Three-Connected Simplification}, Hexagon:2612.01721, aiXiv:2612.04628v1, December 2026. \url{https://aixiv.online/abs/2612.04628}.
+\end{thebibliography}
+\end{document}
+
