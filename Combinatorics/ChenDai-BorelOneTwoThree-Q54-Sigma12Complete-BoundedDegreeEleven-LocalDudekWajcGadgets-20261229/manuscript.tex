@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.85in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Borel vertex-coloring two-edge weightings at bounded degree}
+\author{Blake Stone}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Question 5.4 of Chen and Dai affirmatively: the codes of locally finite Borel graphs without isolated edges admitting a Borel vertex-coloring edge weighting by $\{1,2\}$ form a boldface $\Sigma^1_2$-complete set. Completeness persists at maximum degree eleven. The reduction combines the finite gadgets of Dudek--Wajc with the Borel three-colorability hardness theorem of Greb\'ik--Vidny\'anszky, using fixed-size local gadgets and an explicit Borel code transformation.
+\end{abstract}
+\section{Statement and scope}
+A graph is simple and undirected. For an edge weighting $w:E\to\{1,2\}$ write $S_w(v)=\sum_{e\ni v}w(e)$. A vertex-coloring weighting is one for which $S_w(u)\ne S_w(v)$ at each edge $uv$. In a Borel graph both the edge relation and the requested weighting are Borel. Chen--Dai \cite[Q.~5.4]{CD} ask for the boldface descriptive complexity of the set of graphs admitting such a weighting, with locally finite graphs and no isolated-edge components.
+\begin{theorem}
+In standard Borel graph coding as in \cite[Proposition~2.4]{GV}, the set of locally finite Borel graph codes with no isolated-edge components that admit a Borel vertex-coloring $\{1,2\}$-weighting is $\Sigma^1_2$-complete. The same conclusion holds for the subclass with maximum degree at most eleven.
+\end{theorem}
+Our construction uses the finite gadgets in \cite[Section~3]{DW}; the novelty claimed provisionally is their fixed-size Borel adaptation and the application to the specific question. We do not claim new finite gadgets, general Borel CSP reduction theory \cite{Thornton}, or an answer for acyclic output graphs.
+\section{Local gadgets}
+We suppress the subscript $w$. Every auxiliary vertex is private to its indicated gadget.
+\paragraph{Triangle.} Attach a triangle $xab$ at $x$, with $a,b$ of degree two. Since $a,b$ share the contribution from $ab$, their sums differ precisely when $w(xa)\ne w(xb)$. Thus the contribution to $S(x)$ is three. The canonical weighting $w(xa)=2,w(xb)=w(ab)=1$ gives sums three and two at $a,b$, so the whole triangle is proper if $S(x)>3$.
+\paragraph{Pendant clique.} Attach a copy of $K_4$ on $c,d,e,f$ via its single external edge $xc$. This edge is forced to have weight two. Indeed, suppose it has weight one. The degree-three vertices $d,e,f$ have distinct sums in $\{3,4,5,6\}$, and cannot have both three and six, since their shared edge would then have incompatible weights. If the sum set is $\{3,4,5\}$, relabel to make $S(d)=3,S(e)=4,S(f)=5$. All edges at $d$ are one. The other edges at $f$ are both two, and $ce=1$. Consequently $S(c)=5$, a collision. If the sum set is $\{4,5,6\}$, complement all six internal weights, sending $w$ to $3-w$. The preceding internal calculation shows that $c$ has one internal two after complementation, hence two internal twos before complementation. Its original sum is six, again a collision.
+A canonical assignment is
+\[
+ w(xc)=w(cd)=w(ce)=w(de)=w(df)=2,\qquad
+ w(cf)=w(ef)=1.
+\]
+The clique sums are $(7,6,5,4)$; the external adjacency is proper whenever $S(x)>7$. Thus a pendant clique forces contribution two.
+\paragraph{Disallowing a sum.} For $k\in\{17,18,19\}$ put a triangle $vxy$ at the root $v$. Attach to each of $x,y$ exactly $(k-3)/2$ pendant cliques if $k$ is odd, or $(k-6)/2$ pendant cliques and one auxiliary triangle if $k$ is even. Each side has auxiliary contribution $k-3$. Thus
+\[
+ S(x)=k-3+w(vx)+w(xy),\qquad
+ S(y)=k-3+w(vy)+w(xy).
+\]
+Properness of $xy$ forces $w(vx)\ne w(vy)$, so the contribution to $v$ is three and the two sums are either $\{k-1,k\}$ or $\{k,k+1\}$. In particular $S(v)\ne k$. Conversely, the canonical main weights $w(vx)=2,w(vy)=1,w(xy)=2$ give $S(x)=k+1,S(y)=k$. The canonical auxiliaries are proper since both sums exceed seven; all root edges are proper if $S(v)\le16$.
+
+\section{The fixed Borel transformation}
+For a 3-regular Borel graph $G=(X,E)$ retain every original edge and vertex and attach at every $v\in X$ two private leaves and one disallowing gadget for each of $17,18,19$. Denote the graph by $F(G)$. This is the construction of \cite[Section~3]{DW} at the fixed degree parameter, rather than at the actual graph order. Each original vertex has degree $3+2+6=11$. Each disallowing-gadget endpoint has at most ten incident edges, since it has two main edges and at most eight auxiliary edges. Inner clique vertices have degree at most four, other triangle vertices degree two, and leaves degree one. Every component contains a root of degree eleven, so no isolated-edge component exists.
+
+\begin{lemma}
+$G$ admits a Borel proper three-coloring if and only if $F(G)$ admits a Borel vertex-coloring $\{1,2\}$-weighting.
+\end{lemma}
+\begin{proof}
+For a proper weighting of $F(G)$ the three original edges at a root contribute between three and six, the leaves contribute between two and four, and the three main gadgets contribute nine. Therefore its sum is in $\{14,\ldots,19\}$. The gadgets exclude exactly the required three upper values, so the original vertex sums give a proper three-coloring with values $14,15,16$. These sums are Borel by finite-section Borel enumeration.
+
+Conversely, for a Borel proper coloring $c:X\to\{0,1,2\}$ give every original edge weight one and use the canonical gadget assignments. Give the two leaves weights $(1,1),(1,2),(2,2)$ according as $c(v)=0,1,2$. The original sum is $14+c(v)$. Original adjacencies are proper because $c$ is; leaf adjacencies are proper because leaf sums are at most two; gadget adjacencies are proper by the canonical construction. The weighting is Borel since it uses fixed labels, constants, and $c$ at the unique associated root.
+\end{proof}
+The template uses exactly 181 vertices per root:
+\[
+ 1+2+(2+2\cdot7\cdot4)+(2+2\cdot6\cdot4+2\cdot2)
+ +(2+2\cdot8\cdot4)=181.
+\]
+Thus the vertex space can be taken as $X\times I$, where $I=\{0,\ldots,180\}$ and label zero represents the original vertex. The edge relation is the union of the old relation on root labels and a fixed finite list of pairs within each root fiber. All transformations are uniform and Borel, with no choices of local enumerations required.
+
+\section{Descriptive complexity}
+Following the earlier Borel colorability hardness of \cite{TV}, Greb\'ik--Vidny\'anszky \cite[Theorem~1.2 and its proof]{GV} construct a Borel family of acyclic 3-regular graphs $H_s$ on a fixed Polish space $Y$, parametrized by $s\in\mathbb N^{\mathbb N}$, for which $\{s:\chi_B(H_s)\le3\}$ is $\Sigma^1_2$-hard. Applying our fixed-label transformation fiberwise gives a Borel family $F(H_s)$ on $Y\times I$. The standard Borel coding theorem \cite[Proposition~2.4(iii)]{GV} supplies a Borel map from parameters to graph codes. A fixed Borel isomorphism can transfer the vertex space to any designated uncountable standard Borel space. The lemma yields hardness already at maximum degree eleven. The equivalence of Borel and continuous notions of boldface $\Sigma^1_2$-hardness is cited in the proof of \cite[Theorem~1.2]{GV}; there is no requirement that this particular gadget map be continuous for every choice of coding.
+
+For completeness, membership in $\Sigma^1_2$ can be checked without presupposing a supplied neighbor enumeration. Existentially quantify total Borel function codes for the edge weights $w:X^2\to\{1,2\}$, the degree $d:X\to\mathbb N$, and a sequence of functions $f_i:X\to X$ listing the neighbors $i<d(x)$ of each $x$. Such lists exist by Lusin--Novikov for locally finite Borel graphs; extend each list by $f_i(x)=x$ beyond its degree. Include validity of the graph and function codes. On valid codes the evaluations and their complements have analytic descriptions, and validity itself is coanalytic \cite[Proposition~2.4 and Theorem~1.2 proof]{GV}.
+
+Require that the graph is simple and symmetric, the lists contain precisely the distinct genuine neighbors, the weights are symmetric on edges, no adjacent vertices both have degree one, and the incident sums differ at every edge. Every failure has an analytic witness, using vertices and finite evaluation records (including the finite list of length $d(x)$ at any vertex). For example, failure of exhaustiveness is witnessed by a neighbor not equal to one of the finitely listed vertices. The conjunction of code validity and absence of such failures is coanalytic. The existential function-code quantifier therefore gives a $\Sigma^1_2$ description. The bounded-degree subclass is obtained by adding the universal condition $d(x)\le11$; the same complexity bound applies. This proves the theorem.
+
+\paragraph{Scope and verification.} This answers only Question 5.4 of \cite{CD}. Output gadgets contain triangles and cliques, so no acyclic-output claim is made. The finite checks in the companion script verify the local forcing calculations, not the descriptive-set-theoretic theorem; the latter follows from the proof above and the cited results. Two independent internal mathematical checks were performed. This work was developed and checked with AI assistance; it has not undergone external peer review. Priority remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{CD} J.~Chen and W.~Dai, \emph{The 1--2--3 conjecture for Borel combinatorics}, arXiv:2611.03320v1, 2026, Question 5.4.
+\bibitem{DW} A.~Dudek and D.~Wajc, \emph{On the complexity of vertex-coloring edge-weightings}, Discrete Mathematics \& Theoretical Computer Science 13(3) (2011), 45--50, Theorem 1.1 and Section 3.
+\url{https://www.cs.cmu.edu/~dwajc/pdfs/dudek11.pdf}.
+\bibitem{GV} J.~Greb\'ik and Z.~Vidny\'anszky, \emph{On homomorphism graphs}, Forum of Mathematics, Pi (2024), arXiv:2111.03683, Proposition 2.4 and Theorem 1.2.
+\bibitem{Thornton} R.~Thornton, \emph{An algebraic approach to Borel CSPs}, arXiv:2203.16712, 2022. General Borel CSP gadget framework.
+\bibitem{TV} S.~Todor\v{c}evi\'c and Z.~Vidny\'anszky, \emph{A complexity problem for Borel graphs}, Inventiones Mathematicae (2021), arXiv:1710.05079.
+\end{thebibliography}
+\end{document}
