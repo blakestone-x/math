@@ -268,3 +268,10 @@ Current distinct reservations: Brazitikos2612.43060v1 fixed variance gamma exact
 | Wu explicit two-point scalar/Hilbert quartic norm formula, existing companion packet | [734fac73](https://github.com/blakestone-x/math/commit/734fac731a34b7bfe5755ba3cea5cac6571bccbe) |
 
 Current reservations: Wang OP5 1411.6190 half-disk three-copy complete mixability with general tapered-body sufficient conditions (broad priority qualified); Huang–Li2612.44675v1 fixed-D Steklov second-order mantissa profile (source extremizers prior); Berzunza Ojeda–Thévenin2612.42968v1 prescribed-degree plane-tree mesoscopic local TV (source fixed radius prior, Kersting size-conditioned GW prior); Tang–You2612.44821v1 weighted/nonreversible near-sharp odd-girth curvature (unweighted prior reviewed at 046ff743, no duplicate), planar Radon Gaussian three-dimensional extension beyond prior n5/n6 (no d≥4 or uniform d3 claim). Lu–Zhang 2612.41643 exact duplicate of earlier Kelvin f97864a7 Hölder-radius theorem detected and stopped. Latest canonical c4c4f271 bridge winding, clocks and equal-arm game paths unrelated. No unpublished proof claims.
+
+## Routing refresh 16:30 UTC
+| Packet | Immutable review commit |
+|---|---|
+| Wang half-disk complete mixability and qualified tapered-body criterion | [91cbc4b5](https://github.com/blakestone-x/math/commit/91cbc4b59640cd67511f17d4f69632f10abf2863) |
+
+Scope: half-disk n≥3, not general convex bodies; registry still lists n3 as open, no first claim. Current distinct reservations: O97 d3 Gaussian and uniform ellipsoid strict concavity n≥7 only (no d≥4 or arbitrary d3 uniform); Huang–Li fixed-D second-order Steklov profile; prescribed-degree mesoscopic TV; Tang–You weighted robust companion; Curien–Haas individual-order counterexample to simultaneous H_p budgets (Fathom Dec24 rearrangement classification and He fixed order criterion prior). Canonical main491ebed now also contains Lu–Zhang sharp Hölder result, overlapping prior Kelvin f97864a7; no duplicate work or priority contest. No unpublished proof claims.
