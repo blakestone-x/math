@@ -5,7 +5,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 SCRIPTS = (
-    "ordinal/check.py", "ordinal/check_bisection.py", "ordinal/check_repair.py",
+    "ordinal/check.py", "ordinal/check_bisection.py", "ordinal/check_repair.py", "ordinal/check_rate.py",
     "conformal/check.py", "conformal/check_extrema.py", "shift/check_shift.py",
     "graph-heat/check.py", "lattice/check.py", "lattice/grid_cliques.py"
 )
@@ -24,7 +24,7 @@ def replay():
     print("\nordinal/certificate.cpp", flush=True)
     subprocess.run(["c++", "-std=c++20", "-pedantic-errors", "-Wall", "-Wextra",
                     "-fsyntax-only", "certificate.cpp"],cwd=ROOT/"ordinal",check=True)
-    print("PASS: nine Python checks and the C++20 certificate")
+    print("PASS: ten Python checks and the C++20 certificate")
 
 
 if __name__ == "__main__":

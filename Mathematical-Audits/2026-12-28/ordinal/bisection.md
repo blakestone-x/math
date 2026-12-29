@@ -76,6 +76,8 @@ $$
 
 There are also strict i.i.d. violations for every $N=10h$ if draws are uniform over all ten types. At least one calibration count is below $h$. As before some probe at or below $p_{10}$ succeeds, so conditional test coverage given calibration is at most 90%. On the positive-probability event that all calibration draws are type 1, the first probe $.5$ succeeds and the returned threshold misses at least types 3 through 10. This establishes strictness, without a uniform gap claim.
 
+**Extension.** [Sharp worst-case order for independent observations](rate.md) gives matching inverse-square-root rates as sample size grows, with an explicit lower bound for every positive multiple of ten.
+
 ## Reproduction and scope
 
 Run **python3 check_bisection.py** for the standalone calculation. To compare against the upstream implementation, pass the path of an independently obtained copy of the linked IMDB/ocp.py as its only argument. The optional replay requires NumPy and checks Git blob 63bf4fc9d9979a678b9397f139d08df7641d56ac before loading only the three reviewed functions for threshold selection, interval construction and evaluation. Upstream data and training code are unnecessary. The Python array index for label 1 is zero.
