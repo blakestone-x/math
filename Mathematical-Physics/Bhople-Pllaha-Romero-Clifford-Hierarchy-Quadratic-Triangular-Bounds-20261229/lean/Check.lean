@@ -1,0 +1,34 @@
+import Full
+open TriangularHierarchyFormal
+#print axioms inverse_projection
+#print axioms comm_projection
+#print axioms comm_coordinate
+#print axioms affine_prefix_degree_drop
+#print axioms pure_phase_prefix
+#print axioms degree_le_one_affine
+#print axioms affine_inverse
+#print axioms comm_at
+#print axioms translation_centralizer
+#print axioms affine_normalizer
+#print axioms affine_comm_translation
+#print axioms signed_comm_formula
+#print axioms phase_degree_affine
+#print axioms every_boolean_degree
+#print axioms degree_product
+#print axioms degree_sum
+#print axioms deltaCube_exact
+#print axioms degree_scale
+#print axioms bit_self_add
+#print axioms bit_sub_eq_add
+#print axioms diff_affine
+#print axioms affine_comp
+#print axioms affine_shift
+#print axioms degree_succ
+#print axioms degree_mono
+#print axioms affine_degree_one
+#print axioms degree_comp
+#print axioms degree_zero_constant
+#print axioms degree_zero_diff
+#print axioms diff_add_eq
+#print axioms diff_mul_eq
+#print axioms degree_diff

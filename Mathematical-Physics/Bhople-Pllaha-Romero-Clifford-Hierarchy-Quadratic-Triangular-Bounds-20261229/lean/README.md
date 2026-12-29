@@ -1,0 +1,5 @@
+# Lean 4: Boolean degree, triangular displacement, and relative Pauli commutators
+
+The actual Boolean algebraic degree class is formalized using affine factors and sums, with a truth-table expansion for every cube function. The degree loss under finite differences, affine substitution, translation centralizer and affine normalizer, exact additive-prefix triangular displacement, and the signed Boolean permutation/Pauli phase formula are verified. The proof includes pure-permutation phase prefix dependence and degree loss after the permutation becomes affine. This is the finite algebraic mechanism underlying the paper.
+
+32 local declarations, 64 axiom reports across proof module plus separate independent importer, standard axioms or fewer; no admissions or warnings. Author and coordinator pinned replays passed. Full quadratic hierarchy induction, general triangular group and complex projective operator interpretation remain prose. Root replay used independently staged sources and installed pinned dependencies, not public clean-checkout CI. Run bash build.sh with the Lean and Mathlib pins from the script.
