@@ -1,0 +1,105 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Minimum membership domination is NP-complete\\at mim-width four on connected bipartite graphs}
+\author{Blake Stone\\Independent research with AI assistance}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We resolve the mim-width-alone tractability question of Tamura, Wakayama, Suzuki and Zhou negatively unless $P=NP$. Minimum Membership Dominating Set is NP-complete even on connected bipartite graphs with a supplied branch decomposition of mim-width at most four. The same graphs admit supplied linear layouts of width at most five. A reduction from 3-SAT uses forced stars, a saturated hub and the complement of literal--clause incidence. Because each clause omits at most three literal neighbors, the latter has bounded induced matchings across the specified cuts. The membership cap is part of the input.
+\end{abstract}
+\section{Setting}
+A dominating set $D$ of a finite simple graph $G$ meets every closed neighborhood $N_G[v]$. Its \emph{membership} is $\max_{v\in V(G)}|N_G[v]\cap D|$. Minimum Membership Dominating Set (MMDS) asks whether a given graph and positive integer $\ell$ admit a dominating set of membership at most $\ell$. Thus the constraint is
+\[
+ 1\le |N_G[v]\cap D|\le\ell \quad (v\in V(G)),
+\]
+and selected vertices count themselves.
+For a vertex partition $(A,B)$, the mim-value is the size of a maximum induced matching in the bipartite graph of edges crossing the partition. Edges within either shore are ignored. A branch decomposition is a subcubic tree with leaves bijective to vertices of $G$; each tree edge gives a partition, and the maximum mim-value is its width. The mim-width is the minimum over such decompositions. A linear layout gives prefix cuts; its width is the maximum of their mim-values.
+
+Tamura, Wakayama, Suzuki and Zhou \cite{TWSZ} prove W[1]-hardness for leafage plus membership cap and an XP algorithm parameterized by asteroidal number. Their Section 1.3 explicitly asks whether MMDS is in XP parameterized by mim-width alone, even given a decomposition; the existing framework gives XP in mim-width plus $\ell$. We prove the following stronger fixed-width hardness.
+\begin{theorem}\label{main}
+MMDS is NP-complete on connected bipartite graphs with a supplied branch decomposition of mim-width at most four. The hard graphs also admit supplied linear layouts of width at most five.
+\end{theorem}
+No optimality of these width bounds is asserted, and $\ell$ grows with input size. In particular Theorem \ref{main} excludes an XP algorithm parameterized by mim-width alone unless $P=NP$.
+
+\section{Reduction}
+Start from 3-SAT. Assume $n\ge3$ variables and at least one nonempty clause, every clause having at most three distinct literals and not containing both signs of a variable. Removing tautological clauses and duplicate literals, padding with unused variables, and resolving trivial cases preserves NP-hardness. Set $\ell=n+1$.
+
+For each variable $i$ create two literal vertices $x_i,\bar x_i$, and one selector $q_i$ adjacent to just these two vertices and a hub $h$. Let $L$ be the set of all $2n$ literal vertices, which are independent. Create vertex $f$ adjacent to every literal. Create two vertices $g_1,g_2$ adjacent to every clause vertex. Each clause $c$ is additionally adjacent to $h$ and to every literal \emph{except} the literals occurring in that clause. Thus each clause has at most three missing literal neighbors. The clause vertices are independent. Add $\ell$ new vertices $z_1,\ldots,z_\ell$, each adjacent to $h$. At every center in
+\[
+ F=\{f,g_1,g_2,z_1,\ldots,z_\ell\}
+\]
+attach $\ell+1$ new private degree-one leaves. No other vertices or edges are used. All vertices named in different roles are distinct. In particular $h$ is not adjacent to any literal or forced center other than the $z_j$, and the two $g$ vertices are not adjacent to $f$ or any literal.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(126,48)
+\put(10,36){\circle*{2}}\put(10,42){\makebox(0,0){$f$}}
+\put(36,36){\circle*{2}}\put(36,42){\makebox(0,0){$x_i$}}
+\put(36,17){\circle*{2}}\put(36,11){\makebox(0,0){$\bar x_i$}}
+\put(61,26){\circle*{2}}\put(61,22){\makebox(0,0){$q_i$}}
+\put(10,36){\line(1,0){26}}\qbezier(10,36)(20,27)(36,17)
+\qbezier(36,36)(48,31)(61,26)\qbezier(36,17)(48,22)(61,26)
+\put(84,26){\circle*{2}}\put(84,22){\makebox(0,0){$h$}}
+\put(61,26){\line(1,0){23}}
+\put(103,37){\circle*{2}}\put(103,42){\makebox(0,0){$c$}}
+\qbezier(84,26)(94,31)(103,37)
+\put(84,10){\circle*{2}}\put(84,5){\makebox(0,0){$z_j$}}
+\put(84,10){\line(0,1){16}}
+\put(119,44){\circle*{2}}\put(122,43){\makebox(0,0)[l]{\scriptsize $g_1$}}
+\put(119,30){\circle*{2}}\put(122,29){\makebox(0,0)[l]{\scriptsize $g_2$}}
+\qbezier(103,37)(111,41)(119,44)\qbezier(103,37)(111,33)(119,30)
+\qbezier(36,17)(67,3)(103,37)
+\put(60,7){\makebox(0,0){\scriptsize absent iff in clause}}
+\end{picture}
+\caption{Selected edges of the reduction. Edges between literals and clauses are present except for literals in the clause. Private leaf stars at $f,g_1,g_2,z_j$ are omitted from this schematic.}
+\end{figure}
+
+The graph is bipartite: one shore consists of literals, $h$, $g_1,g_2$ and private leaves at $f$ or $z_j$; the other consists of selectors, clauses, $f$, all $z_j$ and private leaves at $g_1,g_2$. The graph is connected: $f$ links the literals, selectors connect them to $h$, and each clause has at least $2n-3>0$ literal neighbors, linking the two $g$ vertices as well. All other vertices attach to the described connected graph. Its size is polynomial in the formula size.
+
+\section{Correctness}
+\paragraph{Soundness.} Let $D$ be a feasible membership dominating set. Every center in $F$ must be selected: otherwise all its $\ell+1$ private leaves are selected by domination, contradicting the membership cap at their center. This elementary forced-star argument is also used by the source \cite[Section 1.2]{TWSZ}.
+
+The $\ell$ selected $z_j$ saturate $N[h]$. Therefore $h$, every selector $q_i$ and every clause vertex are outside $D$. A selector must still be dominated, so at least one of its own two literals belongs to $D$. This gives at least $n$ chosen literals overall. Since $f$ is selected and adjacent to all literals, $|N[f]\cap D|\le\ell=n+1$ gives at most $n$ chosen literals. Thus every variable has exactly one selected literal, defining a truth assignment.
+
+For a clause $c$, let $s_c$ count its selected occurring literals. The neighborhood contains both selected pads $g_1,g_2$ and exactly $n-s_c$ selected literals. The saturated hub and clause itself are absent. Consequently
+\[
+ 2+n-s_c=|N[c]\cap D|\le n+1,
+\]
+so $s_c\ge1$. Every clause is satisfied.
+
+\paragraph{Completeness.} For a satisfying assignment select all of $F$ and the $n$ true literal vertices, nothing else. Vertex $f$ has membership $n+1=\ell$; each $z_j$, each $g_k$, and every private leaf has membership one. Hub $h$ has membership $\ell$ from the $z_j$. Each selector sees its one chosen literal, and each literal sees $f$, plus itself if chosen. Each clause has membership $2+n-s_c$ with $s_c\ge1$, which belongs to $[2,\ell]$. All vertices are dominated and the cap holds. This proves equivalence to 3-SAT. NP membership is immediate by checking the given vertex subset.
+
+\section{An explicit bounded-width decomposition}
+Make the following ordered blocks:
+\[
+\begin{gathered}
+ (g_1\text{-star}),\ (g_2\text{-star}),\ \{h\},\\
+ (\{x_i,\bar x_i,q_i\})_{i=1}^n,\quad (\{c\})_{c\text{ clause}},\\
+ (f\text{-star}),\quad (z_j\text{-star})_{j=1}^{\ell}.
+\end{gathered}
+\]
+Here a star block contains the center and all its private leaves. Order the vertices inside each block arbitrarily, and concatenate blocks. Each block's internal edges form a star or are empty, and at most one block is split by any prefix cut.
+
+Fix a prefix cut and any induced matching of the crossing bipartite graph. Call an edge \emph{dense} if it joins a literal and a clause. Every crossing dense edge has its literal on the left and clause on the right, by the layout. If the matching contains $k$ such edges, then each matched clause must be nonadjacent across the cut to the other $k-1$ matched literals. Each clause omits at most three literal neighbors, hence $k\le4$.
+
+All remaining edges are either incident to one of $f,g_1,g_2,h$, or internal to a block. At most one matching edge comes from the latter kind (one split star block), and at most four from the four hubs. If there is no matched dense edge, the total is therefore at most five.
+
+If there is a matched dense edge $lc$, the cut lies in the literal-variable or clause sections, with $f$ on the right and $g_1,g_2,h$ on the left. No matching edge incident to $f$ is possible: $lf$ would be an extra crossing edge between different matched pairs. Likewise no matching edge incident to $g_1,g_2,h$ is possible, since every one of these vertices is adjacent to the right-shore matched clause $c$. Thus in this case there are at most four dense edges and one internal-block edge, again at most five. This proves the linear-width bound under every prefix cut.
+
+For the branch decomposition, start with a subcubic caterpillar whose placeholder leaves correspond to the ordered blocks. Its cuts give prefix/suffix block partitions or isolate a whole block. Replace each placeholder leaf by a rooted binary subtree whose actual leaves are that block's vertices (singleton blocks need no replacement). The resulting labeled tree is subcubic, after suppressing degree-two nodes if desired. Its edge cuts are of two kinds.
+\begin{itemize}
+\item[$\bullet$] A prefix/suffix partition of whole blocks splits no block. The preceding argument with the internal-block contribution removed gives mim-value at most four, whether or not there is a dense matching edge.
+\item[$\bullet$] A cut isolating some subset of one block, including a whole block. The shore has size at most three for variable triples or singletons. For a private-star block, every crossing edge is incident to its center, since the leaves have no outside neighbors. This holds whether or not the isolated subset contains the center, giving mim-value at most one.
+\end{itemize}
+Every decomposition cut is therefore of mim-value at most four. The layout and tree are explicitly constructible in polynomial time, with no mim-width recognition step. Together with the SAT equivalence this proves Theorem \ref{main}.
+
+\paragraph{Scope and disclosure.} The cap is not fixed: we set $\ell=n+1$. The source's forced-star technique and general MMDS hardness are prior work; our contribution is the exact bounded-width graph construction, resolving the XP-in-mim-width-alone question. We make no claim of an optimal width or a new leafage result. This proof was developed in independent research assisted by AI; no external expert endorsement is implied.
+\begin{thebibliography}{9}\raggedright
+\bibitem{TWSZ} Y. Tamura, D. Wakayama, A. Suzuki and X. Zhou, Minimum Membership Dominating Set and Its Generalization: Leafage vs. Asteroidal Number, IPEC 2026, LIPIcs 398, 21:1--21:18. \href{https://doi.org/10.4230/LIPIcs.IPEC.2026.21}{doi:10.4230/LIPIcs.IPEC.2026.21}; \url{https://arxiv.org/abs/2611.13392v1}.
+\end{thebibliography}
+\end{document}

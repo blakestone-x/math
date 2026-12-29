@@ -8,3 +8,6 @@ Two concluding questions of Cauvi, Morawietz and Viennot ([arXiv:2510.01702v1 §
 - `node verify.js` reproduces the deterministic forward-realization sample checks.
 
 AI-assisted independent research; the audits are not external peer review or Lean formalization.
+
+
+[Lean 4 generic forward compiler](lean/README.md) verifies the exact all-finite matrix under ranked interval premises; reverse extraction and NP-hardness remain prose.
