@@ -1,0 +1,275 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Ham}{\mathcal H}
+\title{Backbite ergodicity on large even periodic lattice boxes}
+\author{Blake Stone}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Cantarella and Nelson recently established connectivity under Mansfield's
+backbite on large ordinary rectangular lattice boxes, leaving periodic
+boundary conditions open. We show that their stated results imply
+connectivity for the periodic product of three cycles of even lengths at
+least six. The proof uses an edge-subdivision projection and a weighted
+cut potential to find a missing seam in each coordinate, then transfers
+among the resulting open boxes by moving the gap of a Hamilton cycle.
+In particular this covers the large even-sided cubic tori used as
+models of condensed polymers. The argument depends on the source's
+computer-assisted strong-reducer lemma, and makes no assertion about
+odd side lengths or mixing times.
+\end{abstract}
+
+\section{Setting}
+All graphs are finite and simple. A Hamilton path is considered without
+orientation, so reversal does not change the path. A backbite of a
+Hamilton path chooses an endpoint $x$ and a nonconsecutive neighbor
+$y$ in the ambient graph. Add $xy$ and delete the path edge $wy$, where
+$w$ is the predecessor of $y$ when the path is read starting at $x$.
+Equivalently, reverse the prefix ending at $w$. This is reversible, and
+includes the case in which $y$ is the other endpoint. In that case the
+new edge closes a Hamilton cycle and the deletion moves its gap.
+
+Mansfield proposed this operation as a means of sampling dense-polymer
+configurations \cite{Mansfield}. Cantarella and Nelson \cite{CN} prove
+backbite connectivity on ordinary large boxes (their Theorem 1.1)
+and explicitly leave the periodic boundary case open (Introduction).
+Our result addresses the periodic case for even side lengths.
+
+\begin{theorem}
+Let $a,b,c$ be even integers, each at least six. On the graph
+\[
+T=C_a\mathbin{\square}C_b\mathbin{\square}C_c,
+\]
+where $C_m$ is the cycle on $m$ vertices, all Hamilton paths belong to
+one backbite component, assuming the stated Theorem 1.1 and Lemma 2.3
+of Cantarella and Nelson \cite{CN}.
+\end{theorem}
+Here the connectivity statement means irreducibility of any finite
+Markov chain that gives positive probability to every permissible
+backbite. If it also has holding probability at every state, it is
+aperiodic. We do not assert a convergence-rate estimate or identify a
+stationary sampling distribution.
+
+We use two precise facts from \cite{CN}. First, the Hamilton paths of
+$P_a\square P_b\square P_c$ are connected by backbites when $a,b\geq6$
+and $c$ is even; $P_m$ denotes the path on $m$ vertices.
+Second, for $a,b\geq6$, their Lemma 2.3 proves that
+$P_a\square P_b\square P_2$ has the strong cut property of
+Definition 2.1(c): if that graph occurs as an induced vertex set $S$
+in \emph{any} graph $G$, a Hamilton path of $G$ having an endpoint
+in $S$ and more than one edge crossing the cut $(S,V(G)\setminus S)$
+can be moved, using pivots in $S$ only, to a path having strictly fewer
+such crossing edges. The source's proof of this second fact rests on
+finite computer checks. We use the two statements as antecedents
+and do not independently formalize those checks.
+
+\section{A projection for additional interior edges}
+
+\begin{lemma}\label{proj}
+Let $S$ be a vertex subset of $G$, and suppose the induced graph
+$G[S]$ consists of a graph $B$ and some additional edges $E^+$.
+Let $H$ be a Hamilton path. Form $G'$ by deleting every edge of $E^+$
+and replacing each such edge $ab$ used by $H$ with a two-edge
+path $a z_{ab} b$, using a distinct new degree-two vertex for each
+used edge. Leave all other vertices and edges unchanged. The resulting
+Hamilton path $H'$ in $G'$ has the original endpoints.
+
+Any sequence of backbites of $H'$ in $G'$ with pivots in the original
+set $S$ projects to a sequence of backbites of $H$ in $G$, with pivots
+in $S$ and possible unchanged steps. If the sequence strictly decreases
+the number of edges crossing from $S$ to its complement in $G'$, then
+the projected path strictly decreases
+\[
+     A_S+2X_S,
+\]
+where $A_S$ counts original cut edges and $X_S$ counts used edges of
+$E^+$ internal to $S$.
+\end{lemma}
+
+\begin{proof}
+For each Hamilton path in $G'$, omit the new vertices from its path
+order. An interior new vertex occurs between its two original
+neighbors, so omitting it reinstates the corresponding original edge.
+A new vertex at a path endpoint is simply discarded. Distinct new
+vertices are not adjacent. The applications have at least two original
+vertices, so the projection is a Hamilton path on all original
+vertices of $G$.
+
+Consider a backbite with pivot $y\in S$, and read the path from its
+chosen endpoint $x$ up to $y$. Let $w$ be the predecessor of $y$,
+let $x_0$ be the first original vertex in the order, and let $w_0$
+be the last original vertex before $y$. The backbite reverses the
+prefix ending at $w$, so its effect on the projected order is precisely
+to reverse the prefix ending at $w_0$. If $x_0=w_0$ this leaves the
+projected path unchanged.
+
+Otherwise $x_0$ and $y$ were not consecutive in the projected path.
+The required new edge $x_0y$ exists in $G$. If $x$ is original, it is
+the actual added edge $xy$. If $x$ is new, it is $z_{ab}$ for a
+particular extra edge $ab$, and its only possible nonconsecutive
+neighbor $y$ is its other original neighbor, different from $x_0$.
+Then $x_0y=ab$ is an edge of $G$. The projected prefix reversal is
+thus the backbite that adds $x_0y$ and deletes $w_0y$.
+This proves the sequence assertion, including any intermediate new
+endpoint.
+
+For a path in $G'$, write $A$ for the count of cut edges joining
+original $S$ to original outside vertices, $I$ for the number of new
+vertices interior in the path, and $J$ for the number of new vertices
+at endpoints. The cut count is exactly $A+2I+J$. The projected path
+has $A_S=A$ and $X_S=I$: no deleted extra edge can be used except
+by suppressing its corresponding new vertex. Initially all new vertices
+are interior, so $J=0$. At the end $J\geq0$. Therefore a strict
+decrease of $A+2I+J$ implies a strict decrease of $A_S+2X_S$
+relative to the original path. No assumption on the locations of
+the final endpoints is needed.
+\end{proof}
+
+\section{Finding a missing seam}
+
+A seam in a periodic coordinate consists of all edges between
+two successive layers in that coordinate. Removing a seam replaces
+the cycle factor by a path on the same vertex set.
+
+Start in any Cartesian product of three factors, each of which is
+either a cycle of the original even length or a path obtained by
+removing one seam. Consider one coordinate that is still periodic,
+with even length $m\geq6$. Partition its cyclically indexed layers
+into consecutive pairs
+\[
+ \{0,1\},\{2,3\},\ldots,\{m-2,m-1\}.
+\]
+Each pair is a two-layer slab. Every edge between different slabs
+lies on the boundary of a pair in this coordinate.
+
+In each transverse factor that remains periodic, choose an auxiliary
+seam for bookkeeping purposes (we do not remove it from the ambient
+graph). Let $E^+$ denote all the edges on these auxiliary transverse
+seams. Every such edge is internal to a slab. The transverse graph
+with those seams removed would be an ordinary rectangle
+$D=P_{m_1}\square P_{m_2}$ with $m_1,m_2\geq6$.
+
+For a Hamilton path $H$ in the current graph define
+\[
+ \Phi(H)=A(H)+2X(H),
+\]
+where $A$ is the number of edges joining different slabs and $X$
+the number of used edges in $E^+$. Fix any backbite component.
+Among its finitely many paths choose one minimizing $\Phi$.
+This is a global existence argument; it neither prescribes an
+efficient minimization algorithm nor a number of moves.
+
+Choose a slab $S$ containing an endpoint of this minimizing path.
+It is nonempty and proper, so the number $A_S$ of crossing edges
+is at least one. Suppose $A_S>1$. Apply Lemma~\ref{proj} within
+$S$, using the extra edges $E^+$ there. Now the original vertex
+set $S$ induces exactly $D\square P_2$ in the modified graph,
+and the initial modified Hamilton path has an endpoint in $S$
+and more than one crossing. By the strong cut property of
+Cantarella and Nelson, there is a sequence of backbites with
+pivots restricted to $S$ that strictly decreases that cut count.
+Every hypothesis of the source lemma holds: it permits an
+arbitrary ambient graph containing the prescribed induced slab,
+so in particular it permits all the outside pieces and new vertices
+introduced by Lemma~\ref{proj}.
+
+Project the sequence by Lemma~\ref{proj}. Its final path strictly
+decreases $A_S+2X_S$, where $X_S$ counts used extra edges inside
+$S$. All changed original edges are incident to $S$, because
+each projected move has a pivot in $S$. An edge between $S$ and
+another slab contributes to $A$, and an edge in $E^+$ has both
+endpoints in one slab. Hence the change of the global potential
+$\Phi$ is precisely the change of $A_S+2X_S$. This contradicts
+minimality of $\Phi$ in the backbite component.
+
+Consequently $A_S=1$. The boundary of the slab consists of two
+distinct seams, with no transverse edges leaving the slab. The
+path has only one edge crossing their union, and therefore at
+least one of those seams contains no path edge. Remove that seam
+from the graph. The minimizing path remains a Hamilton path.
+
+This construction gives a sequence from our starting path to
+one that avoids a complete seam of the chosen coordinate. It
+does not require the endpoint to remain in the same slab during
+individual local reductions. The use of a minimizing path was
+essential to allow both endpoints to move.
+
+Apply this procedure successively to all three coordinates.
+Every previously removed seam stays removed throughout the later
+moves, because those moves take place in the resulting smaller
+ambient graph. Thus any Hamilton path of the torus can be
+taken by backbites to a Hamilton path in some ordinary open box
+formed by cutting a seam in each coordinate. For each fixed
+choice of these three seams, all Hamilton paths in that box
+are connected by Theorem 1.1 of \cite{CN}.
+
+\section{Joining different choices of missing seams}
+
+We still must connect the families in the different open boxes.
+Fix the cuts in two transverse coordinates, so their product is
+the rectangle $D$. The remaining periodic coordinate has even
+length $m$. Choose any Hamilton path $R$ of $D$ with distinct
+endpoints $u,v$ (a row snake suffices). In successive layers
+of $D\square C_m$ place copies of $R$ alternately in the order
+$u$ to $v$ and $v$ to $u$. Connect matching endpoints in
+successive layers: $v$ to $v$ after odd layers, $u$ to $u$ after
+even layers. Because $m$ is even, the final layer ends at $u$,
+which connects across the last seam to $u$ in the first layer.
+The result is a simple Hamilton cycle $K$ crossing each seam
+in the remaining coordinate exactly once. No edge on either
+fixed transverse cut is used.
+
+For any prescribed seam in that coordinate, deleting the
+unique cycle edge crossing it gives a Hamilton path in the
+open box with that seam cut. All such paths are related by
+backbites: if an edge $ab$ of a Hamilton cycle is the current
+gap, bite from endpoint $a$ onto endpoint $b$, add $ab$ and
+delete the other cycle edge incident to $b$. The gap moves by
+one edge along the cycle. Repeating this procedure puts the
+gap on whichever cycle edge is desired. All these moves
+remain inside $D\square C_m$ and never use the two fixed
+transverse seams.
+
+Thus any two choices of cut seam in one coordinate, with
+the other two fixed, belong to a common backbite component
+in the original torus: first use connectivity in the current
+open box to reach the cycle-gap path, then slide the gap
+and use connectivity in the new box. Cut triples can be
+changed into one another one coordinate at a time. Every
+Hamilton path was shown in the preceding section to reach a
+path in some cut box, and every such box is joined to every
+other one. This proves Theorem 1.
+
+\section{Scope and verification}
+The pairing of slabs requires all three side lengths to be
+even, and the source's slab theorem requires the two transverse
+lengths to be at least six. In particular the result covers
+every even-sided cubic torus of side at least six. No odd-side
+case is asserted; neither rooted-path connectivity nor mixing
+time is addressed. The proof is an exact finite graph argument
+using the source's stated strong-cut and open-box results. Those
+antecedents themselves include computer-assisted finite checks,
+as disclosed by their authors. The present work does not
+independently verify or formalize those antecedents in Lean.
+
+Two independent internal mathematical reviews checked the
+subdivision projection, cut potential and seam-joining argument.
+Recent literature and registry searches did not identify an
+equivalent proof in the checked sources; this does not establish
+exclusive priority. There has been no external peer review of
+this manuscript. AI-assisted research and exposition.
+
+\begin{thebibliography}{9}
+\bibitem{CN}
+J. Cantarella and S. Nelson,
+\emph{Mansfield's Backbiting Method is Ergodic on Lattice Boxes},
+arXiv:2612.39888v1 (2026), especially Definition~2.1(c),
+Lemma~2.3, Theorem~1.1, and Section~4.
+\bibitem{Mansfield}
+M. L. Mansfield, J. Chem. Phys. \textbf{125} (2006), 154103.
+\end{thebibliography}
+\end{document}

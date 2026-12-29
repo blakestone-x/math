@@ -1,0 +1,226 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{A direct construction for the sharp single-tree\\ abstract Steiner distance-coverage guarantee}
+\author{Blake Stone\\ Independent researcher}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every metric on $n\ge2$ terminals admits a noncontracting weighted
+Steiner tree preserving at least $2n-3$ distinct terminal pairs
+exactly. We give a direct incremental construction using only
+piecewise-affine maximization on a preserved path. It runs in
+polynomial bit time for rational input. Explicit rational metrics
+of polynomial encoding size show that no larger universal guarantee
+is possible. The numerical existence statement also follows from
+classical minimal-filling theory, and complete-linkage clustering
+gives another efficient construction; the present contribution is
+a separate elementary proof and explicit sharp examples for the
+single-tree baseline in the abstract model proposed by Agrawal et al.
+\end{abstract}
+
+\section{The model and prior work}
+
+For a finite metric $(X,d)$, an abstract Steiner tree is a finite
+tree with nonnegative edge lengths containing the terminals $X$
+and possibly other vertices. It is noncontracting if
+$d_T(x,y)\ge d(x,y)$ for every pair in $X$.
+A pair is preserved when equality holds.
+Section 7 of Agrawal, Fomin, Golovach, Saurabh and Simonov
+\cite{AFGSS} asks for universal coverage guarantees in this abstract
+model, as distinct from trees constrained to use geometric edge
+lengths. We determine the one-tree baseline, not the optimal
+many-tree guarantee or the parameterized complexity above it.
+
+The existence of at least $2n-3$ preserved pairs is also a
+consequence of the generic positive binary minimal-filling result
+of Eremin \cite{Eremin}: an optimal basic solution for a generic
+positive binary filling with $2n-3$ edge variables must have at
+least that many active terminal-pair inequalities. Taking a
+limit gives all finite metrics. There is also a complete-linkage
+construction with rooted Gromov products (described below).
+We claim neither priority for numerical existence nor for the
+first algorithm achieving this guarantee.
+
+\begin{theorem}
+For every finite metric on $n\ge2$ terminals, there exists a
+noncontracting abstract Steiner tree preserving at least $2n-3$
+terminal pairs. For rational input such a tree can be constructed
+deterministically in polynomial bit time. Conversely, for every
+$n\ge2$ there are rational $n$-point metrics of polynomial
+encoding size for which no abstract tree preserves more than
+$2n-3$ pairs.
+\end{theorem}
+
+\section{Incremental attachment}
+
+Start with two distinct terminals $x,y$ joined by an edge of
+length $d(x,y)$. Add the remaining terminals one at a time,
+never changing any old terminal distances. Retain $x,y$ as a
+preserved pair throughout.
+
+Suppose we have a noncontracting tree $T$ on the old terminals
+and want to add $z$. Parameterize by arc length the existing
+$x$--$y$ path, of length $d(x,y)$. For each old terminal $v$ put
+\[
+ f_v(p)=d(z,v)-d_T(p,v),\qquad h(p)=\max_v f_v(p).
+\]
+At $p=x$, the function $f_x$ attains the maximum: the triangle
+inequality and domination on old terminals imply
+\[
+ d(z,v)-d_T(x,v)\le d(z,x).
+\]
+Likewise $f_y$ is a maximizer at $p=y$. If either endpoint has
+two distinct maximizers, choose it. Otherwise the unique index
+maximizing this finite family of continuous functions would have
+to change between $x$ and $y$. Because the path is connected and
+the unique maximizing index is locally constant wherever unique,
+some point $p$ must have two or more distinct maximizers.
+
+At every point of the path,
+\[
+ f_x(p)+f_y(p)=d(z,x)+d(z,y)-d_T(x,y)\ge0,
+\]
+so $h(p)\ge0$. At a chosen tie point subdivide an existing edge
+if necessary and attach $z$ by a new edge of length $h(p)$.
+Then for each old terminal $v$,
+\[
+ d_{\rm new}(z,v)=h(p)+d_T(p,v)\ge d(z,v),
+\]
+with equality for every maximizer. If $h(p)=0$, simply label
+$p$ as $z$ rather than introducing a zero-length edge:
+$p$ cannot already be an old terminal $v$, since at that terminal
+$f_v(v)=d(z,v)>0$.
+No old distance changes. Each new terminal contributes at least
+two new distinct preserved pairs. Starting from one preserved
+pair yields $1+2(n-2)=2n-3$.
+
+\subsection*{Exact implementation}
+
+For rational input let $t_v$ be the position of the projection
+of $v$ onto the fixed path and let $b_v$ be its distance to that
+projection. Thus
+\[
+ f_v(t)=d(z,v)-b_v-|t-t_v|.
+\]
+Enumerate the endpoints and breakpoints $t_v$, and, within
+each resulting interval, every intersection of two unequal-slope
+affine functions. Evaluate the finite family at each candidate
+and choose one with two maximizing indices. If the desired
+tie persists on an interval of identical slopes, it either
+reaches an interval endpoint or first meets another affine
+function; hence this finite list always suffices. There are
+$O(n^3)$ candidates per stage, with at most $n$ functions to
+evaluate at each one.
+
+Each update adds at most two edges and vertices, and the
+path-projection data can be computed by elementary tree traversal.
+Let $Q$ be the product of the input denominators. Every breakpoint
+is a sum of existing edge lengths; affine intersections with
+different slopes divide by at most two. Consequently at the
+$s$th stage a common denominator is $2^s Q$.
+Every attached edge has length at most the largest input
+distance, and subdivision preserves total length, which is at
+most $(n-1)\max_{u,v}d(u,v)$. Thus all intermediate numerators
+and denominators have polynomial bit size.
+All computations require polynomially many exact rational
+operations, which proves the asserted bit complexity.
+
+\subsection*{A classical alternative}
+
+For comparison, complete-linkage clustering on the Gromov
+products based at a root terminal $r$ yields the same count.
+For $i,j\ne r$ define
+\[
+ g_{ij}=\tfrac12\bigl(d(r,i)+d(r,j)-d(i,j)\bigr).
+\]
+The triangle inequality gives $0\le g_{ij}\le
+\min(d(r,i),d(r,j))$. Begin with singleton clusters and merge
+two clusters having the largest minimum cross-product. Assign
+that minimum as their branch height. The heights are nonincreasing:
+the new similarity to a third cluster is the minimum of the
+two old similarities. Make a rooted tree with these branch
+heights, leaves at depths $d(r,i)$, and $r$ at depth zero.
+The resulting distance between two nonroot terminals is
+$d(r,i)+d(r,j)-2h_{ij}$, where $h_{ij}\le g_{ij}$ is their
+common-ancestor height. So every pair is dominated; all $n-1$
+root pairs are exact, and each of the $n-2$ merges preserves
+at least one attaining cross pair not counted before.
+Zero-length edges may be contracted. This is the classical
+complete-linkage mechanism; the attachment construction above
+is different and avoids selecting a dendrogram or minimizing
+a total tree length.
+
+\section{Rational sharpness examples}
+
+Prune nonterminal leaves and suppress nonterminal degree-two
+vertices of any abstract tree, retaining all terminal distances.
+If the reduced tree has $s$ nonterminal vertices, its degree
+sum implies
+\[
+ n+3s\le 2(n+s-1),\qquad s\le n-2.
+\]
+There are therefore at most $m=2n-3$ edges. Each terminal-pair
+distance is the scalar product of the edge-length vector with
+a zero-one path incidence vector of length at most $m$.
+
+Write $N=\binom n2$, number the unordered pairs by $j=1,\ldots,N$,
+set $C=m!$, and choose an integer $B>2(N+1)C$. Define
+\[
+ d_j=1+B^{-j}.
+\]
+All these distances are strictly between one and two, which
+ensures strict triangle inequalities for distinct triples.
+Each rational requires $O(N\log B)$ bits, a polynomial in $n$.
+
+There is no nonzero integer relation
+$\sum_j a_jd_j=0$ with $|a_j|\le C$. Indeed, if
+$\sum_j a_j\ne0$, its absolute value is at least one while
+\[
+ \left|\sum_j a_j B^{-j}\right|\le NC/(B-1)<1.
+\]
+If $\sum_j a_j=0$, let $j_0$ be the first nonzero coefficient.
+The leading perturbation has absolute value at least $B^{-j_0}$,
+and the absolute sum of the later terms is at most
+$CB^{-j_0}/(B-1)<B^{-j_0}$. Again cancellation is impossible.
+
+Now if more than $m$ terminal pairs were preserved, the
+corresponding incidence rows would satisfy a nonzero integer
+relation with coefficients bounded by $C$. To see this,
+choose a maximal independent set of $r\le m$ rows and an
+extra dependent row. Choose $r$ columns forming an invertible
+minor on that independent set. Solving on these columns and
+clearing denominators by Cramer's rule gives an integer
+relation; each coefficient is a determinant of a zero-one
+$r\times r$ matrix and hence has absolute value at most
+$r!\le m!$. The coefficient of the extra row is nonzero.
+If $r=0$, a zero row gives the relation directly.
+This relation among incidence rows induces the same relation
+among their realized distances, contradicting the preceding
+separation property. Thus the worst-case single-tree guarantee
+is exactly $2n-3$.
+
+\paragraph{Scope.}
+The sharp count is for one abstract noncontracting Steiner tree.
+Neither an optimal many-tree baseline nor above-baseline
+fixed-parameter tractability is proved here. Classical
+minimal-filling and complete-linkage antecedents are essential
+context; this work provides a direct elementary construction and
+explicit rational certificates of sharpness. Developed with
+substantial AI assistance and independently checked internally;
+not externally peer-reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{AFGSS} A. Agrawal, F. V. Fomin, P. A. Golovach,
+S. Saurabh and K. Simonov, Distance Coverage by Spanning Trees,
+arXiv:2611.37570v1 (2026), Section 7.
+\bibitem{Eremin} A. Yu. Eremin, A formula for the weight of a
+minimal filling of a finite metric space, \emph{Sbornik:
+Mathematics} 204(9) (2013), 1285--1306,
+doi:10.1070/SM2013v204n09ABEH004340, pp.~1303--1304.
+\bibitem{IT} A. O. Ivanov and A. A. Tuzhilin,
+One-dimensional Gromov minimal filling, arXiv:1101.0106 (2011).
+\end{thebibliography}
+\end{document}
