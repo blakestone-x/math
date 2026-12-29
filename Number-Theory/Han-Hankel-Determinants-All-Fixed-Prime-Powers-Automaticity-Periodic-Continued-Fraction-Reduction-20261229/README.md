@@ -15,3 +15,5 @@ Suppose a sequence modulo p^R is p-automatic, and its mod-p Laurent continued fr
 The research and manuscript were developed with OpenAI AI assistance. Absolute priority and external expert review are unconfirmed.
 
 **Lean-checked bounded-principal-minor theorem:** [12 declarations and pinned replay](lean/README.md) prove the complete finite determinant expansion and nilpotent-row bound. The automaticity construction is not fully formalized.
+
+**Lean-checked prime-power Cartier polynomial core:** [18 actual declarations and pinned replay](lean/cartier/README.md); arbitrary multivariate Frobenius congruence, coefficient extraction, bounded numerator, product identity. Infinite series and DFAO remain prose.

@@ -1,0 +1,19 @@
+import Full
+#print axioms PrimePowerCartierFormal.prime_power_lift
+#print axioms PrimePowerCartierFormal.expand_C
+#print axioms PrimePowerCartierFormal.expand_X
+#print axioms PrimePowerCartierFormal.expand_natural
+#print axioms PrimePowerCartierFormal.frobenius_zmod_local
+#print axioms PrimePowerCartierFormal.int_poly_prime_congruence
+#print axioms PrimePowerCartierFormal.integer_lift_identity
+#print axioms PrimePowerCartierFormal.prime_power_expand
+#print axioms PrimePowerCartierFormal.quotient_apply
+#print axioms PrimePowerCartierFormal.residue_quotient_unique
+#print axioms PrimePowerCartierFormal.residue_quotient_target
+#print axioms PrimePowerCartierFormal.cartier_coefficient
+#print axioms PrimePowerCartierFormal.cartier_degree_bound
+#print axioms PrimePowerCartierFormal.bounded_numerator
+#print axioms PrimePowerCartierFormal.cartier_add_local
+#print axioms PrimePowerCartierFormal.cartier_mul_X_power
+#print axioms PrimePowerCartierFormal.cartier_mul_expanded
+#print axioms PrimePowerCartierFormal.cartier_prime_power_product
