@@ -1,0 +1,5 @@
+# Verification
+
+Two independent nonauthor analytic audits reconstructed the minimum single-word weight gap for indecomposable bivectors from source Eq. 16/21/23/24, projective quadratic support count, common-factor star classification, averaging and equality/Witt normal form. Both passed. Actual verifier executed December 29, 2026: q=3,n=5, 9,922 projective points, 49,218,081 unordered pairs, 2,778,160 distinct code-coordinate lines; min 1,594,323, hyperbolic 1,632,960, rank-one restriction 1,653,372, optimal support 2,420,280. Additional 120 quadratic types, 329,012 evaluations and 1,472 inequalities. These finite diagnostics do not establish the general theorem.
+
+Source Kaipa–Gupta 2612.45364v1 (Dec 28), first n−1 split weights and rank estimates, and Ghorpade–Patil–Pillai arXiv:0710.5161 Thm6/Cor7 and projective averaging (Thm13) explicitly credited. Recent September 30–December 29, 2026 primary/proof registry search and older literature, plus live canonical main through 0f5542cc, found no exact matching theorem in bounded screening. No priority guarantee, external referee or formal proof. Six-page PDF compiled and inspected.

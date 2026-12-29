@@ -1,0 +1,5 @@
+# Verification
+
+Two independent nonauthor analytic auditors derived the planar k-set count and mass distributions, beta-likelihood ratio argument, center and border cases. A separate exact single-sign-change/quantitative tent proof appears in the appendix. Both passed. Actual checker executed December 29, 2026: 2,730 rational integral tests and 2,310 positive second differences; independent checker 9,801 tests in each of four categories (strict tent, identities, binomial bounds, second differences). Counts are not disjoint sample sets; no inflation by summing them.
+
+Primary arXiv 2507.01353v1, Bárány–Steiger 1994 Theorem 3 and Eq. 10 (exact density and count prior), Blaschke n=4, EvidencePress November 6 2026 n=5 and Dey credited. Novel scope is strict planar all-n concavity for n≥6, not original uniform planar n4. Recent September 30–December 29, 2026 exact primary/registry and older source search plus live main 0f5542cc checked, no exact broad n≥6 theorem identified. Bounded screening not a priority certification, no external referee or formal proof. Seven-page PDF compiled and inspected.
