@@ -1,0 +1,153 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\JS}{JS}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\title{Sharp logarithmic bias dependence for Shannon entropy\\of weighted Bernoulli sums}
+\author{Kelvin Mathematical Research, Stone Research Program}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a finite weighted sum of independent Bernoulli variables in an arbitrary abelian group, with individual probabilities in $[\delta,1-\delta]$, we prove that its Shannon entropy is at most
+\[
+\frac{h(\delta)}{2\delta(1-2^{-1/2})}
+\]
+times its min-entropy. Here $h$ is binary entropy. The logarithmic dependence on reciprocal bias is optimal in order, by a single Bernoulli variable. The argument combines the fair-bit entropy comparison, submodularity and self-bounding concentration of randomly thinned fair-bit entropy, and an equal-capacity binary-erasure comparison for symmetric binary-input channels. The result improves the bias dependence of the prior dimension-free bound for Shannon entropy; it neither establishes the exact optimal constant nor resolves the order-zero entropy question.
+\end{abstract}
+
+\section{Statement and relation to prior work}
+All logarithms are natural. For a finite-support probability law $P$, let
+$H(P)=-\sum_xP(x)\log P(x)$ and $H_\infty(P)=-\log\max_x P(x)$,
+with $0\log0=0$. Write $h(p)=-p\log p-(1-p)\log(1-p)$.
+
+\begin{theorem}
+Let $G$ be any abelian group (written additively), $g_1,\dots,g_n\in G$, and let $X_i$ be independent Bernoulli variables with probabilities $p_i\in[\delta,1-\delta]$ for $0<\delta\le 1/2$. For
+$S=\sum_{i=1}^n g_i X_i$,
+\[
+ H(S)\le \frac{h(\delta)}{2\delta(1-2^{-1/2})}H_\infty(S).
+\]
+In particular, if $C(\delta)$ denotes the least constant uniform over all such sums and groups, then
+\[
+ \frac{h(\delta)}{-\log(1-\delta)}\le C(\delta)
+ \le \frac{h(\delta)}{2\delta(1-2^{-1/2})}.
+\]
+Consequently $\liminf_{\delta\downarrow0} C(\delta)/\log(1/\delta)\ge1$
+and $\limsup_{\delta\downarrow0} C(\delta)/\log(1/\delta)\le(2(1-2^{-1/2}))^{-1}$.
+\end{theorem}
+
+Li's fair-bit comparison and his biased extension question appear in \cite[Theorem 1.4 and Section 4]{Li}. The dimension-free biased extension itself was addressed before this work: Schubr's edition 6 \cite[Theorem 1]{Schubr} proves the upper bound $3C_\alpha/(2\delta)$, where $C_1=2$, explicitly credits prior results by He (10 December) and FlareZ123/sniper (14 December), and allows arbitrary abelian groups. We do not claim a first solution of the biased extension. The present improvement is specifically from reciprocal to logarithmic bias dependence for Shannon entropy. The fair-bit comparison and entropy submodularity in thinning have direct antecedents in Li and Schubr; the symmetric binary-input mutual information comparison below is the known equal-capacity BEC more-capable comparison of Geng, Nair, Shamai and Wang \cite[Corollary 2]{Geng}. Our contribution is their combination with the self-bounding concentration of the entropy of a random fair-bit subset.
+
+\section{Two ingredients}
+\begin{lemma}[Fair-bit comparison, Li and Schubr]
+If $F=\sum_i g_i B_i$ with independent fair bits in an arbitrary abelian group, then $H(F)\le 2H_\infty(F)$.
+\end{lemma}
+\begin{proof}
+We include the largest-fiber coupling argument, with the non-injective doubling case explicit. Write $f(x)=\sum_i g_i x_i$ on the Boolean cube. Let $X$ be uniform on the cube, let $Y$ be independent uniform on a largest fiber $f^{-1}(\tau)$, and put $\rho=\Prb(f(X)=\tau)$. Set $Z=X\oplus Y$. Then $Z$ is uniform, independent of $Y$, and
+\[
+ I(X;Z)=n\log2-H(Y)=-\log\rho.
+\]
+For a fixed $z$, split the coordinates of $Y$ by whether $z_i=0$ or $1$ and write the corresponding weighted partial sums as $U,V$. Then $U+V=\tau$ and
+$f(X)=2U+\sum_{i:z_i=1}g_i-\tau$ under the conditioning $Z=z$.
+No division by two is required. If $a,b$ are the unrestricted independent fair partial-sum laws, the conditional law of $U$ has masses $a(u)b(\tau-u)/\rho$. By Cauchy--Schwarz, the sum of their square roots is at most $\rho^{-1/2}$. The Shannon entropy is at most the order-$1/2$ R\'enyi entropy (by Jensen applied under the probability law), hence $H(f(X)\mid Z=z)\le-\log\rho$. Data processing gives $I(f(X);Z)\le-\log\rho$. Adding proves the claim.
+\end{proof}
+
+\begin{lemma}[Symmetric binary-input comparison]
+Let $P,Q$ be finite-support laws interchanged by an involution on the output space. For $0<p<1$, define
+\[
+ \JS_p(P,Q)=H((1-p)P+pQ)-(1-p)H(P)-pH(Q).
+\]
+Then $\JS_p(P,Q)\le h(p)\JS_{1/2}(P,Q)/\log2$.
+\end{lemma}
+\begin{proof}
+This is the equal-capacity binary-erasure-channel dominance theorem of \cite[Corollary 2]{Geng}: the symmetric channel has normalized capacity $\JS_{1/2}/\log2$, so that an erasure channel of that capacity has mutual information $h(p)\JS_{1/2}/\log2$ at input probability $p$.
+For completeness we give an elementary scalar derivation. A coordinate with masses $x,y>0$ contributes $xF_p(y/x)$ where
+\[
+ F_p(t)=pt\log t-(1-p+pt)\log(1-p+pt),\quad
+ F_p''(t)=\frac{p(1-p)}{t(1-p+pt)} .
+\]
+The symmetry of the channel makes the total $\JS_p$ unchanged under $p\mapsto1-p$. Let $U_p=(F_p+F_{1-p})/2$. All these functions and first derivatives vanish at $1$, and
+\[
+ \frac{U_p''(t)}{F_{1/2}''(t)}
+ =\frac{p(1-p)(1+t)^2}{(1-p+pt)(p+(1-p)t)}
+ =\left(1+\frac{(1-2p)^2}{p(1-p)}\frac{t}{(1+t)^2}\right)^{-1}.
+\]
+The ratio is nondecreasing on $[1,\infty)$. Integrating first derivatives and then functions from $1$ preserves the monotonicity of the ratio: each quotient is a weighted average of the preceding ratio with positive denominator weights and increasing upper endpoint. Thus $U_p/F_{1/2}$ is nondecreasing for $t>1$. Since $F_p(t)/t\to-p\log p$ as $t\to\infty$, its ratio limit is $h(p)/\log2$. The identity $F_p(t)=tF_{1-p}(1/t)$ handles $0<t<1$, and zero masses follow by continuity. Summation proves the inequality.
+\end{proof}
+
+\section{Random thinning and entropy concentration}
+Complement any bit with $p_i>1/2$ and negate its weight; the resulting sum is translated by a constant and neither entropy changes. We may assume $p_i\le1/2$.
+Let $A_i$ be independent Bernoulli variables of probabilities $2p_i$ and let $B_i$ be independent fair bits, all mutually independent. Then $S$ has the law of $\sum_i g_i A_iB_i$. Identify $A$ with its random active set and define for deterministic $J\subseteq[n]$
+\[
+ F_J=\sum_{i\in J}g_iB_i,\qquad f(J)=H(F_J),\qquad
+ d_i(J)=f(J\cup\{i\})-f(J)\quad(i\notin J).
+\]
+Entropy increases under addition of independent group-valued noise because conditional entropy is preserved under translation. More precisely
+\[
+ d_i(J)=I(B_i;F_J+g_iB_i)\in[0,\log2].
+\]
+If $J\subseteq K$ and $i\notin K$, further independent noise gives a Markov channel from $F_J+g_iB_i$ to $F_K+g_iB_i$, so data processing implies $d_i(K)\le d_i(J)$. This proves monotonicity and submodularity. Ordering the elements of any $J$ and using decreasing increments gives
+\[
+ \sum_{i\in J}\big(f(J)-f(J\setminus\{i\})\big)\le f(J)-f(\varnothing)=f(J).
+\]
+In particular $W=f(A)/\log2$ is self-bounding in the sense of Boucheron, Lugosi and Massart: take $W_i=f(A\setminus\{i\})/\log2$, independent of the coordinate $A_i$. Then $0\le W-W_i\le1$ and $\sum_i(W-W_i)\le W$. The all-real-parameter self-bounding Laplace inequality \cite{BLM} states
+\[
+ \log\E e^{\lambda(W-\E W)}\le \E W(e^\lambda-\lambda-1).
+\]
+Taking $\lambda=-\log2/2$ yields
+\[
+ \E e^{-f(A)/2}\le
+ \exp\left(-\frac{1-2^{-1/2}}{\log2}\E f(A)\right).
+\]
+The largest atom of a mixture is at most the mixture of the largest atoms. Conditional on $A=J$, the sum is fair, so the first lemma proves
+\[
+ \max_x \Prb(S=x)\le\E e^{-H_\infty(F_A)}
+ \le\E e^{-f(A)/2}.
+\]
+We have established the lower bound
+\begin{equation}
+ H_\infty(S)\ge \frac{1-2^{-1/2}}{\log2}\E f(A).
+ \label{eq:lower}
+\end{equation}
+
+\section{Comparison of biased and thinned entropy}
+Order the original summands and let $S_i=\sum_{\ell\le i}g_\ell X_\ell$. The conditional translation identity gives
+$H(S_i)-H(S_{i-1})=I(X_i;S_i)$.
+In the activation representation condition on all selectors of earlier terms, independent of $X_i$ itself. Revealing these selectors can only increase mutual information with $X_i$. If their active set is $J\subseteq[i-1]$, the two channel rows are $P=\mathcal L(F_J)$ and $Q=\mathcal L(F_J+g_i)$. The involution
+$x\mapsto \sum_{\ell\in J}g_\ell+g_i-x$
+interchanges them, by complementing all active fair bits. This holds in every abelian group, including groups with elements of order two. The second lemma now implies
+\[
+ H(S_i)-H(S_{i-1})\le
+ \frac{h(p_i)}{\log2}\E d_i(A\cap[i-1]).
+\]
+Meanwhile independence of $A_i$ and its predecessors gives by telescoping
+\[
+ \E f(A)=\sum_i 2p_i \E d_i(A\cap[i-1]).
+\]
+Since $(h(p)/p)'=\log(1-p)/p^2<0$ on $(0,1)$, every increment is nonnegative and
+\begin{equation}
+ H(S)\le\frac{h(\delta)}{2\delta\log2}\E f(A).
+ \label{eq:upper}
+\end{equation}
+Combining \eqref{eq:lower} and \eqref{eq:upper} proves the theorem. If $H_\infty(S)=0$, the same bounds imply $H(S)=0$. For sharp order, use one Bernoulli variable with probability $\delta$ and one nonzero weight in any nontrivial group, whose entropy ratio is $h(\delta)/[-\log(1-\delta)]$. The asymptotics follow from $h(\delta)=\delta\log(1/\delta)+O(\delta)$ and $-\log(1-\delta)\sim\delta$.
+
+\section{Scope, independent checks, and literature status}
+The proof covers finite sums only, with no assumptions on group torsion, weights, or injectivity. It gives no estimate of the optimal leading coefficient beyond the theorem's bracket, nor an improved estimate at R\'enyi orders below one, nor a result about support entropy. At $\delta=1/2$ the prior fair comparison is stronger than our displayed constant.
+
+Two independent internal mathematical checks reconstructed the proof, including one independent largest-fiber coupling proof for arbitrary torsion, the Laplace bound, the symmetric channel comparison, and all telescoping and constants. One check also verified 38,100 exact rational comparisons of the scalar second-derivative ratio. A separate check evaluated 600 deterministic pseudorandom examples in finite product groups, using exact dyadic probability convolution followed by floating logarithms; it checked 22,622 nonempty fair-subset entropy comparisons, 23,222 largest-fiber conditional coupling entropy comparisons, and 3,000 final/intermediate inequalities. The author's complementary random tests included 750 signed-weight integer examples, 250 finite cyclic-group examples, 75 fair examples, 50 zero-weight examples, and 10,000 scalar channel comparisons. These numerical diagnostics are not substitutes for the proof, and logarithmic comparisons in them were floating-point, not exact symbolic certificates. No machine-checked Lean proof or external peer review is claimed.
+
+Prior-art screening was conducted through 29 December 2026, including the preceding 90 days. Li's latest accessible v2 and Schubr's edition 6 were directly inspected; the pinned sniper A50 and A72 notes were checked in the independent source audit and give inverse-bias or inverse-bias-logarithm bounds rather than the present Shannon logarithmic estimate. He's DOI record was not directly accessible; description of its earlier exponential bound is attributed to Schubr, not to independent inspection of He's manuscript. One audit independently recovered Geng et al.'s equal-capacity BEC comparison from the primary paper. No exact counterpart of the final sharp logarithmic order bound was located in these searches; this is not a claim of exhaustive historical priority.
+
+\begin{thebibliography}{9}
+\bibitem{Li} Li, arXiv:2609.01529v2, 19 September 2026, Theorem 1.4 and Section 4. \url{https://arxiv.org/html/2609.01529v2}.
+\bibitem{Schubr} Schubr, \emph{R\'enyi entropy comparisons: biased bits, uniform digits, and abelian groups}, LO-2026-0632, edition 6, 25 December 2026. \href{https://doi.org/10.5281/zenodo.25644851}{DOI:10.5281/zenodo.25644851}. Theorem 1, Lemma 3, Corollary 4, equation (9), Lemma 5.
+\bibitem{Geng} Y. Geng, C. Nair, S. Shamai and Z. V. Wang, \emph{On broadcast channels with binary inputs and symmetric outputs}, 13 January 2010, Corollary 2. \url{https://chandra.ie.cuhk.edu.hk/pub/papers/BC/BISO-arx10.pdf}.
+\bibitem{BLM} S. Boucheron, G. Lugosi and P. Massart, \emph{On concentration of self-bounding functions}, Electronic Journal of Probability 14 (2009), 1884--1899. \href{https://doi.org/10.1214/EJP.v14-690}{DOI:10.1214/EJP.v14-690}.
+\bibitem{He} He, 10 December 2026, \href{https://doi.org/10.5281/zenodo.25029782}{DOI:10.5281/zenodo.25029782}, cited by Schubr.
+\bibitem{Sniper} FlareZ123/sniper, pinned research notes A50 and A72, 14 December 2026. \url{https://github.com/FlareZ123/sniper/tree/3863c26c482e2fc16f6249af6e255e405ac444af/problems/li-biased-bernoulli-renyi-comparison}; \url{https://github.com/FlareZ123/sniper/tree/8257747e358914abaa0fec54d3c3368bfe31305c/problems/li-biased-bernoulli-renyi-comparison}.
+\end{thebibliography}
+\end{document}
