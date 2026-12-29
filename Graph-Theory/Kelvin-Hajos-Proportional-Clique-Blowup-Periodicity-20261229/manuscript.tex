@@ -1,0 +1,169 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{An eventual periodicity law for clique subdivisions in proportional clique blowups}
+\author{Kelvin Mathematical Research}
+\date{December 29, 2026}
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a fixed finite graph \(F\) with positive integral vertex weights, replace each vertex of weight \(a_i\) by a clique of size \(ta_i\), retaining complete joins along the edges of \(F\). We prove that the largest clique subdivision has order \(tW+O_F(1)\), where \(W\) is the maximum weighted clique size, with an explicit bound depending on the template and weights. Moreover, the bounded additive correction is ultimately periodic and effectively computable. The key is that every sufficiently large optimal branch profile is concentrated, up to bounded deficits and bounded outside counts, around a maximum weighted clique. The remaining path allocation problem is affine in the scaling parameter and hence reduces to a finite family of Presburger formulas. The theorem gives a fractional-chromatic criterion for eventual Hajós counterexamples and an effective eventual classification of counterexample scales for every fixed weighted template. It does not resolve the general five- or six-chromatic cases of Hajós' conjecture.
+\end{abstract}
+
+\section{Introduction and statement}
+Hajós' conjecture asserted that a graph whose chromatic number is \(s\) contains a subdivision of \(K_s\). Catlin's classical counterexamples use clique blowups of odd cycles \cite{catlin}; the worst-case extremal ratio has subsequently been studied by Erdős and Fajtlowicz and by other authors \cite{ef,fls}. Here we ask for an exact eventual structural law within \emph{all} proportional clique blowups of a fixed weighted template. This direction is distinct from the general chromatic exclusion bounds of Liu and Luo \cite{ll}.
+
+Let \(F\) be a nonempty finite simple graph on vertex set \([m]\), with positive integer weights \(a_1,\ldots,a_m\). Write
+\[
+ A=\sum_{i=1}^m a_i,\qquad
+ W=\max_{\substack{C\subseteq [m]\\ C\ {\rm clique\ in}\ F}}\ \sum_{i\in C}a_i.
+\]
+For positive integer \(t\), let \(G_t\) have a clique fiber \(V_i\) of size \(ta_i\) for each \(i\), and a complete join between \(V_i,V_j\) exactly when \(ij\in E(F)\). Write \(\sigma(G)\) for the largest order of a complete graph with a subdivision in \(G\). A model consists of distinct designated branch vertices and, for each unordered pair, a path whose interior avoids all branch vertices and all other path interiors. This convention includes orders one and two.
+
+\begin{theorem}\label{thm:main}
+For every integer \(t>4m^2A\),
+\[
+ tW\leq \sigma(G_t)\leq tW+2mA.
+\]
+The integer function \(t\mapsto\sigma(G_t)-tW\) is ultimately periodic and effectively computable from \(F\) and \((a_i)\).
+
+More precisely, for every subdivision with at least \(tW\) branches, there is a maximum-weight template clique \(C\) such that the branch counts \(b_i\) satisfy
+\[
+\begin{split}
+ b_i&=ta_i-d_i,\qquad 0\le d_i\le 2mA \quad(i\in C),\\
+ 0\le b_j&\le 2A\quad(j\notin C),\\
+ \sum_{i\in C}d_i&\le \sum_{j\notin C}b_j.
+\end{split}
+\]
+A finite family of fixed-dimensional affine integer path allocation systems describes all such branch profiles exactly.
+\end{theorem}
+The constants are deliberately generous. The result neither asserts that the eventual period is nontrivial nor claims a complexity bound for computing it.
+
+\section{Branch localization}
+Let \(b_i\) count the branches of a model in fiber \(V_i\). For a nonedge \(ij\) of \(F\), all \(b_ib_j\) pairs of branches from the two fibers are nonadjacent in \(G_t\). Each corresponding route must contain an internal vertex. Distinct routes have disjoint interiors, so
+\begin{equation}\label{eq:product}
+ b_i b_j\le tA,\qquad ij\notin E(F),\ i\ne j.
+\end{equation}
+In fact, summing these products over nonedges gives at most the total number of nonbranch vertices.
+
+Put \(C=\{i:b_i>\sqrt{tA}\}\). Equation~\eqref{eq:product} implies that \(C\) is a clique. If there are at least \(tW\) branches, then
+\[
+ t\sum_{i\in C}a_i\geq\sum_{i\in C}b_i\geq tW-m\sqrt{tA}.
+\]
+When \(t>4m^2A\), the right side exceeds \(t(W-\tfrac12)\). The integral weight of \(C\) is therefore exactly \(W\), and \(C\) is nonempty. Define
+\[
+ D=\sum_{i\in C}(ta_i-b_i),\qquad K=\sum_{j\notin C}b_j.
+\]
+The total branch inequality gives \(D\le K\le m\sqrt{tA}<t/2\). As \(a_i\geq1\), every \(i\in C\) has \(b_i>t/2\).
+
+Each \(j\notin C\) is nonadjacent to some \(i\in C\), because adjoining a vertex adjacent to every member of \(C\) would strictly increase its positive weight. Equation~\eqref{eq:product} now yields \(b_j<2A\). Thus \(K\le 2mA\), \(D\le 2mA\), and every claimed profile bound holds. The model's order is \(tW+K-D\). The entire fiber union of a maximum weighted clique is itself a clique of order \(tW\), giving the lower bound and completing the estimate.
+
+\section{Exact finite path allocation}
+For clarity we establish the required routing statement for arbitrary clique fiber sizes \(n_i\), not necessarily proportional. Zero-size fibers are permitted in this auxiliary lemma. Fix branch counts \(0\le b_i\le n_i\).
+
+\begin{lemma}\label{lem:route}
+There exists a clique subdivision with precisely these branch counts if and only if there exist nonnegative integers \(x_{ij,P}\), one for every unordered nonedge \(ij\) of \(F\) and every simple \(i\)-\(j\) path \(P\) of \(F\), satisfying
+\begin{align}
+ \sum_{P}x_{ij,P}&=b_ib_j
+ &&\text{for each nonedge }ij,\label{eq:demand}\\
+ \sum_{\substack{ij,P\\v\ {\rm interior\ to}\ P}}x_{ij,P}
+ &\le n_v-b_v
+ &&\text{for each }v\in V(F).\label{eq:capacity}
+\end{align}
+Here an empty path family gives zero on the left of \eqref{eq:demand}.
+\end{lemma}
+
+\begin{proof}
+Given a subdivision, replace each route whose branch endpoints lie in the same or adjacent fibers by their direct edge. This cannot conflict with another route: a route interior cannot use a branch vertex, and each unordered branch pair occurs once. Every remaining route projects to a walk between distinct nonadjacent types of \(F\) after compressing consecutive repetitions. Erase loops to obtain a simple type path. Each retained interior type occurrence uses at least one distinct original nonbranch vertex of that type. Since routes originally had disjoint interiors, the number of resulting interior occurrences is at most \(n_v-b_v\) for each type. Taking the multiplicities of these type paths gives \eqref{eq:demand}--\eqref{eq:capacity}.
+
+Conversely, designate any \(b_i\) vertices of each fiber as branches. For each nonadjacent pair of types \(ij\), assign its \(b_ib_j\) pairs of actual branches to the prescribed type paths, using the integer multiplicities. Allocate one distinct unused nonbranch vertex of type \(v\) to every occurrence of \(v\) in a path interior. This is possible by \eqref{eq:capacity}, independently in each fiber. Along each path, consecutive types are joined completely; hence the allocated actual vertices realize the route. All interior vertices are globally distinct and are not branches. The remaining branch pairs are connected by their direct edges. Distinct model paths may share their designated branch endpoints and no other vertices. Their union is a clique subdivision, as wanted.
+\end{proof}
+
+This proof employs the standard type-graph method used in neighborhood-diversity algorithms for disjoint paths \cite{ganian}, here addressing the specific situation of shared branch terminals and all-pairs demand.
+
+\section{Ultimate periodicity}
+We now take \(n_i=ta_i\). By the localization argument, there are finitely many candidate profiles consisting of a maximum weighted clique \(C\), deficits \(d_i\in[0,2mA]\cap\mathbb Z\) for its vertices, and outside counts \(k_j\in[0,2A]\cap\mathbb Z\), satisfying \(\sum d_i\le\sum k_j\). Fix one such profile. Let
+\[
+ b_i=ta_i-d_i\quad(i\in C),\qquad
+ b_j=k_j\quad(j\notin C).
+\]
+The profile has \(tW+c\) branches, where \(c=\sum k_j-\sum d_i\) is a fixed nonnegative integer. The branch validity inequalities \(0\le b_i\le ta_i\) are affine in \(t\).
+
+Apply Lemma~\ref{lem:route}. The capacity expressions are affine in \(t\). Crucially, \emph{every nonedge of \(F\) has at least one endpoint outside \(C\)}, since \(C\) is a clique. Consequently the demands \(b_ib_j\) are either constant or affine in \(t\); the apparently quadratic terms have disappeared. For each fixed profile the set of integers \(t>4m^2A\) for which a model exists is therefore given by an existential Presburger formula, with a fixed finite number of nonnegative integer path variables. Such subsets of the integers are effectively ultimately periodic by quantifier elimination for Presburger arithmetic \cite{gs}.
+
+We also give a direct elementary finiteness argument for this periodicity. Introduce nonnegative slack variables and a variable \(t-t_0\), where \(t_0=4m^2A+1\). All constraints reduce to a fixed affine system \(Bz=b\) with \(z\in\mathbb Z_{\ge0}^r\). Dickson's lemma ensures finitely many componentwise-minimal solutions, and every solution dominates one of them by descent in coordinate sum. Subtracting a dominated minimal solution leaves a nonnegative homogeneous solution of \(Bz=0\). The homogeneous monoid has finitely many minimal nonzero elements, again by Dickson's lemma, and these generate it by repeated subtraction. Projection onto the parameter coordinate therefore gives a finite union of translates of finitely generated additive submonoids of \(\mathbb Z_{\ge0}\). A monoid containing some positive element \(p\) contains the least element in each attained residue modulo \(p\) and all its nonnegative translates by \(p\); this implies ultimate periodicity. If no positive element exists, the monoid is \(\{0\}\). Empty affine solution sets cause no problem.
+
+The Presburger elimination algorithm gives effectivity. Now take, for each \(t\), the maximum value of \(c\) among feasible profiles. It exists because the weighted clique itself gives correction zero. A common multiple of the finitely many profile periods and the maximum of their thresholds show that this maximum is ultimately periodic. This establishes Theorem~\ref{thm:main}.
+
+\section{Weighted fractional coloring and Hajós counterexamples}
+Let \(\mathcal I\) be the family of nonempty independent sets of \(F\). Define
+\[
+ \chi_f(F;a)=\min\left\{
+ \sum_{I\in\mathcal I}x_I:
+ x_I\ge0,\quad
+ \sum_{I\ni i}x_I\ge a_i\quad(i\in[m])
+ \right\}.
+\]
+This rational linear program is the weighted fractional chromatic number. Standard fractional multicoloring facts concern its relation to clique blowups \cite{frac}.
+
+\begin{corollary}\label{cor:hajos}
+For fixed \(F,a\),
+\[
+ \lim_{t\to\infty}\frac{\chi(G_t)}{\sigma(G_t)}
+ =\frac{\chi_f(F;a)}{W}.
+\]
+The set of positive integers \(t\) for which \(\chi(G_t)>\sigma(G_t)\) is effectively ultimately periodic. In particular, if \(\chi_f(F;a)>W\), every sufficiently large proportional blowup is a Hajós counterexample.
+\end{corollary}
+\begin{proof}
+A proper color of \(G_t\) can appear in each fiber at most once, and its support of fibers is an independent set in \(F\). Conversely any integer independent-set cover with demands \(ta_i\) gives a proper coloring, by discarding excess appearances of a color separately in each fiber and assigning distinct colors to its vertices. Thus \(\chi(G_t)\) is the integer version of the displayed program with demands \(ta_i\).
+
+Relaxation gives \(\chi(G_t)\ge t\chi_f(F;a)\). Round up each component of a rational optimal fractional solution multiplied by \(t\), to obtain
+\[
+ t\chi_f(F;a)\le \chi(G_t)\le t\chi_f(F;a)+|\mathcal I|.
+\]
+Combining with Theorem~\ref{thm:main} proves the ratio. The slope \(\chi_f(F;a)\) is rational and at least \(W\) by the clique constraint. For a common denominator \(q\), fix a residue \(t=qz+r\), \(0\le r<q\). Then \(\lfloor t\chi_f(F;a)\rfloor\) is an affine integral function of \(z\). Each of the finitely many possible offsets from this floor is tested by the independent-set cover formula with a linear upper bound on the number of colors. Thus the minimum offset is ultimately periodic in each residue class by Presburger elimination. Combining residues yields an ultimately periodic correction for \(\chi(G_t)\).
+
+If the slopes differ, \(\chi(G_t)-\sigma(G_t)\) is eventually positive. If the slopes agree, its bounded correction is periodic with a common eventual period. This proves the claim, without asserting which sign occurs in the equal-slope case.
+\end{proof}
+If the template \(F\) is perfect, replication preserves perfectness, so \(\chi(G_t)=tW\) and \(\sigma(G_t)\ge\chi(G_t)\). No counterexample is implied by blowing up such a template.
+
+\section{Illustration: uniform cycle blowups}
+For the cycle \(F=C_\ell\), \(\ell\ge4\), take \(a_i=1\). Then
+\[
+ \sigma(G_t)=2t+1
+\]
+for every \(t\ge1\). To see the lower bound, designate every vertex of two adjacent fibers, together with a single vertex of the next fiber. The only nonadjacent pairs are between the added branch and the \(t\) vertices of the first fiber. Join each through the long opposite arc of the cycle using distinct unused interior vertices along that arc; all other pairs use direct edges. For the upper bound, any branch set not contained in two neighboring fibers contains a pair of branches of nonadjacent types. The union of one internal fiber on each of the two template arcs between those types separates the two chosen vertices, and has size \(2t\). A model of \(K_s\) supplies \(s-1\) internally vertex-disjoint paths between any two designated branches: one direct model path, and one through each other branch by concatenating two model paths. Thus \(s-1\le2t\). If all branches are contained in two adjacent fibers there are at most \(2t\) of them. This establishes the example, in the tradition of Catlin's construction, and shows that an additive correction need not be zero. We make no novelty claim for this uniform-cycle calculation.
+
+\section{Verification and prior-art scope}
+Two independent nonauthor audits checked the localization proof, exact routing lemma, eventual law, weighted coloring and cycle example. One independently reconstructed all arguments analytically. The other implemented exact type-path capacity recursion and an independent actual-vertex path search, comparing 727 small templates (including zero-size fibers in the routing lemma) and 21,810 branch profiles, of which 16,642 were feasible. The implementations used 21,304 type recursion calls, 21,246 actual recursion calls and 4,108 nonadjacent-pair path cases, with no discrepancies. The runnable accompanying checker uses exact integer capacities and disjoint vertex bit masks. These diagnostics test routing equivalence and do not substitute for the proof of ultimate periodicity.
+
+A bounded source screen (including September 30--December 29, 2026) examined Hajós, Catlin, weighted and lexicographic clique blowups, topological clique number, neighborhood diversity and eventual periodicity, including recent preprints and proof registries. Catlin's cycle construction, type-graph disjoint path ILPs, Presburger semilinearity and fractional multicoloring are explicitly credited. No exact fixed-template bounded-correction and eventual-periodicity theorem was identified, but this is not a definitive priority claim: the complete text of some older related work \cite{remarks} was not accessible. Our claim concerns branch localization and the resulting effective eventual law in the stated proportional setting; it is not an improved general topological clique bound or a resolution of Hajós' remaining low-chromatic cases. The research has been internally independently audited, not externally peer-reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{catlin}
+P. A. Catlin, Hajós' graph-coloring conjecture: variations and counterexamples, \emph{J. Combin. Theory Ser. B} \textbf{26} (1979), 268--274.
+\href{https://doi.org/10.1016/0095-8956(79)90062-5}{doi:10.1016/0095-8956(79)90062-5}.
+\bibitem{ef}
+P. Erdős and S. Fajtlowicz, On the conjecture of Hajós, \emph{Combinatorica} \textbf{1} (1981), 141--143.
+\href{https://www.renyi.hu/~p_erdos/1981-17.pdf}{Author-hosted copy}.
+\bibitem{fls}
+J. Fox, C. Lee and B. Sudakov, Chromatic number, clique subdivisions, and the conjectures of Hajós and Erdős--Fajtlowicz, arXiv:1107.1920.
+\bibitem{ll}
+C.-H. Liu and J. Luo, Chromatic number of graphs excluding a subdivision of a complete graph, arXiv:2612.15250v1, December 2026.
+\bibitem{ganian}
+R. Ganian, Using neighborhood diversity to solve hard problems, arXiv:1201.3091 (2012). Type-graph integer programming for vertex-disjoint paths.
+\bibitem{gs}
+S. Ginsburg and E. H. Spanier, Semigroups, Presburger formulas, and languages, \emph{Pacific J. Math.} \textbf{16} (1966), 285--296.
+\bibitem{frac}
+P. D. Johnson Jr., The fractional chromatic number, the Hall ratio, and the lexicographic product, \emph{Discrete Mathematics} \textbf{309} (2009), 4746--4749. \href{https://doi.org/10.1016/j.disc.2008.05.049}{doi:10.1016/j.disc.2008.05.049}. See the standard limit theorem for multicoloring (attributed to Scott).
+\bibitem{remarks}
+C. Thomassen, Some remarks on Hajós' conjecture, \emph{J. Combin. Theory Ser. B} \textbf{93} (2005), 95--105.
+\href{https://doi.org/10.1016/j.jctb.2004.08.005}{doi:10.1016/j.jctb.2004.08.005}. Abstract screened; full text not accessed.
+\end{thebibliography}
+\end{document}
+
