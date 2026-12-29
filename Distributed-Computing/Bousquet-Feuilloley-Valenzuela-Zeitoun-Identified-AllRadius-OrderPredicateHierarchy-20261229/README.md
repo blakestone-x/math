@@ -7,3 +7,6 @@ For the source model with fixed polynomial identifier range [n^c], at every fixe
 PDF SHA-256: `73a81d1eeb6071a613260313212d4009d2b948ee83b98ff6fd2308f30c62cb8f`.
 
 Substantial AI assistance disclosed.
+
+
+**Lean-checked certificate mathematics and modular closure.** [Formal source](lean/README.md) proves exact dense-ID connected finite graph acceptance iff cardinal belongs to arbitrary predicate, six certificate labels, and eventual pumping/multiplier closure iff finite union of divisibility classes. 30 declarations/60 reports, two fresh pinned replays. Full radius-local view and c>1 Ramsey/gluing remain prose.
