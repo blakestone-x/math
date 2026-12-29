@@ -1,0 +1,5 @@
+# Lean: exact finite saturated-winner allocation
+
+12 literal finite theorems for the conditional law on all finite winner subsets, deterministic allocation to all saturated indices when nonempty, and single index RN weights otherwise. Verified nonnegative normalized weights, no empty set, exact member marginal and tie mass, density domination and saturated residuals, equal residual total and CDF difference, and aggregate finite tie law. Continuous equality-set measure identity, disintegration and absolute-continuity patchwork remain prose.
+
+The underlying general feasibility and basic coupling are prior (Ansari arXiv:2610.30642v1). The finite formal proof verifies the specific all-saturated-winner construction used for the minimum mass refinement. Independent worker and root replay 24 standard-only reports; no warnings/admissions. Lean 4.30.0-rc1 commit 714601baf118066cbf3f282361339c6d06665b2a, Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2. Supply COPWIN_DEPS and LEAN_BIN, run bash build.sh. Full.lean SHA-256 a1097e7cee3afdf077260bd776688674205b3fcde57d68b0520860a0a599e4af.

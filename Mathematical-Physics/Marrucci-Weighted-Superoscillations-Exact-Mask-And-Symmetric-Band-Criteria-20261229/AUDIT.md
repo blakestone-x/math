@@ -1,0 +1,5 @@
+# Internal mathematical audit — December 29, 2026
+
+Two independent reviewers reconstructed the spatial current identity in H¹ for admissible measurable masks, zero-set and line derivative issues, upper-tail quantile existence and exact smooth-weight approximation, convex-order equivalence, finite-band Fourier interpolation specialization/continuity and exact boundary feasibility criterion, and explicit counterexample. They also independently checked the source-attribution scope. The stronger any-point claim uses the directly checked phase derivative range [−1/4,5/4] away from zeros: every conventional symmetric band supporting that local phase slope misses the entire negative spectral packet of energy 1/10. No unresolved proof gap reported. AI-assisted internal review is not external peer review.
+
+Classical rearrangement and source Eq94 already supply the basic optimization formula; only source-specific residual criteria/obstruction are claimed. No asymmetric-band contradiction, physical experiment or novel general interpolation method.
