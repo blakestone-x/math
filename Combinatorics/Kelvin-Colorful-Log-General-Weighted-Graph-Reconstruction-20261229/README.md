@@ -1,0 +1,9 @@
+# Colorful induced-subgraph extraction from weighted chromatic symmetric functions
+
+**Status:** two complete analytic theorems for arbitrary finite simple weighted graphs, independently internally audited. General unweighted graph reconstruction is not asserted.
+
+[Standalone manuscript (PDF)](manuscript.pdf) · [LaTeX proof](manuscript.tex) · [Verification and dated prior-art screen](VERIFICATION.md)
+
+For a positively integer-weighted graph, the Laurent logarithm of a sign-adjusted component-count expansion of its weighted chromatic symmetric function extracts, for every prescribed set A of distinct weights, the sum of the signed linear chromatic coefficients of induced subgraphs with these labels. Each connected induced graph contributes a positive coefficient, so the weighted sum detects the existence of a colorful connected induced subset, even under arbitrary coincidences between weight sums. Unlike the [tree case](../Kelvin-Colorful-Subtree-Logarithm-Branching-Reconstruction-20261229/README.md), this is not a raw subset count.
+
+As an application, every positively integer-weighted finite simple graph whose repeated-weight vertices form an independent set and meet no triangles is determined among **all finite simple positively weighted graphs** by its weighted chromatic symmetric function. Its anchor-induced graph is arbitrary and may contain cycles, triangles and disconnected components. The proof recovers the anchor graph and edge types, forces the arbitrary competitor's mixed-triangle absence from ordinary chromatic coefficients, then uses exact colorful star counts and Boolean Möbius inversion to recover repeated-vertex neighborhoods. Includes arbitrary bipartite graphs with repeats restricted to one side and globally unique labels on the other side. No unrestricted weighted or ordinary unweighted reconstruction theorem. Compile twice with standard pdflatex/AMS packages.
