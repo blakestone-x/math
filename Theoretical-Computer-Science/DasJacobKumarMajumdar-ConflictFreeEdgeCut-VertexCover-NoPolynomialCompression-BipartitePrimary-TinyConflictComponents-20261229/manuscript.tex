@@ -1,0 +1,316 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.90in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\CF}{\textnormal{CF-Cut}}
+\newcommand{\Ghat}{\widehat G}
+\title{Conflict-free edge cut has no polynomial compression\\parameterized by vertex cover}
+\author{Blake Stone research program\\ \small AI-assisted mathematical research}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Das, Jacob, Kumar and Majumdar asked whether the existence variant of
+Conflict-Free Edge Cut admits a polynomial kernel parameterized by the
+vertex cover number of the primary graph. We answer negatively unless
+$\mathrm{NP}\subseteq\mathrm{coNP/poly}$, proving the stronger
+nonexistence of polynomial compression. The result holds even on
+connected bipartite primary graphs whose conflict graphs have maximum
+degree three and connected components of order at most six.
+The reduction encodes an arbitrary CNF formula using clause paths
+and a vertex cover of size at most two more than its variable count.
+An explicit logarithmic selector then gives the needed OR-cross-composition.
+\end{abstract}
+
+\section{Problem and result}
+For a connected undirected primary graph $G=(V,E)$ and a conflict
+graph $\Ghat$ with vertex set $E$, \CF\ asks whether there is
+an independent subset of $\Ghat$ whose deletion from $G$ disconnects
+it. Equivalently, we seek a nontrivial vertex bipartition with an
+independent crossing edge set. Indeed the crossing edge set itself
+disconnects the graph; conversely the edge boundary of a component
+after disconnecting deletion is a subset of the deleted edges
+and preserves independence.
+The minimum-cardinality variant \textsc{Min-CF-Cut} additionally
+bounds the number of cut edges.
+
+Rauch, Rautenbach and Souza \cite{RRS} establish NP-completeness
+of the existence problem and fixed-parameter tractability in
+the primary vertex cover number. Das, Jacob, Kumar and Majumdar
+\cite{DJKM} prove absence of polynomial compression for
+\textsc{Min-CF-Cut} under this parameter; their Section 6
+explicitly leaves the corresponding question for the existence
+variant open. The distinction matters: a kernel for unbounded
+existence does not necessarily preserve any cut-size threshold.
+
+\begin{theorem}\label{thm:main}
+Unless $\mathrm{NP}\subseteq\mathrm{coNP/poly}$, \CF\
+parameterized by the primary vertex cover number has no polynomial
+compression, and consequently no polynomial kernel. This holds
+even when the primary graph is connected, simple and bipartite,
+and each component of the conflict graph is one of:
+a two-vertex path, a five-vertex path, or a triangle with a pendant
+path of length two or three attached at a single triangle vertex.
+It holds also when a vertex cover is supplied with the instance
+and its size is the parameter.
+\end{theorem}
+
+The conflict graphs in the theorem therefore have maximum degree
+three and component order at most six. No bound on cut cardinality
+is imposed, and no claim of a first ordinary \CF\ NP-hardness
+result is made. The lower bound is conditional and is compatible
+with the earlier FPT result.
+
+\section{Reduction from CNF-SAT}
+Let $\varphi$ be an arbitrary CNF formula over variables $X$,
+$n=|X|$. We may restrict to nonempty clauses and at least one
+variable and clause, as the excluded syntactic cases are trivial.
+Repeated variable or literal occurrences are allowed and receive
+distinct auxiliary vertices. The primary graph has bipartition
+$X\cup\{s,t\}$ on one side, where $s,t$ are fresh vertices,
+and all auxiliary vertices on the other side.
+Every auxiliary vertex $w$ has the two primary edges $sw,tw$.
+We put a conflict between these two edges for \emph{every}
+auxiliary vertex. The remaining primary edges and conflicts
+are precisely the following.
+
+\paragraph{Variable guards.}
+For each variable $x$ introduce two auxiliary vertices
+$g_{x,0},g_{x,1}$. In addition to their two pin edges each,
+add the edges $xg_{x,0}$ and $xg_{x,1}$, and place one conflict
+between these latter two edges.
+
+\paragraph{Clause paths.}
+For a clause with $m\ge1$ occurrences $\lambda_1,\ldots,\lambda_m$,
+let $x_j$ denote the variable of $\lambda_j$, independent of sign.
+Create fresh auxiliary vertices
+$y_0,\ldots,y_m$ and $z_1,\ldots,z_m$ for this clause.
+The $y$ vertices have only their two pin edges; each $z_j$
+has in addition the primary edge $x_jz_j$.
+For every $j=1,\ldots,m$, add two conflicts:
+\[
+ \{sy_{j-1},x_jz_j\},\qquad
+ \begin{cases}
+   \{ty_j,tz_j\},&\lambda_j=x_j,\\
+   \{ty_j,sz_j\},&\lambda_j=\neg x_j .
+ \end{cases}
+\]
+A pair of braces denotes an edge of the conflict graph, whose
+vertices are primary edges. In particular no extra conflict is
+implied merely by sharing a primary endpoint.
+
+\paragraph{Endpoint pins.}
+For the same clause add two further fresh auxiliary vertices
+$h_0,h_m$, with only their two pin edges each. The basic
+pin-edge conflicts at these vertices are already specified.
+Add four more conflicts,
+\[
+ \{ty_0,sh_0\},\quad \{ty_0,th_0\},\quad
+ \{sy_m,sh_m\},\quad \{sy_m,th_m\}.
+\]
+Each clause has its own separate $y,z,h$ vertices, also for
+unit clauses. There are no other primary edges or conflicts.
+
+All auxiliary vertices are distinct from each other and the
+first bipartition side. The graph is simple, bipartite, and
+connected: all auxiliary vertices have both pins as neighbors,
+and every variable has its two guards. The vertex cover
+$X\cup\{s,t\}$ is supplied explicitly and has size $n+2$.
+The graph and conflict descriptions have polynomial size
+(in fact linear in the variable, clause and literal counts).
+
+\section{Correctness}
+Represent a candidate cut by a nonconstant $0/1$ coloring of the
+primary vertices, with an edge crossing exactly when its endpoint
+colors differ. Feasibility means no two conflicting edges cross.
+
+In any feasible nonconstant coloring, $s$ and $t$ must have
+opposite colors. Otherwise, if both have color $c$, the basic
+conflict between $sw$ and $tw$ forces every auxiliary vertex
+to have color $c$: if not, both edges cross. If a variable $x$
+then differs from $c$, both its guard edges cross and conflict.
+Hence all vertices have color $c$, contradicting nonconstancy.
+We may exchange the two color names and assume $s=0,t=1$.
+Exactly one of $sw,tw$ crosses for each auxiliary vertex, and
+the basic pin conflicts are then automatic.
+
+For a clause, the endpoint helper $h_0$ has exactly one
+crossing pin edge. The two conflicts involving $ty_0$ force
+$ty_0$ not to cross, giving $y_0=1$.
+Likewise $h_m$ forces $sy_m$ not to cross, so $y_m=0$.
+
+For each literal occurrence, the first conflict gives
+\[
+ y_{j-1}=1\quad\Longrightarrow\quad z_j=x_j,
+\]
+because $sy_{j-1}$ crosses precisely when $y_{j-1}=1$.
+The second conflict says that if $z_j=0$ for a positive literal,
+or $z_j=1$ for a negative literal, then $y_j=1$.
+When $y_{j-1}=1$ these conditions combine to give
+\[
+ (y_{j-1}=1\ \text{and }\lambda_j\text{ is false})
+       \quad\Longrightarrow\quad y_j=1 ,
+\]
+where the truth value of variable $x$ is its color.
+
+Conversely, this is the only restriction on the two $y$ colors
+and the variable color after we may choose $z_j$.
+If $y_{j-1}=1$, take $z_j=x_j$; the stated implication is
+exactly the second conflict. If $y_{j-1}=0$, take $z_j=1$
+for a positive literal and $z_j=0$ for a negative literal,
+so the trigger edge does not cross.
+Thus each occurrence implements one conditional implication.
+Distinct occurrence helpers make these choices compatible.
+
+Consequently a clause has a feasible extension of the variable
+coloring exactly when at least one of its literals is true.
+If all literals are false, induction from $y_0=1$ forces
+$y_m=1$, a contradiction. If the first true literal is at
+$j_*$, assign $y_j=1$ for $j<j_*$ and $y_j=0$ for $j\ge j_*$.
+The only transition $1\to0$ is at a true literal, so all the
+implications hold; the earlier case analysis extends to the
+$z_j$ vertices.
+
+If $\varphi$ is satisfiable, use $s=0,t=1$ and the satisfying
+variable colors. Give both guards of $x$ the same color as $x$
+so their variable edges do not cross. Choose the clause auxiliary
+colors as above, with endpoint helper colors arbitrary. All
+conflicts are now satisfied and the cut is nonconstant.
+Conversely any conflict-free cut fixes opposite pin colors,
+and its induced assignment satisfies every clause.
+We have proved
+\[
+ \varphi\text{ satisfiable}\quad\Longleftrightarrow\quad
+ (G,\Ghat)\text{ is a yes-instance of }\CF.
+\]
+
+\section{The exact conflict component bound}
+The vertices of the conflict graph are individual primary edges,
+not primary vertices. This is crucial for the following enumeration.
+At an occurrence auxiliary vertex $z_j$, the edge $x_jz_j$
+is not conflicted with either of its own pin edges. It is used
+only in the preceding-$y$ conflict, while the two pin edges
+form a basic conflict and one of them is used at the current $y$.
+
+All variable guard conflicts are disjoint two-vertex paths:
+one for each guard's pin pair and one for the two variable edges.
+For a fixed clause, write
+\[
+ e_{j,s}=sy_j,\quad e_{j,t}=ty_j,\quad a_j=x_jz_j,
+ \quad b_{j,s}=sz_j,\quad b_{j,t}=tz_j .
+\]
+Let $b_{j,*}$ denote the trigger pin edge chosen according to the
+literal sign, and $b_{j,\circ}$ the other pin edge. Write
+$h_{0,s},h_{0,t},h_{m,s},h_{m,t}$ for the four endpoint-helper edges.
+
+For $1\le j<m$, the component containing $e_{j,s},e_{j,t}$ is
+precisely the five-vertex path
+\[
+ b_{j,\circ}\;-\;b_{j,*}\;-\;e_{j,t}\;-\;e_{j,s}\;-\;a_{j+1}.
+\]
+The edge $a_j$ belongs to the preceding component and the pair
+$b_{j+1,s},b_{j+1,t}$ to the following component.
+The first endpoint component is a triangle
+$\{h_{0,s},h_{0,t},e_{0,t}\}$ with attached path
+$e_{0,t}-e_{0,s}-a_1$. The last endpoint component is a triangle
+$\{h_{m,s},h_{m,t},e_{m,s}\}$ with attached path
+$e_{m,s}-e_{m,t}-b_{m,*}-b_{m,\circ}$.
+The first and last components are disjoint even when $m=1$;
+there are no interior components in that case.
+
+These descriptions list all incident conflicts of each vertex.
+Different clauses do not share primary edges, even if their
+variables coincide. Thus the component list is exhaustive and
+gives exactly the asserted upper bounds on degree and order.
+
+\section{OR-cross-composition}
+To prove the compression claim we use the established
+OR-cross-composition theorem of Bodlaender, Jansen and Kratsch
+\cite[Corollaries 2--3]{BJK}: an NP-hard language having an
+OR-cross-composition into a parameterized problem cannot be followed
+by polynomial compression unless
+$\mathrm{NP}\subseteq\mathrm{coNP/poly}$.
+We supply the composition directly.
+
+Given $t\ge1$ nontrivial-syntax CNF-SAT inputs with maximum encoded
+length $N$, rename their variables using a shared set of at most
+$n\le N$ names (a separate injection for each formula).
+Put $\ell=\lceil\log_2 t\rceil$. Pad to $2^\ell$ inputs by
+duplicates when needed, so the OR is unchanged. Introduce
+$\ell$ selector bits, with a distinct code for each padded input.
+For each clause $C$ in formula $i$ add the guarded clause
+\[
+ C\ \lor\ \bigl[\text{selector differs from code}(i)\bigr],
+\]
+where the bracket is the disjunction of the $\ell$ individual
+bit-difference literals. With $\ell=0$ the guard is empty.
+For any selector assignment, the guard is false precisely for
+its chosen formula and true for every other formula.
+Thus the combined CNF is satisfiable if and only if at least one
+input is satisfiable. Renaming is harmless because only the chosen
+formula must be satisfied, and the assignment to its variable
+names extends freely to unused names.
+
+The combined formula has at most $n+\ell$ variables, and its size
+is polynomial in the total input length ($2^\ell\le2t$,
+and guards have length $\ell$). Apply the preceding graph reduction.
+The output primary graph has the explicitly provided cover of
+size at most
+\[
+ n+\ell+2\le N+\lceil\log_2 t\rceil+2.
+\]
+Its actual minimum vertex cover size is no larger. Both graph
+restrictions are preserved and the answer is exactly the OR.
+For a polynomial equivalence relation on input strings, put all
+valid nontrivial-syntax CNF inputs in one class and all other
+strings in another; syntax is polynomial-time checkable and the
+malformed-only class maps to a fixed no-instance. The restricted
+valid CNF language is NP-hard (trivial excluded cases can be
+decided and mapped to fixed yes/no nontrivial formulas).
+The algorithm runs in polynomial time in the sum of input lengths
+and the parameter has the required polynomial bound in
+$N+\log t$. Thus it is an OR-cross-composition.
+
+The theorem of Bodlaender, Jansen and Kratsch excludes polynomial
+compression unless $\mathrm{NP}\subseteq\mathrm{coNP/poly}$.
+A polynomial kernel is in particular a polynomial compression.
+The parameter may be either the actual primary vertex cover
+number or the size of the supplied cover constructed above.
+This proves Theorem~\ref{thm:main}.
+
+\section{Scope and reproducibility}
+The result addresses the existence variant of the source's exact
+open problem. The earlier FPT result, the Min-CF-Cut-specific
+kernel lower bound, and the classical OR-cross-composition
+machinery are antecedents rather than novelty claims.
+Our conflict graphs have triangles; in particular this is not a
+claim for bipartite or matching conflict graphs. The theorem
+does not give an unconditional complexity separation.
+The supplementary exact checker creates the primary and conflict
+graphs explicitly from small formulas, checks the conflict
+component signatures and exhaustively tests 2,450,386 cut masks
+on 46 formulas. The analytic proof is independent of such checks.
+
+\paragraph{Research disclosure.}
+This manuscript was generated and independently checked using AI
+as part of Blake Stone's open mathematical research program.
+Neither external peer review nor complete proof-assistant
+formalization is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{DJKM} S. Das, A. Jacob, A. Kumar, D. Majumdar,
+On the Parameterized Complexity of Conflict-Free Edge Cut in
+Undirected Graphs, arXiv:2610.06185v1 (2026).
+\url{https://arxiv.org/abs/2610.06185v1}.
+\bibitem{RRS} J. Rauch, D. Rautenbach, U. S. Souza,
+On conflict-free cuts: algorithms and complexity, \emph{Information Processing Letters} 187 (2025), 106503;
+the existence NP-completeness and vertex-cover FPT antecedent
+cited as reference 39 in \cite{DJKM}.
+\bibitem{BJK} H. L. Bodlaender, B. M. P. Jansen, S. Kratsch,
+Kernelization Lower Bounds by Cross-Composition,
+\emph{SIAM Journal on Discrete Mathematics} 28(1) (2014), 277--305.
+\href{https://doi.org/10.1137/120880240}{doi:10.1137/120880240}.
+\end{thebibliography}
+\end{document}
+

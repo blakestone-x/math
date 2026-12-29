@@ -1,0 +1,210 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\Beta}{Beta}
+\DeclareMathOperator{\supp}{supp}
+\title{Fibonacci return counts are strictly Stieltjes moments\\and their biased spectral law has two thresholds}
+\author{Blake Stone\\\small Independent research with substantial AI assistance}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer affirmatively the moment question about OEIS A305573 posed in Andrew Elvey Price's 2023 Permutation Patterns lecture. The labeled return counts on the absolute-value random Fibonacci tree are moments of a compactly supported probability measure with positive density on $(0,27/4)$, so their Hankel matrix is strictly totally positive and the measure is also Hamburger-determinate. More generally, for plus-branch bias $p$ and $q=1-p$, the return probabilities at times $3n$ are spectral moments of a positive bounded block operator. Their continuous spectral interval is $[0,27pq^2/4]$, with one additional atom precisely when $p<1/3$ or $p>2/3$. We give the complete density and atom formulas. The enumeration, fair generating function, Raney law and escape threshold are known; the moment representation and all-bias spectral characterization are the claims studied here.
+\end{abstract}
+
+\section{Question and statement}
+Start at the pair $(1,1)$ and at every step send $(a,b)$ independently to
+$(b,a+b)$ with probability $p$ or to $(b,|a-b|)$ with probability $q=1-p$.
+Branches have distinct labels even if their destinations coincide.
+Let $A_n=A_n(p)$ be the probability of return at step $3n$, with $A_0=1$. For the fair bias $p=1/2$, the sequence $a_n=8^n A_n(1/2)$ counts labeled returns, giving exactly OEIS A305573
+\cite{oeis,hs}, beginning $1,5,27,152,879,5181$.
+Elvey Price's slides \cite[p.~78]{ep} ask whether this sequence is Stieltjes. The overview slide (p.~75) lists A305703, apparently a typographical error: the dedicated p.~78 slide explicitly gives A305573, which is the sequence treated here.
+Barry \cite[p.~38, preceding Example~31]{barry} considered initial Hankel positivity, and the OEIS entry records Kruchinin's generating function (2023).
+
+Recall that a Stieltjes moment sequence is the sequence of moments of a nonnegative measure supported on $[0,\infty)$; a Hamburger moment sequence allows support on $\mathbb R$. A Hankel matrix is strictly totally positive if all finite minors indexed by distinct increasing row and column indices are positive.
+
+\begin{theorem}
+For every $0\le p\le1$, $(A_n(p))_{n\ge0}$ is the moment sequence of a unique compactly supported probability measure $\mu_p$ on $[0,\infty)$, determinate also in the Hamburger sense. If $0<p<1$, all Hankel minors, including every nonnegative integer shift, are strictly positive. In particular A305573 is a strictly Stieltjes moment sequence, Hamburger-determinate.
+\end{theorem}
+
+\begin{theorem}
+Let $0<p<1$, $r=pq^2$, and $L=27r/4$. The measure $\mu_p$ has positive real-analytic density on $(0,L)$ and no singular continuous part or endpoint atoms. If $1/3\le p\le2/3$, its support is exactly $[0,L]$. Otherwise it also has one isolated atom:
+\[
+\begin{array}{c|c|c}
+\text{bias}&\text{atom location}&\text{atom weight}\\ \hline
+p<1/3 &1&c(3-2c)/(2-c),\quad c=1/q\\
+p>2/3 &q/p&c(3-2c)/(2-c),\quad c=1/p .
+\end{array}
+\]
+For $0<\theta<\pi/3$, define
+\[
+c(\theta)=\frac{\sin3\theta}{\sin2\theta}e^{-i\theta},
+\qquad x(\theta)=r\frac{\sin^3(3\theta)}
+{\sin\theta\sin^2(2\theta)}.
+\]
+The map $\theta\mapsto x(\theta)$ is a continuous bijection onto $(0,L)$, and
+\[
+\mu_p'(x(\theta))=-\frac1\pi
+\operatorname{Im}\frac1{x(\theta)-q-rc(\theta)^2}>0.
+\]
+At $p=0$ the law is $\delta_1$, and at $p=1$ it is $\delta_0$.
+The count sequence $a_n$ has measure obtained by dilation of $\mu_{1/2}$ by $8$, with support $[0,27/4]$ and no atoms.
+\end{theorem}
+
+\section{Weighted renewal and a classical Raney measure}
+Return times must be multiples of three by the parity cycle
+$(\text{odd},\text{odd})\to(\text{odd},\text{even})\to
+(\text{even},\text{odd})\to(\text{odd},\text{odd})$.
+A first return after $3n$ steps, $n\ge2$, cannot visit zero: the first zero arises from subtraction at $(1,1)$ by the gcd invariant, which would be an earlier return, or occurs at the first step, followed necessarily by a return at step three.
+Hare--Saunders \cite[Definition~1.5 and Proposition~C.1, p.~18]{hs}
+give the number
+\[
+s_n=\frac{2}{3n-1}\binom{3n-1}{n-1}\quad(n\ge2)
+\]
+of primitive labeled returns of length $3n$, with exactly $n$ plus and $2n$ minus branches in each. At length three, the first minus goes to $(1,0)$ and both later branch choices yield $(1,1)$; this event has probability $q$. The remaining return route is $+--$, of probability $r=pq^2$.
+
+Define the formal series $C$ by $C=1+xC^3$, $C(0)=1$. Lagrange inversion gives
+\[
+d_k=[x^k]C(x)^2=\frac{2}{3k+2}\binom{3k+2}{k}
+\quad(k\ge0),
+\]
+with $d_0=1$ directly. Then the first-return probability at step $3n$ is
+$f_n=q\,1_{\{n=1\}}+r^n d_{n-1}$. Independence after the first return gives
+$A_n=\sum_{j=1}^n f_jA_{n-j}$, whence the ordinary generating function
+\begin{equation}
+ A(x)=\sum_{n\ge0}A_n x^n=
+ \frac{1}{1-qx-rxC(rx)^2}.
+ \label{eq:renewal}
+\end{equation}
+This recovers the known fair generating function; the fair counts are
+$8^n A_n(1/2)$.
+
+The $d_k$ are the classical Raney numbers with parameters $(3,2)$
+\cite{raney}. For completeness, let $U\sim\Beta(2/3,5/6)$ and
+$V\sim\Beta(4/3,2/3)$ be independent. Then $W=(27/4)UV$ has moments $d_k$, by the beta moment formula and the exact ratio
+\[
+\frac{d_{k+1}}{d_k}=\frac{27}{4}
+\frac{(k+2/3)(k+4/3)}{(k+3/2)(k+2)}.
+\]
+The ratio agrees with that of $\mathbb E W^k$, and both initial values equal one. The support of $W$ is $[0,27/4]$, by full interior support of both independent beta factors.
+
+\section{A positive operator realizes the moment sequence}
+Let $\rho$ be the law of $t=rW$ (including a point mass at zero if $r=0$).
+On the Hilbert space $\mathbb C\oplus L^2(\rho)$ define
+\[
+T(a,f)=\left((q+r)a+\int\sqrt{rt}f(t)\,\rho(dt),\
+ \sqrt{rt}a+tf(t)\right).
+\]
+With the usual complex inner product, this is bounded self-adjoint and
+\[
+\langle (a,f),T(a,f)\rangle
+=q|a|^2+\int|\sqrt r\,a+\sqrt t\,f(t)|^2\,\rho(dt)\ge0.
+\]
+The spectral theorem supplies a compactly supported probability measure
+$\mu_p$ at the unit vector $e=(1,0)$, supported on $[0,\infty)$.
+For large complex $z$, its Cauchy transform is the scalar resolvent:
+\[
+\begin{aligned}
+G(z)&=\langle e,(z-T)^{-1}e\rangle\\
+&=\left[z-(q+r)-\int\frac{rt}{z-t}\rho(dt)\right]^{-1}\\
+&=\left[z-q-rC(r/z)^2\right]^{-1}
+=\frac{A(1/z)}{z}.
+\end{aligned}
+\]
+Here the second equality is the Schur complement, the third uses
+$\int z/(z-t)\rho(dt)=C(r/z)^2$ by the compact Raney moments,
+and the fourth uses \eqref{eq:renewal}.
+Comparing convergent Laurent expansions at infinity yields
+$\int t^n\,\mu_p(dt)=A_n$ for every $n$.
+
+Compact support also proves Hamburger determinacy: for any other matching probability law and any $\delta>0$, an even moment bound forces its mass outside $[-M-\delta,M+\delta]$ to be zero by letting the moment order increase, where $[-M,M]$ contains the compact support of $\mu_p$. On a common compact interval, polynomial approximation then identifies the laws. At $r=0$, the scalar resolvent is $(z-q)^{-1}$, giving both claimed endpoint measures.
+
+\section{Exact spectral measure}
+Assume $0<p<1$. The branch $c(z)=C(r/z)$ solves
+\begin{equation}
+ z(c-1)=rc^3,\qquad c(z)\to1\quad(z\to\infty).
+ \label{eq:cubic}
+\end{equation}
+For real $z>L$, $c\in(1,3/2)$: the function
+$F(c)=rc^3/(c-1)$ decreases strictly on that interval to $L$, with
+\[
+F'(c)=\frac{rc^2(2c-3)}{(c-1)^2},\qquad F''(3/2)>0.
+\]
+Its inverse near $L$ has
+$c(z)=3/2-B\sqrt{z-L}+O(z-L)$ with $B>0$ and the principal square root.
+The discriminant of the polynomial $c^3-(z/r)c+z/r$ vanishes only for
+$z=0,L$. Thus its branch continued from infinity is analytic in the simply connected upper half-plane, by implicit local continuation and the monodromy theorem. It tends just below $L$ to the root with negative imaginary part. For $0<x<L$, the discriminant
+$(x/r)^2(4x/r-27)$ is strictly negative, so there is exactly one such root. Nonvanishing of the discriminant throughout the interval means that the same branch is its upper boundary value everywhere on $(0,L)$.
+
+To parametrize this root, write
+$u=\sin3\theta/\sin2\theta$, $v=\sin\theta/\sin2\theta$ for
+$0<\theta<\pi/3$. Both are positive and
+$ue^{-i\theta}-1=ve^{-3i\theta}$, by elementary sine identities.
+Consequently $c=ue^{-i\theta}$ solves \eqref{eq:cubic} with $x=ru^3/v$.
+Here $x$ must lie in $(0,L)$ because the root is nonreal, whereas the discriminant is nonnegative for $x\ge L$.
+The endpoint limits of $x(\theta)$ are $L$ and $0$, respectively, and uniqueness of the negative-imaginary root makes the parametrization injective.
+This proves the asserted continuous bijection.
+
+The resolvent formula extends by analytic continuation to the upper half-plane. At each $x\in(0,L)$ the denominator
+$D(x)=x-q-rc(x)^2$ has strictly positive imaginary part because
+$-\operatorname{Im}c^2=u^2\sin2\theta>0$. The chosen cubic root has an analytic continuation across each interior point, and so does $1/D$.
+Stieltjes inversion on compact interior subintervals now yields the
+displayed positive real-analytic density, with no singular part there.
+
+For $z<0$, the real branch $c(z)\in(0,1)$ exists uniquely and is the continuation from negative infinity, since $c^3/(1-c)$ strictly increases from zero to infinity there. Equation \eqref{eq:cubic} gives
+$c^3=(|z|/r)(1-c)\to0$ as $z\uparrow0$, so $G(z)\to-1/q$. The mass at zero is $\lim_{z\uparrow0}zG(z)=0$, by bounded convergence applied to $z/(z-t)$.
+
+For $z>L$, use again the real branch $c(z)\in(1,3/2)$. Then
+\[
+D'(z)=1-2rc(z)c'(z)>1,\qquad
+D(L+)=q\left[\frac92 pq-1\right],\qquad D(+\infty)=+\infty.
+\]
+Hence a unique zero occurs above $L$ if and only if $pq<2/9$, equivalently $p<1/3$ or $p>2/3$. Solving $D(z)=0$ by eliminating $z$ from \eqref{eq:cubic} yields
+\[
+q=\frac{rc^2}{c-1},\qquad
+0=pq c^2-c+1=(pc-1)(qc-1).
+\]
+The root in $(1,3/2)$ is $c=1/q$ or $1/p$ as asserted; the zero location
+$z=q+rc^2$ is then $1$ or $q/p$, respectively. Its residue in $G$ is
+\[
+\frac1{D'(z)}
+=\frac{c(3-2c)}{c(3-2c)+2(c-1)^2}
+=\frac{c(3-2c)}{2-c}>0,
+\]
+which is exactly the atom weight, by taking the limit
+$(z-z_0)G(z)$ along the vertical line through the pole and using bounded convergence of the Cauchy transform integral.
+Away from $[0,L]$ and this possible pole, $G$ is real analytic on the real axis, so inversion excludes any other mass.
+At $L$, if $D(L)\ne0$ then $G$ is bounded. Otherwise the inverse square-root expansion already proved gives
+$D(z)=3r B\sqrt{z-L}+O(z-L)$, hence $(z-L)G(z)\to0$ along the vertical approach. In neither case is there an endpoint atom. No singular part remains.
+For $p=1/2$, $r=1/8$ and $L=27/32$, so scaling the measure by eight proves the count-support assertion.
+
+\section{Strict total positivity and exact checks}
+For strictly increasing nonnegative integer lists $(i_a)$ and $(j_a)$ of common length $k$, the determinant identity obtained by expanding both determinants and integrating gives
+\[
+\det(A_{i_a+j_b})_{a,b=1}^k
+=\frac1{k!}\int\det(t_b^{i_a})\det(t_b^{j_a})
+\prod_{b=1}^k\mu_p(dt_b).
+\]
+On $0<t_1<\cdots<t_k$, each generalized Vandermonde determinant is strictly positive: it is the ordinary Vandermonde times a Schur polynomial with nonnegative coefficients and at least one nonzero term. On any permutation of distinct positive coordinates the signs cancel, and continuity makes the product nonnegative everywhere on nonnegative coordinates.
+For $0<p<1$, the positive density on $(0,L)$ gives mass to any $k$ disjoint strictly ordered subintervals there, so the integral is strictly positive. Shifting one index list proves the same for every integer shift; positive dilation preserves all signs. This completes Theorem~1.
+
+The companion \texttt{verify.py} uses exact integer branch-count recursion (including duplicate label destinations) to check the first-return law and full renewal probabilities for seven rational biases, all $n=1,\ldots,8$, totaling 112 exact comparisons, as well as the eight Raney beta moments. No numerical approximation or finite coefficient test is used in the proof.
+
+\paragraph{Scope and credit.}
+This paper gives a moment-theoretic solution of Elvey Price's specific A305573 question and the all-bias spectral formulas. Hare--Saunders' enumeration and previously studied escape threshold, the OEIS generating function, Barry's Hankel observations, and the classical Raney measure are antecedents; the operator construction uses standard spectral theory. No claim is made for arbitrary starting pairs, unlabeled trajectories, or priority of these antecedents. The proofs were developed with substantial AI assistance and have not undergone external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{ep} A. Elvey Price, \emph{Combinatorial Stieltjes moment sequences},
+Permutation Patterns 2023 lecture, p.~78. Slides at \texttt{2023.permutationpatterns.com/p/elvey\_price.pdf}.
+\bibitem{oeis} OEIS Foundation, A305573, Number of $(1,1)$ pairs occurring at depth $3n$ of the Fibonacci tree; generating function contributed by V. Kruchinin, 30 September 2023. \texttt{oeis.org/A305573}.
+\bibitem{hs} K. G. Hare and J. C. Saunders, \emph{On $(a,b)$ pairs in random Fibonacci sequences},
+arXiv:1608.03522. Definition~1.5 and Proposition~C.1.
+\bibitem{barry} P. Barry, \emph{Centered polygon numbers, heptagons and nonagons, and the Robbins numbers},
+arXiv:2104.01644v2, p.~38.
+\bibitem{raney} W. M{\l}otkowski, K. A. Penson, and K. \.{Z}yczkowski,
+\emph{Densities of the Raney distributions}, arXiv:1211.7259.
+\end{thebibliography}
+\end{document}
+
