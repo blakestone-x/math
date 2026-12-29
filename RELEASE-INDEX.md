@@ -474,6 +474,11 @@
 **[Actual Lean complex Tutte spectral and local graph-state verification](Graph-Theory/Miyazaki-Pohoata-Zheng-Tutte-Random-Cluster-Exact-Complex-Spectra-20261229/Lean-Actual-Complex-Spectral-Core/README.md)** · 13-module core plus eigenbasis supplement, 146 declarations and 292 standard-or-fewer axiom reports in two clean pinned builds each. Literal path/cycle connected-component counts, local rank sums, all-complex allowed lox word and invertible scalar readout, projective eigenbasis/contraction and finite decoding. Global graph gluing, analytic neighborhoods and asymptotic growth inference remain prose.
 
 
+**[Exact weak-tail Gaussian universality criterion for rectangular spin-glass norms](Probability/Chen-Sen-Random-Rectangular-Norms-Sharp-Weak-Tail-Universality-20261229/README.md)** · Replaces Chen–Sen finite fourth moment by sharp iff t^(2/a)P(|X|>t)→0 for all strict r,s>2, a=3/2−1/r−1/s. At a≥1 finite variance alone; subunit sharp necessity by conditioning and sufficiency sparse tail. Dual hard cold audits; Gaussian constant source and classical tools credited. No r=2/s=2 or almost-sure claim here.
+
+**[Critical-tail Poisson–spin-glass coexistence](Probability/Chen-Sen-Random-Rectangular-Norms-Critical-Poisson-Spin-Glass-Limit-20261229/README.md)** · At a<1 and t^(2/a)P(|X|>t)→c∈(0,∞), normalized expected norm and law converge to (C_G^q+S)^(1/q), q=1/(a−1/2), with explicit positive stable Laplace exponent. Exact ℓ_q bulk/spike decoupling, concentration and sparse tails; prior symmetric Lévy comparison credited. Dual hard audits. No oscillatory or boundary claim.
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 ## December 28 — Monotone-circuit equivalence, heterogeneous random geometry and temporal trees

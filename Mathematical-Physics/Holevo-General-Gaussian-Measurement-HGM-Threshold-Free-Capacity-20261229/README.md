@@ -21,3 +21,6 @@ Related verified packet: [noiseless commuting quadrature entropy infimum and iso
 
 
 Follow-up: [threshold-free accessible information for arbitrary Gaussian displacement ensembles, including singular modulation](../Holevo-General-Gaussian-Ensemble-Threshold-Free-Accessible-Information-20261229/README.md). Exact Gaussian optimal single-copy POVM via purification duality.
+
+
+[Optics-reader guide and known noisy-homodyne one-bit normalization check](Optics-Worked-Example.md): fixed-receiver coherent versus optimized squeezed seed, exact prior formulas, not a device validation or new theorem.

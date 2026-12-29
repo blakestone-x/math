@@ -1,6 +1,9 @@
 # One hundred and seventy-six research programs worth reading first
 
 
+**[Complete sharp expected-norm universality threshold and critical crossover](Probability/Chen-Sen-Random-Rectangular-Norms-Sharp-Weak-Tail-Universality-20261229/README.md)** · Exact weak-tail iff replacing fourth moment; [critical power-law mixture](Probability/Chen-Sen-Random-Rectangular-Norms-Critical-Poisson-Spin-Glass-Limit-20261229/README.md) combines known Gaussian spin-glass norm with positive-stable spike contribution in distribution and mean. Strong two-paper family with dual internal cold checks, prior credited. No spectral boundary claim.
+
+
 **[Threshold-free Gaussian ensemble accessible information and optimal Gaussian measurement](Mathematical-Physics/Holevo-General-Gaussian-Ensemble-Threshold-Free-Accessible-Information-20261229/README.md)** · Complete dual of the preceding HGM result, including singular modulation and pure average modes. A Gaussian POVM attains the exact finite-dimensional covariance optimization over all competing measurements. [Five-page proof](Mathematical-Physics/Holevo-General-Gaussian-Ensemble-Threshold-Free-Accessible-Information-20261229/manuscript.pdf), dual hard audits; recent Dec2026 source explicitly identifies the rank-deficient modulation obstacle. Not a quantum-output channel or experimental claim.
 
 
