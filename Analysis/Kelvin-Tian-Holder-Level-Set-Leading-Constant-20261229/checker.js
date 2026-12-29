@@ -1,0 +1,12 @@
+const abs=x=>x<0n?-x:x;
+function min(a,b){return a<b?a:b;}function max(a,b){return a>b?a:b;}
+let gapChecks=0,equality=0,defects=0,concavity=0;
+for(let [num,den] of [[1,2],[1,3],[1,5],[1,9],[2,7],[3,11],[1,31]]){let P=BigInt(num),D=BigInt(den),depth=5,S=(2n*D)**BigInt(depth+1)*6n;let cells=[[0n,S]],gaps=[];for(let j=0;j<depth;j++){let next=[];for(let [a,b] of cells){let l=(b-a)*(D-P)/(2n*D);gaps.push([a+l,b-l]);next.push([a,a+l],[b-l,b]);}cells=next;}
+let points=[0n,S,...cells.flat()];for(let [a,b] of gaps)for(let k=1n;k<6n;k++)points.push(a+(b-a)*k/6n);for(let [a,b] of cells){let l=(b-a)*(D-P)/(2n*D);gaps.push([a+l,b-l]);}points=[...new Set(points.map(String))].map(BigInt).sort((a,b)=>a<b?-1:a>b?1:0);
+for(let i=0;i<points.length;i++)for(let j=i+1;j<points.length;j++){let a=points[i],b=points[j],r=b-a;let m=0n;for(let [u,v] of gaps)m=max(m,max(0n,min(b,v)-max(a,u)));if(m*(D+2n*P)<P*r)throw Error('gap');gapChecks++;}
+let rhoNumer=D-P,rhoDen=2n*D;let L=S*rhoNumer*rhoNumer/(rhoDen*rhoDen),qright=S*rhoNumer/rhoDen,qleft=qright-L,g=P*L/D;let a=qleft-g,b=qright+g,m=0n;for(let [u,v] of gaps)m=max(m,max(0n,min(b,v)-max(a,u)));if(m!==g||m*(D+2n*P)!==P*(b-a))throw Error('equality');equality++;}
+/* A+B√2 with integer-scaled coefficients for T_{1/2} at common dyadic grid. */
+function evalT(x,N){let grid=1n<<BigInt(N),scale=1n<<BigInt(N+Math.ceil(N/2)),a=0n,b=0n;for(let j=0;j<N;j++){let v=(x*(1n<<BigInt(j)))%grid,t=min(v,grid-v);if(j%2===0)a+=scale*t/(grid*(1n<<BigInt(j/2)));else b+=scale*t/(grid*(1n<<BigInt((j+1)/2)));}return [a,b,scale];}
+for(let n=0;n<=11;n++){let N=n+1,grid=1n<<BigInt(N);for(let j=0n;j<(1n<<BigInt(n));j++){let a=2n*j,b=a+2n,m=a+1n,A=evalT(a,N),B=evalT(b,N),M=evalT(m,N);let v=[2n*M[0]-A[0]-B[0],2n*M[1]-A[1]-B[1]],expect=n%2===0?[A[2]/(1n<<BigInt(n/2)),0n]:[0n,A[2]/(1n<<BigInt((n+1)/2))];if(v[0]!==expect[0]||v[1]!==expect[1])throw Error('Takagi defect');defects++;
+let d=x=>min(x,grid-x),x=d(a),y=d(b),z=d(m);if(2n*z<x+y)throw Error('distance concavity');/* square root midpoint: 4z >=x+y+2sqrt(xy) */if((4n*z-x-y)**2n<4n*x*y)throw Error('sqrt');concavity++;}}
+let parameters=0;for(let hden=2;hden<=8;hden++)for(let n=100000;n<=100100;n++){let q=BigInt(n),C=BigInt(64*hden),E=16n,a=(q+C*E)**BigInt(hden),b=q**BigInt(2*hden),pn=2n*a,pd=b-4n*a;if(pd<=pn)throw Error('small p');if(pn*b!==2n*a*(pd+2n*pn))throw Error('p relation');parameters++;}console.log({gapChecks,equality,defects,concavity,parameters});
