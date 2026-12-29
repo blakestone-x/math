@@ -1,0 +1,8 @@
+# Verification — December 29, 2026
+
+- Independent flagship analytic audit PASS: established local simplex-cone bound as direct prior Werner–Wotzlaw Adv. Geom. 2011 Lemma 3.2, Kalai–Marcus credit; verified global bad incidence, counts, normalized moment consequences.
+- Independent near-term analytic audit PASS: checked all original counts, noted trivial r=1, proposed stronger lower bound from fixed retained rays and opposite orientations.
+- Independent referee analytic audit PASS: sharpened orientation criterion and explicit threshold from Bernoulli inequality, strict even at threshold; no optimality.
+- Revised saved exact checker actually run on 1,326 product/pyramid fixtures and 18,122 face-dimension comparisons; 3,419 strict sufficient existence checks and 2,900 explicit sharpened threshold checks passed. Supplementary exact diagnostics, not proof. The original weaker checker had 3,322 strict sufficient existence checks.
+- Source: https://arxiv.org/html/2609.00397v1 Question 1.2, Theorem A (simple only); https://arxiv.org/pdf/0710.3726 Lemma 3.2, DOI 10.1515/advgeom.2011.015. Pineda-Villavicencio–Ugon–Yost arXiv:1703.10702 and Pineda-Villavicencio–Wang–Yost arXiv:2405.16838 concern total excess/structure and not this relative degree extraction.
+- Rolling 2026-09-30–2026-12-29 search of primary work/registries plus older alternative terminology located no exact matching criterion. Actual recent canonical main paths inspected (650064ea95a711b9bcef65cfade0231999db2f9c at initial check). No absolute priority, Lean, or external review claim. PDF compiled twice and pages checked.
