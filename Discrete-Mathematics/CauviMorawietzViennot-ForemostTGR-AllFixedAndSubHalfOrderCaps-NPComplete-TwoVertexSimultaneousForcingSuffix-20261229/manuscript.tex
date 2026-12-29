@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=.9in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Foremost temporal graph realization with label caps arbitrarily close to half the order}
+\author{Blake Stone}
+\date{December 29, 2026}
+\begin{document}
+\renewcommand{\labelitemi}{$\bullet$}
+\maketitle
+\begin{abstract}
+Cauvi, Morawietz and Viennot proved that strict foremost temporal graph realization is NP-hard with one label per edge, but polynomial-time solvable with up to $n$ labels per edge. They ask how high the threshold is. We extend their hardness to every fixed positive integer cap, every fixed rational fraction below $n/2$, and every cap $\lfloor n/2-n^\delta\rfloor$ for fixed rational $0<\delta<1$. The reduction adds two vertices per forced extra label, simultaneously forcing that label on all distinguished variable edges. Hardness holds for fully finite arrival matrices with maximum time linear in the order. The exact half-order cap remains open by this argument.
+\end{abstract}
+
+\section{The problem and result}
+An undirected temporal graph assigns a set of positive integer times to each unordered vertex pair; an empty set means no edge. A strict temporal path uses strictly increasing times. Write $D_{uv}$ for the earliest arrival from $u$ to $v$, with $D_{uu}=0$ and $D_{uv}=\infty$ when unreachable. Given the entire ordered matrix $D$ on $n$ vertices, the strict \emph{Foremost-path TGR} problem asks for a temporal graph having exactly this earliest arrival matrix. We allow an arbitrary underlying graph and do not prescribe periodicity. A cap $K$ requires at most $K$ distinct labels per edge.
+
+Cauvi--Morawietz--Viennot \cite[Theorem 3.10 and Section 6]{CMV} prove NP-hardness at cap one and ask what caps permit polynomial-time algorithms, specifically $n/2$. Their algorithm uses at most $n$ labels per edge. Their Proposition 2 in the full preprint also gives an $\Omega(n)$ worst-case necessary cap, building on \cite[Theorem 4]{EMM}.
+
+\begin{theorem}\label{main}
+Strict Foremost-path TGR is NP-complete for each of the following cap rules:
+\begin{enumerate}
+\item any fixed integer $K\ge1$;
+\item $K=\lfloor cn\rfloor$ for any fixed rational $0<c<1/2$;
+\item $K=\lfloor n/2-n^\delta\rfloor$ for any fixed rational $0<\delta<1$.
+\end{enumerate}
+A rule may be truncated to at least one for small $n$. All three statements hold even if every off-diagonal matrix entry is finite, positive and at most $O(n)$.
+\end{theorem}
+The proof establishes a more general transfer: for a polynomial-time computable positive integer rule $K(N)$, if for every input size $m$ one can find in polynomial time an order $N\ge m$ satisfying
+\[
+N-2(K(N)-1)\ge m,
+\tag{1}\label{padding}
+\]
+then the corresponding capped realization problem is NP-complete. Here the chosen $N$ must be polynomial in $m$. We give the details below.
+
+\section{The source SAT construction}
+We first reproduce the part of the reduction of \cite[Theorem 6, full preprint]{CMV} needed for the extension. Let a CNF formula have variable set $X$ and clause set $C$, with no clause containing both signs of a variable. This restriction preserves NP-hardness. Write $L=\{x,\bar x:x\in X\}$ for distinct literal vertices and use old vertex set
+\[
+ V_0=L\sqcup C\sqcup\{T,B\},\qquad m=|V_0|.
+\]
+Let $D^0$ have zero diagonal and all unspecified off-diagonal entries four, with the following exceptions:
+\begin{itemize}
+\item $D^0_{c,T}=3$ for all clauses $c$;
+\item for every literal $\ell$ occurring in $c$, $D^0_{c,\ell}=D^0_{\ell,c}=D^0_{\bar\ell,c}=2$;
+\item $D^0_{x,\bar x}=D^0_{\bar x,x}=1$ for each variable;
+\item $D^0_{\ell,T}=D^0_{T,\ell}=D^0_{\ell,B}=D^0_{B,\ell}=2$ for all literals;
+\item $D^0_{\ell,q}=D^0_{q,\ell}=2$ for literals of distinct variables;
+\item $D^0_{T,B}=D^0_{B,T}=1$.
+\end{itemize}
+In the source's matrix description the reverse entry $D^0_{B,T}$ is omitted, although the proof gives the undirected edge $TB$ time one. We explicitly use the symmetric value one required by that proof.
+
+If the formula is satisfiable, a realization using exactly one label per unordered pair is as follows:
+\begin{enumerate}
+\item At time one, include complementary literal pairs and the edge $TB$.
+\item At time two, join all literals of distinct variables, every clause to its occurring literals, and $T$ to the false and $B$ to the true literal of each variable.
+\item At time three, join $T$ to the true literal of each variable.
+\item Give every remaining pair time four.
+\end{enumerate}
+Time one is a matching, so each source can traverse at most its one matching edge before time two. At time two a clause reaches exactly its occurring literals; those literals and their complements can reach the clause. Literals of different variables reach one another, and both literals of each variable reach both $T,B$ at time two, using the time-one pair if necessary. Conversely $T,B$ reach all literals then. No two distinct clauses can reach each other by time two, and neither $T$ nor $B$ can yet reach a clause (nor vice versa). At time three each clause reaches $T$ through a true literal. Other sources have already reached all literals and $T,B$, so no inappropriate new arrival is created by the time-three edges. No time-three edge touches a clause. At time four every still-unreached ordered pair has a direct edge (an earlier direct edge would already allow mutual reachability). Thus the arrival matrix is $D^0$.
+
+The converse uses only this restricted cap condition:
+\[
+ \text{Each edge between }T\text{ and a literal has at most one label }\le3.
+ \tag{2}\label{restricted}
+\]
+Other edges may have arbitrarily many labels. Indeed, in any realization of $D^0$, a path from $x$ to $T$ arriving at time two must be direct at time two or pass through $\bar x$ via time one followed by time two. Hence at least one of $Tx,T\bar x$ carries two. For each clause $c$, the arrival at $T$ at time three cannot use a direct edge $cT$, since $D^0_{T,c}=4$. No time-one edge can touch $c$, so its realizing path has exactly two edges, $c\ell$ at time two and $\ell T$ at time three. The row $D^0_c$ forces $\ell$ to be an occurring literal. Condition (2) implies the two signs of any variable cannot both have their $T$-edges carrying three, because one of them carries two. Assign every literal whose $T$-edge carries three to be true, extending arbitrarily on variables with neither such literal. Every clause is satisfied. This reproduces the source hardness mechanism in the form needed below.
+
+\section{Simultaneous forcing by two vertices}
+Fix $K\ge1$ and add new vertices $a_j,b_j$ for $1\le j\le K-1$. Optionally add isolated padding vertices. The full order is
+\[
+ N=m+2(K-1)+r,\qquad r\ge0.
+\]
+Define a suffix of appearances, independent of the assignment, at times $t_j=4+3j$:
+\begin{align*}
+ t_j-1:&\quad a_jT,\quad b_j\ell\quad(\ell\in L),\\
+ t_j:&\quad T\ell\quad(\ell\in L).
+\end{align*}
+There are no other appearances in the suffix. Each new vertex $a_j$ or $b_j$ has appearances only at its own time $t_j-1$.
+
+Define a matrix $D$ as follows. Its old-old submatrix is $D^0$. For all entries involving a new vertex, calculate earliest arrivals in the displayed suffix, initializing each old start at time four as already present at every old vertex, and each new start as present only at itself. At each time propagate the pre-existing sets simultaneously along that time's edges; record the first arrival at each vertex. Thus the matrix is computable directly from the formula, $K$ and the padding; no satisfying assignment or realization is needed.
+
+If the formula is satisfiable, the simple realization of $D^0$ through time four, followed by the suffix, realizes $D$. The initial condition of the suffix computation holds because all old pairs are reachable by time four. Each $T\ell$ edge has one old appearance and $K-1$ suffix appearances. Every other edge has at most one appearance. This proves completeness.
+
+Conversely suppose there is a realization of $D$ under cap $K$. All off-diagonal entries touching a new vertex exceed four (or are infinite). Thus no time-edge touching a new vertex may appear at time at most four, and the restriction to old vertices and those four times realizes $D^0$.
+
+Fix $j$. The suffix calculation gives
+\[
+ \{z:D_{a_j,z}<t_j\}=\{a_j,T\},\qquad
+ D_{a_j,\ell}=t_j,\quad D_{b_j,\ell}=t_j-1\quad(\ell\in L),
+ \qquad D_{b_j,a_j}=\infty .
+\]
+The last equality holds because the sole appearance at $a_j$ is at $t_j-1$, and no path from $b_j$ leaves its start strictly before that instant. Consider any strict path realizing $D_{a_j,\ell}=t_j$. Its final predecessor is either $a_j$ or $T$, the only vertices it can reach strictly before $t_j$. The former is impossible: an edge $a_j\ell$ at time $t_j$ allows $b_j$ to reach $a_j$ at time $t_j$ via its earlier arrival at $\ell$. The latter earlier path cannot already contain $a_j$, since $D_{b_j,a_j}>t_j$. Therefore $T\ell$ must carry $t_j$.
+It follows that \emph{every} $T\ell$ edge has all $K-1$ specified late labels. The cap leaves at most one early label on each such edge. By (2), the formula is satisfiable. No assumptions on other edges of the realization have been used.
+
+\paragraph{Making every entry finite.}
+Let $U=\max(4,t_{K-1})+1$, with the maximum interpreted as four for $K=1$. Replace each infinite off-diagonal matrix entry by $U$. In the forward realization put an edge at $U$ on each pair for which at least one direction was unreachable. No such pair had an earlier edge, because an edge alone ensures reachability in both directions. Thus no cap is violated. Every infinite arrival becomes exactly $U$ and other arrivals are unaffected. The reverse argument used only $D_{b_j,a_j}>t_j$ and new-vertex arrival times exceeding four, which remain true. This also handles the padded isolates.
+
+\section{Choosing the cap and complexity}
+For fixed $K$, take $N=m+2(K-1)$. For a fixed rational $0<c<1/2$, choose an integer $N=O_c(m+1)$ sufficiently large that
+\[
+ (1-2c)N+2\ge m,\qquad K=\lfloor cN\rfloor\ge1.
+\]
+Then $r=N-m-2(K-1)\ge0$ is an integer; use exactly this many padding vertices. For fixed rational $\delta\in(0,1)$ choose $N$ polynomial in $m$ with $2N^\delta+2\ge m$ and $K=\lfloor N/2-N^\delta\rfloor\ge1$. Again $r\ge0$ by the floor bound. The floor of the expression can be computed exactly by rational-integer power comparisons for fixed rational $\delta$. More generally, (1) is precisely the condition enabling the same padding construction. In each case the reduction size and runtime are polynomial in $m$, and the maximum finite matrix entry is at most $U=O(K+1)=O(N)$.
+
+For completeness, verification is in NP. From any realizing graph retain only the union of one foremost path per finite off-diagonal matrix entry. The paths are simple, so at most $N^2(N-1)$ time-edges remain, with all labels at most the maximum finite matrix entry. Removing others cannot generate earlier paths or increase caps, and the chosen paths witness all prescribed finite arrivals. The list of labels has polynomial binary encoding length. Sort times and propagate reachability simultaneously per time to verify the matrix and cap in polynomial time. This concludes the proof.
+
+\paragraph{Scope and verification.}
+The exact half-order cap $\lfloor N/2\rfloor$ is not settled here. Nor do we claim any corresponding theorem for non-strict, periodic, fastest or shortest path realizations. The finite SAT construction and cap-one hardness are due to \cite{CMV}; the added contribution is the simultaneous forcing suffix and the subsequent exact cap transfer. The accompanying independent checker verifies 696 constructed satisfiable configurations, their arrival matrices, forcing conditions, and finite completion. These computations are sanity checks rather than a replacement for the proof. This work was developed with AI assistance and has undergone independent internal mathematical checking, not external peer review. Priority remains provisional.
+\begin{thebibliography}{9}
+\bibitem{CMV} J.~Cauvi, N.~Morawietz and L.~Viennot, \emph{Foremost, Fastest, Shortest: Temporal Graph Realization under Various Path Metrics}, arXiv:2510.01702v1 (2025), Theorem 6 and Section 6; STACS 2026, DOI \href{https://doi.org/10.4230/LIPIcs.STACS.2026.24}{10.4230/LIPIcs.STACS.2026.24}, Theorem 3.10 and Section 6.
+\bibitem{EMM} T.~Erlebach, O.~Michail and N.~Morawietz, \emph{Recognizing and Realizing Temporal Reachability Graphs}, ESA 2025, arXiv:2503.15771, Theorem 4.
+\end{thebibliography}
+\end{document}
