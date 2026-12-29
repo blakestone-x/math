@@ -1,0 +1,12 @@
+
+let totals={graphs:0,regular:0,transitive:0,ehf:0,cyclePower:0,dihedral:0};
+function conn(A,mask){if(!mask)return true;let root=mask&-mask,seen=root,q=root;while(q){let v=q&-q;q^=v;let i=31-Math.clz32(v);let d=A[i]&mask&~seen;seen|=d;q|=d}return seen===mask}
+function pop(x){let c=0;for(;x;x&=x-1)c++;return c}
+function evenHole(A){let n=A.length;for(let m=1;m<(1<<n);m++){let k=pop(m);if(k<4||k%2)continue;if(A.every((a,i)=>!((m>>i)&1)||pop(a&m)===2)&&conn(A,m))return true}return false}
+function vt(A){let n=A.length;for(let t=1;t<n;t++){let p=[t], found=false;function dfs(mask){let i=p.length;if(i===n){found=true;return}for(let j=0;j<n&&!found;j++){if(mask>>j&1)continue;let ok=true;for(let k=0;k<i;k++)if((A[i]>>k&1)!==(A[j]>>p[k]&1)){ok=false;break}if(ok){p.push(j);dfs(mask|1<<j);p.pop()}}}dfs(1<<t);if(!found)return false}return true}
+function check(A){let n=A.length, cls=[], idx=[];for(let i=0;i<n;i++){let h=A[i]|1<<i;let k=cls.indexOf(h);if(k<0){k=cls.length;cls.push(h)}idx[i]=k}if(cls.length===1)return true;if(cls.length<5||cls.length%2===0)return false;for(let i=0;i<n;i++){let nei=new Set();for(let j=0;j<n;j++)if((A[i]>>j&1)&&idx[i]!==idx[j])nei.add(idx[j]);if(nei.size!==2)return false}return true}
+for(let n=1;n<=6;n++){let ed=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)ed.push([i,j]);for(let m=0;m<(1<<ed.length);m++){totals.graphs++;let A=Array(n).fill(0);ed.forEach(([i,j],k)=>{if(m>>k&1){A[i]|=1<<j;A[j]|=1<<i}});if(!A.every(a=>pop(a)===pop(A[0])))continue;totals.regular++;if(!conn(A,(1<<n)-1)||!vt(A))continue;totals.transitive++;if(evenHole(A))continue;totals.ehf++;if(!check(A))throw Error('graph fail')}}
+for(let n=6;n<=200;n++)for(let s=2;2*s+2<=n;s++){let r=Math.ceil(n/(2*s)),rem=n-r*s;let gaps=[];for(let i=0;i<r;i++){let x=Math.min(s,rem-(r-i-1));gaps.push(s,x);rem-=x}if(rem!==0||gaps.some(x=>x<1||x>s))throw Error('gap fail');let v=[0];for(let i=0;i<gaps.length-1;i++)v.push(v.at(-1)+gaps[i]);for(let i=0;i<v.length;i++)for(let j=i+1;j<v.length;j++){let d=v[j]-v[i];let adj=Math.min(d,n-d)<=s,cycle=j===i+1||i===0&&j===v.length-1;if(adj!==cycle)throw Error('hole fail')}totals.cyclePower++}
+for(let n=5;n<=31;n+=2){let acts=[];for(let a=0;a<n;a++)for(let b of [1,-1])acts.push([a,b]);for(let [a,b] of acts)for(let [c,d] of acts){let delta=((b*(c-a))%n+n)%n;let weight=delta===0?1:[1,n-1].includes(delta)?2:0;let distance=((c-a)%n+n)%n;let expected=distance===0?1:[1,n-1].includes(distance)?2:0;if(weight!==expected)throw Error('dihedral kernel');totals.dihedral++}}
+console.log(JSON.stringify(totals));
+
