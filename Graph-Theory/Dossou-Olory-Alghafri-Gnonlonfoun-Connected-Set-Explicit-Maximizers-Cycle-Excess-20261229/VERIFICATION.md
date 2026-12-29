@@ -1,0 +1,7 @@
+# Internal audit and priority — 2026-12-29
+
+Two independent hard audits of both budget maxima reconstructed strict leaf concentration, core degree and many independent isolated-selected events, explicit n≥16d+160 universal vertex forcing, residual d-edge connected-subset injection and equality, unoriented simple paths/cycles correspondence, extra paths in cyclic component and strict star replacement, exact triangular budget formula and all classifications. Two independent hard audits of greedy companion verified monotone value per triangular budget, strict forcing for s≥3 and all small remainder ties. Earlier invalid adjacent compression was rejected by exact C4-to-paw counterexample; not used.
+
+Source arXiv:2612.02504v1 §5.3(1), prior d=2,3 and cactus cases. Prior He WRS-P003529-v1 (Dec 5) already solves generic min/max and all attainment via bounded kernel enumeration, explicitly credited, as is fixed-core mechanism. Distinct result here is structural closed formula and linear threshold in stated regime only. Source supplementary scripts obtainable from authors, no ancillary public repository identified; no outreach. Priority remains provisional. Five pages, two clean TeX passes and visual check. Exact source and PDF SHA256:
+9c4a178afb441f199354045fc954cfdd40759da1cb940e5f4fe5c2fa34e1f66c  manuscript.tex
+5ac2fb583371da092e800c6354eade098a5171ff4737be68a6c4563fcea0af7d  manuscript.pdf

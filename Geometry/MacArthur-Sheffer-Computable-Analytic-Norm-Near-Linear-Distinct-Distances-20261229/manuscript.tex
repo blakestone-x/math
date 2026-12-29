@@ -1,0 +1,166 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\title{An effective construction of an analytic norm\\with near-linear distinct distances}
+\author{Blake Stone\\\small Independent research, with substantial OpenAI AI assistance}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Alon, Buci\'c and Sauermann proved that Baire-typical norms have $(1-o(1))n$ distinct distances among every $n$ points. MacArthur and Sheffer subsequently asked for a specific strictly convex norm with this behavior. We give a deterministic, terminating approximation procedure defining a single computable planar norm, real analytic away from the origin and strongly convex, with minimum distinct-distance count at least $n-O(n^{3/4})$. We extract an explicit threshold from the existing combinatorial proof, establish density of the requisite avoidance conditions by finite-dimensional analytic transversality, and implement nested-ball selection by real quantifier elimination. This is constructive in the sense of computable uniform approximation, not a finite closed-form expression or an efficient algorithm.
+\end{abstract}
+
+\section{Statement}
+For a norm $N$ on $\mathbb R^2$ write
+\[
+ d_N(n)=\min_{|P|=n}\big|\{N(x-y):x,y\in P,\ x\ne y\}\big|.
+\]
+Alon, Buci\'c and Sauermann (ABS)~\cite[Theorem 1.3]{abs} prove $d_N(n)=(1-o(1))n$ for all norms except a meagre set in the Hausdorff topology of unit balls. In Section 8 of the current version, ABS also explicitly record the generic bound $n-O(dn^{3/4})$ and ask for an explicit norm, suggesting efficient computation over the reals as a natural meaning of explicitness. This establishes existence but does not select a particular norm. MacArthur and Sheffer~\cite[Section 1, first open-problem bullet]{ms} ask for a specific strictly convex norm with near-linear distinct distances. We answer the latter question under the weaker, computability-based meaning of explicitness: a specified terminating uniform approximation algorithm. We do not prove the efficient evaluation asked for by ABS, or give a finite elementary formula.
+
+\begin{theorem}
+There is a specifically algorithm-defined planar norm $N_*$, computable uniformly on the Euclidean unit circle, real analytic on $\mathbb R^2\setminus\{0\}$, and strongly convex, such that for all sufficiently large $n$,
+\[
+ n-2(3{,}200{,}000)^{1/4}n^{3/4}\le d_{N_*}(n)\le n-1.
+\]
+Its squared norm has uniformly positive definite Hessian away from the origin, and its unit curve has strictly positive curvature. The construction may start arbitrarily analytically close to the Euclidean norm in the annulus topology specified below. In that analytic neighborhood the near-linear distance property is also residual.
+\end{theorem}
+The proof relies on the exact rational-function relation obstruction in ABS~\cite[Lemmas 4.2 and 5.2]{abs}, and extracts a loose explicit threshold from their existing argument. The new steps are analytic perturbation with full-rank evaluations and a deterministic approximation algorithm. Standard finite-dimensional Sard's theorem, the Baire theorem, and real closed field quantifier elimination are essential credited tools.
+
+\section{A quantitative threshold from ABS}
+Fix an integer dimension $d\ge2$ and $0<\mu<1$. We use the sufficient threshold
+\begin{equation}
+ n_0(d,\mu)=\left\lceil 100000d^5\mu^{-4}\right\rceil.       \label{threshold}
+\end{equation}
+This is obtained directly from the requirements in ABS's proof of Lemma 4.2, rather than a new bound. In their notation $m=\lceil(1-\mu)n\rceil$, the greedy quotient process yields $r\le\mu n/(3d)$. Their Claim 2, in the case with too few quotient representatives, uses
+\[
+ n-1\ge (2\mu/3)n+\lceil(1-\mu)n\rceil+1 ,
+\]
+which follows from $n\ge9/\mu$. Thus the number $h=|H_r|$ of remaining representatives satisfies $h>\mu n/(3d)$. Their subsequent absorption of the error term uses
+\[
+ n(3d/\mu)\le (3d/\mu)^2 h\le (\mu/(48d))h^2,
+\]
+which holds for $h\ge432 d^3/\mu^3$. Finally the contradiction in that proof compares
+\[
+ \frac{\mu h^2}{48d^2}\le e(G)\le \frac12h\log_2h.
+\]
+Our threshold gives $h\ge16$ and $\sqrt h>24d^2/\mu$; since $\log_2h\le\sqrt h$ for $h\ge16$, this is impossible. All these requirements, including $n_0>1/\mu$, follow from~\eqref{threshold}.
+
+We now fix $d=2$, an integer $j\ge2$, and $\mu=1/j$. Put
+\[
+ n_j=3{,}200{,}000j^4,\qquad
+ b=\lfloor(1-1/j)n\rfloor,\quad m=\lceil(1-1/j)n\rceil.
+\]
+Suppose $n\ge n_j$ distinct points determine at most $b$ distances in a norm $N$. They cannot be collinear because a collinear configuration determines at least $n-1>b$ distances. Choose a signed $N$-unit vector for each distinct real line direction of all pair differences, at most $\binom n2$ vectors. Let $\xi_1,\ldots,\xi_m$ be the distance values, with repeats if padding is needed; every pair difference is a multiple of one of these unit vectors over the field $\mathbb Q(\xi_1,\ldots,\xi_m)$.
+
+By ABS's Lemma 4.2, explicitly used in their Lemma 5.2, some $\ell$ of these unit vectors $w_1,\ldots,w_\ell$ generate over that field at least $r=2\ell+m+1$ selected direction vectors $u_1,\ldots,u_r$. Thus there is an $r\times\ell$ matrix $B$ of rational functions in $m$ variables with rational coefficients such that
+\begin{equation}
+ u_a=\sum_i B_{ai}(\xi)w_i,\qquad N(u_a)=1,\quad 1\le a\le r.       \label{relation}
+\end{equation}
+All evaluations are defined, all $u_a$ are nonzero, and their real line directions are pairwise distinct. The generators can be included among these vectors. The rational-function description holds even if the $\xi_i$ are algebraically dependent: each element of the generated field is represented by a rational expression with denominator nonzero at the actual values. For fixed $n,j$, only finitely many $\ell$ are possible since $r\le\binom n2$, and only countably many matrices $B$ occur. We use this necessary obstruction, not its converse.
+
+\section{A neighborhood of analytic norms}
+Let $\mathcal A=\{z\in\mathbb C:1/2\le |z|\le2\}$. The real vector space of functions $h$ continuous on $\mathcal A$, holomorphic in its interior, and real on the unit circle is a Banach space for $\|h\|_{\mathcal A}=\sup_{\mathcal A}|h|$. Work in the closed initial ball
+\[
+ \|h-1\|_{\mathcal A}\le\varepsilon_0,\qquad\varepsilon_0=1/1000 .
+\]
+For $v=(v_1,v_2)\ne0$ set
+\[
+ z(v)=\frac{(v_1+iv_2)^2}{|v|_2^2},\qquad N_h(v)=|v|_2\sqrt{h(z(v))},
+ \qquad N_h(0)=0 .
+\]
+This is well-defined, symmetric, positive homogeneous, positive away from zero, and analytic there. Distinct real line directions correspond to distinct $z(v)$ on the unit circle.
+
+To verify strong convexity, write $v=r(\cos\theta,\sin\theta)$ and $g(\theta)=\sqrt{h(e^{2i\theta})}$. On the real circle $h$ lies between $1-\varepsilon_0$ and $1+\varepsilon_0$. Cauchy estimates on complex disks of radius $1/4$ about unit-circle points give $|h'|\le4\varepsilon_0$ and $|h''|\le32\varepsilon_0$. The first and second angular derivatives of $h(e^{2i\theta})$ are therefore bounded by $8\varepsilon_0$ and $144\varepsilon_0$, respectively. Hence
+\[
+ |g''|\le\frac{144\varepsilon_0}{2\sqrt{1-\varepsilon_0}}+
+ \frac{(8\varepsilon_0)^2}{4(1-\varepsilon_0)^{3/2}}<0.08,\qquad
+ g+g''>0.9.
+\]
+In the orthonormal radial and tangential frame the Hessian of $N_h=rg(\theta)$ is $\operatorname{diag}(0,(g+g'')/r)$, by differentiating its gradient $g e_r+g'e_\theta$. The function is convex along any segment avoiding the origin; along a line through the origin it is a positive multiple of absolute value. It follows that $N_h$ is a norm. Moreover
+\[
+ D^2(N_h^2)=2\nabla N_h\nabla N_h^\top+2N_hD^2N_h
+\]
+is positive definite away from zero: the radial component of $\nabla N_h$ is $g>0$, and the tangential second term is strictly positive. Its entries depend continuously only on angle, so the lower definiteness bound is uniform. In particular its unit curve, a regular level set, has positive curvature. All this remains true in the closed initial ball.
+
+\section{Analytic local avoidance}
+Fix $j,n$ as in Section 2, and any $h_0$ in the open initial annulus ball. Let $M=\binom n2$, $D=2M+1$. For a real parameter vector $p\in\mathbb R^D$, perturb by
+\begin{equation}
+ h_p(z)=h_0(z)+p_0+
+ \sum_{s=1}^M\left[p_s^c\frac{z^s+z^{-s}}{2}
+                 +p_s^s\frac{z^s-z^{-s}}{2i}\right].          \label{perturb}
+\end{equation}
+The perturbation is continuous in annulus sup norm and real on the circle; for sufficiently small $p$ it stays in the open initial ball.
+
+For any fixed relation matrix $B$ and integer $\ell$ from~\eqref{relation}, use free variables $(w_1,\ldots,w_\ell,\xi_1,\ldots,\xi_m)\in\mathbb R^{2\ell+m}$. On the open locus where all denominators are nonzero and computed vectors $u_a=\sum_iB_{ai}(\xi)w_i$ are nonzero with pairwise distinct line directions, impose the $r$ smooth real equations
+\begin{equation}
+ \Phi_a(p,w,\xi)=|u_a|_2^2 h_p(z(u_a))-1=0,\qquad 1\le a\le r.     \label{equations}
+\end{equation}
+The derivative in the $D$ coefficient variables is full row rank $r$. Indeed it is the evaluation matrix of the real trigonometric basis on the pairwise distinct $z(u_a)$, with its rows multiplied by the nonzero factors $|u_a|_2^2$. After complexification the basis contains $1,z,\ldots,z^{r-1}$, since $M\ge r-1$, and the corresponding Vandermonde matrix is invertible. Complexification does not change the rank of a real matrix.
+
+Thus~\eqref{equations} is a submersion, and its solution manifold, if nonempty, has dimension
+\[
+ D+2\ell+m-r=D-1.
+\]
+Its projection to coefficient space has Lebesgue measure zero by Sard's theorem (or by the countable manifold charts and their locally Lipschitz parameterizations). The domain is open in a finite-dimensional Euclidean space, so the charts can be taken countably, even though parameters are not uniformly bounded. Taking the countable union over all $B,\ell$ gives a null exceptional coefficient set. By Section 2, almost every sufficiently small coefficient perturbation therefore avoids \emph{all} $n$-point configurations with at most $b$ distinct distances.
+
+For $k\ge1$ denote by $\mathcal B_{j,n,k}$ the bad functions in our initial ball with a witness consisting of $n$ points in the closed Euclidean unit disk, first point zero, mutual separations at least $1/k$, and at most $b$ distinct $N_h$-distances. This set is relatively closed: the point domain is compact, and the condition of at most $b$ values is a finite union of closed coordinate-equality conditions on the vector of pair distances. Norm evaluations converge uniformly on bounded vectors when the angular functions converge uniformly. Thus limiting witnesses can be extracted by compactness. The local density just proved shows that the complement is relatively open dense in the open initial annulus ball. Intersecting all these countably many open dense complements gives a residual subset there by the Baire theorem.
+
+In particular for any initial center that is a Laurent polynomial with rational real trigonometric coefficients, there exist arbitrarily small such polynomial perturbations avoiding a prescribed $\mathcal B_{j,n,k}$: first use~\eqref{perturb} with real coefficients to find an avoiding perturbation, then approximate its coefficients rationally, preserving avoidance and the prescribed open neighborhood. This uses openness for the compact test, not a claim that a single rational perturbation avoids every possible $n$.
+
+\section{Effective nested-ball construction}
+We give an explicit terminating approximation algorithm. A candidate center is any Laurent polynomial
+\[
+ h(z)=a_0+\sum_{s=1}^{M'}
+       \left[a_s\frac{z^s+z^{-s}}2+b_s\frac{z^s-z^{-s}}{2i}\right],
+\]
+with rational real coefficients and finite degree. To specify the search order, enumerate $H=1,2,\ldots$; at level $H$ take degrees $0\le M'\le H$, radii $2^{-s}$ with $1\le s\le H$, and each coefficient in reduced form $u/v$ with $-H\le u\le H$, $1\le v\le H$. Order the finite level lexicographically by $(M',s,u_0,v_0,u_1,v_1,\ldots)$, using coefficient order $a_0,a_1,b_1,\ldots,a_{M'},b_{M'}$. Repetitions at later levels are allowed. This definite enumeration encounters every rational center and every radius of the form $2^{-s}$, which suffices. The following are decidable by real closed field quantifier elimination~\cite{tarski}, with no efficiency claim.
+
+\paragraph{Nesting test.}
+Given a previous center $h_{\rm old}$ and radius $\rho_{\rm old}$, test
+$\|h-h_{\rm old}\|_{\mathcal A}+\rho<\rho_{\rm old}$.
+Check $\rho<\rho_{\rm old}$ and impose
+\[
+ |h(z)-h_{\rm old}(z)|^2<(\rho_{\rm old}-\rho)^2
+ \quad\text{for every }1/4\le(\Re z)^2+(\Im z)^2\le4 .
+\]
+Laurent expressions have rational functions of the two real coordinates as real and imaginary parts. Denominators are powers of the strictly positive squared modulus and rational constants, so they can be cleared. Compactness turns the strict pointwise inequality into the strict sup inequality.
+
+\paragraph{Avoidance test.}
+For the current $\mathcal B_{j,n,k}$, require that for every normalized separated configuration and every assignment of its unordered pairs into $b$ classes, two pairs of one class have $N_h$-distances differing by strictly more than $4\rho$. The number of assignments and pair choices is finite. The graph of $N_h(v)$ is semialgebraic over the rationals, by its nonnegative square-root formula and the rational expression $z(v)$ for $v\ne0$, and by assigning zero at $v=0$. The test is consequently a real first-order sentence with rational coefficients.
+
+This suffices to exclude every function $\widetilde h$ in the candidate closed ball that lies in the initial ball, because
+\[
+ |N_{\widetilde h}(v)-N_h(v)|
+ \le |v|_2\frac{\rho}{\sqrt{\widetilde h(z(v))}+\sqrt{h(z(v))}}
+ \le \rho |v|_2.
+\]
+Each normalized pair difference has length at most two, so differences of two pair distances change by at most $4\rho$. Conversely when the center itself avoids the compact bad set, the minimum, over configurations and finitely many assignments, of the maximum absolute within-class distance difference is positive. The maximum is continuous for each pattern; if the compact witness domain is empty the test is vacuous. Thus for sufficiently small $\rho$ the robust test passes. Importantly no quantifier here ranges over arbitrary analytic functions: only finite algebraic witnesses and rational center evaluations are used.
+
+\paragraph{Algorithm.}
+Enumerate the eligible triples $(j,n,k)$, with $j\ge2,n\ge n_j,k\ge1$, by increasing sum and lexicographic order, and label them $1,2,\ldots$. Start from $h_0=1,\rho_0=1/1000$. At stage $i$ choose the first enumerated pair $h_i,\rho_i$ with $\rho_i\le2^{-i}$ passing both the nesting test against the previous ball and the avoidance test for triple $i$. Every stage terminates: Section 4 provides an arbitrarily small polynomial perturbation of the previous center avoiding the compact bad set, within the previous open ball; rational rounding preserves both properties. The positive strict nesting slack and positive avoidance margin allow a sufficiently small dyadic radius. Such a finite candidate must occur in the enumeration. All tests are decidable, so the resulting sequence depends on no oracle or selection of a noncomputable point.
+
+The nested closed balls have radii tending to zero. The centers converge uniformly on the annulus to $h_*$, with $\|h_*-h_i\|_{\mathcal A}\le2^{-i}$. The analytic Banach space is complete and all balls lie in the initial closed ball, so $h_*$ has the required holomorphy and symmetry, and $N_*=N_{h_*}$ is analytic and strongly convex. Also $h_*$ belongs to every selected closed ball, hence avoids every compact bad test. This gives a specific norm with an explicit uniform approximation error: evaluate the finite rational Laurent polynomial $h_i$ and its positive square root at a computable vector, using the bound
+\[
+ |N_*(v)-N_{h_i}(v)|\le2^{-i}|v|_2.
+\]
+At or near zero ordinary uniform norm bounds suffice. The proof works with arbitrarily small positive rational initial radius at most $1/1000$.
+
+\section{Distance guarantee and scope}
+Any configuration of finitely many distinct points can be translated to put its first point at zero and scaled into the Euclidean unit disk with some strictly positive minimum separation. Its distinct-distance count is unchanged. If $n\ge n_j$, the compact tests for all $k$ therefore imply
+\[
+ d_{N_*}(n)>\lfloor(1-1/j)n\rfloor,\qquad d_{N_*}(n)>(1-1/j)n.
+\]
+Taking $j=\lfloor(n/3{,}200{,}000)^{1/4}\rfloor$ for large $n$ proves the claimed quantitative lower bound. The upper bound $n-1$ follows by taking $n$ equally spaced collinear points, as for every norm. The resulting norm is necessarily nonellipsoidal: ellipsoidal norms are linearly equivalent to the Euclidean norm, which has the classical sublinear square-grid upper bound.
+
+A simpler effective construction without analyticity follows from the same compact bad tests and ABS's generic theorem: use rational finite maxima of Euclidean pullbacks as dense, semialgebraic centers in uniform norm topology, and include compact tests excluding unit-sphere segments. Their complement is dense by strict convexity of these pullbacks; all nesting and robust distance tests again use real quantifier elimination. The analytic construction strengthens this by keeping an explicit positive curvature margin at every stage and replacing the appeal to uniform-topology density by the local submersion proof.
+
+The source's first question therefore has a specific computable analytic example in the above sense. The result does not claim a finite elementary expression, an efficient algorithm, or that all analytic norms have this distance count. The quantitative combinatorial obstruction, generic existence, and generic $n-O(dn^{3/4})$ rate are ABS's results; their stronger efficient-explicit problem remains open here. Our construction modifies the genericity argument to an analytic perturbation using full-rank evaluations, followed by effective nested avoidance. Real quantifier elimination and Sard's theorem are classical ingredients.
+
+\begin{thebibliography}{9}
+\bibitem{ms} L. MacArthur and A. Sheffer, \emph{Distinct Distances under Well-behaved Norms}, arXiv:2611.29686v1, 22 November 2026.
+\bibitem{abs} N. Alon, M. Buci\'c and L. Sauermann, \emph{Unit and distinct distances in typical norms}, arXiv:2302.09058v2.
+\bibitem{tarski} A. Tarski, \emph{A Decision Method for Elementary Algebra and Geometry}, 2nd ed., University of California Press, 1951.
+\end{thebibliography}
+\end{document}

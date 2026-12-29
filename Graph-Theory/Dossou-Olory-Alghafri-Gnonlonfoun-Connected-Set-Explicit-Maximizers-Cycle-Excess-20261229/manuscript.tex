@@ -1,0 +1,172 @@
+\documentclass[11pt]{article}
+\usepackage[textwidth=6.5in,top=0.78in,bottom=0.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathcal N}
+\newcommand{\T}{T}
+\newcommand{\V}{V}
+\title{Maximum numbers of connected induced sets\newline with prescribed cycle or edge counts}
+\author{Fathom research collaboration\\\small Prepared for Blake Stone with AI assistance}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the maximum number of nonempty connected induced vertex sets and classify every maximizing graph of order $n\ge16d+160$, separately under the constraints of $n-1+d$ edges and exactly $d$ simple cycles. In either case every maximizer has a universal vertex. For the edge constraint the remaining edges form one star; for the cycle constraint the remaining edges form a disjoint union of stars, with their sizes determined by a greedy triangular-number rule. These formulas sharpen He's earlier bounded-kernel enumeration for the maximization problems posed by Dossou-Olory, Alghafri and Gnonlonfoun, giving explicit structural and numerical answers in a linear-order regime. We do not replace the enumeration for smaller orders or for minimization.
+\end{abstract}
+
+\section{Statements and source}
+For a finite simple graph $G$, let $\N(G)$ count the nonempty subsets of vertices that induce a connected graph. A cycle always means an unoriented simple cycle (not necessarily induced). For connected $G$, its excess, also called cyclomatic number, is $|E(G)|-|V(G)|+1$. The distinction between excess and the number of cycles is important: one excess-$d$ graph may contain many more than $d$ cycles.
+
+Dossou-Olory, Alghafri and Gnonlonfoun~\cite[Section 5.3, Problem 1]{dag} ask for extremizers of $\N$ over connected graphs with prescribed order and number of cycles, or prescribed order and excess. They settle the cactus class and the exactly-two- and exactly-three-cycle cases, with the earlier bicyclic, unicyclic and tree results credited there (see also~\cite{do,bicyclic}). He~\cite{he} subsequently gave a bounded-kernel constructive enumeration of both minima and maxima and their attaining isomorphism types for every order, under both budgets. In particular, the source question has a broader prior answer by enumeration. Our contribution is the simpler explicit maximum formula, classification by star sizes, and linear threshold in the stated order regime. The leaf concentration and degree-excess analysis should be understood against He's prior fixed-core reduction, not as first uses of these ideas.
+
+Write
+\[
+ T_s=\binom{s+1}{2},\qquad v_s=2^s-1\quad(s\ge1).
+\]
+For integer $d\ge1$, define a deterministic list $L_d$ by the following greedy rule: while the remaining budget $j$ is at least 6, take the largest $s$ with $T_s\le j$, append it to the list, and subtract $T_s$ from $j$. Start at $j=d$, and call the final remainder $b_d\in\{0,1,2,3,4,5\}$.
+\begin{theorem}\label{thm:main}
+Let $d\ge1$ and $n\ge16d+160$ be integers.
+\begin{enumerate}
+\item Among connected $n$-vertex graphs with $n-1+d$ edges, the maximum is
+\[
+ 2^{n-1}+2^d+n-2.
+\]
+The sole maximizing graph up to isomorphism is a universal vertex joined to a $d$-edge star and $n-d-2$ isolated vertices.
+\item Among connected $n$-vertex graphs with exactly $d$ simple cycles, the maximum is
+\[
+ 2^{n-1}+n-1+\sum_{s\in L_d}(2^s-1)+b_d.
+\]
+Every maximizing graph is the join of a universal vertex with a disjoint union of stars and enough isolated vertices to give order $n$. The positive leaf counts of these stars are precisely the list $L_d$ together with $a$ copies of $1$ and $t$ copies of $2$, where $a,t\ge0$ are integers satisfying $a+3t=b_d$. Conversely every such graph attains the maximum. There is one maximizing isomorphism type if $b_d\le2$, and two otherwise.
+\end{enumerate}
+\end{theorem}
+No optimality of the threshold $16d+160$ is asserted. Both statements apply uniformly when $d$ grows with $n$ subject to this inequality, and in particular for every fixed $d$ and all sufficiently large $n$.
+
+\section{Universal vertices in all maximizers}
+\begin{lemma}\label{lem:tree}
+In any finite simple graph $H$ with $k$ vertices and $e\ge1$ edges,
+\[
+ \N(H)\le k+2^e-1,
+\]
+with equality exactly when its edges form a single star (and all other vertices are isolated).
+\end{lemma}
+\begin{proof}
+For every connected induced set of size at least two, select a spanning tree on that set by any fixed rule. The resulting nonempty edge subsets are distinct: their incident vertex sets recover the original sets. A pair of disjoint edges cannot be the edge set of a tree, so equality requires that every pair of edges intersect. A nonempty pairwise-intersecting family of edges of a simple graph is a star or a triangle: given edges $ab,ac$, any edge avoiding $a$ must be $bc$, and any further distinct edge meeting all three is impossible. The full triangle is not a tree, ruling out equality for the latter. Every nonempty edge subset of a star realizes a distinct connected induced set, proving the converse. Adding the $k$ singleton sets proves the formula.
+\end{proof}
+
+A connected graph of excess $e$ has at least $e$ simple cycles, since each of the $e$ edges outside any spanning tree yields a distinct cycle comprising that edge and its tree path. Thus in either optimization problem the excess $e$ satisfies $1\le e\le d$.
+
+Both classes have a comparison graph with at least $2^{n-1}$ connected sets: join one vertex to a $d$-edge star and isolates for the excess constraint; join one vertex to $d$ disjoint edges and isolates for the cycle constraint. In the second construction every cycle is one of the $d$ triangles, since the edge-components meet only at the universal vertex. Consequently every maximizer in either class satisfies $\N(G)\ge2^{n-1}$.
+
+\begin{lemma}\label{lem:universal}
+Under either constraint in Theorem~\ref{thm:main}, every maximizer has a universal vertex.
+\end{lemma}
+\begin{proof}
+Let $G$ be a maximizer. Delete all of its degree-one vertices once, and denote the remaining induced graph by $H$. Let $L$ denote the number deleted and $k=n-L$ the order of $H$. The graph $H$ is connected: a shortest path between two nonleaves contains no leaf internally. Our nonzero excess ensures that $H$ contains a cycle, so $k\ge3$. Every leaf had its neighbor in $H$, as adjacent leaves in a connected graph would force order two. For $v\in V(H)$, let $l_v$ count the leaves attached at $v$. Exactly
+\begin{equation}\label{eq:leaf}
+ \N(G)=L+\sum_{S\subseteq V(H):\ H[S]\text{ connected},\ S\ne\varnothing}
+          2^{\sum_{v\in S}l_v}.
+\end{equation}
+If $l_u,l_v>0$ for distinct vertices $u,v$, vary their two counts as $(x,l_u+l_v-x)$ while keeping the others fixed. The right side of~\eqref{eq:leaf} is a strictly convex function of real $x$ on this interval: summands containing exactly one of $u,v$ are positive exponentials, the other summands are constant, and in particular there are the singleton summands. Thus one endpoint yields a strictly larger count. Moving leaves accordingly preserves simplicity, connectedness, edge count and cycle count. Maximality therefore forces all leaves to have one parent $r$. If $L=0$, choose any $r\in V(H)$.
+
+All vertices in $H$ have degree at least two except possibly $r$, whose degree is at least one. The excess $e$ has not changed on deleting leaves. Hence
+\[
+ \sum_{v\in V(H)}(\deg_H(v)-2)=2e-2\le2d-2.
+\]
+At most one term is negative, with value $-1$. Let $B$ be the vertices of degree at least three. The preceding equality gives
+\[
+ |B|\le2d-1,\qquad \sum_{v\in B}\deg_H(v)\le6d-3.
+\]
+
+Call a vertex eligible if it differs from $r$, has degree two in $H$, and both neighbors also have degree two in $H$. Excluding $B$ and its neighbors costs at most $8d-4$ vertices. Excluding a possible degree-one root and its neighbor costs at most two more vertices; excluding $r$ itself costs at most one more. Thus at least $k-8d$ vertices are eligible. An eligible vertex has exactly the same two neighbors in $G$ as in $H$, because all leaves were attached only at $r$.
+
+Greedily pick eligible vertices with disjoint closed neighborhoods in $H$. A chosen vertex rules out at most five candidates, since it has degree two and both neighbors have degree two. We can select $m\ge(k-8d)/5$ vertices whenever that lower bound is positive. In a uniformly random vertex subset of $G$, each selected vertex is included and both neighbors excluded with probability $1/8$. These events are independent. Any such event creates an isolated selected vertex; hence a connected induced set of size at least two avoids all these events. Therefore
+\[
+ \frac{\N(G)}{2^n}\le(7/8)^m+\frac{n}{2^n}.
+\]
+If $k\ge8d+80$ then $m\ge16$, so the right side is strictly less than $1/2$: $(7/8)^{16}<1/4$ and $n/2^n\le1/4$ for $n\ge4$. This contradicts the comparison graph. We have proved $k<8d+80$.
+
+Since $n\ge16d+160$, we have $L=n-k\ge k+2$, so there are leaves and $r$ is their parent. If $r$ were not universal in $H$, some pair $\{r,w\}$ would be a disconnected induced set. The count of connected sets containing $r$ in $H$ is then at most $2^{k-1}-1$; the number avoiding $r$ is also at most $2^{k-1}-1$ (exclude the empty set). Using~\eqref{eq:leaf},
+\[
+ \N(G)\le 2^{n-1}-2^L+L+2^{k-1}-1<2^{n-1}.
+\]
+The last inequality follows from $L\ge k+2\ge5$, so $L\le2^{L-1}$ and $2^{k-1}\le2^{L-3}$. This is again impossible. Thus $r$ is universal in $H$ and in $G$.
+\end{proof}
+
+\section{Exact optimization under each budget}
+By Lemma~\ref{lem:universal}, every maximizing graph is $G=K_1\vee J$, where $J$ has order $n-1$ and $\vee$ denotes the graph join. Every set containing the universal vertex is connected, so
+\begin{equation}\label{eq:join}
+ \N(G)=2^{n-1}+\N(J).
+\end{equation}
+Under the edge constraint $|E(J)|=d$. Lemma~\ref{lem:tree} gives $\N(J)\le n-1+2^d-1$ with equality precisely for a single $d$-edge star plus isolates. This proves the first assertion.
+
+For the cycle constraint let $p(J)$ count unoriented nontrivial simple paths of $J$ and let $c(J)$ count its simple cycles. Deleting the universal vertex from a cycle containing it yields a nontrivial simple path in $J$, and conversely that path together with the two edges joining its endpoints to the universal vertex gives a unique cycle. Thus exactly
+\begin{equation}\label{eq:cycles}
+ d=p(J)+c(J).
+\end{equation}
+Both counts are additive across components. In particular $|E(J)|\le d$ and at most $2d$ vertices of $J$ are nonisolated.
+
+\begin{lemma}\label{lem:forest}
+Under~\eqref{eq:cycles}, every maximizing residual graph $J$ is a disjoint union of stars and isolated vertices.
+\end{lemma}
+\begin{proof}
+Suppose a nontrivial component $Q$ contains a cycle of length $c\ge3$, and let $q=|V(Q)|$. At least one simple path joins every unordered pair of vertices. In addition, for each pair of cycle vertices the two arcs provide two paths, giving an extra $\binom c2$ paths. For each vertex $x$ outside this cycle, fix a shortest path from $x$ to the cycle, first ending at cycle vertex $a$. Concatenate it with either arc from $a$ to any other cycle vertex $b$; this gives two simple paths between $x$ and $b$, since the prefix contains no earlier cycle vertex. These are $c-1$ further extra paths for each outside vertex. The unordered endpoint pairs used in these counts distinguish all the classes, so there is no double-counting of the extras. Hence
+\[
+ p(Q)\ge\binom q2+\binom c2+(q-c)(c-1)
+          \ge\binom{q+1}{2}.
+\]
+The final inequality follows because the extra term at $c=3$ is $2q-3\ge q$, and increasing $c$ to $c+1$ increases that term by $q-c\ge0$.
+
+Replace $Q$ by a star on $q+1$ vertices, which consumes budget $\binom{q+1}{2}$ (one path for every unordered pair and no cycle in $J$). Use the remaining budget $p(Q)+c(Q)-\binom{q+1}{2}$ for disjoint copies of $K_2$, each consuming one. Keep the other components and adjust isolated vertices. This is feasible on $n-1$ vertices: the new graph's number of edges is at most its preserved budget $d$, so it uses at most $2d\le n-1$ nonisolated vertices. It strictly improves the nonsingleton count. The removed $Q$ contributes at most $2^q-1-q$, whereas the star alone contributes $2^q-1$. This contradicts maximality.
+
+Thus every nontrivial component is a tree. A tree with $s+1$ vertices has path budget $T_s$ regardless of its shape; by Lemma~\ref{lem:tree} its nonsingleton count is at most $v_s$, attained exactly by a star. Replacing any different tree by a star on the same vertices strictly improves the count without changing the budget. The claim follows.
+\end{proof}
+
+Conversely every multiset of stars with $\sum_i T_{s_i}=d$ fits in $n-1$ vertices, since $s+1\le2T_s$. For that graph the nonsingleton count in $J$ is $\sum_i v_{s_i}$. In view of~\eqref{eq:join}, it only remains to determine the integer optimum
+\[
+ F(d)=\max_{\sum_i T_{s_i}=d}\sum_i v_{s_i}.
+\]
+
+\section{A greedy rule with all equality cases}
+The ratios $v_s/T_s$ are nondecreasing, equal only for $s=1$ and $s=2$. This follows by cross multiplication from
+\[
+ s(2^{s+1}-1)-(s+2)(2^s-1)=2^s(s-2)+2.
+\]
+Suppose the remaining budget is $j\ge6$ and $s\ge3$ is the largest index with $T_s\le j\le T_s+s$. For $s\ge5$, any feasible multiset omitting $s$ has score at most
+\[
+ j\frac{v_{s-1}}{T_{s-1}}
+ \le \frac{s+3}{s-1}v_{s-1}
+ \le2v_{s-1}=2^s-2<v_s.
+\]
+But choosing $s$ and filling the rest with ones realizes at least $v_s$. Thus $s$ is forced in every optimum. For $s=4$, one has $10\le j\le14$. Omitting $4$ gives score at most $j+2$, since sizes $1,2$ contribute exactly their budget and a $3$ contributes one extra, with at most two $3$'s affordable. Choosing $4$ and filling with ones gives $j+5$. For $s=3$, $6\le j\le9$; omitting $3$ gives score $j$, and using $3$ and ones gives $j+1$. These cases likewise force the largest index.
+
+The forced index occurs once at this stage, because $T_s+s<2T_s$. Removing it leaves an optimum for the remaining budget; otherwise replacing the remainder by a better feasible multiset would improve the original. Conversely it can be followed by any optimum for the smaller budget, since it is forced. Induction yields exactly $L_d$. At remainder $b_d\le5$ only sizes $1,2$ fit and both have score equal to budget, so all choices $a+3t=b_d$ are optimal.
+
+The residual graph has at least one isolate since $n-1>2d$. The universal vertex in the suspension is unique: every nonisolated residual vertex misses such an isolate, and each residual isolate misses every other residual vertex. Deleting that unique vertex recovers the star-component multiset, so the different choices for $(a,t)$ are distinct isomorphism types. Their number is $\lfloor b_d/3\rfloor+1$, completing Theorem~\ref{thm:main}.
+
+\paragraph{Scope and verification.}
+The proof uses a direct spanning-tree injection and elementary leaf concentration, not a compression monotonicity claim. Indeed adjacent neighborhood transfer can decrease the number of connected sets (a four-cycle becomes a triangle with one pendant edge). The large-order theorem is proved analytically throughout; neither a computational graph enumeration nor a conjectured greedy rule is used as evidence. The previously established all-order enumeration by He is credited above; we make no first-solution claim for the source question. The small-budget cases previously established in the literature are included solely for consistency. AI tools assisted in developing, checking and writing the arguments; independent AI mathematical audits checked the main proof and the arithmetic refinement. This is an independent research manuscript, not peer-reviewed work.
+
+\begin{thebibliography}{9}
+\bibitem{dag}
+A. A. V. Dossou-Olory, A. Alghafri, and J. L. Gnonlonfoun,
+\emph{Extremal cacti for the number of connected sets},
+arXiv:2612.02504v1 (30 November 2026), especially Section 5.3.
+\url{https://arxiv.org/abs/2612.02504v1}
+\bibitem{he}
+Z. He,
+\emph{Connected vertex set extrema at fixed simple cycle count or cycle rank: a bounded kernel construction},
+WRS-P003529-v1 (5 December 2026).
+\url{https://worldresearchstate.com/research/papers/WRS-P003529/v/1/}
+\bibitem{do}
+A. A. V. Dossou-Olory,
+\emph{Graphs and unicyclic graphs with extremal number of connected induced subgraphs},
+Indian J. Discrete Math. \textbf{8}(2) (2022), 47--67.
+\bibitem{bicyclic}
+A. A. V. Dossou-Olory,
+\emph{Bicyclic graphs with the smallest and largest numbers of connected sets},
+arXiv:2603.26812v2 (2026).
+\url{https://arxiv.org/abs/2603.26812v2}
+\end{thebibliography}
+\end{document}
