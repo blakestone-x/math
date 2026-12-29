@@ -1,0 +1,5 @@
+# All-time canonical transported interactions in one dimension
+
+Exact norm bounds for the source's canonical finite-set interaction transport for arbitrary-body, arbitrary-range generators with every exponential spatial diameter moment, and arbitrary summable finite-body seeds (or seeds with all exponential cardinality moments). All source F functions and polynomial diameter norms controlled. This is stronger than the source all-time both-finite-range case, not a new locality theorem for individual observables. Classical Araki/JPS locality and Pérez-García–Pérez-Hernández 2022 all-complex-time local observable bounds explicitly credited. No higher-dimensional or fixed-cardinality-rate seed extension claimed.
+
+[Proof](manuscript.pdf) · [LaTeX](manuscript.tex) · [Actual Lean integer-hull component](Lean/IntegerHull/README.md). Both the finite-range base and superexponential extension independently hard audited twice; fresh 90-day and historical exact prior scan found no canonical-summability result of identical scope. Full operator-norm theorem audited prose; external review and priority remain provisional.
