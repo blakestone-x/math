@@ -1,0 +1,5 @@
+# Internal verification — 2026-12-29
+
+Two independent internal mathematical reviewers reconstructed the weighted cumulant and complete Bernstein function argument, local cusp integral constants, the linear cusp logarithmic-square singularity, positive bounded-jump exponential tilting with one independent large jump, critical exponential moment iff criterion, nonzero general density exponential rate, and periodic phase-grid and maximum laws. Both independently checked the source profile and generic tail transfer (arXiv:2612.33884v1, Proposition 4.2, Proposition 5.4 and Corollary 6.3). Neither reported unresolved proof defects in the stated scope. Editorial clarification: nonzero means not zero almost everywhere. This is internal AI-assisted verification, not human peer review.
+
+The seven-page PDF was compiled without warnings and visually checked. The final author line discloses substantial AI assistance. All exact claims are limited to the manuscript assumptions; no experimental or new PDE blow-up theorem claim.

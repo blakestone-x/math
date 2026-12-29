@@ -1,0 +1,5 @@
+# Lean formalization of finite-field prefix and rank estimates
+
+This formalizes actual finite-field row-vector arguments underlying the manuscript: independence of rows with distinct leading coordinates, explicit one- and two-evaluation affine fibers, exact normalized tuple-pair second moment, submodule quotient rank growth, and affine bad-row counting. It does not formalize raw prefix surjectivity from the original digital matrices, conditional random row assembly, or the infinite probabilistic all-shifts/asymptotic conclusion, which remain in the prose manuscript.
+
+The 17 theorem statements in Full.lean were compiled by the author worker and replayed independently with a fresh object directory and standalone importer (34 standard-axiom reports from the root run; no admissions, extra axioms, or warnings). Lean 4.30.0-rc1 commit 714601baf118066cbf3f282361339c6d06665b2a; pinned Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2. For reproduction, provide the pinned dependencies via SUZUKI_DEPS and a matching LEAN_BIN, then run bash build.sh. See root.log. Source SHA-256 ed636ef99bd56c1c1b6e5a95ad236e3643a6307a80450c1c29868f2aff0fcf26.
