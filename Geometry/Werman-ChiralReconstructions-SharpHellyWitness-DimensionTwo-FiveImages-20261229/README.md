@@ -5,3 +5,5 @@ The first question of Werman [arXiv:2612.43391v1 §6](https://arxiv.org/abs/2612
 [PDF manuscript](manuscript.pdf) · [LaTeX source](manuscript.tex)
 
 **Status:** internally audited mathematical proof; not external peer review or absolute priority determination.
+
+[Lean verification of Werman’s sharp five-image finite witness and upper-five combinatorial theorem](Lean-Finite-Helly-Five/README.md). 37 actual declarations and 74 axiom reports (56 standard triplet, 18 propext-only), five mathematical modules and a separate importer in two fresh pinned independent builds. Formalizes literal five-image order/genericity, Radon sign-change/common-partition tables, exact cross ratios and mirror handedness, real exceptional-set adjacent/opposite compatibility, four-type Helly-two, finite lower witness with every proper subfamily feasible, and arbitrary finite upper-five witness selection under the source criterion. The source projective-geometric reconstruction criterion and Radon equivalence remain prose; not the full geometric theorem in Lean.
