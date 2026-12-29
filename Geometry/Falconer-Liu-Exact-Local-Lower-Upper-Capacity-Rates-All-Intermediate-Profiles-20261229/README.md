@@ -5,3 +5,5 @@ For a countable family of strictly positive continuous diagonal-one kernels on a
 [PDF](manuscript.pdf) · [LaTeX](manuscript.tex) · [Verification](VERIFICATION.md)
 
 **Status:** dual independently internally audited prose proof; novelty provisional, not peer reviewed.
+
+**Lean coverage:** [Finite capacity and profile parameter inequalities](Lean/README.md), 31 independently compiled declarations. Continuous local sequence and IFS theorems remain prose.
