@@ -5,3 +5,5 @@ In the finite connected metric-core convection–diffusion model with one incomi
 [PDF manuscript](manuscript.pdf) · [LaTeX source](manuscript.tex)
 
 **Status:** internally audited mathematical proof; not external peer review or absolute priority determination.
+
+[Follow-up: Finite exact transparency criterion for arbitrary metric graph lengths and algebraic-input decidability](../Matrasulov-Yusupov-Ehrhardt-ArbitraryLengths-ExactTransparency-Decidability-20261229/README.md).
