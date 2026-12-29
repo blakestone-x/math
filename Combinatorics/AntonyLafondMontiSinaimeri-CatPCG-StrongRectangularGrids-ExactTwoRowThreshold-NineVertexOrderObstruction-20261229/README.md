@@ -9,3 +9,6 @@ This answers Problem 3 of [Antony–Lafond–Monti–Sinaimeri, arXiv:2610.14681
 - `node independent-checker.js`: independent forbidden-quadruple prefix enumeration.
 
 Two independent cold mathematical reviews passed. Provisional priority gate cleared; no external peer review or full formal theorem-prover claim.
+
+
+[Complete finite direction-order obstruction in Lean 4](lean/README.md) now kernel-verified; full graph-label bridge remains prose.

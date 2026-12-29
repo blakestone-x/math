@@ -1,0 +1,5 @@
+# Complete finite king-grid order obstruction in Lean 4
+
+This proves the literal finite obstruction used in the negative direction of Cat-PCG Problem 3. The final theorem `KingGridFormal.noDirectionalOrder` quantifies over every list of nine distinct vertices `Fin 9`: the forward and reverse directional scans cannot both avoid an adjacent/nonadjacent/adjacent subsequence. Literal adjacency is verified, exhaustive DFS soundness is proved, eight grid symmetries preserve adjacency, and all twelve ordered-pair orbit representative search branches are discharged by kernel computation. No native_decide, admissions or extra axioms.
+
+Rebuild with the pinned Lean 4.30.0-rc1 and built Mathlib package pins specified in `build.sh`: `LEAN_DEPS=/path/to/pinned LEAN_BIN=/path/to/lean bash build.sh`. Root independently compiled Full.lean and the fresh Check.lean importer (32 axiom reports, standard axioms or fewer); see verification.txt. The graph-label equivalence, twin-free argument and positive caterpillar construction remain prose in the companion manuscript, so this is full formalization of the finite order obstruction, not the full source theorem.

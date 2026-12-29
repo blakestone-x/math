@@ -1,0 +1,12 @@
+# No cyclic killing kernel at any order
+Companion to [the mixed rank-two manuscript](manuscript.pdf), using the same independently audited LHS and cocycle proof. Source arXiv2612.04407v1 §11(1).
+
+Theorem. Let G=∏_{i=1}^r C_{p^{a_i}}, r≥2 and all a_i≥1. Every finite surjection E→G killing the whole H³(G,T) has noncyclic Sylow p-subgroup of its kernel. In particular no cyclic finite kernel of any order can kill the whole group.
+
+Proof. Restrict to Sylow p-subgroup P≤E, which surjects onto G and whose kernel K_p is a Sylow p-subgroup of original K by order. Killing persists by naturality. Suppose K_p cyclic order p^m (m=0 impossible since covering is then isomorphism). Write W=H¹(K_p,T)≈C_{p^m} with its induced G-action. Since H²(K_p,T)=0, the bottom H³(G,T) term of the LHS spectral sequence can lose only the image d₂^{1,1} from H¹(G,W); no outgoing or other incoming differentials. Thus the cardinality of the inflation kernel is ≤|H¹(G,W)|.
+
+The main paper's Lemma 3 works for cyclic W of arbitrary exponent, as follows. Write u_i for action of generator i, and w_i for its cocycle value. If p odd (u_i≡1 mod p because action has p-power order), or p=2 and m≥2 all u_i≡1 mod4, then integer norm 1+u_i+...+u_i^{p^{a_i}−1} has exact p-adic valuation a_i by the factored geometric sum: each factor S_p(u_i^{p^j}) has valuation 1. When p=2,m=1 all actions trivial, as also for trivial u_i in any exponent. Hence each generator value has ≤p^{min(a_i,m)} possibilities. A cocycle is determined by its generator values, so |H¹|≤p^{Σa_i}. When p=2,m≥2 and some u_j≡3 mod4, the equation (u_j−1)w_i=(u_i−1)w_j means fixing w_j (≤2^m choices) gives ≤2 choices for every other w_i; fixed module W^G has ≤2 elements, so |B¹|≥2^{m−1}. Therefore |H¹|≤2^r≤2^{Σa_i}. 
+
+As in main, H³(G,T)≈H⁴(G,Z) contains independent factor squares plus a mixed first-pair product of order p^{min(a_1,a_2)}, by Künneth and pair projections/sections. Thus |H³|>p^{Σa_i}; impossible to kill all. QED.
+
+This is a structural strengthening, not an additional first-priority or numerical minimum claim. The source classical LHS machinery credited; source-specific searches found no equivalent but priority is not asserted for this immediate corollary. No external peer review.

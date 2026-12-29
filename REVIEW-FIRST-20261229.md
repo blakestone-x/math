@@ -6,6 +6,12 @@
 
 **Priority correction (29 December):** [Allagan deficit-two asymptotics](Combinatorics/Allagan-Deficit-Two-Choice-Thresholds-0337-0344/README.md) are an independent certificate-based rediscovery of Yoon-Jong Lee's December 4–5 result; the eventual and exact finite threshold theorems remain distinct from that earlier work. The unrestricted sharp-adjunction conjecture was already refuted by [ElonSG/trureturing, PR #38249](https://github.com/the-omega-institute/trureturing/pull/38249) on December 2. Corrected PDFs, LaTeX and attribution are in the packet. No new claim on either earlier result.
 
+### 16:36 CST — complete finite order obstruction in Lean and a cohomology corollary
+
+**[Cat-PCG 3×3 grid: full finite directional-order obstruction in Lean](Combinatorics/AntonyLafondMontiSinaimeri-CatPCG-StrongRectangularGrids-ExactTwoRowThreshold-NineVertexOrderObstruction-20261229/lean/README.md).** Actual arbitrary nine-vertex order theorem, literal adjacency, DFS completeness, D4 symmetries and 12 exhaustive kernel branches; 16 theorems pass independent root compile/importer, standard axioms only. Remaining label-equivalence and geometric bridge are prose.
+
+**[No cyclic killing kernel for noncyclic abelian p-groups](Algebra/Deng-DegreeThreeCohomology-AbelianPGroups-ExponentEqualityObstruction-ExactMixedRankTwo-20261229/CyclicKernelObstruction.md).** The same cocycle count extends to a cyclic kernel of any exponent, so the kernel's Sylow p-subgroup must be noncyclic. Independently audited immediate companion, no new priority claim.
+
 ### 16:34 CST — shortest temporal realization hard even at treewidth three
 
 **[Cauvi–Morawietz–Viennot §6 questions 2 and 3: proper and single-label shortest TGR](Discrete-Mathematics/CauviMorawietzViennot-ShortestTGR-AllFinite-SingleLabelsProperAndGeneral-PosetDimensionEncoding-VertexCoverThree-20261229/README.md).** NP-complete in strict and non-strict nonperiodic models, with one label or at least two/unrestricted labels, even proper and on K_(p+2,3) of vertex cover and treewidth three; all distances finite in {0,1,2,4}. Poset dimension/interval dimension reductions plus two dummy rows; exact 1920 forward instances cross-checked. Source general hardness and Yannakakis prior credited. Answers both source questions negatively unless P=NP; no directed or periodic claim.

@@ -8,3 +8,6 @@ The manuscript gives a complete classical cohomological proof using cyclic infla
 
 - `manuscript.pdf`: standalone four-page paper.
 - `manuscript.tex`: LaTeX source; compile twice with `pdflatex manuscript.tex`.
+
+
+[No cyclic killing kernel at any exponent](CyclicKernelObstruction.md), separate immediate independently audited corollary.
