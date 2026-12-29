@@ -1,0 +1,9 @@
+# Independent verification and source scope
+
+- First independent cold audit: rederived cross-matrix orbit classification including rank-deficient pairings, relative likelihood comparison for arbitrarily shaped marks, heterogeneous radial sums and greedy dependent-tuple suppression. Verified 315 cross-matrix orbits, 460,525 pair tuples, 1,172,952 exact group actions including 36 rank-deficient cross matrices over ternary and nonprime fields.
+- Second independent cold audit: rederived the full theorem, arbitrary marking geometry, binary parity mixing, positive-mean mark size, repetition exclusion, and factorial moments. Verified 1,134,432 exact ternary GL actions across 101 cross-pairing orbits.
+- Separate preliminary code/dual law independently audited twice; all scope and integer-lattice qualifications retained in the unified manuscript.
+- The included root verifier is a separate reproducible exact check. Its output is in `verification.txt`.
+- No external peer review or Lean formalization is claimed. Prior-art searches are date-sensitive; the manuscript credits stronger marginal and one-code marked-process antecedents and existing canonical matroid results.
+
+Dated primary-source screen (29 December 2026): HHLT 1912.12833v2 establishes the scalar minimum-distance law and dependent low-weight tuple estimates. Mergen's 25 December update claims stronger one-code marked whole-process TV, already covering disjoint marks within one reference message space at bounded total rare intensity. Yuan–Zhu 2611.16447 supplies related low-vector sum suppression; Kumar–Li–Mosheiff–Shavit 2611.07661 gives universal local-property threshold estimates, not this joint law. Searches for coupled primal/contragredient arbitrary marked rare incidences found no exact match. This scope gate is not a priority guarantee.
