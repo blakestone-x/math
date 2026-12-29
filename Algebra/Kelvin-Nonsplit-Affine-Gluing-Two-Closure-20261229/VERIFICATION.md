@@ -1,0 +1,5 @@
+# Verification — December 29, 2026
+
+Two independent cold analytic audits PASS: independent referee and flagship. Both reconstructed pair orbit fixed point by prime-to-p averaging, translation compatibility, prime-field affine coordinate maps/common scalar, nonsplit H² obstruction, normalizer and 2-closed quotient, explicit reducible nonelusive example. Saved exact checker rerun: 9 prime fixtures, 12,065 determinants/triples, 1,595 pair rows, 9 rank comparisons, 82,115 carry/cocycle identities, 14,440 coordinate cases, all passed. PDF compiled twice and pages reviewed. No Lean or external review.
+
+Chen Problem 5.2 already answered by Freedman–Lee arXiv2607.23423v2 Oct19, also Scott Harper 2611.21894v1 §3.39. Grech–Kisielewicz DOI10.1007/s10801-021-01060-8 Thm3 exact abelian 2-orbit compatibility precedent, Cameron/Giudici prior affine and orbit context credited. Actual canonical main changed paths through ffefb8d0f2a1d8bc511414a8f479952cf7f3d397 checked; rolling Sep30–Dec29 separate aiXiv/Hexagon/Palomar/arXiv and older queries found no exact matching conditional theorem, not priority proof.
