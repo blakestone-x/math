@@ -1,0 +1,69 @@
+# Stability and sharp antipodal face bounds for the seven-vertex inscribed area conjecture
+
+**Status:** Internally independently audited mathematical research, 29 December 2026 UTC. No formal Lean or external referee verification. Priority provisional.
+
+## Abstract
+The regular pentagonal bipyramid is a strict local surface-area maximizer modulo rotations on the full eleven-dimensional space of seven unit-sphere vertices modulo rotations. An explicit second-variation bound gives a local quadratic deficit. We derive a sharp two-face area envelope for prescribed azimuth separation and antipodal apices; its two distinct branches yield global maximality for the antipodal subclass with every belt gap at least arccos(√2−1), allowing a noncoplanar belt. Finally, a fixed irregular equatorial pentagon admits a nonantipodal pair outperforming every strict antipodal bipyramid on the same ring, preventing a tempting fixed-belt symmetrization argument. These are restricted results toward the unrestricted seven-vertex conjecture, not a proof of it.
+
+**Primary literature and scope.** Freeman, Hoehner, Ledford, Pack and Walters, [Surface areas of equifacetal polytopes inscribed in the unit sphere](https://arxiv.org/html/2212.12778v2), Theorem 1.1 proves the equifacetal case and Conjecture 1.2 asks for the unrestricted bound. Donahue, Hoehner and Li, [The maximum surface area polyhedron with five vertices inscribed in the sphere](https://arxiv.org/html/2005.13660v4), Corollary 2 covers their planar-ring bipyramid class. We allow general nonplanar local belt perturbations and the stated wide-gap nonplanar global subclass. Target area is (5/4)√(50−6√5). A targeted second source search on 29 December 2026 found no identical sharp envelope or full perturbation Hessian in consulted primary literature; this is not proof of priority. The earlier combinatorial exclusions in this repository are separate and do not imply the global conjecture.
+
+## 1. Strict local maximality
+The regular pentagonal bipyramid P0 on S² is a strict local maximizer modulo rotations under all perturbations of seven sphere vertices, including nonplanar belt and nonantipodal apices. A positive definite quadratic deficit holds in a local gauge. Not a global T5 theorem.
+
+Proof. P0 has strictly supporting simplicial facets, so near P0 precisely its ten triangular faces persist. Rotate the half-difference of near-antipodal poles onto e3. Their mean is horizontal by equal unit length; write poles (a, ±sqrt(1−|a|²)) with a in R², ring p_i=(sqrt(1−z_i²)e(2πi/5+α_i),z_i), e(t)=(cos t,sin t), indices mod 5. Rotate about e3 to impose Σα_i=0. These give all local perturbations modulo rotations. Area analytic as faces nondegenerate. Let ω=π/5, s=sinω,C=cosω,c=cos2ω,R=√(1+C²), f=2sR (regular paired-face area); J planar quarter-turn anticlockwise. Reflection z→−z swaps apices and negates all z_i, fixing a,α. Hence no z-linear or z–(a,α) mixed quadratic terms.
+
+Vertical block a=α=0. With p=p_i,q=p_{i+1},x=p·q,d=q−p,d_h horizontal part, the two face areas sum to (sqrt(B+E)+sqrt(B−E))/2, B=1−x²+|d_h|²=4−(1+x)²−(z_i−z_{i+1})², E=2(1−x)(z_i+z_{i+1}). Double-area cross products are p×q±e3×d; mixed dot product equals (1−x)(z_i+z_{i+1}). At base B=f². Expansion x=c−c(z_i²+z_{i+1}²)/2+z_i z_{i+1}+O(||z||⁴). Pair quadratic:
+Qz_i = [(c+c²−1)(z_i²+z_{i+1}²)−2c z_i z_{i+1}]/(2f)−(1−c)²(z_i+z_{i+1})²/(2f³).
+Since c>0 and 2|uv|≤u²+v², Qz_i≤(c²+2c−1)(z_i²+z_{i+1}²)/(2f). Here c=(√5−1)/4∈(1/4,1/3), so coefficient numerator <1/9+2/3−1=−2/9. Sum strictly negative for z≠0.
+
+Horizontal/azimuth block z=0. Write φ_i=2ω+δ_i, δ_i=α_{i+1}−α_i, L_i=2sin(φ_i/2), C_i=cos(φ_i/2), R_i=√(1+C_i²), n_i=e((2i+1)ω+(α_i+α_{i+1})/2), t_i=Jn_i. Thus d=L_i t_i. Paired face areas equal, sum L_i sqrt(R_i²−2C_i a·n_i−(a·t_i)²): planar cross term L_i(C_i−a·n_i), perpendicular squared (1−|a|²)L_i². Put F(φ)=2sin(φ/2)√(1+cos²(φ/2))=√(4−(1+cosφ)²), W(φ)=sinφ/√(1+cos²(φ/2)). Pair Taylor:
+F(φ_i)−W(φ_i)a·n_i−L_i(a·t_i)²/(2R_i)−L_i C_i²(a·n_i)²/(2R_i³)+O(|a|³).
+Evaluate pure quadratic coefficients at α=0; Σδ_i=0, Σn_i^0=0, Σ(a·n_i^0)²=Σ(a·t_i^0)²=5|a|²/2. So all horizontal linear terms vanish and pure a term −D|a|² with D=5(2s)/(4R)(1+C²/R²).
+For mixed term set e_i=e(2ωi). Identities Σδ_i n_i^0=−2s Σα_i J e_i, Σ[(α_i+α_{i+1})/2]t_i^0=C Σα_i J e_i. Hence mixed coefficient K=2sW'(2ω)−CW(2ω)=−2s³/R³; derivative W'=cosφ/R_i+sinφ sin(φ/2)cos(φ/2)/(2R_i³). Full horizontal quadratic
+Qh=(F''(2ω)/2)Σδ_i²−D|a|²+K a·Σα_i J e_i.
+F'=(1+cosφ)sinφ/F, F''=(2cos²φ+cosφ−1−(F')²)/F. At 2ω, c<1/3 and f<2 imply F''<−2/9. C5 discrete Fourier eigenvalues 4sin²(kπ/5) establish Σδ²≥4s² Σα² for Σα=0. Gram identity Σe_i e_i^T=(5/2)I gives |Σα_i J e_i|²≤(5/2)Σα². Since s²=(1−c)/2∈(1/3,3/8), P=−2s²F''>4/27, D>5/(2√6)>1 using R<√2, and (5/2)K²=10s⁶/R⁶<270/512<16/27. Therefore Qh≤−(4/27)Σα²−|a|²+|K|√(5/2)|a|(Σα²)^1/2, strictly negative definite since mixed coefficient squared <4*(4/27). Combined Qz and Taylor remainder O((|a|+||α||+||z||)^3) give local strict maximality modulo rotations. No numerical bounds are used. In fact the bound on the mixed coefficient gives |K|√(5/2)<3/4. Young's inequality (3/4)|a| ||α||≤(1/7)||α||²+(63/64)|a|² follows from completing a square. Thus Qh≤−||α||²/189−|a|²/64 and Qz≤−||z||²/9. With r²=|a|²+||α||²+||z||², the quadratic term is at most −r²/189, giving S(P0)−S(P)≥r²/378 for sufficiently small r. No explicit radius is certified.
+
+## 2. Exact sharp two-face theorem
+For antipodal apices ±e3 and adjacent sphere points p,q of azimuth gap φ in (0,π), put c=cosφ. The maximum of the sum of areas of triangles [e3,p,q] and [−e3,p,q] over all latitudes of p,q, independently of other points, is
+H(φ) = sqrt(4−(1+c)^2) if c≤sqrt(2)−1;
+H(φ) = 2/(1+c) if c≥sqrt(2)−1.
+The first branch is attained at equatorial p,q, uniquely for c<sqrt(2)−1. In strict second branch, attained precisely at opposite latitudes with sin²(latitude)=1−2/(1+c)^2. This gives a global T5 theorem under the explicit wide-gap condition detailed below.
+
+Proof. Write latitudes t,u∈[−π/2,π/2]. Let U=sin²((t+u)/2), V=sin²((t−u)/2), so U,V≥0 and U+V≤1 since |(t+u)/2|+|(t−u)/2|≤π/2. Dot product x=p·q=c+(1−c)U−(1+c)V. Let X=1−x=(1−c)(1−U)+(1+c)V. From paired cross products (as in Section 1), the sum P of triangle areas is (sqrt(B+E)+sqrt(B−E))/2, where
+B=4−(1+x)^2−(sin t−sin u)^2=4X−X²−4V(1−U);
+E=2(1−x)(sin t+sin u), E²=16X²U(1−V).
+Thus P²=(B+sqrt(B²−E²))/2≤B. We may optimize B on closed simplex (even if some limit latitudes meet poles).
+The Hessian of B in (U,V) has diagonals −2(1−c)^2,−2(1+c)^2, off-diagonal 2(1−c²)+4, determinant strictly negative. Hence B has no interior maximum. Boundary V=0: max is 4−(1+c)^2 at U=0. Boundary U=0: B=4−(1+c)^2(1−V)^2−4V; max at V=0 if (1+c)^2≤2, otherwise at V=1−2/(1+c)^2 and max 4/(1+c)^2. Boundary U+V=1: B=8V(1−V)≤2. For wide branch (1+c)^2≤2, B≤4−(1+c)^2, as desired, equality U=V=0 when strict. For narrow branch (1+c)^2≥2, B≤2, but this does not by itself give the target.
+
+NARROW branch exact algebra. Let k=1+c∈[sqrt(2),2), l=2−k=1−c>0, M=4/k²∈(1,2], v0=1−2/k². Since B≤2≤2M, the assertion P²≤M is equivalent to G=M²−MB+E²/4≥0 (square inequality sqrt(B²−E²)≤2M−B). Write X0=l+kV, X=X0−lU. At U=0, B0=4−k²(1−V)^2−4V and M(M−B0)=4(V−v0)^2. Moreover B=B0+dU−l²U² with d=−2lk+(2lk+4)V. Therefore
+G=4(V−v0)^2+U[−Md+Ml²U+4(1−V)X²].
+Since U+V≤1, X=l(1−U)+kV≥(l+k)V=2V. This gives
+G≥4(V−v0)^2(1−4UV)+U H,
+H=−Md+16V²(1−V)+16V(V−v0)^2.
+For e=l/k=2/k−1≥0, expansion (using 2/k²=(1+e)^2/2) gives
+H/8=e(1−2V)^2+(e²/2+2e³+e⁴/2)V+2e²V².
+All terms nonnegative, and 1−4UV≥0 by U+V≤1. For e>0 the polynomial H strictly positive for all V∈[0,1] (V=0 first term positive; V>0 second positive), so equality G=0 only if U=0,V=v0. Here E=0 and B=M, actual P²=M. U=0 forces t=−u and V=sin²t. This proves sharpness and equality, including transition. Excludes azimuth 0,π; continuity gives limits.
+
+## 3. Global maximality in the wide-gap antipodal subclass
+Suppose an inscribed convex pentagonal bipyramid has antipodal apices and each cyclic belt azimuth gap φ_i in [arccos(sqrt(2)−1),π), with azimuth order about apex axis and Σφ_i=2π. Then its surface area ≤5F(2π/5)=5/4 sqrt(50−6sqrt(5)), equality iff regular equatorial pentagonal bipyramid. Proof sum of five paired-face bounds of wide branch. F(φ)=sqrt(4−(1+cosφ)^2). Direct derivatives F'=(1+c)sinφ/F, F''=(2c²+c−1−(F')²)/F. Substitute (F')²=(1+c)^3/(3+c), hence F''=(c+4)(c²−1)/[(3+c)F]<0 on (0,π). Jensen strict gives equal φ_i=2π/5, whose c=(sqrt5−1)/4 <sqrt2−1, so each pair equality forces both latitudes zero. No assumption that belt lies in a plane. Threshold ≈65.53° is diagnostic only; exact expression used. No proof yet that actual maximizer satisfies these restrictions.
+
+## 4. An obstruction to fixed-belt antipodalization
+There is a fixed equatorial cyclic pentagon on S² for which every antipodal pair of apices gives strictly smaller area than some nonantipodal apex pair, still forming a strict simplicial convex pentagonal bipyramid. Thus any proof reducing a global T5 maximizer to antipodal apices must move the belt jointly, or exploit its stationary/geometric constraints: maximizing over apices alone is insufficient.
+
+Proof. For a directed edge of an equatorial pentagon of azimuth gap φ∈(0,π), let ℓ=2sin(φ/2), k=cos(φ/2), n be horizontal unit vector at midpoint azimuth, t=Jn the directed unit edge vector. The base endpoints have line r·n=k and z=0. The two triangles joining this base edge to ±u, u∈S², have total area
+ℓ/2 [sqrt(1+k²−(u·t)^2−2k u·n)+sqrt(1+k²−(u·t)^2+2k u·n)].
+Indeed distance squared of u to the line is (u·n−k)^2+(u·e3)^2 =1+k²−(u·t)^2−2k u·n; similarly for −u. By concavity of sqrt this sum is ≤ℓ sqrt(1+k²−(u·t)^2)≤ℓ sqrt(1+k²), the value for ±e3. Equality requires u·n=u·t=0 since k>0. In a true strict T5 the ten triangles are the facets, so centered antipodal apices maximize over all antipodal choices for this fixed equatorial belt. Degenerate or different combinatorial types are not required for the claim; if desired, fixed-ring planar convex hull may lose faces when the antipodal axis lies in the equator, but that cannot be a strict T5.
+
+Now use the nonantipodal pair u±=(a,±sqrt(1−|a|²)), a horizontal and small. Then each pair of triangles has equal areas, total ℓ sqrt(1+k²−2k a·n−(a·t)^2). The total S(a) of ten face areas is differentiable near 0 and
+∇S(0)=−Σ W(φ_i)n_i, W(φ)=sinφ/sqrt(1+cos²(φ/2)).
+For the ring at azimuths 0,π/2,π,3π/2,7π/4, gaps π/2,π/2,π/2,π/4,π/4, the first three midpoints sum to −n* where n*=e(7π/4) (complete square's four midpoint vectors sum 0). The two shorter edge midpoint directions are ±π/8 from n*, their sum 2C n* with C=cos(π/8). Thus Σ W n=[2C W(π/4)−W(π/2)]n*. Both scalar terms positive and (2C W(π/4))²=2C²/(1+C²)>2/3=W(π/2)² since C²>1/2. Hence ∇S(0)·(−n*)>0. By differentiability S(−εn*)>S(0) for all sufficiently small positive ε. Origin is in interior of this equatorial convex ring (all gaps<π); sufficiently small a is also in its interior. The poles have heights ±sqrt(1−|a|²)>0 and common projection a, so both pyramidal fans give strict triangular facets: each upper face plane through an edge has the lower pole strictly on interior side since a is strictly inside the base polygon, and all other belt vertices strictly on interior side. Analogous lower facets. Thus strict T5 preserved and comparison exact.
+
+### Fixed planar equatorial belt optimization structure
+The upper or lower fan area at any projected apex a with |a|≤1 is 1/2 Σ ℓ_i sqrt(1+k_i²−2k_i a·n_i−(a·t_i)^2). On the interior of admissible disk this is strictly concave in a: each radicand is nonnegative concave quadratic, sqrt is strictly concave increasing, and for distinct a,b either t_i·(a−b)≠0 (strict quadratic concavity) or n_i·(a−b)≠0 (distinct affine radicands since k_i>0), guaranteeing strict Jensen for a single edge when positive. Thus unique optimal projected apex on any convex admissible subset if attained, and upper/lower fans have identical objective. This explains why reflection symmetric nonantipodal poles arise when holding irregular ring fixed, and why regular ring is special: horizontal weighted balance ΣW n=0.
+
+
+## 5. What remains open
+The separate face upper bounds alone cannot prove unrestricted antipodal optimality: as gap sequences approach (0,π/2,π/2,π/2,π/2), their sum approaches 1+4√3, strictly above the regular area. The independently optimized narrow edge requires nonzero opposite latitudes while the adjacent wide edges require zero latitudes, so this relaxation ignores real compatibility. Section 4 rules out optimizing apices with a fixed belt as a general route to antipodalization. Narrow-gap antipodal and arbitrary nonantipodal cases remain, as do non-bipyramid candidates not excluded by the earlier combinatorial work. No full solution or external priority asserted.
+
+## 6. Verification record
+Two cold derivations of the local theorem used paired cross products and a direct Gram-determinant expansion respectively. Both checked all eleven directions modulo rotations and the strict negative-definite quadratic form. A separate 300-direction floating-point check corroborated the analytical form but is not its proof. Two independent audits of the exact piecewise envelope reconstructed all boundary maxima, the narrow-branch squaring condition, and equality. One ran 68,019 exact rational-grid cases; the second ran a 100,000-case numerical check. Both found no violation. Two independent audits of the fixed-ring obstruction reproduced its exact derivative sign and strict supporting-plane geometry. All general conclusions rely on the analytic proofs, not finite samples. `verify-algebra.mjs` is an additional exact polynomial coefficient replay executed in the JavaScript runtime (see output). No machine-formalized general theorem is claimed.
