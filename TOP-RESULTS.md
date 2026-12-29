@@ -1,6 +1,10 @@
 # One hundred and seventy-six research programs worth reading first
 
 
+**[Matricial dimension computable for every additive submonoid over every number field](Algebra/Chinn-Feng-Garcia-Jiang-MatricialDimension-AllAdditiveSubmonoids-20261229/README.md)** · Full algorithmic determination of the source's arbitrary-semigroup problem: decide minimum dimension and construct a minimum-size matrix, even with infinitely many gaps, via decidable finite adeles and continuous stable-unit Fitting projections. [Six-page proof](Algebra/Chinn-Feng-Garcia-Jiang-MatricialDimension-AllAdditiveSubmonoids-20261229/manuscript.pdf) and [numerical-semigroup five-page companion](Algebra/Chinn-Feng-Garcia-Jiang-MatricialDimension-AllNumberFields-20261229/manuscript.pdf); both dual hard audits, classical adele and multiplicity prior credited. No efficient complexity or closed-form classification; priority provisional.
+
+
+
 **[Four points always suffice for three colors in max-norm Ramsey theory](Geometry/Natalchenko-Sagdeev-FourPoint-MaxNorm-ThreeColors-20261229/README.md)** · Affirmative answer to Natalchenko–Sagdeev's 2024 larger-configuration question for every metric space with at least four points. Reflection-polychromatic line coloring, explicit cyclic seam and exact C++ enumeration of 1,650,177 normalized cases, zero unresolved; [four-page manuscript](Geometry/Natalchenko-Sagdeev-FourPoint-MaxNorm-ThreeColors-20261229/manuscript.pdf), dual hard audits and fresh independent replay. Published translation-only prior credited; no Lean or two-color classification claim. Priority provisional.
 
 

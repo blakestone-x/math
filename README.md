@@ -340,6 +340,10 @@
 
 
 
+**[Matricial dimension computable for every additive submonoid over every number field](Algebra/Chinn-Feng-Garcia-Jiang-MatricialDimension-AllAdditiveSubmonoids-20261229/README.md)** · Full algorithmic determination of the source's arbitrary-semigroup problem: decide minimum dimension and construct a minimum-size matrix, even with infinitely many gaps, via decidable finite adeles and continuous stable-unit Fitting projections. [Six-page proof](Algebra/Chinn-Feng-Garcia-Jiang-MatricialDimension-AllAdditiveSubmonoids-20261229/manuscript.pdf) and [numerical-semigroup five-page companion](Algebra/Chinn-Feng-Garcia-Jiang-MatricialDimension-AllNumberFields-20261229/manuscript.pdf); both dual hard audits, classical adele and multiplicity prior credited. No efficient complexity or closed-form classification; priority provisional.
+
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 **Geometric entropy priority correction (28 December):** [He WRS-P004712-v1](https://worldresearchstate.com/research/papers/WRS-P004712/v/1/) already covers all labelled Euclidean varying-radius regimes, including near-diameter cube and torus. [Exact packet comparison](Probability/Vippathalla-Coon-Badiu-Random-Geometric-Graph-Entropy-All-Fixed-Radii-Exact-Universal-Region-20261226/Priority-Editorial-20261228.md) distinguishes remaining general-norm, dense structural and explicit one-dimensional refinements. All priority provisional.
