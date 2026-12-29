@@ -1,0 +1,14 @@
+import Full
+#print axioms RationalEllipseMax.midpoint_identity
+#print axioms RationalEllipseMax.midpoint_strict
+#print axioms RationalEllipseMax.example_strict_midpoint
+#print axioms RationalEllipseMax.example_nonquadratic
+#print axioms RationalEllipseMax.shear_difference
+#print axioms RationalEllipseMax.shear_indefinite
+#print axioms RationalEllipseMax.lin_injective
+#print axioms RationalEllipseMax.lin_midpoint
+#print axioms RationalEllipseMax.finite_max_strict
+#print axioms RationalEllipseMax.intMax_sum_squares
+#print axioms RationalEllipseMax.branch_scale
+#print axioms RationalEllipseMax.max_scale
+#print axioms RationalEllipseMax.finite_rational_distance_sum_squares

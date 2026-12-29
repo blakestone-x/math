@@ -1,0 +1,7 @@
+# Sharp L1 concentration in the Paley–Wiener space: every fraction, interval rigidity and uniqueness
+
+[Seven-page manuscript (PDF)](manuscript.pdf) · [LaTeX](manuscript.tex) · [Verification](VERIFICATION.md).
+
+For integrable entire functions of exponential type at most one, the sharp L1 concentration problem is attained on an interval for every prescribed length, and every extremizing measurable set is an interval up to null sets. The normalized centered real maximizer is unique, even and positive on the interval, with only simple real zeros outside; complex extremizers differ by scalar phase. Finite trigonometric profiles converge under scaling to the entire profile, and normalized centered maximizers converge locally uniformly and in L1 after cutting to one period.
+
+Malykhin–Ryutin established the sharp half-mass threshold and explicitly anticipated arbitrary-fraction trigonometric-to-entire transference in their 2014 paper, §6. Areshidze established the finite arbitrary-fraction theorem in [arXiv:2612.43261](https://arxiv.org/abs/2612.43261). The present result supplies the entire-space equality characterization and convergence; neither the transference idea nor the half-mass value nor the finite theorem is new. No effective convergence modulus or closed numerical constant for every fraction is asserted. Two independent internal audits; prose proof, priority provisional; no external peer review.
