@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\sig}{\operatorname{sig}}
+\newcommand{\nae}{\textsc{Monotone NAE-3SAT}}
+\title{\bf Learning a single tree-pattern transformation\\ is NP-complete}
+\author{Blake Stone\\ \small Independent research, with AI assistance}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Neider, Sabellek, Schmidt, Vehlken and Zeume (ICDT 2025) asked whether a single tree-pattern transformation that explains each input pair in one step can be learned in polynomial time. We prove that the decision problem is NP-complete, even on ordered full binary combs over the fixed alphabet $\bits$. Binary signatures in a collection of common, root-forced examples enforce a choice of one input variable for each output position. In clause examples, the freedom to choose the position of the transformation realizes disjunction. The resulting reduction from monotone not-all-equal 3-SAT uses only a logarithmic number of anchor examples, in addition to two examples for each clause. The hardness concerns the simultaneous restriction to one rule and one step, not the previously known case of one step and an unrestricted number of rules.
+\end{abstract}
+
+\section{The problem}
+In the tree-pattern model of \cite{neider}, a pattern is a finite ordered rooted tree whose vertices carry either literal alphabet symbols, node variables, or tree variables. A node variable captures the label of the matched vertex; a tree variable occurs at a leaf of the pattern and captures the entire rooted subtree at its match. Repeated variables must capture equal labels or isomorphic labelled ordered subtrees, as appropriate. Matching is injective and preserves the number and order of children at every non-tree-variable node.\footnote{Tree-variable leaves are allowed to capture nontrivial subtrees, as in the source's Figure~1 and Appendix~D, Claim~29 and Example~31. We use that intended semantics.} A transformation consists of a body pattern and a head pattern, with every variable of the head occurring in the body. It replaces the subtree matched by the body by the head with its variables substituted. The rest of the tree remains unchanged.
+
+Given pairs of source and target trees, the learning problem asks whether at most $r$ such transformations can explain every pair in at most $s$ steps. Theorem~4 of \cite{neider} proves NP-completeness for $s=1$ with $r$ unrestricted, and for $s=3,r=2$. Their Proposition~5 shows binary trees and a binary alphabet suffice for the former hardness result. Appendix~D, Proposition~24 gives a polynomial-time algorithm when $s=r=1$ and the application position in each sample is prescribed. Section~5 asks whether the unrestricted-position problem with $s=r=1$ is polynomial-time solvable. We answer that question in the negative unless $\mathrm P=\mathrm{NP}$.
+
+\begin{theorem}
+\label{thm:main}
+The decision version of learning tree-pattern transformations is NP-complete when $s=r=1$, even when every source and target is a full ordered binary comb over $\bits$. In particular, their underlying undirected maximum degree is at most three.
+\end{theorem}
+For NP membership, if all input pairs are identical, zero transformations suffice. Otherwise a successful rule must explain an unequal pair in one step, so by injectivity its body and head contain at most the number of vertices of that pair's source and target respectively. Variable names may be renamed using polynomially many indices. Guess the patterns and a common application position in each unequal source--target pair, and check the exact matches and capture consistency, the unchanged context and the head substitution by comparing explicit finite subtrees. This certificate is polynomial, also in accordance with Proposition~3 and Theorem~4 of \cite{neider}. It remains to establish hardness.
+
+\section{The comb and the anchor examples}
+We reduce from $\nae$ on $m\geq3$ variables $X_1,\ldots,X_m$, equivalently two-colourability of a $3$-uniform hypergraph, a classical NP-complete problem \cite{schaefer}. Each triple of distinct variables must contain a true and a false variable. Replace each not-all-equal condition by a positive OR clause and a negative OR clause on the same triple. We construct one example for each of these homogeneous clauses, as well as a common family of examples that we call anchors.
+
+For $L\geq 1$, the comb with $L$ groups has $4L$ internal spine vertices $p_1,\ldots,p_{4L}$. Its root is $p_1$. At $p_j$, the left child is a leaf $q_j$ and the right child is $p_{j+1}$, except that the right child of $p_{4L}$ is a terminal leaf $q_*$. The tree has $8L+1$ vertices. The four successive side leaves in group $i$ are denoted
+\[
+ M_i=q_{4i-3},\qquad T_i=q_{4i-2},\qquad
+ F_i=q_{4i-1},\qquad O_i=q_{4i}.
+\]
+They will serve as marker, true, false and output leaves. Position indices are relative to the root of the comb being considered.
+
+\subsection*{Signatures}
+First consider the positions of the $m$-group comb. Assign every position its own abstract signature class, with the sole identification that $T_i$ and $F_i$ share a class $A_i$ for each $i$. Thus there are $7m+1$ classes. Choose an integer
+\[
+ \ell=\lceil\log_2(8m+2)\rceil+2
+\]
+and assign a distinct nonconstant binary vector of length $\ell$ to each class, subject to the complementary pairs
+\[
+ \sig(O_i)=\mathbf 1-\sig(A_i)\quad(1\le i\le m),
+ \qquad \sig(p_1)=\mathbf 1-\sig(M_1).
+\]
+These pairs involve distinct classes. The remaining classes are singletons. Such an assignment is obtained by partitioning nonconstant words in $\bits^\ell$ into complementary pairs, assigning one fresh pair to each of the $m+1$ required pairs and one member of a fresh pair to every remaining singleton. There are $2^{\ell-1}-1>7m+1$ pairs; enumerating them takes polynomial time since $2^\ell=O(m)$.
+
+For each coordinate $b\in[\ell]$, make an anchor pair of $m$-group combs. In the source, every position receives bit $b$ of its signature. The target agrees with the source except for these changes:
+\begin{enumerate}
+ \item the root label becomes the source label of $M_1$;
+ \item the label of $O_i$ becomes the source label of $T_i$ (which equals that of $F_i$), for each $i$.
+\end{enumerate}
+Every anchor changes its root and every output leaf: the signatures are complementary at those pairs of positions. Every position in either the sources or the targets has a nonconstant vector of labels across the anchor family.
+
+\begin{lemma}[Anchor forcing]
+\label{lem:anchor}
+Any one rule explaining all anchors has all $4m$ spine positions explicitly present as node-variable vertices in both patterns, and every side leaf and the terminal leaf is present. It uses no literal labels. Its head root copies the source label at $M_1$, and every head spine vertex other than the root copies the source label at its own position. The variable at each head output leaf $O_i$, whether a node or a tree variable, has all of its body occurrences among $T_i,F_i$.
+\end{lemma}
+\begin{proof}
+The application root is the root of each anchor because that label changes. Since the source and target shapes do not vary among anchors, every occurrence of a pattern vertex matches the same position in all anchors: each non-tree-variable parent's children must correspond exactly in their fixed order, and tree-variable positions have no children in the pattern. A literal would thus require some position to have a constant signature, which is impossible.
+
+Every target subtree rooted at a spine vertex $p_j$ contains $O_m$. Its shape could match a source subtree only at $p_j$ itself: successive spine suffixes have distinct sizes and all other subtrees are leaves. Even there its labels differ, since $O_m$ changes in every anchor. Consequently no such target subtree can be a substituted tree variable. Every head spine vertex is explicitly present and is a node variable. Exact child correspondence forces every side leaf and the terminal leaf to be present in the head.
+
+The head variable at $p_{4m}$ must have a body occurrence with label equal to it across all anchors. Its target signature is unchanged and unique among source positions, so that occurrence must be at $p_{4m}$ in the body. All preceding body spine positions must therefore be explicitly present and cannot be tree variables. Every body spine vertex has two children as above, so all side leaves and the terminal leaf are present. Similarly the head root copies the unique source signature of $M_1$, while all other head spine vertices copy their own unchanged unique signatures.
+
+Finally, the target signature at $O_i$ equals that of $A_i$ and occurs in the source precisely at $T_i,F_i$. If the head output leaf is a node variable, all body occurrences must have matching labels across every anchor coordinate. If it is a tree variable, all its body occurrences must capture single leaves with those same signatures, since the head capture is a single leaf in each anchor. Thus in either case every occurrence is one of $T_i,F_i$, as claimed. A variable repeated at both locations requires their labels to agree in any successful match.
+\end{proof}
+
+The lemma does not require the terminal pattern leaf to be a tree variable rather than a node variable. A rule that uses a node variable there may match fewer positions in the clause examples, which is harmless for the hardness implication.
+
+\section{The clause examples}
+For each homogeneous clause on an index set $C\subseteq[m]$, $|C|=3$, construct a source and target comb with $L=2m-1$ groups. Their common middle group is group $m$. The source labels and single target change are specified in Table~\ref{tab:labels}. Every marker leaf is $0$. The spine vertex at the beginning of group $g$, namely $p_{4g-3}$, is labelled $0$ precisely when
+\[
+ 1\le g\le m\quad\text{and}\quad m-g+1\in C,
+ \tag{1}\label{eq:gate}
+\]
+and is $1$ otherwise. Each nonmarker spine vertex is labelled the complement of its own left-leaf label in the source. All spine labels remain unchanged in the target, even at the vertex adjacent to the changed output leaf. The terminal leaf is $0$. These specifications determine every label, and the only source--target difference is at $O_m$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lcccc}
+\toprule
+Group & $M_g$ & $T_g$ & $F_g$ & $O_g$ (source $\to$ target)\\
+\midrule
+$g\ne m$ & $0$ & $0$ & $0$ & $0\to0$\\
+$g=m$, positive clause & $0$ & $0$ & $1$ & $1\to0$\\
+$g=m$, negative clause & $0$ & $0$ & $1$ & $0\to1$\\
+\bottomrule
+\end{tabular}
+\caption{Side-leaf labels of a clause example. All other labels are specified in the text.}
+\label{tab:labels}
+\end{table}
+
+\begin{lemma}[Application positions]
+\label{lem:location}
+If a rule explaining the anchors also explains a clause example, the application root is the beginning of a group $g$ satisfying \eqref{eq:gate}. The changed leaf in that example is exactly the relative output position $O_i$ of the rule, where $i=m-g+1\in C$.
+\end{lemma}
+\begin{proof}
+The body root has two children by Lemma~\ref{lem:anchor}, so the application root must be an internal spine vertex. It must be an ancestor of the uniquely changed leaf $O_m$ to preserve the surrounding context. At the application root the rule copies the source label of its own left leaf, again by Lemma~\ref{lem:anchor}. But every spine label stays unchanged in the clause target. Every nonmarker has the opposite label from its source left leaf. Every forbidden marker has label $1$ and its marker leaf is $0$. Therefore only the permitted marker beginnings can be application roots. This also excludes the spine vertex adjacent to the changed leaf: the copy is from its \emph{source} left leaf.
+
+The complete body and head spine of length $4m$ align with the clause comb starting at group $g$. Group $m$ of the clause comb is relative group $i=m-g+1$ in that alignment, so the changed leaf is relative $O_i$. There are enough groups for the prefix at each permitted position, since $g+m-1\le 2m-1$. Equation~\eqref{eq:gate} gives $i\in C$.
+\end{proof}
+
+\section{Correctness of the reduction}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose first that the not-all-equal instance has a satisfying assignment. Use the $m$-group comb as body, labelling each spine and side-leaf vertex with a distinct node variable and the terminal leaf with a tree variable $Y$. The head has the same shape and uses the same variables at the same positions, except the root uses the body marker $M_1$ variable and each output $O_i$ uses its body $T_i$ variable if $X_i$ is true, and its $F_i$ variable if $X_i$ is false. Every head variable occurs in the body; repeated occurrences are permitted. This rule explains every anchor by applying at its root.
+
+For a positive or negative clause, select a satisfied literal $i\in C$ and apply the rule at the beginning of group $g=m-i+1$. The root copies its marker label without changing, by \eqref{eq:gate}. The relative output at each nonmiddle group has no effect because the three side labels $T,F,O$ there are equal. The middle output copies the appropriate $0$ or $1$ to give exactly the prescribed target. All other positions retain their labels and the continuation tree variable $Y$ preserves the suffix after the matched prefix, possibly just the terminal leaf when $g=m$. Thus the same rule explains every clause in one step.
+
+Conversely, let a rule explain all examples. For each $i$, choose one body occurrence of the variable at head output $O_i$. By Lemma~\ref{lem:anchor} it occurs at $T_i$ or $F_i$. Set $X_i$ true in the first case and false in the second. This assignment is fixed independently of any clause. If a variable occurs at both $T_i,F_i$, either may be selected; at an actual application where these labels differ the repeated-variable constraint would prohibit their joint capture.
+
+For any homogeneous clause, Lemma~\ref{lem:location} supplies an actual allowed application with relative index $i\in C$. Its output at the changed leaf $O_m$ copies the source label of $T_m$ if our chosen body occurrence is $T_i$, and of $F_m$ otherwise. These labels are distinct. For a positive clause the target label is $0$, so the selected variable must be true. For a negative clause the target label is $1$, so it must be false. Thus a literal in the clause is satisfied. This argument applies to every example, so all positive and negative clauses are satisfied by the same assignment. In particular every original triple contains both a true and a false variable, as required.
+
+\enlargethispage{2\baselineskip}There are $O(\log m)$ anchor pairs and two clause pairs per original triple, with $8m+1$ and $8(2m-1)+1$ vertices per tree respectively. Both the examples and the signatures are constructed in polynomial time over the fixed alphabet $\bits$. All pairs are unequal, so zero steps cannot explain any of them. NP membership was proved in Section~1, completing the proof.
+\end{proof}
+
+\paragraph{Scope.}
+The reduction separates arbitrary application positions from fixed-root tractability in \cite{neider}. It does not settle NP membership for the general multi-step problem, where intermediate trees may be exponentially large; see also the recent methodological discussion of the original results in \cite{senellart}. We make no claim about any author's implementation. This proof is a theoretical reduction in the stated pattern model.
+
+\paragraph{AI disclosure.}
+This work was developed with AI assistance. The proof, including the signature construction and the reduction in both directions, received independent adversarial mathematical checks. These are internal checks, not external peer review or a formal proof of the whole reduction.
+
+\begin{thebibliography}{9}
+\bibitem{neider}
+D.~Neider, L.~Sabellek, J.~Schmidt, F.~Vehlken and T.~Zeume.
+Learning Tree Pattern Transformations.
+\emph{28th International Conference on Database Theory (ICDT 2025)},
+LIPIcs 328, article 24, pp.~24:1--24:20.
+\href{https://doi.org/10.4230/LIPIcs.ICDT.2025.24}{doi:10.4230/LIPIcs.ICDT.2025.24}.
+Long version: \href{https://arxiv.org/abs/2410.07708v2}{arXiv:2410.07708v2}.
+
+\bibitem{schaefer}
+T.~J.~Schaefer. The complexity of satisfiability problems.
+\emph{Proceedings of the 10th Annual ACM Symposium on Theory of Computing (STOC 1978)}, pp.~216--226.
+
+\bibitem{senellart}
+P.~Senellart and A.~Gnatenko. Machine-Checking Two Years of Database Theory Complexity Results, with Logic and with Machines. \href{https://arxiv.org/abs/2612.18682v1}{arXiv:2612.18682v1}, December 2026, p.~43.
+\href{https://pierre.senellart.com/publications/senellart2026machine.pdf}{Author-hosted manuscript}.
+\end{thebibliography}
+\end{document}

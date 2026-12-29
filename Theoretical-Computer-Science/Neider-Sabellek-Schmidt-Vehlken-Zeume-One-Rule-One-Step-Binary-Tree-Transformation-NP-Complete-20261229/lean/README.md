@@ -1,0 +1,2 @@
+# Lean core (partial)
+19 named theorems, 38 standard-or-fewer axiom reports during independent Full and Check replay. Actual computable complementary finite bit signatures, literal source and target exact origin matching, root marker, output T/F only, unchanged spine origin, exclusion of literals, clause guards and alignment and exact positive/negative NAE encoding. Tree transformation structural matching, subtree exclusion and NP-completeness inference remain prose. No admissions or warnings. SHA256 Full.lean 7a49e45daa83f24650ba4e3baf6c9b9ab93ff7f919845c1b0d132fc78fda858a.
