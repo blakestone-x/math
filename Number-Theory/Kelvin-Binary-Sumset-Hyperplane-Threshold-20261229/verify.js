@@ -1,0 +1,6 @@
+function bin(n,k){let r=1n;for(let i=1;i<=k;i++)r=r*BigInt(n-i+1)/BigInt(i);return r}
+function pop(x){let c=0;while(x){x&=x-1;c++}return c}
+function rank(a){let b=Array(30).fill(0),r=0;for(let x of a){while(x){let i=31-Math.clz32(x);if(b[i])x^=b[i];else{b[i]=x;r++;break}}}return r}
+for(let n=2;n<=4;n++){let N=1<<n,maxL=0,maxAff=0;for(let mask=1;mask<(1<<N);mask++){let a=[];for(let i=0;i<N;i++)if(mask>>i&1)a.push(i);let sum=new Uint8Array(N);for(let x of a)for(let y of a)sum[x^y]=1;let B=[];for(let x=0;x<N;x++)if(!sum[x])B.push(x);let noL=rank(B.map(x=>x|N))>rank(B),noAff=B.length&&rank(B.map(x=>x^B[0]))===n;if(noL)maxL=Math.max(maxL,a.length);if(noAff)maxAff=Math.max(maxAff,a.length)}let m=n&~1,expected=(1n<<BigInt(n-1))-(bin(m,m/2)<<BigInt(n-m))/2n;if(BigInt(maxAff)!==expected||BigInt(maxL)!==expected)throw Error("exhaustive");console.log(n,maxL,maxAff)}
+for(let n=2;n<=14;n++){let m=n&~1,N=1<<n,M=1<<m,s=M-1,A=[];for(let x=0;x<M;x++)if(pop(x)<m/2){A.push(x);if(n>m)A.push((x^s)|M)}let sum=new Uint8Array(N);for(let x of A)for(let y of A)sum[x^y]=1;let B=[];for(let x=0;x<N;x++)if(!sum[x])B.push(x);if(rank(B.map(x=>x^B[0]))!==n)throw Error("bad witness");console.log(n,A.length,B.length)}
+
