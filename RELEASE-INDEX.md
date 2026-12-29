@@ -62,6 +62,9 @@
 
 **[Actual rhombus geometric and finite incidence core Lean-verified](Geometry/Clemen-Fuhrer-RocheNewton-Geometric-Sidon-Rhombus-Free-All-Planar-20261228/Lean-Actual-Geometry-Incidence/README.md)** · Literal arbitrary distinct real planar points, rhombus Γ≤2 and Δ3≤3, exact finite bad-rhombus/line-incidence injection and alteration. 51 declarations, 102 independent standard-only reports; Szemerédi–Trotter/Guo–Warnke and full asymptotic Ω(n^(2/3)) remain prose.
 
+
+**[Supercritical surface branching normalized limit law](Probability/Grebenkov-Ye-Surface-Branching-Normalized-Limit-Law-20261229/README.md)** · Constructive exact moment-resolvent characterization, extinction atom, uniform exponential moment and sharp small-positive power γ/λ for finite positive boundary rates on C² domains. Source Eq82 formal recurrence and classical Schröder laws credited; perfect absorption q_a=∞ open. Two cold audits.
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
