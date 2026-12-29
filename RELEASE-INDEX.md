@@ -215,6 +215,9 @@
 
 **[Haar quantum channel non-unitality: all-rank uniform moment corrections](Quantum-Information/Pawela-Puchala-Zyczkowski-HaarNonunitality-AllRankMomentExpansion-20261229/README.md)** · All-order explicit joint trace-moment expansion, simultaneous arbitrary environment/rank, rank-starved and free-binomial phase classification. Source sparse and fixed-environment classical cases credited; no edge or hardware claim. Two cold audits. [Paper](Quantum-Information/Pawela-Puchala-Zyczkowski-HaarNonunitality-AllRankMomentExpansion-20261229/manuscript.pdf).
 
+
+**[Haar quantum channel non-unitality: general-environment soft and hard edges](Quantum-Information/Pawela-Puchala-Zyczkowski-HaarNonunitality-GeneralEnvironment-Edges-20261229/README.md)** · Extends source uniform-environment edge transfer to two explicit sparse-rank sufficient regimes, fixed-offset hard edge with q→0 alone. Two cold audits, classical Wishart priors credited. [Paper](Quantum-Information/Pawela-Puchala-Zyczkowski-HaarNonunitality-GeneralEnvironment-Edges-20261229/manuscript.pdf).
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
