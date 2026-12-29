@@ -10,3 +10,6 @@ Substantial AI assistance disclosed; no external peer review.
 
 
 **Lean-verified deterministic pendant-path subcase.** [Exact graph-level finite-stage proof](lean-pendant/README.md) of percolation from a fully active Cartesian layer assuming an injective F-minus-leaf embedding, transitive first factor, connected second factor, and a leaf with degree-two support. 34 declarations/68 reports in two fresh pinned replays. This is not the full clean-edge or probabilistic all-forest theorem.
+
+
+[Lean-checked clean-edge slice copy and activation](lean-pendant/CLEAN-SLICE.md) (49 combined theorem declarations/98 reports): explicit allocated blocks, translated graph embeddings, disjoint slices, actual injective copy and all remaining edges active. Existence of allocation from forest components and full threshold proof remain prose.

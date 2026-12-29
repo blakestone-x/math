@@ -40,3 +40,6 @@ PendantBootstrap.transitive_product.{u_2, u_3} {V : Type u_2} {U : Type u_3} {K 
 PendantBootstrap.connected_product.{u_2, u_3} {V : Type u_2} {U : Type u_3} {K : SimpleGraph V} {H : SimpleGraph U}
   (hK : K.Connected) (hH : H.Connected) : (PendantBootstrap.Product K H).Connected
 PASS proof module and standalone importer, two fresh pinned replays. 34 declarations /68 axiom reports; no warnings or admissions.
+
+
+[Lean-checked clean-edge slice copy and activation](CLEAN-SLICE.md) (49 combined theorem declarations/98 reports): explicit allocated blocks, translated graph embeddings, disjoint slices, actual injective copy and all remaining edges active. Existence of allocation from forest components and full threshold proof remain prose.
