@@ -15,6 +15,12 @@
 - **[Exact finite-dimensional passive heat trace rank criterion](Analysis/Liu-Wu-Passive-Heat-Trace-Generic-Finite-Dimensional-Rank-20261229/README.md):** generic nonnegative reference for arbitrary finite 3D absorption and time-contrast spaces and admissible fixed nonnegative q*, source visibility exactly the full-rank method condition. [Lean finite evaluation selection](Analysis/Liu-Wu-Passive-Heat-Trace-Generic-Finite-Dimensional-Rank-20261229/Lean/EvaluationQuotient/README.md); source PDE trace and Runge prior, no global identifiability/noise claim.
 
 
+### New proof candidates for outside review (29 December, 07:07 CST)
+
+- **[Direct weighted entropy contraction for variable ellipsoid kernels](Analysis/Andrieu-Power-All-Lp-Weighted-Poincare-Variable-Ellipsoid-20261229/Direct-Entropy-Contraction/README.md):** exact one-step entropy contraction and reversible MLSI under explicit assumptions, source divergence question. Source compact smoothing and classical entropy prior.
+- **[Products of chains fail nested comparable-closure minimizers](Discrete-Mathematics/Couch-Kalinowski-EtAl-Comparable-Closure-Products-Of-Chains-20261229/README.md):** exact piecewise minima and infinite negative examples for [3]×[n] and [2]²×[n], literal source Q6.5. No full poset classification.
+
+
 ### New proof candidates for outside review (29 December, 07:01 CST)
 
 - **[All-Lp weighted Poincaré transfer with variable ellipsoid proposals](Analysis/Andrieu-Power-All-Lp-Weighted-Poincare-Variable-Ellipsoid-20261229/README.md):** explicit source §6 variable-position and all-p incl p1 extension, variational gap, local MH minorization; source cutoff and prior methods credited.

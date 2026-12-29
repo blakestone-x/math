@@ -1,0 +1,3 @@
+# Internal audit
+
+Two independent hard audits of 8,993-byte proof checked local conditional Bregman/entropy Fisher two cases, derivative density ratio with support and clipping, exact entropy chain and variational inf under π domination, invariant P identity, reversible MLSI tangent, and automatic marginal domination with reverse local ellipsoid/log-determinant exponent. Both pass. Direct current source §6/§7, rolling90d/24m/historical, own/Kelvin, direct WRS and relevant prior checks found no matching scoped transfer; standard MLSI and conditional entropy/Gibbs and smoothing antecedents credited. Internal audit not peer review; priority provisional.

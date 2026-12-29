@@ -1,0 +1,3 @@
+# Internal audit
+
+Two independent hard audits of exact 9,516-byte proof checked source Question6.5, all occupied-chain cases for both exact piecewise minimum formulas (including capped prefix+suffix union, adjacent chains, extreme blocks), strict crossing and even-size tie, and forced nonextendable optimum for all specified n. Both passed. Direct primary, own/Kelvin, live WRS/exact topic and rolling90d/24m/historical equivalent formulations searched. Daykin–Kleitman–West and Bashov comparability antecedents, Hasse graph isoperimetry distinct. No general classification or minimal global witness assertion. Internal audit not peer review.
