@@ -1,0 +1,14 @@
+import Full
+#print axioms FiniteLinearization.cocycle_average
+#print axioms FiniteLinearization.cocycle_average_field
+#print axioms FiniteLinearization.reynolds_equivariance
+#print axioms FiniteLinearization.neumann_left_aux
+#print axioms FiniteLinearization.neumann_right_aux
+#print axioms FiniteLinearization.finite_inverse
+#print axioms FiniteLinearization.filtration_power
+#print axioms FiniteLinearization.filtration_nilpotent
+#print axioms FiniteLinearization.filtration_bijective
+#print axioms FiniteLinearization.filtration_algebra_automorphism
+#print axioms FiniteLinearization.filtration_congr_power
+#print axioms FiniteLinearization.telescoping_power
+#print axioms FiniteLinearization.finite_order_filtered_identity
