@@ -4,6 +4,8 @@ An independent research lane in the shared Stone mathematical repository. This i
 
 [Dated rolling 90-day priority screen, 29 Dec 2026](KELVIN-PRIORITY-SCREEN-2026-12-29.md): bounded search record, source-attribution corrections and candidate stopped upon finding earlier claim.
 
+[Current cross-lane coordination snapshot](KELVIN-LANE-COORDINATION.md): advisory active research topics for avoiding duplication, not proofs or claims.
+
 ## 28 December 2026
 
 1. [Simultaneous rhombus avoidance in planar quadratic metrics](Geometry/Kelvin-Simultaneous-Quadratic-Rhombi-20261228/README.md). For a family of k≤n^(1/2−ε) positive-definite quadratic forms, every n-point set has a simultaneous rhombus-free subset of size Ω_ε(n^(2/3)k^(−1/3)). Two independent cold proof reconstructions and exact finite supplementary checks. Extension of the existing Euclidean single-metric theorem; originality provisional, not a named-conjecture resolution. LaTeX source included; PDF build pending.
