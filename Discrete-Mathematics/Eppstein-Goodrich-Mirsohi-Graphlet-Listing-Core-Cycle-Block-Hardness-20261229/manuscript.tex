@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\LICL}{\operatorname{LICL}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ot}{\widetilde O}
+\newcommand{\TDC}{\textup{TDC}}
+\newcommand{\SDTC}{\textup{SDTC}}
+\title{Conditional barriers to output-sensitive induced graphlet listing:\\ homomorphic cores and cycle blocks}
+\author{Research manuscript}
+\date{29 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Eppstein, Goodrich and Mirsohi ask which connected graphlets on seven or more vertices admit output-sensitive listing on bounded-arboricity hosts. Under the Triangle Detection Conjecture, we rule out near-linear input-plus-output time for every fixed pattern whose homomorphic core contains an induced cycle of length at least six. The reduction uses the earlier colorful construction of Bera, Pashanasangi and Seshadhri, with cores forcing color preservation and a clone construction lifting this to induced detection. Separately, we obtain the same barrier for every connected pattern with a cycle block of length at least six and no induced cycle of that length in any other block. The eight-cycle instance of this second result uses the stronger bounded-degree triangle hypothesis. In particular, the latter family includes all connected unicyclic patterns with cycle length at least six, subject to that qualification. As a corollary of the colorful construction and an earlier counting theorem, homomorphism \emph{existence} on bounded-degeneracy hosts has a conditional complexity dichotomy determined by the longest induced cycle of the core. These results do not constitute a classification of induced graphlet listing.
+\end{abstract}
+
+\section{Introduction}
+
+For a fixed connected simple graph $H$, an induced graphlet listing algorithm on a simple graph $G$ reports all vertex subsets inducing $H$, once each. Write $n=|V(G)|$, $m=|E(G)|$, $\alpha=\alpha(G)$ for its arboricity, and $t$ for the number of outputs. Eppstein, Goodrich and Mirsohi \cite{egm} show that for fixed connected $H$ on $3\leq k\leq6$ vertices, other than $C_6$, such a list can be produced in deterministic $O(n+\alpha^{k-2}m+t)$ time. Their Theorem~16 excludes an analogous bound for $C_6$ under the Triangle Detection Conjecture. Section~7 asks which additional patterns on seven or more vertices admit the bound.
+
+We use the ordinary Triangle Detection Conjecture (\TDC{}) in the form that there is a constant $\gamma>0$ such that detecting a triangle in a graph with $m$ edges requires $m^{1+\gamma-o(1)}$ expected time in the standard word-RAM model with logarithmic word size. Only the consequent exclusion of a deterministic $m^{1+o(1)}$ algorithm is needed below. For one case we use the stronger hypothesis (\SDTC{}) that triangle detection on $N$ vertices of maximum degree at most $\sqrt N$ requires $N^{2-o(1)}$ time, as in \cite{abkz}.
+
+A \emph{core} of $H$ is an induced subgraph $C$ admitting a retraction $H\to C$ and having no endomorphism other than automorphisms. This is a homomorphic core, not a minimum-degree core. Let $\LICL(C)$ denote the maximum length of an induced cycle in $C$, or zero when there is none. A cycle block of $H$ is a block (maximal 2-connected subgraph, with bridges also treated as blocks) that is itself a cycle.
+
+\begin{theorem}[Core obstruction]\label{thm:core}
+Let $H$ be a fixed connected simple graph whose homomorphic core $C$ satisfies $\LICL(C)\geq6$. Under \TDC{}, no deterministic worst-case induced graphlet listing algorithm for $H$ has running time
+\[
+     \Ot\bigl(n+f(\alpha)m+t\bigr)
+\]
+for any function $f$ of the arboricity alone. This holds even when the input arboricity is bounded by a constant depending only on $H$.
+\end{theorem}
+
+\begin{theorem}[Cycle-block obstruction]\label{thm:block}
+Let $H$ be a fixed connected simple graph with a block equal to $C_\ell$, where $\ell\geq6$, and suppose no other block of $H$ contains an induced $C_\ell$.
+If $\ell\ne8$, then under \TDC{}, no deterministic worst-case graphlet listing algorithm for $H$ runs in $\Ot(n+f(\alpha)m+t)$ for any function $f$.
+If $\ell=8$, the same conclusion holds under \SDTC{}. In both cases the host arboricity can be restricted to a constant depending only on $H$.
+\end{theorem}
+
+Theorem~\ref{thm:block} applies in particular to every fixed connected unicyclic pattern with cycle length at least six. Neither theorem asserts that the remaining patterns are listable in near-linear input-plus-output time.
+
+\paragraph{Relationship to earlier work.}
+Bera, Pashanasangi and Seshadhri \cite{bps20} already use edge subdivision with balanced lengths to obtain lower bounds for counting cycles of length at least six, except eight. Their later work \cite{bps21} obtains a dichotomy for homomorphism \emph{counting} and constructs a graph divided into pattern-labeled classes whose colorful matches encode triangles. We use that colorful construction, but force the required labels by a homomorphic core and lift to induced detection by cloning. Counting hardness alone does not imply the present output-sensitive listing lower bounds, since the number of outputs could be arbitrarily large. The final no-output timeout is the same device used for the six-cycle in \cite[Theorem~16]{egm}. The stronger assumption in the eight-cycle case of Theorem~\ref{thm:block} comes from the four-cycle detection lower bound of Abboud, Bringmann, Khoury and Zamir \cite[Theorem~6.2 and Corollary~1.11]{abkz}.
+
+\section{A colorful cycle construction}\label{sec:construction}
+
+Let $F$ be an input for triangle detection with $M\geq1$ edges. Remove isolated vertices and relabel the remaining vertices by sorting the edge list. There are at most $2M$ remaining vertices, and this preprocessing takes $\Ot(M)$ time. Replace every vertex by three copies in pairwise disjoint independent sets $A,B,D$. For every edge $xy$ of $F$ and each unordered pair of distinct classes add both possible cross-class edges between the copies of $x$ and $y$. This tripartite graph $F'$ has at most $6M$ edges and $6M$ vertices, and contains a triangle if and only if $F$ does.
+
+Fix an integer $\ell\geq6$ and positive integers $a,b,c$ summing to $\ell$, each equal to $\lfloor\ell/3\rfloor$ or $\lceil\ell/3\rceil$. In particular they are at least two. Replace each $A$--$B$ edge by a path of $a$ edges, each $B$--$D$ edge by a path of $b$ edges, and each $D$--$A$ edge by a path of $c$ edges. Take all new internal vertices distinct. Denote the resulting graph by $L$. Its vertices and edges number $O_\ell(M)$. Order the internal vertices first and the original vertices last; every internal vertex has at most two later neighbors and the original vertices are independent. Thus $L$ has degeneracy at most two.
+
+Label its original vertices by the three original classes, and label internal vertices by their position on their class-pair path (using the order $A,B,D,A$). There are exactly $\ell$ labels, which may be arranged around the cycle $C_\ell$. Every edge joins consecutive labels, and the labeling defines a graph homomorphism $L\to C_\ell$.
+
+\begin{lemma}[Colorful and uncolored cycles]\label{lem:cycle}
+A cycle of length $\ell$ in $L$ that uses each of the $\ell$ labels exactly once, in their prescribed cyclic order, exists if and only if $F$ has a triangle. If $\ell\neq 8$, the same statement holds for any cycle of length $\ell$ in $L$, without a label constraint. Every simple cycle of $L$ is induced.
+\end{lemma}
+\begin{proof}
+A triangle of $F'$ contains one vertex of each original class, and its three subdivided paths give a colorful cycle of length $a+b+c=\ell$. Conversely, a cycle using all prescribed labels must follow one full subdivided edge path between each consecutive pair of original classes. This follows because every internal vertex belongs to exactly one such path and has degree two. Contracting those three paths gives a triangle in $F'$.
+
+More generally, every simple cycle of $L$ uses full subdivided edge paths, hence corresponds to a simple cycle of $F'$; its distinct original vertices are distinct on the cycle in $F'$. If $\ell\ne8$, then
+\[
+                 4\lfloor\ell/3\rfloor>\ell .
+\]
+Indeed this holds for $\ell=6,7$, and for $\ell\geq9$ write $\ell=3q+j$ with $q\geq3$ and $0\leq j\leq2$. Consequently a cycle in $L$ of length $\ell$ must correspond to a triangle: a cycle with at least four original edges would be too long.
+
+Finally, a chord of any such simple cycle would have an internal subdivision vertex as an endpoint, since the original vertices are independent. That vertex already has its two incident edges on the cycle, and no third edge exists.
+\end{proof}
+
+The colorful construction is the one used in substance in \cite[Section~5]{bps21}. The uncolored reduction for $\ell\ne8$, including the exceptional length eight, is from \cite[Section~4]{bps20}.
+
+\section{Forcing labels by homomorphic cores}
+
+Fix $H$ as in Theorem~\ref{thm:core}. Let $C$ be its core and $p:H\to C$ a retraction. For completeness, a finite graph has such a core: take an endomorphism of $H$ with minimum image vertex set $S$ and set $C=H[S]$. Its restriction to $S$ must be injective, since otherwise composing the endomorphism with itself reduces the image. The restriction is consequently an automorphism of $C$: a bijective homomorphism of a finite simple graph to itself permutes its edges. Composing with the inverse automorphism gives a retraction. A non-injective endomorphism of $C$, composed with the retraction, would contradict minimality of $S$.
+
+Choose an induced cycle $Q=C_\ell$ in $C$, $\ell\geq6$. Use the labels from Section~\ref{sec:construction} as the vertices of $Q$ in their cyclic order. Extend $L$ to a graph $J$ by adding a single vertex for each vertex of $C$ outside $Q$. Join added vertices according to the edges of $C$ between their labels, and join each added vertex to all vertices of $L$ of precisely those cycle labels adjacent to its label in $C$. There are no other edges. As $Q$ is induced in $C$, the labeling is a homomorphism
+\[
+                 \lambda:J\longrightarrow C .
+\]
+The host $J$ has $O_H(M)$ vertices and edges, and its degeneracy is at most $2+|V(C)|$ (put the additional vertices last).
+It has a colorful copy of $C$ if and only if $F$ contains a triangle. In fact, one may select the colorful cycle in $L$ and all fixed vertices to obtain an \emph{induced} colorful copy of $C$, and conversely any colorful copy restricts to the designated cycle, so Lemma~\ref{lem:cycle} applies. No claim is made that an arbitrary uncolored copy of $C$ in $J$ must be colorful absent the argument that follows.
+
+\begin{lemma}[Cloning and induced embeddings]\label{lem:clone}
+There is a graph $J_H$ with $O_H(M)$ vertices and edges and degeneracy at most $|V(H)|(2+|V(C)|)$ that contains an induced copy of $H$ if and only if $F$ has a triangle.
+\end{lemma}
+\begin{proof}
+Replace every vertex $v$ of $J$ with label $u=\lambda(v)$ by a set of distinct clones
+\[
+          \{(v,x):x\in V(H),\ p(x)=u\}.
+\]
+For distinct clones put
+\[
+ (v,x)\sim(w,y)\quad\Longleftrightarrow\quad
+ vw\in E(J)\ \text{and}\ xy\in E(H).
+\]
+There are no edges between clones of the same vertex of $J$. The graph $J_H$ admits a homomorphism to $C$ by $(v,x)\mapsto\lambda(v)$. Each vertex is replaced by at most $|V(H)|$ clones, and each old edge gives at most $|V(H)|^2$ edges. Thus the size bound holds; placing clones consecutively in an ordering of the old vertices also proves the degeneracy bound.
+
+If $F$ has a triangle, take an induced colorful copy of $C$ in $J$, indexed by its vertices $v_u$ of label $u\in V(C)$. Define
+\[
+                  x\longmapsto(v_{p(x)},x).
+\]
+The map is injective. When $xy$ is an edge of $H$, $p(x)p(y)$ is an edge of $C$, hence the underlying old vertices are adjacent by the colorful embedding; the clones are adjacent by construction. When $xy$ is not an edge of $H$, the clones are not adjacent, regardless of the old adjacency. So this is an induced copy of $H$.
+
+Conversely, suppose there is a copy of $H$ in $J_H$ (even a non-induced copy suffices here). Compose its embedding with the homomorphism $J_H\to C$ and restrict to $C\subseteq H$. The resulting endomorphism of $C$ is an automorphism. For each core label $u$, the image of the preimage of $u$ under this automorphism is a clone of an old vertex $v_u$ of label $u$. The old vertices $v_u$ are distinct because the labels differ. For each edge $uv$ of the designated induced cycle $Q$, its automorphic preimage is an edge in $C$, hence in $H$; the corresponding clones are adjacent and therefore the old vertices $v_u,v_v$ are adjacent in $J$. Those old vertices, in the cycle labels, lie in $L$. They form a colorful cycle of length $\ell$ in $L$, implying a triangle in $F$ by Lemma~\ref{lem:cycle}.
+\end{proof}
+
+\section{Cycle blocks and rooted attachments}
+
+Fix $H$ as in Theorem~\ref{thm:block}, with distinguished cycle block $Q=C_\ell$ and cyclically ordered roots $q_1,\ldots,q_\ell$. Remove the $\ell$ edges of $Q$ from $H$, retaining all vertices. Each connected component of the remaining graph contains exactly one root. It contains at least one because $H$ is connected. If it contained two distinct cycle vertices, a path in the remaining graph between cycle vertices could be trimmed to have its interior outside $Q$. That path together with the cycle would form a larger 2-connected subgraph, contrary to the assumption that $Q$ is a block. Let $R_i$ denote the component rooted at $q_i$.
+
+Every $R_i$ is an induced subgraph of $H$ on its own vertices: removed edges join distinct roots, never two vertices in one $R_i$. No $R_i$ contains an induced $C_\ell$, because any such cycle in $H$ lies in a block, and it cannot be the distinguished cycle block (the edges of that block were removed); all other blocks are assumed to have no induced $C_\ell$.
+
+For $\ell\ne8$, use the uncolored reduction of Section~\ref{sec:construction}. For $\ell=8$, start instead with an arbitrary input for four-cycle detection, discard isolates and double-subdivide every edge. A cycle of length eight in the resulting graph $L$ exists exactly when the original graph contains a four-cycle. As above, every cycle in $L$ is induced, the size is linear, and degeneracy is at most two. Under \SDTC{} the existence of a near-linear four-cycle detector contradicts \cite[Theorem~6.2 and Corollary~1.11]{abkz}; their lower bound is $m^{1+(3-\omega)/(2(5-\omega))-o(1)}$ under that hypothesis, where $\omega<3$ is the matrix multiplication exponent. We do not assert this four-cycle lower bound under the original \TDC{}.
+
+\begin{lemma}[Attaching rooted components]\label{lem:attachment}
+Let $L$ be either host just described. There is a graph $L_H$ with $O_H(|V(L)|+|E(L)|)$ vertices and edges, degeneracy at most $\max\{2,|V(H)|-1\}$, that contains an induced $H$ if and only if $L$ has a cycle of length $\ell$.
+\end{lemma}
+\begin{proof}
+At every vertex $v$ of $L$, attach one fresh copy of each rooted graph $R_i$, identifying its root with $v$ and retaining all its edges. All nonroot vertices are distinct across attachments; there are no other edges. For the degeneracy bound, put all nonroot vertices before those of $L$. Each nonroot vertex has neighbors only in a single attached copy, hence at most $|V(H)|-1$ later neighbors. The remaining ordering is the original degeneracy ordering of $L$. The size bound follows because the number and sizes of attached graphs per base vertex are fixed.
+
+Every simple cycle lies entirely within $L$ or entirely within one attached copy: any cycle passing from the interior of a rooted attachment to the exterior and back must repeat the root as an intermediate vertex. Each attachment is induced-$C_\ell$-free. Thus an induced copy of $H$ would provide an induced $C_\ell$ in the base $L$.
+
+Conversely a cycle of length $\ell$ in $L$ is induced. Order its vertices around the cycle and take the corresponding attached copy of $R_i$ at its $i$th vertex. Their union is precisely an induced $H$: only the roots belong to the base cycle, there are no edges between different attachments except their original cycle edges, and each attachment is an induced rooted component of $H$.
+\end{proof}
+
+\section{Consequences for output-sensitive listing and detection}
+
+A graph with degeneracy at most $d$ has arboricity at most $d$. One way to see this is to orient edges forward in a degeneracy ordering and give the outgoing edges from each vertex distinct colors in $\{1,\ldots,d\}$. Each color is a forest. Indeed, an undirected cycle of one color would require all its vertices to have out-degree one along that cycle, yielding a directed cycle contrary to the ordering.
+
+Suppose a deterministic algorithm lists induced $H$-copies in worst-case time $\Ot(n+f(\alpha)m+t)$. For either construction above the host size and edge count are $O_H(M)$ and its arboricity is bounded by some constant $D_H$. For inputs having no outputs, the running time is bounded by $\Ot_H(M)$, since $\max_{0\leq j\leq D_H} f(j)$ is a finite constant independent of $M$. Fix such a zero-output time bound, increasing its constant to include finitely many small instances if needed.
+
+Run the assumed listing algorithm on the reduction, stopping when it outputs any copy, terminates without any output, or exceeds that zero-output bound. In the first and third cases answer yes to the original detection problem, in the second answer no. A zero-output input cannot exceed its running-time bound, and a nonzero-output input cannot terminate with no output. Thus the decision is correct and takes $\Ot_H(M)$ time even if the listing algorithm has arbitrarily long initial output delay. This is exactly the timeout device of \cite[Theorem~16]{egm}.
+
+Lemmas~\ref{lem:clone} and \ref{lem:attachment} now prove Theorems~\ref{thm:core} and \ref{thm:block}: the resulting near-linear detector contradicts \TDC{} or, for the stated eight-cycle attachment instance, \SDTC{}. We address deterministic worst-case total running time; a randomized expected-time listing variant requires a corresponding bounded-error detection hypothesis and is not asserted here.
+
+\begin{corollary}[Homomorphism existence]\label{cor:hom}
+Let $H$ be a fixed connected simple graph with homomorphic core $C$. If $\LICL(C)\leq5$, then deciding whether a homomorphism $H\to G$ exists takes near-linear time in the size of a bounded-degeneracy input graph $G$. If $\LICL(C)\geq6$, then under \TDC{} there is no such deterministic near-linear-time algorithm even when the degeneracy bound depends only on $H$.
+\end{corollary}
+\begin{proof}
+Since $H$ retracts onto $C$ and $C$ is a subgraph of $H$, homomorphisms $H\to G$ exist exactly when homomorphisms $C\to G$ exist. In the first case, count the $C$-homomorphisms using \cite[Theorem~1.1]{bps21} and test positivity. Its bound is $f(d)m\log n$ for $d$-degenerate hosts; including $O(n)$ input reading is harmless. A single-vertex core is trivial. No equality of the counts for $H$ and $C$ is claimed.
+
+In the second case, use the graph $J$ of Section~3 directly, without clones. A colorful $C$-copy in $J$ gives a homomorphism $H\to J$ by the retraction. Conversely, any homomorphism $H\to J$ composed with $\lambda:J\to C$ restricts to a core endomorphism $C\to C$. As in the reverse direction of Lemma~\ref{lem:clone}, this is an automorphism, so the images of the inverse images of the designated cycle labels give a colorful $\ell$-cycle in $L$. Thus $J$ admits an $H$-homomorphism exactly when $F$ has a triangle. The construction is linear in input size up to preprocessing, with constant degeneracy, proving the conditional lower bound.
+\end{proof}
+
+\paragraph{Scope.}
+The last corollary concerns the existence of a homomorphism, not homomorphism counting or induced graphlet listing. The two graphlet families are sufficient obstructions, not an exhaustive list of hard graphlets. In particular the arguments give no upper bound for patterns outside them. They also do not answer the question of the optimal exponent in $\alpha$ for readily listable graphlets.
+
+\begin{thebibliography}{9}
+
+\bibitem{egm}
+D. Eppstein, M. T. Goodrich, and K. Mirsohi.
+\newblock Listing graphlets from degeneracy orders.
+\newblock \emph{arXiv:2612.45356}, 2026, version 1.
+\newblock \url{https://arxiv.org/abs/2612.45356}.
+
+\bibitem{bps20}
+S. K. Bera, N. Pashanasangi, and C. Seshadhri.
+\newblock Linear time subgraph counting, graph degeneracy, and the chasm at size six.
+\newblock In \emph{11th Innovations in Theoretical Computer Science Conference (ITCS 2020)}, LIPIcs 151, 38:1--38:19, 2020.
+\newblock \href{https://doi.org/10.4230/LIPIcs.ITCS.2020.38}{doi:10.4230/LIPIcs.ITCS.2020.38}.
+
+\bibitem{bps21}
+S. K. Bera, N. Pashanasangi, and C. Seshadhri.
+\newblock Near-linear time homomorphism counting in bounded degeneracy graphs: the barrier of long induced cycles.
+\newblock In \emph{Proceedings of the 2021 ACM--SIAM Symposium on Discrete Algorithms (SODA)}, 2315--2332, 2021.
+\newblock \url{https://arxiv.org/abs/2010.08083}.
+
+\bibitem{abkz}
+A. Abboud, K. Bringmann, S. Khoury, and O. Zamir.
+\newblock Hardness of approximation in P via short cycle removal: cycle detection, distance oracles, and beyond.
+\newblock In \emph{Proceedings of the 54th ACM Symposium on the Theory of Computing (STOC)}, 2022.
+\newblock \url{https://arxiv.org/abs/2204.10465}.
+
+\end{thebibliography}
+\end{document}

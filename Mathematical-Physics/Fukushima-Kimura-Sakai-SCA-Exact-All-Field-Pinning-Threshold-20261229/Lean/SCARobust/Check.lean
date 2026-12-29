@@ -1,0 +1,22 @@
+import Full
+#print axioms SCARobustFormal.spin_neg
+#print axioms SCARobustFormal.ground_exact
+#print axioms SCARobustFormal.pairs_exact
+#print axioms SCARobustFormal.ground_count
+#print axioms SCARobustFormal.pair_count
+#print axioms SCARobustFormal.fiber_count
+#print axioms SCARobustFormal.nonuniform
+#print axioms SCARobustFormal.energy_flip
+#print axioms SCARobustFormal.field_flip
+#print axioms SCARobustFormal.subset_gap
+#print axioms SCARobustFormal.subset_gap_attained
+#print axioms SCARobustFormal.bilinear_flip
+#print axioms SCARobustFormal.bilinear_self
+#print axioms SCARobustFormal.cross_field
+#print axioms SCARobustFormal.add_field
+#print axioms SCARobustFormal.block_pair_flip
+#print axioms SCARobustFormal.block_pair_diag
+#print axioms SCARobustFormal.literal_gap
+#print axioms SCARobustFormal.field_const
+#print axioms SCARobustFormal.spin_deficit
+#print axioms SCARobustFormal.block_pin_attainment

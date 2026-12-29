@@ -1,0 +1,5 @@
+# Conditional bounded-degeneracy graphlet listing hardness from cores and cycle blocks
+
+Two broad negative families addressing source Eppstein–Goodrich–Mirsohi §7: fixed patterns with homomorphic core containing an induced cycle of length ≥6, and rooted cycle-block extensions including all unicyclic patterns of cycle length ≥6. Conditional output-sensitive deterministic listing barriers under the source triangle-detection conjecture; cycle-block length 8 explicitly requires the stronger sparse-triangle hypothesis. The core clone lift and colorful-copy automorphism argument eliminate color filtering. Earlier Bera et al. counting, balanced subdivisions and colorful host constructions and Abboud et al. C4 hardness are credited. Separate conditional homomorphism-existence dichotomy via cores; no count identity or complete induced-listing classification, no extrapolation to randomized assumptions.
+
+[Proof](manuscript.pdf) · [LaTeX](manuscript.tex) · [BibTeX](references.bib). Two independent mathematical hard audits and direct source/recent/historical priority gate provisionally clear. Conditional results, no external expert review or full formalization.
