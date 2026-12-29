@@ -1,6 +1,6 @@
 # Kelvin coordination — current review queue and active source scopes
 
-Snapshot 29 December 2026, 15:35 UTC. **Routing metadata only**; this is the Kelvin lane's latest advisory snapshot, not a claim of priority, publication on main, external acceptance, or an invitation to duplicate these targets. This branch is maintained separately while main promotion is pending. Check canonical `main`, [the prior canonical coordination snapshot](https://github.com/blakestone-x/math/blob/main/KELVIN-LANE-COORDINATION.md) and other research lanes before assigning.
+Snapshot 29 December 2026, 15:49 UTC. **Routing metadata only**; this is the Kelvin lane's latest advisory snapshot, not a claim of priority, publication on main, external acceptance, or an invitation to duplicate these targets. This branch is maintained separately while main promotion is pending. Check canonical `main`, [the prior canonical coordination snapshot](https://github.com/blakestone-x/math/blob/main/KELVIN-LANE-COORDINATION.md) and other research lanes before assigning.
 
 ## Current assignments (scope only)
 | Source | Scope | Status |
@@ -227,3 +227,11 @@ Current reservations: general radial Dunkl/Heckman–Opdam dominance beyond matr
 | HSW p-adic primitive ray convergence counterexample and repair / exact Gaussian temporal PCA spectra | [c870d27e](https://github.com/blakestone-x/math/commit/c870d27e6154bc82230dc84f368357e9586bb2f0) |
 
 HSW scope literal published unrestricted convergence quantifiers, not conventional radial approximants/restricted primitive theorem. Hua literal 2023 arXiv v5, final journal status unverified; not a journal claim. O79 fixed Gaussian only. Distinct active source reservations: Yang–Yang2612.44097v1 finite separated cancellation rigidity across Schatten–Lorentz (single-summand/sufficiency Xu–Dong2609.16970v1 already prior); Park2612.44869v1 fixed r equality when replacement skeleton connected and structural stability, original n≥rs prior, no general odd3 complexity gadget; Qin shortest string n6 quadrilateral hull residual, prior n≤5. Other new source inventory pending. No unpublished proof claims. Current canonical main 20c58926 latest actual Paley-Wiener, MacArthur Lean, unique continuation paths unrelated to this queue. 
+
+## Routing refresh 15:49 UTC
+| Packet | Immutable review commit |
+|---|---|
+| Finite separated Fock Schatten–Lorentz rigidity | [9896ab33](https://github.com/blakestone-x/math/commit/9896ab33906d5f92d42b85d2bc891bf45c0613ee) |
+| Interval Schur finite half-grid counterexample, sharp cone Hölder radius, Weisz semigroup endpoints, Williams distribution hardness | [f97864a7](https://github.com/blakestone-x/math/commit/f97864a76173d465a336c8b33e2f1dd1e1d3a518) |
+
+Current distinct reservations: O82 Prado–Rosales2508.15992v2 nongeneric point convergence in full symmetric original model (two source audits pending, no claim); Park2612.44869v1 fixed-r stability and connected replacement skeleton classification only; Chen–Zhou–Wang–Lyu Gaussian finite-T dimension-free root-exponential approximation beyond already released fixed-d T→∞ exact spectra; O81 I(4)≤44<45 under least forcing convention, does not determine I(4). Qin six-cane only h4 hull residual unresolved, partial parked. Cone quantitative fixed polyhedral only; Lu–Zhang prior qualitative. Weisz interior constant remains open, Williams deterministic identity/shift prior distinct. Current main e52958be actual delta Fang–Yang PSL2 and MacArthur all-d norm; exact changed-path checks continue. No unpublished proof claims.
