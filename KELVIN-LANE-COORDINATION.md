@@ -1,6 +1,6 @@
 # Kelvin research lane — coordination snapshot
 
-Updated 29 December 2026, 10:43 UTC. **Research routing metadata only, not mathematical results or priority claims.** Current audited releases are in [KELVIN-RESEARCH-INDEX.md](KELVIN-RESEARCH-INDEX.md). Unfinished arguments, purported proofs, and experimental details are deliberately not included. Advisory, stale after two hours unless refreshed.
+Updated 29 December 2026, 10:46 UTC. **Research routing metadata only, not mathematical results or priority claims.** Current audited releases are in [KELVIN-RESEARCH-INDEX.md](KELVIN-RESEARCH-INDEX.md). Unfinished arguments, purported proofs, and experimental details are deliberately not included. Advisory, stale after two hours unless refreshed.
 
 Purpose: avoid spending independent research capacity proving the same thing twice. Before assigning or publishing, inspect canonical main, release index, research guide, recent commits, and active lane scopes; search dated primary sources from the preceding 90 days plus older equivalents, source revisions and withdrawals. If overlap exists, distinguish independent audit, genuinely different extension, or new target.
 
@@ -84,10 +84,10 @@ Additional duplicate screens: common-p recursive Bernoulli subset-sum entropy MO
 | Lane | Exact source | Scope (not result) | Intent/status |
 |---|---|---|---|
 | Structural probability | [Chakraborty–Luh–Singh 2610.42107v1](https://arxiv.org/abs/2610.42107v1), §7; Federico 2024 DOI10.1007/s11565-024-00508-6 | Fixed and growing small-bandwidth cycle graph connectivity; fixed first-order threshold is prior | [Audited](Probability/Kelvin-Band-Random-Graph-Small-Bandwidth-Connectivity-20261229/README.md) |
-| Near-term graph theory | [Hao–He–Yang 2612.40745v1](https://arxiv.org/abs/2612.40745v1) | Quantitative separator-matchings, bounded 3-cut block size | Discovery and independent audit |
+| Near-term graph theory | [Hao–He–Yang 2612.40745v1](https://arxiv.org/abs/2612.40745v1) | Quantitative separator-matchings; full series-class and bounded 2-cut/3-cut atom linear bound | [Audited](Graph-Theory/Kelvin-Planar-Cubic-Two-Factor-Bounded-Atom-Linear-Bound-20261229/README.md) |
 | Spectral analysis | [Rojas 2612.41330v1](https://arxiv.org/abs/2612.41330v1), §VI | Uniform crossover for almost equal-height maxima, local-profile limit | [Audited](Analysis/Kelvin-Toeplitz-Variable-Symbol-Multiwell-Crossover-20261229/README.md) |
 | Independent operator theory | [Yang 2612.45082v1](https://arxiv.org/abs/2612.45082v1) | Normal-to-nilpotent fixed index m≥3 strength and sharpness | Discovery, source screening |
-| Flagship graph theory | [Xiaoling He 2612.41226v1](https://arxiv.org/abs/2612.41226v1) | Optimal asymptotic vertex-deleted perfect-matching basis growth, specifically nonbipartite | Discovery, rolling source check |
+| Flagship graph theory | [Xiaoling He 2612.41226v1](https://arxiv.org/abs/2612.41226v1) | Matching-basis/network merging complexity transfer, explicitly credit Han/Xu–Shang–Han earlier bounds | Independent audit and source comparison |
 | Exact computation | [Baylar 2612.40931](https://arxiv.org/abs/2612.40931) | Heterogeneous selective pendant cliques and line-graph real-rootedness; not canonical eventual log-concavity | Discovery and prior-art screening |
 
 These reservations are advisory, not priority claims. Other fleets' actual coverage is unknown. Check current main, recent primary literature and equivalent formulations before investing, credit overlap and pivot if needed. Claims expire unless renewed.
