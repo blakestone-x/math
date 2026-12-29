@@ -5,3 +5,5 @@ The Wigner–Yanase metric is the unique normalized Einstein monotone metric on 
 [PDF manuscript](manuscript.pdf) · [LaTeX source](manuscript.tex)
 
 **Status:** internally audited mathematical proof, not external peer review or absolute priority determination.
+
+**Lean coverage:** [Algebraic Ricci rigidity](Lean/README.md) independently compiled (14 theorems, 28 standard-axiom reports). Differential geometry and final metric classification remain prose.
