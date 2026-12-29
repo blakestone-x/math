@@ -1,0 +1,293 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{Q}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\E}{\mathcal E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Arg}{\operatorname{Arg}}
+\title{Exact locality thresholds and diamond-norm limits\\ for number-conserving qubit circuits}
+\author{Blake Stone\\ AI-assisted research manuscript}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize exactly which number-conserving unitary channels can be synthesized using few-qubit number-conserving gates and an arbitrary fixed ancillary state. Charge-saturated support, rather than rank alone, governs the obstruction. For full charge-saturated support, the criterion depends on the first nonzero integral Taylor coefficient of the sector-determinant phase polynomial. In particular, a target with a nontrivial alternating determinant phase requires exactly as many full-rank ancillary qubits as system qubits whenever the locality is smaller than the system size and at least two. This contrasts with the established single clean-ancilla construction. We also exhibit a single circuit using just one maximally mixed ancillary qubit, without classical random circuit selection, that strictly beats Kurganskiy's ancilla-free mixed-unitary optimum for every target of nonzero alternating phase at locality $n-1$. Its reduced error is an exactly computable binary dephasing channel. The underlying locality constraints and independent sector controllability are due to Marvian; the results here concern the mixed-environment cancellation problem posed in Kurganskiy's December 2026 preprint. For all fixed few-body localities we also give an exact finite min-max formula for the coherent ancilla-free diamond distance, in terms of a determinant torus and explicit zonotope facets. We do not determine the optimal strictly positive mixed-ancilla approximation error, the general mixed-unitary convex-hull formula, or dissipative protocols.
+\end{abstract}
+\section{Setting and results}
+For $n$ qubits write $Q_n=\sum_{i=1}^n |1\rangle\langle1|_i$ and decompose their Hilbert space into weight sectors $\mathcal H_q$ of dimensions $d_q=\binom nq$. A number-conserving unitary $V$ has blocks $V_q\in U(\mathcal H_q)$. Let $\E_V(\rho)=V\rho V^\dagger$. For a fixed density matrix $\sigma$ on $r$ ancillary qubits, an allowed protocol uses an arbitrary finite sequence of unitary gates each acting on at most $k$ qubits, each conserving the local number, with all subsets allowed, followed by discarding the ancilla:
+\[
+ \E_U^\sigma(\rho)=\Tr_A[U(\rho\otimes\sigma)U^\dagger].
+\]
+Here $r=0$ is permitted and represents a trivial environment. No intermediate resetting, measurement, postselection, or extra clean ancillary register is allowed. Number conservation of the local gates is equivalent to their extensions commuting with the total number.
+ 
+For determinant phases $\theta_q\in\mathbb R$, $e^{i\theta_q}=\det V_q$, let
+\[
+ D_V(z)=\sum_{q=0}^n\theta_qz^q,\qquad
+ d_j(V)=[w^j]D_V(w-1)
+ =\sum_{q=j}^n(-1)^{q-j}\binom qj\theta_q\pmod{2\pi}.
+\]
+We regard these coefficients as elements of $\mathbb R/(2\pi\mathbb Z)$. Denote by $s(V)$ the first index with $d_j(V)\ne0$, or $n+1$ if there is none. In particular
+\[
+  e^{i d_0(V)}=\chi(V)
+      =\prod_{q=0}^n(\det V_q)^{(-1)^q}.
+\]
+The alternating phase is the invariant used in \cite{Kurganskiy}.
+
+\begin{theorem}[Exact synthesis with a full-rank environment]\label{thm:exact}
+Let $n\ge2$, $r\ge0$, and $k\ge2$. For any fixed full-rank $\sigma$ on $r$ ancillary qubits and any number-conserving $V$ on $n$ qubits, the channel $\E_V$ is exactly obtainable by an allowed protocol if and only if
+\[
+ d_j(V)=0\quad\text{for all integers }0\le j<\min(n-k,n-r).
+\]
+Equivalently, $\max(k,r)\ge n-s(V)$. The criterion is unchanged by allowing classical mixtures of the allowed protocols. If $[\sigma,Q_r]=0$, the same criterion holds with the additional requirement that the environment be returned unchanged and uncorrelated with the system, for every input. Where the criterion fails, the minimum diamond error, even over classical mixtures, is strictly positive.
+\end{theorem}
+
+Thus if $\chi(V)\ne1$ and $2\le k<n$, precisely $n$ full-rank ancillary qubits are necessary and sufficient for exact synthesis. This includes every nontrivial multiply controlled phase $C^{n-1}P(b)$, with $b\not\equiv0\pmod{2\pi}$. For a maximally mixed register, exact synthesis can return it unchanged. At $r=n$ a particularly simple joint target is $V\otimes V^\dagger$; all its number-sector determinants equal one. More generally, if $k<n-s(V)$, the exact mixed-ancilla count is $n-s(V)$.
+
+\begin{theorem}[All ancillary states]\label{thm:all}
+Let $S=\operatorname{supp}\sigma$ and define its charge-saturated support
+\[
+ T=\operatorname{span}\{e^{itQ_r}s:t\in\mathbb R,\ s\in S\}
+   =\bigoplus_{b=0}^r \Pi_b S,
+\]
+where $\Pi_b$ is the projection onto the $b$-excitation sector and $\Pi_b S$ denotes its linear image. In the preceding setting with arbitrary $\sigma$, exact reachability of $\E_V$ holds if and only if either $T$ is proper, or $T$ is full and the determinant condition of Theorem \ref{thm:exact} holds. The same criterion holds for classical mixtures, and when $\sigma$ commutes with $Q_r$ it also holds with unchanged, uncorrelated ancillary return. Failure of the criterion gives strictly positive minimum diamond error, also over classical mixtures.
+\end{theorem}
+In particular, for a rank-deficient charge-diagonal state every target can be implemented at locality two, even if the rank is $2^r-1$. In contrast, a coherent pure one-qubit state with both computational components nonzero has full charge-saturated support and faces the full-rank criterion.
+
+Kurganskiy's ancilla-free formula \cite{Kurganskiy} gives, for $\Phi=\Arg\chi(V)\in(-\pi,\pi]$ and locality $n-1$ ($n\ge3$), the minimum diamond distance over classical mixtures of number-conserving unitaries as
+\begin{equation}\label{eq:source}
+ 2\sin(|\Phi|/2^n)\sin((2\pi-|\Phi|)/2^n).
+\end{equation}
+The source poses whether a mixed-ancilla protocol can improve this optimum. Our next theorem gives an affirmative answer for every $\Phi\ne0$, already with one maximally mixed ancillary qubit.
+
+\begin{theorem}[Strict one-mixed-ancilla improvement]\label{thm:one}
+Let $n\ge3$, $k=n-1$, and $V$ be any number-conserving $n$-qubit unitary with $\Phi=\Arg\chi(V)\ne0$. Define
+\[
+ A_n=\sum_{a=0}^n\binom na|a-n/2|.
+\]
+There exists a single allowed joint circuit using one ancillary qubit initialized in $I_2/2$ whose reduced channel satisfies
+\[
+ \|\E_U^{I/2}-\E_V\|_\diamond
+   =2\sin^2\!\left(\frac{\Phi}{2 A_n}\right)
+   < 2\sin(|\Phi|/2^n)\sin((2\pi-|\Phi|)/2^n).
+\]
+The marginal ancilla is unchanged; its correlation with the system is not generally zero. The equality gives the error of the exhibited protocol, not the optimum over all such protocols.
+\end{theorem}
+
+The contrast is exact: one full-rank ancillary qubit strictly improves the error for all nontrivial phases, but no fewer than $n$ can remove it entirely in this locality class.
+
+\section{Determinant constraints in integral coordinates}
+We first write a convenient equivalent form of the known locality restrictions. Let $G_{N,k}$ be the group generated by all number-conserving gates on at most $k$ of $N$ qubits. In this section $2\le k\le N$; for $k>N$ replace it by $N$. For a joint number-conserving $X$, form $D_X$ as above with $N$ in place of $n$.
+
+\begin{lemma}[Exact group description]\label{lem:group}
+The unitary $X$ is in $G_{N,k}$ if and only if the coefficients of $w^j$ in $D_X(w-1)$ vanish modulo $2\pi$ for all $0\le j<N-k$.
+\end{lemma}
+\begin{proof}
+Let $L$ be a gate on $m\le k$ qubits with determinant phases $\alpha_a$ on its local weight-$a$ sectors. The global determinant phase on weight $q$ of $L\otimes I$ is
+\[
+ \sum_{a=0}^m \binom{N-m}{q-a}\alpha_a\pmod{2\pi}.
+\]
+The extended gate therefore has determinant polynomial
+\[
+ (1+z)^{N-m}\sum_{a=0}^m\alpha_a z^a
+\]
+in the coefficient torus. It has the requisite zero Taylor coefficients. Products of gates add the determinant phase polynomials, proving necessity.
+
+Conversely, changing variables $z=w-1$ and $w=z+1$ gives mutually inverse integer transformations on the coefficient torus. Any phase polynomial whose low Taylor coefficients are zero modulo $2\pi$ can consequently be represented by a real lift in which those coefficients are literally zero. Thus choose
+\[
+ D(z)=(1+z)^{N-k}\sum_{a=0}^k \lambda_a z^a
+\]
+with the prescribed sector determinants. On a fixed $k$-qubit subset, select a computational basis string $x_a$ of each weight $a$; the allowed gate $\exp(i\lambda_a|x_a\rangle\langle x_a|)$ adds the corresponding term $\lambda_a z^a(1+z)^{N-k}$. Their product $X_0$ matches every determinant of $X$.
+
+The remaining unitary $XX_0^\dagger$ acts as a special unitary independently within each number sector. Marvian's exact two-local semi-universality theorem \cite{Marvian2022,Marvian2024} states that these independent special-unitary actions are generated by two-local number-conserving unitaries; cf.\ Theorem IV.1$'$ and Section IV.4 of \cite{Marvian2024}. Since $k\ge2$, this residual is reachable. Hence so is $X$.
+\end{proof}
+
+In particular, the generated group is a closed subgroup of the compact product of unitary groups. Global scalar phases do not affect the low coefficients, because their phase polynomial is a multiple of $(1+z)^N$.
+
+\section{Full-rank environments: exact factorization and cancellation}
+The following factorization is elementary but crucial: an exact reduced unitary channel cannot use a full-rank ancillary register to conceal a non-product joint unitary.
+
+\begin{lemma}[Rank-one channel factorization]\label{lem:product}
+If $\sigma$ is full rank and $\E_U^\sigma=\E_V$ with $U,V$ unitary, then $U=V\otimes W$ for an ancillary unitary $W$. If $U,V$ conserve the total and system number respectively, then $[W,Q_r]=0$.
+\end{lemma}
+\begin{proof}
+Diagonalize $\sigma=\sum_a\lambda_a|a\rangle\langle a|$ with every $\lambda_a>0$. In an orthonormal ancillary output basis, the Kraus operators
+\[
+ K_{ba}=\sqrt{\lambda_a}(I\otimes\langle b|)\,U\,(I\otimes|a\rangle)
+\]
+give the reduced channel. The Choi matrix of $\E_V$ is rank one. Its decomposition into the positive rank-one matrices of these Kraus vectors implies each $K_{ba}$ is proportional to $V$, since all vectors orthogonal to the Choi vector of $V$ have zero expectation. Dividing by the positive square roots shows every block of $U$ is a scalar times $V$. Thus $U=V\otimes W$; joint unitarity gives $W$ unitary. Finally, the commutator with $Q_n\otimes I+I\otimes Q_r$ equals $V\otimes[W,Q_r]$, proving the conservation assertion.
+\end{proof}
+
+We now prove Theorem \ref{thm:exact}. Given such a product, let $D_W(z)$ denote the phase polynomial of the ancillary blocks. The decomposition of a total weight-$\ell$ sector into $\mathcal H_a\otimes\mathcal H_b$ for $a+b=\ell$, and the identity
+\[
+ \det(M\otimes L)=(\det M)^{\dim L}(\det L)^{\dim M}
+\]
+for square matrices, give
+\[
+ D_{V\otimes W}(z)=(1+z)^rD_V(z)+(1+z)^nD_W(z)
+\]
+in the coefficient torus. Equivalently,
+\begin{equation}\label{eq:phase}
+ D_{V\otimes W}(w-1)=w^rD_V(w-1)+w^nD_W(w-1).
+\end{equation}
+By Lemma \ref{lem:group}, the coefficients of orders $j<n+r-k$ must vanish modulo $2\pi$. If $j<n$ and $j\ge r$, the second term is absent and the condition reads $d_{j-r}(V)=0$. These are exactly the constraints $0\le j-r<\min(n-r,n-k)$. If $j<\min(n,r)$ both contributions vanish. All other constrained coefficients have $j\ge n$ and can be independently canceled by selecting the coefficients of $D_W(w-1)$ at orders $j-n$. These satisfy $0\le j-n<r-k\le r$; where the first term is absent one selects zero.
+
+There is no obstruction to these choices: every ancillary sector has a positive finite dimension, and one can prescribe every sector determinant independently, for example using a scalar unitary on that sector with a suitable root of the prescribed determinant. The inverse integral Taylor transformation gives precisely the required sector phases. In particular, the ancilla can always be chosen scalar on each number sector. If $[\sigma,Q_r]=0$, this $W$ commutes with $\sigma$, so the product returns the environment unchanged and uncorrelated.
+
+These observations establish necessity via Lemma \ref{lem:product} and sufficiency via Lemma \ref{lem:group}. If the locality exceeds $n+r$, the group is the whole number-conserving group and the stated condition is empty. The $r=0$ case also follows immediately from Lemma \ref{lem:group}. The equivalent scalar threshold follows since the coefficients below $\min(n-k,n-r)$ vanish iff $\min(n-k,n-r)\le s(V)$, equivalently $\max(k,r)\ge n-s(V)$.
+
+To extend to classical mixtures, a mixture equal to a unitary channel has rank-one Choi matrix. Each positive component must have its Choi support in that one-dimensional ray (almost surely for an integral mixture, by applying this to a finite basis of orthogonal directions). Trace preservation fixes the scalar. Consequently each component must itself implement $\E_V$, apart from a null set. Finally $G_{n+r,k}$ is compact and the reduced channel depends continuously on its unitary. Its image is compact, and so is its convex hull in the finite-dimensional channel space by Carath\'eodory's theorem. When the exact criterion fails, neither compact set contains $\E_V$; its minimum distance from these sets in any norm, in particular diamond norm, is strictly positive. This completes Theorem \ref{thm:exact}. The proof does not provide that positive optimum.
+
+\section{Arbitrary ancillary states}
+We prove Theorem \ref{thm:all}. With the notation of Lemma \ref{lem:product}, now expand the nonzero eigenvalues of $\sigma$, using orthonormal eigenvectors $s_a$ spanning $S$. Rank-one Choi positivity again implies linear product factorization, now restricted to the support:
+\[
+ U(v\otimes s)=Vv\otimes W_0 s\qquad (s\in S)
+\]
+for a linear isometry $W_0:S\to \mathcal H_A$. The same covariance extends this product structure to the charge-saturated support. Indeed, let $R(t)=e^{itQ_r}$ and $R_S(t)=e^{itQ_n}$; since $U$ commutes with $R_S(t)\otimes R(t)$ and $V$ commutes with $R_S(t)$,
+\[
+ U(v\otimes R(t)s)
+ =(R_S(t)\otimes R(t))U(R_S(-t)v\otimes s)
+ =Vv\otimes R(t)W_0s.
+\]
+For a fixed unit system vector $v_0$, define
+$W_T(x)=(\langle Vv_0|\otimes I)U(v_0\otimes x)$ on $T$.
+The formula on spanning vectors shows $U(v\otimes x)=Vv\otimes W_Tx$ for all $x\in T$, independent of the choice of spanning representation. Unitarity makes $W_T$ isometric; the same covariance shows it intertwines charge rotations. The claimed direct sum formula for $T$ follows from discrete Fourier inversion on the $r+1$ phases $2\pi j/(r+1)$: each $\Pi_b s$ is a linear combination of rotated copies of $s$, and the reverse inclusion is immediate. If $T$ is full then $W_T$ is a unitary on the entire environmental space commuting with charge. The product cancellation theorem above applies verbatim; this gives exactly the full-rank criterion, even if $\sigma$ itself is rank-deficient.
+
+Suppose instead that $T$ is proper. It is charge-invariant, so choose some charge $b_0$ and a unit vector $e\in T^\perp$ of charge $b_0$. For each system charge $q=0,\ldots,n$, choose a unit vector $v_q$. The number-conserving unitary $C$ which multiplies $v_q\otimes e$ by $e^{i\beta_q}$ and fixes their orthogonal complement is the identity on $\mathcal H_{\rm sys}\otimes T$ and has determinant phase polynomial
+\[
+ z^{b_0}P(z),\qquad P(z)=\sum_{q=0}^n \beta_q z^q.
+\]
+Its factors need not be separately reachable; only the final product must be. Choose a baseline $V\otimes W$ with $W$ scalar on each ancillary charge sector, and set $U=C(V\otimes W)$. Since $W$ preserves $T$, this acts as $V\otimes W$ on system inputs tensored with the support of $\sigma$, and hence induces the desired reduced channel. If $\sigma$ is charge-diagonal, it is returned unchanged and uncorrelated.
+
+The joint phase polynomial in Taylor coordinates is
+\[
+ D_U(w-1)=w^rD_V(w-1)+w^nD_W(w-1)+(w-1)^{b_0}P(w-1).
+\]
+We may select the coefficients of $P$ to cancel all terms below order $n$:
+\[
+ (w-1)^{b_0}P(w-1)\equiv-w^rD_V(w-1)\pmod{w^n},
+\]
+where the coefficient arithmetic is modulo $2\pi$. Multiplication by $(w-1)^{b_0}$ on truncated degree-$<n$ polynomials is an integer lower triangular matrix with diagonal $\pm1$ and therefore has an integer inverse, also acting on the coefficient torus. This determines the first $n$ Taylor coefficients of $P$; take its degree-$n$ coefficient arbitrarily. Inverse Taylor substitution yields a valid $P(z)$ and phases $\beta_q$. All remaining constrained coefficients $n\le j<n+r-k$ can then be canceled by choosing the independent Taylor coefficients of $D_W(w-1)$ of orders $j-n$; these satisfy $0\le j-n<r-k\le r$. Again such ancillary determinant characters are arbitrary and can be realized by a sector-scalar $W$. The final product $U$ is reachable by Lemma \ref{lem:group}. This proves sufficiency for proper $T$. Compactness and rank-one Choi extremality, exactly as before, prove the mixture and positive-error assertions when $T$ is full and the criterion excludes exact synthesis. No preservation of non-charge-diagonal $\sigma$ is asserted.
+
+\section{Explicit strict improvement with one mixed qubit}
+We prove Theorem \ref{thm:one}. On the system computational basis set
+\[
+ h(x)=(-1)^a\operatorname{sgn}(a-n/2),\qquad
+ a=|x|\ne n/2.
+\]
+For even $n$, assign half the middle-weight strings $h(x)=1$ and half $h(x)=-1$. The central binomial coefficient is even, by $\binom{2m}{m}=2\binom{2m-1}{m-1}$. Thus this defines a diagonal self-adjoint involution $h$, both of whose eigenvalues occur (weights zero and one already give opposite signs for $n\ge3$). It conserves system number. Put $f(z)=\sum_x h(x)z^{|x|}$. Binomial symmetry and balanced middle assignments give
+\begin{align*}
+ f(-1)&=\sum_x(-1)^{|x|}h(x)=0,\\
+ f'(-1)&=-\sum_x|x|(-1)^{|x|}h(x)=-A_n.
+\end{align*}
+In the second identity subtracting $n/2$ times the zero signed sum produces the absolute deviation.
+
+Let $Z$ denote ancillary Pauli $Z$, with eigenvalues $+1,-1$ at weights zero and one, and define the joint number-conserving unitary
+\[
+ U=(V\otimes I_2)\exp(i t h\otimes Z),
+ \qquad t=\frac{\Phi}{2 A_n}.
+\]
+To see that this joint target is reachable, apply Lemma \ref{lem:group} on $N=n+1$ qubits with $k=n-1$. The two constrained coefficients are the value and first derivative at $z=-1$. The determinant phase polynomial of $V\otimes I_2$ is $(1+z)D_V(z)$, giving value zero and derivative $D_V(-1)=\Phi\bmod 2\pi$. The diagonal correction $\exp(i t h\otimes Z)$ has polynomial $t(1-z)f(z)$. Its value at $-1$ is zero and derivative is $2tf'(-1)-tf(-1)=-2tA_n=-\Phi$. Products add these polynomials without requiring $h$ to commute with $V$. Both constrained coefficients therefore vanish modulo $2\pi$, and the joint target has a finite allowed gate synthesis.
+
+With the ancillary state $I_2/2$, the two branches implement the equally weighted unitary channels of $\exp(i t h)$ and $\exp(-i t h)$, before applying $V$. Expanding $\exp(\pm i t h)=\cos t\,I\pm i\sin t\,h$ yields
+\[
+ \E_V^{-1}\circ \E_U^{I/2}
+  =\cos^2(t)\operatorname{id}+\sin^2(t)\Ad_h.
+\]
+Hence the channel difference has diamond norm $\sin^2(t)\|\Ad_h-\operatorname{id}\|_\diamond$. The latter factor equals two: an equal superposition of one eigenvector of each sign is mapped by $h$ to an orthogonal state, giving trace distance two, and any difference of channels has diamond norm at most two. Unitary postcomposition preserves diamond norm. This proves the asserted exact constructed error. The ancillary marginal is still $I_2/2$ because the controlled unitary does not mix its branches; their different system states may correlate the systems.
+
+To compare with \eqref{eq:source}, write $S_n$ for a sum of $n$ independent symmetric Rademacher variables. Then
+\[
+ \frac{2 A_n}{2^n}=\mathbb E|S_n|\ge\mathbb E|S_3|=\frac32
+\]
+by conditional Jensen. For $\Phi\ne0$, put $a=|\Phi|/2^n$ and $b=(2\pi-|\Phi|)/2^n$. Since $n\ge3$, $0<|t|<a\le b\le\pi/4$. Strict monotonicity of the sine on this interval gives
+\[
+ 2\sin^2(t)<2\sin^2(a)\le2\sin(a)\sin(b).
+\]
+Theorem \ref{thm:one} follows.
+
+\section{Exact coherent formula at every locality}
+We give a finite formula for the coherent part of Kurganskiy's concluding question (i), which asks for the diamond distance at fixed few-body locality.
+
+\begin{theorem}[Determinant-zonotope formula]\label{thm:coherent}
+Let $n\ge3$, $2\le k<n$, $m=n-k$ and $V$ a number-conserving target. Let $A$ be the $m\times(n+1)$ matrix with entries
+\[
+ A_{jq}=(-1)^{q-j}\binom qj,\qquad 0\le j<m,\quad 0\le q\le n,
+\]
+where $\binom qj=0$ for $j>q$. Let $\phi_j$ be the principal representatives of the first $m$ Taylor coefficients $d_j(V)$, and define the finite set
+\[
+ \mathcal L_\phi=\left\{\ell\in\mathbb Z^m:
+ |\phi_j+2\pi\ell_j|\le\pi\binom nj2^{n-j}\quad(0\le j<m)\right\}.
+\]
+For each $(m-1)$-element subset $B$ of $\{0,\ldots,n\}$, define a normal vector $c^B\in\mathbb R^m$ by the polynomial identity
+\[
+ \sum_{j=0}^{m-1} c^B_j(-1)^j\binom xj=\prod_{b\in B}(x-b).
+\]
+The binomial with variable $x$ is its ordinary polynomial, and an empty product is one. Put
+\[
+ \alpha_*=\min_{\ell\in\mathcal L_\phi}\;
+   \max_{\substack{B\subset\{0,\ldots,n\}\\|B|=m-1}}
+ \frac{|c^B\cdot(\phi+2\pi\ell)|}
+ {\displaystyle\sum_{q=0}^n\binom nq\prod_{b\in B}|q-b|}.
+\]
+Then the minimum diamond distance over coherent, ancilla-free number-conserving circuits of locality $k$ is exactly
+\[
+ 2\sin(\min(\alpha_*,\pi/2)).
+\]
+The formula is a finite explicitly bounded min-max expression, not a statement of polynomial computational complexity. It reduces to the source formula $2\sin(|\phi_0|/2^n)$ when $m=1$.
+\end{theorem}
+\begin{proof}
+By Lemma \ref{lem:group}, the relative unitary $X=V^\dagger U$ for a reachable $U$ must satisfy $A\theta(X)=-\phi\bmod 2\pi$, and conversely each number-conserving $X$ satisfying this gives a reachable $U=VX$. For $\alpha\in[0,\pi]$, existence of a feasible relative unitary with all eigenvalues in an arc of length $2\alpha$ is equivalent to
+\[
+ |x_q|\le \binom nq\alpha,\qquad Ax=-\phi\pmod{2\pi}.
+\]
+Indeed, center an enclosing arc at $1$ via a common scalar phase; feasibility remains unchanged. Sum the real eigenangles within each charge sector to obtain the $x_q$. Conversely prescribe such a vector and take the relative unitary scalar $\exp(i x_q/\binom nq)$ on each sector. This exhibits the desired arc. Hence the smallest achievable enclosing half-angle is precisely the least $\alpha$ for which some integer lift of $-\phi$ lies in $\alpha Z$, where
+\[
+ Z=\sum_{q=0}^n [-\binom nq,\binom nq] A_{\cdot q}
+\]
+is a zonotope, and central symmetry allows using $\phi$ rather than $-\phi$. A solution always exists with $\alpha\le\pi$, e.g.\ the inverse target with all principal eigenangles. If a lift lies in $\pi Z$, its $j$th coordinate has magnitude at most
+\[
+ \pi\sum_q \binom nq |A_{jq}|=\pi\binom nj2^{n-j}.
+\]
+Thus $\mathcal L_\phi$ is nonempty and contains every lift that can be needed to reach the optimum.
+
+Every $m$ distinct columns of $A$ are independent, since after multiplying column $q$ by $(-1)^q$ and row $j$ by $(-1)^j$ the columns evaluate polynomials of exact degrees $0,\ldots,m-1$ at distinct integer points. The resulting Vandermonde determinant is nonzero. Hence $Z$ is full-dimensional. An exposed face of a zonotope in a nonzero normal direction is the sum of the full generator segments orthogonal to the normal, and the supporting endpoints of the other segments. Its affine dimension is the rank of the orthogonal generators. A facet therefore has exactly $m-1$ zero-dot-product columns by independence, and conversely each $m-1$ subset determines one pair of opposite facets. This includes $m=1$ with empty subset and endpoint facets. The normal $c^B$ satisfies
+$c^B\cdot A_{\cdot q}=(-1)^q\prod_{b\in B}(q-b)$,
+and the support function there is the positive denominator in the theorem. Since a full-dimensional centrally symmetric polytope is the intersection of its facet halfspaces and contains the origin in its interior, its Minkowski gauge is exactly the stated maximum over facet ratios. Minimizing over the bounded lift set gives $\alpha_*$ and attains the true minimal enclosing half-angle.
+
+Finally the standard unitary-channel numerical-range formula \cite{Watrous} is
+\[
+ \|\Ad_X-\operatorname{id}\|_\diamond
+   =2\sqrt{1-\nu^2},\qquad
+ \nu=\min\{|z|:z\in\operatorname{conv}(\operatorname{spec}X)\}.
+\]
+Indeed purifications realize all expectations $\Tr(\rho X)$ and the trace distance between the two pure outputs is $2\sqrt{1-|\Tr(\rho X)|^2}$; the diamond norm comparison of unitary channels therefore reduces to the stated convex hull. If the minimal enclosing half-angle $\alpha_X<\pi/2$, after rotating its arc to $[-\alpha_X,\alpha_X]$ the endpoint eigenvalues both occur and the smallest-modulus convex point has modulus $\cos\alpha_X$: all real parts are at least this value and the midpoint of the endpoints attains it. If $\alpha_X\ge\pi/2$, the convex hull contains zero, since otherwise strict separation would place the entire spectrum in an open semicircle. Therefore the diamond distance is $2\sin(\min(\alpha_X,\pi/2))$, including equality at the saturation threshold. The function is nondecreasing in $\alpha_X$, and postcomposition by $\E_V$ is an isometry of diamond distance. This proves the result, including the $m=1$ reduction.
+\end{proof}
+
+\section{Discussion and limitations}
+The source \cite{Kurganskiy}, Proposition 3.1, notes that its displayed clean-ancilla dilation does not cancel the defect if initialized with a maximally mixed ancillary qubit and leaves optimal mixed-ancilla errors open. Its concluding question (ii) asks whether mixed-ancilla protocols can beat the quoted mixed-unitary formula. Theorem \ref{thm:one} answers that question affirmatively in the number-conserving setting, even for a single maximally mixed qubit. For fixed $n$ the exhibited error is quadratic in a small nonzero $\Phi$; the source's ancilla-free optimum is linear there. Theorems \ref{thm:exact} and \ref{thm:all} establish the exact zero-error threshold for every number-conserving target and every fixed ancillary state. It also separates strict improvement from exact synthesis: one mixed qubit suffices for the former but $n$ full-rank qubits are required for the latter when $\chi(V)\ne1$ and locality is below $n$.
+
+The independence of the special-unitary actions in number sectors, determinant restrictions, and single clean-ancilla bypass are known \cite{Marvian2022,Marvian2024}. Rank-one Choi arguments and exact group character manipulations are standard. The distinct questions treated here are full-rank mixed-ancilla cancellation and an explicit defect-dependent strict approximation improvement. Theorem \ref{thm:coherent} additionally gives a finite exact formula for the coherent ancilla-free part of concluding question (i), for all few-body localities; it does not determine the mixed-unitary convex hull. No general statements are made about preserving coherent non-charge-diagonal environments, locality $k<n-1$ for the quantitative mixed-ancilla improvement, optimal positive approximation error with mixed ancillas, dissipative protocols, restricted interaction topology, or gate counts. Historical priority remains provisional pending external review; no physical implementation is demonstrated.
+\begin{thebibliography}{9}
+\bibitem{Kurganskiy}
+I. Kurganskiy, Exact diamond-norm limits for symmetry-restricted unitary and mixed-unitary channels, arXiv:2612.39981v1, December 22, 2026. \url{https://arxiv.org/abs/2612.39981}.
+
+\bibitem{Marvian2022}
+I. Marvian, Restrictions on realizable unitary operations imposed by symmetry and locality, \emph{Nature Physics} \textbf{18} (2022), 283--289. \href{https://doi.org/10.1038/s41567-021-01464-0}{doi:10.1038/s41567-021-01464-0}.
+
+\bibitem{Marvian2024}
+I. Marvian, Theory of quantum circuits with Abelian symmetries, \emph{Physical Review Research} \textbf{6} (2024), 043292. \href{https://doi.org/10.1103/PhysRevResearch.6.043292}{doi:10.1103/PhysRevResearch.6.043292}; arXiv:2302.12466v3.
+
+\bibitem{Watrous}
+J. Watrous, \emph{The Theory of Quantum Information}, Cambridge University Press, 2018, Section 3.3.
+
+\end{thebibliography}
+\end{document}
+

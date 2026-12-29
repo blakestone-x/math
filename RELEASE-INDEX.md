@@ -195,6 +195,9 @@
 
 **[Disjoint stable roommates: exact optimum gap and full completion in Lean](Graph-Theory/Antony-Borse-DisjointStableRoommates-AllFixedC-SharpThreshold-20261229/Lean-Exact-Opt-Gap-and-Completion/README.md)** · Actual OPT=d vs OPT=1, feasibility and exact completion of a supplied d−1 family; 223 cumulative declarations and 446 reports, fresh independent pinned replay. NP inference remains prose. [Formal files](Graph-Theory/Antony-Borse-DisjointStableRoommates-AllFixedC-SharpThreshold-20261229/Lean-Exact-Opt-Gap-and-Completion/Opt.lean).
 
+
+**[Quantum local circuits: exact ancillary reachability and new diamond-distance limits](Quantum-Information/Kurganskiy-ExactLocality-AndDiamondLimits-20261229/README.md)** · Complete exact reachability criterion for all fixed ancillary states via charge-saturated support. A single maximally mixed qubit strictly improves the prior ancilla-free optimum for all defective targets at k=n−1; explicit finite exact coherent formula for every k≥2. Two cold audits per result, Marvian credited. Positive mixed-unitary optimum and physical implementation remain open. [Paper](Quantum-Information/Kurganskiy-ExactLocality-AndDiamondLimits-20261229/manuscript.pdf).
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
