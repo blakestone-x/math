@@ -207,6 +207,9 @@
 
 **[Crossing-free partitions: disconnected graphs without isolated vertices](Crossing-Free-Partitions/GomezGalicia-DisconnectedNoImmovable-ApexLift-20261229/README.md)** · Answers Gómez-Galicia et al. §6 for every k≥4 in suitable dimension, and smallest possible k=4 using the cited Dec22 core. Free apex lift, minimum degree k−1 variant; no general-position claim. Two independent cold audits. [Paper](Crossing-Free-Partitions/GomezGalicia-DisconnectedNoImmovable-ApexLift-20261229/manuscript.pdf).
 
+
+**[Common rectangular rep-tiles: actual radical-group classification core in Lean](Geometry/Colthurst-CommonReptiles-AllDimensions-OrthotopeClassification-20261229/Lean-Radical-Algebra-and-Exact-Grid/README.md)** · 103 declarations/206 standard-only axiom reports, root pinned fresh replay. Actual rational quotient necessity and finite arbitrary family grid arithmetic witness, UFD and multiplicities checked. Geometry alignment/additivity/grid union remains prose. [Lean necessity](Geometry/Colthurst-CommonReptiles-AllDimensions-OrthotopeClassification-20261229/Lean-Radical-Algebra-and-Exact-Grid/Necessity.lean) · [Lean witness](Geometry/Colthurst-CommonReptiles-AllDimensions-OrthotopeClassification-20261229/Lean-Radical-Algebra-and-Exact-Grid/FiniteOrders.lean).
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
