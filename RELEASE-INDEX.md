@@ -198,6 +198,9 @@
 
 **[Quantum local circuits: exact ancillary reachability and new diamond-distance limits](Quantum-Information/Kurganskiy-ExactLocality-AndDiamondLimits-20261229/README.md)** · Complete exact reachability criterion for all fixed ancillary states via charge-saturated support. A single maximally mixed qubit strictly improves the prior ancilla-free optimum for all defective targets at k=n−1; explicit finite exact coherent formula for every k≥2. Two cold audits per result, Marvian credited. Positive mixed-unitary optimum and physical implementation remain open. [Paper](Quantum-Information/Kurganskiy-ExactLocality-AndDiamondLimits-20261229/manuscript.pdf).
 
+
+**[Voting theory: exact eventual ranking ranges for every real positional scoring rule](Combinatorics/Karpov-Karabekyan-AllRealPositionalScoring-EventualRankingRange-20261229/README.md)** · Divisibility in the finitely generated score lattice is necessary and eventually sufficient, with explicit uniform threshold and exact least period. Rational case sharper; no exact small-voter or unit-majority result. Two cold audits. [Paper](Combinatorics/Karpov-Karabekyan-AllRealPositionalScoring-EventualRankingRange-20261229/paper.pdf).
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
