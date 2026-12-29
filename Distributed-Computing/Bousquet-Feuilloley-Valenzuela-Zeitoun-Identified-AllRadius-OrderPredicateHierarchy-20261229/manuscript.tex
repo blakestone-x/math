@@ -1,0 +1,444 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Constant-size local certificates for graph orders:\\
+a complete identified-model classification by radius and identifier range}
+\author{Blake Stone}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an exact classification of graph-order predicates admitting
+constant-size certificates in the identified local model at every
+fixed verification radius $r\geq2$. With identifiers in
+$[n^c]$ for any fixed $c>1$, the admissible predicates are precisely
+those eventually equal to a finite union of divisibility classes.
+The necessity combines an ordered Ramsey pumping argument on padded
+paths with the compatible-cycle gluing method of Göös--Suomela.
+When the identifier range is exactly $[n]$, in contrast, every
+graph-order predicate has a three-bit certificate at radius two:
+a weighted adaptation of the Bousquet--Feuilloley--Valenzuela--Zeitoun
+aggregation scheme telescopes over the dense identifier set.
+All statements also hold on connected bipartite graphs. Together
+with the radius-one classification, this identifies a sharp
+dependence on both verification radius and identifier range for
+order-only predicates.
+\end{abstract}
+
+\section{Model and results}
+We consider the identified local model in
+Bousquet--Feuilloley--Valenzuela--Zeitoun~\cite[Section~2]{bfvz}.
+An $n$-vertex finite, simple, connected undirected graph has an
+injective assignment of numerical identifiers in
+$[n^c]=\{1,\ldots,\lfloor n^c\rfloor\}$ for a fixed $c\geq1$.
+A vertex sees all vertices within graph distance $r$, their
+identifiers and certificates, and all edges with at least one
+endpoint within distance $r-1$ of the vertex. The verifier
+is not given $n$. It is the same function at all vertices,
+for all sizes; as in the source, computation is unrestricted.
+Completeness holds for every legal identifier assignment on
+every yes-instance; soundness holds against every assignment
+on every no-instance, including arbitrary certificate lengths.
+
+For an arbitrary set $A$ of positive integers, let
+$P_A=\{G:|V(G)|\in A\}$. We say that $A$ is an
+\emph{eventual divisibility union} if there are $B\geq1$ and
+finitely many positive integers $d_1,\ldots,d_s$ such that
+\[
+ n>B\quad\Longrightarrow\quad
+ \bigl(n\in A\iff d_i\mid n\text{ for some }i\bigr).
+\]
+Here $s=0$ means the empty union. In particular every finite or
+cofinite set qualifies. The pattern at the first $B$ orders is
+arbitrary.
+
+\begin{theorem}\label{thm:main}
+Fix integer $r\geq2$ and real $c>1$. The order predicate $P_A$
+admits constant-size certificates in the identified radius-$r$
+model if and only if $A$ is an eventual divisibility union.
+The same classification holds under the connected bipartite
+promise.
+\end{theorem}
+
+\begin{theorem}\label{thm:dense}
+With identifier range exactly $[n]$, every order predicate $P_A$
+admits three-bit certificates at radius two (and hence at any
+fixed radius at least two). This also holds with the connected
+bipartite promise. The verifier is computable whenever
+membership in $A$ is computable.
+\end{theorem}
+
+These distinctions can be summarized as follows. The
+radius-one row is the earlier order-predicate classification
+\cite{radiusone}; the remaining two rows are proved here.
+
+\begin{center}
+\begin{tabular}{lll}
+\hline
+Verification radius & Identifier range & Constant-size order predicates\\
+\hline
+$1$ & $[n^c]$, $c\geq1$ & finite or cofinite $A$\\
+$\geq2$ & $[n^c]$, $c>1$ & eventual divisibility unions\\
+$\geq2$ & $[n]$ & arbitrary $A$\\
+\hline
+\end{tabular}
+\end{center}
+
+The first theorem uses two necessary properties of any
+constant-size scheme: eventual periodicity and eventual
+closure under fixed integer multiplication. The latter is a
+specialization of the gluing proof of Göös--Suomela
+\cite[Section~5.3]{gs}; we include it with precise identifier
+range and bipartite scope. The former is obtained by ordered
+Ramsey homogenization and finite-word pumping. Divisibility
+certificates of \cite[Theorem~3]{bfvz} then give the converse.
+The second theorem adapts the same source's aggregation rule
+to weighted vertex contributions. We do not claim a new
+aggregation mechanism or a general classification of
+edge-dependent graph properties.
+
+\section{Necessity: eventual periodicity by path pumping}
+
+Assume a correct scheme has a fixed finite palette
+$\mathcal A$ of certificates, with $C=|\mathcal A|\geq1$,
+sufficient for all sufficiently large yes-instances. Fix $r$.
+A full interior radius-$r$ view on a path consists of a rooted
+segment of length $2r+1$ vertices, with the root at its center.
+
+For each increasing $(2r+1)$-element set of identifiers,
+color that set by the verifier's truth table on the path
+segment with these identifiers increasing along the segment,
+for each possible certificate word from $\mathcal A$ of length
+$2r+1$. There are at most $2^{C^{2r+1}}$ such colors.
+The finite Ramsey theorem therefore supplies a finite
+homogeneous set of any prescribed fixed size. On this set,
+two increasing-identifier full path segments with the same
+certificate word have the same verifier output. This is a
+derived property on the selected set, not an assumption of
+global order-invariant verification.
+
+Define the constants
+\[
+ D=C^{2r},\qquad T=\operatorname{lcm}(1,2,\ldots,D),
+ \qquad L=D+4r+6.
+\]
+Choose a homogeneous set of $L+(L-1)T$ identifiers.
+Assign its values in increasing order to the first $L$ vertices
+of a path, leaving exactly $T$ reserved, unused identifiers
+from the homogeneous set in each gap between consecutive assigned
+identifiers. This core and all the reserves are fixed, independent
+of the eventual input order $n$.
+
+For any sufficiently large $n$, the entire homogeneous set lies
+within $[n^c]$, and the remaining $n-L$ vertices extending the
+path can be given distinct identifiers outside that set. This
+is possible because $n^c-n\to\infty$ for $c>1$. Thus none of
+the reserves is used in the padding. The resulting graph is
+a path of order $n$, hence also admissible under the bipartite
+promise.
+
+Take any sufficiently large $n\in A$ and an accepting
+certificate word $c_1,\ldots,c_n$ on this path. In the
+homogeneous core consider the $D+1$ windows of length $2r$
+starting at positions
+\[
+ 2r+2,\,2r+3,\,\ldots,\,2r+D+2.
+\]
+There are only $D$ possible words of this length. Accordingly
+two of the windows agree, at positions $i<j$. Let $d=j-i$;
+then $1\leq d\leq D$, so $d\mid T$.
+
+We recall the elementary word-pumping observation. Consecutive
+length-$2r$ windows are the states of a directed walk, with
+each length-$(2r+1)$ word specifying a transition from its
+length-$2r$ prefix to its suffix. Equality of the windows at
+$i$ and $j$ means that the intervening portion of that state
+walk is closed. Repeating this closed portion any number of
+times introduces no new transitions. The spelled word is
+precisely the old word with extra copies of the block
+$c_i,\ldots,c_{j-1}$ inserted before position $j$.
+This reasoning also covers overlapping windows (when $d<2r$).
+
+Insert $T/d$ extra copies of this block, producing $T$ new
+path vertices immediately before old vertex $j$. Give them the
+$T$ reserved identifiers in the gap between the old vertices
+$j-1$ and $j$, in increasing order, and the copied certificates.
+All original identifiers and certificates are kept. The new
+path has $n+T$ vertices and legal distinct identifiers, since
+all are in $[n^c]\subseteq[(n+T)^c]$.
+
+The only altered radius-$r$ views are full interior segments
+contained in the homogeneous core with its inserted vertices.
+Indeed $j\geq2r+3$ and $L-j\geq2r+4$, so even the earliest or
+latest vertex whose view changes has its whole radius-$r$
+segment within the core. Every new certificate word of length
+$2r+1$ occurs in the original homogeneous core by the pumping
+observation; all identifiers increase along those segments.
+The Ramsey truth-table equality therefore preserves acceptance
+at every altered vertex. Unaltered views are literally unchanged.
+Soundness forces $n+T\in A$.
+
+Thus, for all sufficiently large $n$,
+\[
+             n\in A\quad\Longrightarrow\quad n+T\in A .
+\]
+For each residue class modulo $T$, membership in $A$ is
+eventually a nondecreasing binary sequence along $+T$ steps.
+It stabilizes in that class. Taking a threshold beyond the
+finitely many stabilization points, there is a set
+$U\subseteq\mathbb Z/T\mathbb Z$ of accepted residues determining
+$A$ above that threshold.
+
+\section{Necessity: closure under fixed multipliers}
+We now use the compatible-cycle gluing construction of
+Göös--Suomela~\cite[Section~5.3, pp.~13--15]{gs}. Their
+proof uses a sublogarithmic proof-size assumption and the
+identifier range $[n^2]$. Our specialization with a fixed
+certificate palette needs only a fixed number of identifier
+blocks, which is available for every $c>1$. We spell out the
+specialization, including the bipartite promise.
+
+\begin{lemma}\label{lem:mult}
+For every fixed integer $k\geq2$, if $n\in A$ is sufficiently
+large, then $kn\in A$.
+\end{lemma}
+\begin{proof}
+Put $Q=C^{4r+2}$. Choose a fixed $M$ large enough that every
+$Q$-coloring of the edges of $K_{M,M}$ has a monochromatic
+$K_{k,k}$. An elementary pigeonhole argument gives such an
+$M$: choose $(k-1)Q+1$ left vertices and at least
+$kQ^{(k-1)Q+1}$ right vertices; $k$ right vertices share the
+same color pattern on the chosen left vertices, and then $k$
+left vertices have a common color to those right vertices.
+
+Write $n=n_A+n_B$, with $n_A=\lfloor n/2\rfloor$ and
+$n_B=\lceil n/2\rceil$. For sufficiently large $n$ choose $M$
+disjoint blocks $a_1,\ldots,a_M$ of $n_A$ identifiers each,
+and $M$ further disjoint blocks $b_1,\ldots,b_M$ of $n_B$
+identifiers each, all in $[n^c]$. This is possible because
+$Mn\leq n^c$ for large $n$ and $c>1$. Write $a[h]$ and $b[h]$
+for the $h$-th smallest identifier in its block.
+
+For every pair $(a,b)$ form the $n$-cycle $C(a,b)$ consisting
+of the $a$-block in increasing order followed by the $b$-block
+in decreasing order, with the two seam edges
+$a[1]b[1]$ and $a[n_A]b[n_B]$. As $n\in A$, these are
+yes-instances. Choose an accepting assignment for each.
+
+For the connected bipartite promise when $n$ is odd, replace
+this $n$-cycle by a fixed $(n-1)$-cycle using all identifiers
+except the last identifier of the $a$-block, and attach that
+identifier as a leaf to a fixed interior $a$-block position
+more than $2r+1$ edges from both seams. For large $n$ this
+position exists. This leaves each block's vertex set and
+internal shape fixed independent of its counterpart, and
+does not affect the local structure near the first seam.
+Every pair is again a connected bipartite yes-instance of
+order $n$. When $n$ is even the original cycle already works.
+
+Color the auxiliary edge $(a,b)$ of $K_{M,M}$ by the
+$4r+2$ certificates at vertices
+\[
+ a[1],\ldots,a[2r+1],\ b[1],\ldots,b[2r+1]
+\]
+in the respective yes-instance. There are at most $Q$ colors.
+Take a monochromatic $K_{k,k}$ with distinct blocks
+$a_1,\ldots,a_k$ and $b_1,\ldots,b_k$.
+
+Start with the $k$ disjoint yes-instances $C(a_i,b_i)$ and
+keep all their actual identifiers and certificates. Delete
+the seam edges $a_i[1]b_i[1]$, and instead add the edges
+\[
+ a_i[1]b_{i-1}[1],\qquad i=1,\ldots,k,\quad b_0=b_k.
+\]
+This constructs one cycle (with leaves in the odd bipartite
+case), a connected simple graph of order $kn$. If the
+bipartite promise applies, its cycle length is $kn$ when
+$n$ is even and $k(n-1)$ when $n$ is odd, so it is
+bipartite. The identifiers remain distinct and within
+$[n^c]\subseteq[(kn)^c]$.
+
+Every vertex far from a changed seam has its original local
+view. Near the new seam $a_i[1]b_{i-1}[1]$, its entire
+radius-$r$ view is identical, including numerical identifiers
+and certificates, to the corresponding view in the accepted
+graph $C(a_i,b_{i-1})$. The reason is that the monochromatic
+edge colors record the certificates up to $2r+1$ vertices on
+both sides, and the identifiers within each block were fixed.
+The other seam (and the leaf when present) is outside any
+such changed view. Thus every vertex accepts the new graph,
+and soundness gives $kn\in A$.
+\end{proof}
+
+\section{Algebraic form of the eventual accepted orders}
+Write $T$ for the eventual period obtained in Section~2 and
+$U\subseteq\mathbb Z/T\mathbb Z$ for the eventual accepted
+residues. For any $a\in U$ and fixed $k\geq2$, take sufficiently
+large $n\equiv a\bmod T$. Then $n\in A$, and
+Lemma~\ref{lem:mult} gives $kn\in A$, so $ka\in U$.
+The multiplier $1$ is immediate, and multiplication by the
+zero residue can be represented by the positive integer $T$
+(the case $T=1$ is trivial). Thus $U$ is closed under
+multiplication by all residues modulo $T$.
+
+For each $a\in U$, its set of multiples modulo $T$ is exactly
+the set of multiples of $\gcd(a,T)$, by elementary cyclic
+subgroup theory, with $\gcd(0,T)=T$. Hence
+\[
+ U=\bigcup_{a\in U}
+       \{x\in\mathbb Z/T\mathbb Z:\gcd(a,T)\mid x\}.
+\]
+Each $\gcd(a,T)$ is a positive divisor of $T$, and the set
+$U$ is finite. This yields precisely an eventual divisibility
+union, proving necessity in Theorem~\ref{thm:main}.
+
+\section{Sufficiency for eventual divisibility unions}
+Suppose $A$ agrees above a threshold $B$ with the union of
+the divisibility classes for fixed positive integers
+$d_1,\ldots,d_s$.
+
+We recall two radius-one certification schemes
+from \cite{radiusone}. For allowed small orders in
+$A\cap[ B]$, every vertex receives a common list of the actual
+identifiers (at most $B$ entries, all at most $\lceil B^c\rceil$)
+and, for each listed identifier, the bounded distance to the
+vertex carrying it. The verifier checks list agreement, its own
+identifier membership, and local distance decrements with a
+zero value exactly at the corresponding identifier.
+Connectivity and strict descent establish that every listed
+identifier exists and none outside the list occurs, hence
+certify the exact small order.
+
+The lower threshold $n\geq B+1$ has an anonymous radius-one
+scheme: greedily pack disjoint connected sets of $B+1$ vertices,
+giving each the $B+1$ distinct colors; every remaining
+component of size at most $B$ is adjacent to one packed set.
+Every vertex is within distance $2B$ of every color. Each
+vertex stores its color and a bounded distance to each of the
+colors; local decrement and zero-color checks force existence
+of $B+1$ distinct colors, hence at least that many vertices.
+
+Use a common branch bit, checked across each edge, to choose
+the small-order scheme or the large-order scheme. In the
+latter branch require $n\geq B+1$ and, for one common chosen
+index $i$, divisibility by $d_i$. Divisibility by a fixed
+integer has constant-size identified radius-two certificates
+by \cite[Theorem~3]{bfvz}; for $d_i=1$ the condition is
+automatic. The common index is also checked along edges.
+If $s=0$ omit the large branch. Each component of these tests
+uses radius at most two and constant-size fields, and
+connectivity ensures the common choices are consistent.
+Completeness and soundness are immediate from the two cases
+of the eventual divisibility union. This proves
+Theorem~\ref{thm:main}.
+
+\section{Exact identifier range: arbitrary predicates via weighted aggregation}
+Finally consider the model with identifier range exactly $[n]$.
+The injective assignment now uses every integer $1,\ldots,n$
+once. Put $a_i=\mathbf1_{\{i\in A\}}$ for $i\geq1$ and $a_0=0$,
+and define a fixed vertex weight function
+\[
+ f(i)=a_i-a_{i-1}\pmod 2.
+\]
+A vertex can evaluate $f(\operatorname{ID}(v))$ independently
+of graph order. This function is computable if membership in
+$A$ is computable; otherwise the unrestricted function model
+of the source still allows it.
+
+We adapt the source's parent-subtree residue check
+\cite[Theorem~3]{bfvz}. Each vertex receives a ternary field
+$\lambda_v\in\mathbb Z/3\mathbb Z$ and a binary field
+$q_v\in\mathbb Z/2\mathbb Z$ (three bits in total, rejecting
+malformed encodings). The vertex with identifier $1$ has no
+parent regardless of its neighborhood. Every other vertex
+$v$ chooses the minimum-identifier neighbor with layer residue
+$\lambda_v-1$ modulo $3$ as its parent; if none exists, it has
+no parent. Each parent decision is computable from the
+vertex's own radius-one information. Every vertex can recover
+its child set $\operatorname{ch}(v)$ from its radius-two view,
+which includes the full radius-one information of each neighbor.
+
+The verifier checks
+\[
+ q_v=f(\operatorname{ID}(v))+
+       \sum_{w\in\operatorname{ch}(v)} q_w \pmod2.
+\]
+If $v$ has no parent, it additionally requires $q_v=1$ for
+identifier $1$, and $q_v=0$ otherwise.
+
+Suppose every vertex accepts. Summing the recurrence modulo
+$2$, each vertex with a parent is counted exactly once
+on the right-hand side in some parent's child sum. Cancellation
+leaves
+\[
+ \sum_{v:\,v\text{ has no parent}}q_v
+ =\sum_v f(\operatorname{ID}(v))
+ =\sum_{i=1}^n (a_i-a_{i-1})=a_n \pmod2.
+\]
+The left side is $1$, because identifier $1$ occurs exactly once,
+is forced to have no parent, and every other parentless vertex
+has residue zero. Hence $a_n=1$, so $n\in A$. No assumption
+about acyclicity of the parent relation is needed for this
+soundness calculation.
+
+For completeness, if $n\in A$, choose an actual BFS tree
+rooted at the vertex with identifier $1$, assigning layer
+residues as distances modulo $3$. Adjacent BFS distances
+differ by at most one, so the prescribed minimum-identifier
+predecessor choice gives a genuine BFS tree with sole root
+identifier $1$. Assign $q_v$ to the sum of the weights in its
+subtree modulo two. The recurrence holds at all vertices and
+the root residue is $a_n=1$. Thus every vertex accepts,
+including on the singleton graph. This proves
+Theorem~\ref{thm:dense}; it does not work with a larger
+identifier range, where the identifiers need not constitute
+a full initial interval and identifier $1$ may be absent.
+
+\section{Scope}
+Theorems~\ref{thm:main} and \ref{thm:dense} distinguish the
+strict polynomial-slack model $c>1$ from the exact-range
+model $c=1$, even with the same radius and constant certificate
+size. They classify predicates depending only on graph order,
+not arbitrary graph properties. The new part of the
+higher-radius lower argument is the order-periodicity
+consequence of padded homogeneous path pumping; fixed-multiplier
+gluing, Ramsey theory, finite-word pumping, and the
+source's weighted-aggregation antecedent are credited.
+No result on anonymous radius two or the optimal nonconstant
+certificate complexity is asserted. This research was
+developed with substantial AI assistance and independently
+checked internally; it has not undergone external peer review
+or formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{bfvz}
+N. Bousquet, L. Feuilloley, J. Valenzuela, S. Zeitoun,
+\emph{The Local Complexity of Certifying Parity},
+DISC 2026, LIPIcs 397, Art.\ 22,
+\href{https://doi.org/10.4230/LIPIcs.DISC.2026.22}
+{doi:10.4230/LIPIcs.DISC.2026.22}. Section~2, Theorem~3,
+Open Problems 1 and 3.
+\bibitem{gs}
+M. G\"o\"os, J. Suomela,
+\emph{Locally Checkable Proofs in Distributed Computing},
+Theory of Computing 12(19) (2016), 1--33,
+\href{https://doi.org/10.4086/TOC.2016.V012A019}
+{doi:10.4086/TOC.2016.V012A019}, Section~5.3.
+\bibitem{radiusone}
+B. Stone,
+\emph{Graph-order predicates at verification radius one:
+exact classifications with and without identifiers},
+companion manuscript (2026).
+\bibitem{ramsey}
+F. P. Ramsey, \emph{On a problem of formal logic},
+Proceedings of the London Mathematical Society, Series 2,
+30 (1930), 264--286.
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,201 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\INF}{+\infty}
+\newcommand{\one}{\mathbf{1}}
+\title{Output-linear dynamic programming for all-budget\\fault-tolerant power domination on $P_4$-sparse graphs}
+\author{Blake Stone}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We accelerate the existing all-budget decomposition algorithm for fault-tolerant power domination on $P_4$-sparse graphs, from $O(n(k+1)^4)$ time (and $O(n(k+1)^3)$ for cographs) to $O(n(k+1))$ time and space, given a standard decomposition tree. The fault budget $k$ may be part of the input, and the algorithm computes the entire profile through budget $k$, feasibility, and an optimal witness at a desired budget.
+For joins, inverse demand profiles have monotone deficits; a single crossing scan handles all small selections, and a second breakpoint scan handles larger selections. For spiders, every essential fort neighborhood contains the clique body, permitting an exchange that eliminates one count variable entirely. Only a constant number of leaf counts need then be examined per demand.
+The result is an acceleration of the earlier exact composition formulas, not a second solution of the source's questions. Exact supplementary comparisons include 1,529 graph joins, 312 spiders, and 10,000 synthetic profile pairs.
+\end{abstract}
+
+\section{Setup and prior formulas}
+A power dominating set initially monitors its vertices and their neighbors, after which a monitored vertex with a unique unmonitored neighbor monitors that neighbor. The set is $k$-fault-tolerant if deleting any at most $k$ initially selected vertices leaves a power dominating set.
+Digrazia, Lucci and Tolomei \cite{dlt} characterize the robust sets through fort neighborhoods, establish complexity results, and derive arbitrary-join formulas for budgets zero and one. They ask for larger-budget join formulas and practical algorithms on cographs and $P_4$-sparse graphs. Their generic fixed-budget logical algorithm on bounded clique-width is prior, as is the tree decomposition of Jamison and Olariu \cite{jo1,jo2}. The earlier manuscript \cite{old} answers the source's all-budget directions by explicit exact join and spider formulas; it obtains $O(n(k+1)^4)$ time on $P_4$-sparse graphs and $O(n(k+1)^3)$ on cographs. We retain those formulas and prove a linear-in-profile-length evaluation of every decomposition transition.
+
+Write $q=k+1$ for a single demand, and $Q$ for the largest demand to be computed. A nonempty vertex set $F$ is a \emph{fort} if every outside vertex has either zero or at least two neighbors in $F$. Let $A_d(G)$ be the minimum selected size that hits $N_G[F]$ at least $d$ times for every fort, and $g_d(G)$ the corresponding restricted minimum with only forts of size at least two constrained. By \cite[Proposition 3.1]{dlt}, $A_d$ is precisely the $(d-1)$-fault-tolerant power domination number when $d\ge1$. Infeasibility is $\INF$; for $d\le0$ both demands are vacuous and their values are zero. For the empty auxiliary graph we set $A_d(\emptyset)=0$.
+
+Let $r$ be the number of isolated vertices of $G$ and $H$ the nonisolated induced subgraph. The previous exact identity is
+\begin{equation}\label{eq:iso}
+ g_d(G)=A_d(H)+J_d(r),\qquad
+ J_d(r)=
+ \begin{cases}
+ 0& d\le0\text{ or }r\le1,\\
+ r-1&d=1,\ r\ge2,\\
+ r&d=2,\ r\ge2,\\
+ \INF&d\ge3,\ r\ge2.
+ \end{cases}
+\end{equation}
+For unrestricted demand, if $r=0$ use $A_d(H)$; if $r>0$, use $A_1(G)=r+A_1(H)$ and $A_d(G)=\INF$ for $d\ge2$.
+These follow because singleton forts are precisely isolates, fort projections onto nonisolated components are forts or empty, and every set of at least two isolates contains an isolate-pair fort. Disjoint union is additive for unrestricted demands.
+
+For nonempty join operands $U,W$ of orders $u,w$, the previous exact formula \cite[Equation (2)]{old} is
+\begin{equation}\label{eq:join}
+ \begin{split}
+ A_q(U\vee W)=\min\{a+b:\;&0\le a\le u,\quad 0\le b\le w,\quad a+b\ge q,\\
+ &a\ge g_{q-b}(U),\qquad b\ge g_{q-a}(W)\}.
+ \end{split}
+\end{equation}
+Counts are integers, and empty minimum is infinity. Indeed every fort spanning both operands has full closed neighborhood; a fort inside one operand is exactly a fort of size at least two there, and its join neighborhood contains every vertex of the other operand. The capacity counts may be obtained by padding minimum restricted hitting sets.
+
+\begin{theorem}\label{thm:main}
+Given a standard decomposition of an $n$-vertex $P_4$-sparse graph and an integer $Q\ge1$, all demand values through $Q$ and an optimal witness for a desired feasible demand can be computed in $O(nQ)$ arithmetic/word operations and $O(nQ)$ space. If $Q>n$ one may compute only through $n$, with higher positive demands infeasible for nonempty graphs. The same bounds hold on cographs.
+\end{theorem}
+
+Finite cardinalities and counts fit in $O(\log(n+1))$ bits. The graph recognition and decomposition overhead $O(n+|E|)$ is separate. This is linear in the worst-case size of the explicitly maintained profile table, not a lower bound for computing a single root demand.
+
+\section{Linear-time join profiles}
+We compute all values of \eqref{eq:join} simultaneously. Define caps $u_0=\min(u,Q)$ and $w_0=\min(w,Q)$.
+For an operand $X$ of size $N$, and a selected count $0\le a\le\min(N,Q)$, set
+\[
+ h_X(a)=\max\{d\in\{0,\ldots,Q\}:g_d(X)\le a\},
+ \qquad f_X(a)=\max(0,a-h_X(a)).
+\]
+Here $h_X(a)$ is the largest restricted demand achievable with exactly $a$ points: any smaller feasible set can be padded.
+
+\begin{lemma}\label{lem:deficit}
+The profiles $h_X$ and $f_X$ can be constructed in $O(Q)$ time from the restricted demand profile. The deficit $f_X$ is nondecreasing.
+\end{lemma}
+\begin{proof}
+The restricted profile $g_d$ is nondecreasing with $d$, so an increasing pointer computes $h_X(a)$ as $a$ increases, for total $O(Q)$ work.
+If there are no constrained forts then $g_d=0$ for all $d$, $h_X=Q$, and $f_X=0$ on the capped range.
+Otherwise $h_X(a)\le a$, and $h_X$ is nondecreasing by padding. Removing one arbitrary vertex from a selection of size $a+1$ that witnesses $h_X(a+1)$ decreases every fort-neighborhood hit count by at most one. Consequently $h_X(a+1)\le h_X(a)+1$, including the case of capped demand. Thus $f_X(a)=a-h_X(a)$ is nondecreasing.
+\end{proof}
+
+\subsection{Small selections: a single crossing scan}
+For each total $s=0,\ldots,u_0+w_0$, write
+\[
+ I_s=[L_s,H_s]\cap\mathbb Z,\qquad
+ L_s=\max(0,s-w_0),\quad H_s=\min(u_0,s).
+\]
+The pairs with counts within both caps and sum $s$ have $a\in I_s$ and $b=s-a$.
+At a fixed pair, the conditions in \eqref{eq:join} for a target $q\le Q$ are equivalent to
+\[
+ q\le s,\qquad q\le h_U(a)+b,\qquad q\le h_W(b)+a.
+\]
+Therefore maximum attainable demand at this pair is
+\begin{equation}\label{eq:small}
+ \min\bigl(Q,s-\max(f_U(a),f_W(s-a))\bigr).
+\end{equation}
+The first deficit in the maximum is nondecreasing with $a$, and the second nonincreasing. Define $p_s$ as the smallest $a\in I_s$ with
+$f_U(a)\ge f_W(s-a)$, or $H_s+1$ if no such $a$ exists. A minimum of the maximum deficits occurs at $p_s$ or $p_s-1$, considering only points in $I_s$. Indeed before the crossing the maximum is the nonincreasing second function, and at or after crossing it is the nondecreasing first one.
+
+The pointer $p_s$ is nondecreasing with $s$: both endpoints of $I_s$ are nondecreasing. For any previously admitted $a<p_s$ still available at $s+1$, the strict inequality $f_U(a)<f_W(s-a)$ persists since $f_W(s+1-a)\ge f_W(s-a)$. New candidates on the right have $a\ge H_s+1\ge p_s$, and no new candidates appear on the left. Hence for increasing $s$ one can initialize at $\max(p_{s-1},L_s)$ and advance until crossing or until $a>H_s$. Total advances are $O(u_0+1)$.
+Evaluate \eqref{eq:small} at the two crossing candidates, record a maximizing pair, and assign its cost $s$ and witness to all as-yet-unfilled demands up to the maximum attainable one. Iterating $s$ in increasing order gives the smallest cost for each demand among the capped pairs. Maintain a pointer for largest already-filled demand; each pair's attained demands form an initial interval, so total filling cost is $O(Q)$. Unfilled values remain infinite.
+
+\subsection{Large selections: a single breakpoint scan}
+If both counts exceed $Q$, reducing both to $q\le Q$ is feasible and reduces total size. If $a>Q$ but $b\ge q$, reducing both to $q$ is likewise feasible. Thus any minimum outside the capped-pair case may be considered in the region $a\ge q,b\le q$ or its symmetric counterpart. We handle $a\ge q,b\le q$; if $q>u$, this case is impossible.
+Write $d=q-b$. Then $\max(0,q-w)\le d\le q$. The restricted demand on $W$ is vacuous and least feasible $a$ is $\max(q,g_d(U))$.
+Define
+\[
+ D_U=\max\{d\in[0,Q]\cap\mathbb Z:g_d(U)<\INF\},
+ \quad l=\max(0,q-w),\quad h=\min(q,D_U).
+\]
+If $l>h$ there is nothing to test. Otherwise all feasible demands for this case are in $[l,h]\cap\mathbb Z$, and the cost function there is
+\begin{equation}\label{eq:large}
+ K_q(d)=q-d+\max(q,g_d(U)).
+\end{equation}
+For nonvacuous restricted constraints, consecutive finite values satisfy
+$g_{d+1}(U)\ge g_d(U)+1$: remove one point from an optimal selection for demand $d+1$ to witness demand $d$. Such a selection is nonempty; the statement includes $d=0$.
+If constraints are vacuous, $g_d=0$ for all $d$.
+Let $t(q)=\max\{d\in[0,Q]\cap\mathbb Z:g_d(U)\le q\}$.
+On $d\le t(q)$, \eqref{eq:large} is $2q-d$, which decreases; on the finite part with $d>t(q)$ it is $q+g_d(U)-d$, which is nondecreasing (and that part is empty in the vacuous case). Thus the minimum is attained by one of the two clipped breakpoints
+\[
+ \operatorname{clip}_{[l,h]}(t(q)),\qquad
+ \operatorname{clip}_{[l,h]}(t(q)+1).
+\]
+Both are valid integer demands, and $a=\max(q,g_d(U))\le u$, $b=q-d\le w$ are their witnessing counts.
+Compute $D_U$ once by a scan and advance $t(q)$ monotonically as $q$ increases. This costs $O(Q)$ total including comparing the two candidate costs against the best small-pair cost.
+Repeat with the operands interchanged.
+All positive finite cardinalities are bounded by the operand size, and infinity is treated separately; $g_0=0$ ensures the breakpoint pointer exists. This proves an $O(Q)$ evaluation of all join demands and their minimizing pairs.
+
+\section{Linear-time spider profiles}
+We restate the exact sufficient fort-neighborhood count constraints from the earlier manuscript \cite[Equations (3), (4), (6)]{old}. A spider has independent set $S=\{s_1,\ldots,s_t\}$, clique $K=\{k_1,\ldots,k_t\}$, $t\ge2$, and an arbitrary head $R$ complete to $K$ and anticomplete to $S$. The $S,K$ adjacencies form a perfect matching in a thin spider and its bipartite complement in a thick spider. Thick $t=2$ is relabeled as thin.
+Write $r$ for the number of isolates in the head and $h=|H|$ for the size of its nonisolated subgraph $H$. Use selected counts $c,s,i,x$ in $K,S$, the head isolates, and $H$, respectively. Their capacities are $t,t,r,h$.
+For the thin empty-head case, the exact constraint is
+\begin{equation}\label{eq:thinempty}
+ c+\max(0,s-t+2)\ge q.
+\end{equation}
+For thin with nonempty head, write $d=q-c$. The exact constraints are
+\begin{equation}\label{eq:thin}
+ \begin{split}
+ i\ge J_d(r),\qquad x\ge A_d(H),&\qquad
+ s+\one_{i=r}\ge d\quad(r>0),\\
+ i+x+\one_{s=t}&\ge d.
+ \end{split}
+\end{equation}
+For thick $t\ge3$ (including empty head) the constraints are
+\begin{equation}\label{eq:thick}
+ \begin{split}
+ \max(0,s-t+3)&\ge d,\qquad i\ge J_d(r),\quad x\ge A_d(H),\\
+ \max(0,s-t+2)+\one_{i=r}&\ge d\quad(r>0),\\
+ i+x+s-\one_{s>0}&\ge d.
+ \end{split}
+\end{equation}
+In these formulas the $H$ count denotes a restricted choice that meets its actual $A_d(H)$ demand, available at any cardinality above its minimum by padding.
+
+For context, the preceding fort lists have the following elementary origin. In a thin spider, any fort containing a clique vertex must also contain its matched leaf. With empty head, the sufficient minimal neighborhoods are $K$ together with any leaf pair. With nonempty head, the corresponding neighborhoods are $K\cup R$ together with any individual leaf. If there are no clique vertices in a fort, then a nonempty head part is a fort of the head, and either it has size at least two (restricted head demand) or is one isolated head vertex, forcing every leaf into the fort. In a thick spider with $t\ge3$, a fort containing no clique and no head vertices must have at least three leaves; every triple is a fort. A singleton head part must be isolated and accompanied by at least two leaves. A fort with one clique vertex $k_j$ contains all leaves other than $s_j$; the corresponding sufficient neighborhood is $K\cup R\cup(S\setminus\{s_j\})$. Two or more clique vertices have full neighborhood. In each case the necessary subfamilies are actual fort neighborhoods; the full classification and sufficiency are proved in \cite{old}. The constraints above encode these subfamilies, together with \eqref{eq:iso} for the head.
+
+\subsection{All-clique exchange}
+Every essential neighborhood in these lists contains every vertex of $K$. If $q\le t$, choose $q$ vertices of $K$: this is optimal since the entire graph is a fort and any feasible solution has at least $q$ vertices.
+Otherwise $q>t$, and any feasible solution contains more than $t$ vertices. Replace selected vertices outside $K$ by unselected vertices of $K$ until all $t$ clique vertices are selected. No essential-neighborhood hit count can decrease, because every such neighborhood contains the inserted clique vertex. Thus there exists an optimum with $c=t$. Set $d=q-t>0$ from now on.
+
+For a thin empty-head spider, \eqref{eq:thinempty} is infeasible if $d>2$, and otherwise has least leaf count $s=t-2+d$. Thus this case is solved outright.
+
+For a thin spider with nonempty head, it suffices to consider
+\[
+ s\in\begin{cases}
+ \{0,t\}, &r=0,\\
+ \{d-1,d,t\},&r>0,
+ \end{cases}
+\]
+discarding out-of-range counts. Indeed for any fixed feasible $i,x$, keep $s=t$ if already full. Otherwise decrease $s$ to zero if there are no head isolates; with isolates decrease to $d-1$ if $i=r$ and to $d$ if $i<r$. These reductions preserve \eqref{eq:thin} and never increase the count. The nonfull case remains nonfull.
+
+For a thick spider with $t\ge3$, \eqref{eq:thick} first requires $d\le3$ and then $s\in\{t-3+d,\ldots,t\}$, at most three candidates. If $d>3$, declare infeasibility.
+
+\subsection{Head counts without enumeration}
+For each remaining leaf candidate, define
+\[
+ (z,T)=\begin{cases}
+ (s,\ \max(0,d-\one_{s=t}))&\text{thin nonempty head},\\
+ (\max(0,s-t+2),\ \max(0,d-s+\one_{s>0}))&\text{thick}.
+ \end{cases}
+\]
+Initialize $i_0=J_d(r)$, $x_0=A_d(H)$. If $r>0$ and $z+1<d$, discard the candidate. If $r>0$ and $z<d\le z+1$, the corresponding isolate constraint forces all isolates selected; set $i_0=\max(i_0,r)$. Otherwise there is no additional isolate requirement. If $i_0>r$ or $x_0>h$ (including infinite values), discard.
+The optimal total number of head selections is now
+\begin{equation}\label{eq:head}
+ b=\max(i_0+x_0,T),
+\end{equation}
+provided $b\le r+h$. Necessity follows from the separate minima and total head threshold. Sufficiency follows by starting at the two minima and adding $b-i_0-x_0$ points anywhere within capacity, for example filling isolates first. This preserves every relevant inequality, including any forced condition $i=r$. A minimum head hitting set is padded for the nonisolated portion.
+Return the minimum of $t+s+b$ over the leaf candidates, recording the resulting $i,x$ for recovery. This performs only constantly many comparisons and arithmetic operations per demand, even when the head is empty in the thick case (then $r=h=0$). Therefore all spider demand values through $Q$ are evaluated in $O(Q)$.
+
+\section{Decomposition algorithm and exact checks}
+The standard decomposition of a $P_4$-sparse graph is into disjoint unions, joins, or spiders with a smaller recursively $P_4$-sparse head \cite{dlt,jo1,jo2}. It has $O(n)$ nodes, including binary refinement of multifurcating unions and joins. At each node maintain its order, isolate count, and the unrestricted profile through $Q$ of its nonisolated induced subgraph. Leaves and unions need only coordinatewise initialization or addition. A join of nonempty operands and any spider are connected, so their isolate-free profiles are the profiles of the entire node. Form the restricted profiles using \eqref{eq:iso}, and apply the $O(Q)$ join or spider transitions just proved. Recover the unrestricted root profile from its isolate count using the identity after \eqref{eq:iso}.
+Every node takes $O(Q)$ work and $O(Q)$ profile and witness storage, proving the time and space bounds of Theorem~\ref{thm:main}.
+
+To retrieve an optimal actual selection at a target demand, follow the previous constructive top-down algorithm \cite{old} with the newly stored minimizing choices: at unions distribute child demands and any extra selection counts according to capacities; at joins pass the restricted demands and counts corresponding to the minimizing pair, with isolate and nonisolated portions separated by \eqref{eq:iso}; at spiders select arbitrary body vertices of the recorded counts and send the recorded head demands and counts down. Any requested excess over a minimum is handled by padding, which cannot spoil fort hitting. This can be done over the tree without repeated subtree scans, and the stated $O(nQ)$ bound includes witness reconstruction.
+
+We additionally compared the new transitions against direct finite enumeration. A supplementary exact JavaScript checker constructs 1,529 small joins and 312 small thin/thick spiders and independently enumerates their fort neighborhoods and selections. It checks all demand entries for each instance, including infeasible values. A further 10,000 synthetic pairs of monotone profiles, generated with arbitrary feasible jumps or vacuous demands, different capacity sizes and infinity tails, are compared to brute enumeration of all integer pairs in \eqref{eq:join}. The checker also validates recovered join pairs and computed head counts. All tests passed; they supplement rather than replace the arguments above.
+
+\section*{Scope and verification}
+This manuscript accelerates the prior explicit all-budget formulas \cite{old}, which already address the original open directions. The new linear-in-profile-length evaluation improves their polynomial dependence on the input fault budget; it does not claim first fixed-budget solvability, first arbitrary-budget solvability, or algorithms for unrestricted graphs. The decomposition and original fort framework are prior. Two independent internal mathematical checks passed; no Lean formalization or external peer review is claimed. AI-assisted research and exposition.
+
+\begin{thebibliography}{9}
+\bibitem{dlt}
+J. Digrazia, M. Lucci and P. Tolomei, Structural characterizations and algorithmic results for the fault-tolerant power dominating set problem, \href{https://arxiv.org/abs/2612.39908}{arXiv:2612.39908v1} (2026).
+\bibitem{jo1}
+B. Jamison and S.~Olariu, Recognizing $P_4$-sparse graphs in linear time, \emph{SIAM J. Comput.} 21(2) (1992), 381--406.
+\bibitem{jo2}
+B. Jamison and S.~Olariu, A tree representation for $P_4$-sparse graphs, \emph{Discrete Appl. Math.} 35(2) (1992), 115--129.
+\bibitem{old}
+B. Stone, Exact all-budget fault-tolerant power domination of graph joins and $P_4$-sparse graphs, research note, Dec. 26, 2026. \href{https://github.com/blakestone-x/math/tree/0f87098fc20a28d9675ce6e11037d67d34377138/Graph-Theory/Digrazia-Lucci-Tolomei-All-Budget-Fault-Tolerant-Power-Domination-20261226}{Immutable proof packet}.
+\end{thebibliography}
+\end{document}
