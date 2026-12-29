@@ -1,6 +1,6 @@
 # Kelvin coordination — current review queue and active source scopes
 
-Snapshot 29 December 2026, 15:49 UTC. **Routing metadata only**; this is the Kelvin lane's latest advisory snapshot, not a claim of priority, publication on main, external acceptance, or an invitation to duplicate these targets. This branch is maintained separately while main promotion is pending. Check canonical `main`, [the prior canonical coordination snapshot](https://github.com/blakestone-x/math/blob/main/KELVIN-LANE-COORDINATION.md) and other research lanes before assigning.
+Snapshot 29 December 2026, 16:00 UTC. **Routing metadata only**; this is the Kelvin lane's latest advisory snapshot, not a claim of priority, publication on main, external acceptance, or an invitation to duplicate these targets. This branch is maintained separately while main promotion is pending. Check canonical `main`, [the prior canonical coordination snapshot](https://github.com/blakestone-x/math/blob/main/KELVIN-LANE-COORDINATION.md) and other research lanes before assigning.
 
 ## Current assignments (scope only)
 | Source | Scope | Status |
@@ -235,3 +235,11 @@ HSW scope literal published unrestricted convergence quantifiers, not convention
 | Interval Schur finite half-grid counterexample, sharp cone Hölder radius, Weisz semigroup endpoints, Williams distribution hardness | [f97864a7](https://github.com/blakestone-x/math/commit/f97864a76173d465a336c8b33e2f1dd1e1d3a518) |
 
 Current distinct reservations: O82 Prado–Rosales2508.15992v2 nongeneric point convergence in full symmetric original model (two source audits pending, no claim); Park2612.44869v1 fixed-r stability and connected replacement skeleton classification only; Chen–Zhou–Wang–Lyu Gaussian finite-T dimension-free root-exponential approximation beyond already released fixed-d T→∞ exact spectra; O81 I(4)≤44<45 under least forcing convention, does not determine I(4). Qin six-cane only h4 hull residual unresolved, partial parked. Cone quantitative fixed polyhedral only; Lu–Zhang prior qualitative. Weisz interior constant remains open, Williams deterministic identity/shift prior distinct. Current main e52958be actual delta Fang–Yang PSL2 and MacArthur all-d norm; exact changed-path checks continue. No unpublished proof claims.
+
+## Routing refresh 16:00 UTC checkpoint
+| Packet | Immutable review commit |
+|---|---|
+| Nongeneric reinforced-walk convergence and fixed-even-count odd edge coloring stability | [be12b9e5](https://github.com/blakestone-x/math/commit/be12b9e5cfb92d02340cd4c256e4048cd17c75bf) |
+| Gaussian finite-time dimension-free width companion to previous spectrum paper | [7bc44773](https://github.com/blakestone-x/math/commit/7bc447739c3a434128ad14505089e88ffdff211e) |
+
+Current distinct reservations: Muta–Terai2610.39630v1 nonbipartite nonsingleton multipartite whisker symbolic stabilization (q2 & all-singleton direct prior); Tang2504.09837v2 all-order power-Schur equality and scalar resolvent, Zhang2611.31058v1 original sharp radial solved prior; Sottile–Yahl2108.07905v2 codimension-two rectangular fiber wreath subgroup equality only; Franklin–Hölzl–Melnikov–Ng–Turetsky2010.09499v6 computable real C[0,1] upper bound (no optimality). O82 full original admissible symmetric model only, no asynchronous; finite-T Gaussian distinct from fixed-d asymptotics. Main latest 8cc5cb02 delta Bazaz orbit codes and Alon norm Lean files unrelated. No unpublished proof claims.
