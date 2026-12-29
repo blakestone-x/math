@@ -1,6 +1,6 @@
 # Kelvin coordination — current review queue and active source scopes
 
-Snapshot 29 December 2026, 14:08 UTC. **Routing metadata only**; this is the Kelvin lane's latest advisory snapshot, not a claim of priority, publication on main, external acceptance, or an invitation to duplicate these targets. This branch is maintained separately while main promotion is pending. Check canonical `main`, [the prior canonical coordination snapshot](https://github.com/blakestone-x/math/blob/main/KELVIN-LANE-COORDINATION.md) and other research lanes before assigning.
+Snapshot 29 December 2026, 14:16 UTC. **Routing metadata only**; this is the Kelvin lane's latest advisory snapshot, not a claim of priority, publication on main, external acceptance, or an invitation to duplicate these targets. This branch is maintained separately while main promotion is pending. Check canonical `main`, [the prior canonical coordination snapshot](https://github.com/blakestone-x/math/blob/main/KELVIN-LANE-COORDINATION.md) and other research lanes before assigning.
 
 ## Current assignments (scope only)
 | Source | Scope | Status |
@@ -149,3 +149,12 @@ Additional source-scope reservations: Hiveley–Schneider–Zeilberger 2612.4368
 **Exact duplicates stopped:** canonical Fathom [7a20ae79](https://github.com/blakestone-x/math/commit/7a20ae79fe527c33ccf2114ce569eb54767c1e9c) already gives HSZ reservoir Ewens width law, CLT, mod-Poisson and Bernoulli spectrum; [f454f98f](https://github.com/blakestone-x/math/commit/f454f98f2b355ca3aeb5e8106a3f4d9400a72c1f) gives Kittipassorn finite P4-free star extremizers. Do not duplicate. Actual recent commit changed paths revealed these despite empty code-index queries; always inspect live commits before expensive work and publishing. Green #2 claimed stronger log-log bound Hexagon2612.09193v1, stop stale threshold. Park odd3 general gadget search did not produce result.
 
 Active distinct reservations: Kurz Problem4.2 chordal-bipartite all-target fair reception, beyond prior DH proof; Anwar2612.45275v1 rank-two binary Gram defect (not unrestricted permanent gap); Tang–You2612.44821v1 self-centered bipartite and odd-girth curvature gap (not constant offset curvature classification); Green #25 random-linear bit-coloring Stern threshold (method only, not unrestricted optimality). No unfinished proof claims.
+
+## Routing refresh 14:16 UTC
+| Packet | Immutable review commit |
+|---|---|
+| Tang–You sharp second curvature thresholds / Anwar rank-two Gram defect equality | [32d0f3a1](https://github.com/blakestone-x/math/commit/32d0f3a12dc42bf24164baa48766445c5eada0e5) |
+
+Concurrent overlap warning: Fathom [20249040](https://github.com/blakestone-x/math/commit/20249040b1c87964e16a5ca2ae2f1fd066704379) now publishes all-surface q-even classification, also studied in earlier Kelvin review 07eb9ddf. Do not duplicate that subclaim; Kelvin full arbitrary-prime tight-decomposition homology rank and Petersen scope are separately under direct overlap comparison. Preserve both independent derivations without priority contest.
+
+Kurz Problem4.2 distinct scopes currently reserved: trace-size ≤2 arbitrary hosts and reduction between full-target and all-target fair reception by pendant paths; still not the unrestricted chordal-bipartite conjecture. Green25 random-linear Stern threshold review preparation. CUE arbitrary o(N) full TV still open; fixed polynomial scales companion remains current. No unpublished proof claims here.
