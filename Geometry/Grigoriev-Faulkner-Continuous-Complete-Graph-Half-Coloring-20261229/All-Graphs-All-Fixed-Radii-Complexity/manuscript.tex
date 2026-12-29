@@ -1,0 +1,205 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Sharp comparison and computational complexity\\of closed-ball coloring on unit-edge metric graphs}
+\author{Blake Stone\\[2pt]\small Independent research, with substantial OpenAI AI assistance}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Grigoriev and Faulkner ask whether continuous half-ball coloring has the same approximation hardness as ordinary graph coloring. We prove
+$\chi(G)/3\leq\chi_{1/2}(\Gamma(G))\leq\chi(G)$
+for every finite connected simple graph, and show that the universal factor three is optimal. The lower bound transfers the full $n^{1-\varepsilon}$ approximation hardness of ordinary coloring. A rational certificate proves that exact decision is NP-complete. More generally, every fixed radius $0<r<1/2$ has the trivial optimum two for every nontrivial connected unit-edge graph. For $1/2\leq r<1$ the same factor-three comparison holds, and for fixed rational $r$ the same hardness applies. For every fixed rational $r\geq1$, exact decision remains NP-complete and an $n^{1/2-\varepsilon}$ approximation is NP-hard. This gives a sharp decision-complexity transition at radius $1/2$.
+\end{abstract}
+
+\section{Model and results}
+Let $G=(V,E)$ be a finite connected simple graph with $n=|V|\geq2$ vertices, $m=|E|$ edges, and let $\Gamma(G)$ be its realization with unit edge lengths and the intrinsic shortest-path metric. A radius-$r$ cover is a cover by closed metric balls of radius $r>0$, centered anywhere on this graph. Its colors must distinguish intersecting balls. The minimum number of colors is denoted $\chi_r(\Gamma(G))$; $\chi(G)$ is the ordinary chromatic number. This is the convention of Grigoriev and Faulkner~\cite{GF}, Definition 11, where even touching balls count as intersecting.
+
+The authors' Section 3.3 asks for bounds on half-ball coloring using $\chi(G)$ and $n$, and asks whether the approximation hardness of ordinary coloring remains valid in the continuous setting. We answer both questions, and also give the following radius classification.
+
+\begin{theorem}\label{thm:bounds}
+For each finite connected simple $G$ on $n\geq2$ vertices:
+\[
+\begin{array}{ll}
+0<r<1/2:&\chi_r(\Gamma(G))=2,\\[3pt]
+1/2\leq r<1:&\displaystyle\frac{\chi(G)}3\leq
+                     \chi_r(\Gamma(G))\leq\chi(G).
+\end{array}
+\]
+The universal constant $3$ in the comparison is optimal at $r=1/2$: for each integer $c\geq4$ there is a finite connected simple graph $G_c$ with
+\[
+\chi_{1/2}(\Gamma(G_c))\leq c,\qquad
+\chi(G_c)\geq3c-5.
+\]
+Consequently $\sup_G\chi(G)/\chi_{1/2}(\Gamma(G))=3$.
+\end{theorem}
+
+\begin{theorem}\label{thm:complex}
+For each fixed positive rational radius $r$, consider the decision problem of whether $\chi_r(\Gamma(G))\leq c$, with $G$ and the positive integer $c$ given as input. It is polynomial-time solvable for $r<1/2$ and NP-complete for $r\geq1/2$.
+
+For every fixed $1/2\leq r<1$ that is rational, approximation within $n^{1-\varepsilon}$ is NP-hard for every fixed $0<\varepsilon<1$. For every fixed rational $r\geq1$, approximation within $n^{1/2-\varepsilon}$ is NP-hard for every fixed $0<\varepsilon<1/2$.
+\end{theorem}
+
+Here approximation is in the usual minimization convention: a feasible cover, or an upper approximate objective value, within the stated factor of optimum. The parameter $n$ is the number of vertices of the input unit-edge graph, not the input length in bits. We make no claim of an optimal approximation exponent for $r\geq1$, or of hardness for fixed $c$. The one-vertex graph, if included, has chromatic number one for every radius.
+
+\section{Small radii}
+Two distinct radius-$r$ balls are disjoint exactly when their centers have distance strictly greater than $2r$: a shortest-path midpoint gives the converse to the triangle inequality. Compactness gives finitely many distinct balls per color.
+
+For $r<1/2$, let $t=1/(2r)>1$ and take the smallest even integer $k\geq t$. If $t\leq2$, then $k=2<2t$; otherwise $k<t+2<2t$. Thus
+\[
+r<1/k\leq 2r.
+\]
+On each edge put ball centers at coordinates $j/k$ for $j=0,\ldots,k$, with color one for even $j$ and color two for odd $j$. A single center is placed at each original vertex, consistently color one. The spacing $1/k\leq2r$ gives coverage.
+
+For centers of one color on the same edge, direct separation is at least $2/k$. A route between centers via distinct original vertices has length at least $1>2r$. Via a common vertex, two color-two centers have offsets at least $1/k$ each, and each interior color-one center has offset at least $2/k$. The only center of color one at the common vertex itself is counted once. Hence all routes between distinct same-color centers are longer than $2r$, including alternate routes between centers on one edge.
+
+A single-color cover would be a finite pairwise disjoint closed cover of the connected graph and therefore consist of just one ball. That ball cannot contain both endpoints of a unit edge because $2r<1$. This proves the first assertion of Theorem~\ref{thm:bounds}.
+
+\section{A universal comparison with ordinary coloring}
+Let $1/2\leq r<1$. As in the source at $r=1/2$, place a ball at every original vertex of a proper ordinary coloring. The endpoint balls cover the unit edges, and same-color distinct vertices are nonadjacent so their distances are at least $2>2r$. This gives $\chi_r\leq\chi$.
+
+For the other direction, start with any feasible cover using $c$ colors. Let $C$ be the set of original vertices within distance $r-1/2$ of a ball center, and for each choose one such center and its color. This is a proper coloring of $G[C]$. Indeed, chosen centers for adjacent vertices have distance at most $2(r-1/2)+1=2r$ and are distinct, since a single center within $r-1/2$ of both endpoints would imply that their distance is at most $2r-1<1$.
+
+Let $U=V\setminus C$. Every edge of $G[U]$ contains an interior ball center. Otherwise its interior is covered only through its endpoints. Penetration through an endpoint $u\in U$ by a ball centered at $z$ is at most $\max(0,r-d(z,u))$. Each such penetration is strictly below $1/2$, and the finite number of balls gives an attained maximum strictly below $1/2$. The combined penetration from the two endpoints cannot cover the edge.
+
+For each edge of $G[U]$ select one interior ball, assign the edge that ball's color, and orient from nearer endpoint to farther endpoint, breaking midpoint ties arbitrarily. Call them the tail and head. Along the edge the distances from its host center to tail and head are $1/2-\varepsilon_e$ and $1/2+\varepsilon_e$, with $0\leq\varepsilon_e<1/2$.
+
+The following forest argument extends the method used in the companion complete-graph manuscript~\cite{K11}. In any color, outdegree is at most one: two outgoing host balls contain their common tail since $r\geq1/2$. If host edge $e$ enters the tail of another host edge $f$ of that color, the route between their centers through that vertex has length
+\[
+ 1+\varepsilon_e-\varepsilon_f>2r\geq1.
+\]
+Consequently $\varepsilon_e>\varepsilon_f$, ruling out a directed cycle. An undirected cycle would have to be oriented as a directed cycle, because it has equal numbers of edges and vertices and outdegree at most one. Each color's host edges thus form a forest.
+
+The graph $G[U]$ is a union of $c$ forests. Every induced subgraph on $s\geq1$ vertices has at most $c(s-1)$ edges and hence a vertex of degree at most $2c-1$. Greedy degeneracy coloring gives at most $2c$ colors on $U$. Use disjoint palettes for $C$ and $U$ to obtain a proper coloring of $G$ with at most $3c$ colors. Thus
+\[
+\chi(G)\leq3\chi_r(\Gamma(G)).
+\]
+For a rational finite cover this extraction is polynomial time: compute center-to-vertex distances, identify $C$ and its chosen colors, and greedily color $G[U]$ using its degree bound.
+
+\section{The constant three is optimal for half-balls}
+We now construct $G_c$ at radius $1/2$. The graph uses an exponential-size list gadget, and only the ratio limit, not an exact formula for its chromatic numbers, is asserted.
+
+\subsection{A clique with designated leaf edges}
+Fix an integer $c\geq4$, let $m_0=2c-4$, and start with a clique on $m_0$ vertices $U$. We partition its edges among $c$ forests such that every vertex is designated a leaf in one of the forests. Pick distinct $x,y,z\in U$. For every $u\in U\setminus\{x,y\}$ designate color $d(u)=1$ and preassign the edge $ux$ to color one. Designate $d(y)=2$ with edge $yz$, and $d(x)=3$ with edge $xy$. These preassigned edges are distinct, and the attachment endpoint of each edge is not designated in its color.
+
+Delete the preassigned edges, leaving a common edge set $E_0$. For color $j$ take the graphic matroid on $E_0$ in which all edges incident to a vertex with designation $j$ are declared loops. Let its rank be $r_j$. For any $H\subseteq E_0$, choose a spanning forest in $(U,H)$ with ordinary graphic rank $r_0(H)$. Every edge in this forest is excluded from at most two colors, because its endpoints have a single designation each. The surviving forest edges give independent sets, so
+\[
+\sum_{j=1}^c r_j(H)\geq(c-2)r_0(H).
+\]
+A connected component of $(U,H)$ on $s$ vertices has at most $s(s-1)/2\leq(m_0/2)(s-1)$ edges. Summing over components gives
+\[
+|H|\leq (m_0/2)r_0(H)=(c-2)r_0(H).
+\]
+Therefore the matroid-union criterion of Edmonds~\cite{Edmonds} gives a partition of $E_0$ into $c$ independent sets, one in each of these matroids.
+
+Restore the preassigned edges in their colors. In each color they attach previously isolated designated vertices, one edge per designated vertex, to endpoints outside the designated class. They cannot create cycles. Root each nontrivial tree component at a non-designated vertex and orient all edges toward the root. Every designated vertex is a leaf in its color and its designated edge is outgoing.
+
+On each directed core edge $e:u\to v$ of color $j$, put a half-ball centered $1/2-\varepsilon_e$ from $u$, where
+\[
+\varepsilon_e=
+\begin{cases}
+1/4,&d(u)=j,\\
+\operatorname{depth}(u)/(4m_0),&d(u)\ne j.
+\end{cases}
+\]
+Ordinary depths give offsets strictly between zero and $1/4$. Along consecutive directed edges of one color, $\varepsilon_e$ strictly decreases: ordinary depths decrease, a designated first tail has the largest possible value, and the second tail is not a designated leaf because it has an incoming and an outgoing edge. Every $u\in U$ also has its designated ball centered $1/4$ from it, so it provides penetration at least $1/4$ along each incident edge.
+
+\subsection{The list gadget and cover}
+Add disjoint parts $C_1,\ldots,C_c$. For each $i$, part $C_i$ consists of a vertex $v_{i,W}$ for each $(c-2)$-subset $W\subset U$. Join all vertices in different parts, none within a part. Join $v_{i,W}$ to the vertices of $W$, and keep the core clique edges. This graph is finite, connected, and simple.
+
+Place a vertex-centered half-ball of color $i$ at every vertex of $C_i$. The edges between different parts are covered by their endpoint balls. For each fixed $v=v_{i,W}$, assign its $c-2$ incident edges $vu$ to $U$ distinct colors, forbidding colors $i$ and $d(u)$ for edge $vu$. This is possible by Hall's theorem~\cite{Hall}: every edge has at least $c-2$ available colors, so every nonempty subfamily of the $c-2$ lists has at least its size in their union. Orient each such edge $v\to u$ and place its host ball $1/4$ from $v$, with the chosen color. Its $\varepsilon_e$ is $1/4$.
+
+We verify that all same-color balls are disjoint in the metric of the augmented graph. A route between interior centers on two distinct host edges goes via endpoints. Distinct endpoints have distance at least one, and both offsets are positive. A shared tail is impossible because core trees have outdegree at most one, and at each added tail all assigned colors are distinct. A shared head gives a sum strictly greater than one. If the head of $e$ equals the tail of $f$, their distance along that route is $1+\varepsilon_e-\varepsilon_f$. For two core edges it exceeds one by strict decrease. The only new possibility is an added edge entering $u\in U$ and a core edge leaving $u$. Their common color differs from $d(u)$ by the list restriction, so the core edge has its ordinary offset strictly below $1/4=\varepsilon_e$. Again the route exceeds one. Thus same-color hosts are disjoint.
+
+Same-color centered vertices are nonadjacent within a part and hence at distance at least two. A host of color $j$ cannot be incident to any centered vertex of color $j$: its endpoints lie in the core or its tail lies in a different part. Every route to its center from such a centered vertex therefore has length strictly greater than one. This proves disjointness for all same-color balls.
+
+Each host covers its edge from tail to within $\varepsilon_e\leq1/4$ of head. The head is a core vertex with a designated ball providing penetration at least $1/4$ from it on every incident edge. Thus every core edge and every added edge to $U$ is covered, while the edges among the parts are covered by their endpoint balls. Therefore $\chi_{1/2}(\Gamma(G_c))\leq c$.
+
+\subsection{The ordinary chromatic lower bound}
+The ordinary colors on $U$ form a palette $P$ of size $m_0$. For any proper coloring of the augmented graph, let $P_i$ be the nonempty palette used in part $C_i$. They are pairwise disjoint since the parts are completely joined.
+
+Call a part private-free if $P_i\subseteq P$. Such a part must use at least $c-1$ colors. Otherwise choose a $(c-2)$-subset $W$ of $U$ containing every core vertex whose color occurs in $P_i$. The vertex $v_{i,W}$ is adjacent to each of these vertices, so cannot be assigned any color in its own palette, a contradiction.
+
+As $m_0=2c-4<2(c-1)$, and the palettes are disjoint, at most one part is private-free. Each of the other at least $c-1$ parts uses a color outside $P$, distinct from the outside colors used by other parts. Thus
+\[
+\chi(G_c)\geq m_0+(c-1)=3c-5.
+\]
+Together with the universal comparison this gives
+\[
+3-\frac5c\leq
+\frac{\chi(G_c)}{\chi_{1/2}(\Gamma(G_c))}\leq3,
+\]
+establishing the sharp universal factor three at radius $1/2$.
+
+\section{Exact decision and approximation hardness}
+\subsection{The NP-hard gap for intermediate radii}
+We use the ordinary chromatic inapproximability theorem of Zuckerman~\cite{Zuckerman}, Theorem 1.2. Its proof (p.~118) gives, for arbitrarily small fixed rational $\eta>0$, a polynomial reduction producing an $N$-vertex graph $H$ with fractional chromatic number at most $N^\eta$ in the yes case and independence number at most $N^\eta$ in the no case. In the yes case the ordinary chromatic number is at most $(1+\log N)N^\eta$ by the standard set-cover bound, hence at most $N^{2\eta}$ for large $N$. In the no case it is at least $N^{1-\eta}$.
+
+Add a universal vertex to $H$ to obtain connected $G$ on $n=N+1$ vertices. Its ordinary chromatic number is $\chi(H)+1$. For every $1/2\leq r<1$, the comparison proved above gives
+\[
+\begin{array}{ll}
+\text{yes}:&\chi_r(\Gamma(G))\leq N^{2\eta}+1,\\[2pt]
+\text{no}:&\chi_r(\Gamma(G))\geq N^{1-\eta}/3.
+\end{array}
+\]
+Take, for example, rational $0<\eta<\varepsilon/8$. The ratio of these bounds exceeds $n^{1-\varepsilon}$ for sufficiently large $N$. Integer rounding can be implemented by using $\lceil N^{2\eta}\rceil+1$ as the yes threshold, without changing the separation for large $N$. As usual the gap reduction can be restricted to sufficiently large output orders, by padding source instances in the disperser construction; bounded source input sizes are handled directly. We have proved the requested approximation hardness, and with the same thresholds the exact decision problem is NP-hard.
+
+\subsection{Polynomial rational certificates}
+For every fixed rational $r\geq1/2$, exact decision lies in NP. If $c\geq n$, feasibility follows by using a different color at every vertex. We may thus assume $c<n$. Since $2r\geq1$, at most one center of each color can lie in any one edge interior, and at most one at each original vertex. Therefore there are at most $c(m+n)$ balls.
+
+We describe why a feasible cover with possibly real center coordinates has a polynomial-bit rational certificate. Guess the list of centers, colors, and each center's location as either a specified vertex or an interior point of a specified edge. In the second case introduce a variable $s\in(0,1)$ along the edge. Its offsets from the two endpoints are $s$ and $1-s$. A vertex center has its single endpoint with offset zero. Precompute all integer vertex-to-vertex graph distances.
+
+For two centers on different edges, their graph distance is the minimum of all endpoint-route lengths, each the sum of the two offsets and an integer graph distance. The same formula applies to vertex centers. For two centers on the same edge, also include the direct segment distance; such centers cannot have the same color since their distance is at most one. Reject such same-color choices. For every remaining same-color pair, require each of its possible endpoint-route lengths to be strictly greater than $2r$. These are affine strict inequalities in all the center coordinates, and characterize disjointness.
+
+Parameterize any target edge by $t\in[0,1]$. For a given center, each route via an endpoint of the center's edge and an endpoint of the target edge has length affine in $s,t$. The condition that this route has length at most $r$ defines a closed interval in $[0,1]$, possibly empty. Include also the direct interval $|t-s|\leq r$ whenever the ball center lies on the target edge. For a vertex center the same endpoint routes apply. The union of all these intervals from all centers is exactly the covered part of the target edge, by the shortest-path formula. There are only a polynomial number of intervals.
+
+If a finite collection of closed intervals covers the target edge, there is a chain of overlapping intervals joining one which contains zero to one which contains one, with length at most the number of intervals. Guess such a chain for each edge. For each chosen interval introduce variables $0\leq l_i\leq h_i\leq1$ and require its defining affine route inequality at both $l_i,h_i$ (both direct inequalities for the direct interval). This ensures $[l_i,h_i]$ lies in the chosen interval. Impose
+\[
+l_1=0,\quad h_{\mathrm{last}}=1,\qquad
+l_{i+1}\leq h_i,\quad l_i\leq h_{i+1}.
+\]
+These nonstrict affine conditions certify a connected covered subset containing zero and one, hence the whole target edge. Conversely, actual clipped intervals of a feasible cover satisfy the constraints for an appropriate guessed chain.
+
+All variables are bounded in $[0,1]$. Convert each strict inequality to a weak inequality with common slack $\tau$, where $0\leq\tau\leq1$; e.g., $s\geq\tau$, $1-s\geq\tau$, and a distance route at least $2r+\tau$. A feasible real cover supplies a feasible system with $\tau>0$, since there are only finitely many strict conditions. Conversely a feasible point with positive slack gives a cover. Maximization of $\tau$ over this bounded rational polytope therefore has positive optimum if the original cover exists. A vertex optimum has rational coordinates of polynomial bit length by the standard determinant bound: the number of variables and constraints is polynomial, coefficients have polynomial bit length, and $r$ is fixed rational. The guessed data and rational coordinates are thus polynomial certificates verifiable by exact arithmetic.
+
+This proves NP membership, even though ball-center coordinates were unrestricted reals in the mathematical definition. Combined with the gap reduction, decision is NP-complete for each fixed rational $1/2\leq r<1$.
+
+\subsection{Larger fixed rational radii}
+For fixed rational $r\geq1$, let $L=\lfloor r\rfloor+1$, so $r<L\leq2r$. Subdivide every edge of a given graph into a path of $L$ unit edges, with distinct new internal vertices. The metric realization of the subdivided graph $G'$ is precisely a copy of $\Gamma(G)$ scaled by $L$. Consequently
+\[
+\chi_r(\Gamma(G'))=\chi_{r/L}(\Gamma(G)).
+\]
+The effective radius satisfies $1/2\leq r/L<1$ and is rational. The subdivision is polynomial time for fixed $L$. Exact NP-hardness follows, and the rational certificate argument applies unchanged. If $G$ has $N$ vertices, $G'$ has $n=N+(L-1)|E(G)|=O_L(N^2)$. A factor $n^{1/2-\varepsilon}$ approximation at radius $r$ would therefore give a factor $O_L(N^{1-2\varepsilon})$ approximation at radius $r/L$, contradicting the intermediate-radius hardness after absorbing the constant. This proves Theorem~\ref{thm:complex}.
+
+\section{Scope}
+For fixed rational $r<1/2$, the optimum is explicit, and for fixed rational $r\geq1/2$ decision is NP-complete on connected simple unit-edge graphs. At the radius of the source question the comparison constant is sharp, and the approximation hardness matches the exponent of the ordinary coloring result. The universal three-color conjecture for planar graphs is not settled here. No complexity assertion is made for a radius supplied as a variable-precision input, or for fixed $c$, or for planar input restrictions.
+
+\begin{thebibliography}{9}
+\bibitem{GF}
+A.~Grigoriev and K.~Faulkner,
+Combinatorial properties of continuous graphs: A survey of challenges, solutions and open problems,
+arXiv:2501.14554v2, 29 July 2025.
+\url{https://arxiv.org/abs/2501.14554v2}.
+\bibitem{K11}
+B.~Stone,
+The complete continuous-graph coloring conjecture is false at eleven vertices,
+companion manuscript, 29 December 2026.
+\bibitem{Zuckerman}
+D.~Zuckerman,
+Linear degree extractors and the inapproximability of max clique and chromatic number,
+\emph{Theory of Computing} 3 (2007), 103--128.
+\url{https://theoryofcomputing.org/articles/v003a006/}.
+\bibitem{Edmonds}
+J.~Edmonds,
+Matroid partition,
+in \emph{Mathematics of the Decision Sciences, Part 1},
+Lectures in Applied Mathematics 11, American Mathematical Society, 1968, 335--345.
+\bibitem{Hall}
+P.~Hall,
+On representatives of subsets,
+\emph{Journal of the London Mathematical Society} 10 (1935), 26--30.
+\end{thebibliography}
+\end{document}

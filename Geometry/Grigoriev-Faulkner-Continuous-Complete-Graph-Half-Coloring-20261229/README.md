@@ -9,3 +9,5 @@ The source uses closed radius-1/2 metric graph balls whose touching counts as in
 
 **Planar lower companion:** [all maximal planar triangulations with n≥5 require at least three half-ball colors; exact octahedral example](Planar-Triangulations/README.md). No general planar upper.
 **Asymptotic finite algebra:** [density, rank-incidence and coefficient Lean core](Sharp-Asymptotic/Lean/CompleteContinuous/README.md).
+
+**All graphs and all fixed radii:** [universal optimal factor-three ordinary/continuous comparison, complexity and exact transition at radius half](All-Graphs-All-Fixed-Radii-Complexity/README.md), with actual grid inequalities Lean-verified. General planar upper not asserted.

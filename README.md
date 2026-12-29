@@ -17,6 +17,12 @@
 - **[Exact finite-dimensional passive heat trace rank criterion](Analysis/Liu-Wu-Passive-Heat-Trace-Generic-Finite-Dimensional-Rank-20261229/README.md):** generic nonnegative reference for arbitrary finite 3D absorption and time-contrast spaces and admissible fixed nonnegative q*, source visibility exactly the full-rank method condition. [Lean finite evaluation selection](Analysis/Liu-Wu-Passive-Heat-Trace-Generic-Finite-Dimensional-Rank-20261229/Lean/EvaluationQuotient/README.md); source PDE trace and Runge prior, no global identifiability/noise claim.
 
 
+### New proof candidates for outside review (29 December, 06:58 CST)
+
+- **[Hitting-time Method I Markov bootstrap obstruction](Probability/Athreya-Fuh-Hitting-Time-Bootstrap-Uniformly-Ergodic-Obstruction-20261229/README.md):** precise countable uniformly ergodic counterexample to remaining 1992 question in modern fitted/refit formulation, maximal discrepancy for every diverging original-data-measurable horizon. Original p331 inaccessible; no alternate bootstrap conventions claim.
+- **[Continuous graph coloring approximation and sharp radius complexity phase](Geometry/Grigoriev-Faulkner-Continuous-Complete-Graph-Half-Coloring-20261229/All-Graphs-All-Fixed-Radii-Complexity/README.md):** optimal comparison factor3, variable-c NP-complete and sharp radius half transition (for fixed rational radii complexity); [Lean grid inequalities](Geometry/Grigoriev-Faulkner-Continuous-Complete-Graph-Half-Coloring-20261229/All-Graphs-All-Fixed-Radii-Complexity/Lean/RadiusGrid/README.md). Classical graph hardness and source upper prior.
+
+
 ### New proof candidates for outside review (29 December, 06:55 CST)
 
 - **[Exact arbitrary tilted elliptic Ginibre hard-wall solution](Mathematical-Physics/Bouali-Elliptic-Ginibre-Arbitrary-Tilted-Hard-Wall-20261229/README.md):** all three phases, explicit full intermediate conformal map, density and leading complex LDP rate; source axis and classical isotropic prior. No real tilted or transition exponent claim.

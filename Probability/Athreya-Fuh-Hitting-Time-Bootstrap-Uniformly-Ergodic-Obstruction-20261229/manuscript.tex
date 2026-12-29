@@ -1,0 +1,249 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Poi}{\operatorname{Pois}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\ind}{\mathbf 1}
+\title{A uniformly ergodic counterexample to the fitted Markov hitting-time bootstrap\\
+\large Exact occupancy bias and failure at every simulation horizon}
+\author{Blake Stone}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the fitted-transition-matrix bootstrap for hitting-time distributions, a question raised by Athreya and Fuh (1992) and explicitly left in the discussion of Bouzebda and Trevezas (2026). A reversible, uniformly ergodic countable-state star chain has exponentially integrable return times, yet its plug-in probability of returning within two steps has a positive occupancy bias larger than its sampling fluctuations. The fitted bootstrap has a different leading bias. We compute both constants and prove that the conditional and unconditional root-sample distribution functions have Kolmogorov distance tending to one, for matched complete-cycle samples and the same deterministic number of transitions with full empirical fitting. For suitable fixed chain parameters no diverging choice of simulation length, even chosen from the observed trajectory, can restore validity. A distinct-start-and-target version has the same obstruction. The mechanism is transition fitting at sparsely observed branches, not slow mixing or a heavy-tailed return time.
+\end{abstract}
+\section{The problem and a star chain}
+Athreya and Fuh \cite{AF} discuss bootstrapping countable-state Markov chains by simulating from an estimated transition matrix and refitting it. Bouzebda and Trevezas \cite[Sections~1 and 9, Appendix~B]{BT} explicitly identify the hitting-time portion of their question as distinct from the stationary-mean portion treated there. We use the modern source's precise description of Method I: estimate transition rows by relative departure frequencies from the observed path, simulate a new path under that matrix, then apply the same estimation rule. We accessed the earlier paper's publisher abstract, not its full discussion on page 331.
+
+Fix $\theta\in(1/2,1)$, $p_i=c i^{-1/\theta}$ for $i\ge1$, with $c=1/\zeta(1/\theta)$. For $q\in(0,1)$ consider the chain on $\{a,1,2,\ldots\}$ given by
+\[
+ P(a,i)=p_i,\qquad P(i,a)=q,\qquad P(i,i)=1-q .
+\]
+It is irreducible, aperiodic, and reversible, with stationary masses $\pi_a=q/(1+q)$ and $\pi_i=p_i/(1+q)$. Moreover $P^2(x,\{a\})\ge q(1-q)>0$ for every state, so the chain is uniformly ergodic. Begin at $a$. Its consecutive return excursions are iid, each consisting of a branch $I$ with distribution $(p_i)$ and a number $G$ of holding steps, independent of $I$, with geometric$(q)$ distribution on $\{1,2,\ldots\}$. The positive return length $L=1+G$ has exponential moments. Our target is
+\[
+ F(P)=\Pp_a(L\le2)=q.
+\]
+If a hitting-time target is required to differ from the initial state, insert a distinct state $b$, replace $i\to a$ by $i\to b$ with probability $q$, and set $P(b,a)=1$. The first hit of $b$ from $a$ is within two steps with probability $q$. The excursions to $a$ now have $L=2+G$. All arguments below carry over. This second chain is not reversible but is uniformly ergodic, since $P^4(x,\{a\})\ge q(1-q)^2$ uniformly.
+
+Write $\widehat F_m$ for the plug-in estimate from $m$ complete excursions. Write $\widehat F_m^*$ for the plug-in estimate obtained by simulating $m$ independent complete excursions under the fitted matrix and refitting. This is not resampling the original excursions. For observation instead of a deterministic $n$ transitions, denote the full empirical plug-in estimate by $\widetilde F_n$ and its fitted-trajectory bootstrap counterpart, with $n$ simulated transitions and full refitting, by $\widetilde F_n^*$.
+\begin{theorem}\label{thm:base}
+For every $\theta\in(1/2,1)$ and $q<1$ sufficiently close to one there are explicit constants $C(q)>C^*(q)>0$ such that
+\begin{align*}
+ m^{1-\theta}(\widehat F_m-q)&\ \longrightarrow C(q),\\
+ m^{1-\theta}(\widehat F_m^*-\widehat F_m)&\ \longrightarrow C^*(q).
+\end{align*}
+The first limit is in probability; the second is in conditional probability in probability. With $M_0=\E L$ and $m_0=\lfloor n/M_0\rfloor$, the same two conclusions hold for $\widetilde F_n$ and $\widetilde F_n^*$ using $m_0$ instead of $m$. In particular the Kolmogorov distance between the sampling law of $\sqrt n(\widetilde F_n-q)$ and the conditional law of $\sqrt n(\widetilde F_n^*-\widetilde F_n)$ tends to one in probability. The same holds for the two complete-cycle pivots on the root-$m$ scale.
+\end{theorem}
+
+\section{Per-branch bias and its two constants}
+For complete cycles write
+\[
+ K_i=\#\{j\le m:I_j=i\},\qquad S_i=\sum_{j\le m:I_j=i}G_j.
+\]
+The estimated branch and exit probabilities are $\widehat p_i=K_i/m$ and $\widehat q_i=K_i/S_i$ for observed branches. Consequently
+\begin{equation}\label{eq:fit}
+ \widehat F_m=\frac1m\sum_{K_i>0}\frac{K_i^2}{S_i}.
+\end{equation}
+For $u\in(0,1]$ let $S_k(u)$ be the sum of $k$ iid geometric$(u)$ random variables, let $\eta_k(u)=k/S_k(u)$ for $k\ge1$, and define
+\[
+ \varphi_k(u)=k(\E\eta_k(u)-u),\qquad \varphi_0(u)=0.
+\]
+The exact identity
+\begin{equation}\label{eq:id}
+ \frac{k^2}{S}-uk=-u(uS-k)+\frac{(uS-k)^2}{S}
+\end{equation}
+gives
+\begin{equation}\label{eq:bound}
+ 0\le\varphi_k(u)=\E\frac{(uS_k(u)-k)^2}{S_k(u)}
+ \le1-u.
+\end{equation}
+Indeed $S_k\ge k$ and $\Var(uS_k)=k(1-u)$. The first inequality is strict for $u<1$, $k>0$. Put
+\[
+ B_k(u)=\E_{J\sim\Poi(k)}\varphi_J(u),\qquad
+ A_\theta=\theta c^\theta,\qquad w_k=\frac{\Gamma(k-\theta)}{k!}.
+\]
+In particular $B_k(u)\le(1-u)(1-e^{-k})$. The constants in Theorem~\ref{thm:base} are
+\begin{equation}\label{eq:constants}
+ C(q)=A_\theta\sum_{k\ge1}w_k\varphi_k(q),\qquad
+ C^*(q)=A_\theta\sum_{k\ge1}w_k\E B_k(\eta_k(q)).
+\end{equation}
+Both finite and strictly positive for $q<1$, by \eqref{eq:bound} and $w_k\asymp k^{-1-\theta}$.
+
+To establish the strict separation near one, put $\varepsilon=1-q$. For fixed $k$, the total number of geometric failures $S_k-k$ is zero with probability $1-k\varepsilon+O(\varepsilon^2)$, one with probability $k\varepsilon+O(\varepsilon^2)$, and at least two with probability $O(\varepsilon^2)$. The values of $\eta_k$ in the first two cases are $1$ and $k/(k+1)$. It follows by expansion that
+\[
+ \frac{\varphi_k(q)}{\varepsilon}\to\frac{k}{k+1},\qquad
+ \frac{\E B_k(\eta_k(q))}{\varepsilon}\to
+ k B_k\left(\frac{k}{k+1}\right)
+ \le\frac{k}{k+1}(1-e^{-k}).
+\]
+The inequalities $\varphi_k(q)\le\varepsilon$ and
+$\E B_k(\eta_k(q))\le\E(1-\eta_k(q))\le\varepsilon$ hold uniformly in $k$.
+Dominated convergence in \eqref{eq:constants} gives a strictly positive limit of $(C(q)-C^*(q))/\varepsilon$ as $q\uparrow1$. Its lower bound is $A_\theta\sum_{k\ge1}w_k k e^{-k}/(k+1)>0$. This proves the required strict separation for $q$ sufficiently close to one.
+
+\section{An occupancy summation}
+We recall the elementary regular-variation summation behind these constants. This is a standard infinite-occupancy mechanism \cite{Karlin}, not a new occupancy theorem.
+\begin{lemma}\label{lem:occ}
+Suppose $f_m(k)$ are uniformly bounded real functions on the nonnegative integers, with $f_m(0)=0$ and $f_m(k)\to f(k)$ for every fixed $k$. For $K_i$ as above,
+\[
+ m^{-\theta}\sum_i\E f_m(K_i)
+ \longrightarrow A_\theta\sum_{k\ge1} w_k f(k).
+\]
+\end{lemma}
+\begin{proof}
+Each $K_i$ has binomial marginal with parameters $m,p_i$. The measures $\nu_m=m^{-\theta}\sum_i\delta_{mp_i}$ converge vaguely on $(0,\infty)$ to $A_\theta x^{-1-\theta}\,dx$: indeed their upper tails converge to $c^\theta x^{-\theta}$ by counting indices $i<(cm/x)^\theta$.
+At $x$ in any compact subinterval of $(0,\infty)$, the expectation of $f_m(\Bin(m,x/m))$ converges uniformly to $\E f(\Poi(x))$, by finite-term convergence and bounding the count tail by its mean. The absolute expectation is bounded by a constant times $1\wedge x$. The large-$x$ tail of its integral against $\nu_m$ is bounded by a constant times $R^{-\theta}$ for $x>R$; for $x<\delta$, the integral test in the explicit sum $m^{-\theta}\sum_{mp_i<\delta}mp_i$ gives $O(\delta^{1-\theta})$ as $m\to\infty$. Thus we may pass to the limiting integral. Its Poisson series is absolutely integrable by the same envelope, and integrating each term gives $\int_0^\infty e^{-x}x^{k-\theta-1}\,dx=\Gamma(k-\theta)$.
+\end{proof}
+
+\section{Complete-cycle bootstrap}
+Conditional on the observed labels, the expectation of $m(\widehat F_m-q)$ is $\sum_i\varphi_{K_i}(q)$. Lemma~\ref{lem:occ} implies that its unconditional mean is asymptotic to $C(q)m^\theta$. Define $h(k,S)=k^2/S$ on the cone $S\ge k>0$, extended by $h(0,0)=0$. Its derivatives satisfy $|\partial_k h|\le2$ and $|\partial_S h|\le1$. Adding or deleting one observation with holding time $G$ changes $h$ by at most $2+G$, including at the origin. Replacing one independent cycle therefore changes the sum in \eqref{eq:fit} by at most $4+G+G'$. The Efron--Stein inequality and the finite geometric second moment yield $\Var(m\widehat F_m)=O(m)$. As $\theta>1/2$, the centered fluctuation divided by $m^\theta$ tends to zero in $L^2$. This proves the first limit.
+
+Conditionally on the observations, the fitted cycles are iid with branch probabilities $\widehat p_i$ and holding parameters $\widehat q_i$. In particular Jensen's inequality gives
+\begin{equation}\label{eq:bootmom}
+ \E^* (G^*)^2
+ \le \frac{2}{m}\sum_i K_i (S_i/K_i)^2
+ \le\frac{2}{m}\sum_{j=1}^m G_j^2.
+\end{equation}
+The right side is bounded almost surely as $m\to\infty$. Thus the same Efron--Stein estimate conditionally gives $\Var^*(m\widehat F_m^*)=O(m)$ almost surely. Its fluctuation from its conditional mean divided by $m^\theta$ is negligible.
+
+It remains to identify that conditional mean. Define
+\[
+ B_{m,k}(u)=\E_{J\sim\Bin(m,k/m)}\varphi_J(u).
+\]
+For fixed $k$, $B_{m,k}\to B_k$ uniformly in $u$ by binomial-to-Poisson convergence in total variation and \eqref{eq:bound}. The conditional bias is exactly
+\begin{equation}\label{eq:bootbias}
+ \E^*[m(\widehat F_m^*-\widehat F_m)]=
+ \sum_{K_i>0}B_{m,K_i}(\widehat q_i).
+\end{equation}
+Conditionally on $K_i=k$, the parameter $\widehat q_i$ has law $\eta_k(q)$. Hence Lemma~\ref{lem:occ}, applied to $f_m(k)=\E B_{m,k}(\eta_k(q))$, shows that the expectation of \eqref{eq:bootbias} is asymptotic to $C^*(q)m^\theta$. The random sum itself has variance $O(m)$ by Efron--Stein: replacement of a cycle changes at most two bins, whose summands are bounded by one. We conclude that the normalized conditional bias converges in probability to $C^*(q)$. Combined with the conditional fluctuation estimate, this gives convergence in conditional probability in probability as asserted.
+
+\section{Full transition counts and fixed time}
+We supply the transfer to observation and simulation at a deterministic number of transitions, including the final incomplete excursion. Let $M_0=\E L$ and $m_0=\lfloor n/M_0\rfloor$. If $m$ is the number of completed excursions by transition $n$, then $m-m_0=O_{\Pp}(\sqrt n)$ by finite-variance renewal bounds (compare partial sums at $m_0\pm B\sqrt n$ by Chebyshev's inequality). The labels are independent of all holding times and thus of this renewal count. Also, the maximum hold among the first $n+1$ excursions is $O_{\Pp}(\log n)$ by the exponential tail.
+
+The Lipschitz estimate for $h$ and the bound of the numerator of \eqref{eq:fit} by $m$ give, for sample counts $k,k'$ comparable to $m_0$,
+\[
+ |\widehat F_k-\widehat F_{k'}|
+ \le \frac{C}{m_0}\sum_{j\ {\rm between}\ k,k'}(1+G_j).
+\]
+The expectation of the sum over the deterministic window $m_0\pm B\sqrt n$ is $O(\sqrt n)$ for fixed $B$. Since the random $m$ lies there with probability arbitrarily close to one as $B$ grows, $\widehat F_m-\widehat F_{m_0}=O_{\Pp}(n^{-1/2})$.
+
+If the last excursion has begun, let $i$ be its label and $J$ the number of observed self-loops in its branch not yet exited. Full empirical fitting gives
+\[
+ \widetilde p_i=\frac{K_i+1}{m+1},\qquad
+ \widetilde q_i=\frac{K_i}{S_i+J}
+\]
+when $K_i\ge1$; other departure probabilities have denominator $m+1$ and exit probabilities unchanged. The change of the numerator in \eqref{eq:fit} is $O(1+J)$: for the amended bin compare $(K_i+1)K_i/(S_i+J)$ to $K_i^2/S_i$ using $S_i\ge K_i$ and the derivative in $S$ bounded by one. When $K_i=0$ the contribution of the sole extra departure is bounded by one, whatever admissible completion is used in a row with no departure. If the path ends at $a$, there is no difference; in the distinct-target version a path ending at $b$ has one completed branch observation beyond the completed excursions. This has the same Lipschitz bound. Consequently $\widetilde F_n-\widehat F_{m_0}=O_{\Pp}(n^{-1/2})$, proving its asserted limit.
+
+For fitted simulation, we may restrict to the event that any terminal branch already occurred among the completed excursions, whose probability tends to one. Indeed conditional on holding times and $m$, the chance of a new terminal label is $\sum_i p_i(1-p_i)^m\to0$ as $m\to\infty$. On the good event all observed branches have positive fitted exit probabilities and fitted paths remain within the observed state set. In particular no arbitrary row completion outside it matters.
+
+The fitted cycle mean $\widetilde M$ satisfies $\widetilde M-M_0=O_{\Pp}(n^{-1/2})$, and its second moment is $O_{\Pp}(1)$. For the complete fit these follow from the empirical mean of holding times, comparison to the deterministic window, and \eqref{eq:bootmom}. For the incomplete final branch with $K_i\ge1$, the full weighted holding mean is
+\[
+ \sum_j\widetilde p_j/\widetilde q_j
+ =\frac{\sum_j S_j+S_i/K_i+(1+1/K_i)J}{m+1}.
+\]
+Hence the difference from the complete sample mean is $O_{\Pp}(\log n/n)$. The corresponding weighted second moment is bounded by the original bound in \eqref{eq:bootmom} times an absolute constant plus $C J^2/m$, because $K_i\ge1$ and $(S_i+J)^2\le2S_i^2+2J^2$. The extra completed branch case obeys the same bounds.
+
+Temporarily simulate $m_0$ complete cycles from the full fit. For the estimate $\widetilde F^*_{m_0}$ thereby obtained, the conditional expectation of $m_0(\widetilde F^*_{m_0}-\widetilde F_n)$ is
+\[
+ \sum_i \E_{J\sim\Bin(m_0,\widetilde p_i)}\varphi_J(\widetilde q_i).
+\]
+Compare this to the expression \eqref{eq:bootbias} for the first $m_0$ original complete cycles and bootstrap size $m_0$. Changing the original sample to $m$ cycles and adding at most one partial cycle touches at most $|m-m_0|+1$ bins. In those bins the summands are bounded by one. In untouched bins the exit parameters are the same, and branch probabilities change only in their common denominator. Coupling binomial counts by their Bernoulli trials bounds each expectation difference by $m_0$ times the absolute probability change. The sum of these changes is $O_{\Pp}(\sqrt n)$, since the denominator changes by $O_{\Pp}(\sqrt n)$. Hence the conditional mean, divided by $m_0^\theta$, has the same limit $C^*(q)$ as before. Conditional Efron--Stein with the bounded fitted second moment controls its fluctuations.
+
+Finally simulate exactly $n$ transitions, using the fitted complete excursions. The number $K^*$ completed differs from $m_0$ by $O_{\Pp}(\sqrt n)$ in joint probability, by conditional Chebyshev and $\widetilde M-M_0=O_{\Pp}(n^{-1/2})$. Comparing complete fits at $K^*$ and $m_0$ by the same deterministic-window argument gives $O_{\Pp}(n^{-1/2})$ difference. The last incomplete hold is at most the maximum among the first $n+1$ fitted excursion lengths, which is $O_{\Pp}(\sqrt n)$ by the conditional second-moment bound and the union bound. Hence adding the final partial observation to the bootstrap fit also changes the statistic by $O_{\Pp}(n^{-1/2})$, irrespective of conventions for a branch first observed in that terminal excursion. All these errors vanish on the $m_0^{1-\theta}$ scale. This establishes the second full-horizon limit in joint probability, hence conditional probability in probability.
+
+\section{The distribution functions separate}
+Fix $c_{\rm mid}$ strictly between $C^*(q)$ and $C(q)$. The sampling CDF of $\sqrt n(\widetilde F_n-q)$ at the deterministic threshold $\sqrt n\,m_0^{\theta-1}c_{\rm mid}$ tends to zero, while the conditional bootstrap CDF at precisely this threshold tends to one in probability. The Kolmogorov distance therefore tends to one, its largest possible value. For complete cycles use $\sqrt m\,m^{\theta-1}c_{\rm mid}$ in the same argument. Notably, both root-sample statistics diverge positively, so lack of tightness alone would not prove the discrepancy. The two explicit occupancy constants prove it.
+
+
+\section{No choice of simulation horizon can rescue the bootstrap}
+The preceding result uses equal lengths. A stronger obstruction rules out every size choice for a fixed chain in a subrange of the parameters.
+\begin{theorem}\label{thm:all}
+There exists $\theta_0<1$ such that for every $\theta\in(\theta_0,1)$, for $q<1$ sufficiently close to one, the following hold:
+\begin{enumerate}
+\item With $m$ observed complete cycles, for every positive integer simulation size $M=M_m$, possibly chosen measurably from the observations, the Kolmogorov distance between the root-$m$ sampling pivot and the conditional root-$M$ fitted-cycle bootstrap pivot tends to one in probability.
+\item With $n$ observed transitions and full empirical fitting, for every positive integer simulation length $N_n$ measurable with respect to the observations and tending to infinity in probability, the distance between the root-$n$ sampling pivot and the conditional root-$N_n$ fitted-trajectory bootstrap pivot tends to one in probability.
+\end{enumerate}
+The distinct-target version satisfies the same conclusions. Simulation length uses only original data, not the bootstrap draws. The normalization is the respective sample's own root length.
+\end{theorem}
+\subsection{A bound uniform over all simulation sizes}
+Define the absolute constant
+\[
+ c_0=\max_{z>0}\frac{1-e^{-z}}{\sqrt z}<1.
+\]
+Indeed this continuous ratio tends to zero at both ends of its domain, is strictly smaller than one for $z\le1$ because $1-e^{-z}<z\le\sqrt z$, and is strictly smaller than one for $z\ge1$ because $1-e^{-z}<1\le\sqrt z$.
+
+Given the $m$ original complete cycles, simulate $M$ fitted cycles and refit. For an original branch count $K_i=k$ the bootstrap count has binomial marginal $J\sim\Bin(M,k/m)$, so the conditional numerator bias is $\sum_i \E^*\varphi_J(\widehat q_i)$. By \eqref{eq:bound},
+\[
+ \E^*\varphi_J(\widehat q_i)\le
+ (1-\widehat q_i)\,[1-(1-k/m)^M].
+\]
+For $k\ge2$, the square bracket is bounded by $\min(1,Mk/m)\le\sqrt{Mk/m}$, uniformly over all $M$. For $k=1$, $m\ge2$, apply the definition of $c_0$ to $z=-M\log(1-1/m)$ to obtain a sharper bound
+\[
+ 1-(1-1/m)^M\le c_0\sqrt{M/m}\sqrt{-m\log(1-1/m)}
+ =c_0(1+o(1))\sqrt{M/m}.
+\]
+Combining gives the exact uniform estimate
+\begin{equation}\label{eq:uniform}
+ \frac{\E^*[\sqrt M(\widehat F_M^*-\widehat F_m)]}
+ {m^{\theta-1/2}}\le
+ m^{-\theta}\left[
+ c_0(1+o(1))\sum_{K_i=1}(1-\widehat q_i)+
+ \sum_{K_i\ge2}\sqrt{K_i}(1-\widehat q_i)\right].
+\end{equation}
+Every bound holds for all $M$, so the conclusion holds for a data-measurable size. The Efron--Stein conditional variance of the root-$M$ bootstrap statistic is $O_{\Pp}(1)$, uniformly over $M$, by \eqref{eq:bootmom} and the same per-cycle Lipschitz bound. Conditional fluctuation divided by the diverging scale in \eqref{eq:uniform} is therefore negligible.
+
+\subsection{Weighted occupancy and strict separation}
+Set
+\[
+ D(q)=A_\theta\left[c_0w_1\E(1-\eta_1(q))+
+ \sum_{k\ge2}w_k\sqrt k\,\E(1-\eta_k(q))\right].
+\]
+The right side of \eqref{eq:uniform} converges in probability to $D(q)$. Here is the needed extension of Lemma~\ref{lem:occ}. First truncate the sum to counts at most $K_0$. The summands are bounded by $\sqrt{K_0}$, so their normalized expectation converges by the lemma and variance is $O(m)$ by Efron--Stein (one cycle replacement affects at most two bins). The remaining tail is dominated by $\sum_i \sqrt{K_i}\ind_{\{K_i>K_0\}}$. In terms of $x=mp_i$ and the counting measures $\nu_m$ of Lemma~\ref{lem:occ}, for $x\le R$ use $\E[\sqrt K\ind_{\{K>K_0\}}]\le x/\sqrt{K_0}$. The integral test bounds $\int_{x\le R}x\,\nu_m(dx)=O(R^{1-\theta})$ as $m\to\infty$ for fixed $R$. For $x>R$, use $\E\sqrt K\le\sqrt x$ and $\int_{x>R}\sqrt x\,\nu_m(dx)=O(R^{1/2-\theta})$. Since $\theta>1/2$, choose $R$ large, then $K_0$ large, to make the normalized expected tail arbitrarily small. Markov's inequality gives the tail control in probability. This proves the asserted limit, including the $o(1)$ singleton multiplier.
+
+The fixed-$k$ expansion of the geometric failure count in Section~2 gives
+\[
+ \lim_{q\uparrow1}\frac{\E(1-\eta_k(q))}{1-q}
+ =\frac{k}{k+1},
+\]
+with uniform bound by one. Since $\sum_k w_k\sqrt k<\infty$, dominated convergence gives
+\begin{align*}
+ \lim_{q\uparrow1}\frac{C(q)}{A_\theta(1-q)}
+ &=\sum_{k\ge1}w_k\frac{k}{k+1},\\
+ \lim_{q\uparrow1}\frac{D(q)}{A_\theta(1-q)}
+ &=\frac{c_0 w_1}{2}+\sum_{k\ge2}w_k\sqrt k\,\frac{k}{k+1}.
+\end{align*}
+As $\theta\uparrow1$, $w_1=\Gamma(1-\theta)\to\infty$, while the sums over $k\ge2$ remain bounded uniformly for $\theta$ in a fixed interval $[\theta_1,1)$ with $\theta_1>1/2$. This follows from the uniform gamma-ratio bound $w_k\le C k^{-1-\theta_1}$ there, including $k=2$. Therefore the ratio of the second limit to the first tends to $c_0<1$. Choose $\theta_0<1$ sufficiently close to one and then $q<1$ sufficiently close to one; this fixes a chain for which
+\begin{equation}\label{eq:strict}
+ D(q)<C(q).
+\end{equation}
+The choice is independent of all simulation lengths.
+By \eqref{eq:uniform} and the negligible conditional fluctuation, the conditional root-$M$ pivot divided by $m^{\theta-1/2}$ is at most any constant strictly larger than $D(q)$ with conditional probability tending to one in probability, for every such size choice. The original pivot on this scale converges to $C(q)$. Any deterministic threshold between them on this scale proves the first conclusion of Theorem~\ref{thm:all}.
+
+\subsection{Arbitrary time horizons and full refitting}
+Retain the full observed fit notation of Section~5, with $m_0=\lfloor n/M_0\rfloor$, $m$ completed original cycles, and $m-m_0=O_{\Pp}(\sqrt n)$. On the good event already identified, the full fit has positive exits on every observed branch, fitted excursion second moment $O_{\Pp}(1)$, and mean $\widetilde M\to M_0$. Let $k_i$ be the observed departure counts from $a$ in the full fit, and $k_{\rm tot}=\sum_i k_i\in\{m,m+1\}$. The fitted branch probabilities are $k_i/k_{\rm tot}$, and use the full fitted exits $\widetilde q_i$. For an arbitrary $M$ simulated complete cycles, \eqref{eq:uniform} holds with these counts and exits and denominator $k_{\rm tot}$. We must verify the upper bound converges to $D(q)$ also for the full observed fit.
+
+For complete cycles the summand $\sqrt k(1-k/S)$ on $S\ge k>0$ is continuous at the origin with value zero. For $k\ge1$ its derivatives have bounds $|\partial_S|\le1$, $|\partial_k|\le2$. Thus adding or removing one cycle of hold $G$ changes the summand by at most $C(1+G)$, including addition at the origin. Multiplication by $c_0$ at $k=1$ causes only a further bounded jump when crossing that count. Consequently the weighted sum from $m$ complete cycles differs from the one at $m_0$ cycles by $O_{\Pp}(\sqrt n)$, using the deterministic $\sqrt n$ window bound of Section~5. The final partial cycle modifies the exits and counts in at most one bin, where the absolute summand change is bounded by $C\sqrt{m+1}$. Both changes are negligible on the $m_0^\theta$ scale. Since $k_{\rm tot}/m_0\to1$, the conditional upper bound after normalization by $m_0^{\theta-1/2}$ is $D(q)+o_{\Pp}(1)$, uniformly in $M$. The root-$M$ conditional variance remains $O_{\Pp}(1)$ since the full fitted holding second moment is tight.
+
+Now let $N=N_n$ be any data-measurable simulation horizon tending to infinity in probability. Conditionally on the data it is deterministic. Put $M^*=\lfloor N/\widetilde M\rfloor$ (take at least one on the negligible exceptional event). Generate the fitted path as iid excursions. The number $K^*$ completed by time $N$ differs from $M^*$ by $O_{\Pp^*}(\sqrt N)$ in probability. More explicitly, compare the partial sums at the two conditional deterministic indices $M^*\pm B\sqrt N$, using conditional Chebyshev's inequality, the tight second moment and the mean bounded away from zero. For any desired high probability the comparison works with sufficiently large fixed $B$, uniformly for large $N$ and on a set of original data of arbitrarily high probability. The same deterministic-window Lipschitz bound as in Section~5 then shows that the two complete-cycle refits (at $K^*$ and $M^*$) differ by $O_{\Pp^*}(N^{-1/2})$ in probability. The conditional maximum of the first $N+1$ fitted holding times is $O_{\Pp^*}(\sqrt N)$ in probability by the conditional second moment and union bound; thus the final incomplete bootstrap observation changes the full refit from the complete refit by another $O_{\Pp^*}(N^{-1/2})$, including any convention for a newly observed final branch.
+
+It follows that the root-$N$ full bootstrap pivot differs from $\sqrt{N/M^*}$ times the root-$M^*$ complete refit pivot by $O_{\Pp^*}(1)$ in probability. After dividing by the diverging original scale $m_0^{\theta-1/2}$ this difference is negligible. Also $\sqrt{N/M^*}\to\sqrt{M_0}$ in probability. Hence for every $N_n$ as in the theorem the conditional normalized pivot lies below any constant strictly larger than $\sqrt{M_0}D(q)$ with conditional probability tending to one in probability. The sampling pivot on the same scale converges to $\sqrt{M_0}C(q)$ by Theorem~\ref{thm:base}. Choosing a constant strictly between these two proves the second conclusion of Theorem~\ref{thm:all} by \eqref{eq:strict}. This argument imposes no relation between $N_n$ and $n$.
+
+\section{Scope and disclosure}
+The raw empirical indicator of return by time two has the usual independent-cycle central limit theorem. This is therefore a failure of nonlinear transition fitting over countably many sparsely visited states, not a lack of information about the return distribution. It does not contradict the stationary-mean bootstrap results in \cite{BT}: this chain satisfies their return-time moment hypotheses. Nor is it a counterexample to empirical-cycle resampling \cite{BC} or to a procedure that estimates a different statistic and centers it differently. No data-dependent simulation-size choice alone repairs this example in the parameter subrange of Theorem~\ref{thm:all}; arbitrary bias-correction procedures and other chains are not covered. The general hitting-time bootstrap problem is not fully characterized here.
+
+This work was developed with substantial AI assistance, including mathematical discovery, drafting and independent internal checking. It is a research manuscript, not a claim of external peer review. Relevant primary literature and recent and historical indexed work and available research registries were checked, without claiming exhaustiveness.
+
+\begin{thebibliography}{9}
+\bibitem{AF} K. B. Athreya and C. D. Fuh, \emph{Bootstrapping Markov chains: countable case}, Journal of Statistical Planning and Inference 33 (1992), 311--331. DOI \href{https://doi.org/10.1016/0378-3758(92)90002-A}{10.1016/0378-3758(92)90002-A}.
+\bibitem{BT} S. Bouzebda and S. Trevezas, \emph{Transition counts, stationary responses and the bootstrap for countable Markov chains}, arXiv:2612.42987v1, December 2026. \url{https://arxiv.org/abs/2612.42987v1}.
+\bibitem{Karlin} S. Karlin, \emph{Central limit theorems for certain infinite urn schemes}, Journal of Mathematics and Mechanics 17 (1967), 373--401.
+\bibitem{BC} P. Bertail and S. Cl\'emen\c con, \emph{Regenerative block-bootstrap for Markov chains}, Bernoulli 12 (2006), 689--712.
+\end{thebibliography}
+\end{document}
+
