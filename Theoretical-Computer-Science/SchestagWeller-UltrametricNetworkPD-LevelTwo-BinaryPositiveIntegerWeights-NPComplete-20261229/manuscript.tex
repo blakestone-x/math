@@ -1,0 +1,344 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.90in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\PD}{\operatorname{Network\text{-}PD}}
+\title{Ultrametric network phylogenetic diversity\\is NP-hard already at level two}
+\author{Blake Stone research program\\ \small AI-assisted mathematical research}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Schestag and Weller asked whether bounded-level topology suffices for
+polynomial-time maximization of Network-PD on ultrametric phylogenetic
+networks. We prove NP-hardness already at level two, even on binary
+networks, with positive integer arc lengths and strictly positive
+inheritance proportions whose incoming sums are at most one.
+The decision problem is NP-complete on the constructed class of disjoint
+single-taxon, two-reticulation blobs joined by a tree. The reduction uses
+a blob whose height controls its intrinsic diversity independently of
+the survival probability of its incoming arc, thereby encoding the
+known NP-hard Penalty Sum problem. The result does not require the
+networks to be tree-child and does not claim strong NP-hardness.
+\end{abstract}
+
+\section{Model and statement}
+Schestag and Weller \cite{SW} recover exact greedy maximization of
+Network-PD on semi-binary level-one ultrametric networks under the
+subprobability assumption (Theorem 3.2); their Theorem 4.1 gives strong
+NP-hardness on ultrametric tree-child networks of unbounded level.
+Section 5 raises the intervening question of exact polynomial-time
+optimization when level is bounded. The earlier work of van Iersel,
+Jones, Schestag, Scornavacca and Weller \cite{IJSSW} proves NP-hardness
+on nonultrametric level-one networks, via Penalty Sum and a
+unit-cost Noah's Ark reduction. The separate bounded-scanwidth question
+was answered negatively by Schubr \cite{Schubr}, at scanwidth three
+with an unbounded number of reticulations in a single blob.
+
+A phylogenetic network is a simple rooted acyclic directed graph with
+labelled taxa as its leaves. Its non-root non-leaf vertices are
+tree vertices (indegree one, outdegree at least two) or reticulations
+(indegree at least two, outdegree one). In a binary network every
+reticulation has indegree two and all tree vertices and the root
+have outdegree two. A semi-binary network requires only reticulation
+indegree two. An ultrametric network has a height function $h$, with
+zero height at every leaf, and arc length $\omega(uv)=h(u)-h(v)\ge0$.
+Every arc entering a reticulation has an inheritance proportion
+$p(uv)\in(0,1]$; all other arcs have proportion one.
+The subprobability condition is that each reticulation's incoming
+proportions sum to at most one.
+
+For a selected taxon set $T$ the survival value $\gamma_T(uv)$ is
+the indicator of selection if $v$ is a leaf; if $v$ is a reticulation
+with child $w$ it is $p(uv)\gamma_T(vw)$; otherwise it is
+$1-\prod_{vw}(1-\gamma_T(vw))$, with product over the children of $v$.
+Then
+\[
+ \PD_N(T)=\sum_{e\in E(N)}\omega(e)\gamma_T(e).
+\]
+This is the source's Network-PD recurrence \cite[Section 2]{SW}, not
+average-tree or all-paths PD. It is nondecreasing in $T$.
+The level counts the maximum number of reticulations in a
+biconnected component; the construction below also has at most
+two reticulations per blob after bridge deletion.
+
+\begin{theorem}\label{thm:main}
+The Network-PD threshold problem is NP-hard on binary ultrametric
+phylogenetic networks of level two, with positive integer arc lengths,
+reticulation inheritance proportions strictly between zero and one,
+and incoming inheritance sums at most one. More precisely it is
+NP-complete on the following restricted class: a root with one direct
+leaf and one binary outtree whose terminal vertices are tops of
+pairwise disjoint single-leaf blobs, each containing two reticulations
+as specified in Figure~\ref{fig:gadget}. The hardness is in ordinary
+binary encoding. No strong NP-hardness or general bounded-level
+NP-membership assertion is made.
+\end{theorem}
+
+\section{The single-taxon blob}
+We reduce from Penalty Sum, proved NP-hard in
+\cite[Section 4.1, Theorem 14]{IJSSW}. Its input consists of $m$ rational
+pairs $(a_i,b_i)$, with $a_i\ge0$, $0<b_i<1$, integers
+$1\le k\le m$ and $Q\ge1$, and a rational threshold $D$.
+The question is whether some $U\subseteq[m]$, $|U|=k$, has
+\[
+ {\rm PS}(U)=\sum_{i\in U}a_i-Q\prod_{i\in U}b_i\ge D .
+\]
+We can restrict $m\ge2$ because smaller cases are trivial.
+The known reduction to this problem already treats rational
+approximation of logarithms with polynomial bit precision.
+We use its rational output directly, requiring no new transcendental
+arithmetic. Set $A=3+\max_i a_i$ and $\ell_i=A-a_i\ge3$.
+
+For each item introduce a disjoint gadget with five vertices
+$t_i,v_i,R_i,S_i,x_i$ and arcs
+\[
+ t_i\to v_i,\quad t_i\to R_i,\quad v_i\to R_i,\quad
+ v_i\to S_i,\quad R_i\to S_i,\quad S_i\to x_i .
+\]
+The top $t_i$ has one external incoming arc. Vertices $R_i,S_i$
+are the two reticulations, $x_i$ is the sole taxon in the gadget,
+and $t_i,v_i$ are tree vertices. The gadget is binary and has no
+parallel arcs. Its two reticulations belong to a single nontrivial
+blob; both its incoming bridge and its leaf arc are cut-edges.
+It is not tree-child: $v_i$ has two reticulation children,
+and the child of $R_i$ is another reticulation.
+
+\begin{figure}[ht]
+ \centering
+ \setlength{\unitlength}{1mm}
+ \begin{picture}(96,62)
+ \put(48,57){\makebox(0,0){$\bullet$}}\put(50,57){$t_i$}
+ \put(24,42){\makebox(0,0){$\bullet$}}\put(11,42){$v_i$}
+ \put(71,32){\makebox(0,0){$\bullet$}}\put(74,32){$R_i$}
+ \put(48,16){\makebox(0,0){$\bullet$}}\put(50,16){$S_i$}
+ \put(48,3){\makebox(0,0){$\bullet$}}\put(50,3){$x_i$}
+ \put(47,56){\vector(-3,-2){20}}
+ \put(49,56){\vector(1,-1){20}}
+ \put(25,41){\vector(4,-1){44}}
+ \put(25,41){\vector(1,-1){21}}
+ \put(70,31){\vector(-3,-2){20}}
+ \put(48,15){\vector(0,-1){11}}
+ \put(33,51){\small $1$}
+ \put(63,49){\small $\delta$}
+ \put(49,39){\small $\delta$}
+ \put(30,25){\small $u_i$}
+ \put(64,20){\small $\delta$}
+ \put(44,8){\small $1$}
+ \end{picture}
+ \caption{The two-reticulation single-leaf blob, with inheritance
+ proportions on arcs. Heights, including the top's common height,
+ are specified in Section~\ref{sec:height}.}
+ \label{fig:gadget}
+\end{figure}
+
+Let
+\[
+ \delta=\frac14\min_i\{b_i,1-b_i\},\qquad
+ \alpha=\delta^2,\qquad
+ u_i=1-\frac{b_i}{(1-\alpha)^2}.
+\]
+Here $0<\delta\le1/8$. Put proportion $\delta$ on the three arcs
+$t_i\to R_i$, $v_i\to R_i$, $R_i\to S_i$;
+put proportion $u_i$ on $v_i\to S_i$.
+Every ordinary arc has proportion one.
+Indeed, $1-b_i\ge4\delta$ gives
+$(1-\alpha)^2=1-2\delta^2+\delta^4>1-4\delta\ge b_i$,
+so $u_i>0$. Also
+$1-u_i=b_i/(1-\alpha)^2\ge b_i\ge4\delta$.
+Thus $u_i<1$ and $u_i+\delta<1$, while $2\delta\le1/4$.
+These are strict subprobability inequalities.
+
+When its sole taxon is selected, the six arc survivals are obtained
+directly from the recurrence:
+\[
+ \begin{array}{c|cccccc}
+ e&t_i v_i&t_i R_i&v_i R_i&v_i S_i&R_i S_i&S_i x_i\\ \hline
+ \gamma_T(e)&\beta_i&\alpha&\alpha&u_i&\delta&1
+ \end{array}
+ \qquad
+ \beta_i=1-(1-\alpha)(1-u_i).
+\]
+The survival of the ordinary external arc into $t_i$ is
+\[
+ q_i=1-(1-\alpha)(1-\beta_i)
+     =1-(1-\alpha)^2(1-u_i)=1-b_i.
+\]
+If $x_i$ is absent, all these survivals are zero. Set
+$d_i=\alpha+\beta_i$. Since $q_i=d_i-\alpha\beta_i$,
+\begin{equation}\label{eq:di}
+ 1-d_i=b_i-\alpha\beta_i\ge b_i-\delta^2>0 .
+\end{equation}
+This strict slack will allow independent control of its intrinsic
+score.
+
+\section{Calibrating the heights}\label{sec:height}
+Give each $t_i$ the same height $H$, to be chosen shortly,
+and the remaining heights
+\[
+ h(v_i)=z_i+2,\quad h(R_i)=z_i+1,\quad
+ h(S_i)=z_i,\quad h(x_i)=0.
+\]
+If $x_i$ is selected, its six internal arcs contribute
+\begin{align*}
+ &(H-z_i-2)\beta_i+(H-z_i-1)\alpha
+       +\alpha+2u_i+\delta+z_i\\
+ &\hspace{3em}=Hd_i+z_i(1-d_i)+C_i,\qquad
+     C_i=\delta-2\alpha(1-u_i)>0 .
+\end{align*}
+The last strict inequality uses $\delta\le1/8$.
+Place a common tree vertex $c$ at height $H+1$ with
+ordinary arc $c\to t_i$ of length one for each item.
+Its contribution for selected $x_i$ is $q_i$.
+Define the following rational quantities:
+\[
+ P_i=\frac{\ell_i+C_i+q_i}{1-d_i},\qquad
+ H=1+\max_i P_i,\qquad z_i=H-P_i.
+\]
+By \eqref{eq:di}, $P_i\ge\ell_i\ge3$, so $z_i\ge1$
+and $H-h(v_i)=P_i-2\ge1$. Consequently every internal arc
+has strictly positive length. Substitution gives the exact selected-item
+contribution (the six internal arcs and the arc from $c$)
+\begin{equation}\label{eq:item}
+ Hd_i+z_i(1-d_i)+C_i+q_i=H-\ell_i=H-A+a_i.
+\end{equation}
+Hence, within an ultrametric gadget, the diversity contribution
+has been tuned independently of its prescribed incoming failure $b_i$.
+
+\section{Exact semibinary reduction}
+Introduce a root $\rho$ at height $H+1+Q$ with two children:
+$c$ and a direct leaf $y$ of height zero. Denote the length of
+$\rho\to y$ by $R=H+1+Q$; that of $\rho\to c$ is $Q$.
+At this stage $c$ has $m$ children. The network is semi-binary
+and all arc lengths are strictly positive rationals.
+Every root-to-leaf path telescopes to the common height $R$.
+The only nontrivial blobs are the pairwise disjoint gadgets.
+
+For any taxon set $T$ let $U=\{i:x_i\in T\}$ and
+$\eta=\mathbf1_{\{y\in T\}}$. The survival of $\rho\to c$ equals
+$1-\prod_{i\in U}b_i$, since an unselected gadget has failure one.
+Using \eqref{eq:item} shows that its complete diversity is
+\begin{equation}\label{eq:score}
+ F(T)=\eta R+\sum_{i\in U}(H-A+a_i)+
+                  Q\left(1-\prod_{i\in U}b_i\right).
+\end{equation}
+Give the network budget $k+1$. If the feasibility convention is
+at-most rather than exactly, pad to $k+1$ by monotonicity.
+Any $k+1$-set not containing $y$ can be strictly improved by
+replacing an item with $y$: the removed item contributes less than
+$H$ intrinsically, and loses at most $Q$ on the central stem,
+whereas $y$ contributes $R=H+1+Q$. Thus an optimum contains $y$.
+For a set $T=\{y\}\cup\{x_i:i\in U\}$ with $|U|=k$, equation
+\eqref{eq:score} becomes
+\[
+ F(T)=R+k(H-A)+Q+{\rm PS}(U).
+\]
+The threshold
+\[
+ B=R+k(H-A)+Q+D
+\]
+therefore preserves the original Penalty Sum answer in both directions.
+All calculations so far are exact polynomial-bit rational calculations.
+
+\section{Binary refinement and positive integer lengths}
+Resolve the star at $c$ into a full binary outtree with the
+$t_i$ as its terminal vertices. Initially assign every internal
+vertex of this outtree the same height $H+1$, including $c$.
+It has $m-1$ internal vertices and $2m-2$ arcs. Arcs between
+its internal vertices have length zero, and arcs entering the
+$t_i$ still have length one. The failure products at ordinary
+tree vertices compose by multiplication, so the stem failure remains
+$\prod_{i\in U}b_i$. Therefore the score of \emph{every} taxon set
+remains exactly \eqref{eq:score}. The network is now binary
+of level two, joined by bridges, but has zero-length arcs.
+
+Let $L$ be a common positive integer denominator of $B$ and every
+value in \eqref{eq:score}; for example use the product of the
+denominators of $B,R,Q$, all $H-A+a_i$, and all $b_i$.
+This integer has polynomial bit length since all factors do.
+The yes/no threshold is separated by at least $1/L$ on the
+no side: if $F(T)<B$ then $F(T)\le B-1/L$.
+
+Set $\epsilon=1/(16Lm^2)$. Lower the height of each internal outtree
+vertex $v$ from $H+1$ to $H+1-\epsilon\,{\rm depth}(v)$, with
+$c$ at depth zero. Leave every other height unchanged.
+The internal outtree arcs now have strictly positive length
+$\epsilon$, and each entrance arc to a gadget remains strictly
+positive because its original length was one and the parent
+depth is at most $m-1$. The whole network remains ultrametric.
+Each of the $2m-2$ changed arc weights changes in magnitude by
+at most $m\epsilon$. Survival values are unaffected by weights
+and lie in $[0,1]$. Uniformly over \emph{all} sets $T$,
+\[
+ \left|F_{\rm new}(T)-F(T)\right|
+     \le 2m^2\epsilon=\frac1{8L}.
+\]
+Use the new threshold $B_{\rm new}=B-1/(2L)$. On a yes-instance,
+some acceptable $T$ has $F_{\rm new}(T)\ge B-1/(8L)>B_{\rm new}$.
+On a no-instance, every acceptable $T$ has
+$F_{\rm new}(T)\le B-1/L+1/(8L)<B_{\rm new}$.
+This argument does not require the forced-leaf property to persist
+after perturbation.
+
+Finally multiply all arc lengths and $B_{\rm new}$ by a positive
+common denominator. This preserves the answer, ultrametricity,
+and positivity, gives integer arc lengths and threshold, and leaves
+all inheritance proportions unchanged.
+Since the product of the $O(m)$ rational denominators has polynomial
+bit length, this scaling is also polynomial-time.
+
+\section{Complexity and limitations}
+All gadget parameters are formed by a constant number of rational
+operations per item and polynomially many products or comparisons;
+the output has $O(m)$ vertices and arcs. The shape of the restricted
+family in Theorem~\ref{thm:main} can be verified using the underlying
+tree of blobs (or its roles supplied as a certificate).
+For any given subset of taxa, each gadget's six survival values
+have polynomial-bit rational arithmetic, since each has constant
+size. For the outtree, failure values are products of those of disjoint
+descendant gadgets. Their denominators divide the product of the
+individual gadget denominators, of polynomial bit length.
+All arc score sums are then polynomial-bit rational sums.
+The selected subset is thus an NP certificate, and the reduction
+proves Theorem~\ref{thm:main}.
+
+The resulting networks are explicitly not tree-child. Their
+inheritance probabilities vary with the input and the numbers may be
+large when encoded in binary. The result establishes the failure
+of bounded level alone to ensure polynomial-time maximization
+unless P=NP; it neither asserts strong NP-hardness nor settles
+bounded-level tree-child complexity. Arbitrarily nested bounded-level
+networks may have much larger rational expression degrees; we make
+no general NP-membership assertion. A supplemental exact-arithmetic
+checker recomputes the gadget and central score identities on
+32 small rational instances (756 subsets). The analytic proof
+does not rely on those checks.
+
+\paragraph{Research disclosure.}
+This manuscript was generated and independently checked using AI as part
+of Blake Stone's open mathematical research program. Neither external
+peer review nor complete proof-assistant formalization is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{SW} J. Schestag and M. Weller,
+Ultrametric Network Phylogenetic Diversity and the Greedy Algorithm,
+arXiv:2612.04446v1 (2026).
+\url{https://arxiv.org/abs/2612.04446v1}.
+\bibitem{IJSSW} L. van Iersel, M. Jones, J. Schestag, C. Scornavacca,
+M. Weller, Maximizing Network Phylogenetic Diversity,
+arXiv:2405.01091v1 (2024); published as Phylogenetic Network
+Diversity Parameterized by Reticulation Number and Beyond,
+RECOMB-CG (2025), 107--130.
+\href{https://doi.org/10.1007/978-3-031-94928-9_7}{doi:10.1007/978-3-031-94928-9\_7}.
+\bibitem{Schubr} S. Schubr,
+Network phylogenetic diversity on ultrametric networks is NP-hard
+at scanwidth three, Luminary Research Archive LO-2026-0575,
+edition 1 (December 10, 2026),
+\href{https://doi.org/10.5281/zenodo.25075193}{doi:10.5281/zenodo.25075193};
+edition 2 (December 24, 2026),
+\href{https://doi.org/10.5281/zenodo.25609746}{doi:10.5281/zenodo.25609746}.
+\end{thebibliography}
+\end{document}
+
