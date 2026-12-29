@@ -1,0 +1,5 @@
+# Verification
+
+Two independent nonauthor analytic audits passed stationary energy integrability via concave cutoffs, OU marginal uniqueness under sign symmetry, unforced-mode cubic obstruction, finite projected Gaussian Euler cancellation, translation-averaged precision with unequal signed-mode amplitudes, and the infinite triad recursion contradicting Hilbert–Schmidt forcing. Exact checker executed December 29, 2026: 13,808 triads and 41,424 coefficient comparisons, zero failures; finite diagnostics do not establish the infinite theorem.
+
+Prior source Liang 2612.45055v1 (December 28, 2026), its ordinary reversal and noninteracting results, Hairer–Mattingly and Da Prato–Debussche credited. Recent September 30–December 29 primary/registry queries and older literature, plus live main changes through 57e56c78, found no exact overlap with this sign-symmetric stationary classification. The remaining closed-interaction common-part question is not solved; no external review, formal proof or priority certification. Six-page PDF compiled and inspected.

@@ -1,0 +1,5 @@
+# Verification
+
+Two independent nonauthor audits passed the weighted rotation obstruction inherited from the source, sparse-width ordering, conditional relative factor averaging, Bernstein and entropy argument, repeated-part crossings, and final exponent arithmetic. Author and independent checkers were both replayed December 29, 2026. Each certified 5,120 restricted width steps, score 8,160 versus upper 8,153, and a planarization with 23 vertices, 42 segments and 21 faces. The independent checker tests 78 CSP constraints, 292,939 comparisons, two sweeps, and an empty domain. These exact finite certificates support, but do not replace, the asymptotic proof.
+
+Newcombe 2612.41548v1 (December 24) and Kynčl's rotation-system enumeration credited; the original nonmonotonicity result is prior. Recent September 30–December 29, 2026 primary sources/registries and earlier work, as well as exact live main through 57e56c78, screened for this stronger sparse-relative estimate; no matching result found in bounded search. No external referee review or formal proof, no priority guarantee. Seven-page PDF compiled and inspected.
