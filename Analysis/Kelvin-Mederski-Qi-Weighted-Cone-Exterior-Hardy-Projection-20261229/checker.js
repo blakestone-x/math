@@ -1,0 +1,2 @@
+let count=0,zerocases=0;for(let a=-8n;a<=8n;a++)for(let b=-8n;b<=8n;b++)for(let l=1n;l<=24n;l++)for(let x=0n;x<=8n;x++){let A=l+a*a+x,B=l+b*b+x;let re=l+a*b+x,im2=(a-b)*(a-b)*x;let num=re*re+im2;if(num!==A*B-l*(a-b)*(a-b))throw Error("angle");let E=A*B-l*(a-b)*(a-b);if(E<0n)throw Error("negative");if(x===0n){if(num!==(l+a*b)**2n)throw Error("zero");if(num===0n)zerocases++;}let B1=B+1n,A1=A+1n;if((a!==b)&&!(A1*B1>A*B))throw Error("monotonic");let E1=A1*B1-l*(a-b)*(a-b);if(!(E1*B>E*B1))throw Error("energy");count++}
+console.log({count,zerocases});
