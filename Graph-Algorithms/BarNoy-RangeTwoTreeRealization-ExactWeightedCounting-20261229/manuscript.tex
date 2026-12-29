@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Exact counting and weighted sampling for distance two-range tree realization}
+\author{Blake Stone}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Bar-Noy, Kalinichev, Peleg, Ran and Rawitz recently established a polynomial-time algorithm for realizing pairwise integer distance intervals of width at most one by an unweighted tree on a prescribed labeled vertex set. We show that the exact number of realizing trees is also computable in polynomial time, as is the partition function when arbitrary nonnegative rational weights are assigned to possible edges. Consequently both uniform and edge-weighted exact sampling are possible in expected polynomial bit time. Our argument exploits the source algorithm's two-choice extension configurations: each unresolved choice moves the same rooted forest across a fixed base edge. The corresponding Boolean compatibility problem has special structure, and we give an exact counting algorithm for that structure via a polynomial union of Boolean subcubes. This is a strengthening of the source decision theorem, not a claim to resolve a named source conjecture.
+\end{abstract}
+
+\section{Problem and result}
+Let $V=[n]$ be a prescribed labeled vertex set and let integer ranges $[l_{uv},r_{uv}]$ be given for every unordered distinct pair, with
+\[
+1\le l_{uv}\le r_{uv}\le n-1,\qquad r_{uv}-l_{uv}\le1.
+\]
+A \emph{realizing tree} is an unweighted tree $T$ on $V$ such that
+$l_{uv}\le \dist_T(u,v)\le r_{uv}$ for all pairs. The term two-range refers to the number of allowed integers, not the width of the interval. We assign a nonnegative rational weight $w_{uv}$ to every possible edge; weights are not edge lengths. Write
+\[
+Z=\sum_{T\ \mathrm{realizing}}\ \prod_{uv\in E(T)}w_{uv}.
+\]
+The empty family has $Z=0$. Setting every weight to one gives the exact number of labeled realizing trees.
+
+\begin{theorem}\label{main}
+There is a polynomial bit-time algorithm to compute $Z$. If $Z>0$, exact random sampling from the realizing trees with probability proportional to $\prod_{uv\in E(T)} w_{uv}$ is possible in expected polynomial bit time. In particular, the unweighted number and uniform sampling are polynomial-time computable.
+\end{theorem}
+
+The decision and single-witness problem is already solved by Bar-Noy, Kalinichev, Peleg, Ran and Rawitz \cite[Theorem 7.6]{BN}. Their final step uses 2-SAT; replacing a decision solver by a generic counting oracle is not in general polynomial, since unrestricted counting 2-CNF models is \#P-complete. We instead identify a constraint structure imposed by the underlying tree metric. We use the source decomposition as a black box, preserving its original scope: unweighted trees with every vertex prescribed, contiguous integer ranges. No extension to weighted distances, missing vertices, wider ranges, or arbitrary sets of two possible distances is claimed.
+
+\section{The source decomposition}
+The cases $n=1$ and a disconnected potential-edge graph are immediate: the former has one empty-edge tree, and the latter no realizing tree. A potential edge is a pair with $l_{uv}=1$. Henceforth take $n\ge2$ and a connected potential-edge graph.
+
+Run the source Algorithm 2, Tree\_Realization, through the end of its main while-loop, before its final 2SAT procedure. Infeasibility returns zero. Otherwise the algorithm provides:
+\begin{itemize}
+\item At most $n^2$ compatible base trees $Y$ on a common vertex set $B$.
+\item At most $n$ twin pairs, indexed by $i$, each consisting of two distinct compatible trees $T_i^0,T_i^1$ on a common vertex set $S_i$ with distinguished anchor edge $e_i=u_iv_i$, where $u_i,v_i\in B$.
+\end{itemize}
+Here compatible means a tree satisfying the prescribed intervals restricted to its vertex set. Each twin originates from a problematic maximal clique with two already-base vertices and at least one new vertex. Record one such new vertex $w_i$ chosen by the source iteration. The sets of already augmented vertices increase, so the recorded $w_i$ are distinct in creation order. Both twins contain $u_iv_i$; their restrictions to the original clique are stars centered at opposite anchors, and $w_i$ is therefore adjacent to the selected anchor. These properties follow from the source Observation 5.2, Lemma 4.1 and Algorithm 2.
+
+The final vertex sets cover $V$ by source Lemma 4.3. Its invariant (I3) asserts representation of every realizing tree in the form
+\[
+T=Y\cup \bigcup_i T_i^{a_i},\qquad a_i\in\{0,1\}.
+\]
+Source Lemma 6.3 states that such a union is compatible if and only if every pairwise union $Y\cup T_i^{a_i}\cup T_j^{a_j}$, allowing $i=j$, is compatible. Each pairwise test is polynomial (source Lemma 7.1). The decomposition itself is polynomial, with the $O(n^6)$ bound and cardinality bounds established in source Theorem 7.5.
+
+There is no multiplicity in this representation. If a connected tree $H$ is a subgraph of a tree $T$, then $H=T[V(H)]$: any further edge among vertices of $H$ would close a cycle. Thus the base and every chosen twin member are determined by the final tree on their prescribed vertex sets. Different base/choice-vector pairs cannot yield the same compatible final tree.
+
+\section{Twin geometry and grouped constraints}
+Fix one base $Y$. Relabel the alternatives for a twin with anchor edge $uv$ as $T^u,T^v$ according to their active anchor. Source Lemma 5.3 says that $v$ has only neighbor $u$ in $T^u$, and $u$ has only neighbor $v$ in $T^v$.
+
+\begin{lemma}\label{flip}
+The transposition of the anchor labels $u,v$, fixing all other vertices, maps $T^u$ onto $T^v$.
+\end{lemma}
+\begin{proof}
+For a nonanchor vertex $x$, let $a=\dist_{T^u}(u,x)$ and $b=\dist_{T^v}(v,x)$. Distances from the inactive endpoints are $a+1$ and $b+1$. Both twins satisfy the same ranges, so
+\[
+|a-(b+1)|\le1,\qquad |(a+1)-b|\le1.
+\]
+These imply $a=b$. All nonanchor vertices therefore have the same depth relative to the active anchor in both alternatives. For two nonanchor vertices, their tree-distance parity is the sum of their depths modulo two, so is identical in both trees. Each range includes at most one integer of each parity: the distances themselves agree. Thus all edges among nonanchors agree. The edges from the active anchor are precisely those to depth-one vertices. The inactive anchor in either tree has only the common anchor edge. This proves the claim.
+\end{proof}
+
+Construct all pairwise compatibility tables for the fixed base, including unary tests. Substitute forced choices, propagating any resulting unary constraints. An inconsistency discards this base. In what follows remaining variables have both states compatible individually with $Y$.
+
+For any such twin, $S_i\cap B=\{u_i,v_i\}$. Otherwise a nonanchor vertex $x\in S_i\cap B$ would have two different distances from $u_i$ in the twin alternatives, by Lemma \ref{flip}; both would have to agree with the fixed base distance, since the individual unions are compatible trees containing connected subtrees $Y$ and $T_i^a$. Also $e_i$ is an actual edge of $Y$: otherwise adding it to $Y$ would close a cycle. In particular $w_i\notin B$.
+
+Group variables by their unordered anchor edge, and give each group a common orientation of its endpoints for the binary choice labels.
+
+\begin{lemma}\label{groups}
+For every remaining pair of variables with the same anchor edge, its allowed table is either empty, the full table, equality or disequality. Every pair with distinct anchor edges has at least one forbidden combination.
+\end{lemma}
+\begin{proof}
+For two twins sharing $uv$, let $H$ be the union of the two selected alternatives. It is connected, containing the common anchor edge. Swapping $u,v$ takes $H$ to the union with both alternatives flipped, by Lemma \ref{flip}. Thus its acyclicity is unchanged; in the acyclic case it joins the base along precisely the common edge, giving a tree. Distances between nonanchor vertices of $H$ are unchanged by the simultaneous flip. Distances within the base are fixed. Any distance between a vertex of $H$ outside $B$ and a base vertex is valid under each individual selected alternative, because the corresponding individual union with $Y$ is a connected subtree of the combined tree. This also covers distances to the anchors. Thus pair compatibility is invariant under simultaneous flip. Exactly the four listed types of tables have that invariance. This argument does not require disjoint twin sets away from the anchors.
+
+For distinct anchor edges $e_i,e_j$, use the distinct recorded clique witnesses $w_i,w_j$, both outside the base. In a compatible pair union their unique connecting path is the edge from $w_i$ to its selected anchor, the path in $Y$ between the two chosen anchor endpoints, and the edge to $w_j$. This is a simple path (including a possibly zero-length base path). For two distinct edges of a tree there are uniquely closest endpoints; their distance is some integer $d\ge0$. Switching either choice to the other endpoint increases this distance by one, and switching both increases it by two. This follows because the connecting path between the closest endpoints uses neither edge; it also holds if the edges share a vertex. Thus the four candidate witness distances are
+\[
+d+2,\quad d+3,\quad d+3,\quad d+4.
+\]
+An interval of width at most one cannot contain all four. Consequently at least one combination is forbidden. Possible overlaps among other twin vertices do not change the argument: under a compatible union the displayed simple path is the unique path.
+\end{proof}
+
+\section{A general grouped Boolean counting lemma}
+\begin{lemma}\label{counting}
+Consider a Boolean constraint system whose variables are partitioned into groups. Unary constraints are allowed. Each within-group pair allows either all combinations, equality, disequality or none; every distinct-group pair forbids at least one combination. Then one can compute the exact number of satisfying assignments in polynomial time. More generally one can compute the exact sum of products of arbitrary nonnegative rational unary weights over its satisfying assignments in polynomial bit time.
+\end{lemma}
+\begin{proof}
+Discard contradictions and express forbidden pairs as two-literal clauses. Test satisfiability using ordinary 2-SAT \cite{APT}. The implication graph on literals has complementary strongly connected components (SCCs); in a satisfiable instance no literal is strongly connected to its complement. Replace each complementary SCC pair by a single Boolean coordinate, choosing its orientation once. This bijectively parametrizes assignments respecting the SCC equalities, including complemented literals. Substitute these relations into the formula. Globally forced coordinates can be detected by testing both values with the decision solver and fixed. Keep the original group labels of every constituent variable of each surviving SCC coordinate. Its group support is the set of those groups.
+
+For every surviving SCC coordinate $C$, seek all satisfying assignments in which $C$ can be flipped alone, leaving the other SCC coordinates fixed. We construct the entire such flippability set.
+
+Whenever another coordinate $D\ne C$ has an original variable in a different group from some original variable of $C$, their original table forbids at least one combination. Allowing both values of $C$ with fixed $D$ permits at most one value for $D$; if both were permitted, all four original combinations of that pair would be allowed. Determine the required values (or inconsistency) by the explicit original pairwise tables and the SCC orientations. This is polynomial.
+
+There are two cases.
+\begin{enumerate}
+\item If $C$ has at least two groups in its support, then every other coordinate $D$ is fixed by these deductions. Test both choices of $C$ with these fixed values. The flippability set is empty or a one-dimensional Boolean subcube, with sole free coordinate $C$.
+\item If $C$ has support just $\{G\}$, every coordinate not supported wholly in $G$ is fixed. Substitute their values. All remaining binary relations between distinct surviving coordinates now concern original variables from group $G$. Their original nontrivial relations could only be equality or disequality; each such relation already identifies the associated paired SCCs. Hence none remains between distinct SCC coordinates. The residual formula consists solely of unary constraints. If consistent and $C$ remains free, the entire flippability set is an axis-aligned subcube, with some fixed coordinates and all other unconstrained internal coordinates free. Otherwise it is empty.
+\end{enumerate}
+In the second case the constructed cube is exactly the set of \emph{all} satisfying assignments conditional on its fixed outside-$G$ vector.
+
+There is at most one constructed cube per SCC coordinate. Two nonempty cubes arising in Case 2 with the same group $G$ are either disjoint or identical: their outside-$G$ vectors differ or coincide, and in the latter case they both contain all satisfying assignments with that outside vector. Deduplicate identical cubes. Any other distinct pair of cubes has disjoint free-coordinate sets. This holds for different Case 2 groups, and for Case 1 because its only free coordinate has multigroup support and is not a free coordinate of any Case 2 cube or any different Case 1 cube. Such cubes intersect in at most one point, computable by comparing fixed coordinates.
+
+It remains to verify coverage. The flip graph on satisfying assignments of the SCC coordinates is connected. For completeness, take two satisfying assignments $A,B$, and consider SCC literal classes true in $B$ and false in $A$. If nonempty, choose a sink in the induced acyclic condensation graph of these classes. Flip that class to true and its complement to false. Any implication from the newly true class has its conclusion true in both assignments or in that same class; an implication to a different class intended to change is excluded by the sink property, and $B$ satisfies all implications. An implication whose conclusion becomes false is handled by its contrapositive from the newly true class. Thus the resulting assignment is satisfying and agrees with $B$ at one more SCC coordinate. Repeating gives a path, and globally fixed coordinates never change. Hence if there are at least two models, every model is flippable at some coordinate and belongs to a constructed cube. If no cube is nonempty the satisfiable formula has exactly one model.
+
+For unweighted counting, traverse the deduplicated cubes, adding $2^d$ for a cube of dimension $d$, minus the number of distinct points in its intersections with earlier cubes. Distinct intersection points are deduplicated by their bit strings; there are at most polynomially many, so this counts the union in polynomial time. For the unique model when no cube exists, recover it by a decision solver. For weighted counting, absorb weights of fixed variables, and combine the weights of original variables in each SCC coordinate (respecting orientation). A cube's mass is the product of its fixed-coordinate weights and factors $w_C(0)+w_C(1)$ for every free coordinate, times the globally fixed factor. Subtract the weight products at distinct intersection points instead of point counts. This is valid even for zero weights. All counts require at most linear-in-variable-count bits; for rational weights a product of all input denominators provides a common denominator with polynomial bit length, and each weight product and sum has polynomially many bits. This proves the lemma.
+\end{proof}
+
+\section{Application to trees and weighted sampling}
+By Lemma \ref{groups}, each base tree yields an instance of Lemma \ref{counting}; source Lemma 6.3 makes its satisfying assignments exactly the compatible full unions. For unweighted counting, sum the counts over all bases. The induced-subtree uniqueness argument proves that this counts each realizing tree exactly once.
+
+For weighted counting, assign each candidate pair ever co-contained in a base or a twin vertex set a canonical owner: base if both endpoints lie in $B$, otherwise the lowest-index twin whose vertex set contains both. Pairs with no owner cannot occur as edges of a represented tree. For any compatible full union, membership of an edge in the final tree is determined by the owning configuration alone, because every owner's connected configuration is its induced subtree. Thus the full tree weight factors as
+\[
+W_Y\prod_i W_i(a_i),
+\]
+where $W_Y$ is the product of weights of edges present in the base and owned by it, and $W_i(a)$ is the analogous product for edges owned by twin $i$ in its chosen alternative. This ownership prevents double counting even for overlapping twin sets. Apply weighted Lemma \ref{counting} to each base and sum. The source bound on the number of bases and twins, explicit pair tables and polynomial source algorithm ensure polynomial time.
+
+If rational input weights have at most $L$ bits in numerator and denominator, the product of all candidate edge denominators has $O(n^2L)$ bits and is a common denominator for assignment masses, since owner edge sets partition candidate pairs. The numerator of the sum has polynomial bit length: every tree product uses at most $n-1$ factors, and the number of labeled trees is at most $n^{n-2}$ for $n\ge2$. Intermediate products and sums over subcubes also have polynomial bit length, or may be computed using exact rational arithmetic with gcd reduction. Thus no unit-cost assumption on large rational outputs is needed.
+
+For sampling, consider each pair whose range still has two integers. Restrict it successively to either of its singleton values, compute both restricted partition functions using the theorem's counting procedure (keeping all weights unchanged), and choose a branch proportionally to the two nonnegative masses. A singleton remains a legal two-range input. The selected branch has positive mass, and the proportional choices preserve the required conditional distribution. Finally the exact pair distances determine the edge set, consisting exactly of the pairs at distance one. Exact rational branch choices can be implemented by fair-bit rejection sampling of bounded integers, with expected polynomial bit time. There are at most $\binom n2$ choices. This completes Theorem \ref{main}.
+
+\section{Scope, validation and attribution}
+The source decision theorem, its base/twin decomposition, inactive-anchor leaf property (Lemma 5.3), pairwise compatibility (Lemma 6.3) and the classical implication graph algorithm for 2-SAT are indispensable antecedents. Our contribution is the exact forest-flip structure, grouped constraints and polynomial union of flippability cubes, including edge-weight ownership. The source does not pose a named counting conjecture; the result is a strengthening of its prescribed-vertex two-range realization problem. It does not resolve the weighted-length or larger-range general problem.
+
+Two independent internal mathematical proof reviews checked the frozen candidate, including overlap of twin sets, SCC flippability, cube counting and weighted ownership. One independent reviewer also ran a separate semantic randomized check of 20,000 grouped Boolean instances. This check supports the algebraic counting step, not a substitute for the proof or a formal verification of the full source decomposition. Focused exact source and topical searches did not identify an equivalent published counting theorem; direct registry access was unavailable, so priority remains provisional. This manuscript has not undergone external peer review.
+
+\paragraph{AI assistance.} This manuscript was developed with substantial AI assistance for mathematical derivation, literature screening, independent internal verification and exposition. The mathematical arguments are provided for scrutiny; no external acceptance or machine-checked full-proof claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{BN}
+A.~Bar-Noy, I.~Kalinichev, D.~Peleg, Y.~Ran and D.~Rawitz,
+\emph{Distance 2-Range Realization by Trees}, arXiv:2612.41155v1, December 2026.
+\url{https://arxiv.org/html/2612.41155v1}.
+\bibitem{APT}
+B.~Aspvall, M.~F.~Plass and R.~E.~Tarjan,
+A linear-time algorithm for testing the truth of certain quantified Boolean formulas,
+\emph{Information Processing Letters} 8 (1979), 121--123.
+\end{thebibliography}
+\end{document}
+

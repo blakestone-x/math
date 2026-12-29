@@ -517,6 +517,12 @@
 
 
 
+**[Exact logarithmic stability criterion for planar restricted Cramér–Wold projections](Analysis/Cholaquidis-PlanarCramerWold-Exact-Remez-Iff-20261229/README.md)** · Finite homogeneous Remez constant iff deterministic sharp logarithmic stability for every determining angular-gap planar set, with impossibility of the matching log minimax rate for every supported design when infinite. [Five-page proof](Analysis/Cholaquidis-PlanarCramerWold-Exact-Remez-Iff-20261229/manuscript.pdf); separate [all-dimensional arbitrarily slow inverse/minimax construction](Analysis/Cholaquidis-CramerWold-ArbitrarilySlow-Inverse-Minimax-20261229/manuscript.pdf) works simultaneously for every fixed nontrivial Sobolev ball, while remaining uniformly consistent. Two cold audits each; source finite-Remez sufficiency credited, no arbitrary-design statistical sufficiency.
+
+**[Distance two-range tree realization: exact counting, weighted partition functions and sampling](Graph-Algorithms/BarNoy-RangeTwoTreeRealization-ExactWeightedCounting-20261229/README.md)** · Polynomial algorithms even though generic #2SAT is hard, by grouped twin geometry and SCC cubes. [Six-page proof](Graph-Algorithms/BarNoy-RangeTwoTreeRealization-ExactWeightedCounting-20261229/manuscript.pdf); dual hard audits including independent semantic check of 20,000 grouped instances. Source decision and decomposition credited, no weighted-distance or named-conjecture claim.
+
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 ## December 28 — Monotone-circuit equivalence, heterogeneous random geometry and temporal trees
