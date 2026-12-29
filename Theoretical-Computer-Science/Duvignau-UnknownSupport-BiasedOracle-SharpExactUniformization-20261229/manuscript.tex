@@ -1,0 +1,334 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.95in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newcommand{\TV}{\operatorname{TV}}
+\title{Sharp linear-cost exact uniformization of a biased oracle on unknown support}
+\author{Blake Stone}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study uniform selection from an unknown finite set using independent
+draws from an unknown biased probability distribution on it. When the
+maximal-to-minimal atom ratio is bounded by a known constant $K>1$,
+exact uniform selection is possible with $O_K(n)$ expected oracle
+draws for support size $n$. Conversely, every exact algorithm has
+worst-case expected cost at least
+$n(K-1)^2/[8K(K+1)]$. The upper bound applies a classical analytic
+Bernoulli factory to a two-label race; the lower bound uses a hidden
+balanced assignment of high and low frequencies. Without any common
+bias constraint, exact support-dependent simulation is impossible
+unless the desired law is support-independent, and even approximate
+uniform selection has worst-case total variation error with supremum
+one. This gives a sharp-order result in a natural model of the biased
+sampler extension proposed by Duvignau.
+\end{abstract}
+
+\section{Model and statements}
+Duvignau \cite[Section 6]{D} asks whether adjustments can compensate
+for bias in an otherwise unknown-support sampling oracle. We consider
+the following fixed, independent-draw model. A probability mass
+function $p$ has nonempty finite support $S$ in a fixed countably
+infinite universe of labels. The algorithm receives independent draws
+from $p$, can compare labels, and has independent fair bits. Neither
+$S$, its cardinality $n$, nor the atom probabilities are given.
+The algorithm must terminate almost surely for each admissible $p$.
+Only oracle draws are counted; fair bits and computations are free
+in this cost model.
+
+An earlier related question already appears in Eden, Houen, Narayanan,
+Rosenbaum and T\v{e}tek \cite[Section 1.1, p.~62:6]{EHNRT}, who ask
+whether sublinear sampling can improve the bias of a pointwise
+nearly uniform sampler in their indexed-item model. The present
+paper concerns exact uniform selection of actual labels in an unknown
+support, under a known relative atom-ratio bound, rather than their
+full approximation problem with known target probabilities. We
+credit that earlier formulation, and do not infer an answer for
+all of its approximation regimes from our exact theorem.
+
+\begin{theorem}\label{ratio}
+Suppose a known constant $K\geq1$ bounds the ratio
+\[
+ \frac{\max_{i\in S}p_i}{\min_{i\in S}p_i}\leq K.
+\]
+If $K=1$, one oracle draw is both sufficient and necessary for exact
+uniform selection. For every fixed $K>1$, there exists an algorithm
+that returns an exactly uniform label of $S$, using at most $C_Kn$
+expected oracle draws, uniformly over all admissible $p$.
+
+Conversely, every algorithm with these exactness and termination
+guarantees has, for each $n\geq2$, an admissible probability law of
+support size $n$ for which its expected number $T$ of oracle draws
+satisfies
+\[
+ \mathbb E T\geq \frac{(K-1)^2}{8K(K+1)}\,n.
+\]
+Thus the best worst-case order for each fixed $K>1$ is $\Theta_K(n)$.
+\end{theorem}
+
+\begin{theorem}\label{free}
+Suppose instead that all positive probability vectors on arbitrary
+unknown finite supports are admissible, with no common bias bound.
+If an almost surely terminating algorithm has an exact target output
+law depending only on $S$, that target law must be constant across
+supports. In particular exact uniform selection is impossible.
+
+Moreover, for any label-valued algorithm terminating almost surely
+under every such oracle, the supremum over admissible $p$ of its
+total variation distance from uniform on $S$ is one.
+\end{theorem}
+
+\section{Exact correction with a known atom-ratio bound}
+Let $K>1$ and fix a rational $L>K$ (for example an integer greater
+than $K$). Take one oracle draw to choose a baseline label $b$.
+Conditional on that baseline, repeat the following independent
+trials until a label is accepted.
+\begin{enumerate}
+\item Propose a label $i$ by one new oracle draw.
+\item If $i=b$, accept it with probability $1/L$ using fair bits.
+\item Otherwise, obtain a coin with probability of success
+\[
+ q=\frac{p_b}{p_b+p_i}
+\]
+by drawing from the oracle until a label in $\{b,i\}$ appears.
+The coin is successful when that first label is $b$.
+Use independent repetitions of this procedure whenever another
+$q$-coin is requested.
+\item Run a Bernoulli factory with success function
+\[
+ f(q)=\frac{q}{L(1-q)}.
+\]
+Accept the proposed label if and only if this factory returns
+success. If it rejects, start a fresh trial.
+\end{enumerate}
+
+This factory is a direct application of classical work by Nacu
+and Peres \cite[Theorem 2 and Proposition 21]{NP}. In fact
+\[
+ q\in I=\left[\frac1{K+1},\frac K{K+1}\right]\subset(0,1),
+ \qquad f(I)\subset\left[\frac1{KL},\frac KL\right]\subset(0,1).
+\]
+The rational function $f$ is real analytic on a neighborhood of
+the compact interval $I$. Their analytic simulation theorem supplies
+a factory, and their compactness proposition makes its exponential
+tail bound uniform over $I$. In particular its expected number of
+input coin tosses is bounded by a finite constant $M_K$, depending
+only on the known $K$ and our choice of $L$. We use their constructive
+result, not a new Bernoulli-factory theorem.
+
+For every $i$, including $i=b$, the acceptance probability
+conditional on the proposed label and baseline is exactly
+\[
+ \frac{p_b}{Lp_i}.
+\]
+Given the baseline, a trial proposes and accepts each particular
+label $i$ with probability $p_i p_b/(Lp_i)=p_b/L$. Its total
+success probability is $s_b=np_b/L>0$, and the conditional law
+of a successful label is uniform on $S$. Repeating independent
+trials gives precisely that same uniform law for the first accepted
+label. The unconditional law is also uniform. All trials terminate
+almost surely, and the number of trials does as well.
+
+For the expected cost, the ratio assumption implies $p_j\geq1/(Kn)$
+for every $j$: indeed $1=\sum_i p_i\leq Kn p_j$. Therefore
+$s_b\geq1/(KL)$. A two-label race for distinct $i,b$ has expected
+length $(p_b+p_i)^{-1}\leq Kn/2$. Its waiting time $W$ is independent
+of its success indicator, because, for $w\geq1$,
+\[
+ \mathbb P(W=w,\text{success})=(1-p_b-p_i)^{w-1}p_b
+ =\mathbb P(W=w)q .
+\]
+The analogous identity holds for failure. Each successive race
+uses fresh independent draws. Consequently the expected cost of
+the factory is at most $KnM_K/2$. Equivalently one may sum the
+conditional expected duration of each race over the event that
+the factory requests that race, an event determined before it begins.
+
+A complete trial has conditional expected cost at most
+$1+KnM_K/2$. Trial cost need not be independent of its success:
+the event that a given trial is reached depends only on the
+preceding independent trials. Summing these expectations and
+including the single baseline draw gives
+\[
+ \mathbb E T\leq 1+ KL(1+KnM_K/2)\leq C_K n.
+\]
+When $n=1$, the proposed label always equals the baseline, so
+there is no two-label race and the same estimate is valid.
+When $K=1$, the oracle is already uniform and a single draw suffices.
+
+Repeated independent runs provide an iid uniform oracle. In
+particular, any of the exact simulations in \cite{D} that uses
+an almost surely finite number of calls to an unknown uniform
+oracle can be transported to our model. At each completed call,
+future oracle draws and fair bits can be fresh; conditional cost
+per new call is bounded uniformly by $C_K n$. Summing over calls
+shows that a finite expected number of uniform-oracle draws incurs
+at most this factor in expected biased-oracle draws. The construction
+does not promise to preserve the source's constant-in-$n$ or
+sublinear costs.
+
+\section{A matching-order lower bound}
+An observation about the unknown-support model is important.
+Every algorithm that is exactly uniform for all admissible oracles
+must output an already observed label, almost surely.
+Indeed, each particular finite nonempty transcript is possible
+under the uniform oracle whose support consists of the labels
+in that transcript. Conditional on the transcript, an output
+decision uses only the independent random bits and the observations,
+and has the same conditional probability under any oracle for
+which that transcript has positive probability. Under the
+uniform oracle on those observed labels, outputting an unseen
+label at that stopping time must have probability zero. Countable
+union over the transcripts proves the observation. A zero-draw
+output cannot have positive probability either: it is independent
+of the oracle, and admissible singleton supports can have distinct
+labels. This also proves the necessity assertion for $K=1$.
+We do not require an algorithm to use label names symmetrically.
+
+Now fix $K>1$ and $n\geq2$ distinct labels. Secretly and uniformly
+choose $h=\lfloor n/2\rfloor$ of them to have weight $K$ (high
+frequency), and assign the remaining $l=n-h$ weight one.
+Normalize by the common constant $hK+l$. Each assignment gives
+an admissible law. Consider the mixture over these assignments.
+By the assumed exactness under each law, the returned label's
+probability of being high is
+\[
+ \mathbb P(\text{output is high})=\frac hn\leq\frac12 .
+\]
+
+Set $\alpha=(K-1)/(4K)$. Consider a stopped transcript with
+$t\leq\alpha n$ draws, including the algorithm's independent
+random decisions and selected label $i$. By the observation,
+$i$ has positive multiplicity $r_i\geq1$ in the transcript.
+Let $M\leq t$ be the total number of distinct observed labels.
+For any hidden assignment, the probability of this oracle
+transcript is proportional to
+\[
+ K^{\sum_{j\text{ high}}r_j},
+\]
+because the normalization constant is the same for all assignments.
+Conditioning also on the stopping and output decisions does not
+change this likelihood ratio: these decisions depend only on
+the transcript and independent bits.
+
+Reveal the high/low statuses of the other $M-1$ observed labels,
+leaving the selected label $i$ and all unobserved labels unrevealed.
+After this revelation, the uniform assignment prior odds that
+$i$ is high rather than low are the remaining count of high
+labels divided by the remaining count of low labels. These
+counts are at least $h-M+1$ and at most $l$, respectively for
+numerator and denominator. Since the likelihood contributes an
+additional factor $K^{r_i}\geq K$, the posterior odds are at least
+\[
+ K\frac{\lfloor n/2\rfloor-M+1}{\lceil n/2\rceil}.
+\]
+In this short-transcript regime we have
+\[
+ \frac{\lfloor n/2\rfloor-M+1}{\lceil n/2\rceil}
+ \geq \frac{(n-1)/2-\alpha n+1}{(n+1)/2}
+ \geq 1-2\alpha .
+\]
+The relevant counts are positive here, with an all-high
+remainder only strengthening the conclusion. Thus the posterior
+odds are at least
+$K(1-2\alpha)=(K+1)/2$, and the posterior probability of a high
+output is at least $(K+1)/(K+3)>1/2$.
+Averaging over the revealed statuses preserves this bound.
+
+Averaging over all short stopped transcripts consequently gives
+\[
+ \frac12\geq\frac hn
+ \geq \mathbb P(T\leq\alpha n)\frac{K+1}{K+3}.
+\]
+In particular
+\[
+ \mathbb P(T>\alpha n)\geq\frac{K-1}{2(K+1)},
+ \qquad
+ \mathbb E T\geq \alpha n\,\mathbb P(T>\alpha n)
+ \geq \frac{(K-1)^2}{8K(K+1)}n .
+\]
+This bound is for the mixture over finitely many hidden assignments;
+at least one assignment achieves the same lower bound. If a mean
+is infinite, the conclusion holds immediately. The proof allows
+arbitrary adaptive stopping and internal randomization, including
+the possibility of very long runs. Together with the construction
+in Section 2, this proves Theorem~\ref{ratio}. The assertion is
+sharp order for fixed $K$, not a sharp constant jointly in $K,n$.
+
+\section{Unrestricted bias and continuity}
+Let an algorithm $A$ terminate almost surely under every finite-support
+probability law. Suppose $p_j\to p_0$ in total variation, with every
+law in this domain; the limiting support may be smaller. Independently
+maximally couple every oracle draw under $p_j$ and $p_0$, and supply
+the two algorithms with the same independent fair bits. If the
+first $N$ draws agree and the run under $p_0$ stops within $N$
+draws, both outputs agree. It follows that
+\[
+ \TV\bigl(\mathcal L(A(p_j)),\mathcal L(A(p_0))\bigr)
+ \leq \mathbb P_{p_0}(T>N)+N\TV(p_j,p_0)
+\]
+for every deterministic $N$. First let $j\to\infty$ and then
+$N\to\infty$. Almost sure termination at $p_0$ proves continuity of
+the output law in total variation, without a uniform time bound.
+
+Suppose the target output law $F(S)$ depends only on the support.
+Given any nested nonempty finite supports $S'\subseteq S$, fix a
+probability law $p_0$ positive on $S'$ and put
+$p_j=(1-\epsilon_j)p_0+\epsilon_j u_S$, where $u_S$ is uniform
+on $S$ and $\epsilon_j\downarrow0$. Every $p_j$ has support $S$,
+whereas $p_0$ has support $S'$. Without a common bias restriction
+all these laws are admissible. Exactness and continuity imply
+$F(S)=F(S')$. Taking the union of any two supports proves
+constancy. In particular exact uniform selection is impossible.
+
+The approximate assertion is stronger than failure of exactness.
+Fix a singleton oracle at a particular label $b$, and let $Q_b$
+be the algorithm's output distribution for this oracle (without
+assuming any exactness). For any $n\geq2$ and $\eta>0$, choose
+$n-1$ different labels, distinct from $b$, forming a set $R$
+with $Q_b(R)<\eta$. This is possible on an infinite countable
+universe because a probability law has finite subsets carrying
+mass arbitrarily close to one; select $R$ outside one such subset.
+
+Set $S=R\cup\{b\}$. As $\epsilon\downarrow0$ the input law
+$(1-\epsilon)\delta_b+\epsilon u_S$ tends to the singleton law.
+By the continuity just proved its output law gives $R$ probability
+less than $2\eta$ for small enough $\epsilon$. The uniform target
+on $S$ gives mass $(n-1)/n$ to $R$. Thus the total variation error
+is at least $(n-1)/n-2\eta$. Sending $n$ to infinity and $\eta$
+to zero proves that the supremum of this error is one, completing
+Theorem~\ref{free}.
+
+\section{Scope and verification}
+Our result concerns iid draws, not evolving or adversarial oracles.
+The Bernoulli-factory ingredient is classical,
+and the sharp lower bound concerns the specific unknown-support
+selection problem. The absence of a common bias bound makes
+uniform correction impossible even in the worst-case approximate
+sense above. We make no assertion about restricted-bias approximate
+complexity or about every conceivable promise on the probabilities.
+
+Two independent internal mathematical reviews checked the upper bound,
+posterior lower bound and continuity argument. Recent literature and
+registry searches did not identify an exact
+matching result in the checked sources. This does not establish
+exclusive priority. No external peer review or independent
+formalization in Lean is claimed. AI-assisted research and exposition.
+
+\begin{thebibliography}{9}
+\bibitem{D}
+R. Duvignau, \emph{Sampling from an Unknown Uniform Generator},
+arXiv:2612.39867v1 (2026), especially Section 6.
+\bibitem{EHNRT}
+T. Eden, J. B. T. Houen, S. Narayanan, W. Rosenbaum and J. T\v{e}tek,
+\emph{Bias Reduction for Sum Estimation},
+APPROX/RANDOM 2023, LIPIcs \textbf{275}, 62:1--62:21.
+DOI: 10.4230/LIPIcs.APPROX/RANDOM.2023.62.
+\bibitem{NP}
+\c{S}. Nacu and Y. Peres,
+\emph{Fast simulation of new coins from old},
+Ann. Appl. Probab. \textbf{15} (2005), 93--115.
+DOI: 10.1214/105051604000000549.
+\end{thebibliography}
+\end{document}
