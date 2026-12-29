@@ -1,0 +1,377 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\gpn}{\operatorname{gpn}}
+\title{The sharp asymptotic maximum number of geodesic subpaths in graphs}
+\author{Blake Stone\\Independent research, with AI assistance}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Knor, Sedlar, \v Skrekovski and Zhang ask for sharper extremal
+bounds on the total geodesic subpath number of a graph, including whether
+the sequential join of independent triples can be improved.
+We prove that the maximum is of order $3^{n/3}$, eliminating the linear
+prefactor in their latest upper bound. Moreover, for $n$ tending to
+infinity in each residue class modulo three, we determine the exact
+leading coefficient, for both arbitrary connected graphs and connected
+bipartite graphs. The respective coefficients are
+$121/36$, $529/(4\cdot3^{10/3})$ and $253/(12\cdot3^{5/3})$.
+The upper and lower bounds have exponentially small relative errors.
+The proof localizes every abundant pair of geodesic endpoints
+using a single abundant pair, extracts a long layered braid, and
+optimizes the two end compositions. Explicit bipartite path blow-ups
+attain all three leading coefficients.
+\end{abstract}
+
+\section{Problem and result}
+For a finite simple connected graph $G$, let $m(x,y)$ count the shortest
+paths between distinct vertices $x,y$. Write
+\[
+ \gpn(G)=|V(G)|+\sum_{\{x,y\}\subset V(G),\;x\ne y} m(x,y)
+\]
+for the total unoriented geodesic subpath number, including the trivial
+paths. The latest version of Knor, Sedlar, \v Skrekovski and Zhang
+\cite{source}, Theorem 2, gives
+\[
+ \gpn(G)\le \frac n4(23\cdot3^{(n-6)/3}+1).
+\]
+Their Proposition 3 and concluding Equation (2) give leading coefficient
+$9/4$ along multiples of three for a sequential join of independent
+triples. Problem 14 asks for a better upper bound or an example with
+a larger geodesic count. We establish both alternatives, and identify the
+sharp asymptotic count.
+
+\begin{theorem}\label{main}
+Let $M_n$ and $M_n^{\rm bip}$ be the maxima of $\gpn$ on simple
+connected graphs and on simple connected bipartite graphs on $n$
+vertices, respectively. There exists an absolute $\varepsilon>0$ such that
+\[
+ M_n=A_{n\bmod3}\,3^{n/3}+O(3^{(1-\varepsilon)n/3}),\qquad
+ M_n^{\rm bip}=A_{n\bmod3}\,3^{n/3}
+       +O(3^{(1-\varepsilon)n/3}),
+\]
+where
+\[
+ A_0=\frac{121}{36},\qquad
+ A_1=\frac{529}{4\cdot3^{10/3}},\qquad
+ A_2=\frac{253}{12\cdot3^{5/3}}.
+\]
+In particular the extremal order is $\Theta(3^{n/3})$ and
+$A_0>9/4$. No finite-order extremizer characterization is asserted.
+\end{theorem}
+
+The integer-product bound for a single endpoint pair is already in
+\cite{source}, and is closely related to earlier fixed-pair path
+bounds and braid structures of Krause \cite{krause} and Morrison--Scott
+\cite{MS}. The new mechanism below is a global threshold count
+and a long-braid cut that controls the sum over all endpoint pairs.
+
+\section{A uniform endpoint-threshold bound}
+Put $n=|V(G)|\ge2$, $F=3^{(n-2)/3}$,
+$b=(\log3)/3$, $c=b-(\log2)/2>0$, and $h=\log(9/8)>0$.
+For $0<t\le1$ let $N(t)$ be the number of unordered distinct endpoint
+pairs with $m(x,y)\ge tF$, and write $L=\log(1/t)$.
+
+\begin{lemma}\label{threshold}
+With an absolute constant $K_0=17+10/c+12/h+7/b$,
+\[
+ N(t)\le K_0^2(1+L)^2.
+\]
+Consequently $\gpn(G)\le C3^{n/3}$ for an absolute $C$.
+\end{lemma}
+\begin{proof}
+For distinct $x,y$ let $I(x,y)$ be their geodesic interval,
+the vertices on at least one shortest $x$--$y$ path (including
+endpoints). At distance $i$ from $x$ in the interval, write $A_i$
+for the $i$th layer, where $0\le i\le d=d(x,y)$.
+Each layer is nonempty; $A_0,A_d$ are singletons. A geodesic
+selects one vertex from each layer. If $s=n-|I(x,y)|$, then
+\[
+ m(x,y)\le\prod_{i=1}^{d-1}|A_i|
+ \le 3^{(n-2-s)/3}=F e^{-bs}.
+\]
+Indeed, $\log a/a\le b$ for every positive integer $a$; the
+empty product applies when $d=1$. In particular, any pair counted
+by $N(t)$ has $s\le L/b$.
+
+If $N(t)=0$ the result is immediate. Otherwise fix a pair $u,v$
+counted by $N(t)$, and henceforth use its interval layers $A_i$
+and $d=d(u,v)$. Let $V_i=\{z:d(u,z)=i\}$ denote the entire
+breadth-first layer in $G$. Let $B$ count vertices of internal
+interval layers not of size three. For positive integers
+$a\ne3$, $\log a/a\le (\log2)/2$, since the function decreases
+for $a\ge3$. Refining the preceding estimate gives
+\[
+ m(u,v)\le F e^{-bs-cB},\qquad B\le L/c.
+\]
+Let $E$ count consecutive internal layer pairs both of size
+three but with an incomplete bipartite join. Choose at least
+$E/2$ such boundaries sharing no layer, by parity of the
+left index. Independently choose a uniform vertex from each
+internal layer. Each selected boundary permits at most eight of
+nine pairs, and these selected constraints involve disjoint
+coordinates. Thus
+\[
+ m(u,v)\le \Big(\prod_i |A_i|\Big)(8/9)^{E/2}
+          \le F e^{-hE/2},\qquad E\le2L/h.
+\]
+
+Call an internal index $i$ good if $2\le i\le d-2$,
+the three layers $A_{i-1},A_i,A_{i+1}$ all have size three,
+their consecutive joins are complete, and $V_i=A_i$.
+There are at most
+\[
+ K=2+3B+2E+s
+ \le 2+(3/c+4/h+1/b)L
+\]
+bad internal indices: mark the first and last, a nontriple layer
+and its immediate neighbors, endpoints of incomplete triple
+boundaries, and any rank containing an outside-interval vertex.
+At a good index any two vertices of the entire layer $V_i$
+have distance at most two, via a common neighbor.
+
+The following is a barrier property. If both endpoints $x,y$
+have breadth-first rank below a good $i$, no geodesic between
+them can reach rank $i+2$: such a path would contain a subpath
+of length at least four between two visits to $V_i$, contradicting
+the distance bound of two. Every graph edge changes rank by at
+most one. Symmetrically, if both endpoints have rank above a
+good $i$, all their geodesics stay at rank at least $i-1$.
+
+For any pair counted by $N(t)$ write $l,j$ for its minimum
+and maximum endpoint ranks (from $u$), and $l'=\min(l,d)$,
+$j'=\min(j,d)$. Its own interval omits at most $q=\lfloor L/b\rfloor$
+vertices. If $i>j'$ is good, then the barrier excludes
+$A_{i+2},\ldots,A_d$ from that interval, hence $d-i-1\le q$.
+Therefore every index in $[j'+1,d-q-2]$ is bad, giving
+$j'\ge d-q-2-K$ (also immediate if $j'=d$).
+Likewise if $i<l'$ is good, then $A_0,\ldots,A_{i-2}$ are
+excluded, giving $i-1\le q$. The indices in $[q+2,l'-1]$
+are bad, so $l'\le q+2+K$.
+
+Set $Q=q+2+K$. Each abundant pair has one endpoint among
+all outside-interval vertices and the layers $A_i$ with
+$i\le Q$, and its other endpoint among the outside vertices
+and the layers with $i\ge d-Q$. This also handles ranks
+beyond $d$ and overlapping pools. Each pool has size at most
+\[
+ s+B+3(Q+1)+2
+ \le17+(10/c+12/h+7/b)L\le K_0(1+L).
+\]
+Thus $N(t)$ is at most the product of the two pool sizes.
+
+Every normalized pair count is at most one. The layer-cake
+identity and threshold bound yield
+\[
+ \frac{1}{F}\sum_{\{x,y\}}m(x,y)
+ =\int_0^1N(t)\,dt
+ \le K_0^2\int_0^1(1+\log(1/t))^2dt=5K_0^2.
+\]
+Adding $n$ trivial paths proves the absolute upper bound,
+with $n=1$ immediate.
+\end{proof}
+
+For every $n\ge6$, use a path blow-up with $\lfloor n/3\rfloor$
+independent triple layers and attach the remaining at most
+two vertices as leaves. All old shortest paths remain,
+and there are at least $3^{\lfloor n/3\rfloor}$ first-to-last-layer
+geodesics. This graph is bipartite and connected, proving the
+matching-order lower bound for all $n$.
+
+\section{A long braid cut}
+We now analyze graphs with $\gpn(G)\ge\delta\,3^{n/3}$ for a fixed
+$\delta>0$. Among them are extremizers in both classes, by
+the preceding lower bound. For sufficiently large $n$ their
+normalized nontrivial sum is at least $\delta 3^{2/3}/2$.
+If every pair count were less than $aF$, then the sum would
+be at most $\int_0^a K_0^2(1+\log(1/t))^2dt$. This tends
+to zero as $a\downarrow0$. Hence some pair is abundant at
+a fixed threshold $a=a(\delta)>0$.
+
+Apply the structure in the proof of Lemma \ref{threshold}
+with this pair. The constants $s,B,E,K$ are bounded in terms
+of $\delta$ alone. Because $n\le2+s+B+3(d-1)$, the number
+$d$ of layers is linear in $n$; among the internal indices
+there is a consecutive run of good ones of length at least
+$(d-1-K)/(K+1)=\Omega_\delta(n)$. Here good means precisely
+as above, an entire breadth-first level of size three with
+complete consecutive joins.
+
+Choose $i$ in the middle of this long run, with $i-1,i,i+1,i+2$
+all good. Partition the graph into $L_0$ of ranks at most $i$
+and $R_0$ of ranks at least $i+1$. Write their sizes $n_L,n_R$.
+Both are at least $\gamma n$ for some $\gamma>0$ depending only
+on $\delta$. The cut edges are exactly the complete join of
+$C=A_i=V_i$ and $D=A_{i+1}=V_{i+1}$, each of size three.
+
+All geodesics with both endpoints on the left lie in the
+induced subgraph $L_0\cup A_{i+1}\cup A_{i+2}$ by the
+barrier property. This is connected, since every vertex in
+these breadth-first ranks has a path to $u$ descending in rank.
+For endpoints on the right, all geodesics lie in
+$R_0\cup A_i\cup A_{i-1}$; its component containing $R_0$
+is connected and contains every right vertex, since every
+pair in $R_0$ has a geodesic there. Both induced subgraphs
+preserve the geodesics of the relevant original pairs.
+Lemma \ref{threshold} thus bounds the total same-side
+contribution, including trivial paths, by
+\[
+ O(3^{(n_L+6)/3}+3^{(n_R+6)/3})
+   =O(3^{(1-\gamma)n/3}).                                    \tag{1}
+\]
+
+For $x\in L_0$, let $a_x$ count the shortest paths to all
+nearest vertices of $C$ (including the trivial one when
+$x\in C$). Such paths remain in $L_0$: crossing to the right
+would first have touched $C$. Define $b_y$ similarly to $D$
+for $y\in R_0$. Every cross path has length at least
+$d(x,C)+1+d(y,D)$, and every combination of two nearest
+paths attains that length because all cut edges are present.
+Conversely, any shortest cross path realizes equality at
+its first crossing. Its two portions are nearest-set paths
+and stay on their respective sides. Thus
+\[
+ \sum_{x\in L_0,y\in R_0}m(x,y)=
+         \Big(\sum_{x\in L_0}a_x\Big)\Big(\sum_{y\in R_0}b_y\Big).\tag{2}
+\]
+If the distance-to-$C$ levels of $L_0\setminus C$ have sizes
+$a_1,\ldots,a_s$, then each nearest path starting at level $j$
+chooses one vertex in each successive level until it reaches
+one of the three vertices of $C$. Thus
+\[
+ \sum_{x\in L_0}a_x\le 3\Big(1+\sum_{j=1}^s\prod_{h=1}^j a_h\Big).
+\]
+Define $S(m)$ as the maximum of the functional in parentheses
+over compositions of $m$ into positive integers, with $S(0)=1$.
+Since $\sum a_j=n_L-3$, equation (2) gives
+\[
+ \sum_{x\in L_0,y\in R_0}m(x,y)
+ \le9S(n_L-3)S(n_R-3).                                     \tag{3}
+\]
+
+\section{Optimizing the two end compositions}
+\begin{lemma}
+For $m\ge7$,
+\[
+ S(m)=C_{m\bmod3}3^{m/3}-\tfrac12,
+ \qquad C_0=\tfrac{11}{6},\quad
+ C_1=\frac{47}{2\cdot3^{7/3}},\quad
+ C_2=\frac{23}{2\cdot3^{5/3}}.
+\]
+The maxima are attained by a sequence of threes followed by
+$l$ twos and one one, for $l=1,3,2$ respectively.
+\end{lemma}
+\begin{proof}
+For a composition $a=(a_1,\ldots,a_s)$ denote its functional
+by $T(a)$; it satisfies $T(a)=1+a_1T(\text{tail})$.
+Local comparisons below are multiplied by a positive
+product from the earlier prefix, so remain valid within
+any composition.
+
+Adjacent parts $a,b$ contribute $1+a+abT$ rather than
+$1+b+abT$ if ordered with $a$ first, where $T$ is the
+remaining tail value. Thus sorting in descending order
+does not decrease the functional. A part $a\ge5$ can be
+replaced by $3,a-3$, giving gain $3+(2a-9)T>0$.
+A part four splits into two twos, giving gain two.
+These splits terminate by decreasing the sum of part squares;
+sort again. Two consecutive ones can merge into a two,
+with gain $T-1\ge0$. Sorting after merging leaves at most
+one trailing one. Finally, if at least four twos remain,
+replace the first three twos by two threes. Their values
+are $7+8T$ and $4+9T$, respectively, so the gain is
+$T-3\ge0$ because the tail still begins with at least one two.
+Repeat as needed and sort.
+
+It follows that a maximizing composition has a representative
+of the form $k$ threes, $l$ twos, $e$ ones with
+$0\le l\le3$, $0\le e\le1$, $3k+2l+e=m$.
+Its value is
+\[
+ T=3^k(2^l(2+e)-\tfrac12)-\tfrac12.
+\]
+For $m\ge7$ all tails of the appropriate residue are feasible.
+Dividing the leading term by $3^{m/3}$ gives the following
+finite list:
+\[
+\begin{array}{c|c|c}
+m\bmod3 &(l,e)&\text{coefficient}\\ \hline
+0&(0,0),(1,1),(3,0)&3/2,\ 11/6,\ 31/18\\
+1&(0,1),(2,0),(3,1)&5/(2\cdot3^{1/3}),\ 5/(2\cdot3^{1/3}),47/(2\cdot3^{7/3})\\
+2&(1,0),(2,1)&7/(2\cdot3^{2/3}),\ 23/(2\cdot3^{5/3}).
+\end{array}
+\]
+The largest in each row is the asserted coefficient.
+\end{proof}
+
+\section{Sharp asymptotics}
+For an extremizer the long braid cut above has both sides linear
+in $n$. Put $m_L=n_L-3$, $m_R=n_R-3$. Their sum is $n-6$;
+both exceed seven for large $n$. Equation (3) and the lemma imply
+\[
+ \frac{\text{cross count}}{3^{n/3}}
+   \le C_{m_L\bmod3} C_{m_R\bmod3}.
+\]
+For each residue $r$ of $n$, the maximum product over residues
+summing to $r$ is
+\[
+ \begin{array}{c|c|c}
+ r &\text{maximizing product}& A_r\\ \hline
+ 0&C_0^2&121/36\\
+ 1&C_2^2&529/(4\cdot3^{10/3})\\
+ 2&C_0C_2&253/(12\cdot3^{5/3}).
+ \end{array}
+\]
+For instance in row zero the competing product $C_1C_2=1081/324$
+is smaller than $C_0^2=1089/324$; the other comparisons follow
+by bringing the powers of three to the same denominator.
+Adding (1) gives the required upper bound.
+
+For the matching lower bound choose integers $m_L,m_R$ within
+a bounded amount of $n/2$ and summing to $n-6$, with the
+maximizing residues in the table. Take two adjacent independent
+triple layers, and on their two outward sides attach the
+optimal compositions from the lemma, with each layer independent
+and complete joins between consecutive layers only.
+This is a simple connected bipartite graph. Every possible
+nearest-set path exists, so
+$\sum a_x=3S(m_L)$ and $\sum b_y=3S(m_R)$ exactly.
+Consequently it has at least
+\[
+ 9 S(m_L) S(m_R)
+ =A_{n\bmod3}3^{n/3}-O(3^{n/6})
+\]
+geodesics. In outer-to-inner order the ends are a singleton, then
+one two-layer for residue zero or two two-layers for residue two,
+followed by triple layers. These explicit examples exceed the
+equal-triple family asymptotically. Combining the lower bound
+for bipartite graphs with the upper bound for general graphs
+proves Theorem \ref{main} with $\varepsilon=\min(\gamma,1/2)>0$.
+
+\section*{Verification and scope}
+Separate independent internal AI-assisted reviews checked
+the threshold counting proof and the sharp-constant extension.
+No external expert review or formal Lean verification is claimed.
+This determines the sharp asymptotic maximum, not the exact
+finite-order extrema or the full characterization in Problem 15.
+The current journal bound (linear prefactor) and earlier
+per-pair methods are explicitly credited.
+
+\begin{thebibliography}{9}
+\bibitem{source} M. Knor, J. Sedlar, R. \v Skrekovski and
+X.-D. Zhang, Counting geodesic paths in graphs,
+\href{https://doi.org/10.1007/s00009-026-03159-3}{DOI:
+10.1007/s00009-026-03159-3}, 2026;
+\href{https://arxiv.org/abs/2604.04907}{arXiv:2604.04907v2},
+Theorem 2, Proposition 3 and Problem 14.
+\bibitem{krause} S. Krause, Increasing distances in graphs,
+dissertation, 2006, Section 5, p.54 (fixed-endpoint shortest paths). \href{https://webdoc.sub.gwdg.de/ebook/dissts/Braunschweig/Krause2006.pdf}{Dissertation PDF}.
+\bibitem{MS} N. Morrison and A. Scott, Maximising the number of
+induced cycles in a graph, Journal of Combinatorial Theory,
+Series B 126 (2017), 24--61, Theorem 2.1 and Corollary 2.2.
+\end{thebibliography}
+\end{document}
