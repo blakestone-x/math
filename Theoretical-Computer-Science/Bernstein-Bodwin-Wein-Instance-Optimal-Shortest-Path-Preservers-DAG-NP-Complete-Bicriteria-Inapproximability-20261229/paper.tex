@@ -1,0 +1,176 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{remark}{Remark}
+\newcommand{\AR}{\operatorname{AR}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\OPT}{\operatorname{OPT}}
+\title{Instance-optimal shortest-path preserving reweighting is hard even with stretch}
+\author{Blake Stone\\\small Independent research, with AI assistance}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Bernstein, Bodwin and Wein asked whether an instance-optimal shortest-path preserving reweighting of a weighted graph can be computed or approximated efficiently. We prove NP-completeness of the problem of achieving aspect ratio at most five, even on directed acyclic graphs of bounded directed path length, for each fixed rational one-sided stretch. Moreover, for every fixed $\epsilon>0$ there is no polynomial-time $O(n^{1/2-\epsilon})$ approximation unless $\mathrm P=\mathrm{NP}$. The reduction distinguishes two exact, unattained infima. A linearized SAT construction makes this obstruction bicriteria: even allowing any prescribed polynomial-bit, polynomial-time computable one-sided stretch in the output does not yield this approximation to the exact optimum.
+\end{abstract}
+
+\section{Problem and result}
+For a finite directed graph $G=(V,E,w)$ with positive rational edge weights, a reweighting $H=(V,E,x)$ has the same directed edges and positive real weights. Its aspect ratio, for $E\ne\varnothing$, is
+\[
+  \AR(H)=\frac{\max_{e\in E}x_e}{\min_{e\in E}x_e}.
+\]
+For $\alpha\geq1$, call $H$ an $\alpha$-preserver if every shortest $s$--$t$ path $P$ in $H$ satisfies $w(P)\leq\alpha\dist_G(s,t)$. This is the one-sided stretch model of Bernstein--Bodwin--Wein \cite[Definition 1.6]{bbw}. The case $\alpha=1$ is their Definition 1.2: every shortest path of $H$ must be shortest in $G$, but some tied shortest paths of $G$ may be lost. Their Open Question 4 asks for a polynomial-time instance-optimal or approximate reweighting, possibly with stretch. They establish an $O(n)$ universal aspect-ratio upper bound in directed acyclic graphs; our question is the computational difficulty of approaching the instance optimum. Put
+\[
+  A_\alpha(G)=\inf\{\AR(H):H\text{ is an }\alpha\text{-preserver of }G\}.
+\]
+The infimum is necessary, since a minimum need not exist.
+
+\begin{theorem}\label{thm:main}
+For every fixed rational $\alpha\geq1$, deciding whether some $\alpha$-preserver has aspect ratio at most $R$ is NP-complete. This remains true on simple directed acyclic graphs with $R=5$, maximum directed path length at most nine, and original weights in a fixed finite set of positive integers depending only on $\alpha$.
+
+For every fixed $\epsilon\in(0,1/2)$, unless $\mathrm P=\mathrm{NP}$, there is no deterministic polynomial-time algorithm outputting an $\alpha$-preserver of aspect ratio at most $O(n^{1/2-\epsilon}) A_\alpha(G)$, even on directed acyclic graphs.
+\end{theorem}
+
+\begin{theorem}\label{thm:bi}
+Let $\beta(n)\geq1$ be any fixed polynomial-time computable rational function of the vertex count, with polynomially bounded output bit length. For every fixed $\epsilon\in(0,1/2)$, unless $\mathrm P=\mathrm{NP}$, there is no deterministic polynomial-time algorithm outputting a $\beta(n)$-preserver of aspect ratio at most $O(n^{1/2-\epsilon}) A_1(G)$, even on directed acyclic graphs.
+\end{theorem}
+
+Theorem~\ref{thm:bi} permits a different stretch in the output than the stretch underlying the optimum. In particular any fixed finite rational stretch is allowed. Neither theorem addresses the two-sided stretch model of \cite[Definition 1.9]{bbw}, in which approximate rather than exact shortest paths in $H$ are also constrained.
+
+\section{Construction and necessity}
+
+Use a satisfiability instance with nonempty clauses of length two or three, each over distinct variables. Ordinary three-distinct-variable SAT is NP-complete \cite{gj}; the two-literal allowance is used below. Let $v,m$ denote numbers of variables and clauses, let $L\geq2$ be an integer and set
+\[
+ K=L^2+2L-1.
+\]
+For each variable $i$ construct a separate directed gadget with endpoints $u_i,v_i,w_i$, a directed $L$-edge path $P_i:u_i\to v_i$ (positive literal), a directed $L$-edge path $M_i:v_i\to w_i$ (negative literal) and an alternate directed $K$-edge path $B_i:u_i\to w_i$. All internal vertices are private and the three paths otherwise share only their named endpoints.
+
+For each clause $j$, add a new source $c_j$ and sink $d_j$. For each literal in that clause add an entry arc from $c_j$ to the initial endpoint of its literal path, and an exit arc from the terminal endpoint to $d_j$. Add the direct arc $c_j\to d_j$. There are no other edges. The construction is a simple DAG with longest directed path length at most $K+2$. Its vertex and edge counts are $O((v+m)L^2)$. Clause sources have indegree zero and sinks outdegree zero.
+
+Let $b\geq1$ be rational. Give each literal path total input weight $T=bK$, every edge along it weight $T/L$. Alternate paths and entry/exit arcs have unit weight. Every direct clause arc has weight
+\[
+ D=b(T+2)+1.
+\]
+All input weights are positive rationals, and for fixed $b$ they have $O(\log L)$ bits. A common scaling of input weights does not affect preservation. For Theorem~\ref{thm:main} use $b=\alpha$; for Theorem~\ref{thm:bi} use $b=\beta(n)$, after constructing the graph to ascertain $n$.
+
+Fix any $1\leq a\leq b$ and an $a$-preserver $H$. Normalize its smallest edge weight to one, and write $R=\AR(H)$; every edge weight is then in $[1,R]$. Let $p_i$ and $q_i$ be the total $H$-weights of $P_i$ and $M_i$.
+
+There are exactly two directed paths from $u_i$ to $w_i$. The alternate has input length $K$, while the serial literal path has input length $2T=2bK>bK$. Hence the serial path must not be shortest in $H$, including as a tie. The alternate must be strictly shorter, so
+\begin{equation}\label{eq:serial}
+  p_i+q_i>x(B_i)\geq K.
+\end{equation}
+For $c_j\to d_j$, the only routes are its direct arc and the two or three literal paths augmented by their respective entry and exit. This uses the fact that a clause contains at most one occurrence of each variable. The literal routes all have input length $T+2$, shortest in $G$. The direct arc has length $D>b(T+2)$ and must not be $H$-shortest. Some literal route strictly beats it. Its literal-path weight $z$ is thus
+\begin{equation}\label{eq:low}
+  z+2\leq x(\text{route})<x(c_jd_j)\leq R,
+  \qquad z<R-2.
+\end{equation}
+Each literal path has $L$ edges, so $R>L+2$.
+
+If $R\leq K/2+2$, no variable can have both signs of its literal paths of weight less than $R-2$, by \eqref{eq:serial}. Choose the truth value of each variable to make its low-weight literal true whenever such a literal exists, and choose arbitrarily otherwise. Every clause contains a true literal by \eqref{eq:low}. Thus
+\begin{equation}\label{eq:lowers}
+ R>L+2\quad\text{always},\qquad
+ R>K/2+2\quad\text{if the formula is unsatisfiable}.
+\end{equation}
+These inequalities hold even for $b$-stretch output. They are strict because every shortest path in the reweighting must be acceptable.
+
+\section{Sufficiency for all endpoint pairs}
+Consider a reweighting in which all alternate, entry and exit edges have weight one; every literal-path total is positive and strictly less than $K$; and every serial pair has total strictly greater than $K$. Assume also that in each clause at least one literal route strictly beats the direct arc. We prove this is a $b$-preserver. If the formula is linear, meaning any two distinct clauses share at most one variable, we prove the stronger exact preservation.
+
+No directed path can have a clause source or sink strictly in its interior, nor can it traverse two distinct variable gadgets. A path between two vertices within one gadget is unique whenever reachable, except for the pair $u_i,w_i$: the only vertex at which two internal paths can diverge is $u_i$ and the only reconvergence vertex is $w_i$, which have no internal predecessors and successors, respectively. Both $G$ and $H$ choose the alternate uniquely for this exceptional pair. This argument includes all private internal vertices. A path from a clause source to a gadget vertex enters that gadget at just one possible vertex because its clause uses each variable at most once. Similarly, there is a unique choice of exit from a gadget to a specified clause sink. The prefix or suffix arc does not alter the internal path ordering, so all such $H$-shortest paths are $G$-shortest. Nontrivial paths ending at sources or beginning at sinks are impossible; all zero-length paths are preserved.
+
+It remains to examine $c_j\to d_k$. For $j=k$, direct is excluded by hypothesis, and all literal routes are $G$-shortest. For $j\ne k$ there is no direct arc. A route passes through a variable shared by the two clauses, entering through the literal sign in $j$ and exiting through the literal sign in $k$. The possible routes via that gadget are precisely:
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Entry, exit & Internal path & $G$ length & $H$ length\\
+\midrule
+$+,+$ & $P_i$ & $T+2$ & $p_i+2$\\
+$-,-$ & $M_i$ & $T+2$ & $q_i+2$\\
+$-,+$ & empty at $v_i$ & $2$ & $2$\\
+$+,-$ & $B_i$ & $K+2$ & $K+2$\\
+$+,-$ & $P_iM_i$ & $2T+2$ & $p_i+q_i+2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last two rows the alternate is strictly shorter than serial in both metrics. If any empty route exists, it is strictly best in both metrics. Otherwise, if a same-sign route exists, every $H$-shortest route uses a same-sign path, since these have total less than $K+2$. It is $G$-shortest if no alternate route exists. If an alternate exists, the original shortest length is $K+2$ and the same-sign path has input length
+\[
+    T+2=bK+2\leq b(K+2).
+\]
+If neither empty nor same-sign routes exist, all shortest routes are alternates, shortest in $G$. This proves the claimed $b$-preservation, including every tie.
+
+If the formula is linear, $j\ne k$ can share at most one variable, so only one sign pair can occur in the table. Hence there is no competition between different categories (except alternate versus serial in the same sign pair, where both metrics prefer alternate). All shortest routes in $H$ are then exactly shortest in $G$, even for $b$ large. An unreachable pair has no route in either graph.
+
+\section{Exact gap and complexity}
+For a satisfying assignment, put unit weights on every edge of a true literal path and weight $L+1$ on each edge of a false literal path. Set all direct arc weights to $L+2+\eta$ for any rational $0<\eta<1$. The two literal totals for a variable are $L$ and $L(L+1)$, both strictly below $K$; their sum is $K+1$. Some true literal route of length $L+2$ beats each direct arc. The sufficient construction therefore gives a valid preserver of aspect ratio $L+2+\eta$.
+
+For any formula, give each literal path total $K/2+\eta/2$ using equal weights on its $L$ edges; set each direct arc to $K/2+2+\eta$. The totals are larger than $L$ and smaller than $K$, their serial sum is $K+\eta$, and all literal routes beat their own direct clause arc. This is a preserver of aspect ratio $K/2+2+\eta$. For each construction the weights not explicitly changed are one, and the direct weight is largest. The aspect ratio stated is therefore exact.
+
+Letting $\eta$ tend to zero, together with \eqref{eq:lowers}, establishes
+\begin{equation}\label{eq:gap}
+ A_b(G)=
+ \begin{cases}
+ L+2, &\text{formula satisfiable},\\
+ K/2+2, &\text{formula unsatisfiable}.
+ \end{cases}
+\end{equation}
+Neither infimum is attained. For linear formulas the upper constructions are exact preservers and the lower bounds hold for any $1\leq a\leq b$, so \eqref{eq:gap} holds simultaneously for every such $A_a(G)$.
+
+For fixed $L=2$ we have $K=7$, and the SAT and UNSAT infima are respectively $4$ and $11/2$. Thus a preserver of aspect ratio at most five exists precisely when the formula is satisfiable. The longest directed path is at most nine and after clearing denominators the original weights lie in a fixed finite set of positive integers for fixed rational $b$. This proves the NP-hardness part of Theorem~\ref{thm:main}.
+
+\subsection{Polynomial-bit certificates}
+For rational input $G,R\geq1$, suppose there exists a real-weight feasible normalized preserver with aspect at most $R$. For each source $s$, let $F_s$ be the arc set tight for its shortest distances in that preserver. Every reachable vertex can be reached via an all-tight path, and $F_s$ is acyclic, since positive weights strictly increase distance along tight edges. Introduce real variables $1\leq x_e\leq R$, $d_s(s)=0$, $0\leq d_s(v)\leq(n-1)R$ for reachable $v$, and $0\leq\zeta\leq1$. On each arc $uv$ with $u$ reachable from $s$, impose
+\[
+ \begin{cases}
+ d_s(v)=d_s(u)+x_{uv}, &uv\in F_s,\\
+ d_s(v)+\zeta\leq d_s(u)+x_{uv}, &uv\notin F_s.
+ \end{cases}
+\]
+The original real solution supplies positive $\zeta$, taking the smallest nontight slack capped at one (or one if none). Maximizing $\zeta$ over this bounded rational linear program gives a positive optimum and a basic feasible solution of polynomial bit length, by standard linear-programming bit bounds \cite{schrijver}. The distance variables are actual shortest distances, since every path telescopes to length at least $d_s(v)$ and an all-tight path realizes equality. Positive $\zeta$ preserves the entire set of tight arcs $F_s$, thus preserves all shortest paths of the originally feasible reweighting. This proves existence of a polynomial-bit rational certificate.
+
+To verify a rational candidate, compute all original and new shortest distances and check its aspect ratio. For each $s$, in the DAG of candidate-tight arcs compute the maximum original $G$-length of an all-tight path from $s$ to each reachable $t$. These are exactly the shortest paths in the candidate. Compare this maximum to $\alpha\dist_G(s,t)$. These computations and rational arithmetic are polynomial-time and account for every tie. Thus the decision problem belongs to NP.
+
+\subsection{Polynomial inapproximability}
+Let $S=v+m$ for the SAT instance. Then $n\leq C S L^2$ for an absolute constant $C$. Fix $0<\epsilon<1/2$, put $\gamma=1/2-\epsilon$, and choose integer $r>\gamma/(2\epsilon)$. Take $L=\max(2,S^r)$, so the reduction remains polynomial. By \eqref{eq:gap},
+\[
+ \frac{K/2+2}{L+2}=\frac{L^2+2L+3}{2(L+2)}\geq \frac L2,
+ \qquad
+ \frac{n^\gamma}{L}\leq C^\gamma S^{\gamma-2\epsilon r}\longrightarrow0.
+\]
+Any $O(n^\gamma)$ approximation would eventually output an aspect ratio strictly below $K/2+2$ in the satisfiable case, whereas every feasible ratio is strictly larger in the unsatisfiable case. Testing this rational threshold would decide SAT in polynomial time for sufficiently large $S$; the finitely many smaller sizes can be handled by exhaustive search. This proves Theorem~\ref{thm:main}, irrespective of nonattainment of the infimum. We use the ordinary bit model with output rational weights; an approximation algorithm must output a valid reweighting (or a feasible numerical upper bound).
+
+\section{Bicriteria extension}
+To arrange linearity of the clause family, take an ordinary three-distinct-variable SAT instance. Replace each occurrence by a fresh variable copy with the same sign. For an original variable with $k\geq2$ copies, add cyclic implication clauses $\neg x_j\vee x_{j+1}$, with indices cyclic. If $k=2$, add one dummy copy first to ensure cycle length three. For $k=1$ no implications are required. Each cycle forces all its copies equal, since any true copy forces all true. The resulting formula is equisatisfiable and has size linear in the original occurrence count.
+
+The transformed original clauses are pairwise disjoint. Implications for different original variables are disjoint, and any two distinct implications in one simple cycle of length at least three meet in at most one variable. A transformed original clause intersects an implication in at most one variable because the original clause contains distinct original variables while the implication uses copies of just one. Thus the resulting formula is linear and every clause has two or three distinct variables. This is a direct use of the classical cyclic copy constraints, not an external claim about hardness of a more restrictive uniform linear class.
+
+Apply the construction with $b=\beta(n)$, computed after graph order $n$ is known. The created weights have polynomial bit length because $\beta(n)$ does and the graph construction has polynomial size. For linear formulas, the sufficiency proof gives exact preservers, while necessity \eqref{eq:lowers} holds even for $b$-preservers. Thus the same infimum gap holds for every $1\leq a\leq b$ simultaneously. The approximation argument of the previous subsection goes through unchanged: even a $b$-valid output within the specified factor of the exact optimum $A_1(G)$ would distinguish SAT from UNSAT. This proves Theorem~\ref{thm:bi}.
+
+\section{Contrast with retaining all original ties}
+The weak one-sided path inclusion in Definition 1.2 is essential. For the alternate requirement of retaining every original shortest path, there is an elementary LP: enforce equality of each source's distance potentials on all originally tight arcs, with weak inequalities on the remaining arcs, and normalize weights to be at least one while minimizing a common upper bound. The all-tight original paths attain the potential, and all paths are at least that long. If newly tied paths must be forbidden as well, impose strict inequalities on the originally nontight arcs. The closure LP gives the infimum, because interpolation with a small positive fraction of the normalized original weights and distances makes all nontight inequalities strict, with arbitrarily small change in the objective. An exact threshold test uses the same positive-margin LP as above. This contrast explains why allowing original ties to be selectively discarded differs from a conventional inverse-shortest-path linear program.
+
+\paragraph{Scope and disclosure.}
+The results concern the literal same-edge, weak one-sided model of \cite{bbw}. The inapproximability does not exclude every larger $n$-dependent approximation guarantee. It neither concerns two-sided approximate path preservation nor contradicts the existing universal $O(n)$ aspect-ratio upper bound for DAGs. The integer-weight extremal question is distinct, including the more recent results in \cite{integer}. The author used AI assistance for discovery, auditing, and manuscript preparation. Independent internal mathematical audits and finite supplementary checks are not external peer review or formal proof verification.
+
+\begin{thebibliography}{9}
+\bibitem{bbw}
+A. Bernstein, G. Bodwin and N. Wein,
+\emph{Are there graphs whose shortest path structure requires large edge weights?}
+ITCS 2024, LIPIcs 287, article 12.
+\href{https://doi.org/10.4230/LIPIcs.ITCS.2024.12}{DOI:10.4230/LIPIcs.ITCS.2024.12};
+\href{https://arxiv.org/abs/2308.13054v4}{arXiv:2308.13054v4} (27 June 2025), Definitions 1.2 and 1.6 and Open Question 4.
+\bibitem{gj}
+M. R. Garey and D. S. Johnson,
+\emph{Computers and Intractability: A Guide to the Theory of NP-Completeness.}
+W. H. Freeman, 1979.
+\bibitem{schrijver}
+A. Schrijver, \emph{Theory of Linear and Integer Programming.}
+Wiley, 1986.
+\bibitem{integer}
+M. Y. Wang and N. Wein,
+\emph{Exponential Lower Bounds for Integer-Weighted Shortest-Paths Preservers of DAGs},
+\href{https://arxiv.org/abs/2609.12211}{arXiv:2609.12211} (2026).
+\end{thebibliography}
+\end{document}

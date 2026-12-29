@@ -15,7 +15,7 @@ packages=(
 'plausible 264309b5c0c10e569025a53ab6440a45c03133e4'
 'proofwidgets 82d457fb3bdd9efadbae06608ff337d689efdddf'
 )
-obj="$(mktemp -d "${TMPDIR:-/tmp}/nagelgram-build.XXXXXX")"
+obj="$(mktemp -d "${TMPDIR:-/tmp}/nagelscale-build.XXXXXX")"
 lp="$obj"
 for spec in "${packages[@]}"; do
  read -r name expected <<<"$spec"
@@ -26,9 +26,11 @@ for spec in "${packages[@]}"; do
  [[ -d "$lib" ]] && lp="$lp:$lib"
 done
 export LEAN_PATH="$lp"
-cp "$here/Full.lean" "$here/Check.lean" "$obj/"
+cp "$here/Full.lean" "$here/Check.lean" "$here/Scale.lean" "$here/ScaleCheck.lean" "$obj/"
 cd "$obj"
 "$lean_bin" -j1 --root="$obj" -o Full.olean Full.lean 2>&1 | tee Full.log
 echo EXIT0 Full
 "$lean_bin" -j1 --root="$obj" Check.lean 2>&1 | tee Check.log
+ "$lean_bin" -j1 --root="$obj" -o Scale.olean Scale.lean 2>&1 | tee Scale.log
+ "$lean_bin" -j1 --root="$obj" ScaleCheck.lean 2>&1 | tee ScaleCheck.log
 echo "PASS proof module and standalone importer; logs and objects $obj"
