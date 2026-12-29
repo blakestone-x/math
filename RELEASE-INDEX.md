@@ -527,6 +527,12 @@
 
 
 
+**[All-dimensional exact logarithmic Cramér–Wold stability criterion](Analysis/Cholaquidis-AllDimensions-CramerWold-Exact-Remez-Iff-20261229/README.md)** · For unrestricted compactly supported probability laws in every dimension, determining angular-gap directions yield logarithmic inverse W1 stability iff homogeneous Remez constant finite. Statistical necessity for every supported known design. A degree-uniform weighted polynomial L1 gradient bound and differential-symbol projection yield a stronger all-d result beyond planar factorization. [Five-page proof](Analysis/Cholaquidis-AllDimensions-CramerWold-Exact-Remez-Iff-20261229/manuscript.pdf), dual hard audits; full Sobolev s+1 sharp exponent only planar companion.
+
+**[Four-point max-norm: actual Lean geometric reduction and cyclic row seam](Geometry/Natalchenko-Sagdeev-FourPoint-MaxNorm-ThreeColors-20261229/Lean/README.md)** · 9 modules, 37 theorems and 74 standard-only axiom reports; literal all-six-distance degenerate reduction to 1D reflection-polychromatic hypothesis (AP unconditional), cyclic reflection/normalization and large odd row shifted seam. Independent fresh pinned replay. Nondegenerate triangle/source and rest of global cyclic/computational certificate remain prose/computation.
+
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 ## December 28 — Monotone-circuit equivalence, heterogeneous random geometry and temporal trees

@@ -27,3 +27,5 @@ SHA256 of verify.cpp: e7281b3b463f478c08aca8fa7452f90cc5e7568223019aa80d42dcc36e
 SHA256 of exact replay output: 90616989303149eb2a616bb4d5463481e814b5001a8325ab2146adc46c97b62f
 
 Standalone manuscript and TeX source included. Full proof packet preserves the prior credit, cyclic lemma, and real lift.
+
+**Lean supplement:** [Literal geometric reduction and odd-row seam construction](Lean/README.md) are kernel checked; the full 1.65M finite C++ verification and remaining source cases are not formalized.
