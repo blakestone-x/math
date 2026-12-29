@@ -1,0 +1,337 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=0.85in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\fvn}{\operatorname{fvn}}
+\newcommand{\fcn}{\operatorname{fcn}}
+\title{Temporal spanning trees near temporal and static acyclicity}
+\author{Blake Stone\\ AI-assisted research manuscript}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Komusiewicz, Majumdar, Morawietz and Sommer ask whether Temporal
+Spanning Tree is fixed-parameter tractable with respect to the sum
+of the static feedback vertex number and the temporal feedback
+connection number. We answer this question affirmatively in both
+the strict and non-strict settings. The algorithm is deterministic
+and does not require either feedback set as input. First, a
+fractional temporal-cycle transversal and a weighted forest
+rounding construct an acyclic-deletion modulator of size at most
+$18\fvn\cdot\fcn$. Second, a guessed pivot and a small skeleton
+reduce the remaining problem to binary constraints over a domain
+of bounded size; uniqueness of local pivot bi-paths ensures that
+these constraints describe an actual spanning tree. The resulting
+running time is $\max(2,1+\fvn\fcn)^{O(\fvn\fcn+\fvn+1)}
+\operatorname{poly}(|I|)$.
+\end{abstract}
+
+\section{Problem and statement}
+A temporal graph $\mathcal G=(G,\lambda)$ consists of a finite
+undirected simple footprint $G=(V,E)$ and a nonempty finite set
+of integer contact times $\lambda(e)$ on each edge. A temporal path
+uses distinct vertices and increasing (strict) or nondecreasing
+(non-strict) contact times. Temporal cycles have at least three
+edges. A temporal spanning tree is a temporally connected subgraph
+whose footprint is a spanning tree; keeping all available
+contacts on each selected edge is harmless. Let $p=\fvn(G)$ be
+the minimum number of vertices whose deletion makes $G$ a forest.
+Let $k=\fcn(\mathcal G)$ be the minimum number of \emph{footprint
+edges} whose deletion destroys all temporal cycles, in the same
+strict or non-strict sense used for connectivity. The number of
+explicit contacts is $M=\sum_{e\in E}|\lambda(e)|$.
+
+The source \cite[Sec.~6]{source} asks about the combined
+parameter $p+k$. It establishes W[2]-hardness for static
+feedback-vertex-like parameters alone, NP-hardness for
+$k\leq6$, and polynomial solvability for $k=0$
+\cite[Theorems 11,20 and Proposition 17]{source}. Our result
+addresses the remaining combined-parameter question.
+\begin{theorem}
+Temporal Spanning Tree, in either temporal convention, admits
+a deterministic constructive algorithm in time
+\[
+\max(2,1+pk)^{O(pk+p+1)}\operatorname{poly}(|I|).
+\]
+The algorithm needs neither a feedback vertex set nor a
+feedback connection set as input.
+\end{theorem}
+
+\section{Finding a small feedback connection set}
+\begin{lemma}
+In polynomial time one can obtain a feedback connection set
+$F\subseteq E$ of size at most $18pk$.
+\end{lemma}
+\begin{proof}
+Obtain a feedback vertex set $X$ of the footprint with
+$b=|X|\leq 2p$ by the classical polynomial two-approximation
+algorithm \cite{bafna}. If $b=0$, put $F=\varnothing$.
+Otherwise consider the rational linear program
+\[
+ \min\sum_{e\in E}x_e,\qquad
+ 0\leq x_e\leq1,\qquad \sum_{e\in C}x_e\geq1
+ \quad\text{for every temporal simple cycle $C$.}
+\]
+The optimum is at most $k$.
+
+Temporal feedback sets were studied in detail by Haag et al.\ \cite{haag}; our modulator is an approximation whose factor depends on $p$, not an exact algorithm or a constant-factor approximation in general.
+
+Here is a polynomial separation oracle. After checking the box
+constraints, the $x_e$ are nonnegative. For each starting vertex
+$s$ and first directed contact $(s,v,t)$, compute a shortest
+nonbacktracking temporal closed walk using states $(u,v,t)$.
+The initial state has cost $x_{sv}$, and a transition to $(v,w,t')$
+is legal when $w\neq u$, $vw$ is active at $t'$, and $t'>t$
+(strict) or $t'\geq t$ (non-strict); its cost is $x_{vw}$.
+Terminate at a state with current vertex $s$. There are at
+most $2M$ states and polynomially many transitions. Ordinary
+nonnegative shortest paths suffice, also in the presence of
+zero-cost transitions. A returned closed walk contains a
+contiguous simple temporal cycle: take the first repeated
+vertex, whose enclosed segment has length at least three
+because immediate reversals and loops are forbidden. Its
+cost is no greater than the walk cost. Conversely every simple
+temporal cycle is among the legal closed walks. Thus the
+oracle returns an actual violated cycle inequality whenever
+one exists. Standard rational linear optimization by separation
+\cite{gls} gives an optimal solution in polynomial time; all
+inequality coefficients are zero or one, and the feasible
+region is contained in the unit box.
+
+Every simple cycle meets $X$ and splits into at most $2b$
+individual $X$-incident edges and at most $b$ maximal paths
+in the forest $G-X$. Some piece consequently has weight at
+least $1/(3b)$. Include every $X$-incident edge of at least this
+weight in $F$.
+
+For the remaining edges, root every tree of $G-X$ and let
+$d(v)$ be the sum of $x_e$ along its root path. Put
+$\delta=1/(6b)$. For an offset $\alpha\in[0,\delta)$, include
+the parent--child edge $uv$ if
+$[d(u),d(v))$ contains a number $\alpha+j\delta$, $j\in\mathbb Z$.
+A uniformly random offset includes this edge with probability
+at most $x_{uv}/\delta$. Hence some offset selects at most
+$6b\sum_e x_e$ forest edges; one can find it deterministically by
+examining the intervals between residues $d(v)\bmod\delta$,
+where the selected edge set is constant. Exact rational
+arithmetic suffices.
+
+Any forest path of weight at least $2\delta$ has an
+ancestor--descendant leg of weight at least $\delta$. Along
+that leg the half-open intervals partition a distance interval
+of length at least $\delta$, which necessarily contains a
+grid point for every offset. Thus every heavy path is hit.
+Every temporal cycle had a heavy piece, so $F$ meets them all.
+The size bound is
+\[
+ |F|\leq9b\sum_e x_e\leq9bk\leq18pk.\qedhere
+\]
+\end{proof}
+
+\section{Unique local paths}
+Fix a time $t$. In a temporally acyclic graph $H$, a static
+path from $w$ to $r$ is called compatible if it supports
+inward travel reaching $r$ before $t$ and reverse outward
+travel starting at least at $t$, in the strict setting.
+For the non-strict setting the inward bound is at most $t$.
+The empty path at $r$ is compatible.
+
+\begin{lemma}
+For fixed $r,w,t$, the compatible static path, if any, is
+unique and can be found in polynomial time. Every suffix
+toward $r$ is the corresponding unique compatible path.
+\end{lemma}
+\begin{proof}
+Uniqueness is the source's pivot-bi-path argument
+\cite[Lemmas 18--19]{source}. For completeness, two distinct
+paths starting at $w$ diverge after their common initial
+segment. Their divergent subpaths to the first subsequent
+meeting along one path can be chosen internally disjoint.
+Traverse the first inward subpath, then the reverse of the
+second outward subpath. Inward contacts occur before $t$
+(at most $t$ non-strict) and outward contacts at least at $t$.
+This produces a temporal simple cycle of length at least
+three, a contradiction. Suffixes inherit the time bounds
+and uniqueness.
+
+We can compute paths by outward search from $r$. A state
+stores the previous and current vertices and two contact
+times $a,c$ for inward and outward travel. In strict mode
+initialize $a=t,c=t-1$, and when extending to a neighbor
+different from the previous vertex choose labels $a'<a$ and
+$c'>c$ on that edge. In non-strict mode initialize $a=c=t$,
+and use $a'\leq a,c'\geq c$. Search this polynomial state
+graph. Every reached sequence is a nonbacktracking temporal
+outward walk, hence has no repeated underlying vertex:
+its first repetition would enclose a temporal simple cycle
+of length at least three. Conversely every compatible path
+is represented. Write $P_r(w)$ for the recovered unique
+path toward $r$ and $p_r(w)$ for the next vertex on that path,
+when $w\ne r$. Suffix uniqueness implies iteration of $p_r$
+reaches $r$ with strictly decreasing path length.
+\end{proof}
+
+\section{Pivot and component skeleton}
+Reject a disconnected footprint for $|V|>1$; a one-vertex
+instance is trivial. By the characterization of
+Casteigts, Corsini and Morawietz \cite{pivot}, recalled in \cite[Lemma 10]{source},
+a temporally connected tree has a pivot contact, or (in the
+strict setting) a pivot vertex. We enumerate all actual pivot
+contacts and, for strict connectivity, all vertex--time
+pairs. Contact times may be compressed to consecutive
+integer ranks; a strict pivot vertex in a gap is equivalent
+to the next contact rank. There are polynomially many
+candidates.
+
+For a vertex pivot $r_0$ at time $t$, let $F'=F$.
+For a contact pivot $e_0=u_0v_0$ at time $t$, let
+$F'=F\cup\{e_0\}$. Put $H=\mathcal G-F'$, still acyclic.
+Guess the subset $E_0\subseteq F'$ used by the desired tree,
+forcing $e_0\in E_0$ for a contact pivot. Guess orientations
+of the selected edges toward the pivot (excluding $e_0$
+itself in the contact case).
+
+Deleting $E_0$ from a hypothetical tree leaves a forest.
+Its component roots are $r_0$ and all child endpoints of
+selected oriented edges, or $u_0,v_0$ and those endpoints
+in the contact case. They must be distinct. Denote this set
+of actual vertices by $R$ and use them as component labels;
+$q=|R|\leq |F'|+1$. Each root is forced to have its own label.
+For every oriented selected edge $ra$ (tail $r$ is a root),
+guess the component label of its parent endpoint $a$,
+consistent at repeated vertices and at roots. These guesses
+must yield a contracted rooted tree on the labels, or two
+rooted trees joined by the pivot edge in the contact case.
+Reject invalid skeletons, including self-component edges.
+
+Compute $P_r(w)$ in $H$ for each $r\in R$ using the preceding
+lemma. For each selected edge $ra$ whose parent label is
+$r'$, require that $P_{r'}(a)$ exists. The skeleton now
+determines a static tail $Q_r$ from each component root to
+the appropriate pivot root: first the selected edge $ra$,
+then $P_{r'}(a)$, then $Q_{r'}$. The tail at a pivot root is
+empty. If a real vertex repeats in a tail, reject the guess.
+No contact times on the selected feedback edges have been
+guessed.
+
+\section{A finite-domain constraint system}
+For every vertex $w$ and proposed label $r\in R$, allow
+that label only if $P_r(w)$ exists, and the concatenation
+\[
+ P_r(w)\ \cdot\ Q_r
+\]
+is a simple path supporting both temporal directions with
+the exact pivot bounds. For a strict vertex pivot these
+are inward arrival before $t$ and outward departure at
+least $t$. For a contact pivot they are inward arrival
+before $t$ and outward departure after $t$ in strict mode,
+and arrival at most $t$, departure at least $t$ non-strict.
+Empty paths are allowed. A fixed static path can be tested
+by greedily selecting earliest legal contacts in each
+direction: any feasible contact sequence is componentwise
+no earlier than the greedy sequence, by induction.
+Intersect unary domains with all previously forced labels.
+
+Require for every nonroot vertex assigned label $r$ that
+its next vertex $p_r(w)$ also have label $r$. Each such
+condition is a binary implication on the edge
+$wp_r(w)$ of the footprint. Collect the implications on
+each edge as a binary compatibility table. We have a
+finite-domain binary constraint satisfaction problem on a
+subgraph of $G$, with $q$ labels. Guess the labels assigned
+to $X$ (at most $q^{2p}$ choices), check their mutual
+constraints, and remove incompatible labels at their
+neighbors. The remainder $G-X$ is a forest; ordinary
+bottom-up tree dynamic programming checks existence of
+compatible labels in time polynomial in $n$ and $q$.
+A successful run yields an assignment by trace back.
+
+\begin{proof}[Correctness of the algorithm]
+For soundness, every class of label $r$ contains root $r$.
+For each $w$ in that class, closure and suffix uniqueness
+ensure all of $P_r(w)$ lies in the class. Select the parent
+edge $wp_r(w)$ for every nonroot. These edges form a tree
+on the class: they reach $r$ by decreasing path length and
+give exactly one distinct edge per nonroot. The classes
+are disjoint. Adding the guessed $E_0$ joins them according
+to the skeleton, so gives a spanning tree, and each
+vertex's unique route to its pivot-side root is exactly
+the concatenation tested above. All selected footprint
+edges retain their original contacts. Two vertices on the
+same side can communicate by inward and outward travel via
+the root; on opposite sides of a pivot contact, take that
+contact at time $t$ in between. The tested time bounds
+ensure that these concatenations are temporal walks,
+and loop deletion gives temporal paths. Hence the
+constructed tree is temporally connected.
+
+For completeness, let a desired temporal spanning tree
+exist and choose a pivot guaranteed by the characterization.
+Its actual $E_0$, orientations and component labels occur
+among the guesses. For each vertex $w$ in a component
+rooted at $r$, the prefix of its tree route from $w$ to $r$
+uses only edges of $H$. The inward and outward pivot
+witnesses show this prefix is compatible at global time
+$t$, even for the stricter pivot-contact bounds. By
+uniqueness it is $P_r(w)$. Thus actual tails are exactly
+the computed $Q_r$, every unary test succeeds, and the
+actual labels satisfy every parent implication. The forest
+CSP therefore finds a feasible assignment.
+
+Finally $|F'|\leq18pk+1$. The subset/orientation guesses
+cost at most $3^{|F'|}$, the endpoint-label guesses at most
+$q^{|F'|}$, and assignment on $X$ costs at most $q^{2p}$.
+All other work is polynomial in the explicit input.
+Together these give the claimed fixed-parameter bound.
+\end{proof}
+
+\section{Scope}
+The algorithm applies to the original contact-list model,
+both temporal conventions, and constructs a solution when
+one exists. When a feedback connection modulator is
+already supplied, the finite-domain constraint step also
+works with any supplied bounded-width tree decomposition
+of the footprint. We do not claim that such a modulator
+can be computed in fixed-parameter time for treewidth
+alone. The fractional construction above specifically
+uses a small static feedback vertex set. The result
+does not resolve the neighboring questions in \cite[Sec.~6]{source}
+on restless paths or temporal exploration.
+
+This manuscript was developed with substantial AI assistance.
+Its mathematical arguments have undergone internal checks;
+historical priority and external expert review remain open.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{source}
+C.~Komusiewicz, D.~Majumdar, N.~Morawietz and F.~Sommer,
+\emph{Restless paths, spanning trees, and exploration in nearly
+temporally acyclic graphs}, arXiv:2612.39701v1 (2026),
+\url{https://arxiv.org/abs/2612.39701}.
+
+\bibitem{pivot}
+A.~Casteigts, T.~Corsini and N.~Morawietz,
+\emph{In search of the lost tree: Hardness and relaxation of spanning trees in temporal graphs},
+arXiv:2312.06260 (2026), \url{https://arxiv.org/abs/2312.06260}.
+
+\bibitem{haag}
+R.~Haag, H.~Molter, R.~Niedermeier and M.~Renken,
+Feedback edge sets in temporal graphs,
+\emph{Discrete Appl. Math.} 307 (2022), 65--78,
+\href{https://doi.org/10.1016/j.dam.2021.09.029}{doi:10.1016/j.dam.2021.09.029}.
+
+\bibitem{bafna}
+V.~Bafna, P.~Berman and T.~Fujito,
+A 2-approximation algorithm for the undirected feedback vertex
+set problem, \emph{SIAM J. Discrete Math.} 12 (1999), 289--297,
+\href{https://doi.org/10.1137/S0895480196305124}{doi:10.1137/S0895480196305124}.
+
+\bibitem{gls}
+M.~Gr\"otschel, L.~Lov\'asz and A.~Schrijver,
+\emph{Geometric Algorithms and Combinatorial Optimization},
+Springer, 1988.
+\end{thebibliography}
+\end{document}

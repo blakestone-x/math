@@ -121,6 +121,13 @@
 
 **[Boxes Class Cover: exact FPT in red-coordinate layers](Geometry/Herrera-Perez-Lantero-BoxesClassCover-RedCoordinateLayers-FPT-20261229/README.md)** · Deterministic 2^{O(c²)} poly(n) optimum for c=min occupied red x/y levels, independent of k; all-dimensional product parameter and exact rational box reconstruction. Answers one structural parameter of Herrera–Pérez-Lantero's §4 question; two cold audits. No unrestricted approximation claim.
 
+
+**[Temporal spanning tree is FPT near temporal and static acyclicity](Graph-Algorithms/Komusiewicz-Majumdar-Morawietz-Sommer-TemporalSpanningTree-Combined-FPT-20261229/README.md)** · Full source §6 Q2, both strict/non-strict, constructive max(2,1+pk)^{O(pk+p+1)} poly(input); no supplied modulator. New fractional cycle-transversal rounding ≤18pk and pivot-skeleton CSP. Three cold audits; prior pivot theorem and classical optimization credited.
+
+**[Microscopic compound-Poisson and Palm limits for mixing torus walks](Probability/Gnewuch-Ullrich-Weiss-Wnuk-TorusWalk-Microscopic-Palm-Limits-20261229/README.md)** · Full microscopic marked time-space process, exact return clusters, arbitrary initial atom, typical Palm size-biased atom, all-order moments and empirical L². Two cold audits per component; source-specific strengthening, no a.s. all-order claim.
+
+**[Sharp finite-time identification of Gaussian radial heat-source distance measures](Mathematical-Physics/Jin-Zhou-GaussianHeatSources-SharpFiniteTimeSamples-20261229/README.md)** · Exact finite forced-temperature count 2N+1 against arbitrary positive competitor, 2N both sparse, sharp at every time pattern. Source spatial thresholds transfer; classical total positivity credited; no physical sensing claim.
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.

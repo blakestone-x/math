@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Sharp finite-time identification of Gaussian radial heat-source distance measures}
+\author{Blake Stone\\AI-assisted research manuscript}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the radial heat-source inverse problem of Jin and Zhou (2026), we give a sharp finite replacement for continuous-time observations when the known source profile is Gaussian. At a single spatial point, any $2N+1$ distinct positive times determine the weighted radius distribution of a positive mixture with at most $N$ atoms among arbitrary finite nonnegative competitors. If both distributions have at most $N$ atoms, exactly $2N$ samples suffice. Both counts are worst-case sharp for every prescribed collection of sampling times. The observations are the forced temperatures, not derivatives in time. Taking consecutive differences of the sampled temperatures produces an integrated exponential kernel; strict total positivity with confluent columns gives both a recovery certificate and sharp alternating-sign ambiguity examples. The spatial measurement theorems of Jin--Zhou consequently transfer to finite temporal samples in this model. We credit classical Chebyshev moment-space theory and total positivity, and make no claim about stability with measurement noise or globally minimal joint space-time sampling.
+\end{abstract}
+
+\section{Gaussian profile and temporal observations}
+Fix dimension $d\ge1$, sensor $b\in\mathbb R^d$, and known width $\tau>0$. The source is a Gaussian convolution $\rho_\tau*\mu$ with a finite nonnegative measure $\mu$, where
+\[
+ \rho_\tau(x)=(4\pi\tau)^{-d/2}e^{-|x|^2/(4\tau)}.
+\]
+As in Jin and Zhou \cite{jinzhou}, consider the zero-initial-data heat equation
+\[
+ \partial_t u-\Delta u=\rho_\tau*\mu,\qquad u(\cdot,0)=0.
+\]
+With $\nu$ the pushforward of $\mu$ by $x\mapsto|x-b|^2$, the Gaussian semigroup identity and Duhamel's formula give
+\begin{equation}
+ u(b,t)=\int_{[0,\infty)}K_t(x)\,d\nu(x),\qquad
+ K_t(x)=\int_0^t (4\pi(\tau+s))^{-d/2}
+       \exp\!\left(-\frac{x}{4(\tau+s)}\right)ds.
+ \label{eq:obs}
+\end{equation}
+These observations are finite for every finite $\nu$, since $\tau>0$ and the Gaussian kernel is bounded on each time interval.
+
+\begin{theorem}\label{th:main}
+Fix $N\ge1$ and arbitrary distinct observation times $0<t_1<\cdots<t_m$.
+\begin{enumerate}
+ \item If an unknown finite nonnegative measure $\nu$ has at most $N$ atoms, then $m\ge 2N+1$ observations \eqref{eq:obs} uniquely identify it among all finite nonnegative competitors, including non-atomic ones. For every choice of $2N$ times there exist distinct nonnegative atomic measures with equal observations, one with $N$ atoms and the other with $N+1$ atoms.
+ \item If both the unknown measure and the competing measure have at most $N$ atoms, then $m\ge2N$ observations suffice. For every choice of $2N-1$ times, two distinct nonnegative $N$-atom measures have equal observations.
+\end{enumerate}
+In both lower bounds the supports can be disjoint and strictly positive. Smaller sample counts inherit ambiguities by extension of their sampling times to the stated critical counts. Every atomic example can be realized by Gaussian translates in $\mathbb R^d$ for every $d\ge1$.
+\end{theorem}
+
+We use a classical moment-system mechanism; the forced-temperature kernel and its arbitrary-time threshold are the focus. In particular the source's continuous-time identification result is not replaced by an assumption about observing $\partial_tu$.
+
+\section{A strictly totally positive increment kernel}
+Set $t_0=0$ and form the consecutive differences of the observed temperatures. Their test functions are
+\begin{equation}
+ g_i(x)=K_{t_i}(x)-K_{t_{i-1}}(x)
+       =\int_{t_{i-1}}^{t_i}a(s)e^{\lambda(s)x}\,ds,\qquad
+ a(s)=(4\pi(\tau+s))^{-d/2},\quad
+ \lambda(s)=-\frac{1}{4(\tau+s)}.
+ \label{eq:increments}
+\end{equation}
+The function $a$ is positive and $\lambda$ is strictly increasing. Equality of sampled temperatures is equivalent to equality of all the increment integrals. Each $g_i$ is entire and bounded on $[0,\infty)$; derivatives can be taken under the integral by local uniform domination.
+
+\begin{lemma}[Confluent determinant positivity]\label{lem:tp}
+Choose $k$ rows $i_1<\cdots<i_k$. Let $x_1<\cdots<x_\ell$ be any real nodes and $m_1,\ldots,m_\ell$ positive integers with sum $k$. The $k$-by-$k$ matrix whose columns, in order, are
+\[
+ \bigl(g_{i_r}(x_j)\bigr)_r,\ 
+ \bigl(g_{i_r}'(x_j)\bigr)_r,\ \ldots,\
+ \bigl(g_{i_r}^{(m_j-1)}(x_j)\bigr)_r
+ \quad (j=1,\ldots,\ell)
+\]
+has strictly positive determinant.
+\end{lemma}
+\begin{proof}
+First consider the exponential functions $e^{\lambda_r x}$ with distinct ordered exponents $\lambda_1<\cdots<\lambda_k$. Every nonzero linear combination has at most $k-1$ real zeros counted with multiplicity. This is the standard exponential extended Chebyshev property: multiply the combination by $e^{-\lambda_1x}$, differentiate, and apply Rolle's theorem with multiplicities and induction. If the derivative is identically zero, the reduced combination is constant; it has no zeros unless the original combination is identically zero, which requires all coefficients zero by distinctness of exponents. Otherwise the derivative is a nonzero combination of at most $k-1$ distinct exponentials and has at most $k-2$ zeros. This excludes $k$ prescribed zeros with multiplicities.
+
+The ordinary evaluation determinant is nonzero by this zero-count property. Its sign is constant on the connected region of strictly ordered real nodes. To determine the sign, set the $k$ nodes to $x_0+\epsilon y_j$ with fixed $y_1<\cdots<y_k$ and $\epsilon\downarrow0$. The leading term of its Taylor determinant is
+\[
+ \epsilon^{k(k-1)/2}
+ \det\!\left[\frac{e^{\lambda_r x_0}\lambda_r^a}{a!}\right]_
+      {\substack{r=1,\ldots,k\\a=0,\ldots,k-1}}
+ \det\!\left[y_j^a\right]_
+      {\substack{a=0,\ldots,k-1\\j=1,\ldots,k}},
+\]
+strictly positive since both Vandermonde determinants are positive. Thus the exponential evaluation determinant is positive everywhere on that region. For repeated nodes, take a limit of distinct ordered nodes within each cluster, divide by their positive within-cluster Vandermonde products, and multiply by the positive factorial factors. Taylor expansion within each cluster gives precisely the confluent derivative-column determinant. It is nonnegative by the limit, and nonzero by the same zero-count argument with multiplicities. Hence it is strictly positive.
+
+For the functions \eqref{eq:increments}, multilinearity in rows and Fubini express each determinant in the lemma as an integral of the corresponding exponential confluent determinant with $\lambda_r=\lambda(s_r)$ and weight $\prod_{r=1}^k a(s_r)$. The integration variables range over the disjoint ordered intervals $(t_{i_r-1},t_{i_r})$. Their interior points satisfy $s_1<\cdots<s_k$, so the exponents are strictly ordered. The integrand is strictly positive throughout this product of intervals, whose measure is positive, and continuous and bounded on its closure. The determinant is therefore strictly positive.
+\end{proof}
+
+This is the classical composition principle for totally positive kernels, with confluent columns used to impose multiple zeros. It is important here that the increments correspond to disjoint ordered intervals; the raw integrals up to each time are not being treated as independent exponential samples.
+
+\section{Sufficiency against arbitrary nonnegative competitors}
+Suppose $\nu$ has precisely $n\le N$ distinct atoms at $z_1<\cdots<z_n$ with positive masses. If $n=0$, its first observation is zero, and because $g_1>0$ on the full half-line every nonnegative competitor with the same observation is the zero measure.
+
+For $n\ge1$, use the first $2n+1$ increment functions and write $g(x)=(g_1(x),\ldots,g_{2n+1}(x))^\top$. Define the determinant
+\begin{equation}
+ C(x)=\det\bigl[g(z_1),g'(z_1),\ldots,g(z_n),g'(z_n),g(x)\bigr].
+ \label{eq:certificate}
+\end{equation}
+It is a fixed real linear combination of the bounded functions $g_i(x)$, and it satisfies $C(z_j)=C'(z_j)=0$ for every $j$. For $x$ outside these nodes, sort the last column into its ordered node position; moving past a fixed node swaps two columns, so the sign does not change. By Lemma~\ref{lem:tp}, the sorted determinant is strictly positive. Hence
+\[
+ C(x)\ge0\quad(x\ge0),\qquad C(x)>0\quad
+       (x\notin\{z_1,\ldots,z_n\}).
+\]
+This includes $x=0$ if it is not a support node. Equality of the observed moments implies
+\[
+ \int C\,d\nu'=\int C\,d\nu=0
+\]
+for any finite nonnegative competing measure $\nu'$. It must therefore be supported on the original nodes. The first $n$ increment functions evaluated there give a nonsingular matrix, again by Lemma~\ref{lem:tp}, so the masses agree. This proves the first sufficiency assertion.
+
+Note that compact support of $\nu'$ was not assumed. The certificate is bounded and nonnegative and is strictly positive at every individual point outside the prescribed finite support.
+
+\section{Sufficiency for two sparse measures and sharp lower bounds}
+If both measures have at most $N$ atoms, their signed difference is supported on at most $2N$ distinct nodes. Given $2N$ equal observations, take the first $k$ increments, where $k$ is the number of distinct nodes in that difference. Lemma~\ref{lem:tp} gives an invertible $k$-by-$k$ evaluation matrix, so the signed difference is zero.
+
+For sharpness, let $m$ be any positive integer and choose arbitrary distinct strictly positive nodes $z_1<\cdots<z_{m+1}$. Form the $m$-by-$(m+1)$ matrix $A_{ij}=g_i(z_j)$. By Lemma~\ref{lem:tp} all its maximal minors are positive. The cofactor null vector
+\[
+ c_j=(-1)^j\det A^{(j)}
+\]
+where $A^{(j)}$ omits column $j$, has strictly alternating nonzero entries and satisfies $Ac=0$ by Laplace expansion along a duplicate row. Its positive and negative parts give two distinct nonnegative finite measures on disjoint sets of nodes, with equal increment integrals and therefore equal original temperature samples. At $m=2N$ these two measures have $N$ and $N+1$ atoms. At $m=2N-1$ they have $N$ atoms each. The argument works for every prescribed sequence of positive sampling times. For fewer samples augment the times to the relevant critical count and restrict the resulting equality. Finally every atom at $z_j$ can be realized by an actual Gaussian translate centered at $b+\sqrt{z_j}\,e_1$ in any dimension $d\ge1$, with its positive mass as strength. This proves all remaining assertions of Theorem~\ref{th:main}.
+
+\section{Spatial consequences, precedent and limitations}
+Jin and Zhou \cite{jinzhou}, Theorem 4.1, reduce equality on an open time interval to equality of weighted distance measures, for known radial Schwartz profiles with nonzero integral. Their geometric results, Theorems 2.1--2.5, then use these weighted distance measures and positivity of the source strengths.
+
+For the Gaussian profile and an original mixture with at most $N$ locations, at most $N$ distinct radii arise at any sensor. Theorem~\ref{th:main} gives the exact analytic-geometric reduction used by Jin--Zhou after only $2N+1$ arbitrary distinct positive times per sensor, even against an arbitrary finite positive competing mixture. Thus their universal $dN+1$ affine-general-position sensor guarantee for $d\ge2$, their two-sensor theorem in dimension one, and their $d+1$ clustered, adaptive and generic guarantees transfer under their original hypotheses. If competing configurations have at most $N$ locations as well, $2N$ times per sensor suffice. Their geometric ambiguity configurations have equal weighted distance measures and therefore agree at every time; their universal spatial sharpness result is not altered. All these spatial statements are credited to Jin--Zhou.
+
+The determinant and certificate in this paper use the classical machinery of total positivity \cite{karlin} and the moment theory of Chebyshev systems \cite{karlinstudden}. In particular, the alternating null-vector construction and the double-root nonnegative certificate are classical moment-space arguments. The source-specific result is the sharp threshold for arbitrary finite times of the \emph{forced} Gaussian heat-source observation, proved by the ordered integrated exponential kernel.
+
+The per-sensor temporal lower bound does not establish a globally sharp joint space-time sample count; the constructed ambiguity may not persist at several spatial sensors simultaneously. Prescribed support endpoints or independently known total source strength may change the temporal threshold. No claims are made about unknown Gaussian width, noisy numerical stability, other profiles or physical sensing implementations. Independent mathematical checks are internal; external review and priority assessment remain open.
+\begin{thebibliography}{9}
+\bibitem{jinzhou} B. Jin and Z. Zhou, \emph{On the Unique Identification of Finitely Many Radial Heat Sources}, arXiv:2611.30686v1 (2026), \url{https://arxiv.org/abs/2611.30686}.
+\bibitem{karlin} S. Karlin, \emph{Total Positivity}, Vol. I, Stanford University Press, 1968.
+\bibitem{karlinstudden} S. Karlin and W. J. Studden, \emph{Tchebycheff Systems: With Applications in Analysis and Statistics}, Interscience, 1966.
+\end{thebibliography}
+\end{document}
+
