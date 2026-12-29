@@ -1,0 +1,5 @@
+# Internal mathematical audit — December 29, 2026
+
+Two independent internal reviewers verified the primary fixed-spectrum reconstruction criterion, reflection multiplicities, complementary Hankel minor formula, forced rank zeros, coalescence non-cancellation for opposite-sign pairs, polynomial nonvanishing on ordered chambers, individual-coordinate degree and integer parity grid avoidance, transfer-time scaling and metric sign/non-Hermitian distinction. Both reported no unresolved logical gap in the stated scope. This is AI-assisted internal mathematical review, not independent external peer review.
+
+Source arXiv:2612.36223v1, Proposition I.5 and Theorem III.4, already provides fixed-spectrum necessity and sufficiency and reconstruction. The source also gives odd and non-square even examples and a fixed-spectrum counterexample. No claim for every fixed spectrum, new coupling formula, experimental quantum technology, or unqualified priority. The scoped contribution is all-balanced-word existence, generic signed Hankel profile, and bounded integer spectrum.
