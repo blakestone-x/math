@@ -7,3 +7,8 @@ Above dimension two the endpoint nearest-sample distance forces divergence. In d
 [Full proof](proof.md) · [Independent cold audits](audit.md)
 
 Classical Brownian bridge-mixture, empirical linearization, nearest-neighbor bounds and point-process/CLT factorization credited. Two independent cold audits passed; external priority and peer review remain provisional.
+
+
+## Standalone manuscript
+
+[Six-page PDF](manuscript.pdf) · [LaTeX](manuscript.tex). SHA-256 PDF `4f88a94f982ea559a341075d76518053a0477debe049ae74668033fda012c704`, TeX `8e881d0d2d014704e90b0ec6ccafbb8aafb448f18e57e531adabcf7c5d778554`.
