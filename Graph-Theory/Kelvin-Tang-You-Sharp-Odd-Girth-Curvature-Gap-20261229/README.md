@@ -5,3 +5,5 @@ For a self-centered bipartite graph of diameter D>=2 other than the D-cube, the 
 The proof uses a rational-step rigidity lemma along every diameter geodesic and the curvature-preserving double cover without pentagons. Tang–You's exact maximum and prior cube rigidity are credited. This is not an unrestricted graph classification.
 
 [PDF](manuscript.pdf) · [LaTeX](manuscript.tex) · [Verification](verification.md)
+
+**Companion:** [Weighted and nonreversible near-sharp rigidity](weighted-rigidity-companion/README.md), a separate result with holding probabilities and a weighted odd-girth-five equality obstruction.

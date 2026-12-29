@@ -1,0 +1,5 @@
+# Verification
+
+Two independent nonauthor analytic audits passed the local Kantorovich dual formula, isometric closed neighborhoods in the double cover, parity and antipodal geodesics, arbitrary nonreversible and holding rows, degree cutoff, transition TV and curvature error constants, exact support via Hall matching and source rigidity, and weighted pentagonal prism example. Second reviewer additionally enumerated 48 and 36 local integral Lipschitz assignments for the two prism edge orbits, both yielding 2/5. The 84 diagnostics were reviewer-executed; no independent executable replay is claimed in this packet, and the analytic proof establishes the result.
+
+Tang–You 2612.44821v1 (Dec 28) and earlier Kelvin unweighted review at 046ff743 explicitly credited, as are Münch–Wojciechowski, Cushing et al., Xia and Ding et al. weighted/unweighted related results. September 30–December 29, 2026 recent primary/registry searches, older literature and live canonical main changed paths found no exact matching weighted nonreversible stability theorem. Bounded screening only; no priority guarantee, external review or formal proof. Five-page PDF compiled and inspected.
