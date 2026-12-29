@@ -5,3 +5,6 @@ For every fixed ε>0 whose reciprocal is not an integer, real diagonal counterex
 [PDF](manuscript.pdf) · [LaTeX](manuscript.tex) · [Verification](VERIFICATION.md)
 
 **Status:** dual independent hard mathematical audits, provisional novelty and no external peer review.
+
+**Cross-lane overlap (reviewed Dec 29, 2026):** These two independently produced manuscripts prove equivalent fixed-offset fractional-phase laws and the same rational/irrational counterexample-dimension conclusions. Set s = √ε and U = s/(1+s); their phase functions satisfy g(t) = −G(t). After multiplying the Kelvin gap by d/ε, both asymptotic errors are O(d⁻²ᐟ³). The extra one-dimensional scalar blocks contribute factors x−1. Keep both proof packets and their credits; count this shared theorem once across the combined repository. Commit timestamps do not establish discovery priority.
+[Parallel Kelvin proof packet](../Kelvin-MSS-Scalar-Phase-Density-20261229/README.md).

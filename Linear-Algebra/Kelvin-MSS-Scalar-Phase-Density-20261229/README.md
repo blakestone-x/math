@@ -9,3 +9,6 @@ Explicit fixed-dimension-offset first-order phase gap for every fixed ε>0, ε�
 [Manuscript PDF](manuscript.pdf) · [LaTeX](manuscript.tex) · [verification](VERIFICATION.md) · [exact reproduction](check.js) · [output](check-output.txt).
 
 Run `node check.js`. Finite checks support, not establish, the mathematical argument.
+
+**Cross-lane overlap (reviewed Dec 29, 2026):** These two independently produced manuscripts prove equivalent fixed-offset fractional-phase laws and the same rational/irrational counterexample-dimension conclusions. Set s = √ε and U = s/(1+s); their phase functions satisfy g(t) = −G(t). After multiplying the Kelvin gap by d/ε, both asymptotic errors are O(d⁻²ᐟ³). The extra one-dimensional scalar blocks contribute factors x−1. Keep both proof packets and their credits; count this shared theorem once across the combined repository. Commit timestamps do not establish discovery priority.
+[Parallel proof packet](../Xu-Xu-MSS-Mixed-Characteristic-All-Nonreciprocal-Trace-Bounds-20261229/README.md).
