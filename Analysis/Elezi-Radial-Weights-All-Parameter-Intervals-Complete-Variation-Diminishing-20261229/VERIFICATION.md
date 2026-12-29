@@ -1,0 +1,7 @@
+# Audit and prior — 2026-12-29
+
+Two independent mathematical hard audits checked integrated determinants, joint orientation of distinct p/x, positive Vandermonde and confluent Wronskians, bounded interval mixed endpoint tests, exact included endpoint exponential-polynomial exclusion, fixed derivative sign analyticity by finite differences, strictness by zero propagation and endpoint finite-difference cancellation, augmented ECT and variation diminution. Left/right leading asymptotic orientation, singleton and whole-line cases, and touching-zero integrability boundary checked. This classifies all nonempty real parameter intervals in the positive smooth x>0 setting.
+
+Primary Elezi latest v2 §8 lines991–995 exact source question, special examples and ECT prior. Bernstein 1914 fixed derivative signs imply analytic; Pólya 1943 BAMS §§9/11 explicitly states this antecedent, credited (self-contained finite-difference proof not first). Classical Karlin/Pólya/Widder credited. Rolling90d and historical direct classification queries and WRS source checks provisionally clear, current primary data availability N/A/no supplementary research link. No external peer review. Six-page PDF compiled and rendered visually checked. Exact source/PDF hashes:
+35361349f5aaf9cf71d50969e44277d1c039fc954affe5a15ab27b888659d9d0  manuscript.tex
+fb5ca21750173f2852d5c3e1367f3523aa78d6b1c71f3df2bfdf90f337408e20  manuscript.pdf
