@@ -1,0 +1,5 @@
+# Pathwise prefix majorization for rectangular Wishart and Dyson matrix Brownian motions
+
+For real rectangular matrix Brownian motion with more rows than columns, initial weak majorization of singular values (all Ky Fan prefix sums ordered) yields a synchronous path coupling preserving every prefix inequality at all positive times, strict for distinct initial spectra. For real symmetric/Hermitian Dyson Brownian motion, the proper-prefix order is likewise preserved strictly for distinct ordered starts, with constant trace gap; closed-chamber starts are included. This extends Matsuda's coordinatewise noncentral Wishart monotonicity in a different order, not a square-matrix result, Loewner order, or statement about squared singular-value prefixes.
+
+[PDF](manuscript.pdf) · [LaTeX](manuscript.tex) · [Verification](VERIFICATION.md) · [Author exact checker](checker-results.txt) · [Independent checker](checker-independent-results.txt). Re-run node checker.js and node checker-independent.js; rebuild twice with pdflatex manuscript.tex.
