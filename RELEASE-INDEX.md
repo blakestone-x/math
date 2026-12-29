@@ -227,6 +227,9 @@
 
 **[Weighted hypercombs: sharp small-weight threshold and exact rounding formula](Combinatorics/Galvin-Sharpe-WeightedHypercomb-SharpSmallWeightThreshold-20261229/README.md)** · Answers the September aiXiv paper §9 limit uN*(u)→ζ≈0.18797019, matches its prior lower bound, and gives exact eventual floor of analytic fifth-gap root plus one, with first correction −1.783369565…u. Dual cold audits and independent exact symbolic checks, no all-length claim. [Paper](Combinatorics/Galvin-Sharpe-WeightedHypercomb-SharpSmallWeightThreshold-20261229/paper.pdf).
 
+
+**[Haar partial traces: universal arbitrary-spectrum weak approximation and attainable free laws](Quantum-Information/HaarPartialTrace-ArbitrarySpectrum-FreeConvolution-AttainableLaws-20261229/README.md)** · Bounded second moment only, arbitrary environment growth, exact variance-profile weak-limit criterion and sharp achievable laws at every aspect ratio M/d, including quantized jumps and escape of variance. Two cold audits; classical fixed M/free array prior credited. [Paper](Quantum-Information/HaarPartialTrace-ArbitrarySpectrum-FreeConvolution-AttainableLaws-20261229/manuscript.pdf).
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.

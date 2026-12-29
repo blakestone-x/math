@@ -1,0 +1,5 @@
+# Universal free-convolution approximation and exact attainable laws for Haar partial traces
+
+[Standalone proof](manuscript.pdf) · [LaTeX](manuscript.tex) · [Detailed derivation](proof.md)
+
+Uniform weak deterministic equivalent for arbitrary centered deterministic spectra with bounded normalized second moment, every changing environment dimension M. For M→∞ the exact necessary/sufficient limit-law criterion is vague convergence of the weighted variance profile. Classifies all achievable laws at every limit of M/d: arbitrary finite profile for zero aspect (even exact variance one with escaped mass), quantized jump intensity for finite positive aspect, only semicircle for infinite aspect. Classical fixed-M free compression and Bercovici–Wang triangular array equivalence credited; the new claim is uniform changing blocks/unbounded spectrum transfer and sharp dimension-constrained attainability. Two independent hard cold audits, direct priority, no arbitrary edge or new classical free law claim.
