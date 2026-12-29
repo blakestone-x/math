@@ -5,3 +5,5 @@ For every fixed finite field F_q and every fixed ε>0, uniformly random invertib
 [PDF manuscript](manuscript.pdf) · [LaTeX source](manuscript.tex)
 
 **Status:** internally audited mathematical proof, not external peer review or absolute priority determination.
+
+[Lean verification of the exact finite-field pivot-sequence probability](Lean-Fixed-Pivot-Certificate-Count/README.md). 20 declarations, 40 axiom reports in fresh separate module/importer (38 standard triplet, two propext-only); author also compiled actual theorem via stdin. Literal finite lower-triangular nonzero pivot block cardinality, Schur residual translation, full matrix block splitting, recursive prescribed successful pivot sequence, exact probability q^(−upperCount)(1−1/q)^n, nonzero determinant of successful matrices, and composition layer square bound are checked. The source Morse gradient-to-pivot connection, adaptive certificate union and asymptotic probability limit remain prose. No claim full Morse-height theorem Lean-formalized. Zero warnings/errors/admissions.
