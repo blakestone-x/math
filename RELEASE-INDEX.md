@@ -15,6 +15,13 @@
 - **[Exact finite-dimensional passive heat trace rank criterion](Analysis/Liu-Wu-Passive-Heat-Trace-Generic-Finite-Dimensional-Rank-20261229/README.md):** generic nonnegative reference for arbitrary finite 3D absorption and time-contrast spaces and admissible fixed nonnegative q*, source visibility exactly the full-rank method condition. [Lean finite evaluation selection](Analysis/Liu-Wu-Passive-Heat-Trace-Generic-Finite-Dimensional-Rank-20261229/Lean/EvaluationQuotient/README.md); source PDE trace and Runge prior, no global identifiability/noise claim.
 
 
+### New proof candidates for outside review (29 December, 07:10 CST)
+
+- **[Spatial ALOHA stationary escape](Probability/Chebunin-Foss-Turlikov-Spatial-ALOHA-Stationary-Escape-20261229/README.md):** vanishing departure radius, exact compact limit and strict-supercritical criterion under batch accessibility; Bernoulli exception; classical threshold prior.
+- **[Exact maximal-leverage rank-correlation section](Probability/Siburg-Chatterjee-Rank-Correlation-Exact-Zero-Volatility-Feedback-20261229/Maximal-Leverage-Support-Section/README.md):** full support and coefficient3 cusp in source missing a=0,b=1/8 slice; source equality laws prior.
+- **[Quantitative central-section ball rigidity](Geometry/Ryabogin-Tatarko-Yaskin-Zvavitch-Central-Section-Quantitative-Rigidity-20261229/README.md):** improved fixed-aspect exponent for all k and global k2 dimension-independent small-defect exponent4/11; source qualitative theorem prior.
+
+
 ### New proof candidates for outside review (29 December, 07:07 CST)
 
 - **[Direct weighted entropy contraction for variable ellipsoid kernels](Analysis/Andrieu-Power-All-Lp-Weighted-Poincare-Variable-Ellipsoid-20261229/Direct-Entropy-Contraction/README.md):** exact one-step entropy contraction and reversible MLSI under explicit assumptions, source divergence question. Source compact smoothing and classical entropy prior.

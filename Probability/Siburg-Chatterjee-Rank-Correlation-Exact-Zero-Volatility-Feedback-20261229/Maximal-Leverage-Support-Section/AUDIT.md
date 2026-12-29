@@ -1,0 +1,3 @@
+# Internal audit
+
+Two independent hard audits of 8,456-byte proof checked literal source conditional formulas, maximal slice magnitude half split, sign-tail Lipschitz functions and their copula realizability via paired conditional laws, compact convex support, each control regime and golden-ratio transition, exact cusp coefficient and attaining family. Both pass. Source Theorem3.1(d) top global face and global b max already solved, not claimed; source separated-half equality and zero-axis solution credited. Exact current source/historical 90d/24-month, own/Kelvin and live WRS gates clear scoped. Internal audit not peer review.
