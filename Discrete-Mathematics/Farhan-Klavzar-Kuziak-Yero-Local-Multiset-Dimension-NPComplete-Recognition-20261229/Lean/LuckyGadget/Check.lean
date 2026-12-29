@@ -1,0 +1,26 @@
+import Full
+#print axioms LuckyGadgetFormal.core_count
+#print axioms LuckyGadgetFormal.variable_count
+#print axioms LuckyGadgetFormal.common_count
+#print axioms LuckyGadgetFormal.private_count
+#print axioms LuckyGadgetFormal.hub_count
+#print axioms LuckyGadgetFormal.resolving_forces_pairs
+#print axioms LuckyGadgetFormal.coreSum_eq_deg
+#print axioms LuckyGadgetFormal.core_pair_mate
+#print axioms LuckyGadgetFormal.necessity_lucky
+#print axioms LuckyGadgetFormal.deg_bound
+#print axioms LuckyGadgetFormal.varSum_bound
+#print axioms LuckyGadgetFormal.baseSum_bound
+#print axioms LuckyGadgetFormal.pair_totals
+#print axioms LuckyGadgetFormal.all_count_bounds
+#print axioms LuckyGadgetFormal.core_edge_resolved
+#print axioms LuckyGadgetFormal.common_edge_resolved
+#print axioms LuckyGadgetFormal.priv_edge_resolved
+#print axioms LuckyGadgetFormal.sufficient_resolving
+#print axioms LuckyGadgetFormal.exact_resolving_iff
+#print axioms LuckyGadgetFormal.exact_lucky_sum
+#print axioms LuckyGadgetFormal.existence_equivalence
+#print axioms LuckyGadgetFormal.actual_vertex_count
+#print axioms LuckyGadgetFormal.actual_neighbor_sum
+#print axioms LuckyGadgetFormal.adj_irreflexive
+#print axioms LuckyGadgetFormal.adj_symmetric

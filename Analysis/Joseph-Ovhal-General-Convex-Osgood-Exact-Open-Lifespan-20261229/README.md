@@ -1,0 +1,5 @@
+# Exact open lifespan of deterministic tempered-data Osgood heat equations
+
+For nonnegative convex locally Lipschitz b with b(0)=0, divergent Osgood integral and b(u)/(u log u)→∞, exact maximal open nonnegative mild lifespan for every continuous nondecreasing radial tempered initial profile is a scalar passage-time liminf. Exact horizons for every fixed weight exp(a|x|^β), 1≤β≤2. Also exact worst-case supremum over all continuous nonnegative tempered data, with one smooth radial datum attaining every threshold simultaneously; universal global finite mild existence iff the β=2 criterion is infinite. No endpoint, stochastic positive-noise or general uniqueness claim. Earlier own explicit closed-lifespan examples and classical singular-data/bounded-data Osgood work credited; not a first generic counterexample.
+
+[Proof](manuscript.pdf) · [LaTeX](manuscript.tex). Both core and universal companion passed two independent mathematical audits; rolling 90-day/historical focused prior gate found no exact general lifespan formula. No whole-proof Lean or external peer review claimed.
