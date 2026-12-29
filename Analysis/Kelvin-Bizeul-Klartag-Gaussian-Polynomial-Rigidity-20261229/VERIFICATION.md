@@ -1,0 +1,3 @@
+# Verification
+
+Two independent nonauthor analytic audits reconstructed posterior covariance saturation and Gaussian splitting even for nonsmooth support, exact maximal Gaussian factor kernel, bounded-approximation/Fatou heat quotient, convolution injectivity, dual–primal transfer, compact optimum, oscillator comparison with correct multiplicities, and anisotropic transformation. No finite numerical tests claimed. Seven-page compiled twice clean and visually checked manuscript. Exact primary and current rolling 90-day/older/canonical source gates. No Lean formalization or external peer review. The degree-zero splitting and source approximation rate are expressly prior; higher-degree equality and asymptotic no-gap example are the scoped audited contributions.
