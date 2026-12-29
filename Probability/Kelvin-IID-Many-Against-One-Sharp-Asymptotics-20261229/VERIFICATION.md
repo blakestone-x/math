@@ -38,3 +38,11 @@ Critical positive gap, shrinking gap, and every fixed finite hierarchy depth pas
 Final root repeated the September 30–December 29, 2026 primary and registry search with growing-m endpoint, iterated-log, multiscale, hierarchical and near-average variants and older sources. Direct [Wu–Peng Prop. 2.1](https://hexagonmath.org/pdf/2611.01339v1) conditions and translates/rescales fixed-two-summand events to amplify coefficients; this important antecedent is credited. Bellec–Fritz and Zaytsev–Bellec finite-game multiscale work is not claimed as new. No exact matching growing-summand hierarchy was located; priority/proof acceptance remain provisional.
 
 Endpoint-Hierarchy.tex built twice with pdflatex, 10 pages visually verified, no unresolved refs/overfull warnings. PDF Git blob `00e2c90f92cf1b61fe4f523a15477c06389225b4`. Initial manuscript and checker unchanged.
+
+## Global shrinking-gap companion verification — 29 December 2026
+
+Independent internal analytic audits checked the all-Borel quantile inequality, uniform backward iteration, upper hierarchy, atom/tie/zero handling, bounded-prediction error, and necessary and sufficient cap criterion. Independent exact checks covered 800 atomful rational laws, 155,954 outcome checks, 783 all-high suffix identities and 11,590 terminal inequalities. Analytic proof is not extrapolated from those finite tests.
+
+Final rolling 90-day check (30 September–29 December 2026), older sources, and canonical main screened against the exact arbitrary-growing-sample scope. Direct primary references: [Bellec–Fritz](https://arxiv.org/abs/2412.15179), [Zaytsev–Bellec](https://arxiv.org/abs/2611.29223) and [Wu–Peng, 29 November](https://hexagonmath.org/pdf/2611.01339v1). The latter's fixed-two-summand conditioning/rescaling and ladder recursion (Proposition 2.1 and Lemma 3.1) are explicitly credited. No exact matching growing-m arbitrary shrinking-gap classification located in this bounded screen; no definitive priority claim.
+
+Global-Shrinking-Classification.tex compiled twice, seven pages inspected, final log free of overfull and warning messages. PDF Git blob `6199e3681a6b037f0440d8b7d895fd03596519fd`. Initial and endpoint papers unchanged; no Lean or external review claim.
