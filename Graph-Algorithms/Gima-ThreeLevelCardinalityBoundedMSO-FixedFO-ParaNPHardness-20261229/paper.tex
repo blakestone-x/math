@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Good}{\mathsf{Good}}
+\newcommand{\Test}{\mathsf{Test}}
+\newcommand{\Conflict}{\mathsf{Conflict}}
+\newcommand{\Occ}{\mathsf{Occ}}
+\newcommand{\Pos}{\mathsf{Pos}}
+\newcommand{\Neg}{\mathsf{Neg}}
+\newcommand{\Clause}{\mathsf{Clause}}
+\newcommand{\PB}{\mathsf{P}}
+\newcommand{\QB}{\mathsf{Q}}
+\newcommand{\Deg}{\mathsf{Deg}}
+\newcommand{\Type}{\mathsf{Type}}
+\newcommand{\Core}{\mathsf{Core}}
+\newcommand{\Twig}{\mathsf{Twig}}
+\title{An NP-Complete Three-Level Cardinality-Bounded Monadic Query on Shallow Uncolored Trees}
+\author{Blake Stone}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Gima's recent extension of Courcelle's theorem leaves open the complexity of a three-level monadic second-order query with one cardinality-bounded set at each alternation: existential, universal, existential. We give a fixed first-order matrix for which the resulting decision problem is NP-complete, even on uncolored connected trees of radius at most five (clique-width at most three). The reduction uses two adjacent cardinality bounds and complementary unary leaf bundles to test equality of variable indices without numeric predicates inside the matrix. Thus the parameterization by formula and clique-width is not in XP unless \(\mathrm P=\mathrm{NP}\). The result isolates a genuine complexity jump from the known two-level upper-bound fragment.
+\end{abstract}
+
+\section{Introduction}
+Let \(E\) be the adjacency predicate of a finite simple graph. Consider the decision problem with graph \(G\), nonnegative integer budgets \(k_x,k_y,k_z\), and a monadic second-order formula \(\phi(X,Y,Z)\):
+\begin{equation}\label{eq:question}
+\exists X\bigl[|X|\le k_x\ \land\ \forall Y\bigl(|Y|\le k_y\ \Longrightarrow\ \exists Z(|Z|\le k_z\land\phi(X,Y,Z))\bigr)\bigr].
+\end{equation}
+All three set variables range over subsets of \(V(G)\). Gima~\cite{gima}, Section 6, asks whether this three-level fragment is in XP with parameter the clique-width of \(G\) and the matrix \(\phi\), and whether fixed clique-width and a fixed formula can already yield NP-hardness. The standard single-level setting is covered by \cite{courcelle}. The corresponding two-level upper-budget fragment has an XP algorithm, as noted there and in the work of Dreier, Ganian and Hamm~\cite{dreier}. This should not be confused with Gima's positive result for optimality predicates that do not depend on externally quantified sets.
+
+A close antecedent, Dreier, Ganian and Hamm~\cite[Theorem 20]{dreier}, proves NP-hardness for fixed quantitative \(\mathrm{CMSO}_1\) queries on vertex-colored shallow trees. Their construction uses unary leaf counts and explicit cardinality comparisons to synchronize choices of a Grid Tiling instance. Gima's Section 5~\cite{gima} likewise uses subtree cardinalities and removes a fixed color vocabulary by pendant tags in a richer logic. Here the restriction that matters is different: \eqref{eq:question} permits only one upper-bounded set per level and no numeric comparisons inside an ordinary MSO matrix. We show that this restricted syntax alone is sufficient; moreover the matrix can be first-order with three free unary predicates.
+
+\begin{theorem}\label{thm:main}
+There exists a fixed first-order formula \(\phi(X,Y,Z)\), in the vocabulary of adjacency and the free unary predicates \(X,Y,Z\), for which \eqref{eq:question} is NP-complete even on uncolored connected trees of radius at most five. The hardness holds with \(k_z=k_y-1\), and with an outer bound redundant for all admissible \(X\). Consequently, the problem asked about in Gima~\cite[Section 6]{gima} is not in XP parameterized by clique-width and formula unless \(\mathrm P=\mathrm{NP}\).
+\end{theorem}
+
+\section{A unary equality test from two upper bounds}
+We reduce from 3-SAT~\cite{garey}. Let a 3-CNF formula have \(q\ge1\) distinct indexed variables, at least one clause, and occurrence set \(O\). Literal occurrences are separate objects even when a variable appears more than once in a clause. Write \(i(a)\in\{1,\ldots,q\}\) for the variable index of occurrence \(a\), and let \(M=q+1\).
+
+Construct a tree by adjoining clause vertices to one root; to each clause vertex adjoin its occurrence vertices. Each occurrence \(a\) has two children, called its \(P\)-bundle and \(Q\)-bundle, denoted \(P_a,Q_a\). To \(P_a\) attach \(i(a)\) data leaves; to \(Q_a\) attach \(M-i(a)\) data leaves. All vertices in different bundles are distinct. Both data leaf sets are nonempty. Denote the data leaf set of a bundle \(b\) by \(D(b)\).
+
+For the moment, distinguish six core vertex types: root, clause, positive occurrence, negative occurrence, \(P\)-bundle, \(Q\)-bundle. These are definable without colors by the tags constructed in Section~\ref{sec:tags}.
+
+The outer set \(X\) is intended to contain precisely those occurrences whose \emph{variable} is true, not those whose literal is true. Let \(\Good(X)\) require that \(X\) consists only of occurrences and that each clause has a positive occurrence in \(X\) or a negative occurrence outside \(X\). This checks local clause satisfaction.
+
+For distinct occurrences \(a,b\), consider the ordered test
+\[
+Y=D(P_a)\cup D(Q_b).
+\]
+Its size is
+\begin{equation}\label{eq:size}
+ |Y|=M+i(a)-i(b).
+\end{equation}
+A conflict is such a test for which exactly one of \(a,b\) belongs to \(X\). Let \(\Conflict(X,Y)\) express that some conflicting ordered test has precisely the vertex set \(Y\).
+
+Define our matrix by
+\begin{equation}\label{eq:matrix}
+ \phi(X,Y,Z)=\Good(X)\ \land\ \bigl(\neg\Conflict(X,Y)\ \lor\ Z=Y\bigr).
+\end{equation}
+Set
+\begin{equation}\label{eq:budget}
+ k_x=|O|,\qquad k_y=M,\qquad k_z=M-1.
+\end{equation}
+If \(\Good(X)\) holds, every nonconflicting \(Y\) admits the empty witness \(Z\). For conflicting \(Y\), the only admissible witness is \(Z=Y\); thus an obstruction occurs precisely at a conflicting test of size exactly \(M\). By \eqref{eq:size}, this is exactly a test comparing occurrences of the same variable. Tests with \(i(a)<i(b)\) have size at most \(M-1\) and admit the copy witness; those with \(i(a)>i(b)\) lie outside the universal budget.
+
+\begin{lemma}\label{lem:reduction}
+The 3-CNF formula is satisfiable if and only if the tree and bounds \eqref{eq:budget} satisfy \eqref{eq:question} with matrix \eqref{eq:matrix}.
+\end{lemma}
+\begin{proof}
+Given a satisfying assignment, take \(X\) to consist of the occurrences of true variables. Then \(\Good(X)\) holds and its size is within \(k_x\). For any \(Y\) within its budget, choose \(Z=\varnothing\) if \(Y\) is not a conflict. Otherwise a conflicting pair of occurrences must have different variable indices (their true values disagree). Equation~\eqref{eq:size} implies \(i(a)<i(b)\), since \(|Y|\le M\). Hence \(Z=Y\) has at most \(M-1\) vertices and satisfies the matrix.
+
+Conversely, let the sentence hold with witness \(X\). The universal choice \(Y=\varnothing\) is within budget, so \(\Good(X)\) holds. Suppose distinct occurrences \(a,b\) of the same variable disagree in their membership in \(X\). Their ordered test \(Y=D(P_a)\cup D(Q_b)\) is a conflict of size \(M\). Any witness \(Z\) would have to equal \(Y\), violating \(|Z|\le M-1\). Therefore all occurrences of each variable agree, and \(X\) defines a truth assignment (unused variables may be arbitrary). Local clause satisfaction in \(\Good(X)\) proves the assignment satisfies the formula.
+\end{proof}
+
+Importantly, the universal quantifier in \eqref{eq:question} ranges over \emph{all} vertex subsets, not just tests. This causes no additional constraints: a malformed \(Y\) which is not an exact conflicting test has \(\Conflict(X,Y)\) false, so the empty inner witness is valid.
+
+\section{A single first-order matrix on plain graphs}\label{sec:tags}
+We now eliminate the six core types. For each core vertex attach a fixed number of private two-edge pendant paths, each with a fresh middle vertex and terminal leaf. Use respectively \(3,4,5,6,7,8\) paths for the six core types listed above. These paths will be called twigs. The ordinary data leaves of the bundles stay unchanged.
+
+Every core vertex has degree at least three. Every noncore vertex has degree at most two. A twig middle vertex has degree two and has a leaf neighbor. No ordinary data leaf or twig tip has degree two, and no core vertex has degree two. Therefore the core type is identified by the number of adjacent twig middle vertices. In detail, using ordinary first-order logic, define
+\begin{align*}
+ \Deg_1(v)&:\quad v\text{ has degree exactly one},\\
+ \Deg_2(v)&:\quad v\text{ has degree exactly two},\\
+ \Core(v)&:\quad v\text{ has at least three distinct neighbors},\\
+ \Twig(t)&:=\Deg_2(t)\land\exists w\,(E(t,w)\land\Deg_1(w)).
+\end{align*}
+The fixed-degree formulas are first-order: for degree \(j\), quantify \(j\) distinct neighbors and assert every neighbor is among them. Put
+\[
+ \Type_j(v):=\Core(v)\land
+ \bigl[\text{exactly }j\text{ neighbors }t\text{ satisfy }\Twig(t)\bigr].
+\]
+The six values of \(j\) are fixed constants, so the same quantifier construction expresses each \(\Type_j\). Write \(\Clause=\Type_4\), \(\Pos=\Type_5\), \(\Neg=\Type_6\), \(\PB=\Type_7\), \(\QB=\Type_8\), and \(\Occ=\Pos\lor\Neg\). These are abbreviations for first-order formulas, not extra input predicates. The root type need not appear in the matrix.
+
+A data leaf of a bundle \(p\) is precisely a degree-one neighbor of \(p\). In particular, the newly attached twig tips are distance two from their core, so they do not enter the data leaf sets. On the constructed graphs, define explicitly
+\begin{align*}
+ \Good(X):={}&\bigl[\forall v(X(v)\to\Occ(v))\bigr]\land{}\\
+ &\forall c\bigl[\Clause(c)\to\exists a\bigl(E(c,a)\land
+ ((\Pos(a)\land X(a))\lor(\Neg(a)\land\neg X(a)))\bigr)\bigr],\\
+ \Test(a,b,p,h,Y):={}&\Occ(a)\land\Occ(b)\land a\ne b\land
+ \PB(p)\land\QB(h)\land E(a,p)\land E(b,h)\\
+ &\land\ \forall v\bigl(Y(v)\leftrightarrow
+ (\Deg_1(v)\land(E(p,v)\lor E(h,v)))\bigr),\\
+ \Conflict(X,Y):={}&\exists a,b,p,h\bigl[\Test(a,b,p,h,Y)\land
+ ((X(a)\land\neg X(b))\lor(\neg X(a)\land X(b)))\bigr].
+\end{align*}
+In \eqref{eq:matrix}, \(Z=Y\) abbreviates \(\forall v\,(Z(v)\leftrightarrow Y(v))\).
+This gives an ordinary fixed FO matrix. In any valid ordered test on the constructed graphs the two bundles are determined, have disjoint data leaf sets, and give exactly \eqref{eq:size}. The added vertices cannot be used in a legitimate \(X\) or a conflicting \(Y\), and copying such a \(Y\) creates no extra vertices. Thus the budgets and both directions of Lemma~\ref{lem:reduction} are unchanged.
+
+\section{Complexity and scope}
+If there are \(c\) clauses, there are at most \(3cM\) data leaves and \(O(c)\) core and tag vertices, hence polynomially many vertices and edges. The budgets \eqref{eq:budget} are polynomial in the original input size even in unary encoding. The original tree has the root, clause, occurrence and bundle layers followed by the data leaves. A twig at a bundle reaches distance five from the root; all other vertices are at most that far from the root. All additions are pendant paths, so the constructed graph is a connected tree of radius at most five and tree-depth at most six.
+
+For completeness, any rooted tree admits a clique-width expression using at most three labels. The invariant for each finished subtree is that its root has label 1 and all other vertices label 3. To assemble a new subtree, create its root with label 2. Adjoin each already-completed child subtree, join labels 2 and 1, then relabel 1 to 3. Each child expression is evaluated separately before the union, so this joins only the current root to the newly adjoined child root. Finally relabel 2 to 1. This produces exactly the intended tree and supplies an expression of polynomial size if it is required as input.
+
+NP membership for this \emph{particular fixed formula} even holds on arbitrary graphs. Guess \(X\) with \(|X|\le k_x\) and check \(\Good(X)\). Then enumerate all ordered vertex quadruples \((a,b,p,h)\) satisfying the type, adjacency and opposite-membership conditions in \(\Conflict\). For each such quadruple compute its uniquely determined test \(Y\), the degree-one neighbors of \(p\) or \(h\). Reject if any computed set satisfies
+\[
+ k_z<|Y|\le k_y.
+\]
+There are at most \(|V(G)|^4\) quadruples and each computation is polynomial. This verification is sufficient: every conflicting allowed \(Y\) has one of the enumerated forms and, if not rejected, admits \(Z=Y\); all other \(Y\) admit \(Z=\varnothing\). It is necessary because \(Y=\varnothing\) always lies within the universal budget and because a conflicting allowed \(Y\) cannot admit a witness of any other size. This proves membership in NP for the fixed-formula problem and completes Theorem~\ref{thm:main}.
+
+The XP consequence follows immediately because both the clique-width and formula are fixed on the NP-hard instances. We do not claim that arbitrary matrices with the same three-level prefix are in NP, nor does the result conflict with the known XP algorithm for the two-level fragment. The key is that the two adjacent upper bounds \(M\) and \(M-1\) create an exact equality test without a cardinality predicate in the matrix.
+
+\section*{Verification and disclosure}
+This research note was developed with substantial AI assistance. The proof is a deterministic polynomial reduction with exact symbolic cardinalities and no reliance on experimental computation. Two separate internal mathematical reviews passed. External peer review and formal proof-assistant verification have not been completed. Priority claims should be read in light of the related logic results explicitly credited above.
+
+\begin{thebibliography}{9}
+\bibitem{gima} T. Gima, \emph{Extending Courcelle's Theorem with Optimality Predicates}, arXiv:2608.20175v2, September 14, 2026. \url{https://arxiv.org/abs/2608.20175}.
+\bibitem{dreier} J. Dreier, R. Ganian and T. Hamm, \emph{Approximate Evaluation of Quantitative Second Order Queries}, 40th IEEE Symposium on Logic in Computer Science (LICS), 2025, pp. 664--677. Full-version arXiv:2305.02056. \url{https://arxiv.org/abs/2305.02056}.
+\bibitem{courcelle} B. Courcelle, J. A. Makowsky and U. Rotics, \emph{Linear time solvable optimization problems on graphs of bounded clique-width}, Theory of Computing Systems 33 (2000), 125--150.
+\bibitem{garey} M. R. Garey and D. S. Johnson, \emph{Computers and Intractability: A Guide to the Theory of NP-Completeness}, Freeman, 1979.
+\end{thebibliography}
+\end{document}
