@@ -7,3 +7,5 @@ In the normalized Gaussian target model of [Krauth–Shmalo arXiv:2612.36970v1](
 [Earlier broader non-tightness theorem](../Krauth-Shmalo-High-Dimensional-Identical-Noise-NonTightness-20261229/README.md).
 
 **Status:** internally audited mathematical proof, not external peer review or absolute priority determination.
+
+[Actual shrinking-strip logarithmic-time FCLT](../Krauth-Shmalo-GaussianCriticalD2-ActualShrinkingStrip-LogTimeFCLT-20261229/README.md).
