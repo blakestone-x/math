@@ -9,3 +9,5 @@ The central proof uses equal-size rooted patterns preserving Grundy value while 
 - Primary source: https://arxiv.org/abs/2610.15145v1 ; Richard Otter, *The number of trees*, Ann. Math. 49 (1948), 583–599, DOI:10.2307/1969046.
 
 The source's fixed finite counterexample, game decomposition and gluing, and classical Pólya and Otter enumeration are antecedents and explicitly credited. Independently internally audited; external priority remains provisional. No external peer review or formal Lean claim. Substantial AI assistance disclosed.
+
+- [Quantitative orbit parity mixing](QuantitativeRate/README.md): separate dual-audited O(n^−1/20) convergence rate for parity counterexamples and every fixed finite projection, not optimal exponent.

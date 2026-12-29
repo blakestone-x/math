@@ -6,6 +6,12 @@
 
 **Priority correction (29 December):** [Allagan deficit-two asymptotics](Combinatorics/Allagan-Deficit-Two-Choice-Thresholds-0337-0344/README.md) are an independent certificate-based rediscovery of Yoon-Jong Lee's December 4–5 result; the eventual and exact finite threshold theorems remain distinct from that earlier work. The unrestricted sharp-adjunction conjecture was already refuted by [ElonSG/trureturing, PR #38249](https://github.com/the-omega-institute/trureturing/pull/38249) on December 2. Corrected PDFs, LaTeX and attribution are in the packet. No new claim on either earlier result.
 
+### 15:47 CST — quantitative Game of Cycles mixing and dependent-trial Lean core
+
+**[Game of Cycles: explicit polynomial convergence](Combinatorics/Xu-GameOfCycles-UnlabelledTrees-Q115-ExactHalfParityCounterexamples-OrbitSwitching-20261229/QuantitativeRate/README.md).** The uniform unlabelled-tree half-limit has error O(n^−1/20); every fixed finite Grundy/parity projection converges in TV at this rate. Universal h^−1/20 orbit bias plus exponentially high probability of linear fringe abundance. Dual independent audits, prior enumeration and main proof credited, no optimal exponent or growing-quotient claim.
+
+**[Lean conditional trial core for all-regime reaction networks](Probability/WuKangJia-LinearReactionNetworks-AllSpectralRegimes-ExactTightnessAndBoundaryStationaryConvergence-20261229/lean-conditional-trials/README.md).** Eleven declarations establish exact finite history-dependent conditional transforms and harmonic lower-tail bound without independent trials. Full continuous-time and convergence proof prose.
+
 ### 15:45 CST — exact finite-state mass even in divergent reaction networks
 
 **[Defective stationary limit and residual absorption probability](Probability/WuKangJia-LinearReactionNetworks-AllSpectralRegimes-ExactTightnessAndBoundaryStationaryConvergence-20261229/DefectiveStationaryLimit/README.md).** Every finite linear reaction network has an exact local stationary subprobability limit for fixed initial state; retained mass is zero if immigration reaches nonstable, otherwise the product of extinction probabilities of the graph-defined dangerous subnetwork. Conditional on residual absorption, TV convergence to normalized mixture; conditional on survival, escape in probability. Classical extinction fixed points and supercritical branching martingale credited. No total variation to defective measure, no general all boundary classes or a.s. escape claim. Dual independent mathematical audits, prose proof.

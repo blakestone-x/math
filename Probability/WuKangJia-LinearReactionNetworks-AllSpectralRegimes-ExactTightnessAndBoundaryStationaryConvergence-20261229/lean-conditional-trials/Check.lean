@@ -1,0 +1,12 @@
+import Full
+#print axioms ConditionalTrialsFormal.expect_mono
+#print axioms ConditionalTrialsFormal.expect_scale
+#print axioms ConditionalTrialsFormal.expect_one
+#print axioms ConditionalTrialsFormal.bounds_nonneg
+#print axioms ConditionalTrialsFormal.conditional_mgf
+#print axioms ConditionalTrialsFormal.lower_tail
+#print axioms ConditionalTrialsFormal.product_exp_bound
+#print axioms ConditionalTrialsFormal.harmonic_step
+#print axioms ConditionalTrialsFormal.harmonic_block
+#print axioms ConditionalTrialsFormal.harmonic_dyadic_lower
+#print axioms ConditionalTrialsFormal.dyadic_trial_tail
