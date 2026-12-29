@@ -1,0 +1,5 @@
+# Lean: integer-matrix coherent branches and Fourier mask annihilator
+
+30 literal theorems about integer and real matrices/vectors, bounded-entry operator error, exact coherent residue relation, shifted near-annihilator lift to integer vectors, eventual constancy of integer representatives, and representation of every earlier prefix. Actual complex exponential mask algebra, unit-sum equality/phase alignment, translation, zero-grid difference and annihilator containment are verified. The final branch_from_mask_alignment theorem combines these.
+
+Independent clean worker and root module/importer replay: 60 standard-only axiom reports, no admissions or warnings. Compact-torus near-alignment selection, random product/coding, Hilbert tail projection and the full finite-codimension completion theorem remain prose. Lean 4.30.0-rc1 commit 714601baf118066cbf3f282361339c6d06665b2a, pinned Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2. Supply MATRIXGRID_DEPS and LEAN_BIN, run bash build.sh. Full.lean SHA-256 9171cab015b10070622bf6d178ab395bc11b58a459ec46d69ca0e1a734af459f.

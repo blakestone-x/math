@@ -11,3 +11,7 @@ For stationary expanding integer matrix laws with global real Fourier zeros all 
 Deng–Dong–Li JFA 2019 complete-spectrum tree structure for integral Fourier-zero laws and earlier and recent adjacent tree/spectrality and nonvanishing results are credited, as are our immutable consecutive-digit and scalar-grid companions. Historical/24-month/90-day equivalent-term, exact primary, own repo and live WRS checks on December 29, 2026 found no overlapping cofinite completion theorem. Priority provisional.
 
 Compile twice with pdfLaTeX. Source SHA-256 024f6cdd6e273a2770a8b07cdf5120fdb3d6e614d0a38918fd84c8350850dde3; PDF SHA-256 d7c80de01b574b53cd4059eee883a580c69959a09389eda0a99ac7cdd7406b4d; seven pages individually visually inspected.
+
+## Formal verification (scoped)
+
+[Lean proof and reproduction](Lean/CoherentBranches/README.md). Literal integer-matrix coherent branches, eventual integer representatives and finite complex mask-annihilator grid containment. 30 declarations checked in two clean runs. Compactness selection, Hilbert tails, coding and complete finite-defect theorem remain prose.
