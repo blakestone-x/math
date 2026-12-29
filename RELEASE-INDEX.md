@@ -672,6 +672,10 @@
 
 
 
+**[A twelve-vertex counterexample and broader connected-domination-critical spectrum by mixed short paths](Graph-Theory/Kaemawichanurat-Jiarasuksakun-ConnectedDominationCritical-MixedShortPaths-K6-20261229/README.md)** · Strengthens the 2018 connected-domination-critical bound disproof: explicit mixed path family with a 12-vertex k=6 example (α=5, ω=6, proposed bound10), and counterexamples for every even k≥6 and odd k≥9. No assertion for k=4,5,7 or minimality. Dual cold audits, independent exact Python replay on 12 vertices checks all 792 size-five subsets and the 42 missing edge cases, byte-identical. General mixed theorem is prose; prior base all-r theorem Lean verified. Priority provisional. [PDF](Graph-Theory/Kaemawichanurat-Jiarasuksakun-ConnectedDominationCritical-MixedShortPaths-K6-20261229/manuscript.pdf).
+
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 ## December 28 — Monotone-circuit equivalence, heterogeneous random geometry and temporal trees

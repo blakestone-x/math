@@ -9,3 +9,5 @@ PDF SHA-256: `a7c194e4fcac2b7b36bfbd9f5f2bc4ee9a27aa1179de13169c0b8f3e087d7b1f`.
 Reproduction: `g++ -O3 -std=c++17 finite_certificate.cpp -o verify && ./verify`. Independent replay byte-identical, output SHA-256 `51ff6cfa1c0f6f9d1886bd8f9fb9c6440f1b6174a14ac0d3eedffd590c710fb0`. The analytic proof works for all r≥2; checker is a finite independent diagnostic. Not externally peer-reviewed. Substantial AI assistance disclosed.
 
 **Formal verification:** [full Lean graph-theoretic theorem](lean/README.md), all r≥4 literal criticality and counterexample using actual Mathlib graph definitions and independence/clique numbers, 78 declarations, two fresh pinned clean builds, no admissions. Exact α=ω=2r upper bounds are prose; machine-verified lower bounds suffice for the full disproof.
+
+**Mixed-path strengthening:** [12-vertex k=6 counterexample and all even k≥6/odd k≥9](../Kaemawichanurat-Jiarasuksakun-ConnectedDominationCritical-MixedShortPaths-K6-20261229/README.md).
