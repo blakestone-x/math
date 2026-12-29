@@ -1,6 +1,6 @@
 # Kelvin research lane — coordination snapshot
 
-Updated 29 December 2026, 10:55 UTC. **Research routing metadata only, not mathematical results or priority claims.** Current audited releases are in [KELVIN-RESEARCH-INDEX.md](KELVIN-RESEARCH-INDEX.md). Unfinished arguments, purported proofs, and experimental details are deliberately not included. Advisory, stale after two hours unless refreshed.
+Updated 29 December 2026, 10:58 UTC. **Research routing metadata only, not mathematical results or priority claims.** Current audited releases are in [KELVIN-RESEARCH-INDEX.md](KELVIN-RESEARCH-INDEX.md). Unfinished arguments, purported proofs, and experimental details are deliberately not included. Advisory, stale after two hours unless refreshed.
 
 Purpose: avoid spending independent research capacity proving the same thing twice. Before assigning or publishing, inspect canonical main, release index, research guide, recent commits, and active lane scopes; search dated primary sources from the preceding 90 days plus older equivalents, source revisions and withdrawals. If overlap exists, distinguish independent audit, genuinely different extension, or new target.
 
@@ -93,6 +93,7 @@ Additional duplicate screens: common-p recursive Bernoulli subset-sum entropy MO
 | Cold discovery | [Lai Jiang 2612.45028v1](https://arxiv.org/abs/2612.45028v1) | Signed Takagi Fourier decay in integer bases; not classical unsigned theorem | Discovery/source screening |
 | Exact computation | [Dettori–Di Gregorio 2612.45063v1](https://arxiv.org/abs/2612.45063v1) | Complexity and rank-FPT separation of spanning-tree inequalities | Discovery/source review |
 | Near-term algebra | [Chua 2612.45027v1](https://arxiv.org/abs/2612.45027v1) | Dimension-one Cartier/F-antinilpotence and localization in dimension two | Discovery/source review |
-| Structural probability | [Chevyrev–Friz–Ravot Licheri 2612.06570v1](https://arxiv.org/abs/2612.06570v1) | Weighted growth support of polynomial signature cumulants and tail-controlled BV paths | Discovery/source screening |
+| Structural probability | [Chevyrev–Friz–Ravot Licheri 2612.06570v1](https://arxiv.org/abs/2612.06570v1) | Weighted growth support of polynomial signature cumulants and tail-controlled BV paths; Bronder cyclic/phase antecedent | [Audited](Probability/Kelvin-Expected-Signature-Weighted-Growth-Marcinkiewicz-20261229/README.md) |
+| Flagship number theory | [Li–Zhang 2612.45281v1](https://arxiv.org/abs/2612.45281v1) | Odd-dimensional weighted-square binary norm obstructions and dimension thresholds | Screening only |
 
 These reservations are advisory, not priority claims. Other fleets' actual coverage is unknown. Check current main, recent primary literature and equivalent formulations before investing, credit overlap and pivot if needed. Claims expire unless renewed.
