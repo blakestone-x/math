@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=.9in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Near-linear term requirements for sparse Pauli cumulant bounds via chunk parity and forests}
+\author{Blake Stone}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an improved upper bound on the parity-balanced partitions appearing in Conjecture D.7 of Ding--King--Schuster on classical algorithms for sparse random Hamiltonians. For every fixed comparable block-size profile our count has the conjectured order. For arbitrary profiles, for any $\epsilon>0$ we prove
+$|Z_{q,b}|\leq C_\epsilon^q(q!/b!)(\log(e q))^{(1+\epsilon)(q-2b)}$.
+The proof encodes contiguous chunks by their extra occurrences and by acyclic orientations of an earlier co-occurrence graph, whose expected induced forest count is bounded when multiplicities are comparable. An entropy argument extends this bound to all profiles with overhead only on the surplus $q-2b$. In the source second-moment argument, the requirement cubic in cumulant order is consequently replaced by $m\geq A_\eta k(\log(e k))^{2+\eta}$ for every $\eta>0$. We do not settle the full unbounded-profile conjecture or separately reprove the complete simulation algorithm.
+\end{abstract}
+\section{Statement and source context}
+Ding, King and Schuster \cite{DKS} define $Z_{q,b}$ in Definition D.5 as the even set partitions of $[2q]$, with $b$ blocks of size at least four and even pairwise crossing numbers, where $q\geq2$ and $1\leq b\leq\lfloor q/2\rfloor$. Their Conjecture D.7 asks for an absolute constant $C$ such that
+\begin{equation}\label{conj}
+ |Z_{q,b}|\leq C^q q!/b! .
+\end{equation}
+The authors establish the four-copy case and the general estimate $C^q b!q^{2q-4b}$ (Lemma D.6 and Appendix R). The resulting leading second-moment bound of free cumulants, Lemma D.8, requires $m\geq(k/2)^3$, whereas \eqref{conj} would allow $m\geq k/2$.
+
+As in the source Appendix R, represent labeled partitions by words. For a word on $[b]$, let its pair-inversion parity be the vector of parities of counts of a greater label preceding a smaller label, one coordinate per unordered distinct label pair. With all label multiplicities even, the source equation (362) identifies these parities with crossing parities in Definition D.5. Each unlabeled partition has $b!$ labeled words. We establish the following stronger word statement for comparable profiles.
+
+\begin{theorem}\label{profile}
+For every fixed real $D\geq1$ there is a constant $C_D$ such that, for positive integer multiplicities $r_i$ on $b$ labels summing to $n$, with $\max_i r_i\leq Dn/b$, the number $N(r,P)$ of words having any one specified pair-inversion parity vector $P$ satisfies
+\[
+ N(r,P)\leq C_D^n n^{n/2}.
+\]
+No parity restriction on the multiplicities is required. In particular, for comparable even multiplicities of total length $2q$, the word count is at most $(C'_D)^q q!$.
+\end{theorem}
+\begin{theorem}\label{general}
+For every $\epsilon>0$ there is a constant $C_\epsilon$ such that for every $q\geq2$ and $1\leq b\leq\lfloor q/2\rfloor$,
+\begin{equation}\label{main}
+ |Z_{q,b}|\leq C_\epsilon^q\frac{q!}{b!}
+ [\log(e q)]^{(1+\epsilon)(q-2b)}.
+\end{equation}
+For the subfamily with largest to smallest block-size ratio bounded by any fixed $D$, the conjectured bound \eqref{conj} holds with constant depending on $D$.
+\end{theorem}
+
+\section{First-representative parity coding}
+Split a word into contiguous chunks. In one chunk fix the set $S$ of labels that appear, and fix every position and label of each \emph{nonfirst} occurrence (the extras). The remaining slots each contain the first occurrence of one distinct label. For validity, every fixed extra is after its label's first occurrence in that chunk.
+
+\begin{lemma}\label{inject}
+For fixed chunk label set and extras, specifying the pair-inversion parities uniquely determines the remaining first-occurrence order, if it exists. More generally, let $G$ be a graph on the chunk label set indicating pairs whose parities are not specified. Given every parity outside $G$, the number of valid completions is at most the number $a(G)$ of acyclic orientations of $G$.
+\end{lemma}
+\begin{proof}
+Compare two different completions and choose their latest differing first-occurrence slot $t$. At that slot one has label $i$ and the other $j\ne i$. The first $j$ in the former and first $i$ in the latter are necessarily earlier, since later representative slots are identical and first labels do not repeat. Every extra of either $i$ or $j$ is fixed after $t$, because each label occupies $t$ in one of the completions. Thus the two first occurrences precede all extras of either label in both completions. All contributions to their pair inversion parity involving extras are the same, while their first-occurrence relative order flips. Their parity therefore differs. This proves uniqueness with all parities specified.
+
+In the partial case, record the orientation of every bad edge according to first-occurrence order. That orientation is acyclic. Two completions sharing the recorded orientation would have a latest differing slot as above: if its pair is outside $G$ then the known inversion parity flips, contradiction; if inside $G$ its recorded orientation flips, contradiction. Hence the code by acyclic orientations is injective.
+\end{proof}
+
+We use the classical inequality $a(G)\leq$ the number of forests of $G$ (including isolated vertices). For instance Stanley's chromatic evaluation \cite{Stanley} and Whitney's broken circuit theorem \cite{Whitney} identify this orientation count with the number of no-broken-circuit edge sets, all forests. Alternatively acyclic orientations satisfy deletion--contraction on a simple edge, while forests satisfy deletion--contraction on the multigraph, whose count after contracting is at least the count after collapsing parallels. Induction gives the same inequality.
+
+\begin{lemma}\label{forest}
+Let $G$ be a graph on $b$ labels of maximum degree $\Delta$. If $S$ is a uniformly chosen $s$-subset, $0\leq s\leq b$, then
+\[
+ \mathbb E[a(G[S])]\leq\left(1+\frac{s\Delta}{b-s+1}\right)^s .
+\]
+\end{lemma}
+\begin{proof}
+Choose a uniformly random ordered injective labeling $X_1,\dots,X_s$ of the vertex positions. Root each component of a specified forest having $k$ edges, for example at the smallest position. There are at most $\binom{s}{k}s^k$ such forests: choose nonroots, then a parent for each, and the recorded forest is recovered. Reveal roots then children after their parents. Each required forest edge has conditional probability at most $\Delta/(b-s+1)$, since its child is drawn uniformly from at least $b-s+1$ unused labels and at most $\Delta$ are adjacent to the parent. Multiplying conditional bounds and summing forests gives the claimed binomial sum. The empty case counts one.
+\end{proof}
+
+\section{Comparable profile proof}
+Fix the profile and target in Theorem \ref{profile}. If $b\leq\sqrt n$, trivial $b^n\leq n^{n/2}$ proves the claim. Otherwise put $L=\lfloor b/\sqrt n\rfloor\geq1$. Then $L\geq b/(2\sqrt n)$ and $L^2\leq b^2/n\leq b$. Divide the word into consecutive chunks of length $L$ and one shorter final chunk if needed.
+
+For each chunk record its label set, its extras (positions and labels), and an acyclic orientation of the graph of bad pairs in its label set. A pair is bad when the two labels cooccurred in any \emph{earlier} chunk. Thus the local bad graph is the induced prefix co-occurrence graph $G[S]$, where the full prefix graph $G$ has labels as vertices and an edge for each pair cooccurring in a preceding chunk.
+
+The complete code is injective for the fixed global parity target. Decode right to left: chunk multiplicities are known from labels and extras, so all cross-chunk inversion contributions are known regardless of internal orders. For each good pair in the current chunk, all preceding within-chunk contributions are zero (the pair never cooccurred there), while all later within-chunk contributions are known from already decoded chunks. Subtracting these from the required global parity determines the good pair parity in the current chunk. Lemma \ref{inject} and the recorded orientation give at most one completion. Repeating recovers the complete word.
+
+For any code prefix within the given profile, each label has appeared in at most $r_i$ chunks, so the full prefix graph has
+\[
+ \Delta\leq \max_i r_i L\leq D nL/b.
+\]
+If the current chunk contains $s\leq L$ distinct labels, then for $n\geq4$,
+$s\Delta/(b-s+1)\leq2DnL^2/b^2\leq2D$. Hence by Lemma \ref{forest},
+\[
+ \sum_{|S|=s}a(G[S])\leq\binom bs(1+2D)^s .
+\]
+A chunk of length $\ell\leq L$ with $s=\ell-k\geq1$ has at most $\binom\ell k s^k$ choices of extras once $S$ is given (this overcounts invalid positions and multiplicities, harmlessly). Combining with the orientation bound, its total number of extensions of a fixed prefix code is at most
+\begin{align*}
+ &\sum_{k=0}^{\ell-1}\binom b{\ell-k}\binom\ell k(\ell-k)^k(1+2D)^{\ell-k}\\
+ &\quad\leq (1+2D)^\ell\frac{b^\ell}{\ell!}\sum_{k\geq0}\frac{(\ell^3/b)^k}{k!}
+ \leq [e(1+2D)]^\ell\frac{b^\ell}{\ell!}.
+\end{align*}
+For the first inequality use $\binom b{\ell-k}\leq b^{\ell-k}/(\ell-k)!$, $\ell!/(\ell-k)!\leq\ell^k$, $\binom\ell k\leq\ell^k/k!$, and $(\ell-k)^k\leq\ell^k$. The last uses $\ell^2\leq b$.
+
+We count codes left to right (injectivity was shown right to left). Prefix multiplicities are determined by sets and extras, and prefixes violating a count cap can be discarded. The preceding bound applies uniformly to all allowed prefixes. Hence the number of codes is at most $C_D^n\prod_j b^{\ell_j}/\ell_j!$. For full chunks, $b^L/L!\leq(eb/L)^L\leq(2e\sqrt n)^L$. For the shorter chunk use the same with an extra factor $(L/\ell)^\ell\leq e^{L/e}\leq e^{n/e}$. This is absorbed into $C_D^n$, proving Theorem \ref{profile} for all $n$ (small $n$ adjust constants). For $n=2q$ use $(2q)^q\leq(2e)^q q!$.
+
+\section{Arbitrary profiles and surplus entropy}
+Fix an arbitrary even profile $r_i\geq4$ summing to $2q$. Choose a fixed integer threshold $R\geq8$. The base group of labels has $4\leq r_i<R$; the remaining groups have $R2^j\leq r_i<R2^{j+1}$, $j\geq0$, ignoring empty groups. In each group $g$, total word length $2q_g$ is even and the multiplicity ratio bounded by $\max(R/4,2)$. Restricting a word to that group's labels preserves its specified within-group parity vector. Theorem \ref{profile} bounds its possibilities by $C_R^{q_g} q_g!$. Ignoring cross-group parity restrictions, interleaving these group words costs at most $(2q)!/\prod_g(2q_g)!$. Thus fixed-profile word count is at most
+\begin{align*}
+ C_R^q\frac{(2q)!}{\prod_g(2q_g)!}\prod_g q_g!
+ &\leq (4C_R)^q q!\binom{q}{(q_g)_g}
+ \leq (4C_R)^q q! e^{qH(p)},
+\end{align*}
+where $p_g=q_g/q$ and $H$ is natural-log Shannon entropy. The factorial inequality uses $(2q)!/(q!)^2\leq4^q$ and $(q_g!)^2/(2q_g)!\leq1$; the entropy inequality follows from the multinomial theorem at probabilities $p_g$.
+
+Let $A_R=R/(R-4)$. Total multiplicity of the high-frequency labels is bounded by
+\[
+ \sum_{r_i\geq R}r_i\leq A_R\sum_{r_i\geq R}(r_i-4)\leq A_R(2q-4b).
+\]
+Consequently high-group mass $p_{\rm high}\leq A_R(q-2b)/q$. The number $J$ of nonempty high dyadic bins is at most $C\log(e q)$. Splitting entropy between base and high groups gives
+\[
+ H(p)\leq\log 2 + p_{\rm high}\log\max(1,J).
+\]
+Thus the fixed-profile count is at most
+$C_R^q q![\log(e q)]^{A_R(q-2b)}$
+after absorbing absolute exponential factors.
+
+There are at most $2^q$ possible profiles, since $r_i=4+2s_i$ with nonnegative $s_i$ summing to $q-2b$. By the source parity equivalence and $b!$ labelings per partition, divide by $b!$ and absorb $2^q$. For any $\epsilon>0$ choose fixed $R$ sufficiently large that $A_R\leq1+\epsilon$. This yields \eqref{main}. If all block sizes have ratio bounded by $D$, do not split into groups, but apply Theorem \ref{profile} to every profile and sum no more than $2^q$ profiles, obtaining \eqref{conj} with constant depending on $D$.
+
+\section{Exact source moment implication}
+\begin{corollary}
+For every $\eta>0$ the leading term in Ding--King--Schuster Lemma D.8 obeys
+\[
+ \mu_2^*(k)\leq (C_\eta k/(2m))^{k/2}
+\]
+under $m\geq A_\eta k[\log(e k)]^{2+\eta}$, other source conditions unchanged ($k$ even, $4\leq k\leq 2\gamma n_{\rm qubits}/\log n_{\rm qubits}$, $m\leq\mathrm{poly}(n_{\rm qubits})$).
+\end{corollary}
+\begin{proof}
+Source equation (100) gives $\mu_2^*(k)\leq36^k\sum_{b=1}^{k/2}m^{b-k}|Z_{k,b}|$. By \eqref{main} with $q=k$ and $k!/b!\leq k^{k-b}$, putting $d=k/2-b$ gives
+\[
+ \mu_2^*(k)\leq C_\epsilon^k(k/m)^{k/2}
+ \sum_{d=0}^{k/2-1}\left[(k/m)[\log(e k)]^{2(1+\epsilon)}\right]^d.
+\]
+This sum is at most $k$ when $m\geq k[\log(e k)]^{2(1+\epsilon)}$, absorbed into exponential factors. Set $\epsilon=\eta/2$ and adjust constants to the source form.
+\end{proof}
+Combined with the unchanged source D.1 leading-term comparison and lower bound, the matching second-moment scale now holds under the near-linear polylogarithmic condition on cumulant order rather than cubic. For all orders through $O(n_{\rm qubits}/\log n_{\rm qubits})$, this particular obstruction is covered by $m\geq C n_{\rm qubits}(\log n_{\rm qubits})^{1+\eta}$ for a suitable constant. Other source simulation assumptions and colored moment constraints are not independently analyzed here.
+
+\section{Scope, reproducibility and antecedents}
+The source Appendix R.3 already proves the four-copy bound, and the parity equivalence and leading-moment reduction are from that work. Our chunk construction proves the conjectured word-count scale for arbitrary comparable profiles (including multiplicity scale growing with length), with any target pair-inversion vector. The remaining logarithmic loss comes from ignoring cross-group inversion constraints during interleaving; eliminating it for unbounded profiles remains open here. The acyclic-orientation and forest comparison is classical \cite{Stanley,Whitney}. The code construction and surplus-entropy estimate were independently reconstructed by two internal adversarial mathematical audits; this is not external peer review or full formal verification.
+
+The accompanying Python finite sanity check enumerates 376,692 word/graph cases of the first-representative code injectivity, plus small exact balanced counts. This is corroboration, not the proof. No numerical fitting or finite cutoff assumption enters the theorem.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{DKS} M. Ding, R. King and T. Schuster, Classical algorithms for sparse random Hamiltonians via free probability, arXiv:2611.33128v1, November 24, 2026. \href{https://arxiv.org/abs/2611.33128}{Preprint}; Definition D.5, Conjecture D.7, Lemma D.8, Appendix R.
+\bibitem{Stanley} R. P. Stanley, Acyclic orientations of graphs, \emph{Discrete Math.} 5 (1973), 171--178.
+\bibitem{Whitney} H. Whitney, A logical expansion in mathematics, \emph{Bull. Amer. Math. Soc.} 38 (1932), 572--579.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The exact strong rectangular-grid threshold for unweighted caterpillar pairwise compatibility graphs}
+\author{Blake Stone}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Problem 3 of Antony, Lafond, Monti and Sinaimeri (arXiv:2610.14681v1): the strong product of two paths is an unweighted caterpillar pairwise compatibility graph if and only if at least one path has at most two vertices. The positive construction uses column labels. The obstruction is the nine-vertex king grid, for which a necessary ordering condition fails for every permutation. We give a finite exact certificate and an independent replay.
+\end{abstract}
+\section{Statement}
+A graph is in $\mathsf{Cat}$-$\mathsf{PCG}$ if it is a pairwise compatibility graph of an unweighted caterpillar: two distinct vertices of the graph are adjacent exactly when the corresponding leaf distance lies in a fixed interval. Antony et al.\ \cite[Theorem 1]{source} characterize this class by integer difference labellings. Namely, it suffices and is necessary that there are integers $0\le a\le b$ and labels $p:V(G)\to\mathbb N$ such that
+\[
+ uv\in E(G)\quad\Longleftrightarrow\quad a\le |p(u)-p(v)|\le b
+ \qquad(u\ne v).
+\]
+This corresponds to the leaf-distance interval $[a+2,b+2]$. Their Observation 1 states that equal labels force twins (true twins if $a=0$, false twins otherwise); Proposition 1 proves induced-subgraph heredity.
+\begin{theorem}
+For all positive integers $m,n$,
+\[
+ P_m\boxtimes P_n\in\mathsf{Cat}\text{-}\mathsf{PCG}
+ \quad\Longleftrightarrow\quad \min(m,n)\le2.
+\]
+\end{theorem}
+Here the strong product has distinct vertices $(i,j)$, $(i',j')$ adjacent precisely when $\max(|i-i'|,|j-j'|)\le1$.
+\section{Positive construction and reduction}
+If $m\le2$, set $p(i,j)=j$. Distinct vertices are adjacent exactly when $|j-j'|\le1$, since the row difference is automatically at most one. The label interval is $[0,1]$, hence the caterpillar interval is $[2,3]$. This covers all positive side lengths with $\min(m,n)\le2$ (singletons also admit a trivial witness). It uses the source's known unit-interval class and is not a new realization theorem.
+If $m,n\ge3$, the first three rows and columns induce $K=P_3\boxtimes P_3$. It suffices by heredity to rule out $K$.
+\section{Necessary order condition}
+Index the nine vertices by $v=3i+j$, $i,j\in\{0,1,2\}$. Write $A(u,v)$ for their king adjacency. This graph is twin-free. Indeed, each closed neighborhood is the Cartesian product
+\[
+ [\max(0,i-1),\min(2,i+1)]\times
+ [\max(0,j-1),\min(2,j+1)]
+\]
+of integer intervals, each of which identifies its coordinate. Thus closed neighborhoods distinguish vertices, excluding true twins. False twins have equal degrees, and the three degree classes are corners (degree 3), side midpoints (degree 5) and center (degree 8). Each corner is distinguished by its pair of adjacent side midpoints, and each side midpoint by its pair of adjacent corners; these pairs are distinct within the respective classes. Thus false twins are excluded as well.
+By Observation 1 of \cite{source}, any difference labelling is injective. Sort the vertices by strictly increasing labels. For each vertex, along either direction away from it in this order, the distances strictly increase. Hence the adjacency bits must consist of a possibly empty zero block, a possibly empty one block, and a possibly empty zero block. In particular a subsequence $1,0,1$ is forbidden. This is the source's betweenness obstruction (Lemma 2), used here simultaneously for all vertices and both directions. The obstruction does not depend on the numerical label values or interval endpoints.
+\section{Exact finite certificate}
+Call an ordered prefix valid if, for each of its vertices, neither directional scan within the prefix contains a $1,0,1$ subsequence. Deleting the last entry of a valid prefix preserves validity. Starting at the empty sequence, append each unused vertex in turn, retaining exactly the valid extensions. Every valid prefix occurs once, by induction on its length. The numbers of surviving prefixes are
+\[
+\begin{array}{c|rrrrrrrrrr}
+ \text{length}&0&1&2&3&4&5&6&7&8&9\\\hline
+ \text{count}&1&9&72&504&2336&5208&3976&536&16&0.
+\end{array}
+\]
+For completeness the following exact Python 3 code verifies this table, without any bounded-label assumption or numerical optimization.
+\begin{verbatim}
+def adjacent(u,v):
+    return u != v and max(abs(u//3-v//3),
+                         abs(u%3-v%3)) <= 1
+def valid(a):
+    for i,v in enumerate(a):
+        for indices in (range(i-1,-1,-1),range(i+1,len(a))):
+            phase=0
+            for j in indices:
+                if adjacent(v,a[j]):
+                    if phase==2:
+                        return False
+                    phase=1
+                elif phase==1:
+                    phase=2
+    return True
+front=[()]
+counts=[len(front)]
+for d in range(9):
+    front=[seq+(v,) for seq in front for v in range(9)
+           if v not in seq and valid(seq+(v,))]
+    counts.append(len(front))
+assert counts == [1,9,72,504,2336,5208,3976,536,16,0]
+assert not front
+\end{verbatim}
+The phase variable records no neighbor seen (0), a neighbor block (1), or a nonneighbor after that block (2); thus the test rejects precisely a forbidden subsequence. No valid order of all nine vertices survives. This proves the theorem.
+
+For a shorter check of the final level, reduce the first vertex by grid symmetry to corner $0$, side midpoint $1$, or center $4$. The respective counts at lengths $1,\ldots,9$ are
+\[
+\begin{array}{c|rrrrrrrrr}
+0&1&8&56&282&746&686&96&2&0\\
+1&1&8&56&240&442&248&34&2&0\\
+4&1&8&56&248&456&240&16&0&0.
+\end{array}
+\]
+The only length-eight sequences starting at $0$ are
+\[
+ (0,2,1,4,5,6,8,7),\qquad (0,6,3,4,7,2,8,5).
+\]
+They are related by transpose. In the first, the last vertex must be $3$, creating a forbidden subsequence $1,5,3$ scanned from vertex $0$. The transpose case follows by symmetry. For first vertex $1$, the surviving sequences are
+\[
+ (1,0,2,3,4,7,6,8),\qquad (1,2,0,5,4,7,8,6).
+\]
+They are related by reflection of columns. In the first, the last vertex $5$ creates the forbidden subsequence $0,7,5$ scanned from $1$. No length-eight prefix starts at $4$. These observations supplement the exhaustive prefix recurrence, not replace it.
+\section*{Verification and scope}
+The independent checker uses a different condition representation: enumerate the 180 forbidden quadruples $(v,i,j,k)$ with $i<k$ as vertex indices, $i,k$ neighbors of $v$, and $j\ne v$ a nonneighbor of $v$ distinct from $i,k$. Reject any prefix whose position order places $j$ strictly between $i,k$ and $v$ outside the interval between $i,k$. This is exactly the necessary forbidden directional subsequence, expressed without a phase automaton. A separate implementation independently reproduced all prefix counts and the 16 length-eight sequences. Both checkers are included with the paper.
+
+The mathematical certificate is complete for source Problem 3, all positive side lengths. It makes no claim that $K$ is a minimum forbidden induced subgraph, and does not address arbitrary recognition, toroidal grids or twin-width. This is AI-assisted independent research: a separate proof-discovery worker developed the proof and primary checker, and independent internal workers reconstructed and reviewed it. It is not external peer review.
+\begin{thebibliography}{9}
+\bibitem{source}
+C. Antony, M. Lafond, A. Monti and B. Sinaimeri,
+\emph{Pairwise Compatibility Graphs of Unweighted Caterpillars},
+arXiv:2610.14681v1 (2026), \url{https://arxiv.org/abs/2610.14681}.
+Theorem 1, Observation 1, Proposition 1, Lemma 2, and Problem 3 in Section 8.
+\end{thebibliography}
+\end{document}

@@ -6,6 +6,12 @@
 
 **Priority correction (29 December):** [Allagan deficit-two asymptotics](Combinatorics/Allagan-Deficit-Two-Choice-Thresholds-0337-0344/README.md) are an independent certificate-based rediscovery of Yoon-Jong Lee's December 4–5 result; the eventual and exact finite threshold theorems remain distinct from that earlier work. The unrestricted sharp-adjunction conjecture was already refuted by [ElonSG/trureturing, PR #38249](https://github.com/the-omega-institute/trureturing/pull/38249) on December 2. Corrected PDFs, LaTeX and attribution are in the packet. No new claim on either earlier result.
 
+### 16:18 CST — near-linear sparse Hamiltonian moment criterion and complete rectangular-grid classification
+
+**[Ding–King–Schuster even partitions: near-linear polylogarithmic partial proof](Mathematical-Physics/DingKingSchuster-QuantumSparseHamiltonians-ConjectureD7-NearLinearPolylog-ComparableMultiplicityExact-ChunkParityForests-20261229/README.md).** The full conjectured scale C^q q!/b! holds over every fixed comparable multiplicity ratio; arbitrary profiles satisfy a q−2b surplus-dependent logarithmic factor. Source Lemma D.8's second-moment sufficient condition improves from cubic in order k to k log(ek)^(2+η) for any η>0. Two independent hard audits; exact finite coding corroboration; source and classical forest arguments credited. Full D.7 remains open; no general simulation runtime or quantum advantage claim.
+
+**[Cat-PCG Problem 3: strong rectangular grids](Combinatorics/AntonyLafondMontiSinaimeri-CatPCG-StrongRectangularGrids-ExactTwoRowThreshold-NineVertexOrderObstruction-20261229/README.md).** Exactly those with at most two rows or columns qualify. An induced 3×3 grid has no possible integer label order, independently of magnitudes; dual hard mathematical review and two exact finite checkers, all 362,880 orders fail. Complete source Problem 3; no general recognition claim.
+
 ### 16:16 CST — formal arithmetic for the matroid construction
 
 **[MacLane exact finite Lean core](Combinatorics/DewarLiwskiLundqvistMohammadi-OxleyWang-Conj55-FreijHollantiJurriusKuznetsova-Conj45-RigidMacLaneDualCounterexample-20261229/lean/README.md).** Twelve declarations verify all four configurations, their pair and triple tests, the distinguished concurrence determinants and quadratic-ring evaluation. Root clean compile and fresh importer; geometry and component proofs remain prose.
