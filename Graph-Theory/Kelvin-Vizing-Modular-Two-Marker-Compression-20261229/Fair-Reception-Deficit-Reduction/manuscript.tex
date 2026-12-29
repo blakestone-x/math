@@ -1,0 +1,228 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\gam}{\gamma_H}
+\title{Fair Reception: a Deficit-Preserving Target Reduction,\\Trace-Two Optimality and a Chordal-Bipartite Obstruction}
+\author{Kelvin Mathematical Research}
+\date{29 December 2026}
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We show that attaching a pendant two-edge path at a nontarget vertex and adding all three path vertices to the target increases both the domination cost and the maximum fair-reception size by exactly one. Iterating this operation reduces all-target optimality to full-target optimality with at most a threefold enlargement, preserving the deficit. In particular this equivalence applies to chordal bipartite graphs. Independently, we prove that every target \(T\) in an arbitrary finite simple graph \(H\) has an optimal fair reception whenever every closed neighborhood meets \(T\) in at most two vertices. The groups have size at most two, and the proof uses the matching deficiency of an auxiliary trace graph. Crucially, the pair groups need not correspond to trace edges. A construction realizing any two-shore graph whose intra-shore subgraphs are forests and whose cross-shore edges form a matching as the trace graph of a chordal bipartite host gives an explicit eleven-target obstruction to a natural stronger matching requirement. The resulting host has eighteen vertices, and every maximum trace matching fails to contain all actual target adjacencies. Nevertheless the optimal fair reception exists. This is a restricted result toward Kurz's Problem~4.2, not a resolution of the unrestricted chordal-bipartite question.
+\end{abstract}
+
+\section{Definitions and scope}
+For a finite simple graph \(H\), write \(N[v]\) for the closed neighborhood of \(v\), \(N[D]=\bigcup_{v\in D}N[v]\), and
+\[
+\gamma_H(T)=\min\{|D|: D\subseteq V(H),\ T\subseteq N[D]\}.
+\]
+A \emph{fair reception on the target} \(T\) is a family \(\mathcal S\) of pairwise disjoint nonempty subsets of \(T\) such that, for all \(D\subseteq V(H)\),
+\begin{equation}\label{fair}
+\big|\{S\in\mathcal S:S\cap D\ne\varnothing
+                    \text{ or } S\subseteq N[D]\}\big|\le |D|.
+\end{equation}
+We call a group in the set on the left \emph{satisfied}, and call it \emph{covered} if \(S\subseteq N[D]\). These definitions distinguish hitting a group from covering it. A minimum center set covering \(T\) satisfies every group, so necessarily \(|\mathcal S|\le\gamma_H(T)\). Equality is optimal.
+
+The fair reception framework is due to Bre\v{s}ar and Rall \cite{BR}; see also the survey \cite{survey}, which records the independent-target construction. Kurz \cite{Kurz} proves the all-target optimality theorem for distance-hereditary graphs, with a Lean formalization, and poses the corresponding chordal-bipartite question in Problem~4.2. Example~4.4 of that paper already exhibits a minimal target whose size-two traces form a five-cycle. Our result allows arbitrary hosts, arbitrary target adjacency matchings, and arbitrary trace graphs, subject to the trace size restriction. It does not require distance heredity or chordal bipartiteness.
+
+\section{A deficit-preserving reduction to full targets}
+Write \(f_H(T)\) for the maximum size of a fair reception on \(T\), and
+\(d_H(T)=\gamma_H(T)-f_H(T)\) for its nonnegative deficit.
+
+\begin{theorem}\label{pendant}
+Let \(H\) be any finite simple graph, \(X\subseteq V(H)\), and \(u\in V(H)\setminus X\). Add two new vertices \(a,b\) and the edges \(ua,ab\), and call the resulting graph \(J\). For \(Y=X\cup\{u,a,b\}\),
+\[
+\gamma_J(Y)=\gamma_H(X)+1,\qquad f_J(Y)=f_H(X)+1.
+\]
+In particular the fair-reception deficit \(d_J(Y)\) equals \(d_H(X)\).
+\end{theorem}
+\begin{proof}
+Neither new vertex is adjacent to a vertex of \(X\). Every cover of \(Y\) therefore requires at least \(\gamma_H(X)\) original vertices to cover \(X\), and at least one of \(a,b\) to cover \(b\). A minimum original cover together with \(a\) attains this bound.
+
+For the lower bound on \(f_J(Y)\), append the singleton \(\{b\}\) to any fair family on \(X\) in \(H\). For a test set \(D\subseteq V(J)\), scores of the original groups depend only on \(D\cap V(H)\). The singleton \(\{b\}\) scores exactly when at least one of \(a,b\) is in \(D\). Thus the total is at most
+\[
+|D\cap V(H)|+\mathbf1_{D\cap\{a,b\}\ne\varnothing}\le |D|.
+\]
+
+Conversely let \(\mathcal F\) be a fair family on \(Y\) of size \(r\). We construct a fair family on \(X\) of size at least \(r-1\). The case \(r=0\) is immediate. All unmentioned groups below are kept unchanged.
+
+\emph{Case 1: \(a\) belongs to a group \(A\).} Remove \(A\) and intersect the remaining groups with \(X\). Every resulting trace is nonempty: otherwise \(\{a\}\) would hit \(A\) and cover a second group, contradicting fairness. The traces are disjoint. If an original test set \(D\subseteq V(H)\) satisfies \(s\) of the traces, \(D\cup\{a\}\) satisfies the corresponding \(s\) original groups, since \(a\) covers all three additional targets \(u,a,b\). It also hits \(A\). Hence \(s+1\le |D\cup\{a\}|\le |D|+1\).
+
+\emph{Case 2: neither \(a\) nor \(b\) occurs in a group.} If \(u\) also does not occur, keep the entire family, already contained and fair in \(X\). Otherwise remove the group \(U\) containing \(u\). Every other group lies in \(X\). Adding \(u\) to an original test set ensures that \(U\) scores in addition to its scores on the remaining groups. As above this proves fairness of the \(r-1\) groups.
+
+\emph{Case 3: \(a\) does not occur, \(b\) belongs to \(B\), and \(u\) is absent or belongs to \(B\).} Remove \(B\); the other groups are contained in \(X\). Adding \(b\) to an original test set hits \(B\) and preserves all other scores.
+
+\emph{Case 4: \(a\) does not occur, \(b\) belongs to \(B\), and \(u\) belongs to a distinct group \(U\).} Replace these two groups by the single group
+\[
+Z=(B\cup U)\cap X .
+\]
+The new group is nonempty, for otherwise \(B=\{b\}\) and \(U=\{u\}\), both covered by the single vertex \(a\), in violation of fairness. All other groups lie in \(X\), and the resulting groups are disjoint.
+
+Fix \(D\subseteq V(H)\). If \(Z\) does not score, adding \(b\) guarantees one extra score from \(B\), while all other scores persist. If \(D\) hits \(Z\) in \(B\cap X\), adding \(u\) ensures both \(B\) and \(U\) are hit; if it hits in \(U\cap X\), add \(b\) instead. Finally if \(D\) covers \(Z\), adding \(a\) ensures both original groups are covered, since it covers \(b\) and \(u\). These cases exhaust the satisfaction alternatives. In each case a test set in \(J\) of size at most \(|D|+1\) scores at least one more original group than \(D\) scores projected groups. Original fairness therefore proves the projected family is fair.
+
+The four cases prove \(f_H(X)\ge f_J(Y)-1\); combining with the lower bound gives equality.
+\end{proof}
+
+\begin{corollary}\label{full}
+For every finite simple graph \(H\) and target \(X\), there is a graph \(J\) obtained by adjoining one pendant two-edge path to each vertex of \(V(H)\setminus X\), with
+\[
+\begin{split}
+|V(J)|&=|V(H)|+2|V(H)\setminus X|\le3|V(H)|,\\
+\gamma(J)&=\gamma_H(X)+|V(H)\setminus X|,\\
+f_J(V(J))&=f_H(X)+|V(H)\setminus X|.
+\end{split}
+\]
+In particular the exact deficit is preserved. In any class closed under the pendant-path operation, the assertion that every member has an optimal fair reception on its full vertex set is equivalent to all-target optimality for the class. This applies to chordal bipartite graphs.
+\end{corollary}
+\begin{proof}
+Iterate Theorem~\ref{pendant} for every missing original vertex. Each step enlarges the target by the missing vertex and both new vertices; at the end every vertex is a target. A pendant path adds no cycles and preserves bipartiteness, so chordal bipartiteness is preserved. The class equivalence follows immediately, the opposite implication being the special case of a full target.
+\end{proof}
+
+The equivalence substantially changes the formulation of Kurz's Problem~4.2: an all-target counterexample, if one exists, yields a full-target counterexample of at most three times the order with the very same deficit. It does not assert that such counterexamples exist, or that the full-target optimum always holds. The construction uses the familiar domination operation of attaching a two-edge path; the additional assertion is the exact transfer for the fair-reception invariant, including families that are not optimal. The proof handles external centers by a group-projection operation rather than deleting them from the original host.
+
+\section{Trace-two optimality}
+\begin{theorem}\label{main}
+Let \(H\) be any finite simple graph and \(T\subseteq V(H)\). Suppose
+\begin{equation}\label{tracesize}
+|N[v]\cap T|\le 2\qquad(v\in V(H)).
+\end{equation}
+Then there exists a fair reception \(\mathcal S\) on \(T\) with
+\[
+|\mathcal S|=\gamma_H(T),\qquad |S|\le 2\quad(S\in\mathcal S).
+\]
+More generally, it suffices that there be \(T_0\subseteq T\) with
+\(\gamma_H(T_0)=\gamma_H(T)\) and \(|N[v]\cap T_0|\le2\) for all \(v\).
+\end{theorem}
+
+\section{The trace graph and factor-critical components}
+For a target \(U\) satisfying \eqref{tracesize}, define a simple graph \(F_U\) on \(U\) by joining distinct \(u,w\) if some vertex \(v\in V(H)\) has
+\(\{u,w\}\subseteq N[v]\). The center may be inside or outside \(U\).
+Write \(\nu(F)\) for the maximum matching size of a graph \(F\).
+
+\begin{lemma}\label{cost}
+For such \(U\),
+\[
+\gamma_H(U)=|U|-\nu(F_U).
+\]
+Moreover, \(F_{U\setminus\{u\}}=F_U-u\) for every \(u\in U\).
+\end{lemma}
+\begin{proof}
+For each edge of a maximum matching choose a witnessing center. Cover each unmatched vertex by itself. Their union covers \(U\) and has size at most \(|U|-\nu(F_U)\). Conversely, assign every vertex of \(U\) to one center of an arbitrary cover. A center receives at most two vertices; the double assignments give a matching in \(F_U\). If the cover has size \(d\), then \(|U|\le d+\nu(F_U)\). This proves the identity. In deleting a vertex from the target, the center set \(V(H)\) is unchanged; the pair-witness definition therefore proves the second assertion.
+\end{proof}
+
+\begin{lemma}\label{critical}
+If \(U\) is inclusion-minimal among subsets of \(T\) having the same cover cost \(\gamma_H(T)\), then every component of \(F_U\) is factor-critical. In particular, all components have odd order.
+\end{lemma}
+\begin{proof}
+For every \(u\in U\), minimality gives
+\(\gamma_H(U-u)<\gamma_H(U)\). Lemma~\ref{cost}, together with the fact that deleting one vertex reduces matching size by at most one, forces
+\(\nu(F_U-u)=\nu(F_U)\). Thus every vertex is exposed by some maximum matching.
+
+For completeness, use the classical Tutte--Berge formula \cite{LP}. In a graph \(F\), the matching deficiency is
+\[
+\delta=|V(F)|-2\nu(F)=\max_{W\subseteq V(F)}\{o(F-W)-|W|\},
+\]
+where \(o\) counts odd components. If a maximizing \(W\) is nonempty, choose \(u\in W\). In a maximum matching exposing \(u\), at most \(|W|-1\) odd components of \(F-W\) have a matching edge to \(W\). At least \(o(F-W)-|W|+1=\delta+1\) vertices outside \(W\) are therefore exposed, a contradiction. Hence the empty set maximizes: \(\delta=o(F)\). Every maximum matching consequently exposes precisely one vertex in each odd component and none in the even components. The hypothesis that every vertex is exposable excludes every even component. The restriction of a maximum matching exposing a specified vertex in an odd component is a perfect matching on that component after its deletion. Thus each component is factor-critical, including the one-vertex case.
+\end{proof}
+
+\section{Proof of the optimal fair reception}
+\begin{proof}[Proof of Theorem~\ref{main}]
+The empty target is immediate. For the more general hypothesis start with \(T_0\); otherwise take \(T_0=T\). Choose an inclusion-minimal \(U\subseteq T_0\) with \(\gamma_H(U)=\gamma_H(T)\), and set \(F=F_U\).
+By Lemmas~\ref{cost} and \ref{critical},
+\begin{equation}\label{gamma}
+\gamma_H(T)=\sum_{Q\text{ component of }F}\frac{|Q|+1}{2}.
+\end{equation}
+The actual induced graph \(H[U]\) has maximum degree at most one: a vertex of \(U\) belongs to its own closed neighborhood. Let \(C=E(H[U])\); this is a matching contained in \(F\).
+
+For each odd component \(Q\) of \(F\), make each edge of \(C\) within \(Q\) a two-vertex group. The remaining vertices of \(Q\) are isolated in \(H[U]\). Pair them arbitrarily except for one singleton. An arbitrary pair is allowed even if it is not an edge of \(F\). The resulting partition of \(U\) has the number of groups in \eqref{gamma}.
+
+Fix any \(D\subseteq V(H)\). Let \(\mathcal P\) consist of the originally satisfied groups that are not covered. Such a group must be hit. A singleton that is hit is covered, and a pair from \(C\) that is hit is covered, since its vertices are adjacent. Hence each group in \(\mathcal P\) consists of two vertices isolated in \(H[U]\). Define
+\[
+D'=D\setminus\bigcup_{S\in\mathcal P} S.
+\]
+The groups are disjoint, and each removed group is hit, so
+\(|D\setminus D'|\ge|\mathcal P|\). Every removed center is itself a target vertex whose closed-neighborhood trace on \(U\) is only itself. Accordingly, deleting these centers does not affect coverage of any target in another group. In particular every originally satisfied group outside \(\mathcal P\) is still covered by \(D'\).
+
+Each nonempty trace of a center on \(U\) lies entirely in one component of \(F\): a trace of size two defines an edge, and a trace of size one lies in its singleton vertex's component. For any component \(Q\), suppose there are \(r\) pair groups and \(s\) singleton groups outside \(\mathcal P\) that were originally satisfied. Here \(s\in\{0,1\}\). They consist of \(2r+s\) distinct vertices in \(Q\), all covered by \(D'\), and every center has a trace of size at most two. Thus at least
+\[
+\left\lceil(2r+s)/2\right\rceil=r+s
+\]
+centers in \(D'\) have nonempty trace in \(Q\). The sets of centers charged for distinct components are disjoint, including centers outside \(U\). Summing over the components and adding the removed-center charge proves \eqref{fair}. Since all groups lie in \(U\subseteq T\), and their number is \(\gamma_H(T)\), the asserted optimality follows.
+\end{proof}
+
+\begin{remark}
+The use of arbitrary pairs, rather than edges of a maximum matching of \(F\), is essential. The next two results show that it cannot, in general, be replaced by requiring a maximum matching to contain every actual target adjacency.
+\end{remark}
+
+\section{A chordal-bipartite trace realization}
+\begin{theorem}\label{realize}
+Let a finite simple graph \(F\) have a partition \(A\sqcup B\) such that \(F[A]\) and \(F[B]\) are forests and the cross edges \(C=E_F(A,B)\) form a matching. There exists a finite chordal bipartite graph \(H\) with target \(T=V(F)\), satisfying \eqref{tracesize}, for which \(H[T]\) has exactly edge set \(C\) and \(F_T=F\).
+\end{theorem}
+\begin{proof}
+Start with targets \(A,B\) on the two shores, retaining only the edges of \(C\) between them. For every edge \(xy\) of \(F[A]\) or \(F[B]\), introduce a new dummy vertex on the opposite shore with precisely \(x,y\) as its target neighbors. Finally join every pair of dummies lying on opposite shores. All edges respect the bipartition. A target vertex's trace is itself or itself and its \(C\)-neighbor; a dummy's trace is its defining pair. It follows at once that traces have size at most two and reproduce exactly \(F\).
+
+To check chordal bipartiteness, consider an induced cycle in \(H\). A cycle without dummies cannot occur because \(C\) is a matching. Any path with only target internal vertices between consecutive dummies has at most two target vertices, since the target graph is a matching. When both dummies are on the same shore, the target endpoints lie on the same opposite shore, so only one common target vertex is possible.
+
+If all dummies of the cycle lie on a single shore, the cycle therefore alternates these dummies with their endpoint targets. Replacing each dummy by its defining edge gives a cycle in the appropriate intra-shore forest, which is impossible. (A two-edge cycle would require two dummies for one edge, and there is only one.)
+
+Otherwise let \(p,q\ge1\) be the counts of cycle dummies on the two shores. All corresponding \(pq\) dummy edges exist. Induced cycle degree two gives \(p,q\le2\). If \(p=q=2\), these four vertices already form the whole cycle, of length four. If \(p=q=1\), their edge closes a path with at most two target vertices, so the cycle has length at most four. If \(p=1,q=2\), the singleton dummy is adjacent to both opposite dummies on the cycle; the rest of the cycle is a path through targets between two same-shore dummies, and hence uses exactly one target vertex. Again the length is four; the symmetric case is identical. There is no induced cycle of length greater than four.
+\end{proof}
+
+\begin{proposition}\label{obstruction}
+There is an eighteen-vertex chordal bipartite host \(H\) with an eleven-vertex target \(T\) satisfying \eqref{tracesize}, inclusion-minimal for its cover cost, such that no maximum matching of \(F_T\) contains every edge of \(H[T]\).
+\end{proposition}
+\begin{proof}
+Take \(F=C_{11}\) on cyclic vertices \(0,1,\ldots,10\), partitioned into the alternating shore segments
+\[
+(0,1,2),\quad (3,4,5),\quad (6,7,8),\quad (9,10).
+\]
+The cross edges are
+\[
+C=\{23,\ 56,\ 89,\ 10\,0\}.
+\]
+The other seven edges form the intra-shore forests. Apply Theorem~\ref{realize}; there are eleven targets and seven dummies. The trace matching number is five, so \(\gamma_H(T)=6\). Deleting any one vertex gives a ten-vertex path with a perfect matching, and the cover cost drops to five; hence the target is inclusion-minimal.
+
+Every matching containing \(C\) has already used eight vertices. The remaining vertices \(1,4,7\) are pairwise nonadjacent in \(F\), so that matching has size exactly four. It cannot be maximum. Nonetheless, the four \(C\)-pairs together with any pair and singleton partition of \(\{1,4,7\}\) give six fair groups by Theorem~\ref{main}.
+\end{proof}
+
+\section{Verification and limitations}
+A dependency-free strict-mode JavaScript checker accompanying this manuscript constructs the precise host in Proposition~\ref{obstruction}. It reconstructs all closed-neighborhood target traces, recovers the cycle \(F_T=C_{11}\), finds matching number five after each of the eleven vertex deletions, and finds constrained matching number four. A canonical induced-cycle search returns exactly 32 induced four-cycles and no longer induced cycles. All three possible pair/singleton partitions of the remaining three target vertices were tested against all \(2^{18}=262144\) center sets, including the trivially passing empty set, for a total of \(786432\) exact tests with no fairness violation. These computations supplement the proofs and are not used to establish the general theorems.
+
+A separate dependency-free exact checker for Theorem~\ref{pendant} enumerates every labeled simple graph of order one through four, every target subset and every missing vertex: 2,153 fixtures, including 285 empty targets. It tests 282,029 candidate partial partitions, 136,646 fair families of all cardinalities and 2,159,872 original test-set/projection checks. The four projection cases occur respectively 80,624, 17,450, 26,830 and 11,742 times. It also tests 7,766 reverse extensions. Every exact deficit identity and every projected or extended family passes. These are separate tests of the gadget reduction and are not combined with the cycle check.\par
+
+Two independent analytic reviews reconstructed the trace matching identity, factor-critical decomposition, fair-group charge, and chordal-bipartite cycle exclusion; the second used the Tutte--Berge argument given above. The current source versions and recent and older literature were checked for the precise trace-two statement. We do not certify priority from the bounded search. The independent-target special construction and the distance-hereditary all-target theorem are prior, and neither fair reception nor matching theory is introduced here. No machine formalization or external peer review of the present work is claimed.
+
+Theorem~\ref{main} does not require the target trace graph to have the two-shore structure used in Theorem~\ref{realize}. Conversely, Theorem~\ref{realize} shows that even the chordal-bipartite hypothesis cannot rescue the compatible matching requirement. For targets admitting traces of size at least three, no cost-preserving reduction to trace size two is asserted. The full-target equivalence of Corollary~\ref{full} does not imply full-target optimality. Kurz's unrestricted Problem~4.2 remains open, and no general Vizing conjecture is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{BR}
+B.~Bre\v{s}ar and D.~F.~Rall,
+Fair reception and Vizing's conjecture,
+\emph{J. Graph Theory} \textbf{61} (2009), 45--54.
+\href{https://doi.org/10.1002/jgt.20366}{doi:10.1002/jgt.20366}.
+\bibitem{survey}
+B.~Bre\v{s}ar, P.~Dorbec, W.~Goddard, B.~L.~Hartnell, M.~A.~Henning, S.~Klav\v{z}ar and D.~F.~Rall,
+Vizing's conjecture: a survey and recent results,
+\emph{J. Graph Theory} \textbf{69} (2012), 46--76.
+\href{https://doi.org/10.1002/jgt.20565}{doi:10.1002/jgt.20565}.
+\bibitem{Kurz}
+J.~Kurz,
+Vizing's conjecture for distance-hereditary graphs,
+Hexagon preprint 2612.06756v1, 23 December 2026,
+Theorem 1.1, Problem 4.2 and Example 4.4.
+\url{https://hexagonmath.org/2612.06756v1}.
+\bibitem{LP}
+L.~Lov\'asz and M.~D.~Plummer,
+\emph{Matching Theory}, Annals of Discrete Mathematics 29,
+North-Holland, Amsterdam, 1986.
+\end{thebibliography}
+\end{document}
+
