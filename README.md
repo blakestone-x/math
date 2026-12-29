@@ -2,6 +2,11 @@
 
 **Start here:** [Ranked research guide](TOP-RESULTS.md) · [Current detailed highlights](RESEARCH-HIGHLIGHTS-2026-12-28.md) · [Full catalog](RESEARCH-CATALOG.md) · [Release history](RELEASE-INDEX.md) · [Detailed timeline](RESEARCH-TIMELINE-2026-12-26-28.md) · [Proof scoreboard](SCOREBOARD.md) · [Reproducibility](REPRODUCIBILITY.md).
 
+## Mathematical audits · 28 December 2026
+
+**[A 90% coverage target with zero coverage under exchangeability](Mathematical-Audits/2026-12-28/ordinal/bisection.md)** · A five-label counterexample to min-CPS, including a separate 86.45% i.i.d. example and a replay against the linked implementation. [Repairs and full audit](Mathematical-Audits/2026-12-28/README.md) cover the conformal risk floor, graph heat and lattice discrepancy. Synthetic examples, internal proof review and exact checks. Priority unconfirmed.
+
+
 **External scholarly attribution (27–28 December):** [He, mobile spans of graphs](https://worldresearchstate.com/research/papers/WRS-P012896/v/1/) credits Stone for the Cartesian span-one classification and gives a broader direct-span criterion; [He, survival in a cone with vanishing drift](https://worldresearchstate.com/research/papers/WRS-P013683/v/1/) acknowledges both December 24 proofs and gives a lower moment condition under its stated hypotheses. These are external preprint citations and mathematical follow-ups, not peer review or a comprehensive priority claim. [Attribution record](EXTERNAL-ATTRIBUTION-2026-12-28.md).
 ## A complete fluctuation phase diagram for the first-passage resetting gas · 28 December
 

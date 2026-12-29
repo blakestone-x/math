@@ -1,4 +1,7 @@
 # Chronological release index
+
+**[28 December 2026 · Mathematical audits](Mathematical-Audits/2026-12-28/README.md)** · Counterexamples, proposed repairs and reproducible checks for ordinal prediction, conformal risk, graph heat and grid discrepancy. Includes exact and implementation-level replays of the coverage failure.
+
 **[Lafond follow-up: optimal algorithms for fixed full arity and sharp random tree density](Graph-Algorithms/Lafond-Many-Binary-Trees-Optimal-Incompatibility-20261228/README.md)** · Exact deterministic O_q(nk+d) for all same-common-arity full rooted and corresponding unrooted trees, not mixed arities. The separate expected-density question has exact leading (n/2)(log₂n)^2 edges and L¹ error O(n log n) for the source's fair recursive split model; arbitrary fixed biased probabilities give entropy coefficient 1/(2H(p)H(q)). Two cold audits and director review per theorem, source and classical prior credited.
 
 **[Still broader creating-convexity theorem: positive Gaussian minorization](Probability/Johnston-McSwiggen-GaussianConvolution-CreatingConvexity-20261228/Gaussian-Minorization.md)** · Every centered subgaussian background containing a positive centered Gaussian component, even mixed atom-plus-Gaussian laws with no Gaussian convolution factor. Exact masked compensation and zero-sum Gaussian residual polygons preserve each product marginal, then convexity follows from symmetric obstruction. Includes the earlier convolution family, no all-measure classification. Two cold audits plus director reconstruction.

@@ -1,5 +1,13 @@
 # Proof fleet scoreboard
 
+## Mathematical audits · 28 December 2026
+
+| Result | Evidence | Scope |
+|---|---|---|
+| [Ordinal coverage and risk bounds](Mathematical-Audits/2026-12-28/README.md) | Written proofs, independent integer certificate, exact counts and pinned implementation replay | Zero coverage under exchangeability and 86.45% under a separate i.i.d. law at a 90% target. Ordinary exchangeable conformal upper bound survives. |
+| [Graph heat](Mathematical-Audits/2026-12-28/graph-heat/README.md) and [lattice discrepancy](Mathematical-Audits/2026-12-28/lattice/README.md) | Exact witnesses, spectral and counting proofs, independent grid search | Known normalization issue with sharp extensions. Three grid regimes. Internal checks only, no priority or formal certification claimed. |
+
+
 
 ## Audited research results, 28 December 21:55 UTC
 
