@@ -1,0 +1,258 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={A finite critical tilt and fixed-deficit asymptotics in PlaceIt},
+  pdfauthor={Kelvin mathematical research lane},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{A finite critical tilt and fixed-deficit asymptotics in PlaceIt}
+\author{Kelvin mathematical research lane}
+\date{29 December 2026 \textbar{} internally audited research draft}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For the optimal online winning probability of PlaceIt, we give a uniform
+exponential bound in the deficit from full occupancy. This proves the
+existence of finite fixed-deficit limits and an exact finite endpoint
+critical tilt. An elementary recurrence and rigorous rational
+certificate locate the one-deficit limit inside a short explicit
+interval. The proposed equality of the critical tilt with that
+one-deficit limit and the minimizer-convergence conjecture remain open.
+\end{abstract}
+
+\section{Source and notation}\label{source-and-notation}
+
+Let P(n,b) denote the optimal winning probability in PlaceIt with n
+possible values and b positions to be filled, as defined in the original
+game paper and the recent mathematical analysis by Halil Ibrahim Ekici
+{[}1,2{]}. Use the normalized value V(n,b)=binom(n,b) P(n,b), and the
+deficit notation U(n,s)=V(n,n−s), 0≤s≤n.~Extend values by zero for
+invalid indices. Let g(t) and Ψ(h) denote the concave thermodynamic
+shape and pressure from the question's existing research note.
+
+The source has already proved the recurrence, interval-cut lower bound,
+uniform shape limit, pressure representation and localization of
+minimizing densities. The recent Lean repository reports formal
+verification of related existing results. We do not rediscover or claim
+those. Its §10.4 item 5 describes a numerically conjectured finite
+critical tilt (apparently the one-deficit limit near 5.1463), while
+§10.2 item 3 gives the exact one-deficit recurrence. We establish a
+rigorous finite critical tilt and fixed-deficit theorem with a certified
+numerical interval. The proposed equality with the one-deficit limit and
+the interior minimizer uniqueness are not established. Scoped second
+prior checks found no matching rigorous barrier theorem; priority
+remains provisional.
+
+\section{Theorem}\label{theorem}
+
+Define V(n,b) as in source; extend V(n,b)=0 outside
+0\textless=b\textless=n.~For all integers n≥0, 0≤s≤n, U(n,s):=V(n,n-s)
+\textless= {[}6(n+8)/(n+16){]}\^{}s \textless= 6\^{}s. For each fixed
+s\textgreater=0, L\_s=lim\_\{n→∞\} U(n,s) exists, satisfies
+1\textless=L\_s≤6\^{}s, and L\_\{s+t\}\textgreater=L\_s L\_t. Hence
+
+\[
+P(n,n-s)\sim s!L_s n^{-s}.
+\]
+
+The endpoint critical tilt u\_c=sup\_\{s\textgreater=1\}
+L\_s\^{}\{1/s\}=lim\_\{s→∞\} L\_s\^{}\{1/s\} belongs to {[}L\_1,6{]}.
+For every u\textgreater0, R(u)=u iff u\textgreater=u\_c, where
+R(u)=exp(Ψ(log u)) is source's pressure. Indeed every finite row tilted
+max equals u\^{}n exactly for u\textgreater=u\_c.~Consequently concave
+shape's left derivative at t=1 is finite, g'(1-)=-log u\_c.~We give
+certified 5.146328156 \textless{} L\_1 \textless{} 5.146365025, so in
+particular 5.146328156 \textless{} u\_c \textless=6. Equality u\_c=L\_1
+is equivalent to L\_s=L\_1\^{}s for all s (because
+L\_s\textgreater=L\_1\^{}s); remains open here.
+
+\section{Proof of uniform bound}\label{proof-of-uniform-bound}
+
+First-arrival recurrence for n\textgreater s:
+
+\[
+(n-s)U(n,s)=\sum_{k=0}^{n-1}\max_{i+j=s}U(k,i)U(n-1-k,j).
+\]
+
+with terms outside valid deficit ranges zero. U(n,0)=U(n,n)=1. Also
+U(n,s)\textless=binom(n,s) from P\textless=1. Let B\_n=6(n+8)/(n+16),
+increasing in n.~Exact finite base all n\textless=239 verified by
+executable certificate below. Suppose n\textgreater=240 and prior rows
+obey bound. If s\textgreater=n/2 then
+U\textless=binom(n,s)\textless=2\textsuperscript{n\textless=4}s\textless=B\_n\^{}s
+since B\_n\textgreater=4. If s=0 trivial. For 0\textless s\textless=n/2
+let m=max(k,n-1-k); product bounded by B\_k\^{}i
+B\_\{n-1-k\}\textsuperscript{j\textless=B\_m}s. Write j\_k=n-m in
+{[}1,ceil(n/2){]}, each possible integer at most twice. Define
+
+\[
+T(s)=\frac{1}{n}\sum_k(B_m/B_n)^s.
+\]
+
+T is convex in real s, T(0)=1. We claim T(n/2)\textless1/2. Indeed
+B\_m/B\_n = 1 - 8(n-m)/((m+16)(n+8)). Using 1-x\textless=exp(-x) and
+n²/((n+16)(n+8))\textgreater=9/10 (for n\textgreater=240 by
+n²-216n-1152\textgreater=0),
+
+\[
+(B_m/B_n)^{n/2}\le e^{-18j_k/(5n)}.
+\]
+
+Decreasing summand gives T(n/2) \textless=
+(2/n)sum\_\{j=1\}\^{}\{ceil(n/2)\} exp{[}-18j/(5n){]} \textless=
+(2/n)integral\_0\^{}\{ceil(n/2)\} exp{[}-18x/(5n){]}dx =
+(5/9)(1-exp{[}-18ceil(n/2)/(5n){]}) \textless{} (5/9)(1-exp(-2))
+\textless{} 1/2. Exponent \textless=2 since n\textgreater=240;
+e²\textless10 follows e\textless3 (elementary series). Convexity now
+gives T(s)\textless=1-s/n on {[}0,n/2{]}. Recurrence implies
+U(n,s)\textless=B\_n\^{}s n T(s)/(n-s)\textless=B\_n\^{}s. Induction
+finished.
+
+\section{Fixed deficits and critical
+tilt}\label{fixed-deficits-and-critical-tilt}
+
+Source §§2, Dec25 Lean cut\_lower: V(a+d,b)\textgreater=max\_j
+V(a,j)V(d,b-j). Alternatively strategy reserves fixed number of boxes to
+left/right disjoint intervals; conditional arrival suborders
+independent; counting subsets cancels binomial factors. In deficits
+U(a+d,s+t)\textgreater=U(a,s)U(d,t). Take d=1,t=0 for monotonicity in n,
+with U(s,s)=1. Uniform bound proves L\_s exists finite; limit in cut
+lower proves supermultiplicativity in s. Fixed s binomial coefficient
+asymptotic gives probability. Fekete on log L\_s yields critical tilt
+limit. M\_n(u)=max\_b V(n,b)u\textsuperscript{b=u}n max\_s
+U(n,s)/u\^{}s. If u\textgreater=sup L\_s\^{}\{1/s\},
+U\textless=L\_s\textless=u\^{}s, so M\_n=u\^{}n.~If u\textless sup
+L\_s\^{}\{1/s\}, some fixed s has L\_s\textgreater u\^{}s, hence some
+finite n has U(n,s)\textgreater u\^{}s. Source pressure formula
+R(u)=sup\_n M\_n(u)\^{}\{1/n\} (it follows by cut lower and Fekete).
+Thus R(u)\textgreater u. The primary Legendre formula
+Ψ(h)=max\_t{[}g(t)+ht{]}, g(1)=0 and concavity imply endpoint support at
+h iff h\textgreater=sup\_\{t\textless1\}g(t)/(1-t)=-g'(1-). Therefore
+critical tilt derivative exactly as claimed. No claim of uniqueness at
+interior minimizer near t=.6914.
+
+\section{One-deficit rigorous
+interval}\label{one-deficit-rigorous-interval}
+
+Let a\_0=0, a\_1=1, a\_n=U(n,1) for n\textgreater=1. Monotonicity gives
+first-arrival optimal assignment to larger side, and subtracting
+consecutive sums (check midpoint separately) yields source §10.2 item3:
+
+\[
+a_{n+1}=a_n+(a_n-a_{\lfloor n/2\rfloor})/n,\quad n\ge1.
+\]
+
+The case n=1 is direct. Let D\_n=a\_\{n+1\}-a\_n.~Then n
+D\_n=sum\_\{r=floor(n/2)\}\^{}\{n-1\} D\_r. For n\textgreater=5 the
+lower template D\_n\textgreater=ell/{[}n(n+1){]} and upper
+D\_n\textless=h/{[}(n+4)(n+5){]} propagate if true for the indicated
+earlier r. For lower, telescoping sum = ell(1/m-1/n) with m=floor(n/2);
+inequality needed n m \textless= (n-m)(n+1), evident m\textless=n/2. For
+upper, sum=h(1/(m+4)-1/(n+4)); inequality needed
+n(m+4)\textgreater=(n-m)(n+5). Even n=2m: LHS-RHS=3m\textgreater=0. Odd
+n=2m+1: difference m-2\textgreater=0 for n\textgreater=5. Choose N=2400,
+ell=min\{D\_r r(r+1):1200\textless=r\textless2400\},
+h=max\{D\_r(r+4)(r+5):1200\textless=r\textless2400\}. Induction for all
+n\textgreater=N; telescoping tail gives a\_N+ell/N \textless= L\_1
+\textless= a\_N+h/(N+4). Exact Python fractions produced
+floor(a\_N×1e9)=5140800251, floor(ell×1e9)=13266972324,
+ceil(h×1e9)=13377714538, floor(lower×1e9)=5146328156,
+ceil(upper×1e9)=5146365025. Strict decimal endpoints checked not equal
+(optional assert). This verifies a finite limit near source's numerical
+5.1463 rigorously, but not equality with u\_c.
+
+\section{Finite induction certificate and
+reproducibility}\label{finite-induction-certificate-and-reproducibility}
+
+To calculate the finite base without fractions, let W(n,b)=b!V(n,b), an
+integer. The exact recurrence is W(n,t+1)=Σ\_k max\_(i+j=t)
+binom(t,i)W(k,i)W(n−1−k,j). For children known log-concave in V, the
+ratios V(k,i+1)/V(k,i)=W(k,i+1)/{[}(i+1)W(k,i){]} descend. Merging the
+two decreasing ratio lists therefore finds the maximum product for each
+prefix length t, respecting prefix ties. This uses log-concavity only
+after checking each earlier row exactly, not as an unproved global
+premise. The JS BigInt certificate constructs each row through n=239,
+checks log-concavity before further use and checks all 28,919
+induction-base comparisons. The included Python Fraction code calculates
+the one-deficit recurrence and both telescoping envelopes with exact
+arithmetic and verifies the strict decimal endpoints.
+
+Two independent referees reimplemented the exact recurrence (one used
+splitwise binary maxima, the other deficit-coordinate recurrence plus
+exhaustive checks of allocation maxima). Both reconstructed the analytic
+convexity induction and pressure equivalence, and confirmed the
+certified interval by independent factorial-integer recurrences. Checks
+passed all 28,919 barrier comparisons, 28,441 previous-row log-concavity
+inequalities, 40,920 small exhaustive product checks in one and 22,140
+exhaustive allocation maxima in the other. These are exact finite base
+certificates, not evidence for a conjectured asymptotic outside the
+proved induction.
+
+A possible route to the unresolved interior uniqueness via generic
+log-concavity/interlacing is obstructed: the source reports
+countermodels for arbitrary perturbed rows and non-global logconvexity
+of P. The barrier induction does not assume such properties beyond the
+explicitly certified finite base. No proof of u\_c=L1 or of
+minimizing-density convergence, Lean formalization of this new estimate,
+external referee acceptance or exact original priority is claimed.
+
+\section{References}\label{references}
+
+{[}1{]} Halil Ibrahim Ekici, MO519981, Does the normalized minimizer of
+the optimal winning probability in the online sequence game \ldots? (25
+December 2026). https://mathoverflow.net/questions/519981. Source
+companion research note, §§2,10.2,10.4:
+https://github.com/Halil-Ekici/placeit-lean/blob/main/docs/research-note.md.
+
+{[}2{]} Ruiz Cuevas, Chock and Subercaseaux, original PlaceIt game paper
+(2025). DOI 10.1007/978-3-031-86585-5\_15.
+
+\end{document}
