@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\,d}
+\title{Exact covariance identification from one quadratic\\ Gaussian phase-correlation function}
+\author{Blake Stone\\ AI-assisted research manuscript}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove an exact inverse theorem for a scalar stationary centered Gaussian process whose covariance is real analytic on the positive time axis and has a convergent one-sided Taylor expansion at zero. The complex characteristic functional of its integrated quadratic phase determines the scaled covariance everywhere, even in the presence of an unknown linear frequency shift and exponential width. The reconstruction follows from the classical Gaussian Fredholm determinant: the second trace term contains the next unknown covariance Taylor coefficient with a nonzero multiplier, while every higher even trace term uses only lower orders. For the quadratic exchange model of da Concei\c c\~ao and Diniz Filho, this yields explicit fifth-order formulas for the full stationary oscillator parameters, resolving the exact full-model identifiability question while respecting the source's distinct envelope-limit degeneracy. This is a mathematical result for exact model correlations or a full normalized spectral distribution, without a finite-data stability, physical implementation, or measurement-performance claim.
+\end{abstract}
+\section{Setting and identifiability theorem}
+Let $q=(q_t)_{t\in\mathbb R}$ be a centered real stationary Gaussian process with continuous covariance
+\[
+ C(t)=\E(q_tq_0),\qquad C(-t)=C(t).
+\]
+Consider a quadratic phase modulation with real coupling $g$,
+\[
+ \Phi(t)=\E\exp\left(i g\int_0^t q_s^2\dd s\right),
+ \qquad
+ F(t)=e^{(-\Gamma+iw)t}\Phi(t),\quad t\ge0,
+\]
+where $w\in\mathbb R$ and $\Gamma\ge0$ are unknown linear frequency and width parameters. We use the positive-$i$ phase convention of da Concei\c c\~ao and Diniz Filho \cite{Source}. The scaled covariance is $K=gC$.
+
+The source \cite[Section IX]{Source} identifies a structural loss of separate exchange-coupling and oscillator-frequency information in its envelope limit. Its full forward model uses a harmonic Gaussian oscillator and the characteristic functional of a quadratic phase. We show that exact full-model information is substantially richer: the scaled analytic covariance itself is identifiable, including the sign of $g$ and the two unknown linear parameters. The proof uses classical forward Gaussian-quadratic determinant formulas \cite{CM,Siegert,BrycDembo}; the inverse argument is a triangular coefficient reconstruction.
+
+\begin{theorem}[Exact analytic covariance inverse]\label{thm:main}
+Assume $C(0)>0$ and $g\ne0$. Suppose that $C$ is real analytic on $(0,\infty)$, and its restriction to some $[0,\varepsilon)$ is given by a convergent real Taylor series at zero. Then exact knowledge of $F(t)$ on any right neighborhood of zero uniquely determines $\Gamma$, $w$, and
+\[
+ K(t)=gC(t)\qquad(t\in\mathbb R).
+\]
+It also determines the sign of $g$. The determination is constructive via a finite triangular recursion for each Taylor coefficient of $K$ at zero. No two-sided analyticity at zero is needed.
+
+The unavoidable ambiguity between the positive amplitude of $C$ and inverse rescaling of $g$ remains if both are unknown. If $g=0$ or $C(0)=0$, then $K=0$ and $F$ is a pure exponential, which identifies only the two linear factors and the absence of a quadratic contribution. This case is distinguishable by the quadratic coefficient of $\operatorname{Re}\log F$.
+\end{theorem}
+
+In particular, for the full normalized spectral curve in the source convention,
+\[
+ I(\omega)=\frac1\pi \operatorname{Re}
+   \int_0^\infty e^{-i(\omega-w)t}e^{-\Gamma t}\Phi(t)\dd t,
+\]
+Fourier inversion identifies the full correlation $F$ when $\Gamma>0$ (or more generally the Hermitian extension of $F$ is integrable). The same holds when the line is instead specified by its complete spectral probability measure, including $\Gamma=0$. We prove this statement in Section \ref{sec:line}. No observations on a restricted frequency interval, noisy derivative estimates, or finite-sample inference are assumed.
+
+\section{Forward trace expansion}
+On $[0,t]$, the Gaussian process defines an $L^2[0,t]$-valued Gaussian random element with
+\[
+ \E\int_0^t q_s^2\dd s=tC(0)<\infty.
+\]
+For example it can be obtained as the mean-square limit of piecewise constant sample functions by continuity of the covariance; the Gaussian Hilbert random element construction then makes its squared norm well-defined. Its covariance operator $C_t$ is positive trace class with kernel $C(s-v)$ and trace $tC(0)$, as follows by the covariance definition, Parseval's identity and monotone convergence. Write $K_t=gC_t$, a signed self-adjoint trace-class operator.
+
+By the spectral theorem and Gaussianity, $\|q\|_2^2$ is a sum $\sum_j \lambda_j Z_j^2$, with $\lambda_j\ge0$ the nonzero covariance eigenvalues and independent standard real Gaussian variables $Z_j$. The sum has finite expectation and hence is almost surely finite. Evaluating the elementary scalar Gaussian characteristic function and passing to the limit by dominated convergence yields the classical formula
+\begin{equation}\label{eq:det}
+ \Phi(t)=\det(I-2iK_t)^{-1/2}.
+\end{equation}
+The square-root branch is the one normalized at the origin, or equivalently the product of scalar branches continuous from zero coupling. Formula \eqref{eq:det} is a forward identity, not a novel determinant formula.
+
+Let $A=K(0)$. The covariance Cauchy--Schwarz inequality gives $|K(t)|\le |A|$. Thus $\|K_t\|_{\rm op}\le t|A|$, and near zero the logarithm $L(t)=\log F(t)$, on its branch with $L(0)=0$, has the expansion
+\begin{equation}\label{eq:tr}
+ L(t)=(-\Gamma+iw)t+
+        \frac12\sum_{r=1}^\infty \frac{(2i)^r}{r}\,\Tr(K_t^r).
+\end{equation}
+The first trace is $\Tr K_t=At$. For $r\ge2$ it is the bounded-kernel cycle integral
+\begin{align}
+ \Tr(K_t^r)
+   &=\int_{[0,t]^r}\prod_{j=1}^r K(s_j-s_{j+1})\dd s,
+       \quad s_{r+1}=s_1 \notag\\
+   &=t^r\int_{[0,1]^r}
+       \prod_{j=1}^r K(t|x_j-x_{j+1}|)\dd x. \label{eq:cycle}
+\end{align}
+The first identity follows from the Hilbert--Schmidt trace identity for $r=2$, and for higher orders from composition of the bounded continuous kernels and cyclic trace of the product; all the resulting finite integrals are absolutely convergent. The second uses the evenness of the covariance and rescaling.
+
+The given one-sided Taylor series of $K$ defines an analytic extension to a small complex disk. For complex $t$ in a smaller disk, the rescaled integral in \eqref{eq:cycle} is analytic by uniform Taylor convergence and bounded in magnitude by $(M|t|)^r$ for a common bound $M$ of $|K|$ on the disk. Hence the trace series \eqref{eq:tr} converges normally sufficiently near zero and gives an actual analytic extension of $L$ from positive real times. This argument does not require stochastic evaluation at complex time. It rigorously justifies coefficient extraction to all orders.
+
+\section{Constructive triangular inversion}
+Write
+\[
+ K(t)=\sum_{m\ge0}a_mt^m,\quad a_0=A,\qquad
+ R_j=[t^j]\operatorname{Re}L(t),\quad
+ I_j=[t^j]\operatorname{Im}L(t).
+\]
+The latter denote the respective real and imaginary coefficients of the analytic germ, equivalently the Taylor coefficients of its real-axis restrictions. All coefficients of the traces in \eqref{eq:cycle} are real, so only even trace orders contribute to the real part and odd trace orders to the imaginary part. In particular,
+\begin{equation}\label{eq:init}
+ R_1=-\Gamma,\qquad I_1=w+A,\qquad
+ R_2=-A^2,\qquad I_3=-\frac43 A^3.
+\end{equation}
+Indeed trace order two contributes $-\Tr K_t^2$ and trace order three contributes $-4i\Tr K_t^3/3$, with leading terms $-A^2t^2$ and $-4iA^3t^3/3$. Trace order one is exactly linear, and no other terms contaminate these coefficients. The cube coefficient recovers $A$ with its sign; the quadratic coefficient verifies its magnitude. Recover $\Gamma=-R_1$ and $w=I_1-A$. If $R_2=0$, then $A=0$ and covariance Cauchy--Schwarz implies $K=0$ everywhere.
+
+For $m\ge1$, let $B_m$ be the contribution to $R_{m+2}$ of the even trace orders $r\ge4$. Only orders $r\le m+2$ contribute because \eqref{eq:cycle} starts with $t^r$. Inside each rescaled integral its coefficient of degree $m+2$ uses Taylor coefficients of $K$ of orders at most $m+2-r\le m-2$. Therefore $B_m$ is a known finite expression in the previously recovered coefficients. Explicitly it is computed by forming the truncated finite Taylor polynomial of $K$, extracting the required coefficient from the product in \eqref{eq:cycle}, and integrating on a fixed unit cube with the real multiplier $(-1)^{r/2}2^{r-1}/r$ for that trace order.
+
+The second trace term is particularly simple:
+\[
+ \Tr K_t^2=2\int_0^t(t-s)K(s)^2\dd s.
+\]
+Thus the only contribution containing the new coefficient $a_m$ comes through square coefficient $2Aa_m+\sum_{j=1}^{m-1}a_ja_{m-j}$ in this integral. In full,
+\begin{equation}\label{eq:rec}
+ R_{m+2}=B_m-
+ \frac{2}{(m+1)(m+2)}
+    \left(2Aa_m+\sum_{j=1}^{m-1}a_ja_{m-j}\right).
+\end{equation}
+For $A\ne0$ the recursive inverse is
+\[
+ a_m=\frac{
+    \tfrac12(m+1)(m+2)(B_m-R_{m+2})
+      -\sum_{j=1}^{m-1}a_ja_{m-j}}
+ {2A}.
+\]
+All earlier coefficients and all constants on its right are known. This determines every coefficient by induction, independently of the linear parameters already recovered in \eqref{eq:init}. If two processes yield the same $F$ germ, their scaled covariance Taylor series must be identical. Analyticity gives equality on some positive interval, and real-analytic identity on the connected open interval $(0,\infty)$ propagates equality to all positive times. Evenness and continuity extend to all real times. Since $C(0)>0$, $\operatorname{sgn} A=\operatorname{sgn}g$. Multiplying $C$ by a positive scalar and dividing $g$ by the same scalar preserves $K$ and all the data, so that ambiguity cannot be resolved without an independent amplitude normalization. This proves Theorem \ref{thm:main}.
+
+\section{Exact full line shape and oscillator parameters}\label{sec:line}
+Extend $F$ to negative times by $F(-t)=\overline{F(t)}$. The source's normalized line curve is precisely
+\[
+ I(\omega)=\frac1{2\pi}\int_{\mathbb R}e^{-i\omega t}F(t)\dd t
+\]
+when $F$ is integrable. For $\Gamma>0$ this follows because $|\Phi(t)|\le1$ and the exponential width is integrable. Fourier uniqueness for integrable functions and continuity show that equality of the complete normalized curves entails equality of $F$. More generally, define
+$\psi(t)=\exp(i g\int_0^t q_s^2\dd s)$ on the real line, using signed integrals for negative time. By stationarity,
+$\E[\psi(t)\overline{\psi(s)}]=\Phi(t-s)$ with the Hermitian extension. Hence $\Phi$ is positive definite; multiplication by $e^{-\Gamma|t|+iwt}$ preserves positive definiteness since it is a shifted Cauchy characteristic function (a point mass at $\Gamma=0$). The normalized continuous positive definite correlation $F$ consequently defines a probability measure by Bochner's theorem, and uniqueness of characteristic functions gives the same conclusion when the complete line is specified as this measure. An unknown overall intensity is removed by normalizing to $F(0)=1$.
+
+\begin{corollary}[Exact damped oscillator parameters]\label{cor:osc}
+Let $q$ be the stationary real centered Gaussian oscillator of the ideal quadratic exchange model
+\[
+ \ddot q+\gamma\dot q+\Omega^2q=\xi(t),\qquad
+ \E\xi(t)\xi(s)=2\gamma T\,\delta(t-s),
+\]
+with unit mass, $\gamma,\Omega,T>0$, and quadratic frequency shift $gq^2$ for real $g\ne0$. The source treats the underdamped regime; the formula here holds for critical and overdamped cases as well. Given the exact full normalized line or the correlation germ, put $A=gT/\Omega^2$. The unknown parameters are determined by
+\begin{align*}
+ A&=\sqrt[3]{-3I_3/4},
+ &\Omega^2&=\frac{6(R_4-2A^4)}{A^2},\\
+ \gamma&=-\frac{30R_5}{A^2\Omega^2},
+ &gT&=A\Omega^2,\\
+ \Gamma&=-R_1,
+ &w&=I_1-A.
+\end{align*}
+If $T$ is known, $g$ is individually identifiable. Only the product $gT$ is identifiable if the thermal amplitude is itself unknown.
+\end{corollary}
+\begin{proof}
+By the stationary covariance and fluctuation--dissipation normalization in source Equations (8)--(9), $C(t)=(T/\Omega^2)c(t)$, where $c(0)=1$, $c'(0+)=0$, and $c$ solves $c''+\gamma c'+\Omega^2c=0$ for positive times. In the underdamped case the source provides its explicit sine-cosine solution. The same ODE and initial values follow equally from the stationary linear oscillator in the critical and overdamped cases (stationary covariance of position and velocity is zero, position variance $T/\Omega^2$, velocity variance $T$). In all cases, $c''(0+)=-\Omega^2$ and $c'''(0+)=\gamma\Omega^2$, and the covariance is analytic on the right.
+
+Consequently $K=Ac$ has $a_1=0$, $a_2=-A\Omega^2/2$, and $a_3=A\gamma\Omega^2/6$. In fourth order the real trace expansion has contributions only from orders two and four. The fourth trace starts at $A^4t^4$ with real coefficient multiplier $2$ in \eqref{eq:tr}. Its fifth-order coefficient vanishes since $a_1=0$. The second trace integral then gives
+\[
+ R_4=2A^4+\frac{A^2\Omega^2}{6},\qquad
+ R_5=-\frac{A^2\gamma\Omega^2}{30}.
+\]
+Solving these identities together with \eqref{eq:init} proves the formulas.
+\end{proof}
+
+\section{Scope and relation to earlier work}
+The source \cite{Source} considers count thresholds, alternative stochastic line mechanisms and a loss of parameter identifiability in an envelope approximation. The present result gives exact full-model structural injectivity for the scalar stationary analytic Gaussian covariance class, as well as a finite derivative formula for the ideal stationary exchange oscillator. The envelope limit is a different model obtained by discarding oscillatory covariance information; our result does not contradict its degeneracy. A linear Gaussian frequency modulation has no nonlinear imaginary logarithmic terms after centering; the nonzero cubic term of a nontrivial quadratic modulation supplies such a distinction, already discussed qualitatively in the source. We claim no novelty for the basic asymmetry discriminator.
+
+The classical determinant formulas for Gaussian quadratic functionals, forward line-shape theory, and related inverse convolution-resolvent techniques are antecedents; the contribution described here is the explicit single-functional triangular inverse with unknown linear factors and its exact oscillator parameter consequence. We do not address nonanalytic covariance kernels, noncentral or multivariate quadratic processes, finite-window or noisy spectral information, numerical stability, actual counting experiments, or equipment design. Historical priority and proof validity remain subject to external mathematical review.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Source}
+G. R. S. da Concei\c c\~ao and J. F. S. Diniz Filho, Count thresholds for discriminating Kubo, exchange and anharmonic dephasing from spontaneous line shapes, arXiv:2612.37552v1, 2026. \url{https://arxiv.org/abs/2612.37552}.
+
+\bibitem{CM}
+R. H. Cameron and W. T. Martin, Evaluation of various Wiener integrals by use of certain Sturm--Liouville differential equations, \emph{Bulletin of the American Mathematical Society} \textbf{51} (1945), 73--90.
+
+\bibitem{Siegert}
+A. Siegert, A systematic approach to a class of problems in the theory of noise and other random phenomena--III: examples, \emph{IRE Transactions on Information Theory} \textbf{4} (1958), 4--14.
+
+\bibitem{BrycDembo}
+W. Bryc and A. Dembo, Large deviations for quadratic functionals of Gaussian processes, \emph{Journal of Theoretical Probability} \textbf{10} (1997), 307--332.
+\end{thebibliography}
+\end{document}
+

@@ -230,6 +230,11 @@
 
 **[Haar partial traces: universal arbitrary-spectrum weak approximation and attainable free laws](Quantum-Information/HaarPartialTrace-ArbitrarySpectrum-FreeConvolution-AttainableLaws-20261229/README.md)** · Bounded second moment only, arbitrary environment growth, exact variance-profile weak-limit criterion and sharp achievable laws at every aspect ratio M/d, including quantized jumps and escape of variance. Two cold audits; classical fixed M/free array prior credited. [Paper](Quantum-Information/HaarPartialTrace-ArbitrarySpectrum-FreeConvolution-AttainableLaws-20261229/manuscript.pdf).
 
+
+**[Quadratic Gaussian lineshapes: exact analytic covariance inversion](Mathematical-Physics/Conceicao-Diniz-QuadraticGaussianCovarianceInverse-20261229/README.md)** · Recover the entire scaled analytic covariance and unknown linear parameters from one exact quadratic phase correlation, ideal oscillator explicitly from five Taylor orders. Classical forward determinant credited, no finite-data/hardware claims. Two cold audits. [Paper](Mathematical-Physics/Conceicao-Diniz-QuadraticGaussianCovarianceInverse-20261229/manuscript.pdf).
+
+**[Spectral diversity: sparse exact restriction certificate hierarchy](Geometry/Bryant-Tupper-SpectralDiversity-SparseRestrictionHierarchy-20261229/README.md)** · Operational necessary and sufficient criterion specialized to a fixed tensor product vs binomial powers, computable outer hierarchy over R/C. Classical Strassen/subsemiring extension credited; not intrinsic geometry or efficient membership. Two cold audits. [Paper](Geometry/Bryant-Tupper-SpectralDiversity-SparseRestrictionHierarchy-20261229/manuscript.pdf).
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
