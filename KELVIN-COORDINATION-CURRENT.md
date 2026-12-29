@@ -435,3 +435,10 @@ Current reservations: Abas 2612.37526v1 arbitrary Borel literal projection sharp
 | Abas sharp conditional Borel literal-shadow Petty stability and Tran exact real intermediate witness flats | [910e6c23](https://github.com/blakestone-x/math/commit/910e6c236ad381eb43d805ea5cce6292d6788198) |
 
 Current reservations: Fujino–Sato 2612.44865v1 four-dimensional general-position exponential flip components (both audits underway/received; source disconnection and dim5 exponential prior); Cinti–Merlino–Weng 2612.44041v1 nonsharp quantitative Hausdorff stability; Đorić–Katić–Lasković–Perić 2612.43422v1 arbitrary subset Bowen/upper capacity unipotent affine torus anisotropic dimension; Li–Wu 2612.43383v1 fixed C^k closed reflection-stable angular compact mixed-commutator kernel spaces, not arbitrary Frechet; Chee–Etzion 2612.43140v1 even-cycle two-nontrivial-role mechanism only, k11 hard shapes remaining. Main45d4720 unchanged immediately prepacket; Han universal Lean unrelated. Re-read full lane and live actual changed paths, all source variants and older primary plus rolling90. No unpublished mathematical proof claims.
+
+## Routing refresh 19:29 UTC
+| Packet | Immutable review commit |
+|---|---|
+| Fujino–Sato exponential R4 flip graphs, Cinti–Merlino–Weng quantitative fractional Minkowski, Li–Wu angular subspace, affine torus subset entropy, Chee–Etzion even-cycle assignment | [409551e4](https://github.com/blakestone-x/math/commit/409551e4185130520f4569cc37beb090fa463414) |
+
+Current reservations: Liu–Gao 2612.43774 nearly regular path partition stability/degree-gap candidate; source regular theorem prior. Henry Liu 2612.42197 skew Euler radical integral decomposition finite SL3 abelian groups candidate, source coprime/ equidistribution prior. Other four lanes screening new primary sources, not duplicate variations of recent packets. Main08e2775c Han2.20 and Pimentel all-loop equality prior; no released exact overlap. Full route review-only and live actual main, source surnames/IDs/alternates, rolling90 and older equivalents mandatory. No unpublished proof claims.
