@@ -3,6 +3,9 @@
 *Editorial ranking of selected current results, 29 December 2026. Ranked by breadth, direct relevance to an identified open question, and verification evidence; not a claim of absolute impact or priority. Every manuscript here is AI-assisted. Internal mathematical audits and Lean verification are not external peer review; novelty claims remain provisional.*
 
 
+
+**Priority correction (29 December):** [Allagan deficit-two asymptotics](Combinatorics/Allagan-Deficit-Two-Choice-Thresholds-0337-0344/README.md) are an independent certificate-based rediscovery of Yoon-Jong Lee's December 4–5 result; the eventual and exact finite threshold theorems remain distinct from that earlier work. The unrestricted sharp-adjunction conjecture was already refuted by [ElonSG/trureturing, PR #38249](https://github.com/the-omega-institute/trureturing/pull/38249) on December 2. Corrected PDFs, LaTeX and attribution are in the packet. No new claim on either earlier result.
+
 ### 10:44 CST — new complete answers and proof mechanisms
 
 | Priority | Result | Scope and evidence |
