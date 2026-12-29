@@ -5,3 +5,5 @@ For every finite irreducible transition matrix with positive local-time quotas a
 [PDF manuscript](manuscript.pdf) · [LaTeX source](manuscript.tex)
 
 **Status:** internally audited mathematical proof, not external peer review or absolute priority determination.
+
+[Companion exact target-subset classification](../Holmes-Peres-TargetSubsetMultipleCover-ExactStrictness-20261229/README.md).

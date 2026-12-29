@@ -1,0 +1,157 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\title{Multiple-cover times on arbitrary target sets:\\sharp strictness and single-target convex order}
+\author{Blake Stone\\\small Independent research, with substantial AI assistance}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend increasing-convex-order monotonicity of finite-state multiple-cover times under uniform speed-up to arbitrary nonnegative quotas, hence arbitrary target subsets. There is a precise exceptional case: if the sole target is the starting state then the mean is speed-independent by the classical return-time identity, but the entire distribution still decreases in ordinary convex order. For that case we identify exactly the thresholds above which the stop-loss inequality is strict. All other nonempty target configurations have strict stop-loss inequalities at every finite threshold, apart from deterministic one-state cases. Both discrete lazy chains and continuous-time uniform acceleration are covered.
+\end{abstract}
+
+\section{Main statement}
+
+Let $P$ be a finite irreducible transition matrix on $V$. For $q\in(0,1]$, set $P_q=(1-q)I+qP$. Write $\tau(q)$ for the first time by which the $P_q$-chain started at $x$ has visited each vertex $v$ at least $L_v$ times, counting time zero and all holds. Here the $L_v$ are \emph{nonnegative} integers. Analogously for an irreducible continuous-time generator $Q$ and $c>0$, let $\theta(c)$ be the first time by which the $cQ$-chain started at $x$ has accumulated local occupation time at least $a_v$ at every $v$, where $a_v\ge0$. In either model let $S$ be the subset of vertices with strictly positive quota. Write $T_s$ for the appropriate completion time, with $s=q$ or $s=c$.
+
+Holmes and Peres \cite{HP} prove strict mean monotonicity for positive quotas at \emph{all} vertices. Their quota-count and excursion identities yield a strengthening to increasing convex order for positive quotas \cite{Stone}. Here we obtain the full arbitrary target subset classification, including the exact equal-mean case. Increasing convex order means ordering expectations of all nondecreasing convex tests; for integrable real variables it is equivalent to all hinge (stop-loss) tests $\phi_z(t)=(t-z)_+$, $z\in\mathbb R$.
+
+\begin{theorem}\label{thm}
+For every $s_1<s_2$ in the corresponding speed domain,
+\[
+ \E_x(T_{s_2}-z)_+\le \E_x(T_{s_1}-z)_+
+ \qquad(z\in\mathbb R).
+\]
+Moreover the strictness and equality cases are exactly as follows.
+\begin{enumerate}
+\item If $S=\varnothing$, both completion times are zero. If $|V|=1$ and $S=\{x\}$, the times are deterministic, independent of speed: $L_x-1$ or $a_x$ respectively.
+\item If $|S|\ge2$, or $S\ne\varnothing$ and $x\notin S$, every finite-threshold inequality is strict.
+\item Suppose $|V|\ge2$ and $S=\{x\}$. In discrete time, $L_x=1$ gives the deterministic zero time. Otherwise let $b=L_x-1>0$ in discrete time and $b=a_x>0$ in continuous time. Let $\pi$ be the stationary probability of $P$ or $Q$, respectively. Then
+\[
+ \E_x T_s=b/\pi_x,\qquad T_s\ge b.
+\]
+The hinge inequality is an equality for $z\le b$ and is strict for every $z>b$. In particular the times decrease in \emph{ordinary convex order} because their means agree.
+\end{enumerate}
+In the nontrivial cases of item 3, variance strictly decreases.
+\end{theorem}
+
+The equal-mean formula in Theorem \ref{thm} is the classical Kac return-time relation in discrete time and its corresponding occupation-time calculation in continuous time. No novelty is claimed for that mean or for the underlying renewal and Markov identities. Our contribution is the exact convex ordering and complete threshold classification. As with \cite{HP}, no ordinary stochastic-order assertion or nonuniform speed-up assertion is made.
+
+\section{Conditional overshoot representation}
+Assume $|V|\ge2$ and $S\ne\varnothing$. For a skeleton chain $X$ with kernel $P$ started at $x$, let $S_v(k)$ be the index of its $k$th visit to $v$. For a positive integer quota-count vector $k$ indexed by $S$, set
+\[
+ \sigma(k)=\max_{v\in S}S_v(k_v),\qquad
+ r_v=k_v-1 \ (v\in S),\qquad
+ m(k,X)=\sigma(k)-\sum_{v\in S}r_v.
+\]
+There is no constraint $S_v(k_v)$ for unrequired vertices. Let $W=X_{\sigma(k)}\in S$ be the unique final required vertex and $J_v=\#\{0\le j<\sigma(k):X_j=v\}$.
+Set $r_v=0$ for $v\notin S$ only for bookkeeping; $m_v=J_v-r_v$. The final vertex has $m_W=0$ and each other required vertex has $m_v\ge1$; unrequired vertices have $m_v=J_v\ge0$. Thus $m(k,X)=\sum_v m_v\ge|S|-1$.
+
+In discrete time, attach an independent Bernoulli($q$) stack to each vertex, independent of $X$. Its $i$th physical visit either holds or uses the next skeleton step according to the $i$th entry. Define $K_v-1$ as the number of successes in the first $L_v-1$ local entries for $v\in S$. Then $K_v-1\sim\operatorname{Bin}(L_v-1,q)$ independently, and the quota is achieved at skeleton visit $S_v(K_v)$, as in \cite{HP}. Conditionally on $(K,X)$, take independent fresh geometric($q$) variables with support $\{1,2,\ldots\}$, and write $G_j(q)$ for their sum of length $j$.
+
+For $v\in S\setminus\{W\}$ the conditional total visits are $L_v-1+G_{m_v}(q)$, because the $m_v$th success after and including the quota visit is the final local departure. For $W$ the total is $L_W$. For unrequired $v$ the total is $G_{J_v}(q)$, from its entire unused stack up to its last departure (zero when $J_v=0$). All these sums use mutually independent stack tails or entire unrequired stacks. Counting total visits $\tau+1$ gives
+\begin{equation}\label{dis}
+ \tau(q)\mid(K,X)\stackrel{\rm law}{=}b+G_{m(K,X)}(q),
+ \qquad b=\sum_{v\in S}L_v-|S|.
+\end{equation}
+This formula includes the initial visit and self-transitions in the skeleton.
+
+In continuous time, choose $\gamma\ge\max_v(-Q_{vv})>0$ and take $P=I+Q/\gamma$ as the skeleton. Write $s=c\gamma$. Independent rate-$s$ local-clock Poisson processes, one for each vertex, implement the holding times. For $v\in S$, define $K_v-1$ as the Poisson count before local time $a_v$, giving independent Poisson($sa_v$) counts. The final skeleton index is again $\sigma(K)$. For $v\in S\setminus\{W\}$ the overshoot after $a_v$ is a sum of $m_v$ fresh rate-$s$ exponentials. At $W$ the quota is attained exactly. For $v\notin S$ its entire occupation is a sum of $J_v$ fresh exponentials. Independent increments and independence of the skeleton justify conditioning. Thus
+\begin{equation}\label{cts}
+ \theta(c)\mid(K,X)\stackrel{\rm law}{=}b+E_{m(K,X)}(s),
+ \qquad b=\sum_{v\in S}a_v,
+\end{equation}
+where $E_j(s)$ is the sum of $j$ independent rate-$s$ exponentials. Both sums have the convention of zero when $j=0$.
+
+\section{Increasing convex order, and strictness when the first-hit cost is positive}
+
+In this section $s=q$ in discrete time and $s=c\gamma$ in continuous time. For finite $z\in\mathbb R$ set $\phi(t)=(t-z)_+$, and define
+\[
+ F_j(s)=\E\phi(b+G_j(s))
+ \quad\hbox{or}\quad
+ F_j(s)=\E\phi(b+E_j(s)),\qquad
+ A_j(s)=F_{j+1}(s)-F_j(s).
+\]
+The following elementary identities underlie the positive quota proof \cite{Stone}. They remain valid for $j=0$: $A_j$ is nonnegative, nondecreasing in $j$ and at most $1/s$, by convexity and Lipschitz continuity of $\phi$. In particular
+\begin{equation}\label{fo}
+ F_j-F_{j'}\le (j-j')A_j\qquad(j,j'\ge0).
+\end{equation}
+Also $s\partial_sF_j=-jA_j$. This last identity follows by differentiating the rate-$s$ gamma density, or the generating function $(sw/(1-(1-s)w))^j$ of the geometric sum. Their respective derivatives, multiplied by $s$, equal $j$ times the distribution for $j$ terms minus that for $j+1$ terms. The case $j=0$ is constant. For $j\ge1$, the sum has unbounded support at every interior speed $s$, so $A_j(s)>0$ for finite $z$.
+
+For every $v\in S$ with $r_v=k_v-1\ge1$, put $\Delta_v=\sigma(k)-\sigma(k-e_v)$. As in \cite[Lemma 3.1]{HP}, if $R_{v,i}=S_v(i+1)-S_v(i)$ are successive excursion lengths, then
+\[
+ 0\le\Delta_v\le R_{v,r_v}\one_{\{W=v\}}.
+\]
+For any nonnegative bounded weight $w(\sigma(k))$, weighted exchangeability gives
+\[
+ \E_X\sum_{v\in S:r_v\ge1}r_v\Delta_v w(\sigma(k))
+       \le \E_X \sigma(k)w(\sigma(k)).
+\]
+Indeed on $W=v$ all the other \emph{required} counts are satisfied by the pre-arrival count plus the sum of the first $r_v$ excursion counts; this event and $\sigma(k)$ are invariant under permutations of those iid excursions. Thus $r_v$ times the expected weighted last excursion length equals the expected weighted sum of their lengths, bounded above by the expected weighted $\sigma(k)$ on $W=v$. Sum the disjoint final-state events. This is precisely the weighted argument of \cite{Stone} with the set of constraints restricted to $S$.
+
+Because $m(k,X)-m(k-e_v,X)=\Delta_v-1$, apply \eqref{fo} with $w=A_{m(k,X)}$, and subtract $\sum r_v$ from the weighted exchangeability bound:
+\begin{equation}\label{ineq}
+ \E_X\sum_{v\in S:r_v\ge1}r_v
+ (F_{m(k,X)}-F_{m(k-e_v,X)})
+ \le \E_X m(k,X)A_{m(k,X)} .
+\end{equation}
+For the independent quota-count masses $p_v(j;s)=\Pp(K_v=j)$, differentiate as in \cite[Lemma 4.1]{HP}:
+\[
+ s\partial_s p_v(j;s)=(j-1)p_v(j;s)-j p_v(j+1;s).
+\]
+Writing $H(s)=\E_{K(s),X}F_{m(K,X)}(s)$ for the hinge transform, combine the mass differentiation, reindexing the shifted terms, and $s\partial_sF_m=-mA_m$ to obtain
+\begin{align}
+ sH'(s)=\E_{K,X}\bigg[
+ &\sum_{v\in S:r_v\ge1}r_v
+       (F_{m(K,X)}-F_{m(K-e_v,X)})\nonumber\\
+ &-m(K,X)A_{m(K,X)}
+ \bigg].\label{deriv}
+\end{align}
+All manipulations are justified as in the positive quota proof: finite irreducibility gives $\E_X\sigma(k)\le C_P\sum_{v\in S}k_v$, $|F_m|\le|b-z|+m/s$, $|s\partial_sF_m|\le m/s$. The discrete counts have finite support and Poisson counts and their derivatives have locally uniformly summable factorial tails against polynomial growth. Geometric sums converge in mean to their number of terms at $q=1$, giving continuity at that endpoint by the same bound. By \eqref{ineq}, $H'(s)\le0$. This proves the claimed increasing convex order.
+
+If $|S|\ge2$ or if $x\notin S$, then $m(\mathbf 1,X)=\sigma(\mathbf 1)\ge1$. At $K=\mathbf1$, an event of positive probability at every interior speed, the sum in \eqref{deriv} is zero and the subtracted term is strictly positive. Thus $H'(s)<0$ at every finite threshold. Strictness for $q_2=1$ follows by inserting an intermediate speed and using continuity.
+
+\section{Singleton target at the starting state: ordinary convex order}
+
+Suppose $S=\{x\}$ and $|V|\ge2$. Let $R_i$ now denote successive positive return lengths of the skeleton to $x$. They are iid by the strong Markov property. The skeleton starts at $x$, hence with $r=k-1$ we have
+\[
+ \sigma(k)=\sum_{i=1}^r R_i,\qquad
+ m(k,X)=\sum_{i=1}^r(R_i-1).
+\]
+In both models $\E(K_x-1)=sb$ and each extra holding increment has mean $1/s$. The conditional representations therefore give
+\[
+ \E T_s=b+\frac{\E(K_x-1)(\E R_1-1)}{s}
+       =b\,\E R_1=b/\pi_x
+\]
+by the classical Kac identity \cite{Kac,LPW}. The mean equality uses only speed-independent return law of the skeleton. In continuous time the stationary distribution of the uniformized kernel is exactly that of $Q$. Equations \eqref{dis}--\eqref{cts} also give $T_s\ge b$, so all hinges with $z\le b$ have equal expectation at every speed. If $b=0$ in the discrete singleton case, $L_x=1$ and the time is identically zero.
+
+Now assume $b>0$ and $z>b$. For independent positive increments $U,V$ of the geometric or exponential law at interior speed, the inequality
+\[
+ \phi(b+V)-\phi(b)<V
+\]
+holds for every $V>0$. By convexity,
+$\phi(b+U+V)-\phi(b+U)\ge\phi(b+V)-\phi(b)$.
+On the event $U\ge z-b$, which has positive probability, the first difference is exactly $V$, giving strict inequality. Hence $A_1>A_0$. Monotonicity of the forward differences now implies
+\begin{equation}\label{strict}
+ F_m-F_0=\sum_{j=0}^{m-1}A_j < mA_m \qquad(m\ge1).
+\end{equation}
+The quota-count event $K_x=2$ has positive probability because $b>0$ in each model. On this event, $r=1$ and $m=R_1-1$, while reducing $k$ to1 gives $m'=0$. Thus the conditional expression in \eqref{deriv} is $F_m-F_0-mA_m$, nonpositive and strictly negative whenever $R_1\ge2$ by \eqref{strict}. The latter event has positive probability: irreducibility and $|V|\ge2$ imply $P(x,V\setminus\{x\})>0$. All other conditional expectations are nonpositive by \eqref{ineq}. We conclude $H'(s)<0$ for every $z>b$. Endpoint continuity again includes $q=1$.
+
+By equality of means, the hinge inequalities give ordinary convex order. The variance strictly decreases in the nontrivial cases: second moments are finite by block tail bounds for a finite irreducible chain with fixed quotas, and the positive hinge representation of the square together with strictness above $b$ gives strict second-moment inequality. Subtracting the common squared mean gives the variance claim. This completes the proof.
+
+\section{Scope}
+The previous all-positive-quota theorem and the underlying Holmes--Peres proof mechanisms are essential antecedents. This companion supplies arbitrary nonnegative quotas and all equality cases, including the ordinary convex-order comparison when returning to the initial vertex is the sole target. We credit classical Kac return means and do not claim a new mean identity. No general assertion is made about state-dependent speed, arbitrary holding distributions, infinite chains or ordinary stochastic order. The proof was developed with substantial AI assistance and independently reconstructed internally. Priority and external peer review remain unconfirmed.
+
+\begin{thebibliography}{9}
+\bibitem{HP} M.~Holmes and Y.~Peres, Monotonicity of multiple-cover times under uniform speed-up, arXiv:2612.04666v1 (2 December 2026). \url{https://arxiv.org/html/2612.04666v1}.
+\bibitem{Stone} B.~Stone, Multiple-cover times decrease in increasing convex order under uniform speed-up, companion manuscript, 29 December 2026.
+\bibitem{Kac} M.~Kac, On the notion of recurrence in discrete stochastic processes, \emph{Bull. Amer. Math. Soc.} \textbf{53} (1947), 1002--1010.
+\bibitem{LPW} D.~A. Levin and Y.~Peres, with contributions by E.~L. Wilmer, \emph{Markov Chains and Mixing Times}, second ed., AMS, 2017.
+\end{thebibliography}
+\end{document}
+
