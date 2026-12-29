@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=0.87in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\title{The sharp extremal stable diameter of uniform hypergraph colourings}
+\author{Blake Stone}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Cames van Batenburg asked for the stable diameter and stability threshold of hypergraph-colouring reconfiguration graphs. He subsequently gave a complete finite optimization characterization and proved stabilization by a palette of twice the number of vertices. We prove a sharp universal extremal bound: for every finite loopless hypergraph on \(n\) vertices and every palette of at least \(2n\) colours, the distance between two proper colourings differing on \(d\) vertices is at most \(d+\lfloor d/2\rfloor\). The stable diameter is consequently at most \(n+\lfloor n/2\rfloor\). For every uniformity \(r\geq2\) and every \(n\geq4(r-1)\), we construct an \(r\)-uniform hypergraph attaining this bound. The lower construction uses all \(r\)-sets meeting both shores of a balanced bipartition, rather than the complete uniform hypergraph.
+\end{abstract}
+
+\section{Introduction and statement}
+A finite hypergraph \(H=(V,E)\) is loopless here if every edge has at least two vertices. A proper \(k\)-colouring is a map from \(V\) to \([k]=\{1,\ldots,k\}\) in which no edge is monochromatic. The graph \(\mathcal R_k(H)\) has the proper colourings for vertices and joins two colourings if they differ on exactly one vertex. Distance is the minimum number of single-vertex recolourings, with infinite distance if no path exists. The \emph{stable diameter} is the eventual common finite diameter as \(k\) increases.
+
+Cames van Batenburg \cite[Section 7, Question 18]{Cames} asks for the stable diameter and the least palette size beyond which it remains fixed. His Lemma 15 bounds the diameter between \(n\) and \(2n-1\) at palettes at least two larger than the maximum effective degree. He \cite{He} subsequently gives an exact weighted order-deletion characterization of pair distances for \(k\geq2n\), an exact finite optimization description of the onset of stability, and closed formulas for complete uniform hypergraphs. In particular his broad upper for the stable diameter is \(2n\). We use his characterization and sharpen that upper to its best possible universal value, even within each fixed uniformity. The corresponding ordinary graph result is classical: the stable diameter is \(n+\mu(H)\) with \(\mu(H)\) the maximum matching size \cite{CCC}. We make no new claim concerning that result or He's general stability characterization.
+
+\begin{theorem}\label{thm:upper}
+Let \(H\) be a finite loopless hypergraph on \(n\geq1\) vertices. If \(k\geq2n\) and \(\alpha,\beta\) are proper \(k\)-colourings differing on \(d\) vertices, then
+\[
+ \operatorname{dist}_{\mathcal R_k(H)}(\alpha,\beta)
+ \leq d+\lfloor d/2\rfloor.
+\]
+Consequently the stable diameter of \(H\) is between \(n\) and \(n+\lfloor n/2\rfloor\).
+\end{theorem}
+
+\begin{theorem}\label{thm:sharp}
+For every integer \(r\geq2\) and every \(n\geq4(r-1)\), the maximum stable diameter over \(r\)-uniform hypergraphs on \(n\) vertices is exactly
+\[
+ n+\lfloor n/2\rfloor.
+\]
+In fact an explicit \(r\)-uniform hypergraph attains this diameter for every \(k\geq2n\).
+\end{theorem}
+
+\section{The universal upper}
+Let \(D=\{v:\alpha(v)\ne\beta(v)\}\), so \(|D|=d\). Choose a total ordering of the colours, reversing it if necessary so that at most \(\lfloor d/2\rfloor\) vertices in \(D\) have \(\alpha(v)>\beta(v)\). Let \(F\) consist of those vertices. Outside \(F\), every vertex that changes has \(\alpha(v)<\beta(v)\).
+
+Restrict to the hypergraph on \(V\setminus F\) with all original edges contained in \(V\setminus F\). Recolour each vertex of \(D\setminus F\) directly to its final colour in decreasing order of its initial colour \(\alpha(v)\), with ties broken arbitrarily. This order is proper at every step. Indeed, suppose changing \(v\) to \(\beta(v)\) creates a monochromatic edge. Because \(\beta\) is proper, that edge contains some other vertex \(u\) with \(\beta(u)\ne\beta(v)\). Such a vertex has not yet reached its final colour; it must be an unprocessed differing vertex, and its current colour is
+\[
+ \alpha(u)=\beta(v)>\alpha(v).
+\]
+But all vertices of strictly larger initial colour have already been processed. This is a contradiction.
+
+For clarity, He's weighted order-deletion result \cite[Section 2]{He} says the distance, for \(k\geq2n\), is
+\[
+ |D|+
+ \min_{B}\bigl(|B\cap D|+2|B\setminus D|\bigr),
+\]
+where the minimum is over sets \(B\subseteq V\) such that the restricted hypergraph on \(V\setminus B\) admits a proper one-change ordering from \(\alpha\) to \(\beta\). The set \(F\) just constructed is admissible and is contained in \(D\), so its cost is \(|F|\leq\lfloor d/2\rfloor\). This proves the pair bound.
+
+We add a direct implementation of the particular upper that also confirms that the palette bound \(2n\) is sufficient for the proposed order. Let \(C=\alpha(V)\cap\beta(V)\), and let
+\[
+ D_C=\{v\in D:\alpha(v),\beta(v)\in C\}.
+\]
+First order \(C\), reversing its order if needed so that at most half the vertices in \(D_C\) have downward colour transitions. Extend the ordering by placing colours used only in \(\alpha\) below \(C\), and colours used only in \(\beta\) above \(C\). Every downward transition lies in \(D_C\). The resulting \(F\) is therefore still of size at most \(\lfloor d/2\rfloor\).
+
+Write \(c=|\alpha(V)\cup\beta(V)|\), and let \(A_a,B_a\) denote the multiplicities of colour \(a\) in the two endpoints. The count of repeated colour occurrences is \(2n-c\). For each \(a\in C\), \(A_a+B_a\geq2\), so
+\[
+ 2n-c=\sum_{a\in\alpha(V)\cup\beta(V)}(A_a+B_a-1)
+ \geq \frac12\sum_{a\in C}(A_a+B_a)
+ \geq |D_C|\geq |F|.
+\]
+Thus there are enough colours unused by either endpoint to give each vertex of \(F\) a distinct temporary colour. First park those vertices in their temporary colours, then perform the direct decreasing-order sequence outside \(F\), and finally recolour the parked vertices to their target colours. An edge containing a vertex still parked cannot be monochromatic, since its temporary colour is absent from both endpoint palettes and distinct from every other temporary colour, and the edge has at least two vertices. Edges without parked vertices are proper by initial or final properness, or by the direct-order argument in the middle phase. The total number of moves is \(d+|F|\).
+
+For the diameter lower bound, assign distinct colours to all vertices and apply a fixed-point-free permutation of the palette. Since \(k\geq2n\geq2\), this is possible; both endpoints are proper and differ on every vertex. Their distance is at least \(n\). This completes the proof of Theorem \ref{thm:upper}.
+
+\section{A sharp extremal construction}
+First let \(n=2m\), and write \(h=r-1\), with \(m\geq2h\). Split the vertex set into \(A\) and \(B\), each of size \(m\). Take as hyperedges every \(r\)-element subset meeting both \(A\) and \(B\). A colour class in this hypergraph is proper precisely when it either lies entirely in one original shore or has size at most \(h\). Indeed a class meeting both shores and containing at least \(r\) vertices has an \(r\)-element subset meeting both shores, and the converse follows from the definition of the edges.
+
+Give \(\alpha\) colour \(0\) on \(A\) and colour \(1\) on \(B\); let \(\beta\) interchange the two colours. Both colourings are proper, and all \(2m\) vertices must change.
+
+Suppose that a recolouring path changes fewer than \(m\) vertices more than once. Delete all such multiply changed vertices, forming a set \(F\), and restrict the path to the induced hypergraph on \(V\setminus F\), discarding duplicate consecutive colourings. Every surviving vertex changes exactly once, directly to its target colour, and the surviving colourings use only the two endpoint colours. Both original shores retain at least one vertex, because \(|F|<m\). The number of survivors satisfies
+\[
+ N=2m-|F|\geq m+1\geq2h+1.
+\]
+The induced hypergraph still includes every \(r\)-element subset of survivors that meets both original shores. Thus every mixed colour class, meaning a class that meets both original shores, has size at most \(h\).
+
+Without loss of generality the first surviving change sends an original \(A\) vertex from colour \(0\) to colour \(1\). Colour \(1\) then contains that vertex and every surviving original \(B\) vertex. It is mixed, so it must have size at most \(h\). Until the first change from \(1\) to \(0\), that class remains mixed; the first moved vertex stays in it and all original \(B\) vertices are unchanged. Consequently colour \(0\) always contains at least \(N-h\geq h+1\) vertices, all from original \(A\).
+
+A first change from \(1\) to \(0\) would move an original \(B\) vertex, because each surviving vertex changes only once. It would make colour \(0\) mixed and of size at least \(h+2\), contradicting properness. Therefore such an opposite-direction change never occurs. This contradicts the requirement that every surviving original \(B\) vertex reaches its target colour. (If the initial direct change is itself impossible, there is already a contradiction.)
+
+Hence at least \(m\) distinct vertices of any recolouring path must change more than once. All \(2m\) vertices must change at least once, so every path has length at least \(3m\). This lower bound holds at every palette realising the two endpoints, and Theorem \ref{thm:upper} gives a matching upper for \(k\geq2n\).
+
+For odd \(n=2m+1\geq4h\), we have \(m\geq2h\). Add an isolated vertex to the construction on \(2m\) vertices and give it different initial and final colours. Restricting any path to the original vertices costs at least \(3m\) moves, and at least one more move is required at the isolated vertex. The upper is \(n+\lfloor n/2\rfloor=3m+1\), proving equality. This proves Theorem \ref{thm:sharp}.
+
+\section{Scope}
+For \(r=2\), the construction is the ordinary complete bipartite graph and agrees with the known stable matching-number identity. For \(r>2\), the construction differs from the complete \(r\)-uniform hypergraph, whose stable diameter He determined as \(n+\lfloor n/(2(r-1))\rfloor\). The new result concerns the universal sharp extremum over all \(r\)-uniform hypergraphs. We do not determine the optimal stability threshold of the constructed examples or the extremal diameter for every smaller \(n\). He's general weighted-deletion formula and cutoff are prior work, not claimed here as new. The present argument has undergone two independent internal mathematical checks, but not external peer review, and priority remains provisional. It was developed with substantial AI assistance.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Cames}
+W. Cames van Batenburg, \emph{Large diameter for \((\Delta+2)\)-colouring reconfiguration},
+\href{https://arxiv.org/abs/2611.17022}{arXiv:2611.17022}, 2026.
+\bibitem{He}
+Z. He, \emph{Stable recolouring diameter and palette thresholds for hypergraphs},
+\href{https://worldresearchstate.com/research/papers/WRS-P002691/v/1/}{WRS-P002691-v1}, 2026-12-03.
+\bibitem{CCC}
+S. Cambie, W. Cames van Batenburg and D. W. Cranston,
+\emph{Optimally reconfiguring list and correspondence colourings},
+European J. Combin. \textbf{115} (2024), 103798.
+\end{thebibliography}
+\end{document}
