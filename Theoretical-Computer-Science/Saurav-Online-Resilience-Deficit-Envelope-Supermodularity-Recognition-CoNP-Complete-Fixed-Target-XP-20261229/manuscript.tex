@@ -1,0 +1,180 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Recognizing supermodularity of the robust Hall deficit envelope: coNP-completeness and a fixed-target algorithm}
+\author{Blake Stone\\ \small Independent research, with AI assistance}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Saurav characterized universal single-matroid representability of online resource acquisition by supermodularity of a monotone robust Hall deficit envelope, and asked whether the envelope can be tested in polynomial time. We give a direct combinatorial certificate for failure: two disjoint positive-deficit task sets whose resource neighborhoods intersect in fewer resources than the target. Using this characterization, we reduce the balanced biclique problem to finding such a pair. Recognition is coNP-complete even with an initially operational, explicit unit-capacity bipartite resource graph and target equal to one more than the number of tasks. Conversely, matching boundaries and sink strongly connected components give an exact polynomial-time recognition algorithm for every fixed absolute target.
+\end{abstract}
+
+\section{Model and theorem}
+Let $J$ be the nonempty finite task set and let $R$ be the initial resource set. Adjacency in an explicit bipartite graph on $J,R$ means that a resource is compatible with a task; each resource can perform at most one task. For $A\subseteq J$, denote its resource neighborhood by $N(A)$ and define its Hall margin
+\[
+ h(A)=|N(A)|-|A|.
+\]
+In Saurav's model \cite{S}, the initial pool is operational if all tasks can be assigned simultaneously to distinct compatible resources. By Hall's theorem this is equivalent to $h(A)\geq0$ for every $A$. The source's robust Hall characterization gives the initial resilience
+\[
+ r_0=\min_{\varnothing\ne A\subseteq J} h(A).
+\]
+This is the maximum number of arbitrary initial resource failures that can be tolerated while still assigning all tasks.
+
+Fix an integer target $k>r_0$. Following \cite[Eq.~44]{S}, let $p(\varnothing)=0$ and $p(A)=[k-h(A)]_+$ for nonempty $A$. The monotone deficit envelope is
+\[
+ u(A)=\max_{B\subseteq A}p(B).
+\]
+The source's Theorem~27 characterizes universal single-matroid representability by supermodularity of $u$, the inequality
+\[
+ u(A)+u(B)\leq u(A\cup B)+u(A\cap B)
+ \qquad(A,B\subseteq J).
+\]
+Its Proposition~28 gives an equivalent disjoint-set criterion and establishes recognition in coNP, leaving the polynomial-time recognition question open. Section~9 repeats this question concerning the initial pool.
+
+\begin{theorem}\label{thm:main}
+Recognizing supermodularity of the robust Hall deficit envelope is coNP-complete for explicitly represented initially operational bipartite resource graphs and integer target $k>r_0$. This holds even when $k=|J|+1$, all resources have unit capacity, and each task has at least $|J|$ resource neighbors. The complementary existence of a violation is NP-complete.
+\end{theorem}
+In particular, a polynomial-time recognition algorithm, or a polynomial-time algorithm that outputs a violation or correctly reports its absence, would imply $\mathrm P=\mathrm{NP}$. This does not concern computing the resilience of a fixed pool or evaluating an individual envelope value, which are polynomial-time operations in the source.
+
+\section{An exact small-overlap certificate}
+\begin{lemma}\label{lem:overlap}
+The envelope $u$ fails supermodularity if and only if there exist disjoint nonempty task sets $P,Q$ satisfying
+\begin{equation}\label{eq:cert}
+ h(P)<k,\qquad h(Q)<k,\qquad |N(P)\cap N(Q)|<k.
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \cite[Proposition 28]{S}, $u$ is supermodular if and only if it is superadditive on disjoint sets. We use that equivalence and provide its short proof below for completeness.
+
+Suppose disjoint $A,B$ violate superadditivity. By monotonicity, both $u(A),u(B)$ are positive. Choose maximizing subsets $P\subseteq A,Q\subseteq B$ in the envelope, so both are nonempty and $u(A)=k-h(P)$, $u(B)=k-h(Q)$. For disjoint $P,Q$, exact neighborhood counting gives
+\[
+ h(P\cup Q)=h(P)+h(Q)-|N(P)\cap N(Q)|.
+\]
+Thus
+\[
+ u(A\cup B)\geq k-h(P\cup Q)
+ =u(A)+u(B)-k+|N(P)\cap N(Q)|.
+\]
+Violation forces the overlap to be less than $k$. This proves necessity.
+
+Conversely, suppose \eqref{eq:cert} holds. Set $a=u(P)>0,b=u(Q)>0$. For any $Z\subseteq P\cup Q$, if $Z$ is empty or contained in one side then $p(Z)\leq\max(a,b)<a+b$. Otherwise $Z_1=Z\cap P$ and $Z_2=Z\cap Q$ are nonempty, and
+\begin{align*}
+ k-h(Z)
+ &= (k-h(Z_1))+(k-h(Z_2))-k
+       +|N(Z_1)\cap N(Z_2)|\\
+ &\leq a+b-k+|N(P)\cap N(Q)|<a+b.
+\end{align*}
+Since $a+b>0$, clipping at zero preserves the strict bound. Every possible $Z$ has $p(Z)<a+b$; maximizing over the finitely many subsets gives $u(P\cup Q)<u(P)+u(Q)$, a disjoint violation.
+\end{proof}
+
+For the source equivalence, necessity follows directly from $u(\varnothing)=0$. For sufficiency assume disjoint superadditivity. Given arbitrary $A,B$, choose maximizing subsets $P\subseteq A,Q\subseteq B$. If either envelope value vanishes the conclusion follows by monotonicity. Otherwise $P,Q$ are nonempty. If disjoint, their superadditivity proves the desired inequality. If they intersect, the uncapped function $a(Z)=k-h(Z)$ is supermodular on intersecting nonempty subsets since $h$ is coverage minus cardinality. Hence
+\[
+ u(A)+u(B)=a(P)+a(Q)
+ \leq a(P\cup Q)+a(P\cap Q)
+ \leq u(A\cup B)+u(A\cap B).
+\]
+This is the source's argument in \cite[Appendix A.15]{S}, not an independent novelty claim.
+
+The certificate \eqref{eq:cert} can be verified by scanning explicit incidences, without evaluating any envelope maxima. In particular, non-supermodularity has a polynomial-size NP certificate consisting only of the two task subsets.
+
+\section{Reduction from balanced biclique}
+We reduce from the classical NP-complete Balanced Complete Bipartite Subgraph problem \cite{GJ,J}: given a simple bipartite graph $G=(X,Y,E_G)$ and an integer $1\leq r\leq\min(|X|,|Y|)$, decide whether it contains a complete bipartite subgraph with $r$ vertices on each side. We recall a classical proof of its hardness at the end.
+
+Let $H$ be the bipartite complement of $G$ across $X,Y$; its edges represent conflicting pairs. Put
+\[
+ e=|E(H)|,\qquad L=e+2,\qquad C=(r-1)L+1.
+\]
+For every choice vertex $v\in X\cup Y$ make $L$ distinct tasks $(v,j)$, $1\leq j\leq L$. Write $J_X,J_Y$ for the tasks from the two sides, and
+\[
+ n=|J|=L(|X|+|Y|),\qquad k=n+1.
+\]
+Construct the following disjoint groups of initial resources, each a distinct unit-capacity resource:
+\begin{enumerate}
+ \item $n$ universal resources, each compatible with all tasks.
+ \item $C$ private resources for each side, compatible with all tasks on that side only.
+ \item One conflict resource for every edge $xy$ of $H$, compatible with exactly the $2L$ task copies of $x$ and $y$.
+\end{enumerate}
+The graph has $n+2C+e$ resources and polynomially many explicitly specified incidences; indeed $e\leq|X||Y|$, $L=e+2$ and $C\leq n$. Multiple distinct resources may have identical compatibility sets, as permitted by the source model, but all individual incidences are simple.
+
+Every nonempty task subset $S$ has all $n$ universal neighbors. Consequently $h(S)\geq n-|S|\geq0$, and the initial pool is operational. To see that $k>r_0$ on every valid biclique input, choose any $r$ choice vertices on one side and all their task copies. Their margin is at most
+\[
+ n+C+e-rL=n+1+e-L=n-1<k.
+\]
+Thus the target is admissible even for no-instances. Each task has at least $n$ resource neighbors as claimed.
+
+\section{Correctness on arbitrary subsets}
+For any task subset $S$ write $V(S)$ for the choice vertices having at least one task copy in $S$. We first show that a pair satisfying \eqref{eq:cert} is necessarily supported on opposite pure sides. Both nonempty sets see all $n=k-1$ universal resources. If both contain a task from the same side, their overlap also contains that side's $C\geq1$ private resources and so reaches $k$. If either set meets both sides, it shares a side with every nonempty partner. Hence, after possibly swapping the sets, $P\subseteq J_X$ and $Q\subseteq J_Y$.
+
+For a nonempty pure-side set $S$, let $d_H(V(S))$ count the conflict edges incident to its selected choice vertices on that side. Its margin is exactly
+\[
+ h(S)=n+C+d_H(V(S))-|S|.
+\]
+In particular $h(S)<k=n+1$ holds precisely when
+\[
+ |S|\geq C+d_H(V(S)).
+\]
+If $|V(S)|\leq r-1$, then $|S|\leq(r-1)L<C$, impossible. Conversely, taking all copies of any $r$ choices produces a positive-deficit set, because
+\[
+ C+d_H(V(S))\leq (r-1)L+1+e=rL-1<rL=|S|.
+\]
+These implications hold without any uniform-degree assumption.
+
+For pure sets $P\subseteq J_X,Q\subseteq J_Y$, their shared neighbors are exactly the $n$ universal resources plus conflict resources for edges joining $V(P)$ to $V(Q)$. Hence
+\[
+ |N(P)\cap N(Q)|=n+e_H(V(P),V(Q)).
+\]
+Since $k=n+1$, the overlap condition in \eqref{eq:cert} holds if and only if there is no conflict edge between the selected choice vertices.
+
+If $G$ contains a balanced biclique $X_0,Y_0$ of size $r$ each, take all task copies of these choices to get $P,Q$. Both have positive deficit, they are disjoint, and the overlap is exactly $n<k$. The certificate proves non-supermodularity. Conversely if non-supermodularity holds, the certificate and the purity argument give disjoint sets on opposite sides, selecting at least $r$ choices each and with no conflict edges across the selected choices. Every cross pair is therefore an edge of $G$. Choosing any $r$ vertices from each side gives a balanced biclique.
+
+This is a polynomial many-one reduction to non-supermodularity. Combined with Lemma~\ref{lem:overlap}'s polynomial certificate it establishes Theorem~\ref{thm:main}. Validity of initial operationality and target can be checked separately in polynomial time, via matching and the source's forced minimum-cut computations of $r_0$; alternatively all instances in the reduction satisfy the promises.
+
+\section{An exact algorithm for every fixed target}
+We now give a complementary recognition algorithm for fixed \emph{absolute} target $k$, not fixed improvement $k-r_0$.
+\begin{theorem}\label{thm:xp}
+In the explicit initially operational model, supermodularity can be recognized, and any violation returned as an explicit disjoint pair, in time polynomial in the input size times $(|R|+1)^{2(k-1)}$. Thus recognition is polynomial-time for each fixed $k$ (an XP algorithm in $k$).
+\end{theorem}
+\begin{proof}
+Choose by bipartite matching a matching saturating all tasks, viewed as an injection $M:J\to R$ with $M(i)\in N(\{i\})$. Since $M(S)\subseteq N(S)$ and $|M(S)|=|S|$, for every task subset $S$,
+\[
+ h(S)=|N(S)\setminus M(S)|.
+\]
+Write $B(S)=N(S)\setminus M(S)$, its matching boundary. A nonempty set of positive deficit thus has $|B(S)|\leq k-1$.
+
+Enumerate all resource subsets $B\subseteq R$ with $|B|\leq k-1$. For each, form a directed graph $D_B$ on tasks: for every task $i$ and each matched resource $M(j)$ adjacent to $i$ with $M(j)\notin B$, include the arc $i\to j$. Loops can be omitted. Mark a task forbidden if it has an unmatched resource neighbor outside $B$.
+
+A subset $S\subseteq J$ satisfies $B(S)\subseteq B$ if and only if it is successor-closed in $D_B$ and contains no forbidden task. Indeed, closure and avoidance imply that every resource neighbor of $S$ outside $B$ is matched to some task of $S$; otherwise either a forbidden task is present or an arc leaves $S$. Conversely, if $B(S)\subseteq B$, every resource neighbor outside $B$ belongs to $M(S)$, precisely implying closure and avoidance.
+
+For each $B$ save the vertex sets of all sink strongly connected components of the full graph $D_B$ having no forbidden vertex. Each saved set $C$ is nonempty, closed and avoids the forbidden tasks, so $h(C)=|B(C)|\leq|B|\leq k-1$. Conversely every nonempty positive-deficit set $S$ contains a saved component. To see this take $B=B(S)$, which is enumerated. The set $S$ is successor-closed and avoids forbidden tasks. In the finite condensation DAG of $D_B$, starting in any strongly connected component in $S$ and repeatedly following outgoing arcs terminates at a global sink still in $S$. The sink contains no forbidden vertex and is saved. Here the sink is in the full graph, not merely in a graph from which forbidden vertices have been deleted.
+
+Finally test every pair of saved sets for disjointness and neighborhood overlap less than $k$. Each saved set already has positive deficit, so a passing pair is a certificate by Lemma~\ref{lem:overlap}. If a violation exists, take disjoint $P,Q$ from that lemma and choose saved nonempty positive-deficit components $C\subseteq P,D\subseteq Q$ as above. They are disjoint and monotonicity of neighborhoods ensures
+\[
+ |N(C)\cap N(D)|\leq |N(P)\cap N(Q)|<k.
+\]
+The pair is tested and passes. Thus the algorithm is exact.
+
+There are at most $(|R|+1)^{k-1}$ enumerated boundaries: encode each subset of size at most $k-1$ by its sorted indices padded with zeros to length $k-1$. For $k=1$ the only boundary is empty. Each boundary permits at most $|J|$ saved sink components. Building $D_B$, computing the forbidden flags, finding the components and calculating their resource neighborhoods all take polynomial graph time per boundary. Testing the at most $|J|^2(|R|+1)^{2(k-1)}$ pairs also takes polynomial time per pair. The enumeration depth can be capped at $|R|$ for binary-encoded very large targets. This proves the stated XP bound.
+\end{proof}
+This algorithm does not assert fixed-parameter tractability in $k$ or $\Delta=k-r_0$.
+
+\section{Consequences and scope}
+By Saurav's previously proved Theorem~27, recognizing universal single-matroid representability is coNP-complete for the same initial graph and target input. By the source's Theorem~30, the same is true for recognition of existence of a universally offline-optimal online acquisition policy under its stipulated unit costs, unrestricted candidate capabilities, adversarial arrival order and almost-sure success requirement. Both consequences use the earlier equivalences directly; no new matroid or online-optimality characterization is claimed.
+
+The hardness is for general target $k$, which varies in the reduction. Theorem~\ref{thm:xp} provides polynomial-time recognition for fixed absolute target; neither fixed improvement $k-r_0$ nor bounded capability size is classified here. We also do not claim a separation of P and NP.
+
+\section*{Classical source problem}
+For completeness, balanced biclique hardness follows from the standard nonincidence reduction from CLIQUE, as in the classical result \cite{GJ,J}. Given a graph $K$ of order $v$ and a clique target $r$ with $2\leq r<v$, form a bipartite graph between vertices of $K$ and edges of $K$, adjacent precisely for nonincidence. A complete bipartite subgraph with $v-r$ vertices on the vertex side and $\binom r2$ vertices on the edge side exists exactly when the remaining $r$ original vertices contain all $\binom r2$ edges. Pad the side with the smaller target by adding universal dummy vertices, in number equal to the target difference, to turn the two unequal targets into their maximum common target. A biclique of this common size on each side uses at least the original target number of original vertices on both sides. Thus the padded instance is equivalent and has polynomial size. Ordinary trivial input sizes or too few edges are handled in advance. This recalls established biclique hardness, not a new hardness result for that source problem.
+
+\paragraph{Disclosure.}
+The proof was developed with AI assistance and independently adversarially reviewed; these internal checks are not formal verification or peer review. The source's robustness, deficit-envelope, and matroid equivalence results and the classical biclique complexity are credited explicitly.
+
+\begin{thebibliography}{9}
+\bibitem{S} K. Saurav, The price of online resilience in resource acquisition, \href{https://arxiv.org/html/2612.44189v1}{arXiv:2612.44189v1}, 2026. Section 7.1, Proposition 28, and Section 9.
+\bibitem{GJ} M. R. Garey and D. S. Johnson, \emph{Computers and Intractability: A Guide to the Theory of NP-Completeness}, Freeman, 1979. Problem GT24.
+\bibitem{J} D. S. Johnson, The NP-completeness column: An ongoing guide (twentieth edition), \emph{Journal of Algorithms} 8 (1987), 438--448, \href{https://doi.org/10.1016/0196-6774(87)90021-6}{DOI}, especially p.~446.
+\end{thebibliography}
+\end{document}

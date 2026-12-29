@@ -1,0 +1,14 @@
+import Full
+#print axioms DeficitEnvelopeFormal.neigh_mono
+#print axioms DeficitEnvelopeFormal.neigh_union
+#print axioms DeficitEnvelopeFormal.envelope_mono
+#print axioms DeficitEnvelopeFormal.deficit_le
+#print axioms DeficitEnvelopeFormal.envelope_empty
+#print axioms DeficitEnvelopeFormal.envelope_attained
+#print axioms DeficitEnvelopeFormal.raw_le
+#print axioms DeficitEnvelopeFormal.attained_positive
+#print axioms DeficitEnvelopeFormal.raw_disjoint
+#print axioms DeficitEnvelopeFormal.raw_supermodular
+#print axioms DeficitEnvelopeFormal.small_overlap_violation
+#print axioms DeficitEnvelopeFormal.violation_has_small_overlap
+#print axioms DeficitEnvelopeFormal.exact_small_overlap

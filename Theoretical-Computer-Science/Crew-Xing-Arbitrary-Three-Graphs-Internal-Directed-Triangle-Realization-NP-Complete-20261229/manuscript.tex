@@ -1,0 +1,323 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Internal realization of arbitrary 3-graphs with identical strong-line paths is NP-complete}
+\author{Blake Stone \and AI-assisted research}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We consider the natural extension of Crew and Xing's internal
+realizability condition to arbitrary 3-uniform hypergraphs: the
+listed triples are exactly the directed triangles of an oriented
+graph, not necessarily a tournament. We show its recognition problem is
+NP-complete even when every strong-line component is the same
+12-vertex path, the maximum degree of the shadow graph is at most
+eight, and every shadow edge belongs to at most two listed triples.
+The reduction from positive linear Not-All-Equal 3-SAT with
+four occurrences per variable is bijective on satisfying assignments
+and shadow orientations. Signed Not-All-Equal constraints on
+strong-line components give an exact Boolean description. This is
+not a hardness result for tournament recognition.
+\end{abstract}
+
+\section{Problem and main theorem}
+An oriented graph $D$ on vertex set $V$ has at most one directed arc on
+each unordered vertex pair, and has no loops. Write $c_3(D)$ for
+the 3-uniform hypergraph on $V$ whose edges are the three-element
+sets inducing directed cycles of length three.
+We consider the natural extension of Crew and Xing's internal
+realizability condition (\cite{CX}, Definition 6 in Section 4) to
+arbitrary, possibly not very-connected 3-uniform hypergraphs. Thus
+$H=(V,E)$ is \emph{internally realizable} if there exists an
+oriented graph $D$ on $V$ with $H=c_3(D)$.
+Their polynomial tournament algorithm does not decide this relaxation:
+an internal orientation need not complete without extra cycles.
+
+The shadow $S(H)$ has vertex set $V$ and one edge for each pair
+contained in a listed hyperedge. The strong line graph $SL(H)$
+has vertex set $E$, with two distinct hyperedges adjacent when they
+intersect in exactly two vertices. The source's signed 2-coloring test (Theorem 7) gives a necessary
+condition in its setting; the same pair-consistency argument applies
+componentwise to arbitrary 3-graphs as shown below. The source also
+gives examples where that necessary condition is insufficient.
+We classify the natural extended internal recognition problem;
+we do not assert hardness for tournaments or for the very-connected
+domain, nor a solution of an explicitly numbered complexity question.
+
+\begin{theorem}\label{thm:main}
+Internal realizability of finite 3-uniform hypergraphs is
+NP-complete even with all of the following restrictions:
+\begin{enumerate}
+\item every component of $SL(H)$ is the 12-vertex path $P_{12}$;
+\item the shadow has maximum degree at most eight;
+\item every shadow edge belongs to at most two listed hyperedges.
+\end{enumerate}
+On these instances the componentwise signed 2-coloring condition
+is automatic.
+\end{theorem}
+
+The reduction will use the exact restricted positive
+Not-All-Equal 3-SAT theorem of Darmann and D\"ocker \cite{DD}:
+each clause has three distinct variables, every variable occurs
+exactly four times, and any two clauses share at most one variable.
+Their NP-completeness result is indispensable for the identical
+component sizes. The ordinary monotone NAE problem has older
+hardness results, including Schaefer's dichotomy \cite{Sch}.
+We do not claim a first NP-hard graph orientation problem;
+in particular, threshold optimization of cyclic-triangle counts
+in tournament completions \cite{Hex} is a distinct task.
+
+\section{Exact Boolean description}
+Every listed hyperedge requires all its pairs to be arcs of
+any internal realization. Removing all other arcs preserves the
+listed triangles and cannot introduce an unwanted directed cycle.
+It follows that internal realizability is exactly the existence
+of an orientation of $S(H)$ in which listed triples are cyclic and
+unlisted shadow triangles are transitive. Orientations of the
+shadow are polynomial-size certificates, verifiable by inspection
+of every triple, so the problem belongs to NP.
+
+Fix a cyclic reference order on every listed triple. There are
+exactly two ways of making it cyclic, represented by a Boolean
+sign. Two triples sharing a pair impose an equality or inequality
+on their signs so that the common arc is consistent. This is
+the componentwise version of the signed propagation condition
+from \cite{CX}. Solve these
+parity constraints by graph traversal on $SL(H)$, and reject if
+inconsistent. Otherwise choose one consistent assignment of
+signs per component; all consistent assignments result by
+independently flipping the signs of each component.
+Each shadow edge now has an orientation given by one component
+flip or its negation, relative to a fixed order of the edge.
+
+For every unlisted triangle in the shadow, choose a cyclic
+reference order. Express the three edge orientations as Boolean
+literals indicating agreement with that order. The triangle
+is cyclic exactly if the three literals all have the same value.
+Thus one Not-All-Equal constraint forbidding this event is
+necessary and sufficient. Repeated literals or variables within
+a constraint are allowed. Enumerating the triangles takes at
+most cubic time in $|V|$. Together with the signed consistency
+test this gives a polynomial-size exact NAE formulation,
+with at most one variable per strong-line component.
+The hardness construction below implements these constraints
+conversely.
+
+\section{Reduction: clauses and wires}
+Use a positive linear four-occurrence NAE-3-SAT instance as in
+\cite{DD}. For a clause $(x,y,z)$ make three public vertices
+$A,B,C$, unique to that clause. The ordered pairs $(A,B)$, $(B,C)$, and $(C,A)$ represent
+$x,y,z$, respectively.
+The public clause triple itself is \emph{not} listed in $H$.
+A variable that is true will orient its occurrence edges in
+their assigned order; a false variable reverses them.
+
+For each variable arbitrarily order its four occurrence edges.
+Join consecutive occurrences by three wires, each using two new
+private vertices. A wire joining the ordered pairs $(a,b)$ and
+$(c,d)$ has the ordered vertex list
+\[
+(w_0,w_1,w_2,w_3,w_4,w_5)=(a,b,u,v,c,d)
+\]
+and the four listed hyperedges
+\[
+\{a,b,u\},\quad\{b,u,v\},\quad\{u,v,c\},\quad\{v,c,d\}.
+\tag{1}
+\]
+Here $u,v$ are private to this wire and all six vertices are
+distinct: two occurrences of one variable belong to different
+clauses. Add no other listed triples.
+
+\begin{center}
+\setlength{\unitlength}{1mm}
+\begin{picture}(120,26)
+\put(10,12){\circle*{1.5}}\put(30,12){\circle*{1.5}}
+\put(50,12){\circle*{1.5}}\put(70,12){\circle*{1.5}}
+\put(90,12){\circle*{1.5}}\put(110,12){\circle*{1.5}}
+\put(10,12){\line(1,0){20}}
+\put(30,12){\line(1,0){20}}
+\put(50,12){\line(1,0){20}}
+\put(70,12){\line(1,0){20}}
+\put(90,12){\line(1,0){20}}
+\put(10,17){\makebox(0,0){$a$}}
+\put(30,17){\makebox(0,0){$b$}}
+\put(50,17){\makebox(0,0){$u$}}
+\put(70,17){\makebox(0,0){$v$}}
+\put(90,17){\makebox(0,0){$c$}}
+\put(110,17){\makebox(0,0){$d$}}
+\qbezier(50,12)(30,-2)(11,12)
+\qbezier(70,12)(50,2)(31,12)
+\qbezier(90,12)(70,-2)(51,12)
+\qbezier(110,12)(90,2)(71,12)
+\end{picture}
+\par\smallskip\small Undirected shadow of the wire.
+\end{center}
+Each consecutive triple is required to be cyclic: forward
+consecutive edges force backward distance-two edges and vice
+versa. The two private vertices keep all cross-clause public
+pairs absent. If the source has $n$ variables, its $4n$
+occurrences yield $4n/3$ clauses and $4n$ public vertices, with
+$6n$ private vertices from $3n$ wires. Thus the output
+has $10n$ vertices and $12n$ listed triples.
+
+\begin{lemma}\label{lem:wire}
+The four listed triples in any wire force all consecutive
+list-edge signs to agree. There are exactly two consistent
+orientations of the wire shadow, one for each sign.
+\end{lemma}
+\begin{proof}
+In a consecutive triple $(w_i,w_{i+1},w_{i+2})$ the cycle
+condition forces the two consecutive edges to point in the
+same direction relative to list order. Inducting over the
+four triples forces all five signs to agree. Each distance-two
+edge is then directed oppositely to close its listed cycle.
+These directions determine all wire-shadow arcs and give
+a cycle in every listed triple.
+\end{proof}
+
+Consecutive wires of one variable share their common occurrence
+edge and therefore propagate the same sign. Different variables'
+wires share no pair: private vertices never recur, and a listed
+triple having two public vertices contains precisely its own
+variable's occurrence edge within one clause. Two different
+occurrence edges in one clause share only one endpoint.
+
+\section{No unintended shadow triangles}
+\begin{lemma}\label{lem:tri}
+The shadow triangles of the constructed hypergraph are precisely
+the four listed triples of each wire and the unlisted public
+clause triangles.
+\end{lemma}
+\begin{proof}
+The shadow of one wire is the square of a path on its six list
+vertices: pairs exist exactly when their index difference is
+at most two. Its triangles are therefore exactly the four
+consecutive triples. The only public--public pairs in a wire
+are its two endpoint occurrence edges: all cross-clause pairs
+of public endpoints have index difference at least three.
+Every occurrence appears in at least one wire because every
+variable appears exactly four times. Hence the induced shadow
+on public vertices is a disjoint union of clause triangles.
+
+Consider a triangle containing a private vertex of a wire.
+Both its other vertices must belong to the same wire because
+the private vertex has no other neighbors. If either is private,
+their mutual adjacency is necessarily a wire adjacency. If
+both are public, the private vertex at index 2 has possible
+public neighbors at indices $0,1,4$; the private vertex at
+index 3 has public neighbors at indices $1,4,5$. A choice
+from different endpoint clauses has no public--public edge
+at all. A choice from the same clause consists precisely of
+the two endpoints of an occurrence edge, already a wire edge.
+Thus the putative triangle is in the path-square of this wire,
+so is listed. The claimed list is exhaustive.
+\end{proof}
+
+A satisfying NAE assignment gives a common orientation sign
+to the three wires of each variable. By Lemma~\ref{lem:wire},
+every listed triple is cyclic, and all orientations are
+consistent where two wires meet. The clause triangle would
+be cyclic exactly if all three occurrence directions agreed
+with its reference cyclic order or all three disagreed.
+Satisfaction makes it transitive. Lemma~\ref{lem:tri} rules
+out any further unwanted triangle. Thus the shadow orientation
+realizes $H$ internally.
+
+Conversely, restrict any internal realization to the shadow.
+All listed triples must be cyclic, so Lemma~\ref{lem:wire}
+gives a common sign for each variable. Each unlisted clause
+triangle is not cyclic, so each clause has both signs.
+The resulting assignment satisfies the source instance.
+Every sign assignment determines all wire arcs, and hence
+all shadow arcs. This gives a bijection between satisfying
+truth assignments and realizing orientations of the shadow,
+rather than merely existence. We make no counting-complexity
+claim here. The reduction is a polynomial many-one reduction.
+
+\section{The simultaneous structural restrictions}
+Within a wire, its four listed triples intersect in two
+vertices exactly when consecutive; two steps apart they
+share one vertex and further apart they share none.
+Consecutive wires of a variable share precisely their common
+occurrence edge, which occurs in only the adjacent endpoint
+triples. Their strong-line paths therefore concatenate.
+The nonconsecutive wires of this variable have distinct
+occurrences. Different variables share no pair, as above.
+It follows that the strong line graph has exactly one path
+on $4+4+4=12$ vertices per variable and no other edges.
+
+Each private vertex has shadow degree at most four.
+A public vertex lies on two clause occurrence edges and has
+exactly two public neighbors. For a first or last occurrence
+of one variable, either endpoint gains at most two private
+neighbors. For a middle occurrence the ordered first endpoint
+is $w_4$ in the incoming wire (two private neighbors) and
+$w_0$ in the outgoing wire (one private neighbor); the ordered
+second endpoint is $w_5$ in the incoming wire (one private
+neighbor) and $w_1$ in the outgoing wire (two private neighbors).
+Thus each of the two occurrence edges at a public vertex
+accounts for at most three private neighbors, giving degree
+at most $2+3+3=8$.
+Every pair in the shadow is contained in at most two listed
+triples: pairs involving a private vertex occur in one
+path-square, where consecutive indices may lie in at most
+two consecutive triples and distance-two indices lie in one.
+A public occurrence pair lies in one or two endpoint triples.
+This proves all three restrictions and establishes
+Theorem~\ref{thm:main}.
+
+Every signing of a disjoint union of paths is consistently
+2-colorable by parity propagation, so the necessary componentwise
+signed test is automatic. For any number $r$ of $P_{12}$
+components, take $r$ vertex-disjoint strips on 14 list vertices,
+with the 12 consecutive triples specified in each. Their
+path-square orientations directed forward on consecutive
+edges and backward on distance-two edges realize exactly
+these triples. Hence the unlabeled abstract strong line graph
+alone cannot distinguish internal yes and no instances in
+this family: our no-instances have the same abstract path
+collections as some yes-instances. This does not assert
+anything about which abstract strong-line graphs admit
+\emph{tournament} realizations.
+
+\section{Reproducibility and scope}
+Run the accompanying \texttt{verify.py} with
+\texttt{python3 verify.py}. It checks both the affine-plane
+order-three NO instance (9 variables, 12 clauses, 90 target
+vertices, 108 triples, 0 of 512 assignments satisfying) and
+a cyclic Latin-square YES instance (12 variables, 16 clauses,
+120 target vertices, 144 triples, 90 of 4096 assignments
+satisfying). For all 4,608 assignments it verifies exact
+orientation-vs-NAE correspondence, and checks the shadow
+triangle lists, pair multiplicity, degree bounds and $P_{12}$
+components. The exhaustive finite corroboration is not a
+substitute for the general proof.
+We claim no minimality of component size or maximum degree,
+and do not extend hardness to tournament or very-connected
+recognition.
+
+\paragraph{Disclosure.}
+The manuscript was developed with substantial AI assistance,
+including mathematical proof construction, internal checking
+and exact combinatorial experiments. Internal validation is
+not external peer review; priority remains subject to
+further scrutiny.
+
+\begin{thebibliography}{99}
+\bibitem{CX} L. Crew and Y. Xing, Recognizing 3-uniform
+hypergraphs arising from tournaments, 14 December 2026.
+\href{https://arxiv.org/abs/2612.22553}{arXiv:2612.22553v1}.
+\bibitem{DD} A. Darmann and J. D\"ocker, On a simple hard variant
+of Not-All-Equal 3-Sat, \emph{Theoret. Comput. Sci.} 815 (2020).
+\href{https://doi.org/10.1016/j.tcs.2020.02.010}{doi:10.1016/j.tcs.2020.02.010}.
+\bibitem{Sch} T. J. Schaefer, The complexity of satisfiability
+problems, Proc. 10th ACM Symposium on Theory of Computing (1978).
+\bibitem{Hex} Minimizing and maximizing the number of directed
+3-cycles in tournament completions, 2026,
+\href{https://hexagonmath.org/pdf/2612.00357v2}{Hexagon:2612.00357v2}.
+\end{thebibliography}
+\end{document}
