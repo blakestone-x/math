@@ -1,0 +1,17 @@
+import Full
+#print axioms ReservoirRecordsFormal.max_dry
+#print axioms ReservoirRecordsFormal.max_left
+#print axioms ReservoirRecordsFormal.max_right
+#print axioms ReservoirRecordsFormal.wet_left_iff
+#print axioms ReservoirRecordsFormal.wet_right_iff
+#print axioms ReservoirRecordsFormal.dry_left_iff
+#print axioms ReservoirRecordsFormal.dry_right_iff
+#print axioms ReservoirRecordsFormal.reservoir_record_blocks
+#print axioms ReservoirRecordsFormal.blocks_disjoint_sides
+#print axioms ReservoirRecordsFormal.reservoir_width
+#print axioms ReservoirRecordsFormal.block_values_left
+#print axioms ReservoirRecordsFormal.next_record_increases
+#print axioms ReservoirRecordsFormal.block_values_right
+#print axioms ReservoirRecordsFormal.next_right_record_increases
+#print axioms ReservoirRecordsFormal.left_block_from_maxima
+#print axioms ReservoirRecordsFormal.right_block_from_maxima

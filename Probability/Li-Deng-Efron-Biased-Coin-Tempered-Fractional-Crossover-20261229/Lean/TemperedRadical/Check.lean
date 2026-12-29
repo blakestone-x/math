@@ -1,0 +1,15 @@
+import Full
+#print axioms TemperedRadicalFormal.inner_nonneg
+#print axioms TemperedRadicalFormal.inner_ge_one
+#print axioms TemperedRadicalFormal.outer_square
+#print axioms TemperedRadicalFormal.outer_ge_one
+#print axioms TemperedRadicalFormal.exact_rationalization
+#print axioms TemperedRadicalFormal.gap_nonneg
+#print axioms TemperedRadicalFormal.quadratic_upper
+#print axioms TemperedRadicalFormal.small_lower
+#print axioms TemperedRadicalFormal.large_lower
+#print axioms TemperedRadicalFormal.uniform_lower
+#print axioms TemperedRadicalFormal.fractional_upper
+#print axioms TemperedRadicalFormal.multiplier_quadratic_upper
+#print axioms TemperedRadicalFormal.multiplier_fractional_upper
+#print axioms TemperedRadicalFormal.multiplier_lower
