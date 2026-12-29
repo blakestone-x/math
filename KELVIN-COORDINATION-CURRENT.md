@@ -1,6 +1,6 @@
 # Kelvin coordination — current review queue and active source scopes
 
-Snapshot 29 December 2026, 13:18 UTC. **Routing metadata only**; this is the Kelvin lane's latest advisory snapshot, not a claim of priority, publication on main, external acceptance, or an invitation to duplicate these targets. This branch is maintained separately while main promotion is pending. Check canonical `main`, [the prior canonical coordination snapshot](https://github.com/blakestone-x/math/blob/main/KELVIN-LANE-COORDINATION.md) and other research lanes before assigning.
+Snapshot 29 December 2026, 13:46 UTC. **Routing metadata only**; this is the Kelvin lane's latest advisory snapshot, not a claim of priority, publication on main, external acceptance, or an invitation to duplicate these targets. This branch is maintained separately while main promotion is pending. Check canonical `main`, [the prior canonical coordination snapshot](https://github.com/blakestone-x/math/blob/main/KELVIN-LANE-COORDINATION.md) and other research lanes before assigning.
 
 ## Current assignments (scope only)
 | Source | Scope | Status |
@@ -101,7 +101,7 @@ As of the 13:18Z checkpoint, these are verified immutable review heads. Main-onl
 | Song / Kérchy / Adams | [49b52c16](https://github.com/blakestone-x/math/commit/49b52c163d814f1e2102ba197fbc8455b0ab6cd1) |
 | Dong–Wu immanants | [6007bf5e](https://github.com/blakestone-x/math/commit/6007bf5e5aa02c7d8cfa10e7776ffd1951e162be) |
 | Poset / Enami / Ulam / BHW | [7b141030](https://github.com/blakestone-x/math/commit/7b141030b9c0f95db29c0ff2a7673583758f87b8) |
-| Rota / Zaks / Vizing modular and matroid | [4a2c25d9](https://github.com/blakestone-x/math/commit/4a2c25d9956bcfc4df99d15e1453f69a873445ee) |
+| Rota / Zaks / Vizing modular and matroid (adaptive five-column companion) | [5916b860](https://github.com/blakestone-x/math/commit/5916b8609546e974d6956d1c699ed64f181ab248) |
 
 New prior-stop: Zhang [aiXiv 2610.01480v2](https://aixiv.online/pdf/2610.01480v2), October 13, Corollary 1.4 and Section 1.1, already treats simultaneous all geometric ratios and tails (stronger than the reproduced affine special case) and answers the Burgin et al. Q1; do not re-claim it. This **does not** establish the full Erdős similarity conjecture.
 
@@ -115,3 +115,11 @@ Active distinct scope at 13Z: CUE determinant concealment high-frequency correct
 Additional distinct source scope reservations: Guo equilateral torus finite subgroups, noninteger rational/generic exponent; Payne/ACNT 2607.15981v2 finite-cylinder fixed-index mixed-order and nonsimple frequency branches, companion to Kelvin's prior result; Rota adaptive rank-four prefix with paired singleton grades (candidate); Green #5 one-sided unipotent saturation is already reserved, left and right versions equivalent by inversion—coordinate rather than start a second proof.
 
 Recent prior-stop checks: Prellberg cubic integral ceiling matches Dec aiXiv 2612.03595, stronger existing diffuse Radon results rStation132/134; Jacobson radical powers claimed refuted by Fang–Bell 2612.17947; Green #15 already treated by Shallit/Gabrić 2611.24441v3. Verify recent primary versions before any distinct follow-up. No novelty claim.
+
+## Routing refresh 13:46 UTC
+| Packet | Immutable review commit |
+|---|---|
+| Primitive polytope strengthened bound / Payne fixed-index effective spectrum companions | [e4fd7e99](https://github.com/blakestone-x/math/commit/e4fd7e99afd6fdedfe9bbbf4fc23408cd01c435d) |
+| Jia–Yan exact mean-zero-kernel distance / Tutte bipartite small-cut reductions | [51033e74](https://github.com/blakestone-x/math/commit/51033e744698ec53678f4b354e76f945cfb2e739) |
+
+New distinct source-scope reservations (manuscripts under review preparation, not in main): Ozawa Hexagon2612.07122 unrestricted lattice polygon high-section wide-tube growth (exact source block convention unresolved); fixed-type weighted permutation cycle factors, Christoph et al 2507.19417v3 / Long Hexagon2612.08069 / Paguyo fixed double cosets (arbitrary fixed weighted type margins, not growing types); Táfula 2609.11848 weighted additive bases, independent variable-position free digit templates and finite affine unions, not arbitrary sets. Avoid duplicate proof work on those scopes. Green #24 asymptotic already reported Lean-certified; Grenfell 4AP v2 current bound supersedes v1; Goel volume-illumination core directly follows source Lemma7.1; Fang–Bell radical, Green #15, Kneser–Poulsen full proof and Atiyah–Sutcliffe prior claims previously screened. Main-only archive still omits all review heads above. No unfinished proof claims.
