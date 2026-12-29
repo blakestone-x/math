@@ -1,0 +1,3 @@
+# Internal audit
+
+Two independent hard audits of exact 10,208-byte theorem reconstructed source compact differentiable cutoff and determinant derivative, variable metric centered ball moments, derivative-density Hölder at p1 and all p, weighted Fisher, mean/weak profile transfer, invariant essential representatives, reversible support and metric path comparison, target log ratio and exact Metropolis minorization exponents. Both passed; nonreversible variational gap wording in final. Direct source §6, rolling90d/24mo/historical, own/Kelvin and live WRS exact gate found no matching scope; source cutoff/transfer and established variable smoothing/Dikin prior credited. No external peer review.

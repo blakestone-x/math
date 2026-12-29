@@ -17,6 +17,12 @@
 - **[Exact finite-dimensional passive heat trace rank criterion](Analysis/Liu-Wu-Passive-Heat-Trace-Generic-Finite-Dimensional-Rank-20261229/README.md):** generic nonnegative reference for arbitrary finite 3D absorption and time-contrast spaces and admissible fixed nonnegative q*, source visibility exactly the full-rank method condition. [Lean finite evaluation selection](Analysis/Liu-Wu-Passive-Heat-Trace-Generic-Finite-Dimensional-Rank-20261229/Lean/EvaluationQuotient/README.md); source PDE trace and Runge prior, no global identifiability/noise claim.
 
 
+### New proof candidates for outside review (29 December, 07:01 CST)
+
+- **[All-Lp weighted Poincaré transfer with variable ellipsoid proposals](Analysis/Andrieu-Power-All-Lp-Weighted-Poincare-Variable-Ellipsoid-20261229/README.md):** explicit source §6 variable-position and all-p incl p1 extension, variational gap, local MH minorization; source cutoff and prior methods credited.
+- **[Exact paired-core sharp comparison family](Geometry/Grigoriev-Faulkner-Continuous-Complete-Graph-Half-Coloring-20261229/Exact-Comparison-Sharp-Family/README.md):** every c≥4 realizes χ_half=c, χ=3c−2, [actual ordinary palette and Hall inequalities Lean](Geometry/Grigoriev-Faulkner-Continuous-Complete-Graph-Half-Coloring-20261229/Exact-Comparison-Sharp-Family/Lean/PairedPalette/README.md). Source paired core prior.
+
+
 ### New proof candidates for outside review (29 December, 06:58 CST)
 
 - **[Hitting-time Method I Markov bootstrap obstruction](Probability/Athreya-Fuh-Hitting-Time-Bootstrap-Uniformly-Ergodic-Obstruction-20261229/README.md):** precise countable uniformly ergodic counterexample to remaining 1992 question in modern fitted/refit formulation, maximal discrepancy for every diverging original-data-measurable horizon. Original p331 inaccessible; no alternate bootstrap conventions claim.

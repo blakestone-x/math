@@ -11,3 +11,5 @@ The source uses closed radius-1/2 metric graph balls whose touching counts as in
 **Asymptotic finite algebra:** [density, rank-incidence and coefficient Lean core](Sharp-Asymptotic/Lean/CompleteContinuous/README.md).
 
 **All graphs and all fixed radii:** [universal optimal factor-three ordinary/continuous comparison, complexity and exact transition at radius half](All-Graphs-All-Fixed-Radii-Complexity/README.md), with actual grid inequalities Lean-verified. General planar upper not asserted.
+
+**Exact sharp comparison family:** [χ_half=c and χ=3c−2 for every c≥4](Exact-Comparison-Sharp-Family/README.md), actual palette/Hall condition Lean core.
