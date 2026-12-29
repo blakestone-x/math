@@ -128,6 +128,9 @@
 
 **[Sharp finite-time identification of Gaussian radial heat-source distance measures](Mathematical-Physics/Jin-Zhou-GaussianHeatSources-SharpFiniteTimeSamples-20261229/README.md)** · Exact finite forced-temperature count 2N+1 against arbitrary positive competitor, 2N both sparse, sharp at every time pattern. Source spatial thresholds transfer; classical total positivity credited; no physical sensing claim.
 
+
+**[Radial inverse diffusion: exact spectral-gap identifiability boundary](Mathematical-Physics/Jin-Zhou-RadialInverseDiffusion-FourierGap-20261229/README.md)** · Any nonzero known radial finite signed profile (including zero mass) identifies compactly supported source distance measures from one open time interval; all finite sources iff radial Fourier zero set has empty interior. Any strictly increasing radial symbol with positive-time integrable multiplier; forced observations require existence. Two cold audits; classical spherical means credited.
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
