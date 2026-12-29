@@ -441,6 +441,9 @@
 **[No common exceptional set for unrestricted adaptive tolerances](Probability/Bednorz-Lochowski-Adaptive-Tolerances-No-Common-Exceptional-Set-20261229/README.md)** · Negative universal answer to Bednorz–Łochowski §10 Q4 second clause: every continuous path of infinite strong 2-variation has unbounded weighted play variation at any fixed upper tolerance, even deterministic positive piecewise-linear tolerances; Brownian paths refute simultaneous convergence across all prescribed exponential-bound sequences. Individual sequences unaffected. Dual cold proofs, three-page PDF; restricted families and sharp rate separate.
 
 
+**[Actual Jain spanning-tree three-copy cofactor and word recovery in Lean](Graph-Theory/Jain-SpanningTreeSpectrum-ThreeCopyOneThirdExponent-20261229/Lean-Actual-Three-Copy-Cofactor/README.md)** · Two clean pinned builds, 94 local declarations and 188 standard-or-fewer axiom reports. Literal connected Mathlib SimpleGraph, exact vertex count and reduced Laplacian determinant divisibility by positive ordered continuant factors, arbitrary word injectivity. Matrix-tree theorem and final asymptotic counting/padding remain prose, not full Lean spectrum theorem.
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 ## December 28 — Monotone-circuit equivalence, heterogeneous random geometry and temporal trees
