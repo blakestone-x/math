@@ -13,3 +13,6 @@ Primary sources checked directly:
 - Canonical repository random spherical coverage variance, CLT and antipodal analyses inspected; no matching deterministic all-scale optimum theorem found. This is a scope gate, not a comprehensive priority guarantee.
 
 Limitations: congruent caps; dimension and cap number both diverge; finite total area. No monotonicity claim. No external peer review, no Lean proof, no independent coding theorem claim.
+
+## Rolling 90-day attribution clarification, 29 December 2026
+Courtade arXiv:2612.29273v1, 17 December, Corollary 2 directly implies the intermediate Gaussian cutoff bound via individually tilted centered halfspace indicators, with common tilt canceling the sum of their tilts. Our centered-BL derivation remains valid as an independent proof of that prior consequence; new argument specific to spherical tangent scale and all-scale limit remains intact. Direct primary Corollary 2 and latest Mergen e^-2λ prior/e^-λ conjecture checked. No overlapping all-scale theorem found in the Sep30–Dec29 literature screen. No absolute priority claim. Revised TeX/PDF explicitly credit Courtade.

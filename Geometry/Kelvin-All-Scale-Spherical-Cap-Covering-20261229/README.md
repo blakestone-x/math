@@ -6,6 +6,8 @@ If the dimension and number of congruent caps both tend to infinity and their to
 
 This proves the limiting clause of Hoehner–Kur's 2020 geometric balls-and-bins conjecture and answers the symmetry and growth questions explicitly remaining in their August 2026 revision. It also provides the conjectured fixed-angle geometric profile in Mergen's current sphere-covering work. The distinct monotonicity clause remains open; unequal spherical cap scales and finite-dimensional exact optimization are not asserted. The proof uses the established centered Gaussian functional inequality and credits Mulgund's tilting and Mergen's perturbation ideas.
 
+**Attribution clarification (29 Dec 2026):** the Gaussian cutoff lemma is independently derived using earlier centered Gaussian Brascamp–Lieb tools, and is also a direct consequence of [Courtade, Corollary 2, posted 17 Dec 2026](https://arxiv.org/html/2612.29273v1). We credit that prior implication rather than claim novelty for the Gaussian lemma itself. The all-scale spherical covering limit and uniform tangent-perturbation argument are unaffected.
+
 - [Compiled PDF manuscript](manuscript.pdf) · [LaTeX source](manuscript.tex)
 - [Verification and prior-art receipt](verification.md)
 - Build: standard TeX Live, `pdflatex manuscript.tex` twice.
