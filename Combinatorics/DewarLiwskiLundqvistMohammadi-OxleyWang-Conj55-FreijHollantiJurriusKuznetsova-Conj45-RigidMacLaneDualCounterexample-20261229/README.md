@@ -13,3 +13,6 @@ This disproves Dewar–Liwski–Lundqvist–Mohammadi Conjecture 5.5 (arXiv:2610
 Three separate internal mathematical audits independently reconstructed the geometry, duality, component dimension, and source scope; independent exact integer implementations included Z[sqrt(-3)] with doubled coordinates and JavaScript Z[w] over all four branches, confirming identical 201 collinear triples and distinct normal determinants. These are internal audits, not external peer review. Substantial AI assistance disclosed; external priority review remains provisional.
 
 The finite certificate verifies labelled matroid equality and line membership; the source claims concerning genericity follow from the analytic proof, not the finite check alone.
+
+
+**Follow-up:** [Generic liftability Conjecture 3.9 and the missing reverse implication](LiftabilityConj39/README.md) gives a separate counterexample via coloop/free extension; the original 28-element construction alone did not claim this.
