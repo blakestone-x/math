@@ -656,6 +656,10 @@
 
 
 
+**[Explicit counterexamples with unbounded gap to the connected-domination-critical independence/clique bound](Graph-Theory/Kaemawichanurat-Jiarasuksakun-ConnectedDominationCritical-ExplicitCounterexample-20261229/README.md)** · Negative answer to the 2018 Kaemawichanurat–Jiarasuksakun question in AKCE 15(2), DOI 10.1016/j.akcej.2017.09.004. Explicit graph family F_r, r≥2, has n=5r, γ_c=3r, α=ω=2r and is edge-critical for every missing edge. For r≥4 it violates the proposed α+ω≤n−floor(k/2)+1 by floor(r/2)−1, unbounded; at r=4 n=20,k=12 gives 16>15. Dual independent mathematical audits of base and direct criticality. Exact C++ certificate independently rerun: 167,960 candidate size-11 sets, 44 edges and all 146 missing-edge witnesses. No claim for other k or external priority. [PDF](Graph-Theory/Kaemawichanurat-Jiarasuksakun-ConnectedDominationCritical-ExplicitCounterexample-20261229/manuscript.pdf).
+
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 ## December 28 — Monotone-circuit equivalence, heterogeneous random geometry and temporal trees

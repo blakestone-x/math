@@ -1,6 +1,10 @@
 # One hundred and seventy-six research programs worth reading first
 
 
+**[Explicit counterexamples with unbounded gap to the connected-domination-critical independence/clique bound](Graph-Theory/Kaemawichanurat-Jiarasuksakun-ConnectedDominationCritical-ExplicitCounterexample-20261229/README.md)** · Negative answer to the 2018 Kaemawichanurat–Jiarasuksakun question in AKCE 15(2), DOI 10.1016/j.akcej.2017.09.004. Explicit graph family F_r, r≥2, has n=5r, γ_c=3r, α=ω=2r and is edge-critical for every missing edge. For r≥4 it violates the proposed α+ω≤n−floor(k/2)+1 by floor(r/2)−1, unbounded; at r=4 n=20,k=12 gives 16>15. Dual independent mathematical audits of base and direct criticality. Exact C++ certificate independently rerun: 167,960 candidate size-11 sets, 44 edges and all 146 missing-edge witnesses. No claim for other k or external priority. [PDF](Graph-Theory/Kaemawichanurat-Jiarasuksakun-ConnectedDominationCritical-ExplicitCounterexample-20261229/manuscript.pdf).
+
+
+
 **[Finiteness and divergence at the same critical near-unit coefficient of the Lindley recursion](Probability/Dimitriou-MultiplicativeLindley-TangentRoot-CriticalCoefficient-NonuniversalEquality-20261229/README.md)** · Complements the strict Hardy threshold for Dimitriou's tangent-root recursion: finite power remainder at equality gives finite minimal solution, while explicit different near-unit law with the same tangent data and same exact leading coefficient gives divergence on positive-edge survival. Both examples N=2, B exponential of rate 1, A=2, s=1/2, c*=1/16, probability V=1 equal e/4. Classical Hardy and branching-walk antecedents credited. Two independent hard audits; no universal refined equality classification or priority claim. [PDF](Probability/Dimitriou-MultiplicativeLindley-TangentRoot-CriticalCoefficient-NonuniversalEquality-20261229/manuscript.pdf).
 
 
