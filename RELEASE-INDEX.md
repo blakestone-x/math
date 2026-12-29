@@ -86,6 +86,9 @@
 
 **[Actual finite MSVC histogram DP in Lean](Graph-Algorithms/Biniaz-MSVC-Minor-Free-Tight-Square-Root-Exponent-20261228/Lean-Actual-Finite-Histogram-Algorithm/README.md)** · Literal finite tables, orientation realizability and exact local/join semantics, min root score recovers optimal vertex permutation, exact state bound via partition counts. 106 names/212 independent standard-only reports. Weighted treewidth, conversion and machine/runtime bound remain prose.
 
+
+**[Pittel large-imbalance stable-matching rank conjecture](Probability/Pittel-Large-Imbalance-Uniform-Wives-Rank-Conjecture-20261229/README.md)** · Full accessible 2017 rank conjecture without upper growth restriction, uniform all-stable empirical wife rank law via first-two-choice collisions, quantitative rates and CLT/Brownian bridge for m≫n^(3/2). Journal final text paywalled; second moment distinct. Dual cold. [Five-page PDF](Probability/Pittel-Large-Imbalance-Uniform-Wives-Rank-Conjecture-20261229/manuscript.pdf).
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.

@@ -3,6 +3,9 @@
 
 
 
+
+**[Pittel 2017 large imbalance rank conjecture](Probability/Pittel-Large-Imbalance-Uniform-Wives-Rank-Conjecture-20261229/README.md)** · Exact accessible conjecture proved uniformly over all stable matchings, no upper growth growth restriction; new elementary deterministic collision mechanism and full empirical law. [PDF](Probability/Pittel-Large-Imbalance-Uniform-Wives-Rank-Conjecture-20261229/manuscript.pdf).
+
 ## New flagship complexity result, 29 December
 
 **[Pinwheel Covering PSPACE-completeness](Graph-Algorithms/Fotakis-Et-Al-Pinwheel-Covering-PSPACE-Complete-20261229/README.md)**: exact full perpetual explicit-binary minimum-spacing covering problem, even arbitrarily close above density one. Named source question answered by reduction from saturated Daily Scheduling; two independent hard cold audits. Not unary/finite-k/compact input claim; external review and priority provisional.
