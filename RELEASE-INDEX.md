@@ -632,6 +632,10 @@
 
 
 
+**[Exact spectral asymptotics and critical geometry of substitution-tree phase limits](Geometry/Zeng-SubstitutionTrees-ExactSpectralAsymptotics-CriticalGeometry-20261229/README.md)** · For the compact real trees of Zeng (arXiv:2612.33977v1), exact spectral wedge decomposition gives a phase-dependent multiplicatively periodic Weyl profile with unit absolute remainder, explicit candidate zeta poles and strict jumps for q≥3. Critical Hausdorff measure is positive iff doubling iff the canonical measure is Ahlfors regular; purely periodic words and suitable prefix powers force zero critical measure and infinite Assouad dimension, and dense shift orbit does so as well. Exact root-orbit open-set criterion. Classical lattice Weyl estimates and metric IFS results credited; two or more hard cold audits per part; no general word classification or generic OSC novelty. [PDF](Geometry/Zeng-SubstitutionTrees-ExactSpectralAsymptotics-CriticalGeometry-20261229/manuscript.pdf).
+
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 ## December 28 — Monotone-circuit equivalence, heterogeneous random geometry and temporal trees
