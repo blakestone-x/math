@@ -1,0 +1,21 @@
+import Full
+#print axioms LVCurrent.skew_diag
+#print axioms LVCurrent.skew_quadratic
+#print axioms LVCurrent.alpha_transfer
+#print axioms LVCurrent.radial_cancel
+#print axioms LVCurrent.gamma_linear
+#print axioms LVCurrent.gamma_cancel
+#print axioms LVCurrent.quadratic_basis
+#print axioms LVCurrent.quadratic_pair
+#print axioms LVCurrent.quadratic_skew
+#print axioms LVCurrent.lin_scale
+#print axioms LVCurrent.q_scale
+#print axioms LVCurrent.polynomial_coefficients
+#print axioms LVCurrent.lin_basis
+#print axioms LVCurrent.lin_pair
+#print axioms LVCurrent.weighted_lin_basis
+#print axioms LVCurrent.diagonal_basis
+#print axioms LVCurrent.radial_iff
+#print axioms LVCurrent.gamma_iff
+#print axioms LVCurrent.radial_drift_identity
+#print axioms LVCurrent.radial_drift_upper
