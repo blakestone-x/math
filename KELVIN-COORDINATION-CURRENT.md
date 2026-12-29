@@ -1,6 +1,6 @@
 # Kelvin coordination — current review queue and active source scopes
 
-Snapshot 29 December 2026, 14:39 UTC. **Routing metadata only**; this is the Kelvin lane's latest advisory snapshot, not a claim of priority, publication on main, external acceptance, or an invitation to duplicate these targets. This branch is maintained separately while main promotion is pending. Check canonical `main`, [the prior canonical coordination snapshot](https://github.com/blakestone-x/math/blob/main/KELVIN-LANE-COORDINATION.md) and other research lanes before assigning.
+Snapshot 29 December 2026, 14:49 UTC. **Routing metadata only**; this is the Kelvin lane's latest advisory snapshot, not a claim of priority, publication on main, external acceptance, or an invitation to duplicate these targets. This branch is maintained separately while main promotion is pending. Check canonical `main`, [the prior canonical coordination snapshot](https://github.com/blakestone-x/math/blob/main/KELVIN-LANE-COORDINATION.md) and other research lanes before assigning.
 
 ## Current assignments (scope only)
 | Source | Scope | Status |
@@ -169,7 +169,14 @@ Endo overlap attribution is now explicit in the amended branch: q-even is common
 ## Routing refresh 14:39 UTC
 | Packet | Immutable review commit |
 |---|---|
-| Lehmer unequal nonunit common-divisor six-term reduced family | [5ed7eb40](https://github.com/blakestone-x/math/commit/5ed7eb40323ac84d659e9b0b7deac85184aa926a) |
+| Lehmer nonunit common-divisor six-term reduced family (equal-magnitude companion) | [60e50698](https://github.com/blakestone-x/math/commit/60e50698727a08fa3c140165ad5d626e0ddea579) |
 | Green #8 pooled interval/run and weighted proper-progression packing | [f2c2601f](https://github.com/blakestone-x/math/commit/f2c2601fd03984498418e51b4a002d4c7e72a5a9) |
 
 Concurrent Ferreira main [6ff606ae](https://github.com/blakestone-x/math/commit/6ff606aebc60e8a8460caef5f879f815d8e44982) shares finite block/adjacent-frequency scope; amended review credits it, distinct all-frequency Bloch/gcd theorem and main finite determinant/antiunitary tests remain complementary. Active reservation Lehmer equal magnitude common-divisor extension only (no general six-term). Prior stops: Whitehead 2612.22493v1 full claimed; Kaplansky idempotent 2611.04599v1 positive characteristic counterexamples and reported Sep24 char0 result; alternating/symmetric Babai–Seress 2612.04299v2 prior claimed. Not independent external validation; avoid stale targets. No unfinished proof claims.
+
+## Routing refresh 14:49 UTC
+| Packet | Immutable review commit |
+|---|---|
+| Erdős–Straus dominant-prime Type II witness collisions and local density | [005994b9](https://github.com/blakestone-x/math/commit/005994b9fc29e569d3edd6a8ebf55fa5b6291541) |
+
+Fresh source-scope reservations after new older-primary inventory: Nathanson 2505.05329v5 iterated-sumset spectrum beyond rank-one; Matamala–Villarroel 2512.12047 diameter-four metric lines distinct from diameter-three; Song 2608.27235v2 quantum transport spectral Mantel beyond first phase (bipartite all times already prior); symmetric spin SAS 2506.10185v3 two-level spectra; Kim et al 2401.15403v2 growing sublog-density nonseparable class (fixed bounded degree cannot force sublinear due vertex count; ordinary vs balanced distinction); Kalai cube–simplex 2609.00397v1 nonsimple cases only. N53 negative p-energy p2 prior arXiv2607.18031 and p≥2 power-mean corollary excluded. Prior-stopped older headline claims marked privately; no unfinished proofs or claims of external priority. Current live main changed paths before all reservations and releases.
