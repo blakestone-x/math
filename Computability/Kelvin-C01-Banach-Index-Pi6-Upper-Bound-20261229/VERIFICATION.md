@@ -1,0 +1,5 @@
+# Verification
+
+Two independent nonauthor analytic audits reconstructed the signed-unit test, uniform lattice operations, connected-fiber obstruction, fourth-jump nested-ball monotone generator, and relative Π⁰₂ density/isometry verification. Both passed, including the corrected generator family containing the unit, identity and tooth functions, and the density condition including every input index with k≥m+2. Mazur–Ulam's theorem supplies the linearity step; no matching lower bound is established.
+
+Prior-art screening September 30–December 29, 2026 and earlier: Franklin–Hölzl–Melnikov–Ng–Turetsky 2010.09499v6, published Theoretical Computer Science paper (Theorem 1.3), Brown 2021, Melnikov–Ng 2016, Downey–Melnikov 2020 Question 19. Fresh primary-source and registry queries found the explicit conjectured improvement from Σ⁰₇ to Π⁰₆, but no exact matching solution in the bounded screen. Canonical main a9cda8dd checked for intervening paths. This does not certify priority. No external referee review, computational tests or formal proof claimed. PDF compiled and all pages inspected.

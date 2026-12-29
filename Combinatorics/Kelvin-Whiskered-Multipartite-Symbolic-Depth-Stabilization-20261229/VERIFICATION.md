@@ -1,0 +1,5 @@
+# Verification
+
+Two independent nonauthor analytic audits reconstructed the lower bound, necessity of the stabilization threshold, witnesses at the threshold, and persistence thereafter, including negative-support conventions and the restricted bipartite connectivity computation. Both passed. The saved author checker was executed on December 29, 2026: 14 profiles, 437,119 checks, 141 equality-degree checks and 42 witnesses. Exact finite diagnostics are not a substitute for the proof.
+
+Prior-art screening (September 30–December 29, 2026, with earlier literature also checked): Muta–Terai 2610.39630v1; Wang–Lu 2612.10682v1 Corollary 5.3 (bipartite case), Lam–Trung–Trung, Minh–Trung–Vu 2308.09967v2 Proposition 1.2 (all singleton). Searches of recent literature and proof registries found no matching general q≥3 nonsingleton formula; this is not a priority certification. Canonical main a9cda8dd was checked for new paths; no exact overlap identified. No external referee review or Lean proof. PDF compiled and all pages inspected.

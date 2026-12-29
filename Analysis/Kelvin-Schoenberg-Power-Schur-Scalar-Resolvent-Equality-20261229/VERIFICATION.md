@@ -1,0 +1,5 @@
+# Verification
+
+Two independent nonauthor audits passed the scalar resolvent generating function, singular determinant, residual compression and all-order equality classification. The tests were executed December 29, 2026: author 200 cases, 1,400 power coefficients, 1,600 singular coefficients. Independent: 306 fixtures, 2,448 normal-power checks, 67,440 resolvent entries, 2,754 determinant coefficients; 10 noncollinear normal-power and 4 nonzero scalar-power instances. See saved outputs.
+
+Prior-art search covers September 30–December 29, 2026 and earlier literature: Tang 2504.09837v2, Zhang 2611.31058v1, Pereira (2003), and available proof registries. Recent related reciprocal and radial inequalities are not claimed here. Exact scoped generating formulas and power equality criterion were not identified as existing in this bounded search; no priority certification. Canonical main a9cda8dd checked for intervening changes. Not externally reviewed, no Lean proof. PDF compiled and all pages inspected.

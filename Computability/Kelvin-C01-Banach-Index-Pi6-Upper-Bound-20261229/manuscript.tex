@@ -1,0 +1,212 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\C}{C([0,1],\mathbb R)}
+\newcommand{\PL}{\mathcal P_{\mathbb Q}}
+\title{A \texorpdfstring{\(\Pi^0_6\)}{Pi-6} Upper Bound for the Real \texorpdfstring{\(C[0,1]\)}{C[0,1]} Banach Index Set}
+\author{Stone Research}
+\date{29 December 2026}
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Franklin, H\"olzl, Melnikov, Ng and Turetsky showed that the index set of real Banach spaces linearly isometric to \(C[0,1]\), in the signature of normed rational linear spaces, is \(Section igma^0_7\), and conjectured a \(\Pi^0_6\) upper bound. We establish this upper bound by constructing a single partial oracle procedure, uniform in the presentation index, that computes a surjective linear isometry whenever the given space is a copy of \(C[0,1]\). The procedure uses the fourth Turing jump. Two ingredients are a uniform norm-geometric recognition of an approximate signed unit and a short connected-fiber obstruction for nonmonotone balls. The verification of the fixed procedure is \(\Pi^0_2\) relative to the fourth jump. No completeness or optimality of the resulting bound is asserted.
+\end{abstract}
+
+\section{Introduction and statement}
+The objective is to identify the Banach space \(\C\) with its supremum norm, using only its norm and rational-linear structure. Computable presentations need not be computably isometric \cite{MN}; the first arithmetical classification using an expanded signature is due to Brown \cite{Brown}. Downey and Melnikov \cite{DM}, Question 19, asked for the optimal bounds for the characterization and categoricity problems. Franklin et al.\ \cite{FH} obtained the \(Section igma^0_7\) bound in the ordinary normed-space signature and proposed the \(\Pi^0_6\) refinement (Theorem 1.4 and subsequent discussion in arXiv version 6, Theorem 1.3 in the journal edition). Their proof establishes nonuniform \(\Delta^0_5\) categoricity. We prove the proposed upper bound by supplying uniformity, while retaining the same jump count.
+
+We use the standard indexing of partial computable normed rational-linear spaces, dense special points, and effective Cauchy names, as in \cite{FH}. More explicitly, a presentation describes the rational-linear operations on special points and gives a procedure for approximating their norm by rationals of prescribed error. On valid codes these procedures are total and obey the norm and rational-linear axioms; completion gives a real Banach space \(B_e\). Equivalent conventional encodings that use pseudonorms and take the metric quotient give the same argument. Validity of such codes is arithmetical at level at most \(\Pi^0_3\): totality of the specified procedures is \(\Pi^0_2\), fast-real-name compatibility and the vector-space/norm laws are checked universally on finite approximations, and norm positivity on nonzero vectors, when required, is witnessed by a positive rational lower bound. The exact encoding makes no difference to the upper bound below.
+
+\begin{theorem}\label{thm:main}
+There is a single partial \(0^{(4)}\)-oracle procedure which, from any computable presentation index \(e\) of a real Banach space linearly isometric to \(\C\), computes a surjective linear isometry from the canonical rational-polygonal presentation of \(\C\) onto \(B_e\).
+
+Consequently the index set
+\[
+ I=\{e:B_e\text{ is a valid real Banach presentation linearly
+ isometric to }\C\}
+\]
+belongs to \(\Pi^0_6\).
+\end{theorem}
+
+We do not claim that \(I\) is \(\Pi^0_6\)-complete. Throughout, by an oracle-computable operation on a represented element we mean that its output name is computable using the stated oracle together with the given input name, without taking the jump of that input name.
+
+\section{The unit and the lattice uniformly from the norm}
+For correctness, identify any promised presentation with \(\C\) by some surjective linear isometry. This is an external mathematical identification; none of the algorithms requires knowing it.
+
+\begin{lemma}\label{lem:unit}
+A signed constant unit in any promised presentation is uniformly \(0'\)-computable from its index.
+\end{lemma}
+\begin{proof}
+For a special point \(q\) and rational \(0<\varepsilon<1\), consider the test
+\begin{equation}\label{eq:unit}
+ \|q\|<1,\qquad
+ \neg\exists p\text{ special}\quad
+ (\|p\|>\varepsilon,\ \|q+p\|<1,\ \|q-p\|<1).
+\end{equation}
+All strict norm comparisons are computably enumerable, so this test is uniformly decidable in \(0'\).
+We claim that, provided \(\|q\|<1\), its second part is equivalent to
+\(\min_x|q(x)|\ge1-\varepsilon\).
+Indeed, the pointwise identity
+\(\max\{|q+p|,|q-p|\}=|q|+|p|\) proves sufficiency. Conversely, if the minimum is below \(1-\varepsilon\), there is a relative open interval on which \(1-|q|>\varepsilon+\delta\) for some \(\delta>0\). Choose a continuous bump supported there, of norm strictly between \(\varepsilon\) and \(\varepsilon+\delta\). Then \(\|q\pm p\|<1\); outside its support use \(\|q\|<1\). Approximating this bump by a special point preserves all strict inequalities.
+
+On the connected interval, any \(q\) satisfying \eqref{eq:unit} is within \(\varepsilon\) of exactly one of \(1,-1\). Such special points exist for every \(\varepsilon>0\) by density. Use \(0'\) to choose a first test point \(q_0\) with \(\varepsilon_0=1/8\). For each \(n\ge1\) choose a special test point \(q_n\) with \(\varepsilon_n=2^{-n-4}\) and \(\|q_n-q_0\|<1/2\). Points approximating the same signed unit have distance at most \(\varepsilon_0+\varepsilon_n<1/2\), and points approximating opposite units have distance at least \(2-\varepsilon_0-\varepsilon_n>1/2\). Thus all choices approximate the same signed unit, giving its fast Cauchy name uniformly in the presentation.
+\end{proof}
+
+We may adjust the external identification by a global sign and assume the selected unit \(u\) is \(1\). No algorithmic decision of this sign is needed.
+
+\begin{lemma}\label{lem:lattice}
+In the chosen orientation, the lattice operations \(f\mapsto f^+\), \(f\mapsto |f|\), \((f,g)\mapsto\max(f,g),\min(f,g)\) are uniformly \(0''\)-computable. The extrema of any represented \(f\) are uniformly \(0'\)-computable together with its name.
+\end{lemma}
+\begin{proof}
+Choose a rational \(B>\|f\|\) by a strict search. Then
+\[
+ \min f=B-\|Bu-f\|,\qquad \max f=\|Bu+f\|-B.
+\]
+These formulas compute both extrema from the name of \(f\) and the \(0'\)-name of \(u\), including for signed \(f\). Strict pointwise positivity is semidecidable in these same data.
+
+For strictly positive special points \(g,h\), the condition \(\|\min(g,h)\|\le\varepsilon\) is equivalent to the absence of a special \(p\) such that
+\[
+ p>0,\quad g-p>0,\quad h-p>0\quad\text{pointwise},
+ \qquad \|p\|>\varepsilon.
+\]
+In the nontrivial direction, choose a continuous function strictly between zero and \(\min(g,h)\), with norm above \(\varepsilon\), using a small positive constant baseline and a bump near a point of strict excess. Approximate by a special point preserving all strict inequalities. Since these positivity and norm tests on special points are enumerable in \(0'\), both the absence test and positivity of special \(g,h\) are decidable in \(0''\).
+
+For a represented \(f\), search for strictly positive special \(g,h\) with \(\|\min(g,h)\|\le\varepsilon\) and \(\|f-(g-h)\|<\varepsilon\). The last comparison is semidecidable from the name of \(f\), not its jump. Such points exist by approximating \(f^+,f^-\) plus a common sufficiently small positive constant. Since \((g-h)^+=g-\min(g,h)\) pointwise and the positive-part operation is 1-Lipschitz in supremum norm,
+\[
+ \|g-f^+\|\le\varepsilon+\|(g-h)-f\|<2\varepsilon.
+\]
+This yields a uniform \(0''\)-oracle computation of \(f^+\) from its name. The other lattice operations follow from \(f^+\) and rational-linear formulas.
+\end{proof}
+
+Let \(\PL\) denote all continuous functions on \([0,1]\) that are linear on finitely many intervals with rational endpoints and have rational values at those endpoints. They form a countable rational-linear dense subspace, by polygonal approximation. In particular they include constants and the coordinate function. This endpoint detail is essential: tents whose supports lie within \([0,1]\) and vanish at both endpoints alone cannot be dense in all of \(\C\).
+
+For a nonconstant \(g\), write
+\[
+ \widehat g=\frac{g-(\min g)u}{\max g-\min g}.
+\]
+The operation is \(0'\)-computable from a name of \(g\), on the open domain of nonconstant functions, by Lemma \ref{lem:lattice}. For \(\ell\in\PL\), \(\ell(\widehat g)\) is uniformly \(0''\)-computable: a rational polygonal function is a finite rational-linear combination of a constant, its input, and hinges \((\widehat g-r u)^+\) with rational \(r\). This is the functional-calculus device of \cite[Section 5]{FH}, expressed using the full polygonal family.
+
+\section{A connected-fiber criterion for monotone balls}
+The next lemma supplies a direct geometric replacement for the longer interval-pair case analysis in \cite[Lemma 5.11 and Claim 5.12]{FH}.
+
+\begin{lemma}\label{lem:ball}
+For a special point \(f\) and positive rational \(\varepsilon\), the open ball \(B(f,\varepsilon)\) contains a strictly monotone function if and only if
+\begin{equation}\label{eq:ball}
+ \begin{gathered}
+ \text{for every special point }v\text{ and every }k\ge1,\text{ there exist a nonconstant}\\
+ \text{special }h\in B(f,\varepsilon)\text{ and }\ell\in\PL
+ \text{ such that }\|\ell(\widehat h)-v\|<2^{-k}.
+ \end{gathered}
+\end{equation}
+Consequently the indicated monotone-ball predicate is uniformly \(\Pi^0_4\) on promised copies.
+\end{lemma}
+\begin{proof}
+If \(g\in B(f,\varepsilon)\) is strictly monotone, \(\widehat g\) is a homeomorphism of \([0,1]\) onto itself. Therefore the family \(\ell(\widehat g)\), \(\ell\in\PL\), is dense in \(\C\). For any requested approximation, by continuity of normalization and functional calculus and the strict error margin, a sufficiently close special \(h\in B(f,\varepsilon)\) still satisfies it.
+
+For the converse, define
+\[
+ D_-=\max_{x\le y}\bigl(f(x)-f(y)\bigr),\qquad
+ D_+=\max_{x\le y}\bigl(f(y)-f(x)\bigr).
+\]
+The distance from \(f\) to the nondecreasing cone is \(D_-/2\): the lower bound follows by comparing the two attaining values, and the upper bound follows by taking
+\(x\mapsto\max_{z\le x}f(z)-D_-/2\).
+This function is nondecreasing and continuous by uniform continuity of \(f\), and differs from \(f\) by at most \(D_-/2\) everywhere. The analogous formula gives distance \(D_+/2\) to the nonincreasing cone.
+
+If \(B(f,\varepsilon)\) has no strictly monotone function, then \(D_-,D_+\ge2\varepsilon\). Otherwise a monotone approximant strictly within the ball could be perturbed by a small signed multiple of the coordinate function to be strictly monotone. Attain the drop \(D_-\) and the rise \(D_+\) at pairs of distinct coordinates. Choose a number \(\delta>0\) no greater than either separation. Every \(h\in B(f,\varepsilon)\) strictly drops at the first pair and strictly rises at the second. The set
+\[
+ S_\delta=\{(x,y):0\le x\le y\le1,\ y-x\ge\delta\}
+\]
+is convex and connected. The continuous map \((x,y)\mapsto h(y)-h(x)\) takes opposite signs there, hence vanishes somewhere. Thus every \(h\) in the ball has two equal-valued points separated by at least \(\delta\).
+
+Every scalar function of such a nonconstant \(h\), including \(\ell(\widehat h)\), also takes equal values at those points. Its supremum distance to the coordinate function is at least \(\delta/2\). Choose a special point \(v\) within \(\delta/8\) of the coordinate function and \(k\) with \(2^{-k}<\delta/8\). This pair witnesses failure of \eqref{eq:ball}.
+
+Finally, the existential test in \eqref{eq:ball} is computably enumerable relative to \(0''\), by Lemma \ref{lem:lattice}, rational-polygonal evaluation, and semidecision of strict inequalities. Therefore \eqref{eq:ball} is \(\Pi^0_2(0'')=\Pi^0_4\) uniformly. Its truth is decidable in \(0^{(4)}\).
+\end{proof}
+
+\section{One uniform fourth-jump procedure}
+Enumerate all pairs \((v_s,k_s)\) of special targets and positive integer precision indices. Using the preceding tests, choose a special center \(f_0\) and positive rational \(r_0\) such that \(\operatorname{osc}(f_0)>4r_0\) and \(B_0=B(f_0,r_0)\) contains a strictly monotone function. There is such a ball by approximating any nonconstant strictly monotone function.
+
+Inductively, choose a special \(f_s\), rational \(0<r_s\le2^{-s}\) and \(\ell_s\in\PL\) such that
+\begin{enumerate}
+\item \(\|f_s-f_{s-1}\|+r_s<r_{s-1}\);
+\item \(B_s=B(f_s,r_s)\) contains a strictly monotone function;
+\item \(\operatorname{osc}(f_s)>2r_s\), and for every \(h\in\overline B_s\),
+\(\|\ell_s(\widehat h)-v_s\|<2^{-k_s}\).
+\end{enumerate}
+The universal clause in item 3 is enforced by a sufficient finite test. With \(K_s\) the rational maximum absolute slope of \(\ell_s\), require
+\begin{equation}\label{eq:finite}
+ \|\ell_s(\widehat f_s)-v_s\|
+ +\frac{4K_s r_s}{\operatorname{osc}(f_s)-2r_s}
+ <2^{-k_s}.
+\end{equation}
+Indeed, minima and maxima each change by at most \(r_s\) on the closed ball. Setting \(a_f=\min f\), \(b_f=\operatorname{osc}(f)\), one gets
+\[
+ \|\widehat h-\widehat f_s\|
+ \le \frac{\|h-f_s\|+|a_h-a_{f_s}|+|b_h-b_{f_s}|}{b_h}
+ \le \frac{4r_s}{b_{f_s}-2r_s}.
+\]
+The Lipschitz constant of \(\ell_s\) then proves the clause. All inequalities and evaluations in \eqref{eq:finite} are semidecidable relative to \(0''\), and item 2 is decidable in \(0^{(4)}\) by Lemma \ref{lem:ball}. Thus a dovetailed search for all items uses \(0^{(4)}\), uniformly in the presentation.
+
+This search succeeds at every stage. Pick a strictly monotone \(g\) in the preceding open ball. Its normalization is a homeomorphism, so choose \(\ell_s\) approximating \(v_s\) through \(\widehat g\) with strict slack. Choose a special center sufficiently close to \(g\) and a sufficiently small rational radius larger than its distance to \(g\). Strict containment, the radius bound, nonconstancy and \eqref{eq:finite} then all hold, while the new ball still contains \(g\).
+
+The sequence of centers has a fast Cauchy limit \(g_\infty\) in the nested closed balls. It is nonconstant because the closure of \(B_0\) is disjoint from constant functions. At every stage the limit satisfies item 3, hence the set of \(\ell(\widehat g_\infty)\), \(\ell\in\PL\), is dense in the whole space. If \(\widehat g_\infty\) were not injective, all these functions would take equal values at the same two distinct points, as would their uniform closure, contradicting density. Being continuous and normalized, \(\widehat g_\infty\) has image \([0,1]\); injectivity makes it a homeomorphism.
+
+The map
+\[
+ \ell\longmapsto \ell(\widehat g_\infty),\qquad \ell\in\PL,
+\]
+is therefore a rational-linear isometry with dense image. Its continuous extension is a surjective real-linear isometry. The above deterministic search, with the signed unit and lattice algorithms fixed, computes its special-point fast names uniformly in the given presentation index and \(0^{(4)}\). Although the correctness proof uses an unspecified external identification with \(\C\), the procedure itself chooses every parameter by searching norm-based predicates. This proves the uniformity assertion in Theorem \ref{thm:main}.
+
+\section{The arithmetical index bound}
+Let \(U(e,i,k)\) be the single partial \(0^{(4)}\)-oracle program just constructed, where \(p_i\) enumerates the canonical rational polygonal family and \(k\ge1\) requests an output special point within \(2^{-k-3}\) of the image of \(p_i\). On a promised index these computations all halt with that error guarantee.
+
+For an arbitrary index \(e\), first require validity of the presentation as described in Section 1. Then impose three requirements on this \emph{fixed} program:
+\begin{enumerate}
+\item All \(U(e,i,k)\) halt and code special points.
+\item For every \(i,j,k,l\) the outputs and a finite distance approximation \(d\) to their distance are obtained with error less than \(2^{-m-2}\), \(m=\min(k,l)\), and
+\[
+ |d-\|p_i-p_j\|_\infty|<2^{-k}+2^{-l}+2^{-m-1}.
+\]
+\item For each special target \(v\) and \(m\ge1\), there are some \(i\), \(k\ge m+2\) and a finite computation certifying
+\[
+ d_{B_e}\bigl(v,U(e,i,k)\bigr)<2^{-m}.
+\]
+\end{enumerate}
+Each requirement is \(\Pi^0_2(0^{(4)})\): universally quantify the finite input tuple, existentially quantify the witnesses and halting stages of the relevant oracle and norm computations, and check their finite rational outputs. Canonical polygonal distances are exactly rational. The strict error margins mean that finite rational certificates suffice; no exact real equality test is used. All three requirements hold on the promised indices, by the stronger output error guarantee, the constructed isometry and its density.
+
+Conversely, suppose a valid index satisfies all three. Requirement 2 implies
+\[
+ \left|d_{B_e}\bigl(U(e,i,k),U(e,j,l)\bigr)-\|p_i-p_j\|_\infty\right|
+ \le2^{-k}+2^{-l}+2^{-\min(k,l)}.
+\]
+Taking \(i=j\) proves that these outputs are Cauchy in \(k\); taking \(k,l\to\infty\) for arbitrary \(i,j\) gives exactly preservation of all distances between the limits. For each fixed \(k\), taking \(l\to\infty\) with \(i=j\) bounds the distance to that limit by \(2^{1-k}\). Requirement 3 therefore gives a dense image, since its witnesses can satisfy \(k\ge m+2\) for arbitrarily large \(m\). The extended map between the two completions is a surjective metric isometry. It is affine by the classical Mazur--Ulam theorem; subtracting its value at the origin gives a surjective real-linear isometry.
+
+We have proved that \(e\in I\) is equivalent to presentation validity conjoined with the above \(\Pi^0_2(0^{(4)})\) predicate. The validity requirement is of smaller arithmetical complexity, and
+\[
+ \Pi^0_2(0^{(4)})=\Pi^0_6.
+\]
+This completes the proof of Theorem \ref{thm:main}.
+
+\section{Scope and verification}
+The new point in the arithmetical bound is uniformity of the fourth-jump construction, rather than merely existence for each presentation. The local lattice recovery and nested approximation scheme build on \cite{FH} and the earlier work cited there; our formulation uses the correct full polygonal generating family and signed extrema formulas, as well as the connected separated-fiber argument. The theorem addresses the precise proposed upper bound, not its optimality, and does not apply to complex spaces or bounded linear isomorphism without preservation of norm.
+
+Two independent internal mathematical reviews checked the norm-geometry tests, relative oracle computations without jumping input names, fiber obstruction, effective nested construction, and final index verification. The reviews were analytic, not external peer review or proof-assistant certification. No numerical computation is required.
+
+\begin{thebibliography}{9}
+\bibitem{FH} J. N. Y. Franklin, R. H\"olzl, A. Melnikov, K. M. Ng, and D. Turetsky,
+\emph{Computable classifications of continuous, transducer, and regular functions},
+Theoretical Computer Science (2025), arXiv:2010.09499v6 (3 February 2025).
+\url{https://arxiv.org/abs/2010.09499}.
+\bibitem{Brown} T. A. Brown, \emph{Computable Structure Theory on Banach Spaces},
+Ph.D. thesis, Iowa State University, 2019.
+\bibitem{MN} A. G. Melnikov and K. M. Ng, \emph{Computable structures and operations on the space of continuous functions}, Fundamenta Mathematicae 233 (2016), 101--141.
+\bibitem{DM} R. G. Downey and A. G. Melnikov, \emph{Computable analysis and classification problems}, 2020, Question 19.
+\url{https://pmc.ncbi.nlm.nih.gov/articles/PMC7309477/}.
+\bibitem{MU} S. Mazur and S. Ulam, \emph{Sur les transformations isom\'etriques d'espaces vectoriels norm\'es}, Comptes Rendus de l'Acad\'emie des Sciences de Paris 194 (1932), 946--948.
+\end{thebibliography}
+\end{document}
