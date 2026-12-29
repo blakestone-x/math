@@ -1,5 +1,7 @@
 # Gaussian ensemble accessible information without a threshold condition
 
+**Priority correction (29 December 2026):** [Gao–Adesso, arXiv:2611.22915v1 (17 November 2026), §IV](https://arxiv.org/abs/2611.22915) gives Gaussian optimal ensembles for quantum-output Gaussian channels, including fixed-covariance bounds. Blake Stone identified a direct reduction from Gaussian measurements using a coherent-state measure-and-prepare channel and vanishing readout noise. HGM and its accessible-information dual should therefore not be advertised as first resolutions; this proof is an independent stochastic proof. The remaining candidate research contribution is the weighted multi-measurement theorem, subject to renewed prior-work and proof review. The manuscript and cover note are being corrected.
+
 **Candidate resolution of the threshold-free Gaussian measurement optimality question.** For every finite-mode ensemble formed by Gaussian-distributed displacements of a fixed Gaussian quantum state, there is a Gaussian measurement which attains the accessible Shannon information (the maximum single-copy information over all measurements). The result includes singular displacement modulation, pure modes of the average state, and arbitrary physical Gaussian covariances.
 
 **Exact result.** An explicit Gaussian purification constructs a dual Gaussian observable. Its outcome covariance is G and its noise and linear matrices are Y,L. The accessible information is
