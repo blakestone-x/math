@@ -1,0 +1,7 @@
+# Critical branching with arbitrary exogenous immigration: exact path convergence and identification
+
+[Standalone nine-page paper (PDF)](manuscript.pdf) · [LaTeX source](manuscript.tex) · [Verification and priority](VERIFICATION.md).
+
+With critical finite-variance offspring and independent exogenous immigration, tightness and weak convergence of the scaled population path are exactly equivalent to those of the scaled cumulative input (including initial mass), in both Skorokhod J1 and M1. Immigration moments and dependence restrictions are absent. The population-path law identifies the entire cumulative input law through an exponential martingale transform; the continuum kernel is a homeomorphism onto its image. Joint and conditional/stable versions are included under the specified independence.
+
+This extends the deterministic trend and finite-variance immigration assumptions of [Sharipov (2026)](https://arxiv.org/abs/2612.42083). Badalbaev–Zubkov's earlier arbitrary-input *terminal* transform [1983/84](https://doi.org/10.1137/1128034) is explicitly credited. This is not the first terminal transform or a general CBI construction, and no endogenous immigration or sample-path recovery claim is made. It is a generalization, not identified as a named open problem in Sharipov's paper. Two independent internal mathematical audits; prose proof, no external peer review or Lean claim. Priority provisional.
