@@ -5,3 +5,5 @@ For every Γ≥2, the same simple DAG can have both robust optima exactly three,
 [PDF](manuscript.pdf) · [LaTeX](manuscript.tex) · [Verification](VERIFICATION.md)
 
 **Status:** dual independent hard mathematical audits of both separation and timing companion; not externally peer reviewed.
+
+**Lean:** [Actual static strict-separation construction](Lean/README.md), 65 independently compiled declarations. Dynamic and general source model equivalence remain prose.
