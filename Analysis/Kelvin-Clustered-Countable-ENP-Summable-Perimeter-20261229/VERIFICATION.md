@@ -1,0 +1,7 @@
+# Independent verification and source comparison
+
+29 December 2026. Two independent cold analytic referees checked the common extension/Nash estimate for the whole low-frequency subspace; exact finite bracketing with one zero mode per hole; weak Neumann reflection; harmonic lift and uniform polynomial approximation; rank O(R^n λ^(n/2)+(1+log(1+λ))^n); dyadic scaling and strict Rayleigh threshold; constructive packing of every sufficiently small summable sequence; and low-frequency bounds. Both passed.
+
+The base unit cube qualifies by He–Jiang–Lin–Wang [arXiv:2610.19455v1](https://arxiv.org/html/2610.19455v1), Prop. 1.4; their Thm. 1.2 uses finitely many holes and discusses the countably many Neumann zero modes. Their cited Dirichlet result already allows countably many holes, so countability alone is not novel. Earlier separated-collar proof required V_M=O((M+1)^−2/(n−1)); clustering removes this extra size-tail assumption but changes the geometry. Classical harmonic lifts, polynomial expansions, Sobolev extension and small-hole stability are credited. Current primary-source searches found no identical all-frequency constructed placement theorem; not a priority guarantee.
+
+Actual two-pass pdfLaTeX compiled, all 8 pages inspected. No numerical spectral experiments, no Lean proof or external acceptance are claimed. Arbitrary hole locations and general enhanced Neumann Pólya remain open.

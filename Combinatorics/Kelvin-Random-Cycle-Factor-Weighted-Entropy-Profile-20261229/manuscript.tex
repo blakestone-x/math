@@ -1,0 +1,463 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Om}{\Omega}
+\title{Time-weighted entropy bounds for random cycle-factor profiles}
+\author{Kelvin mathematical research programme}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Christoph, Dragani\'c, Gir\~ao, Hurley, Michel and
+M\"uyesser proved that a uniform random cycle-factor of a directed
+\(d\)-regular graph on \(n\) vertices has \(O(n\log d/d)\) expected
+cycles and asked whether the leading constant can be reduced to
+one and whether the expected number of fixed points is
+\(O(n/d)\). We strengthen their random-order entropy argument
+by weighting a cycle closure according to its reveal time and
+applying the exact finite Gibbs variational inequality. This
+gives an upper bound \((2.1555352035\ldots+o(1))n\ln d/d\)
+for the expected total count, and
+\((1/2+o(1))n\ln d/(d\ln\ln d)\) for the expected number of
+cycles of any fixed bounded length. We further prove an
+entropy-excess constraint on every limiting mean cycle-length
+profile on logarithmic scales, with one-sided exponential upper
+bounds for profile statistics. Neither the conjectured leading
+constant one nor the \(O(n/d)\) fixed-point bound is established
+in general.
+\end{abstract}
+
+\section{Background and notation}
+Throughout we use natural logarithms. A directed \(d\)-regular
+graph means a finite directed graph on \(n\) vertices, in- and
+outdegrees \(d\ge1\), with loops allowed and no parallel arcs.
+A cycle-factor is a permutation \(\sigma\) such that each arc
+\((i,\sigma(i))\) belongs to the graph. Let \(\Om\) be the set of
+all cycle-factors, which is nonempty by Hall's theorem applied to
+the bipartite incidence matrix. Write \(U\) for the uniform law
+on \(\Om\), \(c_l(\sigma)\) for the number of \(l\)-cycles,
+and \(c(\sigma)=\sum_l c_l(\sigma)\).
+
+For the complete looped digraph on \(d\) vertices the mean cycle
+count is the harmonic number \(H_d\sim\ln d\). Thus a disjoint
+union of \(n/d\) such components has mean \((n/d)H_d\).
+Christoph et al. \cite[Theorem 1.1]{CDGHMM} give the general
+order of magnitude \(O(n\log d/d)\), and their latest version
+also gives a one-sided exponential tail. Their earlier conjecture
+that the clique construction maximizes the mean exactly has been
+disproved by Gajjala \cite{Gajjala} for every \(d\ge3\) and every
+\(n=kd,\ k\ge2\). The source's Conjecture 4.1 and Problem 4.2
+nevertheless ask for the sharp leading asymptotic and, separately,
+an \(O(n/d)\) fixed-point bound.
+
+We use the random-order entropy method of Radhakrishnan
+\cite{Radhakrishnan} and the cycle-closing entropy argument
+of \cite[Proposition 3.4]{CDGHMM}. The new ingredient here is
+to retain the actual priority at which a cycle closes and use
+a Gibbs variational bound, rather than estimating the total count
+by a single coarse entropy-loss inequality.
+
+Define the permanent entropy deficit
+\[
+ B=\frac nd\ln(d!),\qquad
+ \Delta=B-\ln|\Om|.
+\]
+By the Br\'egman inequality \cite{Bregman}, \(\Delta\ge0\).
+Applying the van der Waerden permanent theorem \cite{Egorychev,Falikman}
+to the incidence matrix divided by \(d\) gives
+\[
+ |\Om|\ge n!(d/n)^n\ge(d/e)^n.
+\]
+Stirling's formula yields the uniform estimate
+\begin{equation}\label{eq:deficit}
+ 0\le\Delta\le \frac{n}{2d}\ln d+O(n/d).
+\end{equation}
+
+\section{Time-weighted Laplace inequalities}
+\begin{theorem}\label{thm:laplace}
+For every nonnegative bounded measurable function
+\(q:[0,1]\to\R\), define \(w_l(q)=\int_0^1lt^{l-1}q(t)\,dt\).
+Then
+\begin{equation}\label{eq:laplace}
+ \ln\E_U\exp\!\left(\sum_{l\ge1}w_l(q)c_l\right)
+ \le\Delta+\frac nd\int_0^1(e^{q(t)}-1)
+                          \frac{1-t^d}{1-t}\,dt.
+\end{equation}
+For a constant \(q(t)=\xi\ge0\), the following sharper formula holds:
+\begin{equation}\label{eq:constant}
+ \ln\E_U e^{\xi c}\le
+ \Delta+\frac nd\sum_{s=1}^d\ln\!\left(1+\frac{e^\xi-1}{s}\right).
+\end{equation}
+\end{theorem}
+The right endpoint of the kernel in \eqref{eq:laplace} is interpreted
+as \(d\); hence the integral is finite.
+
+\begin{proof}
+First let \(P\) be an arbitrary probability law on \(\Om\).
+Independently assign every row \(i\) a uniform priority
+\(T_i\in[0,1]\), and reveal the images \(\sigma(i)\) in
+increasing order of priority. With probability one there are no
+ties. A history consists of all priorities and the images of rows
+already revealed. At the moment when \(i\) is revealed, let \(s_i\)
+be the number of its out-neighbors not used by preceding images.
+These are the available choices, whether or not they permit
+a completion to a full cycle-factor.
+
+For a fixed full permutation, the preimages of the \(d\) out-neighbors
+of \(i\) are distinct rows, one of which is \(i\). The rank of \(i\)
+among these rows in the random order is uniform.
+Consequently \(s_i\) is uniform on \(\{1,\ldots,d\}\).
+Conditionally on \(T_i=t\) and the full permutation,
+\[
+ s_i=1+\operatorname{Bin}(d-1,1-t),\qquad
+ \E(1/s_i\mid T_i=t,\sigma)
+  =\int_0^1(t+(1-t)x)^{d-1}\,dx
+  =\frac{1-t^d}{d(1-t)}.
+ \tag{3}\label{eq:rank}
+\]
+These statements hold regardless of the law \(P\).
+
+Let \(P_i\) be the conditional distribution of the current image
+given the history, and let \(Q_i\) be the uniform distribution on
+the \(s_i\) available choices. The entropy loss
+\[
+ L_i=D(P_i\Vert Q_i)=\ln s_i-H(P_i)
+\]
+is nonnegative. The entropy chain rule, conditional on the
+independent priorities, and the uniform rank calculation give
+\begin{equation}\label{eq:entropy}
+ \sum_i\E L_i=B-H(P).
+\end{equation}
+
+The previously revealed arcs form a partial permutation and
+therefore consist of directed paths, isolated vertices, and
+completed cycles. Row \(i\), not yet revealed, has no outgoing
+arc in this partial permutation. There is at most one available
+choice that closes a directed cycle: the start vertex of the
+path ending at \(i\), understanding an isolated vertex as a
+path of length zero. Write \(I_i\) for the indicator of such a
+closure when the current image is chosen. For the particular
+history and \(q_i=q(T_i)\), the finite Gibbs inequality yields
+\[
+ q_i\E_{P_i} I_i-L_i
+ \le \ln\E_{Q_i}e^{q_i I_i}
+ \le \ln\left(1+\frac{e^{q_i}-1}{s_i}\right)
+ \le \frac{e^{q_i}-1}{s_i}.
+\]
+The first inequality follows by comparison with the exponential
+tilt of \(Q_i\), and the second uses \(q_i\ge0\) and the single
+possible closing choice.
+
+For every full permutation, exactly one row of each cycle closes
+that cycle: the row with maximum priority in the cycle. For an
+\(l\)-cycle that priority has density \(lt^{l-1}\) on \([0,1]\),
+independently of \(\sigma\). Consequently the summed expectation
+of \(q(T_i)I_i\) equals \(\E_P\sum_lw_l(q)c_l\).
+Combining \eqref{eq:rank} and \eqref{eq:entropy} proves
+\[
+ H(P)+\E_P\sum_lw_l(q)c_l
+ \le B+\frac nd\int_0^1(e^{q(t)}-1)\frac{1-t^d}{1-t}\,dt .
+\]
+When \(q\) is constant, retain the logarithm in the previous
+inequality and use the uniform distribution of \(s_i\); its
+expectation gives the sum on the right of \eqref{eq:constant}.
+
+Finally, for any statistic \(F\) on the finite set \(\Om\),
+\[
+ \ln\sum_{\sigma\in\Om}e^{F(\sigma)}
+ =\sup_P\{H(P)+\E_P F(\sigma)\}.
+\]
+Subtracting \(\ln|\Om|\) and applying the preceding bound for every
+\(P\) proves \eqref{eq:laplace} and \eqref{eq:constant}.
+\end{proof}
+
+\section{Total cycles and short cycles}
+\begin{corollary}\label{cor:scalar}
+As \(d\to\infty\), uniformly over \(n\ge d\) and the graph,
+\[
+ \E_U c\le(e^{\xi_*}+o(1))\frac{n\ln d}{d},
+ \qquad e^{\xi_*}=2.1555352035005\ldots,
+\]
+where \(\xi_*\in(0,1)\) is the unique solution of
+\(e^{\xi_*}(1-\xi_*)=1/2\).
+For every fixed \(\xi>0\) there is also the exact upper tail
+\[
+ \Pp_U\!\left(c\ge
+ \frac{\Delta+(n/d)\sum_{s=1}^d
+       \ln(1+(e^\xi-1)/s)}{\xi}+x\right)\le e^{-\xi x},
+ \qquad x\ge0.
+\]
+\end{corollary}
+\begin{proof}
+For fixed \(\xi>0\),
+\[
+ \sum_{s=1}^d\ln(1+(e^\xi-1)/s)
+ =(e^\xi-1)\ln d+O_\xi(1).
+\]
+One may subtract the linear term and sum the \(O_\xi(s^{-2})\)
+error. Jensen's inequality in \eqref{eq:constant}, together with
+\eqref{eq:deficit}, gives
+\[
+ \E_U c\le\left[\frac{e^\xi-1/2}{\xi}
+              +O_\xi(1/\ln d)\right]\frac{n\ln d}{d}.
+\]
+The derivative of the leading coefficient has numerator
+\(e^\xi(\xi-1)+1/2\), strictly increasing on \(\xi>0\), negative
+near zero and positive at one. The unique minimizing root
+is \(\xi_*\), with minimum \(e^{\xi_*}\).
+Markov's inequality applied to the exponential moment gives
+the exact tail bound.
+\end{proof}
+
+For \(L\ge1\), put \(C_{\le L}=\sum_{l\le L}c_l\).
+The time-weighted estimate improves the count of short cycles
+more substantially.
+
+\begin{corollary}\label{cor:short}
+For \(0<r<1\), \(\xi>0\) and integer \(L\ge1\),
+\begin{align}
+ \ln\E_U\exp(\xi r^L C_{\le L})
+ &\le\Delta+\frac nd(e^\xi-1)\ln\frac{1}{1-r},
+ \tag{5}\label{eq:short}\\
+ \E_U C_{\le L}
+ &\le\frac{\Delta+(n/d)(e^\xi-1)\ln(1/(1-r))}
+              {\xi r^L}.
+\end{align}
+The same expression on the right, plus \(x\ge0\),
+is an upper-tail threshold with probability bound \(e^{-\xi r^L x}\).
+
+If \(L=L(d)\) has \(\ln L=o(\ln d)\), set
+\(K_d=\ln d/\ln(L\ln d)\). Then \(K_d\to\infty\) and
+\[
+ \E_U C_{\le L}\le
+   (1/2+o(1))\frac{n\ln d}{d\ln K_d}.
+\]
+In particular for every fixed \(L\ge1\),
+\[
+ \E_U C_{\le L}\le
+   (1/2+o(1))\frac{n\ln d}{d\ln\ln d}.
+\]
+\end{corollary}
+\begin{proof}
+Use \(q(t)=\xi\mathbf1_{\{t\le r\}}\) in
+\eqref{eq:laplace}, so \(w_l(q)=\xi r^l\).
+This is at least \(\xi r^L\) when \(l\le L\).
+The kernel integral is bounded above by
+\((e^\xi-1)\int_0^r(1-t)^{-1}\,dt\), proving
+\eqref{eq:short}. Jensen and the exponential Markov inequality
+give the finite expectation and tail assertions.
+
+For \(d\) large, take \(r=1-1/(L\ln d)\). Bernoulli's
+inequality gives \(r^L\ge1-1/\ln d\).
+Then choose \(\xi=\ln K_d-2\ln\ln K_d>0\), valid eventually.
+The contribution \((e^\xi-1)\ln(L\ln d)\) is at most
+\(\ln d/(\ln K_d)^2=o(\ln d)\), and \(\xi\sim\ln K_d\).
+The expectation bound and \eqref{eq:deficit} prove the result.
+For fixed \(L\), \(\ln K_d\sim\ln\ln d\).
+\end{proof}
+
+Thus cycles of lengths \(d^{o(1)}\) contribute a vanishing
+proportion of the total \emph{upper-bound scale}
+\(n\ln d/d\). For \(L=1\) the bound improves the known order
+\(O(n\ln d/d)\) for fixed points, but does not give \(O(n/d)\).
+
+If the extra assumption \(\Delta=O(n/d)\) holds, then for
+each fixed \(L\), \eqref{eq:short} with
+\(r=1-1/(2L)\) and \(\xi=1\) proves
+\(\E_U C_{\le L}=O_L(n/d)\).
+This gives the requested fixed-point order under an explicit
+permanent near-extremality assumption, rather than in general.
+Moreover the fixed-point bound applies to the expected overlap
+of a uniform perfect matching of a \(d\)-regular bipartite
+graph with any specified partial matching: complete the
+marked partial matching to a bijection of the columns, relabel
+the columns accordingly and count fixed points, which dominate
+the marked overlap. The extra edges of the completed marking
+need not be allowed graph edges.
+
+\section{A constraint on logarithmic cycle-length profiles}
+For a sequence of graphs with \(d\to\infty\), possibly varying \(n\),
+define the random finite measure on \([0,\infty)\)
+\[
+ M_d=\frac{d}{n\ln d}\sum_{l\ge1}c_l
+           \delta_{\ln l/\ln d}.
+\]
+It records the number of cycles in bands of length \(d^s\),
+normalized by the natural total-cycle scale.
+
+\begin{theorem}\label{thm:profile}
+For every bounded nonnegative Lipschitz function
+\(\psi:[0,\infty)\to\R\),
+\begin{equation}\label{eq:profile}
+ \limsup_{d\to\infty}\frac{d}{n\ln d}
+ \ln\E_U\exp\!\left(\frac{n\ln d}{d}
+                       \int\psi\,dM_d\right)
+ \le\frac12+\int_0^1(e^{\psi(s)}-1)\,ds .
+\end{equation}
+Every weak subsequential limit of the mean measures
+\(\E_U M_d\) is absolutely continuous and supported on \([0,1]\).
+If \(f\) is its density, then
+\begin{equation}\label{eq:budget}
+ \int_0^1\Phi_+(f(s))\,ds\le\frac12,\qquad
+ \Phi_+(x)=
+ \begin{cases}
+ 0,&0\le x\le1,\\
+ x\ln x-x+1,&x>1.
+ \end{cases}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Let \(T\) be the maximum of \(l\) iid uniform priorities
+and put \(Z=l(1-T)\). For \(a\ge0\),
+\[
+ \Pp(Z<e^{-a})\le e^{-a},\qquad
+ \Pp(Z>e^a)\le e^{-e^a}.
+\]
+The first follows from a union bound, the second from
+\((1-e^a/l)^l\le e^{-e^a}\) when \(e^a\le l\)
+(and the probability is zero otherwise).
+Therefore \(\E|\ln Z|\le1+e^{-1}<2\).
+For \(t<1\), put
+\[
+ q_d(t)=\psi\!\left(\frac{-\ln(1-t)}{\ln d}\right)
+              +\frac{2\operatorname{Lip}(\psi)}{\ln d},
+\]
+with arbitrary value at \(t=1\).
+This is bounded and nonnegative. Since
+\(-\ln(1-T)/\ln d=\ln l/\ln d-\ln Z/\ln d\),
+the Lipschitz estimate gives
+\[
+ w_l(q_d)\ge\psi(\ln l/\ln d)
+\]
+uniformly over \(l\). Apply \eqref{eq:laplace} and normalize by
+\(n\ln d/d\). Under the substitution \(t=1-d^{-s}\), the
+normalized integral becomes
+\[
+ \int_0^\infty
+  \left(e^{\psi(s)+2\operatorname{Lip}(\psi)/\ln d}-1\right)
+          \left[1-(1-d^{-s})^d\right]\,ds .
+\]
+The second factor tends to one for \(0<s<1\) and is at most one.
+For \(s>1\) it is at most \(d^{1-s}\), of integral \(1/\ln d\)
+over that range. Boundedness of \(\psi\), dominated convergence
+on \([0,1]\), and \eqref{eq:deficit} now give
+\eqref{eq:profile}.
+
+The scalar bound gives uniformly bounded total mass of the mean
+measures. The mass assigned by any \(M_d\) to \([1,\infty)\)
+is at most \(1/\ln d\), since the number of disjoint cycles
+of length at least \(d\) is at most \(n/d\).
+Thus the mean measures are tight and every weak limit \(\nu\)
+is supported on \([0,1]\).
+By Jensen in \eqref{eq:profile}, for every bounded nonnegative
+Lipschitz \(\psi\),
+\begin{equation}\label{eq:dual}
+ \int\psi\,d\nu\le\frac12+\int_0^1(e^\psi-1)\,ds.
+\end{equation}
+This excludes singular mass. Indeed, if some Lebesgue-null
+set had positive \(\nu\)-mass, by regularity a compact subset
+would have positive \(\nu\)-mass. Choose a nonnegative Lipschitz
+function equal to any fixed large constant on that compact set,
+supported in an open neighborhood of arbitrarily small Lebesgue
+measure and bounded by the same constant. The right-hand side of
+\eqref{eq:dual} can be kept bounded while its left-hand side is
+arbitrarily large, a contradiction.
+
+Write \(\nu=f\,ds\). By regularity, bounded nonnegative
+measurable tests on \([0,1]\) can be approximated in
+\(L^1(ds+\nu)\) by bounded nonnegative Lipschitz tests with the
+same uniform range, extended to \([0,\infty)\).
+As the exponential is Lipschitz on every bounded range,
+\eqref{eq:dual} passes to these tests.
+The pointwise variational identity
+\[
+ \Phi_+(x)=\sup_{z\ge0}(zx-e^z+1)
+\]
+now shows \eqref{eq:budget}. More explicitly, use the measurable
+tests \(\min(R,\max(0,\ln f))\) (zero when \(f=0\)).
+The corresponding integrand increases to \(\Phi_+(f)\);
+monotone convergence completes the proof.
+\end{proof}
+
+The budget \eqref{eq:budget} is a joint upper constraint across
+logarithmic length scales; it permits densities below one at
+no cost and penalizes excess above one. Jensen gives
+\(\Phi_+(\int_0^1f)\le1/2\), recovering the scalar leading
+coefficient. The theorem also gives one-sided exponential upper
+bounds on profile statistics: for any fixed test \(\psi\),
+the probability of an upper deviation of \(\int\psi\,dM_d\)
+has the Chernoff bound afforded by \eqref{eq:profile}, at
+speed \(n\ln d/d\to\infty\). Applying multiples of nonnegative
+Lipschitz majorants of interval indicators gives corresponding
+upper bounds on band counts. No full large-deviation principle,
+pointwise density convergence, or matching lower profile bound
+is asserted.
+
+\section{Limitations and reproducibility}
+The variational loss \(\Delta\) in \eqref{eq:laplace} can be
+of order \(n\ln d/d\) on general regular supports.
+Time-weighting keeps the harmonic baseline away from early
+closures, but does not remove the global entropy deficit.
+A proof of the \(O(n/d)\) fixed-point bound or the sharp leading
+constant one for expected cycles appears to require additional
+control of this deficit or a different mechanism.
+The present results establish stronger partial bounds on
+Conjecture 4.1 and Problem 4.2 of \cite{CDGHMM}, not their
+complete resolution, and do not contradict the counterexamples
+in \cite{Gajjala}.
+
+The analytic statements have no computational dependencies.
+As supplementary checks, exact enumeration on all 156 regular
+directed \(0\)-\(1\) graphs of orders at most four (loops allowed)
+compared 509 allowed permutations and 11,673 reveal orders.
+The closure counts, rank laws, early-priority moment identity,
+and 468 exact constant-weight Laplace inequalities agreed.
+A separate exact check of the conditional binomial identity
+covered 400 rational-valued parameter choices.
+
+\begin{thebibliography}{9}
+\bibitem{CDGHMM}
+M. Christoph, N. Dragani\'c, A. Gir\~ao, E. Hurley,
+L. Michel and A. M\"uyesser,
+Cycle-factors of regular graphs via entropy, FOCS 2025;
+\href{https://arxiv.org/abs/2507.19417}{arXiv:2507.19417v3},
+September 29, 2026.
+
+\bibitem{Gajjala}
+R. Gajjala, Counterexamples to an extremal conjecture for random
+cycle-factors,
+\href{https://arxiv.org/abs/2604.26101}{arXiv:2604.26101v1};
+The clique construction is not extremal for random cycle-factors,
+ISAAC 2026,
+\href{https://doi.org/10.4230/LIPIcs.ISAAC.2026.28}
+{doi:10.4230/LIPIcs.ISAAC.2026.28}.
+
+\bibitem{Radhakrishnan}
+J. Radhakrishnan, An entropy proof of Br\'egman's theorem,
+\emph{Journal of Combinatorial Theory, Series A}
+\textbf{77} (1997), 161--164.
+
+\bibitem{Bregman}
+L. M. Br\'egman, Some properties of nonnegative matrices and their
+permanents, \emph{Soviet Mathematics Doklady} \textbf{14}
+(1973), 945--949.
+
+\bibitem{Egorychev}
+G. P. Egorychev, The solution of van der Waerden's problem for
+permanents, \emph{Advances in Mathematics} \textbf{42} (1981),
+299--305.
+
+\bibitem{Falikman}
+D. I. Falikman, Proof of the van der Waerden conjecture regarding
+the permanent of a doubly stochastic matrix,
+\emph{Mathematical Notes} \textbf{29} (1981), 475--479.
+\end{thebibliography}
+\end{document}
