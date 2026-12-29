@@ -1,0 +1,206 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.94in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The exact lexicographic cycle ordering for forbidden adjacency avoidance}
+\author{Blake Stone\\Independent researcher, with substantial AI assistance}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Question 7.1 of Sharma, Klionovska and Klionovski affirmatively for every number of labels and ordered lists. For two loopless permutation digraphs, the exact avoidance probabilities are ordered by the shortest differing cycle length with alternating sign, except when that length exceeds the number of available contractions, in which case they are equal. The proof converts the path-set polynomial to a product of Lucas polynomials and bounds the factorial-weighted tail uniformly, with an exact finite integer certificate for a bounded range of residual cycle sizes.
+\end{abstract}
+\section{Statement and polynomial transform}
+Consider the random ordered-list model of \cite{source}: $n$ distinct labels, $r$ nonempty ordered lists, and possibly unused labels, with all arrangements equally likely. Put $s_0=n-r$ and let $p(F)$ be the probability of avoiding all forbidden adjacencies of a digraph $F$. We consider loopless permutation digraphs, i.e. disjoint directed cycles of lengths at least two on the $n$ labels. Write $N_l(F)$ for the number of $l$-cycles. The source gives the asymptotic sign of the first differing cycle length, the exact equality for $s_0<k$ and sign for $s_0=k$, and asks in Question 7.1 whether the sign holds in general.
+\begin{theorem}
+For loopless permutation digraphs $F,G$ on $n$ labels with distinct cycle types, let $k$ be the smallest length with $N_k(F)\ne N_k(G)$. For any $1\le r\le n$, if $n-r<k$ then $p(F)=p(G)$; otherwise
+\[
+ \operatorname{sgn}(p(F)-p(G))
+ =\operatorname{sgn}((-1)^{k+1}(N_k(F)-N_k(G))).
+\]
+\end{theorem}
+The same cycle type gives identical probabilities. The assertion concerns only permutation digraphs, not arbitrary forbidden digraphs (source Question 7.2).
+
+Let $A(n,r)$ be the number of arrangements, and let $S$ run over acyclic directed path sets of forbidden arcs. Write $j=|S|$ and $c$ for the number of its nontrivial paths. The source inclusion--exclusion formula (1) gives
+\[
+ A(n,r)p(F)=\sum_S(-1)^j\sum_{u=0}^{n-j-r}
+ \binom{n-j-c}{u}(n-j-u)!\binom{n-j-u-1}{r-1}.
+\]
+Introduce $P_F(x,z)=\sum_S x^j(1+z)^{n-j-c}$. For each directed cycle of length $l$, binary choices of arcs can be evaluated by a transfer matrix: charge $x$ for a selected arc and $1+z$ at a vertex when both incident arcs are unselected. The only cyclic arc set to exclude is the fully selected one. Hence the local polynomial is
+\[
+ P_l(x,z)=\operatorname{tr}(M^l)-x^l,\qquad
+ M=\begin{pmatrix}1+z&x\\1&x\end{pmatrix}.
+\]
+This applies also to $l=2$, with its distinct directed arcs. The cycle factors multiply. Define $Q_F(y)=y^nP_F(-1/y,1/y)$. Under the substitution $yM$ has trace $y$ and determinant $-1$, so its power traces are the Lucas polynomials $L_0=2,L_1=y,L_l=yL_{l-1}+L_{l-2}$. We obtain
+\[
+ Q_F(y)=\prod_l[L_l(y)-(-1)^l]^{N_l(F)},\qquad
+ A(n,r)p(F)=\sum_{b=r}^n[y^b]Q_F(y)w_b,
+ \quad w_b=b!\binom{b-1}{r-1}.
+ \tag{1}
+\]
+Each factor is monic with nonnegative coefficients: even cycle constant $2-1=1$, odd cycle constant $0+1=1$. We owe the underlying path-set inclusion--exclusion to the source and historical rook/digraph polynomial techniques \cite{gessel,chung,dm}; the new sign argument uses this specialization.
+\section{Cancel common cycles}
+Cancel common factors to leave two residual types $F',G'$ on $m$ labels with disjoint sets of cycle lengths. Then $m\ge2k\ge4$ (the residual type containing a $k$-cycle cannot have any other cycle shorter than $k$ and cannot alone equal the other residual type). Let
+\[
+ Q_F-Q_G=R(y)D(y),\qquad D(y)=Q_{F'}-Q_{G'},
+\]
+with the common $R$ monic nonnegative and of degree $n-m$. Put $y=z-z^{-1}$. Then
+$L_l(y)=z^l+(-1)^l z^{-l}$, giving
+\[
+ Q_{F'}(y)=z^m\prod_{l\text{ in }F'}(1-(-1)^lz^{-l}+(-1)^lz^{-2l}),
+\]
+and similarly for $G'$. Let $h_j$ be the coefficient of $z^{-j}$ in the difference of the two displayed products without $z^m$. We have $h_j=0$ for $j<k$, and
+$h_k=(-1)^{k+1}(N_k(F')-N_k(G'))$ is a nonzero integer. The symmetry $z\mapsto-1/z$ pairs positive and negative exponents. With $J_t=L_t$ for $t\ge1$ and $J_0=1$, this yields
+\[
+ D(y)=\sum_{j=k}^m h_j J_{m-j}(y),\qquad \deg D=s=m-k\ge2.
+ \tag{2}
+\]
+Swap $F,G$ if necessary to make $h_k>0$. We will show that for every offset $a\ge0$, the weighted value of $y^aD$ is strictly positive if $a+s\ge r$, and zero otherwise.
+\section{Uniform factorial bounds}
+Extend $w_b$ by zero for $b<r$. Write
+\[
+ W_t(a,r)=\sum_i[y^i]J_t(y)w_{a+i},\qquad
+ D_t=\sum_i[y^i]J_t(y)i!.
+\]
+For $a+s\ge r$, since $W_s\ge w_{a+s}$ by monicity, for $0\le t\le s$,
+\begin{equation}
+ \frac{W_t}{W_s}\le\frac{D_t}{s!}.\tag{3}
+\end{equation}
+Indeed $w_{a+i}/w_{a+s}\le i!/s!$ for $i\le s$, since the binomial factor increases and each $a+j\ge j$. All coefficients in $J_t$ are nonnegative. The sequence $D_t$ is nondecreasing by the recurrence (initial terms $D_0=D_1=1,D_2=4$).
+
+For $t\ge2$, the coefficient of $y^{t-2i}$ in $L_t$ is $t\binom{t-i}{i}/(t-i)$, by direct induction in its recurrence. Hence
+\[
+ B_t:=D_t/t!=\sum_{0\le i\le t/2}
+ \frac1{i!(t-1)(t-2)\cdots(t-i)}\le e^{2/t}.
+\]
+In particular $B_t\le2$ for all $t$, checking $t=0,1,2$ directly. Set $R_d=D_{s-d}/s!$ for $0\le d\le s$, zero above $s$. This is nonincreasing. For $d\ge2$ and $s>2$ we have
+\begin{equation}
+ R_d\le\frac{2}{s(s-1)}\left(\frac3{s-2}\right)^{d-2}.
+ \tag{4}
+\end{equation}
+Indeed for $b=s-2$ and $l=d-2\le b$, the falling product $(b)_l\ge (b!)^{l/b}\ge(b/e)^l$ by averaging the largest $l$ logarithms and bounding $\log b!$ by its integral. Use $e<3$.
+\section{Absolute tail majorant}
+Put $M=\lfloor m/k\rfloor$. In the two products in (2), select $q$ nonconstant factors, each contributing exponent $l$ or $2l$ and coefficient of absolute value one. For $q=1$ the number of terms of each length $l$ across both types is at most $\lfloor m/l\rfloor$, since types share no lengths. For $q\ge2$ and $h$ double-exponent choices the count is at most $2\binom Mq\binom qh$, with exponent at least $k(q+h)$. Using monotonicity of $D_t$ and discarding terms above exponent $m$ (already paired in the Laurent construction) gives
+\begin{align*}
+ \sum_{j=k+1}^m|h_j|D_{m-j}\le E(m,k)
+ :=&\sum_{j=k+1}^m\lfloor m/j\rfloor D_{m-j}
+   +\sum_{l=k}^{\lfloor m/2\rfloor}\lfloor m/l\rfloor D_{m-2l}\\
+ &+2\sum_{q=2}^M\sum_{h=0}^{\min(q,M-q)}
+       \binom Mq\binom qh D_{m-k(q+h)} .
+\end{align*}
+We show that $E(m,k)<s!$ for $m\ge11$. By (3) this gives a strictly positive weighted value of (2) whenever $a+s\ge r$, since $h_k\ge1$.
+
+For $m\ge80$, $s\ge40$ and
+\[
+ M/s\le m/[2(m-2)]<0.52,\quad
+ m/[(k+1)s]\le m/[3(m-2)]<0.35 .
+\]
+Both follow by minimizing the corresponding concave quadratic denominators over $2\le k\le m/2$. Put $t=3/(s-2)\le3/38$. We have $R_1<1.06/s$ and $R_2<1.06/[s(s-1)]$, since $e^{2/(s-2)}\le(1-2/38)^{-1}<1.06$. Divide $E$ by $s!$ and split it into six terms:
+\begin{align*}
+ &\text{single exponent }j=k+1: &&0.35sR_1<0.371;\\
+ &\text{single exponent }j\ge k+2: &&
+ \frac{0.7}{39(1-3/38)}<0.02;\\
+ &\text{double exponent }2l\ge2k: &&
+ \frac{1.04}{39(1-3/38)}<0.03;\\
+ &q=2,\ h=0: &&1.06\,(0.52)^2\,40/39<0.30;\\
+ &q=2,\ h\ge1: &&2(0.52)^2(40/39)[2(3/38)^2+(3/38)^4]<0.01 .
+\end{align*}
+The second and third lines sum (4) using coefficient bounds $0.35s,0.52s$. In the fourth use $2\binom M2R_k\le M^2R_2$. In the fifth, $d=k(q+h-1)\ge2(q+h-1)$ gives the two indicated powers of $t$ by (4).
+
+For $q\ge3$ use (4), $\binom Mq\le M^q/q!$ and extend the sums to obtain the upper bound
+\[
+ \frac{4M^2}{s(s-1)}(1+t^2)^2
+ \sum_{q\ge3}\frac{x^{q-2}}{q!},\qquad x=Mt^2(1+t^2).
+\]
+Since $s/(s-2)^2$ decreases, $x<0.14$ using $s=40,M/s\le0.52$, and the outside factor is less than 1.13. The series is at most $x/[6(1-x)]$, yielding less than $0.04$. Altogether $E/s!<0.771<1$. All decimal inequalities are rational strict bounds.
+
+For $11\le m\le79$, the same strict inequality is verified by the exact integer certificate in the final section for all 1466 pairs $(m,k)$. Its largest ratio is $3577214/3628800$ at $(12,2)$. Thus the assertion is proved for $m\ge11$.
+
+For $m\le10$, use a separate exact finite check of every distinct pair of partitions of $m$ into parts at least two, orienting by the favorable sign. For each difference polynomial $D=\sum_i d_i y^i$ the certificate verifies $S_i=\sum_{j\ge i}d_jj!>0$ whenever $i\le\deg D$, and zero above; there are 129 pairs and 1004 active prefixes. This implies all offsets, not merely finitely many list sizes. Indeed set $u_i=w_{a+i}/i!$, $u_{-1}=0$, which is nondecreasing by the factorial product and binomial factors. Summation by parts gives
+\[
+ \sum_i d_iw_{a+i}=\sum_i S_i(u_i-u_{i-1}).
+\]
+The right is strictly positive if $a+\deg D\ge r$, since then $u_{\deg D}>0$ and some increment in its active range is positive; it is zero otherwise.
+
+Finally $R$ is monic nonnegative of degree $n-m$. The original arrangement functional on $R(y)D(y)$ is a nonnegative combination of these offset functionals. If $n-k\ge r$ the maximum offset $n-m$ has positive value and coefficient one; otherwise every offset gives zero. Restoring the favorable sign proves Theorem 1.
+\section{Reproducible exact certificate}
+The following Python 3 program is also supplied separately. It uses only arbitrary-precision integers, bounded loops and the stated recurrences, without numerical tolerances. It enumerates the residual tail inequalities and small residual cycles; the analytic argument above handles every larger $m$.
+\small
+\begin{verbatim}
+from math import factorial, comb
+def add(a,b):
+    c=[0]*max(len(a),len(b))
+    for i,v in enumerate(a): c[i]+=v
+    for i,v in enumerate(b): c[i]+=v
+    return c
+def mul(a,b):
+    c=[0]*(len(a)+len(b)-1)
+    for i,x in enumerate(a):
+        for j,y in enumerate(b): c[i+j]+=x*y
+    return c
+L=[[2],[0,1]]
+C=[None,None]
+D=[1,1]
+for n in range(2,80):
+    L.append(add([0]+L[-1],L[-2]))
+    C.append(L[-1].copy())
+    C[-1][0]-=(-1)**n
+    D.append(sum(v*factorial(i) for i,v in enumerate(L[-1])))
+checked=0
+bn,bd,at=0,1,None
+for m in range(11,80):
+    for k in range(2,m//2+1):
+        M=m//k
+        e=sum((m//j)*D[m-j] for j in range(k+1,m+1))
+        e+=sum((m//l)*D[m-2*l] for l in range(k,m//2+1))
+        e+=2*sum(comb(M,q)*comb(q,h)*D[m-k*(q+h)]
+                 for q in range(2,M+1)
+                 for h in range(min(q,M-q)+1))
+        den=factorial(m-k)
+        assert e<den
+        if e*bd>bn*den: bn,bd,at=e,den,(m,k)
+        checked+=1
+print(checked,bn,bd,at)
+def parts(n,lo=2):
+    if n==0: yield ()
+    for j in range(lo,n+1):
+        for p in parts(n-j,j): yield (j,)+p
+def key(p,n):
+    return tuple((-1)**(k+1)*p.count(k) for k in range(2,n+1))
+def poly(p):
+    z=[1]
+    for l in p: z=mul(z,C[l])
+    return z
+pairs=prefixes=0
+for m in range(4,11):
+    ps=sorted(parts(m),key=lambda p:key(p,m))
+    polys=[poly(p) for p in ps]
+    for i in range(1,len(ps)):
+        for j in range(i):
+            total=0
+            active=False
+            for t in range(m,-1,-1):
+                coeff=polys[i][t]-polys[j][t]
+                active=active or coeff!=0
+                total+=coeff*factorial(t)
+                if active:
+                    assert total>0
+                    prefixes+=1
+                else: assert total==0
+            pairs+=1
+print(pairs,prefixes)
+\end{verbatim}
+\normalsize
+Output:
+\begin{verbatim}
+1466 3577214 3628800 (12, 2)
+129 1004
+\end{verbatim}
+\begin{thebibliography}{9}
+\bibitem{source} M. Sharma, K. Klionovska and K. Klionovski, \emph{Forbidden adjacencies in random ordered lists}, arXiv:2612.42741v1 (2026), Eq.~(1), Theorem 8 and Question 7.1. \url{https://arxiv.org/abs/2612.42741}.
+\bibitem{gessel} I. M. Gessel, Generalized rook polynomials and orthogonal polynomials, in \emph{q-Series and Partitions}, IMA Vol. Math. Appl. 18, Springer, 1989, 159--176.
+\bibitem{chung} F. R. K. Chung and R. L. Graham, On the cover polynomial of a digraph, J. Combin. Theory Ser. B 65 (1995), 273--290.
+\bibitem{dm} O. M. D'Antona and E. Munarini, The cycle-path indicator polynomial of a digraph, Adv. Appl. Math. 25 (2000), 41--56.
+\end{thebibliography}
+\end{document}

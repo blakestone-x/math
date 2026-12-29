@@ -1,0 +1,67 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\cov}{\operatorname{cov}}
+\title{Recognizing universal metric covering multiplicativity\\is NP-complete even on split graphs}
+\author{Blake Stone\\{\small Independent research, with substantial OpenAI AI assistance}}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The universal maximum-product covering-number equality in Cieliebak and Cieliebak's Question 3.11 is equivalent to equality of the ordinary and fractional ball covering numbers. We show that recognition of this property is NP-complete even for finite connected split graph metrics, both at radius one and simultaneously at all positive radii. The reduction gives explicit optimal integral-value fractional-cover certificates, and uses restricted exact cover by three sets. The classical hardness of efficient domination in regular graphs already implies NP-hardness of the ordinary/fractional equality for regular graphs; our result concerns the split class and the all-radius metric property.
+\end{abstract}
+
+\section{The decision problems}
+For a nonempty metric space \(X\), let \(\tau_r(X)\) denote the minimum number of intrinsic closed radius-\(r\) balls needed to cover \(X\), or \(+\infty\). Fix \(r>0\). Write \(U_r(X)\) for the property that
+\[
+ \tau_r(X\times Y,d_\infty)=\tau_r(X)\tau_r(Y)
+ \qquad\text{for every nonempty metric space }Y.
+\]
+Here \(d_\infty\) denotes the maximum product metric. Write \(U_{\rm all}(X)\) when \(U_r(X)\) holds for all \(r>0\). Cieliebak and Cieliebak~\cite{cc}, Question 3.11, ask for an intrinsic characterization of universal maximum-product multiplicativity. In our companion~\cite{companion}, we proved that, whenever \(\tau_r(X)\) is finite, \(U_r(X)\) holds if and only if
+\[
+ \tau_r(X)=\tau_{f,r}(X),
+\]
+where the right-hand side is the infimum total weight of a finitely supported fractional radius-\(r\) ball cover. For finite \(X\) this is an ordinary finite linear programming optimum.
+
+\begin{theorem}\label{thm}
+For finite connected graphs equipped with their unit-edge shortest-path metrics, recognizing \(U_1\) and recognizing \(U_{\rm all}\) are both NP-complete, even on split graphs. The corresponding failure decisions are coNP-complete. Both recognition problems are also in NP for finite rational metric matrices (and rational radius for the fixed-radius version).
+\end{theorem}
+
+This is a decision about universal maximum-product multiplicativity, not a claim about deciding the inequality for a single arbitrary pair of input graphs or the sum-metric Vizing-type conjecture.
+
+\section{Reduction with exact fractional optimum}
+
+Restricted exact cover by three sets, RXC3, is NP-complete by Gonzalez~\cite[Appendix A, Theorem A.1]{gonzalez}. The input is a universe \(U\) of size \(3q>0\) and a collection \(\mathcal C\) of three-element subsets such that each element of \(U\) occurs in exactly three members of the collection. Counting incidences gives \(|\mathcal C|=3q\). The question is whether some \(q\) triples exactly partition \(U\).
+
+Form a split graph \(G\) with one clique vertex \(c_S\) for each \(S\in\mathcal C\), and one independent vertex \(v_u\) for each \(u\in U\). The edges joining the two parts are precisely \(c_Sv_u\) with \(u\in S\). The graph is connected, since each independent vertex has three neighbors in the nonempty clique. Its \(6q\) vertices and \(O(q^2)\) edges can be constructed in polynomial time.
+
+At \(r=1\), closed balls are graph closed neighborhoods; the integer and fractional covering numbers are the domination and fractional domination numbers, denoted by \(\gamma(G)\) and \(\gamma_f(G)\). Give each clique vertex weight \(1/3\), and each independent vertex weight zero. Each independent vertex receives total weight one from its three clique neighbors, and each clique vertex sees total weight \(q\ge1\). Hence \(\gamma_f(G)\le q\). For the opposite inequality, give dual weight \(1/3\) to each independent vertex and zero to clique vertices. Every closed neighborhood has dual weight at most one: a clique vertex sees exactly three independent vertices and an independent vertex sees only itself among the independent vertices. Weak duality gives
+\[
+ \gamma_f(G)=q.
+\]
+In particular, the exact fractional optimum is an integer known from the input, regardless of whether an exact cover exists.
+
+An ordinary dominating set must cover the \(3q\) independent vertices. Each selected clique vertex covers exactly three of them; each selected independent vertex covers just one. Thus \(\gamma(G)\ge q\). If a dominating set has size \(q\), then every selected vertex must be a clique vertex, and all its three-element neighborhoods among the independent vertices must be pairwise disjoint, since otherwise fewer than \(3q\) independent vertices are dominated. The corresponding \(q\) triples form an exact cover of \(U\). Conversely, an exact cover supplies \(q\) clique vertices that dominate the entire graph. We have proved
+\[
+ \text{RXC3 is YES}\quad\Longleftrightarrow\quad
+ \gamma(G)=q=\gamma_f(G)\quad\Longleftrightarrow\quad U_1(G).
+\]
+This establishes NP-hardness for connected split graph metrics.
+
+The same reduction works for all radii. If \(0<r<1\), all balls are singletons, so the ordinary and fractional numbers coincide. If \(1\le r<2\), the balls are the closed neighborhoods used above. If \(r\ge2\), a ball centered at any clique vertex covers the whole graph, because every independent vertex has a clique neighbor. Both numbers are then one. Consequently \(U_{\rm all}(G)\) holds exactly when \(U_1(G)\) does, giving the all-radii hardness without any further gadget.
+
+\section{Membership and scope}
+
+For a finite rational metric matrix and rational \(r>0\), form the \(0/1\) ball-incidence matrix by comparing each distance with \(r\). Its fractional cover optimum is computable exactly in polynomial bit time by rational linear programming. A certificate of equality is a list of at most \(|X|\) ordinary ball centers which covers every vertex and has cardinality equal to that optimum. If the fractional optimum is not an integer, equality is impossible. This proves membership in NP for fixed radius. For the all-radius decision, the ball system can change only at a positive distance of the finite input, and is constant between successive distinct distances (including its value at the lower distance because balls are closed). The initial singleton regime is automatic. There are at most \(\binom{|X|}{2}\) relevant positive thresholds. A certificate can provide one ordinary cover of matching cardinality for each threshold, and the LP verification at every threshold remains polynomial. Unit graph distances may be computed by breadth-first search. Thus both decisions are in NP. The reductions above prove Theorem~\ref{thm}, including the coNP-completeness of the complementary languages.
+
+The finite graph and domination framework has important prior results. In particular, Kratochv\'il~\cite{kratochvil} proved that deciding existence of a 1-perfect code in planar cubic graphs is NP-complete. In a \(d\)-regular graph of order \(n\), both fractional primal and dual uniform weights \(1/(d+1)\) are optimal, so \(\gamma_f=n/(d+1)\). Equality with ordinary domination holds precisely when the closed neighborhoods of a dominating set partition the vertex set into sets of size \(d+1\), i.e.\ a 1-perfect code. Thus general recognition hardness for ordinary/fractional domination equality follows directly from classical regular-graph hardness. The incidence-to-split domination gadget is also standard; our argument exploits regular triple incidence to force exact fractional optimum, establishes the split-graph restriction, and transfers it to the universal metric condition, including simultaneously all radii. No general first domination complexity claim is intended.
+
+\begin{thebibliography}{9}
+\bibitem{cc} K. Cieliebak and M. Cieliebak, \emph{Covering numbers of metric spaces}, arXiv:2611.15599v1 (2026), Question 3.11. \href{https://arxiv.org/abs/2611.15599}{arXiv}.
+\bibitem{companion} B. Stone, \emph{Universal multiplicativity of metric covering numbers and exact fractional-cover test spaces}, independent research manuscript, December 29, 2026. \href{https://github.com/blakestone-x/math/blob/f64e39906ebcfa4a594378132265a206c2b49a4a/Geometry/CieliebakCieliebak-UniversalMetricCoveringMultiplicativity-20261229/manuscript.pdf}{Immutable manuscript}.
+\bibitem{gonzalez} T. F. Gonzalez, \emph{Clustering to minimize the maximum intercluster distance}, Theor. Comput. Sci. \textbf{38} (1985), 293--306, Appendix A, Theorem A.1. \href{https://doi.org/10.1016/0304-3975(85)90224-5}{DOI}.
+\bibitem{kratochvil} J. Kratochv\'il, \emph{Regular codes in regular graphs are difficult}, Discrete Math. \textbf{133} (1994), 191--205. \href{https://doi.org/10.1016/0012-365X(94)90026-4}{DOI}.
+\end{thebibliography}
+\end{document}
