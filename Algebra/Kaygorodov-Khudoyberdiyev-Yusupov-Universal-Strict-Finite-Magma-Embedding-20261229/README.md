@@ -1,5 +1,7 @@
 # Universal strict finite magma algebra embeddings
 
+> **Priority correction — 2026-12-29:** Pranav Bijwe announced the exact binary universal bound \(n^4+1\) over every field on **December 24**, in [MBMath issue #3](https://github.com/khudoyberdiyevabror/MBMath/issues/3), with a [standalone proof and Lean formalization](https://github.com/pranavbijwe/kaygorodov-strict-magma-embedding). Our binary theorem is an independent rediscovery, not a new resolution or priority claim. The earlier registry search missed the authors' supplementary repository. The multi-arity extension remains a separate candidate comparison; no novelty is claimed. The mathematical proof and our own component Lean replay are retained as independent evidence. Revised attribution is being added to the manuscript.
+
 [Four-page manuscript](manuscript.pdf) · [LaTeX](manuscript.tex) · [Bibliography](references.bib) · [Verification](VERIFICATION.md) · [Kernel-checked binary coordinate construction](formal/README.md).
 
 Complete affirmative answer to Question 7 / Conjecture 7 in [Kaygorodov–Khudoyberdiyev–Yusupov, arXiv:2612.38449](https://arxiv.org/abs/2612.38449): for each n≥1 a **single** magma on n⁴+1 elements works over every field and contains an isomorphic copy of every n-dimensional arbitrary bilinear algebra. The ambient multiplication table has exactly one basis-vector output per input pair, not adjustable scalar coefficients. Also extends to any fixed finite signature of multilinear operations of arity at least two.
