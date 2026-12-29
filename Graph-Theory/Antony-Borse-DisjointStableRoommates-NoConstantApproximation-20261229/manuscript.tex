@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Complementary preference ranks and the inapproximability of disjoint stable roommate matchings}
+\author{Blake Stone\\\small AI-assisted research manuscript}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Antony and Borse ask whether maximizing the number of pairwise edge-disjoint stable roommate matchings admits a constant-factor approximation. We show that it does not unless $\mathrm P=\mathrm{NP}$. For every fixed odd degree $d\geq3$, it is NP-hard to distinguish simple $d$-regular strict-preference instances admitting $d$ disjoint stable matchings from instances admitting just one. All constructed instances admit a stable matching, so feasibility is not the obstruction. The proof uses complementary preference ranks to propagate selected matching labels around incidence circuits, and reduces promise odd-cycle coloring versus ordinary $3$-coloring to this gap. We also give exact completion properties for complementary-rank instances.
+\end{abstract}
+\section{A rank saturation identity}
+In a stable roommate instance, an acceptable edge not chosen by a matching blocks it if both endpoints strictly prefer that edge to their assigned partners. We use strict incomplete lists and symmetric acceptability. Call a $d$-regular instance \emph{complementary-ranked} if for every acceptable edge $xy$ the two endpoint ranks sum to $d+1$ (rank $1$ is best).
+\begin{lemma}\label{lem:sat}
+If $M$ is a stable perfect matching of a complementary-ranked instance, then each acceptable edge outside $M$ is strictly preferred to the assigned partner by exactly one endpoint.
+\end{lemma}
+\begin{proof}
+Let $h_M(e)$ count the endpoints of an edge $e\notin M$ preferring $e$ to their assigned partner. Since $M$ is stable, $h_M(e)\leq1$. At each vertex $v$ precisely $\operatorname{rank}_v(M(v))-1$ acceptable edges are preferred to its matched edge. Consequently
+\[
+\begin{aligned}
+ \sum_{e\notin M} h_M(e)&=\sum_v (\operatorname{rank}_v(M(v))-1)\\
+ &=(d+1)|M|-|V|=|E\setminus M|.
+\end{aligned}
+\]
+The middle equality uses complementary ranks on matched edges, and the last uses perfection and regularity. Every summand is at most one, and the sum equals the number of summands, so each is one.
+\end{proof}
+\begin{corollary}
+A family of $d-1$ pairwise edge-disjoint stable perfect matchings in a complementary-ranked instance necessarily completes to $d$. Deleting $r$ disjoint stable perfect matchings leaves a $(d-r)$-regular instance with complementary restricted ranks.
+\end{corollary}
+\begin{proof}
+The unused edges after $d-1$ matchings form a perfect matching $M_0$. For any edge $e$ outside $M_0$, one selected matching contains $e$ and the other $d-2$ selected matchings each contribute one endpoint preferring $e$ by Lemma~\ref{lem:sat}. Summed over all $d$ color classes, the desire count is $d-1$ by complementary ranks. Thus $M_0$ contributes one, and is stable.
+    
+For an edge remaining after $r$ deletions, exactly one endpoint prefers each removed matching edge to it, again by Lemma~\ref{lem:sat}. So its rank sum decreases by exactly $r$, to $(d-r)+1$. This proves the second assertion.
+\end{proof}
+\begin{corollary}
+Given $d-2$ pairwise edge-disjoint stable perfect matchings in a complementary-ranked instance with $d\geq2$, whether they extend to a full stable $d$-family is decidable in polynomial time.
+\end{corollary}
+\begin{proof}
+The unused graph is $2$-regular with complementary restricted ranks. If it has an odd cycle, two perfect matchings cannot partition it. Otherwise each even cycle has two alternating perfect matchings. Use a binary variable per cycle to choose which alternation gets new color $0$, with the other receiving color $1$. Both matchings are stable with respect to all unused edges, as every edge is top at one endpoint and bottom at the other in the restricted ranks.
+    
+For a removed edge $e$, one removed matching contains it and all other $d-3$ removed matchings each contribute one endpoint preferring $e$. Hence total desire count over the two new colors is exactly two. If both unused edges at one endpoint are worse than $e$ and neither at the other, both new matchings are already stable with respect to $e$. Otherwise exactly one unused edge at each endpoint is worse than $e$. To avoid blocking, these two worse edges must have opposite new colors. This is a single equality or inequality constraint on the two cycle variables, including a constant check if the cycles coincide. Solve the parity constraints by breadth-first search. The resulting pair extends the supplied family if and only if all constraints are consistent. When $d=2$ there are no removed edges, so the cycle check alone suffices.
+\end{proof}
+\section{The approximation gap}
+Define $\mathrm{OPT}$ to be the maximum number of distinct pairwise edge-disjoint stable matchings. Antony and Borse \cite{AB}, Section 7, ask whether a constant-factor approximation exists, following their factor-$3$ hardness and the upper bound $\max\{1,\min(\Delta,\mathrm{tw})\}$.
+\begin{theorem}\label{thm:gap}
+For every fixed odd integer $d\geq3$, distinguishing $\mathrm{OPT}=d$ from $\mathrm{OPT}=1$ is NP-hard on simple $d$-regular acceptability graphs with strict incomplete preferences, promised to admit a stable matching. Thus no approximation factor strictly less than $d$ exists on this class unless $\mathrm P=\mathrm{NP}$, and no constant-factor approximation exists on the general feasible class.
+\end{theorem}
+    
+We use the classical promise graph coloring theorem of Krokhin, Opr\v{s}al, Wrochna and \v{Z}ivn\'y \cite{KOWZ}, Theorem 1.3 and following text: for every fixed odd $d\geq3$ it is NP-hard to distinguish a source graph $H$ admitting a homomorphism to the cycle $C_d$ from one not admitting a homomorphism to $K_3$ (not $3$-colorable).
+    
+We may assume $H$ is nonempty and simple, of minimum degree at least two. Attach a fresh four-cycle at every vertex of degree below two. Any $C_d$-coloring extends using two alternating adjacent target colors, and a $3$-coloring of the new graph would restrict to one of the old graph. This preserves both promise cases. An empty instance is yes and can be replaced by a four-cycle. In a formulation allowing loops, a loop immediately violates both homomorphism targets and can be mapped to $K_4$; parallel edges can simply be deduplicated.
+\paragraph{The odd-degree circuit construction.}
+Set $d=2s+1$. For every edge $e=uv$ of $H$ create clone pairs $x_{e,a},y_{e,a}$, indexed by $a\in\mathbb Z/R\mathbb Z$, where $R>s$ is an integer (for instance $s+1$). Order endpoints arbitrarily and define entrance and exit agents by
+\[
+ E(u,e,a)=x_{e,a},\quad L(u,e,a)=y_{e,a},\quad
+ E(v,e,a)=y_{e,a},\quad L(v,e,a)=x_{e,a}.
+\]
+Fix cyclic orders of the incidences at each source vertex. If $f$ is the successor of $e$ at $w$, for $r=1,\ldots,s$ introduce an acceptable connector
+\[
+ L(w,e,a)\longrightarrow E(w,f,a+s-r)
+\]
+ranked $r$ at the tail and $d+1-r$ at the head. Finally join $x_{e,a}$ and $y_{e,a}$ by a middle edge ranked $s+1$ at both ends. This is the odd-degree construction of our companion paper \cite{Stone}; the argument below needs only this parity.
+    
+For completeness, $e\ne f$ by the minimum-degree condition. Each agent has one entrance and one exit incidence, each connector offset is different modulo $R$, and reverse connectors between the same two agents would require distinct source edges sharing both endpoints. Thus the graph is simple. Each agent has one edge at every rank $1,\ldots,d$, all ranks complementary, and every agent is first choice of its incoming rank-$1$ predecessor. The construction is polynomial for fixed $d$.
+    
+Every stable matching is perfect, since an unmatched agent and a predecessor ranking it first would block. The matching of all middle edges is itself stable: any other edge is better than middle at its top-rank endpoint and worse at its bottom-rank endpoint. Hence every constructed instance is feasible.
+\paragraph{Yes case.}
+The Kneser graph $KG(d,s)$ of $s$-sets with disjointness as adjacency contains $C_d$: use the intervals of $s$ consecutive cyclic colors, advancing their start by $s$. If $H\to C_d$, there exist sets $A(w)$ of $s$ colors, disjoint at adjacent vertices. Sort each $A(w)$ and give every connector of rank $r$ at its tail the $r$th color in the corresponding source set, independently of clone. Each vertex sees a sorted top set from its exit incidence and a reverse-sorted bottom set from its entrance incidence. At every source edge $uv$, one color remains outside the disjoint $A(u),A(v)$; use it on every middle edge of that source group. All $d$ colors occur once at each agent.
+    
+For an edge of complementary endpoint ranks $r,r'$, its color classes are all stable with respect to this edge exactly when the set of better-rank colors at one endpoint equals the set of worse-rank colors at the other. Indeed the two worse sets have sizes summing to $d-1$, among all colors but the edge's own, and a common worse color is a blocking matching. The sorted/reverse-sorted outer assignments satisfy this equality. On a middle edge the entrance and exit incidence assignments also satisfy it. Thus all $d$ color classes are stable and form a disjoint family. By regularity and perfection no larger family exists.
+\paragraph{No case.}
+Suppose two disjoint stable matchings $M_1,M_2$ existed. Label their chosen edges $1,2$ respectively. Let $T(x)$ and $B(x)$ be the subsets of these two labels appearing on the top and bottom $s$ ranks of agent $x$. They are disjoint.
+    
+At a connector from rank $s$ at $x$ to rank $s+2$ at $y$, we claim $T(x)=B(y)$. For each label $i$, if this connector is used in $M_i$, that label belongs to both sets. Otherwise Lemma~\ref{lem:sat} says precisely one endpoint prefers the connector to its partner. Membership in $T(x)$ is then equivalent to $x$ preferring its partner, while membership in $B(y)$ is equivalent to $y$ preferring the connector. These events coincide.
+    
+At a middle edge $xy$, the same argument gives $T(x)=B(y)$ and $T(y)=B(x)$. If the edge is selected, its own label is in neither the top nor the bottom set at either end; if omitted, saturation gives the stated transfer.
+    
+Rank-$s$ connectors have offset zero. Thus at each fixed clone, the middle-edge transfers and successive rank-$s$ connectors identify all entrance bottom sets and all exit top sets around the cyclic incidence trajectory of a source vertex $w$; write $A_0(w)$ for the shared set at clone zero. At a source edge $uv$, agent $x_{e,0}$ has top and bottom sets $A_0(v)$ and $A_0(u)$, so these are disjoint. They cannot both be empty, because $M_1,M_2$ use two distinct edges at this agent and there is just one middle rank.
+    
+Color $w$ by any label in $A_0(w)$ if nonempty, and by color $3$ otherwise. Adjacent nonempty sets are disjoint; adjacent empty sets are impossible; an empty and nonempty set get different colors. This is a proper ordinary $3$-coloring of $H$, contradicting the no promise. Therefore the constructed instance has no disjoint pair, and its all-middle matching gives $\mathrm{OPT}=1$.
+\paragraph{Conclusion.}
+The polynomial reduction distinguishes $\mathrm{OPT}=d$ from $\mathrm{OPT}=1$. Any approximation factor $\alpha<d$ returning a feasible family of cardinality at least $\mathrm{OPT}/\alpha$ must return two or more matchings on the yes case, only one on the no case. This decides the NP-hard promise problem. Since the requested hypothetical universal constant could be less than a chosen fixed odd $d$, none exists unless $\mathrm P=\mathrm{NP}$. A single stable matching can be found in polynomial time by Irving's algorithm \cite{AB}; on feasible degree-$d$ instances this is a factor-$d$ approximation. Thus the factor is sharp for odd $d$.
+\section{Scope}
+The negative constant-factor answer is the first open question in Antony and Borse's Section 7. The promise coloring hardness is entirely classical; the proof uses it through selected-label transfer in complementary preference ranks. No claim is made about exact even-degree approximation factors, input-dependent approximation ratios, or the source's separate treewidth question.
+    
+This manuscript was developed with substantial AI assistance. Its arguments have undergone internal mathematical checks; historical priority and external expert review remain open.
+\begin{thebibliography}{9}
+\bibitem{AB} D. Antony and A. R. Borse, \emph{Edge-Disjoint Stable Matchings in the Stable Roommates Problem: A Complexity Dichotomy}, arXiv:2612.40845v1 (2026), \url{https://arxiv.org/abs/2612.40845}.
+\bibitem{KOWZ} A. Krokhin, J. Opr\v{s}al, M. Wrochna and S. \v{Z}ivn\'y, Topology and adjunction in promise constraint satisfaction, \emph{SIAM J. Comput.} 52 (2023), 38--79, \href{https://doi.org/10.1137/20M1378223}{doi:10.1137/20M1378223}.
+\bibitem{Stone} B. Stone, \emph{The exact list-length threshold for edge-disjoint stable roommate matchings}, AI-assisted companion research manuscript, 29 December 2026.
+\end{thebibliography}
+\end{document}

@@ -12,3 +12,6 @@ The key new mechanism is complementary preference ranks encoding a Kneser set-co
 Developed with substantial AI assistance.
 
 PDF SHA-256: 982a7e112f4b93188afc6ea90a1b68ccc8ec8784812a53e4f406e04633477f59.
+
+
+**Subsequent approximation result:** [No constant-factor approximation, exact odd-degree gap, and complementary-rank completion](../Antony-Borse-DisjointStableRoommates-NoConstantApproximation-20261229/README.md). The decision theorem remains unchanged.
