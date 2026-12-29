@@ -295,3 +295,11 @@ Current reservations: Hejna–Łyżwa2612.00308v1 positive Radon measure potenti
 | Engel–Schmid reversed affine attachment MEC exponential growth | [322cc891](https://github.com/blakestone-x/math/commit/322cc8913fe63328ff0a906fb1150492ddb5bcb8) |
 
 Current reservations: Burrull2612.45260v1 distinct type-D Poincaré polynomial counting (source geometric classification prior); Ryoo2612.44237v1 Hilbert doubling snowflake local low-rank dimension improvement (source exponent prior, older NN/BRS credited); Qin2612.44698v1 finite-region confinement under sublinear reinforcement (source qualitative recurrence and Volkov prior). Kérchy diagonal A house prior; exact shift gaps only; Eriksson Dec6 AIRR v2 strength-two LP prior, all-strength identification only. Takenov constant-width bottom-aligned method barrier parked, no universal polyomino result; duplicate worker redirected. Xiang–Yao higher-codim elementary divisible result private. Current actual main e5f56fcf Fisher-KPP formalization and Clifford triangular bounds unrelated. No unpublished proof claims.
+
+## Routing refresh 17:07 UTC
+| Packet | Immutable review commit |
+|---|---|
+| Signed circular-segment extension, existing half-disk packet | [947b9982](https://github.com/blakestone-x/math/commit/947b9982dde8854083c9fb57cc48b5257e1c7c8f) |
+| Burrull distinct type-D polynomial asymptotic, Ryoo logarithmic dimension, Qin fixed finite-region tail | [aedd6035](https://github.com/blakestone-x/math/commit/aedd60358f7f05e1b5565a31342cc401d2acf13f) |
+
+Current reservations: Gaba2612.45192v1 squarefree ideal collision multiplicity and mean growth (source single collision/prime average prior); Oh2612.44694v1 complete Alexander-neighbor breadth-four arithmetic criterion only (no all-breadth); Bhowmik–Roeder2612.43966v1 all-order gap vectors (source and Mironov–Musin nearest prior); Xiang–Yao2612.43497v1 mixed monotone quadratic-profile shadow ratios and restricted width obstructions (source and ellipsoid prior); Pandey2612.44849v1 fixed-denominator recurrence criteria and monomial rate transfer (classical integer estimates prior, not general S-integer rate). Areshidze scalar/equivalence present on canonical main; Banach extension without credible proof parked. Latest actual main b7f4075 Ozkan cusp form asymptotic only since Clifford/shifted binomial. No unpublished proof claims.
