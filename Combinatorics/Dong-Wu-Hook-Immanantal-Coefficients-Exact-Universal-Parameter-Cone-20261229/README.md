@@ -1,0 +1,5 @@
+# Exact universal coefficient-unimodality and log-concavity cone for hook immanants
+
+For the absolute hook-immanant coefficients of βD+γA, the two universal properties hold precisely when |γ|≤|β|. Ordinary characteristic polynomials of stars alone already characterize this cone: outside it, determinant log-concavity fails for every sufficiently large star and determinant unimodality fails for infinitely many stars; at least one tuned hook has a strict valley for every sufficiently large star. Exact character extraction and irrational rotation root alignment. Source Theorem 1.2 sufficiency and the specific K1,5 counterexample are prior. No universal sufficiency for nonhook partitions claimed, nor determinant valleys at every size.
+
+[Proof](manuscript.pdf) · [LaTeX](manuscript.tex). Both main and determinant companion independently hard audited twice, direct exact coefficient checks and focused 90-day/historical prior screen clear provisionally. No external acceptance or full theorem formalization claimed.

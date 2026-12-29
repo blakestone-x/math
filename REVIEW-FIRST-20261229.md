@@ -2,6 +2,17 @@
 
 *Editorial ranking of selected current results, 29 December 2026. Ranked by breadth, direct relevance to an identified open question, and verification evidence; not a claim of absolute impact or priority. Every manuscript here is AI-assisted. Internal mathematical audits and Lean verification are not external peer review; novelty claims remain provisional.*
 
+### 08:45 CST new high-value proofs and scope
+
+- **[Complete coarse hyperbolic slimness growth profiles](Geometry/Tselekidis-Intermediate-Slimness-All-Coarse-Profiles-Proper-Ray-Of-Hyperbolic-Disks-20261229/README.md).** Every admissible nondecreasing f with f(t)/t nonincreasing is realized, up to coarse asymptotic equality S(n)≈f(log n), by proper complete ray-of-disks spaces. Converse for every unbounded hyperbolic slimness profile. [Actual Lean abstract envelope](Geometry/Tselekidis-Intermediate-Slimness-All-Coarse-Profiles-Proper-Ray-Of-Hyperbolic-Disks-20261229/Lean/SlimProfile/README.md); geometric construction audited prose. Source semicircle/log bounds and earlier bounded-growth theory credited.
+- **[All-n slimness in bounded-valence graphs and exact CAT negative-curvature profile](Geometry/Tselekidis-Bounded-Valency-Slim-Polygons-And-Sharp-CAT-Negative-Curvature-20261229/README.md).** Explicit growth-entropy lower, and exact universal finite-n CAT bound attained as a supremum in H². Bonk–Foertsch bounded-growth/sublog criterion and same angular proof mechanism prior. Prose.
+- **[Equal-pair strong-force three-body threshold](Mathematical-Physics/Stavriianov-StrongForceThreeBody-AllEqualPairMasses-20261229/README.md).** New analytic exclusion of the missing m>3 family gives full (1,1,m) threshold conditional on the cited earlier certified interval; arbitrary nonzero powers in the specified class. No general unequal masses or Newtonian claim. Prose.
+- **[Temporal exploration at minimum branching parameter](Discrete-Mathematics/Erlebach-Marica-Thielen-Temporal-Exploration-Singleton-Bouquets-Three-Appearances-20261229/README.md).** NP-complete with b=1, arbitrary fixed girth, singleton snapshots and three edge appearances; promised vertex-count polynomial approximation hardness with four appearances. Edge-Euler precursor explicitly prior. Separate [star-minor deadline transfer](Discrete-Mathematics/Erlebach-Marica-Thielen-Temporal-Exploration-Star-Minor-Transfer-20261229/README.md), not unrestricted feasibility on arbitrary target families.
+- **[Hook immanants: exact universal parameter cone](Combinatorics/Dong-Wu-Hook-Immanantal-Coefficients-Exact-Universal-Parameter-Cone-20261229/README.md).** Both absolute coefficient unimodality and log-concavity universally iff |γ|≤|β| for hooks; determinant star tests alone separate cone, with infinitely many valleys and all-large log-concavity obstruction outside. Source positive cone and specific counterexample prior. No nonhook claim.
+
+All independently internally audited and provisionally prior-checked, not external peer review. The earlier ranked review table and historical highlights are retained below.
+
+
 ### 08:28 CST additions — latest candidates worth outside review
 
 - **[Planar actual Brownian loop-soup hitting](Probability/Gao-Liu-Zhuang-Planar-Actual-Brownian-Loop-Soup-Hybrid-Log-Capacity-20261229/README.md).** Two-sided hybrid logarithmic capacity in the actual union for compact K and α∈(0,1/2], answering the source Remark 1.11 planar analogue; disjoint-duration multiscale averaging and winding connection. No Q3.8 equality claim. Prose, independently audited.
