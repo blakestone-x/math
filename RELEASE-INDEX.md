@@ -172,6 +172,11 @@
 
 **[Stable roommates: literal odd/even gadget reduction equivalences Lean-verified](Graph-Theory/Antony-Borse-DisjointStableRoommates-AllFixedC-SharpThreshold-20261229/Lean-Exact-Odd-Even-Gadget-Equivalence/README.md)** · Actual graph constructors, complementary ranked edges, odd/even/cubic iff and explicit coloring converse, prime-clone circuit transfer. 66 new declarations/132 reports, cumulative125/250; independent clean replay. Source compiler/complexity inference remain prose.
 
+
+**[No two-piece regular polygon to rectangle dissection with arbitrary closed pieces](Geometry/Kiss-Langi-Pejo-RegularPolygon-Rectangle-NoTwoClosedPieces-20261229/README.md)** · All n≥5, arbitrary rectangle proportion, all relative isometries, wild closed pieces with disjoint interiors even positive-area boundary overlap; separate measurable a.e. partition result. Resolves these Remark17 extensions. Two hard cold audits; polygonal, accessibility and square prior credited.
+
+**[Unique transverse local tricritical candidate for every finite O(n) Nagle–Kardar model](Mathematical-Physics/CampaEtAl-ON-NagleKardar-Unique-Local-Tricritical-20261229/README.md)** · All integer n≥2 unique transverse local quartic zero, strict sixth coefficient positivity. Uniform symbolic n≥100 plus exact 98 rational finite checks, independent BigInt replay. Local source candidate only, global Eq22 remains open.
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
