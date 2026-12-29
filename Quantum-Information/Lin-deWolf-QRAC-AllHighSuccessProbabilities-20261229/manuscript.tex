@@ -1,0 +1,169 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{High-success counterexamples to pointwise decoding of\\ compressed quantum random access codes}
+\author{Blake Stone\\ AI-assisted research manuscript}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Lin and de Wolf conjectured that an $(n,m,p)$ quantum random access code admits one word measurement whose error at every input and each coordinate is at most $2p(1-p)$. R\o dgaard disproved this for every fixed separate success in $(1/2,3/4]$, and the higher-success range remained open. We disprove the proposed pointwise inequality for every fixed $3/4<p<1$, using mixed-state codes with fewer qubits than encoded bits. Our construction combines R\o dgaard's compressed Clifford-flagged obstruction with a high-success classical parity code in an orthogonal direct sum. For each fixed $p$ a sequence of codes on $n$ bits in $n-1$ qubits has minimum worst-coordinate error with limit inferior at least $2(1-p)$, strictly greater than the conjectured bound. A variant achieves linear compression for each fixed $p$. The construction applies to arbitrary word POVMs and leaves the source's averaged Hamming guarantees unaffected. We do not claim an optimal universal pointwise guarantee or a pure-state counterexample.
+\end{abstract}
+\section{Introduction}
+An $(n,m,p)$ quantum random access code (QRAC) assigns a density operator $\rho_x$ on $m$ qubits to each input $x\in\{+1,-1\}^n$. For each coordinate $i$ there is a two-outcome measurement that returns $x_i$ with probability at least $p$ on every input. A word measurement is a POVM $(Q_y)_{y\in\{\pm1\}^n}$ on the encoded state, outputting a whole candidate word. Its error and signed bias at input $x$ in coordinate $i$ are
+\[
+ L_{x,i}(Q)=\sum_{y:y_i\ne x_i}\Tr(Q_y\rho_x),\qquad
+ b_{x,i}(Q)=1-2L_{x,i}(Q).
+\]
+A procedure that uses arbitrary internal measurements and classical randomization before outputting one word is still represented by such a POVM on the single input copy.
+
+Lin and de Wolf \cite{LinWolf}, Definition 1, Theorems 2--3, and Section 7, establish an averaged Hamming bound and conjecture a stronger pointwise statement: for every code, there is a single word measurement satisfying
+\begin{equation}\label{eq:conjecture}
+ L_{x,i}(Q)\le 2p(1-p)\qquad\text{for all }x,i.
+\end{equation}
+Equivalently, the conjecture asks for signed biases at least $(2p-1)^2$ simultaneously. R\o dgaard \cite{Rodgaard} refuted it at $p=3/4$ with five bits encoded in four qubits. His general theorem also determines the guaranteed simultaneous-bias region when all separate biases are at most $1/2$. The corresponding Lean formalization is due to Kuprel \cite{Kuprel}. The literature-reviewed Open Quantum Problems entry C24 \cite{OQP} explicitly lists $p>3/4$ as an open residual range.
+
+\begin{theorem}\label{thm:main}
+For every fixed $p\in(3/4,1)$ there exists an $(n,m,p)$ QRAC with $m<n$ on which every word POVM has some input--coordinate error exceeding $2p(1-p)$. More quantitatively, there is a sequence with $n=2t\to\infty$ and $m=n-1$ such that
+\[
+ \liminf_{t\to\infty}\inf_Q\max_{x,i} L_{x,i}(Q)
+ \ \ge\ 2(1-p).
+\]
+For each fixed $p$ the strict counterexample can also be achieved along a sequence with $m\le (1-c_p)n+1$ for some $c_p>0$.
+\end{theorem}
+
+The second assertion is an asymptotic lower bound for the displayed code family, not the optimal general pointwise error. It is strictly greater than the right-hand side of \eqref{eq:conjecture} for every fixed $p<1$. In particular one does not need a code with $m\ge n$ to obtain counterexamples at high success.
+
+\section{The prior low-success obstruction}
+We state the particular consequence of R\o dgaard's Theorem 3.1 \cite{Rodgaard} that we require, and recall its proof ingredients to make all dimension and quantifier assumptions explicit.
+
+\begin{lemma}[R\o dgaard's construction]\label{lem:old}
+For every integer $t\ge5$, there is a $t$-bit code $\sigma_x$ in dimension
+\[
+ d_t=t+2^{\lfloor t/2\rfloor}+2^{\lceil t/3\rceil}
+       \le 2^{t-1}
+\]
+with separate success at least $3/4$. Every word POVM on this code has some input--coordinate error at least
+\[
+ q_t=\frac12-\frac{1}{4\sqrt t}.
+\]
+\end{lemma}
+\begin{proof}[Prior proof, specialized to equal bias $1/2$]
+The $2t$ special words $x(j,s)$, with $j$ cyclic and $s\in\{\pm1\}$, have sign $s$ at $j$, sign $-1$ at $j+1$, and $+1$ elsewhere. They are distinct. Let $D=2^{\lfloor t/2\rfloor}$ and let $\Gamma_j$ be $t$ pairwise anticommuting traceless Hermitian involutions in dimension $D$ (their standard Pauli-string construction is in \cite[Theorem 3.1]{Rodgaard}). On these special words the state is a block sum with half its mass on the classical flag $|j\rangle\langle j|$ and half on $(I+s\Gamma_j)/D$ in a shared Clifford block. On all other inputs, use a third block in which disjoint groups of at most three bits are encoded by qubit states
+\[
+ T(a,b,c)=\frac{2I+aX+bY+cZ}{4}
+\]
+with zero padding for absent bits. These states are positive because the signed Pauli sum has norm at most $\sqrt3$. The total dimension is precisely $d_t$ above. Reading the branch and then its bit measurement gives signed bias at least $1/2$ on every input and coordinate (the flag supplies the correctly fixed coordinates on special words, while the Clifford block supplies the varying coordinate). The ordinary-word Pauli states give the same bias.
+
+For any word POVM, compress its effects to the Clifford block, obtaining positives $F_y$ with $\sum_y F_y=I_D$. On the two scored input--coordinate pairs at each $j$, let $\beta_j$ denote their mean signed bias. The two opposite signs cancel the flag contribution and the identity term in the shared block. In particular, with equal shared mass $1/2$,
+\[
+ \sum_{j=1}^t 2\beta_j
+   =\frac1D\sum_y\Tr\left(F_y\sum_{j=1}^t y_j\Gamma_j\right)
+   \le\sqrt t.
+\]
+The inequality follows since the anticommuting sum squares to $tI_D$. Hence the average signed bias over the $2t$ scored pairs is at most $1/(2\sqrt t)$. At least one pair thus has error at least $1/2-1/(4\sqrt t)=q_t$. The argument is exactly R\o dgaard's, applied to equal separate biases $b_j=1/2$.
+\end{proof}
+
+\section{Two branches in a common compressed dimension}
+Fix an integer $t\ge5$ and put $n=2t$. We construct two codes in dimension at most $2^{n-2}$.
+
+\subsection{Tensoring the obstruction}
+Encode $x=(x^{(1)},x^{(2)})$ by
+\[
+ \rho_x^{\rm old}
+   =\sigma_{x^{(1)}}\otimes \sigma_{x^{(2)}},
+\]
+using two copies of Lemma \ref{lem:old}. It occupies at most $2t-2=n-2$ qubits, and every bit separately has success at least $3/4$.
+
+Every word measurement on this tensor-product code still has some error of at least $q_t$. To verify this against a fully joint word POVM $Q$, fix any second input word $z$. Define a POVM on the first code by
+\[
+ R_{y^{(1)}}=\Tr_2\left[
+  (I\otimes\sigma_z^{1/2})
+  \left(\sum_{y^{(2)}}Q_{y^{(1)},y^{(2)}}\right)
+  (I\otimes\sigma_z^{1/2})\right].
+\]
+These effects are positive and sum to the identity because $\Tr\sigma_z=1$. By cyclicity and partial trace, the first-output probability of $Q$ at input $(x^{(1)},z)$ equals
+$\Tr(R_{y^{(1)}}\sigma_{x^{(1)}})$. Lemma \ref{lem:old} therefore supplies a first input and first coordinate for which the error is at least $q_t$, which is also the bit error of the original joint POVM at that same full input. This argument places no restriction on joint or entangled decoding.
+
+\subsection{The high-success parity code}
+For a classical $t$-bit word, if its parity is even, retain it. If its parity is odd, flip one uniformly random coordinate. Encode the resulting even-parity word as an orthogonal basis state indexed by the $2^{t-1}$ even words. An odd-parity input corresponds to the uniform mixture of its $t$ possible basis states; this randomness is part of the density operator, not an extra shared resource. Reading a bit in that basis is error-free for even input and has error exactly $1/t$ for odd input.
+
+Apply this separately to the two $t$-bit blocks and denote the resulting density by $\rho_x^{\rm new}$. Its dimension is $2^{2t-2}=2^{n-2}$ and every separate input--bit success is at least
+\[
+ p_1=1-\frac1t .
+\]
+
+\section{Direct-sum augmentation at every high success}
+Fix $p\in(3/4,1)$. For all sufficiently large $t$, $p_1>p$. Put
+\[
+ \lambda_t=\frac{p_1-p}{p_1-3/4}\in(0,1),\qquad
+ \rho_x=\lambda_t\rho_x^{\rm old}\oplus
+                (1-\lambda_t)\rho_x^{\rm new}.
+\]
+This is a normalized positive operator in dimension no more than
+$2^{n-2}+2^{n-2}=2^{n-1}$, so it has an encoding in $m=n-1$ qubits, padding the unused subspace if needed. A separate bit decoder reads the branch projection and uses that branch's bit measurement. Its success on every input and bit is at least
+\[
+ \lambda_t(3/4)+(1-\lambda_t)p_1=p.
+\]
+Thus this is an $(n,n-1,p)$ QRAC.
+
+Let $Q$ be an arbitrary word POVM on the encoding. Compress its effects to the old branch. They are a normalized word POVM there. Since the old branch is block-supported, the other blocks of $Q$ do not change its outcome probabilities on old states. By the tensor obstruction, there is an input $x$ and coordinate $i$ whose old-branch error is at least $q_t$. For that very same input and coordinate the total error obeys
+\[
+ L_{x,i}(Q)
+  =\lambda_t L_{x,i}^{\rm old}(Q)
+     +(1-\lambda_t)L_{x,i}^{\rm new}(Q)
+  \ge\lambda_t q_t.
+\]
+Here the compressed word measurements may be completely unrelated between the two branches; the proof needs only that the new-branch error is nonnegative. This proves the uniform min--max bound
+\[
+ \inf_Q\max_{x,i}L_{x,i}(Q)\ \ge\
+ \frac{1-1/t-p}{1-1/t-3/4}
+        \left(\frac12-\frac1{4\sqrt t}\right).
+\]
+As $t\to\infty$, its right hand side tends to
+\[
+ \frac{1-p}{1-3/4}\cdot\frac12=2(1-p)>2p(1-p).
+\]
+Therefore for all sufficiently large $t$ this code refutes the source's proposed guarantee, for every fixed $p$ in the entire open high-success range. This proves the first two assertions of Theorem \ref{thm:main}.
+
+\section{Linear compression}
+For a fixed $p\in(3/4,1)$ choose a fixed integer $L\ge3$ sufficiently large that $p_1=1-1/L>p$ and
+\[
+ \frac12\frac{p_1-p}{p_1-3/4}>2p(1-p).
+\]
+Such an $L$ exists because the left-hand side tends to $2(1-p)$ as $L\to\infty$. Take $n$ through large multiples of $L$ and use the single $n$-bit R\o dgaard code from Lemma \ref{lem:old}, of dimension $d_n$, as the old branch. No tensoring is required here. For the new branch divide the $n$ bits into $n/L$ blocks of length $L$ and apply the parity code to each one. Its dimension is $2^{n-n/L}$ and each bit has success at least $p_1$. Since $L\ge3$,
+\[
+ n-n/L\ge 2n/3,\qquad
+ d_n=n+2^{\lfloor n/2\rfloor}+2^{\lceil n/3\rceil}\le 2^{n-n/L}
+\]
+for all sufficiently large $n$. Thus their direct sum fits in
+$m=n-n/L+1$ qubits.
+
+With fixed $\lambda=(p_1-p)/(p_1-3/4)$ the separate success is again at least $p$, and the same compression-of-POVM argument gives every measurement some input--bit error at least $\lambda q_n$. As $n\to\infty$ this tends to $\lambda/2>2p(1-p)$, so the refutation holds at this dimension for every sufficiently large selected $n$. Taking $c_p=1/L$ proves linear compression, including a smaller-than-$n-1$ qubit budget for each fixed high success. The choice of $L$ depends on $p$; no uniform compression fraction as $p\uparrow1$ is asserted.
+
+\section{Relation to the whole conjecture}
+For every fixed $p\in(1/2,3/4]$, R\o dgaard's theorem already refuted the conjectured signed bias $(2p-1)^2$: his necessary Euclidean condition, with all separate biases $2p-1$, would require $n(2p-1)^2\le1$, which fails for sufficiently large $n$. Our theorem covers every remaining fixed $3/4<p<1$. The endpoints behave differently. For $p=1/2$, an independent uniform random output word has error exactly $1/2=2p(1-p)$. For $p=1$, any two distinct inputs differ in some coordinate and the corresponding perfect separate test distinguishes their state supports. More explicitly, a positive effect of expectation zero annihilates the support of a state; apply this to both the effect and its complement for differing bits. The two supports therefore lie in the orthogonal zero- and one-eigenspaces of that effect. Hence all distinct codeword supports are mutually orthogonal, and their joint support projection measurement (with any leftover subspace allocated arbitrarily) identifies the whole word perfectly.
+
+The contribution here is not the first disproof of Conjecture 1: the low-success region was already resolved negatively in \cite{Rodgaard,Kuprel}. Rather, the direct-sum parity augmentation extends that obstruction to the entire remaining nontrivial high-success range, and to a linearly compressed family at every fixed such $p$. The source's averaged Hamming guarantees are unaffected, because our obstruction concentrates on selected input--coordinate pairs, and does not lower bound Hamming error averaged over coordinates of a single input. The arguments are for arbitrary mixed-state encodings and one-copy word POVMs. We make no claim about pure-state codes, the exact optimal positive pointwise error over all QRACs, or physical implementation. Historical priority and proof validity remain subject to external mathematical review.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{LinWolf}
+H.-H. Lin and R. de Wolf, Getting almost all the bits from a quantum random access code, arXiv:2506.01903v1, 2025. \url{https://arxiv.org/abs/2506.01903}.
+
+\bibitem{Rodgaard}
+R. B. R\o dgaard, A counterexample to the pointwise decoding conjecture for quantum random access codes, December 15, 2026. Immutable manuscript: \url{https://github.com/FSD-roedgaard/fsd-research/tree/0374dd45f23959222b0469d307cbab23ee851732/papers/pointwise-qrac}.
+
+\bibitem{Kuprel}
+B. Kuprel, Lean 4 formalization of R\o dgaard's counterexample and simultaneous-bias theorem, December 25, 2026. \url{https://github.com/Kuprel/oqm-c24/tree/d1830acbfd0310c01cd5891875596ade60c889b3}.
+
+\bibitem{OQP}
+Open Quantum Problems, C24: Pointwise decoding of every bit of a quantum random access code, literature review, accessed December 29, 2026. \url{https://open-quantum-problems.vercel.app/p/C24}.
+\end{thebibliography}
+\end{document}
+

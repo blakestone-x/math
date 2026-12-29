@@ -218,6 +218,9 @@
 
 **[Haar quantum channel non-unitality: general-environment soft and hard edges](Quantum-Information/Pawela-Puchala-Zyczkowski-HaarNonunitality-GeneralEnvironment-Edges-20261229/README.md)** · Extends source uniform-environment edge transfer to two explicit sparse-rank sufficient regimes, fixed-offset hard edge with q→0 alone. Two cold audits, classical Wishart priors credited. [Paper](Quantum-Information/Pawela-Puchala-Zyczkowski-HaarNonunitality-GeneralEnvironment-Edges-20261229/manuscript.pdf).
 
+
+**[Quantum random access coding: counterexamples for every high-success probability](Quantum-Information/Lin-deWolf-QRAC-AllHighSuccessProbabilities-20261229/README.md)** · Resolves the p>3/4 residual of OQP C24 using flagged direct sum and compressed parity codes, with asymptotic lower error bound 2(1−p) and linear compression at each fixed p. Original Rødgaard/Kuprel prior credited; mixed-state one-copy only, no exact optimum/pure-state claim. Two cold audits. [Paper](Quantum-Information/Lin-deWolf-QRAC-AllHighSuccessProbabilities-20261229/manuscript.pdf).
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
