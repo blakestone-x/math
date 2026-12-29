@@ -1,0 +1,19 @@
+import Full
+#print axioms EisensteinMahlerFormal.certificate_all
+#print axioms EisensteinMahlerFormal.congruence_table
+#print axioms EisensteinMahlerFormal.cert_size
+#print axioms EisensteinMahlerFormal.root_stable
+#print axioms EisensteinMahlerFormal.six_units
+#print axioms EisensteinMahlerFormal.initial_mem
+#print axioms EisensteinMahlerFormal.good_and_closed
+#print axioms EisensteinMahlerFormal.fold_closed
+#print axioms EisensteinMahlerFormal.all_words_good
+#print axioms EisensteinMahlerFormal.recurrence_global_units
+#print axioms EisensteinMahlerFormal.all_coordinates_units
+#print axioms EisensteinMahlerFormal.eval_add
+#print axioms EisensteinMahlerFormal.eval_neg
+#print axioms EisensteinMahlerFormal.eval_mul
+#print axioms EisensteinMahlerFormal.eval_power
+#print axioms EisensteinMahlerFormal.unit_specializes
+#print axioms EisensteinMahlerFormal.specialized_nonzero
+#print axioms EisensteinMahlerFormal.recurrence_specialized_nonzero

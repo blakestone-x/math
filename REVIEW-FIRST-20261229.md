@@ -6,6 +6,18 @@
 
 **Priority correction (29 December):** [Allagan deficit-two asymptotics](Combinatorics/Allagan-Deficit-Two-Choice-Thresholds-0337-0344/README.md) are an independent certificate-based rediscovery of Yoon-Jong Lee's December 4–5 result; the eventual and exact finite threshold theorems remain distinct from that earlier work. The unrestricted sharp-adjunction conjecture was already refuted by [ElonSG/trureturing, PR #38249](https://github.com/the-omega-institute/trureturing/pull/38249) on December 2. Corrected PDFs, LaTeX and attribution are in the packet. No new claim on either earlier result.
 
+### 13:12 CST — shifted Mahler conjecture, exact LSI dichotomy, recognition complexity
+
+| Priority | Result | Scope and verification |
+|---:|---|---|
+| 1 | [Han's revised shifted Mahler Conjecture 2.14: universal Eisenstein unit Hankels and automatic Jacobi fractions](Number-Theory/Han-MahlerProducts-Conjecture214-Universal-Eisenstein-Shifted-Hankel-Nonvanishing-Automatic-JFractions-20261229/README.md) | All applicable characteristics; exact 91-state unit closure, author latest revised p275 shifted-only, ordinary G5/M9 and Badziahin–Eggins credited, Han–Yang general shifted formulas prior. [Universal Lean recurrence + specialization certificate](Number-Theory/Han-MahlerProducts-Conjecture214-Universal-Eisenstein-Shifted-Hankel-Nonvanishing-Automatic-JFractions-20261229/lean-universal/README.md); determinant recurrence and J-fraction prose. |
+| 2 | [Colloidal OU: exact finite-step LSI dichotomy](Probability/Bormann-Konarovskyi-vonRenesse-Colloidal-OU-All-Fragmentation-Profiles-LogSobolev-FiniteStep-Dichotomy-20261229/README.md) | Resolves source open singular/infinite-step question with all bounded nondecreasing profiles, normalized jump localization. Source finite-step and Lipschitz cases prior. |
+| 3 | [Saurav resource resilience: supermodularity recognition coNP-complete](Theoretical-Computer-Science/Saurav-Online-Resilience-Deficit-Envelope-Supermodularity-Recognition-CoNP-Complete-Fixed-Target-XP-20261229/README.md) | Source literal Prop28 recognition open, new exact small-overlap criterion (complete Lean theorem), balanced biclique reduction and complementary fixed-k XP. No FPT or complexity separation claim. |
+| 4 | [Crew–Xing generalized internal directed-triangle realization](Theoretical-Computer-Science/Crew-Xing-Arbitrary-Three-Graphs-Internal-Directed-Triangle-Realization-NP-Complete-20261229/README.md) | NP-complete even identical strong-line P12 and shadow Δ8, for natural extension to arbitrary 3-graphs only; no source very-connected or tournament hardness claim. |
+| 5 | [Unconditional tree surface and projected pressure](Dynamical-Systems/Ban-Lai-Su-Wu-All-Tree-Shifts-Unconditional-Surface-Projection-Entropy-Pressure-20261229/README.md) | All nonempty tree shifts, exact one-sided entropy/pressure scaling and finite-state effective computation. Source conditional direction and standard theory prior; no projected language decision or efficiency claim. |
+
+All independently internally audited and focused priority screened; no external peer review or absolute priority assertion.
+
 ### 12:52 CST — multivariate local limit, nondegenerate area process, sharp sampling
 
 | Priority | Result | Scope and verification |
