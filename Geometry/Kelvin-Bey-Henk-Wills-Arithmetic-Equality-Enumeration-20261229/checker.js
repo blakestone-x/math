@@ -1,0 +1,13 @@
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a;}function* perms(xs){if(!xs.length){yield [];return;}for(let i=0;i<xs.length;i++)for(let v of perms(xs.filter((_,j)=>j!==i)))yield [xs[i],...v];}
+function A(n,m,u){let X=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>+(i===j)));X[0][0]=(u+1)/2;X[0][1]=(u-1)/2;X[1][0]=m;X[1][1]=m;return X;}
+function invscaled(n,m,u){let X=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>m*+(i===j)));X[0][0]=m;X[0][1]=-(u-1)/2;X[1][0]=-m;X[1][1]=(u+1)/2;return X;}
+function integral(n,m,V,W,p,s){for(let i=0;i<n;i++)for(let j=0;j<n;j++){let z=0;for(let k=0;k<n;k++)z+=V[i][p[k]]*s[k]*W[k][j];if(z%m)return false;}return true;}
+let equivalences=0,permchecks=0,autos=0,latcases=0,latpoints=0,primitives=0,classes=0;
+for(let m=1;m<=24;m++){let us=[];for(let u=1;u<2*m;u++)if(gcd(u,2*m)===1)us.push(u);for(let n=2;n<=4;n++){let ps=[...perms(Array.from({length:n},(_,i)=>i))];for(let u of us)for(let v of us){let X=A(n,m,v),Y=invscaled(n,m,u),num=0;for(let p of ps)for(let mask=0;mask<(1<<n);mask++){let s=Array.from({length:n},(_,i)=>mask>>i&1?-1:1);permchecks++;if(integral(n,m,X,Y,p,s))num++;}
+let q=2*m,eq=(u===v||u+v===q||(u*v)%q===1||(u*v)%q===q-1);if(Boolean(num)!==eq)throw ["equiv",n,m,u,v,num,eq];equivalences++;if(u===v){let f=1;for(let i=2;i<=n;i++)f*=i;let expect=m===1?(1<<n)*f:((u===1||u===q-1)?(1<<n)*f/n:((u*u%q===1||u*u%q===q-1)?4:2)*(1<<(n-2))*f/(n*(n-1)));if(num!==expect)throw ["auto",n,m,u,num,expect];autos++;}}
+if(m<=10)for(let u of us)for(let t=0;t<=3;t++){let count=0,inside=0;const a=(u+1)/2,b=(u-1)/2;function walk(z,left){if(!z){for(let x=-t*a;x<=t*a;x++)for(let y=-t*m;y<=t*m;y++){let num=Math.abs(m*x-b*y)+Math.abs(-m*x+a*y)+m*(t-left);if(num<=t*m)count++;if(num<t*m)inside++;latpoints++;}return;}for(let j=-left;j<=left;j++)walk(z-1,left-Math.abs(j));}walk(n-2,t);
+let L=Array.from({length:t+1},(_,i)=>2*m*i*i+2*i+1);for(let k=0;k<n-2;k++){L=L.map((x,i)=>x+2*L.slice(0,i).reduce((a,b)=>a+b,0));}if(L[t]!==count)throw ["Ehrhart",n,m,u,t,L[t],count];if(t===1&&inside!==2*m-1)throw "inside";latcases++;}
+}
+let cc=new Set(),pp=new Set(),rplus=0,rminus=0,pr_count=0;for(let u of us){let q=2*m,inv=us.find(v=>u*v%q===1);let rep=Math.min(u,q-u,inv,q-inv);cc.add(rep);let ok=gcd((u+1)/2,m)===1&&gcd((u-1)/2,m)===1;if(ok)pp.add(rep);if(u*u%q===1)rplus++;if(u*u%q===q-1)rminus++;if(ok)pr_count++;}
+if(m>1&&cc.size!== (us.length+rplus+rminus)/4)throw "burnside";if(m>1&&pp.size!==(m%2?(pr_count+rminus)/4:0))throw "primitive";classes+=cc.size;primitives+=pp.size;
+}console.log({equivalences,permchecks,autos,latcases,latpoints,classes,primitives});
