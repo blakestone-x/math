@@ -12,7 +12,7 @@
 
 ### 17:52 CST — Han Stern-class Conjecture 3.7, exact all-cutoff rank
 
-**[Han Part E §3, rank conjecture](Number-Theory/Han-SternClass-Conjecture37-ExactCongruenceRank-AllCutoffs-20261229/README.md).** Exact rank of first 8q congruence polynomials 3q−2 for all q, and full rank profile for every cutoff D. Bivariate formal rational series yields distinct leading column degrees; source Theorem E1(ii) gives 2^{5q+2} congruence classes at 8q. Actual linked current M5 Dec29 still conjecture checked only q≤128. Prior Hankel criterion and recurrence credited, not new nonvanishing theorem. Two independent hard audits.
+**[Han Part E §3, rank conjecture](Number-Theory/Han-SternClass-Conjecture37-ExactCongruenceRank-AllCutoffs-20261229/README.md).** Exact rank of first 8q congruence polynomials 3q−2 for all q, and full rank profile for every cutoff D. Bivariate formal rational series yields distinct leading column degrees; source Theorem E1(ii) gives 2^{5q+2} congruence classes at 8q. Actual linked current M5 Dec29 still conjecture checked only q≤128. Prior Hankel criterion and recurrence credited, not new nonvanishing theorem. Two independent hard audits. [Actual Lean rank theorem](Number-Theory/Han-SternClass-Conjecture37-ExactCongruenceRank-AllCutoffs-20261229/lean/README.md): 49 declarations, independent proof module/importer98 standard-or-fewer reports; Hankel valuation transfer prose.
 
 ### 17:48 CST — all prime-factor words even in progressions, and unregularized Föllmer sampling
 
