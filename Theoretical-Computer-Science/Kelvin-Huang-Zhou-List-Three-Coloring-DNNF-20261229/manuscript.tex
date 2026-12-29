@@ -1,0 +1,350 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\scope}{\operatorname{scope}}
+\title{Compiling list three-colorings of induced-path-free graphs into DNNF}
+\author{Kelvin Mathematical Research}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The recent state algorithm of Huang and Zhou for list three-coloring
+on \(P_t\)-free graphs admits a direct Boolean knowledge-compilation
+interpretation. We show that it constructs a polynomial-size
+decomposable negation normal form (DNNF) encoding exactly all valid
+colorings, for each fixed \(t\). Combining this representation with
+the established DNNF approximation theorem of Meel and de Colnet yields
+an FPRAS for their number, including prescribed color-class sizes,
+nonnegative rational vertex-color weights, and minimum-cost colorings.
+The same compilation gives deterministic polynomial-time equitable
+feasibility and optimization. This is a synthesis of the cited
+structural and counting theorems, not a new generic counting algorithm
+or a deterministic exact-count result.
+\end{abstract}
+
+\section{Statement and dependencies}
+Write \(P_t\) for the path on \(t\) vertices. A graph is \(P_t\)-free
+when it has no induced copy of that path. For a finite simple graph
+\(G\), a list assignment \(L(v)\subseteq\{0,1,2\}\), and a proper
+coloring \(f\) with \(f(v)\in L(v)\), encode the colors by the
+two-bit words \(00,01,10\), respectively. A DNNF is a Boolean circuit
+with AND/OR gates, constants and signed input literals in which
+the variable sets below distinct children of an AND gate are disjoint.
+Its OR gates need not have disjoint model sets.
+
+\begin{theorem}
+Fix \(t\ge1\). For an \(n\)-vertex \(P_t\)-free graph with lists
+as above, there is a deterministic algorithm of running time
+\[
+(n+2)^{O(t^{12}\log^4(t+2))}
+\]
+constructing a polynomial-size DNNF on the two bits per vertex
+that encodes precisely its list three-colorings.
+\end{theorem}
+\begin{corollary}
+For fixed \(t\), the following hold with polynomial running time
+in the size of the graph and other binary-encoded input data.
+\begin{enumerate}
+\item Prescribed color-class sizes, or a supplied set of allowed
+class-size triples, can be imposed by a polynomial-size DNNF
+transformation. In particular equitable list three-coloring admits
+deterministic polynomial-time feasibility and construction.
+\item Arbitrary integer vertex-color costs can be optimized over these
+restrictions; a polynomial-size DNNF can encode exactly the colorings
+of minimum cost.
+\item For any of these restrictions, the count of colorings and,
+more generally, the weighted partition function
+\[
+Z=\sum_{f\ {\rm allowed}}\prod_{v\in V(G)}\omega_v(f(v)),
+\qquad \omega_v(c)\in\mathbb Q_{\ge0},
+\]
+admit fully polynomial-time randomized approximation schemes
+(FPRAS), with dependence polynomial in relative error
+\(\varepsilon^{-1}\) and confidence \(\log(1/\delta)\).
+When \(Z>0\), there is also a polynomial-time sampler with
+total variation error at most \(\varepsilon\) from the corresponding
+weighted distribution.
+\end{enumerate}
+\end{corollary}
+Here optimization is over feasible colorings, independently of their
+weights unless positive support is imposed as an additional restriction.
+
+The essential structural input is Huang--Zhou~\cite[Lemma 5.2 and
+Section 5.2]{HZ}, including their proof for an arbitrary fixed
+coloring. Their polynomial-time decision theorem and unconstrained
+minimum-cost theorem (Corollary 5.3) are prior results. For approximate
+counting we invoke Meel--de Colnet~\cite[Theorem 2]{MC}, which applies
+to nondeterministic DNNF and counts distinct Boolean assignments.
+Their sampling corollary is also prior. Dell--Husfeldt--Nikabadi~
+\cite{DHN} provide exact subexponential-time equitable list-three-color
+counting for \(P_t\)-free graphs, as well as bounded-clique-width
+counting results. We do not improve their exact counting assertion
+to polynomial time.
+
+\section{Compiling the state table}
+For \(t=1\) the graph is empty, and for \(t=2\) it has no edges;
+the corresponding circuits are immediate. Empty lists give a
+constant false output and an empty graph gives true.
+
+For \(t\ge3\), retain the notation and enumerations of
+\cite[Section 5.2]{HZ}. The candidate family \(\mathcal C\)
+consists of singletons, common neighborhoods of pairs, and threshold
+sets on bounded-length sequences. For \(k=b,b+h+1\) the list
+\(\mathcal P_k\) is formed by choosing at most \(k\) candidates
+and assigning each a monochromatic color, rejecting inconsistency,
+list violations and monochromatic edges. Propagate vertices with
+two distinct assigned neighbor colors to their forced remaining
+color, rejecting contradictions, exactly as in the source.
+The resulting pairs \((D,g)\) specify closed partial assignments.
+
+For each \((D,g)\in\mathcal P_b\) and each component \(U\) of
+\(G-D\), create the state \((U,p)\) where \(p=g|_{N(U)}\);
+merge identical states. In this notation \(N(U)\) is the external
+neighborhood. Let \(A_{v,c}\) be the conjunction of the two
+signed literals specifying color \(c\) at \(v\).
+For a trial \((D',g')\in\mathcal P_{b+h+1}\) at state
+\((U,p)\), set \(S=U\cap D'\). Require \(S\ne\varnothing\)
+and that
+\[
+q=p\cup g'|_S
+\]
+be proper on \(G[N(U)\cup S]\) and respect the lists.
+For every component \(V\) of \(G[U-S]\), require the state
+\((V,q|_{N(V)})\) to be present. Here
+\(N(V)\subseteq S\cup N(U)\). A missing child rejects the trial.
+Instead of storing just one successful trial, form the gate
+\[
+T_{U,p;D',g'}=
+ \left(\bigwedge_{v\in S} A_{v,g'(v)}\right)
+ \wedge
+ \left(\bigwedge_{V} C_{V,q|_{N(V)}}\right),
+\qquad
+C_{U,p}=\bigvee_{\text{permitted trials}}T_{U,p;D',g'} .
+\]
+A state without permitted trials gives false. False child gates
+automatically reject their conjunction. Each child's region is
+strictly smaller than \(U\), and different children and \(S\)
+partition \(U\). Hence the circuits form a DAG by increasing
+region size, and every conjunction is decomposable, including the
+two literals of each atom. The root is the conjunction of
+\(C_{U,\varnothing}\) over the original components of \(G\),
+which are present by the empty partial choice.
+
+\paragraph{Soundness.}
+By induction on \(|U|\), every model of \(C_{U,p}\) gives a
+proper list coloring of \(U\) compatible with its boundary.
+Indeed a satisfying trial fixes \(S\) with compatible colors,
+and each child gives a coloring compatible with \(q\).
+Distinct children have no edges between them; their external
+neighbors are precisely covered by the recorded boundary.
+The pieces assemble to a coloring of \(U\).
+All assignments use valid two-bit atoms.
+
+\paragraph{Completeness for every coloring.}
+Fix any proper list coloring \(f\). We use the source's
+description of cost at most \(b\) for a region relative to \(f\),
+including both its selected-part and whole-member closure
+conditions. Its at most \(b\) distinct whole members produce
+a partial coloring in \(\mathcal P_b\), and the state
+\((U,f|_{N(U)})\) is therefore present.
+Lemma 5.2 of~\cite{HZ} supplies at most \(h+1\) further members
+such that prescribing the old whole members and these new
+members in their colors from \(f\) produces a trial agreeing
+with \(f\) on nonempty \(S\); all child regions again have
+descriptions of cost at most \(b\).
+Their requested boundary colors are the restrictions of \(f\).
+Induction on region size shows that the particular assignment
+\(f|_U\), not just some compatible assignment, satisfies
+\(C_{U,f|_{N(U)}}\). Each original component starts with the
+empty description. Thus every proper list coloring is a
+root model. This argument does not assert completeness for
+every possible boundary assignment of an arbitrary state;
+the fixed-\(f\) induction is sufficient.
+
+The source bounds the number of enumerated partial choices
+by \(P_0=(n+2)^{(2m+6)(b+h+1)}\), with
+\(m=O(t^4\log t)\), \(b=O(t^8\log^3t)\) and
+\(h=O(t^7\log^2t)\). Its direct table construction takes
+\(P_0^3\) times a polynomial in the parameters. Each trial
+introduces at most \(O(n)\) wires, and identical state gates
+are shared. Thus the same exponent order
+\(O(t^{12}\log^4(t+2))\) bounds compilation.
+This proves Theorem 1. Multiple trials may encode the same
+coloring, but their Boolean OR denotes a union of models,
+not a sum of derivations.
+
+\section{Class sizes and integer costs}
+Keep the color atom as a conceptual one-vertex gate until
+this transformation is complete. Associate each gate \(F\)
+with a declared vertex scope \(U\); OR children have the
+same scope, and AND children partition it. Binarize ANDs
+by grouping disjoint scopes. For every \(F\), introduce
+layers \(F_{a_0,a_1}\) whose models have exactly \(a_0\)
+vertices of color zero and \(a_1\) vertices of color one
+in \(U\). The third count is \(|U|-a_0-a_1\).
+Atoms have only their one correct layer, false gates have
+no models and the empty-scope true gate has counts \((0,0)\).
+For an OR use the same-index child layers. For
+\(F=G\wedge H\) on disjoint scopes set
+\[
+F_{\mathbf a}=
+ \bigvee_{\mathbf b+\mathbf c=\mathbf a}
+   \bigl(G_{\mathbf b}\wedge H_{\mathbf c}\bigr).
+\]
+All new ANDs remain decomposable. Omit infeasible indices.
+There are \(O((n+1)^2)\) layers per gate and at most
+\(O((n+1)^4)\) index pairs per binary AND. Selecting any
+prescribed set of root layers therefore preserves polynomial
+size and implements exactly the desired class-size restrictions,
+including equitability. Bottom-up Boolean satisfiability is
+polynomial on DNNF, and choosing successful OR branches
+reconstructs a witness by combining disjoint AND pieces.
+
+Assign an integer cost \(c(v,i)\) to each color atom.
+The minimum achievable cost below a gate is computed by
+addition at an AND and minimum at an OR, using \(+\infty\)
+for infeasible gates and zero for empty true. Disjoint
+scopes make addition exact. At each feasible OR, retain
+precisely children with the parent's minimum; at ANDs
+retain the optimizers of all factors. Induction shows the
+pruned gate's models are exactly its minimum-cost models:
+a minimum of a product must minimize separately in its
+disjoint factors, and a minimum model in a union must
+occur in a minimum-cost child. Thus after size restrictions
+the root circuit encodes exactly all globally optimal
+colorings. Costs may be negative. Every attainable sum
+contains at most \(n\) input costs, so binary arithmetic
+takes polynomial time in the input length. This argument
+does not count models by adding OR counts.
+
+\section{Nonnegative rational weights}
+For a vertex \(v\), clear the denominators of its at most
+three weights by a positive integer \(D_v\) and set
+\(W_{v,c}=D_v\omega_v(c)\in\mathbb Z_{\ge0}\).
+Introduce
+\[
+k_v=\left\lceil\log_2(1+\max_c W_{v,c})\right\rceil
+\]
+auxiliary bits \(z_v\), disjoint across vertices. Replace
+each atom \(A_{v,c}\) with
+\[
+A_{v,c}\wedge [\,z_v<W_{v,c}\,],
+\]
+interpreting \(z_v\) as a nonnegative binary integer and
+a zero weight as false. The same block of auxiliary
+variables is used at every occurrence of a given vertex.
+The comparator is a DNNF of size \(O(k_v)\): read the bits
+from most significant to least. If the current bit of
+\(W_{v,c}\) is zero, require a zero bit of \(z_v\) and
+continue; if one, either require zero with unrestricted
+suffix, or require one and continue. Reject equality
+at the end. Free suffixes may be represented by shared
+tautology gates. Each conjunction involves its current
+bit and disjoint suffix bits. Since the original ANDs
+partition vertex scopes, the substitution preserves
+decomposability. All auxiliary sizes and denominator
+bit lengths are polynomial in the input.
+
+A given feasible coloring \(f\) has precisely
+\(\prod_v W_{v,f(v)}\) satisfying extensions, independently
+of the number of ways it was represented in the original
+circuit. Auxiliary choices depend only on that coloring
+and are disjoint across vertices. Hence the new circuit
+\(C^\omega\) satisfies
+\[
+\#\operatorname{models}(C^\omega)
+=\left(\prod_v D_v\right) Z.
+\]
+Apply cardinality restriction and minimum-cost pruning
+before weight substitution. The formula also handles
+zero weights, with the empty product convention for
+an empty graph.
+
+\section{Approximation and sampling}
+Meel--de Colnet~\cite[Theorem 2]{MC} give an FPRAS
+for the number of assignments of any DNNF. Apply it
+directly to the unweighted or multiplicity-extended
+circuit and divide by the known denominator as needed.
+This preserves relative error. Zero partition functions
+are recognized by DNNF satisfiability. The running time
+is polynomial in the circuit size, cost/weight encoding
+lengths and approximation parameters. For fixed \(t\)
+this is polynomial in the graph size; the claimed
+dependence is not fixed-parameter tractability in \(t\).
+
+For completeness, conditioning a DNNF on fixed input
+bits preserves decomposability. Counts of the two
+possible next-bit restrictions give the exact branching
+probability for uniform sampling of assignments.
+Approximate the positive child counts with relative
+error \(\eta\), testing zero children exactly.
+The approximate branching probability has total
+variation distance at most \(2\eta/(1-\eta)\) from the
+exact one when both estimates are correct. Count every
+declared remaining variable, including a free variable
+if simplification removes its literals.
+If there are \(N\ge1\) bits and \(0<\varepsilon<1\),
+take \(\eta=\varepsilon/(16N)\) and failure probability
+\(\varepsilon/(8N)\) per call. Conditional on previous
+steps the guarantees still hold with fresh randomness.
+At most \(2N\) calls occur, and successive couplings
+and a union bound give total error less than
+\(\varepsilon\), allowing per-step dyadic rounding
+error at most \(\varepsilon/(8N)\).
+If an estimate is unusable, choose a satisfiable
+branch by the exact support checks. The sampler always
+returns a model when the root is satisfiable. For an
+empty variable set return the unique empty assignment.
+Projection of the uniform law on the extended models
+onto original colors gives precisely the weighted law,
+and projection cannot increase total variation distance.
+This is standard self-reduction using the established
+approximation algorithm, not a new generic sampler.
+
+\section{Verification and limitations}
+Two independent analytic reviewers reconstructed the state
+compilation and all deductions on 29 December 2026. They
+checked the fixed-coloring completeness quantifier in
+the original Lemma 5.2 and Section 5.2, the disjoint
+AND scopes, possible overlapping ORs, integer cost
+optimization, weight extension and sampling error
+accumulation. Both passed the stated scope.
+An exact supplementary checker compared the compilation
+operations on 120 small graph/list/cost/weight fixtures
+against brute-force coloring: 2692 distinct closed
+partial colorings, 937 states, 27712 trials and 6965
+AND-scope checks, with 325 complete models exactly
+matching the brute-force sets; all 120 size, cost and
+weight checks passed. It also checked 129 comparator
+weight cases over 11179 assignments. The diagnostic
+uses all singleton partial choices on these small inputs;
+it is not a separate verification of the source's
+structural separator lemma or an implementation of
+its large fixed-\(t\) exponent. No external FPRAS was
+executed. In particular this work establishes neither
+polynomial exact counting nor a new generic DNNF
+approximation theorem.
+
+\begin{thebibliography}{9}
+\bibitem{HZ} S. Huang and Y. Zhou,
+\emph{List 3-coloring graphs with no long induced paths},
+arXiv:\href{https://arxiv.org/abs/2612.45155v1}{2612.45155v1},
+28 December 2026, Theorem 1.1, Lemma 5.2, Section 5.2,
+Corollary 5.3.
+\bibitem{MC} K. S. Meel and A. de Colnet,
+\emph{\#CFG and \#DNNF admit FPRAS},
+SODA 2026, DOI:\href{https://doi.org/10.1137/1.9781611978971.213}
+{10.1137/1.9781611978971.213},
+arXiv:\href{https://arxiv.org/abs/2406.18224v3}{2406.18224v3},
+Theorem 2 and Corollary 2.
+\bibitem{DHN} H. Dell, T. Husfeldt and A. Nikabadi,
+\emph{Counting equitable \(k\)-colorings in graphs of bounded
+clique-width}, MFCS 2026,
+DOI:\href{https://doi.org/10.4230/LIPIcs.MFCS.2026.27}
+{10.4230/LIPIcs.MFCS.2026.27},
+arXiv:\href{https://arxiv.org/abs/2606.27159}{2606.27159}.
+\end{thebibliography}
+\end{document}

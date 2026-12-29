@@ -1,0 +1,154 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Binary Degree-Interval Constraints in Finite Graph Covers:\\Exact Profiles and a Sharp Denominator Bound}
+\author{Kelvin Mathematical Research}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize binary-label profiles in finite covers of a finite simple graph, under arbitrary integral intervals for the number of selected neighbors of a vertex depending on its base vertex and own label. An exact integer system uses one variable per base edge. For integral fiber sizes and selected counts, its real feasibility guarantees realization after at most doubling the number of sheets, with no doubling necessary on bipartite bases. The uniform factor two is sharp. Linear objectives over the normalized profile polytope attain their minima on connected finite covers of a connected base. In particular, weighted ordinary and total domination ratios attain the corresponding fractional domination values. Efficient domination constructions in recent work of Baker, Borgwardt, Hartke and Kim are explicitly credited; the argument also uses classical graph-cover local consistency and incidence-matrix half-integrality mechanisms.
+\end{abstract}
+
+\section{Setting and prior work}
+Throughout, a graph is finite, simple and undirected. A $k$-sheeted cover of $F$ has $k$ vertices above each base vertex and a perfect matching above every base edge. It is not required to be connected unless explicitly stated. Assign every vertex in the cover a binary label; label one means selected.
+
+Baker, Borgwardt, Hartke and Kim \cite{BBHK} establish vanishing domination ratios in graph covers and study efficient ordinary and efficient total domination. Their Theorems 2.3 and 3.1 give integral feasibility descriptions for the corresponding efficient cases; Corollaries 2.4 and 3.2 give exact regular-graph normalized minima and sheet bounds. We take these as prior, rather than claiming to settle their original vanishing question. Our scope is a common exact profile formulation for arbitrary heterogeneous degree intervals, a uniform denominator guarantee and unrestricted inherited vertex-cost optimization. The generic rational local-configuration realization mechanism in graph covers is also established in the graph-cover literature \cite{Vontobel}, and the incidence-matrix tree/odd-unicycle mechanism used below is classical fractional matching theory \cite{Behrend}. We do not claim these general mechanisms as new.
+
+\section{Exact integer feasibility}
+For each $v\in V(F)$ and $s\in\{0,1\}$ prescribe integers
+\[
+0\le \ell_v^s\le u_v^s\le \deg_F(v).
+\]
+A vertex above $v$ with own label $s$ is required to have between $\ell_v^s$ and $u_v^s$ selected neighbors.
+
+\begin{theorem}[Integral profile characterization]\label{thm:integer}
+Fix a positive integer $k$ and integers $0\le a_v\le k$. There exists a $k$-sheeted cover with exactly $a_v$ selected vertices above $v$ satisfying all the degree intervals if and only if there are integers $b_e$ indexed by the edges of $F$ satisfying
+\begin{align}
+\max(0,a_u+a_v-k)&\le b_{uv}\le \min(a_u,a_v), \label{eq:box}\\
+\ell_v^1a_v&\le \sum_{e\ni v}b_e\le u_v^1a_v,\label{eq:one}\\
+\ell_v^0(k-a_v)&\le \sum_{u\sim v}a_u-\sum_{e\ni v}b_e
+\le u_v^0(k-a_v).\label{eq:zero}
+\end{align}
+Moreover the cover may be constructed for any such integer solution, with exactly $b_{uv}$ edges joining two selected vertices above $uv$.
+\end{theorem}
+\begin{proof}
+Necessity follows by counting the four types of matched pairs over an edge $uv$. Their respective counts are
+\[
+\begin{array}{c|cc}
+ &1 \text{ at }v&0\text{ at }v\\\hline
+1\text{ at }u&b_{uv}&a_u-b_{uv}\\
+0\text{ at }u&a_v-b_{uv}&k-a_u-a_v+b_{uv}.
+\end{array}
+\]
+Nonnegativity is precisely \eqref{eq:box}. Counting selected neighbors across the selected cell above $v$ gives \eqref{eq:one}, and across the other cell gives \eqref{eq:zero}.
+
+For sufficiency, above every $v$ fix a selected cell $D_v$ with $a_v$ members, and a complementary cell $U_v$ with $k-a_v$ members. For each neighbor $u$ we must designate $b_{uv}$ members of $D_v$ and $a_u-b_{uv}$ members of $U_v$ to receive a selected partner above $u$.
+
+The following elementary balancing construction suffices. In a cell with $m>0$ members, suppose subsets of prescribed sizes $c_1,\dots,c_t$, each between $0$ and $m$, are required. Write the members in cyclic order. Lay down successive consecutive blocks of the given sizes in the same cyclic enumeration, starting each block immediately after the previous block. Each block consists of distinct members, and the final incidence counts of all members are either
+\[
+\left\lfloor\frac{\sum_i c_i}{m}\right\rfloor
+\quad\text{or}\quad
+\left\lceil\frac{\sum_i c_i}{m}\right\rceil.
+\]
+If the total is between $m\ell$ and $mu$ for integers $\ell,u$, every member has incidence count in $[\ell,u]$.
+
+Apply this construction independently in the two cells above each base vertex, using the required sizes. Their admissibility follows from \eqref{eq:box}, and the balanced counts satisfy the specified intervals by \eqref{eq:one}--\eqref{eq:zero}. If either cell is empty then all its required subset sizes are zero by \eqref{eq:box}; no construction or degree requirement on its nonexistent members is needed.
+
+Now over each edge $uv$, pair the designated subsets in $D_u,D_v$ by a bijection. Pair the remaining members of $D_u$ with the designated subset of $U_v$, and the remaining members of $D_v$ with the designated subset of $U_u$. Pair the remaining members of $U_u,U_v$ with each other. All four sizes agree by the contingency table. This produces a perfect matching over the edge, independently of all other edges. Every selected-neighbor incidence is exactly the one prescribed by the designated subsets. The resulting graph is the required cover.
+\end{proof}
+
+\section{The denominator theorem}
+\begin{theorem}[Sharp factor two]\label{thm:half}
+For fixed integral $k,a_v$, suppose the system \eqref{eq:box}--\eqref{eq:zero} is feasible over the reals. Then it has a half-integral solution. Consequently the normalized profile $a_v/k$ is realized on a $2k$-sheeted cover, with selected counts $2a_v$.
+
+If $F$ is bipartite, the system already has an integer solution, and the profile is realized on a $k$-sheeted cover. The uniform factor two for general graphs is sharp.
+\end{theorem}
+\begin{proof}
+Combine \eqref{eq:one}--\eqref{eq:zero} into one pair of integral lower and upper bounds on the incident edge sum at each vertex. The edge boxes have integral endpoints and bound the feasible polytope. Choose any extreme point. Fix the variables on their box endpoints, which are integers, and consider the remaining, free edge variables. In the tight vertex equations their restricted incidence columns are linearly independent. Otherwise a nonzero null direction would allow sufficiently small perturbations in both directions while retaining all tight equations and all strictly slack inequalities, contrary to extremality.
+
+Choose a square nonsingular submatrix of these tight vertex rows containing every free edge column. Its blocks correspond to connected components of the free-edge subgraph. Each such block is square and nonsingular: otherwise the disjoint row-column component blocks cannot give a full-rank square matrix. A connected component with $t$ vertices therefore has $e$ free edges and exactly $e$ chosen vertex rows, so
+\[
+t-1\le e\le t.
+\]
+If $e=t-1$, the component is a tree with precisely one omitted vertex row. Successively solve equations at leaves away from the omitted root. Every right-hand side starts integral after subtracting the fixed box variables, and remains integral under elimination. Thus all variables in this component are integers.
+
+If $e=t$, the component is unicyclic and every vertex row is chosen. Peel the attached tree branches as before. An even remaining cycle would admit a nonzero alternating null vector, contradicting nonsingularity. On an odd cycle, the equations have form $b_{i-1}+b_i=c_i$ with integral $c_i$. Successive substitution around the cycle shows $2b_i$ integral, and hence all the original free variables in the component are half-integral. This establishes half-integrality of the extreme point. If the base is bipartite, odd cycles are impossible, and the solution is integral.
+
+Scaling by two now preserves all inequalities and yields integral counts and edge variables, so Theorem \ref{thm:integer} applies. The bipartite case needs no scaling.
+
+For sharpness, take $F=K_3$, $k=2$, $a_v=1$ at each vertex, and all degree intervals equal to $[1,1]$. Every incident sum must equal $1$, forcing $b_e=1/2$ on each edge. No integer solution exists at degree two; doubling gives a realization. This is precisely the familiar odd-cycle parity obstruction in the efficient-total-domination setting, and is included to demonstrate sharpness of the uniform denominator bound rather than as a new isolated example.
+\end{proof}
+
+\paragraph{Alternative argument for the denominator bound.}
+Form the bipartite double cover of the base, replacing every vertex by two copies in opposite parts and every edge $uv$ by the edges $u_+v_-$ and $v_+u_-$. Duplicate the edge boxes and vertex-sum bounds. A real feasible original solution lifts symmetrically. The bipartite incidence matrix is totally unimodular, and adding integer edge boxes and the opposite row signs for two-sided inequalities preserves integrality of the resulting bounded polytope. Choose an integral solution in the double cover and average the two edge values above each original edge. The averages satisfy the original system and are half-integers.
+
+\section{Connected optimal covers}
+Normalize \eqref{eq:box}--\eqref{eq:zero} by $k$ and put $x_v=a_v/k$, $z_e=b_e/k$. Denote by $P$ the resulting joint rational polytope in $(x,z)$, with $0\le x_v\le 1$.
+
+\begin{theorem}[Normalized profiles and objectives]\label{thm:optimal}
+Every rational point $x$ of the vertex-coordinate projection of $P$ is realized by a finite cover. In fact, if $kx$ is integral then $2k$ sheets suffice, or $k$ when $F$ is bipartite. Every real point of this projection is a limit of realized profiles.
+
+If $F$ is connected and $P$ is nonempty, every real linear or affine objective in $(x,z)$ attains its minimum over $P$ on a connected finite cover of $F$ satisfying the local degree intervals.
+\end{theorem}
+\begin{proof}
+For a rational projected point, choose any real feasible edge coordinates and clear the denominator of $x$ alone. Theorem \ref{thm:half} applies to those integral counts and real feasible edges. Density follows because the projection of a rational polytope is rational, and rational convex combinations of its rational vertices are dense.
+
+For the objective assertion, choose a rational optimal vertex of the joint polytope. This is possible even for real objective coefficients: at least one vertex minimizes the objective. Clear the denominators of both $x,z$ and apply Theorem \ref{thm:integer} to realize exactly this optimal point. If the objective depends only on $x$, the sheet bound from the first part suffices instead.
+
+Each connected component of a cover of a connected base is itself a cover of the whole base. Indeed the matching above each base edge gives a bijection between the members of that component in the adjacent fibers; the component contains a member of one fiber and therefore positive and equal numbers in all fibers. Its normalized profile is feasible and its objective value is at least the LP optimum. The original profile is the average of the component profiles weighted by their positive sheet degrees. Since the weighted average of the objectives equals the optimum, every component attains it.
+\end{proof}
+
+This theorem concerns optimization, not connected realizability of every individual feasible profile. For instance a finite connected cover of a tree has only one sheet.
+
+\section{Weighted domination}
+Assume the connected base has at least two vertices, so every vertex has positive degree. Let $w_v\ge0$ be a real vertex weight inherited by all copies of $v$. For a dominating or total dominating set in a cover, its weight is the sum of the inherited weights of its selected vertices.
+
+\begin{corollary}[Ordinary domination]\label{cor:dom}
+The feasible normalized ordinary dominating profiles are exactly the rational vectors in
+\[
+0\le x_v\le 1,\qquad \sum_{u\in N[v]}x_u\ge1.
+\]
+Every rational feasible profile is realizable at its original denominator $k$ (as a possibly disconnected cover). The minimum, over connected finite covers, of the minimum weighted dominating-set cost divided by sheet degree is attained and equals
+\[
+\min\left\{\sum_v w_vx_v:0\le x_v\le1,\ \sum_{u\in N[v]}x_u\ge1\quad(v\in V(F))\right\}.
+\]
+\end{corollary}
+\begin{proof}
+Use lower bound $0$ on selected vertices and $1$ on unselected vertices, with upper bounds $\deg_F(v)$. Necessarily $\sum_{u\sim v}a_u\ge k-a_v$ by \eqref{eq:zero}. Conversely choose $b_{uv}=\max(0,a_u+a_v-k)$. The total of selected-neighbor incidences into the unselected cell is
+\[
+\sum_{u\sim v}\min(a_u,k-a_v)\ge k-a_v.
+\]
+The inequality follows since the sum of the $a_u$ is at least the target $k-a_v$, and truncating individual nonnegative summands at that same target cannot reduce their total below it. All remaining degree bounds are automatic from the boxes. Thus this integral $b$ satisfies Theorem \ref{thm:integer} at the original degree. The objective assertion follows from Theorem \ref{thm:optimal}.
+\end{proof}
+
+\begin{corollary}[Total domination]\label{cor:total}
+The feasible normalized total dominating profiles are exactly the rational vectors in
+\[
+0\le x_v\le1,\qquad \sum_{u\sim v}x_u\ge1.
+\]
+Every rational feasible profile with denominator $k$ is realized with $2k$ sheets, and with $k$ sheets on bipartite bases. The minimum over connected finite covers of minimum weighted total dominating-set cost divided by sheet degree is attained and equals
+\[
+\min\left\{\sum_v w_vx_v:0\le x_v\le1,\ \sum_{u\sim v}x_u\ge1\quad(v\in V(F))\right\}.
+\]
+\end{corollary}
+\begin{proof}
+Both cell types now require at least one selected neighbor. Adding their lower inequalities gives $\sum_{u\sim v}a_u\ge k$. Conversely choose real variables $b_{uv}=a_ua_v/k$. Their upper box bounds follow from $0\le a_u,a_v\le k$, and the lower bound $b_{uv}\ge a_u+a_v-k$ follows from $(k-a_u)(k-a_v)\ge0$. The selected-cell total is at least $a_v$, since it equals $(a_v/k)\sum_{u\sim v}a_u$. The unselected-cell total equals $(1-a_v/k)\sum_{u\sim v}a_u$, which is at least $k-a_v$. The upper degree bounds follow from the boxes. Apply Theorems \ref{thm:half} and \ref{thm:optimal}.
+\end{proof}
+
+For a singleton base, ordinary domination requires all copies selected, and total domination is impossible. The triangle example shows the total-domination denominator guarantee cannot be lowered uniformly. These corollaries are about ordinary and total domination, not connected dominating sets. They do not assert that arbitrary rational optimal profiles have connected realizations at their original denominator.
+
+\section{Verification and limitations}
+Two independent internal referees reconstructed the integral profile criterion, denominator theorem, connected-optimum argument and both domination consequences. One verifier also derived the alternate bipartite-double-cover proof above. An independent exact finite diagnostic examined 362 fixtures, enumerated 24,712 tuples of cover matchings and 483 integer edge-variable vectors, and identified 91 feasible instances; explicit realizations contained 373 vertex copies in total. All direct-versus-criterion comparisons agreed. The accompanying JavaScript checker reproduces these finite diagnostics; the general claims rest on the analytic arguments.
+
+The local-interval formulation is restricted to binary labels and the counts of selected neighbors. It does not cover arbitrary noninterval allowed count sets, higher label cardinalities, group-regular covers, or connected domination. The source's efficient cases, established graph-cover lifting methods and classical fractional-matching mechanisms are credited. A bounded December 29 literature screen, including recent preprints and alternate formulations, did not identify the exact combined profile and denominator statement; this is not a claim of absolute priority.
+
+\begin{thebibliography}{9}
+\bibitem{BBHK} Baker, Borgwardt, Hartke and Kim, \emph{Vanishing Domination Ratios in Graph Covers}, arXiv:2612.18670v1 (2026), \url{https://arxiv.org/abs/2612.18670}.
+\bibitem{Vontobel} P. O. Vontobel, \emph{Counting in graph covers: A combinatorial characterization of the Bethe entropy function}, IEEE Trans. Inform. Theory 59 (2013), 6018--6048, \url{https://arxiv.org/abs/1012.0065}.
+\bibitem{Behrend} R. E. Behrend, \emph{Fractional perfect b-matching polytopes I: General theory}, Linear Algebra Appl. (2013), DOI \href{https://doi.org/10.1016/j.laa.2013.10.001}{10.1016/j.laa.2013.10.001}, \url{https://arxiv.org/abs/1301.7356}.
+\end{thebibliography}
+\end{document}
