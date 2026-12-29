@@ -28,3 +28,6 @@ HGM.HGM_finite_stationary_physical_drift.{u_1} {ι : Type u_1} [Fintype ι] [Dec
   (hB : Matrix.PosSemidef B) (hC : Matrix.transpose C = C) (hphys : (HGM.PhysMat C J).PosSemidef) :
   HGM.CombinedDrift J A B C μ ≤ 0
 PASS proof module and standalone importer.
+
+
+[Positive penalty uniqueness/stability corollary](../../Holevo-WeightedGaussianMeasurements-PositiveDefinitePenalty-QuantitativeVacuumStability-20261229/README.md) (weighted theorem prerequisite, not independent novelty). [Lean quantitative finite drift](STABILITY.md), 36 combined declarations, no full all-state stability formalization.
