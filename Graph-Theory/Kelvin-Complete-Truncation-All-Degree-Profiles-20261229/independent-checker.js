@@ -1,0 +1,9 @@
+const p=10007, mod=x=>(x%p+p)%p;
+function pow(a,b){let r=1;for(;b;b>>=1,a=mod(a*a))if(b&1)r=mod(r*a);return r;}
+function det(A){A=A.map(r=>r.map(mod));let d=1;for(let j=0;j<A.length;j++){let i=j;while(i<A.length&&!A[i][j])i++;if(i===A.length)return 0;if(i!==j){[A[i],A[j]]=[A[j],A[i]];d=mod(-d);}let a=A[j][j];d=mod(d*a);let ia=pow(a,p-2);for(let k=j+1;k<A.length;k++){if(!A[k][j])continue;let c=mod(A[k][j]*ia);for(let l=j;l<A.length;l++)A[k][l]=mod(A[k][l]-c*A[j][l]);}}return d;}
+let rng=123, rnd=()=>{rng=(Math.imul(rng,1664525)+1013904223)>>>0;return rng;};
+let hosts=0,fixtures=0,evals=0,high=0;for(let n=2;n<=7;n++){let e=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)e.push([i,j]);let batches=n<=4?(1<<e.length):90;for(let z=0;z<batches;z++){let mask=n<=4?z:rnd(),edges=e.filter((_,i)=>(mask>>>i)&1);let d=Array(n).fill(0);for(let [i,j] of edges){d[i]++;d[j]++;}if(d.includes(0))continue;hosts++;let ports=edges.flatMap(([i,j])=>[[i,j],[j,i]]),N=ports.length;
+for(let a of new Set(d)){fixtures++;let c=b=>2*b+3+(z%9),M=ports.filter(([v,w])=>d[v]===a&&d[w]!==a).length,D=N-M,F=1;for(let v=0;v<n;v++)if(d[v]===a){let b=ports.filter(([u,w])=>u===v&&d[w]!==a).map(([u,w])=>d[w]);F=mod(F*det(b.map((x,i)=>b.map((_,j)=>i===j?c(x):-1))));}
+let values=[];for(let t=0;t<=N;t++){let A=ports.map(([v,w],i)=>ports.map(([u,h],j)=>{if(i===j)return t;if(v===u&&d[v]===a)return -1;if((i^1)===j){if(d[v]===a&&d[w]===a)return -1;if(d[v]===a)return -t;if(d[w]===a)return -(t-c(d[v]));}return 0;}));values.push(det(A));evals++;}
+let f=1;for(let j=0;j<=N;j++){if(j>0)f=mod(f*j);if(j===D&&mod(values[0]-f*F)!==0)throw Error("leading mismatch");if(j>D){high++;if(values[0])throw Error("higher coeff");}values=values.slice(1).map((x,i)=>mod(x-values[i]));}
+}}}console.log({hosts,fixtures,evals,high});

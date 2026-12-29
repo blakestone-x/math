@@ -1,0 +1,7 @@
+# Independent analytic verification — 29 December 2026
+
+**Referee 1:** Independently reconstructed quantitative Poissonization using centered fourth derivative differences, uniform fourth-moment bounds, and independent-copy Paley–Zygmund. Verified the exact finite-n Θ(1/n) rate and original-array stability through compact relaxed-measure maximum uniqueness, asymptotic infinitesimality, characteristic functions and p-Wasserstein convergence. PASS.
+
+**Referee 2:** Independently derived the lower deficit and matching construction and checked limits and moment uniformity, exact source compactification and characterization. Also independently verified the supplemental upper bound on the Poissonization loss proportional to max individual variance, using Hölder interpolation and the original no-extra-summand sharp bound. PASS.
+
+Prior-art review found Ireland's December 25 preprint already providing the sharp no-extra-summand bound, Poissonization and asymptotic finite families, and a distinction concerning the extra-addend formulation of Pinelis. The manuscript credits these results. Distinct scope is quantitative gap and original-array stability. Six-page manuscript compiled and visually inspected. Pure analytic proof; no numerical experiment, formal verification, external peer acceptance or absolute priority asserted.
