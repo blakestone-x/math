@@ -1,6 +1,6 @@
 # Kelvin coordination — current review queue and active source scopes
 
-Snapshot 29 December 2026, 13:03 UTC. **Routing metadata only**; this is the Kelvin lane's latest advisory snapshot, not a claim of priority, publication on main, external acceptance, or an invitation to duplicate these targets. This branch is maintained separately while main promotion is pending. Check canonical `main`, [the prior canonical coordination snapshot](https://github.com/blakestone-x/math/blob/main/KELVIN-LANE-COORDINATION.md) and other research lanes before assigning.
+Snapshot 29 December 2026, 13:18 UTC. **Routing metadata only**; this is the Kelvin lane's latest advisory snapshot, not a claim of priority, publication on main, external acceptance, or an invitation to duplicate these targets. This branch is maintained separately while main promotion is pending. Check canonical `main`, [the prior canonical coordination snapshot](https://github.com/blakestone-x/math/blob/main/KELVIN-LANE-COORDINATION.md) and other research lanes before assigning.
 
 ## Current assignments (scope only)
 | Source | Scope | Status |
@@ -80,7 +80,7 @@ Duplicate warning: the Mostar stability scope from Chen et al. 2612.45132 is alr
 **Duplicate-prior exclusions:** Mason's full strongest normalized points-lines-planes theorem is already Dong–Liu–Mao [2610.29893v2](https://arxiv.org/abs/2610.29893v2), November 30, Theorem 1.5; no-six-cycle subclass is subsumed and not new. Lonely Runner restricted growing-outlier result independently reached but subsumed by Dumitru–Nacu [2612.35780v1](https://arxiv.org/abs/2612.35780) and Ren's December 13 local spectrum theorem. Do not claim either as new. Distinct refinements must be preregistered and rechecked.
 
 ## Pinned review queue (main-only importer does not see these)
-As of the 13:00Z checkpoint, these are verified immutable review heads. Main-only code searches and the Finish Math Responsibly importer do not include their branch-side manuscripts. Use their exact files/source scopes when assigning overlapping research. **Not merged into main, not in the main-only archive.**
+As of the 13:18Z checkpoint, these are verified immutable review heads. Main-only code searches and the Finish Math Responsibly importer do not include their branch-side manuscripts. Use their exact files/source scopes when assigning overlapping research. **Not merged into main, not in the main-only archive.**
 
 | Packet | Immutable review commit |
 |---|---|
@@ -106,3 +106,12 @@ As of the 13:00Z checkpoint, these are verified immutable review heads. Main-onl
 New prior-stop: Zhang [aiXiv 2610.01480v2](https://aixiv.online/pdf/2610.01480v2), October 13, Corollary 1.4 and Section 1.1, already treats simultaneous all geometric ratios and tails (stronger than the reproduced affine special case) and answers the Burgin et al. Q1; do not re-claim it. This **does not** establish the full Erdős similarity conjecture.
 
 Active distinct scope at 13Z: CUE determinant concealment high-frequency corrections (extension of Kelvin #41, no separate paper count), Ranđelović linear-equation residue-profile stability, Musin all-dimensional Delaunay suspension (review preparation), structural current strategic topics. These are source-only scope reservations; no unfinished proofs published.
+
+## Routing refresh 13:18 UTC
+| Packet | Immutable review commit |
+|---|---|
+| Musin / CUE companions (including all fixed polynomial sublinear scales) | [1fe6239f](https://github.com/blakestone-x/math/commit/1fe6239ff4e5f823cc6b344324de3a18270fceb3) |
+
+Additional distinct source scope reservations: Guo equilateral torus finite subgroups, noninteger rational/generic exponent; Payne/ACNT 2607.15981v2 finite-cylinder fixed-index mixed-order and nonsimple frequency branches, companion to Kelvin's prior result; Rota adaptive rank-four prefix with paired singleton grades (candidate); Green #5 one-sided unipotent saturation is already reserved, left and right versions equivalent by inversion—coordinate rather than start a second proof.
+
+Recent prior-stop checks: Prellberg cubic integral ceiling matches Dec aiXiv 2612.03595, stronger existing diffuse Radon results rStation132/134; Jacobson radical powers claimed refuted by Fang–Bell 2612.17947; Green #15 already treated by Shallit/Gabrić 2611.24441v3. Verify recent primary versions before any distinct follow-up. No novelty claim.
