@@ -1,0 +1,229 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\icx}{\le_{\mathrm{icx}}}
+\title{Multiple-cover times decrease in increasing convex order\\under uniform speed-up}
+\author{Blake Stone\\\small Independent research, with substantial AI assistance}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Holmes and Peres proved that the expected multiple-cover time of a finite irreducible Markov chain decreases under uniform speed-up, in both discrete and continuous time, while ordinary stochastic monotonicity fails in general. We strengthen their expectation inequalities to increasing convex order. In fact, for every finite threshold, the expected positive excess above that threshold strictly decreases with speed. The proof upgrades the quota-count reduction to an exact conditional law: the cover time is a fixed baseline plus a geometric or exponential sum whose random number of terms depends only on the underlying discrete skeleton and independent quota counts. A forward-difference identity for this sum and a weighted version of their excursion-exchangeability argument control every stop-loss transform. Reversibility is not required.
+\end{abstract}
+
+\section{Statements}
+
+Let $P$ be an irreducible transition matrix on a finite set $V$, with $d=|V|\ge2$, and let $x\in V$ be a fixed starting state. For $q\in(0,1]$, use $P_q=(1-q)I+qP$, and let $Y$ be the corresponding chain. For positive integer quotas $L_v$, write
+\[
+ \tau(q)=\min\{t\ge0:\#\{0\le j\le t:Y_j=v\}\ge L_v
+       \text{ for all }v\in V\}.
+\]
+The variable $t$ takes integer values, and the starting state receives a visit at time zero; holds count as visits. The matrix $P$ itself may have diagonal entries.
+
+For an irreducible continuous-time generator $Q$ on $V$, let $Z^{(c)}$ have generator $cQ$, with parameter $c>0$. For positive real quotas $a_v$, define
+\[
+ \theta(c)=\inf\left\{t\ge0:\int_0^t\one_{\{Z^{(c)}_u=v\}}\,du
+       \ge a_v\text{ for all }v\in V\right\}.
+\]
+For integrable real random variables, the increasing convex order $A\icx B$ means $\E\phi(A)\le\E\phi(B)$ for every finite nondecreasing convex function $\phi$ (allowing positive infinite expectations). Equivalently, one has all stop-loss inequalities $\E(A-z)_+\le\E(B-z)_+$ for finite $z\in\mathbb R$.
+
+\begin{theorem}\label{main}
+For every finite real $z$,
+\begin{align*}
+ \E_x(\tau(q_1)-z)_+ &> \E_x(\tau(q_2)-z)_+
+             &&(0<q_1<q_2\le1),\\
+ \E_x(\theta(c_1)-z)_+ &> \E_x(\theta(c_2)-z)_+
+             &&(0<c_1<c_2).
+\end{align*}
+In particular $\tau(q_2)\icx\tau(q_1)$ and
+$\theta(c_2)\icx\theta(c_1)$.
+\end{theorem}
+
+Theorem \ref{main} includes strict monotonicity of the expectation, established by Holmes and Peres \cite[Theorems 1.1--1.2]{HP}. It also orders all upper partial moments and all nondecreasing convex risks. All moments of order at least one strictly decrease. This is not monotonicity of variance alone or ordinary stochastic order. The latter fails by their examples in Section 5.1; nor can the theorem extend to arbitrary changes of rates by state or time \cite[Sections 5.2--5.4]{HP}. For a single state the cover times in both models are deterministic and independent of speed.
+
+The source's Proposition 2.1 identifies the expected time in terms of independent quota counts. We first establish the complete conditional distribution, including the clocks after each quota is reached. Next we insert the resulting forward-difference weight into the source's excursion-exchangeability proof (Lemma 3.1). The two identities agree exactly at the forward difference.
+
+\section{Quota counts and an exact conditional distribution}
+
+Work with a discrete skeleton $X=(X_j)_{j\ge0}$, started at $x$, and transition matrix $P$. Count the visits at time zero. Let $S_v(k)$ be the index of its $k$th visit to $v$, for $k\ge1$. For a vector $k$ of positive integers, set
+\[
+ \sigma(k)=\max_v S_v(k_v),\qquad
+ r_v=k_v-1,\qquad
+ m(k,X)=\sigma(k)-\sum_v r_v.
+\]
+At time $\sigma(k)$ the last quota is achieved at a unique state $W$. Put
+\[
+ J_v=\#\{0\le j<\sigma(k): X_j=v\}.
+\]
+Then $J_W=r_W$ and $J_v\ge k_v$ for $v\ne W$. Thus
+\begin{equation}\label{mpos}
+ m(k,X)=\sum_v(J_v-r_v)\ge d-1\ge1.
+\end{equation}
+Finite irreducibility implies these times are finite and that for a constant $C_P$,
+\begin{equation}\label{bound}
+ \E_x \sigma(k)\le C_P\sum_v k_v.
+\end{equation}
+For instance, visit each state its required number of times in a predetermined sequence, and use the strong Markov property and the maximum of the finite hitting and positive return means. The resulting stopping time dominates $\sigma(k)$.
+
+\begin{lemma}\label{conditional}
+In the discrete model take independent $K_v-1\sim\operatorname{Bin}(L_v-1,q)$, independent of the skeleton. Set $b=\sum_vL_v-d$. Conditional on $(K,X)$, the cover time has the distribution
+\[
+ \tau(q)\stackrel{\mathrm{law}}{=}b+G_{m(K,X)}(q),
+\]
+where $G_j(q)$ is the sum of $j$ independent geometric variables on $\{1,2,\ldots\}$ of success probability $q$.
+
+In the continuous model choose a uniformization rate
+$\gamma\ge\max_v(-Q_{vv})>0$, and put $P=I+Q/\gamma$, $s=c\gamma$ and $b=\sum_va_v$.
+Take independent $K_v-1\sim\operatorname{Pois}(sa_v)$, independent of the skeleton. Conditional on $(K,X)$,
+\[
+ \theta(c)\stackrel{\mathrm{law}}{=}b+E_{m(K,X)}(s),
+\]
+where $E_j(s)$ is a sum of $j$ independent rate-$s$ exponentials. In each formula the sum on the right uses fresh variables independent of $(K,X)$.
+\end{lemma}
+
+\begin{proof}
+For the discrete model attach to each vertex a separate independent Bernoulli($q$) stack $B_{v,i}$, $i\ge1$, independent of the skeleton. On the $i$th physical-time visit to $v$, hold if $B_{v,i}=0$ and make the next skeleton transition if $B_{v,i}=1$. By independence of fresh stack entries and future skeleton transitions, this implements $P_q$ even if $P$ itself has self-loops. Let
+\[
+ K_v=1+\sum_{i=1}^{L_v-1}B_{v,i}.
+\]
+The desired quota at $v$ is reached in the skeleton interval at index $S_v(K_v)$, because the number of skeleton departures from $v$ before its $L_v$th physical visit is exactly $K_v-1$. Every skeleton interval is spent at one vertex, so the final quota is reached at $W=X_{\sigma(K)}$, and the skeleton makes $\sigma(K)$ transitions before completion. These are the source's quota counts \cite[Proposition 2.1]{HP}.
+
+Condition now on $K$ and the entire skeleton. The stack entries at indices $i\ge L_v$ retain their independent Bernoulli laws. For each nonfinal vertex $v\ne W$, the number of departures at or after its $L_v$th visit, but before completion, is $m_v=J_v-(K_v-1)\ge1$. Its last visit before completion is the visit at which the $m_v$th such success occurs. The trial count from index $L_v$ through that success has law $G_{m_v}(q)$. Therefore the total number of visits to this vertex is $L_v-1+G_{m_v}(q)$. The final vertex has exactly $L_W$ visits and no departure after reaching its quota. Sum the visit counts; over all vertices they equal $\tau(q)+1$. Since the nonfinal tails of the stacks are independent and $\sum_{v\ne W}m_v=m(K,X)$, this gives
+\[
+ \tau(q)\stackrel{\mathrm{law}}{=}
+ \sum_vL_v-(d-1)-1+G_{m(K,X)}(q).
+\]
+The $-d$ in the baseline accounts for the initial visit and the first post-quota departure at each nonfinal vertex.
+
+For the continuous model, attach independent rate-$s$ Poisson point processes to the accumulated local-time coordinates at all vertices. At each mark use the next skeleton transition. Exponential holding times and uniformization implement the stated generator $cQ$. The numbers of points before the fixed quotas $a_v$ are independent Poisson variables with means $sa_v$, and there are almost surely no marks exactly at the quotas. As before the quota at $v$ occurs in skeleton interval $S_v(K_v)$, where $K_v$ is one plus its Poisson count. Condition on $K$ and $X$. Independent increments imply that, for $v\ne W$, the overshoot in local time past $a_v$ is the waiting time from $a_v$ to the $m_v=J_v-(K_v-1)$th subsequent mark. At the final vertex local time equals $a_W$ exactly. Hence the sum of all local times is $b$ plus a sum of $m(K,X)$ independent rate-$s$ exponentials, proving the second claim.
+\end{proof}
+
+\section{Forward differences and the speed derivative}
+
+Fix $z\in\mathbb R$, put $\phi(t)=(t-z)_+$, and in either model let
+\[
+ F_j(s)=\E\phi(b+G_j(s))
+ \quad\hbox{or}\quad
+ F_j(s)=\E\phi(b+E_j(s)),
+ \qquad A_j(s)=F_{j+1}(s)-F_j(s).
+\]
+Here $s=q$ in discrete time, and the speed variable is $s=c\gamma$ in continuous time. Empty sums are zero. The respective domains are $0<s<1$ and $s>0$.
+
+\begin{lemma}\label{derivative}
+The sequence $A_j(s)$ is nonnegative and nondecreasing in $j$, with $A_j(s)\le1/s$. It is strictly positive for every $j\ge1$ in the indicated domains. For all integers $j,j'\ge0$,
+\begin{equation}\label{convex}
+ F_j(s)-F_{j'}(s)\le(j-j')A_j(s).
+\end{equation}
+Furthermore,
+\begin{equation}\label{speed}
+ s\partial_s F_j(s)=-j A_j(s).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The function $\phi$ is nondecreasing, convex and $1$-Lipschitz. Extend a sum of iid positive increments by one extra independent increment. Convexity makes the resulting difference $\phi(y+h)-\phi(y)$ nondecreasing in $y$ for fixed $h\ge0$. This gives the monotonicity of $A_j$; the Lipschitz bound gives $A_j\le1/s$. If $j\ge1$, the sum has unbounded support, hence positive probability to exceed $z-b$, and the next positive increment then strictly increases $\phi$. Summing the differences $A_i$ forward or backward gives \eqref{convex}, with the inequality valid also when $j'>j$.
+
+For the exponential sum with $j\ge1$, its density $f_{j,s}(u)=s^j u^{j-1}e^{-su}/(j-1)!$, $u>0$, satisfies
+\[
+ s\partial_s f_{j,s}=j(f_{j,s}-f_{j+1,s}).
+\]
+The geometric sum has probability generating function
+$P_{j,s}(w)=(sw/(1-(1-s)w))^j$. Differentiating gives
+\[
+ s\partial_s P_{j,s}=j(P_{j,s}-P_{j+1,s}),
+\]
+and comparing coefficients yields the same identity for the probability masses. Multiplication by the test and integration or summation proves \eqref{speed}. For fixed $j$, all operations are justified by locally uniform exponential tails and the affine growth of $\phi$. The case $j=0$ is constant in $s$.
+\end{proof}
+
+\section{A weighted excursion inequality}
+
+For fixed $k$ and every $v$ with $r_v=k_v-1\ge1$, let
+\[
+ \Delta_v=\sigma(k)-\sigma(k-e_v),\qquad
+ R_{v,i}=S_v(i+1)-S_v(i).
+\]
+Here $e_v$ is the coordinate unit vector. As in \cite[Lemma 3.1]{HP},
+\begin{equation}\label{excursion}
+ 0\le\Delta_v\le R_{v,r_v}\one_{\{W=v\}}.
+\end{equation}
+Indeed if $v$ is not final, its reduced quota leaves the maximum unchanged. Otherwise the new maximum is no smaller than $S_v(r_v)$.
+
+\begin{lemma}\label{weighted}
+For every nonnegative bounded function $w$ of $\sigma(k)$,
+\[
+ \E_X\sum_{v:r_v\ge1}r_v\Delta_v w(\sigma(k))
+       \le \E_X \sigma(k)w(\sigma(k)).
+\]
+\end{lemma}
+
+\begin{proof}
+By the strong Markov property the first $r_v$ excursions from $v$, following its initial arrival, are iid and independent of the path before that arrival. On the event $W=v$, all other quotas have been met by the $k_v$th visit to $v$. This is equivalent to the pre-arrival count plus the sum of the first $r_v$ excursion counts meeting each other vertex's quota. Hence the event is invariant under every permutation of these excursions. On that event $\sigma(k)=S_v(1)+\sum_{i=1}^{r_v}R_{v,i}$ is also invariant. Applying exchangeability to \eqref{excursion} thus gives
+\begin{align*}
+ r_v\E_X[\Delta_v w(\sigma(k))]
+ &\le r_v\E_X[R_{v,r_v}w(\sigma(k));\,W=v]\\
+ &=\E_X\left[\sum_{i=1}^{r_v}R_{v,i}w(\sigma(k));\,W=v\right]\\
+ &\le\E_X[\sigma(k)w(\sigma(k));\,W=v].
+\end{align*}
+The events $W=v$ are disjoint. Sum these inequalities.
+\end{proof}
+
+The key is that $A_{m(k,X)}(s)$ is a nonnegative bounded function of $\sigma(k)$ when $k$ is fixed. Also
+\[
+ m(k,X)-m(k-e_v,X)=\Delta_v-1.
+\]
+Apply \eqref{convex} with $j=m(k,X)$ and $j'=m(k-e_v,X)$, multiply by $r_v$ and sum. Taking expectations over $X$, using Lemma \ref{weighted} with $w=A_{m(k,X)}(s)$, and subtracting the constant $\sum_v r_v$ inside the weighted estimate yields
+\begin{equation}\label{key}
+ \E_X\sum_{v:r_v\ge1}r_v
+ \big(F_{m(k,X)}-F_{m(k-e_v,X)}\big)
+ \le \E_X m(k,X)A_{m(k,X)}.
+\end{equation}
+The use of a forward difference in \eqref{convex} is essential, as a term with $\Delta_v=0$ has $j'=j+1$. If $k=\mathbf 1$, the left side of \eqref{key} is zero and its right side is strictly positive by \eqref{mpos} and Lemma \ref{derivative}.
+
+\section{Proof of the theorem}
+
+For either quota-count law in Lemma \ref{conditional}, write
+$p_v(i;s)=\Pp(K_v=i)$ for $i\ge1$. The binomial and Poisson masses have the source's identity \cite[Lemma 4.1]{HP}
+\[
+ s\partial_s p_v(i;s)=(i-1)p_v(i;s)-i\,p_v(i+1;s).
+\]
+Let $H(s)=\E_{K(s),X}F_{m(K,X)}(s)$, equal to the stop-loss transform by Lemma \ref{conditional}. Differentiate the product of coordinate masses, reindex the shifted terms, and add the explicit rate derivative \eqref{speed}. This gives
+\[
+ sH'(s)=
+ \E_{K,X}\left[
+  \sum_{v:r_v\ge1}r_v
+       \big(F_{m(K,X)}-F_{m(K-e_v,X)}\big)
+          -m(K,X)A_{m(K,X)}
+          \right].
+\]
+The conditional expectation over $X$ of the expression in brackets is nonpositive for every $K=k$ by \eqref{key}. It is strictly negative when $K=\mathbf 1$. This event has positive probability, respectively $(1-s)^{\sum_v(L_v-1)}$ or $e^{-s\sum_va_v}$, in the indicated interior domains. Consequently $H'(s)<0$.
+
+For completeness, local uniform integrability needed for the differentiation and absolute convergence of the rearrangement follow from \eqref{bound}. Specifically, for $m=m(k,X)$,
+\[
+ |F_m(s)|\le |b-z|+m/s,\qquad
+ |s\partial_sF_m(s)|\le m/s.
+\]
+In the discrete model $K$ has finite support. In the continuous model its independent Poisson masses have factorially decaying tails locally uniformly in $s$; differentiating the mass multiplies by $r_v/s-a_v$. The bounds above and \eqref{bound} ensure absolute convergence of the sums including the derivative terms. Thus the manipulations are valid for every positive interior speed.
+
+The continuous speed $s=c\gamma$ is strictly increasing in $c$. For discrete time the theorem includes $s=1$ by continuity from below. There are finitely many quota vectors, and for fixed $m$ one can couple the geometric variables so they converge to $1$ in mean as $s\uparrow1$; the affine growth bound and \eqref{bound} give continuity after averaging. Strict decrease extends to that endpoint by inserting an intermediate speed.
+
+All required moments of the times exist. In discrete time, finite irreducibility and fixed quotas imply a uniformly positive probability of realizing a sufficient visit sequence in a deterministic finite number of steps, from each possible starting vertex. In the continuous model use a finite such prescribed chain of actual transitions with sufficiently long holds at each vertex and bounded total time, again of uniformly positive probability over the finite set of initial vertices. Repeated blocks give geometric time tails at every fixed speed. In particular the hinge inequalities are equivalent to the stated increasing convex order by the usual stop-loss characterization. All powers of order at least one have finite expectation and strictly decrease: for $p=1$ use $z=0$, and for $p>1$ use the positive hinge integral representation of $t^p$ on $t\ge0$. This completes the proof of Theorem \ref{main}.
+
+\section{Discussion}
+The new ordering concerns convex increasing losses, not every increasing loss. For instance Holmes--Peres use a deterministic alternating two-state chain with quotas $(3,1)$ to show a lazy trajectory can finish earlier than a trajectory with speed one, despite taking longer on average. The strict stop-loss ordering is compatible with this crossing of distribution functions. It says that every upper-tail integrated risk decreases, not that each one-time tail probability does.
+
+The result holds for all finite irreducible chains and strictly positive quotas in the two exact models of \cite{HP}. The source's quota-count and excursion mechanisms are expressly credited, as are classical uniformization and renewal facts. Our extra ingredients are the exact conditional post-quota clock and the forward-difference-weighted exchangeability estimate. We do not address infinite-state chains, arbitrary holding-time distributions, nonuniform speed changes, or variance monotonicity. No claim of first priority or external peer review is made. The work has substantial AI assistance and independent internal mathematical reconstruction.
+
+\begin{thebibliography}{9}
+\bibitem{HP} M.~Holmes and Y.~Peres, Monotonicity of multiple-cover times under uniform speed-up, arXiv:2612.04666v1 (2 December 2026). \url{https://arxiv.org/html/2612.04666v1}.
+\bibitem{Jensen} A.~Jensen, Markoff chains as an aid in the study of Markoff processes, \emph{Skand. Aktuarietidskr.} \textbf{36} (1953), 87--91.
+\bibitem{WZ} P.~Winkler and D.~Zuckerman, Multiple cover time, \emph{Random Structures Algorithms} \textbf{9} (1996), 403--411.
+\end{thebibliography}
+\end{document}
+
