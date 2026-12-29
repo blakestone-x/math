@@ -1,0 +1,9 @@
+# The exact odd-dimensional critical Hölder magnitude endpoint is discontinuous
+
+**Status:** complete theorem within stated smooth normal-graph scope. Two independent mathematical cold reconstructions of the final proof passed. Not externally peer reviewed or Lean formalized; priority provisional. Substantial AI assistance, with the lacunary construction suggested by independent background research.
+
+The [earlier regularity theorem](https://github.com/blakestone-x/math/tree/82ea93adcc5567fb63a43b88603a2f08f86fa64b/Geometry/Meckes-Euclidean-Magnitude-Sharp-Regularity-Threshold-Smooth-Hypersurfaces-20261229) left one critical endpoint open. We close it: in odd ambient dimension n=2m+1≥3, smooth sphere perturbations can tend to zero in the exact Hölder norm C^{m,1/2} while magnitude increases by a fixed positive lower gap. At every individual scale the ripple is tiny, but a growing lacunary family of ripples enforces a normal-derivative constraint through coherent Fourier testing. For n≥5 the counterexamples are still strictly convex smooth boundaries.
+
+Together with the [earlier discontinuity examples](https://github.com/blakestone-x/math/tree/bb847b097a3b35fcf1b247685116738edb22b7e1/Geometry/Meckes-Euclidean-Magnitude-Convex-Flattening-and-Smooth-Near-Isometric-Spheres-20261229), the resulting threshold for uniform stability under smooth normal graph convergence is complete for ordinary Hölder regularity in ambient n≥3: continuity above n/2, failure on spheres below n/2, and at the critical exponent **continuity for even n, discontinuity for odd n**. The joint C^m and H^{m+1/2} smallness condition remains sufficient in odd dimensions. No individual hypersurface universal discontinuity claim, general negative-type novelty, or convex-body (as sets) counterexample.
+
+[Manuscript](manuscript.pdf) · [TeX](manuscript.tex) · [proof](proof.md) · [audit](audit.md).
