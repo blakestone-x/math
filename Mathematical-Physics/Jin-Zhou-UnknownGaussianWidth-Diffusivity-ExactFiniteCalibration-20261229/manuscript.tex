@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=.92in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Sharp finite-time Gaussian source identification and exact diffusivity calibration}
+\author{Blake Stone\\AI-assisted research manuscript}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the radial heat-source inverse problem of Jin and Zhou (2026), we allow the common Gaussian width to be unknown. At any fixed spatial point, arbitrary $2N+1$ distinct positive forced-temperature observations identify both the common width and the weighted squared-radius distribution among nonzero positive mixtures with at most $N$ distinct radii. This count is sharp for every prescribed sequence of observation times. Sufficiency follows by absorbing a wider Gaussian into the mixing measure of a narrower one and applying a positive moment-system certificate. Sharpness follows from the implicit function theorem, using an invertible confluent determinant to compensate for small changes in the width. We then allow diffusivity itself to be unknown. Its exact spatial calibration criterion is noncosphericity of the sensor set, while joint singleton recovery additionally requires affine spanning, giving a sharp spatial minimum of $d+2$. These are exact inverse-model statements, not numerical stability or physical sensor-performance assertions.
+\end{abstract}
+
+\section{Model and main theorem}
+Fix dimension $d\ge1$, sensor $b\in\mathbb R^d$, and unit known heat diffusivity. For an unknown width $\tau>0$, let
+\[
+ \rho_\tau(x)=(4\pi\tau)^{-d/2}e^{-|x|^2/(4\tau)}.
+\]
+Consider a nonzero finite positive mixing measure $\mu$, with weighted squared-distance pushforward $\nu=(|\,\cdot-b|^2)_\#\mu$. The zero-initial-data forced heat equation
+\[
+ \partial_tu-\Delta u=\rho_\tau*\mu,\qquad u(\cdot,0)=0
+\]
+gives at $b$ the exact temperatures
+\begin{equation}
+ u(b,t)=\int_{[0,\infty)}K_t(x;\tau)\,d\nu(x),\qquad
+ K_t(x;\tau)=\int_0^t(4\pi(\tau+s))^{-d/2}e^{-x/[4(\tau+s)]}\,ds.
+ \label{eq:obs}
+\end{equation}
+This follows from Gaussian convolution and Duhamel, and is finite because $\tau>0$ and $\mu$ is finite. All Gaussian translates in one source configuration share the same width. Competing configurations may have different widths.
+
+\begin{theorem}\label{th:main}
+Let $N\ge1$. Among pairs $(\tau,\nu)$ with $\tau>0$ and nonzero finite nonnegative $\nu$ supported on at most $N$ distinct nodes, any $2N+1$ distinct positive observations in \eqref{eq:obs} uniquely determine the pair.
+
+The count is sharp for every given sequence of $2N$ distinct positive times: two different widths with nonnegative measures having precisely $N$ distinct strictly positive nodes and strictly positive masses can produce identical observations. Smaller time sets inherit ambiguity by adding observations to reach $2N$ before making the construction.
+\end{theorem}
+
+The nonzero-source requirement is necessary, as the width of a zero mixing measure is undetermined. The theorem concerns the distance distribution at one sensor, not full location recovery from one sensor or a model with separately varying widths for individual source atoms.
+
+\section{A known-width positive moment lemma}
+For completeness we include the known-width ingredient, which uses classical Chebyshev moment systems and total positivity \cite{karlin,karlinstudden}. Given fixed $\tau$ and times $0=t_0<t_1<\cdots<t_m$, write
+\[
+ g_i(x;\tau)=K_{t_i}(x;\tau)-K_{t_{i-1}}(x;\tau)
+            =\int_{t_{i-1}}^{t_i} a(s)e^{\lambda(s)x}\,ds,
+ \quad
+ a(s)=(4\pi(\tau+s))^{-d/2},\quad
+ \lambda(s)=-\frac{1}{4(\tau+s)} .
+\]
+The increments of the temperatures give the integrals of these functions against $\nu$. Here $a>0$ and $\lambda$ is strictly increasing.
+
+\begin{lemma}\label{lem:tp}
+For any ordered $k$ rows of the increment system, any distinct ordered real nodes with prescribed positive multiplicities summing to $k$, the $k$-by-$k$ evaluation determinant with value and successive derivative columns at each node is strictly positive.
+\end{lemma}
+\begin{proof}
+For distinct ordered exponents $\lambda_1<\cdots<\lambda_k$, the functions $e^{\lambda_i x}$ form an extended Chebyshev system on the real line. Indeed, multiply a nonzero combination by $e^{-\lambda_1x}$, differentiate, and induct using Rolle's theorem with multiplicities; at most $k-1$ zeros can occur, counting multiplicities. Thus all the indicated exponential determinants are nonzero. For distinct ordered nodes the sign is positive: move all nodes near one point while preserving order, and the leading Taylor determinant is the positive Vandermonde in exponents times the positive Vandermonde in nodes and positive factors. The ordered-node region is connected and the determinant has no zero there, so its sign cannot change. For repeated nodes divide the distinct-node determinant by the positive intracluster Vandermonde factors and take the limit as nodes coalesce, giving the confluent determinant up to positive factorial factors. This limit is nonnegative and is nonzero by the extended zero-count property, hence positive.
+
+Finally use multilinearity of the determinant in its rows to integrate the exponential determinant over the product of the ordered disjoint time intervals defining the selected increment rows. On that product interior the exponents are strictly increasing and the weights are positive. The integrand is strictly positive and integrable, proving the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:known}
+For known $\tau$, any $2N+1$ distinct positive forced-temperature observations identify every finite nonnegative measure on at most $N$ nodes among all finite nonnegative competitors.
+\end{lemma}
+\begin{proof}
+If the reference measure is zero, positivity of the first increment function yields the conclusion. Otherwise let its distinct support nodes be $z_1<\cdots<z_n$, $1\le n\le N$. Use the first $2n+1$ increments and define
+\[
+ G(x)=\det[g(z_1),g'(z_1),\ldots,g(z_n),g'(z_n),g(x)],
+ \quad
+ g(x)=(g_i(x;\tau))_{i=1}^{2n+1}.
+\]
+This is a bounded real linear combination of the increment functions on $[0,\infty)$. It is zero at the support nodes and strictly positive elsewhere on the half-line: moving the last column into its increasing-node position exchanges two columns per crossed double node, preserving sign, and Lemma~\ref{lem:tp} applies. A nonnegative competitor with equal observations has zero integral against $G$, so is supported on the same nodes. The first $n$ increments evaluated there have invertible matrix by Lemma~\ref{lem:tp}, giving equality of masses. This proves the lemma.
+\end{proof}
+
+\section{Proof of the unknown-width theorem}
+Suppose two candidate pairs yield the same $2N+1$ observations. Realize their respective distance measures by finite positive atomic measures $\mu_1,\mu_2$ on a ray from the sensor; any given squared-distance distribution has such a realization. Equivalently the following reasoning works with any finite positive measures with those distance pushforwards.
+
+If $\tau_1<\tau_2$, put $\delta=\tau_2-\tau_1>0$. The Gaussian semigroup identity gives the exact equality of source forcings
+\begin{equation}
+ \rho_{\tau_2}*\mu_2=\rho_{\tau_1}*(\rho_\delta*\mu_2).
+ \label{eq:blur}
+\end{equation}
+The measure $\mu'_2=\rho_\delta*\mu_2$ is finite, nonzero and absolutely continuous with a positive smooth bounded density. Thus its squared-distance pushforward at $b$ is non-atomic, since every level set of squared distance is a Lebesgue-null sphere or singleton, also in dimension one. By \eqref{eq:blur}, the original equal-observation problem now compares two sources of the \emph{same} known width $\tau_1$: a nonzero atomic distance measure on at most $N$ nodes and the non-atomic distance measure of $\mu'_2$. Lemma~\ref{lem:known} forces equality, which is impossible. The opposite strict ordering of widths is ruled out in the same way. Hence widths coincide, and Lemma~\ref{lem:known} identifies their distance measures.
+
+For sharpness, fix any $2N$ distinct positive times, and choose an interior parameter point $\tau_0>0$, $q_j>0$, $0<x_1<\cdots<x_N$. Define the vector of temperature increments
+\[
+ F_i(\tau,q,x)=\sum_{j=1}^N q_j\,g_i(x_j;\tau),
+ \qquad i=1,\ldots,2N.
+\]
+The map is continuously differentiable on the open region of these parameters; differentiation under the finite time integrals is justified locally by smoothness and $\tau$ bounded away from zero. Its Jacobian with respect to $(q_1,x_1,\ldots,q_N,x_N)$ has value columns $(g_i(x_j;\tau))_i$ and derivative columns $(q_j\partial_xg_i(x_j;\tau))_i$. At $\tau_0$ its determinant is the strictly positive confluent determinant from Lemma~\ref{lem:tp} multiplied by $\prod_j q_j>0$. Therefore the implicit function theorem applied to
+\[
+ F(\tau,q,x)=F(\tau_0,q^{(0)},x^{(0)})
+\]
+gives differentiable weights and nodes depending on $\tau$ in a neighbourhood of $\tau_0$ and satisfying exactly the same $2N$ increment equations. Strict positivity of weights and strictly ordered positive nodes persist locally. Choose any other width in that neighbourhood: it and the adjusted $N$-atom measure yield identical forced-temperature values at all given times. Each measure can be realized in every dimension by placing mass $q_j$ at $b+\sqrt{x_j}\,e_1$. This proves sharpness and completes the proof.
+
+
+\section{Unknown diffusivity: exact spatial calibration}
+We now consider a separate extension in which the homogeneous diffusivity $\kappa>0$ is also unknown. The forcing is still $\rho_\tau*\mu$ with one common unknown width $\tau>0$. Assume $\mu=\sum_{i=1}^n q_i\delta_{a_i}$ has $1\le n\le N$ distinct positions and positive masses, and that competing mixtures satisfy the same bound. The heat equation is now
+\[
+ \partial_tu-\kappa\Delta u=\rho_\tau*\mu,\qquad u(\cdot,0)=0.
+\]
+At each sensor $b_j$ take arbitrary $2N+1$ distinct positive time samples (the times may depend on the sensor).
+
+\begin{theorem}\label{th:cal}
+The sampled data at each individual sensor determine the normalized width $\theta=\tau/\kappa$ and normalized weighted squared-distance distribution
+\begin{equation}
+ \nu_j=\kappa^{-d/2}\sum_i q_i\delta_{|a_i-b_j|^2/\kappa}.
+ \label{eq:norm}
+\end{equation}
+Moreover:
+\begin{enumerate}
+ \item The diffusivity $\kappa$, and thus $\tau$ and the physical weighted distance distributions at all sensors, are uniquely determined whenever the sensor set is not contained in a sphere. This condition is necessary for universal diffusivity calibration, even for singleton sources and all-time observations. In particular, three distinct collinear sensors suffice and two sensors never suffice universally.
+ \item Joint recovery of a singleton source's location, mass, width and diffusivity is possible for every singleton if and only if the sensor set affinely spans $\mathbb R^d$ and is not contained in a sphere. The sharp minimum number of spatial sensors is $d+2$.
+ \item For mixtures of at most $N$ positions, all positions and masses, width and diffusivity are identifiable using $\max(d+2,dN+1)$ sensors in affine general position not all contained in a sphere, when $d\ge2$; three distinct sensors suffice when $d=1$. These are sufficient counts, not asserted jointly optimal spatial counts for multiple sources.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The exact temperature formula is
+\[
+ u(b_j,t)=\sum_iq_i\int_0^t[4\pi(\tau+\kappa s)]^{-d/2}
+                 e^{-|a_i-b_j|^2/[4(\tau+\kappa s)]}\,ds.
+\]
+Factor $\tau+\kappa s=\kappa(\theta+s)$; the integration variable $s$ remains physical time, so no extra time-rescaling factor appears. This gives exactly the unit-diffusivity formula \eqref{eq:obs} with normalized width $\theta$ and measure \eqref{eq:norm}. Since each has at most $N$ distinct radii, Theorem~\ref{th:main} identifies both normalized quantities at each sensor.
+
+Write $Q=\sum_iq_i>0$, $\bar a=\sum_i q_i a_i/Q$ and $S=\sum_iq_i|a_i|^2/Q$. The normalized total mass $\bar Q=\kappa^{-d/2}Q$ and normalized second-radius moment means $r_j=(\int x\,d\nu_j)/\bar Q$ are determined. Expanding squared distances gives
+\begin{equation}
+ r_j=\frac{|b_j|^2-2b_j\cdot\bar a+S}{\kappa}.
+ \label{eq:mom}
+\end{equation}
+Let $B$ have rows $(1,b_j^\top)$, let $v$ be the vector with entries $|b_j|^2$, and $r$ the vector of $r_j$. Equation \eqref{eq:mom} has form $r=Bz+v/\kappa$ for $z=(S/\kappa,-2\bar a/\kappa)$. If $v\notin\operatorname{col}B$, take any $w$ orthogonal to $\operatorname{col}B$ with $w^\top v\ne0$ to recover
+\[
+ \frac{1}{\kappa}=\frac{w^\top r}{w^\top v}.
+\]
+Membership of $v$ in $\operatorname{col}B$ is equivalent to an identity $|b_j|^2=u+v_0\cdot b_j$ for some $u,v_0$. Completing the square, it means exactly that the sensors lie on a sphere. In the degenerate radius-zero case there is only one distinct sensor, which also lies on a sphere of positive radius. Thus the criterion is precisely noncosphericity, without a spanning assumption. Three distinct collinear sensors satisfy it because the squared norm on their line is a strict quadratic function of the line coordinate and cannot equal an affine function at three distinct points. Once $\kappa$ is known, $\tau=\kappa\theta$, $Q=\kappa^{d/2}\bar Q$, and multiplying the atoms' squared radii and masses in \eqref{eq:norm} by $\kappa$ and $\kappa^{d/2}$, respectively, recovers the physical distance distributions after taking square roots.
+
+To prove necessity, suppose the sensors lie on a sphere of center $c$ and radius $R>0$. Take a singleton at $a\ne c$ with $|a-c|\ne R$, and its sphere inversion
+\[
+ a'=c+\frac{R^2}{|a-c|^2}(a-c),\qquad
+ s=\frac{R}{|a-c|}\ne1 .
+\]
+For every sensor $b_j$ on that sphere, direct expansion gives
+\[
+ |a'-b_j|^2=s^2|a-b_j|^2.
+\]
+Choose the parameters $\kappa,\tau,q>0$ at $a$, and parameters $\kappa'=s^2\kappa$, $\tau'=s^2\tau$, $q'=s^d q$ at $a'$. The normalized widths, distance nodes and masses in \eqref{eq:norm} agree at every sensor. Therefore all temperatures agree for all times. The diffusivities differ, proving necessity. One or two distinct sensors always lie on a sphere of positive radius, giving the asserted sharp minimum for diffusivity calibration alone.
+
+For joint singleton identification, if the sensors fail to affinely span $\mathbb R^d$, they lie in an affine hyperplane. Reflecting a location across that hyperplane while leaving parameters and mass unchanged yields two locations with identical observations. Hence spanning and noncosphericity are both necessary. When both hold, calibration recovers all weighted physical distances, and singleton trilateration follows by subtracting squared-distance equations at a reference sensor: the resulting linear system spans $\mathbb R^d$ and identifies the location. The two geometric conditions together are equivalent to rank $d+2$ of rows $(1,b_j^\top,|b_j|^2)$. Therefore at least $d+2$ sensors are necessary; such a configuration exists, e.g. $0,e_1,\ldots,e_d,2e_1$. This also proves necessity for every design with at most $d+1$ sensors, whether dependent or independent: those failing to span have reflection ambiguity, while an affinely spanning set of only $d+1$ points is necessarily cospherical.
+
+Finally, once the physical weighted distance distributions are known at all sensors, apply Jin--Zhou \cite{jinzhou}, Theorems 2.1 and 2.2. In $d\ge2$ any $dN+1$ sensors in affine general position determine every original finite positive mixture with at most $N$ locations from those distributions. In dimension one any two distinct sensors suffice. Thus the proposed spatial set is sufficient to calibrate and then reconstruct. Such noncospherical affine-general-position configurations exist generically, since the excluded degeneracies are proper algebraic sets. This completes the proof.
+\end{proof}
+
+The squared-distance linearization and sphere inversion are classical distance geometry \cite{distance}; in particular, Annibale and Rabenstein \cite{annibale} use related scaled-range equations for source localization with unknown sound speed. Forti, Gao, Battistelli and Chisci \cite{forti} study identifiability and rank tests for unknown sources in spatially distributed advection--diffusion--reaction systems. These are adjacent precedents in different observation models. The source-specific inverse calibration criterion follows by combining classical distance geometry with the normalized Gaussian finite-time theorem; we make no novelty claim for the scaled-distance equations or inversion ambiguity in themselves. The distinction between diffusivity calibration alone and joint location recovery is essential: three collinear sensors recover $\kappa$ even in high dimension, whereas affine spanning is indispensable for locations. No jointly sharp space-time sample count is claimed for multiple sources.
+
+\section{Scope and precedent}
+The underlying known-profile problem is Jin--Zhou \cite{jinzhou}. Classical unknown Gaussian-variance deconvolution has substantial prior work, notably Matias \cite{matias}; the Gaussian convolution identity and the implicit function theorem are likewise classical. The contribution here is the exact finite \emph{forced-temperature} threshold for arbitrary positive time choices and the mechanism connecting it to the known-width positive moment theorem. No first claim is made for continuous Gaussian variance identifiability, general mixture identifiability, or Chebyshev moment-space theory.
+
+Only a common positive width, homogeneous scalar diffusivity, nonzero positive sparse distance distributions, and exact noiseless observations are treated. The first theorem fixes diffusivity; the calibration theorem permits it to vary between competing configurations. When noncompact arbitrary competing measures are allowed, Gaussian convolution can be transferred between profile and mixing measure, as \eqref{eq:blur} illustrates. Multiple different widths within one source, spatially varying or anisotropic diffusivity, noisy recovery and physical validation require separate analysis. Mathematical checks are internal; external review and priority assessment remain open.
+\begin{thebibliography}{9}
+\bibitem{jinzhou} B. Jin and Z. Zhou, \emph{On the Unique Identification of Finitely Many Radial Heat Sources}, arXiv:2611.30686v1 (2026), \url{https://arxiv.org/abs/2611.30686}.
+\bibitem{karlin} S. Karlin, \emph{Total Positivity}, Vol. I, Stanford University Press, 1968.
+\bibitem{karlinstudden} S. Karlin and W. J. Studden, \emph{Tchebycheff Systems: With Applications in Analysis and Statistics}, Interscience, 1966.
+\bibitem{matias} C. Matias, \emph{Semiparametric deconvolution with unknown noise variance}, ESAIM: Probability and Statistics 6 (2002), \url{https://doi.org/10.1051/ps:2002015}.
+\bibitem{distance} L. Liberti, C. Lavor, N. Maculan and A. Mucherino, \emph{Euclidean distance geometry and applications}, SIAM Rev. 56 (2014), 3--69.
+\bibitem{annibale} P. Annibale and R. Rabenstein, \emph{Sound Speed Estimation From Time of Arrivals: Derivation and Comparison with TDOA-based Estimation}, Proc. 20th European Signal Processing Conference (EUSIPCO 2012), 1014--1018, \url{https://new.eurasip.org/Proceedings/Eusipco/Eusipco2012/Conference/papers/1569578419.pdf}.
+\bibitem{forti} N. Forti, L. Gao, G. Battistelli and L. Chisci, \emph{Unknown source in spatially distributed systems: Identifiability analysis and estimation}, Automatica 136 (2022), 110025, \url{https://doi.org/10.1016/j.automatica.2021.110025}.
+\end{thebibliography}
+\end{document}
+

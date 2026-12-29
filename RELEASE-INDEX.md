@@ -131,6 +131,11 @@
 
 **[Radial inverse diffusion: exact spectral-gap identifiability boundary](Mathematical-Physics/Jin-Zhou-RadialInverseDiffusion-FourierGap-20261229/README.md)** · Any nonzero known radial finite signed profile (including zero mass) identifies compactly supported source distance measures from one open time interval; all finite sources iff radial Fourier zero set has empty interior. Any strictly increasing radial symbol with positive-time integrable multiplier; forced observations require existence. Two cold audits; classical spherical means credited.
 
+
+**[Sharp unknown-width Gaussian inverse heat samples and exact diffusivity calibration](Mathematical-Physics/Jin-Zhou-UnknownGaussianWidth-Diffusivity-ExactFiniteCalibration-20261229/README.md)** · Unknown width sharp 2N+1 any times; unknown diffusivity exact noncospherical criterion, d+2 sharp for joint singleton calibration, sphere inversion obstruction. Dual cold each; classical geometry/deconvolution credited. Not hardware validation.
+
+**[Exact Fourier criterion for scalar-labelled mean-field log-Sobolev separation](Probability/Delgadino-Gvalani-Rosenzweig-RepulsiveMeanField-FourierGap-20261229/README.md)** · Exact all-d strict separation iff all shortest Fourier coefficients positive, c_d min(g,1)≤gap≤4π²g uniformly in higher harmonics. Dual cold; source mean-field limits and circle remainder credited.
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
