@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,microtype}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{remark}{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pcal}{\mathcal P}
+\title{Computability of tree, surface, and hidden entropies of finite-state tree shifts}
+\author{Blake Stone\\Independent research}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every nonempty tree shift presented by a finite unrestricted-root automaton on the regular rooted $d$-ary tree ($d\ge2$), all three volume-normalized entropies of full patterns, level patterns, and maximal level fibers are uniformly computable. This includes arbitrary shifts of finite type, with directional and sibling constraints and arbitrary finite memory, and sofic tree shifts given by finite presentations. The algorithm counts original visible labels, not runs or higher-block symbols. A deterministic subset recognizer gives polynomial recurrences for full and level patterns and a two-sided max-product recurrence for maximal fibers. Eventually periodic supports and summable logarithmic errors reduce computation to a bounded orbit of a rational piecewise-linear nonexpansive map. The classical periodic-asymptotic theorem gives a terminating rational certificate search. No polynomial running-time bound is claimed.
+\end{abstract}
+
+\section{Statement and scope}
+Let $\Sigma=\{1,\ldots,d\}$, $\Delta_n=\bigcup_{i=0}^n\Sigma^i$, and $L_n=\Sigma^n$. The alphabet $A$ is finite and nonempty. For a nonempty tree shift $X\subset A^{\Sigma^*}$, write
+\[
+ F_n=|X_{\Delta_n}|,\quad S_n=|X_{L_n}|,\quad
+ H_n=\max_{u\in X_{L_n}}|\{v\in X_{\Delta_n}:v|_{L_n}=u\}|.
+\]
+Our entropies are the limits of $\log F_n$, $\log S_n$, and $\log H_n$ divided by $|\Delta_n|=(d^{n+1}-1)/(d-1)$, respectively; denote them $h_F,h_S,h_H$. These are the tree, surface, and hidden entropies in \cite{BLSW}; they are not the alternative log-log growth normalization sometimes used for tree shifts. The existence of tree entropy is classical \cite{PS1,PS2}; the recent paper \cite{BLSW} defines and analyzes the other two. Its Remark 2.19 explicitly asks for effective computation from a homogeneous Markov transition matrix. An independent earlier result in this research program \cite{Kelvin} already supplies explicit finite-depth brackets and an additive FPTAS for that homogeneous model with no zero rows or columns. Our purpose is the much broader finite-state setting; no FPTAS or unrestricted projected one-dimensional entropy theorem is claimed.
+
+A finite-state presentation consists of a finite state set $Q$ and allowed transitions $(q,a,q_1,\ldots,q_d)$, with $q,q_i\in Q$ and $a\in A$. An infinite run assigns one state at every vertex and obeys all transitions with the visible label at that vertex. Every state is admissible at the root. The presented shift comprises the visible trees admitting such runs.
+
+\begin{theorem}\label{main}
+Given a finite-state presentation on the regular rooted $d$-ary tree, $d\ge2$, nonemptiness is decidable. If the shift is nonempty, each of $h_F,h_S,h_H$ is uniformly computable: for any positive rational $\varepsilon$ there is a terminating algorithm returning a rational interval of width less than $\varepsilon$ containing the entropy. This applies in particular to every shift of finite type and to sofic tree shifts supplied as finite-state presentations.
+\end{theorem}
+
+\section{Visible-pattern counting}
+Delete states that have no allowed transition with all children among the currently remaining states. Repeat to stabilization. Every state in an infinite run survives this process. Conversely a surviving state starts an infinite run, by recursively choosing an allowed tuple whose children survive. Thus nonemptiness is decided by whether the remaining set is empty. Henceforth restrict to this nonempty viable state set and its transitions.
+
+Finite-type shifts are covered without changing visible labels. Choose $r\ge1$ at least the largest depth of a forbidden pattern. States are candidate label blocks of depths $0,\ldots,r-1$. Compatible root and child states agree on overlaps, and the resulting depth-$r$ block violates no forbidden configuration rooted there. The emitted label is the root label of the root state. Runs and original labelled trees then correspond through overlap consistency and the local test. Finite forbidden patterns of arbitrary shapes are covered by the same encompassing block. A sliding-block factor is represented by including its finite memory in the states and using its original output labels. This is the standard finite tree-automaton representation \cite{AB}; the counts below always refer to the output alphabet, not the state alphabet.
+
+Let $\Pcal$ consist of all nonempty subsets of $Q$ and put $J=|\Pcal|$. Define
+\[
+ D_a(U_1,\ldots,U_d)
+ =\{q:\ (q,a,q_1,\ldots,q_d)\text{ is allowed for some }q_i\in U_i\}
+\]
+and $D_*(U_1,\ldots,U_d)=\bigcup_{a\in A}D_a(U_1,\ldots,U_d)$. These outputs may be empty. A leaf with prescribed label $a$ has possible state set $B(a)$ consisting of states admitting an allowed tuple with label $a$. Viability ensures that any such tuple extends infinitely.
+
+For a full finite original pattern $v$ on $\Delta_n$, let $P(v)$ be the exact set of root states of infinite extensions of $v$. If $v$ has root label $a$ and child patterns $v_i$, then $P(v)=D_a(P(v_1),\ldots,P(v_d))$. Both directions follow from the independence of the subtrees after fixing a transition. This determinizes the root-state information, so no multiplicity of runs enters the counts.
+
+\subsection{Full and surface patterns}
+Let $c^F_n(U)$ count full original patterns with $P(v)=U\ne\varnothing$. The exact recurrence is
+\begin{align}
+ c^F_0(U)&=|\{a:B(a)=U\}|,\\
+ c^F_{n+1}(U)&=
+ \sum_{\substack{(a,U_1,\ldots,U_d)\\D_a(U_1,\ldots,U_d)=U}}
+       \prod_{i=1}^d c^F_n(U_i). \label{full}
+\end{align}
+Every summand describes disjoint original choices, including the root label and uniquely categorized child patterns, and $F_n=\sum_U c^F_n(U)$.
+
+For a fixed leaf word $u\in A^{L_n}$, let $R(u)$ be the set of root states realized by some infinite extension whose depth-$n$ labels equal $u$. The internal labels are now existentially quantified, so
+\[
+ R(u)=D_*(R(u_1),\ldots,R(u_d))
+\]
+at height $n+1$, with the same leaf initialization. Thus the count $c^S_n(U)$ of leaf words having exact set $R(u)=U$ obeys the analogue of \eqref{full}, replacing $D_a$ by $D_*$ and dropping the sum over root labels. This enumerates original leaf words uniquely. In particular $S_n=\sum_U c^S_n(U)$.
+
+\subsection{Maximal fibers}
+For each leaf word $u$ let $c_n(U;u)$ count original full patterns $v$ extending $u$ with $P(v)=U$. Inadmissible leaf words have all counts zero. For each fixed $u$, these counters satisfy the full recurrence with its corresponding child words $u_i$. Put
+\[
+ c^H_n(U)=\max_{u\in A^{L_n}}c_n(U;u).
+\]
+These are finite integers, computable at each finite depth by enumeration. We do not interchange a maximum and a sum. Instead define
+\[
+ M_n(U)=\max_{\substack{(a,U_1,\ldots,U_d)\\ D_a(U_1,\ldots,U_d)=U}}
+           \prod_i c^H_n(U_i),
+\]
+with empty maximum zero. Writing $C=\max(1,|A|J^d)$, we have
+\begin{equation}\label{hidden}
+ M_n(U)\ \le\ c^H_{n+1}(U)\ \le\ C M_n(U).
+\end{equation}
+The lower bound follows by picking an optimizing tuple and independently selecting one leaf word in each child block maximizing the indicated child count; one summand then equals the product. The upper bound holds because each summand is bounded by its product of child maxima and hence by $M_n(U)$, and there are at most $C$ summands. There is no need for simultaneously maximizing distinct summands. Finally, $\max_U c^H_n(U)\le H_n\le J\max_U c^H_n(U)$. Corresponding inequalities also hold for $F_n$ and $S_n$.
+
+\section{Moving support and tropical approximation}
+Use any one of the three vectors $c_n$. Equations \eqref{full}, its surface version, and \eqref{hidden} show that the parent counter lies between the maximum product of all its permitted child tuples and $C$ times that maximum. The Boolean support $I_n=\{U:c_n(U)>0\}$ consequently obeys an exact autonomous finite rule: $U\in I_{n+1}$ if and only if some permitted tuple for $U$ has every child in $I_n$. This support is always nonempty for a nonempty shift and becomes periodic after a computably identifiable index $n_0$, say with period $p$.
+
+For $U\in I_n$, set $x_n(U)=d^{-n}\log c_n(U)$. Every coordinate lies between $0$ and $d\log|A|/(d-1)$, because there are at most $|A|^{|\Delta_n|}$ patterns. Define the map
+\[
+ (T_n x)(U)=
+ \max_{\substack{\text{permitted tuples for }U\\ U_i\in I_n}}
+             \frac1d\sum_{i=1}^d x(U_i)
+       \qquad (U\in I_{n+1}).
+\]
+Every displayed maximum is nonempty. Each $T_n$ is rational piecewise-linear, nonexpansive in the sup norm (even if its domain and range have different dimensions), preserves constant vectors and is coordinatewise monotone. It maps any cube with constant lower and upper bounds into the corresponding cube, and $\max T_n x\le\max x$. From the max-product bounds,
+\begin{equation}\label{error}
+ \|x_{n+1}-T_nx_n\|_\infty\le d^{-n-1}\log C.
+\end{equation}
+After $n_0$, the maps repeat with period $p$ because the supports and tuple rules repeat.
+
+Choose $n\ge n_0$ and put $G=T_{n+p-1}\circ\cdots\circ T_n$. This acts on the single finite-dimensional space $\R^{I_n}$, is rational piecewise-linear and sup-norm nonexpansive, and preserves a closed cube $[0,B]^{I_n}$ for any integer $B>d\log|A|/(d-1)$. Applying nonexpansiveness to the accumulated errors in \eqref{error} gives, for every $k\ge0$,
+\begin{equation}\label{bound}
+ \|x_{n+kp}-G^kx_n\|_\infty
+ \le \sum_{j=n}^{n+kp-1}d^{-j-1}\log C
+ \le \eta_n:=\frac{d^{-n}\log C}{d-1}.
+\end{equation}
+In particular the approximation is uniform in the number of later depth periods.
+
+\section{A terminating rational certificate}
+We use the following consequence of the classical periodic-asymptotic theorem for nonexpansive operators in finite-dimensional polyhedral norms, recorded by Nussbaum \cite[pp.~345--346]{Nuss} and discussed, with sharper period bounds, by Lemmens and Scheutzow \cite{LS}. For a continuous sup-norm nonexpansive map of a closed bounded invariant cube, every orbit approaches a periodic orbit: some $b\ge1$ and $v$ satisfy $G^{jb}z\to v$ and $G^bv=v$. The existence, not a quantitative period bound or rate, is all we need.
+
+\begin{lemma}[Effective limiting maximum]\label{effective}
+Let $G$ be rational piecewise-linear and sup-norm nonexpansive on a rational cube, mapping the cube into itself, with $\max Gx\le\max x$. For every rational point $z$ of that cube, the limiting maximum $\lim_k\max G^kz$ is uniformly computable from $G,z$.
+\end{lemma}
+\begin{proof}
+The limiting maximum exists by monotonicity and boundedness. For fixed $b$, the solution set of $G^by=y$ within the cube is a finite union of rational polyhedra, obtained by choosing affine pieces with their weak rational inequalities and imposing the fixed-point equations. Rational points are dense in each nonempty component, also in lower-dimensional rational faces. Given rational $\delta>0$, the periodic-asymptotic theorem and this density show that some rational $y$ and integers $b\ge1,k\ge0$ satisfy
+\[
+ G^by=y,\qquad \|G^kz-y\|_\infty<\delta.
+\]
+Dovetail the enumeration of all such triples, testing the equations and inequalities exactly with rational arithmetic. This search terminates. For a triple found, all later iterates are within $\delta$ of the periodic orbit of $y$ by nonexpansiveness. Its maximal coordinate is constant throughout that periodic orbit since it cannot increase. Thus the limiting maximum lies within $\delta$ of $\max y$. This is a directly checkable rational certificate.
+\end{proof}
+
+\section{Completion of the entropy computation}
+For completeness, the three limits exist directly. Splitting a depth-$n+1$ pattern into $d$ child patterns gives $F_{n+1}\le |A|F_n^d$ and $S_{n+1}\le S_n^d$. Splitting a fixed leaf word and counting its possible full completions, with at most $|A|$ root labels, gives $H_{n+1}\le|A|H_n^d$. For any positive sequence $Z_n$ with $Z_{n+1}\le a Z_n^d$ and $a\ge1$, the sequence
+\[
+ d^{-n}\log Z_n + d^{-n}\frac{\log a}{d-1}
+\]
+is nonincreasing and bounded below. Consequently $d^{-n}\log Z_n$ converges. The factor $J$ in the comparison to the maximum counter is constant, so the limit $\lambda$ of $\max x_n$ equals the corresponding limit for $d^{-n}\log F_n$, $d^{-n}\log S_n$, or $d^{-n}\log H_n$. The desired volume-normalized entropy is $h=(d-1)\lambda/d$.
+
+For any requested accuracy, choose $n\ge n_0$ so that $\eta_n$ is sufficiently small. All counters are finite computable integers at that depth; choose rational $z$ with $\|z-x_n\|_\infty<\delta$ in the invariant cube. Equation \eqref{bound} and nonexpansiveness imply that the limit $\lambda$ differs from $\lim_k\max G^kz$ by at most $\eta_n+\delta$. Apply Lemma \ref{effective} to find the periodic rational certificate $y$. Then
+\[
+ |h-\tfrac{d-1}{d}\max y|
+     \le \tfrac{d-1}{d}(\eta_n+2\delta).
+\]
+Pick $n,\delta$ so that a rational upper bound on twice this last radius is smaller than the requested $\varepsilon$. Logarithms can be approximated with explicit rational intervals, including an upward bound on $\eta_n$. The resulting rational interval is computed and checked using a finite integer and rational search. This proves Theorem \ref{main} separately for each counter, even when their support periods differ.
+
+\begin{remark}
+The number of possible subsets and the search for a periodic rational point can be very large. This theorem establishes uniform computability, not polynomial complexity in either the presentation size or the precision. It also does not assert that the finite-depth normalized counters alone have a uniform explicit convergence rate in this broad class. The earlier homogeneous FPTAS \cite{Kelvin} remains sharper there.
+\end{remark}
+
+\section*{Prior work and verification scope}
+The entropy definitions and the homogeneous question come from \cite{BLSW}; earlier conventional tree-entropy results include \cite{PS1,PS2}. Ban--Chang \cite{BC} study nonlinear recurrences under related entropy normalizations; neither the recurrence idea nor tree automata are new. Ban--Lai--Tsai \cite{BLT}, Theorems 1--3, establish restricted strip entropy approximation (with ray primitivity and a comparability hypothesis), with explicit rates for primitive homogeneous matrices. Our finite-state method uses a different approximation mechanism and covers all three original-label entropies without these assumptions. The periodic dynamics used in Lemma \ref{effective} is credited to the classical nonexpansive-map literature. This result should be understood as a new combined application and extension in the specified finite-state setting, not as a discovery of those prior methods.
+
+The manuscript was developed with AI assistance and underwent two independent internal mathematical reviews. It is not externally peer reviewed; the priority search is provisional. No formal proof assistant verification is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{BLSW} J.-C. Ban, G.-Y. Lai, W.-X. Su and Y.-L. Wu, Projected Dynamics of Tree Shifts: Mixing, Soficity and Entropy, \href{https://arxiv.org/abs/2612.44470}{arXiv:2612.44470v1}, December 28, 2026, Remark 2.19 and Theorems 2.11--2.13.
+\bibitem{Kelvin} Earlier independent research-program manuscript, Certified approximation of tree, surface, and hidden entropies for homogeneous Markov tree shifts, December 29, 2026, \href{https://github.com/blakestone-x/math/tree/16cffb7c0ed6941eab2b055e6d65aee1472cfaa0/Dynamical-Systems/Kelvin-Markov-Tree-Shift-Three-Entropy-FPTAS-20261229}{immutable repository copy}.
+\bibitem{PS1} K. Petersen and I. Salama, Tree shift topological entropy, Theor. Comput. Sci. (2018), \href{https://arxiv.org/abs/1712.02251}{arXiv:1712.02251}.
+\bibitem{PS2} K. Petersen and I. Salama, Entropy on regular trees, Discrete Contin. Dyn. Syst. (2020), \href{https://doi.org/10.3934/dcds.2020186}{doi:10.3934/dcds.2020186}.
+\bibitem{AB} N. Aubrun and M.-P. B\'eal, Tree-shifts of finite type, Theor. Comput. Sci. 459 (2012).
+\bibitem{BC} J.-C. Ban and C.-H. Chang, Tree-shifts: the entropy of tree-shifts of finite type, \href{https://arxiv.org/abs/1509.08325}{arXiv:1509.08325}; Characterization for entropy of shifts of finite type on Cayley trees, \href{https://arxiv.org/abs/1705.03138}{arXiv:1705.03138}.
+\bibitem{BLT} J.-C. Ban, G.-Y. Lai and C.-Y. Tsai, The strip entropy approximation of Markov tree-shifts on Markov-Cayley trees, Monatsh. Math. 207 (2025), 497--519, \href{https://doi.org/10.1007/s00605-025-02102-0}{doi:10.1007/s00605-025-02102-0}.
+\bibitem{Nuss} R. D. Nussbaum, Estimates of the periods of periodic points for nonexpansive operators, Israel J. Math. 76 (1991), 345--380, \href{https://sites.math.rutgers.edu/~nussbaum/Pubs/nuss1991.pdf}{author PDF}.
+\bibitem{LS} B. Lemmens and M. Scheutzow, On the dynamics of sup-norm non-expansive maps, Ergodic Theory Dynam. Systems 25 (2005), 861--871, \href{https://doi.org/10.1017/S0143385704000665}{doi:10.1017/S0143385704000665}.
+\end{thebibliography}
+\end{document}
