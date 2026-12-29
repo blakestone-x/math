@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\cyc}{cyc}
+\newcommand{\Z}{\mathbb Z}
+\title{Deterministic circular sorting lower bounds for every order}
+\author{Blake Stone\\Independent mathematical research}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Bastide, Bishnoi, Groenland, Gijswijt and Joshi ask for explicit circular permutations on every order \(n\) whose transposition sorting distance is \(n-O(\log n)\).
+We give a deterministic construction matching the earlier nonconstructive bound \(n-e(\log n+1)\).
+A conditional cycle-count generating function permits an exact greedy construction with \(O(n^2)\) arithmetic operations on integers of polynomial bit length.
+The construction does not resolve the conjectured exact maximum sorting distance for composite orders.
+\end{abstract}
+
+\section{Statement and context}
+Let \(c(x)=x+1\) on \(\Z_n\). The minimum number of transpositions required to sort a circular permutation represented by \(\pi\in S_{\Z_n}\) is
+\[
+ t([\pi])=n-\max_{k\in\Z_n}\cyc(\pi\circ c^k),
+\]
+where \(\cyc\) counts all cycles, including fixed points.
+Adin, Alon and Roichman \cite{aar} obtain a general lower bound \(t(n)\ge n-e(\log n+1)\) by probabilistic methods. Bastide et al.\ \cite{bbggj}, Section~7, ask for explicit constructions with \(n-t([\pi])=O(\log n)\) for every \(n\). We answer this construction question using the standard method of conditional expectations and the classical rising-factorial cycle polynomial. We do not claim the exact maximum for any unresolved composite family.
+
+\begin{theorem}\label{thm}
+For every \(n\ge2\) there is a deterministic algorithm constructing \(\pi\in S_{\Z_n}\) with
+\[
+ \max_k\cyc(\pi\circ c^k)\le e(\log n+1).
+\]
+It uses \(O(n^2)\) exact arithmetic operations, with integers of \(O(n\log n\log\log n)\) bits (or a constant for bounded \(n\)), and \(O(n^2)\) endpoint-array entries. In particular it takes polynomial bit time and meets the earlier nonconstructive bound.
+\end{theorem}
+
+\section{The conditional moment}
+Fix \(q>1\) and define the potential \(\Phi(\pi)=\sum_k q^{\cyc(\pi\circ c^k)}\).
+Suppose a partial bijection \(p\) has been assigned on a domain \(X\) of size \(n-m\), and complete it uniformly among all permutations extending it.
+
+For a shift \(k\), the directed graph with arcs
+\(x\mapsto p(x+k)\) on \(X-k\) has indegree and outdegree at most one. It consists of \(a_k\) already-closed directed cycles and exactly \(m\) open directed paths, including isolated vertices. The heads of these paths are the unused images and the tails are the unused domain of the shifted mapping. Completing the partial bijection assigns the \(m\) tails bijectively to the \(m\) heads. Contracting each open path to a vertex identifies such completions with permutations of the \(m\) paths. Their distribution is uniform. Accordingly,
+\[
+ \mathbb E[q^{\cyc(\pi\circ c^k)}\mid p]
+ =q^{a_k}R_m(q),\qquad
+ R_m(q)=\frac{(q)_m}{m!},\quad R_0(q)=1.
+\]
+Here \((q)_m=q(q+1)\cdots(q+m-1)\) is a rising factorial.
+Indeed, the cycle enumerator of \(S_m\) equals \((q)_m\): inserting element \(m\) into a permutation of \(m-1\) elements either creates a singleton cycle, of weight \(q\), or inserts the element after any of the \(m-1\) existing elements, without changing the cycle count.
+Summing over shifts gives
+\begin{equation}\label{cond}
+ \mathbb E[\Phi\mid p]=R_m(q)\sum_{k\in\Z_n}q^{a_k}.
+\end{equation}
+At the empty partial bijection this is \(nR_n(q)\).
+
+\section{Greedy construction and complexity}
+Assign images in the order \(x=0,1,\ldots,n-1\), and let \(Y\) denote the unused images. In shifted partial graph \(k\), vertex \(u=x-k\) is a tail of an open path; denote its head by \(b_k\in Y\). Assigning \(p(x)=y\) adds the arc \(u\to y\). It closes a cycle precisely if \(y=b_k\); otherwise it joins two distinct open paths. Thus, conditional on this assignment, the potential expectation from \eqref{cond} is
+\[
+ R_{m-1}(q)\left(\sum_k q^{a_k}
+              +(q-1)\sum_{k:b_k=y}q^{a_k}\right).
+\]
+Choose \(y\in Y\) minimizing the last sum, using the least available image to break ties. The conditional expectation cannot increase, since the expectation before assignment is exactly the average of the expectations for all available \(y\).
+After all assignments,
+\begin{equation}\label{potential}
+ \Phi(\pi)\le nR_n(q).
+\end{equation}
+
+For completeness, we describe an implementation avoiding a separate graph traversal for every candidate image.
+For each shift \(k\), maintain two arrays: \(F_k(h)\) is the tail of the path with head \(h\), and \(G_k(t)\) is the head of the path with tail \(t\). Only currently open endpoints need valid entries. Initially both arrays are the identity map. At each assignment, scan the \(n\) shifts, accumulating \(q^{a_k}\) in bucket \(G_k(x-k)\). Pick an available image with minimum bucket weight, then scan the shifts again. Write
+\[
+ u=x-k,\qquad h=G_k(u),\qquad t=F_k(y).
+\]
+If \(h=y\), increment \(a_k\) and remove the path from the open-endpoint sets. Otherwise concatenate the path starting at \(h\), the new arc \(u\to y\), and the path ending at \(t\), updating \(F_k(h)=t\) and \(G_k(t)=h\). The old tail \(u\) and head \(y\) will no longer be queried. This maintains the invariant even for isolated vertices and loops closing a path of length zero. Each scan and update pass takes \(O(n)\) arithmetic operations; there are \(n\) assignments.
+Thus the algorithm uses \(O(n^2)\) arithmetic operations, \(2n^2\) endpoint-array entries, and \(O(n)\) integer weights and accumulators.
+
+\section{A rational parameter attaining the original constant}
+For \(n\ge3\) take
+\[
+ L=\lceil\log_2 n\rceil+2,\qquad
+ q=\sum_{j=0}^{L}\frac1{j!}.
+\]
+This is computed exactly with integer arithmetic. In particular \(2\le q<e\), and
+\(e-q<2/(L+1)!<1/n\). Hence
+\[
+ \log q=1-\log(e/q)>1-\frac{1}{2n}.
+\]
+Also, with \(H_n=\sum_{j=1}^n 1/j\le1+\log n\),
+\[
+ R_n(q)=\prod_{j=1}^n\left(1+\frac{q-1}{j}\right)
+ \le \exp((q-1)H_n).
+\]
+Write \(M=\max_k\cyc(\pi\circ c^k)\). By \eqref{potential},
+\[
+ M\le\frac{q\log n+q-1}{\log q}
+ <e\log n+e-1+\frac{e\log n+e-1}{2n-1}
+ <e(\log n+1).
+\]
+The final strict inequality follows from \(e(\log n+1)<2n\) for \(n\ge3\):
+at \(n=3\), use \(e<11/4\) and \(\log3<7/6\), and thereafter \(2n-e(\log n+1)\) is increasing. The elementary bounds follow from the exponential series, and \(n=2\) is immediate.
+Write \(q=A/D\) with \(D=L!\), so that \(A,D\) have \(O(\log n\log\log n)\) bits. To compare bucket weights, use integers \(W_k=A^{a_k}D^{n-a_k}\), all sharing denominator \(D^n\) in the rational potential. Initialize \(W_k=D^n\); a cycle closure updates \(W_k\leftarrow(W_k/D)A\), an exact division. When a closure is possible \(a_k<n\), so the division is integral.
+Every weight and bucket sum has \(O(n\log n\log\log n)\) bits. This establishes the claimed polynomial bit bound and completes Theorem~\ref{thm}.
+
+\section{Scope and reproducibility}
+The companion Python program constructs the permutations using exact integers and independently recounts cycles in every shift. It also tests the potential inequality without logarithms or floating arithmetic. Run
+\texttt{python3 verify.py --max-n 150}. The deterministic construction solves the explicit all-orders logarithmic-defect question; it does not imply the exact composite-order bound \(n-3\), settle the prime-square question, or characterize optimal circular permutations. The conditional-expectation method and cycle generating polynomial are classical. Priority for this particular application remains provisional; this manuscript has had internal mathematical audits, not external peer review.
+
+\paragraph{AI disclosure.} This manuscript was developed with substantial AI assistance, including derivation, implementation and internal checking. It is shared as an independently checkable research candidate, not as externally peer-reviewed work.
+
+\begin{thebibliography}{9}
+\bibitem{aar} R. M. Adin, N. Alon and Y. Roichman,
+\emph{Circular sorting}, arXiv:2502.14398, 2025.
+\url{https://arxiv.org/abs/2502.14398}.
+\bibitem{bbggj} P. Bastide, A. Bishnoi, C. Groenland, D. Gijswijt and R. Joshi,
+\emph{Circular sorting, strong complete mappings and wreath product constructions},
+Combinatorial Theory 6(4), 2026, Section 7.
+\url{https://arxiv.org/abs/2510.18529v4}.
+\end{thebibliography}
+\end{document}

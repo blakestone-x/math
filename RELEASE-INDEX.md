@@ -177,6 +177,9 @@
 
 **[Unique transverse local tricritical candidate for every finite O(n) Nagle–Kardar model](Mathematical-Physics/CampaEtAl-ON-NagleKardar-Unique-Local-Tricritical-20261229/README.md)** · All integer n≥2 unique transverse local quartic zero, strict sixth coefficient positivity. Uniform symbolic n≥100 plus exact 98 rational finite checks, independent BigInt replay. Local source candidate only, global Eq22 remains open.
 
+
+**[Circular sorting: an explicit deterministic construction for every order](Combinatorics/Bastide-Bishnoi-Groenland-Gijswijt-Joshi-CircularSorting-ExplicitAllN-20261229/README.md)** · Answers the all-order logarithmic-defect construction question in §7. Exact quadratic arithmetic algorithm achieves sorting distance at least n − e(log n + 1), matching the classical nonconstructive lower bound. Two cold audits, independent exact cycle recounts, and root checker replay; composite-order optimum remains open. [Paper](Combinatorics/Bastide-Bishnoi-Groenland-Gijswijt-Joshi-CircularSorting-ExplicitAllN-20261229/paper.pdf).
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
