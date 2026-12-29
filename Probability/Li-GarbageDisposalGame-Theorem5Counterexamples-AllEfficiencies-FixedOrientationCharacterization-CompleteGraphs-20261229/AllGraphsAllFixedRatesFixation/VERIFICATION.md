@@ -1,0 +1,7 @@
+# Verification
+
+- Source actual sole v1 dated October 20 2026, Section 2, Theorem 5, Section 6 lines670–672. Fixed heterogeneous rates only; no time-dependent extension.
+- Scope includes exact eventual fixation, exact support of weighted score velocities, a.s. individual garbage convergence, and exact finite orientation criterion for total concentration with all initially positive loads.
+- Prior targeted historical and rolling 90-day search, actual source latest, no ancillary linked, direct WRS live registry exact source/topic zero. Weighted-rate and fixation exact searches only source and unrelated biological winner-loser/standard reinforced walks; novelty provisional, classical methods credited.
+- Two independent internal mathematical audits (research director and prior/math reviewer) passed frozen exact proof, including weighted substitutions, ordinary conditional Borel–Cantelli on nonzero gaps, tied component face relation, forced-external coupling on deterministic starting histories, pointed zero cone projection, boundary iid upper increments, CLT and Kolmogorov blocks, global bounded radial martingale, exact support and garbage convergence criteria. No external review. The additional universal-across-all-rates topology criterion (integer path routing realizing any DAG) was independently derived by prior lane and checked by director.
+- No Lean claim or external referee review. Standalone TeX compiled twice and rendered for visual inspection.

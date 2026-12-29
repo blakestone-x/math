@@ -21,3 +21,6 @@ No all-noncomplete-graph classification, all-graph almost-sure fixation or indiv
 
 
 [Lean 4 finite orientation and rational component-average core](lean/README.md) independently checked; stochastic arguments remain prose.
+
+
+**Full all-graph continuation:** [Almost-sure orientation fixation, exact velocity support, garbage convergence and fixed heterogeneous rates](AllGraphsAllFixedRatesFixation/README.md) excludes tied velocity edges and resolves the general individual-convergence question. Concentration characterized by strict orientation sinks; complete graphs exactly those with concentration for all positive fixed rates and positive initial loads.
