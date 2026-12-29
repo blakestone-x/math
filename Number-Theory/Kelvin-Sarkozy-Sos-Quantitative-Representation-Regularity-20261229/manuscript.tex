@@ -1,0 +1,266 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathcal E}
+\title{Quantitative refinements of S\'ark\"ozy--S\'os representation regularity}
+\author{Stone Mathematical Research}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Kuang and Wang recently established that an additive representation function can approximate an unbounded nondecreasing arithmetic function with unit error off a density-zero exceptional set of size $O(x^{15/16}(\log\log x)^2)$. We give two quantitative refinements of their digit construction. First, mixed radices and low-period Walsh masks produce exact unit error for a target of order $\log\log n$, with exceptional count at most $x^{3/4}\exp(O(\sqrt{\log x\log\log x}))$. The exponent $3/4$ is sharp for this explicit construction and for the strategy of excluding every noncomplementary-mask sum (not claimed universally). Second, random masks and a prescribed activation schedule allow targets growing almost as fast as $(\log n)^2$ with relative error $o(\sqrt{f(n)})$, outside an exceptional set with arbitrarily strong inverse-logarithmic density bounds. A separate completion schedule retains exact unit error with target of order $\log n/\log\log n$ for any prescribed logarithmic exception exponent, or order $\log n/(\log\log n)^2$ simultaneously for every such exponent. These are quantitative refinements of the solved existence problem, not a new solution of it.
+\end{abstract}
+
+\section{Background and scope}
+For a set $A\subseteq\N_0=\{0,1,2,\dots\}$ define the ordered representation count
+\[
+ r_1(A,n)=|\{(a,b)\in A^2:a+b=n\}|.
+\]
+S\'ark\"ozy and S\'os \cite{SS} asked whether an increasing function $f(n)\to\infty$, subject to $f(n)=o(n/(\log n)^2)$, can satisfy
+\[
+ |r_1(A,n)-f(n)|=o(\sqrt{f(n)})
+\]
+on a set of density one. Kuang and Wang \cite[Theorem 1.4]{KW} give an affirmative answer: they construct $A$ and a nondecreasing integer-valued $f=O(\log\log n)$ for which the error is exactly one except on $O(x^{15/16}(\log\log x)^2)$ integers up to $x$. Their construction uses pairs of complementary digit masks and sparse increasing activation thresholds. The present article explicitly builds on that mechanism.
+
+Related inverse representation results concern a different range of hypotheses. Fang \cite{Fang} treats bounded representation counts over all integers, while Fang, Kiss, Niu and S\'andor \cite{FKNS} prescribe finite representation-value distributions on $\N_0$. Neither result is being reproved here. We use natural logarithms except where a base is displayed explicitly.
+
+\section{A common digit construction}
+Fix integer radices $B_j\geq2$ for $j\geq0$, and put
+\[
+ P_0=1,\qquad P_m=\prod_{0\leq j<m}B_j .
+\]
+Every nonnegative integer has a unique finite mixed-radix expansion $n=\sum_j d_j(n)P_j$, $0\leq d_j(n)<B_j$. For a mask $U\subseteq\N_0$, let $\mathcal B(U)$ consist of all integers whose nonzero digits are in $U$. For each index $i\geq1$ choose complementary masks $U_i^0,U_i^1$ and a positive integer cutoff $L_i$. Assume $L_i\to\infty$, and set
+\[
+ T_i=P_{L_i},\quad D_i^\sigma=\mathcal B(U_i^\sigma)\cap[T_i,\infty),
+ \qquad A=\bigcup_{i\geq1,\sigma\in\{0,1\}}D_i^\sigma.
+\]
+Call labels $(i,\sigma),(k,\tau)$ complementary precisely when $i=k$ and $\sigma\ne\tau$. Write $\E_{\rm nc}$ for the union of all sets $D_i^\sigma+D_k^\tau$ arising from noncomplementary labels.
+
+For $n\in\N_0$, write $\pi_i^\sigma(n)$ for the digit projection onto $U_i^\sigma$ and put
+\[
+ J(n)=\{i:\min(\pi_i^0(n),\pi_i^1(n))\geq T_i\}.
+\]
+
+\begin{lemma}[Complementary-mask counting]\label{lem:count}
+For $n\notin\E_{\rm nc}$, one has $r_1(A,n)=2|J(n)|$.
+\end{lemma}
+\begin{proof}
+This is the mixed-radix version of Kuang--Wang \cite[Lemma 3.7]{KW}. Given an ordered representation of $n$, choose a label on each summand. The labels must be complementary, and disjoint digit supports then imply no carry and determine the two summands as complementary projections. Conversely both ordered projections give representations whenever $i\in J(n)$. Two distinct indices cannot produce the same ordered pair, since this pair would also have labels from different indices and so $n\in\E_{\rm nc}$. The two orientations for one index cannot coincide, because they have disjoint supports and both projections are positive. This proves the formula.
+\end{proof}
+
+\begin{lemma}[Carry bound]\label{lem:carry}
+For masks $U,V$, let $G=[0,m)\setminus(U\cup V)$, where $[0,m)=\{0,\dots,m-1\}$. Then
+\[
+ |(\mathcal B(U)+\mathcal B(V))\cap[0,P_m)|
+ \leq P_m\exp\left(-\sum_{j\in G}\log B_j+|G|\log 2\right).
+\]
+\end{lemma}
+\begin{proof}
+Generalize \cite[Lemma 3.2]{KW} directly. When adding two digits and the incoming carry, the sum is at most $2B_j-1$, so the outgoing carry is either zero or one. At a position omitted by both masks, the output digit is merely the incoming carry and has at most two possibilities. At other positions it has at most $B_j$ possibilities. Multiplying these upper bounds proves the claim.
+\end{proof}
+
+We will also use the elementary fact that if $\pi_i^\sigma(n)<P_{L_i}$, then every digit at a position in $U_i^\sigma\cap[L_i,\infty)$ is zero.
+
+\section{Deterministic construction with improved exceptional exponent}
+\begin{theorem}\label{thm:power}
+There are infinite $A\subseteq\N_0$ and nondecreasing integer-valued $f(n)=\Theta(\log\log n)$ such that
+\[
+ \#\{1\leq n\leq x:|r_1(A,n)-f(n)|\ne1\}
+ \leq x^{3/4}\exp\big(O(\sqrt{\log x\log\log x})\big).
+\]
+For the specific construction below the actual exceptional count is also at least
+\[
+ x^{3/4}\exp\big(-O(\sqrt{\log x/\log\log x})\big)
+\]
+for all sufficiently large $x$. Thus its power exponent is exactly $3/4$ up to subpower factors.
+\end{theorem}
+
+\subsection{Masks with short periods}
+Take
+\[
+ B_j=2^{\lceil (j+1)/\log(j+2)\rceil},\quad
+ w_j=\log B_j,\quad W_m=\log P_m.
+\]
+The weights $w_j$ are nondecreasing, with
+\begin{equation}\label{eq:weights}
+ w_{m-1}=O(m/\log(m+2)),\qquad
+ W_m=\Theta(m^2/\log(m+2)).
+\end{equation}
+The second estimate follows by comparing the sum to its largest term and to the last half of its terms.
+
+Let $\chi_i(j)$ be the parity of the binary dot product of the bits of the positive integer $i$ and the bits of $j$. Define $U_i^\sigma=\{j:\chi_i(j)=\sigma\}$. Every such nonzero Walsh character is balanced in complete periods of length
+\[
+ q_i=2^{\lceil\log_2(i+1)\rceil}\leq2i.
+\]
+For distinct $i,k$, the corresponding binary linear forms are linearly independent on a sufficiently large binary coordinate space. Thus each of the four joint signs occurs equally often in their joint period $\max(q_i,q_k)$. For any noncomplementary labels the omitted positions have mean density at least $1/4$ in a complete joint period. A single mask has density $1/2$.
+
+A periodic indicator with period $q$ and mean $\rho$ has unsigned discrepancy at most $2q$ on any interval. By summation by parts and monotonicity of $w_j$, its weighted discrepancy on $[L,m)$ is at most $4q w_{m-1}$:
+\begin{equation}\label{eq:abel}
+ \left|\sum_{L\leq j<m}(1_U(j)-\rho)w_j\right|
+ \leq4q w_{m-1}.
+\end{equation}
+Indeed the running partial sums on this interval are bounded by $2q$; the endpoint term and the sum of their products with successive weight increments together have absolute value at most $4q w_{m-1}$.
+
+Set $L_i=16\cdot4^i$, $T_i=P_{L_i}$. For $n<P_m$ an active index has $L_i<m$, so there are $O(\log m)$ such indices and their periods are $O(\log m)$. Hence the error in \eqref{eq:abel} for every relevant single or joint mask is $O(m)$, uniformly.
+
+\subsection{Upper bound on the actual exceptional set}
+By Lemma~\ref{lem:carry} and the weighted missing-position bound, each noncomplementary pair of active labels has at most
+\[
+ P_m\exp(-W_m/4+O(m))=P_m^{3/4}\exp(O(m))
+\]
+possible sums below $P_m$. There are $O((\log m)^2)$ such label pairs, absorbed by the displayed exponential factor. Thus
+\begin{equation}\label{eq:nc-upper}
+ |\E_{\rm nc}\cap[0,P_m)|\leq P_m^{3/4}\exp(O(m)).
+\end{equation}
+
+Let $\E_{\rm pr}$ consist of $n$ such that $T_i^2\leq n$ but $\min_\sigma\pi_i^\sigma(n)<T_i$ for some $i$. For $n<P_m$ this implies $W_{L_i}\leq W_m/2$. In a failing projection, every digit in $U_i^\sigma\cap[L_i,m)$ is zero. By \eqref{eq:abel} those positions have total weight at least
+\[
+ \tfrac12(W_m-W_{L_i})-O(m)\geq W_m/4-O(m).
+\]
+The number of possible integers with these zeros is at most $P_m^{3/4}\exp(O(m))$ per mask; the $O(\log m)$ masks again cost only a factor absorbed by the bound. Thus the same bound as \eqref{eq:nc-upper} holds for $\E_{\rm pr}$.
+
+Define
+\[
+ K(n)=|\{i:T_i^2\leq n\}|,\qquad f(n)=2K(n)+1.
+\]
+Outside $\E_{\rm pr}$ every completed index belongs to $J(n)$. Any additional index in $J(n)$ must satisfy $2T_i\leq n<T_i^2$. Because the weights are nondecreasing, $W_{4L}\geq4W_L$, so $T_{i+1}>T_i^2$. The transition intervals $[2T_i,T_i^2)$ are disjoint. Hence there is at most one such additional index, and Lemma~\ref{lem:count} gives $r_1(A,n)\in\{2K(n),2K(n)+2\}$ outside $\E_{\rm nc}\cup\E_{\rm pr}$. This is exact unit error. The estimates $W_{L_i}=\Theta(16^i/i)$ imply $K(n)=\Theta(\log\log n)$; the masks are infinite so $A$ is infinite.
+
+For any large $x$, choose $m$ so that $P_{m-1}\leq x<P_m$. The difference $W_m-\log x$ is at most $w_{m-1}$, and \eqref{eq:weights} gives $m=O(\sqrt{\log x\log\log x})$. Apply the preceding two bounds below $P_m$ to prove the first assertion of Theorem~\ref{thm:power}.
+
+\subsection{Actual exceptional lower bound for this construction}
+The following lower bound concerns the actual error set for the explicit masks and radices just chosen. Fix distinct Walsh indices $i=1,k=2$ and one fixed orientation of each. Their union has periodic density $3/4$, their overlap density $1/4$, and each exclusive part density $1/4$. With period four, \eqref{eq:abel} improves the union weighted mass estimate to
+\[
+ \sum_{\substack{0\leq j<m\\j\in U_1^\sigma\cup U_2^\tau}}w_j
+ \geq 3W_m/4-O(w_{m-1}).
+\]
+Choose two fixed exclusive positions, one in each mask, with place values beyond the respective cutoffs. Force both digits to be one, and always assign those digits to their respective summands. Put
+\[
+ h_m=\lceil\log_2(f(P_m)+2)\rceil+1=O(\log\log m).
+\]
+Force digits equal to one at the earliest $h_m$ overlap positions; these positions have largest index $O(h_m)$ (the fixed exclusive positions are disjoint from the overlap). Leave every other digit on the union free, and set digits off the union to zero. Each resulting $n<P_m$ has at least $2^{h_m}$ distinct ordered representations: independently assign each of these overlap digits to either summand, distribute every other free digit in an allowed mask, and keep the two exclusive digits in their designated summands. No carries occur, both summands meet their cutoffs, and different assignments give different ordered pairs. As $2^{h_m}>f(P_m)+1\geq f(n)+1$, all such $n$ are in the actual exceptional set.
+
+Fixing these digits costs a constant weight for the exclusive positions plus $O(h_m^2)$ for the overlap positions, by \eqref{eq:weights}. Thus their number is at least
+\[
+ \exp\big(3W_m/4-O(w_{m-1}+h_m^2)\big)
+   =P_m^{3/4}\exp(-O(m/\log m)).
+\]
+For arbitrary large $x$ now choose $P_m\leq x<P_{m+1}$; all these exceptional $n$ are below $x$, and $\log x-W_m=O(m/\log m)$. Equation \eqref{eq:weights} gives $m/\log m=O(\sqrt{\log x/\log\log x})$. This proves the second assertion. It is not a universal lower bound over all possible sets $A$ or arithmetic targets.
+
+\section{A limitation of the cross-sum exclusion strategy}
+\begin{proposition}\label{prop:method}
+For any mixed-radix construction with at least two distinct partition indices, all four masks of those indices infinite, and finite fixed cutoffs, there exists $c>0$ such that
+\[
+ |\E_{\rm nc}\cap[0,P_m)|\geq cP_m^{3/4}
+\]
+for every sufficiently large $m$.
+\end{proposition}
+\begin{proof}
+Fix the two partition indices. The four ways of choosing a sign from each partition have missed-position sets that partition $[0,m)$. Hence at least one of the four choices omits weighted mass at most $W_m/4$, and its union has mass at least $3W_m/4$. For each of the four choices in advance, choose two distinct fixed positions, one in each chosen infinite mask, whose place values exceed the respective cutoffs. For large $m$ both positions lie below $m$. Set these two digits to one, allow every other digit in the union to vary arbitrarily, and set all digits outside the union to zero. Assign each forced digit to its designated summand and every other digit to any mask containing it. This represents every such number as a noncomplementary sum with both cutoff conditions met. Distinct digit strings give distinct sums, so the number is at least $P_m^{3/4}$ divided by the fixed product of the two radices. Taking the smallest constant over the four possible choices proves the result.
+\end{proof}
+Unlike the preceding subsection, Proposition~\ref{prop:method} applies to the cross-sum exclusion set, not to the actual representation error set. A noncomplementary representation may occur without violating a specified numerical target. Thus this proposition establishes a limitation of the particular strategy of excluding all such sums, not a limitation of arbitrary constructions aimed at S\'ark\"ozy--S\'os regularity.
+
+\section{Prescribed activation schedules and faster targets}
+We now return to fixed base four, writing $P_m=4^m$. The masks will be chosen probabilistically.
+
+\begin{theorem}\label{thm:schedule}
+Let $N(m)$ be a nondecreasing unbounded sequence of nonnegative integers, $N(0)=0$, with $N(m)\leq C_0(m+1)^P$ for some finite constants $C_0,P$. There is an infinite set $A\subseteq\N$ with the following property. For every $a>0$ there is a constant $C_a$ and an exceptional set $\E_a$ such that
+\[
+ |\E_a\cap[1,x]|=O_a\big(x/(\log x)^a\big)
+\]
+and, for all sufficiently large $n\notin\E_a$, writing $m=1+\lfloor\log_4 n\rfloor$,
+\begin{equation}\label{eq:schedule}
+ 0\leq 2N(m-1)-r_1(A,n)
+ \leq 2\left[N(m-1)-N\left(\max(0,\lfloor m-C_a\log m\rfloor)\right)\right].
+\end{equation}
+The same $A$ works for every $a$.
+\end{theorem}
+\begin{proof}
+Choose $L_i=\min\{m\geq1:N(m)\geq i\}$. These cutoffs are finite and tend to infinity; repeated cutoffs are allowed. Set $T_i=4^{L_i}$. Choose all bits $\chi_i(j)$ independently and fairly for $i\geq1$, $j\geq0$, and define the complementary masks by membership in the two signs.
+
+There is a realization of these masks for which both following properties hold for every sufficiently large integer $m$:
+\begin{enumerate}
+ \item Every noncomplementary pair of active masks ($L_i,L_k<m$) misses at least $m/8$ positions in $[0,m)$.
+ \item For a fixed constant $C_*>0$, whenever $L_i<m$ and $m-L_i\geq C_*\log m$, each mask $U_i^\sigma$ contains at least $(m-L_i)/4$ of the positions in $[L_i,m)$.
+\end{enumerate}
+To see the first, for two distinct indices a fixed pair's number of missed positions is binomial with parameters $(m,1/4)$; for a same-label pair it is binomial with parameters $(m,1/2)$. The exponential Chernoff lower-tail bound is summable even after a union bound over polynomially many active pairs. For the second, the count for a given $i,\sigma$ is binomial with parameters $(m-L_i,1/2)$. Its lower-tail failure probability is at most $e^{-c(m-L_i)}$ for an absolute $c>0$. Choose $C_*$ so large that the union bound over polynomially many active labels is summable in $m$. The Borel--Cantelli lemma gives both eventual properties simultaneously, and all masks are infinite almost surely. Fix such a realization once and for all.
+
+The carry bound and the first property show
+\[
+ |\E_{\rm nc}\cap[0,4^m)|\leq O(N(m)^2 4^m\,2^{-m/8}),
+\]
+which is exponentially small relative to $4^m$. Fix $a>0$ and choose $C_a\geq C_*$ sufficiently large that
+\[
+ C_a\log4/4 \geq P+a+2 .
+\]
+If $L_i\leq \lfloor m-C_a\log m\rfloor$, failure of either projection to reach $T_i$ forces at least $(m-L_i)/4$ digits to be zero by the second property. Hence for each such label there are at most $4^m\,4^{-C_a\log m/4}$ failures below $4^m$. A union bound over all relevant labels makes this $O_a(4^m m^{-a-2})$.
+
+Define $\E_a$ as the union of $\E_{\rm nc}$ and these projection failures on the corresponding digit shells $[4^{m-1},4^m)$, together with finitely many initial shells. For $x$ in shell $M$, summing over shells gives $O_a(x/(\log x)^a)$: the shells $m\leq M/2$ contribute exponentially less, and for $m>M/2$ the polynomial factor is uniformly $O_a(M^{-a-2})$ while the geometric sum of $4^m$ is $O(x)$.
+
+Outside $\E_a$ every index with $L_i\leq\lfloor m-C_a\log m\rfloor$ belongs to $J(n)$. Conversely membership in $J(n)$ requires $L_i\leq m-1$. By counting cutoffs and using Lemma~\ref{lem:count}, we obtain \eqref{eq:schedule}. The initial masks did not depend on $a$; increasing the tail-length constant for any fixed $a$ preserves their second property. This proves the simultaneous assertion.
+\end{proof}
+
+\begin{corollary}[Faster relative-error targets]
+For each fixed $1\leq p<2$, there exist $A$ and a nondecreasing function $f(n)\sim 2(\log_4 n)^p$ such that
+\[
+ |r_1(A,n)-f(n)|=O_a((\log n)^{p-1}\log\log n)
+                 =o(\sqrt{f(n)})
+\]
+outside sets of counting function $O_a(x/(\log x)^a)$ for every fixed $a>0$ (with a single $A$ and $f$ for all $a$). One can also take a target of order
+\[
+ f(n)\asymp\frac{(\log n)^2}{(\log\log n)^{2+\varepsilon}}
+ \quad\text{for every fixed }\varepsilon>0
+\]
+with relative error $o(\sqrt f)$ on the same kind of density-one sets.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:schedule} with $N(m)=\lfloor m^p\rfloor$, $f(n)=2N(\lfloor\log_4 n\rfloor)$. The mean value theorem bounds the right side of \eqref{eq:schedule} by $O_a(m^{p-1}\log m)$; dividing by $m^{p/2}$ tends to zero. For the second assertion use $N(m)=\lfloor m^2/(\log(m+2))^{2+\varepsilon}\rfloor$, adjusting finitely many initial values to make it nondecreasing with $N(0)=0$. Its local increment over $O_a(\log m)$ steps is $O_a(m/(\log m)^{1+\varepsilon})$. Divide by $\sqrt{N(m)}\asymp m/(\log m)^{1+\varepsilon/2}$ to obtain a quantity tending to zero.
+\end{proof}
+
+\section{Fast increasing targets with exact unit error}
+\begin{corollary}\label{cor:fast}
+For every fixed $a>0$, there are infinite $A$ and nondecreasing integer-valued $f(n)=\Theta(\log n/\log\log n)$ such that
+\[
+ |\{n\leq x: |r_1(A,n)-f(n)|\ne1\}|=O_a(x/(\log x)^a).
+\]
+There is also a single construction with $f(n)=\Theta(\log n/(\log\log n)^2)$ and the displayed bound for every fixed $a>0$.
+\end{corollary}
+\begin{proof}
+Use the masks from the preceding probabilistic argument with strictly increasing activation cutoffs $L_i$ and separate completion cutoffs $V_i$, chosen with $L_i<V_i<L_{i+1}$. Set $T_i=4^{L_i}$ and
+\[
+ K(n)=|\{i:4^{V_i}\leq n\}|,\qquad f(n)=2K(n)+1.
+\]
+We will choose the completion gap so that every completed index has both projections active, except on the controlled projection failures established above. Any uncompleted index in $J(n)$ lies in the transition interval $[2\,4^{L_i},4^{V_i})$. These intervals are disjoint by our cutoff ordering. Consequently at most one such index can occur, so complementary-mask counting gives $r_1(A,n)\in\{2K(n),2K(n)+2\}$ once the completed indices all succeed and noncomplementary sums are excluded.
+
+For the first assertion choose
+\[
+ L_i=\lceil C i\log(i+2)\rceil,\qquad
+ V_i=L_i+\lceil c\log(i+2)\rceil,
+\]
+where $c$ is sufficiently large and $C\geq c+3$. The spacing condition holds for all sufficiently large $i$ and can be ensured initially by finite adjustments. The number of active masks is $O(m)$, so the probabilistic proof above applies with exponent $P=1$. For a completed mask in shell $m$ we have $V_i\leq m-1$. If $i\geq\sqrt m$, the resulting tail length $m-L_i$ is at least $(c/2)\log m$; if $i<\sqrt m$, then $L_i=O(\sqrt m\log m)=o(m)$, so the tail length is at least $m/2$ eventually. Take $c/2$ at least the constant $C_a$ required for the projection-failure estimate in the proof of Theorem~\ref{thm:schedule}. Thus all completed projection failures together satisfy the stated bound. The inversion of $V_i=\Theta(i\log i)$ gives the target growth claimed.
+
+For the simultaneous assertion replace the cutoffs by
+\[
+ L_i=\lceil C i(\log(i+2))^2\rceil,\qquad
+ V_i=L_i+\lceil c(\log(i+2))^2\rceil
+\]
+for fixed $C\geq c+3>0$. Again the spacing holds and the active count is $O(m)$. If $i\geq\sqrt m$ the tail length is at least $(c/4)(\log m)^2$, which exceeds $C_a\log m$ for every fixed $a$ eventually. If $i<\sqrt m$ the activation cutoff is $o(m)$ as before. The same realized masks therefore give the desired bound for every $a$. Here inversion gives $K(n)=\Theta(\log n/(\log\log n)^2)$. The disjoint transition interval argument proves exact unit error in both cases.
+\end{proof}
+
+\section{Limitations and further questions}
+Our first construction improves the exceptional power while keeping the target growth of the source. The faster-target construction instead allows weaker, but arbitrarily strong inverse-logarithmic, exceptional-density estimates. Neither result establishes an optimal tradeoff over all sets $A$. In particular the method limitation in Proposition~\ref{prop:method} is not an actual-error lower bound for arbitrary masks, much less for arbitrary additive bases. The stronger actual-error lower bound is proved only for the explicit Walsh construction in Theorem~\ref{thm:power}. The activation-schedule inequality also does not establish that the almost quadratic logarithmic target is optimal for the relative-error problem. These distinctions are essential.
+
+\paragraph{Verification and attribution.}
+The digit projection, carry estimate in fixed base, and complementary-pair uniqueness are due to Kuang and Wang \cite{KW}; we retain and explicitly generalize them. Walsh characters, summation by parts, Chernoff bounds and Borel--Cantelli are classical. The quantitative mixed-radix and activation-schedule arguments, including both forms of lower bound, have been independently checked internally. No external peer review or definitive priority is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{SS} A.~S\'ark\"ozy and V.~T.~S\'os, \emph{On additive representation functions}, 1997.
+\bibitem{KW} P.~Kuang and Y.~Wang, \emph{Solutions to Two Problems of S\'ark\"ozy and S\'os on Additive Representation Functions}, arXiv:2607.16613v1 (18 July 2026), \href{https://arxiv.org/abs/2607.16613}{arXiv}.
+\bibitem{Fang} J.-H.~Fang, \emph{Representation functions avoiding integers with density zero}, European Journal of Combinatorics 102 (2022), 103490, \href{https://doi.org/10.1016/j.ejc.2021.103490}{doi:10.1016/j.ejc.2021.103490}.
+\bibitem{FKNS} J.-H.~Fang, S.~Z.~Kiss, W.~Niu and C.~S\'andor, \emph{On S\'ark\"ozy--S\'os Theorem related to representation functions}, arXiv:2607.03336v1 (3 July 2026), \href{https://arxiv.org/abs/2607.03336}{arXiv}.
+\end{thebibliography}
+\end{document}
