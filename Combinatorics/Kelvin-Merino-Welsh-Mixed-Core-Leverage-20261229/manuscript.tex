@@ -1,0 +1,462 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Prob}{\mathbb P}
+\title{Schur-complement leverage and mixed replacements in the multiplicative Merino--Welsh problem}
+\author{Kelvin Mathematical Research}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study graphs obtained from a loopless bridgeless core by replacing each edge with either a path or a bundle of parallel edges, with arbitrary replacement lengths at least two. The main result is a vertex-deletion criterion expressed in terms of a weighted spanning-tree marginal of the core. For any core vertex cover of size $a\ge2$, if its independent complement contains at least $\lceil13(a-1)/2\rceil$ vertices, one can delete a vertex of the complement while preserving bridgelessness and strictly decreasing the multiplicative Merino--Welsh ratio. This restricts minimum counterexamples in the mixed replacement class and reduces the size of the independent complement to a linear function of the cover size. We also prove an absolute product inequality for all sufficiently large simple cores of bounded vertex-cover size, and for cores with at least $15(n-1)$ edges on $n$ vertices. In the hypothetical minimum paired-counterexample regime the sharper bound $b<5(a-1)$ holds, and residual parallel classes are severely restricted. The proofs combine elementary orientation counts with exact network tree identities and Schur-complement determinant inequalities. They do not resolve the general mixed case.
+\end{abstract}
+
+\section{Introduction and scope}
+
+For a finite connected loopless bridgeless multigraph $G$, write $A(G)$, $C(G)$, and $\tau(G)$ for its numbers of acyclic orientations, totally cyclic orientations, and spanning trees, respectively. In terms of the Tutte polynomial they equal $T_G(2,0)$, $T_G(0,2)$, and $T_G(1,1)$. The multiplicative Merino--Welsh conjecture of Conde and Merino \cite{cm} asks whether
+\[
+\rho(G):=\frac{A(G)C(G)}{\tau(G)^2}\ge1
+\]
+for all such graphs. The weaker maximum inequality was posed by Merino and Welsh \cite{mw}. The stronger inequality is false for matroids in general \cite{beke}.
+
+Recent related work is important to the scope of this paper. Chen \cite{chen} proves the strict multiplicative inequality for loopless bridgeless multigraphs of minimum degree at least three, and establishes a quantitative loss depending on the number of degree-two vertices. Da Fonseca and Goyal \cite{dg} prove the inequality for all bridgeless simple graphs and a weighted parallel-excess bound for multigraphs. V\'ali \cite{vali} obtains product inequalities in sparse and dense ranges of the \emph{actual graph} density. Schubr's December 25 editions \cite[Theorem 3.3]{schubr1} and \cite{schubr2} develop mixed path/bundle product estimates and prove a matroid inequality for series or parallel replacements of size at least three. We explicitly credit that prior replacement-counting approach; the new ingredient considered here is controlling a local replacement by a Schur-complement tree marginal, and the resulting deletion and bounded-cover estimates allowing replacement lengths equal to two. In particular Schubr's all-length-at-least-three matroid theorem already covers the subclass with every substitution of size at least three; the length-two mixed regime is essential to the scope here. For the general minimum-counterexample problem, Noble and Royle \cite{nr}, Chen, Jin and Ma \cite{cjm}, and Davis \cite{davis} provide structural and marginal restrictions. These minimum-counterexample reductions frame the remaining mixed problem.
+
+Let $K$ be a finite connected loopless bridgeless multigraph with $n\ge2$ vertices. Partition its edge labels into $S$ and $P$. For $e\in S$ replace $e$ by a path of length $\ell_e\ge2$, all new internal vertices distinct; for $e\in P$ replace $e$ by a bundle of $h_e\ge2$ parallel edges. Denote the resulting graph by $G(K)$ or simply $G$. It remains connected, loopless and bridgeless. Define core edge weights
+\[
+w_e=\ell_e^{-1}\quad(e\in S),\qquad w_e=h_e\quad(e\in P).
+\]
+The weighted spanning-tree partition function of $K$ is
+\[
+\tau_w(K)=\sum_{T\text{ spanning tree of }K}\ \prod_{e\in T}w_e.
+\]
+All parallel labels are distinct. In the length-two case these weights are precisely the $1/2$ and $2$ conductances appearing in the paired-core reduction of \cite{chen,davis}.
+
+\section{The local orientation--tree comparison}
+
+Let $L$ be a vertex cover of $K$ with $|L|=a\ge2$ and let $R=V(K)\setminus L$, an independent set of $b$ vertices. Multiple core edge labels are allowed. We call a vertex of $R$ a column. For a column $i$ let $S_i,P_i$ be its incident path and bundle labels, and put
+\[
+s_i=|S_i|,\quad p_i=|P_i|,\quad k_i=s_i+p_i,\quad
+B_i=\sum_{e\in P_i}h_e,\quad q_i=B_i-2p_i,\quad
+d_i=\sum_{e\in P_i}h_e+\sum_{e\in S_i}\ell_e^{-1}.
+\]
+Every column has degree $k_i\ge2$ by bridgelessness. Its distinct neighbors are in $L$.
+
+For a neighbor $u\in L$ of $i$ define
+\[
+\eta_{iu}=
+\begin{cases}
+1,&\text{if a bundle link joins }i,u,\\
+1-\displaystyle\prod_{\substack{e\in S_i\\e=iu}}
+\left(1-\dfrac1{2^{\ell_e}-1}\right),&\text{otherwise}.
+\end{cases}
+\]
+The following positive quantities will be local lower factors:
+\begin{equation}\label{eq:local}
+\mathcal A_i=\prod_{e\in S_i}(2^{\ell_e}-1)
+       \left(1+\sum_u\eta_{iu}\right),\qquad
+\mathcal C_i=2^{s_i+B_i}-2,\qquad
+\mathcal R_i=\frac{\mathcal A_i\mathcal C_i}
+{d_i^2\prod_{e\in S_i}\ell_e^2}.
+\end{equation}
+
+\begin{lemma}[Column orientation factors]\label{lem:orient}
+Suppose deleting the column $i$ and all its incident links leaves a graph $G'$ that is connected, loopless, and bridgeless. Then
+\[
+A(G)\ge\mathcal A_i A(G'),\qquad
+C(G)\ge\mathcal C_i C(G').
+\]
+\end{lemma}
+\begin{proof}
+Given an acyclic orientation of $G'$, fix a topological ordering of its vertices and restrict it to $L$. Every new bundle must be coherent, meaning that all its parallel edges point in the same direction. Each new path can be coherent in one of two directions or incoherent in $2^{\ell_e}-2$ ways. An incoherent path cannot participate in a directed traversal between its endpoints.
+
+For any specified subset of coherent paths, list the \emph{distinct} left vertices with at least one coherent link to $i$. All coherent links from a particular such vertex have the same direction. A cut in this increasing list makes all preceding vertices point into the column and all succeeding ones receive links from the column. There are exactly one more such cuts than distinct listed neighbors. Every directed traversal through the column from left to left then strictly increases the chosen order. Paths in the old acyclic orientation also increase that order whenever they go between distinct left vertices, so these choices create no directed cycle. Summing over coherent-path subsets gives $\mathcal A_i$: before the cut factor, path inclusion has formal weight $1$ and exclusion weight $2^{\ell_e}-2$, so the normalized inclusion probability is $1/(2^{\ell_e}-1)$ and the mean number of distinct listed neighbors is $\sum_u\eta_{iu}$. Different choices and old orientations yield different new orientations.
+
+Given a totally cyclic orientation of $G'$, it is strongly connected because $G'$ is connected. Orient every new path coherently, and orient all individual new bundle edges arbitrarily. There are $2^{s_i+B_i}$ assignments; omit the two assignments in which every link points entirely into, or entirely out of, the column. Any remaining assignment connects the column in both directions to the old strongly connected graph. Coherent paths also place every internal path vertex in that strong orientation. These are distinct choices, giving $\mathcal C_i$ extensions.
+\end{proof}
+
+\begin{lemma}[Local factor]\label{lem:factor}
+For all columns, $\mathcal R_i\ge c$, where $c=567/512>1$. If, in addition, the column has at least two distinct left neighbors, then
+\[
+\mathcal R_i\ge42/25.
+\]
+The latter constant is sharp for the constructed local orientation factor in \eqref{eq:local}, not asserted sharp for the actual graph ratio.
+More generally $\mathcal R_i\ge c(50/49)^{q_i}$, a useful estimate for the absolute bound below.
+\end{lemma}
+\begin{proof}
+For this proof abbreviate $p=p_i$, $s=s_i$, $k=p+s$, $B=B_i=2p+q$, and $d=d_i$. Since $2(2^\ell-1)/\ell^2\ge3/2$ for every integer $\ell\ge2$ and $d\le B+s/2$, the local formula gives
+\[
+\mathcal R_i\ge
+(1+\mathbf 1_{\{p>0\}})
+(3/2)^s2^B(1-2^{1-s-B})/(B+s/2)^2 .
+\]
+The elementary path inequality is checked at $\ell=2,3$ and increases thereafter, using $2\ell^2>(\ell+1)^2$ for $\ell\ge3$. If $p>0$, then $2p+s/2\ge5/2$ because $k\ge2$. Increasing integer $q$ by one multiplies this lower bound by at least $2(5/7)^2=50/49$; the factor $1-2^{1-s-B}$ also increases. If $p=0$, then $q=0$. Hence
+\[
+\mathcal R_i\ge R'_k(p)(50/49)^q,\qquad
+R'_k(p)=
+\frac{(1+\mathbf 1_{\{p>0\}})(3/2)^{k-p}4^p(1-2^{1-k-p})}
+{[(k+3p)/2]^2}.
+\]
+For $k=2$, the three values are $9/8,36/25,7/4$. For $k=3$, the four values are $9/8,7/4,20/9,31/9$. For $k\ge4$, the ratio for $p=0$ to $p=1$ is at least $2(8/3)(4/7)^2>1$, and each successive ratio for $p\ge1$ is at least $(8/3)(7/10)^2>1$. Therefore the minimum for $k\ge4$ occurs at zero, where
+\[
+R'_k(0)=4(3/2)^k(1-2^{1-k})/k^2.
+\]
+At $k=4$ this is $567/512$, the ratio at $k=5$ to $k=4$ is $36/35>1$, and for $k\ge5$ each successive ratio is at least $(3/2)(5/6)^2=25/24>1$. This proves the universal and excess estimates.
+
+We prove the stronger bound for at least two distinct neighbors. First, varying one path length $\ell\ge3$, the corresponding factor of $\mathcal A_i/\prod_{S_i}\ell_e^2$ is proportional to
+\[
+\frac{U(2^\ell-1)+V}{\ell^2},
+\qquad U\ge1,\quad 0\le V\le1.
+\]
+Indeed all other path factors are fixed. The part of the bracket independent of this path is $U$, and the increment to its neighbor's coherence probability when this path is included is $V/(2^\ell-1)$. The numerator at $\ell+1$ is at least twice that at $\ell$, since $U\ge V$. The displayed ratio strictly increases for integer $\ell\ge3$, while $d_i$ decreases and $\mathcal C_i$ remains unchanged. Thus for a lower bound we may reduce every path length to two or three.
+
+If $p\ge1$ and $k\ge3$, the previous crude factor is at least $7/4$: this follows directly from the $k=3$ table, and for $k\ge4$ from the first $p$-jump bound and $R'_k(0)\ge c$. The case $k=2,p=2$ also gives at least $7/4$. For $k=2,p=s=1$ and distinct neighbors, reducing the path length to two or three as above, the local factor at bundle size two is respectively
+\[
+\frac{7\cdot6}{5^2}=\frac{42}{25},
+\qquad
+\frac{15\cdot6}{7^2}=\frac{90}{49}.
+\]
+These bounds continue to hold for larger bundles. In fact the acyclic factor is independent of bundle size, and a one-edge increment multiplies the cyclic factor by at least two while changing the denominator by $(d+1)^2/d^2$. This is an improvement for $d\ge5/2$. The exceptional first increment from bundle size two when the path length is three has $d=7/3$, and its exact ratio is $(14/6)(7/10)^2=343/300>1$; thereafter $d\ge10/3$. Both small cases are at least $42/25$, with equality in the length-two case.
+
+It remains to consider $p=0$ and the reduced lengths two or three. If length-two paths meet at least two distinct neighbors, the bracket in \eqref{eq:local} is at least $5/3$. If length-two paths meet only one neighbor and another neighbor has a length-three path, the bracket is at least $1+1/3+1/7=31/21$. A length-three path additionally contributes a factor $28/27$ over the crude bound $3/2$, since $2(2^3-1)/3^2=(3/2)(28/27)$. If all paths have length three and $k\ge3$, the bracket is at least $9/7$ and the extra product factor at least $(28/27)^3$. In the latter all-length-three case, the actual weighted degree is $k/3$, so the earlier hypothetical denominator $(k/2)^2$ can be improved by a factor $9/4$. The three resulting lower bounds
+\[
+c\,\frac53,\qquad c\,\frac{31}{21}\frac{28}{27},\qquad
+c\,\frac97\left(\frac{28}{27}\right)^3\frac94
+\]
+all strictly exceed $42/25$ by direct integer comparison. Finally, if $k=2$ and both paths have length three to distinct neighbors, the exact local factor is $63\cdot2/6^2=7/2$. This exhausts the cases.
+\end{proof}
+
+\section{Schur leverage and deletion}
+
+The spanning-tree counts have an exact network form:
+\begin{equation}\label{eq:tau}
+\tau(G)=\left(\prod_{e\in S}\ell_e\right)\tau_w(K).
+\end{equation}
+To see this, a substituted path uses all its edges when connecting its terminals in the projected tree, and otherwise omits exactly one edge (there are $\ell_e$ such choices). Omitting more would isolate a new internal vertex. A bundle contributes exactly one edge when connecting its endpoints ($h_e$ choices), and none otherwise. These independent choices are in bijection with spanning trees of $K$, proving \eqref{eq:tau}.
+
+Let $w_i$ be the vector indexed by $L$ of aggregate weights of links from column $i$ to each neighbor. The diagonal entries of the weighted core Laplacian on $R$ are $d_i$, and there are no off-diagonal entries within that independent set. Eliminating the columns in a matrix-tree determinant by the Schur complement gives
+\begin{equation}\label{eq:schur}
+\tau_w(K)=\left(\prod_{i\in R}d_i\right)\tau(L_{\mathrm{eff}}),
+\quad
+L_{\mathrm{eff}}=L_{K[L],w}+\sum_{i\in R}M_i,\qquad
+M_i=\operatorname{diag}(w_i)-\frac{w_iw_i^{\mathsf T}}{d_i}.
+\end{equation}
+Here $\tau(L)$ denotes any cofactor of a weighted Laplacian on $L$. This effective Laplacian is the Laplacian of a connected weighted graph on $L$; a walk through a column is replaced by the effective edge between its two left neighbors. Each $M_i$ is positive semidefinite, annihilates constants, and vanishes exactly when $i$ has only one distinct neighbor. The matrix $L_{\mathrm{eff}}$ is positive definite on the orthogonal complement of the constant vector.
+
+Define the leverage of a column by
+\begin{equation}\label{eq:leverage}
+t_i=\tr(L_{\mathrm{eff}}^+M_i)\ge0,
+\end{equation}
+where $+$ denotes the inverse on that orthogonal complement and zero on constants. Then
+\begin{equation}\label{eq:trace}
+\sum_{i\in R}t_i\le a-1.
+\end{equation}
+Indeed $\sum M_i\preceq L_{\mathrm{eff}}$, and taking the normalized trace on this subspace proves the bound. There is also a useful probabilistic identity:
+\begin{equation}\label{eq:mean}
+t_i=\mathbb E_w[\deg_T(i)]-1,
+\end{equation}
+where $T$ is distributed proportionally to its core tree weight. Scale all incident edge weights at $i$ by $z$. The logarithmic derivative at $z=1$ of the weighted spanning-tree partition function equals the mean incidence count on the right side before subtraction. In \eqref{eq:schur}, $d_i$ and $M_i$ both scale by $z$, giving logarithmic derivative $1+t_i$. This proves \eqref{eq:mean}.
+
+\begin{theorem}[Sparse deletion criterion]\label{thm:deletion}
+Suppose $i\in R$ can be deleted so that $K-i$ remains connected and the corresponding replacement graph $G'$ is loopless and bridgeless. If $t_i<1$, then
+\begin{equation}\label{eq:criterion}
+\frac{\rho(G)}{\rho(G')}\ge\mathcal R_i(1-t_i)^2 .
+\end{equation}
+In particular $\mathcal R_i(1-t_i)^2>1$ implies strict ratio decrease under deletion. There is the exact stronger lower bound
+\[
+\frac{\rho(G)}{\rho(G')}\ge
+\mathcal R_i\,\Prob_w(\deg_T(i)=1)^2.
+\]
+\end{theorem}
+\begin{proof}
+On the orthogonal complement of constants put
+\[
+U_i=L_{\mathrm{eff}}^{-1/2}M_iL_{\mathrm{eff}}^{-1/2}.
+\]
+When $K-i$ is connected, $L_{\mathrm{eff}}-M_i$ is positive definite there. The eigenvalues of $U_i$ hence lie in $[0,1)$ and sum to $t_i$. Formula \eqref{eq:schur} shows that the ratio of the core tree counts under deletion is
+\[
+\frac{\tau_w(K)}{\tau_w(K-i)}=d_i\det(I-U_i)^{-1}.
+\]
+For $t_i<1$, the elementary product inequality for nonnegative eigenvalues yields $\det(I-U_i)\ge1-t_i$. Combining with \eqref{eq:tau} and Lemma \ref{lem:orient} proves \eqref{eq:criterion}. A weighted core tree in which $i$ has degree one consists of a weighted tree of $K-i$ and one incident edge of total weight $d_i$. Therefore
+\[
+\Prob_w(\deg_T(i)=1)=d_i\,\tau_w(K-i)/\tau_w(K)=\det(I-U_i),
+\]
+which gives the stronger exact form.
+\end{proof}
+
+\begin{lemma}[Linear anchor]\label{lem:anchor}
+There is a subset $R_0\subseteq R$ with $|R_0|\le2(a-1)$ such that the subgraph induced on $L\cup R_0$ is connected and bridgeless. Deleting any set of columns outside $R_0$ preserves connectedness and bridgelessness of the core.
+\end{lemma}
+\begin{proof}
+Start an ear sequence in $K$ from a single left vertex. Each unvisited connected component has at least two attachments into the visited graph, because one would give a bridge. Connect the exterior endpoints of two attachments by a path within that component (possibly of length zero), obtaining an ear whose old endpoints may coincide and whose internal vertices are new. Continue until every vertex is reached, adding remaining edges individually. The existence of parallel edges causes no problem; an ear may be a digon.
+
+Keep each ear introducing at least one new left vertex. Also keep any ear introducing only a new right vertex that is an endpoint of a kept left-introducing ear. Since $R$ is independent, such a right-only ear introduces exactly one right vertex and has two old left endpoints. Every endpoint of a kept ear is therefore present in the initial singleton or in an earlier kept ear. Their union contains every left vertex and is connected and bridgeless: for example direct each ear coherently to obtain a strong orientation of this union.
+
+For a kept left-introducing ear, let $\ell$ and $r$ count its new left and right vertices, and let $q$ count its right endpoint incidences, counting both if the endpoints coincide. Independence of $R$ implies $r+q\le\ell+1$, by counting alternation between left and right along the path (consecutive left vertices are allowed). Every retained right-only ear can be charged to a right endpoint incidence of a kept ear. Thus the total number of right vertices retained is at most $\sum(r+q)\le\sum(\ell+1)\le2(a-1)$. Add every core edge between retained vertices; connectedness and bridgelessness persist.
+
+Every other right vertex has at least two incident core edge labels. Adding such a vertex to the anchor together with its incident edges preserves connectedness and bridgelessness: each edge has a return path via another incidence and an anchor path between their left endpoints, possibly a length-zero anchor path in the case of parallel edges. This proves the last assertion.
+\end{proof}
+
+\begin{theorem}[Linear reduction of the independent complement]\label{thm:linear}
+If $K$ has a vertex cover of size $a\ge2$ and an independent complement of size $b\ge\lceil13(a-1)/2\rceil$, then there exists a column whose deletion preserves a connected loopless bridgeless core and strictly decreases $\rho(G)$. Repeated deletions reduce to a core having fewer than $\lceil13(a-1)/2\rceil$ vertices outside the same cover.
+\end{theorem}
+\begin{proof}
+Use Lemma \ref{lem:anchor}. There are at least $9(a-1)/2$ columns outside the anchor. By \eqref{eq:trace}, one such column $i$ has $t_i\le2/9$. Its deletion is admissible. If $t_i=0$, Lemma \ref{lem:factor} gives $\mathcal R_i>1$, so \eqref{eq:criterion} is strict. If $t_i>0$, the column has at least two distinct neighbors, and
+\[
+\mathcal R_i(1-t_i)^2\ge
+\frac{42}{25}\left(\frac79\right)^2=\frac{2058}{2025}>1.
+\]
+The theorem follows by iteration, each deletion removing at least one edge and vertex without changing the left cover.
+\end{proof}
+
+More precisely, the same proof gives strict deletion whenever $b>[2+1/(1-5/\sqrt{42})](a-1)$. At equality in this real threshold the criterion gives nonincrease, which also contradicts minimum size if the ratio is less than one. For complete bipartite cores the two-column anchor replaces the initial $2(a-1)$ term by $2$. Thus a minimum-size counterexample in the mixed replacement class cannot have an independent complement of the size stated in Theorem \ref{thm:linear}. This is a sparse reduction, not a claim that every remaining core satisfies the conjecture.
+
+\section{Absolute bounds for simple bounded-cover cores}
+
+\begin{theorem}\label{thm:boundedcover}
+Fix $a\ge2$ and let $K$ now be simple, with a vertex cover of size $a$ and independent complement of size $b$. Put $e_0=|E(K[L])|$, and let $Q_0$ be the sum of $h_e-2$ over bundle links within the cover, with $Q_R$ the analogous sum over links incident to the independent complement. Then
+\begin{equation}\label{eq:cover}
+\rho(G)\ge
+2^{-2a(a-1)}(3/4)^{e_0}a^2
+c^b(50/49)^{Q_R}2^{Q_0}
+\left(\frac{a-1}{2ab+4e_0+Q_R+2Q_0}\right)^{2(a-1)}.
+\end{equation}
+For every fixed $a$, this is strictly greater than one uniformly over all such cores and replacement lengths as soon as $b$ is sufficiently large. If $K=K_{a,b}$ with $a,b\ge2$, the leading anchor factor can be replaced by $2^{-2a}$.
+\end{theorem}
+\begin{proof}
+Choose an anchor as in Lemma \ref{lem:anchor}, including all cover edges. Fix a strong orientation of that anchor core, and lift it to the replacement graph: each anchor path is coherent, and each anchor bundle has one designated edge following the core orientation, while the remaining edges are arbitrary. At each anchor column this gives at least $2^{B_i-p_i}\ge2^{-k_i}\mathcal C_i\ge2^{-a}\mathcal C_i$ choices, since simplicity gives degree at most $a$. Each nonanchor column contributes $\mathcal C_i$ strongly connected extensions independently. Left-left bundle links in the anchor contribute $2^{h_e-1}$ choices.
+
+For acyclic orientations, fix an order on the left vertices. Each column provides $\mathcal A_i$ choices as in Lemma \ref{lem:orient}. Each cover-cover bundle is coherently directed forward, and a cover-cover path is either incoherent or follows that forward order, giving $2^{\ell_e}-1$ choices. The resulting orientations are acyclic by the same increasing-order argument.
+
+By \eqref{eq:tau} and \eqref{eq:schur}, the factors $d_i\prod_{S_i}\ell_e$ appear in the tree count. Each local ratio contributes at least $c(50/49)^{q_i}$ by Lemma \ref{lem:factor}. For a path inside the cover, its orientation contribution divided by the square tree factor is at least
+$(2^{\ell_e}-1)/\ell_e^2\ge3/4$. For a cover bundle it is at least $2^{h_e-1}\ge(3/4)2^{h_e-2}$.
+
+The effective Laplacian has trace at most
+\[
+2\sum_{e\in E(K[L])}w_e+\sum_{i\in R}d_i
+\le4e_0+2Q_0+2ab+Q_R.
+\]
+The first inequality follows from the explicit formula for $M_i$, the second from simplicity and the replacement length bounds. Weighted matrix-tree and AM--GM on the $a-1$ positive eigenvalues yield
+\[
+\tau(L_{\mathrm{eff}})
+\le \frac1a
+\left(\frac{4e_0+2Q_0+2ab+Q_R}{a-1}\right)^{a-1}.
+\]
+Combine all orientation and tree factors, using the anchor bound $|R_0|\le2(a-1)$, to obtain \eqref{eq:cover}. For a complete bipartite core two columns are a connected bridgeless anchor, giving the stronger factor.
+
+For $b\ge50$, the logarithmic derivatives in the two nonnegative excess variables of the corresponding right-hand side are bounded below respectively by $\log(50/49)-1/b\ge1/50-1/b\ge0$ and $\log2-2/b>0$. Thus setting both excesses to zero weakens the bound. Also $e_0\le a(a-1)/2$, and increasing $e_0$ decreases the right-hand side. For fixed $a$ the remaining factor is a positive constant times $c^b$ divided by a polynomial of degree $2(a-1)$ in $b$, tending to infinity. This proves the absolute assertion.
+\end{proof}
+
+This absolute bound and the deletion theorem concern different conclusions. The former proves the conjectured inequality for all sufficiently large simple bounded-cover cores; the latter is a strict comparison for arbitrary multigraph cores, with a linear size threshold, regardless of whether the small comparison graph satisfies the conjecture.
+
+\section{Dense compressed cores with arbitrary lengths}
+
+The following estimate is complementary to the vertex-cover reduction. It is stated for multigraph cores and does not require a bounded cover.
+
+\begin{theorem}\label{thm:dense}
+Let $K$ have $n\ge2$ vertices and $m$ edges, and let $G$ be its mixed replacement graph as above. Writing $r=n-1$, $s=|S|$, and $p=|P|$, one has
+\begin{equation}\label{eq:dense}
+\rho(G)\ge
+(16/27)^r(3/2)^s 2^{\sum_{e\in P}h_e}/\tau_w(K)^2 .
+\end{equation}
+If $m\ge15r$, this gives $\rho(G)>1$ for every choice of replacements.
+\end{theorem}
+\begin{proof}
+Use the ear argument of Lemma \ref{lem:anchor} beginning at a single vertex, now retaining every ear including unused old edges. An ear of length $j$ adds $j-1$ new vertices, so there are precisely $m-r$ ears. Choosing either coherent orientation independently for each yields $C(K)\ge2^{m-r}$. Lift each strong core orientation to a strong orientation of $G$: paths are coherent, each bundle has one designated edge following the core direction and its remaining edges arbitrary. Thus
+\[
+C(G)\ge2^{s+\sum_{e\in P}h_e-r}.
+\]
+
+Choose any core spanning tree $T$. For a subset $F\subseteq S$, coherent path links are those in $F$. The remaining paths have $2^{\ell_e}-2$ incoherent orientations. Consequently
+\[
+A(G)=\sum_{F\subseteq S}A(K[P\cup F])\prod_{e\in S\setminus F}(2^{\ell_e}-2).
+\]
+The forest $(T\cap P)\cup(T\cap F)$ has $|T\cap P|+|T\cap F|$ edges. Any orientation of this forest extends to an acyclic orientation of the indicated core subgraph by a topological ordering. Summing the resulting lower bound yields
+\[
+A(G)\ge
+2^{|T\cap P|}
+\prod_{e\in S\setminus T}(2^{\ell_e}-1)
+\prod_{e\in S\cap T}2^{\ell_e}.
+\]
+Divide the product of these two orientation bounds by \eqref{eq:tau} squared. Every path link outside $T$ contributes at least $3/2$, and every path in $T$ at least $16/9$ (the latter is the minimum of $2^{\ell+1}/\ell^2$ over integers $\ell\ge2$, attained at three). Every bundle contributes at least $2^{h_e}$, with an additional factor two when in $T$. Thus each of the $r$ tree labels gains at least $32/27$ over its basic factor. The strong-orientation loss $2^{-r}$ gives $\left(16/27\right)^r$ in \eqref{eq:dense}.
+
+The weighted Laplacian trace bound gives
+\[
+\tau_w(K)\le\frac1n
+\left[\frac{2(\sum_{e\in S}1/\ell_e+\sum_{e\in P}h_e)}{r}\right]^r .
+\]
+Use $\sum_{S}1/\ell_e\le s/2$ and let $q=\sum_{P}(h_e-2)$. For $m/r\ge15$ the function $2^q/(s+4p+2q)^{2r}$ increases in $q\ge0$, as its logarithmic derivative is at least $\log2-4/15>0$. Consequently
+\[
+\rho(G)\ge n^2\left[
+\frac{(16/27)(3/2)^x4^y}{(x+4y)^2}
+\right]^r,\qquad x=s/r,\quad y=p/r.
+\]
+For fixed $u=x+y\ge15$ the base increases with $y$ because the derivative of its logarithm is $\log(8/3)-6/(u+3y)>0$. At $y=0$ it is $(16/27)(3/2)^u/u^2$, increasing for $u\ge15$ and exceeding one at $u=15$:
+$16\cdot3^{15}=229582512>199065600=27\cdot2^{15}\cdot225$. This proves the strict inequality.
+\end{proof}
+
+The core density in Theorem \ref{thm:dense} need not reflect graph density after subdivisions. For example a complete core on $31$ vertices, with $400$ of its $465$ edges replaced by paths of length two and $65$ by digons, gives actual density $930/430$; it is neither simple nor of minimum degree three. The contrast with the preceding sparse deletion theorem is important: known paired-edge probabilities in a minimum counterexample give a core density restriction below five \cite{davis}, so the dense theorem does not eliminate that difficult minimum-counterexample regime.
+
+\section{Additional restrictions in the minimum paired regime}
+
+\emph{This section concerns only the minimum paired-counterexample setting of \cite{cjm,davis}.}
+Consider a connected loopless bridgeless mixed core whose substitutions are all of length or multiplicity two, with these classes maximal in the original cycle matroid. Assume the corresponding graph is a counterexample with the fewest edges among connected loopless bridgeless graphs. The connected-matroid and paired-class reductions are prior, as are Davis's marginal and cut restrictions; we use specifically
+\begin{equation}\label{eq:pairedprior}
+\frac35<\mathbb P_w(e\in T)<\frac45\quad(e\in P),
+\qquad
+\frac15<\mathbb P_w(e\in T)<\frac25\quad(e\in S),
+\end{equation}
+and the facts that no three-edge bond contains a parallel pair and no triangle contains a series pair. These conditions apply in the series-path representation used below because the quantities are cycle-matroid invariants.
+
+\begin{theorem}\label{thm:degree3}
+In this setting a degree-three core vertex cannot have all three incident labels of type $S$.
+\end{theorem}
+\begin{proof}
+First, deleting any degree-three core vertex $i$ leaves a connected core $H_K$: every component of $K-i$ needs at least two attachments to $i$, or a core edge is a bridge, and there are only three attachments in total. If a bridge $e$ of $H_K$ is type $P$, it is not a bridge of the actual replacement graph. Suppose a bridge of $H_K$ is type $S$. Its two shores have incidence counts one and two to the removed vertex in $K$, since neither count can be zero. Let $f$ be the lone incidence on the first shore. If $f$ is type $S$, every cycle through either of the paths corresponding to $e$ and $f$ must use both entire paths, giving a series class of at least four elements rather than two. If $f$ is type $P$, isolating that shore by both bundle edges of $f$ and one edge of the path of $e$ gives a three-edge bond in the original graph. Both shores of this cut are connected by the remaining links, and it contains a parallel pair, excluded by \cite{davis}. Thus the replacement of $H_K$ is connected and bridgeless, and the local deletion criterion applies.
+
+If all three incident links are type $S$, \eqref{eq:pairedprior} gives $\mathbb E_w\deg_T(i)<6/5$, so by \eqref{eq:mean} the leverage is $t_i<1/5$. Even if all three links have the same left neighbor, the local bracket is at least $1+(1-(2/3)^3)=46/27$; more distinct neighbors only increases it. Hence $\mathcal A_i\ge46$, $\mathcal C_i=6$, and the local tree factor $d_i\prod_{S_i}\ell_e=12$. Thus $\mathcal R_i\ge23/12$. Theorem \ref{thm:deletion} gives a strictly larger ratio than the smaller replacement graph, since $(23/12)(4/5)^2=92/75>1$. This contradicts minimality.
+\end{proof}
+
+\begin{theorem}\label{thm:parallel}
+In this minimum paired setting every compressed parallel class has size at most two. A class of size two must consist of two $S$ labels, and its endpoints have compressed degree at least four. If the minimum counterexample is chosen in addition to have the fewest single edges, there is the further restriction \eqref{eq:remaining} below.
+\end{theorem}
+\begin{proof}
+Parallel $P$ labels would form a larger actual parallel class, and a parallel $P$ and $S$ label together would form an actual triangle containing a series pair, forbidden by \cite{davis}. Thus consider $k\ge2$ parallel labels, all type $S$, with terminals $u,v$.
+
+Remove their $k$ paths, obtaining the exterior $H$. If $H$ is disconnected, it has two components containing the respective terminals, each bridgeless (else the original graph would have a bridge). Then the original replacement graph is the one-vertex unions of these two components and the central graph of $k$ internally disjoint length-two paths. The latter is series--parallel and satisfies the product inequality by \cite{nr}; the smaller components do so by minimality, with an isolated vertex contributing one. This contradicts multiplicativity over one-vertex unions. Hence $H$ is connected.
+
+Any bridge of $H$ separates $u,v$, as all other bridges would remain bridges in the original graph. Adding a single digon or a single length-two path between the terminals consequently gives smaller connected loopless bridgeless graphs. Let $H'$ be the result of identifying the terminals, keeping edge labels, and let $A,C,\tau$ and $A',C',\tau'$ denote the counts on $H$ and $H'$. The latter is loopless: all parallel $S$ paths were removed and a direct $P$ pair at these terminals is forbidden. It is also bridgeless because identifying the endpoints makes each terminal-separating bridge cyclic. Thus $A'\!>0$, $C'\!>0$, $\tau,\tau'\!>0$, and $A\ge A'$ and $C'\ge C\ge0$ by the usual lifting and projection of acyclic and strong orientations. Put $x=A/A'\ge1$ and $r_1=\tau'/\tau>0$.
+
+The standard two-terminal formulas used in \cite{chen,dg} give the counts
+\[
+\begin{array}{c|ccc}
+& A&C&\tau\\ \hline
+\text{one digon}&A+A'&C+3C'&\tau+2\tau'\\
+\text{one length-two path}&3A+A'&C+C'&2\tau+\tau'.
+\end{array}
+\]
+For $k$ parallel paths of length two, they give by induction the exact counts
+\begin{equation}\label{eq:parallelcounts}
+3^k A+(3^k-2^k)A',\qquad C+(2^k-1)C',\qquad
+2^k\tau+k2^{k-1}\tau'.
+\end{equation}
+Indeed identifying the terminals after $j$ paths have been attached gives $H'$ and $j$ digon blocks, multiplying each primed count by $2^j$. Apply the single-path formula to this graph and repeat.
+
+A core spanning tree includes a specific one of these $S$ labels with probability $r_1/(2+kr_1)$ by the exact weighted tree formula. Inequality \eqref{eq:pairedprior} gives $(5-k)r_1>2$, so $k\le4$. Compare the ratio of the original $k$ parallel paths to the smaller single-digon replacement. For $k=4$, \eqref{eq:parallelcounts} gives a ratio of ratios at least $73\cdot4/256>1$, using $x\ge1$ and $C'\ge C$. For $k=3$, one has $r_1>1$, and the ratio of ratios is at least
+\[
+\frac{46(1+2r_1)^2}{16(2+3r_1)^2}>\frac{414}{400}>1.
+\]
+The function $(1+2r_1)/(2+3r_1)$ is increasing. In either case the smaller graph satisfies the conjecture, contradicting the counterexample. Thus $k=2$.
+
+For two parallel paths the exact counts in \eqref{eq:parallelcounts} are
+\[
+9A+5A',\qquad C+3C',\qquad 4\tau+4\tau'.
+\]
+Their ratio divided by the single-digon ratio is
+\begin{equation}\label{eq:compP}
+\frac{9x+5}{x+1}\left(\frac{1+2r_1}{4+4r_1}\right)^2.
+\end{equation}
+By \eqref{eq:pairedprior}, $r_1>2/3$. If $x\ge4$, \eqref{eq:compP} is strictly greater than $(41/5)(7/20)^2=2009/2000>1$. If $r_1\ge11/10$, it is at least $7(8/21)^2=448/441>1$. Hence both conditions are excluded. In the remaining range $x<4$, $r_1<11/10$, the ratio divided by that for the smaller single-path replacement is
+\begin{equation}\label{eq:compS}
+\frac{9x+5}{3x+1}\,
+\frac{C+3C'}{C+C'}\left(\frac{2+r_1}{4+4r_1}\right)^2.
+\end{equation}
+If $C'\ge2C$, this is at least
+\[
+\frac{41}{13}\frac73\left(\frac{31}{84}\right)^2
+=\frac{275807}{275184}>1,
+\]
+again a contradiction. Thus $C'<2C$ (in particular $C>0$). If either terminal has core degree at most three, after removing the two parallel paths its exterior degree is at most two, giving $C'\ge2C$ by the terminal cut inequality \cite[Lemma 6(1)]{chen}. Both endpoints therefore have degree at least four.
+
+Finally choose the minimum-edge counterexample with the fewest single edges, meaning edges without parallel mates. Replace the double path by two digons in series through one fresh internal vertex. This retains the number of edges, preserves connectivity and bridgelessness, and strictly decreases the number of singles. The two-digon-series count triple is
+\[
+3A+A',\qquad5C+9C',\qquad4\tau+4\tau'.
+\]
+For example attach the first digon as a one-vertex union and use the single-digon formula for the second; identifying its endpoints instead attaches a digon directly to $H$. Since the tree counts are equal, the difference of the two orientation products, double path minus two digons in series, is exactly $6(A'C'-AC)$. If $C'/C\ge x$, the swap does not increase the ratio and gives a counterexample with fewer single edges, impossible. Thus any remaining double-$S$ class in this lexicographic minimum has the restrictions
+\begin{equation}\label{eq:remaining}
+1\le z:=C'/C<x<4,\qquad 2/3<r_1<11/10,\qquad z<2.
+\end{equation}
+\end{proof}
+
+These necessary conditions do not eliminate all double-$S$ classes. At the formal values $x=z=r_1=1$, for example, both \eqref{eq:compP} and \eqref{eq:compS} equal $63/64<1$. Exterior terminals can approximate these values in graphs not satisfying the full minimum-paired conditions: take a chain of $j$ equal parallel bundles, each of multiplicity $j$, so $x=2^j/(2^j-2)\to1$, $r_1=1$, and $z=2[(2^j-1)/(2^j-2)]^j-1\to1$. This demonstrates an obstruction to relying on unrestricted two-terminal inequalities alone; it is not a counterexample to the multiplicative conjecture.
+
+
+\begin{corollary}[Independent complements of minimum paired cores]\label{cor:paired5}
+Under the assumptions of this section, for every vertex cover of size $a$ and independent complement of size $b$, we have $b<5(a-1)$. In particular the independence number satisfies $\alpha(K)<5(|V(K)|-1)/6$.
+\end{corollary}
+\begin{proof}
+A degree-two column cannot consist of two $S$ links, since its expected spanning-tree degree would be less than $4/5$ by \eqref{eq:pairedprior}, whereas every spanning tree has degree at least one there. It cannot consist of an $S$ and a $P$ link, since deleting the vertex leaves a connected core (by the same component-attachment argument as for degree three), and a cut consisting of one path edge and the two bundle edges is a prohibited three-edge bond. Thus a degree-two column has two $P$ links to distinct neighbors, and its local factor is $21/8>9/4$. A degree-three column has distinct neighbors, since a double-$S$ class has endpoints of degree at least four. Its local factor, for $p=0,1,2,3$ bundle labels, is respectively $9/4,7/3,100/27,62/9$, using the exact local bracket; the first case is in fact prohibited by Theorem \ref{thm:degree3}.
+
+For degree $k\ge4$, write $p$ for the number of $P$ labels and $s=k-p$. By Theorem \ref{thm:parallel}, the $P$ neighbors are distinct and have no $S$ links, and each remaining neighbor's $S$ multiplicity $m$ is one or two. The coherent-group contribution $1-(2/3)^m$ is at least $5m/18$. Hence
+\[
+\mathcal R_i\ge
+(1+p+5(k-p)/18)\,
+\frac{(3/2)^{k-p}4^p\big(1-2^{1-k-p}\big)}
+     {((k+3p)/2)^2}.
+\]
+The right side is minimized over $p$ at zero. Indeed, each increase by one in $p$ increases the exponential factor by $8/3$ and increases both the linear and the factor $1-2^{1-k-p}$. For $p\ge1$ the denominator ratio is at least $(7/10)^2$, while for the first jump and $k\ge5$ it is at least $(5/8)^2$. Both give strict increase. At $k=4$ and $p=0$ the linear ratio supplies an additional factor $51/38$, giving $(8/3)(4/7)^2(51/38)>1$. At $p=0,k=4$ the lower bound is $1197/512>9/4$; it increases for $k\ge4$ because $(3/2)^k/k^2$ increases for those $k$, as do the other factors.
+
+Consequently every column has $\mathcal R_i\ge9/4$. If $a\ge2$ and $b\ge5(a-1)$, the anchor of Lemma \ref{lem:anchor} leaves at least $3(a-1)$ eligible columns. By the leverage sum bound one has $t_i\le1/3$, and Theorem \ref{thm:deletion} gives $\rho(G)/\rho(G')\ge(9/4)(2/3)^2=1$. Even nonincrease contradicts the minimum-edge hypothesis. The case $a=1$ is impossible in this setting: by bridgelessness every other vertex has at least two parallel links to the sole cover vertex, so Theorem \ref{thm:parallel} forces exactly two $S$ labels, already excluded for degree two. Finally take a maximum independent complement and rearrange $b<5(a-1)$ with $a+b=|V(K)|$.
+\end{proof}
+
+\section{An obstruction to pure-type interpolation}
+
+One cannot extend pure-subdivision and pure-bundle theorems merely by asserting that the minimum ratio over mixed pair choices on a fixed core occurs at a pure assignment. For the triangle core with every path or bundle of length two, exact counts are
+\[
+\begin{array}{c|rrr|c}
+\text{choice}&A&C&\tau&\rho\\ \hline
+\text{all paths}&62&2&6&31/9\\
+\text{all bundles}&6&46&12&23/12\\
+\text{two bundles, one path}&14&18&12&7/4 .
+\end{array}
+\]
+All three satisfy the conjecture, but the mixed ratio is lower than both pure ratios. These identities follow either from the preceding network counts and direct orientation enumeration or ordinary deletion--contraction. They are an obstruction to a proposed proof route, not counterexamples to the conjecture.
+
+\section{Verification and limitations}
+
+The local orientation factors, tree projection, anchor construction, Schur-complement comparison and the stronger linear threshold have received independent internal proof checks. The inequality-driving local factor calculations are rational comparisons, with small integer case lists explicitly given above. Supplemental exact rational tests checked 180 randomly generated multigraph-core Schur identities and anchor bounds, 754 outside-column deletions, 736 eligible determinant comparisons, and 4,950 local columns with at least two distinct neighbors, including the extremal local factor $42/25$. Additional independent checks covered 787 leverage traces, 5,145 simple paired scalar cases, 11,466 paired multigraph scalar cases and eight exact rational comparison identities. The degree-three and compressed parallel-class restrictions, the lexicographic swap, and the stronger paired complement restriction also received two independent internal audits. These tests complement the displayed analytic proofs. The leverage criterion is evaluable using weighted spanning-tree marginals or exact Laplacian inverses. The results are restricted to the stated replacement structures; they do not imply that all cores in the remaining mixed minimum-counterexample range satisfy the conjecture. The general multiplicative conjecture remains open in the scope studied here. No external peer-review, formal proof-checker certification, or first-priority claim is made.
+
+\begin{thebibliography}{99}
+\bibitem{mw} C. Merino and D. J. A. Welsh,
+\emph{Forests, colorings and acyclic orientations of the square lattice},
+Annals of Combinatorics 3 (1999), 417--429.
+\bibitem{cm} R. Conde and C. Merino,
+\emph{Comparing the number of acyclic and totally cyclic orientations with that of spanning trees of a graph},
+International Journal of Mathematics and Combinatorics 2 (2009), 79--89.
+\bibitem{nr} S. D. Noble and G. F. Royle,
+\emph{The Merino--Welsh conjecture holds for series--parallel graphs},
+European Journal of Combinatorics 38 (2014), 24--35.
+\bibitem{beke} C. Beke, G. K. Cs\'aji, P. Csikv\'ari and S. Pituk,
+\emph{The Merino--Welsh conjecture is false for matroids},
+Advances in Mathematics 446 (2024), 109674.
+\bibitem{cjm} J. Chen, X. Jin and T. Ma,
+\emph{On minimum-size matroid counterexamples to the multiplicative Merino--Welsh inequality},
+arXiv:2610.27706v1, October 20, 2026, \url{https://arxiv.org/abs/2610.27706v1}.
+\bibitem{vali} B. V\'ali,
+\emph{The Merino--Welsh conjecture for sparse and dense graphs},
+arXiv:2611.15008v1, November 11, 2026, \url{https://arxiv.org/abs/2611.15008v1}.
+\bibitem{chen} J. Chen,
+\emph{The multiplicative Merino--Welsh inequality for graphs of minimum degree at least three},
+arXiv:2612.32558v1, December 19, 2026, \url{https://arxiv.org/abs/2612.32558v1}.
+\bibitem{dg} C. M. da Fonseca and D. D. Goyal,
+\emph{The multiplicative Merino--Welsh conjecture for simple graphs},
+arXiv:2612.39953v1, December 23, 2026, \url{https://arxiv.org/abs/2612.39953v1}.
+\bibitem{schubr1} S. Schubr,
+\emph{Subdivisions, parallel bundles and the multiplicative Merino--Welsh ratio},
+Luminary Research Archive, LO-2026-0388v6, December 25, 2026,
+\href{https://doi.org/10.5281/zenodo.25643221}{doi:10.5281/zenodo.25643221}.
+\bibitem{schubr2} S. Schubr,
+\emph{The multiplicative Merino--Welsh inequality for matroids with series and parallel classes of size at least three},
+Luminary Research Archive, LO-2026-0646v4, December 25, 2026,
+\href{https://doi.org/10.5281/zenodo.25639039}{doi:10.5281/zenodo.25639039}.
+\bibitem{davis} C. Davis,
+\emph{Multiplicative Merino--Welsh conjecture}, research log, current version consulted December 29, 2026,
+\url{https://itsdavis.com/solved-conjectures/docs/merino-welsh-research/}.
+\end{thebibliography}
+\end{document}
