@@ -1,0 +1,161 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The sharp upper conformal risk extremum for Bernoulli starts: a fractional closed-form regime and certified computation in general}
+\author{Blake Stone\\Independent research, with substantial AI assistance}
+\date{December 29, 2026}
+\begin{document}
+\sloppy
+\maketitle
+\begin{abstract}
+For independent identically distributed monotone loss paths with Bernoulli initial losses, we determine an exact fractional-threshold upper extremum in a parameter regime including the three-path example left open in a recent mathematical audit. The proof uses a deterministic inequality relating the two-path and larger-sample deficits, followed by a two-stage independent drop construction. At every fractional threshold and all parameters we give a finite-algebraic characterization of the sharp supremum with uniform additive error. A deterministic smoothing map shows that smooth, no-fixed-jump and unrestricted right-continuous path classes have the same sharp supremum. This computational characterization does not assert an elementary formula in the remaining parameter region.
+\end{abstract}
+
+\section{Question and setup}
+Angelopoulos, Bates, Fisch, Lei and Schuster \cite{CRC} introduced conformal risk control for bounded monotone losses. The mathematical audit \cite{Audit} studies the sharp lower and upper limits for initially Bernoulli loss paths. Its fixed-start upper bound is attained by binary paths at integral thresholds and in certain fractional regimes; its second open question concerns the exact upper extremum for all fractional thresholds.
+
+Normalize the loss bound to one. Let $N\ge2$, $0\le d<N-1$ and $p\in[0,1]$. The loss paths $L_i:[0,1]\to[0,1]$ are independent and identically distributed, nonincreasing and right-continuous, with $L_i(0)$ Bernoulli$(p)$ and $L_i(1)=0$. Define
+\[
+t_i=\inf\{t:\sum_{k\ne i}L_k(t)\le d\},
+\qquad H=\sum_{i=1}^N L_i(t_i).
+\]
+The feasible sets are nonempty. The audit's original parameter is $d=N\alpha-1$ for target $\alpha$ and unit bound. Exchangeability gives $\mathbb E H=N\mathbb E L_*(T)$ for the corresponding rule on $n=N-1$ independent calibration paths and one fresh test path. Write $w_K=\Pr(\operatorname{Bin}(N,p)=K)$.
+
+We first give a closed form for a nontrivial low-fractional regime, then a certified computational answer for the full question. The underlying fixed-start comparison and the earlier lower extrema are due to the audit; we do not claim those antecedents.
+
+\section{A fractional closed-form regime}
+\begin{theorem}\label{closed}
+Suppose $N\ge3$, $0<d<1$, and
+\begin{equation}\label{condition}
+w_2\ge \frac{1-d}{d}\sum_{K=3}^N w_K\frac{\binom K2}{K-2}.
+\end{equation}
+Then the sharp supremum is
+\begin{equation}\label{value}
+\sup\mathbb E H=w_1+(1+d)w_2+2d\sum_{K=3}^Nw_K.
+\end{equation}
+It is attained by right-continuous paths without fixed-time jumps and is the same supremum on smooth paths. In particular, for $N=3$ and $0<p\le d<1$, condition \eqref{condition} holds and \eqref{value} is exact.
+\end{theorem}
+For the audit's example $N=3$, $p=1/2$, $d=9/10$, the exact upper extremum is $21/16=1.3125$. It improves on the earlier example $39/32$ and lies strictly below the universal fixed-start count upper $53/40$.
+
+\subsection*{Deterministic deficit inequality}
+Take a deterministic subset $S$ of $K\ge2$ active paths, so all start at one and end at zero. Inactive paths vanish identically and can be ignored in all holdout evaluations. Let $H_S$ be the holdout total restricted to the paths in $S$. Choose an index $j$ whose threshold $t$ in $S$ is earliest. By monotonicity and feasibility (attainment follows from right continuity),
+\[
+H_S\le\sum_{i\in S}L_i(t)\le d+L_j(t)\le1+d.
+\]
+This is the fixed-start upper bound of \cite{Audit}. Define $D_S=1+d-H_S\ge0$. For a pair $\{i,j\}$ use $D_{ij}$ for the deficit in its two-path holdout problem at the same threshold parameter $d$, not the pair's contribution to the larger holdout sum.
+
+\begin{lemma}\label{deficit}
+For every deterministic collection of $K\ge3$ active paths, $0<d<1$,
+\[
+\frac{D_S}{1-d}+
+\frac{\sum_{\{i,j\}\subset S}D_{ij}}{(K-2)d}\ge1.
+\]
+\end{lemma}
+\begin{proof}
+Choose an earliest threshold $t$ with held index $j$ as above. If $L_j(t)\le d$, the larger holdout total is at most $2d$, so $D_S\ge1-d$ and we are done. Otherwise $L_j(t)>d$, whereas every other loss at time $t$ is at most $d$, since their sum is at most $d$.
+
+Write $a_i=\inf\{u:L_i(u)\le d\}$ for the individual $d$-crossing time. Then $a_i\le t<a_j$ for all $i\ne j$. In the pair problem the two threshold times are simply the other path's crossings, hence
+\[
+H_{ij}=L_i(a_j)+L_j(a_i).
+\]
+All cross values $L_j(a_i)$ are at most one, and monotonicity gives $\sum_{i\ne j}L_i(a_j)\le\sum_{i\ne j}L_i(t)\le d$. Thus
+\[
+\sum_{i\ne j}H_{ij}\le K-1+d,\qquad
+\sum_{i\ne j}D_{ij}\ge (K-2)d.
+\]
+The remaining pair deficits are nonnegative. This proves the inequality, without assuming absence of simultaneous jumps.
+\end{proof}
+
+\subsection*{Averaging and equality}
+Conditional on exactly $K$ active indices, their paths are independent with the common conditional law given initial loss one. Let $\Delta_K$ be the expected deficit for $K$ paths drawn from that conditional law. The other case $p=0$ is trivial. By Lemma~\ref{deficit},
+\[
+\Delta_K\ge (1-d)(1-c_K\Delta_2)_+,\qquad
+c_K=\frac{\binom K2}{(K-2)d},\quad K\ge3,
+\]
+because the expectation of the sum of pair deficits is $\binom K2\Delta_2$. Counts zero and one have $H=0$ and $H=1$, respectively. Hence
+\[
+\mathbb E H=w_1+\sum_{K=2}^Nw_K(1+d-\Delta_K).
+\]
+The total deficit is at least
+\begin{align*}
+w_2\Delta_2+\sum_{K=3}^Nw_K(1-d)(1-c_K\Delta_2)_+
+&\ge (1-d)\sum_{K=3}^Nw_K\\
+&\quad+\Delta_2\left[w_2-(1-d)\sum_{K=3}^Nw_Kc_K\right]\\
+&\ge (1-d)\sum_{K=3}^Nw_K
+\end{align*}
+by \eqref{condition}. This gives the upper bound \eqref{value}.
+
+For equality, inactive paths vanish. Each active path drops from one to $d$ at an independent continuous uniform time in $(1/4,3/8)$, holds at $d$, then drops to zero at an independent continuous uniform time in $(5/8,3/4)$. The clocks of every path and the initial Bernoulli flags are all independent. For one active path $H=1$. For two active paths, the first drop makes the other pay one, while the first pays $d$ at the other's drop: $H=1+d$.
+
+For $K\ge3$ active paths, no active threshold is crossed during the first window because every excluding sum is at least $(K-1)d>d$. In the second window the drops are almost surely distinct. When exactly two active $d$-level paths remain, each sees an excluding sum $d$ and pays $d$. Previously departed paths had excluding sum at least $2d>d$ at their own departure and therefore pay zero. Thus $H=2d$. This proves equality in \eqref{value}, with no fixed-time jumps.
+
+For smooth paths replace each jump by a smooth decreasing ramp of arbitrarily short duration near its random clock (within separate windows). The probability that any two ramps overlap tends to zero by the union bound. If disjoint, the same plateau argument holds, with evaluation perhaps at the end of a ramp. Since $H\le N$, the smooth expectations converge to the same value. Finally, when $N=3$ the condition for $p>0$ simplifies to
+$3p^2(1-p)\ge 3p^3(1-d)/d$, or $p\le d$. This proves Theorem~\ref{closed}.
+
+\section{Smooth paths and certified computation at every threshold}
+A full elementary formula outside \eqref{condition} is not established here. We instead give the exact supremum as a uniformly computable limit of finite algebraic problems. We use amplitude and time discretization, then show that a finite-grid optimizer can be smoothed without decreasing its expected loss. The latter fact also applies to the more general independent-block model and common curve-law total variation constraints.
+
+Let $S$ be the supremum $\mathbb E H$ with the prescribed iid Bernoulli starts and zero terminal losses, first allowing all monotone right-continuous paths. For integers $K,q\ge1$, set $D=2q+4$ and let $\mathcal V_{K,q}$ be the finite collection of nondecreasing gain paths $Y=1-L$ taking values in $\{0,1/K,\ldots,1\}$, changing only at times on the grid $\{0,1/D,\ldots,1\}$, with initial gain zero or one and terminal gain one. Let $A_{K,q}$ denote the finite maximum of $\mathbb E H$ when the $N$ gain paths are independent draws from a common probability mass function on that finite collection, with probability $p$ on paths starting at gain zero.
+
+\begin{theorem}\label{comp}
+The supremum on smooth monotone paths, the supremum on right-continuous paths without fixed-time jumps, and the unrestricted supremum $S$ are equal. For every $K,q\ge1$,
+\[
+0\le S-A_{K,q}\le N\left(\frac1K+\frac1q\right).
+\]
+For rational $p,d$, each $A_{K,q}$ is a computable real algebraic number, obtained by finite polynomial maximization over a compact simplex slice with rational coefficients. Thus for every fractional threshold and every Bernoulli parameter the sharp upper bound has a certified finite-algebraic approximation, uniformly to any given precision for rational inputs. No polynomial-time claim or elementary closed formula outside the stated special regime is made.
+\end{theorem}
+\begin{proof}
+In gains $Y_i=1-L_i$, the held-out rule with $n=N-1$ calibration paths takes the first time their gain sum reaches $a=n-d>0$. All terminal gains are one, so the set is nonempty. By symmetry the objective is $N$ times the independent test loss.
+
+First round gains upward to the $K$-palette, with right-continuous regularization: for $t<1$ put
+\[
+R_KY(t)=\lim_{s\downarrow t,\ s>t}\frac{\lceil KY(s)\rceil}{K},
+\quad R_KY(1)=\frac{\lceil KY(1)\rceil}{K}.
+\]
+This is a common measurable monotone-path map, and
+$Y(t)\le R_KY(t)\le\min(1,Y(t)+1/K)$ by right continuity. At the initial time, if $Y(0)=0$ and becomes positive immediately afterwards, upward right-limit regularization may set $R_KY(0)=1/K$ instead of zero. We handle this by adding a common initial holding interval before rounding: transform each path by $Y'(t)=Y(0)$ for $0\le t\le1/4$ and $Y'(t)=Y((4t-1)/3)$ for $1/4<t\le1$. This monotone continuous time stretching preserves every holdout value exactly, including time zero and terminal time, and ensures the initial Bernoulli gain is unchanged by rounding. The endpoint gain one is also unchanged. The rounded threshold $T_K$ is no later than the stretched original threshold, so test rounded gain at it is at most original test gain plus $1/K$. Common maps preserve iid sampling. This gives an expected holdout-total decrease at most $N/K$.
+
+Next represent each rounded path by its $K$ measurable crossing times
+\[
+\tau_\ell=\inf\{t:Y(t)\ge\ell/K\},\quad\ell=1,\ldots,K.
+\]
+All are finite because of terminal gain one; each crossing is attained by right continuity and monotonicity. Thus $Y(t)=K^{-1}\sum_\ell\mathbf1_{\{\tau_\ell\le t\}}$.
+
+Let $\rho=K^{-1}\sum_\ell\operatorname{law}(\tau_\ell)$ for a common rounded path. Include $0,1$ and the distinct quantile values of $\rho$ at levels $j/q$, $1\le j\le q-1$, as cutpoints. Partition into singleton cutpoints and intervening open intervals, omitting empty bins. There are at most $2q+1$ bins, and each nonsingleton bin has $\rho$ mass at most $1/q$: otherwise some quantile level $j/q$ strictly between the CDF masses at its two walls would yield a quantile strictly inside. Map these bins to distinct regular grid times in increasing order, with zero mapped to zero and one to one. Denote the common nondecreasing map by $\beta$. Replace every level crossing time by $\beta(\tau_\ell)$, reconstructing gains from their indicators. Initial gains remain exact because time zero is a singleton and no other bin maps to it. Ends remain one. The new gain paths lie in $\mathcal V_{K,q}$ and are iid.
+
+The rounded threshold is the $\lceil Ka\rceil$th calibration crossing time. The time compression preserves weak order and ties, and therefore maps the selected threshold to $\beta(T_K)$. The compressed test gain can exceed the rounded test gain there only through a later test crossing that lands in the same bin as $T_K$. Singleton bins cause no excess. For any nonsingleton bin $C$, conditioning on $T_K$ fixes the bin and the independent test's expected total gain of its crossings in $C$ is
+\[
+K^{-1}\sum_{\ell=1}^K\Pr(\tau_\ell^*\in C)=\rho(C)\le1/q.
+\]
+The expected test gain excess is no larger. Thus the expected holdout-total decrease in time compression is at most $N/q$. This proves that any original path law has a finite-grid admissible approximation with expectation at least its original value minus $N(1/K+1/q)$. Because the finite collection is a subclass, $A_{K,q}\le S$.
+
+For the converse smooth lower bound, take an optimizing common law on finite-grid paths. Write the grid as $0=t_0<\cdots<t_D=1$. For each $j\ge1$ choose a fixed smooth increasing transition $\sigma_j$ from zero to one over a small subinterval of $(t_{j-1},t_j]$ ending at $t_j$, with all derivatives zero at both endpoints, and constant outside. Such transitions follow from the usual smooth exponential bump. For each grid path set
+\[
+\widetilde Y(t)=Y(0)+\sum_{j=1}^D [Y(t_j)-Y(t_{j-1})]\sigma_j(t).
+\]
+This is smooth, nondecreasing, and agrees with $Y$ at every grid time, including the prescribed initial and terminal gains. Apply the same map to all independent draws, preserving the common path law. For any configuration, the smoothed calibration threshold is no later than the original grid threshold, because all calibration values agree there. The smoothed test gain at its new threshold is therefore no larger than its smoothed value at the original threshold, which equals the original test gain. Hence smoothing cannot decrease the realized held-out loss. It also preserves independence even when the block model is used, and contracts curve-law TV constraints since the map is common and measurable. In case of fallback at one the same comparison holds trivially. Thus every finite optimum has a smooth witness with risk at least its optimum. Smooth paths are included in the no-fixed-jump class, itself included in the unrestricted class. We have shown
+\[
+A_{K,q}\le \sup_{\rm smooth}\mathbb E H
+\le \sup_{\rm no\ fixed\ jumps}\mathbb E H
+\le S\le A_{K,q}+N(1/K+1/q).
+\]
+Letting $K,q$ increase proves the claimed equality.
+
+To describe the finite problem, assign one probability mass $P_v$ to each gain path $v\in\mathcal V_{K,q}$. Subject these variables to nonnegativity, total mass one and the linear constraint $\sum_{v:v(0)=0}P_v=p$. The objective is the finite sum over $N$-tuples of grid paths of their deterministic holdout sum multiplied by the product of their $N$ probabilities. It is a polynomial, on a nonempty compact domain, with rational coefficients because deterministic comparisons and selected grid gain values are exact for rational parameters. Real closed field quantifier elimination computes the exact maximum as a real algebraic number. The displayed error gives a certified interval with arbitrarily small prescribed width. This characterization is finite but potentially extremely expensive.
+\end{proof}
+
+\paragraph{General smooth equivalence.}
+The grid-smoothing step of the proof needs neither iid sampling nor Bernoulli initial laws. For the independent calibration-block model studied in \cite{Blocks}, it preserves the block laws' independence, test independence and common-map contraction of every pooled or individual TV budget. With the finite-algebraic uniform approximation there, the supremum over smooth paths is consequently equal to that over all right-continuous monotone paths. This is a supremum equality, not a general attainment theorem.
+
+\paragraph{Scope and attribution.}
+The finite computation is a constructive answer for all parameters, not an elementary evaluation for every fractional threshold. The closed-form regime of Theorem~\ref{closed} is explicit; the earlier fixed-start upper extremum in \cite{Audit} remains the starting point. This work was developed with substantial AI assistance and independent internal mathematical checks. It has not been externally peer reviewed; priority remains subject to further literature review.
+
+\begin{thebibliography}{9}
+\bibitem{CRC} A. N. Angelopoulos, S. Bates, A. Fisch, L. Lei and T. Schuster, \emph{Conformal Risk Control}, ICLR 2024, arXiv:2208.02814v4.
+\bibitem{Audit} B. Stone, \emph{Mathematical audits: Exact limits from the initial losses}, 28 December 2026, \url{https://github.com/blakestone-x/math/blob/main/Mathematical-Audits/2026-12-28/conformal/extrema.md}; reviewed blob \texttt{991d2ca1215ee39a1a49421112dfb9d5af4294d1}.
+\bibitem{Blocks} B. Stone, \emph{Sharp conformal risk under independent calibration blocks: exact endpoint bounds and certified all-threshold computation}, companion research manuscript, 29 December 2026.
+\end{thebibliography}
+\end{document}
+

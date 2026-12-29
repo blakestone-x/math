@@ -582,6 +582,10 @@
 
 
 
+**[Sharp upper conformal-risk extremum for i.i.d. Bernoulli starts: fractional closed-form regime and certified general computation](Probability/Stone-ConformalRisk-IIDBernoulliStarts-Fractional-ExactRegime-And-ComputableUpper-20261229/README.md)** · Answers question 2 of the Dec 28 audit computationally for every fractional threshold, with exact algebraic finite optima and explicit error N(1/K+1/q). A broad low-fractional regime has an exact closed formula; user's N=3,p=1/2,d=.9 example exact E H=21/16. Smooth/no-fixed-jump/RC suprema equal; dual hard audits including corrected initial hold preserving Bernoulli starts. [Six-page proof](Probability/Stone-ConformalRisk-IIDBernoulliStarts-Fractional-ExactRegime-And-ComputableUpper-20261229/manuscript.pdf); no general closed-form or efficiency claim.
+
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 ## December 28 — Monotone-circuit equivalence, heterogeneous random geometry and temporal trees

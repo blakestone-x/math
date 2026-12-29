@@ -5,3 +5,6 @@
 **Context:** Blake Stone's December 28 independent mathematical audit, [question 3 and dependence bound](https://github.com/blakestone-x/math/blob/918127263159f2ff0aa3c0668f2f4617820120cb/Mathematical-Audits/2026-12-28/README.md) and [shift result](https://github.com/blakestone-x/math/blob/918127263159f2ff0aa3c0668f2f4617820120cb/Mathematical-Audits/2026-12-28/shift/README.md), original [Angelopoulos–Bates–Fisch–Lei–Schuster, Conformal Risk Control](https://arxiv.org/abs/2208.02814v4), classical Fréchet/comonotone order statistic and finite algebraic optimization antecedents. The new theorem builds on and credits the audit's exact arbitrary-dependence formula; it does not allege new failure of the original intended CRC guarantee. Two independent hard internal audits of endpoint and all-threshold reduction; direct prior indexed check clear, external peer review/priority remain provisional. The original audit files are unchanged.
 
 [Seven-page proof](manuscript.pdf) · [TeX source](manuscript.tex).
+
+
+**I.i.d. Bernoulli-start companion:** [Question 2 exact fractional computational extremum and smooth equivalence](../Stone-ConformalRisk-IIDBernoulliStarts-Fractional-ExactRegime-And-ComputableUpper-20261229/README.md), with sharp closed form in a low fractional regime.
