@@ -5,3 +5,5 @@ For fixed independently chosen activity exponent s>0 and weight exponent r≥0, 
 [PDF](manuscript.pdf) · [LaTeX](manuscript.tex) · [Verification](VERIFICATION.md)
 
 **Status:** independently internally audited mathematical proof, not peer reviewed or formally verified.
+
+**Lean coverage:** [Summable-weight deterministic strict-to-closed hitting theorem](Lean/README.md), 31 independently compiled declarations. Stochastic tail estimate and CLT remain prose.
