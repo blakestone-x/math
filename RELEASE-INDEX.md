@@ -622,6 +622,10 @@
 
 
 
+**[Adjacent-swap cycle equivalence is PSPACE-complete on planar bipartite subcubic graphs of arbitrarily large fixed girth](Combinatorics/Macauley-Mortveit-CycleEquivalence-PlanarBipartiteHighGirth-20261229/README.md)** · Strengthens the same-map adjacent-swap theorem: for each fixed girth bound, the exact underlying graph can simultaneously be planar, bipartite and maximum degree three, with elementary Boolean local gates. Equality of periodic-point counts is also PSPACE-complete. Explicit planar crossover, parity subdivision and periodic lift; two independent hard audits. Gamard et al.'s reset clock and Bridoux's sequentialization credited; new scope is the combination of restrictions, with priority provisional. [PDF](Combinatorics/Macauley-Mortveit-CycleEquivalence-PlanarBipartiteHighGirth-20261229/manuscript.pdf).
+
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 ## December 28 — Monotone-circuit equivalence, heterogeneous random geometry and temporal trees

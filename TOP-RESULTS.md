@@ -1,6 +1,10 @@
 # One hundred and seventy-six research programs worth reading first
 
 
+**[Adjacent-swap cycle equivalence is PSPACE-complete on planar bipartite subcubic graphs of arbitrarily large fixed girth](Combinatorics/Macauley-Mortveit-CycleEquivalence-PlanarBipartiteHighGirth-20261229/README.md)** · Strengthens the same-map adjacent-swap theorem: for each fixed girth bound, the exact underlying graph can simultaneously be planar, bipartite and maximum degree three, with elementary Boolean local gates. Equality of periodic-point counts is also PSPACE-complete. Explicit planar crossover, parity subdivision and periodic lift; two independent hard audits. Gamard et al.'s reset clock and Bridoux's sequentialization credited; new scope is the combination of restrictions, with priority provisional. [PDF](Combinatorics/Macauley-Mortveit-CycleEquivalence-PlanarBipartiteHighGirth-20261229/manuscript.pdf).
+
+
+
 **[Boolean schedule reversal preserves cycle structure universally exactly on forests](Combinatorics/Macauley-Mortveit-BooleanReversal-ExactForestCharacterization-20261229/README.md)** · Two explicit three-vertex counterexamples to the unrestricted reflection statement in Macauley–Mortveit (Nonlinearity 2009, Props. 3.4–3.5, p. 427), plus a complete forest/nonforest characterization even for monotone rules with exact undirected dependency graph. An induced cycle gives explicit periodic-point and fixed-power counts; scalar Boolean rules attain all κ(Cℓ)=ℓ−1 click classes on a cycle. The valid locally bijective reflection statement is preserved. Dual hard audits and direct published-source check; priority provisional. [PDF](Combinatorics/Macauley-Mortveit-BooleanReversal-ExactForestCharacterization-20261229/manuscript.pdf).
 
 

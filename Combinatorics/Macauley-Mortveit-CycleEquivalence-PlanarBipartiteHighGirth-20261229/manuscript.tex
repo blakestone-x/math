@@ -1,0 +1,204 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Per}{\operatorname{Per}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\PSPACE}{\mathsf{PSPACE}}
+\title{Adjacent-swap cycle equivalence on planar bipartite subcubic graphs of large girth}
+\author{Blake Stone}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We strengthen a PSPACE-completeness result for the cycle-equivalence question of Macauley and Mortveit (2009). For every fixed girth bound, the comparison remains PSPACE-complete for two Boolean sequential dynamical systems using identical elementary local rules on a common planar, bipartite, subcubic graph of at least that girth, even when the update permutations differ only in their first two positions. The same statement holds for comparing the total number of periodic states. We give a direct planar circuit embedding, a square schedule switch, and copy-wire subdivisions that preserve the entire periodic spectrum of a reset-clock simulation.
+\end{abstract}
+
+\section{Statement}
+
+In a permutation sequential dynamical system, each vertex of a finite graph carries a finite state and is updated once per sweep according to a specified permutation, using a fixed local rule on its closed neighborhood. Its cycle structure is its phase graph restricted to periodic states. Two systems are cycle equivalent if these directed cycle structures are isomorphic. The computational comparison problem was posed by Macauley and Mortveit \cite[\S7]{MM}.
+
+The undirected dependency graph here has an edge whenever the local update at either endpoint depends essentially on the other endpoint's state. Self-dependence is allowed but does not define an edge. Its ordinary undirected graph girth is distinct from the length of a periodic orbit.
+
+\begin{theorem}\label{thm:main}
+Fix any integer $g\ge3$. Deciding cycle equivalence of two Boolean permutation sequential dynamical systems is $\PSPACE$-complete under the following simultaneous restrictions:
+\begin{enumerate}
+\item Both systems use identical local rules on one planar bipartite simple graph with maximum degree at most three and girth at least $g$.
+\item Every local rule is a constant, a copy, a negation, or a two-input Boolean gate.
+\item Their two update permutations differ only by interchanging their first two vertices.
+\end{enumerate}
+Deciding equality of the two total periodic-point cardinalities is $\PSPACE$-complete under the same restrictions. All periodic orbits of both maps in the hard instances have one common length.
+\end{theorem}
+
+The standard reset-clock simulation underlying the reduction is closely related to Gamard, Guillon, Perrot and Theyssier \cite[Lemma~3.1]{GGPT}, and general sequentialization techniques are studied by Bridoux \cite{Bridoux}. We use a simple two-schedule simulator from the companion proof \cite{Stone}, and give its full extension here. No novelty is claimed for generic machine simulation, XOR crossover circuits, unrestricted parallel automata-network hardness, or the general concept of sequentialization.
+
+\section{Clocked simulator and projected spectrum}
+
+Let $M$ be a deterministic polynomial-space decider for quantified Boolean satisfiability, and let $w$ be the input. Encode its configurations using $q=\operatorname{poly}(|w|)$ Boolean registers. A polynomial-size Boolean circuit $S(z)$ computes one transition, with both halting states absorbing and arbitrary behavior on invalid encodings. A dummy initial move ensures that the initial configuration $z_0$ is not halting. The valid computation halts within $2^q$ moves, since no configuration repeats prior to halting.
+
+Set $D=2^{q+2}$, use a binary counter $C$ modulo $D$, and introduce one additional register bit $b$. Define the acceptance pulse
+\[
+ A(C,z)=\mathbf1\{ C\ne D-1,\ z\text{ is nonaccepting},
+ S(z)\text{ is accepting}\}.
+\]
+For a mode input $u\in\{0,1\}$ use the following register transition $P_u$:
+\begin{equation}\label{eq:pulse}
+\begin{aligned}
+ C'&=C+1\pmod D,\\
+ z'&=\begin{cases}z_0,&C=D-1,\\ S(z),&C\ne D-1,\end{cases}\\
+ b'&=b\wedge\neg\bigl(u\wedge A(C,z)\bigr).
+\end{aligned}
+\end{equation}
+This is a polynomial-size circuit of constants and fan-in-two Boolean gates. A timer wrap forces $z=z_0$, so on every periodic trajectory $z=S^j(z_0)$ at counter phase $j$. The pulse occurs exactly once per timer period if the machine accepts, and never if it rejects.
+
+Add an independent bit $a$ which flips each sweep. Our desired projected transition is
+\[
+ T_u(r,a)=(P_u(r),1-a),\qquad r=(C,z,b).
+\]
+Since $D$ is even and the counter traverses every phase, if $u=0$ then the four possible pairs $(a,b)$ at phase zero define exactly four cycles, all of length $D$. If $u=1$ and $M$ rejects, the same four cycles occur. If $u=1$ and $M$ accepts, the pulse forces $b$ to zero and it can never increase, so every periodic orbit has $b=0$, leaving exactly two cycles of length $D$. No spurious periodic machine configuration is possible because each orbit visits a timer wrap.
+
+In the realizations below every auxiliary vertex is overwritten during each sweep by a deterministic function of the old projected state. Consequently the full sweep has the form
+\[
+ (y,h)\longmapsto (T_u(y),H_u(y)),\qquad y=(r,a).
+\]
+Its periodic restriction is conjugate to the periodic restriction of $T_u$: above any periodic point $y$ there is exactly one periodic lift, namely $(y,H_u(y^-))$, where $y^-$ is its unique predecessor on its projected cycle. Conversely every full periodic point projects to a periodic $y$ and its auxiliary value is forced by that predecessor. We will maintain precisely this property through all circuit modifications.
+
+\section{A square schedule switch}
+
+Use four vertices $a,v,w_0,u$ with fixed rules
+\[
+ f_a=\neg a,\quad f_v=a,\quad f_{w_0}=a,\quad
+ f_u=v\oplus w_0.
+\]
+The first two updates in $\pi_0$ are $(a,v)$; in $\pi_1$ they are $(v,a)$. Thereafter both schedules update $w_0$ and then $u$. In the first order both copies read the new $a$, so $u=0$; in the second order $v$ reads old $a$ while $w_0$ reads new $a$, so $u=1$. The bit $a$ flips once regardless of the order. This is true for every initial state.
+
+The underlying dependency graph is the four-cycle
+\[
+ a-v-u-w_0-a.
+\]
+The mode vertex $u$ will have one outgoing wire into the transition circuit. Hence the signal is planar and bipartite with degrees at most three. The signal vertices other than $a$ are overwritten without reading their previous state.
+
+\section{A planar directed circuit}
+
+Give each primary register a distinct snapshot vertex whose local rule copies the primary bit. The combinational circuit for \eqref{eq:pulse} uses these snapshots and the mode vertex $u$ as its inputs. Each output has a dedicated copy vertex which will supply the new value for its primary register.
+
+All ordinary gates have fan-in at most two. Whenever a gate or circuit input has multiple consumers, insert a binary copy tree so that it has only one outgoing wire, and each copy splitter has one input and at most two outputs. Thus every intermediate vertex has degree at most three in the underlying graph. Use distinct output copy vertices even for constant or repeated outputs. This remains a polynomial-size circuit.
+
+We next planarize this directed acyclic circuit without altering its map. Choose a topological layering, inserting wire-copy vertices until every edge runs between consecutive layers. Put all snapshot inputs in the first layer, and all dedicated outputs in the last, padding shorter paths by copies. There are polynomially many layers and wires, hence the new size is polynomial. Put successive layers on vertical lines in a rectangle. For a strip between consecutive layers, the outgoing wire ports can be ordered vertically near their source vertices, and the incoming ports ordered vertically near their target vertices. Ports belonging to a single vertex are consecutive.
+
+The outgoing port order can be transformed to the incoming port order by a sequence of at most $W(W-1)/2$ exchanges of neighboring tracks, where $W$ is the number of wires in the strip. Implement these exchanges from left to right, one at a time, on horizontally routed adjacent tracks. Replace every exchange by the following planar XOR crossover.
+
+The incoming top and bottom bits are $x,y$. Copy them to splitters $A,B$. Compute $c=A\oplus B$ and copy $c$ to another splitter $C_0$. Send $C_0\oplus A=y$ to the top output and $C_0\oplus B=x$ to the bottom output. The input splitters have one input and two outputs, $c$ has two inputs and one output, $C_0$ one input and two outputs, and each final XOR gate two inputs and one output. Thus all degrees are at most three.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{0.9cm}
+\begin{picture}(8,4.2)(-1,0.2)
+\put(-.1,3){\vector(1,0){1.1}}
+\put(-.1,1){\vector(1,0){1.1}}
+\put(-.5,3.2){\makebox(0,0){$x$}}
+\put(-.5,0.8){\makebox(0,0){$y$}}
+\put(1,3){\circle*{.11}}
+\put(1,1){\circle*{.11}}
+\put(1,3.32){\makebox(0,0){$A$}}
+\put(1,.68){\makebox(0,0){$B$}}
+\put(1,3){\vector(1,-1){1}}
+\put(1,1){\vector(1,1){1}}
+\put(2,2){\circle*{.11}}
+\put(2,2.32){\makebox(0,0){$c$}}
+\put(2,2){\vector(1,0){1}}
+\put(3,2){\circle*{.11}}
+\put(3,2.32){\makebox(0,0){$C_0$}}
+\put(3,2){\vector(1,1){1}}
+\put(3,2){\vector(1,-1){1}}
+\put(1,3){\vector(1,0){3}}
+\put(1,1){\vector(1,0){3}}
+\put(4,3){\circle*{.11}}
+\put(4,1){\circle*{.11}}
+\put(4,3.34){\makebox(0,0){$C_0\oplus A$}}
+\put(4,.66){\makebox(0,0){$C_0\oplus B$}}
+\put(4,3){\vector(1,0){1.2}}
+\put(4,1){\vector(1,0){1.2}}
+\put(5.52,3){\makebox(0,0){$y$}}
+\put(5.52,1){\makebox(0,0){$x$}}
+\end{picture}
+\caption{A planar directed crossover. All arrows progress left to right and the two output bits are exchanged.}
+\label{fig:cross}
+\end{figure}
+
+Figure~\ref{fig:cross} gives an explicit planar embedding: the top and bottom wires run straight to their respective output XOR gates, the two diagonals enter the central gate $c$, and $c$ feeds the splitter $C_0$ whose two outgoing branches reach the output gates. Place consecutive gadgets in disjoint small sub-strips. Since each exchange uses adjacent tracks, other wires do not pass through its interior. All internal wires progress left to right; hence introducing crossover dependencies cannot create a directed cycle.
+
+Near each layer the ports of each gate are contiguous, so they can be joined to that gate without crossings. Each layer strip adds at most a quadratic number of constant-size gadgets, and the number of strips is polynomial. This constructs a planar bounded-degree acyclic circuit realizing precisely the original Boolean map. Its auxiliary gates can be updated once in a topological order.
+
+\section{Feedback edges outside the rectangle}
+
+Place the input snapshots in the order $1,\ldots,N$ from bottom to top along the left boundary of the rectangle, with $u$ above them. Place the corresponding output copies in the same bottom-to-top register order along the right boundary. The output-to-register and register-to-snapshot wires can now be drawn as pairwise disjoint nested arcs outside the rectangle.
+
+For an explicit drawing take the rectangle $[0,W]\times[0,H]$ with input and output pair $i$ at common height $y_i$, where $y_1<\cdots<y_N$. Choose $d_1>\cdots>d_N>0$. Connect pair $i$ by the polyline
+\[
+\begin{split}
+(0,y_i)&\to(-d_i,y_i)\to(-d_i,H+d_i)\\
+ &\to(W+d_i,H+d_i)\to(W+d_i,y_i)\to(W,y_i).
+\end{split}
+\]
+For $i<j$, the starting and ending horizontal segments of arc $i$ lie below the corresponding vertical segments of arc $j$, while its vertical sides and top segment are farther outside. Thus the arcs are disjoint. Put primary vertex $i$ somewhere on its arc. The arc from its dedicated output to the primary is one incoming dependency, and the remaining arc from the primary to the snapshot is one outgoing dependency. Its degree is two.
+
+Place the signal square in a sufficiently small clear neighborhood of the extreme top input $u$, with its only circuit output directed inward into the rectangle. All register boundary endpoints are below $u$, and the nearest exterior vertical arc has positive distance from the boundary. By leaving an extra gap above the snapshots, this square avoids both the exterior arcs and other input wires. The complete underlying graph is planar and subcubic.
+
+The common update order after the initial signal is: snapshot copies, all combinational and crossover gates in topological order, then the primary registers from their dedicated outputs. The feedback edges are not part of the combinational DAG. Every primary snapshot therefore reads the old primary register, every gate reads its current intended input, and the final register values are exactly \eqref{eq:pulse}. All other vertex values depend solely on the old projected state and the chosen mode.
+
+\section{Bipartiteness and arbitrary girth}
+
+Color the signal square alternately, with $a,u$ black and $v,w_0$ white. Assign colors to all other current vertices arbitrarily. Leave the single edge $a-v$ intact, so that the swapped pair still has its direct dependency. Replace every other dependency wire $x\to y$ by its own directed path of length $\ell\ge g$, selecting $\ell\in\{g,g+1\}$ to be even if $x,y$ have the same color and odd if their colors differ. Every new internal vertex is a copy of its immediate predecessor. The rule at $y$ uses the last path vertex in place of the old input $x$. Thus there is no direct dependency along a replaced wire.
+
+Subdividing edges preserves planarity and maximum degree three. The specified path parity extends the coloring to a valid bipartition; the retained edge $a-v$ already joins opposite colors. Every simple cycle must contain an expanded path, because one unexpanded edge cannot form a cycle. Every internal vertex of an expanded path has degree two, so a simple cycle using it traverses the whole path. Therefore the graph has girth at least $g$. This adds only constant-factor overhead for fixed $g$.
+
+The schedule inserts path-copy updates in the order from source to target, at the following precise moments.
+\begin{itemize}
+\item Keep the first pair $(a,v)$ or $(v,a)$ as before. Copy the new $a$ along its path to $w_0$, update $w_0$, then copy $v,w_0$ along their paths to $u$ and update $u$.
+\item Copy all still-old primary bits along the paths to the snapshots and update the snapshots, before any primary write-back.
+\item In the combinational part, for each wire schedule its chain after its source has been updated and before its target, extending the existing topological order.
+\item After the output gates are evaluated, copy their values along the paths to the primary registers and update those registers last.
+\end{itemize}
+The order of all added vertices can be fixed identically in both permutations; only the first two vertices are swapped. No copy chain uses an old auxiliary value in place of its intended input. The only old values intentionally read are the primary register snapshots. Every inserted state is therefore overwritten as a function of the old projected state.
+
+This proves that the enlarged full map still has the prescribed form $(y,h)\mapsto(T_u(y),H_u(y))$ and hence the same entire periodic spectrum as the projected simulator. The local rules along the paths are copies; no new high-arity rule is introduced. If any circuit argument is inessential and the corresponding edge is omitted in the exact dependency graph, the graph is a subgraph of the planar bipartite subcubic graph just constructed, so all the asserted bounds continue to hold.
+
+\section{Complexity conclusion}
+
+The two schedules have four $D$-cycles each if $M$ rejects $w$, and four versus two $D$-cycles if it accepts. This is an equality test for both full cycle structure and total periodic-state number. The construction, including all planarization gadgets and subdivisions for fixed $g$, is polynomial in $|w|$. Since complement-QBF is PSPACE-complete, this proves hardness by a polynomial-time many-one reduction.
+
+For completeness, either comparison is in PSPACE. For a system of $N$ Boolean vertices, one sweep is computable using polynomial space. For each $1\le t\le2^N$, enumerate all $2^N$ states and count states fixed by the $t$-th sweep power. Counters and states use $O(N)$ bits and rules have constant size. The fixed-point counts $\sum_{d\mid t}d\,c_d$ determine every cycle multiplicity $c_d$, and can be compared one time index at a time. Alternatively test each state for return within $2^N$ sweeps and count the periodic states. This establishes both PSPACE upper bounds and completes Theorem~\ref{thm:main}.
+
+The result concerns succinct explicit local-rule input. It makes no claim for trees, fixed graphs independent of input, or explicit printed phase spaces. The graph restrictions here are simultaneous, not separate instances of hardness.
+
+\paragraph{Research disclosure.}
+This manuscript was developed with substantial AI assistance and independently checked within the research workflow. It has not been externally peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{MM} M. Macauley and H. S. Mortveit.
+Cycle equivalence of graph dynamical systems.
+\emph{Nonlinearity} 22 (2009), 421--436.
+\href{https://doi.org/10.1088/0951-7715/22/2/010}{doi:10.1088/0951-7715/22/2/010};
+\href{https://arxiv.org/abs/0802.4412}{arXiv:0802.4412}.
+
+\bibitem{GGPT} G. Gamard, P. Guillon, K. Perrot and G. Theyssier.
+Rice-like theorems for automata networks.
+\emph{STACS 2021}, LIPIcs 187, 32:1--32:17.
+\href{https://doi.org/10.4230/LIPIcs.STACS.2021.32}{doi:10.4230/LIPIcs.STACS.2021.32}.
+
+\bibitem{Bridoux} F. Bridoux.
+Sequentialization and procedural complexity in automata networks.
+\emph{Theoretical Computer Science} 898 (2022), 92--109.
+\href{https://doi.org/10.1016/j.tcs.2021.11.001}{doi:10.1016/j.tcs.2021.11.001};
+\href{https://arxiv.org/abs/1803.00438}{arXiv:1803.00438}.
+
+\bibitem{Stone} B. Stone.
+Cycle equivalence is PSPACE-complete under one adjacent update-order swap.
+Companion manuscript, December 29, 2026.
+\end{thebibliography}
+\end{document}
