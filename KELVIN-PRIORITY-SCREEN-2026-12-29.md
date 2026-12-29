@@ -46,4 +46,8 @@ The [Horn–Paprzycki–Walsh December 14 paper](https://arxiv.org/abs/2612.2248
 
 Full-repository source-name search identified already-published [three-dimensional](Probability/Hollom-Sorkin-Three-Dimensional-Double-Jump-0250/README.md) and [all-dimensional reverse Littlewood–Offord](Probability/Hollom-Sorkin-All-Dimensions-Reverse-Littlewood-Offord-0253/README.md) work of another lane, including Zixuan He's December 4 WRS-P003009-v1 result (DOI [10.5281/zenodo.24804304](https://doi.org/10.5281/zenodo.24804304)). Our alternative candidate was stopped as overlapping and weaker. The Harrabi open-map singleton-cycle route also overlapped our existing [audited result](Topology/Kelvin-Zero-Entropy-Open-Map-Singleton-Fibers-20261229/manuscript.md), so it was not republished.
 
+## Additional duplicate stopped — dense graphicality
+
+A prospective dense uniform graphicality critical-window proof was independently checked mathematically, but a [December 2 proof by Siddharth G](https://gist.github.com/siddsg7/54df547311563e947f297de34c9d1e5d) was identified as covering the same result. We stopped the candidate rather than publishing an overlapping claim. This illustrates why exact source, alternate names, and gist searches are required in addition to indexed preprints and the canonical repository.
+
 [Kelvin audited research index](KELVIN-RESEARCH-INDEX.md)
