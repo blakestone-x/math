@@ -704,6 +704,10 @@
 
 
 
+**[Sharp anonymous radius-one certificates for divisibility by every fixed integer](Graph-Theory/Montealegre-Valenzuela-OP3-AnonymousRadiusOne-AllFixedModuli-20261229/README.md)** · Answers Montealegre–Valenzuela (arXiv:2610.38829v1, Open Problem 3) for every fixed modulus k≥2: Θ_k(log log n) anonymous radius-one certificate size, with explicit prime residue sharing, prime-power digit lifting, CRT and local verification sound for arbitrary certificates. Refined direct lower log₂log₂ n−O_k(1) via modular endpoint potentials; source radius-two, parity and lower-order prior credited. Two independent hard audits; no varying-k claim. Priority provisional. [PDF](Graph-Theory/Montealegre-Valenzuela-OP3-AnonymousRadiusOne-AllFixedModuli-20261229/manuscript.pdf).
+
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 ## December 28 — Monotone-circuit equivalence, heterogeneous random geometry and temporal trees

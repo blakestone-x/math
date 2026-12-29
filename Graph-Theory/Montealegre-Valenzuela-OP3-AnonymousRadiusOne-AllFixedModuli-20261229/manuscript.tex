@@ -1,0 +1,412 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\one}{\mathbf{1}}
+\renewcommand{\labelitemi}{$\bullet$}
+\title{Sharp Anonymous Radius-One Certificates\\for Divisibility by Every Fixed Integer}
+\author{Blake Stone\\ \small Independent research with AI assistance}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Montealegre and Valenzuela ask whether their sharp $\Theta(\log\log n)$ local certification bound for even order extends to divisibility by any fixed integer $k\geq 3$ (Open problem~3 of arXiv:2610.38829v1). We answer affirmatively. We extend their rational sharing method to arbitrary prescribed residues modulo a prime, using Hall's theorem and a modular neighborhood coloring lemma; iteration over prime-power digits and separate verification for coprime factors gives the required certificates. We also adapt their interval incidence construction to prove the direct lower bound $\log_2\log_2 n-O_k(1)$ for every sufficiently large order divisible by $k$, by assigning a potential modulo $k$ to each auxiliary certificate-color class. Soundness holds for arbitrary certificate strings in the strictly anonymous radius-one model.
+\end{abstract}
+
+\section{Introduction and precise scope}
+
+An anonymous radius-one verifier receives at vertex $v$ only its own
+certificate and the multiset of the certificates of its neighbors.
+It receives no identifiers, ports, order of the graph, degrees of its
+neighbors, or information about other edges. The graph is finite,
+connected, simple and undirected. The same deterministic verifier
+must work for every vertex and graph in the class. Completeness
+requires an accepting certificate assignment on every yes-instance;
+soundness requires a rejecting vertex on every no-instance, for
+\emph{every} assignment of finite certificate strings. There is no
+computational bound on the prover. This is exactly the model of
+Montealegre and Valenzuela \cite[Section~2.1]{MV}.
+
+The parity problem was studied by Bousquet, Feuilloley, Valenzuela
+and Zeitoun \cite{BFVZ}, who obtained a constant bound with
+identifiers and radius two, but an unbounded lower bound in the
+anonymous radius-one model. Montealegre and Valenzuela
+\cite[Theorem~1]{MV} established the precise
+$\Theta(\log\log n)$ anonymous radius-one complexity for even
+order, and asked whether that order holds for every fixed
+divisor $k\geq3$ in their Open problem~3, Section~1.4. They
+already observed that their profile-splitting lower bound extends to
+these moduli; the remaining issue is the matching upper bound.
+
+\begin{theorem}\label{thm:main}
+Fix an integer $k\geq2$. There is a deterministic anonymous
+radius-one verifier certifying $k\mid |V(G)|$ with certificates of
+length $O_k(\log\log(n+2))$ on every connected $n$-vertex yes-instance.
+Conversely, for every sufficiently large $n$ divisible by $k$, there
+is a connected $n$-vertex graph on which every accepting assignment
+of any correct anonymous radius-one verifier has a certificate of
+length at least
+\[
+ \log_2\log_2 n-O_k(1).
+\]
+Thus the optimal worst-case complexity is
+$\Theta_k(\log\log n)$.
+\end{theorem}
+
+The case $k=2$ is prior \cite{MV}. The new upper bound addresses the
+missing prime and composite moduli. We do not address the intermediate
+identifier/radius models, the exact dependence on degeneracy, or the
+optimal upper leading coefficient. All asymptotics below hold for a
+fixed modulus.
+
+\section{Prime-residue sharing}
+
+The central ingredient is a bipartite transfer construction. It
+strengthens the sharing lemma of Montealegre and Valenzuela
+\cite[Lemma~10]{MV}, retaining their rational dependence and matching
+argument but permitting arbitrary prime residues.
+
+\begin{lemma}[Prime-residue sharing]\label{lem:prime}
+Let $p$ be prime and let $B=(S,R,E)$ be a bipartite graph on at most
+$n\geq2$ vertices, where every sender $s\in S$ has a neighbor in
+$R$. Prescribe any target residue $b_s\in\Z/p\Z$ for every sender.
+There are receiver colors $\gamma_r$, rational base amounts
+$q_s\in[0,p)\cap\Q$, coefficients $e_s\in\{0,\ldots,p-1\}$, and
+selected colors $a_s$ (or a special non-color symbol), such that
+the transfers
+\[
+ f(s,r)=q_s+e_s\one_{\{\gamma_r=a_s\}},\qquad sr\in E,
+\]
+satisfy
+\[
+ \sum_{r\in N_B(s)}f(s,r)\in b_s+p\Z,\qquad
+ \sum_{s\in N_B(r)}f(s,r)\in\Z.
+\]
+Each field has an encoding of $O_p(\log\log(n+2))$ bits.
+\end{lemma}
+
+\begin{proof}
+Set $M=\lceil8\log_2(n+2)\rceil$ and $H=2M$. Call a sender
+\emph{small} if its degree $d_s$ is less than $H$, and large otherwise.
+
+\smallskip\noindent\textbf{Small senders.}
+First use only the small senders. Choose rational $q_s$ satisfying
+\begin{equation}\label{eq:integer}
+ d_s q_s\in\Z,\qquad
+ \sum_{\substack{s\text{ small}\\sr\in E}}q_s\in\Z
+ \quad(r\in R).
+\end{equation}
+Zero amounts are feasible. Among feasible choices maximize the
+number of senders with $d_s q_s\equiv b_s\pmod p$. The maximum is
+attained because the set of realized counts is a nonempty finite
+set. Call the remaining senders unsatisfied.
+
+These unsatisfied senders have a matching into $R$. Indeed, if
+Hall's condition fails for a set $T$ of unsatisfied senders, their
+neighborhood vectors are linearly dependent over $\Q$ because
+$|N(T)|<|T|$. Clear denominators to obtain integers $t_s$, not
+all zero, with
+\[
+ \sum_{s\in T}t_s\one_{N_B(s)}=0\quad\text{in }\Q^R.
+\]
+Let $g>0$ be the gcd of the nonzero integers $d_s t_s$.
+The integers $w_s=d_s t_s/g$ have gcd one, so some $w_{s_0}$ is
+nonzero modulo $p$. By primality, there is an integer $z$ such that
+\[
+ d_{s_0}q_{s_0}+z w_{s_0}\equiv b_{s_0}\pmod p.
+\]
+Replace $q_s$ by $q_s+zt_s/g$ for each $s\in T$. Every outgoing
+total stays integral, and every incoming total is unchanged, by
+the dependence identity. No previously satisfied sender changed;
+at least $s_0$ is now satisfied. This contradicts maximality.
+
+Independently subtract integer multiples of $p$ from the base
+amounts to put each $q_s$ in $[0,p)$. All desired residues and
+receiver integrality are preserved. By \eqref{eq:integer}, the
+reduced denominator of $q_s$ divides $d_s<H$, and its numerator is
+less than $pH$.
+
+For each unsatisfied sender let $\rho(s)$ be its matched receiver.
+On $R$ form an auxiliary simple graph by joining $\rho(s)$ to every
+other vertex of $N_B(s)$. For every $X\subseteq R$, the number of
+induced auxiliary edges is at most $(H-1)|X|$: an edge is generated
+by a matched receiver in $X$, and distinct matched receivers are
+used. Thus the auxiliary graph is $(2H-2)$-degenerate, and has a
+proper $(2H-1)$-coloring $\chi$. In particular, $\chi(\rho(s))$ is
+unique among the neighbors of $s$. Choose this color and the
+correction coefficient
+\[
+ e_s\equiv b_s-d_s q_s\pmod p,\qquad 0\leq e_s<p.
+\]
+For a satisfied sender choose $e_s=0$ and no selected color.
+These corrections are integers on every edge and yield the
+desired outgoing residues. A future refinement of $\chi$ preserves
+the uniqueness of the matched receiver's color.
+
+\smallskip\noindent\textbf{Large senders.}
+We next find a single receiver coloring by $2M$ colors such that
+every large neighborhood contains a color of multiplicity
+nonzero modulo $p$. Independently assign each receiver a uniform
+pair index in $\{1,\ldots,M\}$ and a fair bit, giving the color $h$.
+
+Fix a large sender of degree $d\geq2M$, and condition on the pair
+indices in its neighborhood. Let $J$ be the number of occupied
+pairs. In an occupied pair of size $d_i\geq1$, the count of first-bit
+receivers is $\operatorname{Bin}(d_i,1/2)$, independently over pairs.
+For any $p\geq2$, the maximum atom modulo $p$ of
+$\operatorname{Bin}(d_i,1/2)$ is at most $1/2$: it holds for one
+Bernoulli trial, and each additional trial averages residue
+probabilities. If all color counts are zero modulo $p$, all $J$
+first-bit counts must be zero modulo $p$. Conditional probability
+is at most $2^{-J}$, hence at most $2^{-M/2}$ on $J\geq M/2$.
+If $J<M/2$, all $d$ pair selections lie in some set of at most
+$\lfloor M/2\rfloor$ indices. Union bound gives probability at most
+\[
+ 2^M(1/2)^d\leq2^{-M}.
+\]
+Consequently the bad probability for this sender is bounded by
+$2^{-M/2}+2^{-M}$. Union bound over at most $n$ senders is strictly
+less than one by the choice of $M$. There exists a deterministic
+coloring $h$ with the required property for all large senders.
+
+\smallskip\noindent\textbf{Combine the colors.}
+Give receiver $r$ the refined color $\gamma_r=(\chi(r),h(r))$;
+an absent small or large family may use a constant coloring in the
+corresponding coordinate. The selected matched color at a small
+unsatisfied sender is still unique. At a large sender, a color
+class of $h$ of multiplicity nonzero modulo $p$ is partitioned
+into refined classes; at least one refined class has multiplicity
+$c_s$ nonzero modulo $p$. Select that color and put
+\[
+ q_s=0,\qquad e_s\equiv b_s c_s^{-1}\pmod p,\qquad 0\leq e_s<p.
+\]
+This gives the desired sender residue, and every large-sender
+contribution is integral. Together with the small-sender construction
+all receiver totals are integral.
+
+There are at most $(2H-1)(2M)=O(\log^2(n+2))$ refined colors,
+represented by a pair of positive integers of logarithmic size
+in $n$ (the pair index and bit of $h$ can be combined into one
+integer at most $2M$). The numerator and denominator of $q_s$
+are bounded by $pH$ and $H$ respectively. Each field therefore
+requires $O_p(\log\log(n+2))$ bits in an ordinary self-delimiting
+integer encoding, as claimed.
+\end{proof}
+
+\section{Prime-power lifting and the verifier}
+
+\begin{lemma}[Prime-power sharing]\label{lem:primepower}
+For a fixed prime power $p^a$, the conclusion of
+Lemma~\ref{lem:prime} holds for arbitrary target residues modulo
+$p^a$, with transfers of the form
+\[
+ F_p(s,r)=\sum_{j=0}^{a-1}p^j
+ \bigl(q_{s,j}+e_{s,j}\one_{\{\gamma_{r,j}=a_{s,j}\}}\bigr),
+\]
+and total field length $O_{p^a}(\log\log(n+2))$.
+\end{lemma}
+\begin{proof}
+Build $a$ separate prime sharing systems for the digits
+$j=0,\ldots,a-1$. Let $A_s$ be the sender's accumulated total
+before digit $j$. Initially $A_s=0$. Inductively $A_s$ is
+integral and $A_s\equiv b_s\pmod{p^j}$, where $b_s$ is the
+desired residue modulo $p^a$. Invoke Lemma~\ref{lem:prime} for
+the prime residue $(b_s-A_s)/p^j\pmod p$. This is an integer
+residue independent of the representative of $b_s$. Multiply
+the resulting transfers by $p^j$ and add them. The new sender
+total is integral and congruent to $b_s\pmod{p^{j+1}}$;
+receiver totals stay integral. After the final digit the
+required prime-power residues hold. All transfers are
+nonnegative rationals, and the number of digits is fixed.
+\end{proof}
+
+Write $k=\prod_i p_i^{a_i}$. Use an independent prime-power system
+for each factor. Certificates share a layer field
+$\lambda(v)\in\{0,1,2\}$ and record the four fields
+$(\gamma_{v,j},q_{v,j},a_{v,j},e_{v,j})$ at each digit of each
+prime power. The verifier knows the fixed modulus $k$, not
+$n$. It rejects malformed fields in its own or a neighbor's
+certificate. In particular, receiver colors encode pairs of
+positive integers, selected colors encode such pairs or a
+non-color, each rational $q$ is reduced and in $[0,p)$,
+and the coefficient is in $\{0,\ldots,p-1\}$. For example an
+integer $u\geq0$ can be encoded using $1^\ell0$ followed by
+the binary expansion of $u+1$, where $\ell$ is its binary length.
+Such self-delimiting encodings permit decoding all fields without
+knowing $n$; the completeness length bound need not be enforced
+for soundness.
+
+At a vertex $v$, call neighbor $u$ a predecessor if
+$\lambda(u)\equiv\lambda(v)-1\pmod3$, and a successor if
+$\lambda(u)\equiv\lambda(v)+1\pmod3$. Ignore equal-layer edges.
+For each prime power $p^a$ compute, using multiplicities, the net
+outflow
+\[
+ \Delta_p(v)=
+ \sum_{\text{predecessors }u}F_p(v,u)
+ -
+ \sum_{\text{successors }u}F_p(u,v)
+\]
+using the formula in Lemma~\ref{lem:primepower}. It accepts exactly
+when every $\Delta_p(v)$ is an integer congruent to $1\pmod{p^a}$.
+Every term is determined by the two endpoint certificates, so
+the calculation is available in the anonymous radius-one model.
+
+\smallskip\noindent\textbf{Soundness.}
+For every assignment, even if falsely claiming layers or
+using arbitrarily long certificates, each transfer is counted
+once positively and once negatively: predecessors and successors
+are inverse relations. Thus $\sum_v\Delta_p(v)=0$. If every
+vertex accepts, this gives
+\[
+ 0\equiv n\pmod{p_i^{a_i}}\quad\text{for every }i.
+\]
+The prime powers are pairwise coprime, so $k\mid n$. No test of
+the existence of a spanning tree is necessary.
+
+\smallskip\noindent\textbf{Completeness.}
+Let $k\mid n$. Root the connected graph at any vertex and use
+its BFS distance modulo three for the layer field. Every edge
+joins equal or consecutive distances, and every nonroot vertex
+has a predecessor. For each prime power independently process
+layers from deepest to layer one. At a vertex $s$ in the current
+layer, its incoming total $I_s$ from the layer just processed
+is integral (initially zero). Prescribe its outgoing residue
+$b_s=I_s+1\pmod{p^a}$. Apply Lemma~\ref{lem:primepower} to the
+bipartite graph of current-layer senders and preceding-layer
+receivers. Store sender fields on the current layer and receiver
+colors on the preceding layer. Receiver colors already stored
+on the current layer do not constrain its separate sender fields.
+Repeat. The root's sender amounts and coefficients are set to
+zero, and unused receiver colors in the deepest layer may be
+arbitrary valid colors. Every nonroot vertex has integral net
+outflow congruent to one. For the root $r$, conservation gives
+\[
+ \Delta_p(r)=-\sum_{v\ne r}\Delta_p(v)
+ \equiv -(n-1)\equiv1\pmod{p^a},
+\]
+since $p^a\mid n$. Hence all vertices accept. Each layer graph
+has at most $n$ vertices, and the number of recorded digit
+fields depends only on fixed $k$. Lemma~\ref{lem:primepower} proves
+the upper bound in Theorem~\ref{thm:main}.
+
+\begin{corollary}
+For fixed $k$, the same certificate bound verifies that the sum
+of given vertex residues modulo $k$ is zero, if each vertex is
+given its own residue as local input.
+\end{corollary}
+\begin{proof}
+Replace the required net outflow $1$ at vertex $v$ by its local
+residue. In the BFS induction, prescribe outgoing residue equal
+to incoming total plus that input residue. Conservation gives
+the root's required residue precisely when the global input sum
+is zero. Soundness is the same conservation argument.
+\end{proof}
+
+\section{A direct lower bound for every modulus}
+
+The order lower bound for all fixed moduli is already stated by
+Montealegre and Valenzuela \cite[Section~1.4]{MV}, using their
+profile-splitting lemma. Here we strengthen their simpler
+interval-incidence argument from Section~4 for parity.
+The replacement is a modulo-$k$ potential in place of bipartiteness
+of each color class.
+
+Fix sufficiently large $n$ divisible by $k$, and choose maximal
+$m$ such that $m(m+3)/2\leq n$. The graph consists of points
+$x_1,\ldots,x_m$ and an interval vertex $y_{ij}$ for each
+$0\leq i<j\leq m$, adjacent exactly to
+$x_{i+1},\ldots,x_j$. Add $n-m(m+3)/2$ leaves to $x_1$.
+The graph is bipartite and connected, as $y_{0m}$ sees all points
+and every interval is nonempty; $m=\Theta(\sqrt n)$.
+
+Consider any accepting assignment of a correct verifier. Color
+the edges $ij$ of an auxiliary complete graph on endpoint indices
+$0,\ldots,m$ by the certificates of $y_{ij}$.
+Let $r$ be the number of distinct colors. On each edge use the
+increasing endpoint orientation.
+
+Suppose a monochromatic simple cycle traverses endpoints
+$t_0,\ldots,t_L=t_0$. Write $\varepsilon_j=1$ for an increasing
+step, and $-1$ for a decreasing step. Its signed sum of interval
+incidence vectors is zero: at point $x_\ell$ the $j$-th contribution
+equals
+\[
+ \one_{\{t_j\geq\ell\}}-\one_{\{t_{j-1}\geq\ell\}},
+\]
+which telescopes. Delete the interval vertices for the increasing
+steps, and add a new copy of each interval vertex for the decreasing
+steps. The cycle is simple, so all involved intervals are distinct.
+All copied vertices carry the common certificate of the cycle.
+The signed incidence identity guarantees that the point vertices
+see exactly their old multiset of neighbor certificates. Each
+copied vertex imitates an original interval vertex, and every
+retained interval or leaf sees the same certificates as before.
+Consequently every vertex in the modified simple bipartite graph
+accepts. Its order is $n-\sum_j\varepsilon_j$. If the signed sum
+were nonzero modulo $k$, at least one connected component would
+have order not divisible by $k$, yet would be accepted with the
+same local views, contradicting soundness. Thus every monochromatic
+simple cycle has signed sum zero modulo $k$.
+
+For each color $b$, and each connected component of its edge
+subgraph on the endpoint indices, choose a root. Define a
+potential $\phi_b(v)\in\Z/k\Z$ by the signed sum along an arbitrary
+path from that root to $v$. It is well-defined: the difference
+of two such path sums is the signed sum of a closed walk, which
+decomposes into simple cycles and immediate reversals, all with
+sum zero modulo $k$. Isolated vertices may take potential zero.
+For every color-$b$ edge $ij$ with $i<j$,
+\[
+ \phi_b(j)-\phi_b(i)=1\pmod k.
+\]
+Thus the ordered tuple of the $r$ potentials is different at
+every pair of endpoint indices: their connecting edge has some
+color and that coordinate differs. Hence
+\[
+ m+1\leq k^r,\qquad r\geq\log_k(m+1).
+\]
+If maximum certificate length is $s$, at most $2^{s+1}-1$ binary
+strings have length at most $s$. Therefore
+\[
+ s\geq\log_2\log_k(m+1)-1
+   =\log_2\log_2 n-O_k(1).
+\]
+This proves the lower half of Theorem~\ref{thm:main}, on a
+connected bipartite yes-instance at every sufficiently large
+divisible order, not just a subsequence.
+
+\section*{Prior work and status}
+The parity theorem, rational sharing for parity, BFS balances,
+and interval-incidence obstruction are due to Montealegre and
+Valenzuela \cite{MV}; the earlier identified radius-two bound is
+due to Bousquet et al.\ \cite{BFVZ}. The present contribution is
+the prime-residue extension with modular neighborhood coloring,
+prime-power lifting, and the direct modular-potential lower
+refinement. These establish the fixed-modulus conclusion of
+Open problem~3 under the stated model. This is a proof candidate
+prepared with AI assistance and independently internally
+checked; no external peer review, exhaustive priority clearance,
+or machine formalization is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{MV} P. Montealegre and J. Valenzuela,
+\emph{Tight Bounds for Anonymous Parity Certification},
+arXiv:2610.38829v1, 28 October 2026.
+\url{https://arxiv.org/abs/2610.38829}.
+Especially Section~1.4, Open problem~3; Lemma~10; Section~4;
+Lemmas~14--15.
+\bibitem{BFVZ} N. Bousquet, L. Feuilloley, J. Valenzuela and
+S. Zeitoun, \emph{The Local Complexity of Certifying Parity},
+DISC 2026, LIPIcs 397, article~22, pp.~22:1--22:16.
+\href{https://doi.org/10.4230/LIPIcs.DISC.2026.22}{doi:10.4230/LIPIcs.DISC.2026.22},
+arXiv:2606.04934.
+\end{thebibliography}
+\end{document}
+
