@@ -256,6 +256,9 @@
 
 **[Partial hypercombs: uniform strict log-concavity for every tooth pattern](Combinatorics/Baylar-GalvinSharpe-HeterogeneousPartialHypercomb-EventualStrictLogConcavity-20261229/README.md)** · Arbitrary single-tooth subset and heterogeneous bounded positive weights, uniform sufficiently large length. Exact path contraction and Fourier argument; full-comb prior credited, no all-length/real-rootedness. Two cold audits. [Paper](Combinatorics/Baylar-GalvinSharpe-HeterogeneousPartialHypercomb-EventualStrictLogConcavity-20261229/manuscript.pdf).
 
+
+**[Gima three-level logic: actual fixed-FO shallow tree reduction in Lean](Graph-Algorithms/Gima-ThreeLevelCardinalityBoundedMSO-FixedFO-ParaNPHardness-20261229/Lean-Actual-Fixed-FO-Tree-Reduction/README.md)** · 102 declarations and 204 axiom reports, root fresh pinned replay, actual tree/radius, quantified tag predicates and SAT↔budget query with no premises. Complexity inference/clique-width remain prose. [Lean theorem](Graph-Algorithms/Gima-ThreeLevelCardinalityBoundedMSO-FixedFO-ParaNPHardness-20261229/Lean-Actual-Fixed-FO-Tree-Reduction/Final.lean).
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
