@@ -409,6 +409,12 @@
 
 
 
+**[Robust self-ordering of random regular graphs at every fixed degree ≥3](Graph-Theory/Goldreich-Wigderson-AllFixedRegularDegrees-RobustSelfOrdering-20261229/README.md)** · Uniform random simple D-regular graphs are robustly asymmetric with probability tending to one, explicit (D−2)/16 edge-symmetric-difference per moved vertex, for all fixed D≥3 and admissible order. Direct halfedge defect encoding and cycle union count extend previous sufficiently-large even degree result. Corollary sharp integer asymmetric depth 2D−2 for all regular-admissible orders. [Five-page proof](Graph-Theory/Goldreich-Wigderson-AllFixedRegularDegrees-RobustSelfOrdering-20261229/manuscript.pdf), dual hard audits and exact priority gate, no growing-degree or optimal parameter claim.
+
+**[Weighted inclusion monotonicity rigidity for every pure intrinsic curvature measure](Geometry/Sannipoli-Stefani-AllIntrinsicWeightedCurvature-Rigidity-20261229/README.md)** · All n≥1, pure C_i for i=0,…,n−1; monotonicity forces constant times intrinsic volume and constant weight a.e., pointwise when i=0, exact exceptional-representative treatment. [Four-page proof](Geometry/Sannipoli-Stefani-AllIntrinsicWeightedCurvature-Rigidity-20261229/manuscript.pdf); dual hard audits, prior weighted perimeter and W2 mean-curvature credited, no mixtures or weighted volume.
+
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 **Geometric entropy priority correction (28 December):** [He WRS-P004712-v1](https://worldresearchstate.com/research/papers/WRS-P004712/v/1/) already covers all labelled Euclidean varying-radius regimes, including near-diameter cube and torus. [Exact packet comparison](Probability/Vippathalla-Coon-Badiu-Random-Geometric-Graph-Entropy-All-Fixed-Radii-Exact-Universal-Region-20261226/Priority-Editorial-20261228.md) distinguishes remaining general-norm, dense structural and explicit one-dimensional refinements. All priority provisional.

@@ -1,0 +1,397 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Prob}{\mathbb P}
+\emergencystretch=3em
+\title{Robust self-ordering of random regular graphs at every fixed degree at least three}
+\author{Blake Stone}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Goldreich and Wigderson established robust self-ordering with high
+probability for random regular graphs of sufficiently large fixed
+even degree. We prove it for every fixed degree $D\geq3$, along all
+admissible orders, with robustness parameter $(D-2)/16$.
+The proof counts nearly equivariant perfect matchings of labeled
+halfedges in the configuration model. In particular, a defect
+set specifies the matching on every permutation cycle it meets,
+while unaffected cycles can be paired only with cycles of the
+same length. As an application, the maximum asymmetric depth
+under an integer average-degree cap $D$ is exactly $2D-2$ for
+all sufficiently large orders with $Dn$ even.
+\end{abstract}
+
+\section{Introduction and statement}
+A graph is called robustly self-ordered if displacing a set of vertices
+by a permutation necessarily displaces a proportional number of
+edges. This strengthening of asymmetry was introduced and developed
+by Goldreich and Wigderson \cite{GW}. Their Theorem 6.1 establishes
+that uniformly random regular graphs of sufficiently large constant
+even degree are robustly self-ordered with probability tending to
+one. Their work also constructs cubic robust families by degree reduction, rather than establishing robustness in the uniform cubic model. Ordinary asymmetry of random regular graphs has classical all-degree antecedents \cite{Bollobas,KSV}; robust asymmetry for other random graph and hypergraph models was developed by O'Donnell, Wright, Wu and Zhou \cite{OWWZ}. We obtain the following all-degree result.
+
+\begin{theorem}\label{thm:robust}
+Fix an integer $D\geq3$. Let $n\to\infty$ along orders for which
+$Dn$ is even, and let $G=([n],E)$ be a uniformly random labeled
+simple $D$-regular graph. Then, with probability tending to one,
+every permutation $\pi$ of $[n]$ satisfies
+\[
+ |E\mathbin{\triangle}\pi(E)|
+ \ \geq\ \frac{D-2}{16}\,|\supp\pi|.
+\]
+Here edges are unordered pairs and
+$\supp\pi=\{v:\pi(v)\ne v\}$.
+\end{theorem}
+The parameter is not claimed to be optimal. Our proof uses the
+pairing configuration model directly, instead of the permutation
+model followed by transfer employed in \cite{GW}. The key step
+records the defects of a permutation acting on the matching of
+halfedges.
+
+\section{A matching count with defects}
+
+At every vertex $v$ introduce a set $H_v$ of $D$ labeled halfedges.
+Let $H$ be their disjoint union, $N=Dn$, and take a uniformly random
+perfect matching of $H$. We identify this matching with a
+fixed-point-free involution $\tau$ of $H$.
+
+\begin{lemma}\label{lem:matching}
+Let $\sigma$ be any fixed permutation of an even set of $N$
+halfedges. Suppose it moves $m\geq1$ of them and has $C$
+cycles of length at least two. For an integer $0\leq B<N$,
+\[
+ \Prob_\tau\bigl(
+ |\{x:\tau\sigma(x)\ne\sigma\tau(x)\}|\leq B
+ \bigr)
+ \leq (B+1)N^{2B}2^m m^{C/2} e^{m+1} N^{-m/2}.
+ \tag{1}\label{eq:matching}
+\]
+\end{lemma}
+\begin{proof}
+Choose the defect set $F=\{x:\tau\sigma(x)\ne\sigma\tau(x)\}$,
+of size $s\leq B$. There are at most $(B+1)N^B$ choices.
+For each $x\in F$ specify the value $\tau(\sigma(x))$, at a total
+cost of at most $N^s\leq N^B$. On every cycle of $\sigma$ meeting
+$F$, this determines all values of $\tau$: start just after
+a defect and propagate the relation
+$\tau(\sigma(y))=\sigma(\tau(y))$ up to the next defect.
+We can overcount by allowing choices incompatible with an involution.
+
+Now consider a cycle $L$ of $\sigma$ containing no defects.
+For $x\in L$, if $l=|L|$, then
+$\tau(\sigma^k(x))=\sigma^k(\tau(x))$ for all $k$.
+The cycle containing $\tau(x)$ has length dividing $l$ and,
+by injectivity of $\tau$, has length at least $l$. Thus it
+has length $l$. Since $\tau^2=1$, the reverse equivariance
+also holds on that entire cycle, so it too is unaffected.
+Consequently unaffected cycles pair with cycles of the same
+length or are matched within themselves. A cycle matched
+within itself admits only the half-turn, and only when its
+length is even. Two distinct cycles of common length $l$
+admit precisely $l$ equivariant bijections, the reverse
+being forced.
+
+Let $C'\leq C$ be the number of unaffected cycles of length
+at least two, of total length $m'\leq m$. Choosing which
+cycles pair and their partners costs at most
+$2^{C'}(C')^{C'/2}$: choose the subset of $2j$ paired cycles
+and use $(2j-1)!!\leq(C')^j$. The offsets for these pairings
+cost at most $\prod_{i=1}^{C'} l_i^{1/2}$, where $l_i$ are
+the cycle lengths. By the arithmetic--geometric mean
+inequality this is at most $(m'/C')^{C'/2}$. Thus the
+total choice count is at most $2^m m^{C/2}$ (also valid
+when $C'=0$).
+
+The unaffected fixed halfedges of $\sigma$ may be matched
+freely among themselves; their number is even whenever
+a matching is possible and is at most $N-m$. Set
+$f_0=2\lfloor(N-m)/2\rfloor$. Their matching count is
+at most $(f_0-1)!!$, with $(-1)!!=1$.
+Dividing by the $(N-1)!!$ possible matchings, the ratio
+is the inverse of the product of the largest $m_0/2$
+odd factors in $(N-1)!!$, where $m_0=N-f_0$ equals $m$
+or $m+1$. The geometric mean of these factors is at
+least that of all $N/2$ odd factors. Using
+\[
+ (N-1)!!=\frac{N!}{2^{N/2}(N/2)!}
+ \geq N^{N/2}e^{-N},
+\]
+that geometric mean is at least $Ne^{-2}$. Hence the ratio is
+at most $e^{m+1}N^{-m/2}$. Multiplying the four choice bounds
+proves \eqref{eq:matching}.
+\end{proof}
+
+\section{Lifting vertex permutations}
+
+Suppose a configuration gives a simple graph $G$. Fix a vertex
+permutation $\pi$ with support size $a\geq2$, and write
+\[
+ d=|E(G)\mathbin{\triangle}\pi(E(G))|.
+\]
+There are exactly $|E(G)|-d/2$ edges $e\in E(G)$ such that
+$\pi(e)\in E(G)$. Map the halfedge incident to $v$ on each
+such edge $e$ to the halfedge incident to $\pi(v)$ on $\pi(e)$.
+Simplicity ensures this is a well-defined injection in each
+fiber $H_v$, which can be completed to a bijection
+$H_v\to H_{\pi(v)}$. The resulting permutation $\sigma$ of
+$H$ satisfies
+\[
+ |\{x:\tau\sigma(x)\ne\sigma\tau(x)\}|\leq d.
+ \tag{2}\label{eq:defect}
+\]
+Indeed, equivariance holds at both halfedges of every
+edge mapped to an edge.
+
+Let $S=\supp\pi$, and let $c$ be the number of cycles of $\pi$
+on $S$, so $c\leq a/2$. At fixed vertices outside $N(S)$ every
+incident edge is fixed, hence all corresponding halfedges
+are fixed by the constructed lift. Let $r$ be the number
+of fixed-vertex fibers on which $\sigma$ acts nontrivially
+and $b$ the number of moved halfedges in those fibers.
+Then
+\[
+ r\leq Da,\qquad 2r\leq b\leq Dr,\qquad
+ m=Da+b,\qquad C\leq Dc+b/2.
+ \tag{3}\label{eq:support}
+\]
+For the last inequality, over a vertex cycle of length $l\geq2$,
+every lifted cycle projects onto the entire vertex cycle and
+has length a multiple of $l$. Its $Dl$ halfedges can therefore
+form at most $D$ lifted cycles. The remaining moved halfedges
+form cycles of length at least two within fixed-vertex fibers.
+
+We now count all such lifts, without needing to know the
+random neighborhood $N(S)$. The number of vertex permutations
+with parameters $a,c$ is at most $n^a2^a/c!$. To see this,
+choose the support and then order the $c$ cycles.
+For a composition $a=l_1+\cdots+l_c$ with all $l_j\geq2$,
+the ordered cycles can be chosen on the support in
+$a!/\prod_j l_j$ ways. There are at most $2^a$ such
+compositions; divide by $c!$ and use
+$\binom na a!\leq n^a$. The extra $r$ fixed-vertex fibers can
+be chosen in at most $n^r/r!$ ways, and the fiber bijections
+in at most $(D!)^{a+r}$ ways. This counts all possible
+lifts with the specified parameters, including those that
+do not arise from the particular matching.
+
+\begin{proof}[Proof of Theorem~\ref{thm:robust}]
+Set $\gamma=(D-2)/16$ and consider bad simple configurations
+for which some vertex permutation has $d\leq\gamma a$
+and $a\geq2$. Put $B=\lfloor\gamma a\rfloor$. By the
+construction above, such a configuration admits a lift
+satisfying \eqref{eq:defect} and \eqref{eq:support}.
+For fixed $a,c,r,b$, the union bound with Lemma~\ref{lem:matching}
+gives a probability of at most
+\[
+ C_D^a n^{2\gamma a}
+   \frac{ n^{a+r-(Da+b)/2}
+          a^{(Dc+b/2)/2} }{c!\,r!}.
+ \tag{4}\label{eq:union}
+\]
+Here and below $C_D$ denotes a positive constant depending
+only on the fixed degree, which may change at each occurrence.
+Indeed $r,b,m,C=O_D(a)$, so the constant powers from
+\eqref{eq:matching}, the factor $(B+1)$, and the fiber count
+are absorbed in $C_D^a$; also $m\leq D(D+1)a$,
+$N=Dn$ and $N^{2B}\leq D^{2\gamma a}n^{2\gamma a}$.
+
+Since $a^c/c!\leq e^a$ and $a^r/r!\leq e^a$, the remaining
+factor in \eqref{eq:union} is, up to $C_D^a$, at most
+\[
+ n^{-(D/2-1)a}a^{(D/2-1)c}
+ \cdot n^{r-b/2}a^{b/4-r}.
+\]
+The second factor equals
+$(a/n)^{b/2-r}a^{-b/4}\leq1$ by $2r\leq b$.
+The first is at most $n^{-(D/2-1)(a-c)}$ since
+$a\leq n$; then $c\leq a/2$. Thus \eqref{eq:union} is at most
+\[
+ C_D^a n^{-\{(D/2-1)/2-2\gamma\}a}
+ =C_D^a n^{-(D/2-1)a/4}.
+\]
+For each $a$ there are only $O_D((a+1)^3)$ possibilities
+for $c,r,b$, also absorbable into $C_D^a$.
+Summing over $2\leq a\leq n$ now tends to zero by a
+geometric-series bound, for every fixed $D\geq3$.
+
+Finally, for fixed $D$ the probability that a configuration is
+simple tends to $\exp(-(D^2-1)/4)>0$, and conditioning on
+simplicity gives the uniform labeled simple regular graph
+\cite{WormaldSurvey}. Since the unconditional probability
+of a simple bad configuration tends to zero, the conditional
+failure probability tends to zero as well. The identity
+permutation is immediate.
+\end{proof}
+
+\section{Application: exact sparse asymmetric depth}
+
+Following Jajcayov\'a and Pastorek \cite{JP}, the asymmetric
+depth $d_{\rm asym}(G)$ of an $n$-vertex graph is $n$ minus
+the largest rank of a nonidentity isomorphism between
+induced subgraphs of $G$ of the same order.
+Equivalently it is the minimum number of omitted domain
+vertices in a nontrivial partial automorphism.
+Their Section 5 asks about tightness of bounds for sparse graphs.
+We use Theorem~\ref{thm:robust} to establish the sharp extremum
+at every fixed integer degree cap along admissible orders.
+
+\begin{corollary}\label{cor:depth}
+For each fixed integer $D\geq3$ and all sufficiently large
+$n$ with $Dn$ even, the maximum of $d_{\rm asym}(G)$
+among simple $n$-vertex graphs of average degree at most
+$D$ equals $2D-2$. Extremizers can be chosen $D$-regular
+with any prescribed fixed minimum girth. Moreover, in the
+constructed high-girth extremizers every minimum-hole
+nontrivial partial automorphism is exactly a transposition
+of two vertices at distance one or two, on the domain after
+deleting their distinguishing external neighbors.
+\end{corollary}
+\begin{proof}
+For distinct $u,v$, deleting the vertices outside $\{u,v\}$
+adjacent to exactly one of $u,v$ permits their transposition.
+The endpoint-corrected neighborhood difference in
+\cite[Eq.~(9)]{JP} therefore yields the bound
+\[
+ d_{\rm asym}(G)\leq \deg u+\deg v
+                  -2\boldsymbol{1}_{uv\in E}.
+ \tag{5}\label{eq:swap}
+\]
+Assume $n>D+1$ and average degree at most $D$. If the minimum
+degree is at most $D-2$, there is another vertex of degree at most
+$D$, for otherwise $(n-1)(D+1)>nD$. Apply \eqref{eq:swap}.
+If the minimum degree is $D-1$ and at least two vertices have
+that degree, use those two. If it is unique, at most one other
+vertex has degree greater than $D$, so this minimum-degree
+vertex has a neighbor of degree at most $D$ (since $D-1\geq2$).
+Again apply \eqref{eq:swap}. The remaining case is $D$-regular,
+where any adjacent pair works. Thus the upper bound is $2D-2$.
+
+For the lower bound, put $K=2D-2$ and fix
+$\gamma=(D-2)/16$. By Theorem~\ref{thm:robust} and the classical
+joint Poisson limit of counts of finitely many fixed short cycles
+\cite{WormaldCycles}, for every sufficiently large admissible
+$n$ a $D$-regular simple graph exists that is $\gamma$-robust
+and has girth exceeding
+\[
+ \max\{5,(D+1)\lceil2DK/\gamma\rceil\},
+\]
+or any larger fixed value. Indeed the fixed-girth event
+has a limiting positive probability, while robustness
+holds with probability tending to one.
+
+Consider a nontrivial partial automorphism $\phi:A\to A'$
+with $k=n-|A|\leq K$. Extend it arbitrarily to a permutation
+$\pi$ of the vertices. Since the two induced subgraphs
+agree under $\phi$, every edge of
+$E\mathbin{\triangle}\pi(E)$ meets the complement of $A'$.
+Each of the two $D$-regular graphs contributes at most $Dk$
+such edges. Thus $|\supp\pi|\leq2Dk/\gamma$.
+
+Let $U=\{u\in A:\phi(u)\ne u\}$ and $S=U\cup\phi(U)$,
+$a=|S|$. Every vertex in $S$ is moved by $\pi$, so
+$2\leq a\leq\lceil2DK/\gamma\rceil$.
+Write $B=N(S)\setminus S$; a vertex of $B\cap A$ is called
+good and any other vertex of $B$ bad. Let their numbers be
+$g,b$ respectively. Every good vertex is fixed by $\phi$.
+Whenever it is adjacent to a vertex in $S$, that vertex
+is an endpoint of a nonidentity move $u\to\phi(u)$;
+the induced-isomorphism condition implies adjacency
+to the other endpoint as well. Thus every good vertex
+has at least two neighbors in $S$. Every bad vertex is
+a domain hole, hence $b\leq k$.
+
+The graph on $S\cup B$ has at most $(D+1)a$ vertices
+and is a forest by the girth assumption. If $e$ is the
+number of edges internal to $S$, the subforest consisting
+of those edges and the $S$--$B$ edges has $Da-e$ edges.
+The subforest on $S$ and the good vertices has at least
+$e+2g$ edges. Hence
+\[
+ Da-e\leq a+g+b-1,\qquad e+2g\leq a+g-1 .
+\]
+Combining yields $b\geq(D-2)a+2\geq2D-2$.
+Since $b\leq k$, no nontrivial map has fewer holes,
+and the upper bound is attained.
+
+If $k=K$, equality forces $a=2$ (because $D\geq3$)
+and $b=k$, so both vertices of $S$ belong to the domain.
+They must be interchanged, and all other domain vertices
+are fixed. In a $D$-regular graph of girth at least five,
+an adjacent pair has no common neighbor, a nonadjacent
+distance-two pair has exactly one, and a pair at larger
+distance has none. Their distinguishing external
+neighborhoods thus have sizes $2D-2,2D-2,2D$ respectively.
+Equality requires distance one or two and exactly their
+distinguishing external neighbors as holes. Conversely
+each such restricted transposition is valid by the
+neighbor-deletion construction.
+\end{proof}
+
+The corollary concerns exactly the integer caps and admissible
+parities stated. The full fractional-cap problem and odd-order
+exception require additional constructions and are not claimed
+in this paper.
+
+\paragraph{Verification and attribution.}
+This manuscript was developed with AI assistance and independently
+checked within the research program. It has not undergone
+external peer review. The random-regular robustness problem and
+large even-degree result are due to Goldreich and Wigderson.
+The endpoint-corrected pair deletion bound is due to Jajcayov\'a
+and Pastorek; the new application uses degree cases and the
+forest obstruction. Standard random-regular simplicity and
+short-cycle limits are cited separately. Research priority
+beyond the checked literature remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{Bollobas}
+B.~Bollob\'as. The asymptotic number of unlabelled regular graphs.
+\emph{J. London Math. Soc.}, 26 (1982), 201--206.
+
+\bibitem{KSV}
+J.~H. Kim, B.~Sudakov and V.~H. Vu.
+On the asymmetry of random regular graphs and random graphs.
+\emph{Random Structures Algorithms}, 21 (2002), 216--224.
+\href{https://doi.org/10.1002/rsa.10054}{doi:10.1002/rsa.10054}.
+
+\bibitem{OWWZ}
+R.~O'Donnell, J.~Wright, C.-H. Wu and Y.~Zhou.
+Hardness of robust graph isomorphism, Lasserre gaps, and asymmetry of random graphs.
+\emph{SODA 2014}, pp. 1659--1677.
+\href{https://doi.org/10.1137/1.9781611973402.120}{doi:10.1137/1.9781611973402.120}.
+
+\bibitem{GW}
+O.~Goldreich and A.~Wigderson.
+Robustly self-ordered graphs: constructions and applications
+to property testing.
+\emph{TheoretiCS}, 1 (2023), Article 1.
+Theorem 6.1. \url{https://theoretics.episciences.org/9619}.
+
+\bibitem{JP}
+T.~Jajcayov\'a and J.~Pastorek.
+Maximal asymmetric depth of graphs.
+\emph{arXiv:2612.05515}, 2026.
+\url{https://arxiv.org/abs/2612.05515}.
+
+\bibitem{WormaldCycles}
+N.~C. Wormald.
+The asymptotic distribution of short cycles in random regular graphs.
+\emph{J. Combin. Theory Ser. B}, 31 (1981), 168--182.
+\href{https://doi.org/10.1016/S0095-8956(81)80022-6}{doi:10.1016/S0095-8956(81)80022-6}.
+
+\bibitem{WormaldSurvey}
+N.~C. Wormald.
+Models of random regular graphs.
+In \emph{Surveys in Combinatorics, 1999},
+London Math. Soc. Lecture Note Ser. 267,
+Cambridge Univ. Press, pp. 239--298, 1999.
+\url{https://users.monash.edu/~nwormald/papers/regsurvey.pdf}.
+\end{thebibliography}
+\end{document}
+
