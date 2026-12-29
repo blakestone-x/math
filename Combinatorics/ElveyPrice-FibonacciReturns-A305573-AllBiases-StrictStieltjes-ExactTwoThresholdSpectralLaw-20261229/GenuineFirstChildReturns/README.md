@@ -6,3 +6,6 @@ For the absolute-value random Fibonacci walk started at either (1,2) or (2,1), t
 - [Independent exact replay](verify.py), [output](verification.log), [verification scope](VERIFICATION.md)
 
 Hare–Saunders root enumeration, Raney transforms and the earlier root-return and root-arrival manuscripts are credited. The theorem concerns only these two starting pairs, and is not an additional resolution of the named A305573 root moment question. AI assistance was used; no external peer review or Lean proof is claimed. Priority remains provisional.
+
+
+[Actual Lean finite recurrence and determinant core](lean/README.md): 61 declarations, independent module/importer 122 standard-only-or-fewer axiom reports. Analytic moment representation remains audited prose.

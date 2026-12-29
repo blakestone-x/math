@@ -32,7 +32,7 @@
 
 ### 17:22 CST — Fibonacci genuine child returns (companion)
 
-**[First-child return positivity threshold](Combinatorics/ElveyPrice-FibonacciReturns-A305573-AllBiases-StrictStieltjes-ExactTwoThresholdSpectralLaw-20261229/GenuineFirstChildReturns/README.md).** True 3n-step returns of chains started at (1,2) or (2,1), not root-to-target arrivals: exactly p(1−p)≤1/9 gives Stieltjes/Hamburger moments. Fair size-seven leading unshifted determinant −246751836 for labelled counts. Two independent hard reconstructions, exact replay of both starts, five biases. No additional named root question claim or farther-start classification.
+**[First-child return positivity threshold](Combinatorics/ElveyPrice-FibonacciReturns-A305573-AllBiases-StrictStieltjes-ExactTwoThresholdSpectralLaw-20261229/GenuineFirstChildReturns/README.md).** True 3n-step returns of chains started at (1,2) or (2,1), not root-to-target arrivals: exactly p(1−p)≤1/9 gives Stieltjes/Hamburger moments. Fair size-seven leading unshifted determinant −246751836 for labelled counts. Two independent hard reconstructions, exact replay of both starts, five biases. No additional named root question claim or farther-start classification. [Actual Lean finite recurrence/determinant](Combinatorics/ElveyPrice-FibonacciReturns-A305573-AllBiases-StrictStieltjes-ExactTwoThresholdSpectralLaw-20261229/GenuineFirstChildReturns/lean/README.md) verifies 61 declarations and exact fair negative quadratic witness; analytic spectral bridge prose.
 
 ### 17:19 CST — universal reinforcement fixation, Zeckendorf local limit, and transient polymer fluctuations
 
