@@ -1,0 +1,204 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\title{Stiffness barriers for higher-order residual-damped randomized Adams methods}
+\author{Kelvin Mathematical Research}
+\date{29 December 2026}
+\emergencystretch=3em
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the residual-damped randomized Adams--Moulton family introduced by Zhu, Zhang and Wang. Their scalar damping construction supplies strong stability examples with one or two interpolation nodes. We show that neither uniform frozen-node root stability nor full-state mean-square stiff decay can extend to three or more nodes within this same bounded scalar-damping architecture. The first obstruction occurs on the negative real stiffness ray and on an interval of random nodes of positive probability. The second follows from a companion-matrix trace identity: if the spectral radius of the second-moment transfer tends to zero, every autoregressive coefficient must converge to zero in mean square. The Adams interpolation polynomials make this simultaneous cancellation impossible. The result concerns this particular architecture, not arbitrary randomized multistep methods or mean-square A-stability alone.
+\end{abstract}
+
+\section{Motivation and scope}
+Zhu, Zhang and Wang \cite{ZZW} introduce randomized multistep methods based on exact integration of Adams interpolation polynomials and a randomized correction to the residual. Their equation (2.12) adds a bounded nonnegative scalar damping function to the implicit predictor. They establish higher-order temporal convergence and identify uniform pathwise A-stable and mean-square L-stable examples for one or two interpolation nodes. We ask whether those strong stability properties persist at higher interpolation orders in that architecture.
+
+The deterministic Dahlquist barrier \cite{Dahlquist} and the classical stability theory of stochastic numerical schemes \cite{Higham} are antecedents. The frozen-node obstruction could be obtained from the deterministic A-stability barrier; we give a direct negative-real-ray proof. The mean-square result instead uses a finite dimensional trace mechanism and explicitly concerns the full companion state, not special initial data.
+
+\section{The scalar recurrence}
+Fix an integer $s\ge3$, set $d=s-1$, and index the interpolation nodes by $j=-1,0,\ldots,d-1$, with node $-j$. Let $q_j(\tau)$ be the corresponding Lagrange polynomial, and define
+\[
+ c_j=\int_0^1q_j(\theta)\,d\theta,\qquad
+ u_j(\tau)=\int_0^\tau q_j(\theta)\,d\theta.
+\]
+At a step of the scalar test equation $y'=\lambda y$, write $z=h\lambda$, $Y_j=y_{n-j}$, and
+\[
+ R=Y_{-1}-Y_0-z\sum_{j=-1}^{d-1}c_jY_j.
+\]
+The residual-damped family of \cite[(2.12)]{ZZW} with damping $\mu(\tau)$ has predictor and update
+\[
+ \widehat Y=Y_0+z\sum_j u_j(\tau)Y_j+\mu(\tau)R,
+ \qquad Y_{-1}-Y_0=z\widehat Y+z\sum_j(c_j-q_j(\tau))Y_j.
+\]
+The resulting exact linear equation is
+\begin{align}
+0={}&(1-z\mu)(Y_{-1}-Y_0)-z\sum_j c_jY_j-zY_0
+       +z\sum_j q_j(\tau)Y_j\\
+&+z^2\sum_j(\mu c_j-u_j(\tau))Y_j. \tag{1}\label{eq:eliminated}
+\end{align}
+Here and below sums over $j$ run from $-1$ to $d-1$ unless specified. Equivalently,
+\begin{equation}
+ (1-z\mu)R=z\left[Y_0-\sum_jq_j(\tau)Y_j
+                        +z\sum_ju_j(\tau)Y_j\right].
+ \label{eq:residual}
+\end{equation}
+
+Write $C_j(z,\tau)$ for the coefficient of $Y_j$ in \eqref{eq:eliminated}. Whenever $C_{-1}\ne0$, the recurrence defines a companion update
+\[
+ M(z,\tau)=
+ \begin{pmatrix}
+ a_1&a_2&\cdots&a_d\\
+ 1&0&\cdots&0\\
+ 0&1&\cdots&0\\
+ \vdots&&\ddots&\vdots\\
+ 0&\cdots&1&0
+ \end{pmatrix},
+ \qquad a_{j+1}=-C_j/C_{-1}\quad (0\le j\le d-1).
+\]
+If the equation is not uniquely solvable almost surely or the second moments of this matrix do not exist, it is not a candidate for the full-state mean-square stability property used below.
+
+\section{Frozen-node instability on the negative real ray}
+\begin{theorem}\label{thm:frozen}
+For every $s\ge3$ there is $t_0(s)<\infty$ such that for every $t>t_0(s)$ there is an interval $(0,\epsilon_t)$ of positive length on which the frozen-node recurrence at $z=-t$ has a real characteristic root smaller than $-1$, for every nonnegative damping function $\mu$. In particular, bounded nonnegative damping cannot give uniform frozen-node root stability on the open left half-plane, even if the essential supremum over the uniform random node replaces the supremum.
+\end{theorem}
+\begin{proof}
+The positive-node and zero-node Lagrange polynomials are
+\[
+ q_{-1}(\theta)=\frac{\theta}{d!}\prod_{h=1}^{d-1}(\theta+h),
+ \quad
+ q_0(\theta)=\frac{1-\theta}{(d-1)!}\prod_{h=1}^{d-1}(\theta+h).
+\]
+For $0<\theta<1$,
+\[
+ \frac{q_0(\theta)}{q_{-1}(1-\theta)}
+ =d\prod_{h=1}^{d-1}\frac{\theta+h}{1-\theta+h}
+ >d\prod_{h=1}^{d-1}\frac h{h+1}=1.
+\]
+Consequently $c_0>c_{-1}>0$. Also each $q_j$ for $j\ge0$ has constant strict sign $(-1)^j$ on $(0,1)$, as follows from the interpolation nodes, so $(-1)^jc_j=|c_j|>0$.
+
+At $\tau=0$, \eqref{eq:residual} reduces to $(1-z\mu)R=0$. Thus for $z=-t<0$ it is exactly the deterministic Adams--Moulton method. Its characteristic polynomial is
+\[
+ P_t(\xi)=\xi^{d-1}(\xi-1)+t\left(c_{-1}\xi^d+
+                         \sum_{j=0}^{d-1}c_j\xi^{d-1-j}\right).
+\]
+Put $H=\sum_{j=0}^{d-1}|c_j|-c_{-1}>0$. Then
+\[
+ (-1)^dP_t(-1)=2-tH.
+\]
+For $t>2/H$, this is negative, whereas $(-1)^dP_t(\xi)$ tends to $+\infty$ as $\xi\to-\infty$, because its leading coefficient is $1+t c_{-1}>0$. It has a root strictly smaller than $-1$.
+
+Fix such $t$. Divide \eqref{eq:residual} by $1+t\mu$, which has absolute value at least one for $\mu\ge0$. The coefficients of its right side converge uniformly to zero as $\tau\downarrow0$, independently of $\mu$, because $q_j(0)=\mathbf1_{\{j=0\}}$ and $u_j(0)=0$. Hence the recurrence coefficients converge uniformly to those of deterministic Adams--Moulton; the future coefficient stays positive and bounded away from zero. The normalized characteristic polynomial is real and converges uniformly coefficientwise to the deterministic one. Choose two fixed real points at $-1$ and some $\xi_*<-1$ where the parity-weighted normalized deterministic polynomial has strictly opposite signs. These signs persist for every sufficiently small $\tau>0$, uniformly in $\mu$. The real root remains smaller than $-1$ by the intermediate value theorem.
+\end{proof}
+The theorem excludes uniform decay on \emph{all} frozen-node paths and, consequently, uniform full-state pathwise stability over all node sequences. Even an essential supremum over independent node paths cannot rescue uniform finite-horizon decay: for each fixed horizon $N$, taking all nodes in a sufficiently small interval near zero gives a positive-probability event on which the update product approaches the $N$th power of the unstable Adams--Moulton companion, whose norm is at least its spectral radius to the power $N$. The theorem says nothing by itself about almost-sure convergence of typical independent random products.
+
+\section{A trace lemma for random companion matrices}
+For a real random companion matrix $M$ of size $d$ with finite second moments, define the second-moment transfer $T=\E(M\otimes M)$, where $\otimes$ is the Kronecker product. The independent-node covariance recursion is linear in the full state covariance. The transfer on all matrices is $\Phi(A)=\E(MAM^T)$ and has the same spectral radius as its restriction to symmetric matrices: if $P$ is a product of $N$ independent copies, then
+\[
+ \|\Phi^N(A)\|\le\|A\|\E\|P\|_F^2
+              =\|A\|\operatorname{tr}(\Phi^N(I)).
+\]
+The last expression is bounded by a fixed dimension factor times $\|A\|\,\|\Phi_{\rm sym}^N\|$. Taking $N$th roots gives one direction of equality; the other follows from invariance of the symmetric subspace. Here the norm is the ordinary operator norm (also for complex matrices), and $\|\cdot\|_F$ is Frobenius norm.
+Its full-state spectral-radius stiff-decay requirement, the analogue of $\E|R(z,\tau)|^2\to0$ for a one-step amplification factor, is $\rho(T(z))\to0$ along the negative real ray.
+
+\begin{lemma}\label{lem:trace}
+Let $M_\ell$ be any sequence of laws of real $d$-dimensional companion matrices with finite second moments, possibly depending on $\ell$, with first-row entries $a_{1,\ell},\ldots,a_{d,\ell}$. If
+\[
+ \rho\!\left(\E(M_\ell\otimes M_\ell)\right)\longrightarrow0,
+\]
+then $\E a_{j,\ell}^2\to0$ for every $1\le j\le d$.
+\end{lemma}
+\begin{proof}
+Fix one law, and let $M^{(1)},\ldots,M^{(k)}$ be independent copies. Independence and the multiplication rule for Kronecker products give
+\[
+ T^k=\E\left[(M^{(k)}\cdots M^{(1)})
+                \otimes(M^{(k)}\cdots M^{(1)})\right].
+\]
+Taking traces,
+\begin{equation}
+ 0\le\operatorname{tr}(T^k)
+ =\E\left[\operatorname{tr}(M^{(k)}\cdots M^{(1)})^2\right]
+ \le d^2\rho(T)^k. \label{eq:tracebound}
+\end{equation}
+The last inequality uses the sum of the $d^2$ eigenvalues of $T^k$ counted with algebraic multiplicity, with no diagonalizability assumption.
+
+For $1\le k\le d$, each term in the trace of the matrix product is a closed walk of length $k$ on the companion indices. The only nonzero transitions are unit shifts $j\to j+1$ and resets $j\to1$ weighted by $a_j$ of that step. A closed walk has at least one reset, and its reset indices sum to $k$: each shift increases the index by one and a reset at index $j$ decreases it by $j-1$. Thus a reset of index $k$ is possible exactly when there is just one reset and $k-1$ shifts. For each possible time of this reset there is exactly one such walk. All other walks have only smaller reset indices. We obtain the identity
+\begin{equation}
+ \operatorname{tr}(M^{(k)}\cdots M^{(1)})
+    =\sum_{t=1}^k a_k^{(t)}+R_k,
+ \label{eq:traceid}
+\end{equation}
+where $R_k$ is a finite sum of products using only $a_j^{(t)}$ with $j<k$, and each product uses distinct times.
+
+Now let the law vary with $\ell$. The case $k=1$ follows immediately from \eqref{eq:tracebound}. Inductively, if $\E a_{j,\ell}^2\to0$ for all $j<k$, every product in $R_k$ converges to zero in $L^2$ by independence of the different times. There are only finitely many products, so $R_k\to0$ in $L^2$. Equations \eqref{eq:tracebound} and \eqref{eq:traceid} imply that $\sum_{t=1}^k a_{k,\ell}^{(t)}\to0$ in $L^2$. Since these variables are independent copies and real,
+\[
+ \E\left(\sum_{t=1}^k a_{k,\ell}^{(t)}\right)^2
+ =k\E a_{k,\ell}^2+k(k-1)(\E a_{k,\ell})^2
+ \ge k\E a_{k,\ell}^2.
+\]
+This completes the induction.
+\end{proof}
+
+\section{Mean-square stiff decay cannot hold}
+\begin{theorem}\label{thm:ms}
+Fix $s\ge3$ and $B<\infty$. Consider any bounded nonnegative Borel damping $\mu:[0,1]\to[0,B]$, or a family of such functions depending arbitrarily on $z=-t<0$. Draw independent uniform nodes at successive steps. Among uniquely defined almost-sure companion updates with finite second moments, there exists a positive constant $\gamma(s,B)$ such that
+\[
+ \liminf_{t\to\infty}\ \inf_{\mu}
+       \rho\!\left(\E[M(-t,\tau)\otimes M(-t,\tau)]\right)
+ \ge\gamma(s,B)>0 .
+\]
+The infimum of an empty set is interpreted as $+\infty$. In particular, no such method has full-state mean-square spectral-radius stiff decay, regardless of whether it is mean-square A-stable.
+\end{theorem}
+\begin{proof}
+Suppose contrariwise that some $t_\ell\to\infty$ and damping functions $\mu_\ell$ under the common bound $B$ yield second-moment transfer spectral radii tending to zero. By Lemma \ref{lem:trace}, every old coefficient $a_{j+1,\ell}$ converges to zero in $L^2$ for $0\le j\le d-1$.
+
+For the coefficient polynomials in \eqref{eq:eliminated}, $C_{-1}(-t_\ell,\tau)/t_\ell^2$ is bounded uniformly over $\ell,\tau$ and over the damping choices (discarding a finite prefix with $t_\ell<1$). Consequently,
+\[
+ C_j(-t_\ell,\tau)/t_\ell^2
+ =-a_{j+1,\ell}(\tau) C_{-1}(-t_\ell,\tau)/t_\ell^2
+ \longrightarrow0 \quad\hbox{in }L^2.
+\]
+But \eqref{eq:eliminated} also gives, uniformly in $\tau$ and the damping,
+\[
+ C_j(-t_\ell,\tau)/t_\ell^2
+       =\mu_\ell(\tau)c_j-u_j(\tau)+O(t_\ell^{-1}).
+\]
+It follows that $\mu_\ell c_j-u_j\to0$ in $L^2([0,1])$ for every old index $j$.
+
+Since $d\ge2$, choose distinct old indices $j,h$. Each $c_j$ is nonzero by the constant-sign property above. Eliminating $\mu_\ell$ gives
+\[
+ c_h(\mu_\ell c_j-u_j)-c_j(\mu_\ell c_h-u_h)
+       =c_j u_h-c_h u_j.
+\]
+The left side converges to zero in $L^2$; the right side is a fixed polynomial that cannot vanish identically. Indeed its derivative is $c_jq_h-c_hq_j$, nonzero by Lagrange independence (evaluate at node $-j$). This is the contradiction. The uniform strictly positive lower bound follows because failure would produce a sequence of admissible choices with spectral radius tending to zero.
+\end{proof}
+
+For $s=1,2$ the two-old-index cancellation obstruction is absent. The stable examples in \cite{ZZW} show that the threshold is sharp within the source architecture and these distinct stability notions. Theorem \ref{thm:ms} does not claim failure of mean-square A-stability without stiff decay or characterize trajectories initialized only by exact starting values. Higher-order stochastic methods with a different predictor or additional damping directions are outside its scope.
+
+\section{Reproducibility and priority}
+The companion trace identity was checked with integer arithmetic on $5{,}500$ signed companion-product fixtures ($d=2,\ldots,9$, $1\le k\le d$), evaluating $11{,}000$ exact traces. Separately, exact rational Lagrange interpolation for $s=3,\ldots,20$ checked $207$ polynomials, $2{,}865$ nodal identities, and $1{,}140$ pairwise old-coefficient ratio nonidentities. These computations corroborate the algebra, not the asymptotic proof.
+
+Two independent cold mathematical audits confirmed the full-state obstruction and the negative-real-ray frozen-node proof. One independently checked $527$ integrated Lagrange polynomials, $496$ old coefficient signs, $30$ negative-ray sign crossings, $4{,}960$ ratio polynomial nonidentities, $1{,}750$ cyclic-reset trace comparisons and $1{,}750$ lone-reset identities. The other supplied an independent analytic proof without numerical checks. The original randomized Adams construction and its low-node stable examples are due to \cite{ZZW}; the deterministic restriction is related to the classical Dahlquist barrier \cite{Dahlquist}. The present scope is the specific scalar residual-damping obstruction and companion trace lemma, not a general prohibition on higher-order stochastic stability. A bounded literature and current-source search found no matching higher-node full-state theorem; priority remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{ZZW}
+P.~Zhu, J.~Zhang and X.~Wang,
+\emph{When Adams methods meet randomization: higher-order convergence and strong probabilistic stability},
+arXiv:2612.44467v1, 28 December 2026.
+\href{https://arxiv.org/abs/2612.44467}{arXiv}.
+\bibitem{Dahlquist}
+G.~G.~Dahlquist,
+A special stability problem for linear multistep methods,
+\emph{BIT Numerical Mathematics} 3 (1963), 27--43.
+\bibitem{Higham}
+D.~J.~Higham,
+A-stability and stochastic mean-square stability,
+\emph{BIT Numerical Mathematics} 40 (2000), 404--409.
+\end{thebibliography}
+\end{document}
