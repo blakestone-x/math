@@ -2,6 +2,11 @@
 
 **[Start here: ranked recent research highlights](REVIEW-FIRST-20261229.md)** · [Complete ranked index](TOP-RESULTS.md) · [Chronological releases](RELEASE-INDEX.md)
 
+### New proof candidate for outside review (29 December, 06:14 CST)
+
+- **[Bayesian mixed-Poisson finite atomic ruin phase law](Probability/Tomita-Shimizu-Bayesian-Mixed-Poisson-Finite-Atomic-Ruin-20261229/README.md):** exact tilted multistable basins, exclusion of critical boundary and uniform all-deadline Gaussian mixture; source beyond-Gamma finite subclass, classical ultimate/Cramér law prior. [Posterior geometry actual Lean verification](Probability/Tomita-Shimizu-Bayesian-Mixed-Poisson-Finite-Atomic-Ruin-20261229/Lean/TiltedBirth/README.md), stochastic theorem prose.
+
+
 ### New proof candidates for outside review (29 December, 06:08 CST)
 
 - **[Inverse-clock skew Brownian asymptotics and fractional flux](Probability/Mliki-Skew-Brownian-Inverse-Clock-Asymptotics-Exit-Flux-20261229/README.md):** both source §6 questions addressed in stated recurrent RV and inverse-stable settings; exact weighted rate and intrinsic compatible exit-flux uniqueness. Classical transfers credited.
