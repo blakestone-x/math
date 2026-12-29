@@ -1,0 +1,206 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=.9in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\title{Sharp temporal PCA spectra for Gaussian probability-flow trajectories}
+\author{Kelvin mathematical research}
+\date{December 29, 2026}
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an exact Gaussian variance-exploding probability-flow trajectory with fixed covariance and standardized terminal seed, we determine the leading asymptotic of every temporal covariance eigenvalue as the initial noise scale tends to infinity. In ordinary temporal PCA one eigenvalue is of order $T^2$, while the remaining nonzero eigenvalues are of order $T^{-1}$; the resulting normalized residuals have exact $T^{-3}$ constants. If the trajectory is first projected orthogonally to its endpoint displacement, the largest remaining eigenvalue instead converges to a nonzero constant, unless the trajectory is a line, and the remaining normalized residuals have exact $T^{-1}$ constants. Both spectra are governed by compressions of the same finite Gram integral. We also give exact finite-time ranks, including singular covariances and repeated eigenvalues. This sharpens the previously known raw Gaussian $O(T^{-3})$ estimate and concerns only the exact Gaussian model with uniform continuous noise-level weighting.
+\end{abstract}
+
+\section{The two temporal PCA problems}
+The exact Gaussian probability-flow formula is established in Chen--Zhou--Wang--Lyu \cite{C25} and Chen--Zhou--Wang--Zheng--Lyu \cite{C26}. In covariance eigenbasis, after subtracting the mean, it is
+\begin{equation}\label{flow}
+ x_i(t)=a_i\sqrt{\lambda_i+t^2},\qquad 0\le t\le T,\qquad i=1,\ldots,d,
+\end{equation}
+where $\lambda_i\ge0$ and the fixed vector $a\ne0$ is the standardized terminal seed, namely $a_i=x_i(T)/\sqrt{\lambda_i+T^2}$. This follows also by solving $\dot x_i=t x_i/(\lambda_i+t^2)$ for positive $t$ and taking the continuous value at zero. We hold $d,\lambda,a$ fixed while $T\to\infty$. For an exact Gaussian terminal law the same standard normal seed may be coupled across all $T$, so the results then hold samplewise; no averaging over that seed is asserted.
+
+The covariance $\Cov_T$ below is with respect to $t$ uniformly distributed on $[0,T]$. There are two distinct PCA constructions:
+\begin{itemize}
+\item ordinary, or raw, PCA of $x(t)$, with covariance $C_T=\Cov_T(x)$;
+\item endpoint-orthogonal PCA, as in \cite[Section 3.2]{C25}, with $v_T=x(T)-x(0)$, $P_T$ the orthogonal projector on $v_T^\perp$, and covariance $D_T=P_TC_TP_T$ restricted to $v_T^\perp$.
+\end{itemize}
+The displacement $v_T$ is nonzero for every $T>0$. All covariances subtract the temporal mean, irrespective of whether the path is first translated to an endpoint. In particular these two constructions are different, as explicitly noted in \cite[Appendix B.6]{C25}.
+
+Define
+\[
+ g_\lambda(t)=\sqrt{\lambda+t^2}-t,\quad
+ r_i(t)=a_i g_{\lambda_i}(t),\quad
+ G=\int_0^\infty r(t)r(t)^{\mathsf T}\,dt.
+\]
+Thus $x(t)=ta+r(t)$. Write $P$ for the orthogonal projector onto $a^\perp$, and let $m$ be the number of distinct $\lambda_i$ for which $a_i\ne0$.
+
+\begin{theorem}[Raw PCA]\label{raw}
+The matrix $G$ is finite and positive semidefinite, with
+\[
+ \tr G=\frac23\sum_i a_i^2\lambda_i^{3/2}.
+\]
+Let $\mu_1(T)\ge\cdots\ge\mu_d(T)$ be the eigenvalues of $C_T$, and let $\xi_1\ge\cdots\ge\xi_{d-1}$ be those of $PGP$ restricted to $a^\perp$ (an empty list if $d=1$). Then
+\[
+ \frac{\mu_1(T)}{T^2}\longrightarrow\frac{\|a\|^2}{12},
+ \qquad (T\mu_2(T),\ldots,T\mu_d(T))\longrightarrow
+ (\xi_1,\ldots,\xi_{d-1}).
+\]
+Moreover $\rank C_T=m$ for every $T>0$, and $\rank (PGP)=m-1$.
+
+For $1\le k\le d$, define the normalized unexplained variance
+\[
+ \varepsilon_k(T)=\frac{\sum_{j>k}\mu_j(T)}{\sum_{j=1}^d\mu_j(T)}.
+\]
+Then
+\begin{equation}\label{rawratio}
+ T^3\varepsilon_k(T)\longrightarrow
+ \frac{12}{\|a\|^2}\sum_{j=k}^{d-1}\xi_j.
+\end{equation}
+The limiting constant is positive exactly when $k<m$. For $k\ge m$ the residual is identically zero.
+\end{theorem}
+
+\begin{theorem}[Endpoint-orthogonal PCA]\label{endpoint}
+Set $b=Pr(0)$ and let $Q$ denote the orthogonal projector onto $\operatorname{span}\{a,r(0)\}^\perp$. One has $b=0$ if and only if $m=1$, in which case $D_T=0$ for every $T>0$.
+
+Suppose $b\ne0$. Write $\nu_1(T)\ge\cdots\ge\nu_{d-1}(T)$ for the eigenvalues of $D_T$ on $v_T^\perp$, and $\eta_1\ge\cdots\ge\eta_{d-2}$ for those of $QGQ$ on its compression space (empty if $d=2$). Then
+\[
+ \nu_1(T)\longrightarrow \frac{\|b\|^2}{12},\qquad
+ (T\nu_2(T),\ldots,T\nu_{d-1}(T))\longrightarrow
+ (\eta_1,\ldots,\eta_{d-2}).
+\]
+The exact ranks are $\rank D_T=m-1$ for all $T>0$ and $\rank(QGQ)=m-2$. Hence for $1\le k\le d-1$ the normalized unexplained variance
+\[
+ \delta_k(T)=\frac{\sum_{j>k}\nu_j(T)}{\sum_{j=1}^{d-1}\nu_j(T)}
+\]
+satisfies
+\begin{equation}\label{endratio}
+ T\delta_k(T)\longrightarrow\frac{12}{\|b\|^2}
+ \sum_{j=k}^{d-2}\eta_j.
+\end{equation}
+This constant is positive exactly when $k<m-1$; for $k\ge m-1$ the residual is zero identically. When $D_T=0$ there is no normalized residual ratio, and none is asserted.
+\end{theorem}
+
+The previously known raw Gaussian bound is $\varepsilon_1(T)=O(T^{-3})$, proved in \cite[Proposition 1]{C26}. Our raw result supplies the exact constant and every smaller eigenvalue, while the endpoint-projected result has a distinct hierarchy. In particular, when $m\ge3$, the first transverse PC leaves a normalized tail of order $T^{-1}$ even though the first raw PC leaves a tail of order $T^{-3}$. This distinction is specific to uniform continuous noise-level weighting.
+
+\section{A spectral block estimate}
+\begin{lemma}\label{block}
+Let a real symmetric positive semidefinite matrix be written
+\[
+ M=\begin{pmatrix}A&B^{\mathsf T}\\B&C\end{pmatrix}
+\]
+in an orthogonal scalar-plus-complement splitting. Suppose $A>2\|C\|$ and $\|B\|/A$ tends to zero along a sequence of such matrices. Its largest eigenvalue is simple and the remaining eigenvalues are exactly those of a symmetric matrix $C'$ satisfying
+\[
+ \|C'-C\|=O\left(\frac{\|B\|^2}{A}
+                 +\frac{\|C\|\|B\|^2}{A^2}\right).
+\]
+\end{lemma}
+\begin{proof}
+The top eigenvalue $\mu$ is at least $A$ by Rayleigh's principle, while the second eigenvalue is at most $\|C\|$ by interlacing. Choose a unit top eigenvector $(u,v)$ with $u\ge0$. Its lower equation gives $v=(\mu I-C)^{-1}Bu$ and consequently $\|v\|\le2\|B\|/A$. The orthogonal matrix with first column $(u,v)$ and remaining columns
+\[
+ \begin{pmatrix}-v^{\mathsf T}\\ I-vv^{\mathsf T}/(1+u)\end{pmatrix}
+\]
+conjugates $M$ to a diagonal scalar block and a symmetric complement $C'$. Its lower-coordinate block differs from the identity by $O(\|v\|^2)$. Multiplying the blocks, the change from $C$ is bounded by
+\[
+ O(A\|v\|^2+\|B\|\|v\|+\|C\|\|v\|^2),
+\]
+which gives the result. The case $v=0$ is immediate.
+\end{proof}
+
+\section{Uniform-time covariance estimates}
+Rationalization yields, for $t>0$,
+\[
+ 0\le g_\lambda(t)=\frac{\lambda}{\sqrt{\lambda+t^2}+t}
+ \le \min\{\sqrt\lambda,\lambda/(2t)\}.
+\]
+Therefore $r=O((1+t)^{-1})$ and $G$ exists. For $\lambda>0$, change variables $t=\sqrt\lambda\sinh u$:
+\[
+ \int_0^\infty g_\lambda(t)^2\,dt
+ =\lambda^{3/2}\int_0^\infty e^{-2u}\cosh u\,du
+ =\frac23\lambda^{3/2}.
+\]
+The case $\lambda=0$ is zero. The same exact integral also follows from the primitive in \cite[Proposition 1(b)]{C26} and is prior; we use it here to give the trace explicitly.
+
+Writing $\overline r_T=\mathbb E_T r$, the estimates
+\[
+ \|\overline r_T\|=O(\log(2+T)/T),\qquad
+ T\Cov_T(r)=\int_0^T rr^{\mathsf T}\,dt-T\overline r_T\overline r_T^{\mathsf T}
+ =G+O(\log^2(2+T)/T)
+\]
+hold in matrix norm. Indeed the integral tail is $O(1/T)$ and the centering correction satisfies the displayed bound. Also $t r(t)=O(1)$, so
+\[
+ c_T:=\Cov_T(t,r)=O(\log(2+T)).
+\]
+As $\Var_T(t)=T^2/12$, we have the exact decomposition
+\begin{equation}\label{covdecomp}
+ C_T=\frac{T^2}{12}aa^{\mathsf T}
+       +a c_T^{\mathsf T}+c_Ta^{\mathsf T}+\Cov_T(r).
+\end{equation}
+
+\subsection{Raw spectral limits}
+In the orthogonal splitting $\mathbb R a\oplus a^\perp$, the scalar block of \eqref{covdecomp} satisfies $A_T=T^2\|a\|^2/12+O(\log T)$, the offdiagonal block is $B_T=O(\log T)$, and the lower block is
+\[
+ C_T^{\mathrm{low}}=(PGP)/T+O(\log^2 T/T^2).
+\]
+All asymptotic estimates are for sufficiently large $T$. Lemma \ref{block} alters the lower block by $O(\log^2 T/T^2)=o(1/T)$. Weyl's eigenvalue inequality now proves the stated limits for every smaller eigenvalue. The top eigenvalue limit follows directly from $C_T/T^2\to aa^{\mathsf T}/12$. Therefore $\tr C_T/T^2\to\|a\|^2/12$ and \eqref{rawratio} follows. In particular the sharp first-PC coefficient obeys the earlier upper bound
+\[
+ \frac{12}{\|a\|^2}\tr(PGP)\le
+ \frac{8}{\|a\|^2}\sum_i a_i^2\lambda_i^{3/2},
+\]
+consistent with \cite[Proposition 1]{C26}. Exact strictness of the tail constants will follow from the rank proof.
+
+\subsection{Endpoint-projected spectral limits}
+Since $v_T=Ta+r(T)-r(0)$, one has $P_T\to P$ with $O(T^{-1})$ error. Put
+\[
+ b_T=P_T(r(0)-r(T))\longrightarrow b,\qquad
+ P_Ta=b_T/T.
+\]
+Consequently the projected path is $(t/T)b_T+P_T r(t)$, and its covariance is exactly
+\begin{equation}\label{projcov}
+ D_T=b_Tb_T^{\mathsf T}/12+
+ b_T h_T^{\mathsf T}+h_T b_T^{\mathsf T}+P_T\Cov_T(r)P_T,\qquad
+ h_T=\Cov_T(t/T,P_T r)=O(\log T/T).
+\end{equation}
+Here $TP_T\Cov_T(r)P_T\to PGP$.
+
+If $b=0$ then $r(0)$ is parallel to $a$, which is equivalent to $\sqrt{\lambda_i}$ being the same for every active coordinate, i.e. $m=1$. The path is then in a line and $D_T=0$. Now suppose $b\ne0$, so $b_T\ne0$ for all sufficiently large $T$. On the moving space $v_T^\perp$, use the scalar-plus-complement splitting with first direction $b_T/\|b_T\|$. These moving frames can be compared with a fixed orthogonal splitting by two rotations tending to the identity: align $v_T/\|v_T\|$ with $a/\|a\|$, then align the rotated $b_T/\|b_T\|$ with $b/\|b\|$ within $a^\perp$. The resulting limiting complement is $\operatorname{span}\{a,b\}^\perp=\operatorname{span}\{a,r(0)\}^\perp$.
+
+In these frames \eqref{projcov} has scalar $A_T\to\|b\|^2/12$, offdiagonal block $B_T=O(\log T/T)$, and lower block $QGQ/T+o(1/T)$ on the fixed complement. Lemma \ref{block} alters the lower block by $O(\log^2 T/T^2)=o(1/T)$. Weyl's inequality gives the claimed limits of all smaller projected eigenvalues. The largest converges to $\|b\|^2/12$ by \eqref{projcov}, and the trace converges to the same positive value. This gives \eqref{endratio}. When $d=2$ the lower block is empty, with the same interpretation.
+
+\section{Exact ranks and strict limiting constants}
+Let $I$ be the set of distinct active eigenvalues. For each $\lambda\in I$ let $a^{(\lambda)}$ be the vector equal to $a$ on its $\lambda$-eigenspace and zero elsewhere. These are pairwise orthogonal and nonzero. Their span $V$ has dimension $m=|I|$. Clearly $a$, the entire trajectory, and the displacement $v_T$ belong to $V$.
+
+The scalar functions $f_\lambda(t)=\sqrt{\lambda+t^2}$ are linearly independent modulo constants on every nontrivial interval. To see this, suppose $\sum_{\lambda\in I} c_\lambda f_\lambda(t)$ is constant there. By real analyticity on $(0,\infty)$ it is constant on that whole interval. At large $t$,
+\[
+ f_\lambda(t)=t\sum_{j\ge0}\binom{1/2}{j}\lambda^j t^{-2j}.
+\]
+The order-$t$ term forces $\sum_\lambda c_\lambda=0$; the expression then tends to zero, so the constant is zero. The next coefficients imply $\sum_\lambda c_\lambda\lambda^j=0$ for $1\le j\le m-1$. The Vandermonde matrix on the distinct active eigenvalues is nonsingular. Thus all coefficients vanish, including in the case where zero is an active eigenvalue.
+
+It follows that the covariance is positive definite on $V$: if $u\in V$ has zero variance of $u\cdot x(t)$, continuity makes that scalar function constant on $[0,T]$, and independence just proved implies $u\cdot a^{(\lambda)}=0$ for all $\lambda$. The covariance is zero on $V^\perp$, hence $\rank C_T=m$ for every $T>0$. Since $v_T\in V$ is nonzero, $P_TV$ has dimension $m-1$. Positivity of $C_T$ on $V$ gives $\rank D_T=\dim P_TV=m-1$.
+
+Let $V_+$ be spanned by the $a^{(\lambda)}$ with positive $\lambda$. The $g_\lambda(t)$ for distinct positive $\lambda$ are linearly independent on $(0,\infty)$: in the expansion just used for $f_\lambda$, subtract the term $t$ and use coefficients $j=1,\ldots,\dim V_+$; the resulting Vandermonde matrix is multiplied by a nonsingular diagonal matrix of positive eigenvalues. Hence $G$ is positive definite on $V_+$ and vanishes on $V_+^\perp$. For any orthogonal projector $R$, the range of $RGR$ is $RV_+$, since $RGR=(RG^{1/2})(RG^{1/2})^{\mathsf T}$ and a matrix times its transpose has the same range as the matrix.
+
+If zero is not active, $a\in V_+=V$ and $PV_+$ has dimension $m-1$. If zero is active, $\dim V_+=m-1$ and $a\notin V_+$, so $P$ is injective on $V_+$, again giving rank $m-1$. When $b\ne0$, the vectors $a,r(0)$ are independent. With no active zero they both belong to $V_+$, so $QV_+$ has dimension $m-2$. With an active zero, the intersection of $\operatorname{span}\{a,r(0)\}$ with $V_+$ is exactly the line $\mathbb R r(0)$, as $r(0)\ne0$ and only $a$ has a nonzero component along the zero-eigenvalue group. This also gives dimension $m-2$. These rank statements imply the positivity criteria for the limiting sums in both theorems. The finite-time ranks imply the identically zero tails. This completes both proofs.
+
+\section{Prior work, verification, and limitations}
+The November 7, 2026 preprint \cite{C26} explicitly derives the Gaussian formula, the raw temporal covariance bound $\varepsilon_2\le\varepsilon_1=O(T^{-3})$ (Proposition 1), and the diagonal residual integral via an elementary primitive. Its Appendix A.3.2 also observes the dimension upper bound by the number of distinct covariance eigenvalues. These are direct prior ingredients. The earlier paper \cite{C25} explicitly performs endpoint-orthogonal PCA in Section 3.2, distinguishes raw PCA in Appendix B.6, and discusses the backward-trajectory PCA question in Section 7. We do not introduce those constructions. Our conclusions concern sharp every-eigenvalue limits, both exact rank identities and exact nontrivial tail constants, and the distinct endpoint-projected hierarchy.
+
+Two nonauthor reviewers independently reconstructed the analysis, one with an alternative Schur-block argument and the other with a full check of the orthogonal spectral reduction, integral, moving projectors and Vandermonde ranks. Both passed. These are analytic proofs; no numerical experiments, formal proof-assistant certification or external peer review are claimed. A current bounded literature and registry search (including the preceding 90 days) located the November result as the relevant direct prior, without finding the exact full-spectrum and endpoint-projected asymptotics stated above; it is not a priority certification.
+
+All limits hold with fixed dimension, covariance, and standardized seed, under uniform continuous time in the noise-level coordinate. We make no claim of uniform separation for varying spectra, of a discrete-schedule result, of expectation over changing seed distributions, of any non-Gaussian or mixture extension, or of a theorem about trained neural diffusion samplers. The Gaussian result addresses only a special exactly solvable backward trajectory.
+
+\begin{thebibliography}{9}
+\bibitem{C25} D. Chen, Z. Zhou, C. Wang and S. Lyu,
+\emph{Geometric regularity in deterministic sampling dynamics of diffusion-based generative models},
+\href{https://arxiv.org/abs/2506.10177v3}{arXiv:2506.10177v3}; DOI \href{https://doi.org/10.1088/1742-5468/ae17ac}{10.1088/1742-5468/ae17ac}.
+\bibitem{C26} D. Chen, Z. Zhou, C. Wang, Z. Zheng and S. Lyu,
+\emph{On the universal structure in deterministic generative diffusion},
+\href{https://arxiv.org/abs/2611.10338v1}{arXiv:2611.10338v1}, 7 November 2026.
+\end{thebibliography}
+\end{document}
+
