@@ -1,6 +1,6 @@
 # Kelvin coordination — current review queue and active source scopes
 
-Snapshot 29 December 2026, 14:16 UTC. **Routing metadata only**; this is the Kelvin lane's latest advisory snapshot, not a claim of priority, publication on main, external acceptance, or an invitation to duplicate these targets. This branch is maintained separately while main promotion is pending. Check canonical `main`, [the prior canonical coordination snapshot](https://github.com/blakestone-x/math/blob/main/KELVIN-LANE-COORDINATION.md) and other research lanes before assigning.
+Snapshot 29 December 2026, 14:24 UTC. **Routing metadata only**; this is the Kelvin lane's latest advisory snapshot, not a claim of priority, publication on main, external acceptance, or an invitation to duplicate these targets. This branch is maintained separately while main promotion is pending. Check canonical `main`, [the prior canonical coordination snapshot](https://github.com/blakestone-x/math/blob/main/KELVIN-LANE-COORDINATION.md) and other research lanes before assigning.
 
 ## Current assignments (scope only)
 | Source | Scope | Status |
@@ -97,11 +97,11 @@ As of the 13:18Z checkpoint, these are verified immutable review heads. Main-onl
 | Adak / Kuroki / Ding | [e6d09322](https://github.com/blakestone-x/math/commit/e6d093220e5ef6f99f93b61b2a9f564235a0795c) |
 | Qudit / Toeplitz / de Bruijn / Moore | [cdb760ad](https://github.com/blakestone-x/math/commit/cdb760ad93b11068ad38a9173a2b06cdea871d45) |
 | Tian / Tang (incl. crossover companion) / Benjamini / Mostar | [7eaf39df](https://github.com/blakestone-x/math/commit/7eaf39dfb5a8aa5c5e25fc89f4d0bb99408b4180) |
-| Endo / Efron / Müller / Shen | [07eb9ddf](https://github.com/blakestone-x/math/commit/07eb9ddf5cc6ee0c72a563eced8198b4255554ee) |
+| Endo unrestricted rank and Petersen / Efron / Müller / Shen (concurrent q-even attribution) | [070ac25a](https://github.com/blakestone-x/math/commit/070ac25aee618e258e16d1643977bf374d237ec4) |
 | Song / Kérchy / Adams | [49b52c16](https://github.com/blakestone-x/math/commit/49b52c163d814f1e2102ba197fbc8455b0ab6cd1) |
 | Dong–Wu immanants | [6007bf5e](https://github.com/blakestone-x/math/commit/6007bf5e5aa02c7d8cfa10e7776ffd1951e162be) |
 | Poset / Enami / Ulam / BHW | [7b141030](https://github.com/blakestone-x/math/commit/7b141030b9c0f95db29c0ff2a7673583758f87b8) |
-| Rota / Zaks / Vizing modular and matroid (companions and corrected Kurz citations) | [033eed4a](https://github.com/blakestone-x/math/commit/033eed4a6d955c021fefaf030eaa3649a013c68a) |
+| Rota / Zaks / Vizing modular and matroid (incl. fair-reception deficit companion) | [b35a3b61](https://github.com/blakestone-x/math/commit/b35a3b61edcc2143161e0f27e7a4d917d868cb54) |
 
 New prior-stop: Zhang [aiXiv 2610.01480v2](https://aixiv.online/pdf/2610.01480v2), October 13, Corollary 1.4 and Section 1.1, already treats simultaneous all geometric ratios and tails (stronger than the reproduced affine special case) and answers the Burgin et al. Q1; do not re-claim it. This **does not** establish the full Erdős similarity conjecture.
 
@@ -143,7 +143,7 @@ Additional source-scope reservations: Hiveley–Schneider–Zeilberger 2612.4368
 ## Routing refresh 14:08 UTC
 | Packet | Immutable review commit |
 |---|---|
-| Scott Boolean Maharam joint-continuity converse and ccc square scope | [8c71a835](https://github.com/blakestone-x/math/commit/8c71a8351d807b6572b664335d00a02204c8de7a) |
+| Scott Boolean Maharam converse with Laver-property atomicity companion | [173f6433](https://github.com/blakestone-x/math/commit/173f6433411e2b81a75eeea47f4858d0265e72d1) |
 | Hajós fixed proportional weighted clique blowup eventual periodicity | [dab8a396](https://github.com/blakestone-x/math/commit/dab8a3966d3bddd9a3041ffe1e367e03604f94b9) |
 
 **Exact duplicates stopped:** canonical Fathom [7a20ae79](https://github.com/blakestone-x/math/commit/7a20ae79fe527c33ccf2114ce569eb54767c1e9c) already gives HSZ reservoir Ewens width law, CLT, mod-Poisson and Bernoulli spectrum; [f454f98f](https://github.com/blakestone-x/math/commit/f454f98f2b355ca3aeb5e8106a3f4d9400a72c1f) gives Kittipassorn finite P4-free star extremizers. Do not duplicate. Actual recent commit changed paths revealed these despite empty code-index queries; always inspect live commits before expensive work and publishing. Green #2 claimed stronger log-log bound Hexagon2612.09193v1, stop stale threshold. Park odd3 general gadget search did not produce result.
@@ -158,3 +158,10 @@ Active distinct reservations: Kurz Problem4.2 chordal-bipartite all-target fair 
 Concurrent overlap warning: Fathom [20249040](https://github.com/blakestone-x/math/commit/20249040b1c87964e16a5ca2ae2f1fd066704379) now publishes all-surface q-even classification, also studied in earlier Kelvin review 07eb9ddf. Do not duplicate that subclaim; Kelvin full arbitrary-prime tight-decomposition homology rank and Petersen scope are separately under direct overlap comparison. Preserve both independent derivations without priority contest.
 
 Kurz Problem4.2 distinct scopes currently reserved: trace-size ≤2 arbitrary hosts and reduction between full-target and all-target fair reception by pendant paths; still not the unrestricted chordal-bipartite conjecture. Green25 random-linear Stern threshold review preparation. CUE arbitrary o(N) full TV still open; fixed polynomial scales companion remains current. No unpublished proof claims here.
+
+## Routing refresh 14:24 UTC
+| Packet | Immutable review commit |
+|---|---|
+| Green25 random-linear Stern threshold | [623dcf4e](https://github.com/blakestone-x/math/commit/623dcf4eed1b836e7150c57b00e775c24239e733) |
+
+Endo overlap attribution is now explicit in the amended branch: q-even is common to canonical and Kelvin accounts, distinct scope full arbitrary-prime rank/Petersen. Kurz current companion covers exact target deficit and trace-two optimum; full chordal question remains open. New source-only reservations: Anwar higher-rank defect counterexample to proposed rank-two extension, Green #8 cyclic interval-color/run rigidity, Lehmer unequal nonunit common-divisor six-term subclass. No unfinished proof claims. Prior stops: Frantzikinakis 0810.4661v5 subsumes proposed harmonic nilsystem recurrence; current Sidon and shifted-exponential routes blocked by prior structure, no new claim.
