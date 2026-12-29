@@ -1,0 +1,415 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ph}{\varphi}
+\begin{document}
+\title{A local Gaussian law for the longest--lazy Zeckendorf game gap\
+and sharp second-order bounds for the longest game}
+\author{Blake Stone\\[-2pt]\small Independent research, with substantial AI assistance}
+\date{December 29, 2026}
+\maketitle
+\begin{abstract}
+Alberti et al. recently obtained the exact longest Zeckendorf game length
+from the run structure of the lazy Fibonacci decomposition and asked about
+the asymptotic distribution of the longest--lazy gap and sharper asymptotics
+for the longest game. We prove a uniform lattice local central limit theorem
+for the gap with the integer chosen uniformly from $1$ to $N$, for every
+integer cutoff $N$, together with bounded errors in its mean and variance.
+The exact coefficients are $(4+3/\varphi)/5$ and $(79+58/\varphi)/25$
+per logarithmic digit. We also show that the full limit set of
+$(\varphi^2 n-L_{\max}(n))/(\log_\varphi n)^2$ is $[1/4,1/2]$.
+The proof recasts the source run formula as a composition reward, uses
+complex generating functions with a real Fourier parameter, and handles
+arbitrary cutoffs by exact prefix-cylinder conditioning.
+\end{abstract}
+
+\section{Introduction and results}
+Set $\ph=(1+\sqrt5)/2$, $q=\ph^{-1}$, and $F_1=1,F_2=2,F_{j+2}=F_{j+1}+F_j$.
+The lazy Fibonacci decomposition is the unique expression
+\[
+ n=\sum_{j=1}^t\lambda_j F_j,\qquad
+ \lambda_j\in\{0,1\},\quad \lambda_t=1,\quad
+ \lambda_j+\lambda_{j+1}\ge1.
+\]
+We use the notation $t=t(n)$ for its length.
+Brown's uniqueness result and the lazy game interpretation are recalled
+in \cite[Theorems 3.1 and 1.10]{variants}.
+Write $L_{\rm lazy}$ and $L_{\max}$ for the lazy and maximum
+classical Zeckendorf game lengths, respectively, and $D=L_{\max}-L_{\rm lazy}$.
+The source \cite[Theorem 1.8]{longest} gives the exact run formula for $D$;
+its Section 3 proposes the distribution of $D$ and sharper asymptotics of
+$L_{\max}/n$. This article addresses those two directions.
+In particular, randomness here is in the input integer, not in the choices
+of legal moves, as in \cite{random}.
+
+\begin{theorem}[Gap law]\label{gapthm}
+Let $U_N$ be uniform on $\{1,\dots,N\}$, $s=\log_\ph N$, and set
+\[
+ \mu=\frac{4+3q}{5},\qquad v=\frac{79+58q}{25}.
+\]
+Then as $N\to\infty$,
+\[
+ \sup_{a\in\mathbb Z}\left|
+ \sqrt{vs}\,\Prob(D(U_N)=a)-
+ \frac{1}{\sqrt{2\pi}}\exp\left(-\frac{(a-\mu s)^2}{2vs}\right)
+ \right|\to0.
+\]
+In addition $\E D(U_N)=\mu s+O(1)$ and
+$\Var D(U_N)=vs+O(1)$.
+In particular $(D(U_N)-\mu s)/\sqrt{vs}$ tends in distribution to a standard
+normal and $D(U_N)/s$ tends in probability to $\mu$.
+\end{theorem}
+
+\begin{theorem}[Deterministic envelope]\label{envthm}
+Uniformly over positive integers $n$,
+\[
+ \frac{t(n)^2}{4}-O(t(n))\le \ph^2n-L_{\max}(n)
+ \le \frac{t(n)^2}{2}+O(t(n)).
+\]
+The set of subsequential limits of
+$(\ph^2n-L_{\max}(n))/t(n)^2$ as $n\to\infty$ is exactly $[1/4,1/2]$.
+The same holds with denominator $(\log_\ph n)^2$.
+\end{theorem}
+
+Cusenza et al. \cite[Theorems 1.2--1.4]{cusenza} proved the longest-play
+strategy, the upper bound with leading constant $\ph^2$ and explicit
+Zeckendorf digit corrections, and its sharpness on the Fibonacci-minus-one
+subsequence. We do not claim that leading constant or that subsequence as
+new. The deterministic contribution is the uniform sharp quadratic-logarithmic
+envelope and its complete limit interval. The statistical contribution
+is the local law and bounded moment errors for the longest--lazy difference.
+We make no assertion for generalized or multi-branch games.
+
+\section{Words and composition rewards}
+Write the lazy word in low-to-high order as
+\[
+ 0^\varepsilon 1^{\ell_1}0\,1^{\ell_2}0\cdots 0\,1^{\ell_b},
+ \quad \varepsilon\in\{0,1\},\quad \ell_i\ge1.
+\]
+Append a zero sentinel so that the word after its optional first zero splits
+into blocks $1^{\ell_i}0$. Put $r_i=\ell_i+1\ge2$, $g(r)=\lfloor r^2/4\rfloor$,
+and $T=\sum_i g(r_i)$. The source formula is
+\begin{equation}\label{dformula}
+ D=\begin{cases}0,&r_i=2\text{ for all }i,\\
+ g(r_p-1)+\sum_{i>p}g(r_i),&p=\min\{i:r_i\ge3\}.
+ \end{cases}
+\end{equation}
+In particular $0\le D\le T$.
+For fixed $\varepsilon$, the blocks are in bijection with ordered
+compositions of $t+1-\varepsilon$ into parts at least two.
+
+\begin{lemma}[Word order and sizes]\label{wordorder}
+The integers with lazy digit length $t$ are precisely the interval
+$[F_{t+1}-1,F_{t+2}-2]$. Within a length class numerical order is reversed
+(high-to-low) lexicographic order on the digits. The number of admissible
+length-$t$ words ending in one is $F_t$; the number of all no-adjacent-zero
+words of length $h$ is $F_{h+1}$.
+Consequently $t(n)=\log_\ph n+O(1)$.
+\end{lemma}
+\begin{proof}
+The maximum length-$t$ value is $\sum_{j=1}^t F_j=F_{t+2}-2$.
+The minimum is $F_{t+1}-1$: keeping the top digit one, pair the remaining
+indices downwards, choosing at least one per adjacent pair, cheapest at the
+lower index, and leave an unpaired index one unset if present.
+The alternating minimizer realizes the stated sum by induction.
+Likewise the minimal value of an unrestricted length-$h$ no-adjacent-zero
+word is $F_h-1$ for $h\ge1$, by pairing from the top.
+At the largest index $j$ where two length-$t$ words differ, the word
+with one there has lower-slot value at least $F_j+F_{j-1}-1$
+(for $j\ge2$), and the word with zero there has lower-slot value
+at most $F_{j+1}-2$. Their difference is positive, and $j=1$ is
+immediate. Brown's existence and uniqueness give the interval.
+The word counts follow the two-term recurrence by inspecting the final
+one or final zero. Binet's formula gives the asymptotic.
+\end{proof}
+
+An elementary bound will be used throughout. If a no-adjacent-zero word
+of length $u$ is uniform subject either to no endpoint constraint or
+to its final bit equaling one, then the probability of any prescribed
+$h$-bit contiguous substring at a fixed location is at most $Cq^h$.
+Indeed the two remaining free intervals contribute at most
+$F_{a+1}F_{b+1}=O(\ph^{u-h})$ possibilities, and the ensemble size is at least
+$F_u\asymp\ph^u$. Here constants are absolute, even for small $u$.
+
+\section{Local Gaussian law for uniform compositions}
+For $m=0$ or $m\ge2$ let $T_m$ denote the total reward $\sum g(r)$ on a
+uniform ordered composition of $m$ with parts $r\ge2$, including the empty
+composition at $m=0$. Define
+\[
+ P(z,\theta)=\sum_{r\ge2}(qz)^r e^{i\theta g(r)},\qquad
+ A(z,\theta)=\frac1{1-P(z,\theta)},\quad \theta\in\mathbb R.
+\]
+On compact subdisks of $|z|<1/q$, $P$ is holomorphic in $z$ and has
+continuous derivatives of every fixed order in real $\theta$ by geometric
+majorants, since $g(r)=O(r^2)$. No positive exponential moment of $g$ is
+assumed. Its coefficients satisfy the formal composition identity;
+the characteristic function of $T_m$ is
+\[
+ f_m(\theta)=\frac{[z^m]A(z,\theta)}{[z^m]A(z,0)}.
+\]
+
+Let $R$ have probability $q^r$ at every $r\ge2$; these sum to one
+since $q+q^2=1$. Put $G=g(R)$, $\mu=\E G/\E R$,
+$v=\E(G-\mu R)^2/\E R$. This is positive since $g(2)/2\ne g(3)/3$.
+At $\theta=0$, $P(z,0)=(qz)^2/(1-qz)$ and $1-P$ has a simple zero at one,
+with derivative $-\E R$, and its other zero $-\ph^2$ lies outside
+$|z|<1/q$. Fix $1<r_0<1/q$. Uniform continuity and Rouch\'e's theorem
+on $|z|=r_0$, and the implicit function theorem for two real coordinates,
+give a unique simple zero $z(\theta)$ in the disk for $|\theta|$ small,
+continuously differentiable three times in real $\theta$.
+It has $z(0)=1$. Removing the pole, Cauchy's coefficient estimate gives
+\begin{equation}\label{pole}
+ [z^m]A(z,\theta)
+ =C(\theta)z(\theta)^{-m}+O(r_0^{-m}),\qquad
+ C(\theta)=\frac1{z(\theta)P_z(z(\theta),\theta)}.
+\end{equation}
+The remainder is bounded uniformly because on the contour the denominators
+of both the original and pole terms are bounded away from zero.
+The error estimate also holds after up to two real $\theta$ derivatives:
+differentiate the contour integral of the difference, whose derivatives
+are uniformly bounded on the contour. At zero the denominator coefficient
+in $f_m$ tends to $C(0)=1/\E R>0$.
+
+The local branch $w(\theta)=\log z(\theta)$ obeys
+$\E \exp(Rw(\theta)+i\theta G)=1$. Differentiating once and twice at zero,
+\[
+ w'(0)=-i\mu,\qquad w''(0)=\frac{\E(G-\mu R)^2}{\E R}=v.
+\]
+Thus $w(\theta)=-i\mu\theta+v\theta^2/2+O(|\theta|^3)$ and
+$\Re w(\theta)\ge c\theta^2$ on a sufficiently small real interval
+$[-\delta,\delta]$ with $c>0$.
+For $\delta\le|\theta|\le\pi$, $1-P(z,\theta)$ has no zero on $|z|\le1$.
+For $|z|<1$ the absolute sum is less than one. On $|z|=1$,
+$P=1$ requires every phase $z^r e^{i\theta g(r)}=1$. Taking $r=2,3$
+gives $2\alpha+\theta\equiv3\alpha+2\theta\equiv0\pmod{2\pi}$ for
+$z=e^{i\alpha}$, forcing $\theta\equiv\alpha\equiv0$, excluded here.
+Compactness gives a uniform radius $r_1>1$ below $1/q$ on whose closed
+disk no zero occurs for these $\theta$. Indeed otherwise a sequence of
+zeros with $|z|\downarrow1$ would converge to an excluded zero.
+Cauchy's bound there yields $|f_m(\theta)|=O(r_1^{-m})$ uniformly.
+
+By \eqref{pole}, on $|\theta|\le\delta$,
+$|f_m(\theta)|\le C e^{-cm\theta^2}+C r_0^{-m}$.
+At $\theta=u/\sqrt{vm}$, the centered characteristic function tends
+pointwise to $e^{-u^2/2}$. These estimates imply $L^1(du)$ convergence on
+$|u|\le\pi\sqrt{vm}$, extending the characteristic function by zero
+outside: the Gaussian bound dominates the central interval, the pole
+remainder integrates to $O(\sqrt m r_0^{-m})$, and the rest to
+$O(\sqrt m r_1^{-m})$. Fourier inversion and the Gaussian transform now
+give
+\begin{equation}\label{compositionllt}
+ \sup_{a\in\mathbb Z}\left|\sqrt{vm}\,\Prob(T_m=a)-
+ \gamma\left(\frac{a-\mu m}{\sqrt{vm}}\right)\right|\longrightarrow0,
+ \qquad \gamma(x)=\frac{e^{-x^2/2}}{\sqrt{2\pi}}.
+\end{equation}
+The uniform bound follows by taking absolute values inside the Fourier
+integral, since the phase depending on $a$ has modulus one.
+
+The first two logarithmic derivatives at zero of $f_m$ agree up to
+$o(1)$ with those of $\log C(\theta)-m w(\theta)$ by the differentiated
+contour estimate (errors after multiplication by any quadratic polynomial
+in $m$ still vanish). Hence uniformly over all valid $m$, including
+$m=0$ by enlarging constants,
+\begin{equation}\label{compositionmom}
+ \E T_m=\mu m+O(1),\qquad \Var T_m=vm+O(1).
+\end{equation}
+
+For explicit constants put $x=q^2$ and $S_j=\sum_{h\ge1}h^j x^h$.
+Since $R=2+K$ with $\Prob(K=k)=(1-q)q^k$, $\E R=3+q$ and
+$\E R^2=13+7q$. Even and odd $r$ contribute rewards $h^2$ and $h(h+1)$.
+Thus
+\[
+ \begin{split}
+ \E G&=(1+q)S_2+qS_1=3+2q,\\
+ \E G^2&=(1+q)S_4+2qS_3+qS_2=41+26q,\\
+ \E(RG)&=(2+2q)S_3+3qS_2+qS_1=20+12q.
+ \end{split}
+\]
+These evaluations follow from $S_1=x/(1-x)^2$, $S_{j+1}=xS_j'(x)$
+and $q^2=1-q$. Substitution gives exactly $\mu=(4+3q)/5$ and
+$v=(79+58q)/25$.
+
+\section{Exact conditioning for every integer cutoff}
+Let $t=t(N)$. By Lemma~\ref{wordorder}, the uniform integer $U_N$
+is an exact mixture of complete classes. For each $j<t$, take all
+length-$j$ words, with no fixed high digits ($k=0$). For length $t$,
+reversed lexicographic words not exceeding the target $N$ partition into
+the singleton target and complete cylinders classified by the first
+differing high digit, which is zero instead of target one. There is at
+most one such cylinder at each depth $k$, its first $k$ high digits fixed.
+For the singleton set $k=t$.
+Their relative masses give the uniform bounds
+\begin{equation}\label{classtail}
+ \Prob(t-j\ge h)\le C q^h,\qquad \Prob(k\ge h)\le Cq^h\quad(h\ge1),
+\end{equation}
+because each cylinder has $O(\ph^{t-k})$ words, shorter class totals
+are $O(\ph^{t-h})$, and $N\asymp\ph^t$.
+Inside any class the free low word of length $u=j-k$, if nonempty,
+is uniform no-adjacent-zero with final bit forced one if the adjacent
+fixed bit is zero (or if $k=0$), and unrestricted otherwise.
+The substring estimate after Lemma~\ref{wordorder} applies.
+
+Append a sentinel zero to the full word as before. Reveal from the low
+end its optional first zero and all complete blocks through the first
+non-singleton run (the first $r_p\ge3$). Reveal also the shortest suffix
+of whole blocks covering the $k$ high specified digits and sentinel.
+If there is no non-singleton block, the revealed parts overlap, or the
+whole word is fixed, reveal the entire word and put $m=0$, $c_*=D$.
+Otherwise the revealed prefix and suffix are disjoint (possibly touching),
+leaving middle blocks of total length $m\ge0$. Conditional on the entire
+revealed data, the middle is exactly a uniform composition of $m$ into
+parts at least two. Inserting any such composition preserves the desired
+class, prefix and suffix: the first special block is already revealed,
+and minimality of the suffix depends just on its revealed whole-block
+lengths. All joins are between complete blocks, so there is no additional
+adjacency or order constraint. Conversely every completion arises once.
+Formula~\eqref{dformula} consequently gives the exact conditional law
+\begin{equation}\label{conditional}
+ D\mid\text{data}\ \stackrel{d}=\ c_*+T_m,
+ \qquad c_*=g(r_p-1)+\sum_{i\text{ in suffix}}g(r_i)
+\end{equation}
+in the disjoint case, with the deterministic convention in the other
+cases. In all cases $0\le c_*\le C(j-m+1)^2$ by summing squared revealed
+block lengths.
+
+\begin{lemma}[Boundary tails]\label{boundary}
+The omitted length $t-m$ in this exact conditioning has a uniform
+exponential tail, and $c_*$ has uniformly bounded moments of every
+fixed order.
+\end{lemma}
+\begin{proof}
+Let $I$ be the number of ordinary low digits through the first special
+block, truncated at $j$ if there is no such block or if its end zero is
+the sentinel. Let $S$ be the ordinary length of the revealed high suffix.
+Then $j-m\le I+S+1$ even in fully revealed cases: the parts cover the word
+if they overlap, and $I=j$ if there is no special block. A fully fixed
+word can instead be bounded by $j=k$.
+For class free length $u=j-k$, put $B=\min(I,u)$.
+Uniformly conditionally on the class, for $h\le u$,
+\[
+ \Prob(B\ge h\mid\text{class})\le C(h+1)q^{h/2-C_0}.
+\]
+Indeed if the first special run starts beyond $\lfloor h/2\rfloor$,
+the initial $\lfloor h/2\rfloor$ bits alternate (two choices).
+Otherwise, to reach digit $h$ before that run's end and separator,
+the first $h$ free digits must contain a specified contiguous all-one
+substring of length at least $\lfloor h/2\rfloor-2$ at one of at most $h$
+positions. The free substring bound proves the displayed estimate.
+No-special words are included in the alternating case. If $h>u$ the
+event is impossible. Also $I\le k+B$.
+
+The high suffix extends beyond the fixed $k$ ordinary digits by at most
+the trailing run of ones of the free word plus one bit, since it must
+only include the remainder of the block crossing the high-digit cutoff
+(or the final block when $k=0$). If this run length is $H$, then
+$\Prob(H\ge h\mid\text{class})\le Cq^h$ by the same substring bound.
+Thus $S\le k+H+1$. Combining with \eqref{classtail},
+$t-m\le(t-j)+2k+B+H+2$ has an exponential tail uniformly $N$
+(absorb the polynomial factor in a weaker exponential).
+The square bound on $c_*$ implies all its fixed moments are bounded.
+\end{proof}
+
+Conditional moments from \eqref{compositionmom} and \eqref{conditional}
+are $c_*+\mu m+O(1)$ and $vm+O(1)$. Lemma~\ref{boundary} gives
+$\E D=\mu t+O(1)$, and the expectation of the conditional variance is
+$vt+O(1)$. The variance of the conditional mean is $O(1)$ since
+$\E|c_*+\mu m-\mu t+O(1)|^2=O(1)$. Total variance yields
+$\Var D=vt+O(1)$.
+
+For the local law, discard data with $t-m>C\log t$, choosing $C$ so
+their mass is $O(t^{-2})$ by Lemma~\ref{boundary}; this contributes
+$o(1)$ after scaling by $\sqrt t$. On remaining data,
+$m=t-O(\log t)$ and $c_*=O(\log^2 t)$. The uniform composition law
+\eqref{compositionllt}, applied to $a-c_*$, has error tending to zero
+uniformly over these $m$ and all integers $a$. Replacing $\sqrt{vm}$ by
+$\sqrt{vt}$ changes the prefactor by $1+o(1)$, and the normal argument
+changes by a scale $1+O(\log t/t)$ and shift $O(\log^2t/\sqrt t)=o(1)$.
+Gaussian densities converge uniformly under such shifts and scales
+(by uniform continuity on compact intervals and vanishing tails).
+The mixture over all good data proves the claimed uniform local law
+with $t$. The bounded difference $t-\log_\ph N$ gives the stated
+version. The centered CLT also follows: on a fixed compact interval
+sum the uniform local approximation as a Riemann sum, and use the
+bounded variance order for tightness. This proves Theorem~\ref{gapthm}.
+
+\section{Sharp deterministic second-order interval}
+The companion source \cite[Theorem 3.2]{variants} gives
+\[
+ L_{\rm lazy}(n)=\sum_j(F_{j+2}-j-2)\lambda_j.
+\]
+By Binet's formula $\ph^2F_j-F_{j+2}=-(-q)^{j+1}$, so
+\begin{equation}\label{deficiency}
+ \ph^2n-L_{\max}(n)=\sum_{j=1}^t j\lambda_j-D(n)+O(t).
+\end{equation}
+The upper deficiency estimate follows from $D\ge0$.
+For the lower estimate compare the weighted digit sum with
+$\tfrac12\sum_{j\le t}j$, block by block, subtracting $T\ge D$.
+For $\ell$ consecutive ones starting at index $a$ and followed by zero,
+the excess over half the sum of indices in that block is
+\[
+ \frac{(\ell-1)a}{2}+\frac{\ell(\ell-3)}4.
+\]
+Subtracting $g(\ell+1)\le(\ell+1)^2/4$ leaves at least
+$-(5\ell+1)/4$. For the terminal run, with no ordinary final zero,
+the excess is $\ell a/2+\ell(\ell-1)/4$, again at least $-O(\ell)$
+after subtracting reward. The optional leading zero contributes $-1/2$.
+Summing and using $\sum \ell\le t$ proves
+$\sum j\lambda_j-D\ge\tfrac12\sum j-O(t)$.
+Equation~\eqref{deficiency} gives both bounds in Theorem~\ref{envthm}.
+
+An alternating word ending one attains deficiency $t^2/4+O(t)$,
+since $D=0$. For the upper endpoint, place zeros at every roughly
+$\sqrt t$ positions (positive multiples of $\lfloor\sqrt t\rfloor$
+strictly below $t$), with all other bits one. The weighted digit sum
+is $t^2/2-O(t^{3/2})$, and $T=O(t^{3/2})$ by the run-length bound.
+For every $\alpha\in[0,1]$, choose the first $\lfloor\alpha t\rfloor$
+low indices densely in this way, and the remaining high indices
+alternating ending one. Correct at most two interface bits to one
+to avoid adjacent zeros. The run maximum is still $O(\sqrt t)$,
+and $T=O(t^{3/2})$. The weighted digit sums are
+$\alpha^2t^2/2+o(t^2)$ and $(1-\alpha^2)t^2/4+O(t)$,
+respectively; the cases $\alpha=0,1$ use the preceding constructions.
+Therefore deficiency divided by $t^2$ tends to $(1+\alpha^2)/4$.
+All such words represent integers tending to infinity by
+Lemma~\ref{wordorder}. This fills $[1/4,1/2]$ and completes
+Theorem~\ref{envthm}.
+
+\paragraph{Reproducibility.}
+The companion Python script uses only the standard library and checks
+28,655 admissible words through digit length 20, their exact intervals,
+run rewards and uniform composition counts, plus 555,430 conditional
+composition records across all high-prefix depths. It also checks the
+exact moments in $\mathbb Q[q]/(q^2+q-1)$. These are corroborating finite
+tests; the results themselves follow from the proofs above.
+
+\begin{thebibliography}{9}
+\bibitem{longest}
+N. Alberti, L. Cao, N. Gavranovi\'c, A. Gebre, S. J. Miller,
+M. Palomares, D. Pradhan, E. Upton,
+\emph{The Longest Game in the Zeckendorf Game},
+arXiv:2612.21935v1 (2026), Theorem 1.8 and Section 3.
+\url{https://arxiv.org/abs/2612.21935}
+\bibitem{variants}
+N. Alberti, L. Cao, K. Daniewski, N. Gavranovi\'c, A. Gebre,
+S. J. Miller, M. Palomares, D. Pradhan, E. Upton,
+\emph{Variants of the Zeckendorf Game}, arXiv:2612.21319v1 (2026),
+Theorems 3.1--3.2.
+\url{https://arxiv.org/abs/2612.21319}
+\bibitem{cusenza}
+A. Cusenza, C. Dunkelberg, K. Huffman, D. Ke, K. McClatchey,
+S. J. Miller, C. Mizgerd, C. Tiwari, V. Ye, X. Zheng,
+\emph{Bounds on Zeckendorf Games}, Fibonacci Quart. 60 (2022), 57--71,
+arXiv:2009.09510. \url{https://arxiv.org/abs/2009.09510}
+\bibitem{random}
+J. Cheigh et al.,
+\emph{Towards the Gaussianity of Random Zeckendorf Games},
+arXiv:2210.11038 (2022).
+\url{https://arxiv.org/abs/2210.11038}
+\end{thebibliography}
+\end{document}

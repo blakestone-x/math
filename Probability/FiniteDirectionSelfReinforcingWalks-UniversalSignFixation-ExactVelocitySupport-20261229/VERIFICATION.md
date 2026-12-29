@@ -1,0 +1,5 @@
+# Verification
+
+Dual independent cold HARD reviews (research director and geometry lane) of frozen 17121B proof: arbitrary nonzero spanning vectors; discontinuous monotone response valid subgradients; integrable saturation gives uniform support errors and summable sign errors; radial escape trials; normalized potential martingale and finite face-points; forced tied-span projected chain and boundary normal-cone scalar upper walk; independent negative CLT/Kolmogorov blocks; strict sign support and net-score flip; conditional mixing functional CLT covariance, rate normalization.
+Historical/rolling-90-day targeted searches for finite-direction logistic/cumulative score fixation, zonotope limits and outward reinforcement found no matching theorem. Reinforced urn/walk and stochastic approximation literature adjacent, classical general methods credited; priority provisional.
+No graph-incidence restriction; Li source graph is a special case. No Lean or external peer review. Standalone compiled twice and rendered.
