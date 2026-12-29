@@ -1,0 +1,5 @@
+# Verification — 2026-12-29
+
+Two independent nonauthor analytic audits PASS. Both reconstructed Perron existence incl radius0, finite facet positivity bound, Carathéodory coefficient truncation and exponent recurrence, linear base functional normalization, monotone subeigenvector spectral bound and exact sharp orthant example. Corrected max-norm factor (not x1^{1−α}) is uniformly α-Hölder on the compact normalized base; exact eigenvalue checked symbolically. No numerical experiments necessary, no Lean or external review. PDF compiled twice and all pages inspected.
+
+Qualitative Lu–Zhang arXiv2612.41643v1 Dec25 ThmA resolving continuity in greater generality; older Lemmens–Nussbaum qualitative orthant/polyhedral cases and classical linear matrix perturbations credited. Separate recent primary/registry (aiXiv, Hexagon, Palomar/Papex, arXiv) exact terms, older searches and actual current main paths checked; no matching sharp nonlinear quantitative exponent located. Fixed cone, not uniform across arbitrary cone geometry; no claims for nonpolyhedral quantitative bounds. Priority provisional.

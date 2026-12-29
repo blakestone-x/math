@@ -1,0 +1,270 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=.9in]{geometry}
+\usepackage{array,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\title{A finite counterexample to the interval Schur number conjecture}
+\author{Kelvin Mathematical Research}
+\date{29 December 2026}
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Arag\~ao, Chapman, Ortega and Souza conjectured that the Schur forcing
+threshold for a real interval equals its analogue for an initial integer
+interval. We disprove this conjecture for four colours: the half-integral
+grid in the closed interval $[1,44]$ has no sum-free four-colouring,
+whereas $\{1,\ldots,44\}$ does. Thus, in the forcing-threshold convention
+of their paper, $I(4)\leq44<45=S(4)$. Our proof is an exact finite
+exhaustion, reduced to extension of the $273$ integer extremal
+colourings modulo colour permutation. We describe the complete search
+and its soundness, provide a runnable checker and independent
+implementations. Together with the previously established lower bound,
+this locates $I(4)$ in $[41,44]$; we do not determine its exact value.
+\end{abstract}
+
+\section{Statement and conventions}
+A sum-free colouring of a subset $A\subset\R_{>0}$ is one having no
+monochromatic solution $x+y=z$ with $x,y,z\in A$. Repetition of the
+summands is permitted. Following \cite[Sections 4.1 and 6.3]{ACOS}, set
+\[
+S(r)=\min\{N\in\mathbb N:\{1,\ldots,N\}\text{ has no sum-free }r\text{-colouring}\},
+\]
+\[
+I(r)=\inf\{T\in\R:[1,T]\text{ has no sum-free }r\text{-colouring}\}.
+\]
+Here any map into $r$ colours is allowed, with no regularity requirement.
+The integer threshold uses the \emph{least forcing} convention, not the
+largest sum-free-colourable integer convention. Thus $S(4)=45$ in this
+notation, corresponding to the classical value $44$ in the latter
+convention \cite{GB, Marin}. The first three values satisfy
+$I(r)=S(r)$ by \cite[Lemma 4.3]{ACOS}.
+Conjecture 6.4 of \cite{ACOS} asserts equality for all $r$.
+The same paper establishes $I(4)\geq41$ from its stronger
+carry-avoiding integer-colouring condition.
+We now show that the conjecture fails already in the first unresolved
+case.
+
+\begin{theorem}\label{thm:main}
+Every four-colouring of the integer interval $\{2,3,\ldots,88\}$ has a
+monochromatic solution to $x+y=z$.
+\end{theorem}
+\begin{corollary}
+$41\leq I(4)\leq44<45=S(4)$. In particular, Conjecture 6.4 of
+\cite{ACOS} is false.
+\end{corollary}
+\begin{proof}
+Multiplication by $1/2$ takes the integer interval of
+Theorem~\ref{thm:main} to a finite subset of the closed interval
+$[1,44]$ and preserves the sum equation. Restrict any colouring of
+$[1,44]$ to that subset. The source lower bound supplies the other
+inequality.
+\end{proof}
+
+\section{Exact exhaustion}
+For $1\leq l\leq h$, construct a hypergraph on
+$V=\{l,l+1,\ldots,h\}$. For each $l\leq x\leq y$ and $x+y\leq h$,
+include the edge with vertex set $\{x,y,x+y\}$. If $x=y$, this is
+the two-element edge $\{x,2x\}$. By the definition of the edge set,
+the sum-free colourings of $V$ are exactly the colourings with no
+monochromatic hyperedge.
+
+For completeness we specify our exact solver. Each vertex has a
+nonempty domain of allowed colours, represented by a four-bit mask.
+A singleton domain forces the vertex's colour. Initially domains are
+all four colours except for prescribed assignments. Process every
+new singleton by checking all incident edges:
+\begin{enumerate}
+\item If all vertices of an edge have the same singleton colour, reject.
+\item If all but one vertex have the same singleton colour and the
+remaining domain is not singleton, remove that colour from the
+remaining domain.
+\item Reject an empty domain, and enqueue each newly forced singleton.
+\end{enumerate}
+Repeat until no new singleton remains. In a surviving state select a
+nonsingleton domain of least cardinality. Among ties choose the vertex
+with the greatest incident-edge score (an edge contributes two if it has
+another singleton vertex and one otherwise), and then the least vertex label. Recurse for each eligible
+colour as specified below. Restore all modified masks when returning
+from a branch. Record a solution only if every domain is singleton
+and propagation has completed without rejection.
+
+\begin{lemma}\label{lem:complete}
+The search without symmetry reduction is sound and complete for the
+prescribed assignments on $V$.
+\end{lemma}
+\begin{proof}
+Whenever the final colour of an edge would complete a monochromatic
+edge, a valid colouring is impossible with that colour choice.
+Consequently singleton propagation and rejection remove no valid
+completion. Conversely all singleton domains that survive propagation
+describe a valid colouring: for each edge its last singleton triggers
+an incident-edge check. Every nonsingleton branching step considers
+all colours in the chosen domain. Each surviving valid completion
+therefore belongs to one branch at each step; the number of
+nonsingletons decreases strictly along a branch. Exact restoration of
+domains ensures no branch is affected by a different branch's
+deductions. This proves soundness, completeness and termination.
+\end{proof}
+
+For the unrestricted integer interval $[1,44]\cap\Z$ we first set the
+colour at $1$ to zero. At every subsequent search node call a colour
+used if some domain is its singleton. Branch over every used colour
+in the selected domain and over only the least unused colour present
+there, if any. No other unused colour need be tried.
+
+\begin{lemma}\label{lem:symmetry}
+The symmetry-reduced search on the integer interval contains a
+representative of every sum-free four-colouring modulo permutation
+of the four colours.
+\end{lemma}
+\begin{proof}
+First we may always relabel the colour at $1$ to zero.
+At a consistent node a colour removed from a domain was the
+singleton colour of vertices at the time of that removal. Those
+vertices are still singleton in the current branch. Hence every
+unused colour is still available in every nonsingleton domain.
+Permuting unused labels leaves every domain and every existing
+assignment invariant as sets. The selection rule depends only on
+domain cardinalities, singleton status and vertex labels, not on
+colour labels. If a valid completion assigns the selected vertex
+an unused colour other than the least one, a permutation fixing
+all used colours relabels this completion to the representative
+branch. Induction on the branching depth, with Lemma~\ref{lem:complete},
+proves the claim. In fact the deterministic choice and unused-colour
+rule make different leaves inequivalent under global relabelling;
+we additionally check that fact by canonically relabelling each leaf
+in order of first appearance.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Execute the search of Lemma~\ref{lem:symmetry} with $l=1,h=44$.
+The exact computation returns $273$ colourings, each checked by
+direct evaluation of all equations. Canonical relabelling confirms
+that they form distinct permutation classes.
+
+Suppose a sum-free four-colouring $c$ of $\{2,\ldots,88\}$ existed.
+The map $a\mapsto c(2a)$ on $1\leq a\leq44$ would give a
+sum-free four-colouring, since $a+b=d$ implies $2a+2b=2d$.
+By Lemma~\ref{lem:symmetry} some single global permutation of the four
+labels makes this map equal to one of the enumerated representatives.
+For each representative $b$, run the solver on $l=2,h=88$,
+with all even vertices prescribed by $c(2a)=b(a)$ and all odd
+vertices initially unrestricted. Every integer representative uses all four colours since $S(3)=14$;
+thus the same solver's unused-colour rule does not prune extensions,
+and its branching is the full branching of Lemma~\ref{lem:complete}. Every one of these $273$
+extension instances has zero solutions, as reproducibly certified
+by our checker. The original search has $70{,}305$ recursive base
+nodes and $1{,}143$ recursive extension nodes in total with no
+aborted search. The latter count excludes instances rejected in
+initial propagation. Each extension is exhausted exactly. This
+contradiction proves the theorem.
+\end{proof}
+
+\section{Reproduction and independent verification}
+The companion \texttt{checker.js} is a dependency-free exact
+JavaScript implementation of the preceding search. All arithmetic
+uses small integers and four-bit domains. The source contains the
+hyperedge generator, propagation, restoration and branch routines;
+it checks the expected base count, validates each emitted witness
+directly, checks first-appearance canonical representatives, and
+asserts that all extension instances are unsatisfiable and no
+guarded search was aborted. Run
+\begin{verbatim}
+node checker.js
+\end{verbatim}
+No random choices, floating-point estimates or solver heuristics
+affect the correctness of the conclusion. The node-selection
+heuristic affects only the size of the exhaustive tree.
+
+An independently written checker does not use incremental hyperedge
+propagation or a trail. Instead, at each node it recomputes domains
+from each assigned colour class $C$. Every sum $x+y$ and positive
+difference $|x-y|$ of elements of $C$ lying in the interval is
+forbidden that colour; also $x/2$ is forbidden if $x\in C$ is even
+and $x/2$ is a vertex. These deductions are necessary for any
+completion. A forbidden already assigned colour or an empty
+domain rejects a node. The checker branches on an unassigned
+vertex of least domain size and uses a static incident-edge
+degree tie-breaker; its label symmetry has the same
+unused-colour justification as above. Each leaf is tested directly.
+It independently gives the same $273$ permutation classes and
+zero extension leaves. Its exact counts are:
+\[
+\begin{array}{lrrrr}
+\toprule
+ &\text{nodes}&\text{rejected}&\text{forced choices}&\text{leaves}\\
+\midrule
+{[1,44]}\cap\Z &390098&75932&241383&273\\
+\text{all extensions on }[2,88]\cap\Z&6370&1689&3538&0\\
+\bottomrule
+\end{array}
+\]
+Here forced choices are branch nodes with one remaining colour;
+the extension count includes each root. The independent algorithm
+and its complete search supply a distinct check rather than simply
+replaying the original trail implementation.
+
+A second independent implementation uses copied assignment states
+and recursively processes singleton choices without an incremental
+queue or a trail. It returns $273$ distinct canonical base
+colourings in $331{,}586$ recursive nodes with $60{,}764$ empty-domain
+failures. A direct independent check evaluates $132{,}132$
+solution-edge incidences. All $273$ extension instances are
+unsatisfiable: $6{,}370$ recursive calls, $1{,}689$ empty-domain
+failures, and zero extension solutions. Its full code and run
+receipt are supplied with the verification materials. Counts are
+separate diagnostics from different implementations, not pooled
+counts of distinct colourings.
+
+These are finite exhaustive computational proofs, not heuristic
+experiments. They are not currently formalised in Lean or another
+proof assistant. The independent checks are internal audits and
+are not a claim of external peer review.
+
+\section{Scope}
+The real-interval result uses arbitrary colourings because its finite
+witness can be restricted from any colouring of the ambient interval.
+It does not require all points of that interval to be rational.
+The half-integral grid suffices to force the desired triple, but
+we do not prove that it is a minimal such witness or that $I(4)=44$.
+We make no claim for higher numbers of colours. The strict
+inequality shows that the parameters in the lower and upper
+multiplicative supersaturation bounds of \cite[Theorems 1.1 and
+1.4]{ACOS} need not agree. It does not settle whether the actual
+multiplicative minimum for five colours has exponent $1/45$,
+or any other specified exponent.
+
+The original conjecture and its conventions were checked directly in
+the August 2024 arXiv revision and 2025 journal publication.
+A bounded recent-literature check through 29 December 2026 searched
+the exact source title and identifier, interval Schur terminology,
+half-integral and four-colour variants, and recent proof registries.
+No matching earlier interval result was identified. We explicitly
+credit the classical ordinary Schur number calculation, its recent
+formal verification, and the original paper's carry-avoiding lower
+bound; this is not a claim of certified absolute priority.
+
+\begin{thebibliography}{9}
+\bibitem{ACOS}
+L. Arag\~ao, J. Chapman, M. Ortega and V. Souza,
+\emph{On the number of monochromatic solutions to multiplicative equations},
+Combinatorica \textbf{45} (2025), Article 64.
+\href{https://doi.org/10.1007/s00493-025-00183-x}{doi:10.1007/s00493-025-00183-x};
+\href{https://arxiv.org/html/2311.18742v2}{arXiv:2311.18742v2}, 10 August 2024.
+\bibitem{GB}
+S. W. Golomb and L. D. Baumert,
+\emph{Backtrack programming}, Journal of the ACM \textbf{12} (1965), 516--524.
+\href{https://doi.org/10.1145/321296.321300}{doi:10.1145/321296.321300}.
+\bibitem{Marin}
+C. Mar\'in, \emph{The Schur Number $S(4)=44$, via Kernel Replay of LRAT Proofs},
+Archive of Formal Proofs, 23 December 2026.
+\url{https://isa-afp.org/entries/Schur_Number_Four.html}.
+\end{thebibliography}
+\end{document}
+

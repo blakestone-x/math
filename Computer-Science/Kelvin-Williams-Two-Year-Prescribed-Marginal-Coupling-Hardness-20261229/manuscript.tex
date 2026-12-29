@@ -1,0 +1,360 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\NP}{\mathsf{NP}}
+\title{Prescribed marginal distributions make two-year repeat-free assignments hard\\
+even for cycle supports and feasible deterministic schedules}
+\author{Kelvin Mathematical Research Program}
+\date{December 29, 2026}
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the existence of a repeat-free random coupling of two permutation
+matrices with individually prescribed rational marginal matrices. We show
+that this decision problem is NP-complete even when eligibility is common,
+every annual support is a disjoint union of even cycles and forced edges,
+every nonzero marginal lies in $\{1/3,2/3,1\}$, the entrywise necessary
+condition holds, and at least one deterministic support-respecting
+repeat-free schedule is guaranteed. A structural construction realizes
+any bipartite binary forbidden-pair system by pairs of perfect matchings
+with such cycle-and-edge supports. The reduction from graph
+three-colorability then uses a uniform marginal on independent-set
+indicators. This separates hardness of prescribed distributions from
+the considerably easier deterministic problem on these supports.
+\end{abstract}
+
+\section{Setting and prior work}
+Let $P,Q$ be rational doubly stochastic $n\times n$ matrices with zero
+diagonal. The question is whether two jointly distributed permutation
+matrices $X,Y$ satisfy
+\[
+ \E X=P,\qquad \E Y=Q,\qquad X_{ij}Y_{ij}=0
+ \quad\text{for every }i,j\text{ almost surely}.
+\]
+Each permutation can be regarded as a directed assignment of one gift
+to and from each participant. The support graph of a matrix is bipartite:
+its two vertex classes are the donor and recipient copies of the
+participants, with an edge precisely where the matrix entry is positive.
+In particular, an eligible edge of prescribed probability zero cannot
+be used with positive probability. The elementary necessary condition
+is $P+Q\leq \boldsymbol 1$ entrywise.
+
+Williams \cite[Proposition 7.1]{williams} shows that this necessary
+condition is not sufficient, even with fixed eligibility. His example
+has no disjoint pair of support-respecting permutations.
+Williams \cite[Proposition 7.3 and Corollary 7.4]{williams}, using
+Frieze's disjoint matching hardness \cite{frieze}, also gives
+NP-completeness of deterministic repeat-free feasibility when eligibility
+can vary by year. In contrast, here eligibility is fixed and our hard
+instances are guaranteed to admit a deterministic schedule within
+the specified positive supports. The question is whether such schedules
+can be mixed to implement the prescribed matrices.
+
+\begin{theorem}\label{thm:main}
+The prescribed-marginal two-year repeat-free coupling problem is
+NP-complete. NP-hardness holds simultaneously under the following
+restrictions:
+\begin{enumerate}
+\item Eligibility is identical in the two years and permits all
+directed gifts between two equally sized, disjoint groups, in both
+directions, and no within-group gifts.
+\item Each annual positive-support graph is a union of vertex-disjoint
+simple even cycles and isolated edges, hence has maximum degree two.
+\item $P,Q$ have entries in $\{0,1/3,2/3,1\}$ and $P+Q\leq\boldsymbol 1$.
+\item There exists at least one repeat-free deterministic pair using
+only the specified positive supports.
+\end{enumerate}
+The deterministic support-feasibility problem on cycle-and-edge supports
+is polynomial-time solvable without the promise in item 4.
+\end{theorem}
+
+\section{A realization lemma}
+A bipartite binary constraint system consists of first-family variables
+$x_i\in\{0,1\}$, second-family variables $y_j\in\{0,1\}$, and clauses
+forbidding selected pairs
+\[
+ (x_{i(c)},y_{j(c)})=(a_c,b_c),\qquad a_c,b_c\in\{0,1\}.
+\]
+Distinct clauses can involve the same pair of variables. We assume the
+system is nonempty and each variable occurs. The empty system or absent
+variables can be omitted from the reduction.
+
+\begin{lemma}\label{lem:real}
+For any such system, one can construct in polynomial time two bipartite
+graphs $G_1,G_2$ on the same balanced shores, each a vertex-disjoint union
+of even cycles and isolated edges, together with a bijection between
+first-family bit choices and perfect matchings of $G_1$, and between
+second-family bit choices and perfect matchings of $G_2$. The two
+matchings are edge-disjoint exactly when the combined bit choices
+satisfy the constraint system.
+
+Moreover, prescribed individual one-bit probabilities can be implemented
+by entrywise matching marginals. For probabilities strictly between
+zero and one the graphs are exactly the positive supports.
+\end{lemma}
+\begin{proof}
+For each clause $c$, allocate two shared vertices $L_c,R_c$ on opposite
+shores and a port edge $L_cR_c$. All port endpoints are distinct.
+In addition, we shall create private vertices for each year, disjoint
+from the shared vertices and from the other year's private vertices.
+
+For a first-family variable, list its incident ports in any cyclic
+order. Traverse port $c$ from $L_c$ to $R_c$ if $a_c=0$, and from
+$R_c$ to $L_c$ if $a_c=1$. To join the end of one traversed port to the
+start of the next, insert a path of length two if these endpoints lie
+on the same shore, or of length three if on opposite shores. Every
+internal vertex of each joining path is fresh and private to year one.
+Join the last port to the first in the same manner. This is a simple
+bipartite cycle: the designated endpoints are distinct and all path
+interiors are disjoint. For a variable occurring in just one clause,
+the length-three joining path closes a simple four-cycle.
+
+The edges in this traversal oriented from the left shore to the right
+form one of its two alternating perfect matchings, labeled $0$.
+The oppositely traversed edges form the other, labeled $1$.
+Indeed, each vertex is incident to exactly one edge of each label,
+and choosing any edge of a perfect matching forces alternation all
+the way around the cycle. The port edge for clause $c$ thus occurs
+precisely in the matching labeled $a_c$.
+
+Repeat this construction independently for every first-family variable,
+then for the second family with each forbidden bit $b_c$ in place of
+$a_c$ and using private vertices of year two. Within either year the
+cycles are vertex-disjoint, since every port belongs to exactly one
+variable of that family. They collectively use all shared vertices.
+Every cycle has equally many vertices on each shore, as does the
+set of all port endpoints. Consequently each year's private pool also
+has equal numbers of vertices on its two shores. If necessary, extend
+one joining path in each year by eight edges, inserting four additional
+private vertices on each shore. This leaves the orientation of all
+ports and the alternation unchanged and guarantees private pool sizes
+at least four per shore.
+
+It remains to complete both annual graphs on the same vertex set.
+In year one the private pool of year two is unused; its two shores,
+of size $m\geq4$, must be joined by a forced perfect matching avoiding
+the cycle edges of year two. The analogous problem arises in year
+two with the private pool of year one.
+
+Within the private pool being matched, the opposite year's cycle
+edges have maximum degree two. Their bipartite complement has minimum
+degree at least $m-2\geq m/2$. Such a balanced bipartite graph has a
+perfect matching by Hall's theorem. Indeed, for a nonempty subset $S$
+of one shore with $|S|\leq m/2$, the neighbors of any one member already
+number at least $m/2$. If $|S|>m/2$, any vertex missing from its
+neighborhood would have degree at most $m-|S|<m/2$, a contradiction.
+A perfect matching can be computed by the usual polynomial-time
+augmenting-path algorithm. Add its edges as the isolated forced
+components of the year requiring them.
+
+The only shared edges of $G_1,G_2$ are now the designated ports.
+No joining path edge has two shared endpoints, and joining paths
+in different years use disjoint private pools. A forced edge is
+chosen specifically to avoid the other year's cycle edges; forced
+edges of different years lie in disjoint private pools. This exhausts
+all possibilities. Thus a pair of perfect matchings overlaps if and
+only if some clause port is selected simultaneously, which is exactly
+a forbidden pair. All other edges contribute no conflict.
+
+There are only linearly many newly allocated vertices in the total
+number of clauses and variables, and the complements and matchings
+can be constructed in polynomial time. Because the only choices are
+the two matchings per variable cycle, the asserted bijections follow.
+
+For a variable with prescribed probability $r$ of bit $1$, put
+marginal $r$ on every edge of its label $1$ matching and $1-r$ on
+every edge of its label $0$ matching. Forced edges receive marginal
+one. These marginals are doubly stochastic within each balanced
+bipartite assignment and depend only on the individual one-bit
+probabilities. Conversely, any law with these marginals cannot use
+zero-marginal edges, since their selection indicators are nonnegative.
+The bit marginal is the expectation of the indicator of any label
+$1$ edge on that cycle. Thus the correspondence preserves precisely
+the specified bit probabilities. Boundary probabilities $r=0,1$
+simply fix the bit, possibly reducing the positive support.
+\end{proof}
+
+\section{Hardness of prescribed distributions}
+\begin{lemma}\label{lem:color}
+Given a nonempty finite simple graph $F$, form a graph $H$ with
+vertices $(v,c)$, $v\in V(F)$ and $c\in\{0,1,2\}$.
+Join the three vertices associated with each $v$ into a triangle, and
+join $(u,c)$ to $(v,c)$ whenever $uv\in E(F)$.
+There is a law on independent sets $I\subseteq V(H)$ with
+\[
+ \Prb(w\in I)=1/3\qquad(w\in V(H))
+\]
+if and only if $F$ is three-colorable.
+\end{lemma}
+\begin{proof}
+An independent set contains at most one member of each triangle.
+Under the stated law the expected count in every triangle is one.
+A random integer bounded above by one with expectation one equals
+one almost surely. Finiteness implies all triangles are occupied
+exactly once simultaneously almost surely. The selected positions
+therefore give a proper three-coloring of $F$.
+Conversely, take any proper three-coloring of $F$, apply one of the
+three cyclic permutations of the color labels uniformly, and select
+the corresponding position in each triangle. The result is always
+independent and the marginal of each position is $1/3$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:main}: hardness]
+Reduce from graph three-colorability \cite{gj}.
+For $H$ as in Lemma \ref{lem:color}, introduce a variable $x_w$ and
+a variable $y_w$ for each $w\in V(H)$.
+For each $w$, forbid $(x_w,y_w)=(0,1)$ and $(1,0)$, forcing equality.
+For every edge of $H$, choose one of its two orientations $u\to w$ and
+forbid $(x_u,y_w)=(1,1)$. Satisfying choices are now precisely two
+identical copies of the incidence vector of an independent set of $H$.
+Each variable occurs, and the all-zero choice is always satisfying.
+
+Prescribe probability $1/3$ of bit $1$ for all variables in both
+families. Apply Lemma \ref{lem:real}. At an equality-clause port,
+the two annual marginal entries are $1/3$ and $2/3$ in some order;
+at an edge-clause port they are both $1/3$. No other forward edge
+is shared. All forward entries therefore belong to
+$\{0,1/3,2/3,1\}$ and have entrywise sum at most one.
+
+To turn these forward bipartite assignments into full directed
+permutations, use the identity/shift return-gift construction already
+given by Williams \cite[Proposition 7.3]{williams}. Label the two
+shores $L_0,\ldots,L_{N-1}$ and $R_0,\ldots,R_{N-1}$ as disjoint
+groups of participants. The matchings above give all gifts from
+$L$ to $R$. In year one prescribe every return gift $R_j\to L_j$;
+in year two prescribe $R_j\to L_{j+1}$, indices taken modulo $N$.
+Our construction has $N\geq2$, so no return gift repeats.
+No return gift conflicts with a forward gift, since their donor
+groups are disjoint. The full annual marginal matrices are doubly
+stochastic with zero diagonal. In each year the return block is a
+matching of forced edges; thus even in the full donor-recipient
+support graph, every component remains a simple even cycle or an
+isolated edge. Eligibility is common and complete between the two
+groups in both directions; other eligible edges are assigned
+probability zero.
+
+By Lemma \ref{lem:real}, a prescribed-marginal repeat-free coupling
+exists exactly when there is a random satisfying assignment with
+all marginal bit probabilities $1/3$. By the equality clauses,
+this is exactly the law on independent sets required in
+Lemma \ref{lem:color}. Hence the coupling exists exactly when the
+original graph is three-colorable. Independently of colorability,
+the all-zero bit assignment gives one repeat-free support schedule,
+proving the promise. The construction and explicit output matrices
+have polynomial size.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:main}: membership in $\NP$]
+Each permissible disjoint pair of permutation matrices is a binary
+vector in $\mathbb R^{2n^2}$, formed by concatenating the two matrices.
+The desired joint law exists if and only if $(P,Q)$ belongs to the
+convex hull of these finitely many vectors.
+
+Carath\'eodory's theorem guarantees a representation by at most
+$2n^2+1$ affinely independent vectors (or equivalently, eliminate
+affine dependencies from a minimal-support representation).
+Adjoining to each vector a coordinate one makes these columns
+linearly independent. The system for the convex coefficients,
+including normalization, therefore has a nonsingular square
+subsystem. Its coefficient matrix has binary entries. Clearing
+denominators of the input right-hand side using their product has
+bit length at most the sum of the input denominator bit lengths.
+Cramer's rule and Hadamard's determinant bound then show that the
+unique coefficients have polynomial bit length in the explicit
+rational input. Nonnegativity is inherited from the original
+convex combination.
+
+A certificate consists of the listed pairs of permutations and
+their rational weights. One checks the permutation, eligibility
+and disjointness requirements for every pair, nonnegative weights
+with sum one, and both exact matrix marginals, all in polynomial time.
+Thus the general rational decision problem lies in $\NP$, and the
+reductions above establish NP-completeness with the promised
+restrictions.
+\end{proof}
+
+\section{Why deterministic feasibility is easier}
+\begin{proof}[Proof of the last assertion of Theorem \ref{thm:main}]
+In either annual support, choose a bit for every cycle and use
+all forced edges. Each shared edge induces a prohibition of a
+particular pair of cycle labels, a single forbidden label if it is
+forced in the other year, or immediate infeasibility if forced
+in both. Thus disjointness is a 2-CNF satisfiability problem with
+possible unit clauses. It can be solved in polynomial time.
+The prescribed-marginal problem adds a requirement on the convex
+hull of these satisfying choices and is not equivalent to finding
+one such choice.
+\end{proof}
+
+\begin{remark}[The uniform half-marginal contrast]
+Within the realization of Lemma \ref{lem:real}, suppose every
+variable bit has prescribed probability $1/2$. A joint law of
+two fair bits gives equal probabilities to the cells $(0,0)$
+and $(1,1)$, and equal probabilities to $(0,1)$ and $(1,0)$.
+Forbidding one cell therefore forbids its opposite, imposing
+a fixed XOR equation. The constraints are feasible exactly if
+the corresponding parity equations are consistent. Indeed, a
+solution and its global complement, chosen with equal probability,
+give all the specified fair marginals. This contrasts with the
+$1/3$ hardness above. This observation concerns the binary
+cycle-choice model, not multi-year generalizations.
+\end{remark}
+
+\section{Verification, attribution and scope}
+The construction was checked by a dependency-free JavaScript
+certificate program, with exact discrete comparisons. The author
+tested 360 bipartite formulas containing 5,090 shared ports,
+9,284 individual matchings and 103,908 pairs of matchings,
+comparing actual edge disjointness with every forbidden pattern.
+The graph-color reduction was also checked on all 75 labeled
+simple graphs of orders one through four, with 9,699 stable
+assignments and 1,776 proper colorings. These are finite diagnostics;
+the arguments in Sections 2--4 prove the general statements.
+
+Two independent nonauthor analytic reviews reconstructed and
+verified the port cycles, private-pool complement Hall argument,
+exact conflict set, colorability equivalence, promised
+deterministic schedule and rational certificate. Both agreed
+that the directed identity/shift embedding is already Williams's
+Proposition 7.3, which is explicitly credited above. No Lean
+formalization or external acceptance is claimed. The result does
+not address reciprocal-gift exclusions or arbitrary planning
+horizons, nor is it a new deterministic disjoint matching
+hardness result.
+
+The prior-work screen included the source's current version,
+older disjoint-matching literature and recent registry searches;
+no exact counterpart to the restricted prescribed-marginal
+hardness statement was identified. This is not a certified claim
+of absolute publication priority.
+
+\begin{thebibliography}{9}
+\bibitem{williams}
+A. Williams,
+\emph{The mathematics of Secret Santa fairness and repeat risk in
+constrained gift exchanges},
+arXiv:2612.45156v1, December 2026, especially Section 7.
+\url{https://arxiv.org/abs/2612.45156v1}.
+
+\bibitem{frieze}
+A. M. Frieze,
+\emph{Complexity of a 3-dimensional assignment problem},
+European Journal of Operational Research \textbf{13} (1983), 161--164.
+The disjoint-matching reduction is cited in Williams
+as reference 14, Theorem 2.1.
+
+\bibitem{gj}
+M. R. Garey and D. S. Johnson,
+\emph{Computers and Intractability: A Guide to the Theory of
+NP-Completeness}, W. H. Freeman, 1979.
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,5 @@
+# Verification — December 29, 2026
+
+Both independent nonauthor analytic audits PASS: cold verifier reconstructed monotone weight envelope and source first-crossing stop-loss/Jensen argument, geometric survivor finite martingale lower construction, dyadic repeat-time conversion and strict Fatou threshold; flagship independently verified source finite-depth lift transfer, envelope summation and quadratic upper near β=p' (negative derivative only x<x_D), exact endpoint constants. Lower convergence rate near p' not claimed, exact interior not resolved. No numerical/Lean/external claims. PDF compiled twice and each page visually inspected.
+
+Primary Weisz–Xie–Yang arXiv:2612.43274v1 submitted Dec27, Remark6.11 open sharp uniform weak norm, Lemma6.13 source first-crossing and Jensen, Theorem2.6 lifted martingale boundary and Prop6.10 prior explicitly credited. Search exact title/identifiers, separate recent registries and older variants plus actual canonical main paths found no exact endpoint improvement. Priority provisional.
