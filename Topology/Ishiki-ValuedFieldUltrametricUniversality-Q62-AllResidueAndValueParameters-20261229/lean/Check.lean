@@ -1,0 +1,23 @@
+import Full
+#print axioms LeftFiniteObstruction.first_disagree_exists
+#print axioms LeftFiniteObstruction.first_disagree_ne
+#print axioms LeftFiniteObstruction.first_disagree_prefix
+#print axioms LeftFiniteObstruction.first_disagree_characterize
+#print axioms LeftFiniteObstruction.first_disagree_symm
+#print axioms LeftFiniteObstruction.first_triangle
+#print axioms LeftFiniteObstruction.binary_diag
+#print axioms LeftFiniteObstruction.binary_offdiag
+#print axioms LeftFiniteObstruction.binary_symm
+#print axioms LeftFiniteObstruction.binary_nonnegative
+#print axioms LeftFiniteObstruction.binary_ultra
+#print axioms LeftFiniteObstruction.binary_uniform
+#print axioms LeftFiniteObstruction.binary_cauchy_eventually_constant
+#print axioms LeftFiniteObstruction.digit_range_finite
+#print axioms LeftFiniteObstruction.digit_injective
+#print axioms LeftFiniteObstruction.finite_support_slice
+#print axioms LeftFiniteObstruction.finite_support_countable
+#print axioms LeftFiniteObstruction.binary_obstruction
+#print axioms LeftFiniteObstruction.valuation_obstruction
+#print axioms LeftFiniteObstruction.binary_not_countable
+#print axioms LeftFiniteObstruction.no_uncountable_isometry
+#print axioms LeftFiniteObstruction.no_full_binary_isometry
