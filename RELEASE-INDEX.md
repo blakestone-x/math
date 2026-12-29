@@ -101,6 +101,9 @@
 
 **[Group-arrival Chinese restaurant processes: universal almost-sure one-table condensation](Probability/Bjornberg-Mailler-GroupArrival-Universal-Condensation-20261229/README.md)** · Removes the additional tail-growth hypothesis in Björnberg–Mailler's explicitly stated question: every nonexplosive infinite-mean group-size law condenses into one eventual winning table almost surely, with stabilization of every fixed rank prefix. New finite-founder branching domination, explicit law outside both old conditions, two cold audits and director review. Standalone paper; priority provisional.
 
+
+**[Depth-one QAOA: opposite finite-size signs in mixed and pure spin glasses](Mathematical-Physics/Khan-Boulebnane-Larson-Shaydulin-QAOA-FiniteSize-Sign-20261229/README.md)** · Fixed mixed covariance z+z³/100 has higher finite-size energy than the thermodynamic value at every global optimal angle and every n; every fixed pure q≥2 has a negative leading finite-size correction, asymptotic −π²(log q)^{3/2}/8. Two cold audits; earlier Kuprel counterexample credited. No depth≥2 or joint q,n threshold.
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
