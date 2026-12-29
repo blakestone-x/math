@@ -1,0 +1,107 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dimP}{\operatorname{dim}}
+\newcommand{\idim}{\operatorname{idim}}
+\title{Shortest temporal graph realization at vertex cover three:\\single labels, proper labels, and finite distances}
+\author{Blake Stone\\Independent research with AI assistance}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer two questions of Cauvi, Morawietz and Viennot on shortest temporal path realization. Both the strict and non-strict nonperiodic versions are NP-complete even if the underlying graph is complete bipartite with one side of size three and every specified distance is finite and at most four. This remains true with a single label per edge, with every fixed larger label cap, and with proper labeling, separately or simultaneously. In particular bounded treewidth or bounded vertex cover does not restore polynomial-time solvability unless $P=NP$. The construction encodes ordinary poset dimension for single labels and interval dimension for multiple labels. Two additional row vertices ensure that every specified distance is attained, including the length-four reverse distances, in a globally distinct-label realization whenever the input poset meets the corresponding dimension bound.
+\end{abstract}
+\section{Statement and context}
+In a finite undirected temporal graph an edge receives a nonempty finite set of positive integer time labels. A strict temporal path traverses edges at strictly increasing times; a non-strict path uses nondecreasing times. Its shortest temporal distance is the least number of edges in such a path, with zero on the diagonal and infinity for an unreachable ordered pair. A labeling is \emph{proper} if distinct adjacent edges do not share any time label.
+
+The Shortest-path Temporal Graph Realization problem asks whether a given complete ordered distance matrix $D$ is realized by a temporal graph. The non-strict variant is defined analogously. Cauvi, Morawietz and Viennot \cite[Theorem 13]{CMV} prove NP-hardness of the unrestricted nonperiodic variants. Their Section 6, second item, asks whether restricting to at most one label per edge or requiring proper labeling yields polynomial-time solvability; the third asks about fixed-parameter tractability with structural parameters such as treewidth. Their periodic shortest model is different and already polynomial.
+
+\begin{theorem}\label{thm}
+In both strict and non-strict nonperiodic shortest-path realization, deciding realizability is NP-complete even when the unique possible underlying graph is complete bipartite with a side of size three and all distance entries belong to $\{0,1,2,4\}$. This holds for each fixed positive label cap $K$, and with no cap, in each case with or without requiring proper labeling. The hard instances have vertex-cover number and treewidth at most three.
+\end{theorem}
+Ordinary dimension of a poset is the minimum number of linear orders with intersection equal to the poset; interval dimension is the minimum number of interval orders with that intersection. An interval order has a representation by closed intervals, with $x<y$ precisely when the right endpoint of $x$ is strictly below the left endpoint of $y$. Yannakakis \cite{Y} proved NP-completeness of recognition of ordinary dimension at most three, and of interval dimension at most three (the latter even for height-one posets, where height counts strict edges; Corollary 4). We reduce from these classical problems, not from new dimension hardness.
+
+\section{A common distance matrix}
+For a nonempty poset $P$ with $p$ elements, define $D(P)$ on row vertices $P\cup\{b,a\}$ and column vertices $C=\{c_1,c_2,c_3\}$. Set the diagonal to zero, both directions of every cross pair to one, and both directions of every distinct column pair to two. For distinct original rows $x,y$, set
+\[
+(D_{xy},D_{yx})=\begin{cases}(2,4)&x<_{P} y,\\(4,2)&y<_{P} x,\\(2,2)&x\parallel_P y.\end{cases}
+\]
+For any two distinct rows of which at least one is $a$ or $b$, set both directions to two. This specifies every entry, in polynomial time. Since a one-edge temporal path exists in both directions along every edge, the matrix forces the underlying graph to be $K_{p+2,3}$, and conversely every cross edge must exist. A positive path between distinct rows therefore has even length. The three column vertices form a vertex cover and the bags $C\cup\{r\}$, one for each row $r$, form a width-three tree decomposition when joined in any tree.
+
+\section{Single-label extraction}
+Suppose each cross edge $xc_j$ carries one label $t_{xj}$. A strict two-hop path $x\to y$ between old rows exists exactly if $t_{xj}<t_{yj}$ for some $j$; a non-strict one exists exactly if $t_{xj}\le t_{yj}$ for some $j$.
+
+\paragraph{Strict case.} If $x<_{P} y$, the absence of a two-hop reverse path implies $t_{xj}\le t_{yj}$ in every column. If $x\parallel_P y$, both two-hop directions imply strict opposite inequalities in some columns. Rank each column's old rows in increasing label order, breaking ties by one fixed linear extension of $P$. Every resulting order extends $P$, and every incomparable pair occurs in both orientations across the orders. Thus $\dimP(P)\le3$.
+
+\paragraph{Non-strict case.} Comparability now forces $t_{xj}<t_{yj}$ in every column, and incomparability requires opposite weak inequalities somewhere. Rank each column in increasing label order; break ties by decreasing lexicographic order of the other two coordinates, in any fixed order for that column. If all three coordinates coincide, break by fixed distinct row IDs, increasing in column one and decreasing in column two (either in column three).
+For an incomparable pair with strict inequalities in both directions, those directions are preserved. If all strict inequalities have one orientation and at least one exists, there must be a tied column by the opposite weak inequality. The reverse lexicographic rule gives the opposite orientation in any tied column, while a strict column preserves the first. If all three coordinates coincide, the ID rules yield both orientations. All comparisons are respected since they are strict in every column. Again the three orders have intersection exactly $P$.
+
+These arguments are valid with or without the properness requirement. Conversely if $\dimP(P)\le3$, choose three linear orders witnessing it, repeating orders if necessary. Their integer ranks give one old-row label per column, with strict ordering in every comparable pair and opposite strict orientations for each incomparable pair. Section \ref{complete} completes these ranks into a globally distinct proper realization in both temporal models. Thus $D(P)$ is single-label realizable if and only if $\dimP(P)\le3$, also when properness is imposed.
+
+\section{Multiple-label extraction}
+For arbitrary nonempty label sets on $xc_j$, write $\ell_{xj}$ and $r_{xj}$ for their minima and maxima. A strict two-hop path $x\to y$ exists if and only if $\ell_{xj}<r_{yj}$ for some $j$, and for non-strict replace $<$ by $\le$. We extract three interval orders, making explicit the role of ties.
+
+\paragraph{Non-strict case.} If $x<_{P}y$, no reverse two-hop path implies $r_{xj}<\ell_{yj}$ for every $j$. For incomparable $x,y$, opposite two-hop paths imply $\ell_{yj}\le r_{xj}$ in some column and $\ell_{xk}\le r_{yk}$ in some column. Hence the three interval orders given by $r_{xj}<\ell_{yj}$ have intersection $P$.
+
+\paragraph{Strict case, including ties.} A comparable pair satisfies $r_{xj}\le\ell_{yj}$ in all columns. If properness is required, equality is impossible between two distinct edges meeting at $c_j$. Even without properness, replace the endpoint values of each column by distinct ranks, preserving order of unequal values. Break endpoint ties between different rows by their order in a fixed linear extension of $P$; for equal endpoints of one row, put the left endpoint before the right. The resulting intervals are well defined, and for comparable $x<_{P}y$ all formerly touching pairs now satisfy $r_{xj}<\ell_{yj}$. For incomparable pairs, the two opposite strict two-hop witnesses give $\ell_{yj}<r_{xj}$ in some original column and $\ell_{xk}<r_{yk}$ in some original column. These strict inequalities survive the perturbation, ruling out both orientations from the intersection. Thus in every strict case the three resulting interval orders have intersection $P$.
+
+This proves necessity of $\idim(P)\le3$ for unrestricted multiple labels, and thus for every cap and properness variant. Conversely, choose three interval realizations witnessing $\idim(P)\le3$. In each, rank all endpoints distinctly preserving unequal comparisons and, at equal values, putting all left endpoints before all right endpoints (break remaining ties arbitrarily by row ID). This preserves exactly every interval order relation $r_{xj}<\ell_{yj}$, while each former extreme equality now overlaps strictly: $r_{xj}>\ell_{yj}$ if the relation was absent. In particular the two endpoints of each row interval have distinct ranks, even for originally degenerate intervals. Give each old-row edge these two labels. Comparability and incomparability now give the desired two-hop directions for both strict and non-strict paths, without label ties. The next section supplies an exact realization of the entire matrix with at most two labels on any edge, and globally distinct times. Hence for every $K\ge2$, and for no cap, the matrix is realizable if and only if $\idim(P)\le3$, whether or not properness is imposed. Ordinary dimension and interval dimension can differ, so these are distinct equivalences, not a claim that the same input matrix behaves identically under both caps.
+
+\section{Completing the matrix with two helper rows}\label{complete}
+The previous converses prescribe only relative order of old labels within each column. We assign actual integer times and the helper rows. Let $M=2p+10$ and let $q=p$ for the single-label construction or $q=2p$ for the two-label construction. Within each column all old labels have distinct ranks $1,\ldots,q$. Place them, preserving ranks, in the following blocks:
+\[
+\begin{array}{c|c|c|c}
+\text{column}&\text{old labels}&\text{label on }bc_j&\text{label on }ac_j\\\hline
+1&M+1,\ldots,M+q&2M-1&5M+3\\
+2&2M+2,\ldots,2M+q+1&2M+1&5M+2\\
+3&3M+1,\ldots,3M+q&4M-1&1
+\end{array}
+\]
+Every label in the entire graph is positive and distinct from every other label. In particular strict and non-strict simple temporal paths coincide and the labeling is proper. The helper $b$ supplies a short route between any ordered pair of old rows; the helper $a$ reverses column order and ensures no infinite entries are needed.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(128,22)
+\put(4,10){\circle*{1.6}}\put(4,5){\makebox(0,0){$x$}}
+\put(34,10){\circle*{1.6}}\put(34,5){\makebox(0,0){$c_1$}}
+\put(64,10){\circle*{1.6}}\put(64,5){\makebox(0,0){$b$}}
+\put(94,10){\circle*{1.6}}\put(94,5){\makebox(0,0){$c_2$}}
+\put(124,10){\circle*{1.6}}\put(124,5){\makebox(0,0){$y$}}
+\put(4,10){\line(1,0){30}}\put(34,10){\line(1,0){30}}\put(64,10){\line(1,0){30}}\put(94,10){\line(1,0){30}}
+\put(19,15){\makebox(0,0){\small col. 1}}
+\put(49,15){\makebox(0,0){\small $2M-1$}}
+\put(79,15){\makebox(0,0){\small $2M+1$}}
+\put(109,15){\makebox(0,0){\small col. 2}}
+\end{picture}
+\caption{The four-hop bridge is strictly chronological for every ordered pair of distinct old rows.}
+\end{figure}
+
+We check every entry of $D(P)$.
+\begin{itemize}
+\item[$\bullet$] Cross pairs have distance one, by their direct edges.
+\item[$\bullet$] Between distinct columns, increasing index permits a two-hop path through any old row (there is at least one), whose labels are in increasing column blocks. Decreasing index permits a two-hop path through $a$, whose labels decrease with index. There is no column-column edge.
+\item[$\bullet$] Between $b$ and any old row, the old column-one labels are below $b$'s label there, and $b$'s column-two label is below the old column-two labels. This gives both two-hop directions.
+\item[$\bullet$] Between $a$ and any other row (including $b$), its column-one label is globally largest and its column-three label globally smallest. The other row reaches $a$ via column one, and $a$ reaches it via column three.
+\item[$\bullet$] For distinct old rows $x,y$ the strict simple four-hop path $x,c_1,b,c_2,y$ always exists: all old column-one labels are below $2M-1<2M+1$, which is below all old column-two labels. The two-hop possibilities are exactly those encoded by the chosen linear or interval realizers. No other helper can introduce a new two-hop path between old rows because its intermediate vertex must be a column. Positive row-to-row paths have even length. Thus comparable pairs have distance two forward and four reverse, and incomparable pairs have distance two in both directions.
+\end{itemize}
+All entries are therefore realized exactly, without infinities, with labels bounded by $5M+3$. The hard family is temporally connected, irrespective of whether strict or non-strict paths are used in the problem statement.
+
+\section{Complexity and conclusion}
+For single-label recognition, reduce from the ordinary dimension-three problem of Yannakakis. For all other caps and no cap, use his interval dimension-three problem. The equivalences proved above establish NP-hardness in all the cases of Theorem \ref{thm}. The same full matrix construction is used, but the input poset decision problem differs between these two reductions.
+
+For NP membership, in any realizing graph retain just the appearances along one shortest path for each finite off-diagonal entry. A shortest chronological walk can be simplified by deleting any repeated-vertex segment, preserving chronology in either model. Hence witnesses have at most $n-1$ edges, so at most $O(n^3)$ retained appearances suffice. Pruning preserves witness distances, cannot create shorter or new reachable paths, and cannot invalidate a label cap or properness. Compress the distinct label times globally to consecutive positive ranks, preserving all strict comparisons and equalities. This is a polynomial-size certificate even when the input times in a putative original realization had large encoding size.
+
+For verification, sweep these ranks in order from each source, storing the minimum hop count achieved by the current time. In the strict case update simultaneously using only distances from before that time across each appearing edge. In the non-strict case, at each time use minimum over pre-time distances plus ordinary hop distances in the snapshot graph; this accounts for a segment of any number of equal-time edges. Both dynamic programs compute chronological walk distances, which equal path distances by cycle deletion. Compare all entries, including infinities, and check label caps and properness directly. This is polynomial. Therefore all the decision variants are NP-complete.
+
+Since every hard instance forces a graph with vertex-cover number and treewidth at most three, no FPT or XP algorithm based only on either parameter exists unless $P=NP$. The largest finite distance is four, so including that parameter also does not help. This answers the second and third concluding questions of \cite{CMV} for nonperiodic strict and non-strict models. We make no claim about periodic variants, which the source already treats, or about the separate exact half-order label-cap problem for foremost paths.
+
+\paragraph{Disclosure.} This is independent research assisted by AI. The classical poset dimension hardness results and unrestricted shortest temporal realization hardness are prior work; the contribution is the exact distance encoding with proper single- and two-label witnesses, all-finite matrices and vertex cover three. No external expert endorsement is implied.
+\begin{thebibliography}{9}\raggedright
+\bibitem{CMV} J. Cauvi, N. Morawietz and L. Viennot, Foremost, Fastest, Shortest: Temporal Graph Realization under Various Path Metrics, STACS 2026, LIPIcs, Article 24. \href{https://doi.org/10.4230/LIPIcs.STACS.2026.24}{doi:10.4230/LIPIcs.STACS.2026.24}. Preprint \url{https://arxiv.org/abs/2510.01702v1}.
+\bibitem{Y} M. Yannakakis, The complexity of the partial order dimension problem, SIAM J. Algebraic Discrete Methods 3 (1982), 351--358. \href{https://doi.org/10.1137/0603036}{doi:10.1137/0603036}. See especially Corollary 4 for interval dimension at most three.
+\end{thebibliography}
+\end{document}
