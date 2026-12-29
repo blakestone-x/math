@@ -7,3 +7,6 @@ Proves positive unbounded Wigner integrals over bounded smooth strictly convex d
 PDF SHA-256: `eea259b90849a383b52a6364a1c60387bc13b5a112e7238a33fb22ce7f65ae52`.
 
 Substantial AI assistance disclosed; no external peer review.
+
+
+[Fixed unbounded convex-domain companion](../Trapasso-WeakFlandrin-OneFixedUnboundedConvexDomain-UnboundedUpperForm-20261229/README.md): separate stronger conclusion, not a fixed bounded body or single L² signal.
