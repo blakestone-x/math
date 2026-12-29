@@ -275,3 +275,13 @@ Current reservations: Wang OP5 1411.6190 half-disk three-copy complete mixabilit
 | Wang half-disk complete mixability and qualified tapered-body criterion | [91cbc4b5](https://github.com/blakestone-x/math/commit/91cbc4b59640cd67511f17d4f69632f10abf2863) |
 
 Scope: half-disk n≥3, not general convex bodies; registry still lists n3 as open, no first claim. Current distinct reservations: O97 d3 Gaussian and uniform ellipsoid strict concavity n≥7 only (no d≥4 or arbitrary d3 uniform); Huang–Li fixed-D second-order Steklov profile; prescribed-degree mesoscopic TV; Tang–You weighted robust companion; Curien–Haas individual-order counterexample to simultaneous H_p budgets (Fathom Dec24 rearrangement classification and He fixed order criterion prior). Canonical main491ebed now also contains Lu–Zhang sharp Hölder result, overlapping prior Kelvin f97864a7; no duplicate work or priority contest. No unpublished proof claims.
+
+## Routing refresh 16:39 UTC
+| Packet | Immutable review commit |
+|---|---|
+| Steklov fixed-D digital profile and prescribed-degree mesoscopic plane-tree approximation | [f1484e64](https://github.com/blakestone-x/math/commit/f1484e641f7d9590d8527221598348b8e466d10a) |
+| Weighted stochastic curvature companion | [20f46f42](https://github.com/blakestone-x/math/commit/20f46f427b396e994e72ef2b869592a3c96bd1fe) |
+| Three-dimensional Gaussian and uniform-ellipsoid Radon companion | [a5a5a66a](https://github.com/blakestone-x/math/commit/a5a5a66a3c5d7902977e27740f55b4663f1e5f6b) |
+| Curien–Haas simultaneous power-budget obstruction, prior classification credited | [8e4c081b](https://github.com/blakestone-x/math/commit/8e4c081bea946c1ac3099ea198ee59454db6861c) |
+
+Current reservations: Hejna–Łyżwa2612.00308v1 positive Radon measure potential regularity (source density prior); Chen–Zhang–Li2612.42630v1 prescribed matching odd-spanning-tree asymptotic bounds and exact near-perfect path structure (Wang–Wu parity prior; general exact threshold open); Chen–Wang2612.44099v1 quantitative solid-angle Coxeter rigidity (source classification prior); Misajleski–Škrekovski–Velinov2612.01386v2 minimum-modulus boundary scale for asymptotic power weights. Knyazev2612.00429 exact observation cost held pending closely overlapping WRS Dec15 title, no release with inaccessible scope. Kahn rank3, Lin support-only, tropical caustic partial not claimed as new resolutions. Latest main c7f8fd5e FisherKPP, binary direct products and critical BRW unrelated. No unpublished proof claims.
