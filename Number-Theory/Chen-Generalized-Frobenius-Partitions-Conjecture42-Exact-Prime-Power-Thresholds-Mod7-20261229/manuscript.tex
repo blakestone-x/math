@@ -1,0 +1,179 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Fp}{\mathbb F_7}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\ord}{\operatorname{ord}}
+\title{Unbounded exact prime-power thresholds for canonical\protect\\generalized Frobenius partition congruences modulo seven}
+\author{Blake Stone}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Conjecture 4.2 of Chen: for every positive integer $m$, all canonical generalized Frobenius partition congruences modulo $7$ with $k=2+7^{2m}$ hold on the prime-power progression $7^a$ if and only if $a\ge 2m+1$. The same threshold holds for every positive $k\equiv 2+7^{2m}\pmod{7^{2m+1}}$. The proof uses two exact finite Sturm certificates for two-color generating functions and an all-$m$ Frobenius transfer. The central modular identities are a two-periodic $U_7$ cycle after its first step and quadratic-nonresidue support for a related quotient. The finite certificate uses integer arithmetic and is accompanied by executable code.
+\end{abstract}
+
+\section{Statement and charged generating functions}
+We use the notation of Chen \cite{chen}. Let
+\[
+\mathcal B_k=(k/2+\ZZ)\cap[0,k/2],\quad
+C\Psi_{k,\beta}(q)=\sum_{n\ge0}c\psi_{k,\beta}(n)q^n.
+\]
+For $7\nmid k$, the canonical residue $\delta_{7^a,k,\beta}$ is the unique residue in $[0,7^a)$ satisfying
+\begin{equation}\label{delta}
+24k\delta_{7^a,k,\beta}\equiv12\beta^2-2k^2\pmod{7^a}.
+\end{equation}
+The question of Chen \cite[Conjecture 4.2]{chen} asks whether, for $k=2+7^{2m}$, all congruences
+\begin{equation}\label{cong}
+c\psi_{k,\beta}(7^a n+\delta_{7^a,k,\beta})\equiv0\pmod7
+\qquad(\beta\in\mathcal B_k,\ n\ge0)
+\end{equation}
+hold exactly for $a\ge2m+1$.
+
+\begin{theorem}\label{main}
+For every $m\ge1$ and every positive integer
+$k\equiv2+7^{2m}\pmod{7^{2m+1}}$, the simultaneous congruences \eqref{cong} hold if and only if $a\ge2m+1$.
+\end{theorem}
+
+All series congruences below are coefficientwise modulo seven. Rational exponent congruences have denominators prime to seven. Following Chen \cite[(1.15)--(1.18)]{chen}, set
+\[
+F_k(q,z)=z^{k/2}\prod_{j\ge1}(1+zq^j)^k(1+z^{-1}q^{j-1})^k .
+\]
+Each $q$ coefficient is a finite Laurent polynomial in $z^{1/2}$. In particular this series belongs to the integral domain
+$\Fp[z^{1/2},z^{-1/2}][[q]]$ after reduction. For a charge $R\in k/2+\ZZ$, if $\beta$ is the unique representative of $\pm R$ modulo $k$ in $\mathcal B_k$, the source coefficient identity gives
+\[
+ [z^R]F_k(q,z)=q^{(R^2-\beta^2)/(2k)} C\Psi_{k,\beta}(q).
+\]
+Introduce its normalized scaled series
+\begin{equation}\label{normalize}
+ f_{k,R}(q)=q^{2k-12R^2/k}[z^R]F_k(q^{24},z)
+ =q^{2k-12\beta^2/k}C\Psi_{k,\beta}(q^{24}).
+\end{equation}
+Condition \eqref{delta} means exactly that the normalized exponent is zero modulo $7^a$. Thus simultaneous vanishing is equivalent to zero projected series of $F_k(q,z)$ in which we retain terms $q^nz^R$ precisely when $24kn+2k^2-12R^2\equiv0\pmod{7^a}$. This is the charged projection used in \cite[(1.17)--(1.18)]{chen}, with prime powers in place of the prime.
+
+Let $q=e^{2\pi i\tau}$ and $H=\eta(24\tau)=q\prod_{j\ge1}(1-q^{24j})$. The Jacobi triple product gives
+\[
+[z^s]F_1(q,z)=
+ q^{(s^2-1/4)/2}\prod_{j\ge1}(1-q^j)^{-1}
+ \quad(s\in 1/2+\ZZ).
+\]
+Consequently $f_{1,s}=H^{-1}$. Squaring the product, for integral $r$ and $\beta\in\{0,1\}$ its parity, gives
+\begin{equation}\label{two}
+ f_{2,r}=f_\beta=\Theta_\beta(24\tau)H^{-2},
+\quad
+\Theta_1(\tau)=\sum_{j\in\ZZ}q^{j^2},\quad
+\Theta_0(\tau)=\sum_{j\in\ZZ}q^{(j+1/2)^2}.
+\end{equation}
+Indeed for charges $a+b=r$ the exponent normalization leaves
+$24(a-r/2)^2-2+24h$, with the coefficient of $q^h$ in the ordinary squared partition series. If $r$ is odd, $a-r/2$ is integral; if $r$ is even, it is half-integral. This proves \eqref{two}. Only $f_1$ has a negative term, $q^{-2}$.
+
+\section{Two finite Sturm certificates}
+Let $U=U_7$ extract coefficients $[q^n]Ug=[q^{7n}]g$ from Laurent series. Put $H_7=\eta(168\tau)$. By Frobenius, $H^7\equiv H_7$. We use the formal identity $U(A(q)B(q^7))=(UA)(q)B(q)$.
+
+\begin{lemma}\label{identities}
+For both $\beta=0,1$,
+\[
+ U^3 f_\beta\equiv U f_\beta,\qquad
+ U f_\beta\not\equiv0,\quad U^2f_\beta\not\equiv0.
+\]
+Moreover the Laurent series $S_\beta=U^2f_\beta/H$ has support modulo seven only in exponent classes $3,5,6$.
+\end{lemma}
+\begin{proof}
+Write $M_\beta=\Theta_\beta(24\tau)H^5$. The elementary theta eta identities give
+\[
+ M_1=\frac{\eta(24\tau)^3\eta(48\tau)^5}{\eta(96\tau)^2},
+ \qquad M_0=2\frac{\eta(24\tau)^5\eta(96\tau)^2}{\eta(48\tau)}.
+\]
+Both are cusp forms of weight 3 on $\Gamma_0(576)$ with quadratic character $\chi_{-2}(d)=\left(\frac{-2}{d}\right)$. Here and below the symbol is Kronecker's. To verify this, the Newman eta-quotient criterion and Ligozat cusp order formula \cite[Theorems 1.64--1.65]{ono} require the two congruences
+$\sum_{\delta\mid N}\delta r_\delta\equiv\sum_{\delta\mid N}(N/\delta)r_\delta\equiv0\pmod{24}$ and positive cusp orders. The sums are $(120,120)$ and $(264,120)$ respectively. The products $\prod\delta^{r_\delta}$ have square class $2$. For cusp denominator $c\mid576$, write $g_d=\gcd(c,d)$. The cusp-order numerator, apart from a positive factor, is $\sum_d r_d g_d^2/d$. For $M_1$, use $g_{96}\le2g_{48}$; for $M_0$ use $g_{48}\le2g_{24}$. Each sum is positive. Similarly $H^6$ is a weight-3 cusp form there with character $\chi_{-1}$; both congruence sums are $144$.
+
+Suppress the subscript $\beta$. Set
+\[
+ N_1=T_7M,\qquad
+ N_2=T_7(N_1H^6),\qquad
+ N_3=T_7(N_2H^6).
+\]
+These have weights $3,6,9$ and respective characters $\chi_{-2},\chi_2,\chi_{-2}$ at level 576. Because $7\nmid576$ and the weights are at least 3, the coefficient formula for the ordinary integral-weight Hecke operator yields $T_7g\equiv Ug$. Thus
+\[
+ f\equiv M/H_7,qquad U^j f\equiv N_j/H\quad(1\le j\le3).
+\]
+The first step follows from $H^7\equiv H_7$ and the extraction identity; for each subsequent step use $N_j/H\equiv N_jH^6/H_7$.
+
+The normalized Eisenstein series $E_6\equiv1\pmod7$. Therefore
+$H(U^3f-Uf)\equiv N_3-E_6 N_1$, a cusp form of weight 9 and level 576 with character $\chi_{-2}$. The index of $\Gamma_0(576)$ is $1152$, so the Sturm bound is $864$ \cite[Theorem 9.18, Corollary 9.20]{stein}. The finite coefficient check of $U^3 f-Uf$ through exponent $864$, stated below and implemented in the certificate, vanishes for both forms. There are no negative exponents after $U$ since the only negative exponent is $-2$. Multiplication by $H$ retains the required vanishing. Sturm proves the first claimed identity; the nonzero seeds are directly checked.
+
+For the support identity, $S=U^2f/H\equiv N_2H^5/H_7$. Define the holomorphic form $G=N_2H^5H_7$, so that
+\[
+ G\equiv H_7^2S.
+\]
+The eta product $H^5 H_7$ has weight 3, level $4032=576\cdot7$, and character $\chi_{-7}$: the eta-quotient congruence sums are $288$ and $864$, positive exponents give positive cusp orders, and the square class is $7$. Therefore $G$ has weight 9, level 4032, character $\chi_{-14}$. The Laurent series $H_7^2$ is nonzero and all its exponents are multiples of seven. Multiplication by it preserves the property of having support only in specified classes modulo seven, in both directions.
+
+For a modular form $g$ of integral weight $w$, the Serre derivative
+$D_wg=\theta g-(w/12)E_2g$, where $\theta=q\,d/dq$, is holomorphic of weight $w+2$ and the same character \cite[Section 5]{zagier}. This applies also at level divisible by seven; it is a characteristic-zero transformation statement. Since $E_8\equiv E_2\pmod7$ and $E_6\equiv1$, the holomorphic form
+\[
+ \mathcal L_w(g)=E_6D_wg+(w/12)E_8 g
+\]
+has weight $w+8$ and reduces to $\theta g$. The congruence $E_8\equiv E_2$ follows from $480\equiv-24\pmod7$ and $d^7\equiv d$. Hence
+\[
+ \mathcal L_{25}\mathcal L_{17}\mathcal L_9(G)+E_6^4G
+\]
+has weight 33 at level 4032 with character $\chi_{-14}$, and reduces to $(\theta^3+1)G$. Its Sturm bound is $33\cdot9216/12=25344$. A coefficient of exponent $e$ is multiplied by $e^3+1$, zero modulo seven precisely in classes $3,5,6$. All forms here have 7-integral rational coefficients; factors of $12$ in the operator are units. The finite check shows that $S$ through exponent $25344$ is supported only in $3,5,6$. Neither $U^2f/H$ nor $G$ has a negative exponent. As $G\equiv H_7^2S$, the modular form above vanishes modulo seven through its Sturm bound. It vanishes identically, proving the support claim. The arbitrary-character Sturm bound, including the second level divisible by seven, can alternatively be seen by squaring the modular form with quadratic character and applying the trivial-character bound at twice the weight, as in \cite[Corollary 9.20]{stein}.
+\end{proof}
+
+\section{Transfer to the arbitrary prime-power threshold}
+Set $P=7^{2m}$ and $k=2+P$. Since $F_k=F_1^k$, Frobenius gives
+\begin{equation}\label{frobenius}
+ F_k(q,z)\equiv F_2(q,z)F_1(q^P,z^P).
+\end{equation}
+Fix a total charge $R$ and a pair of summand charges $r+Ps=R$, where $r$ is integral and $s$ is half-integral. If $e_2$ is a normalized exponent of $f_{2,r}$, and $24h-1$ is a normalized exponent of $f_{1,s}=H^{-1}$, the normalized exponent $e$ of the corresponding term of \eqref{frobenius} is
+\begin{equation}\label{variance}
+ e=e_2+P(24h-1+24t^2/k),\qquad t=s-r/2 .
+\end{equation}
+In fact the normalization difference in \eqref{normalize} is
+$6r^2+12Ps^2-12(r+Ps)^2/k=24Pt^2/k$. This is an exact identity of rationals with 7-integral denominators. The formal sums are locally finite before normalization, so every projection is coefficientwise legitimate.
+
+If $e\equiv0\pmod{7P}$, then $e_2\equiv0\pmod P$. For the fixed pair $r,s$, retain just these terms of $f_{2,r}$ and divide the resulting normalized exponents by $P$. Equation \eqref{variance} gives the series
+\[
+ q^{24t^2/k}\frac{U^{2m}f_\beta}{H},
+ \qquad \beta\equiv r\pmod2.
+\]
+Lemma \ref{identities} yields $U^{2m}f_\beta=U^2f_\beta$ modulo seven, since $m\ge1$. The unshifted factor has support only in the nonresidue classes $3,5,6$. But an exponent of that factor plus $24t^2/k$ could be zero modulo seven only if the original exponent is
+$-24t^2/k\equiv-12t^2\equiv2t^2\pmod7$, which is zero or a square. Thus the extraction vanishes for every fixed pair and every charge $R$. It follows that all congruences \eqref{cong} hold for $a=2m+1$, and also for larger $a$ by restricting the projected terms further.
+
+If $1\le a\le 2m$, the unnormalized summand of \eqref{frobenius}, with $q$ exponent $n_2+Pj$ and charge $r+Ps$, has discriminant
+$24k(n_2+Pj)+2k^2-12(r+Ps)^2$ congruent modulo $7^a$ to
+$48n_2+8-12r^2$. Consequently the projected $F_k$ equals the projected $F_2$ multiplied by the full $F_1(q^P,z^P)$. By Lemma \ref{identities} both $U f_\beta$ and $U^2 f_\beta$ are nonzero and $U^{a+2}f_\beta\equiv U^a f_\beta$ for $a\ge1$. Thus the projected $F_2$ is nonzero. The other factor is nonzero (its constant $q$ coefficient is $z^{P/2}+z^{-P/2}$). Their product is nonzero in the formal-series domain. Hence some congruence \eqref{cong} fails. This proves the exact threshold of Conjecture 4.2.
+
+For the stronger residue-class statement, let $k'=k+7Pd$, $d\ge0$. Frobenius gives
+$F_{k'}\equiv F_k F_d(q^{7P},z^{7P})$. For every $a\le2m+1$, the discriminant projection is unchanged on multiplication by the second factor since $k'\equiv k\pmod{7P}$ and the added exponents and charges are divisible by $7P$ (half-integer denominators are harmless). Hence the projected series vanishes if and only if the projected $F_k$ vanishes: $F_d$ is nonzero, including $F_0=1$. Larger $a$ follow by restricting further. Every positive $k'$ in the stated residue class is of this form. This uses the source's Frobenius transfer idea \cite[Theorem 3.3]{chen}, at prime powers, and completes Theorem \ref{main}.
+
+\section{Reproduction and scope}
+The companion \texttt{verify.py} uses only Python standard-library integer arithmetic and exact fractions. It checks the eta-quotient weight and cusp conditions, both Sturm bounds, all finite coefficients used in Lemma \ref{identities}, and nonzero $U$-seeds. For the series coefficients let $p(n)$ be the partition function, and let $p_2(n)$ denote the coefficient of $q^n$ in $\prod_{j\ge1}(1-q^j)^{-2}$. Euler's pentagonal theorem recursively computes both modulo seven, first by dividing $1$ and then the partition series by Euler's product. From \eqref{two},
+\[
+ [q^{24n-2}] f_1=p_2(n)+2\sum_{j\ge1}p_2(n-j^2),\qquad
+ [q^{24n+4}]f_0=2\sum_{j\ge0}p_2(n-j(j+1)),
+\]
+with negative-index coefficients zero; all other exponents vanish. These formulas compute the finite $U$ extractions and $H^{-1}$ convolution without floating point or a modular-forms software dependency. The output is:
+\begin{center}
+\begin{tabular}{c|c|c|c|c}
+$\beta$ & first bound& second bound & support classes & $U,U^2$ seeds\\\hline
+0 & 864&25344&$3,5,6$&$4,4$\\
+1 & 864&25344&$3,5,6$&$10,46$
+\end{tabular}
+\end{center}
+The partition cutoff is $51747$; a seed means the exponent of a nonzero coefficient. This finite verification is conclusive because all infinite claims to which it is applied are congruences between explicit holomorphic modular forms with the proved Sturm bounds.
+
+The result concerns simultaneous congruences, not classification for each individual admissible charge. It does not solve Chen's other conjectures or purport to introduce the classical modular techniques. The source's charged generating function and Frobenius transfer, prior work on generalized Frobenius partitions \cite{jrw,chenzhu,gs}, and standard Hecke, Sturm, and differential arguments are essential ingredients. The novelty scope is this specific unbounded exact threshold and residue-class strengthening, with priority provisional. This manuscript was developed with substantial AI assistance. The finite certificate is not represented as a formal Lean proof or external peer review.
+
+\begin{thebibliography}{99}
+\bibitem{chen} R. Chen, \emph{Canonical Ramanujan-type congruences for generalized Frobenius partitions}, \href{https://arxiv.org/abs/2612.44033v1}{arXiv:2612.44033v1}, 2026.
+\bibitem{chenzhu} R. Chen and X.-J. Zhu, \emph{Correspondence among congruence families for generalized Frobenius partitions via modular permutations}, \href{https://arxiv.org/abs/2506.16823v2}{arXiv:2506.16823v2}, 2026.
+\bibitem{jrw} Y. Jiang, L. Rolen and M. Woodbury, Generalized Frobenius partitions, Motzkin paths, and Jacobi forms, \emph{J. Combin. Theory A} 190 (2022), 105633.
+\bibitem{gs} F. Garvan and J. Sellers, Congruences for generalized Frobenius partitions with an arbitrarily large number of colors, \emph{Integers} 14 (2014), A7.
+\bibitem{ono} K. Ono, \emph{The Web of Modularity}, CBMS 102, AMS, 2004, Theorems 1.64 and 1.65.
+\bibitem{stein} W. Stein, \emph{Modular Forms: A Computational Approach}, AMS, 2007, Theorem 9.18 and Corollary 9.20.
+\bibitem{zagier} D. Zagier, Elliptic Modular Forms and Their Applications, in \emph{The 1-2-3 of Modular Forms}, Springer, 2008, Section 5.
+\end{thebibliography}
+\end{document}
