@@ -604,6 +604,14 @@
 
 
 
+**[Submartingale Benamou–Brenier without irreducibility: all positive radial pairs](Probability/Acciaio-Marini-Zanardi-SubmartingaleBenamouBrenier-NoIrreducibility-20261229/README.md)** · For every positive increasing-convex-order pair, radial lifted unrestricted stretched Brownian motion avoids origin and has radial/tangential bracket; exact SBB=MBB and unique time-consistent norm optimizer. Conditional projected Bass positivity and strong Markov eliminate origin hits; no global Bass formula in reducible cases. [Five-page proof](Probability/Acciaio-Marini-Zanardi-SubmartingaleBenamouBrenier-NoIrreducibility-20261229/manuscript.pdf), dual hard audits; source restricted equality and prior conditional Bass/strong Markov/decomposition credited.
+
+
+
+**[The cycle-equivalence bound for graph dynamical systems is sharp on every finite graph](Combinatorics/Macauley-Mortveit-GraphDynamicalSystems-SharpKappa-AllGraphs-20261229/README.md)** · Answers the Macauley–Mortveit 2008/2009 question, reiterated Mortveit–Pederson 2019. A common finite alphabet and fixed local rules with exact dependency graph distinguish every click-equivalence class by total periodic-point count; a second polynomial-size alphabet construction distinguishes all classes by prescribed fixed-point counts. [Five-page proof](Combinatorics/Macauley-Mortveit-GraphDynamicalSystems-SharpKappa-AllGraphs-20261229/manuscript.pdf); dual hard audits, classical Coleman complete invariant and source upper bound credited. No Boolean-specific or fixed universal alphabet claim.
+
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 ## December 28 — Monotone-circuit equivalence, heterogeneous random geometry and temporal trees
