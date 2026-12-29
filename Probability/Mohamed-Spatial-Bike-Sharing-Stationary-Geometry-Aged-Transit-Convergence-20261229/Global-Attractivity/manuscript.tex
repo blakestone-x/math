@@ -1,0 +1,251 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\W}{\mathsf W}
+\newcommand{\Y}{\mathsf Y}
+\title{Global attraction for the spatial bike-sharing mean-field equations\\by conservative order comparison}
+\author{Blake Stone\\{\small Independent research, with substantial OpenAI AI assistance}}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Mohamed's spatial mean-field model for bike-sharing on a Poisson--Voronoi tessellation identifies a unique stationary point but leaves its global attractivity open. We prove attraction in an integrated total-variation metric, including convergence of the arrival and departure fluxes and the full elapsed-age transit law. The proof uses the Markovian route representation already present in the source and a mass-preserving comparison of ordered occupancy tails. Differences between ordered solutions evolve by a positive linear transport mechanism; on any fixed positive mass deficit a uniform overlap is forced by two successive trips. This gives convergence even with arbitrarily small or large station activities and route durations tending to zero near the spatial diagonal. No uniform rate is asserted for arbitrary Voronoi geometries.
+\end{abstract}
+
+\section{Source model and statement}
+Mohamed \cite{moh} establishes a spatial mean-field limit for bike-sharing with Voronoi geometry and route-dependent exponential travel times, and determines its stationary points in Proposition 1.3. Section 9 explicitly leaves open both the convergence of finite-system stationary distributions and the global attractiveness of the continuum stationary point. The first question is treated in our separate source-specific application \cite{stationary}, which verifies an earlier ensemble theorem and gives the stationary age measure. The present note addresses the second question. Finite-type bike-sharing equilibrium and global-convergence problems, in particular the entropy argument of Fricker, Gast and Mohamed \cite{fgm} and the homogeneous model of Fricker and Gast \cite{fg}, are important antecedents. Here the state includes a continuum of spatial marks and a continuum of active routes with different holding times, rather than a finite-type homogeneous-memory system.
+
+Let $\W=\mathbb R^2/\mathbb Z^2$ be the unit torus, and let $\bar\nu$ be the limiting station mark probability on
+\[
+ \Y=\W\times(0,\infty)\times\{1,\ldots,C\},\qquad
+ \bar\nu(dx,da,dc)=\Gamma_x(da,dc)\,dx .
+\]
+Here $C<\infty$, $a$ is normalized station area (activity), $c$ its capacity, and $\Gamma_x=\ell(x)\kappa_x$ in the notation of the source. In particular $\ell$ is a probability density, and Lemma 2.1 and Assumption A(G3) of \cite{moh} give
+\begin{equation}\label{geom}
+ \int a\,\Gamma_x(da,dc)=1\quad\text{a.e. }x,\qquad
+ m_2=\operatorname*{ess\,sup}_{x}\int a^2\,\Gamma_x(da,dc)<\infty .
+\end{equation}
+Fix strictly positive continuous probability densities $f,g$ on $\W$, let $\lambda(x)=\bar\lambda f(x)$ with $\bar\lambda>0$, and write $\lambda_{\min},\lambda_{\max}$ for its positive minimum and finite maximum. The trip mean is
+\[
+ \tau(z,y)=t_0+\frac{\kappa}{v}d(z,y),\quad
+ t_0,\kappa\ge0,\quad t_0+\kappa>0,\quad v>0 .
+\]
+It is positive off the diagonal, bounded by $\bar\tau$, and
+\[
+ K_0=\sup_{y\in\W}\int_\W \frac{dz}{\tau(z,y)}<\infty .
+\]
+These are precisely the source's parameters, including the case $t_0=0$. Values at the diagonal are immaterial to density integrals. Its Section 3.1 also yields the survival bounds for a trip with a freshly drawn destination,
+\begin{equation}\label{surv}
+ S(z,u)=\int_\W g(y)e^{-u/\tau(z,y)}dy,\qquad
+ \tfrac12e^{-u/\tau_g}\le S(z,u)\le e^{-u/\bar\tau}
+\end{equation}
+with some $\tau_g>0$ uniform over $z$.
+
+Write $U_k(t,x,a,c)$ for the probability that a station with that mark holds at least $k$ bikes. We use feasible tails $1=U_0\ge U_1\ge\cdots\ge U_c\ge U_{c+1}=0$; here subscript zero denotes the level rather than time. Let $b_t(z,y)$ be the route density (number in transit per station, by origin and destination). The exact source equations L1, L2 and Remark 3.1 (3.3) give
+\begin{align}
+ \partial_tU_k&=a\alpha_t(x)(U_{k-1}-U_k)-a\lambda(x)(U_k-U_{k+1}),
+                                 &&1\le k\le c,\label{tails}\\
+ \partial_t b_t(z,y)&=g(y)\theta_t(z)-b_t(z,y)/\tau(z,y),\label{route}\\
+ \alpha_t(y)&=\int_\W b_t(z,y)/\tau(z,y)\,dz,\label{alpha}\\
+ \theta_t(x)&=\lambda(x)\int aU_1(t,x,a,c)\,\Gamma_x(da,dc)
+       +\alpha_t(x)\int aU_c(t,x,a,c)\,\Gamma_x(da,dc).\label{flux}
+\end{align}
+Thus $\alpha$ and $\theta$ are arrival and departure (including reroute) fluxes, respectively. The conserved fleet per station is
+\[
+ s=\int_\Y\sum_{k=1}^c U_k(t)\,d\bar\nu+\iint_{\W^2}b_t(z,y)\,dz\,dy.
+\]
+At fixed $s>0$, the stationary point of the source has station occupancy law $\pi_{\vartheta g(x)/f(x),c}$, the truncated geometric probability proportional to $(\vartheta g(x)/f(x))^k$ for $0\le k\le c$, with tails $U_k^*$. The route density is
+\[
+ b^*(z,y)=\bar\lambda\vartheta\,g(z)g(y)\tau(z,y).
+\]
+The scalar $\vartheta>0$ is the unique solution of
+\begin{equation}\label{theta}
+ s=\int_\Y m(\pi_{\vartheta g(x)/f(x),c})\,d\bar\nu
+      +\bar\lambda\vartheta\iint_{\W^2}g(z)g(y)\tau(z,y)\,dz\,dy,
+\end{equation}
+where $m$ denotes the mean. These are the known source formulas, with equilibrium fluxes $\alpha^*=\theta^*=\bar\lambda\vartheta g$.
+
+\begin{theorem}\label{main}
+Under the stated assumptions, for arbitrary measurable feasible initial station tails and bounded nonnegative initial route density $b_0$ of the prescribed total mass $s>0$, the solution of \eqref{tails}--\eqref{flux} satisfies
+\begin{equation}\label{Dlimit}
+ \int_\Y\sum_{k=1}^c|U_k(t)-U_k^*|\,d\bar\nu
+       +\iint_{\W^2}|b_t-b^*|\,dz\,dy\longrightarrow0 .
+\end{equation}
+Also $\|\alpha_t-\alpha^*\|_{L^1(\W)}+\|\theta_t-\theta^*\|_{L^1(\W)}\to0$, and the integrated total-variation distance of station occupancy probabilities tends to zero.
+
+For the literal initial conditions B(I1) and B(I2) of \cite{moh}, where the initial trips are of age zero if present, the empirical-age variable of the continuum model (origin and age, or with destination retained) converges in total variation to the equilibrium age measure. With destination retained its density is
+\[
+ \bar\lambda\vartheta g(z)g(y)e^{-u/\tau(z,y)}\,dz\,dy\,du
+ \quad(u\ge0).
+\]
+\end{theorem}
+The solution extends the source's initial $b_0(z,y)=s_0(z)g(y)$ to general bounded route density. No assertion about uniform pointwise convergence over marks or about finite-system mixing times is made.
+
+\section{Well-posed comparison and uniform bounds}
+We provide the comparison details for bounded initial route densities, extending the local setting of the source's Theorem 3.2. Put $q_u(z,y)=e^{-u/\tau(z,y)}/\tau(z,y)$. For a proposed bounded measurable field $\alpha\ge0$ on a finite interval, solve the station birth--death equation \eqref{tails} with this field and the fixed initial tails. This is the forward equation of a finite chain with time-dependent birth rate $a\alpha_t(x)$ and death rate $a\lambda(x)$. The usual basic coupling of ordered such chains, with common deaths and the larger birth rate for the upper chain, proves monotonicity in both $\alpha$ and initial tails. Define $\theta(\alpha)$ by \eqref{flux}; it is monotone and bounded by $\lambda_{\max}+\alpha$.
+
+Using variation of constants in \eqref{route}, the appropriate fixed-point map is
+\begin{align}
+ \Phi(\alpha)_t(y)&=I_t(y)+g(y)\int_0^t\int_\W
+                      \theta(\alpha)_r(z)q_{t-r}(z,y)\,dz\,dr,\label{map}\\
+ I_t(y)&=\int_\W b_0(z,y) q_t(z,y)\,dz .
+\end{align}
+Here $I_t\le\|b_0\|_\infty K_0$ and $\sup_y\int q_u(z,y)dz\le K_0$. Iterating from $\alpha^{(0)}=I$ gives a nondecreasing sequence; its finite-horizon bounds follow by the scalar integral inequality with integrand $\lambda_{\max}+\|\alpha\|_\infty$. In particular induction against the solution of the corresponding linear scalar equation gives a uniform exponential bound on each fixed finite horizon. Monotone convergence for the flux map and finite-chain sensitivity (Lemma 3.3 of the source) yield the fixed point. Explicitly, changing $\alpha$ to $\widetilde\alpha$ at fixed station initial law changes the tail probabilities by at most $2a\int_0^t|\alpha_r(x)-\widetilde\alpha_r(x)|dr$. This justifies the limit at each finite activity, and \eqref{geom} justifies the relevant integration. For two bounded solutions on a finite horizon, with identical initial law, the flux difference satisfies
+\[
+ \|\theta(\alpha)_t-\theta(\widetilde\alpha)_t\|_\infty
+ \le \|\alpha_t-\widetilde\alpha_t\|_\infty+
+     2(\lambda_{\max}+B)m_2
+             \int_0^t\|\alpha_r-\widetilde\alpha_r\|_\infty dr ,
+\]
+where $B$ bounds both fields on that interval. Substitution in \eqref{map} and Gronwall's inequality prove uniqueness. Ordered initial states give ordered iterates, station tails and route densities. We have therefore a time-homogeneous order-preserving evolution on feasible tails and bounded nonnegative route densities, the latter remaining bounded on finite horizons by \eqref{route}.
+
+Summing \eqref{tails} over levels and integrating against $\bar\nu$ gives the derivative of dock mass as $\int_\W(\alpha_t-\theta_t)$. Integrating \eqref{route} gives the opposite derivative for route mass. All integrations are justified by the finite-horizon bounds, \eqref{geom}, and the nonnegative variation-of-constants representation. Thus total mass is conserved for this evolution, including ordered comparisons with a different total mass.
+
+\begin{lemma}\label{bound}
+For any initial state as in Theorem \ref{main},
+\[
+ \sup_{t\ge0}\big(\|\alpha_t\|_\infty+\|\theta_t\|_\infty\big)<\infty,
+ \qquad \sup_{t\ge1}\|b_t/\tau\|_\infty<\infty ,
+\]
+where the ratio is defined off the zero-duration diagonal.
+\end{lemma}
+\begin{proof}
+By \eqref{route} and \eqref{surv}, evaluating route mass at the right endpoint of any time interval of length at most one gives
+\[
+ \int_r^{r+h}\int_\W\theta_v(z)\,dz\,dv\le2e^{1/\tau_g}s
+ \qquad(0\le h\le1,\ r\ge0).
+\]
+Indeed the portion of the route density generated in that interval has surviving mass at least $\tfrac12 e^{-1/\tau_g}$ times this total departure mass. Split the convolution in \eqref{map} into ages $u=t-r$ below $\delta>0$ and ages at least $\delta$. For old ages,
+\[
+ q_u(z,y)\le \frac{2}{e\delta}e^{-u/(2\bar\tau)}\qquad(u\ge\delta),
+\]
+by maximizing $\tau^{-1}e^{-u/(2\tau)}$. The preceding integral bound on each unit interval and summation of a geometric series bound this old contribution uniformly in $t,y$. For recent ages the contribution is at most $\|g\|_\infty K_0\delta\sup_{v\le T}\|\theta_v\|_\infty$ on any finite time horizon $T$. Since $I$ is uniformly bounded, $\theta\le\lambda_{\max}+\alpha$, and we can choose $\delta$ with $\|g\|_\infty K_0\delta<1/2$, taking the finite-horizon supremum and absorbing proves a bound independent of $T$.
+
+The variation-of-constants formula then gives
+\[
+ b_t(z,y)/\tau(z,y)\le
+      \|b_0\|_\infty\tau(z,y)^{-1}e^{-t/\tau(z,y)}
+      +\|g\|_\infty\sup_v\|\theta_v\|_\infty .
+\]
+For $t\ge1$ the first term is at most $\|b_0\|_\infty/e$. This proves the claim.
+\end{proof}
+
+\section{Conservative distance and ordered discrepancies}
+View a state $Z=(U,b)$ as a nonnegative density on the disjoint union of station levels $(x,a,c,k)$, $1\le k\le c$ (reference measure $\bar\nu$ times level-counting measure), and route points $(z,y)$ (Lebesgue reference measure). Its $L^1$ norm is the total fleet. Let
+\[
+ D_t=\|Z_t-Z^*\|_1.
+\]
+At time $t$ take the componentwise minimum $Z^-_0=\min(Z_t,Z^*)$. This is feasible: the minimum of the two tail sequences remains nonincreasing, and the route density is bounded. Its total mass is $s-D_t/2$. Let $Z^-_h$ evolve from that state. Order preservation and conservation imply the ordered differences
+\[
+ P_h=Z_{t+h}-Z^-_h,\qquad Q_h=Z^*-Z^-_h
+\]
+are nonnegative and each has mass $D_t/2$. Therefore
+\begin{equation}\label{contraction}
+ D_{t+h}=\|P_h-Q_h\|_1
+     =D_t-2\int\min(P_h,Q_h),
+\end{equation}
+where the integral runs over station levels and routes. In particular $D_t$ is nonincreasing. We show a uniform positive overlap in \eqref{contraction} at every fixed positive distance from equilibrium.
+
+For two ordered solutions, use superscripts $+$ and $-$, and write $\Delta U,\Delta b,\Delta\alpha,\Delta\theta$ for their differences. Subtraction of \eqref{tails}--\eqref{flux}, using the upper arrival field for the transport of tail differences, gives
+\begin{align}
+ \partial_h\Delta U_k
+ &=a\alpha^+\Delta U_{k-1}+a\lambda\Delta U_{k+1}
+    -a(\alpha^++\lambda)\Delta U_k
+    +a\Delta\alpha(U^-_{k-1}-U^-_k),\label{dU}\\
+ \Delta\theta
+ &=\lambda\int a\Delta U_1\Gamma_x
+       +\alpha^+\int a\Delta U_c\Gamma_x
+       +\Delta\alpha\int aU^-_c\Gamma_x,\label{dflux}\\
+ \partial_h\Delta b(z,y)&=g(y)\Delta\theta(z)-\Delta b(z,y)/\tau(z,y).
+ \label{db}
+\end{align}
+Here $\Delta U_0=\Delta U_{c+1}=0$. The terms not on the diagonal of this linear system are nonnegative. They describe a conservative transport of discrepancy mass with the following elementary rules:
+
+\begin{enumerate}
+\item At station level $(x,a,c,k)$ move down one level at rate $a\lambda(x)$, or up one level at rate $a\alpha^+_h(x)$. Exiting level $1$ downward or level $c$ upward starts a route from $x$ to a newly sampled destination with density $g$.
+\item In route $(z,x)$ wait an exponential duration with mean $\tau(z,x)$. Then choose a mark $(a,c)$ using the probability $a\,\Gamma_x(da,dc)$ in \eqref{geom}. Enter level $k$ at that station with probability $U^-_{k-1}-U^-_k$ evaluated at this mark and time, or reroute directly from $x$ with probability $U^-_c$, drawing the new destination with density $g$.
+\end{enumerate}
+
+Indeed the station-level incoming flux from route completions is $\Delta\alpha(x)$ per unit spatial area, and its area-weighted allocation produces precisely the last term of \eqref{dU} relative to $\bar\nu$. The two station exit terms and the immediate rerouting term give \eqref{dflux}. This representation concerns the linear positive difference, not an assertion that queues evolve independently.
+
+For rigor one can use either the usual time-dependent jump construction or just its finite-transition terms. Equations \eqref{dU}--\eqref{db} have diagonal integrating-factor formulas with nonnegative gain terms. Iterating these formulas gives the subprobabilities of paths of finitely many prescribed transitions, with their intervening survival factors, as lower contributions to the solution. Every rate for a fixed mark or off-diagonal route is finite and locally bounded, and the specified routing kernels have total probability one. Exceptional spatial points of the area identity are null and newly drawn destinations have densities. No infinite path expansion is needed for the lower bound below. In fact this discrepancy jump process is nonexplosive: within a fixed station mark its rate is bounded on finite intervals; infinitely many jumps would thus require infinitely many routes. At every new route the conditional chance of a mean duration at least $\tau_g$ is at least $1/2$, and conditional on that the chance of a duration at least $\tau_g$ is at least $e^{-1}$. Conditional Borel--Cantelli rules out accumulating infinitely many such routes in finite time. This also agrees with conservation of the ordered differences.
+
+\section{Overlap by two successive fresh routes}
+Fix $\varepsilon>0$, and consider $t\ge1$ with $D_t\ge\varepsilon$. For each ordered pair in \eqref{contraction}, the upper arrival field is the original trajectory or equilibrium. Lemma \ref{bound} gives a common finite bound $A_{\max}$ on these fields at all subsequent times and a common bound $B_{\max}$ on the two initial route discrepancy densities. Station discrepancy densities are bounded by one at every level. Each initial discrepancy mass is $d=D_t/2\ge\varepsilon/2$.
+
+Choose $L<\infty$ so large that $B_{\max}/L<\varepsilon/16$. The set of spatial points with $\ell(x)>L$ has Lebesgue measure at most $1/L$. Call $x$ good if $\ell(x)\le L$ and the two properties in \eqref{geom} hold at $x$. The mass of initial route discrepancy whose destination is not good is at most $B_{\max}/L$. Enlarge $L$ if necessary to find a positive-measure measurable subset $A$ of good points in a fixed small torus ball. Choose a second positive-measure ball $B$ separated from that first ball. Then
+\[
+ \tau_{\min}=\inf_{z\in A,y\in B}\tau(z,y)>0 .
+\]
+Take finite $0<a_0<a_1$ so
+\[
+ C\bar\nu\{a\notin[a_0,a_1]\}<\varepsilon/16,\qquad
+ a_0 L\le1/4,\quad m_2/a_1\le1/4 .
+\]
+This is possible since $\bar\nu$ is a probability on positive finite activities. At every good $x$,
+\[
+ \int_{\{a<a_0\}}a\Gamma_x\le a_0\ell(x)\le1/4,\qquad
+ \int_{\{a>a_1\}}a\Gamma_x\le m_2/a_1\le1/4 .
+\]
+Thus the area-weighted probability of a moderate mark with $a\in[a_0,a_1]$ is at least $1/2$. Initial station discrepancy outside moderate marks is at most $\varepsilon/16$. It follows that each initial difference has at least $3\varepsilon/8$ mass consisting of moderate station levels or routes ending at good destinations. We refer to these as good initial states; the choice depends on $\varepsilon$ but not on $t$.
+
+For a moderate station level, the downward hazard is at least $d_0=a_0\lambda_{\min}>0$ and the total jump hazard is at most $D_0=a_1(A_{\max}+\lambda_{\max})$. Thus the probability of a next downward jump within one time unit is at least $d_0e^{-D_0}$. Insisting on the at most $C$ downward jumps needed to exit the lower station boundary yields a fresh route within $C$ units with probability at least
+\[
+ p_0=(\min(1,d_0e^{-D_0}))^C>0 .
+\]
+The new destination is sampled from $g$. Any currently active route with a good destination completes within one unit with probability at least $p_1=1-e^{-1/\bar\tau}>0$. At completion the chosen mark is moderate with probability at least $1/2$; conditional on that mark, the discrepancy either reroutes immediately or enters a station level from which the preceding lower bound applies. Thus from either type of good initial state there is a fresh route by time $T_0=C+1$ with probability at least
+\[
+ p_2=\min(p_0,p_1p_0/2)>0 .
+\]
+The bounds hold at any starting time for either ordered pair.
+
+Now require the fresh route to draw destination $z\in A$, with density $g(z)\,dz$, and complete within one further time unit, probability at least $p_1$ regardless of its origin. At $z$ select a moderate mark and start another fresh route from $z$, either by immediate rerouting or through the indicated downward station sequence, within $C$ units with probability at least $p_0/2$. Require its destination to lie in $B$, with density $g(y)\,dy$. Both fresh routes have thus been generated by the fixed horizon $h=T_0+1+C=2C+2$. The last route survives until $h$ with probability at least $e^{-h/\tau_{\min}}$. All these are finite-jump path events, and each of the stated conditional lower bounds is uniform over the allowed previous events and times.
+
+From any good initial state this gives a lower measure on routes at time $h$ of
+\[
+ p_2p_1(p_0/2)e^{-h/\tau_{\min}}\,
+    \mathbf 1_A(z)g(z)\,\mathbf 1_B(y)g(y)\,dz\,dy .
+\]
+The constants and destination regions are the same for both ordered discrepancies in \eqref{contraction}. Since each has at least $3\varepsilon/8$ good initial mass, their route submeasures both dominate the last display multiplied by $3\varepsilon/8$. Their overlap is therefore bounded below by
+\[
+ c_\varepsilon=
+   (3\varepsilon/8)p_2p_1(p_0/2)e^{-h/\tau_{\min}}
+      \left(\int_A g\right)\left(\int_B g\right)>0.
+\]
+Thus whenever $t\ge1$ and $D_t\ge\varepsilon$, \eqref{contraction} yields $D_{t+h}\le D_t-2c_\varepsilon$. A nonnegative nonincreasing $D_t$ cannot have a positive limit, since choosing $\varepsilon$ below that limit and iterating this estimate at successive times spaced by $h$ would eventually make it negative. We obtain \eqref{Dlimit}. This argument does not discard a fixed fraction of the discrepancy at small activities: it discards only a uniformly small absolute mass for a given target $\varepsilon$.
+
+\section{Convergence of fluxes and trip ages}
+For $t\ge1$, Lemma \ref{bound} bounds $b_t/\tau$ and $b^*/\tau$ uniformly. Consequently $\|\alpha_t-\alpha^*\|_1\le\iint |b_t-b^*|/\tau$ tends to zero: the part where $\tau\ge\eta$ is bounded by $\eta^{-1}\|b_t-b^*\|_1$, and the part where $\tau<\eta$ by a constant times the Lebesgue measure of $\{\tau<\eta\}$, which tends to zero as $\eta\downarrow0$. Recovering the station probabilities by consecutive tail differences gives their integrated $L^1$ distance at most twice the tail distance, hence convergence in total variation.
+
+By \eqref{flux},
+\[
+ \|\theta_t-\theta^*\|_1
+ \le (\lambda_{\max}+\sup_v\|\alpha_v\|_\infty)
+         \int_\Y a\sum_k|U_k(t)-U_k^*|\,d\bar\nu
+       +\|\alpha_t-\alpha^*\|_1 .
+\]
+The weighted tail integral tends to zero by splitting at $a=R$: on $a\le R$ use \eqref{Dlimit}, and on $a>R$ use $C\int_{a>R}a\,d\bar\nu\to0$, by \eqref{geom}. This establishes flux convergence.
+
+With the source's initial trips taken of age zero, their surviving mass at time $t$ is at most $s e^{-t/\bar\tau}$. The subsequent trips of elapsed age $u$ have density, in origin, destination and age,
+\[
+ \mathbf 1_{\{0\le u\le t\}}\theta_{t-u}(z)g(y)e^{-u/\tau(z,y)}\,dz\,dy\,du.
+\]
+The difference from the infinite-past equilibrium measure has total-variation norm bounded by the decaying initial survival, the exponentially small stationary age tail beyond $t$, and
+\[
+ \int_0^t \|\theta_{t-u}-\theta^*\|_1e^{-u/\bar\tau}\,du .
+\]
+The last term goes to zero by flux convergence, the uniform flux bound, and dominated convergence. Projection onto origin and age gives precisely the stationary counterpart of the source age measure. This completes Theorem \ref{main}.
+
+\section*{Scope and provenance}
+The source's global-attraction question is addressed here for strictly positive continuous demand and destination densities, its geometric area identity and second-moment assumption, bounded capacities, and the stated class of initial conditions. We make no uniform exponential rate claim for arbitrary Voronoi marks, nor a claim about finite-network path mixing. The original mean-field equations and equilibrium formulas are prior results. This manuscript was developed with substantial OpenAI AI assistance and is subject to independent review.
+
+\begin{thebibliography}{99}
+\bibitem{moh} H. Mohamed, \emph{A mean-field limit for bike-sharing on a Poisson--Voronoi tessellation}, \href{https://arxiv.org/abs/2612.42917v1}{arXiv:2612.42917v1}, 26 December 2026.
+\bibitem{fgm} C. Fricker, N. Gast and H. Mohamed, \emph{Mean field analysis for inhomogeneous bike sharing systems}, DMTCS Proc. AQ (2012), 365--376, \href{https://doi.org/10.46298/dmtcs.3006}{doi:10.46298/dmtcs.3006}.
+\bibitem{fg} C. Fricker and N. Gast, \emph{Incentives and redistribution in homogeneous bike-sharing systems with stations of finite capacity}, EURO J. Transp. Logist. \textbf{5} (2016), 261--291.
+\bibitem{stationary} B. Stone, \emph{Stationary convergence for Poisson--Voronoi bike-sharing with distance-dependent trips}, independent research manuscript, 29 December 2026, \href{https://github.com/blakestone-x/math/tree/bc3b1292f20f874cb8f49c0a8c8c546f0a89bef5/Probability/Mohamed-Spatial-Bike-Sharing-Stationary-Geometry-Aged-Transit-Convergence-20261229}{immutable manuscript and audits}.
+\end{thebibliography}
+\end{document}
