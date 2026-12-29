@@ -1,0 +1,141 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{An exact ray characterization of multiflow truncation numbers and the two-versus-three middle-layer threshold}
+\author{Blake Stone\\\small AI-assisted independent research}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We characterize the directed multiflow truncation number introduced by Onaga and Kakusho and studied by Debgupta, Skutella and Warode: it is exactly the largest edge-coordinate of a primitive extreme ray of any nonnegative shortest-path selection cone, with the convention that the bound is at least one. The lower-bound direction explicitly constructs strictly positive integral capacities and demands exposing a prescribed primitive ray. As an application, the exponential integer shortest-path preserver obstruction of Wang and Wein transfers to exponential multiflow truncation on simple three-layer acyclic supply graphs with three middle vertices and linearly many demand arcs. In contrast, every three-layer supply topology with at most two middle vertices has truncation number one, allowing arbitrary demands and parallel arcs. This gives a sharp middle-layer threshold for possible superpolynomial truncation.
+\end{abstract}
+
+\section{Definitions and results}
+A multiflow topology $(G,H)$ comprises a directed supply multigraph $G=(V,E)$ and directed demand arcs $(s_i,t_i)$ indexed by $i=1,\ldots,k$ on $V$. All paths are simple directed paths; supply and demand loops can be discarded. Put $m=|E|$. Capacities $u_e$ and demands $d_i$ are nonnegative real numbers. The full length feasibility criterion (the classical Japanese theorem) is that all integral nonnegative edge lengths $\ell$ satisfy
+\begin{equation}\label{eq:criterion}
+ u\cdot\ell\ge\sum_i d_i \operatorname{dist}_{\ell}(s_i,t_i).
+\end{equation}
+The necessity follows from summing the path lengths of any feasible flow; the converse is the classical linear programming dual criterion (see \cite[Section 2 and Appendix F]{DSW}, \cite{OK}). The least positive integer $M$ such that testing $0\le\ell_e\le M$ in \eqref{eq:criterion} guarantees feasibility for every weighting is the truncation number $J(G,H)$, as in \cite[Appendix F]{DSW}. Their final question on p.~31 asks whether this can be superpolynomial in topology size. A separate explicit bidirected $2$-tree construction answers that question directly \cite{companion}. Here we give a general characterization and an acyclic strengthening.
+
+For now assume every demand pair reachable. For each choice $\mathcal P=(P_i)$ of one simple path per demand pair, define the pointed rational polyhedral cone
+\[
+ K_{\mathcal P}=\{\ell\in\mathbb R^E_{\ge0}:
+ \ell(P_i)\le\ell(P)\text{ for all paths }P\text{ of commodity }i,\ i=1,\ldots,k\}.
+\]
+Here $\ell(P)$ sums edge lengths along $P$. Every nonzero extreme ray has a unique primitive nonnegative integer generator $\xi$ (common divisor of its coordinates one). Let $R(G,H)$ be the maximum of $\|\xi\|_\infty$ over primitive generators of all these finitely many path-selection cones, or zero when no nonzero rays exist.
+
+\begin{theorem}\label{thm:exact}
+For every topology with reachable demand pairs,
+\[
+ J(G,H)=\max\{1,R(G,H)\}.
+\]
+Moreover, for any primitive ray of height $T=\|\xi\|_\infty>1$ there is a strictly positive integral weighting whose least maximum edge length in a violated test is exactly $T$. Such a weighting is constructible from at most $k+m-1$ designated paths and the zero coordinates of $\xi$, given the ray and its active constraints.
+\end{theorem}
+
+An unreachable pair with positive demand is detected even by the zero length test, and an unreachable pair with zero demand may be omitted as in the source. Thus the theorem characterizes general $J$ by restricting $H$ to its reachable pairs.
+
+\begin{theorem}\label{thm:phase}
+Suppose the supply graph has vertex layers $V_1,V_2,V_3$ and arcs only from $V_1$ to $V_2$ or $V_2$ to $V_3$.
+\begin{enumerate}
+\item If $|V_2|\le2$, then $J(G,H)=1$ for every demand graph, even with parallel supply arcs and missing connectors.
+\item There exist simple such acyclic supply graphs with $n$ vertices, $|V_2|=3$, at most $3n$ supply arcs and at most $3n$ demand arcs, for which $J(G,H)\ge2^{\Omega(n)}$. Their underlying supply graphs have treewidth at most three.
+\end{enumerate}
+\end{theorem}
+The second part uses the exponential integer shortest-path-preserver lower bound of Wang and Wein \cite[Theorem 1.5]{WW}; their lower bound is not new here. The first part addresses the corresponding two-middle-vertex boundary for \emph{multiflow length inequalities}, not for positive integer shortest-path-preserver weights.
+
+\section{Proof of Theorem \ref{thm:exact}}
+
+\paragraph{Upper bound.}
+If a weighting is infeasible, let $\ell$ be an integral violating length vector and choose one shortest path $P_i$ for each commodity. Then $\ell\in K_{\mathcal P}$ and the distances are linear functions, namely $\operatorname{dist}_\ell(s_i,t_i)=\ell(P_i)$, on this cone. Express $\ell$ as a nonnegative combination of primitive generators of the cone. The strict inequality
+\[
+ u\cdot\ell-\sum_i d_i\ell(P_i)<0
+\]
+is linear, so at least one generator gives a strict violation. Its maximum length is at most $R(G,H)$. The zero length vector already suffices for an unreachable positive-demand pair; if all unreachable demands are zero, those pairs may be discarded. Empty-arc or empty-demand cases follow with the convention $J\ge1$.
+
+\paragraph{Active constraints.}
+Fix a primitive extreme ray $\xi$ of $K_{\mathcal P}$ and write $T=\|\xi\|_\infty>1$. The rows of the defining inequalities active at $\xi$ are zero-coordinate constraints $\ell_e=0$, for $\xi_e=0$, and path-comparison equations $\ell(P)=\ell(P_i)$ for paths $P$ shortest at $\xi$. Their common nullspace is precisely $\mathbb R\xi$. Indeed $\xi$ is in that nullspace. If a second direction $v$ lay in it, then both $\xi+\epsilon v$ and $\xi-\epsilon v$ would belong to the cone for sufficiently small positive $\epsilon$, since every inactive inequality has strictly positive slack and the system is finite. This would contradict extremality. Therefore these rows have rank $m-1$, even if the cone is lower-dimensional.
+
+Choose $m-1$ linearly independent active rows. For each commodity designate its base path $P_i$ and those comparison paths used in the selected rows (remove duplicate paths within a commodity). There are at most $k+m-1$ designated paths in total, and all are shortest at $\xi$. Let $Z=\{e:\xi_e=0\}$. The conditions that all designated paths remain shortest and that $\ell_e=0$ for every $e\in Z$ characterize the ray among nonnegative length vectors: the first places $\ell$ in the original cone, and together the conditions make every selected active row an equality. Their nullspace is one-dimensional as shown above.
+
+Each arc $e$ with $\xi_e>0$ occurs in some designated path. Otherwise the coordinate unit vector for $e$ would lie in the common nullspace of the selected rows: no selected zero-coordinate row is at $e$, nor would any selected comparison row contain it. This would make $\xi$ supported on a single coordinate, with primitive height one, contrary to $T>1$.
+
+\paragraph{Integral exposure of the ray.}
+Give each designated path flow $T$, and let the demand $d_i$ be $T$ times the number of paths designated for commodity $i$. Write $C_e$ for their total arc load, plus an extra $T$ on arcs $e\in Z$. Every $C_e\ge T$: a positive coordinate uses at least one designated path, and a zero coordinate receives the extra capacity. All demands are strictly positive integers.
+
+For every integral nonnegative length vector, the baseline difference in \eqref{eq:criterion} is
+\begin{equation}\label{eq:slack}
+ C\cdot\ell-\sum_i d_i\operatorname{dist}_\ell(s_i,t_i)
+ =T\sum_i\sum_{P\text{ designated for }i}
+ \bigl(\ell(P)-\operatorname{dist}_\ell(s_i,t_i)\bigr)
+ +T\sum_{e\in Z}\ell_e.
+\end{equation}
+Each term is a nonnegative multiple of $T$. Its vanishing is precisely the shortest-path and zero-coordinate condition exposing the ray. An integer point on that ray is an integer nonnegative multiple of its primitive generator: a Bezout combination of the coordinates of $\xi$ equals one. Hence a nonzero integral vector with max coordinate less than $T$ has baseline difference at least $T$.
+
+Choose any arc $e_0$ with $\xi_{e_0}>0$, and reduce its baseline capacity by one, leaving every other capacity unchanged. Positivity is maintained since $T\ge2$. For all nonzero integral lengths in $[0,T-1]^E$ the new difference is at least $T-\ell_{e_0}\ge1$; for the zero vector it is zero. But at $\xi$ the baseline difference is zero and the new one is $-\xi_{e_0}<0$. Therefore the actual weighting is infeasible, with first violating height exactly $T$. Taking the largest such ray gives the lower bound in Theorem \ref{thm:exact}, and if all heights are at most one the lower bound is automatic. Demand and capacity magnitudes in this construction are at most $T(k+m)$ plus $T$; these bounds concern a given primitive ray, not the efficiency of finding it.
+
+\section{Exponential truncation with three middle vertices}
+
+Let $(G,w)$ be a member of the family in Wang and Wein \cite[Theorem 1.5]{WW}. These are positively weighted simple three-layer directed acyclic graphs with $n$ vertices, three middle vertices, and arcs only between successive layers. Their theorem implies that every positive integer shortest-path preserver has maximum edge weight $2^{\Omega(n)}$. Precisely, their Definition 1.2 requires every shortest path in the reweighted graph to be a shortest path in the original graph (ties may be reduced), and their gap-one condition in Definition 1.4 is automatic for integer weights.
+
+Initially let the demand set contain all distinct reachable ordered pairs. Choose one $w$-shortest path $P_i$ per pair and consider $K_{\mathcal P}$. As $w$ belongs to this cone, conic Caratheodory gives a representation
+\[
+ w=\sum_{j=1}^s\alpha_j\xi_j,\qquad
+ \alpha_j>0,\quad s\le m,
+\]
+with primitive extreme generators $\xi_j$. Define the integral length vector $h=\sum_j\xi_j$. All its coordinates are positive, since $w$ is positive and the generators are nonnegative. Further, if a path $P$ of a pair was not originally shortest, then
+\[
+ 0<w(P)-w(P_i)=\sum_j\alpha_j(\xi_j(P)-\xi_j(P_i)).
+\]
+Every summand difference is nonnegative; at least one is strictly positive, so $h(P)>h(P_i)$. All selected $P_i$ remain shortest under $h$. Thus $h$ is a positive integer shortest-path preserver in the exact sense of Wang and Wein, even if original ties existed. Their theorem forces $\|h\|_\infty\ge2^{\Omega(n)}$. At least one primitive generator $\xi$ in the sum has
+\[
+ \|\xi\|_\infty\ge \frac{\|h\|_\infty}{m}\ge2^{\Omega(n)},
+\]
+because every arc joins one of the three middle vertices to an outer vertex, giving $m\le3n$.
+
+We can discard nearly all demand pairs while keeping this extreme ray. Select $m-1$ linearly independent active rows at $\xi$ as in the proof of Theorem \ref{thm:exact}. Retain only the demand pairs occurring in selected comparison rows. There are at most $m-1$ such pairs, all reachable; retain their corresponding base paths $P_i$. The new selection cone contains $\xi$, all selected rows are still defining inequalities and active there, and their equality intersection has dimension one. As before this ensures $\xi$ still spans an extreme ray in the enlarged cone. Apply Theorem \ref{thm:exact} to this sparse demand graph. Thus $J\ge2^{\Omega(n)}$ with linearly many supply and demand arcs. The underlying supply graph has a tree decomposition consisting of bags of the three middle vertices together with any one outer vertex, of width at most three. This proves part 2 of Theorem \ref{thm:phase}.
+
+\section{Binary sufficiency with at most two middle vertices}
+
+We prove a stronger intermediate statement: every path-selection cone of such a topology is generated by its binary length vectors. This is useful independently of the primitive-ray characterization, since any violated length inequality in the cone is linear there and must then have a violating binary summand.
+
+\paragraph{Parallel arcs.} Given an arbitrary $\ell$ in a path-selection cone, for each parallel bundle subtract its minimum length from all its arcs to measure excess over the minimum. Every arc used by a selected shortest path attains the minimum in its bundle: replacing an arc by a shorter parallel copy would yield a shorter path. Thus any positive excess is on an arc unused by every selected path. Its excess length times the corresponding binary coordinate unit vector lies in the cone: selected paths all have zero length under that vector. After separating excesses, the remaining vector, assigning the minimum length to every copy in each bundle, also lies in the cone. Any alternative route at these bundle-minimum lengths can be realized in the original graph by selecting minimum-length parallel copies. Collapse each bundle into a single arc with this length. A decomposition on the collapsed simple graph lifts by assigning identical binary values to all parallel copies of a given arc, maintaining shortest paths. It suffices therefore to prove binary generation in the simple case.
+
+If the middle layer has at most one vertex, every reachable pair has a unique path in the simple graph; binary unit vectors suffice. Now let the middle vertices be $z_1,z_2$, and call a source $s\in V_1$ double if it has arcs to both, and a sink $t\in V_3$ double if it has incoming arcs from both. The only pairs with competing routes are double-source/double-sink pairs with both two-edge routes. All other reachable pairs have a unique path.
+
+At each double source subtract from its two outgoing lengths their common minimum, separating that common minimum times the binary vector supported on the two arcs. At each double sink similarly subtract the common minimum of its two incoming lengths. Each such binary paired shift lies in the cone: every two-route comparison involves either both shifted alternatives equally or neither. All arcs of single-channel sources and sinks can be separated as unit vectors; these never occur in a comparison between two distinct routes. The residual remains in the cone and has at least one zero in each double connector pair, with all other arcs zero.
+
+\paragraph{Signed order comparisons.}
+For the residual write
+\[
+ X_s=\ell(s,z_1)-\ell(s,z_2),\qquad
+ Y_t=\ell(z_2,t)-\ell(z_1,t).
+\]
+For a selected route via $z_1$ the corresponding comparison is exactly $X_s\le Y_t$; via $z_2$ it is $X_s\ge Y_t$. If repeated demand pairs choose both routes, both conditions hold. The comparison-order viewpoint already underlies Wang and Wein's two-middle-vertex positive integer preserver result \cite[Section 5, Lemma 5.1 and Theorem 1.7]{WW}. Here we need exact binary generation preserving all selected weak inequalities, including ties.
+
+Let $v$ denote the finite collection of signed coordinates $X_s,Y_t$. Take its distinct positive values $0=a_0<a_1<\cdots<a_p$, and the distinct magnitudes of negative values $0=b_0<b_1<\cdots<b_q$. Coordinatewise,
+\begin{equation}\label{eq:threshold}
+ v=\sum_{j=1}^p(a_j-a_{j-1})\,\mathbf1_{v\ge a_j}
+  +\sum_{j=1}^q(b_j-b_{j-1})\,(-\mathbf1_{v\le-b_j}).
+\end{equation}
+Each threshold map is nondecreasing, so each signed vector in this sum satisfies every required weak comparison and equality. To lift a signed coordinate, use $(X_s)_+,(-X_s)_+$ as the source's two lengths (ordered by $z_1,z_2$), and $(-Y_t)_+,(Y_t)_+$ as the sink's two lengths (incoming from $z_1,z_2$). This reconstructs the original residual, because one length in each connector pair was zero.
+
+Every threshold vector in \eqref{eq:threshold} lifts to a binary length vector in the cone. At any fixed coordinate only thresholds of its own sign contribute; therefore the lifted combination is exactly the original residual, without any nonlinear cross-sign cancellation. Reattaching the paired shifts, single-channel units, and parallel excess gives the required decomposition of the original $\ell$.
+
+If a weighting were infeasible but satisfied every binary length inequality, choose a violating integer witness and shortest paths as in Section 2. The decomposition gives a nonnegative combination of binary vectors all retaining those selected paths. The length inequality is linear on that cone, so at least one of these binary vectors would violate it, a contradiction. This proves part 1 of Theorem \ref{thm:phase}.
+
+\section{Scope and attribution}
+
+The ray characterization uses the classical polyhedral viewpoint of the length feasibility theorem, not a new extreme-ray generation technique. Its additional content is the reverse direction: every primitive extreme-ray height is actually needed for some integral multiflow weighting. The three-layer exponential obstruction is a direct transfer of the independent Wang--Wein shortest-path-preserver construction, with sparsification of its demand pairs. It answers the source's qualitative truncation question also on shallow acyclic topologies; we make no fixed-commodity lower-bound claim. The two-middle-vertex argument uses the comparison-order perspective of \cite[Section 5]{WW} and an elementary signed threshold decomposition to handle all weak ties and arbitrary demands. The distinct-terminal parallel-channel theorem of \cite[Appendix A.2, Lemma 9]{DSW} is already stronger for its own restricted demand family, even with more than two channels. Our statement covers repeated demand endpoints and missing or parallel connectors, but only up to two middle vertices.
+
+This manuscript was developed with substantial AI assistance and independently reconstructed and adversarially reviewed internally. Historical priority remains provisional; no complete formal verification or external peer review is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{DSW} S. Debgupta, M. Skutella and P. Warode, \emph{Cut Conditions, Integrality, and Obstructions for Directed Multiflows}, arXiv:2611.12330v1 (2026), \url{https://arxiv.org/abs/2611.12330}.
+\bibitem{OK} K. Onaga and O. Kakusho, On feasibility conditions of multicommodity flows in networks, \emph{IEEE Transactions on Circuit Theory} \textbf{18} (1971), 425--429.
+\bibitem{WW} M. Y. Wang and N. Wein, \emph{Exponential Lower Bounds for Integer-Weighted Shortest-Paths Preservers of DAGs}, arXiv:2609.12211v1 (2026), \url{https://arxiv.org/abs/2609.12211}.
+\bibitem{companion} B. Stone, \emph{Exponential truncation numbers for directed multiflows on bidirected $2$-trees}, AI-assisted companion manuscript, December 29, 2026.
+\end{thebibliography}
+\end{document}

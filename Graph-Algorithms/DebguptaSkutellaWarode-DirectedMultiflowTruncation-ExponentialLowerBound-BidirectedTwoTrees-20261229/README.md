@@ -8,3 +8,6 @@ AI-assisted independent research; internal hard audits passed, external review a
 
 
 [Actual Lean directed truncation algebraic core](lean/README.md): 22 declarations, independent module/importer44 reports; global shortest-path gluing and J inference remain prose.
+
+
+[Exact primitive-ray chamber characterization and sharp middle two/three phase](ExactChamberRaysAndLayerWidth/README.md): general exact J, binary sufficiency with two middle vertices, exponential bound on 3-layer DAG from Wang–Wein integer preserver prior.
