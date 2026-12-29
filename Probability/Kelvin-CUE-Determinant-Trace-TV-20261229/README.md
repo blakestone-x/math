@@ -12,3 +12,6 @@ Thus the determinant is concealed in total variation for k=o(N^(4/5)), without e
 - PDF rendered from the manuscript using ReportLab/Matplotlib; standalone LaTeX not compiled in the available environment. SHA-256 408bdeb9d9e62e360a6c8a3e9ac0be47ebc38e11e7f3b7e9fa3840c3ce1fcb53.
 
 Internally independently audited, not externally accepted or settled priority.
+
+
+**Reviewed extension:** [Eight-ninths harmonic correction companion](Eight-Ninths-Harmonic-Correction/README.md), extending the no-erasure trace range to k=o(N^(8/9)); full o(N) remains open.
