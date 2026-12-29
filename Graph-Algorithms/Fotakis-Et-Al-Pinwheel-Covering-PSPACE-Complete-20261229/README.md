@@ -15,3 +15,6 @@ No unary or compact-multiplicity claim, no finite-k-visits classification, and n
 
 
 **Near-threshold strengthening:** [PSPACE-complete on explicit rational density bands arbitrarily close below the sharp sufficient density](../Pinwheel-Covering-PSPACE-Near-Universal-Density-20261229/README.md).
+
+
+[Actual finite reverse-slack Lean theorems and fresh kernel replay](Lean-Actual-Finite-Reverse-Slack/README.md) (not full complexity theorem formalization).
