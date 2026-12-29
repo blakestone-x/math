@@ -245,6 +245,9 @@
 
 **[High-success QRAC: actual finite matrix counterexample in Lean](Quantum-Information/Lin-deWolf-QRAC-AllHighSuccessProbabilities-20261229/Lean-Actual-Compressed-HighP/README.md)** · 98 declarations/196 reports; exact density/POVM semantics, tensor slicing, flagged mixture, parity and compressed all-p obstruction conditional on precise prior theorem. Root fresh replay; prior construction and stronger linear compression prose. [Lean theorem](Quantum-Information/Lin-deWolf-QRAC-AllHighSuccessProbabilities-20261229/Lean-Actual-Compressed-HighP/HighP.lean).
 
+
+**[Gromov–Hausdorff centres: exact tagged max-product and finite transition ladders](Geometry/Zagidulin-GHBallCentres-ExactTaggedProducts-20261229/README.md)** · Arbitrary bounded factors with rigid well-separated tags, independent centres at all radii; equilateral weaker separation and arbitrary finite transition thresholds. Two cold audits, source single-block prior credited; no general or optimal separation claim. [Paper](Geometry/Zagidulin-GHBallCentres-ExactTaggedProducts-20261229/manuscript.pdf).
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
