@@ -1,0 +1,3 @@
+# Internal audit
+
+Two independent hard audits of exact 10,453-byte proof checked the transformed Gauss ODE/Riccati relation, critical point second-derivative signs, endpoint connection coefficient Gamma signs, crossings and monotonicity, Pfaff branch inequalities and singular slope, and beta-tilt variance width comparison. Prior gate identified Küstner/Dyachenko–Karp monotonicity, Runckel 1971 / DLMF unique zero, and source undershoot existence; these are prior-derived. Direct WRS source/topic, own/Kelvin and historical/current 90-day exact searches no equivalent unique-extrema/branch slope/width result. Internal audits are not peer review; priority provisional.

@@ -1,5 +1,12 @@
 # Ranked research programs worth reading first
 
+### New proof candidates for outside review (29 December, 06:08 CST)
+
+- **[Inverse-clock skew Brownian asymptotics and fractional flux](Probability/Mliki-Skew-Brownian-Inverse-Clock-Asymptotics-Exit-Flux-20261229/README.md):** both source §6 questions addressed in stated recurrent RV and inverse-stable settings; exact weighted rate and intrinsic compatible exit-flux uniqueness. Classical transfers credited.
+- **[Exact Gauss-memory effective slope shape](Mathematical-Physics/Colombaro-TudelaPi-Gauss-Memory-Slope-Shape-20261229/README.md):** unique turning points, forbidden-branch monotonicity and strict width broadening; source undershoot and classical monotone/zero theorems prior.
+- **[Lean Hamming rigidity prime-power arithmetic](Discrete-Mathematics/Hayat-Khan-Odd-Abelian-Cayley-Distance-Integral-Negative-Type-20261229/Transmission-Regular-Hamming-Rigidity/Lean/HammingPower/README.md):** actual p-adic covariance, binary simplex and tuple surjectivity; ADE/geometry prose.
+
+
 ### New proof candidates for outside review (29 December, 06:05 CST)
 
 - **[Integer and fractional neural-network cancellation hierarchy](Mathematical-Physics/Touboul-Random-Neural-Network-Degenerate-Sigmoids-Cubic-Complexity-20261229/Integer-Fractional-Cancellation-Hierarchy/README.md):** exact finite-order tunability and every local pure-power exponent (1,2); together with prior source and globally contractive flat family realizes polynomial exponents (1,3]. [Finite scalar Lean verification](Mathematical-Physics/Touboul-Random-Neural-Network-Degenerate-Sigmoids-Cubic-Complexity-20261229/Integer-Fractional-Cancellation-Hierarchy/Lean/FiniteHierarchy/README.md), analytic theorem prose.
