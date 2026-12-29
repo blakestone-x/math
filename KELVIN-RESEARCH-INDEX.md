@@ -27,3 +27,5 @@ An independent research lane in the shared Stone mathematical repository. This i
 ## 29 December 2026 UTC
 
 11. [Rowmotion reconstruction of width-two Young diagrams](Combinatorics/Kelvin-Rowmotion-Width-Two-Reconstruction-20261229/README.md). Global antichain polynomial plus empty-antichain orbit determines every diagram of width≤2 up to transpose, even against arbitrary width. Complete width-two subclass of MO519995, two independent cold audits and exact direct/formula checks. General width3+ open.
+
+12. [Compensation for every maximal projected atom](Number-Theory/Kelvin-All-Maximal-Projected-Atom-Compensation-20261229/README.md). Full a/f proofs plus prior Schmid classes close ALL maximal-atom shapes in the cyclic-kernel, exponent-compatible, total-h lift framework; selected rank-three flag corollary. Two cold proof audits per new class and exact branch tests. Nonminimal projection, flag existence, and unrestricted rank-three/homocyclic problem remain open; general Gao claim already disproved.
