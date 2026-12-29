@@ -18,3 +18,7 @@ Compile twice with pdfLaTeX. Source SHA-256 ea13eaa19dbd9c639e7ca466af12a4f2f586
 ## Companion theorem
 
 [Proof and audit](General-Grid-Digits/README.md). Companion unique finite-defect theorem for nonconsecutive grid-zero digits in every fixed dimension under bounded scalar bases, full-lattice differences and grid-zero mask conditions.
+
+## General integer-matrix extension
+
+[Proof and audit](General-Bounded-Integer-Matrix-Bases/README.md). Unique finite completion for bounded matrix grid-zero laws without a priori coding or full-lattice differences; conditional finite-defect scope and stationary integral-Fourier-zero corollary.
