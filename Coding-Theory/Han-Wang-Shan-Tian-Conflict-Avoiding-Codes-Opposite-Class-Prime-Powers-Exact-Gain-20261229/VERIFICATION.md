@@ -1,0 +1,7 @@
+# Audit and priority — 29 December 2026
+
+Two independent cold hard reviews checked actual source Lemmas5/7, Cor15 reduction, Lem14/18 arithmetic, Lem21 scaling, Lem29 positive prime witness, parity masks from repeated coordinate minima, all L-mask elimination and equivalent XOR-subadditive norm, fixed order-three orbit accounting, upper gain and exact mixed-axis parity, kernel of H_j→H_1 under non-Wieferich powers, pure-stratum disjoint prime witnesses and residual matching. No gap found. The alternate norm mechanism also independently reconstructed during development. Scope two distinct opposite-class retained primes, ω∈{1,3}, repeated retained primes non-Wieferich, all exponents. Not general arbitrary odd-orbit contributions.
+
+Fu–Lo–Shum 2014 Theorem8 exact prior for single-prime formula and prime-power witness lift, including ω3; source Han–Wang–Shan–Tian arXiv:2612.44436v1 lower-orbit results and arithmetic are prior. Lin–Mishima–Satoh–Jimbo FFA26 (2014) adjacent explicit tight series, full text inaccessible; no universal first claim. Current exact source WRS/own zero before own five-orbit work, indexed 90-day and historical focused gate found no equivalent mixed arbitrary exponent result. Priority provisional. No full Lean or external review claim. Four pages visually inspected, last two passes clean. SHA-256:
+153da94e5e2ee24169bdc9c88c25b63b28b6cefa3ca4dcb2cb04627c95ad7a3f  manuscript.tex
+7f50b331570f001537b51a6f809710f07548e7bb43c04edc48e4dd40bb28c512  manuscript.pdf

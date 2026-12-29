@@ -6,6 +6,18 @@
 
 **Priority correction (29 December):** [Allagan deficit-two asymptotics](Combinatorics/Allagan-Deficit-Two-Choice-Thresholds-0337-0344/README.md) are an independent certificate-based rediscovery of Yoon-Jong Lee's December 4–5 result; the eventual and exact finite threshold theorems remain distinct from that earlier work. The unrestricted sharp-adjunction conjecture was already refuted by [ElonSG/trureturing, PR #38249](https://github.com/the-omega-institute/trureturing/pull/38249) on December 2. Corrected PDFs, LaTeX and attribution are in the packet. No new claim on either earlier result.
 
+### 11:14 CST — complete algorithmic answers and end-to-end formalization
+
+| Priority | Result | Scope and evidence |
+|---:|---|---|
+| 1 | [Deterministic insertion covering sequence addressing](Coding-Theory/Pham-Ta-Vu-Insertion-Covering-Sequences-Deterministic-Polynomial-Addressing-20261229/README.md) | Answers full algorithmic finding/reading question over all q≥2 for fixed radius R, optimal order with polynomial random access. Single VT class and exact rank DP; Lenz et al patched recursion and source transfer prior. |
+| 2 | [Uniform Thiele greedy exactness complexity dichotomy](Social-Choice/Yang-Uniform-Well-Covered-Thiele-Elections-Exact-CoNP-Dichotomy-20261229/README.md) | Every fixed nonconstant normalized nonnegative rational rule coNP-complete, unique greedy, single possible failing size and tight ballot length; constant weights trivial. Fixed-size source dichotomy prior. |
+| 3 | [End-to-end Lean shifted binomial nonvanishing](Number-Theory/Li-Yuan-Zhang-Shifted-Binomial-Rays-Unit-Coefficients-No-Vanishing-20261229/lean/README.md) | Actual Nat.choose nonzero modulo prime for arbitrary shifts and arbitrarily large proper indices in coefficient-unit regime. 35 local declarations, 70 standard-only axiom reports. Full every-residue recurrence still prose-audited. |
+| 4 | [Exact five-odd-orbit conflict-avoiding codes](Coding-Theory/Han-Wang-Shan-Tian-Conflict-Avoiding-Codes-Five-Odd-Doubling-Orbits-20261229/README.md) and [all-power opposite-class exact mixed gains](Coding-Theory/Han-Wang-Shan-Tian-Conflict-Avoiding-Codes-Opposite-Class-Prime-Powers-Exact-Gain-20261229/README.md) | Complete all length five-orbit classification, and general two opposite-class retained primes with contributions 1/3, non-Wieferich when repeated. Prime powers/lifts prior Fu–Lo–Shum; composite obstruction distinct. |
+| 5 | [Percolation all inverse moments and multiscale lower tails](Probability/Guo-Li-Zeng-Percolation-Chemical-Distance-All-Inverse-Moments-Multiscale-Product-20261229/README.md) | Arbitrary radii, vertex-transitive graph metric, inverse estimates and conditional stretched tail under weak scaling; stronger specialized high-dimensional tails prior. No one-arm exponent claim. |
+
+All mathematical results internally independently audited; priority provisional and scope matters. Formal claim does not extend beyond the propositions explicitly compiled.
+
 ### 11:02 CST — major new analytic and quantum results
 
 | Priority | Result | Scope and evidence |
