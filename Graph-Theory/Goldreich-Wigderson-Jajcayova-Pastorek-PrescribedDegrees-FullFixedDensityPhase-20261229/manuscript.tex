@@ -1,0 +1,314 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\depth}{d_{\mathrm{asym}}}
+\title{Robust self-ordering with prescribed bounded degrees\\and the complete sparse asymmetric-depth phase diagram}
+\author{Blake Stone}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the robust self-ordering theorem for random regular graphs to arbitrary prescribed bounded degree sequences with minimum degree at least three. More precisely, with probability tending to one, every vertex permutation changes a positive fraction of its support in unordered edges, uniformly over these sequences. If there are only finitely many degree-two exceptions, we still prove that permutations changing a bounded number of edges have bounded support. We apply these results to the asymmetric-depth problem of Jajcayov\'a and Pastorek, obtaining the exact asymptotic maximum for every fixed average-degree cap $a=2c>0$ and every fixed edge-budget deficit $\beta\geq0$, including odd degrees, cubic graphs, and all parity and divisibility boundaries. This gives the full asymptotic answer to the source's sparse attainment question.
+\end{abstract}
+
+\section{Main statements}
+For a finite simple graph $G=(V,E)$ and a vertex permutation $\pi$, let $\pi(E)$ be the image of its set of unordered edges. A graph is $\gamma$-robustly self-ordered if for every $\pi$,
+\[
+ |E\triangle\pi(E)|\geq\gamma|\operatorname{supp}\pi|,
+ \qquad \operatorname{supp}\pi=\{v:\pi(v)\ne v\}.
+\]
+Goldreich and Wigderson~\cite{GW} introduced and studied this property, proving it with high probability for random regular graphs of sufficiently large fixed even degree. A related recent result~\cite{Reg} removes that regular-degree restriction. For prescribed degree sequences, Brick, Gao and Southwell~\cite{BGS} study the threshold for ordinary asymmetry; ordinary asymmetry does not provide a quantitative control on near-isomorphisms.
+
+\begin{theorem}\label{robust}
+Fix integers $3\leq\delta\leq\Delta$. For any labeled degree sequence $(d_v)_{v=1}^n$ with $\delta\leq d_v\leq\Delta$ and even total degree, a uniformly random simple graph with these degrees is $\gamma$-robustly self-ordered with probability tending to one, uniformly over the sequences, where
+\[
+\gamma_0=\frac{\delta-2}{16},\qquad
+\gamma=\frac{\gamma_0}{1+4\Delta+2\gamma_0}>0.
+\]
+\end{theorem}
+
+\begin{theorem}\label{exceptions}
+Fix $\Delta\geq3$, $R\geq0$ and $B\geq0$. Consider any labeled degree sequence of even total degree, with all degrees between $2$ and $\Delta$, and at most $R$ vertices of degree two. With probability tending to one, uniformly over such sequences, every permutation $\pi$ changing at most $B$ edges in symmetric difference moves at most $M=M(R,\Delta,B)$ vertices, for a fixed constant $M$.
+\end{theorem}
+
+The second theorem is a bounded-error support result, not a uniform robustness claim when degree-two exceptions are present.
+
+A partial automorphism is an isomorphism between induced subgraphs, nontrivial when it is not the identity on its domain. The asymmetric depth $\depth(G)$ is $|V|$ minus the largest rank of a nontrivial partial automorphism. Jajcayov\'a and Pastorek~\cite[Theorem~5.1]{JP} bound this depth in an $n$-vertex graph with at most $cn-\beta$ edges, and ask about attainment in their Open Question 2. An earlier companion~\cite{Phase} determines the exact asymptotic answer for sufficiently large fixed average-degree caps. Theorems~\ref{robust}--\ref{exceptions}, together with a bounded-subdivision argument for cubic graphs, remove the degree restriction entirely.
+
+\begin{theorem}\label{phase}
+Fix $c>0$ and $\beta\geq0$. For all sufficiently large integers $n$, the exact maximum of $\depth(G)$ over simple $n$-vertex graphs with $|E|\leq cn-\beta$ is zero for $0<2c<2$, and one for $2c=2$. If $2c>2$, write
+\[
+a=2c,\qquad d=\lfloor a\rfloor\geq2,\qquad D=d+1,\qquad a_*=D-\frac1D.
+\]
+Then the exact maximum is
+\[
+\begin{array}{c|l}
+\text{Maximum}&\text{Condition}\\ \hline
+2d-3 & a=d,\ \text{and either }\beta>0\text{ or }dn\text{ is odd}\\[2mm]
+2d-1 & a_*<a<D\\[1mm]
+2d-1 & a=a_*,\ \beta=0,\ n=Ds\text{ for an integer }s\text{ with }ds\text{ even}\\[1mm]
+2d-2 & \text{all remaining cases.}
+\end{array}
+\]
+The extremizing graphs may have any prescribed fixed girth.
+\end{theorem}
+We prove the random degree-sequence theorems first. For the application, we recall the elementary upper bounds and forest obstruction, give new lower constructions for $d\geq3$, and then treat all remaining small caps.
+
+\section{A halfedge counting lemma}
+In the configuration model put $d_v$ distinct labeled halfedges at each vertex, and choose a uniformly random perfect matching of the $N=\sum_v d_v$ halfedges. Equivalently, this matching is a fixed-point-free involution $\tau$. Conditional on simplicity, its graph is uniform with the given degrees: each simple realization has $\prod_v d_v!$ configurations. For the bounded degree sequences under consideration the simplicity probability stays uniformly bounded away from zero by Janson~\cite[Theorem~1.1]{Janson}, since $\sum_v d_v^2=O(N)$. We bound the unconditional probability of bad configurations with simple graph and then condition on simplicity.
+
+We use the following halfedge count from the all-regular-degree argument~\cite{Reg}; we include its proof to specify the exact input required in the irregular case.
+
+\begin{lemma}\label{match}
+Fix a permutation $\sigma$ of $N$ halfedges, moving $m\geq1$ points, and having $C$ nontrivial cycles. For uniform matching $\tau$ and an integer $0\leq B<N$,
+\[
+ \Pr\bigl(|\{x:\tau\sigma(x)\ne\sigma\tau(x)\}|\leq B\bigr)
+ \leq (B+1)N^{2B}2^m m^{C/2}e^{m+1}N^{-m/2}.
+\]
+\end{lemma}
+\begin{proof}
+Choose the defect set $F=\{x:\tau\sigma(x)\ne\sigma\tau(x)\}$ of size at most $B$; there are at most $(B+1)N^B$ choices. On each cycle containing a defect, assign $\tau(\sigma(x))$ for every $x\in F$; there are at most $N^B$ assignments total. Then the defect-free relations propagate these values, determining $\tau$ on all stubs in corrupted cycles. Inconsistent assignments may be overcounted.
+
+An uncorrupted $\sigma$-cycle of length $\ell$ is mapped by $\tau$ to a $\sigma$-cycle of the same length. Indeed the intertwining relation propagates around the cycle, and injectivity forces its target length to equal $\ell$. Since $\tau^2=1$, the target cycle is also uncorrupted. Two distinct cycles of the same length admit exactly $\ell$ equivariant pairings, with the reverse pairing determined. Internal pairing of one cycle is possible only at even length and then by the unique half-turn (a commuting map on one cyclic orbit is a shift, and must be a fixed-point-free involution).
+
+Let $C'\leq C$ be the number of uncorrupted nontrivial cycles and $m'\leq m$ their total length. The number of pairings and singleton choices among the $C'$ cycles is at most $2^{C'}(C')^{C'/2}$: choose the subset to be paired, then bound pairing counts by $(C')^{C'/2}$. The offsets contribute at most the square root of the product of their cycle lengths, at most $(m'/C')^{C'/2}$ by AM--GM, including factors for unpaired cycles only increases the bound. Thus total possibilities are at most $2^m m^{C/2}$, interpreting the case $C'=0$ as one choice.
+
+The uncorrupted fixed stubs can only pair with other uncorrupted fixed stubs. Their number is even and at most $f_0=2\lfloor(N-m)/2\rfloor$. Their matching count is at most $(f_0-1)!!$, with $(-1)!!=1$. Divide by $(N-1)!!$, the total matching count. The ratio is the inverse product of the largest $(N-f_0)/2$ odd factors of $(N-1)!!$. Their geometric mean is at least the geometric mean of all its odd factors, which is at least $Ne^{-2}$ by
+\[
+(N-1)!!=\frac{N!}{2^{N/2}(N/2)!}\geq N^{N/2}e^{-N}.
+\]
+Since $N-f_0$ is either $m$ or $m+1$, the ratio is at most $e^{m+1}N^{-m/2}$. Multiplying all bounds gives the claim.
+\end{proof}
+
+\section{Irregular degree-preserving permutations}
+First consider permutations $\pi$ preserving vertex degrees. For a simple graph from a configuration, suppose $|\operatorname{supp}\pi|=a\geq2$ and $e=|E\triangle\pi(E)|$. There is a lift $\sigma$ of $\pi$ to a permutation of its halfedges with at most $e$ defects in the matching relation. Indeed, for every edge whose image under $\pi$ is also an edge, map each of its halfedges to the corresponding halfedge on the image edge. Simplicity makes this assignment unambiguous and injective within vertex fibers, and the degree-preserving condition lets us complete it to a bijection of each fiber. Both endpoints of a good edge satisfy the matching relation; only the endpoints of the $e/2$ other edges can be defects.
+
+Let the nontrivial vertex cycles of $\pi$ have lengths $\ell_j\geq2$, $j=1,\ldots,c$, and common degrees $h_j$ on each cycle. Thus $a=\sum_j\ell_j$ and $c\leq a/2$. The number of moved stubs over the moved vertices is
+\[
+ A=\sum_j h_j\ell_j.
+\]
+The number of lifted cycles over these vertices is at most
+\[
+ T=\sum_j h_j ,
+\]
+since any lifted cycle above a vertex cycle of length $\ell_j$ visits all its vertices and has length at least $\ell_j$.
+
+A fixed vertex not adjacent to the support is fixed on its entire stub fiber by the lift just constructed: each incident edge is good and has both endpoints fixed, leaving its stub assignment fixed. Let $r$ count nonidentity fibers over fixed vertices. Then $r\leq\Delta a$. Let $b$ be the number of moved stubs in these fibers, so $2r\leq b\leq\Delta r$. The lift satisfies
+\[
+m=A+b\leq\Delta(\Delta+1)a,\qquad C\leq T+b/2.
+\]
+
+For fixed $a,c$, the number of vertex permutations is at most $n^a2^a/c!$. To see this, choose the support and the ordered cycle lengths, then arrange the vertices into such cycles; the count per composition is at most $a!$, and dividing by $c!$ removes their ordering. There are at most $2^a$ compositions. Restricting to degree-preserving permutations can only decrease this bound. For each permutation, choose the $r$ additional nonidentity fibers in at most $n^r/r!$ ways; possible fiber bijections number at most $(\Delta!)^{a+r}$.
+
+Partition these choices by the integers $a,c,r,b,A,T$. For fixed parameters and defect budget $B$, Lemma~\ref{match} gives a union bound of
+\[
+ C_\Delta^a n^{2B}
+ \frac{n^{a+r-(A+b)/2}a^{T/2+b/4}}{c!r!}.
+\tag{U}\label{union}
+\]
+Here and below positive constants in the base of the exponent may change. In~\eqref{union}, $B$ is either bounded or at most a fixed multiple of $a$. All factors depending on $\Delta$, $B+1$ and $m=O_\Delta(a)$ except the displayed powers are absorbed into the constant. The number of parameter choices at each $a$ is polynomial in $a$ with degree bounded absolutely, so can also be absorbed into a constant to the power $a$.
+
+Using $a^c/c!,a^r/r!\leq e^a$, the factor for the extra fixed-vertex fibers becomes at most
+\[
+n^{r-b/2}a^{b/4-r}
+=\left(\frac an\right)^{b/2-r}a^{-b/4}\leq1 .
+\]
+The remaining factor $n^{a-A/2}a^{T/2-c}$ is at most $n^{a-A/2+T/2-c}$, since $T/2-c\geq0$ (all degrees at least two) and $a\leq n$. Crucially, the exponent equals
+\begin{equation}
+ a-\frac A2+\frac T2-c
+ =-\sum_{j=1}^c (h_j/2-1)(\ell_j-1).
+\label{exponent}
+\end{equation}
+
+When the minimum degree is $\delta\geq3$, this is at most $-(\delta/2-1)(a-c)\leq-(\delta/2-1)a/2$. Set $B=\lfloor\gamma_0a\rfloor$ with $\gamma_0=(\delta-2)/16$. The added exponent $2B$ leaves the total upper bound at most $C_\Delta^a n^{-(\delta/2-1)a/4}$. Sum geometrically over $a\geq2$, including the absorbed parameter counts. The result is $o(1)$. The preceding bound counts all simple bad configurations unconditionally, so conditioning on simplicity gives the claimed robust property for all degree-preserving permutations with constant $\gamma_0$.
+
+In the finite-exception setting, at most $R$ moved vertices have degree two. All other cycles contribute at least $(a-R)/4$ to the positive sum in~\eqref{exponent}, since $\ell_j-1\geq\ell_j/2$. For fixed $B$, \eqref{union} therefore gives the union bound $C_{\Delta,B}^a n^{2B-(a-R)/4}$. For $a\geq\max(2,2R+16B)$, the exponent is at most $-a/8$. Summing over all such support sizes and conditioning on simplicity gives $o(1)$. This proves bounded support for all degree-preserving permutations changing at most $B$ edges.
+
+\section{Degree correction}
+For arbitrary $\pi$, put $e=|E\triangle\pi(E)|$. At most $2e$ vertices are mapped between different degree classes: the sum of absolute differences of degrees in $G$ and $\pi(G)$ is bounded by $2e$, and each mismatch contributes at least one. Let $X$ be the class-crossing inputs. Within every degree class, the number of crossed inputs equals the number of crossed outputs because $\pi$ is a bijection. Reassign $\pi|_X$ to a degree-preserving bijection onto $\pi(X)$ and leave other input images fixed. The resulting degree-preserving permutation $\sigma$ differs from $\pi$ at at most $2e$ points. Two image edge sets can differ only on images of edges meeting these points, so
+\[
+|E\triangle\sigma(E)|\leq (1+4\Delta)e,\qquad
+|\operatorname{supp}\pi|\leq|\operatorname{supp}\sigma|+2e.
+\]
+In the all-minimum-$\delta$ case, applying the degree-preserving bound gives
+\[
+|\operatorname{supp}\pi|
+\leq\left(\frac{1+4\Delta}{\gamma_0}+2\right)e.
+\]
+This is Theorem~\ref{robust}. For $e\leq B$ fixed in the finite-exception case, apply the degree-preserving bounded-support result with fixed budget $(1+4\Delta)B$, then add $2B$ to the support bound. This proves Theorem~\ref{exceptions}.
+
+\section{Depth upper bounds and the local obstruction}
+For clarity, we recall the upper argument of the preceding phase paper~\cite{Phase}. The source Eq.~(9)~\cite{JP} permits swapping two vertices after deleting their distinguishing external neighbors:
+\[
+\depth(G)\leq
+\deg(u)+\deg(v)-2|N(u)\cap N(v)|-2\mathbf1_{\{uv\in E\}}.
+\tag{T}\label{swap}
+\]
+Thus adjacent or distance-two pairs cost at most their degree sum minus two, and arbitrary pairs at most their degree sum.
+
+In any average-degree cap $a<d+1=D$, for large $n$ at least two vertices have degree at most $d$. If depth is at least $2d-1$ then minimum degree is at least $d-1$ by~\eqref{swap}. Let $x,y$ count vertices of degrees $d,d-1$. Such vertices are mutually at distance at least three, so $Dx+dy\leq n$. Neighbors of degree-$(d-1)$ vertices all have degree at least $d+2$ and are distinct, by~\eqref{swap} and closed-neighborhood disjointness. Consequently
+\[
+\frac{2|E|}{n}\geq D-\frac{x}{n}+(d-3)\frac yn
+\geq D-\frac1D+\left(d-3+\frac dD\right)\frac yn.
+\]
+Below $a_*$ this rules out depth $2d-1$. At $a_*$ equality requires $y=0$, $x=n/D$, all other degrees $D$, average exactly $a_*$ and total degree even; equivalently $\beta=0$, $n=Ds$ and $ds$ even. Further, depth at least $2d$ would force minimum degree at least $d$, with $x>0$ vertices of degree $d$ mutually at distance at least three and each neighbor degree at least $d+2$. Counting their distinct neighbors yields average at least $D-x/n+dx/n\geq D$, impossible.
+
+In the strict integer case $a=d$ with either $\beta>0$ or $dn$ odd, the total degree is at most $dn-1$. If depth were at least $2d-2$, minimum degree at most $d-3$ is excluded by~\eqref{swap}. If minimum is $d-2$, all others have degree at least $d$ by~\eqref{swap}, and total excess among them is at most one. Thus each neighbor of the low vertex has degree at most $d+1$; an adjacent pair gives depth at most $2d-3$. Finally, if minimum is $d-1$, such low vertices are mutually at distance at least three, and their distinct neighbors all have degree at least $d+1$. This creates at least $(d-1)$ excess units per deficiency unit, contradiction for $d\geq3$. These arguments prove the upper bounds of Theorem~\ref{phase} for all $d\geq3$. The small-cap upper bounds are proved separately below.
+
+We use the following deterministic lemma, included for completeness.
+
+\begin{lemma}\label{forest}
+Let $G$ have maximum degree $\Delta$ and suppose every permutation changing at most $2\Delta K$ edges moves at most $M$ vertices. If its girth exceeds $(\Delta+1)M$, then for any nontrivial partial automorphism with $k\leq K$ omitted vertices, letting $S$ be the union of the moved domain vertices and their images, one has $|S|\geq2$ and
+\[
+ k\geq\sum_{v\in S}(\deg(v)-2)+2 .
+\tag{F}\label{F}
+\]
+If the vertices of $S$ have pairwise distance at least three, then additionally $k\geq\sum_{v\in S}\deg(v)$.
+\end{lemma}
+\begin{proof}
+Extend the partial automorphism to a full permutation. The edge symmetric difference is supported on edges meeting the omitted image set of size $k$, so is at most $2\Delta k$. Hence $2\leq |S|\leq M$. The induced graph on $S$ and its external neighbors is a forest by girth. Let $e_S$ be the internal edge count of $S$, $g$ the number of external neighbors in the domain and $b$ the external neighbors omitted. Each of the $g$ neighbors is fixed, since outside $S$, and has at least two neighbors in $S$: adjacency must agree along every move from a domain vertex to its distinct image, and every point of $S$ is an endpoint of a move. Thus
+\[
+\sum_{v\in S}\deg(v)-e_S\leq|S|+g+b-1,\qquad
+e_S+2g\leq |S|+g-1.
+\]
+Use the second bound in the first and $b\leq k$ to get (F). For mutually distance-at-least-three vertices their neighborhoods are disjoint and external, so every neighbor has exactly one $S$-neighbor and must be omitted. This proves the stronger bound.
+\end{proof}
+
+\section{Attainment with prescribed degrees}
+For bounded degree sequences with convergent empirical degree proportions, Wormald's joint short-cycle law~\cite{Wormald} gives asymptotically independent Poisson counts for every finite list of cycle lengths $j\geq3$ in the uniform simple graph, with means $\nu^j/(2j)$ where
+\[
+\nu=\lim\frac{\sum_v d_v(d_v-1)}{\sum_v d_v}.
+\]
+In particular any prescribed fixed lower girth bound holds with positive limiting probability. Combining this with our probability-$1-o(1)$ properties requires no independence. All sequences used below have convergent proportions.
+
+\subsection{Lower phase and parity}
+First let the desired value be $2d-2$. If $dn$ is even, take the $d$-regular degree sequence. If $dn$ is odd, this lower case has $a>d$; take one vertex of degree $d+1$ and all others of degree $d$. Its average degree $d+1/n$ meets the cap for all large $n$ due to strict slack. Theorem~\ref{robust} gives a positive robustness constant uniform in order. Choose a simple graph with the required robustness and sufficiently large fixed girth using the preceding positive-probability intersection, applying Lemma~\ref{forest} with $K=2d-2$ and maximum degree at most $D$. Minimum degree $d$ makes (F) at least $2d-2$. This gives equality by the upper bound.
+
+For the strict integer cap with desired depth $2d-3$, choose a bounded integer $r\geq1$ such that $r\geq2\beta$ and $r\equiv dn\pmod2$. Prescribe $r$ labeled vertices of degree $d-1$ and all others of degree $d$. The degree sum $dn-r$ is even and meets the cap. Theorem~\ref{exceptions}, with a fixed bound on $r$, gives bounded support for every permutation with at most $2d(2d-3)$ edge defects, including when $d=3$ and the exceptional vertices have degree two.
+
+In addition, the $r$ low vertices are mutually at distance at least three with probability tending to one. For any specified pair, adjacency probability in the configuration model is $O(1/n)$, by a union bound over at most $\Delta^2$ pairs of stubs. A common-neighbor event likewise has probability $O(1/n)$, by summing over at most $n\Delta^4$ pairs of stub-pairings, each having probability $1/[(N-1)(N-3)]$. The number of low pairs is bounded, and simplicity costs only a constant factor. Intersect these probability-$1-o(1)$ properties with the sufficiently large fixed girth event. For any nontrivial partial automorphism with $k\leq2d-3$, if $S$ includes a degree-$d$ vertex, (F) gives
+\[
+ k\geq(d-2)+(d-3)(|S|-1)+2\geq2d-3 .
+\]
+If all of $S$ is low, they are mutually at distance at least three, so the stronger bound in Lemma~\ref{forest} gives $k\geq(d-1)|S|\geq2d-2$. This proves the desired lower bound for every $d\geq3$.
+
+\subsection{The upper fractional phase}
+Choose $s,h=n-s$ satisfying
+\[
+ (D-a)n+2\beta\leq s\leq n/D,\qquad
+ s\equiv Dn\pmod2.
+\]
+In the strict upper interval this interval has positive linear length, so select $s$ of the required parity nearest its midpoint. At the boundary $a=a_*$ and $\beta=0$ it reduces to $s=n/D$, and the required parity is exactly the stated $ds$ even. Both $s$ and $h$ grow linearly, with convergent proportions.
+
+On $h$ high vertices designate $ds$ distinct ports. Prescribe degree $d=D-1$ at each port and degree $D$ at all other high vertices. The sum $Dh-ds=Dn-(2d+1)s$ is even. Since all these degrees are at least three, Theorem~\ref{robust} supplies a uniformly positive robustness constant $\gamma_H$ for the high graph with probability tending to one. Its girth can exceed any prescribed fixed $L$ by the short-cycle law and the positive-probability intersection. This replaces the stronger large-even-degree robust matching-deletion construction in~\cite{Phase}.
+
+Partition the ports into $s$ groups of $d$ ports, and add $s$ low vertices, each adjacent to exactly its own group. All high vertices now have degree $D$ and low vertices degree $d$, low neighborhoods are disjoint and low vertices nonadjacent. Average degree is $D-s/n$, meeting the source cap.
+
+The full girth may also be made greater than $L$, using the following switch from~\cite{Phase}. If a shortest cycle $C$ has length $g\leq L$, it includes a star edge $ax$ (low $a$, high $x$), since the high induced graph has girth greater than $L$. Select another star edge $by$ whose endpoints are both at distance greater than $L$ from $C$; this is possible since the number of star edges grows linearly and a fixed-radius neighborhood has bounded size. Switch $ax,by$ to $ay,bx$. This preserves all degrees and disjoint port groups. A new cycle with just one new edge has to link previously distant endpoints. If both new edges occur, the remaining old paths either join distant endpoints, or join $a$ to $x$ and $b$ to $y$. In the latter case both paths have length at least $g-1$, since the old graph had girth $g$ and the original edges were removed. Thus no new cycle of length at most $g$ is created, while $C$ is destroyed. Repeat; the lexicographic vector of cycle counts of lengths $3,\ldots,L$ strictly decreases, and has only finitely many possible values for fixed $n$. The terminal graph has girth greater than $L$.
+
+Next prove bounded support of near permutations in the full graph, without imposing global robustness on it. Let $\pi$ change $e$ edges in symmetric difference. Correct the degree crossings as before to a class-preserving $\sigma$ with at most $2e$ changed inputs and
+\[
+ |E\triangle\sigma(E)|\leq (1+4D)e=:e'.
+\]
+The high restriction moves at most $e'/\gamma_H$ vertices since the induced high graph is robust. Each moved low vertex with a fixed high neighbor contributes a distinct new image edge, since low neighborhoods are disjoint. Thus at most $e'$ moved low vertices have a fixed high neighbor; those without one have all their $d$ distinct neighbors in the moved high set and number at most $e'/(d\gamma_H)$. So
+\[
+ |\operatorname{supp}\pi|
+ \leq 2e+e'+(1+1/d)e'/\gamma_H.
+\]
+This is a uniform bound for $e\leq 2D(2d-1)$, independent of order and star grouping. Choose the initial fixed $L$ to exceed the consequent forest threshold and any additionally prescribed girth; this choice is noncircular because $\gamma_H$ depends only the fixed degree bounds.
+
+For any nontrivial partial automorphism with $k\leq2d-1$, (F) gives for $|S|\geq3$,
+\[
+ k\geq3(d-2)+2=3d-4\geq2d-1.
+\]
+For $|S|=2$ with at least one high vertex, (F) gives at least $(d-2)+(D-2)+2=2d-1$. If both are low, the disjoint neighborhoods give at least $2d$. Thus the depth is at least $2d-1$, matching the upper bound. This completes the $d\geq3$ case of Theorem~\ref{phase}.
+
+\section{The remaining small density caps}
+\subsection{Average degree at most two}
+If $a<2$, the graph has at least $n-|E|\geq(1-a/2)n$ connected components. Consequently linearly many of these components have bounded size, depending only on $a$, by the sum of their orders being $n$. For all sufficiently large $n$ two are isomorphic, since there are only finitely many graph types of bounded size. Interchanging them is a nontrivial automorphism; thus the depth is zero.
+
+For $a=2$ we show every graph under the cap has depth at most one. If it has a nontrivial automorphism, this is immediate. Otherwise its components are asymmetric and pairwise nonisomorphic, so at most one is an isolated vertex. If the graph has both an isolate and a leaf, swap those two vertices after omitting the leaf's unique neighbor, giving depth at most one by~\eqref{swap}.
+
+Consider any asymmetric tree component of at least two vertices. An endpoint of a longest path has a neighbor of degree two: any additional off-path branch at this neighbor cannot have length greater than one, since otherwise the path could be lengthened; a branch of length one would give twin leaves and a nontrivial automorphism. The tree of order two is symmetric already. Thus an adjacent leaf and its degree-two neighbor can be swapped omitting only one vertex, and the partial automorphism extends by identity on all other components.
+
+Any asymmetric unicyclic component also has depth at most one. It consists of a cycle with attached rooted trees. If some attachment has a vertex of depth at least two from the cycle, take a deepest leaf. Its off-cycle parent has only leaves as children. It has exactly one such child, since more would give symmetry, so its degree is two and again the adjacent swap applies. If all leaves are directly attached to the cycle, each cycle vertex has at most one leaf by asymmetry. The binary pattern of leaves on the cycle cannot be constant (rotations would give symmetry). Find adjacent cycle vertices $v,w$ with no leaf at $v$ and a leaf at $w$. Omit the other cycle neighbor of $v$, distinct from $w$. Now $v$ and the original leaf at $w$ are twin leaves at $w$, giving a nontrivial automorphism of the remaining induced graph. This includes triangles.
+
+If none of the preceding cases applies and the graph is asymmetric, the only possible tree component is a single isolate and there are no unicyclic components. Since the total edge count is at most $n$, there must be a tree component to offset the positive excess of each complex connected component. There can then be only one other component, with excess exactly one, i.e.\ a bicyclic component. If it has a leaf, the isolate-leaf swap applies. Otherwise its minimum degree is at least two and the degree sum relative to baseline two has total excess two. Thus either there is one degree-four vertex or two degree-three vertices, all others of degree two. Suppressing degree-two paths gives respectively one vertex with two loops, or two degree-three vertices with either three parallel edges or one connecting edge and a loop at each. In the loop cases an ordinary cycle attached at a branch vertex can be reflected, fixing the branch vertex and all other vertices. In the parallel case simultaneous reversal of the three paths interchanges their endpoints and is a nontrivial automorphism. These contradict asymmetry. The depth is therefore at most one.
+
+For attainment under any fixed $\beta$, take $q=\max(1,\lceil\beta\rceil)$ connected components, each an asymmetric tree with one degree-three vertex and three arms of distinct lengths. Such a tree of every order $m\geq7$ is obtained with arm lengths $1,2,m-4$. Choose $q-1$ fixed distinct orders and a final large distinct order so their sum is $n$. Each tree is asymmetric, and sizes prevent interchange. Hence the disjoint union is asymmetric and has depth at least one, while $|E|=n-q\leq n-\beta$. This proves the exact value at $a=2$.
+
+\subsection{Upper bounds between average degrees two and three}
+Now $d=2$, $D=3$. There are at least two vertices of degree at most two for all large $n$ under cap $a<3$. If depth is at least three, minimum degree is at least one and there is at most one leaf, since a pair of leaves can be swapped after omitting at most two vertices. Let $x$ count degree-two vertices and $y\in\{0,1\}$ leaves. All low vertices are mutually at distance at least three by~\eqref{swap}, so $3x+2y\leq n$. If a leaf exists, its neighbor must have degree at least four; moreover every other neighbor of that neighbor also has degree at least four, since swapping the leaf and a vertex at distance two of degree at most three would require at most two holes. These at least four distinct vertices provide at least four excess units over degree three. Thus
+\[
+2|E|\geq3n-x-2y+4y\geq\frac{8n}{3}+\frac{8y}{3}.
+\]
+Below $a_*=8/3$ this excludes depth at least three. Exactly at $a_*$ it forces $y=0$, $x=n/3$, exact average degree $8/3$, and therefore $3\mid n$ and $\beta=0$.
+
+For the universal upper bound of three, suppose the depth is at least four. Minimum degree must be at least two by a pair of low vertices and~\eqref{swap}. All $x>0$ degree-two vertices are mutually at distance at least three, and each has neighbors of degree at least four (an adjacent pair with degree at most three would cost at most three). The distinct $2x$ high neighbors contribute excess at least $2x$, exceeding the $x$ deficiencies over baseline degree three. This contradicts average degree less than three.
+
+\subsection{Robust cubic cores and bounded subdivisions}
+We require one last deterministic observation. Let $H$ be a simple $\gamma$-robust cubic graph, and replace each edge by a path with at most a fixed $L$ inserted vertices, obtaining $G$. Original vertices are high of degree three, inserted vertices low of degree two. The maximal paths between high vertices with low interiors correspond one-to-one to the edges of $H$, and the girth does not decrease.
+
+Let $\pi$ be a permutation of $G$ changing $e$ edges in symmetric difference. Correct degree crossings as earlier to a degree-class-preserving permutation $\sigma$, changing at most $2e$ input images, and with $e'=|E(G)\triangle\sigma(E(G))|\leq13e$. At most $e'/2$ edges of $G$ have nonedge images. Thus at most $e'/2$ core-edge paths have any edge with a nonedge image. Every other core-edge path maps to a full core-edge path, since it maps injectively to a path with high endpoints and low interiors, and each low vertex has exactly two neighbors. The permutation on high vertices therefore changes at most $e'$ core edges in symmetric difference. By robustness of $H$, it moves at most $e'/\gamma$ high vertices.
+
+If a core-edge path has every edge mapped to an edge and both high endpoints are fixed, the path is pointwise fixed: simplicity of the core gives a unique such path between these endpoints. Consequently moved low vertices lie only on bad paths or paths incident to moved high vertices, numbering at most $L(e'/2+3e'/\gamma)$. Hence
+\[
+|\operatorname{supp}\pi|
+\leq 2e+\frac{e'}{\gamma}
++L\left(\frac{e'}2+\frac{3e'}{\gamma}\right).
+\]
+For each fixed $L$ this is a bounded-support statement for bounded error, uniformly in order.
+
+For cubic $H$, Theorem~\ref{robust} (or~\cite{Reg}) gives positive fixed robustness with probability tending to one over every sufficiently large even order. The short-cycle law provides any fixed large girth simultaneously. In the matching construction below we also use Hamiltonicity, which holds with probability tending to one in the uniform cubic graph by Robinson and Wormald~\cite{RWcubic}.
+
+\subsection{Attainment between average degrees two and three}
+For the required lower bound of two, fix a number $\rho$ with $0<\rho<a-2$ and choose $h$ even with $h/n\to\rho$. In a robust cubic core on $h$ vertices distribute the $n-h$ inserted vertices among its $3h/2$ edges. The number of subdivisions per edge can be kept below a fixed $L$, because $h/n$ tends to a positive constant. The resulting average degree is $2+h/n\leq a-2\beta/n$ for all large $n$ by strict slack. Choose the core girth above the fixed threshold supplied by the bounded-support estimate and Lemma~\ref{forest} with $K=2$. Then (F), using minimum degree two, gives depth at least two.
+
+For the required value three, choose integers $s,h=n-s$ with $h$ even and
+\[
+(3-a)n+2\beta\leq s\leq n/3 .
+\]
+When $a>8/3$ the interval has linear length so parity can be met; at the boundary $a=8/3$, $\beta=0$, $3\mid n$, take $s=n/3$ and $h=2s$. In a high-girth robust Hamiltonian cubic core on $h$ vertices, take $s$ distinct edges of an alternating Hamilton-cycle perfect matching, possible since $s\leq h/2$. Subdivide each of those edges once and no others. The resulting graph has average degree $3-s/n$, meeting the cap. Its low degree-two vertices are nonadjacent and have mutually disjoint neighborhoods, since the chosen edges are a matching. Choose the core girth above the fixed threshold from the bounded-support estimate with $L=1$ and Lemma~\ref{forest} with $K=3$. Every nontrivial partial automorphism with at most three holes has $|S|\geq2$. If $S$ contains a high vertex, (F) gives at least three holes; if all are low, they are mutually at distance at least three and the stronger bound gives at least $2|S|\geq4$. Thus the depth is at least three, matching the upper. This completes the proof of Theorem~\ref{phase} for all fixed $c>0,\beta\geq0$.
+
+\section{Provenance and limitations}
+The halfedge bound is the mechanism of our related all-regular-degree manuscript~\cite{Reg}; the degree-dependent exponent and degree-correction argument extend it to arbitrary bounded labeled degree sequences and finite degree-two exceptions. Classical configuration simplicity, cycle laws, the original robust-self-ordering results, the prior literature on ordinary asymmetry for prescribed degrees, and the source's local transpositions are credited. The depth analysis uses the earlier audited large-cap phase and replaces its large-even-degree constructions by direct prescribed-degree random graphs. We claim no result for growing degree bounds, or arbitrary unbounded numbers of degree-two exceptions. The stated depth theorem is for fixed caps $c>0$ and fixed $\beta\geq0$; no result for varying or dense caps, or exact small-order thresholds, is asserted.
+
+\paragraph{AI disclosure.} This manuscript was developed with substantial AI assistance, including mathematical exploration, drafting and separate internal proof audits. It has not undergone independent external peer review. Priority remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{GW} O. Goldreich and A. Wigderson,
+\emph{Robustly Self-Ordered Graphs: Constructions and Applications to Property Testing},
+TheoretiCS (2023), \url{https://theoretics.episciences.org/9619}.
+\bibitem{Reg} B. Stone,
+\emph{Random regular graphs are robustly self-ordered for every fixed degree at least three},
+companion manuscript, December 2026,
+\href{https://github.com/blakestone-x/math/tree/988dc35e3497145fc7b10a558c7b8d7dd4b874bb/Graph-Theory/Goldreich-Wigderson-AllFixedRegularDegrees-RobustSelfOrdering-20261229}{Archived proof and source}.
+\bibitem{BGS} L. Brick, P. Gao and A. Southwell,
+\emph{The threshold of symmetry in random graphs with specified degree sequences},
+SIAM J. Discrete Math. 37 (2023), \url{https://doi.org/10.1137/21M1395296}.
+\bibitem{JP} T. Jajcayov\'a and J. Pastorek,
+\emph{Maximal asymmetric depth of graphs},
+arXiv:2612.05515v1 (2026), \url{https://arxiv.org/abs/2612.05515v1}.
+\bibitem{Phase} B. Stone,
+\emph{The exact sparse asymmetric-depth phase diagram at large fixed edge-density caps},
+companion manuscript, December 2026.
+\bibitem{RWcubic} R. W. Robinson and N. C. Wormald,
+\emph{Almost all cubic graphs are hamiltonian},
+Random Structures Algorithms 3 (1992), 117--125,
+\url{https://doi.org/10.1002/rsa.3240030202}.
+\bibitem{Janson} S. Janson,
+\emph{The probability that a random multigraph is simple},
+Combin. Probab. Comput. 18 (2009), 205--225,
+\url{https://arxiv.org/abs/math/0609802}.
+\bibitem{Wormald} N. C. Wormald,
+\emph{The asymptotic distribution of short cycles in random regular graphs},
+J. Combin. Theory Ser. B 31 (1981), 168--182,
+\url{https://doi.org/10.1016/S0095-8956(81)80022-6}.
+\end{thebibliography}
+\end{document}
+

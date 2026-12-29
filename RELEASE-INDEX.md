@@ -572,6 +572,16 @@
 
 
 
+**[Conformal risk under independent calibration blocks: exact endpoint and certified all-threshold minimax](Probability/Stone-ConformalRisk-IndependentBlocks-ExactEndpoint-And-ComputableMinimax-20261229/README.md)** · Answers the independent-block question in the December 28 mathematical audit at a=n by exact heterogeneous water filling under pooled and individual TV budgets; inherited exact pooled formula for a≤largest block. For every threshold and block structure, finite algebraic optimization computes the exact sharp supremum with explicit certified error 1/K+(n+1)/q (normalized). [Seven-page proof](Probability/Stone-ConformalRisk-IndependentBlocks-ExactEndpoint-And-ComputableMinimax-20261229/manuscript.pdf), dual hard audits, original CRC and audit arbitrary-dependence bound credited; no elementary all-threshold formula or efficiency claim.
+
+
+
+**[Complete fixed-density asymmetric-depth phase diagram and robust prescribed-degree random graphs](Graph-Theory/Goldreich-Wigderson-Jajcayova-Pastorek-PrescribedDegrees-FullFixedDensityPhase-20261229/README.md)** · Full fixed c>0, β≥0 asymptotic maximum under |E|≤cn−β, with all small caps, sharp fractional thresholds, parity and deficit. Extends robust self-ordering to arbitrary bounded degree sequences min≥3 and bounded-mismatch support with finitely many degree-two exceptions; exact attainment with arbitrarily large prescribed fixed girth. [Eleven-page proof](Graph-Theory/Goldreich-Wigderson-Jajcayova-Pastorek-PrescribedDegrees-FullFixedDensityPhase-20261229/manuscript.pdf); all constituent proofs dual hard audits, source Open Question 2 and prior ordinary/large-degree robustness, Janson and Wormald credited. No varying-cap claim.
+
+**[Full extensive point spectrum of multiband free fermions in arbitrary dimension](Mathematical-Physics/Ampelogiannis-Doyon-Multiband-FreeFermion-ExtensiveSpectrum-20261229/README.md)** · Finite positive temperature, finite-range Bloch generator, all momenta/even charge sectors, concrete Fock/Wick spectrum: higher-degree point modes precisely flat-band tuples, quadratic resonances exact, remaining spectrum absolutely continuous. Every point eigenspace is closure of local-density eigenmodes in extensive quotient. [Seven-page proof](Mathematical-Physics/Ampelogiannis-Doyon-Multiband-FreeFermion-ExtensiveSpectrum-20261229/manuscript.pdf); dual hard audits, prior abstract extensive Hilbert space and homogeneous free-chain source results credited. No interacting, zero-temperature, physical hardware or microscopic finite-support eigenidentity claim.
+
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 ## December 28 — Monotone-circuit equivalence, heterogeneous random geometry and temporal trees

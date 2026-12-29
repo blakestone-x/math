@@ -1,0 +1,182 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Sharp conformal risk under independent calibration blocks: exact endpoint bounds and certified all-threshold computation}
+\author{Blake Stone\\Independent research, with substantial AI assistance}
+\date{December 29, 2026}
+\begin{document}
+\sloppy
+\maketitle
+\begin{abstract}
+For a conformal risk rule requiring all calibration losses to vanish, we determine its exact worst-case expected loss when a fresh test path is independent and calibration blocks of prescribed sizes are independent, with arbitrary within-block dependence. Under a pooled marginal total variation budget the sharp bound is the integral of a weighted water-filling product. Under individual marginal budgets the corresponding product is explicit. Binary step losses attain the bounds even with zero terminal losses; the upper proof allows real monotone paths and fallback. We also identify thresholds for which the previously known arbitrary-dependent calibration bound remains attainable. For every threshold, a common amplitude and time discretization gives finite-algebraic optimization with an explicit uniform additive error, hence computes the full sharp risk to arbitrary precision.
+\end{abstract}
+
+\section{Setup and scope}
+Conformal Risk Control of Angelopoulos, Bates, Fisch, Lei and Schuster \cite{CRC} treats exchangeable calibration and distribution shift in its stated setting. The audit \cite{Audit} derives a sharp worst-case formula under different assumptions: a fresh independent test path, arbitrary internal calibration dependence, and a pooled marginal total variation budget. Its third open question asks whether known independent blocks can be incorporated. We obtain a closed-form answer at the endpoint requiring every calibration loss to vanish, an inherited sharpness regime for smaller thresholds, and a certified computation at every threshold. We do not claim a failure of the original authors' intended independent/exchangeable guarantees.
+
+Normalize the bounded loss to $[0,1]$. Let $n\ge1$ and $\alpha=1/(n+1)$. Let $L_i,L_*:[0,1]\to[0,1]$ be random nonincreasing right-continuous loss curves with $L_i(1),L_*(1)\le\alpha$. The test curve is independent of all calibration curves. The calibration indices are partitioned into $m$ prescribed blocks $I_r$ of sizes $b_r\ge1$, $\sum_r b_r=n$. The block vectors are mutually independent but each block may have arbitrary internal dependence. Use curve laws $P_i,Q$ and pooled law $\bar P=n^{-1}\sum_iP_i$. Total variation is in the sup-event convention. The endpoint conformal threshold is
+\[
+T=\inf\left\{t:\sum_{i=1}^n(1-L_i(t))\ge n\right\},
+\]
+with default $T=1$ if no such point exists. This is the standard unweighted rule at $a=(n+1)(1-\alpha)=n$ in the notation of \cite{Audit}. For original loss bound $B$, multiply our risks by $B$ and use target $B/(n+1)$.
+
+\section{Sharp formulas}
+For $0\le c\le1$ define
+\begin{equation}\label{G}
+G(c)=\max\left\{\prod_{r=1}^m z_r:\ 0\le z_r\le1,\ \sum_{r=1}^m b_rz_r\le nc\right\}.
+\end{equation}
+For $0<c<1$, let $\theta>0$ solve $\sum_r\min(b_r,\theta)=nc$; the optimizer in \eqref{G} is $z_r=\min(1,\theta/b_r)$. At the endpoints set $G(0)=0$, $G(1)=1$.
+
+\begin{theorem}\label{pool}
+If $\operatorname{TV}(\bar P,Q)\le\delta$, $0\le\delta\le1$, the exact maximum is
+\[
+\max\mathbb E L_*(T)=
+\int_0^1 G(\min(u+\delta,1))\,du
+=\delta+\int_\delta^1G(c)\,dc.
+\]
+The stated value is attained by a binary step-loss law with zero terminal losses. If all block sizes are equal, the expression is $\delta+(1-\delta^{m+1})/(m+1)$. At zero shift and unequal sizes it is strictly greater than $1/(m+1)$.
+\end{theorem}
+Here zero pooled shift does not imply zero individual marginal distances: cancellation of heterogeneous marginals is allowed.
+
+\begin{theorem}\label{individual}
+If $\operatorname{TV}(P_i,Q)\le\delta_i$, set $e_r=\min_{i\in I_r}\delta_i$. For $\delta_i\in[0,1]$, the exact maximum is
+\[
+\int_0^1\prod_{r=1}^m\min(1,u+e_r)\,du.
+\]
+Under the maximum individual distance budget $\delta$, this reduces to $\delta+(1-\delta^{m+1})/(m+1)$ for arbitrary block sizes. Under the average individual budget $n^{-1}\sum_i\operatorname{TV}(P_i,Q)\le\delta$, the exact maximum is
+\[
+\max_{\substack{0\le e_r\le1\\\sum_r b_re_r\le n\delta}}
+\int_0^1\prod_{r=1}^m\min(1,u+e_r)\,du.
+\]
+These maxima are also attained by binary paths with zero terminal losses.
+\end{theorem}
+The finite optimization in the average-budget formula is continuous over a compact domain. In the pooled theorem one block recovers the audit's formula at $a=n$, namely $1-(1-\delta)^2/2$; $n$ singleton blocks give $\delta+(1-\delta^{n+1})/(n+1)$.
+
+\section{Crossing-time reduction, including fallback}
+For any curve $L$ let $\tau=\inf\{t:L(t)=0\}$, with default $\tau=1$. At times $t<1$, right continuity and monotonicity give $\{\tau\le t\}=\{L(t)=0\}$. Crossing times are measurable under the rational-evaluation Borel structure. Consequently $T=\max_i\tau_i$, including fallback. Denote the test crossing by $V$, its CDF by $F$, and $p=\Pr(V=1)$, $q=1-p$. For $t<1$, $\mathbb E L_*(t)\le 1-F(t)$; at $t=1$, its expectation is at most $\alpha p$, since paths crossing before one have terminal loss zero. Test independence gives
+\begin{align}
+\mathbb E L_*(T)
+&\le\Pr(T<V)+\alpha p\Pr(T=1)\nonumber\\
+&=\int_{v<1}\Pr(T<v)\,dF(v)
++p[(1-\alpha)\Pr(T<1)+\alpha].\label{fallback}
+\end{align}
+Strict inequalities in this expression handle ties; $V=1$ may mean a terminal crossing or a default.
+
+For $t<1$ put $F_i(t)=\Pr(\tau_i\le t)$ and $z_r(t)=b_r^{-1}\sum_{i\in I_r}F_i(t)$. The elementary comonotone upper bound within each block and the independence of blocks yield
+\begin{equation}\label{product}
+\Pr(T\le t)=\prod_r\Pr(\tau_i\le t\ \forall i\in I_r)
+\le\prod_r\min_{i\in I_r}F_i(t)\le\prod_r z_r(t).
+\end{equation}
+The pooled marginal budget implies $\sum_rb_r z_r(t)\le n(F(t)+\delta)$ by the contraction of total variation under measurable pushforward. Hence $\Pr(T\le t)\le g(F(t))$, where $g(u)=G(\min(u+\delta,1))$. Under individual budgets, \eqref{product} instead gives this same inequality with $g(u)=\prod_r\min(1,u+e_r)$. Both functions are continuous and nondecreasing. Taking left limits gives $\Pr(T<v)\le g(F(v-))$ and $\Pr(T<1)\le g(q)$. In the quantile representation of a CDF, $F(F^{-1}(u)-)\le u$, so
+\[
+\int_{v<1}g(F(v-))\,dF(v)\le\int_0^qg(u)\,du.
+\]
+Thus \eqref{fallback} is bounded by
+\begin{equation}\label{riskbound}
+\int_0^q g(u)\,du+p[(1-\alpha)g(q)+\alpha].
+\end{equation}
+
+To control the last term without losing sharpness, we prove
+\begin{equation}\label{chord}
+g(q+pt)\ge g(q)+(1-g(q))t^m\qquad(0\le t\le1).
+\end{equation}
+For the pooled version choose a maximizing vector $z$ in \eqref{G} at $c=\min(q+\delta,1)$. The vector $(1-t)z+t\mathbf1$ is feasible at $\min(q+pt+\delta,1)$ by concavity of the truncated affine function and its value one at $u=1$. Expanding its product gives a polynomial in $t$ of degree at most $m$, with nonnegative coefficients summing to one and constant $g(q)$. Every positive-degree term has power at least $t^m$ on $[0,1]$, proving \eqref{chord}. For individual budgets each factor $\min(1,u+e_r)$ is concave in $u$ and equals one at $u=1$, so the same product argument applies. Integrating \eqref{chord} shows
+\[
+\int_q^1g(u)\,du\ge p\left[g(q)+\frac{1-g(q)}{m+1}\right]
+\ge p[(1-\alpha)g(q)+\alpha],
+\]
+as $m\le n$ and $\alpha=1/(n+1)$. Thus \eqref{riskbound} is at most $\int_0^1g$. This completes the upper bounds including arbitrary real losses and endpoint fallback. For the average individual budget apply the individual result to actual distances and note $\sum_r b_r e_r\le\sum_i\operatorname{TV}(P_i,Q)\le n\delta$.
+
+\section{Water filling and equality}
+For $0<c<1$ the equation for $\theta$ is uniquely solvable because the sum of truncated coordinates increases continuously and strictly up to saturation. Write $z_r^*=\min(1,\theta/b_r)$. These entries are positive. To maximize their product, maximize the sum of logarithms on positive vectors. At an unsaturated coordinate the log derivative is $b_r/\theta$. At a saturated coordinate the derivative is one, at least $b_r/\theta$, and any feasible change there is nonpositive. The supporting tangent inequality gives
+\[
+\sum_r\log z_r-\sum_r\log z_r^*
+\le \theta^{-1}\sum_r b_r(z_r-z_r^*)\le0.
+\]
+Zero products cannot maximize at $c>0$, and strict concavity gives uniqueness for $0<c<1$. The solution varies continuously and monotonically. Equal sizes give $z_r^*=c$. For unequal sizes and $0<c<1$, the interior vector with every coordinate $c$ violates the log derivative stationarity constraint because the $b_r$ are unequal; hence the strict improvement over $c^m$.
+
+To attain the pooled upper bound, choose test crossing $V$ uniform on $[1/4,3/4]$ with CDF $F$, and test loss $1_{\{t<V\}}$. Independently across blocks choose one shared crossing time $W_r$ per block, with CDF
+\[
+\Pr(W_r\le t)=z_r^*(\min(F(t)+\delta,1)),\qquad 0\le t\le1.
+\]
+The initial mass at $t=0$ is permitted. Every coordinate in that block has loss $1_{\{t<W_r\}}$. The weighted pooled crossing distribution has CDF $\min(F(t)+\delta,1)$ on $[0,1]$, precisely moving the upper $\delta$ quantile mass of the test crossing distribution to zero. Its TV distance to $F$ is $\delta$. The common crossing-to-path map contracts TV, so the pooled curve budget holds. All endpoint losses vanish. The test crossing is continuous and the calibration crossing CDFs are continuous inside its support, so strict and nonstrict comparisons agree almost surely there. Conditional on $V$,
+\[
+\Pr(T<V\mid V)=G(\min(F(V)+\delta,1)).
+\]
+Since $F(V)$ is uniform, the stated risk is attained.
+
+For the individual version take the CDF of $W_r$ to be $\min(F(t)+e_r,1)$ on $[0,1]$. Its curve law is within distance $e_r$ of $Q$ by the same quantile-mass transport, hence satisfies the prescribed individual budgets. Its risk is the corresponding product integral. The average-budget optimizer exists by compactness and yields an attaining law of this form. This proves both theorems.
+
+\section{An inherited sharp regime for smaller thresholds}
+For completeness, write the general normalized target parameter as $a=(n+1)(1-\alpha)$ with $0<\alpha<1$, and take the first crossing of gain sum $a$ (default one). The arbitrary-dependent calibration result in \cite{Audit} at $0<a\le n$ defines $k=\lceil a\rceil$, $w_j=\min(1,a-j+1)$ for $j\le k$, and $x_j=(1-\vartheta/w_j)_+$ with $\sum_jx_j=\min(n\delta,k)$. Its exact upper risk under a pooled budget is
+\[
+1-\frac1{2n}\sum_{j=1}^k w_j(1-x_j)^2.
+\]
+This formula is due to the prior audit, not the present work. It remains sharp under any independent-block decomposition if $a\le\max_r b_r$. Indeed, place the $k$ nonzero weights in one largest block and assign all other coordinates zero weight. Draw a common uniform $U$ in that block; each nonzero calibration gain jumps from zero to $w_j$ at $s(U)=1/4+U/2$ and reaches one at time one. The other blocks are deterministic, so independence holds and the threshold is $s(U)$. Independently choose the test path by a uniform index among all $n$ weights (including zeros) and a uniform $V$, erasing the early jump if $j\le k$ and $V<x_j$. The pooled marginal mixture couples to this test law at mismatch probability at most $\sum_jx_j/n\le\delta$. The expected test gain is exactly
+\[
+\frac1n\sum_j w_j\Pr(x_j\le V\le U)=\frac1{2n}\sum_jw_j(1-x_j)^2.
+\]
+Thus the existing upper bound is attained. This observation only concerns the pooled constraint; it does not require the individual distances to be small. If $a>n$, the rule always defaults to one and the exact worst risk is $\alpha$, attained by constant losses $\alpha$.
+
+The explicit formulas here accordingly cover the pooled regime $0<a\le\max b_r$, all block sizes at $a=n$, and fallback $a>n$. The intermediate regime $\max b_r<a<n$ has no closed formula in this work; the following theorem gives certified computation of the exact optimum there as well.
+
+
+\section{All thresholds: a certified finite-algebraic characterization}
+The preceding intermediate-threshold question admits a complete computational answer, even though an elementary closed formula is not supplied. This section permits any $0\le\alpha<1$, $a=(n+1)(1-\alpha)>0$, and writes $Y_i=1-L_i$ for nondecreasing right-continuous gains, $Y_i(1)\ge1-\alpha$. The threshold is the first time their sum reaches $a$, with default one. Let $S$ be the sharp supremum of $\mathbb E[1-Y_*(T)]$ under the prescribed independent blocks, independent test, and any of the pooled, individual, maximum-individual or average-individual TV budgets above (also combinations of these constraints).
+
+For integers $K,q\ge1$ let $\mathcal V_{K,q}$ be the finite class of all nondecreasing right-continuous gains with values in $\{0,1/K,\ldots,1\}$, jumps only on the regular time grid $\{0,1/D,\ldots,1\}$, $D=2q+4$, and endpoint at least $1-\alpha$. Let $S_{K,q}$ be the maximum of the same risk with all paths restricted to this finite class and with the same independence and TV constraints.
+
+\begin{theorem}\label{computable}
+For every such choice of parameters,
+\[
+0\le S-S_{K,q}\le \frac1K+\frac{n+1}{q}.
+\]
+The finite problem is polynomial maximization over a compact polytope. For rational $\alpha$ and rational TV bounds its exact optimum is a computable real algebraic number. Accordingly the full sharp risk can be approximated to any specified additive error with a certified interval, for every number of calibration paths, threshold and independent-block decomposition. This is an exact limit characterization, but no polynomial-time complexity or closed-form claim is made.
+\end{theorem}
+\begin{proof}
+First discretize amplitudes upward with right-continuous regularization. Define, for $t<1$,
+\[
+R_KY(t)=\lim_{s\downarrow t,\ s>t}\frac{\lceil KY(s)\rceil}{K},
+\qquad R_KY(1)=\frac{\lceil KY(1)\rceil}{K}.
+\]
+Monotonicity and the finite palette give the limit and right continuity. The original path's right continuity implies
+\[
+Y(t)\le R_KY(t)\le \min(1,Y(t)+1/K).
+\]
+This is a common measurable map on paths: the limits can use rational $s$. It preserves the endpoint condition, block independence, and contracts every listed TV distance by pushforward (the pooled mixture commutes with a common pushforward). The rounded threshold $T_K$ is no later than the original $T$, since every originally feasible point remains feasible. By monotonicity of the original test gain, $R_KY_*(T_K)\le Y_*(T)+1/K$. Thus the maximum risk can decrease by at most $1/K$ in this step.
+
+A palette path is represented by its $K$ crossing times
+\[
+\tau_\ell=\inf\{t:Y(t)\ge\ell/K\},\qquad \ell=1,\ldots,K,
+\]
+with $\tau_\ell=\infty$ if the set is empty. Finite crossings are attained by monotonicity and right continuity (including crossing at time one). Therefore
+$Y(t)=K^{-1}\sum_{\ell=1}^K \mathbf1_{\{\tau_\ell\le t\}}$.
+These crossing times are measurable, since strict crossing-time inequalities before one can be tested at rational points and endpoint crossing is tested separately.
+
+Form the probability measure $\rho$ on the ordered compact space $[0,1]\cup\{\infty\}$ by averaging the $(n+1)K$ marginal crossing distributions of all rounded calibration and test paths. Include $0,1,\infty$ and the distinct $\rho$ quantile values at levels $j/q$, $j=1,\ldots,q-1$, as cutpoints. Partition into singleton cutpoints and intervening open intervals, omitting empty bins. Every nonsingleton bin has $\rho$ mass at most $1/q$: if an interval had more mass, a quantile level $j/q$ strictly between the CDF just after its left cutpoint and the CDF just before its right cutpoint would have its quantile strictly inside. There are at most $2q+1$ finite bins. Assign these distinct regular grid times in their order, with $\{0\}$ mapped to zero and $\{1\}$ to one; map $\infty$ to itself. The resulting common measurable nondecreasing map $\beta$ preserves ties and strictly separates different bins. Replace each crossing time by $\beta(\tau_\ell)$ and reconstruct the path from the indicators. The new paths belong to the fixed finite class $\mathcal V_{K,q}$, regardless of the original quantile locations. This common path map again preserves block independence and contracts all TV constraints.
+
+With rounded gains, the threshold $T_K$ is the time of the $\lceil Ka\rceil$th calibration level crossing, unless that index exceeds $nK$ or there are insufficient finite crossings, in which case fallback occurs. Because $\beta$ preserves weak order and the endpoint, the compressed threshold equals $\beta(T_K)$, including ties and fallback. The test gain can increase when evaluated at this new threshold only through test crossing times $\tau_\ell^*>T_K$ lying in the same bin as $T_K$. Singleton bins permit no such time. In a nonsingleton bin $C$, conditional on $T_K$, independence of the test implies
+\[
+\mathbb E\left[\frac1K\sum_{\ell=1}^K\mathbf1_{\{\tau_\ell^*\in C\}}\ \middle|\ T_K\right]
+\le \frac{(n+1)K\rho(C)}K
+\le \frac{n+1}{q}.
+\]
+The expected excess gain is bounded by this count; no gain is added by fallback at one. Thus the expected loss may decrease by at most $(n+1)/q$ in time compression. Combining the two common maps proves the error bound for every admissible original law and hence for their supremum. Since the finite class is a subclass, the opposite bound is immediate.
+
+To describe the finite optimization explicitly, use a probability mass variable for each configuration of paths in $\mathcal V_{K,q}^{|I_r|}$ in each block, and for each test path in $\mathcal V_{K,q}$. Each law lies in a finite simplex. Individual calibration marginals are linear sums of the corresponding block-law masses; the pooled marginal is their average. TV constraints are one-half of finite $\ell^1$ distances, expressible by linear auxiliary bounds (the auxiliary variables may be capped at one). The objective sums the deterministic test loss at the corresponding selected threshold over all block configurations and test paths, multiplied by their product probabilities. This is a polynomial with rational coefficients, because the palette and time grid are rational and each threshold is selected by a fixed comparison. The feasible domain is compact and nonempty (all paths may equal the constant gain one). For rational input budgets the polytope is rational. Quantifier elimination over real closed fields computes its exact maximum as a real algebraic number. The theorem produces a uniform error certificate by taking $K$ large and $q$ larger than $n+1$ times the desired reciprocal accuracy; no rate of actual computation is asserted. The same reasoning applies when all endpoints are required to equal one, since both discretizations preserve that property.
+\end{proof}
+
+This characterization respects simultaneous time consistency: it does not assume that pointwise extremal distributions of independent sums at different thresholds can be assembled into monotone paths. It also avoids any regularity hypothesis on jump-time laws, because deterministic atoms are preserved by singleton quantile bins. The exact all-zero formula in Theorems~\ref{pool}--\ref{individual} is substantially simpler than the finite-algebraic computation, and the inherited regime above is another closed-form special case.
+
+\paragraph{Disclosure.}
+The sharp block-maximum CDF relation is classical (see also the order-statistic literature \cite{Rychlik}), and the arbitrary-dependence and original conformal guarantees are antecedents. Our contribution is the pooled heterogeneous water-filling integral, exact simultaneous TV realization, individual-budget variants, and fallback proof at the all-zero endpoint, together with the uniform-error finite-algebraic characterization at every threshold. This mathematical work was developed with substantial AI assistance and independent internal checks; it has not undergone external peer review. Priority remains subject to further literature review.
+
+\begin{thebibliography}{9}
+\bibitem{CRC} A. N. Angelopoulos, S. Bates, A. Fisch, L. Lei and T. Schuster, \emph{Conformal Risk Control}, ICLR 2024, arXiv:2208.02814v4, Section 4.1 and Proposition 3 (published Proposition 4).
+\bibitem{Audit} B. Stone, \emph{Mathematical audits: How much can dependence change conformal risk?}, 28 December 2026, \url{https://github.com/blakestone-x/math/tree/main/Mathematical-Audits/2026-12-28/shift}. Reviewed README blob \texttt{a3309d19b67cf4615dfc2a63809ee44931cd0887}.
+\bibitem{Rychlik} T. Rychlik, \emph{Stochastically extremal distributions of order statistics for dependent samples}, Statist. Probab. Lett. 13 (1992), 337--341. Classical dependent order-statistic bounds; see the prior audit for further references.
+\end{thebibliography}
+\end{document}
+
