@@ -1,0 +1,112 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The finiteness of local multiset dimension is NP-complete\\on false-twin-free graphs of diameter two}
+\author{Blake Stone\\\small Independent research, with substantial OpenAI AI assistance}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A local multiset resolving set distinguishes the endpoints of every edge by their unordered multisets of distances to the selected vertices. Such a set need not exist. We prove that deciding its existence is NP-complete, even for graphs of diameter two having a unique universal vertex, distinct open neighborhoods, and no true twin class of size greater than two. The complementary infiniteness problem is coNP-complete. The reduction from binary lucky labeling uses only linearly many vertices and gives an exact solution-count correspondence. This provides a complexity obstruction complementary to the structural characterization of He (2026) for the question posed by Farhan, Klav\v zar, Kuziak and Yero (2026).
+\end{abstract}
+
+\section{The decision problem}
+
+All graphs here are finite, undirected and simple. In a connected graph $G$, a subset $S\subseteq V(G)$ is a \emph{local multiset resolving set} if, for every edge $uv$, the multisets
+\[
+ \{\!\{d_G(u,s):s\in S\}\!\},\qquad
+ \{\!\{d_G(v,s):s\in S\}\!\}
+\]
+are unequal. This includes edges incident with selected vertices. The local multiset dimension $\operatorname{ldim}_{m}(G)$ is the minimum size of such a set, and is infinite if none exists. The survey of Farhan, Klav\v zar, Kuziak and Yero \cite[Section 2.1 and Problem~15]{FKKY} asks for a characterization of graphs of infinite local multiset dimension. He subsequently gave an exact characterization using the quotient by equal open neighborhoods and a signed counting criterion \cite[Sections 2--5]{He}. We address a separate computational question: how hard is it to decide whether the dimension is finite? This is also distinct from the earlier NP-completeness theorem for the \emph{nonlocal} multiset dimension of Hakanen and Yero \cite{HY}.
+
+Vertices with identical open neighborhoods are called false twins. Vertices with identical closed neighborhoods are called true twins.
+
+\begin{theorem}\label{thm}
+Deciding whether $\operatorname{ldim}_m(G)<\infty$ is NP-complete, even for connected graphs of diameter exactly two with a unique universal vertex, no false twins, and true twin classes of size at most two. On the same class, deciding whether $\operatorname{ldim}_m(G)=\infty$ is coNP-complete.
+
+More precisely, from a finite simple graph $H$ on $n\ge2$ vertices we construct such a graph $G$ on $9n+7$ vertices. Its local multiset resolving sets correspond bijectively to lucky labelings $a:V(H)\to\{1,2\}$, together with $4n+4$ independent binary choices. Here a lucky labeling satisfies
+\[
+  \sum_{u\in N_H(v)}a(u)\ne\sum_{u\in N_H(w)}a(u)
+  \quad(vw\in E(H)).
+\]
+\end{theorem}
+
+\section{The reduction}
+
+\begin{lemma}\label{lem}
+In a graph of diameter at most two, put $x(v)=\mathbf 1_{\{v\in S\}}$ and $z(v)=|N_G(v)\cap S|$. An edge $uv$ is resolved by $S$ if and only if $(x(u),z(u))\ne(x(v),z(v))$. In particular an adjacent true twin pair must contain exactly one selected vertex.
+\end{lemma}
+\begin{proof}
+The distance multiset consists of $x(v)$ zeros, $z(v)$ ones, and $|S|-x(v)-z(v)$ twos. These multiplicities prove the first assertion. On a true twin edge, the endpoints have the same neighbors outside the pair. If their membership bits are equal, their selected-neighbor counts are equal too, and the edge is unresolved. If the membership bits differ, the zero counts differ.
+\end{proof}
+
+The source of hardness is binary lucky labeling, also called additive labeling. Ahadi, Dehghan, Kazemi and Mollaahmadi \cite[Theorem~1]{ADKM} prove that deciding if the minimum lucky number is exactly two is NP-complete even for planar three-colorable graphs. The lucky number is one exactly when adjacent vertices always have different degrees \cite[p.~110]{ADKM}, a polynomial-time test. Thus existence of a lucky labeling from $\{1,2\}$ is NP-complete: map instances of lucky number one to a fixed negative instance $K_3$, and leave other instances unchanged. On a clique, all labels must differ, so $K_3$ is indeed negative. Instances of order less than two are trivial. We use only this known binary-labeling hardness, and do not claim a new theorem about lucky labeling itself.
+
+Let $H$ be the input graph, $d_v=|N_H(v)|$, and $M=2n+3$. Construct $G$ from the following disjoint groups of vertices:
+\begin{enumerate}
+\item A core pair $P_v=\{p_v^0,p_v^1\}$ for each $v\in V(H)$.
+\item A variable vertex $y_v$ for each $v\in V(H)$.
+\item Common auxiliary pairs $C_i$ for $1\le i\le M$.
+\item A private auxiliary pair $D_v$ for each $v\in V(H)$.
+\item One hub $h$.
+\end{enumerate}
+Every specified pair spans one edge. Join every vertex of $P_v$ to every vertex of $P_w$ precisely when $vw\in E(H)$. Join $y_v$ to both vertices of each $P_u$ with $u\in N_H(v)$, to both vertices of every $C_i$, and to both vertices of $D_v$. Finally join $h$ to every other vertex. There are no other edges.
+
+The resulting graph is simple, has $5n+2M+1=9n+7$ vertices, and is constructed in polynomial time. Its diameter is exactly two: the hub is universal and distinct variable vertices are nonadjacent. Each specified pair consists of adjacent true twins.
+
+\subsection{Necessity}
+
+Suppose $S$ is a local multiset resolving set. Lemma~\ref{lem} forces exactly one selected vertex in each core, common, and private pair. Write $b_v=x(y_v)$, $e=x(h)$, and $B=\sum_v b_v$. For a vertex $p\in P_v$, the selected-neighbor count is
+\begin{equation}\label{eq:core}
+ z(p)=d_v+\sum_{u\in N_H(v)}b_u+1-x(p)+e .
+\end{equation}
+For each $vw\in E(H)$, the selected vertex of $P_v$ is adjacent to the selected vertex of $P_w$. These vertices have equal membership bits. Hence their counts must differ; subtracting the common terms of \eqref{eq:core} yields
+\[
+ \sum_{u\in N_H(v)}(1+b_u)\ne
+ \sum_{u\in N_H(w)}(1+b_u).
+\]
+Thus $a(u)=1+b_u$ is a lucky labeling of $H$ with labels in $\{1,2\}$.
+
+\subsection{Sufficiency and exact counting}
+
+Conversely take any such lucky labeling, set $b_v=a(v)-1$, select the variables with bit one, arbitrarily select one vertex in each specified pair, and choose either hub membership bit $e$. The twin edges resolve by their differing membership bits. Every edge between core pairs resolves either by differing bits or by differing lucky sums in \eqref{eq:core}. The other neighbor counts are as follows:
+\[
+\begin{aligned}
+ z(y_v)&=M+1+d_v+e,\\
+ z(c)&=B+1-x(c)+e &&(c\in C_i),\\
+ z(t)&=b_v+1-x(t)+e &&(t\in D_v),\\
+ z(h)&=M+2n+B .
+\end{aligned}
+\]
+Core counts are at most $2n$; common-pair counts at most $n+2$; private-pair counts at most three. A variable count is at least $M+1=2n+4$, strictly larger than all of these. Moreover variable counts are at most $M+n+1$, while $z(h)\ge M+2n>M+n+1$ because $n\ge2$. The hub count also exceeds all core and auxiliary counts. Consequently every variable-to-core edge, variable-to-auxiliary edge and hub edge resolves by unequal counts. These are all remaining edge types.
+
+The two directions give a bijection: the lucky labeling is read from the variable membership bits, the pair choices are read directly from $S$, and the hub bit is unconstrained. There are $2n+M=4n+3$ specified pairs. If $L(H)$ denotes the number of lucky labelings with labels in $\{1,2\}$, then the number of local multiset resolving sets of $G$ is exactly
+\[
+ 2^{4n+4} L(H).
+\]
+We do not assert a counting-complexity classification for $L(H)$.
+
+\subsection{Verifying the graph restrictions}
+
+The hub is uniquely universal. Each core vertex misses all common-pair vertices, each auxiliary vertex misses all core vertices, and each variable misses the other variables.
+
+No two adjacent vertices can have equal open neighborhoods in a loopless graph. For two nonadjacent vertices $p,q$ in different specified pairs, the mate of $p$ distinguishes their neighborhoods: it is adjacent to $p$ and not to $q$, since the two members of $p$'s pair have identical outside adjacency. The same test applies when $p$ is a pair vertex and $q=y_v$ is a nonadjacent variable. Distinct variables have different private-pair neighbors. The unique universal vertex has no false twin. Thus there are no false twins.
+
+To check that true twin classes contain at most two vertices, it suffices to examine edges outside the specified pairs. For two adjacent core pairs $P_v,P_w$, the variable $y_v$ distinguishes them. For a variable-to-core or variable-to-private edge, any common-pair vertex distinguishes the endpoints. For a variable-to-common edge, another variable distinguishes them. The universal vertex has no true twin because it is uniquely universal. This exhausts the edges and proves the restriction.
+
+\subsection{Complexity and scope}
+
+A proposed set $S$ can be verified in polynomial time by shortest paths and distance histograms, or by the counts in Lemma~\ref{lem} on the restricted class. The graph restrictions are also polynomial-time recognizable. The construction uses $O(n)$ vertices and $O(n^2)$ edges. Existence of a local multiset resolving set is therefore NP-complete on that class, and its complement is coNP-complete. This proves Theorem~\ref{thm}.
+
+This result complements, but does not replace, He's exact structural criterion \cite{He}: even when the quotient by equal open neighborhoods is trivial (all classes are singletons), finiteness recognition is NP-complete. In particular we make no claim of the first general characterization in Problem~15, no claim that NP differs from coNP, and no approximation-hardness claim for the finite minimum value. Earlier NP-completeness results for global and outer multiset resolving sets concern different decision problems.
+
+\begin{thebibliography}{9}
+\bibitem{ADKM} A. Ahadi, A. Dehghan, M. Kazemi and E. Mollaahmadi, Computation of lucky number of planar graphs is NP-hard, \emph{Information Processing Letters} \textbf{112} (2012), 109--112. \href{https://doi.org/10.1016/j.ipl.2011.11.002}{doi:10.1016/j.ipl.2011.11.002}.
+\bibitem{FKKY} M. Farhan, S. Klav\v zar, D. Kuziak and I. G. Yero, Multiset resolvability parameters in graphs: A survey with new results and open problems, July 2026. \href{https://arxiv.org/abs/2607.10311v1}{arXiv:2607.10311v1}.
+\bibitem{HY} A. Hakanen and I. G. Yero, Complexity and equivalency of multiset dimension and ID-colorings, \emph{Fundamenta Informaticae} \textbf{191} (2024), 315--330.
+\bibitem{He} Z. He, Local multiset dimension on graphs with repeated open neighborhoods, WRS preprint, December 27, 2026. \href{https://worldresearchstate.com/research/papers/WRS-P013007/v/1/}{WRS-P013007-v1}.
+\end{thebibliography}
+\end{document}

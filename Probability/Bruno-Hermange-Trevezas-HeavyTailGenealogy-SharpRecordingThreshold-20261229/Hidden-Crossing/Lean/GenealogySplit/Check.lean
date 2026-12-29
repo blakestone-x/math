@@ -1,0 +1,13 @@
+import Full
+#print axioms GenealogySplitFormal.tree_invariant
+#print axioms GenealogySplitFormal.forest_invariant
+#print axioms GenealogySplitFormal.exact_duplicate_loss
+#print axioms GenealogySplitFormal.bounded_duplicate_loss
+#print axioms GenealogySplitFormal.tree_active_iff
+#print axioms GenealogySplitFormal.occupied_le_sum
+#print axioms GenealogySplitFormal.pairs_bound
+#print axioms GenealogySplitFormal.excess_le_choose
+#print axioms GenealogySplitFormal.local_excess_bounds
+#print axioms GenealogySplitFormal.child_sum
+#print axioms GenealogySplitFormal.child_occupied
+#print axioms GenealogySplitFormal.actual_branch_excess_bound
