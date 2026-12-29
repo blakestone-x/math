@@ -1,0 +1,24 @@
+import Full
+#print axioms OrdinalPackingFormal.excess_mono
+#print axioms OrdinalPackingFormal.repair_one
+#print axioms OrdinalPackingFormal.sum_excess_mono
+#print axioms OrdinalPackingFormal.repair_all
+#print axioms OrdinalPackingFormal.pot_nonneg
+#print axioms OrdinalPackingFormal.bellman
+#print axioms OrdinalPackingFormal.walk_cost_bound
+#print axioms OrdinalPackingFormal.walkCost_sum
+#print axioms OrdinalPackingFormal.exact_excess_bound
+#print axioms OrdinalPackingFormal.avg_add
+#print axioms OrdinalPackingFormal.avg_sub
+#print axioms OrdinalPackingFormal.avg_zero
+#print axioms OrdinalPackingFormal.avg_list_sum
+#print axioms OrdinalPackingFormal.avg_choice
+#print axioms OrdinalPackingFormal.free_tail_insert
+#print axioms OrdinalPackingFormal.avg_card
+#print axioms OrdinalPackingFormal.avg_layer
+#print axioms OrdinalPackingFormal.cost_excess
+#print axioms OrdinalPackingFormal.avg_excess_univ
+#print axioms OrdinalPackingFormal.avg_fin_sum
+#print axioms OrdinalPackingFormal.finite_ordinal_packing
+#print axioms OrdinalPackingFormal.chooseBits_sound
+#print axioms OrdinalPackingFormal.ordinal_one_twentysecond

@@ -1,0 +1,191 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\opt}{OPT}
+\DeclareMathOperator{\Bin}{Bin}
+\title{Full ordinal multipacking: deterministic linear packings, fixed-parameter tractability, and unrestricted-dimensional Euclidean hardness}
+\author{Blake Stone\\\small Independent research, with substantial OpenAI AI assistance}
+\date{December 29, 2026}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a finite set of $n$ points, let each centered neighborhood consist of its center and a prescribed number of nearest other points. A full ordinal multipacking occupies at most half of every centered neighborhood of size at least two. We give a deterministic polynomial-time construction of a multipacking of size at least $137n/3000$ for $n\ge2$, even for arbitrary center-dependent orderings. This yields a factor $1500/137<11$ approximation, fixed-parameter tractability in the requested packing size, and a linear vertex kernel in the ordinal representation. A biased-walk Green function evaluates the total expected excess of random prefixes exactly. We also prove NP-completeness for rational Euclidean input when dimension is unrestricted: an explicit private-pair independent-set gadget, reservoir padding, and rational near-simplex realization preserve the exact optimum. These results address algorithmic and higher-dimensional aspects of the full multipacking problem of Das, Das, Islam, Mitra and Roy. The polynomial-time complexity in any fixed Euclidean dimension, including the plane, is not settled here.
+\end{abstract}
+
+\section{Setting and results}
+Das et al.\ \cite{source} define a Euclidean multipacking using nearest-neighbor ranks rather than absolute metric radii. Their $N_s[v]$ consists of $v$ and its $s$ nearest other points, and an $r$-multipacking has $|M\cap N_s[v]|\le(s+1)/2$ for every $1\le s\le r$. The full problem imposes all these constraints. Their Section 5 proves planar $2$-multipacking NP-hardness and fixed-parameter tractability; Section 6 leaves full multipacking complexity and the exact universal size threshold open and asks for higher-dimensional extensions. See also Islam's thesis \cite{thesis}. Integer-radius multipacking on graphs is a different constraint system, studied for instance in \cite{graphmp}; its hardness does not by itself imply our ordinal result.
+
+For a finite labeled set $V$, $n=|V|$, assign each center $v$ a total order of the other $n-1$ elements. Let $P_k(v)$ be $v$ together with its first $k-1$ other elements. Define a full ordinal multipacking to be a subset $M\subseteq V$ satisfying
+\begin{equation}
+ 2|M\cap P_k(v)|\le k,\qquad v\in V,\quad 2\le k\le n. \label{constraint}
+\end{equation}
+For Euclidean points with pairwise distinct distances, ordering by Euclidean distance gives exactly the source definition with $k=s+1$. The algorithm below also permits arbitrary tie-breaking. For arbitrary orders the lists need not be symmetric or even geometrically realizable.
+
+\begin{theorem}\label{thm:algorithm}
+For every system of $n\ge2$ center-dependent orders, there is a deterministic polynomial-time algorithm yielding a full ordinal multipacking of size at least $137n/3000>n/22$. In particular:
+\begin{enumerate}
+\item Maximum full ordinal multipacking has a polynomial-time approximation factor $1500/137<11$.
+\item Decision for requested cardinality $h$ is fixed-parameter tractable in $h$, with a linear vertex kernel in the ordinal model and an ordinal encoding of size $O(h^2\log(h+2))$ bits.
+\item The source's planar universal threshold $\mathrm{MMP}(h)$ is at most $22h$. The same sufficient threshold holds in every dimension and for arbitrary orders.
+\end{enumerate}
+\end{theorem}
+The kernel statement is about vertex counts and ordinal representation, not a same-dimensional geometric bit kernel for arbitrary precision coordinates.
+
+\begin{theorem}\label{thm:hard}
+Full Euclidean ordinal multipacking decision with rational-coordinate points and pairwise distinct Euclidean distances is NP-complete when the ambient dimension is part of the input. Hard instances can have all distances arbitrarily close in relative spread to those of a regular simplex (in particular within any prescribed inverse-polynomial relative tolerance).
+\end{theorem}
+The polynomial reductions below use exact rational squared distances. They do not solve the fixed-dimensional planar complexity question of \cite{source,thesis}.
+
+\section{Random alteration and its exact excess}
+Write $x_+=\max(x,0)$. Select $S\subseteq V$ by independent Bernoulli probability $p\in(0,1/2)$, and define
+\[
+ F(S)=|S|-\sum_{v\in V}\sum_{k=2}^{n}
+ \left(|S\cap P_k(v)|-\lfloor k/2\rfloor\right)_+.
+\]
+For any initial subset $S$, process every listed prefix once in a fixed order. When the current subset violates a constraint, delete exactly its current excess number of selected elements from that prefix. Deletions cannot create violations of previously processed upper-bound constraints. The number deleted at any prefix is at most its initial excess. Thus the final subset is feasible and has cardinality at least $F(S)$. Duplicate listed prefixes cause no difficulty.
+
+Every $k$-element prefix contains a binomial $\Bin(k,p)$ number of initially selected points, even though these random counts are not jointly independent. Hence
+\begin{equation}
+ \mathbb EF(S)\ge n\left[p-\sum_{k=2}^\infty
+ \mathbb E(\Bin(k,p)-\lfloor k/2\rfloor)_+\right]. \label{excess}
+\end{equation}
+The infinite sum is readily evaluated by a nearest-neighbor walk.
+
+\begin{lemma}\label{lem:green}
+Put $q=1-p$. For $0<p<1/2$,
+\[
+ \sum_{k=0}^\infty \mathbb E(\Bin(k,p)-\lfloor k/2\rfloor)_+
+ =\frac{p q^2}{(1-2p)^3}.
+\]
+\end{lemma}
+\begin{proof}
+Let $D_k$ be the integer walk starting at zero with increments $+1$ of probability $p$ and $-1$ of probability $q$. The excess has the same law as $(\lceil D_k/2\rceil)_+$. Set $r=p/q$. For a positive integer $j$ the probability of ever hitting $j$ is $r^j$: stop the martingale $(q/p)^{D_k}$ at $j$ or $-L$. The stopped process is bounded and absorption occurs almost surely (blocks of $j+L$ equal increments give a uniform positive chance of exit). The probability of hitting $j$ first is
+\[
+ \frac{1-(q/p)^{-L}}{(q/p)^j-(q/p)^{-L}}\longrightarrow r^j.
+\]
+The first-hit events increase to eventual hitting as $L\to\infty$. By the strong law the walk tends to $-\infty$, so hitting zero from one has probability one. By translation the probability from minus one is $r$. Starting at $j$, its probability of returning after leaving is $p+qr=2p$. The strong Markov property gives expected visits to $j$ starting there, including the initial visit, equal to $1/(1-2p)$. Starting at zero, the expected visits to a positive $j$ equal $r^j/(1-2p)$.
+
+All terms being nonnegative, Tonelli's theorem gives
+\[
+ \sum_{k\ge0}\mathbb E(\lceil D_k/2\rceil)_+
+ =\frac{1}{1-2p}\sum_{j\ge1}\lceil j/2\rceil r^j
+ =\frac{r(1+r)}{(1-2p)(1-r^2)^2}.
+\]
+The second equality groups $j=2a-1,2a$, using $\sum_{a\ge1} a x^{a-1}=(1-x)^{-2}$. Substituting $r=p/q$ yields the formula.
+\end{proof}
+The $k=0$ term is zero; the artificial $k=1$ term is $p$, and the latter is not a constraint in \eqref{constraint}. Consequently \eqref{excess} gives
+\[
+ \mathbb EF(S)\ge np\left[2-\frac{q^2}{(1-2p)^3}\right].
+\]
+Take $p=1/12$ and $q=11/12$. The ratio in brackets is $q^2/(1-2p)^3=363/250$, so $\mathbb EF(S)\ge137n/3000$.
+
+\section{Derandomization and parameterized consequences}
+Assign the $n$ selection bits in fixed order by conditional expectation. Given a partial assignment, for each prefix let $a$ be its assigned ones and $b$ its unassigned vertices. Its conditional expected excess is exactly
+\[
+ \sum_{\ell=0}^{b}
+ (a+\ell-\lfloor k/2\rfloor)_+\binom b\ell
+ p^\ell q^{b-\ell}.
+\]
+The conditional expected subset size is the total assigned ones plus $p$ times the unassigned count. Thus each conditional expectation of $F$ is computed by a sum of at most $n(n-1)$ prefix expressions, each with at most $n+1$ terms. For the next bit, the weighted mean of the two conditional values is the current expectation. Choose the larger. After all assignments, $F(S)\ge137n/3000$. Exact arithmetic is polynomial: common denominators divide $12^n$ and the binomial coefficients and intermediate sums have polynomial bit lengths. Repair the resulting subset as above. This proves the constructive bound in Theorem \ref{thm:algorithm}, using classical alteration, gambler's ruin and conditional expectation rather than a geometry-specific independence property.
+
+Since $P_n(v)=V$, all feasible subsets have size at most $\lfloor n/2\rfloor$ for $n\ge2$. The approximation follows by taking the ratio to the guaranteed output. For $h\ge1$, $n\ge22h$ is automatically a YES instance and the algorithm produces a witness, because $137\cdot22=3014>3000$. Otherwise exhaustive search over fewer than $22h$ vertices takes $O(2^{22h}\mathrm{poly}(\text{input size}))$ time. On these reduced instances the $n$ order lists can be encoded with $O(h^2\log(h+2))$ bits. A YES instance may be replaced by a fixed YES instance for the kernel. Cases $n=0,1$ or $h=0$ are immediate. In Euclidean rational input the order lists are obtained by sorting exact squared distances; the representation compresses coordinates but does not imply a bit kernel in the same geometric dimension. The algorithm satisfies all prefixes and hence also every truncated system. The source's threshold is bounded by $22h$ since all $n\ge22h$ work; no exact threshold or optimal numerical constant is asserted.
+
+\section{Symmetric orders and an independent-set gadget}
+For the hardness proof, an ordinal instance is specified by assigning a symmetric weight to every unordered pair, with all weights distinct. There is no triangle inequality requirement at this stage. The $2$-multipacking variant imposes only $k=2,3$; provided there are at least three points this is equivalent to selecting at most one element in each $P_3(v)$.
+
+Let $G=(V_G,E_G)$ be a nonempty finite simple graph, $\alpha(G)$ its independence number. For each vertex create a candidate $u_v$. Introduce auxiliaries $A$ consisting of three hubs $H_1,H_2,H_3$ and a witness $w_e$ for every edge $e$. For every auxiliary $a$ introduce two private pairs $(p_{a,1},q_{a,1})$, $(p_{a,2},q_{a,2})$, all disjoint. The ordinal instance has $L=|V_G|+5|A|\ge16$ points.
+
+Assign pair weights in the following disjoint bands, with a globally distinct positive rational perturbation less than $1/10$ for every pair:
+\begin{center}
+\begin{tabular}{ll}
+Pair category&Base weight\\\hline
+Two hubs&1\\
+Private mates&2\\
+A candidate and $H_1$ or $H_2$&3\\
+A witness and either candidate endpoint of its edge&4\\
+An auxiliary and any of its four private points&5\\
+All other pairs&10
+\end{tabular}
+\end{center}
+For example, the perturbation may be the pair's index divided by ten times the number of pairs plus ten. The first two neighbors of each candidate are $H_1,H_2$; those of a hub are the other two hubs; those of a witness are its two edge endpoints; those of a private point are its mate and owning auxiliary. Thus a private point occurs in no centered triple other than its own pair's triple (which has the same three elements for the two mate centers).
+
+If an auxiliary $a$ is selected, neither private pair has any selected element. Replacing $a$ by one element from each of its two pairs increases the packing size by one and preserves all triple constraints. Thus every maximum ordinal $2$-multipacking avoids the auxiliaries. In their absence one may select one element from each private pair, and the candidate set is independent in $G$ because of the witness triples. Conversely every independent set with one representative from each private pair is feasible. Therefore the $2$-multipacking optimum is exactly
+\begin{equation}
+ \opt_2=\alpha(G)+2|A|. \label{eq:mis}
+\end{equation}
+This explicitly reduces the classical Independent Set problem \cite{karp} to symmetric ordinal $2$-multipacking without relying on the planar reduction in \cite{source}.
+
+\section{An exact reservoir reduction to the full problem}
+\begin{lemma}\label{lem:reservoir}
+Given any $L$-point symmetric ordinal instance with globally distinct pair weights, $L\ge4$, one can construct in polynomial time a symmetric ordinal instance of $4L$ points having full multipacking optimum $\opt_2+L$.
+\end{lemma}
+\begin{proof}
+Call the original set $U$, and put $T=L$. Introduce reservoir triples
+$W_b=\{w_{b,0},w_{b,1},w_{b,2}\}$ for $1\le b\le T$, with designated member $w_{b,2}$.
+
+Let $B=10(T+1)^2$. Replace the original pair weights by their global ranks plus $B$. For each $i\in U$, denote by $r_i^{(2)},r_i^{(3)}$ its second and third nearest original weights. These integers differ by at least one. Assign
+\[
+ w(i,w_{b,t})=r_i^{(2)}+\frac{3(b-1)+t+1}{3T+1},\qquad t=0,1,2 .
+\]
+Thus an original center sees its first two original neighbors, then all reservoir triples in contiguous groups in the order of $b$, designated member last in each group, and finally the remaining original neighbors in their original relative order.
+
+Within each reservoir triple assign base weight one. For distinct triples $W_b,W_c$ set
+\[
+ w(w_{b,t},w_{c,t'})=10+4R_{bc}+(t+t')/4,
+\]
+where $R_{bc}=R_{cb}$ enumerates the unordered pairs of distinct triples by distinct integers $1,\ldots,\binom T2$. The triple bands are disjoint and their weights lie below $B$. Hence a reservoir center sees first its own other two members, then all other reservoir triples contiguously with each designated member last, then all originals. Perturb every pair weight by distinct positive rational amounts less than $1/[100(3T+1)]$. Since the base weights have denominators dividing $4(3T+1)$, this makes all weights distinct and preserves all established strict comparisons. Every bit length is polynomial in $\log L$ and symmetry is preserved.
+
+Any full multipacking restricts to an ordinal $2$-multipacking on $U$, as its first three-element prefixes are unchanged, and selects at most one from each reservoir triple. This gives the upper bound $\opt_2+T$.
+
+For the lower bound let $S$ be any ordinal $2$-multipacking of $U$, and select $M=S\cup\{w_{b,2}:1\le b\le T\}$. At an original center the prefixes $k=2,3$ obey the original constraints. Then, after $v$ complete reservoir triples and $r$ elements of the next triple ($0\le r\le2$), the prefix size is $3+3v+r$, and its selected count is at most $1+v$ since the partial triple contributes no selected element. The inequality $2(1+v)\le3+3v+r$ holds. After all reservoir triples, an additional $r\le L-3$ original points give at most $1+T+r$ selections among $3+3T+r$ points, and $2(1+T+r)\le3+3T+r$ follows from $r\le T+1$.
+
+At a reservoir center its own triple has exactly one selection, so prefixes $2,3$ are feasible. Among external reservoir triples the preceding complete- and partial-triple count applies verbatim. After all reservoir members, $r\le L$ originals give at most $T+r$ selections among $3T+r$ points; $2(T+r)\le3T+r$ since $r\le T$. Thus every prefix is feasible and $|M|=|S|+T$, proving exactness.
+\end{proof}
+Combining \eqref{eq:mis} and Lemma \ref{lem:reservoir}, we obtain a symmetric full ordinal instance with optimum $\alpha(G)+2|A|+L$. The independent-set decision threshold shifts by the known integer $2|A|+L$.
+
+\section{Rational Euclidean realization and NP-completeness}
+\begin{lemma}
+Every symmetric ordinal instance on $N\ge2$ points with globally distinct rational pair weights has a polynomial-time rational-coordinate realization in $\mathbb R^N$ with precisely the same global ordering of all pairwise distances.
+\end{lemma}
+\begin{proof}
+Rank the unordered pair weights by distinct integers $w_{ij}=w_{ji}$ in $\{1,\ldots,W\}$ where $W=\binom N2$, and put $w_{ii}=0$. Let $r_i=(w_{ij})_{j=1}^N$ and let $e_i$ be the standard coordinate vectors. Define
+\[
+ p_i=e_i-\varepsilon r_i,\qquad
+ \varepsilon=(10NW^2)^{-1}.
+\]
+For any two distinct indices, symmetry gives $\langle e_i-e_j,r_i-r_j\rangle=-2w_{ij}$, hence
+\[
+ \|p_i-p_j\|^2=2+4\varepsilon w_{ij}
+ +\varepsilon^2\|r_i-r_j\|^2.
+\]
+The last term lies in $[0,\varepsilon^2NW^2]=[0,\varepsilon/10]$. Distinct ranks differ by at least one, so the leading difference of squared distances is at least $4\varepsilon$ and cannot be reversed by the error. Thus every squared distance and hence every Euclidean distance is distinct and correctly ordered. Coordinates are rational with polynomial bit lengths; the distances themselves need not be rational. Taking a smaller positive inverse-polynomial $\varepsilon$ additionally makes the relative distance spread as small as any prescribed inverse-polynomial tolerance. The ordering proof is unchanged.
+\end{proof}
+Apply this realization to the final reservoir instance. It preserves every prefix exactly and therefore preserves the optimum and decision threshold. The number of points and ambient dimension are polynomial in the original graph input size. All rational arithmetic, ranking, and output bit lengths are polynomial. Membership in NP holds because the certificate is a subset, all squared distances can be computed and sorted exactly, distinctness checked, and every prefix count verified in polynomial time. This completes Theorem \ref{thm:hard}.
+
+\section{Scope}
+The two results are complementary. All-order deterministic approximation and parameterized tractability apply to every fixed-dimensional Euclidean instance, and indeed arbitrary possibly asymmetric lists. Exact decision is NP-complete for rational Euclidean inputs when dimension varies even near regular simplices. Neither theorem settles the fixed planar decision question, nor do they give exact universal thresholds or optimal approximation constants. Standard probabilistic alteration, derandomization, random-walk Green functions, independent-set hardness, and elementary perturbation of a simplex are antecedent methods, not new general techniques. The specific contributions are the exact prefix-excess estimate and full ordinal algorithm, and the optimum-preserving private-pair and reservoir reductions.
+
+\begin{thebibliography}{9}
+\bibitem{source}
+A. K. Das, S. Das, S. S. Islam, R. M. Mitra and B. Roy,
+\emph{Multipacking in Euclidean Metric Space},
+CALDAM 2025, pp.~109--120;
+\href{https://doi.org/10.1007/978-3-031-83438-7_10}{DOI 10.1007/978-3-031-83438-7\_10},
+\href{https://arxiv.org/abs/2411.12351v2}{arXiv:2411.12351v2} (July 15, 2025).
+\bibitem{thesis}
+S. S. Islam, doctoral thesis,
+\href{https://arxiv.org/abs/2602.07927v1}{arXiv:2602.07927v1}, especially Sections 1.3, 6.7 and 8.5.
+\bibitem{graphmp}
+A. K. Das, S. S. Islam and D. Lokshtanov,
+graph multipacking,
+ESA 2026, article 152;
+\href{https://arxiv.org/abs/2602.07982}{arXiv:2602.07982}.
+\bibitem{karp}
+R. M. Karp,
+\emph{Reducibility among combinatorial problems},
+in Complexity of Computer Computations, Plenum, 1972, pp.~85--103.
+\end{thebibliography}
+\end{document}

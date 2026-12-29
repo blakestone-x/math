@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=0.85in}
+\newtheorem{theorem}{Theorem}
+\title{A corrected one-round characterization and a polynomial obstruction bound for safe-negation Boolean queries}
+\author{Blake Stone\\Independent researcher}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The homomorphism characterization of containment for a fixed Boolean conjunctive query with safe negation was recently shown not to be equivalent to uniform one-boundedness of its associated full disjunctive dependency. We replace that equivalence by a condition using inclusion-minimal hitting extensions of the initial database. Failure of the new condition yields an explicit ground counterexample with at most $p(p+1)$ positive and $q(p+1)$ negative atoms, where $p,q$ count the atoms of each polarity in the given query. In particular, the decision problem belongs to $\Pi_2^{\mathsf P}$. This does not settle a complexity-class separation or give a lower bound.
+\end{abstract}
+\section{Setting and antecedents}
+Oriol's Theorem 23 \cite{oriol} links a homomorphism property of safe-negation Boolean conjunctive queries to one-boundedness of a full disjunctive embedded dependency. Senellart and Gnatenko \cite{audit} established a counterexample and identified the distinction between minimal full models and partial first-round branches. Their linked immutable report gives a formal counterexample and records the gap in the EXPTIME-hardness argument of Corollary 26. We give a replacement characterization and a small obstruction, not the first counterexample or diagnosis.
+
+Write a Boolean query as $Q=P\wedge\neg N$: $P,N$ denote sets of positive and negated relational atoms, respectively; the notation $\neg N$ means conjunction of the individual negations. Query terms are variables or constants. Every variable appearing in a negative atom appears in a positive atom. Databases are finite sets of ground atoms, whose terms may be constants or labelled nulls treated as distinct symbols. Ground substitutions fix constants. A query is satisfied when some substitution has all positive images present and all negative images absent. There are no equality atoms. This is the Boolean input convention of the independent formalization \cite{audit}, which excludes labelled-null symbols from query syntax (see its linked problem notes, items 3--7), while permitting them in databases. Empty atom sets are allowed. We do not treat non-Boolean queries or other conventions for query-labelled nulls.
+
+The property $Q\in\mathrm{HT}$ means that, for every safe Boolean $Q_1$, containment $Q_1\subseteq Q$ holds if and only if either a signed atom-preserving homomorphism $Q\to Q_1$ exists or $Q_1$ has an identical positive and negative atom. The homomorphism fixes constants. As usual the latter two conditions imply containment.
+Associate to $Q$ the full dependency
+\[
+t:\quad \bigwedge P\;\longrightarrow\;\bigvee N.
+\]
+An empty head is a denial. A database models $t$ exactly when it does not satisfy $Q$. Fullness follows from safety.
+
+For a finite database $D$, set
+\[
+\mathcal E(D)=\{\sigma(N):\sigma\text{ ground},\ \sigma(P)\subseteq D\},\qquad
+U(D)=D\cup\bigcup_{E\in\mathcal E(D)}E.
+\]
+Both sets are finite: every variable belongs to the positive body, so assignments matching it use the active domain (the empty assignment is allowed). A \emph{first-round hitting extension} is a set $D\subseteq H\subseteq U(D)$ meeting each $E\in\mathcal E(D)$. If an edge is empty there is no such extension. We consider inclusion-minimal extensions relative to $D$.
+\section{Corrected characterization}
+\begin{theorem}
+$Q\in\mathrm{HT}$ if and only if for every finite $D$, every inclusion-minimal first-round hitting extension $H$ is a model of $t$.
+\end{theorem}
+\begin{proof}
+Assume the extension property. For a consistent safe $Q_1$, freeze its variables to distinct fresh labelled nulls, distinct also from constants, obtaining its positive and negative ground atom sets $D,F$. Thus $D\cap F=\varnothing$. A signed homomorphism $Q\to Q_1$ exists exactly when some trigger $\sigma(P)\subseteq D$ has $\sigma(N)\subseteq F$: freezing and the inverse correspondence prove both implications. Constants of $Q$ are fixed, and matching a constant absent from $Q_1$ cannot create an additional match.
+
+If no homomorphism exists, each initial edge contains an atom outside $F$. Choose an inclusion-minimal hitting extension $H$ avoiding $F$, possible by finiteness of $U(D)$. Every smaller hitting extension would also avoid $F$, so $H$ is minimal without restriction. The property implies $H\models t$. The frozen witness shows $H\models Q_1$, but $H\not\models Q$. Thus containment fails. The reverse implication from a signed homomorphism or identical opposite-polarity atom to containment holds by composition or inconsistency.
+
+Conversely, let $D,H$ violate the extension property, so a substitution $\tau$ has $\tau(P)\subseteq H$ and $\tau(N)\cap H=\varnothing$. Let $A$ be the terms of $D$ together with constants of $Q$. All terms of $H$ lie in $A$. Let $B$ be all ground atoms over $A$ for predicates occurring in $D$ or $Q$. Rename all labelled nulls in $A$ injectively to distinct fresh constants, fixing all original constants and those of $Q$. This preserves all the stated properties. We now work with these renamed sets.
+
+Take the ground query $Q_1$ with positives $D$ and negatives $B\setminus H$. It is consistent. Each initial edge meets $H$, so no edge is contained in $B\setminus H$; hence there is no signed homomorphism. Suppose some database $M$ satisfies $Q_1$ but not $Q$. Then $M\models t$. Restricting $M$ to $B$ gives $L=M\cap B$, still a model: every trigger on $L$ is a trigger on $M$, and its head uses only terms in $A$ and predicates of $Q$, so a satisfied head in $M$ lies in $L$. Now $D\subseteq L\subseteq H$ and $L$ meets every initial edge. Minimality forces $L=H$, contradicting the violation. Hence $Q_1\subseteq Q$ without a signed homomorphism, so $Q\notin\mathrm{HT}$.
+\end{proof}
+For a denial ($N=\varnothing$), triggered databases admit no extension and untriggered databases are already models; this recovers the positive homomorphism theorem. For a singleton head, the unique minimal extension is the union of the initial database and all initially triggered heads. Its being a model is precisely one-step closure, consistent with the source's full-TGD case. For a disjunctive head the new criterion is not the source's uniform one-boundedness condition.
+\section{Small obstructions and recognition}
+\begin{theorem}
+Write $p=|P|$ and $q=|N|$. If $Q\notin\mathrm{HT}$, there is a consistent ground safe query $Q_1$ with at most $p(p+1)$ positives and $q(p+1)$ negatives such that $Q_1\subseteq Q$ but no signed homomorphism $Q\to Q_1$ exists. In particular, recognition of $\mathrm{HT}$ is in $\Pi_2^{\mathsf P}$, including unbounded arities and numbers of atoms.
+\end{theorem}
+\begin{proof}
+Take $D,H,\tau$ as in the preceding proof, renaming nulls to constants. Set $S=\tau(P)\setminus D$. For each $e\in S$, the set $H\setminus\{e\}$ misses some initial edge; otherwise it contradicts minimality. Thus a private initial trigger $\sigma_e$ satisfies
+\[
+\sigma_e(P)\subseteq D,\qquad \sigma_e(N)\cap H=\{e\}.
+\]
+Define
+\begin{align*}
+D_0&=(\tau(P)\cap D)\cup\bigcup_{e\in S}\sigma_e(P),\\
+F_0&=\tau(N)\cup\bigcup_{e\in S}(\sigma_e(N)\setminus\{e\}).
+\end{align*}
+We have $D_0\subseteq D\subseteq H$ and $F_0\cap H=\varnothing$, with the asserted bounds since $|S|\le p$. Every trigger on $D_0$ is also one on $D$, so its head meets $H$ and cannot be contained in $F_0$. Consequently the ground query $Q_1=(D_0,\neg F_0)$ admits no signed homomorphism from $Q$.
+
+If $M$ satisfies $Q_1$ and models $t$, every private trigger is active on $M$ and all its head atoms other than $e$ are forbidden in $M$. Thus $e\in M$ for each $e\in S$. But then $\tau(P)\subseteq D_0\cup S\subseteq M$ while $\tau(N)\subseteq F_0$, contradicting modelhood. This proves containment. The argument works even if $M$ contains new constants or predicates and needs no saturation bound.
+
+For recognition, guess ground assignments $\tau$ and at most $p$ private assignments $\sigma_e$, and a subset $S$ of the distinct instantiated $\tau$-body atoms. Require each $e\in S$ to belong to its guessed $\sigma_e(N)$. Construct $D_0$ from $\tau(P)\setminus S$ and the private bodies, and $F_0$ from the displayed formula. Check $D_0\cap F_0=\varnothing$ and the absence of a trigger with body in $D_0$ and head contained in $F_0$. All checks except the last are polynomial. The last is coNP: its complement guesses a substitution using terms of $D_0$ and constants of $Q$, as safety guarantees, and checks atomic membership. An empty assignment is handled directly. The guesses themselves have polynomial encoding because at most $p+1$ assignments are used and all new terms can be injectively replaced by polynomial-bit fresh constant names avoiding the input constants. All accepted guesses are sound by the explicit forcing argument, which does not need $D,H$ or minimality as part of the certificate. Completeness follows from the preceding construction. Nonmembership is thus in $\Sigma_2^{\mathsf P}$ and membership is in $\Pi_2^{\mathsf P}$.
+\end{proof}
+This is an upper bound for the ordinary Boolean problem specified above. It neither establishes hardness for this level nor disproves EXPTIME-hardness by a known class separation. The source's freezing and consistency methods, the independent diagnosis of the erroneous equivalence, and the usual private-edge argument for minimal hypergraph transversals are antecedents, not claimed here as new.
+\paragraph{Verification and disclosure.}
+This manuscript was prepared with AI assistance and underwent two independent internal mathematical reconstructions. The full technical supplementary PDF of Oriol (Zenodo DOI 10.5281/zenodo.18010617, file TechnicalPropositions.pdf) was inspected; its two technical propositions use tagging and cyclic shifts for the source reduction and do not supply the replacement above. The source-linked formal audit report and problem notes were consulted directly. Our new results are not claimed to have been formally verified in Lean or externally peer reviewed. Indexed and registry searches did not locate an equivalent correction, but this is not a guarantee of priority.
+\begin{thebibliography}{9}
+\bibitem{oriol} X. Oriol, \emph{Conjunctive Query Containment with Safe Negation and TGD One-Boundedness}, ICDT 2026, Article 23. \href{https://doi.org/10.4230/LIPIcs.ICDT.2026.23}{doi:10.4230/LIPIcs.ICDT.2026.23}.
+\bibitem{audit} P. Senellart and A. Gnatenko, arXiv:2612.18682v1, Sec. 7.2 (2026). \href{https://arxiv.org/abs/2612.18682}{Preprint}; \href{https://github.com/PierreSenellart/dbtheory-complexity-lean/tree/c2de63a8a8acb4b14e315280500e4f739853de91/results/2026/icdt23-cor26}{immutable linked audit and problem notes}.
+\end{thebibliography}
+\end{document}
