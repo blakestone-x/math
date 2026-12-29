@@ -1,0 +1,7 @@
+# Actual reverse implication from an arbitrary one-sided covering word
+
+This package (15 proof modules and standalone importer) proves the reverse mathematical bridge from arbitrary one-sided minimum-gap covering word to an actual finite Daily phase/rank profile of the requisite source length. It periodizes the input by a finite repeated-history argument; extracts actual cyclic gap tilings, frequencies and deviation bounds; finds a good window; establishes endpoint brackets, exact visit lists, common cut, retained-day saturation, unique real sorted ranks and original ascent constraints. No assumed periodicity.
+
+79 explicit declarations, 158 direct-plus-importer axiom reports in author and research director independent fresh replay (134 standard-three, 6 two, 6 propext, 12 none). No warning/error/admission in these builds.
+
+The root replay log is SHA-256 7d15278c7df06da1d982d49438e403492f689e0f305e22b03f84b16e5b50d436. First and second predecessor packages are [reverse slack](../Lean-Actual-Finite-Reverse-Slack/README.md) and [dyadic completeness](../Lean-Actual-Dyadic-Completeness/README.md). To run build.sh, set PINWHEEL_CORE_SRC and PINWHEEL_DYADIC_SRC to the corresponding sibling directories, CLONECHAIN_DEPS to pinned built dependency packages, and LEAN_BIN to the pinned Lean binary; see [complete equivalence package](../Lean-Exact-Covering-Equivalence/README.md). No machine complexity claim.

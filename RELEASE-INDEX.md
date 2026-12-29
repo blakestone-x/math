@@ -139,6 +139,9 @@
 
 **[Disjoint stable roommates: sharp cubic degree threshold for two and three matchings](Graph-Theory/Antony-Borse-DisjointStableRoommates-CubicThreshold-20261229/README.md)** · NP-complete already on list length exactly three for c=2,3, polynomial at length ≤2. Exact 3-color circuit construction and automatic stable completion of a pair within this class. For each fixed c≥3, scalable ports give hardness at list length c+1; c≥4 exact length c remains unresolved in this packet. Two cold audits per component.
 
+
+**[Pinwheel Covering: exact complete mathematical reduction equivalence in Lean](Graph-Algorithms/Fotakis-Et-Al-Pinwheel-Covering-PSPACE-Complete-20261229/Lean-Exact-Covering-Equivalence/README.md)** · Actual arbitrary one-sided covering word iff perpetual source Daily phase/rank profile under explicit transformed-instance hypotheses, including periodization, gap extraction, finite-to-perpetual pigeonhole, saturation and exact forward construction. Four cumulative packages 217 declarations/434 axiom reports; independent clean rebuild. Source hardness/compiler, binary bit-size and PSPACE inference remain prose.
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.

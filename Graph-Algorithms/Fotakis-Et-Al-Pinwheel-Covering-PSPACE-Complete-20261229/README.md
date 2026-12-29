@@ -21,3 +21,6 @@ No unary or compact-multiplicity claim, no finite-k-visits classification, and n
 
 
 **Further Lean formalization:** [Actual dyadic completeness, min-gap word, clock quotas and exact density](Lean-Actual-Dyadic-Completeness/README.md). 60 names/120 axiom reports in clean independent replay; PSPACE inference and final reverse assembly remain prose.
+
+
+**End-to-end mathematical Lean equivalence:** [actual arbitrary-word reverse](Lean-Actual-Arbitrary-Word-Reverse/README.md) and [exact covering equivalence](Lean-Exact-Covering-Equivalence/README.md), four cumulative packages 217 declarations/434 axiom reports. Source hardness compiler, binary bit length and PSPACE inference remain prose.
