@@ -1,0 +1,350 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\labelitemi}{$\bullet$}
+\title{A middle-layer counterexample to Zhang's structural\\
+conjecture on unions of intersecting families}
+\author{Blake Stone\\Independent research with OpenAI research agents}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Zhang's Conjecture A in arXiv:2612.43430v1 proposes a structural
+description of every maximum $r$-independent set in the Kneser graph
+$K_{n:k}$ when $n\ge2k+r$. We disprove this description at
+$(n,k,r)=(26,10,5)$. An exact finite enumeration of the proposed
+block constructions yields a unique maximizing parameter tuple,
+up to block order. A middle-layer complement-pair trade then
+produces a union of five intersecting families of the same size,
+but an omitted-set degree invariant proves that it has none of
+the proposed forms. Whether this size is the true unrestricted
+maximum is not needed for the disproof and is not determined here.
+\end{abstract}
+
+\section{The structural conjecture}
+
+The vertices of the Kneser graph $K_{n:k}$ are the $k$-subsets of
+$[n]$, with an edge joining disjoint subsets. An $r$-independent
+set is a union of $r$ independent sets, equivalently a union of
+$r$ intersecting $k$-uniform families. We write $\alpha_r$ for
+the maximum size of such a union. The problem of maximizing the
+union of intersecting uniform families goes back to Erd\H{o}s
+\cite{erdos}; see, for example, \cite{ff,el,ik} and the
+discussion of these results in \cite{zhang}.
+
+Zhang \cite{zhang}, in Conjecture A on preprint page 18,
+proposes the following description for every maximum $r$-independent
+set when $r\ge2$ and $n\ge2k+r$. Partition $[n]$ into $r$ nonempty
+blocks $S_1,\ldots,S_r$; for each block choose a point $z_i\in S_i$
+and an integer
+\[
+ m_i=|S_i|,\qquad 1\le h_i\le\left\lfloor\frac{m_i+1}{2}\right\rfloor.
+\]
+Set
+\[
+ \mathcal A_i=\left\{K\in\binom{[n]}k:\ 
+ |K\cap S_i|\ge m_i-h_i+1
+ \ \text{or}\
+ \bigl(z_i\in K\ \text{and}\ |K\cap S_i|\ge h_i\bigr)\right\}.
+ \tag{1}
+\]
+Each family in (1) is intersecting: any two traces containing
+$z_i$ intersect, and a large trace has size summing to at least
+$m_i+1$ with any eligible trace. The conjecture asserts that
+every maximum $r$-independent set is $\bigcup_i\mathcal A_i$
+for some choices of these data. We call a union of this form
+\emph{canonical}, solely as shorthand for (1).
+
+\begin{theorem}
+Zhang's Conjecture A is false. At $(n,k,r)=(26,10,5)$ there is
+an $r$-independent set of size $4,961,735$, at least as large
+as every canonical union, that is not canonical.
+\end{theorem}
+
+We establish the theorem in three steps. It suffices to compare
+with all proposed forms; no upper bound on arbitrary unions of
+five intersecting families will be necessary.
+
+\section{Exact enumeration of the canonical forms}
+
+For a block of size $m$ with parameter $h$, let $g_{m,h}(j)$ denote
+the number of its $j$-element traces that fail the membership
+condition in (1). Directly from that condition,
+\[
+ g_{m,h}(j)=
+ \begin{cases}
+ \binom mj,&0\le j<h,\\[2pt]
+ \binom{m-1}{j},&h\le j\le m-h,\\[2pt]
+ 0,&\text{otherwise}.
+ \end{cases}
+ \tag{2}
+\]
+Indeed a trace of size at least $m-h+1$ is admitted, while below
+that size a trace is admitted precisely if its size is at least
+$h$ and it contains the distinguished point. Formula (2) also
+covers the case in which its second range is empty.
+
+Blocks are disjoint. Hence the number of $k$-sets omitted by
+a canonical union is exactly
+\[
+ [x^k]\prod_{i=1}^r
+ \left(\sum_{j=0}^{m_i-h_i}g_{m_i,h_i}(j)x^j\right).
+ \tag{3}
+\]
+It depends only on the parameters $(m_i,h_i)$, not on the actual
+ground-set labels or the distinguished points.
+
+For $(n,k,r)=(26,10,5)$ we enumerate all nondecreasing positive
+size tuples $(m_1,\ldots,m_5)$ of sum 26 and every admissible
+parameter vector $1\le h_i\le\lfloor(m_i+1)/2\rfloor$.
+Sorting the sizes is without loss by permuting blocks, and
+all parameters for tied sizes are still enumerated. Thus every
+possible canonical union is covered by this enumeration.
+
+The complete exact integer calculation is short; full
+reproducible Python code is provided in the appendix and
+as a separate file. It examines 221 size tuples and
+17,115 parameter vectors. The minimum number of omitted sets is
+\[
+ 350000,
+\]
+and its unique size/parameter tuple, with sizes sorted, is
+\[
+ (m_1,\ldots,m_5)=(5,5,5,5,6),\qquad
+ (h_1,\ldots,h_5)=(3,3,3,3,3).
+ \tag{4}
+\]
+For an additional check, grouping by largest block size gives
+minimum $350000$ when the largest size is 6, and minimum
+$352716$ for each largest size from 7 through 22. No other largest
+size is feasible. The latter value is also the omitted count
+$\binom{21}{10}$ for a union of five stars.
+Consequently the maximum \emph{among canonical unions} is
+\[
+ \binom{26}{10}-350000
+ = 5311735-350000=4961735.
+ \tag{5}
+\]
+
+\section{The middle-layer trade}
+
+Let $B_1,\ldots,B_4$ be four disjoint five-element blocks, and let
+$C=\{z,a,b,c,d,e\}$ be the remaining six-element block.
+For each $i=1,\ldots,4$ define $\mathcal F_i$ to consist of
+all 10-sets containing at least three points of $B_i$.
+Each is intersecting.
+
+For the last block, start with the collection $\mathcal O$ of
+all ten triples in $C\setminus\{z\}$. It contains exactly one
+triple from each of the ten complementary pairs in $\binom C3$.
+Perform the trade
+\[
+ \mathcal O'=
+ \left(\mathcal O\setminus\{\{a,b,c\}\}\right)
+ \cup\{\{z,d,e\}\}.
+ \tag{6}
+\]
+The traded triples are complementary, so $\mathcal O'$ also
+contains exactly one from each complementary pair.
+
+Let $\mathcal F_5$ consist of all 10-sets whose $C$-trace has
+size at least four, together with all 10-sets whose $C$-trace
+is a triple outside $\mathcal O'$. This family is intersecting:
+a trace of size four or more meets every trace of size three or
+more, and two triples in six points are disjoint only if they
+are complementary. The eligible triples outside $\mathcal O'$
+cannot include both members of any complementary pair. Therefore
+\[
+ \mathcal F=\bigcup_{i=1}^5\mathcal F_i
+\]
+is a 5-independent set.
+
+Its omitted traces on each $B_i$ have size at most two, with counts
+$(1,5,10)$ by size. On $C$ the omitted traces have size at most
+three, with counts $(1,6,15,10)$. These are the same trace
+counts as the canonical tuple (4), because (6) preserves the
+number of eligible middle-layer triples. For an omitted 10-set,
+the sum of the maximal allowable trace sizes is
+$2+2+2+2+3=11$. Hence exactly one block has a trace one below
+its permitted maximum, and the other four attain theirs.
+Counting separately when the six-block has this deficit and
+when a five-block has it gives
+\[
+ \left|\binom{[26]}{10}\setminus\mathcal F\right|
+ =15\cdot10^4+4\cdot5\cdot10^3\cdot10=350000.
+ \tag{7}
+\]
+Thus $\mathcal F$ has exactly the size in (5).
+
+\section{Degree invariant and disproof}
+
+For any union $\mathcal G\subseteq\binom{[26]}{10}$, define the
+omitted-set degree of a point $v$ by
+\[
+ d_{\mathrm{om}}(v)=
+ \left|\left\{K\in\binom{[26]}{10}\setminus\mathcal G:v\in K\right\}\right|.
+\]
+The multiset of these 26 degrees depends only on $\mathcal G$,
+not on a particular cover of it by intersecting families, and
+is invariant under ground-set permutations.
+
+By (3)--(5), every canonical union of the size of $\mathcal F$
+must have the tuple (4). Its four odd blocks use majority
+families (the distinguished points there have no effect), and
+its six-block omitted triples are precisely the ten triples
+not containing the distinguished point $z$.
+
+In either that canonical union or the modified one, the degree of
+a point in a five-block is
+\[
+ 10^3\cdot10+
+ 4\bigl(3\cdot5\cdot10^2\cdot10+10^3\cdot15\bigr)
+ =130000.
+ \tag{8}
+\]
+The first term covers the case in which its own block has deficit
+one; in the other cases its trace has size two and contains
+the point, giving four choices. The corresponding deficit is
+either in one of the other three five-blocks or in the six-block.
+
+For a point in the six-block, exactly five size-two traces
+contain it. These extend in $10^4$ ways when that block is
+deficient. Each size-three omitted trace through that point
+extends in $4\cdot5\cdot10^3=20000$ ways when a five-block is
+deficient. Writing $\delta(v)$ for its degree among the ten
+omitted six-block triples, we therefore have
+\[
+ d_{\mathrm{om}}(v)=50000+20000\,\delta(v).
+ \tag{9}
+\]
+Before the trade, $\delta(z)=0$ and $\delta(v)=\binom42=6$
+for the other five points. In (6), the degree increases by one
+at $z,d,e$ and decreases by one at $a,b,c$. Equations
+(8)--(9) yield the following distinct omitted-degree multisets:
+\[
+\begin{array}{c|r|r}
+\text{degree}&\text{canonical multiplicity}&
+ \text{modified multiplicity}\\ \hline
+50000&1&0\\
+70000&0&1\\
+130000&20&20\\
+150000&0&3\\
+170000&5&0\\
+190000&0&2.
+\end{array}
+\]
+It follows that $\mathcal F$ cannot be any canonical union of the
+same size, even after arbitrary relabeling and repartitioning.
+
+This finishes the theorem and disproves the conjecture. To
+make the logical point explicit, if the true unrestricted maximum
+$\alpha_5(K_{26:10})$ is strictly larger than (5), no canonical
+union is maximum. If it equals (5), the displayed $\mathcal F$
+is itself maximum and is not canonical. The maximum cannot be
+smaller, since $\mathcal F$ is an admissible union. Either case
+contradicts Conjecture A's assertion that every maximum is canonical.
+
+\section*{Scope and research disclosure}
+
+The freedom to choose one triple from each complementary
+pair is classical. Zhang's own Theorem 1.1 and Conjecture B
+explicitly exploit analogous freedom at the different boundary
+$n=2k+r-1$. We use it at $n=2k+r+1$ for the parameters above,
+where the fixed-point form of Conjecture A is strictly narrower.
+Our contribution is a specific exact counterexample to that
+structural claim: it combines finite enumeration of its proposed
+forms with a middle-layer trade and an invariant of the union.
+Neither the exact value of the unrestricted maximum nor the
+validity of Conjecture B is decided here.
+
+This research used AI assistance for deriving the construction,
+writing code, checking the proof and preparing the manuscript.
+Independent internal proof audits and exact arithmetic replays
+have been conducted; this work is not peer-reviewed.
+
+\section*{Appendix: exact canonical enumeration}
+
+The following Python program uses only exact integer arithmetic
+and the standard library. Its \texttt{parts} recursion enumerates
+sorted positive size tuples: the current first size cannot exceed
+the mean of the remaining sizes, and the recursion enforces its
+value as the lower bound on the next size. At the last position
+there is exactly one possible residual. The parameter Cartesian
+product is precisely the range in (1). The coefficient calculation
+uses ordinary polynomial convolution truncated at degree $k$;
+discarded higher powers cannot contribute to that coefficient
+because all polynomials have nonnegative exponents. These facts
+make the finite check exhaustive over the conjectured forms.
+
+\begin{verbatim}
+from math import comb
+from itertools import product
+n,k,r=26,10,5
+
+def parts(total,length,minimum=1):
+    if length==1:
+        if total>=minimum:
+            yield (total,)
+        return
+    for m in range(minimum,total//length+1):
+        for rem in parts(total-m,length-1,m):
+            yield (m,)+rem
+
+def trace(m,h):
+    return [comb(m,j) if j<h else comb(m-1,j)
+            for j in range(m-h+1)]
+
+def omitted(ms,hs):
+    p=[1]+[0]*k
+    for m,h in zip(ms,hs):
+        a=trace(m,h)
+        p=[sum(p[j-l]*a[l]
+               for l in range(min(j+1,len(a))))
+           for j in range(k+1)]
+    return p[k]
+
+best=10**30
+winners=[]
+pc=count=0
+grouped={}
+for ms in parts(n,r):
+    pc+=1
+    for hs in product(*(range(1,(m+1)//2+1) for m in ms)):
+        count+=1
+        v=omitted(ms,hs)
+        grouped[ms[-1]]=min(grouped.get(ms[-1],10**30),v)
+        if v<best:
+            best=v
+            winners=[]
+        if v==best:
+            winners.append((ms,hs))
+assert (pc,count,best)==(221,17115,350000)
+assert winners==[((5,5,5,5,6),(3,3,3,3,3))]
+assert grouped=={m:350000 if m==6 else 352716
+                 for m in range(6,23)}
+print(pc,count,best,winners)
+print(sorted(grouped.items()))
+print(comb(n,k),comb(n,k)-best)
+\end{verbatim}
+
+\begin{thebibliography}{9}
+\bibitem{zhang} H. Zhang, \emph{On $r$-independent sets in
+$K_{n:k}$}, arXiv:2612.43430v1, 27 December 2026,
+Theorem 1.1 and Conjectures A--B, p.~18.
+\bibitem{erdos} P. Erd\H{o}s, \emph{Problems and results on finite
+and infinite combinatorial analysis}, Colloq. Math. Soc. J.
+Bolyai 10, North-Holland, Amsterdam (1975), 403--424.
+\bibitem{ff} P. Frankl, Z. F\"uredi, \emph{Extremal problems
+concerning Kneser graphs}, J. Combin. Theory Ser. B
+40 (1986), 270--284.
+\bibitem{el} D. Ellis, I. Lifshitz, \emph{On the union of
+intersecting families}, Combin. Probab. Comput.
+28 (2019), 826--839.
+\bibitem{ik} E. Inozemtsev, A. Kupavskii,
+\emph{Two questions on Kneser colorings},
+Discrete Math. 349 (2026), 114842.
+\end{thebibliography}
+\end{document}
+

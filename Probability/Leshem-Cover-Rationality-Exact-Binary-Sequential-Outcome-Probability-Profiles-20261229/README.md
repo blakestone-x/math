@@ -1,0 +1,5 @@
+# Exact attainable sequential-test outcome probability profiles
+
+For exact Bernoulli coin and the source dyadic Gaussian model, characterize all attainable joint probabilities p0,p1 of infinitely many binary outcomes, including exact eventual-0, eventual-1 and oscillation probabilities. Necessary and sufficient Gδ superlevel conditions, p0+p1≥1, and deterministic coin endpoint restrictions; effective version with uniformly effective superlevel sets. Exact arbitrary rationality failure-probability profiles and induced exceptional sets. Source Leshem record test, Dembo–Peres and von Neumann extractor antecedents credited; source Theorem2 classifies almost-sure oscillation, not arbitrary intermediate failure probability. No generic model or unrelated computability guarantee claimed.
+
+[Proof](manuscript.pdf) · [LaTeX](manuscript.tex). Two independent hard mathematical audits of finite-prefix/extraction and effective model. Direct source and recent/historical priority gate clear provisionally. No external acceptance or full Lean proof.

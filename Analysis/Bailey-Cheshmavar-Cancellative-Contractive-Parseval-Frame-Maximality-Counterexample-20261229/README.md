@@ -1,0 +1,5 @@
+# Cancellative contractive Parseval frame representation without maximal abelianness
+
+A countable infinitely generated cancellative submonoid of N₀³, uniformly contractive representation (nonfaithful, as allowed by the original definition), and Parseval frame orbit with strictly larger nonabelian commutant than its WOT-closed abelian algebra. Exact finite rank marker compression, weighted layered adjacency and minimal vs maximal operator domain algebra description. **He WRS-P002439-v1 (Dec3) already refuted the noncancellative maximality version and provided cancellative contractive weighted constructions for inequivalent frame vectors.** Both techniques explicitly credited; new conclusion is the cancellative maximality obstruction, which that prior explicitly left unresolved. No first broad conjecture disproof, faithful or full N₀³/finitely generated claim.
+
+[Proof](manuscript.pdf) · [LaTeX](manuscript.tex). Two independent hard mathematical audits and final direct prior comparison. No external expert acceptance or whole-paper Lean claim.

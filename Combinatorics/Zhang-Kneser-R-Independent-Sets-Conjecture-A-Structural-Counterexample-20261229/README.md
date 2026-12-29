@@ -1,0 +1,5 @@
+# Structural disproof of Kneser r-independent set Conjecture A
+
+At n=26, k=10, r=5, exact exhaustive comparison proves the best proposed canonical construction has 350,000 omitted vertices, unique parameter type. A complementary-middle-layer trade preserves cardinality while changing the omitted hyperedge vertex-degree multiset, proving the witness is not canonical under any relabeling. If the actual optimum is larger then no canonical family attains it; if equal then this witness is a noncanonical optimum. **No actual global maximum value is asserted.** Source Conjecture B already permits arbitrary complementary halves at a different boundary and is not refuted here.
+
+[Proof](manuscript.pdf) · [LaTeX](manuscript.tex) · [Exact checker](verify.py) · [Receipt](verification.txt). Two independent hard audits reproduced all 221 size types, 17,115 parameter vectors, minimum and degree profiles independently. Direct prior gate clear provisionally. No external expert review or full proof formalization claimed.

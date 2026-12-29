@@ -1,0 +1,169 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\title{Exact probability profiles of asymptotic binary sequential tests}
+\author{Blake Stone\\\small Independent research with substantial AI assistance}
+\date{December 29, 2026}
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{document}
+\maketitle
+\begin{abstract}
+For deterministic binary sequential tests in the Bernoulli coin experiment and the dyadic-readout Gaussian location experiment, we characterize the joint probabilities of eventual acceptance, eventual rejection, and perpetual oscillation. Write $p_l(\theta)$ for the probability that label $l\in\{0,1\}$ appears infinitely often. Exactly the attainable profiles are those with $p_0+p_1\geq1$, relative $G_\delta$ superlevel sets for both functions, and binary endpoint values in the degenerate coin laws. The effective version replaces the superlevels by uniformly effective $G_\delta$ sets. The construction combines Leshem's closed-hypothesis record rule with an independent uniform threshold extracted from the observations themselves. As consequences, we characterize all positive-probability failure profiles and exceptional sets in Cover's rationality problem, beyond the almost-sure oscillation case.
+\end{abstract}
+
+\section{Models and theorem}
+
+Cover's rationality problem \cite{Cover} asks for a binary sequential test of whether an unknown mean is rational. Leshem \cite{Leshem}, Theorems~1--2, characterizes exceptional sets for which the test is eventually correct almost surely off the set and oscillates almost surely on it. The distinction from an exceptional set defined by positive probability of failure, possibly strictly less than one, is made explicitly in \cite[Section~5.1]{Leshem}. We extend the characterization to arbitrary probability profiles, including all three asymptotic outcomes of a binary test. Our proof uses Leshem's least-compatible-index and alternating-record selection, which adapts the closed-set separation of Dembo and Peres \cite{DP} and related selection in Kulkarni and Zeitouni \cite{KZ}. We do not claim those selection methods or the almost-sure trichotomy as new.
+
+We work in the two concrete models of \cite[Section~5]{Leshem}.
+\begin{itemize}
+\item \textbf{Model C.} $\Theta=[0,1]$ with independent Bernoulli$(\theta)$ observations, read exactly.
+\item \textbf{Model N.} $\Theta=\R$ with independent $X_i\sim\mathcal N(\theta,1)$, observed only through $Y_i=2^{-i}\lfloor2^iX_i\rfloor$.
+\end{itemize}
+A deterministic binary sequential test is a sequence $F_n$ of measurable maps of the first $n$ readouts to $\{0,1\}$. The effective version requires a single total computable map on all finite rational strings, even strings not admissible as observations. No auxiliary random source is available. For $l=0,1$, put
+\[
+ p_l(\theta)=\Prb_\theta\{F_n=l\text{ infinitely often}\}.
+\]
+Every binary sequence either eventually stays at one label or visits both labels infinitely often. In particular the probabilities of eventual $1$, eventual $0$, and oscillation are respectively
+\begin{equation}\label{eq:3}
+ 1-p_0(\theta),\qquad 1-p_1(\theta),\qquad p_0(\theta)+p_1(\theta)-1 .
+\end{equation}
+Relative effective openness means the intersection of the parameter domain with a computably enumerable union of rational open intervals; an effective $G_\delta$ is a countable intersection of uniformly effectively open sets.
+
+\begin{theorem}[Joint probability profiles]\label{thm:profiles}
+In either Model C or Model N a pair of functions $p_0,p_1:\Theta\to[0,1]$ is attainable by a deterministic measurable binary test if and only if
+\begin{enumerate}
+\item $p_0(\theta)+p_1(\theta)\geq1$ at every $\theta$;
+\item the relative superlevel sets $\{\theta:p_l(\theta)\geq a\}$ are $G_\delta$ for every $l\in\{0,1\}$ and positive rational $a$;
+\item in Model C only, $p_l(0),p_l(1)\in\{0,1\}$ for both labels.
+\end{enumerate}
+The pair is attainable by a total computable test if and only if the same conditions hold with the superlevel sets in item~2 uniformly effectively $G_\delta$ in $l$ and rational $a$. In this existence assertion the finitely many coin endpoint bits can be hardcoded; they need not be uniformly decidable from arbitrary effective superlevel-set indices.
+\end{theorem}
+Item~2 also implies the ordinary $G_\delta$ condition at every real $a>0$ by taking intersections over lower rational thresholds.
+
+\section{Necessity}
+
+For each label $l$ and integers $m\leq N$, let $B_{l,m,N}$ be the finite-sample event that at least one of $F_m,\ldots,F_N$ equals $l$. Its probability $b_{l,m,N}(\theta)$ is continuous because the finite observation laws vary continuously in total variation under both models. Indeed the single-observation total variation distance is bounded by $|\theta-\theta'|$ (for the Gaussian use the integrable derivative of the translated density); the $N$-observation distance is at most $N|\theta-\theta'|$ by telescoping product measures, and deterministic readouts cannot increase it. The monotone event limits give
+\[
+ p_l(\theta)=\inf_m\sup_{N\geq m} b_{l,m,N}(\theta).
+\]
+It follows that
+\begin{equation}\label{eq:gdelta}
+ \{p_l\geq a\}
+ =\bigcap_{m,k\geq1}\ \bigcup_{N\geq m}\{b_{l,m,N}>a-2^{-k}\}.
+\end{equation}
+This proves item~2; item~1 follows from \eqref{eq:3}. In Model C at either endpoint the observation sequence is deterministic, hence so is the test's asymptotic outcome, proving item~3.
+
+For a computable test, $b_{l,m,N}$ is uniformly computable given a Cauchy name of $\theta$. In Model C enumerate all $2^N$ words, simulate the finite decisions and sum their Bernoulli polynomial probabilities. In Model N, restrict to a sufficiently large bounded box of readout vectors with computably small omitted mass, using Gaussian tail bounds and a rational bound on $|\theta|$. Within that finite box, evaluate the indicator of the event by the total test and approximate its atom probabilities by products of Gaussian interval probabilities. The normal CDF is computable by effective integration and tail control. These computations are also used in Leshem's earlier work \cite[Appendix~A]{LeshemEarlier}. For either model the $N$-Lipschitz bound above allows enumeration of rational intervals of certified strict inequality for each finite event probability: compute increasingly accurate rational lower bounds at rational centers and subtract $N$ times the interval radius. Every point satisfying strict inequality is covered by such an interval. Thus the open sets in \eqref{eq:gdelta} are uniformly effectively open and necessity follows.
+
+\section{Random thresholds from deterministic readouts}
+
+We describe a data-derived uniform random variable $U$, independent of the data used to estimate $\theta$. Partition observations into blocks of four. In block $t$, reserve observations $4t-3,4t-2$ for estimation, and use $4t-1,4t$ for bit extraction.
+
+In Model C compare the two extraction observations: discard equal pairs, and output a bit according to their order otherwise. At $0<\theta<1$, success probability is $2\theta(1-\theta)>0$, and the two orders have equal probability. Independent blocks give infinitely many successes almost surely. The accepted order bits are independent fair bits, independent of the entire estimation sequence. This is the classical von Neumann extraction procedure \cite{vN}.
+
+In Model N the two readouts in an extraction pair have different dyadic precisions. Coarsen the finer readout to the mesh $2^{-(4t-1)}$ by exact floor arithmetic. Nested dyadic flooring is identical to direct flooring at that coarser mesh, also for negative numbers; this follows from $\lfloor\lfloor Mx\rfloor/M\rfloor=\lfloor x\rfloor$ for integer $M\geq1$. Thus the coarsened pair is an independent identically distributed pair on a common discrete grid. Discard equal values and output a bit by order otherwise. The probability of unequal coarsened values is bounded below by $\Prb\{|X-X'|>1\}>0$, independent of $t$ and $\theta$, because the mesh length is at most one and the difference of two independent normal observations is $\mathcal N(0,2)$. Successes occur infinitely often almost surely. Conditional on the success indicators, each accepted order is fair and independent of the other accepted orders, by independence of the pairs and equality of the two order probabilities in each pair. Therefore the accepted bits are iid fair and independent of the estimation observations, despite the varying success probabilities.
+
+For the accepted bit sequence $(D_i)_{i\geq1}$ define $U=\sum_{i\geq1}D_i2^{-i}$. Its law is uniform on $[0,1]$ by its dyadic interval probabilities. Given $K$ accepted bits at a finite sample size, the rational closed dyadic interval
+\[
+ J=\left[\sum_{i=1}^K D_i2^{-i},\ \sum_{i=1}^K D_i2^{-i}+2^{-K}\right]
+\]
+contains $U$ and has diameter tending to zero as more bits are obtained. No finite-input computation waits indefinitely for a new bit. At coin endpoints no extraction succeeds, and we handle those deterministic paths separately below.
+
+\section{Two closed-hypothesis unions on the augmented space}
+
+Assume the conditions of Theorem~\ref{thm:profiles}. Consider subsets of $\Theta\times[0,1]$ defined by
+\[
+ A=\{(\theta,u):p_0(\theta)<1-u\},\qquad
+ B=\{(\theta,u):p_1(\theta)<u\}.
+\]
+These are disjoint by item~1, and each is $F_\sigma$. For example,
+\[
+ B=\bigcup_{q\in\Q\cap(0,1)}
+ \{\theta:p_1(\theta)<q\}\times\{u:u>q\},
+\]
+and similarly for $A$ using $p_0<q$ and $u<1-q$. The first factors are $F_\sigma$ by condition~2. The second factors are countable unions of closed intervals, e.g. $\{u>q\}=\bigcup_{m\geq1}[q+1/m,1]$, omitting empty intervals. Products of closed pieces are closed in the parameter domain, which itself is closed in $\R^2$. In the effective case these decompositions are uniform effective unions of effectively closed sets, by taking complements of the uniform effective superlevels and the indicated rational closed intervals. Interleave the closed pieces from $A$ and $B$ in a sequence $(C_i)_{i\geq1}$ with labels $b_i=1$ for pieces of $A$ and $b_i=0$ for pieces of $B$.
+
+At stage $j$, at deterministic sample size $n_j=4j^4$, take the mean $\widehat\theta_j$ of the estimation readouts thus far, of which there are $2j^4$. Let $\eta_j$ be zero in Model C and the average of the estimation readouts' individual error bounds $2^{-i}$ in Model N. Define
+\[
+ I_j=[\widehat\theta_j-1/j-\eta_j,\widehat\theta_j+1/j+\eta_j],
+\]
+clipped to $[0,1]$ in Model C. The underlying estimation sample mean has variance at most $1/(2j^4)$ and the deterministic readout error bound is $\eta_j$. By Chebyshev and Borel--Cantelli, $\theta\in I_j$ for all sufficiently large $j$ almost surely, and the interval length tends to zero. Let $J_j$ be the dyadic interval obtained from extraction in the first $j^4$ blocks; take $[0,1]$ if no bit is available. For interior coin parameters and all Gaussian parameters, $I_j\times J_j$ therefore eventually covers the true point $(\theta,U)$ and its diameter tends to zero almost surely.
+
+\section{Deterministic selection and effective implementation}
+
+When at least one extractor bit has appeared, set
+\[
+ h_j=\min\bigl(\{i\leq j:C_i\cap(I_j\times J_j)\ne\varnothing\}
+                 \cup\{j+1\}\bigr).
+\]
+This selection is measurable: for a fixed closed set $C_i$, its intersection with a nonempty compact rectangle is nonempty exactly when the minimum of its distance function on that rectangle is zero. The minimum is continuous in the rectangle endpoints on the nonempty rectangles, including degenerate faces. Empty rectangles simply miss every set.
+
+Use the alternating-record rule of Leshem \cite[Theorem~1]{Leshem}. Starting with record maximum and count zero before the first valid stage, if $h_j$ is strictly larger than the previous record maximum, update the maximum, increase the record count by one, and output the parity of the record count. Otherwise output $b_{h_j}$. The sentinel $h_j=j+1$ always sets a record, since all earlier $h_k\leq k+1\leq j$, so the label is always defined when needed. Hold each stage output until the next stage. At finite time all stages and bits used are computed from the first finitely many readouts.
+
+For the effective version, an intersection with the true effectively closed set need not be decidable. Instead, use $C_i^{(j)}$, the complement relative to $\Theta\times[0,1]$ of the first $j$ computation steps of the enumeration of rational open rectangles defining the complement of $C_i$. Then $C_i^{(j)}$ decreases to $C_i$. For a fixed finite $j$, the predicate
+\[
+ C_i^{(j)}\cap(I_j\times J_j)\ne\varnothing
+\]
+is decidable by rational comparisons. Partition the two coordinate intervals of the rational confidence rectangle at every boundary of each finitely many excluded rectangles. The singleton boundary faces and open interval cells give a finite product decomposition; membership in any excluded rectangle is constant on each product. Test a rational representative of each product, including degenerate faces. At least one unexcluded product exists exactly when the intersection is nonempty. This is a finite exact algorithm, rather than a semidecision for the underlying infinite closed set. All interval endpoints, including $\eta_j$ and dyadic bit intervals, are rational and computable in both models.
+
+For any fixed $i$, on the event of eventual coverage and shrinking diameters, the compatibility of $C_i^{(j)}$ with the confidence rectangle eventually agrees with membership of $(\theta,U)$ in $C_i$. If the point is in $C_i$, it lies in every approximant and in the confidence rectangle eventually. If the point misses $C_i$, it misses a fixed closed approximant $C_i^{(j_0)}$; its distance from that relatively closed set is positive and it thus misses all later approximants on sufficiently small confidence rectangles. The same argument with fixed $C_i$ proves eventual correct compatibility for the measurable version.
+
+Consequently if $(\theta,U)\in A\cup B$, the selected index eventually stabilizes at the smallest index containing it. Only finitely many strict records occur, and the output eventually equals the corresponding label. If $(\theta,U)\notin A\cup B$, every fixed index eventually drops out, $h_j\to\infty$, and infinitely many strict records force alternating decisions. This invokes precisely the record mechanism already established in \cite{Leshem}, now on an estimated parameter and a data-derived independent threshold.
+
+Before the first accepted bit, use any output in Model N. In Model C let $x$ be the first observed bit. If the prescribed endpoint profile at $x$ is $(p_0,p_1)=(1,0)$, use $0$; if $(0,1)$, use $1$; and if $(1,1)$, use the parity of the stage index. When $\theta=x\in\{0,1\}$ the sequence is constant, no bit is extracted, and this gives the exact endpoint outcome. At interior parameters this fallback persists for only finitely many stages almost surely. For total computability on arbitrary rational input strings, return zero for invalid coin strings containing nonbinary data; in Model N rational inputs still permit exact floor operations and all finite comparisons. Return zero on the empty input. This defines a total map.
+
+At interior coin parameters and all Gaussian parameters, $U$ is uniform without atoms. Thus the probability of eventual $1$ is $\Prb(U<1-p_0(\theta))=1-p_0(\theta)$, and that of eventual $0$ is $\Prb(U>p_1(\theta))=1-p_1(\theta)$. The remaining probability is that of perpetual oscillation; equality boundaries have probability zero. At coin endpoints the asserted probabilities follow from the fallback rule. By \eqref{eq:3} this completes the proof of Theorem~\ref{thm:profiles}.
+
+\section{Cover's rationality problem}
+
+Write $Q_\Theta=\Q\cap\Theta$. A rationality test must eventually output $1$ almost surely at every $\theta\in Q_\Theta$. On the irrational parameters its failure event is precisely infinitely many outputs equal to $1$.
+
+\begin{corollary}[Every failure probability]\label{cor:prob}
+A function $p:\Theta\to[0,1]$ with $p=1$ on $Q_\Theta$ occurs as the probability of infinitely many acceptances in a rationality test if and only if its positive rational superlevel sets are relatively $G_\delta$. The effective statement holds if and only if the superlevels are uniformly effectively $G_\delta$. At irrational $\theta$ the actual failure probability is $p(\theta)$, and at rational $\theta$ it is zero. One can realize the profile so that at every irrational $\theta$ a failure consists of infinite oscillation almost surely, rather than incorrect eventual acceptance.
+\end{corollary}
+\begin{proof}
+Necessity follows from Theorem~\ref{thm:profiles}. For sufficiency set $p_1=p$ and $p_0=\mathbf1_{\Theta\setminus Q_\Theta}$. Its positive nontrivial superlevels are the irrational parameters, an effective relative $G_\delta$ by rational enumeration. Compatibility $p_0+p_1\geq1$ holds, and the coin endpoints are rational. The full theorem gives zero probability of eventual acceptance at irrational parameters and almost-sure eventual acceptance at rational parameters. The other probabilities are given by \eqref{eq:3}.
+\end{proof}
+
+Unlike the almost-sure oscillation criterion, an exceptional set here is defined by strictly positive probability of infinitely many errors. The following is the corresponding full topological classification.
+
+\begin{corollary}[All exceptional sets]\label{cor:set}
+For $E\subseteq\Theta\setminus Q_\Theta$, a rationality test with exceptional set exactly $E$ exists if and only if $E\cup Q_\Theta$ is a countable union of relative $G_\delta$ sets each containing $Q_\Theta$. It exists computably if and only if the same condition holds with uniformly effectively $G_\delta$ sets.
+\end{corollary}
+\begin{proof}
+If the test exists, take $H_k=\{p_1\geq 2^{1-k}\}$ for $k\geq1$. Each contains $Q_\Theta$ and is relatively $G_\delta$, effectively so in the computable case. Their union is $\{p_1>0\}=E\cup Q_\Theta$. Conversely, given such a union $\bigcup_k H_k$, define $p(\theta)=\sup\{2^{1-k}:\theta\in H_k\}$, with empty supremum zero. This equals one on rational parameters, is positive exactly on the prescribed union, and each positive superlevel is a finite union of the $H_k$, hence relatively $G_\delta$. The finite union operations are effective uniformly in positive rational thresholds when the $H_k$ are uniformly effective. Apply Corollary~\ref{cor:prob}.
+\end{proof}
+
+Equivalently the ordinary set criterion asks that $E\cup Q_\Theta$ be a $G_{\delta\sigma}$ set (a countable union of $G_\delta$ sets) with a $G_\delta$ subset containing $Q_\Theta$: union that subset into each constituent. This extra condition cannot simply be dropped. For a Cover test in the sense of \cite{Leshem} one additionally requires $E$ to be null. Source Theorem~2 is the specialization $p=\mathbf1_{E\cup Q_\Theta}$ with almost-sure oscillation on $E$. We do not claim a corresponding effective profile theorem for arbitrary observation laws or nonstandard readout mechanisms.
+
+\paragraph{Attribution.} The closed-hypothesis selection, alternating-record override, and one-dimensional computable finite-approximation procedure are from Leshem \cite{Leshem}, with the antecedents acknowledged there. The new conclusions here are the exact achievable probability profiles, their effective counterparts, and the broader exceptional-set criterion, via a uniform threshold extracted from the same observations.
+
+\begin{thebibliography}{9}
+\bibitem{Cover}
+T. M. Cover, \emph{On determining the irrationality of the mean of a random variable}, Ann. Statist. 1 (1973), 862--871.
+
+\bibitem{DP}
+A. Dembo and Y. Peres, \emph{A topological criterion for hypothesis testing}, Ann. Statist. 22 (1994), 106--117.
+
+\bibitem{KZ}
+S. R. Kulkarni and O. Zeitouni, \emph{Can one decide the type of the mean from the empirical measure?}, Statist. Probab. Lett. 12 (1991), 323--327.
+
+\bibitem{LeshemEarlier}
+A. Leshem, \emph{Computability limits of sequential hypothesis testing}, arXiv:2605.02501v2, 2026.
+
+\bibitem{Leshem}
+A. Leshem, \emph{Exact exceptional sets in Cover's rationality problem}, arXiv:2612.45222v1, 2026,
+\href{https://arxiv.org/abs/2612.45222}{arXiv:2612.45222}.
+
+\bibitem{vN}
+J. von Neumann, \emph{Various techniques used in connection with random digits}, in Monte Carlo Method, Nat. Bureau Standards Appl. Math. Ser. 12 (1951), 36--38.
+\end{thebibliography}
+\end{document}
