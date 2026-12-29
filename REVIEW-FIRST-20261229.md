@@ -2,6 +2,16 @@
 
 *Editorial ranking of selected current results, 29 December 2026. Ranked by breadth, direct relevance to an identified open question, and verification evidence; not a claim of absolute impact or priority. Every manuscript here is AI-assisted. Internal mathematical audits and Lean verification are not external peer review; novelty claims remain provisional.*
 
+### 07:50 CST additions — structural and joint-limit theorems
+
+- **[All-time canonical spin-chain interaction transport](Mathematical-Physics/Szczepanek-Canonical-Transported-Interactions-One-Dimensional-All-Time-20261229/README.md).** Arbitrary-range, arbitrary-body one-dimensional generators with all exponential spatial moments and all-exponential-cardinality seeds, source (F) and polynomial diameter norms. This is canonical interaction summability, not a new local observable locality theorem; Araki and Pérez-García–Pérez-Hernández credited. [Lean variable integer hull component](Mathematical-Physics/Szczepanek-Canonical-Transported-Interactions-One-Dimensional-All-Time-20261229/Lean/IntegerHull/README.md); operator theorem audited prose.
+- **[Joint capacity and count Gaussian law for permutation reservoirs](Combinatorics/Hiveley-Schneider-Zeilberger-Permutation-Reservoirs-Ewens-Width-Profile-20261229/Joint-Capacity-CLT/README.md).** Actual variance/covariance asymptotics and water capacity/count correlation limit −1/√2; 2019 mean and classical record/Ewens theory credited. Two independent audits, exact checker through eight. No higher-moment or process limit claim.
+- **[Local multiset dimension recognition complexity](Discrete-Mathematics/Farhan-Klavzar-Kuziak-Yero-Local-Multiset-Dimension-NPComplete-Recognition-20261229/README.md).** NP-complete even for diameter-two graphs with unique universal vertex, no false twins and true-twin classes at most two. He’s 27 December structural characterization is prior; the result is the distinct complexity barrier, not a first solution to the characterization question.
+- **[Actual Lean finite genealogy accounting](Probability/Bruno-Hermange-Trevezas-HeavyTailGenealogy-SharpRecordingThreshold-20261229/Hidden-Crossing/Lean/GenealogySplit/README.md).** Exact split-excess identity and local bound in arbitrary finite rooted forests; stochastic regular-variation theorem remains prose.
+
+Internal audit, clean pinned component replays and provisional prior checks only; no external expert acceptance implied.
+
+
 ### 07:39 CST additions — substantial connections and asymptotics
 
 - **[Permutation reservoirs and Ewens(2) cycles](Combinatorics/Hiveley-Schneider-Zeilberger-Permutation-Reservoirs-Ewens-Width-Profile-20261229/README.md).** Full normality conjecture candidate via exact joint width-profile bijection, Gamma mod-Poisson, quantitative and local laws. Direct checker through nine bars, [actual Lean finite record-block theorem](Combinatorics/Hiveley-Schneider-Zeilberger-Permutation-Reservoirs-Ewens-Width-Profile-20261229/Lean/ReservoirRecords/README.md), full probability proof prose. Classical Foata and Ewens limiting laws prior; new connection reservoir-specific.
