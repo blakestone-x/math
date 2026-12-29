@@ -492,6 +492,9 @@
 **[Uniform word-equation probability gap in finite nilpotent groups of bounded class](Algebra/Yankovskiy-Bounded-Class-Nilpotent-Uniform-Word-Equation-Probability-Gap-20261229/README.md)** · Full Yankovskiy §12.5, stronger all words/constants: nonidentity equation success probability ≤1−2^−c. Sharp power-equation witnesses for c=2^k and v₂(n)=k. Classical Leibman/Hall calculus plus support-density induction, explicit unitriangular witnesses; no exact max claim other parameter pairs or unbounded-class solution. Dual cold audits, priority provisional.
 
 
+**[Complete arbitrary-branching homogeneous phase classification for all-sibling-pair Ising](Mathematical-Physics/Mukhamedov-Pah-Ising-All-Branching-Homogeneous-Phase-No-Reentrance-20261229/README.md)** · Symmetric zero-field/zero-ternary all k: exact global fixed points and prime reciprocal period-two cycles, attraction and critical cubic sign, no intermediate-temperature reentrance. Arbitrary field and ternary sharp bound ≤3 positive fixed roots counted with multiplicity. Source Remarks 5.8/5.12 and §6.1 completed within homogeneous scope; no classification of all DLR states or full asymmetric fold diagram. Dual cold audits of both results, source critical/normal forms credited; priority provisional.
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 ## December 28 — Monotone-circuit equivalence, heterogeneous random geometry and temporal trees

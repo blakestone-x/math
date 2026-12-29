@@ -1,6 +1,9 @@
 # One hundred and seventy-six research programs worth reading first
 
 
+**[Homogeneous Ising phase diagram at every branching order](Mathematical-Physics/Mukhamedov-Pah-Ising-All-Branching-Homogeneous-Phase-No-Reentrance-20261229/README.md)** · Exact symmetric global fixed/reciprocal-cycle table, attraction, cubic sign and thermal absence of reentrance; all field/ternary ≤3 positive roots. [Five-page manuscript](Mathematical-Physics/Mukhamedov-Pah-Ising-All-Branching-Homogeneous-Phase-No-Reentrance-20261229/manuscript.pdf), two independent hard cold audits of both statements, source local and low-order results credited. No full DLR classification.
+
+
 **[A complete counterexample to the Pechersky–Peres all-domain Wasserstein conjecture](Probability/Pechersky-Peres-Wasserstein-Conjecture-Disconnected-Boundary-Counterexamples-20261229/README.md)** · Analytic annuli force linear W∞ and defeat fixed p>2, smooth flat-face domains defeat every fixed p>1 in all d≥2; [seven-page proof](Probability/Pechersky-Peres-Wasserstein-Conjecture-Disconnected-Boundary-Counterexamples-20261229/manuscript.pdf). Macroscopic component mass mismatch, not a failure of their ball theorem; p1 and connected boundary open. Dual hard audits.
 
 **[Uniform all-word probability gap for bounded-class nilpotent groups](Algebra/Yankovskiy-Bounded-Class-Nilpotent-Uniform-Word-Equation-Probability-Gap-20261229/README.md)** · Full named question §12.5 with bound 1−2^−c and sharp power-of-two class witnesses, [four-page proof](Algebra/Yankovskiy-Bounded-Class-Nilpotent-Uniform-Word-Equation-Probability-Gap-20261229/manuscript.pdf), dual hard audits and classical polynomial-map prior credited.
