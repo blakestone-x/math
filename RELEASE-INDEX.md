@@ -98,6 +98,9 @@
 
 **[Pittel's highly unbalanced stable marriage: exact first rank bias and critical Gaussian shift](Probability/Pittel-Large-Imbalance-SecondOrder-Rank-Bias-CLT-20261229/README.md)** · Sharp first mean correction for every m≫n; bias-corrected CLT for m≫n^(5/4) and nonzero fluctuation shift at m∼λn^(3/2). Two cold mathematical audits; standalone paper. Mean only men-optimal, distribution all stable selections; no claim of entire matching-set structural transition.
 
+
+**[Group-arrival Chinese restaurant processes: universal almost-sure one-table condensation](Probability/Bjornberg-Mailler-GroupArrival-Universal-Condensation-20261229/README.md)** · Removes the additional tail-growth hypothesis in Björnberg–Mailler's explicitly stated question: every nonexplosive infinite-mean group-size law condenses into one eventual winning table almost surely, with stabilization of every fixed rank prefix. New finite-founder branching domination, explicit law outside both old conditions, two cold audits and director review. Standalone paper; priority provisional.
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
