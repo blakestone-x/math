@@ -1,0 +1,128 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\newcommand{\cut}{\delta}
+\title{Uncrossability of stellar-planar multiflows\\by ordered portal gluing}
+\author{Blake Stone\\Independent research with AI assistance}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an affirmative answer to the uncrossability question in Section 5 of Poremba and Shepherd's \emph{A Family of Well-Behaved Multiflow Instances}. Every feasible stellar-planar congestion instance has a feasible uncrossed multiflow on simple paths in its patch-compatible embedding. The proof combines the signed two-cut decomposition underlying their cut-sufficiency theorem with an ordered gluing operation. The latter moves the auxiliary demand onto two pendant portals before uncrossing, so that its paths can be matched to paths using an auxiliary supply edge in consistent order at both attachments. No increase in capacities is needed. For rational inputs with the patch representation supplied, the construction is polynomial time using known uncrossed-flow algorithms for the base cases.
+\end{abstract}
+\section{Setting and result}
+A multiflow instance has a finite undirected supply multigraph $G$, nonnegative capacities $u$, a demand multigraph $H$ on its vertices, and nonnegative demands $d$. Every demand $h=st$ is assigned nonnegative weights on simple $st$-paths, with total weight $d(h)$, and the sum of all weights through each supply edge is at most its capacity. Excess demand flow can be discarded. Self-demands can be satisfied by the length-zero path and ignored.
+
+A stellar-planar representation \cite{PS} starts with a plane base multigraph $K$. Each edge $ab$ is replaced by a planar supply graph $B$ with $a,b$ on its outside face and a star demand graph $F$ with common endpoint $a$. Such a patch is denoted $(B,F,a,b)$. Patches are internally vertex-disjoint, meeting other patches only in attachment vertices; the supply and demand edge sets are partitioned among patches. A patch with no other vertices is trivial. Disconnected patch supplies are allowed. The plane embedding is the one obtained by placing each patch in its own base-edge lens. We require this patch-compatible embedding, not an arbitrary rotation system of the abstract supply graph. With only trivial patches, the layout is fully planar: demand and supply edges admit simultaneous planar embedding.
+
+We use ordinary uncrossability in the sense of Chekuri, Naves, Poremba and Shepherd \cite[Definitions 9--10]{CNPS}. Two paths cross if they have a maximal common subpath not containing an endpoint of either path, and the four incident edges alternate around this subpath. A multiflow is uncrossed if its support paths are pairwise uncrossed. Equivalently, its support paths admit an uncrossed parallelization in the graph widened to vertex disks and edge channels: path copies are disjoint curves, with noncrossing continuations inside each vertex disk \cite[Section 2.3]{CNPS}. Terminal strands can end in a disk's interior. This definition does not require the stronger condition prohibiting quasicrossings among multiple paths' terminal strands.
+
+\begin{samepage}\begin{theorem}\label{main}
+Every feasible stellar-planar instance with finite nonnegative real capacities and demands admits a feasible uncrossed simple-path multiflow with exactly those demands, in its patch-compatible embedding. For rational input with the representation supplied, one can construct such a multiflow in polynomial time.
+\end{theorem}\end{samepage}
+The existential assertion answers the explicit question of \cite[Section 5]{PS}. We invoke known fully planar and single-source uncrossability \cite[Section 2.2 and Lemma 14]{CNPS}, and the earlier fully planar construction of Matsumoto, Nishizeki and Saito \cite{MNS}. The signed-deficit cut decomposition follows the mechanism of Poremba--Shepherd \cite[Section 3]{PS}, itself based on Chekuri--Shepherd--Weibel \cite{CSW}. The key additional point is to force the auxiliary demand's support paths to be exposed to the correct gluing portals before matching them.
+
+\section{Signed cut decomposition}
+Choose a nontrivial patch $C=(B,F,a,b)$ and let $R$ be the remainder: delete the patch's interior vertices and its supply and demand edges, preserving $a,b$. The two sides meet only at these attachments. Each original demand lies entirely on one side. For side $L\in\{C,R\}$ and cut $S$ define its deficit
+\[
+ D_L(S)=d_L(\cut_H S)-u_L(\cut_G S),\qquad
+ \Delta_L=\max_{S\ni a,\ S\not\ni b}D_L(S).
+\]
+If $a,b$ lie on the same shore of $S$, extend that shore to the whole other side; its extra deficit is zero. Feasibility of the original instance consequently gives $D_L(S)\le0$ on such cuts. Joining maximizing separating cuts on both sides gives $\Delta_C+\Delta_R\le0$; reversing the shores changes no deficit.
+Put $\delta=\Delta_C$. If $\delta=0$, each side satisfies the cut condition. If $\delta>0$, add a fresh supply edge $e=ab$ with capacity $\delta$ to $C$, and dummy demand $ab$ of value $\delta$ to $R$. If $\delta<0$, do the opposite with amount $-\delta$. The deficit of every separating cut declines by $|\delta|$ on the supply side and increases by the same amount on the demand side. Both new instances satisfy the cut condition; the nonseparating cuts are unaffected.
+
+The augmented $C$ remains single-source. The augmented $R$ remains stellar-planar, replacing the removed patch by a trivial one (or omitting it when $\delta=0$). They are feasible by single-source max-flow/min-cut and \cite[Theorem 1]{PS}, respectively. We use these facts only for fractional feasibility, not the Eulerian or half-integral claims.
+
+The signed deficit is efficiently computable using only the chosen patch. With $a\in S,b\notin S$ and total original nontrivial demand $T=\sum_v d(av)$ of $C$,
+\[
+ D_C(S)=T-\left[u_B(\cut S)+\sum_{v\in S}d(av)\right].
+\]
+The bracket is an ordinary directed $a$-$b$ cut capacity, replacing each undirected supply edge by two opposite arcs and adding arcs $v\to b$ of capacity $d(av)$ (the term for $v=b$ is zero on these cuts). Thus $\delta$ is $T$ minus a minimum cut. This works with disconnected supplies as well.
+
+\section{Exposing the auxiliary demand}
+Write $t=|\delta|>0$, $U$ for the side with new supply edge $e$ and $L$ for the side with dummy demand. (The zero case will be treated directly.) Draw $e$ in the missing side's lens. Merely uncrossing the two augmented flows and concatenating their paths is not enough: at $a,b$, terminal strands of the dummy demand might be separated from the intended joining sector by transit chords. We enforce exposed endpoints as follows.
+
+Replace the dummy demand by demand $a'b'$ of value $t$, where $a',b'$ are fresh leaves, attached to $a,b$ by supply edges in the missing side's lens. Give $bb'$ capacity $t$.
+\begin{itemize}
+\item[$\bullet$] If $L=R$, give $aa'$ capacity $t$. The new base path $a\! -\!a'\! -\!b'\! -\!b$ consists of three trivial patches, the middle demand-only. All other patches stay unchanged. Extend each dummy path by the two pendant edges. Other paths remain unchanged, so feasibility is preserved and the remainder still has strictly fewer nontrivial patches.
+\item[$\bullet$] If $L=C$, move every original common source $a$ to $a'$ as well, give $aa'$ capacity $T+t$, and extend all original $a$-rooted paths by $a'a$. The modified planar instance is again single-source, now at $a'$. After obtaining an uncrossed flow, truncate original-demand paths back to $a$, leaving the dummy paths with both pendant edges. Truncating a path removes continuations in the vertex disks and does not create a crossing. The dummy paths are simple $a'$-$b'$ paths and now carry all remaining mass on the two pendant edges.
+\end{itemize}
+In $U$, solve the augmented instance with edge $e$ (single-source if $U=C$, inductively stellar-planar if $U=R$). Thus the two sides have uncrossed exact-demand flows, with two exposed dummy ports on $L$. There is only one recursive call, on the augmented remainder, which always has fewer nontrivial patches.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{0.9mm}
+\begin{picture}(150,46)
+\put(4,1){\framebox(67,43){}}
+\put(79,1){\framebox(67,43){}}
+\put(10,37){\makebox(55,5){\small Supply side $U$}}
+\put(84,37){\makebox(57,5){\small Demand side $L$}}
+\put(12,11){\circle*{2}}\put(62,11){\circle*{2}}
+\put(12,6){\makebox(0,0){$a$}}\put(62,6){\makebox(0,0){$b$}}
+\put(12,11){\line(1,0){50}}
+\put(37,7){\makebox(0,0){\small $e$ (auxiliary)}}
+\qbezier(12,11)(30,39)(31,23)\qbezier(62,11)(45,39)(43,23)
+\put(31,23){\circle*{1.5}}\put(43,23){\circle*{1.5}}
+\put(87,11){\circle*{2}}\put(137,11){\circle*{2}}
+\put(87,6){\makebox(0,0){$a$}}\put(137,6){\makebox(0,0){$b$}}
+\put(84,11){\line(1,0){3}}\put(137,11){\line(1,0){3}}
+\put(84,11){\circle*{2}}\put(140,11){\circle*{2}}
+\put(84,15){\makebox(0,0){\scriptsize $a'$}}\put(140,15){\makebox(0,0){\scriptsize $b'$}}
+\qbezier(87,11)(112,43)(137,11)
+\qbezier(87,11)(112,34)(137,11)
+\qbezier(87,11)(112,25)(137,11)
+\put(112,7){\makebox(0,0){\small dummy paths}}
+\end{picture}
+\caption{Schematic two-cut auxiliaries. On the demand side, dummy paths extend all the way through the two pendant channels, so their port ends can be matched to the ordered auxiliary supply strands. True terminal strands can end inside their own side.}
+\end{figure}
+
+\section{Ordered seam surgery}
+\begin{lemma}[Splicing exposed strands]\label{glue}
+The two uncrossed flows just constructed can be joined into an uncrossed simple-path multiflow of the original instance, with no increase in original edge loads.
+\end{lemma}
+\begin{proof}
+Use the widened-graph formulation \cite[Section 2.3]{CNPS}. The original patch lens and its complement on the sphere are disks, meeting at the lens boundary. In the widened vertex disks of $a,b$, the incident edges of either side occupy its contiguous sector, giving a short portal interval between the two sides. These intervals may be chosen by reserving a narrow base-edge lens and a contiguous incidence sector at each attachment before drawing its patch. Cut auxiliary channel strands across these two intervals; their continuations inside their retained sides are unaffected.
+
+On side $U$, the strands using auxiliary $e$ are ordered in a single strip between the two portals. On side $L$, the dummy strands extend from the two pendant channels and, after removing their exterior portions, form disjoint proper arcs joining the two portal intervals inside its disk. For two disjoint arcs in a disk joining the same two boundary intervals, the order of their ends at the second interval is determined by their order at the first: otherwise the four ends alternate around the disk boundary, contradicting Jordan separation. This applies both to dummy paths in $L$ and the supply-edge strip in its complement. Their orders therefore agree consistently across the two portals, with the reversal appropriate to oriented boundary order.
+
+The exact geometry is flexible. Terminal strands of other paths end within the retained side; only the specified auxiliary strands cross the portal intervals. The supply and demand side pairings in the widened vertex disks can be retained on their own sides by cutting the artificial channels at these intervals. The intervening thin strips have no other curves and can join ordered ends without introducing a crossing. Disconnected supply components are irrelevant to this argument.
+
+Let $s\le t$ be the total mass on $e$. If $s=0$, delete all dummy paths and auxiliary edges. Otherwise retain exactly $s$ mass of dummy paths, for instance an initial ordered segment, deleting the rest. Split any strand into finitely many parallel strands as needed; a narrow parallel thickening of its curve is uncrossed. Parametrize both ordered strand lists by consecutive intervals of lengths equal to their weights in $[0,s]$, and refine both by the union of the endpoints. Each positive-length piece matches a supply-path fragment to a dummy-path fragment of the very same weight at both portals. Join these matching ends in order, replacing the traversal of $e$ by the dummy path from $a$ to $b$ (reversed if the supply path traverses $e$ from $b$ to $a$). The original disjoint curves within each retained side and the order-preserving matches produce a disjoint curve drawing in the widened original supply graph. Thus the resulting support paths are uncrossed.
+
+Every spliced path is simple: its original simple path used $e$ only once, and its two appearances of the attachments were precisely the endpoints of that edge. The simple inserted path has no other vertex in common with its original path. All remaining paths are unchanged or truncated at their source. The total weights of original-demand paths are maintained because splicing only partitions their weights. On side $U$ all original edge loads are unchanged; on side $L$ they only decrease as some dummy mass is deleted. Remove auxiliary channels. Identical path copies may be merged without affecting pairwise uncrossability.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(120,35)
+\put(12,28){\makebox(96,5){\small ordered weighted strand lists at a portal}}
+\put(15,22){\line(1,0){90}}\put(15,17){\line(1,0){90}}
+\put(15,17){\line(0,1){5}}\put(45,17){\line(0,1){5}}\put(75,17){\line(0,1){5}}\put(105,17){\line(0,1){5}}
+\put(10,19.5){\makebox(0,0){$U$}}
+\put(15,9){\line(1,0){90}}\put(15,4){\line(1,0){90}}
+\put(15,4){\line(0,1){5}}\put(30,4){\line(0,1){5}}\put(85,4){\line(0,1){5}}\put(105,4){\line(0,1){5}}
+\put(10,6.5){\makebox(0,0){$L$}}
+\color{gray}\multiput(15,9)(0,2){4}{\line(0,1){1}}\multiput(30,9)(0,2){4}{\line(0,1){1}}\multiput(45,9)(0,2){4}{\line(0,1){1}}\multiput(75,9)(0,2){4}{\line(0,1){1}}\multiput(85,9)(0,2){4}{\line(0,1){1}}\multiput(105,9)(0,2){4}{\line(0,1){1}}
+\end{picture}
+\caption{Refine the two weighted interval partitions by union of their endpoints. The same order holds at the other portal by the disjoint-arc ordering fact, so the same matching works there as well.}
+\end{figure}
+
+\section{Completion and polynomial complexity}
+Induct on the number of nontrivial patches. The base case is fully planar, hence uncrossable by the known theorem. For a nontrivial patch, use the preceding decomposition and exposure, solving its augmented single-source side by the known theorem and recursing on the augmented remainder. Lemma \ref{glue} finishes when $t>0$. When $t=0$, the two uncrossed flows can simply be placed in their respective vertex sectors with no crossing. This proves the existential assertion for real data. One may alternatively obtain the real case as a limit from rational data: round each weight of a given finite feasible path flow downward to multiples of $1/N$, and take the resulting rational edge loads and exact demand amounts as temporary capacities and demands. Apply the rational construction. A subsequence of its outputs uses a common uncrossed support subset (there are finitely many simple commodity paths), and bounded weights converge along a further subsequence. The limit is feasible, exact and uncrossed.
+
+For binary-encoded rationals, each recursive stage has one local minimum cut, one single-source base problem and a smaller remainder. There are at most as many stages as nontrivial patches; each adds only a constant number of temporary vertices and edges. The fully planar and single-source base algorithms construct weighted path supports of polynomial size. In the latter case an explicit method is to net opposite flows, delete directed cycles, and split the resulting acyclic single-source flow at vertices in topological order. In a vertex disk, repeatedly pair a cyclically adjacent incoming and outgoing strand (or flow arc not yet filled), assigning their minimum remaining weight and deleting exhausted ends. Such adjacent unlike ends always exist until the outgoing mass is filled. The generated chords are noncrossing; leftover incoming mass may terminate at the node to meet its demands. A fragment splits at most once per outgoing arc exhaustion, plus at most one per exhausted terminal demand label, so the total new fragments is bounded by the total number of arc and terminal labels. Directed acyclicity guarantees simple paths. At the common source all strands start; no pairing is needed. This gives a bit-polynomial weighted implementation without enumerating copies proportional to capacities.
+
+At a glue step with $r$ auxiliary supply strands and $v$ retained dummy strands, overlaying their two interval partitions produces at most $r+v-1$ positive pieces; the replaced $r$ paths and all dummy paths disappear, so the total output support is at most the sum of the input supports. Refining the partitions and reading the portal orders from the polynomial parallelizations of \cite[Section 2.3]{CNPS} cost polynomial time. The outputs of all base algorithms have polynomial rational encoding size; the signed deficits depend only on their unchanged original chosen patch, since the recursion inserts trivial patches only. A product of the polynomially many base-output denominators has polynomial bit length and is a common denominator for every subsequent sum, difference and minimum used in gluing. There is no iterative size blow-up. This proves the algorithmic assertion of Theorem \ref{main}.
+
+\paragraph{Rounding consequence and limitations.} Given rational inputs and a fractional packing solution, fix its achieved demand vector and apply Theorem \ref{main}. The ordinary uncrossed integral-packing rounding theorem of \cite[Theorem 2]{CNPS} then gives constant-factor integral packing with integral edge capacities (including their weighted maximization model), using the represented layout. Here the maximization convention is exactly that in CNPS Section 2.1: capacity constraints are on supply edges. We do not assert a variant with additional per-commodity upper bounds on integral path counts, nor a new strong-uncrossability or stronger unsplittable-flow theorem. Recognition of stellar-planar representations and arbitrary embeddings is not addressed.
+
+\paragraph{Disclosure.} This proof was developed in an independent AI-assisted research project. The mathematical construction is given explicitly; literature comparisons are scoped to the cited sources. No external expert endorsement is implied.
+\begin{thebibliography}{9}\raggedright
+\bibitem{PS} J. Poremba and F. B. Shepherd, \emph{A family of well-behaved multiflow instances}, arXiv:2611.03858v1 (2026), to appear in SOSA 2027. \url{https://arxiv.org/abs/2611.03858}.
+\bibitem{CNPS} C. Chekuri, G. Naves, J. Poremba and F. B. Shepherd, Uncrossed multiflows and applications to disjoint paths, APPROX/RANDOM 2026, LIPIcs 392, 12:1--12:23. \href{https://doi.org/10.4230/LIPIcs.APPROX/RANDOM.2026.12}{doi:10.4230/LIPIcs.APPROX/RANDOM.2026.12}.
+\bibitem{CSW} C. Chekuri, F. B. Shepherd and C. Weibel, Flow-cut gaps for integer and fractional multiflows, J. Combin. Theory Ser. B 103 (2013), 248--273.
+\bibitem{MNS} K. Matsumoto, T. Nishizeki and N. Saito, Planar multicommodity flows, maximum matchings and negative cycles, SIAM J. Comput. 15 (1986), 495--510. \href{https://doi.org/10.1137/0215034}{doi:10.1137/0215034}.
+\end{thebibliography}
+\end{document}
