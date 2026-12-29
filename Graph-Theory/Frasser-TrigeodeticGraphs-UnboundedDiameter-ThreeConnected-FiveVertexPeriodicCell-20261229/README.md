@@ -7,3 +7,6 @@ Affirmative answer to Frasser arXiv:2612.35535v1 final Q(3) as stated: explicit 
 PDF SHA-256: `c61c441dab24ff89a72a2d352c3119d53da0c7a018804d1f77d8a78261e90e52`.
 
 Substantial AI assistance disclosed; no external peer review.
+
+
+[Companion regular cubic trigeodetic and nonregular bigeodetic families](../Frasser-ThreeConnected-RegularCubic-Trigeodetic-and-BigeodeticGraphFamilies-20261229/README.md): stronger constructions in separate cases, both unbounded diameter.

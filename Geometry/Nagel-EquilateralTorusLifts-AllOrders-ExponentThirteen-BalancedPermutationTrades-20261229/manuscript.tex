@@ -1,0 +1,123 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Equispaced equilateral torus lifts by balanced permutation trades}
+\author{Blake Stone}
+\date{December 29, 2026}
+\setlength{\emergencystretch}{2em}
+\hypersetup{hidelinks}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every integer \(N\ge2\) we construct a multiset of \(O(N^{13}\log N)\)
+permutations of the \(N\)-point circle such that every input pair sees exactly the same multiset of circular distances. This improves the explicit exponent in the general all-orders bound quoted by Nagel, specialized to equispaced torus lifts. Four-permutation trades generate the required discrepancy lattice up to a factor of two; a balanced reservoir and an exact rational conditional-expectation argument give a deterministic polynomial-time construction with explicit output. This is neither an optimal-dimension result nor a construction of general two-wise uniform permutations.
+\end{abstract}
+\section{Statement and context}
+Write \(m=\lfloor N/2\rfloor\), and let \(r(x,y)=\min(|x-y|,N-|x-y|)\) for labels in \(\{0,\ldots,N-1\}\). Put \(k_r=2\) except \(k_m=1\) for even \(N\).
+\begin{theorem}
+There is an absolute \(C\) such that, for every \(N\ge2\), a multiset of \(D\le C N^{13}\log(2N)\) permutations \(\pi_1,\ldots,\pi_D\) can be constructed in deterministic time polynomial in \(N\), and satisfies
+\[
+ \#\{h:r(\pi_h(i),\pi_h(j))=r\}
+ =\frac{Dk_r}{N-1}\quad(i\ne j,\ 1\le r\le m).
+\]
+Thus the \(N\) points \((\pi_1(i)/N,\ldots,\pi_D(i)/N)\) form an equilateral lift of the equispaced circle in the full distance-multiset sense.
+\end{theorem}
+Nagel \cite[Theorem 3 and Corollary 6]{nagel} uses the earlier distance-count criterion of Bilyk--Nagel--Ruohoniemi \cite{bnr} and a general two-wise permutation result of Kuperberg--Lovett--Peled \cite[Theorem 1.6]{klp} to give a general bound \(O(N^{24}(\log N)^6)\). The present construction improves that displayed bound only for equispaced torus points. Nagel's prime-power constructions are much smaller, including the optimal odd-prime dimension. Alon's torus equilateral constructions \cite{alon} are related antecedents. Yu \cite{yu} recently gives exact \(t\)-wise permutations with worst-case local access and size \(N^{O(t)}\); that stronger general objective is different, and we do not compare our exponent with its unspecified hidden exponent. Repeated permutations are allowed here and no local-access property is claimed.
+\section{Integer trades}
+Let \(V_\pi\) be the zero-one array indexed by unordered input edges \(ij\) and colors \(r\), indicating \(r(\pi(i),\pi(j))=r\). For every \(\pi\), each edge has total one, and the row sum at a vertex in color \(r\) is \(k_r\).
+
+For an ordered distinct input quadruple \(Q=(a,b,c,d)\), set
+\(R_Q=e_{ab}+e_{cd}-e_{ad}-e_{cb}\).
+For a distinct output quadruple \(T=(\alpha,\beta,\gamma,\delta)\), write
+\(u_{xy}=e_{r(x,y)}\) and
+\(H_T=u_{\alpha\beta}+u_{\gamma\delta}-u_{\alpha\delta}-u_{\gamma\beta}\).
+Choose any permutation \(\pi\) mapping \(Q\) to \(T\) in order. With \(\tau=(a\,c)\), \(\upsilon=(b\,d)\), the exact identity is
+\begin{equation}
+ V_\pi-V_{\pi\circ\tau}-V_{\pi\circ\upsilon}
+       +V_{\pi\circ\tau\circ\upsilon}=R_Q\otimes H_T. \label{trade}
+\end{equation}
+An edge outside the rectangle cancels because at least one swap leaves its unordered images unchanged, including the swapped-pair edges themselves. The four rectangle edges give respectively \(H_T,H_T,-H_T,-H_T\). The identity is independent of the completion of \(\pi\). A block containing these four permutations can apply either sign of the trade by replacing the two negatively signed permutations with one extra copy of each positively signed permutation, or conversely. The block size is unchanged.
+
+For \(N=2,3\), the identity permutation suffices; hence assume \(N\ge4\). Choose the following \(m-1\) helper output quadruples. For \(1\le k\le m-2\) take \(T_k=(0,1,2,k+2)\); then \(H_{T_k}=e_k-e_{k+2}\). For odd \(N=2m+1\) add \((0,1,2,m+1)\), with vector \(e_{m-1}-e_m\). The two parity paths are linked at the top, so each \(e_r-e_m\) is a signed sum of distinct helper vectors. For even \(N=2m\), instead add \(U=(0,1,3,2)\), with vector \(2(e_1-e_2)\). The parity paths are then linked by a doubled edge, so each \(2(e_r-e_m)\) is an integer combination with coefficients of absolute value at most two (double the ordinary path edges, and use the bridge once if needed). This includes \(N=4\). In either case, for an even integer \(x\), the vector \(x(e_r-e_m)\) is an integer combination of helpers with individual coefficients of absolute value at most \(|x|\).
+
+\begin{lemma}
+Suppose the edge-color array \(E\) is even integral with zero per-edge sums and zero per-vertex sums in each color. If \(L=\max_{ij,r}|E_{ij,r}|\), then
+\[
+ E=\sum_{Q,T}b_{Q,T}R_Q\otimes H_T,\qquad
+ b_{Q,T}\in\mathbb Z,\quad |b_{Q,T}|\le N^2L,
+\]
+where \(Q\) ranges over ordered distinct input quadruples and \(T\) over the helper list.
+\end{lemma}
+\begin{proof}
+First decompose a symmetric even integral edge array \(X\) with zero row sums and entries bounded by \(L\). Fix distinct anchors \(a,b\) and a third vertex \(c\). For each pair \(i<j\) outside the anchors subtract \(X_{ij}R_{(i,j,b,a)}\). This kills that outside-pair entry without altering any other such entry, and preserves zero row sums. The remaining array \(Y\) is anchor-incident, with \(|Y_{ai}|,|Y_{bi}|\le NL\): at most \(N-3\) earlier moves affect an entry besides its original value. Each outer row yields \(Y_{ai}+Y_{bi}=0\); the sum of anchor rows yields \(Y_{ab}=0\), and hence \(\sum_{i\ne a,b}Y_{ai}=0\). For each \(i\notin\{a,b,c\}\) subtract \(Y_{ai}R_{(a,i,b,c)}\); this kills the two entries at \(i\) and only affects the remaining entries at \(c\). They also vanish by the row sums. All coefficients are even, bounded by \(NL\), and the quadruple list depends only on the anchors, not \(X\). The two stages use distinct rectangles in their specified orderings.
+
+Apply this decomposition to each \(E_r\) for \(r<m\), using the same anchors. Since \(E_m=-\sum_{r<m}E_r\), the result has form
+\[
+ E=\sum_Q R_Q\otimes\sum_{r<m}c_{Q,r}(e_r-e_m),
+ \qquad |c_{Q,r}|\le NL,\quad c_{Q,r}\in 2\mathbb Z.
+\]
+Decomposing the inner vectors by the helper paths gives coefficients bounded by \((m-1)NL\le N^2L\), as asserted.
+\end{proof}
+\section{Balanced reservoir and exact repair}
+Choose \(B=\lceil K N^8\lceil\log_2(2N)\rceil\rceil\), for a sufficiently large universal constant \(K\). For each ordered input quadruple \(Q\) and output helper \(T\), independently select \(B\) uniform random completions \(\pi:Q\to T\). Each completion reserves a separate block containing two copies of each of the four permutations in \eqref{trade}. Let \(S\) denote the sum of their arrays. The size is
+\[
+ D=8B(N)_4(m-1)=O(N^{13}\log(2N)).
+\]
+Let \(U_{ij,r}=Dk_r/(N-1)\). This is an even integer since \(N-1\) divides \((N)_4\). Both \(S\) and \(U\) have the same edge totals and vertex/color row sums, and both are even integral.
+
+For each fixed \(T\), a uniform ordered \(Q\) and uniform completion give an exactly uniform permutation, since each full permutation corresponds to exactly one \(Q\). The same holds for each of its three swap variants (relabel the ordered \(Q\)). A uniform permutation assigns color \(r\) with probability \(k_r/(N-1)\) to any fixed edge. Thus \(\mathbb ES_{ij,r}=U_{ij,r}\). Independent blocks have coordinate contributions \(Y\in[0,8]\), so \(\operatorname{Var}Y\le8\mathbb EY\). Summing, for each coordinate,
+\[
+ \sum_{\rm blocks}\operatorname{Var}Y\le8U_{ij,r}
+ \le C_0 BN^4.
+\]
+The usual bounded-variable Bernstein inequality, with tail parameter \(5\log(2N)\), gives simultaneously over fewer than \(N^3\) coordinates, with probability at least \(1/2\),
+\[
+ L=\max|U-S|\le C_1\bigl(N^2\sqrt{B\log(2N)}+\log(2N)\bigr).
+\]
+Indeed each failure probability is at most \(2(2N)^{-5}\).
+For fixed \(K\) large enough, \(N^2L\le B\) on this event: dividing the two terms in \(N^2L\) by \(B\) bounds them by \(C_1/\sqrt K\) and \(C_1/K\).
+
+By the lemma the discrepancy \(U-S\) is an integer combination of trades with at most \(B\) copies of either sign for each specified \(Q,T\). Use distinct tagged reserve blocks for these copies. In each block replace two of its four permutations by additional copies of the other two, leaving the duplicate copies available. Identity \eqref{trade} gives exact final sum \(U\) with nonnegative multiplicities and unchanged \(D\). This proves existence; repeated independent sampling also gives a polynomial expected-time explicit construction, but the next section removes randomness entirely.
+\section{Exact deterministic conditional expectations}
+Fix a sufficiently large integer \(c>0\); put \(z=1+1/(cN^6)\), \(\theta=\log z\), and \(L_0=\lfloor B/N^2\rfloor\). Consider the nonnegative rational potential
+\[
+ \Phi=\sum_\ell
+ \left(z^{S_\ell-U_\ell-L_0}+z^{-S_\ell+U_\ell-L_0}\right),
+\]
+where \(\ell\) runs over the edge-color coordinates. If \(\Phi<1\), then every discrepancy has magnitude less than \(L_0\), so repair is possible.
+
+We first bound the initial expectation. For either sign, the bounded-variable Bernstein exponential-moment bound applied to independent centered block contributions with absolute value at most eight gives
+\[
+ \mathbb E e^{\pm\theta(S_\ell-U_\ell)}
+ \le \exp\!\left(\frac{C_0 BN^4\theta^2}{2(1-8\theta/3)}\right).
+\]
+For \(c\ge8\) this is at most \(\exp(C_0 BN^4\theta^2)\). Also
+\(1/(2cN^6)\le\theta\le1/(cN^6)\) and \(L_0\ge B/(2N^2)\). Each summand has expectation at most
+\[
+ \exp\left(-\frac{B}{4cN^8}+\frac{C_0B}{c^2N^8}\right)
+ \le \exp\left(-\frac{B}{8cN^8}\right)
+\]
+when \(c\ge8C_0\). Taking \(K\ge48c\), with earlier requirements enlarged if needed, makes \(\mathbb E\Phi<1\), since there are fewer than \(2N^3\) summands.
+
+Expose each completion permutation image by image, after its four fixed assignments. All unexposed parts have the uniform-bijection distribution on remaining labels, independently across blocks. For any coordinate \(\ell\), its block contribution depends on at most two unfixed images: if both endpoints are fixed, all four swap variants are known; if one is fixed, then only the other endpoint remains unknown; if neither is fixed, both images suffice. Therefore, for each block,
+\(\mathbb E[z^{\pm Y_\ell}\mid\text{prefix}]\)
+is a rational average over at most \(N(N-1)\) possibilities. The factorization
+\[
+ \mathbb E[z^{\pm S_\ell}\mid\text{prefixes}]
+ =\prod_{\rm blocks}\mathbb E[z^{\pm Y_\ell}\mid\text{block prefix}]
+\]
+computes \(\mathbb E[\Phi\mid\text{prefixes}]\) exactly. At each step evaluate this rational quantity for every admissible next image; choose a minimizing one. Its value is at most the previous conditional expectation, since the latter is their uniform average. At completion \(\Phi\le\mathbb E\Phi<1\); then the exact integer repair gives the desired permutation list.
+
+All algorithmic operations are polynomial in \(N\): there are polynomially many blocks, assignments, coordinates and possible next images. Each local rational factor has \(O(\log N)\) bit complexity (an average of at most \(N^2\) powers \(z^y\), \(|y|\le8\)); the product and the powers of exponent \(O(D)\) have bit complexity \(O(D\log N)\). Addition over fewer than \(2N^3\) terms increases bit complexity by at most another polynomial factor. Ordinary integer arithmetic therefore suffices. No real-valued oracle or randomized success is needed. The output itself is polynomial-size, though the degree is too large for a practical assertion; exact verification uses only integer pair-color counts.
+\section{Scope}
+The exponent improvement uses circular-distance colors rather than ordered output pairs. It is not a general exact two-wise permutation construction, and it does not improve the special prime-power bounds or establish the optimal dimension. Priority screening through December 29, 2026 found no matching specialized trade result in the direct WRS archive or targeted rolling-90-day indexed searches; this is provisional rather than an exhaustive literature certificate.
+\begin{thebibliography}{9}
+\bibitem{nagel} N. Nagel, \emph{Equilateral sets in product spaces}, arXiv:2612.43624v1, Dec. 27, 2026, \url{https://arxiv.org/abs/2612.43624}.
+\bibitem{bnr} D. Bilyk, N. Nagel and I. Ruohoniemi, Minimizing Point Configurations for Tensor Product Energies on the Torus, \emph{Constructive Approximation} 64 (2026), 949--983, \url{https://doi.org/10.1007/s00365-026-09764-5}.
+\bibitem{klp} G. Kuperberg, S. Lovett and R. Peled, Probabilistic existence of regular combinatorial structures, \emph{Geom. Funct. Anal.} 27 (2017), 919--972.
+\bibitem{alon} N. Alon, Equilateral sets in the torus, \url{https://web.math.princeton.edu/~nalon/PDFS/equitor.pdf}.
+\bibitem{yu} X. Yu, \emph{Exact t-wise uniform permutations with worst-case local access}, Zenodo, version 8, Dec. 15, 2026, \url{https://doi.org/10.5281/zenodo.25245985}.
+\end{thebibliography}
+\end{document}
