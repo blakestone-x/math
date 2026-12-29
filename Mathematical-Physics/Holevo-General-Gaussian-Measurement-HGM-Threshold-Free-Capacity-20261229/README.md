@@ -36,3 +36,5 @@ Related: [noiseless commuting quadrature entropy and rank test](../Lian-Multimod
 
 
 [Positive penalty uniqueness/stability corollary](../Holevo-WeightedGaussianMeasurements-PositiveDefinitePenalty-QuantitativeVacuumStability-20261229/README.md) (weighted theorem prerequisite, not independent novelty). [Lean quantitative finite drift](lean/STABILITY.md), 36 combined declarations, no full all-state stability formalization.
+
+[Conditional finite-compound Gaussian receiver capacity and common encoding corollary](../Holevo-Weighted-Gaussian-Measurements-Conditional-Finite-Compound-Receiver-Capacity-20261229/README.md): conditional on the weighted common-seed theorem and its geodesic lemma, a common Gaussian modulation dominates even block ensembles for finitely many fixed receiver settings with receiver-side setting information and expected positive-definite quadratic energy. Both independent internal audits passed for the implication. This does not independently validate the weighted theorem, claim new HGM priority, or make an infinite/adversarial compound or spectral-support energy claim. The Q/P illustration is prior-derived.

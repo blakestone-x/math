@@ -1,0 +1,9 @@
+# Conditional common Gaussian encoding for compound measurement receivers
+
+[Five-page manuscript (PDF)](manuscript.pdf) · [LaTeX](manuscript.tex) · [Verification](VERIFICATION.md).
+
+**Conditional on** the [weighted common-seed Gaussian entropy theorem and its geodesic-convexity lemma](../Holevo-General-Gaussian-Measurement-HGM-Threshold-Free-Capacity-20261229/README.md), one Gaussian displacement ensemble simultaneously dominates the mutual information of any finite-energy ensemble for every Gaussian receiver setting in a finite family. Closed upward entropy-vector separation and pure covariance midpoint symmetries yield per-use block domination, even against entangled signal ensembles. The static domination also extends by compactness to arbitrary receiver families; no infinite-compound coding theorem is claimed.
+
+For finitely many fixed receiver settings, one unknown to the transmitter and known to the decoder, the resulting compound capacity is the maximum over one shared seed of the minimum setting-wise Gaussian information, under an expected additive positive-definite quadratic energy budget. Per-codeword expected cost is allowed, but exact spectral-support energy constraints and varying/adversarial settings are not claimed. The Q/P homodyne example (half the known-setting capacity) is a prior-derived pedagogical illustration from uncertainty and Gaussian maximum entropy, not a new capacity priority claim.
+
+This is a dependent operational corollary, not independent validation of the weighted theorem or a new HGM solution. Gao–Adesso single-channel priority and the earlier coherent-alphabet quantum-output compound model of Cacioppo–Nötzel–Rosati, with classical compound coding antecedents, are explicitly credited. Two independent mathematical audits validate the conditional implication; novelty provisional, no external peer review, no hardware claim.
