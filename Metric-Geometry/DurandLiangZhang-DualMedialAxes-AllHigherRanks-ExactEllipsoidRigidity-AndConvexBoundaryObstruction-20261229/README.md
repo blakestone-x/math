@@ -12,3 +12,6 @@ A projective-line argument reduces the rank condition to a linear projective nor
 - [Original questions](https://arxiv.org/abs/2610.30878)
 
 AI-assisted proof, independently internally audited; not externally peer reviewed. No exhaustive classification of geometric conditions on arbitrary closed sets is claimed.
+
+
+[Higher-order Hilbert characterization in arbitrary norms](ArbitraryNorms/README.md) removes smoothness and strict convexity using classical dual norm-one projections; includes exact order-two converse and earlier positive result attribution.

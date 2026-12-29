@@ -10,3 +10,6 @@ The robust rank is the largest dimension of a linear subspace V such that no non
 - [Original question](https://arxiv.org/abs/2610.30878)
 
 AI-assisted proof with separate internal hard mathematical audits; not externally peer reviewed. No uniqueness or maximality assertion among alternative nonsmooth rank notions.
+
+
+[Lean 4 contact inequality and smooth singleton rank core](lean/README.md) independently compiled; global countable cover remains prose.

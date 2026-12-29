@@ -1,0 +1,5 @@
+# Higher medial axes for arbitrary finite-dimensional norms
+
+Companion to the smooth-norm classification and robust-transversal rank manuscripts ([immutable main and Q4 companion](https://github.com/blakestone-x/math/tree/fb19a7189513e05ac811c65a3f6e29aad0d6dfd1/Metric-Geometry/DurandLiangZhang-DualMedialAxes-AllHigherRanks-ExactEllipsoidRigidity-AndConvexBoundaryObstruction-20261229)). For each fixed order (4\leq k\leq n+1), universal ordinary medial-axis rectifiability characterizes inner-product norms even without strict convexity or differentiability. Testing all polytope boundaries suffices. At order two, universal rectifiability is equivalent to strict convexity; the positive implication is classical (Revalski–Zhivkov 2011, Corollary 3.4), not a new result. The manuscript also gives an exact interior active-cell description for polytopes under arbitrary norms.
+
+Source: Durand–Liang–Zhang, arXiv:2610.30878v1, §7. No order-three classification or arbitrary-norm smooth-body witness is claimed. See manuscript for the classical Kakutani and Revalski–Zhivkov antecedents. AI-assisted independent proof checks are not external peer review.
