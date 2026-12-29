@@ -4,4 +4,7 @@ Addresses the asymptotic questions in Section 3 of Alberti et al. on the longest
 
 [Manuscript](manuscript.pdf) | [TeX](manuscript.tex) | [Exact checker](verify.py) | [Replay](verify.log)
 
-Two independent internal mathematical audits of the frozen main and stronger local-limit arguments passed; Python replay checks finite composition identities, not the asymptotic proof. No external peer review or Lean claim. Priority provisional. Substantial AI assistance disclosed.
+Two independent internal mathematical audits of the frozen main and stronger local-limit arguments passed; Python replay checks finite composition identities, not the asymptotic proof. No external peer review or full formalization of the probabilistic theorem. Priority provisional. Substantial AI assistance disclosed.
+
+
+[Actual Lean core](lean/README.md): 39 declarations, independently compiled module and importer (78 standard-only-or-fewer axiom reports). Formalizes discrete run structure, deterministic envelope and exact rational constants; LLT and game/Fibonacci bridge remain prose.
