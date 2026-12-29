@@ -50,3 +50,15 @@ The maximizer is unique and algebraic, and an actual countably supported geometr
 For arbitrary fixed c>0, the limit L(c)=lim_(N→∞) F_N(c) is exactly a supremum of a Poisson-point-process winner functional over finite intensities. An explicit two-sided finite-size error O_C(log²N/N) holds uniformly for 0<c≤C, including jump thresholds. Conditional renewal, strict cap bounds, and rational/algebraic effective finite-deck/grid computation give reproducible variational envelopes. On 1<c≤√2, L(c)=max_(λ>0) λ(1+λ)/(e^λ−1) ≈ 1.1751536, with unique maximizer λ* and strictly positive right jump at √2. Further, Nq_N→λ*. No general closed form beyond the first plateau is claimed.
 
 Both the limiting variational framework and strongest all-N plateau passed independent internal audits, including two different analytic upper-bound mechanisms and extensive exact checks. This is one coherent companion, not an inflated new release count. No external referee or Lean acceptance is asserted.
+
+## Sharp rate of approach to the one-nonwinner cap
+
+[Quantitative superdeep companion (PDF)](Superdeep-Excess-Rate.pdf) · [LaTeX](Superdeep-Excess-Rate.tex)
+
+In the shrinking-gap notation above, let h=log* m and d=J−h. When d→∞ and J=m^{o(1)}, the excess above the exact one-nonwinner cap has the sharp asymptotic
+```
+(m+1)(1−S_m(m−k))−1 ~ 2/d.
+```
+The same first-order excess holds for D_m(k)−1 and m(1−S_m(m−k))−1. This is strictly finer than the global companion's additive o(1) classification, which cannot resolve the vanishing excess. The constant 2 arises from the near-fixed-point iteration u→log(1+u); a quantitative extra-stage conditioning argument compensates accumulated shrinkage loss for all Borel laws in the stated depth regime.
+
+Two independent internal mathematical reviews and 14,000 exact rational corroborations passed, with no rate claimed for polynomial or larger J and no finite-m optimizer claimed here.
