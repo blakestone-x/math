@@ -15,3 +15,7 @@ Compile twice with pdfLaTeX. Source SHA-256 7fefc4fdbee6cdae735616034a60b3eee011
 ## Formal verification (scoped)
 
 [Lean proof and reproduction](Lean/WinnerAllocation/README.md). Twelve literal finite winner-allocation and tie/saturation identities checked in two clean runs. The continuous measure identity, disintegration and patchwork remain prose.
+
+## Arbitrary atomic marginals
+
+[General minimum-singular-mass companion](Arbitrary-Atomic-Marginals/README.md). Exact singular and diffuse maximal-tie minimum for arbitrary distributions and CDF-track copulas; basic feasibility and allocation already prior Ansari, no ordinary atomic-tie minimum.

@@ -1,0 +1,5 @@
+# Internal mathematical audit — December 29, 2026
+
+Two independent internal reviewers reconstructed the positive return-prefix rate restriction from renewal/Tonelli, pole-cancellation condition, scalar optimization and exponential/Hölder lower bound for varying rates. They verified the long positive prefix, arbitrary real-pole multiplicities, repeated conjugate pole quotient-remainder cancellation and Pólya positivity, corrections to absorption coefficients, appended real-pole factors, final positive total and exact renewal identity. Both reported no unresolved defect in the stated one-pair theorem. Internal AI-assisted review is not external peer review.
+
+Source logarithmic order and positivity/remainder construction antecedents are credited, along with classical phase-type realization methods. The result is the sharp asymptotic coefficient in this restricted pole class. No matching multiple-pair optimum or general positive-realization novelty claimed. Historical/recent equivalent-term and exact source/registry gates provisional.

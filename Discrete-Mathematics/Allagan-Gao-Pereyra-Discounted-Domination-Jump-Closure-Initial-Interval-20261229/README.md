@@ -11,3 +11,7 @@ The source's Lemmas 6.2–6.3 and forcing methodology, and antecedent discounted
 Direct current primary, historical/24-month/90-day equivalent-term, own repo and live WRS checks on December 29, 2026 found no exact full initial interval result. Priority provisional.
 
 Compile twice using pdfLaTeX. Source SHA-256 6e3eba2494fcd5146f25595016e8181d9d1a077adc450c68b70991397bb58957; PDF SHA-256 147cf3b35f4464f7b2605e71d95447f397e48232dc8d102c5a5bbfd44f754956. Five pages individually visually inspected.
+
+## Formal verification (scoped)
+
+[Lean proof and reproduction](Lean/TreeDecay/README.md). Literal finite comparison, leaf decay and interval overlap checked in two clean runs. Full forcing graph and closure theorem remain prose.

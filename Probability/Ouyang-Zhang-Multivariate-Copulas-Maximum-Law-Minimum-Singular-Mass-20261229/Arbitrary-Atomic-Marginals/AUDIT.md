@@ -1,0 +1,5 @@
+# Internal mathematical audit — December 29, 2026
+
+Two independent internal reviewers verified forcing of saturated diffuse winners, signed equality-set restriction excluding countable atoms via Lipschitz rank primitive, measurable winner allocation and strict residual quantiles away from atoms, dyadic product patchwork for diffuse unique maxima and product replacement on atomic maximum strata, preservation of marginal and maximum distributions and exact singular mass, randomized distributional lift to CDF tracks and quantile pushforward contraction. Both reported no unresolved gap in the stated scope. AI-assisted internal review is not external peer review.
+
+Exact maximum-law feasibility, basic RN allocation and monotone coupling are already in Ansari (October 2026), and related curved-track existence and bivariate/diagonal formulas are prior. The distinct scoped conclusion is the minimum singular mass and diffuse tie minimum. No ordinary atomic tie optimization claim. Priority provisional.

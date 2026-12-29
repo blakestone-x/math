@@ -1,0 +1,7 @@
+import Full
+#print axioms DiscountedDomination.finite_comparison
+#print axioms DiscountedDomination.single_leaf_perturbation
+#print axioms DiscountedDomination.radial_internal
+#print axioms DiscountedDomination.root_recurrence_growth
+#print axioms DiscountedDomination.relative_overlap
+#print axioms DiscountedDomination.tree_leaf_decay
