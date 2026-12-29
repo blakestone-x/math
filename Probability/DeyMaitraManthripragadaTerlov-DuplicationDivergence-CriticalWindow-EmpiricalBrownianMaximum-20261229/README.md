@@ -8,3 +8,6 @@ This manuscript gives the exact annealed and empirical log-degree scaling: for o
 
 No claim of generic BPREI novelty or almost-sure empirical/local graph limit. Source-specific critical empirical/window priority provisional; no external peer review or Lean proof.
 
+
+
+[All-supercritical empirical Gaussian law](AllSupercriticalEmpiricalGaussian/README.md): companion using exact random clock and colored-lineage weighted martingale argument, with earlier CT/annealed Gaussian prior credited.

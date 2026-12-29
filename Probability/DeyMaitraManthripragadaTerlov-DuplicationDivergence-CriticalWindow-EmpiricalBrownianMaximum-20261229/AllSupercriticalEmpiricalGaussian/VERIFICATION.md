@@ -1,0 +1,6 @@
+# Verification
+
+Exact frozen 11623-byte note dual root and prior HARD mathematical passes: competing reset/birth/dummy clock rates and feasible states, autonomous CT j marginal, holding sequence centered summable variance, deterministic window log variation bound without stopping bias; NB log approximation and positive drift infimum finite; adjacent colored erasure coupling exactly Euler, initial lineage exchangeability gives E[A/(1+Y)]≤1/(j+1), sensitivity bound; graph W average exactly 1 and W² average≤1+Dmax; exact source Lemma6.3 all positive integer moments, choose k such that p+p^k/k<1, martingale variance summable and fixed early increments vanish. No Lean.
+
+Priority 2026-12-29: actual source companion II Thm1.15 p<1/4 only; historical/current empirical supercritical no exact result found, WRS/source earlier exact0. Mandatory Barbour–Lo ALEA19(2022) DOI10.30757/ALEA.v19-04 actual Theorems3.1,4.1,6.5, §7.1/7.2 general CT Gaussian and irreducible rewiring analog plus random-time transfer. Annealed mechanism prior-derived/adjacent, exact graph empirical Gaussian result distinct provisional. Classical Afanasyev BPREI and Kapodistria–Phung-Duc–Resing catastrophe references. Two clean TeX passes and visual checks, no external peer review.
+
