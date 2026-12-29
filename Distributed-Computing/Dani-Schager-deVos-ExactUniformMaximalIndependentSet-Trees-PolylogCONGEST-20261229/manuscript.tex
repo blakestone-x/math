@@ -1,0 +1,588 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Pp}{\mathbb P}
+\title{Exact polylogarithmic-round CONGEST sampling\\of uniform maximal independent sets on trees}
+\author{Blake Stone\\Independent researcher}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a Las Vegas (zero-error) distributed sampler of the uniform law on
+maximal independent sets of every finite unrooted tree, without a
+degree restriction. With a common polynomial upper bound $N$ on the
+tree order, it uses $O(\log N)$-bit messages per edge per round and
+assigns all irrevocable output bits within $O(\log^3 N)$ rounds
+with high probability. A slow exact replay covers rare
+uncertain comparisons and ensures almost-sure finite output time.
+The key is an eight-vertex path repair yielding uniform contraction
+away from immediate pins, even under arbitrary distant
+conditioning. Connected, separated random cores ensure enough such
+path blocks; positive three-state tree recurrences permit rounded
+partition messages and exact state comparisons. This addresses
+the maximal-independent-set sampling question in Section 1.2 of
+Dani, Schager and de Vos (2026), in their bounded-message
+communication model, with the size-bound and output-time
+conventions stated here.
+\end{abstract}
+
+\section{Model and result}
+A maximal independent set (MIS) is an independent vertex set
+dominating every vertex outside it. The task is to sample
+uniformly among all MISs, not merely to find one.
+Feng, Sun and Yin \cite{FSY} show that uniform independent-set
+sampling can require diameter-scale communication on general
+graphs. The related difficulty for uniform MIS sampling motivates
+the explicit question in Section 1.2 of Dani, Schager and de Vos
+\cite{DSV}: can a uniform MIS on an arbitrary tree be sampled
+in polylogarithmic distributed time? We use the CONGEST
+communication model of their Section 1: synchronous rounds,
+unique bounded-length identifiers, independent random bits,
+arbitrary local computation, and no initial topology knowledge.
+We allow a common known upper bound $N\ge\max(n,2)$
+with $N=n^{O(1)}$, where $n$ is the tree order, and IDs of
+at most $c\log_2 N$ bits for a fixed known constant $c$.
+
+We measure output time: the time by which all final output
+bits are irrevocably assigned. Processors that have fixed their
+own outputs may continue to relay messages for other processors.
+We do not claim a polylogarithmic bound for global shutdown
+detection or a polynomial bound on local computation.
+
+\begin{theorem}\label{main}
+There is a Las Vegas CONGEST algorithm that samples an exactly uniform MIS
+on every finite unrooted tree. It assigns all output bits in
+$O(\log^3 N)$ rounds with probability $1-O(N^{-2})$,
+using $O(\log N)$ bits on each edge per round, and has finite
+output time almost surely. No degree bound or given root is
+required.
+\end{theorem}
+
+Our approach differs from ordinary MIS symmetry breaking and
+from approximate sampling. It uses classical random shifts
+\cite{MPX}, elementary rooted-tree partition counts, and
+a robust path coupling specific to independence with domination.
+Other exact distributed Gibbs sampling approaches include
+\cite{FY,PS,FJY}; in particular we do not claim a first
+general method of exact distributed sampling.
+
+\section{A path-reset lemma}
+
+For a rooted subtree, let $A$ count configurations with the
+root occupied, $B$ those with the root unoccupied but dominated
+by a child, and $C$ those with the root unoccupied and not
+dominated by a child (so requiring an occupied parent).
+All other vertices are legal and all prescribed occupation
+bits are respected. With child triples indexed by $j$, an
+unpinned root obeys
+\begin{equation}\label{rec}
+ A=\prod_j(B_j+C_j),\qquad
+ B+C=\prod_j(A_j+B_j),\qquad
+ C=\prod_jB_j.
+\end{equation}
+At a pinned root set incompatible states to zero. These
+formulas also hold for nonnegative weighted counts.
+At every unpinned root $C\le A$; if all immediate children
+are unpinned, then each $C_j\le A_j$, implying $A\le B+C$.
+No restriction is imposed on more distant pins.
+
+Fix a simple path and integrate out all off-path branches.
+The resulting binary strings have no consecutive ones.
+At path vertex $i$, use $A_i,B_i,C_i$ computed from its
+off-path children. Its weight is $A_i$ if occupied,
+$B_i+C_i$ if unoccupied with an occupied path neighbor,
+and $B_i$ if unoccupied without an occupied path neighbor.
+An endpoint's missing neighbor is treated as zero.
+Own occupancy pins are enforced. Thus path factors involve
+only three consecutive bits. Call a vertex \emph{good}
+if itself and all immediate off-path neighbors are unpinned.
+Then $C_i\le A_i\le B_i+C_i$. If $B_i+C_i=0$ all three
+counts vanish, impossible in a globally feasible conditioning.
+After dividing by $B_i+C_i$ its respective weights are
+\begin{equation}\label{normalized}
+ a_i\in[0,1],\qquad 1,\qquad b_i\ge1-a_i.
+\end{equation}
+All normalized weights are at most one. At nongood vertices
+the weights need not satisfy these bounds.
+
+\begin{lemma}[Eight-vertex reset]\label{reset}
+Consider eight consecutive good path vertices. There is a
+deterministic value of the middle bit pair having conditional
+probability at least $c_0=2^{-16}$ given any feasible data
+outside the block. In particular, the same bound holds for
+arbitrary nonnegative endpoint weights on the remaining path.
+\end{lemma}
+\begin{proof}
+Call $i$ high if $a_i\ge1/2$ and low otherwise, so a low
+undominated zero has weight $b_i\ge1/2$. Number the block
+positions $1,\ldots,8$. If at least one of positions 4 and 5
+is high, choose the first such position $i$ and force it occupied,
+with both immediate neighbors zero. Repair each of positions
+$i-2,i+2$ that is now unoccupied, undominated and high by
+occupying it; leave a low undominated zero alone. Each
+repair is legal since an undominated vertex has no occupied
+neighbor, and the two repair positions are four apart.
+The middle pair is now fixed, either $10$ or $01$.
+
+If both middle positions are low, clear them both.
+Repair positions 3 and 6 if they are now unoccupied,
+undominated and high, again by occupying them. These repairs
+do not conflict. The middle pair is then $00$.
+
+In either case every changed factor is within the eight
+vertices. A removed occupied neighbor is now dominated and has
+weight one. The newly occupied vertices have weight at least
+$1/2$; any zero that loses domination but is not repaired
+is low, of weight at least $1/2$. Outside these changes,
+factors are unchanged or improve (for example a newly dominated
+zero has weight one). Feasibility and all outside bits are
+preserved. Since original good weights are at most one, an
+image has weight at least $2^{-8}$ times its preimage.
+At most $2^8$ strings have the same image with the outside
+fixed. Summing weights gives the claimed probability.
+\end{proof}
+
+\begin{lemma}[Path contraction]\label{contract}
+Compare two feasible weighted path laws with the same interior
+factors and terminal-side data, differing only at the starting
+side. Across $m$ disjoint eight-good-vertex blocks, their
+terminal-side distributions differ in total variation by
+at most $(1-c_0)^m$. Two consecutive pinned vertices separate
+the sides exactly. The terminal-side data may include arbitrary
+nonnegative weights or additional constraints on a region
+beyond the path segment.
+\end{lemma}
+\begin{proof}
+Conditional on the most recent two bits, the remaining suffix
+law is independent of the earlier prefix: every interior
+factor involves only a triple, so no factor crosses a fixed
+two-bit boundary with unfixed arguments on both sides.
+The same holds when the terminal region is aggregated into
+a boundary weight.
+
+Expose each path from the starting side. At each unused
+good block, conditional on the exposed past, the common
+reset pair of Lemma~\ref{reset} has mass at least $c_0$ in
+both laws. Couple that pair with shared mass at least $c_0$.
+Once they agree, couple the whole suffix, including any
+terminal-region variables, identically. If they do not agree,
+expose through the middle pair and proceed to the next
+disjoint block. This bounds the chance of not having
+coalesced by $(1-c_0)^m$. Two adjacent pins furnish an
+identical pair without a probabilistic coupling.
+\end{proof}
+
+The unconditional inequality in \eqref{normalized} is not
+asserted under arbitrary immediate side pins. The next
+construction ensures long paths have enough good stretches
+even after the relevant previous choices are conditioned upon.
+
+\section{Separated connected cores}
+Choose absolute parameters
+\[
+J=\lceil100\log N\rceil,\quad h=\lceil D\log N\rceil,
+\quad \ell=\lceil10h+10\rceil,\quad
+R=\lceil100\ell\log N\rceil,
+\]
+where $D$ is a sufficiently large constant chosen below and
+$\log$ is natural. In each of $J$ independent phases, vertex
+$v$ draws an exponential random variable of mean $10\ell$
+and uses the integer shift
+$r_v=\min(R,\lfloor X_v\rfloor)$. This is a finite
+capped-geometric distribution, simulable locally with random bits.
+The score of center $v$ at $z$ is $r_v-d(v,z)$.
+Assign $z$ to a core $K_v$ precisely when $v$ wins
+by a margin of at least $\ell$ over every other center.
+A vertex not in a core in this phase may enter a core later.
+
+These are the margin interiors of classical shifted Voronoi
+clusters. A nonempty core contains its center and is connected:
+along the geodesic to the winning center its score increases
+by one at each step, while competing scores increase by at
+most one. Every core vertex lies within radius $R$ of its
+center (its own score is nonnegative). Two different cores
+in the same phase have distance at least $\ell$, since the
+difference of their two scores is 2-Lipschitz and differs
+by at least $2\ell$ between the cores.
+
+For coverage, first use uncapped continuous shifts. Conditional
+on all other scores, the event that a given center wins
+requires that its own exponential exceed a fixed threshold;
+the chance of exceeding it by a further $\ell+2$,
+conditional on winning, is at least
+$\exp(- (\ell+2)/(10\ell))$ by memorylessness
+(also for a negative threshold). Summing over the unique
+winner gives the same unconditional bound on the margin.
+Flooring loses at most one in a gap. Capping changes any
+shift with probability at most $Ne^{-R/(10\ell)}\le N^{-9}$.
+Thus each vertex lies in a core with probability at least
+$1/2$ per phase. Independence gives failure of coverage after
+$J$ phases at most $N2^{-J}$. Singleton trees can output the
+single occupied vertex directly.
+
+\paragraph{Communication.}
+Each vertex maintains its top two distinct center scores,
+with ties broken consistently by ID. Send these two scores
+and IDs to neighbors for $R+\ell+2$ rounds, decrement received
+scores by one and retain the top two distinct origins,
+including own shift. Inductively these are the best two
+scores from origins within the explored distance: discarding
+any other origin at a predecessor leaves two superior
+distinct origins via the same edge, so it cannot be among
+the best two at the receiver over all explored walks.
+Scores use shortest distances when maximized.
+Beyond the explored radius no score can affect the winner
+or its margin. IDs and scores require $O(\log N)$ bits.
+All phases' core labels can be computed in $O(J(R+\ell))$
+rounds. We use the full tree in every phase, not a residual
+induced subgraph; cores of different phases may overlap.
+
+For each core $K$ let $H$ denote its distance-$h$ neighborhood.
+The halos of cores in one phase are disjoint and nonadjacent,
+since $\ell>2h+1$. Multi-source BFS from core members
+identifies halo membership in $h$ rounds, transmitting a core
+ID and distance. Within each halo run BFS from its center,
+restricted to its ID. It is connected, radius at most $R+h$,
+and becomes an oriented tree with parent pointers and depths.
+Each vertex also learns which neighbors lie outside its halo.
+This requires $O(R+h)$ rounds and bounded messages.
+
+\section{Conditioning on previous cores}
+The conceptual sampling order is phase, then center ID.
+When a core is processed, every previous core has had all its
+occupation bits assigned. Overlaps retain the already assigned
+bits. Within current core $K$, root the full tree at its
+center. The state $A,B,C$ of a vertex in $K$ is determined
+by its own bit and those of its children, hence by bits in
+$K^+=N[K]$ (closed neighborhood). We may condition on any
+previously sampled states in $K$, in addition to the earlier
+cores' occupation pinnings. These extra events all have
+support in the connected set $K^+$.
+
+The halo reference law is obtained by retaining every pin in
+$H$, and replacing each component outside $H$ by an
+artificial subtree-count triple $(1,1,1)$ at its cut edge.
+The true conditional law uses its actual nonnegative triple,
+which includes all remote occupancy pins. Outside components
+attach by one edge because $H$ is connected and the full
+graph is a tree.
+
+\begin{lemma}[Robust local law]\label{robust}
+For every feasible assignment of earlier cores' occupancy
+bits, and every feasible collection of prescribed states in
+the current core, the conditional distribution of the entire
+bit vector on $K^+$ differs in total variation by at most
+$\varepsilon=N^{-12}$ in the true and halo reference laws,
+when $D$ is chosen sufficiently large.
+\end{lemma}
+\begin{proof}
+Replace true outside triples by all-positive artificial ones
+one at a time. Every intermediate law remains feasible,
+since such a replacement retains every previously feasible
+assignment. Compare two consecutive laws by following the
+path from the changed cut to $K$. Its segment outside $K$
+has length $h$ when the cut is present. Discard a constant
+number of positions at each end, so selected blocks are
+outside $K^+$ and have actual side neighbors inside $H$.
+If two adjacent pinned path vertices appear, they separate
+the changed cut from the target side (all additional current
+state constraints are on the target side).
+
+Otherwise any earlier core intersects the path in at most
+one vertex: if a connected subtree contains two path
+vertices it contains the path interval between them.
+A core missing the path can touch it at at most one
+vertex, or the tree would have a cycle. Consequently each
+earlier core can contribute at most three positions on
+the path that are pinned or adjacent to one of its pins.
+For a fixed phase, choose such a path position for each
+core touching the length-$h$ segment. Distinct chosen
+positions have distance at least $\ell-2$, so at most two
+cores per phase contribute. Earlier same-phase cores do
+not touch the segment, by their separation from $K$.
+Current-core state events are confined to the discarded
+target region, not to any selected block. Thus at most
+$6J$ of the remaining segment positions are nongood,
+and at least
+\[
+ m=\left\lfloor\frac{h-8}{8}\right\rfloor-6J
+\]
+disjoint eight-vertex blocks are good (partition the
+segment into consecutive blocks and discard those
+containing an obstruction).
+
+Before reaching $K^+$ every off-path branch has the ordinary
+three-state recurrence, with all its pins arbitrary: it
+cannot contain any part of the connected target region.
+A good-block vertex has no immediate side pin. Artificial
+boundary messages do not invalidate the recurrence for
+its unpinned side neighbors. Therefore Lemma~\ref{contract}
+applies, with the target region and all its state events
+integrated as terminal-side data. Once a path pair agrees,
+the entire law on the target side, including all $K^+$,
+can be coupled identically; no local factor or additional
+state constraint connects across the fixed two-bit boundary.
+This bounds the change by $(1-c_0)^m$ even conditional on
+arbitrarily rare feasible state events. At most $N$ cut
+edges are changed, so the triangle inequality gives
+$N(1-c_0)^m$. Choose the absolute constant $D$ large enough
+that this is at most $N^{-12}$ for all $N\ge2$.
+If the halo is the full tree, equality is immediate.
+\end{proof}
+
+In particular every conditional cumulative probability for
+an unchosen state in $K$ is robust to remote assignments.
+Importantly this was proved \emph{after} conditioning on
+the state events; it does not divide an unconditional error
+by a potentially tiny event probability.
+
+\section{Compact partition messages}
+We compute the halo reference subtree triples bottom-up.
+Introduce virtual child triples $(1,1,1)$ at cut edges.
+Use the nonnegative formulas in \eqref{rec}, computing $B$
+without a cancellation by expanding according to the first
+occupied child in ID order:
+\begin{equation}\label{Bpos}
+ B=\sum_j A_j\prod_{k<j}B_k\prod_{k>j}(A_k+B_k).
+\end{equation}
+Empty products are one, empty sums zero. Pinned vertices
+set incompatible states to zero. Every expanded term uses
+one count from each child at most once.
+
+The exact reference counts are integers. Their bit sizes
+can be enormous relative to the CONGEST message budget,
+so round each positive result upward to a dyadic floating
+value with $b=\lceil40\log_2 N\rceil$ mantissa bits after
+the leading bit, leaving zero exact. Given a positive
+dyadic $z$ compute $e=\lfloor\log_2 z\rfloor$ and
+the integer mantissa $\lceil 2^b z/2^e\rceil$;
+renormalize in case of overflow. This is exact dyadic
+arithmetic and incurs multiplicative factor at most
+$1+\delta$, $\delta=2^{-b}\le N^{-40}$.
+Evaluate each formula on the received rounded counts
+exactly using local arithmetic before rounding its result.
+
+By induction at a subtree with $s$ actual vertices,
+rounded counts have the exact same zero flags and lie
+between true counts and $(1+\delta)^s$ times them.
+Indeed a positive term uses at most one factor from
+each disjoint child subtree, so all previous error factors
+multiply and one final rounding contributes one additional
+factor. The same holds after adding all nonnegative
+terms. Nonzero exact reference counts lie in $[1,3^{2N}]$:
+there are at most $N$ actual vertices and $N$ cut stubs
+with three possible states each. Rounded exponents are
+thus $O(N)$, and each exponent, mantissa and zero flag
+together require $O(\log N)$ bits. Send one rounded
+triple to the parent, retaining child triples locally.
+If an earlier-phase pinned bit needed in the halo is
+not available, pass an unresolved flag rather than
+compute with guessed data.
+
+All halos run independently in parallel. The depth
+is $O(R+h)$, so this bottom-up stage costs $O(R+h)$
+CONGEST rounds, regardless of the number of vertices
+in any halo or the degrees of its nodes.
+
+\section{Sampling states without a large message}
+
+First consider exact counts on a rooted tree. At its
+root only states $A,B$ are allowed, with their respective
+count weights. At a vertex with chosen state, its children
+have the following conditional law:
+\begin{enumerate}
+\item For parent $A$, independent child states $B,C$ with
+their respective weights.
+\item For parent $C$, every child is in state $B$.
+\item For parent $B$, child states $A,B$ weighted by their
+product, conditioned on at least one child in state $A$.
+\end{enumerate}
+These identities follow from \eqref{rec}: after states of
+the children are fixed, the legal configurations of their
+disjoint interiors are independent with weights given by
+their counts. A parent pinned to an occupation bit simply
+has some root states forbidden. Any chosen state agrees
+with the pin.
+
+To sample the states on a connected core rooted at its
+center, each parent samples only children in the core,
+integrating other children out. No off-core subtree can
+reenter the core. For a parent of type $B$, sample its
+core children in ID order, updating whether an $A$ has
+already been chosen. The next child's conditional CDF is
+a ratio of nonnegative sums of products of the weights
+of the still-unset children, subject to the remaining
+at-least-one requirement if any. Such sums can be computed
+using \eqref{Bpos} or finite enumeration. Each term uses
+one count per child at most once. Parent $A,C$ are simpler.
+Only local arithmetic at the parent is needed, even when
+it has many children. Child groups can run level by level:
+given the parents' states, different groups at that level
+are conditionally independent. This follows by the same
+subtree factorization, and makes the order with parents
+before children and each sibling group contiguous a valid
+joint state sampler.
+
+The same conditional identities apply for the true full-tree
+law with earlier occupation pins and for the reference
+law. Previously sampled core states may be rare; Lemma
+\ref{robust} compares these conditional distributions directly.
+Using rounded instead of exact reference counts, every
+local conditional CDF numerator and denominator changes
+by a factor between one and $(1+\delta)^N$, with zero status
+preserved, because its positive terms use disjoint child
+subtree weights. Root CDFs obey the same bound. Its absolute
+error relative to the exact reference CDF is therefore at
+most $(1+\delta)^N-1\le2N\delta$. Together with Lemma
+\ref{robust}, every approximate CDF differs from the
+true conceptual CDF by at most $2N^{-12}$.
+
+\section{Exactness, fast output, and fallback}
+Fix the decomposition before using separate sampling seeds.
+For each phase and each vertex provide an independent
+uniform seed $U_{d,v}\in[0,1]$ as a binary random bit stream;
+provide another seed for any uncovered vertex's final
+choice. The conceptual global sampler orders full cores by
+phase and center ID. In each core, sample its whole
+three-state vector as just described, using the true full-tree
+distribution conditioned on earlier occupation assignments.
+Retain the occupation bits (including those already assigned)
+and discard all auxiliary states before the next core.
+This is precisely conditional sampling of the core's occupancy
+vector, even for overlapping cores. Uncovered vertices at
+the end are assigned by increasing ID from their exact
+conditional occupation laws. By the chain rule this
+conceptual sampler has the uniform MIS law conditional on
+the decomposition, hence also unconditionally. Previous
+cores' auxiliary states are never included as future
+conditioning data.
+
+\paragraph{Fast implementation.}
+For phase $d$, each core vertex sends the first
+$b'=\lceil30\log_2 N\rceil$ bits of its $U_{d,v}$
+to its parent in the core (the core root uses its own).
+This fits in $O(\log N)$ bits. After the partition-message
+stage the root computes its approximate CDF and compares
+the seed's dyadic interval to the uncertainty intervals of
+radius $2N^{-12}$ around the CDF thresholds.
+If the dyadic interval determines a unique true category
+for every permitted threshold, commit that state; otherwise
+leave it unresolved. Parents then do the same for their
+core children in sibling order, send the committed state
+to each resolved child, and the child continues.
+If an earlier sibling is unresolved, leave later siblings
+unresolved rather than guessing. If earlier required pins
+are unavailable, skip that unresolved computation.
+A state determines its own occupation bit, which can be
+output irrevocably. Previously assigned bits are unchanged.
+
+The reference formula for a child depends only on its
+parent state and earlier sibling states, not on other
+earlier groups within the current core. All other earlier
+cores' occupation choices are accounted for by the robust
+lemma. In particular, earlier same-phase cores are outside
+this halo and need not have already computed their bits.
+Consequently every successful comparison equals the
+conceptual choice for the same seed, by induction in the
+conceptual order. Fast groups may execute in parallel even
+if some earlier conceptual groups have not finished:
+their required local states are known, and the uniform
+bound covers all feasible unknown remote assignments.
+There are no heuristic choices.
+
+For each of the at most $nJ$ conceptual state choices, the
+uniform seed is independent of all previous conceptual
+choices and of the decomposition. Conditional on those
+choices, the probability that its dyadic interval meets
+either of the two possible CDF uncertainty intervals is at
+most $8N^{-12}+4\cdot2^{-b'}$. A union bound
+applied along the conceptual sampler gives $O(N^{-10})$
+probability of any ambiguous comparison.
+On the event of coverage and no ambiguity, inductively
+all earlier pins are already computed by the preceding
+phase deadline. Bottom-up and top-down stages require
+$O(R+h)$ rounds per phase (the latter is along core
+depth, with each parent performing sibling arithmetic
+locally). Every output bit is irrevocably assigned in
+\[
+ O(J(R+\ell)+J(R+h))=O(\log^3 N)
+\]
+rounds with probability at least
+$1-N2^{-J}-O(N^{-10})$. Every per-edge message is bounded
+by $O(\log N)$ bits. This success bound is not used to
+condition the output distribution.
+
+\paragraph{Rare exact replay.}
+To give a fully specified zero-error fallback without a
+global failure-detection assumption, after the deterministic
+fast-stage deadlines use slow globally scheduled flooding
+epochs of increasing seed precision $j=1,2,\ldots$.
+Serialize over all possible IDs and packet positions.
+For each origin ID reserve sufficiently many slots to
+flood its neighbor list (padded to $N$ positions), $J$
+integer shifts, the first $j$ bits of each of its $J$
+phase seeds and final uncovered-bit seed. Each packet
+has $O(\log N)$ bits and is flooded for $N$ rounds;
+a tree with at most $N$ vertices has diameter less than
+$N$, and only one designated origin sends in that slot.
+Absent IDs generate no data; timings and padding are
+common finite bounds. At the end of an epoch every node
+has the full topology, decomposition data and the same
+finite seed prefixes. Local computation can replay the
+entire conceptual sampler exactly, using integer subtree
+counts with previously replayed occupation assignments
+and local core states, stopping replay at the first
+ambiguous comparison. Conditional thresholds are rational,
+and each independent uniform seed is almost surely unequal
+to its thresholds. There are finitely many conceptual
+choices, so almost surely some finite $j$ permits all
+comparisons. Then all nodes obtain their exact final bits.
+Every earlier fast output agrees with this replay by
+the correctness argument. No already-output bit changes.
+
+This replay uses only bounded packets and finite epochs,
+but can be very slow. It never affects irrevocable output
+time on fast-success runs and is not a claim of
+polylogarithmic simultaneous process shutdown. Previously
+assigned nodes relay as needed. If full shutdown detection
+is required, every node can stop after full replay, but
+the stated round bound concerns assignment of all output
+bits. Thus the exact unconditional law and almost-sure
+finite output time hold even on the rare bad events,
+proving Theorem~\ref{main}.
+
+\section*{Scope and disclosure}
+The theorem covers arbitrary unrooted finite trees with
+known common polynomial upper bound on their order,
+CONGEST messages, and the output-time convention. It does
+not assert an unknown-size-oblivious algorithm, an optimal
+logarithmic round bound, a bound on local computational
+complexity, or a polylogarithmic simultaneous shutdown.
+AI-assisted discovery, drafting and independent internal
+proof checking were used. No external peer-review or
+comprehensive priority claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{DSV} V. Dani, F. Schager and T. de Vos,
+\emph{Optimal Distributed Exact Sampling of Colorings of Trees},
+arXiv:2612.40918v1 (December 2026), Section 1.2.
+\bibitem{FSY} W. Feng, Y. Sun and Y. Yin,
+\emph{What can be sampled locally?}, Distributed Computing
+33 (2020), 227--253.
+\bibitem{FY} W. Feng and Y. Yin,
+\emph{On local distributed sampling and counting},
+PODC 2018, 189--198.
+\bibitem{PS} S. V. Pemmaraju and J. Z. Sobel,
+\emph{Exact distributed sampling}, SIROCCO 2023,
+LNCS 13892, 558--575.
+\bibitem{FJY} X. Fu, Y. Jiang and Y. Yin,
+\emph{Perfect simulation of Las Vegas algorithms via local computation},
+ITCS 2026, LIPIcs 362, 63:1--63:22.
+\bibitem{MPX} G. L. Miller, R. Peng and S. C. Xu,
+\emph{Parallel graph decompositions using random shifts},
+SPAA 2013, 196--203. doi:10.1145/2486159.2486180.
+\end{thebibliography}
+\end{document}
