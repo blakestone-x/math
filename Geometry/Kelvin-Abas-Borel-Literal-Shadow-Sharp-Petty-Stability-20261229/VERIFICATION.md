@@ -1,0 +1,5 @@
+# Verification
+
+Two independent nonauthor analytical reconstructions (prior inventory and independent referee) passed all seven proof stages. They directly checked the named Abas weighted comparison, selection, contact/trace and chord-moment results and Lin–Wu local normalized convex estimate. They checked O(Δ) clipping, compact-only smooth approximation, matrix inverse anisotropy correction, noncircular diameter and missing-ray volume, signed spherical trace total variation, heat-kernel inverse, Steiner translation/radial volume and general Borel normalization. No uniform assumption on the positive minimum of the directional weight is made. Source Funk normalization is 1/ω_(n−1).
+
+The new deduction is conditional on those cited primary results, not a separate certification of their complete proofs. Seven-page final source compiled twice and all pages visually inspected. No numerical or formal proof claim, external peer review, optimal dimensional coefficient or lower-dimensional projection result.
