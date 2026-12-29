@@ -1,5 +1,17 @@
 # Proof fleet scoreboard
 
+## Kelvin independent mathematics · selected 29 December 2026 results
+
+[All scoped and internally audited Kelvin research releases](KELVIN-RESEARCH-INDEX.md). This is a separate research lane; these entries do not change the historical fleet counts.
+
+| Result | Internal evidence | Exact scope / remaining question |
+|---|---|---|
+| [Congruent sphere covering](Geometry/Kelvin-All-Scale-Spherical-Cap-Covering-20261229/README.md) | Three independent analytic reviews; exact tail identities; compiled proof | Full limiting clause for congruent caps all growth scales; monotonicity open. |
+| [Equal-power AWGN](Information-Theory/Kelvin-AWGN-Equal-Power-Exact-Cone-Gap-20261229/README.md) | Two independent coding reviews; exact deficit checks | Gamma gap relative to exact cone quantile under fixed SNR/average error; max-power/error separate. |
+| [Spectral Ingleton](Information-Theory/Kelvin-Spectral-Ingleton-Double-Log-Error-20261229/README.md) | Two independent cold reviews of each estimate; exact code tree checks | Q7.1.B first alternative strengthened to double-log residual; bounded absolute error open. |
+| [Countable ENP](Analysis/Kelvin-Countably-Perforated-Enhanced-Neumann-Polya-20261229/README.md) | Independent analytic reviews including strengthened trace method | ENP for stated separated small cube perforations and tail criterion; arbitrary holes not claimed. |
+| [Primitive polytopes](Geometry/Kelvin-Primitive-Polytope-Exponential-Upper-Bound-20261229/README.md) | Two independent cold audits, exact arithmetic | General exponential upper estimate below 2.305; optimal rate remains open. |
+
 ## Mathematical audits · 28 December 2026
 
 | Result | Evidence | Scope |

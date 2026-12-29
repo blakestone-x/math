@@ -2,6 +2,18 @@
 
 **Start here:** [Ranked research guide](TOP-RESULTS.md) · [Current detailed highlights](RESEARCH-HIGHLIGHTS-2026-12-28.md) · [Full catalog](RESEARCH-CATALOG.md) · [Release history](RELEASE-INDEX.md) · [Detailed timeline](RESEARCH-TIMELINE-2026-12-26-28.md) · [Proof scoreboard](SCOREBOARD.md) · [Reproducibility](REPRODUCIBILITY.md).
 
+## Independent Kelvin research lane · 29 December 2026
+
+[**Audited research index and full proofs**](KELVIN-RESEARCH-INDEX.md) · Each entry states the theorem's exact scope, prior attribution, and verification status.
+
+- [All-scale spherical cap covering](Geometry/Kelvin-All-Scale-Spherical-Cap-Covering-20261229/README.md): 1−exp(−λ) limiting optimum for congruent caps in every joint dimension/cap-number growth regime; the Hoehner–Kur limiting conjecture clause, not monotonicity. [Equal-power AWGN cone-gap consequence](Information-Theory/Kelvin-AWGN-Equal-Power-Exact-Cone-Gap-20261229/README.md).
+- [Spectral Ingleton double-logarithmic error](Information-Theory/Kelvin-Spectral-Ingleton-Double-Log-Error-20261229/README.md): strengthens the auxiliary-independent alternative of Matveev–Romashchenko Question 7.1.B; absolute-constant error remains open.
+- [Countable enhanced Neumann Pólya](Analysis/Kelvin-Countably-Perforated-Enhanced-Neumann-Polya-20261229/README.md): quantitative separated perforation class, not arbitrary holes.
+- [Sharper Payne spectral bounds](Analysis/Kelvin-Payne-Signed-Multipower-Moment-Determinant-20261229/README.md): universal improvement and precise low-dimensional bounds, with [strict slab limit](Analysis/Kelvin-Payne-Slab-Strict-Below-Strip-20261229/README.md). Sharp strip extremality remains open.
+- [Primitive-polytope exponential upper bound](Geometry/Kelvin-Primitive-Polytope-Exponential-Upper-Bound-20261229/README.md): growth upper rate below 2.305, optimal rate unknown.
+
+These are independently reviewed internally, not external referee acceptance, formalization, or absolute first-priority determinations.
+
 ## Mathematical audits · 28 December 2026
 
 **[A 90% coverage target with zero coverage under exchangeability](Mathematical-Audits/2026-12-28/ordinal/bisection.md)** · A five-label counterexample to min-CPS, including a separate 86.45% i.i.d. example and a replay against the linked implementation. [Repairs and full audit](Mathematical-Audits/2026-12-28/README.md) cover the conformal risk floor, graph heat and lattice discrepancy. Synthetic examples, internal proof review and exact checks. Priority unconfirmed.
