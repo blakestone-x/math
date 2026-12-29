@@ -1,0 +1,7 @@
+# Exact almost-sure threshold for nested rectangular spin-glass arrays
+
+Let A_m,n be upper-left submatrices of one iid centered real unit-variance array, m/n→γ, strict 2<r,s≤∞, a=3/2−1/r−1/s. The normalized norm converges almost surely to the Gaussian constant **if and only if** E|X|^(2/a)<∞. If that moment is infinite (possible only a<1), the almost-sure limsup is infinite along n=floor(m/γ). At a≥1 finite variance alone suffices, including the critical a=1 line. This is a nested-array theorem, not independently redrawn matrices or a boundary r=2/s=2 claim.
+
+Proof uses shell Borel–Cantelli/strong laws, Seginer and sparse-support weighted norm bounds, one-sided Efron–Stein and geometric subsequence interpolation; critical a=1 uses coedge control and truncated squared-entry norm. Source [Chen–Sen arXiv:2612.41302](https://arxiv.org/abs/2612.41302) Gaussian limit/finite4 expectation theorem and classical estimates credited. Two independent internal hard audits of subunit and critical+superunit regimes, director review; priority and external peer review provisional.
+
+Companions: [exact expectation weak-tail iff](../Chen-Sen-Random-Rectangular-Norms-Sharp-Weak-Tail-Universality-20261229/README.md), [critical nonzero power-tail stable crossover](../Chen-Sen-Random-Rectangular-Norms-Critical-Poisson-Spin-Glass-Limit-20261229/README.md). [Six-page PDF](manuscript.pdf) · [LaTeX](manuscript.tex), PDF SHA-256 `1bbe0d1533ba734803d88ae2a34b253cb59ad5ca8b4d65b1dd58ef83532845ad`.

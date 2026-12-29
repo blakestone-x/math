@@ -5,3 +5,6 @@ For iid centered real unit-variance entries, m/n→γ∈(0,∞), strict 2<r,s≤
 This sharpens the finite-fourth-moment universality theorem of [Chen–Sen, arXiv:2612.41302v1](https://arxiv.org/abs/2612.41302). The Gaussian value itself is their theorem. Proof uses Seginer and Latała, sparse dyadic large-entry control, conditional bounded-entry necessity, and row symmetrization/Rademacher contraction plus interpolation in the superunit range. Earlier symmetric Lévy norm and standard spectral/matrix comparability prior credited. Two independent hard cold audits of both regimes, director review; external priority and peer review provisional. No claim here about a different finite limit in the oscillatory nonuniversal case or about a.s. convergence.
 
 [Seven-page manuscript](manuscript.pdf) · [LaTeX](manuscript.tex). PDF SHA-256 `ce095ff531aa36fc16a2d552db87cedcb9522261da5546fa00b4d9bd13e32c3f`.
+
+
+Companion [exact nested-array almost-sure moment threshold](../Chen-Sen-Random-Rectangular-Norms-Almost-Sure-Sharp-Moment-Threshold-20261229/README.md): distinct from the expectation/weak-convergence claims, including critical a=1 under finite variance.

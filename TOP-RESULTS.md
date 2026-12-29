@@ -1,6 +1,9 @@
 # One hundred and seventy-six research programs worth reading first
 
 
+**[Sharp nested-array almost-sure moment criterion](Probability/Chen-Sen-Random-Rectangular-Norms-Almost-Sure-Sharp-Moment-Threshold-20261229/README.md)** · Completes Chen–Sen trilogy: expected Gaussian weak-tail iff, critical nonzero power-tail Poisson+spin-glass stable mixture, and a.s. Gaussian limit iff finite exact 2/a moment (all strict r,s>2, finite variance at a≥1). [Six-page a.s. proof](Probability/Chen-Sen-Random-Rectangular-Norms-Almost-Sure-Sharp-Moment-Threshold-20261229/manuscript.pdf), dual hard audits. No redrawn-array or boundary claims.
+
+
 **[Complete sharp expected-norm universality threshold and critical crossover](Probability/Chen-Sen-Random-Rectangular-Norms-Sharp-Weak-Tail-Universality-20261229/README.md)** · Exact weak-tail iff replacing fourth moment; [critical power-law mixture](Probability/Chen-Sen-Random-Rectangular-Norms-Critical-Poisson-Spin-Glass-Limit-20261229/README.md) combines known Gaussian spin-glass norm with positive-stable spike contribution in distribution and mean. Strong two-paper family with dual internal cold checks, prior credited. No spectral boundary claim.
 
 
