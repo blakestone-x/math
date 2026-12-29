@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\permanent}{\operatorname{per}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\title{The sharp stability exponent for the Gurvits--Samorodnitsky permanent bound}
+\author{Blake Stone}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The Nguyen's recent sharp permanent inequality for row-stochastic matrices has a stability theorem: a matrix with normalized logarithmic deficit at most $\varepsilon$ contains nearly uniform disjoint $2\times2$ blocks covering almost all rows. The source asks for the optimal order of its single tolerance governing both block count and entry errors. We prove that this order is $\Theta(\varepsilon^{1/5})$. A random-order entropy loss argument charges a fixed positive defect to each sufficiently uniform row which does not form a paired block; a sparse fraction of tilted blocks proves the matching lower bound. The argument also shows a uniform multiplicative gap below the even-dimensional bound for all odd dimensions, without determining the exact odd-dimensional constants.
+\end{abstract}
+
+\section{Setup and result}
+For row-stochastic $A=(a_{ij})\in[0,1]^{n\times n}$ write
+\[
+F(A)=\prod_{i,j}(1-a_{ij})^{1-a_{ij}},\qquad
+\mathcal D(A)=\log\frac{2^{n/2}F(A)}{\permanent A},
+\]
+using continuous endpoint values and considering positive permanent. Nguyen \cite[Theorem 1.3]{N} proves the Gurvits--Samorodnitsky inequality $\mathcal D(A)\ge0$, with equality precisely for even dimensions and disjoint uniform two-by-two blocks up to row and column permutations.
+
+The stability theorem \cite[Theorem 1.6]{N} states that if $\mathcal D(A)\le\varepsilon n$, then at least $(1/2-\omega(\varepsilon))n$ pairwise disjoint pairs of rows and columns can be matched into two-by-two blocks with all four entries within $\omega(\varepsilon)$ of $1/2$, where $\omega(\varepsilon)\to0$. Section 11, Problem 4 asks for its correct order. The source gives a fourth-power row-deficit bound and an $\varepsilon^{1/4}$ obstruction from uniformly tilted blocks. We give the exact answer for the simultaneous count and entry tolerance.
+
+\begin{theorem}\label{main}
+There are absolute constants $K,\varepsilon_0>0$ such that the stability theorem holds with $\omega(\varepsilon)=K\varepsilon^{1/5}$ for $0<\varepsilon<\varepsilon_0$. Conversely every function satisfying that theorem for all row-stochastic matrices must obey $\omega(\varepsilon)\ge\tfrac12\varepsilon^{1/5}$ for all sufficiently small positive $\varepsilon$.
+\end{theorem}
+
+The random-order entropy argument, decomposition of the deficit and row stability are due to Nguyen. Earlier entropy permanent methods include Radhakrishnan \cite{R} and Anari--Rezaei \cite{AR}; Anari \cite{A} uses an analogous stability argument for the Bethe bound on Gibbs marginal matrices. Here the new step is a local witness for a fixed entropy loss at each unpaired good row. We address the first part of Problem 4, not its additional question concerning higher uniform block sizes.
+
+\section{Local entropy loss}
+Let $\sigma$ be the Gibbs permutation, with distribution proportional to $\prod_i a_{i,\sigma(i)}$, and let $p_{ij}=\Pr(\sigma(i)=j)$. Its matrix $P$ is doubly stochastic. The source's equation (8.4) gives
+\[
+\mathcal D(A)=\sum_i\Delta_i+E,\qquad
+E=\sum_i\Lambda(p_i)-H(\sigma),
+\]
+where $\Delta_i=\Delta(p_i,a_i)\ge0$, $E\ge0$, and $\Lambda$ is the random-order functional in \cite[(1.3)]{N}. By Lemma 8.2 of that paper there is a universal $C\ge1$ and a pair of distinct columns $T_i$ such that both $a_i$ and $p_i$ are within $\ell_1$ distance $C\Delta_i^{1/4}$ of the vector assigning mass $1/2$ to each column of $T_i$.
+
+Fix $0<\tau\le1/200$. Call a row good if $C\Delta_i^{1/4}\le\tau$, otherwise bad. The number $b$ of bad rows is at most $C^4\mathcal D(A)/\tau^4$. Construct a simple bipartite graph of the good rows and all columns, joining each good row to its two selected columns. Each good row has degree two, and every column has degree at most two, because its marginal sum is one and $3(1/2-\tau)>1$. The total column degree deficit from two is $2b$. Thus at most $2b$ good rows are incident to any degree-one column; columns of degree zero have no incident edges. For a degree-two column the sum of Gibbs marginal probabilities from nonincident rows is at most $2\tau$.
+
+Reveal $\sigma$ in a uniformly random row order independent of $\sigma$. Write $\mathcal F_i$ for the information immediately before revealing row $i$, including the entire row order, and $U_i$ for the unused columns at that time. Let $Q_i$ be the conditional law of $\sigma(i)$ given $\mathcal F_i$, and $R_i$ the law obtained by restricting $p_i$ to $U_i$ and normalizing. The proof of \cite[Proposition 2.1]{N} gives the exact identity
+\begin{equation}\label{identity}
+E=\sum_i\mathbb E[\KL(Q_i\|R_i)].
+\end{equation}
+Indeed the difference between cross-entropy with respect to $R_i$ and the conditional entropy is this relative entropy. By the entropy chain rule the sum of conditional entropies is $H(\sigma)$. For each fixed permutation the column order induced by the independent random row order is uniform, so the corresponding expected cross-entropy is $\Lambda(p_i)$. Reference normalization is positive at every history of positive probability, and the support of the actual conditional law lies in that of the reference.
+
+\begin{lemma}\label{local}
+Suppose a good row $i$ is incident to two degree-two columns, but is not in a component consisting of a complete two-by-two block. Then $\mathbb E[\KL(Q_i\|R_i)]>1/100$.
+\end{lemma}
+\begin{proof}
+Write the pair of row $i$ as $\{a,b'\}$, and let $j,k$ be the other rows incident to $a,b'$ respectively. They are distinct, since otherwise the component would be complete two-by-two. Row $j$ has pair $\{a,c\}$, where $c\ne b'$. Consider the event $\mathcal A$ observable in $\mathcal F_i$: row order $j<i<k$, $\sigma(j)=c$, and both $a,b'$ currently unused.
+
+The probability that $\sigma(j)=c$ and neither $a$ nor $b'$ is used by a nonincident row is at least $1/2-5\tau$: the first event has probability at least $1/2-\tau$, and the two exclusions cost at most $2\tau$ each by the saturated column sums. For such a permutation column $a$ must be used by $i$ and $b'$ by $k$. Independently, the relative order $j<i<k$ has probability $1/6$. Hence
+\[
+\Pr(\mathcal A)\ge (1/2-5\tau)/6\ge 19/240.
+\]
+On $\mathcal A$, the event $\sigma(i)\ne a$ requires a nonincident row to occupy $a$, so
+\[
+\mathbb E[Q_i(a)\mid\mathcal A]\ge1-\frac{2\tau}{\Pr(\mathcal A)}
+\ge 83/95.
+\]
+But on the same event both $a,b'$ are available, and
+\[
+R_i(a)\le\frac{p_{ia}}{p_{ia}+p_{ib'}}\le 1/2+\tau\le101/200.
+\]
+Pinsker's inequality and Jensen's inequality, conditional on $\mathcal A$, therefore imply
+\[
+\mathbb E[\KL(Q_i\|R_i)]\ge
+2\Pr(\mathcal A)\big(\mathbb E[Q_i(a)-R_i(a)\mid\mathcal A]\big)^2
+\ge 2\frac{19}{240}\left(\frac{83}{95}-\frac{101}{200}\right)^2
+>\frac1{100}.
+\]
+The inequality is simply rational arithmetic. No disjointness between such events for different rows is required in the sum \eqref{identity}.
+\end{proof}
+
+\section{Proof of the sharp stability order}
+\begin{proof}[Proof of Theorem \ref{main}]
+Assume $\mathcal D(A)\le\varepsilon n$. By Lemma~\ref{local} at most $100E$ good rows not in complete two-by-two components have both column neighbors of degree two. All other good rows not in such components touch degree-one columns, at most $2b$ rows. Including bad rows, at most $3b+100E$ rows are not in complete two-by-two components of the selected graph. Different components are disjoint in both row and column labels, and their four entries of $A$ are each within $\tau$ of $1/2$. Thus the number of qualifying blocks is at least
+\[
+\frac n2-\left(\frac{3C^4}{2}\frac{\varepsilon}{\tau^4}+50\varepsilon\right)n.
+\]
+For $\varepsilon\le(1/200)^5$, take $\tau=\varepsilon^{1/5}$. Both the entry tolerance and the missing-block count fraction are bounded by $K\varepsilon^{1/5}$ for a universal $K$. For larger $\varepsilon$ one can take $\omega=1/2$, when the count requirement is trivial. Dimension one cannot satisfy the small-deficit hypothesis. Zero permanent likewise cannot satisfy it, as $F(A)>0$.
+
+For the lower bound take the tilted block
+\[
+B_t=\frac12\begin{pmatrix}1+t&1-t\\1-t&1+t\end{pmatrix}.
+\]
+Direct calculation gives
+\[
+\begin{split}
+\mathcal D(B_t)
+&=(1-t)\log(1-t)+(1+t)\log(1+t)-\log(1+t^2)\\
+&=\tfrac23t^4+O(t^6)\le t^4
+\end{split}
+\]
+for small $t>0$, consistent with \cite[(4.9), Proposition 8.1]{N}. Choose an integer $m\ge1/t$, let $b=\lceil tm\rceil$, and take $A$ to be the direct sum of $m-b$ uniform half-all-ones blocks and $b$ tilted blocks. Both $\permanent$ and $F$ multiply over blocks, so with $n=2m$,
+\[
+\mathcal D(A)\le bt^4\le nt^5.
+\]
+Thus the stability hypothesis holds for $\varepsilon=t^5$. If $\omega<t/2$, a qualifying two-by-two submatrix cannot contain any zero entry, so must lie entirely within one original block. No tilted block qualifies, so there are at most $m-b$ qualifying blocks. Yet the count requirement $(1/2-\omega)n$ is strictly greater than $m-b$ because $\omega<t/2\le b/n$. This contradiction proves $\omega(\varepsilon)\ge t/2=\varepsilon^{1/5}/2$. Both bounds hold for every sufficiently small $\varepsilon$.
+\end{proof}
+
+The lower construction tilts only a fraction of order $t$ of the blocks, unlike tilting every block. This is why the optimal common tolerance has exponent $1/5$, not $1/4$.
+
+\section{An odd-dimensional gap}
+Define the source's odd-dimensional extremum
+\[
+C_n=\sup_{A\ {\rm row\ stochastic}}\frac{\permanent A}{F(A)}.
+\]
+The exact value for odd $n$ is asked in \cite[Section 11, Problem 3]{N}.
+
+\begin{theorem}
+There is an absolute $d_*>0$ such that for every odd $n\ge1$,
+\[
+C_n\le e^{-d_*}2^{n/2}.
+\]
+The normalized sequence $C_n/2^{n/2}$ over odd $n$ is nondecreasing and converges to a positive limit strictly below one.
+\end{theorem}
+\begin{proof}
+Fix $\tau=1/200$ and $d_*=\min\{(\tau/C)^4,1/100\}$. If $\mathcal D(A)<d_*$, then every row is good and $E<1/100$. The selected graph has all row and column degrees two, so every component is a cycle. For odd $n\ge3$, not all components can have exactly two rows. A row in a longer component contradicts Lemma~\ref{local} and \eqref{identity}. Thus $\mathcal D(A)\ge d_*$, giving the bound for $n\ge3$. For $n=1$, $C_1=1\le e^{-d_*}\sqrt2$. Appending a uniform two-by-two block multiplies the ratio by two, hence $C_{n+2}\ge2C_n$. The normalized odd sequence lies between $1/\sqrt2$ and $e^{-d_*}<1$, and monotone convergence proves the claim.
+\end{proof}
+The uniform penalty excludes an asymptotically vanishing odd-dimensional deficit. It does not identify $C_3$, the limit, or any exact block factorization for odd dimensions.
+
+\paragraph{Status.} Both mathematical arguments underwent independent internal checks. External priority and peer review remain unconfirmed. No claim of a general new permanent inequality independent of Nguyen's proof is made.
+
+\begin{thebibliography}{9}
+\bibitem{N} The Nguyen, \emph{Random-order entropy bounds for permanents and two conjectures of Gurvits and Samorodnitsky}, arXiv:2612.40351v1, Dec. 24, 2026.
+\bibitem{R} J. Radhakrishnan, An entropy proof of Bregman's theorem, J. Combin. Theory Ser. A 77 (1997), 161--164.
+\bibitem{AR} N. Anari and A. Rezaei, A tight analysis of Bethe approximation for permanent, SIAM J. Comput. 54 (2025), arXiv:1811.02933v2.
+\bibitem{A} N. Anari, Beyond the Bethe approximation of the permanent, arXiv:2608.28031, 2026, Sections 4--6.
+\end{thebibliography}
+\end{document}
+
