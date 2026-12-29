@@ -1,0 +1,5 @@
+# Verification
+
+Exact source: sole arXiv:2610.27842v1, Oct 20 2026, literal Fermi model and Section 6 rate/topology question. Prerequisite all-graph fixation in immutable prior manuscript.
+Dual cold internal HARD checks (research director and prior/math lane): pathwise raw uniform Poisson SLLN after arbitrary finite nonstopping shift; still-valid latest/next edge clocks and no simultaneous events; exact triangular nonnegative transfer sum; active closure and topological induction; uniform count error and O(t) upper terms; own retention and latest predecessor lower bound; sink deficit tail upper via only linear cumulative counts, latest positive incoming lower via next event; exact ancestral minimum, L1=2Z and zero-load / complete-disposal scopes.
+Prior gate source-specific clear; classical general triangular matrix exponent theory credited, specifically Gerencsér–Michaletzky–Orlovits 2008 and Rastegar arXiv:2602.08147v1 Example 4.6 and Remark 4.7, directed-acyclic random mass transfer matrix path expansion. No general first triangular-product result asserted. No Lean or external peer review. Standalone compiled twice and rendered.
