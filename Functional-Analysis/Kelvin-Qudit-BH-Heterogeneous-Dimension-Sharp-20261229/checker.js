@@ -1,0 +1,8 @@
+// Exact integer diagnostics (Node.js); no numerical eigenvalue claims.
+let checks={variance:0,totalSigns:0,lowerProfiles:0,lowerEntries:0};let seed=24;function rnd(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%n}
+for(let [a,b]of [[2,2],[2,3],[2,4],[3,3]])for(let z=0;z<20;z++){let ks=[a,b],M=ks.map(k=>Array.from({length:k*k},()=>rnd(9)-4));ks.forEach((k,i)=>{let s=0;for(let j=0;j<k-1;j++)s+=M[i][j*k+j];M[i][k*k-1]=-s});let D=a*b,expected=0;for(let i=0;i<2;i++)expected+=M[i].reduce((s,x)=>s+x*x,0)*(D/ks[i])**2;let sum=0,T=2**(2*(a+b));for(let s=0;s<T;s++){let y=0,off=0;for(let i=0;i<2;i++){let k=ks[i];for(let u=0;u<k;u++)for(let v=0;v<k;v++)y+=M[i][u*k+v]*(D/k)*(1-2*(s>>(off+u)&1))*(1-2*(s>>(off+k+v)&1));off+=2*k;}sum+=y*y}if(sum!==T*expected)throw Error("variance");checks.variance++;checks.totalSigns+=T}
+for(let qs of [[2],[2,4],[4,2],[2,2,2],[4,2,2],[2,4,2],[2,2,4],[2,2,2,2]]){let P=Array.from({length:qs[0]},(_,i)=>new Map([[String(0)+":"+i,1]])),nextsite=1,mag=1;for(let q of qs.slice(1)){let L=P.length,C=[];for(let i=0;i<L;i++){let R=new Map();for(let j=0;j<L;j++){let parity=0,v=i&j;while(v){v&=v-1;parity^=1}for(let [key,val]of P[j]){if(R.has(key))throw Error("old non-disjoint");R.set(key,val*(1-2*parity))}}for(let a=0;a<q;a++)C.push(new Map([...R].map(([key,val])=>[key+";"+(nextsite+i)+":"+a,val])))}nextsite+=L;mag*=L;P=C}
+let N=P.reduce((s,m)=>s+m.size,0),expected=qs.reduce((s,q,i)=>s*q**(qs.length-i),1);if(N!==expected||N!==P.length*mag)throw Error("count");let union=new Set();for(let m of P)for(let [key,v]of m){if(union.has(key)||Math.abs(v)!==1)throw Error("flat");union.add(key)}
+checks.lowerProfiles++;checks.lowerEntries+=N}
+console.log(checks);
+// Expected {variance:80,totalSigns:189440,lowerProfiles:8,lowerEntries:2034}

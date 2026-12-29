@@ -1,0 +1,16 @@
+function groups(mods){let G=[[]];for(let m of mods)G=G.flatMap(x=>Array.from({length:m},(_,a)=>[...x,a]));let key=x=>x.join(','),map=new Map(G.map((x,i)=>[key(x),i])),add=(a,b)=>map.get(key(G[a].map((v,i)=>(v+G[b][i])%mods[i])));return {N:G.length,add}}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function closure(N,add,arr){let a=new Set([0,...arr]);for(let x of a)for(let y of a)a.add(add(x,y));return [...a].sort((a,b)=>a-b)}
+function subs(N,add){let out=[[0]],seen=new Set(["0"]);for(let H of out)for(let a=0;a<N;a++){let J=closure(N,add,[...H,a]),k=J.join(',');if(!seen.has(k)){seen.add(k);out.push(J)}}return out}
+let fixtures=0,edgeCount=0,closedCount=0,defects=0,transitions=0;
+for(let mods of [[2],[3],[4],[6],[2,2],[2,4]]){let {N,add}=groups(mods),Hs=subs(N,add);for(let J of Hs)for(let K of Hs){if(J.join(',')>K.join(','))continue;let types=[[0],J,K],alpha=[],perms=[],S=closure(N,add,types.flat()),Sset=new Set(S),qid=Array(N).fill(-1),Qrep=[];for(let a=0;a<N;a++)if(qid[a]<0){let q=Qrep.length;Qrep.push(a);for(let h of S)qid[add(a,h)]=q}let qadd=(a,b)=>qid[add(Qrep[a],Qrep[b])];
+for(let H of types){let base=alpha.length,loc=Array(N).fill(-1);for(let g=0;g<N;g++)if(loc[g]<0){let id=alpha.length;alpha.push({H,q:qid[g]});for(let h of H)loc[add(g,h)]=id;}for(let g=0;g<N;g++)if(loc[g]>=base&&!perms[loc[g]])perms[loc[g]]=Array.from({length:N},(_,t)=>loc[add(g,t)]);}
+let A=alpha.length;
+for(let n=2;n<=3;n++){if(A**n>3500)continue;let words=[];function rec(w){if(w.length===n){words.push(w);return}for(let a=0;a<A;a++)rec([...w,a])}rec([]);
+let encode=w=>w.reduce((a,x)=>a*A+x,0), orbit=w=>Math.min(...Array.from({length:N},(_,g)=>encode(w.map(a=>perms[a][g])))),free=w=>Array.from({length:N},(_,g)=>g).filter(g=>w.every(a=>perms[a][g]===a)).length===1;
+let es=[],vis=new Set();for(let w of words)if(free(w)&&!vis.has(orbit(w))){vis.add(orbit(w));es.push({w,u:orbit(w.slice(0,-1)),v:orbit(w.slice(1))});}
+let E=es.length,Q=Qrep.length,unique=Qrep.filter((_,i)=>i!==0&&qadd(i,i)===0).length===1;let def=n===2&&unique&&((E/Q)%2===1);if(E%Q!==0)throw Error('divisibility');
+if(def){let t=Qrep.findIndex((_,i)=>i!==0&&qadd(i,i)===0),ind=es.findIndex(e=>e.u===e.v&&alpha[e.w[0]].H.length===1&&qadd(alpha[e.w[0]].q,t)===alpha[e.w[1]].q);if(ind<0)throw Error('loop');es.splice(ind,1);defects++;}
+let st=orbit(Array(n-1).fill(0)),adj=new Map();for(let e of es){if(!adj.has(e.u))adj.set(e.u,[]);adj.get(e.u).push(e)}let stack=[{v:st,e:null}],circuit=[];while(stack.length){let p=stack.at(-1), ar=adj.get(p.v);if(ar?.length){let e=ar.pop();stack.push({v:e.v,e})}else{let x=stack.pop();if(x.e)circuit.push(x.e)}}circuit.reverse();if(circuit.length!==es.length)throw Error('Euler');let state=new Set([encode(Array(n-1).fill(0))]);for(let e of circuit){let next=new Set();for(let g=0;g<N;g++){let w=e.w.map(a=>perms[a][g]);if(state.has(encode(w.slice(0,-1)))){next.add(encode(w.slice(1)));transitions++;}}state=next;}if(!state.has(encode(Array(n-1).fill(0))))throw Error(JSON.stringify({mods,J,K,n,E,def}));fixtures++;edgeCount+=E;closedCount+=es.length;
+}}
+}console.log({fixtures,edgeCount,closedCount,defects,transitions})
