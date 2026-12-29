@@ -5,3 +5,7 @@ For the source’s homogeneous anisotropic two-body nearest-neighbor qubit proje
 [PDF manuscript](manuscript.pdf) · [LaTeX source](manuscript.tex)
 
 **Status:** internally audited mathematical proof, not external peer review or absolute priority determination. Qubit case only.
+
+[Dimension-independent qubit open-hypercube frustration-freeness cutoff four](../Shiraishi-QubitFrustrationFreeness-AllSpatialDimensions-ExactOpenCutoffFour-20261229/README.md).
+
+[Dimension-independent qubit periodic-hypercube cutoff three and parity classification](../Shiraishi-QubitFrustrationFreeness-AllSpatialDimensions-ExactPeriodicCutoffThree-20261229/README.md).
