@@ -5,3 +5,5 @@ For a fixed generic centered plane giving a maximal 2g-valent junction, its triv
 [PDF manuscript](manuscript.pdf) · [LaTeX source](manuscript.tex)
 
 **Status:** internally audited mathematical proof; not external peer review or absolute priority determination.
+
+[Lean verification of Çelik finite noncrossing chord classification and normalized counts](Lean-Finite-Chord-Classification/README.md). 37 actual declarations and 74 axiom reports (66 standard triplet, eight propext/Quot.sound), four mathematical modules and independent standalone importer in two fresh pinned builds. Actual centrally symmetric noncrossing chords have a unique diameter; all maximal bounded noncrossing interval chord families are reconstructed exactly by the recursive interval grammar, yielding Catalan half counts and normalized diameter-index central binomial and rooted-path counts. Full central gluing/rotation bijection, dual path equivalence, and metric-graph realization remain prose; no full geometry formalization claim.
