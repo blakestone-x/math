@@ -1,0 +1,159 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Non-Transitive Bipolar Orientations on\\Every Fixed Regular Degree}
+\author{Blake Stone\\ \small Independent research with AI assistance}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+D\"ocker and Linz recently proved NP-completeness of non-transitive $st$-orientation on cubic graphs and asked whether hardness persists on $k$-regular graphs for $k>3$ (Question~1 of arXiv:2608.28654v1). We answer affirmatively for every fixed $k$, both with designated and freely chosen source and sink. The proof establishes a rigidity theorem for Cartesian prisms: every non-transitive acyclic orientation of $G\square K_2$ with a unique source has all vertical arcs pointing in the same direction, and the two horizontal orientations coincide. Thus the prism preserves existence of a non-transitive bipolar orientation while increasing every degree by one. Iteration gives the desired NP-completeness on connected regular graphs.
+\end{abstract}
+
+\section{Introduction}
+
+An $st$-orientation of a finite simple undirected graph $G$ is an acyclic orientation having exactly one source $s$ and exactly one sink $t$. A directed arc $(x,y)$ is \emph{transitive} if there is an alternative directed path from $x$ to $y$ that does not traverse that arc. A digraph is \emph{non-transitive} if it has no transitive arc.
+
+The decision problem \textnormal{\textsc{NT-$st$-Orientation}} asks whether a graph with distinct designated vertices $s,t$ admits a non-transitive $st$-orientation. Its relaxed variant asks whether a non-transitive $st$-orientation exists for \emph{some} choice of vertices $s,t$. Earlier hardness results include Binucci, Didimo, and Patrignani~\cite{BDP}, and the maximum-degree-four result of Binucci et al.~\cite{BLMOP}. D\"ocker and Linz~\cite[Theorem~4.6]{DL} establish NP-completeness for cubic graphs with designated $s,t$; the end of their Section~4 establishes the same conclusion when $s,t$ may be chosen freely. They explicitly ask in Section~6, Question~1, about $k$-regular graphs for $k>3$.
+
+A separate note~\cite{Q3} concerns their Question~3, about acyclicity after a fixed number of arc reversals. The present paper addresses Question~1 instead. We do not use a robust orientation assumption and do not address their Question~2 about cubic graphs without four-cycles.
+
+\begin{theorem}\label{thm:regular}
+For every fixed integer $k\geq3$, \textnormal{\textsc{NT-$st$-Orientation}} is NP-complete on finite simple connected $k$-regular graphs with distinct designated source and sink vertices. Its relaxed variant, in which the source and sink may be chosen freely, is also NP-complete on this graph class.
+\end{theorem}
+
+The $k=3$ case is the result of D\"ocker and Linz. We derive all larger regular degrees from an exact structural fact about Cartesian products, rather than modifying their original gadgets.
+
+\section{The prism rigidity theorem}
+
+For a graph $G$, its \emph{Cartesian prism} $P=G\square K_2$ consists of two disjoint copies of $G$ together with an edge joining the copies of every original vertex. Write $x_i=(x,i)$ for a vertex in layer $i\in\{0,1\}$. An edge joining $x_0$ to $x_1$ is vertical, and the copies $u_i v_i$ of a base edge $uv$ are horizontal.
+
+\begin{theorem}[Prism rigidity]\label{thm:rigidity}
+Let $G$ be a nonempty finite simple graph. Every acyclic non-transitive orientation of $G\square K_2$ having a unique source has all its vertical arcs in one common direction. The horizontal orientations in the two layers are identical.
+\end{theorem}
+
+The unique-source hypothesis is essential to the argument; no assertion is made about arbitrary non-transitive orientations. We first record the constraint imposed by a square.
+
+\begin{lemma}[Four-cycle balance]\label{lem:square}
+In a non-transitive acyclic orientation, every traversal of a simple four-cycle has exactly two forward and two backward arcs.
+\end{lemma}
+
+\begin{proof}
+Zero backward arcs would give a directed cycle. Exactly one backward arc would give an alternative directed path for that arc, violating non-transitivity. Thus at least two arcs are backward. The reverse traversal also has at least two backward arcs, so the original traversal has at least two forward arcs. Since the cycle has length four, equality holds in both counts.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rigidity}]
+Let $D$ be the asserted orientation of $P$. Define a vertical sign
+\[
+d_x=
+\begin{cases}
++1,&x_0\to x_1,\\
+-1,&x_1\to x_0.
+\end{cases}
+\]
+For each base edge $uv$ choose the direction from $u$ to $v$ as its reference direction just for the following equations; put $h_i=+1$ if the layer-$i$ arc is $u_i\to v_i$, and $h_i=-1$ otherwise.
+
+The simple square with traversal $u_0,v_0,v_1,u_1,u_0$ has forward-minus-backward count $h_0+d_v-h_1-d_u$. Lemma~\ref{lem:square} therefore implies
+\begin{equation}\label{eq:square}
+h_0-h_1=d_u-d_v.
+\end{equation}
+
+Call the tail of each vertical arc its \emph{lower endpoint}, and its head its \emph{upper endpoint}. Equation~\eqref{eq:square} gives two consequences.
+\begin{enumerate}
+\item If $d_u=d_v$, then $h_0=h_1$. The two horizontal copies of this edge have the same orientation.
+\item If $d_u\neq d_v$, then both horizontal edges connect a lower endpoint to an upper endpoint, and both point from lower to upper. For example, when $d_u=+1,d_v=-1$, equation~\eqref{eq:square} forces $h_0=+1,h_1=-1$, so the arcs are $u_0\to v_0$ and $v_1\to u_1$. Their tails are exactly the two lower endpoints. The other choice of signs reverses the roles of $u,v$.
+\end{enumerate}
+
+For each sign $\epsilon\in\{+1,-1\}$ with nonempty class
+\[
+V_\epsilon=\{x\in V(G):d_x=\epsilon\},
+\]
+consider the subdigraph induced on the lower endpoints of the vertical arcs associated with $V_\epsilon$. These lower endpoints are all in the same layer. As a nonempty finite acyclic digraph, this induced subdigraph has a source $a$.
+
+The vertex $a$ is also a source of the whole prism. It has no incoming arc within the induced subdigraph by its choice; it has no incoming vertical arc because it is a lower endpoint; and every horizontal edge from $a$ to a vertex of the other sign class points away from $a$ by consequence~2. These exhaust its incident edges.
+
+If both sign classes were nonempty, this construction would produce two distinct sources of $D$, contrary to the hypothesis. Therefore all signs agree. Consequence~1 then shows that the orientations of the two horizontal layers coincide on every edge, as required.
+\end{proof}
+
+\section{An exact degree-raising equivalence}
+
+\begin{corollary}\label{cor:equivalence}
+Let $G$ be a finite simple connected graph on at least two vertices, with distinct designated vertices $s,t$. Then $G$ has a non-transitive $st$-orientation if and only if $G\square K_2$ has a non-transitive $st$-orientation with source $s_0$ and sink $t_1$.
+
+Moreover, $G$ has a non-transitive bipolar orientation with freely chosen source and sink if and only if its prism has one.
+\end{corollary}
+
+\begin{proof}
+For the reverse implication, take a non-transitive bipolar orientation of the prism. Theorem~\ref{thm:rigidity} forces a single common vertical direction and identical horizontal orientations, defining an orientation $D_G$ on the base graph. It is acyclic and non-transitive because each layer is an induced copy: any directed cycle or alternative path for a horizontal arc within that layer would violate the corresponding property of the prism.
+
+Every upper-layer vertex has an incoming vertical arc, whereas a lower-layer vertex is a source exactly when its base vertex is a source of $D_G$. Likewise every lower-layer vertex has an outgoing vertical arc, whereas upper-layer sinks correspond exactly to sinks of $D_G$. It follows that $D_G$ has a unique source and sink. If the prism source is $s_0$ and sink is $t_1$, the vertical direction has to be $0\to1$ (otherwise $s_0$ has an incoming vertical arc). The source and sink of $D_G$ are then precisely $s,t$.
+
+For the forward implication, orient both layers identically according to a non-transitive $st$-orientation $D_G$ of $G$ and every vertical edge from layer~0 to layer~1. Call the extension $D_P$. A directed cycle of $D_P$ cannot use a vertical arc, because the layer coordinate never decreases along a directed path. A directed cycle within one layer is also impossible since $D_G$ is acyclic.
+
+For a horizontal arc $u_i\to v_i$, an alternative path between its endpoints would have to remain in the same layer. It would violate non-transitivity of $D_G$. For a vertical arc $x_0\to x_1$, an alternative path would have to contain exactly one vertical arc, say $y_0\to y_1$. Its horizontal portions would project to directed paths $x\to y$ and $y\to x$ in $D_G$. If $x\neq y$, their concatenation would contain a directed cycle. If $x=y$, both horizontal portions must be empty by acyclicity, so the path is simply the original arc. No alternative path exists in either case.
+
+Finally the unique source is $s_0$ and unique sink is $t_1$, by the source/sink correspondence above. This proves the designated equivalence, and the same two constructions prove the freely chosen equivalence.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:regular}}
+
+Fix $k>3$. Write $Q_d$ for the $d$-dimensional cube, the Cartesian product of $d$ copies of $K_2$, with $Q_0$ the one-vertex graph. Starting from an instance $(G,s,t)$ of \textnormal{\textsc{NT-$st$-Orientation}} on cubic graphs, form
+\[
+\widehat G=G\square Q_{k-3},
+\]
+equivalently iterating the Cartesian prism construction $k-3$ times. Let the designated vertices in $\widehat G$ be
+\[
+\widehat s=(s,0,\ldots,0),
+\qquad
+\widehat t=(t,1,\ldots,1).
+\]
+
+Every prism step raises every vertex degree by exactly one. Therefore $\widehat G$ is $k$-regular. It is simple and connected whenever $G$ is, and it has $2^{k-3}|V(G)|$ vertices. For fixed $k$, this is a polynomial-size construction. Repeated application of Corollary~\ref{cor:equivalence} gives the equivalence
+\[
+(G,s,t)\in\textnormal{\textsc{NT-$st$-Orientation}}
+\quad\Longleftrightarrow\quad
+(\widehat G,\widehat s,\widehat t)\in\textnormal{\textsc{NT-$st$-Orientation}}.
+\]
+The cubic source hardness theorem~\cite[Theorem~4.6]{DL} thus proves the claimed $k$-regular hardness. The cited hardness construction is connected; if a disconnected input is allowed by a formulation of the cubic problem, it is necessarily a no-instance and can instead be mapped to the fixed connected $k$-regular no-instance $K_{k+1}$, with any distinct designated $s,t$. Every acyclic orientation of a triangle has a transitive arc, so this complete graph is indeed a no-instance for either variant.
+
+For the relaxed variant, apply exactly the same graph transformation without specifying $\widehat s,\widehat t$. The relaxed equivalence in Corollary~\ref{cor:equivalence}, together with the cubic relaxed hardness result at the end of Section~4 of~\cite{DL}, proves its NP-hardness.
+
+Both problems belong to NP: guess an orientation; check acyclicity and the unique source and sink, including their prescribed identities when applicable; and for every arc, delete the arc and test whether its head remains reachable from its tail. The latter tests exactly exclude transitive arcs and take polynomial total time. Thus both problems are NP-complete on the stated graph class for every fixed $k>3$. The case $k=3$ is the cited source result. \hfill$\square$
+
+\section{Scope and provenance}
+
+Theorem~\ref{thm:regular} answers Question~1 in D\"ocker and Linz~\cite[Section~6]{DL} for every fixed larger regular degree. Unlike an arbitrary regularization gadget, the prism is rigid under the non-transitive and unique-source requirements; this is why the reverse reduction works. The same argument proves the result when the source and sink may be freely chosen. We have not established hardness on bipartite regular graphs, on cubic graphs without four-cycles, or when the regular degree is an input parameter with a requested uniform running-time bound.
+
+The original cubic hardness theorem is entirely due to D\"ocker and Linz. The four-cycle observation is elementary. The contribution of this note is the precise prism rigidity and its iterated degree-raising consequence. This paper has undergone independent internal mathematical review; no formal proof verification, external peer review, or first-priority guarantee is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{BDP}
+Carla Binucci, Walter Didimo, and Maurizio Patrignani,
+\emph{$st$-orientations with few transitive edges},
+Journal of Graph Algorithms and Applications, 27, 625--650 (2023).
+
+\bibitem{BLMOP}
+Carla Binucci, Giuseppe Liotta, Fabrizio Montecchiani, Giacomo Ortali, and Tommaso Piselli,
+\emph{On the parameterized complexity of computing $st$-orientations with few transitive edges},
+Journal of Graph Algorithms and Applications, 29(1), 247--266 (2025).
+\href{https://doi.org/10.7155/jgaa.v29i1.2921}{DOI: 10.7155/jgaa.v29i1.2921}.
+
+\bibitem{DL}
+Janosch D\"ocker and Simone Linz,
+\emph{Orientations without transitive arcs for cubic graphs and phylogenetic networks},
+arXiv:2608.28654v1, August 20, 2026.
+Theorem~4.6, end of Section~4, and Section~6, Question~1.
+\url{https://arxiv.org/abs/2608.28654v1}.
+
+\bibitem{Q3}
+Blake Stone,
+\emph{Robust Bipolar Orientations under a Fixed Number of Arc Reversals Are NP-Complete},
+independent research note, December 29, 2026.
+\end{thebibliography}
+\end{document}
+

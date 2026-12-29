@@ -7,3 +7,5 @@ Full affirmative complexity answer for every fixed q≥2, even simple connected 
 PDF SHA-256: `8d3843f9b8677300d700db0e8f9bc6b9a194efda9e42d21ff385384c9275e165`.
 
 Substantial AI assistance disclosed.
+
+Related: [Q1 all fixed regular degrees](../Docker-Linz-Q1-NonTransitiveBipolarOrientations-AllRegularDegrees-20261229/README.md); Q2 remains open.
