@@ -4,4 +4,6 @@ An eight-point integer Manhattan-plane counterexample to the second question in 
 
 [PDF](manuscript.pdf) · [LaTeX](manuscript.tex) · [Exact checker](check.py) · [Output](check-output.txt) · [Verification](VERIFICATION.md)
 
-**Status:** dual independent internal hard audits and independent root Python replay. Novelty provisional; not yet formally verified or externally reviewed.
+**Status:** dual independent internal hard audits and independent root Python replay. Novelty provisional; not externally reviewed.
+
+**Lean:** [Actual exact finite counterexample](Lean/README.md), independently compiled, 39 declarations. General metric equivalence and ℓp robustness remain prose.

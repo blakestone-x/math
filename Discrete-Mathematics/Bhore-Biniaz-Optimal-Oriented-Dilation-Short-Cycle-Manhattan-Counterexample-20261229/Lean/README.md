@@ -1,0 +1,5 @@
+# Lean verification: exact eight-point oriented short-cycle counterexample
+
+39 declarations and 78 standard-or-fewer axiom reports from independent fresh pinned module and importer. The literal eight-point Manhattan metric, triangle minima, witness tournament and all 28 tight simple directed cycles are checked. The theorem `exact_finite_counterexample` also universally excludes any tournament with all tight short cycles (length 3 or 4), by proving completeness of rotated enumeration, global reversal, 13 forcing steps and final contradiction using ordinary kernel decision procedures. No SAT oracle, native decision procedure, additional axiom or admission. The general observation equating shortest oriented closed-walk and cycle cost, lower bound W≥T for general metric and ℓp robustness are prose; the actual finite counterexample is formalized.
+
+Reproduce using `CLONECHAIN_DEPS=/path/to/pinned/packages LEAN_BIN=/path/to/lean bash build.sh` with pinned built/cached Mathlib. [Build receipt](receipt.txt). Source SHA-256 3bec261ad7b53d1ee859cedd7fd68c819ef1d3994cf083fdddfc20e56ea96cae.
