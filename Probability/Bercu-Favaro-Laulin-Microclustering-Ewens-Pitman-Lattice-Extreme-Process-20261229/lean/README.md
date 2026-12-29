@@ -1,0 +1,5 @@
+# Lean 4: exact finite Ewens–Pitman factorial moment formula and centering
+
+The actual bounded count-vector finite domain, weighted total constraints, c↔c−r bijection, rising interval-factorial split and descending factorial cancellation are formalized, including impossible total size J>n moment zero. The theorem actual_factorial_moment proves the source's finite mixed factorial moment identity conditional on the classical residual EPPF normalization, explicitly an assumption. The exact real logarithmic/rpow centering identity is also proved.
+
+13 local declarations and 26 standard-or-fewer axiom reports across proof module and independent importer. Author and coordinator pinned replays passed without warning or admission. Classical EPPF normalization is a premise, and uniform gamma-ratio asymptotics, stochastic Poisson process, ranked moment convergence and Gaussian impossibility remain prose. Independent root replay used already installed pinned dependencies, not public clean CI. Run bash build.sh with embedded pins.
