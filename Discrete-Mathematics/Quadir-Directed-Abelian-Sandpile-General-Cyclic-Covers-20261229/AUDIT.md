@@ -1,0 +1,3 @@
+# Internal audit
+
+Two independent hard audits reconstructed frozen 16,888-byte proof: exact primitive source hypotheses and transverse presentation, finite-module Fitting stable kernel functoriality, prime root thickening and rank, both image unions/density, divisible limits via finite root choices, inactive-prime saturation and continuum rational rank using almost disjoint supports with finite-prefix zero in inverse limit, exact Laurent SNF and nilpotent depth. All passed. Direct primary, current 90d/24-month/historical, own/Kelvin and live WRS source/topic no equivalent mixed-cover comparison; source fixed-depth and classical algebra prior. No external peer review, priority provisional.

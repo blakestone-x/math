@@ -12,6 +12,12 @@
 - **[Generalized Pólya queues exact rare-service phase](Probability/Pena-Barraza-Gambini-Generalized-Polya-Queues-Exact-Rare-Service-Phase-20261229/README.md):** queue vanishes in probability but rare service rates can cause mean or higher moment divergence; exact all-moment/tail thresholds including source golden-ratio transition. [Actual Lean reflection and Beta integral core](Probability/Pena-Barraza-Gambini-Generalized-Polya-Queues-Exact-Rare-Service-Phase-20261229/Lean/RareQueue/README.md). Prior ordinary Pólya and Cox clock results credited.
 
 
+### New proof candidates for outside review (29 December, 06:35 CST)
+
+- **[General cyclic-cover sandpile mixed limits](Discrete-Mathematics/Quadir-Directed-Abelian-Sandpile-General-Cyclic-Covers-20261229/README.md):** exact comparison images and active-prime cokernels for source primitive twisted determinant, positive-width dichotomy and exact period/depth growth, source fixed-depth prior.
+- **[Lean reversible entropy midpoint bound](Probability/Gretsky-Arbitrary-Target-Sets-Sharp-Reversible-Entropy-20261229/Lean/BinaryBregman/README.md):** actual finite binary Bregman/log-sum and quantitative inequality; measure/kernel and sharpness proofs remain prose.
+
+
 ### New proof candidates for outside review (29 December, 06:28 CST)
 
 - **[Global strong β-Wishart continuation and sharp zero-shape endpoint](Probability/Jourdain-Kahn-Beta-Wishart-Global-Strong-All-Closed-Chamber-20261229/README.md):** every deterministic closed-chamber initial state (including simultaneous zeros), β>0, arbitrary γ, exact sharp δ≥0 criterion in source α>0 class. [Zero endpoint](Probability/Jourdain-Kahn-Beta-Wishart-Global-Strong-All-Closed-Chamber-20261229/Zero-Shape-Endpoint/README.md), [drift algebra Lean](Probability/Jourdain-Kahn-Beta-Wishart-Global-Strong-All-Closed-Chamber-20261229/Lean/WishartDrift/README.md) and [absorbing-face Lean](Probability/Jourdain-Kahn-Beta-Wishart-Global-Strong-All-Closed-Chamber-20261229/Zero-Shape-Endpoint/Lean/WishartZero/README.md). This addresses source 2020 Remarks 2.6 and 2.9; stationary, uniqueness, and spectral machinery credited. Stochastic proof prose, external review pending.
