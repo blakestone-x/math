@@ -1,0 +1,289 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Hc}{\mathcal H}
+\newcommand{\1}{\mathbf1}
+\title{An exact Gaussian phase transition for\\rating-dependent Elo at small gain}
+\author{Blake Stone\\Independent research note}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study Nozawa's Elo model with rating-dependent matching and Poisson rating bands. For every fixed finite population, skill array and admissible batch design, we determine the stationary small-gain behavior on the square-root gain scale for all relative band widths. Large relative widths give an isotropic Gaussian with covariance independent of the matching law. Finite positive relative widths give a state-dependent uniformly elliptic diffusion; zero relative width gives a normally reflected Ornstein--Uhlenbeck process in the chamber of ranks within tied skill groups. These limits and all positive moments follow from uniform moment bounds and a fluctuation--dissipation identity. We then give an exact Gaussian criterion: unless every batch has size two, the limit at any finite relative width is Gaussian if and only if there is no tied adjacent interior skill rank. The only possible tied pairs in that case occupy the lowest two or highest two ranks. Otherwise Gaussian convergence occurs precisely when the band width divided by the square root of the gain tends to infinity. A tangential covariance flux at rank walls explains the non-Gaussian phase.
+\end{abstract}
+
+\section{Model and result}
+The model is that of Nozawa \cite[Sections 2--3]{N}. Fix $N=2m\ge4$, an integer $2\le q\le m$, even batch sizes $h_1,\ldots,h_q$ summing to $N$ and as nearly equal as possible, and centered true skills $\theta\in\Hc$, where
+\[
+ \Hc=\{x\in\mathbb R^N:\textstyle\sum_i x_i=0\}.
+\]
+Fix $\beta>0$, and let $p(x)=(1+e^{-\beta x})^{-1}$. Skills are bounded by a fixed $\tau$. At each round allocate labels uniformly to batches, and independently draw common Poisson bands on the rating axis with intensity $1/\delta$. Draw virtual locations of players independently and uniformly in their respective bands; pair consecutive virtual ranks in each batch. For a matched pair $i,j$, the outcome $W_{ij}$ is Bernoulli with mean $p_{ij}=p(\theta_i-\theta_j)$, $W_{ji}=1-W_{ij}$, with conditional independence across games. Ratings change simultaneously by $\Delta R_i=K[W_{ij}-p(R_i-R_j)]$ and the opposite amount for $j$. The sum of ratings is conserved. For $0<K\beta\le4$ the stationary law $\pi_{K,\delta}$ on $\Hc$ exists uniquely by \cite[Theorems 3.2--3.3]{N}.
+
+We let $K\downarrow0$, with any positive $\delta=\delta_K$, and define
+\[
+ c_K=\delta_K/\sqrt K,\qquad
+ Z_K(t)=\frac{R_{\lfloor t/K\rfloor}-\theta}{\sqrt K},
+ \quad R_0\sim\pi_{K,\delta_K}.
+\]
+All matrix operators below are restricted to $\Hc$, with its Euclidean inner product and identity $I_\Hc$. Set
+\[
+ b_{ij}=e_i-e_j,\qquad \eta_{ij}=p_{ij}(1-p_{ij}),\qquad
+ L(M)=\sum_{\{i,j\}\in M}\eta_{ij}b_{ij}b_{ij}^{\mathsf T}.
+\]
+Without loss of generality relabel so the skills are increasing. Partition the labels into groups of equal skill. The canonical chamber $C$ consists of $z\in\Hc$ whose coordinates are weakly increasing inside each such group.
+
+Define $A_0$ as the average of $L(M)$ under uniform batch allocation and pure-rank consecutive pairing in the fixed label order (skill order followed by canonical tie order). On other strict chambers write $A_0(z)$ for the matrix obtained with the order determined by $z$ inside every tied group; it is a permutation conjugate of $A_0$. Values on the walls are assigned any rank tie-break.
+
+For $c>0$ define $A_c(z)$ by ordering distinct skill groups by skill, and within each group drawing independent Poisson bands of intensity $1/c$ in the scaled coordinate $z$, with uniform random order inside each band. Batch allocation and pairing are as above. Equivalently, inside a strict chamber each adjacent within-group gap $g$ has no-boundary probability $e^{-g/c}$, independently across consecutive gaps; each resulting run is permuted uniformly. This also defines the kernel at zero gaps, where the no-boundary probability is one.
+
+\begin{theorem}\label{main}
+For every fixed skill array and admissible batch design:
+\begin{enumerate}
+\item Uniformly in $\delta_K>0$, for each integer $j\ge1$ there is $C_j$ such that
+\[
+  \E_{\pi_{K,\delta_K}}|R-\theta|^{2j}\le C_j K^j
+\]
+for all sufficiently small $K$. All the following one-time limits hold also in the sense of convergence of every positive norm moment and mixed polynomial moment.
+
+\item If $c_K\to\infty$, then $Z_K(0)$ converges to $\mathcal N_\Hc(0,(2\beta)^{-1}I_\Hc)$. Along any subsequence on which the average matching matrix at the skill vector tends to $A$, the stationary processes converge in $J_1$ to the stationary OU process
+\[
+ dZ=-\beta A Z\,dt+A^{1/2}\,dW_\Hc.
+\]
+
+\item If $c_K\to c\in(0,\infty)$, stationary processes converge in $J_1$ to the unique stationary diffusion
+\[
+ dZ=-\beta A_c(Z) Z\,dt+A_c(Z)^{1/2}\,dW_\Hc.
+\]
+
+\item If $c_K\to0$, sort $Z_K$ within tied groups. The resulting stationary processes converge in $J_1$ to the unique stationary normally reflected OU process on $C$:
+\[
+ dY=-\beta A_0Y\,dt+A_0^{1/2}dW_\Hc
+        +\sum_{i\sim i+1}(e_{i+1}-e_i)\,dL_i .
+\]
+The sum runs over adjacent ranks in the same tied group, and $L_i$ is nondecreasing with increments supported on $Y_i=Y_{i+1}$. The unsorted stationary marginal converges to the law obtained by independent uniform permutations within the tied groups of this ranked limit.
+
+\item In either finite relative-width case the unsorted stationary limit is Gaussian if and only if $A_0$ is invariant under all permutations within tied skill groups; the Gaussian is precisely the one in part 2. For the source's admissible batch designs this matrix criterion is equivalent to the following explicit condition:
+\begin{quote}
+Every batch has size two, \emph{or} there is no $j$ with $2\le j\le N-2$ such that $\theta_j=\theta_{j+1}$.
+\end{quote}
+Thus when this condition holds, the Gaussian marginal convergence holds for arbitrary width sequences. When it fails, Gaussian convergence holds if and only if $c_K\to\infty$.
+\end{enumerate}
+\end{theorem}
+In particular for identical skills, every nontrivial batch design (one containing a batch of size at least four) has a Gaussian to non-Gaussian transition at band width of order $\sqrt K$. No limit with growing population size, or claim of a unique unsorted discontinuous SDE at $c=0$, is made.
+
+Earlier Elo stationary analysis includes \cite{CT,OZ}. Stationary small-step Gaussian approximations and nonsmooth stochastic approximation are well developed, including \cite{ZX,ZH,WW}. The new aspect here is the exact matching-induced state-dependent covariance across all width ratios, normal reflection in the narrow-band limit, and a necessary and sufficient condition for Gaussianity, rather than a new generic stochastic-approximation principle.
+
+\section{Uniform moment estimates}
+We use the arbitrary-label cut bound of \cite[Lemma 2.2(ii)]{N}: conditional on the ratings and virtual locations, the expected number of pairs crossing any fixed nontrivial set of labels of size $k$, over batch allocation, is at least $\min(k,N-k,q)/8\ge1/8$. This also holds for any deterministic overall order. For any $v\in\Hc$, the largest adjacent gap of its ordered coordinates is at least $|v|/[\sqrt N(N-1)]$. Each pair crossing that cut has a difference at least this gap. Since all $\eta_{ij}$ are bounded below by a positive constant, there exist fixed $\lambda,\Lambda>0$ such that for every rating vector $r$ and width
+\begin{equation}\label{elliptic}
+ \lambda I_\Hc\le A_K(r):=\E[L(M)\mid R=r]\le\Lambda I_\Hc .
+\end{equation}
+The same bounds hold for every $A_c(z)$ and every rank matrix. All constants in this paper may depend on the fixed population, skills, design and $\beta$, but not on the width.
+
+Write $e=R-\theta$, $r=|e|$, and $\E[\Delta e\mid e]=K F(e)$. By scalar logistic monotonicity and its positive derivative on compact intervals, for uniformly bounded $y$ and all $u$,
+\[
+ u[p(y+u)-p(y)]\ge a_0\min(u^2,|u|),
+ \quad a_0>0 .
+\]
+For $|u|\ge1$ this follows by comparison to $\pm1$. Consequently
+\begin{align*}
+ -e\cdot F(e)
+ &=\E_M\sum_{\{i,j\}\in M} (e_i-e_j)
+       [p(\theta_i-\theta_j+e_i-e_j)-p_{ij}]\\
+ &\ge a_1\min(r^2,r).
+\end{align*}
+The last step uses the arbitrary-label cut bound on the largest adjacent gap of the ordered errors, not on the ratings. Also $|F(e)|\le C r$ by global logistic Lipschitz continuity, and $|\Delta e|\le\sqrt N K$.
+
+There is $a_*>0$ with $\sup_{K\ {\rm small}}\E_{\pi_{K,\delta_K}}e^{2a_*r}<\infty$. Indeed, \cite[Lemma 3.1 and Theorem 3.2]{N} give a bound of two on the mean cosh of ratings at parameter $b_0/B$, where $B=N/q$ is fixed and $b_0$ can be any positive value not exceeding
+\[
+ \min(1/K,c_1/(2C_1)),\qquad
+ c_1=Ka/16,\quad C_1=K/(2{\rm e}\beta)+{\rm e}K^2/2,
+ \quad a=p(-2\tau).
+\]
+The displayed upper bound on allowable $b_0$ stays bounded below for small $K$. The claimed exponential estimate follows since $r\le\sqrt N\max_i|R_i|+|\theta|$.
+
+Fix $0<a'<a_*$, set $V_j(e)=r^{2j}e^{a'r}$ for $j\ge1$, and $V_0(e)=e^{a'r}$. Each $V_j$, $j\ge1$, is twice continuously differentiable including at zero. Its first-order expected increment is
+\[
+ K \nabla V_j(e)\cdot F(e)
+ =K e^{a'r}r^{2j-2}(2j+a'r)e\cdot F(e)
+ \le -d_jK V_j(e)
+\]
+for some $d_j>0$, using the previous lower bound separately on $r\le1$ and $r\ge1$. For $|\widetilde e-e|\le\sqrt N K$ the Hessian is bounded in norm by
+\[
+ C_j e^{a'r}\big(r^{2j-2}+r^{2j}+K^{2j-2}\big),\qquad K\le1 .
+\]
+This follows from the radial second derivative and radial first derivative divided by radius, with the convention at zero by continuity. Taylor's formula and stationarity then yield
+\[
+ d_jK\E V_j\le C_jK^2
+          \left(\E V_{j-1}+\E V_j+K^{2j-2}\E V_0\right).
+\]
+The expectations are finite by the exponential bound with margin above $a'$. Absorb the $K^2\E V_j$ term for small $K$. Induction gives $\E V_j=O(K^j)$ since $K^{2j-1}\le K^j$. This proves part 1, including tightness and uniform integrability of all fixed positive powers of $|Z_K(0)|$.
+
+\section{Diffusion approximation from stationarity}
+Put $\widehat A_K(z)=A_K(\theta+\sqrt K z)$. For the scaled one-step increment given $z$, its conditional mean $m_K(z)$ and centered covariance $V_K(z)$ satisfy
+\begin{align}
+ m_K(z)&=-\beta K\widehat A_K(z)z+O(K^{3/2}|z|^2),\label{drift}\\
+ V_K(z)&=K\widehat A_K(z)+O(K^2|z|^2).\label{variance}
+\end{align}
+Indeed, $p'(\theta_i-\theta_j)=\beta\eta_{ij}$ and $p''$ is bounded, giving \eqref{drift}. Conditional on a matching, independent centered outcomes have scaled covariance $K L(M)$, and the conditional mean of the update given the matching has norm $O(K|z|)$. The law of total covariance gives \eqref{variance} and the exact lower bound $V_K(z)\ge K\widehat A_K(z)$. The scaled jump bound is $\sqrt{NK}$, so $V_K(z)\le C K I_\Hc$. Also $|m_K(z)|\le C K|z|$. The common matrix in \eqref{drift} and \eqref{variance} is essential.
+
+\subsection*{Tightness and vanishing wall occupation}
+Decompose $Z_K(t)=Z_K(0)+D_K(t)+M_K(t)$ into cumulative conditional means and martingale increments over the first $\lfloor t/K\rfloor$ rounds. Let $Q_K(t)$ be the cumulative conditional covariance. For fixed $T$, the martingale maximal $L^2$ and $L^4$ bounds are uniform on $[0,T]$: the predictable bracket is bounded by $C(T+K)$ and each martingale jump by $C\sqrt K$. Discrete Gronwall using $|m_K|\le CK|z|$ and the initial moment bounds gives uniform second and fourth moments of $\sup_{t\le T}|Z_K(t)|$. Thus there is compact containment. Over stopping-time intervals of length at most $h$, the conditional bracket increment is at most $C(h+K)$, and the drift increment has norm at most $C(h+K)\sup_{t\le T+1}|Z_K(t)|$. Aldous' criterion yields tightness, and the vanishing maximum jumps yield continuous limits. The drift and bracket processes are tight as well (their increments are bounded by the same drift estimate and the deterministic bracket bound).
+
+Take a jointly convergent subsequence $(Z_K,D_K,M_K,Q_K)$. The limits are continuous and $Z=Z(0)+D+M$. Standard martingale-limit passage applies directly: for bounded continuous tests of past coordinates at deterministic times, the identities for the martingale and its coordinate products minus the bracket pass by weak convergence and uniform integrability; a monotone class extends to the full past. Thus $M$ is a continuous martingale with bracket $Q$. From \eqref{elliptic} and the exact bracket bounds,
+\[
+ \lambda I_\Hc\,dt\le dQ_t\le\Lambda' I_\Hc\,dt .
+\]
+In particular for any fixed nonzero $v\in\Hc$ and real $u$, the one-dimensional occupation formula for the semimartingale $v\cdot Z$ gives
+\begin{equation}\label{occ}
+ \int_0^T \1_{\{v\cdot Z_t=u\}}\,dt=0\quad\hbox{a.s.},
+\end{equation}
+because its bracket dominates $\lambda |v|^2dt$ and the occupation measure in bracket time is absolutely continuous in level. The limit spends zero ordinary time on every member of the finite family of rank walls. Its one-time law at every $t$ is the same subsequential limit of the stationary prelimit marginals.
+
+\subsection*{Matching kernel limits}
+If $c_K\to\infty$, couple the matching at $R=\theta+\sqrt K z$ and at $\theta$ with common Poisson bands, uniform locations in each band and batch allocation. If there is no boundary between $\theta_i$ and $R_i$ for every label, the matchings agree. The probability of failure is at most $\sum_i |z_i|/c_K$. Thus
+\[
+ \widehat A_K(z)-A_K(\theta)\longrightarrow0
+\]
+locally uniformly. Along further subsequences $A_K(\theta)\to A$, with $A$ constant uniformly positive definite by \eqref{elliptic}.
+
+If $c_K\to c\in(0,\infty)$, then $\delta_K\to0$. For bounded $z$, distinct skill groups are separated by gaps in rating space bounded below; the probability any such gap contains no Poisson boundary tends uniformly to zero. Gap counts inside each group are independent, since they involve disjoint intervals. The probability of no boundary between successive within-group scaled ranks whose gap is $g$ is exactly $e^{-g/c_K}$. Conditional on these runs, labels inside each band have independent uniform virtual order, with uniform random permutation law. So $\widehat A_K\to A_c$ locally uniformly. The continuity through ties also follows from common-band coupling: for any two $z,z'$, their matching probabilities differ by at most $\sum_i |z_i-z'_i|/c$. Thus $A_c$ is globally Lipschitz. If $c_K\to0$, the same argument gives $\widehat A_K(z_K)\to A_0(z)$ for any $z_K\to z$ off the within-tie-group walls: every strictly positive scaled gap then has a Poisson boundary with probability tending to one.
+
+Return to the subsequential process limits, using a Skorokhod representation with uniform convergence on compact time intervals because the limiting paths are continuous. By the kernel limits and \eqref{occ}, the matching matrices converge at almost every time. They are uniformly bounded, and the paths are compactly bounded on the represented intervals. Summing \eqref{drift}--\eqref{variance} and using dominated convergence identifies
+\[
+ D(t)=-\beta\int_0^t A_*(Z_s)Z_s\,ds,\qquad
+ Q(t)=\int_0^t A_*(Z_s)\,ds,
+\]
+where $A_*$ is the appropriate constant, positive-width or pure-rank matrix function. Taylor remainders in these sums are bounded by $C_T\sqrt K\sup|Z_K|^2$ and $C_TK\sup|Z_K|^2$, respectively, tending to zero in probability. The Brownian representation of $M$ follows by applying L\'evy's martingale characterization to $\int A_*^{-1/2}(Z_s)\,dM_s$. Thus every subsequential limit solves the SDE with drift $-\beta A_*z$ and diffusion covariance $A_*$, and has stationary one-time marginals.
+
+For the constant matrix $A$ the OU process has unique invariant centered Gaussian, with covariance $\Sigma$ determined by $\beta(A\Sigma+\Sigma A)=A$. Positive definiteness gives $\Sigma=I_\Hc/(2\beta)$ by diagonalization. Since every sequence has a further subsequence of matching matrices converging to some $A$, this proves the full one-time Gaussian limit and the stated process convergence along each $A$-convergent sequence.
+
+For $0<c<\infty$, the uniformly positive definite Lipschitz $A_c$ has a Lipschitz positive square root, and the drift is locally Lipschitz of linear growth. Hence the SDE has a unique nonexplosive strong solution. Standard locally uniformly elliptic diffusion theory (localization of the positive-density and strong Feller properties, e.g.\ \cite{SV}) gives strong Feller and topological irreducibility, and hence uniqueness of the invariant probability law. Existence follows already from a stationary subsequential limit; the quadratic Lyapunov drift is also bounded above by $-2\beta\lambda |z|^2+C$. Thus all subsequences lead to the same stationary diffusion. This proves parts 2 and 3.
+
+\section{The narrowest-band limit: normal reflection}
+Consider now $c=0$. Within each tied group sort the coordinates of a continuous limit $Z$, denoting the resulting vector by $Y=P(Z)Z$ for an ordering permutation $P(Z)$. Away from the walls,
+\[
+ A_0(Z)=P(Z)^{\mathsf T}A_0P(Z).
+\]
+The invariance of the skill weights $\eta_{ij}$ under within-group permutations is used here. Ties have zero ordinary-time occupation and their martingale brackets have zero measure, by \eqref{occ} and the bracket upper bound.
+
+For a tied group with consecutive indices $a,\ldots,b$ and $a\le j<b$, the sum $S_j$ of its lowest $j-a+1$ coordinates is a minimum over finitely many coordinate sums. The continuous semimartingale Tanaka formula gives
+\[
+ dS_j=\sum_{i\ \mathrm{selected}}dZ_i-dL_j
+\]
+for a minimizing subset, where $L_j$ is nondecreasing. To see this, recursively apply the formula for $\min(U,V)=(U+V-|U-V|)/2$; the finite variation penalties are nonnegative local-time increments with the active selectors. Their support is contained in ties of minimizing subsets. A minimizing subset is locally unique whenever $Y_j<Y_{j+1}$, so $L_j$ increases only at the boundary $Y_j=Y_{j+1}$. The minimizing selection on a tie is immaterial in the martingale and drift integrals because the tie set has zero time and bracket occupation. Put $L_{a-1}=L_b=0$ (empty and full sums have no penalty). Taking consecutive differences gives
+\[
+ dY_i=(P(Z)dZ)_i+dL_{i-1}-dL_i .
+\]
+The sorted martingale has bracket $A_0\,dt$, and the sorted drift is $-\beta A_0Y$. Therefore sorting yields exactly the normally reflected OU SDE of the theorem. The pushes $e_{i+1}-e_i$ are inward normals in $\Hc$ of the adjacent-rank chamber faces; at multiple ties their nonnegative combinations lie in the inward normal cone.
+
+For this closed convex polyhedral chamber with nonempty relative interior, the standard existence and strong uniqueness theorem for normal reflection in convex regions \cite{Tanaka} applies to the Lipschitz drift and constant diffusion matrix. In fact two solutions driven by the same Brownian motion satisfy
+\[
+ d|Y-Y'|^2\le-2\beta\lambda|Y-Y'|^2\,dt.
+\]
+For the reflection terms, when $Y_i=Y_{i+1}$ the inner product $(Y-Y')\cdot(e_{i+1}-e_i)=-(Y'_{i+1}-Y'_i)\le0$; similarly for $Y'$. The drift yields the displayed contraction by positive definiteness. Synchronous coupling thus proves uniqueness of an invariant probability law (even without moment assumptions, compare bounded-Lipschitz tests and use dominated convergence). Existence follows from the sorted stationary subsequential limits just constructed. Sorting is continuous, so the entire sorted sequence converges to this stationary reflected process.
+
+The prelimit stationary law is invariant under permutations inside each tied group: the transition rule is equivariant under them and the stationary law is unique. The unsorted marginal is consequently the groupwise uniform permutation of the sorted marginal, including at ties. This passes to the limit. The moment estimates give the claimed moment convergence. Part 4 is proved.
+
+\section{When can a stationary limit be Gaussian?}
+If $A_0$ is invariant under the permutations within tied groups, all matrices corresponding to pure orders, and hence their randomized averages, are identical. All finite relative-width limits then solve the same ordinary OU equation before sorting. The invariant unsorted marginal is the centered isotropic Gaussian of part 2.
+
+For the converse suppose there is a within-group permutation which does not commute with $A_0$. Since adjacent transpositions in each group generate these permutations, choose adjacent ranks $i,i+1$ in one group with swap $P$ such that
+\[
+ D=P A_0P^{\mathsf T}-A_0\ne0,\qquad
+ n=(e_{i+1}-e_i)/\sqrt2,\qquad W=\{z\in\Hc:n\cdot z=0\}.
+\]
+On $\Hc$, $P=I-2nn^{\mathsf T}$. Since $PDP=-D$ and $D$ is symmetric, $D$ has only mixed tangent-normal blocks. In particular $n^{\mathsf T}Dn=0$, $Dn\ne0$, and $Dn\in W$. Choose a point $v$ on the canonical chamber face $W$ with all other within-group adjacent gaps strict, and $v\cdot Dn\ne0$; such points form a nonempty relatively open part of a hyperplane and the linear functional is nonzero there.
+
+\subsection*{Only one Gaussian is possible}
+Suppose a finite relative-width limiting marginal is Gaussian. It cannot be degenerate: stationarity and \eqref{occ} exclude support in any proper affine hyperplane of $\Hc$. Let $m$ and $\Sigma>0$ denote its mean and covariance, and let $g$ be its density. Stationarity of the SDE identified in Section 3 gives for all smooth compactly supported $f$
+\begin{equation}\label{stationary}
+ \int_\Hc \left[-\beta(A_*(z)z)\cdot\nabla f
+  +\tfrac12\operatorname{tr}(A_*(z)D^2f)\right]g\,dz=0 .
+\end{equation}
+Inside the canonical strict chamber the generator coefficients are constant for $c=0$, analytic for $c>0$. In the latter case, along rays $z=Ru$ strictly inside this chamber all within-group adjacent gaps grow linearly, so $A_c(Ru)$ tends to $A_0$ exponentially fast, and its first two derivatives vanish exponentially; this follows directly from the finite product formula for the independent no-boundary events. The interior adjoint PDE from \eqref{stationary}, divided by $g$, has leading $R^2$ coefficient
+\[
+ \tfrac12 u^{\mathsf T}\Sigma^{-1}A_0\Sigma^{-1}u
+    -\beta u^{\mathsf T}A_0\Sigma^{-1}u=0
+\]
+for all $u$ in the open strict chamber. The quadratic form vanishes identically, hence $A_0=\beta(\Sigma A_0+A_0\Sigma)$. As $A_0>0$, we obtain $\Sigma=I_\Hc/(2\beta)$. With this covariance the leading linear coefficient in the same PDE is $-2\beta^2m^{\mathsf T}A_0u$, so $m=0$. Thus the only possible Gaussian density is
+\[
+ g(z)=C_\beta e^{-\beta |z|^2}.
+\]
+
+\subsection*{Zero relative width: tangential interface flux}
+Choose a smooth test $f$ supported near the chosen generic face point $v$, disjoint from all other rank walls. Integrate \eqref{stationary} by parts separately in the two adjacent chambers. For the proposed Gaussian, $\nabla g=-2\beta zg$ cancels the drift upon one integration by parts. The only remaining term is the interface flux
+\[
+ \frac12\int_W g\, n_{\rm out}^{\mathsf T}
+              (A_0-P A_0P^{\mathsf T})\nabla f\,dS
+ =\ \pm\,\beta\int_W f\,g\,z\cdot Dn\,dS,
+\]
+where $n_{\rm out}=\pm n$ and $Dn$ is tangent. The equality follows by tangential integration by parts; only the nonzero value matters, not the orientation sign. Take a nonnegative $f$ positive on a small part of the face where $z\cdot Dn$ has strict constant sign. The term is nonzero, contradicting \eqref{stationary}. This argument requires no assertion of uniqueness for the full unordered SDE.
+
+\subsection*{Positive finite relative width: smoothed flux}
+For $c>0$ the same Gaussian would require in the strict chamber
+\begin{equation}\label{smoothed}
+ 0=\operatorname{div}(g\,\operatorname{div}A_c)/g
+   =\operatorname{div}\operatorname{div} A_c
+      -2\beta z\cdot\operatorname{div} A_c .
+\end{equation}
+Indeed the interior adjoint is
+$\frac12\operatorname{div}\big(g\,\operatorname{div}A_c+
+A_c\nabla g+2\beta A_czg\big)$, and the last two terms cancel.
+
+Set $z_R=Rv+(s/\sqrt2)n$, with $s>0$ fixed. The target adjacent gap is exactly $s$, while all other within-group gaps grow linearly in $R$. In a neighborhood of these points the independent Poisson gap formula gives
+\[
+ A_c(z)=A_0+\tfrac12 e^{-\sqrt2 n\cdot z/c}D
+         +E_R(z),
+\]
+where $E_R$ and its first two derivatives are $O(e^{-\varepsilon R/c})$ for some $\varepsilon>0$. To justify this, all cases with any other no-boundary event have exponentially small probability, also after taking up to two derivatives of the finite products of the exponential gap factors. In the remaining cases the chosen pair is either separated (matrix $A_0$) or in one common band, in which its two orders are equally likely, giving average $(A_0+P A_0P^{\mathsf T})/2$.
+
+Consequently the leading double divergence vanishes because $n^{\mathsf T}Dn=0$, whereas
+\[
+ z_R\cdot\operatorname{div} A_c(z_R)
+   =-\frac{\sqrt2}{2c}e^{-s/c}R\,v\cdot Dn+o(1).
+\]
+This contradicts \eqref{smoothed}. It follows that the finite relative-width limit is non-Gaussian whenever the matrix criterion fails.
+
+For arbitrary width sequences one may always extract subsequences along which $c_K$ converges in $[0,\infty]$. The previous alternatives show that the Gaussian limit holds along the full sequence when the matrix criterion holds, or when $c_K\to\infty$. Otherwise there is a subsequence with finite ratio limit and non-Gaussian law, so full Gaussian convergence is impossible.
+
+\section{Explicit reduction of the matrix criterion}
+Let $w(i,j)$ be the probability of ranks $i,j$ playing each other under the pure-rank rule with uniform batch allocation. Every batch of size $h$ is marginally a uniform $h$-subset. Ranks $1,j$ are paired in that batch precisely when they are both selected with no intervening rank selected; the analogous statement holds for ranks $N,j$. Thus
+\[
+ w(1,j)=\sum_h\frac{\binom{N-j}{h-2}}{\binom Nh},\qquad
+ w(N,j)=\sum_h\frac{\binom{j-1}{h-2}}{\binom Nh},
+\]
+where sums are over batches with multiplicity and out-of-range binomials are zero. If some batch has size $h\ge4$, Pascal's identity shows for $2\le j\le N-2$ that
+\begin{align*}
+ w(1,j)-w(1,j+1)&\ge
+    \frac{\binom{N-j-1}{h-3}}{\binom Nh}>0
+                    &&\text{when }j\le N-h+2,\\
+ w(N,j+1)-w(N,j)&\ge
+    \frac{\binom{j-1}{h-3}}{\binom Nh}>0
+                    &&\text{when }j\ge h-2.
+\end{align*}
+All other batch contributions are nonnegative. We can choose a batch $h\ge4$ with $2h\le N+5$: if there is a size-two batch then the nearly equal even sizes imply a size-four batch and $N\ge6$; otherwise the smallest batch is at most $N/q\le N/2$. For this choice of $h$, the two conditions cover all interior adjacent ranks $j$. Therefore every interior adjacent swap changes the pairing matrix.
+
+In contrast, the first two ranks are interchangeable. Swap their labels in the random allocation: if in the same batch, they are its first pair; if in distinct batches, each occupies its new batch's lowest rank. In either case the matching is conjugated by the swap. Since the allocation is uniform, the pairing law is invariant. The same reasoning applies to the final two ranks. If all batches have size two, every permutation is a symmetry.
+
+The weighted matrix $A_0$ has off-diagonal entries $-\eta_{ij}w(i,j)$, and diagonal entries given by zero row sums. A swap inside an equal-skill group preserves the strictly positive array $\eta_{ij}$; therefore it commutes with $A_0$ precisely when it preserves $w(i,j)$. The two matrices are considered on $\Hc$, but equality there is equivalent to equality on $\mathbb R^N$ because both annihilate the all-ones vector. This proves the explicit criterion of part 5. In particular an equal-skill triple at either end already contains an interior tie, and distinct skills pose no finite-width obstruction.
+
+\section*{Scope and provenance}
+This is a fixed-population stationary small-gain theorem for the exact matching scheme and logistic update of Nozawa. It uses his cut and invariant-law theorems and classical martingale convergence, stochastic approximation, and reflected SDE theory. The generic constant-matrix OU fluctuation principle is not claimed as new. The source's concluding questions about population-uniform rating gaps, skill information, and large-batch dispersion concern different limits and remain outside this result. The width ratio limits here describe mathematical law convergence, not an empirical claim about real players. This manuscript was developed with substantial AI assistance in exploration, proofs, drafting, and independent checking. It is an independent research note, not peer-reviewed.
+
+\begin{thebibliography}{99}
+\bibitem{N} W. Nozawa, Variance scaling of Elo ratings under rating-based matching, arXiv:2612.36369v1, Dec.\ 22, 2026.
+\bibitem{CT} R. Cortez and H. Tossounian, Convergence and stationary distribution of Elo rating systems, Ann.\ Appl.\ Probab.\ \textbf{36} (2026), 3395--3418.
+\bibitem{OZ} S. Olesker-Taylor and L. Zanetti, An analysis of Elo rating systems via Markov chains, Adv.\ Neural Inf.\ Process.\ Syst.\ \textbf{37} (2024), arXiv:2406.05869.
+\bibitem{ZX} Y. Zhang and Q. Xie, Steady-state convergence of stochastic approximation, arXiv:2609.14922, 2026.
+\bibitem{ZH} Y. Zhang, D. Huo, Y. Chen and Q. Xie, Prelimit coupling and steady-state convergence of constant-stepsize nonsmooth contractive SA, arXiv:2404.06023v3, 2026.
+\bibitem{WW} Z. Wang, Y. Wang, I. Narang, F. Wang, Y. Wang and S. T. Maguluri, Constant-stepsize stochastic approximation: finite-time convergence, Gaussian approximation, and tail bounds, arXiv:2602.13960v2, 2026.
+\bibitem{SV} D. W. Stroock and S. R. S. Varadhan, \emph{Multidimensional Diffusion Processes}, Springer, 1979.
+\bibitem{Tanaka} H. Tanaka, Stochastic differential equations with reflecting boundary condition in convex regions, Hiroshima Math.\ J.\ \textbf{9} (1979), 163--177.
+\end{thebibliography}
+\end{document}
