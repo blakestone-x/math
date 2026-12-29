@@ -676,6 +676,12 @@
 
 
 
+**[Three-almost Fisher families: an asymptotically sharp bound from zero forcing](Combinatorics/Das-Sudakov-Vieira-ThreeAlmostFisher-AsymptoticallySharp-Coefficient-20261229/README.md)** · Resolves the leading coefficient question of Das–Sudakov–Vieira (2016, §6) for 3-almost Fisher families: uniform upper bound 2n+2 and matching coefficient 2 for all sufficiently large n asymptotically, using corrected subcubic zero-forcing classification and binary cube geometry. Earlier Hadamard construction extended to all n by padding. Dual cold audits; exact eventual 2n−2 conjectural bound remains open, not claimed. Prior zero-forcing, incidence rank, Hadamard constructions and Lovász partitioning credited. Priority provisional. [PDF](Combinatorics/Das-Sudakov-Vieira-ThreeAlmostFisher-AsymptoticallySharp-Coefficient-20261229/manuscript.pdf).
+
+**[Universal analyticity and quasianalytic completeness criteria for spectral measures](Analysis/DongLuYanYang-SpectralMeasures-SharpUniversalAnalyticity-CarlemanLocalGlobal-20261229/README.md)** · Extends the compact-support spectrality tests of Dong–Lu–Yan–Yang to precise exponential-moment and strictly broader Carleman conditions. Sharp universal analyticity criterion for the orthogonal-set spectral functional, positive-measure local-to-global quasianalyticity and exact first failed homogeneous Taylor degree. Classical analytic characteristic function (Lukacs–Szász), de Jeu/Nussbaum Carleman density and Denjoy–Carleman all credited. Dual hard audits; not a named source conjecture or new moment theory. Priority provisional. [PDF](Analysis/DongLuYanYang-SpectralMeasures-SharpUniversalAnalyticity-CarlemanLocalGlobal-20261229/manuscript.pdf).
+
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 ## December 28 — Monotone-circuit equivalence, heterogeneous random geometry and temporal trees
