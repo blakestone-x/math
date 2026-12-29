@@ -30,3 +30,6 @@ Related: [noiseless commuting quadrature entropy and rank test](../Lian-Multimod
 
 [Optics-reader guide and known noisy-homodyne one-bit normalization check](Optics-Worked-Example.md) (known formulas and numerical interpretation, not device validation or new theorem).
 
+
+
+**Lean-checked finite algebraic core.** [Reproducible formal proof](lean/README.md) of literal finite stationary combined-drift inequality from the complex physical covariance, symplectic stationarity and PSD penalty, with 28 declarations/56 reports and two fresh pinned replays. The exact corrected manuscript Section 5 is byte-identical to the previously audited Section 5. The stochastic entropy derivation, Gaussian infimum, convex roof and capacity are not formally verified.
