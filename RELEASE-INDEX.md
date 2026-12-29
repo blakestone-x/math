@@ -453,6 +453,9 @@
 **[Sharp extremal stable diameter of uniform hypergraph recolourings](Graph-Theory/Cames-Van-Batenburg-Hypergraph-Sharp-Extremal-Stable-Diameter-20261229/README.md)** · All hypergraphs have pair distance at most d+⌊d/2⌋ at k≥2n; the universal stable diameter n+⌊n/2⌋ is attained for every r≥2 and n≥4(r−1) by the mixed-part r-uniform construction. Ordinary graph case classical; He WRS-P002691-v1 exact weighted deletion/cutoff and complete-uniform formulas explicitly credited. New extremal theorem only; prior general Q18 solution not re-claimed. Two independent cold audits and director review.
 
 
+**[Lim unitriangular supercharacters: two complete conjectures, all characteristics](Algebra/Lim-Unitriangular-Supercharacters-All-Characteristic-Two-Conjectures-20261229/README.md)** · Full Conjecture 2.16 minimum-degree bound, all-characteristic constituent-count bound after Theorem 1.7, and full Conjecture 1.3 small-degree character count (n−2e−1)q^(n+e−2)+O_n(q^(n+e−3)). New opposite-echelon pivot obstruction in an inducing algebra subgroup, avoids characteristic-dependent individual orbit correspondence; Halasi monomiality, Marberg orbit counting and Lim triangular rank credited. Two independent hard cold checks per statement, director review. Aggregate growth prior Nilradical Dec15 and global fixed-n conjecture distinct; priority provisional.
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 ## December 28 — Monotone-circuit equivalence, heterogeneous random geometry and temporal trees

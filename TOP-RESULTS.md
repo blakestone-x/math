@@ -1,6 +1,9 @@
 # One hundred and seventy-six research programs worth reading first
 
 
+**[Two complete unitriangular supercharacter conjectures in every finite characteristic](Algebra/Lim-Unitriangular-Supercharacters-All-Characteristic-Two-Conjectures-20261229/README.md)** · Minimum-degree bound (Conj2.16), small-degree exact leading asymptotic (Conj1.3), plus all-characteristic constituent bound. A single triangular commutator-pivot mechanism removes prior reliance on large characteristic; [five-page proof](Algebra/Lim-Unitriangular-Supercharacters-All-Characteristic-Two-Conjectures-20261229/manuscript.pdf), dual hard audits each. Earlier Halasi/Marberg credited, Nilradical aggregate growth distinct. No assertion of complete fixed-n total class-count formula.
+
+
 **[Multimode entropic uncertainty: sharp Gaussian optimization and finite-bound criterion](Mathematical-Physics/Lian-Multimode-Quadratures-Sharp-Gaussian-Entropy-and-Rank-Criterion-20261229/README.md)** · Exact pure Gaussian covariance optimization for arbitrary positive-weight commuting quadrature blocks across any number of bosonic modes, plus complete finite-vs−∞ isotropic rank test. [Seven-page proof](Mathematical-Physics/Lian-Multimode-Quadratures-Sharp-Gaussian-Entropy-and-Rank-Criterion-20261229/manuscript.pdf); both theorems independently internally audited, finite oscillator energy only. Prior single-mode and two-block results explicitly distinguished.
 
 
