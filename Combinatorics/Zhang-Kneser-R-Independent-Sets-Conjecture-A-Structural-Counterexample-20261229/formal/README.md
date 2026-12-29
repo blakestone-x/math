@@ -1,0 +1,5 @@
+# Kernel-checked finite complement trade
+
+Lean 4.30.0-rc1 (commit 714601baf118066cbf3f282361339c6d06665b2a), Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2 and the pinned dependencies in build.sh. `LEAN_DEPS=/absolute/path/to/packages LEAN_BIN=/absolute/path/to/lean ./build.sh` compiles the module then independently imports the resulting object. The full module and importer each reported 23 declarations, using only standard Lean axioms (propext, Classical.choice, Quot.sound); both exited zero, no admissions. 
+
+Formal scope: literal six-block complement XOR, swap and degree counts, intersection of accepted traces; five-block analog; product trace tuple membership iff admissible, disjoint deficit partition, exact 350000 omitted tuples. The global relabeling and global degree-counting argument remain prose, and the exhaustive 17115 canonical parameter check remains independently reproduced Python/JavaScript computation. This is not an end-to-end formalization of every claim in the paper.

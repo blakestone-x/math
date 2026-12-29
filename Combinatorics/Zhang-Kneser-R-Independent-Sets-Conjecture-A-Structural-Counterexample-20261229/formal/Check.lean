@@ -1,0 +1,24 @@
+import Full
+#print axioms ZhangTrade.orig_card
+#print axioms ZhangTrade.modified_card
+#print axioms ZhangTrade.orig_degrees
+#print axioms ZhangTrade.modified_degrees
+#print axioms ZhangTrade.triple_complement_exact
+#print axioms ZhangTrade.accepted_intersecting
+#print axioms ZhangTrade.modified_middle
+#print axioms ZhangTrade.omitted_profile
+#print axioms ZhangTrade.omitted_top_exact
+#print axioms ZhangTrade.omitted_degree_two
+#print axioms ZhangTrade.five_profile
+#print axioms ZhangTrade.five_top_deg
+#print axioms ZhangTrade.five_low_deg
+#print axioms ZhangTrade.five_accepted_intersecting
+#print axioms ZhangTrade.omitted_card_le
+#print axioms ZhangTrade.admissible_deficits
+#print axioms ZhangTrade.fiveCounts
+#print axioms ZhangTrade.sixCounts
+#print axioms ZhangTrade.deficits_card
+#print axioms ZhangTrade.mem_deficitClass
+#print axioms ZhangTrade.mem_omittedTuples
+#print axioms ZhangTrade.disjoint_classes
+#print axioms ZhangTrade.omittedTuples_card
