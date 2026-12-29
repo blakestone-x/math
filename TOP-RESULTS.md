@@ -5,6 +5,13 @@
 - **[Bayesian mixed-Poisson finite atomic ruin phase law](Probability/Tomita-Shimizu-Bayesian-Mixed-Poisson-Finite-Atomic-Ruin-20261229/README.md):** exact tilted multistable basins, exclusion of critical boundary and uniform all-deadline Gaussian mixture; source beyond-Gamma finite subclass, classical ultimate/Cramér law prior. [Posterior geometry actual Lean verification](Probability/Tomita-Shimizu-Bayesian-Mixed-Poisson-Finite-Atomic-Ruin-20261229/Lean/TiltedBirth/README.md), stochastic theorem prose.
 
 
+### New proof candidates for outside review (29 December, 06:18 CST)
+
+- **[Generalized-gamma Bayesian ruin clock phase diagram](Probability/Tomita-Shimizu-Bayesian-Mixed-Poisson-Finite-Atomic-Ruin-20261229/Generalized-Gamma-Clock-Phase/README.md):** sharp critical r=m/(m−1), deterministic log transition and AC random coefficient below critical; all r>0, [Lean scalar coefficient core](Probability/Tomita-Shimizu-Bayesian-Mixed-Poisson-Finite-Atomic-Ruin-20261229/Generalized-Gamma-Clock-Phase/Lean/GammaClock/README.md). Gamma and classical ruin theory prior.
+- **[Sharp rank factor in embracing exchange](Discrete-Mathematics/Berczi-Knauer-Montejano-Nador-Embracing-Exchange-Sharp-Rank-Factor-20261229/README.md):** exact residual negative answer, polyhedron distance1 and matroid distance r for simple 3-connected realizable; source original conjectures already resolved.
+- **[Arbitrary-set entropy reversible/nonreversible dichotomy](Probability/Gretsky-Arbitrary-Target-Sets-Sharp-Reversible-Entropy-20261229/README.md):** finite cycle and elliptic circle counterexamples plus sharp factor2 and nonlinear endpoint bound for reversible semigroups. Source/Kelvin singleton work prior.
+
+
 ### New proof candidates for outside review (29 December, 06:08 CST)
 
 - **[Inverse-clock skew Brownian asymptotics and fractional flux](Probability/Mliki-Skew-Brownian-Inverse-Clock-Asymptotics-Exit-Flux-20261229/README.md):** both source §6 questions addressed in stated recurrent RV and inverse-stable settings; exact weighted rate and intrinsic compatible exit-flux uniqueness. Classical transfers credited.

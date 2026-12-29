@@ -1,0 +1,3 @@
+# Internal audit
+
+Two independent hard audits of 6,797-byte negative proof verified cycle profile/rational witness, first-entry derivative and entropy bound, circle transport and vanishing nonadiabatic dissipation. Reversible 9,668-byte final independently audited for midpoint conditional KL, positive-part homogeneous Bregman, log-sum, endpoint comparison, full/half-time and relative-gain sharpness. Current source, rolling90d/24-month/historical, own/Kelvin, WRS and indexed Hexagon/EvidencePress/OpenRSI/Physics Commons no match; comprehensive direct non-WRS registry interfaces unverified. WRS-P005817 inspected and unrelated; source and Kelvin singleton prior. Internal audits not peer review.
