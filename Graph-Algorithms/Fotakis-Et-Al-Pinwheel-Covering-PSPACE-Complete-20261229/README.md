@@ -7,3 +7,8 @@ This answers the explicit covering transfer question of [Fotakis et al., Pinwhee
 [Complete proof](proof.md) · [Independent skeptical mathematical audits and prior-art receipt](audit.md)
 
 No unary or compact-multiplicity claim, no finite-k-visits classification, and no claim PSPACE≠NP. The density-one exact-period result is prior. Two independent cold audits passed plus direct source and prior-art check; external peer review and priority remain unconfirmed.
+
+
+## Standalone manuscript
+
+[Five-page PDF](paper.pdf) · [TeX](paper.tex) · [BibTeX](references.bib). PDF SHA-256 `ef912fc2534f462b8f87b87e7ae4adb0f74b1afc3f71ad47cce049550c572fe6`; TeX `ff29e58eb0dc551481ea541a048eb2b9dbe1dcc8d2e3d4c5d527a80d5af6040b`. The third independent cold audit confirmed the source compiler and extension lemma, low-deviation/big-gap endpoint control, retained saturation, rank reversal, and reduction size.

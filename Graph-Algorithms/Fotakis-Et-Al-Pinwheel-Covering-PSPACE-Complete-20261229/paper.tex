@@ -1,0 +1,179 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PSPACE}{\mathsf{PSPACE}}
+\newcommand{\NP}{\mathsf{NP}}
+\title{Pinwheel Covering is PSPACE-complete}
+\author{Blake Stone Research Repository\\\small Substantially AI-assisted research; external review pending}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Pinwheel Covering asks whether an infinite schedule can fill every time slot using a finite list of jobs, each having a prescribed minimum gap between consecutive executions. The complexity of this dual of Pinwheel Scheduling remains open in recent work on finite covering and in the November 2026 PSPACE-completeness result for maximum-gap Pinwheel Scheduling. We prove PSPACE-completeness for explicit lists of binary-encoded minimum gaps, even when the density is strictly above one and arbitrarily close to one. We reduce from the saturated Daily Scheduling problem of Fotakis et al. The dyadic clock construction is adapted to minimum gaps. The key extra step is a simultaneous control on window deviations and on the lengths of the gaps containing both endpoints, allowing the recovery of exact daily phases despite arbitrarily long individual gaps. A reversed rank-monotonicity argument then recovers the required daily ascent constraints.
+\end{abstract}
+
+\section{Introduction and main theorem}
+The pinwheel problem was introduced by Holte, Mok, Rosier, Tulchinsky and Varvel in 1989 \cite{Holte}. In its usual maximum-gap form, every job must occur at least once in every window of its prescribed length. Its explicit binary-input complexity was settled by Fotakis et al. in November 2026 \cite{FMP}. They introduce an intermediate saturated Daily Scheduling problem and prove that it reduces to maximum-gap Pinwheel Scheduling. In their discussion of covering (Section 1.3), they leave the analogue of their spacing and rounding argument open. Kanellopoulos \cite{K} likewise identifies the complexity of perpetual covering as open in the recent study of its finite version (version 5 of December 3, 2026).
+
+We consider the opposite condition. An instance of \emph{Pinwheel Covering} consists of an explicit list of positive integers $d_1,\ldots,d_N$. A feasible schedule is an infinite word on $[N]$, filling every slot, such that any two consecutive occurrences of job $j$ are separated by at least $d_j$ slots. Equivalently, any $d_j$ consecutive slots contain at most one occurrence of job $j$. Jobs need not all occur. The density is $\rho=\sum_j 1/d_j$.
+
+\begin{theorem}\label{main}
+Pinwheel Covering with an explicit list of binary-encoded minimum gaps is $\PSPACE$-complete under polynomial-time many-one reductions. For each fixed rational $\varepsilon>0$, the restriction to inputs satisfying
+\[
+ 1<\rho<1+\varepsilon
+\]
+is also $\PSPACE$-complete.
+\end{theorem}
+
+We do not claim PSPACE-hardness with unary-encoded gaps, membership for compact representations with binary multiplicities, or a new result about finite covering. The distinction between periodic maximum-gap scheduling and minimum-gap covering is essential.
+
+\section{The source problem and the reduction}
+\paragraph{Membership.}
+Store for each job its remaining cooldown, with values between zero and its prescribed gap. A transition executes one available job, updates the cooldowns, and fills exactly one slot. The state graph has at most $\prod_j(d_j+1)$ states, representable using polynomially many bits. Starting with all jobs available, an infinite schedule exists exactly when a directed cycle is reachable. Guessing a path and a cycle of length at most the number of states uses polynomial space; $\mathsf{NPSPACE}=\PSPACE$. A feasible instance consequently has a periodic, two-sided feasible schedule (by repeating a reachable cycle).
+
+\paragraph{Daily Scheduling.}
+Use exactly Definition 2.3 of Fotakis et al. \cite{FMP}. The instance has integer width $w\ge1$, and an explicit list of $n$ jobs with integer day periods $b_i\ge1$ and ascent bounds $\delta_i\ge0$. A feasible schedule chooses a phase modulo $b_i$ for each job and one hour $y_i(t)\in[w]$ on each due day $t$. Due jobs have distinct hours, and
+\[
+  y_i(t+b_i)-y_i(t)\le\delta_i .
+\]
+The instance is saturated if $\sum_i 1/b_i=w$. Saturation implies $w\le n$. Theorems 3.1 and 4.1 of \cite{FMP}, combined, reduce Periodic 3-SAT \cite{Orlin} to saturated Daily Scheduling with an explicit list of jobs and polynomial-bit periods. The constructed instance contains a positive ascent bound (the timer job, as used in their proof of Theorem 1.3).
+
+We use their Lemma 2.5(a): with $L=\operatorname{lcm}_i b_i$ and $b_* = \max_i b_i$, a schedule with fixed phases satisfying the constraints on more than $b_*+Lw^n$ consecutive days extends to a periodic feasible schedule. Indeed, after $b_*$ days all jobs have been due; the state comprises the day residue modulo $L$ and the most recent hours of all jobs. Two of the at most $Lw^n$ states must repeat, and the intervening days repeat with all phase and ascent constraints. In a saturated feasible schedule every hour is occupied, because the periodic due count is at most $w$ on every day and has mean $w$.
+
+\paragraph{Parameters.}
+Let $\Delta=\max_i\delta_i$, and define
+\[
+ \Omega=Lw^n+10L+20,\qquad A=2\Delta(nb_*+w),\qquad E=4\Omega(A+1).
+\]
+Choose an integer $k\ge1$ such that $T=w2^k$ obeys
+\begin{equation}\label{size}
+ T>2\Delta,\quad T>2n\Delta b_*,\quad T>16(A+1),\quad T>n(2E+3).
+\end{equation}
+We may require additionally $2n\Delta/T^2<\varepsilon$. Take the least $k$ satisfying these inequalities.
+
+Output one \emph{payload} job for each Daily Scheduling job, with minimum gap
+\[
+ d_i=Tb_i-\delta_i ,
+\]
+and $w$ distinct \emph{clock} jobs of each level $h=1,\ldots,k$ with gap $2^h w$. All minimum gaps are positive. The clock density is $1-w/T$. The total density is $1+D$, where
+\begin{equation}\label{slack}
+ D=\sum_i\left(\frac1{Tb_i-\delta_i}-\frac1{Tb_i}\right)
+ =\sum_i\frac{\delta_i}{Tb_i(Tb_i-\delta_i)}
+ \le\frac{2n\Delta}{T^2}.
+\end{equation}
+Here $Tb_i-\delta_i\ge Tb_i/2$. If some $\delta_i>0$, then $D>0$.
+
+The binary lengths of $L,w^n,\Omega,A,E,T$ are polynomial in the source input length (in particular $\log L\le\sum_i\log b_i$). Thus $k$ and the $wk$ clock jobs are polynomially bounded, and all output gaps have polynomial bit length. The reduction can be computed in polynomial time, including the density restriction for fixed rational $\varepsilon$.
+
+\section{Completeness}
+Assume a feasible Daily Scheduling instance. Reflect its hours: a visit at hour $y$ becomes a visit at hour $w+1-y$. Reflected hours $u$ obey $u_i(t+b_i)-u_i(t)\ge-\delta_i$.
+
+Use the canonical dyadic clock placement of \cite[Lemma 5.2]{FMP}: partition the integer time axis into blocks of $w$ slots, indexed by $z\in\mathbb Z$. Each level $h$ occupies the blocks satisfying
+\[
+ z\equiv2^{h-1}\pmod{2^h},
+\]
+with its $w$ jobs always placed in the same order. Their gaps are exactly $2^h w$. The remaining blocks satisfy $z\equiv0\pmod{2^k}$, one every $T$ slots. In those blocks, place the reflected Daily Scheduling solution, with all $w$ hours filled. A payload gap is
+\[
+ Tb_i+u_i(t+b_i)-u_i(t)\ge Tb_i-\delta_i=d_i .
+\]
+Every slot is filled and every minimum gap is respected.
+
+\section{Soundness}
+Assume the output admits a feasible periodic schedule, of period $\Pi$, indexed by $\mathbb Z$. We extract a feasible Daily Scheduling solution. The argument adapts the maximum-gap decoding of \cite[Section 5.2]{FMP}, with a separate endpoint-control lemma and reversed spacing inequalities.
+
+\begin{lemma}[Clock count]\label{clocks}
+Every $T$ consecutive slots contain at least $w$ payload occurrences. If $\cdots<x_{-1}<x_0<x_1<\cdots$ lists all payload slots, then
+\[
+ x_{j+w}-x_j\le T\qquad(j\in\mathbb Z).
+\]
+\end{lemma}
+\begin{proof}
+A level-$h$ clock job occurs at most $T/(2^h w)$ times in any such interval: a sequence of $r$ occurrences spans at least $(r-1)2^h w$ slots, and its first and last positions differ by at most $T-1$. Sum over the $w$ jobs at each level to bound total clocks by $T-w$. Every slot is occupied, hence at least $w$ are payload slots. Applying this to the window starting at $x_j+1$ proves the spacing inequality.
+\end{proof}
+
+Write $f_i$ for the number of occurrences of payload job $i$ in one period, divided by $\Pi$. We have $f_i\le 1/d_i$ (also if absent), and Lemma~\ref{clocks} gives $\sum_i f_i\ge w/T$ by averaging. Therefore
+\begin{equation}\label{freq}
+ \sum_i(1/d_i-f_i)\le D\le2n\Delta/T^2,
+ \qquad
+ \sum_i f_i\le2w/T .
+\end{equation}
+Every payload job occurs: $f_i\ge1/(Tb_*)-D>0$ by \eqref{size}. Thus its consecutive forward gaps are all defined, and sum to $\Pi$ over one period.
+
+\begin{lemma}[A good long window]\label{window}
+There is a window $[s,s+\Omega T-1]$ such that (i) the sum of $|g-Tb_i|$ over all payload occurrences in the window, where $g$ denotes the forward gap, is at most $E$; (ii) for every payload job $i$, its first and last occurrences in the window are within $2Tb_i$ slots of the respective endpoints.
+\end{lemma}
+\begin{proof}
+Since $g\ge d_i=Tb_i-\delta_i$, we have $|g-Tb_i|\le g-d_i+\delta_i$. Let $J$ be the sum of these absolute deviations over the occurrences in one period divided by $\Pi$. Summing the inequality, then applying \eqref{freq}, yields
+\begin{align*}
+ J&\le\sum_i(1-f_id_i+\delta_i f_i)\\
+  &\le Tb_*\sum_i(1/d_i-f_i)+\Delta\sum_i f_i
+  \le A/T .
+\end{align*}
+Choose the window start uniformly modulo $\Pi$. The expected sum of deviations attached to occurrences in it is $\Omega TJ\le\Omega A$, even if the window is longer than a period. By Markov's inequality, failure of (i) has probability at most $\Omega A/E<1/4$.
+
+For each job, its half-open intervals $[v,v+g)$ between occurrences partition the time axis. Declare an interval long if $g>2Tb_i$. Its length then satisfies $g\le2|g-Tb_i|$. Summing their lengths over a period shows that the union, over all jobs, of all long-gap slots has fraction at most $2J\le2A/T$. (The fraction is computed periodically.) Both endpoint slots of the random window are individually uniform modulo $\Pi$. The probability that either belongs to this union is at most $4A/T<1/4$. Hence there is a single window satisfying (i) and with neither endpoint in a long gap of any job. The next or previous occurrence at each endpoint is consequently within $2Tb_i$ slots, as required in (ii).
+\end{proof}
+
+Condition (ii) is indispensable in the minimum-gap setting: a long gap might otherwise span the window without contributing any occurrence inside it. This issue does not arise in the maximum-gap source proof.
+
+\begin{lemma}[Exact days]\label{days}
+There are more than $b_*+Lw^n$ consecutive days of length $T$ in the good window such that each payload job occurs exactly once on its due days of one fixed phase modulo $b_i$, never on other days, and every day has exactly $w$ payload occurrences.
+\end{lemma}
+\begin{proof}
+For each job $i$, list its visits in the window as $v_0<v_1<\cdots$. By Lemma~\ref{window}(i),
+\[
+ v_j=v_0+jTb_i+e_j,\qquad |e_j|\le E .
+\]
+The residues modulo $T$ of all these visits lie in a cyclic interval of radius $E$ around $v_0\bmod T$. The union of the $n$ intervals contains at most $n(2E+1)<T$ residues. Choose a cut residue $\gamma$ outside it and define day $t$ to be the integer interval $[\gamma+tT,\gamma+(t+1)T-1]$.
+
+For each job all $v_0+e$ with $|e|\le E$ lie in the same day as $v_0$, since this interval avoids the cut. Hence successive visits within the window lie exactly $b_i$ days apart. The window intersects at least $\Omega$ days; discard the first and last intersected days and $2L+3$ further complete days at each end. At least $\Omega-2-2(2L+3)=Lw^n+6L+12$ consecutive days remain.
+
+By Lemma~\ref{window}(ii), every job has a first and last occurrence within $2Tb_i\le2TL$ slots of the window endpoints. Therefore the retained days lie strictly between those two occurrence days for every job. There are no missing phase visits on the retained interval: the list includes all visits in the window, and its day indices advance in exact increments $b_i$.
+
+Let $N(t)$ count all due jobs according to these phases. It is $L$-periodic, with mean $\sum_i1/b_i=w$. Lemma~\ref{clocks} ensures $N(t)\ge w$ on each retained complete day. As they contain a full period, $N(t)=w$ everywhere. The retained days have the claimed properties and length.
+\end{proof}
+
+\begin{lemma}[Reverse rank monotonicity]\label{rank}
+The retained days give a valid Daily Scheduling solution on the retained interval after reflecting their payload ranks.
+\end{lemma}
+\begin{proof}
+Rank the $w$ payload occurrences in each retained day in increasing order; let $\eta_{t,y}\in[0,T-1]$ be the integral offset of rank $y$. The occurrence at rank $y$ on day $t+1$ is the $w$-th payload occurrence after rank $y$ on day $t$. Lemma~\ref{clocks} implies
+\[
+ T+\eta_{t+1,y}-\eta_{t,y}\le T,
+ \qquad\text{so}\quad\eta_{t+1,y}\le\eta_{t,y}.
+\]
+For visits of job $i$ on days $t$ and $t+b_i$, suppose its rank decreases from $y$ to $y-a$ with $a\ge0$. Distinct integral offsets within a day and this monotonicity give
+\begin{align*}
+ g&=Tb_i+\eta_{t+b_i,y-a}-\eta_{t,y}\\
+ &\le Tb_i+\eta_{t,y-a}-\eta_{t,y}
+ \le Tb_i-a.
+\end{align*}
+Since $g\ge Tb_i-\delta_i$, we get $a\le\delta_i$. Thus rank descents are bounded by $\delta_i$, and reflecting rank $y$ to hour $w+1-y$ yields the required ascent bound. Distinctness of hours and the exact phase visits follow from Lemma~\ref{days}.
+\end{proof}
+
+By Lemmas~\ref{days} and \ref{rank}, the source instance is feasible on more than $b_*+Lw^n$ consecutive days. The source finite-window lemma gives a feasible periodic Daily Scheduling solution. This completes soundness.
+
+\section{Consequences and scope}
+Completeness and soundness prove a polynomial many-one reduction from saturated Daily Scheduling to Pinwheel Covering. The source hardness reduction from Periodic 3-SAT supplies a positive ascent bound, so our density is strictly above one by \eqref{slack}; increasing $k$ gives any fixed upper slack $\varepsilon$. Membership was established above. This proves Theorem~\ref{main}.
+
+For context, density exactly one is shared by maximum-gap and minimum-gap problems: in a feasible periodic covering schedule, total frequency is one and no job's frequency exceeds $1/d_j$. If $\sum_j1/d_j=1$, every frequency is exactly $1/d_j$ and every gap equals $d_j$. The same argument with reversed inequalities applies to packing. Thus at density one the previously known exact-period, phase-certificate results apply; the above-one hardness is a distinct phenomenon. Strong $\NP$-completeness at density one is prior work of Kobayashi, Lin and Swernofsky \cite{KLS}; Kleinberg and Mishra \cite{KM} established the earlier explicit binary hardness. See \cite{FMP} for further context.
+
+\paragraph{Research provenance.}
+We rely on the prior preprint reduction to saturated Daily Scheduling from \cite{FMP}, including its clock construction and phase-cut technique. The contribution here is the minimum-gap bridge: upper clock counts, the additional long-gap endpoint bound, and reverse rank monotonicity. Prior-art checks dated December 29, 2026, found no matching result in indexed literature or checked research registries; priority remains provisional. This manuscript was developed using substantial AI assistance and checked by separate internal mathematical reconstructions. It is not externally peer-reviewed or a formalized proof. No outside endorsement is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{FMP} D. Fotakis, S. Kanellopoulos, G. Mitropoulos, A. Pagourtzis, C. Papadimitriou, C. Pergaminelis and T. Tolias. Pinwheel Scheduling is PSPACE-Complete. Preprint, November 25, 2026. \url{https://arxiv.org/abs/2611.34869v1}.
+\bibitem{K} S. Kanellopoulos. Finite Pinwheel Covering. \emph{ISAAC 2026}, LIPIcs 399, Article 45. \url{https://doi.org/10.4230/LIPIcs.ISAAC.2026.45}. Revised full version \url{https://arxiv.org/abs/2607.28574v5}.
+\bibitem{Holte} R. Holte, A. Mok, L. E. Rosier, I. Tulchinsky and D. A. Varvel. The pinwheel: a real-time scheduling problem. \emph{22nd Hawaii International Conference on System Sciences}, II:693--702, 1989.
+\bibitem{Orlin} J. B. Orlin. The complexity of dynamic languages and dynamic optimization problems. \emph{STOC 1981}, pp. 218--227.
+\bibitem{KM} R. Kleinberg and A. Mishra. NP-hardness and a PTAS for the pinwheel problem. \emph{FOCS 2026}. Full version \url{https://arxiv.org/abs/2604.13974}.
+\bibitem{KLS} Y. Kobayashi, B. Lin and J. Swernofsky. Dense pinwheel packing is strongly NP-complete. Preprint, 2026. \url{https://arxiv.org/abs/2609.20075}.
+\end{thebibliography}
+\end{document}
