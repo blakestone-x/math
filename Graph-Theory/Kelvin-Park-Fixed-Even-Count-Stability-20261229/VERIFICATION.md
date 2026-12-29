@@ -1,0 +1,5 @@
+# Verification — 2026-12-29
+
+Two independent nonauthor analytic audits PASS: near-term and flagship. Exact surplus/deficiency accounting, perfect-clique double occurrence, local two-palette iff with positive-degree terminals (automatic under theorem), connected equality skeleton and nonempty Eulerian direct-edge graph exclusion checked. Author saved local exact checker rerun 450 fixtures/14,400 checks; near independent exhaustive local assignments t=2:243 assignments,27 valid,54 pairs; t=4:4,782,969 assignments,21,609 valid,9,198 pairs. All 18 palette/parity states validated, no unequal parity. PDF compiled twice and pages visually checked. Neither general disconnected equality nor general odd-three-coloring conjecture claimed; no Lean/external review.
+
+Primary Park arXiv:2612.44869v1 Dec28 Eq5.1 already yields n≥rs and Theorem1.7 r3 equality, Claim5.2 necessity and Proposition5.1 prior. Exact new scope quantitative defect and connected skeleton classification. Rolling recent separate registry and older sources plus latest actual canonical main changed paths checked, no matching quantitative stability/equality scope identified; not priority certification.
