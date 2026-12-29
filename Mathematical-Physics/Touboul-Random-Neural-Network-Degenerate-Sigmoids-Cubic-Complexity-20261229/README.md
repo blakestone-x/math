@@ -11,3 +11,5 @@ The source variational Kac–Rice/Gaussian determinant and dual machinery and ea
 Current primary, historical/24-month/90-day equivalent-term, own and live WRS checks on December 29, 2026 found no matching finite higher-odd-order theorem. Priority provisional.
 
 Compile twice using pdfLaTeX. Source SHA-256 8c91795f87ac0415dcf300b0789933c8655de35363c7dd7fb5736025951daf22; PDF SHA-256 d7eb0824cd5bc548f9a885d01805174eae3dde5fa48da845100d29f17cdb5741. Five pages individually visually inspected.
+
+**Extension:** [general Gaussian moment scales, fractional slow variation and even-leading noninteger exponents](General-Gaussian-Moment-Scales/README.md).

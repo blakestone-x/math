@@ -1,0 +1,221 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\title{A Gaussian moment-scale principle for equilibrium complexity\\
+of degenerate random neural networks}
+\author{Blake Stone\\Independent research with substantial AI assistance}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive a regular-variation principle for the annealed equilibrium complexity of Gaussian random recurrent neural networks at the transition. It compares two scalar Gaussian moments of the activation and yields an explicit shell profile and leading constant under a weighted second-moment condition. The resulting extensions include asymmetric or fractional first nonlinearities with arbitrary common slowly varying factors, for which the cubic complexity persists with a modified shell scale, and even-leading analytic nonlinearities with a later negative odd correction, which exhibit noninteger complexity exponents strictly between two and three. The source's Kac--Rice variational formula and the previously established finite odd-order result are prior ingredients.
+\end{abstract}
+
+\section{General theorem}
+Use the Gaussian model of Touboul \cite{T}:
+\[
+ \dot x_i=-x_i+\sum_{j=1}^nJ_{ij}S(x_j),\quad
+ J_{ij}\overset{\rm iid}{\sim}N(0,\sigma^2/n).
+\]
+Assume his (A): bounded, globally Lipschitz, $C^2$ activation $S$ with $S(0)=0$, $S'(0)=1$, $S(y)\ne0$ for $y\ne0$, and $\bar s=\sup S^2$ attained only on a Lebesgue-null set. Write
+\[
+ \begin{gathered}
+ q_n(x)=n^{-1}\sum_i S(x_i)^2,\quad
+ N_n(\delta,r)=\#\{x:x=JS(x),\ \delta\le q_n(x)\le r\},\\
+ \Sigma_{\delta,r}=\lim_{n\to\infty}n^{-1}\log\E N_n(\delta,r).
+ \end{gathered}
+\]
+Limits exist for $0<\delta<\bar s$, $\delta<r\le\infty$ by \cite[Proposition 13]{T}. We work with this annealed complexity, taking $n\to\infty$ before the transition limit.
+
+Let $Z\sim N(0,1)$, $Y=\sqrt v Z$, and $U=S-\mathrm{id}$. Define
+\[
+ R(v)=\frac{\E S(Y)^2}{v},\qquad D(v)=\E S'(Y)^2.
+\]
+We impose the following scalar assumptions:
+\begin{align}
+ R(v)&=1-2A a(v)+o(a(v)),&
+ D(v)-R(v)&=B b(v)+o(b(v)), \label{scales}\\
+ \E[(U'(Y)^2+U(Y)^2/v)e^{\zeta Z^2}]&=O(b(v)), \label{envelope}
+\end{align}
+where $A,B>0$, $a,b$ are positive regularly varying at zero with indices $\kappa,h>0$, $b(v)=o(a(v))$, and some fixed $0<\zeta<1/2$. Choose $v_\varepsilon\downarrow0$ with $a(v_\varepsilon)\sim\varepsilon$, which exists by the standard asymptotic inverse theorem for positive-index regular variation \cite{BGT}. Put $b_\varepsilon=b(v_\varepsilon)$ and
+\[
+ x_c=A^{-1/\kappa},\quad
+ x_m=\left(\frac{h}{A(h+\kappa)}\right)^{1/\kappa},\quad
+ p(x)=B x^h(1-A x^\kappa),\quad
+ C_*=\frac{B\kappa}{h+\kappa}
+ \left(\frac{h}{A(h+\kappa)}\right)^{h/\kappa}.
+\]
+
+\begin{theorem}\label{main}
+Under (A), \eqref{scales} and \eqref{envelope}, there exists $r_0>0$ such that as $\varepsilon=\sigma-1\downarrow0$:
+\begin{enumerate}
+\item For fixed $0<r\le r_0$, uniformly over $0<\delta<(x_m/2)v_\varepsilon$,
+\[
+ \Sigma_{\delta,r}(1+\varepsilon)=C_*\varepsilon b_\varepsilon+o(\varepsilon b_\varepsilon).
+\]
+\item For fixed $0<x_1<x_2$ with $x_1<x_c$, the shell rate is
+\[
+ \Sigma_{x_1v_\varepsilon,x_2v_\varepsilon}(1+\varepsilon)
+ =\varepsilon b_\varepsilon
+ \max_{x\in[x_1,x_2]\cap[0,x_c]}p(x)+o(\varepsilon b_\varepsilon).
+\]
+\item For $\theta>x_c$, uniformly over $\theta v_\varepsilon<r\le r_0$, the rate is at most $-c_\theta\varepsilon^2$ for small $\varepsilon$. Below the transition, $\Sigma_{\delta,r}(1-\eta)\le-c\eta^2$ uniformly over $0<\delta<r\le r_0$ for small $\eta>0$.
+\end{enumerate}
+Under (A'), $|S'|\le1$ globally, the upper restriction $r\le r_0$ can be removed, including $r=\infty$.
+\end{theorem}
+
+The assumptions imply $a(v)^2=O(b(v))$ by Cauchy--Schwarz applied to $R(v)-1=2\E[YU(Y)]/v+\E U(Y)^2/v$. Hence $\kappa\le h\le2\kappa$ by regular variation (if $h=\kappa$ the strict smaller slowly varying factor is still required). The complexity order $\varepsilon b_\varepsilon$ has regular-variation exponent in $[2,3]$. This is a sufficient moment-scale criterion, not a classification of all activations.
+
+Touboul's transition theorem leaves higher degeneracies uncovered. The hyperbolic-tangent cubic coefficient originates in Stubenrauch et al.\ \cite{S}, correcting the earlier coefficient \cite{WT}, and Touboul proved its universality for a negative cubic first nonlinearity under (A'). A preceding companion \cite{Odd} handles every finite negative odd-order first nonlinearity. Here we extend its matched-Gaussian argument to much more general moment scales and give explicit new applications.
+
+\section{Matched Gaussian and uniform dual error}
+By the source's variational theorem \cite[Eq.\ (6), Proposition 11]{T},
+\begin{align*}
+ F(\nu,\tau)&=H(\nu)-\tfrac12\log(2\pi\sigma^2q(\nu))
+ -\frac{\int y^2\,d\nu(y)}{2\sigma^2q(\nu)}
+ +\tfrac12\int\log(1+\tau S'^2)\,d\nu-\frac{\tau}{2\sigma^2},\\
+ \Psi(q,\tau,\lambda)&=
+ \log\E\left[\sqrt{1+\tau S'(\sigma\sqrt q Z)^2}
+ e^{-\lambda(S(\sigma\sqrt q Z)^2-q)}\right]
+ -\frac{\tau}{2\sigma^2},\\
+ g(q,\tau)&=\sup_{\nu:q(\nu)=q}F(\nu,\tau)
+ =\inf_{\lambda\in\R}\Psi(q,\tau,\lambda).
+\end{align*}
+Here $q(\nu)=\int S^2d\nu$, $H$ is differential entropy, and $0\le\tau\le\sigma^2$. Proposition 13 identifies $\Sigma_{\delta,r}$ with the supremum of $g(q,\tau)$ over $\delta\le q\le r$ and $0\le\tau\le\sigma^2$; $q\ge\bar s$ contributes $-\infty$.
+
+The map $q(v)=\E S(\sqrt v Z)^2=vR(v)$ is strictly increasing near zero because $q'(v)\to1$: differentiate inside expectation and dominate by $\|S'\|_\infty^2 Z^2$. For small $q$ use its inverse $v$, and write $\nu_v=N(0,v)$,
+\[
+ \beta=\sigma^2q(v),\quad \rho=v/\beta,\quad
+ \lambda=\tfrac12(1/v-1/\beta),\qquad F_G=F(\nu_v,\tau).
+\]
+Then $|\lambda|v=O(|\varepsilon|+a(v))$. The exact dual identity from variance matching \cite{Odd} is
+\begin{equation}\label{gap}
+ \Psi(q,\tau,\lambda)-F_G=\log\E e^H-\E H,\qquad
+ H=\tfrac12\log(1+\tau S'(Y)^2)+\lambda(Y^2-S(Y)^2).
+\end{equation}
+To see it, factor the Gaussian term
+$e^{-y^2/(2\beta)-\lambda S(y)^2}
+=e^{-y^2/(2v)}e^{\lambda(y^2-S(y)^2)}$ in the dual, and use $\E S(Y)^2=q(v)$ and $\lambda v=(1-\rho)/2$.
+
+Subtract from $H$ the constant $\frac12\log(1+\tau)$ and call the result $H_0$. Bounded $S'$ and Lipschitz $S$ give
+\[
+ |H_0|\le C\left(\tau|U'(Y)|+
+             |\lambda|v|Z|\frac{|U(Y)|}{\sqrt v}\right),
+ \qquad |H_0|\le C(\tau+|\lambda|v Z^2).
+\]
+Using \eqref{envelope}, absorb $Z^2$ into the exponential weight (use exponent at most $\zeta/2$ for the exponential of $H_0$). The centered moment estimate is
+\[
+ \E[(H_0-\E H_0)^2e^{|H_0-\E H_0|}]
+ \le C(\tau+|\lambda|v)^2 b(v).
+\]
+Indeed the first bound controls the squared term with the weighted second moments, the second controls the exponential as $|\lambda|v\to0$, and the centering term uses the same unweighted second moment and a bounded Gaussian exponential moment. The inequality $\log\E e^{H-\E H}\le\frac12\E[(H-\E H)^2e^{|H-\E H|}]$ and feasibility of $\nu_v$ now imply
+\begin{equation}\label{match}
+ 0\le g(q,\tau)-F_G\le C(|\varepsilon|+a(v)+\tau)^2 b(v).
+\end{equation}
+
+\section{Localization and profile}
+Since $a^2=O(b)$, \eqref{envelope} gives
+$\E(S'(Y)^2-R(v))^2=O(b(v))$. Taylor expansion of the log about $R(v)$ in the Gaussian entropy expression therefore gives
+\begin{align}
+ F_G&=F_0(\rho,t)+\frac{\tau(D(v)-R(v))}{2(1+\tau R(v))}
+             +O(\tau^2b(v)),\qquad t=\tau R(v), \label{scalar}\\
+ F_0(\rho,t)&=\tfrac12[1+\log\rho-\rho+\log(1+t)-\rho t].
+\end{align}
+The second derivative of $\log(1+\tau x)$ is bounded by $\tau^2$ for $x\ge0$, justifying the error. The scalar optimizer is $t_0=(\sigma^2R(v)-1)_+$; its maximum equals zero for $\rho\le1$, and $\frac12(1+\log\rho-\rho)$ otherwise. Uniform curvature for bounded $t$ gives $F_0\le\max F_0-c(t-t_0)^2$, including when $t_0=0$.
+
+For $q$ small, $\beta=\sigma^2q$ is small and \eqref{scales} implies $D(\beta)\le1$ because $b=o(a)$. Choose $\lambda=0$ and use Jensen to bound $g(q,\tau)\le\frac12\log(1+\tau)-\tau/(2\sigma^2)\le\varepsilon\tau-c\tau^2$. For $\varepsilon>0$, all $\tau\ge C_0\varepsilon$ thus give rate at most $-c'\varepsilon^2$ for large enough fixed $C_0$. With $\tau\le C_0\varepsilon$, when $a(v)\ge K\varepsilon$ for sufficiently large fixed $K$, we have $\rho-1\ge c a(v)$, so $F_0\le-c'a(v)^2$. The correction in \eqref{scalar} is $O(\varepsilon b(v))=o(a(v)^2)$ and the gap \eqref{match} is $O(a(v)^2 b(v))$. Absorbing errors for small $v$ gives $g\le-c''a(v)^2\le-c'''\varepsilon^2$. Potter's bounds \cite{BGT} give $a(v)/a(v_\varepsilon)\ge c(v/v_\varepsilon)^{\kappa/2}$ uniformly for $v_\varepsilon\le v$ sufficiently small, so all $v\ge M v_\varepsilon$ in the small-$v$ region are excluded for sufficiently large $M$.
+
+Below $\sigma=1-\eta$, $\tau\ge C_0(\eta+a(v))$ gives $g\le-c(\eta+a(v))^2$ by the same Jensen bound. Otherwise $\rho-1\ge c(\eta+a(v))$, so $F_0\le-c'(\eta+a(v))^2$. Corrections are $O((\eta+a(v))b(v))$ and $O((\eta+a(v))^2b(v))$, negligible relative to $(\eta+a(v))^2$ by $b=o(a)$. This proves local subcritical rarity.
+
+Now take $v/v_\varepsilon=x\in(0,M]$ and $\tau\le C_0\varepsilon$. The uniform convergence theorem and Potter bounds give uniformly on this range
+\[
+ a(v)/\varepsilon=x^\kappa+o(1),\qquad b(v)/b_\varepsilon=x^h+o(1).
+\]
+On $x\in[\delta,M]$ use uniform convergence, and on $x<\delta$ use the bounds $C x^{\kappa/2}$ and $C x^{h/2}$, then send $\delta\downarrow0$. We obtain
+\[
+ R(v)=1-2A\varepsilon x^\kappa+o(\varepsilon),\quad
+ D(v)-R(v)=B b_\varepsilon x^h+o(b_\varepsilon),\quad
+ t_0=2\varepsilon(1-A x^\kappa)_++o(\varepsilon).
+\]
+By \eqref{match} and \eqref{scalar}, uniformly
+\[
+ g(q,\tau)=F_0(\rho,t)+(B/2)\tau b_\varepsilon x^h
+              +o(\varepsilon b_\varepsilon).
+\]
+The gap and Taylor errors are $O(\varepsilon^2b_\varepsilon)$. Uniform curvature absorbs a linear error in $t-t_0$ of magnitude $O(b_\varepsilon)|t-t_0|$ with cost $O(b_\varepsilon^2)=o(\varepsilon b_\varepsilon)$ because $b(v_\varepsilon)=o(\varepsilon)$. Consequently the supremum is at most $\varepsilon b_\varepsilon B x^h(1-A x^\kappa)_++o(\varepsilon b_\varepsilon)$, and for fixed $0<x<x_c$ the Gaussian with $\tau=t_0/R$ gives a matching lower bound (its scalar maximum is zero). For bounded $x\ge\theta>x_c$, $\rho-1\ge c_\theta\varepsilon$ and the scalar maximum is at most $-c'_\theta\varepsilon^2$, dominating $O(\varepsilon b_\varepsilon)$. Larger $x$ were previously excluded.
+
+As $q(v)/v\to1$, the same profiles hold at scale $q/v_\varepsilon$, with a slightly smaller $\theta'>x_c$ used in the outer bound. Optimizing $p$ gives its positive maximum $C_*$ at $x_m$. The shell maximum with $x_1<x_c$ is positive and can be approximated by interior $x<x_c$, yielding the matching lower bound. The Gaussian with $v=x_mv_\varepsilon$ works for all stated low cutoffs $\delta$ and any fixed small upper radius. This proves every local assertion of Theorem~\ref{main}.
+
+\paragraph{Globalization.}
+Under (A'), $|S|\le|\mathrm{id}|$. Since $R(v)<1$ for small $v$, some signed $y_0\ne0$ satisfies $|S(y_0)|<|y_0|$. Lipschitz one keeps the absolute deficit on that signed ray beyond $|y_0|$; compactness and bounded $S$ give a uniform relative deficit there, $S(y)^2/y^2\le1-c$. For $q\ge r_0>0$, $\beta\ge\beta_0>0$, and hence $S(\sqrt\beta Z)^2/q\le\sigma^2 W$ with
+$W=Z^2[1-c\,\mathbf1_{\{\operatorname{sign}(y_0)Z\ge |y_0|/\sqrt{\beta_0}\}}]$.
+Thus $0\le W\le Z^2$ and $\E W<1$. Choose $\lambda=-\theta/q$ in the dual. Since $|S'|\le1$,
+\[
+ g\le\log\sigma-\tfrac12+\tfrac1{2\sigma^2}
+       +\log\E e^{\theta(\sigma^2 W-1)}
+\]
+for $\sigma\ge1$. The derivative of the last term at $\theta=0,\sigma=1$ is strictly negative, so a fixed small $\theta>0$ gives a uniform negative constant for $\sigma$ near one by Gaussian exponential domination. This excludes all large $q$. The source's Corollary 2 already gives the global subcritical bound. The theorem follows.
+
+\section{Explicit applications}
+\begin{corollary}[Fractional, asymmetric and slowly varying contractions]
+Suppose $\alpha>1$, $\ell>0$ measurable slowly varying at zero, and $c_+,c_-\in\R$ with $\bar c=(c_++c_-)/2>0$. Under (A), suppose as $y\to0$ on each side, with $c_s=c_{\operatorname{sign}y}$,
+\[
+ U(y)=-c_s y|y|^\alpha\ell(|y|)+o(|y|^{1+\alpha}\ell(|y|)),
+ \qquad
+ U'(y)=-(1+\alpha)c_s |y|^\alpha\ell(|y|)
+                 +o(|y|^\alpha\ell(|y|)).
+\]
+Then Theorem~\ref{main} holds with $a(v)=v^{\alpha/2}\ell(\sqrt v)$, $b=a^2$, and
+\[
+ A=\bar c\,\E|Z|^{\alpha+2},\qquad
+ B=\alpha^2\frac{c_+^2+c_-^2}{2}\E|Z|^{2\alpha}.
+\]
+In particular the leading complexity is $\frac{4B}{27A^2}\varepsilon^3$, with shell scale $a(v_\varepsilon)\sim\varepsilon$. For $\ell=1$ this is $\varepsilon^{2/\alpha}$. The global version under (A') also holds.
+\end{corollary}
+\begin{proof}
+By Gaussian integration by parts,
+\[
+ D(v)-R(v)=\E U'(Y)^2-\E U(Y)^2/v
+\]
+exactly. In the first moment $R$, the linear term $2\E[YU(Y)]/v$ gives $-2A a(v)$ and the square is of smaller order $O(a(v)^2)$. The displayed difference of squares gives $B a(v)^2$ by $\E|Z|^{2\alpha+2}=(2\alpha+1)\E|Z|^{2\alpha}$. For all these limits and the weighted estimate \eqref{envelope}, apply Potter's bound inside $|\sqrt v Z|\le r$ with small fixed $r$: the ratio $\ell(\sqrt v |Z|)/\ell(\sqrt v)$ is bounded by $C\max(|Z|^d,|Z|^{-d})$ with $0<d<\alpha$. Gaussian moments, also with weight $e^{\zeta Z^2}$, dominate the resulting products. Outside this region use bounded $U'$ and $|U(y)|\le C|y|$; the Gaussian tail is exponentially small relative to $a(v)^2$. Thus all hypotheses hold with $\kappa=\alpha/2$, $h=\alpha$. Zero side coefficients are allowed using the displayed additive little-oh asymptotics. No relaxation of source (A) is intended.
+\end{proof}
+
+\begin{corollary}[Even-leading analytic degeneracy]
+Let $m\ge4$ be even and $k$ an integer with $m/2\le k<m-1$. Assume (A), $S\in C^{2k+1}$ near zero, and
+\[
+ U(y)=c y^m+\!\!\sum_{\substack{m<j\le2k\\ j\ \mathrm{even}}}c_j y^j
+       -a_0 y^{2k+1}+o(|y|^{2k+1}),\quad c\ne0,\ a_0>0.
+\]
+Then Theorem~\ref{main} holds locally with $a(v)=v^k$, $b(v)=v^{m-1}$ and
+\[
+ A=a_0\E Z^{2k+2},\qquad B=(m-1)^2c^2\E Z^{2m-2}.
+\]
+In particular the leading complexity is
+\[
+ B\frac{k}{m-1+k}
+ \left(\frac{m-1}{A(m-1+k)}\right)^{(m-1)/k}
+ \varepsilon^{1+(m-1)/k},
+\]
+at shell scale $\varepsilon^{1/k}$. For a quartic leading term followed by a negative quintic term, the exponent is $5/2$.
+\end{corollary}
+\begin{proof}
+In $\E[YU(Y)]/v$ all even powers cancel by Gaussian symmetry; the first odd correction contributes $-a_0 \E Z^{2k+2}v^k+o(v^k)$. Meanwhile $\E U(Y)^2/v\sim c^2\E Z^{2m}v^{m-1}=o(v^k)$. The exact integration by parts identity gives the leading difference $[m^2\E Z^{2m-2}-\E Z^{2m}]c^2v^{m-1}=Bv^{m-1}$. Taylor near zero and the global Lipschitz bound give $|U(y)|\le C|y|^m$ and $|U'(y)|\le C|y|^{m-1}$ everywhere, establishing \eqref{envelope}. Here $\kappa=k$, $h=m-1$, so $2<1+h/\kappa<3$. The even leading term is incompatible with (A'), so only the local assertion is made.
+\end{proof}
+
+\paragraph{Scope and disclosure.}
+The abstract criterion requires both the scalar expansions and the weighted envelope. In particular the case $b\asymp a$ and the case of vanishing leading profile coefficient are not covered. This is not a full solution of the source's unrestricted $\Delta=0$ degeneracies, and the result is annealed, not a typical count or stability theorem. This research was developed with substantial AI assistance including proof construction, drafting, literature checks and independent internal mathematical audits, which do not constitute external peer review. Priority remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{T} J. Touboul. On the number of equilibria of random recurrent neural networks. \href{https://arxiv.org/abs/2612.43803v1}{arXiv:2612.43803v1}, December 27, 2026.
+\bibitem{S} J. Stubenrauch, C. Keup, A. C. Kurth, M. Helias and A. van Meegen. Fixed point geometry in chaotic neural networks. \emph{Physical Review Research} 7 (2025), 023203.
+\bibitem{WT} G. Wainrib and J. Touboul. Topological and dynamical complexity of random neural networks. \emph{Physical Review Letters} 110 (2013), 118101.
+\bibitem{Odd} B. Stone. Cubic equilibrium complexity at every finite odd-order degeneracy of random neural networks. \href{https://github.com/blakestone-x/math/commit/ae1d87957}{Research repository}, December 29, 2026.
+\bibitem{BGT} N. H. Bingham, C. M. Goldie and J. L. Teugels. \emph{Regular Variation}. Cambridge University Press, 1987.
+\end{thebibliography}
+\end{document}
+

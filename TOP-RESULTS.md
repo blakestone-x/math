@@ -1,5 +1,13 @@
 # Ranked research programs worth reading first
 
+### New proof candidates for outside review (29 December, 05:48 CST)
+
+- **[General degenerate neural-network equilibrium complexity](Mathematical-Physics/Touboul-Random-Neural-Network-Degenerate-Sigmoids-Cubic-Complexity-20261229/General-Gaussian-Moment-Scales/README.md):** Gaussian moment-scale, fractional slowly varying and even-leading noninteger exponents; explicit assumptions, not unrestricted degenerate or quenched complexity.
+- **[Exact Lee–Yang rotor converse criteria](Mathematical-Physics/Liu-DAmbrosio-Lee-Yang-Exact-Converse-20261229/README.md):** arbitrary graph all-scale necessity and exact fixed-strength two-rotor converse; existing anisotropic sufficiency credited.
+- **[Odd abelian Cayley distance-integral classification](Discrete-Mathematics/Hayat-Khan-Odd-Abelian-Cayley-Distance-Integral-Negative-Type-20261229/README.md):** exact products of cliques, restricted Hamming rigidity; unrestricted Problem 7.1 remains open.
+- **[Lean actual d+2-sphere sharp bound and attainment](Geometry/Ayala-Hoffmann-Vilaxa-Sphere-Packing-DPlusTwo-Second-Moment-Bipyramid-20261229/Lean/SharpMoment/README.md):** 17 declarations / 34 standard-only reports; uniqueness structure remains prose.
+
+
 ### New proof candidates for outside review (29 December, 02:45 CST)
 
 - **[Sharp feedback-Cox logarithmic stage coefficient](Probability/Peralta-Feedback-Cox-One-Conjugate-Pair-Sharp-Logarithmic-Stage-Constant-20261229/README.md):** exact leading constant for one nonreal conjugate pole pair of arbitrary multiplicity, arbitrary other real poles and heterogeneous stage rates; source logarithmic order and positivity prior. No multipair optimum claim.
