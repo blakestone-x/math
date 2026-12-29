@@ -1,0 +1,5 @@
+# Verification
+
+Two independent nonauthor analytic audits reconstructed the source even reciprocal-log simplification, variable inversion and constant-term Jacobian, diagonal correction, formal bivariate kernel, finite Stirling/binomial expansion and unique dominant square-root singularity with fixed-row real asymptotic. Both passed. Actual checker replay December29, 2026: 630 exact coefficient-vs-sum, 34 first-row identities, 595 harmonic relations and source examples; independent modular checker in three primes, 243 source coefficients, 234 first-row and 2,400 harmonic relations.
+
+He 2612.44176v1 Dec23 source equations31–32 and harmonicity prior credited: finite summation is direct elaboration, distinct central scope is elementary algebraic-log generating form and real fixed-row asymptotic. Earlier quadrant kernel methods credited. September30–December29, 2026 recent primary/registry searches and older literature plus actual canonical main checked; no exact matching form identified in bounded search. No 2-adic root or odd-prime period claim, priority guarantee, external reviewer or formal proof. Five-page PDF compiled and inspected.
