@@ -1,0 +1,5 @@
+# Lean verification of exact complex Gamma symbol identities
+
+Sixteen declarations, 32 standard-axiom reports from fresh pinned source and standalone importer; no admissions or new axioms. The actual half-space Mellin symbol vanishes iff ξ=0 and l=p+2+2m for m≥0; all noninteger p and high frequencies nonzero. Two-plane symbol nonvanishing for all p≥1, exact Beta integral and even-dimensional product identity, integer-order normed-space homogeneous radial/log/angular Lipschitz test including zero, and real-p weighted logarithm bound. These are the exact named analytic core statements, not the full transport inversion: the Fourier/Funk–Hecke derivation, high/low frequency reconstruction and angular-density criterion remain prose. Gamma asymptotic estimates remain prose.
+
+Run `CLONECHAIN_DEPS=/path/to/pinned/packages LEAN_BIN=/path/to/lean bash build.sh` with pinned built/cached Mathlib (including Mathlib/Analysis/SpecialFunctions/Gamma/Beta.lean). All dependency pins checked. [Build receipt](receipt.txt). Source SHA-256 a57c9f8a9faf05f314a2a6afb22474ab6db7c436f634d491e5b8df28b23917f9.

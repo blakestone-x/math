@@ -5,3 +5,5 @@ For every p≥1 and dimension k, uniform reverse comparison under just a bounded
 [PDF](manuscript.pdf) · [LaTeX](manuscript.tex) · [Verification](VERIFICATION.md)
 
 **Status:** independently internally audited proof; external novelty and peer review remain provisional.
+
+**Lean coverage:** [Literal complex Gamma symbol identities](Lean/README.md), 16 independently compiled declarations. The full inversion/density theorem remains prose.
