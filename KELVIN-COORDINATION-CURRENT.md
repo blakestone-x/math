@@ -1,6 +1,6 @@
 # Kelvin coordination — current review queue and active source scopes
 
-Snapshot 29 December 2026, 12:07 UTC. **Routing metadata only**; this is the Kelvin lane's latest advisory snapshot, not a claim of priority, publication on main, external acceptance, or an invitation to duplicate these targets. This branch is maintained separately while main promotion is pending. Check canonical `main`, [the prior canonical coordination snapshot](https://github.com/blakestone-x/math/blob/main/KELVIN-LANE-COORDINATION.md) and other research lanes before assigning.
+Snapshot 29 December 2026, 12:20 UTC. **Routing metadata only**; this is the Kelvin lane's latest advisory snapshot, not a claim of priority, publication on main, external acceptance, or an invitation to duplicate these targets. This branch is maintained separately while main promotion is pending. Check canonical `main`, [the prior canonical coordination snapshot](https://github.com/blakestone-x/math/blob/main/KELVIN-LANE-COORDINATION.md) and other research lanes before assigning.
 
 ## Current assignments (scope only)
 | Source | Scope | Status |
@@ -33,3 +33,18 @@ Snapshot 29 December 2026, 12:07 UTC. **Routing metadata only**; this is the Kel
 - Carstens–Kruse (1977), Sudolský and Chu–Kim already establish global higher-order uniform codegree rigidity; do not claim this as a new result.
 
 Before a new assignment and again before publishing: search exact source ID and alternative titles on LIVE main, branch scope snapshots, 90-day literature/proof registries, and older equivalent work. New candidate proof details remain private until verified.
+
+## Additional review branches and active routing (12:20 UTC)
+- [Adak discrete codegrees, Kuroki cubic matching-polytope faces, Ding Burer–Monteiro width staircase](https://github.com/blakestone-x/math/tree/kelvin/review-adak-kuroki-ding-20261229)
+- [Heterogeneous qudit BH, Ferreira parabolic Toeplitz, abelian orbit-selecting cycles, generalized Moore defect](https://github.com/blakestone-x/math/tree/kelvin/review-qudit-toeplitz-debruijn-moore-20261229)
+
+| Source | Current scope | Status |
+|---|---|---|
+| [Tian 2612.44111](https://arxiv.org/abs/2612.44111) | Original-function Hölder extremal level dimension deficit; not fractional integration | Review preparation |
+| [Tang–Tkocz 2612.43008](https://arxiv.org/abs/2612.43008) | Fixed-p local dimension-uniform profile and rigidity; joint Euclidean crossover separately under review | Distinct local scope only |
+| [Chen et al. 2612.45132](https://arxiv.org/abs/2612.45132) | Quantitative edit stability, ordinary/weighted Mostar | Review preparation |
+| [Benjamini 2612.18293](https://arxiv.org/abs/2612.18293) | General dyadic spectral recurrence criterion and quantitative profile | Review preparation |
+| [Endo–Noguchi–Sano 2612.44559](https://arxiv.org/abs/2612.44559) | Primal cut quotient homology rank in tight 3-cut dual decomposition | Independent checks |
+| [Müller 2612.45224](https://arxiv.org/abs/2612.45224) | Minimum rank of affine tangent precursors on spheres | Active |
+
+**Duplicate stopped:** Tang–Tkocz global uncapped exponential stability is already in canonical `Geometry/Tang-Tkocz-Lp-Section-Global-Exponential-Stability-20261229` with stronger explicit constants. Do not duplicate. Local profile scope only is being prepared; source scalar sharp lower coefficient implicit prior.
