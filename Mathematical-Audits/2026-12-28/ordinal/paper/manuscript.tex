@@ -1,0 +1,243 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=.93in,bottom=.95in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,booktabs,tikz,microtype}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{193452}
+\definecolor{sea}{HTML}{00695F}
+\definecolor{rust}{HTML}{AF402A}
+\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,
+ pdftitle={Sharp coverage bounds for ordinal min-CPS with bisection}}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt plus 1pt minus 1pt}
+\setlength\abovedisplayskip{7pt}
+\setlength\belowdisplayskip{7pt}
+\raggedbottom
+\makeatletter
+\def\@oddhead{\small\sffamily\color{ink}ORDINAL PREDICTION\hfill Sharp coverage bounds for min-CPS}
+\def\@oddfoot{\small\sffamily\color{ink}Research manuscript\quad / \quad 28 December 2026\hfill\thepage}
+\makeatother
+\newcommand{\hd}[1]{\par{\color{ink}\sffamily\bfseries\Large #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\sffamily\bfseries #1}\quad}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\code}[2]{\href{https://github.com/xrty/OCP/blob/676fbca8aeb7a2ede586d821eaddc687a4fa78fc/IMDB/ocp.py\#L#1-L#2}{lines #1--#2}}
+\begin{document}
+\thispagestyle{plain}
+{\color{sea}\small\sffamily\bfseries RESEARCH MANUSCRIPT\hfill 28 DECEMBER 2026\par}
+\vspace{7pt}
+{\color{ink}\sffamily\bfseries\fontsize{24.88}{27}\selectfont
+Sharp coverage bounds for ordinal\\min-CPS with bisection\par}
+\vspace{5pt}
+\textbf{Abstract.} A shortest interval of ordered labels can lose a label when its required probability mass increases. We show that four labels suffice for this failure in the leftmost sliding window of Zhang et al.\ \cite{min}, even under their radial monotonicity condition. For four labels and exact bisection on $[.001,.999]$ with a safe endpoint and $D\ge4$ probes, the exact worst exchangeable miscoverage is $\min\{1,((D-1)h-1)/N\}$, where $N$ includes the test point and $h\ge1$ is the nominal error budget. At a 90\% target, twenty probes permit zero coverage. Under i.i.d. sampling at that target we give a separate example with 85.7472\% coverage and prove worst-case excess risk of order $N^{-1/2}$ uniformly over depths $D\ge12$. A consistent choice among shortest intervals restores nesting and allows standard conformal calibration.
+
+\vspace{6pt}
+\hd{1\quad Where the guarantee fails}
+Let a fixed predictor give a probability vector $f=f(X)$ on labels $1,\ldots,K$. Its unique mode is $b$. Radial monotonicity means
+$|i-b|\le |j-b|\Rightarrow f_i\ge f_j$.
+In particular, equally distant labels have equal probabilities. For mass $t\in(0,1]$, let $I_t$ minimize $r-l$ among intervals $[l,r]$ containing $b$ of mass at least $t$. Among minimizers take the smallest $r$.
+
+This is the rule in Algorithm 1 of \cite{min}. The scan tries increasing right endpoints and updates only on strict width improvement. A left endpoint discarded after a feasible interval cannot improve or tie its width at any later right endpoint. A scan therefore retains the earliest shortest interval. Equation (8) of the preprint appendix \cite{pre} identifies the output with a maximum-mass interval at its width. That identification fails.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$f=(.10,.12,.66,.12)$ & Selected interval & Selected mass & Label 1\\
+\midrule
+$t=.80$ & $[1,3]$ & $.88$ & included\\
+$t=.89$ & $[2,4]$ & $.90$ & excluded\\
+$t=.91$ & $[1,4]$ & $1$ & included\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both triples are shortest at $.80$. The heavier triple survives at $.89$. Thus Lemma 1 of \cite{min} fails, while pointwise width optimality survives. A single observation with label 1 also refutes monotonicity of empirical coverage. Permuting calibration points leaves the calibration threshold unchanged. Exchanging a calibration point with the test point can change it, so the exchangeability step for calibrated indicators in Appendix A.3 of \cite{pre} needs a separate argument.
+
+We distinguish the printed Algorithm 2 of \cite{pre} from the released routine \cite{code}. The former moves its upper endpoint down at low coverage. With bracket $[0,1]$, row $(.6,.4)$ and label 2 surely, it never passes $.5$ at a 90\% target. This already contradicts Theorem 2 as printed. We now grant the favorable search direction, the corrected integer rank and retention of a feasible upper endpoint used in the implementation.
+\newpage
+\hd{2\quad Exact exchangeable risk}
+Take $N\ge2$ exchangeable pairs of scores and labels. The last is the test pair. Set $h=\lfloor N\alpha\rfloor$ and $k=N-h$ for $0<\alpha<1$. Starting at $[.001,.999]$, test the midpoint $D\ge1$ times. With at least $k$ hits among the $n=N-1$ calibration pairs, replace the upper endpoint by the midpoint. Otherwise replace the lower endpoint. Return the final upper endpoint $T$. All decimals in the analysis are exact. Assume $I_{.999}$ covers the true label almost surely. This isolates selection effects. It holds for every row used below. The released tolerance $10^{-6}$ gives $D=20$ since $.998/2^{20}\le10^{-6}<.998/2^{19}$.
+
+\sub{Theorem 1.}For $K=4$, the maximum of $\Prob\{Y_N\notin I_T(X_N)\}$ over these laws is $B_D/N$. For $h=0$ it is zero. For $1\le h<N$,
+\[
+ B_D=
+ \begin{cases}
+ h & D=1,2,\\
+ \min(N,2h) & D=3,\\
+ \min(N,(D-1)h-1) & D\ge4.
+ \end{cases}
+\]
+For $K\le3$ the error probability is at most $h/N$ at every depth.
+
+For example, at $N=10h$ and nominal coverage $90\%$, depth 11 can miss all but one point. Depth 12 is the first that can miss every point. Increasing search accuracy can therefore make worst-case coverage worse.
+
+\sub{The four-label geometry.}At a boundary mode the intervals are nested. For $K=3$ an interior mode allows just one intermediate width, with a fixed left preference. With four labels and mode 2, the selected pair is $[1,2]$. The triple $[1,3]$ is at least as heavy as $[2,4]$ and precedes it. With mode 3 write $f=(a,b',c,b')$, $0\le a\le b'<c$. The pair is $[2,3]$. The triple $[1,3]$ is used until its mass runs out, then $[2,4]$ if feasible. Only label 1 can leave after entering. Its miss set is
+\begin{equation}
+ (0,1-a-b']\ \cup\ (1-b',1-a]. \label{miss}
+\end{equation}
+Here $1-a-b'>.5$ since $c>a$. In particular each observation hitting at $.5$ keeps hitting above it. All paths are nested on the lower half.
+
+\sub{Proof of the upper bound.}Fix the full sample. Average over its $N$ possible holdouts, which gives the marginal risk after expectation by exchangeability. For nested paths the smallest returned threshold across holdouts misses at most $h$ of the full sample, since it has at least $k$ calibration hits. All errors lie among those misses. If $h=0$ the initial upper endpoint is always returned.
+
+Write $H(t)$ for full-sample hits. Follow a reference search going left exactly when $H(t)>k$. Each holdout follows it until a probe with $H(t)=k$ at which that holdout misses. Such a probe accounts for at most $h$ errors. Holdouts that never diverge incur at most $h-1$ errors in total if there was a left turn, zero otherwise.
+
+If $H(.5)>k$, all go left and the nested argument applies. If $H(.5)=k$, only its $h$ misses can fail. Otherwise the first right turn costs no errors. With any left turn, at most $D-2$ probes can cause divergence, for at most $(D-2)h+(h-1)$ errors. With all right turns the bound is $(D-1)h$, sufficient for $D\le3$. For $D\ge4$ it suffices that either probe two or three has $H<k$. If both have $H=k$, no later probe can miss a point hitting both $.7495$ and $.87425$. By \eqref{miss} this would require $a\le.063375$ (the next probe is $.936625$), $b'\le.12575$ and $a+b'>.2505$. Thus at most $2h$ can fail, as required. \hfill$\square$
+
+\newpage
+\hd{3\quad Attaining the bound}
+Permute each sample uniformly. Use true label 1 throughout, except for fillers that take the mode of the first row. Set
+\[
+ A=(.10,.12,.66,.12),\qquad
+ W(l,u)=(1-u,\,1-l,\,2l+u-2,\,1-l).
+\]
+The first row misses through $.78$ and hits on $(.78,.88]$. For $.77\le l<u\le q=.87425$, the row $W$ is radial with a unique mode ($3l+u>3$). By \eqref{miss} it misses on $(0,l+u-1]\cup(l,u]$. The initial miss ends below $2q-1=.7485$. All rows hit at $.999$.
+
+\sub{Depths one through three.}Take $h$ copies of $A$ and fill the rest with modal labels. A held-out $A$ accepts $.5$ and misses at every lower probe. This attains $h$ at depths one and two. At depth three replace $\min(h,N-h)$ fillers by $W(.77,q)$. Probe $.5$ now always fails. Held-out $A$ accepts $.7495$ and misses there and below. A held-out $W$ rejects $.7495$, accepts $q$ and misses at $q$. Fillers always hit.
+
+\sub{Depth at least four.}Let $L=D-2$, $m=\min(\lfloor N/h\rfloor,L)$ and $r=\min(h-1,N-mh)$. Put
+\[
+ p_j=q-.2495\,2^{-j}\quad(1\le j\le L),\qquad z_1=.77.
+\]
+When $m\ge2$ put $z_j=q-.14\,2^{-j}$ for $2\le j<m$ and $z_m=q-.14\,2^{-L}$. Take $h$ copies of each of the $m$ types
+\[
+ A,\quad W(z_1,z_2),\quad\ldots,\quad W(z_{m-1},z_m).
+\]
+Add $r$ copies of $W(z_m,q)$ and fill any remaining places with modal labels. The following diagram shows the part of each miss set between $p_1$ and $q$ for $m=L=4$. Open circles mark excluded endpoints.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.42cm,font=\small]
+\foreach \x/\v in {0/1,5.6/2,8.4/3,9.8/4,11.2/q}{
+\draw[gray!60,dotted] (\x,.4)--(\x,5.4);
+}
+\foreach \x/\v in {0/1,5.6/2,8.4/3,9.8/4}{
+\node[above] at (\x,5.3) {$p_{\v}$};}
+\node[above] at (11.2,5.3) {$q$};
+\foreach \y/\name/\a/\b in {5/1/0/2.738,4/2/1.840/8.058,3/3/8.058/9.629,2/4/9.629/10.414,1/R/10.414/11.2}{
+\node[anchor=east] at (-.24,\y) {type $\name$};
+\draw[rust,line width=1.9pt] (\a,\y)--(\b,\y);
+\fill[rust] (\b,\y) circle (2.2pt);
+\ifnum\y<5 \draw[rust,fill=white] (\a,\y) circle (2.2pt);\else \fill[rust] (\a,\y) circle (2.2pt);\fi
+}
+\end{tikzpicture}\\[-1pt]
+{\small\emph{Figure 1.} Each $p_j$ misses one full type. The residual type $R$ misses at $q$.}
+\end{center}
+
+The probe $.5$ fails since more than $h$ points miss there. The next probe is $p_1=.7495$. After failure at $p_1$, $q$ succeeds since at most $r<h$ miss. Subsequent failures visit $p_2,\ldots,p_L$ in order. Suppose $m\ge2$. Each $p_j$ misses only type $\min(j,m)$, by $z_{j-1}<p_j<z_j$ for $2\le j\le m$ and $p_L<z_m$. Indeed $p_2>.78$, and for $j\ge3$ the left comparison follows from $.28>.2495$. Every $t\le p_L$ misses a full type because $(0,.78]$ overlaps $(.77,z_m]$.
+
+Holding out a full type $i$ therefore gives success at $p_i$. Any later success is lower and must still miss type $i$, since missing an intact group leaves fewer than $k$ calibration hits. For $m\ge2$, holding out a residual point gives $q$ after all $p_j$ fail. For $m=1$, $r=N-h>0$. A held-out $A$ still accepts $p_1$. A residual holdout must return in $(.78,q]$, where it misses. Hence the error count is $mh+r=\min(N,(D-1)h-1)$. \hfill$\square$
+
+\newpage
+\hd{4\quad What changes under independent sampling?}
+Keep the four-label rule, the safe endpoint and a fixed fitted model. Make the scored pairs i.i.d. We give an exact finite example and then identify the order of the worst error as the sample grows.
+
+\sub{Proposition 2.}At $N=10$, $\alpha=.1$ and $D=20$, draw each observation uniformly from the first seven full types of Section 3 with $m=L=10$. Coverage is
+\[
+ \frac{242\,214\,657}{282\,475\,249}=0.8574721426\ldots .
+\]
+\textit{Proof.} All nine calibration points must be covered. At $p_1$ only type 1 misses. If type 1 is absent, the search succeeds there and continues in the lower half of the current bracket. For types $i=2,\ldots,7$ and $t\le p_1$, coverage is equivalent to $t>s_i=z_{i-1}+z_i-1$. The six cutoffs are
+\[
+ .60925,\quad .696,\quad .72225,\quad .735375,\quad .7419375,\quad .74521875.
+\]
+If $b$ is the largest type present, the returned threshold is above $s_b$ and within $10^{-6}$ of it. It covers exactly types $2,\ldots,b$.
+
+If type 1 is present, $p_1$ fails and $q$ succeeds. When some type is absent, the first absent type $j$ makes $p_j$ succeed, so $p_1<T\le p_j$. Since type 1 is covered we have $T>.78$. Exactly one type is missed in this range by the adjacent intervals $(z_{i-1},z_i]$. If all types appear, all must be covered.
+
+Let $S=\sum_{i=0}^7(-1)^i \binom{7}{i}(7-i)^9$ count calibration strings using every type. Among $7^{10}$ equally likely strings including the test point, there is one missed test choice for each of the $7^9-S$ incomplete calibration strings. When type 1 is absent there are $7-b$ additional misses. Summing those by missing upper labels gives $\sum_{a=1}^5 a^9$ more. Indeed each omitted upper label $a+2$ allows all nine draws from $2,\ldots,a+1$. Subtracting both counts proves the fraction. \hfill$\square$
+
+\sub{Theorem 3.}At nominal coverage $.9$, let $\Delta_{N,D}$ be the supremum of marginal miscoverage minus $.1$ over the i.i.d. laws just specified. For every sequence of integers $D_N\ge12$,
+\[
+ .1673 < \liminf_{N\to\infty}\sqrt N\,\Delta_{N,D_N}
+ \ \le\ \limsup_{N\to\infty}\sqrt N\,\Delta_{N,D_N}
+ \ \le\ 3\sqrt{\pi/2}.
+\]
+
+\sub{Upper bound.}By \eqref{miss}, each miss indicator is
+$\ind\{t\le A\}+\ind\{t\le C\}-\ind\{t\le B\}$
+for random cutoffs $A,B,C$. In the exceptional case take $(1-a-b',1-b',1-a)$ in that order. Otherwise take the single initial cutoff (zero for an always-hit label) and $B=C=0$. These three terms each have expected supremum absolute empirical error at most $\int_0^\infty 2e^{-2nu^2}\,du=\sqrt{\pi/(2n)}$ by the two-sided Dvoretzky--Kiefer--Wolfowitz inequality \cite{dkw}, using CDF left limits at ties. The calibration miss rate at $T$ is at most $.1$, since it is at most $(h-1)/n$ on success and zero at fallback. Independence changes test error into the expectation of population risk at $T$. The triangle inequality now gives the asserted bound uniformly over depth.
+\newpage
+\hd{5\quad A lower bound uniform in search depth}
+Use all ten full types from Section 3 with $m=L=10$ as a \emph{fixed list of rows} for every $D\ge12$. For sufficiently large $N$ draw each row $i$ with probability
+\[
+ \pi_i=.1+d_i/\sqrt N,\qquad
+ 100d=(32,30,27,24,20,14,7,-5,-30,-119).
+\]
+The offsets sum to zero and all probabilities are positive for $N\ge142$. Denote the $n=N-1$ calibration counts by $C_i$. Write $A_j=\{C_1,\ldots,C_j\ge h\}$, shorthand for all $j$ inequalities, and take $A_0$ certain. Here $h=\lfloor N/10\rfloor$.
+
+\sub{The first small count.}On $A_{j-1}\setminus A_j$, the procedure returns $T\le p_j$. Indeed, $.5$ fails and $p_1$ tests type 1. If it fails, $q$ succeeds, and the search visits $p_2,\ldots,p_j$ until success. A probe missing exactly type $i$ succeeds precisely when $C_i\le h-1$. For every $t\le p_j$ at least one of the first $j$ types misses. Type 1 misses through $.78$ and the following miss intervals cover $(.77,z_j]$ for $j\ge2$. Thus the conditional test risk is at least $\pi_j$, since the probabilities decrease in type order. This argument allows any number of further bisection steps.
+
+\sub{A rare remainder.}On $A_{10}$ all counts are at least $h$. If $10\mid N$, there are too few calibration points. Otherwise $n-10h\le8$, so in particular $C_1,C_2$ each lie in $\{h,\ldots,h+8\}$. Each first count has probability $O(N^{-1/2})$. Conditional on $C_1=c$ in this range, $C_2$ is binomial with $n-c$ trials and parameter $\pi_2/(1-\pi_1)$. Its maximal atom is also $O(N^{-1/2})$. Both estimates follow from Stirling's formula at the binomial mode, since the parameters stay away from zero and one. Consequently $\Prob(A_{10})=O(N^{-1})$.
+
+\sub{Controlling the prefix probabilities.}Given $C_j=c$, the remaining counts arise from $n-c$ draws with the other probabilities renormalized. Coupling by a common sequence of draws shows that $\Prob(A_{j-1}\mid C_j=c)$ decreases weakly in $c$. Its covariance with $\ind\{c\ge h\}$ is nonpositive, by multiplying oppositely signed differences on two independent copies. Induction gives
+$\Prob(A_j)\le\prod_{i\le j}\Prob(C_i\ge h)$.
+The marginal binomial central limit theorem gives $\Prob(C_i\ge h)\to\Phi(d_i/.3)$ where $\Phi$ denotes the standard normal CDF.
+
+Write $R$ for marginal test risk. Summing $\pi_j\Prob(A_{j-1}\setminus A_j)$ gives
+$R\ge\pi_1-\sum_{j=1}^9(\pi_j-\pi_{j+1})\Prob(A_j)-\pi_{10}\Prob(A_{10})$. It follows that
+\[
+ \liminf_{N\to\infty}\sqrt N(R-.1)
+ \ \ge\ d_1-\sum_{j=1}^9(d_j-d_{j+1})\prod_{i=1}^j\Phi(d_i/.3)
+ \ >\ .1673 .
+\]
+For the last comparison replace each $\Phi(x)$ by the rational upper bound
+\[\frac12+c\sum_{a=0}^s(-1)^a x^{2a+1}/[(2a+1)2^a a!].
+\]
+Use $(c,s)=(.39895,4)$ for $x\ge0$ and $(.39894,3)$ otherwise. This follows by integrating the Taylor bounds for the Gaussian density and using $.39894<1/\sqrt{2\pi}<.39895$. The resulting expression exceeds $.1673236$ by rational arithmetic. The gap between the lower and upper constants in Theorem 3 remains open. \hfill$\square$
+
+\newpage
+\hd{6\quad Restoring coverage}
+\sub{Proposition 4 (nested repair).}Suppose the row has a unique mode and its probabilities decrease weakly outwards on each side. Start at the mode. Repeatedly add the available neighbor with larger probability, taking the left one on equality. For a mass $t$, return the first prefix with cumulative mass at least $t$. These intervals are nested and have minimum anchored width at each $t$.
+
+\textit{Proof.} Each side is a sorted list. The merge takes a largest remaining probability at every step, so its prefix has maximum mass among all subsets of that cardinality. It is a mode-containing interval by construction. The first prefix to reach $t$ therefore has minimum width, and successive prefixes are nested. \hfill$\square$
+
+Fix an increasing grid of mass thresholds independently of calibration. Append a separate full-set fallback. Score a pair by the first index containing its label. Equivalently, compute the mass just \emph{before} the label joins the chain and find the first grid point \emph{strictly above} that mass. If none exists, use the fallback index. The strict comparison handles plateaus, including zero-probability labels. Deploy the $k$th smallest calibration index or the full set when $k=N$.
+
+Under exchangeability the test rank among all $N$ scores, breaking ties by independent continuous random numbers, is uniform. Rank at most $k$ ensures the test score is at most the selected index. Thus coverage is at least $k/N\ge1-\alpha$. The width claim is for actual mass targets. A full fallback can be wider, for instance with row $(0,1,0)$. One can also keep the bisection of Section 2 with the nested chain and a safe endpoint, by the nested argument of Theorem 1.
+
+\sub{Why the assumptions matter.}Without endpoint safety, even a nested family on two labels can fail. The constant row $(.9995,.0005)$ with true label 2 misses on the entire bracket. An explicit full fallback removes this separate issue. For a fixed i.i.d. law and fixed depth, let $\gamma$ be the smallest strictly positive excess risk above $.1$ among possible output thresholds, if any. There are at most $2^D$ outputs. Hoeffding's inequality and a union bound give probability at most $2^D e^{-2n\gamma^2}$ of returning one above target. The lower bound of Theorem 3 uses probabilities varying with $N$.
+
+\sub{A practical check.}On the row of Section 1, the chain is $[3,3]$, $[2,3]$, $[2,4]$, $[1,4]$. The repaired interval at $.80$ is $[2,4]$. Both procedures use three labels there, but only the repaired choice is consistent with the solution at $.89$.
+
+\sub{Relation to prior work.}First-entry calibration follows the nested-set framework \cite{nested,hist}. Neighbor expansion appears in ordinal APS \cite{lu}. The LMO-CPS preprint \cite{lmo} gives a two-interval nonnesting example, calibrates by minimum inclusion level and cumulative closure, and explicitly distinguishes the leftmost and highest-mass shortest intervals. Its agreement statement for one interval requires compatible tie choices. Proposition 4 makes the consistent choice explicit under the shape assumption. We claim no priority for these repair principles.
+
+General nonmonotone risk control already has severe counterexamples \cite{crc}, stability bounds \cite{stab} and sharp finite-grid rates \cite{grid}. The additional questions here concern the actual four-label geometry, the exact cost of the bisection path and the depth-uniform i.i.d. rate under a surely covering endpoint. The two sampling models have different worst cases. Neither theorem estimates an error rate on the data sets of \cite{min}.
+
+\newpage
+\hd{7\quad Reproducibility and scope}
+The companion \texttt{verify.py} enumerates anchored intervals directly, sorts by width and right endpoint, and runs bisection with rational numbers. It checks 3,024 combinations of $(N,h,D)$, all 5,005 calibration histograms in Proposition 2 and the rational certificate in Theorem 3. The optional replay runs three functions from the pinned implementation \cite{code} on synthetic inputs. It agrees on the returned thresholds to within $10^{-13}$ and exactly on the hit indicators in those histograms and the cases below.
+
+\begin{center}
+\begin{tabular}{@{}rrrcr@{}}
+\toprule
+$N$ & $h$ & Target & Holdout errors at $D=20$ & Coverage\\
+\midrule
+10 & 1 & 90\% & 10 & 0\%\\
+100 & 1 & 99\% & 18 & 82\%\\
+100 & 5 & 95\% & 94 & 6\%\\
+100 & 10 & 90\% & 100 & 0\%\\
+1000 & 100 & 90\% & 1000 & 0\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The exact results concern real arithmetic. Agreement on these cases does not imply equivalence under all floating-point roundoff. The supplied \texttt{repair.py} implements Proposition 4 and first-entry calibration. No empirical training data are used. The manuscript, derivations and checks were developed with OpenAI Codex agents, including six internal adversarial reviews. The results await independent peer review. No formal proof assistant was used.
+
+\begingroup
+\small
+\setlength{\parskip}{0pt}
+\renewcommand{\refname}{\color{ink}\sffamily\large References}
+\begin{thebibliography}{10}
+\setlength{\itemsep}{2.5pt}
+\bibitem{min} Z. Zhang, X. Chen, Y. Shi, L. L. Ma, Z. Xu and Y. Yan.
+\href{https://ojs.aaai.org/index.php/AAAI/article/download/40098/44059}{Minimum-Length Conformal Prediction Sets for Ordinal Classification}. AAAI, 2026. Algorithms 1--2, Definition 1, Lemma 1 and Theorem 2.
+\bibitem{pre} Z. Zhang et al. Provably Minimum-Length Conformal Prediction Sets for Ordinal Classification. \arx{2511.16845}, 2025. Appendices A.2--A.3.
+\bibitem{code} \href{https://github.com/xrty/OCP/tree/676fbca8aeb7a2ede586d821eaddc687a4fa78fc}{xrty/OCP}, \texttt{IMDB/ocp.py}, revision \texttt{676fbca}. Calibration (\code{14}{28}), sliding window (\code{68}{99}) and evaluation (\code{129}{143}).
+\bibitem{dkw} P. Massart. The tight constant in the Dvoretzky--Kiefer--Wolfowitz inequality. \emph{Annals of Probability} 18(3), 1269--1283, 1990.
+\bibitem{nested} C. Gupta, A. K. Kuchibhotla and A. Ramdas. Nested conformal prediction and quantile out-of-bag ensemble methods. \arx{1910.10562}.
+\bibitem{hist} M. Sesia and Y. Romano. Conformal Prediction using Conditional Histograms. NeurIPS, 2021. \arx{2105.08747}, Eq.~(11).
+\bibitem{lu} C. Lu, A. N. Angelopoulos and S. Pomerantz. Improving Trustworthiness of AI Disease Severity Rating in Medical Imaging with Ordinal Conformal Prediction Sets. \arx{2207.02238}, Algorithm 1.
+\bibitem{lmo} Z. Zhang, Z. Wang, Y. Shi and Y. Yan. Beyond Unimodality: Length-Minimizing Ordinal Conformal Prediction Sets with Controlled Fragmentation. \arx{2612.20524}v1, 2026. Sections 4.2 and 5.2, Appendix A.
+\bibitem{crc} A. N. Angelopoulos, S. Bates, A. Fisch, L. Lei and T. Schuster. Conformal Risk Control. ICLR, 2024. \arx{2208.02814}, Proposition 1.
+\bibitem{stab} A. N. Angelopoulos. Conformal Risk Control for Non-Monotonic Losses. \arx{2602.20151}, 2026.
+\bibitem{grid} T. Aldirawi, Y. Li and W. Guo. Conformal Risk Control under Non-Monotone Losses: Theory and Finite-Sample Guarantees. \arx{2604.01502}, 2026. Theorem 1 and Proposition 1.
+\end{thebibliography}
+\endgroup
+\end{document}
