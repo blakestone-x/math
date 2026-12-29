@@ -6,6 +6,16 @@
 
 **Priority correction (29 December):** [Allagan deficit-two asymptotics](Combinatorics/Allagan-Deficit-Two-Choice-Thresholds-0337-0344/README.md) are an independent certificate-based rediscovery of Yoon-Jong Lee's December 4–5 result; the eventual and exact finite threshold theorems remain distinct from that earlier work. The unrestricted sharp-adjunction conjecture was already refuted by [ElonSG/trureturing, PR #38249](https://github.com/the-omega-institute/trureturing/pull/38249) on December 2. Corrected PDFs, LaTeX and attribution are in the packet. No new claim on either earlier result.
 
+### 11:02 CST — major new analytic and quantum results
+
+| Priority | Result | Scope and evidence |
+|---:|---|---|
+| 1 | [Real zeros of Gaussian random cusp forms: full second-order weight asymptotic](Number-Theory/Ozkan-Random-Real-Cusp-Forms-Full-Second-Order-Weight-Asymptotic-20261229/README.md) | Exact two-term mean expansion with explicit convergent phase-averaged discrete Gaussian integral and compact hyperbolic arc density. Ghosh–Sarnak's matching leading and high-cusp heuristic predictions credited; actual Gaussian Petersson ensemble, not individual Hecke eigenforms. Two independent hard audits for each component. |
+| 2 | [Quadratic Clifford hierarchy bounds over finite fields with arbitrary prime-power root phases](Mathematical-Physics/Bhople-Pllaha-Romero-Clifford-Hierarchy-All-Prime-Power-Galois-Qudits-20261229/README.md) | All Galois prime-power qudit dimensions, arbitrary triangular block permutations, phase orders p^e. Additive Weyl conventions and weighted augmentation-ideal mechanism; no cyclic composite, optimality or hardware claim. [Binary source bound and Lean32 algebraic core](Mathematical-Physics/Bhople-Pllaha-Romero-Clifford-Hierarchy-Quadratic-Triangular-Bounds-20261229/README.md). |
+| 3 | [Shifted binomial rays: generic nonvanishing without a primitive-root assumption](Number-Theory/Li-Yuan-Zhang-Shifted-Binomial-Rays-Unit-Coefficients-No-Vanishing-20261229/README.md) | All coprime slopes and p not dividing ab(a−b); every residue recurs indefinitely, including generic p≤a proper-subgroup branch. Source p>a already known; divisible branches remain open. |
+
+All are internally independently audited; external priority provisional. Earlier formalized analytical cores: [Fisher–KPP actual exponential ramp/clamped loss](Analysis/Cao-Du-Ni-Zhang-Radial-Nonlocal-FisherKPP-General-Heavy-Tails-Exact-Acceleration-Clock-20261229/lean/README.md) and [BRW scalar barrier residual signs](Probability/Shi-CriticalFourDimensionalBRW-UniversalLoglogCorrections-UniformMovingStartAvoidance-20261229/lean/README.md), not full PDE or stochastic formal proofs.
+
 ### 10:44 CST — new complete answers and proof mechanisms
 
 | Priority | Result | Scope and evidence |
