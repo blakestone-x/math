@@ -1,6 +1,9 @@
 # One hundred and seventy-six research programs worth reading first
 
 
+**[Threshold-free Gaussian ensemble accessible information and optimal Gaussian measurement](Mathematical-Physics/Holevo-General-Gaussian-Ensemble-Threshold-Free-Accessible-Information-20261229/README.md)** · Complete dual of the preceding HGM result, including singular modulation and pure average modes. A Gaussian POVM attains the exact finite-dimensional covariance optimization over all competing measurements. [Five-page proof](Mathematical-Physics/Holevo-General-Gaussian-Ensemble-Threshold-Free-Accessible-Information-20261229/manuscript.pdf), dual hard audits; recent Dec2026 source explicitly identifies the rank-deficient modulation obstacle. Not a quantum-output channel or experimental claim.
+
+
 **[2024 OPAC counting-complexity question: #P-complete disjoint shortest paths in five layers](Graph-Algorithms/Pak-OPAC-13-5-3-Disjoint-Shortest-Lattice-Paths-SharpP-Complete-20261229/README.md)** · Full specified-pair unary 3D lattice question §13.5(3), by exact independent-set counting reduction, [four-page paper](Graph-Algorithms/Pak-OPAC-13-5-3-Disjoint-Shortest-Lattice-Paths-SharpP-Complete-20261229/manuscript.pdf); dual hard audits and source prior credited. Turing completeness, not minimal five layers or binary-coordinate membership.
 
 

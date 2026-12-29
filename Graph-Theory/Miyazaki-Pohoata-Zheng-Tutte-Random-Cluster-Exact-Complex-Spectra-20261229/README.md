@@ -14,3 +14,6 @@ The method constructs explicit simple planar marked-edge gadgets implementing tw
 [Manuscript (PDF)](manuscript.pdf) · [LaTeX source](manuscript.tex).
 
 Two independent cold proof reconstructions and director review passed. Manuscript compiled twice without substantive warnings. PDF SHA-256: `7c8e2afbecf7d5866f48ad69ec8b818a7e962b633aa1f558b34f4a4aefaedd01`.
+
+
+[Lean verification of actual local graph-state and all-complex spectral machinery](Lean-Actual-Complex-Spectral-Core/README.md): 146 declarations/292 reports including eigenbasis supplement; global gluing and analytic neighborhood and asymptotic count remain prose.

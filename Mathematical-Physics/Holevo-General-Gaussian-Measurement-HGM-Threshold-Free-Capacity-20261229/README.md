@@ -18,3 +18,6 @@ For a collection of Gaussian observables with matrices L_j, physical noise covar
 [Consolidated eleven-page manuscript](manuscript.pdf) · [LaTeX source](manuscript.tex). Two independent hard cold audits of each part, director primary-source and proof review. PDF SHA-256 `820ed4e1704bfd777ba3ecf5b71424a185e2c6e6dfe791cef1bcd615df2a52e3`.
 
 Related verified packet: [noiseless commuting quadrature entropy infimum and isotropic rank test](../Lian-Multimode-Quadratures-Sharp-Gaussian-Entropy-and-Rank-Criterion-20261229/README.md).
+
+
+Follow-up: [threshold-free accessible information for arbitrary Gaussian displacement ensembles, including singular modulation](../Holevo-General-Gaussian-Ensemble-Threshold-Free-Accessible-Information-20261229/README.md). Exact Gaussian optimal single-copy POVM via purification duality.
