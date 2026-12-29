@@ -1,0 +1,3 @@
+# Internal audit
+
+Two independent hard reviewers checked the same 13,124-byte smooth finite-hierarchy proof, including far-tail kernel differentiation, near-region dominated derivatives, even IFT, stationary global concavity/convexity, uniform boundary/localization, and coefficient envelope exact tuning. Two different independent hard reviewers checked the 9,896-byte fractional theorem, including parameter-dependent contraction, uniform epsilon cancellation, small-scale bounds and shell transfer. All four checks passed; prior current source, rolling 90-day/24-month/historical, own and live WRS found no exact match. Source Δ=0 explicitly omitted. Existing variational and cubic results credited. Internal AI audit not external peer review; priority provisional.

@@ -17,3 +17,5 @@ Compile twice using pdfLaTeX. Source SHA-256 8c91795f87ac0415dcf300b0789933c8655
 **Further degenerate branch:** [generic Δ=0 three-halves transition and Lean coefficient/profile verification](Delta-Zero-Three-Halves/README.md).
 
 **Infinitely flat activations:** [explicit global contraction examples exhibiting continuum exponents between 2 and 3 and refined log-shell law](Infinitely-Flat-Continuum/README.md).
+
+**Complete finite-order / fractional extension:** [every local pure-power exponent (1,2), finite-order tuning and Lean scalar core](Integer-Fractional-Cancellation-Hierarchy/README.md). Combined explicit examples span polynomial exponents (1,3], with log correction above two and local versus global scope as stated.

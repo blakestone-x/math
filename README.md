@@ -2,6 +2,12 @@
 
 **[Start here: ranked recent research highlights](REVIEW-FIRST-20261229.md)** · [Complete ranked index](TOP-RESULTS.md) · [Chronological releases](RELEASE-INDEX.md)
 
+### New proof candidates for outside review (29 December, 06:05 CST)
+
+- **[Integer and fractional neural-network cancellation hierarchy](Mathematical-Physics/Touboul-Random-Neural-Network-Degenerate-Sigmoids-Cubic-Complexity-20261229/Integer-Fractional-Cancellation-Hierarchy/README.md):** exact finite-order tunability and every local pure-power exponent (1,2); together with prior source and globally contractive flat family realizes polynomial exponents (1,3]. [Finite scalar Lean verification](Mathematical-Physics/Touboul-Random-Neural-Network-Degenerate-Sigmoids-Cubic-Complexity-20261229/Integer-Fractional-Cancellation-Hierarchy/Lean/FiniteHierarchy/README.md), analytic theorem prose.
+- **[Hamming distance spectrum rigidity beyond abelian Cayley](Discrete-Mathematics/Hayat-Khan-Odd-Abelian-Cayley-Distance-Integral-Negative-Type-20261229/Transmission-Regular-Hamming-Rigidity/README.md):** arbitrary connected transmission-regular graphs, odd prime-power q≥5, all d; exact ADE/tight-frame method. Unrestricted transmission regularity and q3 residual remain open; q6 known counterexample credited.
+
+
 ### New proof candidates for outside review (29 December, 06:01 CST)
 
 - **[Exact parking-sequence bijective trailer-independence and joint law](Combinatorics/Ehrenborg-Wagner-Yin-Continuous-Parking-Sequences-Exact-Joint-Law-20261229/README.md):** answers source Remark 5.2 in continuous a.e. and [exact integer](Combinatorics/Ehrenborg-Wagner-Yin-Continuous-Parking-Sequences-Exact-Joint-Law-20261229/Integer-Trailer-Independence/README.md) senses, with independent lucky probabilities and weighted component structure, [finite law in Lean](Combinatorics/Ehrenborg-Wagner-Yin-Continuous-Parking-Sequences-Exact-Joint-Law-20261229/Lean/ParkingLaw/README.md). Count formula prior.

@@ -1,0 +1,3 @@
+# Internal audit
+
+Two independent hard audits reconstructed exact 10,921-byte proof: distance spectral Gram projection, tight norms, root lattice discreteness, geodesic orthogonality, D parity, E6/7/8 discriminant arithmetic, A-coordinate integer prime-power covariance, unique simplex projections and full Cartesian adjacency from tuple counting. Both passed. Direct current source, 90-day/24-month and historical equivalent terms, live WRS and own/Kelvin checks found no matching scoped theorem. Suil O prior already gives general counterexample to transmission regularity at q=6; Egawa/Bang alternate hypotheses and root embedding priors acknowledged. No external peer review; priority provisional.
