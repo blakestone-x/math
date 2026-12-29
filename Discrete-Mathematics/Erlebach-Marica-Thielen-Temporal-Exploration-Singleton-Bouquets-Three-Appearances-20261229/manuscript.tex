@@ -1,0 +1,312 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\labelitemi}{$\bullet$}
+\title{Temporal vertex exploration on equal-cycle bouquets\\
+\large NP-completeness with three appearances per edge and one edge per snapshot}
+\author{Blake Stone\\Independent research with OpenAI research agents}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every fixed integer $L\ge3$, we prove NP-completeness of strict temporal
+vertex exploration on bouquets of cycles of length $L$, starting at
+their common hub, with exactly one available edge at every time and at
+most three appearances per static edge. The branch parameter of Erlebach,
+Marica and Thielen is exactly one, its smallest possible value.
+On promised explorable instances of the same static type, even with at
+most one edge per time and at most four appearances per edge, no
+polynomial-time approximation within $n^c$ exists for any fixed
+$c\ge0$ unless $\mathrm P=\mathrm{NP}$, where $n$ is the vertex count.
+The proof adapts the classical temporal-star construction and the
+triangle stretching technique of Bumpus and Meeks for the distinct
+temporal Euler circuit problem, using a new vertex-walk projection and
+a terminal sentinel.
+\end{abstract}
+
+\section{Model and prior work}
+
+We use the discrete-time, undirected, simple-graph model of Erlebach,
+Marica and Thielen \cite{emt}. The input consists of explicit snapshots
+$G_0,\ldots,G_{T-1}$ on a common vertex set $V$. The underlying graph is
+their union. A walk starts at a specified source at time zero,
+waits or traverses one available edge at time $t$, and arrives at
+time $t+1$. The temporal exploration problem (TEXP) is to visit
+every vertex as early as possible, without a requirement to return to
+the source. Its feasibility version asks whether this is possible
+by time $T$. Every static edge must appear at least once.
+
+The structural algorithm in \cite{emt} has running time
+$p\,2^{O(b+\beta)}T n^{O(1)}$, where $b$ counts the
+source and all vertices of static degree other than two, $\beta$ counts
+nontrivial chains delimited by these vertices, and $p$ counts feasible
+omitted-edge patterns. Its concluding Section 4 asks about further
+structural characterizations and the conditions on $b,p$.
+We show that the branch parameter $b$ alone cannot bound the complexity,
+even at its minimum value.
+
+Temporal vertex exploration hardness on stars and trees is classical
+\cite{akm}; the return-to-center version on stars with at most six
+labels per edge was established in \cite{amsr}, with subsequent
+sharp four-label star hardness established by Bumpus and Meeks
+\cite{bm}, Theorem 1 and Corollary 2. The latter authors' Lemma 3
+already uses triangle stretching and first/last appearance truncation
+to transfer star hardness to the \emph{temporal Euler circuit}
+problem, which requires traversal of each static edge exactly once
+and a return to the start. Our adaptation retains the close prior
+construction, changes the timing and proves soundness for arbitrary
+vertex-visiting walks, and applies to every fixed cycle length.
+Hardness of always-connected temporal graphs of pathwidth two
+\cite{bvz} and approximation results for always-connected graphs
+\cite{yamamoto} concern different restrictions. We make no
+always-connected snapshot claim.
+
+\section{Exact feasibility}
+
+\begin{theorem}
+For every fixed $L\ge3$, TEXP feasibility is NP-complete even under
+all the following simultaneous restrictions:
+\begin{itemize}
+\item The underlying graph is a simple bouquet of at least two cycles,
+each of length $L$, pairwise disjoint except for a common hub $s$,
+which is the source.
+\item The branch parameter is $b=1$, the treewidth and pathwidth are
+two, the feedback vertex number is one, and the girth is $L$.
+\item Every snapshot contains exactly one edge, and every static edge
+appears in at most three snapshots.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+We give the reduction in three steps, first recalling the precise
+four-label hard instances and then proving the new vertex-walk
+equivalence.
+
+\paragraph{Step 1: hard stars have distinct time labels.}
+Bumpus and Meeks \cite{bm}, Theorem 1, equations (1)--(3),
+give a polynomial-time reduction from simple-graph 3-colorability
+to return-to-center temporal star exploration. We use exactly
+their hard instances. For clarity we verify the distinct-label
+property needed for our snapshot restriction.
+
+Write the input vertices as $1,\ldots,h$, padding by isolated
+vertices if necessary to ensure $h\ge4$. Put
+\[
+ t_i^\xi=2ih^2+2\xi(h+1),\qquad \xi=0,1,2,3.
+\]
+For each vertex $i$, the corresponding primary star leaf has labels
+$t_i^0,t_i^1,t_i^2,t_i^3$. For each graph edge $\{i,j\}$ and each
+$\xi\in\{0,1,2\}$, a further star leaf has the four labels
+\[
+ t_i^\xi+2j-1,\quad t_i^\xi+2j,\quad
+ t_j^\xi+2i-1,\quad t_j^\xi+2i.
+\]
+By the cited theorem the temporal star admits a complete
+return-to-center exploration if and only if the graph is
+3-colorable.
+
+Each leaf has exactly four labels. Moreover, since
+$2h^2>6(h+1)$ for $h\ge4$, the ranges associated with distinct
+vertices are disjoint. Within any gap $(t_i^\xi,t_i^{\xi+1})$,
+the pairs of offsets $2j-1,2j$ are distinct for different
+neighbors $j$ and lie strictly between the gap endpoints.
+Thus all labels in the star are globally distinct. We may
+replace the distinct labels in increasing order by consecutive
+ranks starting at zero. This preserves existence of a strict
+walk: remove waiting steps at unused labels or insert such waits
+to invert the operation. The hard star now has exactly one edge
+per snapshot and polynomial explicit lifetime $T_0$.
+
+\paragraph{Step 2: enforce return with a sentinel.}
+Let $s$ be the center. Adjoin a new leaf $z$ whose sole label is
+the new final snapshot at time $T_0$. Set $T=T_0+1$.
+An unrestricted exploration of the augmented star exists by $T$
+if and only if the original star admits a return-to-center exploration
+by $T_0$. Indeed the latter walk can be padded by waiting at the center
+before taking the sentinel edge. Conversely, a complete exploration
+must take that edge at the final time, starting at the center with
+all other vertices already visited; there is no remaining time to
+visit another leaf. All ordinary leaves still have four appearances,
+the sentinel one, and exactly one edge is available at each time.
+
+\paragraph{Step 3: stretch each leaf into a cycle.}
+Replace each leaf $i$ of the augmented star by a path on $L-1$
+vertices
+\[
+ w_{i,1},w_{i,2},\ldots,w_{i,L-1}.
+\]
+Join both endpoints to $s$; these paths are otherwise disjoint.
+Write $w_j=w_{i,j}$ within a block concerning leaf $i$.
+
+Each original time has exactly one active star edge $si$. Replace
+that time by $L$ nominal substeps, making available only the
+following listed edge at the given substep:
+\[
+\begin{array}{c|c|l}
+\text{substep}&\text{edge}&\text{omission rule for ordinary leaves}\\ \hline
+0&s w_1&\text{omit at the last label of }si\\
+1&s w_{L-1}&\text{omit at the first label of }si\\
+j+1,\ 1\le j\le L-2&w_jw_{j+1}&\text{omit at the last label of }si.
+\end{array}
+\]
+For the sentinel leaf no omission rule is applied.
+An omitted substep has no available edge. Each ordinary petal edge
+is therefore exposed exactly three times: its first attachment
+and internal path omit the last of the four original labels, and
+its final attachment omits the first. Every sentinel petal edge
+is exposed once.
+
+Delete all empty nominal substeps. The resulting lifetime $D$
+is at most $LT$, and every snapshot contains exactly one edge.
+Removing these empty substeps has no effect on existence of a
+strict temporal walk, because a walk could only wait in them;
+conversely those waits can be reinserted. It is convenient to
+prove equivalence on the nominal timeline.
+
+\emph{Completeness.}
+Take a return-to-center exploration of the old star, then its final
+sentinel entry. Every ordinary entry from the center occurs before
+the last label of its leaf, since it must later exit that leaf.
+Every ordinary exit occurs after the first label, since it was
+preceded by an entry. Simulate an entry into petal $i$ by using
+substep zero to reach $w_1$, waiting at substep one, then following
+the internal path in order. This reaches $w_{L-1}$ and covers all
+the petal vertices. For an exit, wait at $w_{L-1}$ during
+substep zero and use the final hub attachment at substep one;
+wait through the remaining internal substeps. Simulate waits
+by doing nothing throughout the corresponding block. At block
+boundaries the simulator is in the hub or the final endpoint
+of the appropriate petal. Every needed edge is available under
+the omission rules; the sentinel entry uses its full block.
+All petal vertices and the hub are visited, completing exploration.
+In particular, this argument remains valid if the original
+return-to-center walk visits a leaf more than once.
+
+\emph{Soundness.}
+Consider any complete vertex exploration of the constructed graph,
+not necessarily an Euler circuit, and expand waits at omitted
+nominal times. Project every vertex of petal $i$ to old leaf $i$,
+and the hub to itself. Each nominal block can affect only its
+unique active petal and the hub. Thus the projected transition
+between its two boundaries is a wait or a move on the corresponding
+available old star edge, either of which is legal.
+We must additionally show that all petal visits are detected at
+boundaries.
+
+Suppose a block starts at the hub and a move into the active petal
+occurs. An entry at substep zero reaches $w_1$; the only possible
+further hub edge is at substep one and is incident instead with
+$w_{L-1}\ne w_1$. No internal move is offered between these
+substeps. Entry at substep one leaves no later hub edge in the
+block. So no newly entered petal can be exited within that same
+block. If the block starts in its active petal, this petal has
+already been recorded at the initial boundary; an exit and
+reentry can only concern the same petal. If it starts in an
+inactive petal, the walk can only wait. These assertions are
+unchanged when some listed edges are omitted. Therefore every first
+petal entrance is recorded at an end boundary, and visiting every
+new vertex implies visiting every original leaf in the boundary
+sequence. Reading that sequence gives a complete exploration
+of the augmented star and hence a return-to-center exploration
+of the original hard star.
+
+Finally the construction has polynomial explicit size for fixed
+$L$. The hub has degree $2m\ge4$ for $m$ petals and every other
+vertex degree two, so $b=1$. Every simple cycle lies in a single
+petal, giving girth $L$. Deleting the hub leaves disjoint paths,
+and at least one cycle exists, so the feedback vertex number
+is one. Bags $\{s,w_{i,j},w_{i,j+1}\}$, ordered along each
+petal and then across petals, give a path decomposition of width
+two; the presence of a cycle forces treewidth at least two.
+Thus both widths equal two. NP membership follows by checking
+a certificate consisting of the explicit vertex-time sequence.
+\end{proof}
+
+\section{Approximation on promised explorable instances}
+
+\begin{theorem}
+Fix $L\ge3$ and $c\ge0$. Unless $\mathrm P=\mathrm{NP}$,
+no polynomial-time algorithm returns a valid temporal exploration
+with arrival time at most $n^c$ times the minimum arrival time,
+even on promised explorable equal-cycle bouquets of length $L$
+with source at the hub, at most one available edge per snapshot,
+and at most four appearances of each static edge. Here $n$ is
+the number of vertices, not the total explicit input size.
+\end{theorem}
+\begin{proof}
+Take an instance from Theorem 1, with $n$ vertices and actual
+lifetime $D$ after empty substeps were removed. Let
+\[
+ H=(n^{\lceil c\rceil+1}+1)(D+1).
+\]
+Append empty snapshots at times $D,\ldots,H-1$. From time $H$
+onward, append one tour around each cycle, starting and ending
+at the common hub before touring the next cycle. Each step of
+this suffix makes only the edge of that step available.
+Exactly one extra appearance per static edge is introduced
+because each cycle is toured once and different cycles have
+disjoint edge sets. The input still has the same underlying
+graph; the edge appearance count is at most four.
+Every padded instance is explorable: wait at the hub until time
+$H$ and follow the appended tours. The horizon and the entire
+explicit input remain polynomial in the original instance size,
+since $c$ is fixed.
+
+For an original yes-instance, the minimum arrival is at most
+$D$, so the hypothetical approximation returns a walk arriving
+before $H$, since $n^cD<H$. For an original no-instance, the
+empty gap permits no new vertex visit, so no exploration can
+arrive before $H+1$. Comparing the returned arrival with $H$
+would decide the NP-complete problem of Theorem 1.
+\end{proof}
+
+The gap construction adapts the classical delayed-exploration
+idea for temporal stars; our claim is its coexistence with the
+stated bouquet, unit-branch, singleton-snapshot and bounded
+appearance restrictions. In particular the promised instances
+are \emph{explorable}, not connected at every time, and the
+approximation factor is measured in vertex count rather than
+input length. We do not claim optimality of the appearance
+caps. The first theorem imposes exactly one edge per snapshot,
+whereas the approximation theorem permits empty snapshots.
+
+\section*{Research disclosure}
+This work was developed using AI-assisted mathematical research
+and independent internal proof audits. It is not peer-reviewed.
+The temporal-star hardness and the triangle stretching/first-last
+truncation mechanism of Bumpus and Meeks are essential prior
+work and explicitly credited. The specific candidate contribution
+is the arbitrary-cycle-length, singleton-snapshot vertex-walk
+reduction at the minimum branch parameter, together with the
+bounded-appearance promised-instance gap.
+
+\begin{thebibliography}{9}
+\bibitem{emt} T. Erlebach, E. Marica, C. Thielen,
+\emph{Exploring one chain at a time: A structural approach to
+optimal temporal graph exploration}, arXiv:2612.37535v1, 2026,
+Definitions 1--6 and Section 4.
+\bibitem{akm} E. Aaron, D. Krizanc, E. Meyerson,
+\emph{DMVP: foremost waypoint coverage of time-varying graphs},
+WG 2014, arXiv:1407.7279.
+\bibitem{amsr} E. C. Akrida, G. B. Mertzios, P. G. Spirakis,
+C. L. Raptopoulos,
+\emph{The temporal explorer who returns to the base},
+J. Comput. System Sci. 120 (2021), 179--193;
+preliminary arXiv:1805.04713, Theorem 3.
+\bibitem{bm} B. M. Bumpus, K. Meeks,
+\emph{Edge exploration of temporal graphs}, Algorithmica
+85 (2023), 688--716.
+DOI: \href{https://doi.org/10.1007/s00453-022-01018-7}
+{10.1007/s00453-022-01018-7}.
+Theorem 1, Corollary 2, Lemma 3 and Corollary 4;
+preprint arXiv:2103.05387v3, Lemma 3.3 and Corollary 3.4.
+\bibitem{bvz} H. L. Bodlaender, T. C. van der Zanden,
+\emph{On exploring always-connected temporal graphs of small
+pathwidth}, Inform. Process. Lett. 142 (2019), 68--71.
+\bibitem{yamamoto} M. Yamamoto, \emph{Tight linear inapproximability for the
+temporal graph exploration problem}, Theor. Comput. Sci.
+1088 (2026), 116282.
+\end{thebibliography}
+\end{document}
+

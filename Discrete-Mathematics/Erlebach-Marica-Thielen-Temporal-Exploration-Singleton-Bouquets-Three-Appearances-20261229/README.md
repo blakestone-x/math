@@ -1,0 +1,5 @@
+# Temporal vertex exploration hardness at minimum branch parameter
+
+Strict unit-time temporal vertex exploration is NP-complete even on equal-length cycle bouquets with arbitrary fixed girth L≥3, branch parameter b=1, pathwidth/treewidth 2, feedback vertex number 1, exactly one edge per snapshot, and at most three appearances per static edge. Separately, promised explorable instances with at most one edge per snapshot and four appearances per static edge admit no fixed polynomial vertex-count-factor approximation unless P=NP. The source temporal star hardness and Bumpus–Meeks exact edge-Euler triangle stretching/truncation are prior and explicitly credited; new scope is vertex coverage for arbitrary L, singleton and promise. No appearance-cap optimality or input-size approximation factor claim.
+
+[Proof](manuscript.pdf) · [LaTeX](manuscript.tex). Fresh two independent hard audits of the strongest three/four-appearance reduction and renewed exact prior gate, provisional priority. No external review or whole-theorem Lean proof.
