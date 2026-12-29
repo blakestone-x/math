@@ -10,3 +10,7 @@ Substantial AI assistance disclosed; no external peer review.
 
 
 [Stronger dimension-three companion](../Werman-ChiralReconstructions-DimensionThree-SixPoints-FullCounterexample-AntipodalGaleSignGraph-20261229/README.md) with d2 affirmative construction and smallest failing dimension.
+
+## Lean finite algebra supplement
+
+[Lean verification of Werman dimension-four exact finite algebra and data](Lean-D4-Exact-Algebra/README.md). 28 actual declarations and 56 axiom reports (54 standard three axioms, two propext-only), six mathematical modules and successful standalone importer in two independent fresh pinned builds. Kernel checks seven literal Gale pencil equations, unique singular line, impossibility of positive real rank-two factor, exact integer/real Gale annihilation and all sorted triple minors, all seven Radon dependency agreements and exact scaled camera products, positive homogenizers and mixed depth signs. Camera rank minors, geometric equivalence with reconstruction, Radon uniqueness and the full higher-dimensional chirality theorem remain prose; no claim of full Lean proof of the geometric theorem.
