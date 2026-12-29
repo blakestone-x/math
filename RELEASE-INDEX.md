@@ -104,6 +104,11 @@
 
 **[Depth-one QAOA: opposite finite-size signs in mixed and pure spin glasses](Mathematical-Physics/Khan-Boulebnane-Larson-Shaydulin-QAOA-FiniteSize-Sign-20261229/README.md)** · Fixed mixed covariance z+z³/100 has higher finite-size energy than the thermodynamic value at every global optimal angle and every n; every fixed pure q≥2 has a negative leading finite-size correction, asymptotic −π²(log q)^{3/2}/8. Two cold audits; earlier Kuprel counterexample credited. No depth≥2 or joint q,n threshold.
 
+
+**[Pittel's universal rank central limit theorem](Probability/Pittel-LargeImbalance-UniversalRankCLT-20261229/README.md)** · Universal explicit centering and Gaussian fluctuations at every divergent imbalance ratio; sharp variance and bounded-influence deferred acceptance. Actual stable selection distribution only, DA mean and variance. Two cold audits per component, director reconstruction; source function credited.
+
+**[Exact finite-mean group-arrival restaurant limit and stick-independence classification](Probability/Bjornberg-Mailler-GroupArrival-FiniteMean-StickIndependence-20261229/README.md)** · Every finite mean group size, exact ℓ¹ limiting weights without LlogL, exact transforms and iid stick fraction classification iff deterministic group size. Explicit source Proposition 1.3 correction, two cold audits and director review; classical prior credited.
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.

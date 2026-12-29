@@ -1,0 +1,141 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\begin{document}
+\title{Women's total rank in highly imbalanced random stable matching:\\ a universal centered central limit theorem}
+\author{Blake Stone\\AI-assisted independent research}
+\date{December 29, 2026\\Candidate manuscript: external review and priority pending}
+\maketitle
+\begin{abstract}
+In the independent uniform preference model with $n$ men and $m$ women, we study the total rank $R$ of the men-optimal stable partners in the women's preference lists. Throughout $m/n\to\infty$, we obtain $\Var R\sim n^3/12$ and a Gaussian limit centered at $n(n+1)f(\log(m/(m-n)))$, where $f(t)=t^{-1}-(e^t-1)^{-1}$ is Pittel's rank function. The mean differs from this center by $O(n^2/m)$. The two ingredients are an Efron--Stein argument controlling how DA discrepancies propagate under replacement of an individual preference list and an exact coupon-collector representation with a quantitative bound on repeated draws.
+\end{abstract}
+\section{Setting and statement}
+Each of $n$ men independently ranks all $m\ge n$ women uniformly, and each woman independently ranks all $n$ men uniformly. All lists are independent, strict and complete. Let $R$ be the sum over matched women of the rank of their assigned husbands in the men-proposing deferred acceptance (DA) output. Rank one is best. Pittel \cite{pittel} studied this asymmetric model and the function $f$ in the rank asymptotics; his Theorem 1.3 gives uniqueness with probability tending to one when $m/n\to\infty$.
+
+\begin{theorem}
+Let $m/n\to\infty$ and $n\to\infty$. Put
+\[
+s=\log\frac{m}{m-n},\qquad f(t)=\frac1t-\frac1{e^t-1},\quad f(0)=\tfrac12.
+\]
+Then
+\[
+\E R=n(n+1)f(s)+O(n^2/m),\qquad \Var R\sim n^3/12,
+\]
+and
+\[
+\frac{R-n(n+1)f(s)}{n^{3/2}}\ \Longrightarrow\ N(0,1/12).
+\]
+The distributional conclusion, with this same deterministic center, also holds for any measurable selection of a stable matching. The expectation and variance assertions are only for the DA output.
+\end{theorem}
+
+The exact function $f$ is not claimed as new. The quantitative additive mean bound and fluctuation result are the proposed contribution. We give separate proofs of mean and variance. Constants in all estimates below are absolute for $m\ge4n+4$.
+
+\section{Sequential insertion}
+It is permissible to insert men one at a time, follow the current free-man chain until the first vacancy is filled, then insert the next man; DA scheduling invariance \cite{gale} gives the same final men-optimal output. Reveal male lists lazily. Each next unexplored entry is uniform among untried women conditional on the past. Every vacant woman is untried by all men, and once occupied a woman never becomes vacant. Thus at every proposal the probability to fill a vacancy is at least $1-n/m$. The number $J$ of occupied-target proposals in an insertion conditional on its starting history satisfies
+\[
+\Pp(J\ge k\mid\text{past})\le(n/m)^k,\qquad
+\E J,\ \E J^2=O(n/m).
+\]
+Over all $n$ insertions let $J_{\rm all}$ denote the total occupied hits, so $\E J_{\rm all}=O(n^2/m)$. Since there are exactly $n$ first proposals and $n+J_{\rm all}$ total proposals, the number of non-first-choice proposals is $J_{\rm all}$.
+
+\section{Explicit expectation by a coupon collector}
+\paragraph{Exact representation.}
+For each proposal, draw independent uniform woman labels until the first label not already tried by the current man. Skip repeated draws. This reproduces the lazy independent male permutations exactly. A skipped draw necessarily targets an already occupied woman; the first occurrence globally of a woman always fills a vacancy. Hence the full draw sequence stops exactly at its $n$th distinct label. Write $N_j$ for total draws of woman $j$ by that time, $P_j$ for actual proposals to her, and $Z=\sum_j(N_j-P_j)$ for skips. Occupied women are precisely those with $N_j>0$.
+
+Conditional on the proposal and comparison transcript and the male lists, the absolute ranks of the $P_j$ suitors of each woman form a uniform $P_j$-subset of $[n]$. The transcript constrains only within-suitor relative order, and these constraints factor across women; each absolute rank subset has the same number of compatible permutations. The final holder is the minimum rank in this subset, whose mean is $(n+1)/(P_j+1)$ by exchangeability of the gaps. Therefore
+\begin{equation}
+\E R=(n+1)\E\sum_{j:N_j>0}\frac1{P_j+1}.
+\label{meanrank}
+\end{equation}
+Replacing $P_j$ by $N_j$ changes the right side by a nonnegative amount at most $(n+1)\E Z$.
+
+\paragraph{Deduplication error.}
+Write $M_i$ for man $i$'s number of actual proposals. If he previously tried $k$ labels, before his next actual proposal the mean number of skips is $k/(m-k)\le k/(m-n)$. All tried women are occupied, so $k\le n$. The active man and his prefix are known before the skipped draws, and there are at most $nm$ actual proposals. Summing conditional expectations before each gives
+\[
+\E Z\le \frac1{m-n}\E\sum_{i=1}^n\binom{M_i}{2}.
+\]
+
+We verify uniformly $\E M_i^2=O(1)$. After any actual-proposal history, the expected number of remaining proposals is at most $(n+1)/(1-n/m)$: there are at most $n+1$ remaining free-chain segments and each terminates with conditional probability at least $1-n/m$ at each step. When man $i$ is held, a proposal can displace him only if it targets his current wife, with conditional probability at most $1/(m-n)$. Thus the expected number of future displacements is at most $(n+1)/[(1-n/m)(m-n)]$. The number of future free episodes for $i$ is bounded by one plus this number of displacements (counting an ongoing or pending initial episode); each episode has conditional mean length at most $1/(1-n/m)$, since a vacancy ends it. By summation of conditional episode-length expectations the expected number of future own proposals is bounded by an absolute constant $C$ from any history. In particular $\E M_i\le C$. Conditioning just after each own proposal and counting later own proposals gives $\E\binom{M_i}{2}\le C\E M_i\le C^2$. Hence
+\[
+\E Z=O(n/m),
+\]
+and the replacement error in \eqref{meanrank} is $O(n^2/m)$.
+
+\paragraph{Poisson reference.}
+Realize iid labels as the marks of a superposition of $m$ independent rate-one Poisson processes. Let $S$ be the $n$th order statistic of their exponential first-arrival times. There are $n-1$ early processes and a single last process whose count is one. Conditional on $S=t$ and the identities of these processes, each early first-arrival time has the exponential law truncated below $t$ (by the independent exponential joint density); subsequent independent Poisson increments are unaffected. Each early count thus has the zero-truncated Poisson$(t)$ marginal. For $X\sim\operatorname{Poisson}(t)$, integrate the probability generating function to find $\E(1/(X+1))=(1-e^{-t})/t$ and so
+\[
+\E[1/(X+1)\mid X>0]=f(t).
+\]
+Consequently the reference expectation in \eqref{meanrank} is exactly $(n+1)[(n-1)\E f(S)+1/2]$.
+
+Exponential spacings give
+\[
+\E S=\sum_{j=0}^{n-1}(m-j)^{-1},\qquad
+\Var S=\sum_{j=0}^{n-1}(m-j)^{-2}.
+\]
+Comparison with $\int_0^n(m-x)^{-1}dx=s$ bounds $0\le s-\E S\le (m-n)^{-1}-m^{-1}=O(n/m^2)$ and $\E(S-s)^2=O(n/m^2)$. The function $f$ is analytic at zero, with expansion $f(t)=1/2-t/12+O(t^3)$, and both its first two derivatives are bounded on $[0,\infty)$ (differentiate its definition on $[1,\infty)$). Taylor's theorem gives $\E f(S)=f(s)+O(n/m^2)$ and $1/2-f(s)=O(n/m)$. The reference expectation therefore differs from $n(n+1)f(s)$ by $O(n^3/m^2+n^2/m)=O(n^2/m)$. Together with deduplication this proves the mean claim.
+
+\section{A bounded-influence estimate}
+Let $U_i$ be the rank of man $i$ at his first-choice woman, whether or not ultimately assigned to her. Define $D=R-\sum_i U_i$.
+\begin{lemma}\label{bound}
+$\Var D=O(n^4/m)$.
+\end{lemma}
+\begin{proof}
+We apply Efron--Stein \cite{efron} to the independent full preference lists, resampling one list at a time. The two types of influence are controlled below.
+
+\paragraph{Men.}
+For replacement of the list of man $i$, run DA on all other men first, keeping his original rank among all $n$ men in women's lists. The base correction $D_0$ ignoring $i$ is shared. Insert $i$ with either list. If the first proposal hits a vacancy, $D-D_0=0$. If $J\ge1$ occupied hits occur first, each such proposal shifts holder rank sum by at most $n$, the vacancy contributes a rank at most $n$, and $U_i$ is subtracted; $|D-D_0|\le2nJ$. The geometric bound of Section 2 yields mean squared difference between the two outputs $O(n^3/m)$. Summing over $n$ men gives $O(n^4/m)$.
+
+\paragraph{Women: a rare trigger.}
+Fix woman $j$ and share all lists except her resampled female list. Insert men in the same order in both worlds. All female lists may be revealed initially; male lists are revealed only as needed. The runs agree until $j$ receives a non-first-choice proposal or receives her second proposal, whichever occurs first. If neither occurs, any rank difference at $j$ exactly cancels in $D$ because she either never receives a proposal or holds her sole first-choice proposer. The trigger event coincides with an occurrence in the first world, since the runs agree up to it. By symmetry of woman labels, its probability for $j$ is at most
+\[
+\frac{2\E J_{\rm all}}m=O(n^2/m^2),
+\]
+since at most $J_{\rm all}$ women ever receive non-first-choice proposals and at most $J_{\rm all}$ receive multiple proposals.
+
+\paragraph{Women: two-world discrepancy coupling.}
+On a trigger, mark $j$, its free proposer and its holder (if any) dirty. These are at most three entities. All others are clean; marks are permanent. Complete the ongoing insertion separately in each world, then resume shared insertions in common until a dirty target forces another split. Here are the detailed invariant and bounds.
+
+Globally reveal each shared male permutation to the maximum prefix needed in either world, allowing one pending entry. Its next fresh entry is uniform among globally unexposed labels conditional on the full joint history, since no decision uses later entries. Maintain:
+\begin{itemize}
+\item[$\bullet$] Clean women have identical statuses in both worlds, vacant or holding the same clean man; dirty women hold only dirty men, and dirty men are held only by dirty women.
+\item[$\bullet$] Clean men have identical tried prefixes and held statuses in the worlds.
+\item[$\bullet$] Every entry already globally revealed but not yet tried in one world is a dirty destination (except a pending common proposal, immediately processed or marked dirty).
+\end{itemize}
+These hold at the trigger before processing its pending proposal. In a separated chain the free man is dirty. Before processing any proposal, mark its target and any holders of that target in either world. If newly dirty, the woman previously had identical statuses, so at most one additional man is marked. If the free man was held in the other world its wife was already dirty by the invariant. Processing either displaces a now-dirty man, leaves the dirty proposer free, or ends the chain. The invariant persists, including the globally revealed-prefix property because every target in the separate chain is marked. This works also while one chain has already finished and the other is still running. At both-chain completion all inserted men are matched.
+
+A previously globally revealed trial in a separated chain targets a dirty woman and adds no new dirt. A fresh global revelation adds at most three entities. At most $2n+2$ women have been visited or have pending revealed destinations across both worlds, as every processed target remains occupied in its world. Thus every fresh global reveal has conditional probability at least $p=1-(2n+2)/m\ge1/2$ to hit a globally untouched woman, a vacancy that immediately ends its current chain. The number of fresh reveals in a separate chain is stochastically dominated by a geometric variable with parameter $p$ (iterate at successive fresh revelation times; known trials may terminate earlier). Its new-dirt increment has uniformly bounded first and second conditional moments. Completing two chains sequentially preserves these bounds by conditional expectation and $(a+b)^2\le2(a^2+b^2)$. This controls the initial trigger insertion's total dirty size $S_0$ with $\E[S_0^2\mid\text{trigger history}]\le C$.
+
+At every subsequent insertion, its new man is clean, and the common chain remains identical until a dirty target or a terminal vacancy. In the common chain the free man is clean, its current prefix coincides in both worlds, and the next recipient is uniform among at least $m-n$ labels. If the dirty size is $S$, each shared step hits dirt with conditional probability at most $S/(m-n)$ and ends in a globally untouched vacancy with probability at least $p$. Hence the probability of splitting is at most
+\[
+\sum_{k\ge0}(1-p)^k S/(m-n)=O(S/m).
+\]
+On splitting, mark the proposer and complete two separate chains under the previous rule. Conditional on the split, the new-dirt increment has bounded first and second moments; absent a split, no dirt is added. Writing $\Delta S$ for the increment gives
+\[
+\E[\Delta S\mid\text{past}],\quad \E[(\Delta S)^2\mid\text{past}]\le CS/m.
+\]
+Since $S\ge1$, it follows that $\E[(S+\Delta S)^2\mid\text{past}]\le(1+C'/m)S^2$. At most $n$ later insertions occur, so conditional on trigger history the final size has $\E S_{\rm final}^2\le C\exp(C'n/m)=O(1)$.
+
+At termination clean men's assigned women and ranks agree. Each dirty man's rank contribution changes by at most $n$. Moreover every man with first choice $j$ is dirty: the sole pre-trigger first proposer (if present) is marked as holder, the trigger proposer is marked, and every subsequent first proposer to $j$ targets dirt. Hence the initial-rank sum changes by at most $nS_{\rm final}$. Thus $|D-D'|\le2n S_{\rm final}$ on a trigger and equals zero otherwise. Trigger rarity gives $\E(D-D')^2=O(n^4/m^2)$ per woman. Summing over $m$ women and the male estimates, Efron--Stein proves the lemma.
+\end{proof}
+
+\section{Central limit theorem and scope}
+Conditional on male lists, the initial ranks $U_i$ are samples without replacement among men sharing each first-choice woman and independent across women. Keep one representative per such woman and replace the others by independent discrete uniform $[n]$ variables. This yields $n$ independent uniform ranks even unconditionally, because their conditional joint law is constant. The difference from the original sum has conditional mean zero and conditional variance at most $2\sigma_n^2 K$, where $\sigma_n^2=(n^2-1)/12$ and $K$ counts replaced entries: the deleted ranks have nonpositive covariances and the new ones are independent. By the pair-collision bound $\E K\le n(n-1)/(2m)$. Therefore the difference is $o(n^{3/2})$ in $L^2$. The reference independent sum has mean $n(n+1)/2$, variance $n\sigma_n^2\sim n^3/12$ and a triangular-array CLT by bounded summands. Thus $\sum U_i$ has the same limiting variance and Gaussian fluctuation.
+
+By Lemma~\ref{bound}, $D-\E D=o(n^{3/2})$ in $L^2$. Slutsky's theorem and Cauchy--Schwarz yield the claimed variance and exact-expectation-centered CLT. Section 3 replaces the center by the explicit deterministic expression, its error $O(n^2/m)=o(n^{3/2})$. Pittel's uniqueness probability transfers convergence in distribution to any stable matching selection, without any assertion about its mean or variance.
+
+In particular if $m\sim\lambda n^{3/2}$ with $0<\lambda<\infty$, the raw centering $n(n+1)/2$ leads to limiting mean $-1/(12\lambda)$ and variance $1/12$, using $f(s)=1/2-s/12+O(s^3)$. For $m/n^{3/2}\to\infty$ that shift vanishes; for slowly diverging $m/n$ the exact $f(s)$ center incorporates all necessary higher-order corrections. The result is specific to strictly independent uniform preferences, not correlated or truncated lists, nondivergent size ratios or arbitrary stable-selection moment claims. External validation remains pending.
+
+\begin{thebibliography}{9}
+\bibitem{pittel} B. Pittel, On likely solutions of the stable matching problem with unequal numbers of men and women, \href{https://arxiv.org/abs/1701.08900}{arXiv:1701.08900v2}.
+\bibitem{gale} D. Gale and L. S. Shapley, College admissions and the stability of marriage, \emph{Amer. Math. Monthly} 69 (1962), 9--15.
+\bibitem{efron} B. Efron and C. Stein, The jackknife estimate of variance, \emph{Ann. Statist.} 9 (1981), 586--596.
+\end{thebibliography}
+\end{document}
+
