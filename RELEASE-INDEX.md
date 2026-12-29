@@ -185,6 +185,9 @@
 
 **[Brox diffusion: all compact bounded-variation occupation functions](Probability/Pacheco-PerezRojas-Brox-BoundedVariation-RawOracle-20261229/README.md)** · Joint raw and bridge-oracle functional stable limits and exact risks in arbitrary continuous recurrent potentials, including nowhere-differentiable ones. Jump-only limit, continuous BV contributes zero. Recent regular-SDE BV result credited; two cold audits. [Paper](Probability/Pacheco-PerezRojas-Brox-BoundedVariation-RawOracle-20261229/manuscript.pdf).
 
+
+**[Common planar convex reptiles: exact square-free classification](Geometry/Colthurst-CommonReptiles-ConvexBody-SquarefreeClassification-20261229/README.md)** · Complete convex-body case of Colthurst §9(2), all m,n. A common convex reptile exists iff one order or their product is square; stronger rational side-length rank exactly two for every nonsquare convex reptile. Two independent cold audits. Unrestricted nonconvex/fractal conjecture open. [Paper](Geometry/Colthurst-CommonReptiles-ConvexBody-SquarefreeClassification-20261229/manuscript.pdf).
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
