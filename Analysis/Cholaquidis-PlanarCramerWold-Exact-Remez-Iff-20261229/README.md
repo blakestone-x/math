@@ -10,3 +10,6 @@
 
 
 [Five-page proof](manuscript.pdf) · [All-dimensional arbitrary-slow companion](../Cholaquidis-CramerWold-ArbitrarilySlow-Inverse-Minimax-20261229/README.md). Dual hard independent audits; no statistical sufficiency for arbitrary direction designs.
+
+
+**All-dimensional companion:** [Exact unrestricted probability-law necessity](../Cholaquidis-AllDimensions-CramerWold-Exact-Remez-Iff-20261229/README.md) extends the criterion in every dimension by a different polynomial method. This planar paper retains the stronger sharp Sobolev exponent.

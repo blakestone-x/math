@@ -368,6 +368,16 @@
 
 
 
+**[All-dimensional exact logarithmic Cramér–Wold stability criterion](Analysis/Cholaquidis-AllDimensions-CramerWold-Exact-Remez-Iff-20261229/README.md)** · For unrestricted compactly supported probability laws in every dimension, determining angular-gap directions yield logarithmic inverse W1 stability iff homogeneous Remez constant finite. Statistical necessity for every supported known design. A degree-uniform weighted polynomial L1 gradient bound and differential-symbol projection yield a stronger all-d result beyond planar factorization. [Five-page proof](Analysis/Cholaquidis-AllDimensions-CramerWold-Exact-Remez-Iff-20261229/manuscript.pdf), dual hard audits; full Sobolev s+1 sharp exponent only planar companion.
+
+**[Four-point max-norm: actual Lean geometric reduction and cyclic row seam](Geometry/Natalchenko-Sagdeev-FourPoint-MaxNorm-ThreeColors-20261229/Lean/README.md)** · 9 modules, 37 theorems and 74 standard-only axiom reports; literal all-six-distance degenerate reduction to 1D reflection-polychromatic hypothesis (AP unconditional), cyclic reflection/normalization and large odd row shifted seam. Independent fresh pinned replay. Nondegenerate triangle/source and rest of global cyclic/computational certificate remain prose/computation.
+
+
+
+**[Generalized Fisher–Hartwig state determinant: asymmetric vanishing roots](Analysis/Ahag-Czyz-Perala-Virtanen-FisherHartwig-ColocatedAmplitudeJumps-20261229/README.md)** · All positive real root orders a_i and arbitrary co-located amplitude jumps b_i, arbitrary smooth factor, exact logarithmic coefficient ½Σ(a_i²+b_i²) and finite renormalized limit. [Six-page companion](Analysis/Ahag-Czyz-Perala-Virtanen-FisherHartwig-ColocatedAmplitudeJumps-20261229/manuscript.pdf) builds on the full no-jump result with complex-scaled outer factors; two hard cold audits. Pure nonvanishing jumps and mixed class not claimed in this paper.
+
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 **Geometric entropy priority correction (28 December):** [He WRS-P004712-v1](https://worldresearchstate.com/research/papers/WRS-P004712/v/1/) already covers all labelled Euclidean varying-radius regimes, including near-diameter cube and torus. [Exact packet comparison](Probability/Vippathalla-Coon-Badiu-Random-Geometric-Graph-Entropy-All-Fixed-Radii-Exact-Universal-Region-20261226/Priority-Editorial-20261228.md) distinguishes remaining general-norm, dense structural and explicit one-dimensional refinements. All priority provisional.

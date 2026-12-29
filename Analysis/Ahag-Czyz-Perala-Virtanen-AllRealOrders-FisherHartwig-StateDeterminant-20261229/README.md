@@ -9,3 +9,6 @@ The proof uses source Lemma 6.6 and Theorem C to express state determinant asymp
 **Verification:** Two independent hard cold mathematical reviews of the entire proof, including detailed fractional estimates, verified no material issues. Director reviewed exact frozen proof and rendered eight-page PDF. Indexed exact source/priority searches clear; direct WRS registry unavailable, priority remains provisional. No external peer review or Lean claim.
 
 [Eight-page proof](manuscript.pdf) · [TeX source](manuscript.tex) · [Integer-order companion](../Ahag-Czyz-Perala-Virtanen-IntegralRoot-FisherHartwig-StateDeterminant-20261229/README.md).
+
+
+**New companion:** [Arbitrary co-located amplitude jumps at positive roots](../Ahag-Czyz-Perala-Virtanen-FisherHartwig-ColocatedAmplitudeJumps-20261229/README.md) with exact coefficient ½Σ(a_i²+b_i²). This extends the already complete no-jump answer, without claiming pure nonvanishing jumps.
