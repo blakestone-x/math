@@ -1,0 +1,135 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dist}{\operatorname{dist}}
+\title{Approximation Hardness of Clearance-Constrained Geometric Matching in Three Dimensions}
+\author{Blake Stone}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Hasi\'c, Alihod\v zi\'c and Hasanspahi\'c asked whether maximum clearance-constrained geometric matching admits a polynomial- or quasipolynomial-time approximation scheme in dimensions at least three. We show that the general problem in every fixed dimension $d\geq 3$ is APX-hard, even if the input graph consists of disjoint edges whose drawings are pairwise disjoint axis-parallel segments with rational coordinates. Thus a PTAS would imply $\mathsf{P}=\mathsf{NP}$, and a QPTAS would imply that $\mathsf{NP}$ is contained in deterministic quasipolynomial time. The proof adapts the classical spatial line-intersection construction of Chleb\'ik and Chleb\'ikov\'a to finite segments with strictly positive clearance, retaining the exact independence number of a twice-subdivided cubic graph. The planar and complete-graph variants are not settled here.
+\end{abstract}
+
+\section{Problem and prior results}
+Fix a positive rational clearance $\epsilon$ and an integer $d\geq2$. A geometric graph $J$ has vertices at specified points of $\R^d$ and edges drawn as straight closed segments. A clearance-feasible matching is a set of edges $I$ such that
+\[
+ \dist(f,g):=\min_{x\in f,\,y\in g}\|x-y\|_2>\epsilon
+ \qquad(f,g\in I,\ f\ne g).
+\]
+The clearance condition already implies that the selected edges form a matching, since edges sharing an endpoint have distance zero. The optimization problem is to maximize $|I|$.
+
+Hasi\'c, Alihod\v zi\'c and Hasanspahi\'c \cite{HAA} established a QPTAS in the plane and a PTAS for edges of length at most a fixed multiple of the clearance. The general higher-dimensional PTAS and QPTAS question is stated explicitly in their Section 5 and Table 1. Here we give a negative answer in the usual complexity-theoretic sense, even for a geometrically disjoint matching as the entire input graph.
+
+The relevant antecedent is the work of Chleb\'ik and Chleb\'ikov\'a \cite{CC}, who proved that twice-subdivided graphs admit representations by axis-parallel lines in three dimensions (Theorem 2.2), and established approximation hardness of maximum independent set in such line-intersection graphs (Remark 4.1). We do not claim a new hardness theorem for spatial line-intersection graphs. Rather, our construction explicitly transfers that mechanism to bounded segments at fixed positive clearance, and removes all actual intersections. The resulting instance is a matching, so no issue concerning other edges or endpoint-sharing can affect the reduction.
+
+\begin{theorem}\label{thm:main}
+For every fixed rational $\epsilon>0$ and fixed integer $d\geq3$, maximum clearance-constrained geometric matching in $\R^d$ is APX-hard. This is true even when the input graph is a disjoint union of edges, all drawn as pairwise disjoint nondegenerate axis-parallel segments with rational endpoints.
+\end{theorem}
+
+\section{A robust finite geometric realization}
+Let $G=(V,E)$ be a simple cubic graph, with $V=[n]$ and $E=\{e_1,\ldots,e_m\}$. Write $H$ for its twice-subdivision: replace every edge $e_j=\{i,k\}$, $i<k$, with a path
+\[
+ i-a_j-b_j-k,
+\]
+where all new vertices are distinct. Thus $H$ has $n+2m$ vertices.
+
+\begin{lemma}\label{lem:geo}
+There is a polynomial-time construction of a geometric graph $J$ satisfying the restrictions of Theorem~\ref{thm:main}, whose conflict graph (two edges adjacent when their distance is at most $\epsilon$) is isomorphic to $H$.
+\end{lemma}
+\begin{proof}
+First work with integer coordinates in $\R^3$. For each original vertex $i$, use the vertical segment
+\[
+ V_i=[(i,i,0),(i,i,m+1)].
+\]
+For each edge $e_j=\{i,k\}$, $i<k$, use the two horizontal segments
+\[
+ X_j=[(i,i,j),(k,i,j)],\qquad
+ Y_j=[(k,k,j),(k,i,j)].
+\]
+Here $X_j$ is parallel to the first coordinate axis and $Y_j$ is parallel to the second. Both have length $k-i\geq1$, and they meet at $(k,i,j)$. The segment $X_j$ meets exactly the vertical segment $V_i$ among the originals, because any intersection with $V_\ell$ must have second coordinate both $i$ and $\ell$. Likewise, $Y_j$ meets only $V_k$ among the originals. Connectors for different $j$ have different third coordinates and are disjoint. Originals are pairwise disjoint. Hence the intersection graph of these segments is precisely $H$.
+
+Every two segments in this construction that do not intersect have distance at least one. Indeed, each segment is a Cartesian product of three closed intervals with integer endpoints, two of which are singletons. Disjoint products must have disjoint intervals in some coordinate; the positive gap between two such integer-endpoint intervals is at least one.
+
+Multiply every coordinate by $4\epsilon$. All previously disjoint segments now have distance at least $4\epsilon$. Next shorten both ends of each of the scaled connector segments $X_j,Y_j$ by $\epsilon/4$ along its own axis, leaving the originals $V_i$ intact. The connectors remain nondegenerate, since their original scaled lengths were at least $4\epsilon$. The shortened connectors are disjoint from the original verticals, since their only contacts with them were their attachment endpoints. The two connectors at any given height no longer meet, since both of their shared bend endpoints were removed. Shortening cannot introduce new intersections. Thus all resulting segments are geometrically disjoint.
+
+Their positive-clearance conflicts nevertheless coincide exactly with $H$. The new endpoint of $X_j$ nearest $V_i$ is $\epsilon/4$ from its original attachment, and similarly for $Y_j$ and $V_k$. The two new endpoints nearest the old bend lie at distance $\sqrt2\,\epsilon/4<\epsilon$. Consequently the three intended pairwise conflicts for every subdivided path remain. Every other pair already had distance at least $4\epsilon$, and shortening subsets cannot diminish that distance.
+
+Let $J$ consist only of these $n+2m$ segments as edges and their $2(n+2m)$ distinct endpoints as vertices. Its abstract graph is a matching, and its conflict graph is exactly $H$. All coordinates are rational multiples of $\epsilon/4$ of magnitude $O(\epsilon(n+m))$, so for fixed $\epsilon$ the binary coordinate lengths are $O(\log(n+m))$. The construction is polynomial time. For $d>3$ append zero coordinates, which preserves every segment distance and the axis-parallel property.
+\end{proof}
+
+\section{Approximation-preserving reduction}
+Write $\alpha(G)$ for the independence number. The combinatorial identity
+\begin{equation}\label{eq:alpha}
+ \alpha(H)=m+\alpha(G)
+\end{equation}
+is classical for twice-subdivisions; we include its proof and the solution extractor.
+
+If $S$ is independent in $G$, retain $S$ and select one compatible internal vertex from each path $i-a_j-b_j-k$. If exactly one original endpoint is selected, choose the new vertex not adjacent to it; if neither is selected, choose either. This produces an independent set of size $m+|S|$.
+
+Conversely, let $I$ be independent in $H$ and put $S=I\cap V(G)$. At most one new vertex is selected from each substituted path, and if both original endpoints are selected, neither new vertex can be selected. Therefore
+\[
+ |I|\leq |S|+m-|E(G[S])|.
+\]
+Repeatedly delete one endpoint of a remaining induced edge from $S$ until it becomes an independent set $S'$. Each deletion removes at least one such edge, so
+\[
+ |S'|\geq |S|-|E(G[S])|\geq |I|-m.
+\]
+This proves \eqref{eq:alpha} and gives a polynomial-time extractor.
+
+Now independent sets of $H$ are exactly clearance-feasible edge subsets of $J$ by Lemma~\ref{lem:geo}. Hence
+\[
+ \operatorname{OPT}(J)=m+\alpha(G).
+\]
+As $G$ is cubic, $m=3n/2$, and a greedy independent set has size at least $n/4$. Thus $m\leq6\alpha(G)$ and
+\[
+ \operatorname{OPT}(J)\leq7\alpha(G),\qquad
+ \alpha(G)-|S'|\leq\operatorname{OPT}(J)-|I|.
+\]
+The map and extractor form an L-reduction with constants $7$ and $1$. Maximum independent set on cubic graphs is APX-hard \cite{AK}. This proves Theorem~\ref{thm:main}.
+
+\begin{theorem}
+Under $\mathsf P\ne\mathsf{NP}$, the problem in Theorem~\ref{thm:main} has no PTAS. Under
+\[
+ \mathsf{NP}\not\subseteq
+ \mathsf{DTIME}(2^{\operatorname{polylog} N}),
+\]
+it has no QPTAS.
+\end{theorem}
+\begin{proof}
+A result of value at least $(1-\eta)\operatorname{OPT}(J)$ gives, by the extractor, an independent set of value at least $(1-7\eta)\alpha(G)$. Consequently a PTAS for $J$ gives a PTAS for cubic maximum independent set, contradicting its approximation hardness unless $\mathsf P=\mathsf{NP}$. Likewise a QPTAS with any sufficiently small fixed $\eta$ solves the NP-hard constant-gap approximation problem for cubic independent set in deterministic quasipolynomial time. Since the reduction has polynomial size, this implies the stated containment of $\mathsf{NP}$ in quasipolynomial time.
+\end{proof}
+
+\clearpage
+\section{Scope and implications}
+The general higher-dimensional approximation question in \cite{HAA} receives a negative answer under standard complexity assumptions; in fact the geometric input may be bipartite of maximum degree one, with all its edge segments disjoint and axis-parallel. The essential distinction is the ability for long, spatially thin segments to implement nonplanar conflict graphs at fixed clearance. This does not contradict the short-edge PTAS of \cite{HAA}, since the ratio of maximum edge length to clearance is unbounded in the construction.
+
+Nor does the reduction settle the planar PTAS question, or the corresponding higher-dimensional problem restricted to complete or complete-bipartite input graphs: adding other edges could create new feasible matchings. Both the geometry and the approximation reduction use exact arithmetic; no numerical simulation is needed. This note is a source-specific adaptation of prior intersection-graph hardness, not a claim of a new general spatial MIS mechanism.
+
+\paragraph{Verification and disclosure.} This manuscript was developed with substantial AI assistance and independently reconstructed in internal mathematical audits. It has not undergone external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{HAA}
+D.~Hasi\'c, A.~Alihod\v zi\'c and D.~Hasanspahi\'c,
+\emph{Complexity of Clearance-Constrained Geometric Matching},
+arXiv:2612.40661v1 (2026).
+\href{https://arxiv.org/abs/2612.40661}{arXiv:2612.40661}.
+
+\bibitem{CC}
+M.~Chleb\'ik and J.~Chleb\'ikov\'a,
+\emph{The Complexity of Combinatorial Optimization Problems on $d$-Dimensional Boxes},
+SIAM Journal on Discrete Mathematics 21(1) (2007), 158--169.
+\href{https://doi.org/10.1137/050629276}{doi:10.1137/050629276}.
+
+\bibitem{AK}
+P.~Alimonti and V.~Kann,
+\emph{Some APX-completeness results for cubic graphs},
+Theoretical Computer Science 237 (2000), 123--134.
+\href{https://doi.org/10.1016/S0304-3975(98)00158-3}{doi:10.1016/S0304-3975(98)00158-3}.
+\end{thebibliography}
+\end{document}
+
