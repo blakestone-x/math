@@ -1,0 +1,24 @@
+import Full
+#print axioms OPUCTropical.lines_nonempty
+#print axioms OPUCTropical.recur_is_max
+#print axioms OPUCTropical.lines_exact
+#print axioms OPUCTropical.zero_cumulative
+#print axioms OPUCTropical.clean_lines
+#print axioms OPUCTropical.max_error
+#print axioms OPUCTropical.clean_outside
+#print axioms OPUCTropical.line_below_radial
+#print axioms OPUCTropical.threshold_exists
+#print axioms OPUCTropical.radial_attainment
+#print axioms OPUCTropical.sorted_radius_comparator
+#print axioms OPUCTropical.recur_prefix_eq
+#print axioms OPUCTropical.recur_zero_tail
+#print axioms OPUCTropical.radius_with_zeros
+#print axioms OPUCTropical.total_potential_error
+#print axioms OPUCTropical.schur_difference
+#print axioms OPUCTropical.schur_denominator_ne
+#print axioms OPUCTropical.schur_contracts
+#print axioms OPUCTropical.szego_ratio
+#print axioms OPUCTropical.exact_log_schur
+#print axioms OPUCTropical.zero_alpha_defect
+#print axioms OPUCTropical.clean_convex
+#print axioms OPUCTropical.clean_slope_bound

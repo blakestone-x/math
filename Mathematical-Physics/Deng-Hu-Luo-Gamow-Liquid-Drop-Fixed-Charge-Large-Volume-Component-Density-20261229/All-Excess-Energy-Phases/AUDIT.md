@@ -1,0 +1,5 @@
+# Internal mathematical audit — December 29, 2026
+
+Two independent reviewers checked the ordered-pair shell mass bound from whole-component translations, all three attraction summability regimes, the softened continuum shell plus bulk equilibrium and precise energy constants including critical s=1/2, exact positive Coulomb deficit, adaptive radial spreading and self-energy estimates, separated random equal-ball upper construction and collision/conditioning estimates, weak subcritical profile via energy duality and tightness, and the supercritical finite negative infimum comparison. Both gave a hard pass with no unresolved defects in stated scope. This is AI-assisted internal verification, not external peer review.
+
+The previously published companion uniform component bounds and the primary free-minimizer classification are essential. Classical Coulomb potential and weak-charge results credited; no novel continuum equilibrium alone, critical profile, supercritical attainment or physical evidence claimed. Recent and historical equivalent-term and registry gates found no exact fixed-charge large-volume energy correction; priority provisional.

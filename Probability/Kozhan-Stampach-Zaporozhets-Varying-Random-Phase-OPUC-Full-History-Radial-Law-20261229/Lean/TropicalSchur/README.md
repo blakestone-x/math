@@ -1,0 +1,5 @@
+# Lean: actual deterministic tropical and Schur core
+
+The literal deterministic maximum recurrence includes optional log coefficients (none means a zero coefficient and absent line), exact attained envelope with cumulative defect, uniform perturbation bound, clean outside-disk monic envelope, convexity and monotone slope bound. The formal module also proves the sorted empirical radial log-potential comparator including zero radii, and actual complex Schur contraction, denominator nonzero and Szegő quotient/log-defect algebra.
+
+23 declarations checked by the formalization worker and independently replayed with clean module and standalone importer (46 standard-only axiom reports, no admissions or warnings). The random conditional phase/martingale estimates, Laplacian/Wasserstein argument and asymptotic stochastic theorem remain prose. Lean 4.30.0-rc1 commit 714601baf118066cbf3f282361339c6d06665b2a; Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2. Supply pinned OPUC_DEPS and LEAN_BIN, run bash build.sh. Full.lean SHA-256 5c1630c48e595d1391b833dfce122977d2542e18852f3df24f8cd7316df1f6ce.
