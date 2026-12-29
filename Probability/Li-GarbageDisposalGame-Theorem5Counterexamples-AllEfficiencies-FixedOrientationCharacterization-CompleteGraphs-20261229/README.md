@@ -27,3 +27,6 @@ No all-noncomplete-graph classification, all-graph almost-sure fixation or indiv
 
 
 [Exact ancestral relaxation exponents](ExactAncestralRelaxationRates/README.md) characterizes the pathwise coordinate, sink and vector decay for every partially disposing fixed-rate network after fixation. No mean rates asserted.
+
+
+[Joint logarithmic nonsink fluctuations](LogLoadBrownianFluctuations/README.md) gives the exact conditional Brownian directed last-passage limit, with common drivers across active nonsinks. Classical queueing and DAG transfer antecedents credited.

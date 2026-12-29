@@ -1,0 +1,99 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Transmission tree cover is fixed-parameter tractable by neighborhood diversity alone}
+\author{Blake Stone\\\small AI-assisted independent research}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Meger, Nantel, Saloufakos and Enright ask whether transmission tree cover, equivalently once-activation infection with a bound on the number of seeds and the number of children per vertex, is fixed-parameter tractable by neighborhood diversity or treewidth alone. We prove fixed-parameter tractability for neighborhood diversity, without treating the reproduction bound as a parameter. The algorithm in fact allows vertex-specific reproductive caps, directed complete/empty type pairs, and arbitrary linear costs and constraints in the ordered type-edge and root counts. A bounded rooted scaffold preserves one witness of each type; an integer program specifies aggregate counts, and exchanges of incoming edges eliminate every cycle in any temporary realization. The treewidth question has a negative answer already for one seed, as a direct consequence of the earlier hardness theorem for specified-degree spanning trees and a forced-leaf construction.
+\end{abstract}
+\section{Model and results}
+A directed complete-type graph has a partition into \(d\) nonempty types \(V_1,\ldots,V_d\): for an ordered pair \(i,j\), either every arc from a vertex of \(V_i\) to a \emph{distinct} vertex of \(V_j\) is allowed, or none is allowed. This includes the usual neighborhood-diversity partition of an undirected graph (clique or independent-set types, complete or empty cross pairs), by replacing undirected edges with both arcs. Such an undirected partition can be computed in polynomial time by grouping vertices which agree in adjacency to all third vertices. The input may also supply the partition in the directed model.
+
+Each vertex \(v\) has a nonnegative integer reproductive cap \(k_v\), given in binary. A feasible rooted spanning forest is a directed graph using allowed arcs, with indegree zero or one, outdegree at most \(k_v\), and no directed cycles. Vertices of indegree zero are roots. A directed graph with these properties is a forest of arborescences oriented away from roots: even an undirected cycle would require each vertex on it to have one incoming edge along the cycle, and hence a directed cycle. (No reciprocal arcs are possible.) The root count is the number of components.
+
+Meger et al.\ \cite[Section 3]{meger} ask for a cover by at most \(h\) disjoint trees of maximum \emph{undirected} degree \(k+1\), for uniform \(k\ge1\). This is exactly our model with uniform caps: forgetting orientation gives such trees, and conversely one may root any nontrivial tree at a leaf and any singleton at itself. A rooted forest gives a once-activation infection schedule by processing successive depth layers. In the reverse direction choose one successful predecessor for each newly infected noninitial vertex, dropping any simultaneous duplicate infections; strict increase of infection time prevents cycles. The source's parameter \(h\) counts seeds, not depth. There is no height or time-horizon restriction.
+
+The source proves FPT by treewidth plus \(k\), leaving treewidth alone and neighborhood diversity alone open \cite[Theorem 4.1, Section 6]{meger}. We resolve the second question constructively and the first by a direct earlier-theorem consequence.
+
+\begin{theorem}\label{thm:main}
+On a directed complete-type graph with \(d\) types, the minimum number of roots of a feasible rooted spanning forest can be computed in \(f(d)\operatorname{poly}(L)\) time, where \(L\) is the input length and individual caps \(k_v\) may be arbitrary. The same holds for optimizing any explicitly given rational linear objective in the ordered type-arc counts and the root counts by type, subject to any explicitly given rational linear constraints in these counts. Thus transmission tree cover is FPT by neighborhood diversity alone, with neither \(h\) nor \(k\) in the parameter.
+\end{theorem}
+\begin{theorem}\label{thm:hard}
+Transmission tree cover is \(\mathsf W[1]\)-hard parameterized by treewidth alone, already for \(h=1\). This is a direct consequence of the unweighted specified-degree spanning-tree hardness of Bojikian et al.\ \cite[Theorem 4]{boj}.
+\end{theorem}
+
+\section{The bounded rooted scaffold}
+Let \(F\) be any feasible forest. Choose one witness vertex for each of the \(d\) types and take the union of their directed root-to-witness paths in \(F\). This subforest has at most \(d\) roots and \(d\) leaves (every leaf is a chosen witness). Mark all witnesses, all roots of the subforest, and all vertices of outdegree at least two. There are at most \(3d-1\) marked vertices: for a rooted forest the sum of outdegree minus one over branching vertices is exactly the number of leaves minus the number of roots. Every unmarked vertex has one incoming and one outgoing arc.
+
+Between consecutive marked vertices, if an unmarked chain contains two vertices \(u,w\) of the same type in that order, keep \(u\), delete the chain segment after \(u\) through \(w\) inclusive, and connect \(u\) directly to the former successor of \(w\). The successor exists since \(w\) is unmarked. The new arc is allowed by the type condition and has distinct endpoints. It has precisely the same ordered type pair as the deleted arc out of \(w\), so no ordered type-arc count increases. Surviving vertices retain their root status and their original outdegrees in this subforest. This shortcut cannot create a cycle. Repeat on each chain until none repeats an unmarked type. Each such chain now has at most \(d\) unmarked interior vertices. The forest obtained by contracting all chains has at most \(3d-1\) vertices and edges. Thus the resulting scaffold \(S\) has at most
+\[
+ s_* = 3d(d+1)
+\]
+vertices. Every type is represented, roots are original roots, and each surviving vertex's cap is respected. The type counts of vertices, arcs and roots are componentwise no larger than in the original solution.
+
+Write \(n_i=|V_i|\), \(s_i=|V(S)\cap V_i|\), \(r_i^S\) for the scaffold roots of type \(i\), and \(c_{ij}^S\) for its ordered type-arc counts. If \(r_i\) is the number of roots of type \(i\) in the original solution, then also
+\begin{equation}\label{eq:roots}
+ r_i-r_i^S\le n_i-s_i,
+\end{equation}
+because shortening did not change the root status of any retained vertex.
+
+We enumerate every abstract rooted forest on at most \(s_*\) vertices labeled by types, retaining only those using all types and allowed type pairs. This takes \(f(d)\) time (enumerate parent maps and labels and test acyclicity). For each abstract \(S\), we check that its outdegree requirements can be embedded into distinct actual vertices respecting their caps. For each type, sort the actual capacities and the requirements of its abstract vertices in nonincreasing order. Such an injection exists if and only if there are enough vertices and each requirement is no greater than the corresponding capacity: necessity is the usual counting condition on the largest requirements, and sufficiency is the pairwise sorted assignment. Since adjacency between distinct vertices depends only on their types, the injection gives an actual embedding of the scaffold. Discard impossible scaffolds.
+
+\section{The aggregate integer program}
+For a remaining scaffold let \(K_i=\sum_{v\in V_i}k_v\). Introduce nonnegative integer variables \(x_{ij}\) for each allowed ordered type pair (zero for all other pairs), and \(r_i\) for roots of type \(i\). The constraints are
+\begin{align}
+ x_{ij}&\ge c_{ij}^S,\qquad r_i\ge r_i^S,\\
+ \sum_i x_{ij}&=n_j-r_j &&\text{for every }j,\label{eq:incoming}\\
+ \sum_j x_{ij}&\le K_i &&\text{for every }i,\label{eq:out}\\
+ r_i-r_i^S&\le n_i-s_i &&\text{for every }i.
+\end{align}
+For the decision problem also require \(\sum_i r_i\le h\). For optimization, minimize the number of roots or the desired linear cost in these variables. Extra given linear constraints can be included without increasing their number of dimensions. Necessity for every solution follows from its bounded scaffold and its actual type counts.
+
+\begin{lemma}\label{lem:realize}
+Every feasible integer vector for this system, with an embedded scaffold, is realized by a feasible rooted forest with exactly the specified ordered type-arc and root counts.
+\end{lemma}
+\begin{proof}
+Preserve the embedded scaffold arcs. For each type \(i\), choose \(r_i-r_i^S\) additional root vertices outside the scaffold, using \eqref{eq:roots}. The number of other vertices of type \(j\) outside the scaffold equals
+\[
+ (n_j-s_j)-(r_j-r_j^S)
+  =\sum_i(x_{ij}-c_{ij}^S).
+\]
+Assign these vertices parent types in precisely these numbers. The embedded scaffold already has fixed incoming status, so no extra arcs into it are needed. By \eqref{eq:out}, the total remaining outgoing capacity of all vertices of type \(i\) is
+\(K_i-\sum_jc_{ij}^S\ge\sum_j(x_{ij}-c_{ij}^S)\).
+Each individual residual capacity is nonnegative by the embedding check. Distribute the prescribed children of parent type \(i\) arbitrarily among these residual slots. Every child is assigned exactly once. Thus the temporary digraph has precisely the required counts, all intended roots of indegree zero, other vertices of indegree one, and all outgoing cap constraints. It respects the type pairs, though it may contain a self-loop of a complete type, or a reciprocal pair (directed cycle of length two). Allow these temporarily. All scaffold vertices are reachable from roots.
+
+Each weak component of a finite digraph with indegree at most one is either a rooted arborescence or a single directed cycle with outward trees attached. Indeed, following predecessors backwards from any vertex either ends at a root or eventually encounters a cycle, and the backward attractor is the same at both ends of every arc. In particular a component without a root has one cycle.
+
+Choose a vertex \(u\) on such a cycle in a component without a root. Choose a vertex \(v\) of the same type in the scaffold. It belongs to a rooted component, different from that of \(u\); we verify below that all scaffold vertices stay rooted. Denote by \(p\) the predecessor of \(u\) on the cycle.
+\begin{enumerate}
+\item If \(v\) has a predecessor \(q\), delete \(p\to u,q\to v\) and insert \(p\to v,q\to u\). These arcs are allowed, since the targets have the same type and the new endpoints lie in different former components. Indegrees, parent outdegrees, root counts and the ordered type-arc multiset are unchanged. The root of the old rooted component still reaches \(q\) (a predecessor of \(v\) cannot be a descendant of \(v\)). The new arc from \(q\) to \(u\) leads along the broken cycle to \(p\), whose new arc to \(v\) brings back the subtree formerly below \(v\). All outward trees originally attached to the cycle also become rooted. Thus the two components merge into one rooted arborescence.
+\item If \(v\) is a root, delete \(p\to u\) and insert \(p\to v\). Now \(u\) is a root and \(v\) a nonroot. Their types agree, so the root count by type is unchanged. Parent outdegrees and ordered type-arc counts also remain unchanged. The new root \(u\) reaches along the broken cycle to \(p\), then \(v\), and hence the entire former rooted component and the outward trees from the cycle.
+\end{enumerate}
+These replacements work even when \(u\) had a loop (\(p=u\)) or belonged to a directed 2-cycle. No new self-loop can be introduced because the new endpoints were in distinct components. The replacements cannot duplicate an existing incoming edge, since the former unique incoming edge of each affected nonroot has been removed. All old vertices of both merged components remain reachable from a root; in particular every scaffold vertex remains rooted. There is no requirement to retain the precise scaffold arcs once this property holds.
+
+Each exchange removes one unrooted component. Repeating until none remain yields a rooted forest with no cycles, no loops or reciprocal edges, and no cap violation; root counts and type-arc counts are exactly the input values throughout. Consequently all additional linear constraints and costs have also been preserved.
+\end{proof}
+
+The program has at most \(d^2+d\) integer variables, with binary coefficients of polynomial bit length. The variables are bounded by \(n\) using nonnegativity and \eqref{eq:incoming}. Fixed-dimensional integer programming \cite{lenstra} gives feasibility in \(f(d)\operatorname{poly}(L)\) time, and exact optimization follows by clearing denominators in the linear objective and binary search over a polynomial-bit bounded integer objective range. There are \(f(d)\) scaffolds; taking the best feasible solution proves Theorem~\ref{thm:main}. The realization in Lemma~\ref{lem:realize} constructs the forest explicitly using residual slot assignment and at most \(n\) component merges, all in polynomial time. This proof covers singleton types, independent types, clique types and zero reproductive caps, with the empty graph handled immediately.
+
+\section{Treewidth alone: a prior-derived hardness consequence}
+Bojikian et al.\ \cite[Theorem 4]{boj} prove \(\mathsf W[1]\)-hardness for unweighted Specified Degree MST parameterized by vertex deletion distance to graphs of pathwidth at most four and treewidth at most three. In particular this gives hardness by treewidth, since deleting \(t\) vertices to reach treewidth at most three gives treewidth at most \(t+3\).
+
+For completeness, the conversion to the source's uniform bound is immediate. Given a connected simple graph \(J\) on \(N\ge2\) vertices with required exact tree degrees \(b_v\), reject unless \(1\le b_v\le N-1\) for every \(v\) and \(\sum_vb_v=2N-2\). Let \(B=\max(2,\max_v b_v)\), and attach \(B-b_v\) private leaves to each vertex \(v\), giving \(J'\). Any solution of the original instance extends to a spanning tree of \(J'\) with maximum degree at most \(B\). Conversely any such spanning tree includes every new leaf edge; removing the new leaves leaves a spanning tree of \(J\) with degrees at most \(b_v\). Their sum is necessarily \(2N-2=\sum_v b_v\), forcing equality everywhere. The instance has polynomial size, and treewidth at most \(\max(\operatorname{tw}(J),1)\) by adding bags for the leaf edges to any decomposition.
+
+Set \(h=1\) and \(k=B-1\ge1\). By the source equivalence this is precisely transmission tree cover, so Theorem~\ref{thm:hard} follows. We credit the earlier hardness theorem rather than claim a new fundamental spanning-tree hardness result. This is a conditional negative answer to fixed-parameter tractability, not NP-hardness at a fixed treewidth.
+
+\section*{Scope and disclosure}
+Close antecedents are Gargano and Rescigno \cite[Section 4, Lemma 8 and Theorem 4]{gargano}, who use type-edge multiplicities, a connectivity flow, and type swaps for minimizing branching costs in spanning trees on graphs of bounded neighborhood diversity. Their Section 3, Theorem 3 gives FPT path partition by modular-width, covering the uniform (k=1) specialization. We do not claim the first type-count ILP or the first path-cover result. The new positive mechanism for arbitrary individual reproductive caps is the bounded scaffold and exact count realization by rooted cycle absorption. We make no claim for arbitrary clique-width, arbitrary non-type-dependent arc costs, or time- or height-constrained transmission. The source's experiment code is linked in its Section 5 (\texttt{meganbryson/shark}); the public repository/API was inaccessible (HTTP 404), so its contents and closed issues have not been inspected. The current primary text and independent public priority searches were checked. This work was developed with AI assistance and subjected to independent mathematical reconstruction; it is not externally peer-reviewed and is not claimed to be fully formalized in Lean.
+\begin{thebibliography}{9}
+\bibitem{meger} E. Meger, A. Nantel, N. Saloufakos and J. Enright, \emph{Multi-seed information diffusion with varying reproduction}, arXiv:2611.20284v1 (2026), Sections 3, 4 and 6.
+\bibitem{boj} N. Bojikian, A. Firbas, R. Ganian, H. P. Hoang and K. Szil\'agyi, \emph{Not All Degree Constraints Are Created Equal When Computing Spanning Trees}, arXiv:2608.25530v1, IPEC 2026, Theorem 4.
+\bibitem{gargano} L. Gargano and A. A. Rescigno, Spanning trees minimizing branching costs, \emph{Discrete Math. Theor. Comput. Sci.} 27:2, article 17 (2025), arXiv:2407.10571v3.
+\bibitem{lenstra} H. W. Lenstra, Jr., Integer programming with a fixed number of variables, \emph{Math. Oper. Res.} 8 (1983), 538--548.
+\end{thebibliography}
+\end{document}
