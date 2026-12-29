@@ -433,6 +433,11 @@
 
 **[Science: rare-event reflected-path weights can have infinite variance](https://github.com/blakestone-x/science/tree/800196ae8c8a5a154c49a661f2f3cbfa4382caa5/active-brownian-reweighting/2026-12-28-moment-and-tail-phase)** · Exact moment threshold, low-noise/weak-activity scales and exact two-sided Pareto tails, stable/critical Gaussian estimator limits. Source identity valid; He and Beare–Seo–Toda prior credited. Mathematical model only, not experimental.
 
+**[All-complex Tutte and random-cluster evaluation spectra](Graph-Theory/Miyazaki-Pohoata-Zheng-Tutte-Random-Cluster-Exact-Complex-Spectra-20261229/README.md)** · Exact qualitative exceptional locus Q=1 plus seven special Tutte points; otherwise exp(Ω(n)) even 2-connected simple planar exact-order witnesses. Random-cluster axes included. Full §6 qualitative answer for both invariants, not arbitrary Tutte–Grothendieck invariants or sharp growth base. Dual cold proof audits, director reconstruction, 8-page PDF; priority provisional.
+
+**[Uniform upper process BDG constants as p rises to two](Probability/Bednorz-Lochowski-Outer-BDG-Uniform-Quadratic-Endpoint-20261229/README.md)** · Nonblowup component of Bednorz–Łochowski §10 Q1, explicit continuous bound recovering the known p=2 endpoint; dual cold audits, 4-page PDF. Optimal constants remain open.
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 ## December 28 — Monotone-circuit equivalence, heterogeneous random geometry and temporal trees
