@@ -1,0 +1,502 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Graph-order predicates at verification radius one:\\
+exact classifications with and without identifiers}
+\author{Blake Stone}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify all graph-order predicates admitting constant-size
+certificates at verification radius one. With unique identifiers
+in a fixed polynomial range, a predicate has constant local
+complexity if and only if it is eventually constant. Without
+identifiers, the additional necessary and sufficient condition
+is closure under positive multiples of every accepted order
+$n\geq3$ (or $n\geq4$ on the connected bipartite promise).
+Without a certificate-size bound, the latter closure condition
+alone characterizes anonymous expressibility. Our lower bound
+uses ordered Ramsey homogenization and interval splitting with
+a reserved identifier while preserving connectivity and the
+exact range $[n]$. It applies to arbitrary numerical identifier
+processing and in particular answers the identified radius-one
+constant-size branch of Bousquet--Feuilloley--Valenzuela--Zeitoun's
+DISC 2026 Open Problem 1 negatively. Elementary local
+template and bounded-distance certificates give matching
+positive classifications.
+\end{abstract}
+
+\section{Model and result}
+All graphs are simple, finite, connected and undirected. In the
+identified radius-one model of \cite[Section~2]{bfvz}, an
+$n$-vertex graph has an injective assignment of identifiers in
+$[n^c]:=\{1,\ldots,\lfloor n^c\rfloor\}$ for a fixed exponent
+$c\geq1$. A verifier is a single function, the same at each
+vertex and for all graph orders. Its input is the star consisting
+of the vertex, its neighbors and its incident edges, with the
+identifiers and certificates on these vertices; the verifier is
+not given $n$, nor the edges among neighbors or their other
+incident edges. There is no computational restriction on this
+function. Completeness requires an accepting certificate
+assignment for every legal identifier assignment on every
+yes-instance. Soundness requires at least one rejection for every
+certificate assignment on every no-instance, irrespective of
+certificate length.
+
+Let $A\subseteq\mathbb Z_{\geq1}$ and write
+$P_A=\{G:|V(G)|\in A\}$ for the corresponding graph-order
+predicate. We call $A$ eventually constant if either it or its
+complement in the positive integers is finite.
+
+\begin{theorem}\label{thm:main}
+Fix $c\geq1$. In the identified radius-one model with
+identifiers in $[n^c]$, the predicate $P_A$ admits constant-size
+certificates if and only if $A$ is eventually constant.
+In the anonymous radius-one model, it admits constant-size
+certificates if and only if $A$ is eventually constant and
+\[
+ n\in A,\ n\geq3\quad\Longrightarrow\quad mn\in A
+ \quad (m\in\mathbb Z_{\geq1}).
+\]
+Without a certificate-size bound, the latter closure
+condition alone is equivalent to anonymous expressibility.
+On the promise class of connected bipartite graphs, the
+identified classification is unchanged, whereas the anonymous
+closure condition starts at $n\geq4$ instead of $n\geq3$.
+\end{theorem}
+
+Bousquet et al.~\cite{bfvz} give constant-size parity certificates
+with identifiers and verification radius two. Their Open
+Problem~1 asks whether either intermediate model also admits
+constant-size parity certificates. Montealegre and
+Valenzuela~\cite{mv} established the sharp
+$\Theta(\log\log n)$ anonymous radius-one complexity for parity
+and restated the two intermediate-model questions in their
+Open Problem~2. Theorem~\ref{thm:main} answers the identified
+radius-one constant-size question negatively and gives a
+complete classification for all order-only predicates in that
+model. It also supplies an order-predicate characterization
+within the broader Open Problem~3 of \cite{bfvz}.
+
+Our lower-bound construction builds on the interval incidence
+graphs of \cite[Section~4]{mv}. The extra difficulty is to
+preserve numerical identifier-dependent verification, which
+we overcome by ordered Ramsey homogenization and reserved
+identifiers.
+
+\section{Ordered local views on a homogeneous identifier set}
+
+Suppose that $A$ and its complement are infinite and that there
+is a sound, complete scheme with a constant-size palette $\mathcal A$ of certificates,
+with $C:=|\mathcal A|\geq1$. A uniformly bounded bit complexity
+gives such a palette by taking all binary strings of the allowed
+lengths. If the bound holds only beyond a fixed order, we choose
+our identifier set sufficiently high so that the construction
+lies beyond that order.
+
+There are infinitely many downward membership transitions:
+\[
+ \mathcal T=\{n+1:n\in A,\ n+1\notin A\}
+\]
+is infinite. Otherwise the membership sequence would be
+nondecreasing after its final downward transition and hence
+eventually constant. We take all candidate identifiers from
+$\mathcal T$.
+
+\begin{lemma}\label{lem:ramsey}
+For any positive integers $H,R$, there is a set
+$S$ of $R$ identifiers, all in $\mathcal T$, such that
+for any two stars with at most $H$ vertices and all identifiers in
+$S$, their verifier outputs agree whenever
+\begin{enumerate}
+\item their centers have the same rank in the increasing list of
+the identifiers of their vertices, and
+\item their certificate lists, in that increasing order, are
+identical.
+\end{enumerate}
+The set $S$ may be chosen above any fixed integer.
+\end{lemma}
+\begin{proof}
+For each arity $h\in\{1,\ldots,H\}$, color each $h$-element
+subset $\{z_1<\cdots<z_h\}$ of candidate identifiers by the
+complete truth table of the verifier on stars with these
+identifiers, for each choice of center $z_j$ and each of the
+$C^h$ assignments of certificates from $\mathcal A$. There are
+at most $2^{hC^h}$ such colors, independent of the values of the
+identifiers.
+
+By the finite Ramsey theorem, repeated for these finitely many
+arities, there is a subset of size $R$ homogeneous for each of
+the respective colorings. For example, choose the required
+subset sizes in reverse order and then apply the finite Ramsey
+theorem successively. The candidate pool can be as large as
+necessary within the infinite set $\mathcal T$ above any
+specified bound. Equality of the truth tables is precisely the
+asserted conclusion. If local views are viewed as restricted to
+legal graph instances, every star of distinct identifiers
+occurs in a legal connected graph after padding to sufficiently
+large order, so the truth tables are well defined.
+\end{proof}
+
+The lemma does not make any assumption on the verifier's
+behavior on identifiers outside $S$.
+
+\section{An interval core with a reserved identifier for each interval}
+Choose $m\geq3$ so large that every $C$-coloring of the edges of
+$K_{m+1}$ has a monochromatic triangle, using the finite
+multicolor Ramsey theorem. Put
+\[
+ I=\binom{m+1}{2},\qquad
+ R=m+3I+2,\qquad H=m+I+3.
+\]
+Choose $S$ by Lemma~\ref{lem:ramsey} with these $R,H$, let
+$q=\max S$ and put $n=q-1$. Because $q\in\mathcal T$, the orders satisfy $n\in A$ and $n+1\notin A$.
+We will build a connected bipartite graph on exactly $n$
+vertices using every identifier in $[n]$ once.
+
+The interval core consists of point vertices $x_1,\ldots,x_m$
+and one interval vertex $y_{ab}$ for every $0\leq a<b\leq m$,
+adjacent exactly to
+\[
+ x_{a+1},x_{a+2},\ldots,x_b.
+\]
+Every interval is nonempty, and $y_{0m}$ is adjacent to all
+points. This is the interval construction of \cite{mv}. Introduce
+a hub $h_0$ adjacent to $x_1$ and, for each interval type $ab$,
+a two-edge arm
+\[
+ h_0-p_{ab}-\ell_{ab}.
+\]
+The vertices $p_{ab}$ are called stems and the $\ell_{ab}$ are
+spare leaves. These added edges form a tree attached to the core.
+
+Assign identifiers as follows, in the increasing order of
+$S\setminus\{q\}$:
+\begin{itemize}
+\item the first $m$ identifiers to the points;
+\item the next identifier to the hub $h_0$;
+\item the next $I$ identifiers to the stems;
+\item the remaining $2I$ identifiers in consecutive pairs, one
+pair for each interval type in any fixed enumeration. The first
+identifier in a pair goes to $y_{ab}$ and the second to
+$\ell_{ab}$.
+\end{itemize}
+There are exactly $m+1+3I=R-1$ assigned identifiers in $S$ below
+$q$, as required. Thus all point, hub and stem identifiers are
+smaller than every interval or spare-leaf identifier. For each
+interval, its associated spare-leaf identifier is the immediately
+next element of $S$.
+
+Assign all unused identifiers of $[n]$ to the vertices of a
+single extra path attached at one end to $h_0$, in any order.
+If no identifiers remain, omit this path. The resulting graph
+$G$ is connected, simple and bipartite. It has order $n$ and an
+identifier bijection onto $[n]$, hence a legal assignment for
+every $c\geq1$. Completeness supplies an accepting assignment of
+certificates from $\mathcal A$ at every vertex.
+
+Each core point and interval star has all identifiers in $S$
+and at most $H$ vertices. The same holds for each stem star
+(three vertices) and spare-leaf star (two vertices).
+The hub may have other neighbors from the extra path; its
+star need not be homogeneous and will remain unchanged.
+
+\section{Splitting a monochromatic interval}
+Color the edge $ab$ of an auxiliary complete graph on
+$\{0,1,\ldots,m\}$ by the certificate on $y_{ab}$. By the choice
+of $m$, there are $i<j<t$ such that $y_{ij},y_{jt},y_{it}$
+have the same certificate $b_0\in\mathcal A$.
+
+Let $u$ be the identifier of the long interval $y_{it}$ and
+$v$ the next element of $S$, namely the identifier of its
+spare leaf $\ell_{it}$. Modify $G$ as follows:
+\begin{enumerate}
+\item Delete $y_{it}$ and introduce two interval vertices
+$z_L,z_R$, both with certificate $b_0$, adjacent respectively to
+$x_{i+1},\ldots,x_j$ and $x_{j+1},\ldots,x_t$.
+\item Assign identifiers $u,v$ to $z_L,z_R$, respectively.
+\item Reassign the identifier of the spare leaf $\ell_{it}$
+from $v$ to $q=n+1$, preserving its certificate and its edge
+to $p_{it}$.
+\end{enumerate}
+Everything else is unchanged. In particular the modified graph
+$G'$ has order $n+1$ and uses exactly the identifiers
+$[n+1]$ without repetition. It is simple, bipartite and
+connected: if $y_{it}\ne y_{0m}$, the original whole interval
+still joins all points; if $y_{it}=y_{0m}$, the length-two
+intervals are all retained ($m\geq3$) and join consecutive
+points. Every remaining or new interval is adjacent to a point,
+and the padding is connected to $x_1$ through the hub.
+As $n+1\notin A$, the graph $G'$ is a no-instance.
+
+We check every category of local views in $G'$:
+\begin{itemize}
+\item A point outside $y_{it}$ has exactly its old star.
+A point in $y_{it}$ loses precisely one neighbor of certificate
+$b_0$ and gains one of certificate $b_0$ with identifier
+$u$ or $v$. Since $v$ immediately follows $u$ within $S$
+and all other identifiers in this star belong to $S$,
+the sorted certificate list and rank of the center are
+unchanged. This includes $x_1$, whose hub neighbor also
+has an identifier in $S$. Lemma~\ref{lem:ramsey} preserves
+its accepting decision.
+\item The new star at $z_L$ has the same ordered point
+neighbors, certificates and center certificate as the
+old star at $y_{ij}$. Both center identifiers are above
+every point identifier; all are in $S$. Thus the two stars
+agree in the sense of Lemma~\ref{lem:ramsey}, and $z_L$
+accepts. Similarly $z_R$ accepts by comparison with
+$y_{jt}$.
+\item Every retained interval star is literally unchanged:
+its point neighbors retain all their identifiers and
+certificates, and a radius-one verifier does not see their
+other incident edges.
+\item The spare leaf $\ell_{it}$ still sees the same stem
+with smaller identifier and the same certificates, but
+its own identifier changes from $v$ to $q$. Its ordered
+two-vertex star is unchanged in the sense of
+Lemma~\ref{lem:ramsey}. At its stem $p_{it}$ the two
+neighbors are still the hub and this leaf, and the leaf
+identifier was larger than both other identifiers and
+remains so. The ordered three-vertex star has unchanged
+certificates and center rank. Both vertices accept.
+\item At the hub the entire radius-one view is literally
+unchanged, since the spare leaf is two edges away. Every
+other stem, spare leaf and extra padding-path vertex also
+has exactly its previous radius-one view.
+\end{itemize}
+Thus every vertex accepts a connected bipartite no-instance.
+This contradicts soundness and proves that identified constant-size certificates require eventual constancy.
+
+
+\section{Constant certificates for eventual size predicates}
+We describe two positive schemes. The first uses identifiers and the
+second does not.
+
+\paragraph{Small exact orders.}
+Fix an integer $B\geq1$ and let $F\subseteq\{1,\ldots,B\}$ be
+a set of allowed small orders. Each vertex's certificate contains
+the same list $L$ of distinct identifiers, with
+$|L|\in F$ and all entries at most $\lceil B^c\rceil$. It also
+contains a distance $d_\ell\in\{0,\ldots,B-1\}$ for each listed
+identifier $\ell$. At radius one, a vertex checks:
+\begin{enumerate}
+\item The list is valid, matches the lists of all neighbors, and
+contains its own actual identifier.
+\item For every $\ell\in L$, the distance $d_\ell$ is zero
+if and only if the vertex's actual identifier is $\ell$. If
+$d_\ell>0$, some neighbor has the corresponding distance
+$d_\ell-1$.
+\end{enumerate}
+For a yes-instance of order $n\in F$, choose $L$ to contain all
+actual identifiers, and use actual shortest-path distances,
+which are at most $n-1\leq B-1$.
+
+Conversely, agreement along edges and connectivity give a
+single list $L$. All actual identifiers lie in it and are
+distinct, so $n\leq|L|$. From any vertex, for each $\ell\in L$,
+following decreasing values of the corresponding distance
+reaches a zero vertex whose identifier is $\ell$. Thus all list
+entries occur and $n\geq|L|$. It follows that $n=|L|\in F$.
+The certificate size is bounded in terms of $B,c$ only, because
+the identifier range of these small yes-instances is bounded.
+
+\paragraph{A lower threshold, without identifiers.}
+For each fixed $B\geq1$, the property $n\geq B+1$ admits
+constant-size anonymous radius-one certificates. On a yes
+graph, greedily choose disjoint connected vertex subsets of size
+exactly $B+1$ until no further such subset exists in the
+remaining induced graph. A connected component with at least
+$B+1$ vertices contains such a subset by growing a connected
+set one vertex at a time. Thus every residual component has at
+most $B$ vertices, and at least one chosen subset exists. By
+connectivity of the original graph, each residual component is
+adjacent to a chosen subset.
+
+Give the vertices of each chosen subset the $B+1$ distinct
+colors $1,\ldots,B+1$, once each; color residual vertices
+arbitrarily. Every chosen subset has internal diameter at most
+$B$. Every residual vertex can reach some chosen subset within
+at most $B$ edges, using its residual component and a connecting
+edge. Hence every vertex is within distance $2B$ of some vertex
+of each of the $B+1$ colors.
+
+Now the certificate at a vertex consists of its color and, for
+each color $j$, an integer distance $d_j\in\{0,\ldots,2B\}$.
+The verifier requires $d_j=0$ exactly when the vertex has color
+$j$ and, when $d_j>0$, requires a neighbor with corresponding
+distance $d_j-1$. The actual distances to the color classes give
+completeness. If all vertices accept, from any vertex a descent
+along the distances reaches a vertex of each of the distinct
+colors, so there must be at least $B+1$ vertices. This proves
+soundness even without identifiers and uses only bounded
+certificate fields.
+
+If $A$ is finite, choose $B$ so that $A\subseteq[ B]$ and use
+the small-order scheme. If $A$ is cofinite, choose $B$ so that
+all $n>B$ belong to $A$. A common branch bit, checked equal on
+each edge, chooses the small-order scheme with
+$F=A\cap[B]$ or the large-order threshold scheme. Connectivity
+ensures that a globally accepted graph uses one branch.
+Therefore the identified model admits constant certificates
+for every finite or cofinite $A$.
+
+\section{The anonymous model: an additional exact cover obstruction}
+We now remove identifiers. Its radius-one view is the rooted
+star with the certificates of the center and neighbors, with
+multiplicities, but no numerical identifiers. We first prove
+the necessary cover closure, without assuming bounded certificate
+size.
+
+\begin{lemma}\label{lem:cover}
+If an order predicate $P_A$ admits any anonymous radius-one
+scheme on connected graphs, then
+\[
+ n\in A,\quad n\geq3\quad\Longrightarrow\quad
+ mn\in A\quad\text{for every integer }m\geq1.
+\]
+On the promise class of connected bipartite graphs the same
+necessary condition starts instead at $n\geq4$.
+\end{lemma}
+\begin{proof}
+For arbitrary connected graphs, take a yes-instance $C_n$,
+where $n\geq3$. Lift its accepting certificates to $C_{mn}$ by
+cyclic repetition. Reduction of cycle indices modulo $n$
+is locally bijective: each vertex in the longer cycle sees
+two neighbors carrying exactly the certificates of the two
+neighbors of its image. This also holds when $n=3$ because
+the radius-one star does not include the edge between its
+neighbors. Thus every vertex accepts and soundness forces
+$mn\in A$.
+
+For the bipartite promise, take a $4$-cycle with $n-4$
+leaves attached to one of its vertices. This is a connected
+bipartite yes-instance whenever $n\geq4$ and $n\in A$.
+Form a $4m$-cycle and attach $n-4$ new leaves to each of the
+$m$ cycle vertices corresponding to the marked vertex under
+reduction modulo four. Each new leaf maps to its corresponding
+old leaf. This is a connected bipartite graph of order $mn$
+with a locally bijective map to the old graph. Lift the
+certificates along this map. Again every local view is
+preserved, and soundness forces $mn\in A$.
+\end{proof}
+
+We give the converse for arbitrary certificate sizes by
+a template construction. Local lift-closure is a classical
+obstruction in nondeterministic local decision
+\cite{balliu,fkp}; here we require only the elementary locally
+bijective map appropriate to the radius-one star.
+
+Suppose $A$ satisfies the condition of Lemma~\ref{lem:cover}
+(starting at the appropriate threshold). On a yes-instance
+$n\in A$, each vertex is given the same labeled template graph
+$H$, a finite connected simple graph with order in $A$,
+and its own type $t\in V(H)$. In the bipartite promise case
+require $H$ to be bipartite. On a yes-instance choose $H$ to be
+the actual graph with arbitrary distinct vertex labels; the
+types are its corresponding labels. The verifier checks that
+the template is valid and has order in $A$, that its neighbors
+have the identical template, that its own type is valid,
+and that the multiset of neighbor types is exactly the
+neighbor set $N_H(t)$, every required type occurring once and
+no other types occurring.
+
+If all vertices accept, agreement along edges gives one template
+$H$, and the type function $\pi:V(G)\to V(H)$ is a locally
+bijective graph homomorphism. It is surjective because its
+nonempty image is closed under all template neighbors while
+$H$ is connected. For every template edge $ab$, the edges
+joining the fibers $\pi^{-1}(a)$ and $\pi^{-1}(b)$ form a
+perfect matching of those fibers. Consequently all fibers have
+a common positive size $m$, and the input order is
+$m|V(H)|$. If $|V(H)|\geq3$ (respectively $\geq4$ in the
+bipartite setting), the closure condition implies it belongs to
+$A$. For smaller template orders $H$ is a tree. Every finite
+connected cover of a tree has fiber size $m=1$: indeed
+\[
+ |E(G)|=m|E(H)|=m(|V(H)|-1)=|V(G)|-m,
+\]
+whereas connectivity requires $|E(G)|\geq|V(G)|-1$.
+Thus $|V(G)|=|V(H)|\in A$ also in this case. This proves
+soundness. Template size may grow with $n$; the construction
+uses a uniform verifier, as in the model, with a membership
+test for $A$.
+
+Finally, to obtain constant size when $A$ is finite or cofinite,
+restrict the template branch to graphs with at most $B$ vertices,
+where $A$ stabilizes beyond $B$. The template matrix and
+the type field then have fixed bounded sizes. Use only this
+branch if $A$ is finite; if $A$ is cofinite, add the anonymous
+large-order threshold branch from Section~5, with a common
+branch bit. The preceding soundness argument still applies.
+Conversely any constant-size anonymous verifier gives an
+identified verifier by ignoring identifiers, so
+Theorem~\ref{thm:main} gives eventual constancy in addition to
+Lemma~\ref{lem:cover}'s condition. This proves the full
+anonymous classification.
+
+\section{Conclusion and scope}
+We have classified all unary graph-order predicates for
+constant-size verification at radius one, with or without
+identifiers. Without identifiers, closure under the orders of
+connected covers is an additional exact obstruction, even
+without a size bound on the certificates. With numerical
+identifiers, the ordered Ramsey construction still rules out
+every order predicate with infinitely many downward
+membership transitions, and thereby every predicate that is
+not eventually constant.
+
+The identified radius-one parity question is a particular
+consequence of the classification, and has no constant-size
+scheme even with the exact identifier range $[n]$.
+Our result does not determine the precise growing complexity
+of parity in that model or address anonymous radius two.
+It gives a characterization within graph-order predicates,
+not of all edge-dependent graph properties in DISC 2026
+Open Problem 3. All templates, bounded-distance witnesses,
+elementary covers, and Ramsey theory are credited as classical;
+the distinctive ingredient is the numerical-ID-compatible
+split of the first part. This research was developed with
+substantial AI assistance and independently checked internally;
+it has not undergone external peer review or formal
+verification.
+
+
+\begin{thebibliography}{9}
+\bibitem{bfvz}
+N. Bousquet, L. Feuilloley, J. Valenzuela, S. Zeitoun,
+\emph{The Local Complexity of Certifying Parity},
+40th International Symposium on Distributed Computing
+(DISC 2026), LIPIcs 397, Art.\ 22,
+\href{https://doi.org/10.4230/LIPIcs.DISC.2026.22}
+{doi:10.4230/LIPIcs.DISC.2026.22}.
+Open Problem 1, Section 2 model; see also
+\href{https://arxiv.org/abs/2606.04934}{arXiv:2606.04934}.
+\bibitem{mv}
+P. Montealegre, J. Valenzuela,
+\emph{Tight Bounds for Anonymous Parity Certification},
+\href{https://arxiv.org/abs/2610.38829}{arXiv:2610.38829v1}
+(2026). Section 1.4, Open Problem 2; Section 4 interval
+construction.
+\bibitem{balliu}
+A. Balliu, G. A. D'Angelo, P. Fraigniaud, D. Olivetti,
+\emph{What Can Be Verified Locally?},
+STACS 2017, Art. 8, Lemma 4, \href{https://doi.org/10.4230/LIPIcs.STACS.2017.8}{doi:10.4230/LIPIcs.STACS.2017.8}.
+\bibitem{fkp}
+P. Fraigniaud, A. Korman, D. Peleg,
+\emph{Local Distributed Decision},
+\url{https://arxiv.org/abs/1011.2152}.
+\bibitem{ramsey}
+F. P. Ramsey, \emph{On a problem of formal logic},
+Proceedings of the London Mathematical Society, Series 2,
+30 (1930), 264--286.
+\end{thebibliography}
+\end{document}
+
