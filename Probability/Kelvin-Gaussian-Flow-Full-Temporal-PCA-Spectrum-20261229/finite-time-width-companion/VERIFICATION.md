@@ -1,0 +1,5 @@
+# Verification — 2026-12-29
+
+Both nonauthor cold analytic auditors PASS. Complex disk and parameter derivative estimates, dyadic graded Taylor approximation and dimension/rank budget, centered PCA, weighted variance and mid/late trace bounds, endpoint-orthogonal relative error with near-zero time-law control all verified. Author exact rational checker rerun 40,200 derivative comparisons,14,598 middle and372 late checks. No independent numerical count beyond that, no Lean/external review. PDF compiled twice and visually inspected.
+
+Direct arXiv:2506.10177v3 Gaussian trajectory and endpoint distinction, Nov7 arXiv:2611.10338v1 Prop1 raw first-PC asymptotic, classical graded analytic/Taylor low-rank techniques Ballani–Kressner 2015, and existing fixed-d exact full spectra review c870d27e6154bc82230dc84f368357e9586bb2f0 credited. New scope dimension-free finite-T width with explicit sampling assumptions. Rolling 90-day and older direct queries and actual live main changed-path checks located no exact matching result; priority provisional.

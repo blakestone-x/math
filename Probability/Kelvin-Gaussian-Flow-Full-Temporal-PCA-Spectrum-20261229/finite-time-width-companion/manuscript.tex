@@ -1,0 +1,315 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Tail}{\operatorname{Tail}}
+\title{Dimension-free root-exponential PCA bounds for finite Gaussian probability-flow trajectories}
+\author{Kelvin mathematical research}
+\date{December 29, 2026}
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an exact Gaussian probability-flow trajectory on a finite noise interval,
+we prove a root-exponential upper bound on its affine approximation error
+as a function of the subspace dimension, uniform in ambient dimension,
+covariance, noise endpoint and deterministic initial seed.
+This gives absolute PCA-tail bounds for every probability law on the
+noise parameter. We further bound relative raw and endpoint-orthogonal
+PCA tails under explicit, mild sampling conditions, with constants
+independent of the covariance spectrum, including arbitrarily close
+eigenvalues. The proof uses a normalized scalar trajectory kernel,
+geometrically graded Taylor approximation, and a variance comparison
+that retains the scale of the transverse signal.
+\end{abstract}
+
+\section{Setting and results}
+The exact Gaussian probability-flow formula, in the covariance eigenbasis,
+is
+\[
+ x_i(u)=\mu_i+z_i\sqrt{\lambda_i+u^2},\qquad 0\le u\le T,
+\]
+where $T>0$, $\lambda_i\ge0$, $z_i\in\R$, and $1\le i\le d$.
+Here $z$ is a fixed standardized initial seed; no probabilistic
+distribution of the seed is needed. See Chen--Zhou--Wang--Lyu
+\cite[Proposition 4]{C25} and Chen et al.\ \cite{C26}.
+Set $X(t)=x(Tt)$, $t\in[0,1]$, and $D=X(1)-X(0)$.
+If $D=0$ the trajectory is constant, and all unprojected covariance tails
+are zero. Henceforth suppose $D\ne0$ and let $P$ be orthogonal projection
+onto $D^\perp$.
+
+For a probability measure $\nu$ on $[0,1]$, define
+$C=\Cov_\nu(X(t))$ and $C_\perp=PCP$.
+For any positive semidefinite matrix $A$ write
+$\Tail_k(A)=\sum_{i>k}\lambda_i(A)$, with eigenvalues decreasing and zero
+padding when necessary. We will bound these tails for every $k\ge1$.
+
+Endpoint-orthogonal PCA was introduced for diffusion trajectories in
+\cite[Section 3.2]{C25}. The Gaussian raw first-PC error estimate in
+\cite[Proposition 1]{C26} includes an $O(T^{-3})$ result for uniform
+noise-level sampling at fixed covariance. A separate companion in this
+research collection \cite{companion} treats the exact fixed-dimensional
+asymptotic spectra. Our results below concern instead every finite $T$,
+all $k$, and dimension- and spectrum-independent estimates.
+Geometric analytic compression and local Taylor approximation are
+standard numerical-approximation tools, as in \cite{BK}; the point here
+is a uniform absolute estimate and, particularly, a relative transverse
+estimate even when the transverse variance is arbitrarily small.
+
+\begin{theorem}[Absolute approximation]\label{abs}
+For every $k\ge1$ there is an affine space $S_k$ of dimension at most
+$k$ containing $X(0)$ such that
+\[
+ \sup_{t\in[0,1]}\operatorname{dist}(X(t),S_k)
+ \le 41e^{-c_0\sqrt{k}}\|D\|,\qquad c_0=\log(3/2).
+\]
+Consequently, for every probability law $\nu$ on $[0,1]$,
+\[
+ \Tail_k(C),\ \Tail_k(C_\perp)
+ \le 41^2 e^{-2c_0\sqrt{k}}\|D\|^2 .
+\]
+\end{theorem}
+
+\begin{theorem}[Relative approximation]\label{rel}
+Suppose
+\begin{equation}\label{mass}
+ \nu([1/3,2/3])\ge m_0>0,\qquad
+ \nu([215/216,1])\ge m_1>0 .
+\end{equation}
+Then, whenever the denominator is nonzero,
+\[
+ \frac{\Tail_k(C)}{\operatorname{tr} C}
+ \le \frac{16\cdot41^2}{m_0m_1}e^{-2c_0\sqrt{k}}.
+\]
+If in addition, for some $L,\gamma>0$,
+\begin{equation}\label{small}
+ \nu((0,\delta))\le L\delta^\gamma \qquad (0<\delta<1),
+\end{equation}
+then there are $A=A(m_0,m_1,L)$ and $c=c(\gamma)>0$ such that
+\[
+ \frac{\Tail_k(C_\perp)}{\operatorname{tr} C_\perp}
+ \le A e^{-c\sqrt{k}}
+\]
+whenever $\operatorname{tr} C_\perp>0$.
+All constants are independent of $d,T,\lambda_i,z_i,\mu_i$.
+An atom at $t=0$ is permitted by \eqref{small}.
+\end{theorem}
+In particular, uniform noise-level sampling satisfies both conditions
+with $m_0=1/3,m_1=1/216,L=\gamma=1$. Theorems~\ref{abs} and \ref{rel}
+make no claim for non-Gaussian laws or learned approximate flows.
+
+\section{A normalized scalar kernel}
+For each coordinate put $a_i=\sqrt{\lambda_i}/T$ and
+$\ell_i=\sqrt{1+a_i^2}-a_i$. Define $b_i=\ell_i^2\in(0,1]$.
+Then $D_i=z_iT\ell_i$ and
+\begin{equation}\label{traj}
+ X_i(t)-X_i(0)=D_i f_{b_i}(t),\qquad
+ t^2=(1-b)f_b(t)+bf_b(t)^2 .
+\end{equation}
+Indeed, the quotient $(\sqrt{a_i^2+t^2}-a_i)/\ell_i$ obeys this
+identity because $2a_i\ell_i=1-\ell_i^2$. In the following we also
+permit the limiting parameter $b=0$. The nonnegative solution is
+\begin{equation}\label{kernel}
+ f_b(t)=\frac{2t^2}{1-b+\sqrt{(1-b)^2+4bt^2}}\quad(t>0),
+ \qquad f_b(0)=0.
+\end{equation}
+Since $f_b\in[0,1]$ and $t^2$ is a convex combination of $f_b^2$ and
+$f_b$, we have $t^2\le f_b(t)\le t$. Implicit differentiation at
+positive $t$ gives
+\begin{equation}\label{par}
+ \partial_b f_b(t)=\frac{f_b(t)(1-f_b(t))}{1-b+2bf_b(t)}.
+\end{equation}
+This derivative lies in $[0,1]$: for $b\le1/2$ use numerator at most
+$1/4$ and denominator at least $1/2$; for $b\ge1/2$ use denominator
+at least $2bf_b(t)$.
+On $[1/3,2/3]$, the bounds $f_b\ge1/9$, $1-f_b\ge1/3$, and denominator
+at most two show
+\begin{equation}\label{mid}
+ \partial_b f_b(t)\ge 1/54.
+\end{equation}
+On $[215/216,1]$, the denominator is at least one since $f_b\ge1/2$,
+and the derivative is at most $1-f_b\le1-t^2\le1/108$.
+Thus for mid and late times $t,u$ respectively,
+\begin{equation}\label{contrast}
+ \partial_b\{f_b(t)-f_b(u)\}\ge1/108.
+\end{equation}
+The statements extend to the parameter endpoints by one-sided
+differentiation and continuity. At $t=0$ all functions agree, so the
+global real parameter Lipschitz bound remains true there.
+
+\section{Geometrically graded analytic approximation}
+\begin{lemma}\label{analytic}
+For $0<c\le1$ and $|z-c|\le c/2$, the kernel \eqref{kernel} has a
+holomorphic extension in $z$ to a neighborhood of the disk and obeys,
+uniformly for $b,b'\in[0,1]$,
+\[
+ |f_b(z)|\le9c,\qquad |f_b(z)-f_{b'}(z)|\le180|b-b'|.
+\]
+\end{lemma}
+\begin{proof}
+Write $z=c+x+iy$. From $x^2+y^2\le c^2/4$ one obtains
+\[
+ \Re z^2\ge 3c^2/4+2cx+2x^2\ge c^2/4.
+\]
+Consequently the principal square root
+$\Delta=\sqrt{(1-b)^2+4bz^2}$ is analytic on a neighborhood of the
+closed disk and
+$\Re\Delta\ge\sqrt{(1-b)^2+bc^2}>0$.
+The denominator in \eqref{kernel} is therefore nonzero, including
+at $b=0,1$. Since $|z|\le3c/2$, if $b\le1/2$ we use denominator
+at least $1/2$ to get $|f_b|\le9c^2\le9c$.
+Otherwise use denominator at least $c/\sqrt 2$ to obtain the same
+bound. By the complex version of \eqref{par}, whose denominator is
+$\Delta$, the parameter derivative is bounded in modulus by
+$90c/\max(1-b,\sqrt b\,c)\le180$. Integrating over the real parameter
+interval proves the second estimate.
+\end{proof}
+
+For integers $J,m\ge1$, use the intervals
+\[
+ I_j=[2^{-j-1},2^{-j}],\quad c_j=3\cdot2^{-j-2},
+ \qquad 0\le j<J.
+\]
+The half-width of $I_j$ is $c_j/3$. Use the first $m$ Taylor
+coefficients of $f_b$ at $c_j$ with the Cauchy disk of radius $c_j/2$.
+With $q=2/3$, Lemma~\ref{analytic} and the Cauchy remainder bound
+give on each $I_j$ the errors
+\begin{align}
+ |f_b(t)-\mathcal T_{j,m}f_b(t)|&\le27c_j q^m,\label{taylor}\\
+ |(f_b-f_{b'})(t)-\mathcal T_{j,m}(f_b-f_{b'})(t)|
+ &\le540|b-b'|q^m.\label{taylordiff}
+\end{align}
+Here $\mathcal T_{j,m}$ denotes the Taylor polynomial of degree
+$m-1$. The coefficients are real because the functions are real on
+the real interval.
+
+\begin{proof}[Proof of Theorem~\ref{abs}]
+For each interval, take the $m$ coefficient vectors of the vector
+polynomial with coordinates $D_i\mathcal T_{j,m}f_{b_i}(t)$.
+Their common span over all intervals has dimension at most $Jm$.
+Translate it by $X(0)$. On each interval its pointwise error is
+at most $27q^m\|D\|$ by \eqref{taylor}. For $0\le t<2^{-J}$ use
+the point $X(0)$ itself; \eqref{traj} gives error at most $2^{-J}\|D\|$.
+Choose $J=m=\lfloor\sqrt{k}\rfloor$. Then $Jm\le k$ and
+\[
+ \max(2^{-J},27q^m)\le41e^{-c_0\sqrt{k}}.
+\]
+This proves the affine width statement.
+For any fixed linear subspace, the expected squared residual of the
+centered trajectory is the residual variance, which is no larger than
+the expected squared residual from an affine translate.
+The variational characterization of PCA tails therefore gives the
+bound on $\Tail_k(C)$. Projection by $P$ contracts distances and does
+not increase dimension of the approximating affine space; this proves
+the bound on $\Tail_k(C_\perp)$.
+\end{proof}
+
+\section{Retaining the transverse variance scale}
+Set
+\[
+ w_i=\frac{D_i^2}{\|D\|^2},\qquad
+ \bar b=\sum_iw_i b_i,\qquad V=\sum_iw_i(b_i-\bar b)^2 .
+\]
+For any real vector of scalars $(u_i)$, direct computation of the
+projection gives
+\begin{equation}\label{weighted}
+ \|P(D_i u_i)_i\|^2=\|D\|^2\Var_w(u).
+\end{equation}
+Thus if $V=0$ all active $f_{b_i}$ are identical, the projected
+translated trajectory is zero, and $C_\perp=0$. Suppose $V>0$.
+Subtracting the scalar multiple $f_{\bar b}(t)D$ does not change the
+projected trajectory. Approximate instead the vector
+\[
+ P\big(D_i(f_{b_i}(t)-f_{\bar b}(t))\big)_i .
+\]
+The common projected span of the Taylor coefficient vectors on the
+$J$ dyadic intervals again has dimension at most $Jm$.
+By \eqref{taylordiff} the pointwise residual in the dyadic bulk is
+at most $540q^m\|D\|\sqrt V$. In the omitted region
+$0<t<2^{-J}$ the real parameter Lipschitz bound from \eqref{par}
+gives residual at most $\|D\|\sqrt V$ if we approximate by zero.
+At $t=0$ the residual is zero. Integrating with the law $\nu$ and
+using \eqref{small}, we obtain for $Jm\le k$,
+\begin{equation}\label{Vtail}
+ \Tail_k(C_\perp)\le \|D\|^2V
+ \big(540^2q^{2m}+L2^{-J\gamma}\big).
+\end{equation}
+
+Now for $t,u$ in the mid and late intervals respectively,
+\eqref{contrast} and the mean-value theorem imply
+\[
+ |(f_b(t)-f_b(u))-(f_{b'}(t)-f_{b'}(u))|
+ \ge |b-b'|/108 .
+\]
+The pairwise weighted variance identity consequently gives
+$\Var_w(f_{b_i}(t)-f_{b_i}(u))\ge V/108^2$.
+For two independent times under $\nu$, the trace of covariance equals
+half the expected squared norm of their difference. Combining
+\eqref{weighted} with \eqref{mass} and using both orders of the mid and
+late pair yields
+\begin{equation}\label{trace}
+ \operatorname{tr} C_\perp
+ \ge m_0m_1\|D\|^2V/108^2.
+\end{equation}
+In particular this is strictly positive if $V>0$.
+Dividing \eqref{Vtail} by \eqref{trace} cancels $V$ exactly:
+\[
+ \frac{\Tail_k(C_\perp)}{\operatorname{tr} C_\perp}
+ \le\frac{108^2}{m_0m_1}
+ \big(540^2q^{2\lfloor\sqrt{k}\rfloor}
+ +L2^{-\gamma\lfloor\sqrt{k}\rfloor}\big).
+\]
+Since $\lfloor\sqrt{k}\rfloor\ge\sqrt{k}/2$, this gives the
+claimed constants with, for example,
+$c=\min\{\log(3/2),(\gamma/2)\log2\}$ and
+$A=108^2(540^2+L)/(m_0m_1)$.
+
+For the raw covariance, the elementary inequalities $t^2\le f_b(t)\le t$
+imply that the scalar contrast between late and mid times has
+absolute value at least $(215/216)^2-2/3>1/4$ for every $b$.
+The same two-time trace identity gives
+$\operatorname{tr} C\ge m_0m_1\|D\|^2/16$ without any near-zero
+condition. Applying Theorem~\ref{abs} completes Theorem~\ref{rel}.
+
+\section{Verification and limitations}
+Two nonauthor analytic reviewers independently checked the
+normalization, all derivative and complex-analytic estimates, common
+coefficient spans, covariance variational argument, weighted variance
+comparison, and the sampling conditions. An exact rational author
+diagnostic checks $40{,}200$ parameter-kernel grid pairs, including
+$14{,}598$ mid-interval and $372$ late-interval instances. The
+diagnostic supports the scalar derivative inequalities; it is not a
+substitute for the proof.
+The absolute bound permits any probability law on the normalized noise
+coordinate; the relative bounds have the specified hypotheses only.
+No covariance gap is assumed, and the argument is valid even when the
+transverse trace tends to zero. We do not claim optimal constants or a
+matching lower width, uniform relative estimates for arbitrary sampling
+laws, or results for non-Gaussian or trained-model trajectories.
+
+\begin{thebibliography}{9}
+\bibitem{C25} D.~Chen, Z.~Zhou, C.~Wang and S.~Lyu,
+\emph{Geometric Regularity in Deterministic Sampling Dynamics of
+Diffusion-based Generative Models},
+\href{https://arxiv.org/abs/2506.10177v3}{arXiv:2506.10177v3};
+J.~Stat.~Mech., DOI \href{https://doi.org/10.1088/1742-5468/ae17ac}{10.1088/1742-5468/ae17ac}.
+\bibitem{C26} D.~Chen, Z.~Zhou, C.~Wang, Z.~Zheng and S.~Lyu,
+\emph{On the universal structure in deterministic generative diffusion},
+\href{https://arxiv.org/abs/2611.10338v1}{arXiv:2611.10338v1},
+November 7, 2026.
+\bibitem{BK} J.~Ballani and D.~Kressner,
+\emph{Matrices with hierarchical low-rank structures}, CIME lecture
+chapter, 2015.
+\href{https://sma.epfl.ch/~anchpcommon/publications/cime.pdf}{Author manuscript}.
+\bibitem{companion} Kelvin mathematical research,
+\emph{Full temporal PCA spectra of exact Gaussian probability-flow
+trajectories}, companion research manuscript, December 29, 2026.
+\href{https://github.com/blakestone-x/math/commit/c870d27e6154bc82230dc84f368357e9586bb2f0}{Immutable review revision}.
+\end{thebibliography}
+\end{document}
+
