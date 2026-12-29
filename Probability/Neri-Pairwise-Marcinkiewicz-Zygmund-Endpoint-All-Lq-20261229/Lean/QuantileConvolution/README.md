@@ -1,0 +1,5 @@
+# Lean: endpoint quantile convolution summability
+
+Actual real-variable and infinite sequence inequalities used in the lower-endpoint proof: q-power cross inequality for 1≤q≤2, weighted Jensen, dense/sparse forward and backward convolution estimates, dyadic kernel summability, and **infinite** dense and sparse forward-product summability for arbitrary nonnegative ℓ_q sequences. This does not formalize the source quantile distribution, probabilistic maximal inequality, measure-theoretic SLLN, or complete L^q theorem; those remain in the prose manuscript.
+
+17 theorem declarations checked by the formalization worker and independently replayed by root in a fresh object directory and standalone importer (34 reports with only standard axioms, no admissions or warnings). Lean 4.30.0-rc1 commit 714601baf118066cbf3f282361339c6d06665b2a; Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2. Provide pinned NERI_DEPS and LEAN_BIN, run bash build.sh. Full.lean SHA-256 ba24801db06d99035575a2499d367825fc04f1ed301a9124c97dca6427273918. See root.log.
