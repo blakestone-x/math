@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\title{Exact Boxes Class Cover is fixed-parameter tractable in the number of red coordinate layers}
+\author{Blake Stone\\AI-assisted independent research}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Herrera and P\'erez-Lantero recently established parameterized hardness of Boxes Class Cover with respect to the number of covering boxes and asked which structural parameters yield fixed-parameter tractability. We show that the exact optimization problem is solvable in $2^{O(c^2)}\operatorname{poly}(n)$ time in the plane, where $c$ is the minimum number of distinct coordinates of red points on either axis, with no dependence on the desired number of covering boxes. More generally the result extends to any dimension when the number of red coordinate levels in all but one axis is bounded. The algorithm expands boxes to finitely many slab types and uses a sweep that keeps at most one active candidate per type, so persistent selection decisions require only a bounded set of bits.
+\end{abstract}
+\section{Problem and result}
+Boxes Class Cover asks for the smallest family of closed positive-side-length axis-aligned boxes in $\R^d$ that covers a finite blue set $B$ while avoiding a disjoint finite red set $R$. We allow all input coordinates to be rational. Write $n=|R|+|B|$ and let $L$ be the binary input length. Herrera and P\'erez-Lantero \cite{HP} prove W[1]-completeness with parameter number of boxes $k$ for every fixed $d\ge2$ and ask in Section 4 which structural parameters, together with $k$, make the problem fixed-parameter tractable. Their discussion credits earlier fixed-parameter tractability in the number of red or blue points \cite{B} and identifies a tractable full-grid setting. Our parameter is distinct: arbitrarily many red points may occupy one vertical line, and neither the blue points nor the remaining red coordinate levels are restricted.
+
+\begin{theorem}\label{thm}
+For $1\le i<d$ let $c_i$ denote the number of distinct red coordinates on axis $i$ and set
+\[
+ t=\prod_{i=1}^{d-1}\frac{(c_i+1)(c_i+2)}{2}.
+\]
+The exact minimum number of boxes can be found deterministically in $O(4^t\operatorname{poly}(L))$ time and $O(2^t\operatorname{poly}(L))$ space, with an optimal cover recoverable. In the plane the better choice of sweep axis gives time $2^{O(c^2)}\operatorname{poly}(L)$, where $c$ is the smaller red-coordinate count on either axis. The parameter is independent of $k$.
+\end{theorem}
+If $B$ is empty the optimum is zero; if $R$ is empty and $B$ is nonempty the optimum is one. We therefore assume both are nonempty. The proof also covers $d=1$ with the empty product interpreted as one.
+
+\section{A finite family of maximal slab candidates}
+For each nonsweep axis $i<d$, let $a_1<\cdots<a_{c_i}$ be its distinct red coordinate levels (the notation is local to the axis), with $a_0=-\infty,a_{c_i+1}=+\infty$. Each nonempty consecutive block of levels $[l,r]$, $1\le l\le r\le c_i$, determines the open maximal interval
+\[
+ (a_{l-1},a_{r+1}).
+\]
+It contains exactly those red levels. For an empty block we instead take one of the gaps $(a_j,a_{j+1})$, $0\le j\le c_i$. There are precisely $(c_i+1)(c_i+2)/2$ types, including the whole line if $c_i=0$.
+
+The product over all $d-1$ nonsweep axes gives $t$ open \emph{slab types}. Every closed nonsweep coordinate interval of any input box is contained in one of these types' intervals, and the enlargement preserves the set of red coordinate levels included on that axis. Therefore every feasible box can be expanded along nonsweep coordinates to a slab $S\subset\R^{d-1}$ without introducing a red point at any original sweep-axis coordinate: a red point projects into $S$ exactly when its nonsweep coordinates were all inside the original coordinate intervals.
+
+For fixed $S$, collect the distinct sweep coordinates of red points projecting into $S$. The open gaps between consecutive such levels, including unbounded end gaps or the whole line if there are no such points, are the maximal admissible sweep-axis intervals. Every feasible box with projected slab $S$ has its sweep interval contained in one such gap $G$, since the expanded slab includes all corresponding red projections and hence the original sweep interval cannot contain any of these levels.
+
+Let $\mathcal C$ consist of every product $S\times G$ so constructed, at most $t(n+1)$ candidates. All are red-free, and every feasible box is contained in one of them. Conversely, any nonempty blue subset covered by such an open product is covered by a closed positive-side-length rational box contained in the product: in each axis choose rational bounds slightly beyond the minimum and maximum blue coordinates in that subset but strictly inside the corresponding open interval, using a midpoint at a finite end and an arbitrary rational outward increment at an infinite end. This shrunk box covers every originally covered blue point and avoids all red points. Consequently the minimum cover cardinality by $\mathcal C$ equals the original optimum. The candidate enumeration requires only comparisons, sorting, and rational endpoint arithmetic, in $t\operatorname{poly}(L)$ time.
+
+\section{A sweep with bounded active-state size}
+Sort all distinct sweep coordinates of input points as $y_1<\cdots<y_M$, $M\le n$. Let $A_j$ be the set of candidate IDs whose open sweep intervals contain $y_j$, and $E_j$ the blue points with sweep coordinate $y_j$. For each get rid of candidates that have no blue points if desired. Candidate IDs identify both slab and gap, so consecutive gaps of a single slab are distinct even if no blue point lies between them.
+
+Each candidate's active levels form a consecutive block. For each fixed slab, its gaps are pairwise disjoint open intervals. If $y_j$ is one of the red levels relevant to that slab, none of its gaps is active at that level; otherwise at most one is active. Thus $|A_j|\le t$ everywhere. A chosen subset $X\subseteq A_j$ covers $E_j$ precisely if each blue projection at this level belongs to a slab corresponding to some ID in $X$. This test can be precomputed for all subsets using at most $O(d t 2^t n)$ comparisons across all levels.
+
+Let $D_j(X)$ be the minimum number of candidates selected among those whose first active level is at most $j$, which together cover every blue point at levels $1,\ldots,j$ and whose selected active-at-$j$ subset is exactly $X\subseteq A_j$. Impossible states have value $+\infty$. Put $A_0=\varnothing$ and $D_0(\varnothing)=0$. For each $j\ge1$, let $D_j(X)=+\infty$ unless $X$ covers $E_j$, and otherwise set
+\begin{equation}\label{eq:dp}
+ D_j(X)=
+ \min_{\substack{Y\subseteq A_{j-1}\\
+ X\cap A_{j-1}=Y\cap A_j}}
+ \Bigl(D_{j-1}(Y)+|X\setminus A_{j-1}|\Bigr).
+\end{equation}
+The consistency condition preserves each global selection decision for every candidate that remains active across the boundary. The added term charges each newly started selected candidate once.
+
+We verify the recurrence by induction. A global selection whose restriction covers the first $j$ levels yields predecessor state $Y$ consistent with the current state $X$. All new candidates in $X\setminus A_{j-1}$ start at $j$ because active lifetimes are consecutive. Their selection could not have affected earlier levels. Conversely, any finite predecessor solution and consistent row-covering state $X$ combine into a feasible cover of all levels through $j$: expired selected candidates can never cover a future row, new candidates cannot change prior coverage, and persistent decisions agree. The cost increases precisely by the displayed number of newly started candidates. This proves the DP semantics and identifies the optimal value as $\min_{X\subseteq A_M}D_M(X)$. Equivalently, every feasible full cover determines a path of states of identical cost and every finite path determines a global cover.
+
+There are at most $2^t$ states per level and $4^t$ pairs to test per transition. Storing backpointers recovers an optimal family, and the previous rational shrinking observation gives a valid closed-box solution. Preprocessing all candidates and their active blocks by binary search and membership tests has polynomial overhead times $t$; rational comparisons and output midpoint coordinates have polynomial bit lengths. Costs are integers bounded by the number of candidates. This proves Theorem~\ref{thm}.
+
+\section{Scope}
+This answers the structural-parameter part of the source's question with one explicit useful parameter: the number of red coordinate layers along all but one axis, not the number of red points or the solution size. In general position the plane parameter is the entire red count, so the result does not contradict W[1]-hardness with respect to $k$. We make no claim of fixed-parameter tractability in $k$ alone, a constant-factor approximation for unrestricted inputs, or a classification of all possible tractable structural parameters. In particular red points lying on a bounded mixture of horizontal and vertical lines is a different, not established, parameterization. External review remains pending.
+
+\begin{thebibliography}{9}
+\bibitem{HP} L. H. Herrera and P. P\'erez-Lantero, Parameterized complexity of boxes class cover, \href{https://arxiv.org/abs/2612.32886}{arXiv:2612.32886v1}, December 2026.
+\bibitem{B} S. Bereg, S. Cabello, J. M. D\'iaz-B\'a\~nez, P. P\'erez-Lantero, C. Seara and I. Ventura, The class cover problem with boxes, \emph{Computational Geometry} 45(7) (2012), 294--304. \href{https://doi.org/10.1016/j.comgeo.2012.01.014}{doi:10.1016/j.comgeo.2012.01.014}.
+\end{thebibliography}
+\end{document}
+

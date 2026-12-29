@@ -118,6 +118,9 @@
 
 **[Brownian heat engine: exact global temperature optimization and dissipation](Mathematical-Physics/Taye-BrownianHeatEngine-ExactGlobalCurrent-AndDissipation-20261229/README.md)** · Full bounded-measurable drift/current-sign classification via a scalar periodic adjoint. In Taye's unconstrained triangular model, unique hot-uphill/cold-downhill positive-current and power optimizer, quantitative L¹ stability, and exact reverse-profile full two-sign configurational dissipation optimum at fixed positive sub-stall load. Two cold audits per result; classical HJB and numerical predecessor credited. Mathematical idealization, not hardware.
 
+
+**[Boxes Class Cover: exact FPT in red-coordinate layers](Geometry/Herrera-Perez-Lantero-BoxesClassCover-RedCoordinateLayers-FPT-20261229/README.md)** · Deterministic 2^{O(c²)} poly(n) optimum for c=min occupied red x/y levels, independent of k; all-dimensional product parameter and exact rational box reconstruction. Answers one structural parameter of Herrera–Pérez-Lantero's §4 question; two cold audits. No unrestricted approximation claim.
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
