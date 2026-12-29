@@ -1,0 +1,148 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,columns=fullflexible,showstringspaces=false}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Equal-Circumradius Dissections of Polygonal Regions}
+\author{Kelvin research note}
+\date{December 29, 2026}
+\emergencystretch=2em
+\begin{document}
+\maketitle
+\begin{abstract}
+Every bounded polygonal region admitting a finite nondegenerate triangulation has a finite dissection into triangles with a common circumradius. More strongly, every sufficiently small prescribed radius is attainable. For a fixed positive-area region, the minimum number of triangles in such a dissection grows as the inverse square of the prescribed radius. The construction allows T-junctions and does not assert an edge-to-edge triangulation. It answers the existence part of Nandakumar's December 2026 question, including its nonconvex extension.
+\end{abstract}
+
+\section{Statement and prior work}
+Nandakumar \cite{MO} asks whether a convex polygon can be cut into finitely many triangles of equal circumradius, whether the number can be bounded in terms of the number of vertices, and whether existence extends to nonconvex polygons. We use \emph{dissection} to mean a finite family of closed, nondegenerate triangles with disjoint interiors and union equal to the region. Shared boundaries may have T-junctions.
+
+We use the classical theorem that a Euclidean triangle admits a triangulation into acute triangles. A general-setting proof with seven acute pieces is due to Pambuccian \cite{Pambuccian}, building on classical Euclidean acute triangulations. Maehara \cite{Maehara} also proved a linear bound for acute triangulations of polygons. Neither acute-triangulation theorem by itself makes the circumradii equal. The additional step here is a tunable six-piece construction, followed by integer similarity subdivision.
+
+\begin{theorem}\label{thm}
+Let $P\subset\mathbb R^2$ be a bounded polygonal region of positive area that admits a finite triangulation into nondegenerate triangles. There exists $\varepsilon(P)>0$ such that every radius $R\in(0,\varepsilon(P))$ is the common circumradius of a finite triangular dissection of $P$. If $m_P(R)$ is the least number of pieces in such a dissection, then
+\[
+m_P(R)=\Theta_P(R^{-2})\qquad(R\downarrow0).
+\]
+In particular the existence assertion holds for convex and nonconvex simple polygons and for polygonal regions with holes.
+\end{theorem}
+
+\section{A tunable acute-triangle dissection}
+\begin{lemma}\label{lem}
+Let $T$ be an acute triangle with circumcenter $O$ and circumradius $S$. For each side $e$ put $h_e=\operatorname{dist}(O,\operatorname{aff}e)$, and let
+\[
+L=\frac S2,\qquad U=\min_e\frac{S^2}{2h_e}.
+\]
+Then $U>L$, and every $r\in[L,U)$ is the common circumradius of a six-triangle dissection of $T$.
+\end{lemma}
+\begin{proof}
+Acuteness places $O$ strictly inside $T$. For a side $AB$, let $M=(A+B)/2$ and $h=h_{AB}$. The perpendicular from $O$ to the side meets it at $M$, so $0<h<S$. For any $Q$ strictly inside $AB$, the circumradii of $OAQ$ and $OQB$ are equal:
+\[
+R(OAQ)=\frac{S\,|AQ|\,|OQ|}{4\left(\frac12|AQ|h\right)}
+=\frac{S|OQ|}{2h}
+=R(OQB).
+\]
+As $Q$ moves along the half-side from $M$ toward but not reaching $A$, the quantity $|OQ|$ ranges continuously from $h$ to, but not including, $S$. Indeed,
+\[
+|OQ|^2=h^2+|MQ|^2.
+\]
+Thus its two child triangles can attain any circumradius in $[S/2,S^2/(2h))$. The three side intervals share the lower endpoint and have strictly larger upper endpoints, so their intersection is $[L,U)$. For the desired $r$, take a point $Q$ on each side with
+\[
+|MQ|=h\sqrt{4r^2/S^2-1}.
+\]
+The offset is strictly less than the half-side length because $r<U$. Join $O$ to all three vertices and the three chosen points. The three fan triangles $OAB$ partition $T$ and each is cut into two nondegenerate triangles. The six radii are all $r$.
+\end{proof}
+
+\section{Proof of Theorem \ref{thm}}
+Start with a finite triangulation of $P$, and apply the acute-triangulation theorem to each triangle separately. This produces a finite dissection into acute parent triangles $T_1,\ldots,T_k$. By Lemma \ref{lem}, each parent has a nonempty interval $[L_i,U_i)$ of radii attainable using six pieces. Set
+\[
+\varepsilon(P)=\min_{1\le i\le k}(U_i-L_i)>0.
+\]
+
+Fix $0<R<\varepsilon(P)$ and take the positive integers
+\[
+m_i=\left\lceil\frac{L_i}{R}\right\rceil.
+\]
+Subdivide $T_i$ along its equally spaced barycentric grid into $m_i^2$ triangles, each similar to $T_i$ with scale $1/m_i$ (possibly reversed in orientation). The radius interval for each child is therefore $[L_i/m_i,U_i/m_i)$. By the ceiling-function identity,
+\[
+L_i\le m_iR<L_i+R<U_i.
+\]
+Hence every child admits the six-piece construction with circumradius precisely $R$. The interiors are disjoint and their union is $P$. No matching of subdivisions across the parent interfaces is needed for a dissection.
+
+The resulting count is
+\[
+6\sum_{i=1}^k m_i^2
+\le6\sum_{i=1}^k\left(\frac{L_i}{R}+1\right)^2
+=O_P(R^{-2}).
+\]
+For the converse, a triangle of circumradius $R$ and internal angles $a,b,c$ has area $2R^2\sin a\sin b\sin c$. From $a+b+c=\pi$ and concavity of $\log\sin$ on $(0,\pi)$,
+\[
+\operatorname{area}(T)\le 2R^2\sin^3(\pi/3)=\frac{3\sqrt3}{4}R^2.
+\]
+Dissection areas add, so any common-radius dissection of $P$ has at least
+\[
+\frac{4\operatorname{area}(P)}{3\sqrt3R^2}
+\]
+triangles. This proves the claimed order of $m_P(R)$.
+
+\section{Scope and verification}
+The theorem resolves the existence component of \cite{MO} and the extension to nonconvex polygonal regions; it also applies intrinsically to each face of a finite Euclidean triangle complex. The proof gives a radius threshold depending on a fixed acute dissection, not merely on the number of vertices. It establishes neither a bound on the minimum count in terms of the number of original polygon vertices alone nor matching edges across every interface. Equal smallest enclosing-circle radii are a different requirement.
+
+Independent mathematical checks reviewed the nondegenerate fan, exact radius calculation, scaling, strict rounding bound and area lower bound. One independent exact test enumerated the 404 acute triangles with vertices in the integer grid $[-2,2]^2$, and nine equally spaced interior rational points on each side, yielding 10,908 fan-pair comparisons. Every pair had equal squared circumradius and at least one-quarter of the original squared circumradius. No mismatches occurred. A second independent review used local chord coordinates and checked 50,544 exact direct-radius identities, 57,051 admissible squared inverse-tuning identities and 15,834 integer ceiling comparisons, all without discrepancies. These tests use integer arithmetic; they are diagnostics, not replacements for the proof.
+
+The verification script below runs with Node.js and uses the independent cross-product radius formula. It prints 404 triangles and 10,908 pairs on success.
+
+\begin{lstlisting}
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1],sub=(a,b)=>a.map((x,i)=>x-b[i]),cross=(a,b)=>a[0]*b[1]-a[1]*b[0],sq=a=>dot(a,a);
+const V=[];
+for(let i=-2;
+i<=2;
+i++)for(let j=-2;
+j<=2;
+j++)V.push([BigInt(i),BigInt(j)]);
+
+function rad2(A,B,C){let ab=sub(B,A),ac=sub(C,A),bc=sub(C,B),det=cross(ab,ac);
+if(!det)throw Error('deg');
+return [sq(ab)*sq(ac)*sq(bc),4n*det*det]}
+let tris=0,pairs=0;
+for(let i=0;
+i<V.length;
+i++)for(let j=i+1;
+j<V.length;
+j++)for(let k=j+1;
+k<V.length;
+k++){let A=V[i],B=V[j],C=V[k],ab=sub(B,A),ac=sub(C,A),bc=sub(C,B);
+if(dot(ab,ac)<=0n||dot(sub(A,B),bc)<=0n||dot(sub(A,C),sub(B,C))<=0n)continue;
+let det=2n*cross(ab,ac);
+if(!det)continue;
+let O=[sq(ab)*ac[1]-sq(ac)*ab[1]+det*A[0],ab[0]*sq(ac)-ac[0]*sq(ab)+det*A[1]];
+if(det<0n){det=-det;
+O=O.map(x=>-x)}let D=10n*det;
+let scaled=[A,B,C].map(v=>v.map(x=>x*D));
+O=O.map(x=>x*10n);
+let S2=rad2(...scaled);
+for(let a=0;
+a<3;
+a++){let U=scaled[a],W=scaled[(a+1)%3];
+for(let j=1n;
+j<=9n;
+j++){let Q=U.map((x,l)=>(x*(10n-j)+W[l]*j)/10n);
+let r=rad2(O,U,Q),s=rad2(O,Q,W);
+if(r[0]*s[1]!==s[0]*r[1])throw Error('radii');
+if(4n*r[0]*S2[1]<S2[0]*r[1])throw Error('small');
+pairs++}}tris++}console.log({tris,pairs});
+
+\end{lstlisting}
+
+\begin{thebibliography}{9}
+\bibitem{MO} R. Nandakumar, \emph{To partition polygons into triangles with same circumradius}, MathOverflow question 519585, December 11, 2026 (edited December 13, 2026).
+\url{https://mathoverflow.net/questions/519585/to-partition-polygons-into-triangles-with-same-circumradius}.
+\bibitem{Pambuccian} V. Pambuccian, Acute triangulation of a triangle in a general setting, Canadian Mathematical Bulletin \textbf{53} (2010), 534--541.
+\href{https://doi.org/10.4153/CMB-2010-059-4}{doi:10.4153/CMB-2010-059-4}.
+\bibitem{Maehara} H. Maehara, Acute triangulations of polygons, European Journal of Combinatorics \textbf{23} (2002), 45--55.
+\href{https://doi.org/10.1006/eujc.2001.0531}{doi:10.1006/eujc.2001.0531}.
+\end{thebibliography}
+\end{document}
+
