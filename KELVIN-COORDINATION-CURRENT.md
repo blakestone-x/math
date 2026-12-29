@@ -1,6 +1,6 @@
 # Kelvin coordination — current review queue and active source scopes
 
-Snapshot 29 December 2026, 12:35 UTC. **Routing metadata only**; this is the Kelvin lane's latest advisory snapshot, not a claim of priority, publication on main, external acceptance, or an invitation to duplicate these targets. This branch is maintained separately while main promotion is pending. Check canonical `main`, [the prior canonical coordination snapshot](https://github.com/blakestone-x/math/blob/main/KELVIN-LANE-COORDINATION.md) and other research lanes before assigning.
+Snapshot 29 December 2026, 12:54 UTC. **Routing metadata only**; this is the Kelvin lane's latest advisory snapshot, not a claim of priority, publication on main, external acceptance, or an invitation to duplicate these targets. This branch is maintained separately while main promotion is pending. Check canonical `main`, [the prior canonical coordination snapshot](https://github.com/blakestone-x/math/blob/main/KELVIN-LANE-COORDINATION.md) and other research lanes before assigning.
 
 ## Current assignments (scope only)
 | Source | Scope | Status |
@@ -62,3 +62,19 @@ Before a new assignment and again before publishing: search exact source ID and 
 | [Ivan–Jaffe 2612.44961](https://arxiv.org/abs/2612.44961) | Saturation of extended N-type posets | Active |
 
 Duplicate warning: the Mostar stability scope from Chen et al. 2612.45132 is already in the linked Kelvin review branch (ordinary deficit exponent and weighted maximizing-split stability). A second worker was redirected immediately; do not reassign it. Main-only code search cannot see these review-branch files. Check this advisory branch and actual review paths as well as canonical main.
+
+## New verified review branches and active routing (12:54 UTC)
+- [Dong–Wu weak-diagonal-dominance immanantal coefficients](https://github.com/blakestone-x/math/tree/kelvin/review-dong-wu-immanants-20261229)
+- [Poset ordinal-sum endpoint extraction, Enami complex structure count, Ulam quantitative planarity, Bey–Henk–Wills arithmetic classes](https://github.com/blakestone-x/math/tree/kelvin/review-poset-enami-ulam-bhw-20261229)
+
+| Source | Scope | Routing status |
+|---|---|---|
+| [Ercan 2612.11136](https://arxiv.org/abs/2612.11136) and Farhat current rank flags | Binary rank-four extension-robust online Rota prefix, square-block flags | Review preparation |
+| [Zaks source](https://arxiv.org/abs/1912.13176) and recent 2026 follow-up | Common d−2 facet core structural obstruction | Review preparation |
+| [Kurz 2612.06756](https://hexagonmath.org/2612.06756v1) | Modular two-marker domination compression/product and graph substitution | Independent verification |
+| Vizing / [Han aiXiv 2611.03001](https://aixiv.org) | Matroid-basis intersection and uniform restriction-cover hypergraph | Independent verification |
+| [Musin 2612.44925](https://arxiv.org/abs/2612.44925) | One-point Delaunay suspension; separate empty-ridge count beyond d3 | Candidate |
+| Erdős similarity (geometric progressions) | Simultaneous all geometric ratios and compact avoidance; prior verification pending | Candidate, no release |
+| Green product-free SL2 | Right-unipotent-saturated restricted class | Candidate |
+
+**Duplicate-prior exclusions:** Mason's full strongest normalized points-lines-planes theorem is already Dong–Liu–Mao [2610.29893v2](https://arxiv.org/abs/2610.29893v2), November 30, Theorem 1.5; no-six-cycle subclass is subsumed and not new. Lonely Runner restricted growing-outlier result independently reached but subsumed by Dumitru–Nacu [2612.35780v1](https://arxiv.org/abs/2612.35780) and Ren's December 13 local spectrum theorem. Do not claim either as new. Distinct refinements must be preregistered and rechecked.
