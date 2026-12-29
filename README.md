@@ -2,6 +2,12 @@
 
 **[Start here: ranked recent research highlights](REVIEW-FIRST-20261229.md)** · [Complete ranked index](TOP-RESULTS.md) · [Chronological releases](RELEASE-INDEX.md)
 
+### New proof candidates for outside review (29 December, 05:56 CST)
+
+- **[Continuum of neural-network critical complexity exponents](Mathematical-Physics/Touboul-Random-Neural-Network-Degenerate-Sigmoids-Cubic-Complexity-20261229/Infinitely-Flat-Continuum/README.md):** infinitely flat contractive activations realize every power between 2 and 3 with exact log correction, constant and shell. Source model and machinery prior; no empirical claim.
+- **[Lean odd abelian Cayley structural core](Discrete-Mathematics/Hayat-Khan-Odd-Abelian-Cayley-Distance-Integral-Negative-Type-20261229/Lean/OddCayley/README.md):** actual direct-product classification and Cartesian adjacency under explicit orbit-loss premises. Classical Fourier steps remain prose.
+
+
 ### New proof candidates for outside review (29 December, 05:53 CST)
 
 - **[Exact fixed-strength Lee–Yang rotor criterion](Mathematical-Physics/Liu-DAmbrosio-Lee-Yang-Exact-Converse-20261229/Fixed-Strength-Arbitrary-Rotor-Graph/README.md):** full cone zero-free iff every fixed edge obeys the local anisotropy inequality, arbitrary finite graph with all rotor dimensions ≥2. Existing sufficiency credited. Ising caveat.

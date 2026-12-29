@@ -4,6 +4,8 @@
 
 **New high-priority additions:** [fixed-strength Lee–Yang rotor criterion](Mathematical-Physics/Liu-DAmbrosio-Lee-Yang-Exact-Converse-20261229/Fixed-Strength-Arbitrary-Rotor-Graph/README.md) (full scoped converse; sufficiency prior) and [generic degenerate neural-network complexity](Mathematical-Physics/Touboul-Random-Neural-Network-Degenerate-Sigmoids-Cubic-Complexity-20261229/Delta-Zero-Three-Halves/README.md) (source's Δ=0 branch, actual coefficient algebra in Lean). Both independently internally audited; novelty provisional.
 
+**Further extension:** [infinitely flat contractive neural activations realize a continuum of critical exponents](Mathematical-Physics/Touboul-Random-Neural-Network-Degenerate-Sigmoids-Cubic-Complexity-20261229/Infinitely-Flat-Continuum/README.md) with exact logarithmic correction and shell profile. Explicit family only.
+
 | Rank | Research result | Why it merits review | Verification scope |
 |---:|---|---|---|
 | 1 | [Closest-side rigidity and inverse stability](Geometry/Lassas-Laurikainen-Pankka-Closest-Triangle-All-Length-Metrics-Rigidity-20261229/README.md) | One-sided comparison of triangles determines arbitrary length metrics up to scale; [quantitative inverse](Geometry/Lassas-Laurikainen-Pankka-Closest-Triangle-All-Length-Metrics-Rigidity-20261229/Quantitative-Inverse-Stability/README.md) gives a universal Hölder control for diameter-normalized geodesic metrics without prior topological or bilipschitz assumptions. | Independent internal audits; [finite metric core in Lean](Geometry/Lassas-Laurikainen-Pankka-Closest-Triangle-All-Length-Metrics-Rigidity-20261229/Lean/FiniteMetricCore/README.md), not full theorem. |
