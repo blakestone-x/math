@@ -7,3 +7,5 @@ For the Gaussian identical-noise diffusion model, with δ_p(t)=max(p^(−t),log^
 [Sequential Gaussian critical covariance companion](../Krauth-Shmalo-GaussianIdenticalNoise-CriticalD2-ExactQuenchedCovariance-20261229/README.md).
 
 **Status:** internally audited mathematical proof, not external peer review or absolute priority determination.
+
+[General smooth-target actual logarithmic-time FCLT](../Krauth-Shmalo-GeneralSmoothTarget-CriticalD2-ActualLogTimeFCLT-20261229/README.md).
