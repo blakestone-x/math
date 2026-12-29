@@ -1,0 +1,7 @@
+# Two irrational clocks: exact optimal downward-closed sampling grid
+
+[Four-page manuscript (PDF)](manuscript.pdf) · [LaTeX](manuscript.tex) · [Verification](VERIFICATION.md).
+
+For unknown finite-dimensional complex linear systems with dimension bounds d₁,d₂ and two incommensurate positive sample spacings h,k, let M=d₁+d₂. A downward-closed nonnegative integer index set is universally identifying for equality of the complete sensor record iff it contains the hyperbolic cross H_M={(i,j):(i+1)(j+1)≤M}. This gives an exact optimal cardinality among downward-closed two-clock grids, with Θ(M log M) samples instead of the source rectangle Θ(M²). All Jordan orders and frequencies allowed. The lower bound is an exact two-clock alias family, not a claim about arbitrary sample times.
+
+Sauer [arXiv:1603.03944](https://arxiv.org/abs/1603.03944) Corollary 11 already proves universal hyperbolic-cross monomial interpolation; that shape and algebraic technique are prior. The distinct contribution is the two-clock necessary-and-sufficient grid condition for actual exponential records, including unequal dimension bounds and explicit lower aliases. [Oussa arXiv:2612.42389](https://arxiv.org/abs/2612.42389), Theorem 8.4 gives the rectangle and exact source question; no first spectral identification claim. Two independent mathematical internal audits, priority provisional. See also [unrestricted generic real-time threshold](../Oussa-Aldroubi-Sharp-Generic-Real-Time-Sampling-Threshold-20261229/README.md).
