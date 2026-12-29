@@ -1,0 +1,5 @@
+# Lean verification of the exact finite-field temporal Fourier block
+
+18 declarations and 36 standard-only axiom reports from fresh pinned module and standalone importer. For arbitrary finite field with a specified nontrivial additive sign character, explicit affine and two-time map inverses prove each joint output fiber exactly one; translation cancellation, temporal sum and unique active spectral mode for nonzero slope, real ℓq norm normalization and exact endpoint peak M^(1−1/q)=M^(1/p), centered finite sums, and good-slope probability 1−1/M are checked. No admissions or new axioms. Existence of appropriate sign character for the selected GF(2^m), infinite independent product and all-r divergent variation proofs remain prose. Not full infinite-sequence formalization.
+
+Run `CLONECHAIN_DEPS=/path/to/pinned/packages LEAN_BIN=/path/to/lean bash build.sh` with pinned built/cached Mathlib. [Receipt](receipt.txt). Source SHA-256 3dbdfbe36a276ee75465fe40117dbf5ca2a532b021449e7ff7cfc1425f040354.

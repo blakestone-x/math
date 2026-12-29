@@ -5,3 +5,5 @@ At p=q/(q−1), one norm-bounded real ℓq pairwise independent identically dist
 [PDF](manuscript.pdf) · [LaTeX](manuscript.tex) · [Verification](VERIFICATION.md)
 
 **Status:** two independent hard mathematical audits, provisional novelty.
+
+**Lean coverage:** [Actual finite-field affine and Fourier block](Lean/README.md), 18 independently compiled declarations. Infinite-sequence variation remains prose.

@@ -1,0 +1,19 @@
+import Full
+#print axioms NeriBlock.affine_left
+#print axioms NeriBlock.affine_right
+#print axioms NeriBlock.twoTimes_left
+#print axioms NeriBlock.twoTimes_right
+#print axioms NeriBlock.character_sum_zero
+#print axioms NeriBlock.character_line_sum
+#print axioms NeriBlock.temporal_sum
+#print axioms NeriBlock.unique_mode
+#print axioms NeriBlock.twoTime_fiber
+#print axioms NeriBlock.character_abs
+#print axioms NeriBlock.card_pos_real
+#print axioms NeriBlock.scaled_norm
+#print axioms NeriBlock.block_peak
+#print axioms NeriBlock.centered_sign
+#print axioms NeriBlock.centered_scaled
+#print axioms NeriBlock.bad_slope_card
+#print axioms NeriBlock.good_slope_probability
+#print axioms NeriBlock.endpoint_peak
