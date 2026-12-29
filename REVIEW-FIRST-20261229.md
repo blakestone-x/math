@@ -6,6 +6,10 @@
 
 **Priority correction (29 December):** [Allagan deficit-two asymptotics](Combinatorics/Allagan-Deficit-Two-Choice-Thresholds-0337-0344/README.md) are an independent certificate-based rediscovery of Yoon-Jong Lee's December 4–5 result; the eventual and exact finite threshold theorems remain distinct from that earlier work. The unrestricted sharp-adjunction conjecture was already refuted by [ElonSG/trureturing, PR #38249](https://github.com/the-omega-institute/trureturing/pull/38249) on December 2. Corrected PDFs, LaTeX and attribution are in the packet. No new claim on either earlier result.
 
+### 14:50 CST — both uniform root-gap limit-rate questions
+
+**[Matijasevick Remark 5.5: optimal uniform Gaussian and local Gaussian rates](Probability/Matijasevick-BallisticRootGaps-Remark55-OptimalUniformKolmogorov-And-LocalLimit-Rates-20261229/README.md).** For ballistic growth circular root gaps, both source rate questions have a universal inverse-square-root error in the expected gap count. The Kolmogorov lower bound holds uniformly in parameters; the local exponent is optimal along an explicit growing-gap sequence. Exact bounded signed size bias and bounded-degree Bernoulli block partition ratios, source fixed-gap and Poisson estimates and Goldstein's size-bias theorem credited. Three exact proof packets each independently audited twice; seven-page standalone, not Lean-formalized.
+
 ### 14:47 CST — Gromov–Hausdorff ball geometry
 
 **[Exact directed ball excess and sharp quadratic finite inverse stability](Geometry/Zagidulin-GHBallCentres-ExactDirectedHausdorffFormula-SharpQuadraticFiniteInverseStability-20261229/README.md).** Exact directed Hausdorff formula when the target radius is at least half its centre diameter; inverse stability at all radii with quadratic covering-number dependence, and finite examples showing that quadratic order is necessary. Luckhardt–Insall's earlier packing-square inverse bound and Zagidulin's interpolation and inflation lemmas are credited. Dual independent mathematical audits, six-page standalone manuscript; no Lean claim or external peer review.

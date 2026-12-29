@@ -1,0 +1,5 @@
+# Optimal uniform normal and local limit rates for cyclic ballistic root gaps
+
+[PDF](manuscript.pdf) · [Source](manuscript.tex) · [Verification](VERIFICATION.md)
+
+Both explicit questions of Matijasevick arXiv:2610.21094v2 Remark 5.5 are addressed. For all i≥1 and K≥2i+7, writing λ=E D_{i,K}>0 and σ²=Var D_{i,K}, the standardized Kolmogorov error is at most min(1,5000/√λ), with a matching universal lower order for λ≥1. The scaled local point-probability error is O(1/√λ) with an absolute constant, including growing gap lengths with diverging λ; no log loss. The local exponent is sharp along a specified growing-gap sequence, not asserted as a lower bound for all i,K. Classical Goldstein size bias, connected-component factorization, Fourier inversion, Elizalde–Noy cluster methods, and source valley reduction/moments/overlap/fixed-gap characteristic/Poisson results are credited. No general Stein or LLT theorem priority, optimal upper constants, or extension to unequal arrival rates. External priority and peer review remain unconfirmed.
