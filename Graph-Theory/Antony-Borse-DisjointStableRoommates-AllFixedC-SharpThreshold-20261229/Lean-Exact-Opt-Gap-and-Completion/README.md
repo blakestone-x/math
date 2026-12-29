@@ -1,0 +1,7 @@
+# Exact stable-roommates OPT promise gap and completion — Lean
+
+Actual finite mathematical theorems: for the source odd-degree reduction, exact optimum is d versus 1, with distinctness and unconditional feasibility. For an arbitrary complementary-ranked degree d instance, any supplied family of d−1 disjoint stable matchings extends to a full family of d preserving the originals. **46 new declarations / 92 reports**, cumulative 223 /446 across all five packages. Author and director fresh pinned replays passed, no additional axioms or admissions. Machine-encoding complexity and NP inference remain prose.
+
+[Opt.lean](Opt.lean) · [Completion.lean](Completion.lean) · [Root gap replay](root-gap-replay.log) · [Root completion replay](root-completion-replay.log).
+
+Reproduce from a clean checkout with pinned Lean and Mathlib dependencies: `ROOMMATES_COMPILER_SRC="$PWD/../Lean-Arbitrary-Graph-Source-Compiler" CLONECHAIN_DEPS=/path/to/pinned/.lake/packages LEAN_BIN=/path/to/lean bash build.sh` from this folder. The previous package contains all 16 predecessor source modules. Take the fresh object directory printed at successful build end; set `ROOMMATES_GAP_OBJ` to that directory and run `CLONECHAIN_DEPS=/path/to/pinned/.lake/packages LEAN_BIN=/path/to/lean bash build-completion.sh`. Exact root replay hashes: gap 4f3f8e36edd84470e80eb5168a52744cc81ba1c5c092c01331e76c157c0e7615, completion 9727b0dfe3745c6f5c865bb4f4afeb3f4418b278602802246f939acdc5ca7297. Internal verification only.
