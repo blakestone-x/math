@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{An exponential lower bound for perfect-current rooted planar maps at every sufficiently large order}
+\author{Blake Stone\\AI-assisted independent research}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Nie recently disproved Tutte's conjectured asymptotic enumeration of simple perfect squared rectangles, and asked whether there are exponentially many rooted $3$-connected planar maps with pairwise distinct harmonic edge gradients. We answer the exponential-lower-bound part of this question at every sufficiently large order: if $\widetilde p_n$ denotes Nie's rooted map count with $n+1$ edges, then $\widetilde p_n\ge C\,2^{n/66}$ for an absolute $C>0$. The construction uses two different boundary-labeled triangular patches with the same electrical response, placed on sparse faces of a nested fan. An exact rational test of fixed patch coefficients and three small base graphs, together with a uniform geometric decay argument, excludes every pairwise scalar current collision. This does not determine the exact exponential growth constant or settle the corresponding question for simple perfect squared rectangles.
+\end{abstract}
+\section{Introduction}
+The electrical correspondence between planar networks and squared rectangles is classical \cite{BST}. Nie \cite{Nie} proved an exponential upper bound with base strictly less than four for the number of simple perfect squared rectangles, using submap density and local imperfect patches. His Section 5 Question 2 asks in particular whether there is some $1<\alpha<4$ such that $\widetilde p_n\ge \alpha^n$, where $\widetilde p_n$ counts rooted $3$-connected planar maps with $n+1$ edges whose harmonic vertex function $h$ (zero and one at the directed root edge's initial and terminal vertices, harmonic elsewhere) has distinct gradients on all oriented edges. We use that definition exactly, including both orientations and the root edge.
+
+\begin{theorem}\label{main}
+There is an absolute $C>0$ such that for every sufficiently large integer $n$,
+\[
+\widetilde p_n\ge C\,2^{n/66}.
+\]
+In particular $\widetilde p_n\ge (2^{1/132})^n$ for all sufficiently large $n$.
+\end{theorem}
+This answers the exponential lower subquestion of Question 2, not the exact asymptotic enumeration. In particular we do not count distinct simple perfect squared rectangles: Nie's construction need not be injective or preserve simplicity in the presence of crossings. His exponential upper result and the recent opposite-direction duplicate-gradient constructions of He \cite{He} are distinct from our lower bound.
+
+\section{Fixed triangular patches and exact inequalities}
+A triangular disk patch has boundary vertices $0,1,2$ with the three boundary edges. Stacking into a face $(a,b,c)$ means inserting a new vertex $x$ adjacent to these three vertices and replacing the face by $(a,b,x),(b,c,x),(c,a,x)$. Optionally, after all insertions, we delete specified internal edges. All remaining edges have unit conductance. A ternary tree $T=(T_1,T_2,T_3)$ encodes one insertion followed by recursive stacking in the three displayed faces. Let $\varnothing$ be the null tree and $L=(\varnothing,\varnothing,\varnothing)$ the leaf. The added response of a patch is the Dirichlet-to-Neumann matrix contributed by its non-boundary edges; the boundary triangle is already present in any host.
+
+We supply a self-contained standard-library Python checker using exact rational arithmetic to verify the finite claims below. In particular, no simulated real-valued currents enter the proof. For each patch, define its added Laplacian in boundary/interior blocks as
+\[
+ \mathcal L=\begin{pmatrix}L_{BB}&L_{BI}\\L_{IB}&L_{II}\end{pmatrix}.
+\]
+The matrix of interior harmonic coefficient rows is $-L_{II}^{-1}L_{IB}$. The added response is $L_{BB}-L_{BI}L_{II}^{-1}L_{IB}$. Each internal-edge gradient row is the difference of the harmonic rows, including the boundary coordinate vectors. The checker uses Fraction Gaussian elimination, verifies every stacking face and deletion, tests all two-vertex deletions for connectivity, and verifies interval inequalities by exact endpoint comparisons.
+
+\subsection{Response-identical chiral patches}
+Use two patches
+\[
+ A=((\varnothing,\varnothing,L),(\varnothing,\varnothing,L),
+       (\varnothing,\varnothing,L)),\qquad
+ B=((\varnothing,L,\varnothing),(\varnothing,L,\varnothing),
+       (\varnothing,L,\varnothing)).
+\]
+Both have seven interior vertices and 21 added edges. Both have added response with diagonal $24/11$ and off-diagonal $-12/11$, i.e., effective added conductance $\lambda=12/11$ on each boundary pair. Their harmonic coefficient row sets are different; this proves they are not isomorphic with boundary labels fixed, since boundary-preserving isomorphisms preserve the harmonic functions for each boundary datum.
+
+Each added edge can be signed so that its boundary gradient row is $(a,b,c)/33$ with $a>0$. The triples for $A$ are
+\[
+\begin{array}{rrr|rrr|rrr}
+a&b&c&a&b&c&a&b&c\\\hline
+22&-11&-11&11&-22&11&11&11&-22\\
+17&-13&-4&16&-20&4&5&2&-7\\
+5&-13&8&5&-1&-4&9&-3&-6\\
+13&-8&-5&13&4&-17&4&-5&1\\
+4&-17&13&4&16&-20&7&-5&-2\\
+6&-9&3&1&4&-5&20&-4&-16\\
+2&-7&5&3&6&-9&8&5&-13
+\end{array}
+\]
+and those for $B$ swap $b,c$. All are distinct within each list, $1\le a\le22$, and $a+b+c=0$. Write
+\[
+ I=[20/51,21/53].
+\]
+For each listed triple in either patch and every $r\in I$,
+\begin{equation}\label{devbound}
+ 5/51\le |b+cr|\le940/51 .
+\end{equation}
+For triples from $A$ and from either $A$ or $B$ with the same first coefficient $a$, one has
+\begin{equation}\label{crossbound}
+ (b+b')+(c+c')r\ne0\qquad(r\in I).
+\end{equation}
+These finite checks follow directly from evaluating the linear expressions at the two rational endpoints: no expression vanishes or changes sign. Also $(940/51)/256<5/51$. The reproducible checker verifies all of these identities and inequalities.
+
+\subsection{Base patches for all three edge-count residues}
+Put $u=0,v=1,w_0=2$. The three fixed bases $P_0,P_1,P_2$ are respectively:
+\begin{itemize}
+\item[$\bullet$] The ternary tree $(((\varnothing,\varnothing,L),\varnothing,\varnothing),(\varnothing,L,\varnothing),L)$, without deletion.
+\item[$\bullet$] Insert into $(0,1,2),(0,2,3),(1,2,3),(3,2,4),(2,4,6),(4,3,6)$, then delete $(2,4)$.
+\item[$\bullet$] Insert into $(0,1,2),(0,2,3),(0,3,4),(1,2,3)$,\newline $(0,1,3),(3,2,4),(2,3,6),(4,0,5)$, then delete $(2,4),(0,5)$.
+\end{itemize}
+New vertices receive consecutive labels starting at 3. Each base is simple planar and $3$-connected: the stacking faces are valid, deletion edges internal, and the resulting graph remains connected after deletion of every pair of vertices (finite exact check). Their edge counts $E_0$ include the boundary edges. Let $U,W$ be the added effective conductances from $u,w_0$ and $v,w_0$, respectively. The checker gives
+\[
+\begin{array}{c|r|rr}
+ &E_0& U&W\\\hline
+ P_0&24&8613/8515&1723/1703\\
+ P_1&20&211/240&41/45\\
+ P_2&25&327/341&1636/1643
+\end{array}
+\]
+In particular $0<U<W$ in each case. For each base put
+\[
+ z_-=\frac{W-U}{2(3+U+W-2679/10000)},\qquad
+ z_+=\frac{W-U}{2(3+U+W-2680/10000)}.
+\]
+The exact finite certificate establishes $0<z_-\le z_+<1/200$ and the following uniform separation. At boundary heights $(0,1,1/2+z)$ with any $z\in[z_-,z_+]$, the added base-edge current magnitudes:
+\begin{enumerate}
+\item are pairwise distinct and lie strictly between $z_+$ and 1;
+\item avoid $[1/2-z_+,1/2+z_+]$;
+\item avoid $[a/66-2z_+/2^{19},a/66+2z_+/2^{19}]$ for every integer $1\le a\le22$.
+\end{enumerate}
+These assertions are finite comparisons of rational intervals: evaluate each affine gradient at both endpoints, confirm same nonzero sign, take its magnitude range, and check all displayed intervals for disjointness. Each bound is verified by the accompanying checker; no approximation to a limiting real value is assumed.
+
+\section{Assembly and harmonic decay}
+Embed a chosen base on one side of its boundary triangle on the sphere. Into the other side stack $N\ge24$ consecutive vertices $w_1,\ldots,w_N$, each in $(u,v,w_{j-1})$, so the next active face is $(u,v,w_j)$. The two side triangles $(u,w_{j-1},w_j)$ and $(v,w_{j-1},w_j)$ remain faces after further stackings. At indices $j=20+8l$ for $l=0,\ldots,k-1$, put a freely chosen $A$ or $B$ patch into the former triangle, with its three boundary labels in that stated order, and a fixed $A$ into the latter, in that stated order. Any specified boundary label order can be realized by rotating or reflecting the disk embedding; retain orientation of the full rooted map. Require the last decorated index to be at most $N-2$. Root the whole map at directed $u\to v$. Every added vertex is stacked into a triangle, preserving $3$-connectivity since after deleting at most two vertices a surviving new vertex has a surviving old neighbor. Thus the resulting maps are simple, planar and $3$-connected. Their edge count is
+\begin{equation}\label{edgecount}
+ E=E_0+3N+42k .
+\end{equation}
+
+Eliminate all side patch interiors. The equal response implies fan and base potentials do not depend on the binary choices. Let $D_j$ be one at decorated indices, zero otherwise, and $D_{N+1}=0$. The effective conductances of $w_j$ to each anchor $u,v$ are $A_j=1+\lambda(D_j+D_{j+1})$ for $1\le j\le N$, and the consecutive-node conductance is $C_j=1+2\lambda D_j$, $C_{N+1}=0$. Put $h(w_j)=1/2+z_j$. The harmonic equations give
+\begin{equation}\label{rec}
+ (2A_j+C_j+C_{j+1})z_j=C_jz_{j-1}+C_{j+1}z_{j+1},
+\end{equation}
+omitting the final term at $j=N$.
+
+First take unit boundary condition $z_0=1$. The maximum principle (view $2A_j$ as conductance to a grounded vertex) gives $z_j>0$. Starting from the terminal equation, the identity
+\[
+ C_j(z_{j-1}-z_j)=2A_jz_j+C_{j+1}(z_j-z_{j+1})
+\]
+proves $z_{j-1}>z_j$ inductively backwards. The ratios $r_j=z_j/z_{j-1}$ are independent of the boundary scale by homogeneity. Equation \eqref{rec} gives
+\[
+ r_j=\frac{C_j}{2A_j+C_j+C_{j+1}(1-r_{j+1})}
+ <\frac12 ,
+\]
+where the denominator's last term is omitted for $j=N$. Indeed $C_j/(2A_j+C_j)<1/2$ both for decorated $j$ ($C_j=1+2\lambda$, $A_j\ge1+\lambda$) and all other indices ($C_j=1,A_j\ge1$).
+
+For the first eighteen indices there are no adjacent decorations and hence $r_j=1/(4-r_{j+1})$. On $[0,1/2]$ this map has fixed point $2-\sqrt3$ and Lipschitz constant at most $4/49<1/12$. Thus $|r_1-(2-\sqrt3)|\le 12^{-18}/2$, and $2679/10000\le r_1\le2680/10000$. At $w_0$ the harmonic equation (including the original two anchor edges, added base conductances and ordinary first chain edge) yields for the actual boundary value
+\[
+ z_0=\frac{W-U}{2(3+U+W-r_1)}\in[z_-,z_+].
+\]
+In particular $z_0>0$, so all actual $z_j$ are positive, strictly decreasing and satisfy $z_j\le 2^{-j}z_0$.
+
+At a decorated index $j$, the next node $w_{j+1}$ is internal and both its adjacent faces are undecorated. Its ratio $r_{j+1}=1/(4-r_{j+2})$ is in $[1/4,1/3]$. At $j$ itself, $A_j=23/11,C_j=35/11,C_{j+1}=1$. Consequently
+\begin{equation}\label{ratio}
+ r_j=\frac{35}{92-11r_{j+1}}\in[20/51,21/53]=I.
+\end{equation}
+
+\section{Every scalar current is distinct}
+The root edge has magnitude one. Fan anchor-edge magnitudes $1/2\pm z_j$, $0\le j\le N$, are all distinct, positive, and lie in $[1/2-z_+,1/2+z_+]$. Chain-edge magnitudes $d_j=z_{j-1}-z_j$ are positive and at most $z_+$. They strictly decrease, since $r_j<1/2$ gives $d_j>z_{j-1}/2>z_j>d_{j+1}$. They cannot meet the anchor range. The exact base certificate already separates all its added edges from these groups and the root.
+
+On decorated face $j$, each edge form $(a,b,c)/33$ from its patch list has magnitude
+\[
+ \frac a{66}-\frac{b z_{j-1}+c z_j}{33}
+ \quad\text{on the $u$ side},\qquad
+ \frac a{66}+\frac{b z_{j-1}+c z_j}{33}
+ \quad\text{on the $v$ side}.
+\]
+Indeed the signed constant parts are respectively $-a/66$ and $a/66$, and the perturbation has modulus at most $2z_+/2^{19}$ by $j\ge20$ and the coefficient table. It cannot alter the sign. All these magnitudes are positive and separated from the chain, anchor, base and root groups, using $1\le a\le22$, $z_+<1/200$, and the base certificate. Different $a$ values have constants at least $1/66$ apart, so cannot yield collisions.
+
+It remains to consider the same $a$. On one side of one face, distinct triples have different $b$ and corresponding opposite differences in $c$, so their deviations differ by a nonzero multiple of $z_{j-1}-z_j$. Across opposite sides of the same face, equality would require $(b+b')+(c+c')r_j=0$, forbidden by \eqref{crossbound} and \eqref{ratio}. Across different decorated faces $j<l$, \eqref{devbound} gives deviation magnitudes from the shared constant at least $(5/51)z_{j-1}/33$ on $j$, and at most
+\[
+ (940/51)z_{l-1}/33\le (940/51)z_{j-1}/(33\cdot256)
+\]
+on $l$, strictly smaller by spacing eight and the finite inequality. Thus no collision is possible even if the deviations have the same sign. This exhausts all edges, including all interfaces (these are the original fan anchor or chain edges, not added patch edges). Distinct nonzero absolute currents imply pairwise distinct signed gradients on all oriented edges, exactly the required map property.
+
+\section{Counting distinct maps}
+A rooted map isomorphism preserves the cyclic order at $u$ and fixes the directed root's two endpoints. Filter neighbors of $u$ by those also adjacent to $v$. Starting after $v$ in the fan-side direction around $u$, the first $N+1$ such neighbors are $w_N,w_{N-1},\ldots,w_0$. Nesting into $(u,v,w_{j-1})$ inserts $w_j$ between $v$ and $w_{j-1}$; side-patch vertices do not neighbor both anchors; base vertices are on the other side of $w_0$. Consequently the entire fan sequence is intrinsically identified in the rooted map. For decorated $j$, the triangle $(u,w_{j-1},w_j)$ bounds a disk not containing $v$, with internal graph exactly the selected patch. Any rooted isomorphism must preserve this disk and all three boundary labels; the two patch alternatives are not boundary-pointwise isomorphic. Thus all $2^k$ binary choices give distinct rooted planar maps.
+
+For every sufficiently large $E=n+1$ choose $E_0\in\{24,20,25\}$ congruent to $E$ modulo 3. Put
+\[
+ k=\left\lfloor\frac{E-E_0-72}{66}\right\rfloor,\qquad
+ N=\frac{E-E_0-42k}{3}.
+\]
+These are nonnegative integers for sufficiently large $E$, with $N=24+8k+r/3$ and $r\in\{0,3,\ldots,63\}$ the remainder. The last decoration, if any, has index $12+8k\le N-2$, so every construction assumption holds. Equation \eqref{edgecount} gives exactly $E$ edges. Therefore $\widetilde p_n\ge2^k\ge C2^{n/66}$ for an absolute positive $C$, proving Theorem~\ref{main}.
+
+\section{Reproducibility and limitations}
+The accompanying \texttt{check.py} verifies all fixed graph operations, $3$-connectivity by pair deletion, harmonic coefficient and response computations, and the rational separation certificates. The decay and count arguments establish the theorem for arbitrary $n$, not only for checked finite fans. The method gives an exponential lower bound with a specified base on the rooted perfect-current map count. It does not determine the growth constant, exact asymptotics, or an exponential count of simple perfect squared rectangles (Question 1); we do not assume noncrossing or injectivity of the rectangle construction. The manuscript was developed with substantial AI assistance and awaits external review.
+
+\begin{thebibliography}{9}
+\bibitem{Nie} X. Nie, On the asymptotic enumeration of simple perfect squared rectangles, \href{https://arxiv.org/abs/2612.40591}{arXiv:2612.40591v1}, December 2026.
+\bibitem{BST} R. L. Brooks, C. A. B. Smith, A. H. Stone and W. T. Tutte, The dissection of rectangles into squares, \emph{Duke Math. J.} 7 (1940), 312--340.
+\bibitem{He} Z. He, Repeated harmonic gradients in three-connected disk maps, \href{https://worldresearchstate.com/research/papers/WRS-P012874/v/1/}{WRS-P012874-v1}. Related opposite-direction construction, not the lower bound addressed here.
+\end{thebibliography}
+\end{document}
+
