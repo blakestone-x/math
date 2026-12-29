@@ -1,0 +1,30 @@
+const assert=require('node:assert/strict');
+function R(s){const [a,b='']=String(s).split('.');return [BigInt(a+b),10n**BigInt(b.length)]}
+const add=([a,b],[c,d])=>[a*d+c*b,b*d], neg=([a,b])=>[-a,b], sub=(a,b)=>add(a,neg(b)), mul=([a,b],[c,d])=>[a*c,b*d], div=([a,b],[c,d])=>[a*d,b*c], sq=a=>mul(a,a), lt=([a,b],[c,d])=>a*d<c*b;
+let n=0;function L(a,b){assert(lt(a,b));n++}
+const one=R(1), k=R('1.5'), d=R('0.002'), a=R('0.024'), c=R('0.998'), smin=R('1.230'), smax=R('1.317'), lo=R('0.020'), hi=R('0.2545'), spread=R('0.095'), x=R('0.096');
+const f2=t=>sub(one,sq(t));
+L(R('0.761'),sub(div(R('3.141'),R(4)),a));
+L(div(R(4),mul(R(3),R('3.14'))),R('0.425'));
+L(div(mul(R(3),mul(a,add(R('0.425'),a))),R('0.761')),R('0.0425'));
+L(smin,sub(div(R(14),R(11)),R('0.0425')));
+L(add(div(R(4),R('3.14')),R('0.0425')),smax);
+L(mul(sq(k),f2(c)),sq(spread));
+assert(!lt(sub(div(sub(smin,one),R(2)),spread),lo));n++;
+assert(!lt(hi,add(div(sub(smax,c),R(2)),spread)));n++;
+L(R('0.041'),sub(div(sub(div(R(14),R(11)),one),R(2)),spread));
+L(sq(hi),mul(sq(R('0.27')),f2(hi)));
+L(mul(R(2),mul(k,R('0.27'))),one);
+L(one,mul(R(4),f2(hi)));
+L(R(2),sub(sub(sq(k),x),sq(x)));
+L(R('0.5'),div(mul(k,c),R('0.064')));
+L(sq(R('0.063')),f2(c));
+L(sq(div(d,k)),f2(c));
+L(sq(R('0.7')),f2(add(div(smax,R(2)),a)));
+L(R('0.20'),sub(sub(smin,c),a));
+L(sq(R('0.939')),f2(R('0.343')));
+L(one,add(R('0.939'),R('0.063')));
+L(sq(R('0.999')),f2(a));
+L(div(add(div(smax,R(3)),a),add(one,a)),R('0.475'));
+L(one,mul(R('0.999'),R('1.1')));
+console.log(n+' exact rational checks passed');

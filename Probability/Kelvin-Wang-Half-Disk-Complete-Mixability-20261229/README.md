@@ -7,3 +7,5 @@ The proof removes a tiny upper tail from the height density with a spread adapte
 Source: [Wang, Open Problem 5, arXiv:1411.6190v3](https://arxiv.org/abs/1411.6190). [Current open-problem listing](https://lefttosolve.com/p/finance-convex-body-complete-mixability). [Manuscript](manuscript.pdf) · [LaTeX](manuscript.tex) · [Verification](VERIFICATION.md). Replay `node checker.js`.
 
 A broader monotone tapered-body sufficient criterion is included with qualified historical attribution. This is not a resolution of the general convex-body conjecture.
+
+**Companion:** [Signed circular segments near the half-disk](CIRCULAR-SEGMENT-ADDENDUM.md), including nonmonotone negative cuts |a|≤0.024 for all n≥3. Reproduce `node circular-segment-checker.js`.
