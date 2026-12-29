@@ -720,6 +720,10 @@
 
 
 
+**[Localized quantitative inverse Hohenberg–Kohn stability for interacting Coulomb ground states](Mathematical-Physics/HohenbergKohn-Interacting3DCoulomb-LocalizedQuantitativeInverse-20261229/README.md)** · A precise restricted result toward Physics Open Problems #066: for a fixed simple gapped interacting spinless fermionic 3D Coulomb Hamiltonian, select a collision-free nonzero configuration tube and compact support K. Uniformly small bounded real potential perturbations supported there obey inverse Lipschitz stability in H^{-1}(K') with H¹(K') density difference, for fixed larger observation ball K'. Variational reduced-resolvent coercivity, antisymmetrized local test and compensation, uniform local elliptic regularity and segment integration. Dual hard audits. Garrigue compactness/ill-posedness and Corso–Laestadius one-dimensional inverse prior credited. This is a restricted localized partial answer, NOT unrestricted H^{-1} neighborhood, general HK stability, device validation or external review; priority provisional. [PDF](Mathematical-Physics/HohenbergKohn-Interacting3DCoulomb-LocalizedQuantitativeInverse-20261229/manuscript.pdf).
+
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 ## December 28 — Monotone-circuit equivalence, heterogeneous random geometry and temporal trees
