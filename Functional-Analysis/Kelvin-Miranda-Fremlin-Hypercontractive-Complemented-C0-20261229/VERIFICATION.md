@@ -1,0 +1,5 @@
+# Verification
+
+Two independent nonauthor analytic audits passed the correlated-bit block construction, disjoint tensors and uniform norm lower bound, bounded partial sums, cylinder density using L^p,L^q even without separability of the original lattices, weak-star null functional differences and Neumann matrix inversion for a bounded projection. No positive projection asserted. No numerical or formal proof.
+
+Historical caution: Fremlin 1974 Example 4C original was not accessible; the earlier L² tensor non-Dedekind-completeness and non-order-continuity are explicitly credited through Botelho–Luiz arXiv:2003.11626 Example 3.8 and Zabeti arXiv:2309.00301 Lemma 12 remark. Miranda 2612.44761v1 Dec 28 already treats the L_{2,1} example and classical Schur problem; neither is claimed here. Recent 90-day September 30–December 29 primary/registry screening plus older sources and canonical main 0f5542cc found no exact broader explicit mixed p,q construction; this is qualified, not verified first priority. No external review. Six-page PDF compiled and inspected.
