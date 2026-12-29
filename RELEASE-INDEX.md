@@ -136,6 +136,9 @@
 
 **[Exact Fourier criterion for scalar-labelled mean-field log-Sobolev separation](Probability/Delgadino-Gvalani-Rosenzweig-RepulsiveMeanField-FourierGap-20261229/README.md)** · Exact all-d strict separation iff all shortest Fourier coefficients positive, c_d min(g,1)≤gap≤4π²g uniformly in higher harmonics. Dual cold; source mean-field limits and circle remainder credited.
 
+
+**[Disjoint stable roommates: sharp cubic degree threshold for two and three matchings](Graph-Theory/Antony-Borse-DisjointStableRoommates-CubicThreshold-20261229/README.md)** · NP-complete already on list length exactly three for c=2,3, polynomial at length ≤2. Exact 3-color circuit construction and automatic stable completion of a pair within this class. For each fixed c≥3, scalable ports give hardness at list length c+1; c≥4 exact length c remains unresolved in this packet. Two cold audits per component.
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.

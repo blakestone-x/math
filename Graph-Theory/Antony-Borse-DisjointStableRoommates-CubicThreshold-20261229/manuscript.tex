@@ -1,0 +1,99 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The cubic threshold for disjoint stable roommate matchings}
+\author{Blake Stone\\\small AI-assisted research manuscript}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Antony and Borse leave open the intermediate preference-list lengths in the problem of finding pairwise edge-disjoint stable roommate matchings. We prove that deciding the existence of either two or three such matchings is NP-complete on cubic acceptability graphs with strict preferences and incomplete lists. For both numbers of matchings, this closes the degree threshold: maximum list length at most two is polynomial. The reduction identifies stable matchings with a coloring of cyclic incidence trajectories. On the constructed class, every pair of disjoint stable matchings automatically completes to a triple by a monotonicity argument around these trajectories. We also give a scalable version of the Antony--Borse gadget that reduces the hardness bound to list length $c+1$ for every fixed $c\geq3$.
+\end{abstract}
+\section{Statement}
+A stable roommates instance consists of a finite simple acceptability graph $G$ and a strict ordering of the neighbors of every vertex. A matching $M$ is stable if for every acceptable edge $xy\notin M$, at least one endpoint does not strictly prefer the other endpoint to its current partner; being unmatched is worse than every acceptable partner. We consider the decision problem asking for $c$ distinct pairwise edge-disjoint stable matchings. Denote the maximum preference-list length by $\Delta$.
+  
+Antony and Borse \cite{AB}, Section 7, ask for the complexity at intermediate list lengths. They establish hardness for $c=2$ and $\Delta\leq8$, cite hardness for $c=3$ and $\Delta\leq7$, and give polynomial algorithms for $\Delta\leq2$. Their general hardness bound is $3c+\lceil\sqrt{2c}\rceil$.
+\begin{theorem}\label{thm:main}
+For each $c\in\{2,3\}$, deciding whether an instance has $c$ distinct pairwise edge-disjoint stable matchings is NP-complete on cubic acceptability graphs. For $\Delta\leq2$ the problem is polynomial. The hardness holds for strict preferences and symmetric incomplete lists.
+\end{theorem}
+\section{A cubic circuit construction}
+Consider a simple cubic graph in which the three neighbors of every vertex are designated top, middle, and bottom. Assume that top choices form a permutation of the vertices, and that each top-choice arc is bottom at its head. Every remaining edge is middle at both endpoints. Write $T(x)$, $D(x)$ and $B(x)$ for the top, middle and bottom edges at $x$ respectively. In particular the middle edges form a perfect matching.
+    
+Every stable matching on this class is perfect. Indeed, if $x$ were unmatched, its incoming top-choice predecessor would prefer $x$ to its own partner, and $x$ would prefer that predecessor to being unmatched.
+\begin{lemma}\label{lem:triple}
+Three edge-disjoint stable matchings exist in this class exactly when there is a proper $3$-edge-coloring satisfying, at each middle edge $xy$,
+\[
+  \operatorname{col}(T(x))=\operatorname{col}(B(y)),\qquad
+  \operatorname{col}(T(y))=\operatorname{col}(B(x)).
+  \tag{1}
+\]
+\end{lemma}
+\begin{proof}
+Three disjoint perfect matchings partition the cubic edges and define a proper $3$-edge-coloring. A top--bottom edge does not block any matching: if it is not selected, its bottom endpoint is matched to a preferred neighbor. Consider a middle edge $xy$ of color $j$. Its two endpoints have the same two remaining colors on their top and bottom edges. It blocks another color's matching exactly when both bottom edges have that other color. Hence stability in all three matchings is equivalent to unequal bottom colors at each middle edge, which is precisely (1).
+Conversely, every proper coloring satisfying (1) yields a perfect matching in each color. The same blocking-edge check proves their stability.
+\end{proof}
+\paragraph{Reduction.}
+Reduce ordinary $3$-coloring \cite{GJ} to this class. It remains NP-hard on finite nonempty simple graphs $H$ of minimum degree at least two. To see this, attach a triangle with two new vertices at each original vertex of degree below two. Such triangles always extend any proper $3$-coloring, and leave all vertices of degree at least two. An empty input can instead be mapped to a fixed yes-instance.
+    
+Fix a cyclic order of the edges at each vertex of $H$. For every edge $e=uv$ create two agents $x_e,y_e$, joined by a middle edge. Arbitrarily order the two endpoints of $e$ for this incidence and define entrance $E$ and exit $L$ agents by
+\[
+\begin{aligned}
+ E(u,e)&=x_e,& L(u,e)&=y_e,\\
+ E(v,e)&=y_e,& L(v,e)&=x_e.
+\end{aligned}
+\]
+For each vertex $w$ and each incident edge $e$, write $f$ for its successor in the chosen cyclic order. Add the directed arc
+\[
+     L(w,e)\longrightarrow E(w,f),
+\]
+whose underlying edge is top at the tail and bottom at the head. These and the middle edges are all the acceptable pairs.
+    
+Every agent has exactly one outgoing and one incoming arc, because it is an exit at one incidence and an entrance at the other. Since $\deg_H(w)\geq2$, every such arc joins distinct middle pairs. Distinct arcs cannot share a tail. If two arcs were opposite between the same two agents, their different source edges $e,f$ would have to share both endpoints: the reverse arc must follow the cyclic order at the other endpoint of each edge. This is impossible in simple $H$. Thus all three neighbors of each agent are different, and the acceptability graph is simple cubic with the stipulated preferences.
+    
+In any coloring satisfying (1), the incoming arc at $E(w,e)$ and outgoing arc at $L(w,e)$ have equal color. Therefore all arcs in the cyclic incidence trajectory of $w$ have one color $\chi(w)$. At the two agents associated with $e=uv$, the top and bottom arcs belong to different trajectories, so proper edge-coloring implies $\chi(u)\ne\chi(v)$. Conversely, given a proper $3$-coloring $\chi$ of $H$, assign each arc in the trajectory of $w$ color $\chi(w)$. Give the middle edge $x_ey_e$ the remaining third color, different from both $\chi(u)$ and $\chi(v)$. The coloring is proper and satisfies (1). Lemma~\ref{lem:triple} shows the equivalence to three disjoint stable matchings. The construction uses $2|E(H)|$ agents and is polynomial.
+\section{Every disjoint pair completes to a stable triple}
+The cubic class above has an additional property, which settles the two-matching threshold as well.
+\begin{lemma}\label{lem:pair}
+On every graph in the stipulated cubic class, if two edge-disjoint stable matchings exist, their unused edges form a third stable matching.
+\end{lemma}
+\begin{proof}
+Both matchings are perfect. Assign their edges colors $1,2$ and the unused edges color $0$; this is a proper coloring and the unused edges form a perfect matching. At a middle edge $xy$ of color $j$, if the bottom colors differ, (1) holds. Otherwise they coincide, say in color $h$. If $h\in\{1,2\}$, then $xy$ blocks that matching, a contradiction. Hence the only possible exception to (1) is when both bottom colors are $0$; then $j\in\{1,2\}$ and both top colors are the other nonzero color.
+    
+On the set of directed arcs consider the permutation which, from an arc incoming at $x$, continues to the outgoing arc at its middle mate $y$. This map is bijective because every vertex has exactly one incoming and one outgoing arc and the middle mate is an involution. Its orbits are finite circuits. Along every continuation the arc color is unchanged if (1) holds, and otherwise changes from $0$ to a nonzero color. The indicator of nonzero color is therefore nondecreasing around each finite circuit and must be constant. This rules out every exception to (1). The proper coloring satisfies (1) everywhere, so Lemma~\ref{lem:triple} gives stability of the unused matching.
+\end{proof}
+    
+These lemmas show that the same source graph is $3$-colorable if and only if the constructed instance has a disjoint pair, if and only if it has a disjoint triple. Both decision problems belong to NP: certificates are the requested matchings, checked for disjointness and every potential blocking pair.
+    
+For completeness, consider $\Delta\leq2$. The standard matched-set invariance for stable roommates (also \cite{AB}, Proposition 3) says that any two stable matchings match exactly the same vertices. In a disjoint pair each matched vertex must use two distinct edges, hence have degree two and both neighbors matched. A component containing at least one matched vertex must consequently be an even cycle. A component containing an acceptable edge but no matched vertices would have a blocking pair. Thus all nonisolated components must be even cycles. On each of them the only possible pair consists of the two alternating perfect matchings, which can be tested for stability directly. If all components pass, take the two unions; a nonempty edge set ensures they are distinct. Edgeless graphs have only the empty matching. For $c=3$, a matched vertex would need three distinct partners, impossible at degree two, and again the empty matching is unique. This proves Theorem~\ref{thm:main}.
+\section{Scalable cyclic gadgets and the general bound}
+The following construction retains the state-map reduction of \cite{AB} but decreases maximum list lengths by distributing the ports.
+\begin{theorem}\label{thm:general}
+For every fixed $c\geq3$, the problem of $c$ distinct pairwise edge-disjoint stable matchings is NP-complete when $\Delta\leq c+1$.
+\end{theorem}
+\begin{proof}
+Fix integers $n\geq k\geq3$. A gadget has agents $m_i,w_i$ for $i\in\mathbb Z/n\mathbb Z$, and mutually acceptable internal pairs
+\[
+    m_i w_{i+s},\qquad s=0,1,\ldots,k-1.
+\]
+A man prefers smaller shift $s$; a woman prefers larger relative shift $s$ in partner $m_{j-s}$. Each agent can receive at most one external edge to a same-type agent of another gadget. Insert a man's external choice between internal shifts $k-2$ and $k-1$, and a woman's between relative shifts $1$ and $0$. Lists have length at most $k+1$.
+    
+Every agent is someone's top internal choice, which remains top after the insertion. All agents must therefore be matched in any stable matching. Suppose $m_i$ is matched externally, or at internal shift $k-1$. He strictly prefers $w_{i+k-2}$ to that partner. This woman is not matched to $m_i$ and prefers him to an external partner or any internal relative shift below $k-2$ (using $k\geq3$). To prevent blocking she must have relative shift $k-1$, so $m_{i-1}$ uses shift $k-1$. Iterating around the cycle forbids $m_i$ being external. Hence no man is external, and all women in each gadget are exhausted by its internally matched men.
+    
+If $r$ is the largest shift used in a gadget and $r>0$, choose $m_i$ at shift $r$. He prefers $w_{i+r-1}$, whose partner cannot have relative shift $r-1$ (that would be $m_i$) or smaller (blocking), nor greater than $r$ (maximality). Thus $m_{i-1}$ uses shift $r$, and iteration forces every man to have shift $r$. This is also immediate when $r=0$. Conversely each uniform shift is an internally stable perfect matching, and any two different shifts are edge-disjoint. An external man edge blocks exactly when both of its gadgets use shift $k-1$; a woman edge blocks exactly when both use shift $0$.
+    
+For Theorem~\ref{thm:general}, take a nonempty simple source graph $H$ for ordinary $c$-coloring, NP-complete for each fixed $c\geq3$. At vertex $v$ use a gadget with $k=c$ and $n_v=\max(c,\deg_H(v))$. Assign each incident edge a distinct man port; couple the corresponding men for each source edge. No women are coupled. The construction is polynomial and every list has length at most $c+1$. Any $c$ disjoint stable matchings must use all $c$ different shifts at each gadget. The index of its matching in which the extreme shift $c-1$ occurs is a proper $c$-coloring of $H$, because adjacent gadgets cannot both have that shift in one matching. Conversely assign each vertex's color-indexed matching the extreme shift, and assign other shifts bijectively to the other matching indices. All these matchings are stable, disjoint, and nonempty. This is the one-port-type state-map argument of Antony and Borse, Appendix E, now with individually bounded ports.
+\end{proof}
+    
+The same scalable gadget realizes the source's two-port-type argument with $k=c+1$ and distinct men and women as ports for each incidence, giving the bound $\Delta\leq c+2$ for every fixed $c\geq2$. Indeed, in any disjoint family of $c$ matchings at least one of the extreme states $0,c$ occurs at each gadget. Label each vertex by any occurring extreme state and its matching index, from $2c$ possible colors. Coupling prevents equal labels at adjacent vertices. Conversely, from a proper $2c$-coloring put its designated extreme in its designated matching and distribute shifts $1,\ldots,c-1$ among the other indices; the opposite extreme is unused. This produces stable disjoint matchings. For $c\geq3$ Theorem~\ref{thm:general} is stronger, and for $c=2$ Theorem~\ref{thm:main} is stronger.
+\section{Scope}
+Neither proof uses complete lists or assumes bipartite acceptability. For $c\geq4$, the case $\Delta=c$ remains open here; the case $\Delta<c$ follows immediately from the matched-set bound. The proof answers only the bounded-list-length questions, not the separate treewidth or approximation questions in \cite{AB}. The Latin-square preferences and state-map reductions in Section 4 are explicitly adapted from that work; the scalable port argument and cubic circuit construction are the specific additions.
+    
+This manuscript was developed with substantial AI assistance. Its mathematical arguments have undergone internal checks; external expert review and historical priority remain open.
+\begin{thebibliography}{9}
+\bibitem{AB} D. Antony and A. R. Borse, \emph{Edge-Disjoint Stable Matchings in the Stable Roommates Problem: A Complexity Dichotomy}, arXiv:2612.40845v1 (2026), \url{https://arxiv.org/abs/2612.40845}.
+\bibitem{GJ} M. R. Garey and D. S. Johnson, \emph{Computers and Intractability: A Guide to the Theory of NP-Completeness}, W. H. Freeman, 1979.
+\end{thebibliography}
+\end{document}
