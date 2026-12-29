@@ -592,6 +592,12 @@
 
 
 
+**[Sparse nonuniform multinomial graph variation: single weighted-wedge Poisson–Gaussian criterion and sharp variance](Probability/Elezovic-NonuniformMultinomialGraphTVDefect-WeightedWedge-ExactVariance-20261229/README.md)** · For arbitrary finite adjacency graphs and probability rows, weighted wedge W=o(S) gives exact leading mean/variance S, bounded-S Poisson TV and divergent-S centered CLT, allowing rare large occupancies. Under additional sparse individual+fixed-total conditions, variance is asymptotic to S+W, hence W=o(S) iff Var∼S in that scope (not a distributional converse). [Six-page proof](Probability/Elezovic-NonuniformMultinomialGraphTVDefect-WeightedWedge-ExactVariance-20261229/manuscript.pdf), independent hard audits of both extensions, Chen–Stein and fixed-N source credited.
+
+**[Unconditional sharp walk-matrix construction: actual Lean](Graph-Theory/Farrugia-WalkMatrix-AllCoranks-SharpLabelledFiber-20261229/Lean/README.md)** · 18 modules, cumulative 110 declarations/220 standard-only reports independently fresh replayed. Every positive k explicit connected simple 3k-vertex matrix, actual walk corank k and exact finite same-walk labelled fiber 2^binom(k,2); weighted spectral rank and exact kernel fully checked for construction. Arbitrary-graph bound retains explicit normalized kernel/span assumptions in core; machine complexity/unlabelled orbit remain prose.
+
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 ## December 28 — Monotone-circuit equivalence, heterogeneous random geometry and temporal trees

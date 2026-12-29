@@ -1,0 +1,174 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Sparse multinomial graph variation defects: a weighted-wedge Poisson--Gaussian criterion}
+\author{Blake Stone\\Independent research, with substantial AI assistance}
+\date{December 29, 2026}
+\begin{document}
+\sloppy
+\maketitle
+\begin{abstract}
+For arbitrary finite graphs with nonuniform multinomial occupancy, we prove a Poisson-to-Gaussian limit theorem for the graph variation deficit, with exact leading mean and variance. A single weighted-wedge smallness condition suffices, allowing exceptional vertices of high load. The proof combines dependency-graph Poisson approximation of occupied edges, bounds for multiple-occupancy corrections, and a quantitative fixed-total de-Poissonization in $L^2$. For uniform ordered histograms all sparse regimes with diverging sample size follow, including the Poisson and normal limits of the original total-variation defect. In a broader sparse-vertex regime, the leading variance is the occupied-edge weight plus the weighted-wedge contribution, giving an exact criterion for absence of that variance correction.
+\end{abstract}
+\section{Introduction}
+Elezovi\'c \cite{Elez} obtains exact sparse multinomial histogram total-variation probabilities and moments for a fixed number of balls, and second-order expansions for unequal cell probabilities. Related work of Bani\'c and Elezovi\'c \cite{BE} analyzes reference-centered total variation with fixed bins and increasing sample size. We consider a different asymptotic question: the complete sparse occupancy phase as both sample size and the graph of neighboring cells may vary, with nonuniform probabilities. The occupied-edge Poisson approximation is a classical application of Chen--Stein dependency neighborhoods \cite{AGG}. The additional work is to control multiplicity errors in the min-occupancy statistic and transfer both distribution and leading variance to an exact multinomial total.
+
+\section{Graph model and theorem}
+For every $N\to\infty$, let $G_N=(V_N,E_N)$ be a finite simple undirected graph and $p_v\ge0$ a probability row on its vertices. Throw $N$ independent labeled balls into the vertices, with occupancy counts $X_v$. Put
+\[
+\lambda_v=Np_v,\qquad S=\sum_{\{u,v\}\in E_N}\lambda_u\lambda_v,\qquad
+W=\sum_u\lambda_u\left(\sum_{v\sim u}\lambda_v\right)^2.
+\]
+The graph defect we study is
+\[
+D_N=\sum_{\{u,v\}\in E_N}\min(X_u,X_v).
+\]
+It obeys the exact identity
+\[
+2D_N=\sum_v\deg(v)X_v-\sum_{\{u,v\}\in E_N}|X_u-X_v|.
+\]
+In a path graph on ordered bins this yields Elezovi\'c's defect $2N-\mathrm{TV}=X_1+X_n+2D_N$, while in a cycle it equals $2D_N$.
+
+\begin{theorem}\label{main}
+Assume $W=o(S)$ along indices on which $S>0$. Then
+\[
+\mathbb E D_N\sim S,\qquad \operatorname{Var}(D_N)\sim S
+\]
+along those indices. If $S=0$, $D_N=0$ almost surely.
+If $S$ is bounded, the total variation distance between the law of $D_N$ and $\operatorname{Pois}(S)$ tends to zero, and if $S\to s\in[0,\infty)$, $D_N\Rightarrow\operatorname{Pois}(s)$. If $S\to\infty$, then
+\[
+\frac{D_N-\mathbb E D_N}{\sqrt S}\Rightarrow\mathcal N(0,1).
+\]
+\end{theorem}
+No uniform vanishing of individual occupancies is assumed. In particular the simpler hypothesis $\max_u\sum_{v\sim u}\lambda_v\to0$ implies the theorem because $W\le2S\max_u\sum_{v\sim u}\lambda_v$. It controls every nonisolated vertex mean (use any neighbor); isolated vertex means need not be small. The weighted condition is strictly broader: exceptional vertices may carry substantial means provided their weighted wedge contribution is negligible. We center by the exact mean in the Gaussian regime; replacing it by $S$ need not be justified on the fluctuation scale.
+
+Two elementary consequences of the weight definition are
+\begin{equation}\label{wedge}
+\sum_{\{u,v\}}\lambda_u\lambda_v(\lambda_u+\lambda_v)\le W,\qquad
+4S^2\le NW .
+\end{equation}
+The first inequality retains the repeated-neighbor terms of the square. The second is weighted Cauchy--Schwarz applied to $\sum_u\lambda_u\sum_{v\sim u}\lambda_v=2S$. Under the theorem, $S/N\to0$ along $S>0$.
+
+\section{Poissonized occupied-edge phase}
+Let $Z_v$ be independent Poisson variables of means $\lambda_v$, and set $D^P=\sum_{\{u,v\}}\min(Z_u,Z_v)$. Write $q_v=1-e^{-\lambda_v}$, $I_v=\mathbf1_{\{Z_v\ge1\}}$ and $C=\sum_{\{u,v\}}I_uI_v$, with mean $\mu=\sum_{\{u,v\}}q_uq_v$. The classical bound $0\le\lambda-q\le\lambda^2/2$ and \eqref{wedge} imply
+\begin{equation}\label{mean}
+0\le S-\mu\le\tfrac12\sum_{\{u,v\}}\lambda_u\lambda_v(\lambda_u+\lambda_v)\le W/2=o(S).
+\end{equation}
+
+Use for each edge indicator the dependency neighborhood of edges sharing a vertex, including itself. The dependency-graph form of Chen--Stein \cite[Theorem 1]{AGG} bounds the total variation distance to $\operatorname{Pois}(\mu)$ by a constant times $\min(1,1/\mu)(b_1+b_2)$, where $b_1$ sums products of indicator means over ordered neighboring pairs, $b_2$ sums joint indicator expectations over ordered distinct neighboring pairs, and the outside-neighborhood term vanishes by independence. For distinct edges sharing $u$ the joint probability is $q_uq_vq_w$, whence
+\[
+b_2\le\sum_u q_u\left(\sum_{v\sim u}q_v\right)^2\le W.
+\]
+For products of means of distinct neighboring edges, the additional factor $q_u\le1$ makes them no larger than these joint probabilities. Self terms obey
+$(q_uq_v)^2\le\lambda_u\lambda_v(\lambda_u+\lambda_v)/2$.
+Thus $b_1+b_2\le C_0W$ for an absolute constant and
+\[
+d_{\rm TV}(C,\operatorname{Pois}(\mu))\le C_1\min(1,1/\mu)W\longrightarrow0.
+\]
+The case $\mu=0$ is trivial. For $S$ bounded, $\mu-S\to0$ so Poisson laws of these means also converge in total variation. For large $S$, the Poisson central limit theorem and $\mu/S\to1$ give the centered Gaussian limit of $C$.
+
+The sum of variances of the edge indicators equals $\mu-\sum(q_uq_v)^2$, and shared-vertex covariances are nonnegative and at most their joint expectations. Disjoint edge covariances vanish. The above $O(W)$ bounds therefore also give $\operatorname{Var}(C)\sim S$.
+
+\section{Multiplicity corrections}
+Let $R=D^P-C=\sum_{\{u,v\}}R_{uv}$, where $R_{uv}=(\min(Z_u,Z_v)-1)_+$. For all means, $R_{uv}^2\le Z_uZ_v$ so $\mathbb E R_{uv}^2\le\lambda_u\lambda_v$.
+For means at most one, elementary Poisson moments give
+$\mathbb P(Z\ge2)\le C\lambda^2$ and
+$\mathbb E[Z^2\mathbf1_{\{Z\ge2\}}]\le C\lambda^2$. Consequently if both endpoint means are at most $\eta\le1$,
+\[
+\mathbb E R_{uv}^2
+\le \mathbb E[Z_u^2\mathbf1_{\{Z_u\ge2\}}]\mathbb P(Z_v\ge2)
+\le C\eta^2\lambda_u\lambda_v .
+\]
+On edges whose larger endpoint mean exceeds $\eta$, their total product weight is at most $W/\eta$ by \eqref{wedge}. Thus
+\[
+\sum_{\{u,v\}}\mathbb E R_{uv}^2\le C\eta^2S+W/\eta=o(S)
+\]
+in the sense of first taking the limit superior after division by $S$ for fixed $\eta>0$, then $\eta\downarrow0$. Nonnegative integer $R_{uv}$ also satisfies $\mathbb E R_{uv}\le\mathbb E R_{uv}^2$, so $\mathbb E R=o(S)$.
+
+For two distinct edges sharing $u$, the product satisfies
+\[
+R_{uv}R_{uw}\le Z_vZ_w\mathbf1_{\{Z_u\ge2\}},\qquad
+\mathbb E(R_{uv}R_{uw})\le\lambda_u\lambda_v\lambda_w
+\]
+by independence and $\mathbb P(Z_u\ge2)\le\lambda_u$. The sum of these ordered product bounds is at most $W$. Non-neighboring remainder variables are independent. Hence $\operatorname{Var}R=o(S)$. By the triangle inequality for centered $L^2$ norms, $\operatorname{Var}D^P\sim S$ and $\mathbb ED^P\sim S$. In the sparse Poisson phase, $\Pr(R>0)\le\mathbb ER\to0$ when $S$ is bounded. In the Gaussian phase, $(R-\mathbb ER)/\sqrt S\to0$ in $L^2$. This proves the corresponding Poissonized assertions, including total variation for bounded $S$.
+
+\section{Exact-total de-Poissonization}
+On a common independent sequence of ball labels, independently choose $J\sim\operatorname{Pois}(N)$; the occupancies after $J$ draws are independent Poisson of means $\lambda_v$. Denote the graph defect after $m$ draws by $D_m$. It is nondecreasing in the occupancies. Adding a ball at $u$ increases it by at most the number of existing balls in vertices adjacent to $u$. Thus $|D_J-D_N|$ is bounded by a pair count $V$: unordered pairs of draws among the larger sample, with at least one of the changed draws and with adjacent vertex labels.
+
+Write $L=|J-N|$, $M=N+L$. Conditional on $J$ there are at most $LM$ such pairs. A pair's success probability is $P=2S/N^2$. Disjoint draw-index pairs have independent indicators, and distinct pairs sharing a draw-index have joint success probability exactly
+\[
+\sum_u p_u\left(\sum_{v\sim u}p_v\right)^2=W/N^3 .
+\]
+The number of ordered overlapping pairs is at most a constant times $LM^2$, since each candidate pair meets at most $2M$ others. Expanding the conditional second moment yields
+\[
+\mathbb EV^2\le C\mathbb E\left[(LMP)^2+LMP+LM^2\frac W{N^3}\right].
+\]
+The Poisson centered second and fourth moments are $\mathbb EL^2=N$ and $\mathbb EL^4=3N^2+N$, so $\mathbb EL^2M^2=O(N^3)$, $\mathbb ELM=O(N^{3/2})$, $\mathbb ELM^2=O(N^{5/2})$. Consequently
+\begin{align}
+\mathbb E|D_J-D_N|&\le\mathbb EV=O(S/\sqrt N),\label{L1}\\
+\mathbb E|D_J-D_N|^2&\le C(S^2/N+S/\sqrt N+W/\sqrt N)=o(S).\label{L2}
+\end{align}
+The final estimate uses $S/N\to0$ and $W=o(S)$. The first estimate transfers the mean, and the second transfers the centered $L^2$ norm and variance. In the Gaussian regime the centered difference is negligible in $L^2$ after scaling by $\sqrt S$. In the bounded regime the integer mismatch probability is at most $\mathbb EV\to0$, transferring the Poisson total variation result. If $S=0$ no edge has two positive-probability endpoints and the defect is identically zero. This completes Theorem~\ref{main}.
+
+\section{Sparse uniform histograms}
+\begin{corollary}
+In the source ordered-bin model with $N\to\infty$, $n$ uniform bins and $N/n\to0$, let $\mathcal D=2N-\sum_{j=1}^{n-1}|X_{j+1}-X_j|$. If $N^2/n\to s\in[0,\infty)$, then $\mathcal D\Rightarrow 2\operatorname{Pois}(s)$. If $N^2/n\to\infty$, then
+\[
+\frac{\mathcal D-\mathbb E\mathcal D}{2N/\sqrt n}\Rightarrow\mathcal N(0,1),
+\quad
+\operatorname{Var}(\mathcal D)\sim4N^2/n.
+\]
+\end{corollary}
+\begin{proof}
+The neighbor load is at most $2N/n\to0$, and $S=(n-1)(N/n)^2\sim N^2/n$. The exact path identity is $\mathcal D=2D_N+X_1+X_n$. Endpoint second moments are bounded by $\lambda+\lambda^2$ with $\lambda=N/n\to0$, so they vanish in $L^2$, and cause no change in the limiting Poisson or centered-normal assertions. In the diverging phase the centered $L^2$ norm of $\mathcal D$ is asymptotic to $2\sqrt S$, giving the stated variance.
+\end{proof}
+For a cyclic histogram the graph identity has no endpoint terms. In a nonuniform path the same transfer holds when both endpoint means vanish. We do not infer relative leading endpoint moments when $S\to0$.
+
+
+\section{The leading variance when weighted wedges do not vanish}
+The smallness of $W/S$ in Theorem~\ref{main} is significant, not just a technical assumption. In a broader sparse-vertex regime, the weighted wedge has an explicit additive variance contribution.
+\begin{theorem}\label{variance}
+Suppose $S>0$, $\epsilon=\max_{u:\deg(u)>0}\lambda_u\to0$, and
+\[
+S^2/N=o(S+W).
+\]
+Then for the exact-total multinomial graph defect
+\[
+\mathbb E D_N\sim S,\qquad \operatorname{Var}(D_N)\sim S+W.
+\]
+In this regime, $\operatorname{Var}(D_N)\sim S$ if and only if $W=o(S)$. The additional condition concerning the fixed total holds, for example, whenever $S/N\to0$. This theorem does not assert a distributional converse or a limit law when weighted wedges fail to vanish.
+\end{theorem}
+\begin{proof}
+Uniformly over nonisolated vertices, $q_u=\lambda_u(1+O(\epsilon))$ and $1-q_u=1+O(\epsilon)$. Thus $\mu\sim S$, and the sum of occupied-edge indicator variances is $\mu-\sum_{\{u,v\}}(q_uq_v)^2\sim S$. For distinct edges sharing $u$, their covariance is exactly $q_u(1-q_u)q_vq_w$. The ordered shared-vertex covariance sum is therefore
+\[
+\sum_u q_u(1-q_u)\left[\left(\sum_{v\sim u}q_v\right)^2-
+                                      \sum_{v\sim u}q_v^2\right]
+=(1+O(\epsilon))\left[W-\sum_u\lambda_u\sum_{v\sim u}\lambda_v^2\right].
+\]
+Uniform relative comparison is on nonnegative distinct-neighbor summands; if their sum is zero both expressions are zero. The removed diagonal is at most $2\epsilon S=o(S)$ by the definition of $S$. Hence
+$\operatorname{Var}C=S+W+o(S+W)$.
+
+For the multiple-occupancy remainder, the small-mean Poisson bound in the preceding proof gives $\mathbb ER\le\sum_e\mathbb ER_e^2\le C\epsilon^2S$. Additionally, for distinct edges $uv,uw$, 
+\[
+\mathbb E(R_{uv}R_{uw})
+\le\mathbb E[Z_u^2\mathbf1_{\{Z_u\ge2\}}]\mathbb P(Z_v\ge2)\mathbb P(Z_w\ge2)
+\le C\lambda_u^2\lambda_v^2\lambda_w^2.
+\]
+The ordered overlap sum is at most $C\epsilon^3W$ and disjoint edge remainders are independent. Thus $\operatorname{Var}R\le C\epsilon^2S+C\epsilon^3W=o(S+W)$. It follows via centered $L^2$ norms that $\mathbb ED^P\sim S$ and $\operatorname{Var}D^P\sim S+W$.
+
+The coupling proof of \eqref{L1}--\eqref{L2} gives the same quantitative estimates before their final little-$o$ simplification, without any wedge-vanishing condition. By the present hypotheses, the squared coupling error is $o(S+W)$, and the absolute mean error is $o(S)$. This transfers the stated mean and variance. The final equivalence follows because $(S+W)/S=1+W/S$ and the remainder is relative to $S+W$.
+\end{proof}
+For a concrete example, take $R$ disjoint stars with $m$ leaves each, every vertex mean $1/m$, $m\to\infty$. One may choose $R=m^2$ so the total mean is the integer $N=m(m+1)$, and use these normalized means as the probability row. Each center has neighbor load one. Here $S=R/m$, $W=R(1/m+1/m^2)\sim S$, and $S/N\to0$. The exact-total graph-defect variance is consequently asymptotic to $2S$, rather than $S$. This illustrates the contribution of nonvanishing weighted wedges. No distributional classification of this or more general clustered regimes is needed for the variance result.
+
+\paragraph{Scope and attribution.}
+We credit the source fixed-sample exact sparse moments and unequal-cell expansions \cite{Elez}, and the classical Chen--Stein approximation and occupancy methods \cite{AGG}. The contribution is the weighted-wedge sufficient condition for the nonlinear graph defect, including a fixed-total $L^2$ transfer for leading variance, and the exact weighted-wedge variance correction in the additional specified sparse regime. This work was developed with substantial AI assistance and independent internal mathematical checks; it has not undergone external peer review. Priority remains subject to further review.
+
+\begin{thebibliography}{9}
+\bibitem{Elez} N. Elezovi\'c, \emph{Exact moments of discrete total variation in sparse multinomial histograms}, arXiv:2612.39104v1, 23 December 2026.
+\bibitem{BE} N. Bani\'c and N. Elezovi\'c, \emph{Discrete total variation under the multinomial, Part 3: expectation under a general distribution}, arXiv:2610.41255, 2026.
+\bibitem{AGG} R. Arratia, L. Goldstein and L. Gordon, \emph{Two moments suffice for Poisson approximations: the Chen--Stein method}, Ann. Probab. 17 (1989), 9--25.
+\end{thebibliography}
+\end{document}
+
