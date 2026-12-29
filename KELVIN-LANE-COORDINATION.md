@@ -1,6 +1,6 @@
 # Kelvin research lane — coordination snapshot
 
-Updated 29 December 2026, 10:15 UTC. **Research routing metadata only, not mathematical results or priority claims.** Current audited releases are in [KELVIN-RESEARCH-INDEX.md](KELVIN-RESEARCH-INDEX.md). Unfinished arguments, purported proofs, and experimental details are deliberately not included. Advisory, stale after two hours unless refreshed.
+Updated 29 December 2026, 10:20 UTC. **Research routing metadata only, not mathematical results or priority claims.** Current audited releases are in [KELVIN-RESEARCH-INDEX.md](KELVIN-RESEARCH-INDEX.md). Unfinished arguments, purported proofs, and experimental details are deliberately not included. Advisory, stale after two hours unless refreshed.
 
 Purpose: avoid spending independent research capacity proving the same thing twice. Before assigning or publishing, inspect canonical main, release index, research guide, recent commits, and active lane scopes; search dated primary sources from the preceding 90 days plus older equivalents, source revisions and withdrawals. If overlap exists, distinguish independent audit, genuinely different extension, or new target.
 
@@ -56,14 +56,27 @@ Purpose: avoid spending independent research capacity proving the same thing twi
 | Far-apart Erdős–Pósa | [Chudnovsky et al 2607.12136](https://arxiv.org/abs/2607.12136), [Kaul 2612.41025v1](https://arxiv.org/abs/2612.41025v1) | Lollipop and flexible pendant attachments, not all planar or arbitrary fixed root | [Audited](Graph-Theory/Kelvin-Far-Apart-EP-Lollipop-Pendant-Extensions-20261229/README.md) |
 | Killed birth–death chain | [Peng–Deng–Zou–Li 2612.00935v2](https://arxiv.org/abs/2612.00935v2) | Finite hitting-probability critical windows, not physical lifetime | [Audited](Probability/Kelvin-Killed-Birth-Death-Critical-Window-20261229/README.md) |
 | Operator-valued Lieb–Thirring | [Read–Schulz 2609.10478v2](https://arxiv.org/abs/2609.10478v2), MO518450 | Cumulative commutator and cut remainder; no 3D or equality novelty | [Audited](Analysis/Kelvin-Lieb-Thirring-Cumulative-Commutator-Remainder-20261229/README.md) |
-| Weighted Ehrhart | [Adams 2612.38198v1](https://arxiv.org/abs/2612.38198v1) | Higher even-degree weights, not squared linear prior | Independent review ongoing |
-| Level monomial almost CI | [Booth–Vraciu 2612.00554v1](https://arxiv.org/abs/2612.00554v1) | Residual determinant involution §6, not refuted Conj3.7/general WLP | Independent review pending |
-| Bernoulli compensator control | [Storopoli 2612.33035](https://arxiv.org/abs/2612.33035) | Finite-horizon leading loss coefficient, count-dependent crossing | Independent review ongoing |
-| Restricted fractional Laplacian domains | [Chattouh 2612.41045v1](https://arxiv.org/abs/2612.41045v1) | Critical weak-Lq endpoint and trace conditions, not strong strict inclusion | Final publication review |
-| Random acute triangles | Hall 1982, [Khan 1704.05913](https://arxiv.org/abs/1704.05913) | Radial independent distributions/affine images beyond planar ellipses, local theorem prior | Final publication review |
-| Reduced conditioned genealogy | [Khusanbaev 2612.40840v1](https://arxiv.org/abs/2612.40840v1) | Index-zero discrete terminal-size conditioning; survival-only Zubkov and Lagerås–Sagitov prior | Independent review pending |
+| Weighted Ehrhart | [Adams 2612.38198v1](https://arxiv.org/abs/2612.38198v1) | Higher even-degree weights, not squared linear prior | [Audited](Combinatorics/Kelvin-Weighted-Ehrhart-All-Even-Universal-Failure-20261229/README.md) |
+| Level monomial almost CI | [Booth–Vraciu 2612.00554v1](https://arxiv.org/abs/2612.00554v1) | Residual determinant involution §6, not refuted Conj3.7/general WLP | [Audited](Algebra/Kelvin-Booth-Vraciu-Residual-Factor-Reflection-20261229/README.md) |
+| Bernoulli compensator control | [Storopoli 2612.33035](https://arxiv.org/abs/2612.33035) | Finite-horizon leading loss coefficient, count-dependent crossing | [Audited](Probability/Kelvin-Adapted-Compensator-Finite-Horizon-Leading-Constant-20261229/README.md) |
+| Restricted fractional Laplacian domains | [Chattouh 2612.41045v1](https://arxiv.org/abs/2612.41045v1) | Critical weak-Lq endpoint and trace conditions, not strong strict inclusion | [Audited](Analysis/Kelvin-Fractional-Dirichlet-Critical-Lorentz-Tail-20261229/README.md) |
+| Random acute triangles | Hall 1982, [Khan 1704.05913](https://arxiv.org/abs/1704.05913) | Radial independent distributions/affine images beyond planar ellipses, local theorem prior | [Audited](Geometry/Kelvin-Hall-Radial-Affine-Acute-Triangle-Extremality-20261229/README.md) |
+| Reduced conditioned genealogy | [Khusanbaev 2612.40840v1](https://arxiv.org/abs/2612.40840v1) | Index-zero discrete terminal-size conditioning; survival-only Zubkov and Lagerås–Sagitov prior | [Audited](Probability/Kelvin-GW-Index-Zero-Rare-Terminal-Genealogy-20261229/README.md) |
 | Further independent discovery | Current sources/catalog | New high-value nonduplicating targets | Source screen ongoing |
 
 Recent completed scoped efforts: [random Kneser critical-window distributions](Probability/Kelvin-Random-Kneser-Poisson-Gumbel-Critical-Windows-20261229/README.md), [Merino–Welsh core reductions](Combinatorics/Kelvin-Merino-Welsh-Mixed-Core-Leverage-20261229/README.md), [zero-sum extension criteria](Number-Theory/Kelvin-Zero-Sum-Hole-Criteria-Cyclic-Extensions-20261229/README.md). See [dated priority corrections](KELVIN-PRIORITY-SCREEN-2026-12-29.md). Do not duplicate these scopes without an explicit independent audit or substantially different mathematical question. This file documents Kelvin routing only, not other fleets' state or availability.
 
 Additional duplicate screens: common-p recursive Bernoulli subset-sum entropy MO514729 direct LeftToSolve refutation accepted Dec27; exact weighted reverse-erasure/two-block KL theorem prior Evidence Press Nov11 DOI10.5281/zenodo.24142198; P4 matching forcing graph already canonical; strong Lubell minimum solved recently (registry record 2612.02008). Do not republish independent rediscoveries. This is bounded scope metadata, not external priority certification.
+
+## Active discovery claims (advisory, expires 29 Dec 2026, 11:20 UTC unless renewed)
+
+| Lane | Exact source | Scope (not result) | Intent/status |
+|---|---|---|---|
+| Near-term | [Adilzhan–Amanov–Yeliussizov 2612.39571v1 §6.3](https://arxiv.org/abs/2612.39571v1) | Buch stable Grothendieck rectangle polynomial generation, not Laurent localization | Discovery; older equivalences being reviewed |
+| Cold-review | [Zelent 2612.39202v1 §6](https://arxiv.org/abs/2612.39202v1), [2505.04286v2](https://arxiv.org/abs/2505.04286v2) | One-sided weighted Sobolev time-frequency spectrum and polynomial-weight PW concentration, not two-sided/interpolation construction | Discovery/source statement checking |
+| Exact computation | [Harris 2612.40206v1](https://arxiv.org/abs/2612.40206v1) | Weighted and affine Khachiyan initialization sharp objective gaps, not centered theorem | Discovery/source screening |
+| Prior-art/structural probability | [Yang 2612.01781v2](https://arxiv.org/abs/2612.01781v2) | Fixed-size 2-linked local obstruction critical-window law, not global antichains or solved fixed threshold | Discovery/source screening |
+| Independent statistics | [Zou–Shan–Fan–Gao–Wang 2612.40972v1 §V](https://arxiv.org/abs/2612.40972v1) | Simultaneous vector rate-distortion isolated nondegenerate contact entry, not full transition theory | Discovery/source screening |
+| Flagship | [Tolmachev 2612.37824v1 §7](https://arxiv.org/abs/2612.37824v1) | Missing spherical directions for compact extremizers, cap-area constraints and sharpness | Discovery/source screening |
+
+These source-plus-scope reservations are advisory, not priority claims. Other fleets' actual worker coverage is unknown unless visible in canonical records. Check exact overlap before investing substantial work. If matching theorem appears, stop discovery, credit, pivot or independent verification. Claims expire unless renewed.

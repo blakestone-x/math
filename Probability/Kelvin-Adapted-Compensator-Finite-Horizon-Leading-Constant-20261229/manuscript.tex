@@ -1,0 +1,198 @@
+\documentclass[11pt]{article}
+\usepackage[left=1in,right=1in,top=0.85in,bottom=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\PP}{\mathbb P}
+\title{The exact first-order finite-horizon loss in adapted Bernoulli compensator crossing}
+\author{Kelvin mathematical research lane}
+\date{29 December 2026}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the leading constant of the optimal finite-horizon loss for adapted Bernoulli compensator crossing at arbitrary fixed count-dependent boundaries. The constant is given by a triangular family of scalar nonlinear initial-value ODEs involving the Poisson boundary-crossing value. The proof establishes uniform statewise first-order convergence, including the absorbing boundary, using exact Bellman equations and comparison barriers with shifted horizon denominators. This answers the leading-constant question in Storopoli's December 2026 preprint. We do not treat bounded probability caps, fractional observations, or simultaneous limits in the count cutoff.
+\end{abstract}
+
+\section{The problem and the coefficient}
+Let $X_i\in\{0,1\}$ be adapted to $(\mathcal F_i)$ on an arbitrary filtered probability space, with $p_i=\PP(X_i=1\mid\mathcal F_{i-1})$. Write $S_j=\sum_{i\le j}X_i$, $A_j=\sum_{i\le j}p_i$, initially zero. Fix an integer $m\ge0$ and real thresholds $b_0,\dots,b_m$. Let
+\[
+ C_n(b)=\sup\PP\{\exists j\in\{0,\ldots,n\}:
+                 S_j\le m,\ A_j\ge b_{S_j}\},\qquad C(b)=\sup_n C_n(b),
+\]
+where the supremum allows all adapted laws, auxiliary randomness, and predictable probabilities in $[0,1]$, with deterministic horizon $n$. Define the reduced thresholds
+\[
+ c_k=k+\min_{k\le j\le m}(b_j-j),\quad
+ d_k=c_{k+1}-c_k\ge1\quad(k<m),\qquad d_m=1.
+\]
+If $c_0\le0$ the value is one once the horizon is at least $m$: choose a minimizing $j$ and use $j$ certain successes. We focus on $c_0>0$, so all $c_k>0$.
+
+For the reduced thresholds, let $V_{n,k}(x)$ be the optimal finite-horizon value when the current count is $k$ and remaining distance to the current threshold is $x=c_k-A$, for $0\le x\le c_k$, with $n$ more steps. At $x=0$ the event has already occurred; when the count exceeds $m$ it cannot occur. Storopoli \cite[Theorem 1 and Lemmas 2--3, v2]{Storopoli} determines the infinite-horizon function
+\[
+ V_k(x)=\PP\{\exists j\in\{k,\ldots,m\}:N(x+c_j-c_k)\le j-k\},
+\]
+where $N$ is a unit-rate Poisson process. We use its established properties
+\begin{equation}\label{eq:V}
+ V_k(0)=1,\qquad V'_k(x)=V_{k+1}(x+d_k)-V_k(x),
+ \qquad V''_k(x)>0,\qquad V_{m+1}=0.
+\end{equation}
+These functions are smooth on $[0,\infty)$ with right derivatives at zero. The source proves $C(b)=V_0(c_0)$ and $C(b)-C_n(b)=\Theta_b(n^{-1})$; its Section 9 explicitly leaves the leading constant open.
+
+\begin{theorem}\label{thm:main}
+Suppose $c_0>0$. Define $Q_m(x)=x^2e^{-x}/2$ on $[0,c_m]$. For $k=m-1,\dots,0$, define $Q_k$ recursively as the unique nonnegative solution of
+\begin{equation}\label{eq:ode}
+ Q_k(0)=0,\qquad
+ Q'_k(x)=Q_{k+1}(x+d_k)-Q_k(x)+\sqrt{2V''_k(x)Q_k(x)}
+ \quad (0\le x\le c_k).
+\end{equation}
+Then $Q_k(x)>0$ for $x>0$ and
+\[
+ \lim_{n\to\infty}\ \sup_{0\le x\le c_k}
+ \left| n\bigl(V_k(x)-V_{n,k}(x)\bigr)-Q_k(x)\right|=0.
+\]
+In particular, for the original thresholds,
+\[
+ C(b)-C_n(b)=\frac{Q_0(c_0)}{n}+o(n^{-1}).
+\]
+\end{theorem}
+The statewise conclusion is for the reduced boundary. The original boundary has the same first-order constant but need not have the same finite-horizon optimum. The coefficient is evaluated by solving only $m$ scalar ODEs after the explicit last-count formula; no optimization over an infinite collection of policies remains necessary.
+
+\section{Bellman loss and uniform bounds}
+Let $D_{n,k}(x)=V_k(x)-V_{n,k}(x)$, with $D=0$ at absorbing hit/fail states. For any controlled step $p\in[0,1]$, the failure state is $(k,x-p)$ and the success state $(k+1,x+d_k-p)$. We read $V$ as one after a hit and zero beyond $m$. Since $d_k\ge1$, success cannot hit the next threshold when $x>0$ and $p\le1$, though failure can hit the current one. Define
+\[
+ L_k(x,p)=V_k(x)-(1-p)V_k(x-p)-pV_{k+1}(x+d_k-p).
+\]
+The source's one-step inequality gives, uniformly on the compact state intervals,
+\begin{equation}\label{eq:lossbound}
+ L_k(x,p)\ge \frac{\gamma}{2}\min(p,x)^2
+ \quad\text{for some }\gamma>0.
+\end{equation}
+For $0\le p\le x$, equation \eqref{eq:V} gives the exact identity
+\begin{equation}\label{eq:taylor}
+ L_k(x,p)=V_k(x)-V_k(x-p)-pV'_k(x-p)
+ =\int_0^p t V''_k(x-t)\,dt.
+\end{equation}
+In particular $L_k(x,p)\le\Gamma p^2/2$ and
+$L_k(x,p)=V''_k(x)p^2/2+O(p^3)$ for a fixed uniform $\Gamma$ and remainder.
+
+The exact Bellman recursion is
+\begin{equation}\label{eq:bellman}
+ D_{n,k}(x)=\inf_{0\le p\le1}
+ \left\{L_k(x,p)+(1-p)D_{n-1,k}(x-p)
+              +pD_{n-1,k+1}(x+d_k-p)\right\}.
+\end{equation}
+Auxiliary randomness cannot improve the value: backward induction conditions on the entire past, bounds continuation by the deterministic statewise supremum, then takes the supremum over the first probability. Conversely any finite binary outcome tree of proposed probabilities is realizable by adapted Bernoulli trials. Choosing approximate optimizers at the finitely many states visited in such a tree realizes the supremum to arbitrary accuracy; attainment or measurable maximizing selectors are unnecessary. Thus all the bounds below, proved for deterministic trees, apply to the full class.
+
+\begin{lemma}\label{lem:coarse}
+There are constants $\beta,M>0$ and $n_0$ depending only on the fixed reduced boundary such that for every $k\le m$, $0\le x\le c_k$ and $n\ge n_0$,
+\[
+                 \beta x^2/n\le D_{n,k}(x)\le Mx/n.
+\]
+\end{lemma}
+\begin{proof}
+Telescoping conditional changes in $V$ represents the infinite-value loss of any policy as the expected sum of its one-step losses before absorption or horizon, plus the expected terminal $V$ on any still undecided states. All contributions are nonnegative. We use this representation in both directions.
+
+For the lower bound consider the unique no-success history of a deterministic policy. Stop the history at the first step where cumulative exposure reaches $x/2$, or a step with $p>1/2$, or the horizon, whichever occurs first. Before this step, $p_i\le1/2$, $\sum p_i<x/2$, so the history probability up to any such preceding prefix is at least
+$\prod(1-p_i)\ge\exp(-2\sum p_i)\ge e^{-c_{\max}}$,
+where $c_{\max}=\max_k c_k$. If a large step occurs before progress $x/2$, the loss at that step is at least $\gamma\min(1/2,x/2)^2/2$, a constant times $x^2$ on this fixed compact interval. Its expectation includes the preceding prefix probability, not the probability of failure of the large step.
+
+If progress $x/2$ occurs without such a large step, the sum of the clipped increments (the smaller of $p_i$ and the remaining distance) up to this step is at least $x/2$. Cauchy--Schwarz and \eqref{eq:lossbound} give a sum of losses at least $\gamma x^2/(8n)$ along the preceding prefixes, each with probability at least $e^{-c_{\max}}$. Finally, if neither occurs, at the horizon the no-success history has remaining distance at least $x/2$ and probability at least $e^{-c_{\max}}$. Its terminal $V$ is bounded away from zero, since $V_k$ is positive on the fixed compact state intervals (the no-Poisson-arrival event alone has probability $e^{-x}$). This also bounds the loss below by a constant times $x^2/n$. Take the minimum of these constants. At $x=0$ the claim is trivial.
+
+For the upper bound, allocate $r=\lfloor n/(m+1)\rfloor$ steps to each count phase, with $r\ge c_{\max}$. At initial distance $x$ use $p=x/r$ on successive failures, until a success or $r$ failures. The latter hits the boundary; a success starts the next phase at its updated distance, at most $c_{k+1}$. This policy takes at most $(m+1)r$ steps and always absorbs by then. The total loss in its first phase is at most $\Gamma x^2/(2r)$ by \eqref{eq:taylor}. Success in that phase has probability at most $rp=x$ (or one if $x>1$). Conditional on success, total future loss is bounded by $(m+1)\Gamma c_{\max}^2/(2r)$. Hence the policy loses at most $O((x^2+x)/r)\le Mx/n$ uniformly. The optimal loss is no larger.
+\end{proof}
+
+\section{Existence and uniqueness of the coefficient functions}
+At count $m$, any successful no-success history must spend at least $x$ by the horizon. For $n\ge c_m$, maximizing its probability by AM--GM gives exactly $(1-x/n)^n$, attained by equal stakes. Therefore
+\[
+ nD_{n,m}(x)=n\left[e^{-x}-(1-x/n)^n\right]
+ \longrightarrow \frac12 x^2e^{-x}
+\]
+uniformly on $[0,c_m]$. This establishes the base coefficient, including the zero-distance endpoint.
+
+For the induction step fix $k<m$ and write $\mathfrak a(x)=V''_k(x)>0$, $\mathfrak b(x)=Q_{k+1}(x+d_k)>0$ on $[0,c_k]$, since $d_k\ge1$. Assume the next coefficient is positive on positive arguments and smooth there. Peano existence for the continuous extension $\sqrt{\max(Q,0)}$ in \eqref{eq:ode} gives a local solution, with linear growth preventing blowup on the finite interval. Since the derivative at $Q=0$ is $\mathfrak b>0$, the solution remains nonnegative and positive for $x>0$. More precisely,
+\[
+ Q_k(x)\ge(\min\mathfrak b)(1-e^{-x})
+\]
+by integrating $Q'_k+Q_k\ge\mathfrak b$. Thus every solution is bounded below by a positive multiple of $x$ near zero. For two solutions the difference of square roots is bounded by a multiple of $x^{-1/2}$ times their difference. The resulting difference inequality has integrable coefficient $O(1+x^{-1/2})$ near zero; Gronwall implies uniqueness from the common initial value. Smoothness follows on positive arguments because the right side is smooth there. This proves the properties of every $Q_k$ by downward induction, and all arguments $x+d_k$ used lie within $[0,c_{k+1}]$.
+
+\section{Comparison barriers at large horizons}
+We prove the uniform convergence by downward induction on the count, starting with the exact base above. Assume it holds for $k+1$. Fix $0<\eta<c_k$ and $0<\delta<1/2$ with $\delta<\min\mathfrak b/2$. Define two positive smooth functions $W_\pm$ on $[\eta,c_k]$ by
+\begin{align}
+ W_\pm'&=\mathfrak b\pm\delta-W_\pm+
+          (1\pm\delta)\sqrt{2\mathfrak a W_\pm}, \label{eq:perturbed}\\
+ W_+(\eta)&=2M\eta,\qquad W_-(\eta)=\beta\eta^2/4 .
+\end{align}
+As above, existence, positivity and boundedness on the entire interval follow from the positive source term and linear growth. By positivity at $\eta$, these equations also extend each solution to some common interval $[\eta-w,\eta]$, $0<w<\eta/2$. Choose $w$ sufficiently small by continuity that throughout this interval
+\begin{equation}\label{eq:band}
+ W_+(x)\ge Mx,\qquad 0<W_-(x)\le\beta x^2.
+\end{equation}
+This narrow extension is only for comparison near the boundary; we do not differentiate the unknown finite-horizon value.
+
+Define
+\[
+ G_\pm=W'_\pm+W_\pm-(\mathfrak b\pm\delta)
+       =(1\pm\delta)\sqrt{2\mathfrak a W_\pm}.
+\]
+The key strict residual signs on $[\eta,c_k]$ are
+\begin{equation}\label{eq:residual}
+ W_\pm-\frac{G_\pm^2}{2\mathfrak a}
+       =[1-(1\pm\delta)^2]W_\pm.
+\end{equation}
+The lower sign gives a positive minimum; the upper sign a negative maximum. Both are uniformly separated from zero because $W_\pm>0$ on this compact interval.
+
+\begin{lemma}\label{lem:barriers}
+There exist finite nonnegative shifts $B_-,B_+$ and an integer $N$ such that for all $n\ge N$ and $\eta\le x\le c_k$,
+\[
+       \frac{W_-(x)}{n+B_-}\le D_{n,k}(x)
+           \le\frac{W_+(x)}{n-B_+}.
+\]
+\end{lemma}
+\begin{proof}
+At sufficiently large $n$, the next-count inductive convergence yields
+\[
+ \frac{Q_{k+1}(y)-\delta}{n-1}
+ \le D_{n-1,k+1}(y)\le
+ \frac{Q_{k+1}(y)+\delta}{n-1},\quad d_k\le y\le c_{k+1}.
+\]
+The lower numerator is positive by choice of $\delta$. For a lower barrier replace the denominator by $t=n-1+B_-$, increasing it; for the upper use $t=n-1-B_+$, decreasing it. These are safe weakenings. For the same-count continuation use the inductive-in-$n$ bound if $x-p\ge\eta$, or if $x-p\in[\eta-w,\eta]$ use Lemma \ref{lem:coarse} and \eqref{eq:band}. We establish the comparison step for all sufficiently large effective times $t$, with constants independent of the shifts.
+
+\emph{Lower barrier.}
+If $p>w$ and $x\ge\eta$, the loss \eqref{eq:lossbound} is bounded below by the fixed positive constant $\gamma\min(w,\eta)^2/2$. It already exceeds $W_-(x)/(t+1)$ for large $t$, and continuation losses are nonnegative. This covers all large stakes, including $p>x$ and $p=1$. Otherwise $p\le w<x$ and both continuation states are in the valid comparison ranges. Equation \eqref{eq:bellman}'s objective is at least
+\begin{equation}\label{eq:control}
+ L_k(x,p)+\frac{(1-p)W_-(x-p)+
+                p[Q_{k+1}(x+d_k-p)-\delta]}{t}.
+\end{equation}
+Bounded derivatives of the smooth functions and $L_k\ge\gamma p^2/2$ show that \eqref{eq:control} is at least
+$W_-(x)/t-Cp/t+\gamma p^2/2$. It exceeds the required lower barrier whenever $p\ge K/t$, for a sufficiently large fixed $K$. For smaller stakes use uniform Taylor expansion, subtracting $W_-(x)/(t+1)$ from \eqref{eq:control}. The difference is
+\begin{equation}\label{eq:resTaylor}
+ t^{-2}\left[W_-(x)-(tp)G_-(x)+\frac{\mathfrak a(x)}2(tp)^2\right]
+ +O(t^{-3}).
+\end{equation}
+The quadratic has minimum $W_--G_-^2/(2\mathfrak a)>0$ uniformly by \eqref{eq:residual}. Thus every possible step satisfies the lower comparison for sufficiently large $t$, and taking the infimum preserves it.
+
+\emph{Upper barrier.}
+Choose the specific step $p=G_+(x)/(\mathfrak a(x)t)\ge0$. For large $t$ this is at most $\min(w,x,1)$ uniformly. Use upper continuation bounds (as described above), and the same Taylor expansion with $W_+$ and $+\delta$. The leading quadratic at this step equals $W_+-G_+^2/(2\mathfrak a)<0$ uniformly. Therefore this admissible choice makes the Bellman objective at most $W_+(x)/(t+1)$, and the infimum does also.
+
+\emph{Initialization.}
+Choose an integer $T$ large enough for both effective-time estimates. Choose $N\ge T$ large enough for the next-count convergence, Lemma \ref{lem:coarse}, and $M c_{\max}/N\le\min W_+/T$. Set $B_+=N-T\ge0$. At $n=N$ the upper estimate holds by the coarse upper bound, with denominator $T$. Choose $B_-\ge0$ sufficiently large that $\max W_-/(N+B_-)\le\beta\eta^2/N$ and $N+B_-\ge T$; the coarse lower bound gives the lower estimate at $N$. For every $n>N$, effective times are at least $T$, and the successor convergence and boundary estimates remain valid. Induction proves the claim. Shifting the denominators to seed the inequalities avoids assuming their unproved validity at small horizons.
+\end{proof}
+
+Taking $n\to\infty$ in Lemma \ref{lem:barriers} gives a uniform squeeze between $W_-$ and $W_+$ on $[\eta,c_k]$. Now let $\eta,\delta\downarrow0$. The initial values at $\eta$ tend to zero. Uniform bounds on the solutions and first derivatives follow from \eqref{eq:perturbed}, bounded $\mathfrak a,\mathfrak b$, and linear growth. Extend them constantly on $[0,\eta]$; Arzel\`a--Ascoli then supplies uniformly convergent subsequences on $[0,c_k]$. Passing to the integral form of the equation shows each limit solves \eqref{eq:ode} with initial value zero. Uniqueness proves both barriers converge to $Q_k$. In particular, on any interval $[\eta_0,c_k]$ with $\eta_0>0$, the squeeze proves uniform convergence of $nD_{n,k}$ to $Q_k$. Near zero, Lemma \ref{lem:coarse} gives $0\le nD_{n,k}(x)\le Mx$, and $Q_k$ is continuous with value zero. This extends the convergence uniformly to the whole interval. Induction proves the statewise assertion of Theorem \ref{thm:main}.
+
+\section{Return to arbitrary thresholds}
+Any hit of the original boundary $b$ hits $c$, so $C_n(b)\le C_n(c)$. At a hit of $c$ with count $k$, choose a minimizing $j$ in the definition of $c_k$. We have $c_k=b_j-(j-k)$. Taking $j-k$ additional certain successes increases exposure and count by precisely that number, hitting $b_j$ at count $j\le m$. This needs at most $m$ additional steps and zero padding gives a deterministic horizon. Thus $C_{n+m}(b)\ge C_n(c)$ also for approximate optimizers. Storopoli's infinite-horizon values coincide, so for $n\ge m$,
+\[
+ C(c)-C_n(c)\le C(b)-C_n(b)\le C(c)-C_{n-m}(c).
+\]
+Multiplying by $n$ and using the statewise result at initial state $(0,c_0)$ proves the last assertion of the theorem.
+
+\section{Verification and limits}
+Two independent cold proofs verified the Bellman formulation, coarse estimates, ODE uniqueness, comparison bands and the horizon shifts. One independent review executed 350 exact zero-cutoff grid checks and 600 exact threshold-reduction comparisons. These are checks of finite control identities and do not replace the analytic asymptotic argument. The other review independently reconstructed the analytic barriers. The result uses Storopoli's Poisson crossing formula, convexity and strict one-step loss as established inputs, not new versions of those results.
+
+We solve the leading-constant question for fixed count-dependent boundaries with $c_0>0$, unconstrained Bernoulli probabilities and non-strict crossing as in the source. The strict crossing problem at fixed horizon, fractional observations, intermediate probability caps, and simultaneous growing cutoffs remain outside scope. The theorem does not assert second-order terms or the existence of a globally maximizing exact finite-horizon selector.
+
+\begin{thebibliography}{9}
+\bibitem{Storopoli} J. Storopoli, Sharp tail bounds for adapted sums in terms of their compensators, arXiv:2612.33035v2 (25 December 2026), \url{https://arxiv.org/html/2612.33035v2}.
+\end{thebibliography}
+\end{document}
+
