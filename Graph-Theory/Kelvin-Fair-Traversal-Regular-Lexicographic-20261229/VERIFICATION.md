@@ -1,0 +1,5 @@
+# Independent verification
+
+2026-12-29 UTC. Two independent analytic audits reconstructed quotient Eulerian cover, fixed-size matching laws, exact port uniformity, degree-one join. One checked 75,208 lifted cycles, 134 actual edges, 268 conditional marginal entries; another 14,850+7,301 arithmetic checks and 1,944+1,152+72,000 cycle outcomes. Root reran second checker exactly. Nine-page clean manuscript, every page inspected.
+
+[Gillibert Fair Traversal](https://lefttosolve.com/p/gillibert-fair-traversal); Kao v1.18 Nov29 Cartesian/Cayley/generalized Petersen prior, Kriesell and Ekstein–Teska ordinary Hamiltonicity, Edmonds, Vizing, Mader credited. Primary source and current version, rolling 90-day exact ID/title/authors and alternate-formulation searches, code/gist/research registries and canonical repository scope checks screened before publication. No matching new scope was identified; this is a bounded search, not a certificate of historical priority. No Lean formalization or external acceptance claimed.

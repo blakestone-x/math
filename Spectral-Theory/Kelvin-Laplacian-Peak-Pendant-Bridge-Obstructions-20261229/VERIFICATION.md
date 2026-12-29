@@ -1,0 +1,5 @@
+# Independent verification
+
+2026-12-29 UTC. Two independent cold analytic checks including simplified determinant multiplicity/Sylvester inertia argument. Author exact 986 unrooted trees and 27,474 labeled connected graphs. Referee A 770 unweighted and 200 weighted graphs, 2,810 pair checks. Referee B exact BigInt enumeration 27,475 connected labeled graphs of order 2–6. Root reran B checker (22,655 pendant, 2,415 sibling, 11,778 bridge checks). Five-page clean manuscript, visually inspected.
+
+[Osborne–Houck arXiv:2611.21567](https://arxiv.org/abs/2611.21567), prior arithmetic criterion and shallow tree classification; Coutinho–Guo–Schmeits credited. Primary source and current version, rolling 90-day exact ID/title/authors and alternate-formulation searches, code/gist/research registries and canonical repository scope checks screened before publication. No matching new scope was identified; this is a bounded search, not a certificate of historical priority. No Lean formalization or external acceptance claimed.

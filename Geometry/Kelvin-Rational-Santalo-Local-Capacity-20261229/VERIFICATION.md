@@ -1,0 +1,5 @@
+# Independent verification
+
+2026-12-29 UTC. Independent internal reviewers checked the exact uniform scalar expansion and cone profile, signed perturbation including dual nonattainment, truncation, and weighted cofactor/flux/coarea argument. Independent numerical quadrature at up to n=2048 and n=5000 was diagnostic, not certification. Root reproduced 490 exact rational radial energy integrals. Twelve-page compiled manuscript; all pages inspected.
+
+[Artstein–Avidan arXiv:2609.38041](https://arxiv.org/abs/2609.38041). Established finite sharp slab theorem, Bobkov, Ball, exponential functional Santaló and other dualities credited. Primary source and current version, rolling 90-day exact ID/title/authors and alternate-formulation searches, code/gist/research registries and canonical repository scope checks screened before publication. No matching new scope was identified; this is a bounded search, not a certificate of historical priority. No Lean formalization or external acceptance claimed.
