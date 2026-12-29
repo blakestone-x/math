@@ -1,0 +1,253 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\title{A Gaussian threshold for random linear colorings in Green's restricted-sumset problem}
+\author{Kelvin Mathematical Research}
+\date{December 29, 2026}
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Random binary linear colorings have recently been used to give a power-law upper bound in Green's Problem 25, on partitions with small unions of restricted self-sums. We identify their sharp Gaussian critical window using the classical central limit theorem for the logarithm of Stern's diatomic sequence. The key is an exact, rather than merely upper, count of admissible nonzero xor masks for each integer sum; their kernel-hit indicators are pairwise independent. The threshold is governed by the Stern Lyapunov exponent \(\alpha/\log 2\), with a window of width \(\sqrt d\) on \(d\)-bit integers. This yields counterexample partitions for every sufficiently large \(N\), using \(N^{\alpha/\log 2}\exp(O(\sqrt{\log N}))\) parts. An exact 256-word integer certificate proves \(\alpha/\log 2<0.5742\), improving the directly documented exponent \(23/40=0.575\). The threshold is for the uniformly random linear ensemble only; no lower bound for all deterministic colorings or resolution of Green's full problem is asserted.
+\end{abstract}
+
+\section{Statement and prior framework}
+For a set \(A\) of integers write
+\[
+ A\mathbin{\widehat+} A=\{x+y:x,y\in A,\ x\ne y\}.
+\]
+Green's Problem 25 \cite{green} asks for which functions \(k=k(N)\) every partition of \([N]=\{1,\ldots,N\}\) into \(k\) nonempty parts satisfies
+\[
+\left|\bigcup_{i=1}^k A_i\mathbin{\widehat+}A_i\right|\ge N/10.
+\]
+Classical results are due to Erdős, Sárközy and Sós \cite{ess}. Recently Kitamura's formal proof and the corresponding registry record established failure for \(k=\lceil N^{23/40}\rceil\) and all sufficiently large \(N\), using random binary linear maps, hyperbinary sum counts, fractional union bounds and symmetric concavity estimates on blocks of carry matrices \cite{kitamura,pr}. This construction is prior. We establish its ensemble-level critical law and a stronger asymptotic upper bound.
+
+Let \(Q=2^d\), \(U_d=\{0,\dots,Q-1\}\), and let \(\mathbf x\in\F^d\) be the ordinary binary vector of \(x\in U_d\). For an independent fair binary \(t\times d\) matrix \(H\), color \(x\) by \(H\mathbf x\), and define
+\[
+ B_d(H)=\{x+y:x,y\in U_d,\ x\ne y,\ H\mathbf x=H\mathbf y\}.
+\]
+The parameter \(t\) is a nonnegative integer, possibly dependent on \(d\). We do not condition on the rank of \(H\).
+
+Let \(S(0)=0,S(1)=1\) and \(S(2n)=S(n)\), \(S(2n+1)=S(n)+S(n+1)\) be Stern's diatomic sequence. We use the constants \(\alpha,\sigma>0\) of Bettin, Drappeau and Spiegelhofer's central limit theorem \cite[Theorem 1.1]{bds}: for \(L_j\) uniform on the integers in \([2^j,2^{j+1})\),
+\begin{equation}\label{eq:bds}
+ \frac{\log S(L_j)-\alpha j}{\sigma\sqrt j}
+ \ \xrightarrow{\ d\ }\ N(0,1).
+\end{equation}
+Their error is \(O(j^{-1/2})\) uniformly on each bounded interval of standardized arguments. All logarithms without a subscript are natural. The same source gives
+\(\E \log S(L_j)=\alpha j+O(1)\) and characterizes these constants via Minkowski measure and the shear matrices. In particular \(\alpha=\int_0^1\log(1+x)\,d\mu(x)\), where \(\mu\) is the Minkowski measure, and its Theorem 2.1(v) gives an integral for \(\sigma^2\). Their reported approximations are \(\alpha\approx0.396212\) and \(\sigma\approx0.148905\). These constants and the Stern normal law are not new results of this paper.
+
+\begin{theorem}\label{thm:phase}
+Let \(H_d\) be a random fair \(t_d\times d\) binary matrix and set
+\[
+ z_d=\frac{t_d\log2-\alpha d}{\sigma\sqrt d}.
+\]
+If \(z_d\to z\in\mathbb R\), then
+\[
+ \frac{|B_d(H_d)|}{2^{d+1}-1}\longrightarrow 1-\Phi(z)
+ \qquad \text{in }L^1\text{ and in probability}.
+\]
+Indeed, for \(z_d\) in any fixed bounded interval,
+\[
+ \E\left|\frac{|B_d(H_d)|}{2^{d+1}-1}-
+       \bigl(1-\Phi(z_d)\bigr)\right|=O(d^{-1/2}).
+\]
+For \(z_d\to+\infty\) the normalized count converges to zero, and for \(z_d\to-\infty\) it converges to one, both in \(L^1\).
+\end{theorem}
+
+\begin{corollary}\label{cor:upper}
+For each fixed \(z>\Phi^{-1}(39/40)\), all sufficiently large integers \(N\) admit a partition into at most
+\[
+ \exp\bigl(\alpha\log_2 N+z\sigma\sqrt{\log_2N}+O(1)\bigr)
+\]
+nonempty parts with restricted self-sum union smaller than \(N/10\).
+Moreover,
+\[
+ \frac{\alpha}{\log 2}<\frac{2871}{5000}=0.5742.
+\]
+Consequently failure of Green's inequality holds for partitions into exactly \(\lceil N^{2871/5000}\rceil\) nonempty parts for every sufficiently large \(N\).
+\end{corollary}
+For \(N=2^d\), the probability that the random linear coloring succeeds in making fewer than \(N/10\) sums tends to one if \(z_d\to z>\Phi^{-1}(19/20)\), and tends to zero if \(z<\Phi^{-1}(19/20)\). No conclusion at equality is required.
+
+\section{Exact xor families and pairwise independence}
+For \(0\le s\le 2Q-2\), put
+\[
+ h_d(s)=\#\left\{u\in\{0,1,2\}^d:
+           \sum_{j=0}^{d-1}u_j2^j=s\right\}.
+\]
+The relation between this hyperbinary count and possible xor masks is central in the prior construction \cite{kitamura}. Here we need an exact version.
+
+\begin{lemma}\label{lem:xor}
+The number of distinct nonzero masks \(c=\mathbf x+\mathbf y\in\F^d\) that can occur for \(x+y=s\) is
+\[
+ m_d(s)=h_d(s)-\mathbf1_{\{s\ {\rm even}\}}.
+\]
+\end{lemma}
+\begin{proof}
+An ordinary digitwise sum \(u_j=x_j+y_j\in\{0,1,2\}\) determines the xor mask by \(c_j=\mathbf1_{\{u_j=1\}}\). Conversely, for each \(u\) satisfying the hyperbinary constraint, choose the two summand bits as \(00\) where \(u_j=0\), \(11\) where \(u_j=2\), and either \(01\) or \(10\) where \(u_j=1\). This gives a pair with the required sum and mask.
+
+For fixed \(s,c\), all positions with \(c_j=1\) are forced to have \(u_j=1\); the remaining positions with \(u_j=2\) form precisely the binary expansion of
+\[
+ \frac{s-\sum_{j:c_j=1}2^j}{2}.
+\]
+This is uniquely determined whenever such a representation exists. Thus distinct hyperbinary words at fixed \(s\) give distinct masks. The zero mask is possible exactly when \(s\) is even, through the equal summands \(s/2\in U_d\), and is excluded in the restricted sum. This proves the formula.
+\end{proof}
+
+Fix a sum \(s\) and consider its \(m=m_d(s)\) nonzero masks. Each satisfies \(Hc=0\) with probability \(p=2^{-t}\). Two distinct nonzero binary vectors are linearly independent over \(\F\), so the corresponding kernel-hit indicators are pairwise independent. Let \(X_s\) denote their sum. Then
+\[
+ \E X_s=\lambda_s=mp,\qquad
+ \operatorname{Var}(X_s)=\lambda_s(1-p).
+\]
+The event \(s\in B_d(H)\) is precisely \(X_s>0\). Markov's inequality and Chebyshev's inequality give
+\begin{equation}\label{eq:hit}
+ \Prob(s\in B_d(H))\le\min(1,\lambda_s),\qquad
+ \Prob(s\notin B_d(H))\le\min(1,\lambda_s^{-1})
+ \quad(\lambda_s>0).
+\end{equation}
+If \(m=0\) the hit is impossible. These estimates are valid also for \(t=0\). We make no independence assumption across different sums.
+
+\section{The Stern distribution of hyperbinary counts}
+For \(s<Q\), no power \(2^d\) or higher can occur in a hyperbinary partition of \(s\). Thus \(h_d(s)\) equals the unrestricted hyperbinary count \(h(s)\). By separating according to the least digit,
+\[
+ h(0)=1,\qquad h(2n+1)=h(n),\qquad
+ h(2n)=h(n)+h(n-1)\quad(n\ge1).
+\]
+The Stern recursion gives \(h(s)=S(s+1)\) by induction. This is the classical interpretation of Stern's sequence \cite{stanley}. Complementing all hyperbinary digits by \(u_j\mapsto2-u_j\) also gives
+\[
+ h_d(s)=h_d(2Q-2-s).
+\]
+Consequently for \(s\) uniform in \(\{0,\ldots,2Q-2\}\), the distribution of \(h_d(s)\) is obtained by sampling each of \(S(1),\ldots,S(Q-1)\) twice and \(S(Q)\) once. This differs in total variation by at most \(1/Q\) from \(S(L)\) with \(L\) uniform on \([1,Q]\).
+
+For this latter uniform variable put \(J=d-\lfloor\log_2 L\rfloor\); then \(\Prob(J=j)=2^{-j}\) for \(1\le j\le d\), with the exceptional atom \(J=0\) of probability \(1/Q\). For a fixed \(j\ge1\), the conditional variable \(L\) lies uniformly in the dyadic layer of exponent \(d-j\). The standardized shell argument corresponding to threshold \(\alpha d+a\sigma\sqrt d\) is
+\[
+ a_j=\frac{a\sigma\sqrt d+\alpha j}{\sigma\sqrt{d-j}}.
+\]
+To obtain a quantitative estimate for bounded \(a\), ignore the exceptional atom and truncate to \(j\le\lceil\log_2 d\rceil\), costing \(O(d^{-1})\) in probability. For the remaining shells \(a_j\) is uniformly bounded and
+\[
+ |a_j-a|=O(j/\sqrt d).
+\]
+The error from \eqref{eq:bds} is \(O(d^{-1/2})\) uniformly there; the Gaussian distribution is Lipschitz and \(\E J\le 2\). Averaging over the geometric shell weights and accounting for reflection yields
+\begin{equation}\label{eq:cdf}
+ \frac{\#\{s:(\log h_d(s)-\alpha d)/(\sigma\sqrt d)\le a\}}
+      {2Q-1}
+   =\Phi(a)+O(d^{-1/2})
+\end{equation}
+uniformly for bounded \(a\). In particular there is weak convergence to the standard Gaussian.
+
+The same assertion holds replacing \(h_d\) by \(m_d\), when we set \(\log0=-\infty\). Indeed, for \(h_d\ge2\),
+\[
+ \log h_d-\log2\le\log m_d\le \log h_d.
+\]
+For \(h_d=1\), both logs are below any threshold of the form \(\alpha d+a\sigma\sqrt d\) for bounded \(a\) and large \(d\). The CDF sandwich with argument shifts \(O(d^{-1/2})\) proves the claim. Weak convergence also shows that the mass with \(m_d=0\) tends to zero, by first bounding the lower tail at a fixed negative standardized threshold and then sending that threshold to \(-\infty\).
+
+\section{Proof of the random-ensemble phase}
+For each sum define the deterministic indicator
+\[
+ I_s=\mathbf1_{\{m_d(s)>0,\ \log m_d(s)\ge t\log 2\}}.
+\]
+Equation~\eqref{eq:hit} gives, for \(m_d(s)>0\),
+\[
+ \Prob(\mathbf1_{\{s\in B_d(H)\}}\ne I_s)
+       \le \exp(-|\log m_d(s)-t\log2|).
+\]
+If \(m_d(s)=0\), both indications are zero.
+
+Suppose first that \(z_d\) stays bounded. Group the sums into bins \(j\le|\log m_d(s)-t\log2|<j+1\) for nonnegative integers \(j\), ignoring the zero-mask families. For \(j\le\lfloor\sigma\sqrt d\rfloor\), each bin is a union of at most two intervals of width one on the log scale whose standardized endpoints stay bounded. By \eqref{eq:cdf} for \(m_d\) and Gaussian Lipschitz continuity, the proportion in each bin is \(O(d^{-1/2})\). The same bound holds for intervals containing endpoints: they may be enlarged by one unit on the log scale to avoid any atom convention. The normalized expected number of misclassifications is therefore at most
+\[
+ O(d^{-1/2})\sum_{j\ge0}e^{-j}
+    + e^{-\lfloor\sigma\sqrt d\rfloor}
+   =O(d^{-1/2}).
+\]
+The deterministic fraction of \(I_s=1\) differs from \(1-\Phi(z_d)\) by \(O(d^{-1/2})\), again using \eqref{eq:cdf} and the same atom bound. The triangle inequality proves the asserted \(L^1\) estimate, and hence probability convergence.
+
+For \(z_d\to\pm\infty\), classify the sums in a middle window \(|\log m_d-t\log2|\le d^{1/4}\) and outside it. The middle fraction tends to zero by tightness of the standardized log distribution, because the standardized width tends to zero and the center escapes. The other hit/miss errors have bound \(e^{-d^{1/4}}\). The deterministic threshold fractions tend, respectively, to zero and one. This completes the proof of Theorem~\ref{thm:phase}, without a joint kernel-hit independence requirement.
+
+Conditioning on \(H_d\) having full row rank does not change the finite critical-window limit: a union bound over nonzero binary left-null vectors gives probability of deficiency at most \((2^{t_d}-1)2^{-d}=o(1)\), since the critical coefficient is strictly below one by the certificate below. The unconditioned ensemble is the statement proved.
+
+\section{All sufficiently large integers}
+For arbitrary \(N\), let \(d=\lceil\log_2 N\rceil\), \(Q=2^d\), and choose
+\[
+ t=\left\lceil\frac{\alpha d+z\sigma\sqrt d}{\log2}\right\rceil,
+ \qquad z>\Phi^{-1}(39/40).
+\]
+Then \(z_d\to z\). Since the limit fraction is less than \(1/40\), with probability tending to one,
+\[
+ |B_d(H)|<(2Q-1)/40<Q/20<N/10.
+\]
+Choose any such matrix. Restrict its coloring to \(\{0,\ldots,N-1\}\) and translate by one. Restriction cannot increase the number of realized sums; translation adds two to each possible sum and preserves cardinality. There are at most \(2^t\) nonempty colors. For sufficiently large \(N\) this number is at most \(N\), and splitting color classes to reach any larger prescribed number at most \(N\) cannot introduce new monochromatic pairs. As \(d=\log_2 N+O(1)\),
+\[
+ 2^t=\exp\bigl(\alpha\log_2 N+z\sigma\sqrt{\log_2N}+O(1)\bigr).
+\]
+Once the strict exponent comparison below is proved, the same refinement gives exactly \(\lceil N^{2871/5000}\rceil\) parts. On the dyadic subsequence \(N=Q\), no restriction is needed, and the failure criterion is a fraction less than \(Q/[10(2Q-1)]\to1/20\); Theorem~\ref{thm:phase} gives the two strict Gaussian regimes stated in the introduction.
+
+\section{An exact strict improvement certificate}
+The two shear maps already used in \cite{kitamura} and in the Stern analysis are
+\[
+ T_0(a,b)=(a,a+b),\qquad T_1(a,b)=(a+b,b).
+\]
+For a positive total nonnegative vector \(v=(a,b)\), let
+\[
+ F_L(v)=2^{-L}\sum_{w\in\{0,1\}^L}\log\|T_w v\|_1,
+\]
+where \(T_w\) is the ordered shear composition. This is a symmetric concave function of \(v\): each summand is the logarithm of a positive linear form, and interchanging the coordinates interchanges the two bit symbols in the word family. Hence
+\[
+ F_L(v)\le F_L\left(\frac{\|v\|_1}{2},
+                           \frac{\|v\|_1}{2}\right)
+            =\log\|v\|_1+F_L(1/2,1/2).
+\]
+Apply this inequality conditionally at each length-\(L\) block in independent fair shears, beginning at \((1,1)\). Each leftover single shear increases norm by at most a factor two. The Stern pair representation in \cite[Eq.~(2.1)]{bds} implies that the expected logarithm of the dyadic-shell Stern variable is no greater than the expected logarithm of the total norm. Divide by the number of bits and use its known mean \(\alpha d+O(1)\). This proves
+\[
+ \frac{\alpha}{\log2}
+ \le\frac{\log_2 P_L-2^L}{L2^L},
+ \qquad
+ P_L=\prod_{w\in\{0,1\}^L}\|T_w(1,1)\|_1.
+\]
+The block concavity mechanism is prior; we apply it to the logarithmic mean.
+
+For \(L=8\), exact integer computation gives
+\begin{equation}\label{eq:certificate}
+ P_8^{625}<2^{894976}.
+\end{equation}
+The following pseudocode uses only integers:
+\begin{verbatim}
+pairs = [(1,1)]
+repeat 8 times:
+    pairs = [(a+b,b), (a,a+b) for each (a,b) in pairs]
+P = product(a+b for (a,b) in pairs)
+assert P^625 < 2^894976
+\end{verbatim}
+Here the expansion means retaining both children of every pair. There are exactly 256 factors. An independent checker uses instead the Stern recursion: \(P_8=\prod_{n=256}^{511}S(2n+1)\). Both yield a 1432-bit \(P_8\), with \(P_8^{625}\) of bit length 894916 and the right-hand side of \eqref{eq:certificate} of bit length 894977. The strict comparison requires no floating arithmetic. Hence
+\[
+ \frac{\alpha}{\log2}
+ <\frac{894976/625-256}{2048}
+ =\frac{2871}{5000}<\frac{23}{40}.
+\]
+This proves the remaining claims of Corollary~\ref{cor:upper}.
+
+\section{Verification and scope}
+Two nonauthor audits independently reconstructed the xor bijection, pairwise-independent hit estimates, dyadic-shell mixing, quantitative convergence and all-\(N\) construction. The author's executable checker independently counted 87,380 ordered pairs, 9,840 hyperbinary strings and xor masks, 1,012 sum comparisons, 374 complete small random matrix enumerations and 168 factorial-moment comparisons. It also checked the 256-word integer certificate. Both nonauthor audits independently reproduced the certificate, one by the shear recursion and one by Stern's recurrence. These exact finite checks supplement, rather than replace, the analytical proof and the cited Stern theorem.
+
+The prior gate included the original Green statement, Kitamura's public formal proof, and the official Formal Conjectures PR 8876 \cite{pr}, merged December 10, 2026. That PR confirms that the December 8 Palomar entry is the same \(23/40\) upper exponent, not a different stronger exponent. The lower-bound method of Xie and Huang \cite{xh}, using the Kelley--Meka Roth bound, is distinct. A December 26 accepted formal submission for the full problem was challenged in a December 27 review as a finite enumeration criterion without asymptotic growth information \cite{review}; we do not interpret it as a solution of the threshold question. The comparison with prior art concerns the directly documented \(23/40\) bound. A bounded search covering September 30--December 29, 2026, including recent papers, equivalent terminology, repositories and proof registries, did not identify this Stern-based sharp random-linear phase. This is not a definitive priority claim.
+
+The result is an exact threshold for an \emph{ensemble}, not an extremal lower bound for every deterministic linear coloring. Atypical matrices or nonlinear colorings might give much better partitions. Determining the optimal unrestricted order of \(k(N)\) remains open here. We make no claim of a newly compiled Lean formalization or external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{green} B. Green, \emph{100 Open Problems}, Problem 25.
+\url{https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf}.
+\bibitem{ess} P. Erdős, A. Sárközy and V. T. Sós, On a conjecture of Roth and some related problems I, in \emph{Irregularities of Partitions}, Springer (1989), 47--59.
+\bibitem{kitamura} K. Kitamura, A Lean proof of an improved upper bound for Green's Open Problem 25, 2026. \url{https://github.com/KitaKen1/green-25-upper-bound}, pinned proof commit 3a54a688dfc4d7b9c8990bbaeb1a124c075454e4.
+\bibitem{pr} Formal Conjectures, pull request 8876, merged December 10, 2026. \url{https://github.com/google-deepmind/formal-conjectures/pull/8876}. Links Palomar record PALOMAR-2026-12-08-000067.
+\bibitem{bds} S. Bettin, S. Drappeau and L. Spiegelhofer, Statistical distribution of the Stern sequence, \emph{Comment. Math. Helv.}, arXiv:1704.05253v2. \href{https://doi.org/10.4171/CMH/460}{doi:10.4171/CMH/460}.
+\bibitem{stanley} R. P. Stanley, Refining the Stern diatomic sequence. \url{https://math.mit.edu/~rstan/papers/stern.pdf}.
+\bibitem{xh} J. Xie and D. Huang, A lower bound for monochromatic sums in Green's Problem 25 (conditional on the Kelley--Meka bound), Palomar record PALOMAR-2026-12-03-000005, December 3, 2026.
+\bibitem{review} Left to Solve, review of Green25.green\_25, issue 381708, December 27, 2026. \url{https://github.com/lefttosolve2/open-math-agents/issues/381708}.
+\end{thebibliography}
+\end{document}
+
