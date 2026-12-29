@@ -7,3 +7,5 @@ Strengthens the 2018 connected-domination-critical bound disproof: explicit mixe
 PDF SHA-256: `83666de10a61d0a9750e0ae10ba4edc076cf33e6cfe4426b8e2bea7e68784ba7`.
 
 Run `python mixed12_check.py`. Root independent replay exact output SHA-256 `fd333ac5208cfda2a988ae2bb89a3eb1ad91742fc5037089da8cfc13a025b959`. Not externally peer-reviewed. Substantial AI assistance disclosed.
+
+**Lean verification:** [actual fixed k=6 n=12 theorem with all parameters and every missing edge](lean/README.md), dual fresh pinned builds 116 declarations combined, no admissions. The general mixed-family spectrum remains prose.
