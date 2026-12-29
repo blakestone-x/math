@@ -7,3 +7,7 @@
 Kirat [2612.44423v1](https://arxiv.org/abs/2612.44423v1), Dec 28; exact definitions (1.7–1.11), Lemma 2.4, Eq 2.17 and fixed-first-symbol groups inspected. Classical Hausdorff measure definition credited.
 
 Status: independently internally audited; review branch only. Not externally peer reviewed; priority remains provisional.
+
+## Scope companion
+
+[Why shrinking the cutoff does not fix the averaged-diameter variant](AVERAGED-CUTOFF-SCOPE.md). The finite root collapses to 1 above dimension 1; this also explains the valid weaker interpretation of Proposition 1.2(a). Earlier correction remains unchanged.
