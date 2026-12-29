@@ -106,6 +106,9 @@
 **[Pisanu actual parity lattice + thin total unimodularity Lean core](Optimization/Pisanu-Symmetric-Totally-Equimodular-Polynomial-IP-20261228/Lean-Actual-Parity-Thin-TU/README.md)** · 45 names, 90 independent standard-or-fewer axiom reports. Literal integer determinant and Mathlib TU, exact parity branches, duplicate compression and explicit unbounded objective witness. Source structural classification and LP/complexity remain prose.
 
 
+**[Identical-noise empirical diffusion: higher-dimensional scaling obstruction](Probability/Krauth-Shmalo-High-Dimensional-Identical-Noise-NonTightness-20261229/README.md)** · For AC subGaussian targets d≥2, no nonzero tight continuous full error path under any scalar deterministic normalization. d=2 explicit unavoidable boundary increment probability from Gaussian/PPP conditional independence; d>2 nearest sample. Fixed positive-strip Gaussian limits remain valid. Not d2 endpoint marginal divergence; dual cold.
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 **Geometric entropy priority correction (28 December):** [He WRS-P004712-v1](https://worldresearchstate.com/research/papers/WRS-P004712/v/1/) already covers all labelled Euclidean varying-radius regimes, including near-diameter cube and torus. [Exact packet comparison](Probability/Vippathalla-Coon-Badiu-Random-Geometric-Graph-Entropy-All-Fixed-Radii-Exact-Universal-Region-20261226/Priority-Editorial-20261228.md) distinguishes remaining general-norm, dense structural and explicit one-dimensional refinements. All priority provisional.

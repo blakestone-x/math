@@ -68,6 +68,9 @@
 
 **[Pisanu actual parity lattice + thin total unimodularity Lean core](Optimization/Pisanu-Symmetric-Totally-Equimodular-Polynomial-IP-20261228/Lean-Actual-Parity-Thin-TU/README.md)** · 45 names, 90 independent standard-or-fewer axiom reports. Literal integer determinant and Mathlib TU, exact parity branches, duplicate compression and explicit unbounded objective witness. Source structural classification and LP/complexity remain prose.
 
+
+**[Identical-noise empirical diffusion: higher-dimensional scaling obstruction](Probability/Krauth-Shmalo-High-Dimensional-Identical-Noise-NonTightness-20261229/README.md)** · For AC subGaussian targets d≥2, no nonzero tight continuous full error path under any scalar deterministic normalization. d=2 explicit unavoidable boundary increment probability from Gaussian/PPP conditional independence; d>2 nearest sample. Fixed positive-strip Gaussian limits remain valid. Not d2 endpoint marginal divergence; dual cold.
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
