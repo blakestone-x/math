@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\DeclareMathOperator{\Var}{Var}\DeclareMathOperator{\Cov}{Cov}
+\title{Nonmonotonic two-sided fractional Brownian persistence at every fixed horizon greater than one}
+\author{Blake Stone\\Independent research, with substantial AI assistance}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every fixed $T>1$, the probability that a standard two-sided fractional Brownian motion stays below one on $[-T,T]$ is neither nondecreasing nor nonincreasing as a function of its Hurst parameter. This gives a negative answer in dimension one to the fixed-horizon monotonicity question of Aurzada and M\"uller. More precisely, as $H\uparrow1$ this probability equals
+$2\Phi(1/T)-1+2T^{-1}\phi(1/T)\log(T)(1-H)+o(1-H)$,
+where $\Phi,\phi$ are the standard normal distribution and density. The proof shows that the continuous-path persistence probability differs from the endpoint-only probability by $o(1-H)$, which is the key precision needed to determine the sign. The probability tends to zero as $H\downarrow0$, completing the nonmonotonicity argument. Higher dimensions and the fixed-domain small-barrier monotonicity question are not settled here.
+\end{abstract}
+
+\section{Statement}
+Let $(X_t^H)_{t\in\mathbb R}$ be standard two-sided fractional Brownian motion with continuous paths and covariance
+\[
+ \E X_t^H X_s^H=\frac12\bigl(|t|^{2H}+|s|^{2H}-|t-s|^{2H}\bigr),
+ \qquad 0<H<1.
+\]
+For fixed $T>1$ write
+\[
+ p(H,T)=\Prob\bigl(\sup_{|t|\le T}X_t^H\le1\bigr).
+\]
+Aurzada and M\"uller \cite[Eq.\ (5)]{AM} ask whether the corresponding persistence probability on the symmetric cube is monotone in the Hurst parameter, for fixed $T>1$.
+
+\begin{theorem}\label{main}
+For every fixed $T>1$, as $H\uparrow1$,
+\begin{equation}
+ p(H,T)=2\Phi(1/T)-1
+ +\frac{2}{T}\phi(1/T)\log(T)(1-H)+o(1-H).
+ \label{exp}
+\end{equation}
+Moreover $\lim_{H\downarrow0}p(H,T)=0$. Consequently the function $H\mapsto p(H,T)$ is neither nondecreasing nor nonincreasing on $(0,1)$.
+\end{theorem}
+The theorem concerns the two-sided, one-dimensional parameter domain and fixed positive barrier. It disproves universal monotonicity of the stated family. It does not assert the same conclusion separately in dimensions $d\ge2$.
+
+\section{Endpoint calculation}
+Put $\delta=1-H$, $b=1/T$, $b_H=T^{-H}=b e^{\delta\log T}$ and suppress $H$ from the notation $X_t^H$ below. Self-similarity gives
+\[
+ p(H,T)=\Prob(M_H\le b_H),\qquad M_H=\sup_{|t|\le1}X_t.
+\]
+Let
+\[
+ D=\frac{X_1-X_{-1}}2,\qquad S=\frac{X_1+X_{-1}}2.
+\]
+These are independent centered Gaussians, with
+\[
+ v_D=\E D^2=2^{2H-2}=2^{-2\delta},\qquad
+ v_S=\E S^2=1-2^{-2\delta}.
+\]
+The endpoint maximum is $M_H^{\rm e}=S+|D|$. Its density is bounded uniformly for $H\ge0.9$: the folded Gaussian $|D|$ has uniformly bounded density, and convolution with the distribution of $S$ does not increase its supremum norm.
+
+Write $d_H=\sqrt{v_D}$ and $F(x)=2\Phi(x)-1$ for all real $x$. Conditioning on $S$ yields the exact expression
+\[
+ \Prob(M_H^{\rm e}\le b_H)
+ =\E\left[F\left((b_H-S)/d_H\right){\bf1}_{\{S\le b_H\}}\right].
+\]
+The indicator may be removed at an exponentially small error in $\delta^{-1}$, since $v_S=O(\delta)$ and $b_H\ge b>0$. Let
+$\mu_H=b_H/d_H=b \exp(\delta(\log T+\log2))$.
+Taylor expansion of $F$ at $\mu_H$, using the bounded third derivative of $F$ and
+$\E|S/d_H|^3=O(\delta^{3/2})$, gives
+\begin{align*}
+ \Prob(M_H^{\rm e}\le b_H)
+ &=F(\mu_H)+\frac{v_S}{2v_D}F''(\mu_H)+O(\delta^{3/2})\\
+ &=F(b)+2b\phi(b)(\log T+\log2)\delta
+       -2b\phi(b)\log2\,\delta +o(\delta)\\
+ &=2\Phi(b)-1+2b\phi(b)\log T\,\delta+o(\delta).
+\end{align*}
+Here $v_S/v_D=e^{2\delta\log2}-1=2\delta\log2+O(\delta^2)$, and $F''(b)=-2b\phi(b)$. The $\log2$ contributions cancel.
+
+\section{Control of all interior crossings}
+We establish the crucial transfer at first-order precision:
+\begin{lemma}\label{transfer}
+For fixed $T>1$,
+\[
+ 0\le \Prob(M_H^{\rm e}\le b_H)-\Prob(M_H\le b_H)=o(1-H)
+ \qquad(H\uparrow1).
+\]
+\end{lemma}
+\begin{proof}
+Set $E_t=X_t-tD$ for $t\in[-1,1]$. This centered Gaussian residual vanishes identically at $H=1$, and
+\begin{equation}\label{var}
+ \sup_{|t|\le1}\E E_t^2\le C\delta.
+\end{equation}
+Indeed, substitute the covariance and differentiate its power terms with respect to $H$ on $[0.9,1]$; those derivatives are uniformly bounded for every distance in $[0,2]$, with $0\log0$ interpreted as zero.
+
+We need a sharper increment bound near each endpoint. For $u=1-t\in[0,2]$, direct covariance computation gives
+\begin{align}
+ \Var(E_{1-u}-E_1)
+ &=u^{2H}+u^2 2^{2H-2}\notag\\
+ &\quad-\frac u2\bigl(2^{2H}+u^{2H}-(2-u)^{2H}\bigr).
+ \label{difference}
+\end{align}
+For example, $\Cov(X_1-X_{1-u},D)$ equals one quarter of the expression in parentheses. The right side of \eqref{difference} is zero at $H=1$. If $0<u\le1$, the derivative with respect to $H$ of
+$2^{2H}-(2-u)^{2H}$ is $O(u)$ uniformly in $H\ge0.9$, by the mean value theorem applied on $[1,2]$ to $2r^{2H}\log r$. Differentiating the remaining terms of \eqref{difference}, then integrating from $H$ to one, yields
+\[
+ \Var(E_{1-u}-E_1)\le C\delta u^{2H}(1+|\log u|)
+ \qquad(0<u\le1).
+\]
+For $1\le u\le2$, the variance bound $O(\delta)$ follows from \eqref{var}. Reflection gives identical conclusions near the left endpoint. In particular, uniformly for $\delta^8/2\le u\le2$ and small $\delta$,
+\begin{equation}\label{ratio}
+ \Var((E_{1-u}-E_1)/u)\le C\delta\log(1/\delta).
+\end{equation}
+For the smaller distances this follows since $u^{-2\delta}$ remains bounded on the stated range.
+
+We shall also use the elementary uniform modulus estimate
+\begin{equation}\label{modulus}
+ \E\,\omega(X,h)+\E\,\omega(E,h)
+ \le C h^{0.9}\sqrt{\log(e/h)} \qquad (0<h\le1),
+\end{equation}
+where $\omega(f,h)=\sup_{s,t\in[-1,1],\,|s-t|\le h}|f(t)-f(s)|$.
+For completeness, let $\Delta_j$ be the largest absolute adjacent increment on the dyadic grid of mesh $2^{-j}$. Each increment has standard deviation at most $2^{-0.9j}$, so Gaussian tails and a union bound imply $\E\Delta_j\le C 2^{-0.9j}\sqrt{j+1}$. If $2^{-J-1}<h\le2^{-J}$, approximate both arguments by level-$J$ grid points and refine dyadically. Continuity gives $\omega(X,h)\le2\sum_{j\ge J}\Delta_j$, because the initial grid points differ by at most two intervals and each refinement uses at most one increment. Summing proves the desired estimate for $X$. For $E$, use $\omega(E,h)\le\omega(X,h)+h|D|$ and $\E|D|\le C$.
+
+Set $r=\delta^8$, $h=\delta^{24}$ and $a=b/4$. On a grid of mesh at most $h$ and $O(h^{-1})$ points, \eqref{ratio} and the Gaussian tail estimate give
+\begin{align*}
+ &\Prob\bigl(\exists\,t\text{ on grid},\,1-t\ge r/2:\
+ E_t-E_1>(a/2)(1-t)\bigr)\\
+ &\hspace{3em}\le C h^{-1}\exp\bigl(-c/(\delta\log(1/\delta))\bigr)
+ =o(\delta).
+\end{align*}
+By \eqref{modulus} and Markov's inequality,
+\[
+ \Prob(\omega(E,h)>\delta^9)
+ \le C\delta^{21.6-9}\sqrt{\log(e/h)}=o(\delta).
+\]
+Outside these events, any $t$ at distance $u=1-t\ge r$ from the right endpoint has a grid point within $h$, at distance at least $r/2$ from that endpoint. Therefore, for small $\delta$,
+\[
+ E_t-E_1\le (a/2)(u+h)+\delta^9\le a u.
+\]
+Thus, whenever $D\ge a$, outside the exceptional events,
+\[
+ X_t-X_1=-uD+E_t-E_1\le0\qquad(1-t\ge r).
+\]
+Reflecting proves the analogous left-endpoint assertion when $D\le-a$, at an additional probability cost $o(\delta)$.
+
+The remaining distances $r$ from either endpoint are handled directly:
+\[
+ \Prob(\omega(X,r)>\delta^2)
+ \le C\delta^{7.2-2}\sqrt{\log(e/r)}=o(\delta).
+\]
+Consequently on $|D|\ge a$, outside exceptional events of total probability $o(\delta)$, the entire maximum is bounded by the larger endpoint plus $\delta^2$, namely
+$M_H\le M_H^{\rm e}+\delta^2$.
+
+On $|D|<a$, use instead \eqref{var}: the Gaussian tail bound on the same polynomial-size grid gives
+\[
+ \Prob\bigl(\exists\,t\text{ on grid}:|E_t|>b/4\bigr)
+ \le C h^{-1}e^{-c/\delta}=o(\delta).
+\]
+Together with the modulus control already obtained, this implies $\sup_{|t|\le1}|E_t|\le b/2$, except with probability $o(\delta)$. In that case $M_H\le a+b/2=3b/4<b_H$, so persistence is automatic.
+
+Combining both cases, apart from probability $o(\delta)$ the endpoint-persistent but full-path-nonpersistent event requires
+\[
+ M_H^{\rm e}\in (b_H-\delta^2,b_H].
+\]
+The endpoint maximum has uniformly bounded density, as shown earlier; the latter interval has probability $O(\delta^2)$. This proves the lemma.
+\end{proof}
+By Lemma~\ref{transfer}, the exact endpoint expansion is also the expansion of $p(H,T)$, establishing \eqref{exp}.
+
+\section{The limit as the Hurst exponent tends to zero}
+Fix $k$ distinct nonzero points $t_1,\ldots,t_k$ in $[-1,1]$. As $H\downarrow0$, their Gaussian covariance matrix converges to a matrix with diagonal entries one and all off-diagonal entries $1/2$. Its law can be represented as
+$(Y_0+Y_1,\ldots,Y_0+Y_k)$, where $Y_0,\ldots,Y_k$ are independent $N(0,1/2)$ variables. Since $b_H\to1$ and the limiting Gaussian law has no mass on the relevant coordinate thresholds,
+\[
+ \limsup_{H\downarrow0}p(H,T)
+ \le \E\left[\Phi(\sqrt2(1-Y_0))^k\right].
+\]
+Letting $k\to\infty$ makes the right side zero by dominated convergence.
+
+As $T>1$, the coefficient of $1-H$ in \eqref{exp} is strictly positive. Thus some $H<1$ arbitrarily close to one have persistence probability strictly greater than its positive limit at one, ruling out nondecreasing monotonicity. The zero limit at zero and positive limit at one rule out nonincreasing monotonicity. This completes Theorem~\ref{main}.
+
+\section{Scope and prior work}
+The source \cite[Eq.\ (5)]{AM} distinguishes the fixed-barrier and fixed-domain small-barrier questions, and credits the one-sided fixed-horizon failure of monotonicity to Chen--Huang--Tang (2026, personal communication; not independently accessed here). Our result concerns the two-sided domain only. It uses classical self-similarity, Gaussian covariance, tail and modulus tools; their novelty is not claimed. The first-order cancellation for a fixed threshold on the unit interval does not settle the small-barrier monotonicity question, and dimensions $d\ge2$ require a separate argument. The proof was developed with substantial AI assistance and independently reconstructed internally; external peer review and priority remain unconfirmed.
+
+\begin{thebibliography}{9}
+\bibitem{AM} F. Aurzada and S. M\"uller, Persistence probabilities of a L\'evy fractional Brownian field with random Hurst exponent, arXiv:2612.24077v1 (December 15, 2026), Section 1, Eq.\ (5).
+\href{https://arxiv.org/abs/2612.24077v1}{arXiv:2612.24077v1}.
+\end{thebibliography}
+\end{document}
