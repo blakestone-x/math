@@ -1,0 +1,5 @@
+# Independent verification and prior-art gate
+
+Two quantitative cold audits returned PASS. Each independently checked the robust Khintchine input, weighted contraction polar slack, discrete two-sparse orthogonality, covariance ≤2 block-maximizing signs and dimension-free repair cost; both independently derived the simultaneous common-matrix row/column stability via sparse H−H' and sign-matrix operator bound. Author exact tests: 36,063 finite integer rectangular matrices and 141 equality cases. Cold audit 1 independently tested 36,864 exact group-balancing configurations. Root verifier is another exact small-size diagnostic; tests are not proofs of dimension-free assertions.
+
+Current source gate: classical sharp bound via Khintchine, Szarek; De–Diakonikolas–Servedio arXiv:1207.2229v2 Theorem 9 provides the robust linear scalar inequality. General matrix repair, not the classical inequality or scalar rigidity, is the scoped claim. No matching precise dimension-free mixed-norm theorem located; no priority guarantee, external peer review or formalization. Finite real matrices only.

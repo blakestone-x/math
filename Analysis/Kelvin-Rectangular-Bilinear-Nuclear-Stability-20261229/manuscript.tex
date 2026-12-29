@@ -1,0 +1,273 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\eps}{\varepsilon}
+\title{Dimension-free linear stability for the rectangular bilinear nuclear-norm inequality}
+\author{Kelvin Research}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a real rectangular matrix \(A\), the classical Khintchine inequality gives \(\|A\|_{\infty\to1}\ge \|A\|_*/\sqrt2\), where \(\|\cdot\|_*\) denotes nuclear norm. We prove a dimension-free global linear stability theorem: the difference between the two sides controls nuclear-norm distance to a direct sum of signed, positively scaled \(2\times2\) Hadamard blocks, with zero rows and columns allowed. More strongly, the same repaired matrix approximates the original simultaneously in the sum of Euclidean row norms and the sum of Euclidean column norms. Our proof lifts the robust Khintchine inequality of De, Diakonikolas and Servedio to matrices. A polar contraction forces sufficiently accurate two-sparse row directions to have exactly orthogonal supports, and a correlated random sign choice controls the remaining within-block imbalance without an ambient-dimension loss. This also yields the complete equality characterization. The statements and proof concern finite real matrices.
+\end{abstract}
+
+\section{The inequality and its quantitative refinement}
+
+For \(A\in\R^{m\times n}\), define
+\[
+ B(A)=\max_{\substack{x\in\{-1,1\}^m\\ y\in\{-1,1\}^n}}
+ x^{\mathsf T}Ay
+ =\max_{y\in\{-1,1\}^n}\|Ay\|_1,
+ \qquad N(A)=\|A\|_*.
+\]
+Thus \(B(A)\) is the real \(\ell_\infty\)-to-\(\ell_1\) operator norm, and \(N(A)\) is the sum of the singular values. Let
+\[
+ R(A)=\sum_{i=1}^m\|A_{i,\cdot}\|_2,\qquad
+ C(A)=\sum_{j=1}^n\|A_{\cdot,j}\|_2.
+\]
+Decomposing a matrix into its single-row or single-column matrices gives \(N(A)\le \min\{R(A),C(A)\}\).
+
+The sharp \(p=1\) Khintchine inequality \cite{Szarek}, applied to the rows and then averaged over the column signs, gives
+\begin{equation}\label{eq:classical}
+ B(A)\ge \frac{R(A)}{\sqrt2}\ge\frac{N(A)}{\sqrt2}.
+\end{equation}
+The same argument applies to columns. This inequality is classical, and is not the novelty of the present work.
+
+Let \(\mathcal H_{m,n}\) consist of those matrices which, after independent permutations and sign switches of rows and columns, are direct sums of blocks
+\[
+ a\begin{pmatrix}1&1\\1&-1\end{pmatrix},\qquad a>0,
+\]
+with pairwise disjoint two-row and two-column supports, and zero entries elsewhere. Unused rows or columns are permitted; the zero matrix belongs to this set. This is a finite union of closed cones, since one may allow nonnegative scales for every specified disjoint support and switching pattern. If either dimension is less than two, \(\mathcal H_{m,n}=\{0\}\).
+
+Put
+\[
+ \delta(A)=B(A)-N(A)/\sqrt2\ge0.
+\]
+
+\begin{theorem}[Dimension-free linear repair]\label{thm:main}
+There is an absolute constant \(K<\infty\) such that, for every finite real rectangular matrix \(A\), there exists \(H\in\mathcal H_{m,n}\) satisfying
+\begin{equation}\label{eq:mixed}
+ R(A-H)\le K\delta(A),\qquad
+ C(A-H)\le 9K\delta(A).
+\end{equation}
+In particular,
+\[
+ R(A-H)+C(A-H)\le10K\delta(A),\qquad
+ \dist_*(A,\mathcal H_{m,n})\le K\delta(A).
+\]
+Equality \(B(A)=N(A)/\sqrt2\) holds if and only if \(A\in\mathcal H_{m,n}\). The factor \(1/\sqrt2\) is attained by any nonzero Hadamard block when \(m,n\ge2\).
+\end{theorem}
+
+The main result is a stronger stability statement than one in nuclear norm alone, and the constant does not depend on either dimension. No dimension-free reverse bound in terms of these distances is asserted.
+
+\section{A one-sided row repair}
+
+We recall the following robust form of Khintchine's inequality, proved by De, Diakonikolas and Servedio \cite[Theorem 9]{DDS}. Let
+\[
+ \mathcal T_n=\{(\sigma e_i+\tau e_j)/\sqrt2:
+ i\ne j,\ \sigma,\tau\in\{-1,1\}\}.
+\]
+For \(n\ge2\), there is an absolute \(c>0\) such that every unit vector \(u\in\R^n\) satisfies
+\begin{equation}\label{eq:DDS}
+ \E_y|\langle u,y\rangle|
+ \ge\frac1{\sqrt2}+c\min_{v\in\mathcal T_n}\|u-v\|_2,
+ \qquad y\text{ uniform on }\{-1,1\}^n.
+\end{equation}
+The linear dependence on the Euclidean distance is essential for the repair bound below. We use \eqref{eq:DDS} as an established input, and do not claim a new proof of it.
+
+Assume first that \(m,n\ge2\). Write \(a_i\) for the \(i\)-th row of \(A\), \(w_i=\|a_i\|_2\), and \(S=\sum_iw_i=R(A)\). For each nonzero row choose a nearest direction \(u_i\in\mathcal T_n\) to \(a_i/w_i\), and approximate that row by \(r_i=w_i u_i\). Leave zero rows zero. Denote the resulting matrix by \(F\), and the sum of the row errors by
+\[
+ D=R(A-F)=\sum_i\|a_i-r_i\|_2.
+\]
+Summing \eqref{eq:DDS} gives
+\[
+ B(A)\ge \E\|Ay\|_1\ge S/\sqrt2+cD.
+\]
+Together with \(N(A)\le S\), this implies
+\begin{equation}\label{eq:rowdeficits}
+ D\le\delta(A)/c,\qquad
+ S-N(A)\le\sqrt2\,\delta(A).
+\end{equation}
+
+\subsection{A polar contraction separates the row directions}
+
+By nuclear norm duality, choose a real \(m\times n\) matrix \(U\) with
+\(\|U\|_{\op}\le1\) and \(\langle U,F\rangle=N(F)\); for example, use the partial-isometry polar factor given by a singular value decomposition. Here the pairing is the entrywise Euclidean pairing. The rows \(U_i\) have norm at most one. Define the weighted slack
+\[
+ G=S-N(F)=\sum_{i:w_i>0}w_i(1-\langle U_i,u_i\rangle).
+\]
+All summands are nonnegative. Since \(N(A-F)\le R(A-F)=D\), we have
+\begin{equation}\label{eq:polarslack}
+ G\le \sqrt2\,\delta(A)+D.
+\end{equation}
+
+Fix \(\theta=1/64\). Call a nonzero row good if \(\langle U_i,u_i\rangle\ge1-\theta\), and bad otherwise. If \(W\) is the total weight of the bad rows, \eqref{eq:polarslack} gives
+\begin{equation}\label{eq:badweight}
+ W\le G/\theta\le(\sqrt2\,\delta(A)+D)/\theta.
+\end{equation}
+For every good row,
+\[
+ \|U_i\|_2\ge1-\theta,\qquad
+ \|U_i-u_i\|_2\le\sqrt{2\theta}.
+\]
+The second bound follows by expanding the squared difference and using \(\|U_i\|_2\le1\).
+
+For distinct good rows \(i,j\), the matrix \(I_m-UU^{\mathsf T}\) is positive semidefinite. Its \(2\times2\) principal minor on \(i,j\) gives
+\[
+ |\langle U_i,U_j\rangle|
+ \le\sqrt{(1-\|U_i\|_2^2)(1-\|U_j\|_2^2)}
+ \le2\theta.
+\]
+Consequently
+\[
+ |\langle u_i,u_j\rangle|
+ \le 2\sqrt{2\theta}+2\theta<\tfrac12.
+\]
+The possible inner products of vectors in \(\mathcal T_n\) are \(0,\pm\tfrac12,\pm1\). Thus the good directions are \emph{exactly} mutually orthogonal. In particular, their two-coordinate supports are either disjoint or identical, since one common coordinate would give inner product of magnitude \(1/2\). On an identical support there are at most two such directions.
+
+Delete the bad rows of \(F\), retaining zeros in their places, and write \(F_{\mathrm g}\) for the result. Its nonzero rows now split into groups supported on disjoint column pairs, with one or two rows in each group. If there is one row, its two entries have common magnitude \(a=w/\sqrt2>0\). If there are two, their common within-row magnitudes are \(a,b>0\) and their relative sign patterns are opposite, by orthogonality.
+
+A singleton group contributes exactly \(2a\) to the maximum \(B(F_{\mathrm g})\). A paired group contributes \(2\max(a,b)\): the two possible relative signs activate one row and cancel the other, and one chooses the larger. Since groups use disjoint columns, all these maxima occur simultaneously. Thus
+\begin{equation}\label{eq:imbalance}
+ B(F_{\mathrm g})=(S-W)/\sqrt2+J,\qquad
+ J=\sum_{\text{singleton groups}}a+
+   \sum_{\text{paired groups}}|a-b|.
+\end{equation}
+
+\subsection{Correlated random signs preserve the maxima}
+
+An arbitrary perturbation cannot be controlled in the \(\infty\)-to-\(1\) norm by a dimension-free multiple of the sum of its row Euclidean norms. We instead choose a specific randomized maximizing sign vector for \(F_{\mathrm g}\).
+
+For each disjoint column pair fix a relative sign realizing that group's maximum, and multiply both signs by a common independent fair sign. Give each unused column an independent fair sign. The resulting random vector \(y\) has mean zero, and every realization achieves
+\(\|F_{\mathrm g}y\|_1=B(F_{\mathrm g})\).
+Its covariance is block diagonal with unused coordinate blocks \((1)\) and pair blocks
+\(\begin{pmatrix}1&\pm1\\\pm1&1\end{pmatrix}\),
+whose operator norms are at most two. In particular, for any row vector \(z\),
+\begin{equation}\label{eq:covariance}
+ \E|\langle z,y\rangle|
+ \le\sqrt{\E|\langle z,y\rangle|^2}
+ \le\sqrt2\,\|z\|_2.
+\end{equation}
+The contributions of bad original rows to \(\|Ay\|_1\) are nonnegative, so discarding them and applying the triangle inequality and \eqref{eq:covariance} row by row gives
+\[
+ B(A)\ge \E\|Ay\|_1
+ \ge B(F_{\mathrm g})-\sqrt2D.
+\]
+Substitute \eqref{eq:imbalance} and use \(S\ge N(A)\). We obtain
+\begin{equation}\label{eq:J}
+ J\le\delta(A)+W/\sqrt2+\sqrt2D.
+\end{equation}
+This covariance argument avoids the ambient-dimension loss of a direct comparison between the sign maxima.
+
+\subsection{Explicit repair and its cost}
+
+Delete every singleton group. In each paired group lower the larger magnitude to the smaller, leaving the row signs unchanged. This gives a matrix \(H_{\rm r}\in\mathcal H_{m,n}\): the two orthogonal rows of each surviving pair have equal magnitude, so they form a switched and permuted Hadamard block. The total row-norm cost of this last operation is at most \(\sqrt2J\): deleting a singleton costs \(\sqrt2a\), and reducing one row in a pair costs \(\sqrt2|a-b|\). Including the initial row approximation and deletion of bad rows,
+\begin{align*}
+ R(A-H_{\rm r})
+ &\le D+W+\sqrt2J\\
+ &\le3D+2W+\sqrt2\,\delta(A)\\
+ &\le \left[\frac{3}{c}
+ +\frac{2(\sqrt2+1/c)}{\theta}+\sqrt2\right]\delta(A),
+\end{align*}
+by \eqref{eq:rowdeficits}, \eqref{eq:badweight}, and \eqref{eq:J}. This proves a row-norm bound with an absolute constant, independently of the shape or size of \(A\).
+
+\section{A common repair for both mixed norms}
+
+The proof so far gives stronger control in one mixed norm than required for the nuclear estimate. Applying it to \(A^{\mathsf T}\) separately gives a column-norm approximation, but we require a \emph{single} matrix realizing both bounds.
+
+Let \(K\) be the constant in the last display, enlarged if necessary for the one-dimensional cases addressed below. Apply the row argument to \(A\) and to \(A^{\mathsf T}\), and transpose the latter repair back. Because the sign norm and nuclear norm are invariant under transposition, and the Hadamard block class is also invariant, we obtain \(H_{\rm r},H_{\rm c}\in\mathcal H_{m,n}\) with
+\[
+ R(A-H_{\rm r})\le K\delta(A),\qquad
+ C(A-H_{\rm c})\le K\delta(A).
+\]
+The nuclear norm is bounded by either mixed norm, so
+\[
+ N(H_{\rm r}-H_{\rm c})\le2K\delta(A).
+\]
+
+Put \(L=H_{\rm r}-H_{\rm c}\). Every row and every column of \(L\) has at most four nonzero entries, since each Hadamard repair has at most two. Let \(T=\operatorname{sgn}(L)\) entrywise, with zero sign for zero entries. Its maximum absolute row sum and column sum are both at most four, and therefore \(\|T\|_{\op}\le4\). For example this follows from the standard bound
+\(\|T\|_{\op}\le\sqrt{\|T\|_{1\to1}\|T\|_{\infty\to\infty}}\).
+Nuclear duality now yields
+\[
+ \sum_{ij}|L_{ij}|=\langle T,L\rangle
+ \le4N(L)\le8K\delta(A).
+\]
+The entrywise absolute sum dominates each mixed norm. Hence the same matrix \(H=H_{\rm r}\) satisfies
+\[
+ R(A-H)\le K\delta(A),\qquad
+ C(A-H)\le C(A-H_{\rm c})+C(L)\le9K\delta(A).
+\]
+This proves \eqref{eq:mixed}.
+
+If \(m=1\) or \(n=1\), then \(B(A)\) is the entrywise absolute sum and \(N(A)\) is the Euclidean norm of the sole column or row. Therefore
+\(\delta(A)\ge(1-1/\sqrt2)B(A)\).
+Both mixed norms are at most \(B(A)\), and \(H=0\) suffices on increasing \(K\) by at most another absolute amount. The empty matrix, if admitted, is trivial. Thus the mixed-norm inequalities hold for every finite real rectangular matrix.
+
+For the equality statement, \(\delta(A)=0\) forces \(A=H\) by the repair estimate. Conversely, in one Hadamard block of amplitude \(a>0\) the sign norm equals \(2a\) and the two singular values equal \(\sqrt2a\). Both norms add over disjoint blocks, and are invariant under switches and permutations. This proves equality throughout \(\mathcal H_{m,n}\) and completes the proof of Theorem \ref{thm:main}.
+
+\section{Scope, sharpness, and limitations}
+
+The class \(\mathcal H_{m,n}\) is closed and invariant under positive scaling. For any matrix outside this class, \(\delta(A)>0\), and scaling \(A\) toward zero multiplies both the deficit and its positive distance to the class by the same factor. Thus no uniform global upper bound by a higher power \(\delta(A)^p\), \(p>1\), can hold near zero.
+
+There is no dimension-independent reverse comparison of the deficit with these distances. For the all-ones \(n\times n\) matrix \(J_n\), one has \(B(J_n)=n^2\), \(N(J_n)=n\), and \(R(J_n)+C(J_n)=2n^{3/2}\). The zero matrix is an admissible repair, so even an upper bound of the deficit by an absolute constant times the mixed-norm distance would contradict these orders.
+
+The present result is a finite-dimensional, real-matrix theorem. No complex or infinite-dimensional extension is asserted here. The equality patterns resemble the classical real Littlewood \(4/3\) extremizers, but that inequality concerns an entrywise \(\ell^{4/3}\) norm rather than the nuclear norm. We claim neither its lower bound nor its extremizers as new. The contribution here is the dimension-free quantitative repair in nuclear and simultaneous mixed norms, obtained by lifting the established robust vector inequality \eqref{eq:DDS} through the polar and covariance arguments. The numerical value of the optimal repair constant is not determined.
+
+\appendix
+\section{Supplementary exact equality checks}
+
+Although the analytic proof does not depend on enumeration, an exact finite census provides a useful diagnostic. For matrices of at most three rows and three columns with integer entries, pad \(AA^{\mathsf T}\) with zero rows and columns to a \(3\times3\) positive semidefinite matrix \(G\). Write
+\[
+ T=\tr G,\quad E_2=\sum_{\substack{I\subseteq\{1,2,3\}\\|I|=2}}\det G_{I,I},
+ \quad E_3=\det G.
+\]
+If \(p_1,p_2,p_3\ge0\) are the singular values of \(A\), padded with zeros, and \(s=p_1+p_2+p_3\), then
+\[
+ \frac{(s^2-T)^2}{4}=E_2+2\sqrt{E_3}\,s.
+\]
+For \(s\ge\sqrt T\) this equation has a unique root when \(T>0\): subtract the right side from the left, observe the value at the left endpoint is nonpositive, the second derivative is \(3s^2-T>0\), and the function tends to infinity. If the value at the endpoint is zero then \(E_2=E_3=0\) and the derivative there is zero, so uniqueness still holds. For \(T=0\) the matrix is zero.
+
+Compute \(B=B(A)\) by exhausting the column signs. Therefore equality \(N(A)=\sqrt2B\) can be tested with integer arithmetic alone by
+\[
+ U=2B^2-T\ge0,\quad V=U^2-4E_2\ge0,\quad V^2=128B^2E_3.
+\]
+The sign restrictions eliminate spurious squaring roots. Independently inspect whether the support components are disjoint two-row/two-column blocks with equal absolute entries and orthogonal rows, or whether the matrix is zero. The author census gave the following counts:
+\begin{center}
+\begin{tabular}{c|c|r|r}
+shape & entry alphabet & matrices & equalities\\ \hline
+\(1\times1\)&\(\{-2,-1,0,1,2\}\)&5&1\\
+\(1\times3\)&\(\{-2,-1,0,1,2\}\)&125&1\\
+\(2\times2\)&\(\{-2,-1,0,1,2\}\)&625&17\\
+\(2\times3\)&\(\{-2,-1,0,1,2\}\)&15,625&49\\
+\(3\times3\)&\(\{-1,0,1\}\)&19,683&73\\ \hline
+total&&36,063&141
+\end{tabular}
+\end{center}
+The arithmetic equality test and structural criterion agreed in every case. These checks test only equality; the dimension-free estimate is established by the analytic argument above. Independently, a referee enumerated the signed two-sparse directions in four coordinates (24 possibilities), retained all 576 ordered orthogonal triples, assigned each row an integer amplitude from one through four, and exhausted the 16 column sign vectors in all 36,864 resulting cases. Formula \eqref{eq:imbalance} held exactly in every case. A separate independent algebraic reconstruction also checked the integer singular-value test above.
+
+\begin{thebibliography}{9}
+\bibitem{DDS}
+A.~De, I.~Diakonikolas, and R.~A.~Servedio,
+A robust Khintchine inequality, and algorithms for computing optimal constants in Fourier analysis and high-dimensional geometry,
+\emph{SIAM J. Discrete Math.} \textbf{30} (2016), 1058--1094.
+\href{https://doi.org/10.1137/130919143}{doi:10.1137/130919143}.
+\href{https://arxiv.org/abs/1207.2229v2}{arXiv:1207.2229v2} (Theorem 9 in the preprint).
+
+\bibitem{Szarek}
+S.~J.~Szarek,
+On the best constants in the Khinchin inequality,
+\emph{Studia Math.} \textbf{58} (1976), 197--208.
+\href{https://doi.org/10.4064/sm-58-2-197-208}{doi:10.4064/sm-58-2-197-208}.
+\end{thebibliography}
+\end{document}
+
