@@ -1,0 +1,217 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathcal N}
+\newcommand{\op}{\mathrm{op}}
+\title{Logarithmic target dimension for near-square-root-distortion snowflakes of doubling Hilbert subsets}
+\author{Kelvin Mathematical Research}
+\date{December 29, 2026}
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that for each $K\ge2$, $0<\varepsilon<1/2$ and $0<\theta<1$, the $(1-\varepsilon)$-snowflake of any $K$-doubling subset of a Hilbert space embeds into Euclidean dimension $O(\log K/\theta)$ with distortion $K^{O(1)}\varepsilon^{-1/2-\theta}$. This removes the additive $K^7$ dimension term in a theorem of Ryoo while retaining the same exponent of $\varepsilon$ and polynomial dependence on $K$. Our modification of Ryoo's smooth multiscale iteration uses logarithmic-rank local cutoffs obtained by Gaussian chaining on coarse projected nets. A polynomially thin ambient neighborhood suffices to control their derivatives, and a one-scale fallback handles the upper bound for pairs whose segments leave that neighborhood. The result is restricted to Hilbert subsets and does not establish the sharp Naor--Ren conjecture.
+\end{abstract}
+
+\section{Introduction}
+Call a metric space $K$-doubling if each ball of radius $r$ can be covered by at most $K$ balls of radius $r/2$. An embedding has distortion at most $D$ if its distances, after one common rescaling, lie between the original distances and $D$ times them.
+Assouad's theorem embeds snowflakes of doubling metric spaces into Euclidean spaces \cite{Assouad}. Naor and Neiman \cite[Theorem 1.2]{NN} showed that dimension $O(\log K/\theta)$ independent of the snowflake parameter is possible, with distortion $O((\log K/\varepsilon)^{1+\theta})$ for $0<\varepsilon<1/2$ and $0<\theta<1$. For doubling subsets of Hilbert space, Ryoo \cite[Theorem 4]{Ryoo} improves the distortion to $O(K^{18}\varepsilon^{-1/2-\theta})$ using dimension $K^7+O(\log K/\theta)$, as stated in the abstract and theorem. (The subsequent display gives a different power of $K$; we use the abstract statement for comparison.) Near-isometric dimension reduction for snowflakes of Euclidean subsets, with dimension depending on the snowflake parameter, was established by Gottlieb--Krauthgamer and by Bartal--Recht--Schulman \cite{GK,BRS}.
+
+\begin{theorem}\label{main}
+There exist universal constants $C,c>0$ such that, for each $K\ge2$, every $K$-doubling subset $X$ of a real Hilbert space and every $0<\varepsilon<1/2$, $0<\theta<1$, there is a map $f:X\to\R^d$ with
+\[
+d\le \left\lceil C\frac{\log K}{\theta}\right\rceil
+\]
+and distortion at most $C K^c\varepsilon^{-1/2-\theta}$ for the metric $\|x-y\|^{1-\varepsilon}$.
+\end{theorem}
+
+The new ingredient is a fixed-scale cutoff whose gradient belongs to one input subspace of dimension $O(\log K)$ rather than the span of an entire coarse net. Its construction uses ordinary finite-dimensional Gaussian concentration and a chaining argument, together with Ryoo's idea of adding locally orthogonal perturbations. The thin neighborhood on which the cutoff is smooth is sufficient for that iteration, but calls for a different upper-distance estimate.
+
+\section{A logarithmic-rank local cutoff}
+It suffices initially to work on a nonempty finite subset of $X$ in its finite-dimensional affine span, identified with a Euclidean space. Such subsets retain the packing bound
+\begin{equation}\label{pack}
+\#\{r\text{-separated points in a ball of radius }R\}
+ \le (C R/r)^{C\log K},\qquad R\ge r>0,
+\end{equation}
+where the ball may be centered in the original space. Indeed, repeatedly halve the covering radii until the balls have diameter strictly less than $r$. One may enlarge radii by a universal factor if the center lies outside the original space. We use this bound on finite subsets without asserting that they have exactly the same doubling constant as $X$.
+
+In what follows, $\N_\rho(X)=\{z:\operatorname{dist}(z,X)<\rho\}$; all norms of first derivatives are Frobenius norms, and second derivatives use their bilinear operator norm, unless explicitly stated otherwise.
+
+\begin{lemma}\label{cutoff}
+There are universal $a>0$, $C_0,C_1>0$ such that, for each $K\ge2$ and each finite $X\subset\R^n$ satisfying \eqref{pack}, one can choose $0<\delta\le 1/100$ with $\delta^{-1}\le K^{C_0}$ and $h\le \lceil C_1\log K\rceil$ as follows. For each $x_0\in X$ there exists a $C^2$ function $\eta_{x_0}:\N_\delta(X)\to[0,1]$ satisfying
+\begin{enumerate}
+\item it is supported in $\overline B_{3/4}(x_0)$;
+\item on $X$, it equals one for $\|x-x_0\|\le a$ and zero for $\|x-x_0\|\ge1/2$;
+\item its first and second derivatives are bounded by $K^{C_0}$, and its gradient always belongs to a fixed subspace $V_{x_0}\subset\R^n$ of dimension at most $h$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $Y=X\cap B_8(x_0)$. Choose a maximal $1/64$-separated subset of $Y$ containing $x_0$, and let $P$ be the orthogonal projection onto the span of its differences from $x_0$. Its rank $m$ is at most $K^{C}$ by \eqref{pack}. For every $y\in Y$,
+\[
+\|(I-P)(y-x_0)\|\le 1/64.
+\]
+Let $G:\mathrm{range}(P)\to\R^h$ be a Gaussian matrix with independent entries of variance $1/h$, where $h=\lceil C\log K\rceil$. We claim that it can be chosen so that, for fixed sufficiently small universal $a>0$,
+\begin{align}
+\|GP(y-x_0)\|&>1/5&&(\|y-x_0\|\ge1/2,\ y\in Y),\label{far}\\
+\|GP(y-x_0)\|&<1/10&&(\|y-x_0\|\le a,\ y\in Y),\label{near}\\
+\|G\|_{\op}&\le 2\sqrt m.\label{op}
+\end{align}
+If $m=0$, the first assertion is vacuous and the zero map works. For $m>0$, choose maximal $2^{-j}$-separated nets $Y_j$ of $Y$ with $x_0\in Y_j$, $j\ge0$. By \eqref{pack}, their sizes are at most $K^{C+j C}$. The normalized Gaussian norm of each fixed nonzero vector is distributed as the square root of $\chi_h^2/h$. In particular, for a sufficiently large universal $L$, the probability that
+\[
+\|GP(u-v)\|>L\sqrt{j+1}\|u-v\|
+\]
+for a given pair $u\in Y_j,v\in Y_{j+1}$ is at most $\exp(-cL^2 h(j+1))$. This event is empty if $P(u-v)=0$. A union bound across pairs (in fact only those at distance at most $3\,2^{-j}$ are needed) and across $j\ge j_0$ makes the cumulative failure probability less than $1/4$, with universal $L$ and sufficiently large constant in $h$.
+
+Fix a universal integer $j_0$ so large that
+\[
+3L\sum_{j\ge j_0}\sqrt{j+1}\,2^{-j}<1/64.
+\]
+For every $y\in Y$, let $y_j\in Y_j$ be a nearest net point, choosing $y_j=y$ when possible. Since $Y$ is finite, these approximants eventually equal $y$. The telescoping estimate on the event just constructed yields
+\[
+\|GP(y-y_{j_0})\|<1/64.
+\]
+The standard Gaussian lower and upper concentration inequality, applied to the fixed-level vectors $P(z-x_0)$ for $z\in Y_{j_0}$, gives simultaneously
+\[
+\tfrac12\|P(z-x_0)\|\le \|GP(z-x_0)\|
+ \le \tfrac32\|P(z-x_0)\|
+\]
+with failure probability less than $1/4$, by enlarging the universal constant in $h$. Zero vectors satisfy this deterministically. If $\|y-x_0\|\ge1/2$, its base approximant gives the lower bound
+\[
+\tfrac12(1/2-2^{-j_0}-1/64)-1/64>1/5
+\]
+after increasing $j_0$ if necessary. For $\|y-x_0\|\le a$, the upper bound is $\frac32(a+2^{-j_0})+1/64<1/10$ for fixed small $a$. Finally, $\mathbb E\|G\|_F^2=m$, so Markov's inequality proves \eqref{op} with failure probability at most $1/4$. The three requirements have a common realization. This proves \eqref{far}--\eqref{op}.
+
+Take a universal smooth radial function $\chi:\R^h\to[0,1]$ equal to one on the ball of radius $1/8$, zero outside radius $1/6$, with first derivative norm and second derivative operator norm bounded by universal constants. Such bounds follow by taking a fixed smooth radial profile, constant near the origin. Choose $\delta$ polynomially small in $K$, independently of $x_0$, so that $\delta\|GP\|_{\op}<1/100$ using \eqref{op}. On $\N_\delta(X)\cap B_4(x_0)$ set
+\[
+\eta_{x_0}(z)=\chi(GP(z-x_0)),
+\]
+and set it to zero on the rest of $\N_\delta(X)$. If $3/4\le\|z-x_0\|<4$, take $y\in X$ with $\|z-y\|<\delta$; then $y\in Y$ and $\|y-x_0\|>1/2$, so
+\[
+\|GP(z-x_0)\|>1/5-1/100>1/6.
+\]
+Thus the cutoff vanishes in a collar of the artificial boundary and is smooth throughout the tube. The derivative bounds follow from \eqref{op}; its gradients lie in $\mathrm{range}(PG^\top)$ of dimension at most $h$. The required values on $X$ follow from \eqref{near} and \eqref{far}.
+\end{proof}
+
+\section{The perturbation step}
+Fix $\delta,h,a$ from Lemma \ref{cutoff}. Let $B=K^{C_2}$ with a sufficiently large universal exponent, in particular $B\ge\delta^{-1}$. Constants below can be absorbed in this choice since $K\ge2$.
+
+\begin{lemma}\label{perturb}
+Let $A\ge8$ with $\delta A\ge2$, $M\ge B$, and $0<e_0<c_*$ for an absolute constant $c_*>0$. Suppose $\psi:\N_{\delta A}(X)\to\R^d$ is $C^2$ and satisfies
+\[
+\|D\psi\|_F\le M,\qquad \|D^2\psi\|_{\op}\le1.
+\]
+If
+\begin{equation}\label{dim}
+d\ge h+2+
+ C\log K\,\frac{\log(C A M/e_0)}{\log(1/(C e_0))}
+\end{equation}
+for sufficiently large universal $C$ and sufficiently small $c_*$, then there exists a $C^2$ map $\phi:\N_\delta(X)\to\R^d$ with
+\[
+\|\phi\|,\ \|D\phi\|_F,\ \|D^2\phi\|_{\op},\
+ |\langle D\psi,D\phi\rangle_F|\ \le B
+\]
+pointwise on its domain, and
+\[
+\|(\psi+\phi)(p)-(\psi+\phi)(q)\|\ge e_0
+ \qquad(p,q\in X,\ 1\le\|p-q\|\le A).
+\]
+\end{lemma}
+\begin{proof}
+Choose a maximal $a/2$-net $N$ in $X$. For each $z\in N$ use the cutoff $\eta_z$ and gradient subspace $V_z$ of Lemma \ref{cutoff}. Independently choose unit vectors $v_z$ uniformly from the sphere in
+\[
+(D\psi(z)V_z)^\perp\subset\R^d,
+\]
+whose dimension is at least $d-h$. Define $\phi=\sum_{z\in N}\eta_z v_z$. Only $K^C$ summands can be nonzero or have nonzero derivatives at a given point, by support and \eqref{pack}. Hence its amplitude and derivative bounds are deterministic. For the inner product bound, each term is
+\[
+v_z\cdot D\psi(x)\nabla\eta_z(x)
+=v_z\cdot (D\psi(x)-D\psi(z))\nabla\eta_z(x).
+\]
+Whenever a term is nonzero, the segment from $z$ to $x$ lies in $\N_{\delta A}(X)$ and has length at most $3/4$. The operator norm of $D\psi(x)-D\psi(z)$ is therefore at most $3/4$ by the bilinear Hessian bound. Summing over the polynomially many terms proves the claimed bound, without a dimension-dependent Frobenius factor in this comparison. In particular
+\begin{equation}\label{deriv}
+\|D(\psi+\phi)\|_F^2\le M^2+B^2+2B,\qquad
+\|D^2(\psi+\phi)\|_{\op}\le1+B.
+\end{equation}
+
+Take a fine maximal net $\widetilde N$ of mesh $s=e_0/(10M)<\delta$ in $X$. For pairs $p,q\in\widetilde N$ with $3/4\le\|p-q\|\le A+2$, consider the bad event that the distance under $\psi+\phi$ is less than $2e_0$. Choose $z\in N$ within $a/2$ of $p$. Then $\eta_z(p)=1$ and $\eta_z(q)=0$ by taking $a$ small. Conditional on all other vectors the difference is a fixed vector plus $v_z$. By projecting the fixed vector into the subspace of $v_z$, a spherical cap estimate gives bad-event probability at most
+\[
+ (C e_0)^{d-h-1}.
+\]
+Indeed an intersection of a sphere with a ball of radius $2e_0$ lies, if nonempty, in a spherical cap of intrinsic radius $O(e_0)$; the relative area of a cap of intrinsic radius $r<1$ in the unit sphere of dimension $l-1$ is at most $(C r)^{l-1}$, by the spherical polar-coordinate formula. This applies uniformly for $l\ge d-h$.
+
+Two bad events depend on a common random vector only if some endpoint of one is within $3/2$ of an endpoint of the other, by the support of the cutoffs. The number of possible nearby endpoints is bounded by \eqref{pack}, and the other endpoint of such a pair must lie within distance $A+2$ of the first. Multiplying these two packing bounds, the dependency degree plus one is at most $(C A M/e_0)^{C\log K}$. Thus \eqref{dim} ensures the symmetric Lov\'asz local lemma condition $e\,p_{\rm bad}(\Delta+1)\le1$. There is a choice of all vectors for which every fine-net separation is at least $2e_0$.
+
+For arbitrary $p,q\in X$ at distance in $[1,A]$, choose fine-net approximants within distance $s$. Their separation lies in $[3/4,A+2]$. The short segments to the approximants lie in the tube, and the combined derivative bound is at most $M+B\le2M$. The separation loss is at most $4Ms=2e_0/5$, proving the stated conclusion.
+\end{proof}
+
+\section{Multiscale assembly and parameters}
+Set $\gamma=\theta/3$. Use the parameters
+\[
+e_0=c_0\varepsilon^\gamma,\qquad
+M=C_3 B\varepsilon^{-1/2},\qquad
+A=K^L\varepsilon^{-\gamma},
+\]
+where $c_0$ is sufficiently small, $C_3$ sufficiently large, and $L$ a fixed large universal exponent. In this section first assume $\varepsilon\le K^{-L_0}$, with $L_0\ge L$ a fixed universal exponent. The choices can be made so that
+\begin{align}
+A^\varepsilon&\le e^2,&\delta A&\ge2,
+& (1+B)A^{-(1+\varepsilon)}&\le1,\label{param1}\\
+M^2+B^2+2B&\le M^2 A^{2\varepsilon},&
+\frac{2B A^{-(1-\varepsilon)}}{1-A^{-(1-\varepsilon)}}&\le e_0/2.\label{param2}
+\end{align}
+For clarity, these choices are not circular: $B$ and $\delta$ are fixed first; choose $c_0$ small in the local lemma, then $L$ large compared with their polynomial bounds and $c_0^{-1}$, and $L_0\ge L$ large. Since
+$\varepsilon L\log K \le L K^{-L_0}\log K$ and $\varepsilon\gamma\log(1/\varepsilon)\le1/e$, the first bound in \eqref{param1} holds uniformly. Taking $L$ large controls the last bound in \eqref{param2} via $A^{-(1-\varepsilon)}\le e^2 K^{-L}\varepsilon^\gamma$. Also $A^{2\varepsilon}-1\ge 2\varepsilon\log2$, which proves the gradient inequality for large enough $C_3$. All constants are independent of $\theta$ and $\varepsilon$. The dimension requirement \eqref{dim} is satisfied in dimension $d\le\lceil C\log K/\theta\rceil$, since
+\[
+\frac{\log(CAM/e_0)}{\log(1/(Ce_0))}
+ \le C\frac{\log K+\log(1/\varepsilon)}
+ {1+\gamma\log(1/\varepsilon)}
+ \le C/\theta.
+\]
+
+Normalize $\operatorname{diam}X<1$, and choose an integer $s_0$ with $A^{-s_0}$ at most the minimum positive separation. Singletons need no argument. Write $X_i=A^i X$. Inductively choose perturbations $\phi_i$ on $\N_\delta(X_i)$ using Lemma \ref{perturb}. For $r=0,\ldots,s_0-1$ let the coarse map on $\N_{\delta A}(X_{r+1})$ be
+\[
+\psi_r(z)=\sum_{i=1}^r A^{(r+1-i)(1-\varepsilon)}
+ \phi_i(A^{i-r-1}z).
+\]
+For $r=0$ this is zero. Each term is defined on the specified tube since rescaling by $A^{i-r-1}$ carries the tube into the $i$th tube. For $r>0$ this equals $A^{1-\varepsilon}(\psi_{r-1}+\phi_r)(z/A)$. The gradient and Hessian factors are respectively $A^{-\varepsilon}$ and $A^{-(1+\varepsilon)}$. Equations \eqref{deriv} and \eqref{param1}--\eqref{param2} thus show that each coarse map satisfies the hypotheses of Lemma \ref{perturb}. Choose $\phi_{r+1}$ accordingly and define
+\[
+ f(p)=\sum_{i=1}^{s_0} A^{-i(1-\varepsilon)}\phi_i(A^i p).
+\]
+
+Let $t=\|p-q\|>0$ for two distinct points, and take $r$ such that $A^{-(r+1)}\le t\le A^{-r}$. The sum through scale $r+1$, multiplied by $A^{(r+1)(1-\varepsilon)}$, equals the combined map $\psi_r+\phi_{r+1}$ on $A^{r+1}p,A^{r+1}q$. Its separation is at least $e_0$. By the last bound in \eqref{param2}, the remaining tail has separation at most $e_0/2$ in these rescaled units. Consequently,
+\begin{equation}\label{lower}
+\|f(p)-f(q)\|
+ \ge \tfrac12 e_0 A^{-(r+1)(1-\varepsilon)}
+ \ge \tfrac12 e_0 A^{-(1-\varepsilon)}t^{1-\varepsilon}
+ \ge K^{-C}\varepsilon^{2\gamma} t^{1-\varepsilon}.
+\end{equation}
+
+For the upper bound we account for the thin tube. If $t\le\delta A^{-r}$, the segment between $A^{r+1}p,A^{r+1}q$ lies in $\N_{\delta A}(X_{r+1})$ (endpoints of a limiting equality case follow by the same midpoint bound). Thus the coarse terms have total separation at most
+\[
+ M A^{(r+1)\varepsilon}t\le M A^\varepsilon t^{1-\varepsilon}.
+\]
+The remaining terms, starting at $r+1$, are bounded by $3B A^{-(r+1)(1-\varepsilon)}\le 3B t^{1-\varepsilon}$ by the geometric series. If $t>\delta A^{-r}$ and $r\ge1$, use instead $\psi_{r-1}$ on $X_r$. The corresponding segment has length at most $1$, and so lies in the coarse tube of radius $\delta A\ge2$. These coarser terms give at most $M A^{r\varepsilon}t\le M t^{1-\varepsilon}$; the terms starting at $r$ give at most $3B A^{-r(1-\varepsilon)}\le3B\delta^{-(1-\varepsilon)}t^{1-\varepsilon}$. For $r=0$ and $t>\delta$, directly bound the entire sum by its amplitudes, obtaining at most $3B\delta^{-1}t^{1-\varepsilon}$. In all cases
+\[
+\|f(p)-f(q)\|\le K^C \varepsilon^{-1/2}t^{1-\varepsilon}.
+\]
+Combine with \eqref{lower}; the distortion is at most $K^C\varepsilon^{-1/2-2\gamma}\le K^C\varepsilon^{-1/2-\theta}$.
+
+If instead $\varepsilon>K^{-L_0}$, apply Naor--Neiman \cite[Theorem 1.2]{NN} with their auxiliary parameter $1/2$. This gives dimension $O(\log K)$ and distortion $O((\log K/\varepsilon)^{3/2})$, which is bounded by $K^C\varepsilon^{-1/2-\theta}$ since $1/\varepsilon<K^{L_0}$. This proves the uniform claim for finite subsets.
+
+Finally, a doubling metric space is separable by taking the union of finite successively finer nets in countably many bounded balls about a fixed point. On finite subsets of a countable dense set, take the uniform embeddings just obtained, translate the image of a common basepoint to zero and normalize the lower Lipschitz constant to one. Pairwise upper bounds ensure bounded images at each fixed point; diagonal compactness in the fixed target dimension yields an embedding of the dense set with the same inequalities. Extend by continuity. The empty and one-point cases are trivial. This completes the proof of Theorem \ref{main}.
+
+\section*{Scope and verification}
+The key rank reduction is local, and is not a global low-rank linear embedding of $X$. We use Ryoo's existing differentiable perturbation architecture and standard Gaussian concentration, chaining and local-lemma methods, with the thin-neighborhood modification to obtain the improved dimension/distortion combination. We do not assert a sharp power of $K$, the endpoint $\varepsilon=0$, or the Naor--Ren conjecture for arbitrary doubling metric spaces. Two independent internal mathematical audits reconstructed the proof, including the local projection, support, derivative and pair-dependency estimates, scale parameters, and limiting argument. These are analytic checks, not numerical tests, external peer review, or formal Lean verification. The source and prior-art comparison have been screened; priority is provisional.
+
+\begin{thebibliography}{9}
+\bibitem{Assouad} P. Assouad. Plongements lipschitziens dans $\R^n$. \emph{Bull. Soc. Math. France} 111 (1983), 429--448.
+\bibitem{NN} A. Naor and O. Neiman. Assouad's theorem with dimension independent of the snowflaking. \emph{Rev. Mat. Iberoam.} 28 (2012), 1123--1142. \href{https://doi.org/10.4171/rmi/706}{DOI:10.4171/rmi/706}.
+\bibitem{GK} L.-A. Gottlieb and R. Krauthgamer. A nonlinear approach to dimension reduction. \href{https://arxiv.org/abs/0907.5477}{arXiv:0907.5477}.
+\bibitem{BRS} Y. Bartal, B. Recht and L. J. Schulman. Dimensionality reduction: beyond the Johnson--Lindenstrauss bound. \emph{SODA} (2011). \href{https://doi.org/10.1137/1.9781611973082.68}{DOI:10.1137/1.9781611973082.68}.
+\bibitem{Ryoo} S.-Y. Ryoo. Improved Assouad embeddings for doubling subsets of Hilbert space. \href{https://arxiv.org/abs/2612.44237v1}{arXiv:2612.44237v1}, December 28, 2026.
+\end{thebibliography}
+\end{document}
+

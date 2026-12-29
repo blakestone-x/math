@@ -1,0 +1,5 @@
+# Verification
+
+Two independent nonauthor analytic reviews passed exact source classification translation, cyclotomic multiset uniqueness, sparse caps, dense run starts and repeated-start overlap bound O(2^n). Both PASS. Actual exact replay Dec29: author rank4–12,118865 tuples,12381 cap comps,7181 sparse,1816 boundary,3384 dense,3140 starts,18046 distinct summed ranks,1300 explicit overlapping cases; independent weak composition n4–16,327835 representations,293004 rankwise distinct B products,180241 sparse,93482 starts,7590 two-start minimal pairs. These are diagnostic and may overlap, not disjoint trials.
+
+Burrull 2612.45260v1 Dec28 Theorem1.2 provides the entire geometric classification; older Bolognini–Sentinelli and Burrull type-B tuple counts credited (not count of distinct products). September30–December29, 2026 recent direct source/registry and older terms plus actual canonical main checked; no matching exact asymptotic identified in bounded screen. No priority guarantee, external reviewer or formal proof. Five-page PDF compiled and inspected.
