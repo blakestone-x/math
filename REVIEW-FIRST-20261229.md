@@ -6,6 +6,10 @@
 
 **Priority correction (29 December):** [Allagan deficit-two asymptotics](Combinatorics/Allagan-Deficit-Two-Choice-Thresholds-0337-0344/README.md) are an independent certificate-based rediscovery of Yoon-Jong Lee's December 4–5 result; the eventual and exact finite threshold theorems remain distinct from that earlier work. The unrestricted sharp-adjunction conjecture was already refuted by [ElonSG/trureturing, PR #38249](https://github.com/the-omega-institute/trureturing/pull/38249) on December 2. Corrected PDFs, LaTeX and attribution are in the packet. No new claim on either earlier result.
 
+### 17:24 CST — degree-constrained spanning trees and forests by neighborhood diversity
+
+**[Degree intervals and permitted lists](Graph-Algorithms/MegerNantelSaloufakosEnright-TransmissionTreeCover-NeighborhoodDiversityFPT-AllIndividualCaps-TypedRootedScaffold-20261229/DegreeIntervalsAndLists/README.md).** Arbitrary individual degree intervals (including exact degrees), type-weighted forest optimization FPT by ND alone; unweighted arbitrary-list spanning trees FPT by ND alone, list forests FPT by ND plus component bound. Dual independent hard audits, Gargano–Rescigno type rewiring and Gutin/Bojikian general factor antecedents credited. No arbitrary per-edge weights or arbitrary-list forest bound by ND alone. Source-linked repository inaccessible (404); novelty provisional.
+
 ### 17:22 CST — Fibonacci genuine child returns (companion)
 
 **[First-child return positivity threshold](Combinatorics/ElveyPrice-FibonacciReturns-A305573-AllBiases-StrictStieltjes-ExactTwoThresholdSpectralLaw-20261229/GenuineFirstChildReturns/README.md).** True 3n-step returns of chains started at (1,2) or (2,1), not root-to-target arrivals: exactly p(1−p)≤1/9 gives Stieltjes/Hamburger moments. Fair size-seven leading unshifted determinant −246751836 for labelled counts. Two independent hard reconstructions, exact replay of both starts, five biases. No additional named root question claim or farther-start classification.

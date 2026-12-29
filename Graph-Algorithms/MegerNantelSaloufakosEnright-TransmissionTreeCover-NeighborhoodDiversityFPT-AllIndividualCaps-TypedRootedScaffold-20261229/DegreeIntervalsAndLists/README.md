@@ -1,0 +1,3 @@
+# Degree-constrained spanning trees and forests: FPT by neighborhood diversity
+
+Standalone companion to the transmission-tree-cover theorem. Arbitrary individual degree intervals, including exact degrees, permit type-weighted forest optimization by ND alone. Arbitrary permitted degree lists in unweighted spanning trees also permit FPT by ND alone; arbitrary-list forests are FPT by ND+h (component bound). Uses exact degree-preserving rooted cycle absorption, min-cost role matching and fixed-dimensional ILP for intervals, subset DP and the prior Gutin general factor result for lists. Gargano–Rescigno and Bojikian et al. closest prior credited. No arbitrary per-edge weights or ND-only arbitrary-list component optimization claim.

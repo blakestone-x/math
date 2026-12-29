@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\title{Degree-constrained spanning trees and forests on graphs of bounded neighborhood diversity}
+\author{Blake Stone\\\small AI-assisted independent research}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that a spanning forest with arbitrary individual lower and upper degree requirements and a bound on the number of components can be found in fixed-parameter time parameterized by neighborhood diversity alone. Edge costs constant on type pairs and linear constraints on the ordered type-arc and root counts are allowed. In particular, bounded-degree and specified-degree spanning-tree feasibility and type-weighted optimization are fixed-parameter tractable by neighborhood diversity. The proof strengthens the rooted-scaffold method: a nonisolated rooted witness of each active type permits a cycle-absorption exchange preserving every individual undirected degree. Min-cost matching of scaffold roles and an integer program for the residual interval slots give the algorithm. For spanning trees we additionally prove FPT for arbitrary permitted degree lists, using a bounded-side general-factor instance; arbitrary-list forests are FPT by neighborhood diversity plus the component bound. Arbitrary edge weights are outside these results.
+\end{abstract}
+
+\section{Statement}
+Let \(G\) be a finite simple undirected graph with a neighborhood-diversity partition \(V_1,\dots,V_d\): each type is a clique or independent set and every cross pair is complete or empty. Each vertex has a degree requirement interval \([\ell_v,b_v]\), where \(0\le\ell_v\le b_v\) are binary integers. We seek a spanning forest satisfying these requirements, with at most \(h\) components if such a bound is specified. For a rooted representation, orient every edge away from its root. We may prescribe a rational cost for each oriented type pair, root costs by type, and arbitrary explicitly given linear constraints and objective in the ordered type-arc counts and root counts by type (including the bound on \(h\)). Ordinary type-dependent undirected edge costs are the special case of symmetric pair costs.
+
+\begin{theorem}\label{thm:main}
+The feasibility and optimization problems just described are solvable in \(f(d)\operatorname{poly}(L)\) time, where \(L\) is the input size. In particular, bounded-degree and specified-degree spanning trees, with unweighted or type-constant edge costs, are fixed-parameter tractable parameterized by neighborhood diversity alone.
+\end{theorem}
+
+We build on a rooted-scaffold approach to the transmission-tree-cover question of Meger et al.\ \cite{meger}, in which individual reproduction constraints bound outdegree rather than undirected degree. Antecedents for degree-constrained spanning trees include the structural parameterized results of Bojikian et al.\ \cite{boj} and the type-edge multiplicities, connectivity flow and type swaps of Gargano--Rescigno \cite[Section 4]{gargano}. Our result addresses arbitrary individual degree \emph{intervals} and spanning forests. We do not claim the first ILP or exchange method for tree optimization.
+
+Peel off every vertex with \(b_v=0\): necessarily \(\ell_v=0\) and it is an isolated singleton in any feasible forest. Remove its forced root from all constraints and account for its fixed contribution to component count and costs. Keep the residual type partition (with empty types omitted). If no vertices remain the fixed solution is immediately tested against the constraints. We may thus assume \(b_v\ge1\) for every remaining vertex.
+
+At a root the allowed outgoing interval is \([\ell_v,b_v]\); at a nonroot it is \([a_v,b_v-1]\), where \(a_v=\max(0,\ell_v-1)\). Since all \(b_v\ge1\), both intervals are nonempty. In an oriented forest, the actual undirected degree is outdegree plus indegree.
+
+\section{Scaffolds with nonisolated witnesses}
+In any feasible forest call a type \emph{active} if some incident forest edge touches a vertex of that type. Choose for every active type one nonisolated witness and one of its neighbors in the forest; for every inactive type choose one arbitrary witness. At most \(2d\) vertices are selected and each active type has an edge with both endpoints selected.
+
+Take the union of the directed root-to-selected-vertex paths. There are at most \(2d\) roots and leaves; the number of branching vertices (outdegree at least two) is at most \(2d-1\), by the rooted forest leaf identity. Mark all selected vertices, roots, and branching vertices, at most \(6d-1\) marked vertices in total. Every unmarked vertex is nonroot, nonleaf and unary. If a chain between consecutive marked vertices has repeated unmarked type, say \(u,w\) in this order of the same type, keep \(u\), delete the segment after \(u\) up to and including \(w\), and connect \(u\) directly to the successor of \(w\). The new arc is allowed and between distinct vertices by the type condition. Its ordered type pair is the same as the deleted arc out of \(w\), so no ordered type-arc count increases. Root statuses and outdegrees of surviving vertices in the subforest do not change. No cycle is introduced. Repeat until each chain has at most \(d\) unmarked interior vertices. Since the contracted forest of marked vertices has at most \(6d-1\) edges, the resulting scaffold \(S\) has at most
+\[
+ 6d(d+1)
+\]
+vertices. Every type is present. Each selected witness edge remains since both its endpoints were marked; in particular each active type has a nonisolated witness in the scaffold. This is the additional feature we need for degree-preserving exchanges.
+
+Enumerate every abstract rooted forest on at most \(6d(d+1)\) vertices labeled by types, requiring every type present and all arcs allowed. Let \(s_i\) count its type-\(i\) vertices, \(r_i^S\) its type-\(i\) roots, \(c_{ij}\) its ordered type-arc counts, and \(c(u),e(u)\in\mathbb N\) the outgoing degree and indegree of role \(u\) (with \(e(u)\in\{0,1\}\)). If no scaffold edge touches a type \(i\), we will require zero incident aggregate arc counts for that type. This is necessary for the scaffold selected above from any solution.
+
+\section{Matching the scaffold and measuring residual lower slots}
+The choice of actual vertices for scaffold roles needs some care because their lower and upper degree requirements can differ within the same type. Enumerate, for each role, whether the actual vertex assigned to it has lower bound zero or positive; this is an additional factor \(2^{|S|}\).
+
+For type \(i\) construct a bipartite graph from its scaffold roles \(u\) to the vertices \(v\in V_i\). A pair is allowed if its zero/positive status agrees and \(b_v\ge c(u)+e(u)\). Its cost is
+\[
+ \gamma(u,v)=
+ \begin{cases}
+ \max(c(u),\ell_v)-a_v,&e(u)=0,\\
+ \max(c(u),a_v)-a_v,&e(u)=1.
+ \end{cases}
+\]
+Find a minimum-cost matching covering every role. If impossible, discard the candidate scaffold and statuses. Otherwise choose a realizing matching for each type, and let \(G_i\) be its total cost and \(z_i\) the number of zero-lower-bound vertices in this type \emph{not} used by the scaffold. The latter depends only on the enumerated statuses, not on the particular optimum matching. The matching defines an embedding since vertices are distinct and all specified arcs are allowed by type.
+
+Write
+\[
+ A_i=\sum_{v\in V_i}a_v,\qquad B_i=\sum_{v\in V_i}(b_v-1),\qquad n_i=|V_i|.
+\]
+The matching cost counts precisely the excess over the baseline outgoing lower requirements imposed by root status and the existing edges of embedded roles; it is nonnegative. Every role's augmented outgoing lower bound is at most its outgoing upper bound by the matching eligibility test and \(\ell_v\le b_v\).
+
+\section{The aggregate integer program}
+Introduce nonnegative integer variables \(x_{ij}\) for allowed ordered type pairs (zero for other pairs) and \(r_i\) for root counts by type. For every relevant index impose
+\begin{align}
+ x_{ij}&\ge c_{ij},\qquad r_i\ge r_i^S,\label{eq:base}\\
+ \sum_j x_{ji}&=n_i-r_i,\label{eq:in}\\
+ r_i-r_i^S&\le n_i-s_i,\label{eq:roots}\\
+ \sum_j x_{ij}&\le B_i+r_i,\label{eq:upper}\\
+ \sum_j x_{ij}&\ge A_i+G_i,\label{eq:lower1}\\
+ \sum_j x_{ij}&\ge A_i+G_i+r_i-r_i^S-z_i.\label{eq:lower2}
+\end{align}
+If no scaffold edge touches type \(i\), impose \(\sum_j(x_{ij}+x_{ji})=0\). Include the optional root-count bound or other linear count constraints and optimize the desired linear cost.
+
+The two lower inequalities are equivalent to the single requirement
+\[
+ \sum_j x_{ij}\ge A_i+G_i+\max(0,r_i-r_i^S-z_i).
+\]
+Indeed, after choosing the scaffold embedding, there remain \(r_i-r_i^S\) roots to designate outside it. Each such root with \(\ell_v>0\) adds one to its baseline lower bound \(a_v\), whereas a zero-lower-bound root adds none. Choosing zero-lower-bound vertices first attains exactly the displayed minimum. Each root increases the total outgoing upper capacity by one, independent of which vertex is chosen. These observations give \eqref{eq:upper}--\eqref{eq:lower2}. The other constraints are necessary by the scaffold construction and the original type counts: all retained nonroots and roots have unchanged root status, so the root slots outside it suffice. While the actual solution's scaffold assignment might have greater matching cost than the minimizing \(G_i\), this only strengthens the necessary lower inequalities; the number \(z_i\) is unchanged for its enumerated zero/positive statuses. The inactive-type constraint holds by our witness choice.
+
+For sufficiency fix an integral feasible vector and the chosen minimum-cost embedding. Choose the extra roots among the remaining zero-lower-bound vertices first and then other vertices, as allowed by \eqref{eq:roots}. For each vertex define its outgoing interval according to root status. On the scaffold take the maximum of its outgoing lower bound and its existing outgoing degree as the new lower bound; upper bounds remain unchanged. Every interval is nonempty. The sums of these intervals' lower and upper endpoints over type \(i\) are exactly \(A_i+G_i+\max(0,r_i-r_i^S-z_i)\) and \(B_i+r_i\). Hence any integer total between them, in particular \(\sum_j x_{ij}\), can be attained as a sum of individual outgoing degrees: start at the lower endpoints and increase within intervals. Fix such individual values.
+
+Outside the scaffold, every designated nonroot of type \(j\) needs one incoming arc, and their number is
+\[
+ (n_j-s_j)-(r_j-r_j^S)=\sum_i(x_{ij}-c_{ij}).
+\]
+Assign these vertices parent types with the indicated multiplicities. In each parent type the exact remaining outgoing slots (chosen outgoing degrees minus existing scaffold arcs) total \(\sum_j(x_{ij}-c_{ij})\). Assign its children arbitrarily to these slots. Thus we have a temporary digraph with the required counts, indegree at most one, each chosen total degree exactly as prescribed, and the correct root statuses. All type pairs allowed; temporary self-loops in clique types and directed 2-cycles are permitted until the next repair. Every scaffold vertex is in a rooted component, and each active type has a nonisolated rooted witness.
+
+\section{Absorbing cycles without changing any total degree}
+In a finite digraph of indegree zero or one, each weak component is either a rooted arborescence or has one directed cycle (possibly a self-loop or 2-cycle), with outward trees attached. Following predecessors backward proves this because both ends of each arc have the same backward attractor. Choose a vertex \(u\) on a cycle in an unrooted component and denote its predecessor by \(p\). Its type is active. Let \(v\) be a nonisolated scaffold witness of its type in a rooted component. These two components are distinct.
+
+If \(v\) is nonroot, with predecessor \(q\), replace the two arcs \(p\to u,q\to v\) by \(p\to v,q\to u\). The root reaches \(q\), then the opened cycle from \(u\) to \(p\), then \(v\) and its subtree; all old outward branches are also rooted. Thus the two components merge into a rooted component. The arcs are allowed because \(u,v\) have the same type. Each individual indegree and outdegree is unchanged.
+
+If \(v\) is a root, its nonisolated status guarantees an outgoing arc \(v\to w\). First replace \(p\to u\) by \(p\to v\), making \(u\) the new root and merging both components. Then replace \(v\to w\) by \(u\to w\), reattaching this former subtree directly to the new root. This remains a rooted tree: the subtree of \(w\) was attached below \(v\) after the first replacement, and is now moved to the root. The new endpoints are distinct and all new arcs allowed; \(w\) belongs to the old rooted component while \(u\) belonged to the old unrooted one, and \(v,u\) have the same type. At \(u\), one incoming arc was lost and one outgoing arc gained. At \(v\), one incoming arc was gained and one outgoing arc lost. Thus \emph{every individual total degree} is preserved exactly, including those of \(p,w\). If \(p=u\), the first operation replaces a loop by \(u\to v\), and the second operation has exactly the same total-degree accounting. Directed 2-cycles are likewise broken by the first operation. Neither operation duplicates an arc into a child, as its former unique incoming arc has been deleted.
+
+In both cases the ordered type-arc counts and root counts by type remain unchanged; the roots in the latter case exchange within a type. Every formerly rooted vertex stays rooted, and nonisolated witnesses stay nonisolated since degrees are preserved. Thus the inductive witness property holds even though the precise scaffold arcs may change. Iterating eliminates all unrooted components. The result has no directed cycles (including loops and reciprocal arcs), and indegree at most one excludes an underlying undirected cycle: on such a cycle each vertex would have exactly one incoming edge along the cycle, forcing a directed cycle. We obtain a genuine spanning forest of the original simple graph with the precise individual degrees chosen in its temporary realization and with all aggregate constraints and costs preserved.
+
+\section{Complexity and conclusion}
+The scaffold enumeration, including zero/positive status assignments, is \(f(d)\). Within each case, min-cost matching takes polynomial time. The integer program has at most \(d^2+d\) nonnegative integer variables, all bounded by the vertex count using \eqref{eq:in}. Its coefficients and all costs have polynomial bit length even with binary degree intervals. Fixed-dimensional integer programming \cite{lenstra} solves feasibility and exact linear optimization in \(f(d)\operatorname{poly}(L)\) time, for example by clearing denominators and binary searching a polynomial-bit objective range. The slot assignment and component merges are polynomial-time constructive steps. Choosing the best feasible case proves Theorem~\ref{thm:main}. Setting \(h=1\) gives spanning-tree feasibility, with exact prescribed degrees expressed by singleton intervals and upper bounds by intervals starting at zero.
+
+
+\section{Arbitrary degree lists for spanning trees}
+The same exchange preserves the actual degree at each vertex, not merely membership of an interval. For a connected spanning tree we can therefore remove the interval assumption, with a different method for deciding which aggregate counts are realizable. This extends the vertex-cover result of Bojikian et al.\ \cite[Theorem 3]{boj}; we use precisely its general-factor antecedent, together with the new scaffold.
+
+\begin{theorem}\label{thm:lists}
+Let every vertex \(v\) have an arbitrary explicit list \(D(v)\subseteq\{0,\ldots,n-1\}\) of permitted undirected degrees. Existence of a spanning tree with \(\deg_T(v)\in D(v)\) for all \(v\) is fixed-parameter tractable by neighborhood diversity \(d\) alone; a tree can be constructed in the same time. More generally, existence of a spanning forest with at most \(h\) components and such lists is fixed-parameter tractable by \(d+h\). These are unweighted feasibility results.
+\end{theorem}
+\begin{proof}
+Handle the empty and singleton graphs directly. For spanning trees on \(n>1\) vertices discard degree zero from the lists, rejecting if any becomes empty. Otherwise retain zero.
+
+Take the scaffold construction of Section 2, but additionally include \emph{all} roots of the original solution, as singleton vertices if not already included. Use at most \(h\) roots (exactly one for spanning trees). There are at most \(2d\) selected witnesses and neighbors, at most \(h\) roots, and at most \(2d+h\) leaves. Consequently at most \(4d+2h-1\) marked vertices suffice (selected vertices, all roots, and branching vertices). The same chain shortening bounds scaffold size by \((4d+2h)(d+1)\), while retaining all original roots and every selected witness edge. All vertices outside this scaffold are nonroots. For \(h=1\) it is a connected rooted tree, and every type is active when \(n>1\). Enumerate such abstract rooted typed forests with at most \(h\) roots and every type represented, exactly one root for spanning trees. The number of candidates is \(f(d+h)\); for \(h=1\) this is \(f(d)\). As before call a type active if some scaffold edge touches it.
+
+For each candidate \(S\), test embeddings and exact degree assignments using a separate finite dynamic program for each type. Scan the actual vertices of type \(i\), maintaining a Boolean state \((A,t)\) specifying the subset \(A\) of that type's scaffold roles already filled and the total outgoing degree \(t\) of vertices scanned. Restrict \(t\) to \(0,\dots,n-1\), since the total number of arcs in a forest is at most \(n-1\). Start at \((\varnothing,0)\). At an actual vertex \(v\) either:
+\begin{enumerate}
+\item assign it to an unused role \(u\), choose any \(g\in D(v)\) with \(g\ge c(u)+e(u)\), and add \(g-e(u)\) to \(t\), marking \(u\) filled; or
+\item leave it outside the scaffold as a nonroot, choose any \(g\in D(v)\) with \(g\ge1\), and add \(g-1\) to \(t\).
+\end{enumerate}
+Here \(e(u),c(u)\) are its scaffold indegree and outdegree. In an inactive type restrict all chosen \(g\) to zero. This is necessary for the scaffold of an original solution, including inactive singleton root types. Store predecessor states for reconstruction. At the end require all roles filled; let \(C_i\) be the set of possible totals \(t\). The time is \(2^{s_i}\operatorname{poly}(L)\). Every chosen value gives an injection of roles, an allowed degree at every vertex, and sufficient outgoing degree to preserve scaffold edges. Discard a case with an empty \(C_i\).
+
+Now use a bipartite graph whose first side consists of \(n_j-s_j\) distinguishable child units of each type \(j\), all with singleton degree requirement \(\{1\}\). They represent the vertices outside the scaffold, all of which are to be nonroots. The other side consists of \(d\) parent-type hubs \(H_i\). Join a type-\(j\) unit to hub \(i\) if the ordered type pair \(i\to j\) is allowed. Let \(c_i=\sum_j c_{ij}\). The allowed degree list at hub \(i\) is
+\[
+ \{t-c_i:t\in C_i\}.
+\]
+These are nonnegative counts by the role requirements. This is precisely the bipartite general-factor problem with a small side of size \(d\) and singleton lists on the other side, solvable in \(f(d)\operatorname{poly}(L)\) time by Gutin et al.\ \cite{gutin}, also stated as Theorem 30 in \cite{boj}. If there are no child units, simply check that every hub allows zero. A factor can be recovered from a decision procedure by repeatedly deleting an edge when feasibility survives; at termination every remaining edge is forced, so the remaining graph is itself a factor. The number of calls is polynomial and the hypotheses persist.
+
+Necessity: given an original feasible solution, select its scaffold as above, and use its actual role assignments and degrees in the dynamic program. This yields its original ordered type totals \(x_{ij}\) and outgoing totals \(t_i=\sum_jx_{ij}\). Chain shortening ensures \(c_{ij}\le x_{ij}\) for every ordered pair, while all roots have been retained; thus the residual counts \(x_{ij}-c_{ij}\) have incoming total \(n_j-s_j\) and outgoing total \(t_i-c_i\). Assign dummy units to hubs in these numbers to obtain a general factor. This argument uses the counts, not a claim that the shortcut arcs themselves belong to the original solution.
+
+Sufficiency: for each hub degree \(a_i\) in a general factor, reconstruct a dynamic-program witness for \(t_i=a_i+c_i\) and embed its actual scaffold roles. Every outside-scaffold vertex of a given type can be identified with one of the dummy child units of that type, and hence receives a parent type. The total number of residual outgoing slots for each parent type is exactly its hub degree, so distribute the child assignments to individual slots. Preserve all scaffold arcs. This constructs a temporary digraph with indegree zero on its scaffold roots, indegree one elsewhere, and precisely the selected individual undirected degrees. As before temporary loops and reciprocal cycles may occur. All active scaffold witnesses are nonisolated rooted vertices; inactive types have zero selected degree and no incident arcs.
+
+Apply the degree-preserving cycle absorption of Section 5. It is important in the root case to move a child edge from the former root to the new root, which keeps the chosen individual total degrees exactly unchanged, not merely bounded. Thus every chosen arbitrary list value remains valid and all roots stay within the original total root count. No new loops or reciprocal directed cycles survive. The result is an actual permitted spanning forest (tree if exactly one root). The total running time is \(f(d+h)\operatorname{poly}(L)\), and for \(h=1\) is \(f(d)\operatorname{poly}(L)\).
+\end{proof}
+
+This last theorem needs neither repeated degree lists within a type nor bounded degree magnitude. For arbitrary lists it does \emph{not} assert optimization with arbitrary weights, or fixed-parameter tractability by \(d\) alone when \(h\) is unbounded. For degree intervals, Theorem~\ref{thm:main} still supplies the stronger optimization and \(d\)-only forest result.
+
+\section*{Scope and disclosure}
+The rooted-scaffold and degree-preserving exchange refine the existing type-count approaches for spanning trees. The interval optimization relies on convexity of integer intervals; the arbitrary-list feasibility result instead uses the existing bounded-side general-factor theorem. Neither result handles arbitrary per-edge weights. Arbitrary-list forests with unbounded component count and parameter neighborhood diversity alone are not claimed. Degree-list spanning trees on bounded vertex cover were already treated by Bojikian et al.\ \cite[Theorem 3]{boj}, whose other results cover bounded treedepth for upper and specified degrees. This parameter is different from both. The work was developed with AI assistance and independently reconstructed and adversarially audited; it is not externally peer-reviewed or claimed to be fully formalized in Lean.
+\begin{thebibliography}{9}
+\bibitem{meger} E. Meger, A. Nantel, N. Saloufakos and J. Enright, \emph{Multi-seed information diffusion with varying reproduction}, arXiv:2611.20284v1 (2026), Section 6.
+\bibitem{boj} N. Bojikian, A. Firbas, R. Ganian, H. P. Hoang and K. Szil\'agyi, \emph{Not All Degree Constraints Are Created Equal When Computing Spanning Trees}, arXiv:2608.25530v1, IPEC 2026.
+\bibitem{gargano} L. Gargano and A. A. Rescigno, Spanning trees minimizing branching costs, \emph{Discrete Math. Theor. Comput. Sci.} 27:2, article 17 (2025), arXiv:2407.10571v3.
+\bibitem{gutin} G. Z. Gutin, E. J. Kim, A. Soleimanfallah, S. Szeider and A. Yeo, Parameterized complexity results for general factors in bipartite graphs with an application to constraint programming, \emph{Algorithmica} 64 (2012), 112--125.
+\bibitem{lenstra} H. W. Lenstra, Jr., Integer programming with a fixed number of variables, \emph{Math. Oper. Res.} 8 (1983), 538--548.
+\end{thebibliography}
+\end{document}
