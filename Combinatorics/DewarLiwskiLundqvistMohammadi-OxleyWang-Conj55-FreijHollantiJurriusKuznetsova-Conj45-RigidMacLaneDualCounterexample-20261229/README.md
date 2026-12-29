@@ -16,3 +16,6 @@ The finite certificate verifies labelled matroid equality and line membership; t
 
 
 **Follow-up:** [Generic liftability Conjecture 3.9 and the missing reverse implication](LiftabilityConj39/README.md) gives a separate counterexample via coloop/free extension; the original 28-element construction alone did not claim this.
+
+
+**Family extension:** [Exponentially many generic types in connected matroids](ConnectedExponentialTypes/README.md) extends the counterexample mechanism to arbitrary k and both derived-matroid notions.
