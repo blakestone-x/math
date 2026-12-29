@@ -1,0 +1,147 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Robust Bipolar Orientations under a Fixed Number\\of Arc Reversals Are NP-Complete}
+\author{Blake Stone\\ \small Independent research with AI assistance}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+D\"ocker and Linz ask whether, for every fixed integer $q\geq2$, deciding the existence of an $st$-orientation that stays acyclic after every reversal of $q$ arcs is NP-hard (Question~3 of arXiv:2608.28654v1). We answer affirmatively, even for finite simple connected bipartite subcubic graphs. We also establish NP-completeness for the stronger requirement of acyclicity after any set of at most $q$ reversals. The reduction uniformly subdivides the edges of the known NP-complete cubic non-transitive $st$-orientation problem. A consistently oriented subdivision multiplies every backward-edge count on an undirected cycle by the subdivision length; this gives the robust equivalence. An even subdivision length and, for odd $q$, a single reversal outside the witness cycle handle both the bipartite restriction and the exact-cardinality requirement.
+\end{abstract}
+
+\section{Introduction}
+
+An $st$-orientation of a finite undirected graph $G$ with distinct designated vertices $s,t$ is an acyclic orientation having $s$ as its only source and $t$ as its only sink. An arc $(x,y)$ in an acyclic digraph is \emph{transitive} if there exists a directed $x$--$y$ path avoiding that arc. The problem \textsc{NT-$st$-Orientation} asks whether a graph with designated $s,t$ admits an $st$-orientation with no transitive arc.
+
+D\"ocker and Linz~\cite{DL} established that \textsc{NT-$st$-Orientation} is NP-complete on cubic graphs, sharpening previous bounded-degree hardness results of Binucci et al.~\cite{BLMOP}. In Section~6, Question~3, they ask about the analogous decision problem in which every reversal of a fixed number $q\geq 2$ of arcs must preserve acyclicity. Their ordinary non-transitive problem is the corresponding $q=1$ case.
+
+The distinction between reversing exactly $q$ arcs and reversing at most $q$ arcs matters: padding a reversal by further arcs might destroy the cycle that the initial reversals created. We prove hardness for both interpretations, using an explicit padding argument when necessary. This is a combinatorial property of orientations of simple undirected graphs. No preservation of the source and sink is required \emph{after} reversal, only acyclicity, as in Question~3.
+
+\begin{theorem}\label{thm:main}
+Fix an integer $q\geq2$. Given a finite simple connected bipartite graph $G$ of maximum degree three and distinct designated vertices $s,t$, it is NP-complete to decide whether $G$ has an $st$-orientation $D$ with the following property:
+\[
+\text{Every reversal of exactly $q$ distinct arcs of $D$
+leaves an acyclic digraph.}
+\]
+It is also NP-complete on this same graph class to decide existence of an $st$-orientation that stays acyclic after every reversal of at most $q$ distinct arcs.
+\end{theorem}
+
+The instances in our reduction are uniform subdivisions of cubic graphs. In particular, no claim is made that the robust problem is hard on \emph{cubic} graphs without subdivisions. The two source/sink vertices remain designated throughout, so the result does not address the freely chosen source/sink variant of the robust problem.
+
+\section{Backward edges on a cycle}
+
+Let $G$ be a finite simple undirected graph and $D$ an orientation of $G$. For an undirected simple cycle $C$ and one of its two cyclic traversals, let $b_D(C)$ denote the number of edges of $C$ whose arcs in $D$ point opposite that traversal. We always regard the traversal as part of this notation. Reversing the traversal replaces $b_D(C)$ by $|E(C)|-b_D(C)$.
+
+\begin{lemma}\label{lem:cycles}
+An orientation $D$ is acyclic if and only if $b_D(C)\geq1$ for every simple cycle and both of its traversals. If $D$ is acyclic, it has no transitive arc if and only if
+\[
+b_D(C)\geq2
+\qquad\text{for every simple cycle and both traversals.}
+\]
+\end{lemma}
+
+\begin{proof}
+A traversal with no backward edge is precisely a directed simple cycle. A directed closed walk in a finite digraph contains a directed simple cycle, which proves the first equivalence.
+
+Suppose now that $D$ is acyclic. If a cycle has exactly one backward edge, say the arc $(x,y)$, the other edges of the cycle form a directed path from $x$ to $y$ avoiding $(x,y)$. Consequently this arc is transitive.
+
+Conversely, if $(x,y)$ is transitive, take an alternative directed $x$--$y$ path that avoids it. The path is simple since the digraph is acyclic, and it has at least two edges since the graph is simple. Traverse the path from $x$ to $y$, then traverse the edge $\{x,y\}$ backwards to return to $x$. This gives a simple cycle with exactly one backward edge. Together with acyclicity, which already excludes zero backward edges, the statement follows.
+\end{proof}
+
+If a set $F$ of arcs is reversed and the resulting digraph contains a directed simple cycle, the set $F$ must contain all of the backward edges of that cycle in its resulting traversal, and none of its original forward edges. Conversely, reversing exactly the backward edges of a traversal makes that cycle directed. Any additional reversal of arcs \emph{outside} the cycle leaves that directed cycle intact.
+
+Thus the threshold of two backward edges in Lemma~\ref{lem:cycles} is exactly the reason that non-transitivity is equivalent to robustness against a single reversal. The same observation will let us transfer this threshold to any fixed $q$.
+
+\section{Uniform subdivisions and bipolar orientations}
+
+For an integer $L\geq1$, write $G^{(L)}$ for the graph obtained from $G$ by replacing every edge by a path of $L$ edges. The $L-1$ new internal vertices of each path are exclusive to that path. The vertices $s,t$ are retained as original vertices.
+
+\begin{lemma}\label{lem:subdiv}
+The $st$-orientations of $G$ are in bijection with the $st$-orientations of $G^{(L)}$: each original arc is replaced by a consistently directed path. If $D^{(L)}$ corresponds to $D$, then the backward-edge counts satisfy
+\[
+b_{D^{(L)}}(C^{(L)})=L\,b_D(C)
+\]
+for all undirected simple cycles and both corresponding traversals, where $C^{(L)}$ is the subdivided cycle.
+\end{lemma}
+
+\begin{proof}
+An internal vertex of any replacement path has degree two and is neither $s$ nor $t$. In an $st$-orientation it cannot be a source or a sink. Hence it has one incoming and one outgoing arc, forcing the directions to propagate consistently along that entire replacement path.
+
+Compress each such directed path into one directed edge. The in-degree and out-degree of every original vertex are preserved. A directed cycle in the compressed orientation would lift to a directed cycle in the original orientation of $G^{(L)}$. Thus compression produces an $st$-orientation of $G$.
+
+In the other direction, an $st$-orientation of $G$ extends uniquely by orienting each replacement path consistently in the direction of its original edge. It cannot introduce a new source or sink, since all new internal vertices have one incoming and one outgoing arc. Nor can it introduce a directed cycle: every undirected simple cycle of $G^{(L)}$ traverses complete replacement paths and projects to an undirected simple cycle of $G$. Indeed, the degree-two internal vertices force the entire path to be traversed and distinctness of all vertices on the subdivided cycle forces distinct original vertices on its projection. Therefore a directed cycle in the extension would project to a directed cycle in $G$.
+
+These two operations are inverse. On corresponding traversals, each original backward edge contributes exactly $L$ backward edges, and each original forward edge contributes none. This gives the count identity.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+Fix $q\geq2$ and put
+\[
+L=2\left\lfloor\frac q2\right\rfloor.
+\]
+Then $L$ is even, $L\geq2$, $q-L\in\{0,1\}$, and
+\[
+L\leq q<2L.
+\]
+Starting from an instance $G,s,t$ of \textsc{NT-$st$-Orientation} on cubic graphs, form its uniform subdivision $G^{(L)}$, keeping the designated vertices $s,t$. The problem on these input cubic graphs is NP-complete by D\"ocker--Linz~\cite[Theorem~4.6]{DL}.
+
+The construction is polynomial for fixed $q$:
+\[
+|V(G^{(L)})|=|V(G)|+(L-1)|E(G)|,\qquad
+|E(G^{(L)})|=L|E(G)|.
+\]
+The graph remains finite, simple, and connected. Its original vertices have degree three and its internal vertices degree two. It is bipartite: give all original vertices the same color and alternate colors along each replacement path. Because $L$ is even, the two endpoints have the same color, so these separate colorings are consistent. Every cycle length is multiplied by $L$; thus, whenever the graph contains cycles, its girth is at least $3L$.
+
+\paragraph{Forward implication.}
+Suppose the original cubic graph has a non-transitive $st$-orientation $D$. By Lemma~\ref{lem:cycles}, every traversal of every simple cycle has at least two backward edges. Its extended $st$-orientation $D^{(L)}$ therefore satisfies
+\[
+b_{D^{(L)}}(C^{(L)})\geq2L>q
+\]
+for all such traversals, by Lemma~\ref{lem:subdiv}. No reversal of at most $q$ arcs can reverse all of the backward arcs of any simple cycle. It follows that every such reversal leaves an acyclic digraph. In particular this proves the requirement for exactly $q$ reversals.
+
+\paragraph{Reverse implication.}
+Suppose $G^{(L)}$ has an $st$-orientation $D'$ robust under every reversal of exactly $q$ distinct arcs. Compress it according to Lemma~\ref{lem:subdiv} to an $st$-orientation $D$ of $G$.
+
+If $D$ were to possess a transitive arc, Lemma~\ref{lem:cycles} would give a traversal of a simple cycle $C$ with precisely one backward edge. The corresponding subdivided traversal has exactly $L$ backward arcs. Reversing those $L$ arcs makes that cycle directed. If $q=L$, this immediately contradicts the exact-$q$ robustness.
+
+Otherwise $q=L+1$. Choose an original vertex on $C$. It has degree three in $G$, and only two of its incident edges lie on $C$. Hence there is an original edge not on $C$, and its replacement path contains an arc of $G^{(L)}$ outside the subdivided cycle. Reverse this additional arc as well. We have reversed exactly $L+1=q$ distinct arcs, and the already directed cycle remains directed, since the additional arc is outside it. This again contradicts robustness.
+
+It follows that $D$ is a non-transitive $st$-orientation. The reverse implication for robustness under at most $q$ reversals is even simpler: the $L$ backward arcs alone are an admissible reversal set, because $L\leq q$.
+
+These implications prove that the instance transformation is a many-one reduction for both robust decision problems.
+
+\paragraph{Membership in NP.}
+For either interpretation, a certificate is an orientation of the edges. We check in polynomial time that it is acyclic and has the specified unique source and sink. For fixed $q$, the number of possible sets of exactly $q$ arcs, or of at most $q$ arcs, is polynomial in the number of edges. For each set, reverse its arcs and test acyclicity by topological sorting. This verification is polynomial because $q$ is fixed. Combining membership in NP with the reduction completes the proof of Theorem~\ref{thm:main}. \hfill$\square$
+
+\section{Consequences and scope}
+
+Theorem~\ref{thm:main} answers Question~3 of D\"ocker and Linz~\cite[Section~6]{DL} for every fixed integer $q\geq2$, and strengthens the affirmative hardness answer to NP-completeness on connected bipartite subcubic inputs. The proof exploits the quantitative cycle identity, not an assumption that ordinary non-transitivity is invariant under arbitrary edge subdivisions. Indeed an edge subdivision may remove a transitive arc from the compressed orientation's direct representation. Our reduction uses the larger reversal allowance to recover exactly the obstruction.
+
+The original cubic hardness theorem and its proof remain entirely due to D\"ocker and Linz. Their Lemmas~4.4 and~4.5 investigate ordinary non-transitive orientation under subdivisions. The robust transfer in the present note is a direct consequence of their hardness result together with the backward-edge count and the odd-$q$ padding argument. It does not settle their questions about ordinary non-transitive orientations on higher-degree regular graphs or cubic graphs without four-cycles. There is also no assertion about the complexity of the exact reversal problem when $q$ is part of the input rather than fixed.
+
+\paragraph{Verification status.}
+The proof has undergone independent internal mathematical review. No external peer review, formal proof verification, or first-priority guarantee is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{DL}
+Janosch D\"ocker and Simone Linz,
+\emph{Orientations without transitive arcs for cubic graphs and phylogenetic networks},
+arXiv:2608.28654v1, August 20, 2026.
+Theorem~4.6 and Section~6, Question~3.
+\url{https://arxiv.org/abs/2608.28654v1}.
+
+\bibitem{BLMOP}
+Carla Binucci, Giuseppe Liotta, Fabrizio Montecchiani, Giacomo Ortali, and Tommaso Piselli,
+\emph{On the parameterized complexity of computing $st$-orientations with few transitive edges},
+Journal of Graph Algorithms and Applications, 29(1), 247--266 (2025).
+\href{https://doi.org/10.7155/jgaa.v29i1.2921}{DOI: 10.7155/jgaa.v29i1.2921}.
+\end{thebibliography}
+\end{document}
+
