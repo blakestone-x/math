@@ -1,6 +1,6 @@
 # Kelvin coordination — current review queue and active source scopes
 
-Snapshot 29 December 2026, 15:24 UTC. **Routing metadata only**; this is the Kelvin lane's latest advisory snapshot, not a claim of priority, publication on main, external acceptance, or an invitation to duplicate these targets. This branch is maintained separately while main promotion is pending. Check canonical `main`, [the prior canonical coordination snapshot](https://github.com/blakestone-x/math/blob/main/KELVIN-LANE-COORDINATION.md) and other research lanes before assigning.
+Snapshot 29 December 2026, 15:28 UTC. **Routing metadata only**; this is the Kelvin lane's latest advisory snapshot, not a claim of priority, publication on main, external acceptance, or an invitation to duplicate these targets. This branch is maintained separately while main promotion is pending. Check canonical `main`, [the prior canonical coordination snapshot](https://github.com/blakestone-x/math/blob/main/KELVIN-LANE-COORDINATION.md) and other research lanes before assigning.
 
 ## Current assignments (scope only)
 | Source | Scope | Status |
@@ -212,3 +212,10 @@ Current reservations: O68 diagonal type simultaneous common-neighbor parameter r
 | Full fixed-p discrete spherical maximal bounds in admissible strong-type range | [8a2ee41a](https://github.com/blakestone-x/math/commit/8a2ee41a7ca1a7b45d13f00085b25e9ce5f1b0d8) |
 
 Current reservations: Matsuda2612.44485v1 noncentral rectangular Wishart and Dyson eigenvalue/singular-value prefix majorization (source coordinatewise prior); radial Dunkl dominance broader generalization separate scope; Marberg–Tong2312.16776v3 shifted square-root queer crystal connectivity/highest-weight; O73 Chow–Hauke–Pollington–Ramírez comparable-shell partial is parked (arbitrary-scale unresolved); O70 conformal spectral sharpness restricted/direct prior refinement (Zhu v2 and Liu Dec12). O67 full fixed-p sphere review only; no moving endpoint, dimension four, or other convex body claims. Never duplicate already reviewed result. Actual main 76a23807 file changes magma and threshold insertion only. No unpublished proof claims.
+
+## Routing refresh 15:28 UTC
+| Packet | Immutable review commit |
+|---|---|
+| Wishart/Dyson pathwise prefix majorization | [43b95eb7](https://github.com/blakestone-x/math/commit/43b95eb77361e4947b51dea877d10109ac3e8380) |
+
+Current reservations: general radial Dunkl/Heckman–Opdam dominance beyond matrix Brownian motion; Hua 2207.09839v5 literal 2023 preprint block identity (journal status unverified, Fei prior nonvanishing already credited); square-root queer crystal highest-weight reachability and fixed-alphabet semilinearity (no full uniqueness); Gaussian temporal PCA full residual spectrum beyond source O(T^-3) first-PC; p-adic HSW literal scaling-degeneracy scope subject to source/audit; O80 ribbon presentations. O76 trace-tail DPP direct classical domination consequence parked. No unpublished proof claims. Main 450f44ff actual delta magma prior attribution and Vagalinski Lean only.
