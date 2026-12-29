@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{The nominal price of robust maximum flow is unbounded under two or more arc failures}
+\author{}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Biefel, Kuchlbauer, Liers and Waldm\"uller ask whether the nominal price of robustness in the static path and general subpath models admits an upper bound. We answer negatively for every fixed number $\Gamma\ge2$ of possible arc failures, even on simple directed acyclic graphs with positive integer capacities. For every integer $N\ge1$ our network has nominal maximum flow $N+\Gamma$, robust optimum one in both models, and maximum nominal value $\Gamma+1$ among the robust-optimal solutions in either model. The price of robustness is therefore exactly $(N+\Gamma)/(\Gamma+1)$ and diverges with $N$. This contrasts with the known equality of nominal and robust-optimal nominal values for one failure.
+\end{abstract}
+\section{Models and question}
+The static models studied in Biefel et al.~\cite{BK} assign nonnegative real flows to directed paths in a finite network with source $s$, sink $t$, and positive capacities $u_e$. The source has no incoming arc, the sink has no outgoing arc, and every intermediate vertex lies on a simple directed $s$--$t$ path. A failure scenario is a subset $F$ of at most $\Gamma$ arcs. Any assigned path meeting $F$ loses its entire flow.
+
+In the path model (PM), flow is assigned only to simple $s$--$t$ paths. In the general model (GM), flow $x(P)$ may be assigned to any nontrivial subpath $P$ of a simple directed $s$--$t$ path. Let $\mathcal P$ be the set of these subpaths, and $\mathcal P^-(v)$ and $\mathcal P^+(v)$ the subpaths ending and starting at $v$, respectively. The capacity condition is
+\[
+\sum_{P\in\mathcal P:e\in P}x(P)\le u_e .
+\]
+As in (GM.2) of~\cite{BK}, robust endpoint conservation requires, for every intermediate vertex $v$ and failure set $F$,
+\[
+\sum_{\substack{P\in\mathcal P^-(v)\\P\cap F=\varnothing}}x(P)
+\ \ge\
+\sum_{P\in\mathcal P^+(v)}x(P).
+\tag{1}
+\]
+In particular, the right side is nominal outgoing subpath flow, not only its surviving part. The nominal objective and robust objective of a feasible $x$ are
+\[
+f(x)=\sum_{P\in\mathcal P^-(t)}x(P),
+\qquad
+f_R(x)=\min_{|F|\le\Gamma}
+\sum_{\substack{P\in\mathcal P^-(t)\\P\cap F=\varnothing}}x(P).
+\]
+PM embeds in GM by setting the flows on proper subpaths to zero.
+
+Let $f^*$ be the ordinary maximum-flow value, and let $x^*$ be a robust-optimal feasible solution with maximum nominal objective among all robust-optimal solutions of the model in question. The nominal price of robustness considered in~\cite[Section 3.6]{BK} is the ratio $f^*/f(x^*)$ when the denominator is positive. For $\Gamma=1$, a nominally maximal robust-optimal solution exists in both models~\cite{Aneja,BK}, and Proposition 3.14 of~\cite{BK} gives lower bounds on this ratio for $\Gamma\ge2$. The authors explicitly leave open whether the price has any upper bound in PM and GM.
+
+\begin{theorem}
+For all integers $\Gamma\ge2$ and $N\ge1$, there is a simple directed acyclic network with positive integer capacities for which
+\[
+f^*=N+\Gamma,\qquad
+f_{\rm PM}^*=f_{\rm GM}^*=1,\qquad
+\max_{x:\,f_R(x)=1}f(x)=\Gamma+1
+\]
+in each robust model. Consequently both models have unbounded nominal price of robustness for every fixed $\Gamma\ge2$.
+\end{theorem}
+
+\section{Surviving arc loads}
+Before constructing the network, note that a GM solution has a useful arc projection under each scenario. Define
+\[
+h_F(e)=\sum_{\substack{P\in\mathcal P:e\in P\\P\cap F=\varnothing}}x(P).
+\]
+Then $0\le h_F(e)\le h_\varnothing(e)\le u_e$, and $h_F(e)=0$ on failed arcs. At an intermediate vertex, each surviving subpath internal to the vertex contributes equally to incoming and outgoing arc loads, so these contributions cancel. Thus the difference between incoming and outgoing loads equals surviving subpath arrivals minus surviving subpath departures. Inequality (1) implies that this difference is nonnegative, since its right side counts even the nonsurviving outgoing subpaths. Hence the surviving arc loads obey weak flow conservation in $G-F$. The sink's total incoming arc load equals the surviving objective because every subpath using an arc into $t$ ends there.
+
+In particular, the surviving objective is bounded by the ordinary maximum flow of $G-F$. Indeed, summing incoming minus outgoing over the sink side of an arbitrary $s$--$t$ cut gives the sink inflow plus nonnegative intermediate differences, and is at most the forward cut capacity. This argument also applies to $h_\varnothing$. It does not require balancing discarded flow or rerouting after the scenario.
+
+\section{An explicit network}
+All vertices in the following list are distinct:
+\[
+s,t,D,C,\quad A_1,B_1,\ldots,A_N,B_N,\quad
+F_1,\ldots,F_{\Gamma-2}.
+\]
+The last list is empty for $\Gamma=2$. First include the safe chain of unit-capacity arcs
+\[
+s\to A_1\to B_1\to A_2\to B_2\to\cdots\to A_N\to B_N\to t.
+\]
+Include $a=s\to D$ and $b=C\to t$, both of capacity $N+1$. For each $i=1,\ldots,N$, add the unit-capacity arcs $D\to A_i$ and $B_i\to C$. Add the unit arcs $D\to t$ and $s\to C$. For each $j=1,\ldots,\Gamma-2$, add the two unit arcs $s\to F_j\to t$. This completes the graph. It is simple, and a topological order is
+\[
+s,D,F_1,\ldots,F_{\Gamma-2},A_1,B_1,\ldots,A_N,B_N,C,t.
+\]
+Every intermediate vertex lies on a directed $s$--$t$ path.
+
+The safe chain, the two filler paths $s\to D\to t$ and $s\to C\to t$, and the $\Gamma-2$ paths $s\to F_j\to t$ are $\Gamma+1$ arc-disjoint paths. Sending one unit on each gives a feasible PM flow and hence a feasible GM flow. At most $\Gamma$ such paths are destroyed in any scenario, so this flow has robust objective at least one and nominal objective $\Gamma+1$.
+
+Consider the particular failure set
+\[
+F_0=\{a,b\}\cup\{s\to F_j:1\le j\le\Gamma-2\}.
+\]
+It has cardinality exactly $\Gamma$. In the remaining network, $D$ and every $F_j$ have no incoming arc, while $C$ has no outgoing arc. Hence only the safe chain remains as a directed $s$--$t$ path. More directly, in every surviving weak arc flow, the load into $t$ from $D$ or any $F_j$ is zero by weak conservation at these vertices, and $b$ is deleted. Thus all sink inflow is from $B_N\to t$, whose capacity is one. By the preceding projection, any GM robust objective is at most one. Both robust optima are therefore exactly one.
+
+\section{Nominal value of every robust optimum}
+Let $x$ be any robust-optimal GM flow. The scenario $F_0$ must deliver at least one, so $h_{F_0}(B_N\to t)=1$. The only incoming arc of $B_N$ is $A_N\to B_N$, of unit capacity, so weak conservation forces its surviving load to be one as well. At $A_N$, incoming arcs consist of its safe predecessor and $D\to A_N$; the latter has surviving load zero because $D$ has no incoming arc after failure. The safe predecessor must therefore carry one. Repeating backward along the chain proves that every safe chain arc has surviving load one.
+
+Since the nominal loads dominate surviving loads and the chain capacities are one, each safe chain arc also has nominal load exactly one. At every $B_i$ the only nominal incoming arc is $A_i\to B_i$, with load one, and its nominal outgoing chain arc already has load one. Nominal weak conservation forces
+\[
+h_\varnothing(B_i\to C)=0\qquad(1\le i\le N).
+\]
+The only other incoming arc at $C$ is $s\to C$, with unit capacity. Therefore $h_\varnothing(C\to t)\le1$. The other arcs into $t$ are $D\to t$, $B_N\to t$, and the $\Gamma-2$ arcs $F_j\to t$, all of unit capacity. The nominal objective of $x$ is their total load together with $C\to t$, at most $\Gamma+1$.
+
+This upper bound holds for every robust-optimal GM solution, hence for every robust-optimal PM solution. The arc-disjoint unit paths already attain nominal $\Gamma+1$ with robust value one. Both maximum nominal robust-optimal values are exactly $\Gamma+1$.
+
+Finally, to compute the ordinary maximum flow, route one unit on each of the $N$ shortcut paths
+\[
+s\to D\to A_i\to B_i\to C\to t,\qquad i=1,\ldots,N,
+\]
+and one unit on each of the $\Gamma$ filler paths. Both $a$ and $b$ carry $N+1$, and all unit-capacity arcs used by these paths are used at most once. The total flow is $N+\Gamma$. Conversely, the forward cut with source shore
+\[
+\{s,D\}\cup\{A_1,\ldots,A_N\}\cup\{F_1,\ldots,F_{\Gamma-2}\}
+\]
+has as its crossing arcs precisely the $N$ arcs $A_i\to B_i$, $D\to t$, $s\to C$, and the $\Gamma-2$ arcs $F_j\to t$. All have unit capacity. Its capacity is $N+\Gamma$, proving the matching upper bound. This completes the proof.
+
+\section{Scope}
+The exact price on the constructed family is
+\[
+\operatorname{PoR}_{\rm PM}
+=\operatorname{PoR}_{\rm GM}
+=\frac{N+\Gamma}{\Gamma+1}\longrightarrow\infty
+\]
+for every fixed $\Gamma\ge2$. This addresses the unboundedness question in Section 3.6 of~\cite{BK}, not the separate comparison of the two prices on the same instance, their dynamic variants, or the computational complexity for fixed $\Gamma$.
+
+\paragraph{Research disclosure.} This research manuscript was developed with AI assistance and independently checked within the research workflow. It is not represented as externally peer reviewed; priority beyond the cited and searched literature remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{BK} C. Biefel, M. Kuchlbauer, F. Liers and L. Waldm\"uller, Robust static and dynamic maximum flows, Journal of Combinatorial Optimization 49 (2025), article 78, doi:10.1007/s10878-025-01298-z, Sections 3.1 and 3.6.
+\bibitem{Aneja} Y. P. Aneja, R. Chandrasekaran and K. P. K. Nair, Maximizing residual flow under an arc destruction, Networks 38 (2001), 194--198.
+\end{thebibliography}
+\end{document}
+

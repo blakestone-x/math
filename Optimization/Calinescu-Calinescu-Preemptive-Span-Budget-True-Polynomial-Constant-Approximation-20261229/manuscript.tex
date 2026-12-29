@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newcommand{\OPT}{\mathrm{OPT}}
+\title{A bit-polynomial constant approximation for preemptive throughput with a span budget}
+\author{}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Calinescu and C\u{a}linescu recently obtained a constant-factor approximation for preemptive throughput maximization with unlimited parallelism and an active-time budget, with running time polynomial in the numerical budget. We give a deterministic constant-factor approximation polynomial in the binary input size, with no budget augmentation. We reduce large instances to the established short-job routine on a polynomial-sized compressed horizon, lift the resulting schedule by elementary-block counts, repair its deficits, and recover the exact budget by a cyclic rank-window sweep. The guarantee is $1/482$ of optimal gain. Output schedules are represented by integer interval endpoints, avoiding expansion of exponentially long time horizons.
+\end{abstract}
+\section{Model and result}
+The input consists of jobs $j$ with integer releases $r_j$, deadlines $d_j$, positive integral requirements $p_j$, and positive integral gains $g_j$, and an integral budget $K\geq0$. A unit time slot is an interval $[t,t+1)$, $t$ integer. An active set of at most $K$ slots covers job $j$ if at least $p_j$ of those slots lie in its window $W_j=[r_j,d_j)$. The machine has unlimited parallelism, so covering all selected jobs is simultaneously feasible; no job executes more than one unit in a slot. The objective is maximizing total gain. All data are binary encoded.
+
+Calinescu and C\u{a}linescu~\cite{CC} establish a constant approximation for the preemptive variant in time polynomial in $nK$, building on work of Albers and van der Heijden~\cite{AH}. Their Section~4 short-job routine, for $p_j\le K/2$, achieves at least $1/160$ of optimal gain (a $1/16$ bicriteria selection, expansion, and a $1/10$ gain guarantee after recovery of the budget). We take that routine as a black box. The contribution here is transferring it to polynomial time in the binary input length, not improving its numerical approximation factor or addressing capacity restrictions.
+
+\begin{theorem}
+There is a deterministic bit-polynomial-time algorithm for the above preemptive throughput problem with gain at least $\OPT/482$ and active span at most $K$. Its output is a union of polynomially many intervals with integer endpoints; a compact execution schedule for each selected job can also be produced.
+\end{theorem}
+
+\section{Block counts and the job partition}
+Delete jobs with $p_j>K$ or $p_j>d_j-r_j$, or with nonpositive gain. If $K=0$ or no jobs remain, return the empty schedule. Let $n\ge1$ be the remaining number of jobs. Sort distinct releases and deadlines and partition their horizon into elementary nonempty intervals $I_1,\ldots,I_m$ of lengths $L_i$, where $m\le2n-1$. Every window is a consecutive union of these intervals. For feasibility and gain, an active set is completely specified by integer counts
+\[
+0\le x_i\le L_i,\qquad \sum_i x_i\le K.
+\]
+Realize each count by the first $x_i$ slots of its block. Since all relevant windows are unions of entire blocks, this replacement preserves coverage.
+
+If $K\ge\sum_i L_i$, activate the entire horizon and return every remaining job. If $K<16n^2$, the complete constant-approximation routine of~\cite[Section 4]{CC} is already polynomial in the binary input length, obtaining at least $\OPT/320$ by comparing the exact long-job solution with the short-job approximation. First truncate each elementary block length to $\min(L_i,K)$, preserving all feasible count vectors and reducing the horizon to $mK$ slots. If the truncated horizon has at most $K$ slots, activate it all. Lift truncated counts to the original blocks. Thus we may henceforth assume $K\ge16n^2$.
+
+Partition into three groups: small jobs ($p_j\le K/n$), long jobs ($p_j>K/2$ and not small), and middle jobs ($K/n<p_j\le K/2$). These groups partition the remaining jobs even for $n=1,2$. Write $\OPT_s,\OPT_\ell,\OPT_m$ for their separate optimal gains, each with budget $K$. Restricting a global optimal solution to each group shows
+\[
+\OPT\le\OPT_s+\OPT_\ell+\OPT_m.
+\]
+All small jobs fit simultaneously: choose the earliest $p_j$ slots in every small window and take their union. The union cardinality is at most $\sum_jp_j\le K$, so its gain is exactly $\OPT_s$.
+
+For long jobs we recall an elementary interval argument. Suppose a feasible nonempty selected subset uses $k\le K$ active slots, sorted increasingly. Every selected window contains strictly more than $K/2\ge k/2$ of these slots, hence contains the median slot of rank $h=\lceil k/2\rceil$. If this slot starts at integer time $z$, replace the active set by the $k$ consecutive slots in
+\[
+[z-h+1,z+k-h+1).
+\]
+Slots of rank less than $h$ move toward $z$ from the left, and those of rank greater than $h$ move toward it from the right. Any previously covered window contains $z$ and therefore still contains each previously used slot after this replacement. Extend to length $K$, dropping any slots outside the original horizon afterward. For integer start $s$, the span $[s,s+K)$ covers a given long job iff
+\[
+r_j+p_j-K\le s\le d_j-p_j .
+\]
+Here $p_j\le\min(K,d_j-r_j)$ was ensured by preprocessing. A sweep of the weighted intervals of admissible integer starts (add gain at the left endpoint and subtract it one past the right endpoint) finds an exact solution of value $\OPT_\ell$. No iteration over $K$ or the original horizon is needed. An empty group has gain zero.
+
+\section{Compression of middle jobs}
+Set
+\[
+q=\left\lfloor\frac K{16n^2}\right\rfloor\ge1,
+\qquad K'=\left\lceil\frac Kq\right\rceil+2n .
+\]
+Replace elementary interval $I_i$ by a consecutive compressed block of length
+\[
+L'_i=\min\{\lceil L_i/q\rceil,K'\}.
+\]
+Concatenate blocks in their original order. Each middle-job window consists of the corresponding consecutive compressed blocks; its new processing requirement is $p'_j=\lceil p_j/q\rceil$ and its gain stays unchanged. The compressed budget satisfies $K'\le32n^2+1+2n$, since $\lfloor u\rfloor\ge u/2$ for $u\ge1$. The compressed horizon is at most $mK'$, hence genuinely polynomial.
+
+For any original feasible count vector $x_i$, the rounded-up counts $y_i=\lceil x_i/q\rceil$ satisfy
+\[
+\sum_i y_i\le\lceil K/q\rceil+m\le K',
+\qquad
+y_i\le L'_i .
+\]
+Every originally covered job also satisfies
+\[
+\sum_{i:I_i\subset W_j}y_i
+\ge\left\lceil\frac{\sum_{i:I_i\subset W_j}x_i}{q}\right\rceil\ge p'_j.
+\]
+Thus the compressed optimum is at least $\OPT_m$. Discard any individually infeasible compressed jobs. All remaining compressed middle jobs have short requirements, since
+\[
+p'_j\le\lceil K/(2q)\rceil
+\le(\lceil K/q\rceil+1)/2\le K'/2.
+\]
+Apply the short-job routine of~\cite[Section 4]{CC} to obtain a subset $Y$ of gain at least $\OPT_m/160$ and feasible compressed counts $y_i$ with total at most $K'$. If the compressed horizon is at most $K'$, instead activate it all and select all individually feasible compressed jobs; the same gain bound holds. The routine runs in genuine polynomial time on these compressed data.
+
+\section{Lifting, additive repair, and exact budget recovery}
+First lift to original block counts $x_i=\min(qy_i,L_i)$. These counts total at most $qK'$ and satisfy $x_i\ge qy_i-(q-1)$ by the block capacity bound. For every $j\in Y$,
+\[
+\sum_{i:I_i\subset W_j}x_i\ge qp'_j-m(q-1)\ge p_j-2nq.
+\]
+We repair deficits sequentially. If a job still lacks slots, increase block counts in its window by the missing amount, in any order, subject to unused block capacities. Since $|W_j|\ge p_j$, there is always sufficient remaining capacity. At most $m$ block arithmetic operations are needed per job; there is no iteration per slot. Previously repaired jobs remain covered. Each job's deficit is at most its initial deficit $2nq$, so the total repair cost is at most $2n^2q$. The final active set $B$, consisting of prefixes of the elementary blocks, has cardinality
+\begin{align*}
+L&\le qK'+2n^2q\\
+ &\le K+(2n+1+2n^2)q
+ \le \tfrac{21}{16}K<\tfrac32K.
+\end{align*}
+The last bound uses $q\le K/(16n^2)$ and $n\ge1$. Every job in $Y$ is now fully covered.
+
+If $L\le K$, return this middle-group solution. Otherwise, order all slots of $B$ by time and label their ranks $0,\ldots,L-1$. The active slots within any job's window form a consecutive rank interval. For each $j\in Y$, let $a_j$ be the rank of the first active slot in its window, and fix the $p_j$ consecutive ranks from $a_j$ to $a_j+p_j-1$. Regard ranks modulo $L$. A cyclic window of $K$ consecutive ranks starting at $s$ contains this fixed arc whenever
+\[
+s\in[a_j+p_j-K,a_j]\pmod L .
+\]
+There are $K-p_j+1\ge K/2$ such starts, distinct modulo $L$ since $K<L$. A uniform start therefore covers the fixed arc with probability at least $(K/2)/L>1/3$. By linearity, some cyclic window guarantees gain at least $g(Y)/3\ge\OPT_m/480$.
+
+This averaging argument is derandomized by another endpoint sweep. All $a_j$ are found from prefix sums of the final block counts. Each sufficient range of starts splits into at most two ordinary integer intervals in $[0,L-1]$, so sweep at most $4n$ weighted difference events to find the maximum guaranteed gain. Its chosen cyclic rank window corresponds to one or two ordinary rank intervals. Intersect these with block-prefix rank ranges to recover at most two integer active subintervals per block. This yields exactly $K$ slots and requires no enumeration of $L$ ranks. Additional covered jobs may be included without cost.
+
+\section{Guarantee and complexity}
+Return the highest-gain solution from the three groups. If its gain is $G$, the exact small and long constructions and the middle estimate imply
+\[
+\OPT\le\OPT_s+\OPT_\ell+\OPT_m\le G+G+480G=482G.
+\]
+Every returned solution is feasible with the original exact budget. The branch $K<16n^2$ has the stronger guarantee already discussed.
+
+All non-black-box operations use polynomially many integer endpoints, counts, prefix sums and weighted sweep events. These integers have polynomial bit length in the input size; in particular, sums over all gains add only $O(\log n)$ bits to the largest gain length. The black-box preemptive routine uses time polynomial in its number of jobs and its numeric budget, not gain magnitude (its dynamic program maximizes sums of gains). Its compressed budget and horizon are polynomial in $n$. Lifting and repair manipulate block counts directly. The selected jobs can each execute during their earliest $p_j$ active slots in their window, described by $O(n)$ integer intervals, and unlimited parallelism makes these choices jointly feasible. Both runtime and compact output size are therefore polynomial in the original binary input length. Requiring an explicit listing of every active slot would instead create an unavoidable output-size obstruction.
+
+The result uses the established pseudo-polynomial short-job approximation~\cite{CC} and does not claim that the source's proposed finite-capacity extension has been resolved.
+
+\paragraph{Research disclosure.} This research manuscript was developed with AI assistance and independently checked within the research workflow. It is not represented as externally peer reviewed; priority beyond the cited and searched literature remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{CC} A. Calinescu and G. C\u{a}linescu, On throughput with a span budget, arXiv:2612.36657v1 (December 2026), Sections 2 and 4.
+\bibitem{AH} S. Albers and G. W. van der Heijden, Scheduling to maximize weighted throughput with an active-time budget, arXiv:2608.29418 (2026), WAOA 2026.
+\bibitem{GR} F. Grandoni and T. Rothvo\ss, Pricing on paths: A PTAS for the highway problem, SIAM Journal on Computing 45 (2016), 216--231. Cited as an antecedent of the short-job routine in~\cite{CC}.
+\end{thebibliography}
+\end{document}
+
