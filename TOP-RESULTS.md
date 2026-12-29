@@ -1,6 +1,9 @@
 # One hundred and seventy-six research programs worth reading first
 
 
+**[Sharp model-free quadratic variation approximation law](Probability/Bednorz-Lochowski-TruncatedVariation-Sharp-IteratedLog-Rate-20261229/README.md)** · Exact best possible coefficient √(2Q_t/3) multiplying c√log log(1/c), matching Brownian lower and all-time ordinary continuous-local-martingale maximal equality. Full sharp-rate clause of Section 10 Q4, [seven-page manuscript](Probability/Bednorz-Lochowski-TruncatedVariation-Sharp-IteratedLog-Rate-20261229/manuscript.pdf); the [unrestricted common-set clause](Probability/Bednorz-Lochowski-Adaptive-Tolerances-No-Common-Exceptional-Set-20261229/README.md) was separately refuted. Independently internally audited; priority/external review provisional.
+
+
 ## Flagship addition · 29 December, 02:40 UTC
 
 **[Complete Tutte and random-cluster evaluation-spectrum classification over the complex numbers](Graph-Theory/Miyazaki-Pohoata-Zheng-Tutte-Random-Cluster-Exact-Complex-Spectra-20261229/README.md)**: resolves both qualitative Section 6 questions, including all unit-circle and singular cases. Exactly the hyperbola Q=1 and seven points give polynomially many Tutte values; otherwise exponential multiplicity even among 2-connected simple planar graphs at every sufficiently large exact order. Random-cluster has corresponding classification plus axes. [Eight-page proof](Graph-Theory/Miyazaki-Pohoata-Zheng-Tutte-Random-Cluster-Exact-Complex-Spectra-20261229/manuscript.pdf), two independent cold audits and director reconstruction. Priority and external peer review provisional; this is not the computational-complexity dichotomy or exact growth base.

@@ -1,0 +1,9 @@
+# Sharp iterated-logarithm rate for truncated variation under instant enforcement
+
+**Status:** full sharp-order and optimal universal coefficient answer to the first clause of Question 4 in [Bednorz–Łochowski, arXiv:2612.35867v1](https://arxiv.org/abs/2612.35867v1), with independent internal hard audits and provisional external priority.
+
+For the source continuous model-free scalar martingale with quadratic variation Q, the maximum absolute error between c times its c-truncated variation and Q, divided by c√log log(1/c), has limsup at most √(2Q_t/3) simultaneously on one instantly enforceable set of initial intervals. That universal coefficient is sharp: standard Brownian motion has equality in the positive terminal limsup and the maximal absolute limsup at each fixed time. The classical continuous-local-martingale time change yields the exact maximal absolute limsup √(2[M]_t/3) for all t simultaneously almost surely. No lower equality claimed for every path in the model-free setting. Proof: model-free chain rule with a quartic Neumann corrector, exponential superhedges and scale chaining; matching Brownian two-scale quantitative martingale comparison. The earlier single-scale weak CLT of Łochowski–Miłoś (2013), source play and instant-enforcement calculus, and classical time-change theorems are credited.
+
+[Seven-page manuscript](manuscript.pdf) · [LaTeX source](manuscript.tex). Independent science and proof cold audits of strengthened optimal coefficient, independent geometry and science audits of original sharp order, director review. PDF SHA-256 `82a9da31f50c2e3414b4509831a227c1b3311e6a4b5b7e178596152e1e222b1a`.
+
+Companion: [unrestricted common-exceptional-set obstruction](../Bednorz-Lochowski-Adaptive-Tolerances-No-Common-Exceptional-Set-20261229/README.md) answers the second clause. [Upper BDG endpoint nonblowup](../Bednorz-Lochowski-Outer-BDG-Uniform-Quadratic-Endpoint-20261229/README.md) answers one part of Question 1.
