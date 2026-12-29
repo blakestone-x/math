@@ -118,6 +118,9 @@
 **[Pinwheel Covering is PSPACE-complete ](Graph-Algorithms/Fotakis-Et-Al-Pinwheel-Covering-PSPACE-Complete-20261229/README.md)** · Full perpetual explicit-binary covering complexity, including near-unit density 1<ρ<1+ε, resolves Fotakis et al. §1.3 and Kanellopoulos's stated open transfer. New reverse rank and endpoint mass averaging argument, source Daily compiler and density-one prior credited. Two skeptical cold audits.
 
 
+**[3D clearance-constrained geometric matching APX-hard](Computational-Geometry/Hasic-Alihodzic-Hasanspahic-Clearance-Matching-APX-Hard-3D-20261229/README.md)** · Negative PTAS/QPTAS answer in every d≥3 under standard assumptions, even disconnected input matching with disjoint finite axis-parallel edges, exact L-reduction from cubic independent set. Prior spatial line/subdivision APX hardness credited. No planar or complete graph claim. Two cold audits.
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 **Geometric entropy priority correction (28 December):** [He WRS-P004712-v1](https://worldresearchstate.com/research/papers/WRS-P004712/v/1/) already covers all labelled Euclidean varying-radius regimes, including near-diameter cube and torus. [Exact packet comparison](Probability/Vippathalla-Coon-Badiu-Random-Geometric-Graph-Entropy-All-Fixed-Radii-Exact-Universal-Region-20261226/Priority-Editorial-20261228.md) distinguishes remaining general-norm, dense structural and explicit one-dimensional refinements. All priority provisional.

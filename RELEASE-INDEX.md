@@ -80,6 +80,9 @@
 
 **[Pinwheel Covering is PSPACE-complete ](Graph-Algorithms/Fotakis-Et-Al-Pinwheel-Covering-PSPACE-Complete-20261229/README.md)** · Full perpetual explicit-binary covering complexity, including near-unit density 1<ρ<1+ε, resolves Fotakis et al. §1.3 and Kanellopoulos's stated open transfer. New reverse rank and endpoint mass averaging argument, source Daily compiler and density-one prior credited. Two skeptical cold audits.
 
+
+**[3D clearance-constrained geometric matching APX-hard](Computational-Geometry/Hasic-Alihodzic-Hasanspahic-Clearance-Matching-APX-Hard-3D-20261229/README.md)** · Negative PTAS/QPTAS answer in every d≥3 under standard assumptions, even disconnected input matching with disjoint finite axis-parallel edges, exact L-reduction from cubic independent set. Prior spatial line/subdivision APX hardness credited. No planar or complete graph claim. Two cold audits.
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
