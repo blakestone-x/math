@@ -1,0 +1,330 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\title{Sharp sample-complexity thresholds for correcting bias\\on unknown finite supports}
+\author{Blake Stone\\Independent researcher}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an iid sampler on an unknown finite support whose largest
+and smallest positive atom probabilities have ratio at most a known
+constant $K>1$, we prove a sharp asymptotic phase transition for
+uniform sampling with total variation error $e$. One draw suffices
+when $e\ge (\sqrt K-1)/(\sqrt K+1)$; every tighter fixed tolerance
+requires linear expected oracle draws in the support size. We also
+prove a uniform lower bound in the finer pointwise-bias model
+of Eden, Houen, Narayanan, Rosenbaum and T\v{e}tek (2023):
+even with the support size and sampled indices revealed,
+a sample-only algorithm returning an actual hidden item with
+error at most one quarter of the relative input bias needs
+at least $n/10$ expected draws for every even $n$ and bias
+$0<\gamma\le1/2$. These results allow arbitrary adaptive stopping,
+randomization and guesses of unseen labels. They apply to hidden
+items, not a fully known domain with random index retrieval.
+\end{abstract}
+
+\section{Model, questions and scope}
+
+The oracle returns iid labels from a distribution $p$ supported on
+an unknown finite nonempty set $S$ in a countably infinite universe.
+Every label in $S$ has positive mass. The algorithm has independent
+random bits, may adaptively stop after an almost surely finite
+number $T$ of oracle draws, and may output any label, observed or not.
+There is no independent access to the underlying items.
+Write $U_S$ for the uniform law on $S$ and measure error by
+$\TV(P,Q)=\sup_A|P(A)-Q(A)|$.
+
+Section 6 of Duvignau \cite{Duvignau} asks how bias in an
+unknown-support generator affects output laws and whether it can be
+compensated. We address iid atom-ratio-controlled bias, not changing
+or adversarial distributions. Section 1.1, p.~62:6, of Eden et al.\cite{Eden} asks whether sublinear samples can simulate a uniform
+sample with relative output bias $o(\gamma)$ given pointwise
+input bias $\gamma$. Their sampling access on p.~62:3 reveals the
+index, associated item value, and reference probability for the
+sampled item. We take this access literally as a sample-only
+hidden-item model, even supplying the exact support size and exact
+uniform reference probabilities. If the intended output is merely
+an index of a fully known set $[n]$, independent random bits already
+solve that task; if arbitrary index retrieval of the actual item is
+allowed, the problem is similarly trivial. Known-domain sampling
+correctors such as Canonne, Gouleakis and Rubinfeld \cite{CGR}
+use different access/domain structure, and are not contradicted.
+Our lower bound concerns a nonnegative output law, not signed
+bias-corrected estimators of sums.
+
+\section{Fixed atom ratio: an exact phase transition}
+
+\begin{theorem}
+Fix $K>1$ and $0\le e<1$. Over all unknown finite supports of size
+$n$ and all iid input laws satisfying
+$\max_{i\in S}p_i/\min_{i\in S}p_i\le K$, require
+$\TV(\mathcal L(\mathrm{output}),U_S)\le e$ uniformly.
+The optimal worst-case expected oracle-draw order as $n\to\infty$ is
+\[
+\begin{cases}
+\Theta(1), & e\ge\delta_K,\\
+\Theta_{K,e}(n), & e<\delta_K,
+\end{cases}
+\qquad \delta_K=\frac{\sqrt K-1}{\sqrt K+1}.
+\]
+The upper algorithm need not know $n$. For $K=1$, one draw suffices
+for all $e<1$. The statement is an asymptotic order for fixed $K,e$,
+not an exact finite-$n$ minimax constant.
+\end{theorem}
+
+\subsection{One draw and a constant lower bound}
+
+The numerical threshold is the sharp Hilbert-metric/total-variation
+comparison of Cohen and Fausti \cite{CF}, specialized to the
+uniform law. Here is an elementary proof in this setting.
+Let $H=\{i:p_i\ge1/n\}$, $\theta=|H|/n$. Unless $p=U_S$,
+averaging the high--low comparisons gives
+$p(H)/|H|\le K(1-p(H))/(n-|H|)$ and therefore
+\[
+\TV(p,U_S)=p(H)-\theta\le
+g_K(\theta):=\frac{(K-1)\theta(1-\theta)}{1+(K-1)\theta}.
+\]
+The maximum over $[0,1]$ occurs at
+$\theta_*=1/(\sqrt K+1)$ and equals $\delta_K$.
+Weights $K$ on $h$ labels and $1$ on the remaining $n-h$
+attain $g_K(h/n)$, so the supremum over $n$ is precisely $\delta_K$.
+
+For any algorithm with error $e<1$, let $q=\Pp(T=0)$.
+Its output on this event has a fixed subprobability law of mass $q$,
+independent of input. For every $\eta>0$ choose $n$ distinct
+labels with total subprobability mass below $\eta$.
+Taking those labels as the support of a uniform oracle gives
+$e\ge q-\eta$. Thus $q\le e$, and $\E T\ge1-e$.
+This proves the constant-order lower bound, not exact optimality
+of one draw.
+
+\subsection{Linear lower bound below the threshold}
+
+Put $\theta=\theta_*$ and choose $\alpha>0$ small enough that
+$\theta>2\alpha$ and
+\[
+q_0=\frac{K(\theta-2\alpha)}
+{1-\theta+\alpha+K(\theta-2\alpha)}>\theta+e .
+\]
+Such a choice exists since the expression at $\alpha=0$ equals
+$\theta+\delta_K$.
+
+For sufficiently large $n$, draw a hidden $n$-subset $S$ uniformly
+from a fixed collection of $L=n^2+n$ labels, and then a hidden
+$h=\lfloor\theta n\rfloor$-subset $H$ uniformly from $S$.
+Give high labels weight $K$, other support labels weight $1$,
+and normalize by $D=Kh+n-h$. Each input meets the ratio promise.
+For the input-dependent test set
+$B=H\cup(\mathrm{universe}\setminus S)$, the target mass is
+$h/n\le\theta$. Uniform correctness implies
+\begin{equation}\label{bad}
+\Pp(\mathrm{output}\in B)\le\theta+e
+\end{equation}
+also after mixing over hidden inputs.
+
+Condition on a stopped transcript of $t\le\alpha n$ draws and
+the independent bits controlling stopping and output. Its observed
+label set $O$ has $M\le t$ elements, with multiplicities $r_i$.
+The likelihood of a hidden assignment is zero unless $O\subseteq S$;
+otherwise it is $D^{-t}K^{\sum_{j\in H}r_j}$.
+The internal bits and stopping decisions change no likelihood ratio
+for a fixed transcript and bits.
+
+If the output $i$ lies in $O$, reveal $S$ and the high/low statuses
+of all other $M-1$ observed labels. At least $h-M+1$ high
+and at most $n-h$ low labels remain. The prior is exchangeable on
+the remaining positions; the sole likelihood factor involving their
+statuses is $K^{r_i}$ if $i$ is high. Posterior high-to-low odds
+for $i$ are thus at least
+\[
+K^{r_i}\frac{h-M+1}{n-h}\ge
+K\frac{\theta-2\alpha}{1-\theta+\alpha}
+\]
+for all $n\ge1/\alpha$. If no low status is available,
+the posterior high probability is one. Averaging over revealed
+information preserves the lower probability $q_0$.
+
+If the output is not observed, an unobserved candidate label has
+posterior support-membership probability exactly
+$(n-M)/(L-M)$ by exchangeability of the zero-count labels.
+For sufficiently large $n$, the probability of being outside
+$S$ is at least $1-n/(L-\alpha n)\ge q_0$.
+Labels outside the candidate collection are certainly outside
+$S$. This also covers $t=0$ and does not require the algorithm
+to treat label names symmetrically.
+
+Every short transcript therefore has conditional bad-event
+probability at least $q_0$. By \eqref{bad},
+\[
+\Pp(T>\alpha n)\ge 1-\frac{\theta+e}{q_0}>0,
+\qquad
+\E T\ge\alpha n\left(1-\frac{\theta+e}{q_0}\right).
+\]
+The mixture is finite, so some fixed admissible input has at least
+this expected cost (with infinite expectation included). This
+proves the desired lower bound.
+
+\subsection{Linear exact upper bound}
+
+For completeness, the matching upper uses the classical analytic
+Bernoulli factory of Nacu and Peres \cite{NP}, Theorem 2 and
+Proposition 21, not a new factory theorem.
+Choose an integer $L_0>K$ and draw a baseline label $b$.
+On each independent trial, propose $i$ from the oracle.
+If $i=b$, accept with probability $1/L_0$. Otherwise,
+repeatedly draw until one of $\{b,i\}$ appears, producing
+a coin with probability $q=p_b/(p_b+p_i)$. Fresh races
+produce iid coins. The analytic function
+\[
+f(q)=\frac{q}{L_0(1-q)}
+\]
+on the compact interval
+$[1/(K+1),K/(K+1)]$ has values uniformly inside $(0,1)$.
+The cited factory produces a coin with probability $f(q)$
+using a uniformly bounded expected number $M_K$ of input coins.
+Accept $i$ when that coin succeeds, and repeat trials until acceptance.
+
+Conditional on $b$, the probability that a trial accepts any
+particular $i$ is $p_i p_b/(L_0p_i)=p_b/L_0$, so the accepted
+label is exactly uniform. Every atom has probability at least
+$1/(Kn)$, making each race cost at most $Kn/2$ in expectation
+and the trial success probability $np_b/L_0\ge1/(KL_0)$.
+The indicator of making a fresh race depends on preceding
+randomness, so expected race costs sum to at most $KnM_K/2$
+per trial. The indicator of reaching a trial depends only on
+previous trials; the expected total is therefore at most
+$1+KL_0(1+KnM_K/2)=O_K(n)$, regardless of correlation
+within a trial between its cost and success. All stopping times
+are almost surely finite. This finishes the theorem.
+
+\section{Uniform small-bias obstruction with sampled indices}
+
+\begin{theorem}
+Let $n\ge2$ be even, $0<\gamma<1$, and
+$x_1,\ldots,x_n$ distinct hidden labels. Each oracle draw returns
+$(i,x_i,1/n)$ where the unknown index law $Q$ satisfies
+$(1-\gamma)/n\le Q(i)\le(1+\gamma)/n$.
+The algorithm may know $n,\gamma$ and use independent random bits.
+Suppose it returns an actual-item guess with uniform total variation
+error at most $e$ from the uniform law on the hidden labels,
+over all arrays and admissible $Q$. Then
+\[
+\sup_{x,Q}\E T\ge
+\frac{n[\gamma/2-e]_+}
+{\gamma+\tfrac12\log((1+\gamma)/(1-\gamma))}.
+\]
+In particular, $\sup\E T\ge n/10$ for every
+$0<\gamma\le1/2$ and $e\le\gamma/4$.
+No uniform-in-$\gamma$ upper bound is asserted.
+\end{theorem}
+
+\begin{proof}
+Let $K=(1+\gamma)/(1-\gamma)$. Choose a hidden $n/2$-subset
+$H$ of indices uniformly, with index probabilities
+$(1+\gamma)/n$ on $H$ and $(1-\gamma)/n$ elsewhere.
+Independently choose the hidden item array uniformly from the
+ordered injections into a finite label collection of size
+$L\ge n+2n/(1-\gamma)$. This collection is merely a device
+for the lower-bound distribution. The test set
+$B=\{x_i:i\in H\}\cup(\mathrm{universe}\setminus\{x_1,\ldots,x_n\})$
+has target mass exactly $1/2$, so the mixture satisfies
+$\Pp(\mathrm{output}\in B)\le1/2+e$.
+
+Condition on a stopped transcript of $t$ draws and the independent
+bits determining output. Let $r_j$ be the counts, and
+$p_j=\Pp(j\in H\mid\mathrm{transcript,bits})$.
+The high-set posterior has weights proportional to
+$\prod_{j\in H}K^{r_j}$, independently of the unseen portion
+of the item injection, and $\sum_jp_j=n/2$.
+On the event that precisely one of $i,j$ is high,
+swapping their statuses is a bijection of assignments with
+likelihood ratio $K^{r_i-r_j}$. Thus, writing $I_j=1_{j\in H}$,
+\begin{equation}\label{swap}
+p_i-p_j=\tanh\big((r_i-r_j)\log K/2\big)
+\Pp(I_i\ne I_j\mid\mathrm{transcript,bits}).
+\end{equation}
+This identity is also valid for $i=j$. Its right-hand side is
+always at least $-r_j\log K/2$.
+
+Suppose the output is a revealed item $x_i$, so $r_i\ge1$.
+Let $M$ be the number of observed indices. If $M\le n/2$,
+each of the $n-M$ unobserved indices has, conditional on $I_i$,
+probability at least $(n/2-M)/(n-M)$ of opposite status:
+at least $n/2-M$ unobserved positions have either status and
+their posterior positions are exchangeable.
+For unobserved $j$ the hyperbolic tangent in \eqref{swap}
+is at least $\tanh(\log K/2)=\gamma$. Their total contribution
+is at least $\gamma(n/2-M)$. If $M>n/2$ each such
+contribution is nonnegative, so the same lower bound holds,
+also when there are no unobserved indices.
+For observed indices use the unconditional negative lower bound
+and $\sum_jr_j=t$. We obtain
+\[
+n(p_i-1/2)=\sum_j(p_i-p_j)
+\ge \gamma(n/2-M)-\tfrac12t\log K
+\ge n\gamma/2-t(\gamma+\tfrac12\log K).
+\]
+
+If instead the output is not revealed, its conditional probability
+of lying outside the actual array is at least
+$1-(n-M)/(L-M)\ge 1-n/(L-n)\ge(1+\gamma)/2$,
+by exchangeability of the remaining injection; outside the
+candidate collection this probability is one.
+Thus in both cases the conditional bad-event probability is at least
+$1/2+\gamma/2-t(\gamma+\tfrac12\log K)/n$.
+Averaging over the transcript and bits yields
+\[
+1/2+e\ge\Pp(\mathrm{output}\in B)\ge
+1/2+\gamma/2-(\gamma+\tfrac12\log K)\E T/n.
+\]
+If the mixture mean is infinite the lower bound is automatic;
+otherwise rearrange and select one fixed input attaining at least
+the mixture mean. For $\gamma\le1/2$,
+$\log K=2\int_0^\gamma (1-s^2)^{-1}\,ds\le3\gamma$.
+The stated $n/10$ follows.
+\end{proof}
+
+One draw has worst-case TV exactly $\gamma/2$ in this pointwise
+model, attained by the equal high/low halves.
+A pointwise relative output guarantee $\varepsilon$ entails
+TV at most $\varepsilon/2$ provided the output is supported
+on the actual items. Thus output bias $o(\gamma)$ requires
+linear expected draws in the hidden-item model, uniformly for
+small $\gamma$, even along sequences $\gamma\to0$.
+For every fixed $\gamma<1$ the preceding factory gives
+$O_\gamma(n)$ exact correction, since the atom ratio is bounded
+by $(1+\gamma)/(1-\gamma)$. No claim is made for a
+uniform-in-$\gamma$ upper constant or for an output law on
+known indices instead of unknown actual items.
+
+\section*{Verification and disclosure}
+The arguments are mathematical proofs; the authors' source questions
+are distinguished from our specified access models above.
+AI-assisted discovery, drafting and independent internal checking
+were used. This is a public research manuscript, not a claim of
+external peer review or comprehensive priority.
+
+\begin{thebibliography}{9}
+\bibitem{Duvignau} R. Duvignau, \emph{Sampling from an Unknown Uniform
+Generator}, arXiv:2612.39867v1 (2026), Section 6.
+\bibitem{Eden} T. Eden, J. B. T. Houen, S. Narayanan, W. Rosenbaum
+and J. T\v{e}tek, \emph{Bias Reduction for Sum Estimation},
+APPROX/RANDOM 2023, LIPIcs 275, 62:1--62:21.
+doi:10.4230/LIPIcs.APPROX/RANDOM.2023.62.
+\bibitem{CGR} C. L. Canonne, T. Gouleakis and R. Rubinfeld,
+\emph{Sampling Correctors}, SIAM J. Comput. 47 (2018),
+1373--1423. doi:10.1137/16M1076666.
+\bibitem{CF} S. N. Cohen and E. Fausti,
+\emph{Hyperbolic contractivity and the Hilbert metric on probability measures},
+arXiv:2309.02413 (2023).
+\bibitem{NP} Ş. Nacu and Y. Peres,
+\emph{Fast simulation of new coins from old},
+Ann. Appl. Probab. 15 (2005), 93--115.
+doi:10.1214/105051604000000549.
+\end{thebibliography}
+\end{document}

@@ -5,3 +5,5 @@ For every fixed known atom-ratio bound K>1, exact uniformization from an unknown
 [PDF manuscript](manuscript.pdf) · [LaTeX source](manuscript.tex)
 
 **Status:** internally audited proof, not external peer review or absolute priority determination.
+
+[Companion sharp approximate threshold and 2023 sample-corrector lower bound](../Eden-Houen-Narayanan-Rosenbaum-Tetek-SampleCorrectors-SharpThreshold-20261229/README.md).
