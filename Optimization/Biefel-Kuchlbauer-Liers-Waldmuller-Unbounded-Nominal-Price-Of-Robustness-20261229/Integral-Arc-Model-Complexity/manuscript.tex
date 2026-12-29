@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{The complexity of integral arc-model robust maximum flow}
+\author{}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The integral arc model for robust maximum flow was left without a complexity classification by Biefel, Kuchlbauer, Liers and Waldm\"uller. We prove strong NP-completeness for every fixed positive number of arc failures, even on directed acyclic multigraphs with unit capacities. When the number of failures is an input parameter, deciding whether the optimum is positive is NP-complete on the same class, ruling out any finite multiplicative approximation in polynomial time unless $\mathrm{P}=\mathrm{NP}$. Our proof is an exact reduction from three-dimensional matching. We also show why parallel arcs matter: in the source's precise arc model every simple directed graph has robust optimum zero when at least one arc may fail. The source's static-to-dynamic embedding transfers the integral hardness to the dynamic arc model.
+\end{abstract}
+
+\section{Problem statement}
+The arc model (AM) for static robust flow, introduced by Bertsimas et al.~\cite{BNS}, assigns a nonnegative variable $x_e$ to each arc $e$ of a directed network with source $s$, sink $t$, and capacity $u_e$. No arc enters $s$ or leaves $t$. Every intermediate vertex lies on a simple directed $s$--$t$ path. A failure scenario is a subset $F$ of at most $\Gamma$ arcs. For every intermediate vertex $v$ and every scenario the model imposes
+\[
+\sum_{\substack{e\in\delta^-(v)\\e\notin F}}x_e
+\ \ge\
+\sum_{e\in\delta^+(v)}x_e ,
+\tag{1}
+\]
+together with $0\le x_e\le u_e$. Importantly, the right side is the entire nominal outgoing arc flow. The objective is the minimum surviving flow into the sink:
+\[
+R(x)=\min_{|F|\le\Gamma}
+\sum_{\substack{e\in\delta^-(t)\\e\notin F}}x_e.
+\]
+This is equations (AM.1)--(AM.3) in Section 3.1 of Biefel et al.~\cite{BK}. In the integral arc model every $x_e$ is an integer. The fractional model is polynomially solvable~\cite{BNS}. Biefel et al.\ explicitly leave the complexity of the integral arc and dynamic arc models open in Sections 3.4, 4.10 and 5. Their integral \emph{path} model is a different problem, whose known polynomial algorithm for one failure does not apply to integral arc variables. Their network model permits parallel arcs, which are explicitly used in, for example, Proposition 3.9 of~\cite{BK}.
+
+\begin{theorem}
+For each fixed integer $\Gamma\ge1$, deciding whether the optimum of the integral static arc model is at least a given threshold is strongly NP-complete, even for acyclic directed multigraphs with unit capacities. When $\Gamma$ is part of the input, positivity of the optimum is NP-complete on the same class.
+\end{theorem}
+
+\section{Unit-capacity constraints}
+With unit capacities, the integral variables are in $\{0,1\}$. Let $I_v$ and $O_v$ denote the numbers of selected arcs entering and leaving an intermediate vertex $v$. Condition (1) for all scenarios is equivalent to
+\[
+O_v\le \max\{0,I_v-\Gamma\}.
+\tag{2}
+\]
+Indeed, a scenario can delete any $\min(I_v,\Gamma)$ selected incoming arcs, and no scenario can delete more. Conditions (2) at the individual intermediate vertices imply all the scenario constraints (1). If $Z$ is the number of selected arcs entering $t$, then likewise
+\[
+R(x)=\max\{0,Z-\Gamma\}.
+\tag{3}
+\]
+Thus a selection of arcs is a polynomial-size certificate and its validity and objective can be checked using only incoming and outgoing counts, even for variable $\Gamma$.
+
+More generally, binary integral flows on arbitrary integral capacities have a polynomial verification procedure: at each intermediate vertex subtract the sum of the at most $\Gamma$ largest incoming loads, and compare to the outgoing sum. The same rule evaluates the objective at the sink. This gives membership in NP without enumerating scenarios.
+
+\section{Reduction from three-dimensional matching}
+Let $A,B,C$ be disjoint finite sets and let $\mathcal H\subseteq A\times B\times C$ be a collection of triples. A matching is a subset of triples such that no two share an element. Write $\nu$ for the maximum matching cardinality. Its decision version is the classical NP-complete three-dimensional matching problem~\cite{Karp}. Remove elements in no triple.
+
+Construct a network as follows, with all listed vertices distinct and every arc of unit capacity.
+For each element $e$ of $A\cup B\cup C$, introduce vertex $v_e$ and $\Gamma+1$ parallel arcs from $s$ to $v_e$. For every triple $j=(a,b,c)\in\mathcal H$, introduce two vertices $g_j,h_j$ and the five arcs
+\[
+v_a\to g_j,\quad v_b\to g_j,\quad g_j\to h_j,\quad
+v_c\to h_j,\quad h_j\to t.
+\]
+Add $\Gamma-1$ parallel arcs from $s$ to $g_j$ and $\Gamma-1$ from $s$ to $h_j$. For $\Gamma=1$ these last sets are empty. There are no other arcs.
+
+The network is acyclic, topologically ordered by $s$, all element vertices, all first gates $g_j$, all second gates $h_j$, then $t$. Every intermediate vertex is on an $s$--$t$ path since isolated elements were removed.
+
+Each element vertex has exactly $\Gamma+1$ incoming arcs, so by (2) at most one selected outgoing arc. Each gate vertex has exactly $\Gamma+1$ incoming arcs and one outgoing arc. If its outgoing arc is selected, (2) forces every incoming arc to be selected. Consequently a selected output $h_j\to t$ forces $v_c\to h_j$ and $g_j\to h_j$ to be selected; the latter forces $v_a\to g_j$ and $v_b\to g_j$. It follows that each selected triple consumes one outgoing element arc at every one of its three elements. Since no element can supply two selected outgoing arcs, the triples with selected outputs form a matching. Thus $Z\le\nu$ for every feasible integral arc flow.
+
+Conversely, given any matching, select all $\Gamma+1$ input arcs into each used element and its one outgoing arc to the corresponding gate. For each selected triple, select all input and output arcs of its two gate vertices, including their source-support arcs. Select nothing else. At any used element or gate the incoming count is exactly $\Gamma+1$ and the outgoing count exactly one, so (2) holds. All unused vertices have zero counts. The resulting $Z$ is the matching size. By (3), the integral robust optimum on the constructed instance is exactly
+\[
+\boxed{\max\{0,\nu-\Gamma\}.}
+\tag{4}
+\]
+
+For fixed $\Gamma$, take $\Gamma+1$ disjoint copies of a given three-dimensional matching instance of positive target $K$, with the constructed networks sharing only $s$ and $t$. The matching number is multiplied by $\Gamma+1$. Set the robust decision threshold to $(\Gamma+1)K-\Gamma\ge1$. Equation (4) proves equivalence to the original matching decision. The replication factor is constant for fixed $\Gamma$, the target is polynomially bounded on the nontrivial inputs, and all capacities are one. This proves strong NP-completeness.
+
+For variable $\Gamma$, use a single three-dimensional matching instance with target $K\ge2$ and set $\Gamma=K-1$. We may assume $K\le\min\{|A|,|B|,|C|\}$, as larger targets are immediate no-instances. The construction remains polynomial in input size and the optimum in (4) is positive exactly when $\nu\ge K$. This proves NP-completeness of deciding positivity.
+
+\begin{corollary}
+Unless $\mathrm{P}=\mathrm{NP}$, the integral arc model with variable $\Gamma$ has no polynomial-time algorithm with a finite multiplicative approximation guarantee on all instances, even on unit-capacity acyclic directed multigraphs.
+\end{corollary}
+Indeed, such a maximization algorithm must return a positive feasible value whenever the optimum is positive, and cannot return a positive value when it is zero. The positivity decision would thereby be polynomial.
+
+\section{Why simple directed graphs are different}
+The use of parallel arcs in the theorem is essential for this model, not an artifact of the reduction. Suppose there are at most $\Gamma$ direct source arcs into every intermediate vertex. At each intermediate vertex $v$, apply (1) to the scenario deleting its entire set of incoming arcs directly from $s$. Thus the nominal outgoing arc load at $v$ is at most the incoming load from vertices other than $s$. Sum these inequalities over all intermediate vertices: every internal arc load cancels. As $s$ has no incoming arc and $t$ has no outgoing arc, the remaining inequality is that the sum of all loads on arcs from intermediate vertices into $t$ is at most zero. They are nonnegative, so all are zero.
+
+Hence all nominal flow reaching the sink must use direct $s$--$t$ arcs. On a simple directed graph there is at most one such arc, which is destroyed by an allowed scenario when $\Gamma\ge1$. This shows that every simple directed graph has robust arc-model optimum zero, for either fractional or integral variables and arbitrary capacities. Our hardness instead concerns the multigraph convention explicitly used in~\cite{BK}.
+
+\section{Dynamic transfer}
+The dynamic arc model (DAM) in~\cite[Section 4.3]{BK} assigns $x_e(\theta)$ at each integer time in $[T]=\{1,\ldots,T\}$, with zero extension outside this set. For nominal traversal times $\tau_e$ and additional delays $\delta_e$, the local robust conservation condition uses incoming flow at its scenario-dependent dispatch time and all nominal outgoing flow at the current time.
+
+As explicitly observed in Section 4.4 of~\cite{BK}, the static models embed in their dynamic counterparts with $T=1$, all nominal traversal times zero, and all additional delays one. At the single time, an incoming arc without delay carries its same-time flow and a delayed arc contributes zero. Therefore (DAM.2) is precisely (1), capacities agree, and (DAM.1) equals the static robust objective. Integral variables are preserved. This transfers the theorem and the positivity inapproximability to integral DAM, already for $T=1$ and unit capacities on acyclic multigraphs. This is a use of the source's known embedding, not a new static-to-dynamic reduction.
+
+\paragraph{Scope and disclosure.}
+These conclusions concern the integral arc model, not the integral path model or the fractional arc model. This research manuscript was developed with AI assistance and independently checked within the research workflow. It is not represented as externally peer reviewed; priority beyond the cited and searched literature remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{BK} C. Biefel, M. Kuchlbauer, F. Liers, and L. Waldm\"uller, Robust static and dynamic maximum flows, Journal of Combinatorial Optimization 49 (2025), article 78, doi:10.1007/s10878-025-01298-z.
+\bibitem{BNS} D. Bertsimas, E. Nasrabadi, and S. Stiller, Robust and adaptive network flows, Operations Research 61 (2013), 1218--1242, doi:10.1287/opre.2013.1200.
+\bibitem{Karp} R. M. Karp, Reducibility among combinatorial problems, in Complexity of Computer Computations, Plenum Press (1972), 85--103.
+\end{thebibliography}
+\end{document}
+

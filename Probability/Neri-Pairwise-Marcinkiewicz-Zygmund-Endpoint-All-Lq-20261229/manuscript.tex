@@ -1,0 +1,231 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\title{The pairwise Marcinkiewicz--Zygmund endpoint in \(L^q\), \(1<q<2\)}
+\author{Blake Stone\\Independent research note}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Neri leaves open whether \(\ell_q\), \(1<q<2\), is of pairwise Marcinkiewicz--Zygmund type \(q\). We prove the affirmative endpoint for arbitrary pairwise independent identically distributed mean-zero random elements with finite \(q\)-moment, and more generally for strongly measurable random elements of \(L^q\) over any sigma-finite measure space. The proof caps the individual coordinates at probability quantiles. For the capped variables, an orthogonal-block maximal estimate sensitive to the probability of a nonzero observation leads to summable dyadic maxima. For the large-coordinate residual, its empirical \(q\)-mass vanishes by the scalar pairwise strong law, while the pair-interaction error is summable by a forward quantile convolution. The result concerns the ordinary strong law, not the variational endpoint already known to fail.
+\end{abstract}
+
+\section{The endpoint}
+Let \(1<q<2\). In a Banach space \(B\), the pairwise Marcinkiewicz--Zygmund law at exponent \(q\) asks whether, for every pairwise independent, identically distributed sequence \((X_i)\) of \(B\)-valued random elements with \(\E\norm{X_1}^q<\infty\) and Bochner mean zero,
+\[
+ n^{-1/q}\sum_{i=1}^n X_i\longrightarrow 0\quad\text{almost surely}.
+\]
+Neri \cite[Corollary 1.13 and Remark 1.14(ii)]{neri} establishes the strict regimes for \(\ell_q\) through pairwise type and asks precisely about the ordinary strong-law endpoint when \(1<q<2\). The variational strong-law endpoint fails already for independent identically distributed variables by his stable-type characterization; the ordinary independent case is classical by de Acosta \cite{deacosta}. A von Bahr--Esseen bound of pairwise type \(q\), available for these spaces, does not by itself provide the almost-sure endpoint.
+
+\begin{theorem}\label{main}
+For every \(1<q<2\), every pairwise independent identically distributed sequence of strongly measurable random elements of real \(L^q(S,\nu)\), with \((S,\nu)\) sigma-finite, \(\E\norm{X_1}_{L^q}^q<\infty\) and \(\E X_1=0\), satisfies
+\[
+ \lim_{n\to\infty}\frac{\norm{\sum_{i=1}^n X_i}_{L^q}}{n^{1/q}}=0
+ \quad\text{almost surely}.
+\]
+In particular, \(\ell_q\) is of pairwise Marcinkiewicz--Zygmund type \(q\).
+\end{theorem}
+We first prove the assertion for \(\ell_q\) (counting measure), and then explain the general representative and measurability issues. No independence of the coordinates within a single random vector is required.
+
+\section{A sparsity-sensitive scalar maximum}
+
+\begin{lemma}\label{maxlemma}
+Let \(Y_1,\ldots,Y_N\) be pairwise independent, identically distributed real variables with \(|Y_i|\le1\) and \(\PP(Y_i\ne0)\le p\), where \(0<p\le1\). Then
+\[
+ \left(\E\max_{k\le N}\left|\sum_{i=1}^k(Y_i-\E Y_i)\right|^2\right)^{1/2}
+ \le C\sqrt{Np}\,[1+\log(2+Np)]
+\]
+for an absolute constant \(C\).
+\end{lemma}
+
+\begin{proof}
+If \(Np<1\), the maximum is at most \(\sum_i |Y_i|+Np\) and
+\[
+ \E\left(\sum_i |Y_i|\right)^2\le Np+(Np)^2
+\]
+by pairwise independence. Otherwise split the indices into consecutive blocks of lengths \(L_r\le L=\lceil1/p\rceil\). There are \(M=\lceil N/L\rceil\le Np+1\) blocks. Their centered block sums \(B_r\) are orthogonal in \(L^2\), since each covariance between distinct individual variables is zero, and \(\sum_r\E B_r^2\le Np\).
+
+The Rademacher--Menshov maximal inequality for orthogonal variables gives
+\[
+ \left(\E\max_{r\le M}\left|\sum_{s=1}^r B_s\right|^2\right)^{1/2}
+ \le C\log(2+M)\left(\sum_{s=1}^M\E B_s^2\right)^{1/2}.
+\]
+For completeness, pad to a power of two, decompose every prefix into at most one dyadic interval on each scale, and apply Cauchy--Schwarz. The squared maximum is bounded by the number of scales times the sum of the squared sums over all dyadic intervals. Orthogonality implies that the expected sum over each scale equals \(\sum_s\E B_s^2\), proving the stated bound.
+
+The deviation within block \(r\) from its left endpoint is bounded by
+\[
+ D_r=\sum_{i\ \text{in block }r}|Y_i|+L_rp.
+\]
+Since \(L_rp\le2\), the same pairwise calculation gives \(\E D_r^2\le C L_rp\). Hence \(\E\max_r D_r^2\le C Np\). Combining the block-endpoint and within-block estimates proves the lemma. If \(p=0\), the centered variables are zero and the corresponding bound is trivial.
+\end{proof}
+
+\section{Probability quantiles}
+
+For a nonnegative scalar \(A\) with \(\E A^q<\infty\), put
+\[
+ p(u)=\PP(A>u),\qquad
+ t_m=\inf\{u\ge0:p(u)\le2^{-m}\},\qquad
+ a_m=2^{-m/q}t_{m+1}\quad(m\ge0).
+\]
+These are finite, \(t_0=0\), \(t_m\) is nondecreasing, and \(p(t_m)\le2^{-m}\) by right continuity. Repeated and zero quantiles are permitted.
+
+\begin{lemma}\label{quantile}
+The quantiles satisfy
+\[
+ \sum_{m\ge0}a_m^q\le4\E A^q,\qquad
+ \E[A^r\ind_{\{A>t_n\}}]\le\sum_{m\ge n}2^{-m(1-r/q)}a_m^r
+ \quad(0<r\le q).
+\]
+\end{lemma}
+\begin{proof}
+For the decreasing quantile \(Q(s)=\inf\{u\ge0:p(u)\le s\}\), \(0<s<1\), \(Q(U)\) has law \(A\) for a uniform \(U\) on \((0,1)\). Indeed \(Q(s)>u\) exactly when \(s<p(u)\), with irrelevant endpoint equalities. Thus \(t_m=Q(2^{-m})\) for \(m\ge1\), and on the disjoint intervals \(s\in(2^{-m-2},2^{-m-1})\) we have \(Q(s)\ge t_{m+1}\). It follows that
+\[
+ 2^{-m}t_{m+1}^{q}
+ \le4\int_{2^{-m-2}}^{2^{-m-1}}Q(s)^q\,ds.
+\]
+Sum these inequalities. For the other bound use the strict tail convention:
+\[
+ \E[A^r\ind_{\{A>t_n\}}]
+ \le\int_0^{2^{-n}}Q(s)^r\,ds
+ \le\sum_{m\ge n}2^{-m}t_{m+1}^r.
+\]
+The final inequality follows by partitioning the integration range at consecutive dyadic points; substituting \(a_m\) gives the claim.
+\end{proof}
+
+\section{Capped coordinates}
+
+Throughout this section use \(N=2^n\). For each coordinate \(j\) of \(\ell_q\) let \(\xi_i=X_i(j)\), \(A_j=|\xi_1|\), with its own quantiles \(t_{j,m}\) and weights \(a_{j,m}\) from Lemma~\ref{quantile}. Split the vector coordinatewise at its dyadic-time quantile:
+\begin{align*}
+ T_i^n(j)&=\operatorname{sgn}(\xi_i)\min(|\xi_i|,t_{j,n}),\\
+ R_i^n(j)&=X_i(j)-T_i^n(j).
+\end{align*}
+Both pieces belong to \(\ell_q\), are norm bounded by \(\norm{X_i}_q\), and, for a fixed \(n\), are measurable functions of \(X_i\). In particular each sequence is pairwise independent and identically distributed and its Bochner means exist. We will control the two centered sums separately.
+
+Write \(H^d_{N,j}=\max_{k\le N}|\sum_{i\le k}(T_i^n(j)-\E T_i^n(j))|\). By the layer representation
+\[
+ T_i^n(j)=\int_0^{t_{j,n}}\operatorname{sgn}(\xi_i)
+                  \ind_{\{|\xi_i|>u\}}\,du,
+\]
+Minkowski's inequality and Lemma~\ref{maxlemma}, with \(p_j(u)=\PP(A_j>u)\), give
+\[
+ N^{-1/q}\norm{H^d_{N,j}}_{L^2(\PP)}
+ \le C N^{1/2-1/q}\int_0^{t_{j,n}}
+       \sqrt{p_j(u)}[1+\log(2+Np_j(u))]\,du.
+\]
+On each interval \([t_{j,m},t_{j,m+1})\), \(m<n\), the probability is at most \(2^{-m}\). Its length is at most \(t_{j,m+1}=2^{m/q}a_{j,m}\). We obtain
+\begin{equation}\label{dense}
+ N^{-1/q}\norm{H^d_{N,j}}_{L^2(\PP)}
+ \le C\sum_{m=0}^{n-1}(n-m+1)
+       2^{-(n-m)(1/q-1/2)}a_{j,m}.
+\end{equation}
+At \(n=0\) both sides are zero. All integrals are legitimate for a fixed \(j,n\) since the cap is finite and the integrands are bounded; no independence over \(u\) is used.
+
+The kernel \(h_l=(l+1)2^{-l(1/q-1/2)}\), \(l\ge1\), belongs to \(\ell_1\) since \(q<2\). Use \(L^2\) domination of \(L^q\) in \eqref{dense} and the discrete Young convolution bound, with zero extension to negative indices. Lemma~\ref{quantile} gives
+\[
+ \sum_{n\ge0}2^{-n}\E(H^d_{2^n,j})^q
+ \le C_q\sum_{m\ge0} a_{j,m}^q
+ \le C_q \E |X_1(j)|^q .
+\]
+Summing over \(j\) by Tonelli, and bounding a maximum of a sum of nonnegative terms by the sum of the maxima, yields
+\begin{equation}\label{densefinal}
+ \sum_{n\ge0}\E\left[\frac1{2^n}
+   \max_{k\le2^n}\norm{\sum_{i\le k}(T_i^n-\E T_i^n)}_q^q\right]
+ \le C_q\E\norm{X_1}_q^q<\infty .
+\end{equation}
+In particular the normalized maximum of the centered capped sum tends to zero almost surely.
+
+\section{Large-coordinate residuals}
+
+Define \(B_{i,j}=|X_i(j)|\ind_{\{|X_i(j)|>t_{j,n}\}}\), where \(n\) and \(N=2^n\) are still fixed. For any nonnegative \(b_1,\ldots,b_N\) one has
+\[
+ \left(\sum_i b_i\right)^q
+ \le\sum_i b_i^q+C_q\sum_{i<l}b_i^{q-1}b_l.
+\]
+To check this, note that \((A+b)^q-A^q-b^q\le C_q A^{q-1}b\) for \(A,b\ge0\): if \(b\le A\) use the mean value theorem, and if \(b>A\) use \(b^{q-1}A\le A^{q-1}b\). Iterate and use subadditivity of the power \(q-1\). Hence, using \(|R_i^n(j)|\le B_{i,j}\),
+\begin{equation}\label{sparse}
+ N^{-1}\max_{k\le N}\norm{\sum_{i\le k}R_i^n}_q^q
+ \le D_n+C_q C_n,
+\end{equation}
+where
+\[
+ D_n=N^{-1}\sum_{i\le N}\sum_j B_{i,j}^q,\qquad
+ C_n=N^{-1}\sum_j\sum_{i<l\le N}B_{i,j}^{q-1}B_{l,j}.
+\]
+
+\paragraph{The individual mass.}
+For any fixed \(n_0\) the scalar variables
+\[
+ D_i^{n_0}=\sum_j|X_i(j)|^q\ind_{\{|X_i(j)|>t_{j,n_0}\}}
+\]
+are integrable, pairwise independent and identically distributed. Etemadi's scalar strong law \cite{etemadi} implies that for \(n\ge n_0\),
+\[
+ D_n\le N^{-1}\sum_{i\le N}D_i^{n_0}
+ \longrightarrow \E D_1^{n_0}\quad\text{as an upper bound, a.s.}
+\]
+Intersect these events over \(n_0\). For each coordinate the nested tail events have probability at most \(2^{-n_0}\) and therefore decrease to a null event. Dominated convergence on probability space times counting measure gives \(\E D_1^{n_0}\to0\) and then \(D_n\to0\) almost surely. This argument does not assume that the sequence of expected tail masses is summable.
+
+\paragraph{The interaction mass.}
+Pairwise independence for distinct \(i,l\) gives
+\[
+ \E C_n\le \frac{2^n}{2}\sum_j
+  \E[A_j^{q-1}\ind_{\{A_j>t_{j,n}\}}]\,
+  \E[A_j\ind_{\{A_j>t_{j,n}\}}].
+\]
+For a fixed coordinate suppress \(j\). Applying Lemma~\ref{quantile} to the two factors shows that their product times \(2^n\) is bounded by
+\[
+ \left(\sum_{l\ge0}2^{-l/q} a_{n+l}^{q-1}\right)
+ \left(\sum_{l\ge0}2^{-l(q-1)/q}a_{n+l}\right).
+\]
+The factors come from forward convolutions with summable exponential kernels: the outside \(2^n\) cancels the two powers of \(2^{-n}\) whose exponents add to one. Discrete Young's inequality bounds the first factor sequence in \(\ell_{q/(q-1)}\) by \(C_q\norm{a^{q-1}}_{q/(q-1)}\), and the second in \(\ell_q\) by \(C_q\norm{a}_q\). Hölder over \(n\) then bounds the sum of their products by \(C_q\sum_m a_m^q\). Summing over coordinates and using Lemma~\ref{quantile} again yields
+\[
+ \sum_{n\ge0}\E C_n\le C_q\E\norm{X_1}_q^q<\infty.
+\]
+Thus \(C_n\to0\) almost surely, proving that the left side of \eqref{sparse} tends to zero almost surely.
+
+\paragraph{Restoring the mean.}
+By Hölder on the sparse event, whose probability is at most \(N^{-1}\),
+\[
+ N^{q-1}\norm{\E R_1^n}_q^q
+ \le \sum_j N^{q-1}(\E B_{1,j})^q
+ \le \sum_j \E[A_j^q\ind_{\{A_j>t_{j,n}\}}]\longrightarrow0.
+\]
+The last limit is the same dominated-convergence argument as for the individual mass. It follows that
+\[
+ N^{-1/q}\max_{k\le N}\norm{\sum_{i\le k}(R_i^n-\E R_i^n)}_q
+ \longrightarrow0\quad\text{a.s.}
+\]
+
+\section{Conclusion and general measure spaces}
+Since \(X_i=T_i^n+R_i^n\) and \(\E X_i=0\), the two centered sums exactly recover the original sum. Equation \eqref{densefinal} and the sparse bounds prove
+\[
+ 2^{-n/q}\max_{k\le2^n}\norm{\sum_{i\le k}X_i}_q\longrightarrow0
+ \quad\text{a.s.}
+\]
+For \(2^{n-1}<k\le2^n\), the desired normalization differs from this one by at most \(2^{1/q}\). This proves Theorem~\ref{main} in \(\ell_q\).
+
+For completeness, let \((S,\nu)\) be sigma-finite and let the random elements in the theorem belong to \(L^q(S,\nu)\). Strong measurability gives a common closed separable linear subspace \(B_0\) supporting the common law. Choose a dense sequence \(d_j\) in \(B_0\) with fixed measurable representatives \(d_j(s)\). For each \(x\in B_0\) and integer \(r\ge1\), choose the least \(j_r(x)\) with \(\norm{x-d_{j_r(x)}}_q<2^{-r}\). This index is Borel. Let \(F(x,s)\) be the pointwise limit of \(d_{j_r(x)}(s)\) when the limit is finite and zero otherwise. This is jointly measurable. For each \(x\) the sum of the \(L^q\) norms of consecutive differences is finite. Minkowski and monotone convergence for the sum of absolute differences imply that the sequence converges \(\nu\)-almost everywhere, and its \(L^q\) limit is \(x\). Thus \(F(x,\cdot)\) represents \(x\). Extend by zero outside \(B_0\) if necessary.
+
+For each fixed \(s\), the scalar observations \(F(X_i,s)\) are pairwise independent and identically distributed because they are given by the same measurable function of \(X_i\). Tonelli shows that their common \(q\)-moment is finite for almost every \(s\) and integrates to \(\E\norm{X_1}_q^q\). By Fubini on a finite-measure exhaustion and Hölder, pointwise expectations represent Bochner means. The quantiles
+\[
+ t_n(s)=\inf\{u\in\mathbb Q_{\ge0}:\PP(|F(X_1,s)|>u)\le2^{-n}\}
+\]
+are measurable in \(s\); this rational infimum equals the real infimum by monotonicity and right continuity of the tail, including at atoms. Use the scalar proof at almost every \(s\) and replace every coordinate sum by \(\int_S d\nu(s)\). Specifically the expected sums of dense maxima and sparse pair interactions are controlled by Tonelli and the integral of the scalar \(q\)-moment. The variables \(D_i^{n_0}\), now integrals of tail \(q\)-mass, are measurable pairwise i.i.d.\ integrable scalars. Etemadi's theorem and dominated convergence complete the sparse estimate exactly as before. All vector pieces are strongly measurable: coordinatewise capping at measurable \(t_n(s)\) defines a fixed Lipschitz map on \(L^q\), since real scalar capping at a fixed radius is \(1\)-Lipschitz. This proves the general theorem. The complex-valued version follows by applying the result separately to real and imaginary parts.
+
+\section*{Scope and provenance}
+For \(1<q<2\), the theorem answers the ordinary endpoint question of \cite[Remark 1.14(ii)]{neri}. Together with that source's strict-regime results, it gives the ordinary threshold \(p\le q\) in \(\ell_q\); its variational threshold remains \(p<q\). The \(q>2\), \(p=q/(q-1)\) endpoint and the relationship to Fourier type are not addressed. Etemadi's one-dimensional pairwise strong law is essential, and the orthogonal-block estimate is a direct use of the classical Rademacher--Menshov argument. The earlier maximal results of Nguyen--Pham \cite{nguyen} and dependent scalar strong laws of Rio \cite{rio} are related antecedents; the contribution here is the coordinate-quantile decomposition whose summable dense and interaction estimates prove the missing vector endpoint. No first-priority claim is made for those classical ingredients. This independent note was developed with substantial AI assistance in mathematical exploration, proof drafting, editing and internal independent checks. It has not been peer-reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{neri} M. Neri, \emph{Oscillations in the Strong Law of Large Numbers for Dependent Processes on Banach Spaces}, arXiv:2612.18519v1, December 2026. \url{https://arxiv.org/abs/2612.18519}.
+\bibitem{deacosta} A. de Acosta, Inequalities for \(B\)-valued random vectors with applications to the strong law of large numbers, \emph{Ann. Probab.} 9 (1981), 157--161.
+\bibitem{etemadi} N. Etemadi, An elementary proof of the strong law of large numbers, \emph{Z. Wahrscheinlichkeitstheorie verw. Gebiete} 55 (1981), 119--122.
+\bibitem{nguyen} T. Nguyen and H. Pham, A maximal theorem of Hardy--Littlewood type for pairwise i.i.d.\ random variables and the law of large numbers, \emph{Theory Probab. Appl.} 66 (2021), 445--454.
+\bibitem{rio} E. Rio, Vitesses de convergence dans la loi forte pour des suites d\'ependantes, \emph{C. R. Acad. Sci. Paris S\'er. I Math.} 320 (1995), 469--474.
+\end{thebibliography}
+\end{document}

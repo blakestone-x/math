@@ -9,3 +9,5 @@ Answers the literal static open question in Biefel–Kuchlbauer–Liers–Waldm�
 **Companion:** [Exact unbounded separation of path and general-subpath PoR on the same instances, and dynamic transfer](Strict-Model-Separation-And-Dynamic-Transfer/README.md). Answers the source's second static comparison question for every Γ≥2; both fixed-horizon transfers use the credited source mechanism.
 
 **Lean:** [Actual unbounded-price DAG family](Lean/README.md), 66 independently compiled declarations covering concrete finite capacity, path/subpath loads, robust optima and unbounded ratio. The separate strict-separation and dynamic-transfer results remain prose.
+
+**Complexity companions:** [Integral arc model](Integral-Arc-Model-Complexity/README.md) strongly NP-complete on unit DAG multigraphs for every fixed Γ≥1 (simple graph zero) and [integral general subpath model](Integral-General-Model-Capacity-Two-Complexity/README.md) strongly NP-complete on simple DAGs with capacity≤2 for every fixed Γ≥1. These resolve the source's integral model complexity questions; model scopes differ.

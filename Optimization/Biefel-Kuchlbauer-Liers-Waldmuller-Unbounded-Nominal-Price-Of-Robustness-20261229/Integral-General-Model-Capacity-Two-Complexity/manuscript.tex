@@ -1,0 +1,137 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Integral general robust maximum flow is strongly NP-complete for capacity two and every fixed failure budget}
+\author{}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Biefel et al.\ leave the complexity of the integral general subpath model of robust maximum flow open for one arc failure and for capacities at most two. We resolve both cases simultaneously: for every fixed number $\Gamma\ge1$ of possible arc failures, integral general robust maximum flow is strongly NP-complete even on simple directed acyclic graphs with capacities in $\{1,2\}$. Our exact reduction from perfect multidimensional matching uses dedicated terminal paths to force disjoint terminal subpaths, and an endpoint-flow loss bound to force selection of whole matching tuples. The known tractable unit-capacity case is therefore the precise capacity threshold. This sharply distinguishes the integral general model from the integral path model, which is polynomially solvable under either restriction.
+\end{abstract}
+
+\section{Model and result}
+Let a directed network have a source $s$ with no incoming arc, a sink $t$ with no outgoing arc, and positive integral capacities $u_e$. Every intermediate vertex lies on a simple directed $s$--$t$ path. In the general model (GM) of Biefel et al.~\cite{BK}, the flow variables $x(P)$ are attached to nontrivial subpaths $P$ of such paths. Denote their set by $\mathcal P$ and denote the subsets of paths ending or starting at $v$ by $\mathcal P^-(v)$ and $\mathcal P^+(v)$. In the integral model, $x(P)\in\mathbb Z_{\ge0}$ and
+\[
+\sum_{P\in\mathcal P:e\in P}x(P)\le u_e .
+\]
+For every failure scenario $F$ containing at most $\Gamma$ arcs, and every intermediate vertex $v$, source condition (GM.2) imposes
+\[
+\sum_{\substack{P\in\mathcal P^-(v)\\P\cap F=\varnothing}}x(P)
+\ \ge\
+\sum_{P\in\mathcal P^+(v)}x(P).
+\tag{1}
+\]
+The right-hand side counts all nominal outgoing flow. The robust objective equals
+\[
+R(x)=\min_{|F|\le\Gamma}
+\sum_{\substack{P\in\mathcal P^-(t)\\P\cap F=\varnothing}}x(P).
+\]
+The nominal sink value is $f(x)=\sum_{P\in\mathcal P^-(t)}x(P)$.
+
+The path model (PM) permits only entire $s$--$t$ paths; the general model additionally permits proper subpaths. The integral PM is polynomially solvable when $\Gamma=1$~\cite{Aneja} or when all capacities are at most two~\cite{DM}. Biefel et al.\ prove polynomial solvability of fractional GM for $\Gamma=1$ (Theorem 3.2) and hardness of integral GM for $\Gamma=2$ and capacities at most three (Theorem 3.7), but expressly leave integral GM open for the two tractable PM restrictions in Section 3.4. We give a reduction that simultaneously satisfies both restrictions, with the stronger conclusion for each fixed $\Gamma$.
+
+\begin{theorem}
+For every fixed positive integer $\Gamma$, deciding whether the optimum of integral GM is at least a given threshold is strongly NP-complete, even on simple directed acyclic networks with capacities in $\{1,2\}$.
+\end{theorem}
+
+\section{Reduction and completeness}
+Let $d=\Gamma+2\ge3$. Start from a balanced perfect $d$-dimensional matching instance with $d$ pairwise disjoint coordinate sets $E_1,\ldots,E_d$, each of size $K\ge1$, and a collection of tuples in the Cartesian product of these sets. The goal is to choose $K$ tuples, no two sharing an element. This problem is NP-complete for every fixed $d\ge3$ by the classical perfect three-dimensional matching problem~\cite{Karp}: if $d>3$, add $d-3$ disjoint copies of the first coordinate set, and extend each triple using the corresponding copies of its first element. The disjointness conditions in the additional coordinates are redundant, so the equivalence is exact.
+
+We may assume every element occurs in some tuple. An isolated element immediately implies a no-instance, which may be replaced by a fixed non-isolated no-instance (for example, when $d=3$, two elements per set and triples $(a_1,b_1,c_1),(a_1,b_2,c_2),(a_2,b_1,c_2)$; extend as above).
+
+All vertices in our construction are distinct, except that deliberately shared coordinate vertices and collectors are used by multiple tuples. For each element $e$ in any of the $d$ coordinate sets introduce vertices $v_e,w_e$ and arcs
+\[
+s\to v_e\quad\text{of capacity two},\qquad
+v_e\to t,\quad v_e\to w_e\quad\text{of capacity one}.
+\]
+Call $v_e\to t$ a dedicated terminal arc, and $v_e\to w_e$ a token arc. For every tuple $j=(e_1,\ldots,e_d)$ introduce a gate vertex $h_j$ and unit arcs $w_{e_i}\to h_j$ for all $i=1,\ldots,d$. For each first-coordinate element $a\in E_1$, introduce two collectors $c_{a,1},c_{a,2}$, each with its own unit arc to the sink. For each tuple $j$ add exactly two outgoing unit arcs from $h_j$, namely
+\[
+h_j\to c_{e_1,1},\qquad h_j\to c_{e_1,2}.
+\]
+There are no other arcs. The graph is simple and acyclic, topologically ordered by $s$, the $v_e$ layer, the $w_e$ layer, gates, collectors, then $t$. Every intermediate vertex is on a simple $s$--$t$ path. There are
+\[
+M=dK+2K=(\Gamma+4)K
+\]
+incoming arcs at $t$, all of unit capacity. The robust target is $M-\Gamma>0$.
+
+Suppose a perfect matching exists. Assign one unit to the dedicated whole path $s\to v_e\to t$ for every element $e$. Also assign one unit to the input subpath $s\to v_e\to w_e\to h_j$ for the unique matched tuple $j$ containing $e$. At every matched gate $h_j$, assign one unit to each of its two terminal output subpaths
+\[
+h_j\to c_{e_1,1}\to t,\qquad h_j\to c_{e_1,2}\to t.
+\]
+All other variables are zero. Each selected subpath is in the source domain of a subpath of a simple $s$--$t$ path.
+
+Source arcs carry exactly two units and all other arcs used carry at most one, since the matched tuples are element-disjoint. At a matched gate there are $d$ incoming subpaths that are mutually arc-disjoint within the gate, so every scenario of at most $\Gamma$ failures leaves at least $d-\Gamma=2$ of them intact. This supports its two nominal outgoing units by (1). Other intermediate vertices have no positive subpath departures, so their endpoint constraints hold. All $M$ terminal subpaths are mutually arc-disjoint, including dedicated full paths and the gate-started suffixes. Only terminal subpaths count in the robust objective; the input subpaths terminate at gates. Thus any failure scenario destroys at most $\Gamma$ terminal units. The robust target $M-\Gamma$ is attained.
+
+\section{Soundness}
+Suppose an integral GM flow meets the robust target $M-\Gamma$.
+
+\subsection{Terminal saturation and disjointness}
+The nominal value $f$ is an integer at most $M$, since each unit of terminal flow uses a unit-capacity arc entering $t$. Deleting up to $\Gamma$ such occupied arcs shows that every solution has robust objective at most $\max(0,f-\Gamma)$. Meeting the positive target therefore requires $f=M$ and saturation of every sink-entering arc by exactly one terminal unit.
+
+Moreover, each arc carries at most one unit of flow belonging to subpaths ending at $t$. Otherwise suppose some arc carries $L\ge2$ terminal units. Fail that arc, together with up to $\Gamma-1$ distinct terminal arcs of units outside those $L$. These arcs exist until all $M$ units are covered, as every terminal unit has its own final arc. The failure set destroys at least $\min(M,L+\Gamma-1)\ge\Gamma+1$ units, contradicting the target. Thus terminal units are pairwise arc-disjoint.
+
+\subsection{Dedicated arcs force downstream starts}
+Recall the source observation (Lemma 3.1 of~\cite{BK}) that no positive subpath can start at an intermediate vertex of indegree at most $\Gamma$: failing all its incoming arcs makes the left side of (1) zero. Both $v_e$ and $w_e$ have indegree one, so neither can start a positive subpath.
+
+Every dedicated terminal arc $v_e\to t$ carries one terminal unit. The only possible subpath supplying this arc is the full path $s\to v_e\to t$: starting at $v_e$ is prohibited, and its unique predecessor is $s$. Consequently every source arc $s\to v_e$ already belongs to one terminal unit. Since terminal units are arc-disjoint, no additional terminal unit may start at $s$. The remaining $2K$ terminal units, supplied to the collector-to-sink arcs, must therefore start at gates or collectors. A gate can start at most two such units (two outgoing unit arcs), and a collector at most one.
+
+\subsection{Endpoint loss bounds the number of active starters}
+Let $W$ be the set of all gates, collectors and $t$. Every subpath starting in $W$ stays there. A positive subpath starting outside $W$ must start at $s$, because the two element layers have no positive subpath departures. Apart from the dedicated paths, each such source-started subpath ending in $W$ must traverse exactly one token arc $v_e\to w_e$. The $dK$ unit token capacities bound their total flow by $dK$. The dedicated paths contribute another $dK$ units ending at $t$ but not using tokens. Thus total source-started flow ending in $W$ is at most $2dK$.
+
+For an intermediate vertex $v\in W$, let
+\[
+I_v=\sum_{P\in\mathcal P^-(v)} x(P),\qquad
+O_v=\sum_{P\in\mathcal P^+(v)} x(P).
+\]
+Call $v$ active if $O_v>0$. We claim
+\[
+I_v-O_v\ge\Gamma
+\quad\text{at each active vertex.}\tag{2}
+\]
+Indeed, because all flows are integral, select $\min(I_v,\Gamma)$ of the incoming units, treating distinct units on the same subpath as separate copies. For each chosen unit choose an arc of its subpath and fail the union of these arcs. Each chosen unit is destroyed; the failure set has at most $\Gamma$ arcs, even when several chosen units share the same arc. Condition (1) gives
+\[
+O_v\le I_v-\min(I_v,\Gamma).
+\]
+Since $O_v>0$, this implies $I_v>\Gamma$ and yields (2). At an inactive vertex $I_v-O_v\ge0$.
+
+Sum the endpoint balances over all intermediate vertices in $W$ and include $f=M$ at $t$. Every subpath with both start and end in $W$ cancels in this sum, and there is no subpath leaving $W$ or starting at $t$. What remains equals the total source-started flow ending in $W$, bounded above by $2dK$. If $A_0$ is the number of active intermediate vertices of $W$, we obtain
+\[
+\Gamma A_0+dK+2K
+\le \sum_{v\in W\setminus\{t\}}(I_v-O_v)+f
+\le 2dK .
+\]
+As $d=\Gamma+2$, this simplifies to $A_0\le K$. Notice that this bound counts all positive subpath departures, not only those directly destined for the sink.
+
+\subsection{Extracting a perfect matching}
+There are $2K$ nondedicated terminal units. All start at active vertices of $W$, and there are at most $K$ such vertices. Each gate can start at most two terminal units and each collector at most one. Equality is forced: there are exactly $K$ active starters, all gates, and each starts precisely two terminal units. No collector starts any positive subpath.
+
+At each such gate $h_j$, its outgoing endpoint flow is at least two, and (2) gives incoming endpoint flow at least $\Gamma+2=d$. There are precisely $d$ incoming unit arcs, so each is saturated by subpaths terminating at this gate. These incoming subpaths can start only at $s$, since the only ancestors of the gate other than $s$ are the two element layers, neither allowing a positive departure. Each such incoming subpath necessarily uses the token arc of the associated tuple element. The unit token capacities ensure two active gates cannot share an element. Their $K$ tuples are therefore a perfect matching. This proves soundness.
+
+\section{Complexity and the capacity threshold}
+The reduction is polynomial for every fixed $\Gamma$, its capacities are at most two, and its positive threshold is polynomially bounded. Consequently the hardness is strong.
+
+For fixed $\Gamma$, there are polynomially many failure scenarios in the input graph. In the capacity-two restriction every feasible integral solution has at most $2|E|$ positive nontrivial subpaths, because each uses at least one arc and the total nominal arc load is at most $2|E|$. List those subpaths, their integer flows, and if necessary a containing simple $s$--$t$ path for each. It is polynomial time to verify all capacities, endpoint conditions and objective inequalities. This proves NP membership on the restricted class.
+
+For unrestricted binary capacities and a fixed $\Gamma$, one can also bound certificate support by standard integer-column sparsification. There are $q$ polynomially many rows for capacities, scenario conservation constraints, and scenario objective inequalities. Each path variable contributes a vector in $\{-1,0,1\}^q$. If the positive support has size $r$ with $2^r>(2r+1)^q$, two distinct subsets of its columns have the same sum by pigeonholing. Cancel their common columns. Shift the smallest positive integer coefficient on one nonempty side from that side to the other; if the other side is empty just subtract. All row sums are unchanged, nonnegativity and integrality remain, and at least one support variable disappears with none newly introduced. Repeating gives support $O(q\log(q+1))$. Each variable's flow is at most the largest arc capacity. Including containing simple paths gives a polynomial-size verifiable certificate. This is an elementary sparsification argument, not a new integer-cone theorem.
+
+In contrast, when every capacity is one, integral ordinary maxflow decomposes into $C$ edge-disjoint unit paths, where $C$ is the integral minimum-cut value. This robust PM (hence GM) solution yields $\max(0,C-\Gamma)$ surviving units. For an upper bound, delete up to $\Gamma$ minimum-cut arcs. In any surviving GM projection, arc loads are nonnegative, bounded by residual capacities, and satisfy weak conservation: contributions from internal vertices of surviving subpaths cancel and (1) implies surviving endpoint arrivals dominate surviving departures. Thus the surviving sink objective is bounded by the remaining cut capacity $\max(0,C-\Gamma)$. This recovers the source's unit-capacity polynomial case (Proposition 3.5 of~\cite{BK}), with integral realization. Our hardness therefore places the exact threshold at capacity two, even when the fixed failure budget is one.
+
+\begin{corollary}
+For each fixed $\Gamma\ge1$, the integral dynamic general model is strongly NP-hard for capacities in $\{1,2\}$, simple acyclic graphs, horizon $T=1$, zero nominal transit times and additional delays one.
+\end{corollary}
+This follows from the static-to-dynamic embedding explicitly observed in Section 4.4 of~\cite{BK}: under those times each delayed subpath arrives outside the single time step, while nominal capacity constraints and surviving endpoint conditions exactly reproduce static GM. Integrality is preserved. Arbitrary-capacity dynamic hardness was already shown by the source; the present transfer adds the capacity-two restriction.
+
+\paragraph{Scope and disclosure.}
+This is a classification for the integral general subpath model, not the integral path or fractional general model. NP membership for unrestricted capacities above is for fixed $\Gamma$ only. The source's previous capacity-three hardness, unit-capacity algorithm, and dynamic embedding are credited. This research manuscript was developed with AI assistance and independently checked within the research workflow. It is not represented as externally peer reviewed; priority beyond the cited and searched literature remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{BK} C. Biefel, M. Kuchlbauer, F. Liers, and L. Waldm\"uller, Robust static and dynamic maximum flows, Journal of Combinatorial Optimization 49 (2025), article 78, doi:10.1007/s10878-025-01298-z.
+\bibitem{Aneja} Y. P. Aneja, R. Chandrasekaran and K. P. K. Nair, Maximizing residual flow under an arc destruction, Networks 38 (2001), 194--198.
+\bibitem{DM} Y. Disser and J. Matuschke, The complexity of computing a robust flow, Operations Research Letters 48 (2020), 18--23.
+\bibitem{Karp} R. M. Karp, Reducibility among combinatorial problems, in Complexity of Computer Computations, Plenum Press (1972), 85--103.
+\end{thebibliography}
+\end{document}
+
