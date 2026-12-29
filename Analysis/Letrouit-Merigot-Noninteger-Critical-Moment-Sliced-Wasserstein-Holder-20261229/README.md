@@ -5,3 +5,5 @@ The same-order moment ball admits a uniform inverse comparison between ordinary 
 [Manuscript PDF](manuscript.pdf) · [LaTeX source](manuscript.tex) · [Verification and prior art](VERIFICATION.md)
 
 **Status:** independently internally audited; not externally peer reviewed or formally verified in Lean. Novelty remains provisional.
+
+**Companion:** [Exact arbitrary-direction law criteria](Arbitrary-Direction-Laws/README.md), uniform iff full symmetrized support and Hölder iff polynomial lower cap mass in admissible moment regimes.
