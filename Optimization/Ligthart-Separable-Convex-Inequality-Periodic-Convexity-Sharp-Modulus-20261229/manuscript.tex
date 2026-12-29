@@ -1,0 +1,165 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Periodic convexity in inequality-form integer programming with a bounded number of variables}
+\author{Blake Stone \and AI-assisted research}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Ligthart proves that separable convex integer-programming value functions in equality form are periodically convex, with a period depending on the number of constraint rows and coefficient size. He asks whether the period for inequality form can instead depend only on the number of variables and coefficient size. We give an affirmative answer using the classical integer Helly theorem. We then sharpen the modulus by exploiting the bounded-dimensional fibers, small minors and Graver complexity of a signed slack matrix. For $n$ variables and coefficient bound $\Delta\ge1$, one uniform period satisfies $\log M=O((\sqrt n\Delta)^n+4^n n\log(n\Delta+2))$, independent of the number of inequalities. Together with the source's equality-form lower-bound construction, this gives the sharp order $\log M_{\min}=\Theta_n(\Delta^n)$ as $\Delta\to\infty$ for fixed $n$.
+\end{abstract}
+
+\section{Statement and conventions}
+For a matrix $A\in\mathbb Z^{m\times n}$ and a separable convex function
+\[
+ f(x)=\sum_{j=1}^n f_j(x_j),\qquad
+ f_j:\mathbb R\longrightarrow\mathbb R\cup\{+\infty\},
+\]
+consider the inequality-form value function
+\[
+ h(b)=\inf\{ f(x): Ax\le b,\ x\in\mathbb Z^n\}.
+ \tag{1}
+\]
+An empty finite-cost feasible set has value $+\infty$, and an unbounded-below objective has value $-\infty$. We use the extended Jensen convention of Ligthart~\cite{Ligthart}: on every fixed residue grid, for finitely many points $b^i$ with no $+\infty$ values and positive weights $\lambda_i$ summing to one, the inequality
+\[
+ h(b^*)\le \sum_i\lambda_i h(b^i),\qquad
+ b^*=\sum_i\lambda_i b^i,
+ \tag{2}
+\]
+is required whenever $b^*$ lies in the same grid. A positive-weight $-\infty$ value on the right gives $-\infty$. No indeterminate sum of opposite infinities is needed. In the absence of $-\infty$ values this yields an ordinary extended-real convex extension for (1), as shown below.
+
+Eisenbrand and Rothvoss~\cite{ER} already give the linear-objective periodic description of integer hulls. Ligthart's Theorem~1 extends periodic convexity to separable convex objectives in equality form, with a uniform period parameterized by the number of rows and coefficient size. In the final paragraph of Section~3.1 of the current arXiv version, Ligthart asks about inequality-form value functions of the form (1), specifically whether their period can depend only on the number of variables and coefficient size. Our answer uses his periodic convexity theorem rather than a new proof of it.
+
+\begin{theorem}
+Let $n\ge1$, $\Delta\ge0$ be integers, and $\delta=\max(1,\Delta)$. There is an integer period $M=M(n,\Delta)$ satisfying
+\[
+ \log M=O\bigl((\sqrt n\,\delta)^n+
+       4^n n\log(n\delta+2)\bigr)
+ \tag{3}
+\]
+such that for every $m\ge0$, every $A\in\mathbb Z^{m\times n}$ with entries of absolute value at most $\Delta$, every separable convex $f$ as above, and every $r\in\mathbb Z^m$, the value function (1) is convex extensible on $r+M\mathbb Z^m$ in the stated convention. The period does not depend on $m$, $A$, $r$ or $f$.
+\end{theorem}
+
+For zero variables the conclusion is elementary, since feasibility is a system of fixed zero-row inequalities, so we restrict to $n\ge1$.
+
+\section{Integer Helly transfer}
+We first establish the affirmative answer with a less refined modulus. Set $H=2^n$. By Ligthart's Theorem~1 there is one period
+\[
+ M_0=2^{O((\sqrt H\,\delta)^H)}
+\]
+for all equality-form matrices with exactly $H$ rows and entries bounded by $\delta$, any number of columns, and all separable convex objectives. An inequality system with at most $H$ rows is represented by adding nonnegative integer slacks; give each slack the convex indicator cost of $[0,\infty)$. Pad unused rows with zero inequalities and slacks of value zero. The same period works for every such reduced system.
+
+The classical integer Helly theorem of Doignon~\cite{Doignon} states that if a finite family of convex subsets of $\mathbb R^n$ has intersection disjoint from $\mathbb Z^n$, then some subfamily of at most $2^n$ already has this property.
+
+Fix grid right-hand sides $b^1,\ldots,b^\ell\in r+M_0\mathbb Z^m$, positive weights $\lambda_i$ summing to one, and a barycenter $b^*=\sum_i\lambda_i b^i$ on the same grid. Suppose $x^i$ is a finite-cost integer feasible witness for $b^i$, for every $i$. Write $C=\sum_i\lambda_i f(x^i)$. We show that $h(b^*)\le C$.
+
+If this fails, choose a finite number $t$ with $C<t<h(b^*)$, or $t=C+1$ if the latter value is $+\infty$. The convex family consisting of all halfspaces
+\[
+ \{x:A_jx\le b^*_j\},\qquad 1\le j\le m,
+\]
+and the sublevel set $\{x:f(x)\le t\}$ has no common integer point. Integer Helly supplies at most $H$ of these sets with the same property. Let $J$ be the indices of the halfspaces in the certificate. Retain the sublevel set whether or not it was selected, so that
+\[
+ \{x\in\mathbb Z^n:A_Jx\le b^*_J,\ f(x)\le t\}
+  =\varnothing,\qquad |J|\le H.
+ \tag{4}
+\]
+Here a sublevel set need not be closed; the finite-family convex-set form of integer Helly applies.
+
+To avoid any attainment or unboundedness subtlety in applying the equality theorem, intersect the variable domain with a finite coordinate box containing all the witnesses $x^i$, adding its separable convex indicator to $f$. The reduced value function $h_J^{\rm box}$ has the same witness upper bounds at the endpoints and cannot gain a central witness in (4). For each fixed right-hand side the finite-cost domain is now a subset of a finite integer box, and the corresponding slack values are uniquely determined. Hence any finite optimum is attained. The projected endpoint right-hand sides remain in one residue grid, with central barycenter on that grid. Apply Ligthart's equality theorem to the padded slack system:
+\[
+ t\le h_J^{\rm box}(b^*_J)
+   \le\sum_i\lambda_i h_J^{\rm box}(b^i_J)
+   \le C<t.
+\]
+The first inequality follows from (4), even if the reduced value is an infimum. If $J$ is empty the reduced box problem is independent of the right-hand side and gives the same contradiction directly. This proves the witness claim. Taking endpoint witnesses with costs approaching the infimum, or tending to $-\infty$ if appropriate, proves (2) in its full stated scope.
+
+This argument also yields the convex extension explicitly: for real $y$, take the infimum of all weighted ordinates over finite convex representations of $y$ by grid right-hand sides with finite-cost witnesses (equivalently, the convex envelope of the grid epigraph). Use $+\infty$ when there is no such representation, and permit $-\infty$ as an infimum. The witness Jensen inequality ensures exact agreement at grid points. To see that the extension cannot take $-\infty$ away from the grid when no grid value is $-\infty$, use monotonicity of (1) in every coordinate. For fixed $y$, let $c$ be its coordinatewise ceiling in $r+M_0\mathbb Z^m$. The increment $c-y$ is a convex combination of nonnegative grid increments in $\{0,M_0\}^m$. Shifting every point of a convex representation of $y$ by these increments with product weights produces a representation of $c$ with no larger infimum, because all constraints are relaxed. Jensen would therefore force $h(c)=-\infty$ if the original envelope value were $-\infty$. Thus in the absence of unbounded grid values the extension has the usual real-or-$+\infty$ codomain. No lower semicontinuity is needed.
+
+A simpler alternative for existence alone is to select, at the barycenter, one tightest right-hand side for each distinct row of $A$. There are at most $(2\Delta+1)^n$ distinct rows; the reduced midpoint system is identical and each reduced endpoint system a relaxation. Integer Helly gives the better row bound $2^n$ for large $\Delta$. Crucially, the preceding proof applies with \emph{any} common period for the padded slack systems with $H$ rows. We now improve that period.
+
+\section{A dimension-sensitive integer decomposition bound}
+We use Ligthart's latest Lemma~17 (the corresponding result was split into Lemmas~14--15 in the first arXiv version). In its terminology, let a class of integer matrices be closed under column sign changes, have the integer decomposition property (IDP) after uniform dilation $N$, and have infinity-norm Graver complexity at most $G$ after appending the identity columns corresponding to $d$ varying right-hand-side coordinates. Then the equality-form value functions over these coordinates are periodically convex for an integer period $M$ satisfying
+\[
+ \log M\le\log N+O\bigl(d^2\log(dG+2)\bigr).
+ \tag{5}
+\]
+This follows directly from the lemma's construction of $M=2^\ell N$ with $\ell=O(d\log(dB))$ and $B=(2G+1)^dG$. We apply the source result with $d=H$.
+
+Let $\mathcal C$ be the class of matrices $B=[A,S]$ with $A\in\mathbb Z^{H\times n}$ bounded by $\delta$ in absolute value and $S$ diagonal with entries $+1$ or $-1$. This class is closed under column sign changes and includes all padded slack matrices of the transfer above. Each $B$ has row rank $H$.
+
+\begin{lemma}
+The class $\mathcal C$ has IDP after the uniform dilation
+\[
+ N=(n+1)\operatorname{lcm}(1,\ldots,Q),\qquad
+ Q=\left\lceil(\sqrt n\,\delta)^n\right\rceil.
+ \tag{6}
+\]
+\end{lemma}
+\begin{proof}
+For an integer right-hand side $b$, the polyhedron $P=\{y\ge0:By=b\}$ is pointed and has affine dimension at most $n$. If nonempty, its vertices arise from nonsingular bases of $H$ columns. Expanding a basis determinant along the signed identity columns reduces it to a square minor of $A$ of order at most $n$. Hadamard's bound therefore gives absolute determinant at most $Q$. Put $N_0=\operatorname{lcm}(1,\ldots,Q)$. Every vertex of $P_0=N_0P$ is integral by Cramer's rule. Its rational recession cone has integral ray generators.
+
+We verify IDP after the additional dilation $D=n+1$, including when $P_0$ is unbounded. Let $z$ be an integer point of $kDP_0$, where $k\ge1$. The homogenized point $(z,kD)$ belongs to the cone generated by $(v,1)$ for vertices $v$ of $P_0$ and $(u,0)$ for integral recession generators $u$. This cone is in a linear subspace of dimension at most $n+1$ by the equation $By=tN_0b$. By conic Carath\'eodory, express $(z,kD)$ with nonnegative coefficients on at most $n+1$ generators.
+
+Subtract each coefficient's integer part. The remainder $(z_0,j)$ is integral, where $j$ is the sum of the fractional vertex coefficients and satisfies $0\le j\le n$. If $j>0$ then $z_0\in jP_0$; if $j=0$ then $z_0$ is in the recession cone. The removed integer vertex multiplicities total $kD-j$. Add $D-j$ of these vertices to $z_0$ to obtain one integer point of $DP_0$. Partition the remaining $(k-1)D$ vertex multiplicities into groups of $D$ to obtain another $k-1$ integer points of $DP_0$. Finally add all removed integer recession-ray multiples to the first point. These $k$ points sum to $z$, proving IDP. Empty polyhedra are vacuous.
+\end{proof}
+
+In particular the standard estimate $\log\operatorname{lcm}(1,\ldots,Q)=O(Q)$ gives
+\[
+ \log N=O((\sqrt n\,\delta)^n).
+ \tag{7}
+\]
+
+\section{A row-independent Graver bound for slack matrices}
+A Graver vector is a nonzero integral kernel vector minimal under conformal order: a vector $g'$ is conformal to $g$ if all coordinates have consistent signs and no larger absolute values. Let
+\[
+ R=\begin{cases}
+ 1,&n=1,\\
+ \left\lceil(\sqrt{n-1}\,\delta)^{n-1}\right\rceil,&n>1,
+ \end{cases}
+ \qquad G=n^2\delta R.
+\]
+
+\begin{lemma}
+For every $B=[A,S]\in\mathcal C$, both $B$ and the augmented matrix $[B,I]$ have infinity-norm Graver complexity at most $G$.
+\end{lemma}
+\begin{proof}
+A nonzero integral kernel vector of $B$ is $(x,-S^{-1}Ax)$ with $x\ne0$. Fix the weak coordinate signs of $x$ and of $Ax$, imposing equality at their zero coordinates. The vectors in $\mathbb R^n$ satisfying these sign conditions form a pointed rational polyhedral cone containing $x$, with inequalities whose normals are rows of $A$ or coordinate unit vectors. Each extreme ray has a primitive integral generator $v$ with $\|v\|_\infty\le R$, by choosing $n-1$ linearly independent tight normals and applying the cofactor and Hadamard bounds. This also holds in a lower-dimensional cone, since the active equalities defining its span are included among the tight normals; the one-dimensional case uses $v=\pm1$.
+
+If $(x,-S^{-1}Ax)$ is Graver minimal, write $x$ as a nonnegative combination of at most $n$ primitive extreme-ray generators. If any coefficient is at least one, subtract the corresponding generator; both it and the remainder lie in the same sign cone, so its kernel lift is a nonzero conformal vector. Minimality forces $x$ to equal that generator. Otherwise all coefficients are less than one, yielding $\|x\|_\infty\le nR$. In either case $\|Ax\|_\infty\le n^2\delta R$, proving the bound for $B$.
+
+For the augmentation, column sign changes let us take $[A,I,I]$, without changing Graver norms. Write an augmented Graver vector as $(x,s,t)$ with $Ax+s+t=0$. If some $s_j,t_j$ are nonzero of opposite signs, a unit pair on those two coordinates is conformal, so minimality forces the entire vector to equal this pair, of norm one. Otherwise each pair is sign compatible. Its projection $(x,u=s+t)$ is then a nonzero kernel vector of $[A,I]$. If this projection is not Graver minimal, take a strictly smaller nonzero conformal kernel vector $(x',u')$. Split $u'_j$ integrally into $s'_j+t'_j$ conformal to $s_j,t_j$ respectively; this is possible because the latter have the same weak sign and their combined magnitude is at least $|u'_j|$. Then $(x',s',t')$ contradicts augmented minimality. Thus the projection is Graver minimal, so $\|x\|_\infty,\|u\|_\infty\le G$. Sign compatibility gives $\|s\|_\infty,\|t\|_\infty\le\|u\|_\infty\le G$ as well.
+\end{proof}
+
+\section{Sharpened period and coefficient-size optimality}
+The two lemmas verify exactly the IDP, column-sign and augmented-Graver hypotheses of Ligthart's Lemma~17 for the class $\mathcal C$, with $d=H=2^n$. Equations (5)--(7) give one period for all padded slack matrices satisfying
+\[
+ \begin{aligned}
+ \log M
+ &\le \log N+O(H^2\log(HG+2))\\
+ &=O\bigl((\sqrt n\,\delta)^n+
+         4^n n\log(n\delta+2)\bigr).
+ \end{aligned}
+\]
+Substitute this period for $M_0$ in the integer Helly transfer. The proof is unchanged, including the finite witness, unbounded-infimum and extension conventions. This proves Theorem~1.
+
+For completeness the dependence on $\Delta$ in (3), with $n$ fixed, is optimal in order for the universal period. The lower-bound construction is already in Ligthart's Appendix~A, Proposition~22 and equation~(22): for $1\le d<\Delta^n$ one can choose an $n\times n$ bounded-entry matrix encoding the recurrence $x_{j+1}=\Delta x_j$, with a final row given by the base-$\Delta$ digits of $d$. Requiring periodic convexity of the equality feasibility function forces $d\mid M$. Indeed the right-hand sides $0$ and $dM$ in the final equation are feasible with recurrences zero, whereas their intermediate grid point $M$ requires $x_1=M/d$ integral. Applying this to all $d$ forces the least common multiple of $1,\ldots,\Delta^n-1$ to divide a universal period. This argument transfers directly to inequality form by replacing each equality by its two signed inequalities; there are still only $n$ variables and the coefficient bound is unchanged. Thus, writing $M_{\min}(n,\Delta)$ for the least period uniform over all the stated inputs, the source lower construction and our upper bound give
+\[
+ \log M_{\min}(n,\Delta)=\Theta_n(\Delta^n)
+ \qquad(\Delta\to\infty,\ n\text{ fixed}).
+\]
+This uses the source's lower-bound mechanism and makes no new lower-bound priority claim for equality form.
+
+\paragraph{Scope and disclosure.}
+The new argument transfers the existing separable-convex equality theorem to the explicitly requested variable-parameter inequality setting, and refines its period for slack matrices. Integer Helly, periodicity through IDP and Graver complexity, and the digit lower bound are established antecedents. No claim is made for arbitrary nonseparable objectives, an optimal dependence on $n$, or a new algorithmic complexity result beyond the period bound. This paper was developed with AI assistance and independently checked within the research project; it is not externally peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{Ligthart} K. Ligthart, Value functions of separable convex integer programs are periodically convex, arXiv:2606.30330v2, September 22, 2026.
+\url{https://arxiv.org/abs/2606.30330v2}.
+\bibitem{ER} F. Eisenbrand and T. Rothvoss, A parameterized linear formulation of the integer hull, Proceedings of SODA 2026, pp.~4560--4571; arXiv:2501.02347.
+\bibitem{Doignon} J.-P. Doignon, Convexity in cristallographical lattices, \emph{Journal of Geometry} 3 (1973), 71--85.
+\end{thebibliography}
+\end{document}
+
