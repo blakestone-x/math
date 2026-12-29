@@ -1,0 +1,5 @@
+# Verification
+
+Two independent nonauthor analytic auditors reconstructed the scalar common tangent, real/complex Hilbert quartic envelope, conditional binary law and approximation, global norm root and minimizing functional. Both PASS. A conditional two-point law is not a globally finite law. Exact checker actually executed December 29, 2026: 24,000 quartic expansion and 24,000 Hessian checks (20,707 inside and 3,293 outside); 336 rational chord checks. Expansion/Hessian checks use the same cases and are not independent samples.
+
+Wu 2612.43981v1 Theorem 1.3, Eq. 1.4 and Lemmas 5.1–2 are direct prior, as are earlier centering projection and concave envelope results; distinct contribution is explicit evaluation only, not the A/B/C no-loss approximation companion. Recent September 30–December 29, 2026 source/registry and earlier prior screening and actual main through 0f5542cc did not identify an exact matching formula. Bounded search not priority certification; no external review or Lean. Six-page PDF compiled and inspected.
