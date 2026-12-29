@@ -10,3 +10,6 @@ The key compression is the global histogram of orientation loads, counted by int
 ## Standalone manuscript and exact replay
 
 [Five-page PDF](paper.pdf) · [TeX](paper.tex) · [BibTeX](references.bib) · [Exact replay](replay.py) · [Output](replay-output.txt). Root reproduced byte-identical output for exhaustive histogram tests on 120 trees and permutation optima on 84 small instances. These are finite implementation checks, not the source of the asymptotic proof. PDF SHA-256 `d6f53d648b0819aec848e7672f0ccbc587b1d62ffe861788a361d7192d913252`; TeX `cb115a7f194e9a54a1cd5c5f411d8ee8cd3419e2ec8a7d4518ec60369827a02f`; replay `fe18a9613d839e6cf606ca2c4a79460644cb84f827d6a274508fd8add38f5c23`.
+
+
+[Actual finite histogram algorithm and root optimum in Lean](Lean-Actual-Finite-Histogram-Algorithm/README.md). Exact certified-trace states, orientation and graph cost; weighted width/runtime remain prose.
