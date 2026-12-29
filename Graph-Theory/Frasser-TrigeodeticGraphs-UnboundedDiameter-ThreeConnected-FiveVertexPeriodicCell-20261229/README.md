@@ -10,3 +10,6 @@ Substantial AI assistance disclosed; no external peer review.
 
 
 [Companion regular cubic trigeodetic and nonregular bigeodetic families](../Frasser-ThreeConnected-RegularCubic-Trigeodetic-and-BigeodeticGraphFamilies-20261229/README.md): stronger constructions in separate cases, both unbounded diameter.
+
+
+**Lean-verified exact finite-window geodesic certificate.** [Formal proof](lean/README.md) on the literal 85-vertex graph checks all 225 local pairs, exact nine displacement max distance/count table and strict distance5 multiplicity3 witness. 24 declarations/48 reports in clean pinned author/director builds. Infinite lift, periodic quotient and connectivity arguments remain prose.

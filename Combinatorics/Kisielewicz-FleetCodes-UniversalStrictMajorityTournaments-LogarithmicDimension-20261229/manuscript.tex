@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\newtheorem{corollary}{Corollary}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\title{Every tournament occurs among cube-tiling score lists\\
+in logarithmic dimension}
+\author{Blake Stone}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We show that every tournament on $K$ vertices can be realized by strict unconditional majority comparisons of independently sampled local window counts of periodic discrete-cube tilings, in dimension $O(\log K)$. This dimension order is optimal in the worst case. The construction uses a paired-ranking equal-mean dice model, an invertible tensor-product matrix of simple tiling scores, and independent choices of suffix codes after each word of a simple prefix code. This converts arbitrary small mean-preserving score perturbations into genuine cube tilings. In particular the strict-majority comparison graph has directed cycles of exponentially growing length. The result does not settle the different graph in Kisielewicz's Problem 5, which requires the exact smallest possible winning advantage rather than arbitrary strict majorities.
+\end{abstract}
+
+\section{Model and result}
+Let $\mathcal A=\{0,1,2,3\}$, with complementary letters differing by two modulo four. Two words are \emph{dichotomous} if some pair of their coordinate letters are complementary. A \emph{fleet code} in dimension $d$ is a set $F\subseteq\mathcal A^d$ of $2^d$ pairwise dichotomous words. As in Kisielewicz \cite[Proposition 2.3]{Kis}, each such code specifies a periodic tiling of $\mathbb Z^d$ by discrete cubes $\{0,1\}^d$, whose lower corners are $F+4\mathbb Z^d$.
+
+For each shift $\varepsilon\in\{0,1\}^d$ define the local score
+\[
+ S_F(\varepsilon)=\big|F\cap(\{0,1,2\}^d+\varepsilon)\big|.
+\]
+The score list $L(F)$ consists of all $2^d$ scores with their multiplicities. For two codes $F,G$ let
+\[
+ W(F,G)=\Prb(S_F(\varepsilon)>S_G(\varepsilon')),
+\]
+where the shifts are independent uniform binary words. Define the strict-majority graph on distinct score lists by an arc $L(F)\to L(G)$ when $W(F,G)>1/2$.\footnote{This is not the graph denoted $G_d$ in \cite[Section 5.2]{Kis}, whose arcs require $W(F,G)=1/2+4^{-d}$. We make no claim about the exact-margin graph or the corresponding Problem 5.} There cannot be arcs in both directions.
+
+\begin{theorem}\label{main}
+There is an absolute constant $C$ such that every tournament on $K\geq3$ labeled vertices occurs in this strict-majority graph for every integer $d\geq C\log(K+1)$. In particular it has a realization in dimension $O(\log K)$. In the worst case over tournaments, the minimum dimension has order $\Theta(\log K)$.
+\end{theorem}
+
+\begin{corollary}
+Every length $K\geq3$ occurs as a directed cycle of strict unconditional majority comparisons of distinct fleet score lists. For every sufficiently large $d$ the maximum such cycle length is at least $\exp(c d)$ for an absolute constant $c>0$.
+\end{corollary}
+The corollary follows by taking a tournament containing a directed Hamiltonian cycle and applying Theorem \ref{main} at the chosen dimension.
+
+Kisielewicz \cite[Sections 5--6]{Kis} constructs nontransitive geometric dice, including exact-margin cycles of lengths through 1751 in dimension five, and studies Cartesian powers of codes. The problem here is the universality of the less restrictive strict-majority graph. Ordinary nontransitive dice and majority tournaments have extensive prior literature, including McGarvey's paired-ranking argument \cite{McG}, equal-mean dice \cite{FT}, and general ordinary-dice tournament realization \cite{BGH}. Our contribution is a simultaneous realization within the geometric fleet-code constraints, with sharp logarithmic dimension order, not ordinary dice universality.
+
+\section{Equal-mean target dice}
+
+Fix a tournament $T$ on $K$ labeled vertices, and let $L=2^\ell$ be the smallest power of two at least $K(K-1)+2$, so $L=O(K^2)$. We first construct $K$ ordinary dice, each with $L$ faces of equal probabilities, and the same arithmetic mean. Every die has one face in each of $L$ levels. All faces at one level are higher than those in all lower levels; at any one level all $K$ faces are distinct.
+
+For each arc $i\to j$ of $T$, create two levels ranked from largest to smallest as
+\[
+ (i,j,\text{remaining vertices});\qquad
+ (\text{remaining vertices in reverse order},i,j).
+\]
+They contribute two more wins than losses for $i$ versus $j$, and opposite comparisons for every other pair. This is the classical paired-ranking pattern of McGarvey \cite{McG}. Across the $K(K-1)$ levels the net same-level comparison count is $+2$ for every prescribed arc. Assign integer deviations $1,\ldots,K$ to the respective ranks (larger rank value means greater face value). Add pairs of reverse-ranking levels until $L-2$ levels are assigned. The required number $L-K(K-1)-2$ is even, and these extra pairs contribute zero net comparisons.
+
+For each die $i$ let $s_i$ be the sum of its deviations over the assigned levels. Set $M=LK+1$. On the last two levels use deviations $x_i=Mi$ and $y_i=-s_i-Mi$. The $x_i$ increase strictly and the $y_i$ decrease strictly, since $|s_i-s_j|\leq (L-2)(K-1)<M$. These two levels cancel pairwise and make the total deviation of every die zero.
+
+All deviations have magnitude at most $2LK^2$. To separate levels, add the same integer offset $c_r=10LK^2r$ to all faces on level $r=1,\ldots,L$. The resulting values have common mean $R=L^{-1}\sum_rc_r$. Subtract $R$ and denote the centered value vectors by $z_i\in\R^L$. Then
+\[
+ \sum_r z_i(r)=0,\qquad \|z_i\|_\infty\leq Z:=20L^2K^2.
+\]
+Any face value of die $i$ differs from every face value of die $j\ne i$ by at least one in magnitude, since the offsets and deviations were integral before centering. Across unequal levels the independent comparisons cancel by symmetry, and within equal levels the net comparison count is as constructed. Hence
+\begin{equation}\label{die}
+ \Prb(z_i(r)>z_j(r'))=\frac12+\frac1{L^2}
+ \qquad(i\to j\text{ in }T),
+\end{equation}
+for independent uniform levels $r,r'$. Enumerate the levels by binary suffix shifts $\eta\in\{0,1\}^\ell$ in any fixed bijective order.
+
+\section{Simple suffix codes and score mixtures}
+
+For $a\in\{0,1\}^\ell$ define the simple suffix code
+\[
+ C^a=\prod_{h=1}^{\ell}\{a_h,a_h+2\}.
+\]
+In one coordinate its score vector is $(2,1)$ for $a_h=0$, and $(1,2)$ for $a_h=1$. The $L$ by $L$ matrix of simple-code scores is therefore
+\[
+ S=(S_{C^a}(\eta))_{\eta,a}=
+ \begin{pmatrix}2&1\\1&2\end{pmatrix}^{\otimes\ell}.
+\]
+Its row and column sums equal $3^\ell$. Its inverse is
+\[
+ S^{-1}=\left(\frac13\begin{pmatrix}2&-1\\-1&2\end{pmatrix}\right)^{\otimes\ell},
+\]
+with maximum absolute row sum one and column sums $3^{-\ell}$. Put $\mu=3^\ell/L=(3/2)^\ell$ and $\lambda=(2LZ)^{-1}$. For each target die take
+\[
+ p_i=L^{-1}\mathbf 1+\lambda S^{-1}z_i.
+\]
+The inverse row-sum bound gives $p_i(a)\geq 1/(2L)>0$. Its coordinates sum to one because $z_i$ has sum zero. Thus $p_i$ is a probability vector and
+\[
+ g_i(\eta):=(Sp_i)_\eta=\mu+\lambda z_i(\eta)
+\]
+is the mean score at suffix shift $\eta$ of a random simple suffix code sampled according to $p_i$. All $g_i$ lie in $[\mu-1/(2L),\mu+1/(2L)]$. Between any two distinct dice, the gap of any pair of these means has magnitude at least $\lambda$ and the sign of the original face comparison.
+
+\section{A genuine larger fleet code}
+
+Choose a positive prefix dimension $m$. Let $C_m=\{0,2\}^m$ be the simple prefix code. Independently for each $u\in C_m$ and every die $i$, select $a_i(u)\in\{0,1\}^\ell$ according to $p_i$, and form
+\[
+ F_i=\bigcup_{u\in C_m}\{u\}\times C^{a_i(u)}.
+\]
+There are $2^m L$ words. Different prefix words are dichotomous in their prefix coordinates, and for a common prefix, different suffix words are dichotomous in their shared simple suffix code. Hence $F_i$ is a genuine fleet code of dimension $m+\ell$.
+
+For prefix shift $\varepsilon\in\{0,1\}^m$, its eligible simple prefix words form a set $U_\varepsilon$ of size $t(\varepsilon)=2^{m-|\varepsilon|}$, where $|\varepsilon|$ counts ones. The full score is
+\[
+ S_{F_i}(\varepsilon,\eta)=
+ \sum_{u\in U_\varepsilon} S_{C^{a_i(u)}}(\eta).
+\]
+For fixed $i,\varepsilon,\eta$, the summands are independent in $[1,L]$ with common mean $g_i(\eta)$. Call a prefix shift typical when $|\varepsilon|\leq 2m/3$, so that $t(\varepsilon)\geq 2^{m/3}$.
+
+Hoeffding's inequality shows that for every such triple,
+\[
+ \Prb\!\left(\left|
+ \frac{S_{F_i}(\varepsilon,\eta)}{t(\varepsilon)}-g_i(\eta)
+ \right|>\frac{\lambda}{4}\right)
+ \leq 2\exp\left(-\frac{2^{m/3}\lambda^2}{8L^2}\right).
+\]
+The number of triples is at most $K L 2^m$. Consequently there is a single deterministic choice of all suffix codes for which every such score has the displayed error at most $\lambda/4$, provided
+\begin{equation}\label{H}
+ 2 K L 2^m\exp\left(-\frac{2^{m/3}\lambda^2}{8L^2}\right)<1.
+\end{equation}
+No independence between the different inequalities is needed: this is a union bound. Fix a successful choice.
+
+\section{Preservation of the strict majority tournament}
+
+Take independent typical prefix shifts $\varepsilon,\varepsilon'$ and arbitrary suffix shifts $\eta,\eta'$. If $t(\varepsilon)>t(\varepsilon')$, then the ratio of the two prefix multiplicities is at least two. All the normalized scores at typical shifts lie between $\mu-h$ and $\mu+h$, where $h=1/(2L)+\lambda/4\leq 1/L$ and $2(\mu-h)>\mu+h$. Hence the comparison is determined by the larger prefix multiplicity. If $t(\varepsilon)=t(\varepsilon')$, then the gap between $g_i(\eta)$ and $g_j(\eta')$ has magnitude at least $\lambda$, while the two normalized errors sum to at most $\lambda/2$. Thus the comparison exactly matches the original target dice. In particular there are no ties between different dice at typical pairs.
+
+Now let the prefix shifts be independent uniform, not conditioned. Let $q$ be the probability of an atypical prefix. A second application of Hoeffding gives $q\leq e^{-m/18}$. Define
+\[
+ a_t=\Prb(\varepsilon\text{ typical and }t(\varepsilon)=t),
+ \qquad T_{\rm eq}=\sum_t a_t^2.
+\]
+Since there are at most $m+1$ values of $t$, Cauchy--Schwarz gives
+\[
+ T_{\rm eq}\geq\frac{(1-q)^2}{m+1}.
+\]
+The typical-pair event with unequal prefix multiplicities contributes exactly half its probability to wins by $i$: the two prefix multiplicities are identically distributed and swapping them reverses the comparison. With equal multiplicities the target probability is \eqref{die}. Ignoring all wins from pairs having an atypical prefix, we obtain for each prescribed arc
+\begin{align*}
+ W(F_i,F_j)
+ &\geq \frac{(1-q)^2-T_{\rm eq}}2+
+ T_{\rm eq}\left(\frac12+\frac1{L^2}\right)\\
+ &\geq\frac12-q+\frac{(1-q)^2}{L^2(m+1)}.
+\end{align*}
+This exceeds $1/2$ if
+\begin{equation}\label{Q}
+ e^{-m/18}\leq\frac1{4L^2(m+1)}.
+\end{equation}
+Indeed $q\leq1/4$ and $(1-q)^2\geq9/16>1/4$. The reverse arc cannot hold, since the two unconditional winning probabilities sum to at most one. The score lists are pairwise distinct, since equal score multisets have equal win and loss probabilities and so cannot admit a strict unconditional majority in either direction.
+
+\section{Dimension bound and optimal order}
+
+The parameters satisfy $L\leq2(K+1)^2$ and
+\[
+ \frac{\lambda^2}{8L^2}
+ =\frac1{12800L^8K^4}\geq c_0(K+1)^{-20}
+\]
+for an absolute $c_0>0$. There is consequently an absolute $C_0$ such that \eqref{H} and \eqref{Q} both hold for every integer $m\geq C_0\log(K+1)$. The first follows because $2^{m/3}c_0(K+1)^{-20}$ eventually exceeds $\log(2KL)+m\log2$ at logarithmic $m$ and thereafter grows faster; the second follows from exponential decay compared with the polynomial $L^2$ and linear factor $m+1$. More formally choose $C_0$ large enough that the corresponding inequalities hold at $C_0\log(K+1)$ uniformly for $K\geq3$; their ratios are monotone in $m$ beyond this threshold. Since $\ell=\log_2L=O(\log K)$, the claimed realization holds in all dimensions beyond $C\log(K+1)$ for a sufficiently large absolute $C$.
+
+For the matching order lower bound, each score list in dimension $d$ has $2^d$ entries with values in $\{1,\ldots,2^d\}$, so there are at most $2^{d2^d}$ possible such lists (even treating lists as ordered). Selecting $K$ labeled lists in one common dimension $d$ gives at most $2^{K d2^d}$ labeled tournaments. There are $2^{K(K-1)/2}$ labeled tournaments in total. If every tournament were realizable in some common dimension at most $d$, summing this upper bound over dimensions from zero to $d$ would give
+\[
+ Kd2^d+\log_2(d+1)\geq K(K-1)/2.
+\]
+It follows that $d\geq\log_2 K-\log_2\log_2K-O(1)$ as $K$ grows (if $d\geq\log_2K$ already immediate, and otherwise use $d\leq\log_2K$ in the inequality). This proves the worst-case order $\Theta(\log K)$ and completes the theorem.
+
+\paragraph{Scope and verification.}
+The theorem realizes arbitrary tournaments in the graph of strict unconditional majority comparisons. Its margins need not be equal, nor the smallest possible. In particular the exact-margin Question 5 in \cite{Kis} remains distinct and is not solved here; neither are the other numbered questions. The classical ordinary-dice ranking construction is credited. The geometric prefix mixture and logarithmic dimension analysis are the claimed contributions. The proof underwent two independent internal mathematical audits, and a renewed recent-literature and live-registry search did not identify an equivalent geometric theorem; coverage is not exhaustive. No external peer review or exclusive priority is claimed. AI-assisted research and exposition.
+
+\begin{thebibliography}{9}
+\bibitem{Kis} A. P. Kisielewicz, \emph{Local fluctuations, majorization, and nontransitivity in cube tilings of $\mathbb Z^d$}, arXiv:2611.09844v2, 27 December 2026, especially Sections 2, 5, 6, 8.
+\bibitem{McG} D. C. McGarvey, \emph{A theorem on the construction of voting paradoxes}, Econometrica \textbf{21} (1953), 608--610.
+\bibitem{FT} M. Finkelstein and E. O. Thorp, \emph{Nontransitive dice with equal means}, in S. N. Ethier and W. R. Eadington (eds.), \emph{Optimal Play: Mathematical Studies of Games and Gambling}, 2007, 297--310.
+\bibitem{BGH} J. Buhler, R. Graham and A. Hales, \emph{Maximally nontransitive dice}, Amer. Math. Monthly \textbf{125} (2018), 387--399.
+\bibitem{Hoeffding} W. Hoeffding, \emph{Probability inequalities for sums of bounded random variables}, J. Amer. Statist. Assoc. \textbf{58} (1963), 13--30.
+\end{thebibliography}
+\end{document}
