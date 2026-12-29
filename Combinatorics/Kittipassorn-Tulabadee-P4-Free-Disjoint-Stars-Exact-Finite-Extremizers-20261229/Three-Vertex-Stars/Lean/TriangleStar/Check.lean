@@ -1,0 +1,14 @@
+import Full
+#print axioms TriangleStarFormal.sum_identity
+#print axioms TriangleStarFormal.product_identity
+#print axioms TriangleStarFormal.objective_identity
+#print axioms TriangleStarFormal.exact_chord_gap
+#print axioms TriangleStarFormal.poly_below_endpoints
+#print axioms TriangleStarFormal.integer_middle
+#print axioms TriangleStarFormal.exact_integer_pair_improves
+#print axioms TriangleStarFormal.merge_triangle_identity
+#print axioms TriangleStarFormal.merge_triangle_positive
+#print axioms TriangleStarFormal.merge_two_stars
+#print axioms TriangleStarFormal.no_ratio_tie
+#print axioms TriangleStarFormal.threshold_five
+#print axioms TriangleStarFormal.threshold_six

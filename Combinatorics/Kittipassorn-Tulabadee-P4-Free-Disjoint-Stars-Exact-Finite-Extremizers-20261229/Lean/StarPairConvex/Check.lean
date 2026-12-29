@@ -1,0 +1,16 @@
+import Full
+#print axioms StarPairConvexFormal.prod_mono
+#print axioms StarPairConvexFormal.prod_strict_mono
+#print axioms StarPairConvexFormal.chord_identity
+#print axioms StarPairConvexFormal.prod_chord_le
+#print axioms StarPairConvexFormal.prod_chord_lt
+#print axioms StarPairConvexFormal.exact_pair_product
+#print axioms StarPairConvexFormal.pair_endpoint_nonneg
+#print axioms StarPairConvexFormal.pair_strict_chord
+#print axioms StarPairConvexFormal.strict_objective_endpoint
+#print axioms StarPairConvexFormal.integer_z_between
+#print axioms StarPairConvexFormal.ratio_no_equality
+#print axioms StarPairConvexFormal.threshold_a4_17
+#print axioms StarPairConvexFormal.threshold_a4_18
+#print axioms StarPairConvexFormal.threshold_a5_51
+#print axioms StarPairConvexFormal.threshold_a5_52

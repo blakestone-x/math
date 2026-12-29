@@ -1,0 +1,5 @@
+# Exact finite competition of triangles and three-vertex stars in P4-free graphs
+
+For ordinary noninduced copies of disjoint P3 stars, all finite extremizers are described by exact maximization over the number of triangles and balanced active stars, with explicit pure-triangle leftovers and ties. Eventual unique support has no triangles, and the exact eventual largest-l threshold is 5. The source a≥4 base theorem and previous l=1 results are credited; no first l=1 claim. In conjunction with the preceding a≥4 paper this settles the source eventual threshold question in the stated P4-free setting.
+
+[Proof](manuscript.pdf) · [LaTeX](manuscript.tex) · [Exact checker](verify.py) · [Receipt](verification.txt) · [Lean strict pair improvement and triangle merge](Lean/TriangleStar/README.md). Two independent hard mathematical audits; direct Python 1,259,988 exact evaluations, 159 positive instances and 172 maximizing types, 57 zero instances. Recent/historical prior scan clear provisionally. No external review or full Lean classification claim.
