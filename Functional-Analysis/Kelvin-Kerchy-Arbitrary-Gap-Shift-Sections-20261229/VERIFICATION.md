@@ -1,0 +1,5 @@
+# Verification
+
+Two independent nonauthor analytic audits passed the source rank-one shift block displacement, transitivity dimension via Segre intersection, arbitrary consecutive sections, projection to disjoint gap increments and Vandermonde rank; exact local prior parameter identities checked. The independent checker replayed Dec29 on 500 arbitrary-gap sections, 9,344 basis columns, including 193 full sections and 304 with zero diagonal. All passed, no formal theorem.
+
+Kérchy 2612.44862v1 Dec28 local Theorems6/9, DMR transitivity criterion and earlier K25/K26 source models credited. Earlier Kelvin private diagonal Schur-rank-two reconstruction is direct prior for the supporting diagonal formula; distinct novel scope only the shift arbitrary-gap saturation. Older K25/K26 full journal text inaccessible in the present screen; publisher abstracts and accessible preprint checked. September30–December29, 2026 recent source/registry and older literature plus actual live main checked; bounded evidence only, no priority certification or external review. Seven-page PDF compiled and inspected.
