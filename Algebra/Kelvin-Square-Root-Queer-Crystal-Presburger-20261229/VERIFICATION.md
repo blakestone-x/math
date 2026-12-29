@@ -1,0 +1,5 @@
+# Verification — 2026-12-29
+
+Two independent cold PASS. Prior reviewer reconstructed weight changes and conjugated odd moves, O(m²n³) diameter, bounded-run encoding, token interval matching and Presburger reflection formula, exact source hypotheses and all shape quantifiers. Independent referee confirmed both reductions, simpler two-distinct-highest bad-set criterion, independently replayed 87,381 exact words/match comparisons, 69,804 inverse and 34,902 add-delete. Author exact checker rerun 221,019 words, 466,755 comparisons, 360,030 raising checks. PDF compiled twice and pages inspected. No quantifier elimination, unrestricted uniqueness, Lean or external peer review claim.
+
+Direct Marberg–Tong arXiv2312.16776v3 Conjectures 4.21,4.24 and Proposition 4.23, Schweikardt counting in Presburger arithmetic cs/0211022. Recent one-cell Left to Solve Dec6/Dec13 misstatement review is distinct. Rolling 90-day separate registry/older primary and actual main paths screened, no exact matching reduction identified; not proof of priority.

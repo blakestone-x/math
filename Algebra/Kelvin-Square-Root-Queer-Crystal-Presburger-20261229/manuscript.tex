@@ -1,0 +1,137 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=.9in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\SW}{\mathsf{SetWords}}
+\newcommand{\SD}{\mathsf{SetDecTab}}
+\title{Highest-weight reachability and fixed-alphabet decidability for square-root queer crystals}
+\author{Kelvin mathematical research}
+\date{December 29, 2026}
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give two reductions for the square-root crystal on set-valued decomposition tableaux constructed by Marberg and Tong. First, every element of an operator-closed set-word subcrystal reaches a highest-weight element, using simple and derived odd raising operators. A decreasing integral potential proves termination despite cycles in the crystal graph. In particular, highest-weight uniqueness implies connectedness, with a polynomial diameter bound. Second, for each fixed alphabet size, the strict partition shapes admitting a noncanonical highest-weight tableau form an effectively computable semilinear set. The proof encodes tableaux by a uniformly bounded number of row runs and expresses string reflection in Presburger arithmetic without transitive closure. This provides an effective reduction of the fixed-alphabet uniqueness question to decidability of Presburger arithmetic; we do not execute that procedure or claim the conjecture itself.
+\end{abstract}
+
+\section{Setup and reachability}
+We follow the conventions and operators of Marberg--Tong \cite{MT}, especially Definitions 4.5--4.13 and equation (4.2). For positive integers $n,m$, $\SW_n(m)$ consists of words $S=(S_1,\dots,S_m)$ in nonempty subsets of $[n]$; $\wt_i(S)$ counts the cells containing $i$. The empty word is treated in the evident way. A full subcrystal here means a nonempty subset closed under every nonzero elementary raising and lowering operator. Graph edges are the elementary even operators indexed by $i=1,\dots,n-1$ and, in the queer case, the elementary odd operator indexed by $\overline1$; the graph is considered undirected for distance.
+
+Write $e'_i,f'_i$ for the elementary even operators and $\sigma'_i$ for reversal of each even $i$-string. Put
+\[
+ w_i=(\sigma'_{i-1}\sigma'_i)\cdots(\sigma'_1\sigma'_2),
+ \quad e'_{\bar i}=w_i e'_{\bar1}w_i^{-1}
+\]
+($w_1$ is the identity, and all operators send the zero symbol to zero). Highest weight means that all $e'_i$ and all $e'_{\bar i}$ vanish, as in \cite{MT}. The corresponding general linear version omits the odd operators.
+
+\begin{theorem}\label{reach}
+Every vertex of a full square-root queer subcrystal of $\SW_n(m)$ reaches a highest-weight vertex by a sequence of elementary even and derived odd raising operators. The same holds for the general linear case using even raising operators alone. If the highest-weight vertex is unique, the subcrystal is connected and its undirected elementary graph has diameter $O(m^2n^3)$. In particular, Conjecture 4.24 of \cite{MT} implies Conjecture 4.21 on every nonempty $\SD_n(\lambda)$.
+\end{theorem}
+
+\begin{proof}
+The elementary even raising rule either deletes $i+1$ from a cell containing both $i,i+1$, or inserts $i$ into a cell containing $i+1$ but not $i$. Recall the parenthesis classes of \cite[Definitions 4.5--4.9]{MT}: writing $R,C,L$ for right, combined, and left forms, and ignoring null classes, the sequence of forms is $R^r C^c L^l$, with $c\in\{0,1\}$. In the insertion case the first $L$ becomes $C$, so a second raising step is available and deletes $i+1$. Thus whenever an even raising is possible one can choose either a single deletion or a two-step insertion--deletion of net weight $\mathbf e_i-\mathbf e_{i+1}$.
+
+The elementary odd raising rule acts at the first cell containing either $1$ or $2$. Here too an insertion of $1$ is followed, on the same cell, by deletion of $2$. String reversal swaps the two adjacent weight coordinates. The word $w_i$ sends weight coordinates $1,2$ to $i,i+1$, respectively, so the conjugated odd operators have exactly the same deletion or two-step weight possibilities. Indeed $(e'_{\bar i})^2=w_i(e'_{\bar1})^2w_i^{-1}$. Fullness ensures that all these moves, including the paths implementing the reflections, stay in the subcrystal.
+
+Consequently, unless the vertex is highest, one can make a move of one or two raising steps strictly decreasing
+\[
+ E(S)=\sum_{j=1}^n j\,\wt_j(S).
+\]
+For a deletion the decrease is $i+1$; for a two-step move it is $1$. This nonnegative integer is at most $mn(n+1)/2$, so the process terminates at a highest-weight vertex. Every connected component therefore contains one.
+
+By the square-root crystal axioms, the number of elementary edges traversed by a reversal at a vertex is $|\varphi'_j-\varepsilon'_j|=2|\wt_j-\wt_{j+1}|\le 2m$. Each $w_i$ and its inverse uses $2(i-1)$ reversals, and a two-step derived raising can be implemented with a single conjugation. For $n\ge2$ each potential-decreasing stage costs at most $8m(n-2)+2$ elementary edges. If the highest weight is unique, joining two such paths gives a diameter at most $mn(n+1)(8m(n-2)+2)$. The case $n=1$ is immediate. The tableau realization is operator-closed by \cite[Theorem 4.18]{MT}, proving the consequence.
+\end{proof}
+
+\section{A bounded-run encoding}
+For a strict partition $\lambda$ with at most $n$ nonzero parts, write $\lambda=(\lambda_1,\ldots,\lambda_n)$ padded with zeros. Its shifted diagram consists of the cells $(i,j)$ with $i\le j<i+\lambda_i$. A set-valued decomposition tableau is a filling by nonempty subsets of $[n]$ such that every distribution obtained by selecting one letter in each cell is an ordinary decomposition tableau. The square-root action uses the reverse row reading word.
+
+\begin{lemma}\label{run}
+Every row of such a tableau has at most $3(2n-1)$ runs of identical sets. Thus all tableaux with a fixed alphabet have an encoding by a fixed number of natural-number variables and labels from a finite set.
+\end{lemma}
+\begin{proof}
+The row of minima is a hook word: a weakly decreasing part followed by a strictly increasing part. It has at most $2n-1$ constant runs. In an equal-minimum run of value $a$, every interior cell must be the singleton $\{a\}$, since if it contained $b>a$, the choices $a,b,a$ at the earlier, interior, and later positions would violate the hook condition. Only the first and last cells of the run can therefore be nonsingletons, yielding at most three constant-set runs. The prescribed shape has at most $n$ rows. (The same bound on row count also follows from the strictly decreasing diagonal imposed by Lemma 2.2 of \cite{MT}.)
+\end{proof}
+
+Fix $n$ throughout the remainder. Pad each row to $3(2n-1)$ run slots of nonnegative lengths, with labels ranging over all nonempty subsets of $[n]$; zero lengths are allowed. Encode each finite label by a finite disjunction. Cumulative sums give the cell positions, row lengths, locations in the reverse row word, and membership of any letter at any cell using only addition, order, and integer constants. Multiple encodings of the same actual tableau are harmless.
+
+\begin{lemma}\label{valid}
+The set of valid encodings of set-valued decomposition tableaux is definable in Presburger arithmetic.
+\end{lemma}
+\begin{proof}
+A word is a hook word exactly if it has no three positions in strictly increasing order with entries $x<y$ and $z\le y$. The first rise followed by a first non-rise proves necessity of excluding such triples; conversely the weakly decreasing and strictly increasing parts of a hook preclude the pattern. For each triple of row positions and each choice of letters in their cells, forbid this pattern. This is an additive first-order formula (the alphabet is fixed).
+
+It remains to enforce the adjacent-row conditions. By \cite[Lemma 2.2]{MT}, for ordinary tableaux whose rows are hook words, the forbidden patterns are
+\[
+\begin{gathered}
+ T_{ii}\le T_{i+1,i+k},\qquad
+ T_{i,i+j}\le T_{i+1,i+k}\le T_{i+1,i+j}\quad(j<k),\\
+ T_{i+1,i+k}<T_{ii}<T_{i,i+k},\qquad
+ T_{i+1,i+k}<T_{i,i+j}<T_{i,i+k}\quad(j<k),
+\end{gathered}
+\]
+where $i$ ranges over adjacent rows and $1\le j,k\le\lambda_{i+1}$ in the applicable patterns. All the positions in each displayed forbidden pattern are distinct. Thus any offending selection of letters extends to a distribution, by picking arbitrary letters elsewhere. Universally forbidding these patterns over valid positions and possible letters is exactly the tableau condition. The required shape inequalities and the run sums are additive first-order conditions.
+\end{proof}
+
+\section{Presburger definability of the reflection}
+We use the unary counting closure of Presburger arithmetic \cite{Schw}: the number of integers in a bounded one-variable definable set, with arbitrary definable parameters, is itself definable as a relation between that number and the parameters. All counts below are bounded by the word length or twice that length. Negative balance values may be represented as a difference of two natural counts; no multiplication of two variables is used.
+
+Fix an even index $i$ and write a close token at position $2p$ if the word cell $p$ contains $i$, and an open token at $2p+1$ if it contains $i+1$. Both tokens of the same cell, when present, are linked. This is the $i$-word of \cite[Definition 4.5]{MT} with its dash links. The balance of an integer interval is its count of open tokens minus its count of close tokens, ignoring absent tokens.
+
+\begin{lemma}\label{reflect}
+The relation between two valid encodings saying that their actual tableaux are related by $\sigma'_i$ is Presburger-definable, uniformly in the shape and its size.
+\end{lemma}
+\begin{proof}
+An open at $u$ and close at $v>u$ are stack-matched if and only if the balance on $[u,v]$ is zero and every proper prefix interval beginning at $u$ has strictly positive balance. Thus matching is definable, using unary counts and universally quantified prefix endpoints. Next form the intervals spanned by all matched pairs and all links. The parenthesis classes are precisely the connected unions of such intervals and isolated tokens, since the defining equivalence joins all tokens between any matched pair and joins both tokens of every link. Two present tokens are in the same class if and only if no integer cut between them is crossed by neither a matched-pair interval nor a within-cell link. Indeed such a cut separates the generating intervals; without it, consecutive present tokens between the endpoints are joined by some spanning interval, hence by transitivity. This establishes definability without using transitive closure in the formula.
+
+First and last present tokens of a class are definable by order. A class has type $R$ if it has an unmatched close but not an unmatched open, type $L$ in the reverse case, type $C$ if it has both, and type $0$ if it has neither. The source class normal forms guarantee one such unmatched token of each relevant kind. The numbers of $R,L,C$ classes and the rank of each nonnull class can be counted by counting their first tokens. Ignoring null classes, the pattern is $R^rC^cL^l$, as above.
+
+Here is the explicit reflected state at nonnull class rank $j$ (rank starts at $1$):
+\[
+ \operatorname{state}_{\rm new}(j)=
+ \begin{cases}
+ R,&j\le l,\\
+ C,&c=1\text{ and }j=l+1,\\
+ L,&\text{otherwise}.
+ \end{cases}
+\]
+Null classes and other letters are unchanged. For a one-cell class, $R$ means $i$ only, $C$ both, and $L$ means $i+1$ only, relative to this pair of letters. For a multicell class, the first cell always contains $i+1$ and contains $i$ precisely for states $R,C$; the last cell always contains $i$ and contains $i+1$ precisely for states $L,C$. Interior cells are unchanged.
+
+For justification, the class normal forms in \cite[Section 4.2]{MT} are $R$: \texttt{)} or \texttt{)-(u)}, $L$: \texttt{(} or \texttt{(u)-(}, and $C$: \texttt{)-(} or \texttt{)-(u)-(}, with balanced interior $u$. Inserting at the first $L$ makes it $C$: the new initial close is unmatched (there are no earlier unmatched opens), with a new link, and all preceding matches are preserved. Deleting the final unmatched open from $C$ makes it $R$ with the same internal matches. Lowering is the inverse. Thus the physical class cell segments and all interiors remain the same under elementary moves; each step passes through the $R,C,L$ states at the boundary. The up and down string lengths are $2l+c$ and $2r+c$. Reversal swaps $r,l$ and preserves $c$, proving the rule above. This reasoning also applies to arbitrary set words.
+
+Every predicate in the displayed update is definable. Quantify over all valid word positions and require the output encoding's memberships to agree with this update, together with equality of shapes. By closure \cite[Theorem 4.18]{MT}, the output tableau is valid, so Lemma \ref{run} supplies an output encoding. The resulting relation is deterministic on actual tableaux, regardless of duplicate run encodings.
+\end{proof}
+
+\section{The effective semilinear exceptional set}
+\begin{theorem}\label{semilinear}
+For each fixed positive integer $n$, the set
+\[
+ \mathcal B_n=
+ \{\lambda\in\mathbb N^n:\lambda\text{ is a padded strict partition and }
+ \SD_n(\lambda)\text{ has more than one highest-weight tableau}\}
+\]
+is effectively Presburger-definable and hence effectively semilinear. In particular, there is an algorithm which, given $n$, terminates and decides whether Marberg--Tong's Conjecture 4.24 holds for every strict partition of length at most $n$. If it does hold at that $n$, Conjecture 4.21 also holds at that $n$.
+\end{theorem}
+\begin{proof}
+The even highest test $e'_i=0$ means the absence of $L$ and $C$ classes, which is definable by the preceding construction. The elementary odd highest test is that no cell contains either $1$ or $2$, or the first cell containing either contains $1$ but not $2$. This too is definable. Each conjugating $w_i^{-1}$ has fixed finite length at the fixed alphabet size, so its graph is obtained by existentially composing the reflection relations of Lemma \ref{reflect}. The derived odd highest test is exactly the elementary odd highest test on this conjugated tableau, since $w_i$ is a bijection on nonzero vertices and fixes the zero symbol. Taking their finite conjunction gives a Presburger highest predicate.
+
+The canonical highest weight tableau exists by \cite[Proposition 4.23]{MT}. To define $\mathcal B_n$, existentially quantify over two valid highest encodings of the same shape and demand that some cell has different letter membership in the two encodings. This tests distinct \emph{actual} tableaux, not distinct encodings. Equivalently, since the proof of that proposition identifies highest singleton tableaux with highest ordinary queer tableaux, and the latter have unique highest weight by \cite[Theorem 2.5]{G}, one may test for the existence of a highest tableau with a nonsingleton cell. Either method gives a definable subset of $\mathbb N^n$. The characterization of Presburger-definable sets as finite unions of linear sets is effective \cite{GS}; emptiness is decidable by standard quantifier elimination. If the set is nonempty, one can recover a finite counterexample by enumeration after the decision. If it is empty, Theorem \ref{reach} gives connectedness at that alphabet size.
+\end{proof}
+
+No quantifier elimination was executed here. In particular we do not claim any new alphabet instance, a practical complexity bound, an algorithm deciding the universal assertion over all alphabet sizes in finite time, or a decision procedure for connectedness alone. The original paper establishes both conjectures for $n\le2$ and one-row shapes, and reports bounded-size checks beyond these cases \cite[Proposition 4.25]{MT}. Those prior results are not new here.
+
+\section{Verification and scope}
+Two nonauthor reviews independently reconstructed the potential argument and the arithmetic encoding, including the exact reflection update and conjugated move counts. The author checked $221{,}019$ full-alphabet set words ($n=2$ through length $9$, $n=3$ through length $6$, $n=4$ through length $4$): $466{,}755$ reflection comparisons and $360{,}030$ nonzero even raising cases, all consistent. An independent implementation compared direct stack matching against the interval-balance characterization and the reflection rule for all $87{,}381$ relative-pair words of lengths $0$ through $8$, including absence masks; $69{,}804$ inverse checks and $34{,}902$ insertion--deletion checks passed. A second independent reviewer verified the proof analytically. These diagnostics supplement the proofs, not the conjecture, and there is no claim of a machine-checked theorem.
+
+The parenthesis operators, normal forms, string axioms, and singleton highest characterization are from \cite{MT}; the unary counting elimination theorem is from \cite{Schw}. Normal and extended queer crystal results and the recent general-linear square-root crystal positivity work are related but do not resolve this nonnormal shifted tableau question. A prepublication search of primary literature, recent proof registries, and related terminology (September 30--December 29, 2026) found no matching reduction. In particular the December 6 Left to Solve proof for this source was explicitly reviewed December 13 as addressing only the basic one-cell square-root axioms rather than the tableau conjecture. It is an auxiliary formalization, not a resolution or evidence of ours being first. Our result is a structural and decision-theoretic reduction, not a claim to prove the original uniqueness conjecture or the Cho--Ikeda generating-function formula.
+
+\begin{thebibliography}{9}
+\bibitem{MT} E. Marberg and K. H. Tong, \emph{Crystals for set-valued decomposition tableaux}, Algebraic Combinatorics 8 (2025), no. 4, 857--896. DOI \href{https://doi.org/10.5802/alco.437}{10.5802/alco.437}; \href{https://arxiv.org/abs/2312.16776v3}{arXiv:2312.16776v3}.
+\bibitem{G} D. Grantcharov, J. H. Jung, S.-J. Kang, M. Kashiwara and M. Kim, \emph{Crystal bases for the quantum queer superalgebra and semistandard decomposition tableaux}, Trans. Amer. Math. Soc. 366 (2014), 457--489.
+\bibitem{Schw} N. Schweikardt, \emph{Arithmetic, first-order logic, and counting quantifiers}, ACM Trans. Comput. Logic 6 (2005), no. 3, 634--671; \href{https://arxiv.org/abs/cs/0211022}{arXiv:cs/0211022}.
+\bibitem{GS} S. Ginsburg and E. H. Spanier, \emph{Semigroups, Presburger formulas, and languages}, Pacific J. Math. 16 (1966), 285--296.
+\end{thebibliography}
+\end{document}
+
