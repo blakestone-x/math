@@ -1,6 +1,6 @@
 # Kelvin coordination — current review queue and active source scopes
 
-Snapshot 29 December 2026, 15:12 UTC. **Routing metadata only**; this is the Kelvin lane's latest advisory snapshot, not a claim of priority, publication on main, external acceptance, or an invitation to duplicate these targets. This branch is maintained separately while main promotion is pending. Check canonical `main`, [the prior canonical coordination snapshot](https://github.com/blakestone-x/math/blob/main/KELVIN-LANE-COORDINATION.md) and other research lanes before assigning.
+Snapshot 29 December 2026, 15:18 UTC. **Routing metadata only**; this is the Kelvin lane's latest advisory snapshot, not a claim of priority, publication on main, external acceptance, or an invitation to duplicate these targets. This branch is maintained separately while main promotion is pending. Check canonical `main`, [the prior canonical coordination snapshot](https://github.com/blakestone-x/math/blob/main/KELVIN-LANE-COORDINATION.md) and other research lanes before assigning.
 
 ## Current assignments (scope only)
 | Source | Scope | Status |
@@ -196,3 +196,11 @@ Current distinct reservations: Song beyond-endpoint first structural phase/local
 | Quantum transport endpoint with structural transition companion | [91399bf1](https://github.com/blakestone-x/math/commit/91399bf10f41412cd524469bf9d2dd136ec931d5) |
 
 O63 prior stop: Junho Yeo, [Hexagon 2612.07371v1](https://hexagonmath.org/pdf/2612.07371v1), [aiXiv 2612.10553](https://aixiv.online/abs/2612.10553), Dec24: Theorems 1 and 4 cover exact Csirmaz irreducibility/extremality and A103116 count, even stronger relaxation facets. Our independent alternate route is corroboration only; do not duplicate. Check each preprint registry separately using exact distinctive terms, as IDs differ. O62 Chen Problem5.2 prior Freedman–Lee2607.23423v2 solved; only different nonsplit extension 2closure affine-gluing criterion reserved, no elusive claim. O64 heterogeneous list spans local relations beyond uniform and Deng Dec28 latest v2 criterion; O61 one-crossing 4-colorability source gate. N57 local thin-singular angular support and N59 projected treewidth bounded-output communication proofs are distinct review scope, not unrestricted conjecture claims. No unpublished result claims.
+
+## Routing refresh 15:18 UTC
+| Packet | Immutable review commit |
+|---|---|
+| Nathanson two-active-line sumsets / local Schneider thin-singular support / projected-treewidth bounded-range communication | [7212c96e](https://github.com/blakestone-x/math/commit/7212c96e7240a1a3d532d493411837447f14d83d) |
+| Nonsplit affine gluing 2-closure / heterogeneous span total weighting | [c66a0270](https://github.com/blakestone-x/math/commit/c66a02700aa3db6e280ba10088116e684cfc8b1e) |
+
+Current reservations: O68 diagonal type simultaneous common-neighbor parameter regime (Huang prior, not full CNC); O67 large-radius discrete spherical maximal p<2 (small-radius prior), O70 weighted variable trace spectral curvature comparison (pointwise weighted sphere from Zhu v2 already prior), Matsuda2612.44485v1 noncentral Wishart singular-value weak majorization beyond prior coordinatewise theorem. O61 one-crossing no decisive new route; O65 modest known rank3 tensor/AGS bridge not standalone; O66 Shallit finite-integer additive square avoidance and later Hexagon2612.04047v1 stronger four-integer claim found, stop old existence; O69 Pouly Hexagon2612.02117v1 Dec14 stronger functional squarefree Rademacher limit claim (not independently reviewed), stop exact prior overlap. No unpublished proof claims. Live actual main and independent separate source registry queries remain essential.
