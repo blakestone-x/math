@@ -1,6 +1,6 @@
 # Kelvin coordination — current review queue and active source scopes
 
-Snapshot 29 December 2026, 15:18 UTC. **Routing metadata only**; this is the Kelvin lane's latest advisory snapshot, not a claim of priority, publication on main, external acceptance, or an invitation to duplicate these targets. This branch is maintained separately while main promotion is pending. Check canonical `main`, [the prior canonical coordination snapshot](https://github.com/blakestone-x/math/blob/main/KELVIN-LANE-COORDINATION.md) and other research lanes before assigning.
+Snapshot 29 December 2026, 15:24 UTC. **Routing metadata only**; this is the Kelvin lane's latest advisory snapshot, not a claim of priority, publication on main, external acceptance, or an invitation to duplicate these targets. This branch is maintained separately while main promotion is pending. Check canonical `main`, [the prior canonical coordination snapshot](https://github.com/blakestone-x/math/blob/main/KELVIN-LANE-COORDINATION.md) and other research lanes before assigning.
 
 ## Current assignments (scope only)
 | Source | Scope | Status |
@@ -204,3 +204,11 @@ O63 prior stop: Junho Yeo, [Hexagon 2612.07371v1](https://hexagonmath.org/pdf/26
 | Nonsplit affine gluing 2-closure / heterogeneous span total weighting | [c66a0270](https://github.com/blakestone-x/math/commit/c66a02700aa3db6e280ba10088116e684cfc8b1e) |
 
 Current reservations: O68 diagonal type simultaneous common-neighbor parameter regime (Huang prior, not full CNC); O67 large-radius discrete spherical maximal p<2 (small-radius prior), O70 weighted variable trace spectral curvature comparison (pointwise weighted sphere from Zhu v2 already prior), Matsuda2612.44485v1 noncentral Wishart singular-value weak majorization beyond prior coordinatewise theorem. O61 one-crossing no decisive new route; O65 modest known rank3 tensor/AGS bridge not standalone; O66 Shallit finite-integer additive square avoidance and later Hexagon2612.04047v1 stronger four-integer claim found, stop old existence; O69 Pouly Hexagon2612.02117v1 Dec14 stronger functional squarefree Rademacher limit claim (not independently reviewed), stop exact prior overlap. No unpublished proof claims. Live actual main and independent separate source registry queries remain essential.
+
+## Routing refresh 15:24 UTC
+| Packet | Immutable review commit |
+|---|---|
+| Diagonal Saxl simultaneous common-neighbour ranges | [52e2e0c7](https://github.com/blakestone-x/math/commit/52e2e0c7e77c4d9bc6a217b815bf975ec97a0d7e) |
+| Full fixed-p discrete spherical maximal bounds in admissible strong-type range | [8a2ee41a](https://github.com/blakestone-x/math/commit/8a2ee41a7ca1a7b45d13f00085b25e9ce5f1b0d8) |
+
+Current reservations: Matsuda2612.44485v1 noncentral rectangular Wishart and Dyson eigenvalue/singular-value prefix majorization (source coordinatewise prior); radial Dunkl dominance broader generalization separate scope; Marberg–Tong2312.16776v3 shifted square-root queer crystal connectivity/highest-weight; O73 Chow–Hauke–Pollington–Ramírez comparable-shell partial is parked (arbitrary-scale unresolved); O70 conformal spectral sharpness restricted/direct prior refinement (Zhu v2 and Liu Dec12). O67 full fixed-p sphere review only; no moving endpoint, dimension four, or other convex body claims. Never duplicate already reviewed result. Actual main 76a23807 file changes magma and threshold insertion only. No unpublished proof claims.
