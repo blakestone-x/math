@@ -15,3 +15,6 @@ Developed with AI assistance; independent internal audits are not external peer 
 - [Exact defective stationary limit and residual absorption probability](DefectiveStationaryLimit/README.md): separately dual-audited companion identifies the exact retained mass even when the law is not tight. Classical branching extinction PGF and martingale prior credited.
 
 - [Lean conditional trial core](lean-conditional-trials/README.md): 11 independently compiled declarations for history-adaptive harmonic lower-tail probabilities; continuous-time protected-lineage construction remains prose.
+
+- [All positive recurrent classes and marked absorption PGF](PositiveRecurrentClasses/README.md): separately dual-audited exact class/mass formulas, classical Petri net/reaction-network class theory credited.
+- [All closed communicating classes and exact entry probabilities](AllClosedCommunicatingClasses/README.md): complete Boolean immortal-token characterization, including nonpositive-recurrent classes, exact marked absorption with support filtering. Does not classify recurrence subtype.

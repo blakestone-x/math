@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=.9in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\title{All closed communication classes and their exact absorption probabilities in finite linear reaction networks}
+\author{Blake Stone}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the finite linear reaction network model, we give a Boolean and graph-theoretic classification of every closed communicating class, without spectral assumptions. All such classes consist of fixed counts of admissible immortal token blocks and unrestricted active mortal descendants. A support-specific marked progeny generating function gives each individual class-entry probability. Finite inclusion--exclusion gives the probability of entering any closed class, which is real algebraic for rational reaction rates. This addresses the boundary-class and absorption direction of Wu--Kang--Jia, including classes that are not positive recurrent. The general theory of irreducible state-space algorithms and branching fixed points is prior; our contribution is the explicit formula in this finite linear model. We do not classify the recurrence subtype of nonpositive recurrent classes here.
+\end{abstract}
+\section{Boolean and graph data}
+We use exactly the model of Wu--Kang--Jia \cite{WKJ}: each particle of type $i$ is independently replaced by finite offspring vector $\nu^{ij}$ at rate $k_{ij}$, and immigration batches $\nu^{0j}$ arrive by independent Poisson clocks of rates $k_{0j}$. Ignore zero-rate reactions. The source Theorem 1 gives nonexplosion. An edge $i\to a$, $i\ne a$, means a positive-rate rule of $i$ produces a child of type $a$. Reachability includes paths of length zero. Let $B$ be all species emitted by immigration.
+
+A species is \emph{mortal} if a single-particle family without immigration has positive probability of extinction in finite time. Let $M$ be all mortal species and $I=M^c$ the immortal species. This distinction is Boolean, not a distinction between survival probability one and positive survival probability. More precisely, immortal types have extinction probability zero; mortal types may have extinction probability strictly between zero and one. Compute $M$ by finite iteration from $M_0=\varnothing$:
+\[
+ M_{m+1}=M_m\cup\{i:\exists\text{ positive-rate rule of }i\text{ whose children all lie in }M_m\}.
+\]
+A zero-offspring rule qualifies; a no-clock parent does not qualify by inactivity. This iteration stabilizes in at most the number of species stages. Its exactness follows because each added type has a finite prescribed extinction tree with positive probability, and any actual finite-time extinction realizes a finite tree by nonexplosion. Therefore every positive-rate rule of an immortal parent produces at least one immortal child.
+
+Set $D=\{i: i\text{ cannot reach }I\}$. This set is descendant-closed and contained in $M$. It may include critical and supercritical types, as long as they are mortal and cannot reach any immortal type.
+
+In the graph induced on $I$, call a strongly connected component (SCC) $H$ admissible if every positive-rate rule of every parent in $H$ produces exactly one immortal child, belonging to $H$, and all other offspring have types in $D$. A singleton immortal type with no rules qualifies. These SCCs are terminal in the induced immortal graph and are also full SCCs of the original graph: a path exiting through $D$ cannot return to $I$. List all admissible blocks as $H_1,\ldots,H_h$; no such block can reach another.
+
+When $B$ cannot reach $I$, for $N\in\mathbb Z_+^h$ put
+\[
+ D_N=\{i\in D:i\text{ reachable from }B\text{ or some }H_r\text{ with }N_r>0\},\quad
+ Q_N=D_N\cup\bigcup_{N_r>0}H_r.
+\]
+Define the class
+\[
+ C_N=\{n\in\mathbb Z_+^d:n_i=0\ (i\notin Q_N), \sum_{i\in H_r}n_i=N_r\ (1\leq r\leq h)\}.
+\]
+The occupancies of active mortal types are unrestricted nonnegative integers, and the active immortal types within each admissible block are unrestricted subject to their total.
+
+\section{Every closed communication class}
+\begin{theorem}
+If immigration can reach $I$, the chain has no closed communicating class. Otherwise its closed communicating classes are exactly the nonempty, closed, irreducible sets $C_N$, for all $N\in\mathbb Z_+^h$. The classification is independent of the magnitudes of positive reaction rates.
+\end{theorem}
+\begin{proof}
+Every transition preserves or increases the total immortal count $K(n)=\sum_{i\in I}n_i$: an immortal parent produces at least one immortal child, and neither a mortal parent nor immigration consumes immortal particles. Hence $K$ is constant in a communicating class.
+
+Use the labeled construction to prescribe any finite sequence of positive-rate events of specified labels (or immigration batches), with all other clocks suppressed. Each such sequence over finite specified short intervals has positive probability: all current populations and rates are finite, offspring bounded, and after each prescribed event suppress any subsequent undesired events by newly created children. These are routes accessible in the count CTMC, even when a prescribed label event has no net count change.
+
+If immigration reaches $I$, prescribe a batch followed by a path to the first immortal descendant while all existing labels are held. This strictly increases $K$, which is impossible from any state in a closed communicating class. Similarly a mortal label present outside $D$ could be tracked to its first immortal descendant, increasing $K$; thus such labels cannot occur in any closed class.
+
+An immortal label in a closed class must have exactly one immortal child in every positive-rate rule (otherwise a larger $K$ is reachable), and all its other offspring must be in $D$ (otherwise the resulting class state contains a forbidden mortal species). Topologically order the SCC DAG of the graph induced on $I$, assigning heights $a(H)$ strictly increasing along edges between distinct SCCs. Along any transition within our closed class, the quantity $\sum_{i\in I}a(H(i))n_i$ is nondecreasing: each immortal parent is replaced by one immortal child of the same or forward SCC, and no other immortal input occurs. It strictly increases at an SCC exit. Mutual communication therefore precludes any such exit. Every type within an occupied immortal SCC can be reached by steering a current token along an internal path, tracking its unique immortal child. Closure forces those reached types also to obey the preceding restrictions on every rule. Thus the occupied SCC is admissible in the global stated sense. Counts $N_r$ of the admissible blocks are conserved in the class, because immigration, $D$ and other admissible blocks cannot feed them.
+
+We next exclude inactive mortal particles. The active set $D_N$ is descendant-closed within $D$ and contains every immigrant and every mortal emission of occupied immortal blocks. For every finite collection of unwanted current $D$ labels, their future independent families can become extinct by a common finite deterministic time $T$ with positive probability: each single family has positive probability of finite extinction, so choose a sufficiently large finite bound for each and use independence. Independently suppress all clocks of protected current labels and immigration throughout $T$. This is a positive probability event and erases all unwanted families including any future children (even active ones) while retaining protected labels. Future families of distinct current labels are independent even if they shared ancestors in the past. By erasing all inactive labels one reaches a state with no inactive $D$ population; that population cannot be recreated from the remaining active species, occupied $H$ blocks or immigration. Thus an original inactive-positive count state cannot communicate with this reachable state. Closure and mutual communication preclude it. Every putative closed class is therefore contained in a $C_N$.
+
+Conversely $C_N$ is nonempty (put all tokens in one representative type per block and zero mortal counts) and closed by the descendant-closure of $Q_N$ and the conserved totals. To establish irreducibility, first steer every token along an internal path to its representative type, tracking its unique immortal child. Any additional children are all $D_N$. Hold all other labels and immigration fixed over the finite sequence. Erase all mortal particles by the independent erasure operation while tokens are held; this reaches the canonical state with positive probability.
+
+Starting at the canonical state, steer the immortal tokens to any desired final arrangement. For each required mortal particle $a\in D_N$, there is a path from immigration or an occupied block. In the first case prescribe one immigration batch producing the starting type, then follow one child along the path in $D$. If the starting type is already $a$, no subsequent reaction is needed. In the other case use an existing token, steer it internally to the departure parent, prescribe its emission rule, and follow the selected outside child along the path to $a$ in $D$. The path cannot return to any immortal species. The departure rule leaves exactly one internal immortal child, which can be re-steered to its stipulated final type. Protect the newly designated $a$ label, all previously produced target labels and nonparticipating immortal tokens. Erase unwanted mortal siblings and other offspring, even extra particles of the same type as the target, using independent erasure. Repeat finitely many times to produce exactly every required target count. Each finite prescribed clock path and each independent erasure has strictly positive probability; their composition is a finite positive-probability route. Thus each desired state is attainable with no hidden parity or batch restrictions. Every $C_N$ is a closed irreducible communicating class. A proposed closed class contained in $C_N$ must equal it, since communicating equivalence classes that intersect coincide.
+\end{proof}
+
+\section{Support-specific marked class absorption}
+Here assume immigration does not reach $I$. For each subset $S\subseteq\{1,\ldots,h\}$ let
+\[
+ D_S=\{i\in D:i\text{ reachable from }B\text{ or some }H_r,\ r\in S\},\quad
+ Q_S=D_S\cup\bigcup_{r\in S}H_r,\qquad P_S=Q_S^c.
+\]
+The set $Q_S$ is descendant-closed and contains all immigrant types. Consequently $P_S$ is autonomous pure branching without immigration. For deterministic initial $n_0$ let $\tau_S=\inf\{t\geq0:X_{P_S}(t)=0\}$ (zero if $P_S$ empty). For $r\in S$, write $N^0_r=\sum_{i\in H_r}(n_0)_i$. If $\tau_S<\infty$, selected block counts are thereafter conserved.
+
+For a vector $N$ of support exactly $S$, eventual entry into $C_N$ is equivalent to $\tau_S<\infty$ with selected block counts equal to $N$ at $\tau_S$: at that time the remaining species all lie in $Q_S$, and $D_S=D_N$ for exact support. The converse follows because entry requires $P_S=0$ and selected counts cannot change after its extinction. Importantly, $\tau_S<\infty$ alone does not imply the selected block counts are positive.
+
+For $i\in P_S$ write $\kappa_i=\sum_jk_{ij}$, and define $w\in[0,1]^S$, $s\in[0,1]^{P_S}$ and
+\[
+ F_{S,i}(w,s)=
+ \begin{cases}
+ \displaystyle\sum_j\frac{k_{ij}}{\kappa_i}
+ \prod_{a\in P_S}s_a^{\nu_a^{ij}}
+ \prod_{r\in S}w_r^{\sum_{a\in H_r}\nu_a^{ij}},&\kappa_i>0,\\
+ s_i,&\kappa_i=0.
+ \end{cases}
+\]
+This ignores offspring in $D_S$ and marks each emitted selected-block child. For fixed $w$, monotonicity and continuity give the minimal cube fixed point
+$q_S(w)=\lim_m F_S(w,\cdot)^{\circ m}(0)$.
+Use $0^0=1$ and empty products equal to 1. Set
+\[
+ H_S(w)=w^{N^0}\prod_{i\in P_S}q_{S,i}(w)^{(n_0)_i}.
+\]
+\begin{theorem}
+For every $N$ with support exactly $S$, the probability of ever entering $C_N$ is
+\[
+ p_N=[w^{N|_S}]H_S(w).
+\]
+Here $H_S$ has a nonnegative generating series with coefficient sum at most 1, and finite polynomial iteration gives coefficientwise nondecreasing approximations, rational when rates are rational. The total probability of entering any closed communicating class is
+\begin{equation}
+ \sum_{S\subseteq\{1,\ldots,h\}}\ \,\sum_{T\subseteq S}
+ (-1)^{|S\setminus T|}H_S(\mathbf1_T).                 \label{total}
+\end{equation}
+The vector $\mathbf1_T$ has precisely the variables in $T$ equal to one and the others zero. If rates are rational, this total is real algebraic and exactly computable by real quantifier elimination.
+\end{theorem}
+\begin{proof}
+The $P_S$ families from all initial particles evolve independently, without input from immigration or $Q_S$. The embedded finite-type Galton--Watson tree marks each selected-block emission by the appropriate factor of $w$. For a no-clock parent use a fictitious unit-rate same-type replacement without marks; counts are unchanged and the augmented clock construction remains nonexplosive. This yields finite lifetimes even for such a genealogical type.
+
+By induction on $m$, the $m$th iteration of $F_S$ from zero sums weighted probabilities of trees extinct by generation $m$: condition on first offspring, count emitted marks once, multiply independent subtree weights. Each included tree carries its full mark count. Monotone convergence proves that $q_{S,i}(w)$ equals $\E_i[\mathbf1_{\{\text{tree finite}\}}w^M]$, with $M$ total marks in that finite tree from type $i$. Tree finiteness is equivalent to finite-time extinction of the count family by bounded offspring, finite lifetimes and nonexplosion \cite{AN,Haut}. In particular no infinite genealogical tree can be completely realized by finite time.
+
+On $\tau_S<\infty$ all selected count increments are exactly the marked emissions from these initial $P_S$ trees: every $Q_S$ token conserves its own block count, and nothing else in $Q_S$ or immigration can feed those blocks. Thus $H_S$ is the subprobability generating function of selected counts when $\tau_S<\infty$. The exact-support event equivalence proves the coefficient formula. The inclusion events for finite-tree depth radii are increasing; every mark weight is a monomial with a finite count. Hence the finite iterates and their marked products increase coefficientwise to the stated generating series. Rational rates give rational finite coefficients. No finite termination or efficiency assertion is needed.
+
+For exact support $S$, all coordinates in $S$ must be positive. Expanding the nonnegative series and applying finite inclusion--exclusion to this event gives its mass $\sum_{T\subseteq S}(-1)^{|S\setminus T|}H_S(\mathbf1_T)$. Different closed classes are disjoint and cannot be left, so summing over supports yields \eqref{total}. For $S=\varnothing$ this means just one scalar fixed point evaluation. If immigration reaches $I$ there are no such classes and total is zero.
+
+For rational rates, at each finitely many zero-one vectors $w$ the fixed point $q_S(w)$ is uniquely characterized over the rationals by the polynomial equations and cube inequalities, together with componentwise inequality against every solution in the cube. Real closed field quantifier elimination therefore isolates each of its coordinates as a real algebraic number and computes it exactly. Multiplication and finite sum preserve algebraicity and computability. Thus \eqref{total} is real algebraic; no polynomial-time complexity claim is made.
+\end{proof}
+
+\section{Scope and antecedents}
+The source already proves stable and regular stationary convergence (Theorems 3, 5, 6 and residual Proposition 9) and class support obstructions in divergent regimes (Theorems 9 and 10); we address the subsequent Section 7 request for finer class and absorption information. The earlier companion positive-recurrent classification is a more restrictive spectral case \cite{criterion,defective}. Here admissible immortal tokens can feed mortal supercritical or bad-critical populations: their classes may be transient or null recurrent. For example an immortal catalyst $U\to U+V$ feeding mortal critical birth--death $V$ gives a closed class of arbitrary $V$ counts at each fixed positive $U$ count; if $V$ can instead emit $U$ as well as die, that mortality-to-immortality route disqualifies the catalyst block. We explicitly make no distinction between null recurrent and transient classes in this manuscript.
+
+General irreducible-state-space identification is established by Gupta--Khammash \cite{GK} and structural lattice Markov-chain classification by Xu--Hansen--Wiuf \cite{XHW}; Xu \cite{Xu} proves essentiality and exponential ergodicity in the restricted first-order endotactic setting. Communication-free Petri net and commutative grammar reachability is classically addressed by Esparza \cite{Esparza}, so no first general reachability or decidability claim is made. Ordinary extinction fixed points and marked branching progeny are prior. Our precise candidate contribution is the explicit Boolean immortal-token class formula and support-specific absorption probabilities in the full finite linear model. Two independent mathematical internal audits reconstructed the frozen argument. Outside peer review and final priority remain open.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{WKJ} B. Wu, H. Kang and C. Jia, Long-time behavior of reducible stochastic linear reaction networks: a spectral and structural classification, arXiv:2610.11443v1 (October 8, 2026). \href{https://arxiv.org/abs/2610.11443}{Preprint.}
+\bibitem{AN} K. B. Athreya and P. E. Ney, \emph{Branching Processes}, Springer, 1972, Chapter V.
+\bibitem{Haut} S. Hautphenne, Extinction probabilities of supercritical decomposable branching processes, \emph{J. Appl. Probab.} 49 (2012), 639--651, DOI 10.1239/jap/1346955323.
+\bibitem{GK} A. Gupta and M. Khammash, Computational identification of irreducible state-spaces for stochastic reaction networks, \emph{SIAM J. Appl. Dyn. Syst.} 17 (2018), 1213--1266, DOI 10.1137/17M1134299.
+\bibitem{XHW} C. Xu, M. C. Hansen and C. Wiuf, Structural classification of continuous time Markov chains with applications, arXiv:2006.09802v3, DOI 10.1080/17442508.2021.2017937.
+\bibitem{Xu} C. Xu, Exponential ergodicity of first order endotactic stochastic reaction systems, arXiv:2601.00176v1 (2026).
+\bibitem{Esparza} J. Esparza, Petri nets, commutative context-free grammars, and basic parallel processes, \emph{Fundamenta Informaticae} 30 (1997), 23--41. \href{https://www.mimuw.edu.pl/~sl/teaching/13_14/ATW/LITERATURA/bpp.pdf}{Primary manuscript.}
+\bibitem{criterion} B. Stone, Exact tightness and boundary-stationary convergence for all finite linear reaction networks, December 29, 2026. \href{https://github.com/blakestone-x/math/blob/db8dd19c0c1a2ce8277c76de68585a49ca8be2a3/Probability/WuKangJia-LinearReactionNetworks-AllSpectralRegimes-ExactTightnessAndBoundaryStationaryConvergence-20261229/manuscript.pdf}{Immutable companion manuscript (PDF).}
+\bibitem{defective} B. Stone, Defective stationary limits and exact residual-absorption probabilities for linear reaction networks, December 29, 2026. \href{https://github.com/blakestone-x/math/blob/d66dcb96e8fd9be404ece17a52269e9661ccdb80/Probability/WuKangJia-LinearReactionNetworks-AllSpectralRegimes-ExactTightnessAndBoundaryStationaryConvergence-20261229/DefectiveStationaryLimit/manuscript.pdf}{Immutable companion manuscript (PDF).}
+\end{thebibliography}
+\end{document}
