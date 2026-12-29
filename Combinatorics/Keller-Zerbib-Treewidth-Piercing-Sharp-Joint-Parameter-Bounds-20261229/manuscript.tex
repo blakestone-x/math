@@ -1,0 +1,122 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathcal F}
+\title{Sharp joint piercing bounds for unions of subtrees\\and bounded-treewidth graphs}
+\author{Blake Stone\\ \small Independent research, with substantial OpenAI AI assistance}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix integers \(p\ge r\ge2\) and \(d,w\ge1\). A family of at least \(p\) vertex subsets of a finite graph of treewidth at most \(w\), each inducing at most \(d\) components, has the \((p,r)\) property if among any \(p\) members some \(r\) have common intersection. Its piercing number is at most \(4(w+1)(p-1)d^{r/(r-1)}\). For a tree the factor \(w+1\) can be dropped. We construct examples matching this joint order for fixed \(r\), with constants independent of \(p,d,w\). The line case is due to Keller; the fixed-\(p\) tree exponent and tree-decomposition transfer are due to Zerbib. The strengthened upper bound uses a direct weighted count of intersecting tuples and independent sampling. The strengthened width lower bound uses a clique-fiber amplification with an exact piercing identity.
+\end{abstract}
+
+\section{Introduction}
+The \((p,r)\) property is a standard weakening of intersection hypotheses in transversal problems. For unions of at most \(d\) intervals, Keller~\cite{kel} establishes the sharp order \(p d^{r/(r-1)}\) for fixed \(r\); an absolute upper constant for the line also follows from Keller and Smorodinsky~\cite{ks}. Zerbib~\cite{zer}, Theorems 1.5, 1.6 and 6.2, extends the fixed-\(p,r\) upper exponent to unions of subtrees and to bounded-treewidth graphs. Her estimates involve terms of orders \(p^{r/(r-1)}d^{r/(r-1)}\) and \(p^2d\). Alon~\cite{alon} already gives linear dependence on \(p\) when \(r=2\), as well as the tree fractional-to-integral comparison used below. We seek the simultaneous dependencies on \(p,d,w\), not a new fixed-\(p\) exponent or a new interval result.
+
+For a finite graph \(G\), let \(\F\) be a finite indexed family of nonempty vertex subsets, each inducing at most \(d\) connected components. Repetitions are permitted for upper bounds; the lower examples will have distinct members. The piercing number \(\tau(\F)\) is the least cardinality of a vertex set meeting every member. Write \(\tau^*(\F)\) for the minimum of \(\sum_v x_v\) over \(x_v\ge0\) with \(\sum_{v\in F}x_v\ge1\) for all \(F\in\F\). Suppose \(|\F|\ge p\), and every \(p\) distinct indices contain \(r\) whose sets have common intersection.
+\begin{theorem}\label{main}
+Let \(p\ge r\ge2\) and \(d,w\ge1\) be integers.
+\begin{enumerate}
+\item If \(G\) is a tree, then
+\[
+\tau^*(\F)\le4(p-1)d^{1/(r-1)},\qquad
+\tau(\F)\le4(p-1)d^{r/(r-1)}.
+\]
+\item If \(G\) has treewidth at most \(w\), then
+\[
+\tau(\F)\le4(w+1)(p-1)d^{r/(r-1)}.
+\]
+\item For each fixed \(r\ge2\) there exists \(c_r>0\), independent of \(p,d,w\), such that some finite connected graph of treewidth at most \(w\) and a family of at least \(p\) distinct sets satisfying these hypotheses have
+\[
+\tau(\F)\ge c_r(w+1)p d^{r/(r-1)}.
+\]
+\end{enumerate}
+\end{theorem}
+Thus the sharp joint order is \(\Theta_r((w+1)p d^{r/(r-1)})\); on trees it is \(\Theta_r(p d^{r/(r-1)})\). The numerical upper constant is not asserted optimal, and the lower constant is not asserted uniform in \(r\).
+
+\section{Direct weighted intersection estimate}
+Root a finite tree at any vertex. A nonempty connected vertex set \(C\) has a unique vertex \(t(C)\) closest to the root, which is an ancestor of every vertex of \(C\). Indeed the path between any two vertices of \(C\) lies in \(C\), so a common ancestor would contradict minimal depth if this assertion failed. If subtrees \(C_1,\ldots,C_r\) meet at \(z\), their top vertices all lie on the root-to-\(z\) path. A deepest top belongs to every subtree.
+
+The fractional dual variables \(y_F\ge0\) satisfy \(\sum_{F\ni v}y_F\le1\) at every vertex, with total weight \(W=\sum_F y_F\). Nonemptiness ensures \(y_F\le1\). Finite linear programming duality gives an optimum with \(W=\tau^*(\F)\). Define
+\[
+Q=\sum_{\substack{A\subseteq\F,\ |A|=r\\\bigcap_{F\in A}F\ne\varnothing}}
+        \prod_{F\in A}y_F,
+\]
+where subsets of family indices are used.
+\begin{lemma}\label{charge}
+For a family on a tree, \(Q\le d W/(r-1)!\).
+\end{lemma}
+\begin{proof}
+For each intersecting tuple choose a common vertex \(z\). For every member \(F\) select its component containing \(z\). Charge the tuple to a component \(C\) whose top is deepest, breaking ties by a fixed order. Every other member of the tuple contains \(t(C)\). At any fixed component \(C\) of \(F\), the other \(r-1\) distinct indices therefore range over members of total weight at most one. The sum of their distinct products is at most \(1/(r-1)!\), by expanding the \((r-1)\)-st power of their total weight. Each such product, multiplied by \(y_F\), is charged at most once to this component. Summing over at most \(d\) components per index proves the claim.
+\end{proof}
+
+The \(r\)-uniform hypergraph of intersecting indexed tuples has independence number at most \(A=p-1\). If \(W\ge2A\), sample each index independently with probability \(s y_F\), where \(s=2A/W\le1\). The expected number of sampled indices is \(2A\), and the expected number of sampled hyperedges is \(s^r Q\). Removing at most one index per sampled hyperedge leaves an independent set, so
+\[
+2A-s^r Q\le A,\qquad Q\ge\frac{W^r}{2^r A^{r-1}}.
+\]
+Lemma~\ref{charge} now gives
+\[
+W\le \left(\frac{2^r}{(r-1)!}\right)^{1/(r-1)}
+       A d^{1/(r-1)}\le4 A d^{1/(r-1)}.
+\]
+When \(W<2A\) the same upper bound is immediate. The estimate is directly weighted; there is no need to duplicate indices or rationalize optimal weights. Independent sampling and deletion are classical; it is the weighted intersection estimate that makes the dependence on \(p\) immediate.
+
+\section{Integral piercing and tree decompositions}
+For completeness we give the tree rounding argument underlying Alon's estimate~\cite{alon}. Take an optimal fractional piercing \(x\). For each \(F\) some component \(C_F\) has \(x\)-mass at least \(1/d\). Among the remaining chosen subtrees select one with deepest top, pierce at that top, and remove all subtrees containing this vertex. Every subtree intersecting the selected subtree contains the selected top, by the rooted-tree observation. The witness subtrees at distinct iterations are consequently disjoint, each of mass at least \(1/d\). The number of pierced vertices is at most \(d\sum_v x_v=dW\). This proves the tree part of Theorem~\ref{main}.
+
+Use the tree-decomposition transfer of Zerbib~\cite{zer}, Section 7. Take a tree decomposition with bags of size at most \(w+1\). Map each member \(F\) to the set of bag indices containing some vertex of \(F\), retaining the family indices. The bags containing each vertex form a connected subtree, and for adjacent vertices their subtrees meet in an edge bag. Hence each connected component of \(G[F]\) maps to a connected bag set, and the image of \(F\) has at most \(d\) components. Common intersection of \(r\) original members implies common intersection of their bag sets, so the indexed \((p,r)\) property is preserved. Pierce the image family by the tree result and take every vertex in each selected bag. This pierces the original family at a factor at most \(w+1\) in cardinality, proving the upper bound.
+
+\section{Sharp path lower bound}
+We reproduce Keller's indexed-subset and deletion construction~\cite{kel} in a finite path version, in preparation for amplifying the width. Fix \(r\). For all sufficiently large \(d\) define
+\[
+m=\left\lfloor\left(\frac{(r-1)!d}{2}\right)^{1/(r-1)}\right\rfloor+1,
+\qquad
+h=d-\binom{m-1}{r-1}.
+\]
+Then \(m\ge r\) and \(h\ge d/2\). On a finite path place disjoint intervals \(J_B\) of \(rh+1\) consecutive vertices, indexed by the \(r\)-subsets \(B\) of \(\{1,\ldots,m\}\), separated by blank vertices. For each \(i\) take \(B_i=\bigcup_{B\ni i}J_B\). Include as members every set obtained by deleting exactly \(h\) vertices from any \(B_i\), discarding duplicates. Each member is nonempty and has at most \(\binom{m-1}{r-1}+h=d\) components.
+
+Any collection of at most \(r\) members intersects: their at most \(r\) source indices belong to some \(r\)-subset \(B\); the common interval \(J_B\) has \(rh+1\) vertices, of which at most \(rh\) were deleted in total. A piercing \(T\) must satisfy \(|T\cap B_i|\ge h+1\) for each \(i\), since otherwise a deletion could remove all those selected vertices. Each vertex belongs to at most \(r\) of the \(B_i\). Therefore
+\[
+|T|\ge\frac{m(h+1)}r
+ \ge \frac{((r-1)!/2)^{1/(r-1)}}{2r}d^{r/(r-1)}.
+\]
+For the finitely many small positive \(d\) use \(r\) distinct nested intervals having common intersection. Reducing the constant gives an \(r\)-wise intersecting finite path family (also for collections of fewer than \(r\) members) with piercing at least \(b_r d^{r/(r-1)}\), where \(b_r>0\).
+
+For any \(p\ge r\), append extra vertices at one end and add enough distinct nested intervals containing the original path to ensure at least \(p\) members. These additions preserve the intersection property and cannot reduce the piercing number. Place \(L=\lfloor(p-1)/(r-1)\rfloor\) disjoint copies on separate subpaths, with blank vertices between. Among \(p\) members at least \(r\) come from the same copy. The resulting family has the \((p,r)\) property and piercing at least
+\[
+L b_r d^{r/(r-1)}
+ \ge \frac{b_r}{4(r-1)}p d^{r/(r-1)}.
+\]
+This path lower bound is prior in substance; the following amplification is the additional step.
+
+\section{Exact clique-fiber amplification}
+Replace every vertex of the entire connected base path, including blank separators, by a clique of \(b=\lfloor(w+1)/2\rfloor\) vertices. Join consecutive fibers completely and put no other edges. Consecutive pairs of fibers form a tree decomposition of width at most \(2b-1\le w\). The host is finite, simple and connected. Put \(c=\lfloor(b-1)/r\rfloor\).
+
+For every base member \(F\), include all augmented members made by independently choosing exactly \(b-c\) vertices in each fiber indexed by \(F\). Choices are nonempty, so connected intervals of the base yield connected induced subgraphs; each augmented member has at most \(d\) components. Distinct base supports give disjoint collections of variants, and differing choices give distinct members. Within any one block the intersection of at most \(r\) projected base members contains a fiber. The at most \(r\) complements of the chosen sets in that fiber have combined size at most \(rc\le b-1\). Thus the augmented members intersect. The same pigeonhole argument establishes the \((p,r)\) property for the augmented family.
+
+In fact its piercing number satisfies an exact identity:
+\begin{equation}\label{fiber}
+\tau_{\rm aug}=(c+1)\tau_{\rm base}.
+\end{equation}
+For the lower bound, call a fiber heavy if it contains at least \(c+1\) vertices of a given augmented piercing. Every base member must contain a heavy fiber: otherwise in each of its fibers one can choose \(b-c\) unselected vertices, producing an augmented member avoiding the piercing. The set of heavy indices is therefore a base piercing, and each costs at least \(c+1\) vertices. For the reverse bound, take a minimum base piercing and choose \(c+1\) arbitrary vertices in each of its fibers. These must meet every \((b-c)\)-subset in the corresponding fiber, so they pierce every augmented member. This proves \eqref{fiber}.
+
+Finally \(c+1=\lceil b/r\rceil\ge b/r\) and \(b\ge(w+1)/3\). Combining \eqref{fiber} with the path lower bound yields
+\[
+\tau_{\rm aug}\ge
+ \frac{b_r}{12r(r-1)}(w+1)p d^{r/(r-1)}.
+\]
+This proves the last assertion of Theorem~\ref{main}. All sets in the construction are distinct, and the lower holds also at \(w=1\) where the fiber is a singleton.
+
+\section{Scope}
+The new upper estimate strengthens the joint dependence on \(p\) for unions of subtrees; its transfer to treewidth uses the established decomposition argument. The lower width amplification makes the factor \(w+1\) jointly sharp. The result does not claim a new interval theorem, a first tree exponent for fixed \(p,r\), or a new \(r=2\) upper bound. No claim is made about graphs with unbounded treewidth or an optimal numerical constant.
+
+\begin{thebibliography}{9}
+\bibitem{alon} N. Alon, Covering a hypergraph of subgraphs, \emph{Discrete Mathematics} 257 (2002), 249--254. DOI: 10.1016/S0012-365X(02)00427-2.
+\bibitem{kel} C. Keller, Sharp bounds for piercing \(d\)-intervals, arXiv:2612.43965v1, December 27, 2026.
+\bibitem{ks} C. Keller and S. Smorodinsky, New Quantitative Bounds for the \((p,q)\)-Theorem for Unions of Convex Sets, arXiv:2608.13176v1, 2026.
+\bibitem{zer} S. Zerbib, The \((p,q)\) property in families of \(d\)-intervals and \(d\)-trees, \emph{Discrete Mathematics} 342 (2019), 1089--1097. DOI: 10.1016/j.disc.2018.12.019; arXiv:1703.02939v6.
+\end{thebibliography}
+\end{document}

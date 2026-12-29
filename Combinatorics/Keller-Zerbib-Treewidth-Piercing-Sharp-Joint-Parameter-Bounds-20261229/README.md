@@ -1,0 +1,5 @@
+# Sharp joint piercing bounds for unions of connected pieces on bounded-treewidth graphs
+
+For all integers p≥r≥2, d,w≥1, families of sets each consisting of at most d connected pieces with (p,r)-property on graphs of treewidth≤w have piercing number at most 4(w+1)(p−1)d^{r/(r−1)}. Matching dependence c_r(w+1)p d^{r/(r−1)} for each fixed r. Tree upper sharper; exact clique-fiber amplification demonstrates joint width. Zerbib's fixed-p tree/bounded-treewidth bound and bag map, Alon's r=2 work, Keller–Smorodinsky uniform-p line theorem and Keller line lower construction credited. The new scope is joint linear p and sharp width dependence, not first subtree piercing or interval bound.
+
+[Proof](manuscript.pdf) · [LaTeX](manuscript.tex). Two independent hard mathematical audits verified all parameter edges, weighted sampling/deepest-root charge, rounding and exact lower construction. Current and historical priority gate found no exact matching joint theorem provisionally; no external acceptance or full Lean claim.
