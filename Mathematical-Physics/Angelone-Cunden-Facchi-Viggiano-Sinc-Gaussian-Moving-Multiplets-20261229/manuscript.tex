@@ -1,0 +1,471 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\diag}{\operatorname{diag}}
+\title{A logarithmic angular-momentum threshold for relative spectral accuracy of Gaussian sinc Euclidean matrices}
+\author{Blake Stone\\{\small Independent research, with substantial OpenAI AI assistance}}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For fixed $M>0$, let $S_N$ be the $N\times N$ matrix with entries
+$\sinc(\sqrt M\,|X_i-X_j|)$, where the $X_i$ are independent standard
+Gaussian vectors in $\R^3$. The corresponding integral operator has
+strictly decreasing angular-momentum eigenvalues $\lambda_l$ of multiplicity
+$2l+1$. We determine the relative accuracy of the empirical multiplet
+with ordered indices $l^2,\ldots,(l+1)^2-1$ when $l$ grows with $N$.
+If $l/\log N\to a\in(0,1)$, all relative eigenvalues converge in probability
+to one. If $a>1$, their logarithmic relative error, divided by $\log N$,
+converges uniformly to $-(a\log a-a+1)$. In the window
+$l=\log N+s\sqrt{\log N}+o(\sqrt{\log N})$ the minimum and all but a vanishing
+fraction of the relative eigenvalues converge to $\Phi(-s)$.
+The argument uses a radial cutoff, a finite empirical covariance
+normalised by its truncated population covariance, and positive
+compression estimates. It complements the fixed-multiplet mean-field
+theory of Angelone, Cunden, Facchi and Viggiano (2026).
+\end{abstract}
+
+\section{Setting and result}
+Angelone, Cunden, Facchi and Viggiano \cite{ACFV} studied
+\[
+ S_N(i,j)=\sinc(\sqrt M\,|X_i-X_j|),\quad 1\leq i,j\leq N,
+ \qquad \sinc t=\begin{cases}\sin t/t&t\ne0,\\1&t=0.\end{cases}
+\]
+For $M$ fixed they proved almost-sure Hilbert--Schmidt convergence of
+the appropriately embedded empirical operator (Theorem~1), and calculated
+the integral-operator eigenvalues for an isotropic and specifically a
+Gaussian cloud (Theorems~2--3). For the latter, the nonzero eigenvalue
+indexed by angular momentum $k$ is
+\[
+ \lambda_k=\E j_k(\sqrt M\,|X_1|)^2,\qquad k=0,1,2,\ldots,
+\]
+where $j_k$ is the spherical Bessel function. These eigenvalues are
+strictly decreasing with multiplicities $2k+1$.
+Their empirical ordered multiplet convention (Eq.~(2.12)) assigns
+indices $I_k=\{k^2,\ldots,(k+1)^2-1\}$, using zero-based indices.
+The authors discuss deterioration of relative accuracy at large degrees,
+finite-size splitting, and the extreme sample radius
+(Sections~3.1--3.2 and Eq.~(3.14)).
+Absolute convergence does not control the relative eigenvalue error
+at growing degrees, since the population eigenvalues decay
+super-exponentially in $k$ (Eq.~(2.29)).
+
+We retain exactly their fixed-$M$ Gaussian model and ordered-index
+convention. Write $e_{N,n}$ for the descending eigenvalues of $S_N/N$,
+indexed from zero, and write $L=\log N$.
+
+\begin{theorem}\label{thm:main}
+Let $l=l_N$ be an integer sequence and $\Phi$ the standard normal
+distribution function. In each of the following regimes $I_l\subset
+\{0,\ldots,N-1\}$ eventually.
+\begin{enumerate}
+\item If $l/L\to a\in(0,1)$, then
+\[
+ \max_{n\in I_l}\left|\frac{e_{N,n}}{\lambda_l}-1\right|
+ \longrightarrow 0
+ \quad\text{in probability}.
+\]
+\item If $l/L\to a\in(1,\infty)$, put $I(a)=a\log a-a+1$.
+Then uniformly over $n\in I_l$,
+\[
+ \frac1L\log\left(\frac{e_{N,n}}{\lambda_l}\right)
+ \longrightarrow -I(a)
+ \quad\text{in probability}.
+\]
+Here $\log0=-\infty$; the lower bound in the proof is positive
+with probability tending to one.
+\item If $(l-L)/\sqrt L\to s\in\R$, put $\theta=\Phi(-s)$.
+Then in probability
+\[
+ \min_{n\in I_l}\frac{e_{N,n}}{\lambda_l}\longrightarrow\theta,\qquad
+ \frac1{2l+1}\sum_{n\in I_l}\delta_{e_{N,n}/\lambda_l}
+ \Longrightarrow\delta_\theta.
+\]
+Equivalently, for every $\varepsilon>0$, all but $o_{\Pp}(l)$ of the
+relative multiplet eigenvalues belong to $(\theta-\varepsilon,\theta+
+\varepsilon)$, with a lower bound uniform over the multiplet.
+\end{enumerate}
+\end{theorem}
+At the critical window we do not assert a uniform upper bound on all
+multiplet ratios or convergence of their maximum. The exceptional
+upper eigenvalues may depend on rare large-radius observations.
+The theorem concerns the sinc matrix alone, not a full effective
+Hamiltonian or a physical experiment. It is a moving-degree relative
+result, rather than a new fixed-degree kernel approximation or a
+claim about the different joint limit $M,N\to\infty$.
+
+\section{Feature representation and Bessel estimates}
+Write $Y=|X|^2/2$ and $V=X/|X|$, so that $Y$ has the
+$\operatorname{Gamma}(3/2,1)$ density
+\[
+ f(y)=y^{1/2}e^{-y}/\Gamma(3/2),\qquad y>0,
+\]
+independently of the uniform spherical direction $V$.
+For real spherical harmonics $H_{km}=\sqrt{4\pi}Y_k^m$,
+normalised in probability surface measure, we have
+\[
+ \E H_{km}(V)H_{jn}(V)=\delta_{kj}\delta_{mn},\qquad
+ \sum_{m=-k}^k H_{km}(V)^2=2k+1 .
+\]
+Define the feature vector $F(X)$ in the real space of square-summable
+sequences by
+\[
+ F_{km}(X)=j_k(\sqrt{2MY})H_{km}(V).
+\]
+The classical spherical addition theorem (also in \cite[Theorem~2]{ACFV})
+gives $\langle F(X),F(X')\rangle=\sinc(\sqrt M\,|X-X'|)$,
+in particular $\|F(X)\|^2=1$. Thus the finite-rank operator
+$C_N=N^{-1}\sum_{i=1}^N F(X_i)\otimes F(X_i)$
+has the same nonzero eigenvalues as $S_N/N$: they are the two
+Gram operators of the map with rows $F(X_i)^*/\sqrt N$.
+The population covariance $C=\E F\otimes F$ is diagonal, with
+blocks $\lambda_k I_{2k+1}$. This is the familiar feature covariance
+representation underlying empirical kernel spectral approximation
+\cite{KG,ACFV}.
+
+Set
+\[
+ A_k=\frac{(2M)^k}{[(2k+1)!!]^2},\qquad
+ D_k=\E Y^k=\frac{\Gamma(k+3/2)}{\Gamma(3/2)}.
+\]
+For every $y\geq0$, the integral representation of spherical Bessel
+functions implies
+\begin{equation}\label{eq:upper}
+ j_k(\sqrt{2My})^2\leq A_k y^k .
+\end{equation}
+Indeed, the ratio of $j_k(x)$ to its leading term $x^k/(2k+1)!!$
+is the characteristic function at $x$ of the probability density
+proportional to $(1-t^2)^k$ on $[-1,1]$. This follows by termwise
+integration of the exponential and the beta integral, and hence
+has modulus at most one.
+For any fixed $B_0<\infty$, as $k\to\infty$,
+uniformly over $0\leq y/k\leq B_0$ the divided Bessel series gives
+\begin{equation}\label{eq:series}
+ \frac{j_k(\sqrt{2My})}{(2My)^{k/2}/(2k+1)!!}
+ =\exp\left(-\frac{My}{2k+3}\right)+o(1).
+\end{equation}
+The ratio at $y=0$ is defined by its continuous extension.
+The $h$-th series term is
+$(-My)^h/(h!\prod_{j=1}^h(2k+2j+1))$.
+For any fixed $h$ its difference from the corresponding exponential
+term tends to zero uniformly; both series tails are bounded
+uniformly by a convergent exponential series with absolute terms
+$(MB_0/2)^h/h!$. This proves \eqref{eq:series}.
+The squared ratio is consequently bounded below by a positive
+constant on each such range, eventually in $k$.
+
+Let $G_k\sim\operatorname{Gamma}(k+3/2,1)$, the probability law
+with density $y^k f(y)/D_k$. It satisfies $G_k/k\to1$ in probability.
+By \eqref{eq:upper}--\eqref{eq:series} and bounded convergence in
+probability,
+\begin{equation}\label{eq:lambda}
+ \lambda_k/(A_kD_k)\longrightarrow e^{-M}.
+\end{equation}
+There is thus a constant $c_M>0$ with
+$c_M A_kD_k\leq\lambda_k\leq A_kD_k$ for every $k$,
+including finitely many small $k$ by positivity. Since
+\begin{equation}\label{eq:ratio}
+ \frac{A_{k+1}D_{k+1}}{A_kD_k}=\frac{M}{2k+3},
+\end{equation}
+we have, as $k\to\infty$,
+\begin{equation}\label{eq:tails}
+ \sum_{j\geq k+2}(2j+1)\lambda_j=O_M(\lambda_k/k),\qquad
+ \sum_{j\geq k+1}(2j+1)\lambda_j=O_M(\lambda_k),
+\end{equation}
+by comparison with a geometric sequence of ratio $M/(2k+3)$.
+
+For $B>0$ define the truncated population value
+$\lambda_k^B=\E[j_k(\sqrt{2MY})^2 1_{\{Y\leq B\}}]$.
+These are positive and at most $\lambda_k$. The uniform positive
+lower bound from \eqref{eq:series} yields
+\begin{equation}\label{eq:gamma-compare}
+ c A_kD_k\,\Pp(G_k\leq B)\leq\lambda_k^B
+ \leq A_kD_k\,\Pp(G_k\leq B)
+\end{equation}
+whenever $k\to\infty$ and $B/k$ stays bounded.
+The constant may depend on this bound and $M$.
+We also have
+\begin{equation}\label{eq:gamma-abs}
+ \lambda_k^B/\lambda_k=\Pp(G_k\leq B)+o(1)
+\end{equation}
+uniformly in $B$ as $k\to\infty$: the squared divided ratio converges
+to $e^{-M}$ in $L^1$ under the law of $G_k$, by
+$G_k/k\to1$ and \eqref{eq:upper}--\eqref{eq:series}.
+
+\section{Radial cutoff regimes}
+Take $K=10$ and $B_\pm=L\pm K\log L$. Then $B_->1$ for large enough $N$.
+The elementary gamma tail estimate gives
+\begin{equation}\label{eq:max}
+ \Pp\left(\max_{i\leq N}Y_i>B_+\right)
+ \leq C N \sqrt{B_+}e^{-B_+}=O(L^{1/2-K})\longrightarrow0.
+\end{equation}
+This scale is consistent with the more precise mean maximum-radius
+asymptotic in \cite[Eq.~(3.14)]{ACFV}.
+
+If $l/L\to a<1$, then for every $k\leq l+1$,
+\begin{equation}\label{eq:sub}
+ 0\leq1-\lambda_k^{B_-}/\lambda_k
+ \leq c_M^{-1}\Pp(G_k>B_-)\leq e^{-cL}
+\end{equation}
+with $c>0$ for sufficiently large $N$. For the last inequality use
+the gamma moment generating function $(1-t)^{-(k+3/2)}$ and
+a sufficiently small fixed $t>0$ such that
+$t+a'\log(1-t)>0$ for $a<a'<1$. In any of the three regimes,
+the same argument works uniformly for $k\leq\varepsilon L$,
+with any fixed $\varepsilon<1$.
+
+In the critical regime, the gamma central limit theorem gives for
+each fixed integer $h$,
+\[
+ \Pp(G_{l+h}\leq B_\pm)\longrightarrow\Phi(-s).
+\]
+For completeness, the characteristic function of a centred and
+standardised $\operatorname{Gamma}(r,1)$ variable is
+$e^{-it\sqrt r}(1-it/\sqrt r)^{-r}\to e^{-t^2/2}$.
+As $B_\pm=L+o(\sqrt L)$, \eqref{eq:gamma-abs} gives
+\begin{equation}\label{eq:critical}
+ \lambda_{l+h}^{B_\pm}/\lambda_{l+h}\longrightarrow\theta,
+ \qquad
+ \frac{\lambda_l^{B_+}-\lambda_l^{B_-}}{\lambda_l}\longrightarrow0 .
+\end{equation}
+
+In the supercritical regime with $l/L\to a>1$,
+\begin{equation}\label{eq:super}
+ \frac1L\log(\lambda_l^{B_\pm}/\lambda_l)\longrightarrow-I(a).
+\end{equation}
+Indeed, put $r=l+3/2$. The gamma density
+$g_r(y)=y^{r-1}e^{-y}/\Gamma(r)$ is increasing on $[0,B_\pm]$
+for large enough $N$. Thus its integral is at most $B_\pm g_r(B_\pm)$
+and at least $g_r(B_\pm-1)$, integrating over the unit interval.
+Stirling's formula gives the stated exponential rate for
+$\Pp(G_l\leq B_\pm)$. The logarithms of the two density endpoint
+bounds differ by $O(1)$ since $r/B_\pm$ stays bounded.
+Now \eqref{eq:gamma-compare} and \eqref{eq:lambda} establish
+\eqref{eq:super}.
+
+\section{Normalised truncated empirical covariance}
+In all three regimes, $l/L$ stays bounded above and below by
+positive constants. Let $J=l+1$, and let $P_{\leq J}$ be the
+orthogonal projection onto degrees $0,\ldots,J$, with dimension
+$D=(J+1)^2=O(L^2)$. Set $B=B_-$ and
+\[
+ Q=\diag(\lambda_k^B I_{2k+1})_{k\leq J},\qquad
+ Z(X)=1_{\{Y\leq B\}}Q^{-1/2}P_{\leq J}F(X).
+\]
+Then $\E Z\otimes Z=I_D$. We claim
+\begin{equation}\label{eq:leverage}
+ \sup_X\|Z(X)\|^2\leq C L^2 e^B
+\end{equation}
+for a constant depending on $M$ and bounds on $l/L$.
+By the addition theorem the left-hand expression on $Y\leq B$
+is the sum over $k\leq J$ of $(2k+1)j_k(\sqrt{2MY})^2/\lambda_k^B$.
+Fix $\varepsilon\in(0,1/2)$. For $k\geq\varepsilon L$, apply
+\eqref{eq:upper}--\eqref{eq:series} on $[0,B]$, where $B/k$
+stays bounded. Integrating the lower estimate over $[B-1,B]$
+gives
+\[
+ \lambda_k^B\geq c A_k (B-1)^k\sqrt{B-1}\,e^{-B}/\Gamma(3/2).
+\]
+Thus the corresponding ratio is at most
+$C(B/(B-1))^ke^B/\sqrt{B-1}\leq C e^B$.
+For $k<\varepsilon L$, the retention estimate \eqref{eq:sub}
+for these degrees gives $\lambda_k^B\geq\lambda_k/2$ for large $N$.
+For $k\geq1$ use $D_k\geq c(k/e)^k$ by Stirling and
+\eqref{eq:upper}--\eqref{eq:lambda} to bound the ratio by
+$C(eB/k)^k$. The function $x(1+\log(B/x))$ is increasing
+on $(0,B)$, so the exponent is at most
+$\varepsilon L(1+\log(B/(\varepsilon L)))\leq(1-\delta)L$
+for some $\delta>0$, hence at most $B$ for large $N$.
+The $k=0$ ratio is bounded by a constant. This proves
+\eqref{eq:leverage} upon summation.
+
+Let
+\[
+ C_N^-=\frac1N\sum_{i=1}^N1_{\{Y_i\leq B\}}F(X_i)\otimes F(X_i),
+ \qquad A_{N,J}=Q^{-1/2}P_{\leq J} C_N^- P_{\leq J}Q^{-1/2}.
+\]
+Independence and the elementary variance identity in the Hilbert
+space of finite matrices yield
+\begin{align*}
+ \E\|A_{N,J}-I_D\|_\HS^2
+ &=N^{-1}\E\|Z\otimes Z-I_D\|_\HS^2\\
+ &\leq N^{-1}\E\|Z\|^4
+ \leq N^{-1}(\sup_X\|Z\|^2)D
+ \leq C L^{4-K}\longrightarrow0.
+\end{align*}
+Consequently $\eta_N=\|A_{N,J}-I_D\|_\op\to0$ in probability,
+and in positive operator order
+\begin{equation}\label{eq:loewner}
+ (1-\eta_N)Q\leq P_{\leq J}C_N^-P_{\leq J}
+ \leq (1+\eta_N)Q.
+\end{equation}
+This inequality also holds on every principal block of the chosen
+degrees by compression. Only a finite covariance is normalised;
+no unbounded inverse population operator is used.
+
+\section{Lower bound for every multiplet index}
+Since $C_N\geq C_N^-$, apply the compact positive minmax principle
+to the subspace of degrees $0,\ldots,l$, of dimension $(l+1)^2$.
+Equation \eqref{eq:loewner} gives
+\begin{equation}\label{eq:lower}
+ e_{N,(l+1)^2-1}\geq(1-\eta_N)\min_{k\leq l}\lambda_k^{B_-}.
+\end{equation}
+In the subcritical regime this minimum is at least
+$(1-o(1))\lambda_l$ by \eqref{eq:sub} and population monotonicity.
+
+In the critical and supercritical regimes, choose $\varepsilon>0$
+smaller than $1/2$ and half an eventual positive lower bound for $l/L$.
+On the range $\varepsilon L\leq k\leq l$ the estimates
+\eqref{eq:upper}--\eqref{eq:series} imply, with $B=B_-$,
+\[
+ \lambda_{k+1}^B
+ \leq \frac{2MB}{(2k+3)^2} A_k\E[Y^k1_{\{Y\leq B\}}]
+ \leq O(1/L)\lambda_k^B .
+\]
+Thus the truncated population eigenvalues decrease on this range.
+For $k<\varepsilon L$, \eqref{eq:sub} gives
+$\lambda_k^B\geq\lambda_k/2\geq\lambda_{\lceil\varepsilon L\rceil}/2$.
+This is much larger than $\lambda_l^B\leq\lambda_l$ by
+\eqref{eq:lambda}--\eqref{eq:ratio}. The minimum in
+\eqref{eq:lower} therefore equals $\lambda_l^B$ eventually.
+Equations \eqref{eq:critical} and \eqref{eq:super} now give,
+respectively, the uniform lower relative bound $\theta-o_{\Pp}(1)$
+and the uniform logarithmic lower bound
+$-I(a)-o_{\Pp}(1)$ in Theorem~\ref{thm:main}.
+
+\section{Upper bounds by tail compression}
+Let $P_{\geq l}$ project onto degrees $l,l+1,\ldots$, and let
+$T_N=P_{\geq l}C_NP_{\geq l}$. Write $e_j(T_N)$ for its decreasing
+eigenvalues with zeros appended, starting at index zero.
+The removed subspace has dimension $l^2$, so minmax implies
+\begin{equation}\label{eq:minmax}
+ e_{N,l^2+j}\leq e_j(T_N),\qquad l^2+j<N.
+\end{equation}
+We will split a covariance into degree sets without neglecting
+the cross entries. If $C=U^*U$ is any finite-sample positive
+covariance on an orthogonal sum of degree sets $A,D$, write
+$U=(U_A,U_D)$. The norm of $C$ equals that of
+$UU^*=U_AU_A^*+U_DU_D^*$, hence
+\begin{equation}\label{eq:block}
+ \|C\|_\op\leq\|C_{AA}\|_\op+\|C_{DD}\|_\op
+ \leq \|C_{AA}\|_\op+\Tr C_{DD}.
+\end{equation}
+
+\subsection{Subcritical multiplets}
+Put $T_N^-=P_{\geq l}C_N^-P_{\geq l}$.
+On degrees $l,l+1$, \eqref{eq:loewner} bounds the compressed
+norm by $(1+\eta_N)\lambda_l$. The expected trace on
+degrees $k\geq l+2$ of the entire covariance is
+$O(\lambda_l/l)$ by \eqref{eq:tails}, so it is $o_{\Pp}(\lambda_l)$
+by Markov's inequality. By \eqref{eq:block},
+$\|T_N^-\|_\op\leq(1+o_{\Pp}(1))\lambda_l$.
+The omitted covariance $T_N-T_N^-$ is positive and its expected
+trace is
+\begin{align*}
+ &\sum_{k\geq l}(2k+1)(\lambda_k-\lambda_k^{B_-})\\
+ &\hspace{1cm}\leq O(l\lambda_l e^{-cL})+O(\lambda_l/l)
+ =o(\lambda_l)
+\end{align*}
+by \eqref{eq:sub} and \eqref{eq:tails}. Another application of
+Markov's inequality yields
+$\|T_N\|_\op\leq(1+o_{\Pp}(1))\lambda_l$.
+Combining \eqref{eq:lower} and \eqref{eq:minmax} proves part~1.
+
+\subsection{Supercritical multiplets}
+Let $T_N^+$ denote the tail covariance restricted to $Y_i\leq B_+$.
+It agrees with $T_N$ with probability tending to one, by \eqref{eq:max}.
+Its expected trace is bounded using \eqref{eq:upper} by
+\[
+ \sum_{k\geq l}(2k+1)A_k\E[Y^k1_{\{Y\leq B_+\}}].
+\]
+For every $k\geq l$, consecutive terms in the sequence of
+truncated moments $A_k\E[Y^k1_{\{Y\leq B_+\}}]$
+have ratio at most $2MB_+/(2k+3)^2=O(1/L)$. Thus the displayed
+sum is at most $Cl A_l \E[Y^l1_{\{Y\leq B_+\}}]$,
+which by \eqref{eq:gamma-compare}--\eqref{eq:super} is
+\[
+ O(l\lambda_l^{B_+})=\lambda_l\exp[-I(a)L+o(L)].
+\]
+For every fixed $\delta>0$, Markov's inequality and
+\eqref{eq:max} therefore give
+$\|T_N\|_\op\leq\lambda_l\exp[(-I(a)+\delta)L]$
+with probability tending to one. Use \eqref{eq:minmax}
+and the lower bound \eqref{eq:lower} to prove part~2 uniformly.
+
+\subsection{Critical multiplets}
+For the low-radius covariance $T_N^-$, on degrees $l,l+1$
+equation \eqref{eq:loewner} bounds the compressed norm by
+$(1+\eta_N)\lambda_l^{B_-}$, since the truncated eigenvalues
+decrease on this range as proved in Section~5.
+The higher-degree expected trace is $O(\lambda_l/l)$, as above.
+By \eqref{eq:critical} and \eqref{eq:block},
+\[
+ \|T_N^-\|_\op/\lambda_l\leq\theta+o_{\Pp}(1).
+\]
+Let $T_N^{\rm mid}$ be the positive covariance on the same tail
+degrees, retaining only observations $B_-<Y_i\leq B_+$.
+Using \eqref{eq:critical} and \eqref{eq:tails}, its expected
+trace divided by $\lambda_l$ is
+\begin{align*}
+ &(2l+1)(\lambda_l^{B_+}-\lambda_l^{B_-})/\lambda_l\\
+ &\hspace{1cm}+\sum_{k\geq l+1}(2k+1)
+     (\lambda_k^{B_+}-\lambda_k^{B_-})/\lambda_l
+ =o(l)+O(1)=o(l).
+\end{align*}
+Thus $\Tr T_N^{\rm mid}=o_{\Pp}(l\lambda_l)$.
+With probability tending to one $T_N=T_N^-+T_N^{\rm mid}$.
+Minmax gives $e_j(T_N)\leq\|T_N^-\|_\op+e_j(T_N^{\rm mid})$.
+For each fixed $\varepsilon>0$ the number of tail eigenvalues above
+$(\theta+\varepsilon)\lambda_l$ is therefore $o_{\Pp}(l)$: with
+high probability $\|T_N^-\|_\op\leq(\theta+\varepsilon/2)\lambda_l$,
+and the number of mid-radius eigenvalues above
+$\varepsilon\lambda_l/2$ is bounded by its trace divided by
+$\varepsilon\lambda_l/2$.
+By \eqref{eq:minmax} at most this many empirical ordered multiplet
+eigenvalues exceed the threshold. The lower bound
+\eqref{eq:lower} holds uniformly over that multiplet and approaches
+$\theta\lambda_l$ in relative terms. This proves both assertions
+in part~3, completing Theorem~\ref{thm:main}.
+
+\section{Discussion and scope}
+The Bessel power $Y^l$ changes the radial law to a gamma law with
+shape about $l$, whose saddle $Y\simeq l$ reaches the maximum
+sample radius scale $Y\simeq\log N$. Below this threshold there
+are enough saddle observations; above it the incomplete gamma
+rate governs the relative multiplet. In the window the Gaussian
+fraction of available radial weight determines the bulk ratios.
+Only the moving-degree phase is asserted here, not a new
+fixed-degree approximation or empirical eigenvector theorem.
+Priority is provisional: the focused source, topical and recent
+literature search found no equivalent moving-degree result,
+but is not independent external review.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{ACFV}
+G. Angelone, F. D. Cunden, P. Facchi and V. Viggiano,
+\emph{Sinc Euclidean random matrices and superradiant multiplets
+in dense atomic clouds}, arXiv:2612.02936v1, 2 December 2026.
+Theorems 1--3, Eqs.~(2.12), (2.21), (2.29), Sections~3.1--3.2
+and Eq.~(3.14).
+
+\bibitem{KG}
+V. Koltchinskii and E. Gin\'e,
+\emph{Random matrix approximation of spectra of integral operators},
+Bernoulli \textbf{6} (2000), 113--167.
+
+\bibitem{DLMF}
+F. W. J. Olver et al.\ (eds.), \emph{NIST Digital Library of Mathematical
+Functions}, Sections 10.47, 10.49, 10.54 and 14.30
+(spherical Bessel functions and spherical harmonics).
+
+\end{thebibliography}
+\end{document}
