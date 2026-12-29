@@ -1,6 +1,14 @@
 # One hundred and seventy-six research programs worth reading first
 
 
+**[State determinant finite limit for arbitrary strictly-positive piecewise C¹ jump symbols](Analysis/Ahag-Czyz-Perala-Virtanen-FisherHartwig-PurePositiveJumpSymbols-20261229/README.md)** · All finitely many nonvanishing jumps, exact logarithmic coefficient ½Σ(log(f_- / f_+)/(2π))², finite remainder. Exact Gamma binomial coefficients plus Hardy local regularity and integrated log-jump derivative. [Five-page proof](Analysis/Ahag-Czyz-Perala-Virtanen-FisherHartwig-PurePositiveJumpSymbols-20261229/manuscript.pdf), dual hard audits; no zero/mixed class claim here, not ordinary Toeplitz determinant.
+
+
+
+**[All source non-generating-step cyclic row schemes: exact Lean supplement](Geometry/Natalchenko-Sagdeev-FourPoint-MaxNorm-ThreeColors-20261229/Lean/README.md)** · Adds even and divisible-by-three row cases and unifies them with large odd case. 12 modules, cumulative 49 declarations/98 standard-only reports, independently fresh replayed; exact periodic row coverage with arbitrary final twist. Group coset representation, generating-step cases, real lift and finite C++ checker remain outside formal proof.
+
+
+
 **[Generalized Fisher–Hartwig state determinant: asymmetric vanishing roots](Analysis/Ahag-Czyz-Perala-Virtanen-FisherHartwig-ColocatedAmplitudeJumps-20261229/README.md)** · All positive real root orders a_i and arbitrary co-located amplitude jumps b_i, arbitrary smooth factor, exact logarithmic coefficient ½Σ(a_i²+b_i²) and finite renormalized limit. [Six-page companion](Analysis/Ahag-Czyz-Perala-Virtanen-FisherHartwig-ColocatedAmplitudeJumps-20261229/manuscript.pdf) builds on the full no-jump result with complex-scaled outer factors; two hard cold audits. Pure nonvanishing jumps and mixed class not claimed in this paper.
 
 
