@@ -1,0 +1,82 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Capacity-two integral general robust flow: membership in NP for a variable failure budget}
+\author{}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A companion result proves strong NP-hardness of integral general robust maximum flow on simple directed acyclic networks with capacities at most two, for every fixed positive failure budget. We show that the decision problem remains in NP when the failure budget is part of the input. The worst loss at each endpoint can be computed exactly by one ordinary maximum matching, despite the exponentially many failure scenarios. Thus the restricted problem is strongly NP-complete for a variable failure budget as well.
+\end{abstract}
+
+\section{Setting and statement}
+In the general subpath model (GM) of Biefel, Kuchlbauer, Liers and Waldm\"uller~\cite{BK}, let $\mathcal P$ be the set of nonempty subpaths of simple directed $s$--$t$ paths in the input network $G=(V,E)$. Write $\mathcal P^-(v)$ and $\mathcal P^+(v)$ for paths ending and starting at $v$. An integral solution consists of nonnegative integer subpath flows $x(P)$ with nominal arc loads bounded by the capacities $u_e$:
+\[
+    \sum_{P:e\in P}x(P)\le u_e.
+\]
+For each intermediate vertex $v$ and each set $F\subseteq E$ with $|F|\le\Gamma$, robust conservation requires
+\[
+ \sum_{\substack{P\in\mathcal P^-(v)\\P\cap F=\varnothing}}x(P)
+ \ \ge\ \sum_{P\in\mathcal P^+(v)}x(P).
+ \tag{1}
+\]
+The objective is the worst surviving sink flow
+\[
+ R(x)=\min_{|F|\le\Gamma}
+   \sum_{\substack{P\in\mathcal P^-(t)\\P\cap F=\varnothing}} x(P).
+\]
+In particular, the right-hand side of (1) is the nominal departing flow, exactly as in the source model.
+
+The source leaves integral GM complexity for capacities at most two unclear in Section 3.4. The companion reduction~\cite{companion} establishes hardness for each fixed $\Gamma\ge1$. Here we allow $\Gamma$ to be encoded in binary in the input.
+
+\begin{theorem}
+For capacities $u_e\in\{1,2\}$, the decision version of integral GM belongs to NP for arbitrary input $\Gamma$. Consequently it is strongly NP-complete, even restricted to simple directed acyclic networks.
+\end{theorem}
+
+\section{An exact coverage identity}
+\begin{lemma}
+Let $S_1,\ldots,S_m$ be subsets of a finite set of $I$ labels, each of size at most two, whose union is the full set. Form the undirected graph with an edge for each two-element subset occurring among the $S_i$. Write $M$ for its maximum matching cardinality. The maximum union cardinality of at most $\Gamma$ of the $S_i$ is
+\[
+ D=\min\{I,\ \Gamma+\min(\Gamma,M)\}.
+ \tag{2}
+\]
+\end{lemma}
+\begin{proof}
+Process any chosen collection of at most $\Gamma$ sets in arbitrary order. Sets introducing two previously uncovered labels give vertex-disjoint edges of the graph; there are therefore at most $\min(\Gamma,M)$ such sets. All other sets introduce at most one label. This gives the upper bound in (2).
+
+If $\Gamma\le M$, choose $\Gamma$ edges of a maximum matching, corresponding to $\Gamma$ sets of size two; they cover $2\Gamma$ labels. Otherwise choose all $M$ matching edges. The unmatched labels are independent, since any edge between two would enlarge the matching. Every unmatched label occurs in at least one set of the family, and no set contains two unmatched labels. Thus choose a distinct additional set for each of $\min(\Gamma-M,I-2M)$ unmatched labels. None of these is one of the already chosen matching sets. The resulting coverage is
+\[
+ 2M+\min(\Gamma-M,I-2M)=\min(I,\Gamma+M).
+\]
+This proves (2), including the empty cases.
+\end{proof}
+
+\section{Polynomial verification}
+Let $m=|E|$. Replace every positive integral subpath flow by separately labeled unit copies of that subpath. Every nonempty subpath consumes at least one arc and the sum of nominal arc loads is at most $2m$, so at most $2m$ labels are necessary in a certificate. Each label lists its path, together with a containing simple $s$--$t$ path to verify membership in $\mathcal P$ if needed. Path lengths are bounded by $|V|-1$. The verifier checks this and the nominal arc loads directly.
+
+Fix an endpoint $v$ and restrict attention to the $I_v$ labels of subpaths ending at $v$. Each arc $e$ defines a set consisting of the restricted labels whose paths contain $e$. Each such set has size at most two by the capacity bound, and the union contains all $I_v$ labels. A failure scenario destroys precisely the union of the corresponding sets. Construct the graph of the lemma on these labels, and find its maximum matching cardinality $M_v$ by the classical polynomial-time general graph matching algorithm~\cite{Edmonds}. Equation (2) gives the exact worst loss $D_v$ at the endpoint, using only polynomial work and binary arithmetic.
+
+Write $O_v$ for the total number of labels starting at $v$. Checking (1) for every failure scenario is equivalent to
+\[
+ I_v-D_v\ge O_v.
+\]
+Although the same failure scenario applies to the whole network, (1) universally quantifies over both endpoints and scenarios, so checking each endpoint's worst individual loss is exact. Similarly, the robust sink value is precisely $I_t-D_t$. Checking these inequalities and the demanded objective threshold verifies the certificate in polynomial time, without enumerating failure scenarios or iterating up to the numerical value of $\Gamma$.
+
+Strong NP-hardness already holds when $\Gamma=1$ by the companion's reduction on simple DAGs with capacities in $\{1,2\}$; every numerical parameter there is polynomially bounded. Taking this fixed-budget subclass proves strong NP-hardness for the variable-budget problem. Together with membership this completes the theorem. The unit-capacity polynomial case from the source remains unchanged. No verification theorem for variable $\Gamma$ and capacities at least three is claimed.
+
+\paragraph{Scope and provenance.}
+The coverage identity is an elementary size-two set-system argument, and maximum matching is classical. This note supplies the certificate-verification step for the source-specific integral subpath-flow model; the hardness construction is in the separate companion. The argument was developed with AI assistance and independently checked within the research project. It has not been externally peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{BK} C. Biefel, M. Kuchlbauer, F. Liers and L. Waldm\"uller, Robust static and dynamic maximum flows, \emph{Journal of Combinatorial Optimization} 49, article 78 (2025).
+\url{https://doi.org/10.1007/s10878-025-01298-z}.
+\bibitem{companion}
+\emph{Integral general robust maximum flow is strongly NP-complete for capacity two and every fixed failure budget}, December 29, 2026. Immutable manuscript:
+Git repository \url{https://github.com/blakestone-x/math}, commit \texttt{c25ed5db9246c3cab19066674a6ec0d22b4b99cd}, folder \texttt{Integral-General-Model-Capacity-Two-Complexity}.
+\bibitem{Edmonds} J. Edmonds, Paths, trees, and flowers, \emph{Canadian Journal of Mathematics} 17 (1965), 449--467.
+\end{thebibliography}
+\end{document}
+

@@ -5,3 +5,5 @@ For every infinite finitely generated group of polynomial volume-growth degree D
 [PDF](manuscript.pdf) · [LaTeX](manuscript.tex) · [Verification](VERIFICATION.md)
 
 **Status:** two fresh independent hard audits; priority provisional.
+
+**Stronger amenable-group companion:** [Universal Følner tail and sharp cost criterion](All-Amenable-Folner-Criterion/README.md), all infinite finitely generated amenable groups with exact converse for the specified cost/profile classes.
