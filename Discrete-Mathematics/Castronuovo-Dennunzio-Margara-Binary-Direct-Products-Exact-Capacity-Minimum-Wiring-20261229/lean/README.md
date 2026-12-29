@@ -1,0 +1,5 @@
+# Lean 4 formalized finite quotient-chart instruction simulation
+
+The actual arbitrary-index binary cube over ZMod 2 is formalized, including complement fibers, unique chart representative, translation conjugation of the fixed transposition to a fiber swap, sequential disjoint selected-fiber swaps and unary reset. The theorem `actual_quotient_instruction` identifies the effect of the entire normalized arbitrary-coordinate instruction on selected representatives, including merges. This proves the local simulator used in the paper, not the global capacity theorem, minimum support, memoryless synthesis theorem or asymptotic depth.
+
+22 local declarations, 44 standard-only axiom reports from proof module and independent importer. Two pinned replays (author and coordinator), no sorry/admit or nonstandard axioms. The root replay used independently staged source and objects with already installed pinned dependencies; not a public CI clean-checkout claim. Run `bash build.sh` with the Lean and dependency pins in the script, with Mathlib cached/built.
