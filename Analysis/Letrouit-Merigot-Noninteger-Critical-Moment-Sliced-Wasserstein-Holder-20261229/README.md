@@ -7,3 +7,5 @@ The same-order moment ball admits a uniform inverse comparison between ordinary 
 **Status:** independently internally audited; not externally peer reviewed or formally verified in Lean. Novelty remains provisional.
 
 **Companion:** [Exact arbitrary-direction law criteria](Arbitrary-Direction-Laws/README.md), uniform iff full symmetrized support and Hölder iff polynomial lower cap mass in admissible moment regimes.
+
+**All-order companion:** [Two-dimensional slices remove the integer obstruction](Two-Dimensional-Slices-All-Orders/README.md), exact minimum projection dimension one for noninteger p and two for integer p; same-order moment bound only.
