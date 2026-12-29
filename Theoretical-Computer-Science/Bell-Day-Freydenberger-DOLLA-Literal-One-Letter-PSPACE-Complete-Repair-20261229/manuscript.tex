@@ -1,0 +1,182 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\DOLLA}{\textsf{DOLLA}}
+\newcommand{\OLLA}{\textsf{OLLA}}
+\newcommand{\FC}{\textsf{FC-Datalog}}
+\newcommand{\Ans}{\mathrm{Ans}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\eq}{\doteq}
+\newcommand{\Top}{\operatorname{top}}
+\newcommand{\Bot}{\operatorname{bottom}}
+\title{\bf A literal one-letter repair of\\ the PSPACE-completeness proof for DOLLA FC-Datalog}
+\author{Blake Stone\\Independent research, with AI assistance}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Bell, Day and Freydenberger (ICDT 2025) state that combined model checking for deterministic one-letter-lookahead FC-Datalog is PSPACE-complete. Senellart and Gnatenko subsequently identified a gap in the published proof: the reused linear-program simulation violates the one-letter syntax, and the proposed polynomial-time determinism test is incorrect. Their accompanying report proposes a unary-input simulation and a word-equation route to semantic recognition. We give an explicit completion of that repair, using only one nonnullary configuration relation in addition to the nullary answer relation, a fixed one-letter alphabet, and a fixed one-letter input. Every transition satisfies the literal syntax and local and global determinism on all inputs. We also justify PSPACE membership when non-DOLLA encodings are required to be rejected. We do not claim a polynomial-time determinism test for arbitrary alphabets.
+\end{abstract}
+
+\section{The result and the prior proof gap}
+Bell, Day and Freydenberger \cite{bell} introduce deterministic one-letter-lookahead FC-Datalog, abbreviated \DOLLA. Their conference Theorem~3.21, and Corollary~24 in the current arXiv version, assert PSPACE-completeness for combined complexity. The published hardness argument reuses the linear FC-Datalog simulation, which uses equations with nonempty words of literals on the right-hand side. These are not permitted in the literal \OLLA{} syntax.
+
+The recent audit by Senellart and Gnatenko \cite{senellart}, Section~7.2 and Appendix~G.1.2, identifies this issue and counterexamples to the profile-based determinism test. Their linked report \cite{report}, Section~1, proposes a repair using a unary input $w=a$, one-hot tape encodings, an empty-string variable and never-firing dependency links. Section~2 proposes applying general word-equation satisfiability to semantic recognition. The report describes these as repair sketches and records that the entire result has not been formally proved there. We credit those ideas directly. Our contribution is a fully specified, literal-syntax reduction with a single nonnullary configuration relation, a valid initialization, and an explicit verification of the semantic upper bound. This is a repair of an existing claimed theorem, not a claim of priority for the unary strategy or word-equation idea.
+
+\begin{theorem}
+\label{thm:main}
+The language of encoded pairs $(P,w)$, where $P$ is a Boolean \DOLLA{} FC-Datalog program and accepts $w$, is PSPACE-complete. Hardness holds even for the fixed alphabet $\{a\}$, fixed input word $w=a$, and exactly two relation symbols: one nonnullary configuration relation $C$ and the nullary $\Ans$. The constructed programs have both symbols in one syntactic strongly connected component, contain no nonempty left-lookahead equation or top--top equality, and are semantically deterministic on every word over $\{a\}$.
+\end{theorem}
+
+\section{The literal model}
+We use the definitions of \cite{bell}, arXiv version~2, Sections~2, 3.2 and 4.1. The universe for an input word $w\in\Sigma^*$ is the set of its factors, including $\eps$. A distinguished variable $u$ has value $w$. A pattern equation $x\eq e$ holds when the values of $x$ and the concatenation expression $e$ are equal. Variables range over factors of $w$. The program has positive least fixed-point semantics.
+
+A linear rule has at most one body relation mutually recursive with its head. Its top tuple consists of its head variable tuple and $u$. Its bottom tuple consists of the variables of that mutually recursive body atom, if any, and is empty in a terminal rule. Variables can belong to both tuples; repeated arguments in relation atoms are allowed. This is the literal top--bottom convention, including for the initialization. A head variable must occur in the body.
+
+For a rule $\rho$ and fixed $w$, let $W_\rho$ consist of pairs of top and bottom tuples obtained from substitutions satisfying its pattern equations. In particular, $W_\rho$ is defined from the equations, not lower-stratum relation atoms. Local determinism means that $W_\rho$ is a partial function. Global determinism means that the domains of $W_\rho,W_\chi$ are disjoint for distinct rules with the same head relation. Both conditions must hold for every $w\in\Sigma^*$. We check them directly rather than using the invalid profile test.
+
+For $x\in\Top(\rho)$, $y\in\Bot(\rho)$, $b\in\Sigma\cup\{\eps\}$, the permitted forms of a literal \OLLA{} equation are
+\begin{align*}
+ &x\eq\eps,\quad x\eq x'\quad(x'\in\Top(\rho)),\\
+ &x\eq yb,\quad x\eq by,\quad y\eq xb,\quad y\eq bx,\\
+ &u\eq xbt,\quad u\eq tbx
+ \quad\text{where }t\text{ is fresh, not in either tuple.}
+\end{align*}
+There is also the restriction on mixing left and right lookahead involving the same variable in a rule. Our construction uses only right and empty equations. It satisfies the printed guardedness restriction as well, since it uses no top--top equality. No equation will have its left-hand variable occurring on its right-hand side.
+
+\section{Hardness with one configuration relation}
+Reduce from deterministic space-bounded Turing-machine acceptance on the empty input, with a bound $k\ge1$ encoded in unary. This is the standard PSPACE-complete source problem used in \cite{bell}, Section~3.1. We use the same accepting normalization: the accepting state $\Omega$ is reached with a blank tape and with the head at the first position. For completeness this convention can be enforced by replacing the accepting transition with a cleanup routine whose finite control is indexed by the bounded head position, moves to the leftmost cell, sweeps over all $k$ cells erasing them, and returns to the leftmost cell in state $\Omega$. This takes polynomially many additional states and preserves the space bound. Leave all moves outside the $k$ cells undefined and give $\Omega$ no outgoing transitions.
+
+Let $Q$ and $\Gamma$ be the state and tape-symbol sets, and let $q_0$ and $\square$ denote the initial state and blank. Choose injective binary codes of lengths
+\[
+ L_Q=\max(1,\lceil\log_2|Q|\rceil),\quad
+ L_I=\max(1,\lceil\log_2 k\rceil),\quad
+ L_\Gamma=\max(1,\lceil\log_2|\Gamma|\rceil)
+\]
+for states, positions $0,\ldots,k-1$ and symbols, respectively. Choose the code of $\Omega$, position $0$, and the blank $\square$ to be all zero. Encode a bit $0$ by $\eps$ and a bit $1$ by $a$. We fix $\Sigma=\{a\}$ and $w=a$, whose universe consists exactly of these two values.
+
+The nonnullary relation has the form
+\[
+ C(z,\mathbf{x}^Q,\mathbf{x}^I,\mathbf{x}^T),
+\]
+where $z$ is a persistent empty-string variable, the first two vectors encode the state and head position, and $\mathbf{x}^T$ contains $k$ vectors of $L_\Gamma$ tape bits. Its arity is $1+L_Q+L_I+kL_\Gamma$. The notation means an ordinary relation with one argument per listed variable. Variables in the head of a $C$ rule are pairwise distinct. No relation argument is a literal.
+
+\subsection{Initialization}
+The genuine initialization rule is
+\[
+ \Ans()\ \leftarrow\ C(z,\mathbf{v}^Q,\mathbf{v}^I,\mathbf{v}^T),
+ \qquad u\eq za.
+ \tag{I}
+\]
+For an initial state bit equal to $0$, use the variable $z$ at the corresponding position of $\mathbf{v}^Q$; for a bit equal to $1$, use $u$. Every component of $\mathbf{v}^I,\mathbf{v}^T$ is the variable $z$. This is permitted because relation arguments can repeat. The dummy dependency in Section~3.4 puts $C$ and $\Ans$ in the same strongly connected component, so $z$ is indeed a bottom variable in (I), while $u$ is a top variable. Thus $u\eq za$ is literally the permitted deletion form, and on $w=a$ it fixes $z=\eps$. The bottom tuple then encodes exactly the initial configuration. In contrast to equations assigning an arbitrary constant to a variable, no exceptional syntax is used here.
+
+\subsection{Transition rules}
+For each state $q\ne\Omega$, position $i$ in range, and tape symbol $c$ for which the deterministic transition
+\[
+ \delta(q,c)=(q',c',d)
+\]
+is defined and has new position $i'=i+d$ in range, include the rule with head
+\[
+ C(z,\mathbf{x}^Q,\mathbf{x}^I,\mathbf{x}^T)
+\]
+and body atom
+\[
+ C(z,\mathbf{y}^Q,\mathbf{y}^I,\mathbf{v}^T).
+\]
+Here $\mathbf{y}^Q,\mathbf{y}^I$ and the bits of $\mathbf{v}^T$ in cell $i$ use distinct fresh bottom-only variables; the bits of every other cell in $\mathbf{v}^T$ reuse their corresponding top variables. The variable $z$ is the same in head and body. Add the following pattern equations.
+\begin{enumerate}
+ \item $z\eq\eps$.
+ \item Test the bits of the state code of $q$, the position code of $i$, and the tape-symbol code of $c$ in cell $i$. For each tested top variable $x$, the equation is $x\eq\eps$ if that bit is zero, and $x\eq za$ if it is one.
+ \item For each fresh bottom variable $y$, prescribe its new bit from the target codes of $q',i',c'$. Use $y\eq z\eps$ (equivalently, $y\eq z$) for zero and $y\eq za$ for one.
+\end{enumerate}
+The anchor $z\eq\eps$ is an emptiness test. The one-bit test is the allowed deletion equation with $z$ bottom, and the write equations are the allowed addition forms with $z$ top and $y$ bottom. The zero-bit write uses the expressly permitted empty letter. Reusing unchanged bits as arguments introduces no equation. All head variables occur in the body, either in a tested equation or in the relation arguments. There is exactly one recursive body atom and no left-lookahead equation.
+
+\subsection{Acceptance}
+Include the terminal rule
+\[
+ C(z,\mathbf{x}^Q,\mathbf{x}^I,\mathbf{x}^T)
+ \ \leftarrow\
+ z\eq\eps,\quad \bigwedge_x (x\eq\eps),
+ \tag{A}
+\]
+where $x$ ranges over every listed bit. All its equations are emptiness tests and its bottom tuple is empty. By the choice of codes, this is exactly the normalized accepting configuration.
+
+\subsection{An impossible dependency rule}
+Include one additional rule:
+\[
+ C(z,\mathbf{x}^Q,\mathbf{x}^I,\mathbf{x}^T)
+ \ \leftarrow\
+ \Ans(),\quad u\eq\eps,\quad u\eq zat,\quad
+ z\eq\eps,\quad \bigwedge_x(x\eq\eps).
+ \tag{D}
+\]
+The variable $t$ is fresh and occurs nowhere else in the rule. Since $z$ is top, $u\eq zat$ is literally the permitted right-lookahead form $u\eq xbt$ with $x=z$, $b=a$. The other equations are emptiness tests. They also ensure that every head variable occurs in the body. The conjunction cannot hold because $u=\eps$ whereas $zat$ has length at least one. In particular the rule has no effect on any word. Its purpose is purely syntactic: $C$ depends on $\Ans$, while (I) makes $\Ans$ depend on $C$. Thus both relation symbols belong to a single strongly connected component, as required for the bottom tuple in (I). This dummy avoids a self-referential equation with the same variable on both sides, and avoids unguarded top--top tautologies.
+
+\section{Semantic determinism and correctness}
+Fix any unary word $w=a^r$ for $r\ge0$, and any allowed top tuple. In the initialization, $u\eq za$ determines $z$ uniquely whenever it is satisfiable. Its bottom arguments repeat this value and possibly $u$, hence it is locally deterministic. There is only one rule at $\Ans$.
+
+In a transition of $C$, the test $z\eq\eps$ forces the anchor to vanish. All fresh bottom variables are prescribed by the write equations, and all other bottom arguments are reused top variables. Thus a given top tuple produces at most one bottom tuple. Two distinct genuine transitions differ in the tested state, head position or tape symbol, since the machine is deterministic. Their differing state or position gives an inconsistent bit guard; if both agree, the differing read symbol gives an inconsistent guard in the same tape cell. For each such disagreement, one rule requires a tested factor to equal $\eps$ and the other requires it to equal $za=a$. These conditions cannot hold simultaneously on any word. The accepting rule (A) requires state $\Omega$; no genuine transition has that state. It has an empty bottom tuple and is locally deterministic. Rule (D) is unsatisfiable on every word, so its domain is empty. This establishes local and global determinism for all unary input words, not merely the word $a$, and the inequalities are semantic, not consequences of the disputed profile test.
+
+At $w=a$, rule (I) sends exactly the initial configuration. Genuine transition rules agree with the bounded machine successor on all valid encoded configurations, and preserve validity. Rule (A) accepts precisely the normalized final configuration. The impossible rule (D) creates no facts. In least fixed-point semantics, a tuple belongs to $C$ exactly when it has a finite path, via genuine successor rules, to an accepting tuple (including a path of length zero); the equivalence follows by induction on the stages of the fixed-point computation. Starting from the valid initial tuple, these paths are exactly the machine computations staying within the allowed cells. Hence $\Ans$ holds if and only if the bounded deterministic machine accepts.
+
+The number of genuine transition rules is at most $k|Q||\Gamma|$, and all rules have size polynomial in the arity and input encodings. Since $k$ is unary, the reduction is polynomial. It uses exactly the two specified relation symbols and the fixed one-letter alphabet and word. This proves the hardness part of Theorem~\ref{thm:main} without invoking nonpermitted multi-letter equations.
+
+\section{PSPACE membership, including fragment recognition}
+Bell et al.'s linear model-checking upper bound, current arXiv Lemma~11, already gives PSPACE evaluation for a known linear program, hence for a program promised to be \DOLLA. We justify the upper bound for the language that also rejects malformed or non-DOLLA programs. This follows the word-equation approach proposed in \cite{report}, Section~2, but we spell out the disequality and factor constraints.
+
+First check parsing, dependency components, linearity, variable roles, permitted equation forms, the left/right restriction and any syntactic guardedness requirement. These are polynomial-time checks. Then test local and global semantic determinism. Use the classical PSPACE algorithm for satisfiability of word equations with constants, also for finite systems of equations \cite{plandowski,jez}. Here the alphabet is the input program's finite alphabet, and the distinguished variable $u$ is an ordinary existential word variable for this satisfiability test. The precise finite-model restriction is implemented by adding, for every occurring variable $v\ne u$, the ordinary equation
+\[
+ u=p_v v s_v
+\]
+with separate fresh variables $p_v,s_v$. This ensures that $v$ is a factor of $u$; the auxiliary variables are automatically factors as well. The result of each original equation is a factor because its left-hand variable is one. Thus solvability is exactly the existence of a word $w$ and an allowed $w$-substitution satisfying the tested equations.
+
+For global nondeterminism, consider any distinct pair of rules with the same head relation. Take independent renamed copies of the two pattern-equation sets and identify corresponding positions in their top tuples by equality equations, including the distinguished input word. Introduce the above factor equations. The resulting system is satisfiable precisely when there is a common word and top tuple in both rule domains, with some corresponding bottom tuples. Repeat for every such pair. Repeated arguments cause no problem: equality constraints preserve the identifications.
+
+For local nondeterminism, take two independent copies of a single rule, identify the top tuples, and add both equation sets and all factor equations. We ask whether any corresponding coordinate in their bottom tuples can differ. For any two words $x,y$, inequality is equivalent to a disjunction of the following ordinary equation systems:
+\[
+ x=ya r\quad\text{or}\quad y=xa r
+ \quad(a\in\Sigma),
+\]
+or
+\[
+ x=pa r,\qquad y=pb s
+ \quad(a,b\in\Sigma,\ a\ne b).
+\]
+In the first alternatives one word is a strict extension of the other; in the second the words have a common prefix followed by different symbols. The auxiliary words are existentially quantified and automatically factors of $u$ when $x,y$ are. Iterating all bottom coordinates and all such letter choices yields only polynomially many polynomial-size systems. A satisfiable system is exactly a failure of local determinism. Conversely any such failure gives one of these systems by taking a strict prefix or the first differing character. If the alphabet is empty, no inequality is possible, and this part is immediate.
+
+Each system is decided in PSPACE. Tests are performed sequentially, so the total space remains polynomial. Semantic fragment recognition is therefore in PSPACE by closure under complement. After that check, the source's evaluation algorithm applies. This completes the upper bound and proves Theorem~\ref{thm:main} for the entire encoded language as well as for the promise version.
+
+\paragraph{Scope and disclosure.}
+This restores a claimed PSPACE-completeness theorem in the literal one-letter model. It does not establish the disputed polynomial-time recognition criterion, nor a general small-model theorem for these restricted word equations. It does not assert defects in any implementation. The prior audit and its repair ideas are essential antecedents. This proof was developed with AI assistance and received independent adversarial mathematical checks; these are internal checks, not external peer review or a formal proof of the complete reduction.
+
+\begin{thebibliography}{9}
+\bibitem{bell}
+O.~M.~Bell, J.~D.~Day, and D.~D.~Freydenberger.
+FC-Datalog as a Framework for Efficient String Querying.
+\emph{ICDT 2025}, LIPIcs 328, article 29.
+\href{https://doi.org/10.4230/LIPIcs.ICDT.2025.29}{doi:10.4230/LIPIcs.ICDT.2025.29}; current long version \href{https://arxiv.org/abs/2501.10344v2}{arXiv:2501.10344v2}.
+
+\bibitem{senellart}
+P.~Senellart and A.~Gnatenko.
+Machine-Checking Two Years of Database Theory Complexity Results, with Logic and with Machines.
+\href{https://arxiv.org/abs/2612.18682v1}{arXiv:2612.18682v1}, December 2026.
+
+\bibitem{report}
+P.~Senellart and A.~Gnatenko, accompanying machine-checking repository, report for ICDT 2025 article 29, Theorem 3.21, at immutable commit \texttt{c2de63a8a8acb4b14e315280500e4f739853de91}.
+\href{https://github.com/PierreSenellart/dbtheory-complexity-lean/blob/c2de63a8a8acb4b14e315280500e4f739853de91/results/2025/icdt29-thm321/REPORT.md}{Report (Sections 1--2)}.
+
+\bibitem{plandowski}
+W.~Plandowski.
+Satisfiability of word equations with constants is in PSPACE.
+\emph{Journal of the ACM} 51(3) (2004), 483--496.
+
+\bibitem{jez}
+A.~Je\.z.
+Recompression: Technique for Word Equations and Compressed Data.
+\emph{LATA 2020}, LNCS 12038, pp. 44--67, Section 2 (extension to equation systems).
+\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC7206631/}{Full text}.
+\end{thebibliography}
+\end{document}
