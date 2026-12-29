@@ -15,6 +15,12 @@
 - **[Exact finite-dimensional passive heat trace rank criterion](Analysis/Liu-Wu-Passive-Heat-Trace-Generic-Finite-Dimensional-Rank-20261229/README.md):** generic nonnegative reference for arbitrary finite 3D absorption and time-contrast spaces and admissible fixed nonnegative q*, source visibility exactly the full-rank method condition. [Lean finite evaluation selection](Analysis/Liu-Wu-Passive-Heat-Trace-Generic-Finite-Dimensional-Rank-20261229/Lean/EvaluationQuotient/README.md); source PDE trace and Runge prior, no global identifiability/noise claim.
 
 
+### New proof candidates for outside review (29 December, 06:55 CST)
+
+- **[Exact arbitrary tilted elliptic Ginibre hard-wall solution](Mathematical-Physics/Bouali-Elliptic-Ginibre-Arbitrary-Tilted-Hard-Wall-20261229/README.md):** all three phases, explicit full intermediate conformal map, density and leading complex LDP rate; source axis and classical isotropic prior. No real tilted or transition exponent claim.
+- **[Lean actual all-degree convex polynomial scalar optimum](Analysis/Zheng-Liang-Yang-All-Degree-Averaged-Polynomial-Filters-20261229/Lean/SpiralFilter/README.md):** both nonzero pre-half-turn branches for all convex powers, explicit optimal weights, 23 declarations. FNE spectral transfer prose.
+
+
 ### New proof candidates for outside review (29 December, 06:51 CST)
 
 - **[Exact all-degree averaged polynomial-filter spectral optimum](Analysis/Zheng-Liang-Yang-All-Degree-Averaged-Polynomial-Filters-20261229/README.md):** sharp FNE nonzero single-mode caps all k, slow limit factor 1+(k−1)²/(4k). Motzkin–Straus exact annihilation threshold prior; source k2 credited.

@@ -16,6 +16,8 @@
 
 **New explicit conjecture disproof and asymptotic:** [complete continuous graph half-ball coloring](Geometry/Grigoriev-Faulkner-Continuous-Complete-Graph-Half-Coloring-20261229/README.md), exact K11 first-counterexample and correct leading coefficient √2−1. [Lean exact witness and counting](Geometry/Grigoriev-Faulkner-Continuous-Complete-Graph-Half-Coloring-20261229/Exact-K11-Counterexample/Lean/K11Balls/README.md), independent metric replay and prose asymptotic.
 
+**New high-value equilibrium result:** [arbitrary tilted elliptic Ginibre hard wall](Mathematical-Physics/Bouali-Elliptic-Ginibre-Arbitrary-Tilted-Hard-Wall-20261229/README.md), explicitly addresses source Q1 in all three phases for the complex ensemble. Thorough independent internal audits and precise axis/isotropic attribution; external review pending.
+
 | Rank | Research result | Why it merits review | Verification scope |
 |---:|---|---|---|
 | 1 | [Closest-side rigidity and inverse stability](Geometry/Lassas-Laurikainen-Pankka-Closest-Triangle-All-Length-Metrics-Rigidity-20261229/README.md) | One-sided comparison of triangles determines arbitrary length metrics up to scale; [quantitative inverse](Geometry/Lassas-Laurikainen-Pankka-Closest-Triangle-All-Length-Metrics-Rigidity-20261229/Quantitative-Inverse-Stability/README.md) gives a universal Hölder control for diameter-normalized geodesic metrics without prior topological or bilipschitz assumptions. | Independent internal audits; [finite metric core in Lean](Geometry/Lassas-Laurikainen-Pankka-Closest-Triangle-All-Length-Metrics-Rigidity-20261229/Lean/FiniteMetricCore/README.md), not full theorem. |

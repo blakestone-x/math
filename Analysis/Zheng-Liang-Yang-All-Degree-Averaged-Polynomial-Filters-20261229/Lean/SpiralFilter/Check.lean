@@ -1,0 +1,24 @@
+import Full
+#print axioms SpiralFilter.z_pow_re
+#print axioms SpiralFilter.z_pow_im
+#print axioms SpiralFilter.wedge_powers
+#print axioms SpiralFilter.wedge_mul
+#print axioms SpiralFilter.wedge_add_left
+#print axioms SpiralFilter.wedge_add_right
+#print axioms SpiralFilter.wedge_self
+#print axioms SpiralFilter.wedge_sum_left
+#print axioms SpiralFilter.wedge_sum_right
+#print axioms SpiralFilter.wedge_chord_nonpos
+#print axioms SpiralFilter.wedge_scale
+#print axioms SpiralFilter.wedge_sub_right
+#print axioms SpiralFilter.weighted_chord
+#print axioms SpiralFilter.chord_distance_lower
+#print axioms SpiralFilter.chord_projection_optimum
+#print axioms SpiralFilter.spiral_chord_lower
+#print axioms SpiralFilter.cos_power_support
+#print axioms SpiralFilter.dot_powers
+#print axioms SpiralFilter.dot_sum_right
+#print axioms SpiralFilter.dot_scale
+#print axioms SpiralFilter.normSq_pow
+#print axioms SpiralFilter.no_gain_optimum
+#print axioms SpiralFilter.interior_optimum
