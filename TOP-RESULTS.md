@@ -1,6 +1,11 @@
 # One hundred and seventy-six research programs worth reading first
 
 
+## Flagship · Holevo's Gaussian Maximizer Hypothesis for measurement channels
+
+**[Threshold-free exact classical capacity and pure Gaussian displacement ensembles](Mathematical-Physics/Holevo-General-Gaussian-Measurement-HGM-Threshold-Free-Capacity-20261229/README.md)** · Candidate complete solution to the arbitrary finite-mode Gaussian **measurement** channel HGM of Holevo (2021), with exact convex roof at Gaussian covariance, Gaussian mixed-measurement entropy minimization and energy constraints. [Eleven-page manuscript](Mathematical-Physics/Holevo-General-Gaussian-Measurement-HGM-Threshold-Free-Capacity-20261229/manuscript.pdf), independent hard cold audits for each of four theorems. Prior threshold, gauge and one-mode cases and existing coding theorem credited. This does not solve capacity for Gaussian channels with quantum outputs. Priority and external peer review provisional.
+
+
 **[Two complete unitriangular supercharacter conjectures in every finite characteristic](Algebra/Lim-Unitriangular-Supercharacters-All-Characteristic-Two-Conjectures-20261229/README.md)** · Minimum-degree bound (Conj2.16), small-degree exact leading asymptotic (Conj1.3), plus all-characteristic constituent bound. A single triangular commutator-pivot mechanism removes prior reliance on large characteristic; [five-page proof](Algebra/Lim-Unitriangular-Supercharacters-All-Characteristic-Two-Conjectures-20261229/manuscript.pdf), dual hard audits each. Earlier Halasi/Marberg credited, Nilradical aggregate growth distinct. No assertion of complete fixed-n total class-count formula.
 
 

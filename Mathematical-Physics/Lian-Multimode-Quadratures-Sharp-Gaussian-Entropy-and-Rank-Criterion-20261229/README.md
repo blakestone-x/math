@@ -14,3 +14,6 @@ The accompanying geometric theorem identifies exactly when that infimum is finit
 
 
 [Seven-page manuscript PDF](manuscript.pdf) · [LaTeX](manuscript.tex). Two independent hard cold audits of each theorem and director reconstruction, priority provisional. PDF SHA-256 `2cd2e131e0008aeb16e724da972948fae90d87b22f3b713c1f653e7de2302787`.
+
+
+Further extension: [general Gaussian measurements, PSD quadratic costs and Holevo Gaussian ensemble hypothesis](../Holevo-General-Gaussian-Measurement-HGM-Threshold-Free-Capacity-20261229/README.md). Exact classical measurement-channel capacity, not quantum-output channel capacity.

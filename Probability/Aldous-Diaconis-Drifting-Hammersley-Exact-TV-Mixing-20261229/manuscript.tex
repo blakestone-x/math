@@ -1,0 +1,144 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\title{Exact first-order total-variation mixing for finite drifting Hammersley particles}
+\author{Blake Stone}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The stationary distribution of the finite drifting Hammersley process has a Poisson arrival and patience-sorting representation due to Aldous and Diaconis, and explicit stationary prefix densities have been established by He. We derive an exact first-order mixing asymptotic from any fixed deterministic positive initial configuration. The total-variation distance to stationarity is $C_K e^{-t}+o(e^{-t})$, where $K$ is the number of particles and $C_K$ is a positive, initial-state-independent constant specified by the stationary law. The proof compares the finite-start process with an exact dilation of its stationary distribution, up to a superexponentially small error, and differentiates the stationary density mixture in $L^1$. The stationary-law representation and its explicit evaluation are prior work, not new claims here.
+\end{abstract}
+
+\section{Setup and relation to prior work}
+Fix a positive integer $K$. On the chamber
+\[
+ \mathcal X_K=\{0<x_1<\cdots<x_K<\infty\},
+\]
+each particle drifts according to $dX_i/dt=X_i$. At the points $(y,s)$ of a unit-intensity Poisson process in $(0,\infty)\times(0,\infty)$, the nearest particle strictly to the right of $y$ jumps to $y$, if one exists. Otherwise the event is ignored. The process is nonexplosive on every finite time horizon from a finite initial state: the largest particle is bounded above by $e^t x_K$, and hence relevant events lie in a bounded space-time region.
+
+This is the process in Aldous's open-problem page \cite{aldous}. The stationary law was described through Poisson arrival times and patience sorting in older notes of Aldous and Diaconis \cite[Section 4.1, Eq.~(42)]{ad}, and He \cite{he} established explicit stationary prefix densities, tableau weights, truncation bounds and uniqueness. Thus the stationary-distribution question itself has been addressed in prior work. Our contribution is the exact deterministic-start total-variation asymptotic.
+
+Use the stationary representation as follows. Let $(U_j)_{j\ge1}$ be independent uniform marks on $(0,1)$, and let $\ell_m$ be the length of the longest increasing subsequence of $U_1,\ldots,U_m$, with $\ell_0=0$. Define
+\[
+ \tau_i=\min\{m:\ell_m\ge i\},\qquad 1\le i\le K.
+\]
+Independently, let $\Gamma_j$ be the arrival times of a unit-rate Poisson process. Then the invariant probability $\pi_K$ is the law of
+\[
+ X^\infty=(\Gamma_{\tau_1},\ldots,\Gamma_{\tau_K}).
+\]
+This is the known Poisson arrival and patience-sorting representation, stated here to fix notation.
+
+\begin{theorem}
+Let $P_t(x,\cdot)$ be the law at time $t$ from any fixed $x\in\mathcal X_K$. With distance defined by the supremum of discrepancies over measurable events,
+\[
+ \TV(P_t(x,\cdot),\pi_K)=C_K e^{-t}+o(e^{-t}),
+\]
+where
+\[
+ C_K=\frac12\E\left|\E[\tau_K\mid X^\infty]-X_K^\infty\right|.
+\]
+In particular, $C_K$ depends only on $K$, and
+\[
+ \frac1e\le C_K\le\E\tau_K<\infty,\qquad C_1=\frac1e.
+\]
+For arbitrary initial laws the process converges in total variation to $\pi_K$; no uniform-rate assertion over all such initial laws is made.
+\end{theorem}
+
+\section{An exact dilation approximation}
+Fix $t>0$. For the purposes of comparing trajectories at time $t$, express an event $(y,s)$ with $0<s\le t$ in terminal coordinates
+\[
+ r=e^{t-s}y,\qquad u=e^{s-t}.
+\]
+The inverse is $y=ru$, $s=t+\ln u$, whose Jacobian determinant is one. Thus the transformed events constitute a unit-intensity Poisson process in
+\[
+ (0,\infty)\times(e^{-t},1].
+\]
+In these coordinates a particle's position is constant between events, and events insert their spatial coordinate $r$ by replacing the smallest particle coordinate greater than $r$. An auxiliary process with fewer than $K$ finite particles inserts a new particle if there is no larger one; once there are $K$, events to the right of the largest one are ignored. This is the usual patience-sorting update, truncated after $K$ piles.
+
+For every $R>0$, the list of coordinates at most $R$ evolves using only the list initially at most $R$ and events with $r\le R$. Indeed an event with $r>R$ affects only a particle to the right of $R$, and when an event with $r\le R$ has no greater existing coordinate in the restricted list, it either adds a restricted coordinate (if that list has fewer than $K$ members) or is ignored. Equality at $R$ or between an event and an existing coordinate is a null event.
+
+Compare the transformed trajectory from initial coordinates $e^t x_i$ to the initially empty auxiliary process on exactly the same strip and driven by the same events. Put $b=1-e^{-t}$. The spatial projection of the strip has Poisson arrival rate $b$, with independent marks uniform on the strip's vertical interval. Rescaling the vertical interval to $(0,1)$ preserves the order of marks; this and the patience-sorting invariant imply that the auxiliary terminal coordinates have precisely the law $\pi_{K,b}$ of $X^\infty/b$. For completeness, that invariant states that pile-top $i$ is the smallest last value of an increasing subsequence of length $i$ among the input so far, proved inductively by replacing the first top greater than the new input. Counting tops at most $R$ is thus equivalent to finding increasing chains of points in the rectangle with $r\le R$. Exchanging the order of the two coordinates preserves chain length, giving the longest increasing subsequence of vertical marks in spatial-arrival order. This is the classical stationary representation.
+
+Take $R=e^t x_1$. The actual and auxiliary processes start with identical lists strictly below $R$. If the auxiliary terminal $K$th coordinate is strictly below $R$, both processes have identical terminal positions, by the restricted-list update just established. The coupling inequality yields
+\begin{equation}\label{eq:couple}
+ \TV(P_t(x,\cdot),\pi_{K,b})
+ \le \Prob(X^\infty_K\ge b e^t x_1).
+\end{equation}
+
+We recall a simple factorial tail estimate, sufficient for the coupling error and the differentiation below. For $K\ge2$ and a permutation of $m$ elements with longest increasing subsequence shorter than $K$, color each entry by the length of the longest increasing subsequence ending at that entry. There are $K-1$ possible colors. Entries of one color decrease in position order, because an increasing pair of the same color would extend the earlier subsequence. A coloring of positions together with a coloring of values therefore determines the permutation uniquely: assign values of each color to positions of that color in decreasing order. Since the relative ranks of the marks form a uniform permutation,
+\[
+ \Prob(\tau_K>m)\le\min\left(1,\frac{(K-1)^{2m}}{m!}\right).
+\]
+In particular, $\E\tau_K<\infty$ and all hitting indices are finite almost surely.
+
+For $z\ge0$, the number of unit-rate arrivals at most $z$ has the Poisson law with mean $z$. Conditioning on this number and using the preceding estimate gives
+\begin{align*}
+ \Prob(X^\infty_K>z)
+ &\le e^{-z}\sum_{m\ge0}\frac{((K-1)^2z)^m}{(m!)^2}\\
+ &\le \exp(-z+2(K-1)\sqrt z).
+\end{align*}
+The last step uses $\sum a_m^2\le(\sum a_m)^2$ for $a_m=((K-1)\sqrt z)^m/m!$. The case $K=1$ is exactly the exponential tail. All stationary coordinates have continuous distributions. For fixed $x_1>0$, the argument $b e^t x_1$ in \eqref{eq:couple} grows exponentially, and hence
+\begin{equation}\label{eq:small}
+ \TV(P_t(x,\cdot),\pi_{K,1-e^{-t}})=o(e^{-t}).
+\end{equation}
+Indeed the bound is superexponentially small in $t$. This comparison with an exact stationary dilation is the key quantitative step.
+
+\section{First-order differentiation of the stationary mixture}
+Write $a=(a_1,\ldots,a_K)$ for a possible hitting-index vector, $a_0=0$, $n=a_K$, and $w_a=\Prob((\tau_i)_{i=1}^K=a)$. Conditional on these indices, consecutive Poisson arrival blocks are independent. Thus the dilation $\pi_{K,b}$ has conditional density on $\mathcal X_K$ given by
+\[
+ f_{b,a}(z)=b^n e^{-b z_K}
+ \prod_{i=1}^K\frac{(z_i-z_{i-1})^{a_i-a_{i-1}-1}}
+ {(a_i-a_{i-1}-1)!},\qquad z_0=0.
+\]
+This is the known stationary gamma-gap mixture \cite{he}, at rate $b$. Its mixture density is $p_b=\sum_a w_a f_{b,a}$. We use the prior distribution without reproducing its tableau computation.
+
+For each fixed $a$ the derivative in $L^1(\mathcal X_K)$ exists and is
+\[
+ \partial_b f_{b,a}(z)=\left(\frac nb-z_K\right) f_{b,a}(z).
+\]
+For fixed $a$ this derivative is continuous in $L^1$ on $b\in[1/2,3/2]$, by dominated convergence (a polynomial in the gaps times $e^{-z_K/2}$ is integrable there). Moreover
+\[
+ \|\partial_b f_{b,a}\|_1\le \frac nb+\E_b[z_K\mid a]
+ =\frac{2n}{b}.
+\]
+Since $\sum_a w_an=\E\tau_K<\infty$, the derivative series converges uniformly in $L^1$ for $b\in[1/2,3/2]$. The density series itself converges uniformly in $L^1$ since each density integrates to one and $\sum_a w_a=1$. Consequently $p_b$ is continuously differentiable as an $L^1$-valued map near $b=1$ (integrate the uniformly convergent derivative series). At $1$ the derivative is
+\[
+ p'_1(z)=\sum_a w_a(a_K-z_K) f_{1,a}(z)
+ =p_1(z)\big(\E[\tau_K\mid X^\infty=z]-z_K\big)
+\]
+almost everywhere; the mixture definition of conditional expectation justifies the last equality. Thus
+\[
+ \TV(\pi_{K,b},\pi_K)=
+ \frac12\|p_b-p_1\|_1
+ =|b-1|\frac12\|p'_1\|_1+o(|b-1|).
+\]
+Combining this expansion at $b=1-e^{-t}$ with \eqref{eq:small} and the reverse triangle inequality for total variation proves the asserted coefficient. Its upper bound follows from the derivative norm estimate. For the lower bound, the first stationary coordinate is exponential of rate one, since $\tau_1=1$, and its dilation has rate $b$. The event $\{z_1>1\}$ gives
+\[
+ \TV(\pi_{K,b},\pi_K)\ge e^{-b}-e^{-1}
+ =\frac{1-b}{e}+o(1-b)\qquad (b\uparrow1).
+\]
+Hence $C_K\ge1/e$. For $K=1$, integration of the density derivative gives
+\[
+ C_1=\tfrac12\int_0^\infty |1-z|e^{-z}\,dz=e^{-1}.
+\]
+Finally, every initial probability law converges in TV by the mixture bound and dominated convergence applied to the fixed-start result. This also recovers the previously known uniqueness of the stationary law. The proof is complete.
+
+\section{Scope}
+The coefficient can in principle be evaluated using the explicitly known stationary density mixture, but no elementary closed form for $C_K$ with $K\ge2$ is asserted. The result concerns each fixed finite $K$ and fixed deterministic positive initial state, not a uniform bound over all initial states or an infinite-particle limit. The stationary-law problem itself is prior work; the contribution is the sharp rate and coefficient.
+
+\paragraph{Disclosure.}
+This mathematical investigation and manuscript were developed with substantial AI assistance and have not been externally peer reviewed. The source question and previously established stationary-law formulas are explicitly attributed above.
+
+\begin{thebibliography}{9}
+\bibitem{aldous} D. Aldous, \emph{A one-dimensional drift-jump particle process}, open problem page, 2018. \url{https://www.stat.berkeley.edu/users/aldous/Research/OP/left_Hamm.html}.
+\bibitem{ad} D. Aldous and P. Diaconis, \emph{Patience Sorting, Longest Increasing Subsequences and a Continuous Space Analog of the Simple Asymmetric Exclusion Process}, 1993, especially Section 4.1, Eq.~(42). \url{https://www.stat.berkeley.edu/users/aldous/Research/OP/patience.pdf}.
+\bibitem{he} Z. He, \emph{Explicit stationary prefix densities for the drifting Hammersley process}, WRS-P004220-v1, 2026. \url{https://worldresearchstate.com/research/papers/WRS-P004220/v/1/}.
+\end{thebibliography}
+\end{document}
