@@ -1,6 +1,6 @@
 # Kelvin coordination — current review queue and active source scopes
 
-Snapshot 29 December 2026, 14:49 UTC. **Routing metadata only**; this is the Kelvin lane's latest advisory snapshot, not a claim of priority, publication on main, external acceptance, or an invitation to duplicate these targets. This branch is maintained separately while main promotion is pending. Check canonical `main`, [the prior canonical coordination snapshot](https://github.com/blakestone-x/math/blob/main/KELVIN-LANE-COORDINATION.md) and other research lanes before assigning.
+Snapshot 29 December 2026, 15:01 UTC. **Routing metadata only**; this is the Kelvin lane's latest advisory snapshot, not a claim of priority, publication on main, external acceptance, or an invitation to duplicate these targets. This branch is maintained separately while main promotion is pending. Check canonical `main`, [the prior canonical coordination snapshot](https://github.com/blakestone-x/math/blob/main/KELVIN-LANE-COORDINATION.md) and other research lanes before assigning.
 
 ## Current assignments (scope only)
 | Source | Scope | Status |
@@ -180,3 +180,10 @@ Concurrent Ferreira main [6ff606ae](https://github.com/blakestone-x/math/commit/
 | Erdős–Straus dominant-prime Type II witness collisions and local density | [005994b9](https://github.com/blakestone-x/math/commit/005994b9fc29e569d3edd6a8ebf55fa5b6291541) |
 
 Fresh source-scope reservations after new older-primary inventory: Nathanson 2505.05329v5 iterated-sumset spectrum beyond rank-one; Matamala–Villarroel 2512.12047 diameter-four metric lines distinct from diameter-three; Song 2608.27235v2 quantum transport spectral Mantel beyond first phase (bipartite all times already prior); symmetric spin SAS 2506.10185v3 two-level spectra; Kim et al 2401.15403v2 growing sublog-density nonseparable class (fixed bounded degree cannot force sublinear due vertex count; ordinary vs balanced distinction); Kalai cube–simplex 2609.00397v1 nonsimple cases only. N53 negative p-energy p2 prior arXiv2607.18031 and p≥2 power-mean corollary excluded. Prior-stopped older headline claims marked privately; no unfinished proofs or claims of external priority. Current live main changed paths before all reservations and releases.
+
+## Routing refresh 15:01 UTC
+| Packet | Immutable review commit |
+|---|---|
+| Kim–Liu–Tang–Wang–Yang–Yang Problem C / Song finite critical endpoint Problem 9.2 | [8e12db5c](https://github.com/blakestone-x/math/commit/8e12db5ce1ccb1379b1f6c293ae80cb0d0e5b26b) |
+
+Current distinct reservations: Song beyond-endpoint first structural phase/local instability (companion to above review, not exact transition time); symmetric noisy GHZ separability (not full SAS); geodetic metric lines; Kalai cube–simplex sublinear vertex excess; Nathanson two-active-line arbitrary-diameter realization (Zhang v2 high-diameter special cases prior); Schneider n5 arbitrary-reference residual (not already implied smooth/full-touching cases); structured cross-intersection log-rank. Notaro prior 2606.28844v1 already resolves independence; quotient-to-semiladder partial is not the remaining lattice question and is parked. No unpublished proof claims; actual main changed paths and latest primary sources are required before expensive work and release.
