@@ -1,0 +1,5 @@
+# Verification
+
+Two independent nonauthor analytic audits passed: the held-noise decomposition (including signs), visit-count summability of pre-count Taylor remainders, monotone Abel weights, post-count predictable quadratic variation and martingale tail control, p_i=1 endpoint, and analytic gradient convergence at boundary points. Physical-time occupation, positive seeds and fixed p_i>0 were checked. Neither a pointwise variance estimate nor independence of the selected equilibrium's law is claimed.
+
+Coelho–Prado 2606.05386v2, revised July 12, 2026, Theorems 1–2, prior stochastic-approximation tools (Tadić and Dereich–Kassing), and the synchronous Kelvin companion are credited. Search of September 30–December 29, 2026 recent literature and proof registries, older prior art, and actual canonical main changes through 57e56c78 identified no exact new matching seeded holding theorem. Bounded screen, not a priority certification. No numerical or formal proof claimed, no external review. Seven-page PDF compiled and inspected.
