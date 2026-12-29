@@ -1,0 +1,5 @@
+# Verification and source record
+
+Two nonauthor independent analytic reviews passed, including arbitrary bounded open cross-sections, compact analytic eigenclusters and Rellich branches, finite global minimum set, finite even-order contact, polarization for recovery of coincident modes, exact Gram normalization, sharp frequency localization, exterior support and clamped H^R_0 boundary conditions, branch-specific lower estimates and minmax comparison. No numerical checks or Lean formalization are claimed.
+
+The six-page manuscript was compiled twice from standalone LaTeX and all pages visually inspected. Prior-art and canonical source review refreshed December 29, including recent 90-day variants, Acampora–Cristoforoni–Nitsch–Trombetti arXiv:2607.15981v2 (August 5), analytical perturbation theory, the earlier Kelvin degeneration paper and Fathom planar/box results. Related prior continuous-fiber formula explicitly credited; no claim of global Payne resolution, uniform growing index or externally accepted priority.

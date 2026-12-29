@@ -6,3 +6,6 @@ Rangineeni's counterexamples already refute Ivanov's old 2^d conjecture and prov
 
 - [Compiled manuscript](manuscript.pdf) · [LaTeX source](manuscript.tex) · [Verification receipt](verification.md).
 - Run python3 verify.py for exact integer rate certificates and cyclic matching coefficients.
+
+
+**Reviewed stronger bound:** [Random slack-face refinement](Random-Slack-Face-Refinement/README.md) gives a universal bound below 4(2.191488...)^d, without nonsimplicity restrictions. Exact optimum remains open.

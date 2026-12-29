@@ -6,3 +6,6 @@ The strip constant is not established as the optimizer in all higher dimensions;
 
 - [Compiled PDF](manuscript.pdf) · [LaTeX source](manuscript.tex)
 - [Verification and prior scope](verification.md) · `python3 verify.py` with SymPy for exact modulation identities.
+
+
+**Reviewed companion:** [Unconditional fixed-index effective spectrum](Fixed-Index-Effective-Spectrum/README.md) for arbitrary bounded cross-sections, multiple branches and even-order contacts. Fixed index, one longitudinal direction; not the global Payne conjecture.
