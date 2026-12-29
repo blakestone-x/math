@@ -1,0 +1,5 @@
+# Independent verification
+
+2026-12-29 UTC. Two nonauthor cold proofs and exact state reachability checks independently reproduce globally exhausted decimal state counts 12,68,420,232 for 2–5; period6 acceptance at 2,797 discovered states. Independent direct number graph checks through 999,990 states and separate time-rotation quotient checks. Root reran exact BFS and all nine listed witnesses (599 transitions). Five-page clean manuscript inspected.
+
+[Zaid MO521056](https://mathoverflow.net/questions/521056/cycles-of-the-digit-reversal-map-fa-lfloor-a-2-rfloor-lfloor-reva-2) and MSE5160342; Young reverse-multiple trees and Sloane arXiv:1307.0453 Theorem 2.1 mirrored carry methods are prior and credited. Direct source, rolling 90-day exact problem IDs/titles, alternate terms, older primary literature, research registries, GitHub/gists and live canonical scope checks conducted. No exact overlapping new scope found in this bounded search; no priority certificate, Lean formalization or external peer review claimed.
