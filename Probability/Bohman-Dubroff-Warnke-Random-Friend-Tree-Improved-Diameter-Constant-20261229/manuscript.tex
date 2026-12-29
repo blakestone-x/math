@@ -1,0 +1,149 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathcal F}
+\title{An improved almost-sure diameter constant for the random friend tree}
+\author{Blake Stone\\\small Independent research, with substantial OpenAI AI assistance}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the random friend tree $T_n$, we prove that almost surely
+\[
+ \limsup_{n\to\infty}\frac{\operatorname{diam}(T_n)}{\log n}
+ \le \frac{4}{\log(1/(11/2-18\log(4/3)))}<3.528.
+\]
+This improves the recently established upper constant $2e$ of Bohman, Dubroff and Warnke. The proof uses a continuous-time embedding and a uniform age-discounted offspring estimate for the growing inner tree, exploiting the permanent inner parent and degree two of every newly inner nonroot vertex. A weighted genealogical first-moment argument applies without any independent reproduction assumption.
+\end{abstract}
+
+\section{Introduction}
+The random friend tree grows from an edge as follows. At each step choose a vertex $U$ uniformly from the current tree, then choose a neighbor $W$ of $U$ uniformly, and attach a new leaf to $W$. The process was studied in depth by Addario-Berry, Briend, Devroye, Donderwinkel, Kerriou and Lugosi \cite{ab}, who established logarithmic diameter bounds with upper constant $4e$ with high probability. Bohman, Dubroff and Warnke \cite[Theorem 5]{bdw} recently improved these to the eventual almost-sure bounds
+\[
+ (4/3-o(1))\log n\le\operatorname{diam}(T_n)
+ \le(2e+o(1))\log n .
+\]
+Their upper bound uses an ingenious coupling of the inner tree (vertices of degree at least two) with a subtree of a uniform random recursive tree. That logarithmic scale and the prior upper and lower constants are not new here. We instead use an age-dependent estimate on the inner genealogy, directly in continuous time. Continuous-time Yule embeddings of recursive tree processes and exponential first-moment estimates for branching genealogies are classical methods (compare Biggins \cite{biggins}); the new input is an upper offspring estimate reflecting the specific inner birth structure of this model.
+
+\begin{theorem}\label{thm}
+Let $T_n$ be the random friend tree. For $s>0$ put
+\[
+ m(s)=\frac{1}{s}-2\int_0^\infty\frac{e^{-st}}{3e^t+1}\,dt.
+\]
+Then almost surely
+\[
+ \limsup_{n\to\infty}\frac{\operatorname{diam}(T_n)}{\log n}
+ \le \inf_{\{s>0:m(s)<1\}}\frac{2s}{\log(1/m(s))}.
+\]
+In particular, with
+\[
+ m_0=11/2-18\log(4/3),\qquad
+ C_0=\frac4{\log(1/m_0)},
+\]
+the upper limit is at most $C_0=3.52713376\ldots<4/\log3<2e$.
+\end{theorem}
+
+The scalar optimization is only an explicit upper bound, not a claim of an exact limiting speed. We make no new lower bound on the diameter or claim about the growth exponent of the inner-tree size.
+
+\section{Continuous-time inner genealogy}
+The three-vertex tree $T_3$ is a star. Start time zero at this state and give every existing vertex an independent rate-one exponential selection clock, renewed at each ring; newly born vertices receive fresh clocks. At a ring, that vertex is selected as $U$, one of its neighbors is selected as $W$ uniformly using a fresh mark, and a new leaf attaches to $W$. Equivalently this is the nonexplosive continuous-time Markov chain on finite labeled trees with this transition mechanism. The total event rate at population $n$ is $n$ and the selected vertex is uniform, so the embedded discrete chain is exactly the random friend tree.
+
+Let $\tau_n$ be the time at population $n$. We may write
+\[
+ \tau_n=\sum_{j=3}^{n-1}\frac{E_j}{j},
+\]
+with independent standard exponential $E_j$. As the variances of the centered terms are summable, martingale convergence gives
+\begin{equation}\label{time}
+ \tau_n=\log n+O(1)\quad\text{almost surely}.
+\end{equation}
+In particular the process is nonexplosive.
+
+Let $I(t)$ denote the inner tree, induced by the vertices of degree at least two. At time zero it has one vertex, its root. When a new inner vertex $w$ enters, the event necessarily attaches the newborn leaf to $W=w$, which until then was a leaf. Its unique old neighbor is $U=u$, already inner, since a tree of size at least three cannot have two adjacent leaves. At this event, $I(t)$ gains $w$ and its existing edge $uw$. Orient this edge from $u$ to the new inner child $w$. Thus the inner tree itself grows by the addition of a single child vertex at each inner entry. This orientation is by inner-entry epochs, not ordinary vertex-birth epochs. The new inner vertex then has degree exactly two: one already inner parent and one newly born leaf neighbor.
+
+For an inner vertex $v$, write $D_v$ for degree, $L_v$ for the number of leaf neighbors, and $J_v=D_v-L_v$ for the number of inner neighbors. A nonroot inner vertex has $J_v\ge1$ forever after its inner entry. Its rate of degree increments is
+\begin{equation}\label{deg}
+ \lambda_v=\sum_{u\sim v}\frac1{D_u}
+ =L_v+\sum_{\substack{u\sim v\\D_u\ge2}}\frac1{D_u}
+ \le D_v-\tfrac12 J_v\le D_v-\tfrac12 .
+\end{equation}
+This follows because each neighbor is selected as $U$ at rate one and chooses $v$ as $W$ with probability $1/D_u$. The rate at which $v$ creates a new inner child is
+\begin{equation}\label{child}
+ \beta_v=\frac{L_v}{D_v}=1-\frac{J_v}{D_v}
+ \le1-\frac1{D_v}.
+\end{equation}
+Indeed this happens exactly when its own selection clock rings and chooses a leaf neighbor. For the root the inner-child rate is at most one.
+
+\section{A uniform discounted-offspring bound}
+Let $\sigma_v$ be the inner entry time of a nonroot vertex. Conditional at this stopping time (on finite entry), the degree is exactly two irrespective of the earlier tree. From \eqref{deg}, for every age $t\ge0$,
+\begin{equation}\label{expectdegree}
+ \E[D_v(\sigma_v+t)\mid\F_{\sigma_v}]
+ \le\tfrac12+\tfrac32e^t .
+\end{equation}
+For completeness, justify the conditional expectation inequality first by stopping the degree at a large finite cutoff. The stopped degree drift is at most the stopped degree minus $1/2$ even after stopping, where the actual drift vanishes. Its conditional mean $y(t)$ therefore satisfies
+$y(t)\le2+\int_0^t(y(u)-1/2)\,du$. Gronwall's inequality gives $y(t)-1/2\le(3/2)e^t$. The bound remains valid when the cutoff is removed by conditional Fatou, since the global process is nonexplosive. Conditional application at the entry epoch follows either from memorylessness of the clocks or the strong Markov property of the nonexplosive tree-valued chain.
+
+By Jensen's inequality for the reciprocal and \eqref{child},
+\[
+ \E[\beta_v(\sigma_v+t)\mid\F_{\sigma_v}]
+ \le 1-\frac{1}{\E[D_v(\sigma_v+t)\mid\F_{\sigma_v}]}
+ \le1-\frac2{3e^t+1}.
+\]
+The counting process of inner children of $v$ has predictable intensity $\beta_v$. Thus conditional Tonelli and the intensity formula for nonnegative counting integrals give
+\begin{equation}\label{discount}
+ \E\left[\sum_{w:\,w\text{ inner child of }v}
+ e^{-s(\sigma_w-\sigma_v)}\,\middle|\,\F_{\sigma_v}\right]
+ \le\int_0^\infty e^{-st}
+       \left(1-\frac2{3e^t+1}\right)\,dt
+ =m(s).
+\end{equation}
+The sum here is over all future inner children, even though different vertices' offspring processes are dependent. Use predictable left limits in the compensator calculation; the deterministic age marginal bound may be used almost everywhere in the integration. For the root, the analogous expectation is at most $1/s$ by its rate-one upper bound.
+
+\section{Genealogical first moment and diameter}
+Let $\operatorname{gen}(v)$ be the inner depth of $v$ from the root, fixed once it enters. Put $\sigma_{\rm root}=0$ and, for $h\ge1$, let
+\[
+ Z_h(s)=\sum_{\operatorname{gen}(v)=h}e^{-s\sigma_v},
+\]
+summing over all inner vertices across infinite time. These nonnegative variables need not be based on an independent branching process. Nevertheless \eqref{discount} gives
+\begin{equation}\label{gene}
+ \E Z_1(s)\le 1/s,\qquad
+ \E Z_h(s)\le m(s)\E Z_{h-1}(s)
+ \le s^{-1}m(s)^{h-1}\quad(h\ge2).
+\end{equation}
+To see the recursion explicitly, enumerate the inner vertices chronologically by their entry stopping times, taking unused future times equal to infinity if there are finitely many. The depth and finite entry weight of each are measurable at entry. Decompose the generation-$h$ sum over parents of generation $h-1$, as their entry weight multiplied by the total discounted relative weight of their future children. For each parent apply conditional expectation at its entry time and \eqref{discount}. Tonelli permits exchanging the sums and expectations, including infinite genealogies. This requires only the uniform conditional estimate, not independence or identical offspring distributions.
+
+Let $H_I(t)$ be the height of the inner tree at continuous time $t$. If $H_I(t)\ge h$, it contains an ancestor of generation $h$ with entry time at most $t$, hence $Z_h(s)\ge e^{-st}$. Markov's inequality and \eqref{gene} imply
+\begin{equation}\label{tail}
+ \PP(H_I(t)\ge h)\le s^{-1}m(s)^{h-1}e^{st},
+ \qquad h\ge1 .
+\end{equation}
+For any $s>0$ with $m(s)<1$, put $c_s=s/\log(1/m(s))$. Fix $\varepsilon>0$ and, at integer times $t$, choose $h_t=\lceil(c_s+\varepsilon)t\rceil$. The right side of \eqref{tail} is at most a constant times
+$\exp(-\varepsilon t\log(1/m(s)))$, summable over the integer times. Borel--Cantelli and monotonicity of height extend the resulting almost-sure upper limit to all real times:
+\[
+ \limsup_{t\to\infty}\frac{H_I(t)}t\le c_s
+ \qquad\text{almost surely}.
+\]
+Here we first intersect over a countable sequence $\varepsilon\downarrow0$. Then intersect over a deterministic sequence of $s$ approaching the infimum of $c_s$ on its admissible set. Every vertex of $T_n$ is inner or adjacent to an inner vertex, hence
+\[
+ \operatorname{diam}(T_n)\le2+\operatorname{diam}(I(\tau_n))
+ \le2+2H_I(\tau_n).
+\]
+Using \eqref{time} proves the first statement of Theorem \ref{thm}.
+
+Finally at $s=2$, changing variable $x=e^{-t}$ yields
+\begin{align*}
+ 2\int_0^\infty\frac{e^{-2t}}{3e^t+1}\,dt
+ &=2\int_0^1\frac{x^2}{3+x}\,dx\\
+ &=-5+18\log(4/3).
+\end{align*}
+So $m(2)=m_0$. The integral formula in \eqref{discount} shows $m_0>0$, and $2/(3e^t+1)>(1/2)e^{-t}$ for $t>0$ gives $m_0<1/2-1/6=1/3$. This proves the explicit strict improvement, with no reliance on decimal rounding.
+
+\begin{thebibliography}{9}
+\bibitem{ab} L. Addario-Berry, J. Briend, L. Devroye, S. Donderwinkel, C. Kerriou and G. Lugosi, \emph{Random friend trees}, arXiv:2403.20185, \url{https://arxiv.org/abs/2403.20185}.
+\bibitem{bdw} T. Bohman, Q. Dubroff and L. Warnke, \emph{On the random friend tree}, arXiv:2612.37642v1 (2026), \url{https://arxiv.org/abs/2612.37642}.
+\bibitem{biggins} J. D. Biggins, \emph{Chernoff's theorem in the branching random walk}, Journal of Applied Probability \textbf{14} (1977), 630--636.
+\end{thebibliography}
+\end{document}
+
