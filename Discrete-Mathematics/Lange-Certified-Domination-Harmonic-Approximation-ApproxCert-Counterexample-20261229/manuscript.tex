@@ -1,0 +1,125 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\OPT}{\operatorname{OPT}}
+\newcommand{\out}{\operatorname{out}}
+\title{A harmonic approximation for certified domination\\and a counterexample to a one-pass repair}
+\author{Blake Stone \and AI-assisted research}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a finite simple graph of maximum degree $\Delta$, we give a deterministic polynomial-time $H_{\Delta+1}$-approximation algorithm for minimum certified domination. Together with Lange's recent inapproximability bound, this settles the leading logarithmic approximation coefficient. The algorithm uses the mandatory support vertices in its set-cover benchmark and restores minimal domination after each repair swap. The latter detail is necessary: we give an explicit connected 54-vertex graph and a permitted scan order on which the literal published pseudocode of Raczek and Miotk's ApproxCert returns a dominating set that is not certified. Our counterexample concerns the published algorithm, not its uninspected software implementation.
+\end{abstract}
+
+\section{Definitions and prior work}
+A dominating set $D$ in a finite simple graph $G=(V,E)$ is a set with $N[D]=V$, where $N[v]=N(v)\cup\{v\}$ and $N[D]=\bigcup_{v\in D}N[v]$. It is \emph{certified} if every $v\in D$ has either zero or at least two neighbors in $V\setminus D$. A leaf is a vertex of degree one; a support is a neighbor of a leaf. Write
+\[
+ \out_D(v)=|N(v)\setminus D|,\qquad H_j=\sum_{i=1}^j\frac1i.
+\]
+We call a selected vertex half-shadowed if $\out_D(v)=1$. The minimum certified domination number $\gamma_{\rm cer}(G)$ exists since $V$ is certified.
+
+Dettlaff et al.\ \cite{Dettlaff} establish foundational structural properties, including the role of supports and the local replacement and leaf-repair arguments used here. Their Theorem 3.3 supplies a repair argument starting from ordinary domination. Raczek and Miotk \cite{Raczek} develop two constructive algorithms, including ApproxCert, which selects vertices by a penalized gain and performs a certification repair; they also discuss initializing a related algorithm with all support vertices. We do not claim that these ingredients are new.
+
+Lange \cite[Theorem 1]{Lange} proves logarithmic inapproximability: for any fixed $0<\varepsilon<1$, a polynomial-time $(1-\varepsilon)\ln n$-approximation on $n$-vertex graphs would imply $\mathrm{P}=\mathrm{NP}$, even on restricted graph classes. The upper bound below attains the same leading coefficient. The essential quantitative point is to charge the unpenalized residual-cover problem only to the optimum vertices outside the mandatory supports. A separate correction ensures that the local repair always terminates with certification.
+
+\section{Harmonic approximation}
+\begin{theorem}
+For every finite simple graph of maximum degree $\Delta$, minimum certified domination admits a deterministic polynomial-time $H_{\Delta+1}$-approximation algorithm. In particular, on nonempty $n$-vertex graphs its ratio is at most $1+\ln n$.
+\end{theorem}
+\begin{proof}
+For $\Delta\le2$, there is an exact polynomial-time algorithm. Each component is an isolated vertex, a path, or a cycle. Along a path or cycle, attach a selection bit to each vertex. Whether a vertex meets its domination and certification constraints depends only on its own bit and the bits of its at most two neighbors. For an unselected vertex at least one neighbor is selected; for a selected vertex the number of unselected neighbors must differ from one. A dynamic program retaining the previous two bits and the least selection count checks a vertex when its final neighbor bit is chosen. At a path endpoint only actual neighbors are counted. On a cycle enumerate the initial two bits and check the wrap-around constraints at the end. Isolated vertices must be selected. Taking the componentwise union is optimal.
+
+Now suppose $\Delta\ge3$. Solve components of order one or two exactly: their optimum is the whole component. It suffices to analyze the remaining components, which have no isolated vertices and in which every leaf has a nonleaf support.
+
+Let $S$ be the set of all supports in these components. Every certified dominating set contains $S$. Indeed if a support $s$ is omitted, its leaf $\ell$ has to be selected to dominate itself, but then $\ell$ has exactly one neighbor outside the set, a contradiction.
+
+Set $R=V\setminus N[S]$, using $V$ now for the union of the remaining components. Form a set-cover instance with universe $R$ and candidate sets
+\[
+             N[v]\cap R\quad(v\notin S,\ v\text{ not a leaf}).
+\]
+These sets cover $R$. Moreover the vertices outside $S$ that belong to any optimum certified dominating set give a residual cover, after dropping leaves: a leaf's entire closed neighborhood is already in $N[S]$. Thus the residual optimum costs at most $\OPT-|S|$, where $\OPT$ denotes the minimum certified domination number of the remaining components.
+
+Apply ordinary maximum-uncovered-gain greedy set cover to obtain a set of vertices $F$. Each candidate set has size at most $\Delta+1$, so
+\[
+                  |F|\le H_{\Delta+1}(\OPT-|S|).
+\]
+For completeness, charge each newly covered element the reciprocal of the number newly covered in its greedy step. For each optimum set, as its elements are covered, their charges are bounded by the reciprocals of the numbers of its elements still uncovered, giving a total at most $H_{\Delta+1}$. Assigning each element to one optimum set proves the displayed inequality.
+
+The initial dominating set $D=S\cup F$ is leaf-free. Prune redundant selected vertices until $D$ is inclusion-minimal dominating. A support cannot be pruned since its leaf is outside $D$ and has no other neighbor. Further, a selected vertex in an inclusion-minimal dominating set in these components cannot have zero outside neighbors: its positive degree then provides a selected neighbor, and its removal does not lose domination of any outside vertex.
+
+As long as there is a half-shadowed vertex $v\in D\setminus S$, let $u$ be its unique outside neighbor. Because $D$ is leaf-free and $v$ has degree at least two, it has another neighbor in $D$. Minimality implies that $u$ has no other neighbor in $D$; otherwise deleting $v$ leaves domination intact. The vertex $u$ is not a leaf (since $v\notin S$) and not a support (since all supports are selected). Therefore replacing $v$ by $u$ preserves domination, keeps the set leaf-free and containing $S$, and gives $u$ at least two outside neighbors: all its neighbors now lie outside the new set. No other selected vertex was adjacent to $u$, so their outside degrees cannot decrease. In particular the number of half-shadowed vertices strictly decreases and no selected vertex has zero outside neighbors.
+
+After \emph{each} such swap, prune again to inclusion-minimal domination, retaining $S$. Pruning only increases the outside degrees of retained vertices, which were already positive. Hence pruning cannot introduce a half-shadowed vertex. Each swap and subsequent pruning strictly decreases the number of half-shadowed vertices. At most $|V|$ swaps are necessary, and direct domination checks give polynomial time.
+
+When no such swap remains, every half-shadowed vertex is a support. Each such support has exactly one outside neighbor, and that neighbor must be its unique leaf since all leaves remain outside $D$. Add that leaf to $D$. Both the support and the added leaf now have zero outside neighbors. No other selected vertex is affected because the leaf has degree one. Doing this for all remaining half-shadowed supports makes the set certified and adds at most $|S|$ vertices.
+
+With $H=H_{\Delta+1}\ge H_4>2$, the certified set therefore satisfies
+\[
+      |D|\le 2|S|+H(\OPT-|S|)\le H\OPT.
+\]
+Adding back the exactly solved components preserves the same approximation bound. Finally $\Delta+1\le n$ on a nonempty graph and $H_n\le1+\ln n$.
+\end{proof}
+
+The proof also yields a general transfer: an $\alpha$-approximation for the residual cover with $\alpha\ge2$ gives an $\alpha$-approximation for certified domination by the same repair. In conjunction with \cite{Lange}, the theorem establishes the optimal leading logarithmic coefficient under $\mathrm{P}\ne\mathrm{NP}$. It does not assert optimal lower-order terms, a weighted extension, or the approximation ratio of the penalized-gain ApproxCert algorithm.
+
+\section{A failure of the published one-pass algorithm}
+\begin{theorem}
+There is a connected simple graph of order $54$ and minimum degree two, and a permitted vertex scan order, for which Algorithm 3 (ApproxCert) in Raczek and Miotk \cite{Raczek} returns a non-certified dominating set. The failure does not depend on the resolution of greedy ties.
+\end{theorem}
+\begin{proof}
+Consider the graph with central path $v-y-z-w$. Attach five distinct spokes to $v$ and five to $w$. For each spoke $c$, attach four new private vertices $p_{c,1},\dots,p_{c,4}$, each adjacent to $c$, and add the edges $p_{c,1}p_{c,2}$ and $p_{c,3}p_{c,4}$. There are no other edges. In particular each spoke meets two private triangles. This graph has $4+10+40=54$ vertices, $3+10+60=73$ edges, and no supports, leaves, or isolates. The centers $v,w$ have degree six, the spokes have degree five, and all other vertices have degree two.
+
+We refer to the printed Algorithm 2 and Algorithm 3 on pp.~17501--17502 of \cite{Raczek}. In this graph the initialization is empty. In the notation of that pseudocode, $\mathrm{dom}(x)=|N[x]\cap D|$ and $\mathrm{out}(x)=\out_D(x)$. The selection score is the number of undominated vertices in $N[x]$, less the penalty for each selected vertex in $N[x]$ of outside degree two, less the indicator that $\mathrm{out}(x)=1$. For an unselected candidate the closed/open convention for the selected-neighbor penalty is immaterial.
+
+Initially the centers have score seven, each spoke has score six, and all other vertices have score three. Thus one center is chosen first. The other still has score seven because its entire closed neighborhood remains undominated, and no score increases from an initial value. Hence it is chosen second.
+
+Once both centers are selected, precisely the four private vertices of each unselected spoke remain undominated. Each unselected spoke has score four or three, the one possible penalty coming from its selected center when that center has outside degree two. Every private vertex of an unselected spoke has score at most two since only itself and its private partner are undominated in its closed neighborhood. Every other vertex has score at most zero. Consequently the greedy stage (Algorithm 3, lines 2--7) selects exactly all ten spokes, in some order, and terminates with
+\[
+                  D_0=\{v,w\}\cup\{\text{all ten spokes}\}.
+\]
+This set is inclusion-minimal dominating: the outside vertices $y,z$ are private to $v,w$, respectively, and each spoke dominates its private group exclusively among selected vertices. Thus the pruning stage (lines 8--13) removes nothing, regardless of iteration order.
+
+Use the vertex scan order $v,y,z,w$, then all spokes, then all private vertices. In lines 14--24 the published pseudocode makes a single scan, swapping any selected nonsupport vertex of outside degree one with its sole outside neighbor. At $v$ it makes the swap $v\to y$. Next the selected vertex $y$ has outside neighbors $v,z$, so is not swapped. The vertex $z$ is still unselected and is skipped. At $w$, the sole outside neighbor is still $z$, so the algorithm makes the swap $w\to z$. This leaves both $y$ and $z$ selected, each with exactly one outside neighbor ($v$ and $w$ respectively). Both vertices have already been scanned.
+
+Every spoke now has all five of its neighbors outside the selected set, so no further swap occurs. The private vertices remain unselected. Lines 25--33 process supports, of which there are none. Therefore the returned set is
+\[
+                   D_{\mathrm{ret}}=\{y,z\}\cup\{\text{all ten spokes}\}.
+\]
+It dominates, but violates certification at $y$ and at $z$.
+\end{proof}
+
+\paragraph{Why the proof of correctness fails.}
+Theorem 3 of \cite{Raczek} asserts that ApproxCert returns a minimal certified dominating set. In the graph above, after the first swap $v\to y$, the vertex $w$ is already redundant: $z$ is now also dominated by $y$, while $w$ itself is dominated by its spokes. Thus minimal domination is not preserved by that swap. The second swap is no longer protected by the private-neighbor argument. Re-pruning to inclusion-minimal domination after each swap, as in our first theorem, restores that argument and justifies the decreasing potential. Merely repeating the printed scan without restoring minimality is not justified by this proof.
+
+\paragraph{Reproducibility and scope.}
+The accompanying \texttt{replay.py} implements the literal stages on the specified graph, recomputing the local variables rather than using incremental updates. It selects the first maximum-score vertex in the fixed order and prints the greedy selections and two swaps. Its exact output, in \texttt{replay.out}, confirms domination and detects precisely the violations $y,z$. This is independent of the analytical proof above, which treats all greedy tie choices. The claim concerns the published pseudocode and a permissible order, not the authors' uninspected implementation, experimental results, or a subsequently corrected algorithm. We make no claim of minimum counterexample size.
+
+\section*{Acknowledgment and verification status}
+This manuscript was developed with AI assistance, with independent internal proof checks and separate computational replays of the finite example. It has not undergone external peer review. Prior structural repair arguments and greedy set cover are credited; the upper bound uses a different greedy objective from ApproxCert.
+
+\begin{thebibliography}{9}
+\bibitem{Dettlaff}
+M. Dettlaff, M. Lema\'nska, J. Topp, R. Ziemann, and P. \.Zyli\'nski,
+Certified domination,
+\emph{AKCE International Journal of Graphs and Combinatorics}
+17 (2020), 86--97.
+\href{https://doi.org/10.1016/j.akcej.2018.09.004}{doi:10.1016/j.akcej.2018.09.004}.
+
+\bibitem{Raczek}
+J. Raczek and M. Miotk,
+Two Approaches to Constructing Certified Dominating Sets in Social Networks,
+\emph{IEEE Access} 13 (2025), 17495--17505.
+\href{https://doi.org/10.1109/ACCESS.2025.3532392}{doi:10.1109/ACCESS.2025.3532392}.
+The complete article, including Algorithms 2 and 3 and Theorem 3, is also reproduced in the
+\href{https://bip.ug.edu.pl/sites/default/files/postepowania_naukowe/120299/praca/rozprawa_miotk.pdf}{author's dissertation}.
+
+\bibitem{Lange}
+P. Lange,
+Inapproximability and hardness of certified domination,
+\href{https://arxiv.org/abs/2612.42334v1}{arXiv:2612.42334v1} (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,20 @@
+import Full
+#print axioms HankelRamp.ramp_card
+#print axioms HankelRamp.ramp_sum
+#print axioms HankelRamp.exact_rankOne_decomp
+#print axioms HankelRamp.telescoping_weighted
+#print axioms HankelRamp.ramp_expansion
+#print axioms HankelRamp.exact_hankel_ramps
+#print axioms HankelRamp.indicator_sq_count
+#print axioms HankelRamp.rankOneCost_le
+#print axioms HankelRamp.rampCost_le
+#print axioms HankelRamp.symmetric_rows_bound
+#print axioms HankelRamp.absolute_gram_error
+#print axioms HankelRamp.uniform_relative_error
+#print axioms HankelRamp.polar_diagonal_weighted_loss
+#print axioms HankelRamp.sqrt_scalar_loss
+#print axioms HankelRamp.spectral_diagonal_loss
+#print axioms HankelRamp.dirichlet_norm
+#print axioms HankelRamp.sine_parity_even
+#print axioms HankelRamp.sine_parity_odd
+#print axioms HankelRamp.exact_dirichlet_parity
