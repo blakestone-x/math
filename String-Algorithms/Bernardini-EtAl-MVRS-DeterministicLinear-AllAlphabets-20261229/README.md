@@ -7,3 +7,5 @@ Solves Questions 1 and 2 of [Bernardini et al., Data Mining and Knowledge Discov
 **Status:** internally audited mathematical proof, not external peer review or absolute priority determination.
 
 [Offline many-query shared-type companion](../Bernardini-EtAl-MVRS-BatchedTargetSuffixTypes-20261229/README.md).
+
+[Regular-language Q4 complexity and exponential witness companion](../Bernardini-EtAl-MVRS-RegularForbiddenLanguages-AlphabetDichotomy-20261229/README.md).
