@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{Optional testing in online flow-time scheduling:\\sharp linear competitive order}
+\author{}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the worst-case competitive order for online total flow time on a single machine with optional testing: it is $\Theta(n)$ in the number of jobs, even for randomized algorithms against an oblivious adversary. The lower bound already holds with unit tests, one common processing upper bound and equally spaced batches containing two jobs. The hidden types within each batch are an independent fair swap. The first irrevocable mode decision costs one unit of avoidable work with probability at least one half, and releasing successive batches at the offline workload rate accumulates these losses into a quadratic total flow. A work-conserving policy with a fixed test-or-skip rule gives the matching linear-order upper bound.
+\end{abstract}
+\section{Setting}
+Lindermayr, Sch\"afer, Schl\"oter and Stougie \cite{lsss}, Appendix B.4, consider a variant of online flow-time scheduling in which tests are optional. This variant differs from their main model of obligatory, gradually revealed job operations: optional mode choices can change a job's required total work. Their optional-testing lower bound (Lemma 27) shows an unbounded deterministic competitive ratio even for unit tests. We strengthen its asymptotic order and extend the lower bound to randomized algorithms against a fixed oblivious input. We do not address the separate open question about the dependence on the number of obligatory operations in the main model.
+
+The optional-testing framework originates in the adversarial scheduling model of D\"urr, Erlebach, Megow and Meissner \cite{demm}. There are $n$ jobs on a unit-speed single machine. Job $j$ arrives at time $r_j\ge0$ with known testing time $c_j\ge0$ and known processing upper bound $u_j\ge0$. Its actual processing time $p_j\in[0,u_j]$ is hidden until a test is completed. The scheduler chooses one of two modes:
+\begin{itemize}\renewcommand{\labelitemi}{$\bullet$}
+\item test the job, paying $c_j$ units of work to reveal $p_j$, and then pay $p_j$ units of processing;
+\item skip the test and process the job for $u_j$ units, irrespective of $p_j$.
+\end{itemize}
+Skipping does not reveal the hidden duration before completion. The offline clairvoyant comparator knows all $p_j$ but pays the same chosen-mode costs. Preemption is allowed. The objective is total flow
+\[
+F=\sum_j(C_j-r_j)=\int_0^\infty N(t)\,dt,
+\]
+where $C_j$ is completion time and $N(t)$ is the number of released unfinished jobs. Randomized algorithms are evaluated by expected $F$ on each fixed instance, compared with its offline optimum $\operatorname{OPT}$. In particular, an oblivious input is fixed independently of any scheduler random seed.
+\begin{theorem}
+The optimal competitive order is $\Theta(n)$ for both deterministic and randomized algorithms in the optional-testing model. For every positive integer $k$, every randomized online algorithm has a fixed $2k$-job instance with
+\[
+\frac{\mathbb E F}{\operatorname{OPT}}\ge\frac{k+1}{16}.
+\]
+These instances have all testing times one, all upper bounds two, actual durations in $\{0,2\}$, and release batches of exactly two jobs separated by three time units. A deterministic policy gives a ratio of at most $2n$ on arbitrary instances. The linear-order lower bound also holds if all actual durations are strictly positive integers.
+\end{theorem}
+
+\section{Staggered independent pairs}
+At time $3(i-1)$, for $i=1,\ldots,k$, release a pair $P_i$ of two jobs with common test time $c=1$ and upper bound $u=2$. Exactly one job is short, with $p=0$, and one is long, with $p=2$. Independently for each pair, a fair coin fixes which labeled job is short. All these coins are drawn before the algorithm starts and independently of its random seed.
+
+The clairvoyant scheduler tests the short job (work one), then executes the long job without testing (work two). It finishes both jobs by the next release, with total pair flow $1+3=4$. Thus every fixed input in the distribution has
+\begin{equation}\label{eq:offline}
+\operatorname{OPT}\le4k.
+\end{equation}
+The minimum possible total work of each pair is three. Skipping the short job wastes one unit relative to its best mode; testing the long job also wastes one unit.
+
+Fix a possibly randomized online scheduler. If some fixed input has infinite expected total flow, the lower bound holds. Otherwise, all jobs complete almost surely on each of the finitely many inputs. Define $w_i\in\{0,1,2\}$ to be the excess work of the eventual mode choices for pair $P_i$ above its minimum of three.
+
+The first mode commitment in $P_i$ necessarily precedes any observation revealing its hidden orientation. Couple the two inputs obtained by swapping the types within that pair, keeping all other type coins and the scheduler seed fixed. Until the first commitment in this pair, the histories coincide: no test in this pair has finished and untested execution gives no early information. Therefore the first commitment chooses the same labeled job and the same mode on both inputs. Exactly one of the two equally likely orientations makes that mode wrong. Consequently
+\begin{equation}\label{eq:waste}
+\mathbb E w_i\ge\frac12.
+\end{equation}
+This remains true if the first commitment is deferred until later batches have arrived, if the algorithm knows the entire release pattern and pairing, or if subsequent mode decisions exploit information obtained from previous tests. We do not assume independence of the eventual mode choices.
+
+Put $W_i=\sum_{h=1}^i w_h$; by linearity of expectation, $\mathbb E W_i\ge i/2$. For a realized input and scheduler path, consider any time
+\[
+3(i-1)\le t<3i.
+\]
+All the first $i$ pairs have arrived. Although some of their mode decisions may still be pending, their eventual selected total work is $3i+W_i$. At most $t$ units of processing can have been performed by time $t$. Each completed job has no residual selected work, and an unfinished job has at most three units of residual selected work, since its entire chosen mode costs at most three. If the scheduler performs redundant work, count only service credited to the eventual selected modes; that can only reduce the amount credited by time $t$. Hence, pathwise,
+\begin{equation}\label{eq:backlog}
+3N(t)\ge3i+W_i-t\ge W_i.
+\end{equation}
+Importantly, $W_i$ is used retrospectively to bound the actual unfinished-job count. The algorithm need not know it at time $t$. Preemption, idling and deferral of tests do not invalidate the accounting.
+
+Taking expectations in \eqref{eq:backlog} yields $\mathbb E N(t)\ge i/6$ on the whole interval. Integrating over the $k$ intervals and using Tonelli's theorem gives
+\[
+\mathbb E F\ge\sum_{i=1}^k 3\frac i6
+=\frac{k(k+1)}4.
+\]
+Combining with \eqref{eq:offline}, the average, over the input distribution, of the expected competitive ratio on each fixed input is at least
+\[
+\frac{k(k+1)/4}{4k}=\frac{k+1}{16}.
+\]
+Some single fixed input must achieve at least this ratio. This argument uses no adaptive adversarial response to the scheduler's random choices.
+
+For odd $n=2k+1$, append one job with $c=u=p=1$ at time $10k$. The displayed lower bound on flow through time $3k$ is unchanged, while the offline solution has cost at most $4k+1$. Thus the order $\Omega(n)$ holds for every sufficiently large $n$, not only for an even subsequence.
+
+\paragraph{Strictly positive actual durations.}
+If zero execution times are excluded, use unit tests, upper bounds three, short times one, long times three, and release pairs five units apart. The minimum pair work is five, attained by testing the short and skipping the long job. A wrong mode continues to waste exactly one unit. Offline pair flow is at most $2+5=7$, while every selected job length is at most four. The same coupling and backlog proof gives $\mathbb E N(t)\ge i/8$ on interval $[5(i-1),5i)$, hence
+\[
+\mathbb E F\ge\frac{5k(k+1)}{16},
+\qquad
+\frac{\mathbb E F}{\operatorname{OPT}}\ge\frac{5(k+1)}{112}
+\]
+on some fixed input. Again the bound grows linearly with job count.
+
+\section{Matching upper bound}
+For arbitrary input data, choose test if $c_j\le u_j$ and skip otherwise. Use a work-conserving feasible schedule of these chosen modes, for example first-come-first-served with each chosen test immediately followed by the corresponding execution. This is an online deterministic policy.
+
+Let
+\[
+d_j=\min\{u_j,c_j+p_j\}
+\]
+denote the minimum feasible work of job $j$ for a clairvoyant scheduler; let $L_j$ be its work under the online mode rule. If $c_j>u_j$, then $L_j=u_j=d_j$. Otherwise $L_j=c_j+p_j\le2u_j$, and either $L_j=d_j$ or $d_j=u_j$. In every case $L_j\le2d_j$. Also, every offline solution has $C_j-r_j\ge d_j$, so $\operatorname{OPT}\ge\sum_j d_j$.
+
+When an unfinished released job exists, the online work-conserving schedule processes an active job, with instantaneous zero-work jobs completed immediately when possible. The measure of times with active jobs is at most $\sum_j L_j$, and the number of active jobs at any time is at most $n$. Therefore
+\[
+F_{\rm alg}\le n\sum_j L_j
+\le2n\sum_jd_j\le2n\operatorname{OPT}.
+\]
+This proves the claimed upper bound, including the case of zero offline cost. Together with the fixed-instance randomized lower bound it gives the exact competitive order.
+
+\section{Scope and prior work}
+Lemma 27 of \cite{lsss} already establishes a deterministic lower bound of order $n^{1/3}$ for optional testing with unit tests. Its own displayed construction (one initial batch of $k$ jobs followed by $k^2$ unit jobs) in fact gives order $\sqrt n$ upon using $n=\Theta(k^2)$; this is a direct arithmetic consequence of their example. The independent-pair construction here instead creates excess total work throughout a sequence of small release batches, giving the sharp linear order and extending it to randomized algorithms against oblivious inputs. The model and earlier lower bound are thus essential precedents, not new claims. We do not assert optimal constants or an augmentation result, nor do we claim a result about obligatory tests.
+
+\paragraph{Research disclosure.}
+This manuscript was developed with AI assistance and independently checked within the research workflow. It is not represented as externally peer reviewed; priority beyond the cited and searched literature remains provisional.
+\begin{thebibliography}{9}
+\bibitem{lsss}
+A. Lindermayr, G. Sch\"afer, J. Schl\"oter and L. Stougie,
+Online flow time minimization with gradually revealed jobs,
+\emph{ESA 2026}, LIPIcs, article 128.
+DOI: 10.4230/LIPIcs.ESA.2026.128.
+Full version arXiv:2602.12716v1 (2026), Appendix B.4.
+\bibitem{demm}
+C. D\"urr, T. Erlebach, N. Megow and J. Meissner,
+An adversarial model for scheduling with testing,
+\emph{Algorithmica} 82 (2020), 3630--3675.
+\end{thebibliography}
+\end{document}
