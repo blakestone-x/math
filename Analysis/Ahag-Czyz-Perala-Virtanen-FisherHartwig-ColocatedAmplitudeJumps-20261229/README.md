@@ -7,3 +7,6 @@
 Two independent hard cold audits verified the complex scaling, asymmetry, normalization, regularized energy and cross terms. Director reviewed full proof and rendered 6p manuscript. Priority indexed provisional; direct registry unavailable. No external peer review, Lean or a=0 pure nonvanishing jump/mixed class claim.
 
 [Six-page proof](manuscript.pdf) · [TeX](manuscript.tex).
+
+
+**Separate complementary case:** [Strictly positive jump symbols](../Ahag-Czyz-Perala-Virtanen-FisherHartwig-PurePositiveJumpSymbols-20261229/README.md), exact finite limit without vanishing zeros. The two cases are not yet a mixed-symbol theorem.
