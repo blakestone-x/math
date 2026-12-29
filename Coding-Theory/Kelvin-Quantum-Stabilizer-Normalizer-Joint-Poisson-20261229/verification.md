@@ -1,0 +1,7 @@
+# Independent audits and scope
+
+Two independent cold reviews returned PASS. Review 1 independently verified fixed-rank symplectic quotient probabilities, sequential isotropic containment with disjointness, the intersection-radical factor, joint radial Fourier and rank-deficient tuple suppression; 236,058 exact small-field checks passed, including 1,148 isotropic containment fractions. Review 2 independently sharpened the disjoint sequential count using the exact intersection of the excluded span with the admissible subspace, and checked 3,361 intersection-stratum comparisons plus 17,265 one-line/mixed checks across prime and nonprime fields.
+
+The root verifier reproduces 937 exact disjoint isotropic containment counts in small prime fields. These checks are not substitutes for the proofs.
+
+Primary prior-art gate: Yuan–Zhu arXiv:2601.18590v2 Lemmas 5.1–5.3 already give related same-ball Fourier/Gram estimates up to sqrt(n); their arXiv:2611.16447 gives related upper containment and quotient arguments. Girard arXiv:2611.08744v2 uses a conditional Poisson heuristic for a different expurgation setting, not the rigorously unconditioned joint law here. No exact matching theorem found in inspected sources; no priority guarantee. No claim on selected generator weights; the relevant statistic is minimum nonzero stabilizer weight. No external review, Lean formalization or unapproved activity.

@@ -1,0 +1,7 @@
+# Independent verification and primary scope (29 December 2026)
+
+General equality theorem passed three independent internal reviews. One checked 21,756 exact integral matrix certificates (44 equality and 21,712 strict); another independently checked 74,805 matrices in dimensions at most five by additive-compound determinant tests with 101 equality cases. A current primary review confirmed the precise general lower bound and more specialized rigidity already in Jiang–Lim–Parvatikar arXiv:2609.31389v1; the general connected block Perron saturation is the extension. Balla–Hambardzumyan–Tomon arXiv:2506.23989v1 and Räty–Tomon related energy/surplus estimates credited; the E/8 lower bound follows from JLP and is not itself claimed new.
+
+Fixed-dimension linear stability passed two independent cold reviews. Cramer's rule and integer additive-compound determinant gap, compatibility of nearly saturated projectors and rational overlaps, convex removal of bad vertices and the optimal exponent were reconstructed. Exact vertex enumeration in dimensions 2–5 and additional nonextremal dimension-six example support the mechanism. One reviewer independently reconstructed same-dimension vector-factor repair from the spectral gap. Unweighted graph support statement allows dropping blocks whose rounded adjacency is identically zero.
+
+The root exact verifier covers 759 hollow matrices (23 equality cases). All tests supplement mathematical proof. No dimension-uniform constants, priority guarantee, formal theorem proving or external review asserted.

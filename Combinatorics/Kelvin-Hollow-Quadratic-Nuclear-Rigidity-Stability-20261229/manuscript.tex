@@ -1,0 +1,343 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ones}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb{R}}
+\title{Rigidity and effective linear stability for hollow quadratic forms on the sign cube}
+\author{Kelvin Research}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a real symmetric zero-diagonal matrix \(M\), Jiang, Lim and Parvatikar established that \(\max_{\eps\in\{-1,1\}^n}\eps^{\mathsf T}M\eps\) is at least half its nuclear norm. We determine every equality case of this general matrix inequality: up to sign switching and permutation, the nonzero blocks are negative constant off-diagonal matrices of odd order, with independently variable positive scales. We then give an effective global linear error bound, in each fixed dimension, between the spectral deficit and nuclear-norm distance to this extremal set. The proof combines a Perron--Frobenius equality argument, rational-polytope vertex separation using additive compounds, and a quantitative incompatibility estimate for overlapping extremal blocks. Applications include weighted MaxCut rigidity, an effective gap for nonextremal simple graphs, and linear stability of the actual Euclidean unit-vector configurations in the sharp unbalancing regime. The constants in the effective results are explicit but very large, and no dimension-uniform estimate is asserted.
+\end{abstract}
+
+\section{Statements and context}
+
+Write \(\mathcal H_n\) for the real symmetric \(n\times n\) matrices with zero diagonal. For \(M\in\mathcal H_n\), put
+\[
+ h(M)=\max_{\eps\in\{-1,1\}^n}\eps^{\mathsf T}M\eps,
+ \qquad
+ \Delta(M)=h(M)-\tr M_+,
+\]
+where \(M=M_+-M_-\) is the decomposition into positive and negative spectral parts; both parts are positive semidefinite and their ranges are orthogonal. Since \(M\) has trace zero, \(\tr M_+=\tr M_-=\frac12\|M\|_*\), where \(\|\cdot\|_*\) is the nuclear norm. We write \(\|\cdot\|_F\) and \(\|\cdot\|_{\op}\) for Frobenius and operator norms.
+
+Jiang, Lim and Parvatikar \cite[Lemma 6]{JLP} proved
+\begin{equation}\label{eq:known}
+ h(M)\geq \tr M_+.
+\end{equation}
+Their result is based on Ball and Prodromou's combinatorial cube-slicing theorem \cite{BP}. In particular, for \(n\geq d\) unit vectors in \(\R^d\), they proved that some signed sum has squared norm at least \(2n-d\), with complete classification of equality. The first linearly dependent case \(n=d+1\), conjectured by Ambrus and Nietert \cite{AN}, was also independently resolved by Pinasco \cite{Pinasco}. Our results concern equality in the more general matrix inequality \eqref{eq:known}, and quantitative consequences of this equality classification.
+
+For \(s\) a positive integer let \(J_s=\ones\ones^{\mathsf T}\). Define \(\mathcal E_n\) to consist of the matrices which, after simultaneously permuting rows and columns and conjugating by a diagonal matrix of signs, are direct sums of zero singletons and blocks
+\begin{equation}\label{eq:block}
+ a(I_s-J_s),\qquad a>0,\quad s\ge3\text{ odd}.
+\end{equation}
+The zero matrix belongs to \(\mathcal E_n\). Equivalently, this is a finite union of closed polyhedral cones, with nonnegative coefficients permitted for each block in any specified support and sign pattern.
+
+\begin{theorem}[Full equality classification]\label{thm:rigidity}
+For every \(M\in\mathcal H_n\), equality in \eqref{eq:known} holds if and only if \(M\in\mathcal E_n\).
+\end{theorem}
+
+For \(n\ge2\) set
+\[
+ b=\binom{n}{2},\qquad D_n=2\left\lceil b^{b/2}\right\rceil,
+ \quad
+ \gamma_n=(2D_n)^{-2^n},\qquad
+ \eta_n=\frac{1}{4n^2(1+\sqrt{n-1})^2},
+ \quad C_n=\frac{2}{\min(\gamma_n,\eta_n)}.
+\]
+The dependence of these constants on \(n\) is deliberately coarse.
+
+\begin{theorem}[Effective linear stability]\label{thm:stability}
+For \(n\ge2\) and \(M\in\mathcal H_n\),
+\[
+ \dist_*(M,\mathcal E_n)\le C_n\Delta(M),\qquad
+ \Delta(M)\le (n+\tfrac12)\dist_*(M,\mathcal E_n).
+\]
+Here \(\dist_*\) is distance measured by the nuclear norm. Moreover, the first inequality admits a choice \(M_*\in\mathcal E_n\) satisfying \(h(M_*)\le h(M)\).
+The linear exponent cannot be replaced by any larger exponent, even locally on \(h(M)=1\) when \(n\ge3\).
+\end{theorem}
+
+For \(n=1\) all matrices under consideration vanish. Analogous trivial statements hold for the empty matrix.
+
+\section{Equality in the general matrix inequality}
+
+We first record the two consequences of the cube-slicing theorem that will be used. These arguments reproduce the ingredients of \cite[Lemmas 5, 7 and 8]{JLP} in our notation and are included for completeness.
+
+If \(x\in[-1,1]^n\), independently round its coordinates to signs with their respective means \(x_i\). For hollow \(M\), the rounded quadratic form has expectation \(x^{\mathsf T}Mx\). Hence
+\begin{equation}\label{eq:cubemax}
+ \max_{x\in[-1,1]^n}x^{\mathsf T}Mx=h(M).
+\end{equation}
+Put \(Q=M_+\), \(N=M_-\), and \(K=\operatorname{ran}Q\). Write \(P_K\) for orthogonal projection onto \(K\). Ball and Prodromou's theorem states that there is a random vector \(V\) in \(K\cap[-1,1]^n\) with
+\(\mathbb E VV^{\mathsf T}\succeq P_K\).
+Because \(N\) vanishes on \(K\),
+\[
+ \mathbb E V^{\mathsf T}MV=\tr(Q\,\mathbb E VV^{\mathsf T})\ge\tr Q.
+\]
+This recovers the credited inequality \eqref{eq:known}.
+
+\begin{lemma}[Ternary maximizers]\label{lem:ternary}
+If \(h(M)=\tr Q\), there exists a random vector \(V\in K\cap\{0,-1,1\}^n\) such that
+\[
+ \mathbb E VV^{\mathsf T}=P_K,\qquad V^{\mathsf T}MV=h(M)\quad\text{almost surely}.
+\]
+Furthermore, for every such maximizing ternary vector \(v\),
+\begin{equation}\label{eq:flip}
+ v_i(Mv)_i\ge \sum_{j:v_j=0}|M_{ij}|\quad(1\le i\le n),
+ \qquad
+ (Mv)_j=0\quad(v_j=0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Equality forces both inequalities in the expectation argument to be equalities. The covariance excess is positive semidefinite, acts on \(K\), and has zero trace against \(Q\), which is positive definite on \(K\). It therefore vanishes. Also \(V\) maximizes the quadratic form almost surely. On \(K\) this quadratic form is strictly convex, so each such maximizer is a vertex of the slice \(K\cap[-1,1]^n\). If \(k=\dim K\), each vertex has at least \(k\) coordinates equal to \(\pm1\): otherwise a nonzero vector in \(K\) vanishing on all saturated coordinates permits perturbation in both directions. Since \(\mathbb E\|V\|^2=\tr P_K=k\), every maximizer in the full-measure set has exactly \(k\) saturated coordinates and all others zero. This proves the first assertion.
+
+Let \(Z=\{j:v_j=0\}\). Complete \(v\) to a full sign vector by inserting independent fair signs on \(Z\). Each possible completion maximizes the quadratic form, because their average equals the maximum. For any \(i\in Z\), flipping its sign in a completion keeps the value unchanged. Varying the other signs on \(Z\) shows that \((Mv)_i=0\) and \(M_{ij}=0\) for distinct \(i,j\in Z\). For \(i\notin Z\), no flip of the \(i\)-th coordinate can improve any completion \(w\), so \(w_i(Mw)_i\ge0\). Choose the other signs on \(Z\) to minimize this expression. The resulting inequality is \eqref{eq:flip}, also valid for \(i\in Z\) by the identities just proved.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:rigidity}]
+Both \(h(M)\) and \(\tr M_+\) add over the connected components of the support graph (edges are the nonzero off-diagonal entries). Since each component satisfies \eqref{eq:known}, equality in the sum means equality in every component. A zero singleton is harmless. We therefore work with one nonzero connected component, still of order \(n\), and assume \(h(M)=\tr Q\).
+
+Let \(L=\operatorname{ran}N\), \(t=\|N\|_{\op}>0\), and \(A=|M|\) entrywise. Define
+\[
+ q_i=Q_{ii}=N_{ii},\qquad z_i=1-(P_K)_{ii}.
+\]
+By Lemma \ref{lem:ternary}, taking expectations in \eqref{eq:flip} gives
+\begin{equation}\label{eq:qineq}
+ q\ge Az.
+\end{equation}
+Indeed \(MP_K=Q\) and \(\Pr(V_j=0)=z_j\). The spectral inequality \(N\preceq tP_L\preceq t(I-P_K)\) gives \(q\le tz\). Hence also \(q\ge Aq/t\). Since \(q\ge0\) has positive sum, connectedness forces all its entries positive: any zero would propagate to all neighbors and then throughout the component.
+
+Let \(y>0\) be the Perron vector of \(A\), with eigenvalue \(\rho\). Pairing \(q\ge Aq/t\) with \(y\) gives \(\rho\le t\). Conversely choose \(x\ne0\) with \(Mx=-tx\). Then \(A|x|\ge t|x|\), and pairing with \(y\) gives \(\rho\ge t\). Thus \(\rho=t\). In the stronger inequalities
+\[
+ y^{\mathsf T}q\ \ge\ y^{\mathsf T}Az
+   =t y^{\mathsf T}z\ \ge\ y^{\mathsf T}q
+\]
+equality holds. Since \(y>0\) and \(q\le tz\), it follows that \(q=tz\). The positive semidefinite matrix \(t(I-P_K)-N\) now has zero trace and hence vanishes. In particular \(M\) has no zero eigenspace and every negative eigenvalue is \(-t\). This is the step that removes the normalized negative-spectrum hypothesis of the unit-vector setting.
+
+Likewise \(A|x|\ge t|x|\) is equality entrywise, because its difference has zero pairing with \(y\). Perron--Frobenius implies \(|x|>0\). Coordinatewise equality in the triangle inequality for \(Mx\) shows that \(M_{ij}x_j\), when nonzero, has sign opposite to \(x_i\). Conjugating by the sign diagonal of \(x\) makes \(M=-A\). The positive eigenvalues of \(A\) are now all \(t\), and the Perron eigenvalue is simple. Thus \(M\) has exactly one negative eigenvalue, \(-t\).
+
+Divide by \(t\) and retain the notation \(M,A\). We have \(M=-A\), negative eigenvalue \(-1\), \(h(M)=\tr Q=1\), and a positive unit Perron vector \(u\) of \(A\). Thus \(K=u^\perp\), since there is no zero eigenspace. Lemma \ref{lem:ternary} provides a maximizing \(V\) with exactly one zero coordinate \(J\), and \(\Pr(J=j)=u_j^2>0\). Summing \eqref{eq:flip} yields \(1\ge s_J\), where \(s_j=\sum_iA_{ij}\), and therefore \(s_j\le1\) for every \(j\). On the other hand, \(Au=u\) gives
+\(\sum_j u_js_j=\sum_j u_j\).
+All \(u_j>0\), so every \(s_j=1\). Thus \(A\ones=\ones\) and the simple Perron eigenvalue gives \(u=\ones/\sqrt n\). Consequently \(J\) is uniform and the \(n-1\) nonzero signs of \(V\) sum to zero, forcing \(n\) odd.
+
+Equality in the sum of \eqref{eq:flip} gives \((MV)_i=V_i A_{iJ}\), also for \(i=J\). It follows in two ways that
+\[
+ \mathbb E\|MV\|^2=\frac1n\tr M^2
+   =\tr(M^2P_K)=\tr M^2-1.
+\]
+Hence \(\sum_{i\ne j}M_{ij}^2=n/(n-1)\). The sum of \(|M_{ij}|\) over these \(n(n-1)\) entries equals \(n\) by the column sums. Equality in Cauchy--Schwarz forces all their magnitudes to be \(1/(n-1)\), so \(M=(I_n-J_n)/(n-1)\). Reversing the switching and scaling proves the required form.
+
+Conversely for an odd block of size \(s\), the maximum quadratic value of \(a(I_s-J_s)\) is \(a(s-1)\), since the sum of an odd number of signs has squared magnitude at least one and can have magnitude one. Its positive spectral trace also equals \(a(s-1)\). Direct sums and switching preserve equality. This completes the proof.
+\end{proof}
+
+\section{A linear error bound}
+
+We now prove Theorem \ref{thm:stability}. The first step is an explicitly effective, though very small, separation of nonextremal vertices of the sign-form polytope. The second step exploits the exact form of the equality vertices.
+
+Assume \(M\ne0\). Then \(h(M)>0\) by \eqref{eq:known}. Normalize temporarily to \(h(M)=1\). The polytope
+\[
+ \mathcal P_n=\{X\in\mathcal H_n:h(X)\le1\}
+\]
+is full-dimensional, because zero is a strict interior point, and is bounded, because \(\|X\|_*\le2\) on \(\mathcal P_n\). It is the convex hull of its finite vertex set \(\mathcal V\). Each vertex has \(h(X)=1\). By Theorem \ref{thm:rigidity}, any vertex with \(\tr X_+=1\) must consist of a single nonzero normalized block: otherwise its nonzero components, divided by their individual positive spectral traces, form a nontrivial convex decomposition in \(\mathcal P_n\). We do not need the converse assertion that all such single blocks are vertices.
+
+\begin{lemma}[Effective vertex gap]\label{lem:rational}
+If \(X\in\mathcal V\) and \(\tr X_+<1\), then \(1-\tr X_+\ge\gamma_n\).
+\end{lemma}
+\begin{proof}
+Use the \(b=\binom n2\) coordinates \(2X_{ij}\), \(i<j\). The defining inequalities of \(\mathcal P_n\) have coefficient rows \((\eps_i\eps_j)_{i<j}\) and right-hand side one. At a vertex there are \(b\) independent active rows. Their determinant is a nonzero integer of magnitude at most \(b^{b/2}\) by Hadamard's inequality. Cramer's rule gives an integer matrix \(B=KX\) for \(K=2|\det|\le D_n\).
+
+Let \(r\) be the number of positive eigenvalues of \(B\); \(1\le r\le n-1\), as a nonzero trace-zero matrix. Their sum \(\lambda=K\tr X_+\) is strictly below \(K\). All sums of \(r\) eigenvalues are between \(-K\) and \(K\), because the full sums of the positive and negative eigenvalues are \(\lambda\) and \(-\lambda\). Consider the additive compound \(B^{[r]}\) on \(\bigwedge^r\R^n\): apply \(B\) to each wedge factor in turn and sum the results. In the standard wedge basis this operator has integer entries. Its eigenvalues are the \(r\)-element sums of eigenvalues of \(B\), by using a wedge of an orthonormal eigenbasis. Its largest eigenvalue is \(\lambda<K\). Therefore
+\[
+ 1\le\det(KI-B^{[r]})
+ \le (K-\lambda)(2K)^{\binom nr-1}.
+\]
+The left inequality uses that the determinant is a positive integer. Rearranging gives the stated bound, because \(K\le D_n\) and \(\binom nr\le2^n\).
+\end{proof}
+
+Let \(P\) be the orthogonal projection onto the positive eigenspace of our normalized \(M\), and for a vertex \(X\) put \(\ell_X=1-\tr(PX)\). These numbers are nonnegative: for \(0\preceq P\preceq I\), the trace pairing satisfies \(\tr(PX)\le\tr X_+\). In particular, by Lemma \ref{lem:rational}, every nonequality vertex has slack at least \(\gamma_n\).
+
+For an equality vertex \(E\) supported on \(S\) of odd size \(s\), let \(u_E\) have entries \(\sigma_i/\sqrt s\) on \(S\) for its sign switching pattern and zero elsewhere, and let \(K_E\) be the subspace of vectors supported on \(S\) and perpendicular to \(u_E\). Then
+\[
+ E=\frac{1}{s-1}P_{K_E}-u_Eu_E^{\mathsf T},\qquad
+ \ell_E=\frac{\tr(P_{K_E}(I-P))}{s-1}+\|Pu_E\|^2.
+\]
+In particular
+\begin{equation}\label{eq:dualcloseness}
+ \|P_{K_E}(I-P)\|_{\op}\le\sqrt{(s-1)\ell_E},
+ \qquad
+ \|Pu_E\|\le\sqrt{\ell_E}.
+\end{equation}
+The first estimate follows by bounding the operator norm by the Frobenius norm, whose square is the indicated trace.
+
+\begin{lemma}[Compatibility of low-slack vertices]\label{lem:compat}
+Distinct equality vertices with \(\ell_E,\ell_F\le\eta_n\) have disjoint supports.
+\end{lemma}
+\begin{proof}
+Suppose instead that the supports \(S,T\) of sizes \(s,t\) overlap in \(l>0\) indices. Put \(c=\sum_{i\in S\cap T}\sigma_i\tau_i\), where \(\sigma,\tau\) are the two sign patterns. Direct calculation gives
+\[
+ \|P_{K_E}u_F\|^2=\frac{sl-c^2}{st},\qquad
+ \|P_{K_F}u_E\|^2=\frac{tl-c^2}{st}.
+\]
+Both numerators are nonnegative integers. If both vanish, \(sl=tl=c^2\le l^2\), whence \(s=t=l\) and \(|c|=l\). The supports are identical and the signs agree up to simultaneous reversal, so the vertices are identical. Otherwise at least one overlap norm is at least \(1/n\). However, by \eqref{eq:dualcloseness},
+\[
+ \|P_{K_E}u_F\|
+ \le \sqrt{\ell_F}+\sqrt{(s-1)\ell_E}
+ \le \frac1{2n},
+\]
+and the reverse bound also holds. This is a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:stability}]
+Write \(M=\sum_{X\in\mathcal V}\theta_X X\), with nonnegative coefficients summing to one. Then
+\[
+ \sum_X\theta_X\ell_X=1-\tr(PM)=\Delta(M).
+\]
+Retain the equality vertices with \(\ell_X<\eta_n\); every omitted vertex has slack at least \(\min(\gamma_n,\eta_n)\). Their total coefficient is therefore at most \(\Delta(M)/\min(\gamma_n,\eta_n)\). The retained vertices are supported on disjoint blocks by Lemma \ref{lem:compat}. Their weighted sum \(M_*\), without renormalizing the weights, belongs to \(\mathcal E_n\) and has \(h(M_*)\le1\). As each vertex has nuclear norm at most two,
+\[
+ \|M-M_*\|_*\le C_n\Delta(M).
+\]
+Restoring the scale proves the first inequality and the additional property of \(M_*\). The zero case is immediate.
+
+For the other direction, on \(\mathcal H_n\), \(h\) is \(n\)-Lipschitz in nuclear norm, because
+\[
+ |h(M)-h(N)|\le \max_\eps|\eps^{\mathsf T}(M-N)\eps|
+ \le n\|M-N\|_{\op}.
+\]
+Also \(\tr M_+=\|M\|_*/2\) is \(1/2\)-Lipschitz. Since \(\Delta=0\) on \(\mathcal E_n\), the second bound follows by taking an infimum over this set.
+
+Homogeneity already precludes a uniformly larger exponent globally. For sharpness even on \(h(M)=1\) when \(n\ge3\), take the normalized negative triangle block \(E\) on the first three coordinates and perturb just its symmetric pair of entries \(12,21\) by a small positive parameter \(t\), obtaining \(X_t\). Every cone in the finite cone union \(\mathcal E_n\) which contains \(E\) has the same three entries \(12,13,23\) equal on that triangle: a positive larger block could not represent the original isolated triangle, and the sign pattern there is fixed up to joint reversal. The nuclear distance from \(X_t\) to any such cone is at least \(t/2\), by comparing entries \(12\) and \(13\); every other cone has positive distance from \(E\) by closedness and finiteness. Therefore for small \(t\), \(\dist_*(X_t,\mathcal E_n)\ge t/2\), whereas the Lipschitz estimate gives \(\Delta(X_t)\le 2(n+1/2)t\). Dividing by \(h(X_t)\to1\) preserves these orders and excludes an exponent greater than one.
+\end{proof}
+
+\section{Applications to cuts and vector systems}
+
+\subsection{Weighted graphs}
+
+\begin{corollary}[Weighted MaxCut rigidity and stability]\label{cor:cut}
+Let \(A\) be a nonnegative real symmetric hollow weighted adjacency matrix, let \(W=\sum_{i<j}A_{ij}\), let \(C\) be its maximum cut weight, and \(E_A=\|A\|_*\). Then
+\[
+ C\ge \frac W2+\frac{E_A}{8}.
+\]
+Equality holds precisely when every nontrivial positive-support component is an odd clique with constant edge weight within that component. Moreover, there exists a nonnegative matrix \(A_*\) of this equality form with
+\[
+ \|A-A_*\|_F\le4 C_n\left(C-\frac W2-\frac{E_A}{8}\right).
+\]
+For a simple unweighted graph not consisting of disjoint odd cliques and isolates, the surplus on the right is at least \(1/(8C_n)\).
+\end{corollary}
+\begin{proof}
+For \(M=-A\), \(\eps^{\mathsf T}M\eps=4\,\mathrm{cut}(\eps)-2W\). The bound is consequently the known \eqref{eq:known}. The new equality statement follows from Theorem \ref{thm:rigidity}; the negative-entry condition makes the support and magnitudes decisive. By Theorem \ref{thm:stability}, choose \(M_*\in\mathcal E_n\) approximating \(-A\). Define \(A_*=|M_*|\) entrywise. Taking absolute values is contractive in Frobenius norm, so
+\[
+ \|A-A_*\|_F\le\|-A-M_*\|_F\le C_n\Delta(-A).
+\]
+This proves the estimate, since \(\Delta(-A)=4(C-W/2-E_A/8)\).
+
+For an unweighted graph, if the surplus were less than \(1/(8C_n)\), the Frobenius error would be strictly below \(1/2\), so every entry would have error strictly below \(1/2\). Edges cannot occur between the blocks of \(A_*\). Within each constant-weight block, both zero and one entries of \(A\) cannot occur off the diagonal, because no single real weight has distance strictly less than \(1/2\) to both. Thus each block is either a full clique or completely edgeless in \(A\). Delete the edgeless blocks (replace their vertices by isolates). The graph is then a union of odd cliques and isolates, a contradiction.
+\end{proof}
+
+Lower bounds relating graph energy to the MaxCut surplus have been studied by Räty and Tomon \cite{RT} and subsequently by Balla, Hambardzumyan and Tomon \cite{BHT}. The constant \(1/8\) inequality itself is a direct consequence of the credited general matrix inequality; the present contributions are its exact rigidity and effective stability deductions. The very small explicit gap above is not an asymptotic edit-distance stability estimate.
+
+\subsection{Actual Euclidean configurations}
+
+For arbitrary vectors with Gram matrix \(G\), applying Theorems \ref{thm:rigidity} and \ref{thm:stability} to \(M=G-\diag G\) gives
+\[
+ \max_{\eps}\Bigl\|\sum_i\eps_i u_i\Bigr\|^2
+ \ge \tr G+\tfrac12\|G-\diag G\|_*.
+\]
+Equality is characterized by the off-diagonal Gram matrix belonging to \(\mathcal E_n\), including systems of unequal vector lengths. The stability theorem controls the off-diagonal Gram matrix. It does not, by itself, guarantee a nearby Gram matrix with the required original lengths and dimension. For unit vectors near the sharp rank-dependent bound, however, the rank and a spectral gap allow that stronger conclusion.
+
+\begin{theorem}[Linear geometric stability]\label{thm:geometric}
+Let \(n\ge d\ge1\) and \(U=[u_1,\ldots,u_n]\in\R^{d\times n}\) have unit columns. Put
+\[
+ \delta=\max_{\eps}\|U\eps\|^2-(2n-d)\ge0,\qquad
+ L_n=2+(4n+1)C_n.
+\]
+For \(n\ge2\), if \(\delta<1/(2L_n)\), then \(n\le3d/2\) and there exists \(U_0\in\R^{d\times n}\), with the same column labels and unit columns, of the exact equality type in \cite[Theorem 3]{JLP} such that
+\[
+ \|U-U_0\|_F\le 3L_n\delta.
+\]
+In particular, for \(n>3d/2\) one has \(\delta\ge1/(2L_n)\).
+\end{theorem}
+\begin{proof}
+Let \(G=U^{\mathsf T}U\), \(M=G-I\), and \(k=n-d\). The matrix \(M\) has at least \(k\) negative eigenvalues equal to \(-1\), so \(\tr M_+\ge k\), while \(h(M)=k+\delta\). Thus \(0\le\Delta(M)\le\delta\). By Theorem \ref{thm:stability} choose \(B\in\mathcal E_n\) with
+\[
+ \|M-B\|_*\le C_n\delta=:e,\qquad h(B)\le k+\delta.
+\]
+Each nonzero block of \(B\) of order \(s\) and scale \(a\) has exactly one negative eigenvalue \(-t\), where \(t=(s-1)a\), and its other eigenvalues are \(a\). Consequently the eigenvalues of \(I+B\) which are below \(1\) are the individual values \(1-t\) for these blocks. Since \(G\) is positive semidefinite of rank at most \(d\), its lowest \(k\) eigenvalues vanish. Weyl's inequality and \(e<1/2\) therefore yield \(k\) distinct blocks with \(|1-t_j|\le e\). For \(k=0\) the selection is empty. These blocks have at least three vertices each, forcing \(n\ge3k\), equivalently \(n\le3d/2\).
+
+Keep the chosen \(k\) blocks and set their parameters \(t_j\) to one, removing all other blocks. Call the result \(B_0\). Then \(G_0=I+B_0\) is the Gram matrix of an exact equality configuration, having rank \(d\), all diagonal entries one, and all nonzero eigenvalues at least one. Indeed the retained blocks are centered regular simplex Grams of positive even dimension, after sign switching, and other vertices are orthonormal directions. Because the sum of all parameters \(t_j\) is \(h(B)\le k+\delta\), the total unused parameter is at most \(\delta+ke\). Additivity of nuclear norm on these blocks gives
+\[
+ \|B-B_0\|_*
+ \le 2ke+2(\delta+ke)=2\delta+4ke.
+\]
+It follows that \(T=G-G_0\) has \(\|T\|_*\le L_n\delta<1/2\).
+
+To obtain the asserted bound for the \emph{vectors}, choose an orthonormal image basis \(V\in\R^{n\times d}\) with \(G_0=V\Lambda V^{\mathsf T}\), where \(\Lambda\) is diagonal and \(\Lambda\succeq I_d\). Put \(P_0=VV^{\mathsf T}\), \(D=UV\), and \(S=D^{\mathsf T}D\). Then \(\|S-\Lambda\|_F\le\|T\|_F\) and \(S\succeq I_d/2\); in particular \(D\) is invertible. The polar factor \(O=DS^{-1/2}\) is orthogonal. Define \(U_0=O\Lambda^{1/2}V^{\mathsf T}\); its Gram is \(G_0\) exactly.
+
+The off-image component is controlled linearly:
+\[
+ D^{\mathsf T}U(I-P_0)=V^{\mathsf T}G(I-P_0)=V^{\mathsf T}T(I-P_0),
+ \qquad
+ \|U(I-P_0)\|_F\le\sqrt2\|T\|_F.
+\]
+For the image component, \(UP_0-U_0=O(S^{1/2}-\Lambda^{1/2})V^{\mathsf T}\). With \(Y=S^{1/2}-\Lambda^{1/2}\), the Sylvester identity
+\(S^{1/2}Y+Y\Lambda^{1/2}=S-\Lambda\)
+and Frobenius pairing with \(Y\) give
+\[
+ (1+1/\sqrt2)\|Y\|_F\le\|S-\Lambda\|_F.
+\]
+Combining the two estimates yields
+\[
+ \|U-U_0\|_F
+ \le \left(\sqrt2+\frac{1}{1+1/\sqrt2}\right)\|T\|_F
+ \le3 L_n\delta.
+\]
+If \(\delta=0\), the same construction gives \(U=U_0\); the asserted non-strict upper bound follows in every case.
+\end{proof}
+
+\section{Scope and further questions}
+The key new classification in Theorem \ref{thm:rigidity} allows arbitrary negative spectra initially: equality itself enforces a single negative eigenvalue in each connected block, with scales free across blocks. The linear stability proof uses that exact classification; its enormous constant stems from effective separation of rational polytope vertices, whereas the incompatibility estimate for equality vertices is polynomial in dimension. Developing dimension-uniform or polynomial stability bounds is a natural next problem. So is determining the true extremal value for unit-vector unbalancing when \(n>3d/2\); our explicit gap is a refinement of strictness, not an exact solution of that regime.
+
+The proofs are mathematical, with no dependence on simulations or numerical optimization. The work is an extension of the stated source results rather than a claim of priority for the underlying lower bounds.
+
+\begin{thebibliography}{9}
+\bibitem{AN}
+G.~Ambrus and S.~Nietert,
+Polarization, sign sequences and isotropic vector systems,
+\emph{Pacific J. Math.} \textbf{303} (2019), 385--399.
+\href{https://arxiv.org/abs/1904.10360}{arXiv:1904.10360}.
+
+\bibitem{BP}
+K.~M.~Ball and M.~Prodromou,
+A sharp combinatorial version of Vaaler's theorem,
+\emph{Bull. Lond. Math. Soc.} \textbf{41} (2009), 853--858.
+
+\bibitem{JLP}
+Z.~Jiang, J.~Lim and S.~Parvatikar,
+Unbalancing unit vectors,
+\href{https://arxiv.org/abs/2609.31389v1}{arXiv:2609.31389v1} (2026).
+
+\bibitem{Pinasco}
+D.~Pinasco,
+Large signed sums of unit vectors: the first linearly dependent case,
+\href{https://arxiv.org/abs/2609.21101}{arXiv:2609.21101} (2026).
+
+\bibitem{RT}
+E.~R\"aty and I.~Tomon,
+Large cuts in hypergraphs via energy,
+\emph{Math. Proc. Cambridge Philos. Soc.} \textbf{179} (2025), 45--61.
+\href{https://arxiv.org/abs/2410.01682}{arXiv:2410.01682}.
+\bibitem{BHT} Balla, Hambardzumyan and Tomon, Factorization norms and an inverse theorem for MaxCut, \emph{Math. Ann.} 394, article 52 (2026), \href{https://arxiv.org/abs/2506.23989}{arXiv:2506.23989}.
+\end{thebibliography}
+\end{document}
+
