@@ -1,0 +1,11 @@
+import Full
+#print axioms TreeSupportFormal.nonzero_update
+#print axioms TreeSupportFormal.simultaneous_replacement
+#print axioms TreeSupportFormal.edge_supported
+#print axioms TreeSupportFormal.zeroSum_span_edges
+#print axioms TreeSupportFormal.common_edge_replacement
+#print axioms TreeSupportFormal.det_independent_columns
+#print axioms TreeSupportFormal.telescoping_edges
+#print axioms TreeSupportFormal.no_distinct_signed_closed_walk
+#print axioms TreeSupportFormal.side_sum_edge
+#print axioms TreeSupportFormal.no_cut_when_spanning
