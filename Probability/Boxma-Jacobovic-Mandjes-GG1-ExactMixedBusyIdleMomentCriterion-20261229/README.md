@@ -5,3 +5,5 @@ For strictly positive independent iid service/interarrival sequences B,C with EB
 [PDF manuscript](manuscript.pdf) · [LaTeX source](manuscript.tex)
 
 **Status:** internally audited mathematical proof, not external peer review or absolute priority determination.
+
+[Follow-up: Complete mixed busy–idle moment classification and sharp Erlang approximation endpoint](../Boxma-Jacobovic-Mandjes-GG1-ArithmeticException-ExactErlangEndpoint-20261229/README.md).

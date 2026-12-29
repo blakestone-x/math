@@ -5,3 +5,5 @@ In the source's square-root critical window, the naturally nested intensity/kill
 [PDF manuscript](manuscript.pdf) · [LaTeX source](manuscript.tex)
 
 **Status:** internally audited mathematical proof; not external peer review or absolute priority determination.
+
+[Follow-up: Joint giant-component and secondary-cycle process at macroscopic critical killing](../Makowiec-Sapozhnikov-MacroscopicLoopPercolation-JointGiantSecondaryCycleProcess-20261229/README.md).
