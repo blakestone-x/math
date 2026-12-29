@@ -7,3 +7,6 @@ Answers the actual boundary issue in Soprano-Loto–Ayesta–Verloop Remark 3.4.
 PDF SHA-256: `6ece9bed4d9a4accf97e58d1b39548386503d6dbc8aa621653287ca571d9c72d`.
 
 Substantial AI assistance disclosed; no external peer review.
+
+
+**Lean-checked finite causal replay core.** [Formal source](lean/README.md): actual online loop-erasure, simple cycle releases, chronological service accounting, old-ledger recommendation availability, uniform scalar discrepancy and simultaneous safe credit under explicit balanced ledger identities. 38 declarations/76 reports in two fresh pinned replays. Rational assignment construction, vector bundling, stochastic invariant/Markov conversion and full queue boundary remain prose.
