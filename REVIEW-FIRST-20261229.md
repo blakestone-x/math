@@ -6,6 +6,10 @@
 
 **Priority correction (29 December):** [Allagan deficit-two asymptotics](Combinatorics/Allagan-Deficit-Two-Choice-Thresholds-0337-0344/README.md) are an independent certificate-based rediscovery of Yoon-Jong Lee's December 4–5 result; the eventual and exact finite threshold theorems remain distinct from that earlier work. The unrestricted sharp-adjunction conjecture was already refuted by [ElonSG/trureturing, PR #38249](https://github.com/the-omega-institute/trureturing/pull/38249) on December 2. Corrected PDFs, LaTeX and attribution are in the packet. No new claim on either earlier result.
 
+### 16:57 CST — all-stem broom negative boundary arithmetic in Lean
+
+**[Broom Schur-positivity negative branch arithmetic](Combinatorics/LilloRosas-RecordSymmetricFunctions-AllRootedBrooms-CompleteSchurPositivityClassification-20261229/lean/README.md).** Kernel-verified exact factorial weights, discrete convexity, sign and near-sign sums, and negativity for all covered widths and leaf counts. 29 actual theorems, 58 independent root compile/importer standard-only reports. The symmetric-function character identification and positive family proof remain prose.
+
 ### 16:55 CST — higher-medial-axis ellipsoid rigidity, convex boundaries and nonsmooth dual rank
 
 **[Durand–Liang–Zhang Q1, Q2 and the convex-boundary part of Q3](Metric-Geometry/DurandLiangZhang-DualMedialAxes-AllHigherRanks-ExactEllipsoidRigidity-AndConvexBoundaryObstruction-20261229/README.md).** For every fixed k≥4 in the source range and smooth strictly convex norms, rank preservation, ellipsoidal norm and universal ordinary higher-medial rectifiability are equivalent. Projective Gauss-map rigidity plus exact convex-polytope active contacts produce counterexamples even on C∞ convex boundaries; exact criterion for every polytope boundary. Source smooth sufficiency and classical projective/Kakutani results credited. Q3 arbitrary restriction classification and strict convexity of witness-body not claimed.

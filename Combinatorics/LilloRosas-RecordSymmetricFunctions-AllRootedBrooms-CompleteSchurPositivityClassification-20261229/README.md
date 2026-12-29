@@ -13,3 +13,6 @@ This is a closed classification on all rooted brooms, not a solution for all roo
 - `verify-general.py`: exact general spine recurrence on small parameters using horizontal-strip coefficients.
 
 Run each checker using Python 3; they use only the standard library. The finite checks support the manuscript arithmetic; the all-order result follows by the mathematical proof.
+
+
+[Lean 4 all-stem negative boundary arithmetic](lean/README.md) independently kernel-verified; the symmetric-function and positive-family arguments remain prose.
