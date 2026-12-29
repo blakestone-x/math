@@ -1,0 +1,6 @@
+# Verification
+
+Exact frozen 16850-byte proof had independent root and prior-lane HARD passes. Verified: conditional NB immigration/thinning PGF closure and Gamma-Poisson log bound, Poisson max count around minima including pre-reset horizon, exact source Euler transition and uniform second moment exponent <1, one-step TV bound and telescoping with finite early start, empirical martingale summable variance and finite early state forgetting at critical window, CT Lyapunov sign and bounded stopping, finite return and reset recurrence, no stationary by divergence in probability. No Lean.
+
+Priority gate 2026-12-29: own and direct WRS source/topic exact zero; indexed historical/recent no exact critical-window uniform graph empirical statement. Mandatory July 2026 Irons–Jordan arXiv2607.02019v1 Theorem4 covers skeleton null recurrence for r<1 and shifted Y−1 for r=1 (conditions explicitly checked); not novel. Afanasyev arXiv2003.06590v1 random-environment-normalized FDD, Bauernschubert prior recurrence, Kapodistria–Phung-Duc–Resing 2016 DOI10.1017/S0269964815000297 catastrophe birth/immigration prior. Source I and companion II exact current versions credited. Two clean TeX passes and visual inspection. Priority provisional, no external peer review.
+

@@ -1,0 +1,179 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.88in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\Ber}{Ber}
+\DeclareMathOperator{\Bin}{Bin}
+\DeclareMathOperator{\Pois}{Pois}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\title{The critical window for degrees in uniform duplication-divergence graphs}
+\author{Blake Stone\\Independent researcher}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The degree transition in uniform duplication-divergence graphs occurs at the root \(p_c\) of \(p+\log p=0\). The strict subcritical and supercritical asymptotics are known. At equality, and throughout the window of width \(1/\sqrt{\log T}\), we identify the rescaled log-degree limit as the maximum of Brownian motion with drift. The empirical distribution converges in probability to the same law; for each bounded continuous test function the convergence is in \(L^2\). At equality the law is half-normal with scale \(p_c\). The key is an exact negative-binomial lower process conditional on the reset clock, followed by a summable Euler approximation and a backward empirical martingale. We also give an elementary proof of null recurrence of the critical reset chain, an application of prior general branching-process theory.
+\end{abstract}
+
+\section{Statement}
+In the model of Dey, Maitra, Manthripragada and Terlov \cite{Dey}, a graph grows from one vertex. Each new vertex chooses a uniform existing parent and independently joins the parent with probability \(r\in(0,1]\) and each of its neighbors with probability \(p\in(0,1)\). Let \(p_c\) be the unique root of \(p+\log p=0\). Their Theorems 2.3 and 2.5 establish the degree and reset-chain asymptotics on either side of \(p_c\); their empirical degree theorem is subcritical. Their second paper \cite{Dey2} studies subgraph and degree-count fluctuations. Here \(D_T(v)\) is the degree of vertex \(v\) in the graph with \(T\) vertices.
+\begin{theorem}\label{thm:graph}
+Fix \(r\in(0,1]\). For each \(T\), use one constant parameter \(p=p_T\) for all updates of that graph. Suppose
+\[
+ (p_T+\log p_T)\sqrt{\log T}\longrightarrow\beta\in\R.
+\]
+For a standard Brownian motion \(B\) define
+\[
+ M_\beta=\sup_{0\le s\le1}(p_cB_s+\beta s).
+\]
+The degree of a uniform vertex \(U_T\) satisfies
+\[
+ \frac{\log(1+D_T(U_T))}{\sqrt{\log T}}\Longrightarrow M_\beta .
+\]
+Moreover, for every bounded continuous function \(f:[0,\infty)\to\R\),
+\[
+ \frac1T\sum_{v=1}^Tf\left(\frac{\log(1+D_T(v))}{\sqrt{\log T}}\right)
+ \longrightarrow \E f(M_\beta)\quad\text{in }L^2.
+\]
+In particular the empirical probability measure converges weakly in probability. At \(p=p_c\), the limit is \(p_c|G|\), where \(G\) is standard normal.
+\end{theorem}
+At equality every fixed bounded degree set has empirical mass tending to zero in probability (by continuous cutoffs near zero and the absence of an atom at zero), although the log-degree divided by \(\log T\) tends to zero for a uniform vertex. This describes the missing transition scale.
+
+\begin{theorem}\label{thm:ct}
+For the continuous-time source reset-and-growth process \(Z_t\) with generator
+\[
+ Lf(j)=\E f(\Ber(r)+\Bin(j,p))-f(j)+(r+pj)(f(j+1)-f(j)),
+\]
+the critical process and its pre-reset skeleton \(Y_n\) are null recurrent on their irreducible classes. From every fixed finite initial state, at \(p=p_c\),
+\[
+ \frac{\log(1+Z_t)}{\sqrt t},\qquad \frac{\log(1+Y_n)}{\sqrt n}
+ \ \Longrightarrow\ p_c|G|
+\]
+in their respective limits. The null recurrence assertion for the skeleton follows also from the general theorem of Irons and Jordan \cite{IJ}; it is not claimed as a new general branching-process theorem.
+\end{theorem}
+
+\section{Conditional birth and thinning}
+Realize reset epochs by an independent rate-one Poisson counting process \(N(t)\). Between resets each individual gives birth at rate \(p\), and new individuals immigrate at rate \(r\); at resets retain each individual independently with probability \(p\), then independently add a Bernoulli-\(r\) immigrant. Ignoring removals dominates by a nonexplosive linear birth-immigration process with finitely many extra arrivals on each bounded interval. Set
+\[
+ S(t)=pt+(\log p)N(t),\qquad R(t)=S(t)-\inf_{0\le s\le t}S(s).
+\]
+Suppress the Bernoulli immigrants at resets and start at zero. Thinning and birth can be coupled particle by particle to give a lower process \(Z^-(t)\). Conditional on the reset schedule its law is negative binomial of shape \(a=r/p\) and scale
+\begin{equation}\label{eq:u}
+ u(t)=p\int_0^t \exp(S(t)-S(s))\,ds,
+ \qquad \E[z^{Z^-(t)}\mid N]=(1+u(t)(1-z))^{-a}.
+\end{equation}
+Indeed a single Yule individual after duration \(h\) has generating function
+\(y_h(z)=e^{-ph}z/[1-(1-e^{-ph})z]\). Immigrants during that duration contribute the generating function
+\[
+ \exp\left(r\int_0^h(y_s(z)-1)\,ds\right)
+ =[1+(e^{ph}-1)(1-z)]^{-a}.
+\]
+The equality follows by differentiating the logarithm of the bracket with respect to \(h\). Evaluating the initial negative-binomial generating function at \(y_h(z)\) and multiplying this immigration term sends \(u\) to \(e^{ph}(1+u)-1\). Thinning sends \(u\) to \(pu\). Thus \(u'=p(1+u)\) between resets and \(u\) is multiplied by \(p\) at each reset, proving \eqref{eq:u}. The negative binomial is a mixed Poisson law: conditional on \(u\), it is \(\Pois(uG_a)\) with \(G_a\) Gamma of shape \(a\), rate one.
+
+The full process started at \(j\) has conditional mean \(m(t)\) solving \(m'=pm+r\) between resets and \(m\mapsto pm+r\) at resets. Consequently
+\[
+ m(t)=j e^{S(t)}+r\int_0^t e^{S(t)-S(s)}ds
+             +r\sum_{0<\tau\le t}e^{S(t)-S(\tau)}
+ \le [j+r(t+N(t))]e^{R(t)}
+\]
+where \(\tau\) runs over the resets. The same formulas hold at left limits before a reset, omitting that reset. The skeleton step of \cite{Dey} is a reset followed by an independent exponential waiting period with pure births; an initial reset at time zero is accommodated by a bounded initial state.
+
+\section{Environmental critical-window limit}
+For deterministic horizon \(H\to\infty\), use a constant parameter \(p_H\) in each row, with \((p_H+\log p_H)\sqrt H\to\beta\). The following estimate holds:
+\begin{equation}\label{eq:close}
+ \frac{\log(1+Z_H)-R(H)}{\sqrt H}\longrightarrow0
+ \quad\text{in probability}.
+\end{equation}
+The upper bound follows by conditional Markov inequality from the preceding mean estimate and \(N(H)=O_{\Pp}(H)\). For the lower bound, let \(Q_H\) be the largest number of Poisson points in any interval of length at most two in \([0,H+2]\). Cover each such interval by at most three integer unit intervals. A fixed exponential moment and a union bound give \(Q_H=O_{\Pp}(\log(H+2))\). Choose a minimum point of \(S\), or approximate the infimum within one, then choose an adjacent one-sided interval of length at least \(1/2\) lying in \([0,H]\). This is possible for \(H\ge2\); within that interval \(S(s)-\inf S\le C(1+Q_H)\), since \(p_H\) stays in a compact subset of \((0,1)\). Integrating on the interval and bounding the full integral above yields
+\[
+ \tfrac p2 e^{R(H)-C(1+Q_H)}\le u(H)\le pH e^{R(H)} ,
+ \qquad
+ |\log(1+u(H))-R(H)|=O_{\Pp}(\log H).
+\]
+For fixed \(\epsilon>0\), if \(u\le e^{\epsilon\sqrt H/2}\), the bound
+\(\log(1+Z^-)\ge\log(1+u)-\epsilon\sqrt H\) is automatic for large \(H\). Otherwise the Gamma variable in the mixed Poisson representation exceeds \(e^{-\epsilon\sqrt H/4}\) with probability tending to one, uniformly for its shape in a positive compact set, by the Gamma density at zero. On that event the Poisson parameter is at least \(e^{\epsilon\sqrt H/4}\). Chebyshev's inequality makes its count at least half its parameter with probability tending to one, uniformly. Taking logarithms proves the lower estimate in \eqref{eq:close}, since \(Z^-\le Z\).
+
+The Poisson invariance principle gives
+\[
+ (S(Hs)/\sqrt H)_{0\le s\le1}\Longrightarrow
+ (\beta s-p_cB_s)_{0\le s\le1}.
+\]
+The terminal drawup \(R(H)/\sqrt H\) is a continuous-limit functional, with distributional limit
+\(\beta-p_cB_1-\min_{s\le1}(\beta s-p_cB_s)\), which has law \(M_\beta\) by Brownian time reversal and sign symmetry. This proves the claimed CT limit at deterministic horizon. At fixed \(p_c\), evaluate instead immediately before the \(n\)th reset \(\tau_n\), where \(\tau_n/n\to1\) almost surely. The same inequalities with \(\sqrt n\), on the event \(2\le\tau_n\le2n\), apply uniformly with \(Q_{2n}\) and \(N(\tau_n^-)=n-1\). The functional CLT on \([0,2]\), continuity of the limit and the random evaluation time give the same terminal drawup limit; inclusion of a left limit changes the scaled value by at most \(p_c/\sqrt n\). Thus \eqref{eq:close} also proves the skeleton CLT. At \(\beta=0\) the reflection principle gives the half-normal law.
+
+\section{Exact Euler chain for annealed degrees}
+For a graph at size \(s\), write \(\nu_s\) for its empirical degree measure. The source Lemmas 6.1--6.3 give
+\[
+ K_s=I+L/(s+1),\qquad
+ \E[\nu_{s+1}\varphi\mid\mathcal F_s]=\nu_sK_s\varphi.
+\]
+The kernel \(K_s\) is a Markov transition on feasible states \(j\le s-1\) with next state at most \(j+1\). In particular the annealed law is the exact inhomogeneous Euler chain.
+
+Choose a compact interval of parameters around \(p_c\) and constants \(0<b_*<a_*<1\) with \(2p-1<b_*\) and \(p^2+2p-1<a_*\) throughout. This is possible because \(1/2<p_c<3/5\). For \(V_1(j)=1+j,\ V_2(j)=(1+j)^2\), direct binomial moments in \(L\) give, uniformly on this parameter interval,
+\[
+ LV_1=(2p-1)V_1+O(1),\quad
+ LV_2=(p^2+2p-1)V_2+O(V_1).
+\]
+For an Euler chain \(J_s\) starting at any fixed admissible time and state, iterating the first estimate gives \(\E V_1(J_s)\le Cs^{b_*}\): add a constant to absorb the bounded error and multiply the factors \(1+b_* /(s+1)\). Iteration of the second estimate, with the factors \(1+a_* /(s+1)\), yields
+\begin{equation}\label{eq:moment}
+ \E V_2(J_s)\le C s^{a_*},
+\end{equation}
+since the inhomogeneous contribution after division by the product is bounded by a constant multiple of \(\sum_s s^{b_*-a_*-1}<\infty\). Constants may depend on the fixed start but are uniform in \(p\).
+
+Let \(P_h\) denote the CT semigroup. For a feasible state \(j\) at step \(s\), put \(h=(s+1)^{-1}\). Count even reset events leaving the state unchanged. The total event rate \(q(j)=1+r+pj\) satisfies \(h q(j)\le1\). After one event the state is at most \(j+1\), hence the probability of at least two events during \(h\) is at most \(h^2 q(j)q(j+1)/2\). Comparing the exponential first-event clock against Euler's probability \(h q(j)\), using the same event mark, shows
+\[
+ \|K_s(j,\cdot)-P_h(j,\cdot)\|_{\rm TV}
+ \le C h^2(1+j)^2.
+\]
+Indeed the no-event masses differ by at most \(h^2 q(j)^2/2\), and replacing the first event by one of probability \(h q(j)\) changes its law by that bound plus the probability of a second event. All constants uniform. Telescoping products with Euler kernels before the one being replaced and CT kernels afterward, and using TV contraction and \eqref{eq:moment}, gives
+\begin{equation}\label{eq:tv}
+ \|\mu_T-\mu_m P_{H_{m,T}}\|_{\rm TV}
+ \le C\sum_{s=m}^{T-1}s^{a_*-2}\le C' m^{a_*-1},
+ \qquad H_{m,T}=\sum_{s=m}^{T-1}(s+1)^{-1}.
+\end{equation}
+Here \(\mu_s\) is the Euler law from a fixed admissible start. For fixed \(m\), \(H_{m,T}/\log T\to1\), and \(\mu_m\) has support in \(0,\ldots,m-1\). Section 3 applies uniformly to each of these finitely many CT initial states and the sequence \(p_T\). For each bounded continuous \(f\) let \(f_T(j)=f(\log(1+j)/\sqrt{\log T})\). The CT expectation tends to \(\E f(M_\beta)\). Taking limsup as \(T\to\infty\) in \eqref{eq:tv}, then \(m\to\infty\), proves the annealed limit in Theorem \ref{thm:graph}. The same argument proves \(K_s\cdots K_{T-1}f_T(j)\to\E f(M_\beta)\) for every fixed feasible \(s,j\).
+
+\section{Empirical critical window}
+Define \(g_{s,T}=K_s\cdots K_{T-1}f_T\), with \(g_{T,T}=f_T\). The backward martingale of \cite[Lemma 6.5]{Dey} is \(M_s=\nu_s(g_{s,T})\); its proof is the exact conditional empirical identity, with no subcritical hypothesis. It starts deterministic and ends at the empirical statistic in Theorem \ref{thm:graph}. Given the graph at size \(s\), compare \(M_{s+1}\) to
+\[
+ A_s=(s+1)^{-1}\sum_{v\le s}g_{s+1,T}(D_s(v)),
+\]
+which is measurable at time \(s\). The newborn contributes one bounded term and the only potentially changed existing vertices are the parent and its neighbors. Each term changes by at most \(2\|f\|_\infty\). Averaging over the uniform parent, we obtain
+\[
+ \Var(M_{s+1}\mid\mathcal F_s)
+ \le \E[(M_{s+1}-A_s)^2\mid\mathcal F_s]
+ \le \frac{C\|f\|_\infty^2}{(s+1)^2}\nu_s(V_2).
+\]
+By \eqref{eq:moment} the unconditional bound \(C_f s^{a_*-2}\) is summable independently of \(T\). At each fixed \(s\), all possible degree states at neighboring times are in fixed finite sets; Section 4 shows \(g_{s,T}\) and \(g_{s+1,T}\) converge on those sets uniformly to \(\E f(M_\beta)\). Thus each fixed martingale increment vanishes uniformly as \(T\to\infty\). Orthogonal increments and dominated convergence of the variance sum show \(\Var(M_T)\to0\). Together with the annealed convergence this proves \(L^2\) convergence, hence empirical weak convergence in probability by a countable convergence-determining class and annealed tightness.
+
+\section{Critical recurrence and its prior antecedent}
+For completeness, a direct CT Lyapunov proof is short. Let \(g(j)=\log\log(j+e)\), nonnegative and unbounded. Writing \(x=\log j\), the birth term is \(p/x+O(1/(jx))\). For \(C_j=\Ber(r)+\Bin(j,p)\), a Chernoff bound on \(|C_j-pj|>pj/2\), and the derivative bound \(O(1/(j\log j))\) on the complementary interval, give
+\(\E g(C_j)=g(pj)+O(j^{-1/2}/\log j)+O(e^{-cj}\log\log(j+e))\).
+Here the binomial fluctuation has mean absolute size \(O(\sqrt j)\). Taylor expansion then gives
+\[
+ Lg(j)=\frac{p+\log p}{x}
+       -\frac{(\log p)^2}{2x^2}+o(x^{-2}).
+\]
+This is negative outside a finite set \(A\) at \(p_c\).
+Stop at the first entrance into \(A\) or state at least \(L_0\). Upward jumps are at most one; the stopped states lie in a finite set. The exit is almost surely finite, since from each state in that interval a prescribed finite-time route into \(A\) has positive probability, uniformly over the finite set. Stopped Dynkin's formula and bounded convergence show the probability of reaching level \(L_0\) first is at most \(g(j)/g(L_0)\). Letting \(L_0\to\infty\) proves almost-sure hitting of \(A\), and repeating by the strong Markov property gives infinitely many visits; irreducibility gives recurrence of each state on the class (\(\mathbb Z_{\ge0}\) for \(r<1\), \(\mathbb Z_{>0}\) for \(r=1\)). In the latter case state zero is only an entrance state.
+After each visit to \(A\subseteq\{0,\ldots,K\}\), the next event is a reset with probability at least \((1+r+pK)^{-1}\). Repeat after the next event and a new hit of \(A\), giving infinitely many pre-reset visits by the uniform conditional probability bound. The skeleton is irreducible on the same class, hence recurrent. The half-normal limits proved above force escape of both distributions from every fixed finite set. If an invariant probability existed, integrating those transition limits over its initial law by dominated convergence would give zero stationary mass to every finite set, impossible. Both are null recurrent.
+
+The skeleton null recurrence also follows from Irons--Jordan \cite[Theorem 4]{IJ}, building on Bauernschubert \cite{Bauer}. Conditional on an exponential waiting time \(E\), each initial particle has offspring \(\Ber(p)\) times an independent Yule family of mean \(e^{pE}\). Its conditional mean is \(\mu=pe^{pE}\); hence \(\E\log\mu=0\) at \(p_c\), \(\log\mu\) has all finite moments, extinction has positive probability and the conditional second factorial moment divided by \(\mu^2\) is at most \(2/p\). Immigration consists of the reset immigrant's descendants and independent birth-immigration, and has finite first moment since \(p<1\); for \(r<1\) its law permits zero and positive values. For \(r=1\) shift the state by one: add the descendant count of one distinguished old particle to the mandatory reset immigrant's descendants minus one, and the birth-immigration. This is a nonnegative conditional immigration variable independent of all other old particles' descendants; zero and positive values are possible, and the same moments hold. Thus the hypotheses of that prior general recurrence result apply. The self-contained argument here is an alternative proof, not a priority claim.
+
+\section*{Scope and provenance}
+The distinct contribution is the uniform graph's critical-window empirical log-degree limit. General critical branching in random environments has extensive prior literature, including Afanasyev's random-environment normalized finite-dimensional limits \cite{Af} and earlier recurrence results; birth/immigration and binomial catastrophe models are classical \cite{KPR}. The graph Euler recursion and backward martingale come from \cite{Dey}. This work establishes the stated rescaled law, not an almost-sure empirical limit, a locally finite critical graph limit or a time-varying parameter within one graph. Two independent internal checks passed the complete argument; priority is provisional. No external peer review or Lean check is asserted. This manuscript was developed with substantial AI assistance.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{Dey} P. S. Dey, N. Maitra, J. M. Manthripragada and G. Terlov, \emph{Uniform duplication-divergence random graphs I: Degrees and Local Limits}, arXiv:2611.00123v1, 2026.
+\bibitem{Dey2} Same authors, \emph{Uniform duplication-divergence random graphs II: Fluctuation results for Subgraph counts}, arXiv:2612.16968v1, 2026.
+\bibitem{IJ} S. Irons and J. Jordan, \emph{Critical branching processes in random environment with immigration and an application to randomised reproducing graphs}, arXiv:2607.02019v1, July 2026.
+\bibitem{Bauer} E. Bauernschubert, \emph{Recurrence and transience of critical branching processes in random environment with immigration and an application to excited random walks}, Advances in Applied Probability 46 (2014), 687--703. DOI: 10.1239/aap/1409319555.
+\bibitem{Af} V. I. Afanasyev, \emph{A critical branching process with immigration in random environment}, arXiv:2003.06590v1, 2020.
+\bibitem{KPR} S. Kapodistria, T. Phung-Duc and J. Resing, \emph{Linear birth/immigration-death process with binomial catastrophes}, Probability in the Engineering and Informational Sciences 30 (2016), 79--111. DOI: 10.1017/S0269964815000297.
+\end{thebibliography}
+\end{document}
+
