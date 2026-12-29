@@ -1,0 +1,222 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathcal R}
+\newcommand{\M}{\mathcal M}
+\newcommand{\HL}{\mathrm{HL}}
+\title{An exact single-letter formula for the exponential cost\\of Steiner and proper two-hop distance labeling}
+\author{Blake Stone\\\small Independent research, with substantial OpenAI AI assistance}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every finite metric space, we identify the exponential growth rate of the minimum exact asymmetric Steiner two-hop labeling cost on its Cartesian powers with additive distance. The rate is the maximum over all induced $\ell_p$ norms of a finite mask-constrained kernel optimization. We establish matching bounds, up to polynomial factors, by extending Wang's spectral crossed-fiber factorization to induced $\ell_p$ norms and deriving an entropy dual, then using a conditional-type covering construction and a minimax argument. The weighted-cost invariants are multiplicative for arbitrary finite metric factors. The same variational recipe gives the proper-hub rate, and proves equality of the two exponential rates for powers of full-vertex finite weighted trees and their additive products. No assertion is made that the spectral parameter always maximizes the formula or that evaluation is computationally efficient.
+\end{abstract}
+
+\section{Model and statement}
+Let $X=(V,d_X)$ be a finite metric, $q=|V|\ge2$. A Steiner hub is a quadruple $(A,B,\alpha,\beta)$ with two nonempty subsets of $V$, and real potentials satisfying
+\[
+ \alpha(x)+\beta(y)\ge d_X(x,y)\quad(x\in A,\ y\in B).
+\]
+It covers the ordered equality pairs, called its tight set. The ordinary cost is $|A|+|B|$; denote the minimum total cost of covering all ordered distinct pairs by $\HL^*(X)$. This is the exact asymmetric model of Wang~\cite[Def.\ 2.1]{wang}, based on Cohen et al.~\cite{cohen}. A mask means a nonempty subset of $V^2$ contained in a feasible hub's tight set. Equivalently it is cyclically monotone by Wang~\cite[Prop.\ 2.5]{wang}: for all finite lists $(x_i,y_i)$ from the mask,
+\[
+ \sum_i d_X(x_i,y_i)\ge \sum_i d_X(x_i,y_{i+1}),
+\]
+with cyclic indices. Write $\M_X$ for this finite dictionary of masks. Every singleton belongs to it, as does a full row or column.
+
+For $t\in[0,1]$ let $p=1/t$ with $p=\infty$ at $t=0$. For an entrywise nonnegative, not necessarily symmetric matrix $K$ on $V^2$, define
+\[
+ C_t(K)=\max_{M\in\M_X}\|K\circ1_M\|_{p\to p},
+ \qquad L_t(X)=\max\left\{\sum_{x,y}K_{xy}:K\ge0,\ C_t(K)\le1\right\}.
+\]
+Here the induced norm maps the column $\ell_p$ space to the row $\ell_p$ space. The additive Cartesian product is written $X\oplus Y$, and $X^{\oplus m}$ denotes its $m$-fold power.
+
+\begin{theorem}
+For every finite metric $X$ with at least two points,
+\[
+ R(X):=\lim_{m\to\infty}\HL^*(X^{\oplus m})^{1/m}
+       =\max_{0\le t\le1}L_t(X).
+\]
+In fact, for constants $c_X,C_X>0$ and sufficiently large $m$,
+\[
+ c_X R(X)^m\le\HL^*(X^{\oplus m})\le(m+1)^{C_X}R(X)^m.
+\]
+For the weighted cost $|A|^{1-t}|B|^t$, denote the corresponding minimum by $\HL_t^*$. Then
+\[
+ \lim_{m\to\infty}\HL_t^*(X^{\oplus m})^{1/m}=L_t(X),
+ \qquad L_t(X\oplus Y)=L_t(X)L_t(Y).
+\]
+The same limits hold when diagonal pairs are required as well. In particular the ordinary rate for powers of $X\oplus Y$ is $\max_t L_t(X)L_t(Y)$, with the same $t$ in both factors.
+\end{theorem}
+
+At $t=1/2$, symmetry of the mask dictionary under transposition and convexity permit replacing $K$ by $(K+K^\top)/2$. Thus $L_{1/2}$ is exactly Wang's spectral invariant $\Lambda$. Wang's Section 5.3 identifies selected $\Lambda$-exact bases, including stars and their products. Its Corollary 5.6 leaves a gap for powers of the three-point line. The theorem gives an exact finite-dimensional variational formula for every base, without asserting that $t=1/2$ is always optimal. At $t=0,1$ we show $L_t=q$. The proof uses standard entropy, convex duality and multinomial estimates; its product lower-bound mechanism is the induced-norm extension of Wang~\cite[Thm.\ 3.4]{wang}, and its upper-bound orbit argument is the usual fractional averaging/greedy covering mechanism (cf.~\cite{wang,rectifier}).
+
+\section{Packing and the product lower bound}
+The optimization is compact: singleton masks imply $0\le K_{xy}\le1$. The induced norm is continuous jointly in $t,K$ because the vector norms are jointly continuous in finite dimension, and their ratios can be maximized on a fixed Euclidean sphere. Thus the maximum over $t$ is attained.
+
+For any feasible kernel with zero diagonal, and a hub with tight set $T$, H\"older's inequality gives
+\[
+ \sum_{(x,y)\in T}K_{xy}
+ \le\|1_A\|_{p'}\|K\circ1_T\|_{p\to p}\|1_B\|_p
+ \le |A|^{1-t}|B|^t\le |A|+|B|,
+\]
+where $1/p'=1-t$. Summing over hubs gives a lower bound by the total kernel weight.
+
+\begin{lemma}
+For all $t\in[0,1]$ and nonnegative $K_X,K_Y$,
+\[
+ C_t(K_X\otimes K_Y)\le C_t(K_X)C_t(K_Y),
+\]
+where the left side is on $X\oplus Y$.
+\end{lemma}
+\begin{proof}
+We spell out Wang's crossed-fiber construction so that it also applies to the endpoint norms. Let a product hub have row $(x,u)$ and column $(y,v)$, with potentials $\alpha(x,u)$ and $\beta(y,v)$. For fixed $u$ let $A_u$ be the available values of $x$, and for fixed $y$ let $B_y$ be the available values of $v$. For nonempty crossed fibers $(u,y)$ put
+\[
+ F_{uy}(x)=\alpha(x,u)-d_X(x,y),\quad
+ G_{uy}(v)=d_Y(u,v)-\beta(y,v),\quad
+ a_{uy}=\min_{A_u}F_{uy},\quad b_{uy}=\max_{B_y}G_{uy}.
+\]
+Feasibility implies $F\ge a\ge b\ge G$. Tightness is equivalent to $F=a$, $a=b$, $G=b$. For fixed $u$, the first equality describes the tight set of a feasible hub on $X$ with potentials $\alpha(x,u),-a_{uy}$; for fixed $y$, the last describes a feasible hub on $Y$ with potentials $b_{uy},\beta(y,v)$.
+
+Let $R$ be the direct sum over $u$ of $K_X$ restricted to those first masks, indexed from intermediate $(u,y)$ to row $(x,u)$. Let $S$ be the direct sum over $y$ of $K_Y$ restricted to last masks, indexed from column $(y,v)$ to intermediate $(u,y)$. Let $D$ be diagonal with entries $1_{a_{uy}=b_{uy}}$, using zero for unavailable fibers. Up to coordinate permutations,
+\[
+ (K_X\otimes K_Y)\circ1_T=RDS.
+\]
+An induced $\ell_p$ norm of a direct sum is the maximum of the block norms, coordinate permutations preserve norms, and $\|D\|\le1$. The result follows for arbitrary product hubs, not merely those with product supports. Any subset of a tight set has no larger masked norm, since entrywise domination of nonnegative matrices implies norm domination.
+\end{proof}
+
+Tensor a maximizing kernel for $L_t$ across $m$ copies and erase the diagonal of the entire tensor. Its feasibility is preserved and its sum is $L_t^m-(\operatorname{tr}K)^m$. A maximizing kernel can be chosen with trace strictly smaller than its sum: the off-diagonal doubly stochastic matrix $(J-I)/(q-1)$ has all induced norms at most one by Jensen (and the row-sum bound at infinity), hence $L_t\ge q$. A wholly diagonal optimizer has sum at most $q$, in which case replace it by this off-diagonal optimizer. This proves the lower limits and the stated constant-factor lower bound at a maximizing $t$. The full-row mask at $p=\infty$ bounds each row sum by one, and full-column masks do the same at $p=1$; consequently $L_0=L_1=q$.
+
+\section{Entropy dual}
+All entropies are natural-log finite-alphabet entropies with $0\log0=0$. For a pair distribution $P$ put
+\[
+ g_t(P)=H(P)-(1-t)H(P_X)-tH(P_Y)
+       =(1-t)H(Y|X)+tH(X|Y).
+\]
+It is continuous and concave in $P$, and affine in $t$. For positive $K$, the Gibbs variational formula implies
+\begin{equation}
+ \log\|K\circ1_M\|_{p\to p}
+ =\max_{P:\operatorname{supp}P\subset M}
+     \left\{\sum P_{xy}\log K_{xy}+g_t(P)\right\}.       \label{gibbs}
+\end{equation}
+Indeed, write the norm as the maximum of $\sum_{M}K_{xy}u_xv_y$ over nonnegative $u,v$ in the respective $\ell_{p'},\ell_p$ unit balls. For fixed $u,v$ apply the log-sum variational identity, then interchange the suprema. The maximum of $\sum P_X(x)\log u_x$ is $-(1-t)H(P_X)$, by the relative entropy inequality applied to $u_x^{p'}$ when $p'<\infty$, or by $u_x=1$ when $p'=\infty$. The column term is analogous. Zero coordinates are handled by restricting to positive support or taking limits.
+
+For a distribution $Q$ on $V^2$, let $\mathcal D(Q)$ be the compact convex set of distributions $W$ on triples $(U,X,Y)$ where $U$ indexes a mask, $(X,Y)\in U$, and the pair marginal equals $Q$. It is nonempty by singleton masks. Set
+\[
+ F_t(Q)=\max_{W\in\mathcal D(Q)}
+  \{H(X,Y|U)-(1-t)H(X|U)-tH(Y|U)\}.
+\]
+The objective is the weighted sum of two conditional entropies. It is continuous, concave in $W$ and affine in $t$. Hence $F_t$ is concave by mixing optimizers and upper semicontinuous by compactness. Extend it by $-\infty$ outside the probability simplex.
+
+For $z$ a real matrix, let $G_t(z)=\log C_t(e^z)$, exponential entrywise. Equation~\eqref{gibbs} gives
+\[
+ G_t(z)=\max_Q\{\langle Q,z\rangle+F_t(Q)\};
+\]
+averaging over masks cannot exceed the maximum for individual masks, and conversely one mask is an allowed mixture. Closed convex biconjugacy for $-F_t$ gives $\sup_z(\langle Q,z\rangle-G_t(z))=-F_t(Q)$, including boundary distributions. Using positive kernels by approximation and homogeneity,
+\begin{align}
+ \log L_t
+ &=\sup_z\{\log\textstyle\sum_{x,y}e^{z_{xy}}-G_t(z)\}\notag\\
+ &=\sup_Q\{H(Q)+\sup_z(\langle Q,z\rangle-G_t(z))\}\notag\\
+ &=\sup_Q\{H(Q)-F_t(Q)\}.                         \label{dual}
+\end{align}
+This interchanges two suprema; no dual optimizer $z$ is presumed.
+
+\section{Type covering upper bound}
+There are at most $(m+1)^{q^2}$ empirical pair types $Q$ of ordered pairs of words in $V^m$. The type class $\mathcal O_Q$ is a single simultaneous coordinate-permutation orbit, of cardinality at most $e^{mH(Q)}$. We construct a family covering each class separately, including diagonal pairs.
+
+Fix any $W\in\mathcal D(Q)$. Round $mW(u,x,y)$ to integer counts within each pair $(x,y)$: take floors and add one on as many positive fractional remainders as needed to attain the prescribed integer $mQ_{xy}$. This preserves support and the exact pair marginal, with total variation in $\ell_1$ at most $|\M_X|q^2/m$. Write the rounded distribution $W_m$. All entropy differences are $O_X(\log(m+1)/m)$ uniformly, since the modulus of $s\log s$ on $[0,1]$ is of this order for differences $O_X(1/m)$. Conditional entropies are differences of joint and marginal entropies.
+
+Assign exactly $mW_m(U=u)$ coordinates to each mask $u$. In that group take the row words and column words of the prescribed marginal conditional types. Taking their products gives row and column sets $A,B$. Select a feasible factor hub containing each mask and sum its potentials across coordinates, restricted to these supports. This is feasible, and all pairs with the prescribed joint conditional types are tight. They belong to $\mathcal O_Q$. Put $a=H(X|U)$, $b=H(Y|U)$, $h=H(X,Y|U)$ for $W_m$. The standard multinomial type bound
+\[
+ (n+1)^{-s} e^{nH(P)}\le |T_P|\le e^{nH(P)}
+\]
+for a type on $s$ symbols follows, for example, from the fact that the multinomial probability of its own type is maximal under independent sampling with probabilities $P$ (or the factorial Stirling bounds). Applying this in each nonempty group gives $|A|\le e^{ma}$, $|B|\le e^{mb}$ and at least
+\[
+ E=(\text{number of specified tight pairs})\ge
+ (m+1)^{-|\M_X|q^2}e^{mh}.
+\]
+In particular $E$ is a positive integer.
+
+Under a uniform coordinate permutation a fixed pair of type $Q$ lies in the permuted hub's specified tight set with probability $E/|\mathcal O_Q|$. With
+\[
+ \left\lceil\frac{|\mathcal O_Q|}{E}\bigl(\log|\mathcal O_Q|+1\bigr)\right\rceil
+\]
+independent random permutations, the union bound shows a positive probability of covering the entire class. Thus there exists such a family, of size at most $(2m\log q+2)|\mathcal O_Q|/E$. Its weighted cost is at most a polynomial in $m+1$ (depending only on $X$) times
+\[
+ \exp(m[H(Q)-h+(1-t)a+tb]).
+\]
+The ordinary cost instead has exponent $H(Q)-h+\max(a,b)$, with an additional factor at most two. Entropy rounding introduces only another polynomial factor. Summing over all types preserves these polynomial overheads.
+
+For weighted cost, choose the original $W$ maximizing $F_t(Q)$. By~\eqref{dual}, the exponential rate from each type is at most $L_t$. For ordinary cost use the minimax identity
+\begin{align*}
+ &\max_{W\in\mathcal D(Q)}[H(X,Y|U)-\max\{H(X|U),H(Y|U)\}]\\
+ &\quad=\max_W\min_{t\in[0,1]}
+       \{(1-t)H(Y|X,U)+tH(X|Y,U)\}\\
+ &\quad=\min_{t\in[0,1]} F_t(Q).
+\end{align*}
+Sion's minimax theorem~\cite{sion} applies on compact convex sets, by concavity in $W$, affinity in $t$, and continuity. The exponent for this type is therefore at most
+\[
+ H(Q)-\min_t F_t(Q)=\max_t (H(Q)-F_t(Q))\le\log R(X).
+\]
+The type upper bounds and packing lower bounds prove the rate and polynomial-factor claims, under either diagonal convention.
+
+\section{Multiplicativity at fixed parameter}
+The product packing lemma already gives $L_t(X\oplus Y)\ge L_t(X)L_t(Y)$. Conversely take the diagonal-inclusive weighted constructions on $X^{\oplus m}$ and $Y^{\oplus m}$. Products of their hubs remain feasible by summing potentials; every pair is covered, including pairs diagonal in just one factor. Their total weighted cost is exactly the product of costs, since the support sizes multiply. Reordering coordinates identifies the underlying metric with $(X\oplus Y)^{\oplus m}$. Taking $m$th roots and applying the now established limits on all three bases gives the opposite inequality. This proves the theorem. The ordinary rate is the maximum of the product of weighted invariants at a common parameter, not a product of independently maximized invariants.
+
+\section{Proper hubs and the tree case}
+For a point $v\in V$ define its full proper mask
+\[
+ P_v=\{(x,y):d_X(x,v)+d_X(v,y)=d_X(x,y)\}.
+\]
+A proper hub uses the distances to a point of the metric space, on any two nonempty supports. Write $\HL_P$ and $\HL_{P,t}$ for the ordinary and weighted cost minima using only such hubs. Define the proper norm constraint and invariant by
+\[
+ C_t^P(K)=\max_{v\in V}\|K\circ1_{P_v}\|_{p\to p},
+ \qquad L_t^P(X)=\max\{\textstyle\sum K_{xy}:K\ge0,\ C_t^P(K)\le1\}.
+\]
+\begin{theorem}
+For every finite metric with at least two points,
+\[
+ \lim_{m\to\infty}\HL_P(X^{\oplus m})^{1/m}=\max_tL_t^P(X),\qquad
+ \lim_{m\to\infty}\HL_{P,t}(X^{\oplus m})^{1/m}=L_t^P(X).
+\]
+Both statements admit the same polynomial-factor upper and constant-factor eventual lower bounds as in the Steiner case, and either diagonal convention. Moreover $L_t^P(X\oplus Y)=L_t^P(X)L_t^P(Y)$.
+\end{theorem}
+\begin{proof}
+The Gibbs, convex dual and entropy/type covering arguments used only a finite dictionary of feasible masks covering every pair, along with chosen associated hubs. Replace the dictionary by the proper masks indexed by $v$. Each pair lies in a proper mask (for example $P_x$ for $(x,y)$), and consequently $\mathcal D(Q)$ is still nonempty for every $Q$. The upper construction now selects a proper point at every coordinate; the sum of the factor distances is exactly the distance to the point tuple in the product. Consequently all constructed hubs are proper, and the same minimax and entropy bounds apply verbatim.
+
+For the lower bound, every proper point of the product is a point tuple. Its full tight mask factors as the tensor product of the coordinate masks, since the coordinate triangle slacks are nonnegative and sum to zero if and only if all vanish. Restricting either support cannot increase the norm. Induced $\ell_p$ norms multiply on tensor products, by applying factor matrices to the coordinate fibers for the upper bound and testing on tensor products of maximizing vectors for the lower bound. This also holds at $p=1,\infty$. Thus feasible kernel tensors give precisely the required weighted H\"older packing bound for all proper hubs, even when their supports are not products.
+
+Singleton mask constraints continue to hold by norm domination, since each cell belongs to a proper mask. The same off-diagonal doubly stochastic kernel and diagonal erasure argument therefore yield the eventual lower bounds. Finally product proper kernels give one direction of multiplicativity, and multiplying diagonal-inclusive weighted proper labelings gives the other as before.
+\end{proof}
+The ratio of the two exponential rates is
+\[\frac{\max_t L_t^P(X)}{\max_t L_t(X)}.\]
+We do not assert finite-cost equality in general.
+
+\begin{corollary}
+If $X$ is the full vertex set of a finite positively weighted tree, then $L_t^P(X)=L_t(X)$ for every $t$. The arbitrary-Steiner and proper exponential rates therefore coincide on powers of every finite additive product of such metrics.
+\end{corollary}
+\begin{proof}
+Let $M$ be a cyclically monotone mask. For any two pairs $(a,b),(c,d)$ of $M$, their unique tree paths must intersect. Otherwise the connecting path of positive length $\ell$ between these disjoint paths gives
+\[
+ d_X(a,d)+d_X(c,b)=d_X(a,b)+d_X(c,d)+2\ell,
+\]
+contradicting cyclic monotonicity with two pairs. The classical subtree Helly property now gives a common vertex $v$ of all paths. For completeness, root the tree, and choose a path whose nearest-to-root vertex $v$ is deepest among all such vertices. Every other path meets the chosen path at some $w$; their two nearest-to-root vertices are ancestors of $w$. The depth choice implies the other path contains $v$. Thus $M\subset P_v$. Nonnegative norm monotonicity implies equality of the two norm constraints. The product assertion follows from both multiplicativity results at fixed $t$.
+\end{proof}
+Wang's Lemma 5.1 proves the line-mask case and Proposition 5.4 replaces product Steiner hubs by proper hubs on grids. The tree argument generalizes that line lemma using the classical Helly property; the asymptotic conclusion here follows from the exact rate formula, not a claim that every high-dimensional cyclic mask is contained in a proper mask.
+
+The same argument gives equality of arbitrary Steiner and tight-span-hub exponential rates on powers of any finite terminal subset of a positively weighted geometric tree, with its induced metric. Subdivide at terminal points. The common path point $v$ need not be a terminal. The symmetric potential $f(x)=d_X(x,v)$ (using tree distance) is feasible and tight on the chosen mask. If the tight-span convention requires a coordinatewise minimal nonnegative feasible symmetric potential, minimize the sum of coordinates over feasible potentials bounded coordinatewise by $f$. This compact set is nonempty. Its minimizer is minimal, and no equality on the mask is lost: both coordinates decrease and their sum cannot drop below the distance. This is the standard minimal-potential description of the tight span. Choose one such witness for each of the finitely many masks. The type construction sums these symmetric potentials across coordinates; it may again decrease to a minimal symmetric potential on the entire product without losing any covered pair. Its upper cost is the arbitrary-Steiner upper cost proved above, and its lower bound follows by inclusion of models. No analogous proper-hub claim is made for terminal subsets, and no general tight-span formula outside this tree case is asserted.
+
+\section{Scope}
+The source's spectral estimates and exact special cases, crossed-fiber tensor argument, and diagonal-completion ideas are prior results. The extension here is the exact general all-parameter rate for Steiner and proper hubs, established by the entropy representation and balanced type construction, with the full-vertex tree equality and terminal-tree tight-span consequence. Classical finite rectangle/rectifier covering methods (in particular~\cite{rectifier}), entropy duality and minimax are credited ingredients. The formula is finite dimensional for each fixed alphabet, but the mask collection may be enormous; no efficient algorithm, evaluation of the ternary-line constant, or identity of the maximizing parameter is claimed. The singleton diagonal-excluding metric has zero labeling cost and is excluded from the theorem.
+
+\begin{thebibliography}{9}
+\bibitem{wang} S. Wang, \emph{The Value of Steiner Hubs in Two-Hop Distance Labeling}, arXiv:2611.01106v1, 31 October 2026.
+\bibitem{cohen} E. Cohen, E. Halperin, H. Kaplan and U. Zwick, \emph{Reachability and distance queries via 2-hop labels}, Proc. SODA (2002).
+\bibitem{rectifier} D. Chistikov, S. Iv\'an, A. Lubiw and J. Shallit, \emph{Fractional coverings, greedy coverings, and rectifier networks}, STACS (2017).
+\bibitem{sion} M. Sion, \emph{On general minimax theorems}, Pacific J. Math. 8 (1958), 171--176.
+\end{thebibliography}
+\end{document}
