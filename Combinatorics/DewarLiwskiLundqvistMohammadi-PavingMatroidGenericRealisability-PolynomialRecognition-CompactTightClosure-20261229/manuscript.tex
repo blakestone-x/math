@@ -1,0 +1,143 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\Card}[1]{\lvert #1\rvert}
+\title{Polynomial recognition of generically realisable paving matroids}
+\author{Blake Stone (with substantial AI assistance)}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Dewar, Liwski, Lundqvist and Mohammadi asked whether generic realisability of paving matroids can be decided in polynomial time. We give an affirmative answer for the standard presentation by nontrivial hyperplanes, with time polynomial in the ground-set size and rank, on the promise that the list is valid. The key reduction identifies generic realisability with the classical sharpness property of a bipartite incidence graph. We also give a direct integer maximum-flow algorithm, including for an explicit list of circuits, via a compact description of flats in a sparsity matroid. The NP-completeness result cited in the question concerns selecting a maximum sharp subgraph, not recognising a specified sharp graph.
+\end{abstract}
+\section{Introduction}
+Let $M$ be a rank-$d$ paving matroid on $[n]$. Its truncation is the uniform matroid $U_{d-1,n}$. Generic realisability means that every generic realisation of this truncation has a one-row lifting that realises $M$ (Definition 1.2 of \cite{dllm}). In Section 1.1.3, p.~3, of \cite{dllm}, the authors ask about polynomial-time recognition of this stronger property. Their Theorem E identifies it with a flat condition in the $(1,d-1)$-sparsity matroid, by means of their generic Oxley--Wang derived matroid.
+
+We use the list $\mathcal H$ of rank-$(d-1)$ hyperplanes of cardinality at least $d$. Hyperplanes of smaller cardinality contain no $d$-circuit and need not be listed. Thus the list determines the matroid. We assume the input promises a valid complete list; a list count or streaming access allows early rejection. We do not require polynomial time in $n,d$ for an arbitrary oracle or for reading an exponentially long explicit list of circuits, but give a polynomial-time algorithm in the latter list's actual input length.
+
+Our main statement is the following.
+\begin{theorem}\label{main}
+Suppose $2\le d\le n$. For $H\in\mathcal H$ put $w(H)=|H|-d+1$. Then $M$ is generically realisable if and only if every subfamily $\mathcal J\subseteq\mathcal H$ with $|\mathcal J|\ge2$ satisfies
+\[
+ \sum_{H\in\mathcal J}w(H)\le \Card{\bigcup_{H\in\mathcal J}H}-d.
+ \tag{1}
+\]
+In particular, recognition is deterministic polynomial time in $n,d$ for the promised hyperplane-list presentation described above. Equivalently, the hyperplane--vertex incidence graph is $(d-1)$-sharp in the sense of Berg and Jord\'{a}n \cite{bj}.
+\end{theorem}
+For rank one every paving matroid is generically realisable: lift its unique rank-zero truncation by assigning a nonzero entry to each nonloop and zero to each loop. We give the rank-$d\ge2$ proof below.
+
+\section{Uniform circuit vectors and the flat criterion}
+For completeness, we give the indexing-corrected version of the source's Hall/transversal proof. Theorem 6.5 of \cite{dllm} prints $a$-subsets for the derived matroid of rank-$a$ uniform; the circuit size must be $a+1$. This has also been noted in the Pith analysis \cite{pith}. The counting identification itself is prior to this work (see Whiteley's picture theorem in \cite{dllm}, Theorems 2.9--2.10).
+Let $X$ be a generic $(d-1)\times n$ matrix. For each $d$-subset $e$ let $c_e$ span the unique kernel line with support exactly $e$. Write
+\[
+ V(E)=\bigcup_{e\in E}e,\qquad F(E)=|V(E)|-|E|
+\]
+for any family $E$ of distinct $d$-subsets. Let $S$ denote the matroid of the $c_e$.
+\begin{lemma}\label{sparse}
+A family $E$ is independent in $S$ if and only if $F(T)\ge d-1$ for every nonempty $T\subseteq E$.
+\end{lemma}
+\begin{proof}
+Necessity follows from $\dim\ker X[V(T)]=|V(T)|-(d-1)$.
+For sufficiency let $r=n-d+1$ and enumerate $E=e_1,\dots,e_k$. The bound gives $k\le r$. Form an $r\times n$ matrix $Z$ of separate indeterminates on positions $e_i$ in row $i\le k$, all remaining rows having full support. All other entries are zero. For any $r$ columns $J$, a collection of specified rows indexed by $I$ has at least
+\[
+ \Card{J\cap\bigcup_{i\in I}e_i}\ge
+ \Card{\bigcup_{i\in I}e_i}-(d-1)\ge |I|
+\]
+available columns. A collection containing a full-support row has all $r$ columns available. Hall's theorem gives a matching meeting the rows, so the corresponding minor has a nonzero monomial that cannot cancel with another term (all variables are distinct). All $r$-minors are therefore nonzero polynomials. Choose a complex specialization simultaneously avoiding their zeros and the zeros of prescribed entries.
+Take the rows of $X$ to be a basis of the annihilator of the row space of $Z$. Every $(d-1)$-column submatrix of $X$ is nonsingular: otherwise a nonzero kernel vector supported on those columns would be a row combination of $Z$ vanishing on the complementary $r$ columns. Thus $X$ realises the uniform matroid, and its circuit vectors for $E$ are the first $k$ rows of $Z$ up to nonzero scale, hence independent. Since the circuit vectors can be expressed by signed cofactors (integer polynomials), their independence holds on a nonempty Zariski-open subset and at every generic $X$. The uniform realisation space is nonempty Zariski open in affine space and irreducible. This proves the claim simultaneously for all finitely many families.
+\end{proof}
+
+\begin{lemma}[Source flat criterion]\label{flat}
+Let $C$ be the family of $d$-circuits of $M$. Then $M$ is generically realisable if and only if $C$ is a flat of $S$.
+\end{lemma}
+\begin{proof}
+Append a row $z$ to a generic $X$. A $d$-set $e$ remains dependent exactly when $z\cdot c_e=0$. A lift realises $M$ exactly when these equalities hold precisely for $e\in C$, since all smaller sets are independent and the $d$-element bases specify $M$. In the annihilator of $\operatorname{span}\{c_e:e\in C\}$, every circuit vector outside the span cuts out a proper hyperplane. Finitely many proper hyperplanes cannot cover a complex vector space. Therefore such a $z$ exists exactly when no $c_e$ for $e\notin C$ belongs to the span. At least one $d$-set is a basis of $M$, ensuring rank $d$ in the lift.
+\end{proof}
+
+\section{Compact closure of an independent family}
+\begin{lemma}\label{closure}
+Let $B$ be independent in $S$. A nonempty subset $T\subseteq B$ is called tight when $F(T)=d-1$. The maximal tight subsets $T_i$ partition $B$. Put $V_i=V(T_i)$. Distinct $V_i$ meet in at most $d-2$ vertices, and
+\[
+ \cl_S(B)=\bigsqcup_i\binom{V_i}{d}.
+ \tag{2}
+\]
+The empty family has empty closure.
+\end{lemma}
+\begin{proof}
+Single edges are tight. The function $F$ is submodular: coverage cardinality is submodular and the edge count modular. If two tight edge families intersect, their intersection and union are nonempty independent subfamilies; each has $F\ge d-1$. Submodularity forces their union and intersection to be tight. Maximal tight families hence partition $B$. For distinct maximal families, disjointness as edge sets gives
+\[
+ F(T_i\cup T_j)=2(d-1)-|V_i\cap V_j|.
+\]
+Independence gives overlap at most $d-1$; equality would make the union tight, so overlap is at most $d-2$.
+
+For $e\notin B$, the family $B\cup\{e\}$ is dependent exactly when some nonempty $T\subseteq B$ violates the count upon adding $e$ (a singleton never violates). But
+\[
+ F(T\cup\{e\})=F(T)+|e\setminus V(T)|-1.
+\]
+Since $F(T)$ is an integer at least $d-1$, violation occurs exactly when $T$ is tight and $e\subseteq V(T)$. Such a $T$ lies in a maximal tight family. This proves (2), including each edge of $B$ by singleton tightness. The union is disjoint by the overlap bound. The assertion for $B=\varnothing$ follows since every vector $c_e$ is nonzero.
+\end{proof}
+\begin{corollary}\label{hyp}
+If $C$ is the family of $d$-circuits of a paving matroid and a flat of $S$, the $V_i$ in (2), for any basis of $C$, are precisely its listed hyperplanes $\mathcal H$. In particular
+\[
+ \rank_S(C)=\sum_{H\in\mathcal H}(|H|-d+1).
+ \tag{3}
+\]
+\end{corollary}
+\begin{proof}
+Two distinct rank-$(d-1)$ hyperplanes intersect in at most $d-2$ vertices, since closure of any shared $(d-1)$-set equals both. Each $d$-circuit belongs to a unique such hyperplane, and conversely every $d$-subset of a hyperplane is a circuit. Thus $C=\bigsqcup_{H\in\mathcal H}\binom{H}{d}$.
+Fix $H$, choose a core of $d-1$ points, and let $E_H$ be the $d$-subsets formed from that core and one other point of $H$. Two such edges intersect in $d-1$ points, so all belong to a single $V_i$ block of (2), including the singleton-family case. Their union is $H$. Conversely, every $d$-subset of a $V_i$ belongs to $C$; thus $V_i$ has rank $d-1$ in $M$ and lies in a single hyperplane. Since $H\subseteq V_i$, maximality of $H$ gives $V_i=H$. Every $V_i$ arises this way: it lies in a hyperplane $H'$, and the block assigned to $H'$ contains $H'$; the two blocks share a $d$-set so must coincide. Finally tightness gives $|T_i|=|V_i|-d+1$ and the $T_i$ partition the basis.
+\end{proof}
+
+\section{The weighted criterion}
+\begin{proof}[Proof of the equivalences in Theorem~\ref{main}]
+For each $H\in\mathcal H$ use the star family $E_H$ of the preceding proof; set $E_0=\bigcup_H E_H$. Each nonempty subfamily of $E_H$ is tight because $k$ edges have union size $d-1+k$. Hence $E_H$ is independent by Lemma~\ref{sparse}, and its closure is precisely $\binom{H}{d}$ by Lemma~\ref{closure}. Consequently $E_0$ spans $C$, with pairwise disjoint star edge families.
+
+Suppose $M$ is generically realisable. Then $C$ is a flat, and (3) shows $|E_0|=\rank_S(C)$, because the stars have $w(H)$ edges each. Therefore $E_0$ is a basis of $C$. Its maximal tight components are exactly the stars $E_H$: each star is tight, hence lies in a component whose vertex union by Corollary~\ref{hyp} is a listed hyperplane containing $H$, therefore equal to $H$. Tightness also gives the same cardinality as the star. In particular no tight subset of $E_0$ meets two distinct stars. For $|\mathcal J|\ge2$, the union of its star families is independent and not tight. Its $F$ is therefore at least $d$, proving (1).
+
+Conversely, assume (1). For a nonempty $T\subseteq E_0$, let $\mathcal J$ be the hyperplanes whose stars meet $T$. If there is only one, $F(T)=d-1$. Otherwise expand $T$ to the full stars of $\mathcal J$. Each added edge already has its core present, so adds at most one new vertex, and $F$ cannot increase. Thus
+\[
+ F(T)\ge F\left(\bigcup_{H\in\mathcal J}E_H\right)
+ =\Card{\bigcup\mathcal J}-\sum_{H\in\mathcal J}w(H)\ge d.
+\]
+Therefore $E_0$ is independent, and its maximal tight components are the individual stars. Equation (2) yields $\cl_S(E_0)=C$, so $C$ is a flat. Lemma~\ref{flat} proves generic realisability. This includes empty or one-hyperplane inputs, where (1) is vacuous.
+
+For the incidence graph, Berg--Jord\'{a}n define $d_0$-sharpness by requiring
+\[
+ |I'|\le d_0|A(I')|+|B(I')|-(d_0+1)
+\]
+for every set of incidence edges $I'$ involving at least two vertices in side $A$; $B(I')$ counts vertices on the opposite side. Put $d_0=d-1$, $A=\mathcal H$, $B=[n]$. For the complete incidences of a subfamily $\mathcal J$, the inequality becomes (1). For any partial incidence set, adding all missing incidences at its already active hyperplanes increases the left-hand edge count by one at each addition and the right-hand vertex count by at most one. Thus the complete set is hardest to satisfy, proving equivalence.
+\end{proof}
+
+\section{Algorithms and scope}
+Berg--Jord\'{a}n already gave polynomial-time sharpness recognition in their Lemma 6 (p.~87) \cite{bj}. Their Theorem 5 proves NP-completeness of selecting a sharp edge set of prescribed minimum cardinality, not of testing whether a specified entire graph is sharp. The hardness statement motivating the question on p.~3 of \cite{dllm} therefore does not obstruct our reduction. This uses their recognition result, not a new sharpness algorithm.
+
+For clarity, a self-contained flow implementation is also available. For nonempty forced subfamily $\mathcal I\subseteq\mathcal H$, let $W=\sum_Hw(H)$ and $L=1+n+W$. Make a network with source $s$, sink $t$, hyperplane nodes $H$, and vertex nodes $v$. Use edges $s\to H$ of capacity $w(H)$, $H\to v$ for every incidence of capacity $L$, and $v\to t$ of capacity one. Add capacity $L$ to $s\to H$ for each forced hyperplane. The cut with all nodes on the source side except $t$ has cost $n<L$. Thus any minimum cut respects forced hyperplanes and all their incidences. Given the selected hyperplane family $\mathcal J$, putting unnecessary vertex nodes on the sink side reduces the cut cost. Its minimum value is precisely
+\[
+ W+\min_{\mathcal I\subseteq\mathcal J\subseteq\mathcal H}
+ \left(\Card{\bigcup\mathcal J}-\sum_{H\in\mathcal J}w(H)\right).
+\]
+Test each pair of distinct hyperplanes by a forced-pair minimum cut; require all minima, after subtracting $W$, to be at least $d$. No pairs means automatic acceptance.
+
+If there are more than $r=n-d+1$ listed hyperplanes, reject: (3) and $w(H)\ge1$ show why this is necessary. On a valid complete list with count, or streamed with end marker, this either rejects immediately or after at most $r+1$ entries. Otherwise the incidence graph has at most $n+r$ vertices and at most $nr$ incidences, and uses $O(n^2)$ forced-pair calls with polynomial-sized integer capacities. An ordinary polynomial maximum-flow algorithm, such as Edmonds--Karp, suffices. This completes the stated polynomial-time bound in $n,d$.
+
+For an explicit list of $d$-circuits there is an alternative algorithm without reconstructing the hyperplanes. For a list $E$ of $m$ distinct $d$-sets use the same cut network, all weights one and $L=n+m+1$. Its minimum value equals $m+\min F(T)$ for families $T$ containing the forced subset. Build a greedy basis $B\subseteq C$ by adding $e$ iff the minimum $F$ over subsets of $B\cup\{e\}$ containing $e$ is at least $d-1$. Earlier $B$ is independent and only subsets containing $e$ need testing. This calls one flow per candidate edge. Each pair of edges in $B$ has minimum forced $F=d-1$ iff a tight set contains them both, equivalently they share a maximal tight component of Lemma~\ref{closure}. These components can be recovered via at most $\binom{r}{2}$ calls. Compute
+\[
+ |\cl_S(B)|=\sum_i\binom{|V_i|}{d}
+\]
+without enumerating the closure. All binomial numbers have $O(n)$ bits, since the disjoint closure is a subset of the $d$-subsets of $[n]$. Since $C\subseteq\cl_S(B)$, flatness is exactly equality with $|C|$. This is polynomial in actual explicit input length.
+
+The same routine covers compressed hyperplane lists by using $E_0$ in place of the expanded $C$; the star family spans $C$, and $|C|=\sum_H\binom{|H|}{d}$. The weighted criterion is simpler in this presentation. The accompanying Python checker compares exact integer cuts, greedy independence, and compact closures against exhaustive subset counting on 1,680 arbitrary small uniform families and 1,120 compressed hyperplane cases, also checking the weighted cut criterion against both exhaustive subfamily counts and flatness. These tests corroborate the proofs but are not needed for general validity.
+
+\paragraph{Scope and attribution.} We use the source's flat characterization and its Hall proof mechanism (with the circuit-size index corrected, already noticed in \cite{pith}), Whiteley's scene-analysis count criteria, classical maximum-flow methods, and Berg--Jord\'{a}n's sharpness recognition. The contribution is the compact closure and reduction of the arbitrary-paving generic-realisability question to a weighted hyperplane-incidence criterion. No new general maximum sharp-subgraph algorithm, arbitrary matroid recognition, or first polynomial sparse-paving recognition claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{dllm} S. Dewar, E. Liwski, S. Lundqvist, and F. Mohammadi, \emph{Matroid liftability and Oxley--Wang derived matroids, with connections to scene analysis}, arXiv:2610.01854v1, 2026. \url{https://arxiv.org/abs/2610.01854}.
+\bibitem{bj} A. R. Berg and T. Jord\'{a}n, Algorithms for graph rigidity and scene analysis, in \emph{Algorithms--ESA 2003}, LNCS 2832, Springer, pp. 78--89, 2003. DOI: \href{https://doi.org/10.1007/978-3-540-39658-1_10}{10.1007/978-3-540-39658-1\_10}.
+\bibitem{pith} Pith, review of arXiv:2610.01854, accessed December 29, 2026. \url{https://pith.science/paper/2610.01854}.
+\end{thebibliography}
+\end{document}
