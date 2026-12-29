@@ -1,0 +1,115 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{remark}{Remark}
+\newcommand{\gap}{\operatorname{gap}}
+\newcommand{\R}{\mathbb R}
+\title{Exact tensor-product spectral gap of rotationally invariant Gibbsian polar slice sampling}
+\author{Blake Stone\\\small Independent research, with substantial OpenAI AI assistance}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the radial single-interval regime of Gibbsian polar slice sampling (GPSS), the actual transition kernel factors into the ideal radial slice kernel and a great-circle angular walk. Combining this factorization with Grupel's previously computed spherical Radon spectrum gives the exact gap identity
+$\gap(H)=\min\{\gap(I),d/[2(d-1)]\}$, where $I$ is ideal polar slice sampling in dimension $d\ge2$. The bounds on ideal polar slice sampling established by Rudolf and Sch\"ar consequently imply an optimal dimension-independent gap of $1/2$ for the convex radial-potential class, and a gap of at least $(m-1)/(2m)$ in their heavy-tailed class. These improve the recent GPSS bounds by a factor of eight. No new spherical harmonic spectrum is claimed.
+\end{abstract}
+
+\section{Setting and main result}
+Rudolf and Sch\"ar \cite{rsnew} recently proved dimension-independent spectral gap bounds for the actual Gibbsian polar slice sampler, a method introduced in \cite{gp}. Their Theorems 1.1 and 1.2 give $1/16$ and $(m-1)/(16m)$, respectively; their Section 5 notes that the constants may not be sharp. We use their exact on-slice product formula (3.3) and the previously established angular spectrum to obtain a sharper conclusion.
+
+Let $p(x)=p_0(|x|)$ be a rotationally invariant probability density on $\R^d$, $d\ge2$, and put $g(r)=r^{d-1}p_0(r)$. We assume $g$ is measurable, integrable and positive for $r>0$, and its strict superlevel sets
+\[
+ J(t)=\{r>0:g(r)>t\}
+\]
+are finite open intervals for levels between zero and its essential supremum. It is enough that this holds almost everywhere in the slice-height distribution and that the on-slice uniformity of \cite[Eq.~(3.3)]{rsnew} applies. In particular, the two classes in \cite[Theorems~1.1--1.2]{rsnew} satisfy the single-interval hypothesis by their Lemma~3.2. Let $H$ be GPSS as in \cite[Algorithms~1--3]{rsnew}, with arbitrary stepping-out width $w>0$, and let $I$ be ideal polar slice sampling for this target.
+
+For an invariant Markov operator $K$, write $\gap(K)=1-\|K|_{L^2_0}\|$ for its absolute $L^2$ spectral gap, with $L^2_0$ the mean-zero space.
+\begin{theorem}
+In the preceding regime,
+\begin{equation}
+ \gap(H)=\min\left\{\gap(I),\frac{d}{2(d-1)}\right\}.
+ \label{main}
+\end{equation}
+In particular, under the hypotheses of \cite[Theorem~1.1]{rsnew}, $\gap(H)\ge1/2$. The constant $1/2$ is optimal uniformly over dimensions and targets in that class. Under the hypotheses of their Theorem~1.2, $\gap(H)\ge(m-1)/(2m)$. No optimality claim is made for this heavy-tail bound.
+\end{theorem}
+
+\section{Exact factorization}
+Write $\sigma$ for normalized sphere measure and $\pi(dr)\propto g(r)\,dr$ for the radial marginal. The target in polar coordinates is $\pi\otimes\sigma$; the origin is a null set. Define $P$ to be the scalar slice kernel with invariant law $\pi$: given $r$, sample $T$ uniformly in $(0,g(r))$, then sample $r'$ uniformly in $J(T)$.
+
+The polar reference density is exactly $g(r)$ (a constant factor would cancel from the slice construction). The on-slice formula \cite[Eq.~(3.3)]{rsnew} applies because each ray slice is a single interval, so the stepping-out and shrinkage procedure samples it uniformly, and the complete angular sphere is in the slice. The angular update at direction $\theta$ is the following great-circle kernel $Q$: sample $\tau$ uniformly on the unit sphere perpendicular to $\theta$ and $\omega$ uniformly in $[0,2\pi)$, and set
+\[
+ \theta'=\cos(\omega)\theta+\sin(\omega)\tau.
+\]
+The radial and angular draws are independent on a slice, and the distribution of the angular draw is independent of the slice height. Integrating over $T$ therefore gives, exactly,
+\begin{equation}
+ H=P\otimes Q,\qquad I=P\otimes\Pi,
+ \label{factor}
+\end{equation}
+where $\Pi$ is the projection onto angular constants. The second identity follows since the ideal polar sampler draws uniformly from the product of the radial interval with the sphere in polar reference measure.
+
+The joint law of $(r,T)$ is normalized Lebesgue measure on $0<T<g(r)$. Its two conditional draws are precisely the slice operation. Consequently $P=A^*A$, where $A$ is conditional expectation of a function of $r$ given $T$. In particular $P$ is self-adjoint and positive semidefinite. The same properties hold for $Q$ by the incidence representation below. Both are contractions.
+
+The polar Hilbert space decomposes orthogonally into constants, $L^2_0(\pi)\otimes1$, $1\otimes L^2_0(\sigma)$ and $L^2_0(\pi)\otimes L^2_0(\sigma)$. These subspaces are invariant under the two kernels. If $a=\|P|_{L^2_0(\pi)}\|$ and $b=\|Q|_{L^2_0(\sigma)}\|$, the respective norms of $H$ on the last three subspaces are $a,b,ab$. The tensor-product norm formula follows from successive applications of the factor operators for the upper bound and elementary tensors approaching the factor norms for the lower bound. Since $a,b\in[0,1]$, this proves
+\begin{equation}
+ \gap(H)=\min\{\gap(P),\gap(Q)\},\qquad
+ \gap(I)=\gap(P).
+ \label{mingap}
+\end{equation}
+This is an exact identity, not an estimate by the product of two gaps.
+
+\section{The known angular spectrum}
+The angular computation in this section is historical prior. Grupel \cite[Section~3.3, Propositions~3.14--3.15]{grupel} gives precisely the eigenvalues of the spherical two-plane Radon normal operator and the monotone ordering needed here. We identify that operator with the GPSS angular update and reproduce the calculation for completeness.
+
+Let $R_2$ average a function on the sphere over the great circle of a two-dimensional linear subspace $L$, with $L$ distributed by invariant probability on the Grassmannian. The joint incidence law of a uniform plane and then a uniform point on its circle has spherical marginal $\sigma$. Conditional on a point $\theta$, the plane is uniformly distributed among planes containing $\theta$, equivalently $\operatorname{span}(\theta,\tau)$ with $\tau$ uniform perpendicular to $\theta$. Thus $Q=R_2^*R_2$. In dimension two the plane is always the whole ambient space, so $Q=\Pi$ and $\gap(Q)=1$.
+
+For $d\ge3$, write $\alpha=(d-2)/2$. Rotation invariance and the spherical harmonic decomposition give a scalar eigenvalue $\lambda_\ell$ on every harmonic subspace of degree $\ell$. Evaluating the normalized zonal harmonic $C_\ell^\alpha(\theta\cdot e_1)/C_\ell^\alpha(1)$ at $\theta=e_1$ gives
+\[
+ \lambda_\ell=\frac{1}{2\pi C_\ell^\alpha(1)}
+ \int_0^{2\pi} C_\ell^\alpha(\cos\omega)\,d\omega .
+\]
+The Gegenbauer generating function factors as
+\[
+ \sum_{\ell\ge0} C_\ell^\alpha(\cos\omega)z^\ell
+ =(1-ze^{i\omega})^{-\alpha}(1-ze^{-i\omega})^{-\alpha}.
+\]
+For $|z|\le c<1$ the binomial expansions converge uniformly and absolutely. Integrating termwise leaves only equal indices. With $(\alpha)_j$ the rising factorial and $C_\ell^\alpha(1)=(2\alpha)_\ell/\ell!$, one obtains
+\[
+ \lambda_{2j+1}=0,\qquad
+ \lambda_{2j}=\left(\frac{(\alpha)_j}{j!}\right)^2
+                  \frac{(2j)!}{(2\alpha)_{2j}} .
+\]
+These are Grupel's eigenvalues. They decrease strictly in even degree since
+\[
+ \frac{\lambda_{2j+2}}{\lambda_{2j}}
+ =\frac{(\alpha+j)(2j+1)}{(j+1)(2\alpha+2j+1)}<1;
+\]
+the denominator minus the numerator is $\alpha+2j+1>0$. All eigenvalues are nonnegative. The largest nonconstant one is
+\[
+ \lambda_2=\frac{\alpha}{2\alpha+1}
+          =\frac{d-2}{2(d-1)},
+\]
+attained, for example, by $\theta_1^2-\theta_2^2$. Completeness of the spherical harmonics therefore gives
+\[
+ \gap(Q)=\frac{d}{2(d-1)}
+\]
+in all $d\ge2$. Substitution in \eqref{mingap} proves \eqref{main}.
+
+\section{Consequences and sharpness}
+For the convex twice differentiable radial potential in \cite[Theorem~1.1]{rsnew}, the ideal sampler has $\gap(I)\ge1/2$ by their Theorem~3.7, which credits \cite[Theorem~3.13]{rsold}. Hence $\gap(H)\ge1/2$. To see optimality of a dimension-uniform constant, take standard Gaussian targets for each $d$. The nonzero mean-zero function $(r,\theta)\mapsto\theta_1^2-\theta_2^2$ is an actual eigenfunction of $H$ with eigenvalue $(d-2)/(2(d-1))$ when $d\ge3$. Therefore $\gap(H)\le d/[2(d-1)]\to1/2$ as $d\to\infty$. Together these prove sharpness without needing the exact radial gap at fixed dimension.
+
+In the heavy-tailed class $p(x)\propto\psi(|x|)^{-(d+m)}$, $m>2$, with $\psi$ positive, strictly increasing, twice differentiable and convex, \cite[Theorem~3.8]{rsnew} proves $\gap(I)\ge(m-1)/(2m)$. This quantity is strictly less than $1/2$, so \eqref{main} proves the stated improvement. It does not determine the optimal heavy-tail constant.
+
+\begin{remark}
+The contribution is the use of exact radial-angular factorization to identify the actual GPSS gap and obtain the sharp uniform constant for the convex radial class. The on-slice product formula, ideal radial estimates and angular spectrum are all credited prior. The source-linked numerical repository \cite{code} lists code, data and plots; its open-issue display was checked, but the complete issue-history and discussion indexes were not accessible in the literature check. No assertion of absolute chronological priority is intended. No modification of the sampler, nonradial claim, computational cost estimate or empirical validation is asserted.
+\end{remark}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{rsnew} D. Rudolf and P. Sch\"ar, \emph{Dimension-independent spectral gap of Gibbsian polar slice sampling}, arXiv:2612.33243v1 (2026), \url{https://arxiv.org/abs/2612.33243}.
+\bibitem{rsold} D. Rudolf and P. Sch\"ar, \emph{Dimension-independent spectral gap of polar slice sampling}, Stat. Comput. (2024), DOI \href{https://doi.org/10.1007/s11222-023-10335-y}{10.1007/s11222-023-10335-y}.
+\bibitem{gp} P. Sch\"ar, M. Habeck and D. Rudolf, \emph{Gibbsian polar slice sampling} (2023).
+\bibitem{grupel} U. Grupel, \emph{Topics in the Geometry of the High-Dimensional Sphere, Discrete Cube, and Convex Sets}, PhD thesis, Weizmann Institute of Science (2018), Section 3.3.
+\bibitem{code} Source-linked GPSS numerical experiments, \url{https://github.com/Philip-Schaer/GPSS_dim-indep_experiments}.
+\end{thebibliography}
+\end{document}
