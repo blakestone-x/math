@@ -495,6 +495,10 @@
 **[Complete arbitrary-branching homogeneous phase classification for all-sibling-pair Ising](Mathematical-Physics/Mukhamedov-Pah-Ising-All-Branching-Homogeneous-Phase-No-Reentrance-20261229/README.md)** · Symmetric zero-field/zero-ternary all k: exact global fixed points and prime reciprocal period-two cycles, attraction and critical cubic sign, no intermediate-temperature reentrance. Arbitrary field and ternary sharp bound ≤3 positive fixed roots counted with multiplicity. Source Remarks 5.8/5.12 and §6.1 completed within homogeneous scope; no classification of all DLR states or full asymmetric fold diagram. Dual cold audits of both results, source critical/normal forms credited; priority provisional.
 
 
+**[Four points always suffice for three colors in max-norm Ramsey theory](Geometry/Natalchenko-Sagdeev-FourPoint-MaxNorm-ThreeColors-20261229/README.md)** · Affirmative answer to Natalchenko–Sagdeev's 2024 larger-configuration question for every metric space with at least four points. Reflection-polychromatic line coloring, explicit cyclic seam and exact C++ enumeration of 1,650,177 normalized cases, zero unresolved; [four-page manuscript](Geometry/Natalchenko-Sagdeev-FourPoint-MaxNorm-ThreeColors-20261229/manuscript.pdf), dual hard audits and fresh independent replay. Published translation-only prior credited; no Lean or two-color classification claim. Priority provisional.
+
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 ## December 28 — Monotone-circuit equivalence, heterogeneous random geometry and temporal trees

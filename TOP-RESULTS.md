@@ -1,6 +1,10 @@
 # One hundred and seventy-six research programs worth reading first
 
 
+**[Four points always suffice for three colors in max-norm Ramsey theory](Geometry/Natalchenko-Sagdeev-FourPoint-MaxNorm-ThreeColors-20261229/README.md)** · Affirmative answer to Natalchenko–Sagdeev's 2024 larger-configuration question for every metric space with at least four points. Reflection-polychromatic line coloring, explicit cyclic seam and exact C++ enumeration of 1,650,177 normalized cases, zero unresolved; [four-page manuscript](Geometry/Natalchenko-Sagdeev-FourPoint-MaxNorm-ThreeColors-20261229/manuscript.pdf), dual hard audits and fresh independent replay. Published translation-only prior credited; no Lean or two-color classification claim. Priority provisional.
+
+
+
 **[Homogeneous Ising phase diagram at every branching order](Mathematical-Physics/Mukhamedov-Pah-Ising-All-Branching-Homogeneous-Phase-No-Reentrance-20261229/README.md)** · Exact symmetric global fixed/reciprocal-cycle table, attraction, cubic sign and thermal absence of reentrance; all field/ternary ≤3 positive roots. [Five-page manuscript](Mathematical-Physics/Mukhamedov-Pah-Ising-All-Branching-Homogeneous-Phase-No-Reentrance-20261229/manuscript.pdf), two independent hard cold audits of both statements, source local and low-order results credited. No full DLR classification.
 
 
