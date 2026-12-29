@@ -115,6 +115,9 @@
 
 **[Clearance-constrained matching: higher-dimensional approximation classification](Geometry/Hasic-Alihodzic-Hasanspahic-ClearanceMatching-AllHigherDimensionalClasses-20261229/README.md)** · APX-hard in every fixed d≥3 for all five unbounded-length classes in source Table 1, including complete and balanced complete bipartite graphs; no PTAS unless P=NP and no QPTAS unless NP⊆QP. Exact constant-size angular blockers and maximum-cardinality accounting, plus disjoint axis-parallel arbitrary-graph subclass. Two cold audits; classical line representation credited.
 
+
+**[Brownian heat engine: exact global temperature optimization and dissipation](Mathematical-Physics/Taye-BrownianHeatEngine-ExactGlobalCurrent-AndDissipation-20261229/README.md)** · Full bounded-measurable drift/current-sign classification via a scalar periodic adjoint. In Taye's unconstrained triangular model, unique hot-uphill/cold-downhill positive-current and power optimizer, quantitative L¹ stability, and exact reverse-profile full two-sign configurational dissipation optimum at fixed positive sub-stall load. Two cold audits per result; classical HJB and numerical predecessor credited. Mathematical idealization, not hardware.
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
