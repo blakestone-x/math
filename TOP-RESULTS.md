@@ -2,6 +2,11 @@
 
 
 
+
+## New flagship complexity result, 29 December
+
+**[Pinwheel Covering PSPACE-completeness](Graph-Algorithms/Fotakis-Et-Al-Pinwheel-Covering-PSPACE-Complete-20261229/README.md)**: exact full perpetual explicit-binary minimum-spacing covering problem, even arbitrarily close above density one. Named source question answered by reduction from saturated Daily Scheduling; two independent hard cold audits. Not unary/finite-k/compact input claim; external review and priority provisional.
+
 ## Current priority-ranked additions, 28 December (23:37 UTC)
 
 1. [Classical compact-group spectral gaps on compatible splits](Mathematical-Physics/Alon-Puder-Compatible-Split-Classical-Groups-Exact-TwoParticle-Gap-20261228/README.md): exact low-dimensional Markov chain for weighted O(n), U(n), Sp(n) Haar block dynamics on tree split systems; restricted source conjecture, all crossing supports remain open.

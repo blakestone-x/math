@@ -77,6 +77,9 @@
 
 **[Balanced triangle-free partition explicit large-p extremum](Graph-Theory/Li-Li-Wang-Wang-Balanced-Triangle-Free-Explicit-Large-P-Quota-20261229/README.md)** · Sharp exact bipartite quota structure p≥3, explicit leading coefficient and optimal shore size in source's sufficiently-large-p triangle-free graph regime, exact integer crossing. Source structural extremizers prior; all-p graph problem open. Two cold audits.
 
+
+**[Pinwheel Covering is PSPACE-complete ](Graph-Algorithms/Fotakis-Et-Al-Pinwheel-Covering-PSPACE-Complete-20261229/README.md)** · Full perpetual explicit-binary covering complexity, including near-unit density 1<ρ<1+ε, resolves Fotakis et al. §1.3 and Kanellopoulos's stated open transfer. New reverse rank and endpoint mass averaging argument, source Daily compiler and density-one prior credited. Two skeptical cold audits.
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
