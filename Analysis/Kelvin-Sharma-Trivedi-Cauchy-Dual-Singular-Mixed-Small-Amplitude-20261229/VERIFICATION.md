@@ -1,0 +1,5 @@
+# Verification
+
+Two independent nonauthor mathematical reviewers (near-term and cold verification) passed all three scopes separately: singular/mixed rigidity, weak closedness and smooth Poisson failures, and the small-amplitude all-integrable-measure ray classification. They checked the compact boundary evaluation, genuine subnormal restriction on the defect quotient, unitary compact domination, Wold block vanishing, irreducibility lift, and F. and M. Riesz/Szegő consequence. A second independently derived rank-one identity proof of the Wold and antipodal steps is included. For changing measures the Taylor-functional norm convergence and representing-measure compactness were reconstructed. For small amplitude the variational fixed-coefficient form limit works without assuming the Szegő density is bounded.
+
+All proofs are analytical; no numerical tests are claimed. The final eight-page manuscript was compiled twice and every page visually inspected. The known finite-support theorem and earlier counterexamples are cited; no externally certified priority. No proof assistant or external peer review.

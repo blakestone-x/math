@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tw}{\operatorname{tw}}
+\newcommand{\td}{\operatorname{td}}
+\newcommand{\utw}{\operatorname{utw}}
+\newcommand{\M}{\mathcal M}
+\title{Sharp underlying treewidth for disconnected excluded minors}
+\author{Kelvin Mathematical Research}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Deng, Liu and Wu recently established the sharp maximum $2h-3$ of underlying treewidth for connected excluded minors of treedepth $h\ge2$. For disconnected exclusions their results leave an upper bound of $2h-1$ and supply a lower example of $2h-2$. We close the remaining gap: the maximum is exactly $2h-2$, with a linear binding function. More generally, exclusion of a disjoint union of connected minors has underlying treewidth at most one more than the largest underlying treewidth of its component exclusions. The proof uses a colored subtree packing-covering argument in one tree decomposition, followed by a single quotient apex. A matching lower mechanism gives exact equality for every repeated nontrivial connected minor and, more generally, a lower bound from pairwise intersections of component-exclusion classes.
+\end{abstract}
+
+\section{Definitions and prior scope}
+All graphs are finite, simple and undirected. For a graph $X$, let $\M(X)$ denote the class of graphs excluding $X$ as a minor. For any class $\mathcal C$, its underlying treewidth $\utw(\mathcal C)$ is the least nonnegative integer $u$ for which a function $f:\mathbb N_0\to\mathbb N$ exists such that every nonempty $G\in\mathcal C$ is a subgraph of $H\boxtimes K_{f(\tw(G))}$ for some graph $H$ of treewidth at most $u$. We call $f$ a binding function. We allow $u=0$, and a class with no nonempty members has underlying treewidth zero. The product containment is not an induced-subgraph condition.
+
+Equivalently, there is a partition of $V(G)$ indexed by vertices of $H$, with each part of size at most $f(\tw(G))$, such that the endpoints of each edge are in the same part or in parts with adjacent indices in $H$. Empty host parts may simply be ignored. This equivalence follows by identifying each clique fiber of the strong product with its host index and is used in \cite{DLW}.
+
+Deng--Liu--Wu \cite[Theorem 1.2]{DLW} prove that every connected excluded graph $Y$ with $n_Y$ vertices and treedepth $h_Y\ge2$ admits underlying treewidth at most $2h_Y-3$, with binding $c_Y(w+1)$ where
+\[
+ c_Y=2^{(h_Y-1)^2+1}(n_Y-h_Y+6).
+\]
+They prove that $2h-3$ is sharp over connected excluded graphs of treedepth $h\ge2$. In the introduction they give the bound $2h-1$ for arbitrary excluded graphs by adjoining a universal vertex to the forbidden graph, as well as the disconnected lower example $2C_{h,3}$ of underlying treewidth at least $2h-2$. Here $C_{h,3}$ is the closure of the complete ternary rooted tree of vertex-height $h$, as in \cite{DLW}. Their result already answers the earlier polynomial-dependence question with a linear binding; our result does not claim this as new.
+
+\section{A colored subtree argument}
+\begin{lemma}
+Let $T$ be a finite tree and let $\mathcal F_1,\ldots,\mathcal F_s$ be families of nonempty connected node sets of $T$. If each family contains $s$ pairwise disjoint members, then there exist pairwise disjoint $S_i\in\mathcal F_i$ for all $i=1,\ldots,s$. Consequently, if no such rainbow packing exists, some family can be hit by at most $s-1$ nodes of $T$.
+\end{lemma}
+\begin{proof}
+Root $T$. A connected node set has a unique node nearest the root, its top, which is an ancestor of every node in the set. In the remaining families choose a subtree $S$ with deepest top $v$, delete its color and remove all intersecting subtrees in the other colors. Any intersecting subtree $S'$ has its top no deeper than $v$. At an intersection node the two tops are comparable ancestors, so the path from the top of $S'$ to that node includes $v$. Thus every removed subtree contains $v$. In a disjoint collection of any other color at most one member is removed.
+
+Starting with $s$ disjoint members of each color, after $j$ steps each remaining color retains at least $s-j$ pairwise disjoint members. We can therefore make $s$ selections, disjoint by construction.
+
+If no rainbow packing exists, the contrapositive implies that some family has packing number at most $s-1$. Apply the same deepest-top greedy procedure to this family alone. The selected subtrees are pairwise disjoint and the chosen top at each step hits every removed member. Hence the chosen tops hit the whole family and there are at most $s-1$ of them. If the family is empty, take no nodes. This elementary rooted-tree proof also works with repeated families.
+\end{proof}
+
+\section{Component reduction}
+\begin{theorem}\label{thm:reduce}
+Let $X$ be nonempty with connected components $X_1,\ldots,X_s$. Suppose $\M(X_i)$ has underlying treewidth bound $u_i$ with binding $f_i$ for every $i$. For a singleton component one may take $u_i=0$ and $f_i=1$, since its exclusion leaves no nonempty graph. Put $u=\max_i u_i$. Then $\M(X)$ admits underlying treewidth bound $u+1$ with binding
+\[
+ F(w)=\max\left\{1,(s-1)(w+1),\max_{\substack{1\le i\le s\\0\le z\le w}}f_i(z)\right\}.
+\]
+If $s=1$, the component bound itself suffices. In particular, if $f_i(z)\le c_i(z+1)$, a linear binding for this conclusion is $\max(1,s-1,\max_i c_i)(w+1)$.
+
+Taking optimal component bounds, when finite, gives
+\[
+ \max_i\utw(\M(X_i))\le\utw(\M(X))
+ \le1+\max_i\utw(\M(X_i)).
+\]
+\end{theorem}
+\begin{proof}
+Fix nonempty $G\in\M(X)$ and an optimal tree decomposition $(T,B_t)_{t\in V(T)}$ of width $w=\tw(G)$. For each $i$ form the family $\mathcal F_i$ of all bag supports of unions of branch sets of $X_i$-minor models in $G$. The union of branch sets of such a model is connected, since $X_i$ is connected and the branch sets and model edges witness its connections. The bags meeting this union form a nonempty connected node set: each vertex support is connected and adjacent vertices have intersecting supports. This remains true for a singleton component.
+
+A rainbow packing of disjoint bag supports supplies pairwise vertex-disjoint minor models, since any common vertex would have an occurrence bag in both supports. Their union would witness an $X$ minor (edges between models can be discarded). Thus there is no rainbow packing.
+
+By the lemma there is some $i$ and a set of at most $s-1$ tree nodes hitting every bag support of an $X_i$ model. Let $A$ be the union of these bags. Then
+\[
+ |A|\le (s-1)(w+1),\qquad G-A\in\M(X_i).
+\]
+If $G-A$ is nonempty, its treewidth is at most $w$. Apply the component partition bound, obtaining a host of treewidth at most $u_i$ and part sizes bounded by $\max_{z\le w}f_i(z)$. If $A\ne\varnothing$, designate $A$ as one new part and add a universal vertex to the host. Adding that index to every decomposition bag raises the host treewidth by at most one and permits all actual edges to the new part. If $A=\varnothing$, no new part is needed. If $G-A$ is empty, take the one-part partition with host $K_1$. All part sizes are bounded by the displayed $F(w)$, including when the component bindings are not monotone.
+
+If $s=1$, the hitting set is empty, or one can simply use the component result directly. For the lower bound, every $X_i$-minor-free graph is $X$-minor-free by restriction of minor models. Hence $\M(X_i)\subseteq\M(X)$, proving the claim.
+\end{proof}
+
+\begin{corollary}\label{cor:height}
+For $h\ge2$, the maximum of $\utw(\M(X))$ over disconnected graphs $X$ of treedepth $h$ is exactly $2h-2$, attained by $2C_{h,3}$. The upper bound holds for every $X$ of that treedepth with a linear binding; for connected $X$ the sharper source bound $2h-3$ applies. At $h=1$ the maximum is zero.
+\end{corollary}
+\begin{proof}
+The treedepth of $X$ is the largest component treedepth. For each nonsingleton component apply the connected theorem of \cite{DLW}, and for singleton components use the vacuous bound above. Then $u\le2h-3$ in Theorem~\ref{thm:reduce}, giving $2h-2$ with the asserted linear binding.
+
+The source already supplies the sharp disconnected lower example. In \cite[Lemmas 6.2--6.3]{DLW}, $T_{h,n}$ excludes $C_{h,3}$ and $G_1(h,n)$ is obtained by adjoining a universal vertex to $n$ disjoint copies of $T_{h,n}$. Every connected $C_{h,3}$ model in $G_1(h,n)$ must use that vertex. There cannot be two disjoint such models, so $G_1(h,n)$ excludes $2C_{h,3}$. It has treewidth $2h-2$, and for any partition of width $c$ with $n>2c$, its host contains a clique of order $2h-1$. For any proposed binding $f$, choose $n>2f(2h-2)$ to obtain the lower bound against that binding. This argument is precisely the lower bound already given in the source, which includes $h=2$.
+
+If $h=1$, $X=sK_1$ is edgeless. A graph excludes this minor exactly when it has fewer than $s$ vertices, because edges can be deleted. Host $K_1$ and constant binding $\max(1,s-1)$ suffice, and the value is zero even for the vacuous case $s=1$.
+\end{proof}
+
+\section{Exact increment for repeated components}
+The following lower argument abstracts the apex-over-many-copies construction used for the special sharp example in \cite{DLW}.
+
+\begin{lemma}\label{lem:cone}
+For every nonempty graph $G$,
+\[
+ \tw(K_1\vee G)=\tw(G)+1,
+\]
+where $\vee$ denotes the join. In particular, if $z$ is a vertex of $H$ and $J$ is a nonempty induced subgraph of $H[N_H(z)]$, then $\tw(J)\le\tw(H)-1$.
+\end{lemma}
+\begin{proof}
+The upper bound follows by adding the new vertex $z$ to every bag of a tree decomposition of $G$. For the reverse, restrict any decomposition of the joined graph to the connected subtree of bags containing $z$. Every vertex of $G$ has a bag there by its edge to $z$. Every edge $xy$ of $G$ has both endpoints in a bag containing $z$, by the Helly property for the three pairwise-intersecting vertex supports of the clique $\{x,y,z\}$. Intersections of the vertex supports with the restricted tree remain connected. Deleting $z$ from all these bags produces a decomposition of $G$ with maximum bag size smaller by one. This gives equality. The neighborhood conclusion follows by applying equality to the induced cone on $V(J)\cup\{z\}$ and using monotonicity under taking subgraphs.
+\end{proof}
+
+\begin{theorem}\label{thm:pair}
+Let $X_1,\ldots,X_s$ be the components of $X$. Suppose for distinct indices $i,j$ the class
+\[
+ \mathcal C=\M(X_i)\cap\M(X_j)
+\]
+contains a nonempty graph and has finite underlying treewidth $v$. Then
+\[
+ \utw(\M(X))\ge v+1.
+\]
+\end{theorem}
+\begin{proof}
+Suppose instead that $\M(X)$ has a bound of at most $v$ with binding $f$. First assume $v\ge1$. Define the shifted binding $g(w)=f(w+1)$. By minimality of $v$ for $\mathcal C$, some nonempty $G\in\mathcal C$, with $w=\tw(G)$, has no host of treewidth at most $v-1$ at this binding.
+
+Let $Z$ be the graph formed from $N>g(w)$ disjoint copies of $G$, joined to a single new vertex $a$. The disjoint union has treewidth $w$, so $\tw(Z)=w+1$ by Lemma~\ref{lem:cone}. Since $X_i,X_j$ are connected and $G$ excludes both, every minor model of either in $Z$ must contain $a$: otherwise its connected branch-set union lies within one copy of $G$. Thus two vertex-disjoint models of these respective types cannot occur and $Z\in\M(X)$.
+
+By assumption $Z$ has an $H$-partition of width at most $f(w+1)=g(w)$ with $\tw(H)\le v$. Let $z$ be the host index of the part containing $a$. That part meets fewer than $N$ of the copies of $G$. Choose a completely disjoint copy. Every index occupied by vertices of the chosen copy is adjacent to $z$, because every such vertex is adjacent to $a$ and none is in its part. Let $J$ be the nonempty induced host subgraph on these indices. Restricting to the chosen copy gives a $J$-partition of $G$ at width $g(w)$. Lemma~\ref{lem:cone} gives $\tw(J)\le v-1$, contradicting the choice of $G$.
+
+If $v=0$, the nonempty minor-closed class $\mathcal C$ contains $K_1$. We can therefore use the same construction with arbitrarily many copies of $K_1$, obtaining stars of unbounded order and treewidth one, all excluding $X$. A connected graph partitioned into a host of treewidth zero must lie entirely in a single part, as that host has no edges. This contradicts the fixed bound $f(1)$.
+\end{proof}
+
+\begin{corollary}
+Let $Y$ be a connected graph on at least two vertices, and $s\ge2$. Then
+\[
+ \boxed{\utw(\M(sY))=\utw(\M(Y))+1.}
+\]
+Moreover if two different components of $X$ each contain $Y$ as a minor, then $\utw(\M(X))\ge\utw(\M(Y))+1$. In particular if a nonsingleton component attaining the largest component underlying treewidth occurs twice, equality holds at the upper endpoint in Theorem~\ref{thm:reduce}.
+\end{corollary}
+\begin{proof}
+The connected source theorem ensures finiteness for $Y$; $\M(Y)$ contains $K_1$ since $Y$ has at least two vertices. Apply Theorem~\ref{thm:pair} to the two copies, together with Theorem~\ref{thm:reduce} for the repeated-component upper bound. If two components contain $Y$ as a minor, their simultaneous exclusion class contains $\M(Y)$, so its underlying treewidth is at least $\utw(\M(Y))$ and finite by the connected bound. Theorem~\ref{thm:pair} again gives the claimed lower. The maximal-component conclusion holds when the repeated component is nonsingleton. For $Y=K_1$ the increment statement is false: all $\M(sK_1)$ have underlying treewidth zero, as already shown.
+\end{proof}
+
+\section{Scope and verification}
+The upper component reduction uses the elementary rooted-tree packing and covering mechanism, together with the source's connected-minor theorem. The lower increment abstracts the specific prior apex construction from \cite{DLW}. We do not claim novelty of these standard ingredients. The resulting sharp disconnected maximum and exact repeated-component increment are distinct conclusions, and apply against arbitrary binding functions. The upper bound is explicitly linear when the component bindings are linear. These conclusions do not determine the underlying treewidth for every individual disconnected excluded graph.
+
+The proofs have been reconstructed in independent internal analytic reviews. No computational enumeration, algorithmic running-time claim, Lean formalization, or external peer review is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{DLW} Z. Deng, Z. Liu and C. Wu, Sharp linear bound on underlying treewidth for graphs excluding a minor,
+\href{https://arxiv.org/abs/2612.42730v1}{arXiv:2612.42730v1}, 26 December 2026.
+\end{thebibliography}
+\end{document}
+
