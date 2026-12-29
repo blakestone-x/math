@@ -1,0 +1,22 @@
+import Full
+#print axioms GoldenMahlerFormal.congruences
+#print axioms GoldenMahlerFormal.ratios_exact
+#print axioms GoldenMahlerFormal.joint_exact
+#print axioms GoldenMahlerFormal.unitB_iff
+#print axioms GoldenMahlerFormal.norm_mul
+#print axioms GoldenMahlerFormal.unit_mul
+#print axioms GoldenMahlerFormal.unit_inv
+#print axioms GoldenMahlerFormal.unit_div
+#print axioms GoldenMahlerFormal.unit_pow
+#print axioms GoldenMahlerFormal.mul_inv_sound
+#print axioms GoldenMahlerFormal.joint_init
+#print axioms GoldenMahlerFormal.joint_good_closed
+#print axioms GoldenMahlerFormal.joint_root_stable
+#print axioms GoldenMahlerFormal.recurrence_joint_units
+#print axioms GoldenMahlerFormal.W_units
+#print axioms GoldenMahlerFormal.normalized_units
+#print axioms GoldenMahlerFormal.all_determinants_units
+#print axioms GoldenMahlerFormal.eval_mul
+#print axioms GoldenMahlerFormal.eval_unit
+#print axioms GoldenMahlerFormal.eval_nonzero
+#print axioms GoldenMahlerFormal.all_specialized_nonzero
