@@ -6,6 +6,12 @@
 
 **Priority correction (29 December):** [Allagan deficit-two asymptotics](Combinatorics/Allagan-Deficit-Two-Choice-Thresholds-0337-0344/README.md) are an independent certificate-based rediscovery of Yoon-Jong Lee's December 4–5 result; the eventual and exact finite threshold theorems remain distinct from that earlier work. The unrestricted sharp-adjunction conjecture was already refuted by [ElonSG/trureturing, PR #38249](https://github.com/the-omega-institute/trureturing/pull/38249) on December 2. Corrected PDFs, LaTeX and attribution are in the packet. No new claim on either earlier result.
 
+### 15:33 CST — exact irregular critical reaction-network convergence rate
+
+**[Inverse-time total variation and exact coefficient](Probability/WuKangJia-IrregularCriticalLinearReactionNetworks-ExactInverseTimeTVAndCoefficient-20261229/README.md).** Under Wu–Kang–Jia's bounded-mean C1/C2 hypotheses, every irregular active initial state has TV asymptotic C/t, with C explicitly from critical seed means and offspring factorial terms. Source Proposition8/Theorem8 inverse-time LOWER bound and regular exponential theorem, plus classical multitype branching prior, credited. New matching upper and exact coefficient via bad-lineage erasure coupling; no divergent regime or W1 claim in this manuscript. Dual independent audits, prose proof.
+
+**[Lean Fibonacci finite spectral core](Combinatorics/ElveyPrice-FibonacciReturns-A305573-AllBiases-StrictStieltjes-ExactTwoThresholdSpectralLaw-20261229/lean/README.md).** Ten checked declarations for block positivity/Schur relation, two bias thresholds, isolated poles and exact residues. Infinite-dimensional spectral and renewal proofs remain prose.
+
 ### 15:30 CST — second Elvey Price moment question, planar norms and kernel lower bound
 
 **[Fibonacci-tree return counts A305573 are strict Stieltjes moments](Combinatorics/ElveyPrice-FibonacciReturns-A305573-AllBiases-StrictStieltjes-ExactTwoThresholdSpectralLaw-20261229/README.md).** Affirmative answer to PP2023 slide p78, in contrast to Fishburn. Positive bounded block operator gives compact representing measure for all biases; exact continuous spectrum and two upper-atom transitions at p=1/3,2/3. Prior Hare–Saunders labeled first-return enumeration, OEIS generating function, Barry Hankel observations and classical Raney moments credited. Dual independent audits plus 112 exact root checks and eight beta ratios, no Lean claim.

@@ -1,0 +1,11 @@
+import Full
+#print axioms FibonacciSpectralFormal.block_quadratic
+#print axioms FibonacciSpectralFormal.finite_schur
+#print axioms FibonacciSpectralFormal.threshold
+#print axioms FibonacciSpectralFormal.pole_factor
+#print axioms FibonacciSpectralFormal.pole_classification
+#print axioms FibonacciSpectralFormal.residue_formula
+#print axioms FibonacciSpectralFormal.residue_bounds
+#print axioms FibonacciSpectralFormal.block_positive
+#print axioms FibonacciSpectralFormal.left_pole
+#print axioms FibonacciSpectralFormal.right_pole
