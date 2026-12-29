@@ -5,3 +5,5 @@ Solves Questions 1 and 2 of [Bernardini et al., Data Mining and Knowledge Discov
 [PDF manuscript](manuscript.pdf) · [LaTeX source](manuscript.tex)
 
 **Status:** internally audited mathematical proof, not external peer review or absolute priority determination.
+
+[Offline many-query shared-type companion](../Bernardini-EtAl-MVRS-BatchedTargetSuffixTypes-20261229/README.md).

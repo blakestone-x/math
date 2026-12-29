@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{Batched missing-value replacement by target-suffix types}
+\author{}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a fixed finite antidictionary of total length $m$, we solve an offline batch of missing-value replacement queries by grouping right contexts into at most $m+1$ types. If $L$ measures total query input, $Z$ total output, and $g$ is the number of types used, the deterministic time is $O(L+Z+(m+1)(1+g))$ and space is $O(L+Z+m+1)$ words on the polynomial-size integer-alphabet word RAM. This gives a shared-dictionary acceleration for many queries, including when their right contexts repeat a type. It does not claim a universal improvement for small batches with distinct types.
+\end{abstract}
+\section{Statement}
+Let $\Sigma=[1,A]$ be an integer alphabet of polynomial size in the aggregate input length. We use a word RAM with $\Theta(\log(m+L+Z+2))$-bit words. Given a finite set $S$ of forbidden words, the missing-value replacement in strings problem (MVRS) asks for a shortest word with prescribed prefix $u$ and suffix $v$ containing no member of $S$ as a substring. Overlap is permitted. Bernardini et al.\ \cite{source}, Section 8, question 3, asks whether multiple instances sharing $S$ can be solved faster than separate applications of their algorithm.
+
+We use the linear-time MVRS algorithm in the companion \cite{core}. Its shared inverse-transition representation avoids the dense alphabet factor. Here we show that only a bounded number of different reverse shortest-path searches are needed.
+
+\begin{theorem}
+Let $m=\sum_{s\in S}|s|$. For $q$ given pairs $(u_i,v_i)$, put
+\[
+L=q+\sum_i(|u_i|+|v_i|),\qquad
+Z=\sum_{\text{successful }i}|x_i|,
+\]
+where $x_i$ is a shortest feasible answer. All shortest answers (or reports of nonexistence) can be found deterministically in
+\[
+O\bigl(L+Z+(m+1)(1+g)\bigr)
+\]
+time and $O(L+Z+m+1)$ words of space, where $g\leq\min(q,m+1)$ counts the right-context types defined below among valid queries. Consequently the dictionary-dependent cost is at most quadratic in $m+1$, independent of $q$. If outputs may stream by type, the $Z$ space term is unnecessary.
+\end{theorem}
+
+\section{A shared automaton and prefix-state arrays}
+If the empty word belongs to $S$, all queries fail. Otherwise delete duplicates and any word properly containing another forbidden word. The retained set $S'$ is anti-factorial, and avoidance of it is equivalent to avoidance of $S$. Let $D$ be the empty word and all proper prefixes of the retained words. The safe-prefix automaton has state given by the longest dangerous suffix, i.e., suffix in $D$, and an unsafe transition whenever a forbidden word is completed. Its failure tree links each nonempty state to its longest proper suffix in $D$. These are classical constructions \cite{ac,cmr,dori}.
+
+For clarity we recall the linear-time preprocessing from \cite{core}. Build a generalized suffix tree of reversals of the original forbidden words and all contexts, each string with its own private terminal, using integer alphabet suffix-tree construction \cite{farach}. Mark the loci of the reversed complete forbidden strings: a suffix leaf with a marked ancestor detects a forbidden substring. A strict shorter mark identifies a redundant forbidden word; any mark detects an invalid context. A suffix leaf has at most one extra split needed to represent its locus immediately before the terminal. Hence these operations use linear space and time. Once $S'$ is retained, build its ordinary prefix trie, and mark in the reversed generalized suffix tree the reversals of every dangerous prefix. These are suffixes of reversed retained patterns, so they are already available as indexed preterminal loci. A DFS recording the deepest marked ancestor gives the dangerous state after every prefix of each $u_i$, because that reversed prefix is a suffix of reversed $u_i$. The strictly deepest marked ancestor of a marked nonroot node gives its failure parent. All these arrays have total size $O(m+L)$; no scan uses a dense transition table. Invalid-context queries are immediately marked FAIL.
+
+The alphabet for the middle string can now be reduced \emph{separately} from that for the contexts. Retain all letters appearing in $S'$ and one representative of letters absent from $S'$, if any. Every absent letter induces exactly the same transition to the empty state, so replacing any absent middle letter by this representative preserves avoidance and length. The reduced middle alphabet has size $O(m+1)$ and can be found by sorting dictionary labels and looking for a gap. The context characters are never identified with one another in overlap tests or output. Integer ranks used in the suffix trees preserve original equality.
+
+The companion \cite{core} builds, in $O(m+1)$ time and space, an inverse transition representation for the reduced middle alphabet. In the failure-tree preorder, each subtree is an interval. For a letter $a$, mark every state with explicit $a$ trie edge, including those edges completing a forbidden word. Add an artificial outer default record for transition to the empty state. The nearest marked ancestor determines the transition. The region of a record consists of its subtree interval minus the intervals of its immediate marked children; the artificial record uses the whole preorder interval. Sorting records by letter and preorder, then a stack pass, produces the child relationships. Subtracting sorted child intervals emits at most twice as many intervals as records. Only after subtraction discard forbidden regions. Group safe intervals by their target state, recording the letter as well. Thus the shared list describes every safe incoming arc, and has size $O(m+1)$. It is built once, not once per query.
+
+\section{The right-context types}
+Let $P$ be the set of all distinct nonempty suffixes of retained forbidden words, together with the empty word. In particular $|P|\leq m+1$. Define
+\[
+p(v)=\text{the longest member of }P\text{ that is a prefix of }v.
+\]
+For any nonempty forbidden suffix $r$, we have
+\[
+r\text{ prefixes }v\quad\Longleftrightarrow\quad r\text{ prefixes }p(v).
+\]
+Indeed the forward direction follows from maximality of $|p(v)|$ and the fact that two prefixes of one word are comparable by inclusion; the reverse direction is transitivity.
+
+For a context $v$ that itself avoids $S'$, call a state a sink if appending $v$ remains safe. A forbidden occurrence newly created by appending $v$ must cross the concatenation boundary, and arises from a split $s=tr$ with $s\in S'$, both parts nonempty, where $t$ is a suffix of the old text and $r$ a prefix of $v$. The dangerous states for which $t$ is a suffix are exactly the failure descendants of state $t$. Consequently the set of nonsinks is determined by the forbidden suffixes that are prefixes of $v$. Since $p(v)$ itself is safe, the displayed equivalence proves that appending $p(v)$ and appending $v$ have \emph{identical sink sets}.
+
+Compute all the types using one generalized suffix tree of the original retained patterns and all valid right contexts. Mark the preterminal locus for every suffix of each retained pattern, and mark the root for the empty suffix. At the full-string suffix leaf for a right context, the deepest marked ancestor is exactly its type. The total number of extra preterminal splits and marks is $O(m+L)$. Group by marked locus ID using arrays, storing for each nonempty type a representative pattern index and suffix position. This avoids copying the potentially quadratic total length of the suffix strings. All grouping costs $O(m+L)$.
+
+\section{One reverse search per type}
+For a group with type $p$, compute its sink set. Build the KMP prefix function \cite{kmp} for $p$, scan each retained forbidden word $s$, and enumerate its suffixes that match a nonempty prefix of $p$ by following the border chain. For each split into two nonempty parts, mark the trie state for the prefix part, then propagate these marks down the failure tree. The complement is exactly the sink set. Each scan and its border enumeration cost $O(|s|)$; since $|p|\le m$, the total is $O(m+1)$. When $p$ is empty, all safe states are sinks.
+
+Run reverse multi-source BFS using the shared incoming intervals. Keep the undiscovered states in preorder using an online successor-with-deletion structure. When a target state is dequeued, scan each of its incoming intervals, repeatedly finding and deleting the first undiscovered position in that interval. Record distance and labeled next state on each discovery. This is ordinary reverse BFS, omitting already seen predecessors. One successful deletion per state and at most one final failed successor test per interval suffice. The static-tree union algorithm of Gabow and Tarjan \cite{gt}, applied to the path of preorder positions and final sentinel, supplies these operations in linear total time: deletion links the current component to its right neighbor, and Find returns its highest vertex (the first undeleted position at or to its right). Thus the search uses $O(m+1)$ time and words.
+
+For each query in the group, first check possible overlaps of the actual $u_i$ and $v_i$ in decreasing length, via KMP. For overlap length $j$ the candidate is $u_i[1..|u_i|-j]v_i$. The precomputed state after that prefix of $u_i$ is a sink exactly when the candidate is safe, since sink sets agree throughout the group. The first successful overlap is globally shortest. These comparisons use the original character equality. If none succeeds, a solution must be of form $u_i y v_i$ with a nonempty middle string $y$. The reverse search distance from the state after full $u_i$ is precisely the shortest length of such a middle, or infinity if no path to a sink exists; follow the labeled pointers to output it. Replacing the right context by its type was used only for sink computation, never for its literal overlap or actual output. The absent-letter reduction for the middle preserves every feasible path length. Each shortest middle has length at most $|D|-1\le m$.
+
+The group BFS data can be discarded when that group finishes. Summing the $O(m+1)$ work per group, initial $O(m+L+1)$ preprocessing, and linear actual overlap and output costs proves the theorem. For output in input order, retain each found word by original index at $O(Z)$ additional space; otherwise stream by type. If $S$ is empty, the single empty type has all states as sinks and ordinary overlap solves every query.
+
+\section{Scope and attribution}
+The shared-dictionary bound reduces the repeated dictionary work whenever queries share types. That work is asymptotically smaller when $g=o(q)$, in particular when $m+1=o(q)$. Total time can still be dominated by reading contexts or writing outputs. The bound may have the same order as separate linear runs when all $q\le m+1$ queries have distinct types. It is an offline bound, not a universal online query data structure or an optimality claim for all possible batch sizes. The source automaton and sink conditions, classical pattern matching, suffix tree and static tree union are credited below. The bounded target-type identity and its reuse of reverse searches are the additional ingredients.
+
+\paragraph{Verification and disclosure.} This is an AI-assisted independent research manuscript. Two independent research agents checked the argument and its scope against the source and the companion algorithm. This is not external peer review or a formal verification. The literature search was provisional; no unrestricted priority claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{source} G. Bernardini, C. Liu, G. Loukides, A. Marchetti-Spaccamela, S. P. Pissis, L. Stougie and M. Sweering, \emph{Missing Value Replacement in Strings and Applications}, Data Mining and Knowledge Discovery, DOI 10.1007/s10618-024-01074-3; arXiv:2612.39154v1.
+\bibitem{core} Companion manuscript, \emph{Linear-time shortest missing-value replacement on growing integer alphabets}, independent research manuscript, December 29, 2026.
+\bibitem{ac} A. V. Aho and M. J. Corasick, \emph{Efficient string matching: an aid to bibliographic search}, Communications of the ACM 18(6), 333--340, 1975.
+\bibitem{cmr} M. Crochemore, F. Mignosi and A. Restivo, \emph{Automata and forbidden words}, Information Processing Letters 67(3), 111--117, 1998.
+\bibitem{dori} S. Dori and G. M. Landau, \emph{Construction of Aho Corasick automaton in linear time for integer alphabets}, Information Processing Letters 98(2), 66--72, 2006.
+\bibitem{farach} M. Farach, \emph{Optimal suffix tree construction with large alphabets}, Proceedings of FOCS, 137--143, 1997.
+\bibitem{kmp} D. E. Knuth, J. H. Morris Jr. and V. R. Pratt, \emph{Fast pattern matching in strings}, SIAM Journal on Computing 6(2), 323--350, 1977.
+\bibitem{gt} H. N. Gabow and R. E. Tarjan, \emph{A linear-time algorithm for a special case of disjoint set union}, Journal of Computer and System Sciences 30(2), 209--221, 1985.
+\end{thebibliography}
+\end{document}
+
