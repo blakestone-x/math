@@ -1,6 +1,10 @@
 # One hundred and seventy-six research programs worth reading first
 
 
+**[Generic diffusion identification at fewer prescribed times: transverse jet rank and the one-dimensional flux identity](Analysis/Yu-Li-DiffusionIdentification-DTimes-OneDimensional-TwoTimes-20261229/README.md)** · For the Yu–Li marginal inverse problem under the stated smooth elliptic assumptions, generic D prescribed times suffice to identify continuous coefficients by jets and time derivatives: rank is full on a dense set, via transversality to rank strata (compact open dense, Euclidean residual). In dimension one, two prescribed times suffice generically on the circle and under the bounded-coefficient line hypotheses, by the periodic/integrable flux identity. One-time instantaneous PDE fitting is underdetermined, but actual one-time observation indistinguishability is NOT asserted. Dual hard audits, exact source Proposition1 dense-rank antecedent credited. Priority provisional. [PDF](Analysis/Yu-Li-DiffusionIdentification-DTimes-OneDimensional-TwoTimes-20261229/manuscript.pdf).
+
+
+
 **[Sharp anonymous radius-one certificates for divisibility by every fixed integer](Graph-Theory/Montealegre-Valenzuela-OP3-AnonymousRadiusOne-AllFixedModuli-20261229/README.md)** · Answers Montealegre–Valenzuela (arXiv:2610.38829v1, Open Problem 3) for every fixed modulus k≥2: Θ_k(log log n) anonymous radius-one certificate size, with explicit prime residue sharing, prime-power digit lifting, CRT and local verification sound for arbitrary certificates. Refined direct lower log₂log₂ n−O_k(1) via modular endpoint potentials; source radius-two, parity and lower-order prior credited. Two independent hard audits; no varying-k claim. Priority provisional. [PDF](Graph-Theory/Montealegre-Valenzuela-OP3-AnonymousRadiusOne-AllFixedModuli-20261229/manuscript.pdf).
 
 

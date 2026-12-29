@@ -563,6 +563,10 @@ These are independently reviewed internally, not external referee acceptance, fo
 
 
 
+**[Generic diffusion identification at fewer prescribed times: transverse jet rank and the one-dimensional flux identity](Analysis/Yu-Li-DiffusionIdentification-DTimes-OneDimensional-TwoTimes-20261229/README.md)** · For the Yu–Li marginal inverse problem under the stated smooth elliptic assumptions, generic D prescribed times suffice to identify continuous coefficients by jets and time derivatives: rank is full on a dense set, via transversality to rank strata (compact open dense, Euclidean residual). In dimension one, two prescribed times suffice generically on the circle and under the bounded-coefficient line hypotheses, by the periodic/integrable flux identity. One-time instantaneous PDE fitting is underdetermined, but actual one-time observation indistinguishability is NOT asserted. Dual hard audits, exact source Proposition1 dense-rank antecedent credited. Priority provisional. [PDF](Analysis/Yu-Li-DiffusionIdentification-DTimes-OneDimensional-TwoTimes-20261229/manuscript.pdf).
+
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 **Geometric entropy priority correction (28 December):** [He WRS-P004712-v1](https://worldresearchstate.com/research/papers/WRS-P004712/v/1/) already covers all labelled Euclidean varying-radius regimes, including near-diameter cube and torus. [Exact packet comparison](Probability/Vippathalla-Coon-Badiu-Random-Geometric-Graph-Entropy-All-Fixed-Radii-Exact-Universal-Region-20261226/Priority-Editorial-20261228.md) distinguishes remaining general-norm, dense structural and explicit one-dimensional refinements. All priority provisional.
