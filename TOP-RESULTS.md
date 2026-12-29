@@ -1,6 +1,9 @@
 # One hundred and seventy-six research programs worth reading first
 
 
+**[Rosen's angular invariant: sharp relative inequalities and full equality classes](Geometry/Rosen-Angular-Projection-Ratio-Structural-Laws-Sharp-Comparisons-20261229/README.md)** · Universal lower ratio equality simplices, central-symmetry upper equality products of centrally symmetric intervals/polygons or other planar bodies. Exact Cartesian/pyramid laws, simplex nonmaximizer all d≥4, [eight-page manuscript](Geometry/Rosen-Angular-Projection-Ratio-Structural-Laws-Sharp-Comparisons-20261229/manuscript.pdf); relative comparison only, not absolute extrema. Independently audited, priority provisional.
+
+
 **[Sharp nested-array almost-sure moment criterion](Probability/Chen-Sen-Random-Rectangular-Norms-Almost-Sure-Sharp-Moment-Threshold-20261229/README.md)** · Completes Chen–Sen trilogy: expected Gaussian weak-tail iff, critical nonzero power-tail Poisson+spin-glass stable mixture, and a.s. Gaussian limit iff finite exact 2/a moment (all strict r,s>2, finite variance at a≥1). [Six-page a.s. proof](Probability/Chen-Sen-Random-Rectangular-Norms-Almost-Sure-Sharp-Moment-Threshold-20261229/manuscript.pdf), dual hard audits. No redrawn-array or boundary claims.
 
 

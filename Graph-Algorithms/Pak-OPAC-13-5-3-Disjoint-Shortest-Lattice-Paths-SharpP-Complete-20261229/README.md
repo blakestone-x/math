@@ -8,3 +8,6 @@
 
 **Scope:** no parsimonious #SAT-hardness, binary-coordinate membership, two-dimensional or edge-disjoint-only theorem, decision-existence hardness, or optimal minimum number of layers is claimed. Independent internal cold audits passed; external review and priority remain provisional.
 [Four-page manuscript PDF](manuscript.pdf) · [LaTeX](manuscript.tex). SHA-256 `9d10f3a1197d8f9510dba01654a6fcca39b4e5042d15b348891613fe36a18ac9`.
+
+
+[Actual Lean five-layer path-counting bijection](Lean-Actual-Five-Layer-Counting-Bijection/README.md): 170 declarations/340 reports; fully formal combinatorial reduction with literal paths and exact count, prior graph representation and #P inference remain prose.
