@@ -6,6 +6,10 @@
 
 **Priority correction (29 December):** [Allagan deficit-two asymptotics](Combinatorics/Allagan-Deficit-Two-Choice-Thresholds-0337-0344/README.md) are an independent certificate-based rediscovery of Yoon-Jong Lee's December 4–5 result; the eventual and exact finite threshold theorems remain distinct from that earlier work. The unrestricted sharp-adjunction conjecture was already refuted by [ElonSG/trureturing, PR #38249](https://github.com/the-omega-institute/trureturing/pull/38249) on December 2. Corrected PDFs, LaTeX and attribution are in the packet. No new claim on either earlier result.
 
+### 17:33 CST — two historical topology questions and exact sharp finite-ball expansion
+
+**[Ishiki–Koshino journal Questions 6.1 and 6.2](Topology/IshikiKoshino-SpacesOfMetrics-TwoOpenQuestions-SharpFiniteExpansion-20261229/README.md).** Both full negative answers: no space of compatible metrics on any metrizable space is finitely injective, no space of bounded compatible metrics contains even an isometric real line. Exact finite-family ball expansion factor 2−2/n on n points (n≥2), 2 on every infinite metrizable space; equal-radius path examples sharp, all radii shortest-path upper, unrestricted infinite families no finite factor for ≥2 points. Actual updated author list still no verified answer Dec27; Ishiki isometric extensor v4 and Grünbaum/Khamsi classical expansion credited. Two independent hard audits, priority provisional; not full metric embedding classification.
+
 ### 17:32 CST — weak dissolution, exact optimum for arbitrary equality patterns
 
 **[Kamthorntaksina et al. §4 general prescribed patterns](Combinatorics/KamthorntaksinaEtAl-WeakDissolution-ArbitraryEqualityPatterns-ExactMinimum-20261229/README.md).** Full literal unknown minimum maximum-room size for any strict/equal pattern, all n,k,d. Closed O(n) formula d≥1, exact bounded residue DP O(n³) d=0 and witness; source characterization and earlier k=1,2 d=0 theses credited. Dual hard audits, 2,568 exhaustive surviving-subset comparisons, independent 1,032 checks. No simple d=0 closed expression or arithmetic-progression extension.
