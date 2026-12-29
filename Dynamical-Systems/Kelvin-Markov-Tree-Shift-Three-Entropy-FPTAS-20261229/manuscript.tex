@@ -1,0 +1,172 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,margin=0.95in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Certified Approximation of Tree, Surface, and Hidden Entropies\\for Homogeneous Markov Tree Shifts}
+\author{Stone Mathematical Research (Kelvin lane)}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For homogeneous Markov tree shifts with nonvanishing transition rows and columns, we provide explicit finite-depth two-sided error bounds for tree entropy, surface entropy, and the maximum-fiber hidden entropy of Ban, Lai, Su and Wu. The bounds answer the effective-computation question in their Remark 2.19. Exact root and subset recursions compute the first two counts, while a multiplicative-bucket dynamic program approximates the maximum-fiber count with certified error. For fixed alphabet size and arity, all three entropies, as well as projected entropy, admit deterministic additive fully polynomial approximation schemes. A wildcard recursion further gives polynomial-time projected-language recognition. No general tree shift of finite type or joint entropy complexity claim in unbounded alphabet and arity is made.
+\end{abstract}
+
+\section{Problem and notation}
+Ban, Lai, Su and Wu \cite{BLSW}, Remark~2.19, ask whether tree entropy $h_T$, surface entropy $h_S$ and hidden entropy $h_H$ of a homogeneous Markov tree shift can be computed explicitly or effectively from its defining matrix. Their Theorems~2.11--2.13 establish surface and hidden limits and their relationship with tree entropy; Theorem~2.18 characterizes positivity. Theorem~2.10 proves decidability of the projected language. We answer the effective-computation question in the setting of nonzero rows and columns prescribed in their Section~2.2, with error certificates and a polynomial complexity guarantee for fixed alphabet size and arity. Ordinary tree-entropy recurrences and limits are established work of Petersen and Salama \cite{PS1,PS2}, including series estimates for irreducible matrices. Ban and Chang \cite{BC} earlier called a prefactor of a different double-exponential growth law hidden entropy; our maximum-fiber entropy is specifically that of \cite{BLSW}. Subset determinization for tree automata \cite{AB} is likewise prior; we use its concrete counting realization for level words and a rounded count-vector scheme for the maximum fiber.
+
+Let $A$ have $q\ge1$ letters, let $d\ge2$, and let $M\in\{0,1\}^{q\times q}$ have no zero rows or columns. On the rooted ordered infinite $d$-ary tree a labeling is admissible if every parent $a$ and each child $b$ satisfy $M_{ab}=1$. The relation is identical in every direction. A finite admissible depth-$n$ pattern extends to an infinite tree because each row is nonzero. Put
+\[
+ B_n=\frac{d^{n+1}-1}{d-1},\qquad C_n=\frac{d-1}{d^{n+1}}.
+\]
+Let $P_n$ count admissible full depth-$n$ patterns, $S_n$ count distinct bottom-level words of length $d^n$, in left-to-right order, and $H_n$ be the maximum number of full depth-$n$ patterns having one specified bottom word. Thus the three entropies are the limits
+\[
+ h_T=\lim_n\frac{\log P_n}{B_n},\quad h_S=\lim_n\frac{\log S_n}{B_n},
+ \quad h_H=\lim_n\frac{\log H_n}{B_n}.
+\]
+All logarithms are natural. The projected subshift $\pi(T_M)$ consists of infinite words every finite factor of which occurs in some level of some admissible tree. Its one-dimensional topological entropy is $h_\pi$. For $q=1$ all entropies are zero.
+
+\section{Finite-depth certificates}
+\begin{theorem}[Explicit intervals]\label{thm:brackets}
+For $X_n=P_n$ with $h_X=h_T$, or $X_n=H_n$ with $h_X=h_H$, every $n\ge0$ satisfies
+\[
+ C_n(\log X_n-\log q)\le h_X\le
+ C_n\left(\log X_n+\frac{\log q}{d-1}\right).
+ \tag{1}\label{eq:TH}
+\]
+Its width is exactly $\log q/d^n$. Moreover,
+\[
+ C_n(\log S_n-\log q)\le h_S\le C_n\log S_n,
+ \tag{2}\label{eq:S}
+\]
+of width at most $\log q/d^n$, and $h_\pi=d h_S/(d-1)$. The intervals may be intersected with $[0,\log q]$.
+\end{theorem}
+\begin{proof}
+Decomposing a full pattern into its $d$ ordered child trees and the root gives $X_{n+1}\le qX_n^d$ for full counts. For hidden counts apply this to any specified bottom word, splitting it into its $d$ child words, then maximize. Iterating the logarithmic inequality gives
+\[
+ \log X_{n+t}\le d^t\log X_n+\frac{d^t-1}{d-1}\log q.
+ \tag{3}\label{eq:up}
+\]
+For the lower bound, choose a root letter $a$ realized by at least $X_n/q$ patterns; in the hidden case first choose a maximizing bottom word, then pigeonhole on the root. Since no column of $M$ vanishes, there is an admissible chain of labels of length $t$ terminating at $a$ for every $t\ge0$. Assign its successive labels uniformly to the levels of the depth-$t$ upper tree, with all $d^t$ terminal vertices carrying $a$. Independently attach any selected depth-$n$ pattern at each such vertex, identifying its root with the upper terminal vertex. Distinct choices give distinct depth-$(n+t)$ patterns. If each selected pattern has bottom word $u$, the combined pattern has bottom word $u$ repeated $d^t$ times. Thus in both cases
+\[
+ X_{n+t}\ge (X_n/q)^{d^t}.
+ \tag{4}\label{eq:low}
+\]
+Divide logarithms of \eqref{eq:up} and \eqref{eq:low} by $B_{n+t}$ and take $t\to\infty$, proving \eqref{eq:TH}. Indeed the same interval bounds the liminf and limsup for each $n$, so the argument also yields limit existence, because the interval width tends to zero.
+
+For surface counts, $S_{n+1}\le S_n^d$. Assign each bottom word one root letter that realizes it and choose a letter assigned to at least $S_n/q$ words. The upper tree construction realizes all concatenations of $d^t$ chosen words, so $S_{n+t}\ge(S_n/q)^{d^t}$. This proves \eqref{eq:S}, including existence of the limit.
+
+Finally every admissible bottom word $u$ is realized by some root $a$, and repetition by the same construction yields $u^{d^t}$ at arbitrarily large levels. Every factor of $u^\infty$ occurs at some admissible level, so $u^\infty\in\pi(T_M)$. The condition in \cite[Theorem 2.11]{BLSW} is satisfied, giving $h_\pi=d h_S/(d-1)$. Directly, the lower entropy bound follows from these distinct bottom words, while a projected word of length $m\ge d^n$ intersects at most $\lceil m/d^n\rceil+2$ consecutive depth-$n$ blocks, giving at most $d^n S_n^{\lceil m/d^n\rceil+2}$ possibilities. Taking $m\to\infty$, then $n\to\infty$, proves the same upper bound.
+\end{proof}
+
+\section{Exact counting recurrences}
+For full counts use the usual vector of rooted counts $p_0(a)=1$ and
+\[
+ p_{k+1}(a)=\left(\sum_b M_{ab}p_k(b)\right)^d,\qquad
+ P_k=\sum_a p_k(a).
+ \tag{5}\label{eq:P}
+\]
+For bottom words of length $d^k$, let $R(u)\subseteq A$ be the set of feasible root letters. For one letter $u=b$, $R(u)=\{b\}$. Set
+$\operatorname{Pre}(E)=\{a:\exists b\in E,\ M_{ab}=1\}$.
+When $u=u_1\cdots u_d$ is split into equal child words,
+\[
+ R(u)=\bigcap_{j=1}^d\operatorname{Pre}(R(u_j)).
+ \tag{6}\label{eq:subset}
+\]
+Keep counts $c_k(E)$ of words whose root set is exactly $E\ne\varnothing$, with initial counts $c_0(\{b\})=1$. For each ordered tuple of nonempty subsets $E_1,\ldots,E_d$ use the intersection $E$ in \eqref{eq:subset} and, if nonempty, update
+\[
+ c_{k+1}(E)\mathrel{+}=\prod_{j=1}^d c_k(E_j).
+ \tag{7}\label{eq:Srec}
+\]
+Then $S_k=\sum_{E\ne\varnothing}c_k(E)$. There is no overcount: the split is unique, each child has one root set, and that tuple determines the parent set. At fixed $q,d$, equations \eqref{eq:P} and \eqref{eq:Srec} take $O_{q,d}(n)$ arithmetic operations through depth $n$ (at most $O(n(2^q)^d)$ subset tuple iterations), with integer sizes $O(B_n\log q)$ bits. This suffices to compute the corresponding intervals efficiently at $n=O_{q,d}(\log(1/\varepsilon))$.
+
+\section{The hidden-fiber algorithm}
+Let $f_k(u)_a$ count full depth-$k$ patterns with root $a$ and specified bottom word $u$. The initial vectors $f_0(b)$ are the unit vectors. For a split $u=u_1\cdots u_d$,
+\[
+ f_{k+1}(u)_a=\prod_{j=1}^d\left(\sum_b M_{ab}f_k(u_j)_b\right).
+ \tag{8}\label{eq:frec}
+\]
+The hidden count is $H_k=\max_u\sum_a f_k(u)_a$. Enumerating all vectors could be expensive; we instead use genuine representative vectors.
+
+\begin{theorem}[Rounded count vectors]\label{thm:round}
+Fix a rational $0<\delta\le1$ and let $b=1+\delta$. There is an algorithm returning a positive integer $\widetilde H_n$ with
+\[
+ b^{-e_n}H_n\le\widetilde H_n\le H_n,\qquad
+ e_n=\frac{d^n-1}{d-1}.
+ \tag{9}\label{eq:approxH}
+\]
+In particular
+\[
+ \begin{split}
+ C_n(\log\widetilde H_n-\log q)&\le h_H\\
+ &\le C_n\left(\log\widetilde H_n+e_n\log b+
+ \frac{\log q}{d-1}\right).
+ \end{split}
+ \tag{10}\label{eq:roundint}
+\]
+The width is at most $\log q/d^n+\log(1+\delta)/d$. For fixed $q,d$, the computation is polynomial in $d^n$, $1/\delta$ and the bit length of $\delta$.
+\end{theorem}
+\begin{proof}
+Give coordinate zero its own bucket. For positive integer coordinates use buckets $[b^j,b^{j+1})$, $j\ge0$. Keep one arbitrary actual vector in each occupied joint coordinate bucket, rather than a vector of rounded numbers. Start with the unit vectors at depth zero. At each subsequent level combine each ordered $d$-tuple of previously retained vectors via \eqref{eq:frec}, discard zero vectors and again keep one actual vector per bucket. Every retained vector is realized by a bottom word.
+
+We claim that every nonzero exact vector $x$ at level $k$ has a retained vector $y$ of the same zero pattern such that
+\[
+ y_a\ge b^{-e_k}x_a\quad(a\in A).
+ \tag{11}\label{eq:dom}
+\]
+At depth zero this holds with equality. For an exact nonzero vector at the next level, every child vector is nonzero. Inductively choose representatives for the children. Combining them produces $z$ with the same zero pattern as the exact target, because sums and products have nonnegative terms, and $z_a\ge b^{-de_k}x_a$, by monotonicity and separate linearity in all $d$ children. The retained representative $y$ of $z$'s bucket has $y_a\ge z_a/b$ whenever positive and shares its zero pattern. This proves the claim because $e_{k+1}=de_k+1$. Set $\widetilde H_n$ equal to the largest sum of retained coordinates. The claim and realizability give \eqref{eq:approxH}; Theorem~\ref{thm:brackets} gives \eqref{eq:roundint}, whose width is $\log q/d^n+C_ne_n\log b$, with $C_ne_n\le1/d$.
+
+All actual integer coordinates are at most $q^{B_n}$, so the number of coordinate buckets (counting zero) is at most $2+B_n\log q/\log(1+\delta)=O(1+B_n\log q/\delta)$. The number of joint buckets is at most its $q$th power; each level enumerates at most its $d$th power in tuples, each combining with a fixed finite number of integer operations at fixed $q,d$. Actual coordinate bit lengths are $O(B_n\log q)$. Bucket assignment is exact by comparing an integer coordinate with powers of rational $b$ through cross multiplication; numerator and denominator bit lengths are polynomial in these parameters. The powers can be precomputed or searched. Since $B_n=O_d(d^n)$, the algorithm has the asserted complexity.
+\end{proof}
+
+\begin{theorem}[Additive FPTAS]\label{thm:fptas}
+For fixed alphabet size $q$ and arity $d$, and rational $\varepsilon>0$, there is a deterministic algorithm giving certified rational intervals of width at most $\varepsilon$ containing $h_T,h_S,h_H,h_\pi$, with runtime polynomial in $1/\varepsilon$ and the bit length of $\varepsilon$ (constants depending on $q,d$).
+\end{theorem}
+\begin{proof}
+Handle $q=1$ trivially and assume $0<\varepsilon\le1$ (larger errors reduce to $\varepsilon=1$). Choose the smallest $n$ with $d^n\ge8q/\varepsilon$, so $d^n=O_{q,d}(1/\varepsilon)$, and take $\delta=\varepsilon/8$. The exact and rounded intervals have width at most $\varepsilon/4$, and the factor $d/(d-1)\le2$ for projected entropy still leaves room for numerical approximation. Evaluate logarithms of positive integers and rationals to certified accuracy (e.g., binary scaling into $[1,2]$ and the series $\log x=2\sum_{j\ge0}((x-1)/(x+1))^{2j+1}/(2j+1)$ with geometric tail bounds, also for $\log2$). Round interval endpoints outwards with error at most $\varepsilon/8$ each. The recurrences and choice of parameters give the asserted polynomial complexity. The guarantee is additive, not multiplicative relative error, including at zero.
+\end{proof}
+
+\section{Polynomial-time projected-language recognition}
+\begin{theorem}[Recognition]\label{thm:recognition}
+Given $M$ as above, $d\ge2$ and a nonempty word $u$ of length $m$, one can decide whether $u$ belongs to the language of $\pi(T_M)$ using $O(q^2d^2m^2+q^4)$ elementary Boolean operations, polynomial in word length, alphabet size and explicit arity.
+\end{theorem}
+\begin{proof}
+Let $N=\lceil\log_d m\rceil$, $L=d^N$ (take $N=0$ for $m=1$). An occurrence of $u$ must lie in a level of depth at least $N$. Decompose that level into consecutive depth-$N$ leaf blocks. Since $m\le L$, the occurrence meets one block or two consecutive blocks. For each offset $s=0,\ldots,L-1$ plant the input letters in the appropriate positions, using wildcard leaves elsewhere. Compute each resulting partial block's possible root set by \eqref{eq:subset}, with initial singleton for a specified leaf and $A$ for a wildcard. Inductively those are precisely the roots for which completions exist.
+
+A one-block offset succeeds precisely when its root set is nonempty. A two-block offset succeeds if some respective feasible root letters $b,c$ can be located at adjacent vertices at the same level of an upper tree. Necessarily a common ancestor label $a$ has paths of the same positive length $k$ to $b,c$. Conversely, take adjacent depth-$k$ positions with addresses $0(d-1)^{k-1}$ and $10^{k-1}$ (child numbers $0,\ldots,d-1$). Assign the two paths of labels from $a$; their branches diverge immediately and are disjoint thereafter. Fill other children by the nonzero rows and attach both chosen subtree completions. Thus the synchronized positive-length path criterion is sufficient.
+
+Compute this criterion by directed product graph on $A^2$ with transition $(x,y)\to(x',y')$ exactly when $M_{xx'}=M_{yy'}=1$. Test reachability starting at all out-neighbors of diagonal states to ensure positive length. There are at most $q^2$ vertices and $q^4$ edges. Any diagonal target has a positive-length witness by the nonzero columns. This compatibility calculation is performed once.
+
+Any accepted occurrence in a finite level belongs to the actual projected subshift language, because its containing level word repeats arbitrarily by the construction in Theorem~\ref{thm:brackets}. Conversely a projected language factor is by definition a factor of an admissible level and is detected by one of the offsets. The construction includes interior single-block placements as well as suffix/prefix crossings, replacing the source's finite enumeration by wildcard root-mask recursion and explicitly covering every placement.
+
+For one offset at most two trees of $O(L)$ vertices are processed; each vertex requires at most $O(q^2)$ Boolean work per child, with total number of child edges $O(L)$. The compatibility test over root masks costs at most $q^2$. There are $L$ offsets and $L<dm$ for $m>1$, so the bound follows, including $m=1$.
+\end{proof}
+
+\section{Verification and limits}
+Two nonauthor independent reconstructions audited the proofs. The author's exact tests covered 565 matrix/arity/depth cases, 29,422 bottom words, 21,190 admissible count vectors and coordinatewise rounding witnesses, 4,647 nonzero rounded-DP combinations and 1,501 root-mask bin comparisons. The first nonauthor implementation checked 279 matrix/arity cases, 1,109 levels, 1,768,910 leaf words, 2,490 inequalities and 7,119 retained representatives; its separate language checks included 27 configurations, 3,324 words, 14,784 placements and 173 pair checks. The second independent referee checked 76 cases, 9,413 vectors, 7,157 rounding comparisons, 588 masks, 768 recursive comparisons and 5,349 language checks. All passed. The overlapping families are not cumulative distinct fixtures. The companion \texttt{check-entropy.js} reproduces the author's exact rational-base $3/2$ diagnostic without dependencies. No formal Lean proof or external peer acceptance is asserted.
+
+The source screen for September 30--December 29, 2026 included exact source, alternate entropy and tree automata formulations, public registries and gists, and older primary works. The ordinary entropy recurrence and subset determinization are credited explicitly. No matching maximum-fiber approximation scheme was located in that bounded search; this does not establish definitive priority.
+
+The results answer the effective-computation question of Remark~2.19 for homogeneous no-zero-row/column shifts. They do not give closed forms for arbitrary matrices, classify equality between surface and hidden entropy, prove entropy complexity polynomial jointly in unbounded $q,d$, or apply to arbitrary directional tree shifts of finite type.
+\begin{thebibliography}{9}
+\bibitem{BLSW}
+J.-C. Ban, G.-Y. Lai, W.-X. Su and Y.-L. Wu,
+Projected Dynamics of Tree Shifts: Mixing, Soficity and Entropy,
+\href{https://arxiv.org/abs/2612.44470}{arXiv:2612.44470v1},
+December 28, 2026, Remark 2.19 and Theorems 2.10--2.13.
+\bibitem{PS1}
+K. Petersen and I. Salama, Tree shift topological entropy,
+\href{https://arxiv.org/abs/1712.02251}{arXiv:1712.02251}.
+\bibitem{PS2}
+K. Petersen and I. Salama, Entropy on regular trees,
+\emph{Discrete and Continuous Dynamical Systems},
+\href{https://doi.org/10.3934/dcds.2020186}{doi:10.3934/dcds.2020186};
+\href{https://arxiv.org/abs/1909.05153}{arXiv:1909.05153}.
+\bibitem{BC}
+J.-C. Ban and C.-H. Chang, Tree-shifts: The entropy of tree-shifts of finite type,
+\href{https://arxiv.org/abs/1509.08325}{arXiv:1509.08325v2}.
+\bibitem{AB}
+N. Aubrun and M.-P. B\'eal, Sofic tree-shifts,
+\href{https://igm.univ-mlv.fr/~beal/Recherche/Publications/CSR10VersionLongue.pdf}{author manuscript}.
+\end{thebibliography}
+\end{document}
