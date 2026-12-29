@@ -5,3 +5,5 @@ Answers the literal static open question in Biefel–Kuchlbauer–Liers–Waldm�
 [PDF](manuscript.pdf) · [LaTeX](manuscript.tex) · [Verification](VERIFICATION.md)
 
 **Status:** dual independent internal hard audits; provisional priority, not externally reviewed.
+
+**Companion:** [Exact unbounded separation of path and general-subpath PoR on the same instances, and dynamic transfer](Strict-Model-Separation-And-Dynamic-Transfer/README.md). Answers the source's second static comparison question for every Γ≥2; both fixed-horizon transfers use the credited source mechanism.
