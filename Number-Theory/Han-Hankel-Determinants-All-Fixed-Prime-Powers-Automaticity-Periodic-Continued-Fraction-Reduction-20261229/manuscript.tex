@@ -1,0 +1,203 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Res}{\operatorname{Res}}
+\title{Automaticity of Hankel determinants at every fixed prime-power modulus\\from a periodic continued-fraction reduction}
+\author{Blake Stone\\Independent researcher}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $p$ be prime and $R\ge1$. Suppose a sequence over $\mathbb Z/p^R\mathbb Z$ is $p$-automatic, and its reduction modulo $p$ has a rational generating function or an ultimately periodic Laurent continued fraction. We prove that the entire sequence of its Hankel determinants modulo $p^R$ is $p$-automatic, by an effective construction. We lift the periodic denominators, form a degree-ordered polynomial basis with invertible bounded Gram blocks modulo $p$, and expand a determinant in principal minors. At fixed precision, only minors of bounded order contribute. The result gives all truncated $p$-adic determinant valuations for quadratic reductions, including arbitrary 3-Mahler multipliers and their fixed shifts. In particular it supplies the higher-modulus automaton framework left unwritten in Han's revised Part K; no particular uncomputed valuation law is asserted.
+\end{abstract}
+\section{Statement and source scope}
+For a rapidly or slowly growing sequence $f=(f_m)_{m\ge0}$, or one valued in a finite ring, define
+\[
+ H_n(f)=\det(f_{i+j})_{0\le i,j<n},\qquad H_0(f)=1.
+\]
+No size bound on integer lifts is needed. We use the standard notion of $p$-automaticity: a finite deterministic automaton with output reads base-$p$ digits of the index. For arrays it reads synchronized, left-zero-padded digit tuples.
+\begin{theorem}\label{main}
+Let $p$ be any prime, $R\ge1$, $A=\Z/p^R\Z$, and let $f$ be an $A$-valued $p$-automatic sequence. Denote reduction modulo $p$ by a bar, and form the Laurent series
+\[
+ u=z^{-1}\sum_{m\ge0}\bar f_m z^{-m}\in\F_p((z^{-1})).
+\]
+If $u$ is rational or its polynomial continued fraction is ultimately periodic, then $(H_n(f))_{n\ge0}$ is $p$-automatic as an $A$-valued sequence. A finite automaton is effectively constructible from one for $f$ and a rational expression for $u$, or the finite preperiod and period of its continued fraction, respectively.
+\end{theorem}
+For integer coefficients the output lookup on $A$ also gives $\min(\nu_p(H_n(f)),R)$, with $\nu_p(0)=+\infty$. The theorem works at each fixed precision; it does not imply automaticity of an unbounded valuation sequence. The classical Laurent analogue of Lagrange's theorem, due to Artin \cite{artin,hcf}, supplies the periodicity hypothesis for quadratic irrational $u$.
+
+Han's \emph{Nonvanishing of the Hankel determinants of Mahler products} \cite{han}, in the revised author draft of 29 December 2026 \cite{revision}, explicitly discusses the need for an automaton modulo 27 in Part K, Section 7 (p.~242). His linked M4mod9 companion \cite{m4} proves a modulo-nine rule and automata for valuations at gap endpoints, and Part X extends the endpoint method to odd primes at precision $p^2$. Those results, the source's block basis, and classical continued-fraction facts are prior. Our contribution is automaticity of the \emph{entire} determinant residue sequence at \emph{all} fixed powers, including higher gap ranks and orders without gaps. It is not an efficiency bound or an assertion of automaticity for an arbitrary automatic Hankel input with no reduction hypothesis.
+
+Previous special automaticity results include Hu and Wei-Han \cite{ghw} on reduced determinants modulo two for digit products and He \cite{he} on ordinary binary digit-sum determinants at every fixed power of two, with division-free special digital recursions. These special results are explicitly credited; no first claim is made for them. We use the classical prime-power Cartier construction of rational coefficient arrays \cite{ry,ry2}, restated below.
+
+\section{Finite automatic array operations}
+All arrays in this section have a fixed number of nonnegative integer coordinates, read in synchronized base-$p$ notation. The padded representations have equal lengths, and an automaton may be made leading-zero invariant. Regular languages are closed under products, Boolean operations and projection; addition, comparison and multiplication by a fixed nonnegative integer are regular relations, as witnessed by finite carries (least-significant digit reading, with reversal of the finite output languages if needed). Thus arithmetic index relations used below are effective. Finite output operations on arrays are realized by product automata and a final output lookup.
+
+\begin{lemma}[Bounded weighted sums and unit products]\label{sum}
+Let $B$ be a finite commutative ring, and let $g(x,y)$ be a $B$-valued automatic array, with fixed tuple lengths for $x,y$. Suppose $\mathcal R(x,y)$ is regular, and there is a fixed $C$ such that all its allowed $y$ coordinates are at most $C(1+\max_i x_i)$. Then
+\[
+ S(x)=\sum_{y:\mathcal R(x,y)}g(x,y)
+\]
+is automatic. In particular this permits fixed-length sums over increasing index tuples below an input bound and unique bounded numerical substitutions. Cumulative products of automatic values in a finite abelian group are automatic.
+\end{lemma}
+\begin{proof}
+Use the common digit length of the visible variables and a fixed number of additional leading-zero columns sufficient to accommodate the bound on all hidden variables. Combine the automata for $g$ and the relation with output $g\,\mathbf1_{\mathcal R}$. Each visible digit column has a fixed matrix over $B$ obtained by summing the transition incidence matrices over all hidden digit columns. Multiplying these matrices transports a vector in the finite set $B^N$, where $N$ is the state count. Dotting with the output vector gives exactly the weighted sum: each allowed hidden integer tuple has a unique representation of the fixed padded length. Additional leading-zero columns are incorporated in the initial vector. The zero input may use its usual one-digit representation. This gives an effective deterministic finite output automaton.
+
+For cumulative products, separately count occurrences of each group element $v$ over indices $i<n$, modulo its order, using the sum construction in $\Z/\operatorname{ord}(v)\Z$ (order-one elements require no counter). The total product equals the product over the finite group elements of $v$ raised to these counts. The group is abelian. The output is a finite-table operation.
+\end{proof}
+
+\begin{lemma}[Rational coefficients at prime-power precision]\label{rational}
+Let $P,Q\in A[X_1,\ldots,X_d]$, with $Q(0)$ a unit. The entire multivariate coefficient array of $P/Q$ as a formal power series is $p$-automatic, with an effective automaton.
+\end{lemma}
+\begin{proof}
+Normalize $Q(0)=1$, and put $M=p^{R-1}$. The polynomial congruence
+\[
+ Q(X)^{pM}=Q(X^p)^M\quad\text{in }A[X]
+\]
+follows from the freshman's dream modulo $p$ and raising congruent polynomials to $p^{R-1}$; the latter increases divisibility to $p^R$ by binomial induction, including $p=2$. Here $X^p=(X_1^p,\ldots,X_d^p)$. Represent the initial series by $U/Q^M$ with $U=P Q^{M-1}$. For a digit vector $e\in\{0,\ldots,p-1\}^d$, the Cartier operator extracting coefficients at $pI+e$ and assigning them to $X^I$ satisfies
+\[
+ {\cal C}_e\!\left(\frac{U}{Q^M}\right)
+ =\frac{{\cal C}_e(UQ^{(p-1)M})}{Q^M}.
+\]
+This is obtained by replacing the denominator by $Q(X^p)^M$ and passing that series through the coefficient selection. In each variable the numerator degree is bounded by
+\[
+ D_i=\max\big\{\deg_{X_i}(P Q^{M-1}),M\deg_{X_i}Q\big\},
+\]
+since the new degree is at most
+$\lfloor(D_i+(p-1)M\deg_{X_i}Q)/p\rfloor\le D_i$.
+There are finitely many such numerators over $A$. Traversing the digit vectors least-significant first applies these Cartier transitions and outputs the constant coefficient. Reversing the regular language for each finite output gives a usual automaton. This is the standard prime-power Cartier method \cite{ry,ry2}.
+\end{proof}
+
+\section{A basis with automatic Gram entries}
+Assume first that $u$ is irrational and has ultimately periodic continued fraction
+\[
+ u=[0;a_1,a_2,\ldots],\qquad d_j=\deg a_j\ge1.
+\]
+Let $p_j/q_j$ be its convergents, with $q_{-1}=0,q_0=1$. Set
+\[
+ s_j=\deg q_j=\sum_{i=1}^j d_i,\qquad s_0=0,\qquad
+ D=\max_j d_j<\infty.
+\]
+Choose coefficientwise lifts $\widetilde a_j\in A[z]$ with their usual degrees and unit leading coefficients, respecting the same preperiod and period. Write
+\[
+ Q_{-1}=0,\quad Q_0=1,\quad Q_j=\widetilde a_j Q_{j-1}+Q_{j-2}.
+\]
+Then $\bar Q_j=q_j$, and $\deg Q_j=s_j$ with unit leading coefficient by induction and strictly increasing degrees. In this proof, polynomial degree over $A$ means the largest exponent with a nonzero coefficient; it behaves as usual in these products because the leading terms are units.
+
+The two-variable coefficient array $[z^h]Q_j(z)$ is automatic. In fact, if the eventual period length is $t$, for each fixed residue class $c$ beyond the preperiod the pair $(Q_{c+t\ell},Q_{c+t\ell-1})$ evolves by a fixed $2\times2$ polynomial matrix $M_c(z)$ at each increment of $\ell$. Summing those pairs in $Y$ uses
+\[
+ \sum_{\ell\ge0}Y^{t\ell}M_c(z)^\ell
+   =(I-Y^t M_c(z))^{-1}.
+\]
+Each inverse is a polynomial-matrix adjugate divided by $\det(I-Y^tM_c)$, which has constant term one. The identity holds in $A[z][[Y]]$. Summing the finitely many residue classes with factors $Y^c$, and the finite preperiod, proves that $\sum_{j\ge0}Q_j(z)Y^j$ is rational with denominator of constant term one. Lemma \ref{rational} applies in the two variables.
+
+For each integer $i\ge0$ choose the unique $k,a$ such that
+\[
+ i=s_k+a,\quad 0\le a<d_{k+1},
+ \qquad B_i(z)=z^a Q_k(z).
+\]
+The relation is regular: on each residue class of the ultimate period, $k=c+t\ell$ and $s_k=s_c+\lambda\ell$, where $\lambda$ is the sum of the period degrees. The preperiod is finite; the possible $a$ are bounded. All auxiliary indices are bounded linearly by $i$. Thus the array $b_{i,h}=[z^h]B_i(z)$ is automatic, by Lemma \ref{sum} and the coefficient array of $Q_k$ (negative coefficient indices mean zero). Each of the first $n$ polynomials $B_i$ has degree exactly $i$, with unit leading coefficient, so they form a triangular basis.
+
+Define the moment functional by $L(z^j)=f_j$, and the infinite Gram array
+\[
+ M_{ij}=L(B_i B_j)=
+   \sum_{a=0}^i\sum_{b=0}^j b_{i,a}b_{j,b} f_{a+b}.
+\]
+The output operations, addition relation and bounded weighted sums make $M_{ij}$ automatic as an $A$-valued array. Let $T_n$ be its change-of-basis matrix, with rows the coefficients of $B_0,\ldots,B_{n-1}$ in the monomial basis. Then $T_n$ is triangular with unit determinant
+\[
+ \det T_n=\prod_{i<n}b_{i,i}.
+\]
+The right hand side is automatic as a cumulative product in $A^\times$ by Lemma \ref{sum}. If $M_n$ is the leading $n\times n$ Gram matrix,
+\[
+ \det M_n=(\det T_n)^2 H_n(f).
+\]
+
+\section{Block structure modulo the prime}
+The following block basis is the one used in Han's source gap method \cite{revision,m4}. We give the elementary proof in this notation. The adjacent-convergent identity gives $e_k=q_k u-p_k$ of Laurent degree $-s_{k+1}$. For a Laurent series $\Res$ denotes its coefficient of $z^{-1}$. If $\ell<k$, $0\le a<d_{\ell+1}$, and $0\le b<d_{k+1}$, then
+\[
+ \bar L(z^{a+b}q_\ell q_k)
+ =\Res(z^{a+b}q_\ell e_k)=0.
+\]
+Indeed the Laurent degree on the right is at most
+\[
+ (s_{\ell+1}-1)+(d_{k+1}-1)-s_{k+1}\le-2.
+\]
+On the $k$-th diagonal block, indexed by $I_k=[s_k,s_{k+1})$, its entries are $\Res(z^{a+b}q_k e_k)$ for $0\le a,b<d_{k+1}$. As $\deg(q_k e_k)=-d_{k+1}$, these vanish for $a+b<d_{k+1}-1$ and are the same nonzero coefficient on the antidiagonal at $a+b=d_{k+1}-1$. Each full block is therefore invertible over $\F_p$. The infinite Gram array modulo $p$ is block diagonal with uniformly bounded block sizes. No exact block diagonality over $A$ is assumed.
+
+For any order $n$, let $j$ be the unique index such that $s_j\le n<s_{j+1}$ and put $r=n-s_j<D$. Define an $n\times n$ matrix $E_n$ as follows:
+\begin{enumerate}
+\item On each completed block $I_k$, $k<j$, use the entrywise fixed lift to $A$ of the corresponding block of $\bar M$.
+\item On the last, possibly empty partial block $[s_j,n)$, use the identity matrix of order $r$.
+\item Put zero between distinct blocks.
+\end{enumerate}
+These are invertible block diagonal matrices over $A$, because reduction of a completed block is invertible and the final identity is invertible.
+
+The entries of $E_n$ and $E_n^{-1}$ are automatic arrays on $(n,i,h)$ for $i,h<n$, extended by zero outside. To see this, use the regular descriptions of $I_k$ and their offsets. Within a completed block, select its at most $D^2$ entries of $\bar M$ by the uniquely specified bounded indices. A finite output table lifts them, and evaluates the determinant and inverse of this bounded block over the finite ring $A$. Off-block entries vanish, and the partial block is an identity. Thus no inverse of a large general automatic matrix is invoked. The determinant of the completed block indexed by $k$ is also an automatic unit as a function of $k$. By the cumulative-product part of Lemma \ref{sum},
+\[
+ \det E_n=\prod_{k<j}\det(E_n[I_k,I_k])
+\]
+is automatic, using the unique regular substitution for $j$ determined by $n$.
+
+\section{The bounded-minor expansion}
+Set
+\[
+ C_n=E_n^{-1}M_n-I_n.
+\]
+Its $(i,h)$ entry is an automatic array of $(n,i,h)$ on valid indices, by Lemma \ref{sum} applied to the multiplication over an index below $n$. Modulo $p$ every completed-block row of $C_n$ is zero, from the construction of $E_n$ and the source's block diagonality. Only the $r$ final rows can fail to be divisible by $p$.
+
+For every $n$ and every matrix over $A$ the principal-minor identity is
+\[
+ \det(I_n+C_n)
+   =\sum_{S\subseteq\{0,\ldots,n-1\}}\det C_n[S,S],
+ \tag{1}
+\]
+with empty determinant one. It follows by expanding the columns multilinearly, identity columns forcing complementary rows. If $S$ contains at least $R$ indices in completed-block rows, every permutation term of this minor contains at least $R$ factors divisible by $p$. It is therefore zero in $A$. For all remaining subsets,
+\[
+ |S|\le R-1+r\le R-1+D.
+ \tag{2}
+\]
+This is a fixed bound independent of $n$. This is the extra ingredient that makes arbitrary fixed moduli and gap ranks manageable.
+
+For each fixed $0\le m\le R-1+D$, encode an $m$-element subset by the unique increasing tuple $0\le i_1<\cdots<i_m<n$ and restrict to those having fewer than $R$ indices below $s_j$. This is a regular condition, since $m$ is fixed and $s_j$ is uniquely determined from $n$. Its determinant is a fixed sum over at most $m!$ permutations of products of entries of $C_n$, all automatic arrays. The bounded weighted sum of these determinants over the tuple variables is automatic by Lemma \ref{sum}. Summing over the finitely many $m$ implements (1), using (2); $m=0$ contributes one. We conclude that $\det(I_n+C_n)$ is automatic. Finally,
+\[
+ H_n(f)=\det E_n\ \det(I_n+C_n)\ (\det T_n)^{-2}.
+\]
+Every factor is automatic, and the inverse of a unit is a finite lookup over $A$. At $n=0$ all products are empty. This proves the irrational case of Theorem \ref{main}, with an effective construction.
+
+If $u$ is rational, the mod-$p$ coefficients satisfy a fixed linear recurrence for all sufficiently large indices. Every sufficiently late column of its infinite Hankel matrix is a linear combination of earlier columns; hence all finite Hankel ranks modulo $p$ are bounded by a computable integer $B$. For $n\ge B+R$ the determinant over $A$ vanishes: perform invertible row and column operations over $A$ lifting field elimination, so at least $n-B$ rows are zero modulo $p$. Each determinant term then vanishes modulo $p^R$. Thus the determinant residue sequence is eventually zero and its computable finite prefix yields an automaton. This completes the proof.
+
+\section{Mahler applications and what remains uncomputed}
+\begin{theorem}
+For every prime $p$, integer $e\ge1$, base $b=p^e$, and polynomial $\rho\in\Z[x]$ with $\rho(0)=1$, define $G(x)=\prod_{\ell\ge0}\rho(x^{b^\ell})$. If $\bar G$ is rational or quadratic over $\F_p(x)$, then for every fixed $R\ge1$ and every fixed left or right coefficient shift of $G$, all Hankel determinants modulo $p^R$ are $p$-automatic. In particular this holds for all 3-Mahler multipliers, and for every odd $p$ and $b=p^e$ whose multiplier satisfies
+$\bar\rho=\sigma^{(b-1)/2}$ with $\sigma\in\F_p[x]$, $\sigma(0)=1$.
+\end{theorem}
+\begin{proof}
+Write the multiplier coefficients as $c_i$, and let $g_m=0$ for negative $m$. The functional equation gives
+\[
+ g_{bm+a}=\sum_{i\equiv a\pmod b}c_i g_{m+(a-i)/b}.
+\]
+For a fixed integer $L>\deg(\rho)/(b-1)$, the finite vector of $g_{m+t}\bmod p^R$, $-L\le t\le0$, transforms for each digit into fixed linear combinations of these coordinates: the new index shift $(a+t-i)/b$ always belongs to $[-L,0]$ if integral. The recurrence remains valid at negative indices with the zero convention. This gives a base-$b$ output automaton. A base-$p^e$ automatic sequence is $p$-automatic by grouping digits with padding. Fixed shifts preserve automaticity by elementary regular arithmetic substitutions and zero extension.
+
+Modulo $p$, the functional equation and Frobenius imply $\bar G^{b-1}=\bar\rho^{-1}$. For base three this says $\bar G^2=\bar\rho^{-1}$. Under the general displayed odd-characteristic multiplier condition, the same quadratic identity $\bar G^2=\sigma^{-1}$ follows from the constant-one branch, since $(\bar G^2\sigma)^{(b-1)/2}=1$ and $(b-1)/2$ is prime to $p$. Thus these reductions are rational or quadratic. The reduction of each fixed shift remains in the same at-most-quadratic function field. Apply Theorem \ref{main}, whose irrational hypothesis for quadratic series is classical.
+\end{proof}
+
+In Han's specific Part K setting, this supplies a general mod-27 automaton, and analogously for every higher fixed modulus. More generally, any proposed $p$-automatic law for the truncated valuation can now be compared to the constructed automaton by a finite product-state equality test. Failure produces a counterexample index. For example, the periodic prediction of Conjecture 2.19 \cite[p.~275]{revision} can be tested at $R=3$ by such a finite procedure. We have not executed this potentially large computation and claim neither proof nor disproof of that particular numerical law. The construction is effective but does not give a practical automaton-size bound. If valuations are unbounded, testing all fixed truncations remains different from deciding all integer nonvanishing.
+
+\paragraph{Verification and credit.} Two independent nonauthor internal mathematical audits passed the complete proof, including the finite-ring Cartier identity, bounded padded weighted sums, leading-unit changes of basis, partial-block handling, and bounded principal minors. The research and manuscript used OpenAI AI assistance. The elementary automata operations, rational Cartier method, quadratic continued-fraction periodicity, and Han's modulo-prime block basis are established prior; the claimed source-specific extension is their combination yielding the full residue sequence at arbitrary fixed prime powers. External expert review and absolute priority remain open.
+
+\begin{thebibliography}{12}
+\bibitem{han} G.-N. Han, \emph{Nonvanishing of the Hankel determinants of Mahler products}, \href{https://arxiv.org/abs/2612.42464v1}{arXiv:2612.42464v1}, December 2026.
+\bibitem{revision} G.-N. Han, same title, revised 283-page author draft, 29 December 2026, immutable source commit \texttt{6029029c}, Part K, Section 7; Conjecture 2.19, p.~275.
+\bibitem{m4} G.-N. Han, \emph{A finite automaton for the Hankel determinants modulo 9 of 3-Mahler products}, 25 December 2026, \href{https://github.com/GuoniuHan/m4mod9}{M4mod9 author companion}, Theorem 1.1 and following automaton construction.
+\bibitem{artin} E. Artin, \emph{Quadratische K\"orper im Gebiete der h\"oheren Kongruenzen I}, Math.\ Z.\ 19 (1924), 153--206.
+\bibitem{hcf} G.-N. Han, \emph{Hankel continued fraction and its applications}, Adv.\ Math.\ 303 (2016), 295--321, \href{https://arxiv.org/abs/1406.1593}{arXiv:1406.1593}.
+\bibitem{ghw} Y. Hu and G. Wei-Han, \emph{On the automaticity of the Hankel determinants of a family of automatic sequences}, preprint (2018), \href{https://arxiv.org/abs/1806.05864}{arXiv:1806.05864}.
+\bibitem{he} Z. He, \emph{Finite-state and division-free recursions for digital Hankel determinants}, 12 December 2026, \href{https://worldresearchstate.com/research/papers/WRS-P007326/v/1/}{WRS-P007326-v1}, Theorem 1.
+\bibitem{ry} E. Rowland and R. Yassawi, \emph{Automatic congruences for diagonals of rational functions}, J.\ Th\'eor.\ Nombres Bordeaux 27 (2015), 245--288, \href{https://arxiv.org/abs/1310.8635}{arXiv:1310.8635}.
+\bibitem{ry2} E. Rowland and R. Yassawi, \emph{Algebraic power series and their automatic complexity II: modulo prime powers}, \href{https://arxiv.org/abs/2408.00750}{arXiv:2408.00750}, 2024.
+\end{thebibliography}
+\end{document}
+

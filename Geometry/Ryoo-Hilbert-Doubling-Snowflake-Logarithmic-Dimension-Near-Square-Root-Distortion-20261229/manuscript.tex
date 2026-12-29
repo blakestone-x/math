@@ -1,0 +1,216 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\ran}{ran}
+\setlength{\emergencystretch}{2em}
+\title{Near-square-root snowflake distortion in logarithmic dimension for doubling Hilbert subsets}
+\author{Blake Stone\\\small Independent research, with substantial OpenAI AI assistance}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a $K$-doubling subset of Hilbert space, its $(1-\epsilon)$-snowflake admits a Euclidean embedding in dimension $O(\log K/\theta)$ with distortion $C K^c\epsilon^{-1/2-\theta}$, for $0<\epsilon<1/2$ and $0<\theta<1$, where the constants are universal. This removes the additive $K^7$ dimension overhead in a recent theorem of Ryoo, at the expense of leaving the polynomial in $K$ unspecified. The main step is a smooth local cutoff construction whose gradients lie in a subspace of dimension $O(\log K)$: we use a local Gaussian sketch on a finite-dimensional span and estimate its radius error by chaining. A polynomially thin ambient collar allows this construction to be used in Ryoo's orthogonal-perturbation iteration.
+\end{abstract}
+
+\section{Introduction and statement}
+A metric space is $K$-doubling if every ball is covered by at most $K$ balls of half its radius. An embedding of $(X,d)$ into Euclidean space with distortion at most $D$ is a map $f$ for which, after a constant rescaling, $d(x,y)\le |f(x)-f(y)|\le D d(x,y)$ for all $x,y$. The $(1-\epsilon)$-snowflake of $X$ carries the metric $d^{1-\epsilon}$.
+
+Assouad's theorem \cite{assouad} establishes finite-dimensional embeddings of snowflakes. Naor and Neiman \cite{nn} showed that for general doubling metrics one can take target dimension $O(\log K/\theta)$ with distortion $O((\log K/\epsilon)^{1+\theta})$. Naor and Ren \cite[Conjecture 14]{nr} conjecture the stronger optimal-dimension distortion bound $O((\log K)^{1-\epsilon}/\sqrt{\epsilon})$. Within the special class of doubling subsets of Hilbert space, Ryoo \cite[Theorem 4]{ryoo} recently obtained distortion polynomial in $K$ times $\epsilon^{-1/2-\theta}$ and dimension $K^7+O(\log K/\theta)$. We improve the dimension in this last result.
+
+\begin{theorem}\label{main}
+There are universal constants $C,c>0$ with the following property. For every $K\ge2$, every $K$-doubling subset $X$ of a real Hilbert space, every $0<\epsilon<1/2$, and every $0<\theta<1$, the metric space $(X,|\cdot|^{1-\epsilon})$ admits an embedding in $\mathbb R^d$ with
+\[
+d\le \left\lceil C\frac{\log K}{\theta}\right\rceil,\qquad
+D\le C K^c\epsilon^{-1/2-\theta}.
+\]
+\end{theorem}
+In particular the dimension is logarithmic in the doubling constant for fixed $\theta$. Taking $\theta=\min(1/2,1/\log(1/\epsilon))$ also gives distortion $C K^c/\sqrt{\epsilon}$ in dimension $O(\log K(1+\log(1/\epsilon)))$. We do not obtain the sharp logarithmic dependence of the distortion on $K$ in \cite{nr}. This is distinct both from almost-isometric snowflake dimension reduction with dimension depending on $\epsilon$ (see e.g.\ \cite{brs}) and from the unsnowflaked Lang--Plaut problem, recently answered negatively \cite{oai}. 
+
+The proof modifies Ryoo's smooth orthogonal perturbation and iterative energy method \cite[Lemma 5]{ryoo}. The difference is a local low-rank sketch with a thin collar: the orthogonality condition removes only $O(\log K)$ target coordinates rather than the dimension of a span of the entire local net. We first work with finite $X$. Every finite subset of a $K$-doubling space satisfies the packing estimate
+\begin{equation}\label{pack}
+ |Z\cap B_R(x)|\le K^{C_0+\log_2(R/r)}
+ \quad (R\ge r>0,\ x\in X)
+\end{equation}
+for any $r$-separated $Z\subseteq X$ and an absolute constant $C_0$. This follows by iterating the doubling cover until its ball diameters are strictly below $r$. Thus, after passing to a finite-dimensional affine span, we may assume $X\subset\mathbb R^n$ has this property. Hereafter $C$ denotes any universal constant, and universal constant factors can be absorbed in a power of $K$ because $K\ge2$.
+
+\section{A low-rank local Gaussian sketch}
+\begin{lemma}\label{sketch}
+For each finite $X$ satisfying \eqref{pack} and $x_0\in X$, there exists a linear map $L:\mathbb R^n\to\mathbb R^m$ such that $m\le C\log K$, $\|L\|_{\rm op}\le C K^c$, and
+\begin{equation}\label{radius}
+ .9|x-x_0|-.01 \le |L(x-x_0)|
+ \le 1.1|x-x_0|+.01
+ \qquad (x\in X\cap B_8(x_0)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $Y=X\cap B_8(x_0)$. Fix a small absolute constant $r>0$, specified below. For $j\ge0$ choose a maximal $r2^{-j}$-separated set $Y_j\subseteq Y$ containing $x_0$. It covers $Y$ at that radius, and by \eqref{pack},
+\[
+ |Y_j|\le K^{C_1+j},\qquad C_1=\lceil\log_2(8/r)\rceil+C_0+1.
+\]
+Let $P_0$ be the orthogonal projection onto the span of $z-x_0$, $z\in Y_0$, of dimension $h\le K^{C_1}$. If $h=0$, all points of $Y$ are within distance $r$ of $x_0$, so the zero map suffices. Otherwise take an $m\times h$ Gaussian matrix $G$ with independent $N(0,1/m)$ entries, where $m=\lceil C_2(C_1+1)\log K\rceil$ and $C_2$ is a sufficiently large absolute constant, and set $L=GP_0$.
+
+For fixed nonzero $v$ in the span, the variable $m|Gv|^2/|v|^2$ has the $\chi_m^2$ law. Its elementary exponential-moment bound gives
+\[
+ \Pr\bigl(|Gv|\notin[.9|v|,1.1|v|]\bigr)\le2e^{-c_0m},
+ \qquad
+ \Pr(|Gv|>u|v|)\le e^{-c_0m u^2}\quad(u\ge2)
+\]
+with $c_0>0$ absolute. Indeed the moment-generating function of $\chi_m^2$ is $(1-2s)^{-m/2}$ for $s<1/2$; applying the Chernoff bound with fixed $s$ for the first inequality and with $s=1/4$ for the upper tail gives these estimates, decreasing $c_0$ if needed.
+
+Union bounding the first estimate over the coarse net gives radius preservation for every $z_0-x_0$, $z_0\in Y_0$, with failure probability at most $1/8$. For each $j\ge1$, apply the other estimate to all projected differences $P_0(z-w)$ for $z\in Y_j,w\in Y_{j-1}$, at stretch $u_j=4\sqrt{j+1}$. Their number is at most $K^{2C_1+2j}$. Since
+\[
+ \sum_{j\ge1} K^{2C_1+2j}e^{-16c_0m(j+1)}\le 1/8
+\]
+for sufficiently large $C_2$, simultaneously
+\begin{equation}\label{jumps}
+ |L(z-w)|\le4\sqrt{j+1}|z-w|
+ \quad(z\in Y_j,w\in Y_{j-1},j\ge1)
+\end{equation}
+except on an event of probability at most $1/8$. Zero projected vectors cause no problem. Also $\mathbb E\|G\|_F^2=h$, so $\|G\|_{\rm op}\le2\sqrt h$ with probability at least $3/4$. Fix a realization in the intersection of these three good events.
+
+For $x\in Y$, choose $z_j\in Y_j$ with $|x-z_j|\le r2^{-j}$. Then $|z_j-z_{j-1}|\le3r2^{-j}$ and eventually $z_j=x$ because $Y$ is finite. From \eqref{jumps},
+\[
+ |L(x-z_0)|\le12r\sum_{j\ge1}\sqrt{j+1}\,2^{-j}=C_3r
+\]
+with $C_3$ absolute independently of $r$. Since $P_0$ fixes $z_0-x_0$, coarse radius preservation and $|x-z_0|\le r$ imply \eqref{radius} upon first choosing $r$ such that $(1.1+C_3)r\le .01$. Now $C_1,C_2$ are absolute constants and the norm bound $2\sqrt h\le2K^{C_1/2}$ finishes the proof.
+\end{proof}
+The Gaussian estimates are classical; the chaining argument supplies control on \emph{all} points in a fixed local ball rather than just one net, without controlling the ambient dimension. The assertion is an additive-error estimate, not a globally multiplicative linear reduction.
+
+\section{Smooth cutoffs with a thin collar}
+Write $N_b(X)=\{z:\dist(z,X)<b\}$. Choose a universal polynomial $Q=CK^c\ge1$ that dominates the operator bounds of Lemma \ref{sketch}. Put $\eta=(1000Q)^{-1}$. Fix a smooth radial cutoff $\alpha:[0,\infty)\to[0,1]$ equal to one on $[0,.16]$ and zero on $[.30,\infty)$, and nonincreasing in between. Its radial extension is smooth, being constant near zero, with dimension-independent bounds on its first and second derivatives.
+
+Let $N$ be a maximal $1/8$-separated subset of $X$. For $x_0\in N$, take the corresponding $L_{x_0}$ and define on the collar $N_{\eta}(X)$
+\[
+ b_{x_0}(z)=
+ \begin{cases}
+ \alpha(|L_{x_0}(z-x_0)|),& |z-x_0|<4,\\
+ 0,& |z-x_0|\ge4.
+ \end{cases}
+\]
+If $1\le |z-x_0|<4$, take $x\in X$ with $|x-z|<\eta$. Then $x\in B_8(x_0)$ and \eqref{radius} gives
+\[
+ |L_{x_0}(z-x_0)|\ge .9(1-\eta)-.01-Q\eta>.30.
+\]
+Thus the cutoff is smooth across the artificial seam and vanishes outside $B_1(x_0)$ on the collar. From \eqref{radius} and the cutoff radii it equals one on $X\cap \overline B_{1/8}(x_0)$ and zero on $\{x\in X:|x-x_0|\ge3/8\}$. Throughout the collar,
+\begin{equation}\label{cutder}
+ |\nabla b_{x_0}|\le C Q,\qquad
+ \|\nabla^2b_{x_0}\|_{\rm op}\le C Q^2,\qquad
+ \nabla b_{x_0}\in\ran L_{x_0}^*.
+\end{equation}
+In particular the gradient spans at most $m\le C\log K$ dimensions. Any point of the collar belongs to at most $K^C$ of the supports: move to a nearest point of $X$ within $\eta$ and apply \eqref{pack} in a ball of radius $1+\eta$ to the $1/8$-separated centers.
+
+Choose a universal polynomial $P=P(K)\ge1$, enlarged if necessary so that it dominates $\eta^{-1}$, the overlap count times the derivative bounds in \eqref{cutder}, and all absolute constants in the ensuing perturbation estimates. The collar parameter $\eta$ is held fixed after the choice of $Q$.
+
+\section{The low-codimension perturbation}
+For a vector-valued map $\psi$ let $\|\nabla\psi\|_F$ be the Frobenius norm and $\|\nabla^2\psi\|_{\rm op}$ the supremum of the Hessian on pairs of unit input vectors.
+\begin{lemma}\label{perturb}
+Suppose $A\ge8$, $A\eta\ge4$, $M\ge2P/\eta$, $0<h_0\le1$, and $0<a\le1/32$. Let $\psi:N_{A\eta}(X)\to\mathbb R^d$ be $C^2$, with $\|\nabla\psi\|_F\le M$ and $\|\nabla^2\psi\|_{\rm op}\le h_0$. There exists a universal $C$ such that, if
+\begin{equation}\label{dimcond}
+ d\ge m+1+
+ C\log K\,\frac{1+\log(AM/a)}{\log(1/(8a))},
+\end{equation}
+there is a $C^2$ map $\phi:N_{\eta}(X)\to\mathbb R^d$ satisfying
+\begin{align}
+ |\phi|,\ \|\nabla\phi\|_F,\ \|\nabla^2\phi\|_{\rm op}&\le P, \label{phibd}\\
+ |\operatorname{tr}((\nabla\psi)^T\nabla\phi)|&\le P h_0, \label{cross}\\
+ |(\psi+\phi)(p)-(\psi+\phi)(q)|&\ge a
+ \quad (p,q\in X,\ 1\le|p-q|\le A). \label{separate}
+\end{align}
+\end{lemma}
+\begin{proof}
+For each $x_0\in N$ choose an independent random unit vector $v_{x_0}$ uniformly on the sphere of
+\[
+ V_{x_0}=\bigl(\nabla\psi(x_0)(\ran L_{x_0}^*)\bigr)^\perp
+ \subseteq\mathbb R^d.
+\]
+Its dimension is at least $d-m$. Put $\phi=\sum_{x_0\in N} b_{x_0}v_{x_0}$. The overlap and derivative estimates prove \eqref{phibd} deterministically. For \eqref{cross}, on the support of the bump the distance to $x_0$ is at most one, and the straight segment to $x_0$ lies in $N_{A\eta}(X)$ since $x_0\in X$ and $A\eta\ge4$. Thus $\|\nabla\psi(z)-\nabla\psi(x_0)\|_{\rm op}\le h_0|z-x_0|$. In the trace pairing with the rank-one derivative $v_{x_0}(\nabla b_{x_0})^T$, the part involving $\nabla\psi(x_0)$ is zero by orthogonality and \eqref{cutder}. The remaining contribution is bounded in absolute value by $h_0|\nabla b_{x_0}|$. Summing proves \eqref{cross}.
+
+To obtain separation, choose a maximal $\delta$-separated net $Z\subseteq X$, where $\delta=a/(8M)\le\eta/2$. For each unordered pair $x,y\in Z$ at distance between $1/2$ and $A+2$, the bad event is $|(\psi+\phi)(x)-(\psi+\phi)(y)|<2a$. Take $x_0\in N$ with $|x-x_0|\le1/8$. Then $b_{x_0}(x)=1$ and $b_{x_0}(y)=0$ because $|y-x_0|\ge3/8$. Conditional on all random vectors except $v_{x_0}$, the difference is $v_{x_0}$ plus a fixed vector. The sphere cap bound gives probability at most $(8a)^{d-m-1}$. For example, if the relevant ball of radius $2a$ meets the unit sphere, its intersection is within Euclidean distance $4a$ of a point on that sphere, and hence in a geodesic cap of radius $8a$. The polar area formula bounds the fraction of surface area of a cap of radius $u\le1$ on $S^{l-1}$ by $u^{l-1}$ for $l\ge2$ (integrate $\sin^{l-2}t\le t^{l-2}$ and compare to the full area).
+
+Each event uses only random vectors whose centers are within distance one of an endpoint. Hence a dependent event has one endpoint within distance two of an original endpoint, and its other endpoint within distance $A+2$ of that endpoint. By \eqref{pack} the dependency degree plus one is at most
+\[
+ 1+C\,\sup_{z\in X}|Z\cap B_2(z)|
+          \sup_{z\in X}|Z\cap B_{A+2}(z)|
+ \le K^{C(1+\log(AM/a))}.
+\]
+The symmetric Lov\'asz local lemma gives positive probability of avoiding all bad events under \eqref{dimcond} with $C$ sufficiently large. Fix a good realization.
+
+For $p,q\in X$ in the range of \eqref{separate}, choose $x,y\in Z$ within $\delta$ of the respective endpoints. They lie in the tested distance range. Each of the two straight endpoint segments is within the collar $N_\eta(X)$, where $\|\nabla(\psi+\phi)\|_{\rm op}\le M+P\le2M$. Each endpoint error is at most $2M\delta=a/4$, giving \eqref{separate}.
+\end{proof}
+
+\section{Multiscale iteration and proof of Theorem \ref{main}}
+For $\epsilon\ge K^{-10}$, the Naor--Neiman theorem with fixed tradeoff parameter $1/2$ gives dimension $O(\log K)$ and distortion $O((\log K/\epsilon)^{3/2})$, which is bounded by a universal polynomial in $K$ times $\epsilon^{-1/2-\theta}$. A finite subset of a $K$-doubling space has doubling constant at most $K^2$, by covering balls twice and choosing one point of the subset in each intersecting covering ball. Thus this argument applies to our finite subsets, as does \eqref{pack}. We may assume $\epsilon<K^{-10}$.
+
+Write $\beta=1-\epsilon$ and $t=\theta/2$. Fix
+\begin{equation}\label{params}
+ a=\frac{\epsilon^t}{32},\quad h_0=\frac1{100},\quad
+ A=C_4 P^4\epsilon^{-t},\quad M=C_5P^3\epsilon^{-1/2}
+\end{equation}
+for large absolute $C_4,C_5$. They satisfy the size conditions of Lemma \ref{perturb} and
+\begin{align}
+ (P+h_0)A^{-1-\epsilon}&\le h_0, \label{hessrec}\\
+ M^2+2Ph_0+P^2&\le M^2 A^{2\epsilon}, \label{energyrec}\\
+ 2P\sum_{j\ge1}A^{-j\beta}&\le a/2. \label{tail}
+\end{align}
+For \eqref{energyrec} use $A^{2\epsilon}-1\ge2\epsilon\log A$ and $M^2\epsilon=C_5^2P^6$. For \eqref{tail}, $\beta\ge1/2$ and $\epsilon^{-t\epsilon}\le e^{1/e}$ give
+\[
+ \frac{A^{-\beta}}{\epsilon^t}
+ =(C_4P^4)^{-\beta}\epsilon^{-t\epsilon}
+ \le \frac{e^{1/e}}{\sqrt{C_4}P^2}.
+\]
+Taking $C_4$ large and summing the geometric series proves \eqref{tail}. These choices also ensure \eqref{hessrec}, $A\eta\ge4$, and $M\ge2P/\eta$. As $\epsilon<K^{-10}$, the numerator $1+\log(AM/a)$ in \eqref{dimcond} is at most $C\log(1/\epsilon)$, while its denominator is $\log 4+t\log(1/\epsilon)\ge t\log(1/\epsilon)$. Consequently a fixed $d\le\lceil C\log K/\theta\rceil$ suffices throughout the construction.
+
+Rescale our finite set so that $\operatorname{diam}X\le1$, and choose $s\ge1$ with $A^s$ times its minimum positive separation at least one. Write $X_i=A^iX$ for $1\le i\le s$. Start with $\psi_0=0$ on $N_{A\eta}(X_1)$. Inductively apply Lemma \ref{perturb} on $X_i$ to $\psi_{i-1}$ to get $\phi_i$, and put
+\[
+ F_i=\psi_{i-1}+\phi_i\text{ on }N_\eta(X_i),\qquad
+ \psi_i(z)=A^\beta F_i(z/A)\text{ on }N_{A\eta}(X_{i+1}).
+\]
+Here $X_{i+1}=A X_i$ and each definition is on the stated collar. If the gradient and Hessian bounds for $\psi_{i-1}$ hold, \eqref{phibd}--\eqref{cross} and \eqref{energyrec} give
+\[
+ \|\nabla F_i\|_F^2\le M^2+2Ph_0+P^2\le M^2 A^{2\epsilon},
+ \quad \|\nabla^2F_i\|_{\rm op}\le P+h_0.
+\]
+The scaling factors $A^{-\epsilon}$ and $A^{-1-\epsilon}$, with \eqref{hessrec}, restore the required bounds on $\psi_i$. Also $F_i$ separates the pairs of points in $X_i$ with distances in $[1,A]$ by at least $a$.
+
+Define
+\[
+ f(x)=\sum_{i=1}^s A^{-i\beta}\phi_i(A^ix),\qquad x\in X.
+\]
+Unfolding the recurrence gives, for each $i$,
+\begin{equation}\label{unfold}
+ A^{i\beta} f(x)=F_i(A^ix)+
+ \sum_{j>i}A^{-(j-i)\beta}\phi_j(A^jx).
+\end{equation}
+Fix $p\ne q$ and write $\Delta=|p-q|$. There is $i\in\{1,\dots,s\}$ with $1\le A^i\Delta\le A$, by taking the first crossing of one (or $i=1$ when $\Delta=1$). Using \eqref{unfold}, \eqref{tail}, and the separation estimate,
+\[
+ |f(p)-f(q)|\ge (a/2)A^{-i\beta}
+ \ge (a/2) A^{-\beta}\Delta^\beta
+ \ge c P^{-4}\epsilon^{\theta}\Delta^\beta .
+\]
+The last step follows directly from $\beta\le1$, $A^{-\beta}\ge A^{-1}$, and $2t=\theta$.
+
+For the upper bound, if $\Delta>\eta$, the sum amplitude estimate gives $|f(p)-f(q)|\le 2P\sum_{i\ge1}A^{-i\beta}\le4P\le4P\eta^{-1}\Delta^\beta$. Otherwise choose $k\in\{1,\dots,s\}$ with $\eta\le A^k\Delta\le A\eta$, by first crossing $\eta$ (or $k=1$ if $\Delta=\eta$). This second scale selection is necessary for the thin collar. The straight segment between $A^kp$ and $A^kq$ lies in $N_{A\eta}(X_k)$, since every point of the segment is within at most $A\eta/2$ of one endpoint. Consequently the $\psi_{k-1}$ difference is bounded by $M A^k\Delta$. The current $\phi_k$ term and finer terms contribute at most $4P$ in \eqref{unfold}. As $A^k\Delta\ge\eta$ and $M\ge2P/\eta$, we conclude
+\[
+ |f(p)-f(q)|\le 3M(A^k\Delta)^\epsilon\Delta^\beta
+ \le3MA^\epsilon\Delta^\beta
+ \le C P^5\epsilon^{-1/2}\Delta^\beta ,
+\]
+where the last step uses $A^\epsilon\le (C_4P^4)^{1/2} e^{1/e}$. This also dominates the large-distance bound because $\eta^{-1}\le P$. The ratio of the upper and lower constants is at most $C P^9\epsilon^{-1/2-\theta}$, a polynomial in $K$ with a universal exponent, as desired.
+
+Finally every doubling metric space is separable, by choosing finite nets in the balls of integer radii around one fixed point. On each finite prefix of a countable dense subset of the Hilbert space subset $X$, construct the above map into the same dimension with the same distortion bound. Normalize its lower Lipschitz bound to one and translate the image of the first point to zero. A diagonal subsequence of the maps converges pointwise on the countable dense subset, since each fixed point has image in a common compact ball of $\mathbb R^d$. Both inequalities pass to the limit. Completeness of $\mathbb R^d$ and the upper bound extend the map uniquely to all of $X$, preserving both inequalities. This completes the proof of Theorem \ref{main}.
+
+\section*{Scope}
+The proof yields a dimension improvement at Ryoo's near-square-root exponent in $\epsilon$, but does not attain Naor--Ren's conjectured logarithmic distortion dependence on $K$. All constants in the polynomial distortion factor are universal, not dependent on the snowflake exponent or tradeoff parameter. The local sketches preserve radii only with an additive error on bounded pieces; neither the statement nor its proof asserts unsnowflaked linear or nonlinear dimension reduction. 
+
+\begin{thebibliography}{9}
+\bibitem{assouad} P. Assouad, Plongements lipschitziens dans $\mathbb R^n$, Bull. Soc. Math. France 111 (1983), 429--448.
+\bibitem{nn} A. Naor and O. Neiman, Assouad's theorem with dimension independent of the snowflaking, Rev. Mat. Iberoam. 28 (2012), 1123--1142.
+\bibitem{nr} A. Naor and K. Ren, A threshold phenomenon for embeddings of Euclidean snowflakes and impossibility of dimension reduction, arXiv:\href{https://arxiv.org/abs/2609.01079}{2609.01079} (2026).
+\bibitem{ryoo} S.-Y. Ryoo, Improved Assouad embeddings for doubling subsets of Hilbert space, arXiv:\href{https://arxiv.org/abs/2612.44237v1}{2612.44237v1} (December 2026).
+\bibitem{brs} Y. Bartal, B. Recht and L. J. Schulman, Dimensionality reduction: beyond the Johnson--Lindenstrauss bound, Proc. ACM-SIAM Symposium on Discrete Algorithms (2011).
+\bibitem{oai} OpenAI, A doubling Hilbert subset with no finite-dimensional bi-Lipschitz embedding, OpenAI Math Release preprint (September 25, 2026), cited in \cite{ryoo}.
+\end{thebibliography}
+\end{document}

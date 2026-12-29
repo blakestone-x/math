@@ -1,0 +1,26 @@
+import Full
+#print axioms ChenThresholdFormal.discriminant_transfer
+#print axioms ChenThresholdFormal.projection_transfer
+#print axioms ChenThresholdFormal.variance_identity
+#print axioms ChenThresholdFormal.prime7_square_exclusion
+#print axioms ChenThresholdFormal.integer_square_exclusion
+#print axioms ChenThresholdFormal.high_threshold_obstruction
+#print axioms ChenThresholdFormal.high_threshold_prime_power
+#print axioms ChenThresholdFormal.finite_projected_product
+#print axioms ChenThresholdFormal.all_high_projected_zero
+#print axioms ChenThresholdFormal.extract_add
+#print axioms ChenThresholdFormal.extract_period
+#print axioms ChenThresholdFormal.every_odd_extract
+#print axioms ChenThresholdFormal.every_even_extract
+#print axioms ChenThresholdFormal.all_positive_extract_nonzero
+#print axioms ChenThresholdFormal.pent94_exact
+#print axioms ChenThresholdFormal.table_p
+#print axioms ChenThresholdFormal.table_p2
+#print axioms ChenThresholdFormal.positive_offsets
+#print axioms ChenThresholdFormal.euler_uniqueness
+#print axioms ChenThresholdFormal.seedP_certified
+#print axioms ChenThresholdFormal.seedP2_certified
+#print axioms ChenThresholdFormal.explicit_nonzero_seeds
+#print axioms ChenThresholdFormal.coefficients_agree
+#print axioms ChenThresholdFormal.actual_seed_nonzero
+#print axioms ChenThresholdFormal.lower_extractions_nonzero

@@ -6,6 +6,17 @@
 
 **Priority correction (29 December):** [Allagan deficit-two asymptotics](Combinatorics/Allagan-Deficit-Two-Choice-Thresholds-0337-0344/README.md) are an independent certificate-based rediscovery of Yoon-Jong Lee's December 4–5 result; the eventual and exact finite threshold theorems remain distinct from that earlier work. The unrestricted sharp-adjunction conjecture was already refuted by [ElonSG/trureturing, PR #38249](https://github.com/the-omega-institute/trureturing/pull/38249) on December 2. Corrected PDFs, LaTeX and attribution are in the packet. No new claim on either earlier result.
 
+### 13:47 CST — general prime-power Hankel automata and logarithmic Hilbert snowflake dimension
+
+| Priority | Result | Scope and evidence |
+|---:|---|---|
+| 1 | [Hankel determinant automaticity modulo every fixed prime power](Number-Theory/Han-Hankel-Determinants-All-Fixed-Prime-Powers-Automaticity-Periodic-Continued-Fraction-Reduction-20261229/README.md) | If the input is p-automatic modulo p^R and its mod-p Laurent continued fraction is ultimately periodic or rational, the entire unnormalized determinant residue sequence is automatic. General bounded-minor/finite-ring automata construction fills source missing mod27 automaton in principle. Han mod9, Hu–Wei-Han mod2, He all powers of two for special binary digit sums and classical Cartier methods credited. **No explicit output certificate for Conjecture 2.19 yet.** |
+| 2 | [Near-square-root Hilbert snowflake distortion in logarithmic dimension](Geometry/Ryoo-Hilbert-Doubling-Snowflake-Logarithmic-Dimension-Near-Square-Root-Distortion-20261229/README.md) | Removes source additive K⁷ dimensional overhead: dimension O(log K/θ), distortion polynomial K times ε^(−1/2−θ), for doubling Hilbert subsets. Naor–Neiman weaker ε distortion and Ryoo multiscale method credited. No sharp log-K distortion or unsnowflaked Lang–Plaut claim. |
+| 3 | [Exact annealed equilibrium counts for bounded Lipschitz finite-knot activations](Mathematical-Physics/Touboul-Bounded-Lipschitz-Finite-Knot-Activations-Exact-All-Nonzero-Annealed-Equilibrium-Rate-20261229/README.md) | Extends the nonsmooth finite-piecewise-affine result to piecewise C², nonzero one-sided slopes and Hölder remainder near zero. Exact all-nonzero count rate from radial determinant suppression. No universal onset or quenched rate. |
+| 4 | [Chen Conjecture 4.2 structural threshold and four exact extraction seeds in Lean](Number-Theory/Chen-Generalized-Frobenius-Partitions-Conjecture42-Exact-Prime-Power-Thresholds-Mod7-20261229/lean/README.md) | Actual 25 local declarations, 50 standard-or-fewer reports, exact Euler recursion tables through 94 with uniqueness, finite projection algebra and all positive extraction nonzero conditional on the modular cycle. Full modular forms/Sturm and infinite projection remain prose and executable certificates. |
+
+All independent mathematical audits passed, priority provisional; external expert review not claimed.
+
 ### 13:40 CST — exact prime-power partition threshold, shifted Mahler questions, recurrent network equilibria
 
 | Priority | Result | Scope and verification |
