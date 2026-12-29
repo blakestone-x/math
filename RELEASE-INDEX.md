@@ -201,6 +201,9 @@
 
 **[Voting theory: exact eventual ranking ranges for every real positional scoring rule](Combinatorics/Karpov-Karabekyan-AllRealPositionalScoring-EventualRankingRange-20261229/README.md)** · Divisibility in the finitely generated score lattice is necessary and eventually sufficient, with explicit uniform threshold and exact least period. Rational case sharper; no exact small-voter or unit-majority result. Two cold audits. [Paper](Combinatorics/Karpov-Karabekyan-AllRealPositionalScoring-EventualRankingRange-20261229/paper.pdf).
 
+
+**[Gaussian excursion geometry: exact intrinsic volumes for all nondegenerate face maxima](Probability/Spodarev-Zaporozhets-GaussianExcursions-AllNondegenerateFaceMaxima-20261229/README.md)** · Proves Spodarev–Zaporozhets Eq63 interior all orders and resolves the mixed tangent/normal face regime on boxes, giving exact scale transition and constants. Two independent audits, source corner and earlier Euler priors credited. [Paper](Probability/Spodarev-Zaporozhets-GaussianExcursions-AllNondegenerateFaceMaxima-20261229/manuscript.pdf).
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
