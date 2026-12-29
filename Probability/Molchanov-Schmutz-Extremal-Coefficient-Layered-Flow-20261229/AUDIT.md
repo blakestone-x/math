@@ -1,0 +1,3 @@
+# Internal audit
+
+Two independent hard reviews of 13,862-byte proof reconstructed source Prop5.4 and Thm5.1, normalization and ordered caps, uniform layer-cut representation both directions, flow path decomposition, all zero-weight tails, forced absence on zero-coefficient support and sparse direct arcs vs deletion paths, polynomial exact rational coefficients/bit solution and measure extraction. Both pass. Source factorial LP and support-size bounds retained as prior, Yuen–Stoev–Cooley and Strokorb–Schlather credited. Direct source, own/Kelvin coordination only, rolling recent/historical and WRS exact/topic checks show no matching flow formulation. Internal audit not external peer review.

@@ -1,0 +1,268 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\title{Sharp extremal-coefficient bounds by layered flows\\ Polynomial-size formulations for sparse complete data}
+\author{Blake Stone\\{\small Independent research, with substantial OpenAI AI assistance}}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Molchanov and Schmutz characterize the smallest possible stable-tail dependence function
+at a fixed argument, given specified extremal coefficients, by a finite linear program
+indexed by all coordinate permutations. We replace this factorial indexing by an exact
+layered-flow formulation of size \(O(d^2 2^d)\), and of size \(O(d(k+1)^2)\) when the
+complete subset representation has \(k\) explicitly specified nonzero weights.
+For rational inputs this gives polynomial-time exact optimization and constructive optimal
+angular measures in the complete sparse-data model. Zero coordinates of the argument are
+included by separate cost-free layers. The sharp optimization problem, spectral layer
+identity and finite-atom reduction are prior; the contribution is the extended formulation
+and its input-size complexity.
+\end{abstract}
+
+\section{Problem and main result}
+Write \(D=\{1,\dots,d\}\) and
+\(\mathcal S=\{u\in[0,\infty)^d:\sum_i u_i=1\}\).
+An angular measure \(H\) on \(\mathcal S\) has unit coordinate moments,
+\(\int u_i\,dH=1\); its stable-tail dependence function is
+\[
+ \ell_H(x)=\int_{\mathcal S}\max_i x_i u_i\,dH(u),\qquad x\geq0.
+\]
+Given a family \(\mathcal A\) of nonempty subsets containing all singletons,
+and feasible data \(\theta(C)=\ell_H({\bf1}_C)\), \(C\in\mathcal A\),
+we wish to compute \(L(x)=\min_H \ell_H(x)\).
+The singleton values are one. With complete data, the equivalent subset
+representation consists of unique weights \(\tau_B\geq0\), indexed by
+nonempty \(B\subseteq D\), satisfying
+\[
+ \theta(C)=\sum_{B:B\cap C\ne\varnothing}\tau_B,\qquad
+ \sum_{B:i\in B}\tau_B=1.
+\]
+We use this standard Tawn--Molchanov representation \cite{SS,MS}.
+The weights can be supplied explicitly as a sparse list of nonzero weights,
+with all others zero.
+
+Proposition 5.4 of Molchanov--Schmutz \cite{MS} gives an exact LP with one
+vector for each of the \(d!\) coordinate orders, and a minimizing measure
+with at most \(\min(d!,|\mathcal A|)\) atoms. The source notes the size of
+this program. We use the same optimization problem and improve the
+formulation size, not the value of its sharp bound.
+
+\begin{theorem}
+For arbitrary feasible partial data and \(x\geq0\), \(L(x)\) is the value
+of a finite linear program with \(O(d^2 2^d)\) flow edges and nodes,
+plus \(|\mathcal A|\) coefficient equalities.
+If full subset weights are provided by a list of \(k\) nonzero entries,
+the formulation uses \(O(d(k+1)^2)\) flow variables and \(O(d(k+1))\) nodes,
+plus \(k\) layer equalities.
+With rational data the sparse complete-input formulation computes the exact
+optimum and an optimal angular atomic measure in polynomial bit complexity
+in the explicit input size. The same conclusion holds for a complete
+explicit table of \(\theta\)'s. An optimal measure can be reduced to at most
+\(|\mathcal A|\) atoms for partial data, or \(k\) for sparse full data.
+\end{theorem}
+This does not assert polynomial complexity in a succinct partial-data
+representation or strong polynomiality.
+
+\section{Layers, caps and paths}
+For \(v\geq0\), let \(B_t(v)=\{i:v_i>t\}\), and for each nonempty \(B\) let
+\(l_B(v)\) be the Lebesgue measure of \(\{t>0:B_t(v)=B\}\).
+The source's layer identity is
+\begin{equation}
+ v=\sum_B l_B(v){\bf1}_B,\qquad
+ \max_{i\in C}v_i=\sum_{B:B\cap C\ne\varnothing}l_B(v).                    \label{eq:layer}
+\end{equation}
+In complete data \(\int l_B(u)dH(u)=\tau_B\), by the uniqueness of the
+subset representation.
+A nonzero vector \(v\) represents the angular atom of mass
+\(\|v\|_1\) at \(v/\|v\|_1\). Its contribution to the objective is
+\(\max_i x_i v_i\), and its coefficient contributions are as in
+\eqref{eq:layer} by homogeneity.
+
+If \(x=0\), the optimum is zero. In the complete-data model a compatible
+measure is the sum of atoms \(\tau_B{\bf1}_B\); for partial data a feasible
+subset-weight LP with the prescribed hitting sums gives such a measure.
+Suppose henceforth some \(x_i>0\), let \(Z=\{i:x_i=0\}\) and \(b_i=1/x_i\)
+for \(i\notin Z\). List the distinct positive caps as
+\[
+ 0=c_0<c_1<\cdots<c_m=B_{\max},\qquad h_j=c_j-c_{j-1}>0,\quad m\leq d.
+\]
+Put \(E_j=Z\cup\{i\notin Z:b_i\geq c_j\}\).
+A path is a nested sequence \(A_1\supseteq\cdots\supseteq A_m\)
+with \(A_j\subseteq E_j\), including empty sets. Its vector
+\[
+ w=\sum_{j=1}^m h_j{\bf1}_{A_j}
+\]
+obeys \(w_i\le b_i\) for \(x_i>0\) and \(w_i\le B_{\max}\) otherwise.
+In particular \(\max_i x_i w_i\le1\).
+Nesting implies \(B_t(w)=A_j\) for almost every \(t\in(c_{j-1},c_j)\),
+so \(l_A(w)=\sum_{j:A_j=A}h_j\) for nonempty \(A\).
+Any vector \(q_A{\bf1}_A\), \(q_A\ge0\), with \(A\subseteq Z\) has zero cost.
+
+\section{Flow formulation}
+Construct a directed acyclic graph with nodes \((j,A)\), \(A\subseteq E_j\),
+source \(o\), sink \(t\); connect the source to layer 1, each
+\((j,A)\) to \((j+1,A')\) for \(A'\subseteq A\), and last layer to sink.
+Let nonnegative flows obey conservation at internal nodes.
+Write \(F\) for source outflow and \(p_{j,A}\) for node throughput.
+The LP is to minimize \(F\), with auxiliary variables \(q_A\ge0\)
+for each nonempty \(A\subseteq Z\), and the constraints
+\begin{equation}
+ \sum_j h_j\sum_{A:A\cap C\ne\varnothing}p_{j,A}
+ +\sum_{\substack{\varnothing\ne A\subseteq Z\\A\cap C\ne\varnothing}}q_A
+ =\theta(C),\qquad C\in\mathcal A.                                        \label{eq:LP}
+\end{equation}
+Only existing nodes are summed. Empty nodes carry no coefficient.
+
+For complete subset weights with active family
+\(\mathcal F=\{B:\tau_B>0\}\), of size \(k\), keep only nodes with
+\(A\in\mathcal F\cup\{\varnothing\}\) and zero-cost variables on
+\(\mathcal F\cap\{A:A\subseteq Z\}\). Replace \eqref{eq:LP} by
+\begin{equation}
+ \sum_{j:A\subseteq E_j}h_j p_{j,A}+q_A=\tau_A,\qquad A\in\mathcal F,        \label{eq:sparse}
+\end{equation}
+where absent variables are zero. Nonnegative contributions ensure
+all unlisted layer weights are zero. This is the pruned formulation.
+
+The direct inclusion graph has at most \(3^d\) arcs between any two layers.
+To compress the unpruned graph further, insert between consecutive layers
+a private Boolean-lattice DAG with nodes all subsets of \(D\).
+Connect each original layer node to its own transition subset; include the
+deletion edges \(U\to U\setminus\{i\}\), \(i\in U\), and connect transition
+subsets to the equal subsets of the next layer when those nodes exist.
+Transition nodes contribute no coefficients. A path through this graph
+can only decrease its subset, and every permitted inclusion has a deletion
+path, so the set of original layer sequences is unchanged.
+Each transition copy contains \(O(d2^d)\) arcs, giving
+\(O(d^2 2^d)\) graph size. In sparse data, use direct inclusion edges,
+at most \((k+1)^2\) between layers. Intermediate deletion subsets would
+not need to be active, but the direct arcs avoid them altogether.
+
+\section{Exactness}
+\subsection{From flows to angular measures}
+Every feasible nonnegative flow on a finite acyclic graph is a sum of
+source-to-sink path flows: follow positive arcs, remove a positive
+bottleneck flow, and repeat. Each removal eliminates at least one positive
+edge. The path weights sum to \(F\). A path of weight \(a\) contributes the
+vector \(a w\) as defined above; discard zero vectors. Add each nonzero
+vector \(q_A{\bf1}_A\) separately.
+The path-layer identity and homogeneity give precisely the layer
+weights in \eqref{eq:LP} or \eqref{eq:sparse}. Hence by \eqref{eq:layer}
+the resulting angular measure is compatible, including its unit
+coordinate moments. Its objective is at most \(F\), since each path has
+cost at most one before scaling, and the extra vectors cost zero.
+Thus \(L(x)\le F\) for every feasible flow.
+
+\subsection{From any compatible angular measure to a flow}
+Let \(H\) be compatible, possibly nonatomic, and write \(s(u)=\max_i x_i u_i\).
+For \(s(u)=0\), \(u\) is supported in \(Z\); use extra weights
+\(q_A^0=\int_{\{s=0\}}l_A(u)dH(u)\).
+For \(s>0\) normalize \(v=u/s\); thus \(v_i\le b_i\) for \(i\notin Z\).
+Set
+\[
+ v_i^0=\min(v_i,B_{\max}),\qquad v_i^{\rm tail}=(v_i-B_{\max})_+ .
+\]
+The tail is supported in \(Z\). Below \(B_{\max}\) the cuts agree with
+those of \(v^0\), and above \(B_{\max}\) they are exactly the translated tail cuts.
+Consequently \(l_A(v)=l_A(v^0)+l_A(v^{\rm tail})\).
+Use extra weights \(q_A^{\rm tail}=\int_{\{s>0\}}s l_A(v^{\rm tail})dH(u)\);
+they are finite, since \(s l_A(v^{\rm tail})\le\sum_i u_i=1\).
+Set \(q_A=q_A^0+q_A^{\rm tail}\).
+
+For each \(v^0\) independently sample \(T_j\) uniformly in
+\((c_{j-1},c_j)\), and let \(A_j=B_{T_j}(v^0)\).
+The cuts are nested because the intervals are ordered. If \(i\notin E_j\),
+its cap is at most \(c_{j-1}\) and its coordinate cannot exceed \(T_j\).
+Hence \(A_j\subseteq E_j\).
+For every nonempty \(A\) we have exactly
+\begin{equation}
+ \sum_j h_j\,\Pr(A_j=A\mid u)=l_A(v^0).                                   \label{eq:aver}
+\end{equation}
+This is just the Lebesgue integral over the disjoint cap intervals.
+
+For each possible cut sequence send path flow
+\(\int_{\{s>0\}}s(u)\Pr(\text{sequence}\mid u)\,dH(u)\).
+There are finitely many sequences, and the event probabilities are
+measurable by finite-dimensional integration.
+For the compressed graph take any fixed deletion order to implement
+an inclusion. The total flow is \(\int s\,dH=\ell_H(x)\).
+Equations \eqref{eq:aver} and the tail split give the original integrated
+layer weights exactly, and hence \eqref{eq:LP}.
+In complete sparse input, a zero layer weight has only nonnegative
+contributions, and each \(h_j>0\); therefore every unlisted nonempty
+node and zero-cost variable has zero throughput. All positive paths
+use only the permitted nodes, proving \eqref{eq:sparse} as well.
+
+Taking the infimum proves the opposite inequality.
+The LP is feasible and bounded below. It attains the minimum by the
+finite-dimensional polyhedral theorem; alternatively impose
+\(F\le\sum_i x_i\), which retains all measure-generated flows by the
+unit moments, and gives compactness because all node/arc throughputs
+are at most \(F\) and each nonzero \(q_A\le1\) by a singleton constraint.
+The first construction applied to an optimal flow gives a compatible
+measure with objective at most the optimum; equality follows from the
+definition of \(L(x)\). This proves exactness even when some \(x_i=0\).
+
+\section{Bit complexity and recovery}
+For a rational input, reciprocals of positive \(x_i\), sorting the caps,
+and their differences have polynomial bit complexity.
+The flow and layer equalities have coefficients \(0,\pm1\) or the
+rational \(h_j\)'s. Building the sparse graph by testing pairwise subset
+inclusion costs polynomial time in explicit set encodings.
+The rational LP has polynomial encoding length in the sparse complete
+input size. Standard polynomial-bit-complexity LP algorithms compute an
+exact rational optimum and rational basic feasible point.
+The flow decomposition uses at most the number of arcs paths and
+polynomially many rational subtractions: using a common denominator
+for all initial flow variables, all residual flows stay bounded and
+retain that denominator, whose bit length is at most the sum of the
+input denominators' bit lengths. Vector recovery and normalization
+preserve polynomial encoding lengths.
+
+One can then reduce atom count using an LP on the extracted nonzero
+simplex points. Its unknowns are positive masses, its columns are
+\((\max_{i\in C}u_i)_{C\in\mathcal A}\), or
+\((l_B(u))_{B\in\mathcal F}\) for the sparse complete model, and its
+objective is the given weighted maximum. An optimal basic solution has
+at most the rank of the constraint matrix nonzero components. Equivalently
+a dependence among positive columns permits a perturbation in either
+direction preserving constraints; optimality forces the corresponding
+objective change to vanish, and one can move until a mass disappears.
+Thus the support bounds are at most \(|\mathcal A|\) or \(k\).
+
+If instead the entire \(\theta\) table is given, the identity
+\[
+ \theta(D)-\theta(D\setminus C)=\sum_{\varnothing\ne B\subseteq C}\tau_B
+\]
+recovers all the weights by subset M\"obius inversion, with
+\(\theta(\varnothing)=0\). The fast subset transform uses \(O(d2^d)\)
+arithmetic operations, with polynomial bit growth in the explicit
+input size. Pruning zero entries then gives the claimed algorithm.
+
+\paragraph{Scope.}
+The source's Proposition 5.4 already proves exact optimization and
+finite atomic attainment, and its Section 6 identifies the objective
+at a prior as optimal classification accuracy.
+The present formulation also computes the sharp lower accuracy for such
+observations, using that existing interpretation.
+Yuen--Stoev--Cooley \cite{YSC} are an antecedent for spectral
+semi-infinite programming and finite support in extremal-risk optimization.
+This work makes no claim about the complexity of all succinct partial
+coefficient instances. Two independent internal mathematical reviews
+checked the proof; the source-specific priority search found no matching
+layered-flow reduction, but priority and external verification remain provisional.
+
+\begin{thebibliography}{9}
+\bibitem{MS} I. Molchanov and M. Schmutz, H\"usler--Reiss meet Black--Scholes,
+arXiv:2612.44673v1 (2026), Sections 5.2--5.4 and 6.
+\url{https://arxiv.org/abs/2612.44673}.
+\bibitem{SS} K. Strokorb and M. Schlather, An exceptional max-stable process
+fully parameterized by its extremal coefficients, \emph{Bernoulli}
+21 (2015), 276--302.
+\bibitem{YSC} R. Yuen, S. Stoev and D. Cooley, Distributionally robust inference
+for extreme Value-at-Risk, \emph{Insurance: Mathematics and Economics}
+92 (2020),70--89. \url{https://arxiv.org/abs/1902.05853}.
+\end{thebibliography}
+\end{document}

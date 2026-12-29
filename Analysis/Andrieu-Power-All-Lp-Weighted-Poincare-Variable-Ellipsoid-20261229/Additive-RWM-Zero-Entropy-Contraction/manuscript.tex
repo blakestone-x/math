@@ -1,0 +1,223 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\KL}{D}
+\title{No uniform entropy contraction for fixed additive random-walk Metropolis kernels, even on smooth strongly log-concave targets}
+\author{Blake Stone \\ \small Independent research, with AI-assisted mathematical discovery and checking}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A strongly log-concave target with a globally Lipschitz score satisfies a classical diffusion logarithmic Sobolev inequality. Nevertheless, every fixed symmetric additive random-walk Metropolis kernel targeting it has relative entropy contraction coefficient exactly one, for every fixed positive number of iterations and every finite time of its rate-one jump semigroup. Its modified logarithmic Sobolev constant is zero. The KL obstruction persists even for initial laws with arbitrarily small positive relative entropy. No density, tail or moment assumption on the additive proposal is needed. The underlying obstruction applies more generally to any invariant kernel whose conditional mean squared displacement is locally bounded and subquadratic at infinity. The argument uses translated target laws and relative entropy duality. This identifies a limitation on entropy extensions of diffusion-to-chain comparison methods; it does not preclude warm-start mixing estimates.
+\end{abstract}
+
+\section{Setting}
+Andrieu and Power \cite{AP} develop a direct transfer of diffusion Poincar\'e inequalities to Markov kernels and ask in Section 6 about entropy and logarithmic Sobolev extensions. A positive entropy result needs assumptions beyond the classical (unweighted) target diffusion inequality. We exhibit a general obstruction and apply it to every fixed symmetric additive proposal.
+
+Write
+\[
+ \pi(dx)=Z^{-1}\exp[-V(x)]\,dx,\qquad
+ V\in C^2(\mathbb R^d),\qquad
+ 0<mI\preceq \nabla^2 V(x)\preceq LI \quad (0<m\le L<\infty).
+\]
+For a $\pi$-invariant Markov kernel $P$, let
+\[
+ M_2(x)=\int |y-x|^2P(x,dy),\qquad
+ \eta_{\rm KL}(P)=
+ \sup_{\nu:\,0<\KL(\nu\|\pi)<\infty}
+ \frac{\KL(\nu P\|\pi)}{\KL(\nu\|\pi)}.
+\]
+Here $\KL$ denotes relative entropy and $\nu P$ is the law after one transition. Invariance and the data processing inequality imply $\eta_{\rm KL}(P)\le1$.
+
+For a reversible kernel define the entropy dissipation
+\[
+ \mathcal E_P(f,\log f)=
+ \tfrac12\int \pi(dx)P(x,dy)
+   [f(y)-f(x)][\log f(y)-\log f(x)],
+ \quad
+ \Ent_\pi f=\int f\log(f/\pi f)\,d\pi.
+\]
+A positive modified logarithmic Sobolev constant means that
+$\Ent_\pi f\le C\mathcal E_P(f,\log f)$ for some finite $C$ and all positive tests. This differs from the usual diffusion logarithmic Sobolev inequality and from a bounded discrete-time kernel's ordinary quadratic-form logarithmic Sobolev inequality.
+
+We credit the classical Bakry--\'Emery diffusion inequality, the entropy variational principle, Metropolis detailed balance, and the remote-row obstruction of He \cite{He} for hockey-stick profiles of additive Metropolis kernels. Our statements concern relative entropy and its dissipation, not the hockey-stick divergence. They also differ from the positive entropy contraction results for heat-bath Gibbs and hit-and-run kernels of Ascolani, Lavenant and Zanella \cite{ALZ}.
+
+\section{Subquadratic displacement implies no entropy contraction}
+\begin{theorem}\label{thm:main}
+Suppose $P$ is $\pi$-invariant, $M_2$ is locally uniformly bounded, and
+\[
+ M_2(x)=o(|x|^2)\qquad(|x|\to\infty).
+\]
+For every integer $k\ge1$ and every $t>0$,
+\[
+ \eta_{\rm KL}(P^k)=\eta_{\rm KL}(\exp[t(P-I)])=1 .
+\]
+If $P$ is reversible, its modified logarithmic Sobolev constant is zero, even when the inequality is restricted to positive bounded tests bounded away from zero.
+\end{theorem}
+\begin{proof}
+Translate the minimizer of $V$ to the origin and subtract the minimum. Strong convexity and smoothness give
+\[
+ V(0)=0,\quad \nabla V(0)=0,\quad
+ \frac m2|x|^2\le V(x)\le\frac L2|x|^2,\quad
+ |\nabla V(x)|\le L|x|.
+\]
+All target moments are finite. Integration by parts gives $\int\nabla V\,d\pi=0$: the derivatives of $e^{-V}$ are integrable and the boundary terms vanish by Gaussian decay.
+
+Fix a unit vector $v$ and let $X_0=Y+Rv$ for $Y\sim\pi$, $R\ge1$. Write $\nu_R$ for its law and $f_R=d\nu_R/d\pi$. Then
+\[
+ f_R(x)=e^{V(x)-V(x-Rv)},\qquad
+ D_R:=\KL(\nu_R\|\pi)
+   =\mathbb E[V(Y+Rv)-V(Y)].
+\]
+Taylor's formula and $\int\nabla V\,d\pi=0$ imply
+\begin{equation}\label{eq:DR}
+ \frac m2R^2\le D_R\le\frac L2R^2,\qquad
+ \mathbb E V(X_0)=D_R+\pi V.
+\end{equation}
+For every $\epsilon>0$, the displacement assumption implies a global bound
+\begin{equation}\label{eq:displ}
+ M_2(x)\le\epsilon |x|^2+C_\epsilon.
+\end{equation}
+Indeed it holds at infinity by the assumption and on the remaining compact set by local boundedness.
+
+Consider the Markov chain started from $X_0$. Since $M_2(x)\le C(1+|x|^2)$, the inequality
+\[
+ \mathbb E|X_{j+1}|^2\le
+ 2\mathbb E|X_j|^2+2\mathbb E M_2(X_j)
+\]
+shows by induction that $\mathbb E|X_j|^2\le C_2 A^j R^2$ for constants $C_2<\infty$, $A>1$ independent of $R,j$. Now fix $j$. Dividing \eqref{eq:displ}, integrated against the law of $X_j$, by $R^2$ gives
+\[
+ \limsup_{R\to\infty}
+ \frac{\mathbb E|X_{j+1}-X_j|^2}{R^2}
+ \le C_2 A^j\epsilon.
+\]
+Taking $\epsilon\downarrow0$ and summing the increments with Cauchy--Schwarz therefore yields
+\begin{equation}\label{eq:fixed}
+ \mathbb E|X_k-X_0|^2=o(R^2)
+ \qquad(k\text{ fixed}).
+\end{equation}
+The upper Hessian bound gives
+\[
+ |V(X_k)-V(X_0)|
+ \le L|X_0|\,|X_k-X_0|+\tfrac L2|X_k-X_0|^2.
+\]
+Thus Cauchy--Schwarz, \eqref{eq:fixed} and \eqref{eq:DR} imply
+$\mathbb EV(X_k)=D_R+o(R^2)$.
+
+For $\delta\in(0,1)$ use the relative entropy variational inequality with test $(1-\delta)V$:
+\begin{equation}\label{eq:gibbs}
+ \KL(\nu_RP^k\|\pi)\ge
+ (1-\delta)\mathbb EV(X_k)
+ -\log\int e^{(1-\delta)V}\,d\pi.
+\end{equation}
+The logarithm is finite since $\int e^{-\delta V}\,dx<\infty$.
+The test may be justified by first truncating $V$ at a finite level and taking an increasing limit, using the finite second moments above. Dividing by $D_R$ and using \eqref{eq:DR} gives a limit inferior at least $1-\delta$. Since $\delta$ is arbitrary and data processing gives the upper bound one,
+\[
+ \lim_{R\to\infty}\frac{\KL(\nu_R P^k\|\pi)}{\KL(\nu_R\|\pi)}=1.
+\]
+
+To treat continuous time, take $K$ independent of the chain with Poisson law of mean $t$. The law of $X_K$ is $\nu_R\exp[t(P-I)]$. The bound
+\[
+ \mathbb E|X_k-X_0|^2/R^2\le C'(A^k+1)
+\]
+from the second moment recursion is integrable under the fixed Poisson law. Dominated convergence and \eqref{eq:fixed} show that
+$\mathbb E|X_K-X_0|^2=o(R^2)$.
+Repeating the potential and entropy estimates proves the continuous-time assertion.
+
+Finally assume reversibility. Since
+\[
+ \nabla\log f_R(x)=\nabla V(x)-\nabla V(x-Rv),
+\]
+the function $\log f_R$ is globally $LR$-Lipschitz. Detailed balance gives
+\begin{align*}
+ \mathcal E_P(f_R,\log f_R)
+ &=\int\nu_R(dx)P(x,dy)[\log f_R(x)-\log f_R(y)]\\
+ &\le LR\int\nu_R(dx)P(x,dy)|y-x|\\
+ &\le LR[\mathbb E M_2(X_0)]^{1/2}=o(R^2).
+\end{align*}
+Both terms in the symmetrization are absolutely integrable, by the Lipschitz bound, the second moment estimate and reversibility. The last equality follows from \eqref{eq:displ} just as in the fixed-step estimate. But $\Ent_\pi f_R=D_R\ge mR^2/2$, so the ratio of dissipation to entropy tends to zero.
+
+For bounded positive tests use $f_{R,j}=\min(j,\max(j^{-1},f_R))$. Clipping shrinks both the difference of values and the difference of logarithms and preserves their common sign. Consequently $\mathcal E_P(f_{R,j},\log f_{R,j})\le\mathcal E_P(f_R,\log f_R)$. The clipped masses converge to one by domination by $f_R+1$. Applying Fatou's lemma to $u\log u+1/e\ge0$ yields
+$\Ent_\pi f_R\le\liminf_j\Ent_\pi f_{R,j}$. A finite modified Sobolev constant valid for all clipped tests would thus hold for each $f_R$, a contradiction.
+\end{proof}
+
+\section{Obstruction inside every relative entropy ball}
+\begin{corollary}
+For either $T=P^k$ or $T=\exp[t(P-I)]$ of Theorem \ref{thm:main} and any $b>0$,
+\[
+ \sup_{\nu:\,0<\KL(\nu\|\pi)\le b}
+       \frac{\KL(\nu T\|\pi)}{\KL(\nu\|\pi)}=1 .
+\]
+There exist initial laws with relative entropy tending to zero for which the ratio tends to one. For every $b_0>0$ there also exist initial laws with relative entropy tending to $b_0$ and ratio tending to one.
+\end{corollary}
+\begin{proof}
+For any $e\in(0,1)$ and $\nu$ of finite relative entropy, the chain rule for a Bernoulli selector $B$ with parameter $e$, followed by a sample from $\nu$ if $B=1$ and from $\pi$ otherwise, gives
+\[
+ e\KL(\nu\|\pi)-H_{\rm B}(e)
+ \le \KL((1-e)\pi+e\nu\|\pi)
+ \le e\KL(\nu\|\pi).
+\]
+Indeed the difference between the upper bound and the middle term is the mutual information between the selector and the sample, bounded by its Bernoulli entropy $H_{\rm B}(e)$.
+
+Take the translated laws $\nu_R$ of the theorem, and put $e_R=D_R^{-2}$ for sufficiently large $R$. Then $\mu_R=(1-e_R)\pi+e_R\nu_R$ has relative entropy $\sim e_R D_R\to0$, since
+\[
+ H_{\rm B}(e_R)/(e_R D_R)
+ =O((1+\log D_R)/D_R)\to0.
+\]
+By invariance, $\mu_R T=(1-e_R)\pi+e_R\nu_R T$. The same mixture inequality and $\KL(\nu_R T\|\pi)/D_R\to1$ show
+$\KL(\mu_R T\|\pi)/\KL(\mu_R\|\pi)\to1$.
+The restricted coefficient assertion follows since the denominator is positive for all large $R$. Taking $e_R=b_0/D_R$ instead gives the last claim by the same argument.
+\end{proof}
+This is a restriction by relative entropy, not a fixed pointwise likelihood-ratio (warm-start) bound.
+
+\section{Every symmetric additive proposal}
+\begin{corollary}\label{cor:rwm}
+Let $Q$ be any fixed symmetric Borel probability on $\mathbb R^d$. Consider the random-walk Metropolis kernel proposing $x+z$, $z\sim Q$, accepting with probability
+\[
+ \alpha(x,z)=1\wedge\exp[V(x)-V(x+z)].
+\]
+Under the target assumptions of Theorem \ref{thm:main}, every such kernel satisfies its conclusions. No absolute continuity, finite proposal moments or irreducibility is required.
+\end{corollary}
+\begin{proof}
+By symmetry of $Q$ and translation invariance of Lebesgue measure, the accepted measure on pairs is invariant under $(x,z)\mapsto(x+z,-z)$:
+\[
+ Z^{-1}\min(e^{-V(x)},e^{-V(x+z)})\,dx\,Q(dz).
+\]
+The rejected part is on the diagonal, so detailed balance holds.
+
+Center the minimizer as above. Strong convexity yields
+\[
+ V(x+z)-V(x)
+ \ge \nabla V(x)\cdot z+\tfrac m2|z|^2
+ \ge -L|x||z|+\tfrac m2|z|^2.
+\]
+For $|z|\ge C|x|$ with $C=4L/m$, the final expression is at least $m|z|^2/4$. In particular,
+\begin{align*}
+ M_2(x)
+ &=\int |z|^2\alpha(x,z)\,Q(dz)\\
+ &\le \int_{|z|\le C|x|}|z|^2\,Q(dz)
+ +\sup_{r\ge0} r^2e^{-mr^2/4}.
+\end{align*}
+The right-hand side is locally bounded. Dividing its first term by $|x|^2$, the integrand is at most $C^2$ and tends to zero at every fixed $z$. Bounded convergence gives $M_2(x)=o(|x|^2)$, even when $\int|z|^2Q(dz)=\infty$. Theorem \ref{thm:main} applies.
+\end{proof}
+
+\section{Interpretation and scope}
+The ordinary diffusion logarithmic Sobolev inequality for $\pi$ follows from the uniform lower Hessian bound by the Bakry--\'Emery criterion \cite{BGL}. Nevertheless, the fixed additive Metropolis transition cannot simultaneously provide a uniform multiplicative relative entropy decay for all initial densities. The obstruction reflects the large-translation cost of order $R^2$, together with accepted displacements which are $o(R)$ in quadratic mean. The result includes proposals of arbitrarily large \emph{fixed} scale, even heavy-tailed or singular proposals, and cannot be removed by grouping a finite number of transitions.
+
+It does not exclude geometric ergodicity, spectral-gap or warm-start estimates, nor entropy convergence for a specific initial law. It makes no general assertion about position-dependent, Langevin or preconditioned Crank--Nicolson proposals. The positive variable-metric entropy transfer obtained in the companion work remains a conditional result requiring a weighted diffusion entropy inequality and suitable domination assumptions; no inconsistency is involved.
+
+\paragraph{Attribution and verification.}
+The diffusion-to-chain question is from \cite{AP}; its Poincar\'e comparison is not ours. The escaping-row mechanism in the distinct hockey-stick divergence setting is present in \cite{He}; we make no priority claim for that mechanism. The present scoped theorem concerns the fixed-reference KL coefficient at every finite number of iterations and continuous jump time, and directly the modified log-Sobolev dissipation for the whole additive class. The proof was produced with AI assistance and received independent internal mathematical checks. It is not externally peer reviewed or fully formally verified.
+
+\begin{thebibliography}{99}
+\bibitem{AP} C. Andrieu and S. Power, \emph{A direct approach to transferring Poincar\'e inequalities from diffusions to Markov chains}, arXiv:2612.42881v1 (2026), \url{https://arxiv.org/abs/2612.42881v1}.
+\bibitem{He} Z. He, \emph{Nonlinear hockey-stick profiles for Metropolis kernels}, Proposition 2, WRS-P010404-v1 (2026), \url{https://worldresearchstate.com/research/papers/WRS-P010404/v/1/}.
+\bibitem{ALZ} F. Ascolani, H. Lavenant and G. Zanella, \emph{Entropy contraction of the Gibbs sampler under log-concavity}, arXiv:2410.00858v2 (2026), \url{https://arxiv.org/abs/2410.00858v2}.
+\bibitem{BGL} D. Bakry, I. Gentil and M. Ledoux, \emph{Analysis and Geometry of Markov Diffusion Operators}, Springer, 2014.
+\end{thebibliography}
+\end{document}
+

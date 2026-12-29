@@ -1,0 +1,25 @@
+import Full
+#print axioms ChainClosure.pre_eq
+#print axioms ChainClosure.suf_eq
+#print axioms ChainClosure.pre_card_ge
+#print axioms ChainClosure.suf_card_ge
+#print axioms ChainClosure.pre_suf_same
+#print axioms ChainClosure.opposite_union
+#print axioms ChainClosure.lower3
+#print axioms ChainClosure.top_suffix
+#print axioms ChainClosure.top_nonempty
+#print axioms ChainClosure.single_top_witness
+#print axioms ChainClosure.adjacent_top_witness
+#print axioms ChainClosure.exact_min3
+#print axioms ChainClosure.non_extreme_bound
+#print axioms ChainClosure.extreme_A_extension_bound
+#print axioms ChainClosure.extreme_D_extension_bound
+#print axioms ChainClosure.threshold3
+#print axioms ChainClosure.force_extreme
+#print axioms ChainClosure.only_A_lower
+#print axioms ChainClosure.only_D_lower
+#print axioms ChainClosure.no_nested3
+#print axioms ChainClosure.actualRow0
+#print axioms ChainClosure.actualRow1
+#print axioms ChainClosure.actualRow2
+#print axioms ChainClosure.actualClosure_eq

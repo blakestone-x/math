@@ -17,6 +17,13 @@
 - **[Exact finite-dimensional passive heat trace rank criterion](Analysis/Liu-Wu-Passive-Heat-Trace-Generic-Finite-Dimensional-Rank-20261229/README.md):** generic nonnegative reference for arbitrary finite 3D absorption and time-contrast spaces and admissible fixed nonnegative q*, source visibility exactly the full-rank method condition. [Lean finite evaluation selection](Analysis/Liu-Wu-Passive-Heat-Trace-Generic-Finite-Dimensional-Rank-20261229/Lean/EvaluationQuotient/README.md); source PDE trace and Runge prior, no global identifiability/noise claim.
 
 
+### New proof candidates for outside review (29 December, 07:17 CST)
+
+- **[Additive random-walk Metropolis entropy obstruction](Analysis/Andrieu-Power-All-Lp-Weighted-Poincare-Variable-Ellipsoid-20261229/Additive-RWM-Zero-Entropy-Contraction/README.md):** zero MLSI and worst-case finite-time entropy coefficient1 even inside arbitrarily small initial KL balls, every fixed symmetric proposal and uniformly strongly log-concave smooth target. Remote-row hockey-stick antecedent credited.
+- **[Layered-flow sharp extremal-coefficient LP](Probability/Molchanov-Schmutz-Extremal-Coefficient-Layered-Flow-20261229/README.md):** exact source factorial sharp pointwise STDF bound reformulated with polynomial complexity in explicit complete/sparse coefficient data; prior sharp LP and support bounds credited.
+- **[Actual full two-chain nonnested theorem in Lean](Discrete-Mathematics/Couch-Kalinowski-EtAl-Comparable-Closure-Products-Of-Chains-20261229/Lean/ChainClosure/README.md) and [finite entropy–Fisher transfer in Lean](Analysis/Andrieu-Power-All-Lp-Weighted-Poincare-Variable-Ellipsoid-20261229/Direct-Entropy-Contraction/Lean/EntropyTransfer/README.md):** 24 and 11 declarations respectively; broader three-chain/stochastic or continuous kernel prose.
+
+
 ### New proof candidates for outside review (29 December, 07:13 CST)
 
 - **[Infinite discrete spectrum of mixed fractional half-cylinders](Analysis/Ignatev-Nazarov-Nichitenko-Tursunbaev-Fractional-Half-Cylinder-Infinite-Discrete-Spectrum-20261229/README.md):** universal negative answer to source uniqueness conjecture (every bounded Lipschitz base, all s and both boundary forms), quantitative lower counting law. Source one-eigenvalue proof and threshold credited.

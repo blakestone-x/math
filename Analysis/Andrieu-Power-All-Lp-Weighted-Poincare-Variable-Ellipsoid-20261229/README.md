@@ -9,3 +9,5 @@ A local ellipsoid smoothing kernel built from the source compact cutoff transfer
 Six pages visually checked. SHA-256 source 11709cfeb7cfef54e0a9a301e2cd7f2d62acf8ea15410f7d06995552ed4a0731; PDF 10807c5295448d2cc4ef7860bc314983560d57e8287e547bf33d9878aad45f63.
 
 **Entropy companion:** [direct one-step entropy contraction and reversible modified log-Sobolev under explicit weighted assumptions](Direct-Entropy-Contraction/README.md). No unrestricted ordinary log-Sobolev claim.
+
+**Complementary negative theorem:** [additive RWM zero modified log-Sobolev, finite-time entropy obstruction even inside small KL balls](Additive-RWM-Zero-Entropy-Contraction/README.md); scoped uniformly strongly convex smooth targets.
