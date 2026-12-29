@@ -7,3 +7,6 @@
 Two independent hard cold audits verified the residue estimates, smooth-factor transfer and logarithmic coefficient. No external peer review or Lean claim; priority provisional.
 
 [Manuscript PDF](manuscript.pdf) · [LaTeX source](manuscript.tex)
+
+
+**Broader companion:** [Full positive-real-order theorem](../Ahag-Czyz-Perala-Virtanen-AllRealOrders-FisherHartwig-StateDeterminant-20261229/README.md) now covers the entire no-jump root class using a different half-plane outer-factor method. The integer paper remains a simpler separate proof.
