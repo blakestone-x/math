@@ -1,0 +1,7 @@
+# Audit and priority — 29 December 2026
+
+Two independent cold hard reviews checked exact source Lemma2.1 Eq2.7–2.8 conditional event, product rule for simultaneous selected-path identities: fixed union edges open and outside predecessor failures decreasing; Harris–FKG and finite outside events; path last exit from prior union and metric-relative sphere; transitive one-arm probability and nested event partition; arbitrary radii iteration; edge cases p=0/1; exact all positive inverse moment layer-cake constant; weak-scaling choice k∼λ^(−1/a), admissible finite radii, sum ζ(a) and conditional prefactor absorbed; Potter regular-variation specialization. No gap found.
+
+Direct Guo–Li–Zeng source v1 Proposition2.2 and Remark2.4 demonstrate first inverse/linear lower bound prior. High-dimensional Chatterjee–Hanson–Sosoe arXiv:2107.14347 sharper exp(−c/λ) at L², Aizenman–Burchard and Damron–Hanson–Sosoe planar results credited. Current WRS exact source zero and unrelated topical results; source no linked substantive repository/ancillary proof. Recent 90-day and historical precise gate found no equivalent all-d multiscale product/inverse result; priority provisional. No formal Lean or external peer-review claim. Twice clean compile and five pages visually checked. SHA-256:
+107e78c3a5f6e43eb9d9a8bb071b8124e07eb475d7767a57c59b0855191b8dce  manuscript.tex
+e85da74375ada6ca2d6f040af7540a7c6d5b3f0f7788f1af991ce0234d3037bb  manuscript.pdf

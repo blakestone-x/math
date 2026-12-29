@@ -1,0 +1,180 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.96in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\title{Multiscale small-ball bounds for chemical distance in Bernoulli percolation}
+\author{Blake Stone\\{\small Independent research, with substantial OpenAI AI assistance}}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Guo, Li and Zeng recently obtained a first inverse-moment bound for the chemical distance to a sphere in Bernoulli percolation. We iterate their conditional shortest-path selection argument across any number of scales. The result is an explicit product bound for the probability of abnormally short connections, valid at all percolation parameters on every connected infinite locally finite vertex-transitive graph. This yields inverse-moment estimates of every positive order, and conditional stretched-exponential small-ball bounds at the reciprocal one-arm scale if the one-arm probabilities satisfy a polynomial weak-scaling bound. No one-arm exponent or weak-scaling assumption is proved here. The sharper known high-dimensional chemical-distance results are not superseded.
+\end{abstract}
+
+\section{Setting and main results}
+Let \(G=(V,E)\) be an infinite connected locally finite vertex-transitive graph, with root \(o\) and graph distance. We consider independent bond percolation of parameter \(p\in[0,1]\), writing \(\PP_p,\E_p\) for its probability and expectation. For integers \(L\ge1\), let \(B(o,L)\) and \(S(o,L)\) be the ball and sphere, and define
+\[
+\pi(L)=\PP_p(o\leftrightarrow S(o,L)),\qquad
+D_L=\inf\{|\gamma|_{\rm edges}:\gamma\text{ open from }o\text{ to }S(o,L)\}.
+\]
+The infimum is infinite on the absence of a connection. A path can always be stopped on its first visit to the sphere; if it is shortest it can also be taken simple. All the relevant stopped simple paths lie in a finite ball. The probability \(\pi\) is independent of the choice of center and is non-increasing in \(L\). In what follows \(1/(D_L+1)=0\) on failure.
+
+The same statements apply to the nearest-neighbor lattice \(\mathbb Z^d\) with the \(\ell^\infty\) metric, as used by Guo, Li and Zeng \cite{GLZ}. The proof uses only the triangle inequality, finite balls, edge steps of length at most one, integer-valued distances, and translation invariance of the one-arm probability. These properties hold for both metrics.
+
+\begin{theorem}[Product lower-tail bound]\label{thm:product}
+For any integer radii \(1\le R_1<\cdots<R_{k+1}=L\) and \(m\ge0\) integer,
+\begin{equation}\label{eq:general}
+\PP_p(D_L\le m)\le \pi(R_1)
+\prod_{j=1}^{k}\min\left\{1,(m+1)\sum_{i=1}^j\pi(R_{j+1}-R_i)\right\}.
+\end{equation}
+In particular for \(k,R\ge1\) integer and \(L\ge(k+1)R\),
+\begin{align}
+\PP_p(D_L\le m)
+ &\le \pi(R)\prod_{j=1}^{k}\min\left\{1,(m+1)\sum_{\ell=1}^{j}\pi(\ell R)\right\}\label{eq:product}\\
+ &\le \pi(R)\min\{1,[k(m+1)\pi(R)]^k\}.\label{eq:simple}
+\end{align}
+\end{theorem}
+
+\begin{theorem}[All inverse moments]\label{thm:moments}
+For every real \(s>0\), integer \(k>s\), and \(L\ge(k+1)R\), we have
+\begin{equation}\label{eq:moment}
+\E_p[(D_L+1)^{-s}]
+\le \frac{k^{s+1}}{k-s}\,\pi(R)^{s+1}.
+\end{equation}
+No scaling hypothesis is needed. When \(\pi(L)>0\) it follows that
+\begin{equation}\label{eq:condmoment}
+\E_p[(\pi(L)(D_L+1))^{-s}\mid D_L<\infty]
+\le \frac{k^{s+1}}{k-s}\left(\frac{\pi(R)}{\pi(L)}\right)^{s+1}.
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Conditional stretched-exponential lower tail]\label{thm:stretch}
+Suppose \(p>0\) and that for some \(a>1,K\ge1\),
+\begin{equation}\label{eq:scaling}
+\frac{\pi(r)}{\pi(L)}\le K(L/r)^a,\qquad 1\le r\le L.
+\end{equation}
+There are positive constants \(C,c\), depending only on \(a,K,\pi(1)\), such that for every \(L\ge1,\lambda>0\),
+\begin{equation}\label{eq:stretch}
+\PP_p\big(\pi(L)(D_L+1)\le\lambda\mid D_L<\infty\big)
+\le C\exp(-c\lambda^{-1/a}).
+\end{equation}
+If the one-arm profile is regularly varying of index \(-\eta\), \(\eta\ge0\), then this holds for every \(a>\max\{\eta,1\}\).
+\end{theorem}
+
+The source \cite[Prop.~2.2 and Remark 2.4]{GLZ} proves a first inverse-moment estimate and a linear conditional small-ball bound, by a single shortest-path selection and the Harris--FKG inequality. The additional step here is conditioning simultaneously on the selected paths at arbitrarily many nested radii. Theorem \ref{thm:moments} is unconditional in the one-arm profile. Theorem \ref{thm:stretch} does make a scale hypothesis; it is not an assertion that such a hypothesis holds at criticality in all dimensions. Previous two-dimensional geometric estimates \cite{AB,DHS} and sharp high-dimensional chemical-distance lower tails \cite{CHS} address other, more specialized regimes. In particular the high-dimensional \(R^2\) scale has a known sharper exponential bound of order \(\exp(-c/\lambda)\); our general result does not improve that exponent.
+
+\section{Conditioning on several shortest paths}
+Fix \(1\le R_1<\cdots<R_j\). For each radius choose a deterministic enumeration of all stopped simple paths from \(o\) to that sphere in nondecreasing order of length (ties fixed). Let \(\widehat\gamma_i\) be the first open path on its list, if such exists. Its length is \(D_{R_i}\).
+
+\begin{lemma}\label{lem:cond}
+Condition on identities \(\widehat\gamma_i=\gamma_i\) for \(i=1,\ldots,j\), with positive probability. Let \(U=\bigcup_i E(\gamma_i)\) be their union of edge sets. For every increasing event \(F\) depending on finitely many edge states outside \(U\),
+\[
+\PP_p(F\mid\widehat\gamma_1=\gamma_1,\ldots,\widehat\gamma_j=\gamma_j)
+\le \PP_p(F).
+\]
+\end{lemma}
+\begin{proof}
+All edges of \(U\) must be open. On this event, each predecessor of \(\gamma_i\) on its list fails to be open if and only if some edge of that predecessor outside \(U\) is closed. A predecessor wholly contained in \(U\) would make the conditioned tuple impossible, excluded by positive probability. Consequently the event specifying all the chosen path identities is exactly
+\[
+\{\text{all edges of }U\text{ open}\}\cap H,
+\]
+where \(H\) is the intersection of the predecessor-failure requirements, a decreasing event depending only on finitely many edges outside \(U\). Independence of the states in and outside \(U\), followed by Harris--FKG applied to \(F\) and the decreasing event \(H\), yields
+\[
+\PP_p(F\mid\text{selected tuple})=\frac{\PP_p(F\cap H)}{\PP_p(H)}
+\le\PP_p(F).
+\]
+Positive probability of the tuple ensures the denominator is positive.
+\end{proof}
+
+In particular, the conditional estimate does not require the chosen paths to be edge-disjoint or nested as sets. It does not reveal any future shortest path. Each identity is fixed before the relevant bound for the next radius is applied. For one path, Lemma \ref{lem:cond} is precisely the source's mechanism \cite[Lemma 2.1]{GLZ}.
+
+\section{Proof of the product bound}
+Put \(E_i=\{D_{R_i}\le m\}\). Since a path to an outer sphere crosses every inner sphere, \(E_{i+1}\subseteq E_i\). Fix a selected tuple of paths through radius \(R_j\), each of length at most \(m\), having positive probability. Then all \(E_i\), \(i\le j\), hold automatically. Let \(V_U\) be the union of their vertex sets, which contains \(o\) and lies in \(B(o,R_j)\). Each of the selected \(\gamma_i\) has at most \(m+1\) vertices.
+
+If a connection exists to \(S(o,R_{j+1})\), take an open path stopped on this outer sphere. Its last vertex \(w\) lies outside \(V_U\). Let \(v\) be the last point of the path in \(V_U\) and choose \(i\le j\) with \(v\in\gamma_i\). The suffix from \(v\) uses no edge of \(U\), since the edges of \(U\) have both endpoints in \(V_U\). As \(\gamma_i\) is stopped at its first sphere visit, \(v\in B(o,R_i)\); the triangle inequality gives
+\[
+d(v,w)\ge R_{j+1}-R_i.
+\]
+Thus the suffix contains a connection from \(v\) to \(S(v,R_{j+1}-R_i)\) using no edge of \(U\).
+For any fixed \(v\in\gamma_i\), let \(F_{i,v}\) denote this event. It is increasing and depends only on outside-\(U\) edges in a finite ball when stopped at the sphere. Lemma \ref{lem:cond} and invariance of the one-arm probability give
+\[
+\PP_p(F_{i,v}\mid\text{selected tuple})\le \PP_p(F_{i,v})
+\le\pi(R_{j+1}-R_i).
+\]
+The preceding path decomposition and a union bound therefore prove
+\begin{align*}
+\PP_p(E_{j+1}\mid\text{selected tuple})
+&\le \PP_p(o\leftrightarrow S(o,R_{j+1})\mid\text{selected tuple})\\
+&\le \min\left\{1,(m+1)\sum_{i=1}^j\pi(R_{j+1}-R_i)\right\}.
+\end{align*}
+Overcounting a vertex when it belongs to several selected paths causes no problem.
+
+Summing over all such tuples (which partition \(E_j\)), and using \(E_{j+1}\subseteq E_j\), bounds \(\PP_p(E_{j+1})\) by \(\PP_p(E_j)\) times the last factor. Iterating from \(\PP_p(E_1)\le\pi(R_1)\) proves \eqref{eq:general}. Setting \(R_i=iR\) and using monotonicity in the final radius gives \eqref{eq:product}. Each inner sum is at most \(k\pi(R)\), giving \eqref{eq:simple}. For \(p=0\) there are no connections and the statements are immediate; for \(p=1\) the same bound is valid. This proves Theorem \ref{thm:product}.
+
+\section{Proof of all inverse-moment bounds}
+If \(\pi(R)=0\), there is no connection to \(L\ge(k+1)R\), so \eqref{eq:moment} is immediate. Otherwise put
+\[
+Y=\frac1{\pi(R)(D_L+1)}
+\]
+on connection and set \(Y=0\) on failure. For \(y>0\), \(Y\ge y\) implies \(D_L\le\lfloor1/[y\pi(R)]-1\rfloor\). A negative upper bound makes the event empty; in other cases \eqref{eq:simple} gives
+\[
+\PP_p(Y\ge y)\le\pi(R)\min\{1,(k/y)^k\}.
+\]
+Integrating this estimate, for any real \(s>0\) with \(k>s\), yields
+\begin{align*}
+\E_p[Y^s]
+&\le s\pi(R)\int_0^\infty y^{s-1}\min\{1,(k/y)^k\}\,dy\\
+&=\pi(R)k^s\left(1+\frac{s}{k-s}\right).
+\end{align*}
+Multiplying by \(\pi(R)^s\) proves \eqref{eq:moment}. Conditionalizing on \(D_L<\infty\) and dividing by \(\pi(L)^s\) gives \eqref{eq:condmoment}. This proves Theorem \ref{thm:moments}. In particular if \(\pi(L/(k+1))\) and \(\pi(L)\) are comparable uniformly at each fixed multiplicative factor, then the normalized conditional inverse moments of every fixed order are uniformly bounded (take \(R=\lfloor L/(k+1)\rfloor\) for sufficiently large \(L\)). This is a consequence of the estimate, not a separate geometric scaling assumption for \eqref{eq:moment}.
+
+\section{Proof of the stretched-exponential estimate}
+Assume \eqref{eq:scaling}. The non-increasing function \(\pi\) is positive at every finite radius since \(p>0\) and there exist finite paths to arbitrarily large spheres.
+Take \(\lambda>0\) small. If the event in \eqref{eq:stretch} is empty, the inequality is automatic. Otherwise \(D_L\ge L\) implies
+\begin{equation}\label{eq:nonempty}
+\lambda\ge (L+1)\pi(L)\ge K^{-1}\pi(1)L^{1-a},
+\end{equation}
+where the second inequality uses \eqref{eq:scaling} at \(r=1\).
+Choose a constant \(c_0>0\) sufficiently small depending on \(a,K,\pi(1)\), and set \(k=\lfloor c_0\lambda^{-1/a}\rfloor\). For small enough \(\lambda\), \(k\ge1\) and \(k\ge(c_0/2)\lambda^{-1/a}\). Equation \eqref{eq:nonempty} guarantees
+\[
+k\le c_0(K/\pi(1))^{1/a}L^{(a-1)/a}\le L/4,
+\]
+by reducing \(c_0\) independently of \(L\). For \(L\ge2\) this ensures \(k+1\le L\); if \(L\) is too small for such a positive \(k\), the event under consideration was already empty. The case \(L=1\) is empty when \(\lambda<2\pi(1)\) and can be excluded by shrinking the small-\(\lambda\) range.
+
+Put \(R=\lfloor L/(k+1)\rfloor\ge L/[2(k+1)]\). Then \((k+1)R\le L\), and for every \(j\le k\)
+\begin{align*}
+\sum_{\ell=1}^j\pi(\ell R)
+&\le K\pi(L)[2(k+1)]^a\sum_{\ell=1}^j\ell^{-a}\\
+&\le K4^a\zeta(a)\pi(L)k^a .
+\end{align*}
+The last constant is finite because \(a>1\).
+Let \(m=\lfloor\lambda/\pi(L)-1\rfloor\). If it is negative the event is empty; otherwise \((m+1)\pi(L)\le\lambda\). Every factor in the product in \eqref{eq:product} is at most
+\[
+K4^a\zeta(a)\lambda k^a\le K4^a\zeta(a)c_0^a\le\tfrac12
+\]
+by further reducing \(c_0\). It follows that the conditional probability in \eqref{eq:stretch} is at most
+\[
+\frac{\pi(R)}{\pi(L)}\,2^{-k}
+\le K[2(k+1)]^a2^{-k}
+\le C_1e^{-c_1k}
+\le C_2\exp(-c_2\lambda^{-1/a}).
+\]
+This holds uniformly in the nonempty cases at sufficiently small \(\lambda\). Enlarge the prefactor for larger \(\lambda\), using the bound one. The constants depend only on the three claimed inputs.
+
+Finally if \(\pi\) is regularly varying of index \(-\eta\), Potter's bound \cite{BGT} implies \eqref{eq:scaling} for every \(a>\eta\), first at sufficiently large radii, and then at all integer radii by modifying the constant on the finite initial range. Thus any \(a>\max\{\eta,1\}\) is eligible. This completes Theorem \ref{thm:stretch}.
+
+\section{Scope}
+The product inequality is applicable at any percolation parameter. No marginal scaling exponent is established. When \(\pi(L)\) decays slowly, the reciprocal one-arm scale can be smaller than the geometric lower bound \(D_L\ge L\), so the small-ball statement may be trivial in such regimes. When the weak scaling assumption is available, \eqref{eq:stretch} supplies a genuinely uniform conditional estimate, without a matching lower-bound or an optimal exponent assertion. The high-dimensional specialized theorem \cite[Theorem 2]{CHS} is already stronger there. We neither improve the source's one-arm logarithmic results nor resolve a critical one-arm exponent conjecture. The proof is an iteration of the source's conditional shortest-path FKG argument, not a new correlation inequality or empirical claim.
+
+\begin{thebibliography}{9}
+\bibitem{GLZ} H. Guo, X. Li and Y. Zeng, \emph{A Pointwise Lower Bound for One-Arm Probabilities in Critical Bernoulli Percolation}, arXiv:2612.44905v1 (December 2026), Lemma 2.1, Proposition 2.2, Remark 2.4. \url{https://arxiv.org/abs/2612.44905v1}.
+\bibitem{CHS} S. Chatterjee, J. Hanson and P. Sosoe, \emph{Subcritical Connectivity and Some Exact Tail Exponents in High Dimensional Percolation}, arXiv:2107.14347v1 (2021), Theorem 2. \url{https://arxiv.org/abs/2107.14347v1}.
+\bibitem{AB} M. Aizenman and A. Burchard, H\"older regularity and dimension bounds for random curves, \emph{Duke Math. J.} \textbf{99} (1999), 419--453.
+\bibitem{DHS} M. Damron, J. Hanson and P. Sosoe, On the chemical distance in critical percolation, arXiv:1506.03461 (2015). \url{https://arxiv.org/abs/1506.03461}.
+\bibitem{BGT} N. H. Bingham, C. M. Goldie and J. L. Teugels, \emph{Regular Variation}, Cambridge University Press (1987), Theorem 1.5.6.
+\end{thebibliography}
+\end{document}
