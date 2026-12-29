@@ -1,0 +1,287 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{remark}{Remark}
+\newcommand{\D}{\mathbb D}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}
+\title{Full-history zero laws for varying random-phase\\
+orthogonal polynomials on the unit circle}
+\author{Blake Stone\\\small Independent research, with substantial OpenAI AI assistance}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For orthogonal polynomials on the unit circle with arbitrary varying Verblunsky magnitudes and fresh conditionally uniform phases, we construct an explicit radial probability from the finite history of the magnitudes. Its logarithmic potential is the maximum of the affine log-scale contributions of all earlier coefficients and the leading monomial. We prove a uniform Wasserstein tracking inequality, with mean error $O(n^{-1/4})$ and almost-sure error $O((\log N/N)^{1/4})$ uniformly over degrees in compact linear ranges of the row index $N$. This gives a necessary and sufficient full-history convergence criterion. Under the joint endpoint root rate $b$ of Kozhan--Štampach's Remark 22, the possible limit laws in the random-phase model are exactly the radial probabilities on the closed unit disk with mean log-radius $\log b$, even with zero macroscopic coefficient profile. Diagonal convergence is equivalent to joint near-diagonal convergence. We credit He’s earlier deterministic counterexample to endpoint-only uniqueness; no claim is made for general deterministic phases.
+\end{abstract}
+
+\section{Introduction}
+By Verblunsky's theorem and the classical Szegő recurrence, any sequence of numbers $\alpha_j\in\D=\{z\in\C:|z|<1\}$ specifies monic orthogonal polynomials on the unit circle (OPUC). Their zeros lie in $\D$, but may remain well inside it. Mhaskar--Saff's fixed-measure exponential-rate theorem \cite{ms} and Simon's work \cite{simon} are important antecedents. For varying coefficients $\alpha_{j,N}$, Kozhan--Štampach \cite[Theorem 18]{ks} assume a joint endpoint root rate equal to one; their Remark 22 asks for a varying counterpart below this rate. He \cite{he} already shows that simply replacing that rate by $b<1$ cannot determine a unique law, using a deterministic sparse pulse in the earlier coefficient history. In particular, that construction yields two distinct limits with the same zero macroscopic coefficient profile and joint endpoint rate. He explicitly leaves open a positive theorem with more information about earlier exponential rates.
+
+Our result gives such a theorem under fresh uniform random phases. It tracks the actual complex-plane zero measure by an explicit radial probability determined by the entire realized magnitude history, even without a convergence assumption. It also identifies all attainable limits when only the joint endpoint rate and zero coefficient profile are prescribed in this phase model. The deterministic concentration criterion and Simon conjecture resolution of Zaporozhets \cite[Theorems 1.2, 1.5]{zap} are fully prior, as is the use of convex log-potentials in ordinary random analytic functions \cite{kz}. The new mechanism here is an exact maximum recursion with martingale fluctuations for the nonlinear Schur algorithm, which provides finite-row quantitative estimates and permits arbitrary predictable magnitudes. The unit-circle clustering result for ordinary polynomials of Hughes--Nikeghbali \cite{hn} and the local paraorthogonal zero statistics of Stoiciu \cite{stoiciu} concern different settings. Ordinary polynomial results do not directly apply because the Verblunsky coefficients are not the monomial coefficients. Local stationary interior-zero and rare-origin results in our earlier repository note \cite{own} are likewise distinct.
+
+\section{The tracking theorem}
+Consider rows $N\ge1$ with coefficients
+\[
+ \alpha_{j,N}=a_{j,N}e^{i\theta_{j,N}},\qquad
+ 0\le a_{j,N}<1,\quad j\ge0.
+\]
+In each row assume an increasing filtration $(\mathcal F_{j,N})_{j\ge0}$ in which $a_{j,N}$ and earlier coefficients and phases are $\mathcal F_{j,N}$-measurable, $\theta_{j,N}$ is conditionally uniform on $[0,2\pi)$ given $\mathcal F_{j,N}$, and $\theta_{j,N}$ is $\mathcal F_{j+1,N}$-measurable. Deterministic magnitudes and independent uniform phases are a special case. Random predictable magnitudes are allowed, and rows need not be independent. When $a_{j,N}=0$, the phase is immaterial.
+
+Starting from $\Phi_{0,N}=\Phi_{0,N}^*=1$, the recurrences are
+\begin{equation}\label{szego}
+ \Phi_{j+1,N}=z\Phi_{j,N}-\overline{\alpha_{j,N}}\Phi_{j,N}^*,
+ \qquad
+ \Phi_{j+1,N}^*=\Phi_{j,N}^*-\alpha_{j,N}z\Phi_{j,N},
+\end{equation}
+where $\Phi_{j,N}^*(z)=z^j\overline{\Phi_{j,N}(1/\overline z)}$. Write
+$\nu_{n,N}=n^{-1}\sum_{\Phi_{n,N}(z)=0}\delta_z$, with multiplicity. Let $\sigma_r$ be uniform probability on $|z|=r>0$, and $\sigma_0=\delta_0$. Define
+\begin{equation}\label{mn}
+ m_{n,N}(r)=\max\left\{n\log r,\ 
+ \max_{0\le j<n}\left[(n-1-j)\log r+\log a_{j,N}\right]\right\},
+ \qquad r>0,
+\end{equation}
+with $\log0=-\infty$. The function $h(t)=m_{n,N}(e^t)$ is convex piecewise affine, with slopes integers between $0$ and $n$. It equals $nt$ for $t\ge0$. Let $k_0$ be the initial slope at $t=-\infty$ and $\Delta h'(t)$ the positive slope jump at a finite breakpoint. Define the full-history comparator
+\begin{equation}\label{mu}
+ \mu_{n,N}=\frac{k_0}{n}\delta_0+
+ \frac1n\sum_{t:\,\Delta h'(t)>0}\Delta h'(t)\sigma_{e^t}.
+\end{equation}
+It is a probability on $\overline{\D}$: the masses telescope from slope $k_0$ to slope $n$ and all breakpoints have $t\le0$. This is deterministic for deterministic magnitudes and pathwise defined otherwise.
+
+\begin{theorem}\label{track}
+There are absolute constants $C,c>0$ such that for every $n\ge1$, every row $N$, and every $x\ge0$,
+\begin{equation}\label{prob}
+ \PP\left(W_1(\nu_{n,N},\mu_{n,N})>
+ C\sqrt{x/n}\right)\le C\exp[-c\min(x^2/n,x)] .
+\end{equation}
+Here $W_1$ is the Wasserstein distance on $\C$ with Euclidean cost. In particular,
+\[
+ \E W_1(\nu_{n,N},\mu_{n,N})\le Cn^{-1/4}.
+\]
+On one probability-one event, for every compact interval $[u,v]\subset(0,\infty)$,
+\begin{equation}\label{uniform}
+ \sup_{u\le n/N\le v}W_1(\nu_{n,N},\mu_{n,N})
+ =O_{u,v}\left((\log N/N)^{1/4}\right)\qquad(N\to\infty).
+\end{equation}
+For a single nonvarying sequence the corresponding almost-sure rate is $O((\log n/n)^{1/4})$.
+\end{theorem}
+
+\begin{theorem}\label{lim}
+On the event in \eqref{uniform}, along any regime $n/N\to t>0$, the weak subsequential limits of $\nu_{n,N}$ and $\mu_{n,N}$ coincide. Along any specified sequence in this regime, the zero measures converge weakly if and only if $m_{n,N}(r)/n$ converges for every $0<r<1$ (equivalently on a fixed dense set of log-radii). The limit is radial and its log-potential is the full-history limiting profile. Moreover every rotationally invariant probability on $\overline\D$ is realizable as an almost-sure diagonal limit for a deterministic magnitude array.
+\end{theorem}
+
+\section{Proof of Theorem~\ref{track}}
+\subsection{An exact maximum recursion}
+Suppress $N$ and fix $z$ with $0<r=|z|<1$. Set $b_j=\Phi_j/\Phi_j^*$; the ratio is a finite Blaschke product and $b_0=1$. The Schur recurrence is the classical identity
+\begin{equation}\label{schur}
+ b_{j+1}=\frac{zb_j-\bar\alpha_j}{1-\alpha_j zb_j}.
+\end{equation}
+For this fixed $z$, almost surely $b_j(z)\ne0$ for every $j$. Induction proves this: if $a_j=0$, multiplication by nonzero $z$ preserves nonvanishing; otherwise cancellation in the numerator of \eqref{schur} requires a single prescribed value of the fresh uniform phase. Null exceptional events at fixed $z$ can be disregarded in later area integrals by Fubini. Define
+\[
+ X_j=\log|b_j(z)|,\qquad S_j=\log|\Phi_j^*(z)|,\qquad X_0=S_0=0,
+\]
+and
+\[
+ U_{j+1}=\log|zb_j-\bar\alpha_j|-
+ \max\{\log|zb_j|,\log a_j\},\qquad
+ V_{j+1}=\log|1-\alpha_j zb_j|.
+\]
+When $a_j=0$ the first difference is zero. Conditionally on $\mathcal F_j$, both $U_{j+1}$ and $V_{j+1}$ have distributions of the form $\log|1-\rho e^{i\Theta}|$ with a possibly different $\rho\in[0,1]$ for each, and uniform $\Theta$. For the numerator factor out the term of larger modulus; the ratio of moduli is at most one and the fresh phase is uniform. The denominator is immediate.
+
+Let $Y_\rho=\log|1-\rho e^{i\Theta}|$. Jensen's formula gives $\E Y_\rho=0$ for $\rho<1$ and also at $\rho=1$ by integrability and dominated convergence. Moreover for any fixed $0<\tau<1$,
+\begin{equation}\label{exp}
+ \sup_{0\le\rho\le1}\E\exp(\tau |Y_\rho|)<\infty.
+\end{equation}
+Indeed, the positive part is bounded by $\log2$. For $\rho\le1/2$ the modulus is at least $1/2$. For $\rho>1/2$,
+\[
+ |1-\rho e^{i\Theta}|^2\ge 1-\cos\Theta
+ \ge c\,\mathrm{dist}(\Theta,2\pi\mathbb Z)^2,
+\]
+whose negative $\tau/2$ power is integrable for $\tau<1$. This bound also provides the logarithmic integrability needed at $\rho=1$.
+
+It follows that for $W=U_{j+1}-V_{j+1}$ or $W=V_{j+1}$, conditionally on $\mathcal F_j$,
+\begin{equation}\label{mgf}
+ \E[W\mid\mathcal F_j]=0,\qquad
+ \E[e^{tW}\mid\mathcal F_j]\le e^{C t^2}\quad(|t|\le t_0)
+\end{equation}
+for universal $C,t_0>0$. To see the latter, use \eqref{exp} and Hölder for the difference, then apply
+$|e^x-1-x|\le\tfrac12x^2e^{|x|}$, reducing $t_0$ if necessary.
+No independence between the two logarithmic increments is needed.
+
+Now \eqref{schur} and \eqref{szego} give exact recursions
+\begin{align}
+ X_{j+1}&=\max\{X_j+\log r,\log a_j\}
+ +U_{j+1}-V_{j+1},\label{rec}\\
+ S_{j+1}&=S_j+V_{j+1}.
+\end{align}
+Let $M_k=\sum_{j<k}(U_{j+1}-V_{j+1})$. Both $(M_k)$ and $(S_k)$ are martingales satisfying \eqref{mgf}. Iterating \eqref{rec}, an elementary maximum recursion, gives
+\[
+ X_n=\max\left\{n\log r+M_n,\,
+ \max_{0\le j<n}\left[\log a_j+(n-1-j)\log r+M_n-M_j\right]\right\}.
+\]
+This identity is pathwise, so also holds for predictable random magnitudes. Comparing with \eqref{mn},
+\begin{equation}\label{inside}
+ |\log|\Phi_n(z)|-m_n(r)|
+ \le 2\max_{k\le n}|M_k|+|S_n|.
+\end{equation}
+For $|z|>1$, we instead use $\log|\Phi_n(z)|=n\log|z|+
+\log|\Phi_n^*(1/\bar z)|$ and $m_n(|z|)=n\log|z|$. Thus the error is $|S_n(1/\bar z)|$ and has the same type of bound. The remaining points $z=0$ and $|z|=1$ have zero planar area.
+
+\subsection{Integrated concentration of the log-potential}
+For either martingale in \eqref{mgf}, $\exp(tM_k-Ckt^2)$ is a nonnegative supermartingale. A stopping argument at the first crossing of $\pm x$ yields
+\[
+ \PP\left(\max_{k\le n}|M_k|>x\right)
+ \le 2\exp(Cnt^2-tx),\qquad 0<t\le t_0.
+\]
+Using the parameter $2t$ and integrating this tail, we get
+$\E\exp(t\max_{k\le n}|M_k|)\le1+2\exp(4Cnt^2)$ for
+$0<t\le t_0/2$. By \eqref{inside} and Hölder, uniformly at every fixed nonexceptional $z$,
+\[
+ \E\exp\left(t\,|\log|\Phi_n(z)|-m_n(|z|)|\right)
+ \le C_1 e^{C_2nt^2},\qquad 0<t\le t_1
+\]
+for universal constants. This is uniform in all magnitude arrays, since \eqref{mgf} was conditional and uniform.
+
+Write $\dd^2z$ for planar Lebesgue measure, and define
+\[
+ H_{n,N}=\frac1{4\pi}\int_{|z|\le2}
+ |\log|\Phi_{n,N}(z)|-m_{n,N}(|z|)|\dd^2z .
+\]
+Both potentials are locally integrable, the former as a sum of logarithms of distances from zeros and the latter bounded between $n\log r$ and zero for $r<1$, and equal to $n\log r$ for $r\ge1$. By Jensen on the normalized area measure, followed by Fubini, the same moment bound holds:
+$\E e^{tH_{n,N}}\le C_1e^{C_2nt^2}$. Optimizing the exponential Markov bound over $0<t\le t_1$ gives
+\begin{equation}\label{tail}
+ \PP(H_{n,N}>x)\le C\exp[-c\min(x^2/n,x)],\qquad
+ \E H_{n,N}\le C\sqrt n .
+\end{equation}
+
+\subsection{Exact radial potential and transport}
+The angular average identity
+$\int\log|z-w|\sigma_\rho(\dd w)=\log\max(|z|,\rho)$
+follows from Jensen's formula, including $\rho=0$ and equality at $\rho=|z|>0$. The definition \eqref{mu} of the comparator matches the slope jumps of $h$, and its initial slope comes from the atom at zero. Both its unnormalized angular-average potential and $h(t)$ have the same derivative off the finitely many breakpoints and equal $nt$ for $t\ge0$. Hence they agree everywhere for finite $t$. Monicity then yields
+\[
+ \frac{m_n(|z|)}n=\int\log|z-w|\mu_n(\dd w),
+ \qquad \frac{\log|\Phi_n(z)|}n=\int\log|z-w|\nu_n(\dd w).
+\]
+Applying $\Delta\log|z-w|=2\pi\delta_w$ in distributions on the \emph{whole plane}, we obtain
+\begin{equation}\label{lap}
+ \frac1n\Delta(\log|\Phi_n|-m_n)=2\pi(\nu_n-\mu_n).
+\end{equation}
+In particular this identity does not discard origin or boundary mass.
+
+For a real $1$-Lipschitz test function $f$ on the closed disk, subtract $f(0)$ and extend it to a Lipschitz function on the plane, for example by McShane's extension. Multiply by a fixed smooth cutoff equal to one on the unit disk and supported in radius $3/2$. The resulting extension has a universally bounded Lipschitz norm. Convolution with a fixed smooth probability mollifier of radius $\eta<1/4$ gives $f_\eta$ supported in radius $2$, satisfying $\|f-f_\eta\|_\infty\le C\eta$ and $\|\Delta f_\eta\|_\infty\le C/\eta$. The latter follows from $\int\Delta K_\eta=0$ by writing the convolution with $\Delta K_\eta$ as a Lipschitz difference. Using \eqref{lap},
+\[
+ \left|\int f\,\dd(\nu_n-\mu_n)\right|
+ \le C\eta+\frac{C H_{n,N}}{n\eta}.
+\]
+By Kantorovich--Rubinstein duality and optimization in $\eta$, with the trivial disk-diameter bound when $H_{n,N}/n$ is large,
+\[
+ W_1(\nu_n,\mu_n)\le C\sqrt{H_{n,N}/n}.
+\]
+This holds also when $H_{n,N}=0$ by sending $\eta\downarrow0$. Equation \eqref{tail} proves \eqref{prob} and the expectation bound. Choosing $x=A\sqrt{n\log n}$ makes the probability in \eqref{tail} of order $n^{-K}$ for arbitrarily large fixed $K$ by increasing $A$. For the varying rows, a fixed $[u,v]$ contains $O(N)$ allowable degrees, all of order $N$, so the union bound and Borel--Cantelli apply. Intersect over rational intervals to obtain \eqref{uniform} simultaneously on all compact intervals. The single-sequence statement is the corresponding one-degree Borel--Cantelli bound.
+
+\section{Limit characterization and realization}
+Theorem~\ref{lim} follows in part directly from Theorem~\ref{track}, since $W_1$ metrizes weak convergence on the compact closed disk. For radial probabilities the profile
+\[
+ s\longmapsto \int\log\max(e^s,|w|)\mu(\dd w),\qquad s<0,
+\]
+determines the law: its right derivative is $\mu\{|w|\le e^s\}$, by one-sided difference quotients bounded by one. This also recovers origin mass as $s\to-\infty$ and boundary mass by the left limit at zero and total mass one. For each fixed $s<0$ the integrand is bounded continuous on the closed disk. Thus convergence of the radial measure implies convergence of the profiles; conversely, if profiles converge, compactness gives subsequential limits and profile uniqueness makes them identical. The normalized profiles are uniformly $1$-Lipschitz, so a dense set of log-radii suffices.
+
+For unrestricted realization, take any radial probability $\mu$ on $\overline\D$. Choose sorted radii $0\le r_{1,N}\le\cdots\le r_{N,N}<1$ with empirical radial distribution converging to its radial marginal, for example capped quantiles. Define
+\begin{equation}\label{products}
+ a_{N-1-k,N}=\prod_{i=k+1}^N r_{i,N},\qquad 0\le k<N .
+\end{equation}
+Since the radii are strictly below one, these are legitimate magnitudes, including zero. For $r>0$, sorting gives the exact identity
+\[
+ \sum_{i=1}^N\log\max(r,r_{i,N})
+ =\max_{0\le k\le N}\left[k\log r+
+ \sum_{i=k+1}^N\log r_{i,N}\right].
+\]
+Each term on the right is at most the left-hand side, and equality is obtained by choosing $k=\#\{i:r_{i,N}\le r\}$. The empty product at $k=N$ is the monic line. Consequently $\mu_{N,N}=N^{-1}\sum_i\sigma_{r_{i,N}}\Rightarrow\mu$ by angular averaging of continuous tests. Equation \eqref{uniform} completes the realization claim.
+
+\section{Exact classification under a joint endpoint rate}
+In the setting of \cite[Remark 22]{ks}, consider the full joint endpoint condition at ratio one:
+\begin{equation}\label{endpoint}
+ a_{n-1,N}^{1/n}\longrightarrow b\in[0,1]
+ \quad\text{whenever }n,N\to\infty,\quad n/N\to1.
+\end{equation}
+We examine its full implications in the random-phase model.
+
+\begin{theorem}\label{endpointthm}
+For deterministic magnitudes satisfying \eqref{endpoint}, on the probability-one event of Theorem~\ref{track}, every near-diagonal subsequential weak limit of the zero measures in Theorem~\ref{track} is a radial probability $\mu$ on $\overline\D$ with
+\begin{equation}\label{logmean}
+ \int\log|z|\mu(\dd z)=\log b,
+\end{equation}
+interpreted in the extended sense. Diagonal weak convergence holds if and only if joint convergence as $n/N\to1$ holds, with the same law.
+
+Conversely every radial probability satisfying \eqref{logmean} can occur as the almost-sure joint limit as $n/N\to1$ under deterministic magnitudes satisfying \eqref{endpoint}. The realizing arrays can simultaneously be chosen with zero macroscopic coefficient profile: $\alpha_{n,N}\to0$ whenever $n/N\to t>0$. For $b=1$ the only possible radial law is $\sigma_1$.
+\end{theorem}
+
+\begin{proof}[Necessity]
+Along any near-diagonal regime put $c_{k,n,N}=n^{-1}\log a_{n-1-k,N}$ for $0\le k<n$, and $c_{n,n,N}=0$. The normalized envelope is the maximum of $(k/n)s+c_{k,n,N}$, for $s<0$. By \eqref{endpoint}, every sequence with $k/n\to0$ has $c_{k,n,N}\to\log b$ in the extended sense. Thus, for $b>0$ and each $\epsilon>0$, there are $\delta>0$ and a sufficiently large index along the regime such that the intercepts for $k/n\le\delta$ are $\le\log b+\epsilon$. Otherwise a sequence of violating slopes tending to zero would contradict \eqref{endpoint}. For $b=0$ the same argument bounds them above by any prescribed negative $A$. All remaining slopes contribute at most $\delta s$, since their intercepts are nonpositive. If a subsequential limit $\mu$ exists, its profile $P(s)$ is therefore bounded by
+\[
+ \log b\le P(s)\le \max(\log b+\epsilon,\delta s)
+ \quad(b>0),\qquad
+ P(s)\le \max(A,\delta s)\quad(b=0).
+\]
+The lower bound for $b>0$ uses the endpoint term itself. Sending $s\to-\infty$ and then $\epsilon\downarrow0$ or $A\to-\infty$, monotone convergence for the negative of the logarithmic kernel proves \eqref{logmean}. In particular, we did not interchange weak convergence with the unbounded log-radius test.
+\end{proof}
+
+\begin{proof}[Joint equivalence]
+Fix $n=n_N$ with $n/N\to1$ and $s=\log r<0$. Put $k=\min(n,N)$, $l=\max(n,N)$ and $d=l-k=o(N)$. Within row $N$, the larger envelope splits into its shared and new terms:
+\[
+ m_{l,N}(r)=\max\left\{m_{k,N}(r)+ds,\
+ \max_{k\le j<l}[(l-1-j)s+\log a_{j,N}]\right\}.
+\]
+The shared term divided by $l$ differs from $m_{k,N}(r)/k$ by $o(1)$, since the latter is between $s$ and zero. If $d>0$, every new index satisfies $(j+1)/N\to1$ uniformly, so by \eqref{endpoint} the normalized new intercepts tend uniformly to $\log b$ in the extended sense; the common added slope contribution is $o(1)$. For $b>0$, the smaller envelope already has endpoint lower bound tending to $\log b$, so the addition changes the normalized profile by $o(1)$. For $b=0$, the new terms tend uniformly to $-\infty$, while the shared term is at least $s$. Thus the two normalized profiles differ by $o(1)$ at every fixed $s<0$. Compactness and radial profile uniqueness show the two comparators have $W_1$ distance tending to zero. The same holds for the actual zero laws on the probability-one event of Theorem~\ref{track}, by the triangle inequality. This proves joint equivalence.
+\end{proof}
+
+\begin{proof}[Sufficiency]
+Let $R$ have the radial marginal of a target $\mu$ satisfying \eqref{logmean}; put $Y=-\log R$ with $\E Y=-\log b$. Choose sorted radii capped by $1-N^{-1/2}$ for $N\ge2$ as follows.
+
+If $b>0$, let $r(u)$ be the nondecreasing radial quantile on $(0,1)$ and $y(u)=-\log r(u)$, a nonincreasing integrable function. Set
+\[
+ y_{i,N}=N\int_{(i-1)/N}^{i/N}y(u)\dd u,\qquad
+ y'_{i,N}=\max\{y_{i,N},-\log(1-N^{-1/2})\},\qquad
+ r_{i,N}=e^{-y'_{i,N}}.
+\]
+The bin averages converge in $L^1$ to $y$, by $L^1$ contractivity of averaging and approximation by continuous functions. The cap changes the $L^1$ norm by at most $-\log(1-N^{-1/2})\to0$. Consequently the empirical radii converge in law to $R$. Furthermore, for any $q_N=o(N)$ nonnegative integer, the contribution of the first $q_N$ capped log-radii divided by $N$ is at most
+$\int_0^{q_N/N}y(u)\dd u-\log(1-N^{-1/2})\to0$.
+The full log mean tends to $\E Y$, so the log mean among the largest $N-q_N$ radii also tends to $-\log b$ when taken with negative logarithms. This includes $b=1$.
+
+If $b=0$, use ordinary empirical radial quantiles capped at $1-N^{-1/2}$; they may be zero. Their empirical laws converge weakly to that of $R$. For each finite $A>0$, the function $\min(-\log r,A)$ is bounded continuous on $[0,1]$, with value $A$ at zero. Its empirical average tends to $\E\min(Y,A)$, and discarding $o(N)$ terms changes that bounded average by $o(1)$. It follows by sending $A\to\infty$ that the average negative log of the largest $N-q_N$ radii tends to $+\infty$.
+
+In both cases choose the magnitude array \eqref{products} for $j<N$. For $j\ge N$ set $a_{j,N}=b_N^{j+1}$ with
+\[
+ b_N=\begin{cases}
+ \min\{b,1-N^{-1/2}\},&b>0,\\
+ e^{-N},&b=0.
+ \end{cases}
+\]
+The preceding retained-average calculations show $a_{n-1,N}^{1/n}\to b$ for $n\le N$ with $n/N\to1$; for $n>N$ this follows directly from $b_N\to b$. Thus the full joint endpoint condition holds. In addition all magnitudes obey
+$a_{j,N}\le(1-N^{-1/2})^{j+1}$ for sufficiently large $N$. Therefore the coefficients tend to zero whenever $j/N$ tends to a positive number, establishing the claimed zero profile. The diagonal comparator converges to $\mu$ by the construction of Section 4, and the actual zeros do so almost surely by Theorem~\ref{track}. Joint equivalence proves the stated full convergence.
+\end{proof}
+
+\begin{remark}
+He’s earlier deterministic pulse counterexample \cite{he} gives, for appropriate $b,c$, the two laws $\sigma_b$ and $\tfrac12\sigma_{(b/c)^2}+\tfrac12\sigma_{c^2}$. For $b>0$ their log-radius means agree with $\log b$; for $b=0$ both have a nonzero origin atom and infinite negative log mean. Theorem~\ref{endpointthm} does not claim discovery of these laws. It describes the entire family possible under the same joint endpoint condition with fresh uniform phases.
+\end{remark}
+
+\section*{Scope and evidence}
+The full-history comparator describes the macroscopic complex zero measure for random phases, not microscopic spacing or general deterministic phases. Its rate is an upper bound, not claimed sharp. The source’s endpoint-only negative result, fixed-measure results and prior ordinary-polynomial potential methods are credited. The proofs were developed with substantial generative-AI mathematical and drafting assistance and received separate internal mathematical review; this is not external peer review. Searches did not identify a matching full-history quantitative theorem, but do not establish exhaustive priority.
+
+\begin{thebibliography}{99}
+\bibitem{ks} R. Kozhan and F. Štampach, Ratio asymptotics and zero density for orthogonal polynomials with varying Verblunsky coefficients, \href{https://arxiv.org/abs/2511.22507v2}{arXiv:2511.22507v2}, 2025, Remark 22.
+\bibitem{he} Z. He, Endpoint decay does not determine limiting zero distributions of varying OPUC, \href{https://worldresearchstate.com/research/papers/WRS-P007466/v/1/}{WRS-P007466-v1}, 12 December 2026.
+\bibitem{zap} D. Zaporozhets, A criterion for the concentration of zeros of orthogonal polynomials on the unit circle, and random Verblunsky coefficients, \href{https://arxiv.org/abs/2612.41390v1}{arXiv:2612.41390v1}, 24 December 2026.
+\bibitem{ms} H. N. Mhaskar and E. B. Saff, On the distribution of zeros of polynomials orthogonal on the unit circle, \emph{J. Approx. Theory} 63 (1990), 30--38.
+\bibitem{simon} B. Simon, \emph{Orthogonal Polynomials on the Unit Circle}, Parts 1 and 2, AMS Colloquium Publications 54 (2005); and Fine structure of the zeros of orthogonal polynomials, II: OPUC with competing exponential decay, \href{https://arxiv.org/abs/math/0411392}{arXiv:math/0411392}.
+\bibitem{kz} Z. Kabluchko and D. Zaporozhets, Asymptotic distribution of complex zeros of random analytic functions, \emph{Ann. Probab.} 42 (2014), 1374--1395, \href{https://doi.org/10.1214/13-AOP847}{DOI}.
+\bibitem{hn} C. P. Hughes and A. Nikeghbali, The zeros of random polynomials cluster uniformly near the unit circle, \emph{Compos. Math.} 144 (2008), 734--746, \href{https://doi.org/10.1112/S0010437X07003302}{DOI}.
+\bibitem{stoiciu} M. Stoiciu, The statistical distribution of the zeros of random paraorthogonal polynomials on the unit circle, \href{https://arxiv.org/abs/math-ph/0412025}{arXiv:math-ph/0412025}.
+\bibitem{own} B. Stone, Random OPUC stationary interior zeros and exact rare-origin multiple zero laws, \href{https://github.com/blakestone-x/math/tree/b31326cf0e6521444b1e7dbb8099d2a64b8ddcbf/Probability/Zaporozhets-Random-OPUC-Stationary-Rare-Origin-Zeros-20261228}{research note}, 28 December 2026.
+\end{thebibliography}
+\end{document}
