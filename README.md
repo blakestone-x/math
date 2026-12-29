@@ -415,6 +415,10 @@
 
 
 
+**[Conformal risk under independent calibration blocks: exact endpoint and certified all-threshold minimax](Probability/Stone-ConformalRisk-IndependentBlocks-ExactEndpoint-And-ComputableMinimax-20261229/README.md)** · Answers the independent-block question in the December 28 mathematical audit at a=n by exact heterogeneous water filling under pooled and individual TV budgets; inherited exact pooled formula for a≤largest block. For every threshold and block structure, finite algebraic optimization computes the exact sharp supremum with explicit certified error 1/K+(n+1)/q (normalized). [Seven-page proof](Probability/Stone-ConformalRisk-IndependentBlocks-ExactEndpoint-And-ComputableMinimax-20261229/manuscript.pdf), dual hard audits, original CRC and audit arbitrary-dependence bound credited; no elementary all-threshold formula or efficiency claim.
+
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 **Geometric entropy priority correction (28 December):** [He WRS-P004712-v1](https://worldresearchstate.com/research/papers/WRS-P004712/v/1/) already covers all labelled Euclidean varying-radius regimes, including near-diameter cube and torus. [Exact packet comparison](Probability/Vippathalla-Coon-Badiu-Random-Geometric-Graph-Entropy-All-Fixed-Radii-Exact-Universal-Region-20261226/Priority-Editorial-20261228.md) distinguishes remaining general-norm, dense structural and explicit one-dimensional refinements. All priority provisional.
