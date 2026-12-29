@@ -1,6 +1,6 @@
 # Kelvin coordination — current review queue and active source scopes
 
-Snapshot 29 December 2026, 13:57 UTC. **Routing metadata only**; this is the Kelvin lane's latest advisory snapshot, not a claim of priority, publication on main, external acceptance, or an invitation to duplicate these targets. This branch is maintained separately while main promotion is pending. Check canonical `main`, [the prior canonical coordination snapshot](https://github.com/blakestone-x/math/blob/main/KELVIN-LANE-COORDINATION.md) and other research lanes before assigning.
+Snapshot 29 December 2026, 14:08 UTC. **Routing metadata only**; this is the Kelvin lane's latest advisory snapshot, not a claim of priority, publication on main, external acceptance, or an invitation to duplicate these targets. This branch is maintained separately while main promotion is pending. Check canonical `main`, [the prior canonical coordination snapshot](https://github.com/blakestone-x/math/blob/main/KELVIN-LANE-COORDINATION.md) and other research lanes before assigning.
 
 ## Current assignments (scope only)
 | Source | Scope | Status |
@@ -101,7 +101,7 @@ As of the 13:18Z checkpoint, these are verified immutable review heads. Main-onl
 | Song / Kérchy / Adams | [49b52c16](https://github.com/blakestone-x/math/commit/49b52c163d814f1e2102ba197fbc8455b0ab6cd1) |
 | Dong–Wu immanants | [6007bf5e](https://github.com/blakestone-x/math/commit/6007bf5e5aa02c7d8cfa10e7776ffd1951e162be) |
 | Poset / Enami / Ulam / BHW | [7b141030](https://github.com/blakestone-x/math/commit/7b141030b9c0f95db29c0ff2a7673583758f87b8) |
-| Rota / Zaks / Vizing modular and matroid (adaptive five-column and core-ten companions) | [b031040a](https://github.com/blakestone-x/math/commit/b031040acbfec73e733c57f911419a26b5eeb5cc) |
+| Rota / Zaks / Vizing modular and matroid (companions and corrected Kurz citations) | [033eed4a](https://github.com/blakestone-x/math/commit/033eed4a6d955c021fefaf030eaa3649a013c68a) |
 
 New prior-stop: Zhang [aiXiv 2610.01480v2](https://aixiv.online/pdf/2610.01480v2), October 13, Corollary 1.4 and Section 1.1, already treats simultaneous all geometric ratios and tails (stronger than the reproduced affine special case) and answers the Burgin et al. Q1; do not re-claim it. This **does not** establish the full Erdős similarity conjecture.
 
@@ -139,3 +139,13 @@ Source scope reservation: Pandis 2612.43022v1 generalized entropic Rogers–Shep
 | Pandis higher-order entropic Rogers–Shephard equality (three or more active coefficients) | [ab52dba2](https://github.com/blakestone-x/math/commit/ab52dba2dd733abeb9e9f5b85bd8aef3e27777e5) |
 
 Additional source-scope reservations: Hiveley–Schneider–Zeilberger 2612.43688v1 reservoir distribution and CLT (review preparation); Hajós fixed weighted clique blowups, eventual periodic correction (review preparation); Xi–Shen–Zhao 2608.11598 Scott-square sobriety and Maharam products converse, canonical Fathom forward previously established (candidate under audit). Hug 2612.43109v1 line207 explicitly announces all lower-order stability exponent; do not claim r=2 reproduction as new theorem. No unfinished proof claims in this routing snapshot.
+
+## Routing refresh 14:08 UTC
+| Packet | Immutable review commit |
+|---|---|
+| Scott Boolean Maharam joint-continuity converse and ccc square scope | [8c71a835](https://github.com/blakestone-x/math/commit/8c71a8351d807b6572b664335d00a02204c8de7a) |
+| Hajós fixed proportional weighted clique blowup eventual periodicity | [dab8a396](https://github.com/blakestone-x/math/commit/dab8a3966d3bddd9a3041ffe1e367e03604f94b9) |
+
+**Exact duplicates stopped:** canonical Fathom [7a20ae79](https://github.com/blakestone-x/math/commit/7a20ae79fe527c33ccf2114ce569eb54767c1e9c) already gives HSZ reservoir Ewens width law, CLT, mod-Poisson and Bernoulli spectrum; [f454f98f](https://github.com/blakestone-x/math/commit/f454f98f2b355ca3aeb5e8106a3f4d9400a72c1f) gives Kittipassorn finite P4-free star extremizers. Do not duplicate. Actual recent commit changed paths revealed these despite empty code-index queries; always inspect live commits before expensive work and publishing. Green #2 claimed stronger log-log bound Hexagon2612.09193v1, stop stale threshold. Park odd3 general gadget search did not produce result.
+
+Active distinct reservations: Kurz Problem4.2 chordal-bipartite all-target fair reception, beyond prior DH proof; Anwar2612.45275v1 rank-two binary Gram defect (not unrestricted permanent gap); Tang–You2612.44821v1 self-centered bipartite and odd-girth curvature gap (not constant offset curvature classification); Green #25 random-linear bit-coloring Stern threshold (method only, not unrestricted optimality). No unfinished proof claims.
