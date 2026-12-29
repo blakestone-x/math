@@ -1,0 +1,5 @@
+# Verification and scope
+
+29 December 2026: two separate mathematical workers reconstructed the precise 13,752-byte frozen proof, independently passing the conditional BSDE short-time estimate, Bochner differentiation, finite-h smoothing and countable dense extension to a single null set, and random-time adapted mesh error estimates. The source's full deterministic Theorem 3.1 and first-order sufficiency Theorem 4.1 under A are not new here. Buckdahn–Quincampoix–Răşcanu finite-dimensional viability (DOI 10.1007/s004400050260) and standard BSDE machinery are prior, along with related forward Hilbert viability. Recent and historical source-specific search and direct registry screen found no exact overlapping Hilbert random-driver Gaussian equivalence; originality remains provisional.
+
+The six-page standalone manuscript compiled three times; final two passes clean, all pages visually inspected. Reproduce with pdflatex twice. SHA-256: TeX ab0f3babdea8d1c539191d09edfa39fed9923ce7fa3c878977919367a58c02ee; PDF 9d8e80575c6ebcbf6e4aaa69c2859eb34e1d1c3971c4f89a1b567bb88001e69a. No external review, Lean verification, or priority guarantee.
