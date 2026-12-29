@@ -1,0 +1,10 @@
+import Full
+#print axioms FragmentationEnergyFormal.finite_gradient_bound
+#print axioms FragmentationEnergyFormal.finite_normalized_gradient
+#print axioms FragmentationEnergyFormal.mass_product_le_sum
+#print axioms FragmentationEnergyFormal.sqrt_mass_product_le
+#print axioms FragmentationEnergyFormal.split_mass_weight
+#print axioms FragmentationEnergyFormal.small_mass_cancellation
+#print axioms FragmentationEnergyFormal.center_gap_identity
+#print axioms FragmentationEnergyFormal.center_gap_inverse
+#print axioms FragmentationEnergyFormal.center_gap_jacobian

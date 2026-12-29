@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathcal N}
+\newcommand{\KL}{\mathrm D}
+\newcommand{\one}{\mathbf 1}
+\title{Equilibrium complexity for Gaussian recurrent networks with hard-clipped activation}
+\author{Blake Stone}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Touboul's recent analysis of Gaussian recurrent neural networks predicts a quadratic emergence of annealed equilibrium complexity for the hard-clipped sigmoid, but excludes the nonsmooth and positive-measure saturation case from its variational theorem. We prove the prediction with its stated coefficient \(1/3\). We first extend the exact variational formula to the hard-clipped activation, including the saturation plateau and the expected count of all nonzero equilibria. The subcritical rate is explicit, the supercritical rate is positive for every \(\sigma>1\), and the asymptotically optimizing shell is logarithmic. The result concerns expected counts, not quenched complexity or dynamics.
+\end{abstract}
+\section{Statement}
+Let \(S(y)=\max(-1,\min(y,1))\) act coordinatewise. For fixed \(\sigma>0\), let \(J\) have independent \(\N(0,\sigma^2/n)\) entries and consider the equilibria \(x=JS(x)\) in \(\R^n\). Set
+\[
+q_n(x)=\frac1n\sum_i S(x_i)^2,\qquad
+N_n(\delta)=\#\{x=JS(x):q_n(x)\ge\delta\},
+\qquad N_n^*=\#\{x\ne0:x=JS(x)\}.
+\]
+For probability measures \(\nu\) on \(\R\), write \(q(\nu)=\int S^2\,d\nu\), \(\beta(\nu)=\nu(\{|y|>1\})\), \(\gamma_v=\N(0,v)\), and \(\KL(\nu\Vert\gamma_v)\) for relative entropy (infinite if appropriate). Define
+\begin{align*}
+\Phi_\sigma(b)&=\max_{\tau\ge0}\left\{\frac{1-b}{2}\log(1+\tau)-\frac{\tau}{2\sigma^2}\right\},\\
+F_\sigma(\nu)&=\Phi_\sigma(\beta(\nu))-\KL(\nu\Vert\gamma_{\sigma^2 q(\nu)}),\\
+\Sigma_\delta(\sigma)&=\sup_{q(\nu)\ge\delta}F_\sigma(\nu),\qquad
+\Sigma(\sigma)=\sup_{0<\delta<1}\Sigma_\delta(\sigma).
+\end{align*}
+Here \(F_\sigma\) is used only when \(q>0\). This is the source variational expression \cite{touboul}, specialized to hard clipping, a case outside its assumptions.
+\begin{theorem}\label{thm}
+For every \(\sigma>0\) and \(0<\delta<1\),
+\[
+\lim_{n\to\infty}\frac1n\log\E N_n(\delta)=\Sigma_\delta(\sigma),
+\qquad
+\lim_{n\to\infty}\frac1n\log\E N_n^*=\Sigma(\sigma).
+\]
+Put \(\kappa(\sigma)=\log\sigma-\frac12+\frac{1}{2\sigma^2}\). Then
+\[
+\Sigma(\sigma)=-\kappa(\sigma)\quad(0<\sigma\le1),\qquad
+\Sigma(\sigma)>0\quad(\sigma>1).
+\]
+As \(\epsilon=\sigma-1\downarrow0\), 
+\[
+\Sigma(1+\epsilon)=\frac{\epsilon^2}{3}+o(\epsilon^2).
+\]
+Every family \(\nu_\epsilon\) with \(F_{1+\epsilon}(\nu_\epsilon)=\Sigma(1+\epsilon)+o(\epsilon^2)\) satisfies
+\[
+\frac{\beta(\nu_\epsilon)}{\epsilon}\longrightarrow\frac23,\qquad
+2q(\nu_\epsilon)\log(1/\epsilon)\longrightarrow1.
+\]
+The rate for the count including the origin is \(\max\{0,\Sigma(\sigma)\}\).
+\end{theorem}
+In \cite[Section 5]{touboul}, the coefficient \(1/3\) is explicitly predicted heuristically. The contributions here are the rigorous nonsmooth extension, the exact quadratic onset, the subcritical and all-nonzero-count statements, and localization of the variational optimizers. We do not claim priority over the source prediction.
+
+\section{Piecewise Kac--Rice}
+Partition \(\R^n\) by the three possibilities \(x_i<-1\), \(-1<x_i<1\), \(x_i>1\). In each open cell \(S(x)=D x+c\), where \(D\) is diagonal, with entries one on unsaturated coordinates and zero on saturated coordinates, and \(c_i=0\) or \(\pm1\), respectively. The candidate solution on that cell is \((I-JD)^{-1}Jc\). The polynomial \(\det(I-JD)\) equals one at \(J=0\); by absolute continuity all such matrices are invertible almost surely. An equilibrium on \(x_i=\pm1\) would satisfy a branch formula from a neighboring closed cell. Multiplying the coordinate equality by the determinant gives a polynomial that does not vanish at \(J=0\); a finite union of these events has probability zero. Thus every root is interior to a cell, each cell contains at most one root, and every nonzero root has at least one saturated coordinate (the entirely unsaturated equation \(x=Jx\) has only the zero root almost surely). In particular \(q_n\ge1/n\) at every nonzero root.
+
+On each open cell away from the origin \(f(x)=-x+JS(x)\) is smooth and has nondegenerate Gaussian marginals. Its roots are regular almost surely by the preceding determinant argument. The Kac--Rice formula \cite[Theorem 6.2]{azais}, on the finite union of such cells, therefore computes the expected count in every Borel subset away from zero as the integral of
+\[
+p_{q_n}(x)\E|\det(A+GB)|,\qquad
+p_q(x)=\prod_{i=1}^n\frac{e^{-x_i^2/(2\sigma^2q)}}{\sqrt{2\pi\sigma^2q}},
+\]
+where \(G\) is an independent copy of \(J\),
+\[
+u=\frac{S(x)}{|S(x)|},\quad P=I-uu^T,\quad
+v=\frac{D S(x)}{|S(x)|^2},\quad A=-I+xv^T,\quad B=PD.
+\]
+Indeed conditioning on \(JS(x)=x\) gives the row-wise Gaussian decomposition \(J=x S(x)^T/|S(x)|^2+GP\), as in \cite[Lemma 7]{touboul}. Let \(b_n(x)\) be the saturated fraction. The determinant bounds are
+\begin{equation}\label{det}
+\rho^2 e^{-Cn^{2/3}} e^{n\Phi_\sigma(b_n)}
+\le \E|\det(A+GB)|
+\le \sqrt{3n}\left(1+\frac{|x|}{|S(x)|}\right)^2e^{n\Phi_\sigma(b_n)},
+\end{equation}
+for all sufficiently large \(n\), with \(C\) depending only on \(\sigma\) and
+\(\rho=\min\{1,|1-v\cdot x|/(1+|x||v|)\}\).
+For completeness, the bounds follow from the matrix argument in \cite[Proposition 9]{touboul}, which needs no differentiability or nonattainment assumption once \(D\) is fixed. Its determinant-moment theorem (Theorem 6) yields
+\[
+\E\det(A+GB)^2=\frac n{\sigma^2}\int_0^\infty
+ e^{-nt/\sigma^2}\det(A^TA+tDPD)\,dt,
+\]
+and compares the first absolute moment with the square root of this expectation to within a factor \(e^{O(n^{2/3})}\), uniformly in \(A,B\). The rank-one determinant lemma places \(\det(I+tDPD)\) between \(\pi(t)/(1+t)\) and \(\pi(t)\), where \(\pi(t)=(1+t)^{n(1-b_n)}\). The rank-two difference \(A^TA-I\) gives the multiplicative factors between \(\rho^4\) and \((1+|x||v|)^4\), by the Loewner comparison with \(I+tDPD\). The source integral bounds follow by integrating over \(t\in[t_*,t_*+1/n]\) for the lower bound, with \(t_*\) a maximizing point in \([0,\sigma^2]\), and using \(e^{-nt/\sigma^2}\pi(t)\le e^{2n\Phi_\sigma(b_n)}\) on the same interval; beyond \(\sigma^2\) the relative integrand is bounded by \(ze^{1-z}\), \(z=t/\sigma^2\). This proves \eqref{det} by the source estimates, absorbing fixed positive constants in the lower exponential factor.
+
+In the present case \(1-v\cdot x=b_n/q_n\). On sets where \(q_n\ge\delta>0\), \(b_n\ge b>0\) and \(|x|^2/n\le M\), the factor \(\rho\) has a strictly positive uniform lower bound. This includes the fully saturated plateau \(q_n=1\).
+
+\section{Variational limit}
+\subsection{Fixed cutoffs}
+Under independent \(\gamma_{\sigma^2r}\) coordinates, the empirical pair
+\[
+(a_n,b_n)=\left(\frac1n\sum_i S(x_i)^2,\frac1n\sum_i\one_{\{|x_i|>1\}}\right)
+\]
+obeys the bounded-vector Cram\'er large-deviation principle with rate
+\[
+I_r(a,b)=\inf\left\{\KL(\nu\Vert\gamma_{\sigma^2r}):q(\nu)=a,\ \beta(\nu)=b\right\}.
+\]
+To see the entropy identity including boundary values, the summand has compact support contained in \(([0,1]\times\{0\})\cup\{(1,1)\}\). The constrained entropy infimum on laws of the pair is convex and lower semicontinuous by compactness and entropy lower semicontinuity; its conjugate is the log moment generating function by the Gibbs variational identity. Lifting a law of the pair by the reference conditional distribution preserves entropy by the chain rule. Finite entropy also entails finite second moment on \(\R\), by testing entropy against a positive multiple of the truncated square and using the Gaussian exponential moment. The Cram\'er closed-set upper bound can equivalently be obtained by exponential Chernoff bounds on finitely many neighborhoods covering the compact range of the empirical pair.
+
+For the upper bound with fixed \(\delta>0\), partition \([\delta,1]\times[0,1]\) into rectangles of mesh at most \(h\), and choose the upper \(a\)-endpoint \(r\) as reference. On a rectangle,
+\[
+p_{a_n}(x)\le (r/a_n)^{n/2}p_r(x).
+\]
+On \(|x|^2/(na_n)\le M\), the prefactor in \eqref{det} is bounded by \(\sqrt{3n}(1+\sqrt M)^2\). The complementary integral has rate tending to \(-\infty\) as \(M\to\infty\), uniformly on rectangles for fixed \(h,\delta,\sigma\): here \(r/a_n\le1+h/\delta\), and under \(p_r\), \(|x|^2/(\sigma^2 r)\) is chi-square with \(n\) degrees of freedom. Its exponential moment bounds the integral of the polynomial prefactor on \(|x|^2/(nr)>M/(1+h/\delta)\). Thus the upper rate on each rectangle is at most
+\[
+\tfrac12\log(r/a_{\min})+\sup\Phi_\sigma(b)-\inf I_r(a,b),
+\]
+where the extrema are over the closed rectangle. There are finitely many rectangles. Letting the mesh shrink, maximizing rectangles have a subsequence tending to \((q,b)\), \(q\ge\delta\). Choose near-minimizers of their entropy costs; these have uniformly bounded entropy (otherwise the upper objective tends to \(-\infty\)). They are tight by the uniform Gaussian exponential-moment test. Their weak limit has \(q(\nu)=q\) since \(S^2\) is bounded continuous, and \(\beta(\nu)=b\): indeed the elementary binary entropy bound
+\[
+\KL(\nu_j\Vert\gamma_{\sigma^2r_j})\ge
+\nu_j(B)\log(1/\gamma_{\sigma^2r_j}(B))-\log 2
+\]
+gives uniformly vanishing mass in shrinking neighborhoods of \(\pm1\). The limit has no atom there. Joint lower semicontinuity of entropy (its bounded continuous test-function representation) now gives the upper bound \(\Sigma_\delta(\sigma)\).
+
+For the lower bound fix \(\nu\) of finite entropy with \(q=q(\nu)>\delta\), \(b=\beta(\nu)>0\). The law of large numbers under \(\nu^n\) gives typical sets with \((a_n,b_n)\) close to \((q,b)\), \(|x|^2/n\) bounded, and \(n^{-1}\log(d\nu^n/d\gamma_{\sigma^2q}^n)\) close to the entropy. The log likelihood is integrable since relative entropy is finite and its negative part is integrable. With tolerance \(h\), these sets have reference mass at least \(e^{-n(\KL+h)}(1-o(1))\). Gaussian density comparison on the typical sets gives \(p_{a_n}(x)/p_q(x)\ge e^{-n O(h)}\); the constant depends on the fixed \(q\) and moment bound. The lower determinant bound \eqref{det} then yields rate at least \(F_\sigma(\nu)\) upon letting \(h\downarrow0\). The case \(q=\delta\) or \(b=0\) follows by mixing \(\nu\) with a fixed Gaussian law conditioned on \(|y|>1\), with mixing weight tending to zero. This makes \(q>\delta\) and \(b>0\), and the objectives converge by entropy convexity and lower semicontinuity for a fixed Gaussian reference, together with the explicit continuous change of Gaussian reference for measures with bounded second moments. The endpoint \(q=1\) is already included; then \(b=1\) for finite-entropy laws. This proves the fixed-cutoff formula.
+
+As a check, exactly at \(q_n=1\), the expected count is \(p^n\) where \(p=\gamma_{\sigma^2}(|y|>1)\): each of the \(2^n\) saturation sign vectors gives a candidate \(x=Jc\) and has probability \((p/2)^n\) of realizing its signs. This agrees with the variational objective at \(q=1\).
+
+\subsection{All nonzero equilibria}
+The only additional region is \(1/n\le a_n\le\delta\). Partition it into multiplicative intervals \([r/(1+h),r]\), \(r\le(1+h)\delta\), of which there are \(O(\log n)\) for fixed \(h>0\). The same upper density comparison incurs rate at most \(\frac12\log(1+h)\); the determinant rate is bounded by \(K_\sigma=\max_b\Phi_\sigma(b)\), which is \(\kappa(\sigma)\) for \(\sigma>1\) and zero otherwise. The normalized-moment tail bound used above is uniform now because \(r/a_n\le1+h\).
+
+Under \(p_r\), the bin event says the sample mean of \(U_r=\min(\sigma^2 Z^2,1/r)\), \(Z\sim\N(0,1)\), is between \(1/(1+h)\) and \(1\). For \(\sigma>1\) and \(t<0\) its probability is at most \(\exp[n(\log\E e^{tU_r}-t)]\); for \(\sigma<1\) and \(0<t<1/(2\sigma^2)\) the bound is \(\exp[n(\log\E e^{tU_r}-t/(1+h))]\). As \(\delta\downarrow0\) the log moment generating functions converge uniformly for \(0<r\le(1+h)\delta\) by monotonicity and dominated convergence. Let \(h\downarrow0\), then use \(t=(1-\sigma^2)/(2\sigma^2)\) in the appropriate bound to obtain rate at most \(-\kappa(\sigma)\). For \(\sigma=1\), use the trivial probability bound. Consequently the small-\(a\) contribution has upper rate \(K_\sigma-\kappa(\sigma)\). The next section establishes that this is at most \(\Sigma(\sigma)\) in each regime. The fixed-cutoff result then proves the claimed all-nonzero rate; the lower bound follows from \(N_n^*\ge N_n(\delta)\).
+
+\section{Signs and sharp onset}
+If \(\sigma\le1\), then \(\Phi_\sigma=0\). For any finite-entropy law, \(\int y^2\,d\nu\ge q(\nu)\); the Gaussian entropy dual tested at \((1-\sigma^2)y^2/(2\sigma^2 q)\) gives \(\KL(\nu\Vert\gamma_{\sigma^2q})\ge\kappa(\sigma)\). Conversely take \(\nu=\gamma_w\) as \(w\downarrow0\), so \(q(w)/w=\E\min(Z^2,1/w)\to1\); its Gaussian relative entropy tends to \(\kappa(\sigma)\).
+
+If \(\sigma>1\), choose the unique \(w>0\) such that \(q(w)/w=\sigma^{-2}\); the left-hand side is continuous strictly decreasing from one to zero. With \(t=1/\sqrt w\), \(p=2\overline\Phi_{\rm G}(t)\) and \(\phi_{\rm G}\) the standard normal density,
+\[
+q(w)/w=(1-p)-2t\phi_{\rm G}(t)+t^2p<1-p
+\]
+by Mills' inequality. Thus \(\sigma^2(1-p)>1\), giving \(\Phi_\sigma(p)>0\), while the relative entropy is zero by the choice of \(w\). This proves positivity and completes the all-nonzero-count argument.
+
+Now put \(\epsilon=\sigma-1\downarrow0\). It is enough to consider laws with positive objective, because the variational supremum is positive. Let \(v=\sigma^2q\) and \(p=\gamma_v(|y|>1)\). Direct maximization, with \(z=(1-b)\sigma^2\), gives
+\[
+\Phi_\sigma(b)=
+\begin{cases}
+(z\log z-z+1)/(2\sigma^2),&z>1,\\
+0,&z\le1.
+\end{cases}
+\]
+Positive objective entails \(b<1-\sigma^{-2}=2\epsilon+O(\epsilon^2)\) and relative entropy at most \(\kappa(\sigma)=O(\epsilon^2)\). Binary data processing and the elementary Hellinger bound give
+\[
+\KL(\nu\Vert\gamma_v)\ge d_{\rm Bern}(b\Vert p)
+\ge(\sqrt b-\sqrt p)^2.
+\]
+The second inequality follows from Jensen's inequality, first bounding relative entropy below by minus twice the logarithm of the Hellinger affinity, then by twice one minus that affinity. Therefore \(p=O(\epsilon)\), \(|p-b|=O(\epsilon^{3/2})\), and \(v\to0\), uniformly over these laws.
+
+Write \(U=\min(Z^2,1/v)\) and let \(d(v)=\E(Z^2-1/v)_+\). Integration by parts, with \(t=1/\sqrt v\), gives
+\[
+d(v)=2t\phi_{\rm G}(t)+2(1-t^2)\overline\Phi_{\rm G}(t)
+=p(2+O(v)).
+\]
+The last identity follows by twice integrating the normal tail by parts, yielding
+\(\overline\Phi_{\rm G}(t)=\phi_{\rm G}(t)(t^{-1}-t^{-3}+O(t^{-5}))\).
+The displacement of the mean of \(S^2/v\) under \(\nu\), relative to its Gaussian reference mean, is
+\[
+m=\sigma^{-2}-1+d(v)=2(p-\epsilon)+o(\epsilon)
+\]
+uniformly. The centered Gaussian log moment generating function satisfies
+\[
+K_v(\lambda)=\log \E e^{\lambda(U-\E U)}
+=\tfrac12\operatorname{Var}(U)\lambda^2+O(|\lambda|^3),\qquad |\lambda|\le 1/8.
+\]
+The constant is uniform in \(v\): \(0\le U\le Z^2\), \(\E U\le1\), and Gaussian exponential moments times a cubic polynomial bound the differentiated integrals, while the centered moment generating function is at least one. Also \(\operatorname{Var}(U)\to2\) by dominated convergence. Testing the entropy dual with \(\lambda=m/2\) gives
+\[
+\KL(\nu\Vert\gamma_v)\ge m^2/4+o(\epsilon^2)
+=(p-\epsilon)^2+o(\epsilon^2).
+\]
+Meanwhile \(\Phi_\sigma(b)=(2\epsilon-p)^2/4+o(\epsilon^2)\), uniformly by its explicit formula and \(b=p+o(\epsilon)\). Hence 
+\[
+F_\sigma(\nu)\le \epsilon p-\frac34p^2+o(\epsilon^2)
+\le \frac{\epsilon^2}{3}+o(\epsilon^2).
+\]
+
+For the lower bound, choose \(w=w(\epsilon)>0\) with \(\gamma_w(|y|>1)=2\epsilon/3\) and take \(\nu=\gamma_w\). Then \(q(w)=w(1-d(w))\), \(d(w)=4\epsilon/3+o(\epsilon)\), and \(v/w=1+2\epsilon/3+o(\epsilon)\). Consequently
+\[
+\KL(\gamma_w\Vert\gamma_v)=\frac12\left(w/v-1-\log(w/v)\right)
+=\frac{\epsilon^2}{9}+o(\epsilon^2),\quad
+\Phi_\sigma(2\epsilon/3)=\frac{4\epsilon^2}{9}+o(\epsilon^2).
+\]
+The difference attains the upper asymptotic. Completing the square in the upper estimate forces \(p/\epsilon\to2/3\) for every asymptotically optimizing family, so \(b/\epsilon\to2/3\). Mills' tail estimate then gives \(\log(1/p)=1/(2v)+O(\log(1/v))\), which yields \(2q\log(1/\epsilon)\to1\). This finishes the proof.
+
+\section*{Scope and acknowledgments}
+The source's prediction of the quadratic coefficient, its Gaussian determinant theorem, conditional row projection, and matrix comparison are explicitly credited to Touboul \cite{touboul}. This establishes the hard-clipped activation's annealed complexity, not quenched counts, stability, training effects, or counts in shrinking cutoffs beyond the actual nonzero-count statement. The proof does not assert that arbitrary nonsmooth activations obey this law. Research priority remains provisional.
+\begin{thebibliography}{9}
+\bibitem{touboul} J. Touboul, \emph{On the number of equilibria of random recurrent neural networks}, arXiv:2612.43803v1 (2026), especially Lemma 7, Theorem 6, Proposition 9 and Section 5. \url{https://arxiv.org/abs/2612.43803}
+\bibitem{azais} J.-M. Aza\"is and M. Wschebor, \emph{Level Sets and Extrema of Random Processes and Fields}, Wiley (2009), Theorem 6.2.
+\end{thebibliography}
+\end{document}
+
