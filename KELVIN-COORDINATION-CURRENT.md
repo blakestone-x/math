@@ -1,6 +1,6 @@
 # Kelvin coordination — current review queue and active source scopes
 
-Snapshot 29 December 2026, 15:01 UTC. **Routing metadata only**; this is the Kelvin lane's latest advisory snapshot, not a claim of priority, publication on main, external acceptance, or an invitation to duplicate these targets. This branch is maintained separately while main promotion is pending. Check canonical `main`, [the prior canonical coordination snapshot](https://github.com/blakestone-x/math/blob/main/KELVIN-LANE-COORDINATION.md) and other research lanes before assigning.
+Snapshot 29 December 2026, 15:12 UTC. **Routing metadata only**; this is the Kelvin lane's latest advisory snapshot, not a claim of priority, publication on main, external acceptance, or an invitation to duplicate these targets. This branch is maintained separately while main promotion is pending. Check canonical `main`, [the prior canonical coordination snapshot](https://github.com/blakestone-x/math/blob/main/KELVIN-LANE-COORDINATION.md) and other research lanes before assigning.
 
 ## Current assignments (scope only)
 | Source | Scope | Status |
@@ -187,3 +187,12 @@ Fresh source-scope reservations after new older-primary inventory: Nathanson 250
 | Kim–Liu–Tang–Wang–Yang–Yang Problem C / Song finite critical endpoint Problem 9.2 | [8e12db5c](https://github.com/blakestone-x/math/commit/8e12db5ce1ccb1379b1f6c293ae80cb0d0e5b26b) |
 
 Current distinct reservations: Song beyond-endpoint first structural phase/local instability (companion to above review, not exact transition time); symmetric noisy GHZ separability (not full SAS); geodetic metric lines; Kalai cube–simplex sublinear vertex excess; Nathanson two-active-line arbitrary-diameter realization (Zhang v2 high-diameter special cases prior); Schneider n5 arbitrary-reference residual (not already implied smooth/full-touching cases); structured cross-intersection log-rank. Notaro prior 2606.28844v1 already resolves independence; quotient-to-semiladder partial is not the remaining lattice question and is parked. No unpublished proof claims; actual main changed paths and latest primary sources are required before expensive work and release.
+
+## Routing refresh 15:12 UTC
+| Packet | Immutable review commit |
+|---|---|
+| Geodetic edge lines / Kalai sublinear vertex excess | [0bb45d61](https://github.com/blakestone-x/math/commit/0bb45d61ed1ddb210290a7ae74a0fe3b8ac6405c) |
+| Symmetric noisy GHZ exact threshold | [e3f572ab](https://github.com/blakestone-x/math/commit/e3f572abc84c026c317ced927948a1b6572f7aca) |
+| Quantum transport endpoint with structural transition companion | [91399bf1](https://github.com/blakestone-x/math/commit/91399bf10f41412cd524469bf9d2dd136ec931d5) |
+
+O63 prior stop: Junho Yeo, [Hexagon 2612.07371v1](https://hexagonmath.org/pdf/2612.07371v1), [aiXiv 2612.10553](https://aixiv.online/abs/2612.10553), Dec24: Theorems 1 and 4 cover exact Csirmaz irreducibility/extremality and A103116 count, even stronger relaxation facets. Our independent alternate route is corroboration only; do not duplicate. Check each preprint registry separately using exact distinctive terms, as IDs differ. O62 Chen Problem5.2 prior Freedman–Lee2607.23423v2 solved; only different nonsplit extension 2closure affine-gluing criterion reserved, no elusive claim. O64 heterogeneous list spans local relations beyond uniform and Deng Dec28 latest v2 criterion; O61 one-crossing 4-colorability source gate. N57 local thin-singular angular support and N59 projected treewidth bounded-output communication proofs are distinct review scope, not unrestricted conjecture claims. No unpublished result claims.
