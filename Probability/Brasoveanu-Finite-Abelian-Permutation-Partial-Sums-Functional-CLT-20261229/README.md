@@ -9,3 +9,7 @@ This answers the full functional central limit theorem asked in Brasoveanu arXiv
 The source's finite-dimensional convergence, quantitative combinatorial occupancy estimates and anticipated proof route are explicitly credited, alongside standard martingale FCLT. Recent 90-day/24-month, historical equivalent-term, current source/author repository, own repository and live WRS on December 29, 2026 found no exact functional result. Priority provisional.
 
 Compile twice with pdfLaTeX. Source SHA-256 386b62bd99b9919e58ec851604b51fa080c2000189f116af349d948c0cabfb14; PDF SHA-256 e94e1cc7c368f1c0b43803c7ee303d03bcb3faa63e1e9b4368a70708816530eb. Five pages visually inspected.
+
+## Formal verification (scoped)
+
+[Lean proof and reproduction](Lean/PrefixBias/README.md). Actual deterministic bias recursion and stronger cubic maximal inequality; stochastic limit theorem remains prose.

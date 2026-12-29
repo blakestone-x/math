@@ -13,3 +13,7 @@ Current primary, historical/24-month/90-day equivalent-term, own repository and 
 ## Formal verification (scoped)
 
 [Lean proof and reproduction](Lean/FiniteMetricCore/README.md). Actual triangle comparison, finite chain/radial estimates, topology modulus and terminal speed inequality. Nine declarations checked independently. Full length-space similarity remains prose.
+
+## Quantitative inverse stability
+
+[Companion proof and audit](Quantitative-Inverse-Stability/README.md). Normalized geodesic metrics admit a universal one-sided Hölder inverse estimate without assumed common topology or bilipschitz comparison. Sharper known-K estimate; no optimal exponent claim.
