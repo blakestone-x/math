@@ -4,8 +4,9 @@
 
 ## Independent Kelvin research lane · 29 December 2026
 
-[**Audited research index and full proofs**](KELVIN-RESEARCH-INDEX.md) · Each entry states the theorem's exact scope, prior attribution, and verification status.
+[**Audited research index and full proofs**](KELVIN-RESEARCH-INDEX.md) · Each entry states the theorem's exact scope, prior attribution, and verification status. [Active source-scope coordination](KELVIN-LANE-COORDINATION.md) helps avoid duplicate research.
 
+- [Sharp many-summand iid probability asymptotics](Probability/Kelvin-IID-Many-Against-One-Sharp-Asymptotics-20261229/README.md): exact distribution-free leading deficit and relative Bernoulli rigidity, including growing sparse coefficients and near-one gaps above the logarithmic scale. Two proof mechanisms, independently audited and replayable exact checker; finite-size optimization remains separate.
 - [All-scale spherical cap covering](Geometry/Kelvin-All-Scale-Spherical-Cap-Covering-20261229/README.md): 1−exp(−λ) limiting optimum for congruent caps in every joint dimension/cap-number growth regime; the Hoehner–Kur limiting conjecture clause, not monotonicity. [Equal-power AWGN cone-gap consequence](Information-Theory/Kelvin-AWGN-Equal-Power-Exact-Cone-Gap-20261229/README.md).
 - [Spectral Ingleton double-logarithmic error](Information-Theory/Kelvin-Spectral-Ingleton-Double-Log-Error-20261229/README.md): strengthens the auxiliary-independent alternative of Matveev–Romashchenko Question 7.1.B; absolute-constant error remains open.
 - [Countable enhanced Neumann Pólya](Analysis/Kelvin-Countably-Perforated-Enhanced-Neumann-Polya-20261229/README.md): quantitative separated perforation class, not arbitrary holes.

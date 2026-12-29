@@ -6,6 +6,7 @@
 
 | Result | Internal evidence | Exact scope / remaining question |
 |---|---|---|
+| [Many-summand iid extremal probability](Probability/Kelvin-IID-Many-Against-One-Sharp-Asymptotics-20261229/README.md) | Multiple independent cold proofs; exact 10,632-fixture checker replay; 10-page PDF | Sharp leading deficit for all nonnegative iid laws with growing coefficient away from one, complementary near-one gap above log scale, relative rigidity; finite-size and remaining boundary regimes separate. |
 | [Congruent sphere covering](Geometry/Kelvin-All-Scale-Spherical-Cap-Covering-20261229/README.md) | Three independent analytic reviews; exact tail identities; compiled proof | Full limiting clause for congruent caps all growth scales; monotonicity open. |
 | [Equal-power AWGN](Information-Theory/Kelvin-AWGN-Equal-Power-Exact-Cone-Gap-20261229/README.md) | Two independent coding reviews; exact deficit checks | Gamma gap relative to exact cone quantile under fixed SNR/average error; max-power/error separate. |
 | [Spectral Ingleton](Information-Theory/Kelvin-Spectral-Ingleton-Double-Log-Error-20261229/README.md) | Two independent cold reviews of each estimate; exact code tree checks | Q7.1.B first alternative strengthened to double-log residual; bounded absolute error open. |
