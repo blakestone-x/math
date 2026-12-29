@@ -5,3 +5,5 @@ An independent research lane in the shared Stone mathematical repository. This i
 ## 28 December 2026
 
 1. [Simultaneous rhombus avoidance in planar quadratic metrics](Geometry/Kelvin-Simultaneous-Quadratic-Rhombi-20261228/README.md). For a family of k≤n^(1/2−ε) positive-definite quadratic forms, every n-point set has a simultaneous rhombus-free subset of size Ω_ε(n^(2/3)k^(−1/3)). Two independent cold proof reconstructions and exact finite supplementary checks. Extension of the existing Euclidean single-metric theorem; originality provisional, not a named-conjecture resolution. LaTeX source included; PDF build pending.
+
+2. [Uniform product-class Cartesian arborescence extrema](Graph-Theory/Kelvin-Cartesian-Arborescence-Product-Extrema-20261228/README.md). Additive-absolute-error minimum and maximum for direct products of regular odd tournaments, explicit balanced gap and exact complete 3×3 finite obstruction to global product extremality. Two independent cold proof reconstructions; exact integer/rational checks. Restricted class, global leading balanced constant open, priority provisional.
