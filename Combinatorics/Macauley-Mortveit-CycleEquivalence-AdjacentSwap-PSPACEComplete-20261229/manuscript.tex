@@ -1,0 +1,162 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Per}{\operatorname{Per}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\PSPACE}{\mathsf{PSPACE}}
+\title{Cycle equivalence is PSPACE-complete under one adjacent update-order swap}
+\author{Blake Stone}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Macauley and Mortveit (2009) asked for the complexity of deciding cycle equivalence of two sequential graph dynamical systems. We establish PSPACE-completeness under simultaneous restrictions: Boolean states, identical local rules on a single dependency graph of maximum degree three, and permutation schedules differing only by swapping their first two vertices. Each local rule is an elementary Boolean gate, and all periodic orbits in the constructed instances have the same length. Thus even testing equality of the total number of periodic states is PSPACE-complete under these restrictions. The construction builds on the standard reset-clock simulation of a polynomial-space computation and uses a two-vertex schedule-controlled signal together with a bounded-degree gate realization.
+\end{abstract}
+
+\section{Model and result}
+
+Let $G=(V,E)$ be a finite graph and $K$ a finite state alphabet. Every vertex $v$ carries a state from $K$ and an explicit local rule $f_v:K^{N[v]}\to K$. A permutation of $V$ specifies a full sweep, updating each vertex once, using the current states at each elementary update. Write $F_\pi$ for the resulting finite-state map. As in \cite{MM}, the underlying dependency graph contains an undirected edge whenever either vertex rule depends essentially on the state of the other, and self-dependence is allowed. The cycle structure of $F_\pi$ consists of the directed cycles in its phase graph; two maps are cycle equivalent if their restrictions to periodic states are conjugate. Equivalently their numbers of cycles of each length agree.
+
+Macauley and Mortveit \cite[\S7, p.\ 14 of arXiv:0802.4412]{MM} asked for the computational complexity of deciding whether two given sequential dynamical systems are cycle equivalent. We use the usual succinct representation by local rules and update permutations, not an explicitly listed exponential-size phase graph.
+
+\begin{theorem}\label{thm:hard}
+Deciding cycle equivalence of two succinctly described permutation sequential dynamical systems is $\PSPACE$-complete. It remains $\PSPACE$-complete under all of the following restrictions together:
+\begin{enumerate}
+\item The common alphabet is $\{0,1\}$ and the two systems have identical local rules on one underlying dependency graph of maximum degree three.
+\item Each local rule is a constant, a copy, a negation or a two-input Boolean gate.
+\item The two update permutations differ only by interchanging their first two vertices.
+\end{enumerate}
+Deciding equality of the total number of periodic states is also $\PSPACE$-complete under the same restrictions. In the constructed instances, all periodic orbits of either map have a single common length $D$.
+\end{theorem}
+
+The reset-clock idea is classical. In particular, Lemma~3.1 and Corollary~3.2 of Gamard, Guillon, Perrot and Theyssier \cite{GGPT} use such a clock to distinguish singleton limit sets from systems with exponentially long orbits. Their results already imply hardness of unrestricted comparisons of succinct parallel automata networks, for example by comparing against a constant map with a single fixed point. Sequential simulation with extra vertices is a standard technique, with general quantitative results due to Bridoux \cite{Bridoux}. Our contribution here is the simultaneous restriction to identical Boolean rules, one adjacent swap and maximum degree three, not the underlying simulation technique or unrestricted parallel hardness.
+
+\section{Polynomial-space upper bounds}
+
+For $N$ Boolean vertices a state needs $N$ bits. One sweep is computed by storing the currently updated state and evaluating each local rule in its given order. This needs polynomial space for explicit rules, and exponential time is allowed.
+
+For every $t=1,\ldots,2^N$ in turn, enumerate all states $x$, compute $F_\pi^t(x)$ by repeated sweeps, and count the fixed states. The enumeration, the iteration counter, the initial and current states and the fixed-point count each require $O(N)$ bits. If $c_d$ is the number of directed cycles of length $d$, then
+\[
+ |\Fix(F_\pi^t)|=\sum_{d\mid t}d\,c_d.
+\]
+Knowing this integer for all $1\le t\le 2^N$ determines the numbers $c_d$ recursively, since the largest possible cycle length is $2^N$. Equality of all these integers is consequently equivalent to cycle equivalence. One need not store all counts, only compare them separately for each $t$. To count periodic states instead, enumerate all states and test whether each returns to itself in between one and $2^N$ sweeps. This gives the second polynomial-space upper bound.
+
+For a general explicit finite alphabet the same argument uses $N\log|K|$ bits for a state and counters. For systems of differing sizes take the larger state-space cardinality as the upper limit. An explicit truth-table or Boolean-circuit rule can be evaluated in polynomial space in its description size. These upper bounds are for such ordinary succinct representations.
+
+\section{A clocked polynomial-space computation}
+
+Take a deterministic polynomial-space decider $M$ for a PSPACE-complete language, such as quantified Boolean satisfiability, and input $w$. Its configurations fit into $q=\operatorname{poly}(|w|)$ bits. We may require its initial configuration $z_0$ not to be halting by adding a dummy first step. A polynomial-size Boolean circuit $S(z)$ computes one deterministic machine transition. Make both halting states absorbing, and interpret invalid encodings arbitrarily, for example by sending them to a rejecting halt. The circuit construction is standard: store the tape, head position and state, test the finite transition rules, and compute each next tape entry and head position. All checks and bit selections require polynomially many elementary Boolean gates.
+
+The deterministic computation from $z_0$ halts within $2^q$ steps, since it cannot repeat a configuration before halting. Put
+\[
+ s=q+2,\qquad D=2^s.
+\]
+Add an $s$-bit counter $C$ which advances modulo $D$, and reset the configuration to $z_0$ at counter wrap-around. Define the acceptance pulse
+\[
+ A(C,z)=\mathbf1\{C\ne D-1,\ 
+ z\text{ is not accepting},\
+ S(z)\text{ is accepting}\}.
+\]
+After a reset, the pulse occurs exactly once in every timer period if $M$ accepts $w$, and never if it rejects. Indeed $D-1>2^q$, the start is nonhalting, and halts are absorbing.
+
+Use one further bit $b$, and a mode input $u\in\{0,1\}$. Our desired register transition is
+\begin{equation}\label{eq:register}
+\begin{aligned}
+ C'&=C+1\pmod D,\\
+ z'&=
+ \begin{cases}
+ z_0,&C=D-1,\\
+ S(z),&C\ne D-1,
+ \end{cases}\\
+ b'&=b\wedge\neg\bigl(u\wedge A(C,z)\bigr).
+\end{aligned}
+\end{equation}
+This vector map, denoted $P_u(C,z,b)$, is a polynomial-size Boolean circuit: increment, equality test and multiplexing are elementary circuit operations. Mode zero leaves $b$ unchanged; mode one forces $b$ to zero at an acceptance pulse. In either mode the timer and machine registers evolve independently of $b$.
+
+Crucially, every periodic register trajectory has the same machine state at a given timer phase. A periodic orbit must include a wrap, hence its machine state is $z_0$ whenever $C=0$. The intermediate states are uniquely $S^j(z_0)$ at phase $j$ for $0\le j<D$. The behavior of arbitrarily initialized invalid encodings before the first wrap cannot create any additional periodic orbits. This is the role of the classical reset-clock device.
+
+\section{Controlling the mode by one swap}
+
+Introduce three Boolean vertices $a,v,u$ with fixed local rules
+\[
+ f_a=\neg a,\qquad f_v=a,\qquad f_u=a\oplus v.
+\]
+The first three updates in $\pi_0$ are $(a,v,u)$; in $\pi_1$ they are $(v,a,u)$. The rest of the order will be common. In $\pi_0$, $v$ copies the new value of $a$, so $u=0$. In $\pi_1$, $v$ copies the old value of $a$ before $a$ flips, so $u=1$. These statements hold for every initial state. The state at $a$ alternates every sweep, independently of the other registers. The old values of $v,u$ are irrelevant. Thus the schedule swap selects the mode of \eqref{eq:register} using the same local rules and only a bounded-degree triangle of dependencies.
+
+\section{Sequential circuit realization of degree three}
+
+We embed \eqref{eq:register} in a permutation sequential dynamical system with one primary vertex for each bit in $(C,z,b)$, and one distinct snapshot vertex for each primary vertex. The snapshot rule copies its primary bit. All snapshots are updated immediately after the three mode vertices, while the primary bits still carry their old values.
+
+Regard the snapshots and current $u$ as the inputs of a combinational circuit for $P_u$. Every gate of a fan-in-two circuit is represented by a vertex computing the gate from the current values of its inputs. To control degrees, route multiple consumers of any gate output, any snapshot output or the mode input $u$ through a binary tree of copy vertices. An ordinary gate or source then has at most one outgoing wire, and a splitter copy vertex has one incoming wire and at most two outgoing wires. Use a separate dedicated output copy vertex for each primary register, even when that output is just an input or a constant. This ensures that each primary register has its own output wire and snapshot wire. Each extra copy tree has size linear in the corresponding original fan-out, so the entire realization has polynomial size and can be computed in polynomial time.
+
+After all snapshots, update every gate, copy and output vertex in a fixed topological order of the augmented combinational circuit. Finally update each primary register by copying its own dedicated output vertex. All vertices are updated exactly once per sweep. Every gate sees already computed values, rather than outdated temporaries. Hence the realized register map is exactly \eqref{eq:register} with the selected mode. The whole sequence after the first three vertices is identical in $\pi_0$ and $\pi_1$.
+
+The degree bound follows by direct wire counting. A primary register has one incoming output wire and one outgoing snapshot wire. A snapshot has one input and at most one outgoing wire. An ordinary gate has at most two inputs and at most one outgoing wire, and a splitter has one input and at most two outputs. A dedicated output copy has one input and one output. The vertices $a,v$ are adjacent only to each other and $u$, while $u$ has these two inputs and at most one outgoing wire. The self-dependence of $a$ is allowed in a local rule, not an undirected edge. The underlying simple graph therefore has maximum degree at most three. We can take exactly the essential off-vertex dependencies as its edges, so irrelevant gate inputs cannot affect the bound. All rules are constants, unary copies or negations, or binary Boolean gates. If the input format asks for truth tables on the whole closed neighborhood, the unused arguments add only a constant-size padding.
+
+\section{Periodic orbit counts}
+
+Project the full state onto the primary registers $r=(C,z,b)$ and the toggler $a$. In each of the two orders, this projected map is
+\[
+ T_u(r,a)=(P_u(r),1-a)
+\]
+with $u$ fixed at zero or one. Every remaining vertex is overwritten during the sweep by a deterministic function of the old projected state: $v,u$ are written first, snapshots read the old registers, and the combinational circuit is evaluated in topological order. The full sweep therefore has the form
+\[
+ (y,h)\longmapsto (T_u(y),H_u(y)),
+ \qquad y=(r,a),
+\]
+where $h$ collects the temporary states and $H_u$ is some fixed function determined by the sweep.
+
+This gives an exact bijection between periodic states of the projected map and those of the full map. If $y$ is periodic, let $y^-$ be its unique predecessor within its projected cycle. Then its unique periodic lift is $(y,H_u(y^-))$. Conversely, the projection of a full periodic orbit is periodic, and the previous projected state must be that unique predecessor. This forces precisely the displayed auxiliary value. The lift respects the transitions and preserves every cycle length. There are no additional periodic states arising from temporary gate values.
+
+Now consider $T_u$. The timer forces the period to be a positive multiple of $D$. At phase zero, the machine register must be $z_0$ on every periodic orbit. Because $D$ is even, $a$ returns to its starting value after each timer period.
+
+If $u=0$, the bit $b$ is constant, and at phase zero both $a$ and $b$ can be chosen freely. Every such choice yields exactly one $D$-cycle, with no two choices in the same cycle because phase zero occurs once per $D$ steps. Thus the entire periodic structure consists of four $D$-cycles. If $u=1$ and the machine rejects, there is no pulse after reset, giving the same four $D$-cycles. If $u=1$ and the machine accepts, each timer period contains a pulse. The bit $b$ is nonincreasing and forced to zero at that pulse. A periodic orbit must consequently have $b=0$ throughout. The two choices of phase-zero $a$ remain, and the periodic structure now consists of exactly two $D$-cycles.
+
+The mode swap therefore yields
+\[
+\begin{array}{c|cc}
+ & F_{\pi_0} & F_{\pi_1}\\ \hline
+ M\text{ rejects }w & 4\text{ cycles of length }D
+                     &4\text{ cycles of length }D\\
+ M\text{ accepts }w & 4\text{ cycles of length }D
+                     &2\text{ cycles of length }D .
+\end{array}
+\]
+In particular the total periodic cardinalities are $4D$ in both rejecting cases and $4D$ versus $2D$ in the accepting case.
+
+Thus the two maps are cycle equivalent, and have equal total periodic cardinalities, precisely when $M$ does not accept $w$. The complement of quantified Boolean satisfiability is PSPACE-complete, since deterministic polynomial space is closed under complement. The polynomial construction is a many-one reduction to both decisions. Together with the upper bounds this proves Theorem~\ref{thm:hard}.
+
+\section{Scope}
+
+The hardness result concerns succinct local-rule descriptions, not explicitly printed phase spaces. It does not imply hardness on a fixed graph independent of input, nor on trees for the same-rule comparison (for which the classical $\kappa$ bound is one). It also does not solve the separate Boolean sharpness question. The restrictions demonstrated here are significant because the entire difference between two schedules consists of interchanging two neighboring updates, while the local network remains unchanged.
+
+\paragraph{Research disclosure.}
+This manuscript was developed with substantial AI assistance and independently checked within the research workflow. It has not been externally peer reviewed. Reset-clock simulations and sequentialization are established techniques and explicitly attributed.
+
+\begin{thebibliography}{9}
+\bibitem{MM}
+M. Macauley and H. S. Mortveit.
+Cycle equivalence of graph dynamical systems.
+\emph{Nonlinearity} 22 (2009), 421--436.
+\href{https://doi.org/10.1088/0951-7715/22/2/010}{doi:10.1088/0951-7715/22/2/010};
+\href{https://arxiv.org/abs/0802.4412}{arXiv:0802.4412}.
+
+\bibitem{GGPT}
+G. Gamard, P. Guillon, K. Perrot and G. Theyssier.
+Rice-like theorems for automata networks.
+\emph{STACS 2021}, LIPIcs 187, 32:1--32:17.
+\href{https://doi.org/10.4230/LIPIcs.STACS.2021.32}{doi:10.4230/LIPIcs.STACS.2021.32}.
+
+\bibitem{Bridoux}
+F. Bridoux.
+Sequentialization and procedural complexity in automata networks.
+\emph{Theoretical Computer Science} 898 (2022), 92--109, published online 2021.
+\href{https://doi.org/10.1016/j.tcs.2021.11.001}{doi:10.1016/j.tcs.2021.11.001};
+\href{https://arxiv.org/abs/1803.00438}{arXiv:1803.00438}.
+\end{thebibliography}
+\end{document}
