@@ -598,6 +598,12 @@
 
 
 
+**[Resistance-curvature graph products: exact Cartesian closure, complete RP/SRN classification and positive strong products](Graph-Theory/GuoSunYang-Garcia-RN-Cartesian-Strong-Products-Supergraph-Trichotomy-20261229/README.md)** · Arbitrary connected RN factors have exact tensor product curvature realizable in every vertex conformal class; classify Cartesian products positive vs strictly nonnegative, classify every supergraph of biconnected SRN by type of added edge, and prove all strong products of ≥2 nontrivial RN factors RP. [Six-page proof](Graph-Theory/GuoSunYang-Garcia-RN-Cartesian-Strong-Products-Supergraph-Trichotomy-20261229/manuscript.pdf), dual hard audits of all three, Garcia/Devriendt/Chen–Hua/Dawkins/box priors credited. No necessary factor condition or arbitrary non-RN positivity.
+
+**[Full microscopic weak-selection theorem for fixed-rank upward branching Brownian motion](Probability/BravoLozano-SopranoLoto-AllFixedRank-UpwardBBM-MicroscopicWeakSelection-20261229/README.md)** · Every fixed k and upward rank-pair law, including both degenerate endpoints excluded from the explicit source theorem. Deterministic finite-particle speed for all finite starts, limit equals minimal monostable wave speed. [Six-page proof](Probability/BravoLozano-SopranoLoto-AllFixedRank-UpwardBBM-MicroscopicWeakSelection-20261229/manuscript.pdf), dual hard audits; source Remarks 6.2–6.3, EJP2021 prior lower-bound and classical front selection credited. No growing k or finite-N rate claim.
+
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 ## December 28 — Monotone-circuit equivalence, heterogeneous random geometry and temporal trees
