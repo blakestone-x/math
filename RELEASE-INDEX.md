@@ -692,6 +692,12 @@
 
 
 
+**[Exact exceptional values for compact maps under a Hilbert-space boundary sign condition](Analysis/NguyenHuy-DoanTien-HilbertCompactBoundarySign-ExactExceptionalValues-FullQ5-20261229/README.md)** · Complete answer to Nguyen Huy–Doan Tien (arXiv:2612.41146v1, Question 5) for arbitrary closed bounded subsets of infinite-dimensional Hilbert space containing zero: exact weak contingent polar plus vanishing weak-annular boundary defect criterion. Constructive sufficiency via finite convex selectors, dyadic glue and cutoff; handles nonseparable H. Exceptional set with zero adjoined closed convex, not necessarily cone, with explicit truncated ray example. Dual hard audits of main and companion; source necessary polar theorem and obstruction credited. Scope Q5 only, priority provisional. [PDF](Analysis/NguyenHuy-DoanTien-HilbertCompactBoundarySign-ExactExceptionalValues-FullQ5-20261229/manuscript.pdf).
+
+**[Open dense identifiability of compact elliptic diffusions by time-marginal jets at preassigned times](Analysis/Yu-Li-CompactEllipticDiffusion-OpenDense-PreassignedJets-SharpTimeCount-20261229/README.md)** · Extends Yu–Li (arXiv:2612.19814v1) compact flat heat result to smooth uniformly elliptic autonomous diffusion on compact connected manifolds: for any prescribed M≥D+d distinct positive times, a positive L¹-open-dense density class has full second-jet span everywhere, identifying the generator from the time-marginal trajectory or jets together with time derivatives. Exact sharp threshold for dense everywhere full jet rank; below it nonempty open complement by transverse defect persistence. Dual hard audits of sufficiency and necessity; no claim of identification from bare finite snapshots or minimum times for actual identifiability. Priority provisional. [PDF](Analysis/Yu-Li-CompactEllipticDiffusion-OpenDense-PreassignedJets-SharpTimeCount-20261229/manuscript.pdf).
+
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 ## December 28 — Monotone-circuit equivalence, heterogeneous random geometry and temporal trees
