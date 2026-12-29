@@ -1,6 +1,11 @@
 # One hundred and seventy-six research programs worth reading first
 
 
+**[A complete counterexample to the Pechersky–Peres all-domain Wasserstein conjecture](Probability/Pechersky-Peres-Wasserstein-Conjecture-Disconnected-Boundary-Counterexamples-20261229/README.md)** · Analytic annuli force linear W∞ and defeat fixed p>2, smooth flat-face domains defeat every fixed p>1 in all d≥2; [seven-page proof](Probability/Pechersky-Peres-Wasserstein-Conjecture-Disconnected-Boundary-Counterexamples-20261229/manuscript.pdf). Macroscopic component mass mismatch, not a failure of their ball theorem; p1 and connected boundary open. Dual hard audits.
+
+**[Uniform all-word probability gap for bounded-class nilpotent groups](Algebra/Yankovskiy-Bounded-Class-Nilpotent-Uniform-Word-Equation-Probability-Gap-20261229/README.md)** · Full named question §12.5 with bound 1−2^−c and sharp power-of-two class witnesses, [four-page proof](Algebra/Yankovskiy-Bounded-Class-Nilpotent-Uniform-Word-Equation-Probability-Gap-20261229/manuscript.pdf), dual hard audits and classical polynomial-map prior credited.
+
+
 **[Rosen's angular invariant: sharp relative inequalities and full equality classes](Geometry/Rosen-Angular-Projection-Ratio-Structural-Laws-Sharp-Comparisons-20261229/README.md)** · Universal lower ratio equality simplices, central-symmetry upper equality products of centrally symmetric intervals/polygons or other planar bodies. Exact Cartesian/pyramid laws, simplex nonmaximizer all d≥4, [eight-page manuscript](Geometry/Rosen-Angular-Projection-Ratio-Structural-Laws-Sharp-Comparisons-20261229/manuscript.pdf); relative comparison only, not absolute extrema. Independently audited, priority provisional.
 
 
