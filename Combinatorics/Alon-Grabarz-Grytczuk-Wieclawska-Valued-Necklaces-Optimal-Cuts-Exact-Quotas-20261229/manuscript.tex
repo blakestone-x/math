@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Bounded value discrepancy in optimal-cut necklace splitting with exact colour quotas}
+\author{Blake Stone\\Independent research}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Alon, Grabarz, Grytczuk and Wieclawska ask whether a valued necklace can be divided among $t$ thieves using $(t-1)(k+1)$ cuts, with exact quotas for all $k$ bead colours and a value discrepancy bounded in terms of $t$ alone. We prove the approximate-value clause of their Question~6.1 for arbitrary $t$ and $k$: each thief's total value can differ from the common average by at most $(t-1)$ times the largest bead value. The pairwise discrepancy is therefore at most $2(t-1)$ times that value. We start from the classical continuous necklace splitting theorem and take an extreme point of a support-restricted transportation polytope with exact value constraints. Its fractional support has cycle rank at most $t-1$, which controls the error of an integral rounding. The envy-free-up-to-one-bead conjecture remains outside this result.
+\end{abstract}
+
+\section{The problem}
+Let $x_1,\ldots,x_n$ be a linearly ordered necklace of beads of $k$ colours. Write $c(x)$ for a bead's colour and let $v(x)\ge0$ be its common additive value. Suppose that every colour count is divisible by $t$. A cut is a change of owner between consecutive beads. The classical discrete necklace splitting theorem guarantees exact colour quotas using at most $(t-1)k$ cuts. With values added, Alon, Grabarz, Grytczuk and Wieclawska \cite[Question~6.1, Section~6.2]{AGGW} ask, in their second clause, whether $(t-1)(k+1)$ cuts suffice for exact colour quotas and a value discrepancy
+\[
+   |v(B_i)-v(B_j)|\le c_t\max_x v(x)
+\]
+where $c_t$ depends only on $t$. This question differs from their main conjecture about envy-freeness up to one bead (EF1), and from approximate consensus without exact colour quotas; see also the related work of Dupr\'{e} la Tour and Igarashi \cite{DI}, cited in \cite[Section~6.2]{AGGW}.
+
+\begin{theorem}\label{thm:main}
+For all integers $t,k\ge1$ and all such necklaces, there is a partition $(B_1,\ldots,B_t)$ with exact colour quotas, at most $(t-1)(k+1)$ cuts, and
+\[
+   \left|v(B_i)-\frac{V}{t}\right|\le (t-1)M
+   \qquad (1\le i\le t),
+\]
+where $V=\sum_xv(x)$ and $M=\max_xv(x)$ (zero for the empty necklace).
+In particular the approximate-value clause of Question~6.1 has an affirmative answer with $c_t=2(t-1)$.
+\end{theorem}
+
+\newpage
+\section{A support-preserving rounding lemma}
+\begin{lemma}\label{lem:round}
+Suppose a fractional allocation $a_{xi}\ge0$ of the beads satisfies
+\[
+\sum_i a_{xi}=1,\qquad
+\sum_{x:c(x)=c}a_{xi}=m_c/t,\qquad
+\sum_xv(x)a_{xi}=V/t
+\]
+for every bead $x$, thief $i$ and colour $c$, with $m_c$ the number of beads of colour $c$. Then an integral allocation exists with the same exact colour quotas, using only pairs $(x,i)$ for which $a_{xi}>0$, whose value deviations satisfy Theorem~\ref{thm:main}.
+\end{lemma}
+\begin{proof}
+Use variables $z_{xi}\ge0$ only for the allowed pairs $E=\{(x,i):a_{xi}>0\}$. Require the same three sets of equalities as for $a$. The resulting polytope is nonempty and compact: $a$ belongs to it and all variables lie in $[0,1]$. Take an extreme point $z$.
+
+Freeze every coordinate of $z$ that is $0$ or $1$. Form a bipartite graph of the remaining strictly fractional coordinates. Its left vertices are fractional beads; its right vertices are pairs $(c,i)$ of a colour and a thief incident to at least one fractional edge. An edge corresponding to $0<z_{xi}<1$ joins $x$ to $(c(x),i)$.
+
+Every vertex of this graph has degree at least two. A fractional bead has incident sum one, while the fractional edges at a right vertex have an integer sum, namely its quota minus the already allocated integer beads. Neither sum can be attained by a single strictly fractional coordinate. Each connected component belongs to a single colour.
+
+In a connected component let $b,s,e$ be the numbers of left vertices, right vertices and edges respectively. Its cycle rank is $r=e-b-s+1\ge1$. The space of real edge perturbations preserving all incident sums has dimension $r$: multiply the right incidence rows by $-1$ to obtain a directed incidence matrix, whose only row relations on a connected graph are the constant multiples of the all-ones relation. Let $R$ be the sum of the component cycle ranks.
+
+The total space of perturbations preserving all bead and quota sums therefore has dimension $R$. The $t$ additional value constraints have rank at most $t-1$ on this space, because their sum is already fixed by the bead equations. If $R>t-1$, some nonzero perturbation preserves every equality. Small positive and negative multiples can be added to $z$ without leaving $[0,1]$ on its strictly fractional support, contradicting extremality. Thus
+\begin{equation}\label{eq:R}
+ R\le t-1.
+\end{equation}
+
+We need a sharper incidence bound than simply counting the fractional beads. In a component, $e\ge 2b$ by the left degree bound, so
+\[
+  b\le s-1+r.
+\]
+For any right vertex of degree $d$, the other $s-1$ right vertices have degree at least two. Consequently,
+\begin{equation}\label{eq:degree}
+ d\le e-2(s-1)=b-s+1+r\le2r.
+\end{equation}
+A component contains at most one right vertex for any particular thief.
+
+Now keep the frozen coordinates fixed and round the fractional edges to zero or one, preserving all remaining bead and quota sums. This is integral bipartite flow: send one unit from a source to each fractional bead, along allowed edges of capacity one to its colour-thief nodes, then through quota-capacity arcs to a sink. The original fractional $z$ saturates all source and quota arcs. All capacities are integers, so the integral maximum flow theorem provides an integral flow of the same total value. This saturates all source and quota arcs and gives the desired exact quota rounding.
+
+\newpage
+At a right vertex of degree $d$ with integer residual quota $q$, the rounding changes exactly $q$ coordinates to one and the rest to zero. The total upwards mass equals the total downwards mass,
+\[
+ T=\sum_{\text{selected }x}(1-z_{xi})
+  =\sum_{\text{not selected }x}z_{xi}
+  \le\min(q,d-q)\le d/2.
+\]
+Since the bead values lie in $[0,M]$, the signed change in the thief's value over this node lies in $[-TM,TM]$. By \eqref{eq:degree}, this has absolute value at most $rM$. Summing over all components containing the given thief gives a total change at most $RM\le(t-1)M$, by \eqref{eq:R}. Values were exactly $V/t$ at the extreme point $z$. Thus the integral allocation has the required deviations and uses only the original allowed support.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+\begin{proof}
+The empty case and $t=1$ are immediate. Identify bead $x_j$ with the unit interval $[j-1,j]$. Put a unit-density colour measure on the intervals of each colour, and an additional value measure whose density on the interval of $x$ is $v(x)$. Alon's continuous necklace splitting theorem \cite{Alon} partitions these $k+1$ nonatomic measures equally among the $t$ thieves by at most $(t-1)(k+1)$ cuts. The source paper \cite[Section~6.2]{AGGW} explicitly notes that rounding a fractionally split bead to any thief having a positive part can preserve the cut bound.
+
+For precision, let $a_{xi}$ be the length of the part of bead $x$ allocated to thief $i$. All assumptions of Lemma~\ref{lem:round} hold. Apply the lemma to obtain the integral assignment. To verify the cut count directly, for each bead choose an interior point of one positive-length portion belonging to its final owner in the original continuous allocation. Choose no cut point. These points occur in strictly increasing order. If two successive points have different owners, there must be at least one original cut strictly between them. The intervening open intervals are disjoint, so the number of such changes is at most the original number of cuts. The value and quota conclusions follow from the lemma.
+\end{proof}
+
+\section{Scope}
+The result holds for all $t,k$, not only prime powers, and allows unequal, zero or arbitrary real nonnegative bead values. It gives a finite-dimensional rounding procedure once the continuous split is supplied, using standard linear programming and integral flow. No complexity bound for obtaining the continuous split is asserted. The discrepancy constant is explicit but is not claimed optimal. In particular the theorem does not settle EF1, the first clause of Question~6.1, Conjecture~1.2 or the different-valuation Question~6.2. The continuous theorem, the support-preservation idea and graph/flow integrality are classical; the argument uses the cycle rank bound to obtain the stated uniform error.
+
+\begin{thebibliography}{9}
+\bibitem{Alon} N. Alon, Splitting necklaces, \emph{Adv. Math.} \textbf{63} (1987), 247--253.
+\bibitem{AGGW} N. Alon, Z. Grabarz, J. Grytczuk, M. Wieclawska, Fair splitting of necklaces with valued beads, \href{https://arxiv.org/abs/2612.09956}{arXiv:2612.09956v1}, 2026.
+\bibitem{DI} M. Dupr\'{e} la Tour, A. Igarashi, From cake-cutting and necklace-splitting to fair division of indivisible items, \href{https://arxiv.org/abs/2608.04340}{arXiv:2608.04340}, 2026.
+\end{thebibliography}
+\end{document}
