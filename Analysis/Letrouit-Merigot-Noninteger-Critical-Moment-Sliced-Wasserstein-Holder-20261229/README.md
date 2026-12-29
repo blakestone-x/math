@@ -9,3 +9,5 @@ The same-order moment ball admits a uniform inverse comparison between ordinary 
 **Companion:** [Exact arbitrary-direction law criteria](Arbitrary-Direction-Laws/README.md), uniform iff full symmetrized support and Hölder iff polynomial lower cap mass in admissible moment regimes.
 
 **All-order companion:** [Two-dimensional slices remove the integer obstruction](Two-Dimensional-Slices-All-Orders/README.md), exact minimum projection dimension one for noninteger p and two for integer p; same-order moment bound only.
+
+**Arbitrary planes:** [Exact qualitative plane-law criterion](Arbitrary-Plane-Laws/README.md). Directional coverage plus dense homogeneous angular tests; coverage alone fails for integer p. No rate claim.
