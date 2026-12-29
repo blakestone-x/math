@@ -7,3 +7,5 @@ Resolves the two strict sides of the tangent-root case excluded by Dimitriou (ar
 PDF SHA-256: `889ce0607d678204f080b3ad9672336aff548cf226d527b79566c82d3e5c80c3`.
 
 Status: independently internally audited mathematical proof, not externally peer-reviewed. Substantial AI assistance disclosed.
+
+**Critical equality companion:** [same leading critical coefficient permits either finiteness or divergence](../Dimitriou-MultiplicativeLindley-TangentRoot-CriticalCoefficient-NonuniversalEquality-20261229/README.md).
