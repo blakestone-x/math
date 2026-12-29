@@ -5,3 +5,6 @@ Full negative answers to Ishiki–Koshino's published Questions 6.1 and 6.2 (arX
 The exact finite-family ball expansion factor for arbitrary radii is 1 in singleton cases, 2−2/n for an underlying finite n-point space (n≥2), and 2 for every infinite metrizable space. Equal radii already force these constants. The unrestricted-family property has no finite factor when the underlying space has at least two points.
 
 The positive extension theorem used to transfer the finite obstruction is Ishiki's prior arXiv:2407.03030v4 Theorem 1.1. Classical expansion/hyperconvexity antecedents credited. Exact finite injectivity and finite ball-intersection expansion are different notions. AI-assisted mathematical proofs with independent internal audits, not external peer review or Lean formalization.
+
+
+[Actual Lean metric expansion core](lean/README.md): 24 declarations, independent module/importer 48 standard-only-or-fewer reports. Extensor and full topology remain prose.

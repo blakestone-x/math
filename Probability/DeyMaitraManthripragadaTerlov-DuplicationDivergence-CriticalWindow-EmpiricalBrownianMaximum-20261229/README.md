@@ -14,3 +14,6 @@ No claim of generic BPREI novelty or almost-sure empirical/local graph limit. So
 
 
 [Full empirical ancestral functional laws](EmpiricalAncestralFunctionalLaws/README.md): true recorded parent-chain paths, critical window reflected drift Brownian and all fixed supercritical centered Brownian, empirical path tests L².
+
+
+[Stationary and outer critical-window companion](HeavyTrafficOuterWindows/README.md), classical heavy-traffic and previous CT Gaussian antecedents credited.

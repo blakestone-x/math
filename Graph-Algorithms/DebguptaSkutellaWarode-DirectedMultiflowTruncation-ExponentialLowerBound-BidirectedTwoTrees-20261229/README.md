@@ -5,3 +5,6 @@ Affirmatively answers the qualitative open question in [Debgupta–Skutella–Wa
 [Standalone paper](manuscript.pdf) · [LaTeX source](manuscript.tex) · [Checker](check.py) · [Verification](VERIFICATION.md)
 
 AI-assisted independent research; internal hard audits passed, external review and historical priority remain provisional.
+
+
+[Actual Lean directed truncation algebraic core](lean/README.md): 22 declarations, independent module/importer44 reports; global shortest-path gluing and J inference remain prose.

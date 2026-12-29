@@ -1,0 +1,6 @@
+# Verification
+
+Exact frozen 15349-byte note dual independent HARD (root and prior). Checked reversed Poisson schedule and pre-jump reset immigrant contribution, two-sided monotone independent conditional immigrant families and finite conditional mean, stationary source invariant equivalence; Lévy exponent and maximal tail exp(−cM) after M/δ²; tilted upper discounted integral and Poisson sum avoids invalid δ log H assumption; lower effective window O(log1/δ), NB/Gamma lower Poisson count relative to uG, CDF squeeze; κ expansion; positive-drift triangular infimum bound; exact graph clock and uniformly summable reciprocal-degree weighted empirical variance including compact parameter moments. No Lean.
+
+Priority 2026-12-29: exact source-specific current/historical focused queries no matching near-critical stationary or empirical law; direct source/topic prior checks earlier zero. Kingman 1962 JRSS B DOI10.1111/j.2517-6161.1962.tb00465.x classical exponential workload maximum; Barbour–Lo ALEA19(2022) CT/annealed Gaussian and random-time transfer, Kapodistria–Phung-Duc–Resing catastrophe prior. No first generic heavy traffic/annealed mechanism claim. Priority provisional, two clean TeX passes visual checked, no external peer review.
+

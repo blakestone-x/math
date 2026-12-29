@@ -1,0 +1,25 @@
+import Full
+#print axioms MetricExpansion.any_path_radius_lower
+#print axioms MetricExpansion.factor_two_center
+#print axioms MetricExpansion.chain_le
+#print axioms MetricExpansion.directed_cmp
+#print axioms MetricExpansion.first_path_bound
+#print axioms MetricExpansion.second_path_bound
+#print axioms MetricExpansion.min_radius_bound
+#print axioms MetricExpansion.factor_compare
+#print axioms MetricExpansion.min_overhead_bound
+#print axioms MetricExpansion.path_radius_lower
+#print axioms MetricExpansion.line_diag
+#print axioms MetricExpansion.line_symm
+#print axioms MetricExpansion.line_triangle
+#print axioms MetricExpansion.pos_strict
+#print axioms MetricExpansion.line_pos
+#print axioms MetricExpansion.line_ordered
+#print axioms MetricExpansion.line_pair_bound
+#print axioms MetricExpansion.line_base
+#print axioms MetricExpansion.line_gap
+#print axioms MetricExpansion.no_center_below
+#print axioms MetricExpansion.no_three_center
+#print axioms MetricExpansion.bounded_positive_coordinate
+#print axioms MetricExpansion.no_bounded_positive_line
+#print axioms MetricExpansion.line_pair_exact

@@ -1,0 +1,23 @@
+import Full
+#print axioms DirectedTruncation.ab_sum
+#print axioms DirectedTruncation.pair_balance
+#print axioms DirectedTruncation.balance_all
+#print axioms DirectedTruncation.doubling_stage
+#print axioms DirectedTruncation.all_cross_equal
+#print axioms DirectedTruncation.stage_zero
+#print axioms DirectedTruncation.chain_cross
+#print axioms DirectedTruncation.chain_chord
+#print axioms DirectedTruncation.bounded_integral_forces_zero
+#print axioms DirectedTruncation.load_slack_identity
+#print axioms DirectedTruncation.positive_integer_slack
+#print axioms DirectedTruncation.small_capacity_shrink
+#print axioms DirectedTruncation.exact_witness_shrink
+#print axioms DirectedTruncation.potential_telescope
+#print axioms DirectedTruncation.potential_comparison
+#print axioms DirectedTruncation.witness_routes
+#print axioms DirectedTruncation.witness_nonnegative
+#print axioms DirectedTruncation.witness_input
+#print axioms DirectedTruncation.witness_chord
+#print axioms DirectedTruncation.witness_bound
+#print axioms DirectedTruncation.shortest_forces_equal
+#print axioms DirectedTruncation.nonzero_short_path_failure
