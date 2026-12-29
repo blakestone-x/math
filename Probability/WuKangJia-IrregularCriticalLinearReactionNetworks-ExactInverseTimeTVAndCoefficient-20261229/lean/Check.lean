@@ -1,0 +1,17 @@
+import Full
+#print axioms ErasureTransportFormal.cost_ge_mass
+#print axioms ErasureTransportFormal.monotone_cost
+#print axioms ErasureTransportFormal.coupling_mass_identity
+#print axioms ErasureTransportFormal.coupling_lower
+#print axioms ErasureTransportFormal.monotone_coupling_exact
+#print axioms ErasureTransportFormal.exact_W1
+#print axioms ErasureTransportFormal.erasure_cost
+#print axioms ErasureTransportFormal.survive_cons
+#print axioms ErasureTransportFormal.survive_bounds
+#print axioms ErasureTransportFormal.deficit_cons
+#print axioms ErasureTransportFormal.deficit_nonneg
+#print axioms ErasureTransportFormal.survive_pos
+#print axioms ErasureTransportFormal.pairs_identity
+#print axioms ErasureTransportFormal.deficit_strict
+#print axioms ErasureTransportFormal.deficit_quadratic_upper
+#print axioms ErasureTransportFormal.cubic_remainder

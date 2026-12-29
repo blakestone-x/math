@@ -1,0 +1,13 @@
+# Exact stationary convergence criterion for finite linear reaction networks
+
+This six-page manuscript proves a necessary and sufficient three-condition criterion for tightness and total-variation convergence of every finite linear reaction network, from any fixed finite initial population. It extends the qualitative classification of Bingjie Wu, Hao Kang and Chen Jia, [arXiv:2610.11443v1](https://arxiv.org/abs/2610.11443v1), Section 7, specifically its question about when the time-dependent distribution converges to a boundary-supported law in divergent spectral regimes.
+
+The graph tests exclude immigration reaching a nonstable strongly connected component, initial particles reaching a supercritical component, and initially reachable critical components conserving an internal particle reaching distinct critical components. If the tests pass, an explicitly identified ancestral subnetwork becomes empty at a finite time almost surely, and the limiting probability is the mixture of stationary residual laws at that hitting time. If a test fails, the laws are not tight; immigration into a nonstable component forces divergence of the total population in probability.
+
+The manuscript credits the source's stable and regular-case convergence, classical multitype branching and decomposable extinction theory. It is not a classification of every closed class or an exact escape-probability formula. It does not claim first branching survival or general regular-case convergence.
+
+- [Manuscript PDF](manuscript.pdf)
+- [Editable TeX](manuscript.tex)
+- [Verification record](VERIFICATION.md)
+
+Developed with AI assistance; independent internal audits are not external peer review or a full formal proof.

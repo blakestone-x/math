@@ -1,0 +1,176 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.93in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\TV}{\mathrm{TV}}
+\title{A sharp structural criterion for stationary convergence\\in arbitrary finite linear reaction networks}
+\author{Blake Stone, Fathom Research}
+\date{December 29, 2026}
+\makeatletter
+\renewcommand{\@maketitle}{\begin{center}
+{\LARGE\bfseries\@title\par}\vskip 5pt
+{\normalsize\@author\par}\vskip 3pt
+{\small\@date\par}\end{center}\vskip -5pt}
+\makeatother
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize when a stochastic finite linear reaction network converges in total variation to a probability law, including the deterministically divergent regimes in the classification of Wu, Kang and Jia. The criterion is three directed reachability tests involving immigration, supercritical components, and critical components that conserve one internal particle per reaction. If it holds, a transient ancestral subnetwork becomes empty in finite time almost surely; the limit is an explicit mixture of stationary laws of the residual regular network. If it fails, the laws are not tight. Immigration into a nonstable component even forces the total population to diverge in probability. The result uses classical branching ideas and the stable and regular convergence results of Wu--Kang--Jia; it answers the stationary-limit part of their question about divergent boundary dynamics.
+\end{abstract}
+
+\section{Model and statement}
+We use the model of \cite{wkj}: a finite set of species, zero-order reactions $\varnothing\to\nu^{0j}$ at constant rate $k_{0j}$, and first-order reactions $i\to\nu^{ij}$ at rate $k_{ij}n_i$, where $\nu$ is a vector of nonnegative integer offspring counts. Rates of zero can be omitted. The mean matrix $A$ and immigration vector $b$ are
+\[
+ A_{\cdot i}=\sum_j k_{ij}(\nu^{ij}-e_i),\qquad
+ b=\sum_jk_{0j}\nu^{0j}.
+\]
+Write $X_t$ for the population, with fixed deterministic initial state $n_0$. Let the directed species graph have an edge $i\to h$ when $h\ne i$ and $A_{hi}>0$; reachability includes paths of length zero. A strongly connected component (SCC) $C$ is stable, critical, or supercritical according as the spectral abscissa $\lambda_C$ of $A_{CC}$ is negative, zero, or positive. A critical SCC is \emph{good} if every positive-rate reaction with reactant in $C$ produces exactly one child in $C$, possibly with other children outside $C$. Every other critical component is called \emph{bad}.
+
+Let $I=\{i:(n_0)_i>0\}$ and $B=\{i:b_i>0\}$. In particular $B$ indicates species genuinely supplied by immigration, not the entire set of species reachable from immigration. We use $\|p-q\|_{\TV}=\sup_E|p(E)-q(E)|$.
+\begin{theorem}\label{thm:main}
+The following are equivalent for every finite network and every fixed $n_0$:
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\item The laws of $X_t$ are tight as $t\to\infty$.
+\item The laws converge in total variation to a probability law.
+\item All three conditions hold:
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\item[(A)] No species in $B$ reaches a critical or supercritical SCC.
+\item[(B)] No species in $I$ reaches a supercritical SCC.
+\item[(C)] No good critical SCC reachable from $I$ reaches a distinct critical SCC.
+\end{enumerate}
+\end{enumerate}
+In the affirmative case the limit is stationary. If (A) fails, then $\|X_t\|_1\to\infty$ in probability. If (B) or (C) fails, there is $\epsilon>0$ such that, for every finite $M$,
+\[
+ \liminf_{t\to\infty}\Prb(\|X_t\|_1>M)\ge\epsilon.
+\]
+When the source's deterministic mean system is in a divergent spectral regime but (A)--(C) hold, the stationary limit is supported on a coordinate boundary.
+\end{theorem}
+The theorem answers the stationary convergence criterion in Section 7 of \cite{wkj}. It does not assert the precise escape probabilities or classify all closed communicating classes. In particular, a failure of the criterion is not a statement that every sample path diverges.
+
+\section{Branching preliminaries}\label{sec:branch}
+One can assign independent exponential reaction clocks to each labeled particle. When a particle reacts, replace it by its offspring, each with fresh independent clocks. Independent Poisson clocks supply the immigration groups. The count process has precisely the prescribed generator. The model is nonexplosive by \cite[Theorem 1]{wkj}. A comparison with a pure-birth count with linear total rate and fixed finite jump size also gives finite moments on bounded time intervals; this justifies the generator moment identities below by localization. In particular only finitely many genealogy events occur on each finite time interval. A lineage leaving an SCC cannot return to that SCC. Restricting a family to one component, and discarding every child born elsewhere, gives an autonomous finite-type branching process.
+
+For every component $C$, the irreducible Metzler matrix $A_{CC}$ has strictly positive right and left Perron vectors $r,\ell$ at its spectral abscissa. This follows by adding a sufficiently large scalar multiple of the identity and applying Perron--Frobenius. Since $e^{s A_{CC}}$ is strictly positive for $s>0$, the spectral abscissa is a simple eigenvalue and every other eigenvalue has strictly smaller real part. Singletons are included.
+
+\begin{lemma}[Internal family survival]\label{lem:survival}
+A stable or bad critical internal family from a finite population becomes extinct at a finite time almost surely. From any seed type in a nonstable component, the internal survival probability at time $s$ is at least $c/(1+s)$, for a component-specific $c>0$. In a supercritical component there are constants $c_1,c_2>0$ such that the internal family from a seed satisfies
+\[
+ \Prb(\|X^C_s\|_1\ge c_1e^{\lambda_C s})\ge c_2
+ \quad (s\ge0).
+\]
+\end{lemma}
+\begin{proof}
+In a stable component the first moment decays exponentially, and extinction is absorbing. In a good critical component the number of internal particles is constant. For a bad critical component we recall the classical finite-type branching argument (see \cite{athreya}). There must be a reaction with at least two internal children: otherwise all column sums of $A_{CC}$ are nonpositive, and $Ar=0$, $r>0$ forces each column sum zero and every reaction to have exactly one child.
+
+Write $q_i(s)$ for the survival probability from type $i$ within the component, suppress the subscripts on $A_{CC}$, and normalize $r^\top\ell=1$. The backward equation is
+\[
+ q'=A^\top q-Q(q),\qquad q(0)=\boldsymbol{1},\qquad
+ Q_i(q)=\sum_j k_{ij}\left[\sum_{h\in C}\nu_h^{ij}q_h-
+      \left(1-\prod_{h\in C}(1-q_h)^{\nu_h^{ij}}\right)\right].
+\]
+The union bound gives $Q\ge0$ on the unit cube, and $Q=O(\|q\|^2)$ near zero. Also $r^\top Q(q)>0$ if all coordinates of $q$ are positive, because there is a reaction with at least two children. The nonincreasing $q(s)$ has a limit, which is an equilibrium by continuity of the differential equation. Any zero coordinate of an equilibrium forces zero coordinates along all reachable offspring edges. Thus a nonzero equilibrium would be strictly positive and contradict $r^\top Q(q)=0$. Hence $q(s)\to0$, proving extinction.
+
+Let $a=r^\top q>0$. Positivity gives $\|q\|=O(a)$, so
+$0\le (1/a)'=r^\top Q(q)/a^2\le K$ for large $s$, and $a(s)\ge c/(1+s)$. Let $z=q-a\ell$. Exponential decay on the transverse spectral subspace and variation of constants yield, from fixed large $s_0$,
+\[
+ \|z(s)\|\le K e^{-\gamma(s-s_0)}
+ +K\int_{s_0}^s e^{-\gamma(s-v)}a(v)^2\,dv.
+\]
+With $L=\min(s/2,a(s)^{-1/2})$ the bound on $(1/a)'$ implies $a(v)\le2a(s)$ on $[s-L,s]$ for large $s$. The earlier part is $O(e^{-\gamma L})=o(a(s))$, either by the lower bound on $a$ or by $L=a^{-1/2}$. Thus $z=o(a)$ and $q/a\to\ell$, giving the asserted positive coordinatewise lower bound. In fact $(1/a)'$ converges to the usual strictly positive quadratic branching coefficient $r^\top Q_2(\ell)$, where $Q_2$ is the quadratic Taylor term, giving the classical inverse-time asymptotic. We only need the bound.
+
+In a supercritical component write $Y=\ell^\top X^C$ and $\lambda=\lambda_C>0$. From a single type-$i$ seed,
+\[
+ \E Y_s=e^{\lambda s}\ell_i,\qquad
+ \frac{d}{ds}\E Y_s^2=2\lambda\E Y_s^2+
+ \E\sum_{i,j}X^C_i(s)k_{ij}(\Delta Y_{ij})^2.
+\]
+The second equality is the squared-jump generator identity. The finitely many $\Delta Y_{ij}$ are bounded and $\sum_iX^C_i\le Y/\min_i\ell_i$, so integration gives $\E Y_s^2\le K e^{2\lambda s}$. Paley--Zygmund gives a positive uniform lower bound on $\Prb(Y_s\ge \ell_i e^{\lambda s}/2)$. Since $Y_s\le(\max_i\ell_i)\|X^C_s\|_1$, the result follows. All constants can be taken uniform over the finitely many seed types in a component.
+\end{proof}
+
+\begin{lemma}[Finite path production]\label{lem:path}
+If $i$ reaches $h$, a single type-$i$ ancestor has positive probability of a distinguished type-$h$ descendant alive at a fixed time $H$. One can take common $H$ and a positive minimum probability for any finite collection of such paths.
+\end{lemma}
+\begin{proof}
+Choose one positive-rate reaction for each oriented path edge, giving a child of the next type, and track that child. In successive fixed time intervals require the chosen reaction to occur in the first half and no further reaction of the tracked child through the interval end. Each prescribed clock event has positive probability. Require no further reaction until $H$. Other offspring can be ignored. A length-zero path uses the no-event outcome. The finitely many paths allow a maximum horizon, followed by an additional no-event condition, and a positive minimum probability.
+\end{proof}
+
+\section{Necessity: three non-tightness mechanisms}
+\subsection{Immigration reaches a nonstable component}
+Suppose (A) fails. Select a positive-rate immigration reaction with rate $k>0$ producing a species that reaches some nonstable component $C$. Immigrant events have independent descendant clans. By Lemma~\ref{lem:path}, a clan born at $s$ has probability at least $\eta>0$ of a marked seed in $C$ alive at $s+H$. By Lemma~\ref{lem:survival}, the clan has a marked internal descendant alive at $t$ with probability at least
+\[
+ \frac{\eta c}{1+t-s-H},\qquad 0\le s\le t-H.
+\]
+Conditional on birth times, the clans are independent. Thus the number of successful immigrant clans is a thinned Poisson count with mean at least
+$k\eta c\int_0^{t-H}(1+t-s-H)^{-1}ds=k\eta c\log(1+t-H)$.
+Its mean goes to infinity, so the count tends to infinity in probability. Each success contributes at least one distinct particle. Therefore the entire population tends to infinity in probability.
+
+\subsection{Initial particles can reach a supercritical component}
+Suppose (B) fails. Track a suitable initial particle. Lemma~\ref{lem:path} gives probability $\eta>0$ of a marked supercritical seed at a deterministic time $H$. Given its birth and the history through $H$, Lemma~\ref{lem:survival} gives a uniform positive probability of an exponentially large internal population at $t-H$. For every finite $M$, this implies
+$\liminf_{t\to\infty}\Prb(\|X_t\|_1>M)\ge\eta c_2>0$.
+No assumption about what other branches do is needed.
+
+\subsection{A protected critical lineage feeds another critical component}
+Assume (A) and (B), and suppose (C) fails. A good critical SCC $G$ reachable from $I$ reaches a distinct critical SCC $C$. On an event of fixed probability $\eta_0>0$, a marked $G$ particle exists at a deterministic time $H_0$. Condition on its creation and the history through $H_0$. Its protected internal lineage never dies: every reaction of the tracked particle yields exactly one $G$ child. Its type is a finite irreducible continuous-time chain, with self-replacement clock events also allowed. Once an outside child of this lineage leaves $G$, its descendants cannot return to $G$.
+
+From each possible protected type choose an internal path to a reaction with a child outside $G$ along a path reaching $C$. Prescribe protected-token reactions up to and including this reaction, after which the token stays in $G$, and separately prescribe the new outside child's path reactions. The path-production argument gives a common block duration $H$ and a uniform probability $\eta>0$ of a distinguished $C$ seed alive at the block endpoint. The desired reaction retains the single protected $G$ child, and the outside genealogy is distinct from all earlier departure genealogies. In each successive block, select at most one newly emitted outside child and ignore all unselected branches. No trial uses offspring emitted in earlier blocks.
+
+For a fixed final $t$, take $J=\lfloor(t-H_0)/H\rfloor$ blocks ending at $s_j=H_0+jH$. Let $I_j$ be the indicator that the block produces its prescribed $C$ seed at $s_j$ and that its internal descendants survive at $t$. To control dependence, expose the protected token up through block $j-1$ and the trial creation and chosen outside-family histories from these blocks, including their internal target-family outcomes at final time $t$. Call this information $\mathcal F_{j-1}$. These sigma-fields are increasing in the block index if each new block reveals the token through its own endpoint, the selected new outside genealogy until the endpoint, and that seed's independent internal family until $t$. They never reveal the future of the protected token. Revealing previous outside lineages even through time $t$ cannot affect the new token clocks or the new distinct outside genealogy. Conditional on the token type at the beginning of the block, the path event still has probability at least $\eta$, and the new seed's future internal family is independent of its creation and of the token. Consequently
+\[
+ \E[I_j\mid\mathcal F_{j-1}]\ge a_j(t)
+ :=\frac{\eta c}{1+t-s_j}.
+\]
+For $u>0$, iterated conditional expectation gives
+\[
+ \E\exp\left(-u\sum_{j=1}^J I_j\right)
+ \le\prod_{j=1}^J(1-(1-e^{-u})a_j(t)).
+\]
+Since $0\le t-s_J<H$, the sum of $a_j(t)$ dominates
+$\eta c\sum_{v=0}^{J-1}(1+(v+1)H)^{-1}$ and diverges. The displayed product tends to zero. For each fixed $M$, the probability that $\sum I_j\le M$ is at most $e^{uM}$ times the displayed expectation, hence tends to zero. Each successful family is genealogically disjoint and contributes a distinct target particle. Thus, conditional on the marked $G$ creation event, the total population diverges in probability. Unconditionally, for every $M$ the lower limit of the probability of $\|X_t\|_1>M$ is at least $\eta_0$.
+
+This completes necessity. These statements exclude tightness; on any bounded interval of times tightness follows from the finite-horizon pure-birth comparison. They do not require global almost-sure divergence.
+
+\section{Sufficiency: a finite extinction time and a stationary mixture}
+Assume (A)--(C). Let $R$ be the set of species reachable from $I\cup B$. This set is forward closed, no species outside it ever occurs, and every SCC of its induced graph is an original SCC. No supercritical SCC lies in $R$; each critical component in $R$ is reachable from $I$.
+
+Let $U$ be the stable species of $R$ which can reach a critical SCC. Let $P$ be the union of $U$ and all bad critical SCCs of $R$. Then $P$ is incoming-closed within $R$ and receives no immigration. Indeed, a predecessor of a species in $U$ or a bad block has a path to a critical block. A stable predecessor is in $U$. A good critical predecessor reaching a distinct critical block would violate (C); if a path through a stable species led back to the same critical component, that species would be in the same SCC, impossible. Condition (A) excludes immigration into $P$.
+
+The autonomous population of $P$ becomes empty in finite time almost surely. Use a topological order of the SCC DAG within $P$. Its first SCCs have no incoming births, their internal families are stable or bad critical, and Lemma~\ref{lem:survival} gives finite extinction time. Such an SCC makes only finitely many outgoing births before its extinction by nonexplosion. Inductively, every subsequent SCC receives finitely many seeds from its predecessors, and every internal family dies in finite time almost surely. Extinction for these marked seed families follows from the branching property at their births and countable union of null events; independence of their random birth times is not needed. This induction proves the claim because there are finitely many SCCs.
+
+Set $\tau=\inf\{t:X_P(t)=0\}$, with $\tau=0$ if $P$ is empty. It is a finite stopping time almost surely and zero on $P$ is absorbing. The residual network on $R\setminus P$ consists only of good critical components and stable species $D$ which cannot reach any critical block. The latter set is forward closed. No good component can feed another good critical block by (C), and no residual reaction has offspring in $P$ or in the unreachable set. Immigration remains in this residual closed set.
+
+If the residual network has no critical component, it is stable and \cite[Theorem 3]{wkj} gives its stationary probability and exponential TV convergence for every fixed initial state. If it has good critical blocks, their internal counts are conserved separately and no residual external component can supply additional internal particles. Their mean populations are bounded. The stable $D$ block solves a stable linear equation with bounded forcing from the good blocks and immigration. Consequently the residual homogeneous semigroup is bounded, as is the mean started from zero. Its spectral abscissa is zero; bounded homogeneous semigroup makes zero semisimple, and a left null vector $\alpha$ satisfies $\alpha^\top \E_0 X_t=t\alpha^\top b$, which is bounded and implies $\alpha^\top b=0$. These are conditions (C1) and (C2) of \cite{wkj}.
+
+Moreover every residual left null vector vanishes on $D$, since its principal matrix is stable and $D$ forward closed. On each good critical block the left null vector is a constant multiple of the all-ones vector, because the column sums vanish and the left eigenspace is simple. Hence every residual left null vector is conserved by every residual reaction, including immigration. The regularity condition of \cite[Definition 8]{wkj} is automatic for every residual initial state. By their Theorem 6 and Corollary 3, the residual law converges exponentially in TV to a stationary law $\pi_y$ for every deterministic residual state $y$. Empty residual means the zero point mass.
+
+Let $Y_\tau$ denote the finite residual count vector at time $\tau$. The strong Markov property, applied at $\tau$, gives the following precise mixture formula for the limiting law:
+\[
+                  \pi=\E[\pi_{Y_\tau}].
+\]
+It is a probability mixture of stationary residual laws, embedded in the original state space with zero removed coordinates, hence stationary for the original network. Writing $P_s(y,\cdot)$ for the residual semigroup and integrating the conditional law at $\tau$ gives
+\[
+ \|\mathcal L(X_t)-\pi\|_{\TV}
+ \le \Prb(\tau>t)+
+ \E\left[\boldsymbol 1_{\{\tau\le t\}}
+       \|P_{t-\tau}(Y_\tau,\cdot)-\pi_{Y_\tau}\|_{\TV}\right].
+\]
+The right-hand side tends to zero by dominated convergence: $\tau$ is finite almost surely, $Y_\tau$ is a finite state almost surely, convergence holds for each fixed state, and TV is bounded by one. No moment assumption on $Y_\tau$ is needed; its mean can be infinite in the divergent regimes.
+
+This proves sufficiency. TV convergence to a probability implies tightness. If the original is in one of the divergent spectral regimes and (A)--(C) hold, the residual cannot be the full original network: otherwise the preceding bounded mean/semigroup argument would place the original in the stable or regular critical regime. The limit is therefore supported on a coordinate boundary. This completes the proof of Theorem~\ref{thm:main}.
+
+\section{Scope and prior work}
+The qualitative classification and the stable and regular convergence theorems in \cite{wkj} are antecedents. Critical finite-type survival, extinction of decomposable branching components, and immigration methods are classical; see \cite{athreya,hautphenne,barczy}. The specific contribution is the exact simultaneous reachability criterion for tightness and TV convergence of the full finite affine network, including arbitrary divergent regimes and the mixture over the random residual state. We do not claim a new general branching extinction theorem, the entire boundary classification, or new regular-case convergence bounds. Focused literature and recent research-index checks located adjacent results but no exact equivalent criterion; priority remains provisional and external review is welcome.
+
+\paragraph{Disclosure.} This independent research manuscript was developed with AI assistance. The proof received two independent claim-and-proof audits within the research system. These are not external peer review or a machine-checked formalization.
+
+\begin{thebibliography}{9}
+\bibitem{wkj} B. Wu, H. Kang, C. Jia, \emph{Long-time behavior of reducible stochastic linear reaction networks: a spectral and structural classification}, arXiv:2610.11443v1 (8 Oct 2026), especially Theorems 1, 3, 6, Definition 8, Corollary 3 and Section 7. \url{https://arxiv.org/abs/2610.11443v1}.
+\bibitem{athreya} K. B. Athreya and P. E. Ney, \emph{Branching Processes}, Springer, Berlin, 1972, Chapter V.
+\bibitem{hautphenne} S. Hautphenne, \emph{Extinction probabilities of supercritical decomposable branching processes}, J. Appl. Probab. \textbf{49} (2012), 639--651. \url{https://doi.org/10.1239/jap/1346955323}.
+\bibitem{barczy} M. Barczy, D. Bezd\'any and G. Pap, \emph{Asymptotic behaviour of critical decomposable 2-type Galton--Watson processes with immigration}, Stochastic Process. Appl. \textbf{160} (2023), 318--350. \url{https://arxiv.org/abs/2105.02508}.
+\end{thebibliography}
+\end{document}
+
