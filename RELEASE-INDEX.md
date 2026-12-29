@@ -251,6 +251,11 @@
 
 **[Popov Lamperti: exact all-logarithm future-minimum envelopes for adapted bounded jumps](Probability/Popov-AdaptedBoundedJumpLamperti-AllLogarithmicEnvelopes-20261229/README.md)** · Sharp diffusion integral tests now transfer to arbitrary bounded jumps and adapted dependence, including weaker source Remark6.5 drift. Conditional scale embedding, no skip-free/Markov assumption. Two cold audits, source continuous theorem and classical embedding credited. [Paper](Probability/Popov-AdaptedBoundedJumpLamperti-AllLogarithmicEnvelopes-20261229/manuscript.pdf).
 
+
+**[Pairwise NQD limits: weighted maximal convergence under the earlier strong-law conditions](Probability/Wu-Volodin-NQD-WeightedMaximalCompleteConvergence-20261229/README.md)** · Answers Wu–Volodin Remark2.1 weighted context, removes extra tail mean and extends domination; literal unweighted complete convergence disproved by iid Pareto. Two cold audits. [Paper](Probability/Wu-Volodin-NQD-WeightedMaximalCompleteConvergence-20261229/manuscript.pdf).
+
+**[Partial hypercombs: uniform strict log-concavity for every tooth pattern](Combinatorics/Baylar-GalvinSharpe-HeterogeneousPartialHypercomb-EventualStrictLogConcavity-20261229/README.md)** · Arbitrary single-tooth subset and heterogeneous bounded positive weights, uniform sufficiently large length. Exact path contraction and Fourier argument; full-comb prior credited, no all-length/real-rootedness. Two cold audits. [Paper](Combinatorics/Baylar-GalvinSharpe-HeterogeneousPartialHypercomb-EventualStrictLogConcavity-20261229/manuscript.pdf).
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
