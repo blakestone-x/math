@@ -65,6 +65,9 @@
 
 **[Supercritical surface branching normalized limit law](Probability/Grebenkov-Ye-Surface-Branching-Normalized-Limit-Law-20261229/README.md)** · Constructive exact moment-resolvent characterization, extinction atom, uniform exponential moment and sharp small-positive power γ/λ for finite positive boundary rates on C² domains. Source Eq82 formal recurrence and classical Schröder laws credited; perfect absorption q_a=∞ open. Two cold audits.
 
+
+**[Pisanu actual parity lattice + thin total unimodularity Lean core](Optimization/Pisanu-Symmetric-Totally-Equimodular-Polynomial-IP-20261228/Lean-Actual-Parity-Thin-TU/README.md)** · 45 names, 90 independent standard-or-fewer axiom reports. Literal integer determinant and Mathlib TU, exact parity branches, duplicate compression and explicit unbounded objective witness. Source structural classification and LP/complexity remain prose.
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.

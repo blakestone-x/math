@@ -103,6 +103,9 @@
 **[Supercritical surface branching normalized limit law](Probability/Grebenkov-Ye-Surface-Branching-Normalized-Limit-Law-20261229/README.md)** · Constructive exact moment-resolvent characterization, extinction atom, uniform exponential moment and sharp small-positive power γ/λ for finite positive boundary rates on C² domains. Source Eq82 formal recurrence and classical Schröder laws credited; perfect absorption q_a=∞ open. Two cold audits.
 
 
+**[Pisanu actual parity lattice + thin total unimodularity Lean core](Optimization/Pisanu-Symmetric-Totally-Equimodular-Polynomial-IP-20261228/Lean-Actual-Parity-Thin-TU/README.md)** · 45 names, 90 independent standard-or-fewer axiom reports. Literal integer determinant and Mathlib TU, exact parity branches, duplicate compression and explicit unbounded objective witness. Source structural classification and LP/complexity remain prose.
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 **Geometric entropy priority correction (28 December):** [He WRS-P004712-v1](https://worldresearchstate.com/research/papers/WRS-P004712/v/1/) already covers all labelled Euclidean varying-radius regimes, including near-diameter cube and torus. [Exact packet comparison](Probability/Vippathalla-Coon-Badiu-Random-Geometric-Graph-Entropy-All-Fixed-Radii-Exact-Universal-Region-20261226/Priority-Editorial-20261228.md) distinguishes remaining general-norm, dense structural and explicit one-dimensional refinements. All priority provisional.
