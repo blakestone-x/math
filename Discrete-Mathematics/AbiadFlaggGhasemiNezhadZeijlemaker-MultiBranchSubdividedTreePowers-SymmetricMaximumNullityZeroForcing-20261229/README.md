@@ -5,3 +5,5 @@ The theorem establishes the exact ordinary graph-power formula M(T^k)=Z(T^k)=k(L
 - [LaTeX source](manuscript.tex)
 - [Verification](VERIFICATION.md)
 - Run the supplementary exact chronology replay with `node verify.js`.
+
+- [Lean Jacobi band and deflation core](lean/README.md): 11 checked declarations for positive rectangular factor chains, exact Gram support/rank/nullity, and intertwining. Full branch perturbation/forcing prose.

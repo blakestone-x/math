@@ -12,3 +12,5 @@ The source flat characterization, Hall mechanism, Whiteley's count criterion, an
 - verification.txt: exact output.
 
 Substantial AI assistance disclosed. External priority and expert review remain provisional.
+
+- [Lean compact tight closure](lean/README.md): 16 checked declarations for coverage submodularity, exact maximal tight closure and cardinality. Full generic realization and algorithm inference prose.
