@@ -11,3 +11,5 @@ The manuscript credits the source's stable and regular-case convergence, classic
 - [Verification record](VERIFICATION.md)
 
 Developed with AI assistance; independent internal audits are not external peer review or a full formal proof.
+
+- [Exact defective stationary limit and residual absorption probability](DefectiveStationaryLimit/README.md): separately dual-audited companion identifies the exact retained mass even when the law is not tight. Classical branching extinction PGF and martingale prior credited.
