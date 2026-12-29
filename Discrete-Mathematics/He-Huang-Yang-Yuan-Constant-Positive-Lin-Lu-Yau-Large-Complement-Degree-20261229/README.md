@@ -1,0 +1,5 @@
+# Large complement-degree rigidity for constant positive Lin–Lu–Yau graph curvature
+
+For each integer offset s≥1 in the source's positive curvature K₀+s/d regime, every connected regular graph with complement degree k>300s has constant curvature at that offset iff its complement has constant nonadjacent codegree s. No diameter-two assumption; crown graphs demonstrate diameter-three scope. Sufficiency already holds for k≥3s. The remaining exceptions have bounded order n≤90300s+1 from source order bound. **Not a complete classification**: the exceptions are not enumerated and coedge-regular graphs themselves are not classified. Constant 300 not asserted optimal.
+
+[Proof](manuscript.pdf) · [LaTeX](manuscript.tex). Two independent internal audits reconstructed the all-diameter proof, focused rolling 90-day and historical checks clear provisionally. Hehl assignment, source matching/offset cases and order bound plus adjacent positive-curvature results credited. No external acceptance or whole-paper Lean claim.
