@@ -8,3 +8,6 @@ The independent exact check can be run with Python and SymPy: `python verify_sym
 
 
 [Companion full moving similarity](../Alekseyev-Khomovsky-All-Moving-Bandwidths-Exact-Finite-Maya-Similarity-Green-Pairing-20261229/README.md) · [Independent checkers](../Alekseyev-Khomovsky-All-Moving-Bandwidths-Exact-Finite-Maya-Similarity-Green-Pairing-20261229/INDEPENDENT-CHECKS.md) · [Lean-checked finite Green flux and gauge](lean/README.md), 13 actual declarations; full exterior and Catalan reduction remain prose.
+
+
+**[All-field companion](../Alekseyev-Khomovsky-All-Moving-Symmetric-Bandwidths-All-Fields-Integral-Saturated-Catalan-Quotient-20261229/README.md):** integral saturated Lefschetz-image quotient extends the moving Catalan-rank/readout result to every characteristic, without claiming primitive splitting in small characteristic.
