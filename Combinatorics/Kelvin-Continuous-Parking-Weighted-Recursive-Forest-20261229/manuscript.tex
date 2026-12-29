@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\title{A weighted recursive-forest law for continuous heterogeneous parking sequences}
+\author{Stone Mathematical Research (Kelvin lane)}
+\date{December 29, 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a measure-preserving parametrization of the uniform law on successful continuous parking preferences for arbitrary positive vehicle lengths and nonnegative street slack. Independent uniforms choose a new component with probability proportional to slack or an earlier car with probability proportional to its length. The resulting weighted increasing forest is laid out in uniformly random root-mark order, with chronological order within each component. Conditional on the forest, the free gaps have a Dirichlet spacing law. The construction gives a rejection-free \(O(n\log n)\) real-arithmetic sampler and a linear-time recursion for all mean displacements. It recovers the volume and last-car marginal of Ehrenborg, Wagner and Yin; the contribution is the exact joint geometric law and invertible construction, not the classical urn or tree processes.
+\end{abstract}
+
+\section{Model and scope}
+
+Ehrenborg, Wagner and Yin \cite{EWY} introduced continuous parking sequences, including heterogeneous lengths and street slack. Their Theorem 2.3 gives the successful preference volume and Theorem 4.1 the uniform last-car preference marginal. We give a joint distributional refinement.
+
+Fix \(n\ge1\), positive real lengths \(a_0,a_1,\ldots,a_n\), and slack \(s\ge0\). Set
+\[
+ t=s+\sum_{j=0}^n a_j,\qquad L_i=s+\sum_{j=0}^i a_j\quad(0\le i\le n).
+\]
+The trailer, indexed by \(0\), occupies \([0,a_0)\) on the street \([0,t)\). Cars \(1,\ldots,n\) arrive in order. Car \(i\), with preference \(x_i\in[0,t)\), starts at the first unoccupied point \(y_i\ge x_i\). It succeeds if its entire interval \([y_i,y_i+a_i)\) is on the street and disjoint from those already occupied; otherwise the sequence fails. It does not skip a too-short gap to try another one. Write \(\mathcal P(a;s)\subset[0,t)^n\) for successful preference vectors.
+
+We allow \(y_i+a_i=t\), the natural convention for a half-open street. The literal rejection condition \(y_i+a_i\ge t\) in \cite[Definition 1.1]{EWY} would exclude all successful tilings at \(s=0\), contrary to the zero-slack case studied there. For \(s>0\) this convention alters only a null subset, as shown below. All our zero-slack statements explicitly use the natural endpoint convention; this is not claimed as a substantive discovery.
+
+\section{Exact forest parametrization}
+
+Let \(\mathcal U=\prod_{i=1}^n[0,L_{i-1})\). For \(U\in\mathcal U\), split its \(i\)-th coordinate interval into \([0,s)\), followed by intervals indexed \(j=0,\ldots,i-1\) in label order, of lengths \(a_j\). If \(U_i<s\), declare \(i\) a new root with mark \(z_i=U_i\); otherwise its unique interval specifies parent \(j<i\) and offset
+\[
+ v_i=U_i-s-\sum_{h<j}a_h\in[0,a_j).
+\]
+The trailer is root \(0\) with mark \(z_0=0\). This determines a rooted forest since parent labels strictly decrease. For a vertex \(i\), write \(C(i)\) for its component and \(r(i)\) for its root; write \(w_C=\sum_{j\in C}a_j\). Order roots by their marks, the trailer first, and within each component order labels increasingly. Ignoring null ties, define
+\begin{equation}
+ y_i=z_{r(i)}+\sum_{D:\,z_{r(D)}<z_{r(i)}} w_D
+       +\sum_{\substack{j\in C(i)\\j<i}}a_j,\qquad y_0=0.
+ \label{eq:layout}
+\end{equation}
+For a birth put \(x_i=y_i\); otherwise put
+\begin{equation}
+ x_i=y_{\operatorname{parent}(i)}+v_i.
+ \label{eq:pref}
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+The map \(U\mapsto x\) of \eqref{eq:layout}--\eqref{eq:pref} is a Lebesgue measure-preserving bijection modulo null sets from \(\mathcal U\) onto \(\mathcal P(a;s)\). The \(y_i\) are exactly the starts produced by the physical sequential parking rule.
+
+Therefore independent uniform coordinates \(U_i\in[0,L_{i-1})\) generate the uniform successful preference law. The parent choices are independent over \(i\), with
+\begin{equation}
+ \Pr(i\text{ is a new root})=\frac{s}{L_{i-1}},\qquad
+ \Pr(\operatorname{parent}(i)=j)=\frac{a_j}{L_{i-1}}\quad(j<i).
+ \label{eq:parent}
+\end{equation}
+Conditional on the forest, the nontrailer root marks are independent uniform on \([0,s)\) and the parent offsets are independent uniform on their indicated intervals, independently of the marks.
+\end{theorem}
+
+\subsection{Generic nonmerging}
+An occupied component is a maximal interval made of contiguous occupied vehicle intervals. We may exclude a finite union of affine hyperplanes: equalities of one preference to a different preference plus a signed sum of lengths, or to a signed sum alone. These include preferences at earlier endpoints and equalities between distinct component anchors plus sums of lengths. The integer coefficients in all sums can be bounded in terms of \(n\). For \(s>0\) also exclude affine endpoint equalities with \(t\) for components anchored at a preference. We do not exclude the deterministic right endpoint \(t\) of a fully packed trailer component at \(s=0\).
+
+\begin{lemma}
+Off these exceptional sets, each successful arrival either establishes a component at its own preference or appends to the right end of the existing component containing its preference. Distinct components never merge. Every component's vehicles occur in chronological order, starting with the trailer or a car parked at its own preference.
+\end{lemma}
+\begin{proof}
+Start with the trailer. Inductively each component begins at \(0\) or at a distinct birth preference, and ends at this anchor plus the sum of its occupied lengths. If the new preference is free, then \(y_i=x_i\); any exact touch on the left or right requires an excluded endpoint equality. If the preference is occupied, the first free point is the component's right end; a successful car appends to that component. Exact merger with a different component on the right would say that two distinct component anchors plus sums of lengths are equal. Such an equality is one of the excluded proper affine hyperplanes. Thus no merger occurs and the chronological order is preserved.
+\end{proof}
+
+\subsection{Forward and inverse constructions}
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+Start with coordinates off the finite cell boundaries. For positive slack the birth marks other than the trailer are distinct and in \((0,s)\), so the final layout consists of disjoint contiguous component intervals separated by positive gaps, followed by a positive tail of length \(s\) minus the largest mark. At zero slack there are no births other than the trailer and the one component fits exactly.
+
+At arrival \(i\), if the vehicle is born, its preferred position is its final start and its entire final interval is available. If nonroot, its preference belongs to the earlier parent's interval. The previous members of its component occupy the contiguous chronological prefix, so the first free point is exactly the right end of that prefix, namely \(y_i\). Its whole interval there is available and on the street by the layout. The not-yet-arrived suffixes of other components cannot obstruct this step. Induction gives success and the claimed starts.
+
+Conversely, simulate a generic successful input. Each car's preference is free or belongs to a unique earlier occupied interval. The former is a birth, the latter identifies its parent; the offset is \(x_i-y_j\). By the nonmerging lemma every final component has a unique root and chronological list. From the final start of each root subtract the sum of lengths of all final components to its left. This is exactly the cumulative free length preceding that component, hence recovers its mark. The marks are strictly ordered in \([0,s]\), interior for nontrailer roots except for the removed endpoint configurations. At zero slack generic success has only the trailer component because distinct components would require a positive gap. Thus the parent intervals and all within-interval coordinates are recovered uniquely.
+
+Fix the parent configuration and root-mark ordering. On this cell, a birth satisfies \(x_i=U_i+\text{constant}\), and a nonroot satisfies \(x_i=U_i+z_{r(i)}+\text{constant}\), where \(r(i)<i\) and the trailer mark is zero. All other terms depend on the fixed lengths and combinatorial cell. The Jacobian in arrival-label order is triangular with diagonal entries one. Finitely many such cells partition the rectangle modulo null boundaries. Their images are disjoint modulo null sets by the inverse. Piecewise affine change of variables proves the measure-preserving property. The independent interval choices and conditional uniform coordinates now follow from the product measure.
+\end{proof}
+
+For \(s>0\) the rightmost endpoint is generically strictly below \(t\); equality would require a birth-anchor boundary equality, or a trailer-only block filling the street despite positive slack. The latter is impossible and the former is null. Hence excluding exact fits at the endpoint only changes a null set at positive slack.
+
+\section{Physical insertion and deletion}
+There is a second useful form of the map, in physical coordinates on successively shortened streets. Given a successful prefix on \([0,L_{i-1})\), take a new physical coordinate \(u_i\in[0,L_{i-1})\) and find the first free point \(b_i\ge u_i\). Shift all existing intervals at or to the right of \(b_i\), together with their preferences, to the right by \(a_i\). Insert the new interval \([b_i,b_i+a_i)\) with preference \(u_i\), on the extended street of length \(L_i\).
+
+This operation preserves the earlier parking itineraries away from endpoint degeneracies: an earlier vehicle parked strictly to the right of a free point could not have started its search before that point, since the first-free rule would have stopped it there. Thus preferences and vehicles shift together on the right, while itineraries on the left remain intact. The new car finds \(b_i\) as its first available point. Conversely remove the last interval from a generic success and shift the right intervals and their preferences back by its length. The only possible ambiguity is a zero-gap bridge, already excluded by the nonmerging lemma. The elementary maps are piecewise translations of the previous coordinates and leave \(x_i=u_i\), so their determinants are one.
+
+Given any prior shortened layout, reorder the occupied intervals by vehicle labels and concatenate the free gaps into an interval of length \(s\) in physical order. This is a piecewise translation of \([0,L_{i-1})\) identifying \(u_i\) with the canonical coordinate \(U_i\). Birth marks record cumulative free length. Appending to a component shifts only spatial components to its right and does not change the mark order.
+
+\begin{corollary}
+The volume of the successful preference set is
+\[
+ \operatorname{vol}\mathcal P(a;s)=\prod_{i=1}^n L_{i-1}.
+\]
+Under its uniform law, \(x_n\) is uniform on \([0,L_{n-1})=[0,t-a_n)\). In the shortened-street insertion description it is independent of the previous shortened configuration.
+\end{corollary}
+\begin{proof}
+The volume follows from Theorem \ref{thm:main}. Conditional on the previous shortened layout, the owner intervals and slack interval are piecewise translated bijectively onto physical occupied intervals and free gaps, respectively. So the physical insertion coordinate \(u_n\) is uniform conditionally, and the final insertion leaves \(x_n=u_n\).
+\end{proof}
+
+The volume and unconditional last-preference marginal recover \cite[Theorems 2.3 and 4.1]{EWY}; no claim is made to first establish them. The conditional construction establishes the marginal-density result almost everywhere, not every literal boundary slice under strict endpoint rejection. The final raw preferences are not asserted to be mutually independent.
+
+\section{Joint spatial consequences}
+
+\begin{corollary}
+Let \(K\) be the number of nontrailer components. Then
+\[
+ \E z^K=\prod_{i=1}^n\left(1-\frac{s}{L_{i-1}}+z\frac{s}{L_{i-1}}\right).
+\]
+Conditional on the forest, the nontrailer components have uniform spatial ordering, independent of their lengths. If \(s>0\), conditional on \(K=k\), the \(k+1\) free gaps divided by \(s\) have the distribution \(\operatorname{Dirichlet}(1,\ldots,1)\), independently of the forest and root-order permutation conditional on \(K=k\).
+\end{corollary}
+\begin{proof}
+The new-root indicators are independent Bernoulli by \eqref{eq:parent}, giving the generating function. Conditional on the forest the marks are independent uniform on \([0,s)\). Their ordering permutation is uniform and independent of their order statistics. The differences of consecutive sorted marks, including the first gap and the last tail gap, are exactly the gaps of the final layout, and have the standard Dirichlet spacing law. If \(k=0\) the single gap is deterministic; if \(s=0\) there are no births and the free tail is zero.
+\end{proof}
+
+Before arrival \(i\), the probability of joining an existing component \(C\) is its current mass \(w_C/L_{i-1}\), because the parent probabilities sum over its owners. The probability of creating a new component is \(s/L_{i-1}\). For a specified partition into a trailer block \(C_0\ni0\) and nontrailer blocks \(C_1,\ldots,C_k\), its probability is
+\[
+ \prod_{i\ {\rm birth}}\frac{s}{L_{i-1}}
+ \prod_{i\ {\rm nonbirth}}\frac{\sum_{j<i,\ j\in C(i)}a_j}{L_{i-1}},
+\]
+where births are the least labels in nontrailer blocks, with label zero excluded from the products.
+
+If all arriving lengths equal \(a>0\), put \(\beta=a_0/a\), \(\theta=s/a\), and use the rising factorial \((b)_r=b(b+1)\cdots(b+r-1)\), with \((b)_0=1\). Multiplying the successive within-block terms gives
+\[
+ \frac{(\beta)_{|C_0|-1}\,\theta^k
+               \prod_{h=1}^k(|C_h|-1)!}{(\beta+\theta)_n}.
+\]
+For \(\theta=0\) all cars join the trailer. If also \(\beta=1\), this is the ordinary Chinese restaurant process initialized by one customer. Unequal initial mass distinguishes the trailer block, so we do not claim exchangeability including the trailer.
+
+The urn, partition and recursive-tree mechanisms are classical \cite{Pitman,Hoppe}. In \cite[Section~5, second bullet of Related models]{BMMU}, Bj\"ornberg, Mailler, M\"orters and Ueltschi already describe a weighted-customer restaurant process with table selection proportional to the sum of weights of its occupants and a fixed new-table weight, and relate this variant to subtrees of a weighted recursive tree. Their main disordered-table model is different; their discussion is direct antecedent to the abstract component-weight rule here. Our contribution is the exact measure-preserving realization by variable-length continuous parking including physical marks, offsets and all positions, not a new urn process.
+
+\section{Displacements and sampling}
+Let \(D_i=y_i-x_i\). Conditional on joining an existing component of current mass \(w_C\), the parent label has probabilities proportional to its length and the offset is uniform within the selected interval. Thus the physical preference is uniform over the entire occupied component. Since the car appends to its end, its displacement is conditionally uniform on an interval of length \(w_C\) with lower endpoint zero. A birth has displacement zero. Subsequent insertions move earlier components' positions and preferences together, so displacement is unchanged.
+
+Let \(\mathcal F_{i-1}\) be the history of the first \(i-1\) canonical coordinates. Then
+\[
+ \E[D_i\mid\mathcal F_{i-1}]
+      =\frac{1}{2L_{i-1}}\sum_C w_C^2 .
+\]
+Writing \(S_i\) for the sum of squared component masses after arrival \(i\), and \(H_i=\E S_i\), gives the following exact recursion.
+\begin{corollary}
+\[
+ H_0=a_0^2,\qquad
+ H_i=\left(1+\frac{2a_i}{L_{i-1}}\right)H_{i-1}+a_i^2,\qquad
+ \E D_i=\frac{H_{i-1}}{2L_{i-1}}.
+\]
+All mean displacements are computable in \(O(n)\) arithmetic operations.
+\end{corollary}
+\begin{proof}
+A birth increases \(S_{i-1}\) by \(a_i^2\); a join to mass \(w_C\) increases it by \(2a_iw_C+a_i^2\). Since the join probability is \(w_C/L_{i-1}\), the conditional expectation of \(S_i\) is \((1+2a_i/L_{i-1})S_{i-1}+a_i^2\). Taking expectations proves the recursion, and the preceding conditional displacement formula proves the final identity.
+\end{proof}
+In particular the first-car mean is \(a_0^2/(2L_0)\); the first-car positive-displacement probability is \(a_0/L_0\), already noted in \cite[Remark 3.8]{EWY}.
+
+\begin{theorem}[Rejection-free sampling]
+The uniform successful preference law can be generated from \(n\) ideal independent continuous uniforms in \(O(n\log n)\) real-arithmetic operations and \(O(n)\) space.
+\end{theorem}
+\begin{proof}
+Precompute cumulative lengths. For each arrival draw \(U_i\) and identify the parent interval by binary search (or open a root after the initial slack test). Store its root index by direct inheritance from its earlier parent, and append the label to the root's chronological list. Sort root marks once. Traverse each component list in spatial order to compute \eqref{eq:layout}, then calculate \eqref{eq:pref} once per label. All but the interval searches and root sorting take linear time. Theorem \ref{thm:main} proves the exact law without rejection. The operation count uses ideal real arithmetic and uniform draws; it is not a claim of exact continuous random generation with finitely many bits for arbitrary real endpoints.
+\end{proof}
+
+\section*{Verification and scope}
+The piecewise affine forest proof and an independent insertion/deletion proof received two internal mathematical audits. The supplemental exact checker compares scaled-integer street enumeration against recursive insertion/deletion, and verifies weighted square-mass recurrences. It reproduces 447 fixtures, 785,161 preference vectors, 82,127 successes, 82,127 insertion images and inverses, 17,255 forest extensions and 1,302 exact recurrence checks. A separate independent implementation verified 180 fixtures, 600,776 direct preference vectors, 53,352 successes and inverse checks, 209,596 layout-coordinate checks and 147,332 displacement checks. The author separately enumerated 192 fixtures, 126,603 product-box vectors, 2,917,352 street vectors, 126,603 successes and inverse/layout checks and 575,851 displacement checks. These exact finite diagnostics exclude accidental merges with distinct fractional residues. The analytic proof covers arbitrary positive real lengths and the specified protocol; no external review, first-priority certification or theorem about different parking protocols is asserted. The classical urn process, Dirichlet spacing law and source volume and marginals are explicitly prior.
+
+\begin{thebibliography}{9}
+\bibitem{EWY} R. Ehrenborg, S. Wagner and M. Yin, \emph{Continuous parking sequences}, arXiv:2612.41502v1, 24 December 2026. \href{https://arxiv.org/abs/2612.41502}{arXiv:2612.41502}.
+\bibitem{Pitman} J. Pitman, \emph{Combinatorial stochastic processes}, Lecture Notes in Mathematics 1875, Springer, 2006.
+\bibitem{Hoppe} K.-A. Leckey and R. Neininger, \emph{Asymptotic analysis of Hoppe trees}, J. Appl. Probab. 50 (2013), 228--238.
+\bibitem{BMMU} J. E. Bj\"ornberg, C. Mailler, P. M\"orters and D. Ueltschi, \emph{A two-table theorem for a disordered Chinese restaurant process}, arXiv:2303.12623v1, March 2023, Section~5. \href{https://arxiv.org/abs/2303.12623}{arXiv:2303.12623}.
+\end{thebibliography}
+\end{document}

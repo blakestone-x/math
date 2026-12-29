@@ -1,0 +1,12 @@
+// Independent cold-verification exact insertion/deletion checker. Run with Node.js.
+let fixtures=0, trials=0, valid=0, images=0, inverse=0, forests=0, checks=0;
+const scale=10;
+function* vec(max,i=0,a=[]){if(i===max.length){yield a.slice();return}for(let x=0;x<max[i];x++){a[i]=x;yield*vec(max,i+1,a)}}
+function park(a,t,x){let y=[0],seg=[[0,a[0],0]];for(let i=1;i<a.length;i++){let v=x[i-1];while(true){let it=seg.find(([l,r])=>l<=v&&v<r);if(!it)break;v=it[1]}if(v+a[i]>t||seg.some(([l,r])=>v<r&&v+a[i]>l))return null;y.push(v);seg.push([v,v+a[i],i]);}return y}
+function insert(a,s,u){let x=[],y=[0],t=a[0]+s;for(let i=1;i<a.length;i++){let v=u[i-1];while(true){let j=y.findIndex((l,j)=>l<=v&&v<l+a[j]);if(j<0)break;v=y[j]+a[j]}for(let j=1;j<i;j++){if(y[j]>=v){y[j]+=a[i];x[j-1]+=a[i]}}x.push(u[i-1]);y.push(v);t+=a[i]}return {x,y}}
+function del(a,s,x,y){x=x.slice();y=y.slice();let u=[];for(let i=a.length-1;i>0;i--){let v=y[i];u.unshift(x[i-1]);x.pop();y.pop();for(let j=1;j<i;j++){if(y[j]>=v+a[i]){y[j]-=a[i];x[j-1]-=a[i]}}}return u}
+for(let n=1;n<=4;n++) for(const raw of vec(Array(n+1).fill(3))) {if(n===4&&raw.some((v)=>v>1))continue;const a=raw.map(v=>(v+1)*scale);for(let slack=0;slack<=2;slack++){const s=slack*scale,t=s+a.reduce((p,q)=>p+q);fixtures++;let seen=new Set();const max=Array.from({length:n},(_,i)=>(s+a.slice(0,i+1).reduce((p,q)=>p+q))/scale);for(const ms of vec(max)){let u=ms.map((v,i)=>v*scale+i+1),{x,y}=insert(a,s,u);let yy=park(a,t,x);if(!yy||yy.join()!=y.join())throw Error("forward");let back=del(a,s,x,y);if(back.join()!=u.join())throw Error("inverse");inverse++;seen.add(x.join());images++}
+for(const ms of vec(Array(n).fill(t/scale))){let x=ms.map((v,i)=>v*scale+i+1);trials++;let y=park(a,t,x);if(y){valid++; if(!seen.delete(x.join()))throw Error("missing");}}if(seen.size)throw Error("extra");
+let states=[{roots:[0],mass:[a[0]],weight:1n}],L=a[0]+s,total=1n,expected=BigInt(a[0]*a[0]);for(let i=1;i<=n;i++){let sum=0n;for(const z of states)sum+=z.weight*BigInt(z.mass.reduce((p,v)=>p+v*v,0));if(sum!==expected)throw Error("moment");checks++;let out=[];for(const z of states){for(let j=-1;j<i;j++){let w=j<0?s:a[j];if(!w)continue;let root=j<0?i:z.roots[j],mass=z.mass.slice();mass[root]=(mass[root]||0)+a[i];for(let k=0;k<mass.length;k++)mass[k]??=0;out.push({roots:[...z.roots,root],mass,weight:z.weight*BigInt(w)});forests++}}expected=expected*BigInt(L+2*a[i])+total*BigInt(L*a[i]*a[i]);total*=BigInt(L);states=out;L+=a[i]}}
+}
+console.log({fixtures,trials,valid,images,inverse,forests,checks});

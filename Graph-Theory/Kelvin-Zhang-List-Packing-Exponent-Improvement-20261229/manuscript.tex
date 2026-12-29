@@ -1,0 +1,266 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,margin=0.95in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\title{A sharper polynomial bound for list packing in terms of choice number}
+\author{Stone Mathematical Research (Kelvin lane)}
+\date{29 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every finite simple graph $G$ of choice number $k$, we prove
+\[
+ \chi_\ell^\star(G)=O\!\left(k^{17}(\log(k+1))^6\right)
+\]
+for its list-packing number. This improves the exponent $33$ in the recent breakthrough of Xin Zhang (arXiv:2612.45165v1, 28 December 2026) establishing the first polynomial upper bound. The main new ingredient is a weighted selection lemma for marked colors in a bounded-degree bipartite graph. We establish a bound on all nonnegative weighted loads by integrating a random covering estimate, use finite minimax to obtain bounded expected individual loads, and apply independent marginal rounding and the local lemma to obtain deterministic sublists. This replaces the staged selection in Zhang's proof, which otherwise provides the architecture of our argument. All parameters are explicit. We do not resolve the constant-factor list-packing conjecture or claim that our exponent is optimal.
+\end{abstract}
+
+\section{Introduction}
+A graph is $k$-choosable if every assignment of a $k$-element color list to each vertex admits a proper coloring. Its choice number is the smallest such $k$. A full packing of a $q$-list assignment comprises $q$ proper colorings in which the $q$ entries at each vertex are distinct, so every listed color is used there exactly once. The list-packing number $\chi_\ell^\star(G)$ is the least size at which every list assignment admits such a packing. Cambie, Cames van Batenburg, Davies and Kang \cite{CCDK} conjectured a universal constant-factor comparison
+\[
+ \chi_\ell^\star(G)\le C\chi_\ell(G).
+\]
+The exponential upper bound resulting from degeneracy and choice-number estimates was superseded by Zhang's polynomial bound $\max\{k,21\}^{33}$ in \cite[Theorem 2]{Zhang}. His paper explicitly leaves exponent optimization open. Results on bounded degree and small arboricity \cite{degree,arboricity}, and the reported linear separation by Le \cite{Le}, illustrate the distinction between the two parameters.
+
+We improve Zhang's exponent by adjusting the size of the edge partition and blocking parameters, and introducing a new weighted sublist-selection argument. In particular, we use the source's key ideas of edge peeling, a color-index partition, disjoint bin reservations, and two successive exchanges. We present the entire adapted argument to make its quantitative dependencies checkable. Throughout, graphs, lists and families of colors are finite; all logarithms are natural.
+
+\section{Explicit theorem and parameters}
+\begin{theorem}\label{main}
+Let $G$ be a finite simple graph with choice number $k_0\ge1$. Put $k=\max\{k_0,21\}$ and define
+\begin{align*}
+ L&=\lceil k^k\log k\rceil,& D&=32kL^2,\\
+ h&=2k^2,& H&=2h,& P&=4kH=16k^3,\\
+ B&=\lceil12k\log D\rceil,& s&=2\log(4P/h),\\
+ M&=\lceil 4Bhs(1+\log(2D))\rceil,& m&=k(2M+2k),\\
+ A&=2km-h+P+k-1,& R&=kA .
+\end{align*}
+Then every list assignment of size
+\begin{equation}\label{threshold}
+ q\ge (R^2+R)(k-1)
+\end{equation}
+admits a full packing. In particular,
+\[
+ \chi_\ell^\star(G)=O\!\left(k_0^{17}(\log(k_0+1))^6\right).
+\]
+\end{theorem}
+The empty graph is vacuous. A $k_0$-choosable graph is $k$-choosable for $k\ge k_0$, by restricting lists, and all its subgraphs remain $k$-choosable. We use these facts freely. We retain the same parameters $k,L,D,h,H,P,B,s,M,m,A,R$ throughout the proof.
+
+\section{A bounded-degree edge partition}
+The following is Zhang's edge-peeling argument \cite[Lemma 3]{Zhang} with a smaller degree cutoff.
+
+\begin{lemma}\label{edge}
+The edge set of a $k$-choosable graph $F$ can be partitioned into $E_1,E_2$ such that the maximum degree in $E_1$ is at most $D$, and each edge of $E_2$ can have one endpoint designated with at most $k-1$ designations at each vertex.
+\end{lemma}
+\begin{proof}
+For any induced remaining graph $F'$ and vertex subset $W$, set
+\[
+ T(W)=\{v\notin W:|N_{F'}(v)\cap W|\ge k\}.
+\]
+Give each vertex of $W$ a $k$-list disjoint from all others on $W$. At each $v\in T(W)$ choose $k$ neighbors in $W$, and independently form the list on $v$ by choosing one uniform color from each of these $k$ lists. Each fixed choice of colors on $W$ blocks the entire list at each such $v$ with probability $k^{-k}$, independently over $v$. Since every outcome admits a proper coloring, a union bound over the $k^{|W|}$ possible restrictions to $W$ gives
+\[
+ 1\le k^{|W|}(1-k^{-k})^{|T(W)|}
+ \le \exp\bigl(|W|\log k-k^{-k}|T(W)|\bigr).
+\]
+Thus $|T(W)|\le L|W|$. The argument uses only a necessary condition for a coloring to extend and does not assume there are no edges inside $T(W)$.
+
+For nonempty $F'$, let $U$ be its vertices of degree greater than $D$. Choose a random $W$ by independently including vertices with probability $\rho=1/(4L^2)$. For $u\in U$, its random count of neighbors in $W$ has mean $\rho\deg(u)>8k$. A binomial Chernoff bound gives probability less than $1/4$ of fewer than $k$ neighbors in $W$; this is independent of whether $u$ itself belongs to $W$. Since $1-\rho\ge3/4$, we have $\Prb(u\in T(W))>1/2$. Consequently
+\[
+ \tfrac12|U|\le\E|T(W)|\le L\E|W|=\frac{|V(F')|}{4L}.
+\]
+As $L>1$, the number of vertices in $U\cup T(U)$ is at most
+\[
+ (L+1)|U|\le \frac{L+1}{2L}|V(F')|<|V(F')|.
+\]
+A vertex outside that union has degree at most $D$ and at most $k-1$ neighbors of degree greater than $D$.
+
+Repeatedly peel such a vertex. If its remaining neighbor has degree greater than $D$, put the edge into $E_2$ and designate the peeled endpoint. Put all other remaining incident edges into $E_1$. Each peeled endpoint receives at most $k-1$ designations. At the time of the first $E_1$ edge incident to any particular vertex, both endpoints of that edge have remaining degree at most $D$. No earlier $E_1$ edge was incident to that vertex, and all later ones are included among its then remaining edges. Thus its total $E_1$ degree is at most $D$.
+\end{proof}
+
+\section{Partitioning marked colors}
+We next give a parameterized version of Zhang's color partition \cite[Lemma 5]{Zhang}. Let $F_0=(X,Y,E)$ be bipartite, $k$-choosable and of maximum degree at most $D$. Each $u\in X$ has a prescribed color $c(u)$, and each $v\in Y$ has a $P$-element list $C(v)$. Write
+\[
+ C_Z(v)=C(v)\setminus\{c(u):u\in Z\cap N(v)\},\qquad
+ \mathcal B(Z)=\{v\in Y:|C_Z(v)|<H\}.
+\]
+The letter $B$ denotes the numeric bound in Theorem~\ref{main}, whereas $\mathcal B(Z)$ is a set of vertices.
+
+\begin{lemma}\label{partition}
+There is a partition $X=X_1\cup\cdots\cup X_k$ such that
+\[
+ |\mathcal B(Z)|\le B|Z|\quad\text{for every }Z\subseteq X_i,\quad 1\le i\le k.
+\]
+\end{lemma}
+\begin{proof}
+Let $J$ be the graph on $X$ joining vertices with a common neighbor in $Y$. Call $Z$ violating if $|\mathcal B(Z)|>B|Z|$. The components of $J[Z]$ have disjoint $Y$-neighborhoods, and $\mathcal B(Z)$ is the disjoint union of the corresponding bad-vertex sets. Hence every violating set contains a connected violating set.
+
+Give $u\in X$ the list $\{(c(u),i):1\le i\le k\}$. At each $v\in Y$ partition $C(v)$ into groups of $k$ colors. Uniformly select one group $T_v$ and independently select an index $j_v\in[k]$, giving $v$ the list $\{(a,j_v):a\in T_v\}$. All choices are independent across $Y$.
+
+For connected violating $Z$ and fixed $i\in[k]$, define the event $\mathcal E_{Z,i}$ that assigning $(c(u),i)$ to all $u\in Z$ does not fully block any list at any $v\in\mathcal B(Z)$. At such a $v$, at most $H-1$ groups intersect $C_Z(v)$. Since $P/k=4H$, the selected group avoids $C_Z(v)$ with probability at least $3/4$. Together with the chance $1/k$ of index $i$, this fully blocks its list with probability at least $1/(2k)$. Therefore
+\begin{equation}\label{probbad}
+ \Prb(\mathcal E_{Z,i})\le e^{-B|Z|/(2k)}\le D^{-6|Z|}.
+\end{equation}
+
+Use a dependency graph in which two events can be adjacent if their $Y$-neighborhoods intersect, and assign the local lemma parameter $x_{Z,i}=D^{-5|Z|}$. The closed neighborhood of each $u$ in $J$ has at most $1+D(D-1)\le D^2$ vertices. The number of connected $t$-element sets in $J$ through a given root is at most $D^{4(t-1)}$: choose a canonical spanning tree and encode it by its depth-first walk of length $2(t-1)$, whose visited set recovers the set. Thus the sum of $x_{W,j}$ over events whose $Y$-neighborhood intersects $N(u)$ is at most
+\[
+ kD^2\sum_{t\ge1}D^{4(t-1)}D^{-5t}=\frac{k}{D^2(D-1)}\le\frac12.
+\]
+The product of their $1-x_{W,j}$ factors is at least $1/2$, using $\prod(1-a_\ell)\ge1-\sum a_\ell$ for $a_\ell\in[0,1]$. Each dependency neighbor of $\mathcal E_{Z,i}$ is counted for some $u\in Z$. Multiplying over these $u$ (with repeated factors only weakening the lower bound) gives
+\[
+ x_{Z,i}\prod_{\mathcal E_{W,j}\sim\mathcal E_{Z,i}}(1-x_{W,j})
+ \ge D^{-5|Z|}2^{-|Z|}\ge D^{-6|Z|}.
+\]
+The asymmetric Lov\'asz local lemma and \eqref{probbad} provide an outcome in which no event occurs. Properly color the resulting $k$-lists, and partition $X$ by the second index of the chosen ordered pair. A connected violating set contained in one part would fully block a list in $Y$ because its event did not occur, a contradiction. The component argument finishes the proof.
+\end{proof}
+
+\section{Weighted selection: the new ingredient}
+Under the preceding covering condition, we now select a small sublist at each $v$ with a uniform bound on marked-color occurrences. This replaces the multistage selection in \cite[Lemma 6]{Zhang}.
+
+\begin{lemma}\label{weighted}
+Let $U\subseteq X$ satisfy
+\[
+ |\mathcal B(Z)|\le B|Z|\qquad(Z\subseteq U).
+\]
+Then there exist $h$-element sublists $S(v)\subseteq C(v)$, $v\in Y$, such that every $u\in U$ satisfies
+\begin{equation}\label{load}
+ |\{v\in N(u):c(u)\in S(v)\}|\le 2M.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The result is immediate if $U=\varnothing$. Otherwise give the vertices of $U$ arbitrary nonnegative weights $\lambda_u$. For a color $a\in C(v)$ define its local weighted cost
+\[
+ w_v(a)=\sum_{\substack{u\in U\cap N(v)\\c(u)=a}}\lambda_u.
+\]
+Let $\tau_v$ be the $h$-th smallest of the $P$ costs on $C(v)$. Choosing the $h$ cheapest entries at each $v$ incurs total weighted load at most $h\sum_v\tau_v$. We first bound this quantity uniformly in $\lambda$.
+
+Fix $t>0$ and put $V_t=\{v:\tau_v>t\}$. For $v\in V_t$ at most $h-1$ of its colors have cost at most $t$. Independently include in a random subset $Z$ each $u\in U$ with $\lambda_u\ge t/(2D)$ with probability
+\[
+ p_u=\min\{1,s\lambda_u/t\},
+\]
+and include no other vertices. For a color of cost greater than $t$, discarding weights below $t/(2D)$ removes at most $t/2$ of its cost, since at most $D$ terms contribute to that color. Its retained weight is therefore greater than $t/2$. The chance that it remains in $C_Z(v)$ is zero if one of the contributing inclusion probabilities is one, and otherwise is at most
+\[
+ \exp\!\left(-\frac{s}{t}\sum_{\text{retained contributors }u}\lambda_u\right)
+ \le e^{-s/2}=\frac{h}{4P}.
+\]
+Hence for each $v\in V_t$ we have $\E|C_Z(v)|\le h-1+h/4<5h/4$. Since $H=2h$, Markov's inequality implies
+\[
+ \Prb(v\in\mathcal B(Z))>3/8\ge1/4.
+\]
+Summing over $V_t$ and applying the hypothesis to every realization of $Z$ gives
+\begin{equation}\label{tail}
+ |V_t|\le4\E|\mathcal B(Z)|\le4B\E|Z|
+ =4B\sum_{u:\lambda_u\ge t/(2D)}\min\{1,s\lambda_u/t\}.
+\end{equation}
+For $\lambda>0$, the integral
+\[
+ \int_0^{2D\lambda}\min\{1,s\lambda/t\}\,dt
+\]
+is $s\lambda(1+\log(2D/s))$ when $s\le2D$, and is $2D\lambda$ otherwise. In either case it is at most $s\lambda(1+\log(2D))$ because $s\ge1$. A zero weight contributes zero. Integrating \eqref{tail} by the layer-cake identity yields
+\begin{equation}\label{weightedcost}
+ h\sum_{v\in Y}\tau_v
+ \le 4Bhs(1+\log(2D))\sum_{u\in U}\lambda_u
+ \le M\sum_{u\in U}\lambda_u.
+\end{equation}
+
+For a deterministic selection $\mathcal S=(S(v))_{v\in Y}$, let $\ell(\mathcal S)$ be the vector of its individual loads in \eqref{load}. Equation \eqref{weightedcost} says that for every $\lambda\ge0$ some deterministic selection has $\lambda^T\ell(\mathcal S)\le M\sum_u\lambda_u$. We claim that there exists a distribution on selections for which $\E\ell_u\le M$ for every $u\in U$. For completeness, if the convex hull of the finitely many load vectors were disjoint from $\{x:x_u\le M\ \forall u\in U\}$, strict separation of a compact convex set and a closed convex set would give a separating functional $\lambda$. Boundedness above on the downward box forces all $\lambda_u\ge0$, and its supremum on this box is $M\sum_u\lambda_u$, contrary to \eqref{weightedcost}. This is the finite minimax step.
+
+Replace the joint distribution on selections by the product of its $Y$-marginals: each $S(v)$ now is sampled independently with its former marginal distribution. All expected loads remain unchanged because individual loads are sums over neighbors. For each $u$, its load is a sum of independent indicators of mean at most $M$. Exponential Markov with parameter $\log 2$ bounds the probability that it exceeds $2M$ by
+\[
+ \frac{\E 2^{\ell_u}}{2^{2M}}\le(e/4)^M\le e^{-M/3}.
+\]
+The failure events for different $u$ can share variables only if they have a common $Y$-neighbor, so the dependency degree is at most $D^2$. Our parameters satisfy $M\ge48k\log D$ and $D\ge21$, so
+\[
+ e(D^2+1)e^{-M/3}\le1.
+\]
+The symmetric Lov\'asz local lemma yields a choice with every load at most $2M$. The argument accommodates repeated prescribed colors in $U$ and arbitrary zero weights.
+\end{proof}
+
+\section{Disjoint bins avoiding prescribed colors}
+We apply Lemma~\ref{weighted} in the general sublist construction of Zhang \cite[Lemma 7]{Zhang}.
+
+\begin{lemma}\label{sublist}
+Let $G$ be $k$-choosable, $X$ independent, and $Y=V(G)\setminus X$. For each $u\in X$ specify one color $c(u)$; for each $v\in Y$ give a list of $A$ colors. There exist $m$ pairwise disjoint $2k$-element sublists $L_1(v),\ldots,L_m(v)$ at each $v\in Y$ such that for every $u\in X$ there is a bin $j$ with
+\[
+ c(u)\notin L_j(v)\qquad(v\in N_G(u)).
+\]
+\end{lemma}
+\begin{proof}
+Consider the bipartite crossing graph $F$ between $X$ and $Y$; it has every edge incident with $X$, since $X$ is independent. Apply Lemma~\ref{edge}. For each $E_2$ edge $uv$ with designated endpoint $v\in Y$, delete $c(u)$ from the list at $v$ if present. This removes at most $k-1$ entries per list. From the remaining list at $v$, choose its first $2km-h$ colors in a common total order as $T(v)$, and its last $P$ colors as $C(v)$. They are disjoint, because $A-(k-1)=2km-h+P$. Every color in $T(v)$ is smaller than every color in $C(v)$.
+
+Apply Lemma~\ref{partition} to the crossing graph with edge set $E_1$ and lists $C(v)$, giving parts $X_1,\ldots,X_k$. For each $i$, Lemma~\ref{weighted} supplies $h$-sets $S_i(v)\subseteq C(v)$ for which each $u\in X_i$ has at most $2M$ neighbors in $E_1$ with $c(u)\in S_i(v)$. In $E_2$, the edges designated at their $Y$ endpoints cannot contribute because the color was deleted. Each $u$ has at most $k-1$ designations. Hence
+\begin{equation}\label{fullload}
+ |\{v\in N_F(u):c(u)\in S_i(v)\}|\le2M+k-1\quad(u\in X_i).
+\end{equation}
+
+Partition the $m=k(2M+2k)$ bin indices into $k$ blocks $I_i$ of size $2M+2k$. Call a family of bins at $v$ admissible if the bins are disjoint, each of size $2k$, all colors of $T(v)$ occur in some bin, and
+\[
+ L_j(v)\subseteq T(v)\cup S_i(v)\quad(j\in I_i).
+\]
+Any partial disjoint assignment of low colors from $T(v)$ to bins respecting capacity extends to an admissible family: fill unused low colors arbitrarily, leaving exactly $h$ vacant positions in total. Fill those greedily from the appropriate $S_i(v)$; each has $h$ entries and fewer than $h$ high colors have been used at any earlier step. No disjointness assumption on the different $S_i(v)$ is necessary.
+
+A vertex $u\in X_i$ is satisfied if some bin index in $I_i$ avoids $c(u)$ at all neighbors. Choose admissible families maximizing the number of initial colors in the finite common total order for which all vertices requesting those colors are satisfied. If some next color $a$ is not yet ensured, let
+\[
+ X(a)=\{u\in X:c(u)=a\},\qquad Y(a)=\{v\in Y:a\in T(v)\}.
+\]
+For $v\in Y(a)$, retain only the colors less than $a$ in their existing bins, leaving at least $h+1$ vacancies. As a bin has $2k$ places and $h=2k^2$, there are at least $k$ distinct bins at $v$ with vacancies.
+
+For $u\in X(a)\cap X_i$, allow every bin index in $I_i$ except those containing $a$ at some neighbor outside $Y(a)$. At such neighbors $a$ is not low, so this can only occur through $S_i(v)$. Disjointness of the bins at each neighbor and \eqref{fullload} show that at most $2M+k-1$ bin indices are forbidden. Thus at least $k+1$ remain. Properly list-color the bipartite subgraph $F[X(a)\cup Y(a)]$ with these allowed bin indices and the vacancy lists at its $Y(a)$ vertices; every list has at least $k$ entries. Insert $a$ at each $v\in Y(a)$ in the assigned bin and extend its partial low assignment to an admissible family. All other rows are unchanged.
+
+Every $u\in X(a)$ is now satisfied by its assigned bin: neighbors in $Y(a)$ place $a$ in a different bin, and the allowable indices avoid $a$ at neighbors outside $Y(a)$. Earlier satisfied vertices remain satisfied, since unchanged rows preserve their colors, and at any changed row all colors less than $a$ that could occur in admissible bins are low, and their positions have been preserved. This contradicts maximality of the initial segment. Thus all prescribed colors are ensured by the admissible families.
+\end{proof}
+
+\section{The exchange argument and proof of Theorem~\ref{main}}
+The next lemma parameterizes Zhang's exchange operation \cite[Lemma 8]{Zhang}. It ensures a packing after any small prescribed replacement, not just one particular replacement.
+
+\begin{lemma}\label{exchange}
+Let $G$ be $k$-choosable. At each vertex let $L(v)$ and $B_0(v)$ be disjoint color lists of respective fixed sizes $n$ and $b$, with $b\ge k-1$ and $n\ge Rb$. There are subsets $R_0(v)\subseteq L(v)$ of size $k-1$ such that for \emph{every} choice of $(k-1)$-subsets $T_0(v)\subseteq B_0(v)$, the lists
+\[
+ (L(v)\setminus R_0(v))\cup T_0(v)
+\]
+admit a full packing.
+\end{lemma}
+\begin{proof}
+Fix a proper ordinary $k$-coloring of $G$, giving independent classes $X_1,\ldots,X_k$, and order every reserve list $B_0(v)$. Since $n\ge kAb$, at each vertex allot disjoint groups of $A$ colors from $L(v)$, one group for each pair $(i,j)\in[k]\times[b]$.
+
+For a fixed pair $(i,j)$, apply Lemma~\ref{sublist} with independent set $X_i$ and with the $j$-th reserve color of each $u\in X_i$ as its prescribed color. The lists at other vertices are their allotted $A$ colors. At vertices of $X_i$ choose any $m$ disjoint $2k$-sublists from their allotted groups, possible since $A\ge2km$. From corresponding bins at all vertices, construct $k$ proper columns greedily, each time removing the used color from each row in that bin. At every step at least $k$ colors remain in each bin, so $k$-choosability applies. Thus for every $u\in X_i$, the $j$-th reserve color has a set of $k$ candidate old positions such that at every neighbor the entry in each of those columns differs from this reserve color.
+
+Repeat for all bins and all pairs $(i,j)$. These separate groups give disjoint candidate sets for distinct reserve colors at a single vertex (their $j$ differ), and also for any reserve colors at adjacent vertices (their $i$ differ). All columns are proper, and entries within a row are distinct, since the allotted groups and bins were disjoint. There are $k^2mb$ columns so far, at most $n/2$ because $A\ge2km$. As $n\ge Rb\ge2(k-1)$, this is at most $n-k+1$. Append further proper columns greedily from unused colors in $L(v)$ until exactly $n-k+1$ columns have been constructed. Let $R_0(v)$ consist of the $k-1$ unused colors at $v$.
+
+Now arbitrarily choose $T_0(v)\subseteq B_0(v)$ of size $k-1$ and order it at each vertex. For each $r\in[k-1]$, give each vertex the $k$ distinct old entries in the candidate positions for its $r$-th replacement color. Properly list-color from these lists. Move the chosen entry from its unique candidate position to new column $r$, and fill the vacated position with that reserve color. The candidate sets for different replacements at a vertex are disjoint, so all moves may be chosen from the original array and applied simultaneously. Candidate sets at adjacent vertices are disjoint, so adjacent rows never both change in an old column. Every inserted reserve color differs from the unchanged neighboring entries in its old column by its avoidance property. Thus all old columns stay proper, and new ones are proper by construction. At each row every former used color is retained exactly once and every selected replacement is used exactly once, giving the required $n$-packing.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Consider an arbitrary $q$-list assignment with \eqref{threshold}. Divide each list into disjoint parts $L(v)$ and $B_0(v)$ with
+\[
+ |B_0(v)|=R(k-1),\qquad |L(v)|=q-R(k-1)\ge R|B_0(v)|.
+\]
+Apply Lemma~\ref{exchange} to $L(v)$ with reserves $B_0(v)$, giving a set $R_0(v)$ of size $k-1$ with the stated universal replacement property.
+Apply it again, now to $B_0(v)$ with reserve lists $R_0(v)$, since $|B_0(v)|=R|R_0(v)|$. This gives subsets $T_0(v)\subseteq B_0(v)$ of size $k-1$. In the second application the only possible reserve replacement is the entire $R_0(v)$, so there is a packing of $(B_0(v)\setminus T_0(v))\cup R_0(v)$. By the first application there is a packing of $(L(v)\setminus R_0(v))\cup T_0(v)$. These two lists partition the original list at every vertex. Concatenating their packings proves the claim for every $q$ in \eqref{threshold}.
+
+Finally,
+\[
+ \log D=O(k\log k),\quad B=O(k^2\log k),\quad
+ s=O(\log k),\quad h=O(k^2).
+\]
+Consequently $M=O(k^5(\log k)^3)$, $m=O(k^6(\log k)^3)$,
+$A=O(k^7(\log k)^3)$ and $R=O(k^8(\log k)^3)$. The right side of \eqref{threshold} is therefore $O(k^{17}(\log k)^6)$. Since $k=\max\{k_0,21\}$, the asserted bound with $\log(k_0+1)$ follows, including small positive $k_0$.
+\end{proof}
+
+\section{Scope, attribution, and verification}
+The exponent improvement is based on the weighted threshold-cover integral, finite minimax and independent marginal rounding in Lemma~\ref{weighted}, together with explicit changes of parameters throughout Zhang's source proof. The other combinatorial mechanisms are adapted from that paper with attribution; the polymer-like connected-event count is simply its asymmetric local-lemma argument. Our result is an existence theorem. No polynomial running-time guarantee for producing the packing is claimed, and the constants have not been optimized. The universal constant-factor conjecture remains open in the scope of this work. Fractional list packing and weighted flexibility, studied for example in \cite{layered}, have a different objective, namely a probability distribution on proper colorings; our weighted optimization concerns marked-color avoidance in sublists.
+
+Two independent mathematical readers reconstructed the weighted lemma, the full parameter chain, and the exchange conclusion. In particular they checked zero weights and repeated colors, the change from correlated to independent marginal distributions, dependency counts, integer capacities, small $k$, and the final degree bound. This is analytic internal verification, not numerical evidence or external peer review. A rolling 90-day source and registry screen through 29 December 2026 and earlier literature searches identified the cited general polynomial theorem and related fixed-graph or fractional results; no independently established first-priority claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{Zhang} X. Zhang, \emph{The list packing number is polynomially bounded by the choice number}, arXiv:2612.45165v1, 28 December 2026. \url{https://arxiv.org/abs/2612.45165}.
+\bibitem{CCDK} S. Cambie, W. Cames van Batenburg, E. Davies and R. J. Kang, \emph{Packing list-colorings}, Random Structures Algorithms 64 (2024), 62--93. \url{https://doi.org/10.1002/rsa.21181}.
+\bibitem{degree} S. Cambie, W. Cames van Batenburg, E. Davies and R. J. Kang, \emph{List packing number of bounded degree graphs}, Combin. Probab. Comput. 33 (2024), 807--828. \url{https://arxiv.org/abs/2303.01246}.
+\bibitem{arboricity} S. Cambie, W. Cames van Batenburg and X. Zhu, \emph{List packing for graphs with small arboricity}, arXiv:2611.24832 (2026). \url{https://arxiv.org/abs/2611.24832}.
+\bibitem{Le} L. V. H. Le, \emph{Linear separation between the list packing number and the list chromatic number}, preprint, alphaXiv, 17 December 2026, as cited in \cite{Zhang}.
+\bibitem{layered} \emph{Fractional List Packing for Layered Graphs}, J. Graph Theory (2026). \url{https://doi.org/10.1002/jgt.70048}.
+\end{thebibliography}
+\end{document}
