@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\lam}{\lambda}
+\newcommand{\F}{\mathbb F_2}
+\title{Witness-bearing Gomory--Hu trees with signed edge weights:\\universal graph classes and exact recognition on trees}
+\author{Stone Mathematical Research (Kelvin lane)}
+\date{December 29, 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}
+The classical Gomory--Hu theorem represents all pairwise minimum cuts of a graph with nonnegative weights by the fundamental splits of one tree. Pairwise cut \emph{values} still have a tree representation for arbitrary real weights, but their actual witnessing splits need not. We characterize the connected simple graphs admitting witnessing trees for every weighting with at most one strictly negative edge: precisely the graphs of maximum degree at most two. For unrestricted real weightings, the universal class consists exactly of connected graphs of order at most three. Both obstructions are witnessed by forced incompatible splits on four vertices and survive arbitrary sufficiently small positive weights on the remaining edges. We also give a polynomial-time recognition and construction criterion for an input graph which is itself a tree with arbitrary nonzero real edge weights. If its negative edge set is \(N\neq\varnothing\), every witnessing tree is determined by omitting one edge of \(N\) from an explicitly described list of candidate splits. Our results use the cut-basis characterization of DeVos, Rogers and Wesolek, and do not assert a new flow algorithm for graphs with negative capacities.
+\end{abstract}
+
+\section{Background and distinction of notions}
+Let \(G=(V,E)\) be a finite connected simple graph with real edge weights \(w:E\to\mathbb R\). For \(A\subseteq V\), write \(\delta_G(A)\) for its cut edge set, and put
+\[
+ \lam_G(u,v)=\min_{A:\,|\{u,v\}\cap A|=1}w(\delta_G(A)),
+ \qquad w(F)=\sum_{e\in F}w(e).
+\]
+A cut is equivalent to the unordered partition \(A\mid (V\setminus A)\), since the underlying graph is connected. Here negative weights are mathematical objective coefficients; we make no maximum-flow interpretation for negative capacities.
+
+A tree \(T\) on the same vertex set \(V\) is called a \emph{witness-bearing Gomory--Hu tree} if each pair of distinct vertices has a minimum \(G\)-cut among the fundamental splits of \(T\), that is, the two components obtained by removing one edge of \(T\). This is the usual cut-equivalent interpretation of the classical tree, not merely the weaker requirement that all numerical minimum-cut values are represented by minimum labels along tree paths.
+
+\begin{lemma}\label{lem:value}
+For arbitrary real \(w\), the following are equivalent for a tree \(T\) on \(V\):
+\begin{enumerate}
+ \item \(T\) is a witness-bearing Gomory--Hu tree.
+ \item For every edge \(uv\) of \(T\), its fundamental split is a minimum \(u,v\)-cut of \(G\).
+\end{enumerate}
+A value-only tree always exists, even for arbitrary real weights.
+\end{lemma}
+\begin{proof}
+The only fundamental split of \(T\) separating the endpoints of one of its edges is the split of that edge. This proves (1) implies (2). Conversely, any cut of \(G\) separating \(u,v\) separates the endpoints of some edge of the \(u,v\)-path in \(T\). Its weight is at least that edge's pairwise minimum cut value. Under (2) these values equal the weights of the corresponding fundamental splits. Hence the minimum over all separating \(G\)-cuts is bounded below by the minimum of the fundamental-cut weights along the path, and the reverse inequality follows because every fundamental split on that path separates \(u,v\). The minimum is therefore witnessed.
+
+For the value-only assertion, every separating cut of \(u,v\) separates at least one of the pairs \(u,z\) or \(z,v\), so
+\[
+ \lam_G(u,v)\geq \min\{\lam_G(u,z),\lam_G(z,v)\}.
+\]
+Choose a maximum-weight spanning tree of the complete graph on \(V\) with edge labels \(\lam_G(u,v)\). By the exchange property of a maximum spanning tree, the minimum path label between \(u,v\) is at least \(\lam_G(u,v)\); iterating the displayed inequality gives the reverse inequality. Thus this tree represents all pairwise values, without making any assertion about its splits being optimal witnesses.
+\end{proof}
+
+For nonnegative weights, Gomory and Hu \cite{gh} proved existence of a witness-bearing tree. Gusfield \cite{gus} gave a simplified construction. DeVos, Rogers and Wesolek \cite{drw}, building on minimum cut bases studied by de Pina \cite{dep}, recently gave a cut-basis approach to the theorem. Their Theorem 1.2 explicitly relates witness-bearing trees to uncrossed minimum cut bases for arbitrary real weights. Their abstract and the proof of existence use nonnegative weights; the wording of their Theorem 1.1 omits that qualifier in its displayed statement, although the subsequent proof explicitly uses nonnegative cut weights. Our counterexamples show why the qualifier is necessary, not a failure of the classical nonnegative theorem. Their earlier work appeared in Rogers's master's thesis \cite{rogers}; the related individual relevant-cut characterization is due to Domschke et al. \cite{domschke}. The question of existence of Gomory--Hu \emph{subtrees} for nonnegative capacities \cite{subtrees} is a different problem.
+
+We recall the structural ingredient of \cite[Theorem 3.1(1)--(2)]{drw}. Identify each split with its indicator in \(\F^{V}/\langle\mathbf1\rangle\), or equivalently with its crossed-edge indicator in the cocycle space of the connected graph. Two splits \(A\mid A^c,B\mid B^c\) \emph{cross} if all four sets \(A\cap B,A\cap B^c,A^c\cap B,A^c\cap B^c\) are nonempty; otherwise they are compatible. The fundamental splits of a tree are pairwise compatible and are a basis of this \((|V|-1)\)-dimensional vector space. Conversely, a pairwise compatible split basis determines a unique tree with those fundamental splits. In particular, the roots of the two sides of a split, as constructed in \cite[Theorem 3.1]{drw}, are the endpoints of its associated tree edge. We use this structural result, which does not depend on the weights or a submodularity inequality.
+
+\section{The universal class for one negative edge}
+\begin{theorem}\label{thm:one}
+For a finite connected simple graph \(G\), the following are equivalent:
+\begin{enumerate}
+ \item Every real edge weighting with at most one strictly negative edge admits a witness-bearing Gomory--Hu tree.
+ \item \(\Delta(G)\leq2\).
+\end{enumerate}
+If (2) fails, a counterexample weighting can be chosen with exactly one strictly negative edge and every other edge strictly positive.
+\end{theorem}
+\begin{proof}
+When \(\Delta(G)\leq2\), the graph is a path, cycle or single vertex. The nonnegative case follows from the classical theorem, and the singleton is vacuous. Suppose there is a unique negative edge \(e\).
+
+First let \(G\) be a path. In any tree, every subset of edges is realized as the crossed-edge set of a vertex partition, uniquely up to complement: choose one initial vertex bit, then toggle the bit across exactly the designated edges. The partition separates a pair \(u,v\) if and only if the designated edges intersect their unique path in an odd number.
+
+If the \(u,v\)-path contains \(e\), its minimum cut is witnessed by the edge subset \(\{e\}\). This is a global minimum cost since all other weights are nonnegative. Otherwise a separator must contain a path edge, and a minimum is attained by \(\{e,f\}\) for a least-weight edge \(f\) of the \(u,v\)-path. Indeed it crosses exactly one path edge and includes the sole negative edge. Zero weights do not invalidate these witnesses.
+
+The \(|V|-1\) splits represented by
+\[
+ \{e\},\qquad \{e,f\}\quad(f\in E\setminus\{e\})
+\]
+are compatible. To see this, let \(A\mid B\) be the split of \(e\) and root each component path at its endpoint of \(e\). For \(f\) in the \(A\)-component, let \(X_f\) be the outward tail beyond \(f\); the split of \(\{e,f\}\) has one side \(A\setminus X_f\), by symmetric difference of indicators. These sides are nested for all edges in this component. For \(f\) in the \(B\)-component use \(B\setminus X_f\), similarly nested. Across the two components the chosen sides are disjoint, and every split is compatible with \(A\mid B\). The cut vectors form a basis, since adding \(\{e\}\) to each double cut produces every other singleton edge vector. Hence by the structural cut-basis theorem recalled above there is a tree with exactly these fundamental splits. By the preceding pairwise argument this is a witness-bearing tree.
+
+Now let \(G\) be a cycle. Each \(u,v\)-cut meets each of the two \(u,v\)-arcs in an odd number of edges. The arc containing \(e\) contributes at least \(w(e)\); the other arc contributes at least the weight of its least-weight edge \(f\). The cut with edge set \(\{e,f\}\) attains the resulting lower bound: any even-sized set of cycle edges is a cut (toggle a vertex bit consistently around the cycle), and this set meets both arcs once. As \(f\) ranges over \(E\setminus\{e\}\), these splits are exactly the fundamental splits of the path obtained by deleting \(e\) from the original cycle. That path is consequently a witnessing tree.
+
+For the reverse implication, suppose \(\Delta(G)\geq3\). Choose a vertex \(v\) with distinct neighbors \(a,b,c\). Give the three selected edges weights
+\[
+ w(va)=-1,\qquad w(vb)=w(vc)=1,
+\]
+and give every other edge a strictly positive weight with the total of these additional weights less than one, for instance \(1/(2|E|)\) each. The selected star need not be induced. In a cut separating \(v,b\), crossing \(vb\) is mandatory. On the three selected edges alone, the unique minimum assignment also crosses \(va\) and does not cross \(vc\), giving restriction
+\[
+ \{a,b\}\mid\{v,c\}
+\]
+on the four distinguished vertices and star cost zero. Any other such restriction has star cost at least one more. The desired restriction can be extended arbitrarily to the remaining vertices with extra cost less than one. Thus every global minimum \(v,b\)-cut has the displayed restriction. By symmetry every minimum \(v,c\)-cut has restriction
+\[
+ \{a,c\}\mid\{v,b\}.
+\]
+These two partitions cross already on the four distinguished vertices. Any two full splits with these restrictions therefore cross as well, so no tree can contain both as fundamental splits. Hence no witness-bearing tree exists for this weighting.
+\end{proof}
+
+\section{The universal class for unrestricted signs}
+\begin{theorem}\label{thm:many}
+A connected simple graph \(G\) admits a witness-bearing Gomory--Hu tree for every real edge weighting if and only if \(|V(G)|\leq3\).
+\end{theorem}
+\begin{proof}
+For a three-vertex graph each nontrivial split is a singleton split. For a pair \(u,v\), its minimum cut weight is the smaller of the two singleton-cut weights of \(u,v\). Choose two smallest singleton-cut weights among the three, breaking ties arbitrarily. The two chosen splits are fundamental splits of a three-vertex path, and among them every pair has a minimum cut. The cases of one or two vertices are immediate.
+
+Suppose \(|V|\geq4\). A spanning tree either contains a three-edge star or is a path, and in the latter case it contains a four-vertex path. The star obstruction in Theorem \ref{thm:one} applies to the first case. In the second case label consecutive vertices \(0,1,2,3\) and give the selected path edges weights \(-2,+1,-2\) in order. Assign every other edge of \(G\) strictly positive weights of total less than one. In a cut separating \(0,1\), the first path edge must be crossed; the unique minimum assignment on the selected path also crosses the last edge and not the middle edge. It has cost \(-4\) and restricts to \(\{0,3\}\mid\{1,2\}\). In a cut separating \(1,2\), the middle edge must be crossed, and the unique minimum assignment on the selected path crosses both negative edges, with cost \(-3\), and restriction \(\{0,2\}\mid\{1,3\}\). Each alternative admissible path assignment increases the cost on the path by at least one. As in the star proof, the chosen restrictions extend with additional cost less than one, so every global minimum cut for each of the two pairs has its particular restriction. Those restrictions cross, precluding simultaneous witnesses. This proves the theorem.
+\end{proof}
+
+\section{Exact recognition and enumeration for signed trees}
+The previous theorems concern universality over all weights on a fixed underlying graph. For an individual weighted graph which is itself a tree, we can classify the existence of a witness-bearing tree explicitly, even when many negative edges are present.
+
+Let \(G\) be a tree on \(n\geq2\) vertices with \(w_e\neq0\) for every edge \(e\). Put
+\[
+ N=\{e\in E(G):w_e<0\},\qquad W_0=\sum_{e\in N} w_e.
+\]
+As before, a split is identified with its crossed-edge subset. In these coordinates the cost of any split \(S\subseteq E(G)\) is
+\[
+ w(S)=W_0+\sum_{e\in S\triangle N}|w_e|.
+\]
+For any pair \(u,v\), let \(P_{uv}\) denote the edge set of their unique path in \(G\).
+
+\begin{lemma}\label{lem:minima}
+For each distinct \(u,v\), all the minimum \(u,v\)-cuts are as follows.
+\begin{enumerate}
+ \item If \(|P_{uv}\cap N|\) is odd, the unique minimum cut is \(N\), with value \(W_0\).
+ \item If \(|P_{uv}\cap N|\) is even, the minimum cuts are precisely \(N\triangle\{e\}\) for the edges \(e\) of \(P_{uv}\) that minimize \(|w_e|\) on that path. Their value is \(W_0+\min_{f\in P_{uv}}|w_f|\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+A split separates \(u,v\) if and only if its edge subset meets \(P_{uv}\) oddly. If \(N\) satisfies that condition, the nonzero-weight assumption makes \(N\) uniquely cheapest. Otherwise a splitting assignment must toggle an odd number of path edges relative to \(N\), hence at least one. Its cost increment is the sum of the positive absolute weights of all toggled edges. This is minimized by toggling just one least-absolute-weight edge of the path and no others. Positivity of each absolute weight proves the exact characterization, including ties among least-weight path edges.
+\end{proof}
+
+\begin{theorem}\label{thm:recognize}
+For an input tree \(G\) with all edge weights nonzero and \(N\neq\varnothing\), a witness-bearing Gomory--Hu tree exists if and only if there is an edge \(e_0\in N\) satisfying both of the following conditions:
+\begin{enumerate}
+ \item The \(n-1\) splits given by
+ \begin{equation}\label{eq:family}
+ \mathcal B(e_0)=\{N\}\ \cup\ \bigl\{N\triangle\{e\}:e\in E(G)\setminus\{e_0\}\bigr\}
+ \end{equation}
+ are pairwise compatible as vertex splits.
+ \item For every path \(P_{uv}\) with \(|P_{uv}\cap N|\) even, some edge attaining \(\min_{f\in P_{uv}}|w_f|\) differs from \(e_0\).
+\end{enumerate}
+Moreover, all witness-bearing trees are enumerated, without duplicates, by the valid choices of \(e_0\). In particular, there are at most \(|N|\) of them. A direct implementation of the criterion, including reconstruction of each tree, uses \(O(n^4)\) elementary operations in the real comparison model.
+\end{theorem}
+\begin{proof}
+Suppose a witness-bearing tree exists. Because \(N\neq\varnothing\), take the endpoints of one negative edge in the original tree. The pair's path is that edge alone and Lemma \ref{lem:minima} makes \(N\) its unique optimal split. Thus \(N\) must be one of the fundamental splits of every witness-bearing tree.
+
+By Lemma \ref{lem:value}, each other fundamental split is a minimum cut for its own tree-edge endpoints. By Lemma \ref{lem:minima} it must therefore have the form \(N\triangle\{e\}\) for some original edge \(e\). Since a tree has \(n-1\) distinct fundamental splits, the remaining \(n-2\) splits give \(n-2\) distinct original edges; there is exactly one omitted edge \(e_0\). The split vectors form a basis of \(\F^{n-1}\) in original-tree edge coordinates. Adding the vector \(N\) to every vector \(N\triangle\{e\}\) in the list yields the coordinate vectors of all edges except \(e_0\). Hence this basis has full rank if and only if the coordinate \(e_0\) of \(N\) is one, that is, \(e_0\in N\). Fundamental splits are compatible, yielding (1). For an even-parity path, Lemma \ref{lem:minima} implies that a minimum witness from the family exists exactly when (2) holds, proving its necessity.
+
+Conversely, let \(e_0\in N\) satisfy (1)--(2). The family \eqref{eq:family} is a basis by the same vector argument (and all its splits are nontrivial; if \(N\) is a singleton, its unique member is omitted from the toggles). Compatibility and the structural theorem of \cite{drw} give a unique tree having precisely these fundamental splits. It witnesses the optimum for every odd-parity pair by its split \(N\), and every even-parity pair by (2) and Lemma \ref{lem:minima}. Thus it is a witness-bearing tree. Different omitted edges give different split collections, hence different trees, and the necessity proof exhausts all witnessing trees.
+
+For the stated complexity, compute each candidate split as an \(n\)-bit vertex indicator by labeling vertices along original-tree paths. Precompute original pair paths and their absolute-weight minima in \(O(n^3)\) operations, if desired. For each of at most \(n-1\) possible omitted edges, test all pairs of \(n-1\) splits for crossing in \(O(n^3)\) operations using vertex indicators, and test all pair paths directly in \(O(n^3)\). If valid, reconstruct the witnessing tree by the split-root construction of \cite{drw}; alternatively, its edges are exactly those vertex pairs separated by just one of the basis splits, which can also be tested in \(O(n^3)\) operations. The total is \(O(n^4)\). For rational weights this entails polynomial bit complexity; arbitrary real weights are interpreted in the comparison model.
+\end{proof}
+
+If \(N=\varnothing\), existence already follows from the classical theorem; the bound on the number of witnessing trees in Theorem \ref{thm:recognize} is asserted only for \(N\neq\varnothing\). The nonzero-weight hypothesis is required to characterize \emph{all} minimizers in Lemma \ref{lem:minima}. The recognition theorem does not claim to cover arbitrary signed input graphs with cycles, or sign-and-zero degeneracies of input trees. The one-negative universal theorem, however, permits other edges to have zero weight.
+
+\begin{remark}[A local crossing test]
+A useful equivalent test for the compatibility part follows directly from tree geometry. Represent the split \(N\) by a vertex bit \(b(v)\). Deleting distinct original edges \(e,f\) gives two outer components \(U,W\) and a middle component \(M\). Orient the splits of \(e,f\) as \(U\mid U^c,W\mid W^c\), respectively. The two bits of the splits \(N\triangle\{e\},N\triangle\{f\}\) then equal
+\[
+ (1-b,b)\text{ on }U,\qquad
+ (b,1-b)\text{ on }W,\qquad
+ (b,b)\text{ on }M.
+\]
+All four bit combinations occur exactly when \(M\) contains both colors and the two outer components are not both monochromatic with opposite colors. This test is optional; Theorem \ref{thm:recognize} uses the general split-compatibility check.
+\end{remark}
+
+\section*{Verification and prior-art limitations}
+Two independent nonauthor mathematical referees reconstructed the proofs and performed exact diagnostic computations. One independently enumerated all labeled trees up to order five with specified nonzero small-integer weights, comparing the entire lists of fundamental splits: \(11{,}201\) tree cases, including \(9{,}059\) signed cases with \(4{,}280\) valid signed output split sets. It also checked \(771\) connected labeled simple graphs of orders two through five, \(679\) star obstructions with one negative edge, \(7{,}174\) path and cycle fixtures including zero weights, and \(766\) unrestricted-weight obstructions on orders at least four. The other independently exhausted \(33{,}076\) labeled weighted trees up to order five, finding \(11{,}648\) feasible inputs and \(12{,}182\) output trees, including \(10{,}040\) outputs when a negative edge is present; it checked \(388{,}656\) compatibility and \(291{,}888\) path conditions. Its additional tests included \(14{,}592\) star and \(14{,}592\) four-path embeddings with strictly positive extra weights, \(77{,}568\) forced restriction checks, and \(720\) one-negative weighted cycles comprising \(9{,}288\) pair checks. All passed.
+
+The author's accompanying executable checker independently compares the number of actual witness-bearing trees and the proposed criterion by brute-force enumeration of all fundamental splits on labeled trees of orders two through five, with weights in \(\{-2,-1,1,2\}\), nonempty negative set. It passed \(30{,}934\) signed input cases, comparing \(3{,}764{,}446\) candidate output trees and finding exactly \(10{,}040\) valid outputs in both calculations. These datasets overlap; their counts are not added as distinct evidence. The finite computations corroborate the analytical theorems and are not substitutes for their proofs.
+
+The latest primary \cite{drw}, older work on cut bases and symmetric submodular functions, and the distinct nonnegative subtree problem \cite{subtrees} were checked, along with a rolling 90-day literature, proof-registry and repository screen as of December 29, 2026. No matching signed universal classification or exact nonzero-weight tree recognition was located in that bounded search. This is not an exhaustive priority claim or external peer review. We explicitly credit the classical existence theorem, the arbitrary-weight cut-basis equivalence of \cite{drw}, and its weight-independent structural correspondence. Our contribution is the signed classifications and recognition above, not the classical minimum-cut or minimum-cut-basis theorem.
+
+\begin{thebibliography}{9}
+\bibitem{gh}
+R. E. Gomory and T. C. Hu, Multi-terminal network flows, \emph{J. Soc. Indust. Appl. Math.} 9 (1961), 551--570.
+\bibitem{gus}
+D. Gusfield, Very simple methods for all pairs network flow analysis, \emph{SIAM J. Comput.} 19 (1990), 143--155.
+\bibitem{dep}
+J. C. de Pina, \emph{Applications of shortest path methods}, Ph.D. thesis, University of Amsterdam, 1995.
+\bibitem{drw}
+M. DeVos, D. Rogers and A. Wesolek, \emph{A note on Gomory--Hu trees}, arXiv:\href{https://arxiv.org/abs/2612.45294v1}{2612.45294v1}, December 28, 2026, especially Theorems 1.2 and 3.1.
+\bibitem{rogers}
+D. Rogers, \emph{Two adventures in spectral graph theory}, Master's thesis, Simon Fraser University, 2023.
+\bibitem{domschke}
+N. Domschke, T. Gatter, R. Golnik, The Students of the Advanced Bioinformatics Course 2024, and P. F. Stadler, A short note on relevant cuts, \emph{Art Discrete Appl. Math.} 9 (2026), P3.03.
+\bibitem{subtrees}
+G. Naves and F. B. Shepherd, When do Gomory--Hu subtrees exist?, \emph{SIAM J. Discrete Math.} 36 (2022), \href{https://doi.org/10.1137/20M1356968}{DOI:10.1137/20M1356968}.
+\end{thebibliography}
+\end{document}
