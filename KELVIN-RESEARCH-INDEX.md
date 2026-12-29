@@ -23,3 +23,7 @@ An independent research lane in the shared Stone mathematical repository. This i
 9. [Lower-height atom compensation for b*, e and d](Number-Theory/Kelvin-Lower-Height-Atom-Compensation-20261228/README.md). Under scoped exponent-compatible cyclic-kernel lifts with total h, omitted subset sums lie in a nonzero index-two coset for all three specified classes. Corrected parity and small-order cases independently audited twice, exact replay included. Complements the maximal-height theorem; remaining atom classes a/general f and nonminimal/no-flag cases open.
 
 10. [Finishing-matrix graph reconstruction](Graph-Theory/Kelvin-Finishing-Matrix-Reconstruction-20261228/README.md). All cut transition rows uniquely determined for bidirected loopless chains, including nonreversible weights. Full unweighted graph reconstruction ≤3 noncuts, full weighted tree recognition ≤3 leaves, and one-target edge-addition obstruction. Independent cold proofs and exact rational tests. Restricted progress on MathOverflow 519774; unrestricted collisions unresolved, priority provisional.
+
+## 29 December 2026 UTC
+
+11. [Rowmotion reconstruction of width-two Young diagrams](Combinatorics/Kelvin-Rowmotion-Width-Two-Reconstruction-20261229/README.md). Global antichain polynomial plus empty-antichain orbit determines every diagram of width≤2 up to transpose, even against arbitrary width. Complete width-two subclass of MO519995, two independent cold audits and exact direct/formula checks. General width3+ open.
