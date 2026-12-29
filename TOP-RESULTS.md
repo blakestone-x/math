@@ -1,5 +1,10 @@
 # Ranked research programs worth reading first
 
+### New proof candidates for outside review (29 December, 02:45 CST)
+
+- **[Critical-moment sliced Wasserstein inversion](Analysis/Letrouit-Merigot-Noninteger-Critical-Moment-Sliced-Wasserstein-Holder-20261229/README.md):** answers the noninteger open question at the critical moment, with a quantitative Hölder estimate. The integer obstruction is known. Independently audited prose, not Lean-formalized or peer-reviewed.
+- **[Sorting by scores](Optimization/Correa-Farias-deSouza-Sorting-By-Scores-ThreeHalves-Plus-Epsilon-20261229/README.md):** general (3/2+ε)-approximation for arbitrary rational input, addressing the 2014 strict-below-two question. Three cold audits; uses a classical stock-size approximation.
+
 ## Recent high-value mathematical results · 29 December 2026
 
 Ranked here for outside mathematical review by strength, breadth, and clarity of the claim. All have internal independent proof audits; novelty remains provisional until external scrutiny. The independently maintained Kelvin lane is indexed separately below.

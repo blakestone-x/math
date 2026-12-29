@@ -1,5 +1,10 @@
 # Mathematical research — Blake Stone
 
+### New proof candidates for outside review (29 December, 02:45 CST)
+
+- **[Critical-moment sliced Wasserstein inversion](Analysis/Letrouit-Merigot-Noninteger-Critical-Moment-Sliced-Wasserstein-Holder-20261229/README.md):** answers the noninteger open question at the critical moment, with a quantitative Hölder estimate. The integer obstruction is known. Independently audited prose, not Lean-formalized or peer-reviewed.
+- **[Sorting by scores](Optimization/Correa-Farias-deSouza-Sorting-By-Scores-ThreeHalves-Plus-Epsilon-20261229/README.md):** general (3/2+ε)-approximation for arbitrary rational input, addressing the 2014 strict-below-two question. Three cold audits; uses a classical stock-size approximation.
+
 **Start here:** [Ranked research guide](TOP-RESULTS.md) · [Current detailed highlights](RESEARCH-HIGHLIGHTS-2026-12-28.md) · [Full catalog](RESEARCH-CATALOG.md) · [Release history](RELEASE-INDEX.md) · [Detailed timeline](RESEARCH-TIMELINE-2026-12-26-28.md) · [Proof scoreboard](SCOREBOARD.md) · [Reproducibility](REPRODUCIBILITY.md).
 
 ## Recent high-value mathematical results · 29 December 2026

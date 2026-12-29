@@ -1,5 +1,10 @@
 # Chronological release index
 
+### New proof candidates for outside review (29 December, 02:45 CST)
+
+- **[Critical-moment sliced Wasserstein inversion](Analysis/Letrouit-Merigot-Noninteger-Critical-Moment-Sliced-Wasserstein-Holder-20261229/README.md):** answers the noninteger open question at the critical moment, with a quantitative Hölder estimate. The integer obstruction is known. Independently audited prose, not Lean-formalized or peer-reviewed.
+- **[Sorting by scores](Optimization/Correa-Farias-deSouza-Sorting-By-Scores-ThreeHalves-Plus-Epsilon-20261229/README.md):** general (3/2+ε)-approximation for arbitrary rational input, addressing the 2014 strict-below-two question. Three cold audits; uses a classical stock-size approximation.
+
 **[28 December 2026 · Mathematical audits](Mathematical-Audits/2026-12-28/README.md)** · Counterexamples, proposed repairs and reproducible checks for ordinal prediction, conformal risk, graph heat and grid discrepancy. Includes exact and implementation-level replays of the coverage failure.
 
 **[Lafond follow-up: optimal algorithms for fixed full arity and sharp random tree density](Graph-Algorithms/Lafond-Many-Binary-Trees-Optimal-Incompatibility-20261228/README.md)** · Exact deterministic O_q(nk+d) for all same-common-arity full rooted and corresponding unrooted trees, not mixed arities. The separate expected-density question has exact leading (n/2)(log₂n)^2 edges and L¹ error O(n log n) for the source's fair recursive split model; arbitrary fixed biased probabilities give entropy coefficient 1/(2H(p)H(q)). Two cold audits and director review per theorem, source and classical prior credited.

@@ -1,0 +1,126 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{A $(3/2+\varepsilon)$-approximation for sorting a sequence by scores}
+\author{}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Sorting a sequence by scores asks for an ordering of given signed numbers that minimizes the largest sum of a contiguous subsequence. Corr\^ea, Farias and de Souza gave a general factor-two approximation and asked whether a polynomial-time algorithm with a smaller factor exists. We prove a $(3/2+\varepsilon)$-approximation for every $\varepsilon>0$ on arbitrary rational input. We transfer the classical stock-size approximation through a balanced instance with a distinguished final debit and small positive fillers. The fillers are determined without knowing an optimal ordering. A cyclic shift permits safe removal of the distinguished item when decoding.
+\end{abstract}
+\section{The question and result}
+For a finite sequence $a=(a_1,\ldots,a_n)$ of signed numbers, define its score by
+\[
+ Q(a)=\max_{0\le i\le j\le n}\sum_{i<h\le j}a_h.
+\]
+The empty subsequence is allowed, so $Q(a)\ge0$. Sorting a sequence by scores (SSS) asks for a permutation of a given multiset $A$ minimizing $Q$. Corr\^ea, Farias and de Souza \cite{cfs}, Theorem 3, proved that SSS is approximable within a factor of two (and within $3/2$ for their particular restricted subclass). In Section 6 they explicitly ask for a polynomial-time approximation with factor strictly less than two for the general problem.
+
+\begin{theorem}
+For every fixed rational $\varepsilon>0$, there is a polynomial-time algorithm on binary-encoded rational input returning an ordering of $A$ of score at most $(3/2+\varepsilon)\operatorname{OPT}(A)$. Its running time is polynomial also in $1/\varepsilon$ for $0<\varepsilon\le1$. In particular, a $7/4$-approximation exists for general SSS.
+\end{theorem}
+More generally, any polynomial-time approximation factor $\rho$ for balanced stock size transfers to a factor $\rho+\varepsilon$ for SSS, for any fixed $\rho\ge1$.
+
+The classical stock-size problem asks for an ordering of a zero-sum multiset of signed integers whose prefix sums are nonnegative, minimizing the maximum prefix sum. Kellerer, Kotov, Rendl and Woeginger \cite{kkrw} gave a polynomial-time $3/2$-approximation for stock size; see also the precise formulation and literature summary in Newman, R\"oglin and Seif \cite{nrs}. We use that algorithm as a black box, not as a new result. The balancing and decoding steps below address the distinction between stock size and SSS: an SSS sequence need not have nonnegative prefixes, the sum need not vanish, and large negative entries need not force a large score.
+
+\section{Reflected prefix sums}
+Let $S_0=0$, $S_i=\sum_{h\le i}a_h$ for a particular ordering. Define
+\[
+ h_0=0,\qquad h_i=\max(0,h_{i-1}+a_i).
+\]
+Induction shows that
+\[
+ h_i=S_i-\min_{0\le j\le i}S_j,\qquad Q(a)=\max_i h_i.
+\]
+If there are no positive entries, any ordering is optimal with score zero. Henceforth discard zero entries temporarily and suppose the largest positive entry $M$ is positive. Let $P$ be the sum of all positive entries. Then
+\[
+ M\le\operatorname{OPT}(A)\le P\le nM.
+\]
+
+\section{Balancing with small fillers}
+Choose a rational parameter $\delta\in(0,1/4]$ and a rational guess $T\ge M$. Replace each negative entry $a<-T$ by $-T$, keeping its identity and original value. The resulting clipped multiset is $A_T$. Append one artificial negative item of value $-T$, with a distinguished identity. Put
+\[
+ E=T-\sum_{a\in A_T}a.
+\]
+If $E<0$, skip the guess. If $E=0$, no further item is needed. Otherwise add
+\[
+ K=\left\lceil\frac{E}{\delta T}\right\rceil
+ \quad\text{positive items of value}\quad
+ \eta=\frac{E}{K}\le\delta T.
+\]
+We set $\eta=0$ when $E=0$. The augmented multiset $B_T$ has total sum zero. Since $\sum A_T\ge-nT$, we have $E\le(n+1)T$, so $K\le\lceil(n+1)/\delta\rceil$. These fillers depend only on the input and the guess, not on an unknown optimal order.
+
+\begin{theorem}
+If $T\ge\operatorname{OPT}(A)$, the guess is not skipped and the optimal stock size of $B_T$ is at most $T+\eta$.
+\end{theorem}
+\begin{proof}
+Consider an optimal ordering of $A$ for the existence proof only. Its reflected score at every position is at most $T$. Replacing a negative number below $-T$ by $-T$ does not change the reflected score: either one resets it to zero, because the previous reflected score is at most $T$. Thus the clipped ordering also has reflected score at most $T$.
+
+Append the distinguished item $-T$ at the end, resetting the reflected score to zero. Let $b_1,\ldots,b_{n+1}$ be this clipped and extended sequence, with prefixes $s_0=0$, $s_i=\sum_{j\le i}b_j$ and running minima $m_i=\min_{0\le j\le i}s_j$. (Here $n$ counts retained nonzero items.) At all steps,
+\[
+0\le s_i-m_i\le T,\qquad
+s_{n+1}=m_{n+1}=-E\le0.
+\]
+In particular $E\ge0$. If $E=0$, every prefix lies in $[0,T]$, proving the assertion.
+
+Otherwise define
+\[
+ k_i=\left\lceil\frac{-m_i}{\eta}\right\rceil.
+\]
+These are nondecreasing integers, $k_0=0$ and $k_{n+1}=K$. Immediately before processing $b_i$, insert $k_i-k_{i-1}$ fillers. The inventory after $b_i$ is $s_i+k_i\eta$, and the ceiling rule gives
+\[
+ 0\le s_i+k_i\eta\le s_i-m_i+\eta\le T+\eta.
+\]
+If any fillers were inserted at this step, the running minimum strictly decreased, so $s_i=m_i$ and $b_i<0$. The inventory just before processing the negative $b_i$ is therefore
+\[
+ s_{i-1}+k_i\eta=-b_i+(s_i+k_i\eta)\le T+\eta,
+\]
+since $-b_i\le T$ and $0\le s_i+k_i\eta<\eta$. The intermediate inventories during filler insertion increase monotonically up to this bound. Every prefix is nonnegative, the final inventory is exactly zero, and all $K$ fillers have been used. This is a stock-size ordering of the predetermined multiset $B_T$ with height at most $T+\eta$.
+\end{proof}
+
+\section{Decoding any stock-size ordering}
+Run the classical $\rho$-approximation (in particular $\rho=3/2$) on $B_T$. Rational data can be multiplied by a common positive denominator for the integer version of the black box. The output has total sum zero and all prefixes in $[0,H]$, where $H$ is its stock size.
+
+Cyclically rotate this order so that the distinguished artificial item $-T$ is \emph{last}. Since the total sum is zero, a contiguous interval in the rotated order has sum equal to the difference of two prefix sums in the old order, even if it crosses the old endpoint. Its score is at most $H$. Nonnegativity of prefixes after the rotation is not necessary.
+
+Delete the artificial positive fillers and the final distinguished item. Restore each original clipped negative to its original value and reinsert the original zero entries. This is a permutation of $A$. Each nonempty contiguous block of retained nonzero entries corresponds to a contiguous span of the rotated order before the distinguished last item, with only positive fillers removed and some entries weakly decreased. Thus every such score is at most $H$. Zero entries do not increase the maximum. The placement of the virtual negative at the end is essential: deleting an arbitrary internal negative could increase scores.
+
+Consequently, for any guess $T\ge\operatorname{OPT}(A)$ the decoded order satisfies
+\[
+ Q(a)\le H\le \rho(T+\eta)\le \rho(1+\delta)T.
+\]
+For other guesses that are not skipped, decoding still yields a valid permutation, so their actual scores can simply be compared.
+
+\section{Unknown optimum and complexity}
+Use guesses $T_j=M(1+\delta)^j$, $j=0,\ldots,J$, stopping at the first $T_J\ge P$. There are $O(\log(n+1)/\delta)$ guesses because $P/M\le n$. For every non-skipped guess, construct the balanced multiset, apply the stock-size approximation, decode and compute the actual SSS score by the reflected recurrence. Return the best ordering.
+
+The smallest guess $T^*$ not below the true optimum satisfies $T^*\le(1+\delta)\operatorname{OPT}(A)$. The preceding two sections ensure that this guess is considered and its decoded order has score at most
+\[
+ \rho(1+\delta)^2\operatorname{OPT}(A).
+\]
+For $\rho=3/2$, take $\delta=\min(1/4,\varepsilon/6)$, which gives $\rho(1+\delta)^2\le 3/2+\varepsilon$. More generally $\delta\le\min(1/4,\varepsilon/(3\rho))$ gives the claimed $\rho+\varepsilon$ guarantee.
+
+For completeness, the number of fillers is $O(n/\delta)$, not a function of the magnitudes of the rational entries. The rational guesses have bit lengths bounded by the original bit length plus $O(J)$ times the bit length of $1+\delta$. Sums, clipping, ceiling and the quotient $E/K$ therefore have polynomial bit length. A common denominator for the finitely many entries of each augmented instance can be obtained as the product of their denominators; its bit length is at most the sum of their bit lengths. Scaling and the fixed polynomial-time integer stock-size black box preserve the approximation ratio. The number and size of these calls are polynomial in the input length and $1/\varepsilon$. If equal numerical entries cause the black box to return values rather than identities, assign the matching multiset identities arbitrarily; the numerical guarantee is unchanged. This proves Theorem 1.
+
+\section{Scope and attribution}
+The result answers the strict-below-two approximation question posed in \cite{cfs} for general rational input under the usual finite binary encoding. It does not establish an exact factor $3/2$, a PTAS, or a converse approximation reduction. We credit the classical $3/2$ stock-size algorithm in \cite{kkrw}, and do not claim a new approximation for that problem. The original stock-size paper's result is also explicitly stated for the balanced model in \cite{nrs}.
+
+\paragraph{Verification and disclosure.}
+This is an AI-assisted independent research manuscript. Two independent research agents checked the mathematical proof against the source problem and the cited approximation theorem. That is not formal verification or external peer review. The literature search was provisional; no unrestricted priority claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{cfs} R. C. Corr\^ea, P. M. S. Farias and C. P. de Souza,
+\emph{Insertion and sorting in a sequence of numbers minimizing the maximum sum of a contiguous subsequence},
+Journal of Discrete Algorithms (2014), DOI 10.1016/j.jda.2013.03.003;
+arXiv:1210.5955v2, Section 6.
+\bibitem{kkrw} H. Kellerer, V. Kotov, F. Rendl and G. J. Woeginger,
+\emph{The stock size problem}, Operations Research 46(3-Supplement-3) (1998), S1--S12,
+DOI 10.1287/opre.46.3.S1.
+\bibitem{nrs} A. Newman, H. R\"oglin and J. Seif,
+\emph{The alternating stock size problem and the gasoline puzzle},
+ACM Transactions on Algorithms 14(2) (2018), DOI 10.1145/3178539;
+arXiv:1511.09259v5, Section 1.
+\end{thebibliography}
+\end{document}
+
