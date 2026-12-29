@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.98in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Exact worst-case spectral gaps for generalized ideal slice sampling with any fixed reference density}
+\author{Blake Stone\\ \small Independent research, with AI assistance}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Rudolf and Sch\"ar established a lower spectral-gap bound $1/(k+1)$ for their level-set class $\Lambda_k$ and asked whether a fixed reference density could have worst-case gaps tending to zero as $k$ increases. We prove that this bound is sharp for every fixed nonzero Lebesgue reference density, for each integer $k\geq1$. Infinite reference mass permits exact attainment by a volume-rank transformation of the exponential-power example. For finite reference mass, a family with strictly decreasing level-set functions approximates the same bound. The proof uses a single energy observable and elementary conditional slice distributions.
+\end{abstract}
+
+\section{Statement and relation to previous work}
+Let $d\geq1$ and let $\rho_0:\mathbb R^d\to[0,\infty)$ be measurable, finite almost everywhere. Assume that the reference measure $\xi(dx)=\rho_0(x)\,dx$ is nonzero, and write $M=\xi(\mathbb R^d)\in(0,\infty]$. The measure is nonatomic and sigma-finite. In particular this includes the strictly positive reference functions in Rudolf and Sch\"ar \cite{RS}. Values on reference-null sets do not affect the result.
+
+For a positive measurable factor $\rho_1$ with $0<Z:=\int\rho_1\,d\xi<\infty$, let $\pi(dx)=Z^{-1}\rho_1(x)\xi(dx)$. The ideal generalized slice kernel $P$ first samples a uniform height $T$ on $(0,\rho_1(x))$ and then samples $X'$ from the normalized restriction of $\xi$ to $\{\rho_1>T\}$. Let
+\[
+ \ell(t)=\xi\{\rho_1>t\},\qquad t>0 .
+\]
+The class $\Lambda_k$ of \cite[Definition 3.7]{RS} consists of continuous level functions strictly decreasing on their positive support, tending to zero at infinity, with $L=\lim_{t\downarrow0}\ell(t)\in(0,\infty]$ and
+\[
+ r\longmapsto\ell^{-1}(r^k)
+ \quad\text{log-concave on }(0,L^{1/k}).
+\]
+The corresponding target class for the fixed reference is denoted by $\Pi_{\rho_0,k}$ in \cite[Definition 3.10]{RS}. The source's Theorem 3.9 gives $\operatorname{gap}_\pi(P)\geq1/(k+1)$ in this class. Section 4 asks whether, for at least some fixed $\rho_0$, the worst spectral gap tends to zero as $k$ increases.
+
+\begin{theorem}
+For every fixed reference $\rho_0$ as above and each integer $k\geq1$,
+\[
+ \inf_{\pi\in\Pi_{\rho_0,k}}\operatorname{gap}_\pi(P)=\frac1{k+1}.
+\]
+If $M=\infty$ the infimum is attained. If $M<\infty$ an explicit family in the literal strict level-set class approaches the infimum.
+\end{theorem}
+Here the kernel is the ideal kernel using the specified reference and factor. The two conditional Gibbs updates make $P$ reversible and positive semidefinite; thus an eigenvalue or a Rayleigh quotient on centered square-integrable functions bounds its absolute spectral gap from above. We use the prior lower bound and do not reprove it. Our conclusion pertains to the ideal kernel, not the computational effort to sample from a slice.
+
+Natarovskii, Rudolf and Sprungk \cite[Example 3.15]{NRS} already determined level-set membership and associated lower bounds for exponential-power targets. The gamma-beta conditional calculation is likewise elementary and belongs to the standard slice-sampling framework \cite{RR}. The contribution here is the fixed-reference transfer, including finite reference mass with the strict inverse-level condition.
+
+\section{A volume rank for the fixed reference}
+There exists a measurable map $R:\mathbb R^d\to(0,M)$ with
+\[
+ R_*\xi=\operatorname{Leb}\big|_{(0,M)}
+\]
+where the interval is $(0,\infty)$ if $M=\infty$. We include the construction, because the reference need not have any smoothness or positive lower bound.
+
+If $M<\infty$, the first coordinate under $\xi/M$ has a continuous cumulative distribution function $F$, since every coordinate hyperplane has zero reference mass. The probability integral transform gives $F(X_1)$ uniform on $(0,1)$, without requiring $F$ strictly increasing. Set $R(x)=MF(x_1)$ and modify exceptional endpoints on a null set.
+
+For $M=\infty$, take a countable measurable partition up to null sets into pieces $A_j$ of finite positive reference masses $m_j$. Such a partition follows from a sigma-finite exhaustion by bounded sets where $\rho_0$ is bounded. Write $C_0=0$, $C_j=\sum_{i=1}^jm_i$, so $C_j\to\infty$. Let $F_j$ be the continuous first-coordinate CDF under the normalized restriction to $A_j$. On that piece set
+\[
+ R(x)=C_{j-1}+m_jF_j(x_1).
+\]
+The pushforward of the restriction to $A_j$ is Lebesgue measure on $(C_{j-1},C_j)$, and the sum gives the required pushforward. Endpoint and unassigned null sets receive any valid value. In either case this map depends only on the fixed reference, not on $k$. It need not be injective.
+
+\section{Infinite reference mass: an attaining factor}
+Let $M=\infty$, put $V(x)=R(x)^{1/k}$, and take $\rho_1(x)=e^{-V(x)}$. For $0<t<1$ the level function is
+\[
+ \ell(t)=(-\log t)^k,
+\]
+and it is zero for $t\geq1$. It has the required continuity and strict decrease, and $\ell^{-1}(r^k)=e^{-r}$ is log-linear. In particular it belongs to $\Lambda_k$.
+
+The reference energy volume is $\xi\{V<v\}=v^k$ for $v>0$. Thus $V_*\xi$ has density $kv^{k-1}$ and $Z=k\Gamma(k)=\Gamma(k+1)$. Under the target $\pi$, the energy $U=V(X)$ has the gamma distribution with shape $k$ and rate $1$, so its mean and variance both equal $k$.
+
+In one slice step, write $T=e^{-U}U_0$ with $U_0$ an independent uniform variable. Then $S=-\log T=U+E$, where $E$ is exponential of rate $1$. Given $S=s$, the new energy $U'$ is sampled from the reference restricted to $V<s$, hence
+\[
+ \mathbb P(U'\leq v\mid S=s)=(v/s)^k,\qquad 0\leq v\leq s.
+\]
+Equivalently $U'=SB$ for an independent beta$(k,1)$ variable $B$. Its mean is $k/(k+1)$. Consequently
+\[
+ \mathbb E[U'-k\mid X]
+ =\frac{k}{k+1}(U+1)-k
+ =\frac{k}{k+1}(U-k).
+\]
+The nonzero centered $L^2(\pi)$ function $V-k$ is an eigenfunction of the kernel with eigenvalue $k/(k+1)$. This gives the matching upper bound on the spectral gap, proving exact equality by \cite[Theorem 3.9]{RS}.
+
+For the familiar one-dimensional Lebesgue reference, $R(x)=2|x|$ gives the exponential-power example, up to scaling. We do not claim novelty for that example or for the gamma-beta calculation.
+
+\section{Finite reference mass: a strict-class approximation}
+Let $0<M<\infty$. A hard truncation of the preceding example would create a plateau in the level function and does not supply the strict-class conclusion. Instead, for $c>0$ define
+\[
+ V_c(x)=-c\log\left(1-(R(x)/M)^{1/k}\right),
+ \qquad \rho_{1,c}(x)=e^{-V_c(x)}.
+\]
+These factors are positive and finite, and their normalizers lie in $(0,M]$. The cumulative reference energy volume and the level function are
+\[
+ L_c(s)=\xi\{V_c<s\}=M(1-e^{-s/c})^k,\quad s>0,
+ \qquad
+ \ell_c(t)=M(1-t^{1/c})^k,\quad 0<t<1.
+\]
+The latter is zero for $t\geq1$. It is continuous and strictly decreasing on its positive support and approaches $M$ only as $t\downarrow0$. Its inverse test function is
+\[
+ \ell_c^{-1}(r^k)=(1-r/M^{1/k})^c,\qquad 0<r<M^{1/k},
+\]
+whose logarithm is concave. Hence every factor belongs to the source's strict class for the same fixed reference.
+
+Let $\pi_c$ denote the normalized target, with stationary energy $U_c=V_c(X)$. Differentiating $L_c(u)$ and multiplying by $e^{-u}$ gives its density proportional to
+\[
+ e^{-u}\frac{kM}{c}(1-e^{-u/c})^{k-1}e^{-u/c}.
+\]
+After a constant rescaling this is
+\[
+ b_c(u)=e^{-u}[c(1-e^{-u/c})]^{k-1}e^{-u/c}.
+\]
+For every $u>0$ this converges as $c\to\infty$ to $e^{-u}u^{k-1}$ and is bounded above by that function, because $k\geq1$ and $1-e^{-s}\leq s$. Dominated convergence also applies after multiplication by any fixed power of $u$. Normalizing, the energy densities converge to gamma$(k,1)$ densities, with all moments converging. In particular
+\[
+ \mathbb E U_c\to k,\qquad \operatorname{Var}(U_c)\to k.
+\]
+For sufficiently large $c$ the normalized densities are dominated by a constant times $e^{-u}u^{k-1}$.
+
+Again $S=U_c+E$ with $E$ an independent exponential variable. Given $S=s$, the conditional distribution of the next energy is
+\[
+ \mathbb P(U'_c\leq v\mid S=s)
+ =\left(\frac{1-e^{-v/c}}{1-e^{-s/c}}\right)^k,\quad 0\leq v\leq s .
+\]
+It tends pointwise to $(v/s)^k$. Thus by bounded convergence the conditional mean
+\[
+ m_c(s)=\int_0^s\left[1-\frac{L_c(v)}{L_c(s)}\right]\,dv
+\]
+converges to $ks/(k+1)$ for every $s>0$, and $0\leq m_c(s)\leq s$.
+
+For clarity, convergence of the stationary one-step covariance requires combining this conditional limit with the changing energy law. The joint density of $(U_c,E)$ is dominated for large $c$ by a constant times $e^{-u}u^{k-1}e^{-e}$, and converges pointwise to the corresponding independent gamma-exponential density. The function $u\,m_c(u+e)$ is at most $u(u+e)$, integrable against this envelope. By dominated convergence,
+\[
+ \mathbb E[U_c U'_c]
+ =\mathbb E[U_c m_c(U_c+E)]
+ \ \longrightarrow\
+ \frac{k}{k+1}\mathbb E[U(U+E)],
+\]
+where $U$ is gamma$(k,1)$ independent of $E$. By stationarity and the preceding moment limits,
+\[
+ \operatorname{Cov}(U_c,U'_c)
+ \longrightarrow \frac{k}{k+1}(k^2+2k)-k^2
+ =\frac{k^2}{k+1}.
+\]
+The centered energy $f_c=V_c-\mathbb E U_c$ has positive finite variance. Its Rayleigh quotient is
+\[
+ \frac{\langle f_c,Pf_c\rangle_{\pi_c}}{\|f_c\|^2_{\pi_c}}
+ =\frac{\operatorname{Cov}(U_c,U'_c)}{\operatorname{Var}(U_c)}
+ \longrightarrow\frac{k}{k+1}.
+\]
+Therefore $\limsup_c\operatorname{gap}_{\pi_c}(P)\leq1/(k+1)$. The prior lower bound applies to every $\pi_c$, giving the reverse inequality and completing the theorem.
+
+\section{Consequence and scope}
+For each fixed admissible Lebesgue reference, the exact worst-case gap is $1/(k+1)$, for every integer $k\geq1$. The same reference works for the entire sequence as $k\to\infty$. This answers the source's qualitative question with its optimal universal lower bound, without changing the dimension or the reference. Infinite mass yields an attaining factor; the finite-mass proof only asserts approximation, not attainment or optimizer uniqueness. No atomic reference, hybrid kernel, practical runtime, or firstness claim for the existing lower bound is implied.
+
+\paragraph{Disclosure.} This proof was developed with AI assistance and independently adversarially reviewed; the internal mathematical checks are not formal verification or peer review. The prior level-set lower theorem and exponential-power example are credited explicitly.
+
+\begin{thebibliography}{9}
+\bibitem{RS} D. Rudolf and P. Sch\"ar, Dimension-independent spectral gap of polar slice sampling, \emph{Statistics and Computing} 34 (2024). \href{https://doi.org/10.1007/s11222-023-10335-y}{DOI}; \href{https://arxiv.org/abs/2305.03685}{arXiv:2305.03685v2}.
+\bibitem{NRS} V. Natarovskii, D. Rudolf and B. Sprungk, Quantitative spectral gap estimate and Wasserstein contraction of simple slice sampling, \emph{Annals of Applied Probability} 31 (2021). \href{https://arxiv.org/abs/1903.03824}{arXiv:1903.03824}, especially Example 3.15.
+\bibitem{RR} G. O. Roberts and J. S. Rosenthal, The polar slice sampler, \emph{Stochastic Models} 18 (2002), 257--280.
+\end{thebibliography}
+\end{document}
