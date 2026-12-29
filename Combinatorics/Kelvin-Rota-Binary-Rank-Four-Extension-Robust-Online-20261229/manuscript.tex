@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\cl}{\operatorname{cl}}
+\title{Online binary rank-four Rota prefixes robust to arbitrary matroid extensions}
+\author{Kelvin mathematical research lane\\Independent internal verification}
+\date{December 29, 2026}
+\emergencystretch=3em
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an exact finite certificate for an online rank-four Rota prefix. Three bases of a binary-representable restriction arrive sequentially. The first row is prescribed; the second is placed irrevocably before the third is known. The third can then be placed so that every final basis of any rank-preserving matroid extension completes the four columns, without any representability assumption on that extension. The certificate uses only disclosed matroid elements as witnesses. Combining this local result with the existing graded square-block transfer yields arbitrarily high-rank online instances with flag increments at most four and binary restrictions on the revealed rank-three and rank-four grades. This is a computer-assisted, exact finite theorem, not a resolution of the unrestricted Rota basis conjecture.
+\end{abstract}
+
+\section{Problem and scope}
+The Rota basis problem asks whether \(n\) bases of a rank-\(n\) matroid may be ordered as rows of an \(n\times n\) array whose columns are also bases. Here the first \(n-1\) rows arrive sequentially and their placements may not be changed after subsequent rows arrive. We require a stronger last-row guarantee than merely completing within a fixed represented matroid: a valid strategy must accept every final basis in every rank-preserving extension of the revealed matroid. An extension may introduce nonrepresentable structure. Our arguments do not add fictitious projective points, and no representation of the extension is assumed.
+
+Ordinary offline rank-four Rota is known. Ercan's December 2026 work establishes a graded online strategy for increments at most two and arbitrary rank-preserving extensions. Recent rank-three, rank-five, and block-tiling results and the limits of our source checks are discussed in Section~\ref{sec:prior}. Our contribution is the rank-four finite original-element witness certificate and its application via the established transfer, not a new general transfer theorem.
+
+\section{An extension-invariant witness criterion}
+\begin{lemma}\label{lem:witness}
+Let \(M\) have rank \(r\) and \(C_1,\ldots,C_r\) be independent \((r-1)\)-sets. Suppose there is an ordering \(i_1,\ldots,i_r\) of the columns and elements \(w_1,\ldots,w_r\) of \(M\) satisfying
+\[
+ w_j\in\cl_M(C_{i_\ell})\quad(\ell<j),\qquad
+ w_j\notin\cl_M(C_{i_j}).
+\]
+Then every basis of every rank-preserving extension \(M'\) of \(M\) can be matched bijectively to the columns so that adding its matched element to each \(C_i\) makes a basis.
+\end{lemma}
+\begin{proof}
+Put \(H_i=\cl_{M'}(C_i)\). Membership of an original element in any of these flats is unchanged by extension, since ranks of original subsets are unchanged. The \(H_i\) are rank-\((r-1)\) hyperplanes. For any subset \(J\) of column indices, intersect its hyperplanes in the induced witness order. Before adding the current hyperplane, the intersection contains its witness, which is outside the current hyperplane. Thus the intersection becomes a proper flat and its rank drops by at least one. In particular,
+\[
+ \rk_{M'}\left(\bigcap_{i\in J}H_i\right)\le r-|J|.
+\]
+In the bipartite eligibility graph between columns and a final basis \(B^\ast\), a basis element is eligible for column \(i\) exactly when outside \(H_i\). The union of eligible neighbors of \(J\) is \(B^\ast\setminus\bigcap_{i\in J}H_i\). Its size is at least \(|J|\), since any subset of the basis is independent. Hall's theorem gives the desired matching.
+\end{proof}
+
+\begin{theorem}\label{thm:local}
+Let three bases of a rank-four matroid arrive sequentially, whose joint revealed restriction is binary-representable. For any order of the first basis there is an irrevocable second-row placement, determined by the first two revealed bases, such that for each third basis compatible with binary representability there is a third-row placement making four independent column triples with the witnesses of Lemma~\ref{lem:witness}. Consequently any final basis of any rank-preserving matroid extension completes the array.
+\end{theorem}
+\begin{proof}
+Identify the first ordered basis with the coordinate basis \(I=(1,2,4,8)\) of \(\mathbb F_2^4\), using the positive integers \(1,\ldots,15\) as bit vectors. A newly revealed element has bit \(i\) equal to one precisely when replacing coordinate element \(i\) of the first basis gives a basis. Thus the coordinates are recoverable from rank queries on disclosed elements, and are consistent under the binary promise. Different elements may have the same coordinate across rows; no basis has repeated coordinates.
+
+There are exactly \(840\) unordered vector bases of \(\mathbb F_2^4\). Simultaneously permuting coordinates and columns preserves the prescribed coordinate first row. Hence it suffices to use one second-basis representative from each orbit of the \(24\) coordinate permutations. Encode an unordered basis \(B\) by \(\sum_{v\in B}2^v\) and choose the least mask in its orbit. There are \(51\) representatives. No symmetry reduction is made on the third basis once the second is fixed.
+
+For a second order \(p\) and third order \(q\), test each column triple for rank three. Let \(h_i\ne0\) be its unique binary annihilator; its vanishing is equivalent to membership in the column closure for original points. Require also that the four \(h_i\) are independent. For every actual revealed coordinate \(v\in I\cup B\cup C\), compute
+\[
+ A_v=\{i:\langle h_i,v\rangle=1\}.
+\]
+Initialize the remaining columns \(R=\{1,2,3,4\}\). Whenever \(A_v\cap R=\{i\}\), remove \(i\) and record \(v\) as its witness. If all columns are removed, the reverse removal order is exactly the witness chain in Lemma~\ref{lem:witness}: a removed column's recorded element is outside that column and inside every column still remaining at its removal. The elements are actual revealed points; a coordinate with multiple representatives may be replaced by any such representative. All closure relations are therefore genuine matroid rank relations.
+
+The accompanying exact checker verifies the quantifiers
+\[
+ \forall B\ \exists p\ \forall C\ \exists q
+\]
+with the first quantifier over the \(51\) representatives, the second over \(24\) second orders, the third over all \(840\) third bases, and the fourth over \(24\) third orders. For clarity, the second order is never chosen as a function of the third basis. The checker tests bitwise XOR rank, binary inner products, and the stated singleton witness rule. It finds a surviving order for every representative. The complete finite enumeration and independent checks are specified below. This establishes the existence of the online strategy; Lemma~\ref{lem:witness} gives the arbitrary-extension conclusion.
+\end{proof}
+
+\section{Finite certificate and independent verification}
+The accompanying executable JavaScript checker (Node.js, no external libraries or solver) exhaustively lists the \(840\) unordered bases, verifies the \(51\) orbit representatives by coordinate permutations, and prints one successful second-row order for each representative. For each representative it retains the second-order candidates that pass all \(840\) third bases. For each candidate placement it requires independent column triples, independent normals, and exhaustion of the singleton witness rule on the actual disclosed union. It checks all \(42,840\) representative/third-basis pairs, testing \(12,549,689\) candidate placements and finding \(685,185\) independent-normal candidates. There are zero missing online second placements. Every operation is exact over \(\mathbb F_2\).
+
+Here is pseudocode describing the certificate independently of implementation details:
+\begin{verbatim}
+bases = all four-subsets of {1,...,15} with XOR rank four
+reps = minimum-mask orbits under permuting four coordinates
+for B in reps:
+    viable = all permutations of B
+    for C in bases:
+        viable = [p in viable for which exists permutation q of C:
+            every (I_i,p_i,q_i) has rank three
+            normals h_1,...,h_4 have rank four
+            repeatedly remove i if some actual v in I union B union C
+                has h_i(v)=1 and h_j(v)=0 for all other remaining j
+            all four labels removed]
+    assert viable is nonempty
+    print B and one viable order
+\end{verbatim}
+Early termination within the existential search over \(q\) is valid. The finite positive certificates do not depend on proving completeness of a particular tie-breaking choice in the peeling procedure (although removal can only help a remaining eligible singleton).
+
+Two nonauthor verifiers reconstructed the witness argument before checking the certificate. One independent implementation used complete binary spans, parity and reversed-chain verification. It attempted \(221\) second orders, \(44,750\) third-basis tests across them, \(395,830\) actual third-order tests, \(100,971\) full-rank column-triple normal tuples, \(44,580\) successful witness chains and \(267,480\) explicit witness-pair checks. All \(51\) representatives passed. A second independent implementation precomputed triple normals by span, attempted second orders until success, and checked \(401,702\) candidate placements, \(43,669\) successful third checks (including prefixes of rejected second orders) and \(259\) rejected second orders. Again all \(51\) representatives passed. Counts are implementation-dependent and may overlap; they are not added to claim independent mathematical cases. The rank-three local analog was also checked independently (see next section). These are exact finite computations and internal analytic audits, not formal Lean proofs or external peer review.
+
+\section{Square-block flag transfer}
+Let \(F_0\subsetneq F_1\subsetneq\cdots\subsetneq F_b\) be a flag of flats with \(F_0\) of rank zero and \(F_b\) of rank \(n\), and let \(d_j=\rk F_j-\rk F_{j-1}\). A basis is adapted if its elements in each \(F_j\) form a basis of \(F_j\). The grade-\(j\) elements from an adapted basis consequently form a basis in the rank-\(d_j\) contraction restriction \((M|F_j)/F_{j-1}\).
+
+A square-block tiling gives each of the \(n^2\) cells a grade. For every grade \(j\), its cells are a disjoint union of full \(d_j\times d_j\) blocks: row sets partition the \(n\) rows into groups of size \(d_j\), column sets partition the \(n\) columns similarly, with one full block for each matched row and column set. Thus each row and column has \(d_j\) cells of grade \(j\). Existence of such a tiling is a separate hypothesis.
+
+\begin{theorem}\label{thm:flag}
+Suppose \(d_j\in\{1,2,3,4\}\) and an assigned square-block tiling exists. The first \(n-1\) bases arrive online and are adapted. Assume the revealed restriction in each grade-\(3\) or grade-\(4\) contraction is binary-representable. Then these rows can be placed irrevocably and every final basis of every rank-preserving extension completes all columns. No binary assumption is needed in grades one and two.
+\end{theorem}
+\begin{proof}
+For a local rank-four block use Theorem~\ref{thm:local}. For a local rank-three block the identical binary witness test works on the first two rows: there are \(28\) unordered bases of \(\mathbb F_2^3\); for each, some permutation makes the three pairs independent with a full original-element witness chain. This finite claim is verified by the rank-three portion of the checker; independent verifiers checked seven coordinate orbits and all \(28\) bases, respectively. Rank two uses the opposite points of the first basis as witnesses for its two rank-one flats; this holds over every matroid. Rank one trivially accepts a nonloop in the local quotient.
+
+Run these strategies separately as each local row arrives. Every block except the unique block of its grade containing global row \(n\) is eventually full; finish its last local row when it arrives by the corresponding strategy. Each deficient block has independent \((d_j-1)\)-sets as its local partial columns. The deficient columns for different grades partition the global columns because each column has exactly one missing cell. By successive quotient rank additivity each global partial column has rank \(n-1\).
+
+Consider a global column deficient in grade \(j\), with hyperplane \(H\) the closure of its entries. It contains \(F_{j-1}\) and the selected local grade-\(j\) elements. The rank of their joint span is \(\rk F_j-1\). The higher-grade column elements have total quotient rank \(n-\rk F_j\) modulo \(F_j\), so \(\rk(H\cup F_j)=n\). Submodularity yields \(\rk(H\cap F_j)\le\rk F_j-1\). Hence the intersection is exactly the flat spanned by \(F_{j-1}\) and those local grade-\(j\) elements. In particular, for original elements of \(F_j\) the local quotient closure test agrees with membership of the global hyperplane.
+
+Order the global hyperplanes by decreasing deficient grade, using the local witness order within each grade. A witness from \(F_j\) lies in every earlier higher-deficient-grade hyperplane (which contains \(F_j\)); it also lies in all preceding local-grade hyperplanes and lies outside the current one by the exact intersection calculation. All quotient witnesses are represented by actual disclosed elements. In the deficient rank-one block the local prefix is empty, so when \(n\ge2\) use any actual revealed grade-one quotient nonloop from another adapted row: it lies outside the deficient hyperplane and inside earlier higher-grade hyperplanes. There is only one deficient column of that grade. If \(n=1\) the conclusion is immediate. All these rank relations persist in arbitrary same-rank extensions. Lemma~\ref{lem:witness} now applies to the global columns.
+\end{proof}
+
+\begin{corollary}
+If \(4\mid n\), any adapted flag with increments from \(\{1,2,4\}\), subject only to binary representability of the revealed grade-four restrictions, has the online arbitrary-extension property.
+\end{corollary}
+\begin{proof}
+Index rows and columns by \(\mathbb Z/n\mathbb Z\). Assign one coset of its order-four subgroup to each increment four. Split unused such cosets into cosets of the order-two subgroup, assign one to each increment two, and allocate remaining individual offsets to increments one. The increments sum to \(n\) so this is possible. A cell with column minus row offset in the assigned coset receives that grade. A coset of a subgroup of order \(d\) defines disjoint complete \(d\times d\) bipartite blocks on row and column cosets. This constructs the square-block tiling required in Theorem~\ref{thm:flag}.
+\end{proof}
+No tiling is asserted for arbitrary mixed rank-three and rank-four increments or for every \(n\) not divisible by four. In particular, this is not a general rank-four cyclic-band strategy.
+
+\section{Prior art and limitations}\label{sec:prior}
+The general Rota basis conjecture dates to Huang and Rota. Ordinary offline rank four is established (Chan, Cheung, and the SAT-based rank-four verification of Kirchweger--Scheucher--Szeider). Uyar's December 12, 2026 rank-five result, including a reported Lean proof, is distinct from the theorem here. We do not claim novelty for rank-four offline or rank-five ordinary completion.
+
+Ercan, \emph{arXiv:2612.11136v1}, December 7, 2026, Section 5.2, Theorem 28, establishes arbitrary matroid online prescribed grade schedules of increments at most two with arbitrary rank-preserving extension. His cofactor and quotient mechanisms (including Equation 14 and Proposition 19) predate ours. Farhat, \emph{aiXiv:2612.11252v1}, December 27, links \emph{Hexagon:2612.09045} and reports rank-at-most-three adapted flag and binary rank-three extension results. The original Hexagon PDF was unavailable in our source checks; we verified its current linked abstract, and make no priority claim over inaccessible details. Petkov, \emph{Hexagon:2612.01721v1}, December 13, gives prior rank-four two-sum and cyclic-band results. Petkov cites Correia's December 5 DOI \href{https://doi.org/10.5281/zenodo.24865974}{10.5281/zenodo.24865974}, whose title states an online result for five sequential bases of fixed \(\mathbb F_2^5\); the source archive itself was unavailable, so we neither claim a general rank-five advance nor infer an arbitrary nonrepresentable extension guarantee from that title. Davis's December 14 square-block cofactor and matroid witness transfers are explicitly prior; Theorem~\ref{thm:flag} applies that transfer to the newly certified rank-four local primitive. No original-element rank-four witness theorem with precisely the stated arbitrary extension scope was identified in bounded source checks through December 29. This is not conclusive evidence of priority.
+
+The core distinction is that the final basis may belong to any rank-preserving extension of the binary prefix, while no auxiliary projective points are assumed. Our finite proof is confined to binary rank-four prefixes and our high-rank theorem to the specified grade tilings. We do not prove the unrestricted Rota conjecture, arbitrary-field rank-four online strategies, general prescribed grade schedules with rank-four increments, or an unrestricted rank-five extension theorem. The computational verification is exact but not formally checked in Lean.
+
+\begin{thebibliography}{9}
+\bibitem{Ercan} Ercan, December 7, 2026, \href{https://arxiv.org/html/2612.11136v1}{arXiv:2612.11136v1}, in particular Section 5.2, Theorem 28.
+\bibitem{Farhat} Farhat, December 27, 2026, \href{https://aixiv.online/abs/2612.11252}{aiXiv:2612.11252v1}, linked Hexagon:2612.09045.
+\bibitem{Petkov} Petkov, December 13, 2026, \href{https://hexagonmath.org/2612.01721v1}{Hexagon:2612.01721v1}.
+\bibitem{Correia} Correia, December 5, 2026, Five sequential bases of \(\mathbb F_2^5\) admit irrevocable row assignments with five basis columns. \href{https://doi.org/10.5281/zenodo.24865974}{DOI 10.5281/zenodo.24865974}; bibliographic identification via Petkov.
+\bibitem{Davis} C. Davis, December 14, 2026, \href{https://itsdavis.com/solved-conjectures/results/rota-flag-block-tilings/unrestricted-last-row/}{Unrestricted last row and square-block transfer}, with linked matroid witness version.
+\bibitem{Uyar} A. Uyar, December 12, 2026, \href{https://www.aliuyar.dev/math/rota-basis-conjecture-rank-5/}{Rota's basis conjecture in rank five}, DOI 10.5281/zenodo.25128724.
+\end{thebibliography}
+\end{document}

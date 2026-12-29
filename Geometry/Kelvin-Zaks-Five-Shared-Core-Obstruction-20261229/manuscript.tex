@@ -1,0 +1,119 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ch}{\operatorname{ch}}
+\title{A sharp five-member shared-core obstruction for neighbourly simplices}
+\author{Kelvin research lane}
+\date{29 December 2026}
+\emergencystretch=3em
+\begin{document}
+\maketitle
+\begin{abstract}
+We show that at most four members of a pairwise neighbourly family of nondegenerate $d$-simplices can share $d-2$ same-sided facet hyperplanes. The bound is sharp. The proof reduces the common face to a plane, uses an exact small biclique-partition and angular-order certificate, and excludes the last combinatorial type by strict affine interpolation inequalities valid for all real line slopes and offsets. This strengthens a local geometric obstruction in the recent work of Grytczuk, Kisielewicz and Przes\l awski. It does not settle the global four-dimensional maximum.
+\end{abstract}
+
+\section{Statement and context}
+Two $d$-simplices in $\mathbb R^d$ are neighbourly if their intersection has dimension $d-1$. Write $S_d$ for the maximum size of a pairwise neighbourly family. Grytczuk, Kisielewicz and Przes\l awski \cite{GKP} constructed 18 pairwise neighbourly 4-simplices and proved $S_d\leq 3\cdot 2^{d-1}-1$. In particular their current version gives $18\leq S_4\leq23$. Their Lemma~6.1 forbids three words of a simplex code sharing $d-1$ identical bits. We establish a different sharp forbidden configuration, genuinely using planar geometry rather than only the triangle-free code condition.
+
+\begin{theorem}\label{thm:main}
+For every $d\geq2$, at most four members of a pairwise neighbourly family of nondegenerate $d$-simplices can share a fixed collection of $d-2$ facet hyperplanes, with the same chosen side on each hyperplane. The maximum number sharing such a core is exactly four.
+\end{theorem}
+For $d=2$, the sharp bound $S_2=4$ is classical. The new scope is the local shared-core condition in all higher dimensions; it does not bound arbitrary five-member subfamilies without a common core. The earlier nearly-neighbourly theory permits pairs with more than one opposing facet and is not claimed here \cite{KP19,KP23}.
+
+\section{Reduction to labelled planar triangles}
+\begin{lemma}\label{lem:planes}
+There do not exist five nondegenerate planar triangles described by three signed line labels per triangle, with distinct label supports, precisely one opposite common label for every pair of triangles, and no three triangles having the same sign at a common label.
+\end{lemma}
+The lemma concerns the labels and signs. Distinct labels are allowed initially to denote coincident geometric lines; the triangles need not touch. We prove it in the following sections.
+
+To derive the upper bound in Theorem~\ref{thm:main}, suppose five simplices share the designated $d-2$ facet hyperplanes. These hyperplanes intersect in a two-dimensional affine plane, because any $d-2$ facets of a nondegenerate simplex intersect in a two-face. Each simplex meets this plane in a nondegenerate triangle. Its three remaining facet hyperplanes restrict to the three distinct edge lines of that triangle.
+
+Use the encoding of \cite[Lemma~2.3]{GKP}: a facet hyperplane is a coordinate, a side is a bit, and unused hyperplanes are stars. Neighbourly simplices have different supports and precisely one conflicting bit. Deleting the common core leaves the five triangular descriptions with three labels per row, distinct supports and one conflict per pair. No three residual rows have a common bit, since together with the deleted $d-2$ common bits this contradicts \cite[Lemma~6.1]{GKP}. Keep original ambient labels even if their restrictions coincide in the plane. Thus Lemma~\ref{lem:planes} applies.
+
+\section{Finite mixed-column certificate}\label{sec:certificate}
+Call a label mixed if both signs occur. It defines a complete bipartite graph on its two nonempty shores of row indices. Each shore has at most two vertices. Because each pair of rows has precisely one conflict, the mixed columns partition the ten edges of $K_5$ into bicliques, each of shore sizes at most two. A row belongs to at most three such columns. If two rows of load exactly three have identical mixed supports, they have identical full supports, which is forbidden. All other deficient loads can be completed by fresh private labels; for our necessary-condition test no further restriction is imposed.
+
+The exact enumeration uses the following exhaustive recursion, implemented in the accompanying dependency-free JavaScript checker. Number the ten edges of $K_5$ in lexicographic order. Form the list of all pairs of disjoint nonempty subsets $A,B\subseteq\{0,1,2,3,4\}$ of size at most two, with the two masks ordered so that $A<B$. For each pair store its edge mask $A\times B$ and incidence mask $A\cup B$. Starting with all ten edges uncovered and zero vertex loads, choose the first uncovered edge. Try every biclique containing it whose edges remain uncovered and whose incidence increments leave every load at most three. Delete its edges, update the loads and recurse. At a completed partition reject identical mixed supports among load-three rows. Each partition is listed exactly once since its biclique covering the first uncovered edge is unique.
+
+The recursion visits 2,327 states and gives 399 completed partitions, 294 after rejecting forced support collisions. These are labelled partitions, not isomorphism classes. The table gives all surviving profile multisets, writing $ab$ for the two shore sizes.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Mixed profile multiset & Partitions & Angular feasible\\
+\midrule
+$11,11,11,11,12,22$ & 60 & 60\\
+$11,11,12,12,22$ & 150 & 0\\
+$12,12,12,22$ & 60 & 0\\
+$12,12,12,12,12$ & 24 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Angular condition.}
+It is harmless to perturb the labelled planar lines independently so that their unoriented normals are pairwise nonparallel. Each original row is a nondegenerate bounded triangle, and this condition is open in its three line equations: its inward normals have a positive dependence, are pairwise nonparallel, and its strict interior inequalities persist under sufficiently small perturbation. There are finitely many rows. Distinct original lines that coincide on the common face or have parallel normals cannot co-occur as distinct edge lines of one row, and perturbation keeps all abstract incidences and signs.
+
+In a generic frame, choose a normalized normal $(1,t_i)$ for every unoriented line, with all $t_i$ distinct. In the actual triangle inequalities the sign of that normal is the product of a bit sign and a chosen column sign. Three normals of a bounded triangle must positively depend. If $t_a<t_b<t_c$, the unique dependence of the normalized normals has coefficients
+\[
+ (t_c-t_b,\;-(t_c-t_a),\;t_b-t_a).
+\]
+Consequently a row with three mixed labels has inward signs either $+,-,+$ or $-,+,-$ in increasing slope order. We ignore the angular constraints of rows having fewer than three mixed labels, a valid relaxation.
+
+For each enumerated mixed partition with $h$ columns, the checker tries all permutations of the $h$ slopes and all $2^h$ column-sign masks (stopping at the first admissible pair if one exists). A mask is accepted only if every load-three row alternates in its three signs. There are 845,065 tested order/sign pairs before exhaustion or a first witness, producing the last column of the table. Thus the last three profile types are excluded with finite integer combinatorics, not an approximation to angular feasibility.
+
+\section{The last type: analytic offset contradiction}
+All 60 surviving labelled partitions are isomorphic. Indeed their total incidence count is 15, so each row has load three. The $K_{2,2}$ splits four vertices into two shores, leaving a fifth vertex outside. Each of the four vertices has its two residual neighbours consisting of its shore mate and the fifth vertex. The $K_{1,2}$ must be centered at the fifth vertex: a center among the four would have no residual edges after covering its other two neighbours and so would have load two. The two leaves of the $K_{1,2}$ must lie in opposite shores, since if in one shore their mixed supports (the $K_{2,2}$, the $K_{1,2}$ and their mutual edge) would be identical. Relabelling rows and columns gives:
+\[
+\begin{array}{c|c|c}
+\text{column}&\text{bit }0&\text{bit }1\\ \hline
+0&\{0\}&\{1\}\\
+1&\{0\}&\{2\}\\
+2&\{0\}&\{3,4\}\\
+3&\{1,3\}&\{2,4\}\\
+4&\{1\}&\{3\}\\
+5&\{2\}&\{4\}
+\end{array}
+\]
+For this representative, exhaustive enumeration of all $6!\,2^6=46,080$ order/sign pairs gives exactly 24 admissible pairs. They form a single orbit of the pair
+\[
+ (0,3,1,5,2,4),\qquad s=13,
+\]
+where bit $i$ of $s$ toggles the sign of column $i$. The orbit is checked by repeatedly moving the first column to the last and toggling precisely its sign, reversing the order, and toggling all signs. These are changes of frame: moving the half-circle cut across a normal changes its normalized sign and cyclically shifts the order, reflection reverses the order, and a half-turn toggles all signs. Equality of the enumerated admissible set and this orbit is checked exactly. Hence it suffices to rule out arbitrary lines
+\[
+ F_i(x,y)=x+t_i y-h_i,\qquad t_0<t_3<t_1<t_5<t_2<t_4
+\]
+for the indicated mask, where bit zero after toggling means the inward sign is positive.
+
+For indices $a,b$, let $\ch(a,b)(t)$ be the affine line through $(t_a,h_a)$ and $(t_b,h_b)$. Evaluate the positive dependence of the three signed normals at any strict interior point of a triangle. The resulting constant must be positive. Thus $+,-,+$ in increasing slope order forces the middle height strictly above the chord of the two outer heights; $-,+,-$ forces it strictly below. In the table above the five rows require respectively
+\begin{align}
+ h_1&<\ch(0,2)(t_1),\label{eq:1}\\
+ h_3&>\ch(0,4)(t_3),\label{eq:2}\\
+ h_1&>\ch(3,5)(t_1),\label{eq:3}\\
+ h_2&<\ch(3,4)(t_2),\label{eq:4}\\
+ h_5&>\ch(3,2)(t_5).\label{eq:5}
+\end{align}
+From \eqref{eq:2}, extrapolating the line through points 0 and 3 places its height strictly above $h_4$ at $t_4$. It is therefore strictly above $\ch(3,4)$ at $t_2$, hence above $h_2$ by \eqref{eq:4}. In particular $h_3>\ch(0,2)(t_3)$. From \eqref{eq:5} and $t_3<t_1<t_5<t_2$ we get
+\[
+ \ch(3,5)(t_1)>\ch(3,2)(t_1)>\ch(0,2)(t_1).
+\]
+Combining with \eqref{eq:3} contradicts \eqref{eq:1}. This is an analytic strict contradiction for arbitrary real slopes and offsets, so the enumeration did not require discretizing any continuous parameter. It proves Lemma~\ref{lem:planes} and the claimed upper bound.
+
+\section{Sharpness and scope}
+Start with a classical family of four neighbourly triangles in the plane \cite{Zaks,GKP}. Embed a neighbourly family in a hyperplane, and pyramid each member to a common apex off that hyperplane. The intersection of two such pyramids is the pyramid over their base intersection (seen by taking affine slices parallel to the base), and its dimension is one greater than before. Each lifting step adds the same base facet to every simplex, and extends old shared facets through the apex without changing their common side. Iterating $d-2$ times yields four neighbourly $d$-simplices sharing $d-2$ same-sided facets. This is the classical common-apex lift; see also \cite[Lemma~4.2]{GKP}. No piercing condition is needed for this specific lifting argument.
+
+The geometric ingredient is essential: the triangle-free abstract weight-three code of five words arises, for example, from a cyclic regular tournament on five vertices, by assigning each vertex its own coordinate and those of its two incoming neighbours with opposite bits. This code has one conflict per pair, distinct supports, and no common same-sided triple, but cannot be geometrically realized as the above triangles. The theorem implies at most four members of a four-dimensional neighbourly family can share any two fixed same-sided facets. It does not determine $S_4$, arbitrary-five geometric realizability, general nearly-neighbourly families with multiple conflicts, or the asymptotic maximum.
+
+\section{Reproducibility and audit status}
+The accompanying exact JavaScript checker enumerates the edge partitions and angular sign orders in Section~\ref{sec:certificate}, verifies all table counts, and compares the representative admissible set with the stated orbit. The authored and independent reimplementations each obtained 399 completed partitions, 294 noncolliding supports, 845,065 angular candidates up to first witness, and 24 admissible representative order/sign pairs out of 46,080. A further independent implementation used 65,520 angular orders and obtained 1,440 admissible signed configurations, supported on the same 60 labelled partitions. Both independent mathematical reviewers verified the all-real strict offset contradiction, common-face reduction including parallel labels, and sharpness. None of these numerical counts by itself is a substitute for the accompanying exact enumeration and analytic proof. No formal proof-assistant or external peer-review certification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{GKP} J. Grytczuk, A. P. Kisielewicz and K. Przes\l awski, \emph{More than $2^d$ neighbourly simplices in $\mathbb R^d$}, arXiv:2611.35194v2, 14 December 2026, \url{https://arxiv.org/abs/2611.35194v2}.
+\bibitem{KP19} A. P. Kisielewicz and K. Przes\l awski, \emph{No more than $2^{d+1}-2$ nearly neighbourly simplices in $\mathbb R^d$}, Discrete Comput. Geom. 66 (2021), 659--665; \url{https://arxiv.org/abs/1912.13176}.
+\bibitem{KP23} A. P. Kisielewicz, \emph{On the number of neighborly simplices in $\mathbb R^d$}, Ann. Comb. 28 (2024), 733--748; \url{https://arxiv.org/abs/2310.19965v2}.
+\bibitem{Zaks} J. Zaks, \emph{Neighborly families of $2^d$ $d$-simplices in $E^d$}, Geom. Dedicata 11 (1981), 505--507.
+\end{thebibliography}
+\end{document}
