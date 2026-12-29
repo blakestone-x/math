@@ -1,0 +1,176 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,listings}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\DeclareMathOperator{\degT}{deg}
+\title{Constructive degree-constrained spanning trees in distance-hereditary graphs}
+\author{Kelvin mathematical research lane}
+\date{29 December 2026}
+\emergencystretch=2em
+\begin{document}
+\maketitle
+\begin{abstract}
+We combine the known factorization of the spanning-tree degree enumerator of a distance-hereditary graph with classical matching techniques. This yields a polynomial-time constructive algorithm for simultaneously prescribing ordinary degree intervals and parity intervals, and for minimizing separable convex rational costs on those lists. The method explicitly produces a spanning tree rather than merely a feasible degree vector. A direct application of the classical general-factor theorem also permits arbitrary allowed lists with consecutive gaps at most two for feasibility. We give complete reductions and exact computational checks. This is a constructive synthesis of existing structural and matching theory, not a new general-factor algorithm.
+\end{abstract}
+
+\section{The problem and scope}
+A distance-hereditary graph is one in which distances in every connected induced subgraph agree with distances in the original graph. Bandelt and Mulder's characterization \cite{BM} generates connected distance-hereditary graphs with at least two vertices from a single edge by pendant, true-twin, and false-twin additions.
+
+\begin{theorem}\label{thm}
+Let $G$ be a connected simple distance-hereditary graph of order $n\ge2$. For every vertex $v$, let the allowed spanning-tree degrees be either
+\[
+D_v=\{\ell_v,\ell_v+1,\ldots,u_v\}
+\quad\text{or}\quad
+D_v=\{\ell_v,\ell_v+2,\ldots,u_v\},
+\]
+where $1\le\ell_v\le u_v\le n-1$ and the second kind has endpoints of the same parity. There is a polynomial-time algorithm deciding feasibility and constructing a spanning tree $T$ satisfying $\deg_T(v)\in D_v$ for all $v$.
+
+Moreover, given rational-valued costs $c_v$ on $D_v$ whose successive differences along the allowed list are nondecreasing, a minimum of
+\[
+                    \sum_{v\in V(G)}c_v(\deg_T(v))
+\]
+over feasible spanning trees is computable in polynomial time.
+\end{theorem}
+
+The theorem includes exact prescribed degrees, prescribed odd-degree vertices, subcubic spanning trees with prescribed odd-degree set, degree bounds, and Hamilton paths with prescribed endpoints. It does not optimize arbitrary costs on the tree's edges. The restriction to distance-hereditary graphs is essential to the argument. The class-based decision problem is different from recent dense-graph existence theorems for prescribed odd-degree sets \cite{WW}.
+
+\section{Factor choices and construction of an actual tree}
+For a connected graph $G$ define
+\[
+P_G(\boldsymbol{x})=\sum_{T\text{ spanning tree of }G}
+                 \prod_{v\in V(G)}x_v^{\deg_T(v)-1}.
+\]
+Cherkashin, Petrov and Prozorov \cite[Lemmas 1--3]{CPP} derive the following factorization identities. Starting from $P_{K_2}=1$, adding a pendant vertex $u$ adjacent to $v$ multiplies the polynomial by $x_v$. Adding a twin $u$ of $v$ with common external neighborhood $R$ and $\epsilon=1$ for true twins, $\epsilon=0$ for false twins, gives
+\[
+P_{\rm new}
+=P_{\rm old}(x_v\leftarrow x_v+x_u)
+   \left(\sum_{w\in R}x_w+\epsilon(x_v+x_u)\right).
+\]
+Thus one may maintain an ordered collection of $n-2$ nonempty factor supports $F_i\subseteq V(G)$ such that
+\[
+                   P_G=\prod_{i=1}^{n-2}\left(\sum_{v\in F_i}x_v\right).
+\]
+A pruning sequence is found in polynomial time by testing all vertices for a pendant or twin deletion until two vertices remain. Such deletions in a connected graph of order greater than two preserve connectedness, and induced subgraphs preserve the distance-hereditary property.
+
+Consequently the possible exponent vectors are exactly the count vectors of assignments
+\[
+           a_i\in F_i,\qquad e_v=\#\{i:a_i=v\}.
+\tag{1}\label{assign}
+\]
+This uses positivity of coefficients and has no cancellation assumption. We record a reverse construction to turn any assignment into a tree.
+
+\begin{lemma}\label{lift}
+Given a pruning sequence and any assignment \eqref{assign}, a spanning tree realizing degrees $e_v+1$ can be constructed in polynomial time.
+\end{lemma}
+\begin{proof}
+Induct through the reverse pruning sequence. The base graph is $K_2$. If the last vertex $u$ is pendant at $v$, the last factor is $x_v$. Remove that choice, construct the old tree, and attach $u$ to $v$.
+
+For a twin addition, let $w$ be the last factor's selected vertex. Delete this choice and replace all earlier choices of $u$ by $v$; this is a valid old assignment. Obtain an old tree $T'$. Write $e_u,e_v$ for the desired final exponents.
+
+If $w\in\{u,v\}$, the twins are true. The old degree of $v$ is $e_u+e_v$. Redirect exactly $e_u$ of its incident edges to $u$ and add $uv$. All redirected edges exist because $u$ and $v$ share external neighbors. The resulting connected graph has the requisite edge count, hence is a spanning tree; its degrees at $u,v$ are $e_u+1,e_v+1$.
+
+Otherwise $w\in R$. The old degree of $v$ is $e_u+e_v+1$; the old degree of $w$ is one less than its desired final degree. In $T'-v$ every component has a unique attachment edge from $v$. Retain the attachment to the component containing $w$, redirect exactly $e_u$ of the other $e_u+e_v$ attachment edges to $u$, and add $uw$. Again all edges exist. Each component is attached to $v$ or $u$, and $u$ is joined to $v$ through the component containing $w$. Connectivity and the edge count imply the new graph is a tree. The degrees at $u,v,w$ are correct, and the other degrees are unchanged.
+
+These operations are polynomial in $n$.
+\end{proof}
+
+\section{Perfect-matching reduction}
+Set $L_v=\ell_v-1$, $U_v=u_v-1$ and let $m=n-2$.
+Construct an auxiliary graph as follows:
+\begin{enumerate}
+\item Introduce $m$ factor nodes and $U_v$ port nodes for every vertex $v$. A factor node $i$ is adjacent to every port of $v$ precisely if $v\in F_i$.
+\item Designate the first $L_v$ ports of every $v$ as mandatory, with no other edges.
+\item For a parity-restricted vertex join all its remaining ports to each other in a clique, with no edges to optional ports elsewhere. Pool the optional ports of all ordinary-interval vertices into one clique.
+\item If $\sum_v U_v-m$ is odd, add a single dummy adjacent to precisely the pooled optional ports. If the pool is empty, that dummy is isolated.
+\end{enumerate}
+We may immediately reject if $\sum_v U_v<m$. The auxiliary graph has $O(n^2)$ nodes and $O(n^4)$ edges.
+
+\begin{lemma}\label{match}
+This auxiliary graph has a perfect matching if and only if \eqref{assign} has an assignment whose count vector is allowed.
+\end{lemma}
+\begin{proof}
+Every factor node in a perfect matching is paired to an eligible port. Every mandatory port is paired to a factor, giving $L_v\le e_v\le U_v$. For a parity-restricted vertex the unused optional ports must pair within its own clique. Hence $U_v-e_v$ is even, which is exactly the required parity.
+
+Conversely, given an allowed assignment, match factors to distinct eligible ports, using every mandatory port. For each parity-restricted vertex the number of leftover optional ports is even, so pair them within its clique. Since the total number of leftover ports is $\sum_vU_v-m$, the pooled leftovers and dummy, if present, have even total size. They can all be paired in their clique. In particular an empty pool with a dummy cannot arise in this converse. The case $n=2$ permits the empty matching and the same argument applies.
+\end{proof}
+
+\section{Separable convex costs}
+Write $g_v(e)=c_v(e+1)$. Give every edge other than a factor-to-optional-port edge weight zero. For an ordinary interval, assign successive optional ports the weights
+\[
+              g_v(L_v+j)-g_v(L_v+j-1),\qquad
+              1\le j\le U_v-L_v.
+\]
+For a parity interval, assign both optional ports in pair $j$ the weight
+\[
+       \frac{g_v(L_v+2j)-g_v(L_v+2j-2)}{2},\qquad
+       1\le j\le (U_v-L_v)/2.
+\]
+A factor-to-port edge has the weight of that port. Costs may be negative.
+
+Fix an allowed assignment and its counts. All optional ports of a vertex have identical factor neighbors. Therefore we may choose its cheapest $e_v-L_v$ optional ports for the factors and rematch the remaining optional ports in the same cliques. Convexity gives nondecreasing port weights; the chosen count is even in each parity group. The selected weights telescope to $g_v(e_v)-g_v(L_v)$, so the least matching cost compatible with the assignment is
+\[
+             \sum_v g_v(e_v)-\sum_v g_v(L_v).
+\tag{2}\label{weight}
+\]
+Conversely no matching producing these counts has a smaller cost.
+
+A polynomial-time minimum-weight perfect matching algorithm (with rational weights, or integer weights after clearing denominators) therefore determines an optimal feasible assignment. Lemma~\ref{lift} constructs the tree. The auxiliary graph has polynomial size, and the bit lengths of marginal weights and of a common denominator are polynomial in the explicit rational cost input. This proves Theorem~\ref{thm}.
+
+\section{Broader feasibility by classical general factors}
+\begin{corollary}
+On connected distance-hereditary graphs, feasibility and construction remain polynomial for arbitrary nonempty allowed degree sets $D_v\subseteq\{1,\ldots,n-1\}$ in which consecutive allowed values differ by at most two.
+\end{corollary}
+\begin{proof}
+Build the bipartite incidence graph between factor nodes $i$ and variable nodes $v$, with an edge exactly when $v\in F_i$. Request degree $1$ at all factor nodes, and the allowed degree list $\{d-1:d\in D_v\}$ at variable node $v$. The allowed lists have gaps of at most one missing integer between consecutive values. The classical general-factor algorithm of Cornu\'ejols \cite{corn} decides and constructs such a factor in polynomial time. Its chosen edges are exactly a valid assignment, to which Lemma~\ref{lift} applies.
+\end{proof}
+This is a direct corollary of general-factor theory; we do not claim a novel general-factor algorithm or a cost theorem on arbitrary such lists.
+
+\section{Relation to earlier work}
+The polynomial identities and graph characterization are due to \cite{CPP,BM}; their weighted extension is \cite{PC}, with subsequent counting results \cite{P}. General-factor feasibility and matching-based methods for ordinary/parity intervals are classical \cite{corn}. The convex degree-cost optimization ingredients have close precedents in Apollonio--Seb\H{o} \cite{AS} and Deza--Onn \cite{DO} for subgraphs. Recent real-weighted general-factor work \cite{SS} explicitly studies related matching-realizable degree sets. Our contribution is an explicit synthesis of these results for \emph{spanning trees} of distance-hereditary graphs, with a direct reverse lifting procedure and single matching formulation for mixed intervals and parity convex costs. It is not a claim to have discovered the underlying factor theory.
+
+\section{Exact checks}
+The mathematical proof does not require enumeration. Three separately implemented checks supported the construction and optimization; the two cold reviews reconstructed the proof before integration.
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Implementation & Check & Count\\
+\midrule
+Author & Connected labeled DH graphs, orders 2--5 & 639\\
+ & Valid direct trees / factor assignments & 6,155 each\\
+ & Distinct coefficient comparisons & 4,343\\
+ & Arbitrary support weighted-port instances & 1,000\\
+ & Direct assignments / matching states & 5,910 / 35,713\\
+ & Feasible instances & 339\\
+Independent 1 & Random DH graphs, orders 2--7 & 120\\
+ & Direct trees / lifted assignments & 9,324 each\\
+ & Arbitrary support weighted-port instances & 500\\
+ & Direct assignments / matching states & 18,838 / 1,283\\
+ & Feasible instances & 53\\
+Independent 2 & DH constructions through order 11 & 600\\
+ & Lifted tree checks & 30,000\\
+ & Weighted-port instances & 1,000\\
+ & Direct assignments / matching states & 20,567 / 62,268\\
+ & Feasible instances & 201\\
+\bottomrule
+\end{tabular}
+\end{center}
+All reported checks passed. Independent 1 used exact rational arithmetic, signed marginal costs, exhaustive tree edge-subset enumeration, and a memoized exact matching recurrence; its executable Python source is supplied separately as \texttt{verify.py}. These are finite verification tests, not a substitute for the proofs or an implementation of a polynomial-time blossom algorithm.
+
+\section*{Limitations and next question}
+No claim is made about arbitrary host graphs, arbitrary nonconvex degree costs, edge-cost minimum spanning trees, or external expert acceptance. Whether other constructive spanning-tree polynomial structures admit similarly broad constrained optimization warrants further investigation.
+
+\begin{thebibliography}{99}
+\bibitem{BM} H.-J. Bandelt and H. M. Mulder, Distance-hereditary graphs, \emph{J. Combin. Theory Ser. B} 41 (1986), 186--208. \href{https://doi.org/10.1016/0095-8956(86)90043-2}{DOI}.
+\bibitem{CPP} D. Cherkashin, F. Petrov, P. Prozorov, On stability of spanning tree degree enumerators, \emph{Discrete Math.} 346 (2023), 113629. \href{https://arxiv.org/abs/2209.04413}{arXiv:2209.04413}.
+\bibitem{PC} P. Prozorov, D. Cherkashin, On stability of weighted spanning tree degree enumerators, \emph{Izv. Math.} 89 (2025), 106--124. \href{https://arxiv.org/abs/2310.18051}{arXiv:2310.18051}.
+\bibitem{P} The number of trees in distance-hereditary graphs and their friends, \href{https://arxiv.org/abs/2411.06177}{arXiv:2411.06177}.
+\bibitem{corn} G. Cornu\'ejols, General factors of graphs, \emph{J. Combin. Theory Ser. B} 45 (1988), 185--198. \href{https://doi.org/10.1016/0095-8956(88)90068-8}{DOI}.
+\bibitem{AS} N. Apollonio, A. Seb\H{o}, Minconvex factors of prescribed size in graphs, \emph{SIAM J. Discrete Math.} (2009). \href{https://doi.org/10.1137/060651136}{DOI}.
+\bibitem{DO} G. Deza, S. Onn, Optimization over degree sequences of graphs, \emph{Discrete Appl. Math.} 296 (2021). \href{https://arxiv.org/abs/1908.09278}{arXiv:1908.09278}.
+\bibitem{SS} Real-weighted general factors on subcubic graphs, \emph{Math. Program.} (2026). \href{https://doi.org/10.1007/s10107-026-02416-3}{DOI}.
+\bibitem{WW} T. Wang, B. Wu, Subcubic spanning trees with a prescribed set of odd-degree vertices, 24 December 2026. \href{https://arxiv.org/abs/2612.41223}{arXiv:2612.41223}.
+\end{thebibliography}
+\end{document}
+

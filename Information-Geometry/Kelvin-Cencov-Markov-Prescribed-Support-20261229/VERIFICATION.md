@@ -1,0 +1,5 @@
+# Independent verification
+
+2026-12-29 UTC. Two nonauthor cold proofs plus independent loopless-only uniform anchor. Referee A 1,500 rational split bilinear, 1,500 positive channels and 6,038 strict contractions. Referee B 5,414 rational stochastic matrices and 21,173 tangent-basis identities, 400 two-stage graph refinements, 8,701 entries and 8,942 normalization/recovery checks. Root reran B exactly. Eleven-page clean manuscript; every page visually checked.
+
+[MathOverflow #519608](https://mathoverflow.net/questions/519608/a-%C4%8Cencov-type-characterization-of-the-weighted-fisher-metric-on-irreducible-mark), Dec12, updated Dec28. Montúfar–Rauh–Ay conditional Fisher Theorem 17 and Wolfer–Watanabe stationary/lumpable Markov embeddings explicitly credited. Graph-coordinate row-dependent split not vertex-induced homomorphism. Current primary source and latest versions, rolling 90-day exact IDs/titles and alternative formulations, preprint/registry/GitHub/gist and canonical recent main/index screens performed. No matching new scope was found in the bounded search. No priority certification, Lean theorem or external expert acceptance claimed.

@@ -1,0 +1,5 @@
+# Independent verification
+
+2026-12-29 UTC. Two nonauthor analytic audits. Author 5,528,222 edge-pair comparisons; referee A 2,131,019 labeled graph states, 63 fixed-edge AK comparisons, 2,450 edge-count comparisons; referee B 33,867 labeled graphs, 8,171 degree-statistic comparisons, exact cubic quotient coefficients. Root replay of B (including SymPy determinant) and separate four Fraction checks passed. Six-page clean manuscript; all pages visually checked.
+
+[Meng–Zhang–Zhang arXiv:2612.16427v1](https://arxiv.org/abs/2612.16427), Problem 5.1. Source balanced case, expansion and bad-order star counterexamples credited; Ahlswede–Katona extremal degree-square theorem and de Caen inequality credited. Current primary source and latest versions, rolling 90-day exact IDs/titles and alternative formulations, preprint/registry/GitHub/gist and canonical recent main/index screens performed. No matching new scope was found in the bounded search. No priority certification, Lean theorem or external expert acceptance claimed.

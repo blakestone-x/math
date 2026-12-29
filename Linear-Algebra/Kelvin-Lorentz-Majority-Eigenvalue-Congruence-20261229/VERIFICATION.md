@@ -1,0 +1,5 @@
+# Independent verification
+
+2026-12-29 UTC. Two independent mathematical audits incl radical-free sign test, Jordan and complex examples. Exact 12,288 diagonal fixture grid (10,688 accepts/1,600 rejects), 30,000 rank-two fixtures with 11,170 retained (8,794 accepts/2,376 rejects at designated t). Root reran both exact fixture loops; seven-page clean manuscript, all pages inspected.
+
+[Tim Leach MathOverflow #519895](https://mathoverflow.net/questions/519895/given-two-symmetric-invertible-matrices-is-it-possible-to-find-a-single-inverti), amended Dec21; original 2×2 counterexample no longer applies. Classical inertia and pencil canonical form work Gantmacher, Horn–Johnson, Lancaster–Rodman and Thompson credited. Current primary source and latest versions, rolling 90-day exact IDs/titles and alternative formulations, preprint/registry/GitHub/gist and canonical recent main/index screens performed. No matching new scope was found in the bounded search. No priority certification, Lean theorem or external expert acceptance claimed.
