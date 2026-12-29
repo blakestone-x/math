@@ -15,3 +15,6 @@ PDF SHA-256: 982a7e112f4b93188afc6ea90a1b68ccc8ec8784812a53e4f406e04633477f59.
 
 
 **Subsequent approximation result:** [No constant-factor approximation, exact odd-degree gap, and complementary-rank completion](../Antony-Borse-DisjointStableRoommates-NoConstantApproximation-20261229/README.md). The decision theorem remains unchanged.
+
+
+**Actual Lean package:** [rank criterion, cubic pair completion and Kneser circuit soundness](Lean-Actual-Rank-Transfer-and-Cubic-Completion/README.md). 59 declarations/118 reports. Explicit construction/converse and NP-hardness inference remain prose.
