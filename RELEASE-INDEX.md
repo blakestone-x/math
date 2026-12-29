@@ -698,6 +698,12 @@
 
 
 
+**[Exact forced zeros and attainable values under a convex-body boundary sign condition](Analysis/NguyenHuy-DoanTien-ConvexBodyBoundarySign-ExactForcedZeros-FullQ2-20261229/README.md)** · Answers Nguyen Huy–Doan Tien (arXiv:2612.41146v1 Question 2) for arbitrary convex bodies, with an exact geometric description of every attainable pointwise value, including forced zeros and maximal inward-normal amplitudes. Explicit local convex-distance lower-envelope criterion and continuous metric projection construction, not a tautological unknown-map condition. Dual hard audits; source Proposition 8.16, smooth patch prior and Brown 1989 derived multifunction precedent credited. No new general selection theorem. Priority provisional. [PDF](Analysis/NguyenHuy-DoanTien-ConvexBodyBoundarySign-ExactForcedZeros-FullQ2-20261229/manuscript.pdf).
+
+**[L¹-residual identification of Euclidean elliptic diffusions by time-marginal jets at preassigned times](Analysis/Yu-Li-EuclideanBoundedEllipticDiffusions-L1Residual-PreassignedJets-20261229/README.md)** · Extends the Yu–Li Euclidean generic-identification result to the larger relative L¹ probability-density topology for a smooth bounded-coefficient uniformly elliptic reference diffusion. Any fixed M≥D+d distinct positive times, everywhere rank on a dense Gδ class, open dense on each compact subset, full marginal or spatial jets plus time derivatives identify the generator. Stronger bounded coefficient regularity than source acknowledged, no global openness, no finite bare snapshots, no sharp noncompact rank-count converse. Two hard audits, priority provisional. [PDF](Analysis/Yu-Li-EuclideanBoundedEllipticDiffusions-L1Residual-PreassignedJets-20261229/manuscript.pdf).
+
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 ## December 28 — Monotone-circuit equivalence, heterogeneous random geometry and temporal trees
