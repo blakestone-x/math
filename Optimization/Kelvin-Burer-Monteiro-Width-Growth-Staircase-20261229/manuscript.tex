@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\dist}{\operatorname{dist}}
+\title{Programmable width-dependent sharp growth in Burer--Monteiro semidefinite factorizations}
+\author{Stone Mathematical Research -- Kelvin lane}
+\date{December 29, 2026}
+\emergencystretch=3em
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct rational semidefinite programs with a unique rank-one optimum, maximum optimal dual-slack rank one, and arbitrary prescribed singularity degree. Their sharp local growth exponents depend explicitly on factor width through the lengths of runs of supported isotropic Gram blocks. This gives arbitrary nondecreasing staircases of power-of-two growth exponents and, for nonmonotone block sizes, separates the feasible-objective exponent from the augmented-Lagrangian exponent. The construction extends Ding's recent single width-transition examples; no general convergence-rate or arbitrary-SDP classification is claimed.
+\end{abstract}
+
+\section{Construction and result}
+Ding \cite[Theorems 14 and 18, Propositions 21--22]{ding} relates Burer--Monteiro growth to singularity degree and exhibits one width-dependent transition using a terminal rank-constrained isotropic block. The classical matrix-space error-bound antecedents include Sturm \cite{sturm} and Sremac--Woerdeman--Wolkowicz \cite{sww}. We retain the transmission mechanism but introduce a rank gate at each block.
+
+Fix \(d\ge1\), positive integers \(m_1=1,m_2,\ldots,m_d\), and disjoint coordinate groups \(B_i\) of these sizes, with leader \(a_i\in B_i\). Introduce one extra coordinate \(q\). Consider the rational SDP
+\begin{align}
+ \min\quad & X_{a_1a_1}, \qquad X\succeq0,\\
+ &X_{qq}=1,\label{norm}\\
+ &X[B_i]=\lambda_i I_{m_i}\quad(1\le i\le d),\label{shape}\\
+ &\operatorname{tr}X[B_{i+1}]=X_{a_iq}\quad(1\le i<d).\label{link}
+\end{align}
+Equation \eqref{shape} is shorthand for equality of all diagonal entries in a block and vanishing of its off-diagonal entries; no separate variable \(\lambda_i\) is required. No nonleader row is required to be orthogonal to \(q\).
+
+Write \(X=YY^{\mathsf T}\) with \(p\) columns, \(p\ge2\), and let \(g(Y)\) be the vector of equality residuals in \eqref{norm}--\eqref{link}. We use Ding's augmented gap at zero multiplier and penalty \(\rho>0\):
+\[
+ f(Y)=\|y_{a_1}\|^2,\qquad
+ \Phi_\rho(Y)=f(Y)+(\rho/2)\|g(Y)\|^2.
+\]
+A local growth exponent \(r>0\) is sharp at an optimal factor if the corresponding gap is bounded below by \(c\,\dist(Y,\mathcal Y_\star)^r\) in a neighborhood for some \(c>0\), while every smaller positive exponent fails. For the feasible objective this definition is restricted to \(g(Y)=0\).
+
+A block is supported at width \(p\) if \(m_i\le p\). Let \(s=s(p)\ge1\) be the length of the initial supported prefix. If \(s=d\), put \(A=s\). Otherwise let \(L\ge0\) be the maximum number of consecutive supported blocks immediately following any unsupported block, and put \(A=\max(s,L+2)\).
+
+\begin{theorem}
+The SDP has a unique rank-one optimum, attained strong duality, maximum optimal dual-slack rank one, and singularity degree \(d\) for the optimal system. At every optimal factor of width \(p\ge2\), for every \(\rho>0\), the sharp growth exponents are
+\[
+ \boxed{r_{\rm feasible}=2^s,\qquad r_{\rm augmented}=2^A.}
+\]
+\end{theorem}
+
+\section{Optimality and facial reduction}
+The unique optimum is \(X_\star=e_qe_q^{\mathsf T}\). Indeed the nonnegative objective vanishes there. At any optimum, the row of \(a_1\) vanishes by positive semidefiniteness, forcing the trace of \(B_2\) to vanish by \eqref{link}; all rows of that block vanish in turn. Continue until all \(B_i\) vanish and use \eqref{norm}. The zero multiplier gives the positive semidefinite rank-one slack \(C=e_{a_1}e_{a_1}^{\mathsf T}\), establishing attained strong duality.
+
+For facial reduction of the optimal system, include the equation \(C\cdot X=0\). A certificate in a current subspace \(\mathcal N\) is a linear combination \(W\) of the equality matrices and \(C\), positive semidefinite after compression to \(\mathcal N\), with \(W\cdot X_\star=0\). Every current subspace contains \(e_q\).
+Since \(W\cdot X_\star=0\), the compressed certificate annihilates \(e_q\). Each link's coefficient is the unique contributor to the corresponding leader--\(q\) entry. Therefore that coefficient vanishes whenever its leader is in \(\mathcal N\).
+
+Inductively suppose that after \(j\) reductions \(\mathcal N\) contains all complete groups \(B_{j+1},\ldots,B_d\), as well as \(q\). For every group \(B_i\) with \(i\ge j+2\), the incoming link coefficient vanishes since the previous leader is retained. The remaining restriction of \(W\) to this group consists only of trace-zero shape matrices; the objective contributes nothing. The restriction is PSD, so trace zero makes it zero. Positivity of the entire compression implies that every vector supported on \(B_i\) belongs to its kernel. These groups remain after the next reduction. This argument allows arbitrary non-coordinate subspaces and partial reductions. Consequently at least \(d\) steps are necessary. Conversely, \(C\) removes \(B_1\), and after eliminating \(B_{i-1}\) the incoming link matrix for \(B_i\) compresses to its identity block. Successive such certificates achieve exactly \(d\) steps. The same argument at the first step confines every first certificate to \(B_1\); thus each optimal slack has rank at most one and \(C\) attains it.
+
+\section{Lower bounds on the gaps}
+Write \(z_i=\|Y[B_i]\|_F\). The optimal factor set consists exactly of matrices with all block rows zero and \(\|y_q\|=1\). In particular
+\[
+ \dist(Y,\mathcal Y_\star)^2=\sum_{i=1}^d z_i^2+(\|y_q\|-1)^2.
+\]
+Fix a sufficiently small neighborhood of an optimal factor and put \(\delta=\sqrt{\Phi_\rho(Y)}\le1\). Then \(z_1\le\delta\), every equality residual is \(O(\delta)\), and \(|\|y_q\|-1|=O(\delta)\). The link equations yield
+\[
+ z_{i+1}^2\le C_0(z_i+\delta).
+\]
+At an unsupported block the Gram matrix has rank at most \(p<m_i\). By the approximate shape equalities it is \(\lambda I+E\) with \(\lambda=\|y_{a_i}\|^2\ge0\) and \(\|E\|_{\rm op}=O(\delta)\). Choosing a unit kernel vector gives \(\lambda\le\|E\|_{\rm op}\). Hence at every unsupported block \(z_i=O(\delta^{1/2})\), irrespective of preceding blocks.
+
+Along the initial supported prefix the link bound gives
+\(z_i=O(\delta^{1/2^{i-1}})\), \(1\le i\le s\). At an unsupported block \(j\) followed by \(L_j\) supported blocks, the reset bound and links give
+\[
+ z_{j+h}=O(\delta^{1/2^{h+1}}),\qquad 0\le h\le L_j.
+\]
+Together these estimates imply
+\(\dist(Y,\mathcal Y_\star)\le C_1\Phi_\rho(Y)^{1/2^A}\).
+
+On the feasible domain, every unsupported block is exactly zero, by the same rank argument with \(E=0\). All later groups then vanish recursively using the links. With \(g(Y)=0\), the initial prefix recurrence alone gives
+\(\dist(Y,\mathcal Y_\star)\le C_2 f(Y)^{1/2^s}\).
+This proves both growth lower bounds.
+
+\section{Sharpness by explicit curves}
+By a common orthogonal change of factor columns arrange \(y_q=e_1\) at any reference optimum. All curves below leave this row unchanged.
+
+\paragraph{Feasible prefix curve.}
+Take \(t_s=t>0\) and \(t_i=m_{i+1}t_{i+1}^2\) for \(i=s-1,\ldots,1\). Groups \(i>s\) are zero. In each active group assign \(m_i\) orthonormal row directions scaled by \(t_i\), with leader \(e_1\) for \(i<s\). In group \(s\), if \(s<d\), use leader \(e_2\) and complete to any orthonormal set; this works even when \(m_s=p\) or \(m_s=1\). If \(s=d\), choose any such set. The shape and link equations hold exactly, including the link to a zero group if one follows. The objective equals \(t_1^2=c_\star t^{2^s}\), \(c_\star>0\), and distance is \(\Theta(t)\). Thus the feasible exponent cannot be smaller and neither can the augmented exponent be smaller than \(2^s\).
+
+\paragraph{Augmented reset curve.}
+Choose an unsupported block \(j\) followed by a longest supported run of length \(L\). Because \(m_1=1\), \(j\ge2\). Set all groups outside \(j,\ldots,j+L\) zero, put \(t_{j+L}=t\), and recursively set \(t_i=m_{i+1}t_{i+1}^2\) for \(j\le i<j+L\). In block \(j\) only its leader is nonzero: \(t_j e_1\) if \(L>0\), or \(t_j e_2\) if \(L=0\). In subsequent supported blocks use scaled orthonormal rows as before, leader \(e_1\) until the last active block, where leader \(e_2\) is used if a zero group follows.
+
+All links except the incoming link to \(B_j\) hold exactly. Its residual is \(t_j^2\). Shape residuals occur only at \(j\) and are \(O(t_j^2)\). Since \(j\ge2\) the objective is identically zero, and the nonzero incoming residual gives
+\[
+ \Phi_\rho(Y(t))=\Theta(t_j^4)=\Theta(t^{2^{L+2}}).
+\]
+The distance is \(\Theta(t)\). This includes \(L=0\), a final unsupported block, and arbitrary intervening shapes. Combining both curves proves the sharper of the two obstructions, hence the claimed augmented exponent. Rotating back gives sharpness at every optimum.
+\qed
+
+\section{Programmable profiles}
+For nondecreasing sizes with \(m_2\le2\) when \(d\ge2\), the unsupported blocks form a suffix, \(L=0\), and \(s\ge2\). Hence the two sharp exponents coincide at \(2^s\). Varying the multiplicities of integer thresholds \(m_i\) realizes arbitrary nondecreasing staircases of powers of two with initial exponent at least four and terminal \(2^d\), including jumps across several powers. For \(d=1\) the exponent is always two.
+
+For instance, with \((m_1,\ldots,m_5)=(1,2,4,4,7)\), both exponents are \(4\) at widths 2 and 3, \(16\) at widths 4 through 6, and \(32\) at width at least 7. The nonmonotone profile \((1,3,2,2,2)\) at width 2 has feasible exponent \(2\) but augmented exponent \(32\). This difference does not conflict with Ding's feasible-transfer theorem because no LICQ assumption is imposed here.
+
+\section{Verification and scope}
+The proof is analytic. The author exact monomial checker checked 5,460 feasible-prefix curves, 2,303 reset curves, and 185,174 residual comparisons. Independent referee A verified 3,905 parameter cases, 3,516 reset curves and 249,423 exact residual comparisons; independent referee B verified 4,095 profiles, 8,190 feasible curves, 4,606 reset curves, and 306,628 exact identities. All passed. These overlapping diagnostics use exact coefficients and powers of the curve parameter; they do not infer growth from floating-point SDP optimization. The non-coordinate facial-reduction induction was independently reconstructed by both reviewers. No new Lean formalization, external referee acceptance, or general convergence guarantee is claimed. The scope is the constructed rational SDPs and \(p\ge2\), with the zero attained multiplier; no assertion about width one or all SDPs.
+
+\begin{thebibliography}{9}
+\bibitem{ding} L. Ding, \emph{Growth and Error Bounds for Overparameterized Burer--Monteiro Formulations of Semidefinite Programs}, arXiv:2612.00572v1, November 30, 2026, \url{https://arxiv.org/html/2612.00572v1}.
+\bibitem{sturm} J. F. Sturm, \emph{Error bounds for linear matrix inequalities}, SIAM J. Optim. (2000), DOI: 10.1137/S1052623498338606.
+\bibitem{sww} S. Sremac, H. J. Woerdeman, H. Wolkowicz, \emph{Error bounds and singularity degree in semidefinite programming}, arXiv:1908.04357, DOI: 10.1137/19M1289327.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,14 @@
+function C(n,k){if(k<0||n<k||n<0)return 0n;let r=1n;for(let j=1;j<=k;j++)r=r*BigInt(n-j+1)/BigInt(j);return r;}
+let slopes=0,graphChecks=0,constantPositive=0,saturated=0,constructed=0,vertices=0;
+for(let s=3;s<=12;s++)for(let k=s-1;k<=60;k++)for(let j=0;j<=80;j++){let h=x=>C(x-1,s-1),D=C(k-1,s-2),delta=C(k-2,s-3),gap=h(j)-h(k)-BigInt(j-k)*D,dist=Math.max(k-j,j-k-1,0);if(gap<delta*BigInt(dist))throw Error('gap');slopes++;}
+function pop(x){let r=0;while(x){x&=x-1;r++;}return r;}
+for(let n=3;n<=6;n++){let E=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)E.push([i,j]);for(let mask=0;mask<2**E.length;mask++){let A=Array(n).fill(0);for(let j=0;j<E.length;j++)if(mask&(1<<j)){let [u,v]=E[j];A[u]|=1<<v;A[v]|=1<<u;}for(let s=3;s<=n;s++){graphChecks++;let vals=[],kv=Array(n).fill(0),cap=0;for(let t=0;t<(1<<n);t++)if(pop(t)===s){let Q=(1<<n)-1;for(let v=0;v<n;v++)if(t&(1<<v))Q&=A[v];let q=pop(Q);vals.push(q);cap=Math.max(cap,q);for(let v=0;v<n;v++)if(t&(1<<v))kv[v]+=q;}for(let v=0;v<n;v++){let q=0n;for(let u=0;u<n;u++)if(A[v]&(1<<u))q+=C(pop(A[u])-1,s-1);if(q!==BigInt(kv[v]))throw Error('doublecount');}
+if(cap>0&&vals.every(x=>x===cap)){constantPositive++;if(mask!==2**E.length-1)throw Error('complete');}if(cap>0)for(let v=0;v<n;v++)if(BigInt(kv[v])===BigInt(cap)*C(n-1,s-1)){saturated++;if(s===3&&pop(A[v])!==n-1)throw Error('universal');if(s>=4&&mask!==2**E.length-1)throw Error('saturated complete');}}}}
+function construct(s,k,c){let r=(k-s+1)/(s-1),d=k+1-c+r,T=2,L=T*d,H=T*c,N=L+H,A=Array.from({length:N},()=>new Set());function add(u,v){if(u===v||A[u].has(v))throw Error('bad new edge');A[u].add(v);A[v].add(u);}function del(u,v){if(!A[u].delete(v)||!A[v].delete(u))throw Error('bad del');}
+for(let t=0;t<T;t++)for(let i=0;i<d;i++)for(let j=0;j<c;j++)add(t*d+i,L+t*c+j);
+if(c>=2&&d>=2){for(let t=0;t<T;t++)del(t*d,L+t*c);for(let t=0;t<T;t++)add(t*d,L+((t+1)%T)*c);}
+function regular(start,n,degree){for(let j=1;j<=Math.floor(degree/2);j++)for(let i=0;i<n;i++)add(start+i,start+(i+j)%n);if(degree%2)for(let i=0;i<n/2;i++)add(start+i,start+i+n/2);}
+if(c===1&&k===2){for(let t=0;t<T;t++)add(t*d,((t+1)%T)*d+1);}else regular(0,L,k-c);regular(L,H,c-r);
+let reach=new Set([0]),queue=[0];for(let i=0;i<queue.length;i++)for(let v of A[queue[i]])if(!reach.has(v)){reach.add(v);queue.push(v);}if(reach.size!==N)throw Error('connectivity');let K=C(k-1,s-2)*BigInt(k*r+c);for(let i=0;i<N;i++){let degree=i<L?k:k+1,high=[...A[i]].filter(j=>j>=L).length;if(A[i].size!==degree||high!==(i<L?c:c-r))throw Error('quotient');let q=[...A[i]].reduce((a,j)=>a+C(A[j].size-1,s-1),0n);if(q!==K)throw Error('constant');}constructed++;vertices+=N;}
+for(let s=3;s<=9;s++)for(let k=s-1;k<=45;k+=s-1){let r=(k-s+1)/(s-1);for(let c=Math.max(1,r);c<=k;c++)construct(s,k,c);}
+console.log({slopes,graphChecks,constantPositive,saturated,constructed,vertices});
