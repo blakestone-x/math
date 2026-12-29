@@ -1,6 +1,14 @@
 # One hundred and seventy-six research programs worth reading first
 
 
+**[Brownian winding-range conditional law at every angular width](Probability/KramerBang-Panzo-Sebek-Brownian-WindingRange-Joint-Marks-20261229/README.md)** · Exact rare-event tail and joint independent Exp/sine/sine/Gamma-type marks of the actual planar Brownian path, classical cover-wedge and source special-angle priors credited. [Six-page proof](Probability/KramerBang-Panzo-Sebek-Brownian-WindingRange-Joint-Marks-20261229/manuscript.pdf), dual hard audits.
+
+**[Reflected diffusion grids for every Sobolev-form-bounded symmetric jump kernel](Probability/Chen-Li-ReflectedDiffusion-AllSobolevJumpKernels-20261229/README.md)** · Arbitrary bounded connected domains, stationary J1 convergence with cutoff diagonal and UI bracket rates; [six-page proof](Probability/Chen-Li-ReflectedDiffusion-AllSobolevJumpKernels-20261229/manuscript.pdf), dual hard audits. No stronger source B3/C2 hypothesis or all-starts/rate claim.
+
+**[Fisher–Hartwig state determinant finite limit: all positive integer orders](Analysis/Ahag-Czyz-Perala-Virtanen-IntegralRoot-FisherHartwig-StateDeterminant-20261229/README.md)** · Arbitrary smooth factors and finitely many roots, exact log coefficient; [five-page proof](Analysis/Ahag-Czyz-Perala-Virtanen-IntegralRoot-FisherHartwig-StateDeterminant-20261229/manuscript.pdf), dual hard audits. Noninteger source question remains open in this packet.
+
+
+
 **[Matricial dimension computable for every additive submonoid over every number field](Algebra/Chinn-Feng-Garcia-Jiang-MatricialDimension-AllAdditiveSubmonoids-20261229/README.md)** · Full algorithmic determination of the source's arbitrary-semigroup problem: decide minimum dimension and construct a minimum-size matrix, even with infinitely many gaps, via decidable finite adeles and continuous stable-unit Fitting projections. [Six-page proof](Algebra/Chinn-Feng-Garcia-Jiang-MatricialDimension-AllAdditiveSubmonoids-20261229/manuscript.pdf) and [numerical-semigroup five-page companion](Algebra/Chinn-Feng-Garcia-Jiang-MatricialDimension-AllNumberFields-20261229/manuscript.pdf); both dual hard audits, classical adele and multiplicity prior credited. No efficient complexity or closed-form classification; priority provisional.
 
 

@@ -503,6 +503,14 @@
 
 
 
+**[Brownian winding-range conditional law at every angular width](Probability/KramerBang-Panzo-Sebek-Brownian-WindingRange-Joint-Marks-20261229/README.md)** · Exact rare-event tail and joint independent Exp/sine/sine/Gamma-type marks of the actual planar Brownian path, classical cover-wedge and source special-angle priors credited. [Six-page proof](Probability/KramerBang-Panzo-Sebek-Brownian-WindingRange-Joint-Marks-20261229/manuscript.pdf), dual hard audits.
+
+**[Reflected diffusion grids for every Sobolev-form-bounded symmetric jump kernel](Probability/Chen-Li-ReflectedDiffusion-AllSobolevJumpKernels-20261229/README.md)** · Arbitrary bounded connected domains, stationary J1 convergence with cutoff diagonal and UI bracket rates; [six-page proof](Probability/Chen-Li-ReflectedDiffusion-AllSobolevJumpKernels-20261229/manuscript.pdf), dual hard audits. No stronger source B3/C2 hypothesis or all-starts/rate claim.
+
+**[Fisher–Hartwig state determinant finite limit: all positive integer orders](Analysis/Ahag-Czyz-Perala-Virtanen-IntegralRoot-FisherHartwig-StateDeterminant-20261229/README.md)** · Arbitrary smooth factors and finitely many roots, exact log coefficient; [five-page proof](Analysis/Ahag-Czyz-Perala-Virtanen-IntegralRoot-FisherHartwig-StateDeterminant-20261229/manuscript.pdf), dual hard audits. Noninteger source question remains open in this packet.
+
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 ## December 28 — Monotone-circuit equivalence, heterogeneous random geometry and temporal trees
