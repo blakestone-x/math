@@ -145,6 +145,9 @@
 
 **[Nie squared-rectangle Q2: exponential rooted perfect-current maps at every large order](Combinatorics/Nie-PerfectSquaredRectangles-Q2-Exponential-Lower-AllOrders-20261229/README.md)** · Explicit all-large-n lower bound C·2^(n/66), via response-identical chiral patches and exact scalar-current separation on sparse fans. Two independent cold audits, independent exact Bareiss reconstruction, full network Fraction checks, director replay. Answers Q2 lower-bound subquestion; no Q1 or distinct-rectangle injection.
 
+
+**[Disjoint stable roommates: complete sharp list-length dichotomy for every fixed number of matchings](Graph-Theory/Antony-Borse-DisjointStableRoommates-AllFixedC-SharpThreshold-20261229/README.md)** · c=2: P for Δ≤2, NP-complete for Δ≥3; every fixed c≥3: impossible for Δ<c and NP-complete already on simple c-regular acceptability graphs. Full §7 bounded-list questions; Kneser circuit lift with even prime-clone consistency. Two genuinely independent hard cold audits and contributor recheck; direct source gate.
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.

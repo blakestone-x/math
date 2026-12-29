@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{The exact list-length threshold for edge-disjoint stable roommate matchings}
+\author{Blake Stone\\\small AI-assisted research manuscript}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Antony and Borse leave open the intermediate list lengths for finding pairwise edge-disjoint stable roommate matchings. We establish the complete threshold for every fixed requested number $c\geq2$. For $c=2$ the problem is NP-complete already on cubic graphs, and polynomial for maximum list length at most two. For every $c\geq3$ it is NP-complete already on simple $c$-regular acceptability graphs, while maximum list length below $c$ precludes a feasible family. The proof encodes a Kneser graph homomorphism into the sets of colors on the top and bottom ranks of an edge partition into stable matchings. An even-degree lift using prime-indexed copies enforces consistency around incidence circuits. On the cubic class, a disjoint pair necessarily extends to a stable triple.
+\end{abstract}
+\section{Statement}
+An instance of Stable Roommates with incomplete lists consists of a finite simple graph $G$ representing mutually acceptable pairs, and a strict ordering of each vertex's neighbors. A matching is stable if no acceptable pair outside it has both endpoints strictly preferring each other to their partners, with being unmatched worse than any acceptable partner.
+    
+For fixed $c\geq2$ we ask whether there are $c$ distinct pairwise edge-disjoint stable matchings. Write $\Delta$ for the maximum list length. Antony and Borse \cite{AB}, Section 7, explicitly leave intermediate list lengths open, reporting hardness at length eight for $c=2$ and length seven for $c=3$. Their general hardness bound is $3c+\lceil\sqrt{2c}\rceil$ (Corollary 19).
+\begin{theorem}\label{thm:main}
+For each fixed integer $c\geq2$, the exact complexity by maximum list length bound $D$ is:
+\[
+\begin{array}{c|c|c}
+\text{Requested family}&\text{Bound}&\text{Complexity}\\ \hline
+c=2&D\leq2&\text{polynomial time}\\
+c=2&D\geq3&\text{NP-complete}\\
+c\geq3&D<c&\text{always no}\\
+c\geq3&D\geq c&\text{NP-complete}.
+\end{array}
+\]
+Hardness uses simple cubic acceptability graphs for $c=2$, and simple $c$-regular graphs for $c\geq3$.
+\end{theorem}
+The bound means $\Delta\leq D$; we do not assert hardness with every list of length exactly $D>c$. All preferences are strict, and the reductions require neither complete lists nor bipartite acceptability.
+\section{Complementary ranks and color transfers}
+Fix $c\geq3$. A \emph{complementary-rank instance} is $c$-regular with one distinct edge at each rank $1,\ldots,c$ at every vertex (rank $1$ is best), and at each edge the two endpoint ranks sum to $c+1$. Suppose also that every vertex is another vertex's first choice. Every stable matching must then be perfect: an unmatched vertex and such a predecessor would form a blocking pair. Consequently a family of $c$ disjoint stable matchings partitions all edges into a proper $c$-edge-coloring.
+    
+In a proper coloring let $P_x(r)$ be the set of colors assigned to edges of rank strictly less than $r$ at $x$, and $W_x(r)$ the analogous worse-rank set (ranks strictly greater than $r$).
+\begin{lemma}\label{lem:criterion}
+On a complementary-rank instance, a proper $c$-edge-coloring consists of stable matchings if and only if every edge $xy$ of endpoint ranks $r,r'=c+1-r$ satisfies
+\[
+ P_x(r)=W_y(r').\tag{1}
+\]
+\end{lemma}
+\begin{proof}
+Write $j$ for the edge's color. It blocks the matching of color $h\ne j$ exactly when $h\in W_x(r)\cap W_y(r')$. The two worse sets are subsets of the other $c-1$ colors and their cardinalities sum to $c-1$. Thus they are disjoint exactly when they partition those other colors, equivalently (1). Checking every edge is necessary and sufficient.
+\end{proof}
+Put $s=\lfloor(c-1)/2\rfloor$. Let $T(x)$ and $B(x)$ be the sets of colors of the top and bottom $s$ ranks at $x$. These sets are disjoint. On a connector at rank $s$ at $x$ and complementary rank $c+1-s$ at $y$, equation (1), followed by adjoining the connector's color, gives
+\[
+ T(x)=B(y).\tag{2}
+\]
+This identity propagates a whole set of $s$ colors along a circuit.
+\section{The source coloring problem}
+Write $K=KG(c,s)$ for the Kneser graph whose vertices are the $s$-subsets of $[c]=\{1,\ldots,c\}$, adjacent exactly when disjoint. It is loopless and nonbipartite. Indeed, in a subset of $2s+1$ colors indexed cyclically, the intervals of $s$ consecutive colors, with starting index increasing by $s$, form an odd cycle of length $2s+1$. Consecutive intervals are disjoint, and $\gcd(s,2s+1)=1$ ensures distinct starts. The classical graph-homomorphism dichotomy of Hell and Ne\v{s}et\v{r}il \cite{HN} implies that deciding whether a finite simple graph $H$ maps to this fixed $K$ is NP-complete. Here a homomorphism assigns an $s$-set $A(w)$ to each source vertex with disjoint sets at adjacent vertices.
+    
+We may assume $H$ is nonempty and has minimum degree at least two. At each original vertex of degree below two add a fresh four-cycle sharing only that vertex. Every target color has a neighbor, so any coloring extends over the attached cycle by alternating two adjacent target colors; conversely restrict a coloring. An empty source input can be replaced by a fixed yes-instance $H=C_4$. Choose a cyclic order of the edges incident to each source vertex.
+    
+For even $c$ also orient the source edges so each vertex has positive indegree. In each connected component choose a cycle, orient it cyclically, and orient a spanning forest rooted at that cycle outward; orient leftover edges arbitrarily. Every vertex has an incoming edge. This orientation is only construction bookkeeping.
+    
+Choose a prime $R>\max(2,s,\Delta(H))$ of polynomial size by Bertrand's postulate, using trial division to find it in an interval of twice this bound. All clones below are indexed by $a\in\mathbb Z/R\mathbb Z$.
+\section{The shared outer connector construction}
+For each source edge $e=uv$ and clone $a$ create two agents $x_{e,a},y_{e,a}$, disjoint across different pairs $(e,a)$. In the even case order the endpoints so $u$ is the head of its chosen orientation; in the odd case order them arbitrarily. Define entrances $E$ and exits $L$ of the two incidences by
+\[
+\begin{aligned}
+ E(u,e,a)&=x_{e,a}, &L(u,e,a)&=y_{e,a},\\
+ E(v,e,a)&=y_{e,a}, &L(v,e,a)&=x_{e,a}.
+\end{aligned}
+\]
+For each vertex $w$ of $H$, let $f$ be the cyclic successor of an incident edge $e$ at $w$. For each clone $a$ and each rank $r=1,\ldots,s$ add an acceptable edge
+\[
+ L(w,e,a)\longrightarrow E(w,f,a+s-r),
+\tag{3}
+\]
+where the arrow gives rank $r$ at its first endpoint and rank $c+1-r$ at its second. These are ordinary undirected acceptable pairs with indicated endpoint ranks.
+    
+Each agent is an exit at one source incidence and an entrance at the other. The offsets $s-r$ are distinct modulo $R$ and the rank-$s$ connector has offset zero. Thus each agent has one edge at each top rank, and by the bijectivity of shifts, one at each bottom rank. In particular rank-$1$ outgoing edges give every vertex a top-choice predecessor.
+    
+All these edges are simple. The source minimum degree ensures $f\ne e$, so each connector joins different source-edge groups. From any tail, distinct ranks have distinct heads by the inequivalent clone offsets. If two connectors were reverse edges between the same agents, their distinct source edges $e,f$ would have to share both endpoints: reversing exit and entrance roles changes each incidence to its other source endpoint. This is impossible in a simple source graph. The middle connectors to be added below always stay within one source-edge group, so cannot duplicate outer connectors.
+\section{Odd requested number}
+Let $c=2s+1$. At each clone pair add the edge $x_{e,a}y_{e,a}$ with rank $s+1$ at both endpoints. All ranks are now present once at each vertex; the acceptability graph is simple $c$-regular and complementary-ranked, with every vertex someone's top choice.
+    
+Suppose there are $c$ disjoint stable matchings. For each source vertex $w$ and fixed clone $a$, equation (2) propagates equal top and bottom sets from each exit to the next entrance. Equation (1) at each middle edge says
+\[
+ T(x_{e,a})=B(y_{e,a}),\qquad T(y_{e,a})=B(x_{e,a}).
+\tag{4}
+\]
+It identifies the bottom set at an entrance with the top set at its exit. Following the cyclic incidence order therefore gives a common set $A(w,a)$ on all entrances and exits of that trajectory. Choose clone zero for every $w$. At a source edge $e=uv$, agent $x_{e,0}$ has bottom set $A(u,0)$ and top set $A(v,0)$; they are disjoint. Hence $w\mapsto A(w,0)$ is a homomorphism from $H$ to $K$.
+    
+Conversely suppose given such a homomorphism $w\mapsto A(w)$. Sort each set in increasing color order and assign its $r$th color to every outgoing rank-$r$ connector in (3) associated with incidence at $w$. These assignments hold for all clones. Each agent has the sorted set of its exit incidence in its top ranks, and the reverse-sorted set of its entrance incidence in its bottom ranks. At any source edge $uv$, disjointness leaves exactly one unused color; give it to each middle edge of that group. Every agent sees all $c$ colors once, so this is a proper edge-coloring. At each outer connector the better prefix at its tail is the first $r-1$ sorted colors of the source set, and the worse suffix at its head is that very set. Equation (1) holds. At each middle edge equation (4) follows directly from the entrance/exit assignment. Every matching is stable by Lemma~\ref{lem:criterion}.
+\section{Even requested number}
+Let $c=2s+2$. There are now two middle ranks, $s+1$ and $s+2$. At every source edge $e$ add both middle connector types
+\[
+ x_{e,a}\longrightarrow y_{e,a},\qquad
+ y_{e,a}\longrightarrow x_{e,a+1},
+\tag{5}
+\]
+for every clone $a$, giving each tail rank $s+1$ and each head rank $s+2$. Since $R>1$, each agent has two distinct middle neighbors. They lie in the same source-edge group, whereas outer connectors join different groups. This gives a simple $c$-regular complementary-rank graph, with strict preferences.
+    
+If $c$ disjoint stable matchings exist, equation (1) applied to (5) gives
+\[
+ T(x_{e,a})=B(y_{e,a}),\qquad
+ T(y_{e,a})=B(x_{e,a+1}).
+\tag{6}
+\]
+At the incidence of $u$ (the head of the source orientation), the bottom set of entrance $x_{e,a}$ transfers to the top set of exit $y_{e,a-1}$: the clone decreases by one. At incidence $v$, the bottom set of entrance $y_{e,a}$ transfers to the top set of exit $x_{e,a}$ without changing clone. Rank-$s$ outer connectors give (2) and do not change clone. Thus traversing once around all the incidences of a source vertex $w$ changes clone by $-d^-(w)$, where $d^-(w)$ is its positive indegree in the chosen orientation.
+    
+Because $R$ is prime and $0<d^-(w)<R$, full traversals generate every clone index. Consequently every entrance bottom set and exit top set at $w$, across all its incidences and clones, has the same value $A(w)$. At every source edge $uv$ the top and bottom sets of either agent in the group are $A(u),A(v)$ in one order. They are disjoint, yielding a homomorphism to $K$.
+    
+For the converse, given a homomorphism with sets $A(w)$, assign all outer connectors as in the odd case, independently of clone. At each source edge $e=uv$ there are now exactly two colors outside $A(u)\cup A(v)$. Assign one to every middle connector $x_{e,a}\to y_{e,a}$ and the other to every connector $y_{e,a}\to x_{e,a+1}$. Every agent sees both middle colors, so sees every color once. At outer connectors, (1) holds by the same sorted/reverse-sorted order. At a middle connector the better prefix at its tail is precisely the top $s$-set; the worse suffix at its head is the bottom $s$-set. These sets coincide by the incidence assignments and the fact that all clones use the same source set. Thus (1) holds everywhere, proving stability of the $c$ perfect matchings.
+    
+Both constructions have $2R|E(H)|$ agents, and a polynomial number of edges and list entries. Computing all cyclic orders, the orientation, and $R$ takes polynomial time for fixed $c$. Both directions of the reductions are exact, so the fixed-target hardness gives NP-hardness for every $c\geq3$ at $\Delta=c$. Membership in NP follows by checking the requested matchings, disjointness, and blocking pairs.
+\section{Cubic completion closes the two-matching threshold}
+When $c=3$ in the odd construction, $s=1$ and the resulting instances are simple cubic. More generally consider any simple cubic instance where the top-choice arcs form a permutation, are bottom at their heads, and remaining edges are middle at both endpoints. As before every stable matching is perfect.
+\begin{lemma}\label{lem:completion}
+On this cubic class, any two edge-disjoint stable matchings complete to three.
+\end{lemma}
+\begin{proof}
+Color the two perfect matchings $1,2$ and unused edges $0$. Each vertex sees all three colors exactly once and unused edges form a perfect matching. At a middle edge $xy$ of color $j$, if the two bottom colors differ, they are also the two remaining colors and (4) holds with singleton sets. If both bottom colors coincide in a selected color $1$ or $2$, the middle edge blocks that matching, impossible. The only possible exception to (4) is therefore when both bottom colors are $0$, in which case the top colors both have the same nonzero color.
+    
+The following successor map is a permutation of the directed top--bottom arcs: from an arc entering $x$, proceed to the outgoing arc at its middle mate $y$. In particular every arc lies on a finite circuit of this map. At each continuation the indicator of nonzero color is unchanged if (4) holds, and changes from zero to one if the exceptional case holds. A nondecreasing indicator on a finite circuit is constant; no exceptional case can occur. Therefore (4) holds everywhere. The complete coloring gives three stable matchings by Lemma~\ref{lem:criterion} (or the direct middle-edge blocking check).
+\end{proof}
+The odd $c=3$ reduction is from $KG(3,1)=K_3$, so it proves NP-hardness at cubic degree also for two disjoint stable matchings, by Lemma~\ref{lem:completion}. A triple always contains a pair. This closes the second hardness threshold.
+    
+For the polynomial boundary, the standard matched-set invariance for stable roommates (also \cite{AB}, Proposition 3) states that any two stable matchings cover the same vertices. In a disjoint pair on $\Delta\leq2$, a matched vertex must have two distinct partners, both also matched. Therefore every component containing a matched vertex is a cycle; its length must be even to possess a perfect matching. A component containing an acceptable edge and no matched vertices would have a blocking pair. Hence all nonisolated components must be even cycles, and in each the two alternating perfect matchings are the only possible disjoint pair. We can test stability of both directly and combine the local pairs if all pass. Edgeless graphs have only the empty matching, so no pair of distinct matchings. For $c\geq3$ and $\Delta<c$, source Lemma 22 bounds the possible disjoint stable family by $\Delta$ whenever an acceptable edge is present; the matched-set invariance also gives this immediately. These facts prove Theorem~\ref{thm:main}.
+\section{Scope and credit}
+The fixed-target graph homomorphism theorem and the hardness of Kneser coloring are classical \cite{HN}. The proof contribution is the exact encoding by complementary preference ranks and circuit consistency, including the even-degree clone shift. The source question concerns the list-length boundary, which is the scope of Theorem~\ref{thm:main}; this paper makes no claim on the source's separate treewidth or approximation questions.
+    
+This manuscript was developed with substantial AI assistance. Its arguments have undergone internal mathematical checks; historical priority and external expert review remain open.
+\begin{thebibliography}{9}
+\bibitem{AB} D. Antony and A. R. Borse, \emph{Edge-Disjoint Stable Matchings in the Stable Roommates Problem: A Complexity Dichotomy}, arXiv:2612.40845v1 (2026), \url{https://arxiv.org/abs/2612.40845}.
+\bibitem{HN} P. Hell and J. Ne\v{s}et\v{r}il, On the complexity of $H$-coloring, \emph{Journal of Combinatorial Theory, Series B} 48 (1990), 92--110, \href{https://doi.org/10.1016/0095-8956(90)90132-J}{doi:10.1016/0095-8956(90)90132-J}.
+\end{thebibliography}
+\end{document}

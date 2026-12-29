@@ -11,3 +11,6 @@ A separate scalable cyclic-gadget theorem in the same manuscript gives hardness 
 Developed with substantial AI assistance.
 
 PDF SHA-256: 9cfd13ad254740fbb082ab925b339a18decba21e873ae346a603f8015216e500.
+
+
+**Subsequent complete result:** [sharp decision threshold for every fixed c≥2](../Antony-Borse-DisjointStableRoommates-AllFixedC-SharpThreshold-20261229/README.md) establishes the remaining c≥4 boundary; this earlier manuscript remains unchanged and useful for its scalable-port construction.
