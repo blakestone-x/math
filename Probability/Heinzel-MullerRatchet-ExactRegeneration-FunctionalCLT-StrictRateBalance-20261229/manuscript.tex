@@ -1,0 +1,228 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pbb}{\mathbb P}
+\newcommand{\Sstar}{\mathcal S}
+\title{Fluctuations of Muller's ratchet: all-moment regeneration, functional central limit theorem and strict rate balance}
+\author{Blake Stone\\Independent research, with substantial AI assistance}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Heinzel recently proved that the infinite-dimensional Fleming--Viot model of Muller's ratchet has a deterministic positive asymptotic rate. We strengthen this to a nondegenerate functional central limit theorem for every initial state in the same class, with fixed positive selection, mutation and population parameters. An exponential descent estimate upgrades the source return-time construction to all polynomial moments. A deterministic-duration minorization on a zero-click event, available inside Heinzel's proof, yields genuinely independent and identically distributed blocks of elapsed time and counts of lost classes and clicks. The centered count vector has a Brownian limit with explicit regenerative covariance and strictly positive marginal variances. The absolute mean mutation load has the same limiting fluctuations as the number of lost classes. We also identify the stationary variance balance rigorously, showing that the ratchet rate is strictly smaller than the mutation rate. This is a fixed-parameter stochastic limit theorem, not a large-population approximation.
+\end{abstract}
+
+\section{Model and main results}
+Fix $\alpha,\lambda,N>0$, respectively the selection coefficient, mutation rate and population parameter. We adopt the model and initial state space of Heinzel \cite{Heinzel}:
+\begin{equation}\label{model}
+ dX_k=\left[\alpha(\kappa_1(X)-k)X_k+\lambda(X_{k-1}-X_k)\right]dt
+ +\sum_{\ell\ne k}\sqrt{X_kX_\ell/N}\,dW_{k\ell},\quad k\ge0,
+\end{equation}
+where $X_{-1}=0$, $W_{k\ell}=-W_{\ell k}$ are independent standard Brownian drivers for unordered pairs, and $X$ is a probability vector with $\kappa_1(x)=\sum kx_k$. Write $\kappa_2(x)=\sum(k-\kappa_1(x))^2x_k$. The initial state belongs to
+\[
+ \mathbb S^\circ=\{x:\text{$x$ probability on $\mathbb N_0$ and }
+             \sum_k e^{\xi k}x_k<\infty\text{ for every real }\xi\}.
+\]
+The source establishes well-posedness via earlier work of Pfaffelhuber et al.\ and Audiffren--Pardoux \cite{AP}. Define
+\[
+ K^*(t)=\min\{k:X_k(t)>0\},\quad
+ Y_k(t)=X_{K^*(t)+k}(t),\quad \Sstar=\{y\in\mathbb S^\circ:y_0>0\}.
+\]
+Let $\tau_n$ be the successive click times of $K^*$, with $\tau_0=0$, and $Z_n=Y(\tau_n)$ the click chain. The number of click events through $t$ is $C(t)$; each event loses at least one class. Thus $K^*(t)-K^*(0)$ counts lost classes, not necessarily the same as $C(t)$. Write
+\[
+ A(t)=(K^*(t)-K^*(0),\,C(t)).
+\]
+Heinzel \cite[Theorems 1.1, 2.9]{Heinzel} proves $K^*(t)/t\to\gamma\in(0,\lambda]$ almost surely, with deterministic $\gamma$ independent of the initial state, using positive Harris recurrence of the click chain.
+
+\begin{theorem}\label{fclt}
+For every initial state in $\mathbb S^\circ$ there are deterministic $g=(\gamma,g_2)$ with $g_2>0$ and a finite positive-semidefinite covariance matrix $\Sigma$, both diagonal entries strictly positive, such that
+\[
+ \left\{\frac{A(Tt)-gTt}{\sqrt T}:t\ge0\right\}
+ \ \Longrightarrow\ \{B_\Sigma(t):t\ge0\}
+\]
+in $D([0,\infty),\mathbb R^2)$ with the $J_1$ topology, where $B_\Sigma$ is Brownian motion with covariance $\E B_\Sigma(t)B_\Sigma(t)^{\mathsf T}=t\Sigma$. In particular the class-loss coordinate has positive asymptotic variance $\sigma^2=\Sigma_{11}$. The first-coordinate limit is unchanged if one instead centers and scales the mean load, namely
+\[ (\kappa_1(X(Tt))-\gamma Tt)/\sqrt T. \]
+
+There is a regeneration construction with post-initial independent identically distributed block durations $D_i>0$ and count vectors $R_i\in\mathbb N_0^2$, all polynomial moments finite, and
+\begin{equation}\label{cov}
+ g=\frac{\E R_i}{\E D_i},\qquad
+ \Sigma=\frac{\operatorname{Cov}(R_i-gD_i)}{\E D_i}.
+\end{equation}
+No full-rank assertion for $\Sigma$ is required.
+\end{theorem}
+
+Let $\widetilde\nu$ be the invariant law of the click chain from \cite[Proposition 2.8]{Heinzel}, and $\overline T=\int\widetilde\nu(dy)\E_y\tau_1$. Define a probability measure on relative states by
+\begin{equation}\label{pi}
+ \pi(F)=\frac1{\overline T}\int_{\Sstar}\widetilde\nu(dy)
+               \E_y\int_0^{\tau_1}F(Y(s))\,ds
+\end{equation}
+for nonnegative measurable functions $F$, and extend to bounded signed $F$ by linearity.
+\begin{theorem}\label{strict}
+The probability measure $\pi$ is invariant for $Y$. For every initial state, time averages of each bounded measurable observable converge almost surely to its $\pi$ mean. Moreover,
+\[
+ \frac1t\int_0^t\kappa_2(Y(s))\,ds\longrightarrow\pi(\kappa_2)
+ \quad\text{almost surely},\qquad
+ 0<\pi(\kappa_2)<\infty,\qquad
+ \gamma=\lambda-\alpha\pi(\kappa_2)\in(0,\lambda).
+\]
+\end{theorem}
+
+\section{Source estimates and the descent lemma}
+We shall use the source's estimates as input, rather than reprove its difficult recurrence arguments. Its Lemma 2.6 permits strong Markov restart in relative coordinates at any finite stopping time. Write $k=\kappa_1(y)$ for a restart state $y\in\Sstar$ with relative initial $K^*=0$. By the first-moment stochastic equation of Audiffren--Pardoux \cite[Eq.\ (1.3) and Section 2.2]{AP},
+\begin{equation}\label{mean}
+ \widehat\kappa(t)=k+\lambda t-\alpha I(t)+M_t,\quad
+ I(t)=\int_0^t\kappa_2(Y(s))\,ds,\quad
+ [M]_t=I(t)/N,
+\end{equation}
+where $\widehat\kappa(t)=\kappa_1(X(t))\ge0$ and $M$ is a continuous local martingale. Also $\widehat\kappa(t)=K^*(t)+\kappa_1(Y(t))$. This identity uses shift invariance of the variance under translation of labels. In the following, every restart is in coordinates relative to its starting fittest class.
+
+Heinzel's Lemma 2.5 (from \cite{AP}) gives the uniform path bound
+\begin{equation}\label{overshoot}
+ V=\sup_{t\ge0}(\widehat\kappa(t)-k-\lambda t)^+,\qquad
+ \Pbb_y(V>u)\le e^{-2\alpha Nu},\quad u>0 .
+\end{equation}
+Her Theorem 2.1(A) and Proposition 2.7(A) give a uniform exponential tail for the next click time and $\sup_y\E_y\tau_1\le T_*:=t_0/p_0$. In Theorem 3.2 she proves that for some $R_0<\infty$,
+\begin{equation}\label{source-stop}
+ \sigma_0=\inf\{t\ge0:\kappa_1(Y(t))\le R_0\},\quad
+ \zeta=\sigma_0\wedge\tau_1,\qquad
+ \sup_y\E_y\zeta\le\frac1{4\lambda}.
+\end{equation}
+Thus $\zeta$ has a uniform exponential tail as well since $\zeta\le\tau_1$.
+
+\begin{lemma}\label{descent}
+There are constants $\theta,\eta>0$ and $B<\infty$ such that
+\[
+ \E_y e^{\eta(\sigma_0+J)}\le B e^{\theta k},
+\]
+where $J$ counts clicks strictly before $\sigma_0$. For every real $p\ge1$, the time plus class losses until the first strictly later click after $\sigma_0$ has $p$th moment at most $B_p(1+k)^p$. At that terminal click, the relative mean has a uniform exponential moment and expectation at most
+\[
+ R_1=R_0+\lambda T_*+(2\alpha N)^{-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+For small $\theta>0$ with $\theta<2\alpha N$, put $U(t)=\exp(\theta(\widehat\kappa(t)-k))$. By \eqref{mean}, It\^o's formula gives a drift bounded above by $\theta\lambda U(t)$: the coefficient of $U\kappa_2(Y)$ is $-\theta\alpha+\theta^2/(2N)\le0$. On stopping at $\zeta$ and localizing the martingale at bounded stopping times, Fatou's lemma yields
+\[
+ \E_y U(\zeta)\le1+\theta\lambda\E_y\int_0^\zeta U(s)\,ds.
+\]
+All time integrals are finite: \eqref{overshoot} bounds $U(s)\le e^{\theta(\lambda\zeta+V)}$ for $s\le\zeta$, and $\zeta,V$ have uniform exponential moments at some positive exponent, jointly after decreasing the exponent and using Cauchy--Schwarz. This bound justifies taking the localized stopping times to $\zeta$. Moreover, uniformly in $y$ as $\theta\downarrow0$,
+\[
+ \E_y[\zeta e^{\theta(\lambda\zeta+V)}]\le\E_y\zeta+B\theta
+ \le (4\lambda)^{-1}+B\theta.
+\]
+Indeed $e^{\theta u}-1\le\theta u e^{\theta u}$ for $u\ge0$ and the required exponentially weighted moments are uniformly bounded. Consequently
+$\E_y U(\zeta)\le1+\theta/4+B\theta^2$. The same bounds give, for sufficiently small $\eta>0$,
+\[
+ \E_y[U(\zeta)e^{\eta\zeta}]\le1+\theta/4+B\theta^2+B'\eta,
+\]
+since the additional expectation is bounded by
+$\E_y[e^{\theta(\lambda\zeta+V)}(e^{\eta\zeta}-1)]\le B'\eta$.
+
+On the event $\tau_1<\sigma_0$, the click lowers the relative mean by at least one, so
+\begin{equation}\label{contract}
+ \E_y[e^{\eta(\zeta+1)}e^{\theta\kappa_1(Y(\zeta))};
+                \tau_1<\sigma_0]\le r e^{\theta k},\qquad
+ r=e^{-\theta+\eta}(1+\theta/4+B\theta^2+B'\eta)<1,
+\end{equation}
+by choosing $\theta$ small and then $\eta$ sufficiently smaller. On the event $\sigma_0\le\tau_1$ we terminate (including equality), and $\E e^{\eta\zeta}$ is uniformly bounded.
+
+Restart at every click before $\sigma_0$. By the strong Markov property and \eqref{contract}, after $n$ failed attempts the expectation of the product of $e^{\eta(\text{elapsed time}+n)}$ and $e^{\theta\kappa_1(\text{current state})}$, on the event of these failures, is at most $r^n e^{\theta k}$. In particular there are almost surely only finitely many failures. Summing terminating-branch expectations, each bounded by a uniform constant times this estimate, proves the exponential bound in the lemma. Markov's inequality gives $\Pbb_y(\sigma_0>t)\le\min(1,Be^{\theta k-\eta t})$; integration split at a quantity linear in $1+k$ proves $\E_y\sigma_0^p\le B_p(1+k)^p$.
+
+At $\sigma_0$, the attained value of the relative mean is at most $R_0$, as in the source descent construction. Restart then and wait to the first strictly later click (even if $\sigma_0$ itself is a click). Its additional duration $S$ has uniform exponential tail. Total time $D_d$ until this terminal click has the same $p$-moment bound. The total class losses during it are at most $k+\lambda D_d+V$ by \eqref{overshoot} and nonnegativity of relative mean, so their moments have the same bound. At the terminal click the relative mean is bounded by $R_0+\lambda S+V'$ using the restart at $\sigma_0$, where $V'$ has the same uniform tail as \eqref{overshoot}. This proves its uniform exponential moment and the displayed expectation bound. No independence between waiting times and path overshoots is used.
+\end{proof}
+
+\section{All polynomial moments of returns to the small set}
+Use $C_0=\{y:\kappa_1(y)\le2R_1\}$ and the source's small set
+\[
+ C_{**}=\{y\in\Sstar:y_0\ge1/2,\ \sum_k k^2y_k\le R_2\}.
+\]
+Here $R_1$ is the same constant used in \cite[Theorem 3.4]{Heinzel}, and $R_2$ is as in its Proposition 3.18. The latter gives $h,p_{\mathrm{acc}}>0$ such that from every $y\in C_0$, with probability at least $p_{\mathrm{acc}}$ some future click lands in $C_{**}$ within time $h$.
+
+\begin{lemma}\label{small}
+From any $y\in\Sstar$, the time plus total class losses until a future click in $C_{**}$ has $p$th moment at most $B_p(1+\kappa_1(y))^p$ for each $p\ge1$. If initially in $C_{**}$ we may instead stop immediately.
+\end{lemma}
+\begin{proof}
+First iterate the descents from Lemma~\ref{descent} until one ends in $C_0$. The terminal mean has expectation at most $R_1$, so each conditional probability of failure is at most $1/2$. Its exponential moment is uniform in the starting state. For clarity construct all successive descent trials even after a first success. Let $A_j$ be the combined time and class-loss cost of the $j$th descent, numbered from zero, and $H_j$ the event that no earlier trial succeeded. Then $\Pbb(H_j)\le 2^{-j}$. For $j\ge1$, $\E A_j^{2p}$ is uniformly bounded by the previous terminal mean's uniform moment and Lemma~\ref{descent}, whereas $\E A_0^p\le B_p(1+k)^p$. H\"older's inequality gives
+\[
+ \|\mathbf1_{H_j}A_j\|_p\le \Pbb(H_j)^{1/(2p)}\|A_j\|_{2p}.
+\]
+Minkowski and geometric summation bound the moment of the cost until a future click in $C_0$ by $B_p(1+k)^p$.
+
+From a state in $C_0$, run a window of length $h$ and stop if a click lands in $C_{**}$. Otherwise return to the next click in $C_0$ and repeat. In the window, the lost classes and relative mean at time $h$ are bounded by $2R_1+\lambda h+V$, with uniform exponential tails. The return-to-$C_0$ bound just proved, conditional on the state at time $h$, gives a uniform bound on each $p$th moment of the combined window and return cost. Again construct full unsuccessful-or-successful trial costs and continue trials even after success for the purpose of bounding the stopping time. Each trial starts in $C_0$; the chance that all of its predecessors fail is at most $(1-p_{\rm acc})^j$. The preceding H\"older--Minkowski argument applies verbatim. Together with the initial cost to enter $C_0$, this proves the assertion from arbitrary initial states.
+\end{proof}
+
+\section{Independent time/count regeneration at a deterministic no-click probe}
+A minorization of the click-chain endpoint alone need not make transition rewards independent of the next regeneration state. We avoid this issue using a stronger minorization established explicitly inside the source proof. For any fixed $t_1>0$, \cite[Lemma 4.2 and proof of Theorem 2.1(C), lines 1001--1020]{Heinzel} gives a finite measure $\psi_*$ of positive mass on $\Sstar$ such that for $y\in C_{**}$,
+\begin{equation}\label{noclick}
+ \Pbb_y(Y(t_1)\in B,\ \tau_1>t_1)\ge e^{-N\alpha^2t_1R_2}\psi_*(B),
+ \qquad B\subseteq\Sstar\text{ Borel}.
+\end{equation}
+The source pushes this through the next-click kernel for its click-chain minorization; we keep the no-click endpoint measure itself. Write $\varphi=\psi_*/\psi_*(\Sstar)$ and choose $\varepsilon\in(0,1)$ at most the minorization mass.
+
+We may choose $t_1$ sufficiently small that $\varphi(C_{**})>0$. To see this, the measure $\psi_*$ in source Lemma 4.2 is a pushforward of the neutral process from $\delta_0$ at time $t_1$ with strictly positive finite weight on $\Sstar$ (its explicit weight is $2^{-U_{t_1}}q_*$, with finite ancestry count and finite mutation integral). In the neutral process, $\E X_0(t_1)=e^{-\lambda t_1}$ and the second moment of the sampled mutation number is $\lambda t_1+(\lambda t_1)^2$ because that number is Poisson$(\lambda t_1)$; see the source proof of positivity of $\psi_*(\Sstar)$, lines 1021--1025. Thus
+\[
+ \Pbb(X_0(t_1)<1/2)\le2(1-e^{-\lambda t_1}),\qquad
+ \Pbb\Big(\sum k^2X_k(t_1)>R_2\Big)\le
+ \frac{\lambda t_1+(\lambda t_1)^2}{R_2}.
+\]
+Their sum is less than one for small $t_1$. The neutral state has all exponential moments almost surely by the same Poisson sampling expectation and a countable sequence of moment parameters. This proves positive probability of $C_{**}$ and hence positive $\varphi$ mass there.
+
+At a state $y\in C_{**}$, run the actual process for a fixed probe duration $t_1$. By \eqref{noclick}, split the no-click endpoint subprobability into $\varepsilon\varphi$ and a residual measure. Equivalently, using an independent uniform coin on the extended space, accept a regeneration on the no-click event at the probe's end with probability equal to the Radon--Nikodym derivative of $\varepsilon\varphi$ relative to its no-click endpoint subprobability (reject if there was a click). The measurable dominated-kernel derivative exists on the source standard Borel state space; one may also disintegrate the full no-click path law by its endpoint and perform the same split on paths. This preserves the original process law. Conditionally on the pre-probe history,
+\begin{equation}\label{split}
+ \Pbb(\text{success},\,Y(\text{probe end})\in B\mid
+          \text{pre-probe history})=\varepsilon\varphi(B).
+\end{equation}
+After failure return to a future click in $C_{**}$ using Lemma~\ref{small}, or probe immediately if the end state already belongs to $C_{**}$. After success declare a regeneration at probe end and continue by the same procedure, starting a probe immediately whenever the current state belongs to $C_{**}$. An arbitrary initial state first reaches $C_{**}$ or starts probing if already there. These are stopping times in the enlargement by independent splitting randomness, and strong Markov restart applies because this external randomness does not change the conditional future process kernel.
+
+Every probe starts with $\kappa_1\le\sqrt{R_2}$. Its duration is fixed; its lost classes and terminal mean are bounded by $\sqrt{R_2}+\lambda t_1+V$ and have uniform all-order moments. After failure the subsequent return cost has uniform all-order moments by Lemma~\ref{small} and the endpoint mean bound. The probability of failing $j$ probes is $(1-\varepsilon)^j$, by \eqref{split}. The stopped Minkowski--H\"older argument of Lemma~\ref{small} therefore gives uniform all polynomial moments for the time and class losses from a probe start to regeneration. Initial entrance has the corresponding bound by Lemma~\ref{small}. The state $\varphi$ has all relative-mean moments, since $\varepsilon\varphi$ is dominated by the probe endpoint law from any fixed $y\in C_{**}$ and that law has the uniform mean bound. Therefore the combined time and counts from a regeneration to the next have all polynomial moments. Every block has duration at least $t_1$.
+
+We now check the required independence. On a successful probe, the contributed duration and count rewards are exactly $(t_1,0,0)$, because acceptance was restricted to no-click paths. Hence, conditionally on success, the endpoint in \eqref{split} is independent of the full pre-probe history and of the total \emph{duration and counts} of the block just ending: all previous block contributions were known before the successful probe and its terminal contribution is deterministic. Sum \eqref{split} over the index of the first successful probe (the prior failures and current running reward are measurable before each probe). This proves independence of the regeneration endpoint from all past block durations and count vectors, and proves that the endpoint law is exactly $\varphi$. Strong Markov and fresh splitting coins now give independent identically distributed post-initial aggregate block vectors $(D_i,R_i)$, with finite all-order moments as asserted. There is no claim that the path of the successful probe is independent of its own endpoint, or that general transition marks are independent under an arbitrary split-chain construction. Only elapsed time and counts are required here.
+
+\section{Renewal reward invariance principle}
+Let $d=\E D_i>0$ and $r=\E R_i$, where $R_i$ records lost classes and number of clicks. By the iid renewal reward strong law, $r_1/d=\gamma$ by the source's rate theorem. Also $r_2>0$: $r_1>0$ and every positive class loss requires a click. Put $g=r/d$. There is an immediate successful probe after a regeneration with probability $\varepsilon\varphi(C_{**})>0$; on that event $D_i=t_1$, $R_i=(0,0)$. For each marginal the centered reward $R_{ij}-g_jD_i$ is then $-g_jt_1<0$, but its overall expectation is zero. Thus each marginal has strictly positive finite variance.
+
+For the vector limit, apply multivariate iid Donsker to the centered block rewards $R_i-gD_i$. The inverse renewal strong law gives $n(Tt)/T\to t/d$ uniformly on compact intervals almost surely, where $n(\cdot)$ is the number of completed post-initial blocks. This follows by the monotone inverse of the partial sums of durations and continuity of the linear limit. The random time-change theorem gives Brownian covariance \eqref{cov}. To transfer to the true cumulative counts, the residual contribution of the incomplete current block in each count is bounded by its complete block count, since counts are nondecreasing; the residual deterministic centering is bounded by $|g|D_i$. The number of blocks by time $Tt$ is deterministically at most $Tt/t_1+1$. Hence for any $p>2$, the maximum of these residual bounds over a compact rescaled time interval divided by $\sqrt T$ tends to zero in probability, by a union bound and the finite $p$th moments. The initial delayed block is finite almost surely with these moments as well, so is negligible at this scale. This proves the $J_1$ functional limit with continuous limiting paths. The argument is the classical cumulative-process renewal reward method \cite{GW}; the new work here is to produce independent aggregate blocks and their required moments for \eqref{model}.
+
+Within a block the relative mean is bounded by its starting relative mean plus $\lambda D_i+V$ by fresh restart and \eqref{overshoot}. The starting state has law $\varphi$, so the supremum of relative mean on any block has uniform moments of every order. No independence of the within-block maxima is required for a union bound: their maximum divided by $\sqrt T$ tends to zero in probability over the $O(T)$ blocks in a compact rescaled interval. Since $\kappa_1(X)=K^*+\kappa_1(Y)$, this proves the joint mean-load limit and Theorem~\ref{fclt}.
+
+\section{Exact stationary variance balance}
+Start the click chain in its invariant law $\widetilde\nu$, with labels shifted to $K^*(0)=0$. The source Proposition 2.8 gives $\int\kappa_1\,d\widetilde\nu<\infty$. Its Theorem 2.9 gives $\overline T<\infty$ and the integrable mean lost-class reward $\overline{\Delta K}=\int\widetilde\nu(dy)\E_y\Delta K_1^*$, with $\gamma=\overline{\Delta K}/\overline T$.
+
+First localize $\tau_1$ in \eqref{mean} by bounded times and martingale-bracket stopping times. Nonnegativity of $\widehat\kappa$ at the stopped time and mean zero of the stopped martingale give
+\[
+ \alpha\E_y I(\tau_1\wedge\text{localizer})
+ \le\kappa_1(y)+\lambda\E_y\tau_1 .
+\]
+Monotone convergence as localization increases proves $\E_y I(\tau_1)<\infty$ and the same bound. Integrating $\widetilde\nu$ gives finite stationary expected cycle variance integral. Now $M$ stopped at $\tau_1$ is square-integrable with mean zero, as its expected bracket is $\E I(\tau_1)/N<\infty$. Since $\widehat\kappa(\tau_1)=\kappa_1(Z_1)+\Delta K_1^*$, taking expectation in \eqref{mean} under $\widetilde\nu$ and cancelling the two equal stationary mean terms gives
+\[
+ \overline{\Delta K}=\lambda\overline T-
+       \alpha\int\widetilde\nu(dy)\E_y I(\tau_1).
+\]
+This is exactly $\gamma=\lambda-\alpha\pi(\kappa_2)$.
+
+For every restart state $y\in\Sstar$, $\tau_1>0$ almost surely by coordinate continuity and $y_0>0$. If $I(\tau_1)=0$, the variance identity
+$\kappa_2=(1/2)\sum_{i,j}(i-j)^2 X_iX_j$ would imply that every product $X_iX_j$, $i\ne j$, vanishes almost everywhere before $\tau_1$, hence everywhere there by continuity. Thus the state is pure at all times before $\tau_1$ and the continuous coordinates force it to remain the single pure state $\delta_0$. This is impossible on a positive interval: there the $X_1$ equation has constant drift $\lambda$ and zero martingale bracket. Rigorously on the event of purity through a positive rational time $q<\tau_1$, the continuous local martingale with bracket zero through $q$ equals zero there (by Brownian time change); the equation then yields $X_1(q)=\lambda q>0$. Countably many rational horizons exclude the event. Thus $I(\tau_1)>0$ almost surely, and $\pi(\kappa_2)>0$. With the source's positive rate, the strict bound follows.
+
+Finally, the source Lemma 2.6(b,c), Proposition 2.8 and Theorem A.3(e) give the positive-Harris marked-cycle law of large numbers for any measurable cycle reward of finite invariant expectation. Apply this to the nonnegative variance integral and use $\tau_n/n\to\overline T$ and nonnegativity to squeeze cumulative integrals between adjacent clicks. This gives the all-start variance time average. Applying the same argument to each bounded nonnegative, and hence bounded signed, state observable gives the time averages against \eqref{pi}. To verify invariance, for bounded measurable $f$ and the relative-state kernel $P_s$, dominated convergence of the time averages gives
+\[
+ \pi(P_s f)=\lim_{T\to\infty}\frac1T\int_0^T \E_x P_s f(Y(t))\,dt
+ =\lim_{T\to\infty}\frac1T\int_s^{T+s}\E_x f(Y(t))\,dt=\pi(f).
+\]
+Thus Theorem~\ref{strict} holds. This makes rigorous the speed--variance relation already suggested by the classical mean-mutation equation, rather than proposing a new formal moment equation.
+
+\section{Scope and attribution}
+The result is for the precise source Fleming--Viot model at fixed $\alpha,\lambda,N>0$ and all initial states from its $\mathbb S^\circ$. We use Heinzel's recurrence and deterministic no-click minorization as established inputs, Audiffren--Pardoux's earlier mean-dynamics and path estimates, and classical renewal reward fluctuation theory. The relationship between profile variance and speed is already motivated by Etheridge--Pfaffelhuber--Wakolbinger \cite{EPW}; our identity concerns the rigorously identified stationary time occupation measure. We do not claim a numerical closed form, selection monotonicity, large-population or weak-selection asymptotics, general geometric ergodicity, or a physical/empirical validation. The work was developed with substantial AI assistance and independently reconstructed internally. External peer review and priority remain unconfirmed.
+
+\begin{thebibliography}{9}
+\bibitem{Heinzel} C.~S. Heinzel, Existence of the rate of the ratchet, arXiv:2612.20457v1 (December 13, 2026). \href{https://arxiv.org/abs/2612.20457v1}{arXiv:2612.20457v1}.
+\bibitem{AP} J. Audiffren and E. Pardoux, Muller's ratchet clicks in finite time, \emph{Stochastic Process. Appl.} \textbf{123} (2013), 2370--2397. \href{https://doi.org/10.1016/j.spa.2013.02.008}{DOI:10.1016/j.spa.2013.02.008}.
+\bibitem{EPW} A.~M. Etheridge, P. Pfaffelhuber and A. Wakolbinger, How often does the ratchet click? Facts, heuristics, asymptotics, in \emph{Trends in Stochastic Analysis} (2009), 365--390. \href{https://doi.org/10.1017/CBO9781139107020.016}{DOI:10.1017/CBO9781139107020.016}.
+\bibitem{GW} P.~W. Glynn and W. Whitt, Limit theorems for cumulative processes, \emph{Stochastic Process. Appl.} \textbf{47} (1993), 299--314. \href{https://www-leland.stanford.edu/~glynn/papers/1993/GW93.pdf}{Author PDF}.
+\end{thebibliography}
+\end{document}
+
