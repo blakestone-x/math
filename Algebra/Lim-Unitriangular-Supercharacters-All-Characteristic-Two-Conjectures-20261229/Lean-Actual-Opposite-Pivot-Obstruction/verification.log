@@ -1,0 +1,88 @@
+Lean (version 4.30.0-rc1, x86_64-unknown-linux-gnu, commit 714601baf118066cbf3f282361339c6d06665b2a, Release)
+Fresh proof build directory /tmp/lim-pivots-build.fqrzLM
+'LimPivots.prefix_card_ge_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimPivots.suffix_card_ge_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimPivots.common_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimPivots.triangular_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimPivots.opposite_pivot_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimPivots.preimage_dimension_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimPivots.common_preimage_pivot_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimPivots.coordinate_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimPivots.bilinear_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimPivots.opposite_pivot_bilinear_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimPivots.affine_dual_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimPivots.algebra_commutator_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT0 LimOppositePivots
+LimPivots.prefix_card_ge_finrank.{u_1} {K : Type u_1} [Field K] {n : ℕ} (U : Submodule K (Fin n → K)) :
+  Module.finrank K ↥U ≤ (LimPivots.prefixPivots U).card
+LimPivots.suffix_card_ge_finrank.{u_1} {K : Type u_1} [Field K] {n : ℕ} (U : Submodule K (Fin n → K)) :
+  Module.finrank K ↥U ≤ (LimPivots.suffixPivots U).card
+LimPivots.common_pivot.{u_1} {K : Type u_1} [Field K] {n : ℕ} (U V : Submodule K (Fin n → K))
+  (hdim : n < Module.finrank K ↥U + Module.finrank K ↥V) :
+  ∃ j, LimPivots.IsPrefixPivot U j ∧ LimPivots.IsSuffixPivot V j
+LimPivots.triangular_pairing.{u_1} {K : Type u_1} [Field K] {n : ℕ} (M : Fin n → Fin n → K) (u v : Fin n → K)
+  (j : Fin n) (htri : ∀ (i k : Fin n), i < k → M i k = 0) (hu : ∀ (i : Fin n), j < i → u i = 0)
+  (hv : ∀ k < j, v k = 0) : ∑ i, ∑ k, u i * v k * M i k = u j * v j * M j j
+LimPivots.opposite_pivot_pairing.{u_1, u_2} {K : Type u_1} [Field K] {n : ℕ} {τ : Sort u_2}
+  (U V : Submodule K (Fin n → K)) (hdim : n < Module.finrank K ↥U + Module.finrank K ↥V) (M : τ → Fin n → Fin n → K)
+  (a : Fin n → K) (htri : ∀ (t : τ) (i k : Fin n), i < k → M t i k = 0) (hdiag : ∀ (t : τ) (i : Fin n), M t i i = a i)
+  (hne : ∀ (i : Fin n), a i ≠ 0) :
+  ∃ u v j, ↑u j * ↑v j * a j ≠ 0 ∧ ∀ (t : τ), ∑ i, ∑ k, ↑u i * ↑v k * M t i k = ↑u j * ↑v j * a j
+LimPivots.preimage_dimension_bound.{u_1, u_2} {K : Type u_1} [Field K] {n : ℕ} {J : Type u_2} [AddCommGroup J]
+  [Module K J] [FiniteDimensional K J] (H : Submodule K J) (A : (Fin n → K) →ₗ[K] J) :
+  n ≤ Module.finrank K ↥(Submodule.comap A H) + Module.finrank K (J ⧸ H)
+LimPivots.common_preimage_pivot_pairing.{u_1, u_2, u_3} {K : Type u_1} [Field K] {n : ℕ} {J : Type u_2} [AddCommGroup J]
+  [Module K J] [FiniteDimensional K J] {τ : Sort u_3} (H : Submodule K J) (A D : (Fin n → K) →ₗ[K] J)
+  (hcodim : 2 * Module.finrank K (J ⧸ H) < n) (M : τ → Fin n → Fin n → K) (a : Fin n → K)
+  (htri : ∀ (t : τ) (i k : Fin n), i < k → M t i k = 0) (hdiag : ∀ (t : τ) (i : Fin n), M t i i = a i)
+  (hne : ∀ (i : Fin n), a i ≠ 0) :
+  ∃ u v j, A u ∈ H ∧ D v ∈ H ∧ u j * v j * a j ≠ 0 ∧ ∀ (t : τ), ∑ i, ∑ k, u i * v k * M t i k = u j * v j * a j
+LimPivots.coordinate_expansion.{u_1} {K : Type u_1} [Field K] {n : ℕ} (u : Fin n → K) :
+  u = ∑ i, u i • LimPivots.basisVec i
+LimPivots.bilinear_expansion.{u_1, u_2} {K : Type u_1} [Field K] {n : ℕ} {J : Type u_2} [AddCommGroup J] [Module K J]
+  (A D : (Fin n → K) →ₗ[K] J) (B : J →ₗ[K] J →ₗ[K] K) (u v : Fin n → K) :
+  (B (A u)) (D v) = ∑ i, ∑ k, u i * v k * (B (A (LimPivots.basisVec i))) (D (LimPivots.basisVec k))
+LimPivots.opposite_pivot_bilinear_obstruction.{u_1, u_2, u_3} {K : Type u_1} [Field K] {n : ℕ} {J : Type u_2}
+  [AddCommGroup J] [Module K J] [FiniteDimensional K J] {τ : Sort u_3} (H : Submodule K J) (A D : (Fin n → K) →ₗ[K] J)
+  (hcodim : 2 * Module.finrank K (J ⧸ H) < n) (B : τ → J →ₗ[K] J →ₗ[K] K) (a : Fin n → K)
+  (htri : ∀ (t : τ) (i k : Fin n), i < k → ((B t) (A (LimPivots.basisVec i))) (D (LimPivots.basisVec k)) = 0)
+  (hdiag : ∀ (t : τ) (i : Fin n), ((B t) (A (LimPivots.basisVec i))) (D (LimPivots.basisVec i)) = a i)
+  (hne : ∀ (i : Fin n), a i ≠ 0) : ∃ x ∈ H, ∃ y ∈ H, ∃ c, c ≠ 0 ∧ ∀ (t : τ), ((B t) x) y = c
+LimPivots.affine_dual_obstruction.{u_1, u_2} {K : Type u_1} [Field K] {n : ℕ} {J : Type u_2} [AddCommGroup J]
+  [Module K J] [FiniteDimensional K J] (H I : Submodule K J) (A D : (Fin n → K) →ₗ[K] J)
+  (hcodim : 2 * Module.finrank K (J ⧸ H) < n) (C : J →ₗ[K] J →ₗ[K] J) (f0 : Module.Dual K J) (a : Fin n → K)
+  (htri :
+    ∀ (g : ↥I.dualAnnihilator) (i k : Fin n),
+      i < k → (f0 + ↑g) ((C (A (LimPivots.basisVec i))) (D (LimPivots.basisVec k))) = 0)
+  (hdiag :
+    ∀ (g : ↥I.dualAnnihilator) (i : Fin n), (f0 + ↑g) ((C (A (LimPivots.basisVec i))) (D (LimPivots.basisVec i))) = a i)
+  (hne : ∀ (i : Fin n), a i ≠ 0) : ∃ x ∈ H, ∃ y ∈ H, (C x) y ∈ I ∧ f0 ((C x) y) ≠ 0
+LimPivots.algebra_commutator_obstruction.{u_1, u_3} {K : Type u_1} [Field K] {n : ℕ} {Q : Type u_3} [NonUnitalRing Q]
+  [Module K Q] [FiniteDimensional K Q] [SMulCommClass K Q Q] [IsScalarTower K Q Q] (H I : Submodule K Q)
+  (A D : (Fin n → K) →ₗ[K] Q) (hcodim : 2 * Module.finrank K (Q ⧸ H) < n) (f0 : Module.Dual K Q) (a : Fin n → K)
+  (htri :
+    ∀ (g : ↥I.dualAnnihilator) (i k : Fin n),
+      i < k →
+        (f0 + ↑g)
+            (A (LimPivots.basisVec i) * D (LimPivots.basisVec k) -
+              D (LimPivots.basisVec k) * A (LimPivots.basisVec i)) =
+          0)
+  (hdiag :
+    ∀ (g : ↥I.dualAnnihilator) (i : Fin n),
+      (f0 + ↑g)
+          (A (LimPivots.basisVec i) * D (LimPivots.basisVec i) - D (LimPivots.basisVec i) * A (LimPivots.basisVec i)) =
+        a i)
+  (hne : ∀ (i : Fin n), a i ≠ 0) : ∃ x ∈ H, ∃ y ∈ H, x * y - y * x ∈ I ∧ f0 (x * y - y * x) ≠ 0
+'LimPivots.prefix_card_ge_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimPivots.suffix_card_ge_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimPivots.common_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimPivots.triangular_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimPivots.opposite_pivot_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimPivots.preimage_dimension_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimPivots.common_preimage_pivot_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimPivots.coordinate_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimPivots.bilinear_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimPivots.opposite_pivot_bilinear_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimPivots.affine_dual_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimPivots.algebra_commutator_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS proof module and standalone importer; logs and objects /tmp/lim-pivots-build.fqrzLM

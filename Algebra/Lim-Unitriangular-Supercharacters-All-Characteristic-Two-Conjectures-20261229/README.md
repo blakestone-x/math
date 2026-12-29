@@ -9,3 +9,6 @@ The proof combines Halasi's classical monomial induction over F_q with Lim's tri
 [Five-page PDF](manuscript.pdf) · [LaTeX](manuscript.tex). Two independent hard cold audits of each of the three statements, director primary-source verification and proof review. No external peer review or confirmed first priority. PDF SHA-256 `5fbae74e9f19a913342c3aba9f330732b851c7ffb9394d59ed7347cfae800955`.
 
 Publication provenance: the earlier [FPSAC 2026 proceedings paper, SLC 95B Art. 3](https://www.mat.univie.ac.at/~slc/wpapers/FPSAC2026/3.pdf) states the same minimum-degree result as Conjecture 2.7, and its Proposition 1.2 was conditional; both are now answered unconditionally in this packet. Its aggregate Conjecture 1.3 corresponds to the expanded arXiv Conjecture 1.5 and is not claimed here.
+
+
+[Actual Lean opposite-pivot commutator obstruction](Lean-Actual-Opposite-Pivot-Obstruction/README.md): 12 declarations, two fresh builds, exact linear-algebraic mechanism. Group-character proof remains prose.

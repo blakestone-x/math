@@ -463,6 +463,9 @@
 **[Exact stationary mixing coefficient for finite drifting Hammersley process](Probability/Aldous-Diaconis-Drifting-Hammersley-Exact-TV-Mixing-20261229/README.md)** · For every fixed deterministic positive start total variation is C_K e^−t+o(e^−t) with explicit stationary score coefficient, 1/e≤C_K≤Eτ_K, C_1=1/e; no uniform rate for arbitrary starts. Prior stationary law itself due to Aldous–Diaconis/He WRS-P004220, not claimed here. Dual cold checks.
 
 
+**[Lim opposite-pivot commutator obstruction in Lean 4](Algebra/Lim-Unitriangular-Supercharacters-All-Characteristic-Two-Conjectures-20261229/Lean-Actual-Opposite-Pivot-Obstruction/README.md)** · 12 actual theorems, 24 standard-only axiom reports in two fresh pinned builds. Arbitrary field and actual finite-dimensional algebra submodules, common opposite echelon pivots, triangular affine dual family, nontrivial commutator in I. Halasi group induction, source submatrix and representation-degree inference remain audited prose.
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 ## December 28 — Monotone-circuit equivalence, heterogeneous random geometry and temporal trees
