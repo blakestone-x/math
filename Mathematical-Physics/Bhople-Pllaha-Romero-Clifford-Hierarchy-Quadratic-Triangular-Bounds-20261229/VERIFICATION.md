@@ -1,0 +1,7 @@
+# Audit and priority — 29 December 2026
+
+Two independent cold hard reviews verified original source Definition and Theorem 5.15, arbitrary Pauli commutator and signed phase expression, triangular prefix closure and inverse, translation centralizer and affine normalizer, universal-sequence stopping depth recurrence, Boolean finite-difference degree drop under affine inverse, phase decay and pure last-bit independence, right-Pauli invariance of hierarchy membership, n=1 and n=2 edge cases and mixed controls. Both independent reviewers reconstructed the main mechanism and checked the sharper stated quadratic constants. No optimal asymptotic claim or full group closure.
+
+Current source arXiv:2612.41496v1 §6 specifically asks to sharpen exponential bounds. Live WRS exact source ID zero, Zixuan He WRS P002111 qualitative finite 2-group membership/translation criterion and P006887 third-level diagonal phase distinct; Anderson 2024, Cui–Gottesman–Krishna diagonal levels and He–Robitaille–Tan staircase cited. No source-linked mathematical supplementary repo/issue link. Rolling 90-day and historical exact priority search provisionally clear, no external peer review. Five pages twice compiled clean; all pages visually checked. SHA-256:
+221d337305fc3172a04c8f01231f25b30b43bd8f9fd5a5f7f42d68416e3a6ad1  manuscript.tex
+47997070eb6f1c6443fe2d6ede010d537b42a81e623ee2afd4959f64dd439558  manuscript.pdf

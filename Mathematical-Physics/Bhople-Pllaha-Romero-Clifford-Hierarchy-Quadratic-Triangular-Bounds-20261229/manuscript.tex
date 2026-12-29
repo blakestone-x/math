@@ -1,0 +1,162 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\T}{\mathcal T}
+\newcommand{\C}{\mathcal C}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Pau}{\mathcal P}
+\title{Quadratic Clifford-hierarchy bounds for all triangular permutation gates}
+\author{Blake Stone\\{\small Independent research, with substantial OpenAI AI assistance}}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Bhople, Pllaha and Romero recently gave exponential upper bounds on the Clifford-hierarchy level of all triangular permutation gates, and left sharpening these bounds open. We obtain quadratic bounds: every signed triangular gate on \(n\ge2\) qubits belongs to level \(1+\binom n2\), and every unsigned triangular permutation gate for \(n\ge3\) belongs to level \(\binom n2\). The same bounds apply to controlled triangular gates in the enlarged dimension. The proof uses only relative commutators with Paulis, not the nilpotency class of the full triangular group: after a controlled number of commutator steps a prefix is affine, and each further step lowers the Boolean degree of the next displacement. We then control the sign phase separately.
+\end{abstract}
+
+\section{Setting and results}
+Throughout, all bit arithmetic is over \(\F\). A triangular permutation \(g\) of \(\F^n\) is given by
+\begin{equation}\label{eq:tri}
+g_i(x)=x_i+f_i(x_1,\ldots,x_{i-1}),\qquad 1\le i\le n,
+\end{equation}
+with arbitrary Boolean functions \(f_i\). Write \(\T_n\) for their group under composition. A signed triangular gate \(U_{g,f}\) acts on the computational basis by
+\[
+U_{g,f}|x\rangle=(-1)^{f(x)}|g(x)\rangle,
+\qquad g\in\T_n,\quad f:\F^n\to\F.
+\]
+These signed gates form the group \(\G_n\); an unsigned, or pure permutation, gate has \(f=0\). These are precisely the triangular group and signed extension of Bhople--Pllaha--Romero \cite[Lemmas 5.11--5.12]{BPR}. Their Theorem 5.15 gives the bound \(2^{n+1}-2\) for pure triangular permutations and \(2^{n+2}-2\) for their controlled versions, by the nilpotency of the signed group. Section 6 explicitly asks for sharper bounds. We replace both exponential bounds by quadratic bounds and include arbitrary signed phases.
+
+The Pauli group on \(n\) qubits is denoted by \(\Pau_n\); up to scalar, a member is \(X^aZ^b\), \(a,b\in\F^n\), acting by
+\[
+X^aZ^b|x\rangle=(-1)^{b\cdot x}|x+a\rangle.
+\]
+The Clifford hierarchy is \(\C_1=\Pau_n\) and for \(k\ge2\)
+\[
+\C_k=\{U:UPU^{-1}\in\C_{k-1}\text{ for every }P\in\Pau_n\}.
+\]
+The ambient number of qubits is implicit. All Boolean functions below are represented by their unique multilinear algebraic normal form over \(\F\); degree refers to total squarefree degree.
+
+\begin{theorem}\label{thm:main}
+For \(n\ge2\), the following uniform bound holds for every signed triangular gate:
+\[
+\G_n\subseteq \C_{1+\binom n2}.
+\]
+For \(n\ge3\) every unsigned triangular permutation gate belongs to \(\C_{\binom n2}\). For \(n=1\) the signed and unsigned gates are Pauli, and for \(n=2\) they are Clifford.
+\end{theorem}
+
+The theorem does not assert that these upper bounds are optimal, or that the whole hierarchy consists of triangular gates. It concerns the uniform upper-bound question in \cite[Sec.~6]{BPR}, including gates with coordinates of arbitrary Boolean degree. See also Anderson's group-theoretic work \cite{Anderson}, the characterization of diagonal hierarchy gates \cite{CGK}, the third-level staircase characterization \cite{HRT}, and the related qualitative membership result in \cite{WRS}. The bound here arises from relative rather than general group commutation.
+
+\section{Translation commutators on triangular permutations}
+Write \(\tau_a(x)=x+a\). We use the left commutator
+\[
+[g,h]=ghg^{-1}h^{-1}.
+\]
+For an arbitrary sequence of shifts \(a_0,a_1,\ldots\) define \(g^{(0)}=g\), \(g^{(r+1)}=[g^{(r)},\tau_{a_r}]\). Every such commutator is triangular if \(g\) is triangular. The prefix on the first \(i\) bits of a triangular permutation is itself a triangular permutation; taking this prefix commutes with composition, inversion and commutation with translations.
+
+\begin{lemma}\label{lem:affine}
+If a permutation of \(\F^i\) commutes with every translation, it is a translation. If its commutator with every translation is a translation, it is affine.
+\end{lemma}
+\begin{proof}
+In the first case \(g(x+a)=g(x)+a\); taking \(x=0\) gives the assertion. In the second case \(g\tau_a g^{-1}=[g,\tau_a]\tau_a\) is a translation. Conjugation therefore induces an automorphism \(a\mapsto Ba\) of the finite elementary abelian translation group, where \(B\) is invertible and linear. The resulting identity \(g(x+a)=g(x)+Ba\) shows \(g(x)=g(0)+Bx\).
+\end{proof}
+
+In particular, if for some \(D\ge2\) all chains of \(D\) translation commutators from \(g\) have terminated at the identity, then after any initial \(D-2\) steps the permutation is affine. Indeed its commutator with each translation now commutes with all translations and is itself a translation, and Lemma \ref{lem:affine} applies a second time. An affine permutation stays affine under translation commutation: its first such commutator is a translation, and its next is the identity.
+
+\begin{lemma}\label{lem:diff}
+Suppose the \(j\)-th coordinate of a triangular \(g\) has displacement \(f_j\) in \eqref{eq:tri}. In \([g,\tau_a]\) the new displacement is
+\begin{equation}\label{eq:diff}
+\Delta_{a_{<j}} f_j(y_{<j}),
+\qquad y=g^{-1}(x+a),\qquad
+\Delta_c f(z)=f(z+c)+f(z).
+\end{equation}
+Whenever the first \(j-1\) coordinates of \(g\) form an affine permutation, this lowers the degree of the \(j\)-th displacement by at least one (a constant becomes zero, and zero remains zero).
+\end{lemma}
+\begin{proof}
+Since \(g(y)=x+a\), the \(j\)-th coordinate of the output \(g(y+a)\) is \(x_j+f_j(y_{<j}+a_{<j})+f_j(y_{<j})\), giving \eqref{eq:diff}. In a translated monomial, its highest-degree term is unchanged; it cancels on taking the sum with the original monomial. Thus the finite difference lowers degree. If the prefix is affine, then \(y_{<j}\) is an affine function of \(x_{<j}\), so the substitution cannot increase the degree.
+\end{proof}
+
+\begin{theorem}\label{thm:depth}
+For every \(g\in\T_i\) and every sequence of translations, all left-nested translation commutators have become the identity after \(D_i\) steps, where
+\[
+D_1=1,\qquad
+D_i=2+\binom{i-1}{2}\quad(i\ge2).
+\]
+These are upper bounds, not asserted to be exact.
+\end{theorem}
+\begin{proof}
+For \(i=1\) all triangular permutations are translations. For \(i=2\) all triangular permutations are affine, since the displacement of the second bit depends on just one bit. The first commutator is a translation and the second is the identity.
+
+For \(i\ge3\), suppose the stated bound already holds on \(i-1\) bits. Follow any commutator chain on \(i\) bits for \(D_{i-1}-2\) steps. The prefix on \(i-1\) bits is now affine by the induction hypothesis and Lemma \ref{lem:affine}, since every extension by two further translation commutators kills the prefix. Its final-bit displacement is a Boolean function of \(i-1\) bits and hence has degree at most \(i-1\).
+
+The prefix remains affine during all subsequent steps. Its displacement in the final bit therefore loses degree at every step, by Lemma \ref{lem:diff}, and vanishes after \(i\) further steps. The prefix itself has become the identity after two of these steps. Consequently the entire permutation is killed after
+\[
+D_{i-1}-2+i
+=2+\binom{i-2}{2}+i-2
+=2+\binom{i-1}{2}
+\]
+steps. This holds for every possible chain and completes the induction.
+\end{proof}
+
+For later use, by Lemma \ref{lem:affine} again, every chain on \(n\ge2\) bits has affine permutation part after
+\begin{equation}\label{eq:affinetime}
+t_n=D_n-2=\binom{n-1}{2}
+\end{equation}
+translation commutators. The estimate concerns only commutation with translations; it gives no upper bound of this size for the nilpotency class of \(\G_n\).
+
+\section{Arbitrary Pauli commutators and phases}
+Let \(P=X^aZ^b\), suppressing any scalar phase of \(P\), and let \(U=U_{g,f}\). We compute the commutator on a basis vector \(|x\rangle\). The intermediate inputs after \(P^{-1}\) and \(U^{-1}\) are \(x+a\) and \(y=g^{-1}(x+a)\). The respective four sign exponents are
+\[
+b\cdot(x+a),\quad f(y),\quad b\cdot y,\quad f(y+a).
+\]
+Thus \([U,P]\) is signed triangular, with permutation \([g,\tau_a]\) and new Boolean phase
+\begin{equation}\label{eq:phase}
+f_{\rm new}(x)=\Delta_a f(y)+b\cdot(g(y)+y),\qquad y=g^{-1}(x+a).
+\end{equation}
+In particular the permutation parts of an arbitrary Pauli-commutator chain evolve exactly as in Theorem \ref{thm:depth}, with no restriction on the \(Z\)-components of the Paulis.
+
+If \(g\) is affine, \(y\) and \(g(y)+y\) are affine functions of \(x\). Formula \eqref{eq:phase} then implies
+\begin{equation}\label{eq:deg}
+\deg f_{\rm new}\le \max\{\deg f-1,1\}.
+\end{equation}
+Here and below the zero polynomial presents no exception to the bound. At the affine stage \eqref{eq:affinetime} a general signed phase has degree at most \(n\). After \(n-1\) further arbitrary Pauli commutators, it is affine by \eqref{eq:deg}. The permutation is a translation or the identity after the first of these further steps, so the resulting signed gate is a Pauli. In the case \(n=1\) every signed gate is a Pauli already.
+
+To interpret the number of steps, first note that each \(\C_k\) is right invariant under multiplication by Paulis. This is a group property at \(k=1\), and for \(k\ge2\) it follows from the defining conjugation test, since conjugation by a Pauli preserves the Pauli group. Therefore for \(k\ge2\),
+\[
+U\in\C_k
+\quad\Longleftrightarrow\quad
+[U,P]\in\C_{k-1}\quad\text{for every Pauli }P .
+\]
+Iterating, membership in \(\C_k\) is equivalent to every chain of \(k-1\) such commutators ending in a Pauli. No closure under arbitrary products in \(\C_k\) is invoked. The terminal signed gates above are actual Paulis, not just projectively equivalent gates. We have proved the signed bound in Theorem \ref{thm:main}, because
+\[
+t_n+n-1+1
+=\binom{n-1}{2}+n
+=1+\binom n2 .
+\]
+
+\paragraph{Unsigned gates.} For a pure triangular gate the initial phase is zero, so it is independent of the last bit \(x_n\). This independence persists throughout a Pauli commutator chain. Indeed each coordinate of \(g(y)+y\) depends on at most the first \(n-1\) coordinates of \(y\), and these in turn depend only on the first \(n-1\) coordinates of \(x\) by triangularity. The same is true of \(\Delta_a f(y)\) when the previous phase is independent of \(y_n\). Therefore \eqref{eq:phase} preserves this property. At the affine stage \(t_n\) such a phase has degree at most \(n-1\). When \(n\ge3\), the next \(n-2\ge1\) commutators reduce the phase to affine and the permutation to a translation or the identity. This gives the asserted pure permutation level
+\[
+t_n+n-2+1=\binom n2.
+\]
+For \(n=2\) the signed result supplies the Clifford bound, and the CNOT example shows that level one would not suffice uniformly.
+
+\section{Controls and scope}
+\begin{theorem}\label{thm:controls}
+Let \(U=U_{g,f}\) be a signed triangular gate on \(n\ge1\) bits, and introduce \(\ell\ge1\) control bits activating \(U\) on a specified bit pattern. The controlled gate is signed triangular on \(d=n+\ell\) bits in the coordinate order with all controls first. It belongs to \(\C_{1+\binom d2}\). If \(f=0\), it belongs to \(\C_{\binom d2}\) for \(d\ge3\) and to \(\C_2\) for \(d=2\).
+\end{theorem}
+\begin{proof}
+Write \(A(c)\) for the product of \(c_j\) or \(1+c_j\) selecting the prescribed pattern of the control bits \(c\). The gate fixes \(c\), sends the data bit \(x_j\) to \(x_j+A(c)f_j(x_{<j})\), and has sign exponent \(A(c)f(x)\). This is triangular in the stated order. Apply Theorem \ref{thm:main}.
+\end{proof}
+The result includes the source's single controlled triangular gate, and in particular its controlled staircase permutations, without needing the third-level staircase characterization. The earlier finite-group argument and qualitative membership are credited to the source and related works. The new estimate is a relative-depth argument using the affine-prefix reduction and Boolean finite differences. It does not determine the exact maximum hierarchy level for increasing dimension, does not imply a quadratic nilpotency class for the whole signed group, and does not address nontriangular permutation gates. It makes no claims about physical implementation or resource counts.
+
+\begin{thebibliography}{9}
+\bibitem{BPR} A. Bhople, T. Pllaha and D. Romero, \emph{Climbing the Clifford Hierarchy II}, arXiv:2612.41496v1, 24 December 2026. In particular Lemmas 5.11--5.12, Proposition 5.14, Theorem 5.15, and Sec.~6. \url{https://arxiv.org/abs/2612.41496v1}.
+\bibitem{Anderson} J. T. Anderson, On groups in the qubit Clifford hierarchy, \emph{Quantum} \textbf{8} (2024), 1370. \url{https://doi.org/10.22331/q-2024-06-13-1370}.
+\bibitem{CGK} S. X. Cui, D. Gottesman and A. Krishna, Diagonal gates in the Clifford hierarchy, \emph{Phys. Rev. A} \textbf{95} (2017), 012329. \url{https://doi.org/10.1103/PhysRevA.95.012329}.
+\bibitem{HRT} Z. He, L. Robitaille and X. Tan, Characterization of permutation gates in the third level of the Clifford hierarchy, TQC 2026, LIPIcs, article 2. \url{https://doi.org/10.4230/LIPIcs.TQC.2026.2}.
+\bibitem{WRS} Z. He, \emph{A maximal Clifford-hierarchy permutation group cannot coexist with a non-Clifford diagonal transversal}, WRS-P002111-v1, 3 December 2026, Lemma 1 and qualitative triangular-group membership. \url{https://worldresearchstate.com/research/papers/WRS-P002111/v/1/}.
+\end{thebibliography}
+\end{document}
