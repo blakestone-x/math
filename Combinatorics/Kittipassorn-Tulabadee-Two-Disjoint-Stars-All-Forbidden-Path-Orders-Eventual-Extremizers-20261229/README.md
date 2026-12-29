@@ -1,0 +1,5 @@
+# Exact eventual extremizers for two disjoint stars and forbidden paths
+
+For every fixed path order k≥6 and star order a≥3, exact eventual maximum count and all extremizing graphs on n vertices for sufficiently large n. With t=floor((k−2)/2), the extremal count is realized by the complete split graph K_t∨I, plus one low edge when k is odd. The low edge is mandatory exactly when a−1≤t, otherwise optional; the t=2 high edge is optional. Explicit count formulas, heavy-center stability, and a copy-set difference proof closure for all star sizes. Source §6 asks k≥7 and large a; k6 a≥6 exact all-n theorem and other antecedents credited. **Not arbitrary finite-n classification or growing-k,a uniformity.**
+
+[Proof](manuscript.pdf) · [LaTeX](manuscript.tex) · [Exact checker](verify.py) · [Receipt](verification.txt). Two fresh independent hard audits of the strongest all-a proof, exact 238 count checks and 68 path checks. Final 90-day/historical/direct prior search clear provisionally. No external review or whole-paper formalization claimed.
