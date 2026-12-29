@@ -6,6 +6,17 @@
 
 **Priority correction (29 December):** [Allagan deficit-two asymptotics](Combinatorics/Allagan-Deficit-Two-Choice-Thresholds-0337-0344/README.md) are an independent certificate-based rediscovery of Yoon-Jong Lee's December 4–5 result; the eventual and exact finite threshold theorems remain distinct from that earlier work. The unrestricted sharp-adjunction conjecture was already refuted by [ElonSG/trureturing, PR #38249](https://github.com/the-omega-institute/trureturing/pull/38249) on December 2. Corrected PDFs, LaTeX and attribution are in the packet. No new claim on either earlier result.
 
+### 13:40 CST — exact prime-power partition threshold, shifted Mahler questions, recurrent network equilibria
+
+| Priority | Result | Scope and verification |
+|---:|---|---|
+| 1 | [Chen’s generalized Frobenius partition Conjecture 4.2](Number-Theory/Chen-Generalized-Frobenius-Partitions-Conjecture42-Exact-Prime-Power-Thresholds-Mod7-20261229/README.md) | Complete named conjecture: all positive m, simultaneous prescribed charges, exact exponent threshold a≥2m+1 and entire color-count residue-class extension. Dual independent mathematical audits and executable exact Sturm certificates. No individual-charge threshold or other conjecture claim. |
+| 2 | [Han’s revised shifted Conjecture 2.20: universal golden-ratio unit Hankels](Number-Theory/Han-MahlerProducts-Conjecture220-Universal-GoldenRatio-Shifted-Unit-Hankels-Automatic-JFractions-20261229/README.md) and [all-degree Remark 4.1 shifted gaps](Number-Theory/Han-MahlerProducts-Remark41-Quadratic-Reduced-Continued-Fractions-All-Degree-Shifted-Hankel-Gaps-20261229/README.md) | Universal shifted golden-ring specialization and automatic Jacobi data; [actual Lean symbolic finite core](Number-Theory/Han-MahlerProducts-Conjecture220-Universal-GoldenRatio-Shifted-Unit-Hankels-Automatic-JFractions-20261229/lean/README.md), determinant/J-fraction prose. All-degree repeated shifted gap answer via classical quadratic continued fractions; no exact integer-zero claim. Unshifted author companions and prior gap criteria credited. |
+| 3 | [Gaussian recurrent equilibrium complexity: all finite-piecewise-affine activations](Mathematical-Physics/Touboul-All-Finite-Piecewise-Affine-Activations-Exact-Annealed-Equilibrium-Variational-Formula-20261229/README.md) | Exact all-nonzero expected-count exponential rate, fixed cutoffs and maximal shell; includes signed slopes and plateaus. Source nonsmooth question in this class, not arbitrary activations, quenched counts or stability. |
+| 4 | [All rectifiable spherical loops: exact lower profile and equality classification](Geometry/Pimentel-Spherical-Mean-Distance-All-Rectifiable-Loops-Exact-Equality-Classification-Strict-Gap-20261229/README.md) | Short circles and long distinguished ropes, strict nonresonant gap and attained compact relaxation. Source rope and polygon inequality credited; no general simple minimizer existence or exact nonresonant profile claim. |
+
+All independently internally audited, direct recent and historical prior checks recorded. No external peer review; new priority remains provisional.
+
 ### 13:12 CST — shifted Mahler conjecture, exact LSI dichotomy, recognition complexity
 
 | Priority | Result | Scope and verification |
