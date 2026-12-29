@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\TV}{\mathrm{TV}}
+\title{Explicit single-trajectory PAC reconstruction and a universal computable sieve for finite $\varepsilon$-machines}
+\author{Blake Stone}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an explicit finite-sample concentration bound for all overlapping word frequencies of a finite, irreducible edge-emitting hidden Markov chain, allowing periodic chains. Combining this bound with Wieczy\'nski's quantitative inverse estimates gives a uniform PAC sample size on each of his prescribed regular classes of finite generator $\varepsilon$-machines. We then construct one computable estimator, with no input bound on the number of states, positive emission probabilities, or predictive separation, which is strongly consistent for every finite generator $\varepsilon$-machine on a fixed known alphabet. Its labeled transition graph is eventually correct up to relabeling almost surely. The construction is not computationally efficient; it uses finite semialgebraic optimization and deterministic, increasing observation horizons.
+\end{abstract}
+
+\section{Introduction and scope}
+Wieczy\'nski \cite{W} establishes stable inversion from finite word distributions on regular finite-state classes. Theorem 34 transfers block-distribution error into reconstruction error and establishes consistency for prescribed classes. The introduction and Section 6 explicitly distinguish this from a single estimator over the whole finite class and ask for a uniform, one-trajectory PAC sample size for overlapping blocks. We address these two questions. We work with generator $\varepsilon$-machines as defined in \cite[Definition 2]{W}: a finite strongly connected unifilar edge-emitting process whose distinct states have distinct predictive laws. The alphabet is finite and known; some symbols may have zero probability. The state process may be periodic. The recovery metric is the stationary edge-law total variation distance modulo state permutations used in \cite{W}, not a distance between realized hidden paths.
+
+Our concentration argument is an elementary use of bounded martingale differences and the finite-state Poisson equation. Such tools are classical in Markov-chain concentration \cite{M,G,P}. The finite-class inverse and synchronization constants are entirely due to \cite{W}. Sieve estimation, strongly consistent estimation of the minimal unifilar state count \cite[Theorem 4]{D}, Bayesian structural inference \cite{SC}, history/generator equivalence \cite{TC}, and weak predictive-state measure convergence \cite{LC} are relevant antecedents. The particular contribution here is an explicit overlapping-window estimate yielding the requested PAC guarantee and a concrete effective sieve with eventual exact graph recovery. We claim neither optimal sample complexity nor efficient search.
+
+\section{Concentration for overlapping word frequencies}
+Let $S_t$ be the hidden state at time $t$ and $X_t$ the emitted letter. Conditional on all previous states and emissions, $(S_t,X_t)$ has the edge-transition law from $S_{t-1}$. Write $T$ for the state transition matrix. Assume $T$ is irreducible with at most $K$ states and every nonzero entry at least $\xi\in(0,1]$. Unifilarity is unnecessary here. Let $\pi$ be its stationary law. Fix block length $N\ge1$, alphabet size $d$, and $n\ge N$ observations. Put
+\[
+m=n-N+1,\quad D=d^N,\quad
+H=\begin{cases}0& K=1,\\(K-1)\xi^{-(K-1)}&K>1,\end{cases}
+\qquad C_0=N+2H.
+\]
+Let $\widehat z$ be the empirical law of all $m$ consecutive $N$-words and $z$ the stationary $N$-word law.
+
+\begin{theorem}\label{conc}
+For $e>0$ with $me>2H$,
+\[
+\Pr(\|\widehat z-z\|_{\TV}\ge e)
+\le \min\left\{1,\;2^D\exp\left(-\frac{(me-2H)^2}{2n C_0^2}\right)\right\}.
+\]
+The bound holds even from arbitrary initial hidden-state law, with stationary target $z$. In particular, failure probability at most $\delta\in(0,1)$ is guaranteed by taking an integer
+\[
+m\ge \max\{N-1,1,4H/e,\;(16C_0^2/e^2)(D\log 2+\log(1/\delta))\},
+\quad n=m+N-1.
+\]
+\end{theorem}
+
+\begin{proof}
+For any subset $A$ of the $D$ possible words define
+$Y_i=\mathbf1_{\{X_i^{i+N-1}\in A\}}$ and
+$h(s)=\Pr_s(X_1^N\in A)$. In the joint filtration
+$\mathcal F_t=\sigma(S_0,X_1,S_1,\dots,X_t,S_t)$, the conditional expectation of $Y_i$ at time $i-1$ is $h(S_{i-1})$. Also $\pi h=z(A)$. The Doob martingale for $Y_i$ from times $i-1$ through $i+N-1$ has $N$ increments, each bounded in absolute value by one. Summing the increments of all $m$ such martingales at each common time gives differences $D_t$ with absolute value at most $N$, since at most $N$ windows are active. Thus
+\[
+\sum_{i=1}^m (Y_i-h(S_{i-1}))=\sum_{t=1}^n D_t.
+\]
+
+Fix a state $s_0$. Starting at any other state there is a simple path to $s_0$ of length at most $K-1$ with probability at least $\xi^{K-1}$. Iterating blocks of $K-1$ steps bounds the expected first hitting time $\tau$ of $s_0$ by $H$. Define
+$g(s)=\mathbb E_s\sum_{l=0}^{\tau-1}(h(S_l)-\pi h)$,
+where $\tau=0$ if $S_0=s_0$. Then $|g|\le H$. First-step decomposition proves
+$g-Tg=h-\pi h$ away from $s_0$; summing residuals against $\pi$, with $\pi(s_0)>0$, proves it at $s_0$ too. In the one-state case take $g=0$. Consequently
+\[
+\sum_{i=1}^m(h(S_{i-1})-\pi h)=
+g(S_0)-g(S_m)+\sum_{i=1}^m[g(S_i)-Tg(S_{i-1})].
+\]
+The last summands are martingale differences in the same filtration, each bounded by $2H$. Extend these differences by zero after $m$ and add to $D_t$; their absolute bounds add to $C_0$. The deterministic endpoint bound is $2H$. One-sided Azuma--Hoeffding gives the claimed exponential bound for $\widehat z(A)-z(A)\ge e$. The total variation of probability vectors is the maximum of this signed discrepancy over the at most $2^D$ subsets, so the union bound proves the first assertion. Under the stated sample size, $n\le2m$, $me-2H\ge me/2$, and the exponent is at least $me^2/(16 C_0^2)$. The claimed failure probability follows.
+\end{proof}
+
+\section{Prescribed-class PAC reconstruction}
+For the exact or asymptotic regular classes of \cite[Definitions 14, 29]{W} satisfying their given margin conditions, the inverse estimates \cite[Theorem 18 and Corollary 30]{W} provide a common word horizon $N$, inverse constant $C_{\rm inv}$, and graph threshold $\tau>0$. In the exact case these are
+\[
+N=2A+D_{\rm sep}+1,\quad C_{\rm inv}=\max\{C,1/\tau\},
+\quad C=(2\pi_{\min}\xi^{A+1})^{-1},\quad
+\tau=\frac{\pi_{\min}\xi^{2A+1}\gamma}{1+\xi}.
+\]
+The notation is that of the source: $A$ stands for the exact synchronization length parameter, $D_{\rm sep}$ for predictive separation horizon, $\pi_{\min}$ for the stationary mass lower bound, $\gamma$ for the predictive TV lower bound. In the asymptotic case, with mean uncertainty bound $u_*$ at length $L$,
+\[
+\begin{split}
+N&=L+D_{\rm sep}+1,\qquad
+\theta_L=\min\{\gamma\xi/(1+\xi),\xi/[16(L+2K-1)]\},\\
+\tau&=(\pi_{\min}\theta_L-4u_*)/3>0,\qquad
+C_{\rm inv}=\max\{(1+(K-1)/(2\xi))8/(3\pi_{\min}),1/\tau\}.
+\end{split}
+\]
+For both classes, the lower bound $\xi$ on positive emission probabilities implies the same lower bound on nonzero entries of $T$.
+
+\begin{theorem}
+For target reconstruction error $\epsilon>0$ and failure probability $\delta\in(0,1)$, use Theorem~\ref{conc} with
+$e=\min\{\epsilon/(4C_{\rm inv}),\tau/8\}$.
+Every measurable $\eta$-approximate minimum-block-distance estimator in the class, with $\eta\le\min\{\epsilon/(2C_{\rm inv}),\tau/4\}$, recovers the correct state count and labeled graph up to relabeling, and has source machine distance at most $\epsilon$, with probability at least $1-\delta$ uniformly over the class.
+\end{theorem}
+\begin{proof}
+Theorem 34 of \cite{W} bounds fitted-versus-true block discrepancy by $2r_n+\eta$, where $r_n=\|\widehat z-z\|_{\TV}$. On the event $r_n<e$ this discrepancy is at most $\epsilon/C_{\rm inv}$ and less than $\tau$ (in fact at most $\tau/2$). Apply the cited inverse bound and graph guarantee. Theorem~\ref{conc} bounds the complementary event by $\delta$. All constants are class parameters independent of the true machine.
+\end{proof}
+No sample thinning, independent blocks, or resets are required.
+
+\section{One universal computable estimator}
+\begin{theorem}
+For every fixed known finite observation alphabet there is a single computable estimator from finite observation words, whose machine distance converges to zero almost surely for every finite generator $\varepsilon$-machine, and whose state count and labeled graph up to relabeling are eventually correct almost surely. No bound on the model size or margins is supplied as input.
+\end{theorem}
+\begin{proof}
+For each integer $j\ge2$ set
+\[
+K_j=D_{{\rm sep},j}=j,\quad \xi_j=\gamma_j=1/j,\quad
+\pi_j=\xi_j^{j-1}/j.
+\]
+Define $\Theta_j$ to comprise generator $\varepsilon$-machines with at most $j$ states, all positive emissions at least $\xi_j$, and pairwise conditional $j$-word TV separation at least $\gamma_j$. Every stationary state mass is automatically at least $\pi_j$: choose a state of mass at least $1/j$ and a simple directed path to the desired state of length $t\le j-1$, and use $\pi=\pi T^t$. The classes are nonempty because the deterministic one-state emitter is admitted. They are nested because size increases, positive emission and separation margins decrease, and TV between predictive word laws cannot decrease under extension of word length. Every finite generator machine belongs to all sufficiently large stages, by the finite number of positive emissions and distinct pairs of state predictive laws.
+
+Lemma 24 of \cite{W} uniformly bounds the mean uncertainty at length $L$ throughout $\Theta_j$ by
+\[
+u_j(L)=\frac{j-1}{2}(1-\gamma_j^2/2)^{\lfloor L/j\rfloor},
+\]
+using $\sqrt{1-\gamma_j^2}\le1-\gamma_j^2/2$. Write
+$\theta_L=\min\{\gamma_j\xi_j/(1+\xi_j),\xi_j/[16(L+2j-1)]\}$.
+Choose the least positive integer $L_j$ such that
+$4u_j(L_j)<\pi_j\theta_{L_j}$.
+This is a finite rational search because the left side decays exponentially and the right side at an inverse-linear rate. Thus the whole $\Theta_j$ is one of the source's regular asymptotic classes with automatic uncertainty bound $u_j(L_j)$. Corollary 30 supplies rational $\tau_j,C_{{\rm inv},j}>0$ and $N_j=L_j+j+1$.
+
+At stage $j$ choose target $\epsilon_j=1/j$, failure probability $\delta_j=2^{-j}$, and rational slack $\eta_j=e_j=\min\{\epsilon_j/(4C_{{\rm inv},j}),\tau_j/8\}$. Choose deterministic integers $n_j$ via Theorem~\ref{conc}, increasing strictly by enlarging if necessary. This is rationally computable using $(d^{N_j}+j)\log 2\le d^{N_j}+j$.
+At observation count $n_j\le n<n_{j+1}$ output the stage-$j$ model fitted to prefix of length $n_j$, and before the first stage output a fixed deterministic one-state model. For a fixed true machine all sufficiently late classes contain it. The probability of a stage failure is then at most $2^{-j}$. Borel--Cantelli gives almost surely only finitely many failures, no stage independence needed. Thus the distance tends to zero and the graph stabilizes correctly along the entire sequence.
+
+For completeness, the stage optimizer can be implemented without an oracle. Enumerate finitely many unifilar labeled graphs on at most $j$ states: for each state and letter either absent emission or one destination. Discard graphs not strongly connected or missing an outgoing edge at some state. Introduce real emission variables on each retained graph, zero on absent edges and at least $\xi_j$ otherwise, with row sums one, and a stationary vector of mass at least $\pi_j$ satisfying normalization and $\pi T=\pi$. Conditional word probabilities are finite polynomial products along unique paths, zero for absent paths. Stationary word probabilities are polynomial sums weighted by the stationary vector. Predictive separation constraints are finite rational semialgebraic inequalities (absolute values expanded into sign cases). The stationary vector is unique by irreducibility; positive separation guarantees the generator property. The uncertainty constraint is automatic as proved above. Each graph's feasible set is compact, and the union is finite and nonempty.
+
+The empirical frequencies are rational. The objective TV discrepancy is semialgebraic over the rationals, so real-closed-field quantifier elimination can determine an algebraic minimum and algebraic feasible witness; alternatively rational bisection with existential decisions determines a rational objective bound within $\eta_j$ and an algebraic sample point attaining that bound. Fix deterministic enumerations and sample-point algorithms. Every finite stage terminates, with exact algebraic probabilities representable by isolating data. Each finite observation domain is finite, hence the estimator is measurable. This proves the asserted computability.
+\end{proof}
+
+\paragraph{Limitations.}
+The universal statement is pointwise, not uniform over the unbounded finite class. Sample sizes and computation may be enormous; the algorithm does not estimate the true margins adaptively, nor does it solve the source's practical search question. All results concern finite generator $\varepsilon$-machines, not arbitrary nonunifilar HMMs. These are mathematical candidate results with independent internal checks, not externally peer-reviewed claims of priority.
+
+\begin{thebibliography}{99}
+\bibitem{W} P. Wieczy\'nski, \emph{Stable reconstruction of finite-state $\varepsilon$-machines from block distributions}, arXiv:2612.33578v1, 2026.
+\bibitem{M} V. Moulos, A Hoeffding inequality for finite state Markov chains and its applications to Markovian bandits, ISIT 2020, 2777ff.
+\bibitem{G} P. Glynn and D. Ormoneit, Hoeffding's inequality for uniformly ergodic Markov chains, Statistics \& Probability Letters 56 (2002), 143--146.
+\bibitem{P} Hoeffding's inequality for Markov processes via solution of Poisson's equation, DOI:10.1007/s11464-021-0898-5.
+\bibitem{D} \L. Debowski, Bounds for algorithmic mutual information and a unifilar order estimator, Entropy 23 (2021), arXiv:2011.12845, Theorem 4.
+\bibitem{SC} C. C. Strelioff and J. P. Crutchfield, Bayesian structural inference for hidden processes, Phys. Rev. E 89 (2014), 042119.
+\bibitem{TC} N. F. Travers and J. P. Crutchfield, Equivalence of history and generator $\varepsilon$-machines, arXiv:1111.4500.
+\bibitem{LC} S. P. Loomis and J. P. Crutchfield, Topology, convergence, and reconstruction of predictive states, Physica D 445 (2023), 133621, DOI:10.1016/j.physd.2022.133621.
+\end{thebibliography}
+\end{document}
+

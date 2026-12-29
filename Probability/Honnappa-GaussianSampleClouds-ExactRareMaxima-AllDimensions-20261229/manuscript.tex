@@ -1,0 +1,192 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\diag}{\operatorname{diag}}
+\title{Exact Gaussian sample-cloud maxima: rare-event prefactors and critical mixtures in every dimension}
+\author{Blake Stone}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\sloppy
+\begin{abstract}
+Van der Hofstad and Honnappa (2019) ask for sharp tail prefactors for bivariate Gaussian coordinatewise maxima at the $\sqrt{\log n}$ scale and for the conditional mixture of equal-rate one-index and two-index extremes. Honnappa's 2026 sample-cloud large-deviation theorem describes the leading rate and possible limiting cloud shapes in arbitrary dimension, but does not specify the weights of tied mechanisms. We give the exact asymptotic probability and conditional maximizing-index partition for every fixed dimension, every positive definite Gaussian covariance, and every fixed vector of thresholds strictly exceeding typical marginal maxima. The formula uses a finite collection of Gaussian sign-cell quadratic programs and a weighted covering problem. It includes weakly active constraints, all ties in rate and logarithmic prefactor, and explicit asymmetric bivariate critical weights. Classical Gaussian tail asymptotics and the leading logarithmic rates are credited as prior.
+\end{abstract}
+
+\section{Setting and statements}
+Let $X_1,\ldots,X_n$ be independent copies of a centered Gaussian vector in $\R^d$ with positive definite covariance $\Sigma$, and set
+\[
+ t_n=\sqrt{2\log n},\qquad
+ E_n=\{\max_{i\le n}X_{ij}>t_n u_j,\quad j=1,\ldots,d\},
+\]
+where the fixed vector $u$ satisfies $u_j>\sqrt{\Sigma_{jj}}$ for every $j$. The dimension $d$ is fixed. The thresholds are exactly those in \cite[Proposition 1]{HH} after the change of normalization from $\sqrt{\log n}$ to $t_n$. In \cite[p.~336]{HH}, the sharp prefactor at this scale is asked for; Theorem 2 and the question following equation (25), p.~340, ask for the conditional mixture on the equal-rate transition curve. Their exact tail analysis at a faster scaling is distinct. Honnappa \cite[Corollaries 2 and 3, Section 3]{H} establishes the leading rate for general sample clouds, including the two possible Gaussian limiting shapes at a tie. We compute the weights, powers and conditional maximizing-index law at this scale.
+
+Write $[d]=\{1,\ldots,d\}$, and for a single sample define its exceedance mark
+\[
+ J(X)=\{j:X_j>t_n u_j\}.
+\]
+For each nonempty $J\subseteq[d]$ define $D_J$ as the diagonal sign matrix with entries $+1$ on $J$ and $-1$ elsewhere. Put
+\[
+ a_J=D_Ju,\quad A_J=D_J\Sigma^{-1}D_J,\qquad
+ y_J=\arg\min_{y\ge a_J} y^{\mathsf T}A_Jy .
+\]
+Inequalities between vectors are coordinatewise. This quadratic program has a unique minimizer. Define
+\[
+ q_J=y_J^{\mathsf T}A_Jy_J,\quad \lambda_J=A_Jy_J,\quad
+ I_J=\{i:\lambda_{Ji}>0\},\quad K_J=[d]\setminus I_J,\quad
+ W_J=\{i\in K_J:y_{Ji}=a_{Ji}\}.
+\]
+The set $I_J$ consists of constraints with strictly positive multiplier; $W_J$ consists of weakly active constraints. Write $k_J=|I_J|$ and
+\begin{equation}\label{constant}
+ C_J=\frac{1}{(2\pi)^{d/2}\sqrt{\det\Sigma}}
+ \left(\prod_{i\in I_J}\lambda_{Ji}^{-1}\right)
+ \int_{\substack{z\in\R^{K_J}\\z_i\ge0,\ i\in W_J}}
+ \exp\left(-\tfrac12 z^{\mathsf T}(A_J)_{K_JK_J}z\right)\,dz .
+\end{equation}
+Empty products and the integral in dimension zero have value one.
+
+A cover $F$ is a family of distinct nonempty marks with union $[d]$. For such a family put
+\[
+ e(F)=\sum_{J\in F}(q_J-1),\qquad
+ k(F)=\sum_{J\in F}k_J,\qquad c(F)=\prod_{J\in F}C_J .
+\]
+Let $e_*=\min_F e(F)$, then $k_*=\min_{F:e(F)=e_*}k(F)$, and let $\mathcal C_*$ denote the covers attaining both minima.
+
+\begin{theorem}\label{main}
+Under the preceding assumptions, $q_J>1$, $k_J\ge1$, and $0<C_J<\infty$ for each nonempty mark. The joint tail satisfies
+\begin{equation}\label{tail}
+ \Pp(E_n)\sim n^{-e_*}(2\log n)^{-k_*/2}
+ \sum_{F\in\mathcal C_*}c(F).
+\end{equation}
+Conditional on $E_n$, with probability tending to one the set of occurring nonempty marks is a family in $\mathcal C_*$ and there is exactly one sample of each such mark. Its limiting family probability is
+\[
+ \Pp(F\mid E_n)\longrightarrow
+ \frac{c(F)}{\sum_{G\in\mathcal C_*}c(G)},\qquad F\in\mathcal C_*.
+\]
+All these optimal covers are inclusion-minimal, but need not be partitions.
+\end{theorem}
+
+The distribution of values within the winning samples makes it possible to identify which sample supplies which maximum. Conditional on a family $F$, index its unique nonempty samples by $J\in F$, and denote the sample with that mark by $X^J$. The following theorem specifies their local laws.
+
+\begin{theorem}\label{local}
+For each $F\in\mathcal C_*$, conditional on exactly one sample of each mark in $F$ and no other nonempty marks, the random vectors
+\[
+ \left(
+ \big[t_n((D_JX^J)_i-t_ny_{Ji})\big]_{i\in I_J},
+ \ \big[(D_JX^J)_i-t_ny_{Ji}\big]_{i\in K_J}
+ \right),\qquad J\in F,
+\]
+converge jointly in total variation. Their limits are independent across $J$. Within mark $J$, the first coordinates are independent exponentials with rates $\lambda_{Ji}$, and independent of the second vector, which has Gaussian precision matrix $(A_J)_{K_JK_J}$ conditioned on $z_i\ge0$ for $i\in W_J$. In particular, weakly active inequalities contribute a tangential Gaussian cone probability rather than a factor of $t_n^{-1}$.
+
+The limiting partition of the coordinates by equality of their maximizing sample indices is given by the following finite random procedure. Draw the family $F$ with the weights of Theorem \ref{main}, then draw all the local marks above. For coordinate $j$ consider only $J\ni j$. First retain those maximizing $y_{Jj}$. Among those retain maximizers of the tangential offset, taking this offset to be zero for $j\in I_J$ and equal to the Gaussian coordinate for $j\in K_J$. If there is still a tie, all the tied offsets are zero, belong to positive-multiplier coordinates, and the largest corresponding exponential selects the winner. Almost surely the procedure selects one mark per coordinate; coordinates selecting the same mark belong to the same maximizing-index block.
+\end{theorem}
+
+Both statements are finite formulas, not claims of an efficient optimization over all possible mark covers. The one-cell analysis is closely related to the classical multivariate Gaussian Mills ratio and active-set asymptotics of Hashorva and H\"usler \cite{HashHus}. See also the corrected version of the Gaussian dominating-point analysis \cite{Dom}. The new point is the exact many-sample composition of these cells and their conditional mixture, including tied regimes.
+
+\section{One-cell asymptotics}
+Fix a nonempty mark and omit its subscript. The event of that mark is $Y\ge t_na$ for $Y=DX$, up to a zero-probability boundary. The covariance of $Y$ is $A^{-1}$. The objective is coercive and strictly convex, hence the minimizer exists and is unique. The first-order conditions give $\lambda=Ay\ge0$ and $\lambda_i(y_i-a_i)=0$. For any $j\in J$ the original-coordinate vector $x=Dy$ obeys $x_j\ge u_j>0$, so
+\[
+ q=x^{\mathsf T}\Sigma^{-1}x\ge x_j^2/\Sigma_{jj}>1
+\]
+by Cauchy--Schwarz in the covariance metric. Thus $y\ne0$ and $\lambda$ is not identically zero.
+
+Put $t=t_n$. In the Gaussian density substitute $Y=ty+w$, where $w_i=s_i/t$ for $i\in I$ and $w_j=z_j$ for $j\in K$. The domain becomes
+\[
+ s_i\ge0\ (i\in I),\qquad z_j\ge t(a_j-y_j)\ (j\in K).
+\]
+The Jacobian is $t^{-k}$ and the exponent expands as
+\[
+ -\tfrac12(ty+w)^{\mathsf T}A(ty+w)
+ =-\tfrac12t^2q-\sum_{i\in I}\lambda_i s_i-\tfrac12w^{\mathsf T}Aw .
+\]
+Constraints on $K$ are in the limit $z_j\ge0$ for $j\in W$ and no restrictions otherwise. If $\eta>0$ is the least eigenvalue of $A$, then the remaining integrand, extended by zero outside its domain, is dominated by
+\[
+ 1_{\{s_i\ge0\}}\exp\left(-\sum_{i\in I}\lambda_i s_i\right)
+               \exp(-\eta\|z\|^2/2),
+\]
+an integrable function independent of $t$. Pointwise convergence off hyperplane boundaries and dominated convergence give
+\begin{equation}\label{cell}
+ p_J:=\Pp(J(X)=J)\sim
+ C_Jt_n^{-k_J}\exp(-t_n^2q_J/2)=C_Jt_n^{-k_J}n^{-q_J}.
+\end{equation}
+The limit of the unnormalized transformed density factors into exponential integrands for $s$ and the cone-restricted Gaussian integrand for $z$. Its integral is positive and finite. Normalizing and using the same domination gives convergence in $L^1$ of densities, hence in total variation, to exactly the local law in Theorem \ref{local}. This also covers $K=\varnothing$ or $W=\varnothing$.
+
+\section{Finite covers and conditional maxima}
+Let $p=\sum_{\varnothing\ne J}p_J$. By \eqref{cell}, $np\to0$ because the number of marks is fixed and every $q_J>1$. Fix a cover $F$ of size $m$. The event that it occurs with exactly one sample of each mark and no other nonempty marks has probability
+\begin{equation}\label{injection}
+ (n)_m\left(\prod_{J\in F}p_J\right)(1-p)^{n-m}
+ \sim \prod_{J\in F}np_J .
+\end{equation}
+Here $(n)_m$ counts injections of the distinct mark labels into the $n$ sample indices; there is no factorial divisor. The probability that exactly those mark \emph{types} occur, with arbitrary positive multiplicities, is bounded above by $(n)_m\prod p_J$ by a union bound on injections. It is bounded below by \eqref{injection}. Their ratio tends to one. Thus every exact mark-type cover has probability asymptotic to
+\[
+ \prod_{J\in F}np_J\sim c(F)n^{-e(F)}t_n^{-k(F)}.
+\]
+Since $E_n$ is precisely the disjoint union of these type-cover events, and there are finitely many, the smallest $e(F)$ dominates all larger rates regardless of logarithmic powers, and the smallest $k(F)$ among equal-rate families dominates the other logarithmic powers. Summing the remaining constants proves \eqref{tail} and the asserted conditional family probabilities. The same squeeze proves the one-occurrence assertion. If a mark were redundant in an optimal cover, its removal would reduce the rate by the positive quantity $q_J-1$, impossible. This proves Theorem \ref{main}.
+
+Conditional on one sample per mark and no other marks, condition additionally on any realizing injection. By independence the sample vectors labeled by their marks are independent, each with its original Gaussian law conditioned on that exact cell. Their law does not depend on the injection, so mixing over injections preserves the product law. The one-cell total-variation limit therefore gives their joint product local limit.
+
+Every nonexceeding sample in coordinate $j$ lies below its threshold, while at least one mark containing $j$ exceeds it. Thus only marks containing $j$ can provide its maximum. For all these marks the coordinate sign is positive. At the leading scale, distinct saddle coordinates differ by a nonzero constant times $t_n$, which dominates tight local offsets. For equal leading saddle coordinates, a tangential Gaussian offset is of order one and a positive-multiplier offset is of order $t_n^{-1}$. The finite set of Gaussian coordinates across distinct marks has continuous marginals and is independent across marks, so equality of two tangential comparisons, or equality with zero, has probability zero. Among positive-multiplier coordinates the order-$t_n^{-1}$ exponentials are likewise independent with continuous laws. Consequently the three-stage comparison in Theorem \ref{local} is almost surely decisive. Formally, total-variation convergence permits coupling these finitely many transformed local variables to their limiting variables with equality probability tending to one. Under equality, the comparison succeeds eventually for each realization because every nondegenerate comparison gap is strictly nonzero. A finite union over coordinates and then the mixture of families completes the proof. This argument distinguishes the maximizing-index partition from the mark cover itself, which may have overlaps.
+
+\section{Explicit solution of the bivariate critical question}
+Here standardize the marginal variances to one, writing $v_j=u_j/\sqrt{\Sigma_{jj}}>1$ and correlation $\rho\in(-1,1)$. When both joint upper constraints have positive multipliers, the one-sample saddle is $(v_1,v_2)$ and its rate is
+\[
+ q=\frac{v_1^2-2\rho v_1v_2+v_2^2}{1-\rho^2}.
+\]
+The equality of the one-index rate $q-1$ and the two-index rate $v_1^2+v_2^2-2$ is
+\begin{equation}\label{tie}
+ q=v_1^2+v_2^2-1 .
+\end{equation}
+This is exactly equation (25) of \cite{HH} with their threshold normalized by $\sqrt{2}$. It can hold only for $\rho>0$ and strictly active joint constraints $v_1>\rho v_2$, $v_2>\rho v_1$. Indeed, if either constraint is weakly active or slack in the joint upper-tail program, that program has rate $\max(v_1^2,v_2^2)$, so its one-index rate is strictly smaller than the separate rate since the other standardized squared threshold exceeds one. For $\rho\le0$ the two joint multipliers are positive, but $q\ge v_1^2+v_2^2$, precluding \eqref{tie}.
+
+At the transition, the joint mark has multipliers
+\[
+ \lambda_1=\frac{v_1-\rho v_2}{1-\rho^2},\qquad
+ \lambda_2=\frac{v_2-\rho v_1}{1-\rho^2},
+\]
+and both are positive. Its constant is
+$C_{12}=(2\pi\sqrt{1-\rho^2}\lambda_1\lambda_2)^{-1}$.
+The singleton marks have saddles $(v_1,\rho v_1)$ and $(\rho v_2,v_2)$ in original standardized coordinates. Their complementary constraints are strictly slack; their constants are $C_j=(\sqrt{2\pi}v_j)^{-1}$. The only inclusion-minimal covers are one joint mark or two singleton marks, and both have total $k=2$. Therefore
+\[
+ \Pp(E_n)\sim
+ \frac{C_{12}+C_1C_2}{2\log n}\,
+ n^{-(v_1^2+v_2^2-2)} .
+\]
+Let $I^*,J^*$ be the maximizing sample indices. The one-mark family necessarily gives equal indices, and the two-singleton family different indices. Hence the answer to the 2019 critical mixture question is
+\begin{corollary}
+At \eqref{tie}, put
+\[
+ R=\frac{v_1v_2(1-\rho^2)^{3/2}}
+          {(v_1-\rho v_2)(v_2-\rho v_1)} .
+\]
+Then
+\[
+ \Pp(I^*=J^*\mid E_n)\longrightarrow\frac{R}{1+R},\qquad
+ \Pp(I^*\ne J^*\mid E_n)\longrightarrow\frac1{1+R}.
+\]
+Both limiting probabilities lie strictly between zero and one.
+\end{corollary}
+This proves the anticipated nondegenerate critical mixture in \cite[p.~340, discussion after (25)]{HH} without restricting to equal thresholds. Theorem \ref{main} also gives the sharp prefactor in both strict regimes, including the case of a weak active multiplier, for which the leading exponential rate alone does not specify the power of $\log n$.
+
+As an illustration, for equal standardized thresholds $v_1=v_2=c>1$, the critical line is $2\rho c^2=1+\rho$. Then
+\[
+ R=\frac{(1+\rho)^2}{\sqrt{1-\rho^2}},
+ \qquad
+ \Pp(I^*=J^*\mid E_n)\longrightarrow
+ \frac{(1+\rho)^2}{(1+\rho)^2+\sqrt{1-\rho^2}} .
+\]
+This gives the exact mixture of the two limiting configurations discussed by Honnappa \cite[Section 3]{H}.
+
+\section*{Scope and provenance}
+The main theorem treats arbitrary fixed dimension, positive definite covariance, centered independent Gaussian samples, and fixed thresholds strictly beyond each marginal's typical maximum. It does not assert sharp probabilities of arbitrary Hausdorff neighborhoods of the full sample cloud, singular-dimensional Gaussian laws, thresholds inside the typical regime, or dependent samples. The single Gaussian cell analysis is standard in spirit; the novel candidate is the combination into exact conditional covers and the resolution of the specific critical-scale prefactor and index-mixture questions. This manuscript was developed with substantial AI assistance and independently checked within the research program. It has not undergone external peer review, and priority is provisional.
+
+\begin{thebibliography}{9}
+\bibitem{HH} R. van der Hofstad and H. Honnappa, \emph{Large deviations of bivariate Gaussian extrema}, Queueing Systems 93 (2019), 333--349, DOI:10.1007/s11134-019-09632-z.
+\bibitem{H} H. Honnappa, \emph{A Large Deviations Principle for Sample Clouds}, arXiv:2612.36001v1, 2026.
+\bibitem{HashHus} E. Hashorva and J. H\"usler, \emph{On multivariate Gaussian tails}, Annals of the Institute of Statistical Mathematics 55 (2003), 507--522.
+\bibitem{Dom} H. Honnappa, R. Pasupathy and P. Jaiswal, \emph{Dominating points of Gaussian extremes}, arXiv:1810.12132v2, 2026 (includes erratum to the 2018 version).
+\end{thebibliography}
+\end{document}
+
