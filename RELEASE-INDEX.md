@@ -71,6 +71,9 @@
 
 **[Identical-noise empirical diffusion: higher-dimensional scaling obstruction](Probability/Krauth-Shmalo-High-Dimensional-Identical-Noise-NonTightness-20261229/README.md)** · For AC subGaussian targets d≥2, no nonzero tight continuous full error path under any scalar deterministic normalization. d=2 explicit unavoidable boundary increment probability from Gaussian/PPP conditional independence; d>2 nearest sample. Fixed positive-strip Gaussian limits remain valid. Not d2 endpoint marginal divergence; dual cold.
 
+
+**[Exact Henderson L² essential spectrum via pair correlations and structure factor](Mathematical-Physics/Frommer-Hanke-Henderson-Exact-Essential-Spectrum-20261229/README.md)** · Complete essential-spectrum union for source Jacobian, even/radial subspaces and exact conditional continuous interval, essential resolvent/Fredholm classification. Compact cumulants leave essential spectrum unchanged; embedded structure may vary. Classical Calkin mechanism/source decomposition credited. Two cold audits.
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
