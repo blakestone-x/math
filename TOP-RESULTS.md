@@ -1,6 +1,12 @@
 # One hundred and seventy-six research programs worth reading first
 
 
+**[Finite-state stationary J1 approximation of maximal pure-jump forms on compact metric spaces](Probability/ChenLi-CompactMetricPureJump-MaximalForm-StationaryApproximation-20261229/README.md)** · Only integrated second moment, arbitrary compact metric finite measure and maximal form domain, arbitrary partitions with mesh tending to zero and slow cutoff; stationary càdlàg Markov law and interior lattice corollary. [Four-page proof](Probability/ChenLi-CompactMetricPureJump-MaximalForm-StationaryApproximation-20261229/manuscript.pdf), dual hard audits and CKK/Ma–Röckner–Zhang antecedents credited. No point-start strong Markov or quantitative claim.
+
+**[Exact sparse asymmetric depth extremum at integer average-degree caps](Graph-Theory/Jajcayova-Pastorek-IntegerDensity-AsymmetricDepth-20261229/README.md)** · Universal upper 2D−2 for integer D≥3 and n>D+1; sharp equality for every sufficiently large fixed even D and all sufficiently large n via robust high-girth regular graphs, with maximal partial automorphisms classified. [Four-page proof](Graph-Theory/Jajcayova-Pastorek-IntegerDensity-AsymmetricDepth-20261229/manuscript.pdf), dual hard audits, source Eq(9) exact transposition bound and classical robust graphs credited. No arbitrary fractional cap claim in this packet.
+
+
+
 **[State determinant finite limit for arbitrary strictly-positive piecewise C¹ jump symbols](Analysis/Ahag-Czyz-Perala-Virtanen-FisherHartwig-PurePositiveJumpSymbols-20261229/README.md)** · All finitely many nonvanishing jumps, exact logarithmic coefficient ½Σ(log(f_- / f_+)/(2π))², finite remainder. Exact Gamma binomial coefficients plus Hardy local regularity and integrated log-jump derivative. [Five-page proof](Analysis/Ahag-Czyz-Perala-Virtanen-FisherHartwig-PurePositiveJumpSymbols-20261229/manuscript.pdf), dual hard audits; no zero/mixed class claim here, not ordinary Toeplitz determinant.
 
 

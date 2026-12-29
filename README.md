@@ -391,6 +391,12 @@
 
 
 
+**[Finite-state stationary J1 approximation of maximal pure-jump forms on compact metric spaces](Probability/ChenLi-CompactMetricPureJump-MaximalForm-StationaryApproximation-20261229/README.md)** · Only integrated second moment, arbitrary compact metric finite measure and maximal form domain, arbitrary partitions with mesh tending to zero and slow cutoff; stationary càdlàg Markov law and interior lattice corollary. [Four-page proof](Probability/ChenLi-CompactMetricPureJump-MaximalForm-StationaryApproximation-20261229/manuscript.pdf), dual hard audits and CKK/Ma–Röckner–Zhang antecedents credited. No point-start strong Markov or quantitative claim.
+
+**[Exact sparse asymmetric depth extremum at integer average-degree caps](Graph-Theory/Jajcayova-Pastorek-IntegerDensity-AsymmetricDepth-20261229/README.md)** · Universal upper 2D−2 for integer D≥3 and n>D+1; sharp equality for every sufficiently large fixed even D and all sufficiently large n via robust high-girth regular graphs, with maximal partial automorphisms classified. [Four-page proof](Graph-Theory/Jajcayova-Pastorek-IntegerDensity-AsymmetricDepth-20261229/manuscript.pdf), dual hard audits, source Eq(9) exact transposition bound and classical robust graphs credited. No arbitrary fractional cap claim in this packet.
+
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 **Geometric entropy priority correction (28 December):** [He WRS-P004712-v1](https://worldresearchstate.com/research/papers/WRS-P004712/v/1/) already covers all labelled Euclidean varying-radius regimes, including near-diameter cube and torus. [Exact packet comparison](Probability/Vippathalla-Coon-Badiu-Random-Geometric-Graph-Entropy-All-Fixed-Radii-Exact-Universal-Region-20261226/Priority-Editorial-20261228.md) distinguishes remaining general-norm, dense structural and explicit one-dimensional refinements. All priority provisional.
