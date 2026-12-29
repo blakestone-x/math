@@ -1,0 +1,7 @@
+# Exact arbitrary finite graph source compiler — Lean 4
+
+This third formal package joins the earlier actual stable-roommate rank model and literal graph gadget equivalences to an **arbitrary finite Mathlib SimpleGraph**. Exact iff statements for odd/even/cubic reductions; explicit four-cycle augmentation preserving Kneser coloring and minimum degree, Hall orientation, polynomial-size prime and agent bound. **52 new declarations, 104 axiom reports**, cumulative 177 declarations / 354 reports across the three packages. Pinned fresh root replay succeeded, with 98 nonempty standard-only reports and 6 axiom-free reports; no sorry, admit, new axioms, warnings or errors. [Replay log](root-replay.log), SHA256 af08a3c92cc17e6d5f3ea7eb720eb8f279a6d433683592a5cc66294061193a4b. 
+
+All dependency source files are included to make this folder self-contained relative to the pinned Lean/Mathlib packages. Run `CLONECHAIN_DEPS=/path/to/pinned/.lake/packages LEAN_BIN=/path/to/lean bash build.sh`. The builder checks exact dependency commits and builds into a new empty object directory. No machine algorithm runtime or Hell–Nešetřil NP-hardness inference formalized; the finite mathematical source-to-target equivalence and polynomial cardinality bound are checked. Internal verification, not external acceptance.
+
+[Preprocess.lean](Preprocess.lean) · [SizeSource.lean](SizeSource.lean) · [GraphSource.lean](GraphSource.lean) · [CheckCompiler.lean](CheckCompiler.lean) · [Build](build.sh)

@@ -1,0 +1,242 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=.92in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Bounded-variation occupation discretization in continuous rough potentials: joint raw and oracle limits}
+\author{Blake Stone\\AI-assisted research manuscript}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a one-dimensional conservative recurrent scale--speed diffusion in an arbitrary fixed continuous potential, including a quenched Brox potential, we prove a joint functional stable central limit theorem and exact fixed-time squared-risk limits for the ordinary Riemann occupation estimator and the grid-conditioned bridge oracle, for all compactly supported bounded-variation integrands. At the mesh-three-quarters scale only the atoms of the Stieltjes derivative contribute; the nonatomic part, including singular continuous derivatives, is negligible in maximal mean square for the fixed-corrector martingales. The proof integrates the rough-potential finite-threshold martingale decomposition, using uniform threshold crossing bounds and a bounded-variation spectral remainder. This extends our earlier internally audited finite-step rough-potential theorem. Ben Alaya, Kebaier, Ngo and Tran (2026) independently establish the raw bounded-variation theorem for regular SDE diffusions and the same Brownian variance constant. Our contribution concerns the rough continuous-potential setting, joint oracle law and exact risks, not that regular-diffusion result. No growing-horizon, noncompact risk or unknown-potential oracle implementation is claimed.
+\end{abstract}
+
+\section{Setting and statement}
+Fix a continuous potential $V:\mathbb R\to\mathbb R$, and the conservative regular recurrent scale--speed diffusion $X$ with scale $s(x)=\int_0^x e^{V(y)}\,dy$, speed $2e^{-V(x)}dx$ and deterministic initial state $x_0$. All probabilities are quenched in the fixed $V$. This includes the Brox environment in the source formulation of Pacheco--P\'erez-Rojas \cite{pacheco}. We use its symmetrizing measure $\mu(dx)=e^{-V(x)}dx$, and write $\ell_t(a)$ for the jointly continuous occupation density in Lebesgue space coordinates, so
+\[
+ \int_0^t g(X_u)\,du=\int_{\mathbb R}g(a)\ell_t(a)\,da
+\]
+for bounded measurable $g$. In the natural-scale Brownian representation this is $e^{-V(a)}L^B_{A_t}(s(a))$. In particular we do not need to interpret a derivative of $V$ or assume $X$ itself is an It\^o semimartingale.
+
+Let $T$ be fixed, let $f_j$ be finitely many real-valued compactly supported functions of bounded variation, taken right-continuous, and let $\nu_j=df_j$ be their finite signed Stieltjes measures. Let $\mathcal A$ be the union of their countable jump sets and $c_j(a)=\nu_j(\{a\})$. With $\mathcal G_\Delta$ the regular grid observations through $T$, define
+\[
+ I_j(t)=\int_0^t f_j(X_u)\,du,\quad
+ R^j_\Delta(t)=\Delta\sum_{i=0}^{\lfloor t/\Delta\rfloor}f_j(X_{i\Delta}),
+ \quad O^j_\Delta(t)=\mathbb E[I_j(t)\mid\mathcal G_\Delta].
+\]
+The Riemann sum follows the source's inclusive final-index convention. The oracle is a conditional expectation using the true law, not an estimator proposed for unknown $V$.
+
+\begin{theorem}\label{th:main}
+Put
+\[
+ C_R=\frac{\zeta(3/2)}{(2\pi)^{3/2}},\qquad
+ C_O=\frac{13\sqrt2-15\log(1+\sqrt2)}{45\sqrt\pi}.
+\]
+As $\Delta\downarrow0$, jointly and functionally stably relative to the full path filtration (in $D([0,T])$ with the $J_1$ topology), the normalized error pairs
+\[
+ \big(\Delta^{-3/4}(I_j-R^j_\Delta),
+          \Delta^{-3/4}(I_j-O^j_\Delta)\big)_j
+\]
+converge to the continuous processes
+\begin{align*}
+ \Big(&\sum_{a\in\mathcal A}c_j(a)
+       [\sqrt{C_O}\,W_a(\ell_t(a))+
+        \sqrt{C_R-C_O}\,W'_a(\ell_t(a))],\\
+      &\sum_{a\in\mathcal A}c_j(a)\sqrt{C_O}\,W_a(\ell_t(a))\Big)_j,
+\end{align*}
+where all $W_a,W'_a$ are independent new standard Brownian motions independent of the original path. The series converge in $L^2$ of the sup norm on the extension. For each fixed $t$ the exact risks satisfy
+\begin{align*}
+ \lim_{\Delta\downarrow0}\Delta^{-3/2}
+   \mathbb E|I_j(t)-R^j_\Delta(t)|^2
+   &=C_R\sum_{a\in\mathcal A}c_j(a)^2\mathbb E\ell_t(a),\\
+ \lim_{\Delta\downarrow0}\Delta^{-3/2}
+   \mathbb E|I_j(t)-O^j_\Delta(t)|^2
+   &=C_O\sum_{a\in\mathcal A}c_j(a)^2\mathbb E\ell_t(a).
+\end{align*}
+Thus continuous bounded-variation integrands have zero limit at this normalization, including those with singular continuous Stieltjes derivative.
+\end{theorem}
+
+\paragraph{Prior results and scope.}
+Our prior rough-potential step-function theorem \cite{priorraw} already establishes the same constants and paired martingale limit for finitely many fixed thresholds, based on the sharp rate and oracle papers in the same research packet. Classical ingredients include Ngo--Ogawa's occupation discretization for smooth diffusions \cite{ngo}, stationary spectral occupation integration \cite{spectral}, stable martingale limits \cite{jacod}, and the Brownian oracle theorem \cite{ivanovs}. The raw Brownian variance constant is consistent with Altmeyer--Le Gu\'evel's proof \cite{altmeyer}; Ben Alaya et al.~\cite{benalaya} independently give the same explicit constant and the corresponding factor-four correction in their Remark~2.5. More importantly, their Theorem~2.1 proves the raw bounded-variation stable functional theorem under their regular SDE assumptions (2.1)--(2.3), and their Brownian-to-BV argument uses the Stieltjes decomposition. We credit that theorem and decomposition. The present result applies in the broader, continuous rough potential setting of \cite{pacheco}, where a Girsanov reduction using an ordinary drift is not available in general, and includes the joint oracle law and exact risks.
+
+\section{Finite-threshold inputs and uniform crossing bounds}
+The proof uses the following inputs, already obtained in the audited finite-step rough-potential packet \cite{priorraw}. Write $P_t=e^{-tH}$ for the symmetric transition semigroup in $L^2(\mu)$, and
+\[
+ \mathcal E(g,g)=\tfrac12\int |g'|^2\,d\mu.
+\]
+The parent local parabolic Harnack argument gives $p_s(x_0,x)\le C s^{-1/2}$ for $0<s\le T$, uniformly in all $x$, with density relative to $\mu$. The constant is uniform when the starting point $x_0$ belongs to a fixed compact interval. This uses uniform comparability of $e^{-V}$ to positive constants only on local compact neighborhoods, not global weight bounds.
+
+For any bounded measurable $f$, the normalized complete-step trapezoid error is
+\[
+ \delta_i(f)=\Delta^{-1}\int_{i\Delta}^{(i+1)\Delta}f(X_u)\,du
+ -\tfrac12(f(X_{i\Delta})+f(X_{(i+1)\Delta})).
+\]
+Let $b=(\int_0^1 P_{r\Delta}\,dr-\tfrac12(I+P_\Delta))f$, and fix a positive integer $K$. Put $q=\sum_{l=0}^{K-1}P_{l\Delta}b$ and $h=P_{K\Delta}b$. Then
+\[
+ D^K_i(f)=\delta_i(f)+q(X_{(i+1)\Delta})-q(X_{i\Delta})-h(X_{i\Delta})
+\]
+is a bounded martingale difference, since $(I-P_\Delta)q=b-h$. The bridge residual
+\[
+ J_i(f)=U_i(f)-\mathbb E[U_i(f)\mid X_{i\Delta},X_{(i+1)\Delta}],
+ \qquad U_i(f)=\Delta^{-1}\int_{i\Delta}^{(i+1)\Delta}f(X_u)\,du,
+\]
+is another bounded martingale difference by the Markov property. Both are linear in $f$ and zero for constant $f$. Their definitions via bounded expectations allow half-lines $F_a(x)=\mathbf 1_{\{x\ge a\}}$ whether or not $F_a\in L^2(\mu)$.
+
+The finite-threshold proof in \cite[Secs.~4--6]{priorraw} shows that for every finite fixed family of distinct $a$, the pairs
+\[
+ \Big(\Delta^{1/4}\!\!\sum_{i<\lfloor t/\Delta\rfloor}D_i^K(F_a),
+       \Delta^{1/4}\!\!\sum_{i<\lfloor t/\Delta\rfloor}J_i(F_a)\Big)_a
+\]
+have functional stable convergence with same-threshold covariance clock
+\[
+ \begin{pmatrix}C_K&C_O\\ C_O&C_O\end{pmatrix}\ell_t(a),
+\]
+and cross-threshold clock zero. The bracket convergence is in $L^1$ at fixed times, giving the corresponding exact second moments by martingale isometry. The separate stationary Brownian Fourier argument there establishes $C_K\ge C_O$ and $C_K\to C_R$. At this fixed-$K$ martingale stage there is no compact-support restriction on the half-line inputs; only the spectral remainder later requires it. These finite-threshold inputs are not reproved here.
+
+We need their envelope estimates with constants uniform over thresholds. Fix a compact interval $L$ containing the support of all $\nu_j$, and a larger compact interval $L_0$ whose boundary points stay a fixed positive distance from $L$, containing $x_0$. On $L_0$ the scale derivative and speed density are bounded above and below by positive constants. In natural scale the stopped process is a continuous time-changed martingale whose quadratic variation rate is bounded on this compact interval. The martingale maximal Gaussian inequality implies that, for $x\in L_0$, hitting $a\in L$ before exiting $L_0$ and before $(K+1)\Delta$ has probability bounded by $C_K e^{-c_K|x-a|^2/\Delta}$. If the path first exits $L_0$, it must subsequently enter from a boundary point and travel at least a fixed positive distance before reaching $L$. The same bound after the strong Markov first-entry time gives $C_Ke^{-c_K/\Delta}$ for this possibility. Since $x,a$ belong to the same fixed compact, this can be absorbed into the first Gaussian expression by reducing $c_K$. For an exterior start one must first enter $L_0$, which again gives the fixed-distance bound uniformly. Thus
+\begin{equation}\label{eq:hit}
+ \mathbb P_x(\tau_a\le(K+1)\Delta)
+ \le\begin{cases}
+ C_K e^{-c_K|x-a|^2/\Delta},&x\in L_0,\\
+ C_K e^{-c_K/\Delta},&x\notin L_0.
+ \end{cases}
+\end{equation}
+All constants can be chosen uniformly over $a\in L$; this is the stopped compact-scale argument of the earlier packet with simultaneous thresholds.
+
+For a half-line $F_a$, the term $\delta_i$ is zero unless the interval hits $a$ and has magnitude at most one. Also
+\[
+ |b(x)|\le\mathbb P_x(\tau_a\le\Delta),\qquad
+ |P_{l\Delta}b(x)|\le\mathbb P_x(\tau_a\le(l+1)\Delta).
+\]
+Using these bounds for $q,h$, squaring and applying the Markov property at the interval endpoint gives
+\[
+ g^a_{K,\Delta}(x)=\mathbb E_x[(D_0^K(F_a))^2]
+ \le C_K\mathbb P_x(\tau_a\le(K+1)\Delta).
+\]
+For the oracle conditional-mean optimality gives
+\[
+ \mathbb E_x[J_0(F_a)^2]\le
+ \mathbb E_x|U_0(F_a)-F_a(x)|^2\le\mathbb P_x(\tau_a\le\Delta).
+\]
+Both conditional variance profiles therefore obey \eqref{eq:hit}, uniformly in threshold. All these increment families are jointly measurable in $a$ and in the underlying path/endpoint data: the indicator threshold function is jointly measurable and the Markov transition and path-bridge kernels on this Polish model yield measurable integrals. Boundedness allows signed-measure Fubini and commutation with conditional expectations.
+
+\section{Integrated covariance: atoms and the nonatomic part}
+Let $M_i(a)$ denote either of the raw corrected or the oracle martingale differences at threshold $a$ (one can use either family at each argument). For fixed $K$ put
+\[
+ B_\Delta(a,b)=\sqrt\Delta
+ \sum_{i<\lfloor T/\Delta\rfloor}
+ \mathbb E\left|\mathbb E[M_i(a)M_i(b)\mid\mathcal F_{i\Delta}]\right|.
+\]
+We claim
+\begin{equation}\label{eq:B}
+ \sup_{a,b\in L}B_\Delta(a,b)\le C_{K,T},\qquad
+ B_\Delta(a,b)\longrightarrow0\quad(a\ne b\text{ fixed}).
+\end{equation}
+For the first assertion, conditional Cauchy--Schwarz bounds the absolute conditional covariance by half the sum of the two conditional variances. The initial term is bounded. For $i\ge1$, the Harnack density bound and \eqref{eq:hit} give uniformly in $a$,
+\begin{align*}
+ \mathbb E g^a_{K,\Delta}(X_{i\Delta})
+ &\le C_K(i\Delta)^{-1/2}
+      \int_{L_0}e^{-c_K|x-a|^2/\Delta}\,d\mu(x)
+      +C_K e^{-c_K/\Delta}\\
+ &\le C_K i^{-1/2}+C_K e^{-c_K/\Delta}.
+\end{align*}
+The same applies to the oracle profile. Multiplication by $\sqrt\Delta$ and summation uses $\sum_{i=1}^m i^{-1/2}\le2\sqrt m$. For the second assertion, on $L_0$ at least one of $|x-a|,|x-b|$ is at least $|a-b|/2$. Conditional Cauchy--Schwarz with the two Gaussian envelopes therefore bounds the covariance by $C e^{-c(a,b)/\Delta}$ uniformly in $x$; outside $L_0$ both profiles are exponentially small. There are only $O(\Delta^{-1})$ terms, proving \eqref{eq:B}.
+
+For any finite signed measure $\nu$ supported on $L$, the integrated increments $\int M_i(a)\nu(da)$ are bounded martingale differences. Doob's inequality and martingale isometry give
+\begin{align}
+ &\mathbb E\sup_{t\le T}
+ \left|\Delta^{1/4}\sum_{i<\lfloor t/\Delta\rfloor}
+            \int M_i(a)\,\nu(da)\right|^2\nonumber\\
+ &\qquad\le4\int_{L^2}B_\Delta(a,b)\,|\nu|(da)|\nu|(db)
+ \le C_{K,T}\|\nu\|_{\rm TV}^2 .
+ \label{eq:integrated}
+\end{align}
+This uses an absolute covariance bound, not a sign assumption. If $\nu$ is nonatomic, so is $|\nu|$, and its product measure assigns zero mass to the diagonal because $\int |\nu|(\{a\})|\nu|(da)=0$. Dominated convergence in \eqref{eq:integrated} then shows that its entire integrated martingale tends to zero in maximal mean square. This includes singular continuous derivative measures.
+
+For the atomic component discard all but finitely many atoms; the tail's total variation tends to zero. The bound \eqref{eq:integrated} shows uniform maximal mean-square negligibility of this tail at fixed $K$. Apply the earlier finite-threshold stable theorem and exact fixed-time second moments to the retained atoms, then converge together. For finitely many integrands retain the union of their finite jump subsets. This proves joint functional stable convergence of the integrated martingale pair for each fixed $K$, with the proposed covariance clocks and $C_K$ replacing $C_R$, together with exact fixed-time second moments. The convergence of the countable limit series is verified below.
+
+We emphasize that this argument does not approximate the actual raw estimator by possibly noncompact finite step functions in a spectral norm. The Stieltjes splitting is used only for bounded fixed-$K$ martingale differences, by linearity and bounded Fubini. The compact full function is used in the separate spectral error step.
+
+\section{Spectral remainder for the full compact BV integrand}
+We now pass from the corrected martingale to the actual raw error. For compactly supported $f\in BV$, the spectral bound formerly proved for compact step functions remains valid:
+\begin{equation}\label{eq:spectral}
+ \langle f,\min(1,\Delta H)f\rangle_{L^2(\mu)}
+ \le C_f\sqrt\Delta .
+\end{equation}
+To prove it, take a smooth unit-mass mollifier $\rho_\varepsilon$ supported in $(-\varepsilon,\varepsilon)$ and set $g=f*\rho_\varepsilon$. The BV translation inequality gives
+\[
+ \|f-g\|_1\le \varepsilon\,{\rm TV}(f),\quad
+ \|f-g\|_2^2\le 2\varepsilon\,{\rm TV}(f)^2,\quad
+ \|g'\|_2\le\|df\|_{\rm TV}\|\rho_\varepsilon\|_2
+ \le C\varepsilon^{-1/2}{\rm TV}(f),
+\]
+with Lebesgue norms. The second bound uses $\|f-g\|_\infty\le2{\rm TV}(f)$, as compact support fixes the constant offset. All supports lie in a common fixed compact for $\varepsilon\le1$, and $\mu$ is bounded above relative to Lebesgue there. The operator $\min(1,\Delta H)$ is bounded by $I$ and by the form $\Delta H$, so splitting $f=(f-g)+g$ yields \eqref{eq:spectral} with $\varepsilon=\sqrt\Delta$.
+
+For this full compact $f$, let $B(z)=(1-e^{-z})/z-(1+e^{-z})/2$, with $B(0)=0$; the one-step bias is $b=B(\Delta H)f$. The earlier spectral corrector uses $u$ defined by the multiplier
+\[
+ m_K(z)=\frac{e^{-Kz}B(z)}{1-e^{-z}},\quad z>0,\qquad m_K(0)=0.
+\]
+The Taylor bound $|B(z)|\le C\min(z^2,1)$ gives $|m_K(z)|^2\le C K^{-1}\min(1,z)$. Thus \eqref{eq:spectral} implies
+\[
+ \|u\|_{L^2(\mu)}^2\le C_f K^{-1}\sqrt\Delta,\qquad (I-P_\Delta)u=h.
+\]
+For a block of $n$ mesh steps under the stationary integrated $\mu$ law, the identity
+\[
+ \sum_{i<m}h(X_{i\Delta})
+ =u(X_0)-u(X_{m\Delta})+
+   \sum_{i<m}[u(X_{(i+1)\Delta})-P_\Delta u(X_{i\Delta})]
+\]
+gives $\mathbb E_\mu\max_{m\le n}|\sum_{i<m}h(X_{i\Delta})|^2
+\le C(n+1)\|u\|_2^2$ by invariance, the union bound on endpoint squares and Doob on the martingale. The integrated $\mu$ law may be sigma-finite: apply martingale bounds under each starting law and integrate, as in \cite{priorraw}.
+
+For the deterministic start discard the initial bounded $h$ term and use dyadic blocks with start $s=2^l\Delta$ and duration $n\Delta\le s$. Density comparison gives the scaled block maximal squared bound
+\[
+ C_f\Delta^{1/2}s^{-1/2}(n+1)K^{-1}\sqrt\Delta
+ \le C_f K^{-1}s^{1/2}.
+\]
+Geometric Minkowski summation gives
+\begin{equation}\label{eq:rem}
+ \limsup_{\Delta\downarrow0}
+ \left\|\sup_{t\le T}\left|
+ \Delta^{1/4}\sum_{i<\lfloor t/\Delta\rfloor}h(X_{i\Delta})
+ \right|\right\|_2\le C_{T,f}/\sqrt K.
+\end{equation}
+The exact normalized trapezoid error equals its corrected martingale plus the sum in \eqref{eq:rem} and the boundary corrector $\Delta^{1/4}(q(X_0)-q(X_{\lfloor t/\Delta\rfloor\Delta}))$. The latter vanishes uniformly at fixed $K$, since $\|q\|_\infty\le C K\|f\|_\infty$. The trapezoid complete-step version and the literal source Riemann estimator differ at most $C\Delta\|f\|_\infty$ uniformly in $t$, by telescoping endpoints and the last partial interval. This proves the required maximal $L^2$ approximation of the raw error.
+
+For the oracle the complete bridge residual sum is exactly the normalized occupation minus its conditional mean on the complete intervals: conditional bridge laws given the grid depend only on their own endpoints by the Markov property. The final partial interval alters this by at most $2\Delta\|f\|_\infty$ uniformly in $t$, even after conditioning. Therefore the oracle error is already approximated by the integrated $J_i$ martingale without a spectral remainder. Compact support was only imposed on the full functions for the raw spectral step, not on the individual half-line terms.
+
+\section{Countable limits, exact risks and conclusions}
+For $a\in L$, the mean occupation density is uniformly bounded at time $T$. In fact, averaging the density over a small interval about $a$ and using the transition bound gives
+\[
+ \frac1{2\varepsilon}\mathbb E
+    \int_{a-\varepsilon}^{a+\varepsilon}\ell_T(y)\,dy
+ \le \frac1{2\varepsilon}\int_0^T\int_{a-\varepsilon}^{a+\varepsilon}
+           C s^{-1/2}e^{-V(y)}\,dy\,ds\le C_{T,L}.
+\]
+Continuity of $\ell$ and Fatou give $\sup_{a\in L}\mathbb E\ell_T(a)<\infty$. Independence and the conditional Brownian Doob inequality imply
+\[
+ \mathbb E\sup_{t\le T}|W_a(\ell_t(a))|^2
+ \le4\,\mathbb E\ell_T(a)\le C_{T,L}.
+\]
+As $\sum_a|c_j(a)|\le {\rm TV}(f_j)$, Minkowski gives absolute summability in $L^2$ of the sup norm for all the Gaussian series. Their limits have continuous versions and the indicated covariance clocks. Taking $K\to\infty$ on a common extension with the same independent Brownian drivers, $C_K\to C_R$ gives maximal $L^2$ convergence of the limiting raw corrected Gaussian series to the one in Theorem~\ref{th:main}. The oracle series does not depend on $K$.
+
+Combine the fixed-$K$ stable limit, negligible nonatomic and countable jump tails, and \eqref{eq:rem} by the usual convergence-together argument. Stable convergence follows by using the same argument jointly with any bounded original path-measurable test variable. Uniform approximation of the processes and continuity of the limits justify the $J_1$ functional assertion.
+
+For the risk statements, at fixed $K$ each finite-atom martingale exact limiting second moment follows from the prior $L^1$ bracket convergence and isometry. The continuous and atomic tails vanish in $L^2$ in the indicated orders by \eqref{eq:integrated}, and their limit tails vanish by the countable-series bound. Thus the fixed-$K$ integrated martingale risks converge. The raw risk then passes to $K\to\infty$ by the $L^2$ triangle inequality and \eqref{eq:rem}, while the oracle has no such remainder. This proves the displayed exact fixed-time risks without an unproved uniform-integrability assertion.
+
+The result gives no positive-rate claim at the $3/4$ scale when $f$ is continuous BV: the limit is zero, including for singular continuous derivatives. The theorem remains quenched, fixed-horizon and compactly supported in the rough continuous-potential model. Noncompact exact risks, growing horizons, varying potential, practical unknown-law oracle reconstruction and hardware measurements are beyond its scope. The regular SDE raw BV theorem \cite{benalaya}, the Brownian constants, and the previous finite-threshold rough-potential theorem are explicit prior ingredients. External expert review and historical priority remain provisional.
+
+\begin{thebibliography}{9}
+\bibitem{pacheco} C.~G. Pacheco and M. P\'erez-Rojas, Environment reconstruction for a class of diffusions, \emph{Methodol. Comput. Appl. Probab.} 28, Article 6 (2026). DOI: \href{https://doi.org/10.1007/s11009-025-10231-0}{10.1007/s11009-025-10231-0}.
+\bibitem{priorraw} B. Stone, Exact functional stable CLT for the actual Riemann occupation estimator in every continuous potential, and companion sharp rate and oracle manuscripts, December 28, 2026. \href{https://github.com/blakestone-x/math/tree/e2782ceeeb03b045e2cac88a5e6cdbfdf284a0a0/Probability/Pacheco-PerezRojas-Brox-Occupation-Discretization-20261228}{Immutable research packet}.
+\bibitem{benalaya} M. Ben Alaya, A. Kebaier, H.-L. Ngo, and N. K. Tran, A stable central limit theorem for the discrete approximation of occupation integrals with bounded-variation integrands, arXiv:2612.41142v1, December 24, 2026.
+\bibitem{ngo} H.-L. Ngo and S. Ogawa, On the discrete approximation of occupation time of diffusion processes, \emph{Electron. J. Stat.} 5 (2011), 1374--1393.
+\bibitem{spectral} R. Altmeyer and J. Chorowski, Estimation error for occupation time functionals of stationary Markov processes, \emph{Stochastic Process. Appl.} 128 (2018), 1830--1848.
+\bibitem{jacod} J. Jacod, On continuous conditional Gaussian martingales and stable convergence in law, \emph{S\'eminaire de Probabilit\'es} XXXI (1997), 232--246.
+\bibitem{ivanovs} J. Ivanovs and M. Podolskij, Optimal estimation of the supremum and occupation times of a self-similar L\'evy process, \emph{Electron. J. Stat.} 16 (2022), DOI: \href{https://doi.org/10.1214/21-EJS1928}{10.1214/21-EJS1928}; arXiv:2001.02517.
+\bibitem{altmeyer} R. Altmeyer and R. Le Gu\'evel, Optimal $L^2$-approximation of occupation and local times for symmetric stable processes, arXiv:2108.11632; \emph{Electron. J. Stat.} (2022), DOI: \href{https://doi.org/10.1214/22-EJS2013}{10.1214/22-EJS2013}.
+\end{thebibliography}
+\end{document}
+

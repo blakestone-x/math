@@ -180,6 +180,11 @@
 
 **[Circular sorting: an explicit deterministic construction for every order](Combinatorics/Bastide-Bishnoi-Groenland-Gijswijt-Joshi-CircularSorting-ExplicitAllN-20261229/README.md)** · Answers the all-order logarithmic-defect construction question in §7. Exact quadratic arithmetic algorithm achieves sorting distance at least n − e(log n + 1), matching the classical nonconstructive lower bound. Two cold audits, independent exact cycle recounts, and root checker replay; composite-order optimum remains open. [Paper](Combinatorics/Bastide-Bishnoi-Groenland-Gijswijt-Joshi-CircularSorting-ExplicitAllN-20261229/paper.pdf).
 
+
+**[Disjoint stable roommates: complete literal finite graph source compiler in Lean](Graph-Theory/Antony-Borse-DisjointStableRoommates-AllFixedC-SharpThreshold-20261229/Lean-Arbitrary-Graph-Source-Compiler/README.md)** · 52 new declarations, 177 cumulative; arbitrary source graph, actual preprocessing, Kneser-coloring equivalence, Hall orientation, polynomial size bounds. Root fresh pinned replay, no admissions/new axioms. Complexity-theoretic NP inference remains prose. [Lean replay](Graph-Theory/Antony-Borse-DisjointStableRoommates-AllFixedC-SharpThreshold-20261229/Lean-Arbitrary-Graph-Source-Compiler/root-replay.log).
+
+**[Brox diffusion: all compact bounded-variation occupation functions](Probability/Pacheco-PerezRojas-Brox-BoundedVariation-RawOracle-20261229/README.md)** · Joint raw and bridge-oracle functional stable limits and exact risks in arbitrary continuous recurrent potentials, including nowhere-differentiable ones. Jump-only limit, continuous BV contributes zero. Recent regular-SDE BV result credited; two cold audits. [Paper](Probability/Pacheco-PerezRojas-Brox-BoundedVariation-RawOracle-20261229/manuscript.pdf).
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
