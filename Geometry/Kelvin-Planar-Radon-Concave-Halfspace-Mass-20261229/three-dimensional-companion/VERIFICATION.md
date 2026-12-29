@@ -1,0 +1,7 @@
+# Verification
+
+Two independent analytic reviewers derived the classical 3D facet count, Gaussian plane mass distribution, comparison to the beta benchmark, interior convexity and all exact boundary cases; both additionally checked the uniform ellipsoid addendum including normalization and monotone quotient. Both PASS.
+
+Actual checker reruns December 29, 2026: author 9,799 second differences and 9,799 polynomial/ratio identities, 19,305 degree elevations, 192 boundary polynomials, six root signs and three positive rational lower bounds. Independent checker 22,199 benchmark expansions, 1,934 ratios, 1,849 elevations, 55,374 interior folded signs, 6,204 boundary signs, 94 boundary formulas, three exact lower bounds. Cold reviewer separately reported 4,950 BigInt interior checks; independent reviewer reported 9,999 cap identities. These additional reviewer diagnostics are not retained as separate runnable checkers and categories may overlap.
+
+Classical count credited Matoušek and Bárány–Steiger; known beta-polytope plane mass formula credited Kabluchko–Temesvari–Thäle 1707.02253, Lemmas 4.1,4.4,4.5 and Theorem 2.11. Source n=d+2 and November 2026 EvidencePress n=d+3 Gaussian prior explicitly credited. Recent September 30–December 29, 2026 primary and proof registries plus older sources and actual live main were screened; no matching n≥7 combined three-dimensional theorem identified in bounded search. No external reviewer or formal proof. Six-page PDF compiled and inspected.
