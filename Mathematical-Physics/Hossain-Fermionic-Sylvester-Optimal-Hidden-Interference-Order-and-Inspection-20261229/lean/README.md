@@ -1,0 +1,5 @@
+# Lean 4: finite affine-circuit parity and disjoint-block core
+
+Actual six arbitrary F₂-coordinate source and exit vectors, all 15 pairs, sum-zero parity identity and impossibility of satisfying every fermionic rule. Explicit two four-point blocks per eight-point coset, disjointness, lift to arbitrary F₂-module coordinates, six distinct points and sum zero, exact block count; actual probability endpoint inequalities in real arithmetic. These verify the finite algebraic mechanism, not the entire theorem. Affine-stabilizer transitivity, statistical averaging, conditional model, polynomial degree and Markov inequalities, and final asymptotic lower bounds remain prose.
+
+25 local declarations and 50 standard-only axiom reports across proof module and separate importer. Two pinned replays (author and coordinator), no sorry/admit or new axioms. Root replay independently staged sources and objects with installed pinned dependencies; not public CI clean checkout. Run bash build.sh with pinned dependencies and toolchain from script.

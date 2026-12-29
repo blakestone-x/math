@@ -1,0 +1,7 @@
+# Sharp fermionic hidden-interference order and inspection complexity for full Sylvester arrays
+
+[Five-page manuscript (PDF)](manuscript.pdf) · [LaTeX](manuscript.tex) · [Verification](VERIFICATION.md) · [Lean-checked finite algebraic core](lean/README.md).
+
+Under the literal hidden-interference model of [Hossain arXiv:2612.43940v1](https://arxiv.org/abs/2612.43940), set N=2^ν with ν≥4 and take the full Sylvester array. The exact fermionic two-source rules require hidden polynomial order m≥√((N−8)/120) and inspection complexity m≥(N−1)/30. Together with the source upper bounds, this closes the logarithmic gap at Θ(√N) hidden order and sharp linear Θ(N) inspection complexity. With average pair-rule violation F, robust inequalities persist: F+4m²/(N/4−2)≥1/15 for hidden order and F+2m/(N−1)≥1/15 for inspection complexity.
+
+The proof uses six-point affine circuits whose pair rules cannot all hold by parity, disjoint four-source block restrictions and the polynomial Markov inequality; the inspection argument uses the source's existing singleton query mechanism and the stronger global parity lower bound. Source §10(3) explicitly raises the logarithmic gap. This closes it in the full-array/worst-case sense, not uniformly over arbitrary sparse sets or physical detector models. No finite constant optimality, hardware or experimental claim. Two independent mathematical hard reviews, exact finite counts and partial Lean formalization; priority provisional.

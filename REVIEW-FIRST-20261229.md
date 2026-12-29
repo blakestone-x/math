@@ -2,6 +2,20 @@
 
 *Editorial ranking of selected current results, 29 December 2026. Ranked by breadth, direct relevance to an identified open question, and verification evidence; not a claim of absolute impact or priority. Every manuscript here is AI-assisted. Internal mathematical audits and Lean verification are not external peer review; novelty claims remain provisional.*
 
+
+### 10:44 CST — new complete answers and proof mechanisms
+
+| Priority | Result | Scope and evidence |
+|---:|---|---|
+| 1 | [Fermionic Sylvester hidden-interference logarithmic gap](Mathematical-Physics/Hossain-Fermionic-Sylvester-Optimal-Hidden-Interference-Order-and-Inspection-20261229/README.md) | Exact asymptotic order Θ(√N) and inspection Θ(N) on full arrays, robust bounds. Six-point circuit obstruction and Markov derivative; prior source upper bounds and singleton query charge credited. [Lean finite parity, blocks and endpoint core](Mathematical-Physics/Hossain-Fermionic-Sylvester-Optimal-Hidden-Interference-Order-and-Inspection-20261229/lean/README.md); no physical or sparse-array claim. |
+| 2 | [Binary repeated wiring exact capacity and minimum support](Discrete-Mathematics/Castronuovo-Dennunzio-Margara-Binary-Direct-Products-Exact-Capacity-Minimum-Wiring-20261229/README.md) | Full binary construction, sharp capacity and support classification, O(n log n) underfull constructive depth; [Lean actual quotient instruction simulator](Discrete-Mathematics/Castronuovo-Dennunzio-Margara-Binary-Direct-Products-Exact-Capacity-Minimum-Wiring-20261229/lean/README.md), not globally formalized capacity. |
+| 3 | [Unique sign crossover for double partitions](Combinatorics/Keith-Double-Partitions-Unique-Sign-Crossover-Sharp-Log-Asymptotics-20261229/README.md) | No further crossover after 1126; exact growth-log constants and rational certificates to two million, analytic tail proves all n. |
+| 4 | [Radial nonlocal Fisher–KPP pointwise acceleration](Analysis/Cao-Du-Ni-Zhang-Radial-Nonlocal-FisherKPP-General-Heavy-Tails-Exact-Acceleration-Clock-20261229/README.md) | Exact speed ratio, integrated clock, general heavy tails and tolerance filling width. Prior pure-power results credited. |
+| 5 | [Critical four-dimensional branching random walks](Probability/Shi-CriticalFourDimensionalBRW-UniversalLoglogCorrections-UniformMovingStartAvoidance-20261229/README.md) | Universal log-log corrections and uniform first-order moving-start avoidance; not second-order conditioned theorem. |
+| 6 | [Valued necklaces with exact quotas](Combinatorics/Alon-Grabarz-Grytczuk-Wieclawska-Valued-Necklaces-Optimal-Cuts-Exact-Quotas-20261229/README.md) | Optimal cut budget and bounded additive discrepancy for all thieves; [Lean finite rounding core](Combinatorics/Alon-Grabarz-Grytczuk-Wieclawska-Valued-Necklaces-Optimal-Cuts-Exact-Quotas-20261229/lean/README.md), no EF1. |
+
+These are internally audited and priority remains provisional; no external peer-review claim.
+
 ### 10:24 CST — priority review shortlist (additional substantial results)
 
 | Priority | Result | Scope and evidence |

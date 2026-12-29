@@ -1,0 +1,189 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The unique sign crossing for rough-distinct and rough-odd double partitions}
+\author{Blake Stone\\Independent research}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+William J. Keith observed a sign crossing at $n=1126$ when comparing the number of double partitions with distinct rough parts against those with odd rough parts, and asked whether another crossing occurs. We prove that no further crossing occurs. An analytic estimate covers every $n\ge2\,000\,000$; exact integer recurrences and 48 rational interval certificates cover the finite range. We also prove sharp leading logarithmic asymptotics: the two counts grow on logarithmic scales $\frac23 2^{3/4}\pi\sqrt{2/3}\,n^{3/4}$ and $\frac{\pi^2}{6}\,n/\log n$, respectively. All finite certificates are independently reproducible by a short standard-library Python verifier and involve no floating-point arithmetic.
+\end{abstract}
+
+\section{Definitions and statement}
+A double partition is an unordered multiset of integer partitions, whose weights (sizes of its component partitions) add to $n$. These weights are its \emph{rough} parts, and the partitions chosen at each weight are its fine parts. Let $p(k)$ denote the ordinary partition number. Following Keith \cite[Theorems~17--18]{Keith}, define
+\[
+ D_n=[q^n]\prod_{k\ge1}(1+p(k)q^k),\qquad
+ O_n=[q^n]\prod_{\substack{k\ge1\\k\text{ odd}}}(1-q^k)^{-p(k)}.
+\]
+Thus $D_n$ counts double partitions with distinct positive rough parts, and $O_n$ counts those with odd rough parts. We exclude the empty component in both counts. Keith's Theorem~17 initially allows an optional empty component, introducing a factor of two, and then defines the normalized sequence by excluding it; this is the convention for his observed crossing (and OEIS A271619 for $D_n$). We do not claim discovery of these product formulas.
+
+\begin{theorem}\label{main}
+We have $D_0=O_0=1$, $D_1=O_1=1$, and
+\[
+ D_n>O_n\quad(2\le n\le1125),\qquad
+ D_n<O_n\quad(n\ge1126).
+\]
+Moreover, putting $A=\pi\sqrt{2/3}$,
+\[
+ \log D_n\sim \frac23 2^{3/4}A n^{3/4},
+ \qquad
+ \log O_n\sim \frac{A^2}{4}\frac{n}{\log n}.
+\]
+\end{theorem}
+
+This settles the sign-crossing question in Keith \cite[Section~5, p.~19]{Keith}. The source's numerical observation at $1126$ remains credited as such. Kaneiwa's classical work \cite{Kaneiwa} concerns unrestricted double partitions; our two rough-part restrictions yield different logarithmic orders.
+
+\section{An analytic tail estimate}
+We use the explicit ordinary partition bounds of Banerjee, Paule, Radu and Zeng \cite[Theorem~1.3]{BPRZ}, valid for each integer $k\ge1$:
+\begin{equation}\label{p}
+ \frac{e^{A\sqrt{k}}}{4\sqrt3 k}\left(1-\frac1{2\sqrt{k}}\right)
+ <p(k)<
+ \frac{e^{A\sqrt{k}}}{4\sqrt3 k}\left(1-\frac1{3\sqrt{k}}\right).
+\end{equation}
+Here $5/2<A<13/5$. Suppose $n\ge2\,000\,000$. For a partition of $n$ into $r$ distinct positive rough parts $k_i$, we have $r(r+1)/2\le n$, so Cauchy's inequality gives
+\[
+ \sum_i\sqrt{k_i}\le\sqrt{rn}\le 2^{1/4}n^{3/4}.
+\]
+The product of fine multiplicities is bounded by $\exp(A2^{1/4}n^{3/4})$ by \eqref{p}. The number of outer patterns is at most $p(n)$. Since $2^{1/4}<6/5$ and $n^{1/4}>37$,
+\begin{equation}\label{upper}
+ \log D_n\le A\sqrt n+A2^{1/4}n^{3/4}<\frac{16}{5}n^{3/4}.
+\end{equation}
+
+Write $L=\log n$ and choose an odd integer $k$ in $[L^2,L^2+2)$. Let $m=\lfloor n/k\rfloor$. We have $L\ge14$, and at the starting point $n=2\,000\,000$ we have $L<15$. The function $L^2/n$ decreases for $L>2$. Hence
+\[
+ \frac2{L^2}+\frac{L^2}{n}
+ \le\frac2{196}+\frac{225}{2\,000\,000}<\frac1{50},
+\]
+and, using $1/(1+x)\ge1-x$ for $x\ge0$,
+\[
+ m\ge\frac{n}{L^2+2}-1>\frac{49}{50}\frac{n}{L^2}.
+\]
+For $k\ge196$, \eqref{p} gives $p(k)>e^{(5/2)\sqrt k}/(10k)$. Choose a multiset of $m$ fine partitions of size $k$ and fill the remainder $n-mk$ with rough parts of size one. Each choice gives a different double partition counted by $O_n$. Thus
+\[
+ O_n\ge\binom{p(k)+m-1}{m}\ge\frac{p(k)^m}{m!}
+      \ge \left(\frac{p(k)}m\right)^m.
+\]
+Since $m\le n/k$ and $\sqrt{k}\ge L$, we have $p(k)/m>n^{3/2}/10$. Using $\log10<2.31$ and $L\ge14$,
+\begin{equation}\label{lower}
+ \log O_n>m(1.5L-\log10)
+ >\frac{49}{50}\left(1.5-\frac{2.31}{14}\right)\frac{n}{L}
+ >\frac{13}{10}\frac{n}{\log n}.
+\end{equation}
+The function $n^{1/4}/\log n$ is strictly increasing for $n>e^4$. At $2\,000\,000$ its value exceeds $37/15>32/13$. Therefore the right side of \eqref{lower} exceeds the right side of \eqref{upper}. This proves $O_n>D_n$ on the complete analytic tail.
+
+\section{Exact finite verification}
+\subsection{Coefficients through 6000}
+Starting from $p(0)=1$, compute $p(k)$ by Euler's pentagonal recurrence. The coefficients of $D_n$ are then computed by multiplying the factors $(1+p(k)q^k)$, truncating above degree 6000 at each step. For $O_n$, the formal logarithmic derivative of its generating product gives
+\[
+ nO_n=\sum_{j=1}^n a_j O_{n-j},
+ \qquad a_j=\sum_{\substack{k\mid j\\ k\text{ odd}}}k p(k),
+ \qquad O_0=1.
+\]
+The attached verifier checks the divisibility by $n$ at each recurrence step, using only integer arithmetic. It checks all comparisons for $0\le n\le6000$: equality at 0 and 1, strict $D_n>O_n$ for $2\le n\le1125$, and strict $D_n<O_n$ for $1126\le n\le6000$.
+
+\subsection{Interval certificates}
+The remaining range does not require computing two million coefficients. The sequence $O_n$ is nondecreasing, since appending one rough part of size one is an injection. We use 48 intervals $[a,b]$, whose endpoints cover every integer from 6000 through $2\,000\,000$. For each interval the certificate supplies two rational numbers $q_o,q_d\in(0,1)$, both with denominator $Q=100000$.
+
+For the lower bound write $q_o=u_o/Q$ and choose for each odd $3\le k\le1000$
+\[
+ m_k=\left\lfloor\frac{p(k)u_o^k}{Q^k-u_o^k}\right\rfloor.
+\]
+These are merely constructive multiplicity choices; no optimality assumption on them or on $q_o$ is needed. The verifier checks $\sum k m_k\le a$. Fill the residual weight with rough ones. The same multiset argument as above yields
+\begin{equation}\label{certlower}
+ \log O_a\ge\sum_k \log\binom{p(k)+m_k-1}{m_k}
+ \ge\sum_k \left(m_k\log p(k)-\log(m_k!)\right).
+\end{equation}
+Each size is independent and the fill with ones is unique.
+
+For the upper bound write $q_d=u_d/Q$, $\delta=1-q_d$, and $K=\lceil36/\delta^2\rceil$. Nonnegative coefficients give for $n\le b$
+\begin{equation}\label{certupper}
+ \log D_n\le -b\log q_d+\sum_{k\le K}\log(1+p(k)q_d^k)+1.
+\end{equation}
+To verify the omitted tail, by \eqref{p}, $p(k)\le e^{3\sqrt{k}}$. Since $q_d^k\le e^{-\delta k}$, for $k>K$ the term $\log(1+p(k)q_d^k)$ is at most $e^{-\delta k/2}\le(1+\delta/2)^{-k}$. Set $d=Q-u_d$, $R=2Q$, and $T=2Q+d$. The sum of this last geometric tail is $R^{K+1}/(dT^K)$. Every row verifies the integer inequality $R^{K+1}\le dT^K$, giving the additive 1 in \eqref{certupper}. No numerical truncation is assumed.
+
+\subsection{Exact logarithmic inequalities}
+All logarithms in the certificates are enclosed by rational arithmetic. For an integer $X\ge1$, write $X=2^e x$ where $e$ is the integer bit length minus one and $1\le x<2$. With $B=4096$, define $m=\lfloor Bx\rfloor$ by integer shifts. The inequalities
+\[
+ e\log2+\log(m/B)\le\log X
+ \le e\log2+\log((m+1)/B)
+\]
+reduce the enclosure to logarithms of rationals in $[1,2]$. If $y=r/B\in[1,2]$, put $z=(r-B)/(r+B)\in[0,1/3]$. The absolutely convergent series for $\log y$ gives the rational enclosures
+\[
+ L_J=2\sum_{j=0}^{J-1}\frac{z^{2j+1}}{2j+1},
+ \qquad
+ 0\le \log y-L_J\le
+ \frac{2z^{2J+1}}{(2J+1)(1-z^2)}.
+\]
+Use $J=16$, scale these lower and upper bounds by $S=10^{12}$, and take the integer floor and ceiling respectively. Thus all successive arithmetic is signed integer interval arithmetic scaled by $S$. In particular
+\[
+ \log(1+p(k)q_d^k)=\log(Q^k+p(k)u_d^k)-\log(Q^k)
+\]
+uses an upper bound on the first logarithm and lower bound on the second in \eqref{certupper}. The lower bound \eqref{certlower} uses lower bounds for $\log p(k)$, upper bounds for $\log(m_k!)$. All the underlying quantities are exact positive integers.
+
+\newpage
+The file \texttt{intervals.json} records the 48 rows and their claimed lower and upper scaled logs. The standard-library verifier \texttt{verify.py} recomputes each bound, each residual mass, the tail inequality and the contiguous coverage. The minimum certified difference between the lower and upper logs is
+\[
+ \frac{19169281240046}{10^{12}}>19.
+\]
+Therefore $O_n\ge O_a>D_n$ throughout each interval. The initial exact recurrence, these 48 intervals and the analytic tail together prove the first part of Theorem~\ref{main}.
+
+\section{Sharp logarithmic asymptotics}
+The inequalities \eqref{p}, or the classical Hardy--Ramanujan partition asymptotic \cite{HR}, give
+\[
+ \log p(k)=A\sqrt{k}+O(\log(k+1)).
+\]
+For a lower bound on $D_n$, choose $m$ maximal with $m(m+1)/2\le n$, and $r=n-m(m+1)/2\in[0,m]$. The distinct rough sizes $1,2,\ldots,m-1,m+r$ sum to $n$, whence
+\[
+ \log D_n\ge\sum_{k=1}^{m-1}\log p(k)
+ \sim\tfrac23 A m^{3/2}
+ \sim\tfrac23 2^{3/4}A n^{3/4}.
+\]
+For every $\lambda>0$, any rough pattern with distinct sizes has
+\[
+ \sum_i A\sqrt{k_i}\le \lambda n+
+ \sum_{k\ge1}(A\sqrt{k}-\lambda k)^+.
+\]
+The positive-part function in this last sum is unimodal and compactly supported, so the sum differs from its integral by at most twice its maximum (compare each monotone side separately). Its integral is $A^4/(6\lambda^3)$, and its maximum is $A^2/(4\lambda)$. With $\lambda=A/(2n)^{1/4}$, and at most $p(n)$ outer patterns, this gives
+\[
+ \log D_n\le\lambda n+\frac{A^4}{6\lambda^3}+O(n^{1/2})
+ =\tfrac23 2^{3/4}A n^{3/4}+O(n^{1/2}).
+\]
+This proves the sharp logarithmic asymptotic for $D_n$.
+
+For $O_n$, take an odd $k$ in $[(2\log n/A)^2,(2\log n/A)^2+2)$ and $m=\lfloor n/k\rfloor\sim A^2 n/[4(\log n)^2]$. Since $\log p(k)=2\log n+O(\log\log n)$ and $\log m=\log n-2\log\log n+O(1)$, the multiset lower bound gives
+\[
+ \log O_n\ge m(\log p(k)-\log m)
+ \sim\frac{A^2}{4}\frac{n}{\log n}
+\]
+as a lower bound. For the upper bound fix $\eta>0$, and write $s=(A^2/4+\eta)/\log n$, $q=e^{-s}$. If $F_O(q)$ denotes the generating product, then $-\log(1-x)\le x/(1-x)$ for $0\le x<1$, so
+\[
+ \log F_O(q)\le (1-e^{-s})^{-1}\sum_{k\ge1} e^{A\sqrt{k}-sk}.
+\]
+Choose fixed $0<\epsilon<1$ such that
+$\theta=A^2/[4(1-\epsilon)(A^2/4+\eta)]<1$.
+Completing the square,
+\[
+ A\sqrt{k}-(1-\epsilon)sk\le \frac{A^2}{4(1-\epsilon)s}.
+\]
+The remaining geometric sum $\sum_{k\ge1}e^{-\epsilon sk}$ is $O(1/s)$. Consequently
+\[
+ \log F_O(q)=O(s^{-2}e^{A^2/[4(1-\epsilon)s]})
+ =O((\log n)^2 n^\theta)=o(n/\log n).
+\]
+\newpage
+By nonnegative coefficients, $\log O_n\le sn+\log F_O(q)$. Let $\eta\downarrow0$. This proves the upper bound matching the previous lower bound and finishes the proof of Theorem~\ref{main}. These are leading logarithmic asymptotics, not asymptotic formulas for the sequences themselves.
+
+\section*{Reproduction and scope}
+Run \texttt{python verify.py} with \texttt{intervals.json} in the same directory. The script uses the Python standard library, exact integers and \texttt{Fraction} only. It checks all low coefficients, 48 certificate rows, and the minimum positive scaled margin shown above. The analytic tail and the logarithmic asymptotics are proved in the text. No formal proof-assistant verification is claimed. The result answers the rough-part sign question in Keith's Section~5, not its other questions or arbitrary alternative normalization conventions.
+
+\begin{thebibliography}{9}
+\bibitem{Keith} W.~J. Keith, Multisets of partitions, or, double partitions, \href{https://arxiv.org/abs/2612.09320}{arXiv:2612.09320v1}, 2026.
+\bibitem{BPRZ} K. Banerjee, P. Paule, C.-S. Radu and W. Zeng, New inequalities for $p(n)$ and $\log p(n)$, \emph{Ramanujan J.} \textbf{61} (2023), 1295--1338. \href{https://doi.org/10.1007/s11139-022-00653-6}{DOI:10.1007/s11139-022-00653-6}.
+\bibitem{Kaneiwa} R. Kaneiwa, An asymptotic formula for Cayley's double partition function $p(2;n)$, \emph{Tokyo J. Math.} \textbf{2}(1) (1979). \href{https://doi.org/10.3836/tjm/1270473566}{DOI:10.3836/tjm/1270473566}.
+\bibitem{HR} G.~H. Hardy and S. Ramanujan, Asymptotic formulae in combinatory analysis, \emph{Proc. London Math. Soc.} (2) \textbf{17} (1918), 75--115.
+\end{thebibliography}
+\end{document}

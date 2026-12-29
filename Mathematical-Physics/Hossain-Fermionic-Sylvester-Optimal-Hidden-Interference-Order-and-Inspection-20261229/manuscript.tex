@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\title{Fermionic hidden interference order on full Sylvester interferometers: the square-root law}
+\author{Blake Stone\\{\small Independent research, with substantial OpenAI AI assistance}}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Hossain's hidden-interference framework assigns polynomial degree to probability responses of labelled particles as functions of the other active sources. For two-fermion data in a Sylvester interferometer with \(N=2^\nu\) modes, the known lower and upper bounds on worst-case order differ by a logarithmic factor. We close this gap for the full source array: for \(\nu\ge4\), the order \(m\) and mean pair-rule violation \(F\) obey \(F+4m^2/(N/4-2)\ge1/15\), with a sharper noiseless lower bound \(m^2\ge(N-8)/120\). Together with Hossain's upper bound this yields order \(\Theta(\sqrt N)\). We also prove the linear inspection law, with \(F+2m/(N-1)\ge1/15\). The proof uses six-point affine circuits and disjoint groups of four source switches, followed by the classical Markov polynomial inequality. All statements are conditional on the source's hidden-description premises.
+\end{abstract}
+
+\section{Model and results}
+Let \(X=\F^\nu\), \(N=|X|\), \(\nu\ge4\). We consider the full Sylvester interferometer with matrix \(U_{ba}=N^{-1/2}(-1)^{a\cdot b}\), \(a,b\in X\). Hossain \cite{Hossain}, Definitions 1--2, considers a context-independent hidden variable \(\lambda\) of law \(\mu\) and labelled sources. If source \(x\) is active with other sources \(S\subseteq X\setminus\{x\}\), its exit probability is \(\xi_x(e\mid S;\lambda)\), \(e\in X\). For a fixed hidden state and active set, exits of different sources are conditionally independent. We require the responses to be valid probability distributions for every context, including untested ones. The order is at most \(m\) when each response, at a fixed hidden state and exit, has multilinear Boolean degree at most \(m\) in the switches of the other sources. These are the source's premises, not additional experimental assertions.
+
+For distinct \(x,y\), write \(F_{xy}\) for the probability in the tested pair context \(\{x,y\}\) of failing the binary relation
+\begin{equation}\label{eq:rule}
+(x+y)\cdot(e_x+e_y)=1\qquad\text{in }\F.
+\end{equation}
+Let \(F=\binom{N}{2}^{-1}\sum_{\{x,y\}}F_{xy}\). The relation is symmetric in the exits, so the failure event is meaningful for unlabelled pair-output counts as well. For ideal Sylvester pair data, Hossain's Lemma 5(a) gives \(F=0\); it follows directly from the two-by-two determinant suppression rule. Put \(M=N/4-2>0\).
+
+\begin{theorem}\label{thm:main}
+Any order-\(m\) hidden description of the pair data satisfies
+\begin{equation}\label{eq:robust}
+F+\frac{4m^2}{M}\ge\frac1{15}.
+\end{equation}
+For \(F=0\) the stronger bound holds:
+\begin{equation}\label{eq:exact}
+m\ge\sqrt{\frac{M}{30}}=\sqrt{\frac{N-8}{120}}.
+\end{equation}
+Consequently the minimum order for full ideal Sylvester pair data is \(\Theta(\sqrt N)\), including when single-source contexts are also tested.
+\end{theorem}
+
+The source's Theorem 3(b) lower bound has order \(\sqrt N/\nu\); its Proposition 1 already supplies the \(O(\sqrt N)\) upper bound for runs with at most two sources. Theorem \ref{thm:main} resolves the fermionic logarithmic gap in the full-array and extremal sense asked in \cite[Sec.~10, Open problem (3)]{Hossain}. It does not assert a matching lower bound for arbitrary sparse source subsets, and the numerical constant in \eqref{eq:exact} need not be optimal. The source already develops polynomial bounds using the endpoint derivative and bounded influence arguments (Lemmas 3--4). The additional ingredient here is a constant-size affine obstruction together with a disjoint-block sampling law preserving bounded polynomial degree.
+
+\section{Six-point parity and conditional block sampling}
+Call a subset \(C\subseteq X\) a circuit if it has six distinct elements, \(\sum_{x\in C}x=0\), and affine dimension four. Such circuits exist: take zero, four independent vectors, and their sum. Every five elements are affinely independent. Indeed, an affine dependence on a proper subset would be a relation on an even number of distinct points, hence two or four points. A pair cannot sum to zero, and a zero sum of four would force the complementary pair to sum to zero.
+
+\begin{lemma}\label{lem:parity}
+For every tuple of exits \(e_x\in X\), \(x\in C\), at least one of the fifteen pair rules \eqref{eq:rule} fails.
+\end{lemma}
+\begin{proof}
+Collecting the coefficient of each \(e_x\), in \(\F\) one has
+\[
+\sum_{\{x,y\}\subset C}(x+y)\cdot(e_x+e_y)
+ =\sum_{x\in C}e_x\cdot\left(5x+\sum_{y\in C\setminus\{x\}}y\right)=0.
+\]
+If all fifteen terms were one their sum would be one.
+\end{proof}
+In the six-source context, which need not be tested, the hidden description provides legitimate exit distributions. Sampling the exits therefore gives at least one expected violation over the fifteen pairs, even at a fixed hidden state. This is solely a constraint on the hidden responses, not an assumption about six-particle quantum statistics.
+
+Pick a uniformly random circuit and then a uniformly random unordered pair within it. The affine group is transitive on unordered distinct pairs and preserves the circuit class. Thus the pair marginal is uniform; conditional on a fixed pair \(\{x,y\}\), the four remaining points have the uniform law on the sets \(Q\) that complete it to a circuit.
+
+\begin{lemma}\label{lem:blocks}
+For every pair \(x\ne y\), the conditional law of \(Q\) just described is realized by choosing uniformly one of \(M\) blocks in a random family of \(M\) disjoint four-element sets outside the pair.
+\end{lemma}
+\begin{proof}
+Put \(a=x+y\ne0\). A four-set \(Q\) can complete the pair precisely when its elements sum to \(a\) and its affine hull excludes \(x,y\). To see this, write
+\[
+Q=\{z,z+b,z+c,z+d\},\qquad a=b+c+d .
+\]
+The nonzero sum implies affine independence, so the direction \(W=\operatorname{span}(b,c,d)\) has dimension three and contains \(a\). Since \(x,y\) lie in the same \(W\)-coset, their addition to the four-set raises its affine dimension to four exactly when that coset differs from \(z+W\). The six-element sum is then zero.
+
+The affine stabilizer \(G_{xy}\) fixing \(x,y\) individually acts transitively on these admissible four-sets. After translating \(x\) to zero and \(y\) to \(a\), it suffices to use linear maps fixing \(a\). The list \((a,b,c,z)\) above is independent because \((a,b,c)\) spans \(W\) and \(z\notin W\). For any second admissible four-set take its independent list in the same way, extend both to bases, and map one basis to the other. The map sends the first four-set to the second, since \(d=a+b+c\).
+
+Fix a three-dimensional subspace \(W_0\) with basis \(a,b,c\). Partition its eight points into
+\[
+\{0,b,c,a+b+c\}\quad\text{and its complement in }W_0.
+\]
+Each has sum \(a\) and affine span \(W_0\). Translate this partition to every coset of \(W_0\) except the common coset of \(x,y\). We obtain \(2(N/8-1)=M\) disjoint admissible blocks. Apply to the entire family a uniformly random element of \(G_{xy}\) and choose a uniform block. Each block's image is uniform on the admissible four-sets by transitivity, which proves the claimed exact law.
+\end{proof}
+
+\section{The bounded-degree argument}
+Fix \(\lambda\) and distinct \(x,y\). For a set \(S\) of other active sources let
+\[
+u(S)=\Pr_\lambda((x+y)\cdot e_x=1\mid\{x,y\}\cup S),
+\qquad
+v(S)=\Pr_\lambda((x+y)\cdot e_y=1\mid\{x,y\}\cup S).
+\]
+Each is a sum of legitimate exit probabilities, with the other member of the pair fixed active, hence is in \([0,1]\) and has Boolean degree at most \(m\). By conditional independence the violation probability is
+\[
+\varphi(S)=1-u(S)-v(S)+2u(S)v(S).
+\]
+It has degree at most \(2m\), after multilinear reduction, and values in \([0,1]\) on the entire cube.
+
+For a fixed family \(B_1,\ldots,B_M\) of disjoint blocks from Lemma \ref{lem:blocks}, restrict the source switches to unions of these blocks. Thus all four switches in \(B_i\) are set equal to one binary variable \(z_i\); all other switches apart from the pair are set to zero. The substitution cannot increase degree and produces a polynomial \(\psi(z)=\varphi(\bigcup_{i:z_i=1}B_i)\) taking values in \([0,1]\). Let \(Z_i(t)\) be independent Bernoulli variables of parameter \(t\in[0,1]\). Then
+\[
+H(t)=\E[\psi(Z(t))]
+\]
+is a polynomial of degree at most \(2m\), bounded between zero and one throughout \([0,1]\). The degree statement follows by averaging each distinct-variable monomial; its endpoint derivative is
+\[
+H'(0)=\sum_{i=1}^M[\varphi(B_i)-\varphi(\emptyset)].
+\]
+The classical Markov inequality on \([-1,1]\) applied to \(2H((s+1)/2)-1\) gives \(|H'(0)|\le (2m)^2\). Hence
+\begin{equation}\label{eq:mean}
+\frac1M\sum_i\varphi(B_i)\le\varphi(\emptyset)+\frac{4m^2}{M}.
+\end{equation}
+Average over the random family, then over \(\lambda\). By Lemma \ref{lem:blocks}, the left side becomes the expected violation probability in the random circuit conditioned on the fixed pair. The averaged \(\varphi(\emptyset)\) is \(F_{xy}\). Averaging uniformly over pairs now yields \eqref{eq:robust} by Lemma \ref{lem:parity} and the uniform pair marginal.
+
+For exact ideal data, \(F=0\) entails \(F_{xy}=0\) for every pair. For almost every hidden state all the finitely many pair-context violation probabilities vanish. At such a state,
+\[
+u(\emptyset)v(\emptyset)+(1-u(\emptyset))(1-v(\emptyset))=0.
+\]
+Consequently \(u_0=u(\emptyset)\) and \(v_0=v(\emptyset)\) are opposite binary endpoints. Let \(A(S)=|u(S)-u_0|\) and \(B(S)=|v(S)-v_0|\). Since the endpoints are zero or one, both are affine transforms of the underlying probability, have degree at most \(m\), lie in \([0,1]\), and vanish at the empty set. The violation probability is \(A+B-2AB\le A+B\). Repeating the block restriction separately for \(A,B\), now with the degree-\(m\) Markov bound, gives
+\[
+\frac1M\sum_i\varphi(B_i)\le \frac{2m^2}{M}.
+\]
+Average exactly as before. This gives \(1/15\le2m^2/M\) and proves \eqref{eq:exact}. The case \(m=0\) is also covered, since a constant polynomial has derivative zero.
+
+Finally, apply the source's Proposition 1 to the tested contexts of size at most two. This supplies an order-\(O(\sqrt N)\) description, without our proof having to construct an upper-bound model. Adding singleton contexts cannot invalidate the lower bound, and the same source upper bound includes them. This finishes Theorem \ref{thm:main}.
+
+\section{Adaptive inspections: the linear law}
+The source's Definition 2 also distinguishes adaptive switch inspections from polynomial degree. At a fixed hidden state, an inspection procedure is deterministic: its random choices are included in the hidden state. It queries at most \(m\) other source switches before returning its exit. The source's Theorem 3(a) uses a singleton first-divergence argument and a dimension-dependent clique obstruction. The same singleton argument combined with six-circuit parity gives a stronger full-array estimate.
+
+\begin{theorem}\label{thm:inspect}
+A description with at most \(m\) adaptive inspections per source satisfies
+\begin{equation}\label{eq:inspection}
+F+\frac{2m}{N-1}\ge\frac1{15}.
+\end{equation}
+For exact ideal pair data, \(m\ge(N-1)/30\); the minimum number of inspections has order \(\Theta(N)\).
+\end{theorem}
+\begin{proof}
+First consider an arbitrary fixed context-independent exit assignment \(x\mapsto e_x\) on \(X\). By Lemma \ref{lem:parity} each six-circuit has at least one failing pair. The uniform circuit and then uniform pair have uniform pair marginal, as established in Section 2. Therefore this assignment fails at least a fraction \(1/15\) of all pairs.
+
+Fix a hidden state \(\lambda\). In the singleton context \(\{x\}\) let \(e_x^0\) be the exit and \(I_x\) the set of other source labels queried along that execution, so \(|I_x|\le m\). When \(y\notin I_x\), adding \(y\) to the context leaves every answer along that singleton execution unchanged. Inductively all its queries and answers remain identical, and the exit stays \(e_x^0\). Accordingly the pair-context exits coincide with their singleton assignment \((e_x^0,e_y^0)\) unless \(y\in I_x\) or \(x\in I_y\). There are at most \(\sum_x|I_x|\le Nm\) such unordered pairs. Repeated inspections do not increase that bound. This is precisely the source's singleton first-divergence argument.
+
+By the fixed-assignment estimate, at least \(\binom N2/15\) pairs fail for the singleton assignment. At most \(Nm\) of those failures can be repaired in the actual pair contexts. The number of failing tested pairs at fixed \(\lambda\) is thus at least \(\binom N2/15-Nm\). Divide by \(\binom N2\) and average over the context-independent hidden-state law to obtain \eqref{eq:inspection}.
+
+The source's unrestricted-model construction gives the matching order: let the hidden state pre-store one exit tuple for every context, sampled from its prescribed joint law (arbitrary valid laws on untested contexts). The context-independent product over the finite list of contexts is a legitimate probability space. Each particle reads all \(N-1\) other switches and returns its own stored exit, deterministically given the state. Thus the model has at most \(N-1\) inspections and reproduces the tested data, including singleton contexts when prescribed.
+\end{proof}
+
+This inspection strengthening needs no block restriction, though that construction remains essential in our degree argument. The gain in \eqref{eq:inspection} is the constant-fraction obstruction for all full-array singleton assignments, not a new general adaptive-query counting technique.
+
+
+\section{Scope and attribution}
+The parity obstruction relies on the source's definite labelled sources, context-independent hidden law and per-hidden-state degree; conditional independence is used in the polynomial calculation. The response distributions must be valid on all binary switch configurations, not just pair runs. Our argument neither invokes an additional measured six-particle observable nor extends the model to unlabelled particle descriptions without its premises. It is a mathematical result for the stated finite model, not an experimental verification or a hardware claim. The pair suppression law, bounded-run upper bound and polynomial-degree methodology are due to Hossain and the relevant classical antecedents; the new step is the finite affine-circuit and disjoint-block construction.
+
+\begin{thebibliography}{9}
+\bibitem{Hossain} T. Hossain, \emph{Hidden interference order: a graded form of contextuality for scattering experiments}, arXiv:2612.43940v1 (27 December 2026), Definitions 1--2, Lemmas 3--5, Theorem 3(b), Proposition 1, and Sec.~10, Open problem (3). \url{https://arxiv.org/abs/2612.43940v1}.
+\bibitem{Rivlin} T. J. Rivlin, \emph{Chebyshev Polynomials: From Approximation Theory to Algebra and Number Theory}, second ed., Wiley, 1990 (classical Markov polynomial inequality).
+\end{thebibliography}
+\end{document}
