@@ -9,3 +9,6 @@ Answers Andrew Elvey Price's explicit Permutation Patterns 2023 question, p. 78,
 The enumeration, fair generating function, Raney distribution, classical operator tools and previously studied escape threshold are explicitly credited as prior. The distinct result is the moment representation and full biased measure classification. Independently internally audited; external priority remains provisional, no external peer review or formal Lean claim. Developed with substantial AI assistance.
 
 - [Lean finite positive-block and spectral-pole algebra](lean/README.md): 10 independently compiled declarations with exact threshold/pole/residue formulas. Infinite-dimensional spectral proof and renewal remain audited prose.
+
+
+**Sharp converse:** [Root-only positivity for all target arrival sequences](AllTargetsRootOnlyMoments/README.md); every nonroot target has arbitrarily many negative Hankel directions even after shifting.

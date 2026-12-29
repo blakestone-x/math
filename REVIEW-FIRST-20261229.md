@@ -6,6 +6,10 @@
 
 **Priority correction (29 December):** [Allagan deficit-two asymptotics](Combinatorics/Allagan-Deficit-Two-Choice-Thresholds-0337-0344/README.md) are an independent certificate-based rediscovery of Yoon-Jong Lee's December 4–5 result; the eventual and exact finite threshold theorems remain distinct from that earlier work. The unrestricted sharp-adjunction conjecture was already refuted by [ElonSG/trureturing, PR #38249](https://github.com/the-omega-institute/trureturing/pull/38249) on December 2. Corrected PDFs, LaTeX and attribution are in the packet. No new claim on either earlier result.
 
+### 16:20 CST — sharp converse for Fibonacci arrival moments
+
+**[The root alone has positive arrival moments](Combinatorics/ElveyPrice-FibonacciReturns-A305573-AllBiases-StrictStieltjes-ExactTwoThresholdSpectralLaw-20261229/AllTargetsRootOnlyMoments/README.md).** Every nonroot positive coprime target at any nondegenerate bias fails the first 2×2 Hankel positivity test even after aligning at its first attainable time and taking the natural period-three subsequence. Every shifted Hankel family has unbounded negative index; no finite repair works. Weighted predecessor recurrence, signed compact Cauchy representation, dual independent audit and exact replay. Hare–Saunders fair convolution and the earlier root result credited. Not a return law from other starting targets.
+
 ### 16:19 CST — full Borel edge-weighting complexity question
 
 **[Chen–Dai Q5.4: Borel 1,2 edge weights, Σ¹₂-complete already at degree eleven](Combinatorics/ChenDai-BorelOneTwoThree-Q54-Sigma12Complete-BoundedDegreeEleven-LocalDudekWajcGadgets-20261229/README.md).** A uniform finite labelled gadget reduction from Borel 3-coloring of 3-regular acyclic graphs proves hardness; coanalytic validity/violation tests for Borel function codes give the matching upper bound. Source graph coding and exact local gadget enumeration independently checked. Classical Dudek–Wajc gadgets and Grebík–Vidnyánszky 3-coloring hardness credited. Exact complete answer to Q5.4, not a claim about the complexity of the other nearby questions or of acyclic output.
