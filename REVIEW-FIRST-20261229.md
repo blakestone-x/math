@@ -6,6 +6,10 @@
 
 **Priority correction (29 December):** [Allagan deficit-two asymptotics](Combinatorics/Allagan-Deficit-Two-Choice-Thresholds-0337-0344/README.md) are an independent certificate-based rediscovery of Yoon-Jong Lee's December 4–5 result; the eventual and exact finite threshold theorems remain distinct from that earlier work. The unrestricted sharp-adjunction conjecture was already refuted by [ElonSG/trureturing, PR #38249](https://github.com/the-omega-institute/trureturing/pull/38249) on December 2. Corrected PDFs, LaTeX and attribution are in the packet. No new claim on either earlier result.
 
+### 14:52 CST — Habiro positivity conjectures
+
+**[All shifted torus Habiro families and intended Ramanujan family positivity](Number-Theory/GoswamiJhaKimOsburn-Habiro-ReciprocalPositivity-AllShiftedTorusAndIntendedRamanujanFamilies-20261229/README.md).** Full Goswami–Jha–Kim–Osburn Conjecture 4.1(2) and intended Ahlgren–Kim–Lovejoy family in (3), every parameter. The distinct literal printed exponent is not covered; source Table 7 discrepancy is explicitly verified. Chicharro Gordo's positivity criterion, part (1) and prior special cases credited. Dual internal audits and 1,785 exact supplemental coefficient checks; standalone five-page proof, no Lean claim.
+
 ### 14:50 CST — both uniform root-gap limit-rate questions
 
 **[Matijasevick Remark 5.5: optimal uniform Gaussian and local Gaussian rates](Probability/Matijasevick-BallisticRootGaps-Remark55-OptimalUniformKolmogorov-And-LocalLimit-Rates-20261229/README.md).** For ballistic growth circular root gaps, both source rate questions have a universal inverse-square-root error in the expected gap count. The Kolmogorov lower bound holds uniformly in parameters; the local exponent is optimal along an explicit growing-gap sequence. Exact bounded signed size bias and bounded-degree Bernoulli block partition ratios, source fixed-gap and Poisson estimates and Goldstein's size-bias theorem credited. Three exact proof packets each independently audited twice; seven-page standalone, not Lean-formalized.
