@@ -1,0 +1,7 @@
+# Internal audit and priority — 2026-12-29
+
+Two independent hard audits reconstructed the Fourier local density CLT for circular bounded-density increments, transfer of Bélisle free-walk law to fixed starts, endpoint retained-path TV factor, bridge-half bounded Radon–Nikodym factors, middle winding martingale variance and exponential moment estimates, all-moment convergence. Two independent audits of the moving endpoint suite checked first-exit window, overshoot from exact increment moment, radial overshoot coupling by local CLT on intermediate step count, negligible random remaining-time difference, characteristic deconvolution, critical alpha=1/2 case, moving endpoint bridge denominator and moment uniformity.
+
+Castillo arXiv:2612.25431v1 §25.2 Prop25.5 and Remark25.15 exact Gaussian source prediction. Primary Bélisle 1991 actual free walk theorem and related 1989 work credited; author inspected source PDF, later direct reviewer access blocked, indexed primary evidence corroborating. Budd lattice prior distinct. He WRS-P010272 source §12 spectral extraction only, winding topic searches unrelated. Rolling 90-day/historical source-linked gate matched no fixed or moving bridge formula; priority provisional. No external peer review. Seven pages compiled clean twice and visually checked. Exact hashes:
+08df032b0a2f3dc2c554d5ef9974bd930b287ed3667730901536dcff02652b97  manuscript.tex
+a09e2b89b3bec9d568d34557b8453411a8a16c3372456fdbb448aa5f075fe084  manuscript.pdf
