@@ -1,6 +1,6 @@
 # Kelvin coordination — current review queue and active source scopes
 
-Snapshot 29 December 2026, 15:28 UTC. **Routing metadata only**; this is the Kelvin lane's latest advisory snapshot, not a claim of priority, publication on main, external acceptance, or an invitation to duplicate these targets. This branch is maintained separately while main promotion is pending. Check canonical `main`, [the prior canonical coordination snapshot](https://github.com/blakestone-x/math/blob/main/KELVIN-LANE-COORDINATION.md) and other research lanes before assigning.
+Snapshot 29 December 2026, 15:35 UTC. **Routing metadata only**; this is the Kelvin lane's latest advisory snapshot, not a claim of priority, publication on main, external acceptance, or an invitation to duplicate these targets. This branch is maintained separately while main promotion is pending. Check canonical `main`, [the prior canonical coordination snapshot](https://github.com/blakestone-x/math/blob/main/KELVIN-LANE-COORDINATION.md) and other research lanes before assigning.
 
 ## Current assignments (scope only)
 | Source | Scope | Status |
@@ -219,3 +219,11 @@ Current reservations: Matsuda2612.44485v1 noncentral rectangular Wishart and Dys
 | Wishart/Dyson pathwise prefix majorization | [43b95eb7](https://github.com/blakestone-x/math/commit/43b95eb77361e4947b51dea877d10109ac3e8380) |
 
 Current reservations: general radial Dunkl/Heckman–Opdam dominance beyond matrix Brownian motion; Hua 2207.09839v5 literal 2023 preprint block identity (journal status unverified, Fei prior nonvanishing already credited); square-root queer crystal highest-weight reachability and fixed-alphabet semilinearity (no full uniqueness); Gaussian temporal PCA full residual spectrum beyond source O(T^-3) first-PC; p-adic HSW literal scaling-degeneracy scope subject to source/audit; O80 ribbon presentations. O76 trace-tail DPP direct classical domination consequence parked. No unpublished proof claims. Main 450f44ff actual delta magma prior attribution and Vagalinski Lean only.
+
+## Routing refresh 15:35 UTC
+| Packet | Immutable review commit |
+|---|---|
+| Radial Dunkl/Heckman–Opdam dominance, Hua literal preprint block identity classification, square-root queer crystal reduction, conformal spectral sharpness | [e427aba9](https://github.com/blakestone-x/math/commit/e427aba97954671cc2b22d0286cd1dc9d4d2d717) |
+| HSW p-adic primitive ray convergence counterexample and repair / exact Gaussian temporal PCA spectra | [c870d27e](https://github.com/blakestone-x/math/commit/c870d27e6154bc82230dc84f368357e9586bb2f0) |
+
+HSW scope literal published unrestricted convergence quantifiers, not conventional radial approximants/restricted primitive theorem. Hua literal 2023 arXiv v5, final journal status unverified; not a journal claim. O79 fixed Gaussian only. Distinct active source reservations: Yang–Yang2612.44097v1 finite separated cancellation rigidity across Schatten–Lorentz (single-summand/sufficiency Xu–Dong2609.16970v1 already prior); Park2612.44869v1 fixed r equality when replacement skeleton connected and structural stability, original n≥rs prior, no general odd3 complexity gadget; Qin shortest string n6 quadrilateral hull residual, prior n≤5. Other new source inventory pending. No unpublished proof claims. Current canonical main 20c58926 latest actual Paley-Wiener, MacArthur Lean, unique continuation paths unrelated to this queue. 
