@@ -5,3 +5,6 @@ For an integral design parameter lambda, if the nonzero Gram defect of a regular
 Sheng's classical unrestricted lower bound and switch upper example are prior. The higher-rank and unrestricted sharp gap remain open.
 
 [PDF](manuscript.pdf) · [LaTeX](manuscript.tex) · [Verification](verification.md)
+
+
+**Reviewed counterexample companion:** [Explicit higher-rank Gram defect](Higher-Rank-Counterexample/README.md): n=23, k=12, mu=6, rank8 and defect32, disproving the proposed extension of the rank-two bound 8(mu−1) to arbitrary defect. Established Anwar–Sheng results unchanged.
