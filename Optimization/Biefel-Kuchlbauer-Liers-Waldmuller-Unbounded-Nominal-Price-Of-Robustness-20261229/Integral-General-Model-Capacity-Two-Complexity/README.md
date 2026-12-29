@@ -5,3 +5,5 @@ For every fixed failure budget Γ≥1, integral general subpath-model robust max
 [PDF](manuscript.pdf) · [LaTeX](manuscript.tex) · [Verification](VERIFICATION.md)
 
 **Status:** dual independent hard internal audits; provisional novelty.
+
+**Lean coverage:** [Finite integral recovery and matching extraction](Lean/README.md), 14 independently compiled declarations. Graph assembly and NP-completeness remain prose.

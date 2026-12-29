@@ -1,0 +1,5 @@
+# Lean verification of finite integral robust-flow recovery
+
+14 declarations and 28 standard-only axiom reports from fresh pinned module and standalone importer. Actual integer unit occurrence failure selection, endpoint loss, terminal saturation and arc-disjointness, low-indegree no-start, endpoint-count telescoping, source/token budget and active-gate counting, double saturation and perfect matching recovery, and pairwise arc-disjoint completeness loss bound. The integrated finite theorem recovers K disjoint tuples under the explicitly graph-extracted source/terminal/departure/token conditions. Actual layer-graph assembly and extraction of these hypotheses, complete witness assembly and complexity inference remain prose; no claim of fully formalized NP-completeness. No admissions or new axioms.
+
+Reproduce using `CLONECHAIN_DEPS=/path/to/pinned/packages LEAN_BIN=/path/to/lean bash build.sh` with pinned built/cached Mathlib. [Receipt](receipt.txt). Source SHA-256 79fd28c597bbcae9927b09f563821a408694096ea8e15a88d41af99a660eb74b.
