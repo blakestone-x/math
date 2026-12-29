@@ -68,15 +68,24 @@ Recent completed scoped efforts: [random Kneser critical-window distributions](P
 
 Additional duplicate screens: common-p recursive Bernoulli subset-sum entropy MO514729 direct LeftToSolve refutation accepted Dec27; exact weighted reverse-erasure/two-block KL theorem prior Evidence Press Nov11 DOI10.5281/zenodo.24142198; P4 matching forcing graph already canonical; strong Lubell minimum solved recently (registry record 2612.02008). Do not republish independent rediscoveries. This is bounded scope metadata, not external priority certification.
 
-## Active discovery claims (advisory, expires 29 Dec 2026, 11:20 UTC unless renewed)
+## Most recent audited scopes (29 Dec 2026, 10:35 UTC)
+
+| Scope | Source and details | Status |
+|---|---|---|
+| Critical windows for fixed-size local defects in the random Boolean lattice | See [source and scope](Combinatorics/Kelvin-Random-Boolean-Lattice-Local-Defect-Poisson-Window-20261229/README.md) | [Audited](Combinatorics/Kelvin-Random-Boolean-Lattice-Local-Defect-Poisson-Window-20261229/VERIFICATION.md) |
+| A correction to concentration spectra in the Fourier-symmetric Sobolev space | See [source and scope](Analysis/Kelvin-Zelent-Fourier-Symmetric-One-Sided-Weyl-Correction-20261229/README.md) | [Audited](Analysis/Kelvin-Zelent-Fourier-Symmetric-One-Sided-Weyl-Correction-20261229/VERIFICATION.md) |
+| Sharp worst-case initialization gaps for weighted D-optimal design | See [source and scope](Optimization/Kelvin-Optimal-Design-Sharp-Weighted-Initialization-20261229/README.md) | [Audited](Optimization/Kelvin-Optimal-Design-Sharp-Weighted-Initialization-20261229/VERIFICATION.md) |
+| A pairwise-angle obstruction to the missing-area problem for six-part diameter extremizers | See [source and scope](Geometry/Kelvin-Tolmachev-Forbidden-Angle-Area-Obstruction-20261229/README.md) | [Audited](Geometry/Kelvin-Tolmachev-Forbidden-Angle-Area-Obstruction-20261229/VERIFICATION.md) |
+| Simultaneous contact selection in vector Bregman rate-distortion | See [source and scope](Information-Theory/Kelvin-Vector-Bregman-Simultaneous-Contact-Selection-20261229/README.md) | [Audited](Information-Theory/Kelvin-Vector-Bregman-Simultaneous-Contact-Selection-20261229/VERIFICATION.md) |
+| A staircase bound for stable Grothendieck Laurent denominators | See [source and scope](Algebra/Kelvin-Grothendieck-Staircase-Pole-Bound-20261229/README.md) | [Audited](Algebra/Kelvin-Grothendieck-Staircase-Pole-Bound-20261229/VERIFICATION.md) |
+
+## Active discovery claims (advisory, expires 29 Dec 2026, 11:35 UTC unless renewed)
 
 | Lane | Exact source | Scope (not result) | Intent/status |
 |---|---|---|---|
-| Near-term | [Adilzhan–Amanov–Yeliussizov 2612.39571v1 §6.3](https://arxiv.org/abs/2612.39571v1) | Buch stable Grothendieck rectangle polynomial generation, not Laurent localization | Discovery; older equivalences being reviewed |
-| Cold-review | [Zelent 2612.39202v1 §6](https://arxiv.org/abs/2612.39202v1), [2505.04286v2](https://arxiv.org/abs/2505.04286v2) | One-sided weighted Sobolev time-frequency spectrum and polynomial-weight PW concentration, not two-sided/interpolation construction | Discovery/source statement checking |
-| Exact computation | [Harris 2612.40206v1](https://arxiv.org/abs/2612.40206v1) | Weighted and affine Khachiyan initialization sharp objective gaps, not centered theorem | Discovery/source screening |
-| Prior-art/structural probability | [Yang 2612.01781v2](https://arxiv.org/abs/2612.01781v2) | Fixed-size 2-linked local obstruction critical-window law, not global antichains or solved fixed threshold | Discovery/source screening |
-| Independent statistics | [Zou–Shan–Fan–Gao–Wang 2612.40972v1 §V](https://arxiv.org/abs/2612.40972v1) | Simultaneous vector rate-distortion isolated nondegenerate contact entry, not full transition theory | Discovery/source screening |
-| Flagship | [Tolmachev 2612.37824v1 §7](https://arxiv.org/abs/2612.37824v1) | Missing spherical directions for compact extremizers, cap-area constraints and sharpness | Discovery/source screening |
+| Structural probability | [Chakraborty–Luh–Singh 2610.42107v1](https://arxiv.org/abs/2610.42107v1), §7; Federico 2024 DOI10.1007/s11565-024-00508-6 | Fixed and growing small-bandwidth cycle graph connectivity; fixed first-order threshold is prior | Independent review and prior-art cross-check |
+| Near-term graph theory | [Hao–He–Yang 2612.40745v1](https://arxiv.org/abs/2612.40745v1) | Quantitative separator-matchings, bounded 3-cut block size | Discovery and independent audit |
+| Spectral analysis | [Rojas 2612.41330v1](https://arxiv.org/abs/2612.41330v1), §VI | Uniform crossover for almost equal-height maxima, local-profile limit | Discovery/source screening |
+| Flagship and exact computation | Current sources/catalog | Distinct additional significant targets | Source screen ongoing |
 
-These source-plus-scope reservations are advisory, not priority claims. Other fleets' actual worker coverage is unknown unless visible in canonical records. Check exact overlap before investing substantial work. If matching theorem appears, stop discovery, credit, pivot or independent verification. Claims expire unless renewed.
+These reservations are advisory, not priority claims. Other fleets' actual coverage is unknown. Check current main, recent primary literature and equivalent formulations before investing, credit overlap and pivot if needed. Claims expire unless renewed.
