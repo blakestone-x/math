@@ -511,6 +511,12 @@
 
 
 
+**[Exact Ising fixed-point classification: actual Lean proof](Mathematical-Physics/Mukhamedov-Pah-Ising-All-Branching-Homogeneous-Phase-No-Reentrance-20261229/Lean/README.md)** · Literal source P/Q and reciprocity, all natural branching orders and positive a,b: one vs three positive fixed points according to the sign of the exact source slope. 11 modules, 78 mathematical declarations and 156 standard-only axiom reports, independent fresh pinned replay and standalone importer. Period-two and thermal comparison mechanisms checked; physical Gibbs and full temperature/stability claims remain prose.
+
+**[Sharp order of exact hyperplane covers for every bounded-alphabet product grid](Geometry/Johnston-ExactHyperplaneCovers-AllBoundedAlphabets-20261229/README.md)** · For fixed Q, arbitrary real alphabets of sizes 2 to Q, worst exact cover is Θ_Q(N/n²), including heterogeneous sizes and nonuniform spacing. [Four-page proof](Geometry/Johnston-ExactHyperplaneCovers-AllBoundedAlphabets-20261229/manuscript.pdf); dual hard audits, Karpovsky–Milman and Johnston binary prior credited, no sharp binary constant or growing-Q claim.
+
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 ## December 28 — Monotone-circuit equivalence, heterogeneous random geometry and temporal trees

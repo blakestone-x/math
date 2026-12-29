@@ -1,6 +1,12 @@
 # One hundred and seventy-six research programs worth reading first
 
 
+**[Exact Ising fixed-point classification: actual Lean proof](Mathematical-Physics/Mukhamedov-Pah-Ising-All-Branching-Homogeneous-Phase-No-Reentrance-20261229/Lean/README.md)** · Literal source P/Q and reciprocity, all natural branching orders and positive a,b: one vs three positive fixed points according to the sign of the exact source slope. 11 modules, 78 mathematical declarations and 156 standard-only axiom reports, independent fresh pinned replay and standalone importer. Period-two and thermal comparison mechanisms checked; physical Gibbs and full temperature/stability claims remain prose.
+
+**[Sharp order of exact hyperplane covers for every bounded-alphabet product grid](Geometry/Johnston-ExactHyperplaneCovers-AllBoundedAlphabets-20261229/README.md)** · For fixed Q, arbitrary real alphabets of sizes 2 to Q, worst exact cover is Θ_Q(N/n²), including heterogeneous sizes and nonuniform spacing. [Four-page proof](Geometry/Johnston-ExactHyperplaneCovers-AllBoundedAlphabets-20261229/manuscript.pdf); dual hard audits, Karpovsky–Milman and Johnston binary prior credited, no sharp binary constant or growing-Q claim.
+
+
+
 **[Brownian winding-range conditional law at every angular width](Probability/KramerBang-Panzo-Sebek-Brownian-WindingRange-Joint-Marks-20261229/README.md)** · Exact rare-event tail and joint independent Exp/sine/sine/Gamma-type marks of the actual planar Brownian path, classical cover-wedge and source special-angle priors credited. [Six-page proof](Probability/KramerBang-Panzo-Sebek-Brownian-WindingRange-Joint-Marks-20261229/manuscript.pdf), dual hard audits.
 
 **[Reflected diffusion grids for every Sobolev-form-bounded symmetric jump kernel](Probability/Chen-Li-ReflectedDiffusion-AllSobolevJumpKernels-20261229/README.md)** · Arbitrary bounded connected domains, stationary J1 convergence with cutoff diagonal and UI bracket rates; [six-page proof](Probability/Chen-Li-ReflectedDiffusion-AllSobolevJumpKernels-20261229/manuscript.pdf), dual hard audits. No stronger source B3/C2 hypothesis or all-starts/rate claim.

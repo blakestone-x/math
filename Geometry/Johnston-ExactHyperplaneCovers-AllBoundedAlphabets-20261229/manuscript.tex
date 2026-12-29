@@ -1,0 +1,307 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ec}{\operatorname{ec}}
+\emergencystretch=3em
+\title{Exact hyperplane covers of bounded-alphabet product grids}
+\author{Blake Stone}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Johnston recently proved that the worst exact hyperplane-cover
+number of the binary cube has order $2^n/n^2$. We extend this
+sharp order to every real product grid with uniformly bounded
+coordinate alphabet sizes, even when the coordinate values
+are arbitrary and nonuniformly spaced. If $2\le |A_i|\le Q$
+and $N=\prod_i |A_i|$, the worst cover number is
+$\Theta_Q(N/n^2)$. The proof uses multivalued full shattering,
+an adjacent-minimum private-coordinate construction that yields
+exact affine intersections, and Johnston's dependent-random-choice
+product strategy. The asymptotic constant even for the binary cube
+remains open.
+\end{abstract}
+
+\section{Statement}
+
+Let $A_1,\ldots,A_n$ be finite subsets of $\R$,
+$X=\prod_{i=1}^n A_i\subset\R^n$, and $N=|X|$. For $S\subseteq X$,
+write $\ec_X(S)$ for the minimum number of affine hyperplanes whose
+union intersects $X$ exactly in $S$. Put
+$\ec(X)=\max_{S\subseteq X}\ec_X(S)$.
+A nonempty intersection $X\cap H$, for an affine hyperplane $H$,
+will be called an intersection pattern.
+
+The classical one-missing-point problem was solved by Alon and
+F\"uredi \cite{AF}. For arbitrary subsets of the binary cube,
+Aaronson et al. \cite{AGG} proved the lower bound of order
+$2^n/n^2$, and Johnston \cite[Theorems 3 and 6]{JO} recently
+obtained the matching upper bound. We prove the following
+extension to nonbinary grids.
+
+\begin{theorem}\label{main}
+Fix an integer $Q\ge2$. There are positive constants $c_Q,C_Q$
+and an integer $n_0(Q)$ such that for all $n\ge n_0(Q)$ and
+all coordinate alphabets $A_i\subset\R$ with
+$2\le |A_i|\le Q$, one has
+\[
+ c_Q\frac{N}{n^2}\le\ec(X)\le C_Q\frac{N}{n^2}.
+\]
+The constants do not depend on the coordinate values or their spacings.
+\end{theorem}
+
+In particular, for every fixed $q\ge2$ the worst exact cover
+number of $\{0,1,\ldots,q-1\}^n$ is $\Theta_q(q^n/n^2)$.
+The result is an order estimate, not an answer to Johnston's
+Problem 5 on the sharp binary constant.
+
+\section{Three elementary tools}
+
+\begin{lemma}\label{shatter}
+Let $F\subseteq\prod_{i=1}^m A_i$, with $q_i=|A_i|\ge2$.
+Say that $F$ fully shatters $J\subseteq[m]$ if its projection
+on $J$ equals $\prod_{i\in J}A_i$.
+If $F$ has no fully shattered set of size $d$, then
+\[
+ |F|\le\sum_{\substack{J\subseteq[m]\\|J|<d}}
+                 \prod_{i\notin J}(q_i-1).                         \tag{1}
+\]
+If $q_i\le Q$ for all $i$ and
+$|F|\ge \bigl(\prod_i q_i\bigr)e^{-m/(16Q)}$, then
+$F$ fully shatters $\lfloor m/(2Q)\rfloor$ coordinates
+whenever $m\ge2Q$.
+\end{lemma}
+
+\begin{proof}
+This is the multivalued shattering inequality of
+Karpovsky--Milman \cite{KM}; we include its short induction
+for varying alphabet sizes. Let $U$ and $I$ be the union
+and the intersection, respectively, of all $q_m$ fibers
+projected on the first $m-1$ coordinates.
+Counting multiplicities gives
+$|F|\le(q_m-1)|U|+|I|$.
+The family $U$ cannot fully shatter $d$ coordinates, and
+$I$ cannot fully shatter $d-1$ coordinates: the latter
+would give $d$ shattered coordinates including coordinate $m$
+in $F$. Applying induction to the two terms proves (1),
+by separating the sets $J$ according to membership of $m$.
+For $d=0$ the family must be empty; for $d>m$ the bound
+is the entire product, covering the boundary cases.
+
+Dividing (1) by $\prod_i q_i$ gives
+$\Pr(Z<d)$ for $Z$ the sum of independent Bernoulli variables
+with probabilities $1/q_i$.
+Its mean satisfies $\mu\ge m/Q$.
+For $d=\lfloor m/(2Q)\rfloor$, the multiplicative Chernoff
+bound gives
+\[
+ \Pr(Z<d)\le\Pr(Z\le\mu/2)\le e^{-\mu/8}
+       \le e^{-m/(8Q)}<e^{-m/(16Q)}.
+\]
+The stated shattering conclusion follows.
+\end{proof}
+
+\begin{lemma}\label{canopy}
+If a family $F$ in an $m$-dimensional real product grid fully
+shatters $d$ coordinates, then for every $1\le r\le d$
+it contains an intersection pattern of exactly $r$ points.
+\end{lemma}
+
+\begin{proof}
+Choose $r$ distinct shattered coordinates $j_1,\ldots,j_r$.
+For each $h$, prescribe on these coordinates a point $v_h$
+whose value at $j_h$ is the second-smallest alphabet element
+and whose values at the other $r-1$ chosen coordinates
+are the corresponding smallest elements.
+Lift the prescriptions to points of $F$ by shattering.
+This generalizes Johnston's binary private-coordinate canopy
+\cite[Lemma 11]{JO}.
+
+Let $B=\{v_1,\ldots,v_r\}$. If a grid point $x$ belongs to
+$\operatorname{aff}(B)$, write $x=\sum_h\lambda_h v_h$,
+where $\sum_h\lambda_h=1$.
+In coordinate $j_h$ it has value
+\[
+ x_{j_h}=\min A_{j_h}+\lambda_h\Delta_h,
+\]
+where $\Delta_h$ is the positive gap between the first two
+alphabet values. Because these values are adjacent and the
+first one is minimal, $\lambda_h=0$ or $\lambda_h\ge1$.
+Their sum is one, so exactly one coefficient is one and all
+others are zero. Thus
+\[
+ X\cap\operatorname{aff}(B)=B.
+\]
+The points are affinely independent by the same private-coordinate
+argument applied to a linear relation whose coefficients sum to zero.
+Since $r-1<m$, there exists a hyperplane containing their affine
+span and avoiding every other point of the finite grid.
+Indeed, in the normal space of the affine span, each outsider
+excludes a proper linear subspace of possible normals; their finite
+union does not exhaust the real normal space.
+This produces an exact intersection pattern. The same
+normal-space argument gives a singleton intersection pattern
+for every grid point.
+\end{proof}
+
+\begin{lemma}\label{product}
+If $B,D$ are intersection patterns on two real product grids,
+then $B\times D$ is an intersection pattern on the combined grid.
+\end{lemma}
+
+\begin{proof}
+As in Johnston \cite[Lemma 10]{JO}, let $a\cdot x-b=0$ and
+$a'\cdot y-b'=0$ witness the two patterns.
+Take the hyperplane
+\[
+ (a\cdot x-b)+s(a'\cdot y-b')=0.
+\]
+For every point outside $B\times D$ at least one summand is
+nonzero. If both are nonzero the point excludes one value of
+$s$; if only the second is nonzero it excludes $s=0$; if only
+the first is nonzero it excludes no values. A nonzero real $s$
+avoiding all finitely many bad values gives the required trace.
+\end{proof}
+
+\section{A large exact pattern in a dense grid}
+
+\begin{lemma}\label{dense}
+Fix $Q\ge2$. For all sufficiently large $n$ depending only on
+$Q$, if $1\le L\le3\log n$ and $T\subseteq X$ has
+$|T|\ge N e^{-L}$, then $T$ contains an intersection pattern
+of size at least
+\[
+ \frac{n^2}{2^{18}Q^3(\log Q)L}.                                 \tag{2}
+\]
+All logarithms in the upper-bound proof are natural.
+\end{lemma}
+
+\begin{proof}
+We adapt Johnston's dependent-random-choice product proof
+\cite[Theorem 6]{JO}; see also \cite{FS} for the method.
+Split the coordinates into $m=\lfloor n/2\rfloor$ and
+$l=n-m$. The left and right grids have sizes $N_1,N_2$.
+Regard $T$ as edges of a bipartite graph between the two grids,
+with density $\alpha\ge e^{-L}$. Set
+\[
+ t=\left\lfloor\frac{m}{32QL}\right\rfloor,\qquad
+ r=\left\lfloor\frac{t}{64Q\log Q}\right\rfloor,\qquad
+ D_0=N_2e^{-l/(16Q)}.
+\]
+Uniformly for $L\le3\log n$, both integer floors are eventually
+positive and at least half their arguments; also
+$r\le\lfloor m/(2Q)\rfloor$.
+
+Choose $t$ independent uniform right vertices, with replacement,
+and let $U_0$ be their common left neighbors.
+By convexity of the power function,
+$\mathbb E|U_0|\ge N_1\alpha^t\ge N_1e^{-m/(32Q)}$.
+Call an $r$-subset of the left grid bad if it has fewer than
+$D_0$ common right neighbors.
+The expected number of bad $r$-subsets in $U_0$ is at most
+\[
+ \binom{N_1}{r}\left(\frac{D_0}{N_2}\right)^t
+ \le \exp\left(mr\log Q-\frac{lt}{16Q}\right)
+ \le \exp\left(-\frac{3mt}{64Q}\right)<1.
+\]
+Here $N_1\le Q^m$ and $l\ge m$.
+Delete one vertex per bad subset in $U_0$ to obtain $U$.
+For some outcome
+\[
+ |U|\ge N_1e^{-m/(32Q)}-1\ge N_1e^{-m/(16Q)}
+\]
+for large $m$, using $N_1\ge2^m$.
+Every $r$-subset of $U$ has at least $D_0$ common neighbors.
+
+Lemma~\ref{shatter} gives $\lfloor m/(2Q)\rfloor$ fully
+shattered coordinates in $U$. Lemma~\ref{canopy} selects
+an exact pattern $B\subset U$ of size $r$.
+Its common right neighbors $W$ have size at least
+$N_2e^{-l/(16Q)}$, so the same two lemmas select an exact
+pattern $D\subset W$ of size $d_2=\lfloor l/(2Q)\rfloor$.
+Then $B\times D\subset T$ is exact by Lemma~\ref{product}.
+The floor estimates imply
+\[
+ r\ge\frac{m}{8192Q^2L\log Q},\qquad
+ d_2\ge\frac{l}{4Q},
+\]
+and $ml\ge n^2/5$ for $n\ge2$, giving (2).
+\end{proof}
+
+\section{Sharp-order cover bounds}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For the lower bound, let $M$ be the number of nonempty
+intersection patterns. Every pattern $B=X\cap H$ satisfies
+$B=X\cap\operatorname{aff}(B)$ and its affine span is generated
+by at most $n$ affinely independent grid points, since
+$\dim H=n-1$. Hence
+\[
+ M\le\sum_{j=1}^n\binom Nj\le nN^n .
+\]
+By padding a cover with empty patterns, every subset covered
+by at most $k$ hyperplanes is represented by one of at most
+$(M+1)^k$ ordered lists. All $2^N$ subsets are coverable
+by $\ec(X)$ hyperplanes by definition, so
+\[
+ \ec(X)\ge\frac{N}{\log_2(M+1)}
+ \ge\frac{N}{n^2\log_2 Q+\log_2(n+1)}
+ =\Omega_Q(N/n^2).
+\]
+This is the standard binary counting argument \cite{AGG,JO}.
+
+For the upper bound, fix $S\subseteq X$ and greedily remove
+an exact intersection pattern from the remaining uncovered set
+$T$ while $|T|>N/n^2$. All selected traces lie inside $S$, so
+no outsider is covered. Put $\gamma_Q=(2^{18}Q^3\log Q)^{-1}$,
+and $L(x)=\max\{1,\log(N/x)\}$ for $0<x\le N$.
+While the algorithm continues, $1\le L(|T|)\le 2\log n
+\le3\log n$ for large $n$. By Lemma~\ref{dense} each step
+removes at least $\gamma_Q n^2/L(|T|)$ vertices.
+If $x_i$ and $x_{i+1}$ denote successive residual sizes,
+monotonicity of $L$ gives
+\[
+ 1\le\frac{(x_i-x_{i+1})L(x_i)}{\gamma_Q n^2}
+ \le\frac{1}{\gamma_Q n^2}\int_{x_{i+1}}^{x_i}L(x)\,dx.
+\]
+Summing, as in Johnston's proof, the number of removals is at most
+\[
+ \frac{1}{\gamma_Q n^2}
+ \int_0^N\max\{1,\log(N/x)\}\,dx
+ =\frac{N(1+e^{-1})}{\gamma_Q n^2}.
+\]
+Cover the residual at most $N/n^2$ points by singleton
+hyperplanes from Lemma~\ref{canopy}'s normal-space argument.
+Thus $\ec(X)\le[1+(1+e^{-1})/\gamma_Q]N/n^2$, uniformly.
+\end{proof}
+
+\paragraph{Scope and research status.}
+The result gives the sharp order for all bounded but heterogeneous
+real coordinate alphabets. It does not establish the binary
+asymptotic constant, explicit worst-case subsets, or a uniform
+bound when $Q$ grows with $n$. The manuscript was developed
+with substantial AI assistance. Independent internal proof audits
+are not external peer review; research priority remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{AF} N. Alon and Z. F\"uredi,
+Covering the cube by affine hyperplanes,
+\emph{European J. Combin.} 14 (1993), 79--83.
+\bibitem{AGG} J. Aaronson, C. Groenland, A. Grzesik, T. Johnston
+and B. Kielak, Exact hyperplane covers for subsets of the hypercube,
+\emph{Discrete Math.} 344 (2021), 112490.
+\bibitem{JO} T. Johnston, Exact hyperplane covers using
+$O(2^n/n^2)$ hyperplanes, 2026.
+\href{https://arxiv.org/abs/2612.40891}{arXiv:2612.40891}.
+\bibitem{KM} M. G. Karpovsky and V. D. Milman,
+Coordinate density of sets of vectors,
+\emph{Discrete Math.} 24 (1978).
+\href{https://doi.org/10.1016/0012-365X(78)90197-8}{doi:10.1016/0012-365X(78)90197-8}.
+\bibitem{FS} J. Fox and B. Sudakov, Dependent random choice,
+\emph{Random Structures Algorithms} 38 (2011), 68--99.
+\end{thebibliography}
+\end{document}

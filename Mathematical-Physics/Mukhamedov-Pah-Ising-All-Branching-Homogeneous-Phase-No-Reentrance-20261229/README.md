@@ -5,3 +5,6 @@ Answers the arbitrary-order global fixed-point and reciprocal period-two questio
 Proof: binomial pairing, monotone signs of paired hyperbolic-sine coefficients and ratio single-crossing, derivative at root and reciprocal reflection; convex log coefficient difference combined with Descartes for full parameter bound. Source recurrence, exact low-order tables, local critical curve/endpoints and normal forms credited. Two independent hard cold audits of both theorems and director review. Focused prior search no exact comparable; live registry currently unavailable, priority and external peer review provisional. No unrestricted DLR/extremality, reconstruction, experimental system or higher cycle claim.
 
 [Five-page manuscript](manuscript.pdf) · [LaTeX](manuscript.tex). PDF SHA-256 `b31c9f54be15a4ee61b8ee5271f56336d9d6f649180d7545794c2c4ab1030902`.
+
+
+**Actual Lean scope:** [Pinned formal proof and independent fresh replay](Lean/README.md) of the literal rational-map fixed-point classification and supporting algebraic/analytic mechanisms. Remaining physical and asymptotic conclusions are prose.
