@@ -1,0 +1,5 @@
+# Verification — 2026-12-29
+
+Two independent cold analytic audits PASS. Flagship reconstructed probability formula, coset/common-left-representative and full diagonal action transfer, Huang holomorph criterion, fixity and both explicit regimes; verified four exact rational margin comparisons. Exact reviewer reconstructed all, independently tested 4,485 nontrivial cycle partitions N2..22, 41,240 k cases, 121 binomial mode tests and rational atanh log caps. Saved checker actually rerun, all pass. PDF compiled twice and all pages inspected. No external or Lean review.
+
+Primary Rizzoli–Thomas arXiv:2609.01367v1 §7.3 residual diagonal type common-neighbour question; Huang Lemma 2.9, Corollary 2.14, Lemma 2.15 (rigid subset/fixity/base criteria) and thesis Theorem 5.6 (top not A/S) credited. Existing base/valency restrictions not claimed new. Rolling 90-day + older exact source and distinct aiXiv/Hexagon/Palomar queries and actual canonical main through ffefb8d0f2a1d8bc511414a8f479952cf7f3d397 screened, no matching explicit simultaneous range found; not priority certification.
