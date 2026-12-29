@@ -15,3 +15,5 @@ Internally independently audited, not externally accepted or settled priority.
 
 
 **Reviewed extension:** [Eight-ninths harmonic correction companion](Eight-Ninths-Harmonic-Correction/README.md), extending the no-erasure trace range to k=o(N^(8/9)); full o(N) remains open.
+
+**Further reviewed extension:** [Every fixed polynomial sublinear trace scale](All-Fixed-Polynomial-Scales/README.md), covering k=O(N^(1-epsilon)) for each fixed epsilon>0; arbitrary o(N) remains unresolved.
