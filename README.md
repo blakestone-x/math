@@ -11,6 +11,11 @@
 - [Countable enhanced Neumann Pólya](Analysis/Kelvin-Countably-Perforated-Enhanced-Neumann-Polya-20261229/README.md): quantitative separated perforation class, not arbitrary holes.
 - [Sharper Payne spectral bounds](Analysis/Kelvin-Payne-Signed-Multipower-Moment-Determinant-20261229/README.md): universal improvement and precise low-dimensional bounds, with [strict slab limit](Analysis/Kelvin-Payne-Slab-Strict-Below-Strip-20261229/README.md). Sharp strip extremality remains open.
 - [Primitive-polytope exponential upper bound](Geometry/Kelvin-Primitive-Polytope-Exponential-Upper-Bound-20261229/README.md): growth upper rate below 2.305, optimal rate unknown.
+- [Sharp cycle-weighted Brégman inequality](Combinatorics/Kelvin-Cycle-Weighted-Alpha-Permanent-Bregman-20261229/README.md): arbitrary nonnegative matrices, exact principal-block equality when cycle weight exceeds one; normalized cycle conjecture remains open.
+- [Arithmetic-free chromatic derivative reconstruction](Combinatorics/Kelvin-CSF-Independent-Repeated-Skeleton-Reconstruction-20261229/README.md) and [matching repeated-weight trees](Combinatorics/Kelvin-Stanley-Full-Repeated-Matching-Four-Layer-Reconstruction-20261229/README.md): broad Stanley partial results, no full conjecture claim.
+- [Arbitrary compact boundary enhanced Neumann Pólya](Analysis/Kelvin-ENP-Arbitrary-Boundary-Accumulation-Hybrid-20261229/README.md): any sufficiently small summable prescribed cube sizes admit separated placements accumulating on the exact prescribed boundary set, with [dimension-only constants](Analysis/Kelvin-ENP-Arbitrary-Boundary-Accumulation-Hybrid-20261229/UNIFORM-CONSTANTS.md); not arbitrary hole locations.
+- [Fractional-overlap Frankl criterion](Combinatorics/Kelvin-Frankl-Fractional-Overlap-Local-Uniformity-20261229/README.md): scoped abundance and uniformity theorem, exact obstruction to minimum-size-only uniform convergence.
+- [Weighted periodic directed girth rigidity](Combinatorics/Kelvin-Periodic-Directed-Girth-Linear-Stability-20261229/README.md): exact twice-period extremizers and optimal linear stability; general Caccetta–Häggkvist remains open.
 
 These are independently reviewed internally, not external referee acceptance, formalization, or absolute first-priority determinations.
 

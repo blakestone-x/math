@@ -11,6 +11,11 @@
 | [Spectral Ingleton](Information-Theory/Kelvin-Spectral-Ingleton-Double-Log-Error-20261229/README.md) | Two independent cold reviews of each estimate; exact code tree checks | Q7.1.B first alternative strengthened to double-log residual; bounded absolute error open. |
 | [Countable ENP](Analysis/Kelvin-Countably-Perforated-Enhanced-Neumann-Polya-20261229/README.md) | Independent analytic reviews including strengthened trace method | ENP for stated separated small cube perforations and tail criterion; arbitrary holes not claimed. |
 | [Primitive polytopes](Geometry/Kelvin-Primitive-Polytope-Exponential-Upper-Bound-20261229/README.md) | Two independent cold audits, exact arithmetic | General exponential upper estimate below 2.305; optimal rate remains open. |
+| [Cycle-weighted permanent](Combinatorics/Kelvin-Cycle-Weighted-Alpha-Permanent-Bregman-20261229/README.md) | Two cold proofs; 50,978 matrices at two parameters | Sharp arbitrary nonnegative weighted inequality and equality; normalized cycle conjecture open. |
+| [Stanley derivative and matching reconstruction](Combinatorics/Kelvin-CSF-Independent-Repeated-Skeleton-Reconstruction-20261229/README.md) · [four U layers](Combinatorics/Kelvin-Stanley-Full-Repeated-Matching-Four-Layer-Reconstruction-20261229/README.md) | Separate cold proofs; exact Laurent coefficient and rank checks | Independent repeated labels for Φ; arbitrary matching repeated labels for U and X; general Stanley open. |
+| [Arbitrary boundary ENP](Analysis/Kelvin-ENP-Arbitrary-Boundary-Accumulation-Hybrid-20261229/README.md) | Two independent analytic checks for main and uniform-constant strengthening | Exact prescribed compact boundary accumulation, arbitrary small summable sizes; not arbitrary placement. |
+| [Fractional Frankl criterion](Combinatorics/Kelvin-Frankl-Fractional-Overlap-Local-Uniformity-20261229/README.md) | Independent cold LLL/Finner checks; exact hypergraph tests | Explicit bounded-overlap abundance condition, average local uniformity without upper size; full conjecture open. |
+| [Periodic weighted directed girth](Combinatorics/Kelvin-Periodic-Directed-Girth-Linear-Stability-20261229/README.md) | Two cold proofs, exact finite weighted tests | Twice-period rigidity and sharp linear stability, small-layer higher-multiple cases. |
 
 ## Mathematical audits · 28 December 2026
 
