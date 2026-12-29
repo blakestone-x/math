@@ -1,0 +1,194 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\W}{\mathsf W}
+\title{Stationary convergence for Poisson--Voronoi bike-sharing\\with distance-dependent trips}
+\author{Blake Stone\\{\small Independent research, with substantial OpenAI AI assistance}}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We verify the convergence of the finite-system stationary distributions to the limiting stationary point in Mohamed's spatial bike-sharing model, a question left open in Section 9 of the source. The finite stationary product form and the general equivalence of ensembles are due to earlier work. Here we check the appropriate conditions in the varying geometry and also provide a direct Poisson-smoothed local limit argument. The station empirical law converges, finitely many tagged docks have asymptotically independent occupations uniformly in the choice of tags, and the empirical active-trip law with origin, destination and elapsed age converges to its stationary continuum counterpart. No uniform lower or upper bound on individual station service rates is needed.
+\end{abstract}
+
+\section{Model, prior results and statement}
+Mohamed \cite{moh}, Theorem 1.1, establishes a mean-field limit on finite time intervals for a spatial closed bike-sharing network with random Voronoi geometry and route-dependent trip durations. Proposition 1.3 identifies the stationary points of its continuum equations. Section 9 explicitly leaves convergence of the finite stationary distributions to those points open, suggesting the earlier equivalence-of-ensembles theorem of Fricker and Tibi \cite{ft}. The product-form result itself is due to Economou and Fakinos \cite{ef} and Fricker and Tibi, cited in the source. In fact Theorem 4.2 of \cite{ft} does not require uniformly bounded service rates: such a condition appears in a sufficient criterion in their Corollary 5.2, not in the general theorem. Here we verify the needed conditions in Mohamed's geometry, give a direct alternative local limit proof for this setting, and include the full aged-trip empirical measure. The generic equivalence-of-ensembles theorem and product form are not new results of this note.
+
+Let $\W=\mathbb R^2/\mathbb Z^2$ be the unit torus, with its usual distance $d(\cdot,\cdot)$. For $N$ distinct stations $x_i\in\W$, let $C_i$ be their Voronoi cells, $a_i=N|C_i|$, and $c_i\in\{1,\ldots,C\}$ their capacities, where $C<\infty$ is fixed. Assume
+\begin{equation}\label{geom}
+ \nu^N=N^{-1}\sum_i\delta_{(x_i,a_i,c_i)}
+ \ \Longrightarrow\ \bar\nu,\qquad
+ \varepsilon_N=\max_i\operatorname{diam} C_i\longrightarrow0,
+\end{equation}
+weak convergence on $\mathsf Y=\W\times(0,\infty)\times\{1,\ldots,C\}$. These follow from Assumption A of \cite{moh}; its other geometric hypotheses are not needed for the stationary result. Fix continuous strictly positive probability densities $f,g$ on $\W$, and $\bar\lambda>0$. In the notation of the source let
+\[
+ \varphi_i=N\int_{C_i}f(x)\,dx,\quad
+ \gamma_i=\int_{C_i}g(x)\,dx,\quad
+ \lambda_i=\bar\lambda\varphi_i,\quad
+ p_{ij}=\frac{\gamma_j}{1-\gamma_i}\quad(j\ne i).
+\]
+The mean duration of route $(i,j)$ is $\tau_{ij}=\tau(x_i,x_j)$, where
+\[
+ \tau(z,y)=t_0+\frac{\kappa}{v}d(z,y),\quad
+ t_0,\kappa\ge0,\quad t_0+\kappa>0,\quad v>0.
+\]
+It is positive off the diagonal and bounded by $\bar\tau<\infty$. A user takes a bike from a nonempty station $i$ at rate $\lambda_i$, selecting destination $j$ according to $p_{ij}$. Each active route $(i,j)$ completes at rate $\tau_{ij}^{-1}$ per bike. A bike enters station $j$ if there is room; otherwise a new leg starts immediately from $j$, with destination drawn according to $p_{j\cdot}$. There are no self routes. This is exactly the source model, not a different rerouting protocol.
+
+Let $M_N$ denote the conserved fleet, with $M_N/N\to s\in(0,\infty)$. The stationary law of the finite network is described below. For $r>0$ let $\pi_{r,c}$ be the truncated geometric law,
+\[
+ \pi_{r,c}(k)=\frac{r^k}{\sum_{\ell=0}^{c}r^\ell}\quad(0\le k\le c),
+\]
+and $m(\pi)$ its mean. Let $\vartheta>0$ solve
+\begin{equation}\label{eq}
+ s=\int_{\mathsf Y}m(\pi_{\vartheta g(x)/f(x),c})\,d\bar\nu(x,a,c)
+    +\vartheta\Lambda_g,\qquad
+ \Lambda_g=\bar\lambda\iint_{\W^2}g(z)g(y)\tau(z,y)\,dz\,dy .
+\end{equation}
+This is the source's Equation (1.1).
+
+\begin{theorem}\label{main}
+Under \eqref{geom} and the model above, at the finite network's stationary law,
+\[
+ \frac1N\sum_i\delta_{(x_i,a_i,c_i,X_i)}
+ \ \longrightarrow\
+ \bar\nu(dx,da,dc)\,\pi_{\vartheta g(x)/f(x),c}(k)
+\]
+weakly in probability. For any fixed number of distinct tagged station indices, their joint stationary occupancy law is asymptotically close in total variation to the product of the corresponding laws $\pi_{\vartheta g(x_i)/f(x_i),c_i}$, uniformly over choices of tags.
+
+Consider a stationary observation with a stationary past, and record for each active leg $b$ its origin $x_{k_b}$, destination $x_{j_b}$ and elapsed age $A_b\ge0$. Then
+\begin{equation}\label{age}
+ \frac1N\sum_{\text{active }b}\delta_{(x_{k_b},x_{j_b},A_b)}
+ \ \longrightarrow\
+ \bar\lambda\vartheta g(z)g(y)e^{-u/\tau(z,y)}\,dz\,dy\,du
+\end{equation}
+weakly in probability on $\W^2\times[0,\infty)$. The zero-duration diagonal, if present, is immaterial. Projecting onto origin and age gives the stationary past-memory version of the source's Equation (3.2), and projecting onto origin and destination gives the stationary route density of Remark 3.1.
+
+For the Poisson--Voronoi station geometry of Proposition 2.2 of \cite{moh}, these conclusions hold in probability under the joint law of geometry and stationary dynamics; tagged conditional total-variation convergence holds in probability over geometry.
+\end{theorem}
+
+We do not claim a finite-network mixing-time estimate, a stationary fluctuation theorem, or global convergence of the nonlinear limit in this note.
+
+\section{Product form and choice of fugacity}
+We first state the known product form with the exact source parameters. Traffic weights for stations and routes are
+\[
+ e_i=\gamma_i(1-\gamma_i),\qquad e_{ij}=e_i p_{ij}=\gamma_i\gamma_j\quad(i\ne j).
+\]
+For a grand-canonical fugacity $z>0$ take independent random variables
+\begin{equation}\label{gc}
+ X_i\sim\pi_{z e_i/\lambda_i,c_i},\qquad
+ Y_{ij}\sim\operatorname{Poisson}(z e_{ij}\tau_{ij}).
+\end{equation}
+Conditioning on $S=\sum_iX_i+\sum_{i\ne j}Y_{ij}=M_N$ gives the exact finite stationary law by the product form \cite{ef,ft}, Theorem 3.1 of the latter, as already observed in Section 9 of \cite{moh}. For clarity we confirm the routing convention directly.
+
+Write $W$ for the weight of a configuration under \eqref{gc}, and $\mu_{ij}=\tau_{ij}^{-1}$. At a configuration $(X,Y)$ the incoming weighted rate from a customer departure at $i$ that created route $(i,j)$ is
+\[
+ W\mu_{ij}Y_{ij}\mathbf 1_{\{X_i<c_i\}},
+\]
+by the ratio of weights of the configuration before and after that departure. Incoming weighted rates from successful docking into station $i$ sum to $W\lambda_i\mathbf 1_{\{X_i>0\}}$, since $\sum_{k\ne i} e_{ki}=e_i$. Incoming weighted rates creating route $(i,j)$ by rerouting at a full $i$ sum to $W\mu_{ij}Y_{ij}\mathbf 1_{\{X_i=c_i\}}$, using the same traffic identity. These combined terms equal the total outgoing weighted rate. When a route is created by rerouting, its predecessor route has the form $(k,i)$ and is distinct from $(i,j)$; thus the weight ratios have the ordinary two-coordinate Poisson form. The weights restricted to the conserved fleet are stationary. Irreducibility for fixed $N\ge2$ and $M_N>0$ follows by a finite positive-rate sequence of transitions: first empty all occupied docks by customer departures, then transfer individual bikes through empty docks to any chosen routes, leaving other bikes in transit, and finally dock the chosen subset at its target stations without exceeding capacities. This also holds for two stations, whose allowed routes alternate through the two docks. The invariant probability is consequently unique.
+
+Set $z=N\bar\lambda\vartheta_N$. For a tentative scalar $\theta>0$, the dock parameter and normalized mean total transit are then
+\[
+ r_{i,N}(\theta)=
+ \theta\,\frac{N\gamma_i(1-\gamma_i)}{\varphi_i},\qquad
+ \theta\Lambda_N,\quad
+ \Lambda_N=\bar\lambda\sum_{i\ne j}\gamma_i\gamma_j\tau_{ij}.
+\]
+Since the cell diameters tend uniformly to zero and $f,g$ are continuous and strictly positive,
+\begin{equation}\label{unif}
+ \max_i\left|\frac{r_{i,N}(\theta)}{\theta}
+                      -\frac{g(x_i)}{f(x_i)}\right|\longrightarrow0.
+\end{equation}
+Indeed $\int_{C_i}g/\int_{C_i}f$ differs uniformly from $g(x_i)/f(x_i)$ by $o(1)$ and $\max_i\gamma_i\to0$. The latter follows because $C_i$ lies in a torus ball about $x_i$ of radius at most $\varepsilon_N$. Furthermore $\sum_i\gamma_i\delta_{x_i}\Longrightarrow g(x)\,dx$ by Riemann approximation on the cells. Product weak convergence and bounded continuity of $\tau$ imply $\Lambda_N\to\Lambda_g>0$, since the omitted diagonal mass is at most $\max_i\gamma_i$.
+
+The grand-canonical mean total fleet per station is
+\[
+ h_N(\theta)=\frac1N\sum_i m(\pi_{r_{i,N}(\theta),c_i})
+                       +\theta\Lambda_N.
+\]
+The truncated geometric mean is nondecreasing in its parameter (its derivative with respect to the logarithm of that parameter is the variance). Thus $h_N$ increases continuously and strictly from zero to infinity. Choose $\vartheta_N$ uniquely so $h_N(\vartheta_N)=M_N/N$. For fixed $\theta$, \eqref{geom} and \eqref{unif} give convergence to the right hand side of \eqref{eq} with $\vartheta$ replaced by $\theta$. This limiting function also increases continuously and strictly from zero to infinity. Monotone bracketing on either side of its unique solution gives $\vartheta_N\to\vartheta>0$. In particular all grand-canonical dock parameters are bounded above and below uniformly for large $N$, and the total transit mean is
+\[
+ \lambda_N^{\rm tr}=N\vartheta_N\Lambda_N\asymp N .
+\]
+The bounded capacities and diverging total standard deviation ensure applicability of the general equivalence-of-ensembles theorem for finitely many tagged stations \cite[Theorem 4.2]{ft}. For the empirical statements, we give a direct elementary local limit estimate next.
+
+\section{Poisson-smoothed conditional limit}
+Let $\mathbb P_N$ denote the independent grand-canonical law with the chosen $\vartheta_N$. Its total fleet $S$ is a sum of $N$ independent bounded dock variables and an independent Poisson variable of mean $\lambda_N^{\rm tr}$. We have $\E_N S=M_N$ and
+\[
+ V_N=\operatorname{Var}_N(S)=\lambda_N^{\rm tr}+
+                          \sum_i\operatorname{Var}_N X_i\asymp N.
+\]
+By Fourier inversion and the Poisson factor,
+\[
+ \sqrt{2\pi V_N}\,\Pp_N(S=M_N+\ell)\longrightarrow1
+\]
+uniformly for bounded integers $\ell$ (indeed for $|\ell|=o(\sqrt N)$ uniformly on such windows). To see this, in the characteristic-function inversion on $[-\pi,\pi]$ center at the mean and put $t=u/\sqrt{V_N}$. The absolute value of the characteristic function is bounded by $\exp[-\lambda_N^{\rm tr}(1-\cos t)]\le \exp[-2\lambda_N^{\rm tr}t^2/\pi^2]$. Taylor expansion of centered bounded summand characteristic functions and the Poisson exponent gives convergence to $e^{-u^2/2}$ at fixed $u$ with aggregate cubic error $O(N|t|^3)$, and the offset phase tends to one. The scaled integrand is dominated by $e^{-c u^2}$, since $\lambda_N^{\rm tr}/V_N$ is bounded below. Dominated convergence proves the estimate. The same proof applies with any fixed number of arbitrary dock variables omitted, adjusting the variance and evaluating at an integer differing by a bounded amount from the remaining mean. All Taylor and domination bounds are uniform in the omitted labels. In particular,
+\begin{equation}\label{cond}
+ \Pp_N(S=M_N)\sim(2\pi V_N)^{-1/2}\ \gtrsim N^{-1/2}.
+\end{equation}
+
+For each bounded continuous test function on station marks and occupation, the grand-canonical empirical integral has mean converging to the proposed limit (by \eqref{unif}, $\vartheta_N\to\vartheta$, and weak mark convergence) and variance $O(1/N)$ by independence. Its probability of a fixed-size deviation from its mean under conditioning on $S=M_N$ is at most the unconditioned Chebyshev bound divided by \eqref{cond}, hence tends to zero. A countable bounded-Lipschitz determining family and tightness from the deterministic mark laws, with bounded occupancy, give the claimed weak convergence in probability.
+
+For any fixed number of tagged docks, the conditional probability of a prescribed vector of tagged occupancies is its grand-canonical product probability times
+\[
+ \frac{\Pp_N(S_{\rm rest}=M_N-\sum_{\rm tags}k_i)}
+      {\Pp_N(S=M_N)}.
+\]
+By the uniform local limit argument this ratio tends uniformly to one, since the omitted means are bounded and the variance changes by $O(1)$. All tagged occupancies range over a bounded finite state set. Summing proves the total-variation approximation, and \eqref{unif} replaces the grand-canonical parameters by the limiting parameters. This is an alternative direct proof of the pertinent consequence of \cite[Theorem 4.2]{ft} in the present model.
+
+\section{Active route ages}
+To obtain the full elapsed-age law, it is helpful to give each bike a permanent label and choose the departing bike uniformly among those at a dock. This does not change the count or leg dynamics of the source. The invariant probability of a labelled configuration is proportional to the product of station factors
+\[
+ X_i!(z e_i/\lambda_i)^{X_i}
+\]
+and route factors $(z e_{ij}\tau_{ij})^{Y_{ij}}$; counting label configurations yields exactly the earlier conditional product weight. The labelled chain is invariant by the same balance calculation, or by symmetry and uniform labels conditional on counts.
+
+In the two-sided stationary labelled chain, compute the time-reversed transition rates by the standard invariant weight ratio. For a particular bike in route $(i,j)$, if station $i$ is not full, the possible reversed predecessor is station $i$. The reversed rate is
+\[
+ \frac{(X_i+1) z e_i/\lambda_i}{z e_{ij}\tau_{ij}}\,
+      \frac{\lambda_i p_{ij}}{X_i+1}=\tau_{ij}^{-1}.
+\]
+If station $i$ is full, the reversed predecessor can be route $(k,i)$ for $k\ne i$, with rate
+\[
+ \frac{z e_{ki}\tau_{ki}}{z e_{ij}\tau_{ij}}
+        \tau_{ki}^{-1}p_{ij}
+ = \tau_{ij}^{-1}\frac{e_{ki}}{e_i}.
+\]
+Summing gives $\tau_{ij}^{-1}$ again. These are all possible reversed exits of that particular bike from its current route. Thus, conditional on a labelled configuration, each currently travelling bike has a constant reversed exit hazard $\tau_{ij}^{-1}$ until its first reversed exit, whatever the other bikes do. The reversed finite chain can be constructed with independent exponential clocks for travelling bikes, choosing the allowed predecessor at their clock times according to the rates just calculated, along with separate clocks for dock departures. No other bike can move a given labelled route bike before its clock rings. Hence the first reversed exit times of the currently travelling bikes are independent exponentials with their respective route means. In forward time these times are exactly the elapsed ages of their current legs. The same conditional law of unordered age marks holds given unlabelled counts.
+
+It follows that the stationary aged-trip law can be constructed by attaching independent exponential age marks of mean $\tau_{ij}$ to all independent Poisson route counts in \eqref{gc}, and conditioning on $S=M_N$. Under the grand-canonical law the expectation of the empirical aged-trip measure is
+\[
+ \bar\lambda\vartheta_N
+   \sum_{i\ne j}\gamma_i\gamma_j\,\delta_{(x_i,x_j)}
+                                e^{-u/\tau_{ij}}\,du .
+\]
+For any bounded continuous $H(z,y,u)$, the integral
+$\int_0^\infty H(z,y,u)e^{-u/\tau(z,y)}du$ is continuous in $(z,y)$ where $\tau>0$, by dominated convergence with domination $e^{-u/\bar\tau}$. It extends continuously by zero at $\tau=0$ since its absolute value is at most $\|H\|_\infty\tau$. Product weak convergence and the negligible omitted diagonal yield convergence of the expectation to the right hand side of \eqref{age}. The variance of the grand-canonical empirical integral is bounded by $\|H\|_\infty^2\lambda_N^{\rm tr}/N^2=O(1/N)$ by the independent marked Poisson variance formula. Conditioning via \eqref{cond} gives convergence in probability. The age-tail test $\mathbf 1_{\{u>R\}}$ has mean at most $\vartheta_N\Lambda_N e^{-R/\bar\tau}$ and variance $O(1/N)$, so after conditioning the age measures are tight in probability. The total mass is at most $M_N/N$ and the spatial factors are compact. Together these prove weak convergence of the aged-trip measures.
+
+Projecting the limiting measure onto origin and age gives
+\[
+ \bar\lambda\vartheta\,g(z)S(z,u)\,dz\,du,\qquad
+ S(z,u)=\int_\W g(y)e^{-u/\tau(z,y)}\,dy .
+\]
+Integrating ages instead gives $\bar\lambda\vartheta g(z)g(y)\tau(z,y)\,dz\,dy$. These are exactly the stationary past-memory and route-density formulas corresponding to Proposition 1.3 and Equations (3.2)--(3.3) of the source.
+
+\section{Random geometry and scope}
+Proposition 2.2 of \cite{moh} establishes \eqref{geom} in probability for Poisson stations of intensity $n\ell(x)$ with positive continuous $\ell$ and independently marked bounded capacities, with $N\to\infty$ in probability. The deterministic result extends to this random setting by the subsequence criterion for convergence in probability: every subsequence has a further subsequence on which the geometry convergence and fleet-size scaling hold almost surely, and the deterministic conditional conclusions apply along it. Bounded convergence of conditional probabilities gives the claimed joint convergence. The tagged conditional total-variation statement follows in the same manner.
+
+This completes the first interchange-of-limits question in the source's Section 9 as a source-specific application of the earlier product-form and ensemble theory, with an elementary alternative conditional local limit proof and the stationary elapsed-age measure. It does not establish a new general ensemble theorem or global attractivity of the continuum solution.
+
+\section*{Provenance}
+This manuscript was developed with substantial OpenAI AI assistance and is subject to independent review. Earlier product forms, equivalent ensembles and limiting stationary formulas are expressly attributed to their sources.
+
+\begin{thebibliography}{99}
+\bibitem{moh} H. Mohamed, \emph{A mean-field limit for bike-sharing on a Poisson--Voronoi tessellation}, \href{https://arxiv.org/abs/2612.42917v1}{arXiv:2612.42917v1}, 26 December 2026.
+\bibitem{ef} A. Economou and D. Fakinos, \emph{Product form stationary distributions for queueing networks with blocking and rerouting}, Queueing Syst. \textbf{30} (1998), 251--260, \href{https://doi.org/10.1023/A:1019117121530}{doi:10.1023/A:1019117121530}.
+\bibitem{ft} C. Fricker and D. Tibi, \emph{Equivalence of ensembles for large vehicle-sharing models}, \href{https://arxiv.org/abs/1507.07792}{arXiv:1507.07792}, 2015; published 2017.
+\bibitem{fg} C. Fricker and N. Gast, \emph{Incentives and redistribution in homogeneous bike-sharing systems with stations of finite capacity}, EURO J. Transp. Logist. \textbf{5} (2016), 261--291.
+\bibitem{fgm} C. Fricker, N. Gast and H. Mohamed, \emph{Mean field analysis for inhomogeneous bike sharing systems}, DMTCS Proc. AQ (2012), 365--376, \href{https://doi.org/10.46298/dmtcs.3006}{doi:10.46298/dmtcs.3006}.
+\end{thebibliography}
+\end{document}
