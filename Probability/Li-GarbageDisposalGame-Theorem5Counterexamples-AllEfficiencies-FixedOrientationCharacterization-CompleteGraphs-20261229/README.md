@@ -18,3 +18,6 @@ No all-noncomplete-graph classification, all-graph almost-sure fixation or indiv
 
 
 **Further theorem:** [All-graph ballistic payoff velocity and finite rational zonotope candidates](BallisticVelocityAllGraphs/README.md). Supersedes source dispersion lower bound independently; separate from garbage concentration and fixation claims.
+
+
+[Lean 4 finite orientation and rational component-average core](lean/README.md) independently checked; stochastic arguments remain prose.

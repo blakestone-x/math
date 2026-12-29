@@ -1,0 +1,5 @@
+# Lean 4 finite orientation and velocity-component structure
+
+The actual finite structural proofs use a loopless edge-indexed multigraph and Boolean orientations. They verify the literal single-edge flip in squared net integer score potential (8−4 gap), existence of a score-maximizing stable orientation, strict arc descent and acyclicity, bipartite sinks, and unique sink for a complete graph. The component-average theorem uses EqvGen of a finite selected tied-edge set and cancellation of internal incidence vectors: if v is constant along these edges and v=w+sum of weighted incidences with integer external scores w, then its exact coordinate is the average over that connected component, with denominator at most vertex count.
+
+Root compiled and reimported all 31 theorems using the pinned packages and script: `LEAN_DEPS=/path/to/pinned/packages LEAN_BIN=/path/to/lean bash build.sh`. All 62 axiom reports use standard axioms or fewer (including axiom-free results); no warnings, admissions or native_decide. Stochastic convergence, face-projection argument and garbage limits remain prose. This is not a formal stochastic proof.
