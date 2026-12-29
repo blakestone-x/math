@@ -6,6 +6,10 @@
 
 **Priority correction (29 December):** [Allagan deficit-two asymptotics](Combinatorics/Allagan-Deficit-Two-Choice-Thresholds-0337-0344/README.md) are an independent certificate-based rediscovery of Yoon-Jong Lee's December 4–5 result; the eventual and exact finite threshold theorems remain distinct from that earlier work. The unrestricted sharp-adjunction conjecture was already refuted by [ElonSG/trureturing, PR #38249](https://github.com/the-omega-institute/trureturing/pull/38249) on December 2. Corrected PDFs, LaTeX and attribution are in the packet. No new claim on either earlier result.
 
+### 15:53 CST — nonseparable obstructions to Bochner very smoothness
+
+**[Dwivedi Questions 3.6 and 3.7: explicit counterexamples to pointwise necessity](Analysis/Dwivedi-BochnerNonseparableVerySmoothness-WeakStarWeakPC-Questions36And37-20261229/README.md).** Every p in (1,infinity): reflexive equivalent-Hilbert example everywhere nonsmooth but globally very smooth, and nonreflexive c0-block example with actual Bochner dual representation whose global normer is weak*-weak PC even on entire dual ball although no pointwise normalized value is PC. Exact criterion for ordinary smoothness and reflexive very smoothness uses each fixed direction almost everywhere, not one common exceptional set for all directions. Greim and Deeb–Khalil analogous/source priors and classical duality credited. Both constructions independently audited twice; no unrestricted nonreflexive characterization or full Lean claim.
+
 ### 15:47 CST — quantitative Game of Cycles mixing and dependent-trial Lean core
 
 **[Game of Cycles: explicit polynomial convergence](Combinatorics/Xu-GameOfCycles-UnlabelledTrees-Q115-ExactHalfParityCounterexamples-OrbitSwitching-20261229/QuantitativeRate/README.md).** The uniform unlabelled-tree half-limit has error O(n^−1/20); every fixed finite Grundy/parity projection converges in TV at this rate. Universal h^−1/20 orbit bias plus exponentially high probability of linear fringe abundance. Dual independent audits, prior enumeration and main proof credited, no optimal exponent or growing-quotient claim.
