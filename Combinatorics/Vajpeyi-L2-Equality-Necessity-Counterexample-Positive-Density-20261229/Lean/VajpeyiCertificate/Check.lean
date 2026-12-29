@@ -1,0 +1,22 @@
+import Full
+#print axioms VajpeyiCertificateFormal.prime8161
+#print axioms VajpeyiCertificateFormal.mpFuel_correct
+#print axioms VajpeyiCertificateFormal.powmod_value
+#print axioms VajpeyiCertificateFormal.p3_1360
+#print axioms VajpeyiCertificateFormal.p3_680
+#print axioms VajpeyiCertificateFormal.p3_272
+#print axioms VajpeyiCertificateFormal.p3_80
+#print axioms VajpeyiCertificateFormal.p5_680
+#print axioms VajpeyiCertificateFormal.p5_340
+#print axioms VajpeyiCertificateFormal.p5_136
+#print axioms VajpeyiCertificateFormal.p5_40
+#print axioms VajpeyiCertificateFormal.p2_1360
+#print axioms VajpeyiCertificateFormal.p3_494
+#print axioms VajpeyiCertificateFormal.square5
+#print axioms VajpeyiCertificateFormal.order3
+#print axioms VajpeyiCertificateFormal.order5
+#print axioms VajpeyiCertificateFormal.no_nonsquare_submonoid
+#print axioms VajpeyiCertificateFormal.prime_divisors_1360
+#print axioms VajpeyiCertificateFormal.membership_certificate
+#print axioms VajpeyiCertificateFormal.neg_five_half
+#print axioms VajpeyiCertificateFormal.power_density_witness

@@ -1,0 +1,5 @@
+# Equality counterexample to the L2 subgroup necessity question
+
+Negative answer to Vajpeyi Question 8.2: explicit prime p=8161 with nonconstant exact common-system equality even though no subgroup containing 3 and 5 can satisfy the proposed nonsquare condition. Exact Fourier quartic terms [0,0,−1360,0,1360]; alternate coset construction and Chebotarev positive prime-density family. **He WRS-P001092-v1 (1 Dec 2026) already proved both systems common before Vajpeyi, using the phase-square and correlation argument.** Both prior commonness theorems and Vajpeyi's sufficient subgroup criterion credited. This is a negative necessity result, not a new commonness or Sidorenko theorem.
+
+[Proof](manuscript.pdf) · [LaTeX](manuscript.tex) · [BibTeX](references.bib) · [Exact verifier](verify.py) · [Lean finite modular certificate](Lean/VajpeyiCertificate/README.md). Two independent hard audits, final recent/historical/direct prior gate clear for necessity and density, not for prior commonness. No external review or full Fourier/Chebotarev formalization.
