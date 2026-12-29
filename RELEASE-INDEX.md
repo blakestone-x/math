@@ -160,6 +160,9 @@
 
 **[Disjoint stable roommates: no constant-factor approximation unless P=NP](Graph-Theory/Antony-Borse-DisjointStableRoommates-NoConstantApproximation-20261229/README.md)** · Full §7 approximation question answered negatively: exact OPT=d versus 1 gap on feasible simple d-regular lists for every fixed odd d≥3. Classical odd-cycle promise-coloring hardness credited; selected-label circuit transfer key. Exact complementary-rank completion and polynomial XOR test for c−2 supplied perfect matchings. Dual genuinely independent cold audits.
 
+
+**[Pairwise-independent uniform subset sums: exact real-order moments and almost-sure collapse](Probability/Molkaraie-PairwiseIndependent-SubsetSums-ExactRealMomentPhase-20261229/README.md)** · Exact prefactor b_p ζ(p) M_p^n/π^p for all real p>1, sharp first absolute order Θ(n M_1^n), standardized sums converge almost surely to zero despite exact variance one and exponential high-moment divergence. Two cold audits; source p=4 exact result credited.
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
