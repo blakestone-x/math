@@ -1,0 +1,7 @@
+# Internal mathematical audit — December 29, 2026
+
+Two independent mathematical hard-pass reviews of the exact 15,938-byte theorem/proof (geometry and science reviewers, separate from proof author). Independently checked knot exclusion including coordinates zero, nonzero q≥c*/n from local zero-intercept cells and nonzero constant tails, source Gaussian determinant identity and signed-slope matrix comparison, exact conditioned-product entropy tensorization, uniform variable Gaussian reference change, multiplicative bins and tail uniformity, lower-density approximation at fixed-cutoff boundaries and cancellation of the mean T by tail perturbation, maximal-shell exact sign-candidate count and isolated maxima. No material defect found in stated scope.
+
+Touboul arXiv:2612.43803v1 Theorem 1 and §5 explicitly leave nonsmooth extensions outside the source theorem. Lemma 7, Theorem 6 and Proposition 9 supply essential conditioning and determinant prior; Azaïs–Wschebor Theorem 6.2 and entropy tensorization are standard. The separate hard-clipped companion proves the source's quadratic coefficient with shell localization. Current direct primary priority gate reported clear; priority remains provisional. This theorem is finite-piecewise-affine only, not arbitrary bounded Lipschitz or nonsmooth activation. No external peer review.
+
+Two clean TeX passes, five pages visually checked. SHA256 source 7239c815cb46692b5da81196ad1aa6c2f4234f26d66e4ec65f1f7cee71ca05b0; PDF 6f8ab3509803b433733b0799855a0b71e0fcd4c49365b6124b557fcdc4618c84.
