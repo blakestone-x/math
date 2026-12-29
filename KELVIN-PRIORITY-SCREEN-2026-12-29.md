@@ -38,4 +38,8 @@ The first part of the proof of Proposition 9.1 in [Gao–Geroldinger–Wang–Ze
 
 Further current source checks are recorded in each subsequently published paper's verification receipt. Internal proof audits are separate from originality searches. An indexed claim of a solution may be incorrect or too broad; use the actual latest primary theorem's quantifiers and assumptions rather than registry status alone.
 
+## Additional December 27 status correction — maximal antichain LYM
+
+The [Horn–Paprzycki–Walsh December 14 paper](https://arxiv.org/abs/2612.22488v1) asks for the exponential rate of minimum LYM mass of maximal antichains and the complement-closed analogue. [Chengyi Fang's December 27 preprint](https://hexagonmath.org/2612.09018v1) proves the optimal rate, 2^(−n/2+O(log n)), including complement-closed families. A separate internal reviewer directly reconstructed both arguments from Fang's [December 26 frozen proof](https://raw.githubusercontent.com/F1Justin/MathLab/235d3d93a17ec1c4b5d8c86de36e565acc70411d/research/phase-twelve/antichains/proof.md). Our independently derived weaker gadget method and subsequent direct rediscovery were stopped before publication rather than claiming improvement. This is a verified prior result, not a Kelvin resolution or external peer-review claim. The separate below-middle rank-cap question is screened independently.
+
 [Kelvin audited research index](KELVIN-RESEARCH-INDEX.md)
