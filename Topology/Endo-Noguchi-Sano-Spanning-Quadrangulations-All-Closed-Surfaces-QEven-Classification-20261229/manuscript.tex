@@ -1,0 +1,128 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\B}{\mathcal B}
+\newcommand{\HH}{\mathcal H}
+\title{A prime-tree characterization of spanning\\non-bipartite quadrangulations on all closed surfaces}
+\author{Blake Stone\\\small Independent research, with substantial OpenAI AI assistance}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Endo, Noguchi and Sano classify triangulations of the projective plane according to the existence of bipartite and non-bipartite spanning quadrangulations. Their results also establish non-bipartite existence on orientable surfaces of positive genus and on nonorientable surfaces of genus at least two when every separating triangle is contractible. We give a complete criterion for the existence of a non-bipartite spanning quadrangulation on every closed surface, including noncontractible separating triangles. Split the triangulation into pieces without separating triangles, and form the tree of seams. All spanning quadrangulations are bipartite exactly when the pieces are spherical or 3-colorable projective-plane triangulations and no suitable path in the seam tree ends at a projective piece. The criterion is deterministically polynomial-time decidable and is equivalent to tightness of the dual cuts at all seams incident to projective pieces. In the spherical/projective class we also determine the exact affine rank of the realized homology classes from the seam tree.
+\end{abstract}
+
+\section{Statement}
+We adopt the definitions of Endo, Noguchi and Sano \cite{ens}. A triangulation $G$ of a closed connected surface $S$ is a finite simple embedded graph on at least four vertices, with all faces open disks bounded by triangles. A spanning quadrangulation is a spanning subgraph with the induced embedding into $S$ and every face a quadrilateral. By \cite[Proposition 2.9]{ens}, these are exactly $G-M$, where $M$ is a perfect matching of the cubic dual $D=G^*$, identifying primal and dual edge sets. Call $G$ \emph{q-even} if all its spanning quadrangulations are bipartite.
+
+A \emph{separating triangle} is a 3-cycle whose edges give a nontrivial 3-edge cut of $D$; this is equivalent to the source definition (Definition 2.2 and Lemma 2.3). Recursively split along these triangles, capping each exposed boundary by a triangular face, until all pieces have no separating triangles. Call the final pieces \emph{primes}. They form a tree $T$ in which each edge specifies a gluing seam, with a designated triangular face at either endpoint. At a given prime, these designated faces are distinct. Gluing along all seams recovers $G$.
+
+Consider the condition
+\[
+\tag{P}
+\text{each prime is spherical or a 3-colorable projective-plane triangulation.}
+\]
+Under (P), call a node of $T$ a \emph{terminal} if its prime's dual is not bipartite. These are precisely the projective primes and the non-Eulerian spherical primes. At each remaining node, a spherical Eulerian prime, properly 2-color the faces red and blue. A nonempty simple path of $T$ between distinct terminals is \emph{admissible} if all its internal nodes are spherical Eulerian primes and, at each internal node, the two seam faces on the path have opposite colors. In particular a direct terminal-to-terminal edge is admissible.
+
+\begin{theorem}\label{main}
+A triangulation of any closed connected surface is q-even if and only if (P) holds and there is no admissible path with a projective endpoint. Equivalently, (P) holds and every seam incident to a projective prime is a tight 3-edge cut of the original dual (every perfect matching meets the cut exactly once).
+
+The criterion holds for any recursive separating-triangle decomposition, and gives a deterministic polynomial-time recognition algorithm for q-even triangulations from their embedded face data, with no genus or face-width restriction.
+\end{theorem}
+
+There is also a rank refinement. Following \cite{ens}, let $\Z(D)$ denote the even edge subgraphs of the dual, $\B(D)$ the primal cut space, and $\HH(G)=\Z(D)/\B(D)$, all over $\F$. If $M$ is a perfect matching of $D$, write $C_M=E(G)\setminus M$. The source rank $d(G)$ is the dimension of the affine hull of the classes $[C_M]\in\HH(G)$ (equivalently the rank of their differences).
+
+\begin{theorem}\label{rank}
+Assume (P), and let $I$ index the projective primes. The restriction map identifies $\HH(G)$ with $\F^I$. For each admissible path $P$, let $v_P$ be the vector with a $1$ at each of its projective endpoints and zero elsewhere. Then the affine hull of the realized classes is precisely
+\[
+                    \operatorname{span}_{\F}\{v_P:P\text{ admissible}\}.
+\]
+The zero vector and every individual $v_P$ are realized by perfect matchings. In particular, form the graph $J$ on the terminals, putting an edge between two terminals when their path in $T$ is admissible. Then
+\[
+d(G)=|I|-\#\{\text{connected components of }J
+                    \text{ containing only projective terminals}\}.
+\]
+Isolated projective terminals count as components.
+\end{theorem}
+
+We do not assert that every vector of the span is itself realized, nor determine the rank for arbitrary prime types. Theorem~\ref{main} is an all-surface classification of the existence of non-bipartite spanning quadrangulations, not a classification of surfaces admitting bipartite spanning quadrangulations.
+
+\section{Decomposition and source facts}
+We recall the precise tools from \cite{ens}. Lemma 2.6 splits a separating triangle into two capped simple triangulations with strictly fewer vertices, whose connected sum is the original surface. The Euler characteristics satisfy
+\[
+                   \chi(S)=\chi(S_1)+\chi(S_2)-2.
+\]
+During recursive splitting, a previously marked face cannot be the next separating triangle, since a facial triangle is not separating (Lemma 2.3(b)). It belongs on exactly one side and its mark is transferred to that side. Splitting a tree node into two joined nodes and distributing its incident edges preserves the tree. The new cap marks are distinct from the surviving marked faces. By induction all final prime marks are distinct.
+
+The decomposition terminates by strict size decrease. Reconstruction can be done in any order of tree-edge gluings: on each piece the different marked faces have distinct interiors, removing one cap interior does not remove another marked face, and simultaneous gluing is the quotient identifying all prescribed boundary vertices and edges and removing exactly those cap interiors. In particular, cutting a tree edge divides the pieces into two subtrees; assemble each subtree first, with its boundary face retained, then paste along that seam. The two sides are capped triangulations as in Lemma 2.6. Lemma 2.5 ensures that the seam remains a separating triangle in the reconstructed graph. There is no requirement that different original seam triangles be edge-disjoint.
+
+Every capped piece has a 3-edge-connected cubic dual by \cite[Lemma 2.3(a)]{ens}. Its dual is thus matching covered, by the theorem of B\"abler \cite{babler} that every edge of a 2-edge-connected cubic graph is contained in a perfect matching. For each prime the dual is cyclically 4-edge-connected, by Lemma 2.3(c). When that dual is nonbipartite, it is bicritical by Lemma 2.18 (deleting any two distinct vertices leaves a perfect matching).
+
+Any perfect matching of an individual prime extends to the whole graph: root the seam tree there and glue in children, choosing their perfect matchings containing the single prescribed boundary edge by B\"abler. This is exactly the repeated use of \cite[Lemma 2.20(d)]{ens}; the quadrangulation of the starting prime survives as a subgraph. Thus every prime must be q-even if $G$ is q-even.
+
+The source already settles the prime condition. By \cite[Theorems 1.3 and 1.6, Proposition 3.2(a)]{ens}, a projective prime is q-even exactly when it is 3-colorable, and every prime on a surface with $\chi\le0$ has a non-bipartite spanning quadrangulation. All spherical primes are q-even (Lemma 2.13). This establishes necessity of (P) and shows that if it fails, the global graph is not q-even. It remains to analyze graphs satisfying (P). By Lemma 2.19, the dual of a 3-colorable projective prime is nonbipartite, and by Lemma 2.22 and the face cycle around a vertex, a spherical prime has bipartite dual exactly when it is Eulerian. This establishes the terminal description above.
+
+\section{Restriction and compatible factors}
+We use the source even-subgraph and primal-cut spaces. In particular,
+\[
+                 \dim \HH(G)=2-\chi(S)
+\]
+by Lemma 2.11, and $G-M$ is bipartite exactly when $C_M\in\B(D)$ by Lemma 2.13.
+
+For one seam, restriction maps an even dual subgraph to even dual subgraphs of both capped pieces: parity is preserved at every surviving face, and summing the parity equations on one side shows even degree at its cap face (internal edges are counted twice). Primal cuts restrict to primal cuts. The induced linear map
+\[
+                  \HH(G)\longrightarrow\HH(G_1)\oplus\HH(G_2)
+\]
+is injective. Indeed, if both restrictions are cuts, choose vertex 2-colorings defining them. They have the same bichromatic edges on the common triangle, so agree there up to swapping both colors on one side. The combined coloring realizes the original cut. Equality of dimensions follows from the Euler-characteristic identity. Hence the map is an isomorphism, extending the plane-pasting restriction argument of \cite[Proposition 5.7]{ens}. Iteration over the tree yields the direct sum of prime spaces. Under (P) only projective summands have nonzero dimension, each equal to one, and we identify its unique nonzero class with $1$. This proves the identification $\HH(G)\cong\F^I$.
+
+A \emph{$\{1,3\}$-factor} $X$ of a dual graph is a spanning subgraph with every degree one or three. Its full faces $Y(X)$ are the primal faces whose dual vertex has degree three. The complement $C_X=E(G)\setminus X$ is even. Source Lemma 2.12 says $C_X$ is a primal cut exactly when $X$ is the set of monochromatic edges of some primal vertex 2-coloring.
+
+Source Lemma 2.20(a),(c) gives the exact gluing rules. In a seam split, any $\{1,3\}$-factor restricts to one on each capped piece, the two cap faces having the identical odd-size subset of seam edges. Conversely any two local factors agreeing on that subset glue to a global $\{1,3\}$-factor. Full faces not at the seam survive and the seam cap faces disappear. The restriction of a complement is the complement of the restriction. Repeatedly applying these rules along the tree works even if several seams share primal boundary edges, because each factor is already consistent on its entire piece and each gluing uses the prescribed local restriction.
+
+In particular, a perfect matching of the original dual is equivalent to compatible local factors, full only at marked faces, with each seam using either the same single edge or all three edges at both ends. We can always construct a global perfect matching with no all-three seams: choose a perfect matching of one prime and successively choose perfect matchings at adjacent primes containing the single incoming seam edge, using B\"abler. Their outgoing edges are chosen freely and then prescribed to the corresponding children. Under (P) all prime complement classes are zero for this matching. Thus zero is a realized class of $G$.
+
+\section{The path criterion and affine rank}
+Assume (P). Each spherical prime has zero complement class even for arbitrary $\{1,3\}$-factors, since $\Z=\B$ there. A projective prime has complement class
+\[
+                     [C_X]=|Y(X)|\pmod 2
+\]
+by the source parity lemma, \cite[Lemma 2.21]{ens}, valid for every $\{1,3\}$-factor of a 3-colorable projective triangulation. At each spherical Eulerian prime, Lemma 2.22 states that the numbers of red and blue full faces are equal.
+
+Take any global perfect matching. Select those edges of the seam tree for which all three seam edges belong to the matching. At each spherical Eulerian node, pair the incident selected edges with opposite face colors, using the preceding equal-count identity. At each terminal leave all incident selected stubs unpaired. These pairings partition the selected forest into paths. Namely, follow an edge and then its paired partner at each internal spherical Eulerian node; terminate at each terminal. There is no repeated vertex, since the tree has no nonbacktracking cycles, and both ends terminate at terminals. Every selected edge belongs to such a path. All these paths are admissible by construction.
+
+The projective coordinate of the complement class is the parity of the number of selected edges incident to that projective prime, equivalently the parity of the number of path endpoints there. Thus the global vector is the sum of the $v_P$ over this path decomposition. This proves the span upper bound. In particular, if no admissible path has a projective endpoint, every matching gives type zero and every spanning quadrangulation is bipartite.
+
+We prove the reverse inclusion by realizing one admissible path at a time. Let $P$ be such a path. At each endpoint prime choose a local factor whose only full face is the path seam face $f$. To do so, in the cubic dual let $g_1,g_2,g_3$ be the three neighbors of $f$. They are distinct. Bicriticality ensures a perfect matching after deleting $g_1,g_2$, which must match $f$ to $g_3$. Adding edges $fg_1,fg_2$ gives degree three only at $f$. This is the construction of \cite[Lemma 5.5]{ens}, applicable to any nonbipartite prime dual.
+
+At an internal node of $P$ we have a spherical Eulerian prime and two distinct designated faces of opposite colors. By Noguchi \cite[Lemma 22(ii)]{noguchi}, used in the proof of \cite[Proposition 5.6]{ens}, a spherical Eulerian triangulation without separating triangles admits a vertex 2-coloring with precisely those two opposite-color faces monochromatic. Its monochromatic edges give the required local $\{1,3\}$-factor, full exactly at the two path seam faces.
+
+All choices along $P$ agree on each path seam, because both sides select all three edges. Every seam incident to $P$ but not belonging to it selects exactly one edge on the path side. Each component of the tree after removing its path nodes attaches at exactly one such seam. Starting with its prescribed single edge, use B\"abler recursively to choose ordinary perfect matchings in these off-path prime pieces, prescribing only one incoming seam edge per piece and letting outgoing choices determine its children's incoming edges.
+
+Apply the factor-gluing rule throughout. The assembled factor has no full surviving faces, because all full faces in the local choices were path caps. Thus the result is a genuine global perfect matching. By projective parity, its class is exactly $v_P$. Every individual path vector is therefore attained; zero was attained in the preceding section. The affine hull of the classes is precisely the indicated linear span. Any admissible path with a projective endpoint gives a nonzero class (the endpoints are distinct), hence produces a non-bipartite spanning quadrangulation.
+
+It remains to calculate the rank of the path vectors. In the terminal graph $J$, an edge between two projective nodes $i,j$ supplies $e_i+e_j$, an edge between a projective and spherical terminal supplies $e_i$, and a spherical-to-spherical edge supplies zero. In a connected component containing only projective nodes, the edge vectors span the even-coordinate-sum subspace by taking paths from a fixed root. Its dimension is the number of nodes minus one, including the isolated case. In a connected component containing a spherical terminal, every projective node can be joined by a path in $J$ to a spherical terminal; summing the edge vectors along this path gives the unit vector at that projective node. Thus the entire projective coordinate space in that component is spanned. Distinct components have disjoint projective coordinates, giving the rank formula of Theorem~\ref{rank}.
+
+\section{Tight seams and recognition}
+A seam is a tight cut if every perfect matching of the original cubic dual uses exactly one of its three edges. Any perfect matching meets the cut in an odd number of edges: a capped side has even face count, and deleting its cap leaves an odd number of original dual vertices on that side. Thus a cut is not tight exactly when some matching uses all three edges.
+
+If an admissible path has a projective endpoint, the preceding construction gives a matching using all three edges of the seam adjacent to this endpoint. Conversely, if a seam incident to a projective prime is not tight, take a matching using all three there. In the selected forest path decomposition, the seam has an unpaired stub at that projective terminal. Hence there is an admissible path ending at it. This proves the tight-cut equivalence in Theorem~\ref{main}.
+
+For polynomial-time recognition, use the equivalence of separating triangles and nontrivial 3-edge cuts of the cubic dual, \cite[Lemma 2.3]{ens}. Enumerate triples of dual edges and test which form such cuts, split and cap by Lemma 2.6, and update the tree marks. If a piece of order $n'$ splits into pieces of orders $n_1,n_2$, then $n_1+n_2=n'+3$. The sum of (piece order minus three) remains $n-3$, where $n$ is the original order. Each piece has at least four vertices, so there are at most $n-3$ primes and at most $n-4$ splits. Each intermediate order is at most $n$. Re-enumerating triples after every split is already polynomial in the input size.
+
+Compute the Euler characteristic of each prime from its faces. Values $2,1$ identify the sphere and projective plane, respectively. A proper 3-coloring of a triangulation, if it exists, is determined by the colors on a single face; propagate the forced third color over adjacent faces and check consistency, as noted in \cite[Section 5.3]{ens}. This tests (P). For spherical primes check Eulerian degrees, and properly 2-color their dual vertices when Eulerian. Enumerate all pairs of terminals and test their unique tree path for the required internal nodes and opposite colors. There are quadratically many pairs and linearly many vertices per path. This establishes a deterministic polynomial recognition algorithm, without a perfect-matching oracle for the final path tests. Under (P) the rank formula is similarly computable.
+
+\paragraph{Scope and antecedents.} Endo, Noguchi and Sano \cite{ens} already classify projective-plane triangulations and establish non-bipartite existence for positive orientable genus and the nonorientable face-width-at-least-four regime (Theorem 1.4 and Corollaries 1.7--1.8). Their matching-lattice approach, splitting, gluing, and parity lemmas, with antecedents \cite{lovasz,kt,noguchi,nno}, are essential here. The new extension is the full all-surface existence criterion across arbitrary separating triangles and the exact rank formula when (P) holds. We do not claim a new solution to their already-settled projective-plane conjecture, a classification of q-odd triangulations, or a formula for the realized class set beyond its affine hull.
+
+\begin{thebibliography}{9}
+\bibitem{ens} T. Endo, K. Noguchi and Y. Sano, \emph{Spanning non-bipartite quadrangulations of triangulations of the projective plane}, arXiv:2612.44559v1 (2026).
+\bibitem{noguchi} K. Noguchi, \emph{Spanning bipartite quadrangulations of triangulations of the projective plane}, SIAM Journal on Discrete Mathematics \textbf{38} (2024), 1250--1268.
+\bibitem{kt} A. K\"undgen and C. Thomassen, \emph{Spanning quadrangulations of triangulated surfaces}, Abhandlungen aus dem Mathematischen Seminar der Universit\"at Hamburg \textbf{87} (2017), 357--368.
+\bibitem{nno} A. Nakamoto, K. Noguchi and K. Ozeki, \emph{Spanning bipartite quadrangulations of even triangulations}, Journal of Graph Theory \textbf{90} (2019), 267--287.
+\bibitem{lovasz} L. Lov\'asz, \emph{Matching structure and the matching lattice}, Journal of Combinatorial Theory, Series B \textbf{43} (1987), 187--222.
+\bibitem{babler} F. B\"abler, \emph{\"Uber die Zerlegung regul\"arer Streckenkomplexe ungerader Ordnung}, Commentarii Mathematici Helvetici \textbf{10} (1938), 275--287.
+\end{thebibliography}
+\end{document}

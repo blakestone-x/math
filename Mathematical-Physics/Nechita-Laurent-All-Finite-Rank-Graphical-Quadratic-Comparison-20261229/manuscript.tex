@@ -1,0 +1,197 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathcal E}
+\newcommand{\C}{\mathcal C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\RR}{\mathbb R}
+\title{Exact asymptotic contraction between finite-rank correlation bodies}
+\author{Blake Stone\\\small Independent research, with substantial OpenAI AI assistance}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the optimal contraction of unit-vector Gram matrices of rank at most \(q\) into the convex hull of those of rank at most \(r\) converges to \(r/q\) as the number of vectors tends to infinity, for each fixed pair \(q>r\ge1\). Explicit finite-size estimates bound the excess over \(r/q\) between positive multiples of \(g^{-2/(q-r)}\) and \(g^{-1/(q+1)}\). In particular, the rank-three elliptope contraction into the cut polytope considered by Nechita and Laurent converges to \(1/3\). Equivalently, the finite-rank one-sided quadratic Grothendieck comparison on complete loopless graphs converges to \(q/r\). The proof uses a capped random projection for the lower bound and replicated spherical nets for the upper bound. A related finite-direction matrix moment characterization is established.
+\end{abstract}
+\section{Setting and statement}
+Let \(\E_g^{(q)}\) be the set of \(g\times g\) Gram matrices of unit vectors of \(\RR^q\), and let \(\C_g^{(r)}=\operatorname{conv}\E_g^{(r)}\).
+The case \(r=1\) is the cut polytope in correlation coordinates, the convex hull of sign outer products. Define
+\[
+ \rho_g(q\to r)=\max\{\rho\in[0,1]:(1-\rho)I_g+
+       \rho \E_g^{(q)}\subseteq\C_g^{(r)}\}.
+\]
+Every set in the definition is compact, and \(I_g\) belongs to the cut polytope by averaging independent signs; thus the maximum is attained.
+For \(q\le r\), the radius is identically one.
+
+Nechita and Laurent \cite{NL}, Definition 3.5 and Remark 3.8, study precisely \(\rho_g^{(q)}=\rho_g(q\to1)\), including the rank-three case relevant to their cut-polytope approach to qubit incompatibility.
+Their Lemma 3.6 gives monotonicity and Proposition 3.7 with Lemma 5.2 gives the value \(2/3\) for ranks at least two and \(3\le g\le6\). As noted there, the unrestricted radius tends to zero at logarithmic order, by Alon et al.~\cite{AMMN}. The present fixed-rank limit is instead positive.
+Our result concerns contraction, not the exact incompatibility parameter itself.
+
+\begin{theorem}\label{thm:main}
+Fix integers \(q>r\ge1\). There are positive constants \(c_{q,r},C_{q,r}\) and an integer \(g_{q,r}\) such that, for all \(g\ge g_{q,r}\),
+\[
+ \frac rq+c_{q,r}g^{-2/(q-r)}
+ \ \le\ \rho_g(q\to r)\
+ \le\ \frac rq+C_{q,r}g^{-1/(q+1)}.
+\]
+Consequently \(\lim_{g\to\infty}\rho_g(q\to r)=r/q\).
+The strict inequality \(\rho_g(q\to r)>r/q\) holds for every finite \(g\).
+\end{theorem}
+In this statement ranks need not be attained, and repeated unit vectors are expressly permitted by the Gram-matrix definition.
+The constants need not be uniform in the ranks. No optimal rate is claimed.
+
+\section{Lower bound by a capped random projection}
+Fix arbitrary unit vectors \(u_1,\ldots,u_g\in\RR^q\).
+Let \(P_S:\RR^q\to\RR^r\) be the coordinate projection associated with a subset \(S\) of size \(r\) in a common orthonormal basis of \(\RR^q\) (order the selected coordinates increasingly). For a Haar-random basis, each fixed \(P_S\) is a uniformly random rank-\(r\) projection, modulo the chosen target coordinates.
+For any fixed unit vector \(u\), the squared length of its projection onto the complementary subspace has beta distribution with parameters \((q-r)/2,r/2\): it is the ratio of the squared norm of \(q-r\) independent standard normals to the total squared norm of \(q\) such normals.
+Consequently, for \(0<\delta<1/4\),
+\[
+ {\mathbb P}\{\|P_Su\|>1-\delta\}
+ \le A_{q,r}\delta^{(q-r)/2}.
+\]
+Indeed, the squared complementary length is then less than \(2\delta\); integrate the beta density on that interval, on which the second power factor is bounded.
+The union bound over \(g\binom qr\) pairs \((i,S)\) shows that
+\(\delta=d_{q,r}g^{-2/(q-r)}\), with \(d_{q,r}>0\) sufficiently small, admits a deterministic basis satisfying
+\[
+ \|P_Su_i\|\le1-\delta \quad\text{for every }i,S .
+\]
+Choose \(d_{q,r}\) also so that \(r/[q(1-\delta)^2]\le1\).
+Select \(S\) uniformly among all size-\(r\) subsets of this fixed basis. Then
+\[
+ \EE P_S^{\mathsf T}P_S=(r/q)I_q.
+\]
+Conditional on \(S\), choose independent random unit vectors \(w_i\in\RR^r\) with means \(P_Su_i/(1-\delta)\). A vector of norm at most one is the mean of a two-point distribution on antipodal unit vectors (choose any direction at zero). Thus such random vectors exist even when \(r=1\), where they are simply signs. For \(i\ne j\),
+\[
+ \EE(w_i\cdot w_j)
+ =\frac{r}{q(1-\delta)^2}(u_i\cdot u_j);
+ \qquad \EE\|w_i\|^2=1.
+\]
+The expected Gram matrix is in \(\C_g^{(r)}\), proving admissibility of \(r/[q(1-\delta)^2]\) for every input Gram. By \((1-\delta)^{-2}\ge1+2\delta\), this proves the lower estimate and the strict inequality for every finite \(g\). In particular, the simple scale \(r/q\) already works without the cap argument, by uniformly projecting and taking unscaled conditional means.
+
+\section{Upper bound by replicated directions}
+We use the following elementary spherical sampling observation. Constants in this section may depend on \(q\).
+\begin{lemma}\label{lem:net}
+For all sufficiently small \(\delta>0\) there is a multiset of \(N\le C_q\delta^{-(q-1)}\) unit vectors \(u_i\in\RR^q\) whose row matrix \(U\) satisfies \(U^{\mathsf T}U=(N/q)I_q\). For each unit \(v\) and \(4\delta\le h\le1\), at least a fraction \(b_q h^{q-1}\) of these rows have \(\|u_i-v\|\le h\), with \(b_q>0\).
+\end{lemma}
+\begin{proof}
+A spherical chord cap of radius \(a\le1\) has normalized surface measure between positive multiples of \(a^{q-1}\), by the polar-angle surface measure formula. Take a maximal \(\delta\)-separated finite set \(D\) on the sphere. Disjoint open \(\delta/2\)-caps bound its size above by \(C_q'\delta^{-(q-1)}\); maximality gives a covering by closed \(\delta\)-caps.
+For a cap of radius \(h\), every point in its concentric \(h/2\)-cap is covered by a \(\delta\)-cap with center inside the larger cap. Comparing measures proves at least a constant times \((h/\delta)^{q-1}\) such centers.
+Symmetrize \(D\) as a multiset under the finite group of signed coordinate permutations, retaining all copies. The cardinality bound changes only by a constant.
+Symmetry under sign changes and permutations gives the asserted matrix identity by vanishing off-diagonal entries, equal diagonal entries, and trace \(N\).
+The identity copy of \(D\) supplies the cap count; dividing by the multiset cardinality proves the uniform fraction.
+\end{proof}
+
+Fix such a multiset, and let \(k=\lfloor g/N\rfloor\), with \(g\ge N\). Make an input Gram at size \(g\) by taking \(k\) identical copies of each \(u_i\) plus arbitrary unit vectors to pad the size. If \(\rho\) works universally, the contracted Gram is a finite mixture of output Grams of unit \(r\)-vectors. Discard the padded coordinates and denote the remaining random vectors by \(w_{ij}\), \(1\le i\le N,\ 1\le j\le k\).
+The row matrix \(A\in\RR^{N\times r}\) of group averages \(A_i=k^{-1}\sum_jw_{ij}\) has rows of norm at most one. Directly summing expected pairwise inner products gives
+\begin{equation}\label{eq:moment}
+ \EE AA^{\mathsf T}=\rho UU^{\mathsf T}+eI_N,\qquad
+ e=(1-\rho)/k .
+\end{equation}
+The same-group diagonal equals \((1+(k-1)\rho)/k\), and for distinct groups the pairwise expected product is \(\rho u_i\cdot u_\ell\), even if the directions happen to coincide.
+
+Set \(P=(q/N)UU^{\mathsf T}\), the orthogonal projection onto the column space of \(U\), and \(B=(q/N)U^{\mathsf T}A\in\RR^{q\times r}\).
+Taking traces in~\eqref{eq:moment} gives
+\begin{equation}\label{eq:stats}
+ \EE\|B\|_F^2=q\rho+(q^2/N)e,\qquad
+ \EE\|A-UB\|_F^2=(N-q)e .
+\end{equation}
+Indeed \(UB=PA\), and \((q/N)U^{\mathsf T}\) has operator norm \(\sqrt{q/N}\), so \(\|B\|_F\le\sqrt q\) pointwise as \(\|A\|_F\le\sqrt N\). Here \(\|\cdot\|_F\) denotes Frobenius norm.
+
+Put \(R=\|B^{\mathsf T}\|_{\rm op}\le\sqrt q\) and \(s=(R-1)_+\).
+For \(s>0\), choose unit singular vectors \(v\in\RR^q,\ w\in\RR^r\) with \(Bw=Rv\). Set \(h=\sqrt{s/R}\le1\). For every row direction in the cap at \(v\) of radius \(h\),
+\[
+ w\cdot B^{\mathsf T}u_i=R\,u_i\cdot v
+ =R(1-\|u_i-v\|^2/2)\ \ge\ 1+s/2.
+\]
+Since the row norm of \(A\) is at most one, the corresponding row residual in \(A-UB\) has norm at least \(s/2\).
+If \(s\ge16\sqrt q\,\delta^2\), then \(h\ge4\delta\) and Lemma~\ref{lem:net} implies
+\[
+ N^{-1}\|A-UB\|_F^2
+ \ge (b_q/4)s^2(s/R)^{(q-1)/2}
+ \ge b_q' s^{(q+3)/2}.
+\]
+If \(0\le s<16\sqrt q\,\delta^2\), then
+\(s^{(q+3)/2}\le C_q'\delta^{q+3}\).
+Combining the alternatives and using~\eqref{eq:stats}, \(e\le1/k\), and Jensen's inequality, we obtain
+\[
+ \EE s\le C_q''\left(\delta^2+k^{-2/(q+3)}\right).
+\]
+As \(B\) has rank at most \(r\), 
+\[
+ \|B\|_F^2\le rR^2
+ \le r[1+(\sqrt q+1)s].
+\]
+Together with~\eqref{eq:stats}, this yields
+\[
+ q\rho\le r+C_{q,r}'\left(\delta^2+k^{-2/(q+3)}\right).
+\]
+For large \(g\), choose \(\delta=g^{-1/(2(q+1))}\). Lemma~\ref{lem:net} gives \(N\le C_qg^{(q-1)/(2(q+1))}\le g/2\) and consequently \(k\ge g/(2N)\ge c_qg^{(q+3)/(2(q+1))}\). Both terms in the last inequality have order at most \(g^{-1/(q+1)}\). This proves the upper estimate and completes Theorem~\ref{thm:main}.
+
+\section{Quadratic optimization and finite graphs}
+For a finite loopless graph \(G=(V,E)\) with a nonempty edge set and real edge weights \(a\), let
+\[
+ H_q(a)=\max_{u_i\in S^{q-1}}\sum_{\{i,j\}\in E}a_{ij}u_i\cdot u_j,\qquad
+ K(q\to r,G)=\sup_{a\ne0}\frac{H_q(a)}{H_r(a)} .
+\]
+This is the one-sided finite-rank comparison of Bri\"et~\cite{Briet}, Definition 2.3.5, and Khot and Naor's survey~\cite{Naor}, equation (57), with the same ratio under equivalent symmetric edge-sum normalization. Its denominator is positive: for independent uniform signs the nontrivial weighted sign polynomial has mean zero and strictly positive variance, by orthogonality of its distinct degree-two monomials. Its maximum is positive, and rank one is allowed in rank \(r\).
+
+On the complete graph, deletion of the diagonal turns the contraction condition into inclusion of scaled off-diagonal images. By support-function separation (taking the convex hull of the input image makes no difference to its support function), the maximal scaling is the reciprocal of the supremal ratio above. In particular for \(g\ge2\) and \(q\ge r\),
+\[
+ K(q\to r,K_g)=1/\rho_g(q\to r).
+\]
+When \(q\le r\), \(K=1\), since \(H_q\le H_r\) and weights supported on a single edge give equality. For \(q>r\), the comparison on complete graphs is nondecreasing in \(g\) by padding the weights with zero, and strictly below \(q/r\) for every finite \(g\). Every loopless graph on \(g\) vertices is a restriction of the complete-graph edge set, so its constant is at most the corresponding complete-graph constant. Hence:
+\begin{corollary}
+For every pair of finite ranks \(q>r\ge1\),
+\[
+ \sup_{G\text{ finite loopless},\,E(G)\ne\varnothing} K(q\to r,G)
+ =\lim_{g\to\infty}K(q\to r,K_g)=q/r.
+\]
+The supremum is not attained by any finite graph.
+\end{corollary}
+This concerns the one-sided quadratic comparison on loopless graphs, not the classical bilinear or positive-semidefinite (looped) Grothendieck inequalities.
+
+\section{Exact moment characterization for a fixed replicated list}
+Fix an arbitrary finite list of unit \(q\)-vectors spanning \(\RR^q\), with row matrix \(U\) of size \(N\times q\). Let \(\rho_{U,k}(r)\) be the maximal contraction for just the Gram of \(k\) copies of each row into the corresponding rank-\(r\) convex correlation body. Set
+\[
+ {\cal K}_r(U)=\{B\in\RR^{q\times r}:
+       \|B^{\mathsf T}u_i\|\le1\text{ for all }i\}.
+\]
+This is compact, because it is closed and \(U\) has a left inverse, so that a bound on the row norms of \(UB\) bounds \(B\).
+\begin{theorem}
+For the fixed list above,
+\[
+ \lim_{k\to\infty}\rho_{U,k}(r)
+ =\max\{\rho\in[0,1]:\rho I_q
+       \in\operatorname{conv}\{BB^{\mathsf T}:B\in{\cal K}_r(U)\}\}.
+\]
+For \(r=1\) the matrix domain is the symmetric polar polytope
+\(\{z:|u_i\cdot z|\le1\}\).
+\end{theorem}
+\begin{proof}
+The right-hand maximum exists by compactness of the finite-dimensional convex hull and feasibility of zero.
+For any feasible covariance, choose a finite random \(B\) in this domain with \(\EE BB^{\mathsf T}=\rho I_q\).
+Take conditionally independent unit output vectors, including independent replicas within each group, with means \(B^{\mathsf T}u_i\). Their expected Gram has exactly the required off-diagonal contractions and diagonal one. Hence the right-hand side is a lower bound for every \(k\).
+
+Conversely \(\rho_{U,k}(r)\) is nonincreasing by restricting to fewer replicas. Use optimizing output mixtures and their group means \(A^{(k)}\). The rows lie in the closed unit ball of \(\RR^r\), so a subsequence converges weakly in distribution to \(A^\infty\) in their compact product. Equation~\eqref{eq:moment} is valid for this general \(U\), and all second moments converge by bounded continuous testing:
+\(\EE A^\infty(A^\infty)^{\mathsf T}=\rho_\infty UU^{\mathsf T}\).
+Writing \(P_U\) for the orthogonal column-space projection, the expected squared Frobenius norm of \((I-P_U)A^\infty\) is zero. Therefore \(A^\infty=UB\) almost surely with \(B=(U^{\mathsf T}U)^{-1}U^{\mathsf T}A^\infty\) in \({\cal K}_r(U)\). Multiplication by that left inverse and its transpose gives \(\EE BB^{\mathsf T}=\rho_\infty I_q\). The expectation belongs to the compact convex hull, proving the reverse inequality.
+\end{proof}
+\section{Scope and antecedents}
+Random orientations and repeated spherical directions in bounded Gram representations are important antecedents in Kashin and Szarek~\cite{KS}. The logarithmic unrestricted graph phenomenon is classical~\cite{AMMN,KO}, and the finite-rank comparison parameter itself is standard~\cite{Briet,Naor,BDOV}. In particular, Bri\"et's Theorem 5.5.2 treats finite-rank estimates using inverse correlation functions, and earlier graphical Grothendieck constants are discussed by Laurent and Varvitsiotis~\cite{LV}. We make no claim of introducing these comparison parameters or methods. Our source-specific contribution is the exact fixed finite-rank limiting radius and the displayed quantitative bounds, with explicit replication and spherical-cap estimates. The prior-art search is provisional, and the manuscript makes no external peer-review or priority certification claim.
+
+\begin{thebibliography}{99}\footnotesize
+\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\bibitem{NL} I. Nechita and M. Laurent, Most incompatible dichotomic qubit measurements: four and six settings via the cut polytope and the elliptope, arXiv:2612.36545v1 (2026).
+\bibitem{KS} B. Kashin and S. Szarek, On the Gram matrices of systems of uniformly bounded functions, Proc. Steklov Inst. Math. 243 (2003), 227--233.
+\bibitem{AMMN} N. Alon, K. Makarychev, Y. Makarychev and A. Naor, Quadratic forms on graphs, Invent. Math. 163 (2006), 499--522.
+\bibitem{KO} S. Khot and R. O'Donnell, SDP gaps and UGC-hardness for Max-Cut-Gain, Theory Comput. 5 (2009), 83--117.
+\bibitem{Briet} J. Bri\"et, \emph{Grothendieck inequalities, nonlocal games and optimization}, doctoral thesis, University of Amsterdam (2011), Definition 2.3.5, Chapter 5, especially Theorem 5.5.2. \url{https://ir.cwi.nl/pub/18996/18996D.pdf}
+\bibitem{Naor} S. Khot and A. Naor, Grothendieck-type inequalities in combinatorial optimization, Comm. Pure Appl. Math. 65 (2012), 992--1035, Section 6.
+\bibitem{BDOV} J. Bri\"et, F. M. de Oliveira Filho and F. Vallentin, Grothendieck inequalities for semidefinite programs with rank constraint, Theory Comput. 10 (2014), 77--105.
+\bibitem{LV} M. Laurent and A. Varvitsiotis, Computing the Grothendieck constant of some graph classes, Oper. Res. Lett. 39 (2011), 452--456.
+\end{thebibliography}
+\end{document}

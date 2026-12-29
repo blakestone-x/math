@@ -1,0 +1,5 @@
+# Exact comparison of all finite graphical quadratic ranks
+
+For fixed finite q>r≥1, the contraction of rank≤q vector correlations into the convex hull of rank≤r correlations on g vertices tends to r/q; equivalently the graphical off-diagonal comparison tends to q/r. Supremum over finite loopless graphs equals q/r. Explicit nonmatching power rates, strict finite contraction improvement and exact replicated fixed-direction latent matrix moment characterization. This answers the source rank-three contraction asymptotic in a larger setting. Briët's earlier rank comparison definition, Khot–Naor survey Eq57, Kashin–Szarek replica/net method and earlier estimates are mandatory prior credit. No actual quantum compatibility-radius theorem, generic Grothendieck novelty, PSD looped or bilinear assertion.
+
+[Proof](manuscript.pdf) · [LaTeX](manuscript.tex). Base and general rank theorem each independently hard audited twice; recent and historical exact priority gate found no exact limit. No external acceptance or whole theorem formalization claimed.
