@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\G}{\mathcal G}
+\title{Obstructions determine the complexity of cooperative coloring\\
+\large A fixed-parameter-family dichotomy and connected and cycle-factor reductions}
+\author{Blake Stone\\\small Independent research, with substantial OpenAI AI assistance}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each fixed number of colors and maximum degree, we show that recognition of cooperative colorability on a broad class of graph tuples is either universally affirmative or NP-complete. One finite obstruction suffices for hardness: deleting a suitable edge yields a forced-color terminal, which turns a bounded-degree Boolean consistency construction into an unrestricted reduction. This applies to forests, chordal, bipartite, planar and outerplanar graphs, among others. Satisfiability-preserving padding gives the same dichotomy for spanning trees and connected outerplanar graphs of maximum degree at least three. In particular, the known obstructions at degrees three and four give exact recognition complexity boundaries. We also establish NP-completeness for triples of simple cycle factors with unrestricted component lengths, in contrast to the known universal colorability of three single cycles.
+\end{abstract}
+
+\section{Introduction and statement}
+Let $G_1,\ldots,G_k$ be simple graphs on the same finite vertex set $V$. A cooperative coloring is a choice of independent sets $I_i$ in $G_i$ with $\bigcup_i I_i=V$. Equivalently there is a map $\phi:V\to[k]$ such that
+\[
+ uv\in E(G_i)\quad\Longrightarrow\quad
+ \text{not }(\phi(u)=\phi(v)=i).
+\]
+One can think of the union as a colored multigraph (copies of one edge in different colors are kept). This adapted-color interpretation is established in the literature; the new mechanism here is to turn any single legal obstruction into a bounded-degree list gadget.
+
+The recent work of Bai, Li and Zhang \cite{BLZ} gives exact universal cooperative numbers for subcubic and degree-four trees and outerplanar graphs. Bai, Gao, Li and Zhang \cite{BGLZ} prove that every three single cycles admit a cooperative coloring, while suitable triples of $4$-cycle factors do not. These are extremal existence results, not recognition complexity statements. The following results use those obstructions without imposing any new claims about their existence.
+
+A graph class $\G$ is admissible here if membership is polynomial-time recognizable, it is invariant under relabeling, it contains every finite path, it is closed under disjoint union and addition of a bridge between distinct components, and every graph in $\G$ with at least one edge has \emph{some} edge whose deletion leaves it in $\G$. Examples are all simple graphs, forests, bipartite, planar, outerplanar and chordal graphs.
+
+\begin{theorem}[Fixed-parameter-family dichotomy]\label{t:main}
+Fix $k\ge3$, $\Delta\ge2$, and an admissible graph class $\G$. For $k$-tuples of graphs in $\G$ on a common vertex set, all of maximum degree at most $\Delta$, precisely one of the following structural alternatives holds:
+\begin{enumerate}
+\item Every legal tuple admits a cooperative coloring.
+\item A legal noncolorable tuple exists, and recognition of cooperative colorability on legal tuples is NP-complete.
+\end{enumerate}
+In the first alternative, recognition on promised inputs is trivial. The statement is for each fixed $k,\Delta,\G$, not for a uniform procedure that decides which alternative holds from parameters supplied as input.
+\end{theorem}
+
+For $k=1$ recognition is an edge test and for $k=2$ it reduces to 2-SAT. For $\Delta\le1$ and $k\ge3$, universal colorability follows from the standard $2\Delta$ cooperative-coloring bound \cite{ABCHJ}. Thus the theorem identifies the complexity threshold with the universal existence threshold, without evaluating that latter threshold for every degree.
+
+\begin{theorem}[Connected variants]\label{t:connected}
+For each fixed $k\ge3$, $\Delta\ge3$, the same alternatives hold for tuples of spanning trees, with universal threshold that of forests, and for tuples of connected outerplanar graphs, with universal threshold that of arbitrary outerplanar graphs.
+\end{theorem}
+In particular the recognition problem for three subcubic spanning trees is NP-complete, whereas four are always colorable. Recognition for four spanning trees of maximum degree four is NP-complete, while five or more are universally colorable. Analogous conclusions hold for the connected outerplanar classes, using \cite[Theorem 1.1 and Proposition 1.2]{BLZ}. These numerical \emph{existence} bounds are prior results; the complexity consequences follow here. Trees of maximum degree at most two admit a cooperative coloring with at least three colors by the leaf criterion in \cite[Theorem 2.1]{BLZ}.
+
+\begin{theorem}[Cycle factors]\label{t:cycle}
+Recognition of cooperative colorability for three simple $2$-regular graphs on a common vertex set is NP-complete, when their cycle components can have arbitrary lengths.
+\end{theorem}
+This result does not assert hardness for a fixed common cycle length, nor for three single cycles.
+
+\section{A terminal forced by an obstruction}
+
+\begin{lemma}[Forced color and spare edge]\label{l:force}
+Under the hypotheses of Theorem~\ref{t:main}, suppose a legal bad tuple exists. For every $j\in[k]$ there is a fixed finite legal, colorable tuple $H_j$ with a distinguished vertex $t_j$ that has color $j$ in every cooperative coloring and has degree at most $\Delta-1$ in its color-$j$ graph.
+\end{lemma}
+
+\begin{proof}
+Fix the vertex set of a bad tuple and minimize total colored-edge count among bad legal tuples on this set. Call a minimizer $F$. At least one graph has an edge. The admissible deletion property provides a colored edge $uv$ of some color $c$ which can be deleted while remaining in $\G$. Let $H$ result from deleting this copy. The maximum degree has not increased; minimality implies that $H$ is colorable. Any coloring of $H$ not having both $u,v$ colored $c$ would also color $F$. Thus both are forced to $c$. The color-$c$ degree of $u$ dropped by one, leaving a spare edge. Permuting the color indices proves the claim.
+
+For all the listed edge-deletion-closed classes any edge is permitted. For chordal graphs choose an edge incident with a simplicial vertex in a nontrivial component. Its remaining neighbors still form a clique and the graph with this vertex removed has not changed, so deleting the edge preserves chordality.
+\end{proof}
+
+Given a vertex $v$ of a base tuple and a nonempty allowed list $L(v)\subseteq[k]$, assume initially that $v$ has no incident edge of any color outside $L(v)$. For each forbidden color $j$, attach a fresh copy of $H_j$ via the single edge $vt_j$ of color $j$. The forced color of $t_j$ excludes precisely $j$ at $v$. Conversely any allowed color at $v$ is compatible with a fixed coloring of the new gadget. Distinct gadgets are independent, use fresh vertices and have no connections in other colors. The terminal degree stays at most $\Delta$; the new degree at $v$ in each forbidden color is one. Each added edge is a bridge between formerly disjoint components in that color. Thus the class, the maximum-degree requirement and satisfiability are preserved. For fixed parameters the finite gadget can be hard-coded. No effective bound on the size of the smallest bad tuple as a function of the parameters is needed.
+
+\section{A reduction whose base color graphs are paths}
+
+We reduce from 3-partite 3-SAT, with variables in three groups and each clause containing one literal from each group. Its NP-completeness follows from ordinary 3-SAT: make three copies $x_1,x_2,x_3$ of each variable, assign the literal at each clause position to its corresponding group, and enforce $x_1=x_2$, $x_2=x_3$ using two 2-clauses per equality. Replace each such 2-clause $(a\vee b)$ by $(a\vee b\vee z)$ and $(a\vee b\vee\neg z)$ using a fresh variable in the remaining group. This is an equivalent linear-size transformation.
+
+Only colors $1,2,3$ appear among base edges. Write $j^+$ for the cyclic successor of $j$ in these three colors. For every occurrence of a variable in group $j$ create a vertex with list $\{j,j^+\}$. Interpret these colors as the variable's two truth states, mapping the state making the literal \emph{false} to $j$ and the state making it \emph{true} to $j^+$. A positive occurrence and a negative occurrence therefore have opposite truth-to-color orientations.
+
+\paragraph{Consistency wire.}
+For each variable with two or more occurrences, order them cyclically and insert a dummy vertex of opposite orientation between each consecutive pair with equal orientation, including the closing pair. All consecutive pairs now have opposite orientations; the resulting cycle has even length, and each dummy has the same two-element list as the occurrences of that variable. On a directed step $u\to v$, place an undirected edge having the color that represents variable-true at $u$ and variable-false at $v$. These two colors agree because the orientations are opposite. The edge forbids precisely $\mathrm{state}(u)=1,\mathrm{state}(v)=0$. Consequently all states around the cyclic wire must be equal. Either common state satisfies all edges. For a two-node cycle the two directed steps have different colors, hence no parallel edges in an individual color graph. A variable with one occurrence needs no wire. Each wire vertex has one incoming and one outgoing edge in different colors, so the wire edges form a matching in each color.
+
+\paragraph{Clause vertices.}
+For each clause create a vertex $w$ with list $\{1,2,3\}$. For its group-$j$ occurrence $v$, add $wv$ in color $j$. The choice $\phi(w)=j$ is possible exactly when the corresponding literal is true. Thus a clause can be colored precisely when at least one of its literals is true. Taken together with the consistency wires, list-respecting adapted colorings exist exactly when the original formula is satisfiable. Conversely a satisfying assignment determines all occurrence and dummy colors; at each clause choose any true literal.
+
+\paragraph{Degrees, classes, and removal of lists.}
+For each color, the wire matching has clause leaves attached to it (at most one per vertex in that color); therefore each base component is a path of length at most three or an isolated vertex. Every color graph is simple and has degree at most two. No base edge uses a color forbidden at either endpoint. Indeed, wire edges use both endpoints' permitted palettes, clause edges use the group color at both endpoints, and colors greater than three are not used. Apply Lemma~\ref{l:force} to impose the lists. This preserves the maximum degree $\Delta\ge2$ and membership in $\G$ as just shown; the resulting tuple has a cooperative coloring if and only if the formula is satisfiable. For fixed parameters its size is linear in the formula size. A certificate of colorability is the vertex-color map, checked against each edge. This proves Theorem~\ref{t:main}.
+
+For completeness, $k=2$ permits a Boolean variable per vertex and a 2-clause for each edge forbidding the two endpoints simultaneously choosing its color. The trivial $k=1$ test and the standard matching bound for degree at most one finish the small-parameter cases.
+
+\section{Connected padding}
+
+The next transformation preserves both positive and negative instances; this is stronger than simply extending a given obstruction from forests to trees. The latter extension is already used in Aharoni et al.~\cite{ABCHJ}.
+
+\begin{lemma}\label{l:padding}
+For fixed $k\ge3,\Delta\ge3$, every forest tuple of degree at most $\Delta$ extends in polynomial time to a tuple of spanning trees of degree at most $\Delta$, with precisely the same colorability status. The analogous assertion holds from outerplanar tuples to connected outerplanar tuples.
+\end{lemma}
+
+\begin{proof}
+Let $h_i$ be the number of components (including isolated vertices) of color $i$. Add $kM$ common auxiliary vertices for $M\ge1+\max_i h_i$, and preassign exactly $M$ of them to each of the $k$ colors. These labels are merely colors for an extension, not constraints in the new input.
+
+For each graph $G_i$ separately call the auxiliary vertices with labels other than $i$ safe, and the remaining $M$ unsafe. Form a path on the $(k-1)M$ safe vertices. Attach each old component by one edge to a distinct safe path vertex, choosing a leaf or singleton of that component. Attach each unsafe auxiliary vertex as a leaf at another distinct safe path vertex. There are enough attachment ports since $(k-1)M\ge2M\ge h_i+M$. Path vertices have degree at most three, unsafe vertices degree one, and old attachment vertices degree at most two. The result spans the new common vertex set and is a tree. Each added color-$i$ edge has a safe endpoint: all possible old colorings extend by the same fixed auxiliary labels. Conversely a coloring of the enlarged tuple restricts to an old coloring.
+
+For outerplanar graphs choose an old attachment vertex of degree at most two in each component (outerplanar graphs are $2$-degenerate). Its degree becomes at most three. All connections are bridges joining previously disjoint components, so outerplanarity remains, and the same simultaneous extension works.
+\end{proof}
+
+A bad forest tuple implies a bad spanning-tree tuple and the reverse implication holds by class inclusion. For outerplanar graphs the same argument applies. Combining Lemma~\ref{l:padding} with Theorem~\ref{t:main} gives Theorem~\ref{t:connected}. The exact complexity boundaries at maximum degrees three and four then follow from the existence and universal colorability theorems of \cite{BLZ}. The reduction introduces no new per-color degree above three.
+
+\section{Padding degree two to cycle factors}
+
+\begin{lemma}\label{l:cycle}
+For fixed $k\ge3$, every tuple of simple maximum-degree-two graphs extends in polynomial time to a tuple of simple $2$-regular graphs, preserving colorability in both directions.
+\end{lemma}
+\begin{proof}
+Every component of such a graph is a path (possibly an isolated vertex) or a cycle. Let $h_i$ count old path components in graph $i$. Add $kM$ common auxiliary vertices with exactly $M$ assigned each label, where $M\ge 2\max_i h_i+3$. For each color $i$ separately:
+\begin{enumerate}
+\item Reserve $M$ safe auxiliary vertices and all $M$ unsafe ones for an alternating cycle of length $2M\ge4$.
+\item Leave existing old cycles untouched. Close each old path with at least two vertices by joining its two endpoints to a single unused safe auxiliary vertex. Close an old singleton by two unused safe vertices forming a triangle with it.
+\item These operations use at most $2h_i$ additional safe vertices, available because $(k-2)M\ge M>2h_i$. Insert all remaining safe auxiliary vertices successively in edges of the new alternating cycle (subdivision of new edges only).
+\end{enumerate}
+The result is simple and $2$-regular on the enlarged common vertex set. All old edges remain present and each new edge has a safe auxiliary endpoint. Thus the fixed assigned auxiliary colors simultaneously extend any old coloring, and every new coloring restricts to an old one.
+\end{proof}
+
+Bai et al.~\cite[Theorem 1.4]{BGLZ} exhibit a noncolorable triple of $4$-cycle factors. This is a bad tuple for $k=3,\Delta=2$. Theorem~\ref{t:main} therefore gives NP-hardness on maximum-degree-two tuples, and Lemma~\ref{l:cycle} transfers it to simple $2$-regular graphs. NP membership proves Theorem~\ref{t:cycle}. The result for arbitrary cycle lengths is consistent with \cite[Theorem 1.3]{BGLZ}, which gives universal colorability for triples of single cycles. Four or more colors suffice for all degree-two tuples by the standard $2\Delta$ upper bound. We do not control the lengths or number of cycle components after padding.
+
+\section{Scope}
+The computational dichotomy is tied to actual finite obstructions. It does not determine universal cooperative thresholds for arbitrary degrees; in particular, one cannot infer hardness merely from $k<\Delta+1$. The existence of a bad tuple is essential and is taken as a hypothesis or obtained from a cited prior theorem. Nor do we claim a uniformly effective construction of such a tuple for all parameter choices. Ordinary unrestricted adapted-coloring hardness predates these arguments (see, e.g., Hell and Zhu \cite{HZ} for the related adaptable coloring setting, whose quantifier over edge labels differs). The contribution is the fixed-degree, fixed-class conversion of any obstruction to NP-completeness, together with satisfaction-preserving connected and cycle-factor transformations. 
+
+\begin{thebibliography}{9}
+\bibitem{BLZ} Bai, Li and Zhang, \emph{Cooperative colorings of outerplanar graphs}, arXiv:2612.42088v1, 25 December 2026. \url{https://arxiv.org/abs/2612.42088}.
+\bibitem{BGLZ} Bai, Gao, Li and Zhang, \emph{Cooperative colorings of cycles and uniform cycle factors}, arXiv:2611.34299v1, 25 November 2026. \url{https://arxiv.org/abs/2611.34299}.
+\bibitem{ABCHJ} R. Aharoni, E. Berger, M. Chudnovsky, F. Havet and Z. Jiang, \emph{Cooperative colorings of trees and of bipartite graphs}, Electronic Journal of Combinatorics \textbf{27} (2020), P1.41.
+\bibitem{HZ} P. Hell and X. Zhu, \emph{On the adaptable chromatic number of graphs}, European Journal of Combinatorics \textbf{29} (2008), 912--921.
+\end{thebibliography}
+\end{document}
+
