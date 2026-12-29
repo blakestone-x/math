@@ -1,0 +1,404 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Sig}{\Sigma}
+\title{Order-optimal insertion covering sequences\\with deterministic polynomial-time addressing}
+\author{Blake Stone}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give deterministic order-optimal insertion covering sequences over
+every alphabet of size $q\ge2$ and every fixed radius $R\ge1$,
+answering the algorithmic question of Pham, Ta and Vu. Their length
+is $O_R(q^n/n^R)$, and both finding a covering window and reading an
+arbitrary window take polynomial time in $n$ and $q$, without
+materializing the sequence. The new ingredient is a partial ordinary
+insertion cover consisting of the inverse image of one binary
+Varshamov--Tenengolts syndrome class. Its exact size and coverage
+are computable by weighted dynamic programming, including under
+arbitrary fixed prefixes. This derandomizes the patched-cover
+recursion of Lenz, Rashtchian, Siegel and Yaakobi; an asymmetric
+split absorbs its constant uncovered fraction. The existing
+prenecklace transfer then gives the cyclic sequence and its addresses.
+\end{abstract}
+
+\section{Problem and result}
+Fix an alphabet $\Sig=\{0,\ldots,q-1\}$.
+An insertion covering sequence of order $n$ and radius $R$ is a cyclic
+word in which every word of length $n+R$ contains a length-$n$ window
+as a subsequence. Pham, Ta and Vu~\cite{pham} established order
+$\Theta_{q,R}(q^n/n^R)$ for the least length, by a nonconstructive
+ordinary insertion cover and a prefix-set transfer. They supplied
+polynomial-time addressing constructions for the deletion direction,
+but left the insertion direction as an algorithmic question
+in their Section 6.
+
+Ordinary insertion covering codes of order $q^n/n$ for radius one
+were obtained by Lenz, Rashtchian, Siegel and Yaakobi~\cite[Theorem 6]{lenz}.
+The patched-cover operation in their Lemma 7, based on earlier
+asymmetric covering work, is an important prior ingredient of
+our construction. Their small partial code is obtained by
+random center sampling. We replace that step with one suitably
+chosen binary syndrome class and provide exact rank and address
+algorithms. We then use the transfer and prefix algorithms of
+\cite{pham}, rather than claiming these mechanisms as new.
+Other ordinary-cover bounds include \cite{pvz,xsg}.
+\begin{theorem}\label{thm:main}
+For every $q\ge2$, every fixed positive integer $R$, and every
+$n\ge1$, there is a deterministically specified insertion covering
+sequence of order $n$ and radius $R$ with length
+$O_R(q^n/n^R)$. Given a target of length $n+R$, a covering window
+address can be found in time polynomial in $n$ and $q$.
+Given any valid address, the corresponding cyclic length-$n$ window
+can likewise be read in polynomial time. The algorithm includes
+preprocessing and exact integer arithmetic, and does not construct
+the entire cyclic word.
+\end{theorem}
+
+\section{One partial insertion-covering syndrome class}
+Split $\Sig$ into two contiguous groups, mapped to $0$ and $1$
+by $b:\Sig\to\{0,1\}$, with sizes $\lfloor q/2\rfloor$ and
+$\lceil q/2\rceil$ respectively. Apply the map coordinatewise to words.
+For a uniformly random word over $\Sig$, the resulting bits are
+independent Bernoulli variables with parameter
+$\alpha=\lceil q/2\rceil/q\in[1/2,2/3]$.
+Hence adjacent independent bits differ with probability
+$2\alpha(1-\alpha)\ge4/9$.
+
+For center length $s\ge0$ write $\ell=s+1$.
+For a binary word $x$ of length $s$, use the usual VT syndrome
+\[
+\sigma(x)=\sum_{i=1}^{s}i x_i\pmod\ell.
+\]
+\begin{lemma}\label{lem:vt}
+For a binary target $y$ of length $\ell$, its distinct single-deletion
+subsequences have distinct syndromes modulo $\ell$. Each can be
+uniquely represented by deleting the first bit of a run of $y$.
+\end{lemma}
+\begin{proof}
+Deleting position $j$ subtracts
+\[
+t_j=j y_j+\sum_{i>j}y_i
+\]
+from $\sum_{i=1}^{\ell}i y_i$. If $w$ is the total number of ones,
+then $t_j$ is the number of suffix ones when $y_j=0$, and is
+$w$ plus the number of preceding zeros when $y_j=1$.
+For positions with equal bits in different runs, the corresponding
+values are different because an opposite bit occurs between them.
+
+For different bits the possible ranges $[0,w]$ and $[w,\ell]$
+meet only at $w$. Equality $w$ for a deleted zero requires all
+ones to follow it, whereas equality $w$ for a deleted one requires
+all zeros to follow it. These cannot both happen in one word.
+Similarly the endpoint values $0$ and $\ell$ cannot coexist:
+one requires a zero after all ones and the other a one after all
+zeros. Thus distinct runs give distinct values modulo $\ell$.
+Deletions within a run agree, and equality of deletion outputs at
+$j<k$ forces $y_j=\cdots=y_k$ by comparing the shifted coordinates.
+This proves both statements, including the trivial case $\ell=1$.
+\end{proof}
+
+For $a\in\mathbb Z/\ell\mathbb Z$ set
+\begin{align*}
+S_s(a)&=\{x\in\Sig^s:\sigma(b(x))=a\},\\
+F_\ell(a)&=\{y\in\Sig^\ell:
+\text{no single deletion of }b(y)\text{ has syndrome }a\}.
+\end{align*}
+Membership in $F_\ell(a)$ is precisely failure of insertion
+coverage by $S_s(a)$, because a binary deletion position can be
+used as the corresponding original-letter deletion position.
+\begin{lemma}\label{lem:partial}
+For some $a$, simultaneously
+\[
+|S_s(a)|\le\frac{16q^s}{s+1},
+\qquad
+|F_\ell(a)|\le\frac23q^\ell .
+\]
+\end{lemma}
+\begin{proof}
+Over uniform $a$, the average size of $S_s(a)$ is $q^s/\ell$
+since the classes partition the center words.
+If a target's projected binary word has $r$ runs, Lemma~\ref{lem:vt}
+gives its uncovered fraction over syndromes as $1-r/\ell$.
+The expected number of runs of a random projected target is
+\[
+1+(\ell-1)2\alpha(1-\alpha)\ge\frac{4\ell}{9}+\frac59.
+\]
+Hence the average uncovered count is at most $(5/9)q^\ell$.
+By Markov's inequality the proportions of syndromes violating
+the respective bounds in the statement are at most $1/16$ and
+$(5/9)/(2/3)=5/6$. Their sum $43/48$ is less than one,
+so at least one syndrome satisfies both bounds.
+\end{proof}
+
+\section{Exact prefix counts, ranking, and syndrome selection}
+All counts below are exact integers. For a fixed prefix of
+original letters, give each unconstrained bit $0$ weight
+$\lfloor q/2\rfloor$ and bit $1$ weight $\lceil q/2\rceil$.
+A prefix letter forces its projected bit with weight one.
+The product weights count the original words represented by a
+binary projection exactly.
+
+For $S_s(a)$-prefix counts, a weighted dynamic program scans the
+$s$ positions and stores the accumulated syndrome modulo $\ell$.
+At position $i$ it adds $i b_i$ for the chosen bit $b_i$, taking
+each transition with the weight just described. Starting from
+residue zero, its final residue counts give the number of
+completions in all classes simultaneously.
+
+For $F_\ell(a)$-prefix counts, fix a candidate deletion position
+$j\in\{1,\ldots,\ell\}$. Scan binary positions $i=1,\ldots,\ell$
+with state consisting of the previous bit (or an initial
+sentinel) and a residue modulo $\ell$. At $i=j>1$ require
+$b_i\ne b_{i-1}$, so the deletion is the first bit of its run.
+The checksum increment at each position is
+\[
+\begin{cases}
+i b_i,&i<j,\\
+0,&i=j,\\
+(i-1)b_i,&i>j.
+\end{cases}
+\]
+Initialize the checksum to zero and weight the transitions
+as before. The final residue counts record the words whose
+canonical deletion at $j$ has each syndrome. Sum over all $j$.
+By Lemma~\ref{lem:vt}, for a given binary target and syndrome at
+most one canonical deletion qualifies. Thus the sum counts
+every original target covered by the respective syndrome class
+exactly once, even if different original letters have the same
+projected bit. Subtract these counts from $q^{\ell-|u|}$,
+where $u$ is the fixed original prefix, to obtain
+$F_\ell(a)$-prefix counts.
+
+There are $O(\ell)$ states per layer and $\ell$ layers for each
+$j$, giving $O(\ell^3)$ arithmetic operations for all syndromes
+at once. For empty prefixes, the two programs compute the sizes
+needed in Lemma~\ref{lem:partial}. We choose the least syndrome
+satisfying its two inequalities by exact integer comparisons.
+Write the resulting sets as $S_s$ and $F_\ell$.
+All counts and intermediate totals have $O(\ell\log q+\log\ell)$
+bits. This is a deterministic polynomial-time procedure,
+including syndrome selection.
+
+Given prefix counts, lexicographic ranking and unranking of
+both sets follow by scanning one position at a time, using the
+counts of completions for each possible next letter.
+There are at most $q$ possible letters per position; indeed,
+letters in the same projected-bit group have equal completion
+counts after the preceding prefix, so group sizes can be
+handled using multiplication and quotient/remainder.
+Either implementation is polynomial in $\ell$ and $q$.
+Membership in $F_\ell$ is decidable by testing the $\ell$
+deletion positions. Given a target outside $F_\ell$,
+the same test finds a position whose deletion gives a center
+in $S_s$. Thus these operations never require listing the sets.
+
+\section{Addressable ordinary insertion covering lists}
+We use indexed lists with multiplicity. Different indices may
+represent the same word; a finder needs to return one valid
+index, not a unique index for every word. Concatenating all
+associated blocks later is unaffected by repeated words.
+
+For center lengths $n=0,1,2$, let $\mathcal C_n$ be the list
+of all $\Sig^n$ in lexicographic order, including the empty word
+when $n=0$. For $n\ge3$ put $t=n+1$ and choose
+\[
+L=\lfloor t/4\rfloor,\qquad M=t-L.
+\]
+Use the following indexed concatenation of product lists:
+\begin{equation}\label{eq:patch}
+\mathcal C_n=
+(S_{L-1}\times\Sig^M)\;\text{ followed by }\;
+(F_L\times\mathcal C_{M-1}).
+\end{equation}
+Products here concatenate words and use mixed-radix index
+ordering. This is the patched-cover operation of
+\cite[Lemma 7]{lenz}, with explicit addresses.
+Both parts of \eqref{eq:patch} consist of length-$n$ words.
+
+To find a center for a target of length $n+1$, split it as
+$uv$ of lengths $L,M$. If $u\notin F_L$, delete a position
+of $u$ to reach $S_{L-1}$ and append $v$. Otherwise keep
+$u\in F_L$ and recursively find a center in $\mathcal C_{M-1}$
+for $v$. The bases trivially cover by taking the length-$n$
+prefix. Therefore the lists cover all targets.
+The ranks of the chosen factors give an index in the
+appropriate branch, with an offset equal to the size of the
+first branch when needed. Conversely, a requested index is
+compared with the first branch size and decoded by integer
+division and remainder in the relevant product list.
+At most the second branch is recursive, terminating at the
+base cases; no duplicate-word resolution is needed.
+Each recursive step shrinks the size by a fixed factor, up
+to a bounded rounding error. Thus both operations have
+polynomial complexity, using Section 3 at the successive
+lengths.
+
+Write $f_n=|\mathcal C_n|/q^n$, counting entries with multiplicity.
+Lemma~\ref{lem:partial} yields
+\[
+f_n\le \frac{16}{L}+\frac23 f_{M-1}.
+\]
+For $t\ge4$ we have $L\ge t/8$ and $M\ge3t/4$.
+Induction gives the explicit bound
+\begin{equation}\label{eq:size}
+f_n\le\frac{1152}{n+1},
+\end{equation}
+since the right-hand side of the recurrence, using the
+inductive estimate, is at most
+$[128+(8/9)1152]/t=1152/t$.
+The bases $n\le2$ satisfy the estimate as well.
+
+For any fixed radius $R$, divide a center length $k$ into
+$R$ nonnegative nearly equal lengths $s_i$, summing to $k$.
+Partition a target of length $k+R$ into corresponding lengths
+$s_i+1$. Concatenating the $R$ one-deletion centers covers
+the target. This is the standard tensorization of radius-one
+codes, recorded in \cite[Lemma 6]{pham}.
+The resulting product list $\mathcal D_{k,R}$ has exact
+indexed finder and reader by mixed radices, and for $k\ge1$
+its size satisfies
+\[
+|\mathcal D_{k,R}|\le
+\frac{1152^R q^k}{\prod_{i=1}^R(s_i+1)}
+\le(1152R)^R\frac{q^k}{k^R}.
+\]
+All list indices and counts have $O_R(n\log q)$ bits.
+The radius is fixed in the claimed polynomial-time bound.
+
+\section{Cyclic sequence and arbitrary-window access}
+We apply the existing prefix-rotation construction of
+\cite[Theorem 5]{pham}. Take $m=\lfloor n/2\rfloor$ and
+$k=n-m$ when $1\le m<n-R$. Let $P_m$ be their prenecklace
+prefix set: the length-$m$ prefixes of lexicographically least
+rotations of words of length at least $m$. Their Lemma 8
+identifies this set bijectively with the Lyndon words of
+length at most $m$, using the length-$m$ prefix of the
+infinite repetition of the Lyndon word.
+In particular
+$|P_m|=\sum_{j=1}^m\Lambda_q(j)=O(q^m/m)$.
+This upper bound is uniform in $q\ge2$, since
+$\Lambda_q(j)\le q^j/j$ and splitting the sum at $m/2$
+bounds its two parts by $4q^m/m$ and $2q^{m/2}$.
+
+The prefix set has polynomial-time ranking and unranking
+by \cite[Section 5.3 and Remark 3]{pham}, using the
+Lyndon-word ranking algorithms in \cite{krr}
+(and related necklace algorithms in \cite{sw}).
+For example, order prefixes by length and then lexicographic
+rank of their uniquely associated Lyndon word. The associated
+word is found by checking the least period of the prefix.
+Counts by length follow from Witt's formula; recovering the
+Lyndon word at a given rank recovers the prefix.
+We use these prior algorithms with this fixed order.
+
+For each $u\in P_m$ in rank order, and each
+$c\in\mathcal D_{k,R}$ in index order, write a block
+\[
+B(u,c)=uc\,\operatorname{pref}_{n-1}(uc)
+\]
+of length $2n-1$. Concatenate blocks cyclically. The first
+$n$ window starts inside a block give every rotation of $uc$.
+The proof of \cite[Theorem 5]{pham} applies to this concatenation
+unchanged, since every required prefix/center combination is
+present; repetition of blocks is harmless.
+The sequence length is
+\[
+(2n-1)|P_m|\,|\mathcal D_{k,R}|
+=O_R(q^n/n^R).
+\]
+For fixed $q,R$, the insertion sphere-counting bound of
+\cite[Equation (4)]{pham} supplies the matching order lower
+bound.
+
+For clarity we give the address calculations. Given a target
+$y$ of length $n+R$, rotate it to its lexicographically least
+representative $y'=uv$, with $|u|=m$; then $u\in P_m$.
+Use the indexed ordinary finder for the tail $v$ of
+length $k+R$, obtaining $c$ with $uc$ a subsequence of $y'$.
+The rotation-alignment lemma of \cite[Lemma 2 and Corollary 3]{pham}
+implies that a rotation of $uc$ is a subsequence of the
+unrotated $y$. One may simply test all $n$ rotations, using
+greedy subsequence testing to find the first such rotation.
+Let $h\in\{0,\ldots,n-1\}$ be its offset, $a$ the prefix rank,
+and $b$ the tail index. The desired zero-based address is
+\[
+\bigl(a|\mathcal D_{k,R}|+b\bigr)(2n-1)+h .
+\]
+To read an arbitrary address, divide it by $2n-1$ to obtain
+its block number and starting offset, then divide the block
+number by the tail-list size to recover the prefix and
+tail indices. Reconstruct the block by unranking. If the
+length-$n$ window crosses its boundary, reconstruct the next
+block cyclically; at most two blocks are needed since each
+block has length $2n-1$. All operations so far take
+polynomial time and use integer addresses with polynomial
+bit length.
+
+For the finitely many small $n$ (for fixed $R$) not satisfying
+$1\le m<n-R$, instead concatenate the blocks of all
+length-$n$ words in ordinary lexicographic order. The target
+prefix of length $n$ is a valid center, and its base-$q$
+rank gives the block address. Reading a window again uses
+at most two blocks. The length bound holds after adjusting
+the constant for these finitely many $n$.
+This proves Theorem~\ref{thm:main}.
+
+\section{Verification and limits}
+The accompanying standard-library Python checker independently
+compares the canonical-position prefix-count recurrence with
+brute force and with an alternative recurrence that chooses
+the unique canonical deletion online. Its finite tests report
+274 matching prefix-count tables, 18,030 covered targets with
+explicit finder/reader validation, and 250 syndrome-selection
+threshold tests. These tests corroborate the written proof
+but do not substitute for it. Run
+\texttt{python3 verify.py} to reproduce them.
+
+The result resolves the order-optimal algorithmic insertion
+question, not the sharp leading constant, encrypted protocol
+tradeoffs, or practical throughput for long words. The constants
+in the elementary proof are deliberately conservative.
+The new construction is the explicit, rankable one-syndrome
+partial cover, with a deterministic patch; the existing
+cover-recursion and cyclic-transfer machinery is credited above.
+
+\paragraph{AI assistance.}
+This manuscript and proof were developed with substantial AI
+assistance and have undergone independent internal mathematical checks,
+not external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{krr}
+T. Kociumaka, J. Radoszewski and W. Rytter,
+Efficient ranking of Lyndon words and decoding lexicographically
+minimal de Bruijn sequence,
+\emph{SIAM J. Discrete Math.} \textbf{30} (2016), 2027--2046.
+\bibitem{lenz}
+A. Lenz, C. Rashtchian, P. H. Siegel and E. Yaakobi,
+Covering codes using insertions or deletions,
+\emph{IEEE Trans. Inform. Theory} \textbf{67} (2021), 3376--3388.
+\bibitem{pham}
+H. Pham, H. Ta and V. K. Vu,
+Covering sequences for insertions or deletions,
+\href{https://arxiv.org/abs/2612.22538}{arXiv:2612.22538v1}
+(14 December 2026).
+\bibitem{pvz}
+O. Pikhurko, O. Verbitsky and M. Zhukovskii,
+New bounds for the optimal density of covering single-insertion
+codes via the Tur\'an density,
+\emph{IEEE Trans. Inform. Theory} \textbf{71} (2025), 4260--4266.
+\bibitem{sw}
+J. Sawada and A. Williams,
+Practical algorithms to rank necklaces, Lyndon words, and de Bruijn sequences,
+\emph{J. Discrete Algorithms} \textbf{43} (2017), 95--110.
+\bibitem{xsg}
+C. Xie, Y. Sun and G. Ge,
+New bounds for covering codes under insertions or deletions,
+\href{https://arxiv.org/abs/2606.15379}{arXiv:2606.15379} (2026).
+\end{thebibliography}
+\end{document}

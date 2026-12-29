@@ -1,0 +1,10 @@
+# Audit and priority — 29 December 2026
+
+Two independent mathematical hard reviews of the final simplified one-syndrome proof (superseding the earlier constant-multiple-syndrome variant) verified binary VT unique distinct deletions and canonical run positions, balanced original alphabet mapping and exact expected run count, Markov thresholds, exact weighted original-prefix counts and unique projected deletion, all-syndrome O(ℓ³) dynamic program and rank/unrank, quarter split recurrence and constant 1152, tagged duplicate addresses and logarithmic recursion depth, tensor radius construction, uniform all-q prefix bounds, source Theorem5 and §5.3 Remark3 rank/rotation/window transfer including wrap. No gap found. Online DP in verifier is alternative finite corroboration only, no separate complexity claim. Finite exact replay: 274 prefix counts agree brute, canonical-position and online DPs; 18,030 target words found/read and verified as subsequences; 250 threshold pairs. Run python3 verify.py.
+
+Direct source arXiv:2612.22538v1, §6 literal efficient finder and reader question; source deletion algorithms and insertion existence order prior. Lenz–Rashtchian–Siegel–Yaakobi IEEE TIT 67(6) 2021 Lemma7 pp3381–3382 and Theorem6 exact randomized patch recursion credited. certxiv:2612.00144v3 stronger length asymptotics explicitly disclaims efficient random access. Recent 90-day, historical, direct WRS exact source zero, own exact zero, Trure/isitsolved/Hexagon exact indexed searches no matching efficient construction; no linked source repo. Priority provisional, no external peer review or formal Lean claim. Six pages compiled twice clean and visually inspected.
+SHA-256:
+0522fff8acd4d55c9a757935270d9b89865bac1b25ac42658ed0dcd54de810a4  manuscript.tex
+6fb25968364adc63a1e9987021bc628cb572d2a479299e7d6c01131b8778abf8  manuscript.pdf
+a7f05d9f75842a9a270da0a88f25d3bb896764c4f6fa185c78d1abc49081fbe6  verify.py
+7b656c2bcff6745e7be40099da4eb5b234626ae3cff8284c1899caf6ed7da5aa  verification.txt

@@ -1,0 +1,147 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.9in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Uniform greedy exactness in approval elections:\\ a complete complexity dichotomy}
+\author{Blake Stone\\Independent research}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An approval election is uniformly well-covered for a Thiele rule if greedy selection always attains an optimal committee, simultaneously at every committee size. Yang established a fixed-size complexity dichotomy and explicitly left the uniform recognition problem open. We prove the uniform dichotomy for every fixed polynomial-time computable normalized nonnegative rational marginal-weight sequence: constant weights are trivial, and every nonconstant rule gives a coNP-complete recognition problem. Hardness holds even with a unique greedy choice in every round and with ballot size at most one beyond the initial constant run of weights; the latter bound is tight. Our reduction localizes all possible greedy failure to a single committee size, then realizes the resulting signed quadratic objective by ordinary unweighted approval ballots.
+\end{abstract}
+
+\section{Problem and result}
+Fix a sequence $w=(w_i)_{i\ge1}$ of nonnegative rational marginal weights, with $w_1=1$, polynomial-time computable as in Yang~\cite{Yang}. For an approval election $E=(C,V)$, each voter has a ballot $A\subseteq C$; identical ballots are allowed. A committee $S\subseteq C$ has score
+\[
+ \operatorname{sc}_w(S)=\sum_{A\in V}\sum_{i=1}^{|A\cap S|}w_i.
+\]
+The sequential rule starts from the empty committee and at each step adds an unselected candidate maximizing the marginal increase in score. Ties are permitted. An election is $w$-well-covered at size $k$ if every greedy sequence of length $k$ attains a maximum scoring size-$k$ committee; it is \emph{uniformly} $w$-well-covered if this holds for every $k=1,\ldots,|C|$.
+
+Yang's Definition~1 introduces both notions. His Corollary~15 proves a fixed-size complexity dichotomy. The conclusion, Section~8, specifically asks about recognizing uniform well-coveredness and notes that the fixed-size reductions do not establish its hardness.
+
+For nonconstant $w$, define the fixed integer $r\ge1$ by
+\[
+ w_1=\cdots=w_r=1,\qquad\gamma=w_{r+1}-1\ne0.
+\]
+
+\begin{theorem}
+If $w$ is constant, every election is uniformly $w$-well-covered. Otherwise, recognizing uniformly $w$-well-covered elections is coNP-complete, even when every greedy round has a unique maximizing candidate, every ballot has size at most $r+1$, and there is at most one size where the greedy committee is nonoptimal (specified by the reduction).
+The ballot-size restriction is tight: all elections with ballots of size at most $r$ are uniformly well-covered. The result holds for both signs of $\gamma$, without any monotonicity assumption on later weights.
+\end{theorem}
+
+For constant weights, and for ballot sizes bounded by $r$, scores are additive across selected candidates; greedy is thus optimal at every size. For membership in coNP, a certificate for failure consists of a size $k$, a greedy sequence of length $k$, and a strictly better size-$k$ committee. Exact rational score comparisons and greedy verification take polynomial time under the source's weight-computability assumption. It remains to prove hardness.
+
+\section{A signed quadratic objective with one exceptional size}
+We reduce from \textsc{Independent Set}, using a simple graph $G=(U,E_G)$, $N=|U|$, and target $2\le h\le N$ (the excluded trivial cases do not affect NP-hardness).
+
+Add a sentinel candidate $z$ and let $Y=U\cup\{z\}$, $b=|Y|=N+1$. Add a disjoint dummy block $X$ of size $B=N+2=b+1$. The base candidate set is $C_0=X\cup Y$, with $T=|C_0|=2N+3$.
+
+We first construct an integer-valued signed quadratic score
+\[
+ F(S)=\sum_{v\in S}a_v+\sum_{\{u,v\}\subseteq S}b_{uv},
+ \qquad S\subseteq C_0.
+\]
+All singleton and pair coefficients within $X$ are zero. Within $Y$ define
+\[
+ a_u=-1\ (u\in U),\qquad a_z=1-2h^2,\qquad
+ b_{uv}=-4-2\mathbf 1_{\{u,v\}\in E_G},\quad b_{zu}=4h-1.
+\]
+Here $b_{uv}$ is specified for distinct $u,v\in U$. For $W\subseteq U$ with $m=|W|$, write $e_G(W)$ for the number of induced edges. Then
+\begin{align}
+ F(W\cup\{z\})
+ &=1-2h^2-m+(4h-1)m-4\binom m2-2e_G(W)\notag\\
+ &=1-2(m-h)^2-2e_G(W). \label{eq:sentinel}
+\end{align}
+The score is 1 exactly when $m=h$ and $W$ is independent, and at most $-1$ otherwise. A nonempty pure $Y$-set without $z$ has negative score, since all its singleton and pair coefficients are strictly negative. Every pure $X$-set has score zero. Thus a pure $Y$-set can beat a pure $X$-set of equal size only at size $h+1$, exactly when $G$ has the desired independent set.
+
+\subsection{Control of mixed sets and large sizes}
+Let
+\[
+ M_0=1+\max_{v\in Y}\left(|a_v|+
+           \sum_{u\in Y\setminus\{v\}}|b_{uv}|\right),
+ \quad R=2M_0+1.
+\]
+Choose distinct ranks $\rho(v)\in\{1,\ldots,b\}$ for $v\in Y$ and let $r_v=R\rho(v)$. For each $x\in X,v\in Y$, set the cross coefficient
+$b_{xv}=-H+r_v$, with $H$ chosen as follows. Let $S_0$ be the sum of absolute values of all singleton coefficients, internal pair coefficients, and all cross offsets $r_v$ (counted once per cross pair). Set $H=2S_0+1$.
+
+Writing $x=|S\cap X|$, $y=|S\cap Y|$ gives
+\[
+ F(S)=-Hxy+J(S),\qquad |J(S)|\le S_0.
+\]
+Thus at any fixed size $q=x+y$, every score maximizer first minimizes the integer product $xy$: between feasible sets whose products differ by at least 1, the $H$ penalty dominates the difference of all other terms. We distinguish the two ranges.
+
+If $q\le B$, a pure $X$-set is feasible, with product zero, the smallest possible. Only pure sets minimize it. Equation~\eqref{eq:sentinel} shows that a pure $X$-set is optimal at every such size except precisely $q=h+1$ when the input has an independent $h$-set.
+
+If $B<q\le B+b$, feasible values of $x$ range from $q-b$ to $B$. The function $x(q-x)$ is strictly concave, so its minimum is at one of the endpoints. If $q<B+b$,
+\[
+ B(q-B)-b(q-b)=(B-b)(q-B-b)<0;
+\]
+the unique minimizing value is $x=B$. At $q=B+b$ that is the only feasible value. Therefore every optimum of size $q>B$ contains all of $X$.
+
+After all $X$ are chosen, the marginal score for adding $v\in Y\setminus W$ to $X\cup W$ is
+\[
+ -BH+Br_v+a_v+\sum_{u\in W} b_{uv}.
+\]
+The last two terms have absolute value at most $M_0-1$. Hence any available candidate of larger rank has strictly larger marginal, independently of $W$. The optimum of size $q>B$ is uniquely all of $X$ plus the $q-B$ largest-rank candidates of $Y$: replacing any selected lower rank by an unselected higher rank increases the score, by comparison at the committee with the lower-rank candidate removed.
+
+\subsection{Greedy path and uniqueness}
+The greedy rule for $F$ starts with $X$, since all $X$ singleton scores are zero while all $Y$ singleton scores are negative. If a proper nonempty subset of $X$ has been selected, another $X$ has marginal zero, whereas $v\in Y$ has marginal $a_v+x(-H+r_v)<0$. Thus greedy selects all of $X$ first, then the members of $Y$ in decreasing rank by the previous calculation. Up to the order within $X$, the greedily obtained sets have the optimality pattern just proved: failure occurs at exactly size $h+1$ if an independent $h$-set exists, and nowhere otherwise.
+
+To eliminate even the ties within $X$, take any bijection $p:C_0\to\{1,\ldots,T\}$ and define
+\begin{equation}
+ F'(S)=(T^2+1)F(S)+\sum_{v\in S}p(v). \label{eq:perturb}
+\end{equation}
+Any strict score comparison of $F$ at the same size is preserved, since the integer score gap is at least one and the perturbation difference is at most $T^2$. Strict marginal comparisons are preserved by the same argument, and all marginal ties are broken by distinct $p(v)$.
+
+The unique greedy order for $F'$ therefore selects $X$ in decreasing $p$-order, then $Y$ in decreasing rank. Whenever a pure $X$-set is base-optimal, its score under $F'$ is maximized among pure $X$-sets by that greedy prefix. Pure $Y$ competitors are strictly worse in base score then, and mixed sets cannot compete. At sizes larger than $B$, the base optimum is unique. At the exceptional size, an independent-set witness has strictly greater score than a pure $X$ committee, a comparison preserved under \eqref{eq:perturb}. Consequently greedy selection for $F'$ is uniformly exact if and only if $G$ has no independent $h$-set. Every coefficient has magnitude polynomial in $N$; the construction does not require binary-encoded exponentially large weights.
+
+\section{Turning a signed quadratic score into an approval election}
+We now realize the integer coefficients of $F'$ using ordinary approval ballots. This extends the representation in Yang~\cite{Yang}, Lemma~2, to a general signed quadratic score and preserves comparisons at every committee size.
+
+Write $F'(S)=\sum_{v\in S}\alpha_v+\sum_{\{u,v\}\subseteq S}\beta_{uv}$. Express the first nonconstant marginal difference as $\gamma=A/B_0$ in lowest terms, where $A\ne0$ is an integer and $B_0>0$ an integer; both depend only on the fixed rule. Choose an integer $\tau$ so every $\beta_{uv}+\tau$ has the sign of $A$ or is zero: a sufficiently large positive shift if $A>0$, a sufficiently negative shift if $A<0$. For each pair $\{u,v\}$ set
+\[
+ e_{uv}=B_0|\beta_{uv}+\tau|.
+\]
+Introduce $e_{uv}$ copies of the ordinary ballot $\{u,v\}$. Then
+$\gamma e_{uv}=|A|(\beta_{uv}+\tau)$.
+Choose a common integer $C$ large enough that
+\[
+ L_v=C+|A|\alpha_v-\sum_{u\ne v}e_{uv}\ge0
+\]
+for every $v$, and introduce $L_v$ copies of the ballot $\{v\}$. All counts are nonnegative integers of polynomial magnitude because $A,B_0$ are fixed and all coefficients of $F'$ polynomially bounded. In particular, we may explicitly list the voters.
+
+Once a shared prefix of $r-1$ candidates has been selected, we want these pair and singleton ballots to use an increment of 1 for the first chosen member of $C_0$ and $w_{r+1}$ for a second. The extra score for $S\subseteq C_0$ would then be
+\begin{align}
+ &\sum_{v\in S}\left(L_v+\sum_{u\ne v}e_{uv}\right)
+    +\gamma\sum_{\{u,v\}\subseteq S}e_{uv}\notag\\
+ &\hspace{1.2cm}=|A|F'(S)+C|S|+|A|\tau\binom{|S|}{2}. \label{eq:representation}
+\end{align}
+The extra terms on the right depend only on size. At any fixed size the scores therefore have exactly the same comparisons as $F'$, and from a committee of size $q$ the extra marginal term $C+|A|\tau q$ is common to all candidates. Thus the greedy choices and optimality are preserved, regardless of the sign of $\gamma$.
+
+It remains to enforce the prefix, including at small committee sizes, rather than only at the exceptional size. Add fresh prefix candidates $P=\{p_1,\ldots,p_{r-1}\}$, empty if $r=1$, and extend every previously constructed ballot by all of $P$. The extended ballots have size at most $r+1$; let their number be $M$. For each $p_j\in P$, add $H_0+j$ private singleton ballots $\{p_j\}$, where
+\[
+ H_0>M(r+1)\max(1,w_{r+1})
+\]
+is an integer. This is polynomial in the input because the rule is fixed. The sum of scores from all extended ballots for any committee lies between zero and the right-hand side, since no ballot has more than $r+1$ approvals and the only weights used are $1$ and $w_{r+1}$.
+
+Before the whole prefix is selected, an unselected $p_j$ has marginal at least $H_0+1$, while any original candidate has marginal at most $M\max(1,w_{r+1})$. Moreover all unselected prefix candidates have identical extended-ballot contributions, so the distinct private singleton counts force the unique order $p_{r-1},\ldots,p_1$. At every committee size smaller than $r-1$, any optimum must contain only prefix candidates: exchanging an original candidate for an unselected prefix candidate gains more private score than the maximum possible extended-ballot loss. Among subsets of the prefix of the same size, extended-ballot contributions are identical and top private priorities maximize score. Thus these early greedy prefixes are uniquely optimal. At any size at least $r-1$, the same exchange argument forces all prefix candidates into every optimal committee.
+
+With $P$ chosen, the contribution of the prefix is fixed. Every extended ballot has exactly $r-1$ members in $P$, so the additional score for a set $S\subseteq C_0$ is precisely \eqref{eq:representation}. Later weights never enter. Consequently the actual approval election has unique greedy selection at every size, and after the compulsory prefix behaves exactly like $F'$. It has no nonoptimal greedy size if $G$ has no independent $h$-set, and exactly the nonoptimal size
+\[
+ k=(r-1)+(h+1)=h+r
+\]
+otherwise. This is a polynomial-time many-one reduction to the complement of the uniform recognition problem. Together with membership and the trivial additive cases, it proves Theorem~1.
+
+\section*{Verification and scope}
+The reduction is an exact symbolic argument. As a supplemental arithmetic check, the accompanying script exhaustively considers every labeled graph on two, three or four vertices and every target $2\le h\le N$ (210 cases). It checks all committee sizes of the signed quadratic instance, verifies uniqueness at each greedy round, and confirms that the only possible failing size is $h+1$. Of these instances 96 have the independent-set witness and 114 do not. The computation is not used in the proof.
+
+The source's fixed-size dichotomy, graph representation and earlier greedy-recognition literature~\cite{CST,BTY} are credited. The new contribution is the uniform quantifier and the construction localizing failure to one size, for both possible signs of the first marginal deviation. This does not resolve the fixed-size parameterized complexity gap discussed separately by Yang. No claim of priority beyond the provisional literature and registry checks is made, and the manuscript has not been externally peer reviewed. This manuscript was prepared using OpenAI AI-assisted research, proof development and independent internal mathematical audits.
+
+\begin{thebibliography}{9}
+\bibitem{Yang} Y. Yang, \emph{Greedy exactness in approval-based multiwinner voting: Recognizing well-covered elections}, arXiv:2612.42236v1 (2026), Definition 1, Lemma 2, Corollary 15, and Section 8.
+\bibitem{CST} Y. Caro, A. Seb\H{o} and M. Tarsi, \emph{Recognizing greedy structures}, J. Algorithms \textbf{20} (1996), 137--156.
+\bibitem{BTY} H. L. Bodlaender, D. M. Thilikos and K. Yamazaki, \emph{It is hard to know when greedy is good for finding independent sets}, Inform. Process. Lett. \textbf{61} (1997), 101--106.
+\end{thebibliography}
+\end{document}

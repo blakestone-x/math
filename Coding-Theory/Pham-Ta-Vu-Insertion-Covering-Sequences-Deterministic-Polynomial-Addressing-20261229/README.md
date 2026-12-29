@@ -1,0 +1,7 @@
+# Order-optimal insertion covering sequences with deterministic polynomial-time addressing
+
+[Six-page manuscript (PDF)](manuscript.pdf) · [LaTeX](manuscript.tex) · [Exact finite verifier](verify.py) · [Verification](VERIFICATION.md).
+
+For every alphabet q≥2 and fixed insertion radius R, construct cyclic insertion covering sequences of length O_R(q^n/n^R) with deterministic polynomial-time covering-window finder and random-access window reader (polynomial in n and q), without materializing the full sequence. A balanced binary projection and one Varshamov–Tenengolts syndrome yield a partial ordinary insertion cover whose exact prefix counts are computed by a weighted dynamic program. An asymmetric patch recurrence converts it into a full cover, and source prenecklace transfer gives the cyclic addresses.
+
+This answers the algorithmic question in [Pham–Ta–Vu arXiv:2612.22538v1](https://arxiv.org/abs/2612.22538), §6, for insertion covering sequences. Optimal order of existence is prior; Lenz–Rashtchian–Siegel–Yaakobi 2021 Lemma7 and Theorem6 randomized patched recursion and the source prefix transfer are explicitly credited. The new scope is deterministic structured partial-cover selection and efficient exact count/rank/unrank/addressing. No leading-constant, variable-radius or practical performance claim. Two independent hard audits of the final single-syndrome proof, exact finite corroboration, AI-assisted, priority provisional.
