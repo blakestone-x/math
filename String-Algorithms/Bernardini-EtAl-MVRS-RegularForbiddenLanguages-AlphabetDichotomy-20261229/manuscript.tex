@@ -1,0 +1,189 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=.75in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\bin}{\{0,1\}}
+\newcommand{\eps}{\varepsilon}
+\renewcommand{\labelitemi}{$\bullet$}
+\title{Missing-value replacement with regular forbidden languages:\\ a unary--binary complexity dichotomy}
+\author{}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Bernardini et al. proposed generalizing missing-value replacement in strings from a finite listed set of forbidden patterns to a regular language. We determine the complexity of the existence decision in this model for ordinary regular expressions, NFAs and explicit DFAs. The problem is polynomial-time solvable over a unary alphabet and PSPACE-complete already over a fixed binary alphabet, even when one explicit DFA specifies the forbidden language. The binary hardness uses a construction that makes different substring starts simulate different automata, together with a constant-size synchronizing code. We give a shortest-witness upper bound exponential in the NFA state count and a family with minimum witness length exponential in the state count of a binary DFA.
+\end{abstract}
+
+\section{Problem and result}
+In the missing-value replacement in strings problem (MVRS), introduced in \cite{MVRS}, one is given two strings $u,v\in\Sigma^*$ and a finite set $S$ of forbidden patterns. The task is to find a shortest word $x$ having prefix $u$, suffix $v$ and no forbidden contiguous substring, or to report failure. The original paper, Section 8(4), proposes allowing a regular language of forbidden patterns rather than a finite explicitly listed set.
+
+Here the forbidden language $L\subseteq\Sigma^*$ is represented by one explicit DFA, an explicit NFA (possibly with $\eps$-transitions), or an ordinary regular expression. An ordinary expression uses literal letters, $\eps$, the empty-language symbol, union, concatenation and Kleene star, without complement, intersection, squaring, binary-sized repetition abbreviations or backreferences. A word is \emph{feasible} when it has both prescribed ends and contains no contiguous substring in $L$. The empty word counts as a substring, so if $\eps\in L$ there is no feasible word. We study the decision version and explicit shortest output.
+
+\begin{theorem}\label{thm:main}
+For each of these three representations of $L$:
+\begin{enumerate}
+ \item Over a unary alphabet, feasibility and a shortest explicit witness are computable in polynomial time.
+ \item Over a fixed binary alphabet, existence of a feasible word is PSPACE-complete. This remains true for every larger fixed alphabet and for variable explicit alphabets.
+ \item If the forbidden language is represented or converted to an $s$-state NFA, every feasible instance has a witness of length at most
+ \[
+ |u|+|v|+2^s-1.
+ \]
+ A shortest explicit witness can be found by finite-state graph search in exponential time.
+\end{enumerate}
+Moreover there is a family of binary instances with contexts of length $O(n)$ and one $O(n)$-state DFA recognizing a finite forbidden language, whose exact shortest feasible length is $7[1+(n+1)2^n]$. In particular there is no polynomial bound in total bit input length.
+\end{theorem}
+
+The complexity classification concerns regular-language representation, not the total listed length of a finite pattern set in the original algorithm. It also distinguishes the existence decision from the task of writing an explicit shortest word.
+
+\section{Membership and unary cases}
+Let $I,F$ be the sets of initial and accepting states of an NFA for $L$, and write $E(T)$ for the $\eps$-closure of a state set $T$. Use $s$ for its total number of states. If $E(I)\cap F\neq\varnothing$ then the empty word is forbidden, and we reject.
+
+While reading a word from left to right, maintain the subset $S$ of NFA states reachable after reading any suffix of the current text, including the empty suffix. Start with $S=E(I)$. For a letter $a$, update by
+\[
+ S\longmapsto E(\operatorname{move}(S,a)\cup I).
+\]
+Indeed each nonempty suffix ending at the newly appended character is a former suffix followed by $a$, and the new empty suffix adds $I$. Reject any transition whose new subset meets $F$. By induction this detects exactly whether some forbidden substring has occurred: every such substring ends at a scanned position. Thus a safe subset state is a complete description of the future subword-avoidance constraint. There are at most $2^s$ possible states and each transition is computable in polynomial space.
+
+First test all compatible overlap lengths $0\leq i\leq\min(|u|,|v|)$ for which the length-$i$ suffix of $u$ agrees with the length-$i$ prefix of $v$. The corresponding word is $u[1\ldots |u|-i]v$. Any word with the prescribed ends and of length at most $|u|+|v|$ is one of these overlap candidates. Test each for avoidance; if any is feasible, maximum feasible $i$ gives a globally shortest witness. This takes polynomial time in the input and includes the case where one context contains the other.
+
+If no overlap works, every feasible word has form $uyv$, with $|y|>0$. Safely read $u$ to its subset state, or reject if impossible. A safe state is a target state when reading all of $v$ from it is safe, a property testable in polynomial space. The remaining decision is reachability of a target state from the state after $u$ in the graph of safe subset transitions. If such a path exists, remove repeated vertices to obtain one of length at most $2^s-1$. Guess its labels nondeterministically, maintaining the current subset and an $s+1$-bit step counter; at each step test if reading $v$ is safe. This takes polynomial space and hence is in PSPACE, by the equality of polynomial deterministic and nondeterministic space (Savitch's theorem). Explicit breadth-first search on the safe subset graph and outputting its edge labels gives the claimed exponential-time shortest witness bound. A DFA is a special NFA, and the classical Thompson construction gives a linear-size NFA for an ordinary regex.
+
+For a unary alphabet $\Sigma=\{a\}$, the shortest word with both prescribed ends is $a^m$ where $m=\max(|u|,|v|)$. Every longer candidate contains it as a contiguous substring. If the shortest word in $L$ has length $\ell$ (or $\ell=\infty$ if $L$ is empty), the instance therefore succeeds exactly when $m<\ell$, and then $a^m$ is optimal. Compute $\ell$ by shortest path in the NFA graph from initial to accepting states, with weights zero on $\eps$-moves and one on letter moves. Standard zero--one breadth-first search takes linear time in the graph size, including the case $\ell=0$. The empty alphabet is trivial, with only the empty candidate.
+
+\section{Hardness with a single explicit DFA}
+We reduce from the classical PSPACE-complete DFA intersection nonemptiness problem \cite{Kozen}: given $k\geq1$ complete DFAs $A_1,\ldots,A_k$ on a common alphabet, does some word belong to all their languages? We can take the common alphabet to be binary. Indeed for any finite alphabet, inject its symbols into fixed-length binary codewords (length at least one); replace each original transition by reading a complete code block, rejecting malformed blocks and incomplete final blocks. The resulting DFAs have polynomial total size and their intersection is nonempty exactly in the original positive cases.
+
+First work over five symbols
+\[
+ \Gamma=\{\#,\$,!,0,1\},\qquad u=\#^k\$,\quad v=!.
+\]
+The symbols $\#,\$,!$ are three different markers. Let $B$ be the finite set of all length-two words other than the following permitted adjacent pairs:
+\[
+ \#\to\{\#,\$\},\qquad
+ \$\to\{0,1,!\},\qquad
+ 0,1\to\{0,1,!\}.
+\]
+In particular $!$ may not be followed by any letter. A word with required prefix and suffix avoids $B$ exactly when it is
+\begin{equation}\label{eq:five}
+ x=\#^k\$w!,\qquad w\in\bin^* .
+\end{equation}
+Indeed following the $\$$ of the required prefix, only binary letters and the final marker are allowed, and that marker cannot be followed by anything. The converse follows immediately from the permitted pairs. There is no shorter prefix--suffix overlap alternative.
+
+In addition to $B$, forbid the language
+\begin{equation}\label{eq:test}
+ L_{\rm test}=\bigcup_{j=1}^k \left\{\#^j\$w!: w\in\bin^*,\ w\notin L(A_j)\right\}.
+\end{equation}
+Despite the union, this language has one explicit DFA with $O(k+\sum_j |Q(A_j)|)$ states. At its start count the initial copies of $\#$ up to $k$. On reading $\$$ after exactly $j$ such symbols, move to the initial state of a separate copy of $A_j$. Read binary letters according to its transitions, and accept on reading $!$ exactly when the current state of this copy is rejecting. All other malformed inputs go to a dead sink, and any further symbol after the accepting terminal is rejected. Each branch is selected deterministically by the initial marker count. Take the product of this DFA with a constant-size DFA for $B$, accepting if either accepts. This is one explicit complete DFA for $L=B\cup L_{\rm test}$, of polynomial size without any large union determinization.
+
+For a word of the form \eqref{eq:five}, the substring beginning at the last $j$ initial markers and ending at the final marker is exactly $\#^j\$w!$. For each $j\in\{1,\ldots,k\}$ this is the only substring of the corresponding marked form. Thus no substring belongs to $L_{\rm test}$ if and only if each $A_j$ accepts $w$. Consequently the constructed instance is feasible if and only if the intersection is nonempty. This proves PSPACE-hardness for a single explicit DFA on five fixed symbols, and hence also for explicit NFAs.
+
+\section{Ordinary regular expressions}
+For ordinary regexes, we reduce from nonuniversality, a classical PSPACE-complete problem \cite{SM,Jones}. It remains hard over a binary alphabet: for an arbitrary alphabet of $A$ letters, assign different bit blocks of width $d=\max(1,\lceil\log_2 A\rceil)$. Substitute the corresponding block for each literal in the expression; additionally union an expression for all malformed encodings. The latter consists of a sequence of arbitrary complete $d$-bit blocks followed either by an unused $d$-bit block and any binary tail, or by a final incomplete block of length $1,\ldots,d-1$. There are at most $2^d=O(A+1)$ complete blocks to list, and the other alternatives can be written by ordinary concatenation and union in polynomial size. A correctly encoded word is accepted exactly when its original word was accepted; all other words are accepted. This preserves nonuniversality. The case of an empty original alphabet can be settled directly.
+
+Given a binary ordinary expression $r$, use the five-symbol construction with $u=\#\$$, $v=!$, the same finite forbidden pairs $B$, and additional forbidden language
+\[
+ \{\#\$w!:w\in L(r)\}.
+\]
+It has an ordinary regex of size $O(|r|+1)$: concatenate the initial two marker literals, $r$, and the final marker, and union the fixed list $B$. Every candidate avoiding $B$ has form $\#\$w!$, and its marked substring is forbidden exactly when $w\in L(r)$. Therefore a feasible word exists exactly when $r$ is not universal. This proves hardness without importing any nonordinary regex operations.
+
+\section{Reducing all five-symbol constructions to binary}
+\label{sec:sync}
+Choose a bijection $h$ between the five symbols of $\Gamma$ and the following fixed length-seven binary codewords:
+\[
+ C=\{1100000,1100010,1100100,1101000,1101010\}.
+\]
+Equivalently they have form $110b0$ with $b\in\{000,001,010,100,101\}$. Every codeword begins with $11$, has no further occurrence of $11$, and ends in $0$. Thus in any concatenation of these codewords, occurrences of $11$ are exactly block starts. Extend $h$ by concatenation.
+
+Replace the contexts by $u'=h(u)$ and $v'=h(v)$. In addition to the encoded forbidden language $h(L)$, forbid the fixed finite binary set $B_{\rm sync}$ consisting of
+\begin{itemize}
+ \item every length-seven word beginning with $11$ that is not in $C$;
+ \item for every $c\in C$, the words $c0$ and $c10$.
+\end{itemize}
+The prescription is of constant size independent of the given automata.
+
+\begin{lemma}\label{lem:align}
+For the nonempty contexts in the five-symbol reductions, the feasible words of the encoded instance are exactly $h(x)$ for feasible words $x$ of the original instance. In particular shortest lengths are multiplied by seven.
+\end{lemma}
+\begin{proof}
+Suppose a word $z$ has prefix $u'$, suffix $v'$, and avoids $B_{\rm sync}$. Its first block is a valid codeword. Whenever a delimiter $11$ starts with at least seven bits remaining, the first kind of forbidden word forces those seven bits to be a valid codeword. After any complete codeword $c$, if more bits remain, the next must be $1$ since $c0$ is forbidden. If two or more remain, the second must also be $1$ since $c10$ is forbidden.
+
+One remaining bit would therefore be $1$, inconsistent with the final zero of the required suffix. If a newly reached delimiter has between two and six bits remaining, the start of the final seven-bit codeword of $v'$ lies strictly inside the preceding complete block. It begins with $11$, impossible inside that valid block: no internal pair is $11$, and the block's last bit is zero, also excluding a crossing pair. Thus each newly reached delimiter has a full next block. Induction shows that the entire word is a concatenation of complete codewords. Conversely every such concatenation avoids $B_{\rm sync}$, because any $11$ starts a codeword and each nonterminal codeword is followed by $11$.
+
+In a code concatenation every occurrence of $h(y)$ for nonempty $y\in\Gamma^*$ begins at a block boundary (it starts with $11$) and has length $7|y|$, so it is precisely an encoded occurrence of $y$. The converse is immediate. The two encoded required ends are complete-block words, so they decode to the original ends. None of the forbidden languages in our reductions contains the empty word. Hence exclusion of encoded forbidden substrings is equivalent to the original exclusion, proving the bijective correspondence and length statement.
+\end{proof}
+
+To recognize $h(L)$ when $L$ is given by a DFA, use a fixed finite decoder for code prefixes paired with the current state of the original DFA. At each completed valid block, update the original state using the decoded letter; reject malformed codes, and accept only at a block boundary when the simulated state is accepting. The state count is a constant factor times the original count. Take a product with the constant-size DFA for $B_{\rm sync}$, accepting its union with $h(L)$. An NFA can similarly use block transition expansions. For a regex replace each literal by its seven-bit concatenation and union the fixed finite list $B_{\rm sync}$; the size increase is a constant factor. Thus all reductions work over a fixed binary alphabet, preserving the chosen representation type in polynomial size. Any additional alphabet letters may be forbidden individually to obtain hardness on larger alphabets. Together with membership and the unary algorithm this proves the decision dichotomy.
+
+\section{Exponential shortest output even for a linear-state DFA}
+The upper bound in Theorem~\ref{thm:main} is exponential in the NFA state count. We now exhibit explicit single DFAs for which exponential growth in that parameter is necessary. The forbidden language in this construction is itself finite but supplied in compact automaton representation.
+
+\subsection{A binary counter using five symbols}
+For $n\geq1$ introduce the five-symbol alphabet $\Gamma=\{\#\}\cup C_4$, where $C_4$ consists of four distinct letters labeled $(b,c)$, $b,c\in\{0,1\}$. Here $b$ is a bit and $c$ a carry entering that bit in an increment by one. Write bits in least-significant-first order. For a vector $B=(b_0,\ldots,b_{n-1})$ set
+\[
+ c_0=1,\qquad c_{i+1}=b_ic_i\quad(0\leq i<n-1),\qquad
+ E(B)=(b_0,c_0)\cdots(b_{n-1},c_{n-1}).
+\]
+Specify $u=\#E(0^n)\#$ and $v=\#E(1^n)\#$. Define the finite forbidden language $F_n$ as the union of these three families:
+\begin{enumerate}
+ \item $\#C_4^j\#$ for $0\leq j<n$, and $C_4^{n+1}$, forbidding blocks that are too short or runs that are too long.
+ \item The pairs $\#(b,0)$, and $(b,c)(b',c')$ with $c'\neq bc$, forbidding wrong initial carries and wrong adjacent carries.
+ \item Words $a z a'$ with $a=(b,c)\in C_4$, $z\in\Gamma^n$, $a'=(b',c')\in C_4$ and $b'\neq b\mathbin{\mathrm{xor}}c$, forbidding wrong bits at offset $n+1$.
+\end{enumerate}
+A word with the specified ends starts and ends with $\#$. Avoiding family (1) forces its exact form
+\[
+ \#U_0\#U_1\#\cdots\#U_{T-1}\#,
+ \qquad |U_i|=n,\quad U_i\in C_4^n,
+\]
+for some $T\geq1$: no short block between separators and no long run of bit-carry letters are possible. Family (2) forces $U_t=E(B_t)$ for its bit vector. Two bit-carry symbols at offset $n+1$ are precisely same-index symbols in adjacent blocks, and every same-index pair occurs at this offset. Consequently family (3) forces
+\[
+ b_{t+1,i}=b_{t,i}\mathbin{\mathrm{xor}}c_{t,i}\qquad
+ (0\leq t<T-1,\;0\leq i<n).
+\]
+This is exactly increment by one modulo $2^n$: lower consecutive ones flip to zero, the first zero flips to one, and later bits stay unchanged; if every bit is one all flip to zero. Conversely every such sequence of increments and correct carries avoids all three families, since there are no other bit pairs at the indicated offset.
+
+The contexts force the initial and final integers to be $0$ and $2^n-1$. Thus $T-1\equiv 2^n-1\pmod{2^n}$ and $T\geq2^n$. Taking the integers from zero to $2^n-1$ in order attains the bound. Counting $Tn$ bit-carry symbols and $T+1$ separators gives exact minimum length $1+(n+1)2^n$. This argument includes $n=1$ and possible shared separator between the required contexts; no overlap can shorten the count.
+
+\subsection{One deterministic automaton, not a large explicit list}
+The forbidden language just described is recognized by a single complete DFA with $O(n)$ states. To see this, store the length of the word read up to $n+2$, with a permanent rejecting overflow state, and a constant number of flags:
+\begin{itemize}
+ \item If the first symbol is $\#$, retain whether all symbols strictly between the first and the current last are in $C_4$ (using the previous last's membership as a flag). Accept at lengths $2,\ldots,n+1$ precisely for a final $\#$ and a true intervening-symbol flag, and also accept at length two when the second letter has carry zero.
+ \item If the first symbol is $(b,c)$, store the two bits $e=b\mathbin{\mathrm{xor}}c$ and $d=bc$, and whether all read symbols are in $C_4$. Accept at length two when the second symbol is in $C_4$ with carry different from $d$; at length $n+1$ when all read symbols are in $C_4$; and at length $n+2$ when the last symbol is in $C_4$ with bit different from $e$. The intervening symbols for this last test are arbitrary.
+\end{itemize}
+If any tests share a length, acceptance is their disjunction. In all cases states record the last symbol (a constant-size choice) as needed. An accepting state does not terminate the scan: the recognized word must end at an accepted length. This recognizes exactly the union of the three families and uses one length counter times only constantly many flag values, rather than a product of two growing counters. The state and transition table sizes are $O(n)$ and the language is finite. The required ends have length $n+2$ each.
+
+Finally apply the binary synchronization construction of Section 5 verbatim to this five-letter alphabet, encoding the four bit-carry letters and separator by its five codewords. The two contexts are nonempty and $F_n$ excludes the empty word, so Lemma~\ref{lem:align} applies. The binary forbidden language is $h(F_n)\cup B_{\rm sync}$, still finite; its single DFA has $O(n)$ states by the constant-size decoder and finite-list product. The minimum witness length is therefore exactly
+\[
+ 7\,[1+(n+1)2^n].
+\]
+An explicit fixed-alphabet transition table with $O(n)$ states and $O(n)$-length contexts has total bit encoding length $N=O(n\log(n+2))$. In particular the displayed family yields shortest output length at least $2^{\Omega(N/\log(N+2))}$ and exponential in the DFA state count. This matches the exponential order of the subset-state upper in that state-count parameter, not necessarily its base or its precision in total bit length. Binary counter tableaux are a classical complexity encoding; the point here is the exact shortest-length forcing under one regular forbidden \emph{substring} language in the stated compact representation.
+
+\section{Conclusion and scope}
+The regular-language model exhibits a sharp complexity difference between unary and nonunary alphabets even when the forbidden language is supplied by a deterministic automaton. This answers the complexity aspect of the proposed generalization in \cite{MVRS}, Section 8(4). Unless $\mathrm P=\mathrm{PSPACE}$ there is no polynomial-time existence algorithm in the general nonunary case; independently of that separation, polynomial-time explicit shortest output is impossible in the worst case because of output length. Neither observation contradicts the finite listed-pattern algorithm, whose input is measured by the total lengths of the explicitly supplied words. We do not address compressed witnesses, enriched regex syntax, arbitrary succinct automata, or the many-query question for finite lists.
+
+\begin{thebibliography}{9}
+\bibitem{MVRS}
+G.~Bernardini, C.~Liu, G.~Loukides, A.~Marchetti-Spaccamela, S.~P.~Pissis, L.~Stougie and M.~Sweering,
+Missing Value Replacement in Strings and Applications,
+\emph{Data Mining and Knowledge Discovery} (online 2024).
+\href{https://doi.org/10.1007/s10618-024-01074-3}{doi:10.1007/s10618-024-01074-3};
+\href{https://arxiv.org/abs/2612.39154v1}{arXiv:2612.39154v1}.
+
+\bibitem{Kozen}
+D.~Kozen, Lower bounds for natural proof systems,
+\emph{Proc. 18th IEEE FOCS} (1977), 254--266.
+\href{https://doi.org/10.1109/SFCS.1977.16}{doi:10.1109/SFCS.1977.16}.
+
+\bibitem{SM}
+L.~J.~Stockmeyer and A.~R.~Meyer,
+Word problems requiring exponential time (preliminary report),
+\emph{Proc. 5th ACM STOC} (1973), 1--9.
+\href{https://doi.org/10.1145/800125.804029}{doi:10.1145/800125.804029}.
+
+\bibitem{Jones}
+N.~D.~Jones,
+\emph{Computability and Complexity: From a Programming Perspective},
+MIT Press (1997), Theorem 28.3.1.
+\end{thebibliography}
+\end{document}
