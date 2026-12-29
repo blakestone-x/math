@@ -1,0 +1,153 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Max}{\operatorname{max}}
+\title{Linear-time MAP decoding for automorphism orbit codes}
+\author{Blake Stone\\Independent research}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Bazaz and Raja ask when the uniform-group-element prior on automorphism orbit codes is approximately modular, so that maximum a posteriori decoding remains a minimum-cut problem. Using the classical orbit-size formula of Dutta and Prasad, we prove that exact modularity holds precisely when the fundamental poset is a chain. Otherwise the MAP energy fails submodularity on the ideal lattice, obstructing the natural indicator-variable graph-cut representation, including auxiliary variables. Nevertheless an exact threshold dynamic program decodes every such code in linear arithmetic time in its explicit codeword length, using sliding-window minima. A rational-product implementation avoids logarithms and handles zero transition probabilities. We also give explicit additive error bounds for modular approximations.
+\end{abstract}
+
+\section{Problem and prior work}
+Let $p$ be prime and write a finite abelian $p$-group as
+\[
+A=\bigoplus_{i=1}^t(\mathbb Z/p^{d_i}\mathbb Z)^{m_i},
+\quad 1\leq d_1<\cdots<d_t,\quad m_i\geq1.
+\]
+Its fundamental poset $P$ consists of pairs $(v,d_i)$ for $0\leq v<d_i$, with order
+$(v',d_j)\preceq(v,d_i)$ if $v'\geq v$ and $d_j-v'\leq d_i-v$.
+The orbits of the automorphism group of $A$ correspond to order ideals $I$ of $P$, and the source orbit code is the collection of their indicator vectors $x_u=\mathbf 1_{u\in I}$. Its binary coordinate length is $n=\sum_i d_i$; we use this explicit observation length throughout. This construction and orbit correspondence are prior \cite{DP,BR}.
+
+Bazaz and Raja \cite[Theorems~10.1--10.2]{BR} give exact LP and minimum-cut maximum-likelihood decoding for a memoryless channel when orbits are equally likely. Their Problem~12.6 asks for maximum a posteriori (MAP) decoding with equally likely group elements, for which the prior is proportional to the orbit size. The exact orbit-size formula is classical: Dutta and Prasad \cite[Theorem~8.5]{DP} prove
+\begin{equation}\label{orbit}
+|\mathcal O_I|=p^{\sum_{u\in I}m_{i(u)}}\prod_{u\in\Max I}(1-p^{-m_{i(u)}}),
+\end{equation}
+where $i(u)$ is the length index and $\Max I$ the maximal elements of $I$. See also Mesnager and Raja \cite{MR}. We do not claim a new orbit-counting formula.
+
+Given finite per-coordinate negative log likelihood ratios $\gamma_u$, MAP minimizes $\sum_{u\in I}\gamma_u-\log|\mathcal O_I|$. Put $q_i=-\log(1-p^{-m_i})>0$. By \eqref{orbit}, the energy is exactly
+\begin{equation}\label{energy}
+E(I)=\sum_{u\in I}(\gamma_u-m_{i(u)}\log p)+S(I),
+\qquad S(I)=\sum_{u\in\Max I}q_{i(u)}.
+\end{equation}
+We first classify exact modularity, then show the apparent limitation does not prevent an exact linear arithmetic decoder.
+
+\begin{theorem}\label{main}
+For every partition and finite prime $p$:
+\begin{enumerate}
+\item The log orbit size on the ideal lattice is modular if and only if the set of distinct lengths is contained in $\{d_t-1,d_t\}$.
+\item In the nonchain case, the MAP energy \eqref{energy} is strictly supermodular on some ideal pair and is not submodular. Hence it has no exact nonnegative-capacity graph-cut energy on the original indicator variables, even by minimizing over auxiliary binary variables consistent with that representation.
+\item For every partition, exact MAP decoding takes $O(n)$ additions and comparisons, after real-valued unary and prior cost precomputation, and $O(n)$ memory including reconstruction. For rational likelihoods the exact multiplicative counterpart takes $O(n+\sum_i\log(m_i+1))$ arithmetic operations with integer or rational operands and handles zero likelihoods. Its bit complexity is polynomial in the explicit code length, expanded group rank, $\log p$ and probability encoding sizes; no such claim is made for binary-compressed multiplicities or arbitrary uncomputable reals.
+\end{enumerate}
+\end{theorem}
+
+\section{Modularity and the graph-cut obstruction}
+A function on the ideal lattice is modular if $f(I)+f(J)=f(I\cap J)+f(I\cup J)$ for every $I,J$. Submodularity uses $\geq$ and supermodularity $\leq$ in this equality.
+
+Let $C(u)$ denote the immediate upper covers of $u$ in $P$. On an ideal one has
+\[
+\mathbf1_{u\in\Max I}=x_u-\operatorname{OR}_{v\in C(u)}x_v,
+\]
+where the empty OR is zero. Indeed, if $u$ is selected then it fails maximality exactly when some upper cover is selected; conversely selecting any such cover includes $u$. The OR of any fixed set of indicators is submodular and $x_u$ is modular. Thus $S$ is supermodular. The log orbit size is submodular, and $E$ is supermodular.
+
+If $u$ has distinct upper covers $v,w$, set $I=\downarrow v$, $J=\downarrow w$. The OR over $C(u)$ equals one on $I,J,I\cup J$, but zero on $I\cap J$. No immediate cover of $u$ is below both $v,w$, since different immediate covers are incomparable. The defect of $S$ is therefore
+\[
+S(I\cap J)+S(I\cup J)-S(I)-S(J)\geq q_{i(u)}>0,
+\]
+with no cancellation from other terms because each has nonnegative supermodular defect. If every element has at most one upper cover, all the terms are modular.
+
+Our poset has a unique minimum $(d_t-1,d_t)$. A finite poset with a unique minimum and at most one upper cover at every element is necessarily a chain: every element is reached from the minimum along a saturated chain, and the successor is unique at each step. For the fundamental poset, the chain criterion is exactly $D=\{d_i\}\subseteq\{d_t-1,d_t\}$, as also observed in \cite[Theorem~6.2]{BR}. For completeness, if a length $d\leq d_t-2$ exists then $(0,d)$ and $(1,d_t)$ are incomparable. Conversely an incomparable pair must have both its valuation and its height strictly increasing from one point to the other, so its length difference is at least two; this cannot occur with consecutive distinct lengths. Thus the log orbit size is modular precisely in the asserted case.
+
+A directed cut with nonnegative capacities is a submodular set function: each arc contributes $c x_u(1-x_v)$ with $c\geq0$, and sums preserve submodularity. Partial minimization over auxiliary binary choices also preserves submodularity: take minimizing full assignments for $I,J$, apply the full submodular inequality to their meet and join, and use these as feasible competitors projecting to $I\cap J$ and $I\cup J$. Hard cut constraints preserve this argument because their finite-energy domain is closed under meet and join. The ideals themselves are also meet/join closed. Consequently the strictly non-submodular energy above cannot have such an exact projected cut representation in the original variables. This is \emph{not} an impossibility statement about any different encoding or arbitrary algorithm using a cut subroutine.
+
+\subsection{Quantitative approximate modularity}
+Let $W$ be the maximum weight of an antichain of $P$ with weights $q_{i(u)}$. Then $0\leq S(I)\leq W$, with both bounds attained (every antichain is the maximal set of its generated ideal). Hence discarding $S$ and minimizing the resulting modular energy by the source minimum cut yields an ideal whose true MAP energy exceeds the optimum by at most $W$. Moreover
+\[
+W\leq \sum_{i=1}^t q_i
+\leq\sum_{i=1}^t\frac{p^{-m_i}}{1-p^{-m_i}},
+\]
+since each antichain meets every length chain at most once and $-\log(1-z)\leq z/(1-z)$ for $0<z<1$. The modular approximation to the log prior with constant shift $-W/2$ has uniform error at most $W/2$. For any branching element $u$, the four-point defect above implies that every modular approximation has uniform error at least $q_{i(u)}/4$: otherwise the sum of its four errors could not account for that defect. These are quantitative upper and lower bounds, not a claimed exact best approximation. In particular the upper error tends to zero for fixed partition as $p\to\infty$, or under the sufficient condition $\sum_i p^{-m_i}\to0$.
+
+\section{Threshold description and the local penalty}
+Each chain of length $d_i$ intersects an ideal in all $(v,d_i)$ with $v\geq v_i$, for some threshold $0\leq v_i\leq d_i$. The threshold $d_i$ denotes the empty chain. Put $h_i=d_i-v_i$. The exact feasibility condition is
+\begin{equation}\label{feas}
+v_1\leq\cdots\leq v_t,\qquad h_1\leq\cdots\leq h_t.
+\end{equation}
+To prove necessity, if $i<j$ and $v_i>v_j$, the unselected point $(v_i-1,d_i)$ lies below selected $(v_j,d_j)$, a contradiction. If $h_i>h_j$, the unselected point $(v_j-1,d_j)$ lies below selected $(v_i,d_i)$, again a contradiction. These points exist under the stated strict inequalities. Conversely, suppose a selected $(v,d_i)$ dominates $(v',d_j)$. If $j\leq i$, then $v'\geq v_i\geq v_j$. If $j\geq i$, then $d_j-v'\leq h_i\leq h_j$, hence $v'\geq v_j$. In both cases the dominated point is selected, proving closure.
+
+Set $\Delta_i=d_{i+1}-d_i>0$. Condition \eqref{feas} is equivalently
+\[
+0\leq v_{i+1}-v_i\leq\Delta_i.
+\]
+A nonempty length chain has top selected point $(v_i,d_i)$. It is dominated by a selected point at an earlier index exactly when $h_{i-1}=h_i$ (if $i>1$), and at a later index exactly when $v_{i+1}=v_i$ (if $i<t$). Indeed earlier heights are nondecreasing, and later valuations are nondecreasing, so equality with any earlier or later index already occurs at its nearest neighbor. For an empty chain no maximal element is present. Thus writing $h_0=0$ gives exactly the local maximal criterion
+\[
+L_iR_i,\quad L_i=\mathbf1_{h_i>h_{i-1}},\quad
+R_i=\mathbf1_{i=t\text{ or }v_{i+1}>v_i}.
+\]
+The strict left inequality also ensures nonemptiness. All other selected points are dominated within their length chain.
+
+Define the unary threshold cost
+\[
+U_i(v)=\sum_{r=v}^{d_i-1}(\gamma_{(r,d_i)}-m_i\log p).
+\]
+These arrays require $O(n)$ suffix-sum operations. Energy \eqref{energy} becomes the sum $\sum_i U_i(v_i)+\sum_i q_i L_iR_i$ subject to \eqref{feas}.
+
+\section{Exact linear arithmetic dynamic program}
+Let $D_i(v,L)$, for $0\leq v\leq d_i$ and $L\in\{0,1\}$, be the smallest cost of a feasible prefix ending with $v_i=v$ and $L_i=L$. It includes unary costs through $i$ and maximal penalties only through $i-1$. Impossible states are $+\infty$. Initialize
+\[
+D_1(v,\mathbf1_{v<d_1})=U_1(v),
+\]
+with all other states impossible. For a step from $i$ to $i+1$, write $\Delta=\Delta_i$, $w=v_{i+1}$, and put
+\[
+Q_i(v)=\min_L D_i(v,L),\qquad
+Z_i(v)=\min_L\{D_i(v,L)+q_iL\},
+\]
+taking both arrays as $+\infty$ outside $0\leq v\leq d_i$. The exact recurrences are
+\begin{align}
+D_{i+1}(w,0)&=U_{i+1}(w)+Z_i(w-\Delta),\label{dp0}\\
+D_{i+1}(w,1)&=U_{i+1}(w)+
+ \min\left\{ Q_i(w),\ \min_{w-\Delta+1\leq v\leq w-1} Z_i(v)\right\}.\label{dp1}
+\end{align}
+The inner minimum is over integer indices and is $+\infty$ if empty. To check the formulas, feasibility allows $w-\Delta\leq v\leq w$. The next flag is zero exactly when $w-v=\Delta$, so current right flag is one and $q_iL$ is paid; this is \eqref{dp0}. Otherwise the next flag is one. Equality $v=w$ incurs no current penalty, yielding $Q_i(w)$; the remaining predecessor indices pay $q_iL$, giving \eqref{dp1}. Invalid boundaries are handled by the infinite array values, including $w-\Delta<0$. When $\Delta=1$ the inner window is empty. Thus induction over the prefix proves that the recurrences are exact. Termination gives
+\[
+\min_{v,L}(D_t(v,L)+q_t L),
+\]
+since the final right flag is one.
+
+The only nonconstant-time expression per index $w$ is the sliding-window minimum in \eqref{dp1}. Process $w$ in increasing order, using a monotone deque of valid predecessor indices ordered by increasing $Z_i(v)$. Remove expired indices $v<w-\Delta+1$, append new valid $v=w-1$, and when appending discard from the back any index with no smaller value. The front supplies a minimum and its index; every index is appended and removed at most once. Hence the entire step costs $O(d_i+d_{i+1}+1)$ additions and comparisons. The sum over all steps is $O(n)$, including all unary precomputations. At each minimum retain one achieving predecessor with a fixed tie rule, then follow backpointers from the terminal minimum. This reconstructs an optimal codeword in $O(n)$ time and workspace. Only $O(d_t)$ live numeric storage is needed if reconstruction is not requested.
+
+This count assumes real-arithmetic/comparison access to the finite unary and prior weights, with $t$ prior logarithms and input weights precomputed. It is linear in the \emph{explicit} orbit-code length $n$; it does not claim a bit algorithm for arbitrary real likelihoods or a runtime polynomial in $\log n$ for a compressed observation.
+
+\subsection{Exact rational likelihoods, including zeros}
+For a rational memoryless channel, use products instead of logarithms. Denote by $P(y_{i,r}\mid b)$ the probability of the observed symbol at position $(r,d_i)$ conditional on bit $b$. Define
+\[
+U_i^\times(v)=p^{m_i(d_i-v)}
+\prod_{r\geq v}P(y_{i,r}\mid1)\prod_{r<v}P(y_{i,r}\mid0).
+\]
+Prefix and suffix products compute these arrays without division, including zero likelihoods. Replace minima with maxima and additions with multiplications in \eqref{dp0}--\eqref{dp1}; replace the penalty $q_iL$ by the factor $(1-p^{-m_i})^L$. Infeasible histories are marked separately, so a feasible zero weight is not confused with the absence of a history. The resulting recurrence uses sliding-window maxima, has the same correctness proof, and maximizes exactly the product likelihood times \eqref{orbit}. If every feasible weight is zero, report that the observation has probability zero under the model.
+
+Precomputing $p^{m_i}$ by repeated squaring and its successive powers costs $O(n+\sum_i\log(m_i+1))$ arithmetic operations, as does the complete rational decoder. If $R=\sum_i m_i d_i$ and $B$ is the total bit length of explicit rational likelihood entries, every intermediate posterior comparison is between rationals with numerator and denominator of bit length $O(R\log p+B)$: each coordinate contributes at most once and each chain has at most one maximal penalty. Exact addition-free products and rational comparisons therefore have polynomial bit complexity in these quantities. For an explicit partition list of rank $r=\sum_i m_i$, $R\leq rn$, giving a polynomial bound in $n,r,\log p,B$. Binary-compressed multiplicities can have exponentially large $R$, so no compressed-input bit-polynomial assertion is made.
+
+\section*{Verification and scope}
+The supplementary standard-library program \texttt{verify\_map.py} implements the rational sliding-window recurrence and reconstructs a maximizing ideal. It compares the result with exhaustive enumeration in 160 exact randomized small instances, checking ideal closure and maximal elements directly rather than reusing the transition characterization. It also verifies orbit-size frequencies in three small groups by direct enumeration of the valuation-generated ideals. Run
+\begin{verbatim}
+python3 verify_map.py
+\end{verbatim}
+to reproduce these checks. They supplement the general proof, not replace it.
+
+The result answers the MAP optimization problem for the indicated orbit codes for every partition and prime, including exactly when the natural objective is modular and when ordinary projected graph-cut energies cannot represent it. It does not address pairs or tuples of group elements, arbitrary second representations, or nonabelian orbit codes. The prior orbit-size formula and uniform-orbit maximum-likelihood cut algorithm are explicitly credited. The manuscript was developed with substantial AI assistance and underwent internal mathematical audits; external peer review and independent novelty assessment remain pending.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BR} A.~Bazaz and R.~Raja, \emph{Convex Geometry of Automorphism Orbit Codes}, arXiv:2612.42164v1 (2026). \href{https://arxiv.org/abs/2612.42164}{arXiv:2612.42164}.
+\bibitem{DP} K.~Dutta and A.~Prasad, \emph{Degenerations and orbits in finite abelian groups}, J. Combin. Theory Ser. A 118 (2011), 1685--1694.
+\href{https://arxiv.org/abs/1005.5222}{arXiv:1005.5222}.
+\bibitem{MR} S.~Mesnager and R.~Raja, \emph{On order ideals in orbit codes of finite Abelian groups: Results and impacts}, Discrete Math. 349 (2026), 114727.
+\href{https://doi.org/10.1016/j.disc.2025.114727}{doi:10.1016/j.disc.2025.114727}.
+\end{thebibliography}
+\end{document}
