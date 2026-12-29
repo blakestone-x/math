@@ -13,3 +13,6 @@ This is not merely a bound on the Wachspress denominator: the older Baumbach–F
 - [Prior Wachspress-denominator result](https://arxiv.org/abs/2508.04275)
 
 AI-assisted result with independent internal mathematical review, not external peer review. Separate residual-flat Conjecture 2.14 is not claimed.
+
+
+[Lean 4 local algebra and complete flag degree telescope](lean/README.md) verified, with actual polynomial leading-coefficient and repeated-factor results; geometric inputs remain prose.

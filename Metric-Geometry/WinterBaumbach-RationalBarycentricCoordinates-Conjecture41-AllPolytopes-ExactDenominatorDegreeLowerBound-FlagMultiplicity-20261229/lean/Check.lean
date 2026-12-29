@@ -1,0 +1,24 @@
+import Full
+#print axioms FlagDenominator.coeff_fiber
+#print axioms FlagDenominator.fiber_mul_parallel
+#print axioms FlagDenominator.split_ne_zero
+#print axioms FlagDenominator.first_nonzero
+#print axioms FlagDenominator.order_mul_left_const
+#print axioms FlagDenominator.firstCoeff_mul_left_const
+#print axioms FlagDenominator.order_bound_from_coeff
+#print axioms FlagDenominator.coeff_transfer
+#print axioms FlagDenominator.factor_survives
+#print axioms FlagDenominator.coeff_degree_bound
+#print axioms FlagDenominator.parallel_degree_loss
+#print axioms FlagDenominator.precision_power_dvd
+#print axioms FlagDenominator.facet_power
+#print axioms FlagDenominator.nonfacet_power
+#print axioms FlagDenominator.prime_product_power
+#print axioms FlagDenominator.parallelProduct_constant
+#print axioms FlagDenominator.parallelProduct_degree
+#print axioms FlagDenominator.parallelProduct_nonzero_const
+#print axioms FlagDenominator.local_flag_loss
+#print axioms FlagDenominator.flag_accounting
+#print axioms FlagDenominator.flag_bound
+#print axioms FlagDenominator.inherited_product
+#print axioms FlagDenominator.local_flag_loss_of_factors

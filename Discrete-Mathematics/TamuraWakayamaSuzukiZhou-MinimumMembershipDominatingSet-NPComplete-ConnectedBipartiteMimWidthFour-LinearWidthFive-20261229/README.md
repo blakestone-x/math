@@ -8,3 +8,6 @@ An affirmative hardness answer to the open mim-width-alone tractability question
 - `node verify.js` reproduces exact small-instance and cut checks.
 
 Independent AI-assisted research; internal audits are not external peer review.
+
+
+[Prior-derived d-octopus extension and layered dominating profile](OctopusLayeredProfile.md): a separate exact XP and membership upper-bound companion using earlier BFS methods.
