@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Nash welfare maximization is hard to approximate\\in degree-four fractional hedonic games}
+\author{Blake Stone\\ \small Independent research, with OpenAI AI-assisted proof development}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Ma, Hu, Chen, Lin and Zhang ask whether Nash social welfare maximization in simple symmetric fractional hedonic games is intractable or hard to approximate on graphs of maximum degree four. We prove NP-completeness of the exact threshold $2/3$ and constant-factor inapproximability, even on connected simple $4$-regular $K_4$-free graphs. We exploit a uniform welfare loss for every coalition other than a triangle and give a robust partial-packing analysis of the classical fan-and-cloud triangle-partition reduction. A perfect-completeness bounded-occurrence satisfiability gap then transfers to Nash welfare. The source's separate subcubic question remains open here.
+\end{abstract}
+
+\section{The problem and the result}
+For a finite simple connected graph $G=(V,E)$ of order $N$, the simple symmetric fractional hedonic game assigns utility
+\[
+\mu_{\mathcal P}(v)=\frac{\deg_{G[S]}(v)}{|S|}
+\]
+to $v$ in its coalition $S$ of a partition $\mathcal P$ of $V$. The Nash social welfare is the geometric mean
+\[
+\operatorname{NSW}(\mathcal P)=\prod_{v\in V}\mu_{\mathcal P}(v)^{1/N}.
+\]
+In particular singleton coalitions have utility zero. This is the unconstrained game of Ma et al.~\cite{ma}, Definition 1, with arbitrary coalition sizes. Their Section 6.2 proves a fixed approximation gap at maximum degree five; Section 8 explicitly leaves maximum degree four and maximum degree three open, including the analogous constant-factor hardness question.
+
+\begin{theorem}\label{main}
+There is an absolute constant $\eta>0$ such that, even on finite connected simple $4$-regular $K_4$-free graphs, it is NP-hard to distinguish
+\[
+\max_{\mathcal P}\operatorname{NSW}(\mathcal P)=\frac23
+\qquad\text{from}\qquad
+\max_{\mathcal P}\operatorname{NSW}(\mathcal P)
+\le\frac23\left(\frac{24}{25}\right)^\eta .
+\]
+Consequently the decision problem at threshold $2/3$ is NP-complete, and for some constant approximation factor strictly greater than one it is NP-hard to approximate the optimum welfare. In particular there is no polynomial-time approximation scheme unless $\mathrm P=\mathrm{NP}$.
+\end{theorem}
+
+Aziz et al.~\cite{aziz}, Theorem 4, previously used triangle partition to establish general Nash welfare hardness on tripartite graphs. The bounded-degree triangle partition construction is also classical, due to van Rooij, van Kooten Niekerk and Bodlaender~\cite{vanrooij}. We use their fan-and-cloud reduction explicitly and prove the quantitative defect estimate for \emph{arbitrary partial triangle packings} needed for a constant Nash welfare gap at degree four. We do not claim either the original triangle-partition reduction or general Nash hardness as new.
+
+\section{Every nontriangle coalition incurs a uniform loss}
+For a coalition $S$ of size $s>0$, let
+\[
+w(S)=\frac{\left(\prod_{v\in S}\deg_{G[S]}(v)\right)^{1/s}}{s}.
+\]
+Then $\operatorname{NSW}(\mathcal P)=\prod_{S\in\mathcal P} w(S)^{|S|/N}$.
+
+\begin{lemma}\label{local}
+Let $G$ be connected and $K_4$-free, of maximum degree at most four and order $N>6$. A coalition inducing a triangle has welfare $w(S)=2/3$. Every other coalition satisfies
+\[
+w(S)\le \frac{16}{25}=\frac23\cdot\frac{24}{25}.
+\]
+\end{lemma}
+\begin{proof}
+For $s=1$, $w=0$; for $s=2$, $w\le1/2$. A nontriangle on three vertices has at most two edges, so the arithmetic mean upper bound gives $w\le4/9$. On four vertices, $K_4$-freeness gives at most five edges and $w\le10/16$. On five vertices there are at most eight edges, since a graph with nine or ten edges includes a four-clique. Hence $w\le16/25$.
+
+For $s=6$, connectedness and $N>6$ imply that some vertex of $S$ has a neighbor outside $S$, so its internal degree is at most three while the others have degree at most four. Therefore
+\[
+w(S)\le\frac23(3/4)^{1/6}<\frac23(24/25),
+\]
+where the strict inequality follows from $(24/25)^6\ge1-6/25=19/25>3/4$. For $s\ge7$ all utilities are at most $4/7$. The assertion follows in every case.
+\end{proof}
+
+It follows that $\operatorname{NSW}\le2/3$, with equality precisely for a perfect triangle partition. Moreover, if every disjoint triangle packing leaves at least $\eta N$ vertices uncovered, any coalition partition must have at least $\eta N$ vertices in nontriangle coalitions. By Lemma~\ref{local}, its welfare is at most $(2/3)(24/25)^\eta$. This argument permits every possible coalition, not merely stars or cliques.
+
+\section{The bounded-occurrence satisfiability gap}
+By the classical bounded-occurrence gap theorem, in the form of Feige~\cite{feige}, Proposition 2.1.2 (MAX 3SAT-5), there is $\varepsilon>0$ such that it is NP-hard to distinguish satisfiable three-literal CNF formulas from formulas where every assignment violates at least $\varepsilon m$ of the $m$ clauses. Each variable appears exactly five times, and each clause contains three distinct variables. We explain the transformations preserving a constant gap, connectedness, and perfect completeness.
+
+First make the variable--clause incidence graph connected. Discard unused variables; if the formula has $r$ components, choose one variable $x_j$ in component $j$ for $1\le j\le r$ and add clauses
+\[
+(x_j\lor x_{j+1}\lor z_j),\qquad 1\le j<r,
+\]
+where each $z_j$ is fresh. The added clauses can always be simultaneously satisfied by setting all $z_j$ true, and the old unsatisfied-clause lower bound remains valid. As $r\le m$, the new clause count $m'$ satisfies $m'\le2m$. Each variable now occurs at most seven times.
+
+An exact-one clause $E(a,b,c)$ is satisfied when precisely one of its three signed literals is true. Replace each OR clause on literals $\ell_1,\ell_2,\ell_3$ by
+\[
+E(a_1,a_2,a_3),\qquad E(a_i,\neg\ell_i,d_i)\quad (i=1,2,3),
+\]
+using fresh selector and slack variables in each replacement. All four clauses are satisfiable together exactly when the original OR clause is satisfied: the true selector forces its corresponding old literal true, and conversely one true old literal can be selected and every slack uniquely set to achieve the required sum one. Every violated OR clause therefore forces at least one violated exact-one clause. The replacement preserves incidence connectedness and the bound of seven occurrences (fresh variables occur at most twice).
+
+Finally, duplicate each exact-one clause threefold, treating copies as distinct clause occurrences. Every variable's positive and negative occurrence counts $f_+(x),f_-(x)$ are now divisible by three, and its total count satisfies
+\[
+f(x)=f_+(x)+f_-(x)\le B,\qquad B=21.
+\]
+The formula consists of $M=12m'$ clauses; every assignment on a NO instance violates at least $3\varepsilon m$, hence at least $\gamma M$ clauses for $\gamma=\varepsilon/8$. All YES clauses can still be satisfied, each clause has three distinct variables, and the incidence graph is connected.
+
+\section{The classical 4-regular fan-and-cloud graph}
+We detail the construction from van Rooij et al.~\cite{vanrooij}, Lemma 8 and Theorems 9--10, to make its structural properties and our gap argument transparent.
+
+\subsection{Variable clouds}
+For each variable $x$, build a collection of triangles arranged as a tree: neighboring triangles share exactly one vertex, nonneighbors are disjoint, and no vertex is shared by more than two triangles. A vertex belonging to exactly one triangle is called a port; others are called shared vertices. Bipartition the triangle tree into black and white triangles, associating black ports with positive literal occurrences and white ports with negative occurrences.
+
+If just one of $f_+(x),f_-(x)$ is nonzero, start with a single triangle of the corresponding color, with three ports. If both counts are positive, start with a path of four triangles glued successively at distinct vertices. Each endpoint triangle has two ports, each internal triangle one, so the alternating colors have three ports apiece. These are the appropriate initial counts, since each nonzero target count is at least three.
+
+To increase a positive port count of either color by three, select a port of that color. Glue a new opposite-color triangle at the port, and glue two further triangles of the original color, one at each of the new triangle's other vertices. The old port becomes shared, the new opposite-color triangle has no ports, and the two new original-color triangles supply four new ports, for a net increase of three. The same tree structure persists, so repetition gives exactly the desired counts. Assign the ports of each color bijectively to occurrences of the corresponding sign.
+
+Every port has degree two within its cloud, while every shared vertex has degree four. A cloud with $f(x)$ ports has exactly $2f(x)-3$ vertices: this holds for both initial clouds, and each extension adds six vertices and three ports. Each cloud is connected.
+
+\subsection{Clause fans and the full graph}
+For a clause $C$, create two private vertices $a_C,b_C$, join them to one another and join both to the three ports of its literal occurrences. These three ports belong to distinct clouds because each clause has three distinct variables. They are therefore pairwise nonadjacent. This is the classical fan gadget.
+
+All clouds are initially disjoint, fans have distinct private central vertices, and no extra edges are present. Every central vertex has degree four. Every port gains two edges to the unique fan for its occurrence, making its degree four, while shared vertices retain degree four. Thus the resulting graph is simple and $4$-regular. It is connected by incidence connectedness, and its number of vertices is
+\[
+N=\sum_x(2f(x)-3)+2M=8M-3\,|\{x\}|\le8M.
+\]
+Here $N>6$ since already there are $M\ge12$ fans.
+
+Every triangle is either a cloud triangle, or a fan triangle consisting of the two central vertices of a clause and one of its ports. Indeed, within a cloud every simple cycle lies in one triangle block, since blocks meet at cut vertices. Between different clouds there are no edges. A triangle containing a fan center must contain its partner center, because the center's three port neighbors are pairwise nonadjacent. No center belonging to another fan is its neighbor. This also proves $K_4$-freeness: within a cloud all cliques lie in triangles, and a four-clique through a fan center would require two adjacent ports of the same fan.
+
+\section{A constant defect bound for partial triangle packings}
+If the exact-one formula is satisfiable, choose all black cloud triangles for variables set false, and all white cloud triangles for variables set true. These chosen triangles are disjoint and cover every shared vertex exactly once. A port is unoccupied by a cloud triangle precisely when its literal is true. In each clause exactly one port is unoccupied, so choose the fan triangle through it. All vertices are now covered by disjoint triangles, proving perfect completeness.
+
+Conversely, consider \emph{any} packing of disjoint triangles in the graph, leaving $U$ uncovered vertices. Call a cloud good if every one of its vertices, including its ports, belongs to a chosen triangle; otherwise it is bad. A good cloud has every shared vertex covered by exactly one of the two triangles meeting there (no fan uses a shared vertex). Thus along the triangle tree every pair of neighboring triangles has opposite selection status, forcing all black or all white triangles selected. The one-triangle tree also has precisely these two possibilities. Set the corresponding variable false if the black triangles are selected and true if the white triangles are selected. Every port of a good cloud is in its fan triangle exactly when its corresponding literal is true, by the complete triangle classification and the good-cloud condition. Set bad variables arbitrarily.
+
+There are at most $U$ bad clouds because each contains an uncovered vertex and clouds are disjoint. Likewise call a fan good if both central vertices are covered. Since every triangle through a center uses both centers, a good fan selects exactly one triangle and a bad fan has an uncovered center. There are at most $U$ bad fans.
+
+A clause with good fan and all three clouds good is satisfied: its unique fan triangle selects one port, whose literal is true, while the other two cannot select a fan triangle and hence their literals are false. Therefore the assignment just constructed violates at most
+\[
+\#\{\text{bad fans}\}+\sum_{x\ \text{bad}} f(x)\le(B+1)U
+\]
+clauses. In a NO instance, every assignment violates at least $\gamma M$ clauses. As $N\le8M$,
+\[
+U\ge\frac{\gamma M}{B+1}\ge \eta N,
+\qquad
+\eta=\frac{\gamma}{8(B+1)}=\frac{\varepsilon}{64(B+1)}>0.
+\]
+The estimate holds for arbitrary partial packings, and supplies the constant gap absent from a mere exact triangle-partition decision reduction.
+
+\section{Conclusion}
+Combining the perfect-completeness and defect bounds with Lemma~\ref{local} proves the gap in Theorem~\ref{main}. An approximation with any fixed factor $\alpha$ strictly between $1$ and $(25/24)^\eta$ would distinguish the two cases using a fixed rational separator between the YES lower guarantee and the NO upper bound. This comparison can be implemented exactly by raising the rational threshold to the $N$th power.
+
+For exact decision at threshold $2/3$, a proposed partition is a polynomial-size certificate. Compare the rational product of its $N$ utilities against $(2/3)^N$ by cross multiplication; the integers have $O(N\log N)$ bits. Thus the restriction is in NP and the reduction proves NP-completeness.
+
+The fixed degree-four complexity and constant-factor inapproximability questions of Ma et al.\ are answered; their separate degree-three question is not settled by this argument. We state the constant approximation gap explicitly, rather than claiming APX-completeness or a formal L-reduction for the geometric-mean objective.
+
+\begin{thebibliography}{9}
+\bibitem{ma} J. Ma, M. Hu, Y. Chen, G. Lin, and A. Zhang,
+\emph{Approximation algorithms for social welfare maximization in fractional hedonic games}, arXiv:2612.43830v1 (2026), Sections 6.2 and 8.
+\href{https://arxiv.org/abs/2612.43830}{Primary preprint}.
+\bibitem{aziz} H. Aziz, S. Gaspers, J. Gudmundsson, J. Mestre, and H. T\"aubig,
+Welfare maximization in fractional hedonic games,
+\emph{IJCAI 2015}, 461--467, Theorem 4.
+\href{https://ijcai.org/proceedings/2015/71}{Proceedings}.
+\bibitem{vanrooij} J. M. M. van Rooij, M. E. van Kooten Niekerk, and H. L. Bodlaender,
+Partition into triangles on bounded degree graphs,
+\emph{Theory Comput. Syst.} 52 (2013), 687--718.
+\href{https://doi.org/10.1007/s00224-012-9412-5}{DOI}.
+\bibitem{feige} U. Feige,
+A threshold of $\ln n$ for approximating set cover,
+\emph{J. ACM} 45 (1998), 634--652, Proposition 2.1.2.
+\href{https://courses.cs.duke.edu/spring07/cps296.2/papers/p634-feige.pdf}{Full text}.
+\end{thebibliography}
+\end{document}

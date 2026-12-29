@@ -1,0 +1,3 @@
+# Internal audit
+
+Two independent hard audits of exact 14,308-byte proof checked literal geometric Nash welfare definition, Feige Prop2.1.2 source perfect completeness/constant gap, bounded occurrence and connectivity bridge/selector clauses, fan/cloud construction and degree4 regularity, exact triangle classification and K4-freeness, arbitrary partial triangle packing to assignment gap, coalition-size welfare bound 16/25 away from triangles and exact threshold via integer product. Both passed. Direct source current §8, rolling90d/24m/historical, own/Kelvin, WRS exact source/topic no matching degree4 welfare gap. Source Δ5, earlier Aziz and van Rooij/Feige classical reductions credited. Internal audits not external peer review.

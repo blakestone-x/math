@@ -15,6 +15,12 @@
 - **[Exact finite-dimensional passive heat trace rank criterion](Analysis/Liu-Wu-Passive-Heat-Trace-Generic-Finite-Dimensional-Rank-20261229/README.md):** generic nonnegative reference for arbitrary finite 3D absorption and time-contrast spaces and admissible fixed nonnegative q*, source visibility exactly the full-rank method condition. [Lean finite evaluation selection](Analysis/Liu-Wu-Passive-Heat-Trace-Generic-Finite-Dimensional-Rank-20261229/Lean/EvaluationQuotient/README.md); source PDE trace and Runge prior, no global identifiability/noise claim.
 
 
+### New proof candidates for outside review (29 December, 07:13 CST)
+
+- **[Infinite discrete spectrum of mixed fractional half-cylinders](Analysis/Ignatev-Nazarov-Nichitenko-Tursunbaev-Fractional-Half-Cylinder-Infinite-Discrete-Spectrum-20261229/README.md):** universal negative answer to source uniqueness conjecture (every bounded Lipschitz base, all s and both boundary forms), quantitative lower counting law. Source one-eigenvalue proof and threshold credited.
+- **[Nash fractional hedonic welfare at degree four](Discrete-Mathematics/Ma-Hu-Chen-Lin-Zhang-Nash-FHG-Degree-Four-Constant-Gap-20261229/README.md):** exact NP-hard threshold and constant approximation gap even connected K4-free 4-regular graphs. Degree3 open; classical gadgets prior.
+
+
 ### New proof candidates for outside review (29 December, 07:10 CST)
 
 - **[Spatial ALOHA stationary escape](Probability/Chebunin-Foss-Turlikov-Spatial-ALOHA-Stationary-Escape-20261229/README.md):** vanishing departure radius, exact compact limit and strict-supercritical criterion under batch accessibility; Bernoulli exception; classical threshold prior.
