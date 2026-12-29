@@ -1,0 +1,82 @@
+---
+title: "Dual clique recognition and a canonical stellar-contraction core"
+author: "Kelvin mathematical research lane"
+date: "29 December 2026 | internally audited research draft"
+abstract: "For any closed normal simplicial pseudomanifold of dimension at least two, every facet-ridge clique corresponds to a face with a minimal simplex-boundary link. Cliques of the facet cardinality identify precisely the removable degree-minimal stars, with one simplex-boundary exception. Contraction preserves graph-labeled realizations and PL type; all contraction sequences have isomorphic terminal cores. Stacked sphere dual graphs consequently reconstruct uniquely among closed normal pseudomanifolds. Together with Cartesian join rigidity, this restricts reconstruction counterexamples to clique-free, Cartesian-prime graphs. We give explicit nonnormal obstructions and exact corroboration. Classical vertex collapse and forward truncation are credited."
+---
+
+# Context and prior art
+
+Bagchi and Datta [1], Lemmas 4.3–4.4, already prove the ordinary degree-minimal vertex collapse and separation properties in normal pseudomanifolds; Shi and Wang [2] recently restate these facts. Ceballos and Doolittle [3], Section 6 Strategy 1, show forward stellar subdivision as dual graph vertex truncation and discuss graph automorphisms that fail to lift to simplicial automorphisms. Blind–Mani/Kalai reconstruct simple polytopes, and Yang [4] reconstructs shellable simplicial spheres; reconstruction of stacked spheres within the sphere/polytopal category is therefore not a new claim.
+
+Here the graph itself recognizes all minimal links and eligible inverse moves, not merely the forward operation. We preserve fully graph-labeled realization ambiguity and show canonical terminal core up to isomorphism. This restricts Ceballos–Doolittle's Question 7.6, but does not settle it. Targeted second primary-source searches on 29 December 2026 did not find the same general graph-labeled inverse theorem; priority remains provisional. 
+
+# Scope and precise results
+
+Fix d≥2 and r=d+1. Let X finite pure d-dimensional closed normal simplicial pseudomanifold, meaning every ridge in exactly two facets, facet-ridge graph connected, links of faces of codimension≥2 connected (equivalently strongly/facet-ridge connected; standard normality). For clarity can assume explicit facet-ridge connectivity of all links; follows from normality, see Bagchi–Datta below. Closed connected integral or mod-2 homology manifolds and closed triangulated topological manifolds qualify (links local homology spheres, their top mod2 cycle rank1 implies facet-ridge connectivity); no claim for arbitrary weak pseudomanifolds.
+
+**Theorem A.** For every k=2,...,r+1, k-cliques (not necessarily maximal) in G=FR(X) correspond bijectively to faces σ of cardinality r+1−k whose link is the boundary of a simplex on exactly k vertices. Map clique to intersection of its facets. k=2 ridge tautology; k=r+1 empty face only possible when X is simplex boundary. In particular graph determines counts of minimal-simplex-boundary links in every codimension, including degree-r vertices.
+
+**Theorem B.** If G≠K_{r+1}, every r-clique is exactly the facet set of a vertex v with link boundary(U) on r vertices U, U absent as a facet. Inverse stellar contraction removes v and replaces the join of v and boundary(U) by simplex U; it preserves normality and PL homeomorphism type of underlying polyhedra (hence homology and actual topological manifold classes), and its FR graph is precisely simple contraction of the clique to single vertex, with r distinct outside neighbors. Converse ordinary facet stellar subdivision (graph truncation) known.
+
+**Theorem C.** For any graph G having a closed normal realization, fix an r-clique C and assume G≠K_{r+1}. Let G' be clique contraction. There is a bijection between isomorphism classes of graph-labeled closed normal realizations of G and G', preserving PL type. A graph-labeled realization is (X,φ:G→FR(X)), and equivalence requires simplicial isomorphism respecting each facet label. Thus any specified graph isomorphism carrying clique to clique extends to a simplicial isomorphism iff the contracted graph isomorphism does. Unique if it exists. This is stronger and more precise than preserving unmarked realizability. Iterative graph-only clique contractions (stop at K_{r+1} or when no r-clique) terminate in canonical irreducible core graph up to isomorphism, independent of choices. Complex core is canonical up to simplicial isomorphism for each realization, not necessarily same literal vertex set. For any chosen contraction sequence, labeled realization ambiguity exactly equals that of final core and underlying PL types agree.
+
+Consequences: every graph of a stacked d-sphere has unique simplicial realization among *all* closed normal pseudomanifolds; every graph isomorphism to such realization uniquely extends. Proof via chosen backwards stellar sequence to simplex boundary. This is stronger than classical stacked reconstruction within spheres or polytopes, not a new proof of those known cases. More generally any strongly reconstructible core passes property to arbitrary repeated facet subdivisions; any hypothetical sphere vs nonsphere topological-manifold graph counterexample to Ceballos–Doolittle Q7.6 reduces to a clique-free (no r-clique) and Cartesian-prime graph with same property, using earlier dual Cartesian theorem (which already excludes product graphs for nonspheres). For PL/combinatorial sphere Kalai conjecture one may additionally split nontrivial Cartesian factors and recurse in lower dimensions, so enough to solve clique-free Cartesian-prime sphere graphs. Topological sphere factors need not be actual spheres (double suspension obstruction).
+
+# Proof A: Johnson clique classification and saturated links
+
+Facets are distinct r-element sets; adjacency iff intersection r−1. For k≥3 choose first two F=S∪{x}, F'=S∪{y}, |S|=r−1 and distinct x,y outside. Another facet adjacent to both either contains S and adds z outside S,x,y (star type), or omits exactly one s from S and contains both x,y (top type). Indeed if it omits any S vertex, intersection bound forces both external vertices and exactly one omission; otherwise it is star type. A third of star and a third of top type cannot be adjacent (intersection exactly r−2), so no mix. Also all-star clique k≥3 shares ridge S in ≥3 facets, contradicting closed condition. 
+
+Thus the clique is entirely top, each facet an r-subset of common T=S∪{x,y}, |T|=r+1. Distinct facets omit distinct vertices, k≤r+1. Their union T, intersection σ is T minus the set U of k omitted labels, so |σ|=r+1−k. Facets containing σ include exactly proposed family σ∪(U\{u}) for u∈U. In link_X σ, these k facets are the boundary boundary(U). For k≥3 every ridge of those facets already lies in exactly two of them, and link is closed pseudomanifold with connected dual graph (if σ empty use X itself); therefore no further facet can lie in that link, as this family forms a whole saturated connected dual component. Thus link exactly boundary(U). k=2 trivial two ridge neighbors, singleton link facets with empty ridge in exactly two; σ common ridge. Conversely for any σ with such link, all cofacets are exactly σ∪(U\{u}), pairwise adjacent, so define a k-clique whose intersection precisely σ; bijection. Includes nonmaximal cliques. If k=r+1 then σ empty, link=X, entire boundary of simplex, dual K_{r+1}. More generally if k<r, this identifies potential bistellar support the join of σ and boundary(U), but admissibility of bistellar move needs U not already a face; not asserted detectable from graph.
+
+# Proof B: inverse graph truncation
+
+Take k=r, σ singleton v, U size r. X has star(v)=the join of v and boundary(U), and no other v-containing facets. If U already a facet, then U and these r facets form full boundary of simplex on U∪{v}; every ridge already saturated, connected FR forces whole X, contrary to G≠K_{r+1}. So U absent. 
+
+Replacing the star by U gives pure complex X' with all other facets retained. Along each ridge U\{u}, one v-star facet and one outside facet originally incident, after contraction U and same outside incident. All ridges containing v removed; all others unchanged. Hence closed. Dual graph connectivity preserved by contraction: each clique member has r−1 internal neighbors and exactly one external neighbor. No outside facet can neighbor two members: outside facet lacks v, so it would contain two distinct (r−1)-subsets of U, their union U, forcing it to equal absent facet U. Thus r pairwise distinct outside neighbors, simple contraction creates no parallel edges or loops. Graph adjacency outside unchanged. 
+
+Normality of X': for any retained face η not contained U, its link unchanged. For η⊆U proper, old link has stellar subdivision of simplex U\η at v, and new link reverses this. Its ridge counts are maintained and dual connectivity preserved by contracting corresponding connected clique of link facets (if |U\η|=1, simply replaces singleton link vertex with another that was absent). For faces of codim≥2 these link complexes have positive dimension, so same argument ensures normality. Whole X' dual connected already. 
+
+**PL type.** X is literally stellar subdivision of simplex facet U in X', with v new and its entire star standard subdivision; inverse preserves polyhedron PL type, no ambient PL-manifold assumption. Thus TOP manifold, homology manifold, sphere etc preserved.
+
+# Proof C: labeled reconstruction equivalence, confluence
+
+Fix graph G with labeled vertices and chosen clique C. In any labeled normal realization X, B recovers v and U canonically from intersection/union of clique facets, contracts and labels resulting new facet by contracted graph vertex. 
+
+Conversely, any labeled normal realization X' of G' has designated facet U at that vertex, stellarly subdivide by new vertex v, assign each new facet F_u=v∪(U\{u}) the unique label in C whose external neighbor corresponds to the unique old facet adjacent across U\{u}. This labeling is well-defined bijective by distinct outside-neighbor property of G and ordinary facet-ridge bijection. These operations are inverse up to label-preserving simplicial isomorphism. 
+
+In particular, if a graph isomorphism between two X's maps C→C', any inducing simplicial isomorphism maps recovered v,U accordingly and descends. Conversely if contracted graph iso induced by simplicial map, it sends contracted facet U and its ridge labels to matching facet U' and ridge labels, so uniquely lifts sending new v→v' and all others as contracted map. It induces original graph iso including individual clique labels, because external neighbor labels determine which new facet. Uniqueness of any inducing simplicial map follows even generally: if a simplicial automorphism fixes every facet, then fixes each ridge (intersection of its two facets), and each vertex of any facet is the unique complement of its omitted ridge, so fixes each vertex. Thus no unmarked reconstruction fallacy.
+
+**Confluence.** Characterize all eligible v by degree r/minimal link. Suppose two eligible distinct v,w adjacent, w∈U_v. For each x∈U_v\{w}, since r≥3, some v-star facet contains w and x (omit any other U label). Thus w neighbors all x plus v, total r distinct; its link vertex set U_w has precisely r elements, so U_w=(U_v\{w})∪{v}. The facet in w-star missing v is U_v itself, forbidden for eligible v; contradiction. So eligible vertices pairwise nonadjacent outside base. Their stars facet-disjoint. Contracting v leaves star(w) intact because U_v lacks w. 
+
+If U_v≠U_w, contraction adds U_v not U_w, so w remains eligible, operations commute exactly by deleting disjoint stars and adding distinct facets. If U_v=U_w=U, both stars form the suspension of boundary(U), a closed saturated subset; connected FR implies whole X this suspension. Contract either, obtain boundary simplex on other apex+U, both isomorphic and terminal. Graph exceptional is two r-cliques linked by perfect matching. 
+
+Thus all one-step alternatives have common descendant up to iso (after other step or both same base). Each contraction reduces vertex count1 and graph size r−1≥2. Induction on size implies unique terminal core up to iso: any two sequences first edges either same or can reach common descendant, whose terminal result agrees by smaller-size induction; this is finite local-confluence argument. Graph-only argument valid since every chosen clique contraction preserves some normal realization and all pairs correspond to these two cases, descendants graphs isomorphic. No assertion same literal remaining vertices in exceptional case. No assertion that the canonical core's realization is independent of the realization of G; B/C give exact ambiguity transport along chosen contraction sequence.
+
+# Normality genuinely necessary: explicit counterexample
+
+Take d≥2 crosspolytope boundary with two disjoint opposite facets U,V. Stellarly subdivide each with new distinct apices v,w. Identify v and w as one vertex z, keeping all other labels/facets. Their neighbor sets U,V disjoint, so all new shared facet intersections resulting from identification have size≤1<d, hence no FR adjacency changes. Every ridge still has exactly two facets; no duplicate facets and connected dual graph retained. Link(z)=boundary(U) disjoint-union ∂V, disconnected. G still contains each r-clique of subdivided facet, neither is full star of z; inverse contraction would remove only half star, not delete z, contradicting B without normality. In particular stacked sphere graph protection stated only normal pseudomanifolds, homology/topological manifolds.
+
+# Independent exact tests
+
+Deterministically generated 120 complexes from simplex and crosspolytope boundaries dimensions2..5 with 0..5 randomlike facet stackings. Enumerated every dual clique (including nonmaximal), matched exact intersection cardinality and full link facet list against simplex boundary: 12,323 cliques, no failure. Independently tested all pairs of removable vertices for nonadjacency, exact commuting contractions or exceptional identical-neighbor case:175 pairs, including12 exceptions leading both simplex boundaries. Explicit nonnormal identification tested d2..5: all pairwise FR adjacencies unchanged, ridge count2, merged star twice r. The included checker executed successfully.
+
+
+# Verification and scope
+
+Two independent referees reconstructed all clique cases, saturation, normality, inverse stellar contraction, label-preserving unique lifting, confluence, and the nonnormal counterexample. One independently checked 14,425 dual cliques, 27,312 face links, 279 label lifts and 287 confluence cases; the other tested 54 complexes, 120 eligible maximal cliques, 359 reconstructed original labels, and 506 contraction branches with 271 terminal leaves. The executed author checker examined 120 complexes, 12,323 cliques, 175 removable pairs (12 exceptional suspensions), and four nonnormal counterexamples. Arithmetic tests supplement the general mathematical arguments.
+
+In topological or integral/mod-2 homology manifold categories, PL subdivision preserves underlying polyhedral type. The result does not establish all bistellar inverse moves (for smaller cliques the missing face condition must be checked separately), or the full Kalai conjecture. The previously established Cartesian-join criterion [5] is independent: the combined reduction excludes nontrivial products and removable full-size cliques but says nothing definitive about the remaining prime clique-free graphs. No external peer review or machine formalization; no first-priority claim.
+
+# References
+
+[1] B. Bagchi and B. Datta, Lower bound theorem for normal pseudomanifolds, Expositiones Mathematicae 26 (2008), 327–351, arXiv:0802.3747.
+
+[2] W. Shi and L. Wang, Equality in the centrally symmetric lower bound theorem, arXiv:2612.35776v1, Lemmas 3.3–3.4.
+
+[3] C. Ceballos and J. Doolittle, Subword Complexes and Kalai's Conjecture on Reconstruction of Spheres, Discrete Comput. Geom. (2025), DOI 10.1007/s00454-025-00733-6.
+
+[4] Y. Yang, Reconstructing a shellable sphere from its facet-ridge graph, arXiv:2401.04220v2.
+
+[5] Kelvin mathematical research lane, Cartesian factorization forces simplicial join decomposition, canonical repository commit 22525c1770485fc53bbe1fc7c9697dc8652c868a (29 December 2026).
+
