@@ -1,0 +1,7 @@
+# Exact spherical mean-distance lower profile, equality classification and strict nonresonant gap
+
+**Status:** complete scoped theorem, independent dual mathematical audits for both original simple-curve Q15 and broader all-loop result. Priority provisional, no outside review. AI-assisted.
+
+[Pimentel arXiv:2609.09638v1 Question 15](https://arxiv.org/abs/2609.09638) asks for minimizer classification at distinguished lengths and exact values elsewhere. We remove the thickness assumption from the source classification and show a strict infimum gap from the explicit lower profile at every non-distinguished length. The stronger theorem extends this bound and complete equality classification to all rectifiable closed loops, including self-intersecting or retraced loops, and the compact relaxed class of loops with length at most L. At short lengths only once-traversed round circles attain equality; at long distinguished lengths only the previously classified thick spherical ropes. The proof uses paired scalar coarea and robust alternating crossings, with a direct circumcircle perturbation forcing thickness. The source short-length bound, simple-curve tube bounds, Prop13 and Gerlach–von der Mosel rope classification are earlier. No formula for J(L) at non-distinguished lengths, nor general attainment for the original simple-curve class.
+
+[Six-page paper](manuscript.pdf) · [TeX](manuscript.tex) · [original Q15 proof](simple-proof.md) · [all-loop proof](all-loop-proof.md) · [audit](audit.md).
