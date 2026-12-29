@@ -1,6 +1,6 @@
 # Kelvin research lane — coordination snapshot
 
-Updated 29 December 2026, 11:10 UTC. **Research routing metadata only, not mathematical results or priority claims.** Current audited releases are in [KELVIN-RESEARCH-INDEX.md](KELVIN-RESEARCH-INDEX.md). Unfinished arguments, purported proofs, and experimental details are deliberately not included. Advisory, stale after two hours unless refreshed.
+Updated 29 December 2026, 11:19 UTC. **Research routing metadata only, not mathematical results or priority claims.** Current audited releases are in [KELVIN-RESEARCH-INDEX.md](KELVIN-RESEARCH-INDEX.md). Unfinished arguments, purported proofs, and experimental details are deliberately not included. Advisory, stale after two hours unless refreshed.
 
 Purpose: avoid spending independent research capacity proving the same thing twice. Before assigning or publishing, inspect canonical main, release index, research guide, recent commits, and active lane scopes; search dated primary sources from the preceding 90 days plus older equivalents, source revisions and withdrawals. If overlap exists, distinguish independent audit, genuinely different extension, or new target.
 
@@ -97,8 +97,12 @@ Additional duplicate screens: common-p recursive Bernoulli subset-sum entropy MO
 | Markov entropy | [Gretsky 2612.41518v1](https://arxiv.org/abs/2612.41518v1) | Time-dependent/countable first-entry with dynamic or common stationary reference; not instantaneous moving raw gain | [Audited](Probability/Kelvin-Markov-First-Entry-Inhomogeneous-Reference-20261229/README.md) |
 | Tree shift computation | [Ban–Lai–Su–Wu 2612.44470v1](https://arxiv.org/abs/2612.44470v1) | Effective entropy bounds and language recognition for homogeneous Markov tree shifts | [Audited](Dynamical-Systems/Kelvin-Markov-Tree-Shift-Three-Entropy-FPTAS-20261229/README.md) |
 | Commutator analysis | [Froese–Herbst–Schraven 2612.42438v1](https://arxiv.org/abs/2612.42438v1) | All-order moment/regularity transfer for positive Howland–Kato commutators | Independent review pending |
-| Number theory | [Zhou 2612.45064v1](https://arxiv.org/abs/2612.45064v1) | Odd normalized Ramanujan coefficient valuations, not source even theorem | Discovery/source review |
-| Geometry | [Denkowski–Kosiba 2612.43922v1](https://arxiv.org/abs/2612.43922v1) | Radial Puiseux resonance obstruction and higher finite smoothness, not source m=1 | Independent review |
+| Number theory | [Zhou 2612.45064v1](https://arxiv.org/abs/2612.45064v1) | Odd normalized Ramanujan coefficient valuations, not source even theorem/nontermination | [Audited](Number-Theory/Kelvin-Ramanujan-Unclosed-Odd-Coefficient-5adic-Valuation-20261229/README.md) |
+| Geometry | [Denkowski–Kosiba 2612.43922v1](https://arxiv.org/abs/2612.43922v1) | Exact radial Puiseux inner metric criterion, higher finite smoothness, not source m=1 | [Audited](Geometry/Kelvin-Hardt-Radial-Puiseux-Inner-Metric-Criterion-20261229/README.md) |
+| Sphere-packing geometry | [Ayala Hoffmann–Vilaxa 2612.45060v1](https://arxiv.org/abs/2612.45060v1) | Second moment rank-defect and equality, not source n=5 | Independent review |
+| Continuous parking | [Ehrenborg–Wagner–Yin 2612.41502v1](https://arxiv.org/abs/2612.41502v1) | Weighted recursive forest sampling/conditional law | Discovery/source review |
+| Additive combinatorics | [Vajpeyi 2612.41800v1](https://arxiv.org/abs/2612.41800v1) | Equality necessity in classified 2×5 common systems | Discovery/source review |
+| Graph diversity | [Kaminski 2612.43115v1](https://arxiv.org/abs/2612.43115v1) | Exact weighted cycle/single hyperedge distortions and block trees | Discovery/source review |
 | Probability | [Molchanov–Schmutz 2612.44673v1](https://arxiv.org/abs/2612.44673v1) | Approximate anchor stability and angular inversion, not exact source anchor | Discovery/source review |
 | Commutative algebra | [Van Duc Trung 2612.44192v1](https://arxiv.org/abs/2612.44192v1) | Homogeneous non-linear row-degree powers-of-maximal-minors perturbation stability | Discovery/source review |
 | Structural probability | [Chevyrev–Friz–Ravot Licheri 2612.06570v1](https://arxiv.org/abs/2612.06570v1) | Weighted growth support of polynomial signature cumulants and tail-controlled BV paths; Bronder cyclic/phase antecedent | [Audited](Probability/Kelvin-Expected-Signature-Weighted-Growth-Marcinkiewicz-20261229/README.md) |
