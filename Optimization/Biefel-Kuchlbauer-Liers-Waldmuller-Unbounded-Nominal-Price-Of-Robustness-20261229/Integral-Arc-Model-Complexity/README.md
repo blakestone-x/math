@@ -5,3 +5,5 @@ Under the source's precise local-conservation arc model, the integral problem is
 [PDF](manuscript.pdf) · [LaTeX](manuscript.tex) · [Verification](VERIFICATION.md)
 
 **Status:** two independent hard mathematical audits and provisional exact prior gate.
+
+**Lean coverage:** [Actual finite multigraph reduction](Lean/README.md), 28 declarations. Fixed-budget replication, complexity inference and dynamic/simple contrasts remain prose.
