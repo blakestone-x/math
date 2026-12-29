@@ -7,3 +7,6 @@
 Source [Cholaquidis, arXiv:2612.32456v1](https://arxiv.org/abs/2612.32456v1), Thm 1.1 and §2.2(3); classical differential-polynomial zero-set direction construction and Cuesta–Albertos–Fraiman–Ransford determining criterion, Fejér/Bernstein credited. Two hard independent cold audits; indexed exact priority gates clear, direct registry unavailable, no external peer review. No all-dimensional sharp Sobolev exponent or arbitrary-design statistical sufficiency claim.
 
 [Five-page proof](manuscript.pdf) · [Planar sharp Sobolev companion](../Cholaquidis-PlanarCramerWold-Exact-Remez-Iff-20261229/README.md) · [Arbitrary-slow all-dimensional construction](../Cholaquidis-CramerWold-ArbitrarilySlow-Inverse-Minimax-20261229/README.md).
+
+
+**Full Sobolev companion:** [Every dimension and every s≥0](../Cholaquidis-AllDimensions-SharpSobolev-CramerWold-Remez-Iff-20261229/README.md) now obtained by a simpler Fourier-peak construction, for nontrivial H^s density balls. This paper remains an independent unrestricted/planar derivation.

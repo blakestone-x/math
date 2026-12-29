@@ -13,3 +13,6 @@
 
 
 **All-dimensional companion:** [Exact unrestricted probability-law necessity](../Cholaquidis-AllDimensions-CramerWold-Exact-Remez-Iff-20261229/README.md) extends the criterion in every dimension by a different polynomial method. This planar paper retains the stronger sharp Sobolev exponent.
+
+
+**Full Sobolev companion:** [Every dimension and every s≥0](../Cholaquidis-AllDimensions-SharpSobolev-CramerWold-Remez-Iff-20261229/README.md) now obtained by a simpler Fourier-peak construction, for nontrivial H^s density balls. This paper remains an independent unrestricted/planar derivation.

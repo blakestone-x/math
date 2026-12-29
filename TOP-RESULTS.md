@@ -1,6 +1,10 @@
 # One hundred and seventy-six research programs worth reading first
 
 
+**[Full all-dimensional sharp Sobolev logarithmic stability criterion for restricted Cramér–Wold projections](Analysis/Cholaquidis-AllDimensions-SharpSobolev-CramerWold-Remez-Iff-20261229/README.md)** · Every d≥2, every s≥0 and nontrivial H^s density ball: finite homogeneous Remez constant iff deterministic inverse W1 logarithmic modulus exponent s+1 under determining angular-gap hypothesis. Infinite Remez rules out corresponding minimax rate for every supported independent direction design. New Fourier-peak convolution method; [five-page proof](Analysis/Cholaquidis-AllDimensions-SharpSobolev-CramerWold-Remez-Iff-20261229/manuscript.pdf), dual hard audits, Cholaquidis finite-Remez upper and Lim–Zhang related rate credited. No arbitrary-design sufficiency.
+
+
+
 **[Finite-state stationary J1 approximation of maximal pure-jump forms on compact metric spaces](Probability/ChenLi-CompactMetricPureJump-MaximalForm-StationaryApproximation-20261229/README.md)** · Only integrated second moment, arbitrary compact metric finite measure and maximal form domain, arbitrary partitions with mesh tending to zero and slow cutoff; stationary càdlàg Markov law and interior lattice corollary. [Four-page proof](Probability/ChenLi-CompactMetricPureJump-MaximalForm-StationaryApproximation-20261229/manuscript.pdf), dual hard audits and CKK/Ma–Röckner–Zhang antecedents credited. No point-start strong Markov or quantitative claim.
 
 **[Exact sparse asymmetric depth extremum at integer average-degree caps](Graph-Theory/Jajcayova-Pastorek-IntegerDensity-AsymmetricDepth-20261229/README.md)** · Universal upper 2D−2 for integer D≥3 and n>D+1; sharp equality for every sufficiently large fixed even D and all sufficiently large n via robust high-girth regular graphs, with maximal partial automorphisms classified. [Four-page proof](Graph-Theory/Jajcayova-Pastorek-IntegerDensity-AsymmetricDepth-20261229/manuscript.pdf), dual hard audits, source Eq(9) exact transposition bound and classical robust graphs credited. No arbitrary fractional cap claim in this packet.

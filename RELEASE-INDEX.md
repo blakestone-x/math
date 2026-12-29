@@ -554,6 +554,10 @@
 
 
 
+**[Full all-dimensional sharp Sobolev logarithmic stability criterion for restricted Cramér–Wold projections](Analysis/Cholaquidis-AllDimensions-SharpSobolev-CramerWold-Remez-Iff-20261229/README.md)** · Every d≥2, every s≥0 and nontrivial H^s density ball: finite homogeneous Remez constant iff deterministic inverse W1 logarithmic modulus exponent s+1 under determining angular-gap hypothesis. Infinite Remez rules out corresponding minimax rate for every supported independent direction design. New Fourier-peak convolution method; [five-page proof](Analysis/Cholaquidis-AllDimensions-SharpSobolev-CramerWold-Remez-Iff-20261229/manuscript.pdf), dual hard audits, Cholaquidis finite-Remez upper and Lim–Zhang related rate credited. No arbitrary-design sufficiency.
+
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 ## December 28 — Monotone-circuit equivalence, heterogeneous random geometry and temporal trees
