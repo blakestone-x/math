@@ -1,0 +1,29 @@
+# Fractional regularity companion to exact integer threshold (frozen 2026-12-29)
+
+Depends on exact14888B positive integer theorem and exact12774B smooth sphere discontinuity, same source and priority situation. Scope: compact C∞ embedded two-sided hypersurface without boundary in R^n, n≥2, fixed smooth unit normal ν, smooth normal graphs p+h_j(p)ν(p) with chordal Euclidean distance. No general negative-type novelty, prior Pendyala, Meckes, classical Sobolev theory credited.
+
+## Claim
+
+For n odd, n=2m+1 with m≥1, let h_j→0 both in C^m(M) and H^{m+1/2}(M). Then the magnitudes of the normal graphs converge to Mag(M). In particular C^{m,β}-convergence for β>1/2 suffices, with no hypothesis on higher derivatives. Thus for all n≥2, smooth normal graph convergence in any usual Hölder C^{k,β} topology of exponent k+β>n/2 (k≥1, 0<β<1), or in integer C^k with k≥ceil(n/2), suffices. For even n, exponent n/2 itself (integer C^{n/2}, or equivalently for smooth sequences C^{n/2−1,1}) suffices by previous theorem. For n≥3 and any nonnegative Hölder exponent α<n/2, sphere examples in exact12774B can be chosen with C^α graph convergence but a strict positive limiting magnitude gap. Here C^0 is uniform, noninteger C^α=C^{floor α,α−floor α}, and positive integer denotes usual C^α. Thus all noncritical Hölder exponents and the even-dimensional integer endpoint are settled for the sphere; the odd-dimensional fractional endpoint C^{m,1/2} is NOT addressed. No necessity claim on each arbitrary hypersurface.
+
+## Proof of odd-dimensional improvement
+
+In exact14888B the signed-scale local mollifier extension and partition of unity give, for smooth h,
+||E_M h||_{H^s(R^n)} ≤ C ||h||_{H^{s−1/2}(M)}, and
+||E_M h||_{C^m(R^n)} ≤ C_m ||h||_{C^m(M)}
+with fixed compact support, where now s=m+1 is integer. Apply componentwise to h_jν, obtaining ambient displacement X_j→0 in H^{m+1} and C^m, supported in fixed compact K. Multiplication by fixed smooth ν is bounded in both spaces (fractional multiplier estimate follows from Gagliardo differences exactly as in base note). By the C¹ smallness (m≥1), Φ_j=id+X_j is a global smooth diffeomorphism, uniformly bi-Lip, equals identity outside K, and maps M onto its normal graph. Write Ψ_j=id+Y_j inverse. Same contraction and differentiated inverse identity as base note give Y_j→0 C^m with support in K. We strengthen to Y_j→0 H^{m+1} here using only integer derivative L².
+
+Differentiate Φ_j∘Ψ_j=id (m+1) times. The single-block term is (DΦ_j∘Ψ_j)D^{m+1}Ψ_j. Other partition terms have (D^b X_j∘Ψ_j) multiplied by products of lower inverse derivatives D^{r_i}Ψ_j with 2≤b≤m+1, r_i≥1, sum r_i=m+1 and each r_i≤m. The sole b=m+1 partition involves D^{m+1}X_j∘Ψ_j times DΨ_j factors. It is small in L² by the uniformly bounded inverse Jacobian change of variables (and D^{m+1}X_j L²→0), and all its coefficients uniformly bounded. All b≤m terms have D^b X_j∘Ψ_j small in supnorm, every derivative r_i≤m uniformly bounded, and support in fixed compact K, so are L²-small. Multiplying by uniformly bounded (DΦ_j∘Ψ_j)^(-1) shows D^{m+1}Y_j=D^{m+1}Ψ_j→0 in L². This includes m=1 (then only top term). Lower derivatives L² small from C^m convergence and fixed compact support. Hence H^{m+1}-smallness.
+
+For any fixed smooth compactly supported w, w∘Ψ_j−w has fixed compact support and C^m convergence to zero. Differentiate m+1 times: the one-block term (Dw∘Ψ_j)D^{m+1}Ψ_j is L²-small by the preceding result, the all-singletons term minus D^{m+1}w(x) is uniformly small by Ψ_j→id, DΨ_j→I and smooth w, and every other partition has a factor D^r Ψ_j with 2≤r≤m which tends uniformly to zero (there are no intermediate terms for m=1). All difference terms supported in fixed compact K, so the last two groups are L²-small. Thus w∘Ψ_j→w in H^{m+1}=H^s.
+
+As in exact14888B, smooth exactly feasible w=1 on M are dense among all H^s feasible f by subtracting the smooth trace lift of errors of a C_c^∞ H^s approximation. For any δ>0 choose such w with ||w||_H²≤Mag(M)+δ. Then w∘Ψ_j is feasible on graph and converges in H^s, proving limsup≤Mag(M)+δ. For liminf use uniform bound from a single smooth bump, weak minimum-norm subsequence and RKHS point-evaluation difference sqrt(2(1−e^{−|Φ_j(p)−p|}))→0 to get limit feasible on M and weak lower semicontinuity. Let δ→0. All conclusions follow.
+
+## Hölder inclusions and lower examples
+
+For smooth compactly supported chart functions, convergence in C^{m,β} for β>1/2 implies convergence in H^{m+1/2}: derivatives to order m converge uniformly with fixed compact support, and their fractional 1/2 Gagliardo seminorms bounded by a constant times the C^{0,β} norm using
+∫_{|z|≤1}|z|^{2β}/|z|^{d+1} dz <∞, with d=n−1 in chart, and bounded L² tail for |z|>1. Finite charts prove it on M. It also implies C^m convergence. Higher exponents reduce to either this condition or preceding integer theorem. For even n=2k, C^{k−1,1} norm of smooth function controls its C^k norm by the directional derivative bound (fixed charts), so smooth endpoint convergence is covered. Note no equivalence asserted for nonsmooth functions.
+
+For sphere examples from exact12774B, h_j(x)=j^(−a)χ(x)cos(jx_1) in one chart, zero elsewhere, with 1<a<n/2. For every integer r≥0, ||h_j||_{C^r}≤C_rj^{r-a}; for 0<β<1 interpolate the order-r derivative's supnorm and Lipschitz bound, using min(C j^(r-a), C j^(r+1-a)|p−q|)≤C j^(r+β-a)|p−q|^β in fixed charts. Thus for any α<n/2 choose max(1,α)<a<n/2, and h_j→0 in C^α with same previously established magnitude gap. No odd endpoint assertion or arbitrary fractional negative-type claim.
+
+The new odd positive result is an exact corollary of the trace-adapted extension with separately verified higher integer inverse/composition bounds; no new Sobolev composition theorem claimed. Await independent audits before integration.
