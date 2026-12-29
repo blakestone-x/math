@@ -95,6 +95,9 @@
 
 **[Pinwheel Covering actual finite reverse-slack proof core in Lean](Graph-Algorithms/Fotakis-Et-Al-Pinwheel-Covering-PSPACE-Complete-20261229/Lean-Actual-Finite-Reverse-Slack/README.md)** · Literal window clock/payload counts, common modular cut, exact phase saturation, full-day rank descent, endpoint mass averaging including repeated periods, retained length. 55 names/110 independent standard-only reports. Source compiler and full PSPACE inference remain prose.
 
+
+**[Pittel's highly unbalanced stable marriage: exact first rank bias and critical Gaussian shift](Probability/Pittel-Large-Imbalance-SecondOrder-Rank-Bias-CLT-20261229/README.md)** · Sharp first mean correction for every m≫n; bias-corrected CLT for m≫n^(5/4) and nonzero fluctuation shift at m∼λn^(3/2). Two cold mathematical audits; standalone paper. Mean only men-optimal, distribution all stable selections; no claim of entire matching-set structural transition.
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
