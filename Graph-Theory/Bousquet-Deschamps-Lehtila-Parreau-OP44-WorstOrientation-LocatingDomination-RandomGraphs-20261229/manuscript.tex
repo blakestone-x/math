@@ -1,0 +1,335 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Gam}{\overrightarrow{\Gamma}_{\mathrm{LD}}}
+\newcommand{\gam}{\gamma_{\mathrm{LD}}}
+\title{Logarithmic locating domination in every orientation of a random graph}
+\author{Blake Stone}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Bousquet, Deschamps, Lehtilä and Parreau asked whether some family of graphs has logarithmic upper directed location-domination number, and suggested Erdős--Rényi random graphs as candidates. We answer their Open Problem 44 affirmatively: for every fixed $0<p<1$, with probability tending to one, every orientation of $G(n,p)$ admits a locating-dominating set of size $O_p(\log n)$, which is the optimal order. The key is a uniform density property for conflicts between disjoint pairs of vertices. Independently of the orientation, each such conflict supplies a vertex separating the other pair. A weighted pair potential first gives geometric progress; an entropy potential then completes the refinement with only $O_p(\log n)$ further vertices. The proof also provides a deterministic polynomial-time algorithm for finding a small set in a given orientation of a graph satisfying the uniform conflict property.
+\end{abstract}
+
+\section{The question}
+
+An orientation $D$ of a finite simple undirected graph $G$ assigns
+one of its two directions to each edge. A vertex set $S\subseteq
+V(G)$ is a directed locating-dominating set if each vertex $v$
+outside $S$ has a nonempty in-neighbor trace
+\[
+ T_S(v)=N_D^-(v)\cap S
+\]
+and any two distinct outside vertices have distinct traces.
+Let $\gam(D)$ be the minimum size of such a set, and define
+the upper directed location-domination number
+\[
+ \Gam(G)=\max_{D\text{ orientation of }G}\gam(D).
+\]
+These are the definitions of Bousquet, Deschamps, Lehtilä and
+Parreau \cite{BDLP}. For a graph on $n$ vertices, a set of size
+$s$ distinguishes its $n-s$ outside vertices by distinct
+nonempty subsets, so
+\begin{equation}\label{eq:lower}
+ n-s\le 2^s-1.
+\end{equation}
+Consequently $\Gam(G)=\Omega(\log n)$ for every graph on $n$ vertices.
+
+In their published paper, Open Problem 44
+(\cite[Section 4.3, p.~18]{BDLP}; Open Problem 43 of
+arXiv version~1) asks if some family attains logarithmic order.
+The authors specifically suggest random graphs, but report being
+unable to efficiently bound their worst orientation.
+We prove that these candidates do work.
+
+\begin{theorem}\label{thm:main}
+For each fixed $p\in(0,1)$ there is a constant $C_p$ such that
+\[
+ \Pr_{G\sim G(n,p)}
+ \bigl(\Gam(G)\le C_p\log n\bigr)\longrightarrow1.
+\]
+In particular $\Gam(G)=\Theta_p(\log n)$ with high probability.
+\end{theorem}
+
+All logarithms below are natural. The upper bound is simultaneous
+over every orientation of the sampled graph; no random-orientation
+assumption is made.
+
+\section{A uniform undirected conflict property}
+
+A \emph{pair-matching} is a collection of unordered pairs of
+distinct vertices whose members are pairwise vertex-disjoint.
+The pairs need not be graph edges. Distinct members $e,f$
+\emph{conflict} if exactly one of the four possible edges of $G$
+between their endpoints is present. For two collections $A,B$
+whose union is a pair-matching, define the ordered conflict count
+\[
+ C_G(A,B)=
+ \sum_{e\in A}\sum_{\substack{f\in B\\ f\ne e}}
+ \mathbf{1}_{\{e,f\text{ conflict}\}}.
+\]
+The collections $A,B$ are allowed to overlap.
+
+Fix
+\[
+ \theta=4p(1-p)^3,\qquad \beta=\theta/8,\qquad
+ L=\left\lceil\frac{256}{\theta}\log n\right\rceil .
+\]
+We use the notation $\mathcal{P}(\beta,L)$ for the property
+\begin{equation}\label{eq:P}
+ C_G(A,B)\ge \beta |A||B|
+ \quad\text{whenever } A\cup B\text{ is a pair-matching and }
+ |A|,|B|\ge L.
+\end{equation}
+
+\begin{lemma}\label{lem:random}
+For fixed $p\in(0,1)$, a graph $G(n,p)$ satisfies
+$\mathcal{P}(\beta,L)$ with probability tending to one.
+\end{lemma}
+
+\begin{proof}
+Fix $A,B$ with sizes $a,b\ge L\ge2$ and union a
+pair-matching. There are $ab-|A\cap B|$ ordered pairs of
+distinct members in the conflict count.
+Each underlying unordered pair of members occurs at most twice,
+so there are at least
+\[
+ N\ge \frac{ab-\min(a,b)}2\ge ab/4
+\]
+distinct unordered conflict tests.
+For each the probability of conflict is $\theta$, and these
+tests are mutually independent because they examine disjoint
+sets of underlying graph edges. Their sum $X$ is
+$\operatorname{Bin}(N,\theta)$, and $C_G(A,B)\ge X$.
+The Chernoff bound gives
+\[
+ \Pr(C_G(A,B)<\beta ab)
+ \le \Pr(X<\theta N/2)
+ \le e^{-\theta N/8}\le e^{-\theta ab/32}.
+\]
+There are at most $n^{2(a+b)}$ ways to choose these collections
+for their given sizes (overcounting by lists of ordered vertex
+pairs is harmless). Since $ab\ge L(a+b)/2$ and
+$\theta L/64\ge4\log n$, a union bound over all $a,b\ge L$
+gives failure probability at most
+\[
+ \sum_{a,b\ge L} n^{2(a+b)}e^{-\theta ab/32}
+ \le n^2 n^{-4L}=o(1),
+\]
+where sizes are at most $n$.
+This establishes the uniform property.
+\end{proof}
+
+A conflict supplies a useful separator in \emph{every}
+orientation. Indeed, suppose its unique cross edge joins
+$u\in e$ to $v\in f$. If the edge is oriented $u\to v$,
+then $u$ has an outgoing arc to exactly one endpoint of $f$
+and therefore separates $f$ when $u$ is added to the
+locating set. For the other orientation, $v$ separates $e$.
+In either case the separator is not an endpoint of the
+separated pair.
+
+\section{Trace classes and weighted refinement}
+
+Fix an arbitrary orientation $D$ of a graph satisfying
+$\mathcal{P}(\beta,L)$, with $L\ge2$. Start with $S=\varnothing$.
+Partition $V(G)\setminus S$ into classes according to their
+current traces $T_S(v)$, including the empty trace.
+Adding $s\notin S$ removes $s$ from its class and divides each
+remaining class into the vertices receiving an arc from $s$
+and those not receiving one.
+Distinct old traces never merge.
+
+Let the current class sizes be $m_j$. Consider the potential
+\[
+ P=\sum_j\binom{m_j}{2},
+\]
+which is the number of as-yet-undistinguished unordered pairs.
+Choose $\lfloor m_j/2\rfloor$ disjoint pairs within each class
+of size at least two, and let $M$ be their union.
+Give every member $e$ belonging to a class of size $m_j$
+weight $w_e=m_j$. Set
+\[
+ W=\sum_{e\in M}w_e=\sum_j m_j\lfloor m_j/2\rfloor.
+\]
+If $P>0$ then $M$ is nonempty, and
+\begin{equation}\label{eq:W}
+ W\ge P,\qquad w_{\max}=\max_{e\in M}w_e\le2\sqrt P .
+\end{equation}
+The second inequality uses $m^2/4\le\binom m2$ for every
+integer $m\ge2$.
+
+\begin{lemma}\label{lem:weighted}
+If $P\ge16L^2$, one can add a single vertex to $S$ so that
+the new unresolved-pair potential is at most
+$(1-\beta/32)P$.
+\end{lemma}
+
+\begin{proof}
+Under this hypothesis \eqref{eq:W} gives
+$W\ge2Lw_{\max}$. For $z\ge0$ let
+$M_z=\{e\in M:w_e>z\}$. By integrating the indicator
+representations of the weights, the weighted ordered conflict
+sum is
+\[
+ Q=\sum_{\substack{e,f\in M\\e\ne f}}
+    w_e w_f\mathbf{1}_{\{e,f\text{ conflict}\}}
+   =\int_0^\infty\int_0^\infty C_G(M_z,M_y)\,dz\,dy .
+\]
+On the part where $|M_z|,|M_y|\ge L$, apply
+\eqref{eq:P}; all remaining terms are nonnegative.
+Moreover,
+\[
+ \int_0^\infty|M_z|\,dz=W,\qquad
+ \int_{\{|M_z|<L\}}|M_z|\,dz\le Lw_{\max}.
+\]
+Therefore
+\begin{equation}\label{eq:Q}
+ Q\ge\beta(W-Lw_{\max})^2\ge\beta W^2/4 .
+\end{equation}
+
+For an endpoint $s$ of a member $e_s\in M$, define
+\[
+ B_s=\sum_{\substack{f\in M,\ f\ne e_s\\
+              s\text{ has an arc to exactly one endpoint of }f}}
+               w_f.
+\]
+The conflict observation gives
+$\sum_s w_{e_s}B_s\ge Q/2$, because every unordered conflict
+contributes at least the product of its two weights and has
+two copies in the ordered sum $Q$.
+Since the sum of the endpoint weights is $2W$, some $s$ satisfies
+\[
+ B_s\ge Q/(4W)\ge\beta W/16\ge\beta P/16 .
+\]
+
+We check how this score changes the true potential.
+For an old class of size $m$, let $m_0,m_1$ denote its
+two new sizes after removing $s$ if necessary.
+Let $q$ count the matched pairs of this class separated by $s$
+in $B_s$. Their disjointness gives $q\le\min(m_0,m_1)$.
+If $s$ is outside the class, then $m=m_0+m_1$ and
+$mq\le2m_0m_1$.
+If $s$ belongs to the class, then $m=m_0+m_1+1$ and
+$mq\le2m_0m_1+(m-1)$.
+The decrease in the unresolved-pair count of the class is
+$m_0m_1$ in the first case, and $m_0m_1+(m-1)$ in the
+second. In either case it is at least $mq/2$.
+Summing over classes shows that adding $s$ reduces $P$ by
+at least $B_s/2\ge\beta P/32$, proving the lemma.
+\end{proof}
+
+Repeatedly applying Lemma~\ref{lem:weighted}, starting from
+$P\le n^2/2$, uses only $O_\beta(\log n)$ selected vertices
+before we reach $P<16L^2$.
+
+\section{Completing the refinement by entropy}
+
+At this point put
+\[
+ \Phi=\sum_j m_j\log m_j,
+\]
+with zero contribution from a class of size zero.
+Since $\log m\le m-1$ for integers $m\ge1$,
+\begin{equation}\label{eq:entropyupper}
+ \Phi\le2P<32L^2 .
+\end{equation}
+The potential is nonincreasing under adding vertices to $S$.
+
+Choose a pair-matching $M$ within the current classes as
+before, but now all pair weights are one, and let $t=|M|$.
+
+\begin{lemma}\label{lem:entropy}
+If $t\ge L$, a single vertex can be added to $S$ so that
+$\Phi$ decreases by at least $(\beta\log 2)L/2$.
+\end{lemma}
+
+\begin{proof}
+Apply \eqref{eq:P} with $A=B=M$ to get at least $\beta t^2$
+ordered conflicts. The same unweighted separator count as in
+Lemma~\ref{lem:weighted} gives a vertex $s$ separating at least
+$\beta t/4$ distinct matched pairs not containing itself.
+
+Consider any old class, with size $m$, new sizes $m_0,m_1$,
+and $q$ of its matched pairs separated by $s$.
+Put $m'=m_0+m_1$. If $m'=0$ then $q=0$ and the decrease
+is nonnegative. Otherwise, using $m\ge m'$ and
+$h(x)=-x\log x-(1-x)\log(1-x)$, we have
+\[
+ \begin{split}
+ m\log m-m_0\log m_0-m_1\log m_1
+ &\ge m'\log m'-m_0\log m_0-m_1\log m_1\\
+ &=m'h(m_0/m')\\
+ &\ge2(\log 2)\min(m_0,m_1)\\
+ &\ge2(\log 2)q .
+ \end{split}
+\]
+The entropy inequality follows from its concavity and the
+chords from each endpoint to $1/2$.
+Summing yields a decrease of at least
+$2(\log 2)\beta t/4\ge(\beta\log 2)L/2$.
+\end{proof}
+
+By \eqref{eq:entropyupper}, the number of steps in this
+second stage is $O_\beta(L)$.
+When $t<L$, the number of outside vertices belonging
+to classes of size at least two is at most
+\[
+ \sum_{j:m_j\ge2}m_j
+ \le3\sum_j\lfloor m_j/2\rfloor=3t<3L .
+\]
+Add all of these vertices to $S$.
+The remaining outside vertices were in different singleton
+trace classes, so they still have distinct traces.
+If the empty trace remains, at most one outside vertex has
+it; add that vertex to $S$ too.
+The final $S$ is now locating and dominating.
+
+Its total size is $O_\beta(\log n+L)$, which is
+$O_p(\log n)$ for the values in Lemma~\ref{lem:random}.
+Since the orientation was arbitrary, that lemma and
+the lower bound \eqref{eq:lower} establish
+Theorem~\ref{thm:main}.
+
+\section*{Algorithmic and priority scope}
+
+The argument is constructive in a given orientation of a
+graph satisfying \eqref{eq:P}: build its trace classes, choose
+arbitrary disjoint pairs within each, and compute the separator
+scores from the arc matrix. Each score and the entire
+refinement can be computed with polynomial overhead per step;
+when the uniform property holds, $O_p(\log n)$ steps and the
+final $O_p(\log n)$ additions suffice.
+Neither an efficient recognition algorithm for \eqref{eq:P}
+nor a deterministic explicit construction of the undirected
+graphs is required for the stated existence result.
+The theorem makes no claim about the optimal logarithmic
+coefficient, sparse sequences $p=p(n)$, or the separate
+locating-domination ratio questions in \cite{BDLP}.
+
+\paragraph{Research disclosure.}
+This manuscript was developed with substantial AI assistance and
+independently checked within the research workflow.
+It has not been externally peer reviewed.
+The original problem and the Erdős--Rényi suggestion are
+explicitly attributed to their authors, and no first-priority
+claim is made.
+
+\begin{thebibliography}{9}
+
+\bibitem{BDLP}\raggedright
+N. Bousquet, Q. Deschamps, T. Lehtilä and A. Parreau,
+Locating-dominating sets: From graphs to oriented graphs,
+\emph{Discrete Mathematics} 346 (2023), no.~1, 113124.
+\href{https://doi.org/10.1016/j.disc.2022.113124}{doi:10.1016/j.disc.2022.113124};
+\href{https://arxiv.org/abs/2112.01910}{arXiv:2112.01910}.
+\end{thebibliography}
+\end{document}
+
