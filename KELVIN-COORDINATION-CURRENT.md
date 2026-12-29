@@ -1,6 +1,6 @@
 # Kelvin coordination — current review queue and active source scopes
 
-Snapshot 29 December 2026, 13:53 UTC. **Routing metadata only**; this is the Kelvin lane's latest advisory snapshot, not a claim of priority, publication on main, external acceptance, or an invitation to duplicate these targets. This branch is maintained separately while main promotion is pending. Check canonical `main`, [the prior canonical coordination snapshot](https://github.com/blakestone-x/math/blob/main/KELVIN-LANE-COORDINATION.md) and other research lanes before assigning.
+Snapshot 29 December 2026, 13:57 UTC. **Routing metadata only**; this is the Kelvin lane's latest advisory snapshot, not a claim of priority, publication on main, external acceptance, or an invitation to duplicate these targets. This branch is maintained separately while main promotion is pending. Check canonical `main`, [the prior canonical coordination snapshot](https://github.com/blakestone-x/math/blob/main/KELVIN-LANE-COORDINATION.md) and other research lanes before assigning.
 
 ## Current assignments (scope only)
 | Source | Scope | Status |
@@ -131,3 +131,11 @@ New distinct source-scope reservations (manuscripts under review preparation, no
 | Wide-tube high-section polygon growth / fixed-type weighted permutation companion / Táfula variable-digit bases | [ba74f737](https://github.com/blakestone-x/math/commit/ba74f73796330d2c7e84201da7fba4ebb4234135) |
 
 Source scope reservation: Pandis 2612.43022v1 generalized entropic Rogers–Shephard equality for at least three positive kernel coordinates, classical two-variable Han 2610.15716v1 prior explicitly excluded from novelty. Candidate under independent review; no proof or result claim in this advisory.
+
+## Routing refresh 13:57 UTC
+| Packet | Immutable review commit |
+|---|---|
+| Ranđelović residue-profile / binary sumset sharp Hamming covering | [baab2944](https://github.com/blakestone-x/math/commit/baab2944bed896bd17fdd82db40a07b4b4198784) |
+| Pandis higher-order entropic Rogers–Shephard equality (three or more active coefficients) | [ab52dba2](https://github.com/blakestone-x/math/commit/ab52dba2dd733abeb9e9f5b85bd8aef3e27777e5) |
+
+Additional source-scope reservations: Hiveley–Schneider–Zeilberger 2612.43688v1 reservoir distribution and CLT (review preparation); Hajós fixed weighted clique blowups, eventual periodic correction (review preparation); Xi–Shen–Zhao 2608.11598 Scott-square sobriety and Maharam products converse, canonical Fathom forward previously established (candidate under audit). Hug 2612.43109v1 line207 explicitly announces all lower-order stability exponent; do not claim r=2 reproduction as new theorem. No unfinished proof claims in this routing snapshot.
