@@ -1,0 +1,199 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.91in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\title{A generic next-order transition on the degenerate surface\\
+of random neural-network equilibrium complexity}
+\author{Blake Stone\\Independent research with substantial AI assistance}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Touboul's transition theorem for the annealed equilibrium complexity of Gaussian recurrent neural networks leaves the surface $\Delta=-12s_3-7s_2^2=0$ uncovered, where $s_i$ are Taylor coefficients of the activation at zero. For $s_2\ne0$, we compute the first generic surviving coefficient on this surface. Its negative sign yields a $3/2$-power complexity law and a square-root shell scale, whereas its positive sign yields exponential proliferation already before the linear transition. The proof computes the third-order dual correction to a variance-matched Gaussian, including the effect of optimizing its multiplier. The further vanishing of this coefficient is not covered.
+\end{abstract}
+
+\section{Statement}
+Use the model and assumptions (A) of Touboul \cite{T}: $\dot x=-x+JS(x)$ in $\R^n$, with iid $J_{ij}\sim N(0,\sigma^2/n)$ and a bounded, globally Lipschitz $C^2$ activation $S:\R\to\R$, $S(0)=0$, $S'(0)=1$, $S(y)\ne0$ for $y\ne0$, and $\bar s=\sup S^2$ attained only on a Lebesgue-null set. Define
+\[
+ q_n(x)=n^{-1}\sum_i S(x_i)^2,\quad
+ N_n(\delta,r)=\#\{x:x=JS(x),\ \delta\le q_n(x)\le r\},
+\]
+\[
+ \Sigma_{\delta,r}(\sigma)
+ =\lim_{n\to\infty}n^{-1}\log\E N_n(\delta,r).
+\]
+The limit for $0<\delta<\bar s$, $\delta<r\le\infty$ exists by the source's Proposition 13. This is the annealed rate (log of expected count); $n$ tends to infinity before $\sigma$ tends to one.
+
+Assume $S$ is $C^5$ near zero, with Taylor expansion
+\begin{equation}\label{taylor}
+ S(y)=y+c y^2+d y^3+e y^4+f y^5+o(|y|^5),
+ \qquad c\ne0,\quad d=-7c^2/12.
+\end{equation}
+These are coefficients, not derivatives. Thus the source's $\Delta=-12d-7c^2$ is zero. Set
+\[
+ j=\frac{c^2}{2},\qquad
+ L=\frac{611}{96}c^6+\frac{39}{2}c^3e+15c^2 f.
+\]
+
+\begin{theorem}\label{main}
+Under these assumptions:
+\begin{enumerate}
+\item If $L<0$, put
+\[
+ x_c=\sqrt{2j/(-L)},\qquad x_m=\sqrt{2j/(-3L)},\qquad
+ p(x)=2jx+Lx^3.
+\]
+There exists $r_0>0$ such that for every fixed $0<r\le r_0$, as $\varepsilon=\sigma-1\downarrow0$, uniformly over $0<\delta<(x_m/2)\sqrt\varepsilon$,
+\[
+ \Sigma_{\delta,r}(1+\varepsilon)=\frac{4j}{3}x_m\varepsilon^{3/2}
+       +o(\varepsilon^{3/2}).
+\]
+For $0<x_1<x_2$ and $x_1<x_c$,
+\[
+ \Sigma_{x_1\sqrt\varepsilon,x_2\sqrt\varepsilon}(1+\varepsilon)
+ =\varepsilon^{3/2}\max_{x\in[x_1,x_2]}p(x)+o(\varepsilon^{3/2}).
+\]
+For every $\theta>x_c$, all shells $\theta\sqrt\varepsilon<r\le r_0$ have
+$\Sigma_{\theta\sqrt\varepsilon,r}(1+\varepsilon)\le-c_\theta\varepsilon^{3/2}$ for small $\varepsilon$. Below one, $\Sigma_{\delta,r}(1-\eta)\le-c_0\eta^2$ uniformly over $0<\delta<r\le r_0$ for small $\eta>0$.
+\item If $L>0$, some fixed shell with strictly positive, arbitrarily small lower and upper cutoffs has positive complexity for every $\sigma$ in an open interval around one. In particular equilibria proliferate exponentially before the linear transition.
+\end{enumerate}
+\end{theorem}
+
+Touboul \cite[Theorem 4 and subsequent discussion]{T} explicitly leaves $\Delta=0$ open to higher-order expansions. His Kac--Rice and determinant theorem, and the nondegenerate cubic and transcritical cases, are antecedents. The hyperbolic tangent cubic law is due to Stubenrauch et al.\ \cite{S}, superseding the coefficient in the earlier work \cite{WT}. Our prior finite odd-order companion \cite{Odd} and general moment-scale analysis handle other degeneracies, not the cancellation on the nonzero-quadratic $\Delta=0$ surface. We make no claim for $L=0$. The result is local: a nonzero $c$ is incompatible with global $|S'|\le1$.
+
+\section{Exact Gaussian reduction through third order}
+We recall the source's variational formula \cite[Eq.\ (6), Proposition 11]{T}, where $q(\nu)=\int S^2d\nu$, $m_2(\nu)=\int y^2d\nu$, and $H(\nu)$ is differential entropy:
+\begin{align*}
+ F(\nu,\tau)&=H(\nu)-\tfrac12\log(2\pi\sigma^2q(\nu))
+ -\frac{m_2(\nu)}{2\sigma^2q(\nu)}
+ +\tfrac12\int\log(1+\tau S'^2)d\nu-\frac{\tau}{2\sigma^2},\\
+ \Psi(q,\tau,\lambda)&=\log\E\left[\sqrt{1+\tau S'(\sigma\sqrt q Z)^2}
+ e^{-\lambda(S(\sigma\sqrt q Z)^2-q)}\right]-\frac{\tau}{2\sigma^2},\\
+ g(q,\tau)&=\inf_{\lambda\in\R}\Psi(q,\tau,\lambda)
+ =\sup_{\nu:q(\nu)=q}F(\nu,\tau),
+\end{align*}
+where $Z\sim N(0,1)$. By source Proposition 13 the shell rate is the supremum of $g(q,\tau)$ for $\delta\le q\le r$ and $0\le\tau\le\sigma^2$.
+
+Let $Y=\sqrt v Z$, $R(v)=\E S(Y)^2/v$, $D(v)=\E S'(Y)^2$, $q(v)=vR(v)$ and $\nu_v=N(0,v)$. The derivative $q'(v)\to1$ by dominated convergence using Lipschitz $S$, so this parametrizes all small $q$. Taylor expansion and Gaussian moments give
+\begin{align}
+ R(v)&=1-jv+r_2v^2+o(v^2),&
+ r_2&=15(d^2+2ce+2f), \label{RD}\\
+ D(v)&=1+jv+d_2v^2+o(v^2),&
+ d_2&=3(9d^2+16ce+10f). \nonumber
+\end{align}
+For $R$ the coefficients of $y^4,y^6$ in $S^2$ are $c^2+2d$ and $d^2+2ce+2f$; for $D$ the coefficients of $y^2,y^4$ in $S'^2$ are $4c^2+6d$ and $9d^2+16ce+10f$. Odd terms integrate to zero, and \eqref{taylor} gives the linear-in-$v$ coefficients $\mp j$. Local Taylor remainders and Gaussian tails justify the little-oh terms, using bounded $S,S'$.
+
+Work first as $v\downarrow0$, uniformly for $|\varepsilon|=|\sigma-1|\le Mv^2$ and $0\le\tau\le Cv$, with fixed $M,C$. Put $\beta=\sigma^2q(v)$, $\rho=v/\beta$, $\lambda_0=\frac12(1/v-1/\beta)$, $F_G=F(\nu_v,\tau)$ and $T=\tau/v$. The matched Gaussian identity from \cite{Odd}, with a multiplier shift, gives exactly
+\begin{equation}\label{shift}
+ \Psi(q(v),\tau,\lambda_0+w/v)-F_G=\log\E e^{H-w(V-R)}-\E H,
+\end{equation}
+where
+\[
+ H=\tfrac12\log(1+\tau S'(Y)^2)+\lambda_0(Y^2-S(Y)^2),
+ \qquad V=S(Y)^2/v.
+\]
+This follows by factoring $e^{-y^2/(2\beta)-\lambda_0S^2}$ into a Gaussian of variance $v$ times $e^{\lambda_0(y^2-S^2)}$, using $\lambda_0 v=(1-\rho)/2$ and $q=vR$.
+
+Subtract the constant $\frac12\log(1+\tau)$ from $H$, obtaining $H_0$. From \eqref{RD}, $\lambda_0=-j/2+O(v)$, and
+\begin{equation}\label{odd}
+ H_0=c v^{3/2}(2T Z+j Z^3)+O_{\rm wt}(v^2),\qquad
+ V=Z^2+O_{\rm wt}(\sqrt v).
+\end{equation}
+Here the weighted error is bounded in every fixed finite $L^p$ norm with a sufficiently small fixed Gaussian exponential weight. To justify it, the local expansion and bounded Lipschitz activation imply globally
+\[
+ |S'^2-1-4cy|\le C y^2,\qquad |y^2-S^2+2cy^3|\le C|y|^4.
+\]
+For bounded $S'$, the log term is $\frac12\tau(S'^2-1)+O(\tau^2|S'^2-1|)$, giving \eqref{odd}. Also globally $|H_0|\le Cv(1+Z^2)$ by bounded Lipschitz $S$, and $|H_0|\le Cv^{3/2}(|Z|+|Z|^3)$ by the first nonlinear-order bounds. Thus the requisite polynomial moments with small exponential weights are uniformly finite.
+
+\subsection{The dual optimization correction}
+Write $K(w)=\log\E e^{H_0-w(V-R)}$. Its derivative at zero is $O(v^2)$. Indeed the numerator $-\E[(V-R)e^{H_0}]$ has zero zeroth term; its first-order term in $H_0$ vanishes at order $v^{3/2}$ because the leading odd polynomial in \eqref{odd} is multiplied by the even centered $Z^2-1$. The errors are $O(v^2)$ by \eqref{odd}, and the exponential Taylor error is $O(v^3)$ by the above weighted estimates. The denominator tends to one.
+
+The Hessian $K''(w)=\operatorname{Var}_{H_0-w(V-R)}(V)$ is bounded above and bounded away from zero for $|w|\le w_0$, some small fixed $w_0>0$, uniformly in the stated parameter region. Indeed $|V|\le \|S'\|_\infty^2Z^2$, $|H_0|\le Cv(1+Z^2)$, and $V\to Z^2$ in weighted norms. For small $w_0$ the required exponential integrals converge uniformly by dominated convergence and equicontinuity to those under the tilted standard Gaussian weight $e^{-w(Z^2-1)}$. The limiting variance is continuous and positive on this compact interval. Convexity now places the minimizing $w_*$ within $O(v^2)$ of zero: choose endpoints $\pm C_1v^2$ and use opposite derivative signs. Strict convexity and the derivative zero give the global minimizer. The difference $K(w_*)-K(0)$ is $O(v^4)$ by the derivative and Hessian bounds.
+
+The third-order exponential Taylor inequality yields
+$\log\E e^{H_0}-\E H_0=\frac12\operatorname{Var}H_0+o(v^3)$, since
+$\E|H_0|^3e^{|H_0|}=O(v^{9/2})$. Therefore \eqref{shift} gives the exact correction
+\begin{equation}\label{correction}
+ g(q(v),\tau)-F_G
+ =\tfrac12c^2 v^3\E(2T Z+jZ^3)^2+o(v^3)
+\end{equation}
+uniformly in the same region. This term is material here.
+
+For the Gaussian functional, expand the log about its mean $D$:
+\[
+ F_G=F_{\rm sep}(\rho,D,\tau)-4c^2 T^2v^3+o(v^3),
+\]
+\[
+ F_{\rm sep}=\tfrac12(1+\log\rho-\rho)+\tfrac12\log(1+\tau D)
+                 -\frac{\tau}{2\sigma^2}.
+\]
+In fact $\operatorname{Var}(S'(Y)^2)=16c^2v+o(v)$, and the log second derivative gives the correction $-\tau^2\operatorname{Var}/[4(1+\tau D)^2]$. The third-order remainder is $O(\tau^3\E|S'^2-D|^3)=O(v^{9/2})$ because all interpolated arguments are nonnegative and $S'^2-1=O(|y|)$ globally. Combining with \eqref{correction}, using the standard moments $1,3,15$, yields
+\begin{equation}\label{full}
+ g(q(v),\tau)=F_{\rm sep}
+    +c^2[-2T^2+6Tj+(15/2)j^2]v^3+o(v^3).
+\end{equation}
+
+\subsection{Optimizing the remaining parameter}
+For small $q$, choose $\lambda=0$ in the dual and Jensen to obtain
+\[
+ g(q,\tau)\le \tfrac12\log(1+\tau D(\beta))-\frac{\tau}{2\sigma^2}
+       \le C(|\varepsilon|+v)\tau-c_0\tau^2
+\]
+by $D(\beta)=1+O(\beta)$ and $\beta\sim v$. Thus when $|\varepsilon|\le Mv^2$, values $\tau>C_2v$ are excluded from the maximum by a negative quadratic bound in $v$, since choices within $\tau=O(v)$ give value of order $v^3$ as shown next.
+
+The scalar maximum of $F_{\rm sep}$ over $\tau$ occurs at $\tau_0=(\sigma^2-1/D)_+\sim jv$, inside the allowed interval, and equals $\psi(\sigma^2D)-\psi(\sigma^2R)$, where $\psi(z)=\frac12(\log z-1+1/z)$. Uniform strict curvature in $\tau$ and the $O(v^3)$ correction in \eqref{full} force an optimizing $\tau$ to lie within $O(v^{3/2})$ of $\tau_0$ (the same holds for an optimizing sequence accurate to $o(v^3)$). Thus $T\to j$ uniformly; the correction at the optimum is $(23/2)c^2j^2v^3+o(v^3)$. The lower bound follows by choosing $\tau_0$ directly. Taylor's formula
+$\psi(1+x)=x^2/4-x^3/3+O(x^4)$ gives
+\[
+ \psi(\sigma^2D)-\psi(\sigma^2R)
+ =2j\varepsilon v+[j(d_2+r_2)/2-2j^3/3]v^3+o(v^3).
+\]
+We conclude
+\begin{equation}\label{G}
+ G(v,\varepsilon):=\sup_{0\le\tau\le\sigma^2}g(q(v),\tau)
+ =2j\varepsilon v+Lv^3+o(v^3)
+ \quad(|\varepsilon|\le Mv^2),
+\end{equation}
+uniformly for any fixed $M$. Here $d_2+r_2=42d^2+78ce+60f$, so
+\[
+ j(d_2+r_2)/2-2j^3/3+(23/2)c^2j^2
+ =\frac{611}{96}c^6+\frac{39}{2}c^3e+15c^2f
+\]
+by substituting $d=-7c^2/12$ and $j=c^2/2$.
+
+\section{Uniform localization and optimization}
+For arbitrary small $v,|\varepsilon|$ without a relation between them, the previous matched Gaussian estimate \cite{Odd}, using the bounds $|S-y|\le C y^2$ and $|S'-1|\le C|y|$, gives
+\[
+ 0\le g(q,\tau)-F_G\le C(|\varepsilon|+v+\tau)^2v .
+\]
+Indeed \eqref{shift} at $w=0$ and the centered exponential Taylor inequality yield this bound with $O(v)$ weighted second moments of $S'-1,(S-Y)/\sqrt v$; $|\lambda_0|v=O(|\varepsilon|+v)$. Taylor about $D$ gives $F_G=F_{\rm sep}+O(\tau^2v)$. The Jensen bound above excludes $\tau>C_2(|\varepsilon|+v)$ with rate at most $-c(|\varepsilon|+v)^2$. For smaller $\tau$, the scalar maximum and its quadratic Taylor polynomial give
+\begin{equation}\label{fallback}
+ G(v,\varepsilon)\le
+ \max\left\{(\varepsilon+jv/2)_+^2-(\varepsilon-jv/2)^2
+                 +C(|\varepsilon|+v)^3,\ -c(|\varepsilon|+v)^2\right\}.
+\end{equation}
+Here the determinant contributes $\psi(\sigma^2D)$ if $\sigma^2D>1$ and zero otherwise, and the entropy contributes $-\psi(\sigma^2R)$. Their quadratic Taylor expansion using \eqref{RD} proves \eqref{fallback}, including at a boundary optimum via the positive part.
+
+If $\varepsilon=-\eta<0$, for $v\le C_3\eta$ the quadratic expression in \eqref{fallback} is at most $-\eta^2$ (when the positive part is nonzero it is $-2j\eta v\le-4\eta^2$). The cubic error is negligible. For $C_3\eta\le v\le c_3\sqrt\eta$ with $C_3$ large and $c_3$ small, the quadratic expression is $-2j\eta v$ and the error $O(v^3)$ is absorbed. Both cases give $G\le-c'\eta^2$. For $v\ge c_3\sqrt\eta$, \eqref{G} applies uniformly and if $L<0$ both leading terms are negative, giving $G\le-c''v^3\le-c'''\eta^2$ for small $v,\eta$. This proves the stated local subcritical bound.
+
+Suppose $L<0$ and $\varepsilon>0$. If $v\ge M_0\sqrt\varepsilon$ with large $M_0$, \eqref{G} implies $G\le (L/2)v^3$ for small $v$. For $v=x\sqrt\varepsilon$, $x$ in a compact subset of $(0,\infty)$, \eqref{G} gives uniformly
+\[
+ G(v,\varepsilon)=\varepsilon^{3/2}(2jx+Lx^3)+o(\varepsilon^{3/2}).
+\]
+If $0<v\le s\sqrt\varepsilon$, \eqref{fallback} bounds $G$ by $C(\varepsilon v+\varepsilon^3+v^3)$, hence by $\varepsilon^{3/2}C(s+s^3+o(1))$, negligible as $s\downarrow0$. These bounds determine the exact supremum over the local $v$ range. The profile is positive on $(0,x_c)$, maximized at $x_m$ with value $(4j/3)x_m$. Since $q(v)/v\to1$, the profile transfers to $q/\sqrt\varepsilon$. For $\theta>x_c$ use a slightly smaller threshold $\theta'>x_c$ for $v$, giving a uniform $-c_\theta\varepsilon^{3/2}$ bound from the negative bounded-scale profile and the large-$v$ exclusion. Choosing $v=x_m\sqrt\varepsilon$ is feasible for every specified low cutoff and fixed small upper radius. On the specified shells the positive maximum can be approached from the interior. The source's exact variational formula now proves part 1 of Theorem~\ref{main}.
+
+If $L>0$, fix $v>0$ sufficiently small that the uniform error in \eqref{G} is bounded by $Lv^3/4$ for $|\varepsilon|\le v^2$. Further restrict $|\varepsilon|\le\min(1,L/(8j))v^2$ to get $G(v,\varepsilon)\ge Lv^3/2$. A fixed shell containing $q(v)$ in its interior has positive complexity throughout this open interval about one. This proves part 2.
+
+\paragraph{Scope and disclosure.}
+The result is a generic next-order classification on the specified nonzero-quadratic surface. Further cancellation $L=0$, unrestricted higher degeneracies, quenched equilibrium counts and stability remain outside its scope. This work involved substantial AI assistance in proof discovery, writing, literature checks and independent internal mathematical audits; those are not external peer review. The source's prior variational theorem and its nondegenerate transition results are explicitly credited.
+
+\begin{thebibliography}{9}
+\bibitem{T} J. Touboul. On the number of equilibria of random recurrent neural networks. \href{https://arxiv.org/abs/2612.43803v1}{arXiv:2612.43803v1}, December 27, 2026.
+\bibitem{S} J. Stubenrauch, C. Keup, A. C. Kurth, M. Helias and A. van Meegen. Fixed point geometry in chaotic neural networks. \emph{Phys. Rev. Research} 7 (2025), 023203.
+\bibitem{WT} G. Wainrib and J. Touboul. Topological and dynamical complexity of random neural networks. \emph{Phys. Rev. Lett.} 110 (2013), 118101.
+\bibitem{Odd} B. Stone. Cubic equilibrium complexity at every finite odd-order degeneracy of random neural networks. \href{https://github.com/blakestone-x/math/commit/ae1d87957}{Research repository}, December 29, 2026.
+\end{thebibliography}
+\end{document}
+

@@ -2,6 +2,8 @@
 
 *Editorial ranking of selected current results, 29 December 2026. Ranked by breadth, direct relevance to an identified open question, and verification evidence; not a claim of absolute impact or priority. Every manuscript here is AI-assisted. Internal mathematical audits and Lean verification are not external peer review; novelty claims remain provisional.*
 
+**New high-priority additions:** [fixed-strength Lee–Yang rotor criterion](Mathematical-Physics/Liu-DAmbrosio-Lee-Yang-Exact-Converse-20261229/Fixed-Strength-Arbitrary-Rotor-Graph/README.md) (full scoped converse; sufficiency prior) and [generic degenerate neural-network complexity](Mathematical-Physics/Touboul-Random-Neural-Network-Degenerate-Sigmoids-Cubic-Complexity-20261229/Delta-Zero-Three-Halves/README.md) (source's Δ=0 branch, actual coefficient algebra in Lean). Both independently internally audited; novelty provisional.
+
 | Rank | Research result | Why it merits review | Verification scope |
 |---:|---|---|---|
 | 1 | [Closest-side rigidity and inverse stability](Geometry/Lassas-Laurikainen-Pankka-Closest-Triangle-All-Length-Metrics-Rigidity-20261229/README.md) | One-sided comparison of triangles determines arbitrary length metrics up to scale; [quantitative inverse](Geometry/Lassas-Laurikainen-Pankka-Closest-Triangle-All-Length-Metrics-Rigidity-20261229/Quantitative-Inverse-Stability/README.md) gives a universal Hölder control for diameter-normalized geodesic metrics without prior topological or bilipschitz assumptions. | Independent internal audits; [finite metric core in Lean](Geometry/Lassas-Laurikainen-Pankka-Closest-Triangle-All-Length-Metrics-Rigidity-20261229/Lean/FiniteMetricCore/README.md), not full theorem. |

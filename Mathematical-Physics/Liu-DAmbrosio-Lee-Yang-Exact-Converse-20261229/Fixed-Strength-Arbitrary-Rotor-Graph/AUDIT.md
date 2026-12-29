@@ -1,0 +1,3 @@
+# Internal audit
+
+Two independent reviewers reconstructed the exact 11,579-byte proof: transverse physical pinning and shifted simple zeros; Gaussian covariance Fubini and uniform Bessel domination; onsite cancellation; bad-edge boosted covariance quadratic versus linear external shifts; exact signed Ising sum and sequential finite-disk Rouché; strict cone retained. Both independently checked a negative-edge Ising triangle remaining zero-free on the full polydisk, which explains the restriction. Focused current versions, 90-day/24-month/historical, own/Kelvin and live WRS found no exact matching converse. Existing sufficiency and strong isotropic antiferromagnetic examples credited. Internal audits are not peer review; novelty provisional.

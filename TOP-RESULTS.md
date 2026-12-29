@@ -1,5 +1,11 @@
 # Ranked research programs worth reading first
 
+### New proof candidates for outside review (29 December, 05:53 CST)
+
+- **[Exact fixed-strength Lee–Yang rotor criterion](Mathematical-Physics/Liu-DAmbrosio-Lee-Yang-Exact-Converse-20261229/Fixed-Strength-Arbitrary-Rotor-Graph/README.md):** full cone zero-free iff every fixed edge obeys the local anisotropy inequality, arbitrary finite graph with all rotor dimensions ≥2. Existing sufficiency credited. Ising caveat.
+- **[Neural-network degenerate three-halves transition](Mathematical-Physics/Touboul-Random-Neural-Network-Degenerate-Sigmoids-Cubic-Complexity-20261229/Delta-Zero-Three-Halves/README.md):** exact next-order coefficient answers generic nonzero-quadratic Δ=0 case left open by Touboul; one sign yields exponent 3/2 and the other pretransition proliferation. [Actual Lean coefficient and optimizer](Mathematical-Physics/Touboul-Random-Neural-Network-Degenerate-Sigmoids-Cubic-Complexity-20261229/Delta-Zero-Three-Halves/Lean/ThirdMoment/README.md), stochastic theorem prose. Further cancellation open.
+
+
 ### New proof candidates for outside review (29 December, 05:48 CST)
 
 - **[General degenerate neural-network equilibrium complexity](Mathematical-Physics/Touboul-Random-Neural-Network-Degenerate-Sigmoids-Cubic-Complexity-20261229/General-Gaussian-Moment-Scales/README.md):** Gaussian moment-scale, fractional slowly varying and even-leading noninteger exponents; explicit assumptions, not unrestricted degenerate or quenched complexity.
