@@ -1,0 +1,17 @@
+let state=123456789;const rnd=n=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state%n};
+const countbits=x=>{let s=0;for(;x;x&=x-1)s++;return s;};
+function det(A){let n=A.length;if(!n)return 1n;A=A.map(x=>x.slice());let prev=1n,sign=1n;for(let k=0;k<n-1;k++){let j=k;while(j<n&&A[j][k]===0n)j++;if(j===n)return 0n;if(j!==k){[A[k],A[j]]=[A[j],A[k]];sign=-sign;}let p=A[k][k];for(let i=k+1;i<n;i++)for(let j=k+1;j<n;j++){let x=A[i][j]*p-A[i][k]*A[k][j];if(x%prev)throw "Bareiss";A[i][j]=x/prev;}for(let i=k+1;i<n;i++)A[i][k]=0n;prev=p;}return sign*A[n-1][n-1];}
+let laws=0,weights=0,hessians=0,minors=0,local=0;
+for(let n=2;n<=8;n++)for(let f=0;f<18;f++){
+ const full=(1<<n)-1,P=Array(1<<n).fill(0n),law=[];
+ for(let z=0;z<9;z++){let rem=Array.from({length:n},(_,i)=>i),blocks=[];while(rem.length>=2&&rnd(4)!==0){let k=2+rnd(rem.length-1),mask=0;for(let j=0;j<k;j++){let i=rnd(rem.length);mask|=1<<rem[i];rem.splice(i,1);}blocks.push([mask,k,rnd(2)?1n:-1n]);}law.push(blocks);}
+ for(let s=0;s<=full;s++)for(let blocks of law){let w=1n,deg=0;for(let [m,k,sg] of blocks)if((s&m)===m){w*=((1n<<BigInt(k))+sg);deg+=k;}w<<=BigInt(n-deg);P[s]+=w;weights++;}
+ for(let s=0;s<=full;s++){let R=Array.from({length:n},(_,i)=>i).filter(i=>!(s>>i&1));if(R.length<2)continue;const A=R.map(i=>R.map(j=>P[s|1<<i]*P[s|1<<j]-(i===j?0n:P[s]*P[s|1<<i|1<<j])));hessians++;
+ for(let m=1;m<(1<<R.length);m++){const idx=Array.from({length:R.length},(_,i)=>i).filter(i=>m>>i&1),D=det(idx.map(i=>idx.map(j=>A[i][j])));if(D<0n)throw [n,f,s,m,String(D)];minors++;}
+ for(let i of R)for(let j of R)if(i<j){let val=0n;for(let blocks of law){let w=1n,deg=0;for(let [m,k,sg]of blocks)if((s&m)===m){w*=((1n<<BigInt(k))+sg);deg+=k;}let den=1n<<BigInt(n);let a=den,b=den,y=0n;for(let [m,k,sg]of blocks){const missing=m&~s;let x=sg*(1n<<BigInt(n-k));if(missing===(1<<i))a+=x;if(missing===(1<<j))b+=x;if(missing===((1<<i)|(1<<j)))y=x;}val+=(w<<BigInt(n-deg))*(a*b+y*den);}if(val!==P[s|1<<i|1<<j]*(1n<<BigInt(2*n)))throw "local";local++;}
+ }laws++;
+}
+let shapes=0,tableaux=0,tailchecks=0,rankcases=0,rankchecks=0;function* parts(n,m=n,p=[]){if(!n){yield p;return;}for(let i=Math.min(m,n);i>=1;i--)yield*parts(n-i,i,[...p,i]);}
+function binom(n,k){let v=1n;for(let i=1;i<=k;i++)v=v*BigInt(n-i+1)/BigInt(i);return v;}function fact(n){let v=1n;for(let i=2;i<=n;i++)v*=BigInt(i);return v;}
+for(let n=1;n<=9;n++)for(let shape of parts(n)){let f=Array(n+1).fill(0n),used=shape.map(()=>0);function rec(r,firstBelow){if(r>n){tableaux++;for(let j=0;j<firstBelow;j++)f[j]++;return;}for(let i=0;i<shape.length;i++)if(used[i]<shape[i]&&(i===0||used[i]<used[i-1])){used[i]++;rec(r+1,i===1&&used[i]===1?r:firstBelow);used[i]--;}}rec(1,n+1);shapes++;for(let r=1;r<n;r++){if(f[r]*f[r]<f[r-1]*f[r+1])throw "tail";tailchecks++;}for(let k=0;k<5;k++){let d=BigInt(rnd(4)),e=Array(n+1).fill(0n);e[0]=1n;for(let j=0;j<n;j++){let w=BigInt(rnd(6));for(let r=j+1;r>=1;r--)e[r]+=w*e[r-1];}let c=Array(n+1).fill(0n);for(let j=0;j<=n;j++)for(let r=0;r<=j;r++)c[j]+=fact(r)*f[r]*e[r]*binom(n-r,j-r)*d**BigInt(j-r);for(let r=1;r<n;r++){if(BigInt(n-r)*c[r]*c[r]<BigInt(n-r+1)*c[r-1]*c[r+1])throw "rank";rankchecks++;}rankcases++;}}
+console.log({laws,weights,hessians,minors,local,shapes,tableaux,tailchecks,rankcases,rankchecks});
