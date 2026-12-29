@@ -8,3 +8,6 @@ Source: Bag–Mandal–Das, arXiv:2610.01196v1, Definition 3.3, Theorems 4.5/4.1
 
 Developed with AI assistance; two independent internal analytic reviews passed. Provisional focused priority screening, no external peer review or full Lean verification claim.
 
+
+
+[Lean finite core and clean-build instructions](lean/README.md). The full normed-space theorem remains a prose proof.

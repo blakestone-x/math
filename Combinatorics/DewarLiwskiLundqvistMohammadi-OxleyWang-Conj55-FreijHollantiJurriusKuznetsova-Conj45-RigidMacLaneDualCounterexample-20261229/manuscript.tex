@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OW}{\delta_{\mathrm{OW}}}
+\title{A counterexample to generic uniqueness of Oxley--Wang derived matroids}
+\author{Blake Stone (with substantial AI assistance)}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a complex-representable matroid of rank $25$ on $28$ elements whose realization space has four irreducible components of equal dimension and at least two distinct generic Oxley--Wang derived matroids. The construction pins two copies of the MacLane configuration to a rational projective grid. All four choices of their conjugate parameters induce the same labelled rank-three matroid, but a hidden line concurrence distinguishes circuit-vector dependence in its dual. This disproves Conjecture 5.5 of Dewar--Liwski--Lundqvist--Mohammadi and the full-dimensional genericity prediction in Conjecture 45 of Freij-Hollanti--Jurrius--Kuznetsova. We give an exhaustive exact certificate of the incidences and a proof of component-level genericity.
+\end{abstract}
+
+\section{Introduction}
+The Oxley--Wang derived matroid of a realization $X$ of a matroid $M$ is the matroid on the circuits of $M$ defined by their circuit vectors: a circuit $C$ is represented by a nonzero vector of $\ker X$ supported exactly on $C$, unique up to scalar. The resulting row matroid, denoted $\OW(X)$, can depend on the realization. Dewar, Liwski, Lundqvist and Mohammadi \cite{dllm}, Definition 5.1, consider its value at a generic point of each irreducible component of the realization space. They conjecture (Conjecture 5.5, p.~22) that every realisable matroid has a unique generic Oxley--Wang derived matroid.
+
+A stronger conjecture, raised earlier by Freij-Hollanti, Jurrius and Kuznetsova \cite{fhjk}, concerns their combinatorially defined derived matroid $\delta(M)$. For any matroid $N$ on the circuit set of $M$, define $V_N(M)$ to be the stratum of realizations with $\OW(X)=N$. Their published Conjecture 45 (p.~24; current arXiv Conjecture 8.6) predicts positive codimension for every nonempty stratum with $N\ne\delta(M)$.
+
+\begin{theorem}\label{thm}
+There exists a complex-representable rank-$25$ matroid on $28$ elements with four irreducible components of its realization space, each of dimension $652$, on which the generic Oxley--Wang derived matroid is not constant across components. Consequently both conjectures above are false.
+\end{theorem}
+The construction uses the classical MacLane configuration, whose two conjugate realizations and derived matroids are discussed explicitly in \cite[Example 5.4]{dllm}. That example has the same derived matroid on both components. The idea of gluing two copies with independent conjugate choices also has historical precedent in Rybnikov's construction \cite{rybnikov}; our distinct construction pins copies to a rational grid to detect a change in derived-matroid dependence. We do not claim first nonuniqueness of realizations or first use of two MacLane copies.
+
+\section{The explicit point configuration}
+Fix $w\in\C$ satisfying $w^2-w+1=0$, and put $w'=1-w$, the other root. We use zero-based labels. The rational scaffold consists of the following twenty nonzero projective columns:
+\[
+\begin{array}{c|rrr@{\quad}c|rrr}
+i&\multicolumn{3}{c}{R_i}&i&\multicolumn{3}{c}{R_i}\\ \hline
+0&1&0&0&10&0&2&1\\
+1&0&1&0&11&1&-1&1\\
+2&0&0&1&12&1&0&1\\
+3&1&1&1&13&1&2&1\\
+4&-1&-1&1&14&2&-1&1\\
+5&-1&0&1&15&2&0&1\\
+6&-1&1&1&16&2&1&1\\
+7&-1&2&1&17&2&2&1\\
+8&0&-1&1&18&1&1&0\\
+9&0&1&1&19&1&-1&0
+\end{array}
+\]
+Thus the sixteen affine points form a $4\times4$ grid, and four additional points are directions at infinity. For $x,y\in\{w,w'\}$ put
+\[
+ P(x)=\begin{pmatrix}0&1&1&1\\1&1&x&x\\x&x&x&0\end{pmatrix},
+ \qquad
+ T=\begin{pmatrix}-6&1&1\\0&1&-1\\0&-1&-1\end{pmatrix}.
+\]
+Define the $3\times28$ matrix
+\[
+ A(x,y)=\big(R_0\mid\cdots\mid R_{19}\mid P(x)\mid TP(y)\big).
+\]
+Here the first MacLane copy uses frame $R_0,R_1,R_2,R_3$, and the second uses $R_0,R_4,R_6,R_{15}$: the columns of $T$ are $-6R_0,-R_4,-R_6$, and their sum is $-2R_{15}$, with $\det T=12$.
+
+\begin{lemma}\label{same}
+The four matrices $A(x,y)$ represent a single simple rank-three matroid $A$ on the $28$ labels.
+\end{lemma}
+\begin{proof}
+We supply an exact finite certificate for the equality of labelled collinearities. Use ring elements $a+bw$ encoded by pairs $(a,b)\in\mathbb Z^2$, with the multiplication rule
+\[
+ (a,b)(c,d)=(ac-bd,ad+bc+bd).
+\]
+The embedding in $\C$ is injective. Construct $A(w,w)$ and $A(w,1-w)$ using the above coordinates. Check every one of the $\binom{28}2=378$ cross products for nonzero, and every one of the $\binom{28}3=3276$ triples for zero determinant, computed by cross and dot products in this ring. The resulting zero-triple sets are identical, with precisely $201$ collinear triples. The accompanying short standard-library Python checker implements just these loops and the displayed ring operations. Its complete output is reproduced in Section~\ref{check}. Thus no parallel points occur, and the triple-dependence patterns agree. The first three columns are independent, so these are simple rank-three representations of the same matroid. Conjugating $w\leftrightarrow w'$ gives the other two matrices, preserving all zero determinants.
+\end{proof}
+
+\section{All four classes are genuine realization components}
+\begin{lemma}\label{rigid}
+Every realization of $A$ is projectively equivalent to exactly one of the four matrices $A(x,y)$.
+\end{lemma}
+\begin{proof}
+Normalize the projective frame $R_0,R_1,R_2,R_3$ to $e_1,e_2,e_3,(1,1,1)$. The first three columns are independent; the fourth has all three coordinates nonzero in that basis. Hence this normalization exists and is unique in projective space. Write $E_1=R_0,E_2=R_1$ for the horizontal and vertical infinity points, and $E_3=R_2$ for the origin. The remaining rational points are forced by incidences, as follows; each indicated intersection uses distinct lines in its already forced coordinates.
+\begin{enumerate}
+\item $R_{12}=(1,0)$ is the intersection of $E_2R_3$ and $E_1E_3$; $R_9=(0,1)$ is the intersection of $E_1R_3$ and $E_2E_3$.
+\item $R_{18}$ and $R_{19}$ are intersections with the infinity line $E_1E_2$ of $E_3R_3$ and $R_{12}R_9$, respectively.
+\item $R_{16}=(2,1)$ is $R_{12}R_{18}\cap E_1R_3$; $R_{15}=(2,0)$ is $E_2R_{16}\cap E_1E_3$. Similarly $R_{13}=(1,2)$ is $R_9R_{18}\cap E_2R_3$; $R_{10}=(0,2)$ is $E_1R_{13}\cap E_2E_3$.
+\item $R_5=(-1,0)$ is $R_9R_{18}\cap E_1E_3$ and $R_8=(0,-1)$ is $R_{12}R_{18}\cap E_2E_3$. This determines all axis points. Every remaining finite grid point $(a,b)$ is the intersection of the vertical line through $(a,0)$ and $E_2$ with the horizontal line through $(0,b)$ and $E_1$.
+\end{enumerate}
+All these incidences are present in the given rational scaffold; they therefore hold in every realization of $A$.
+
+For the first MacLane copy use local labels $1,\ldots,8$ (the frame followed by its four appended points), as in Example 5.4 of \cite{dllm}. The circuits $128$ and $235$ force $8=(1,t,0)$ and $5=(0,1,x)$, with $x,t\ne0$ by simplicity. The circuits $156,346$ force $6=(1,1,x)$, as the intersection of lines $1$--$5$ and $3$--$4$. The circuits $147,267$ then force $7=(1,x,x)$. Circuit $378$ gives $t=x$; circuit $458$ imposes $x^2-x+1=0$. Thus its only remaining freedom is the discrete choice of root. Apply the same argument via $T^{-1}$ to the second copy, whose four anchor points have already been fixed by the scaffold. Its parameter independently belongs to $\{w,w'\}$. By Lemma~\ref{same} all four choices realize $A$. The fixed frame and the recovered parameters make the four classes distinct.
+\end{proof}
+
+The exact component assertion can be formulated in terms of matrix realizations, where projective equivalence permits invertible row maps and nonzero independent column scalings. On the realization space $\Gamma_A$, the frame normalization is rational regular: invert the first-three submatrix and divide by the coordinates of the fourth, which never vanish. Recover parameters $x,y$ by the ratio of last to middle coordinate of the normalized fifth point in each copy, using $T^{-1}$ for the second; the denominators are nonzero by the stated frame and simplicity. These functions are regular everywhere on $\Gamma_A$, and have values in a set of two roots each. Thus the four fibers are open and closed in $\Gamma_A$. Lemma~\ref{rigid} identifies each fiber as a single orbit of $\mathrm{GL}_3(\C)\times(\C^*)^{28}$, hence irreducible. They are exactly the four irreducible components. Each has the same dimension $9+28-1=36$, by the orbit dimension formula: the stabilizer is the one-dimensional scalar group since a projectivity fixing a projective frame is the identity, and every column is nonzero.
+
+\section{Pass to the dual matroid}
+Put $M=A^*$, of rank $25$. For each $A(x,y)$ let $X(x,y)$ be a $25\times28$ matrix whose rows form a basis of $\ker A(x,y)$, so that $\ker X(x,y)=\operatorname{rowspan}A(x,y)$ using the ordinary bilinear pairing. A set of $25$ columns of $X$ is dependent exactly when a nonzero kernel vector is supported on it, or equivalently a nonzero row combination of $A(x,y)$ vanishes on the complementary three columns. This says precisely that the complementary three columns are dependent in $A$. Hence $X(x,y)$ represents $M$, and the converse construction from any realization of $M$ gives a realization of $A$. Column scaling by a diagonal matrix $D$ on one side corresponds to scaling by $D^{-1}$ on the dual side (besides row equivalence). Therefore the four projective classes of $A$ give all four distinct row-and-column-scaling orbits of realizations of $M$.
+
+To see that these are actual components, fix the $25$-element basis $J$ complementary to labels $0,1,2$. For every realization $X\in\Gamma_M$, its submatrix $X[J]$ is invertible. Solve $Xv=0$ with free coordinates on the complementary three labels, giving a row basis $A_X$ of its kernel whose columns $0,1,2$ form the identity. These entries are rational regular functions on $\Gamma_M$ with denominator $\det X[J]\ne0$. Applying the previous frame normalization to $A_X$ recovers the same discrete pair of regular parameter functions. Their fibers are the four dual orbits, each closed, open and irreducible in $\Gamma_M$. The orbit stabilizer again has dimension one: if $\operatorname{rowspan}(XD)=\operatorname{rowspan}X$, then $\operatorname{rowspan}(A_XD^{-1})=\operatorname{rowspan}A_X$, and an invertible row map on $A_X$ fixes every projective column. The frame forces this map to be scalar and all columns are nonzero, so $D$ is scalar. The corresponding row map on $X$ is unique. The orbit dimension formula now gives $25^2+28-1=652$ for each component. These components also have distinct irreducible closures in the associated matroid variety: the realization space is open in its closure, and each component is open and closed in it.
+
+\section{The generic derived matroids differ}
+In a simple rank-three matroid, the points on a line through two listed points form a rank-two hyperplane $H$. Its complement $C$ is a cocircuit of $A$ and hence a circuit of $M$. If $\ell$ is the cross product of those two column vectors (a nonzero linear form vanishing on the line), $\ell A$ is supported precisely on $C$. It lies in $\ker X$ and spans the circuit-vector line for $C$. The map $\ell\mapsto\ell A$ is injective, since $A$ has rank three. Thus the three circuit vectors corresponding to three such lines are dependent exactly when the three line normals are dependent.
+
+Use the following three distinct lines; the exact memberships follow from Lemma~\ref{same} and are also checked directly by the verifier.
+\[
+\begin{array}{c|c|l}
+\text{line}&\text{defining labels}&\text{all labels on line}\\\hline
+L_1&0,1&0,1,18,19,23\\
+L_2&4,15&4,15\\
+L_3&21,24&21,24
+\end{array}
+\]
+Their complements are three fixed labelled circuits of $M$. In the chosen coordinates, normals of the lines are
+\[
+ \ell_1=(0,0,1),\qquad \ell_2=(-1,3,2),\qquad
+ \ell_3=(1,1,x)\times(1+y,1-y,-1-y).
+\]
+An explicit expansion gives
+\[
+ \det(\ell_1,\ell_2,\ell_3)=2(1+x+y-2xy).
+\]
+For $x=y=w$, the relation $w^2=w-1$ gives determinant $6$; for $x=w,y=w'=1-w$, $xy=1$ gives zero. Hence these three circuit vectors are independent in the same-root classes and dependent in the opposite-root classes. Row equivalence and nonzero column scaling preserve circuit-vector matroid independence (scaling columns acts by inverse diagonal on the kernel and individual circuit vectors are defined up to scalar). Thus this distinction holds on the entire corresponding components, not merely on specializations. In particular the generic derived matroids differ, disproving \cite[Conjecture 5.5]{dllm}. Galois conjugation preserves all rational-polynomial dependence patterns within each conjugate pair, but the two types across pairs cannot coincide.
+
+To see the consequence for \cite[Conjecture 45]{fhjk}, let $\delta(M)$ denote its fixed combinatorial derived matroid. At least one of the two distinct Oxley--Wang types just obtained differs from $\delta(M)$. Its nonempty realization stratum contains an entire component of dimension $652$, which equals the dimension of the whole realization space. Hence that stratum has codimension zero, contrary to the conjecture. This argument does not require identifying which type, if either, equals $\delta(M)$. Theorem~\ref{thm} follows.
+
+\section{Exact reproduction}\label{check}
+The accompanying checker uses Python 3 and only its standard library. Its multiplication, dot product, and cross product routines are elementary exact integer operations in $\mathbb Z[w]$. It compares all $378$ pairs and $3276$ triples in the two representations, checks every membership of the three specified lines against all $28$ columns, and evaluates their normal determinants. Running \texttt{python3 verify.py} gives:
+\begin{verbatim}
+points 28 pairwise distinct in both, triples 3276 collinear triples 201 same
+line (0, 1) members (0, 1, 18, 19, 23)
+line (4, 15) members (4, 15)
+line (21, 24) members (21, 24)
+determinants (w,w) (6, 0) (w,1-w) (0, 0)
+second frame coefficients (-6, 0) (-1, 0) (-1, 0) PASS
+\end{verbatim}
+The actual script prints the Unicode minus in the second parameter label. The determinant pairs encode coefficients of $1,w$; thus $(6,0)$ and $(0,0)$ are exact integers. The computational part certifies only a finite incidence pattern; the proof of rigidity, component dimension, duality and generic distinction is analytic above. We make no claim that this is a minimum-size counterexample or that it disproves the distinct liftability-matroid Conjecture 3.9 of \cite{dllm}.
+
+\begin{thebibliography}{9}
+\bibitem{dllm} S. Dewar, E. Liwski, S. Lundqvist, and F. Mohammadi, \emph{Matroid liftability and Oxley--Wang derived matroids, with connections to scene analysis}, arXiv:2610.01854v1, 2026. \url{https://arxiv.org/abs/2610.01854}.
+\bibitem{fhjk} R. Freij-Hollanti, R. Jurrius, and O. Kuznetsova, Combinatorial derived matroids, \emph{Electronic Journal of Combinatorics} 30(2), P2.8 (2023). DOI: \href{https://doi.org/10.37236/11327}{10.37236/11327}.
+\bibitem{rybnikov} G. Rybnikov, On the fundamental group of the complement of a complex hyperplane arrangement, \emph{Functional Analysis and Its Applications} 45(2), 137--148 (2011). DOI: \href{https://doi.org/10.4213/faa3025}{10.4213/faa3025}.
+\end{thebibliography}
+\end{document}

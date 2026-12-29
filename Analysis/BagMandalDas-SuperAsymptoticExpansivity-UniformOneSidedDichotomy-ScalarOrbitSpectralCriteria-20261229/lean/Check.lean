@@ -1,0 +1,11 @@
+import Full
+#print axioms SuperExpansiveFormal.iterate_upper
+#print axioms SuperExpansiveFormal.iterate_lower
+#print axioms SuperExpansiveFormal.block_upper
+#print axioms SuperExpansiveFormal.lower_one_step
+#print axioms SuperExpansiveFormal.block_lower
+#print axioms SuperExpansiveFormal.exponential_upper
+#print axioms SuperExpansiveFormal.exponential_lower
+#print axioms SuperExpansiveFormal.mixed_diagonal_witness
+#print axioms SuperExpansiveFormal.uniform_contraction
+#print axioms SuperExpansiveFormal.uniform_expansion
