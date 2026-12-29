@@ -1,0 +1,154 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\title{Exponential Markov-equivalence growth for reversed affine preferential-attachment DAGs}
+\author{Kelvin mathematical research program}
+\date{29 December 2026}
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}
+Engel and Schmid asked whether reversing the edges of their affine preferential-attachment directed acyclic graphs produces exponentially large Markov-equivalence classes. We prove this for every fixed attachment count \(m\ge2\), uniform attachment and every allowed affine parameter. The lower bound holds with exponentially high probability and eventually almost surely. We also obtain an explicit almost-sure limiting density for a family of locally reversible stars, yielding a quantitative lower bound for normalized log class size. We do not claim an exact entropy rate for the full class.
+\end{abstract}
+
+\section{Model and results}
+We use precisely the distinct-parent product-weight model of Engel--Schmid \cite{ES}, Definition 2.1 and equations (2.2)--(2.3). Start with a clique of \(m+1\) vertices oriented acyclically. At size \(t\) the incoming new vertex selects \(m\) distinct older vertices, an unordered set \(S\) having conditional probability proportional to \(\prod_{v\in S}w_v\). We use either uniform \(w_v=1\), or affine \(w_v=\deg(v)+\delta\), where \(\delta>-m\) is fixed. In the original orientation the edges point from the older selected vertices toward the new vertex. Reverse all attachment edges; either retain the original seed orientation or reverse all of it. Write \(R_t\) for the resulting DAG and \(M_t\) for its Markov-equivalence class size.
+
+In Section 2.3, Engel--Schmid explicitly suggest exponential growth in the reversed model via disjoint locally reversible edges. Their informal degree-one/degree-two description must be interpreted using younger-child counts: total degree is at least \(m\), even at a post-seed vertex with no younger children. We implement the suggested mechanism with total degrees \(m,m+1\) and prove concentration and an exact local-motif density.
+
+\begin{theorem}\label{thm:exp}
+For every fixed \(m\ge2\) and each of these attachment laws, constants \(c,C>0\) exist such that, for all sufficiently large \(t\),
+\[
+ \Pp(M_t\ge2^{ct})\ge1-Ce^{-ct}.
+\]
+Deterministically \(M_t\le2^{mt}\). Consequently \(\log M_t=\Theta(t)\) with exponentially high probability and eventually almost surely in the infinite-growth coupling.
+\end{theorem}
+
+Call an original edge \(v\to u\) good when both endpoints are post-seed, \(u\) is the sole younger child of \(v\), and \(u\) has no younger child. Let \(A_j(t)\), for \(0\le j\le m\), count post-seed vertices \(u\) with no younger children and exactly \(j\) incident good edges, and \(D_t\) be the maximum number of vertex-disjoint good edges. Set
+\[
+ (\lambda_0,\lambda_1)=
+ \begin{cases}(m,m),&\text{uniform},\\
+ \left(\frac{m(m+\delta)}{2m+\delta},\frac{m(m+\delta+1)}{2m+\delta}\right),&
+ \text{affine},\end{cases}
+ \qquad z=\frac1{1+\lambda_0},\quad p=\frac{\lambda_0z}{m}.
+\]
+\begin{theorem}\label{thm:density}
+Almost surely and in every finite \(L^q\), \(q\ge1\),
+\[
+ \frac{A_j(t)}t\longrightarrow a_j=
+ \int_0^1 s^{\lambda_0}\binom mj
+ (p s^{\lambda_1})^j(1-p s^{\lambda_1})^{m-j}\,ds ,
+\]
+and
+\[
+ \frac{D_t}t\longrightarrow d_*=
+ \int_0^1s^{\lambda_0}\{1-(1-p s^{\lambda_1})^m\}\,ds
+ =\sum_{j=1}^m\frac{(-1)^{j+1}\binom mj p^j}{1+\lambda_0+j\lambda_1}>0.
+\]
+Moreover,
+\[
+ \liminf_{t\to\infty}\frac{\log_2 M_t}{t}
+ \ \ge\ \sum_{j=1}^m a_j\log_2(j+1)\ >\ d_*
+ \quad\text{almost surely}.
+\]
+For example, in uniform attachment with \(m=2\), \(d_*=37/315\).
+\end{theorem}
+
+\section{Locally reversible stars}
+In \(R_t\), a post-seed vertex's parent set is its original younger-child set. A good edge becomes \(u\to v\), with parent sets \(\operatorname{Pa}(u)=\varnothing\) and \(\operatorname{Pa}(v)=\{u\}\). It is thus covered, and covered reversals preserve Markov equivalence \cite{Chickering}. Directly, there cannot be another directed path from \(u\) to \(v\), since \(u\) is the sole parent of \(v\). Reversal causes no new directed cycle. Neither endpoint lies at a collider before or after reversal, and other parent sets are unchanged. Skeleton and unshielded colliders therefore remain the same.
+
+The graph of good edges is a disjoint union of stars, centered at childless \(u\). Every older endpoint belongs to exactly one such star and cannot itself be a center. Each star has at most \(m\) edges. Writing \(Y_t\) for the number of good edges gives
+\[
+ D_t=\sum_{j=1}^m A_j(t)\ge Y_t/m.
+\]
+Within each star choose either no reversal or exactly one edge to reverse. Chosen edges from distinct stars have disjoint endpoints, hence each remains covered after any other chosen reversal. Distinct choices yield distinct DAGs. In particular
+\begin{equation}\label{eq:stars}
+ M_t\ge \prod_{j=0}^m(j+1)^{A_j(t)}\ge 2^{D_t}.
+\end{equation}
+This holds for either seed convention because all good edges are post-seed.
+
+\section{Exponential lower-tail estimate}
+For affiliation weights write \(w_{\min}=m+\delta>0\) in the affine case and \(w_{\min}=1\) in the uniform case. The weights of post-seed vertices with zero or one younger child are constants \(w_0,w_1\) (uniform both one, affine \(m+\delta,m+\delta+1\)). Total weight \(W_t\) is deterministic and of order \(t\): affine \(W_t=(2m+\delta)t-m(m+1)\). Let \(e_k\) denote elementary symmetric polynomials of the weights. A vertex \(v\) has inclusion probability
+\[
+ \pi_t(v)=w_v e_{m-1}(w_{\ne v})/e_m(w).
+\]
+The identity
+\[
+ m e_m(w)=\sum_{|S|=m-1}\bigl(\prod_{i\in S}w_i\bigr)
+ \sum_{i\notin S}w_i
+\]
+gives \(m e_m(w)\ge(t-m+1)w_{\min}e_{m-1}(w)\).
+Conversely \(e_m(w_{\ne v})\le W_t e_{m-1}(w_{\ne v})/m\), and
+\(e_m(w)=e_m(w_{\ne v})+w_v e_{m-1}(w_{\ne v})\). Thus
+\[
+ \frac{m w_v}{W_t+m w_v}\le\pi_t(v)
+ \le\frac{m w_v}{(t-m+1)w_{\min}}.
+\]
+In particular for either of the two low-weight classes, the common inclusion probability \(\pi_i(t)\) satisfies \(c_0/t\le\pi_i(t)\le C_0/t\), uniformly over histories for all sufficiently large \(t\).
+
+Let \(Z_t\) count post-seed vertices without younger children. In one step \(Z\) gains one, loses exactly the selected post-seed childless vertices. Each such selected vertex creates a good edge to the new vertex. An old good edge is lost precisely when either endpoint is selected; no old edge can become newly good. With \(\mathcal F_t\) the growth history,
+\[
+ \E(\Delta Z_t\mid\mathcal F_t)=1-\pi_0(t)Z_t\ge1-C_0 Z_t/t,
+\quad
+ \E(\Delta Y_t\mid\mathcal F_t)\ge c_0 Z_t/t-2C_0Y_t/t.
+\]
+Increments are bounded by constants depending only on \(m\): at most \(m\) selected vertices affect \(Z\), and each selected vertex destroys at most \(m\) old good edges, while at most \(m\) new ones are created.
+
+For clarity, suppose an adapted nonnegative \(U_t\) has bounded increments and conditional drift at least \(a-bU_t/t\), where \(a,b>0\). Write \(\xi_{t+1}=\Delta U_t-\E(\Delta U_t\mid\mathcal F_t)\). Iteration from a deterministic \(t_0>2b\) gives
+\[
+ U_t\ge U_{t_0}\prod_{j=t_0}^{t-1}(1-b/j)
+ +\sum_{s=t_0}^{t-1} (a+\xi_{s+1})\prod_{j=s+1}^{t-1}(1-b/j).
+\]
+The coefficients are deterministic in \([0,1]\); on the last half of the summation their products are bounded below by a positive constant depending only on \(b\) (use \(\log(1-b/j)\ge-2b/j\)). Thus the deterministic drift contribution is at least a positive constant times \(t\), while the weighted bounded martingale differences have exponentially small lower tail at any fixed negative linear threshold by Azuma's inequality. Consequently \(\Pp(U_t<\eta t)\le C e^{-\kappa t}\) for suitable positive constants.
+
+Apply this argument to \(Z_t\), obtaining \(Z_t\ge z_0t\) except with exponentially small probability. With probability at least \(1-C'e^{-c't}\), this holds simultaneously for all \(s\) in the last half of the time interval, by a geometric-series union bound. Iterating the analogous inequality for \(Y_t\), the nonnegative source drift \(c_0Z_s/s\) then contributes a positive linear term on that final half. The weighted martingale lower-tail estimate is applied unconditionally, not conditioned on this event. Hence \(\Pp(Y_t<y_0t)\le C''e^{-c''t}\). Equation \eqref{eq:stars} proves the lower bound in Theorem \ref{thm:exp}. The skeleton has at most \(mt\) edges, giving the orientation-count upper bound. Borel--Cantelli proves the eventual almost-sure claim.
+
+\section{Exact limiting local densities}
+We now invoke the source's Proposition 5.2 and Lemmas 5.3--5.4 \cite{ES}, not needed for Theorem \ref{thm:exp}. In the affine model, almost surely the maximum degree is eventually at most \(t^\alpha\) for fixed
+\(\max(3/4,m/(2m+\delta))<\alpha<1\). For bounded-degree vertices the cited inclusion estimates then give, almost surely,
+\[
+ t\pi_i(t)\longrightarrow\lambda_i,\qquad
+ \Pp(v,w\text{ both selected}\mid\mathcal F_t)=O(t^{-2})
+\]
+uniformly over distinct bounded-degree \(v,w\). In the uniform case these are immediate from sampling without replacement. For affine weights the product law is also the law of \(m\) independent weight-proportional draws conditioned on distinctness. The unconditional collision probability is \(O(\max_v w_v/W_t)=o(1)\) almost surely.
+
+We use the following elementary stability principle. If for a bounded-increment adapted process
+\[
+ U_{t+1}=(1-b/t)U_t+a+r_t+\xi_{t+1},\qquad b>0,
+\]
+where \(r_t=o(1)\) almost surely and \(\xi\) are bounded martingale differences, then \(U_t/t\to a/(1+b)\) almost surely. Indeed subtract the exact particular solution \(at/(1+b)\), iterate deterministic products from \(t_0>2b\), and divide by \(t\). The initial value vanishes, the absolute residual sum divided by \(t\) tends to zero by Ces\`aro, and each rational linear deviation of the weighted martingale sum is summably improbable by Azuma. This proof permits history-dependent \(r_t\).
+
+Applying it to \(Z\) with \(a=1,b=\lambda_0\) gives \(Z_t/t\to z\) because \(Z_t\le t\). The weighted fraction of eligible childless post-seed vertices tends to \(p\). The number \(J\) of good older endpoints at a new post-seed vertex is precisely the number of selected eligible vertices; the distinctness conditioning above yields
+\[
+ \Pp(J=j\mid\mathcal F_t)=b_j+o(1),\qquad
+ b_j=\binom mj p^j(1-p)^{m-j}.
+\]
+
+For an existing childless center in class \(j\), selection of the center removes it, while selection of one of its \(j\) good older endpoints decreases its class index by one. No old center ever gains a good endpoint. Two or more selections among these at most \(m+1\) low-weight vertices have probability \(O(t^{-2})\). Summing the exceptional effects over at most \(t\) centers yields \(O(t^{-1})\). Thus, writing \(A_{m+1}=0\),
+\[
+ \E(\Delta A_j(t)\mid\mathcal F_t)
+ = b_j+(j+1)\pi_1(t) A_{j+1}(t)
+ -(\pi_0(t)+j\pi_1(t))A_j(t)+o(1)
+\]
+almost surely. Increments are bounded: a selected old vertex can affect at most one star's class (either a center or a unique-child older endpoint), and there is only one new center. Descending induction from \(j=m\) using stability proves \(A_j(t)/t\to a_j\), uniquely characterized by
+\[
+ (1+\lambda_0+j\lambda_1)a_j=b_j+(j+1)\lambda_1 a_{j+1}.
+\]
+To solve this recurrence, define \(P_j(s)=\binom mj(p s^{\lambda_1})^j(1-p s^{\lambda_1})^{m-j}\).
+The binomial identity \(sP_j'(s)=\lambda_1(jP_j(s)-(j+1)P_{j+1}(s))\) shows by integrating the derivative of \(s^{1+\lambda_0}P_j(s)\) that the integral formula in Theorem \ref{thm:density} solves the recurrence. Its lower-end contribution is zero and its upper-end contribution is \(P_j(1)=b_j\). Every \(a_j\) is positive since \(0<p<1\). Summing over \(j\ge1\), expanding the binomial and using the disjoint-star matching identity gives the stated \(d_*\); uniform \(m=2\) gives \(2/15-1/63=37/315\). The bounded ratios imply convergence in every finite \(L^q\). Equation \eqref{eq:stars} gives the stronger logarithmic lower bound, strictly larger than \(d_*\) because \(a_2>0\). This completes both theorems.
+
+\section{Verification, scope, and next questions}
+Two independent reviewers reconstructed both proofs, including the strengthened star-choice bound, before comparing with the author derivation. Supplemental exact checks (not substitutes for the analytic proof) used exhaustive finite recursive histories and exact rational arithmetic. The author checker evaluates 3,828 histories, 91,150 potential one-step transitions, 30,624 weighted drift identities, 3,828 matching checks and 7,176 reversal subsets. The first independent checker evaluates 3,747 histories, 3,745 one-step transition identities, 3,344 good edges, 14,090 disjoint-reversal and 14,668 star-option checks for both seed orientations, 4,347 inclusion and 10,641 pair bounds. The second independently evaluates 3,828 states, 3,825 transitions, 14,352 disjoint-reversal checks, 4,200 exact integral-recurrence identities and 14,930 star options. All checks passed; the counts are separate and should not be aggregated. The associated JavaScript checkers are supplied separately.
+
+The source already proposes the reversible motif and proves technical preferential-attachment estimates; the covered reversal theorem is classical. Our contribution is the rigorous abundance bound with exponential failure probability, the explicit almost-sure local density, and the resulting quantitative entropy lower bound for the reversed model in the source's full fixed-\(m\) parameter range. We have not classified all reversible configurations, proved a limit for normalized log class size, or determined its optimal constant. Additional classes can arise from edges outside the disjoint stars. Nor do these results cover non-affine weights or varying attachment count. Current literature screening detected no exact overlapping theorem, but does not establish priority.
+
+\begin{thebibliography}{9}
+\bibitem{ES} R. Engel and D. Schmid, arXiv:2612.04250v1 (2 December 2026), especially Section 2.3, Proposition 5.2, and Lemmas 5.3--5.4. \url{https://arxiv.org/abs/2612.04250v1}.
+\bibitem{Chickering} D. M. Chickering, Optimal structure identification with greedy search, \emph{Journal of Machine Learning Research} 3 (2002), 507--554; Theorem 1 (Verma--Pearl) and Lemma 2 (covered reversal, attributed to Chickering 1995). \url{https://www.jmlr.org/papers/volume3/chickering02b/chickering02b.pdf}.
+\end{thebibliography}
+\end{document}
+
