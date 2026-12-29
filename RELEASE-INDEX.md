@@ -240,6 +240,11 @@
 
 **[Spanning-tree spectrum: improved leading exponent from 1/4 to 1/3](Graph-Theory/Jain-SpanningTreeSpectrum-ThreeCopyOneThirdExponent-20261229/README.md)** · Quantitative all-n connected graph bound via three invariant continuant cofactors, two cold audits and exact 148-instance root replay. Jain's original theorem credited; optimal constant/initial interval open. [Paper](Graph-Theory/Jain-SpanningTreeSpectrum-ThreeCopyOneThirdExponent-20261229/paper.pdf).
 
+
+**[Popov Lamperti future minima: sharp intrinsic clock for arbitrary adapted bounded jumps](Probability/Popov-AdaptedBoundedJumpLamperti-ExactIntrinsicClock-20261229/README.md)** · Exact sqrt(2) limsup in predictable variance time, first logarithmic regime, sharp physical sandwich, no Markov/skip-free assumption. Source survival/arrival prior credited; higher logarithms not claimed. Two cold audits. [Paper](Probability/Popov-AdaptedBoundedJumpLamperti-ExactIntrinsicClock-20261229/manuscript.pdf).
+
+**[High-success QRAC: actual finite matrix counterexample in Lean](Quantum-Information/Lin-deWolf-QRAC-AllHighSuccessProbabilities-20261229/Lean-Actual-Compressed-HighP/README.md)** · 98 declarations/196 reports; exact density/POVM semantics, tensor slicing, flagged mixture, parity and compressed all-p obstruction conditional on precise prior theorem. Root fresh replay; prior construction and stronger linear compression prose. [Lean theorem](Quantum-Information/Lin-deWolf-QRAC-AllHighSuccessProbabilities-20261229/Lean-Actual-Compressed-HighP/HighP.lean).
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
