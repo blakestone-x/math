@@ -15,3 +15,6 @@ The manuscript proves:
 No all-noncomplete-graph classification, all-graph almost-sure fixation or individual convergence, or reachable-sink positivity for complete disposal is claimed. The source's two-agent result is credited.
 
 [Manuscript PDF](manuscript.pdf) and [LaTeX source](manuscript.tex). The explicit convergent product in the proof certifies positive probability for every strictly positive reward and Fermi parameter; simulations are not needed. Prior-art checks are provisional; this is an internally audited AI-assisted research manuscript.
+
+
+**Further theorem:** [All-graph ballistic payoff velocity and finite rational zonotope candidates](BallisticVelocityAllGraphs/README.md). Supersedes source dispersion lower bound independently; separate from garbage concentration and fixation claims.

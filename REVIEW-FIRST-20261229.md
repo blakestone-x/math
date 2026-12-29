@@ -6,6 +6,10 @@
 
 **Priority correction (29 December):** [Allagan deficit-two asymptotics](Combinatorics/Allagan-Deficit-Two-Choice-Thresholds-0337-0344/README.md) are an independent certificate-based rediscovery of Yoon-Jong Lee's December 4–5 result; the eventual and exact finite threshold theorems remain distinct from that earlier work. The unrestricted sharp-adjunction conjecture was already refuted by [ElonSG/trureturing, PR #38249](https://github.com/the-omega-institute/trureturing/pull/38249) on December 2. Corrected PDFs, LaTeX and attribution are in the packet. No new claim on either earlier result.
 
+### 16:52 CST — all-graph ballistic payoff velocity via graphical zonotopes
+
+**[Li's Fermi payoff process: almost-sure finite rational velocity set](Probability/Li-GarbageDisposalGame-Theorem5Counterexamples-AllEfficiencies-FixedOrientationCharacterization-CompleteGraphs-20261229/BallisticVelocityAllGraphs/README.md).** Every fixed connected graph has P(t)/t→a v, with nonzero rational v the projection of the origin on the affine hull of a self-exposing graphical-zonotope face. Exact positive cut support bound gives quadratic dispersion and linear positive/negative extremes; velocity components average integer external scores on tied-edge components. Independent radial escape and normalized potential energy proof, correcting the source's jump-bracket estimate without assuming it. Two independent audits. No claim every face realized, all edges fix, ties absent or arbitrary garbage convergence in this manuscript.
+
 ### 16:49 CST — denominator flag algebra in Lean and octopus-layered XP companion
 
 **[Winter–Baumbach algebraic degree loss and telescope in Lean](Metric-Geometry/WinterBaumbach-RationalBarycentricCoordinates-Conjecture41-AllPolytopes-ExactDenominatorDegreeLowerBound-FlagMultiplicity-20261229/lean/README.md).** Actual multivariate leading coefficients, prime multiplicities, inherited polynomial products and local flag degree loss, followed by full finite telescope. Root independent clean compile/importer 23 theorems, 46 standard-only reports; geometric support and positivity remain prose.
