@@ -151,6 +151,9 @@
 
 **[Pinwheel Covering: explicit polynomial frame, alphabet and gap bounds in Lean](Graph-Algorithms/Fotakis-Et-Al-Pinwheel-Covering-PSPACE-Complete-20261229/Lean-Explicit-Polynomial-Output-Size/README.md)** · Actual choice k=2Bn+6B+20 discharges equivalence thresholds. Polynomial label count and every output gap's binary-magnitude bound; fifth package 11 names/22 reports, cumulative 228/456. Machine encoding/time, source hardness compiler and PSPACE inference remain prose.
 
+
+**[Nie squared rectangles Q1 and Q2: exponential simple-perfect-rectangle and rooted-map counts](Combinatorics/Nie-PerfectSquaredRectangles-Q1Q2-ChiralFan-ExponentialLower-20261229/README.md)** · Both exponential lower subquestions answered for every sufficiently large order: p_n≥C·2^(n/66), and analogous perfect-current maps. Chiral fan and exact noncrossing certificate, source map-to-simple-rectangle correspondence. Two independent hard cold audits and distinct rational network/rotation rechecks. No exact growth constant or universal noncrossing conjecture claim.
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.

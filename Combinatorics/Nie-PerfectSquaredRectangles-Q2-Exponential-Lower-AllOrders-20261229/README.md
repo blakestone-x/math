@@ -12,3 +12,6 @@ Developed with substantial AI assistance.
 
 PDF SHA-256: da372f4eba342aec3232301140777c7621942b130dff1eace2674e052bae6fb1.
 Checker SHA-256: 055689e30c640c92c1fe0bd8a35f75711d816ad28da974b8de6dac7fdea28680.
+
+
+**Subsequent result:** [Combined Q1 and Q2 exponential lower bound, including simple perfect squared rectangles](../Nie-PerfectSquaredRectangles-Q1Q2-ChiralFan-ExponentialLower-20261229/README.md). This earlier Q2 manuscript remains preserved.
