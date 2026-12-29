@@ -1,0 +1,239 @@
+\documentclass[11pt]{article}
+\usepackage[left=1in,right=1in,top=0.85in,bottom=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\e}{\mathbf e}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\title{Stage-optimal L-stable Runge--Kutta methods with prescribed undamped frequencies}
+\author{Kelvin Research Programme}
+\date{29 December 2026}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every classical order $p\ge2$ and every set of $k\ge1$ distinct positive dimensionless frequencies, we construct a real implicit Runge--Kutta method with exactly $\lceil(p+1)/2\rceil+2k$ stages, positive weights, strictly interior abscissae, rank-one algebraic stability defect, and L-stability. Its scalar amplification factor has unit modulus at precisely zero and the prescribed positive and negative frequencies, with quadratic loss zeros at the nonzero frequencies. The stage count is minimal among all real L-stable Runge--Kutta methods of order at least $p$ with those frequencies, without a modal-structure restriction. The construction uses a damped core and a skew-Jacobi tail with prescribed spectrum. We also characterize the undamped frequencies for all nonnegative diagonal damping patterns in Shankar's tridiagonal modal class, and give a specific counterexample to a coefficient-sign assertion following his dissipation identity. The result concerns modulus, not phase-fitting or comparative numerical performance.
+\end{abstract}
+
+\section{Statement and context}
+For real Runge--Kutta coefficients $(A,b,c)$ with $s$ stages and $c=A\one$, the stability function of the scalar test equation is
+\[
+ R(z)=1+z b^T(I-zA)^{-1}\one,\qquad z=h\lambda.
+\]
+Here $z$ and the frequencies $\nu$ used below are dimensionless. A-stability means $R$ has no pole in $\Re z\le0$ and $|R(z)|\le1$ there after removing canceled factors; internal nonsingularity is a separate property, namely invertibility of $I-zA$ throughout that half-plane. L-stability additionally means $R(\infty)=0$. Algebraic stability requires nonnegative weights and
+\[
+ BA+A^TB-bb^T\succeq0,\qquad B=\diag(b).
+\]
+A nonzero real $\nu$ is called undamped here when $|R(i\nu)|=1$; this does not require $R(i\nu)=e^{i\nu}$.
+
+Shankar \cite{Shankar} derives a sum of squares for the dissipation polynomial in a diagonal-plus-skew-tridiagonal $W$-transformed matrix and constructs maximally flat schemes. The underlying $W$-transformation, stability theory and simplifying assumptions are classical \cite{HW,Butcher,HL}. As cited by Shankar, Hairer--T\"urke \cite{HT} give the classical algebraically stable realization of prescribed A-stable stability functions, and Hairer--Leone's realization concerns symplectic methods. The present construction uses an interior damping site and prescribes the spectrum of the undamped tail, with a fixed sharp stage count and exact nonlinear order. It addresses exact modulus notches rather than maximal flatness or phase fitting.
+
+\begin{theorem}[Sharp stage count]\label{thm:sharp}
+Fix an integer $p\ge2$ and distinct positive numbers $\nu_1,\ldots,\nu_k$, $k\ge1$. There is a real implicit Runge--Kutta method with
+\[
+ s=\left\lceil\frac{p+1}{2}\right\rceil+2k
+\]
+stages and exact classical nonlinear order $p$, whose weights are strictly positive and abscissae belong to $(0,1)$. It is algebraically stable with a rank-one defect, internally nonsingular on $\Re z\le0$, and L-stable. Its unit-modulus frequencies are precisely $0,\pm\nu_1,\ldots,\pm\nu_k$; the loss $1-|R(i\nu)|^2$ has a zero of order two at each nonzero such frequency. Every real L-stable Runge--Kutta method of order at least $p$ with these undamped frequencies has at least $s$ stages.
+\end{theorem}
+
+\section{Stage lower bound independent of the modal realization}
+Write the reduced stability rational function $R=P/Q$ with real polynomials. The determinant lemma shows that $\deg P,\deg Q\le s$. By A-stability, $Q$ has no imaginary-axis zero. Define the even real polynomial
+\[
+ E(\nu)=Q(i\nu)Q(-i\nu)-P(i\nu)P(-i\nu)
+        =|Q(i\nu)|^2-|P(i\nu)|^2.
+\]
+It is nonnegative on $\R$ and has degree at most $2s$. Classical order at least $p$ gives $R(i\nu)=e^{i\nu}+O(\nu^{p+1})$, hence $E=O(\nu^{p+1})$ at zero. By evenness, the multiplicity there is at least $2\lceil(p+1)/2\rceil$. Every other real zero of a nonnegative nonzero polynomial has positive even multiplicity. Thus the symmetric $k$ pairs of prescribed zeros consume at least $4k$ degrees. L-stability excludes $E\equiv0$, because on the imaginary axis the modulus tends to zero at infinity. It follows that
+\begin{equation}\label{eq:lower}
+ 2s\ge2\left\lceil\frac{p+1}{2}\right\rceil+4k.
+\end{equation}
+The argument actually applies for $p\ge1$ to any real A-stable method with $E\not\equiv0$. In particular no internal-stage or tridiagonal realization assumption is used in the lower bound.
+
+\section{Diagonal damping and undamped blocks}
+Consider exactly the modal class in Shankar's Assumption~2.1 \cite{Shankar}:
+\begin{equation}\label{eq:modal}
+ X=\tfrac12\e_1\e_1^T+D+K,\qquad
+ D=\diag(d_1,\ldots,d_s),\quad d_j\ge0,
+ \qquad K_{j+1,j}=\xi_j=-K_{j,j+1}>0 ,
+\end{equation}
+with all other entries of $K$ zero. Put
+\[
+ R(z)=1+z\e_1^T(I-zX)^{-1}\e_1.
+\]
+We first consider these matrices independently of any Runge--Kutta realization. For an eigenpair $Xw=\theta w$,
+\[
+ \Re\theta\,\|w\|^2=\tfrac12|w_1|^2+w^*Dw\ge0 .
+\]
+Equality forces $w_1=0$; the first row and then the successive rows of the eigenvector equation force every component zero because the couplings are positive. Thus every eigenvalue has positive real part. In particular $X$ is invertible and $I-zX$ is nonsingular for $\Re z\le0$.
+
+With $v=(I-zX)^{-1}\e_1$, expansion of $|1+zv_1|^2$ using $\e_1=v-zXv$ gives the energy identity of \cite[Eq.~(2)]{Shankar},
+\begin{equation}\label{eq:energy}
+ |R(z)|^2=1+2\Re z\,\|v\|^2-2|z|^2v^*Dv .
+\end{equation}
+Hence this modal stability function is A-stable, strictly contractive for $\Re z<0$.
+
+Let $Q_j(z)=\det(I-zX[j+1:s,j+1:s])$ for $0\le j\le s$, with $Q_s=1$. Cramer's rule on the first column gives
+\[
+ Q_0(z)v_j=z^{j-1}\left(\prod_{\ell<j}\xi_\ell\right)Q_j(z).
+\]
+Writing $P_0(z)=\det(I-z(X-\e_1\e_1^T))$, we have $R=P_0/Q_0$ by the determinant lemma. Thus Shankar's dissipation identity \cite[Theorem~3.3]{Shankar} reads
+\begin{equation}\label{eq:E}
+ E_0(\nu):=|Q_0(i\nu)|^2-|P_0(i\nu)|^2
+ =2\sum_{j=1}^s d_j
+ \left(\prod_{\ell<j}\xi_\ell^2\right)
+ \nu^{2j}|Q_j(i\nu)|^2.
+\end{equation}
+Here the determinant polynomials need not be reduced. Nonsingularity ensures $Q_0(i\nu)\ne0$, so at nonzero frequencies exact unit modulus is equivalent to a common zero of $Q_j(i\nu)$ for every index with $d_j>0$.
+
+\begin{theorem}[Undamped block classification]\label{thm:block}
+Suppose $D\ne0$ in \eqref{eq:modal} and its positive indices are $j_1<\cdots<j_t$. Form the consecutive undamped blocks
+\[
+ I_\ell=\{j_\ell+1,\ldots,j_{\ell+1}-1\}\quad(\ell<t),
+ \qquad I_t=\{j_t+1,\ldots,s\}.
+\]
+For $\nu>0$, $|R(i\nu)|=1$ if and only if $i/\nu$ belongs to the spectrum of each skew submatrix $K[I_\ell]$. In particular the number of positive undamped frequencies is at most
+\[
+ \min_{1\le\ell\le t}\left\lfloor |I_\ell|/2\right\rfloor ,
+\]
+and this bound is attainable for every collection of block lengths. All nonzero undamped frequencies have quadratic loss zeros. If $D=0$, the imaginary-axis response is all-pass and not L-stable.
+\end{theorem}
+\begin{proof}
+Suffix determinants obey the backward continuant recurrence
+\[
+ Q_{h-1}=(1-zX_{hh})Q_h+z^2\xi_h^2Q_{h+1}\quad(h<s),
+ \qquad Q_{s-1}=1-zX_{ss}.
+\]
+At a nonzero $z$, two adjacent suffix determinants cannot both vanish, because the recurrence then propagates zeros to $Q_s=1$. The final active suffix is precisely $\det(I-zK[I_t])$. If $Q_{j_{\ell+1}}=0$, then $Q_{j_{\ell+1}-1}\ne0$, and continuing the recurrence backwards through the intervening undamped rows gives at that value of $z$
+\[
+ Q_{j_\ell}=Q_{j_{\ell+1}-1}\det(I-zK[I_\ell]).
+\]
+The empty determinant equals one, so adjacent damping sites are included in the argument. Backward induction now identifies the common roots with the common roots of the undamped block determinants.
+
+A diagonal unitary phase transformation $\diag(1,i,i^2,\ldots)$ conjugates a real skew block to $-i$ times a real symmetric zero-diagonal tridiagonal Jacobi matrix with positive off-diagonal entries. Its eigenvalues are simple: the first component determines an eigenvector by recurrence. Alternating signs conjugate the real Jacobi matrix to its negative, so the nonzero eigenvalues occur in $\pm$ pairs, with one zero when the size is odd. The required determinant zeros are therefore precisely the positive reciprocals of its positive eigenvalues, equivalently $i/\nu$ belongs to the skew spectrum. An empty or one-dimensional block has no such zero. This proves the bound. At any common positive notch, the last active factor $Q_{j_t}$ has a simple zero in $\nu$; its square in \eqref{eq:E} produces a strictly positive quadratic coefficient. Every other active term is nonnegative and vanishes to at least second order, and $Q_0$ is nonzero. This proves the exact quadratic loss order.
+
+To see sharpness and obtain the construction needed later, prescribe any distinct positive spectral values $\omega_1,\ldots,\omega_q$ for a block of size $L\ge2q$. Extend them if necessary to $\lfloor L/2\rfloor$ distinct positive values. Put a symmetric positive measure on the $L$ distinct points consisting of both signs of these values and zero if $L$ is odd. Orthonormalize $1,x,\ldots,x^{L-1}$ with positive leading coefficients. Multiplication by $x$ on the function space of the support is represented in this basis by a real symmetric tridiagonal matrix: orthogonality gives zeros outside the tridiagonal, the leading-coefficient ratio gives strictly positive adjacent entries, and symmetry gives zero diagonal by parity. Its eigenvalues are the $L$ support points because evaluation identifies the polynomial space with all functions on those points. Reversing the phase transformation yields the required skew block. Use a common set of the minimum permitted size in every block, adding arbitrary distinct spectra in larger blocks; the smallest block contains no extras, so the common intersection is exactly the desired set. If the minimum is zero, the assertion is automatic. Finally $D=0$ gives $\lvert R(i\nu)\rvert=1$ directly from \eqref{eq:energy}.
+\end{proof}
+
+\section{Construction of a sharp-stage L-stable method}
+Put
+\[
+ m=\left\lceil\frac{p+1}{2}\right\rceil,\qquad s=m+2k .
+\]
+Use only one positive damping entry, $d_m$. The tail on indices $m+1,\ldots,s$ is an even-dimensional skew-Jacobi block obtained by Theorem~\ref{thm:block} using the symmetric spectrum $\{\pm i/\nu_j:1\le j\le k\}$. In particular it is invertible. Choose the link $\xi_m>0$ arbitrarily. In the $m$-dimensional core choose positive $a_1,\ldots,a_m$ with $a_1=1$ and set
+\begin{equation}\label{eq:core}
+ \xi_j=\frac{1}{2\sqrt{a_ja_{j+1}}}\quad(1\le j<m),
+ \qquad d_m=\frac1{2a_m},
+\end{equation}
+with all remaining $d_j=0$. The terminal damping rule for the core agrees with Shankar's construction (\cite[Lemma~5.2 and Proposition~6.1]{Shankar}); the tail and its prescribed eigenfrequencies are added here. The values of $a_j$ will be fixed for each parity in the next section.
+
+If $X_c$ is the core, the vector $w_j=\sqrt{a_j}$ obeys $X_c^Tw=\e_1$: at the first component the two terms equal $1/2$ each, the interior terms cancel, and the final coupling and damping terms cancel. The same eigenvector argument as before proves $X_c$ invertible; hence $(X_c^{-1})_{11}=1$. The full matrix has block form
+\[
+ X=\begin{pmatrix}
+ X_c &-\xi_m\e_m\e_1^T\\
+ \xi_m\e_1\e_m^T &K_t
+ \end{pmatrix}.
+\]
+The inverse $K_t^{-1}$ is skew and has zero diagonal. Its Schur correction to the core therefore vanishes, so $(X^{-1})_{11}=(X_c^{-1})_{11}=1$. Consequently
+\[
+ \lim_{z\to\infty}R(z)=1-\e_1^TX^{-1}\e_1=0.
+\]
+The modal method is L-stable. Theorem~\ref{thm:block} makes its positive undamped frequencies exactly the prescribed list, since the terminal undamped block is the entire tail. All nonzero loss zeros are quadratic.
+
+We now realize $X$ as a genuine RK matrix with the required classical order. Take positive quadrature weights $b_i$ on distinct interior nodes $c_i$ summing to one. Write $p_j$ for the orthonormal polynomials of the discrete measure with positive leading coefficients, degrees $j=0,\ldots,s-1$, and let $W_{ij}=p_{j-1}(c_i)$. Then
+\[
+ W^TBW=I,\quad W\e_1=\one,\quad W^Tb=\e_1,\quad
+ A=WXW^TB .
+\]
+Thus $A$ is similar to $X$, has its scalar stability function above and is internally nonsingular on $\Re z\le0$. Moreover,
+\begin{equation}\label{eq:alg}
+ W^T(BA+A^TB-bb^T)W=X+X^T-\e_1\e_1^T=2D ,
+\end{equation}
+so the positive weights and rank-one positive semidefinite defect give algebraic stability. The compatibility $A\one=c$ and exact nonlinear order are established next; arbitrary quadrature would not suffice to infer those properties merely from $X$.
+
+\section{Classical nonlinear order: separate parity constructions}
+Recall the standard simplifying assumptions \cite{Butcher,HW}:
+\[
+ \begin{array}{ll}
+ B(P):&b^Tc^{j-1}=1/j \quad(1\le j\le P),\\
+ C(q):&A c^{j-1}=c^j/j \quad(1\le j\le q),\\
+ D(q):&A^TB c^{j-1}=B(\one-c^j)/j \quad(1\le j\le q),
+ \end{array}
+\]
+with componentwise powers. In particular $C(1)$ is $A\one=c$. The classical order is at least $\min(P,2q+2,2q+1)$ when these assumptions hold. To obtain $D(q)$ from $C(q)$ and $B(q)$ in our realization, note that for $j\le q$ the modal coordinates of $c^{j-1}$ are supported in the first $j$ coordinates, as it is the evaluation of a polynomial of degree $j-1$. If $d_i=0$ for $i\le q$, equation \eqref{eq:alg} annihilates these powers and gives
+\[
+ A^TBc^{j-1}=b\,b^Tc^{j-1}-BAc^{j-1}
+ =B(\one-c^j)/j.
+\]
+
+Let $\ell_j(x)=\sqrt{2j+1}\,P_j(2x-1)$ denote the uniform shifted orthonormal Legendre polynomials on $[0,1]$, with $P_j$ the ordinary Legendre polynomial, and define $\xi_j^\infty=1/(2\sqrt{(2j-1)(2j+1)})$. Their integral recurrence is
+\[
+ \int_0^x\ell_0=\tfrac12\ell_0(x)+\xi_1^\infty\ell_1(x),\qquad
+ \int_0^x\ell_j=-\xi_j^\infty\ell_{j-1}(x)+\xi_{j+1}^\infty\ell_{j+1}(x)
+ \quad(j\ge1).
+\]
+This follows from the usual Legendre antiderivative identity; the integration constants cancel at zero. Accordingly the initial columns of $X$ give the discrete integration map for the initial orthonormal polynomial degrees when their basis and couplings agree with these formulas.
+
+\subsection{Odd order \texorpdfstring{$p=2m-1$}{p=2m-1}}
+Choose ordinary $s$-point Gauss--Legendre quadrature on $[0,1]$. The weights are positive, nodes interior, and quadrature exactness through degree $2s-1$ gives $B(2s)$ and $p_j=\ell_j$ for $j<s$. Choose $a_j=2j-1$ for $1\le j\le m$. Then $\xi_j=\xi_j^\infty$ for $j<m$. The first $m-1$ columns of $X$ implement the integral recurrence exactly: by the transformation with $W$, they give $C(m-1)$ on the evaluation of every polynomial of degree at most $m-2$. All corresponding damping entries vanish, so also $D(m-1)$, and $m\ge2$ ensures $C(1)$. The classical order is at least $2m-1$.
+
+It cannot be higher. Equation \eqref{eq:E}, with only $d_m>0$ and $Q_m(0)=1$, has strictly positive leading term
+\[
+ 2d_m\left(\prod_{j<m}\xi_j^2\right)\nu^{2m}.
+\]
+Linear (hence classical) order at least $2m$ would force multiplicity at zero at least $2m+2$ by evenness, as in the lower-bound argument. Thus the classical order is exactly $2m-1$.
+
+\subsection{Even order \texorpdfstring{$p=2r$, $m=r+1$}{p=2r, m=r+1}}
+Choose $0<\varepsilon<1$ and the probability measure
+\[
+ d\mu(x)=(1+\varepsilon P_{2r}(2x-1))\,dx,\quad 0\le x\le1 .
+\]
+It has strictly positive density since $|P_{2r}|\le1$ there. Orthogonality of $P_{2r}$ gives the same moments as uniform measure through degree $2r-1$. Choose the $s$-node Gaussian quadrature for $\mu$, which has positive weights, distinct interior nodes and exactness for $\mu$ through degree $2s-1$. This gives $B(2r)$. The polynomials $\ell_j$, $j<r$, remain orthonormal, and $\ell_r$ remains orthogonal to all lower degrees. Its squared norm under $\mu$ is
+\begin{equation}\label{eq:tau}
+ \tau^2=1+\varepsilon\frac{(2r+1)\binom{2r}{r}^2}
+                              {(4r+1)\binom{4r}{2r}}>1 .
+\end{equation}
+Indeed, the coefficient of $P_{2r}(2x-1)$ in the expansion of $\ell_r^2$ is the positive ratio of their leading coefficients, and the squared norm of this Legendre polynomial under uniform measure is $1/(4r+1)$. Gaussian exactness gives the same statements for the discrete orthonormal basis, so $p_r=\ell_r/\tau$ while $p_j=\ell_j$ for $j<r$.
+
+In \eqref{eq:core} choose
+\[
+ a_j=2j-1\quad(1\le j\le r),\qquad
+ a_{r+1}=\frac{2r+1}{\tau^2}.
+\]
+Then $\xi_j=\xi_j^\infty$ for $j<r$ and $\xi_r=\tau\xi_r^\infty$. The first $r$ columns still implement exact integration of the discrete basis polynomials $p_0,\ldots,p_{r-1}$, accounting for $\ell_r=\tau p_r$ in the last integral recurrence. Hence $C(r)$ (including $A\one=c$), $D(r)$ by the vanished first $r$ damping entries, and $B(2r)$ give classical order at least $2r$.
+
+For exactness, compare the coefficient of $z^{2r+1}$, namely $(X^{2r})_{11}$, with the ordinary $s$-stage Gauss--Legendre modal matrix, whose stability function agrees with the exponential to order $2s$. A length-$2r$ closed matrix walk from index 1 can reach index $r+1$ only in the unique walk going monotonically up to it and monotonically back. No diagonal term at $r+1$ or tail coupling can occur at this length. All walks confined to indices $1,\ldots,r$ are unchanged, while the exceptional walk has weight
+\[
+ (-1)^r\prod_{j=1}^r\xi_j^2
+\]
+which differs from the reference by the factor $\tau^2>1$. Thus the coefficient of $z^{2r+1}$ differs from that of the exponential. The linear order is not higher than $2r$, and the classical nonlinear order is exactly $2r$.
+
+The construction in both parity cases proves all attainability assertions of Theorem~\ref{thm:sharp}, and \eqref{eq:lower} gives its global stage optimality.
+
+\section{A four-stage illustration and a correction to a coefficient assertion}
+Choose $p=2$, $k=1$, prescribed $\nu_1=2$, and $\varepsilon=1/2$ in the even construction. Then $m=2$, $s=4$, $\tau^2=6/5$, $a_2=5/2$, $d_2=1/5$, $\xi_1^2=1/10$, and choose $\xi_2=1/4$, $\xi_3=1/2$. The quadrature is the four-node Gaussian quadrature for $(1+\tfrac12 P_2(2x-1))\,dx$. By \eqref{eq:E},
+\[
+ E_0(\nu)=\frac1{25}\nu^4(1-\nu^2/4)^2.
+\]
+Its $\nu^6$ coefficient is $-1/50$. This refutes the assertion following Theorem~3.3 of \cite{Shankar} that each active summand has nonnegative polynomial coefficients in $\nu^2$ when $D\succeq0$. The sum-of-squares identity itself is correct, and the leading coefficient of every active summand is positive because $Q_j(0)=1$. In particular the source's lowest-order dissipation observation and maximal-flatness result do not depend on the erroneous stronger coefficient claim. The example is a genuine classical order-two RK realization, not just a bare modal matrix: $b^TAc=\e_1^TX^2\e_1=3/20\ne1/6$. It is algebraically stable and L-stable, yet $\lvert R(\pm2i)\rvert=1$. This illustrates why L-stability alone does not imply strict attenuation at each finite nonzero imaginary-axis point; no claim of such a notch in standard Radau methods is made.
+
+\section{Verification and limitations}
+The supplied exact checker verifies 1,002 nonempty damping-pattern instances using rational squared couplings and continuant determinants: 48 have nonzero resonances, with 74 positive notch roots in total. Dividing the exact dissipation polynomial by the squared common block-root polynomial leaves no positive real roots. It also verifies 28 exact rational instances of the two parity families, including exact linear order and the L-stable degree condition. A separate exact rational checker, using tridiagonal moment recurrences rather than polynomial division and formula \eqref{eq:tau}, checked 230 families with $2\le p\le24$, $1\le k\le5$, with 3,220 moment checks and the nonsingular denominator/zero numerator determinant limit. A further independent checker examined 124 families with $2\le p\le32$ and $1\le k\le4$, with 2,108 exact scaled modal moment comparisons and 248 determinant checks. All passed. These computations corroborate the algebra; the full nonlinear order and arbitrary spectral realization are established analytically.
+
+This paper makes no claim of phase matching, stiff accuracy, SSP, bounded internal amplification, efficient implicit solves, or superiority for any application. Frequencies are dimensionless and fixed; the order is classical for the fixed tableau. The block classification is restricted to the nonnegative diagonal damping tridiagonal modal class, whereas the lower bound is unrestricted among real L-stable RK methods. The recent literature search located the source and classical components but does not establish first priority. The proofs were independently reviewed internally; no external review or Lean certification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{Shankar}
+S.~Shankar, \emph{On the dissipation of implicit Runge--Kutta methods},
+arXiv:2612.01975v1 (2026), \url{https://arxiv.org/abs/2612.01975}.
+\bibitem{HW}
+E.~Hairer and G.~Wanner, \emph{Solving Ordinary Differential Equations II: Stiff and Differential-Algebraic Problems}, Springer, second edition, 1996, particularly Sections IV.3 and IV.5.
+\bibitem{Butcher}
+J.~C. Butcher, \emph{Numerical Methods for Ordinary Differential Equations}, Wiley, third edition, 2016.
+\bibitem{HT}
+E.~Hairer and H.~T\"urke, \emph{The equivalence of B-stability and A-stability}, BIT \textbf{24}(4) (1984), 520--528.
+\bibitem{HL}
+E.~Hairer and P.~Leone, \emph{Some properties of symplectic Runge--Kutta methods}, author manuscript, Theorem~3, \url{https://www.unige.ch/~hairer/preprints/properties.pdf}. The rational realization there concerns the symplectic (all-pass) setting, distinct from the L-stable construction considered here.
+\end{thebibliography}
+\end{document}
+
