@@ -1,0 +1,7 @@
+# Audit and priority — 29 December 2026
+
+Two independent hard mathematical reviewers reconstructed trace-dual Weyl conventions, arbitrary Pauli relative commutator, recursively affine prefix depth bounds and top-degree sum cancellation, phase increment and total sum cancellation modulo p^e, weighted augmentation-ideal reduction, maximal weighted monomial and annihilation, affine pullback of differences, actual/projective hierarchy agreement via spectra and right-Pauli invariance, phase-linear endpoint, pure prefix improvement, all small cases, and controls. No gap identified. Not formalized as a full Lean theorem; the separate binary packet has a finite algebra core.
+
+Primary Bhople–Pllaha–Romero arXiv:2612.41496v1 is qubit-only qualitative/source exponential; the earlier binary companion supplies the base method. Cui–Gottesman–Krishna prime-dimensional diagonal classification, Bu–Gu–Jaffe quantum derivative criterion, Anderson finite-group membership, Zixuan He WRS P002111 and prior Galois-vs-modular Weyl conventions credited; prime-factor decomposition is prior. Direct 90-day and historical priority gate found no quantitative all-prime-power block triangular root-phase theorem. Exact source WRS zero; no source-linked math repository. Priority provisional. Four compiles, last two fully clean, six pages visually inspected. SHA-256:
+0c7089ee27ccbb46722a7b134ff1640a92d1961b5c0379bcceeb710733038174  manuscript.tex
+03f5784c9b176456496db7ffd0c9f2d2985b876fd44702d427aac5a46d911d76  manuscript.pdf

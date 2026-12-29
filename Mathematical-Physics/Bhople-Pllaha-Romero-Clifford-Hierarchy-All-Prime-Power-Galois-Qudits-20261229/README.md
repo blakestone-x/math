@@ -1,0 +1,7 @@
+# Quadratic Clifford-hierarchy bounds over finite fields with prime-power root phases
+
+[Six-page manuscript (PDF)](manuscript.pdf) · [LaTeX](manuscript.tex) · [Verification](VERIFICATION.md).
+
+Every block triangular monomial gate in prime-power dimension q=p^r, with arbitrary phase function valued in the p^e-th roots of unity, has an explicit quadratic Clifford-hierarchy level bound. For n≥2 and d=r(p−1)≥2 the bound is d·binom(n+1,2)−2n+2+(e−1)(p−1). The manuscript gives stronger unsigned and binary cases and single-block edge cases, including arbitrary mixed control predicates. It uses the additive Galois Weyl group defined by finite-field trace, not cyclic composite-dimension Weyl operators.
+
+This extends the [quadratic triangular qubit theorem](../Bhople-Pllaha-Romero-Clifford-Hierarchy-Quadratic-Triangular-Bounds-20261229/README.md) to all prime-power Galois block dimensions and phase orders. The structural mechanism is finite-field top-degree cancellation, recursively affine prefixes, and a weighted augmentation-ideal bound for differences over Z/p^e. The source exponential qubit bound, earlier hierarchy/commutator characterization, diagonal classification and Galois tensor-factor conventions are prior. No optimality, hardware, arbitrary non-prime-power cyclic convention or new diagonal classification claim. Two independent mathematical hard audits and recent plus historical priority gate, provisional.

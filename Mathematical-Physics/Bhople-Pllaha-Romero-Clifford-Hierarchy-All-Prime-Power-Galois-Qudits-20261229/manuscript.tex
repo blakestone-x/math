@@ -1,0 +1,203 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Pau}{\mathcal P}
+\newcommand{\R}{\mathbb Z/p^e\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{Quadratic Clifford-hierarchy bounds over finite fields, with arbitrary prime-power root phases}
+\author{Blake Stone\\{\small Independent research, with substantial OpenAI AI assistance}}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend relative-Pauli commutator bounds for triangular permutation gates from qubits to every prime-power Galois qudit dimension \(q=p^r\), allowing arbitrary monomial phases of order dividing \(p^e\). For \(n\) blocks and \(d=r(p-1)\ge2\), \(n\ge2\), every such gate lies in hierarchy level at most \(d\binom{n+1}{2}-2n+2+(e-1)(p-1)\). We give a sharper unsigned bound and the binary and single-block cases as well. The proof combines a recursively affine prefix, finite-field top-degree cancellation, and an elementary augmentation-ideal bound for differences of \(\mathbb Z/p^e\)-valued phase functions. The hierarchy uses the additive finite-field Weyl group, not the cyclic Weyl convention in composite dimension.
+\end{abstract}
+
+\section{Setting and statement}
+Bhople, Pllaha and Romero \cite[Theorem 5.15]{BPR} proved finite Clifford-hierarchy membership for every triangular qubit permutation and its controlled version with exponential upper bounds. Sharpening those bounds is an explicit question in their Section 6. A binary relative-commutator bound was established in \cite{base}. Here we extend that argument to arbitrary finite-field block triangular permutations and higher prime-power root phases. The standard earlier ingredients include quantum derivative characterizations of hierarchy membership \cite{BGJ}, diagonal hierarchy classification \cite{CGK}, group-theoretic membership \cite{Anderson,HeWRS}, and the third-level staircase characterization \cite{HRT}. We do not claim novelty for those ingredients.
+
+Let \(p\) be prime, \(r,n,e\ge1\) integers, \(q=p^r\), \(d=r(p-1)\), and \(W=\F_q^n\), of dimension \(M=rn\) over \(\F_p\). Choose an \(\F_p\)-basis of \(\F_q\). Its trace-dual exists by nondegeneracy of the pairing \(\Tr(bx)\), with \(\Tr:\F_q\to\F_p\) the field trace. Indeed the trace polynomial is nonzero of degree less than \(q\), and multiplication by a nonzero \(b\) is a bijection. Thus all \(\F_p\)-linear scalar forms on \(W\) are \(x\mapsto\Tr(b\cdot x)\) for unique \(b\in W\).
+
+We use the additive Galois Weyl convention (see also \cite{HVWZ}). With \(\zeta_s=\exp(2\pi i/s)\), the Pauli operators act by
+\[
+X^aZ^b|x\rangle=\zeta_p^{\Tr(b\cdot x)}|x+a\rangle,\qquad a,b\in W.
+\]
+Allowed scalar Pauli phases are powers of \(\zeta_p\) for odd \(p\), and powers of \(i\) for \(p=2\). This is equivalent via the basis and trace-dual basis to \(M\) prime-dimensional Pauli factors; it is not the cyclic-\(\mathbb Z/q\mathbb Z\) convention when \(r>1\).
+The hierarchy has \(\C_1=\Pau\), the actual Pauli group, and \(\C_k=\{U: UPU^{-1}\in\C_{k-1}\ \forall P\in\Pau\}\) for \(k\ge2\).
+
+A block triangular permutation \(g\) of \(W\) has coordinates
+\begin{equation}\label{eq:tri}
+g_j(x)=x_j+F_j(x_1,\ldots,x_{j-1}),\qquad j=1,\ldots,n,
+\end{equation}
+with arbitrary \(\F_q\)-valued functions \(F_j\). These form a group, by composition and recursive inversion. For an arbitrary \(f:W\to\R\), define
+\[
+U_{g,f}|x\rangle=\zeta_{p^e}^{f(x)}|g(x)\rangle .
+\]
+The gate is unsigned when \(f=0\). Define the affine-entry bound
+\begin{equation}\label{eq:t}
+t=t(n,d)=
+\begin{cases}
+0,& n=1,\ \text{or } n=2,\ d=1,\\
+1+\binom{n-2}{2},& d=1,\ n\ge3,\\
+d\binom n2-2n+3,& d\ge2,\ n\ge2,
+\end{cases}
+\qquad B=dn+(e-1)(p-1).
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+Every gate \(U_{g,f}\) above belongs to level at most
+\begin{equation}\label{eq:main}
+k=t+B-\mathbf1_{\{t>0\}} .
+\end{equation}
+In particular for \(d\ge2,\ n\ge2\) this bound is
+\(d\binom{n+1}{2}-2n+2+(e-1)(p-1)\).
+For unsigned gates on \(n\ge2\) blocks the stronger bound is
+\begin{equation}\label{eq:pure}
+k=t+1+\max\{1,\ d(n-1)-1-\mathbf1_{\{t\ge2\}}\}.
+\end{equation}
+Unsigned gates on one block are Pauli. All bounds apply to controlled gates in the enlarged block dimension, with the control blocks placed before the data blocks.
+\end{theorem}
+
+For fixed \(q,e\) the bounds are quadratic in the block count. For \(q=2,e=1\) they also improve the binary constants in \cite{base}; the main extension is to all prime powers and all higher \(p\)-power phase orders. For \(n=1\), \eqref{eq:main} is \(d+(e-1)(p-1)\), compatible with the diagonal classification of \cite{CGK} after the usual prime-dimensional labeling. No assertion of new single-block diagonal classification or optimal general level is made. We prove the affine-entry bound, then the phase estimate.
+
+\section{Relative commutators on block triangular permutations}
+Write \(\tau_a(x)=x+a\) and \([g,h]=ghg^{-1}h^{-1}\). Any prefix of a triangular permutation is triangular, and taking a prefix respects composition, inversion and commutation with translations.
+
+\begin{lemma}\label{lem:affine}
+A permutation of an additive \(\F_p\)-vector space commuting with every translation is a translation. If its commutator with every translation is a translation, it is affine over \(\F_p\).
+\end{lemma}
+\begin{proof}
+The first assertion follows from \(g(x+a)=g(x)+a\), with \(x=0\). For the second, \(g\tau_a g^{-1}=[g,\tau_a]\tau_a\) is a translation for every \(a\). Conjugation induces an automorphism of the additive translation group, hence an invertible \(\F_p\)-linear map \(a\mapsto La\). Thus \(g(x+a)=g(x)+La\), which implies \(g(x)=g(0)+Lx\).
+\end{proof}
+An affine permutation has translation-valued commutators with translations, so any two further such commutators kill it. Conversely, if every chain of \(D\ge2\) translation commutators from a permutation ends at the identity, then after any initial \(D-2\) steps the permutation is affine: each next commutator commutes with all translations and hence is a translation, so apply Lemma \ref{lem:affine} again.
+
+We use reduced polynomials over \(\F_p\), in each variable having exponent at most \(p-1\). Every function on \(\F_p^L\) has a unique such representation by interpolation. The maximum total degree is \(L(p-1)\). Its top degree is attained only by the monomial \(\prod_{i=1}^L x_i^{p-1}\); the coefficient of this monomial is
+\begin{equation}\label{eq:top}
+(-1)^L\sum_{x\in\F_p^L}H(x),
+\end{equation}
+since the sum of each one-variable power of degree less than \(p-1\) vanishes in \(\F_p\), and that of degree \(p-1\) equals \(-1\).
+This includes the constant power, whose sum is \(p=0\). Thus a zero-sum function has degree at most \(L(p-1)-1\) for \(L\ge1\). The statement applies componentwise to \(\F_q\)-valued functions in our fixed basis. Also, \(\Delta_a H(x)=H(x+a)-H(x)\) lowers degree by at least one, since the top term of each monomial cancels; constants map to zero. Substituting affine \(\F_p\) maps does not increase degree, including reduction by \(x_i^p=x_i\).
+
+For the \(j\)-th coordinate of a translation commutator of \eqref{eq:tri}, put \(y=g^{-1}(x-a)\). The new displacement is exactly
+\begin{equation}\label{eq:diff}
+[g,\tau_a](x)_j-x_j=\Delta_{a_{<j}}F_j(y_{<j}).
+\end{equation}
+Indeed \(g(y)=x-a\), while the output of the commutator is \(g(y+a)\).
+If the prefix on the first \(j-1\) blocks is affine, \(y_{<j}\) is affine in \(x_{<j}\) and the displacement loses degree by at least one at every step.
+Furthermore, after even one commutator, the new displacement has total sum zero over the prefix inputs for every \(j\ge2\), whether or not the prefix is affine. To see this, finite differences sum to zero under translation, and inverse-prefix composition permutes all the prefix inputs. By \eqref{eq:top}, every positive-depth displacement thus has \(\F_p\)-degree at most \(d(j-1)-1\).
+
+\begin{lemma}\label{lem:depth}
+For an arbitrary triangular permutation on \(n\) blocks, every translation-commutator chain becomes the identity after \(D_n\) steps, with the following universal upper bounds:
+\[
+D_1=1,\qquad D_2=d+1,\qquad
+D_n=
+\begin{cases}
+3+\binom{n-2}{2},&d=1,\ n\ge3,\\
+d\binom n2-2n+5,&d\ge2,\ n\ge3 .
+\end{cases}
+\]
+Consequently every such chain has affine permutation after \(t(n,d)\) steps.
+\end{lemma}
+\begin{proof}
+On one block the permutation is a translation. On two blocks the first-block prefix is affine from the outset, and the second displacement has degree at most \(d\). After \(d+1\ge2\) steps \eqref{eq:diff} kills the displacement and the prefix is already the identity.
+For \(d=1,n=3\), the two-bit prefix is affine from the outset (its second displacement is a function of one bit). The last displacement has degree at most two, so three steps suffice.
+
+For the general induction \(n\ge3,\ d\ge2\), or \(n\ge4,\ d=1\), use the previously established \(D_{n-1}\ge3\).
+After any fixed \(D_{n-1}-2\ge1\) commutators the prefix is affine by Lemma \ref{lem:affine} and the preceding termination observation. Because at least one step has occurred, the final displacement now has degree at most \(d(n-1)-1\). The next \(d(n-1)\ge2\) steps kill this displacement by \eqref{eq:diff}; the prefix has become the identity after the first two of them. Hence the new universal depth can be chosen as
+\[
+D_n=D_{n-1}+d(n-1)-2 .
+\]
+Summing this recurrence gives the displayed bounds with the specified base cases. For \(n\ge2\), applying the termination observation once again gives an affine permutation after any \(D_n-2\) steps, which is exactly \eqref{eq:t}. For \(n=1\) the permutation is affine initially.
+\end{proof}
+
+This is a relative-depth estimate, not a bound on the nilpotency class of the full signed or phased triangular group.
+
+\section{Phases and hierarchy conventions}
+For \(U=U_{g,f}\) and \(P=X^aZ^b\) ignore any scalar factor of \(P\), which cancels in the commutator. Set \(y=g^{-1}(x-a)\). The four sign exponents of \(P^{-1},U^{-1},P,U\), in that order, add in \(\R\) to
+\[
+-p^{e-1}\Tr(b\cdot(x-a))-f(y)+p^{e-1}\Tr(b\cdot y)+f(y+a).
+\]
+Here multiplication by \(p^{e-1}\) is the well-defined embedding of the additive group \(\F_p\) into \(\R\). Thus the commutator is again phased triangular, with permutation \([g,\tau_a]\) and phase
+\begin{equation}\label{eq:phase}
+f_{\rm new}(x)=\Delta_a f(y)-p^{e-1}\Tr\big(b\cdot(g(y)-y)\big).
+\end{equation}
+This formula is valid also for \(p=2\). In particular the permutation part evolves exactly as in Lemma \ref{lem:depth} for arbitrary Pauli sequences.
+
+Every phase obtained after at least one such commutator has total sum zero in \(\R\) over \(W\). The finite difference sums to zero; every coordinate of \(g(y)-y\) is independent of \(y_n\). The trace term therefore has sum divisible by \(q p^{e-1}\), hence zero in \(\R\). The bijective substitution for \(y\) preserves the sum.
+
+Define \(\mathcal L\) to be the set of functions \(W\to\R\) of the form \(c+p^{e-1}\ell(x)\), with \(c\in\R\) constant and \(\ell\) an \(\F_p\)-linear form. This set is closed under addition, affine pullbacks and finite differences. Its phases are Pauli phases up to scalar by nondegeneracy of the trace pairing. If \(g\) is affine over \(\F_p\), the second term of \eqref{eq:phase} belongs to \(\mathcal L\), and its first term is the pullback by an invertible affine map of a finite difference. Therefore in the affine stage all added trace terms remain in \(\mathcal L\) under further evolution.
+
+For clarity about actual rather than projective levels, define \(\overline\C_1\) to consist of scalar multiples of actual Paulis and \(\overline\C_k\) recursively using conjugation by all actual Paulis, as above. Right multiplication by an actual Pauli preserves these sets, at level one by group closure and at higher levels by the conjugation test. Hence \(U\in\overline\C_k\) for \(k\ge2\) if and only if all its \(k-1\) step Pauli-commutator chains end in projective Paulis. This is the standard quantum-derivative criterion (cf.\ \cite[Prop.~22, Lemma~23]{BGJ}).
+
+We have \(\overline\C_k=\C_k\) for all \(k\ge2\). At \(k=2\) suppose \(UPU^{-1}=\omega Q\) for actual Paulis \(P,Q\) and scalar \(\omega\). When \(Q\) is scalar, \(P\) is the same scalar as its conjugate, so the conjugate is actual. Otherwise for odd \(p\), \(Q^p=I\), and conjugating by a suitable Pauli multiplies \(Q\) by a primitive \(p\)-th root, by nondegeneracy of the Weyl commutation pairing. Hence every non-scalar Pauli has spectrum the set of \(p\)-th roots. Equality of the spectra of \(P\) and \(\omega Q\) requires \(\omega\) to be a \(p\)-th root. For \(p=2\), the two spectral points are \(\{1,-1\}\) or \(\{i,-i\}\), by the square relation and conjugation by an anticommuting Pauli. The same argument requires \(\omega\) to be a power of \(i\). Thus \(UPU^{-1}\) is actual, proving the equality at level two. Induction using the definitions proves it at all higher levels. This justifies the use of projective Pauli endpoints whenever the claimed hierarchy level is at least two.
+
+\section{Finite differences with prime-power phases}
+We give an elementary augmentation-ideal bound suitable for arbitrary phases, with no assumption that \(f\) is a polynomial over \(\R\). Identify \(W\) additively with \(\F_p^M\). Let \(T_j\) be coordinate unit translation acting on \(\R\)-valued functions, and \(\delta_j=T_j-I\). These operators commute and \(T_j^p=I\). In their commutative translation-operator algebra over \(\R\), put \(\mathcal I=(\delta_1,\ldots,\delta_M)\). Every \(\Delta_a=T_a-I\) belongs to \(\mathcal I\), by expanding \(T_a=\prod_j(I+\delta_j)^{a_j}\).
+
+\begin{lemma}\label{lem:ideal}
+With \(B=M(p-1)+(e-1)(p-1)\), one has
+\[
+\mathcal I^{B+1}=0.
+\]
+If \(\sum_{x\in W}F(x)=0\bmod p\), then \(\mathcal I^B F=0\).
+\end{lemma}
+\begin{proof}
+From \(T_j^p=I\) follows the exact relation
+\[
+\delta_j^p=-\sum_{u=1}^{p-1}\binom pu\delta_j^u .
+\]
+Every coefficient on the right is divisible by \(p\). Assign a nonzero monomial with coefficient \(p^v\) times a unit the weight \(\sum_j k_j+(p-1)v\), where \(k_j\) are its \(\delta_j\)-exponents and \(v\) is the valuation of its coefficient.
+Reducing a factor \(\delta_j^p\) by this relation raises valuation by at least one and lowers total exponent by at most \(p-1\). Weight therefore does not decrease. The reduction terminates because total exponent strictly decreases along each branch. A surviving reduced term must have \(k_j\le p-1,\ v\le e-1\), so its weight is at most \(B\).
+Every monomial of total degree \(B+1\) or more consequently reduces to zero. This proves the first assertion.
+
+For total degree \(B\) or more, the only possible surviving reduced term has weight exactly \(B\), with all \(k_j=p-1,\ v=e-1\). Hence \(\mathcal I^B\) consists of multiples of \(p^{e-1}\prod_j\delta_j^{p-1}\). Modulo \(p\),
+\[
+(T_j-I)^{p-1}=\sum_{a=0}^{p-1}T_j^a .
+\]
+Their product acts as summation over all translations, so on \(F\) the \(p^{e-1}\)-multiple is the constant \(p^{e-1}\sum_x F(x)\) in \(\R\). Under the stated condition this is zero.
+\end{proof}
+
+For affine pullback \(S_A F(x)=F(Ax)\), with invertible affine \(A\) of linear part \(L_A\), we have
+\[
+\Delta_a S_A=S_A\Delta_{L_A a}.
+\]
+Thus a chain of \(m\) affine-pullback finite differences can be written as a single affine pullback of a product of \(m\) translation differences. Suppose \(\mathcal I^R F=0\) for some integer \(R\ge2\). After \(R-2\) such steps, every second finite difference of the resulting function \(\widetilde F\) vanishes. Each \(\Delta_a\widetilde F\) is therefore invariant under all translations and is constant. It follows that \(\widetilde F-\widetilde F(0)\) is an additive homomorphism \(W\to\R\). Its image is killed by \(p\), hence lies in \(p^{e-1}\R\); the homomorphism is \(p^{e-1}\) times an \(\F_p\)-linear form. Thus \(\widetilde F\in\mathcal L\). The same conclusion holds in the affine-stage dynamics \eqref{eq:phase} because every newly added trace term is in \(\mathcal L\) and stays there.
+
+At the affine-entry time \(t\), the phase is arbitrary if \(t=0\), and has zero total sum in \(\R\) if \(t>0\). Lemma \ref{lem:ideal} therefore gives annihilation exponent \(B+1\) in the first case and \(B\) in the second. After \(B-1\) or \(B-2\) further arbitrary Pauli commutators respectively, the phase belongs to \(\mathcal L\). For \(n\ge2\) there is at least one further step: if \(t=0\) then \(d=1,n=2,B\ge2\), while if \(t>0\) then \(B\ge3\). The affine permutation has hence become a translation or the identity. The terminal gate is projectively Pauli, giving \eqref{eq:main} by the hierarchy criterion. For \(n=1\) the permutation is a translation from the outset and the same argument gives \(k=B\) when \(B\ge2\). If \(B=1\), one binary block and \(e=1\), every initial phase is binary affine and the gate is actual Pauli. This proves the phased assertion of Theorem \ref{thm:main}.
+
+\section{Unsigned improvement and controls}
+For an unsigned initial gate, \eqref{eq:phase} produces only \(p\)-root phases, so for this estimate we may take \(e=1\) and view phases as \(\F_p\)-valued. They are independent of the last block \(x_n\): it is true initially, the displacement \(g(y)-y\) ignores \(y_n\), the derivative of a phase independent of \(y_n\) does so as well, and the inverse prefix depends only on \(x_{<n}\).
+Moreover after at least two commutators such a phase has zero total sum over the entire prefix \(\F_q^{n-1}\) when \(n\ge2\). In \eqref{eq:phase} the derivative term sums to zero over that prefix. Coordinates \(j<n\) of the trace displacement term depend only on \(y_{<n-1}\) and thus sum to zero by the factor \(q=0\) in \(\F_p\); coordinate \(j=n\) has zero total prefix sum because the current permutation is itself a positive-depth translation commutator, as proved after \eqref{eq:diff}. Trace linearity and the bijective inverse-prefix substitution preserve that zero sum.
+
+By the finite-field degree argument \eqref{eq:top}, at affine-entry time \(t\) the phase has degree at most \(d(n-1)-\mathbf1_{\{t\ge2\}}\). In an affine stage the derivative lowers this degree by one, and the trace correction is affine. The new degree is bounded by the maximum of one and the old degree minus one. Thus after
+\[
+\max\{1,d(n-1)-1-\mathbf1_{\{t\ge2\}}\}
+\]
+further arbitrary Pauli commutators, the phase is affine and the permutation translation or identity. We obtain \eqref{eq:pure}. For \(n=1\) an unsigned gate is a translation and hence Pauli.
+
+Finally introduce \(\ell\) control blocks \(c\in\F_q^\ell\). Let \(A(c)\in\{0,1\}\) indicate a prescribed activation pattern (or any Boolean control predicate). The controlled gate fixes \(c\), sends
+\[
+x_j\longmapsto x_j+A(c)F_j(x_{<j})
+\]
+and has phase exponent \(A(c)f(x)\) in \(\R\). This is block triangular in the coordinate order with all controls first. The entire theorem applies on \(n+\ell\) blocks, including its unsigned version when \(f=0\).
+
+\section{Scope}
+The bounds above apply uniformly to arbitrary functions in the triangular block coordinates, and to every phase function with values in the indicated prime-power root group. We use standard Galois Weyl labels, not cyclic composite-dimensional Pauli labels. The new quantitative ingredient is the affine-prefix termination of relative commutators, coupled to the finite difference phase estimate. It neither asserts a quadratic nilpotency class of the full triangular group nor characterizes all monomial or all hierarchy gates. No exact maximum nor physical implementation claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{BPR} A. Bhople, T. Pllaha and D. Romero, \emph{Climbing the Clifford Hierarchy II}, arXiv:2612.41496v1 (24 December 2026). \url{https://arxiv.org/abs/2612.41496v1}.
+\bibitem{base} B. Stone, \emph{Quadratic Clifford-hierarchy bounds for all triangular permutation gates}, 29 December 2026, companion manuscript. \href{https://github.com/blakestone-x/math/tree/e5f56fcf17726684540f47dba773de2eb2197ded/Mathematical-Physics/Bhople-Pllaha-Romero-Clifford-Hierarchy-Quadratic-Triangular-Bounds-20261229}{Immutable repository record}.
+\bibitem{CGK} S. X. Cui, D. Gottesman and A. Krishna, Diagonal gates in the Clifford hierarchy, \emph{Phys. Rev. A} \textbf{95} (2017), 012329. \url{https://doi.org/10.1103/PhysRevA.95.012329}.
+\bibitem{BGJ} K. Bu, W. Gu and A. Jaffe, Quantum higher-order Fourier analysis and the Clifford hierarchy, \emph{Proc. Natl. Acad. Sci. USA} \textbf{122} (2025), e2515667122. \url{https://doi.org/10.1073/pnas.2515667122}.
+\bibitem{HVWZ} Z. He, V. Vaikuntanathan, A. Wills and R. Y. Zhang, \emph{Quantum Codes with Addressable and Transversal Non-Clifford Gates}, arXiv:2502.01864v3 (2025), finite-field qudit conventions. \url{https://arxiv.org/abs/2502.01864v3}.
+\bibitem{Anderson} J. T. Anderson, On groups in the qubit Clifford hierarchy, \emph{Quantum} \textbf{8} (2024), 1370. \url{https://doi.org/10.22331/q-2024-06-13-1370}.
+\bibitem{HeWRS} Z. He, \emph{A maximal Clifford-hierarchy permutation group cannot coexist with a non-Clifford diagonal transversal}, WRS-P002111-v1 (3 December 2026). \url{https://worldresearchstate.com/research/papers/WRS-P002111/v/1/}.
+\bibitem{HRT} Z. He, L. Robitaille and X. Tan, Characterization of permutation gates in the third level of the Clifford hierarchy, TQC 2026, LIPIcs, article 2. \url{https://doi.org/10.4230/LIPIcs.TQC.2026.2}.
+\end{thebibliography}
+\end{document}
