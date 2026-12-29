@@ -1,0 +1,157 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The sharp asymptotic half-ball chromatic number\\of complete continuous graphs}
+\author{Blake Stone\\ \small Independent research, with OpenAI AI-assisted proof development}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Grigoriev and Faulkner conjectured that the half-ball chromatic number of the complete continuous graph $\Gamma(K_n)$ equals $\lceil n/2\rceil$. We prove instead that it is $(\sqrt 2-1)n+O(1)$. The lower bound counts appropriately oriented hosting-ball edges, which form a forest in each color. For the upper bound we use a color-dependent graphic matroid union to partition a split graph into forests with designated leaves, and realize the forest edges by closed radius-$1/2$ metric balls. The proof gives explicit constant-error bounds and a conceptual construction; it does not claim a finite exact formula for every $n$.
+\end{abstract}
+
+\section{Statement and metric conventions}
+The complete continuous graph $\Gamma(K_n)$ is the compact metric graph obtained by replacing each edge of $K_n$ by a unit closed interval, identifying endpoints as usual and using the shortest-path metric. A half-ball is a closed metric ball of radius $1/2$. A $c$-color half-ball cover is a set of half-balls covering the entire graph and assigned $c$ colors so that any two balls of the same color are disjoint. Its minimum $c$ is denoted $\chi_{1/2}(\Gamma(K_n))$, as in Grigoriev and Faulkner~\cite{gf}, Definition 11. The source explicitly regards two half-balls at adjacent original vertices as intersecting at the edge midpoint. Their Section 3.3 conjectures $\chi_{1/2}(\Gamma(K_n))=\lceil n/2\rceil$ and establishes the upper bound by pairing vertices. The companion exact $K_{11}$ counterexample~\cite{comp} shows the first failure; here we determine the sharp linear asymptotic coefficient, with a self-contained proof.
+
+\begin{theorem}\label{main}
+For $n\ge2$, any feasible number $c$ of colors satisfies
+\begin{equation}\label{lower}
+\binom n2\le c(n-1)+\tfrac12\max(0,c(c-3)).
+\end{equation}
+Conversely, any integer $2\le c\le n$ satisfying
+\begin{equation}\label{upper}
+n(n-1)-c(c-1)\le 2(c-2)(n-1)
+\end{equation}
+is feasible. In particular
+\[
+\boxed{\displaystyle
+ \chi_{1/2}(\Gamma(K_n))=(\sqrt 2-1)n+O(1).}
+\]
+\end{theorem}
+
+We first establish the metric lower bound and then give the combinatorial construction and its geometric realization.
+
+\section{The counting lower bound}
+Two closed half-balls intersect if and only if their centers are at distance at most one. Indeed the forward direction is the triangle inequality and the reverse follows by taking a midpoint along a shortest path. Thus same-color centers are pairwise at distance strictly larger than one. Since the graph is compact, every same-color center set is finite.
+
+Suppose a cover uses $c$ colors and contains balls centered at $k$ distinct original vertices. As any two of these vertices are at distance one, at least $k$ distinct colors occur on the centered balls; in particular $k\le c$. Select one centered ball at each such vertex.
+
+Every edge not joining two centered vertices must have a ball center in its interior. If it did not, all balls reaching its interior would enter from one of its endpoints. The greatest extent reached from an endpoint is at most $1/2$, with equality only if there is a ball centered there (taking extent zero if no ball reaches that endpoint from outside). The maximum is attained, since the cover is finite. With at least one endpoint not centered, the two extents sum to strictly less than one, so the full edge cannot be covered.
+
+Select one interior-centered ball on each such edge. Give the edge its ball's color, orienting it from the endpoint closer to its center (tail) toward the other endpoint (head), breaking a midpoint tie arbitrarily. For an oriented selected edge $e$ set
+\[
+\varepsilon_e=\tfrac12-d(\text{center of }e,\text{tail of }e)\ge0.
+\]
+At most one edge of a fixed color leaves any vertex, because their balls would otherwise intersect at that vertex. If edge $e$ enters $v$ and edge $f$ leaves $v$, both of the same color, the path through $v$ gives center distance at most $1+\varepsilon_e-\varepsilon_f$. Thus $\varepsilon_e>\varepsilon_f$. There is no directed cycle. An undirected cycle of a fixed color would necessarily be directed: each vertex on the cycle uses at most one outgoing edge and the number of edges equals the number of vertices. Therefore each color class of selected edges is a forest.
+
+Moreover a color used at a centered vertex has no selected edge incident to that vertex, since its interior ball center would be within distance less than one. There are $k$ such distinct colors. Every other color forest has at most $n-1$ edges, while those $k$ have at most $n-2$. The number of selected edges is $\binom n2-\binom k2$. Hence
+\[
+\binom n2-\binom k2\le c(n-1)-k,\qquad
+\binom n2\le c(n-1)+\tfrac12 k(k-3).
+\]
+The maximum of $k(k-3)$ over integers $0\le k\le c$ is $\max(0,c(c-3))$, proving \eqref{lower}.
+
+\section{A forest partition with designated leaves}
+Assume \eqref{upper}. Let $C=\{C_1,\ldots,C_c\}$ be a set of $c$ original vertices, and $V$ the remaining $m=n-c$ vertices. Remove edges within $C$ from $K_n$, obtaining the split graph $F_0$ with
+\[
+e_0=\binom m2+cm=\tfrac12(n(n-1)-c(c-1)).
+\]
+For an edge subset $F\subseteq E(F_0)$ let $r(F)$ be its graphic rank, the size of a spanning forest. We first record a density bound.
+
+\begin{lemma}\label{density}
+For every edge subset $F\subseteq E(F_0)$, $|F|\le e_0 r(F)/(n-1)$.
+\end{lemma}
+\begin{proof}
+On a component of $F$ with $u$ vertices in $V$ and $k$ in $C$, having $u+k\ge2$, there are at most $\binom u2+uk$ possible edges of $F_0$. The ratio
+\[
+\frac{\binom u2+uk}{u+k-1}
+\]
+is nondecreasing as one adds either sort of vertex within the available cardinalities. Adding a vertex from $V$ adds $u+k$ edges to the numerator and one to the denominator, and the existing ratio is at most $(u+k)/2$. Adding a vertex from $C$ adds $u$ edges and one to the denominator, and the existing ratio is at most $u$: this follows from $\binom u2+uk\le u(u+k-1)$ for $u\ge1$, while $u=0$ gives zero. The ratio is thus bounded by its value $e_0/(n-1)$ on all $n$ vertices. Sum over components; each contributes $u+k-1$ to rank and isolated vertices contribute nothing.
+\end{proof}
+
+For each $v\in V$ assign a designated color $i(v)$ and preassign one edge $v C_{j(v)}$ of this color with $j(v)\ne i(v)$. It suffices to choose $i(v)=1$ and $j(v)=2$ for all $v$, which is possible since $c\ge2$. These preassigned edges are distinct. Delete them from $F_0$, leaving residual edge set $E$.
+
+For color $i$ define the forbidden vertices
+\[
+F_i=\{C_i\}\cup\{v\in V:i(v)=i\}.
+\]
+Every vertex belongs to exactly one such set. Let $M_i$ be the graphic matroid on the common ground set $E$ in which edges incident to $F_i$ are declared matroid loops (never independent), and all other edges have the usual graphic independence. Write $r_i(H)$ for its rank on $H\subseteq E$.
+
+\begin{lemma}\label{partition}
+The residual edges partition into one forest per color, the forest of color $i$ avoiding every vertex in $F_i$.
+\end{lemma}
+\begin{proof}
+For arbitrary $H\subseteq E$ choose a spanning forest $T\subseteq H$, so $|T|=r(H)$. Deleting all edges of $T$ incident to $F_i$ gives an independent set of $M_i$. Each edge of $T$ is deleted in at most two of the colors, since each endpoint belongs to exactly one forbidden set. Therefore
+\[
+\sum_{i=1}^c r_i(H)\ \ge\ (c-2)|T|
+=(c-2)r(H)\ \ge\ |H|.
+\]
+The last inequality follows from Lemma~\ref{density} and \eqref{upper}. Edmonds' matroid union theorem~\cite{edmonds} states that a finite ground set admits a covering by one independent set per specified matroid exactly when this rank-sum inequality holds for every subset. It applies to our $M_i$, including their forbidden loops. Assign any multiply covered edge to just one of its covering sets; hereditary independence preserves the forests and produces a partition.
+\end{proof}
+
+This is a color-dependent version of the usual forest partition argument, whose ordinary arboricity criterion goes back to Nash-Williams~\cite{nash}. The loss of at most two in the rank sum is sufficient for a constant additive error in the color count.
+
+Restore the preassigned edges to their designated colors. In color $i$, each designated vertex $v$ was isolated and is now attached by a single edge to a center different from $C_i$. No cycle is created: these new leaf endpoints are distinct and none is an attachment center. Every color graph is still a forest avoiding its own center, with every designated vertex a leaf in its designated color. Choose a non-designated root in each component having edges; one exists because each added leaf attaches to a center, and residual edges have no designated endpoint. Orient its edges toward the root. Thus each nonroot vertex has exactly one outgoing edge in its tree, and every designated leaf has one outgoing edge of its designated color.
+
+\section{Metric realization of the forests}
+Place a half-ball of color $i$ at original vertex $C_i$. For every directed forest edge $e:u\to v$ of color $i$, let its offset be
+\[
+\varepsilon_e=
+\begin{cases}
+1/4,&u\in V,\ i(u)=i,\\[1mm]
+\operatorname{depth}(u)/(4n),&\text{otherwise},
+\end{cases}
+\]
+where depth is measured in its rooted tree. Every tail has positive depth, hence $0<\varepsilon_e\le1/4$, with the ordinary depths giving values strictly below $1/4$. On every consecutive same-color pair of directed edges $e$ then $f$, we have $\varepsilon_e>\varepsilon_f$. Ordinary depths decrease by one; a designated leaf has the largest offset; and $f$ cannot have a designated leaf as its tail because its tail has an incoming edge and an outgoing edge in that tree.
+
+Place a host half-ball of color $i$ on edge $e$ at distance $1/2-\varepsilon_e$ from $u$, hence at distance $1/2+\varepsilon_e$ from $v$. Its center is interior. We verify disjointness and coverage.
+
+\medskip\noindent
+\emph{Same-color disjointness.} Two host centers of the same color lie on distinct edges. Any path between them leaves the first edge at an endpoint and enters the second at an endpoint. If these endpoints differ, they are at distance one and both center offsets are positive, so the route is longer than one. A shared tail is impossible by the forest orientation. A shared head gives distance along that route $1+\varepsilon_e+\varepsilon_f>1$. A shared head-tail endpoint gives $1+\varepsilon_e-\varepsilon_f>1$ with the edges ordered consecutively. These exhaust all shared endpoints. The vertex $C_i$ is not incident to any host edge of its own color; its distance to each such center is therefore greater than one as well. Thus every pair of distinct centers of color $i$ is separated by more than one, so their closed half-balls are disjoint.
+
+\medskip\noindent
+\emph{Coverage.} Each $C_i$ has a centered ball extending $1/2$ along every incident edge. Every $v\in V$ has its designated outgoing leaf ball at distance $1/4$ from it, extending at least $1/4$ along each incident edge. The host ball of an edge $e:u\to v$ covers the segment from its tail $u$ all the way to within $\varepsilon_e$ of $v$. The head has a centered or designated ball reaching at least $1/4\ge\varepsilon_e$ along the edge, filling the remaining segment. Edges with both endpoints in $C$ are covered by their two centered balls. All edges and vertices are covered, proving feasibility in \eqref{upper}.
+
+\section{Sharp leading coefficient}
+Let $\alpha=\sqrt2-1$, so $\alpha^2+2\alpha=1$. For large $n$ the lower bound \eqref{lower} forces $c\ge3$, and hence
+\[
+n(n-1)\le 2c(n-1)+c(c-3)\le 2cn+c^2.
+\]
+It follows that $c\ge n(\sqrt{2-1/n}-1)=\alpha n-O(1)$.
+
+For the upper bound set $c=\lceil\alpha n+4\rceil$. This satisfies $2\le c\le n$ for all sufficiently large $n$. The expression
+\[
+2(c-2)(n-1)-n(n-1)+c(c-1)
+\]
+is increasing in $c\ge2$. Evaluating at $c=\alpha n+4$ gives $(5+5\alpha)n+8>0$ after the quadratic coefficient cancels. Therefore \eqref{upper} holds, yielding $\chi_{1/2}\le \alpha n+5$ for large $n$. This completes Theorem~\ref{main}.
+
+The source's conjectured upper bound thus exceeds the actual leading term by a positive linear fraction of $n$. The proof determines the asymptotic constant, not the exact integer value for all $n$. No planar case is asserted.
+
+\enlargethispage{2\baselineskip}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\setlength{\parsep}{0pt}
+\bibitem{gf}
+A. Grigoriev and K. Faulkner,
+\emph{Open Problems in Continuous Graphs},
+arXiv:2501.14554 (2025), Section 3.3, Definition 11 and Proposition 2.
+\href{https://arxiv.org/abs/2501.14554}{Primary preprint}.
+\bibitem{comp}
+B. Stone (AI-assisted independent research),
+\emph{The first failure of the complete continuous-graph coloring conjecture: $K_{11}$ needs exactly five half-ball colors},
+companion manuscript (2026).
+\bibitem{edmonds}
+J. Edmonds,
+Minimum partition of a matroid into independent subsets,
+\emph{Journal of Research of the National Bureau of Standards--B}
+69B (1965), 67--72.
+\bibitem{nash}
+C. St. J. A. Nash-Williams,
+Decomposition of finite graphs into forests,
+\emph{Journal of the London Mathematical Society}
+39 (1964), 12.
+\end{thebibliography}
+\end{document}

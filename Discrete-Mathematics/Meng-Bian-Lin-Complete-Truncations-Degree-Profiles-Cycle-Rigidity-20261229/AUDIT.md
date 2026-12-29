@@ -1,0 +1,3 @@
+# Internal audit
+
+Both independent hard audits of exact 15,540 bytes reconstructed determinant specialization/nonzero prefactor and UFD recovery (including constant factors), adjacent and distance-two repeated-label internal passage counts and root factors, exact profile-preserving switches and separated positional pattern witnesses. Source direct §8, Eq25, Lem2.3/6.3, prior distinct cases credited. Own/Kelvin exact IDs zero, live WRS and rolling90d/historical gate no matching scope. No universal separated numerical assertion or complete subgraph census. Internal review not external peer review.

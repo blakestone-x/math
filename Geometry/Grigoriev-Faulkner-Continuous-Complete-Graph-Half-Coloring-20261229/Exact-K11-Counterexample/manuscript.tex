@@ -1,0 +1,143 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The complete continuous-graph coloring conjecture is false\\at eleven vertices}
+\author{Blake Stone\\ \small Independent research, with substantial OpenAI AI assistance}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Grigoriev and Faulkner conjecture that the unit-edge metric realization of the complete graph $K_n$ has half-ball chromatic number $\lceil n/2\rceil$: the least number of colors needed to cover it by closed balls of radius $1/2$, with intersecting balls assigned different colors. We construct an exact five-color cover of $K_{11}$, disproving the conjecture. A general counting argument using forests of hosting edges proves that five colors are necessary at eleven vertices and that the conjectured formula holds for every $2\leq n\leq10$. Thus this is the first failure. The construction uses five explicit trees and fifty balls, all centers rational in units of $1/48$. A dependency-free integer checker is supplied.
+\end{abstract}
+
+\section{Definitions and the result}
+Let $\Gamma(K_n)$ be the metric graph formed by replacing every edge of $K_n$ by a unit interval, with endpoints identified at the original vertices. Distances are shortest-path lengths. All edge interiors are disjoint. A half-ball is a closed metric ball of radius $1/2$. We follow Definition 11 of Grigoriev and Faulkner~\cite{GF}, in their latest version, arXiv:2501.14554v2 (29 July 2025). They require different colors for balls with nonempty intersection and explicitly count the midpoint intersection of two balls centered at adjacent vertices. Thus the convention is closed balls and not ordinary coloring of points.
+
+Their Section 3.3 conjectures that $\chi_{1/2}(\Gamma(K_n))=\lceil n/2\rceil$. Proposition 2 of~\cite{GF} gives the upper bound, by pairing vertices for even $n$. We prove:
+\begin{theorem}
+For $2\leq n\leq10$,
+\[
+ \chi_{1/2}(\Gamma(K_n))=\lceil n/2\rceil,
+\]
+whereas
+\[
+ \chi_{1/2}(\Gamma(K_{11}))=5<6=\lceil11/2\rceil.
+\]
+In particular the conjecture fails first at eleven vertices.
+\end{theorem}
+Our construction is explicit and finite, rather than a numerical relaxation. We make no claim of an exact formula beyond eleven vertices.
+
+\section{A general counting lower bound}
+In a finite metric graph, two half-balls intersect if and only if their centers are at distance at most $1$. The converse to the triangle inequality follows by taking the midpoint of a shortest path. Same-color centers are therefore at distance strictly greater than $1$. Compactness implies that there are finitely many of them in each color.
+
+\begin{lemma}
+If $\Gamma(K_n)$ admits a half-ball cover with $c$ colors, then
+\begin{equation}
+ \binom n2 \leq c(n-1)+\frac12\max\{0,c(c-3)\}.
+ \label{eq:lower}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Suppose exactly $k$ original vertices are centers of balls. Their chosen centered balls have distinct colors because every pair of original vertices is at distance $1$. Thus $k\leq c$.
+
+An edge not joining two centered vertices must contain a ball center in its interior. Otherwise a ball covers part of that edge only through an endpoint: its extent from the endpoint is at most $1/2$ minus the distance from its center to that endpoint. The maximum extent is at most $1/2$, and equals $1/2$ only when the endpoint itself is a center. These maxima are attained since the cover is finite. If at least one endpoint is not centered, the two extents sum to less than $1$, leaving an uncovered subinterval.
+
+For each of these $\binom n2-\binom k2$ edges, select one ball centered in its interior. Assign the edge that ball's color and direct it from the nearer endpoint to the farther endpoint (break exact midpoint ties arbitrarily). For a selected edge $e$ define $\varepsilon_e\geq0$ by writing the center's distances to tail and head as $1/2-\varepsilon_e$ and $1/2+\varepsilon_e$.
+
+In a fixed color, at most one selected edge leaves a vertex: otherwise two selected balls contain that common tail. If $e$ enters $v$ and $f$ leaves $v$, in the same color, the path through $v$ bounds their center distance by $1+\varepsilon_e-\varepsilon_f$. Disjointness therefore forces $\varepsilon_e>\varepsilon_f$. A directed cycle is impossible. An undirected cycle would automatically be directed, since its number of edges equals its number of vertices and each vertex has outdegree at most one. Thus the selected edges in every color form a forest.
+
+If a color is used at a chosen centered vertex $v$, none of its selected edges can be incident to $v$: such an interior center would have distance less than $1$ from $v$. Its forest therefore has at most $n-2$ edges, rather than $n-1$. There are $k$ such colors. Consequently
+\[
+ \binom n2-\binom k2\leq c(n-1)-k,
+ \qquad
+ \binom n2\leq c(n-1)+\frac{k(k-3)}2.
+\]
+Maximizing $k(k-3)$ over $0\leq k\leq c$ yields \eqref{eq:lower}.
+\end{proof}
+
+For $n=11$, the right side of \eqref{eq:lower} is at most $42$ if $c\leq4$, less than $\binom{11}{2}=55$, so five colors are necessary.
+
+For $2\leq n\leq10$, put $c_0=\lceil n/2\rceil-1$. The right side is increasing in nonnegative integer $c$, so it suffices to rule out $c_0$. For even $n=2m$ ($1\leq m\leq5$), the difference $\binom n2-c_0(n-1)=2m-1$ strictly exceeds the extra term $\max(0,(m-1)(m-4))/2$, which is zero for $m\leq4$ and two for $m=5$. For odd $n=2m+1$ ($1\leq m\leq4$), the difference is $m$, exceeding $\max(0,m(m-3))/2$, zero for $m\leq3$ and two for $m=4$. Thus $c\geq\lceil n/2\rceil$ throughout this range.
+
+\section{Upper bounds for smaller complete graphs}
+We recall the even-order construction of Grigoriev and Faulkner~\cite{GF} and verify an odd-order variant directly, rather than relying on deletion of centers from a larger metric graph.
+
+For $n=2m$, pair vertices into $\{u_i,v_i\}$, $1\leq i\leq m$. The midpoint half-ball on $u_i v_i$ has color $i$. For $i<j$, color $i$ balls on $u_i u_j$ and $v_i v_j$ have centers at distance $1/4$ from the endpoint in pair $j$; color $j$ balls on $u_i v_j$ and $v_i u_j$ are centered at distance $1/4$ from the endpoint in pair $i$. Each cross edge is covered by its hosting ball except possibly the length-$1/4$ segment at the opposite endpoint, covered by the ball centered $1/4$ from that endpoint on another incident edge. Matching edges are covered by their midpoint balls.
+
+For color $i$, these cross-ball centers have distinct near endpoints outside pair $i$, and far endpoints in pair $i$. Shared far endpoints give path length $3/2>1$ between centers; near/far endpoints cannot coincide. Any path between distinct endpoints has length exceeding $1$ after adding the positive center offsets. The matching midpoint is distance at least $1/2+3/4>1$ from a cross center through any shared endpoint. Thus all same-color balls are disjoint.
+
+For odd $n=2m+1\geq3$, add vertex $x$ to this construction and give a new color $R$ to one ball on each edge from $x$ to an old vertex, at distance $1/4$ from that old vertex. For every $i$ put one additional color $i$ ball on $xu_i$ at distance $1/4$ from $x$. The two balls on $xu_i$ cover it; the $R$ ball on $xv_i$ covers it to within $1/4$ of $x$, and the new color $i$ ball covers the remaining segment. The old edges remain covered.
+
+All $R$ centers have different near endpoints and the common far endpoint $x$, so their pairwise distances are greater than $1$. The new color $i$ center shares with the old matching midpoint only the endpoint $u_i$, giving route length $3/4+1/2>1$. If it shares an endpoint with an old color $i$ cross ball, that endpoint is $u_i$, far from both centers, giving length $3/2$. Routes via distinct endpoints have length greater than $1$. Thus this is a valid $(m+1)$-color cover. The case $n=2$ uses a single midpoint ball. These upper bounds, together with the counting lemma, establish the theorem up to ten vertices.
+
+\section{The five-color construction for eleven vertices}
+Label six vertices $V_0,\ldots,V_5$ and the other five $C_0,\ldots,C_4$. A half-ball centered at $C_j$ receives color $j$. The remaining forty-five edges (all those outside the complete subgraph on the $C$ vertices) are partitioned into five trees. The edges among $V$ vertices are partitioned into these perfect matchings, writing $ab$ for $V_a V_b$:
+\[
+\begin{array}{c|ccc}
+\text{color}&\multicolumn{3}{c}{\text{matching}}\\\hline
+0&50&14&23\\
+1&51&20&34\\
+2&52&31&40\\
+3&53&42&01\\
+4&54&03&12
+\end{array}
+\]
+The edge $C_j V_v$ receives the color specified in the following table: row $j$ and column $c$ list the indices $v$.
+\[
+\begin{array}{c|ccccc}
+&0&1&2&3&4\\\hline
+ C_0&-&2,4&3,0&1&5\\
+ C_1&2&-&3,5&0,4&1\\
+ C_2&5&1&-&3,0&2,4\\
+ C_3&1,3&5&2&-&4,0\\
+ C_4&0,2&1,4&5&3&-
+\end{array}
+\]
+Each row lists every $V$ index exactly once. Denote the resulting color graph by $T_c$. It has ten vertices (all six $V$ vertices and the four $C_j$ with $j\ne c$) and nine edges. Contract its three matching edges. The table shows that two $C$ vertices each connect two different matching components, and their connections join different component pairs. They therefore join all three matching components. The other two $C$ vertices are leaves. This proves connectivity, and ten vertices and nine edges give a tree. Connectivity is also verified by the independent integer checker.
+
+Each $V$ vertex is a leaf in at least one color: for $V_0,\ldots,V_5$ choose the designated colors
+\[
+(1,\ 2,\ 3,\ 1,\ 0,\ 3).
+\]
+This follows immediately from the absence of a $C$ incidence in the corresponding column.
+
+Root $T_c$ at $C_{(c+1)\bmod5}$, directing each edge toward the root. For every such directed edge $e:u\to v$, define
+\[
+\varepsilon_e=
+\begin{cases}
+12/48,&u\text{ is a }V\text{ vertex with designated color }c,\\
+\mathrm{depth}_{T_c}(u)/48,&\text{otherwise}.
+\end{cases}
+\]
+The depth of a nonroot is between one and nine, so $0<\varepsilon_e\leq1/4$. On consecutive directed edges $e,f$ of the same tree, $\varepsilon_e>\varepsilon_f$: ordinary depths decrease by one, and the designated value exceeds any ordinary value. The second edge cannot have a designated tail, because its tail has an incoming edge and is a nonroot, hence is not a leaf.
+
+Put a half-ball of color $c$ in the interior of edge $e$, at distance $1/2-\varepsilon_e$ from tail $u$ and $1/2+\varepsilon_e$ from head $v$. These forty-five hosting balls together with the five centered balls are our cover.
+
+\subsection*{Same-color disjointness}
+Color $c$ excludes its centered vertex $C_c$ from $T_c$. The distance from $C_c$ to each host center of that color is therefore greater than $1$: a route must enter the host edge at a distinct vertex and then traverse a positive offset.
+
+Two host centers of the same color are on distinct edges. Any path between them exits the first edge via an endpoint and enters the second via an endpoint. If the endpoints differ, their distance is at least $1$ plus the positive center offsets. A shared endpoint cannot be a common tail because the rooted tree gives outdegree at most one. If it is a common head, the path length through it is $1+\varepsilon_e+\varepsilon_f>1$. If it is the head of $e$ and tail of $f$, that path has length $1+\varepsilon_e-\varepsilon_f>1$. The reverse case is identical with the two labels exchanged. All routes therefore have length greater than $1$, and every pair of same-color closed balls is disjoint.
+
+\subsection*{Coverage}
+Each $C$ vertex has its own centered ball, extending $1/2$ along every incident edge. Each $V$ vertex has its designated outgoing leaf ball at distance $1/4$ from it; this ball extends at least $1/4$ along every incident edge, including its own hosting edge. Every hosting ball on $u\to v$ covers that edge from $u$ to within $\varepsilon_e$ of $v$. The centered or designated ball at $v$ covers the remaining segment because $\varepsilon_e\leq1/4$. The edges among the $C$ vertices are covered by their endpoint-centered balls. This proves coverage of the entire metric graph, including all equality endpoints.
+
+We have proved $\chi_{1/2}(\Gamma(K_{11}))\leq5$. The counting lemma gives the reverse inequality. This completes the theorem.
+
+\section{Exact verification}
+The dependency-free file \texttt{verify\_k11.py}, distributed with this manuscript, reproduces the tables, verifies the edge partition and all five tree connectivities by breadth-first search, checks designated leaf degrees, and computes the minimum pairwise center distance in each color using integer endpoint offsets and shortest-path lengths in units of $1/48$. It also verifies each host head has the needed reach. It reports:
+\begin{verbatim}
+PASS edges 45 balls 50
+minimum same-color center distances (units 1/48):
+[49, 49, 49, 49, 49]
+ordinary reach (units 1/48):
+[12, 12, 12, 12, 12, 12, 24, 24, 24, 24, 24]
+\end{verbatim}
+The proof does not depend on accepting a numerical solver's output. The tables, the tree properties and the decreasing offsets suffice, and the checker supplies an exact independent replay.
+
+\begin{thebibliography}{9}
+\bibitem{GF} A. Grigoriev and K. Faulkner, Combinatorial properties of continuous graphs: A survey of challenges, solutions and open problems, arXiv:2501.14554v2, 29 July 2025. \url{https://arxiv.org/abs/2501.14554v2}.
+\end{thebibliography}
+\end{document}

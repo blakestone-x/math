@@ -1,0 +1,153 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\title{Degree profiles and one-repeat cycle patterns\\from spectra of complete truncations}
+\author{Blake Stone\\ \small Independent research, with OpenAI AI-assisted proof development}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Meng, Bian and Lin (arXiv:2612.41696v1, Section 8) ask whether the family of degree-weighted spectra of a graph's complete truncation determines the full neighbour-degree profile distribution for degree-four vertices. We prove that it determines these distributions at every degree, by a near-resonant specialization of their determinant identity. Consequently all degree-labelled star counts are determined. We also study their question about cyclic degree patterns with precisely one repeated label: every numerical assignment is recoverable when the repeated occurrences are at cyclic distance at most two. At every greater distance there exist numerical assignments and connected universally degree-weighted cospectral truncations with differing counts. This is a positional-shape classification, not a classification of all numerical patterns with separated repeats.
+\end{abstract}
+\section{Setting and determinant identity}
+Let $G$ be a finite simple graph without isolated vertices. Its complete truncation $T(G)$ replaces each vertex $v$ by a clique on its incident edges, and joins the two incidence ports of each original edge by an external matching edge. The degree of an incidence is the original degree of its vertex. For a symmetric positive weight function $f$ on pairs of degrees, let $A_f(T(G))$ denote the adjacency matrix with weights $f$ of the endpoint degrees. The data consist of its spectrum for each common choice of $f$, with the weight variables identified. We use the conventions of Meng, Bian and Lin~\cite{mbl}. In particular copies of a graph need not be induced, and cyclic patterns are considered modulo rotation and reversal.
+
+Let $n_a$ count vertices of degree $a$, and $e_{ab}=e_{ba}$ count edges with (unordered) endpoint degrees $a,b$. These are known from the spectral data by \cite[Proposition 3.1]{mbl}. The family also determines the characteristic and moment polynomials in the symbolic degree-pair weights, by polynomial equality on a positive orthant \cite[Lemma 2.1]{mbl}. We can therefore specialize some weights to zero.
+
+Write $A$ for the ordinary adjacency of $G$, $E_a$ for the diagonal projection onto its degree-$a$ vertices, and $L_b$ for the diagonal matrix whose $v$-entry is the number of neighbours of degree $b$. We recall the determinant identity \cite[Eq.~(25) and following display]{mbl}, with
+\[
+s_a=f(a,a),\qquad h_{ab}=(t+s_a)(t+s_b)-f(a,b)^2.
+\]
+Then
+\begin{equation}\label{det}
+\det(tI-A_f(T(G)))=\left(\prod_{a\le b}h_{ab}^{e_{ab}}\right)\det(I-K),
+\end{equation}
+where
+\begin{align}
+K={}&\sum_{a,b}\frac{s_a(t+s_b)}{h_{ab}}E_aL_b
+ +\sum_{a,b}\frac{\sqrt{s_as_b}\,f(a,b)}{h_{ab}}E_aAE_b.
+\label{K}
+\end{align}
+For completeness, the identity also holds with nonnegative $s_a$ whenever the displayed denominators are nonzero. Subtract $UU^\mathsf{T}$ from the weighted truncation adjacency, where the column of $U$ for vertex $v$ is $\sqrt{s_{d(v)}}$ times its clique indicator. The remaining matrix $R$ splits into one two-by-two block per original edge, of diagonal entries $-s_a,-s_b$ and off-diagonal entries $f(a,b)$. Inverting these blocks in $tI-R$ gives $K=U^\mathsf{T}(tI-R)^{-1}U$, and the matrix determinant lemma yields \eqref{det}. No division by $s_a$ is needed.
+
+\section{Recovery of every neighbour-degree profile}
+\begin{theorem}\label{prof}
+For every occurring degree $a$, the weighted spectra of $T(G)$ determine the multiset
+\[
+\left\{(n_b(v))_{b\in\mathcal D(G)}:d(v)=a\right\},
+\qquad n_b(v)=|\{w\sim v:d(w)=b\}|.
+\]
+In particular they determine every degree-labelled star count, with no bound on the degree or the number of leaves.
+\end{theorem}
+\begin{proof}
+Fix $a$, and independently choose positive reals $z_b$ for all occurring degrees $b\ne a$. Set $t=1$, $s_a=\varepsilon>0$, and $s_b=0$ for all $b\ne a$. For each $b\ne a$ choose
+\[
+f(a,b)=\sqrt{1+\varepsilon-\varepsilon/z_b},
+\]
+which is real and positive for sufficiently small $\varepsilon>0$. All other off-diagonal weights are zero. The denominators are
+\[
+h_{ab}=\varepsilon/z_b\quad(b\ne a),\qquad
+h_{aa}=1+2\varepsilon,\qquad h_{bc}=1\quad(b,c\ne a).
+\]
+In \eqref{K}, all rows and columns outside degree $a$ vanish. The restriction to degree $a$ is
+\begin{align*}
+K_a={}&
+\diag\left(\sum_{b\ne a}z_bn_b(v)
+       +\frac{\varepsilon(1+\varepsilon)}{1+2\varepsilon}n_a(v)\right)_{d(v)=a}\\
+&+\frac{\varepsilon^2}{1+2\varepsilon}A(G[V_a]),
+\end{align*}
+where $V_a$ is the degree-$a$ vertex set. Divide the known characteristic determinant at the specified weights by the known product in \eqref{det}. Every denominator is nonzero for every sufficiently small \emph{positive} $\varepsilon$. The resulting determinant tends as $\varepsilon\downarrow0$ to
+\begin{equation}\label{factor}
+P_a(z)=\prod_{v\in V_a}\left(1-\sum_{b\ne a}z_b n_b(v)\right).
+\end{equation}
+Thus $P_a$ is determined on the positive orthant and hence as a polynomial.
+
+Each nonconstant factor in \eqref{factor} is linear, irreducible, and normalized to have constant coefficient one. Unique factorization over the reals recovers these linear factors with multiplicity, so recovers every nonzero vector $(n_b(v))_{b\ne a}$. The number of zero vectors is $n_a-\deg P_a$ (total degree), and for each vector the omitted coordinate is $n_a(v)=a-\sum_{b\ne a}n_b(v)$. If there is only one occurring degree, the same conclusion is immediate from the degree count. The labelled star counts follow by selecting neighbours of each specified degree from the recovered profiles.
+\end{proof}
+
+This answers and extends the degree-four profile question of \cite[Section 8, third paragraph of questions]{mbl}. It establishes determination as an invariant, not a complexity guarantee for reconstructing the profiles from a prescribed finite sample of numerical weights.
+
+\section{Cycle patterns with one repeated label}
+Let $W_{2k}$ be the $2k$-th moment polynomial of the truncation, in the variables $x_{ab}=x_{ba}$. For a cyclic degree pattern $\pi=(a_1,\ldots,a_k)$ with indices modulo $k$, put
+\[
+M_\pi=\prod_{i=1}^k x_{a_i a_i}x_{a_i a_{i+1}}.
+\]
+An alternating lift of a simple $k$-cycle with pattern $\pi$ contributes $4k$ rooted walks of monomial $M_\pi$ \cite[Lemma 2.2]{mbl}. Write $c_k(G;\pi)$ for the number of cycles of this pattern.
+
+\begin{theorem}\label{cycles}
+Suppose exactly one degree label occurs twice, and all other labels occur once. If the two occurrences have cyclic distance one or two, then the count $c_k(G;\pi)$ is determined by the weighted spectra of $T(G)$ for every numerical assignment of labels.
+
+Conversely, for every cycle length and every positional shape in which both arcs between the repeated positions have length at least three, there exists a numerical assignment of degree labels and connected simple graphs $G,H$ whose truncations have the same weighted spectra for every common weight function, but $c_k(G;\pi)\ne c_k(H;\pi)$.
+\end{theorem}
+\begin{proof}[Proof of the positive statement]
+For $k\le5$ this is already included in \cite[Theorems 1 and 3]{mbl}. Let $k\ge6$. An off-diagonal-degree factor $x_{bc}$, $b\ne c$, necessarily comes from an external matching edge. Between two different external edges a closed walk needs an internal step to change ports. A one-step internal passage cannot return to the same port.
+
+\medskip\noindent
+\emph{Adjacent repeat.} Write $\pi=(a,a,b_1,\ldots,b_{k-2})$, with the $b_i$ distinct from one another and from $a$. Its monomial has $k-1$ off-diagonal factors, each occurring once, along the chain
+\[
+a,b_1,\ldots,b_{k-2},a.
+\]
+Each $b_i$ has two forced external crossings of different degree pairs and only one diagonal-degree step. Between the two crossings there must be at least one internal step. Consequently the single diagonal step at $b_i$ joins the two incidence ports, with no same-degree external step possible. In the cyclic projection the off-diagonal crossings thus form the indicated chain, or its reverse. The $b_i$ correspond to distinct actual vertices and only its endpoints have degree $a$.
+
+The remaining passage of the walk uses $x_{aa}$ three times. If it uses $j\ge1$ external $aa$-edges (counting traversals), entering and leaving the external sequence requires at least two internal steps at $a$, so $j+2\le3$. If $j=1$, the chain is closed by a single edge between its distinct endpoints, with exactly one internal passage at each. This is the desired alternating $k$-cycle lift. If $j=0$, the endpoints are the same vertex, giving a shorter all-distinct-label cycle with a three-step internal passage at its vertex of degree $a$. The number of length-three walks between two distinct ports in $K_a$ is
+\[
+L_a(3)=a^2-3a+3
+\]
+by \cite[Eq.~(5)]{mbl}. For a fixed shorter cycle there are $2(k-1)$ choices of direction and first external step, with root multiplier $2k/(k-1)$ \cite[Eq.~(6)]{mbl}. Its contribution is $4kL_a(3)$. No other walk can contribute, since all steps at the distinct labels are already forced and the passage at $a$ has just been exhausted. Therefore
+\begin{equation}\label{adj}
+\frac{[M_\pi]W_{2k}}{4k}
+=c_k(G;\pi)+(a^2-3a+3)c_{k-1}(G;(a,b_1,\ldots,b_{k-2})).
+\end{equation}
+The second count is known by the all-distinct theorem \cite[Theorem 4]{mbl}.
+
+\medskip\noindent
+\emph{Distance two.} Write $\pi=(a,b,a,b_1,\ldots,b_{k-3})$. Its $k$ off-diagonal factors force $k$ external crossings, including two $ab$ crossings; all other pairs occur once. Exactly $k$ diagonal-degree steps remain, with two at $a$ and one at every other label. Along the distinct $b_i$ the single internal passages are forced as above. At $b$, the two $ab$ crossings follow each other in the cyclic sequence of external steps involving $b$, since no other off-diagonal crossing involves $b$. If there were a same-degree $bb$ external crossing, changing to its port from the distinct $ab$ port would require an additional internal step at $b$, which is unavailable. Thus the two $ab$ crossings must be joined by exactly one internal step at a single actual $b$ vertex. They cannot use the same edge, since that internal step cannot return to the same port. By simplicity of $G$ their degree-$a$ endpoints are distinct.
+
+At each transition from the $ab$ segment to the remaining chain, the two external incidences differ, because their other endpoint labels differ. They therefore consume both remaining $aa$ internal steps; no $aa$ external step remains. The resulting walk is exactly an alternating lift of a simple $k$-cycle. Its vertices are distinct, from the distinct labels and the two distinct $a$ endpoints just shown. Hence
+\[
+c_k(G;\pi)=\frac{[M_\pi]W_{2k}}{4k}.
+\]
+This completes the recovery proof.
+\end{proof}
+
+\begin{proof}[Proof of the counterexamples]
+Make two disjoint paths with ordered vertex lists
+\[
+P=(y_1,\ldots,y_2),\qquad Q=(y_3,\ldots,y_4),
+\]
+each with at least two vertices, so that the lists are exactly the interiors of the two prescribed arcs. Give each of these $k-2$ interior vertices a different prescribed degree, choosing integers at least six. Introduce an independent set $X=\{x_1,x_2,x_3,x_4\}$. Join endpoint $y_i$ to the two $X$ vertices indexed by
+\[
+S_1=S_4=\{1,2\},\qquad S_2=\{1,3\},\qquad S_3=\{1,4\}.
+\]
+For each endpoint $y_i$ introduce a partner $y_i'$ of the same prescribed degree, joined to the two complementary vertices indexed by $S_i^{\mathrm c}$. The partners have no path edges. Attach enough private degree-one leaves to the path vertices and their partners to realize their prescribed degrees. Every $x_j$ has degree four, because each endpoint-partner pair contributes one neighbour. All other degrees are either one or at least six. Call the resulting graph $G$. Complement every endpoint or partner's two-neighbour set in $X$, leaving all other edges unchanged, to obtain $H$. Both are connected: the sets $S_i,S_i^{\mathrm c}$ include all six pairs of $X$, hence link every pair through attached vertices. All remaining vertices attach to this connected part.
+
+Let $U$ act as $J_4/2-I_4$ on $X$ and as identity elsewhere. This orthogonal matrix complements the two-one incidence columns from $X$ to its outside neighbours, implementing the adjacency switch. It commutes with the unchanged degree matrix. For each numeric label $b$, the diagonal $L_b$ is unchanged outside $X$ (each switched vertex keeps two degree-four neighbours), and scalar with the same value on $X$: a pair $y_i,y_i'$ has one common, distinct prescribed label and contributes one neighbour of that label to every $x_j$. Thus $U$ simultaneously intertwines adjacency, degree, and all $L_b$ for the two graphs. By \cite[Lemma 6.3]{mbl}, or directly by \eqref{det}--\eqref{K}, their truncations are universally degree-weighted cospectral.
+
+Take the desired cyclic pattern
+\[
+(4,\text{degree labels of }P,4,\text{degree labels of }Q).
+\]
+Within each displayed path segment its interior vertices are forced by the degree labels. At an endpoint, its same-degree partner cannot replace it, since that partner has no neighbour of the next required interior label (only degree-one or degree-four neighbours). This also covers an arc with just two interior vertices. All choices therefore amount to choosing distinct vertices $x,z\in X$ at the two degree-four positions, subject to $x\in S_1\cap S_4$, $z\in S_2\cap S_3$. Their number is
+\[
+|S_1\cap S_4|\,|S_2\cap S_3|
+-|S_1\cap S_2\cap S_3\cap S_4|.
+\]
+This is $2\cdot1-1=1$ in $G$ and $2\cdot1-0=2$ in $H$. Indeed complementing two-subsets of a four-set preserves pairwise intersection sizes, while the original four subsets have union all four elements. The path $P$ in its specified order fixes the orientation and root of the pattern, so these are distinct unoriented edge-set cycles, counted without multiplicity. The construction works for every two arc lengths at least three.
+\end{proof}
+
+\section{What is and is not decided}
+Theorem~\ref{prof} answers the source's full neighbour-profile question in all degrees. Theorem~\ref{cycles} gives the exact threshold for positional shapes that admit recovery for \emph{every} numerical degree assignment. It does not show nonrecoverability for every separated numerical assignment; the counterexamples use repeated degree four and other labels at least six. The full five-vertex subgraph classification and the characterization of all universally cospectral pairs posed in the source remain outside the results here. We use the source's determinant and switching criteria explicitly; neither method in its general form is claimed as new.
+
+\begin{thebibliography}{9}
+\bibitem{mbl}
+Y.~Meng, H.~Bian and Y.~Lin,
+\emph{Spectral Determination of Cycles and Small Subgraphs in Complete Truncations},
+arXiv:2612.41696v1 (2026).
+\href{https://arxiv.org/html/2612.41696v1}{Primary text}, particularly Theorem 4, Proposition 3.1, Lemma 6.3 and Section 8.
+\end{thebibliography}
+\end{document}
