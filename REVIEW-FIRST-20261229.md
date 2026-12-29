@@ -6,6 +6,10 @@
 
 **Priority correction (29 December):** [Allagan deficit-two asymptotics](Combinatorics/Allagan-Deficit-Two-Choice-Thresholds-0337-0344/README.md) are an independent certificate-based rediscovery of Yoon-Jong Lee's December 4–5 result; the eventual and exact finite threshold theorems remain distinct from that earlier work. The unrestricted sharp-adjunction conjecture was already refuted by [ElonSG/trureturing, PR #38249](https://github.com/the-omega-institute/trureturing/pull/38249) on December 2. Corrected PDFs, LaTeX and attribution are in the packet. No new claim on either earlier result.
 
+### 16:16 CST — formal arithmetic for the matroid construction
+
+**[MacLane exact finite Lean core](Combinatorics/DewarLiwskiLundqvistMohammadi-OxleyWang-Conj55-FreijHollantiJurriusKuznetsova-Conj45-RigidMacLaneDualCounterexample-20261229/lean/README.md).** Twelve declarations verify all four configurations, their pair and triple tests, the distinguished concurrence determinants and quadratic-ring evaluation. Root clean compile and fresh importer; geometry and component proofs remain prose.
+
 ### 16:15 CST — unbounded generic types even for connected matroids
 
 **[Exponentially many generic derived and liftability matroids](Combinatorics/DewarLiwskiLundqvistMohammadi-OxleyWang-Conj55-FreijHollantiJurriusKuznetsova-Conj45-RigidMacLaneDualCounterexample-20261229/ConnectedExponentialTypes/README.md).** For every k≥1, examples of connected complex-representable matroids of rank 25k on 28k+1 elements with at least 2^k distinct labelled generic Oxley–Wang types; rank 25k+1 on 28k+2 elements for generic liftability types. Direct sums in normalized representation charts and free extensions preserve componentwise circuit dependencies; connectedness and truncation checked. Two independent hard audits, classical constructions credited; no optimal count, unlabelled-type claim or first disconnectedness claim.

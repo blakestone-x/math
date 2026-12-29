@@ -19,3 +19,6 @@ The finite certificate verifies labelled matroid equality and line membership; t
 
 
 **Family extension:** [Exponentially many generic types in connected matroids](ConnectedExponentialTypes/README.md) extends the counterexample mechanism to arbitrary k and both derived-matroid notions.
+
+
+**Formal verification:** [Lean exact finite certificate](lean/README.md) checks the entire labelled configuration arithmetic in all four cases; full geometric rigidity and component arguments remain prose.

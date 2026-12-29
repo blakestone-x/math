@@ -1,0 +1,13 @@
+import Full
+#print axioms MacLaneCertificateFormal.lengths
+#print axioms MacLaneCertificateFormal.all_pairs
+#print axioms MacLaneCertificateFormal.all_triples
+#print axioms MacLaneCertificateFormal.line_members
+#print axioms MacLaneCertificateFormal.hidden_concurrence
+#print axioms MacLaneCertificateFormal.frame_determinants
+#print axioms MacLaneCertificateFormal.pairwise_nonzero
+#print axioms MacLaneCertificateFormal.collinearity_equal
+#print axioms MacLaneCertificateFormal.ev_add
+#print axioms MacLaneCertificateFormal.ev_mul
+#print axioms MacLaneCertificateFormal.ev_sub
+#print axioms MacLaneCertificateFormal.ev_det
