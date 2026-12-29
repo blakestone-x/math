@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A schedule-uniform secretary bound for growing numbers of unequal pools via an exact Poisson clock}
+\author{Independent mathematical research manuscript}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We consider the type-specific secretary problem with $d$ disjoint pools of arbitrary positive sizes. A deterministic type schedule with empirical discrepancy $D$ permits an oracle upper bound $c_d+64(D+N^{-1})$, even if the entire schedule is revealed, and an online geometric-mean threshold attains at least $c_d-64(D+N^{-1})$. Here $N$ is total size and $c_d=d^{-1/(d-1)}$ for $d>1$, $c_1=e^{-1}$. Exact embedding of independent record flags into Poisson arrival intervals proves the comparison without a point-process limit. Averaging gives dimension-uniform error $O(\sqrt{\log(2d)/\min_i N_i})$. The fixed-number-of-pools asymptotic is prior; this paper concerns the deterministic schedule, explicit policy and uniform growing-$d$ comparison.
+\end{abstract}
+\section{Setup and results}
+Ramsey, Kuchta, Morayne and Su\l kowska \cite{R} ask in Section 7 about extensions of their two-pool secretary problem to unequal sizes and more types. Garrod--Morris \cite{GM} already give the lower bound $c_d$ for width-$d$ posets having $d$ maxima, and its asymptotic sharpness for $d$ disjoint long equal chains (Corollary 3.5, Theorem 4.1). More recently, He \cite{He} treats unequal-size pools for fixed $d$, including the full value surface with error $O_d(\sum_i N_i^{-1})$, and treats top-two rewards for equal pools. His estimate is stronger in its order for fixed $d$. We establish a different discrepancy-controlled oracle comparison, which is uniform in $d$.
+\begin{theorem}
+Let $d\ge1$ pools have sizes $N_i\ge1$, $N=\sum_i N_i$, $n_*=\min_i N_i$. Candidates arrive in a uniformly random order, and only their types and within-type relative ranks are observed. One can select at most one candidate and succeeds exactly on selecting the best of its type.
+Write $k_i(j)$ for the number of type-$i$ arrivals through step $j$, and
+\[
+ D=\max_{i,j}|k_i(j)/N_i-j/N|,\qquad
+ C_j=\left(\prod_{i=1}^d k_i(j)/N_i\right)^{1/d}.
+\]
+Set $c_1=e^{-1}$ and $c_d=d^{-1/(d-1)}$ for $d\ge2$. Let $G$ accept the first within-type record with $C_j\ge c_d$, and otherwise fail. Let $V$ be optimal ordinary success probability and $V_{\rm or}$ the optimum when the entire future type schedule, but no future ranks, is disclosed.
+For every fixed schedule,
+\begin{align*}
+ V_{\rm or}(\text{schedule})&\le c_d+64(D+N^{-1}),\\
+ \Pr(G\text{ succeeds}\mid\text{schedule})&\ge c_d-64(D+N^{-1}).
+\end{align*}
+There is an absolute $K$ such that after averaging,
+\[
+ c_d-K\sqrt{\log(2d)/n_*}\le \Pr(G\text{ succeeds})
+ \le V\le V_{\rm or}\le c_d+K\sqrt{\log(2d)/n_*}.
+\]
+In particular the oracle advantage and policy regret are both $O(\sqrt{\log(2d)/n_*})$, uniformly in all pool ratios and $d$.
+\end{theorem}
+Garrod--Morris already imply $V\ge c_d$ for arbitrary chain sizes, a stronger ordinary lower bound. The new content claimed here is the uniform discrepancy estimate and online geometric-mean strategy with an oracle comparison, not the fixed-$d$ asymptotic or the fact that success tends to one when $d$ grows.
+\section{Records and an exact Poisson embedding}
+Within each type a uniformly random permutation has independent relative insertion ranks, uniform on $\{1,\dots,k\}$ at appearance $k$. Indeed deleting the last element successively gives a bijection to insertion-rank sequences. Different type permutations are independent of each other and the type schedule by the analogous decomposition of the global permutation. Thus record flags are independent Bernoulli variables of probability $1/k$. At a type-$i$ record indexed $k$, conditional on past relative ranks and the schedule, the probability of being best in the pool is
+\[
+ \prod_{r=k+1}^{N_i}(1-1/r)=k/N_i.
+\]
+Nonrecords cannot succeed. Consequently any stopping rule has expected success exactly its expected record payoff $k/N_i$, zero on failure. Additional relative ranks of nonrecords give only independent random information.
+\begin{lemma}
+Fix a schedule and cutoff $j_0$ with $k_i(j_0)>0$ for every $i$. Every suffix policy can be simulated by a nonanticipating Poisson stopping rule with reward $e^{u/d}$ at time $u\le0$, with absolute difference in expectations at most $b=2D+1/N$.
+\end{lemma}
+\begin{proof}
+For step $j>j_0$ whose type is advanced to within-type index $k\ge2$, put an interval of length $\ell_j=\log(k/(k-1))$. Concatenate these intervals chronologically with final time $s_N=0$. Telescoping within pools gives $s_j=d\log C_j$ for $j\ge j_0$. A rate-one Poisson process independently hits the intervals with probabilities $1-e^{-\ell_j}=1/k$. At a first hit disclose the record and emulate the finite policy, ignoring further hits in that interval on rejection. On an empty interval disclose the nonrecord at its end, simulating its independent uniform rank on $\{2,\ldots,k\}$. This is causal even when the entire schedule is known and has the required flag and rank law. It works conditional on earlier rank history as well.
+If accepted at $u\in(s_{j-1},s_j]$ then $C_{j-1}\le e^{u/d}\le C_j$. Every $C_j$ lies between the smallest and largest type fraction, so $|C_j-j/N|\le D$. Therefore both interval endpoints differ from the actual reward $k_i(j)/N_i$ by at most $2D+1/N$. The rewards agree on failure, and the asserted expected-error bound follows.
+\end{proof}
+\section{The continuous stopping problem}
+For $s\le0$, set $t=e^{s/d}$. Accepting the first Poisson arrival on $[s,0]$ gives payoff
+\[
+ g_d(t)=\int_s^0 e^{-(u-s)}e^{u/d}\,du
+ =\begin{cases}-t\log t,&d=1,\\
+ \dfrac{d}{d-1}(t-t^d),&d\ge2.
+ \end{cases}
+\]
+The maximum on $[0,1]$ is $c_d$, achieved at $t=c_d$, with value $c_d$. Define
+\[
+ W(s)=\begin{cases}c_d,&e^{s/d}\le c_d,\\
+ g_d(e^{s/d}),&e^{s/d}>c_d.
+ \end{cases}
+\]
+This is the optimal expected reward, not merely a lower bound. Indeed $W(0)=0$, and differentiating yields $W'=W-\max(W,e^{s/d})$: in the first branch $W\ge e^{s/d}$ and $W'=0$, in the second $W\le e^{s/d}$ and the displayed derivative holds, with matching derivatives at the join. Integration against $e^{-s}$ gives the first-event recursion
+\[
+ W(s)=\int_s^0 e^{-(u-s)}\max\{W(u),e^{u/d}\}\,du.
+\]
+By induction this dominates the maximum reward with at most $M$ events available, from zero events upward, using the memorylessness of the Poisson process. Any rule truncated to its first $M$ events loses at most the probability of more than $M$ events, tending to zero since the interval is finite and rewards are bounded by one. Thus $W$ dominates all rules, including randomized ones. Waiting to the threshold and taking the first point thereafter attains it. In particular the optimal value at every finite start is at most $c_d$.
+\section{Deterministic schedule bounds}
+If $D>1/32$ or $N<64$, the claims with constant 64 are immediate from probabilities lying in $[0,1]$. Otherwise cut after $j_0=\lfloor N/8\rfloor$ steps. Each pool has appeared, since
+\[
+ k_i(j_0)/N_i\ge 1/8-1/64-1/32>0.
+\]
+Earlier accepted records have success payoff at most $1/8+1/32<c_d$ (indeed $c_d\ge e^{-1}$, and $c_d\ge1/2$ for $d\ge2$). Conditional on the past and any randomization, if still active at cutoff, the suffix lemma and continuous upper bound give success at most $c_d+b$. The total expected value is bounded by the maximum of these early and late bounds. This gives the oracle upper bound.
+For the lower bound let $j_*$ be the first index with $C_{j_*}\ge c_d$. This exists since $C_N=1$. Monotonicity and $|C_j-j/N|\le D$ imply
+\[
+ c_d-b\le t_0:=C_{j_*-1}<c_d,\qquad b=2D+1/N\le5/64.
+\]
+Thus $t_0>0$ and all types have appeared by $j_*-1$. The geometric threshold rule thereafter accepts the first record, precisely the first Poisson point from $s=d\log t_0$. Its expected actual payoff is at least $g_d(t_0)-b$. For $d\ge2$, $g_d'(t)=\frac{d}{d-1}(1-dt^{d-1})\in[0,2]$ on $[t_0,c_d]$. For $d=1$, $t_0>1/4$ and $g'_1(t)=-\log t-1\in[0,1]$ there. Hence $g_d(t_0)\ge c_d-2b$, so success is at least $c_d-3b$. This proves both deterministic estimates with room in the constants. The policy uses observed counts only, not the schedule oracle.
+\section{Concentration and scope}
+Assign independent uniform $[0,1]$ arrival times, sorting all candidates. For pool $i$ let $F_i$ be its empirical CDF; the global empirical CDF is $\sum_i (N_i/N)F_i$. Almost surely all times are distinct. At the time of the $j$th arrival the empirical CDFs give the fractions $k_i(j)/N_i$ and $j/N$. Consequently
+\[
+ D\le2\max_i\sup_t|F_i(t)-t|.
+\]
+The Dvoretzky--Kiefer--Wolfowitz--Massart inequality \cite{DKW,M} and a union bound give
+\[
+ \Pr(D>2u)\le\min\{1,2d e^{-2n_*u^2}\}.
+\]
+Set $u_0=\sqrt{\log(2d)/(2n_*)}$. Integrating the tail and using
+$\int_{u_0}^{\infty} e^{-2n_*u^2}du\le e^{-2n_*u_0^2}/(4n_*u_0)$
+gives $\mathbb E D\le2u_0+(2n_*u_0)^{-1}$, hence the desired bound after averaging; $1/N$ is absorbed by the same order. The usual optimum is sandwiched between the online policy and the oracle optimum.
+\par
+The theorem remains valid when $d$ grows and pool ratios are unbounded. If $\log(2d)=o(n_*)$, the error tends to zero. For very fast growth of $d$ the upper estimate can be weaker than the trivial upper bound one; the deterministic oracle and policy bounds nevertheless hold. We do not assert a new fixed-$d$ asymptotic, a stronger fixed-$d$ rate than He, the first growing-$d$ success-to-one result, an exact finite optimum, unknown-size policy, or top-two extension.
+\begin{thebibliography}{9}
+\bibitem{R} D. M. Ramsey, M. Kuchta, M. Morayne, M. Su\l kowska, \emph{On a Secretary Problem with Two Equal-Sized Pools of Candidates}, arXiv:2611.24724v1, 2026, Section 7.
+\bibitem{GM} B. Garrod, R. Morris, \emph{The secretary problem on an unknown poset}, Random Structures \& Algorithms (2013), arXiv:1107.1379, Corollary 3.5 and Theorem 4.1.
+\bibitem{He} Z. He, \emph{Type-specific secretary choices with unequal pools and top-two rewards}, World Research State WRS-P012385-v1, 24 December 2026.
+\bibitem{DKW} A. Dvoretzky, J. Kiefer, J. Wolfowitz, \emph{Asymptotic minimax character of the sample distribution function and of the classical multinomial estimator}, Ann. Math. Statist. 27 (1956), 642--669.
+\bibitem{M} P. Massart, \emph{The tight constant in the Dvoretzky--Kiefer--Wolfowitz inequality}, Ann. Probab. 18 (1990), 1269--1283.
+\end{thebibliography}
+\end{document}

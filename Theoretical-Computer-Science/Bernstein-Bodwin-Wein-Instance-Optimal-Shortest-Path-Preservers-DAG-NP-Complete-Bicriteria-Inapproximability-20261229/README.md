@@ -9,3 +9,6 @@ For every fixed rational one-sided stretch at least one, the aspect-ratio thresh
 - `verify.py`, `verify.out`: supplemental exact all-pair checks on both constructions.
 
 The result is about preserving every shortest path of the reweighting, not preserving all original ties or approximate paths in the reweighting. It does not contradict the source's universal O(n) upper bound for DAG aspect ratio. The manuscript explains these distinctions and cites the source and adjacent work.
+
+
+**Actual Lean reduced scalar gap and cycle:** [11 theorem declarations, pinned replay](lean/README.md). Exact infima and nonattainment, Boolean extraction and finite cyclic implications are proved. The graph realization, all-pair preservation and complexity proof remain prose.
