@@ -1,0 +1,26 @@
+import Full
+#print axioms SelectorPeriod.wordValue_cons
+#print axioms SelectorPeriod.binary_word
+#print axioms SelectorPeriod.row_count
+#print axioms SelectorPeriod.col_count
+#print axioms SelectorPeriod.coefficient_set
+#print axioms SelectorPeriod.rec_eval
+#print axioms SelectorPeriod.out_eval
+#print axioms SelectorPeriod.sel_eval
+#print axioms SelectorPeriod.rec_solution
+#print axioms SelectorPeriod.disabled
+#print axioms SelectorPeriod.selected_value
+#print axioms SelectorPeriod.feasible_implies_product
+#print axioms SelectorPeriod.witness_X
+#print axioms SelectorPeriod.witness_feasible
+#print axioms SelectorPeriod.witness_bound
+#print axioms SelectorPeriod.endpoint_feasible
+#print axioms SelectorPeriod.middle_iff_dvd
+#print axioms SelectorPeriod.line_closure
+#print axioms SelectorPeriod.rhs_scaled
+#print axioms SelectorPeriod.origin_feasible
+#print axioms SelectorPeriod.origin_box
+#print axioms SelectorPeriod.arbitrary_d_divides_period
+#print axioms SelectorPeriod.lcm_divides_period
+#print axioms SelectorPeriod.unbounded_period_lower
+#print axioms SelectorPeriod.bounded_period_lower

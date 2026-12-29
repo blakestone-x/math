@@ -1,0 +1,5 @@
+# Lean: actual signed Hankel-minor algebra
+
+This is a literal formalization over arbitrary finite node sets and fields of the paper's signed moment/Hankel algebra, including Lagrange barycentric cancellation, minority rank factorization, exact full determinant sign via Vandermonde product cancellation, and general rectangular Cauchy–Binet via injective column choices and permutation fibers. The actual subset denominator cancellation yields the exact Hankel minor formula, complementary identity, and the entire forced-vanishing window. The generic nonvanishing via coalescence, integer-grid avoidance, and source inverse spectral realization remain prose.
+
+24 declarations checked by formalization worker and independently replayed with fresh objects and standalone importer (48 standard-only axiom reports, no admissions or warnings). Lean 4.30.0-rc1 commit 714601baf118066cbf3f282361339c6d06665b2a; Mathlib pin a090f46da78e9af11fee348cd7ee47bf8dd219d2. Supply pinned PST_DEPS and LEAN_BIN and run bash build.sh. Full.lean SHA-256 4df2cdff88791332698f40a863cda2430f88c464d8a11451499428938d0ab766. See root.log.

@@ -1,0 +1,5 @@
+# Internal mathematical verification — 29 December 2026
+
+Two independent internal reviewers reconstructed almost-sure mixed-base grid coding, exact Fourier zero structure and first differing prefix, local full basis from finite deficiency, positive defect branch stabilization, rank-one intersection via conditional projections, uniform mask consequence from a finite collection of full-lattice digits, actual integer-vector endpoint stabilization, and unique finite completion. Neither reported a logical defect. The source scope is bounded scalar integer bases, grid-zero masks, uniform digits and full-lattice difference conditions, not all self-affine measures. Internal AI-assisted review is not external peer review.
+
+Historical and recent antecedents include Deng–Dong–Li JFA 2019 tree structure, Deng JFA 2016 planar Sierpiński, Li–Wu JMAA 2025 maximal families, Wang–Tang arXiv:2612.16350, Liu–Zhou arXiv:2612.16316, An–Liu–Wei arXiv:2612.21539. No new general spectrality or tree-classification claim. Prior search found no exact finite-defect theorem in the stated class.

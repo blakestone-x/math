@@ -1,0 +1,5 @@
+# Lean: literal single-matrix selector period lower bound
+
+The actual finite integer matrix is formalized with row and column types, exact counts and coefficient set, binary word representation, recurrence and disabled selectors, explicit origin and scaled RHS witnesses, middle feasibility iff d divides M, real-set line closure, divisibility for every d and LCM lower bound. The fixed finite variable box is also formalized. Lean parameter n+1 corresponds to paper n. The source's 0/+∞ value-function convex extension implies the line-convex premise in prose; the number-theoretic asymptotic LCM bound and inequality duplication remain prose.
+
+25 declarations checked by formalization worker and independently replayed with clean module and standalone importer (50 standard-or-fewer axiom reports; no admissions or warnings). Lean 4.30.0-rc1 commit 714601baf118066cbf3f282361339c6d06665b2a; Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2. Supply pinned SELECTOR_DEPS and LEAN_BIN, run bash build.sh. Full.lean SHA-256 6a0c9e1e85f0b5dbead7a9a3433105fc0e4f966f3610fc098bdf6f35641d05fd.
