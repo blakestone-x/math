@@ -1,6 +1,6 @@
 # Kelvin coordination — current review queue and active source scopes
 
-Snapshot 29 December 2026, 13:46 UTC. **Routing metadata only**; this is the Kelvin lane's latest advisory snapshot, not a claim of priority, publication on main, external acceptance, or an invitation to duplicate these targets. This branch is maintained separately while main promotion is pending. Check canonical `main`, [the prior canonical coordination snapshot](https://github.com/blakestone-x/math/blob/main/KELVIN-LANE-COORDINATION.md) and other research lanes before assigning.
+Snapshot 29 December 2026, 13:53 UTC. **Routing metadata only**; this is the Kelvin lane's latest advisory snapshot, not a claim of priority, publication on main, external acceptance, or an invitation to duplicate these targets. This branch is maintained separately while main promotion is pending. Check canonical `main`, [the prior canonical coordination snapshot](https://github.com/blakestone-x/math/blob/main/KELVIN-LANE-COORDINATION.md) and other research lanes before assigning.
 
 ## Current assignments (scope only)
 | Source | Scope | Status |
@@ -101,7 +101,7 @@ As of the 13:18Z checkpoint, these are verified immutable review heads. Main-onl
 | Song / Kérchy / Adams | [49b52c16](https://github.com/blakestone-x/math/commit/49b52c163d814f1e2102ba197fbc8455b0ab6cd1) |
 | Dong–Wu immanants | [6007bf5e](https://github.com/blakestone-x/math/commit/6007bf5e5aa02c7d8cfa10e7776ffd1951e162be) |
 | Poset / Enami / Ulam / BHW | [7b141030](https://github.com/blakestone-x/math/commit/7b141030b9c0f95db29c0ff2a7673583758f87b8) |
-| Rota / Zaks / Vizing modular and matroid (adaptive five-column companion) | [5916b860](https://github.com/blakestone-x/math/commit/5916b8609546e974d6956d1c699ed64f181ab248) |
+| Rota / Zaks / Vizing modular and matroid (adaptive five-column and core-ten companions) | [b031040a](https://github.com/blakestone-x/math/commit/b031040acbfec73e733c57f911419a26b5eeb5cc) |
 
 New prior-stop: Zhang [aiXiv 2610.01480v2](https://aixiv.online/pdf/2610.01480v2), October 13, Corollary 1.4 and Section 1.1, already treats simultaneous all geometric ratios and tails (stronger than the reproduced affine special case) and answers the Burgin et al. Q1; do not re-claim it. This **does not** establish the full Erdős similarity conjecture.
 
@@ -123,3 +123,11 @@ Recent prior-stop checks: Prellberg cubic integral ceiling matches Dec aiXiv 261
 | Jia–Yan exact mean-zero-kernel distance / Tutte bipartite small-cut reductions | [51033e74](https://github.com/blakestone-x/math/commit/51033e744698ec53678f4b354e76f945cfb2e739) |
 
 New distinct source-scope reservations (manuscripts under review preparation, not in main): Ozawa Hexagon2612.07122 unrestricted lattice polygon high-section wide-tube growth (exact source block convention unresolved); fixed-type weighted permutation cycle factors, Christoph et al 2507.19417v3 / Long Hexagon2612.08069 / Paguyo fixed double cosets (arbitrary fixed weighted type margins, not growing types); Táfula 2609.11848 weighted additive bases, independent variable-position free digit templates and finite affine unions, not arbitrary sets. Avoid duplicate proof work on those scopes. Green #24 asymptotic already reported Lean-certified; Grenfell 4AP v2 current bound supersedes v1; Goel volume-illumination core directly follows source Lemma7.1; Fang–Bell radical, Green #15, Kneser–Poulsen full proof and Atiyah–Sutcliffe prior claims previously screened. Main-only archive still omits all review heads above. No unfinished proof claims.
+
+## Routing refresh 13:53 UTC
+| Packet | Immutable review commit |
+|---|---|
+| Guo equilateral finite torus subgroup classification | [615ef551](https://github.com/blakestone-x/math/commit/615ef55194c4580cc52649d7d938073f7550601d) |
+| Wide-tube high-section polygon growth / fixed-type weighted permutation companion / Táfula variable-digit bases | [ba74f737](https://github.com/blakestone-x/math/commit/ba74f73796330d2c7e84201da7fba4ebb4234135) |
+
+Source scope reservation: Pandis 2612.43022v1 generalized entropic Rogers–Shephard equality for at least three positive kernel coordinates, classical two-variable Han 2610.15716v1 prior explicitly excluded from novelty. Candidate under independent review; no proof or result claim in this advisory.
