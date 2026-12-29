@@ -1,0 +1,160 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,microtype}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\title{Exact projected pressure and unconditional surface entropy for regular tree shifts}
+\author{Blake Stone\\Independent research}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We remove the extendability assumption in a recent identity between the surface entropy of a tree shift and the entropy of its one-dimensional level projection. The identity holds for every nonempty tree shift on the regular rooted $d$-ary tree, $d\ge2$. It extends to exact horizontal level pressure for arbitrary finite-range and continuous potentials. The proof combines established block alignment in one direction with compactness of right extensions in the other. Moreover, for a finite-state presentation and an effectively approximable horizontal potential, the projected pressure is uniformly computable by augmenting visible-label counters with finite boundary data and applying a previously established tropical periodic-point certificate. No bound on the running time is claimed.
+\end{abstract}
+\section{The level projection}
+Fix a finite nonempty alphabet $A$, $\Sigma=\{1,\ldots,d\}$, $d\ge2$, and a nonempty tree shift $T\subseteq A^{\Sigma^*}$, invariant under the downward shifts. Put $\Delta_n=\bigcup_{i=0}^n\Sigma^i$ and write $W_n\subset A^{d^n}$ for its possible level-$n$ words in lexicographic order. Thus
+\begin{equation}\label{split}
+ W_m\subseteq W_n^{d^{m-n}}\qquad(m\ge n),
+\end{equation}
+by cutting subtrees at level $m-n$.
+
+Following Ban--Lai--Su--Wu \cite{BLSW}, let $Y=\pi(T)$ consist of all right-infinite $A$-words every finite contiguous factor of which occurs somewhere in a word of some $W_n$. It is a nonempty closed one-sided shift: choose prefixes of increasingly long level words and take a diagonal limit; every finite factor of the limit occurs in a level word. Let $L_r(Y)$ be its language of length $r$.
+
+The source's Theorem 2.11 identifies surface entropy with $(d-1)h(Y)/d$ under the additional assumption that every level word lies in the language of $Y$. Its alignment argument for one direction does not require this. We prove that the other direction also holds without this hypothesis, and then establish its pressure version.
+
+\begin{theorem}\label{entropy}
+For any nonempty regular rooted tree shift as above,
+\[
+ h_S(T):=\lim_n\frac{\log |W_n|}{|\Delta_n|}
+       =\frac{d-1}{d}\,h(Y).
+\]
+No right-extendability assumption on every level word is needed.
+\end{theorem}
+\begin{proof}
+Fix $r\ge1$, and for $K\ge0$ let $E_{r,K}$ be the set of length-$r$ words occurring in some level word with at least $K$ letters following the occurrence. The finite sets decrease and so stabilize. Their intersection equals $L_r(Y)$: given arbitrarily long right continuations of a fixed word, compactness of the finite alphabet produces an infinite continuation every finite prefix of which occurs in a level word. This infinite word belongs to $Y$. Conversely every word in $L_r(Y)$ has right continuations of arbitrary length in the defining language of $Y$. Thus for some finite $K_r$,
+\begin{equation}\label{stabilize}
+ E_{r,K_r}=L_r(Y).
+\end{equation}
+No effective estimate of $K_r$ is required.
+
+Write $N=d^n$. Chop a level word from its left end into consecutive full $r$-blocks and a remainder. All full blocks except at most $\lceil K_r/r\rceil+1$ at the right end have $K_r$ or more following letters and hence lie in $L_r(Y)$. Thus
+\[
+ |W_n|\le |L_r(Y)|^{\lfloor N/r\rfloor}|A|^{K_r+2r}.
+\]
+Taking the upper limit after division of logarithms by $N$, and then letting $r\to\infty$, gives at most $h(Y)$.
+
+For the reverse inequality, use the source's aligned-block argument. Fix $n$ and $B=d^n$. Each word of length $k\ge B$ in $L_k(Y)$ appears in some level $m\ge n$, and by \eqref{split} it intersects at most $\lceil k/B\rceil+2$ aligned level-$n$ words with at most $B$ possible starting offsets. Therefore
+\[
+ |L_k(Y)|\le B |W_n|^{\lceil k/B\rceil+2}.
+\]
+Let $k\to\infty$. It follows that $h(Y)\le d^{-n}\log |W_n|$ for all $n$. The two directions prove the limit with denominator $d^n$; use $d^n/|\Delta_n|\to(d-1)/d$.
+\end{proof}
+
+\section{Exact horizontal pressure}
+For a finite-range potential $f:A^\ell\to\R$ of range $\ell\ge1$, define
+\[
+ B_f(w)=\sum_{i=1}^{|w|-\ell+1}f(w_i\cdots w_{i+\ell-1}),\quad
+ Z_n=\sum_{w\in W_n}e^{B_f(w)},\quad
+ Z_Y(k)=\sum_{u\in L_k(Y)}e^{B_f(u)},
+\]
+with empty sum in the energy for $|w|<\ell$. The pressure
+$P_Y(f)=\lim_k k^{-1}\log Z_Y(k)$ is the usual one-sided topological pressure for the locally constant potential: omitting final $\ell-1$ windows changes the energy by at most a fixed constant. For arbitrary finite words $u,v$,
+\begin{equation}\label{seam}
+ |B_f(uv)-B_f(u)-B_f(v)|\le D:=(\ell-1)\|f\|_\infty.
+\end{equation}
+The usual pressure limit exists, for $Z_Y(k+l)\le e^D Z_Y(k)Z_Y(l)$ and Fekete's lemma after adding $D$ to the logarithms. It is finite.
+
+\begin{theorem}\label{pressure}
+For every such $f$,
+\[
+ \lim_n\frac{\log Z_n}{|\Delta_n|}
+    =\frac{d-1}{d}P_Y(f).
+\]
+The identity extends to every continuous potential on the full one-sided alphabet space, using any deterministic right padding to evaluate finite level words by Birkhoff sums. It also holds for any continuous potential on $Y$ using any continuous extension to that full space.
+\end{theorem}
+\begin{proof}
+Fix $n$ such that $B=d^n\ge\ell$. A word of length $k\ge B$ in $L_k(Y)$ has an occurrence spanned by $q$ consecutive aligned level-$n$ blocks, where
+\[
+ \lfloor k/B\rfloor\le q\le\lceil k/B\rceil+2.
+\]
+There are fewer than $2B$ excess letters in the cover. If $v$ is the concatenated cover of $u$, then $B_f(u)\le B_f(v)+2B\|f\|_\infty$, because at most $2B$ energy windows in $v$ fail to be internal to its substring $u$. By \eqref{seam}, the energy of $v$ is at most the sum of the block energies plus $(q-1)D$. A tuple of covering blocks and a starting offset determines $u$. Selecting one such code for each $u$ and overcounting all codes gives
+\[
+ Z_Y(k)\le
+ B\,e^{2B\|f\|_\infty}
+ \sum_{q=\lfloor k/B\rfloor}^{\lceil k/B\rceil+2}
+     e^{(q-1)D} Z_n^{q}.
+\]
+Taking $k\to\infty$ with $n$ fixed yields
+\begin{equation}\label{low}
+ P_Y(f)\le \frac{\log Z_n+D}{B}.
+\end{equation}
+The sign of $\log Z_n$ is immaterial since $q/k\to1/B$ uniformly over this bounded number of terms.
+
+Conversely fix $r\ge\ell$ and $K_r$ from \eqref{stabilize}. A level word of length $N=d^n\ge K_r+r$ consists of $q=\lfloor (N-K_r)/r\rfloor$ full $r$-blocks with at least $K_r$ following letters, and a remaining tail of length $l=N-qr\in[K_r,K_r+r)$. The retained blocks belong to $L_r(Y)$. There are at most $|A|^l$ tails, with tail energy at most $l\|f\|_\infty$. Equation \eqref{seam} and independent overcounting therefore give
+\[
+ Z_n\le Z_Y(r)^q |A|^l \exp(l\|f\|_\infty+qD).
+\]
+The upper limit of $N^{-1}\log Z_n$ is at most $(\log Z_Y(r)+D)/r$; let $r\to\infty$. With \eqref{low} this proves the exact pressure identity.
+
+For continuous $f:A^{\N}\to\R$ choose any deterministic infinite extension $\bar w$ of each finite $w$; define its padded energy as $\sum_{i=0}^{|w|-1}f(\sigma^i\bar w)$. Approximate $f$ uniformly by locally constant potentials $f_j:A^{\ell_j}\to\R$ with errors $\theta_j\to0$. The padded energy differs from $B_{f_j}(w)$ by at most
+\[
+ |w|\theta_j+(\ell_j-1)\|f_j\|_\infty.
+\]
+The normalized log partition sums accordingly differ by at most $\theta_j+o_n(1)$, with $j$ fixed. One-sided topological pressure is 1-Lipschitz in the supremum norm by comparison of cylinder weights, and agrees with the finite-range pressure for $f_j$. Letting $j\to\infty$ gives the result, independently of padding. A continuous potential on the closed subspace $Y$ has a continuous extension to the full compact metric alphabet space. Since the formula depends only on its restriction to $Y$, every extension gives the same value.
+\end{proof}
+
+\section{Effective projected pressure}
+Our preceding paper \cite{base} shows uniform computability of tree, surface and maximal-fiber entropy for every nonempty finite-state regular tree shift, counting original emitted labels. As an immediate corollary of Theorem \ref{entropy}, projected entropy is computable for all such presentations. We prove the following stronger statement.
+
+\begin{theorem}\label{comp}
+Given a nonempty finite-state tree shift presentation as in \cite{base} and a computable local potential $f:A^\ell\to\R$, the projected pressure $P_{\pi(T)}(f)$ is uniformly computable. The same holds for a continuous potential supplied with effective uniform approximation by computable local potentials on the full alphabet space and explicit approximation errors. No polynomial running-time assertion is made.
+\end{theorem}
+\begin{proof}
+After deletion of nonviable states as in \cite{base}, each level word $w$ has a deterministic category: its nonempty set $R(w)$ of possible root states, its prefix and suffix of length $\min(|w|,\ell-1)$, and its length truncated at $\ell-1$. There are finitely many categories, say $J$. If $\ell=1$, prefix and suffix are empty. For $\ell>1$, any shorter word is completely specified by its boundary data. The root-state set of a concatenation of child level words is the deterministic subset operation $D_*$, defined by existence of an allowed local transition with child states in the indicated sets and any root label. The parent boundary data are also determined by the child categories.
+
+The cross-seam energy
+\[
+ \kappa=B_f(w_1\cdots w_d)-\sum_i B_f(w_i)
+\]
+is determined by the child categories: a crossing $\ell$-window uses only terminal and initial fragments and perhaps whole short intervening words. Each fragment has length at most $\ell-1$, and every short intervening word is known in full. For a child whose length truncates at $\ell-1$, no crossing window can use its unknown interior. The truncated-length information therefore suffices even in the initial short-word levels. By \eqref{seam}, $|\kappa|\le(d-1)D$.
+
+For a nonempty category $c$, let $z_n(c)$ be the sum of $e^{B_f(w)}$ over the level words of that category. The exact recurrence is
+\[
+ z_{n+1}(c)=
+ \sum_{(c_1,\ldots,c_d)\to c}
+    e^{\kappa(c_1,\ldots,c_d)}\prod_i z_n(c_i).
+\]
+Only permitted child tuples with nonempty resultant root-state set are used. At any given depth all actual child words have equal length, and impossible categories have weight zero. Distinct tuples and child word choices determine disjoint original words by deterministic categorization. There is no multiplicity from automaton runs. At depth zero the finitely many weights are effectively computable.
+
+All coefficients are positive and lie between $e^{-(d-1)D}$ and $e^{(d-1)D}$. It follows that an output is positive exactly when some permitted tuple has all children positive. Its Boolean support thus follows a finite autonomous update and is eventually periodic. For $x_n(c)=d^{-n}\log z_n(c)$ on the positive support, the last display gives the error estimate
+\[
+ \|x_{n+1}-T_nx_n\|_\infty
+ \le d^{-n-1}[(d-1)D+\log\max(1,J^d)],
+\]
+where each coordinate of $T_n$ is the maximum of the averages of the $d$ indicated child coordinates over its valid tuples. Indeed the largest product is multiplied by at least $e^{-(d-1)D}$, while the entire sum is bounded by $J^d e^{(d-1)D}$ times the largest product. All normalized logarithms lie in a bounded two-sided interval: a nonzero count is at least $e^{-d^n\|f\|_\infty}$ and at most $|A|^{d^n}e^{d^n\|f\|_\infty}$.
+
+The $T_n$ are rational piecewise-linear sup-norm nonexpansive maps preserving constant bounds. As in \cite{base}, form their composition $G$ around one period of the support, beginning at a sufficiently late depth $n$. Subsequent normalized log vectors differ from $G^k x_n$ by at most the sum of the discounted local errors, uniformly in $k$. Rational approximation of $x_n$ introduces only its initial error, again by nonexpansiveness. Positivity of the counters is decided by the Boolean rule, so logarithms of the positive computable weights at finite depth are computable.
+
+The rational periodic-point certificate from \cite{base}, using classical finite-dimensional sup-norm nonexpansive periodic asymptotics \cite{Nuss,LS}, computes the limiting maximum of $G^k$ starting at the rational approximation. For clarity, the equation $G^b y=y$ defines a finite union of rational polyhedra for each $b\ge1$. By the periodic-asymptotic theorem, the bounded orbit approaches a periodic point; rational points are dense in its defining polyhedron. Dovetail rational periodic points and finite iterates until the distance is below the target tolerance. The search terminates and nonexpansiveness certifies the bound for all later iterates. Each maximum along a periodic orbit is constant, since $G$ cannot increase the maximum coordinate.
+
+Finally $\max_c z_n(c)\le Z_n\le J\max_c z_n(c)$. Thus the normalized log partition has the same limit as the maximal counter. Theorem \ref{pressure} identifies that limit (using denominator $d^n$) as $P_Y(f)$, and the certificate provides its value to any desired tolerance. For effectively uniformly approximable continuous potentials on the full alphabet space, the 1-Lipschitz pressure comparison reduces computation to one sufficiently accurate local approximation.
+\end{proof}
+
+\begin{remark}
+The compactness argument in Theorem \ref{entropy} does not require an effective bound on the right-extension threshold $K_r$. The computability proof instead uses a finite automaton presentation and an effective approximation of the potential. In particular, we make no assertion that the horizontal projection of every finite-state tree shift has decidable language, nor that arbitrary nonsofic tree shifts have computable pressure.
+\end{remark}
+
+\section*{Prior work and verification}
+The conditional entropy identity, including the aligned-block bound used here, is due to \cite{BLSW}. Only the missing assumption-free direction, the precise pressure identity and the effective pressure extension are claimed here. Our previous finite-state three-entropy theorem \cite{base}, the earlier homogeneous-only FPTAS \cite{Kelvin}, and classical nonexpansive-map results \cite{Nuss,LS} are explicitly prior within the proof. Standard pressure theory and tree automata are not new; the source-specific unconditional identity extends the result in \cite{BLSW}. This manuscript is AI-assisted and has undergone two independent internal mathematical reviews, not external peer review. Priority screening is provisional. No Lean verification or polynomial-time complexity claim is made.
+
+\begin{thebibliography}{99}
+\bibitem{BLSW} J.-C. Ban, G.-Y. Lai, W.-X. Su and Y.-L. Wu, Projected Dynamics of Tree Shifts: Mixing, Soficity and Entropy, \href{https://arxiv.org/abs/2612.44470}{arXiv:2612.44470v1}, December 28, 2026, Theorem 2.11.
+\bibitem{base} B. Stone, Computability of tree, surface, and hidden entropies of finite-state tree shifts, research-program manuscript, December 29, 2026.
+\bibitem{Kelvin} Earlier independent research-program manuscript, Certified approximation of tree, surface, and hidden entropies for homogeneous Markov tree shifts, December 29, 2026, \href{https://github.com/blakestone-x/math/tree/16cffb7c0ed6941eab2b055e6d65aee1472cfaa0/Dynamical-Systems/Kelvin-Markov-Tree-Shift-Three-Entropy-FPTAS-20261229}{immutable repository copy}.
+\bibitem{Nuss} R. D. Nussbaum, Estimates of the periods of periodic points for nonexpansive operators, Israel J. Math. 76 (1991), 345--380, \href{https://sites.math.rutgers.edu/~nussbaum/Pubs/nuss1991.pdf}{author PDF}.
+\bibitem{LS} B. Lemmens and M. Scheutzow, On the dynamics of sup-norm non-expansive maps, Ergodic Theory Dynam. Systems 25 (2005), 861--871, \href{https://doi.org/10.1017/S0143385704000665}{doi:10.1017/S0143385704000665}.
+\end{thebibliography}
+\end{document}
