@@ -1,0 +1,3 @@
+# Verification, 29 December 2026
+
+Two independent mathematical audits reconstructed uniform-direction BV slicing, finite Radon variation differentiation at Lebesgue-a.e. x, essential-sup bound, reuse of clipped-cone lower and translated-segment upper, inverse matrix Lipschitz BV composition and chart locality. No uncountable exceptional-set intersection is used. Prior Ryborz W¹,¹ result explicitly credited; rolling90d exact source and direct WRS checks did not locate planar BV uniform tangent version, not exhaustive. Three pages visually inspected, clean compilation. Source SHA-256 b84fc45f25f04180e53e974ad6b2df2dbf8a361992f6024402bf3498c90abfca; PDF 4a4e7dd7abb3b8849ae6c85faf538a2b3e31cf585600df880e9a9afc7572fd08.

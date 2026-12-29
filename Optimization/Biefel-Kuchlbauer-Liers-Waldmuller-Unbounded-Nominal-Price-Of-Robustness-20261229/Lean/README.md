@@ -1,0 +1,5 @@
+# Lean verification: the actual simple DAG unbounded-price family
+
+66 declarations and 132 standard-or-fewer axiom reports from fresh pinned module and standalone importer. Formalized actual typed simple DAG positive-capacity family, arc incidence/rank/nodup, (Γ−2 auxiliary paths), exact ordinary flow and cut upper, robust failure set and survivor routes, real-weight finite path arc-load aggregation, surviving weak conservation under stronger GM endpoint conservation, robust optimum 1 and maximal nominal robust-optimal value Γ+1, PM embedding and unbounded ratio. Source nontrivial subpath restriction is narrower than the formal upper model, with actual lower witnesses valid. No admission, native oracle or extra axioms. General dynamic transfer and separate strict PM-vs-GM construction remain prose at this point.
+
+To reproduce, `CLONECHAIN_DEPS=/path/to/pinned/packages LEAN_BIN=/path/to/lean bash build.sh` with pinned built/cached Mathlib. [Build receipt](receipt.txt); SHA-256 source ed3946290be35b9cec6b2ad1f5719d11b3346bf956229b0691f33f5a4207cf25.

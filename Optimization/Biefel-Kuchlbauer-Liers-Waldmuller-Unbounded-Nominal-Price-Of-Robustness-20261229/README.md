@@ -7,3 +7,5 @@ Answers the literal static open question in Biefel–Kuchlbauer–Liers–Waldm�
 **Status:** dual independent internal hard audits; provisional priority, not externally reviewed.
 
 **Companion:** [Exact unbounded separation of path and general-subpath PoR on the same instances, and dynamic transfer](Strict-Model-Separation-And-Dynamic-Transfer/README.md). Answers the source's second static comparison question for every Γ≥2; both fixed-horizon transfers use the credited source mechanism.
+
+**Lean:** [Actual unbounded-price DAG family](Lean/README.md), 66 independently compiled declarations covering concrete finite capacity, path/subpath loads, robust optima and unbounded ratio. The separate strict-separation and dynamic-transfer results remain prose.

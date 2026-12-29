@@ -7,3 +7,5 @@ For uniformly elliptic measurable diffusion matrices A∈W¹,¹_loc with DA∈L^
 **Status:** dual independent hard internal mathematical audits, provisional novelty, not external peer review.
 
 **Variable companion:** [Exact reversible Finsler-distance realization](Variable-Finsler-Realization/README.md) on R^n and compact smooth manifolds, with critical Lorentz-small Riemannian perturbations.
+
+**Planar BV companion:** [Uniform almost-everywhere metric tangent for BV matrices](Planar-BV/README.md), including singular variation; dimension two only.
