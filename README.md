@@ -7,6 +7,11 @@
 - **[Bayesian mixed-Poisson finite atomic ruin phase law](Probability/Tomita-Shimizu-Bayesian-Mixed-Poisson-Finite-Atomic-Ruin-20261229/README.md):** exact tilted multistable basins, exclusion of critical boundary and uniform all-deadline Gaussian mixture; source beyond-Gamma finite subclass, classical ultimate/Cramér law prior. [Posterior geometry actual Lean verification](Probability/Tomita-Shimizu-Bayesian-Mixed-Poisson-Finite-Atomic-Ruin-20261229/Lean/TiltedBirth/README.md), stochastic theorem prose.
 
 
+### New proof candidate for outside review (29 December, 06:24 CST)
+
+- **[Generalized Pólya queues exact rare-service phase](Probability/Pena-Barraza-Gambini-Generalized-Polya-Queues-Exact-Rare-Service-Phase-20261229/README.md):** queue vanishes in probability but rare service rates can cause mean or higher moment divergence; exact all-moment/tail thresholds including source golden-ratio transition. [Actual Lean reflection and Beta integral core](Probability/Pena-Barraza-Gambini-Generalized-Polya-Queues-Exact-Rare-Service-Phase-20261229/Lean/RareQueue/README.md). Prior ordinary Pólya and Cox clock results credited.
+
+
 ### New proof candidates for outside review (29 December, 06:18 CST)
 
 - **[Generalized-gamma Bayesian ruin clock phase diagram](Probability/Tomita-Shimizu-Bayesian-Mixed-Poisson-Finite-Atomic-Ruin-20261229/Generalized-Gamma-Clock-Phase/README.md):** sharp critical r=m/(m−1), deterministic log transition and AC random coefficient below critical; all r>0, [Lean scalar coefficient core](Probability/Tomita-Shimizu-Bayesian-Mixed-Poisson-Finite-Atomic-Ruin-20261229/Generalized-Gamma-Clock-Phase/Lean/GammaClock/README.md). Gamma and classical ruin theory prior.
