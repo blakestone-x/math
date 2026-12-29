@@ -50,4 +50,8 @@ Full-repository source-name search identified already-published [three-dimension
 
 A prospective dense uniform graphicality critical-window proof was independently checked mathematically, but a [December 2 proof by Siddharth G](https://gist.github.com/siddsg7/54df547311563e947f297de34c9d1e5d) was identified as covering the same result. We stopped the candidate rather than publishing an overlapping claim. This illustrates why exact source, alternate names, and gist searches are required in addition to indexed preprints and the canonical repository.
 
+## Further current duplicate stops
+
+The Pantone–Vatter atomic permutation-class proper growth question had an independently rediscovered construction, but [Schubr, LO-2026-0157](https://research.luminaryoddities.org/LO-2026-0157), latest December 25 [v5 DOI](https://doi.org/10.5281/zenodo.25645141), gives the same high-girth grid listing and low-growth sum-closed container approach with a stronger gap. The candidate was stopped, not republished. For the Oboudi domination question, [LO-2026-0555](https://research.luminaryoddities.org/LO-2026-0555/v/1) and [Davis](https://conjectures.nist.al/results/oboudi-domination/) already claim the trace-based resolution, so that route was also stopped.
+
 [Kelvin audited research index](KELVIN-RESEARCH-INDEX.md)

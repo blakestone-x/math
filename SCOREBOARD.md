@@ -6,6 +6,14 @@
 
 | Result | Internal evidence | Exact scope / remaining question |
 |---|---|---|
+| [Four-ray Wythoff-like game](Combinatorics/Kelvin-Wythoff-Four-Ray-Diagonal-Bijection-20261229/README.md) | Two cold proofs, direct legal-move oracles and exact rational bound | Full MO519988 bijection; explicit linear radius, not optimal. |
+| [Rectangular Dirichlet ratios](Spectral-Theory/Kelvin-Rectangle-Dirichlet-Exact-Optimal-Aspect-20261229/README.md) | Two cold proofs and exact rational mode counts | Every m, exact aspect; sharp union bound; general domains open. |
+| [Matrix modulus median question](Analysis/Kelvin-Symmetric-Modulus-All-Index-Sharp-20261229/README.md) | Two cold audits and exact witness computations | Both median clauses; higher arbitrary-m positive bands open. |
+| [Signed walk persistence](Probability/Kelvin-Exchangeable-Signed-Walk-Even-Extremality-20261229/README.md) | Two cold audits, exact DP and cycle identities | Even exact, all-n Gamma upper, odd two-outlier extension; general odd open. |
+| [Pólya optimizing sequences](Analysis/Kelvin-Polya-Torsion-Law-John-Extremizers-20261229/README.md) | Two cold reviews, 29 exact rational roof checks | Full fixed-dimensional John-cluster iff, dimension-free torsion-law stability; strongest prior lower necessity credited. |
+| [Rational Santaló](Geometry/Kelvin-Rational-Santalo-Local-Capacity-20261229/README.md) | Independent local/asymptotic reviews, 490 exact checks | Local finite-exponent obstructions and sharp slab asymptotics, no global optimizer classification. |
+| [Fair traversal](Graph-Theory/Kelvin-Fair-Traversal-Regular-Lexicographic-20261229/README.md) | Two cold proofs, exact uniform-edge law enumeration | Regular generalized lexicographic products/joins only. |
+| [Laplacian peak transfer](Spectral-Theory/Kelvin-Laplacian-Peak-Pendant-Bridge-Obstructions-20261229/README.md) | Two cold proofs and 27,475 connected graph checks | Pendant/sibling classifications and unique bridge-path obstruction, not arbitrary pairs. |
 | [Many-summand iid extremal probability](Probability/Kelvin-IID-Many-Against-One-Sharp-Asymptotics-20261229/README.md) | Multiple independent cold proofs; exact 10,632-fixture checker replay; 10-page PDF | Sharp leading deficit for all nonnegative iid laws with growing coefficient away from one, complementary near-one gap above log scale, relative rigidity; finite-size and remaining boundary regimes separate. |
 | [Congruent sphere covering](Geometry/Kelvin-All-Scale-Spherical-Cap-Covering-20261229/README.md) | Three independent analytic reviews; exact tail identities; compiled proof | Full limiting clause for congruent caps all growth scales; monotonicity open. |
 | [Equal-power AWGN](Information-Theory/Kelvin-AWGN-Equal-Power-Exact-Cone-Gap-20261229/README.md) | Two independent coding reviews; exact deficit checks | Gamma gap relative to exact cone quantile under fixed SNR/average error; max-power/error separate. |
