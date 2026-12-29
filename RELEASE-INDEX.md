@@ -15,6 +15,13 @@
 - **[Exact finite-dimensional passive heat trace rank criterion](Analysis/Liu-Wu-Passive-Heat-Trace-Generic-Finite-Dimensional-Rank-20261229/README.md):** generic nonnegative reference for arbitrary finite 3D absorption and time-contrast spaces and admissible fixed nonnegative q*, source visibility exactly the full-rank method condition. [Lean finite evaluation selection](Analysis/Liu-Wu-Passive-Heat-Trace-Generic-Finite-Dimensional-Rank-20261229/Lean/EvaluationQuotient/README.md); source PDE trace and Runge prior, no global identifiability/noise claim.
 
 
+### New proof candidates for outside review (29 December, 06:46 CST)
+
+- **[Planar triangulations half-ball lower bound](Geometry/Grigoriev-Faulkner-Continuous-Complete-Graph-Half-Coloring-20261229/Planar-Triangulations/README.md):** all n≥5 maximal planar graphs need ≥3, octahedron exact3; answers source examples, general planar upper open.
+- **[Siburg exact zero-volatility zero-feedback rank-correlation section](Probability/Siburg-Chatterjee-Rank-Correlation-Exact-Zero-Volatility-Feedback-20261229/README.md):** complete triangle d+4b≤1/2 and upper-edge extremizers, adjacent source faces prior.
+- **[Lean complete graph asymptotic finite core](Geometry/Grigoriev-Faulkner-Continuous-Complete-Graph-Half-Coloring-20261229/Sharp-Asymptotic/Lean/CompleteContinuous/README.md) and [all-degree profile polynomial extraction](Discrete-Mathematics/Meng-Bian-Lin-Complete-Truncations-Degree-Profiles-Cycle-Rigidity-20261229/Lean/DegreeProfiles/README.md):** actual density/rank-incidence/constant and vector-multiset/determinant limit; analytic graph reductions prose.
+
+
 ### New proof candidates for outside review (29 December, 06:41 CST)
 
 - **[Complete continuous graph half-ball coloring: exact smallest counterexample and sharp asymptotic](Geometry/Grigoriev-Faulkner-Continuous-Complete-Graph-Half-Coloring-20261229/README.md):** proves χ_half(K11)=5 (first failure), and general χ_half(K_n)=(√2−1)n+O(1) instead of conjectured n/2. [Lean exact K11 witness](Geometry/Grigoriev-Faulkner-Continuous-Complete-Graph-Half-Coloring-20261229/Exact-K11-Counterexample/Lean/K11Balls/README.md), matroid union prior and prose asymptotic.

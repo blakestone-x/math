@@ -1,0 +1,15 @@
+import Full
+#print axioms CompleteContinuous.density_add_V
+#print axioms CompleteContinuous.density_add_C
+#print axioms CompleteContinuous.density_monotone_nat
+#print axioms CompleteContinuous.component_edge_bound
+#print axioms CompleteContinuous.component_sum_bound
+#print axioms CompleteContinuous.eligible_colors_per_edge
+#print axioms CompleteContinuous.eligible_incidence
+#print axioms CompleteContinuous.rank_union_condition
+#print axioms CompleteContinuous.alpha_props
+#print axioms CompleteContinuous.upper_candidate_identity
+#print axioms CompleteContinuous.upper_candidate
+#print axioms CompleteContinuous.lower_candidate
+#print axioms CompleteContinuous.ceiling_upper
+#print axioms CompleteContinuous.lower_from_count

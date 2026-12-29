@@ -6,3 +6,6 @@
 - [Sharp asymptotic](Sharp-Asymptotic/README.md): χ_{1/2}(K_n)=(√2−1)n+O(1), using universal oriented-host forest lower bound and Edmonds matroid union for a split graph with designated leaf edges. No exact finite all-n assertion.
 
 The source uses closed radius-1/2 metric graph balls whose touching counts as intersection, not Euclidean ball coloring. The original even upper construction is credited and our explicit odd upper independently justified; classical matroid union/arboricity are prior. No general planar upper bound claim.
+
+**Planar lower companion:** [all maximal planar triangulations with n≥5 require at least three half-ball colors; exact octahedral example](Planar-Triangulations/README.md). No general planar upper.
+**Asymptotic finite algebra:** [density, rank-incidence and coefficient Lean core](Sharp-Asymptotic/Lean/CompleteContinuous/README.md).

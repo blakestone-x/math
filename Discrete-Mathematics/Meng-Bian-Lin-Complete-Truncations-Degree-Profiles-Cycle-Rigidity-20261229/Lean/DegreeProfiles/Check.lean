@@ -1,0 +1,20 @@
+import Full
+#print axioms DegreeProfiles.code_eq_sum
+#print axioms DegreeProfiles.code_injective_bounded
+#print axioms DegreeProfiles.factor_eval
+#print axioms DegreeProfiles.prod_eval
+#print axioms DegreeProfiles.prod_nonzero
+#print axioms DegreeProfiles.roots_factor
+#print axioms DegreeProfiles.roots_prod
+#print axioms DegreeProfiles.nonzero_profiles_eq
+#print axioms DegreeProfiles.all_codes_eq
+#print axioms DegreeProfiles.enc_injective
+#print axioms DegreeProfiles.profile_specialization
+#print axioms DegreeProfiles.all_neighbor_profiles
+#print axioms DegreeProfiles.resonance_weights
+#print axioms DegreeProfiles.diagonal_resonance
+#print axioms DegreeProfiles.K_zero
+#print axioms DegreeProfiles.determinant_zero
+#print axioms DegreeProfiles.K_entry_continuous
+#print axioms DegreeProfiles.determinant_continuous
+#print axioms DegreeProfiles.determinant_limit
