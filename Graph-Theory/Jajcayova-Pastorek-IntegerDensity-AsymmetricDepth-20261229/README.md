@@ -5,3 +5,6 @@
 **Method:** Refine the source's already exact endpoint-excluding transposition bound (Eq. 9) by degree distribution; robust full permutations imply bounded moved union for partial automorphisms, and a local high-girth forest forces at least (D−2)|S|+2 holes. Goldreich–Wigderson Theorem 6.1 and Wormald Poisson fixed short-cycle law provide the robust high-girth regular examples; both credited. Source [Jajcayová–Pastorek arXiv:2612.05515v1](https://arxiv.org/abs/2612.05515v1). Two hard independent cold audits with editorial Eq.9 source correction implemented. Priority provisional, no external peer review or Lean claim.
 
 [Four-page proof](manuscript.pdf) · [TeX](manuscript.tex).
+
+
+**Broader companion:** [Exact fractional large-density caps, parity and fixed β](../Jajcayova-Pastorek-AsymmetricDepth-AllLargeDensityCaps-20261229/README.md) now covers the full range of sufficiently large fixed caps.

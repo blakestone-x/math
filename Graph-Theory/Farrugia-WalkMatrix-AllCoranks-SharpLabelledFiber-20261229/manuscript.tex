@@ -1,0 +1,286 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\col}{\operatorname{col}}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Sharp labelled reconstruction bounds for graph walk matrices at arbitrary corank}
+\author{Blake Stone}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Given the walk matrix of a labelled simple graph, how many adjacency
+matrices can produce it? At corank $k$ the exact worst-case number is
+$2^{\binom{k}{2}}$. We attain this bound for every positive $k$ on
+$3k$ vertices by connected graphs, and characterize all equality cases
+for $k\ge2$ as independent signed checkerboard switchings between
+disjoint balanced kernel supports. Choosing a pivot basis of the kernel
+also yields deterministic fixed-parameter algorithms for realization,
+counting and enumeration. For the ordinary all-ones starting vector,
+counting graph isomorphism types is fixed-parameter tractable as well.
+The upper bound and labelled algorithm allow any prescribed nonzero
+rational starting vector.
+\end{abstract}
+\section{Introduction}
+For a finite simple undirected graph with adjacency matrix $A$ on
+a specified set of $n$ labels, its walk matrix is
+$W=[\mathbf1,A\mathbf1,\ldots,A^{n-1}\mathbf1]$.
+Liu and Siemons \cite{LS} showed that $W$ determines the
+action of $A$ on its column space and established uniqueness at
+corank zero and one, together with the small-corank reconstruction
+theory. At corank two, Zhu and Yue \cite{ZY} characterized the
+ambiguity via reciprocal Wang--Qiu--Hu switching; Farrugia
+\cite{F} recently gave explicit reconstruction formulae and
+a complete distinction between one and two labelled
+reconstructions, including their isomorphism classes.
+The present result extends the sharp labelled extremal count and its
+switching structure to arbitrary corank. We do not assert a sharp
+maximum for unlabelled graphs, or for every prescribed pair $(n,k)$.
+The general formula for the action on the walk span is due to
+Liu and Siemons; the new ingredients are the kernel-pivot counting
+bound, the equality structure and the connected sharp construction.
+
+\begin{theorem}
+Let $W$ be an ordinary walk matrix of a simple graph, with
+$k=n-\rk W$. Its labelled fiber (all adjacency matrices on the
+same labels producing exactly $W$) has at most
+$2^{\binom{k}{2}}$ members. For each $k\ge1$ there is such a fiber
+on $3k$ vertices containing exactly that many graphs, all connected.
+For $k=0$ the bound is one.
+
+Given an integer matrix $W$, all valid reconstructions can be counted
+and enumerated, and their existence decided, in deterministic
+$2^{\binom{k}{2}}\operatorname{poly}(n,L)$ bit operations, where
+$L$ is the input bit length. The number of isomorphism types in
+the ordinary fiber is computable in fixed-parameter time in $k$.
+
+For $k\ge2$, the cardinality bound is attained if and only if
+$K=\ker W^\top$ has a basis $q_1,\ldots,q_k$ with entries in
+$\{0,\pm1\}$ and pairwise disjoint nonempty supports $S_i$, and one
+valid adjacency matrix $A$ satisfies, for each $i<j$,
+\[
+ A_{vw}=\frac{1+\sigma_{ij}q_i(v)q_j(w)}2
+ \quad(v\in S_i,\ w\in S_j),\qquad \sigma_{ij}\in\{\pm1\}.
+\]
+Every support is balanced in the two signs. The fiber then consists
+precisely of independent complementations of these checkerboards,
+with all other entries fixed.
+
+The labelled bound, enumeration algorithm and equality criterion
+remain valid for generalized walk matrices
+$[v,Av,\ldots,A^{n-1}v]$, for any specified nonzero rational $v$;
+balance is then replaced by $q_i^\top v=0$.
+\end{theorem}
+\section{Pivot parameterization}
+First assume $1\le k<n$ and write $r=n-k$.
+In a valid input, the first $r$ columns
+$X=[w_0,\ldots,w_{r-1}]$ are independent: any earlier dependence
+would persist under repeated applications of $A$. The next block
+$Y=[w_1,\ldots,w_r]$ belongs to their span. This span is invariant
+under $A$, and by symmetry its orthogonal complement $K$ is
+invariant too. The action on the span extended by zero on $K$ is
+\[
+ A_0=Y(X^\top X)^{-1}X^\top.
+\]
+This is the walk-restriction formula of \cite{LS}; it is symmetric
+for valid input as it equals $A$ times the orthogonal projection
+onto the walk span.
+
+Choose a rational $n\times k$ basis matrix $Q$ for $K$.
+Pick $k$ distinct row indices $I=(i_1,\ldots,i_k)$ such that $Q_I$
+is invertible and normalize by right multiplication by $Q_I^{-1}$.
+Thus $Q_I=I_k$.
+Every compatible adjacency matrix has the unique form
+\[
+ A=A_0+QBQ^\top,\qquad B=B^\top.
+\]
+Indeed the difference from $A_0$ is a symmetric map supported on
+$K$. To see the factorization, insert the orthogonal projection
+$Q(Q^\top Q)^{-1}Q^\top$ on both sides of that difference.
+Taking the pivot principal submatrix gives
+$B=A_{I,I}-(A_0)_{I,I}$, so a simple labelled graph on the $k$
+pivot labels determines the entire candidate. There are precisely
+$2^{\binom{k}{2}}$ such pivot graphs, proving the bound.
+
+For arbitrary input, test the specified first column and rank;
+if $r<n$, reject $r=0$, or dependence of the first $r$ columns,
+or $Y\not\subseteq\col X$, or nonsymmetry of $A_0$.
+Enumerate the simple adjacency matrices $R$ on the pivots and set
+$B=R-(A_0)_{I,I}$. For each resulting $A$, test exact symmetry,
+zero diagonal, binary off-diagonal entries, and all identities
+$Aw_j=w_{j+1}$ for $0\le j<n-1$. These checks certify exactly
+the input matrix, including any invalid later columns.
+Gaussian elimination and finite rational matrix products have
+polynomial bit complexity in the input length, by the usual
+determinant bounds. Computation of the common rational data is
+shared by all candidates.
+
+When $k=0$, solve those walk equations with the symmetry and
+zero-diagonal constraints directly as affine linear equations.
+Two solutions would differ by a symmetric zero-diagonal matrix
+annihilating the first $n-1$ independent columns; its rank is
+at most one. A nonzero rank-one symmetric matrix has the form
+$c uu^\top$, which cannot have zero diagonal. Thus there is
+at most one affine solution, and testing simplicity finishes the
+algorithm. For $n=1$ simply test the zero adjacency matrix.
+
+For the ordinary walk matrix, two reconstructed adjacencies on
+the fixed labels are isomorphic precisely when a permutation
+matrix $P$ with $PW=W$ conjugates one to the other. This follows
+from equivariance of the ordinary walk matrix under vertex
+relabelling. If repeated-row classes of $W$ have sizes $m_j$,
+then $\sum_j(m_j-1)\le k$: the within-class coordinate differences
+are independent vectors of $K$. The number of those permutations
+is $\prod_jm_j!\le(k+1)!$, by successive use of
+$a!b!\le(a+b-1)!$ for positive integers. Enumerating them yields
+canonical adjacency representatives in fixed-parameter time.
+This argument is for the ordinary starting vector, or for
+isomorphisms required to preserve a prescribed generalized vector.
+
+\section{Equality}
+For $k\ge2$, if the fiber has maximum size, the injective
+pivot map is bijective. For each $i<j$, choose pivot graphs
+differing only in edge $ij$, changed from zero to one.
+Their adjacency difference is
+$q_iq_j^\top+q_jq_i^\top$, where the $q_i$ are the columns of $Q$.
+Its diagonal vanishes, so $q_i(u)q_j(u)=0$ at every vertex $u$.
+All supports are therefore disjoint. For $u\in S_i$, its entry
+at $(u,i_j)$ changes by exactly $q_i(u)$, because $Q_I=I_k$.
+Binary entries force this nonzero change to be $+1$ or $-1$.
+As $k\ge2$, every column can be tested this way.
+Moreover $q_i^\top w_0=0$, proving balance in the ordinary
+case.
+
+For $u\in S_i,w\in S_j$, toggling the pivot bit changes the
+entry by $q_i(u)q_j(w)\in\{\pm1\}$. Hence when the bit is zero,
+the entry is zero for a positive product and one for a negative
+product, with the reverse at bit one. No other pivot bit affects
+that cross block. This proves the signed checkerboard condition
+and fixes all entries outside distinct support pairs.
+
+Conversely, given such a kernel basis and a compatible adjacency,
+complementation of one checkerboard changes it by
+$-\sigma_{ij}(q_iq_j^\top+q_jq_i^\top)$.
+This is a symmetric zero-diagonal change preserving simplicity
+and annihilating every walk column. Thus it preserves the exact
+walk matrix. Different support pairs involve disjoint entries,
+so all independent choices are valid and distinct. The universal
+bound proves there are no others. Corank one needs no additional
+equality structure.
+
+\section{A connected sharp construction}
+Fix $k\ge1$. Take $k$ pairs $P_i=\{p_i^+,p_i^-\}$ and
+$k$ singleton vertices $s_j$. Put an internal edge in every
+pair if $k$ is even, and none if $k$ is odd. Between each
+two pairs independently choose either of the two perfect
+matchings. Put both edges between $P_i$ and $s_j$ exactly
+when $j\le i$. There are no edges between singleton vertices.
+The graph is connected: $s_1$ meets every pair vertex, and all
+singletons meet $P_k$. The pair and singleton cells form an
+equitable partition. Let $J$ be the $k\times k$ all-ones matrix,
+$B_{ij}=\mathbf1_{\{j\le i\}}$, and $c=-1$ for odd $k$,
+$c=0$ for even $k$. Every choice has the same quotient
+\[
+ T=\begin{pmatrix}J+cI&B\\2B^\top&0\end{pmatrix}.
+\]
+Thus all choices share one labelled walk matrix. We prove that
+the $2k$-dimensional quotient walk span is full.
+
+$T$ is self-adjoint in the inner product with Gram matrix
+$\operatorname{diag}(2I,I)$. Consequently the all-ones vector is
+cyclic if and only if no nonzero real eigenvector is orthogonal
+to it in that inner product. Suppose there is such an eigenvector
+$(x_1,\ldots,x_k,y_1,\ldots,y_k)$ of eigenvalue $\lambda$.
+Writing $S=\sum_i x_i$ gives
+\[
+ (\lambda-c)x_i=S+\sum_{j\le i}y_j,\qquad
+ \lambda y_j=2\sum_{i\ge j}x_i,\qquad
+ 2S+\sum_jy_j=0.
+\]
+If $\lambda=0$, invertibility of $B$ and $B^\top$ forces all
+coordinates zero. If $\lambda=c=-1$, the first equation forces
+$y_j=0$ for $j\ge2$ and $y_1=-S$, while the second forces
+$y_1=-2S$. Again $S=0$ and invertibility gives the zero vector.
+Hence both $\lambda$ and $\lambda-c$ are nonzero.
+
+Set $x_0=S/(\lambda-c)$ and $x_{k+1}=x_k$, with $y_{k+1}=0$.
+Subtracting adjacent equations yields
+\[
+ x_{i+1}=2t x_i-x_{i-1},\quad
+ t=1-\frac1{\lambda(\lambda-c)},\quad
+ x_1=(1+2/\lambda)x_0,\quad x_{k+1}=x_k=-x_0.
+\]
+The recurrence holds for $1\le i\le k$; the last boundary
+follows from the orthogonality equation. If $x_0=0$ the recurrence
+forces the zero vector. Normalize $x_0=1$.
+The consecutive quadratic quantity $x_i^2+x_{i-1}^2-
+2t x_ix_{i-1}$ is conserved by this recurrence. Equality
+at the two ends gives
+\[
+ 4/\lambda^2+4(1-t)/\lambda=0,
+\]
+or $\lambda=c-1$. If $c=-1$, then $\lambda=-2$,
+$t=1/2$, and the recurrence repeats
+$1,0,-1,-1,0,1$ with period six; the final boundary requires
+$k=2\bmod6$, contradicting odd $k$.
+If $c=0$, then $\lambda=-1$, $t=0$, and the sequence repeats
+$1,-1,-1,1$ with period four, so $k=1\bmod4$, contradicting
+even $k$. This excludes every orthogonal eigenvector.
+
+The quotient walk span consequently has dimension $2k$, as
+does the lifted walk span in the original $3k$ labels. Its
+corank is exactly $k$, and the $2^{\binom{k}{2}}$ distinct
+matching choices exhaust the fiber by the upper bound.
+At corank zero the single-vertex graph gives sharpness.
+
+\section{Isomorphism classes in the construction}
+The walk rows of distinct quotient cells are distinct because
+the quotient walk matrix has full row rank.
+Thus a walk-preserving permutation fixes every singleton and
+each pair as a set. Write matching orientations as bits
+$b_{ij}\in\mathbb F_2$. Independent swaps of pair labels
+act by $b_{ij}\mapsto b_{ij}+u_i+u_j$.
+The kernel of this action consists of the two constant vectors
+$u$ (also valid for $k=1$); every orbit has size $2^{k-1}$.
+Hence this particular sharp labelled fiber has exactly
+$2^{\binom{k-1}{2}}$ isomorphism classes.
+This is a lower example for the unlabelled extremal problem,
+not a universal upper bound.
+
+\section*{Scope and verification}
+All statements concern finite simple undirected graphs and
+exact rational arithmetic, not reconstruction from noisy
+walk counts. The proof is analytic; neither the cyclicity
+argument nor the extremal count depends on experimental
+rank tests. The corank-two switching results and walk
+restriction formula are explicitly credited to prior work.
+The higher-corank results were independently checked within
+the present research effort; external expert review and
+complete priority certification remain outstanding. This research was developed with substantial AI assistance and independently internally audited; no external peer review has taken place.
+
+\begin{thebibliography}{9}
+\bibitem{LS} F. Liu and J. Siemons,
+Unlocking the walk matrix of a graph,
+\emph{Journal of Algebraic Combinatorics} 55 (2022), 663--690.
+\href{https://arxiv.org/abs/1911.00062}{arXiv:1911.00062}.
+\bibitem{ZY} C. Zhu and Q. Yue,
+A characterization of walk-matrix equivalence at corank two
+via reciprocal WQH switching,
+\href{https://arxiv.org/abs/2609.36895v2}{arXiv:2609.36895v2} (2026).
+\bibitem{F} A. Farrugia,
+Explicit reconstruction of graphs from walk matrices of corank two,
+\href{https://arxiv.org/abs/2612.33579v1}{arXiv:2612.33579v1} (2026).
+\bibitem{LV} W. Lv, F. Liu, W. Wang and W. Wang,
+Which graphs are determined by their total number of walks?,
+\emph{Discrete Applied Mathematics} 378 (2026), 337--347.
+\bibitem{WQH} W. Wang, L. Qiu and Y. Hu,
+Cospectral graphs, GM-switching and regular rational orthogonal
+matrices of level $p$,
+\emph{Linear Algebra and its Applications} 563 (2019), 154--177.
+\end{thebibliography}
+\end{document}
+

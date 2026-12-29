@@ -1,6 +1,14 @@
 # One hundred and seventy-six research programs worth reading first
 
 
+**[Graph walk-matrix reconstruction: sharp labelled fiber and exact equality at every corank](Graph-Theory/Farrugia-WalkMatrix-AllCoranks-SharpLabelledFiber-20261229/README.md)** · At corank k the exact worst-case number is 2^(k choose 2), attained by connected 3k-vertex examples for every positive k. Exact FPT enumeration and isomorphism counting, saturated fibers independent signed checkerboards on disjoint balanced kernel supports. [Four-page proof](Graph-Theory/Farrugia-WalkMatrix-AllCoranks-SharpLabelledFiber-20261229/manuscript.pdf); dual hard audits, Liu–Siemons and Zhu–Yue corank-two prior credited, no general unlabeled-extremum claim.
+
+**[Complete large-density asymmetric-depth phase diagram including fixed edge-budget deficit](Graph-Theory/Jajcayova-Pastorek-AsymmetricDepth-AllLargeDensityCaps-20261229/README.md)** · Exact extremum for sufficiently large fixed degree caps, all sufficiently large n, with sharp fractional threshold, parity, fixed β and robust high-girth port switching construction. [Eight-page proof](Graph-Theory/Jajcayova-Pastorek-AsymmetricDepth-AllLargeDensityCaps-20261229/manuscript.pdf); dual hard audits, source corrected Eq9 and GW large-even robustness plus Wormald/Hamiltonian prior credited. Small degree caps not asserted.
+
+**[Exact grouped Boolean weighted-counting mechanism: actual Lean](Graph-Algorithms/BarNoy-RangeTwoTreeRealization-ExactWeightedCounting-20261229/Lean/README.md)** · 12 modules, 79 theorems, 158 standard-or-fewer reports, fresh pinned independent replay. Literal pair tables to complementary SCC quotient and exact cube cover/overlap, deterministic local extraction and rational mass. Whole graph/twin extraction, machine bit complexity and sampling remain prose.
+
+
+
 **[Full all-dimensional sharp Sobolev logarithmic stability criterion for restricted Cramér–Wold projections](Analysis/Cholaquidis-AllDimensions-SharpSobolev-CramerWold-Remez-Iff-20261229/README.md)** · Every d≥2, every s≥0 and nontrivial H^s density ball: finite homogeneous Remez constant iff deterministic inverse W1 logarithmic modulus exponent s+1 under determining angular-gap hypothesis. Infinite Remez rules out corresponding minimax rate for every supported independent direction design. New Fourier-peak convolution method; [five-page proof](Analysis/Cholaquidis-AllDimensions-SharpSobolev-CramerWold-Remez-Iff-20261229/manuscript.pdf), dual hard audits, Cholaquidis finite-Remez upper and Lim–Zhang related rate credited. No arbitrary-design sufficiency.
 
 

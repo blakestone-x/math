@@ -558,6 +558,14 @@
 
 
 
+**[Graph walk-matrix reconstruction: sharp labelled fiber and exact equality at every corank](Graph-Theory/Farrugia-WalkMatrix-AllCoranks-SharpLabelledFiber-20261229/README.md)** · At corank k the exact worst-case number is 2^(k choose 2), attained by connected 3k-vertex examples for every positive k. Exact FPT enumeration and isomorphism counting, saturated fibers independent signed checkerboards on disjoint balanced kernel supports. [Four-page proof](Graph-Theory/Farrugia-WalkMatrix-AllCoranks-SharpLabelledFiber-20261229/manuscript.pdf); dual hard audits, Liu–Siemons and Zhu–Yue corank-two prior credited, no general unlabeled-extremum claim.
+
+**[Complete large-density asymmetric-depth phase diagram including fixed edge-budget deficit](Graph-Theory/Jajcayova-Pastorek-AsymmetricDepth-AllLargeDensityCaps-20261229/README.md)** · Exact extremum for sufficiently large fixed degree caps, all sufficiently large n, with sharp fractional threshold, parity, fixed β and robust high-girth port switching construction. [Eight-page proof](Graph-Theory/Jajcayova-Pastorek-AsymmetricDepth-AllLargeDensityCaps-20261229/manuscript.pdf); dual hard audits, source corrected Eq9 and GW large-even robustness plus Wormald/Hamiltonian prior credited. Small degree caps not asserted.
+
+**[Exact grouped Boolean weighted-counting mechanism: actual Lean](Graph-Algorithms/BarNoy-RangeTwoTreeRealization-ExactWeightedCounting-20261229/Lean/README.md)** · 12 modules, 79 theorems, 158 standard-or-fewer reports, fresh pinned independent replay. Literal pair tables to complementary SCC quotient and exact cube cover/overlap, deterministic local extraction and rational mass. Whole graph/twin extraction, machine bit complexity and sampling remain prose.
+
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 ## December 28 — Monotone-circuit equivalence, heterogeneous random geometry and temporal trees
