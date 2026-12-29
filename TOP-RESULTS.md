@@ -1,6 +1,9 @@
 # One hundred and seventy-six research programs worth reading first
 
 
+**[Multimode entropic uncertainty: sharp Gaussian optimization and finite-bound criterion](Mathematical-Physics/Lian-Multimode-Quadratures-Sharp-Gaussian-Entropy-and-Rank-Criterion-20261229/README.md)** · Exact pure Gaussian covariance optimization for arbitrary positive-weight commuting quadrature blocks across any number of bosonic modes, plus complete finite-vs−∞ isotropic rank test. [Seven-page proof](Mathematical-Physics/Lian-Multimode-Quadratures-Sharp-Gaussian-Entropy-and-Rank-Criterion-20261229/manuscript.pdf); both theorems independently internally audited, finite oscillator energy only. Prior single-mode and two-block results explicitly distinguished.
+
+
 **[Sharp model-free quadratic variation approximation law](Probability/Bednorz-Lochowski-TruncatedVariation-Sharp-IteratedLog-Rate-20261229/README.md)** · Exact best possible coefficient √(2Q_t/3) multiplying c√log log(1/c), matching Brownian lower and all-time ordinary continuous-local-martingale maximal equality. Full sharp-rate clause of Section 10 Q4, [seven-page manuscript](Probability/Bednorz-Lochowski-TruncatedVariation-Sharp-IteratedLog-Rate-20261229/manuscript.pdf); the [unrestricted common-set clause](Probability/Bednorz-Lochowski-Adaptive-Tolerances-No-Common-Exceptional-Set-20261229/README.md) was separately refuted. Independently internally audited; priority/external review provisional.
 
 
