@@ -11,3 +11,6 @@
 The parent manuscript's literal construction and converse, classical graph-homomorphism hardness and complexity inference remain prose or future packages. Lean 4.30.0-rc1, pinned dependencies in build.sh. Set CLONECHAIN_DEPS and LEAN_BIN to the pinned packages/binary and run `bash build.sh`. Each replay builds in a fresh temporary directory.
 
 Director root log SHA-256 ebfe041692e173f42d155f355cbbdbd060b4c80cc6b9c475fe467d91f0809796. Author log and exact sources included. AI-assisted proof, external review pending.
+
+
+**Subsequent Lean result:** [actual odd/even graph constructors and exact gadget equivalences including converse](../Lean-Exact-Odd-Even-Gadget-Equivalence/README.md). The source compiler and complexity inference are separate.

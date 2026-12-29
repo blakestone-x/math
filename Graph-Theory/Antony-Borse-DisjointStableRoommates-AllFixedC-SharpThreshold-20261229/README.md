@@ -18,3 +18,6 @@ PDF SHA-256: 982a7e112f4b93188afc6ea90a1b68ccc8ec8784812a53e4f406e04633477f59.
 
 
 **Actual Lean package:** [rank criterion, cubic pair completion and Kneser circuit soundness](Lean-Actual-Rank-Transfer-and-Cubic-Completion/README.md). 59 declarations/118 reports. Explicit construction/converse and NP-hardness inference remain prose.
+
+
+**Complete gadget equivalence:** [literal odd/even/cubic Lean reduction](Lean-Exact-Odd-Even-Gadget-Equivalence/README.md), under explicit source incidence hypotheses. 125 cumulative names/250 reports; source compiler and complexity inference remain prose.

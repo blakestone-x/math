@@ -169,6 +169,9 @@
 
 **[Stable-roommates: actual Lean rank criterion, cubic completion and Kneser circuit soundness](Graph-Theory/Antony-Borse-DisjointStableRoommates-AllFixedC-SharpThreshold-20261229/Lean-Actual-Rank-Transfer-and-Cubic-Completion/README.md)** · 59 declarations/118 standard-or-fewer reports with independent clean replay. Literal strict ranked graph and matching model, full-color prefix/suffix equivalence, cubic pair-to-triple preserving both, exact prime-clone propagation. Explicit graph construction/converse and NP-hardness inference remain prose.
 
+
+**[Stable roommates: literal odd/even gadget reduction equivalences Lean-verified](Graph-Theory/Antony-Borse-DisjointStableRoommates-AllFixedC-SharpThreshold-20261229/Lean-Exact-Odd-Even-Gadget-Equivalence/README.md)** · Actual graph constructors, complementary ranked edges, odd/even/cubic iff and explicit coloring converse, prime-clone circuit transfer. 66 new declarations/132 reports, cumulative125/250; independent clean replay. Source compiler/complexity inference remain prose.
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
