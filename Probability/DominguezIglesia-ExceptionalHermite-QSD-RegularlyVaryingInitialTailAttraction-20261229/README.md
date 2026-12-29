@@ -1,11 +1,12 @@
-# Exceptional Hermite quasi-stationary distributions: regularly varying domains of attraction
+# Principal critical-tail attraction and slowly varying escape for exceptional Hermite killed diffusions
 
-**Priority correction (29 December 2026):** [Zixuan He, WRS-P006551-v1](https://worldresearchstate.com/research/papers/WRS-P006551/v/1/) (10 December 2026) gives the stronger full equivalence for the basin of nonprincipal exceptional Hermite QSDs, including the regularly varying tail and side-fraction condition for 0<κ<d. Hence our nonprincipal attraction theorem is a prior-derived/independent proof, not a first answer to the source question. The nonprincipal survival prefactor is also in He’s Eq. (13). Only the critical principal regime with infinite moment and slowly varying κ=0 escape/sign/survival are companion scopes; their novelty is provisional. A revised manuscript with precise prior attribution is in preparation.
+**Attribution correction (December 29, 2026):** Zixuan He, [WRS-P006551-v1](https://worldresearchstate.com/research/papers/WRS-P006551/v/1/), first published December 10, 2026, already answers the source's nonprincipal domain-of-attraction question in stronger iff form for every Borel initial probability, including weak/total-variation equivalence, exact survival prefactor (Eq. 13) and scaled kernel representation. Our original draft independently recovered its sufficient direction and unnormalized limit without identifying the prior paper. The novelty claim for (0<\kappa<d) is withdrawn.
 
-Answers the regularly varying part of Domínguez de la Iglesia arXiv:2612.07276v1 §6 for the exceptional Hermite killed diffusion with two consecutive deleted indices. Below the principal moment threshold, total-variation attraction to a nonprincipal QSD with rate determined by tail index and mixture weights determined by globally convergent tail fractions; at/above threshold, principal attraction even at infinite critical moment; slowly varying tails escape compact sets. Exact unnormalized survival asymptotics. Three cold audits; source kernel, classification, finite-moment prior and classical OU attraction credited. No assertion for arbitrary exceptional index sets, missing side-fraction convergence, or external peer review.
+Retained companion scope for the consecutive exceptional Hermite family (F=\{\ell,\ell+1\}), (d=2\ell-2): a principal truncated-moment sufficient criterion (R^d b(R)=o(G(R))), including critical regularly varying infinite-(d)-moment laws; exact unnormalized principal asymptotic; and the slowly varying absolute-tail endpoint (kappa=0), with survival asymptotic and conditional escape of every compact. The finite-(d)-moment principal theorem is source prior; He explicitly excludes principal and endpoint classification. These are endpoint/critical companions, not a new solution of the named nonprincipal question. No claim of first priority or necessity of the principal sufficient condition.
 
-[Standalone PDF](manuscript.pdf) · [LaTeX source](manuscript.tex)
+[Corrected standalone PDF](manuscript.pdf) · [LaTeX source](manuscript.tex)
 
-PDF SHA-256: `fe616bae162b1b479da03dcb69b700b5d494258c65ad103283fb3e93c4f7a20e`.
+PDF SHA-256: `948fee0a438867ae6fd018acd40afe81617eb0fe0d934581bf4ce297446ce88f`.
 
-Substantial AI assistance disclosed.
+Status: independently internally audited mathematics and explicit prior-attribution correction, not externally peer-reviewed or Lean-verified. Substantial AI assistance disclosed.
+
