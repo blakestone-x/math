@@ -1,0 +1,5 @@
+# Independent verification
+
+December 29, 2026. Two independent analytic audits reconstructed same-domain componentwise excision, relative perturbation, tangent blowup and degree stability, finite algebraic algorithm, flat fixed-domain counterexample. Pure analysis/topology, no numerical evidence needed. Five-page clean manuscript visually inspected.
+
+[Nguyen Nhat Huy–Doan Quang Tien arXiv:2612.41146v1](https://arxiv.org/html/2612.41146v1), Q4 and Propositions 8.31–32. Prior source expectation under nondegeneracy credited; classical degree theory and Bierstone–Milman relative Łojasiewicz. Canonical Q2/Q5 results distinct, no claims on them. Current exact source and latest accessible versions; rolling 90-day ID/title/author/equivalent-terms preprint, registry, repository/gist and recent canonical lane checks. Older antecedents credited, including the explicitly inaccessible archive or final journal where noted. Bounded searches do not certify priority; no external peer-review or Lean claim.

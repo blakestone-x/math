@@ -1,0 +1,5 @@
+# Independent verification
+
+December 29, 2026. Two independent analytic audits of uniform sampler, Abel weighting, stage ratios, fixed-exponent limits, finite nested atom envelope and infinite obstruction. Root reran exact rational 3,950 weighted Abel bounds and harmonic identities. Nine-page clean manuscript all pages inspected.
+
+[Leonetti arXiv:2612.39853](https://arxiv.org/abs/2612.39853). Existing canonical [four ordinary/Banach degrees theorem](https://github.com/blakestone-x/math/blob/main/Analysis/Leonetti-Joint-Density-Degrees-All-Metric-Spaces-20261228/Four-Ordinary-Banach-Degrees.md) supplies rotation sampler and finite atom-family construction. Leonetti–Tringali density and Diaconis summability prior credited. Current exact source and latest accessible versions; rolling 90-day ID/title/author/equivalent-terms preprint, registry, repository/gist and recent canonical lane checks. Older antecedents credited, including the explicitly inaccessible archive or final journal where noted. Bounded searches do not certify priority; no external peer-review or Lean claim.

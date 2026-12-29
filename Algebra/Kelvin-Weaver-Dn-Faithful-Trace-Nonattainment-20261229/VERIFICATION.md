@@ -1,0 +1,5 @@
+# Independent verification
+
+December 29, 2026. Two independent analytic checks of trace ideals, parity intersections, faithfulness and finite CM type. Both checked all 814 matrices n4…40; reviewer A 37 complete ideal intersections, reviewer B 11,692 exact matrix-entry identities. Root reran combined portable SymPy checker, all counts verified. Three-page clean manuscript inspected.
+
+[Weaver arXiv:2612.39942v1](https://arxiv.org/abs/2612.39942), Question 5.2. Classical indecomposable trace ideals [Benali–Pothagoni–Rebecca R.G. arXiv:2103.02529v1](https://arxiv.org/abs/2103.02529v1), Proposition 6.8, classical finite CM-type classification and Krull–Schmidt credited. Canonical earlier dimension-one result is distinct. Current exact source and latest accessible versions; rolling 90-day ID/title/author/equivalent-terms preprint, registry, repository/gist and recent canonical lane checks. Older antecedents credited, including the explicitly inaccessible archive or final journal where noted. Bounded searches do not certify priority; no external peer-review or Lean claim.

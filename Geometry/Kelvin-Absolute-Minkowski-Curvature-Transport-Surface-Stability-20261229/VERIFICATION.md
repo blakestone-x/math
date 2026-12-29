@@ -1,0 +1,5 @@
+# Independent verification
+
+December 29, 2026. Two independent analytic audits of normalized deficit and curvature transport, exact support center alignment, Allard integral compactness and density comparison, Topping Lemma 1.2 intrinsic-ball estimate and connected inward excursion contradiction. Smooth scope only (other proposed extension excluded). Six-page clean manuscript inspected; no numerical proof needed.
+
+[Li–Li arXiv:2612.06212](https://arxiv.org/abs/2612.06212) deficit identity, [Luo–Wei arXiv:2612.11337v2](https://arxiv.org/abs/2612.11337v2) and [Fogagnolo–Mazzieri arXiv:2612.06586](https://arxiv.org/abs/2612.06586) stronger hull comparisons explicitly prior; hull-only rediscovery not asserted. Classical support interpolation, Allard, Topping, recent diameter results credited. Current exact source and latest accessible versions; rolling 90-day ID/title/author/equivalent-terms preprint, registry, repository/gist and recent canonical lane checks. Older antecedents credited, including the explicitly inaccessible archive or final journal where noted. Bounded searches do not certify priority; no external peer-review or Lean claim.
