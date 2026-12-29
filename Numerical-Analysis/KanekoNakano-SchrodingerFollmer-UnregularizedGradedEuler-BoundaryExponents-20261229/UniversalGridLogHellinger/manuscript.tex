@@ -1,0 +1,220 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.88in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\TV}{TV}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\RR}{\mathbb R}
+\title{Logarithmic Hellinger regularity suffices for unregularized graded Schrödinger--Föllmer sampling}
+\author{Blake Stone\\Independent researcher}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give exact-drift Euler total variation error \(O(n^{-1/2})\) for nonnegative targets of finite second moment whose square-root densities have fractional Sobolev regularity, or only a logarithmic Fourier moment. Neither positivity, smooth support nor a finite terminal Fisher energy is required. One explicit deterministic time grid works for all such targets without knowing the regularity exponent. A Gaussian-score estimate bounds the intermediate Fisher energy by a spectral multiplier of the square-root density; the tilted drift martingale and path entropy identity then give a weighted quadrature estimate. Rough-domain boundary singularities, including integrable blowup and discontinuous uniform densities, are covered. These are upper bounds for the exact mathematical oracle, not matching lower bounds or numerical drift-estimation guarantees.
+\end{abstract}
+
+\section{Statement}
+Kaneko and Nakano \cite{KN} derive total variation bounds for boundary-vanishing Schrödinger--Föllmer samplers with Gaussian mixture regularization; in Section 5 they ask about alternative schemes and boundary geometries. We give a geometry-free extension using regularity of the square-root density.
+
+Let \(\rho\) be a probability density on \(\RR^d\) with finite second moment, \(g=\sqrt\rho\), and fix \(T>0\). For Gaussian density \(G_T\) of covariance \(T I_d\), define
+\[
+ f=\rho/G_T,\quad h(t,x)=P_{T-t}f(x),\quad
+ b(t,x)=\nabla\log h(t,x)\qquad(0<t<T).
+\]
+Here \(P\) is the Gaussian heat semigroup. Initialize at \(t=0\) by
+\(b(0,0)=\E_\rho Y/T\), where \(Y\sim\rho\). This equals the usual initial drift when \(h(0,x)\) is differentiable near zero, for example for compactly supported targets. With a merely finite second moment \(h(0,x)\) can be infinite away from \(x=0\), so we do not assert such a neighborhood derivative. The Euler scheme is \(Y_0=0\) and 
+\[
+ Y_{i+1}=Y_i+\Delta_i b(t_i,Y_i)+\sqrt{\Delta_i}\xi_{i+1},
+ \qquad \Delta_i=t_{i+1}-t_i
+\]
+for independent standard Gaussian vectors \(\xi_i\).
+\begin{theorem}\label{thm:main}
+Suppose, for the unitary Fourier transform of \(g\),
+\begin{equation}\label{eq:logmoment}
+ \int_{\RR^d}[1+\log(2+|\xi|)]^3|\widehat g(\xi)|^2d\xi<\infty.
+\end{equation}
+Use the deterministic grid
+\[
+ t_i=T(1-\exp[-i/(n-i)])\quad(0\le i<n),\qquad t_n=T.
+\]
+Then \(H(\rho\,dx\mid\mathcal L(Y_n))\le C/n\) and
+\(\TV(\mathcal L(Y_n),\rho\,dx)\le C'/\sqrt n\), with finite constants depending on the fixed target. The corresponding exact tilted-path versus Euler-interpolation entropy is also \(O(1/n)\).
+In particular the grid applies to every \(g\in H^s(\RR^d)\) with \(0<s\le1\), without knowing \(s\). Alternatively in that Sobolev class, the power-graded grid \(t_i=T[1-(1-i/n)^m]\), \(m>1/s\) and \(m>1\), gives the same bounds.
+\end{theorem}
+This grid is one explicit theoretical choice independent of the regularity exponent. Its very small last steps may require numerical care; no claim of finite-precision stability or computational drift-estimation error is made.
+
+\section{A heat Fisher spectral bound}
+For spatial standard deviation \(\sigma>0\), let \(\Gamma_\sigma\) denote the Gaussian density of covariance \(\sigma^2I_d\), and \(F_\sigma=\rho*\Gamma_\sigma\). Let \(I(F)=\int |\nabla F|^2/F\,dx\) be ordinary Fisher energy.
+\begin{lemma}\label{lem:fisher}
+For every probability density \(\rho\), with \(g=\sqrt\rho\),
+\[
+ I(F_\sigma)\le C_d\sigma^{-2}
+ \int_{\RR^d}\min(1,\sigma^2|\xi|^2)|\widehat g(\xi)|^2d\xi.
+\]
+In particular if \(g\in H^s,\ 0<s\le1\), this is at most
+\(C_d\sigma^{2s-2}\|g\|_{\dot H^s}^2\).
+\end{lemma}
+\begin{proof}
+Let \(Z,Z'\) be independent Gaussians of covariance \(\sigma^2I_d\). For fixed \(x\), write \(A=g(x-Z)\), \(c=\E A\). Then \(F_\sigma(x)=\E A^2\) is finite and positive. The Gaussian score gives
+\[
+ \nabla F_\sigma(x)=-\sigma^{-2}\E[Z(A^2-c^2)]
+\]
+because \(\E Z=0\); differentiation of the convolution is valid for \(\rho\in L^1\) and bounded Gaussian derivative. By Cauchy--Schwarz and \(\E(A+c)^2=\E A^2+3c^2\le4\E A^2\),
+\[
+ \frac{|\nabla F_\sigma|^2}{F_\sigma}
+ \le4\sigma^{-4}\E[|Z|^2(A-c)^2]
+ \le4\sigma^{-4}\E[|Z|^2(g(x-Z)-g(x-Z'))^2],
+\]
+the last inequality conditional Jensen with the independent copy. Integrate over \(x\) by Tonelli, and use Plancherel on translations, obtaining
+\[
+ I(F_\sigma)\le4\sigma^{-4}\int|\widehat g(\xi)|^2
+       \E[|Z|^2|e^{-i\xi\cdot Z}-e^{-i\xi\cdot Z'}|^2]\,d\xi.
+\]
+The expectation is bounded by \(4d\sigma^2\), and separately by
+\(\E |Z|^2|\xi\cdot(Z-Z')|^2\le C_d\sigma^4|\xi|^2\) by Gaussian fourth moments. Combine these bounds to obtain the multiplier. For \(0<s\le1\), \(\min(1,a)\le a^s\) gives the final assertion.
+\end{proof}
+This elementary heat estimate uses classical semigroup differentiation, Jensen and Fourier translation inequalities; our principal claim is its consequence for the terminal drift discretization.
+
+\section{Tilted drift at noncompact targets}
+Let \(P\) be Wiener measure on continuous paths with coordinate \(X_t\), usual augmented filtration \(\mathcal F_t\), and \(dP^f/dP=f(X_T)\), a probability measure. For \(0<t<T\), the kernel ratio \(p_{T-t}(x,y)/G_T(y)\), locally uniformly in \((t,x)\), is bounded by \(C e^{-c|y|^2}\), by the strictly negative quadratic coefficient in \(y\). Derivatives introduce only polynomial factors on compact subsets of \((0,T)\times\RR^d\). Multiplying by \(\rho(y)\) justifies heat smoothing, positivity and the backward heat equation for \(h\). The density martingale \(M_t=h(t,X_t)=\E_P[f(X_T)\mid\mathcal F_t]\) for \(0<t<T\) has \(M_0=1\) and \(M_\epsilon\to1\) almost surely as \(\epsilon\downarrow0\) in its continuous version, by the Wiener filtration martingale property. At every finite interior time its restriction is strictly positive.
+
+Under \(P^f\), the endpoint \(Y=X_T\) has density \(\rho\) and the conditional path given \(Y\) is an ordinary Brownian bridge. In particular
+\begin{equation}\label{eq:bridge}
+ X_t\overset d=(t/T)Y+\sqrt{t(T-t)/T}\,G,\qquad G\sim N(0,I_d)\text{ independent}.
+\end{equation}
+Let \(v_t=b(t,X_t)\), \(q(t)=\E^f|v_t|^2\). The Gaussian derivative formula gives \(v_t=\E^f[(Y-X_t)/(T-t)\mid\mathcal F_t]\) for \(t>0\), hence Jensen and \eqref{eq:bridge} show
+\[
+ q(t)\le \frac{\E |Y|^2}{T^2}+\frac{dt}{T(T-t)}<\infty.
+\]
+It is uniformly bounded near zero. Put \(v_0=\E Y/T\).
+For \(0<s<t<T\), conditional Bayes and derivative commutation give
+\[
+ \E^f[v_t\mid\mathcal F_s]=
+ \frac{P_{t-s}(\nabla h(t,\cdot))(X_s)}{h(s,X_s)}
+ = v_s .
+\]
+To justify commutation when \(f\) is not Lebesgue integrable, the integral of
+\(p_{t-s}(x,z)|\nabla_z p_{T-t}(z,y)|\) over \(z\) is bounded by
+\(C_{s,t,T}(1+|x-y|)p_{T-s}(x,y)\): use the Gaussian bridge law of \(z\) conditional on \(x,y\) to bound \(|y-z|/(T-t)\). Multiplication by \(f(y)\) and integration is finite by the negative quadratic kernel ratio for \(s>0\). Fubini and derivative convolution are therefore valid. At \(s=0\), the bridge means give \(\E^f v_t=\E Y/T\), and \(\mathcal F_0\) is trivial. Thus \(v\) is an \(L^2\) martingale on each \([0,t']\), \(t'<T\), with locally continuous nondecreasing \(q\) and
+\begin{equation}\label{eq:orth}
+ \E^f|v_t-v_s|^2=q(t)-q(s).
+\end{equation}
+Continuity follows from interior smoothness and uniform integrability of squares via conditional Jensen with a later \(v_{t'}\); at zero use reverse martingale convergence to trivial \(\mathcal F_0\).
+
+For \(0<\epsilon<u<T\), \(M\) is a positive density martingale and Itô gives \(dM_t=M_tv_t\cdot dX_t\) on \([\epsilon,u]\). Girsanov there (using initial density \(M_\epsilon\)) gives Brownian increments of \(W^f_t=X_t-\int_0^t v_s ds\) on that interval. Under \(P^f\) the integral starts at zero legitimately because \(\int_0^u q<\infty\). Continuity of \(W^f\) and \(\epsilon\downarrow0\) give a Brownian motion from zero on every finite horizon \(u<T\). Also Itô's log-density identity on \([\epsilon,u]\) gives
+\[
+ \log M_u-\log M_\epsilon=\int_\epsilon^u v_t\cdot dW^f_t+
+             \tfrac12\int_\epsilon^u|v_t|^2dt.
+\]
+Since \(M_\epsilon\to1\) and the square-energy integral near zero vanishes in expectation, let \(\epsilon\downarrow0\) using \(L^2\) convergence of the stochastic integral. This establishes the finite-time log-density formula at the explicit initialization without imposing any exponential moment.
+
+\section{Entropy identity and drift-energy weighted criterion}
+On any deterministic mesh with left nodes strictly below \(T\), define the adapted constant drift \(\widetilde v_t=b(t_i,X_{t_i})\) for \(t_i\le t<t_{i+1}\). At zero use the initialization in Section 1. Under \(P\) its stochastic exponential is strictly positive and mean one by iterating conditional Gaussian exponential expectations on each step; hence its terminal tilt \(P_E\) is equivalent to \(P\), and the Euler skeleton has law \((Y_i)\). For every \(u<T\), subtract the two finite restriction log densities and substitute \(dX=dW^f+v\,dt\); localization and square-integrability give
+\[
+ H(P^f|_{\mathcal F_u}\mid P_E|_{\mathcal F_u})
+ =\tfrac12\E^f\int_0^u |v_t-\widetilde v_t|^2dt
+ =\tfrac12\int_0^u[q(t)-q(\tau(t))]dt
+\]
+by \eqref{eq:orth}, where \(\tau(t)\) is the left node. As \(u\uparrow T\) these restriction entropies increase to full path entropy: for \(L=dP^f/dP_E\ge0\), its conditional densities converge almost surely and in \(L^1\) to \(L\) since continuous paths generate the terminal sigma-field from the earlier times up to null sets. Conditional Jensen and Fatou for \(x\log x-x+1\ge0\) prove entropy convergence. Consequently when \(\int_0^T q<\infty\), we have the exact extension of the source entropy identity \cite[Eq.~(15)]{KN}:
+\begin{equation}\label{eq:ent}
+ H(P^f\mid P_E)=\tfrac12\sum_{i<n}\int_{t_i}^{t_{i+1}}[q(t)-q(t_i)]dt .
+\end{equation}
+This does not require terminal equivalence or a finite terminal score.
+
+\begin{lemma}\label{lem:universal}
+For nondecreasing locally finite \(q\ge0\), the universal grid in Theorem \ref{thm:main} has quadrature error in \eqref{eq:ent} of order \(1/n\) whenever
+\begin{equation}\label{eq:J}
+ J_q=\int_0^T q(T-u)[1+\log(T/u)]^2du<\infty.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put \(u_i=T-t_i\), \(\ell(u)=1+\log(T/u)\), \(w(u)=u\ell(u)^2\), and \(k=n-i\). For \(i<n-1\), \(u_i/u_{i+1}=\exp(n/[k(k-1)])\). Consider early intervals \(k\ge K=\lceil2\sqrt n\rceil+1\), ignoring bounded small \(n\) where the final bound follows by increasing its constant. Their ratios are at most \(e\), so
+\[
+ \Delta_i\le C u_{i+1}\frac{n}{k(k-1)}
+       \le \frac Cn u_{i+1}\ell(u_{i+1})^2.
+\]
+Although \(w\) need not be monotone, for \(u_{i+1}\le u\le u_i\) the ratio bound implies \(\ell(u_{i+1})\le \ell(u)+1\le2\ell(u)\), hence \(w(u_{i+1})\le4w(u)\). Thus the quadrature error on an early interval is bounded by
+\(C/n\int_{(t_i,t_{i+1}]}w(T-t)dq(t)\).
+The full weighted Stieltjes integral is finite by integration by parts: \(|w'(u)|\le C\ell(u)^2\), and the boundary term vanishes since monotonicity of \(q\) gives
+\[
+ u\ell(u)^2 q(T-u)\le2\int_{u/2}^{u}q(T-v)\ell(v)^2dv\longrightarrow0.
+\]
+Its initial boundary term is finite as well. The remaining terminal intervals lie inside \(u\le u_* = T\exp(1-n/(K-1))=O(e^{-c\sqrt n})\). There \(\ell(u_*)^2\ge c'n\) for large \(n\), and their summed quadrature error is at most
+\[
+ \int_0^{u_*}q(T-u)\,du\le \ell(u_*)^{-2}J_q=O(1/n).
+\]
+This also includes the final step. The early sum and terminal block prove the estimate.
+\end{proof}
+
+\section{Fractional and logarithmic bridge energies}
+By \eqref{eq:bridge},
+\[
+ \rho_t(x)=(T/t)^d(\rho*\Gamma_{\sigma_t})(Tx/t),\quad
+ \sigma_t^2=T(T-t)/t,\quad
+ b(t,x)=\nabla\log\rho_t(x)+x/t .
+\]
+Near \(T\), the scale factors are bounded and \(\E^f|X_t|^2/t^2\) is bounded by the second moment hypothesis. Write \(u=T-t\), so \(\sigma_t^2\) is comparable to \(u\). Lemma \ref{lem:fisher} gives
+\[
+ q(T-u)\le C+\frac C u\int_{\RR^d}\min(1,u|\xi|^2)|\widehat g(\xi)|^2d\xi
+\]
+near \(u=0\); away from zero \(q\) is bounded. To verify \eqref{eq:J}, use Tonelli and, for \(A=T|\xi|^2\), the kernel estimate
+\[
+ \int_0^1\frac{(1+\log(1/z))^2}{z}\min(1,Az)\,dz
+ \le C[1+\log(2+A)]^3.
+\]
+For \(A\le1\) the integral is bounded by \(A\int_0^1(1+\log(1/z))^2 dz\). For \(A>1\), split at \(z=1/A\): the first part after substituting \(z=w/A\) is at most \(C(1+\log A)^2\), and the second equals \(((1+\log A)^3-1)/3\). This proves the estimate for all frequencies. Assumption \eqref{eq:logmoment} provides the required finite weighted integral. Lemma \ref{lem:universal} and \eqref{eq:ent}, endpoint entropy contraction and Pinsker now prove Theorem \ref{thm:main} for the universal grid.
+
+In the fractional class \(g\in H^s\), Lemma \ref{lem:fisher} gives the sharper envelope \(q(T-u)\le C u^{s-1}\), after increasing constants away from the terminal. A power-graded grid with \(m>1/s\) gives the same rate directly. Indeed put \(b_0=1-1/m>1-s\). Its nonfinal steps obey \(\Delta_i\le C/n\,(T-t_{i+1})^{b_0}\); their summed error is bounded by \(C/n\int (T-t)^{b_0}dq(t)<\infty/n\) by integration by parts. The final integral is \(O(n^{-ms})=O(1/n)\). Every \(H^s\) target also satisfies \eqref{eq:logmoment}, so the universal grid does not require knowing \(s\).
+
+\paragraph{Strictness of the logarithmic assumption.}
+To see that \eqref{eq:logmoment} genuinely need not imply positive Sobolev regularity, take a nonconstant nonnegative smooth bump \(\varphi\) supported in \((-1/4,1/4)\), with \(\|\varphi\|_2=1\). In dimension one put \(x_k=2^{-k}\), \(a_k=k^{-5}\), \(\ell_k=e^{-k^2}\), for \(k\ge2\), and
+\[
+ g_k(x)=a_k\ell_k^{-1/2}\varphi((x-x_k)/\ell_k),\qquad
+ g=\frac{\sum_{k\ge2}g_k}{(\sum_{k\ge2}a_k^2)^{1/2}} .
+\]
+The supports are disjoint intervals in a bounded set, so \(g^2\) is a compactly supported probability density. By Fourier scaling, the weighted log-cubed squared norm of \(g_k\) is
+\[
+ a_k^2\int [1+\log(2+|\zeta|/\ell_k)]^3
+                         |\widehat\varphi(\zeta)|^2d\zeta .
+\]
+Its square root is at most \(C a_k(1+k^3)\) by the rapid decay of \(\widehat\varphi\), summable in \(k\). The triangle inequality in weighted Fourier space proves \eqref{eq:logmoment}. However, for every \(0<s<1\), restricting the fractional Sobolev difference seminorm to pairs of points within the \(k\)th bump interval already contributes \(c_s a_k^2\ell_k^{-2s}\), up to the fixed normalization, where \(c_s>0\) since \(\varphi\) is nonconstant. These contributions are unbounded as \(k\to\infty\). Hence \(g\notin H^s\) for every \(s>0\), while Theorem \ref{thm:main} still applies.
+
+\section{Rough-domain boundary consequence}
+Suppose \(D\) is bounded open with inner collar volume
+\[
+ |\{x\in D:\operatorname{dist}(x,\partial D)<a\}|\le C a^\gamma,\quad \gamma>0.
+\]
+This includes bounded Lipschitz and piecewise smooth domains with a uniform linear inner collar bound. Let \(\rho\) be positive and locally Lipschitz inside, zero outside, with
+\(c_-r^\beta\le\rho\le c_+r^\beta\), \(|\nabla\rho|\le C r^{\beta-1}\) near the boundary, \(r=\operatorname{dist}(x,\partial D)\), and \(\eta=\beta+\gamma>0\).
+Dyadic collar bands give \(\int_{r<a}\rho\le C a^\eta\); indeed each band \(a2^{-k-1}\le r<a2^{-k}\) has weighted mass at most \(C(a2^{-k})^{\beta+\gamma}\), summable. For \(g=\sqrt\rho\) define \(g_a=g\min(1,r/a)\) inside and zero outside. Then
+\[
+ \|g-g_a\|_2^2\le C a^\eta,\qquad
+ \|\nabla g_a\|_2^2\le C
+ \begin{cases}
+ a^{\eta-2},&\eta<2,\\
+ 1+|\log a|,&\eta=2,\\
+ 1,&\eta>2 .
+ \end{cases}
+\]
+For the gradient, interior compact sets have finite energy; on the collar \(|\nabla g|^2\le C r^{\beta-2}\). Below \(r=a\) the tapered term is bounded by \(C a^{-2}r^\beta\); above, dyadic integration of \(r^{\beta-2}\) gives the bound. The zero extension lies in \(H^1\) without any boundary smoothness: first multiply \(g_a\) by a distance cutoff vanishing for \(r\le\epsilon\) and one for \(r\ge2\epsilon\), derivative at most \(C/\epsilon\). For \(\epsilon<a/2\) the removed \(L^2\) mass is \(O(a^{-2}\epsilon^{\eta+2})\) and derivative error, including cutoff term, \(O(a^{-2}\epsilon^\eta)\). The truncated functions are supported compactly inside \(D\), and converge in \(H^1\) as \(\epsilon\downarrow0\). If \(\eta>2\), the bounded \(H^1\) norms of \(g_a\) and \(L^2\) convergence as \(a\downarrow0\) give \(g\in H^1\).
+
+For small translation \(z\), choose \(a=|z|\). The \(H^1\) translation inequality yields
+\[
+ \|g(\cdot+z)-g\|_2^2\le C\bigl(\|g-g_a\|_2^2+
+                           |z|^2\|\nabla g_a\|_2^2\bigr).
+\]
+The bounds above imply \(g\in H^s\) for every \(0<s<\min(1,\eta/2)\), by the fractional difference characterization (also obtained by Plancherel and Tonelli). At \(\eta=2\) the logarithmic factor is integrable for every \(s<1\); large translations are controlled by the \(L^2\) norm. Thus the universal grid applies, and the simpler power mesh is valid for \(m>\max(1,2/\eta)\). This covers the source smooth boundary orders, also piecewise smooth corners for rates (not their conjectured leading constants).
+
+\section*{Scope and related work}
+The generic heat/Fourier and graded mesh techniques are not claimed first. Kaneko--Nakano \cite{KN} supply the entropy approach and polynomial boundary question. Wang--Zhang \cite{WZ} and Lin--Wang--Zhang \cite{LWZ} obtain smooth positive-target TV and higher-order Wasserstein bounds, respectively. Ren--He--Ouyang \cite{RHO} use a graded cutoff grid in a proposal-reuse setting, not the singular-terminal exact-drift TV estimate here. Our contribution is a sufficient fractional or logarithmic Hellinger condition for the unregularized square-root TV upper rate with one exact universal mesh, including noncompact finite-second-moment targets under the explicit initial convention. No minimax, matching lower, finite-precision or drift-integration complexity assertion. Two independent internal mathematical reviews passed the stated proofs; priority provisional, no external peer review or Lean check asserted. Developed with substantial AI assistance.
+\begin{thebibliography}{9}\raggedright
+\bibitem{KN} T. Kaneko and Y. Nakano, \emph{Total variation bounds for Schrödinger--Föllmer sampling of boundary-vanishing densities}, arXiv:2611.02542v1, 2026.
+\bibitem{WZ} X. Wang and X. Zhang, \emph{Total variation error bounds for Schrödinger-Föllmer samplers}, arXiv:2611.12447v1, 2026.
+\bibitem{LWZ} H. Lin, X. Wang and X. Zhang, \emph{Accelerated Schrödinger-Föllmer samplers}, arXiv:2605.26800v1, 2026.
+\bibitem{RHO} X. Ren, Z. He and D. Ouyang, \emph{Likelihood-Free Schrödinger--Föllmer Sampling for Bayesian Inference with Fixed-Proposal Reuse}, arXiv:2611.01271v1, 2026.
+\end{thebibliography}
+\end{document}
+

@@ -8,3 +8,6 @@ Exact-drift Euler with quadratic time grid t_i=T[1−(1−i/n)^2] gives path/ter
 
 Prior uniform positive smooth SF results and Ren–He–Ouyang graded cutoff grid credited. No first generic grid claim. Source-specific upper rate priority provisional, no external peer review or Lean proof.
 
+
+
+[Universal regularity-agnostic grid under logarithmic Hellinger regularity](UniversalGridLogHellinger/README.md): much broader finite-second-moment targets and log³ Fourier square-root moment, same upper rate without exponent input or compact support.

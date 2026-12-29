@@ -1,0 +1,6 @@
+# Verification
+
+Frozen fractional theorem 14369B, universal grading 3683B, logarithmic weighted theorem 5367B. Independent root/prior HARD proof checks include Gaussian-score CS/Jensen, fractional translation and weighted min multiplier, noncompact kernel ratio/absolute Fubini, explicit mean initialization, L² martingale and Girsanov from positive time down to zero, terminal restriction entropy, rough-domain taper H¹ and fractional collar. Universal early ratio weight comparability (not global monotonicity of w), Stieltjes derivative and terminal tiny interval. Log³ Fourier Tonelli split and monotone q boundary term, weighted terminal block. Strict disjoint compact bump example independently verified by both root and prior. No Lean.
+
+Source-specific priorities 2026-12-29: source Assumption1.3 and §5; current/source/historical queries no matching fractional/logarithmic target exact graded SF theorem. Classical heat convolution/Fourier/Besov and nonuniform meshes acknowledged, not first generic inequality claim. Wang–Zhang2611.12447 and Lin–Wang–Zhang2605.26800 positive smooth targets, Ren–He–Ouyang2611.01271 §V graded cutoff grid not singular terminal guarantee. Two clean TeX passes, visual inspection. No optimality, external peer review or finite precision/MC cost.
+
