@@ -7,3 +7,5 @@ For fixed atom ratio K>1, the minimax expected sample complexity of unknown-supp
 [Companion exact upper/lower uniformization theorem](../Duvignau-UnknownSupport-BiasedOracle-SharpExactUniformization-20261229/README.md).
 
 **Status:** internally audited mathematical proof; not external peer review or absolute priority determination.
+
+[Lean verification of finite sampling posterior and sharp scalar total-variation bound](../Duvignau-UnknownSupport-BiasedOracle-SharpExactUniformization-20261229/Lean-Finite-Posterior/README.md). 13 actual declarations and 26 standard-triplet axiom reports in two fresh pinned builds, standalone importer passed. Literal finite completion-set posterior sums, binomial high/low odds, floor/ceiling short-transcript estimate and finite stopped-mixture linear lower bound under explicit likelihood/uniform-output assumptions are formalized. The arbitrary finite atom-vector one-draw TV upper inequality and scalar sharpness at θ=1/(√K+1) are formalized. Infinite stopping/measure conditioning, guessed-label approximate lower, uniform small-γ Eden argument and Bernoulli factory remain prose; no full formalization claim.
