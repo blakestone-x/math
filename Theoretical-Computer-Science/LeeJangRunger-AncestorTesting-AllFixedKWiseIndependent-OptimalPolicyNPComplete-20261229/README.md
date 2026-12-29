@@ -12,3 +12,5 @@ Source: Lee–Jang–Runger, arXiv:2612.41590v1, Section 5; full mutual independ
 
 AI-assisted independent research; external peer review is not claimed. No approximation or growing-k claim.
 
+
+- [Lean finite Möbius and first-hit core](lean/README.md): 12 checked declarations, including lower moment preservation, joint assignment identity and max-rank conversion. Full NP reduction remains audited prose.

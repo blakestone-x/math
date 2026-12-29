@@ -7,3 +7,5 @@ Negative answer to the ordinary Fishburn moment property listed as an open quest
 The proof uses a Gamma-mixture representation and analytic continuation to contradict the Stieltjes-transform sign in the upper half-plane, then the classical Schmüdgen moment-determinacy theorem. Source strange identities, Euler product positivity, classical determinacy and prior work are credited. No claim for the order-zero G family, reciprocal substitutions or arbitrary knots.
 
 Two independent mathematical audits reviewed the analytic proof, and independently checked the stronger Hamburger consequence. The optional exact rational witness was independently reproduced; run `python verify.py` using Python 3 standard library. The all-parameter proof is analytic, not dependent on a numerical experiment. AI assistance disclosed; no Lean or external peer-review claim, priority provisional.
+
+- [Every finite tail and no finite repair](AllFiniteShifts/README.md): a separately dual-audited three-page companion extends the Hamburger obstruction to every shifted sequence and every finite modification.
