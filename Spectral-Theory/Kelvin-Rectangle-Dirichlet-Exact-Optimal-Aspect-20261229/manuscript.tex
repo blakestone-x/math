@@ -1,0 +1,647 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\N}{\mathbb N}
+\title{\textbf{Exact higher-index Dirichlet eigenvalue ratios\\ and optimal aspect ratios of rectangles}}
+\author{Stone Mathematical Research}
+\date{29 December 2026}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine, for every positive integer \(m\), the maximum of the
+Dirichlet Laplacian ratio \(\lambda_{2m}/\lambda_m\) over all planar
+rectangles:
+\[
+\max_R\frac{\lambda_{2m}(R)}{\lambda_m(R)}
+=\frac{16m^2-1}{7m^2-1}.
+\]
+The unique maximizing shape up to similarity has long-to-short side
+ratio \(\sqrt{(4m^2-1)/3}\). In particular, the sharp index-independent
+constant is \(5/2\), and the sharp uniform large-index limit is \(16/7\).
+For disjoint unions of rectangles of finite total area, the sharp
+constant is instead \(5/2\) at every index. The proof separates the
+one-transverse-mode regime, where the optimization is analytic,
+from all remaining aspects and scales, where a stronger counting
+inequality at the factor \(16/7\) follows from a uniform integral
+estimate and finite exact arithmetic certificates. We give the
+complete executable verification and an alternative analytic argument
+for the thin regime.
+\end{abstract}
+
+\section{Introduction}
+
+For an open set with compact Dirichlet resolvent, write
+\[
+0<\lambda_1\leq\lambda_2\leq\cdots
+\]
+for eigenvalues of the Friedrichs Dirichlet Laplacian, repeated
+according to multiplicity. Payne, Pólya and Weinberger \cite{PPW}
+initiated the study of sharp eigenvalue-ratio bounds. The classical
+first-ratio conjecture was resolved by Ashbaugh and Benguria
+\cite{ABfirst}; its optimal constant in dimension two is
+\(j_{1,1}^2/j_{0,1}^2\). Higher-index estimates were developed
+in \cite{ABhigher,ABdoubling}. In particular, Ashbaugh's
+Problem~3 \cite[p.~15]{Ashbaugh} asked whether the same bound
+holds for \(\lambda_{2m}/\lambda_m\) at every index.
+
+He, Tang and Zhang \cite[Theorem~1.2]{HTZ} disproved this
+higher-index conjecture for all \(m\geq3\), with nonconvex smooth
+planar examples having ratio greater than \(13/5\).
+Their introduction specifically leaves open the possibility
+of bounds within more restricted geometric classes.
+Funano \cite[Lemma~3.1]{Funano} obtained a nonsharp uniform result
+on pairs of eigenvalues of orthotopes, and related bounds on
+convex domains. Current results on consecutive eigenvalue ratios
+\cite{HuangConsecutive} and sums of the first eigenvalue ratios
+\cite{HuangSum} deal with different inequalities.
+
+For rectangles, exact spectral separation reduces the problem to
+quarter-ellipse lattice counts. We go beyond a uniform doubling
+bound by determining the optimal ratio and the optimizing aspect
+at each index. Our result is as follows.
+
+\begin{theorem}\label{thm:main}
+Let \(R\subset\mathbb R^2\) be an open rectangle with positive finite
+side lengths \(a\geq b\). Then, for each integer \(m\geq1\),
+\begin{equation}\label{eq:main}
+\frac{\lambda_{2m}(R)}{\lambda_m(R)}
+\ \leq\ C_m:=\frac{16m^2-1}{7m^2-1}.
+\end{equation}
+Equality holds if and only if
+\begin{equation}\label{eq:aspect}
+\frac{a}{b}=\sqrt{\frac{4m^2-1}{3}}.
+\end{equation}
+In particular, the maximizing rectangle is unique up to similarity
+and exchange of side labels.
+\end{theorem}
+
+\begin{corollary}\label{cor:uniform}
+For individual rectangles the sharp constant uniform in both shape
+and index is \(C_1=5/2\), attained only by a square at \(m=1\).
+Furthermore
+\[
+\lim_{m\to\infty}\max_R
+\frac{\lambda_{2m}(R)}{\lambda_m(R)}=\frac{16}{7}.
+\]
+If \(\Omega\) is a nonempty finite or countable disjoint union of planar
+open rectangles having finite total area, then
+\[
+\lambda_{2m}(\Omega)\leq\frac52\lambda_m(\Omega).
+\]
+For this union class, \(5/2\) is sharp at every fixed \(m\).
+\end{corollary}
+
+Theorem~\ref{thm:main} is not a statement about arbitrary convex
+domains. Also, the index-dependent constant \(C_m\) is \emph{not}
+valid for arbitrary disjoint unions when \(m>1\). We distinguish the
+two assertions throughout.
+
+\section{Spectral normalization and regimes}
+
+By separation of variables, a rectangle with sides \(a\geq b>0\)
+has eigenvalues
+\[
+\pi^2\left(\frac{i^2}{a^2}+\frac{j^2}{b^2}\right),
+\qquad (i,j)\in\N^2.
+\]
+After removing the common factor \(\pi^2/b^2\), the spectrum becomes
+\begin{equation}\label{eq:spectrum}
+r i^2+j^2,\qquad r=(b/a)^2\in(0,1].
+\end{equation}
+Each ordered pair contributes one mode, even when two pairs give the
+same value.
+
+For normalized energy \(E>0\), let \(N(E)\) count eigenvalues
+not exceeding \(E\), and \(N_{<}(E)\) those strictly below \(E\).
+Introduce the axes
+\[
+ A^2=\frac{E}{r},\qquad B^2=E,
+\]
+so \(A\geq B\). Thus \(N(E)\) counts positive integer pairs
+in the closed ellipse \(i^2/A^2+j^2/B^2\leq1\).
+For the index \(m\) under consideration we take \(E=\lambda_m\)
+in normalized units, so \(N(E)\geq m\).
+
+Our main reduction is to prove, in the regime \(B\geq2\), a stronger
+uniform estimate
+\begin{equation}\label{eq:thick}
+ N((16/7)E)\geq2N(E).
+\end{equation}
+Since
+\[
+ C_m=\frac{16}{7}+\frac{9}{7(7m^2-1)}>\frac{16}{7},
+\]
+this proves a strict inequality in \eqref{eq:main} throughout
+that regime, including all possible spectral multiplicities.
+The remaining case \(B<2\) has only the first transverse row
+\(j=1\) below or at \(E\); it will yield both the optimum and its
+unique equality case.
+
+\section{The thick regime: uniform large-axis estimate}
+
+Set \(c=16/7,\ k=\sqrt c\), and define
+\[
+ F(B)=\sum_{1\leq j\leq B}\sqrt{1-j^2/B^2},
+ \qquad \delta(B)=kF(kB)-2F(B).
+\]
+By counting allowed positive integers in each horizontal row,
+\[
+ N(E)\leq A F(B),\qquad
+ N_{<}(cE)\geq kA F(kB)-\lfloor kB\rfloor .
+\]
+The second inequality uses the elementary fact that the number of
+positive integers strictly smaller than \(x\geq0\) is at least
+\(x-1\). It remains valid if \(x\) is an integer or zero, so boundary
+modes introduce no exception. Consequently,
+\begin{equation}\label{eq:rowgap}
+ N_{<}(cE)-2N(E)\geq A\delta(B)-\lfloor kB\rfloor.
+\end{equation}
+
+\begin{lemma}\label{lem:profile}
+For every real \(B\geq2\), one has
+\[
+24\delta(B)>\lfloor kB\rfloor.
+\]
+\end{lemma}
+
+\begin{proof}
+The monotone function \(x\mapsto\sqrt{(1-x^2/B^2)_+}\)
+on \([0,\infty)\) has value \(1\) at zero and integral \(\pi B/4\).
+Comparison of right and left integral sums gives
+\[
+\frac{\pi B}{4}-1\leq F(B)\leq\frac{\pi B}{4}.
+\]
+Since \(k^2=16/7\), it follows that
+\[
+\delta(B)\geq \frac{\pi B}{14}-k.
+\]
+For \(B\geq10\), using the rational bounds
+\(\pi>157/50\) and \(k<189/125\), we obtain
+\[
+24\delta(B)-\lfloor kB\rfloor
+>24\left(\frac{157 B}{700}-\frac{189}{125}\right)
+-\frac{189}{125}B>0.
+\]
+The last expression is increasing and strictly positive at \(B=10\).
+The bound on \(\pi\) follows from Machin's formula and the alternating
+arctangent series; the bound on \(k\) follows by squaring.
+
+It remains to treat \(2\leq B\leq10\). Put \(x=B^2\). Then
+\begin{equation}\label{eq:rootprofile}
+B\delta(B)=
+\sum_{j\geq1}\sqrt{(16x/7-j^2)_+}
+-2\sum_{j\geq1}\sqrt{(x-j^2)_+}.
+\end{equation}
+Both sums are finite. Each root term is increasing in \(x\).
+Cover \([4,100]\) with the \(96{,}000\) closed intervals
+\[
+\left[\frac{\ell}{q},\frac{\ell+1}{q}\right],
+\qquad q=1000,\quad 4000\leq\ell<100000 .
+\]
+Evaluate lower bounds for the first sum at the left endpoint and
+upper bounds for the second at the right endpoint. For a rational
+radicand \(y\geq0\) and scale \(M=10^7\), exact integer square root
+gives an enclosure
+\[
+\frac{\operatorname{isqrt}(\lfloor M^2y\rfloor)}{M}
+\leq \sqrt y
+<\frac{\operatorname{isqrt}(\lfloor M^2y\rfloor)+1}{M},
+\]
+where \(\operatorname{isqrt}(n)=\lfloor\sqrt n\rfloor\).
+This enclosure holds because
+\(\lfloor\sqrt{\lfloor z\rfloor}\rfloor=\lfloor\sqrt z\rfloor\)
+for all \(z\geq0\).
+
+Denote the integer numerators of the two sums so bounded by
+\(S_\ell\) and \(T_\ell\), respectively. Let
+\[
+ J_\ell=\left\lfloor
+ \sqrt{\frac{16(\ell+1)}{7q}}\right\rfloor,\qquad
+ U_\ell=\operatorname{isqrt}
+ \left(\left\lfloor \frac{M^2(\ell+1)}{q}\right\rfloor\right)+1.
+\]
+Then \(J_\ell\geq\lfloor kB\rfloor\), \(U_\ell/M>B\)
+throughout that interval. The exact certificate in
+Appendix~\ref{app:code} verifies
+\begin{equation}\label{eq:interval}
+24(S_\ell-2T_\ell)-J_\ell U_\ell>0
+\end{equation}
+for all \(96{,}000\) intervals. Its minimum integer margin is
+\(282{,}657{,}392\). In particular, \eqref{eq:interval}
+lower bounds \(M(24B\delta(B)-B\lfloor kB\rfloor)\) by a
+positive quantity. Division by \(MB>0\) gives the claimed result.
+\end{proof}
+
+It follows from \eqref{eq:rowgap} and Lemma~\ref{lem:profile} that
+\[
+N_{<}(cE)>2N(E)\quad\text{whenever }A\geq24,\ B\geq2.
+\]
+In particular, \eqref{eq:thick} holds in this entire unbounded
+parameter regime, uniformly in the aspect ratio.
+
+\section{The thick regime: exact compact arrangement}
+
+Suppose now \(B\geq2\), \(A<24\), and \(E\) is a normalized source
+eigenvalue \(E=ru^2+v^2\) with positive integer \(u,v\).
+We must have
+\[
+u^2+v^2<576,\qquad
+r\in[r_0,1],\qquad
+r_0=\max\left\{\frac{v^2}{576-u^2},
+                  \frac{4-v^2}{u^2}\right\}.
+\]
+The constraints retain both \(A\leq24\) and \(B\geq2\);
+including the endpoint \(A=24\) is harmless. Exactly \(423\)
+source pairs have nonempty intervals. Within each such interval
+the source count is exhausted by \(1\leq i,j\leq23\), and the
+target count by \(1\leq i,j\leq36\), since
+\(24\sqrt{16/7}<37\). Using index \(37\) as well in the
+target certificate is harmless.
+
+For fixed \(u,v\), the two counting functions at \(E,cE\)
+are sums of integer-linear indicators in the parameter \(r\):
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+source & \(r(i^2-u^2)+(j^2-v^2)\leq0\)\\
+target & \(r(7i^2-16u^2)+(7j^2-16v^2)\leq0\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each nonconstant indicator changes sign at a rational breakpoint.
+Collect all breakpoints in \([r_0,1]\) and both endpoints, sort
+as exact fractions, and test each breakpoint and the mediant
+of every consecutive pair of distinct fractions.
+The mediant lies strictly between them, and all indicator signs
+are constant on that open interval. Testing endpoints
+with nonstrict inequalities accounts for every multiplicity and
+simultaneous crossing. This procedure covers all real values of
+\(r\) in the interval, rather than a sampled grid of aspects.
+
+At a rational test point \(r=p/q\) with \(p,q>0\), set
+\(K=pu^2+qv^2\). The source count is
+\[
+\#\{(i,j)\in\N^2:pi^2+qj^2\leq K\},
+\]
+and the target count replaces \(p,q,K\) by \(7p,7q,16K\).
+For any positive integer coefficients \(P,Q\) and integer \(K'\),
+the exact row formula is
+\[
+\sum_{1\leq j\leq
+ \operatorname{isqrt}(\lfloor(K'-P)/Q\rfloor)}
+\operatorname{isqrt}\left(\left\lfloor
+ \frac{K'-Qj^2}{P}\right\rfloor\right),
+\]
+interpreted as zero if \(K'<P+Q\).
+A strict count is obtained by replacing \(K'\) by \(K'-1\).
+
+The direct exact certificate gives:
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+source index pairs & 423\\
+rational vertices (summed over sources) & 115,884\\
+mediants of consecutive vertices & 115,461\\
+total count checks & 231,345\\
+minimum \(N(cE)-2N(E)\) & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are no negative count differences. This proves
+\eqref{eq:thick} for \(A<24,\ B\geq2\), and hence for
+the entire thick regime. Because \(c<C_m\), no equality for
+Theorem~\ref{thm:main} can arise here. In particular the boundary
+\(B=2\) has been included, so it does not cause a gap in the argument.
+
+\section{The thin regime: exact optimization}
+
+Assume \(B^2=E<4\). All eigenvalues with \(j\geq2\) are at least
+\(4+r>4\), so the source eigenvalue \(E=\lambda_m\) is uniquely
+\[
+x:=1+r m^2<4.
+\]
+The first row contributes exactly \(m\) eigenvalues at or below
+\(x\). At the target scale \(cx\), with \(c=16/7\), define the
+horizontal row widths
+\[
+U=m\sqrt{\frac{cx-1}{x-1}},\qquad
+V=m\sqrt{\frac{cx-4}{x-1}}\quad(x>7/4).
+\]
+If \(x\leq7/4\), then \(U\geq2m\), so the first row alone gives
+\(\lambda_{2m}\leq c x<C_m x\). Consider \(7/4<x<4\).
+In this range \(V>0\), and the key relation is
+\begin{equation}\label{eq:width}
+U^2+\frac34 V^2=4m^2 .
+\end{equation}
+
+\subsection{When the second row contains a target mode}
+
+The fraction \((cx-4)/(x-1)\) is increasing in \(x\), and its
+value at \(x=4\) is \(12/7<16/9\). Thus \(V<4m/3\).
+If \(V\geq1\), \eqref{eq:width} implies
+\[
+2m-U=\frac{(3/4)V^2}{2m+U}
+\leq\frac{3V^2}{8m}\leq\frac V2\leq\lfloor V\rfloor.
+\]
+The last inequality holds for every \(V\geq1\).
+Since \(2m-\lfloor V\rfloor\) is an integer, it follows that
+\[
+\lfloor U\rfloor+\lfloor V\rfloor\geq2m.
+\]
+The first two transverse rows therefore suffice for the target
+counting inequality. Again \(\lambda_{2m}\leq c x<C_m x\).
+
+\subsection{When the second row is still absent}
+
+It remains to handle \(0<V<1\). Then
+\[
+U^2>4m^2-\frac34>(2m-1)^2.
+\]
+Thus at least the first \(2m-1\) eigenvalues of the first row lie
+strictly below \(cx\). Meanwhile the first eigenvalue of the second
+row, \(4+r\), lies strictly above \(cx\), since \(V<1\).
+The higher rows start still later. Consequently the next
+eigenvalue is precisely
+\begin{equation}\label{eq:next}
+\lambda_{2m}=\min\{1+4rm^2,\ 4+r\}
+           =\min\{4x-3,\ 4+r\}.
+\end{equation}
+This is an identity, not a bound: below the minimum in
+\eqref{eq:next} there are exactly \(2m-1\) first-row modes
+and no mode from another row, while at the minimum there is
+at least one further mode.
+
+Dividing by \(x\) and using \(r=(x-1)/m^2\), the ratio is the
+minimum of the strictly increasing and strictly decreasing
+functions
+\[
+f(x)=4-\frac3x,\qquad
+g(x)=\frac{1}{m^2}+\frac{4-1/m^2}{x}.
+\]
+They meet at the unique point
+\begin{equation}\label{eq:cross}
+ x_*=\frac{7m^2-1}{4m^2-1},\qquad
+ r_*=\frac{x_*-1}{m^2}=\frac{3}{4m^2-1}.
+\end{equation}
+The point belongs to the admissible regime:
+\(7/4<x_*\leq2<4\), \(0<r_*\leq1\), and at \(x_*\)
+one has \(V^2=4/7<1\). The maximal minimum is
+\[
+f(x_*)=g(x_*)=\frac{16m^2-1}{7m^2-1}=C_m,
+\]
+and strict monotonicity makes it unique. At \(r=r_*\), the
+first mode of the second row and mode \(2m\) of the first row
+tie at \(4+r_*\). Exactly \(2m-1\) eigenvalues are smaller,
+so the tie does not affect the value of \(\lambda_{2m}\).
+
+All other regimes give a strict inequality with constant \(C_m\).
+Equation \eqref{eq:cross} proves both \eqref{eq:main} and
+\eqref{eq:aspect}, completing Theorem~\ref{thm:main}.
+
+\subsection{An independent analytic proof in the thin regime}
+
+There is a useful alternative argument that bypasses the split at
+\(V=1\). In this subsection put \(C=C_m\), using the desired
+index-dependent factor instead of \(c=16/7\).
+For \(0<r<r_*\), the first row gives
+\[
+\frac{\lambda_{2m}}{\lambda_m}
+\leq \frac{1+4rm^2}{1+rm^2}< C
+\]
+by strict increase in \(r\). At \(r=r_*\), equality is established
+by the tie above.
+
+If \(r>r_*\) and \(x=1+rm^2<4\), then \(m\geq2\) and
+\(r<3/m^2\). The widths of the first two rows at \(Cx\) are
+\[
+u(r)=\sqrt{Cm^2+(C-1)/r},\qquad
+v(r)=\sqrt{Cm^2+(C-4)/r}.
+\]
+Both are positive for \(r\in[r_*,3/m^2]\). As functions of \(1/r\),
+the two radicands are affine, and their square roots are concave.
+At \(r_*\) the sum of the widths is \(2m+1\).
+At the other endpoint \(r=3/m^2\), it is
+\[
+m\left(\sqrt{\frac{4C-1}{3}}+
+       \sqrt{\frac{4C-4}{3}}\right)
+\ \geq\ m\left(\sqrt{\frac{19}{7}}+\sqrt{\frac{12}{7}}\right)
+\ >\ \frac52m\ \geq\ 2m+1 .
+\]
+Concavity therefore gives \(u(r)+v(r)>2m+1\) for \(r>r_*\)
+in the thin regime. The strict number of positive integer indices
+in those two rows is at least
+\(u(r)+v(r)-2>2m-1\), hence at least \(2m\). Thus
+\(\lambda_{2m}<C\lambda_m\), independently giving strictness and
+the same unique equality case.
+
+\section{Sharp uniform consequences and rectangular unions}
+
+The constants have the explicit form
+\[
+ C_m=\frac{16}{7}+\frac{9}{7(7m^2-1)}.
+\]
+They decrease strictly with \(m\), starting at \(C_1=5/2\)
+and converging to \(16/7\). All of these maxima are attained
+by the corresponding shapes \eqref{eq:aspect}. This proves the
+individual-rectangle assertions of Corollary~\ref{cor:uniform}.
+
+For completeness, a fixed rectangle has
+\(\lambda_{2m}/\lambda_m\to2\) by the planar Weyl law.
+The larger limit \(16/7\) is uniform over all aspects, where
+the maximizing shapes become increasingly elongated with \(m\).
+
+Now let \(\Omega=\bigsqcup_\alpha R_\alpha\) be a nonempty finite
+or countable disjoint union of positive-area rectangles with finite
+total area. The rectangle inequality \(\lambda_{2m}\leq(5/2)\lambda_m\)
+implies \(N_R((5/2)E)\geq2N_R(E)\) for every \(E>0\):
+if \(N_R(E)=n>0\), apply the inequality to \(n\), and otherwise
+the claim is automatic.
+
+The Dirichlet form on the union decomposes as the orthogonal
+direct sum over its components. Indeed, a compactly supported
+smooth function on \(\Omega\) has support a positive distance
+from the complement and hence meets only finitely many
+rectangles, each containing a ball of a fixed positive radius.
+Finite total area ensures finiteness of this set of rectangles.
+Taking form-norm closures gives the stated orthogonal decomposition.
+Since
+\[
+\lambda_1(R_\alpha)
+=\pi^2(a_\alpha^{-2}+b_\alpha^{-2})
+\geq\frac{2\pi^2}{a_\alpha b_\alpha},
+\]
+only finitely many components can contribute eigenvalues below
+any prescribed energy. The union spectrum is discrete, and its
+counting function is the sum of the component counting functions.
+Summation yields
+\[
+N_\Omega((5/2)E)\geq2N_\Omega(E)
+\]
+and therefore the asserted ratio bound. A union of \(m\)
+identical squares has the first square eigenvalue repeated
+\(m\) times and the second repeated \(2m\) times. Thus equality
+holds at index \(m\) for every prescribed \(m\), proving
+sharpness and completing Corollary~\ref{cor:uniform}.
+
+\section{Verification and limitations}
+
+The computational portion consists only of finite rational and
+integer comparisons in the thick regime. The interval enclosure
+and rational arrangement give exhaustive certificates, rather than
+a numerical search for counterexamples. Independent audits have
+reconstructed the analytic arguments, including the two distinct
+thin-regime proofs above, and have used different interval meshes
+and event-counting algorithms.
+
+For example, independent scaled-root bounds on \(9{,}600\) intervals
+of length \(1/100\), at scale \(7{,}000{,}000\), gave minimum
+positive margin \(196{,}261{,}008\). A separate exact event sweep
+for the compact regime checked \(231{,}334\) closed or right-hand
+scores, with no negative score. It sorted rational events,
+grouped all equal roots, and updated each count at crossings
+using the inclusive endpoint convention, rather than recounting
+at mediants. The small difference in total score count is because
+an endpoint at \(r=1\) which is not a root is already covered
+by the adjoining interval; the continuum coverage is identical.
+A second independent checker used a mesh of $48{,}000$ intervals
+of length $1/500$ at scale $10^6$ and found minimum positive
+integer margin $28{,}240{,}328$. Its direct rational endpoint and
+mediant counts on all $423$ source pairs verified the stronger
+strict target-count bound with minimum strict score zero. It also
+independently proved unique thin equality by a concave quadratic
+bound on the deficit in the first transverse row.
+Additional exact thin-regime enumeration gives \(9{,}714\)
+eigenvalue-order comparisons for indices up to \(150\), all
+consistent with the analytic theorem.
+
+This is an internally independently audited, computer-assisted
+exact proof, not a formal proof-assistant certificate or external
+peer review. Its scope is rectangles and the stated union
+corollary. In particular, no nonrectangular convex-domain
+version of the higher-index conjecture is asserted.
+
+\appendix
+\section{Exact executable certificate}\label{app:code}
+
+Both scripts below use the Python standard library only.
+The first verifies Lemma~\ref{lem:profile}.
+The second covers the compact arrangement of Section~4.
+Every operation is integer or exact rational arithmetic.
+
+\subsection{Interval profile inequalities}
+\begingroup
+\begin{lstlisting}[language=Python]
+from math import isqrt
+R=10**7;mesh=1000;mn=None;bad=0
+for l in range(4*mesh,100*mesh):
+ u=l+1
+ S=sum(isqrt(((16*l-7*mesh*j*j)*R*R)//(7*mesh)) for j in range(1,isqrt(16*l//(7*mesh))+1))
+ T=sum(isqrt(((u-mesh*j*j)*R*R)//mesh)+1 for j in range(1,isqrt(u//mesh)+1))
+ J=isqrt(16*u//(7*mesh));B=isqrt((u*R*R)//mesh)+1
+ gap=24*(S-2*T)-J*B
+ if gap<=0:bad+=1
+ mn=gap if mn is None else min(mn,gap)
+print(96000,bad,mn)
+
+\end{lstlisting}
+\endgroup
+Expected output: \texttt{96000 0 282657392}.
+
+\subsection{Compact rational arrangement}
+\begingroup
+\begin{lstlisting}[language=Python]
+from math import isqrt
+from fractions import Fraction as F
+D=dict(source=0,breakpoints=0,midpoints=0,checks=0,strict_events=0,raw_events=0)
+minimum=10**9;exceptions=[]
+def count(a,b,E):
+ if E<a+b:return 0
+ return sum(isqrt((E-b*j*j)//a) for j in range(1,isqrt((E-a)//b)+1))
+for u in range(1,24):
+ for v in range(1,24):
+  if u*u+v*v>=24*24:continue
+  lo=max(F(v*v,576-u*u),F(4-v*v,u*u));
+  if lo>1:continue
+  events={lo,F(1)};D['source']+=1
+  for i in range(1,24):
+   for j in range(1,24):
+    a=i*i-u*u;b=j*j-v*v
+    if a:
+     x=F(-b,a)
+     if lo<=x<=1:events.add(x);D['raw_events']+=1
+  for i in range(1,38):
+   for j in range(1,38):
+    a=7*i*i-16*u*u;b=7*j*j-16*v*v
+    if a:
+     x=F(-b,a)
+     if lo<=x<=1:events.add(x);D['raw_events']+=1
+    else:assert b # target equality all r impossible
+  ev=sorted(events);D['breakpoints']+=len(ev)
+  for k,x in enumerate(ev):
+   test=[x]
+   if k+1<len(ev):
+    y=ev[k+1];test.append(F(x.numerator+y.numerator,x.denominator+y.denominator));D['midpoints']+=1
+   for z in test:
+    a,b=z.numerator,z.denominator;E=a*u*u+b*v*v
+    N=count(a,b,E);M=count(7*a,7*b,16*E);Ms=count(7*a,7*b,16*E-1)
+    minimum=min(minimum,M-2*N);D['checks']+=1
+    if M<2*N:exceptions.append((u,v,z,N,M,Ms))
+    if M!=Ms:D['strict_events']+=1
+assert not exceptions
+print(D,minimum,len(exceptions),exceptions[:30])
+
+\end{lstlisting}
+\endgroup
+Expected output, with dictionary fields shown on separate lines:
+\begin{verbatim}
+source: 423
+breakpoints: 115884
+midpoints: 115461
+checks: 231345
+strict_events: 82777
+raw_events: 119756
+minimum: 0, exceptions: 0, []
+\end{verbatim}
+
+\begin{thebibliography}{10}
+\bibitem{PPW} L.~E. Payne, G.~Pólya, H.~F. Weinberger,
+On the ratio of consecutive eigenvalues, \emph{J. Math. Phys.}
+35 (1956), 289--298.
+\bibitem{ABfirst} M.~S. Ashbaugh, R.~D. Benguria,
+A sharp bound for the ratio of the first two eigenvalues of Dirichlet
+Laplacians and extensions, \emph{Ann. Math.} 135 (1992), 601--628.
+\bibitem{ABhigher} M.~S. Ashbaugh, R.~D. Benguria,
+Isoperimetric bounds for higher eigenvalue ratios for the
+\(n\)-dimensional fixed membrane problem,
+\emph{Proc. Roy. Soc. Edinburgh A} 123 (1993), 977--985.
+\bibitem{ABdoubling} M.~S. Ashbaugh, R.~D. Benguria,
+Bounds for ratios of eigenvalues of the Dirichlet Laplacian,
+\emph{Proc. Amer. Math. Soc.} 121 (1994), 145--150.
+\bibitem{Ashbaugh} M.~S. Ashbaugh,
+Open problems on eigenvalues of the Laplacian, in T.~M. Rassias and
+H.~M. Srivastava (eds.), \emph{Analytic and Geometric Inequalities and
+Applications}, Math. Appl. 478, Kluwer (1999), 13--28.
+\bibitem{HTZ} Y.~He, Q.~Tang, H.~Zhang,
+Counterexamples to a higher-index Dirichlet eigenvalue-ratio conjecture,
+\href{https://arxiv.org/abs/2609.26198}{arXiv:2609.26198v1} (2026).
+\bibitem{Funano} K.~Funano,
+Some universal inequalities for Dirichlet eigenvalues of the Laplacian
+on a Euclidean convex domain,
+\href{https://arxiv.org/abs/2604.11114}{arXiv:2604.11114v1} (2026).
+\bibitem{HuangConsecutive} L.-H.~Huang, Z.~Song, Y.~Zhou, W.~Zou,
+On the planar Payne--Pólya--Weinberger conjecture for ratios of consecutive
+Dirichlet eigenvalues,
+\href{https://arxiv.org/abs/2611.40467}{arXiv:2611.40467v2} (2026).
+\bibitem{HuangSum} L.-H.~Huang, Z.~Song, Y.~Zhou, W.~Zou,
+On the Payne--Pólya--Weinberger conjecture for the sum of Dirichlet
+eigenvalue ratios,
+\href{https://arxiv.org/abs/2612.39193}{arXiv:2612.39193v1} (2026).
+\end{thebibliography}
+\end{document}
