@@ -1,0 +1,6 @@
+# Lean verification of qubit binary extension, odd torus rigidity and literal sharp product kernels
+
+18 actual declarations (36 reports in independent fresh full module and importer: 28 standard triplet, six propext/Quot.sound, two no axioms), zero warnings/errors/admissions. Formalizes all 16 binary relation tables, arbitrary spatial dimension open [4]^D to an infinite period-two binary assignment, arbitrary odd finite torus existence of a common constant binary ray via cyclic step injection, and explicit rank-two product-kernel arcs, sharp three-chain/no-four-chain witness and cross-only periodic lower. Quantum 2-SAT product reduction, nonbinary Möbius/clause cases and full geometric/projective argument remain prose. No fully formalized Hamiltonian theorem claim.
+
+## Reproduce
+Lean 4.30.0-rc1 with pinned Mathlib and dependencies in `build.sh` and compiled library caches. Run `CLONECHAIN_DEPS=/path/to/pinned/packages LEAN_BIN=/path/to/lean bash build.sh` to validate the pins, compile fresh Full module, and independently import actual theorem signatures. [Fresh replay log](root-replay.log). No sorry/admit/native_decide. The author also checked the exact theorem file via Lean stdin before the root fresh build.
