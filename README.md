@@ -5,7 +5,7 @@
 ### New proof candidates for outside review (29 December, 02:45 CST)
 
 - **[Quantitative inverse closest-side stability](Geometry/Lassas-Laurikainen-Pankka-Closest-Triangle-All-Length-Metrics-Rigidity-20261229/Quantitative-Inverse-Stability/README.md):** universal O(δ^(1/6)) inverse under one-sided additive nearest-side comparisons for unit-diameter geodesic metrics, no common topology or prior biLip; sharper conditional K-bilip O(ε^(1/3)). No optimal exponent claim.
-- **[Minimum singular mass for multivariate maximum laws](Probability/Ouyang-Zhang-Multivariate-Copulas-Maximum-Law-Minimum-Singular-Mass-20261229/README.md):** exact feasibility and attained minimal singular and maximal-tie probability for arbitrary unequal atomless marginals. Source bivariate and equal-marginal all-d prior credited.
+- **[Minimum singular mass for multivariate maximum laws](Probability/Ouyang-Zhang-Multivariate-Copulas-Maximum-Law-Minimum-Singular-Mass-20261229/README.md):** exact attained minimal singular and maximal-tie probability for arbitrary unequal atomless marginals. Max-law feasibility and the basic construction are prior (Ansari arXiv:2610.30642v1); bivariate/equal-marginal antecedents credited.
 - **[Actual closest-triangle finite metric core](Geometry/Lassas-Laurikainen-Pankka-Closest-Triangle-All-Length-Metrics-Rigidity-20261229/Lean/FiniteMetricCore/README.md):** nine declarations, 18 standard-only reports, actual weak order/chain/radial/endpoint estimates; full similarity prose.
 - **[Brasoveanu deterministic prefix-bias Lean core](Probability/Brasoveanu-Finite-Abelian-Permutation-Partial-Sums-Functional-CLT-20261229/Lean/PrefixBias/README.md):** geometric recursion and stronger cubic maximal bound, eight declarations/16 reports; stochastic FCLT prose.
 
