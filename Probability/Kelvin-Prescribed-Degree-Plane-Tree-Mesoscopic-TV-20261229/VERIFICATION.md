@@ -1,0 +1,5 @@
+# Verification
+
+Two independent nonauthor analytic audits passed exact finite-prefix likelihood, stopping and rare-type moment estimates, cancellation in the likelihood expansion, all-r total variation bound, modified-law upper bound and diffusive sharpness only for the normalized empirical infinite-spine comparator. Both checker scripts replayed December 29, 2026: author 2,055 trees, 66 profiles, 3,478 positive-boundary identities (zero failures); independent 6,917 trees, 96 profiles, 50,298 prefixes (=11,439 finite cylinders +38,859 completed), plus 187 root checks. These counts are overlapping diagnostic categories, not disjoint trials or proof.
+
+Source 2612.42968v1 (Dec 26), exact forest Eq. 5.7, Kersting Thm5 size-conditioned growing-window result, Bienvenu et al. marked-fringe prior and Broutin–Marckert height limit credited. September 30–December 29, 2026 recent primary/registry searches and older literature plus actual main changed paths did not identify a matching all-histogram bound. Bounded search only, no priority certification, external review or formal proof. Five-page PDF compiled and inspected.
