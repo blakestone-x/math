@@ -1,0 +1,6 @@
+# Verification
+
+Exact frozen 17609-byte theorem proof dual independent HARD (root and prior). Checked graph marginal identical in auxiliary switch/no-switch branches, parent and edge history conditional uniform U_s, exact backward actual ancestry identity and source K_s chain; uniform CT integer-grid NB/Gamma exponential error union and compensator exponential log variation; tight uniform exact clock offset with deterministic intervals; erased color fraction A/Y nonnegative supermartingale including Y=0 extinction and reset conditional subset, Doob integrated sensitivity log(j+2)/(j+1); history-based backward empirical martingale; W average log, uniform graph moment induction p̄+1/k<1, summable variances, fixed finite prefixes negligible; bounded J1-Lipschitz class and tightness.
+
+Priority 2026-12-29: exact source genealogy is subcritical local graph limit, companion II Thm1.15 p<1/4 bounded degree fluctuations; direct source and WRS searches no exact empirical ancestry functional, indexed current/historical no exact result. Classical Barbour–Lo ALEA19(2022) 69–107 DOI10.30757/ALEA.v19-04 CT trajectory/expected Gaussian and random-time transfer, Afanasyev random-normalized FDD, Irons–Jordan null recurrence credited. Source-specific empirical path law distinct provisional. No external peer review, no Lean. Clean TeX passes and visual inspection.
+

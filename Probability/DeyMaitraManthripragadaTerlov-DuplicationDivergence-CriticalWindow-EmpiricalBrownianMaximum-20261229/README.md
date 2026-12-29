@@ -11,3 +11,6 @@ No claim of generic BPREI novelty or almost-sure empirical/local graph limit. So
 
 
 [All-supercritical empirical Gaussian law](AllSupercriticalEmpiricalGaussian/README.md): companion using exact random clock and colored-lineage weighted martingale argument, with earlier CT/annealed Gaussian prior credited.
+
+
+[Full empirical ancestral functional laws](EmpiricalAncestralFunctionalLaws/README.md): true recorded parent-chain paths, critical window reflected drift Brownian and all fixed supercritical centered Brownian, empirical path tests L².

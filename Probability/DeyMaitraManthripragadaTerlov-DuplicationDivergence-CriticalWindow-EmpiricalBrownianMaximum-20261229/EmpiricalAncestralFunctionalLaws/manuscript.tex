@@ -1,0 +1,178 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.88in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\Ber}{Ber}
+\DeclareMathOperator{\Bin}{Bin}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\title{Empirical functional log-degree laws along duplication-divergence ancestries}
+\author{Blake Stone\\Independent researcher}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In uniform duplication-divergence random graphs we follow the actual parental ancestry of each final vertex through the earlier graphs. Throughout the critical window, the empirical law of these rescaled log-degree trajectories converges in probability to reflected Brownian motion with drift. In the fixed supercritical regime it converges to Brownian motion after deterministic centering. The proof uses a graph-history coupling preserving conditional uniformity, a uniform continuous-time birth-thinning estimate, and a supermartingale for the fraction of a distinguished colored lineage. The latter controls path-test sensitivity by a logarithmic reciprocal degree, allowing summable backward empirical martingale variance. The empirical ancestral trajectory law, rather than the classical continuous-time branching Gaussian mechanism, is the contribution.
+\end{abstract}
+
+\section{Statement}
+Consider the uniform duplication-divergence model of Dey, Maitra, Manthripragada and Terlov \cite{Dey}. Starting at one vertex, a new vertex chooses one uniform parent and independently links to that parent with probability \(r\in(0,1]\) and each neighbor of the parent with probability \(p\in(0,1)\). Record the actual parent choices \(P_v<v\) as well as the graph history. For a final vertex \(v\le T\), define \(A_s(v)\), \(1\le s\le T\), to be the first vertex with index at most \(s\) reached by following parent links from \(v\), including \(v\) itself. Set \(H=\log T\), \(s_T(u)=\lfloor T^u\rfloor\) for \(0\le u\le1\), and define the càdlàg trajectory
+\[
+ X_{T,v}(u)=\frac{\log(1+D_{s_T(u)}(A_{s_T(u)}(v)))}{\sqrt H}.
+\]
+Here \(D_s(w)\) denotes the degree of \(w\) in the actual size \(s\) graph. Let \(D\) denote \(D([0,1],\mathbb R)\) with the \(J_1\) topology. The source studies subcritical local graph genealogy and expected degree regimes; its companion \cite{Dey2} studies subgraph and degree-count fluctuations. The continuous-time Gaussian and trajectory approximations of Barbour and Lo \cite{BL} are important antecedents.
+
+\begin{theorem}\label{thm:main}
+Fix \(r\in(0,1]\). Let \(p_c+\log p_c=0\). Use one constant parameter \(p_T\) for the entire graph of size \(T\). If
+\[
+ (p_T+\log p_T)\sqrt{\log T}\longrightarrow\beta\in\mathbb R,
+\]
+then for a standard Brownian motion \(B\), define
+\[
+ X_\beta(u)=\beta u+p_cB_u-\min_{0\le a\le u}(\beta a+p_cB_a).
+\]
+For a uniformly sampled final vertex \(U_T\) conditional on the full graph and parent history, \(X_{T,U_T}\Longrightarrow X_\beta\) in \(D\). Moreover, the empirical path law
+\[
+ \Lambda_T=\frac1T\sum_{v\le T}\delta_{X_{T,v}}
+\]
+converges weakly in probability to the law of \(X_\beta\); for each bounded continuous \(F:D\to\mathbb R\), \(\Lambda_T F\to \E F(X_\beta)\) in \(L^2\).
+For fixed supercritical \(p>p_c\), put \(\mu=p+\log p,\ \sigma=-\log p\), and instead define \(Y_{T,v}(u)=X_{T,v}(u)-\mu u\sqrt H\). These corresponding annealed and empirical path limits hold with \(\sigma B\) in place of \(X_\beta\).
+\end{theorem}
+At \(u=1\) these specialize to the empirical log-degree terminal laws. The theorem concerns actual ancestral trajectories, not independent uniform resampling at every size.
+
+\section{Conditional uniformity along a true ancestry}
+Let \(\mathcal F_s\) record all graph and parent choices up to size \(s\). Start \(U_1=1\), and suppose \(U_s\) is uniform conditional on \(\mathcal F_s\). Draw an independent Bernoulli switch \(R_s\) with probability \(1/(s+1)\). On \(R_s=1\), take \(P_{s+1}=U_s\), use the prescribed independent edge coins, and set \(U_{s+1}=s+1\). On \(R_s=0\), choose the parent independently and uniformly, use the same prescribed edge law, and retain \(U_{s+1}=U_s\).
+In either branch the next recorded parent and edge marks have precisely the source law conditional on \(\mathcal F_s\), so the full graph-history marginal is unchanged. Consequently the switch probability remains \(1/(s+1)\) conditional on \(\mathcal F_{s+1}\). In the no-switch branch the old root is independent of the next recorded data given \(\mathcal F_s\), so it remains uniform among old vertices conditional on \(\mathcal F_{s+1}\). In the switch branch it is the newborn. This proves uniformity conditional on the full updated history by induction. Pathwise \(U_s=A_s(U_T)\): backward from the newborn goes to its actual recorded parent, backward from an old vertex stays there.
+
+Given the entire auxiliary and graph prefix through \(s\), write \(j=D_s(U_s)\). In the switch branch the degree at \(s+1\) is \(\Ber(r)+\Bin(j,p)\). Otherwise the current vertex gains one edge with probability \((r+pj)/s\), because it is either the parent, with probability \(r/s\) including its link coin, or a neighbor of the parent, with probability \(pj/s\) including copy coins. Thus its degree path follows exactly the source Markov kernels
+\begin{equation}\label{eq:kernel}
+ K_s=I+\frac{L}{s+1},\qquad
+ Lf(j)=\E f(\Ber(r)+\Bin(j,p))-f(j)+(r+pj)(f(j+1)-f(j)).
+\end{equation}
+The construction uses a joint law of graph and auxiliary root, not conditional independence from the future graph. It proves precisely the law of the ancestry of a uniform final vertex.
+
+\section{Uniform continuous-time log approximation}
+The process \(Z_t\) with generator \(L\) in \eqref{eq:kernel} has rate-one Poisson reset clock \(N(t)\), independently driven individual linear births of rate \(p\) and immigration of rate \(r\). At reset independently retain each particle with probability \(p\) and add a Bernoulli-\(r\) immigrant. Nonexplosion follows by ignoring removals, leaving linear births and immigration plus finitely many extra arrivals on bounded intervals. Set
+\[
+ S(t)=pt+(\log p)N(t),\qquad R(t)=S(t)-\inf_{0\le a\le t}S(a),\quad
+ h(j)=\log(1+j).
+\]
+We will prove, uniformly for parameters \(p\) in any fixed compact subset of \((0,1)\) and fixed finite initial \(j\),
+\begin{equation}\label{eq:uniform}
+ \sup_{0\le t\le H}|h(Z_t)-R(t)|/\sqrt H\longrightarrow0
+ \quad\text{in probability}.
+\end{equation}
+
+Conditional on the reset schedule the mean of the full process solves \(m'=pm+r\) and \(m\mapsto pm+r\) at reset; consequently \(m(t)\le[j+r(t+N(t))]e^{R(t)}\).
+Suppress reset immigration and start at zero. Conditional on the reset schedule this is a lower process \(Z^-_t\) with negative-binomial generating function
+\[
+ (1+u_t(1-z))^{-r/p},\qquad
+ u_t=p\int_0^t e^{S(t)-S(a)}\,da.
+\]
+Indeed in a reset-free duration \(b\) the Yule generating function is
+\(e^{-pb}z/[1-(1-e^{-pb})z]\); composing the initial generating function and multiplying the independent birth-immigration factor \([1+(e^{pb}-1)(1-z)]^{-r/p}\) sends \(u\) to \(e^{pb}(1+u)-1\). Thinning sends \(u\) to \(pu\). These updates solve the displayed integral. The negative binomial is a mixed Poisson variable with parameter \(u_tG_{r/p}\) for a Gamma variable of the specified shape and rate one.
+
+For the integer grid \(n=2,\ldots,\lceil H\rceil\), let \(Q_H\) be the largest Poisson count in any interval of length at most two in \([0,H+3]\). Covering by integer unit intervals and applying an exponential moment union bound gives \(Q_H=O_{\Pp}(\log(H+2))\). For every \(n\ge2\), adjacent to an environmental infimum point (or one within one of the infimum), choose an interval of length at least \(1/2\) in \([0,n]\). On it the environmental value exceeds its infimum by at most \(C(1+Q_H)\). Simultaneously on the grid,
+\[
+ \tfrac p2 e^{R(n)-C(1+Q_H)}\le u_n\le pn e^{R(n)},\qquad
+ \max_n|\log(1+u_n)-R(n)|=O_{\Pp}(\log H).
+\]
+The full conditional mean and \(N(\lceil H\rceil)=O_{\Pp}(H)\) imply via Markov's inequality that the probability of any grid upper log error \(>\epsilon\sqrt H\) tends to zero: on \(N(\lceil H\rceil)\le2(H+1)\), each conditional error is at most \(C(1+H)e^{-\epsilon\sqrt H}\). For the lower process, when \(u_n\le e^{\epsilon\sqrt H/2}\) the lower log inequality relative to \(\log(1+u_n)-\epsilon\sqrt H\) holds automatically for large \(H\). Otherwise its Gamma draw is below \(e^{-\epsilon\sqrt H/4}\) with probability at most \(C e^{-a_{\min}\epsilon\sqrt H/4}\), uniformly since \(r/p\ge a_{\min}>0\). On the complementary event its Poisson parameter exceeds \(e^{\epsilon\sqrt H/4}\), and its count is at least half that parameter except with probability at most \(4e^{-\epsilon\sqrt H/4}\) by Chebyshev's inequality. Thus all grid lower discrepancies are \(o_{\Pp}(\sqrt H)\) by a union bound, without any conditional independence across grid points.
+
+For interpolation, let \(V_{a,b}\) be the sum of absolute log-degree jumps on \([a,b]\). For any fixed \(\theta>0\), the birth-rate compensated factor
+\[
+ (r+pj)(e^{\theta(h(j+1)-h(j))}-1)
+\]
+is bounded uniformly over \(j\). At reset \(C_j=\Ber(r)+\Bin(j,p)\), the upward log change is at most \(\log2\). The downward magnitude is at most \(\log(2/p)\) if \(C_j\ge pj/2\); otherwise its magnitude is at most \(\log(1+j)\) and its probability is at most \(e^{-cj}\) by Chernoff. Thus the reset expectation of \(e^{\theta|h(C_j)-h(j)|}-1\) is bounded uniformly. The total jump compensator of \(e^{\theta V_{a,t}}\) is at most \(C e^{\theta V_{a,t}}\). Stopping at finite state and variation thresholds, Gronwall's inequality, nonexplosion and Fatou's lemma give
+\[
+ \E[e^{\theta V_{a,a+1}}\mid\mathcal F_a]\le e^C
+\]
+uniformly in the starting state at deterministic \(a\). The stopped exponential has bounded overshoot at these finite state thresholds, so the compensator expectation is legitimate. Union over the unit intervals shows maximum unit variation \(O_{\Pp}(\log(H+2))\). Also the oscillation of \(R\) over each unit interval is at most twice the \(S\) oscillation there, bounded by a constant times one plus its Poisson count. The first two time units contribute \(O_{\Pp}(1)\) for the fixed initial state. Together with the grid bounds this proves \eqref{eq:uniform}.
+
+In the critical window, the ordinary Poisson functional CLT gives
+\[
+ (S(Hu)/\sqrt H)_{0\le u\le1}
+ \Longrightarrow(\beta u-p_cB_u)_{0\le u\le1}.
+\]
+The running drawup is continuous at continuous functions for \(J_1\), and Brownian sign symmetry gives \(X_\beta\) as its law. Equation \eqref{eq:uniform} transfers the path limit to the log population. At fixed supercritical \(p\), \(S(t)/t\to\mu>0\) almost surely, so \(\inf_{t\ge0} S(t)>-\infty\) almost surely; the difference \(R-S\) is uniformly bounded along the path. Its centered and scaled path limit is therefore \(\sigma B\) by the Poisson functional CLT. This is consistent with the prior CT trajectory analysis in \cite{BL}.
+
+\section{Uniform clock replacement and finite histories}
+Use a joint process with state \((s,j)\), clock rates one for a reset, \(r+pj\) for a birth and \(s-r-pj\ge0\) for a dummy event. At every event increment \(s\); degree evolves as prescribed only at reset and birth. Since \(j\le s-1\), the rates are valid and feasibility persists. Total rate is \(s+1\), and the embedded kernel is \(K_s\); degree marginal is autonomously \(Z\). From a fixed feasible start \(s_0,j_0\), the time of graph index \(s\) is
+\[
+ \tau_s=\sum_{k=s_0}^{s-1} E_k/(k+1)
+\]
+for independent unit-mean exponential variables. The centered waiting sum converges almost surely by summable variance. Thus \(\sup_{s_0\le s\le T}|\tau_s-\log s|\) is tight, uniformly across parameter rows because this clock law is independent of \(p\). No independence between the degree path and its clock is claimed.
+
+We have \(|\log s_T(u)-Hu|\le\log2\). On the event that the uniform clock offset is at most \(M\), each discrepancy \(h(J_{s_T(u)})-h(Z_{Hu})\) with \(s_T(u)\ge s_0\) is bounded by a sum of absolute log variations over at most \(\lceil M+\log2\rceil+2\) integer unit intervals in \([0,H+M+2]\). The maximum unit variation estimate from Section 3 is \(O_{\Pp}(\log H)\), so after scaling by \(\sqrt H\) the uniform discrepancy tends to zero in probability, first for fixed \(M\), then by tightness as \(M\to\infty\). A fixed initial finite degree history at indices below \(s_0\) occupies only \(u\le\log s_0/H\); its normalized values, the bounded-time CT values there, and any deterministic centering there tend uniformly to zero. Consequently the continued path law from every fixed admissible history has the same functional limit. Combining this with Section 2 proves the annealed assertions.
+
+\section{A color-fraction supermartingale}
+Choose a bounded Lipschitz test \(F\) on \(D\) under a compatible \(J_1\) metric dominated by uniform distance (the usual time-change metric permits the identity time change). For a feasible degree history through size \(s\), let \(g_{s,T}\) be the conditional expected \(F\) of the final rescaled path after continuation by \(K_s,\ldots,K_{T-1}\). For \(s=T\) this is just the test. Compare two histories identical before \(s\) and having adjacent feasible final degrees \(j,j+1\).
+\begin{lemma}\label{lem:color}
+For \(T\ge3\), the adjacent-history test values differ by at most
+\[
+ C_F\frac{\log(j+2)}{j+1}
+\]
+uniformly in \(s,T,p,r\).
+\end{lemma}
+\begin{proof}
+Start the upper chain with \(j+1\) distinct colors, one per individual. A reset thins particles independently and adds the independent Bernoulli immigrant of fresh color. At other steps the unconditional probability of a birth from each existing token is \(p/(s+1)\), a fresh immigrant has probability \(r/(s+1)\), and remaining probability is no change; reset has probability \(1/(s+1)\). All probabilities are valid by feasibility. A child inherits its parent's color. Erase one distinguished initial color and all of its descendants to obtain the lower process; a birth from an erased particle becomes a no-event in the lower chain. Both transitions are exactly \(K_s\) and feasible.
+
+Let \(Y_t\) be upper count, \(A_t\) the erased color count and \(X_t=Y_t-A_t\) the lower count. The fraction \(Z_t=A_t/Y_t\), defined to be zero if \(Y_t=0\), is a nonnegative supermartingale. Conditional on a birth from an old token, that token is uniform, preserving the expected fraction. An immigrant can only lower it. At reset, conditional on a positive survivor count, the surviving subset is uniform and the expected fraction before immigration is unchanged; if no survivors it is zero. A reset immigrant can only lower that fraction. No-event preserves it, and if \(Y_t=0\) the distinguished color is extinct forever. Initially the fraction is \(1/(j+1)\).
+
+For \(Q=\max_{s\le t\le T} Z_t\), Doob's inequality gives
+\(\Pp(Q>x)\le1/((j+1)x)\). At \(Q\le1/2\) all log-degree differences satisfy
+\(\log((1+Y_t)/(1+X_t))=-\log(1-A_t/(1+Y_t))\le2Q\).
+Earlier histories agree. Centering cancels and scaling by \(\sqrt{\log T}\ge1\) cannot increase the difference. Therefore the path test difference is at most \(2\,\mathrm{Lip}(F)Q\) on this event and at most \(2\|F\|_\infty\) otherwise. Integrating the tail bound,
+\[
+ \E\min(Q,1/2)\le\int_0^{1/2}\min\{1,[(j+1)x]^{-1}\}\,dx
+ \le C\frac{\log(j+2)}{j+1}.
+\]
+Also \(\Pp(Q>1/2)\le2/(j+1)\). This proves the asserted bound including \(j=0\).
+\end{proof}
+
+\section{Empirical path martingale}
+For each vertex \(v\le s\), let \(\mathcal H_s(v)\) be its actual ancestral degree history through size \(s\). Define
+\[
+ M_s=\frac1s\sum_{v\le s} g_{s,T}(\mathcal H_s(v)).
+\]
+Given the graph prefix, sample a uniform auxiliary old root and perform the joint update of Section 2. The updated root is uniform even conditional on the new graph and parent history, and its degree history appends exactly the step \(K_s\) (newborn inherits the parent's history). Thus the backward recursion for \(g\) gives \(\E[M_{s+1}\mid\mathcal F_s]=M_s\). This extends the source degree-only backward martingale. It starts deterministic and ends at the empirical path test.
+
+Compare \(M_{s+1}\) with the \(\mathcal F_s\)-measurable baseline that appends unchanged current degree to the history of each existing vertex, evaluates \(g_{s+1,T}\), and divides the sum by \(s+1\). The newborn contributes one bounded term. Existing vertex histories change only in their appended degree and only at the actual parent \(u\) or its neighbors, by at most one. By Lemma \ref{lem:color}, these changes contribute at most \(C_F W(u)\) in the numerator, with
+\[
+ w(j)=\frac{\log(j+2)}{j+1},\qquad
+ W(u)=w(D_s(u))+\sum_{v\sim u} w(D_s(v)).
+\]
+Every vertex's weight is counted its degree plus one times, so
+\[
+ \frac1s\sum_u W(u)=\frac1s\sum_v\log(D_s(v)+2)\le\log(s+1).
+\]
+Because \(w(j)\le1\), \(W(u)\le1+D_{\max}(s)\), and average squared weight is at most \((1+D_{\max}(s))\log(s+1)\). Conditional variance is no larger than squared difference from the measurable baseline, and averaging over uniform parent yields
+\begin{equation}\label{eq:var}
+ \Var(M_{s+1}\mid\mathcal F_s)
+ \le \frac{C_F(1+(1+D_{\max}(s))\log(s+1))}{(s+1)^2}.
+\end{equation}
+For completeness, choose a compact parameter interval with upper bound \(\bar p<1\), covering the critical window or a fixed supercritical parameter. For integer \(\ell\ge1\), direct moments in \eqref{eq:kernel} give, for \(V_\ell(j)=(1+j)^\ell\),
+\[
+ LV_\ell=(p^\ell+\ell p-1)V_\ell+O(V_{\ell-1})
+ \le\ell\bar p\,V_\ell+C_\ell V_{\ell-1}.
+\]
+The lower-order polynomial coefficients are uniformly bounded. By the source conditional empirical degree recursion, iterate the factors \(1+\ell\bar p/(s+1)\) and induct from \(V_0=1\). The lower-degree contribution after dividing by the product is bounded by a multiple of \(\sum_{s\ge1}s^{-1-\bar p}\), so \(\E\nu_s(V_\ell)\le C_\ell s^{\ell\bar p}\) uniformly in rows. For an integer \(k\) so large that \(\bar p+1/k<1\),
+\[
+ \E(1+D_{\max}(s))
+ \le [s\,\E\nu_s(V_k)]^{1/k}\le C s^{\bar p+1/k}.
+\]
+Hence the unconditional increment variance in \eqref{eq:var} is bounded by a summable sequence independent of \(T\). For each fixed \(s\) only finitely many degree histories are feasible, since each degree is at most its current size minus one. Section 4 proves that \(g_{s,T}\) and \(g_{s+1,T}\) tend uniformly on those histories to the common expectation of \(F\) under the limiting path. Each fixed martingale increment therefore tends uniformly to zero. Orthogonality and dominated convergence of the summable variance series prove \(\Var(M_T)\to0\). Combining the annealed mean convergence gives \(L^2\) for every bounded Lipschitz \(F\). A countable convergence-determining bounded-Lipschitz class on the Polish space \(D(J_1)\), together with annealed tightness, yields weak convergence in probability of the random empirical measures. Each bounded continuous test therefore converges in probability and, by boundedness, in \(L^2\). This completes Theorem \ref{thm:main}.
+
+\section*{Scope and provenance}
+The empirical ancestry path law is the contribution. The source \cite{Dey} supplies the model, degree kernels and backward degree martingale; the marked genealogy there concerns subcritical local convergence. Its sequel \cite{Dey2} has bounded degree fluctuations in a smaller subcritical interval. Barbour--Lo \cite{BL} already establish continuous-time trajectory approximations and expected log-degree Gaussian limits with related time changes. Classical branching in random environment includes Afanasyev's random-environment-normalized finite-dimensional limits \cite{Af}, and Irons--Jordan's critical null recurrence theorem \cite{IJ}. We make no claim of the first general branching-process path limit, first annealed supercritical CLT, or generic Brownian improvement. The theorem concerns one constant parameter per graph, actual ancestry, and empirical weak convergence in probability, not almost-sure convergence. Two independent internal mathematical audits passed; priority remains provisional, no external peer review or Lean check asserted. Developed with substantial AI assistance.
+\begin{thebibliography}{9}\raggedright
+\bibitem{Dey} P. S. Dey, N. Maitra, J. M. Manthripragada and G. Terlov, \emph{Uniform duplication-divergence random graphs I: Degrees and Local Limits}, arXiv:2611.00123v1, 2026.
+\bibitem{Dey2} Same authors, \emph{Uniform duplication-divergence random graphs II: Fluctuation results for Subgraph counts}, arXiv:2612.16968v1, 2026.
+\bibitem{BL} A. D. Barbour and T. Y. Y. Lo, \emph{The expected degree distribution in transient duplication divergence models}, ALEA 19 (2022), 69--107. DOI: 10.30757/ALEA.v19-04.
+\bibitem{Af} V. I. Afanasyev, \emph{A critical branching process with immigration in random environment}, arXiv:2003.06590v1, 2020.
+\bibitem{IJ} S. Irons and J. Jordan, \emph{Critical branching processes in random environment with immigration and an application to randomised reproducing graphs}, arXiv:2607.02019v1, July 2026.
+\end{thebibliography}
+\end{document}
+
