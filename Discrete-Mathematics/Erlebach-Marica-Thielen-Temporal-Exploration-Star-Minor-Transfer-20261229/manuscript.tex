@@ -1,0 +1,249 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\renewcommand{\labelitemi}{$\bullet$}
+\title{A star-minor transfer for optimal temporal exploration\\
+\large A structural dichotomy on minor-closed graph classes}
+\author{Blake Stone\\Independent research with OpenAI research agents}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a polynomial-time transfer from temporal star exploration to
+deadline-constrained temporal exploration on any prescribed connected
+underlying graph equipped with a sufficiently large star-minor model.
+Every output instance can be made explorable after the deadline,
+and the underlying graph is exactly the prescribed graph. As a separate
+consequence of the structural algorithm of Erlebach, Marica and Thielen
+and the classical hardness of temporal star exploration, optimal temporal
+exploration on a fixed minor-closed class is polynomial-time solvable if
+the class excludes some star and NP-hard otherwise. The transfer applies
+more generally to efficiently constructible polynomial-size star-minor
+witnesses, including classes that do not themselves contain stars.
+\end{abstract}
+\section{Problem and scope}
+In the strict discrete-time model of Erlebach, Marica and Thielen
+\cite{emt}, a finite simple undirected graph on $N$ vertices is specified
+by snapshots $G_0,\ldots,G_{T-1}$, and its underlying graph is their
+union. A walk starts at a designated vertex at time zero, either waits
+or traverses one edge of $G_t$ at time $t$, and arrives at time $t+1$.
+An exploration visits every vertex. Optimal temporal exploration (TEXP)
+asks for the earliest arrival time of an exploration or a declaration
+of infeasibility. We use the equivalent deadline question: does there
+exist an exploration arriving by a specified integer $D\le T$?
+Snapshots are explicit, as in \cite{emt}, Definitions 1--6. In particular,
+the lifetime is bounded by the input size.
+
+The concluding section of \cite{emt} asks for further structural
+characterizations of polynomial-time temporal exploration. The source
+provides an algorithm with time
+\[
+ p\,2^{O(b+\beta)}T N^{O(1)},
+\]
+where $b$ is the number of vertices consisting of the source and all
+vertices of degree different from two, $\beta$ counts nontrivial chains
+between such vertices, and $p$ counts the allowed choices of omitted
+edges on those chains. We transfer classical temporal-star hardness to
+many other underlying graph classes, then derive a clean minor-closed
+classification using this existing positive algorithm. Our transfer
+concerns optimization and its deadline-decision version; it does not
+assert hardness of unconstrained feasibility on every class considered.
+
+\section{Star-minor transfer}
+\begin{theorem}
+Let $S$ be an instance of strict temporal star exploration with $m$
+leaves and explicit lifetime $T$, starting at its center. Given any
+connected simple graph $G$ with a specified minor model of $K_{1,m}$,
+one can construct, in time polynomial in the sizes of $S$ and $G$, a
+temporal graph with underlying graph exactly $G$, a source, and a
+deadline $D$ such that exploration by $D$ is possible if and only if
+$S$ admits an exploration by $T$. The constructed instance is always
+explorable by the end of its full lifetime.
+\end{theorem}
+\begin{proof}
+Write $A_0,A_1,\ldots,A_m$ for disjoint nonempty connected branch
+sets of the minor model, with $A_0$ corresponding to the center. For
+each $i\ge1$ choose an actual edge $e_i$ between $A_0$ and $A_i$.
+Extend the branch sets to a partition of $V(G)$: while an unassigned
+vertex exists, assign one adjacent to an already assigned vertex to
+that vertex's part. Connectedness of $G$ guarantees such a vertex,
+and no part loses connectedness or any designated edge. This can
+also be implemented by multi-source breadth-first search.
+
+Put $N=|V(G)|$, choose a source in $A_0$, and let $W=3N$. In each
+connected part, from any starting vertex one can traverse a spanning
+tree to cover the entire part and return to the start in at most
+$2(N-1)$ steps. One can then travel to any requested exit vertex
+within that part in at most $N-1$ more steps. Padding with waits, a
+window of length $W$ suffices for either operation.
+
+For each original time $t=0,\ldots,T-1$ use a block of $W+1$ time steps:
+\begin{itemize}
+\item In the first $W$ steps expose every edge internal to a part and
+no edge between parts.
+\item At the final step expose only the designated edges $e_i$ for
+which the center--leaf edge $i$ is available in $S$ at time $t$.
+\end{itemize}
+Then append one additional $W$-step internal-only window. The deadline
+is arrival time
+\[
+ D=T(W+1)+W.
+\]
+At time $D$ and for $2(N-1)$ additional snapshots expose all edges of
+$G$. This ensures that the underlying graph is exactly $G$, including
+edges not needed in the reduction, and that the instance is
+explorable by waiting at the source and subsequently following a
+spanning-tree traversal. All these additional snapshots are too late
+to help meet the deadline: a move at time $D$ arrives at $D+1$.
+
+For completeness, suppose $S$ has an exploration. Extend it by waits
+to time $T$. Simulate each original step by first covering the
+current part and moving to the appropriate designated edge endpoint
+during its internal window, then taking that edge at the crossing
+step if the original walk moves. If the original waits, wait also
+at the crossing step. The simulator is in the correct corresponding
+part at each block boundary. The final internal window covers the
+last part. Since the original walk visits all star vertices, all
+parts, hence all vertices of $G$, are visited by $D$.
+
+For soundness, take an exploration of the constructed graph by
+$D$ and pad it with waits to $D$. Project every vertex of $A_i$ onto
+star vertex $i$. The projected position stays fixed throughout
+internal-only windows; at each single crossing step it either
+stays fixed or takes an available original star edge. At block
+boundaries we therefore read an original legal $T$-step walk.
+Every nonempty part is visited by the constructed exploration, so
+every original star vertex is visited. The appended final window
+has no crossing and the snapshots after the deadline are unavailable
+to a walk meeting it. This proves equivalence.
+
+The branch partition, windows and snapshots are explicitly
+constructible in polynomial time: $D=O(N(T+1))$ and every snapshot
+has at most $\binom N2$ edges.
+\end{proof}
+
+\begin{corollary}
+Let $\mathcal C$ be any static graph family for which, given $m$ in
+unary, one can construct in deterministic polynomial time a connected
+graph $G_m\in\mathcal C$ of polynomial order equipped with a
+specified minor model of $K_{1,m}$. The optimal TEXP problem restricted
+to $\mathcal C$ is NP-hard, even on promised explorable instances.
+Its deadline decision problem is NP-complete under the underlying
+graph promise.
+\end{corollary}
+\begin{proof}
+Temporal-star exploration is NP-hard \cite{akm,ams}. For clarity,
+the return-to-center version in \cite{ams}, Theorem 3, also suffices:
+append one sentinel leaf with its sole available edge at a new final
+snapshot. Visiting this leaf in that last step requires that every
+old leaf has already been visited and the walk is at the center.
+Thus the unrestricted terminal position version is NP-hard.
+Integer time labels, if given compactly, can first be replaced in
+order by their distinct ranks. This preserves existence when waiting
+is permitted and makes the lifetime polynomial in the label list.
+Use the construction of the theorem on $G_m$. An optimal solver
+would distinguish the two cases by comparing its returned arrival
+with $D$. A certificate for the deadline question is an explicit
+sequence of at most $D+1$ vertices; checking validity, times and
+complete visitation takes polynomial time.
+\end{proof}
+The promise in this corollary refers to the underlying graph class;
+we do not assume an algorithm to recognize an arbitrary family
+$\mathcal C$. Unbounded star-minor order alone, without a bound or
+effective construction of witnesses, is not the hypothesis.
+
+\section{All minor-closed classes}
+\begin{corollary}
+Let $\mathcal C$ be a fixed minor-closed class of finite simple
+graphs. If some star $K_{1,M}$ is excluded from $\mathcal C$, then
+optimal TEXP on $\mathcal C$ is polynomial-time solvable. Otherwise
+optimal TEXP is NP-hard and deadline decision is NP-complete under
+the class promise.
+\end{corollary}
+\begin{proof}
+If no star is excluded, the class contains all stars, so the
+classical temporal-star hardness already proves the negative
+direction. For the positive direction put $K=M-1$. Disconnected
+graphs with more than one vertex component are infeasible and can
+be rejected directly, and graphs of order at most two are trivial.
+In a connected graph $G\in\mathcal C$ of order at least three,
+every spanning tree has at most $K$ leaves: otherwise contracting
+its connected subgraph of non-leaves to a single vertex and deleting
+surplus leaves produces the excluded star.
+
+Here are elementary quantitative consequences of this bound,
+sufficient for the existing algorithm. First $\Delta(G)\le K$:
+start a tree consisting of any maximum-degree vertex and all its
+neighbors, and extend it to a spanning tree by adjoining one new
+vertex at a time. The number of leaves never decreases.
+Also the number of degree-one vertices of $G$ is at most $K$,
+because every such vertex is a leaf of every spanning tree.
+
+Among vertices of degree at least three, greedily select a maximal
+set of $q$ vertices at pairwise distance at least three. Each
+radius-two ball contains at most $1+\Delta^2$ vertices, where
+$\Delta=\Delta(G)$, so there are at most $q(1+\Delta^2)$ vertices
+of degree at least three. For $q>0$, take three incident edges
+at each selected center. These stars are disjoint and their union
+is a forest with $q$ components and $3q$ leaves. Extend to a
+spanning forest with the same components by attaching vertices
+one by one; leaf count never decreases. Join the components by
+$q-1$ edges chosen from a spanning tree of the connected contracted
+graph. Each new edge removes at most two leaves. The resulting
+spanning tree therefore has at least $3q-2(q-1)=q+2$ leaves.
+Consequently $q\le K$ (also true if $q=0$). We obtain
+\[
+ \#\{v:\deg(v)\ne2\}\le K+K(1+K^2).
+\]
+Including the source shows that $b$ in \cite{emt} is bounded
+solely in terms of $K$.
+
+The set defining $b$ is nonempty since it contains the source.
+Every chain of the source decomposition, including a closed
+chain with coincident endpoints, consumes two incident half-edges
+at vertices of this set. Therefore $\beta\le b\Delta/2$ is also
+bounded in terms of $K$. On a nontrivial chain the source's
+omitted-edge choice has at most $1+|E(G)|$ possibilities, so
+$p\le(1+|E(G)|)^\beta$. The source running time
+$p2^{O(b+\beta)}T N^{O(1)}$ is polynomial for the fixed class.
+\end{proof}
+
+The positive direction uses only the classical bounded-leaf
+structural idea (compare \cite{kw}) and the algorithm of
+\cite{emt}; it is not a new general algorithm for temporal
+exploration. The characterization is for fixed minor-closed
+classes, not all graph families. The theorem's explicit minor
+model construction is useful beyond that setting, where the
+class need not actually contain stars. Neither result requires
+snapshots to be connected, and neither gives a per-edge appearance
+bound for the general transfer.
+
+\section*{Research disclosure}
+This work was developed with AI-assisted mathematical research and
+independent internal proof checks. It is not peer-reviewed.
+The classical unrestricted and return-to-center temporal-star
+hardness, the structural algorithm, and maximum-leaf background
+are credited below. The novel candidate here is the explicit
+prescribed-underlying-graph deadline transfer; the minor-closed
+dichotomy is a derived corollary.
+
+\begin{thebibliography}{9}
+\bibitem{emt} T. Erlebach, E. Marica, C. Thielen,
+\emph{Exploring one chain at a time: A structural approach to
+optimal temporal graph exploration}, arXiv:2612.37535v1, 2026,
+Definitions 1--6 and concluding Section 4.
+\bibitem{akm} E. Aaron, D. Krizanc, E. Meyerson,
+\emph{DMVP: foremost waypoint coverage of time-varying graphs},
+WG 2014, arXiv:1407.7279.
+\bibitem{ams} E. C. Akrida, G. B. Mertzios, P. G. Spirakis, C. L. Raptopoulos,
+\emph{The temporal explorer who returns to the base},
+J. Comput. System Sci. 120 (2021), 179--193;
+preliminary arXiv:1805.04713, Theorem 3.
+\bibitem{kw} D. J. Kleitman, D. B. West,
+\emph{Spanning trees with many leaves}, SIAM J. Discrete Math.
+4 (1991), 99--106.
+\end{thebibliography}
+\end{document}
+

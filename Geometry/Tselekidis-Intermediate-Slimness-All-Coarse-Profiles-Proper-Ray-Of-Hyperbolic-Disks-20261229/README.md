@@ -1,0 +1,5 @@
+# All possible unbounded coarse polygon-slimness profiles
+
+Answers Tselekidis Q5 for general geodesic hyperbolic spaces: there are proper complete uniquely geodesic hyperbolic spaces with any admissible intermediate growth profile, by a ray of variable-scale compact hyperbolic disks. For every positive nondecreasing unbounded f with f(t)/t nonincreasing, S(n)≈f(log n), and conversely every unbounded profile has this coarse form by multiplicative polygon splitting/subadditive envelope. Includes all (log n)^α, 0<α<1, and many slower profiles. Separate bounded-valence result excludes intermediate growth there. Source balanced upper, semicircle construction and fixed-type tree-of-spaces results; Bonk–Foertsch bounded growth criterion and Manning credited. No exact additive accuracy or exact finite-radius disk supremum.
+
+[Proof](manuscript.pdf) · [LaTeX](manuscript.tex) · [BibTeX](references.bib). Two independent mathematical hard audits of corrected final scope; historical/recent prior gate clear provisionally. No external review or full formalization.

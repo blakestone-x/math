@@ -1,0 +1,5 @@
+# Temporal exploration deadline hardness via constructible star minors
+
+A direct polynomial transfer from temporal star hardness to optimization-deadline exploration on graph families with polynomial-size efficiently constructible star-minor witnesses. Connected branch partition and internal tour windows preserve exact arrival threshold; extra edges after the deadline preserve the static graph. Optional promised explorability. Minor-closed structural dichotomy follows as a corollary from known star hardness and the source algorithm on bounded maximum-leaf classes. This is optimization/deadline hardness, not unrestricted whole-horizon feasibility in arbitrary target classes. No arbitrary unbounded-star-minor family without constructible witnesses claim.
+
+[Proof](manuscript.pdf) · [LaTeX](manuscript.tex). Two independent hard mathematical audits; final focused prior gate clear provisionally, source positive algorithm and old temporal star results explicitly credited. No external review or whole-theorem Lean proof.
