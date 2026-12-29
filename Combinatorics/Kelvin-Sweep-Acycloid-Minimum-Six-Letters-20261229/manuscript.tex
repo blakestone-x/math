@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\bminus}{\mathbin{\backslash}}
+\newcommand{\pexor}{\mathbin{\triangle}}
+\title{Six letters are necessary and sufficient for a non-matroidal sweep acycloid}
+\author{Stone Research --- Kelvin mathematical research lane}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Padrol and Philippe asked whether every sweep acycloid is an oriented matroid. Hughes recently exhibited the window family on six letters and established counterexamples in every VC dimension at least four, while leaving open whether four or five letters suffice. We prove that every sweep acycloid on at most five letters is an oriented matroid, including the cases with parallel comparisons and with zero support. The proof reduces potential-sweep obstructions to an exact finite set of Boolean clause systems and verifies that unit propagation alone refutes each possible witness. The accompanying pure Python checker exhausts all admissible comparison-class partitions and all relevant ordered partitions. Thus the minimum number of letters is exactly six. The rank-three question and minimum number of topes remain open.
+\end{abstract}
+
+\section{Statement and source}
+In \emph{Sweeps, Polytopes, Oriented Matroids, and Allowable Graphs of Permutations}, Padrol and Philippe \cite{PP} define sweep acycloids on the set \(\binom{[n]}2\) of pairwise comparisons (Definition 7.13). With full support their topes correspond to allowable graphs of permutations (Theorem 7.15). The central question in their Section 7 is whether all such acycloids are oriented matroids (Question 7.21). We use their tope interpretation, and their potential-sweep criterion (Lemma 7.17 and Corollary 7.20).
+
+Hughes \cite{Hughes}, in a preprint dated 4 December 2026, established counterexamples in every VC dimension at least four, using the window families \(W(n,m)\). His example \(W(6,3)\) has 240 permutations and VC dimension four. The accompanying public walkthrough explicitly leaves open whether four or five letters already suffice for a counterexample, as well as whether a rank-three counterexample exists. We settle the former:
+\begin{theorem}\label{thm}
+Every sweep acycloid on \(\binom{[n]}2\) for \(n\le5\) is an oriented matroid. Consequently the minimum number of letters in a non-matroidal sweep acycloid is six.
+\end{theorem}
+The lower bound is a finite exact-computation theorem with an explicit exhaustion proof and independently reproduced checker. No assertion is made about the minimum number of topes or the full rank-three problem.
+
+\section{Exact reduction to finite Boolean systems}
+We first assume full support, so the topes correspond to permutations. By \cite[Corollary 7.20]{PP}, a counterexample must have a potential sweep \(I\) that is not a sweep. Here \(I\) is an ordered partition of the letters refined by at least one tope; reversing the order within each block of \(I\) must preserve all included refinements. Being a sweep additionally requires that stable sorting \emph{every} included permutation by these blocks yields an included permutation. This is the coboundary versus face characterization of Lemma 7.17. Choose an included refinement of \(I\) and relabel its letters so that it becomes the increasing identity. Then \(I\) consists of consecutive interval blocks and the family contains the identity and its reversal.
+
+Let \(E=\binom{[n]}2\), \(m=|E|\), and identify inversion sets with \(m\)-bit masks. Put \(U=E\), represented by the all-one mask. Permutation reversal replaces a mask \(x\) by \(x\pexor U\), and the identity has mask zero.
+
+\subsection{Exhausting comparison-class partitions}
+Orient comparisons relative to the identity. In a family containing identity, parallel comparison coordinates agree, not disagree, on every tope. Each parallelism class \(G\subset E\) satisfies the transitivity condition (M1') of \cite{PP}: if two pairs of a three-letter triangle lie in \(G\), so does the third. Equivalently the graph of \(G\) is a disjoint union of cliques. The checker constructs every partition of \(E\) into such classes by selecting the unique class containing the first unassigned comparison; admissible classes are the nonempty masks meeting each triangle in zero, one, or three edges. This recursive enumeration has no duplicates.
+
+For a proposed partition \(\mathcal G\), let \(R_0\) be all inversion masks of permutations that are constant on every class, i.e.\ \(x\cap G\in\{\emptyset,G\}\) for all \(G\in\mathcal G\). The graph on \(R_0\) permitting flips \(x\mapsto x\pexor G\) contains every possible tope-graph adjacency of any family with exactly these classes. The acycloid axiom (T3) supplies a geodesic to every tope from identity, successively flipping separating classes. Therefore every such family lies in the component \(R\) of zero in this graph. If \(U\notin R\), discard the partition, by reversal closure. If \(U\in R\), the component is itself reversal closed: reversal is a graph automorphism taking zero to \(U\) in that same component.
+
+\subsection{Membership variables and clauses}
+For every remaining reversal pair \(\{x,x\pexor U\}\) in \(R\), use one Boolean variable \(v(x)=v(x\pexor U)\) to indicate inclusion of the pair. A mask outside \(R\) has identically false membership. Require
+\[
+v(0)=1.
+\]
+Every ordered pair \(x,y\in R\), \(x\ne y\), gives the necessary (T3) clause
+\[
+\neg v(x)\ \lor\ \neg v(y)\ \lor\
+\bigvee_{\substack{G\in\mathcal G,\ G\subseteq x\pexor y\\x\pexor G\in R}}
+      v(x\pexor G). \tag{1}
+\]
+These clauses state precisely that if both endpoints are present, an allowed class flip from the first towards the second is present. The exhaustion need only use their necessity; no assumption that an arbitrary candidate class partition is realized is needed. In fact the clauses and the antipodal identity pair enforce flips of every proposed class on a monotonic path, so any satisfying family realizes precisely those classes.
+
+\subsection{Potential-sweep masks and a witness}
+Enumerate all \(2^{n-1}\) consecutive interval partitions \(I\) via the choices of cut positions, excluding the one-block and all-singleton partitions because they are always sweeps. Let \(H\subset E\) consist of comparisons within the same block of \(I\); cross-block inversions are initially zero. The identity refines \(I\), and potential-sweep closure demands its internal reversal \(H\) be included. Necessarily \(H\) is a union of whole classes \(G\). Discard interval partitions that violate this condition.
+
+For every \(x\in R\) that refines \(I\), i.e.\ \(x\bminus H=\emptyset\), impose
+\[
+\neg v(x)\ \lor\ v(x\pexor H). \tag{2}
+\]
+The right side is interpreted as false if its mask is outside \(R\). Within-block reversal gives precisely \(x\pexor H\), so (2) is the required potential condition.
+
+Stable sorting a permutation of inversion mask \(x\) by the blocks of \(I\) gives the inversion mask \(x\cap H\): the within-block order is unchanged and every cross-block order becomes increasing. Thus failure of the sweep condition has a witness \(x\in R\) with
+\[
+v(x)=1,\qquad v(x\cap H)=0. \tag{3}
+\]
+The checker enumerates all these ordered pairs of membership variables, including the case of identically false second variable, deduplicates identical pairs, and discards equality of the two variables. Every full-support non-matroidal sweep acycloid would satisfy at least one resulting Boolean system (1)--(3), for its actual class partition, normalized interval partition and obstruction witness. No rank restriction has been imposed.
+
+\section{Finite exact certificate}
+The accompanying Python checker uses only integer masks, exhaustive finite loops, and Boolean unit propagation. For a clause with positive variable mask \(A\) and negative variable mask \(B\), and current true and false assignments \(T,F\), the clause is satisfied if \(A\cap T\ne\emptyset\) or \(B\cap F\ne\emptyset\). Otherwise delete false literals, giving remaining positive and negative masks \(A\bminus F,B\bminus T\). An empty remaining mask is a contradiction; a single literal forces its truth assignment. Reiterate until contradiction or no forced assignments remain. The procedure is exact since each step is a logical implication of the previous clauses. If no unit remains, the supplied checker has a complete two-branch fallback, but none is needed in this exhaustion.
+
+The initial assignments are \(v(0)=v(x)=1\), \(v(x\cap H)=0\). All systems refute by unit propagation; counts are:
+\[
+\begin{array}{c|r|r|r|r|r}
+n & \text{class partitions} & U\in R & \text{interval types}
+ &\text{base clauses}&\text{witnesses}\\\hline
+2&1&1&0&1&0\\
+3&2&2&2&8&8\\
+4&13&10&25&429&268\\
+5&758&315&1195&86910&29952
+\end{array}
+\]
+Here interval types are counted across retained class partitions and base clauses before adding the interval-specific implications and witness assumptions (tautologies and repeated clauses removed). There are exactly as many DPLL nodes as witnesses, so no branch was taken. The checker asserts every count. For \(n=1\) the empty comparison family is trivially an oriented matroid.
+
+Consequently every potential sweep is a sweep for every full-support allowable graph on at most five letters. The cited Corollary 7.20 establishes the full-support case of Theorem \ref{thm}.
+
+For missing support, a zero comparison holds in every tope. The transitivity requirement makes ties an equivalence relation on the letters. Collapse tied classes to single letters, keeping one comparison between each pair of classes. The resulting full-support quotient is again a sweep acycloid, as in \cite[Lemma 7.14]{PP}. This can also be seen directly: in each tope the order is strict on tied classes, duplicate comparisons have the same values up to sign, and the class-flip axiom descends. Conversely the original tope set is recovered by duplicating comparisons (parallel or antiparallel copies) and adding zero coordinates (loops). These operations preserve being an oriented matroid tope set. The quotient has at most five letters, proving the result with missing support.
+
+\section{The known upper construction and independent verification}
+We credit Hughes \cite{Hughes} for the six-letter counterexample. For completeness our checker independently replays the known example. Use letters \(0,\ldots,5\) and let \(W\) be all words with letter \(5\) in position three or four. All 240 words are reversal closed. Every one of the 57,360 ordered distinct word pairs has a directed adjacent-swap step towards its target staying in \(W\), and all 15 comparison classes are singleton; the checker verifies these exact assertions. The interval-block partition in the order
+\[
+(\{0\},\{1,2,3,5\},\{4\})
+\]
+has precisely 12 refinements in \(W\), closed under reversing the middle block. Yet the word \(045123\) in \(W\) stable-sorts to \(051234\), which is absent. Thus it is a potential sweep that is not a sweep. This is an independent verification of the known upper bound, not a claim of original discovery of \(W(6,3)\).
+
+Two independent internal referees reconstructed the lower reduction and ran separate exact checkers. The cold-verification implementation reproduced all table counts, including the 29,952 five-letter witnesses and 34,446 unit-propagation rounds, and independently verified the upper example (240 words, 57,360 ordered pairs, 15 singleton flips, 12 potential-sweep refinement reversals). The prior-inventory implementation used a broader enumeration without our same component-pruning convention and independently refuted 36,490 five-letter witness systems, with 86,595 aggregate base clauses. These are independent implementations of an exhaustive finite certificate, not formal Lean verification or external peer review.
+
+\section{Limits}
+The minimum-letter theorem does not bound the smallest possible number of topes of a non-matroidal sweep acycloid. It does not prove or disprove the existence of a rank-three example in six or more letters. Hughes's older window construction and the original Padrol--Philippe question are explicitly distinguished from the present lower bound. A recent source and repository screen was conducted on 29 December 2026, but no absolute priority or external proof acceptance is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{PP} A. Padrol and E. Philippe, \emph{Sweeps, Polytopes, Oriented Matroids, and Allowable Graphs of Permutations}, Combinatorica (2024), \url{https://doi.org/10.1007/s00493-023-00062-3}, arXiv:2102.06134, especially Definitions 7.5, 7.10, 7.13, 7.16, Lemmas 7.14, 7.17 and Corollary 7.20.
+\bibitem{Hughes} T. B. Hughes, \emph{Padrol--Philippe (Combinatorica 2024) Question 7.21 Answered No in Every Rank \(r\ge4\): Window Sweep Acycloids \(W(n,m)\)}, Hexagon:2612.00377v1, 4 December 2026; \url{https://hexagonmath.org/pdf/2612.00377v1}, \url{https://mathdiscoveries.org/walkthroughs/sweep-acycloids-not-oriented-matroids}.
+\end{thebibliography}
+\end{document}
+
