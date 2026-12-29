@@ -10,3 +10,5 @@
 - [Lean generic reachable-module proof](lean/reachability/README.md): seven declarations, 14 standard-or-fewer reports. The concrete matrix data and full theorem are independently executable/prose, not end-to-end Lean formalized.
 
 The contribution is the evaluated modulo-27 law using Chebyshev lifts, isotropic Schur correction and all-word weighted module certificates, not a first claim for classical continued fractions, Cartier identities or modulo-9 methods. AI-assisted. Priority is provisional and internal checks are not external peer review. No other conjecture is claimed.
+
+**Second actual Lean component:** [Schur isotropy and exact valuation deduction](lean/schur/README.md), seven declarations and 14 standard-only reports. The all-index deduction assumes the certificate-derived normal-index, congruence, scalar and cross premises; the literal data are independently executable, not kernel-verified.
