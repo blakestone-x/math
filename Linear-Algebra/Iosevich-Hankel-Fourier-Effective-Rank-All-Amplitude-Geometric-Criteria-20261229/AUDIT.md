@@ -1,0 +1,5 @@
+# Internal mathematics audit — December 29, 2026
+
+Two independent internal reviewers reconstructed the smooth bump localization via discrete summation by parts, Frobenius lower bound, left/right cutoff split and second-difference rank-one ramps with nuclear bound, proving the unbounded-run necessity. They also checked the weighted polar compression for wide or rank-deficient matrices, diagonal error by squared Gram rows, odd-gap row sum, pair obstruction, and the sharp two-parity-block worst-case examples. No unresolved proof defect in the stated scope. AI-assisted internal review is not external peer review.
+
+Mandatory prior: Iosevich arXiv:2612.35941v1 Theorem 4.6 bounded-run sufficiency, Theorem 4.1 equal-modulus criterion and Eq.4.7 pair/parity calculation, classical Hankel trace norm work. The contribution is the arbitrary-amplitude converse/criterion and sharp scoped worst-case order, not the prior sufficiency. Historical, 24-month, 90-day, primary exact and live registry/internal duplicate searches found no exact prior statement. No absolute priority claim.
