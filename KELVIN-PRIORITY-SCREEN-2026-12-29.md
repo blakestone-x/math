@@ -54,4 +54,8 @@ A prospective dense uniform graphicality critical-window proof was independently
 
 The Pantone–Vatter atomic permutation-class proper growth question had an independently rediscovered construction, but [Schubr, LO-2026-0157](https://research.luminaryoddities.org/LO-2026-0157), latest December 25 [v5 DOI](https://doi.org/10.5281/zenodo.25645141), gives the same high-girth grid listing and low-growth sum-closed container approach with a stronger gap. The candidate was stopped, not republished. For the Oboudi domination question, [LO-2026-0555](https://research.luminaryoddities.org/LO-2026-0555/v/1) and [Davis](https://conjectures.nist.al/results/oboudi-domination/) already claim the trace-based resolution, so that route was also stopped.
 
+## Zhao unrestricted four-matrix norm — prior result, December 20
+
+[Lluis Eriksson, ARR-2026-0JEZEW1E9Q914RDM, v1 December 20](https://airr.science/papers/ARR-2026-0JEZEW1E9Q914RDM/versions/v1/) gives the exact unrestricted coefficient for Zhao's arXiv:2612.13728 question in Theorem 1, with a three-dimensional extremizer. The Kelvin candidate independently rediscovered the same coefficient and extremizer; the overlapping claim was stopped before publication. The prior also computes the same tight rank-one mirror-family lower bound in dimension two, so any later constrained-family upper result must credit that lower bound and distinguish the exact scope. This is a prior preprint claim, not external peer acceptance.
+
 [Kelvin audited research index](KELVIN-RESEARCH-INDEX.md)
