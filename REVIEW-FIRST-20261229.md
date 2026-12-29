@@ -6,6 +6,12 @@
 
 **Priority correction (29 December):** [Allagan deficit-two asymptotics](Combinatorics/Allagan-Deficit-Two-Choice-Thresholds-0337-0344/README.md) are an independent certificate-based rediscovery of Yoon-Jong Lee's December 4–5 result; the eventual and exact finite threshold theorems remain distinct from that earlier work. The unrestricted sharp-adjunction conjecture was already refuted by [ElonSG/trureturing, PR #38249](https://github.com/the-omega-institute/trureturing/pull/38249) on December 2. Corrected PDFs, LaTeX and attribution are in the packet. No new claim on either earlier result.
 
+### 14:00 CST — full modulo-27 valuation conjecture
+
+**[Han’s revised Conjecture 2.19, complete exact valuation law](Number-Theory/Han-MahlerProducts-Conjecture219-Full-Modulo27-Valuation-Law-Weighted-Module-Certificate-20261229/README.md).** For every multiplier in the stated mod-27 class and every n≥2, exact valuation is 2 at n≡1, 1 at n≡10 or 19, and 0 otherwise (mod 27). This answers the actual conjecture, not merely automaticity or a bounded experiment. The primary exact Node certificate exhausted all finite reachable modules, and two independent all-word checks passed using distinct module algorithms, including a separately constructed Python/SciPy transition representation. [Generic certificate implication in actual Lean](Number-Theory/Han-MahlerProducts-Conjecture219-Full-Modulo27-Valuation-Law-Weighted-Module-Certificate-20261229/lean/reachability/README.md); concrete automata and full Hankel argument remain independently executable/prose, not full Lean. Source mod9 and classical methods credited; external review and absolute priority provisional.
+
+Also [Miękisz first-moment instability for all irrational Sturmian slopes and both signs](Mathematical-Physics/Miekisz-Sturmian-Ground-States-First-Moment-Chemical-Potential-Instability-All-Irrational-Slopes-20261229/README.md): extends the source instability range from α>3 badly approximable to α>2 all irrational, with finite local constraints and complementary model. Full existential Open Problem 2 for 1<α≤2 is not resolved. [Han general automaticity Cartier Lean polynomial core](Number-Theory/Han-Hankel-Determinants-All-Fixed-Prime-Powers-Automaticity-Periodic-Continued-Fraction-Reduction-20261229/lean/cartier/README.md) adds 18 actual declarations.
+
 ### 13:47 CST — general prime-power Hankel automata and logarithmic Hilbert snowflake dimension
 
 | Priority | Result | Scope and evidence |

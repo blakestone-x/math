@@ -1,0 +1,223 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Fp}{\mathbb F_3}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Res}{\operatorname{Res}}
+\title{The modulo-27 Hankel valuation law in Han's Conjecture 2.19}
+\author{Blake Stone\\ \small Independent research, with AI assistance}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Han conjectured that the shifted base-three Mahler product with multiplier congruent to \(1-x+x^4+3x^5+2x^6\) modulo \(27\) has an exact periodic \(3\)-adic Hankel valuation law. We prove the conjecture in full. At its corank-one gap indices, a quadratic-continued-fraction recurrence supplies a Chebyshev polynomial lift of the null vector. A Schur complement reduces the question to one scalar modulo \(9\) and five linear identities which force the correction to vanish on the higher-valuation gaps. These identities are certified by finite weighted Cartier representations and exact reachable-module closure over \(\mathbb Z/3\mathbb Z\) and \(\mathbb Z/9\mathbb Z\). The accompanying standalone JavaScript certificate exhausts the requisite modules with no unverified finite-index extrapolation.
+\end{abstract}
+
+\section{Statement and source}
+Let \(\rho\in\Z[x]\), \(\rho(0)=1\), and define formal power series
+\[
+ G(x)=\prod_{j\ge0}\rho(x^{3^j}),\qquad F(x)=xG(x)=\sum_{m\ge0} f_m x^m.
+\]
+Write \(H_n(F)=\det(f_{i+j})_{0\le i,j<n}\). In the latest author revision of \cite{Han}, Conjecture 2.19 (p.~275) asks for the following valuation law; Part K, Section 7, explicitly identifies the missing modulo-27 gap and automaton calculations.
+\begin{theorem}\label{main}
+If
+\[
+ \rho\equiv 1-x+x^4+3x^5+2x^6\pmod{27},
+\]
+then for every \(n\ge2\),
+\[
+ \nu_3(H_n(F))=
+ \begin{cases}
+ 2,&n\equiv1\pmod{27},\\
+ 1,&n\equiv10,19\pmod{27},\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+In particular \(H_n(F)\neq0\) for \(n\ge2\). The forced zero \(H_1(F)=0\) is excluded.
+\end{theorem}
+All coefficient and determinant calculations at this precision depend only on the residue of \(\rho\). Use the fixed representative \(\rho_0=1-x+x^4+3x^5+2x^6\), write \(g_m=[x^m]G\) and extend \(g_m=0\) for \(m<0\). Thus \(f_m=g_{m-1}\). Define \(L_F(z^j)=f_j\) linearly on polynomials.
+
+The proof uses Han's finite-field Hankel block basis and modulo-9 gap analysis \cite[Part K, Lemmas 3.2--3.4]{Han}, and the classical quadratic Laurent continued fraction theory \cite{Artin,HCF}. Han's linked modulo-9 companion \cite{M4} is prior. Our general automaticity companion \cite{General} establishes decidability at arbitrary fixed prime-power precision under periodic continued-fraction reduction but does not evaluate this specific law. The present contribution is the actual modulo-27 certificate below.
+
+\section{Quadratic continued fraction and Chebyshev lift}
+Reduce modulo 3 and set
+\[
+ u=z^{-1}\overline F(z^{-1})=z^{-2}\overline G(z^{-1}).
+\]
+The formal identity \(G(x)=\rho_0(x)G(x^3)\) gives
+\(u^2=z^{-4}/\overline{\rho_0}(z^{-1})\). The reciprocal complete quotient is
+\[
+ \beta_1=1/u=\sqrt D/z^2,\qquad
+ D=z^8-z^7+z^4-z^2.
+\]
+Here \(\sqrt D\) denotes the Laurent branch of leading term \(z^4\). The reduction \(\overline{\rho_0}=-(x-1)^3(x^3-x+1)\) is nonsquare, hence \(u\) irrational. The polynomial part of \(\sqrt D\) is
+\[
+ z^4+z^3+z^2+2z+1.
+\]
+For the complete quotient representation \((P+\sqrt D)/Q\), start with \(P=0,Q=z^2\). Compute \(a=\lfloor(P+\sqrt D)/Q\rfloor\), by polynomial division of \(P+\lfloor\sqrt D\rfloor\) by \(Q\). The standard update is
+\[
+ P'=aQ-P,\qquad Q'=(D-P'^2)/Q .
+\]
+Exact finite-field iteration gives preperiod \(a_1=1+z+z^2\), followed by the eight-digit period
+\begin{equation}\label{period}
+ 2+2z,\ 2+2z,\ 2z,\ 1+z,\ 2z,\ 2+2z,\ 2+2z,\ 2+2z+2z^2.
+\end{equation}
+The provided certificate verifies polynomial divisions, the Laurent square-root truncation, and recurrence of the state immediately before \(a_2\); hence no further digits need to be sampled.
+
+Write \(q_{-1}=0,q_0=1,q_j=a_j q_{j-1}+q_{j-2}\) in \(\Fp[z]\) and \(s_j=\deg q_j\). The degrees of the complete intervals give \(s_{8l}=9l\). In the \(l\)-th group of eight intervals, the degree-ordered basis of nine polynomials is
+\begin{equation}\label{basis}
+ B_{l,0}=q_{8l},\quad B_{l,1}=zq_{8l},\quad
+ B_{l,i}=q_{8l+i-1}\quad(2\le i\le8).
+\end{equation}
+The degrees are \(9l,9l+1,\ldots,9l+8\). The usual convergent remainder \(e_j=q_j u-p_j\) has degree \(-s_{j+1}\); the distinct CF intervals are orthogonal for the Gram pairing \(L_F(gh)=\Res(ghu)\) modulo 3. Indeed for the earlier interval \(j\) and later interval \(k\), multiplying \(q_j e_k\) by the two allowed monomials gives degree at most \(-2\), and the polynomial term \(q_jp_k\) contributes no residue. A single interval of size \(d\) has zero entries below its anti-diagonal with nonzero anti-diagonal because \(\deg(q_j e_j)=-d\). This is the block basis of \cite[Lemma 3.4, Part K]{Han}. Its anti-diagonal entry is \((-1)^j/\mathrm{lc}(a_{j+1})\) from the convergent determinant identity.
+
+In particular the \(l\)-th nine-polynomial group has one nonsingular \(2\times 2\) block on coordinates \(0,1\), of form
+\[
+ \begin{pmatrix}0&b\\ b&c\end{pmatrix},\quad b\ne0,
+\]
+followed by seven scalar diagonal values
+\begin{equation}\label{units}
+ (1,2,1,1,1,2,1).
+\end{equation}
+The scalar values follow directly from the leading coefficients in \eqref{period} and the alternating sign above. Every normal index \(s_j\) therefore gives a unit determinant. By the degrees in \eqref{period}, the remaining indices are precisely \(n=9k+1\) (\(k\ge1\)), besides the forced \(n=1\). At \(n=9k+1\), the single extra polynomial \(q_{8k}\) pairs to zero against all earlier basis vectors and itself. Thus the reduction has exactly corank one.
+
+Set \(T(z)=1+z^6-z^9\). Multiplying the eight transfer matrices
+\(\bigl(\begin{smallmatrix}a&1\\1&0\end{smallmatrix}\bigr)\) of \eqref{period} gives determinant 1 and trace \(T(z)\). Their cyclic products are conjugate, so Cayley--Hamilton yields
+\begin{equation}\label{rec}
+ q_{8(l+2)+j}=T(z)q_{8(l+1)+j}-q_{8l+j}
+\end{equation}
+for \(1\le j\le7\), \(l\ge0\), and for \(j=0,l\ge1\). For \(j=0,l=0\) it holds too, by the explicit computations
+\(q_8=-T\), \(q_{16}=Tq_8-q_0\). The accompanying certificate checks trace, determinant and these initial values. All nine phase polynomials \eqref{basis} thus obey \eqref{rec}. Lift them to \(\Z/27\Z\) by lifting their initial two polynomials and using \eqref{rec} with the integer polynomial \(T\).
+
+For the last vector at a gap, a more useful lift is the polynomial \(A_k(z^3)\), where \(t(w)=1+w^2-w^3\) and
+\[
+ A_0=-2,\quad A_1=-t(w),\quad A_{k+1}=t(w)A_k-A_{k-1}.
+\]
+In fact \(A_k(z^3)\bmod3=q_{8k}\) by \eqref{rec} and its initial values. Formally \(A_k=-(X^k+X^{-k})\) with \(X+X^{-1}=t(w)\); this gives the polynomial identity \(A_k^2=-A_{2k}+2\).
+
+\section{Schur complement and isotropic correction}
+The functional equation for the fixed multiplier gives, with the negative-index convention,
+\begin{equation}\label{decim}
+ f_{3m}=3g_{m-2},\quad f_{3m+1}=g_m+2g_{m-2},\quad
+ f_{3m+2}=-g_m+g_{m-1}.
+\end{equation}
+Write \(Q_k(z)=A_k(z^3)\), \(\lambda_k=L_F(Q_k^2)\). The first identity of \eqref{decim} and \(A_k^2=-A_{2k}+2\) give exactly
+\begin{equation}\label{lambda}
+ \lambda_k/3 \equiv
+ -\sum_{i\ge0}[w^i] A_{2k}(w)\,g_{i-2}\pmod9.
+\end{equation}
+The quotient denotes the well-defined reduction \(3\Z/27\Z\to\Z/9\Z\); the constant term 2 pairs with \(g_{-2}=0\).
+
+At \(n=9k+1\), take all lifted groups \eqref{basis} for \(l<k\), then \(Q_k\), as polynomial basis. Its leading coefficients are units and degrees are \(0,\ldots,9k\), so the triangular basis change multiplies Hankel determinant by a unit square. The Gram matrix is
+\[
+ \begin{pmatrix}M&c\\c^T&\lambda_k\end{pmatrix},
+ \qquad c_{l,i}=L_F(B_{l,i}Q_k).
+\]
+Here \(M\) is invertible modulo 3, hence modulo 27, and \(c\equiv0\pmod3\). The determinant of this matrix is a unit times
+\begin{equation}\label{schur}
+ \lambda_k-c^TM^{-1}c\equiv
+ \lambda_k-9(c/3)^T(\overline M)^{-1}(c/3)\pmod{27}.
+\end{equation}
+The divided vector is read modulo 3 from \(c\bmod9\). In particular, changing any earlier basis polynomial by 3 times a polynomial of degree below \(9k\) does not change \(c\bmod9\), because \(Q_k\) is null there modulo 3.
+
+Our finite certificate below establishes five simultaneous linear identities modulo 9, for every \(0\le l<k\) with \(3\mid k\):
+\begin{equation}\label{cross}
+ c_{l,0}=0,\qquad c_{l,2}=c_{l,3},\qquad
+ c_{l,4}=c_{l,5},\qquad c_{l,6}=-c_{l,4},\qquad
+ c_{l,8}=-c_{l,7}.
+\end{equation}
+They imply the entire correction in \eqref{schur} is zero modulo 27. Indeed, in each nine-vector group write \(w_i=c_{l,i}/3\bmod3\). The inverse of the initial \(2\times2\) block has lower-right entry zero, so \(w_0=0\) makes its contribution zero. The seven remaining scalar inverse coefficients in \eqref{units} equal those coefficients themselves. The other relations give
+\[
+ w_2^2+2w_3^2=0,\quad
+ w_4^2+w_5^2+w_6^2=0,\quad
+ 2w_7^2+w_8^2=0
+\]
+in \(\Fp\). Thus each nine-vector group is individually isotropic for this inverse Gram form. No inverse of an unbounded matrix is evaluated in our certificate.
+
+\section{Linear Cartier representations for contractions}
+We describe the exact certificate in detail so that the finite checks can be reproduced separately from the continued fraction argument.
+
+\subsection{Rational series and automatic Mahler sequence}
+Work over \(R=\Z/3^a\Z\), \(a=1,2\), and write \(m=3^{a-1}\). If a multivariate rational series is \(P/Q\) with \(Q(0)=1\), begin with numerator \(P Q^{m-1}\) over denominator \(Q^m\). For a digit tuple \(e\in\{0,1,2\}^d\), Cartier extraction \(C_e\) takes powers \(3I+e\) to \(I\). Frobenius modulo 3 followed by lifting the congruence to \(3^a\) gives \(Q(X)^{3m}=Q(X^3)^m\). Thus the step on a numerator \(U\) is the \emph{linear} operation
+\begin{equation}\label{cartier}
+ U\longmapsto C_e(UQ^{2m}).
+\end{equation}
+This leaves a finite box of allowed monomial exponents invariant: in each variable the maximum of initial numerator degree and \(m\deg Q\) suffices, by the degree estimate for multiplication followed by division of exponents by 3. Reading synchronized residue digits from least to most significant yields the required coefficient by extracting the final constant term. This is the standard prime-power Cartier method \cite{RY}.
+
+For the Mahler coefficients use the five-coordinate vector
+\[v(j)=(g_{j+b})_{b=-4,\ldots,0},\qquad v(0)=(0,0,0,0,1)^T.\] For a digit \(a_0\in\{0,1,2\}\), row \(b\) and column \(b'\) of \(T_{a_0}\) receive the sum of multiplier coefficients \(\rho_i\), \(0\le i\le6\), with \(b'=(a_0+b-i)/3\) an integer. These \(b'\) always lie in \([-4,0]\). The defining product gives \(v(3j+a_0)=T_{a_0}v(j)\). Reading least-significant digits \(d_1,\ldots,d_s\) of \(j\), the scalar \(g_{j+b}\) is therefore represented by \(e_b^T T_{d_1}\cdots T_{d_s}v(0)\).
+
+To compute a coefficient contraction, tensor the linear numerator coefficient row with a Mahler row. For every visible digit tuple, sum the transition for each hidden coefficient-index digit over its three possibilities. Explicitly, a term of \(U\) at exponent \(I\), multiplied by a term of \(Q^{2m}\) at exponent \(J\), maps to exponent \(\lfloor(I+J)/3\rfloor\) if the visible remainders agree. Its scalar coefficient multiplies the Mahler row by \(T_b\), where \(b\) is the hidden coordinate remainder. This is precisely the edge construction in the accompanying program. Append enough fixed high zero columns in the visible indices to cover the polynomial's coefficient-index degree. Every hidden index has a unique padded representation; above the degree, coefficients are zero. Finish with the constant numerator monomial and the Mahler coordinate \(b=0\) from \(v(0)\). Consequently the resulting linear representation computes the entire finite contraction exactly, for arbitrarily large visible indices.
+
+\subsection{Scalar identities}
+The scalar in \eqref{lambda} is minus the coefficient contraction from the rational polynomial series
+\[
+ \sum_{j\ge0}A_j(w)Y^j=\frac{-2+t(w)Y}{1-t(w)Y+Y^2}
+\]
+and the Mahler starting row for \(g_{i-2}\). The numerator exponents may be bounded by \(2m,3m\) in \(Y,w\), respectively. For visible index \(k\), insert the usual doubling carry for \(2k\): on low-to-high digit \(d\) and carry \(c=0,1\), the actual digit is \(2d+c\bmod3\), and the next carry is \(\lfloor(2d+c)/3\rfloor\). Thus the representation has dimension \(2(2m+1)(3m+1)5\), equal to 120 modulo 3 and 700 modulo 9. Two appended high zero columns suffice, since \(\deg A_{2k}\le6k<9\cdot3^\ell\) for an \(\ell\)-digit input. The carry also clears.
+
+The certificate proves the scalar identities
+\begin{align}
+ \lambda_k/3&\equiv-k\pmod3\qquad(k\ge0),\label{s1}\\
+ \lambda_k/3&\equiv
+ \begin{cases}
+ 0,&k=0,\\
+ 3d\pmod9,& k>0,\ \nu_3(k)=1,\\
+ -3d\pmod9,& k>0,\ \nu_3(k)\ge2,
+ \end{cases}\quad(3\mid k),\label{s2}
+\end{align}
+where \(d\in\{1,2\}\) is the least significant nonzero ternary digit of \(k\).
+
+For \eqref{s1}, fix the first least-significant digit \(d\), and augment the 120-coordinate representation with a fixed scalar 1 so the discrepancy is output plus \(d\). Close its reachable linear module under all remaining digits. For \eqref{s2}, restrict the first digit to zero. The comparator has four states: after that zero, state A; after any further zero before the first nonzero, state B; then latch in one of two states with outputs 3 or 6. A digit \(d=1,2\) from A latches output \(3d\), from B latches output \(-3d\); all-zero words output 0. Compare the 700-coordinate representation with this four-state linear comparator by direct sum. Both module checks are described below.
+
+\subsection{Five cross identities}
+For one of the five combinations \(B_l\) of phase polynomials in \eqref{cross}, recurrence \eqref{rec} gives
+\[
+ \sum_{l\ge0} B_l(z)Y^l
+ =\frac{B_0(z)+(B_1(z)-T(z)B_0(z))Y}{1-T(z)Y+Y^2}.
+\]
+Split \(B_l(z)=\sum_{e=0}^2 z^e B_{l,e}(w)\), \(w=z^3\). The denominators in \(w\) remain \(1-t(w)Y+Y^2\). Multiplying each residue series by the Chebyshev series \(\sum_k A_k(w)Z^k\) gives trivariate rational functions with common denominator
+\[
+ Q_c(Y,Z,w)=(1-t(w)Y+Y^2)(1-t(w)Z+Z^2)
+\]
+and numerator in residue \(e\) equal to
+\([B_{0,e}+(B_{1,e}-t B_{0,e})Y](-2+tZ)\).
+This numerator is multiplied by \(Q_c^2\) for representation \eqref{cartier} modulo 9. The degree bounds are \(6,6,20\) in \(Y,Z,w\). In residue \(e\) the contraction uses \(f_{3h+e}=g_{3h+e-1}\); accordingly the initial Mahler row is \(e_{-1}^T T_e\). Sum the three residue initial numerator-tensor rows to obtain a common linear representation of dimension \(7\cdot7\cdot21\cdot5=5145\). The five identities differ only by their initial rows. Two high zero columns suffice because the product degree in \(w\) is at most \(3(l+k)+2<9\cdot3^\ell\) at common input length \(\ell\).
+
+Read synchronized least-significant digits of \((l,k)\). Restrict the first \(k\) digit to zero; the first \(l\) digit is arbitrary. The comparison state is less, equal or greater: each new higher unequal pair overrides the previous comparison, and an equal pair retains it. Accept exactly the less state, so the accepted words represent \(0\le l<k\), \(3\mid k\) and automatically \(k>0\), with any leading zero padding. In particular all five cross identities are tested on precisely their required domain.
+
+\section{Finite module closure and output}
+For completeness, the executable uses the following simple finite-ring reachable-module method, not empirical recurrence fitting. For each discrete state separately, retain rows by their first nonzero coordinate, normalized to 1 or 3 (the latter for modulo 9). Reduce any incoming row by an existing pivot when its coordinate is divisible by that pivot. If a unit replaces a pivot3, reinsert the old row; when a pivot3 is inserted, also reduce its multiple by3 (an annihilator). Keep every newly inserted row in a historical queue, including any subsequently replaced rows. For each row in this queue, explicitly examine its transitions for every allowed input symbol. Reduce the result in the appropriate discrete state. For every inserted accepting-state row assert its linear output discrepancy is zero.
+
+This method is valid over the ring, not just a field. Every discarded row reduces to zero by literal module operations with previously retained rows in the same state. Every other remainder is unit-normalized and retained. Thus \emph{on queue exhaustion}, all initial rows and all transitions of historical retained rows belong to the modules generated by historical rows of their states. By induction every input word leads to a row in the corresponding module. Since accepting output is linear and zero on all inserted accepting generators, every accepted word has zero output. We do not require minimality of any pivot basis. There are at most two pivot insertions at a coordinate per discrete state (3 followed by 1), and all annihilator insertions remove their pivot coordinate. Termination here is checked by actual queue exhaustion, without a prescribed index bound.
+
+The complete executable is \texttt{verify.js}, a standalone Node JavaScript script using only integer modular arithmetic and standard assertions. Two independently reconstructed certificates also exhausted forward-invariant modules, using different torsion-pivot strategies, with all relevant output discrepancies zero. A separate Python/SciPy checker is provided as supplementary evidence. The source includes the independent continued-fraction and trace computations, construction of the two weighted representations, and the full queue checks. Its exact output is
+\begin{verbatim}
+CF preperiod 1, period 8, trace 1+z^6-z^9, q8/q16 checked
+lambda/3 mod3 = -k; reachable modules [ 8, 14, 14 ]
+lambda/3 mod9 on 3|k; module {"inserted":[42],
+  "total":42,"swaps":6,"ann":34}
+five cross identities mod9 on 0<=l<k, 3|k; module
+  {"inserted":[44,39,45],"total":128,"swaps":23,"ann":103}
+Exact module certificate PASSED
+\end{verbatim}
+(Long output lines have been wrapped for display.) In the five cross checks all initial rows are included in the comparison-state modules together; linearity certifies each. These checks are exact statements of finite forward-invariant modules with zero accepting output, and therefore prove \eqref{s1}, \eqref{s2} and \eqref{cross} for every input integer or integer pair in scope.
+
+\section{Deduction of the valuation law}
+If \(n\ge2\) is not \(1\bmod9\), it is a normal index, hence \(\nu_3(H_n)=0\). Otherwise \(n=9k+1\), \(k\ge1\), and \eqref{schur} applies. If \(3\nmid k\), \eqref{s1} makes \(\lambda_k/3\) nonzero modulo 3; the Schur correction is divisible by 9. Thus the valuation is exactly 1, at \(n\equiv10,19\bmod27\). If \(3\mid k\), \eqref{s2} makes \(\lambda_k\) a nonzero multiple of 9 modulo 27, while \eqref{cross} makes the correction zero modulo 27 by the isotropic group calculation. Thus the valuation is exactly 2 at \(n\equiv1\bmod27\), \(n\ge2\). All basis-change and completed-block factors are units. This proves Theorem~\ref{main}.
+
+\paragraph{Scope and disclosure.}
+This is the full literal Conjecture 2.19 including its entire congruence class of multipliers. We make no claim on other conjectures, first discovery of classical continued fraction or Cartier techniques, or exact p-adic valuation beyond this law. The author used AI assistance in discovering, auditing and writing this result. Internal independent mathematical checks and the finite executable certificate are not external peer review or a Lean formalization.
+
+\begin{thebibliography}{9}
+\bibitem{Han} G.-N. Han, \emph{Nonvanishing of the Hankel determinants of Mahler products}, arXiv:2612.42464v1 (2026), Part K and Conjecture 2.19. Also author revision of 29 December 2026, immutable commit \texttt{6029029c000933f10a6c16752549b6304736d0b7}, p.~275. \url{https://arxiv.org/abs/2612.42464v1}.
+\bibitem{M4} G.-N. Han, \emph{M4mod9}, linked author companion to \cite{Han}, modulo-9 automata and gap analysis (2026).
+\bibitem{Artin} E. Artin, Quadratische K\"orper im Gebiete der h\"oheren Kongruenzen I, II, Math. Z. 19 (1924), 153--206 and 207--246.
+\bibitem{HCF} G.-N. Han, Hankel continued fraction and its applications, Adv. Math. 303 (2016), 295--321; arXiv:1406.1593.
+\bibitem{RY} E. Rowland and R. Yassawi, Automatic congruences for diagonals of rational functions, J. Th\'eor. Nombres Bordeaux 27 (2015), 245--288; arXiv:1310.8635.
+\bibitem{General} B. Stone, with AI assistance, \emph{All prime-power automaticity of Hankel determinants under periodic continued-fraction reduction}, companion manuscript, 29 December 2026.
+\end{thebibliography}
+\end{document}
