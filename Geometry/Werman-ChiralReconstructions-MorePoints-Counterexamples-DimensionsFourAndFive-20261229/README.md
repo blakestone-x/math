@@ -7,3 +7,6 @@ Negative answer to Werman arXiv:2612.43391v1 §6 third (more points) universal q
 PDF SHA-256: `b83e3975bfff38a1e69319e01fd6295365723a4d913b44384ad4549da5335759`.
 
 Substantial AI assistance disclosed; no external peer review.
+
+
+[Stronger dimension-three companion](../Werman-ChiralReconstructions-DimensionThree-SixPoints-FullCounterexample-AntipodalGaleSignGraph-20261229/README.md) with d2 affirmative construction and smallest failing dimension.

@@ -1,0 +1,205 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\col}{\operatorname{col}}
+\newcommand{\diag}{\operatorname{diag}}
+\title{A six-point counterexample to the sufficient Radon-partition condition for chiral reconstruction}
+\author{Blake Stone}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Werman asks whether two reconstructible images of $d+3$ points admit a chiral reconstruction whenever every subset of $d+2$ points has a shared Radon partition. We give an explicit counterexample with six points in the ordinary camera dimension $d=3$. Both images are generic, every five-subset has a shared Radon partition, and an unconstrained reconstruction by finite ordinary cameras exists. Nevertheless no reconstruction has all depths positive, even without imposing handedness. The obstruction is a disconnected antipodal common-sign graph of two Gale dependency spaces. Ordinary reconstructibility is certified independently by an exact real algebraic rank-two form. All finite arithmetic is reproducible by the accompanying integer checker. A direct construction shows that in dimension two every finite two-view correspondence is chirally reconstructible, so dimension three is the smallest possible failing dimension.
+\end{abstract}
+
+\section{Question, conventions, and result}
+The third question of Werman \cite[Section 6]{Werman} asks whether two images of $d+3$ points are chirally reconstructible when they are reconstructible and every $d+2$ points share a Radon partition. The source works in $d\geq2$, with image points in $\R^{d-1}$ and scene points in $\R^d$. A camera is a matrix $T=[M\mid m]$ of size $d\times(d+1)$ with invertible $M$; it is ordinary when $\det M>0$. For affine homogeneous vectors $\tilde X=(X,1)$ and $\tilde x=(x,1)$, a projection is written $T\tilde X=z\tilde x$, with nonzero depth $z$. Chirality requires positive depths and ordinary cameras.
+
+Pryhuber, Sinn and Thomas \cite{PST} give earlier exact two-view chirality criteria in three dimensions, including six-point obstructions for which some five-point subconfigurations already fail. Werner \cite{Werner} develops multiview constraints on small point configurations. Here the counterexample retains the shared Radon condition on \emph{every} five-subset. The dependency-preservation rule is Werman's Lemma 7; Gale spaces and the use of rank-two bilinear forms are classical. The specific obstruction below uses the graph of sign patterns common to both image dependency spaces.
+
+\begin{theorem}\label{thm:main}
+There are two generic labeled images of six points in $\R^2$ with the following properties.
+\begin{enumerate}
+\item Every corresponding five-subset shares a Radon partition.
+\item The full images are reconstructible from six points of $\R^3$ by two finite ordinary, uncalibrated cameras with all depths nonzero.
+\item No affine scene and two finite cameras reproducing the full images can have strictly positive depths for all six points in both images, even if arbitrary camera handedness and nongeneric scenes are allowed.
+\end{enumerate}
+Thus the third question in \cite[Section 6]{Werman} has a negative answer already in ordinary camera dimension $d=3$.
+\end{theorem}
+
+\section{Explicit rational image data}
+Let the two $6\times3$ Gale matrices be
+\[
+ G=\begin{pmatrix}
+ 1&2&-5\\0&0&3\\-7&0&7\\0&7&4\\-2&4&1\\8&-13&-10
+ \end{pmatrix},\quad
+ H=\begin{pmatrix}
+ -2&7&-3\\6&-3&-2\\-4&-3&-5\\-6&7&-3\\-2&3&3\\8&-11&10
+ \end{pmatrix}.
+\]
+Use the following explicit $3\times6$ homogeneous image matrices:
+\[
+ U=\begin{pmatrix}
+ -7&-12&-1&2&0&0\\
+ -42&-49&-12&0&21&0\\
+ 1&1&1&1&1&1
+ \end{pmatrix},
+ \quad
+ V=\begin{pmatrix}
+ -151&88&-46&169&0&0\\
+ -3&98&64&0&169&0\\
+ 1&1&1&1&1&1
+ \end{pmatrix}.
+\]
+All columns of $G,H$ sum to zero; every $3\times3$ row minor of either matrix is nonzero. The matrices $U,V$ each have rank three, and $UG=VH=0$. These integer assertions are checked in \texttt{verify.py}. Thus the image dependency spaces are exactly
+\[
+ W_G=\ker U=\col G,\qquad W_H=\ker V=\col H.
+\]
+Both images are generic: a dependence of three image columns would yield a nonzero vector of the corresponding Gale space vanishing at the complementary three coordinates, impossible by the minor condition. In particular all image points are distinct. Each nonzero vector of either Gale space has at most two zero coordinates, and coordinate evaluation onto any specified one or two coordinates is surjective.
+
+\section{Common sign graph and the five-subsets}
+We first explain the finite sign enumeration used in the certificate. For a generic rank-three Gale matrix with row vectors $g_i$, a full sign pattern means a vector of signs of $Gx$ with every entry nonzero. These are exactly the chambers of the central arrangement of the row-normal planes in $\R^3$.
+
+\begin{lemma}\label{lem:enumeration}
+All full sign patterns are obtained by taking the cross product of every pair of distinct rows, assigning all four sign combinations to its two zero coordinates, and including the antipodes.
+\end{lemma}
+\begin{proof}
+The cross product of two distinct rows is nonzero, and has nonzero scalar product with every other row by the minor condition. Surjectivity of the two-row coordinate evaluation allows an arbitrarily small perturbation giving any requested signs on the two zero coordinates, while preserving all other strict signs. Thus all enumerated patterns are genuine.
+
+Conversely fix a full sign chamber with signs $s_i$ and consider its closed cone $C=\{x:s_i g_i\cdot x\geq0\text{ for all }i\}$. The functional $\ell(x)=\sum_i s_i g_i\cdot x$ is strictly positive on $C\setminus\{0\}$: each summand is nonnegative, and vanishing of all summands would force $x=0$ by rank three. The slice $C\cap\{\ell=1\}$ is a nonempty bounded two-dimensional convex polygon. Boundedness follows from the strictly positive minimum of $\ell$ on $C\cap\mathbb S^2$. A vertex requires at least two active row inequalities, and cannot have three by the minor condition. It therefore lies on a ray of the cross-product line of those two rows. The chamber's signs occur among the four choices around that signed ray.
+\end{proof}
+
+Encode a positive sign at coordinate $j$ by bit $2^{j-1}$ and a negative sign by zero. Antipodes have masks $z\mathbin{\mathrm{xor}}63$. Define the common full-sign graph to have the masks common to the two dependency spaces as vertices, and an edge whenever two masks differ in exactly one bit. Applying Lemma~\ref{lem:enumeration} with integer arithmetic gives the following complete vertex set:
+\[
+ \{4,6,11,14,25,27,28,29,31,32,34,35,36,38,49,52,57,59\}.
+\]
+Its two connected components are
+\begin{align*}
+ C_1&=\{4,6,14,32,34,35,36,38,52\},\\
+ C_2&=\{11,25,27,28,29,31,49,57,59\}=C_1\mathbin{\mathrm{xor}}63 .
+\end{align*}
+The checker enumerates all pair cross products, proves that the displayed list is exact, and verifies the edges and components. Each coordinate bit has an edge in the graph. In particular no connected component contains a vertex and its antipode.
+
+For any deleted coordinate $i$, choose an edge differing only in that coordinate. In each of $W_G,W_H$ choose actual vectors realizing the two endpoint sign patterns. A convex interpolation between them can make coordinate $i$ zero while all other signs remain strictly unchanged. Each resulting dependency is supported on the other five points and has the same sign pattern in the two images. Since the entries sum to zero and are not all zero, normalizing their positive and negative parts exhibits intersecting convex hulls. This gives a shared Radon partition on every five-subset.
+
+\section{Why positive depths force antipodal connectivity}
+\begin{lemma}\label{lem:obstruction}
+Let $W,W'$ be two rank-three Gale spaces in $\R^6$ with all triple row minors nonzero. If there are a two-dimensional subspace $K\subset W$ and a strictly positive diagonal matrix $D$ with $DK\subset W'$, then their common full-sign graph contains a path from some vertex to its antipode.
+\end{lemma}
+\begin{proof}
+Choose an inner product on $K$ and rotate a nonzero vector $q$ through a half-circle from $q_0$ to $-q_0$. Every coordinate restriction to $K$ is a linear form. At most one coordinate restriction can vanish identically on $K$, since the simultaneous vanishing of any two imposes two independent conditions on the three-dimensional space $W$. All non-identically-zero coordinates have finitely many zeros along the rotation; choose $q_0$ off those zeros.
+
+If $q$ has zero set $Z$, then $|Z|\leq2$, and $Dq$ has exactly the same signs and zeros. All $2^{|Z|}$ assignments of strict signs to the zero coordinates are common full sign patterns with the other signs fixed. Indeed the coordinate evaluations onto $Z$ are surjective in each of $W,W'$. Arbitrarily small perturbations of $q$ and $Dq$ within their respective spaces realize the requested signs while preserving all nonzero coordinates.
+
+If no coordinate vanishes identically, common full sign patterns are constant between crossings. At a double crossing the local common square just described allows the two bits to be flipped one at a time in the graph. This gives a path from $\sgn(q_0)$ to its antipode. If one coordinate vanishes identically, assign it the positive sign throughout. At every crossing at most one other coordinate vanishes, since a nonzero vector of $W$ cannot have three zeros. The same local perturbation rule yields all necessary edges. At the end all other coordinates have the opposite signs; finally flip the identically-zero coordinate using the local edge at $-q_0$. This completes an antipodal path in either case.
+\end{proof}
+
+The explicitly enumerated graph of $W_G,W_H$ violates Lemma~\ref{lem:obstruction}. Therefore no such $K,D$ with positive diagonal exists.
+
+Suppose an affine scene matrix $X$ of size $4\times6$ and finite cameras $T_1,T_2$ reproduce $U,V$ at positive depth diagonals $D_1,D_2$:
+\[
+ T_1X=UD_1,\qquad T_2X=VD_2.
+\]
+By dependency preservation \cite[Lemma 7]{Werman}, $D_1\ker X\subset W_G$ and $D_2\ker X\subset W_H$. Since $\dim\ker X\geq2$, choose a two-plane $L\subset\ker X$. Then $K=D_1L$ and $D=D_2D_1^{-1}>0$ contradict the graph obstruction. This argument makes no genericity assumption on the possible scene and no assumption on camera handedness.
+
+\section{Exact ordinary reconstructibility}
+We separately show that the full pair admits an unconstrained reconstruction. This is essential: the failure of positive depths is not merely a failure of projective incidence.
+
+Write $g_i,h_i$ for the column vectors of the rows of $G,H$. The integer matrices
+\[
+ F_0=\begin{pmatrix}
+ -105676&-20332&96740\\27649&44148&47714\\0&0&0
+ \end{pmatrix},\quad
+ F_1=\begin{pmatrix}
+ 121457&406079&-6815\\1115838&847372&0\\166999&333998&0
+ \end{pmatrix}
+\]
+satisfy $g_i^\top F_j h_i=0$ for all six $i$ and both $j=0,1$. The integer determinant identity is
+\[
+ \det(F_0+tF_1)=-6679960\,t f(t),\quad
+ f(t)=235850794t^2-3540670913t-254824482.
+\]
+The discriminant of $f$ is $12776752739805608401$, strictly between $3574458384^2$ and $3574458385^2$. Thus $f$ has two distinct real irrational roots and is irreducible over $\Q$. Choose either real root $t$ and let $F=F_0+tF_1$. This matrix is singular. Its upper-left two-by-two minor is
+\[
+ -350199118198t^2-72725259891t-4103224580.
+\]
+This nonzero polynomial is not a scalar multiple of $f$, as is seen already from the signs of its quadratic and constant terms. It cannot vanish at a root of $f$, so $F$ has rank exactly two.
+
+For each row $i$ the first coordinates of $F^\top g_i$ and $Fh_i$ are the following nonzero affine polynomials:
+\[
+\begin{array}{c|r@{\;}l|r@{\;}l}
+i&\multicolumn{2}{c|}{(F^\top g_i)_1}&\multicolumn{2}{c}{(Fh_i)_1}\\\hline
+1&1518138t&-50378&2620084t&-221192\\
+2&500997t&&-475865t&-766540\\
+3&318794t&+739732&-1669990t&\\
+4&8478862t&+193543&2134256t&+201512\\
+5&4387437t&+321948&954878t&+440576\\
+6&-15204228t&-1204845&-3563363t&+345644
+\end{array}
+\]
+No such polynomial can vanish at irrational $t$. These identities, the annihilation identities, and the determinant coefficients are exact; the checker uses polynomial evaluations at finitely many integers (of degree at most three), not a numerical algebraic solver.
+
+Take a rank factorization $F=P^\top JQ$, where $P,Q$ are real rank-two $2\times3$ matrices and $J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$. This exists by any real rank factorization of $F$. The left and right kernels of $F$ are respectively $\ker P$ and $\ker Q$. The nonvanishing conditions therefore imply that $Pg_i,Qh_i$ are nonzero. The equation $g_i^\top Fh_i=0$ says their two-dimensional determinant vanishes, so
+\[
+ Qh_i=d_iPg_i
+\]
+for nonzero real scalars $d_i$. With $D=\diag(d_i)$, this gives $HQ^\top=DGP^\top$. Hence $K=\col(GP^\top)$ is a two-plane in $W_G$ and $DK\subset W_H$, now with an invertible real diagonal of unrestricted sign.
+
+The rowspaces of $U$ and $VD$ lie in $K^\perp$, each of dimension three, while $K^\perp$ has dimension four. They are distinct. Indeed, $W_G$ and $D^{-1}W_H$ cannot coincide for any invertible diagonal $D$. Otherwise $H=DGC$ for some invertible three-by-three matrix $C$, which would imply
+\[
+ \det H_I=\left(\prod_{i\in I}d_i\right)\det G_I\det C
+\]
+on every triple $I$. Take the zero-based triples $012,034$ and $013,024$. The two pairs have identical multisets of indices. The corresponding $G$ minors are respectively $-42,-95,-21,98$, and the $H$ minors $338,120,92,196$. The ratio of the first product to the second is negative for $G$ and positive for $H$, contradiction. Consequently the two rowspaces are distinct and have sum $K^\perp$.
+
+Choose a real vector $s\in K^\perp$ with all six coordinates nonzero and lying in neither of these rowspaces. This is possible: each coordinate-zero hyperplane meets $K^\perp$ in a proper subspace (otherwise the corresponding coordinate unit vector belongs to $K\subset W_G$, impossible since it has five zero entries). The two rowspaces are also proper, and a finite union of proper linear subspaces cannot cover $K^\perp$. Let $X_0$ have four rows forming a basis of $K^\perp$, with last row $s$. There exist rank-three matrices $T_1,T_2$ with
+\[
+ T_1X_0=U,\qquad T_2X_0=VD .
+\]
+For $X=X_0\diag(1/s_i)$, its last row is all ones, and
+\[
+ T_1X=U\diag(1/s_i),\qquad T_2X=V\diag(d_i/s_i).
+\]
+All depths are nonzero. Both camera left blocks are invertible: otherwise their one-dimensional kernel is contained in the hyperplane with last coordinate zero, equivalently $e_4$ belongs to the rowspace of the camera, forcing $s$ into the corresponding output rowspace, contrary to choice. Their centers are distinct because their rowspaces are distinct. In dimension three multiplying a camera by $-1$ reverses its left determinant sign, while preserving the homogeneous image ratios and keeping every depth nonzero. We may therefore make both left determinants positive; the cameras are ordinary in Werman's convention. Coincident scene points would give coincident image points, impossible by the generic image data.
+
+This establishes property 2 of Theorem~\ref{thm:main}; Sections 3 and 4 establish properties 1 and 3.
+
+\section{Why dimension three is minimal}
+The following elementary observation completes the dimensional distinction. It is a direct construction in elementary projective geometry, not a new general chirality criterion.
+
+Suppose $d=2$, so corresponding image coordinates are arbitrary finite pairs $u_i,v_i\in\R$. Choose $c>\max_i(v_i-u_i)$, and put
+\[
+ y_i=\frac{1}{u_i+c-v_i}>0,\qquad x_i=(u_i+c)y_i.
+\]
+The two finite cameras
+\[
+ P_1=\begin{pmatrix}1&-c&0\\0&1&0\end{pmatrix},\qquad
+ P_2=\begin{pmatrix}1&0&-1\\0&1&0\end{pmatrix}
+\]
+have left determinants $+1$, distinct centers $(0,0)$ and $(1,0)$, and satisfy
+\[
+ P_1(x_i,y_i,1)^\top=y_i(u_i,1)^\top,\qquad
+ P_2(x_i,y_i,1)^\top=y_i(v_i,1)^\top .
+\]
+Both depths are positive and cameras ordinary. Thus every finite two-view correspondence in dimension two is chirally reconstructible, even without a Radon condition.
+
+For completeness, if both image lists have distinct entries, we can also require a generic scene. Replace the second list by $w_i=v_i/(1+\varepsilon v_i)$, taking $\varepsilon$ small enough that every denominator is positive. Construct the scene with $w_i$ as above, then compose $P_2$ on the image side with $\begin{pmatrix}1&0\\-\varepsilon&1\end{pmatrix}$, of determinant $+1$. The second image becomes $v_i$ at depth $y_i/(1+\varepsilon v_i)>0$. The centers remain distinct.
+
+For a triple of scene points, divide each homogeneous column $(x_i,y_i,1)^\top$ by its positive $y_i$. The determinant vanishes exactly when the corresponding three columns $(u_i+c,1,u_i+c-w_i)^\top$ are dependent, equivalently when $(u_i,w_i)$ are collinear. As a function of $\varepsilon$, this determinant is, up to sign, a linear combination of the three rational functions $v_i/(1+\varepsilon v_i)$ with all coefficients nonzero (the differences of distinct $u_i$). Each nonzero $v_i$ gives a distinct simple pole with nonzero residue; at most one $v_i$ is zero. Thus the determinant is not identically zero. A sufficiently small real $\varepsilon$ avoiding the finitely many exceptional roots over all triples gives a generic chiral scene. Hence dimension two cannot provide a counterexample even if a generic scene is required.
+
+Since Werman's setting is $d\geq2$, Theorem~\ref{thm:main} is sharp in dimension.
+
+\section*{Scope and reproducibility}
+The integer checker \texttt{verify.py} is standalone Python and uses only integer arithmetic, pair cross products, determinants, and graph traversal. The irreducible quadratic root is used through exact algebraic identities, not floating-point approximations. The result answers Werman's more-points question in the negative for $d=3$ and six points. It does not assert a calibrated-camera result or a classification of all bad pairs. The absence of positive depths is proved even disregarding handedness. Priority remains provisional after source and related-work checks; the mathematics and certificates have undergone internal independent audits, not external peer review.
+
+\begin{thebibliography}{99}
+\bibitem{Werman} M. Werman, \emph{Radon partitions and chiral reconstructions: when do images of $d+2$ points come from a real scene?}, arXiv:2612.43391v1 (December 27, 2026), Section 6, third question. \url{https://arxiv.org/abs/2612.43391}
+\bibitem{PST} A. Pryhuber, R. Sinn and R. R. Thomas, Existence of two view chiral reconstructions, \emph{SIAM J. Appl. Algebra Geom.} 6 (2022), 41--76. \href{https://doi.org/10.1137/20M1381848}{doi:10.1137/20M1381848}.
+\bibitem{Werner} T. Werner, Constraint on five points in two images, \emph{Proceedings IEEE CVPR} (2003), 203--208. \href{https://doi.org/10.1109/CVPR.2003.1211471}{doi:10.1109/CVPR.2003.1211471}.
+\end{thebibliography}
+\end{document}
