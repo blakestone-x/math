@@ -1,0 +1,3 @@
+# Internal audit
+
+Two independent hard audits of 6,641-byte proof checked source explicit converse and prior diameter-two theorem, component transitivity of far graph, classical matching/factor-critical argument, odd singleton independence/count, greedy nonadjacent singleton chain, exact span n−2. Two independent hard audits of 2,646-byte sharp crown supplement checked missing-pair distance three, union neighbor obstruction, r−1 distinct large gaps, exact even label attainment and circulant representation. Classical matching/labeling prior credited; direct source/DOI current, 90d/24-month/historical, own/Kelvin and WRS no equivalent all-VT bound found. Internal audit not external peer review.

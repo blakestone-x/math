@@ -1,0 +1,3 @@
+# Internal audit
+
+Two independent hard audits of exact 14,316-byte proof checked logarithmic spiral signed chord, nonzero projection vs endpoint clamp/logcos support, source FNE disk/sharp maximal-angle rotation, monotonicity, k2 and slow-rate constants, convex averagedness and common fixed points, finite minimal polynomial/Jordan multiplicity. Both pass; actual annihilator threshold classical Motzkin–Straus cited. Direct latest source §6, historical/90d/24-month, own/Kelvin/live WRS searches no equivalent exact nonzero all-power FNE optimum; standard prior credited. Internal review not peer review.

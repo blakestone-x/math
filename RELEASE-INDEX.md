@@ -15,6 +15,12 @@
 - **[Exact finite-dimensional passive heat trace rank criterion](Analysis/Liu-Wu-Passive-Heat-Trace-Generic-Finite-Dimensional-Rank-20261229/README.md):** generic nonnegative reference for arbitrary finite 3D absorption and time-contrast spaces and admissible fixed nonnegative q*, source visibility exactly the full-rank method condition. [Lean finite evaluation selection](Analysis/Liu-Wu-Passive-Heat-Trace-Generic-Finite-Dimensional-Rank-20261229/Lean/EvaluationQuotient/README.md); source PDE trace and Runge prior, no global identifiability/noise claim.
 
 
+### New proof candidates for outside review (29 December, 06:51 CST)
+
+- **[Exact all-degree averaged polynomial-filter spectral optimum](Analysis/Zheng-Liang-Yang-All-Degree-Averaged-Polynomial-Filters-20261229/README.md):** sharp FNE nonzero single-mode caps all k, slow limit factor 1+(k−1)²/(4k). Motzkin–Straus exact annihilation threshold prior; source k2 credited.
+- **[All vertex-transitive diameter≥3 L(2,1) labeling bound](Discrete-Mathematics/Loudiki-Bidine-Kchikech-L21-Vertex-Transitive-Diameter-Converse-20261229/README.md):** λ≤n−2, resolves source 2023 circulant converse and extends all vertex-transitive; exact sharp crown examples. Classical matching prior.
+
+
 ### New proof candidates for outside review (29 December, 06:46 CST)
 
 - **[Planar triangulations half-ball lower bound](Geometry/Grigoriev-Faulkner-Continuous-Complete-Graph-Half-Coloring-20261229/Planar-Triangulations/README.md):** all n≥5 maximal planar graphs need ≥3, octahedron exact3; answers source examples, general planar upper open.

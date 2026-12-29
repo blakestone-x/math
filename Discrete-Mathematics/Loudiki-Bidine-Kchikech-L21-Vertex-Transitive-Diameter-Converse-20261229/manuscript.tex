@@ -1,0 +1,121 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\title{The diameter converse for $L(2,1)$-labellings:\\a theorem for vertex-transitive graphs}
+\author{Blake Stone\\ \small Independent research, with OpenAI AI-assisted proof development}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Loudiki, Bidine and Kchikech (2023, Section 3) ask whether a connected circulant graph with $L(2,1)$-labelling number $n-1$ must have diameter two. We answer affirmatively, more generally proving that every finite connected vertex-transitive graph of order $n$ and diameter at least three has an $L(2,1)$-labelling of span at most $n-2$. The proof matches vertices at distance at least three and handles odd components through a single nonadjacent transition into greedily ordered unmatched vertices. The bound is attained on crown graphs, including circulant examples of infinitely many orders.
+\end{abstract}
+
+\section{The diameter converse}
+An $L(2,1)$-labelling of a graph $G$ assigns a nonnegative integer $f(v)$ to every vertex, with
+\[
+|f(u)-f(v)|\ge
+\begin{cases}
+2,&d_G(u,v)=1,\\
+1,&d_G(u,v)=2.
+\end{cases}
+\]
+There is no constraint for pairs at distance at least three. The labelling number $\lambda(G)$ is the minimum possible maximum label (the minimum label may be taken to be zero). This is the usual convention of Griggs and Yeh~\cite{gy} and the source paper~\cite{lbk}.
+
+In their study of circulant graphs, Loudiki, Bidine and Kchikech explicitly ask in Section 3 of \cite{lbk} whether $\lambda(C_n(S))=n-1$ implies $\operatorname{diam}(C_n(S))=2$. Their Theorem 4 shows that, \emph{under} the assumption of diameter two, equality $\lambda(C_n(S))=n-1$ is equivalent to $\gcd(n,\overline S)=1$, where $\overline S$ denotes the complementary generating set. We prove the missing diameter implication in a larger class.
+
+\begin{theorem}\label{main}
+Let $G$ be a finite connected vertex-transitive simple graph on $n$ vertices with diameter at least three. Then
+\[
+\boxed{\lambda(G)\le n-2.}
+\]
+\end{theorem}
+\begin{corollary}\label{cor}
+For every finite connected vertex-transitive graph $G$ on $n\ge3$ vertices, $\lambda(G)=n-1$ implies $\operatorname{diam}(G)=2$. In particular, for connected circulants in the range $n\ge6$ of \cite{lbk},
+\[
+\lambda(C_n(S))=n-1
+\quad\Longleftrightarrow\quad
+\operatorname{diam}(C_n(S))=2\ \text{and}\ \gcd(n,\overline S)=1 .
+\]
+\end{corollary}
+
+We use the classical matching property of vertex-transitive graphs and a special arrangement of the unmatched vertices.
+
+\section{Proof of Theorem \ref{main}}
+Let $F$ be the graph with the same vertices as $G$, joining a pair exactly when its distance in $G$ is at least three. Every automorphism of $G$ is also an automorphism of $F$, so $F$ is vertex-transitive and regular. Since $G$ has diameter at least three, $F$ has positive degree and no isolated vertices. Its connected components are themselves vertex-transitive: an automorphism mapping one vertex of a component to another vertex in the same component must preserve that component.
+
+\begin{lemma}\label{matching}
+Every finite connected vertex-transitive graph has a perfect matching if its order is even, and a matching missing any prescribed single vertex if its order is odd.
+\end{lemma}
+This is classical (see Godsil and Royle~\cite[Section 3.5, p.\ 43]{gr}). For clarity, it follows from Mader's edge-connectivity theorem and Tutte's 1-factor theorem: a connected vertex-transitive graph of degree $d$ has edge-connectivity $d$. For any nonempty removed set $S$, each component left after deleting $S$ has at least $d$ boundary edges to $S$, and their total is at most $d|S|$. Thus the number of odd components is at most $|S|$. For even order the case $S=\varnothing$ also satisfies Tutte's criterion, giving a perfect matching. For odd order and a chosen vertex $w$, apply the same bound with $S\cup\{w\}$ to the graph before deleting $w$. The number of odd components after deleting $S\cup\{w\}$ is at most $|S|+1$ and has parity $|S|$, since the graph with $w$ removed has even order. It is therefore at most $|S|$, so Tutte gives a perfect matching after deleting $w$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $g$ be the number of odd-order connected components of $F$. We will match every vertex of each even component, and all but one vertex in each odd component, using Lemma~\ref{matching}. All matched pairs are at distance at least three in $G$.
+
+If $g=0$, this gives $r=n/2$ pairs. Assign each pair a common distinct even label from $0,2,\ldots,2r-2$. Equal labels occur only at distance at least three; different labels differ by at least two. This is valid with maximum label $n-2$.
+
+Now suppose $g\ge1$. Choose any first odd component $H$ of $F$, of order $m$, and any vertex $w\in H$. The set
+\[
+I=N_G(w)\cap V(H)
+\]
+is independent in $F$, because two of these vertices share a $G$-neighbour and hence have $G$-distance at most two. Also $I\cup\{w\}$ is independent in $F$. A positive-degree regular graph of odd order $m$ has independence number at most $(m-1)/2$: all incidences from an independent set go to its complement, which yields $d|I'|\le d(m-|I'|)$ for any independent set $I'$. Consequently
+\[
+|N_G(w)\cap V(H)|\le (m-3)/2.
+\]
+By Lemma~\ref{matching} take a perfect matching of $H-w$. Among its $(m-1)/2$ pairs there is at least one pair $\{u,v\}$ with neither endpoint adjacent to $w$ in $G$, since each neighbour of $w$ can meet at most one matched pair. Designate this as the last pair in our eventual ordering. The vertex $w$ will be the first unmatched singleton.
+
+Order the other odd components arbitrarily. In each next component choose its unmatched singleton nonadjacent in $G$ to the preceding singleton. This is always possible: the component contains a far edge $xy$ in $F$, and $x,y$ cannot both be adjacent in $G$ to the preceding singleton, since then their $G$-distance would be at most two. The two components are distinct, so the candidate vertices are distinct from the preceding singleton. Match the remaining vertices of this component perfectly by Lemma~\ref{matching}, and continue. Match all vertices in the even components as well.
+
+Let $r=(n-g)/2$ be the number of matched pairs; it is positive because $F$ has positive degree and no singleton components. Assign the pairs labels
+\[
+0,2,\ldots,2r-2
+\]
+with $\{u,v\}$ last, then assign the singletons labels
+\[
+2r-1,\ 2r,\ \ldots,\ 2r+g-2
+\]
+in the selected order. Equal labels occur only on far pairs. The only pairs of vertices with label difference one are consecutive singletons, which are nonadjacent by construction, or one of $u,v$ and the first singleton $w$, which are also nonadjacent. All other distinct labels differ by at least two. This is a valid $L(2,1)$-labelling, with maximum label $2r+g-2=n-2$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor}]
+Diameter at least three is excluded by Theorem~\ref{main}. Diameter one means $G=K_n$, for which all labels must differ by at least two, giving $\lambda(K_n)=2(n-1)>n-1$ when $n\ge3$. The remaining diameter is two. Circulants are vertex-transitive, and the claimed equivalence now follows from \cite[Theorem 4]{lbk}; it is the missing necessity of diameter two that is new here.
+\end{proof}
+
+\section{Sharp examples}
+The preceding upper bound is attained on crown graphs. For $m\ge3$ let $G$ be $K_{m,m}$ minus a perfect matching. This graph is vertex-transitive by permuting matching indices and swapping the two parts. It is connected of diameter three: distinct vertices in the same part have a common neighbour, and each missing opposite pair has distance three by bipartiteness and a path using two other matching indices. The graph $F$ of distance-three pairs is exactly the removed perfect matching.
+
+Assign each matched opposite pair one distinct even label $0,2,\ldots,2m-2$, obtaining span $n-2$ with $n=2m$. To see that fewer labels do not suffice, consider any valid labelling. Equal labels can occur only on one of the missing opposite pairs. Let $r$ be the number of repeated label values, so exactly $n-r$ distinct integer values are occupied. Every third vertex is adjacent to one endpoint of a repeated opposite pair. Thus no other occupied value can be one less or one more than a repeated value.
+
+Order the occupied values increasingly. If $r\ge1$, at least $r-1$ of the consecutive gaps are incident to a repeated value: for each repeated value except the first repeated value count its immediately preceding gap. These gaps are distinct. They must all have length at least two, and all the other gaps have length at least one. Hence the span is at least
+\[
+(n-r-1)+(r-1)=n-2.
+\]
+If $r=0$, the span is at least $n-1$ already. Therefore $\lambda(G)=n-2$.
+
+For odd $m\ge3$, these graphs are circulants: take the symmetric connection set of all odd residues modulo $2m$ except the self-inverse residue $m$. The two parity classes are the bipartition, and the omitted difference $m$ removes exactly a cross perfect matching. Thus the upper bound in Theorem~\ref{main} is sharp even within connected circulants for infinitely many orders. This is an elementary sharpness example, not a novelty claim about the crown graph's previously studied labelling number.
+
+\section{Scope}
+Theorem~\ref{main} is an upper bound for all connected vertex-transitive graphs of diameter at least three. In diameter two, whether $\lambda(G)=n-1$ is equivalent to whether the complement has a Hamilton path (the standard diameter-two path-cover description; see \cite{lbk}). We do not claim traceability of arbitrary connected vertex-transitive complements. The circulant equality in Corollary~\ref{cor} uses the precise earlier result \cite[Theorem 4]{lbk}. The argument exploits the distance-three graph and its matching structure rather than assuming the original graph has a cyclic or Abelian group representation.
+
+\begin{thebibliography}{9}
+\bibitem{lbk}
+L.~Loudiki, E.-Z.~Bidine and M.~Kchikech,
+\emph{Labeling Circulant Graphs: Distance Two Condition},
+Symmetry \textbf{15} (2023), 2160.
+\href{https://doi.org/10.3390/sym15122160}{DOI:10.3390/sym15122160};
+\href{https://arxiv.org/html/2612.42721v1}{arXiv:2612.42721v1},
+Theorem 4 and Section 3.
+\bibitem{gy}
+J.~R.~Griggs and R.~K.~Yeh,
+\emph{Labelling graphs with a condition at distance 2},
+SIAM J. Discrete Math. \textbf{5} (1992), 586--595.
+\bibitem{gr}
+C.~Godsil and G.~Royle,
+\emph{Algebraic Graph Theory},
+Graduate Texts in Mathematics 207, Springer, 2001,
+Section 3.5.
+\end{thebibliography}
+\end{document}
