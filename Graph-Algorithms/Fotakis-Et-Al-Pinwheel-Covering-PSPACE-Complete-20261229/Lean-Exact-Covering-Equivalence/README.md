@@ -24,3 +24,6 @@ LEAN_BIN=/path/to/pinned/lean bash build.sh
 ```
 
 The script creates a fresh temporary proof build and checks dependency revisions. No precompiled local proof objects are included. This formalizes the mathematical equivalence only, not the source hardness compiler, choice of polynomial-bit frame/encoding construction, or PSPACE inference. Developed with substantial AI assistance; external expert review and priority remain open.
+
+
+**Subsequent formal size bounds:** [Explicit polynomial frame selection, alphabet count and gap magnitudes](../Lean-Explicit-Polynomial-Output-Size/README.md). The earlier scope statement is retained for this fourth packet; machine encoding/time are still prose.

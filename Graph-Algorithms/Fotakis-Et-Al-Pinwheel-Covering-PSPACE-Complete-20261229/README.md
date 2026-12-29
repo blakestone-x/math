@@ -24,3 +24,6 @@ No unary or compact-multiplicity claim, no finite-k-visits classification, and n
 
 
 **End-to-end mathematical Lean equivalence:** [actual arbitrary-word reverse](Lean-Actual-Arbitrary-Word-Reverse/README.md) and [exact covering equivalence](Lean-Exact-Covering-Equivalence/README.md), four cumulative packages 217 declarations/434 axiom reports. Source hardness compiler, binary bit length and PSPACE inference remain prose.
+
+
+**Subsequent formal size bounds:** [Explicit polynomial frame selection, alphabet size and all gap magnitudes](Lean-Explicit-Polynomial-Output-Size/README.md). Machine encoding and time remain prose.
