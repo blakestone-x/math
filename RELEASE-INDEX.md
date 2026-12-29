@@ -682,6 +682,12 @@
 
 
 
+**[Logarithmic locating domination in every orientation of a random graph](Graph-Theory/Bousquet-Deschamps-Lehtila-Parreau-OP44-WorstOrientation-LocatingDomination-RandomGraphs-20261229/README.md)** · Affirmative answer to Bousquet–Deschamps–Lehtilä–Parreau (Discrete Mathematics 346, 2023, published Open Problem 44): every fixed-p Erdős–Rényi graph has with high probability worst-orientation locating-domination number Θ(log n). A single undirected pair-conflict property controls all orientations simultaneously and yields a greedy polynomial-time construction of a small locating-dominating set for a given orientation. Original random graph suggestion credited. Dual hard independent mathematical audits; no explicit deterministic graph construction or arbitrary varying p claim. Priority provisional. [PDF](Graph-Theory/Bousquet-Deschamps-Lehtila-Parreau-OP44-WorstOrientation-LocatingDomination-RandomGraphs-20261229/manuscript.pdf).
+
+**[Sharp modulus thresholds for diameter rigidity of Riemannian balls](Geometry/DiMarco-Somma-RadialDiameterRigidity-StieltjesDini-GeneralLipschitz-Moduli-20261229/README.md)** · For every positive continuous locally nonincreasing radial conformal profile, exact local diameter equality iff inverse-radius Stieltjes variation is finite. General locally BV sufficient negative-variation criterion; sharp radial class Dini modulus threshold and sharp general Lipschitz threshold for every concave modulus, in every dimension n≥2. Explicit complete counterexamples for every radius in the non-Lipschitz case. Di Marco–Somma original planar annulus and DSV C^{1,1} antecedents credited. Dual hard audits per part. No nonmonotone converse or new Montgomery answer; priority provisional. [PDF](Geometry/DiMarco-Somma-RadialDiameterRigidity-StieltjesDini-GeneralLipschitz-Moduli-20261229/manuscript.pdf).
+
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 ## December 28 — Monotone-circuit equivalence, heterogeneous random geometry and temporal trees
