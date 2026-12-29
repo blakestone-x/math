@@ -1,0 +1,160 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\tw}{\operatorname{tw}}
+\title{Projected treewidth and bounded-range additive communication\\
+\large A separator protocol for structured cross-intersecting families}
+\author{Stone Mathematical Research}
+\date{29 December 2026}
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a deterministic communication protocol for additive functions with a bounded global range when one party's input family is the set of all visible projections of solutions to a finite constraint satisfaction problem of bounded primal treewidth. Hidden variables are permitted without a bound on their number. The central observation is that after conditioning a balanced separator, feasible assignments factor exactly; the cardinality of a Minkowski sum then bounds the number of independent factors on which an additive score can vary. For \(d\) visible coordinates, domains of size at most \(q\), width \(w\), and \(K\ge2\) possible output values, the cost is at most
+\[
+ (K-1)\!\left[\big((w+1)\lceil\log_2q\rceil+3\big)\lceil\log_2d\rceil
+  +\lceil\log_2q\rceil\right]+\lceil\log_2K\rceil,
+\]
+with \(3\) replaceable by \(2\) for \(K=2\). For two-valued cross-intersecting set families this yields a polynomial-density monochromatic rectangle when one family's projected Boolean CSP has fixed treewidth, and a quasipolynomial-density rectangle for polylogarithmic width. Both families may nevertheless be exponentially large. An elementary indexing example shows the logarithmic dependence on the visible dimension cannot be eliminated with the structural parameters fixed. This is a restricted positive result for the cross-intersection formulation of the log-rank conjecture, not a proof of the unrestricted conjecture.
+\end{abstract}
+
+\section{Introduction}
+The log-rank conjecture relates deterministic communication complexity of a total Boolean matrix to a polynomial in the logarithm of its real rank. Hambardzumyan, Lovett and Shirley \cite{HLS} established an equivalent formulation in terms of cross-intersecting families. Specifically, if \(\mathcal S,\mathcal T\subseteq 2^{[d]}\) obey
+\[
+ |S\cap T|\in\{a,b\}\qquad(S\in\mathcal S,\ T\in\mathcal T),
+\]
+then Conjecture 1.6 in their paper, attributed there to Lovett and Singer--Sudan, asks for subfamilies of relative product size at least \(2^{-\operatorname{polylog}(d)}\) on which the intersection cardinality is constant. Their Theorem 1.7 proves equivalence with the unrestricted log-rank conjecture, and their Remark 3.2 shows that adjacent levels \(b=a+1\) already suffice for the equivalence.
+
+Recent progress on general log-rank includes a December 12, 2026 preprint of Zhao Song and Xinzhi Zhang \cite{SZ}, which reports a subpolynomial \(r^{o(1)}\) deterministic bound, improving their \(O(r^{1/3}\log^7(2r))\) bound. This is distinct from a polylogarithmic bound; we cite the claimed results for context, not as independently verified theorems in this paper.
+
+Here we give a direct polylogarithmic protocol in the cross-intersection dimension under a specific one-sided structural hypothesis. One family is represented by a projected constraint satisfaction problem (CSP) with bounded primal graph treewidth; there is no restriction on the other family's structure or cardinality. The result accommodates arbitrary finite hidden-variable extensions and general finite-range additive scores, not only two-valued intersection cardinalities. This condition differs substantially from bounding the number of possible input sets or applying the Sauer--Shelah lemma to a low-VC-dimension family.
+
+\section{Result}
+A finite CSP consists of finite variable domains and restrictions on tuples of variables, called constraints. Its primal graph joins two distinct variables if they occur in a common constraint scope. A tree decomposition of a graph is a tree of vertex bags, covering vertices and edges, in which the bags containing any given vertex form a connected subtree. Its width is the maximum bag size minus one; the graph's treewidth is the minimum achievable width.
+
+Let \(V\) be the variable set of a fixed finite CSP. Let \(U\subseteq V\) be a distinguished visible set of \(d\ge1\) variables, and let \(X\) be the set of \emph{all} restrictions to \(U\) of feasible full assignments. The variables in \(V\setminus U\) are hidden and are not themselves part of Alice's input. For any finite set \(Y\) of Bob inputs, consider
+\begin{equation}\label{additive}
+ F(x,y)=c(y)+\sum_{i\in U}g_i(x_i,y),
+ \qquad x\in X,\quad y\in Y,
+\end{equation}
+where the real-valued functions \(g_i,c\) are publicly specified. Write \(K\) for an upper bound on the number of distinct output values over \(X\times Y\).
+
+\begin{theorem}[Projected treewidth protocol]\label{thm}
+Suppose the CSP has primal treewidth at most \(w\), and each variable domain has size at most \(q\), an integer \(q\ge2\). If the output range of \eqref{additive} has at most \(K\) values, with \(K\ge2\), then a deterministic protocol in which both parties learn the output uses at most
+\begin{equation}\label{bound}
+ (K-1)\left[\big((w+1)\lceil\log_2q\rceil+3\big)\lceil\log_2d\rceil
+ +\lceil\log_2q\rceil\right]+\lceil\log_2K\rceil
+\end{equation}
+bits. When \(K=2\), \(3\) in \eqref{bound} can be replaced by \(2\). When \(K=1\), no bits are needed because the output is publicly constant. The bound does not depend on the number of hidden variables.
+\end{theorem}
+
+If \(X\) or \(Y\) is empty the communication statement is vacuous. The rectangle consequences below are for nonempty families. As usual in deterministic communication complexity, both parties know the function and its domain, and unbounded local computation is allowed. In particular the finite functions \(g_i(x_i,y)\) may be treated as exact public tables. The theorem is not a bound on the running time for manipulating an arbitrary real-valued oracle.
+
+\begin{corollary}[Structured cross-intersection rectangles]\label{rect}
+Let \(\mathcal S,\mathcal T\subseteq2^{[d]}\) be nonempty families such that \(|S\cap T|\in\{a,b\}\) for all \(S,T\). Suppose \(\mathcal S\) is exactly the visible projection of a Boolean CSP of primal treewidth at most \(w\). Then for every product probability distribution on \(\mathcal S\times\mathcal T\), there is a rectangle \(\mathcal A\times\mathcal B\) with constant intersection cardinality and mass at least
+\[
+ 2^{-((w+3)\lceil\log_2d\rceil+2)}.
+\]
+In particular, the same lower bound holds for relative cardinality under uniform distributions. This proves the conclusion of \cite[Conjecture 1.6]{HLS} in the stated subclass if \(w=\operatorname{polylog}(d)\).
+\end{corollary}
+
+\section{Balanced separators for visible coordinates}
+The graph separator itself is standard; the essential detail here is weighting only the visible variables, allowing the number of hidden variables to be arbitrarily large.
+
+\begin{lemma}\label{separator}
+Let \(H\) be a subgraph induced by remaining variables of a CSP of treewidth at most \(w\). If its visible set has cardinality \(D\ge2\), some bag \(C\) of size at most \(w+1\) has the property that every component of \(H-C\) contains at most \(D/2\) visible variables. Moreover, the components of \(H-C\) can be partitioned into at most three groups, each with at most \(D/2\) visible variables.
+\end{lemma}
+\begin{proof}
+Restrict a width-\(w\) tree decomposition to the remaining variables by intersecting every bag with the vertex set of \(H\). Empty bags cause no difficulty. Assign each visible vertex to exactly one bag containing it, giving weight \(D\) in total on the decomposition tree. A finite weighted tree has a centroid node whose deletion leaves components of weight at most \(D/2\): start at any node, and move into a component of weight greater than \(D/2\) if there is one. The move cannot immediately reverse, because the component behind then has weight less than \(D/2\); a finite tree has no cycle, so the procedure terminates.
+
+Let \(C\) be the centroid bag. Every remaining graph vertex outside \(C\) has all of its containing bags in a single tree component after the centroid deletion by the running-intersection axiom. Adjacent graph vertices outside \(C\) have a shared bag, so the bags of all vertices in a graph component are confined to one tree component. The assigned visible weight of each graph component is therefore at most \(D/2\), as desired.
+
+Now repeatedly merge any two graph-component groups whose combined visible cardinality is at most \(D/2\), until no such pair remains. If four or more groups remain, two disjoint pairs of groups must each have weight greater than \(D/2\), contradicting the total weight at most \(D\). This leaves at most three groups. Zero-visible groups may be merged whenever the bound permits; they do not affect the argument.
+\end{proof}
+The bag and grouping may be selected using any fixed public deterministic tie-breaking rules. The protocol will only invoke the lemma when the factor contains at least two visible coordinates.
+
+\section{Range sparsity of independent factors}
+\begin{lemma}\label{factor}
+Condition a CSP on a feasible assignment to a set \(C\) of variables. Then its residual feasible assignments factor exactly as a Cartesian product over the components of its primal graph with \(C\) removed, and over any grouping of these components.
+\end{lemma}
+\begin{proof}
+Every constraint scope is a clique in the primal graph. After substituting the values on \(C\), all remaining variables in a constraint belong to a single graph component, or the constraint is constant. Constant constraints are satisfied because the assignment extends to a feasible witness. Consequently constraints on distinct components are independent. Every tuple of feasible assignments to the components combines with the separator assignment to produce a full feasible assignment, and conversely.
+\end{proof}
+
+\begin{lemma}\label{range}
+If \(R_1,\ldots,R_\ell\) are finite nonempty subsets of \(\mathbb R\), then
+\[
+ |R_1+\cdots+R_\ell|\ge 1+\sum_{i=1}^\ell(|R_i|-1).
+\]
+In particular, if the Minkowski sum has at most \(K\) elements, at most \(K-1\) of the sets \(R_i\) can contain more than one element.
+\end{lemma}
+\begin{proof}
+For two sorted sets \(R=\{r_1<\cdots<r_p\}\), \(S=\{s_1<\cdots<s_q\}\), the strictly increasing sequence
+\[
+ r_1+s_1<\cdots<r_p+s_1<r_p+s_2<\cdots<r_p+s_q
+\]
+has \(p+q-1\) elements in \(R+S\). Apply this iteratively.
+\end{proof}
+
+For a fixed Bob input \(y\), every independent factor of the remaining CSP gives a finite nonempty set of possible additive contributions to \eqref{additive}, computed over \emph{all} feasible assignments to that factor. Such a factor is called active if its contribution set has at least two distinct values, and inactive otherwise. If, after some variables are fixed, all feasible factor combinations yield valid full assignments, their sums are among the at most \(K\) global outputs. Lemma~\ref{range} then bounds the total number of active factors by \(K-1\). This is the key global invariant, including when many independent factors are present and each has a large assignment family.
+
+\section{The deterministic protocol}
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Alice's input is a visible assignment \(x\in X\). She selects a full feasible witness extending \(x\) by a prescribed deterministic rule, for instance the lexicographically least feasible extension in a fixed order of all variables. She can make this choice without any communication. This rule is important: disclosures of hidden variables are deterministic functions of her original visible input. Bob knows his input \(y\). Both parties know the CSP and a public ordering of the global output labels.
+
+Initialize Bob's private accumulated score to \(c(y)\), and regard the full CSP as a single unresolved factor. For \(K\ge2\) it may be treated as active at the first level even if Bob's particular column is constant, since one factor is within the budget \(K-1\).
+
+At a level, for each unresolved factor containing at least two visible variables, do the following, in a fixed public order.
+\begin{enumerate}
+\item Both parties compute a bag \(C\) and at most three groups of components as in Lemma~\ref{separator}. Alice sends the values of her chosen full witness on \(C\), using at most \((w+1)\lceil\log_2q\rceil\) bits.
+\item The residual assignments now factor over those groups by Lemma~\ref{factor}. Bob adds the scores contributed by visible variables in the separator to his accumulated score. He computes the set of possible additive scores for each remaining group for his \(y\), using its publicly specified conditioned constraints. Inactive groups have a constant score, which Bob also adds to his accumulated score. He sends a mask of the active groups in at most three bits; when \(K=2\), he sends the index of the unique active group, or a symbol for none, in two bits.
+\item Both parties retain the active groups as new unresolved factors, and discard inactive groups from further communication. One-visible-coordinate active factors are retained as unsplit terminal factors. Hidden-only factors have zero score and are inactive.
+\end{enumerate}
+
+We justify the global invariant carefully. At any transcript, all separator assignments that Alice has communicated are fixed. The conditioned feasible assignments of the original CSP are an exact product of residual groups: this holds initially and is preserved when a factor is split by Lemma~\ref{factor}. The groups discarded as inactive can be retained conceptually in this product; each contributes just one value for the actual \(y\), and later assignments in other groups do not affect its possibilities. Thus a choice of any feasible assignment in each active factor extends to a full feasible assignment by combining it with earlier fixed separator values and arbitrary feasible assignments of the inactive groups. The visible projection of every such combination belongs to the original \(X\), since \(X\) contains \emph{all} feasible projections. It need not coincide with the chosen canonical witness for that projection; no such restriction is imposed when Bob computes the ranges. The global output bound therefore applies to every combination of active factor scores. Lemma~\ref{range}, with the already accumulated offset fixed, proves that at every level the number of active factors, including unsplit one-coordinate factors, is at most \(K-1\).
+
+All future factor descriptions and separator choices are publicly determined by the transcript. Bob's numerical offset need not be revealed to Alice. Alice's fixed witness restriction belongs to each active conditioned factor. Hence the sum of the accumulated score and the actual remaining active factor scores always equals \(F(x,y)\).
+
+After \(h=\lceil\log_2d\rceil\) levels, every remaining active factor has at most one visible variable, since each genuine split halves its visible size. (When \(d=1\), there is no split.) Alice reveals the values of those visible coordinates in at most \((K-1)\lceil\log_2q\rceil\) bits. Bob now computes the full output from the accumulated score and these remaining contributions, and sends the label in at most \(\lceil\log_2K\rceil\) bits so both parties learn it.
+
+At most \(K-1\) factors split at any one level. The sum of their separator disclosures and masks, plus the terminal disclosures and output label, is bounded by \eqref{bound}. In particular the mask cost improves to two bits in the two-valued case. If \(K=1\), the known single output label can be returned without a message.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{rect}]
+Apply Theorem~\ref{thm} with \(q=2\), \(K=2\),
+\(c(T)=0\), and \(g_i(S_i,T)=S_i\mathbf1_{\{i\in T\}}\). The resulting function is \(|S\cap T|\). Every deterministic protocol transcript describes a rectangle in the original finite input sets, since each message is a function of the sender's own input and the previous transcript. Alice's canonical-witness rule ensures this even for hidden-variable disclosures. A final transcript is monochromatic because the output label is explicitly communicated. A binary protocol tree of depth at most \(C\) has at most \(2^C\) leaves, so one leaf has mass at least \(2^{-C}\) under any probability distribution on input pairs. In particular under a product distribution the mass is the product of the two marginal masses. Substituting \(C=(w+3)\lceil\log_2d\rceil+2\) proves the assertion.
+\end{proof}
+
+\section{Examples and sharp order}
+The structural condition does not merely bound the number of rows. For \(d=2n\), split the coordinates into \(n\) disjoint pairs. Let \(\mathcal S\) consist of all sets selecting exactly one coordinate in every pair. This is a Boolean CSP of treewidth one, with \(2^n\) feasible rows.
+
+Fix \(0\le a\le n-1\). Let \(\mathcal T\) consist of all sets obtained by choosing one active pair, choosing a singleton member of that pair, choosing exactly \(a\) of the remaining pairs in full, and leaving the other pairs empty. The column family has
+\[
+ |\mathcal T|=2n\binom{n-1}{a}
+\]
+members, exponential in \(n\) when \(a=\lfloor(n-1)/2\rfloor\). Every cross-intersection is \(a\) or \(a+1\). This construction demonstrates that both sides can be exponentially large even for width one.
+
+The logarithmic dependence on the visible dimension is necessary in general with fixed structural parameters. For each pair \(i\) choose one column with the first coordinate in that pair as its active singleton and with any \(a\) other complete pairs. After subtracting \(a\), that column is just the indicator for Alice's selection of the first coordinate in pair \(i\). These \(n\) columns are linearly independent, as can be seen on the \(n\) rows having exactly one first-coordinate selection. The Booleanized communication matrix thus has real rank at least \(n\). The usual rank lower bound for deterministic communication gives a cost of at least \(\log_2n\), so the \(O(\log d)\) order cannot be universally replaced by \(o(\log d)\) at fixed \(w,q,K\). This is not a claim of optimal dependence on \(w\) or \(K\).
+
+The projected formulation also includes regular-language input families with a fixed finite-state alphabet. For a word of length \(d\), use the visible letters and hidden automaton states along a path. Each transition constrains one visible letter and two adjacent hidden states, so a chain of three-variable bags has treewidth at most two. Initial and accepting state conditions are unary constraints. Thus if an additive score on those accepted strings and arbitrary Bob inputs has bounded global range, Theorem~\ref{thm} gives logarithmic communication at fixed alphabet/state-domain size. This does not impose that ordinary intersection scores on arbitrary regular languages automatically have bounded range.
+
+\section{Verification and limitations}
+An attached dependency-free integer checker supplies finite diagnostic instances on Boolean forest CSPs. It enumerates all feasible full assignments of 700 deterministically seeded small instances with arbitrary unary/binary constraints and visible-variable selections, constructs the distinct visible projections with deterministic witnesses, and tests the recursive score computation against every column mask. It separately checks exact product cardinalities of conditioned active factor projections, the active-range bound, depth, and the communication budget (excluding the final output label in that diagnostic).
+
+The run produced \(326\) feasible and \(374\) infeasible instances, including \(275\) feasible hidden-variable instances; \(777\) distinct projected rows, \(3602\) column masks, \(19{,}832\) row--column pairs, \(5111\) pairs with two-value column ranges, \(11{,}352\) with larger column ranges, and \(31{,}025\) exact product/range/depth checks, with no failures. The diagnostic uses each column's actual range size for its simulated mask budget; the theorem instead uses the public global bound \(K\) in the actual protocol, so no disclosure of a private range size is needed. Tests illustrate the invariant and do not replace the proof. Two independent analytic referees have separately checked the projected-witness, bounded-range, separator, cost, and rectangle arguments; their dated receipts accompany this work.
+
+The result applies to the family of \emph{all} visible projections of a CSP's feasible assignments. An arbitrary subset of those projections can destroy Cartesian factorization after conditioning a separator, and is not included unless that restriction is itself represented by a CSP of the stated width. There is no unrestricted log-rank claim. Although the communication dimension \(d\) bounds the rank of a raw intersection matrix, treewidth need not be constrained by that rank, nor is \(d\) necessarily comparable to a minimum rank representation. The conclusion is specifically a structural sufficient condition for the dimension-based cross-intersection formulation of \cite{HLS}.
+
+\begin{thebibliography}{9}
+\bibitem{HLS} L. Hambardzumyan, S. Lovett and M. Shirley, \emph{The Log-Rank Conjecture: New Equivalent Formulations}, \href{https://arxiv.org/abs/2510.02583}{arXiv:2510.02583v3}, 14 August 2026. CCC 2026, \href{https://drops.dagstuhl.de/storage/00lipics/lipics-vol383-ccc2026/html/LIPIcs.CCC.2026.7/LIPIcs.CCC.2026.7.html}{proceedings}. Conjecture 1.6, Theorem 1.7 and Remark 3.2.
+\bibitem{SZ} Z. Song and X. Zhang, \emph{Communication is Bounded by \(r^{o(1)}\)}, \href{https://www.microsoft.com/en-us/research/wp-content/uploads/2026/12/log_rank_o_1_bound_2026.pdf}{preprint}, 12 December 2026.
+\bibitem{Samer} M. Samer and S. Szeider, \emph{Constraint satisfaction with bounded treewidth revisited}, Journal of Computer and System Sciences 76 (2010), 103--114, \href{https://www.ac.tuwien.ac.at/files/pub/SamerSzeider10a.pdf}{author-hosted paper}.
+\bibitem{Marx} D. Marx, \emph{Parameterized complexity of constraint satisfaction problems}, Computational Complexity 14 (2005), 153--183, \href{https://doi.org/10.1007/s00037-005-0195-9}{doi:10.1007/s00037-005-0195-9}.
+\end{thebibliography}
+\end{document}
+

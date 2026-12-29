@@ -1,0 +1,5 @@
+# Verification — December 29, 2026
+
+Two independent audits PASS: flagship reconstructed primitive relation geometry, saturation, degree-sum, boundary gcd iff and broad CRT construction; independently enumerated 59,653 normalized primitive four-sets h2..8, 8,238 exactly two lines, 60 boundary, 84 degree pairs, 44 sufficient; exact independent checker rerun 4,267 normalized sets, 2,790 two-line checks, 112 boundary, 1,499 constructions, 43,460 CRT rules. Both saved checkers actually executed, all pass. PDF compiled twice and all pages inspected. No external review or Lean claim.
+
+Nathanson arXiv:2505.05329v5 exact spectrum question; Zhang 2610.02216v2 Dec2 Lemma 6.1 saturation/high diameter, Proposition 6.2 exact two-direction defect in high diameter/no multiples, Lemma 7.1 degree constructions h−3..h, h≥17. Those direct special cases are not our originality claim. Actual main through 12136abe11cb3458cb895b9d58c2c85126b1fc53 and recent paths checked, rolling 90-day/older source search no exact overlap beyond credited scope, not priority certification.
