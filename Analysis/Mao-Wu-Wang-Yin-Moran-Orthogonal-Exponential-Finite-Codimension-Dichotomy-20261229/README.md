@@ -14,3 +14,7 @@ The stationary Cantor theorem follows in the bounded case. This is an extension 
 Own repository and live WRS exact gates and rolling 90-day, 24-month and historical equivalent-term literature searches on December 29, 2026 found no equivalent result in the stated generality. Priority remains provisional.
 
 Compile twice with pdfLaTeX. Source SHA-256 ea13eaa19dbd9c639e7ca466af12a4f2f586eb18beb6e7627073ab4c3605c97e; PDF SHA-256 22b71619441faef03233862f1de563b451fd876d55b6ed9946130559ac9c670e; seven pages visually inspected.
+
+## Companion theorem
+
+[Proof and audit](General-Grid-Digits/README.md). Companion unique finite-defect theorem for nonconsecutive grid-zero digits in every fixed dimension under bounded scalar bases, full-lattice differences and grid-zero mask conditions.

@@ -5,3 +5,7 @@ For every digital (t,d)-sequence in a prime-power base, one infinite triangular 
 [PDF](manuscript.pdf) · [LaTeX](manuscript.tex) · [Verification](VERIFICATION.md)
 
 **Status:** three independent hard mathematical audits of both strongest proofs; novelty provisional, not externally peer reviewed.
+
+## Formal verification (scoped)
+
+[Lean proof and reproduction](Lean/FinitePrefix/README.md). Actual finite-field prefix independence, one/pair evaluation fibers, normalized second moment and affine rank-bad count. 17 declarations; no full random all-shifts asymptotic formalization.

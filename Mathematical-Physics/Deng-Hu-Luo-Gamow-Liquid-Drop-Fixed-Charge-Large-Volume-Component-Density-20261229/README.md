@@ -11,3 +11,7 @@ The proof depends on the recent free generalized minimizer classifications of Ch
 Direct source and live WRS plus rolling 90-day, 24-month/historical equivalent-term and internal repository checks on December 29, 2026 found no exact prior fixed-charge answer. No absolute priority claim.
 
 Compile twice with pdfLaTeX. Source SHA-256 8a3bec1836d361c546244d472004224ed23806ff79fb512eedfc9f79b64cad17; PDF SHA-256 d39da607092af1c663ca35a6eb029504296b3f63f6a377fc146ffd716d9aace1. Six pages visually inspected.
+
+## Companion theorem
+
+[Proof and audit](All-Excess-Energy-Phases/README.md). Companion all three fixed-charge excess-energy regimes, including explicit subcritical radial macro profile and critical logarithmic coefficient.

@@ -7,3 +7,7 @@ Affirmatively resolves Neri's explicit Remark 1.14(ii) endpoint question for ℓ
 **Status:** two independent hard mathematical audits, novelty provisional, no external peer review.
 
 **Upper variational companion:** [Failure for q>2, p=q′](Upper-Variational-Endpoint/README.md), one bounded pairwise iid law with infinite r-variation simultaneously r<q; ordinary upper endpoint remains open.
+
+## Formal verification (scoped)
+
+[Lean proof and reproduction](Lean/QuantileConvolution/README.md). Actual finite and infinite convolution summability, q-power inequalities and dense/sparse dyadic kernels. 17 theorem reports from each of two clean runs; no full measure-theoretic SLLN claim.

@@ -9,3 +9,7 @@ An ordered sign word is realizable by some scalar mirror-symmetric real tridiago
 The exact fixed-spectrum criterion and reconstruction from Derevyagin et al. arXiv:2612.36223v1 Proposition I.5 and Theorem III.4 are credited, along with source special constructions. This is a classification/extension of the source, not a named conjecture resolution. Rolling 90-day and 24-month/historical equivalent-term searches, own repository and live WRS direct gate on December 29, 2026 found no equivalent stated classification; no absolute priority claim.
 
 Compile twice with pdflatex. Source SHA-256 efd07ecaa26ce5114e4e590c304b492177da9abcf4d43a704ca26c1f745e5621; PDF SHA-256 3f7a077f3d2c531049cef275743054bfbcc58d4e810c35a5e0cd156a2b45effd; five pages visually inspected.
+
+## Formal verification (scoped)
+
+[Lean proof and reproduction](Lean/HankelAlgebra/README.md). Actual signed Hankel minor formula, general rectangular Cauchy–Binet, exact complement and forced-vanishing window. 24 declarations; generic nonvanishing and spectrum realization remain prose.

@@ -11,3 +11,7 @@ This addresses the random-phase version of Kozhan–Štampach's Remark 22. He, W
 ## Reproduction
 
 Compile manuscript.tex twice with pdfLaTeX. Source SHA-256: cfc3bd553e46e57bf2b655c05e58ac27c93f0beea0c8a13ffde9c3f4461cbd15. PDF SHA-256: 8e12a2396890c2a802406a1348a69175bb8407728087a1d17ba72967bde62763. The eight-page manuscript compiled cleanly and was visually inspected. Primary literature and the recent 90-day window, repository duplicates, and live WRS were checked 2026-12-29. See [audit](AUDIT.md).
+
+## Formal verification (scoped)
+
+[Lean proof and reproduction](Lean/TropicalSchur/README.md). Actual deterministic tropical maximum formula, sorted radial comparator with zero radii and complex Schur quotient/log algebra. 23 declarations; stochastic Wasserstein and asymptotic statements remain prose.
