@@ -1,0 +1,135 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Exponential truncation numbers for directed multiflows on bidirected $2$-trees}
+\author{Blake Stone\\\small AI-assisted independent research}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Debgupta, Skutella and Warode ask whether the least bound on integer edge lengths needed to certify infeasibility of directed multiflows can be superpolynomial in the size of the topology. We prove an exponential lower bound even for bidirected simple planar $2$-trees of bounded maximum degree. A chain of five-vertex gadgets forces geometric growth in the symmetrized lengths whenever a specified family of routed paths is simultaneously shortest. Decreasing one integral capacity then gives an infeasible instance whose first violated length inequality requires an edge length at least $2^{r-1}$, on a topology with $3r+2$ vertices and $12r+2$ supply arcs. The demand graph has $8r$ arcs. This answers the qualitative question affirmatively for a growing number of commodities.
+\end{abstract}
+
+\section{Statement}
+
+A multiflow topology consists of a supply digraph $G=(V,E)$ and a demand digraph $H$ on $V$. Its demand arcs $(s_i,t_i)$ index commodities of demands $d_i\ge0$, while $u_e\ge0$ are supply capacities. For nonnegative integer lengths $\ell=(\ell_e)$ a necessary condition for feasibility is
+\begin{equation}\label{eq:len}
+ \sum_{e\in E}u_e\ell_e\ \ge\ \sum_i d_i\operatorname{dist}_{\ell}(s_i,t_i).
+\end{equation}
+The shortest paths here are directed. Indeed, every feasible path flow uses at least the corresponding total shortest-path length and respects supply capacities. We use exactly the definitions of \cite[Section 2 and Appendix F]{DSW}. The truncated condition $(\mathrm C5_M)$ comprises \eqref{eq:len} for all integral $0\le\ell_e\le M$, and $J(G,H)$ is the least positive integer $M$ for which that condition suffices for feasibility of every weighting on the topology. In particular, an infeasible weighting satisfying $(\mathrm C5_M)$ proves $J(G,H)>M$. The truncated severance conditions originate with Onaga and Kakusho \cite{OK}. Debgupta, Skutella and Warode \cite[Appendix F, p.~31]{DSW} bound $J$ from above and give a linear lower bound even for two commodities; they explicitly ask whether it can be superpolynomial in topology size.
+
+\begin{theorem}
+For every integer $r\ge2$ there is a topology $(G_r,H_r)$ with $3r+2$ vertices, $12r+2$ supply arcs and $8r$ demand arcs, such that
+\[
+ J(G_r,H_r)\ge2^{r-1}.
+\]
+The supply graph is the bidirection of a simple planar $2$-tree with maximum undirected degree at most eight. The demand graph has maximum underlying degree at most four, and the combined underlying supply/demand graph has treewidth at most four.
+
+More precisely, there is a strictly positive integral weighting on this topology, all demands equal to $2^{r+1}$, whose least maximum edge length in a violated inequality \eqref{eq:len} is exactly $2^{r-1}$. The weights have $O(r)$-bit representations.
+\end{theorem}
+
+The lower bound is exponential in the counts of vertices, supply arcs and demand arcs. Even the ordinary explicit labeled graph encoding has $O(r\log r)$ bits, giving a superpolynomial lower bound in that encoding. We do not assert such a bound for fixed numbers of commodities or for acyclic supply graphs.
+
+\section{Construction}
+
+Use distinct vertices $x_{-1},x_0,\ldots,x_r$ and $y_i,z_i$ for $1\le i\le r$. For stage $i$, write
+\[
+ A_i=\{x_{i-1},x_i\},\qquad B_i=\{x_{i-2},y_i,z_i\}.
+\]
+Take all six edges of the complete bipartite graph between $A_i$ and $B_i$, and the extra chord $x_{i-1}x_i$, called the output edge. Identify repeated edges across stages and replace every undirected edge by its two opposite directed arcs. The input edge of stage $i$ is $x_{i-2}x_{i-1}$. For $i\ge2$ this is the previous output edge and the only edge shared with the previous union.
+
+For each stage put a demand in each direction between the two $A_i$ vertices, and a demand in each direction between each of the three unordered pairs in $B_i$. Associate designated paths as follows:
+\begin{enumerate}
+\item For the $A_i$ demand in either direction, choose its direct chord and all three two-edge paths via the $B_i$ vertices.
+\item For a $B_i$ demand in either direction, choose both two-edge paths via the $A_i$ vertices.
+\end{enumerate}
+These are simple directed paths. The two orientations of each pair use reversals of the same undirected routes. Every supply arc appears in some designated path. The four unordered demand pairs are distinct within each stage; none is repeated across stages, because the $A_i$ chords are distinct and a pair within $B_i$ contains at least one stage-private vertex.
+
+The first stage has five vertices and seven supply edges; subsequent stages add three vertices and six edges. Thus the stated counts follow. For the supply structure, start with edge $x_{-1}x_0$. At each stage attach $x_i$ to the endpoints of the input edge, then attach $y_i$ and $z_i$ to the endpoints of the resulting output edge. This is exactly the recursive construction of a $2$-tree, which is planar and has treewidth two. Each $x_i$ occurs on the $A$ side of stages $i,i+1$ and the $B$ side of stage $i+2$ (where those indices exist). Its supply neighbors belong to
+\[
+ \{x_{i-2},x_{i-1},x_{i+1},x_{i+2},y_i,z_i,y_{i+1},z_{i+1}\}.
+\]
+The boundary vertices have no more neighbors. The $y_i,z_i$ have degree two. The demand neighbors of $x_i$ are among $x_{i-1},x_{i+1},y_{i+2},z_{i+2}$, while $y_i,z_i$ have demand degree two. Finally, the stage vertex sets $A_i\cup B_i$, in sequence, are a path decomposition of the combined underlying graph: every edge is within a stage, and the bags containing each vertex are consecutive.
+
+\section{A large integral length vector with all selected paths shortest}
+
+First assign symmetric lengths $b$ to opposite arcs. In stage $i$ every cross edge has length $w_i=2^{i-2}$ in each direction; the output chord has length $2w_i=2^{i-1}$ in each direction. The previous output is the next input, and the assignments agree. Within each stage all designated paths are shortest. Indeed the shortest cross-pair length is $w_i$, and the shortest lengths between two vertices on the same side are $2w_i$, attained by the designated routes.
+
+We need to exclude shorter paths through other stages. We use an elementary shortest-path gluing fact, related to the overlapping-metric construction of Avis \cite[Theorem 4.4]{Avis}.
+
+\begin{lemma}
+Suppose two bidirected weighted graphs with nonnegative symmetric lengths intersect precisely on two vertices $p,q$ and their common edge, and that edge realizes the $p$--$q$ distance in both graphs. Each graph retains all its distances in the union.
+\end{lemma}
+\begin{proof}
+In a walk between two vertices of one graph, replace any excursion through the other graph connecting distinct boundary vertices by the common edge, and delete excursions with identical boundary vertices. These operations do not increase length. The resulting walk stays in the original graph and can be reduced to a path by deleting cycles. The opposite distance comparison is immediate by inclusion.
+\end{proof}
+
+At the attachment of every new stage the shared edge realizes the boundary distance in the previous union (inductively) and in the new stage (it is a cross edge). The lemma proves that every designated path is globally shortest for $b$.
+
+Define the directed lengths
+\[
+ \ell^*(u,v)=b(u,v)+\phi(v)-\phi(u),
+ \quad
+ \phi(v)=\begin{cases}1/2,&v\in B_1,\\0,&\text{otherwise}.\end{cases}
+\]
+The vertices of $B_1$ occur only in stage one. There the cross arcs become zero or one, and the output chord remains one in each direction. All later arcs remain positive integers. This new length vector is nonnegative and integral. Since the potential change along a path depends only on its endpoints, all designated paths remain shortest. Its maximum coordinate is
+\[
+ T=2^{r-1},
+\]
+attained by the two arcs of the final output edge.
+
+\section{Equality forces doubling, even for asymmetric lengths}
+
+Let $\ell\ge0$ be any directed length vector under which every designated path is globally shortest. Define the symmetrized length of an undirected supply edge by
+\[
+ L(uv)=\ell(u,v)+\ell(v,u).
+\]
+Fix a stage with $A=\{p,q\}$ and $B=\{v_1,v_2,v_3\}$. Put $a_j=L(pv_j)$, $b_j=L(qv_j)$, and $C=L(pq)$. The direct and three two-edge $A$ routes have equal lengths in each orientation. Adding the equality for opposite orientations gives
+\[
+ a_j+b_j=C\qquad(j=1,2,3).
+\]
+For each pair of distinct $B$ vertices, its two designated routes have equal lengths in each orientation. Consequently
+\[
+ a_j+a_h=b_j+b_h\qquad(j\ne h).
+\]
+Writing $\delta_j=a_j-b_j$, the three equations $\delta_j+\delta_h=0$ force $\delta_1=\delta_2=\delta_3=0$. Hence all six cross lengths are $C/2$ and the chord length is twice this common value.
+
+As consecutive stages share the preceding output as the next input, if $\lambda=L(x_{-1}x_0)$, every stage $i$ cross length is $2^{i-1}\lambda$ and its output length is $2^i\lambda$. If $\lambda=0$, every symmetrized length vanishes; by nonnegativity every directed length then vanishes. Otherwise, for integer $\ell$, we have $\lambda\ge1$. The final chord's two directed lengths therefore sum to at least $2^r$.
+
+In particular, take $M=T-1$. For $0\le\ell_e\le M$ the two final chord directions sum to at most $2M<2^r$. We conclude that the only integral vector in this box for which every designated path is shortest is $\ell=0$. The use of both demand orientations is essential: no symmetry restriction on the tested lengths has been made.
+
+\section{Capacity perturbation}
+
+Put $Q=T$ and set every demand to $d_i=4Q$. Distribute each demand equally over its designated paths, treating each path as directed. Thus its path flow $F_P$ is $Q$ for the four-path choices and $2Q$ for two-path choices. Let $C_e$ be total load of all these paths on supply arc $e$. Every arc is used, so $C_e\ge Q$ and all loads are integers.
+
+Define the actual capacity vector by decreasing just the final output arc $e_0=(x_{r-1},x_r)$:
+\[
+ u_e=C_e\ (e\ne e_0),\qquad u_{e_0}=C_{e_0}-1 .
+\]
+These are strictly positive integers since $Q\ge2$. For any integral nonnegative $\ell$, expansion of the baseline path loads gives
+\begin{equation}\label{eq:slack}
+ \sum_e C_e\ell_e-\sum_i d_i\operatorname{dist}_{\ell}(s_i,t_i)
+ =\sum_i\ \sum_{P\text{ designated for }i}
+ F_P\bigl(\ell(P)-\operatorname{dist}_{\ell}(s_i,t_i)\bigr).
+\end{equation}
+Every bracket is a nonnegative integer. If $0\le\ell_e\le M$ and $\ell\ne0$, at least one bracket is positive by the preceding section. Thus the right side of \eqref{eq:slack} is at least $Q$. Replacing $C$ by $u$ decreases it by $\ell_{e_0}\le M$, so the actual slack is at least $Q-M=1$. At $\ell=0$ the length inequality is equality. This proves all tests of $(\mathrm C5_M)$.
+
+For $\ell^*$, all designated paths are shortest and \eqref{eq:slack} gives zero. Decreasing the capacity at $e_0$ changes the slack to $-\ell^*_{e_0}=-T<0$. Hence this weighting is infeasible and its first violating maximum length is exactly $T$. In particular $J(G_r,H_r)\ge T$ as asserted. Each capacity is bounded by the total demand $8r\cdot4Q$, so capacities and demands have $O(r)$-bit integer encodings.
+
+\section{Prior and scope}
+
+The proof uses the classical overlapping shortest-path metric idea in \cite{Avis}; we do not claim the gluing mechanism, metric-cone extremal rays, or the severance-value conditions as new. Our result concerns how large an integral directed length certificate is necessarily required for actual supply/demand weights, using explicit sparse topologies and integral perturbations. The exponential construction answers the qualitative question of \cite[Appendix F]{DSW} for a growing number of commodities. It does not improve their fixed-two-commodity linear lower bound within that restricted class, nor does it determine the exact topology-wide value of $J$.
+
+This is AI-assisted independent research. The proof was independently reconstructed and adversarially checked; finite verification is supplemental. Historical priority remains provisional. No external peer review or complete formal verification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{DSW} S. Debgupta, M. Skutella and P. Warode, \emph{Cut Conditions, Integrality, and Obstructions for Directed Multiflows}, arXiv:2611.12330v1 (2026), \url{https://arxiv.org/abs/2611.12330}.
+\bibitem{OK} K. Onaga and O. Kakusho, On feasibility conditions of multicommodity flows in networks, \emph{IEEE Transactions on Circuit Theory} \textbf{18} (1971), 425--429.
+\bibitem{Avis} D. Avis, On the Extreme Rays of the Metric Cone, \emph{Canadian Journal of Mathematics} \textbf{32} (1980), 126--144.
+\bibitem{DL} M. Deza and M. Laurent, \emph{Geometry of Cuts and Metrics}, Springer, 1997.
+\end{thebibliography}
+\end{document}
