@@ -1,0 +1,200 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\title{Constant-factor hardness for signed operator norms and graph optimal transport in the regime \(1<q<p<\infty\)}
+\author{Blake Stone\\\small AI-assisted independent research}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Breitung, Gervens and Grohe ask in Remark 62 of their paper on graph similarity whether optimal-transport operator distances are hard to compute in the regime \(1<q<p<\infty\). We prove constant-factor value inapproximability for every fixed pair in this entire regime. The main step is a signed, symmetric, zero-diagonal matrix with bounded row support: positive clique blocks encourage uniform magnitudes, and negative matching blocks encode a bounded-degree MaxCut instance through a quantitatively controlled first-order perturbation. A marginal-averaging estimate for the source's degree-tag construction transfers the gap to equal-order simple graphs. All reductions are deterministic. For rational exponents they yield ordinary promise gaps with polynomial-bit rational thresholds; for arbitrary fixed real exponents a second calibration instance eliminates the need to compute exponent-dependent normalizations. No assertion of membership in NP is made.
+\end{abstract}
+
+\section{Statement and context}
+Write \(\norm D_{p\to q}=\max_{\norm x_p=1}\norm{Dx}_q\) for the real induced norm. The graph optimal-transport distance \(\delta^{\rm OT}_{p\to q}\) is the quantity in \cite[Eq.~(2)]{bgg}, with normalization specified in Section~\ref{sec:ot}. The source treats \(p\le q\) and \(p=\infty\), and reduces the remaining regime to a signed symmetric matrix norm \cite[Remark 62]{bgg}. General matrix-norm hardness is classical \cite{bv,bgglt}; our restrictions to signed symmetric matrices, and the graph optimal-transport consequence, are the point.
+
+\begin{theorem}\label{thm:main}
+Fix any real \(1<q<p<\infty\). There is a constant \(\eta>0\) such that either of the following polynomial-time value approximation algorithms would imply \(\mathsf P=\mathsf{NP}\):
+\begin{enumerate}
+\item computing \(\norm D_{p\to q}\) within a multiplicative factor \(1+\eta\) for symmetric zero-diagonal matrices with entries in \(\{-1,0,1\}\), even when the number of nonzero entries per row is bounded by a constant;
+\item computing \(\delta^{\rm OT}_{p\to q}(G,H)\) within a multiplicative factor \(1+\eta\) for equal-order simple undirected graphs.
+\end{enumerate}
+Both overestimation and underestimation are allowed: the approximating value must lie between the true value divided by \(1+\eta\) and the true value times \(1+\eta\). For fixed rational \(p,q\), each result also holds as a one-instance NP-hard promise gap with rational thresholds and a fixed multiplicative separation. For arbitrary fixed real \(p,q\) the value-algorithm implication uses two queries. No optimal factor is asserted.
+\end{theorem}
+
+\section{A deterministic bounded-degree MaxCut gap}
+We start from the deterministic MaxCut gap of Bellare--Goldreich--Sudan \cite[Theorem 4.14]{bgs}. They give a fixed gap \(c_0>s_0\) in the fraction of cut edges for unary-weighted graphs, equivalently multigraphs, and explain the conversion to simple graphs by replacing every edge by its own path of length three. Its optimum changes from \(K\) to \(2e+K\), where \(e\) is the original number of edges with multiplicity: each path contributes \(2\) or \(3\) according to whether its old endpoints agree or disagree. Thus the new gap thresholds are \((2+c_0)/3,(2+s_0)/3\), not the old thresholds. Choose fixed rational \(c>s\) strictly inside the resulting gap, so distinguishing \(\operatorname{MaxCut}(F_0)\ge ce_0\) from \(\operatorname{MaxCut}(F_0)\le se_0\) is NP-hard on simple graphs with \(e_0>0\) edges. We discard isolated vertices. Although bounded-degree MaxCut hardness is classical \cite{ak}, we give an explicit deterministic degree reduction preserving the value gap.
+
+Replace each original degree-\(h\) vertex by a cloud of \(r^2\) vertices, \(r=\lceil\sqrt h\rceil\), with its \(h\) incidences assigned distinct ports. Each original edge becomes the corresponding edge between ports. On each cloud use the Margulis--Gabber--Galil multigraph on \((\mathbb Z/r\mathbb Z)^2\) (eight shear-neighbor maps and inverses; \cite[Theorem 8.2]{hlw}). It is 8-regular with unnormalized second eigenvalue at most \(5\sqrt2\). Hence a subset of cardinality \(t\le r^2/2\) has edge boundary at least \((8-5\sqrt2)t/2>t/3\), by applying the Laplacian Rayleigh inequality to its centered indicator. For \(r=1\) no nonempty minority occurs.
+
+Discard loops, which do not contribute to a boundary. Take three copies of each remaining multiedge and replace each copy by a path of length two with its own middle vertex. These are equality paths: optimizing over the middle vertex yields two cut edges when the old endpoints agree, and one otherwise. If a cloud has a minority of \(t\) vertices, rounding its vertices to the majority sign gains at least \(t\) in the equality paths and loses at most \(t\) external cut edges, since each port has only one external incidence. Ties can be broken arbitrarily. Apply this rounding sequentially and optimize all middle vertices. Thus, if \(F\) is the resulting graph, \(L\) is its number of equality paths and \(e_F\) its number of edges,
+\[
+\operatorname{MaxCut}(F)=2L+\operatorname{MaxCut}(F_0),\qquad
+ e_F=2L+e_0.
+\]
+The reverse inequality is attained by signs constant on each cloud. The graph is simple, with maximum degree \(\Delta\le25\); its order \(n\) satisfies \(n\le104e_0\) since there are at most \(8e_0\) cloud vertices and at most twelve new middle vertices per cloud vertex. Construction takes polynomial time. Let
+\[
+ K_+=2L+ce_0,\quad K_-=2L+se_0,\quad g=(c-s)/104>0.
+\]
+The resulting YES and NO cut thresholds differ by at least \(gn\).
+
+\section{Signed clique-block amplification}
+For an integer \(m\ge2\), set \(\varepsilon=1/(m-1)\), \(d=nm\), and let \(A\) be the adjacency matrix of \(F\). Form
+\begin{equation}\label{eq:matrix}
+ D=I_n\otimes(J_m-I_m)-A\otimes I_m.
+\end{equation}
+Here \(J_m\) is the all-ones matrix. The matrix \(D\) is symmetric, signed, zero-diagonal, and has at most \(m-1+\Delta\) nonzeros in any row. We eventually choose \(m\) as a large constant. Define normalized vector norms \(\norm x_{r,\mathrm{av}}=(d^{-1}\sum |x_i|^r)^{1/r}\), and use \(\E_d\) for the uniform average over \(d\) entries. Write \(P=I_n\otimes J_m/m\) for block averaging. Then
+\[
+ D/(m-1)=P+\varepsilon B,\qquad
+ B=P-I_d-A\otimes I_m,\qquad PBx=-(A\otimes I_m)Px.
+\]
+Block averaging contracts every normalized \(L_r\) norm by Jensen's inequality. A graph adjacency matrix of maximum degree \(\Delta\) has \(L_q\)-operator norm at most \(\Delta\): apply the inequality
+\(\left|\sum_{j\sim i}z_j\right|^q\le \Delta^{q-1}\sum_{j\sim i}|z_j|^q\)
+and sum over \(i\). Consequently, for \(\norm x_{p,\mathrm{av}}=1\), one has \(\norm{Px}_{q,\mathrm{av}}\le1\) and \(\norm{Bx}_{q,\mathrm{av}}\le\Delta+2\). Put
+\[
+ S=\max_{\norm x_{p,\mathrm{av}}=1}\E_d|Px+\varepsilon Bx|^q,\qquad
+ R_0=(m-1)d^{1/q-1/p}.
+\]
+Then \(\norm D_{p\to q}=R_0S^{1/q}\).
+
+\begin{lemma}\label{lem:exp}
+Uniformly over the bounded-degree input graphs and \(n\), as \(\varepsilon\downarrow0\),
+\[
+ S^{1/q}=1+\varepsilon\frac{4\operatorname{MaxCut}(F)-2e_F}{n}
+ + O_{p,q,\Delta}(\varepsilon^{1+\beta}),\qquad
+ \beta=\frac{\min(q-1,1)}{\max(q,2)}>0.
+\]
+\end{lemma}
+\begin{proof}
+Let \(f(u)=|u|^{q-2}u\), with \(f(0)=0\). If \(1<q\le2\), the bound
+\(\left|f(u)-f(v)\right|\le C_q|u-v|^{q-1}\)
+follows from the concavity of \(t^{q-1}\) on the positive half-line, treating opposite signs separately. If \(q\ge2\), the mean-value theorem gives
+\(\left|f(u)-f(v)\right|\le C_q(|u|+|v|)^{q-2}|u-v|\).
+Integrating these estimates along a segment gives, respectively, Taylor remainders bounded by \(C_q|v|^q\) and \(C_q(|u|^{q-2}|v|^2+|v|^q)\) for \(|u+v|^q-|u|^q-qf(u)v\). At \(q=2\) use the exact quadratic identity. For \(q>2\), H\"older gives \(\E|u|^{q-2}|v|^2\le\norm u_q^{q-2}\norm v_q^2\) with normalized norms.
+
+Write \(z\in\mathbb R^n\) for the vector of block means of \(x\), \(a=\min(q,2)>1\), and denote averages and norms over \(n\) entries by \(\E_n\) and normalized norms (subscripts omitted when clear). Uniformly on the normalized unit \(L_p\) sphere,
+\begin{equation}\label{eq:taylor}
+ \E_d|Px+\varepsilon Bx|^q
+ =\E_n|z|^q-q\varepsilon\E_n[f(z)Az]+O_{q,\Delta}(\varepsilon^a).
+\end{equation}
+Indeed \(f(Px)\) is block constant, so its inner product with \(Bx\) equals its inner product with \(PBx\); the residual \(x-Px\) cancels in the first derivative exactly. No assumption on the maximizer's blockwise constancy has been used. Since \(\norm z_p\le1\) and \(\norm z_q\le1\), the absolute derivative term without \(q\varepsilon\) is at most \(\Delta\) by H\"older. Any sign vector \(t\in\{-1,1\}^n\) can be substituted as a block-constant \(x\), giving
+\[
+ S\ge1-q\varepsilon\E_n[tAt]-O_{q,\Delta}(\varepsilon^a).
+\]
+In particular \(S\ge1-O(\varepsilon)\). A maximizer exists by compactness; for its \(z\), \(\delta=1-\E_n|z|^q\) satisfies \(0\le\delta\le C\varepsilon\) by \eqref{eq:taylor}.
+
+We quantify stability of the magnitudes. Define
+\[
+ h(t)=t^p-(p/q)t^q+p/q-1,\qquad t\ge0.
+\]
+This is positive except at \(1\), since \(h'(t)=pt^{q-1}(t^{p-q}-1)\), and \(h''(1)=p(p-q)>0\). Also \(h(t)/|t-1|^q\to\infty\) as \(t\to\infty\). By compactness on the remaining bounded regions, there is \(c_1>0\) such that \(h(t)\ge c_1|t-1|^2\) when \(|t-1|\le1/2\), and \(h(t)\ge c_1|t-1|^q\) otherwise. Since \(\E_n|z|^p\le1\),
+\[
+ \E_n h(|z|)\le(p/q)\delta.
+\]
+On the first region, for \(q\le2\) bound its \(q\)-moment of \(\big||z|-1\big|\) by the square moment to power \(q/2\); for \(q\ge2\) the \(q\)-power is at most the square. On the complementary region apply the second lower bound for \(h\). Together they yield
+\[
+ \norm{|z|-1}_q\le C_{p,q}\delta^{1/\max(q,2)}.
+\]
+Choose \(t_i=\operatorname{sign}(z_i)\), with \(t_i=1\) at zero, so \(\norm{z-t}_q=\norm{|z|-1}_q\).
+
+The preceding pointwise bounds for \(f\) imply
+\[
+ \norm{f(z)-f(t)}_{q'}\le C_q\norm{z-t}_q^{\min(q-1,1)}
+\]
+on this unit \(L_q\) ball, using \((q-1)q'=q\) for \(q\le2\), or H\"older with \(q/(q-2)\) and \(q\) for \(q>2\). Hence
+\[
+ \left|\E_n f(z)Az-\E_n tAt\right|
+ \le\norm{f(z)-t}_{q'}\norm{Az}_q
+     +\norm t_{q'}\norm{A(z-t)}_q
+ \le C_{p,q,\Delta}\delta^\beta.
+\]
+Dropping the nonpositive baseline deficit \(-\delta\) at the maximizing \(x\), \eqref{eq:taylor} gives
+\[
+ S\le1+q\varepsilon\max_t(-\E_n tAt)+O(\varepsilon^{1+\beta}).
+\]
+Here \(a\ge1+\beta\). The reverse inequality follows from the block-constant maximizing sign test. The exact identity \(-t^TAt=4\operatorname{cut}_F(t)-2e_F\) identifies the maximum. Finally take the \(1/q\) power using Taylor's theorem near \(1\); the \(O(\varepsilon^2)\) remainder is dominated by \(O(\varepsilon^{1+\beta})\).
+\end{proof}
+
+\section{From the expansion to a constant gap}
+Set \(T_\pm=(4K_\pm-2e_F)/n\), known rational values with \(T_+-T_-\ge4g\) and \(|T_\pm|\le\Delta\). Choose \(m\) a sufficiently large fixed integer that \(\Delta\varepsilon\le1/8\) and the error in Lemma~\ref{lem:exp} is at most \(g\varepsilon/2\). Then
+\[
+ \text{YES: }\frac{\norm D_{p\to q}}{R_0}\ge1+\varepsilon T_+-g\varepsilon/2,
+ \qquad
+ \text{NO: }\frac{\norm D_{p\to q}}{R_0}\le1+\varepsilon T_-+g\varepsilon/2.
+\]
+Their separation is at least \(3g\varepsilon\), and the midpoint
+\(1+\varepsilon(T_++T_-)/2\) is at distance at least \(3g\varepsilon/2\) from either promised interval. All true ratios lie between \(1/2\) and \(2\) for sufficiently large \(m\). This gives a fixed approximation gap independent of \(n\).
+
+For rational \(p,q\), \(R_0\) can be calculated to the requisite relative accuracy in polynomial time (fixed rational powers via rational bisection, with polynomial bit length). Rationally rounding the separating thresholds leaves a fixed positive multiplicative gap. For arbitrary fixed real \(p,q\) we avoid computing this factor: use a second norm query on the calibration matrix \(D_0=I_n\otimes(J_m-I_m)\). Its norm is exactly \(R_0\), since averaging all other vertices in each clique is a contraction in normalized \(L_q\) by Jensen, and the all-ones vector attains the normalized norm one. Both instances have the same order. The ratio of two approximations has factor at most \((1+\eta)^2\), and thus additive error \(O(\eta)\) in the bounded ratio range. Choosing a sufficiently small fixed rational \(\eta>0\) decides the NP-hard promise gap. This proves Theorem~\ref{thm:main}(1), with no need to compute arbitrary fixed real exponents.
+
+\section{Quantitative transfer to graph optimal transport}\label{sec:ot}
+We give a self-contained estimate for the degree-tag construction of \cite[Claims 58--61, Remark 62]{bgg}. For any symmetric signed zero-diagonal matrix \(D\) of order \(d\ge2\), construct two base graphs on \([d]\), one with edges where \(D_{ij}=1\), the other where \(D_{ij}=-1\). At base \(i\) attach \(iM\) private leaves to each graph. Call the resulting graphs \(G,H\), of equal order \(N=d+Md(d+1)/2\le2d^2M\). Write \(\kappa=1/q+1-1/p\). With doubly stochastic \(Q\) having row and column sums \(1\), the source's normalized probability alignment is \(Q/N\). In unnormalized notation the matrix of its operator distance is
+\[
+ B_Q((v,w),(x,y))=Q(v,w)^{1/q}
+ [A_G(v,x)-A_H(w,y)]Q(x,y)^{1-1/p}.
+\]
+Thus \(d^{\rm OT}_{p\to q}:=N^\kappa\delta^{\rm OT}_{p\to q}
+=\min_Q\norm{B_Q}_{p\to q}\).
+
+\begin{lemma}\label{lem:align}
+For any rational \(\rho>0\) there is an integer \(M\), bounded by a polynomial in \(d\) and \(1/\rho\) for fixed \(q\) (when \(0<\rho\le1\)), such that
+\[
+ \norm D_{p\to q}-\rho
+ \le d^{\rm OT}_{p\to q}(G,H)\le\norm D_{p\to q}.
+\]
+\end{lemma}
+\begin{proof}
+The canonical base and leaf matching gives the upper bound: at its permutation \(Q\), \(B_Q\) is \(D\) augmented by zeros. Define \(C_Q=A_G-QA_HQ^T\). For vectors \(a,b\) on \(V(G)\) with respective norms \(L_p,L_{q'}\), lift them to
+\(\widetilde a(x,y)=a(x)Q(x,y)^{1/p}\) and \(\widetilde b(v,w)=b(v)Q(v,w)^{1/q'}\).
+Row sums one preserve these norms and the bilinear form \(\widetilde b^TB_Q\widetilde a\) equals \(b^TC_Qa\). Therefore
+\[
+ \norm{C_Q}_{p\to q}\le\norm{B_Q}_{p\to q}.
+\]
+In particular every column's \(L_q\) norm is at most \(\norm{B_Q}_{p\to q}\). Swapping \(G,H\) and using \(Q^T\) merely negates \(B_Q\) and permutes pair coordinates, preserving its norm even when \(p\ne q\). H\"older gives \(\norm D_{p\to q}\le d^\kappa\le d^2\).
+
+Choose \(\alpha=\min(1/4,\rho/(4d^2))\), \(\eta_0=\alpha/2\), \(\tau=\alpha/(2d)\). Set \(M\ge2d\) so large that
+\[
+ \tau M^{1/q}/2>d^2,\qquad M^{1/q}/(8d^2)>d^2.
+\]
+For example \(M=\lceil (100d^4/\tau)^{\lceil q\rceil}\rceil\) works. This is polynomial, and for arbitrary fixed real \(q\) the integer exponent can simply be hardwired. We show that every \(Q\) with \(\norm{B_Q}_{p\to q}\le d^2\) has canonical base entries at least \(1-\alpha\).
+
+First fix a base vertex \(v\) in \(G\) with private leaf set \(U\). For \(x\in U\), \(C_Q(x,v)\ge0\) since \(A_G(x,v)=1\). If \(a=Q(v,\mathcal L_H)\ge\eta_0\), where \(\mathcal L_H\) denotes the union of leaf sets of \(H\), let \(r(w)\) be the unique parent of leaf \(w\) in \(H\). The sum of deficits over \(x\in U\) is at least
+\[
+ \sum_{w\in\mathcal L_H}Q(v,w)\sum_{x\in U}(1-Q(x,r(w)))
+ \ge a(|U|-1)
+\]
+by column sums of \(Q\). Thus the column \(L_q\) norm is at least \(\eta_0M^{1/q}/2>d^2\), a contradiction. Every base row sends less than \(\eta_0\) to leaves.
+
+Second, if two different bases \(w,w'\) of \(H\) satisfy \(Q(v,w),Q(v,w')\ge\tau\), their common neighborhood \(I\) contains no private leaves, so has cardinality at most \(d\). For \(x\in U\) the deficit is at least \(\tau(1-Q(x,I))\), since each \(y\notin I\) misses at least one of \(w,w'\). Its sum is at least \(\tau(|U|-d)\), yielding column norm at least \(\tau M^{1/q}/2>d^2\). Hence at most one base entry is at least \(\tau\). Combining both steps and the row total, some base entry is at least \(1-\eta_0-(d-1)\tau\ge1-\alpha>1/2\). Column sums force their base assignments to form a bijection.
+
+Third, suppose \(i\) maps to \(j>i\) with \(Q(v_i,w_j)\ge1-\alpha\). Set \(X=V(G)\setminus N_G(v_i)\); for \(x\in X\), \(C_Q(x,v_i)\le0\). The absolute sum over \(X\) is at least
+\[
+ (1-\alpha)Q(X,\mathcal L_H(w_j))
+ \ge(1-\alpha)(jM-iM-d)\ge M/4.
+\]
+The middle inequality follows because the \(jM\) leaves of \(w_j\) must receive mass \(jM\), while outside \(X\) at most \(iM+d\) units can be supplied. Hence the column \(L_q\) norm is at least
+\(M/(4N^{1-1/q})\ge M^{1/q}/(8d^2)>d^2\).
+If \(j<i\), swap \(G,H\) and transpose \(Q\) as above. Thus only the canonical base assignment remains.
+
+For such \(Q\), each base entry of \(C_Q\) differs from \(D_{ij}\) by at most \(2(1-Q(i,i)Q(j,j))\le4\alpha\): the entry is a convex combination of signed discrepancies in \([-1,1]\) whose canonical term equals \(D_{ij}\). Restricting rows and columns to bases cannot increase a norm. By H\"older the norm of the \(d\times d\) error matrix is at most \(4\alpha d^\kappa\le\rho\). It follows that \(\norm{B_Q}_{p\to q}\ge\norm D_{p\to q}-\rho\). This also holds if its norm exceeds \(d^2\), and minimizing gives the result.
+\end{proof}
+
+Apply Lemma~\ref{lem:align} to the matrix in Section 3, with fixed rational \(0<\rho<g\varepsilon/100\). Since \(R_0\ge1\), dividing the additive error by \(R_0\) loses at most \(\rho\). For rational exponents use the known scaling \(R_0/N^\kappa\) to obtain a rational promise threshold by bisection. For general real exponents also apply the lemma to \(D_0\), using the same \(d,M,N\). The ratio of normalized distances is identical to the ratio of unnormalized distances. The calibration denominator after division by \(R_0\) lies in \([1-\rho,1]\); the numerator differs from the actual norm ratio by at most \(\rho\). Consequently the ratio differs from the norm ratio by \(O(\rho)\) uniformly, since the true ratio is bounded by \(2\). Choosing \(\rho\) and then \(\eta\) sufficiently small keeps both this error and oracle approximation error below \(g\varepsilon\), and the same midpoint decides the original NP-hard promise. The graph order is polynomial in \(d\) and all constants are fixed. This proves Theorem~\ref{thm:main}(2).
+
+\section*{Scope and disclosure}
+The clique perturbation proves constant-factor value hardness throughout the source's remaining regime, not only hardness of exact evaluation. The source's existing norm comparison and leaf-based alignment scheme are credited explicitly; we do not claim general real-matrix norm hardness as new. Neither the optimal approximation factor nor membership of a threshold decision problem in NP is asserted. This manuscript was developed with AI assistance, including independent mathematical reconstruction and adversarial proof checks; it has not received external peer review or a complete machine-checked formalization.
+
+\begin{thebibliography}{9}
+\bibitem{bgg} J. Breitung, T. Gervens and M. Grohe, \emph{Graph Similarity Meets Optimal Transport}, arXiv:2611.05048v2 (2026), Eq.~(2), Claims 58--61 and Remark 62.
+\bibitem{bv} A. Bhaskara and A. Vijayaraghavan, Approximating matrix \(p\)-norms, SODA (2011), arXiv:1001.2613.
+\bibitem{bgglt} V. Bhattiprolu, M. Ghosh, V. Guruswami, E. Lee and M. Tulsiani, Inapproximability of matrix \(p\to q\) norms, SODA (2019), arXiv:1802.07425.
+\bibitem{bgs} M. Bellare, O. Goldreich and M. Sudan, Free bits, PCPs, and non-approximability---towards tight results, \emph{J. ACM} 45 (1998), 402--490, Theorem 4.14.
+\bibitem{ak} P. Alimonti and V. Kann, Some APX-completeness results for cubic graphs, \emph{Theoret. Comput. Sci.} 237 (2000), 123--134.
+\bibitem{hlw} S. Hoory, N. Linial and A. Wigderson, Expander graphs and their applications, \emph{Bull. Amer. Math. Soc.} 43 (2006), 439--561, Theorem 8.2.
+\end{thebibliography}
+\end{document}
