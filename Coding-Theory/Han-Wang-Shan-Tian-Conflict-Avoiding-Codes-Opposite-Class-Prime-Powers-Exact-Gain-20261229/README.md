@@ -9,3 +9,5 @@ M(L)−Mᵉ(L) = r·1_{ωp=3} + s·1_{ωq=3}.
 In particular gain is zero for two unit-contribution opposite-class primes at arbitrary exponents. The computation-free upper bound uses an XOR-subadditive parity norm on the rectangular valuation grid, and attainment uses known prime witnesses and their prime-power lifts. This extends the composite family obstruction in [the complete five-odd-orbit classification](../Han-Wang-Shan-Tian-Conflict-Avoiding-Codes-Five-Odd-Doubling-Orbits-20261229/README.md) to arbitrary exponents and mixed one/three contributions.
 
 Fu–Lo–Shum Theorem8 already supplies the single-prime formula and lifting, explicitly credited. The new scope is exact mixed-prime upper and matching lower; no first prime-power lift, all-primes or arbitrary contributions claim. Two independent hard audits, priority provisional, AI-assisted.
+
+[Lean-checked arbitrary-grid parity norm and repeated-minimum L-mask obstruction](lean/README.md): 22 local declarations and independent importer replay; source prime/orbit and construction arguments remain prose.

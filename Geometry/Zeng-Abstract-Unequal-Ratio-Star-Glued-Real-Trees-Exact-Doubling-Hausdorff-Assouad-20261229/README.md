@@ -1,0 +1,7 @@
+# Attachment-orbit criterion for star-glued real trees with unequal similarity ratios
+
+[Six-page manuscript (PDF)](manuscript.pdf) · [LaTeX](manuscript.tex) · [Verification](VERIFICATION.md).
+
+For a nontrivial compact real tree that is a finite union of similar copies of itself with arbitrary positive contraction ratios, all pairwise intersections equal to one common gluing point, and each copy mapping the same attachment point to that gluing point, the following are equivalent: the attachment orbit stays uniformly separated from the gluing point, the metric is doubling, its canonical weighted self-similar measure is doubling and Ahlfors regular, the Assouad dimension is finite, and the critical Hausdorff measure is positive. Otherwise Assouad dimension is infinite, with unbounded fixed-center packing, although Hausdorff and both box dimensions equal the finite similarity dimension.
+
+The new argument uses a backward choice of return depths and a multinomial class of cylinders of exactly equal scale, without commensurability of contraction ratios. [Zeng v2](https://arxiv.org/abs/2612.33977) already proves the homogeneous positivity/orbit condition and Ahlfors estimates; the [earlier internal equal-ratio paper](../Zeng-SubstitutionTrees-ExactSpectralAsymptotics-CriticalGeometry-20261229/README.md) supplies the homogeneous equivalences. No equal-ratio novelty, arbitrary overlaps or general nonsimilar dendrite claim. Two independent hard mathematical reviews, priority provisional.

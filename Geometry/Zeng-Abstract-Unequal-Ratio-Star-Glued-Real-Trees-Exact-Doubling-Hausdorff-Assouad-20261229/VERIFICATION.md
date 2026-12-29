@@ -1,0 +1,7 @@
+# Audit and priority — 29 December 2026
+
+Two independent hard mathematical reviews reconstructed source exact equal-ratio prior and abstract unequal-ratio setting; attachment point distinct from seam; weighted Bernoulli atomlessness and cylinder scaling, uniform small-ball recurrence and Borel–Cantelli exact dimensionality, all box/Hausdorff dimensions; stopping-cell seam separation and upper Ahlfors bound, metric/measure doubling; backward return choices uniformly across all branches, equal-count-vector balancing without commensurability, fixed-root packing and separated points/unbounded mass; positive critical Hausdorff content replication and sharp contradiction to unbounded mass. Both passed.
+
+Source arXiv:2612.33977v2 Theorem1.5 and homogeneous companion b7f4075878061f6e994f5bc7e79169fb878aa76f are prior; no duplicate claim. Classical Hutchinson, Schief 1994/1996 OSC and adjacent planar WSP Allabergenova–Samuel–Tetenov prior credited. Direct current WRS exact ID zero, topical star-glued zero, indexed 90-day and historical Trure/isitsolved/Hexagon gate no exact weighted abstract criterion; source ancillary unavailable, no author code link. Priority provisional. Six pages compiled twice clean and visually inspected. AI-assisted; no full Lean or external peer review. SHA-256:
+befd3583c0d948391026fa85d684288dd9918661acfa0164c7a9c5ddbccdd97f  manuscript.tex
+e3a37323fbd0d4f637f025419e0fb02325efe9ad319242d4962109cb15cee048  manuscript.pdf

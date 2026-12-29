@@ -1,0 +1,273 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pcal}{\mathcal P}
+\newcommand{\M}{\mathcal M_+}
+\newcommand{\BL}{d_{\rm BL}}
+\newcommand{\normcut}{\|\cdot\|_\square}
+\title{Graphon mean-field limits with state-dependent interactions\\without ellipticity or domination}
+\author{Blake Stone\\Independent researcher}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We remove the ellipticity hypothesis from the graphon mean-field convergence results of Amini, Cao, Cardaliaguet and Sulem for heterogeneous interacting diffusions with state-dependent interaction kernels. The main estimate also removes their common dominating-measure hypothesis in the static graphon sampling lemma on an arbitrary Polish space. We prove an explicit bounded-Lipschitz error bound using compact discretization, cut-norm convergence, and stratified sampling. It implies the original well-prepared and general subsequential convergence results for possibly singular or zero diffusion coefficients, and convergence of the integrated conditional path laws. The original authors' sparse-graph concentration estimate applies unchanged. We retain the uniform boundedness, Lipschitz, independence, and moment hypotheses, and do not claim an optimal quantitative rate.
+\end{abstract}
+
+\section{Setting and domination-free sampling}
+We use the notation and definitions of Amini et al.\ \cite{ACCS}. Let $(E,d)$ be Polish and $I=[0,1]$ with Lebesgue measure. For finite positive measures put
+\[
+ \BL(m,m')=\sup_{|f|\le1,\ {\rm Lip}(f)\le1}
+ \left|\int f\,d(m-m')\right|,
+ \qquad
+ \|F\|_\square=\sup_{A,B\subset I}\left|\int_{A\times B}F(u,v)\,du\,dv\right|.
+\]
+The first is exactly the distance in \cite[Eq.~(4)]{ACCS}; the supremum is unchanged by taking absolute values because the test class is sign-symmetric. Sets in the cut norm are measurable.
+
+Let $\{I_{N,i}:1\le i\le N\}$ be a measurable partition of $I$ into sets of measure $1/N$. Let $W_N,W:E^2\times I^2\to[0,M]$ be measurable with the following uniform Lipschitz property: for almost every $(u,v)$, simultaneously for all $x,y,x',y'\in E$,
+\[
+ |W_\star(x,y,u,v)-W_\star(x',y',u,v)|
+ \le L(d(x,x')+d(y,y')),\qquad \star=N,\infty,
+\]
+where $W_\infty=W$. Also $W_N(x,y,u,v)=\xi^N_{ij}(x,y)$ when $u\in I_{N,i},v\in I_{N,j}$, and $\xi^N_{ii}=0$. As in source Assumption 2.1(v), require
+\[
+ \delta_N(K)=\sup_{x,y\in K}\|W_N(x,y,\cdot,\cdot)-W(x,y,\cdot,\cdot)\|_\square
+ \ \longrightarrow\ 0
+\]
+for each compact $K\subset E$. The simultaneous almost-everywhere Lipschitz version is essential: a restriction only on a separate label-null set for each fixed state pair does not provide this estimate when the states depend on their labels.
+
+Let $\mu(dx,du)=\mu_u(dx)\,du$ be any probability with uniform label marginal; $\mu_E$ denotes its state marginal. Let $(X_i,U_i)$ be independent across $i$, with $U_i$ uniform on $I_{N,i}$ and $X_i$ of conditional law $\mu_{U_i}$. Define
+\[
+ M_i=\frac1N\sum_j \xi^N_{ij}(X_i,X_j)\delta_{X_j},
+ \qquad m_\mu(x,u)=\int W(x,y,u,v)\delta_y\,\mu_v(dy)\,dv .
+\]
+
+\begin{theorem}[Static estimate without domination]\label{th:static}
+For any compact $K\subset E$ admitting a Borel partition into $J$ sets of diameter at most $\varepsilon$, $0<\varepsilon\le1$,
+\begin{equation}\label{eq:static}
+ \frac1N\sum_i\E\BL(M_i,m_\mu(X_i,U_i))^2
+ \le C\left(\varepsilon^2+\mu_E(K^c)+\frac JN+J^2\delta_N(K)\right),
+\end{equation}
+where $C$ depends only on $M,L$. In particular the left side converges to zero for arbitrary $\mu$, including disintegrations not dominated by any common sigma-finite measure. For any bounded measurable $h(x,u,m)$ continuous in $m$ for each $(x,u)$,
+\begin{equation}\label{eq:h}
+ \frac1N\sum_i\E h(X_i,U_i,M_i)
+ \ \longrightarrow\ \int h(x,u,m_\mu(x,u))\,\mu(dx,du).
+\end{equation}
+This is the full conclusion of \cite[Lemma 2.4]{ACCS} without hypothesis (11).
+\end{theorem}
+
+\begin{proof}
+Let $(X,U)$ be an independent test pair of law $\mu$, and set
+\[
+ M_N^{\mathrm{emp}}(x,u)=\frac1N\sum_j W_N(x,X_j,u,U_j)\delta_{X_j},
+ \quad M_N^{\mathrm{det}}(x,u)=\int W_N(x,y,u,v)\delta_y\,\mu_v(dy)\,dv .
+\]
+For $u\in I_{N,i}$ the summand with $j=i$ vanishes identically, and conditioning on $(X_i,U_i)$ leaves all other samples independent with their original laws. Since $N^{-1}\sum_i{\cal L}(X_i,U_i)=\mu$, for every bounded measurable $\Phi$,
+\begin{equation}\label{eq:dec}
+ \frac1N\sum_i\E \Phi(X_i,U_i,M_i)
+   =\E\Phi(X,U,M_N^{\mathrm{emp}}(X,U)).
+\end{equation}
+This is the decoupling identity of \cite[Appendix A, Eq.~(38)]{ACCS}. No domination is needed for it.
+
+Fix $x,u$ and let $\Delta=M_N^{\mathrm{emp}}(x,u)-M_N^{\mathrm{det}}(x,u)$. The summands are independent, and stratification gives $\E\Delta=0$. Partition $K$ into $C_1,\ldots,C_J$, each of diameter at most $\varepsilon$, with $z_b\in C_b$. For every cell,
+\[
+ \E|\Delta(C_b)|^2\le \frac{M^2}{N^2}\sum_j\Pr(X_j\in C_b).
+\]
+Summing over cells gives at most $M^2/N$; by Cauchy--Schwarz,
+\[
+ \E\left(\sum_b|\Delta(C_b)|\right)^2\le \frac{M^2 J}{N}.
+\]
+Approximating a bounded-Lipschitz test by its values $f(z_b)$ on the partition costs at most $2M\varepsilon$ in absolute value. The tail error is bounded by $M_N^{\mathrm{emp}}(K^c)+M_N^{\mathrm{det}}(K^c)$, which is at most $2M$ and has expectation at most $2M\mu_E(K^c)$. Squaring and adding the three bounds gives
+\begin{equation}\label{eq:sample}
+ \E\BL(M_N^{\mathrm{emp}}(x,u),M_N^{\mathrm{det}}(x,u))^2
+ \le C(J/N+\varepsilon^2+\mu_E(K^c)).
+\end{equation}
+This estimate is uniform in $x,u$ outside the harmless version null sets.
+
+For the deterministic difference write $F_N=W_N-W$, and $g_b(v)=\mu_v(C_b)\in[0,1]$. If $x\in C_a$, replacing $x,y$ by $z_a,z_b$ on $C_a\times C_b$ and $f(y)$ by $f(z_b)$ incurs error at most $C\varepsilon$, using the common Lipschitz version. The contribution of $y\notin K$ is at most $2M\mu_E(K^c)$. Uniformly in $x\in C_a$,
+\[
+ D(x,u):=\BL(M_N^{\mathrm{det}}(x,u),m_\mu(x,u))
+ \le A+Z_a(u),\quad
+ A=C\varepsilon+2M\mu_E(K^c),
+\]
+where
+\[
+ Z_a(u)=\sum_b\left|\int_I F_N(z_a,z_b,u,v)g_b(v)\,dv\right|.
+\]
+The cut norm controls this even when the conditional laws are singular. In fact for $0\le g\le1$ and bounded measurable $F$,
+\begin{equation}\label{eq:cut}
+ \int_I\left|\int_I F(u,v)g(v)\,dv\right|du\le2\|F\|_\square.
+\end{equation}
+Choose the sign of the inner integral as multiplier in $u$, split it into two indicator functions, and use the layer-cake representation of $g$ in $v$; each resulting rectangle integral is bounded by $\|F\|_\square$. Hence $\int Z_a\,du\le2J\delta_N(K)$.
+
+Since $0\le D\le2M$, the bound $D\le A+Z_a$ gives
+\[
+ D^2\le 2A^2+2\min(Z_a,2M)^2
+       \le2A^2+4M Z_a .
+\]
+Integrate over $(x,u)\sim\mu$. The contribution from $x\notin K$ is at most $4M^2\mu_E(K^c)$; inside $K$ use $\mu_u(C_a)\le1$ and the estimate of $\int Z_a$. We obtain
+\begin{equation}\label{eq:det}
+ \int D(x,u)^2\,\mu(dx,du)
+ \le C(\varepsilon^2+\mu_E(K^c)+J^2\delta_N(K)).
+\end{equation}
+All norms are measurable; the bounded-Lipschitz supremum can be taken over a countable determining class on a Polish space. Combining \eqref{eq:sample} and \eqref{eq:det} with the triangle inequality and \eqref{eq:dec} proves \eqref{eq:static}.
+
+For given $\varepsilon$ use tightness of $\mu_E$ to choose compact $K$ with $\mu_E(K^c)\le\varepsilon^2$. Finite partition is possible by compactness. Let $N\to\infty$ while these choices are fixed, and then $\varepsilon\downarrow0$. For \eqref{eq:h}, realize all the triangular arrays on one product space together with the common independent test pair. The distance from the empirical measure to $m_\mu(X,U)$ converges to zero in probability. Any subsequence has an almost surely convergent further subsequence, on which continuity of $h(X,U,\cdot)$ and bounded convergence prove convergence in expectation. Identity \eqref{eq:dec} concludes.
+\end{proof}
+
+\paragraph{Quantitative consequence.}
+If $E=\R^d$ and $\int |x|^p\,\mu_E(dx)\le A_0$, $p>0$, take $K=B_R$ and at most $C_d(1+R/\varepsilon)^d$ partition cells. For $R\ge1$ the right side of \eqref{eq:static} is bounded by
+\begin{equation}\label{eq:rate}
+ C\left(\varepsilon^2+A_0R^{-p}
+ +\frac{(1+R/\varepsilon)^d}{N}
+ +(1+R/\varepsilon)^{2d}\delta_N(B_R)\right).
+\end{equation}
+No optimality of this rate is asserted.
+
+\section{Well-prepared interacting systems}
+Now $E=\R^d$. Fix a finite horizon $T$. Retain the preceding assumptions on kernels, partition and cut convergence. As in \cite[Assumption 2.1]{ACCS}, initial pairs $(U_i,X_i(0))$ are independent across $i$, with $U_i$ uniform on $I_{N,i}$ and conditional state law $m_{0,U_i}$. Here $m_0(dx,du)=m_{0,u}(dx)\,du$ has integrated finite second moment. The $d$-dimensional Brownian motions $B_i$ are independent of one another and of the entire initial sigma-algebra of states and labels. Let $b(x,u,m)$ and $\sigma(x,u,m)$ be Borel, uniformly bounded and uniformly Lipschitz in $x,m$ (with $d_{\rm BL}$ on finite positive measures), uniformly in $u$. Unlike the source, no ellipticity of $\sigma\sigma^\top$ is required. Consider
+\begin{align*}
+ dX_i(t)&=b(X_i(t),U_i,M_i^N(t))dt+
+             \sigma(X_i(t),U_i,M_i^N(t))dB_i(t),\\
+ M_i^N(t)&=N^{-1}\sum_j\xi^N_{ij}(X_i(t),X_j(t))\delta_{X_j(t)},\\
+ dX(t)&=b(X(t),U,m_{\mu_t}(X(t),U))dt+
+             \sigma(X(t),U,m_{\mu_t}(X(t),U))dB(t),\\
+ \mu_t&={\cal L}(X(t),U).
+\end{align*}
+In the limit system $U$ is uniform, $X(0)$ has conditional law $m_{0,U}$, and $(U,X(0))$ is independent of $B$.
+
+\begin{theorem}\label{th:well}
+These equations admit unique strong solutions. With the independent reference processes $\widetilde X_i$ driven by the same Brownian motions, labels and initials as $X_i$, but with interaction measure $m_{\mu_t}(\widetilde X_i(t),U_i)$, one has
+\[
+ \frac1N\sum_i\E\sup_{t\le T}|X_i(t)-\widetilde X_i(t)|^2\longrightarrow0 .
+\]
+This holds also for $\sigma=0$. If the integrated initial state has finite moment of order $p\ge2$, the error has the quantitative upper bound given by a constant $C_T$ times the infimum over $R\ge1$, $0<\varepsilon\le1$ of \eqref{eq:rate}, with a uniform moment constant. 
+\end{theorem}
+
+\begin{proof}
+The standard existence and uniqueness of finite SDEs follows from the global Lipschitz bound, since local empirical interaction measures obey
+\[
+ \BL(M_i(\mathbf x),M_i(\mathbf x'))
+ \le C|x_i-x_i'|+\frac C N\sum_j|x_j-x_j'|.
+\]
+It is the same elementary test-function estimate used in the source. For the limiting McKean--Vlasov equation, the source fixed-point argument in Lemma 2.6 has no reliance on ellipticity. In detail, the space of conditional path law kernels of finite integrated squared supremum norm, with metric
+\[
+ \left(\int_I W_{2,T}(\nu_u,\nu_u')^2du\right)^{1/2},
+\]
+is complete (as in the source); $W_{2,t}$ denotes Wasserstein-2 distance on paths restricted to $[0,t]$. At any time $t$, testing against bounded-Lipschitz functions gives
+\[
+ \BL(m_{\nu_t}(x,u),m_{\nu_t'}(x',u))
+ \le L|x-x'|+C\int_I W_{2,t}(\nu_v,\nu'_v)\,dv.
+\]
+Measurable conditional transport and the synchronous Brownian BDG and Gronwall estimates imply that the law mapping $\Phi$, obtained by solving the SDE with frozen input law, satisfies
+\[
+ \int_I W_{2,t}(\Phi\nu_u,\Phi\nu'_u)^2du
+ \le C_T\int_0^t\int_I W_{2,s}(\nu_v,\nu'_v)^2\,dv\,ds .
+\]
+Picard iteration (or an equivalent exponentially weighted metric) gives a unique fixed point; the frozen SDEs are strong, globally Lipschitz, and have bounded second moments. No transition density is used.
+
+Set $\widetilde M_i^N(t)$ to the empirical local interaction using the independent reference states $\widetilde X_j(t)$. Their conditional law at label $u$ is $\mu_{t,u}$. Using the preceding deterministic inequality, synchronous Brownian drivers, Lipschitz coefficients, BDG and Jensen, the error $e_N(t)=N^{-1}\sum_i\E\sup_{s\le t}|X_i(s)-\widetilde X_i(s)|^2$ satisfies
+\[
+ e_N(t)\le C\int_0^t e_N(s)\,ds+
+ C\int_0^t\frac1N\sum_i\E\BL(\widetilde M_i^N(s),
+       m_{\mu_s}(\widetilde X_i(s),U_i))^2\,ds .
+\]
+At each $s$ the hypotheses of Theorem \ref{th:static} are satisfied, regardless of singularity of the conditional state law. The integrand tends to zero and is bounded by $4M^2$. Dominated convergence in time and Gronwall give the assertion, also at $s=0$. With $p$th initial moment finite, bounded coefficients and BDG give uniform integrated $p$th moment of the graphon states. Apply \eqref{eq:rate} uniformly in time and optimize. 
+\end{proof}
+
+\section{Arbitrary heterogeneous dynamics}
+We now remove ellipticity from \cite[Assumption 3.1 and Theorem 3.2]{ACCS}. For each $N$, suppose $b_i^N,\sigma_i^N$ are uniformly bounded and Lipschitz in $x,m$, with the same constants for all $N,i$. The edge functions $\xi_{ij}^N$ are nonnegative, uniformly bounded and uniformly Lipschitz, with $\xi_{ii}^N=0$. Independent initial states have $\sup_{N,i}\E|X_i(0)|^{2+\eta}\le M_0$, $\eta>0$, and independent Brownian motions independent of all initial data. Use equations with the heterogeneous coefficients $b_i^N,\sigma_i^N$, and initial laws $m_{0,i}^N$. Define $b_N,\sigma_N,m^N_{0,u}$ as label-step functions on the equal intervals, and similarly $W_N$ as the edge-state kernel. There is no uniform ellipticity hypothesis.
+
+\begin{theorem}\label{th:gen}
+There exist a subsequence and measure-preserving bijections $\phi_N$ (on that subsequence) of $I$, jointly relabeling all the data, and limiting coefficients $b,\sigma$, graphon $W$ and initial kernel $m_0$ in the same bounded Lipschitz classes without ellipticity, with conditional $(2+\eta)$ moment bounded by $M_0$. The limiting strong graphon SDE above is well posed. If $\mathcal L_{N,u}$ denotes the original path law of the particle indexed by the interval label $u$, and $\mathcal L_u$ denotes the conditional path law of the limit given $U=u$, then
+\[
+ \int_I d_{\rm BL}^{\rm path}(\mathcal L_{N,\phi_N(u)},\mathcal L_u)\,du
+   \longrightarrow0.
+\]
+The path distance is defined using the supremum metric on $C([0,T],\R^d)$. In particular, with the original source conditional marginal notation,
+\[
+ \sup_{t\le T}\int_I \BL(\mu_t^N(\cdot,\phi_N(u)),\mu_{t,u})\,du
+   \longrightarrow0.
+\]
+\end{theorem}
+
+\begin{proof}
+First invoke the proof of the source colored-graphon compactness lemma, \cite[Lemma 3.3 and Proposition B.2]{ACCS}. To justify applying it without ellipticity, its color variables are the bounded Lipschitz functions $(b_N,\sigma_N)(x,u,m)$ and $W_N(x,y,u,v)$, and the initial positive probability kernels. The compactness proof needs uniform bounds, equicontinuity in $(x,y,m)$, and moments of initial measures, not a positive lower spectral bound on $\sigma_N\sigma_N^\top$. The larger bounded Lipschitz coefficient class is still closed for the local uniform topology. In particular the source joint relabeling, countable dense-state color metric, and finite nets give exactly the three limits of Eqs.~(21)--(23), namely, after relabeling,
+\begin{align}
+ &\int_I\sup_{|x|\le R,\ m\in\mathcal K}
+     |(b_N-b,\sigma_N-\sigma)(x,u,m)|du\to0,                 \label{eq:coeff}\\
+ &\sup_{|x|,|y|\le R}
+       \|(W_N-W)(x,y,\cdot,\cdot)\|_\square\to0,             \label{eq:kernel}\\
+ &\int_I\BL(m^N_{0,u},m_{0,u})du\to0,                      \label{eq:init}
+\end{align}
+for every finite $R$ and compact $\mathcal K\subset\M(\R^d)$. Nonnegative uniformly Lipschitz kernels have a common Lipschitz version in the limit, as in the source convexity and closure argument: weak-star limits at the countable dense state pairs preserve all Lipschitz inequalities on a single label-full-measure set, then unique Lipschitz extension reconstructs the kernel. The conditional moment bound passes to the limit by applying \eqref{eq:init} to bounded Lipschitz truncations of $|x|^{2+\eta}$, on every measurable label subset, followed by monotone convergence. These are purely compactness arguments. The relabeled partition is $I_{N,i}=\phi_N^{-1}([(i-1)/N,i/N))$.
+
+Hereafter labels $U_i$ are chosen independently and uniformly on their relabeled cells. For each label $u\in I_{N,i}$ choose a measurable near-optimal Wasserstein-2 coupling of $m^N_{0,u}$ and $m_{0,u}$, giving actual and reference initials $X_i(0),\widetilde X_i(0)$ independently across $i$. This can be done by measurable transport selection for Polish probability kernels. The first marginal is constant on the cell; thus the actual initial is independent of its label, not merely having the correct unconditional law. The reference has conditional target law. Since uniform $(2+\eta)$ moments and $\BL$ convergence imply $W_2$ convergence with a uniform modulus on this class, \eqref{eq:init} gives
+\[
+ N^{-1}\sum_i\E|X_i(0)-\widetilde X_i(0)|^2\longrightarrow0.
+\]
+For example Prokhorov coupling gives the modulus $C(\delta+\delta^{\eta/(2(2+\eta))})$ for squared Wasserstein distance when $\delta=\BL(m,m')\le1$: couple with displacement at most $C\sqrt\delta$ except on a set of probability $C\sqrt\delta$, and apply Hölder on that set. Larger $\delta$ are controlled by the uniform moment bound. This clarifies the source initial coupling by preserving the common label.
+
+Introduce an intermediate system $\widehat X_i$ with the limit coefficients $b,\sigma$ at $U_i$, the finite interaction kernel $W_N$, reference initials, and the same Brownian motions. By Theorem \ref{th:well} and \eqref{eq:kernel}, it couples to independent reference trajectories $\widetilde X_i$ of the limiting graphon equation, with averaged squared path-supremum error tending to zero. Compare the actual and intermediate systems with the usual synchronous Lipschitz estimate. After Gronwall,
+\begin{multline*}
+ \frac1N\sum_i\E\sup_{t\le T}|X_i(t)-\widehat X_i(t)|^2
+ \le C\frac1N\sum_i\E|X_i(0)-\widetilde X_i(0)|^2\\
+ +\frac C N\sum_i\E\int_0^T
+ |(b_N-b,\sigma_N-\sigma)(\widehat X_i(t),U_i,\widehat M_i(t))|^2\,dt ,
+\end{multline*}
+where $\widehat M_i$ is the intermediate empirical measure. This is the source Lemma 3.8 estimate, with the supremum placed inside each expectation and sum using the same BDG argument.
+
+Bounded coefficients uniformly control state second moments. Bounded $\xi$ gives
+\[
+ \E\int(1+|x|^2)\widehat M_i(dx)\le C
+\]
+uniformly in $i,N,t$. For $K\ge1$ let
+\[
+ \mathcal K=\left\{m:\int(1+|x|^2)\,dm\le K\right\}.
+\]
+This set is compact for $\BL$ by tightness and lower semicontinuity. Outside $B_K\times\mathcal K$ the integral is $O(K^{-1})$ by Markov and bounded coefficients. Inside, its average is bounded by
+\[
+ C\int_I\sup_{x\in B_K,m\in\mathcal K}
+       |(b_N-b,\sigma_N-\sigma)(x,u,m)|\,du\longrightarrow0
+\]
+by \eqref{eq:coeff}, since stratified labels average to Lebesgue measure and the square is bounded by a constant times the magnitude. Let first $N\to\infty$ then $K\to\infty$. Combining comparisons yields
+\[
+ N^{-1}\sum_i\E\sup_{t\le T}|X_i(t)-\widetilde X_i(t)|^2\longrightarrow0 .
+\]
+Actual path law conditional on $U_i=u$ is its original unconditional path law: actual coefficients and original edge functions are constant on the appropriate label cells, the actual initials are independent of all labels, and the Brownian drivers are independent. The reference conditional path law is $\mathcal L_u$. Integrating the conditional coupling inequality in $u$, and using Jensen, proves the claimed path BL bound by the square root of this last average. Path evaluation at each time is 1-Lipschitz, so the uniform-time marginal conclusion follows.
+\end{proof}
+
+\section{Independent sparsification}
+In the source sparse model, let $A_{ij}^N$ be independent Bernoulli variables of probabilities $\beta_N\pi_{ij}^N/N$, with $0\le\pi_{ij}^N\le\overline\pi$, $\beta_N\to\infty$ and $\beta_N\overline\pi\le N$ eventually. Assume all edges are independent of initial states and Brownian motions. The sparse system $\check X_i$ uses kernel weights $A_{ij}^N\xi_{ij}^N/\beta_N$ and its deterministic mean-system companion $\overline X_i$ uses $\pi_{ij}^N\xi_{ij}^N/N$. Both systems share initial states and Brownian drivers. Retain the other assumptions of Theorem \ref{th:gen}.
+
+\begin{theorem}
+Without ellipticity, the original estimate of \cite[Theorem 4.1]{ACCS} remains valid:
+\[
+ \frac1N\sum_i\E\sup_{t\le T}|\check X_i(t)-\overline X_i(t)|^2
+ \le C\beta_N^{-\frac{2(2+\eta)}{(2+\eta)(d+2)+2d}}.
+\]
+Consequently the sparse system obeys the joint subsequential relabeled limit and integrated conditional path-law convergence of Theorem \ref{th:gen}, with graphon and other data extracted from the deterministic mean system.
+\end{theorem}
+\begin{proof}
+We use the original quantitative proof, not a new concentration theorem. Each step of \cite[Theorem 4.1, Eqs.~(34)--(37)]{ACCS} needs only bounded coefficients, conditional BDG, the bounded Lipschitz interaction estimate, the initial moment bound, independence of the Bernoulli graph, and concentration of its rescaled in- and out-degrees. Its conditional variance identity for the centered edge sampling measure and partition argument do not use ellipticity or any state density. Its good-degree/bad-degree Gronwall argument thus applies verbatim. The deterministic mean kernel $\pi_{ij}^N\xi_{ij}^N$ retains the bounded Lipschitz assumptions and zero diagonal; apply Theorem \ref{th:gen} and introduce independent labels in the same strata. The coupling inequality for path BL integrates the displayed squared error to zero by Jensen, and the triangle inequality with the deterministic mean limit concludes. This also gives the original Corollary 4.2, including the exact sparse exponent as a source result.
+\end{proof}
+
+\paragraph{Scope and antecedents.}
+The static result removes condition (11) of the source in the presence of its uniform state Lipschitz graphon version. The complete dynamical conclusions remove only ellipticity, keeping all the stated boundedness, Lipschitz, independence and moment hypotheses. This is not a first graphon limit for degenerate diffusions: state-independent interaction kernels and earlier nonlinear graphon systems have extensive theory, including \cite{BCW,LS,CDP}. The source itself uses finite-cell discretization for sparse concentration and its compactness lemma; the direct static estimate here applies these methods to the state-dependent graphon cut-norm interaction with possibly singular conditional state laws. The colored graphon compactness, coupling framework and original sparse rate are credited to \cite{ACCS}. No conclusion is claimed for arbitrary discontinuous state kernels, unbounded coefficients, common noise, convergence of the full sequence without convergence hypotheses, or a sharp rate.
+
+\paragraph{AI assistance.}
+This work was developed with OpenAI language-model assistance for mathematical exploration, literature screening, independent internal mathematical checks and manuscript preparation. The author is responsible for the manuscript and its claims. This work has not received independent external expert review or formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{ACCS} H. Amini, Z. Cao, P. Cardaliaguet, A. Sulem, \emph{Graphon Mean-Field Limits for Heterogeneous Particle Systems with State-Dependent Interactions}, arXiv:2612.42079v1 (2026), \url{https://arxiv.org/abs/2612.42079}.
+\bibitem{BCW} E. Bayraktar, S. Chakraborty, R. Wu, \emph{Graphon mean field systems}, arXiv:2003.13180, \url{https://arxiv.org/abs/2003.13180}.
+\bibitem{LS} D. Lacker, A. Soret, \emph{A label-state formulation of stochastic graphon games and approximate equilibria on large networks}, Mathematics of Operations Research 48 (2023), 1987--2018, Theorem 5, \url{https://arxiv.org/abs/2204.09642}.
+\bibitem{CDP} F. Coppini, A. De Crescenzo, H. Pham, \emph{Nonlinear graphon mean-field systems}, Stochastic Processes and their Applications 190 (2025), 104728, doi:10.1016/j.spa.2025.104728.
+\end{thebibliography}
+\end{document}
+
