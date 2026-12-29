@@ -1,0 +1,5 @@
+# Structural-regime companion verification
+
+29 December 2026. Two cold analytic audits independently verified exact component-factor Stirling estimates, robust small-degree-deletion regular spanning subgraph, high directed-girth profile support and Jensen threshold, including deterministic comparison, and the closure-specific binary KL sufficient condition. The general bound on this closure-specific divergence is not established. Actual 4-page PDF compiled twice and all pages inspected.
+
+Primary current source gate: Christoph et al. [arXiv:2507.19417v3](https://arxiv.org/html/2507.19417v3) Conjecture 4.1 and random-order entropy method, van der Waerden classical permanent lower bound, Gajjala exact-extremal counterexamples. These are derived structural regimes building on the main time-weighted profile theorem; no separate global conjecture resolution or independent priority assertion. Leading-one is an upper bound for these classes, not equality in every example. No external acceptance or formal certification claimed.

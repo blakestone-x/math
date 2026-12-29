@@ -10,3 +10,7 @@ For uniform random cycle-factors of directed d-regular graphs with n vertices (l
 The source is Christoph et al., [arXiv:2507.19417v3](https://arxiv.org/html/2507.19417v3), Conjecture 4.1 and Problem 4.2. The leading-one conjecture and O(n/d) fixed-point conjecture remain unresolved in general. Gajjala's counterexamples to exact clique extremality are credited. This is not a general large-deviation principle or an exact extremal classification.
 
 Run `python3 verify.py` (Python standard library). Compile `pdflatex manuscript.tex` twice with standard AMS packages.
+
+## Structural-regime companion
+
+[Compiled companion proof](structural-regimes.pdf) · [LaTeX](structural-regimes.tex) · [Verification](STRUCTURAL-REGIMES-VERIFICATION.md). The conjectured leading-one upper bound holds when the bipartite incidence components are predominantly of minimum size, stably under a specified nearly full regular spanning subgraph, and in the high-girth regime with logarithmic directed-girth exponent at least a₀≈0.698291. A closure-specific relative entropy condition is sufficient but not yet proved universally. These are consequences of the main profile bound and classical permanent bounds, not a solution of the global conjecture. The deterministic n/g estimate already covers g≥d/ln d; the profile constraint applies to a wider range.
