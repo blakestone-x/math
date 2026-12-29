@@ -248,6 +248,9 @@
 
 **[Gromov–Hausdorff centres: exact tagged max-product and finite transition ladders](Geometry/Zagidulin-GHBallCentres-ExactTaggedProducts-20261229/README.md)** · Arbitrary bounded factors with rigid well-separated tags, independent centres at all radii; equilateral weaker separation and arbitrary finite transition thresholds. Two cold audits, source single-block prior credited; no general or optimal separation claim. [Paper](Geometry/Zagidulin-GHBallCentres-ExactTaggedProducts-20261229/manuscript.pdf).
 
+
+**[Popov Lamperti: exact all-logarithm future-minimum envelopes for adapted bounded jumps](Probability/Popov-AdaptedBoundedJumpLamperti-AllLogarithmicEnvelopes-20261229/README.md)** · Sharp diffusion integral tests now transfer to arbitrary bounded jumps and adapted dependence, including weaker source Remark6.5 drift. Conditional scale embedding, no skip-free/Markov assumption. Two cold audits, source continuous theorem and classical embedding credited. [Paper](Probability/Popov-AdaptedBoundedJumpLamperti-AllLogarithmicEnvelopes-20261229/manuscript.pdf).
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
