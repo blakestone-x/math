@@ -1,0 +1,144 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,booktabs}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{example}{Example}
+\newtheorem{remark}{Remark}
+\newcommand{\Per}{\operatorname{Per}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\title{When does reversal preserve the cycle structure of a Boolean sequential dynamical system?}
+\author{Blake Stone}
+\date{December 29, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For Boolean sequential dynamical systems on a fixed finite simple undirected graph, we characterize the graphs for which reversal of a permutation update schedule always preserves cycle structure. These graphs are exactly the forests. The necessity holds even for coordinatewise monotone rules with exact underlying undirected dependency graph. Our construction gives an explicit formula for all periodic-point and fixed-power counts in terms of the backward edges of an induced cycle. On a cycle of length \(\ell\), a binary alphabet therefore realizes all \(\ell-1\) source-to-sink equivalence classes. We also give two three-vertex counterexamples to the unrestricted Boolean reflection assertion in Macauley and Mortveit (2009), and distinguish it from the valid reflection statement for locally bijective Boolean rules.
+\end{abstract}
+
+\section{Setting and the reflection statement}
+
+Let \(G=(V,E)\) be a finite simple undirected graph. Give each vertex a bit \(x_v\in\{0,1\}\). A \(G\)-local rule \(f_v\) may read the bits in the closed neighborhood \(N[v]\). Write \(U_v\) for the map on the whole cube that changes only coordinate \(v\), using \(f_v\). For a permutation \(\pi=(v_1,\ldots,v_n)\) of \(V\), the sweep map is
+\[
+ F_\pi=U_{v_n}\circ\cdots\circ U_{v_1}.
+\]
+Its reversal is the permutation \(\pi^{\mathrm{rev}}=(v_n,\ldots,v_1)\). The periodic set \(\Per(F)\) of a finite map \(F\) is the set of points lying on cycles. Two maps are cycle equivalent if their restrictions to their periodic sets are conjugate by a bijection, or equivalently, if they have the same number of cycles of every length.
+
+The \emph{exact undirected dependency graph} of a rule list has edge \(vw\), for distinct vertices \(v,w\), if at least one of \(f_v\) and \(f_w\) depends essentially on the other's bit. This does not require both directed dependencies. We say a local rule is monotone if its output is nondecreasing in every input bit.
+
+Macauley and Mortveit \cite[Definition~2.1]{MM09} permit general finite-state local rules. Their Propositions~3.4 and~3.5 (journal p.~427) assert reversal equivalence for a Boolean alphabet, without imposing local bijectivity. The argument for that assertion invokes bijectivity of the map in the vertex's own bit for each fixed assignment of neighboring bits. That property need not hold for general local rules. We give counterexamples and then identify precisely which graphs make the unrestricted permutation-reversal assertion true. We use the classical source-to-sink equivalence theory of \cite{MM09}, not a new proof of that theory.
+
+\begin{theorem}\label{thm:main}
+For every finite simple undirected graph \(G\), the following conditions are equivalent.
+\begin{enumerate}
+\item \(G\) is a forest.
+\item For every collection of monotone Boolean local rules with exact undirected dependency graph \(G\), and every permutation \(\pi\), the maps \(F_\pi\) and \(F_{\pi^{\mathrm{rev}}}\) are cycle equivalent.
+\item Under the same quantification as in (2), their periodic-point cardinalities are equal.
+\end{enumerate}
+If \(G\) contains an induced cycle of length \(\ell\ge3\), there is a collection of such rules attaining at least \(\ell-1\) different periodic-point cardinalities across permutation schedules. In particular, on \(C_\ell\) the classical upper bound \(\kappa(C_\ell)=\ell-1\) is sharp for a scalar Boolean alphabet.
+\end{theorem}
+
+\section{Two explicit counterexamples}
+
+\begin{example}[Directed copying on a triangle]
+Take \(G=C_3\) and local rules
+\[
+ f_1(x)=x_3,\qquad f_2(x)=x_1,\qquad f_3(x)=x_2.
+\]
+The exact undirected dependency graph is \(C_3\), and all three rules are monotone. The two reversed schedules give
+\[
+ F_{123}(x)=(x_3,x_3,x_3),\qquad
+ F_{321}(x)=(x_2,x_1,x_2).
+\]
+The first map has exactly the two fixed periodic points \(000,111\). The image of the second map consists of the four vectors \((u,v,u)\), on which the map interchanges \(u\) and \(v\). It has the same two fixed points and the additional two-cycle \(010\leftrightarrow101\). Hence the two maps are not cycle equivalent.
+\end{example}
+
+The example uses permitted local rules that ignore their own bit. For clarity, the conclusion does not depend on that feature.
+
+\begin{example}[Every input essential and symmetric local rules]
+Again let \(G=C_3\), and for \(i=1,2,3\) set
+\[
+ f_i(x)=\mathbf{1}_{\{x_1+x_2+x_3=i-1\}}.
+\]
+Each local rule is symmetric in its three inputs and genuinely depends on every input, including its own bit; the rules are different at different vertices, as the definition permits. The table below evaluates the two sweeps directly.
+\[
+\begin{array}{ccc}
+\toprule
+x & F_{123}(x) & F_{321}(x)\\ \midrule
+000 & 111 & 100\\
+001 & 011 & 100\\
+010 & 010 & 010\\
+011 & 000 & 001\\
+100 & 000 & 010\\
+101 & 011 & 001\\
+110 & 010 & 001\\
+111 & 000 & 000\\
+\bottomrule
+\end{array}
+\]
+The forward sweep has the fixed point \(010\) and the two-cycle \(000\leftrightarrow111\); the reverse has just the fixed periodic point \(010\). These symmetric local rules are not required to be monotone. This example also has essential dependency in both directions along every edge.
+\end{example}
+
+\section{Exact dependency construction on an arbitrary nonforest}
+
+Suppose \(G\) is not a forest. Choose an induced cycle \(C\) of length \(\ell\ge3\); a shortest cycle is induced. Orient its traversal once and let \(p(v)\) be the predecessor of \(v\in C\) in that traversal. Let \(G_0\) be the connected component containing \(C\), \(k\) the number of components of \(G_0-V(C)\), and \(c\) the number of other connected components of \(G\). Define the fixed rules
+\begin{align}
+ f_v(x)&=x_{p(v)}\ \lor\ \bigvee_{w\in N(v)\setminus V(C)}x_w,
+                &&v\in V(C),\label{eq:cycle}\\
+ f_v(x)&=x_v\ \land\ \bigwedge_{w\in N(v)}x_w,
+                &&v\notin V(C).\label{eq:outside}
+\end{align}
+An empty disjunction is zero and an empty conjunction is one.
+
+The rules are monotone. Every edge of the induced cycle is a predecessor input at one endpoint. Every edge between a cycle vertex and an exterior vertex supplies an OR input at the former and an AND input at the latter. Each exterior--exterior edge supplies an AND input at both endpoints. Essential dependence follows by setting the other OR inputs to zero, or the other AND inputs to one. No nonedge is used. Thus the exact undirected dependency graph is \(G\).
+
+For a given schedule \(\pi\) let \(b=b(\pi)\) be the number of edges of the directed traversal of \(C\) whose tail is updated later than its head. Then \(1\le b\le\ell-1\). We establish, for every integer \(t\ge1\),
+\begin{align}
+ |\Per(F_\pi)|&=2^c\bigl(2^b+2^k-1\bigr),\label{eq:per}\\
+ |\Fix(F_\pi^t)|&=2^c\bigl(2^{\gcd(t,b)}+2^k-1\bigr).\label{eq:fix}
+\end{align}
+
+\paragraph{Exterior bits.}
+Every exterior bit can only decrease at its update, since \eqref{eq:outside} includes its current value in the conjunction. On a periodic trajectory it must therefore remain constant even during intermediate updates. Every connected component of \(G-V(C)\) must be uniformly zero or uniformly one: otherwise there are adjacent exterior bits equal to one and zero, and the one becomes zero at its update. In each component outside \(G_0\), the two uniform configurations are fixed; they give an independent factor \(2^c\).
+
+\paragraph{The all-zero exterior mode in \(G_0\).}
+If all its exterior bits are zero, their updates preserve zero and \eqref{eq:cycle} reduces to predecessor copying. Deleting the \(b\) backward traversal edges partitions the cycle into \(b\) nonempty directed paths. The remaining traversal edges are forward in the schedule. In each path the head copies the previous-sweep value of the preceding path's tail, and every subsequent vertex copies its already updated predecessor. Thus a sweep sets each path to one common bit. The old values at the \(b\) preceding path tails are independent free input bits, so the image comprises all \(2^b\) path-constant states. On this image a sweep rotates the \(b\) bits cyclically. The periodic cardinality is \(2^b\) and the fixed-point count of its \(t\)-th power is \(2^{\gcd(t,b)}\), because a \(t\)-step cyclic rotation has \(\gcd(t,b)\) coordinate orbits.
+
+\paragraph{Other exterior modes in \(G_0\).}
+Each of the \(k\) exterior components touches the cycle. If at least one of these components is uniformly one on a periodic orbit, a neighboring cycle vertex has a permanent one among its OR inputs. This vertex becomes one at its first update and remains one. Its successor then becomes permanently one no later than the next sweep, and propagation around the cycle makes all cycle bits permanently one in finitely many sweeps. Periodicity forces them to have been one throughout. Conversely, for each nonzero uniform exterior pattern the state with all cycle bits one is fixed: each exterior vertex with value one has all its neighbors one, and exterior zeros preserve zero. Hence these \(2^k-1\) patterns contribute one fixed state each.
+
+The disjoint cases prove \eqref{eq:per}--\eqref{eq:fix}. They also exhaust all periodic states; no exterior pattern omitted from the cases can occur on a cycle.
+
+\paragraph{Schedules and conclusion.}
+List the cycle vertices in traversal order in \(\pi\) and list the other vertices afterward in any order. The forward traversal has \(b=1\) and the reversal has \(b=\ell-1\). By \eqref{eq:per} their periodic cardinalities differ. More generally, every \(b=1,\ldots,\ell-1\) occurs: orient exactly \(b\) chosen cycle edges against the traversal and all the others along it. This orientation of a chordless cycle is acyclic, so it has a topological ordering. Use that ordering on the cycle and append the other vertices. Distinct \(b\) give distinct counts in \eqref{eq:per}.
+
+For the converse of Theorem~\ref{thm:main}, if \(G\) is a forest its source-to-sink equivalence count is \(\kappa(G)=1\) \cite{MM09}. In the classical theory, two permutations in the same such equivalence class give cycle equivalent sweeps for every fixed local rule list, over any finite alphabet. This follows from invariance under cyclic shifts of the update word and commutation of updates at adjacent positions whose vertices are nonadjacent in the graph. Therefore (1) implies (2), and (2) implies (3). The construction for any nonforest proves the remaining implication. This completes the proof of Theorem~\ref{thm:main}.
+
+On \(C_\ell\) there are no exterior vertices, so \eqref{eq:per} gives \(2^b\) and attains all \(\ell-1\) classes. The classical bound is \(\kappa(C_\ell)=\ell-1\). Reversal of acyclic orientations sends \(b\) to \(\ell-b\); the dihedral class count is consequently \(\delta(C_\ell)=\lceil(\ell-1)/2\rceil\). This is smaller than the attained Boolean cycle-equivalence count for every \(\ell\ge3\).
+
+\section{The locally bijective case and scope}
+
+For a Boolean rule, if the map in its own bit is bijective for every fixed neighbor assignment, that map is either the identity or bit flip. The single-vertex update \(U_v\) is then an involution of the full cube. Consequently
+\[
+ F_\pi^{-1}=U_{v_1}\circ\cdots\circ U_{v_n}
+            =F_{\pi^{\mathrm{rev}}}.
+\]
+The inverse of a permutation has precisely the same cycle lengths and multiplicities. The reversal assertion is therefore valid under local bijectivity, as in classical invertible-SDS theory \cite{MR01,MM09}. Restriction of the full sweep to its periodic set being invertible does not imply local bijectivity of every constituent update.
+
+Our graph characterization concerns unrestricted permutation sweeps, not the separate problem of sharpening the dihedral bound for locally bijective Boolean systems. We do not assert that scalar Boolean rules attain \(\kappa(G)\) on every graph. The cycle result above and the forest/nonforest characterization are independent of any such general attainability conjecture. Nor do we assert an error in the earlier invertibility paper \cite{MR01}: the precise unconditional reflection statement addressed here is the one in \cite[Propositions~3.4--3.5]{MM09}.
+
+\begin{thebibliography}{9}
+
+\bibitem{MM09} M. Macauley and H. S. Mortveit.
+Cycle equivalence of graph dynamical systems.
+\emph{Nonlinearity} 22 (2009), 421--436.
+doi:10.1088/0951-7715/22/2/010.
+arXiv:0802.4412. See Definition 2.1 and Propositions 3.4--3.5, journal p.~427.
+
+\bibitem{MR01} H. S. Mortveit and C. M. Reidys.
+Discrete, sequential dynamical systems.
+\emph{Discrete Mathematics} 226 (2001), 281--295.
+doi:10.1016/S0012-365X(00)00115-1.
+
+\end{thebibliography}
+\end{document}
