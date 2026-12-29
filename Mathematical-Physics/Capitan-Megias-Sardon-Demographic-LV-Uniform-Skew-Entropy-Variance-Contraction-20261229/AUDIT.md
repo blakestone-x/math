@@ -1,0 +1,1 @@
+Frozen source proof independently cold-reviewed HARD PASS by proof and prior lanes. Specialized source prior gate clear, not a claim of new general functional inequalities. Manuscript compiled in two clean pdfTeX passes; no warning or overfull/underfull lines; four pages visually checked. External peer review and novelty priority remain unconfirmed.

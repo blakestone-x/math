@@ -1,0 +1,82 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Linear-time fixed-route sortation at outdegree one\\when the prescribed paths are acyclic}
+\author{Blake Stone}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the Minimum-Degree Sortation Problem, each commodity is required to follow shortcuts along its own prescribed path. Ganian, Hoang and Wietheger leave the complexity at target outdegree one open, while proving NP-hardness at outdegree two even on orientations of trees. We give a linear-time constructive algorithm for target one whenever the union of prescribed paths is acyclic, with no restriction on the number of commodities. The input digraph itself may contain cycles. A prefix-exchange argument proves the greedy rule: every unfinished commodity at a vertex can be sent directly to the earliest target in the common topological order, exactly when that target lies on all of their remaining prescribed paths. Together with the existing hardness theorem this establishes the precise complexity boundary for acyclic inputs. The unrestricted cyclic target-one problem is not resolved here.
+\end{abstract}
+
+\section{Problem and statement}
+Let \(D=(V,A)\) be a finite digraph. A commodity \(i\) consists of a source \(s_i\), a target \(t_i\), and a prescribed directed path \(P_i\) from \(s_i\) to \(t_i\). Write \(\mathcal{T}(D)\) and \(\mathcal{T}(P_i)\) for the respective transitive closures, with shortcuts between distinct reachable vertices. The fixed-route Minimum-Degree Sortation Problem (MD-SPP) asks whether a subgraph \(H\subseteq\mathcal{T}(D)\) of maximum outdegree at most \(T\) contains, for every commodity, a path from \(s_i\) to \(t_i\) using only arcs in \(\mathcal{T}(P_i)\).
+
+This is the prescribed-route model of Ganian, Hoang and Wietheger~\cite{GHW}; it is distinct from their flexible-route model MD-RSPP where the prescribed path constraint is absent. Their conference Theorem 2 (arXiv Theorem 3.4) treats MD-RSPP at \(T=1\) in polynomial time, not MD-SPP. Their conference Theorem 5 (arXiv Theorem 4.11) proves fixed-parameter tractability for MD-SPP at \(T=1\) by number of commodities; Section 6 leaves the classical complexity open. Their conference Theorem 3 (arXiv Theorem 3.7) proves that MD-SPP is NP-hard at \(T=2\) even with a single source and orientations of trees of maximum degree four.
+
+\begin{theorem}\label{thm}
+Let \(U\) be the digraph on \(V(D)\) consisting of the consecutive arcs of all prescribed paths. If \(U\) is acyclic, MD-SPP at \(T=1\) is solvable constructively in deterministic time
+\[
+O\left(|V(D)|+\sum_i |V(P_i)|\right)
+\]
+for valid explicitly listed input paths and indexed vertices. If the whole representation of \(D\) is read or the path validity must be checked, time \(O(|V(D)|+|A(D)|+\sum_i |V(P_i)|)\) suffices.
+\end{theorem}
+In particular the theorem applies to every acyclic \(D\), and even to some cyclic input digraphs whose specified paths have a common topological order. There is no bound on the number of commodities or the sizes of prescribed paths.
+\begin{corollary}
+For MD-SPP on DAGs the cases \(T=0,1\) are polynomial-time solvable, while \(T=2\) is NP-complete already on orientations of trees of maximum degree four.
+\end{corollary}
+At \(T=0\), every commodity must have the same source and target. Membership in NP is immediate: shortcut arcs and witness paths can be checked against the explicitly listed prescribed paths, and the outdegree bound against the proposed solution. Hardness is the cited theorem of \cite{GHW}.
+
+\section{Greedy algorithm}
+Compute a topological order of \(U\), including every vertex of \(D\), and let \(r(v)\) denote its distinct rank. All arcs in each \(\mathcal{T}(P_i)\) go strictly forward in this order. If \(U\) is cyclic, the input is outside the promised scope; the algorithm does not give a rejection certificate for MD-SPP.
+
+At every vertex maintain a list of \emph{active} commodities whose partially constructed route ends there. Commodity \(i\) initially sits at \(s_i\), with a pointer to the first position of its list \(P_i\). Commodities with \(s_i=t_i\) are already satisfied and need no arc.
+
+Process the vertices in increasing rank. At vertex \(v\), remove active commodities whose target is \(v\). If there are no remaining obligations, add no outgoing arc at \(v\). Otherwise choose \(w\) to be the earliest target among all remaining obligations at \(v\):
+\[
+r(w)=\min\{r(t_i):i\text{ active at }v,\ t_i\ne v\}.
+\]
+All these targets follow \(v\) in the topological order.
+
+For each remaining obligation \(i\), advance its pointer in \(P_i\) until the pointed vertex has rank at least \(r(w)\), or the path ends. If \(w\) is not found, reject. Otherwise add the single arc \(v\to w\) to \(H\) and move all the remaining obligations to \(w\), updating their pointers.
+
+There is at most one outgoing arc added at each vertex. On a successful step \(v\to w\) is in the closure of every active prescribed path, hence in \(\mathcal{T}(D)\). Every constructed route moves strictly forward in rank and stays within its prescribed path up to its target. If the algorithm never rejects, all obligations eventually reach their targets, and the constructed \(H\) is therefore a solution.
+
+\section{Completeness by prefix exchange}
+Suppose that a feasible solution \(H^*\) exists. Choose one valid witness route for each commodity and discard arcs not on these routes. All remaining arcs go strictly forward in the common topological order.
+
+We show inductively that the witness routes and solution can be modified so that the greedy prefix through every processed vertex agrees with them. More precisely, at every previously processed vertex all witnesses requiring movement from that vertex follow the chosen greedy successor; a completed route agrees up to its target, and the first unprocessed vertex of every unfinished witness is exactly its active-list location. Arcs at processed vertices that no witness uses may be deleted. Before processing any vertex the invariant holds.
+
+Consider the current vertex \(v\). The witnesses that still require an outgoing arc from \(v\) are exactly the active obligations at \(v\) after removing those ending there. Indeed, a witness starting later cannot visit \(v\), and one starting earlier agrees with the constructed prefix through its first unprocessed location. If that location is later than \(v\), the remaining strictly increasing route cannot visit \(v\); if the target is already reached, the witness has ended. A witness starting at \(v\) is already included in its active list.
+
+If none requires an outgoing arc, we may delete any unused outgoing arc at \(v\). Otherwise choose \(w\) as the earliest target of the active obligations, as in the algorithm. In the witness solution all those obligations must follow the same successor chain from \(v\) until the first reached target, because each vertex has at most one outgoing arc. The first active target reached on that chain must be \(w\). To see this, suppose a target \(t\ne w\) is reached first. The witness to \(w\) has to follow the same prefix up to that point. It cannot then reach \(w\), whose rank is smaller than \(r(t)\), by arcs strictly increasing in rank. This is a contradiction.
+
+Every active witness thus passes through \(w\) after \(v\) and no later than its own target. Consequently \(w\) belongs to its remaining prescribed path, and the algorithm's membership tests all succeed.
+
+Replace the outgoing arc from \(v\) by the direct shortcut \(v\to w\), replacing the common segment from \(v\) to \(w\) in each active witness. This arc lies in every corresponding \(\mathcal{T}(P_i)\): the original segment followed increasing positions of \(P_i\). No other witness uses the altered outgoing arc. Every active witness remains a valid path because deleting an intermediate segment cannot introduce a repeated vertex. All other outgoing arcs, including those at skipped intermediate vertices, may be left unchanged; they may still serve other witnesses. Previously processed outgoing arcs and partial routes are unaffected.
+
+The invariant now holds with the active obligations moved to \(w\) (or ready for completion at \(w\)). This finishes the induction. A feasible instance can never be rejected. Together with soundness it proves the decision and construction claims.
+
+\section{Running time and scope}
+The path lists suffice to topologically sort \(U\) in \(O(|V(D)|+\sum_i |V(P_i)|)\) time. Parallel occurrences of the same consecutive arc may be retained with matching indegree counts.
+
+Each commodity uses one active-list entry and a monotone pointer into its explicitly listed path. At a vertex, one scan picks the earliest target, and a second scan advances all the pointers or rejects. Every nonterminal forwarding advances a pointer by at least one input position. Since ranks are strictly increasing along each input path, a pointer can stop as soon as it reaches or surpasses the desired rank. Thus all successful steps, list-entry overhead and the scans in any final rejection step together cost \(O(\sum_i |V(P_i)|)\). The per-vertex queues and processing order take \(O(|V(D)|)\). At most \(|V(D)|\) arcs are output. No transitive closure or pairwise path membership table is constructed.
+
+If necessary, validate the specified paths by grouping their consecutive arcs by tail, marking all the input \(D\)-neighbors of each tail, and testing the requested heads. This costs \(O(|A(D)|+\sum_i |V(P_i)|+|V(D)|)\) with indexed adjacency lists. All storage is linear in the relevant input size.
+
+The common topological order is essential to the given argument. In cyclic path unions, multiple active targets can be valid first targets; for example, at a shared source \(c\) with paths \(c\to b\to a\) and \(c\to a\to b\), either order can work. We therefore make no claim that the greedy rule solves arbitrary cyclic instances or that the unrestricted \(T=1\) question is settled.
+
+\paragraph{Reproduction.}
+The supplementary \texttt{verify.py} uses deterministic randomness to check 3,000 small acyclic-union instances (up to seven vertices) against exhaustive enumeration of all possible successor assignments. It is an independently implemented corroboration of the proof, not an exhaustive proof for unrestricted input sizes. Run \texttt{python verify.py}; only the Python standard library is needed. The output is recorded in \texttt{verification.txt}.
+
+\paragraph{AI assistance.}
+This research was developed with substantial AI assistance and has undergone internal independent mathematical audits; it has not been externally peer-reviewed. Priority remains provisional. The source's flexible-route algorithm, commodity-parameterized tractability and target-two hardness are expressly prior.
+
+\begin{thebibliography}{1}
+\bibitem{GHW} R. Ganian, H. P. Hoang and S. Wietheger, Parameterized Complexity of Efficient Sortation, MFCS 2026. \href{https://doi.org/10.4230/LIPIcs.MFCS.2026.72}{doi:10.4230/LIPIcs.MFCS.2026.72}. \href{https://arxiv.org/abs/2404.16741v2}{arXiv:2404.16741v2}.
+\end{thebibliography}
+\end{document}

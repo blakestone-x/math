@@ -1,0 +1,7 @@
+# Linear-time fixed-route sortation with a common topological order
+
+For target outdegree one in the fixed-route MD-SPP model, feasibility and a witness can be computed deterministically in O(|V|+Σ|P_i|) whenever the union of prescribed paths has a common topological order. The ambient directed graph need not itself be acyclic if the prescribed paths are. The algorithm repeatedly joins active witnesses directly to their earliest target; the prefix-exchange argument proves completeness without materializing transitive closures.
+
+Source: [Ganian–Hoang–Wietheger arXiv:2404.16741v2](https://arxiv.org/abs/2404.16741v2), MFCS 2026. The source's ordinary flexible-route MD-RSPP at target one and fixed-route hardness at target two even on DAG tree orientations are prior and explicitly distinguished. Thus this is a sharp scoped algorithmic boundary, **not** a solution of the general cyclic fixed-route target-one question.
+
+[Complete proof](manuscript.pdf) · [TeX](manuscript.tex) · [Independent finite checker](verify.py) · [Receipt](verification.txt). Dual independent cold mathematical audits passed; separate exact brute successor enumeration matches the greedy algorithm on 3,000 random acyclic union instances through seven vertices (diagnostic, not proof). Direct current source and exact prior screening found no matching result for this scoped algorithm; priority provisional. AI-assisted; no external peer review or formal-kernel claim.

@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.79in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\nuu}{\nu_3}
+\title{The unshifted degree-four gap law for Hankel determinants: Han's Conjecture 2.13}
+\author{Blake Stone\\\small Independent research, with substantial OpenAI AI assistance}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Han's Conjecture 2.13 for the base-three Mahler product with $\rho\equiv 1-2x^2+2x^3+2x^5\pmod9$. The $3$-adic valuation of the unshifted Hankel determinant is $1$ at indices $4,6$ modulo $9$, is $2$ at indices $5$ modulo $9$, and is zero elsewhere. The continued fraction modulo three gives rank deficits $1,2,1$ in each degree-four gap. A simple first-lift determinant argument reduces the problem to two scalar moments modulo nine. Their explicit least-significant-digit automaton is certified by a finite exact module closure with thirty generators and ninety digit transitions. This proves the formula for all indices and all polynomial lifts, not only for the representative or a finite numerical range.
+\end{abstract}
+
+\section{Statement and prior context}
+For $\rho\in\Z[x]$ of constant term $1$ define
+\[
+ G(x)=\prod_{j\ge0}\rho(x^{3^j})=\sum_{i\ge0}g_i x^i,\qquad
+ H_n(G)=\det(g_{i+j})_{0\le i,j<n},\quad H_0(G)=1.
+\]
+The following is exactly Conjecture 2.13 in Han~\cite{han}, Part G and the collected conjectures, for $f=G$. In the original arXiv version it is also explicitly identified as an unproved degree-four-gap law in Part G, Section 10. The expanded author-linked revision of 29 December 2026 (immutable commit \texttt{6029029c0009}, p.~274) retains this conjecture. Han identifies 528 polynomials in his search belonging to the law.
+\begin{theorem}\label{main}
+If $\rho\equiv1-2x^2+2x^3+2x^5\pmod9$ coefficientwise, then for every $n\ge1$,
+\[
+ \nuu(H_n(G))=[n\equiv4,6\pmod9]+2[n\equiv5\pmod9].
+\]
+In particular every $H_n(G)$ is nonzero.
+\end{theorem}
+Continued-fraction methods for Hankel nonvanishing and finite automata for gap-end first lifts modulo nine are already central to Han~\cite{han,m4}; finite-state recursions for binary digital Hankel determinants are another related antecedent~\cite{he}. Han's modulo-nine companion Theorem~1.1(iii) supplies the valuation-one gap-end method, not the degree-four excess-two interior law. We use these established ideas, together with the first-order kernel reduction and an explicit two-moment certificate for this degree-four interior gap. The unshifted theorem is distinct from the shifted excess-two law in a separate companion proof~\cite{shifted}. No general claim that every higher gap admits this simplification is made.
+
+\section{The reduced continued fraction and its Gram kernels}
+Over $\F_3$, $G=\rho G^3$, so $G^2=1/\rho$. Let $u=z^{-1}G(1/z)$; then
+\[
+ u=\frac{\sqrt D}{P},\qquad P=z^5+z^3-z^2-1,\qquad D=z^3P ,
+\]
+where the square root has leading term $z^4$. Its polynomial part is $s_0=z^4+2z^2+z+1$: direct expansion in $\F_3[z]$ gives $D-s_0^2=z^3+z^2+z+2$ of degree three, so $\sqrt D-s_0=(D-s_0^2)/(\sqrt D+s_0)$ has negative Laurent degree. Starting at $(A,B)=(0,P)$, the successive complete quotients have form $(\sqrt D+A)/B$. Write
+\[
+ a=\left\lfloor\frac{\sqrt D+A}{B}\right\rfloor,\qquad
+ A'=aB-A,\qquad B'=(D-A'^2)/B .
+\]
+The polynomial part is computed by ordinary division of the polynomial part of the numerator by $B$; the square-root remainder has negative degree. Exact polynomial division and state repetition (checked by \texttt{verify.js}) give
+\[
+ u=[0;z,\overline{2+2z,\ 2+z,\ 1+z+2z^2+z^4,\ 2+z,\ 2+2z,\ 2z}].
+\]
+Here the bar denotes the six-term period, following the initial entries $a_0=0,a_1=z$. The convergent denominators start $q_{-1}=0,q_0=1$, with $q_j=a_jq_{j-1}+q_{j-2}$. Their degrees start
+\[
+ 0,1,2,3,7,8,9,10,11,12,16,\ldots .
+\]
+The only gaps are $s+1,s+2,s+3$ for $s=3+9k$, $k\ge0$.
+
+Let $\overline L$ be the moment functional $\overline L(z^i)=g_i\bmod3$. When the degrees of consecutive convergent denominators are $s<t$, write $q$ for the degree-$s$ denominator. The standard continued-fraction identity, from the determinant $\pm1$ of consecutive convergents and the next complete quotient, shows that $qu-p$ has leading Laurent degree $-t$. Equivalently,
+\begin{equation}\label{orth}
+ \overline L(qz^j)=0\quad(0\le j\le t-2),\qquad
+ \overline L(qz^{t-1})\ne0.
+\end{equation}
+For clarity, this identity also proves the exact rank profile needed here. In the polynomial space of degrees less than $n$, take the degree-triangular basis consisting of $z^i q$ for each complete block of consecutive denominator degrees $s<t$, $0\le i<t-s$, and a prefix of the last block when $n$ lies in a gap. Each earlier block is Gram-orthogonal modulo three to every later block by (\ref{orth}) for the later denominator: the test degree from the earlier polynomial and the later shift is at most $t-2$. Within a full block of size $d_0=t-s$, entries with $i+j<d_0-1$ vanish. The anti-diagonal entries $i+j=d_0-1$ are the same nonzero leading-coefficient multiple of $\overline L(qz^{t-1})$. Every full block is thus nonsingular, including the initial size-one block.
+
+At a degree-four gap $n=s+r$, $r=1,2,3$, the truncated last block has all entries $i+j\le2$ zero and a nonzero entry $b$ at $i+j=3$ when present. At $r=1$ the kernel is spanned by $q$; at $r=2$ it is spanned by $q,zq$; at $r=3$ the lower two-by-two block $\left(\begin{smallmatrix}0&b\\b&c\end{smallmatrix}\right)$ is invertible, and the kernel is again spanned by $q$. Earlier blocks are nonsingular. Therefore the full mod-three rank deficits are exactly $1,2,1$. All normal indices have valuation zero.
+
+\section{First lift on a radical}
+\begin{lemma}\label{lift}
+Let $M$ be an integer symmetric matrix with rank $n-r$ modulo three. Let $C$ be an integer matrix whose determinant is prime to three and whose last $r$ columns lift a basis of the kernel of $M$ modulo three. Write
+\[
+ C^{\mathsf T}MC=\begin{pmatrix} A&B\\B^{\mathsf T}&D_0\end{pmatrix}
+\]
+with $D_0$ of order $r$. Then $B,D_0$ are divisible entrywise by three, $A$ is nonsingular modulo three, and
+\[
+ \frac{\det(C^{\mathsf T}MC)}{3^r}
+ \equiv\det(A)\det(D_0/3)\pmod3.
+\]
+In particular $\nuu(\det M)=r$ if $\det(D_0/3)$ is a unit modulo three.
+\end{lemma}
+\begin{proof}
+The bilinear form modulo three induces a nondegenerate form on the quotient by its radical, which proves the assertions on the blocks. Factor three from each of the bottom $r$ rows in the integer determinant and reduce modulo three; the upper right block then vanishes. The determinant of $C$ is a unit, so its square cannot affect valuation.
+\end{proof}
+This leading test requires only the matrix modulo nine even when $r=2$. For the Hankel matrix use integer polynomial lifts of the kernel vectors from Section 2 and any complementary basis modulo three. With $L(z^i)=g_i$ over the integers, it suffices at $s+1,s+3$ to have $L(q^2)\bmod9\in\{3,6\}$. At $s+2$ the criterion is
+\[
+ \det\left(\frac13
+ \begin{pmatrix}L(q^2)&L(zq^2)\\L(zq^2)&L(z^2q^2)\end{pmatrix}\right)
+ \not\equiv0\pmod3 .
+\]
+Here and below $q$ in an integer moment denotes the chosen lift, not an assumed integer continued fraction.
+
+\section{Two scalar moments suffice}
+The six-period transfer matrix for denominator pairs, starting at $(q_3,q_2)$ and moving to $(q_9,q_8)$, is the product of the six matrices $\left(\begin{smallmatrix} a_j&1\\1&0\end{smallmatrix}\right)$ for $j=4,\ldots,9$, later terms multiplying on the left. Its determinant is one, and its trace is $-1-z^3+z^6-z^9$ modulo three. The script checks these polynomial identities, along with the denominators of degrees $3,12$. Cayley--Hamilton now shows that the degree-$3+9k$ denominators reduce from the integer polynomials $Q_k(z^3)$ defined by
+\[
+ Q_0(w)=-1-w,\quad Q_1(w)=w+w^4,\quad
+ Q_{k+2}=TQ_{k+1}-Q_k,\quad T=-1-w+w^2-w^3 .
+\]
+These are valid kernel lifts; their leading coefficients modulo three are units.
+
+All coefficient computations modulo nine can use the representative
+$R(x)=1-2x^2+2x^3+2x^5$, since congruent polynomial factors give congruent Mahler products coefficientwise. From $G(x)=R(x)G(x^3)\pmod9$ we obtain, with $g_{-1}=0$,
+\begin{align*}
+ g_{3i}&=g_i+2g_{i-1},&
+ g_{3i+1}&=0,&
+ g_{3i+2}&=-2g_i+2g_{i-1}\pmod9.
+\end{align*}
+Let $C_k(w)=Q_k(w)^2$. Therefore $L(zQ_k(z^3)^2)=0\pmod9$, while the two remaining moments modulo nine are
+\begin{align}
+ A_0(k)&=L(Q_k(z^3)^2)
+ =[w^0]C_k(w)G(w^{-1})(1+2w^{-1}),\label{a0}\\
+ A_2(k)&=L(z^2 Q_k(z^3)^2)
+ =[w^0]C_k(w)G(w^{-1})(-2+2w^{-1}).\label{a2}
+\end{align}
+It is enough to establish $A_0(k),A_2(k)\in\{3,6\}$ for every $k$. Indeed the two-by-two residual block divided by three then has two nonzero diagonal entries modulo three and zero off-diagonal entry.
+
+\section{A finite all-index certificate}
+\subsection{Rational generating function and Cartier sections}
+All computations in this section are in $\Z/9\Z$. Put
+\[
+ C(u,w)=\sum_{k\ge0} Q_k(w)^2 u^k,\qquad
+ F(u,w)=(1-u)\big(1-(T^2-2)u+u^2\big).
+\]
+The symmetric square of the two-by-two recurrence for $Q_k$ gives the recurrence with characteristic polynomial $(X-1)(X^2-(T^2-2)X+1)$. This follows by expanding the three-by-three matrix on the square and mixed terms, or first checking the eigenvalues $1,\lambda^2,\lambda^{-2}$ for a formal generic $T$ and then using the resulting polynomial identity over $\Z$. It holds without any division hypotheses modulo nine. Consequently $C=N/F$, with
+\[
+ N=(1+w)^2-2(w+w^2+w^4+w^5)u+(1+w)^2u^2\pmod9 .
+\]
+For example the numerator follows by computing $S_i=Q_i^2$ for $i=0,1,2$, and taking
+$N=S_0+(S_1-aS_0)u+(S_2-aS_1+aS_0)u^2$ with $a=T^2-1$.
+
+The sequence in (\ref{a0}) or (\ref{a2}) consists of the coefficients $[u^k w^0]$ of
+\[
+ \frac{B(u,w)}{F(u,w)^3}\,G(w^{-1}),\qquad
+ B=NF^2(\lambda+2w^{-1}),\quad \lambda=1\text{ or }-2.
+\]
+These are formal series in nonnegative $u$ powers, with each coefficient a Laurent series in $w^{-1}$ of finite upper degree; coefficient products and sections below are well-defined. For a digit $d\in\{0,1,2\}$ let $\Lambda_{d,0}$ discard monomials except those with exponents $(i,j)$ congruent to $(d,0)$ modulo three, and replace $(i,j)$ by $((i-d)/3,j/3)$.
+
+Since $F^3\equiv F(u^3,w^3)\pmod3$, cubing gives the exact mod-nine identity $F^9=F(u^3,w^3)^3$. Combine it with $G(w^{-1})=R(w^{-1})G(w^{-3})$. The Cartier section of the displayed generating function replaces its Laurent numerator by
+\begin{equation}\label{cartier}
+ B\longmapsto \Lambda_{d,0}\big(BF^6R(w^{-1})\big),
+\end{equation}
+leaving the denominator $F^3$ and the Mahler factor unchanged. Processing the digits of $k$ in base three from least to most significant, then extracting $[u^0w^0]$, computes the exact scalar. At termination $F(0,w)=1$, so the output is the linear functional $\sum_{j\ge0}[u^0w^j]B\,g_j$.
+
+The numerator rectangle
+\[
+ 0\le i\le9,\qquad -3\le j\le18
+\]
+is invariant: $F^6$ has maximum $u$-degree 18 and maximum $w$-degree 36, $R(w^{-1})$ has minimum $w$-exponent $-5$, and section divides retained exponents by three after subtracting the digit. Both initial numerators are in this rectangle (maximum $u$-degree 8, maximum $w$-degree 17, minimum $w$-exponent $-1$). Thus (\ref{cartier}) is a specified linear map on 220 coordinates for each digit.
+
+\subsection{Exact automaton validation}
+The following deterministic automaton, reading least significant ternary digits first, yields both scalar sequences. Use state 0 for $A_0$ and state 1 for $A_2$ at initialization. States 2 and 3 are constant-output states.
+\[
+\begin{array}{c|c|ccc}
+\text{state}&\text{output}&d=0&d=1&d=2\\\hline
+0&3&2&1&3\\
+1&6&3&1&2\\
+2&3&2&2&2\\
+3&6&3&3&3
+\end{array}
+\]
+We now certify it for every digit word, not by sampling scalars. Append to each numerator vector a constant coordinate initialized at one and unchanged by the digit maps. Associate a separate module over $\Z/9\Z$ to each deterministic state. Seed the two modules with the corresponding initial vectors. The discrepancy functional on each module is the linear coefficient output just proved minus its deterministic output times the final coordinate.
+
+For reproducibility, \texttt{verify.js} implements (\ref{cartier}) by exact sparse modular monomial arithmetic, and runs the following closure. When inserting a candidate vector in a state, eliminate using the stored row for its earliest nonzero coordinate whenever that row's pivot is a unit or both entries are divisible by three. Normalize a surviving new pivot by a unit, to one or three; install the row, check that its discrepancy is zero, and enqueue it. If a unit replaces a divisible pivot, reinsert the old row. For a pivot of three also insert its triple. Retain every historically installed row in the queue. For every queued row apply all three digit maps, and insert each image at the appropriate next deterministic state, until the queue is exhausted.
+
+All reductions subtract multiples of existing generators or multiply by units. Hence every reduced insertion belongs to the span of installed historical generators, and every original candidate belongs to that span after insertion. Exhaustion proves that the spans contain both seeds and are mapped into the declared next-state spans. The functional vanishes on every generator, so induction on word length proves zero discrepancy for all words, including the empty word. The computation terminates with the following exact receipts:
+\[
+\begin{array}{c|rrrr|r}
+\text{state}&0&1&2&3&\text{total}\\\hline
+\text{installed rows}&1&3&13&13&30
+\end{array}
+\]
+There are no pivot replacements, 26 annihilator-row insertions, and 90 digit transitions. Every discrepancy is zero. The verifier also computes all initial-vector and transition support bounds and the continued-fraction identities. Run
+\begin{verbatim}
+node verify.js
+\end{verbatim}
+with a standard Node installation; no external dependencies or numerical tolerances are required. As a separate finite sanity check (not part of the all-index justification), it computes representative Hankel determinants modulo 27 for $1\le n\le120$ by exact unit-pivot elimination and the final divisible subblock determinant.
+
+\section{Conclusion}
+The verified automaton shows $A_0(k),A_2(k)\in\{3,6\}$ for all $k\ge0$. At gaps $n=3+9k+1$ and $3+9k+3$, Lemma~\ref{lift} proves valuation one. At $n=3+9k+2$, the residual kernel block divided by three is diagonal modulo three, with two unit entries, giving valuation two. Every other index is normal and has valuation zero. The argument uses the congruence class of $\rho$ modulo nine throughout; no stronger lift congruence is required. This proves Theorem~\ref{main}.
+
+\begin{thebibliography}{9}
+\bibitem{han} G.-N. Han. \emph{Nonvanishing of the Hankel determinants of Mahler products}. arXiv:\href{https://arxiv.org/abs/2612.42464v1}{2612.42464v1}, 2026. See Part G, Section 10 and Conjecture 2.13; expanded author-linked revision at commit \texttt{6029029c000933f10a6c16752549b6304736d0b7}.
+\bibitem{m4} G.-N. Han. \emph{A finite automaton for the Hankel determinants modulo 9 of $3$-Mahler products}. Preprint and code, 2026, \href{https://github.com/GuoniuHan/m4mod9}{author project M4mod9}, 25 December 2026, immutable revision \texttt{de1a49bb52baa30e29070592944f9c16a487b78a}, Theorem~1.1(iii).
+\bibitem{he} Z. He. \emph{Finite-state and division-free recursions for digital Hankel determinants}. WRS-P007326-v1, 12 December 2026, \href{https://worldresearchstate.com/research/papers/WRS-P007326/v/1/}{WRS record}. 
+\bibitem{shifted} B. Stone. \emph{The modulo-27 Hankel valuation law in Han's Conjecture 2.19}. Independent research manuscript, 29 December 2026.
+\end{thebibliography}
+\end{document}
+

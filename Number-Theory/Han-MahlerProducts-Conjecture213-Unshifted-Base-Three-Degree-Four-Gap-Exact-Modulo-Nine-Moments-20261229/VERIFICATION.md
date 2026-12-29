@@ -1,0 +1,13 @@
+# Verification and scope
+
+Primary frozen note 12981 bytes, 29 December 2026. The full theorem uses the actual unshifted G(x) and n≥1, not the shifted companion. Primary source arXiv:2612.42464v1 collected Conj2.13 and Part G §10; expanded current author-linked immutable revision 6029029c000933f10a6c16752549b6304736d0b7 (Dec29 17:04:41 UTC), p274, Part G §11. Latest author companion M4mod9 citable revision de1a49bb52baa30e29070592944f9c16a487b78a, Thm1.1(iii) gap-end valuation-one method only. Both repos issues/PRs empty at gate. Prior lane direct WRS source0, Hankel42 no exact match, own exact Conj2.13 search no earlier theorem. Binary WRS-P007326-v1 adjacent precedent credited. No first general automaton method claim. Priority remains provisional pending external review.
+
+## Mathematical and executable verification
+
+- Geometry: independent cold hard pass. Reconstructed CF period, degree-four Gram kernels, first-lift rank identity, exact sparse JS polynomial contraction and same module counts [1,3,13,13], total30, 90 digit images, every acceptance zero.
+- Discovery: independent cold hard pass, reconstructed exact primary source, CF by SymPy Euclidean division and separate tuple-exponent Cartier implementation. Retained both unit and torsion rows without replacement or annihilator scheduling: [1,5,143,143], 292 generators and 876 transitions, all discrepancies zero. Independent scalar contractions k=0..99 passed. Original JS also replayed. Supplement verify_independent.py SHA256 eb9b4a1bc2e2e1766d8782cc105c06d02d0e0a735001b1e6e532bc17a3f08fcd.
+- Root replay of original verifier SHA256 b3c6220813cafcf6943c70ad986b23159441479510302e278ffe8dc41c7ac25a passed CF identities, all-row closure counts [1,3,13,13], total30, swaps0, annihilator insertions26, transitions90 and separate determinant sanity n=1..120.
+- Neither direct finite scalar nor determinant tests are used as proof for all n. The finite forward-invariant module certificate, with linear output identities for every generator, proves all finite ternary words and thus every index.
+- Lean algebraic core: generic residual row extraction and determinant unit/basis-change valuation, plus two-dimensional diagonal residual lemma; 11 declarations and 22 standard-only axiom reports, root replay passed. Full.lean SHA256 cdd4d381f4fe7499a7e66698f4fb353a2ed0e72669d08c65078f61cb8fd751e1. See lean/README.md. This is not a full Lean formalization of the continued fraction, all-word automaton, or final Hankel theorem.
+- Manuscript explicitly records D−floor(sqrt D)^2=z³+z²+z+2 over F3, ensuring a strictly negative Laurent remainder; exact independent checker verifies this stronger degree bound.
+
