@@ -5,3 +5,5 @@ Resolves the literal fixed-D convergence and infimum questions in Tan–Zhang–
 [PDF](manuscript.pdf) · [LaTeX](manuscript.tex) · [Verification](VERIFICATION.md)
 
 **Status:** dual independent hard mathematical audits, novelty provisional, not external peer review.
+
+**Nonproduct companion:** [Exact cube-torsion threshold](Symmetric-Nonproduct-Cube-Torsion/README.md) in the stated symmetric overlap class; joint weights improve the leading slope without eliminating linear growth within that class.
