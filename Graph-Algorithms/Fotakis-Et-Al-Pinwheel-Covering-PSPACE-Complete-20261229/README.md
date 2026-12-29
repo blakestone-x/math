@@ -18,3 +18,6 @@ No unary or compact-multiplicity claim, no finite-k-visits classification, and n
 
 
 [Actual finite reverse-slack Lean theorems and fresh kernel replay](Lean-Actual-Finite-Reverse-Slack/README.md) (not full complexity theorem formalization).
+
+
+**Further Lean formalization:** [Actual dyadic completeness, min-gap word, clock quotas and exact density](Lean-Actual-Dyadic-Completeness/README.md). 60 names/120 axiom reports in clean independent replay; PSPACE inference and final reverse assembly remain prose.
