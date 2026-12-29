@@ -204,6 +204,9 @@
 
 **[Gaussian excursion geometry: exact intrinsic volumes for all nondegenerate face maxima](Probability/Spodarev-Zaporozhets-GaussianExcursions-AllNondegenerateFaceMaxima-20261229/README.md)** · Proves Spodarev–Zaporozhets Eq63 interior all orders and resolves the mixed tangent/normal face regime on boxes, giving exact scale transition and constants. Two independent audits, source corner and earlier Euler priors credited. [Paper](Probability/Spodarev-Zaporozhets-GaussianExcursions-AllNondegenerateFaceMaxima-20261229/manuscript.pdf).
 
+
+**[Crossing-free partitions: disconnected graphs without isolated vertices](Crossing-Free-Partitions/GomezGalicia-DisconnectedNoImmovable-ApexLift-20261229/README.md)** · Answers Gómez-Galicia et al. §6 for every k≥4 in suitable dimension, and smallest possible k=4 using the cited Dec22 core. Free apex lift, minimum degree k−1 variant; no general-position claim. Two independent cold audits. [Paper](Crossing-Free-Partitions/GomezGalicia-DisconnectedNoImmovable-ApexLift-20261229/manuscript.pdf).
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.
