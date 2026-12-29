@@ -1,0 +1,85 @@
+Lean (version 4.30.0-rc1, x86_64-unknown-linux-gnu, commit 714601baf118066cbf3f282361339c6d06665b2a, Release)
+'OptionalFlow.flip_self' depends on axioms: [propext]
+'OptionalFlow.flip_twice' depends on axioms: [propext, Quot.sound]
+'OptionalFlow.work_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.work_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.wrong_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.wrong_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.best_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.offline_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.firstWrong_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.waste_ge_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.first_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.waste_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.work_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.prefixWork' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.prefix_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.remaining_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.actual_backlog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.triangular_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.finite_slot_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.choose_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.weighted_oblivious' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.oblivious_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.chosen_at_most_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.general_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.actual_randomized_discrete_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT0 Full
+OptionalFlow.actual_randomized_discrete_lower.{u_1} {k : ℕ} {Seed : Type u_1} [Fintype Seed] (hk : 0 < k)
+  (weight : Seed → OptionalFlow.Q) (m : Seed → OptionalFlow.Modes k) (f : Seed → OptionalFlow.First k)
+  (credit : Seed → OptionalFlow.Orientation k → Fin k → Fin 3 → Fin k → Bool → OptionalFlow.Q)
+  (done : Seed → OptionalFlow.Orientation k → Fin k → Fin 3 → Fin k → Bool → Bool)
+  (flow : Seed → OptionalFlow.Orientation k → OptionalFlow.Q) (opt : OptionalFlow.Orientation k → OptionalFlow.Q)
+  (hw : ∀ (s : Seed), 0 ≤ weight s) (hweight : ∑ s, weight s = 1)
+  (hcausal : ∀ (s : Seed), OptionalFlow.Causal (m s) (f s))
+  (hs :
+    ∀ (s : Seed) (o : OptionalFlow.Orientation k) (i : Fin k) (t : Fin 3) (j : Fin k) (b : Bool),
+      0 ≤ credit s o i t j b)
+  (hc :
+    ∀ (s : Seed) (o : OptionalFlow.Orientation k) (i : Fin k) (t : Fin 3) (j : Fin k) (b : Bool),
+      done s o i t j b = true → credit s o i t j b = OptionalFlow.work (o j) b (m s o j b))
+  (hservice :
+    ∀ (s : Seed) (o : OptionalFlow.Orientation k) (i : Fin k) (t : Fin 3),
+      ∑ j ∈ Finset.Iic i, ∑ b, credit s o i t j b ≤ 3 * ↑↑i + ↑↑t)
+  (hflow :
+    ∀ (s : Seed) (o : OptionalFlow.Orientation k), ∑ i, ∑ t, OptionalFlow.activeCount i (done s o i t) ≤ flow s o)
+  (hopt : ∀ (o : OptionalFlow.Orientation k), 0 < opt o ∧ opt o ≤ 4 * ↑k) :
+  ∃ o, (↑k + 1) / 16 ≤ (∑ s, weight s * flow s o) / opt o
+OptionalFlow.first_expectation {k : ℕ} {m : OptionalFlow.Modes k} {f : OptionalFlow.First k}
+  (h : OptionalFlow.Causal m f) (i : Fin k) : ∑ o, OptionalFlow.firstWrong m f o i = 2 ^ k / 2
+OptionalFlow.actual_backlog {k : ℕ} (m : OptionalFlow.Modes k) (o : OptionalFlow.Orientation k) (i : Fin k)
+  (t : OptionalFlow.Q) (credit : Fin k → Bool → OptionalFlow.Q) (done : Fin k → Bool → Bool) (ht : t ≤ 3 * (↑↑i + 1))
+  (hs : ∀ (j : Fin k) (b : Bool), 0 ≤ credit j b)
+  (hc : ∀ (j : Fin k) (b : Bool), done j b = true → credit j b = OptionalFlow.work (o j) b (m o j b))
+  (hservice : ∑ j ∈ Finset.Iic i, ∑ b, credit j b ≤ t) :
+  OptionalFlow.prefixWaste m o i ≤ 3 * OptionalFlow.activeCount i done
+OptionalFlow.general_upper {n : ℕ} (c u p : Fin n → OptionalFlow.Q) (ALG OPT : OptionalFlow.Q)
+  (hc : ∀ (j : Fin n), 0 ≤ c j) (hu : ∀ (j : Fin n), 0 ≤ u j) (hp : ∀ (j : Fin n), 0 ≤ p j)
+  (hpu : ∀ (j : Fin n), p j ≤ u j) (halg : ALG ≤ ↑n * ∑ j, OptionalFlow.chosenWork (c j) (u j) (p j))
+  (hopt : ∑ j, OptionalFlow.minimumWork (c j) (u j) (p j) ≤ OPT) : ALG ≤ 2 * ↑n * OPT
+'OptionalFlow.flip_self' depends on axioms: [propext]
+'OptionalFlow.flip_twice' depends on axioms: [propext, Quot.sound]
+'OptionalFlow.work_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.work_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.wrong_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.wrong_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.best_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.offline_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.firstWrong_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.waste_ge_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.first_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.waste_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.work_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.prefixWork' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.prefix_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.remaining_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.actual_backlog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.triangular_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.finite_slot_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.choose_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.weighted_oblivious' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.oblivious_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.chosen_at_most_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.general_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptionalFlow.actual_randomized_discrete_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS proof module and standalone importer; logs and objects /tmp/optional-flow-build.C4qlvW

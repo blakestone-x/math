@@ -5,3 +5,5 @@ In the optional-testing flow model of Lindermayr–Schäfer–Schlöter–Stougi
 [PDF](manuscript.pdf) · [LaTeX](manuscript.tex) · [Verification](VERIFICATION.md)
 
 **Status:** dual independent internal hard audits; novelty provisional, not external peer review.
+
+**Lean coverage:** [Finite hidden-pair workload and discrete randomized bound](Lean/README.md) with 25 checked declarations. The general scheduler-history and continuous-time extensions remain prose.

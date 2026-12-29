@@ -1,0 +1,5 @@
+# Lean verification of the hidden-pair workload lower bound
+
+Twenty-five actual finite theorems, 50 standard-or-fewer axiom reports across fresh file and standalone importer, no admissions or new axioms. Explicit hidden pair orientations, own-flip invariance under stated causal assumption, exact first wrong-mode count, prefix expected waste, actual finite service-credit backlog, discrete slots, arbitrary finite weighted rational seed distribution and fixed orientation expected competitive lower ratio (k+1)/16. Also finite algebraic 2n upper estimate. Derivation of causal invariance from continuous scheduler history, the continuous integral, arbitrary random seed measures, scheduling implementation and full model theorem remain prose.
+
+Run `CLONECHAIN_DEPS=/path/to/pinned/packages LEAN_BIN=/path/to/lean bash build.sh` with built/fetched pinned Mathlib. Exact dependencies checked; [fresh file and importer receipt](receipt.txt). Source SHA-256 97eb17c1365f724e3ed3684faf982bdeb67e06db172033473626e27d1ffb96b6.
